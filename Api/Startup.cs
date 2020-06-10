@@ -1,0 +1,60 @@
+using Api.Configuration;
+using Api.Services.Quartz;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+
+namespace Api
+{
+	public class Startup
+	{
+		public Startup(IConfiguration configuration)
+		{
+			Configuration = configuration;
+		}
+
+		public IConfiguration Configuration { get; }
+
+		// This method gets called by the runtime. Use this method to add services to the container.
+		public void ConfigureServices(IServiceCollection services)
+		{
+			services.AddControllers();
+
+			services.Configure<ApiConfiguration>(Configuration);
+
+			services.AddSingleton(typeof(IQuartzScheduleManager), typeof(QuartzScheduleManager));
+		}
+
+		// This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
+		public void Configure(IApplicationBuilder app, IWebHostEnvironment env, IHostApplicationLifetime appLifeTime)
+		{
+			if (env.IsDevelopment())
+			{
+				app.UseDeveloperExceptionPage();
+			}
+
+			app.UseRouting();
+
+			//Shutting down Quartz on App Stop
+			appLifeTime.ApplicationStopping.Register(() =>
+			{
+				IQuartzScheduleManager quartzScheduleManager = app.ApplicationServices.GetService<IQuartzScheduleManager>();
+				quartzScheduleManager.Shutdown();
+			});
+
+			//Setup Quartz on App Start
+			appLifeTime.ApplicationStarted.Register(() =>
+			{
+				IQuartzScheduleManager quartzScheduleManager = app.ApplicationServices.GetService<IQuartzScheduleManager>();
+				quartzScheduleManager.AddEventsNotificationsScheduleToQuartz();
+			});
+			
+			app.UseEndpoints(endpoints =>
+			{
+				endpoints.MapControllers();
+			});
+		}
+	}
+}
