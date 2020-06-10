@@ -1,5 +1,9 @@
 ﻿using System;
+using System.Globalization;
 using System.Threading.Tasks;
+using Api.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using Quartz;
 using Quartz.Impl;
 using Quartz.Simpl;
@@ -15,24 +19,45 @@ namespace Api.Services.Quartz
 
 	public class QuartzScheduleManager : IQuartzScheduleManager
 	{
-		private IScheduler _scheduler;
+		private IScheduler Scheduler { get; set; }
+		private ApiConfiguration ApiConfiguration { get; set; }
+		private IOptionsMonitor<ApiConfiguration> ApiConfigurationMonitor { get; set; }
 
-		public QuartzScheduleManager()
+		public QuartzScheduleManager(IServiceProvider serviceProvider)
 		{
+			using (var scope = serviceProvider.CreateScope())
+			{
+				this.ApiConfiguration = (scope.ServiceProvider.GetService<IOptionsSnapshot<ApiConfiguration>>()).Value;
+				this.ApiConfigurationMonitor = scope.ServiceProvider.GetService<IOptionsMonitor<ApiConfiguration>>();
+				this.ApiConfigurationMonitor.OnChange(ConfigurationChanged);
+			}
+		}
 
+		private void ConfigurationChanged(ApiConfiguration apiConfiguration)
+		{
+			this.ApiConfiguration = apiConfiguration;
+			Task.Run(async () =>
+			{
+				await AddEventsNotificationsScheduleToQuartz();
+			});
 		}
 
 		public async Task AddEventsNotificationsScheduleToQuartz()
 		{
 			TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.EventsNotificationsTriggerId, ScheduleConstants.EventsNotificationsGroupName);
 
-			if (await _scheduler.CheckExists(jobTriggerKey))
+			if (await Scheduler.CheckExists(jobTriggerKey))
 			{
-				await _scheduler.UnscheduleJob(jobTriggerKey);
+				await Scheduler.UnscheduleJob(jobTriggerKey);
 			}
+
+			int hour = this.ApiConfiguration.Settings.ApiSettings.EventsNotificationsTime.Hour;
+			int minutes = this.ApiConfiguration.Settings.ApiSettings.EventsNotificationsTime.Minutes;
+			DateTime startDateTime = DateTime.Now.Date.Add(new TimeSpan(hour, minutes, 0));
 
 			IJobDetail gamesCacheAutoRefreshJob = JobBuilder.Create<EventsNotificationsJob>()
 				.WithIdentity(ScheduleConstants.EventsNotificationsJobName + "_" + ScheduleConstants.EventsNotificationsTriggerId, ScheduleConstants.EventsNotificationsGroupName)
+				.UsingJobData("StartTime",startDateTime.ToString("dd/MM/yyyy HH:mm"))
 				.StoreDurably(false)
 				.RequestRecovery(true)
 				.Build();
@@ -41,8 +66,6 @@ namespace Api.Services.Quartz
 				.WithIntervalInHours(24)
 				.RepeatForever()
 				.WithMisfireHandlingInstructionFireNow();
-			
-			DateTime startDateTime = DateTime.Now.Date.Add(new TimeSpan(16,10,0));
 
 			ITrigger jobTrigger = TriggerBuilder.Create()
 				.WithIdentity(ScheduleConstants.EventsNotificationsTriggerId, ScheduleConstants.EventsNotificationsGroupName)
@@ -50,7 +73,7 @@ namespace Api.Services.Quartz
 				.WithSchedule(everyDaySchedule)
 				.Build();
 
-			await _scheduler.ScheduleJob(gamesCacheAutoRefreshJob, jobTrigger);
+			await Scheduler.ScheduleJob(gamesCacheAutoRefreshJob, jobTrigger);
 
 			await Task.CompletedTask;
 		}
@@ -58,14 +81,14 @@ namespace Api.Services.Quartz
 		public async Task Init()
 		{
 			ISchedulerFactory schedulerFactory = new StdSchedulerFactory();
-			_scheduler = await schedulerFactory.GetScheduler();
-			_scheduler.JobFactory = new SimpleJobFactory();
-			await _scheduler.Start();
+			Scheduler = await schedulerFactory.GetScheduler();
+			Scheduler.JobFactory = new SimpleJobFactory();
+			await Scheduler.Start();
 		}
 
 		public void Shutdown()
 		{
-			_scheduler?.Shutdown();
+			Scheduler?.Shutdown();
 		}
 
 		public class EventsNotificationsJob : IJob
@@ -77,6 +100,18 @@ namespace Api.Services.Quartz
 
 			public Task Execute(IJobExecutionContext context)
 			{
+				DateTime startDateTime = DateTime.ParseExact(context.JobDetail.JobDataMap["StartTime"].ToString(), "dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture);
+				DateTime currentDateTime =  DateTime.Now;
+				
+				var startDateTimeNoSeconds = new DateTime(startDateTime.Year, startDateTime.Month, startDateTime.Day, startDateTime.Hour, startDateTime.Minute,0);
+				var currentDateTimeNoSeconds = new DateTime(currentDateTime.Year, currentDateTime.Month, currentDateTime.Day, currentDateTime.Hour, currentDateTime.Minute, 0);
+
+				var result = DateTime.Compare(startDateTimeNoSeconds, currentDateTimeNoSeconds);
+				
+				//Fired in the past
+				if (result<0)
+					return Task.CompletedTask;
+
 				//TODO!
 				//Use the AzureHubServiceClient Service to Send notifications for all events!
 				return Task.CompletedTask;
