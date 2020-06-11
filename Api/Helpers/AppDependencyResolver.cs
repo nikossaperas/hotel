@@ -34,6 +34,11 @@ namespace Api.Helpers
 			return _serviceProvider.GetService<T>();
 		}
 
+		public IServiceScope GetScope()
+		{
+			return _serviceProvider.CreateScope();
+		}
+
 		private AppDependencyResolver(IServiceProvider serviceProvider)
 		{
 			_serviceProvider = serviceProvider;

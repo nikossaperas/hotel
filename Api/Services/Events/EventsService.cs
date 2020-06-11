@@ -1,7 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
+using Api.Services.Notifications;
+using Microsoft.Extensions.Logging;
 
 namespace Api.Services.Events
 {
@@ -12,11 +12,26 @@ namespace Api.Services.Events
 
 	public class EventsService : IEventsService
 	{
+		private IAzureNotificationsService AzureNotificationsService { get; set; }
+		private ILogger<AzureNotificationsService> Logger { get; set; }
+
+		public EventsService(IAzureNotificationsService azureNotificationsService, ILogger<AzureNotificationsService> logger)
+		{
+			this.AzureNotificationsService = azureNotificationsService;
+			this.Logger = logger;
+		}
+
 		public async Task NotifyForTodayEvents()
 		{
-			await Task.CompletedTask;
-
-			var sssss = "Sds";
+			try
+			{
+				//TODO:!! Read events from disk and send notifications!
+				await this.AzureNotificationsService.SendNotification("Ilianthos Houses","Don't' miss today's event!", "Nikos");
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex,ex.Message);
+			}
 		}
 	}
 }

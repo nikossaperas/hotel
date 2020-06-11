@@ -1,6 +1,7 @@
 using Api.Configuration;
 using Api.Helpers;
 using Api.Services.Events;
+using Api.Services.Notifications;
 using Api.Services.Quartz;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -28,6 +29,7 @@ namespace Api
 
 			services.AddSingleton(typeof(IQuartzScheduleManager), typeof(QuartzScheduleManager));
 			services.AddTransient(typeof(IEventsService), typeof(EventsService));
+			services.AddTransient(typeof(IAzureNotificationsService), typeof(AzureNotificationsService));
 		}
 
 		// This method gets called by the runtime. Use this method to configure the HTTP request pipeline.

@@ -4,10 +4,19 @@
 	{
 		public ApiSettings ApiSettings { get; set; }
 
+		public AzureNotificationsHubSettings AzureNotificationsHubSettings { get; set; }
+
 		public Settings()
 		{
 			this.ApiSettings = new ApiSettings();
+			this.AzureNotificationsHubSettings = new AzureNotificationsHubSettings();
 		}
+	}
+
+	public class AzureNotificationsHubSettings
+	{
+		public string FullSharedAccessConnectionString { get; set; }
+		public string HubName { get; set; }
 	}
 
 	public class ApiSettings

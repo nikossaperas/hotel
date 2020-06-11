@@ -25,9 +25,9 @@ namespace Api.Services.Quartz
 		private ApiConfiguration ApiConfiguration { get; set; }
 		private IOptionsMonitor<ApiConfiguration> ApiConfigurationMonitor { get; set; }
 
-		public QuartzScheduleManager(IServiceProvider serviceProvider)
+		public QuartzScheduleManager()
 		{
-			using (var scope = serviceProvider.CreateScope())
+			using (var scope = AppDependencyResolver.Current.GetScope())
 			{
 				this.ApiConfiguration = (scope.ServiceProvider.GetService<IOptionsSnapshot<ApiConfiguration>>()).Value;
 				this.ApiConfigurationMonitor = scope.ServiceProvider.GetService<IOptionsMonitor<ApiConfiguration>>();
@@ -116,8 +116,11 @@ namespace Api.Services.Quartz
 
 				Task.Run(async () =>
 				{
-					IEventsService eventsService = AppDependencyResolver.Current.GetService<IEventsService>();
-					await eventsService.NotifyForTodayEvents();
+					using (var scope = AppDependencyResolver.Current.GetScope())
+					{
+						IEventsService eventsService = scope.ServiceProvider.GetService<IEventsService>();
+						await eventsService.NotifyForTodayEvents();
+					}
 				});
 
 				return Task.CompletedTask;

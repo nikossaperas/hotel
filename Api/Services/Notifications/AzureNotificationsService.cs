@@ -1,0 +1,62 @@
+﻿using System;
+using System.Threading.Tasks;
+using Api.Configuration;
+using Microsoft.Azure.NotificationHubs;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
+
+namespace Api.Services.Notifications
+{
+	public interface IAzureNotificationsService
+	{
+		Task<bool> SendNotification(string from,string message, string tag);
+	}
+	
+	public class AzureNotificationsService: IAzureNotificationsService
+	{
+		//https://docs.microsoft.com/en-us/azure/notification-hubs/notification-hubs-aspnet-backend-windows-dotnet-wns-notification
+
+		private ApiConfiguration ApiConfiguration { get; set; }
+		
+		private ILogger<AzureNotificationsService> Logger { get; set; }
+
+		public NotificationHubClient Hub { get; set; }
+
+		public AzureNotificationsService(IOptionsSnapshot<ApiConfiguration> applicationConfiguration, ILogger<AzureNotificationsService> logger)
+		{
+			this.ApiConfiguration = applicationConfiguration.Value;
+			this.Logger = logger;
+			this.Hub = NotificationHubClient.CreateClientFromConnectionString(this.ApiConfiguration.Settings.AzureNotificationsHubSettings.FullSharedAccessConnectionString, this.ApiConfiguration.Settings.AzureNotificationsHubSettings.HubName);
+		}
+
+		public async Task<bool> SendNotification(string from,string message,string tag)
+		{
+			try
+			{
+				NotificationOutcome result = null;
+
+				// iOS
+				var alert = "{\"aps\":{\"alert\":\"" + "From " + from + ": " + message + "\"}}";
+				result = await this.Hub.SendAppleNativeNotificationAsync(alert, tag);
+
+				//TODO:Android!
+
+				if (result != null)
+				{
+					if (!(result.State == NotificationOutcomeState.Abandoned ||
+					      result.State == NotificationOutcomeState.Unknown))
+					{
+						return true;
+					}
+				}
+
+				return false;
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex,ex.Message);
+				return false;
+			}
+		}
+	}
+}
