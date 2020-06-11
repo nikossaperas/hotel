@@ -1,6 +1,7 @@
 using Api.Configuration;
 using Api.Helpers;
 using Api.Services.Events;
+using Api.Services.Files;
 using Api.Services.Notifications;
 using Api.Services.Quartz;
 using Microsoft.AspNetCore.Builder;
@@ -28,6 +29,7 @@ namespace Api
 			services.Configure<ApiConfiguration>(Configuration);
 
 			services.AddSingleton(typeof(IQuartzScheduleManager), typeof(QuartzScheduleManager));
+			services.AddSingleton(typeof(IFileService), typeof(FileService));
 			services.AddTransient(typeof(IEventsService), typeof(EventsService));
 			services.AddTransient(typeof(IAzureNotificationsService), typeof(AzureNotificationsService));
 		}
@@ -61,6 +63,10 @@ namespace Api
 				
 				//Start EventsNotifications Job
 				await quartzScheduleManager.AddEventsNotificationsScheduleToQuartz();
+
+				//Initialize Events File Service
+				IFileService fileService = app.ApplicationServices.GetService<IFileService>();
+				fileService.Init();
 			});
 			
 			app.UseEndpoints(endpoints =>
