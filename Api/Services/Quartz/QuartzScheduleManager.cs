@@ -2,6 +2,8 @@
 using System.Globalization;
 using System.Threading.Tasks;
 using Api.Configuration;
+using Api.Helpers;
+using Api.Services.Events;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Quartz;
@@ -112,8 +114,12 @@ namespace Api.Services.Quartz
 				if (result<0)
 					return Task.CompletedTask;
 
-				//TODO!
-				//Use the AzureHubServiceClient Service to Send notifications for all events!
+				Task.Run(async () =>
+				{
+					IEventsService eventsService = AppDependencyResolver.Current.GetService<IEventsService>();
+					await eventsService.NotifyForTodayEvents();
+				});
+				
 				return Task.CompletedTask;
 			}
 		}

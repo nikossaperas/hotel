@@ -1,4 +1,6 @@
 using Api.Configuration;
+using Api.Helpers;
+using Api.Services.Events;
 using Api.Services.Quartz;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -25,6 +27,7 @@ namespace Api
 			services.Configure<ApiConfiguration>(Configuration);
 
 			services.AddSingleton(typeof(IQuartzScheduleManager), typeof(QuartzScheduleManager));
+			services.AddTransient(typeof(IEventsService), typeof(EventsService));
 		}
 
 		// This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
@@ -36,6 +39,9 @@ namespace Api
 			}
 
 			app.UseRouting();
+
+			//Initializing Dependency Resolver
+			AppDependencyResolver.Init(app.ApplicationServices);
 
 			//Shutting down Quartz on App Stop
 			appLifeTime.ApplicationStopping.Register(() =>
