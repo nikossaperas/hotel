@@ -51,10 +51,14 @@ namespace Api
 			});
 
 			//Setup Quartz on App Start
-			appLifeTime.ApplicationStarted.Register(() =>
+			appLifeTime.ApplicationStarted.Register(async () =>
 			{
+				//Initialize Quartz Service
 				IQuartzScheduleManager quartzScheduleManager = app.ApplicationServices.GetService<IQuartzScheduleManager>();
-				quartzScheduleManager.AddEventsNotificationsScheduleToQuartz();
+				await quartzScheduleManager.Init();
+				
+				//Start EventsNotifications Job
+				await quartzScheduleManager.AddEventsNotificationsScheduleToQuartz();
 			});
 			
 			app.UseEndpoints(endpoints =>

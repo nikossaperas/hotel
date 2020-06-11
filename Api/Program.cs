@@ -1,13 +1,6 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
-using Api.Services.Quartz;
 using Microsoft.AspNetCore.Hosting;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Logging;
 
 namespace Api
 {
@@ -16,14 +9,6 @@ namespace Api
 		public static async Task Main(string[] args)
 		{
 			IHost webHost = CreateHostBuilder(args).Build();
-
-			using (var scope = webHost.Services.CreateScope())
-			{
-				//Initialize Quartz Service
-				IQuartzScheduleManager quartzScheduleManager = scope.ServiceProvider.GetService<IQuartzScheduleManager>();
-				await quartzScheduleManager.Init();
-			}
-
 			await webHost.RunAsync();
 		}
 

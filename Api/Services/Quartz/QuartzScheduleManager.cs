@@ -59,7 +59,7 @@ namespace Api.Services.Quartz
 
 			IJobDetail gamesCacheAutoRefreshJob = JobBuilder.Create<EventsNotificationsJob>()
 				.WithIdentity(ScheduleConstants.EventsNotificationsJobName + "_" + ScheduleConstants.EventsNotificationsTriggerId, ScheduleConstants.EventsNotificationsGroupName)
-				.UsingJobData("StartTime",startDateTime.ToString("dd/MM/yyyy HH:mm"))
+				.UsingJobData("StartTime", startDateTime.ToString("dd/MM/yyyy HH:mm"))
 				.StoreDurably(false)
 				.RequestRecovery(true)
 				.Build();
@@ -103,15 +103,15 @@ namespace Api.Services.Quartz
 			public Task Execute(IJobExecutionContext context)
 			{
 				DateTime startDateTime = DateTime.ParseExact(context.JobDetail.JobDataMap["StartTime"].ToString(), "dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture);
-				DateTime currentDateTime =  DateTime.Now;
-				
-				var startDateTimeNoSeconds = new DateTime(startDateTime.Year, startDateTime.Month, startDateTime.Day, startDateTime.Hour, startDateTime.Minute,0);
+				DateTime currentDateTime = DateTime.Now;
+
+				var startDateTimeNoSeconds = new DateTime(startDateTime.Year, startDateTime.Month, startDateTime.Day, startDateTime.Hour, startDateTime.Minute, 0);
 				var currentDateTimeNoSeconds = new DateTime(currentDateTime.Year, currentDateTime.Month, currentDateTime.Day, currentDateTime.Hour, currentDateTime.Minute, 0);
 
 				var result = DateTime.Compare(startDateTimeNoSeconds, currentDateTimeNoSeconds);
-				
+
 				//Fired in the past
-				if (result<0)
+				if (result < 0)
 					return Task.CompletedTask;
 
 				Task.Run(async () =>
@@ -119,7 +119,7 @@ namespace Api.Services.Quartz
 					IEventsService eventsService = AppDependencyResolver.Current.GetService<IEventsService>();
 					await eventsService.NotifyForTodayEvents();
 				});
-				
+
 				return Task.CompletedTask;
 			}
 		}
