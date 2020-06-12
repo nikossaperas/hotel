@@ -9,7 +9,7 @@ namespace Api.Services.Notifications
 {
 	public interface IAzureNotificationsService
 	{
-		Task<bool> SendNotification(string from, string message,string id, string tag);
+		Task<bool> SendNotification(string from, string message, string id, string tag);
 	}
 
 	public class AzureNotificationsService : IAzureNotificationsService
@@ -35,7 +35,7 @@ namespace Api.Services.Notifications
 			this.Hub = NotificationHubClient.CreateClientFromConnectionString(this.ApiConfiguration.Settings.AzureNotificationsHubSettings.FullSharedAccessConnectionString, this.ApiConfiguration.Settings.AzureNotificationsHubSettings.HubName);
 		}
 
-		public async Task<bool> SendNotification(string from, string message,string id, string tag)
+		public async Task<bool> SendNotification(string from, string message, string id, string tag)
 		{
 			try
 			{
@@ -44,7 +44,11 @@ namespace Api.Services.Notifications
 				//TODO:Pass the notification Id!!
 
 				// iOS
-				var alert = "{\"aps\":{\"alert\":\"" + "From " + from + ": " + message + "\"}}";
+				var alert = "{\"aps\":{" +
+							"\"content-available\":1," +
+							"\"eventId\":"+ id +"," +
+							"\"alert\":\"" + message + "\"}}";
+				
 				result = await this.Hub.SendAppleNativeNotificationAsync(alert, tag);
 
 				//TODO:Android!

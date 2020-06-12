@@ -46,10 +46,11 @@ namespace Api.Services.Events
 
 				if (eventTakingPlaceToday != null)
 				{
+					//Sending tag null to include everyone!
 					await this.AzureNotificationsService.SendNotification(this.ApiConfiguration.Settings.NotificationResources.NotificationFrom,
 						this.ApiConfiguration.Settings.NotificationResources.NotificationMessage,
 						eventTakingPlaceToday.Id,
-						Notifications.AzureNotificationsService.NotificationTags.Everyone.ToString());
+						null);
 				}
 			}
 			catch (Exception ex)
