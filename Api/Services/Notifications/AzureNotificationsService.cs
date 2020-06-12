@@ -41,6 +41,8 @@ namespace Api.Services.Notifications
 			{
 				NotificationOutcome result = null;
 
+				//TODO:Pass the notification Id!!
+
 				// iOS
 				var alert = "{\"aps\":{\"alert\":\"" + "From " + from + ": " + message + "\"}}";
 				result = await this.Hub.SendAppleNativeNotificationAsync(alert, tag);
