@@ -1,11 +1,14 @@
 {
-	"Events": [
+	//Add/Remove/Change these values and events used by app will be updated - no need to restart the service!
+	"EventList": [
 		{
+			"Id": "1", 
 			"Title": "SuperParadise",
 			"Date": "29/07/2020",
 			"Description": "DJ Nikos on decks!"
 		},
 		{
+			"Id":"2",  
 			"Title": "Paradise",
 			"Date": "29/07/2020",
 			"Description": "DJ Tiesto on decks!"

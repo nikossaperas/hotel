@@ -9,15 +9,21 @@ namespace Api.Services.Notifications
 {
 	public interface IAzureNotificationsService
 	{
-		Task<bool> SendNotification(string from,string message, string tag);
+		Task<bool> SendNotification(string from, string message,string id, string tag);
 	}
-	
-	public class AzureNotificationsService: IAzureNotificationsService
+
+	public class AzureNotificationsService : IAzureNotificationsService
 	{
 		//https://docs.microsoft.com/en-us/azure/notification-hubs/notification-hubs-aspnet-backend-windows-dotnet-wns-notification
 
+		public enum NotificationTags
+		{
+			Everyone,//Everyone that has downloaded the app
+			RegisteredClients //Everyone that has downloaded the app and verified the reservation
+		}
+
 		private ApiConfiguration ApiConfiguration { get; set; }
-		
+
 		private ILogger<AzureNotificationsService> Logger { get; set; }
 
 		public NotificationHubClient Hub { get; set; }
@@ -29,7 +35,7 @@ namespace Api.Services.Notifications
 			this.Hub = NotificationHubClient.CreateClientFromConnectionString(this.ApiConfiguration.Settings.AzureNotificationsHubSettings.FullSharedAccessConnectionString, this.ApiConfiguration.Settings.AzureNotificationsHubSettings.HubName);
 		}
 
-		public async Task<bool> SendNotification(string from,string message,string tag)
+		public async Task<bool> SendNotification(string from, string message,string id, string tag)
 		{
 			try
 			{
@@ -44,7 +50,7 @@ namespace Api.Services.Notifications
 				if (result != null)
 				{
 					if (!(result.State == NotificationOutcomeState.Abandoned ||
-					      result.State == NotificationOutcomeState.Unknown))
+						  result.State == NotificationOutcomeState.Unknown))
 					{
 						return true;
 					}
@@ -54,7 +60,7 @@ namespace Api.Services.Notifications
 			}
 			catch (Exception ex)
 			{
-				this.Logger.LogError(ex,ex.Message);
+				this.Logger.LogError(ex, ex.Message);
 				return false;
 			}
 		}
