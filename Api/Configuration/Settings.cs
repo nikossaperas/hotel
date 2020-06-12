@@ -6,17 +6,26 @@
 
 		public AzureNotificationsHubSettings AzureNotificationsHubSettings { get; set; }
 
+		public NotificationResources NotificationResources { get; set; }
+
 		public Settings()
 		{
 			this.ApiSettings = new ApiSettings();
 			this.AzureNotificationsHubSettings = new AzureNotificationsHubSettings();
+			this.NotificationResources = new NotificationResources();
 		}
 	}
-
+	
 	public class AzureNotificationsHubSettings
 	{
 		public string FullSharedAccessConnectionString { get; set; }
 		public string HubName { get; set; }
+	}
+
+	public class NotificationResources
+	{
+		public string NotificationFrom { get; set; }
+		public string NotificationMessage { get; set; }
 	}
 
 	public class ApiSettings
