@@ -4,6 +4,7 @@ using Api.Services.Events;
 using Api.Services.Files;
 using Api.Services.Notifications;
 using Api.Services.Quartz;
+using Api.Services.Weather;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
@@ -28,10 +29,11 @@ namespace Api
 
 			services.Configure<ApiConfiguration>(Configuration);
 
-			services.AddSingleton(typeof(IQuartzScheduleManager), typeof(QuartzScheduleManager));
+			services.AddSingleton(typeof(IQuartzScheduleService), typeof(QuartzScheduleService));
 			services.AddSingleton(typeof(IFileService), typeof(FileService));
 			services.AddTransient(typeof(IEventsService), typeof(EventsService));
 			services.AddTransient(typeof(IAzureNotificationsService), typeof(AzureNotificationsService));
+			services.AddTransient(typeof(IWeatherService), typeof(WeatherService));
 		}
 
 		// This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
@@ -50,7 +52,7 @@ namespace Api
 			//Shutting down Quartz on App Stop
 			appLifeTime.ApplicationStopping.Register(() =>
 			{
-				IQuartzScheduleManager quartzScheduleManager = app.ApplicationServices.GetService<IQuartzScheduleManager>();
+				IQuartzScheduleService quartzScheduleManager = app.ApplicationServices.GetService<IQuartzScheduleService>();
 				quartzScheduleManager.Shutdown();
 			});
 
@@ -58,15 +60,12 @@ namespace Api
 			appLifeTime.ApplicationStarted.Register(async () =>
 			{
 				//Initialize Quartz Service
-				IQuartzScheduleManager quartzScheduleManager = app.ApplicationServices.GetService<IQuartzScheduleManager>();
-				await quartzScheduleManager.Init();
-				
-				//Start EventsNotifications Job
-				await quartzScheduleManager.AddEventsNotificationsScheduleToQuartz();
-
+				IQuartzScheduleService quartzScheduleService = app.ApplicationServices.GetService<IQuartzScheduleService>();
+				await quartzScheduleService.Start();
+			
 				//Initialize Events File Service
 				IFileService fileService = app.ApplicationServices.GetService<IFileService>();
-				fileService.Init();
+				fileService.Start();
 			});
 			
 			app.UseEndpoints(endpoints =>

@@ -36,9 +36,16 @@
 		}
 
 		public EventsNotificationsTime EventsNotificationsTime { get; set; }
+		public WeatherNotificationsTime WeatherNotificationsTime { get; set; }
 	}
 
 	public class EventsNotificationsTime
+	{
+		public int Hour { get; set; }
+		public int Minutes { get; set; }
+	}
+
+	public class WeatherNotificationsTime
 	{
 		public int Hour { get; set; }
 		public int Minutes { get; set; }

@@ -9,7 +9,8 @@ namespace Api.Services.Notifications
 {
 	public interface IAzureNotificationsService
 	{
-		Task<bool> SendNotification(string from, string message, string id, string tag);
+		Task<bool> SendEventNotification(string from, string message, string id, string tag);
+		Task<bool> SendWeatherNotification(string from, string message,string tag);
 	}
 
 	public class AzureNotificationsService : IAzureNotificationsService
@@ -35,7 +36,7 @@ namespace Api.Services.Notifications
 			this.Hub = NotificationHubClient.CreateClientFromConnectionString(this.ApiConfiguration.Settings.AzureNotificationsHubSettings.FullSharedAccessConnectionString, this.ApiConfiguration.Settings.AzureNotificationsHubSettings.HubName);
 		}
 
-		public async Task<bool> SendNotification(string from, string message, string id, string tag)
+		public async Task<bool> SendEventNotification(string from, string message, string id, string tag)
 		{
 			try
 			{
@@ -46,9 +47,42 @@ namespace Api.Services.Notifications
 				// iOS
 				var alert = "{\"aps\":{" +
 							"\"content-available\":1," +
-							"\"eventId\":"+ id +"," +
+							"\"eventId\":" + id + "," +
 							"\"alert\":\"" + message + "\"}}";
-				
+
+				result = await this.Hub.SendAppleNativeNotificationAsync(alert, tag);
+
+				//TODO:Android!
+
+				if (result != null)
+				{
+					if (!(result.State == NotificationOutcomeState.Abandoned ||
+						  result.State == NotificationOutcomeState.Unknown))
+					{
+						return true;
+					}
+				}
+
+				return false;
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+				return false;
+			}
+		}
+
+		public async Task<bool> SendWeatherNotification(string from, string message, string tag)
+		{
+			try
+			{
+				NotificationOutcome result = null;
+
+				// iOS
+				var alert = "{\"aps\":{" +
+							"\"content-available\":1," +							
+							"\"alert\":\"" + message + "\"}}";
+
 				result = await this.Hub.SendAppleNativeNotificationAsync(alert, tag);
 
 				//TODO:Android!
