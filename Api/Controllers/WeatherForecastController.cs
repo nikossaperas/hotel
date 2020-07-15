@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Api.Services.Weather;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 
@@ -17,15 +18,20 @@ namespace Api.Controllers
 		};
 
 		private readonly ILogger<WeatherForecastController> _logger;
+		private readonly IWeatherService _weatherService;
 
-		public WeatherForecastController(ILogger<WeatherForecastController> logger)
+
+		public WeatherForecastController(ILogger<WeatherForecastController> logger,IWeatherService weatherService)
 		{
 			_logger = logger;
+			_weatherService = weatherService;
 		}
 
 		[HttpGet]
-		public IEnumerable<WeatherForecast> Get()
+		public async Task<IEnumerable<WeatherForecast>> Get()
 		{
+			await _weatherService.NotifyForTodaysWeather();
+
 			var rng = new Random();
 			return Enumerable.Range(1, 5).Select(index => new WeatherForecast
 			{

@@ -4,6 +4,7 @@ using Api.Services.Events;
 using Api.Services.Files;
 using Api.Services.Notifications;
 using Api.Services.Quartz;
+using Api.Services.Weather;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
@@ -32,6 +33,7 @@ namespace Api
 			services.AddSingleton(typeof(IFileService), typeof(FileService));
 			services.AddTransient(typeof(IEventsService), typeof(EventsService));
 			services.AddTransient(typeof(IAzureNotificationsService), typeof(AzureNotificationsService));
+			services.AddTransient(typeof(IWeatherService), typeof(WeatherService));
 		}
 
 		// This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
