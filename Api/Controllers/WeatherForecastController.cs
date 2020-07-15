@@ -30,7 +30,7 @@ namespace Api.Controllers
 		[HttpGet]
 		public async Task<IEnumerable<WeatherForecast>> Get()
 		{
-			await _weatherService.NotifyForTodaysWeather();
+			//await _weatherService.NotifyForTodaysWeather();
 
 			var rng = new Random();
 			return Enumerable.Range(1, 5).Select(index => new WeatherForecast

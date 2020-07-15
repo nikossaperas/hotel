@@ -8,7 +8,7 @@ namespace Api.Services.Files
 {
 	public interface IFileService
 	{
-		void Init();
+		void Start();
 
 		string GetEventFileContents();
 	}
@@ -24,7 +24,7 @@ namespace Api.Services.Files
 			this.Logger = logger;
 			this.WebHostEnvironment = webHostEnvironment;
 		}
-		public void Init()
+		public void Start()
 		{
 			this.FilesDictionary = new Dictionary<string, string>();
 			GetEventFileContents();

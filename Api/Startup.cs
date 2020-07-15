@@ -60,15 +60,12 @@ namespace Api
 			appLifeTime.ApplicationStarted.Register(async () =>
 			{
 				//Initialize Quartz Service
-				IQuartzScheduleService quartzScheduleManager = app.ApplicationServices.GetService<IQuartzScheduleService>();
-				await quartzScheduleManager.Init();
-				
-				//Start EventsNotifications Job
-				await quartzScheduleManager.AddEventsNotificationsScheduleToQuartz();
-
+				IQuartzScheduleService quartzScheduleService = app.ApplicationServices.GetService<IQuartzScheduleService>();
+				await quartzScheduleService.Start();
+			
 				//Initialize Events File Service
 				IFileService fileService = app.ApplicationServices.GetService<IFileService>();
-				fileService.Init();
+				fileService.Start();
 			});
 			
 			app.UseEndpoints(endpoints =>
