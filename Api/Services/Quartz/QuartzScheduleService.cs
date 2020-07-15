@@ -12,20 +12,20 @@ using Quartz.Simpl;
 
 namespace Api.Services.Quartz
 {
-	public interface IQuartzScheduleManager
+	public interface IQuartzScheduleService
 	{
 		Task Init();
 		void Shutdown();
 		Task AddEventsNotificationsScheduleToQuartz();
 	}
 
-	public class QuartzScheduleManager : IQuartzScheduleManager
+	public class QuartzScheduleService : IQuartzScheduleService
 	{
 		private IScheduler Scheduler { get; set; }
 		private ApiConfiguration ApiConfiguration { get; set; }
 		private IOptionsMonitor<ApiConfiguration> ApiConfigurationMonitor { get; set; }
 
-		public QuartzScheduleManager()
+		public QuartzScheduleService()
 		{
 			using (var scope = AppDependencyResolver.Current.GetScope())
 			{

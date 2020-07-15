@@ -53,14 +53,13 @@ namespace Api.Services.Weather
 				if ((!int.TryParse(bofor, out int boforValue)) || boforValue == 0 || !ValidWindDirections.Contains(windDirection))
 					return;
 
-				string notifiactionMessage = GerWeatherMessage(boforValue, windDirection);
+				string notifiactionMessage = NotifyForTadaysWeather(boforValue, windDirection);
 
 				if (!string.IsNullOrEmpty(notifiactionMessage))
 				{
 					//Sending tag null to include everyone!
 					await this.AzureNotificationsService.SendWeatherNotification(this.ApiConfiguration.Settings.NotificationResources.NotificationFrom,notifiactionMessage,null);
 				}
-
 			}
 			catch (Exception ex)
 			{
@@ -70,7 +69,7 @@ namespace Api.Services.Weather
 			await Task.CompletedTask;
 		}
 
-		private string GerWeatherMessage(int bofor, string windDirection)
+		private string NotifyForTadaysWeather(int bofor, string windDirection)
 		{
 			switch (windDirection)
 			{

@@ -29,7 +29,7 @@ namespace Api
 
 			services.Configure<ApiConfiguration>(Configuration);
 
-			services.AddSingleton(typeof(IQuartzScheduleManager), typeof(QuartzScheduleManager));
+			services.AddSingleton(typeof(IQuartzScheduleService), typeof(QuartzScheduleService));
 			services.AddSingleton(typeof(IFileService), typeof(FileService));
 			services.AddTransient(typeof(IEventsService), typeof(EventsService));
 			services.AddTransient(typeof(IAzureNotificationsService), typeof(AzureNotificationsService));
@@ -52,7 +52,7 @@ namespace Api
 			//Shutting down Quartz on App Stop
 			appLifeTime.ApplicationStopping.Register(() =>
 			{
-				IQuartzScheduleManager quartzScheduleManager = app.ApplicationServices.GetService<IQuartzScheduleManager>();
+				IQuartzScheduleService quartzScheduleManager = app.ApplicationServices.GetService<IQuartzScheduleService>();
 				quartzScheduleManager.Shutdown();
 			});
 
@@ -60,7 +60,7 @@ namespace Api
 			appLifeTime.ApplicationStarted.Register(async () =>
 			{
 				//Initialize Quartz Service
-				IQuartzScheduleManager quartzScheduleManager = app.ApplicationServices.GetService<IQuartzScheduleManager>();
+				IQuartzScheduleService quartzScheduleManager = app.ApplicationServices.GetService<IQuartzScheduleService>();
 				await quartzScheduleManager.Init();
 				
 				//Start EventsNotifications Job
