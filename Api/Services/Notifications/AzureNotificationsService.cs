@@ -10,7 +10,7 @@ namespace Api.Services.Notifications
 	public interface IAzureNotificationsService
 	{
 		Task<bool> SendEventNotification(string from, string message, string id, string tag);
-		Task<bool> SendWeatherNotification(string from, string message,string tag);
+		Task<bool> SendWeatherNotification(string from, string message, string tag);
 	}
 
 	public class AzureNotificationsService : IAzureNotificationsService
@@ -38,71 +38,116 @@ namespace Api.Services.Notifications
 
 		public async Task<bool> SendEventNotification(string from, string message, string id, string tag)
 		{
+			NotificationOutcome iosResult = null;
+			NotificationOutcome androidResult = null;
+
+			bool iosOutcome = false;
+			bool androidOutcome = false;
+
+			// iOS
 			try
 			{
-				NotificationOutcome result = null;
-
-				//TODO:Pass the notification Id!!
-
-				// iOS
 				var alert = "{\"aps\":{" +
 							"\"content-available\":1," +
 							"\"eventId\":" + id + "," +
 							"\"alert\":\"" + message + "\"}}";
 
-				result = await this.Hub.SendAppleNativeNotificationAsync(alert, tag);
+				iosResult = await this.Hub.SendAppleNativeNotificationAsync(alert, tag);
 
-				//TODO:Android!
-
-				if (result != null)
+				if (iosResult != null)
 				{
-					if (!(result.State == NotificationOutcomeState.Abandoned ||
-						  result.State == NotificationOutcomeState.Unknown))
+					if (!(iosResult.State == NotificationOutcomeState.Abandoned ||
+						  iosResult.State == NotificationOutcomeState.Unknown))
 					{
-						return true;
+						iosOutcome = true;
 					}
 				}
-
-				return false;
 			}
 			catch (Exception ex)
 			{
 				this.Logger.LogError(ex, ex.Message);
-				return false;
 			}
+
+			//Android
+			try
+			{
+				var androidNotification = "{\"data\":{" +
+										  "\"eventId\":" + id + "," +
+										  "\"alert\":\"" + message + "\"}}";
+
+				androidResult = await this.Hub.SendFcmNativeNotificationAsync(androidNotification, tag);
+				if (androidResult != null)
+				{
+					if (!(androidResult.State == NotificationOutcomeState.Abandoned ||
+						  androidResult.State == NotificationOutcomeState.Unknown))
+					{
+						androidOutcome = true;
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+			}
+
+			return iosOutcome && androidOutcome;
 		}
 
 		public async Task<bool> SendWeatherNotification(string from, string message, string tag)
 		{
+
+			NotificationOutcome iosResult = null;
+			NotificationOutcome androidResult = null;
+
+			bool iosOutcome = false;
+			bool androidOutcome = false;
+
+			// iOS
 			try
 			{
-				NotificationOutcome result = null;
-
-				// iOS
 				var alert = "{\"aps\":{" +
-							"\"content-available\":1," +							
+							"\"content-available\":1," +
+							"\"eventId\":" + -99 + "," +
 							"\"alert\":\"" + message + "\"}}";
 
-				result = await this.Hub.SendAppleNativeNotificationAsync(alert, tag);
+				iosResult = await this.Hub.SendAppleNativeNotificationAsync(alert, tag);
 
-				//TODO:Android!
-
-				if (result != null)
+				if (iosResult != null)
 				{
-					if (!(result.State == NotificationOutcomeState.Abandoned ||
-						  result.State == NotificationOutcomeState.Unknown))
+					if (!(iosResult.State == NotificationOutcomeState.Abandoned ||
+						  iosResult.State == NotificationOutcomeState.Unknown))
 					{
-						return true;
+						iosOutcome = true;
 					}
 				}
-
-				return false;
 			}
 			catch (Exception ex)
 			{
 				this.Logger.LogError(ex, ex.Message);
-				return false;
 			}
+
+			//Android
+			try
+			{
+				var androidNotification = "{\"data\":{" +
+										  "\"eventId\":" + -99 + "," +
+										  "\"alert\":\"" + message + "\"}}";
+				androidResult = await this.Hub.SendFcmNativeNotificationAsync(androidNotification, tag);
+				if (androidResult != null)
+				{
+					if (!(androidResult.State == NotificationOutcomeState.Abandoned ||
+						  androidResult.State == NotificationOutcomeState.Unknown))
+					{
+						androidOutcome = true;
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+			}
+
+			return iosOutcome && androidOutcome;
 		}
 	}
 }
