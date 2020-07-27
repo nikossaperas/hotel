@@ -43,7 +43,7 @@ namespace Api
 		}
 
 		// This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
-		public void Configure(IApplicationBuilder app, IWebHostEnvironment env, IHostApplicationLifetime appLifeTime)
+		public void Configure(IApplicationBuilder app, ILogger<Startup> logger, IWebHostEnvironment env, IHostApplicationLifetime appLifeTime)
 		{
 			if (env.IsDevelopment())
 			{
@@ -65,6 +65,8 @@ namespace Api
 			//Setup Quartz on App Start
 			appLifeTime.ApplicationStarted.Register(async () =>
 			{
+				logger.LogInformation("Application Started");
+
 				//Initialize Quartz Service
 				IQuartzScheduleService quartzScheduleService = app.ApplicationServices.GetService<IQuartzScheduleService>();
 				await quartzScheduleService.Start();
