@@ -40,7 +40,7 @@ namespace Api.Services.Events
 
 				Models.Events events = JsonConvert.DeserializeObject<Models.Events>(eventsFileContents);
 
-				DateTime localDateTime = Utils.GetCurrentLocalDateTime();
+				DateTime localDateTime = Utils.GetGreeceLocalDateTime();
 
 				Event eventTakingPlaceToday = events.EventList.FirstOrDefault(e => e.Date == localDateTime.ToString("dd/MM/yyyy"));
 

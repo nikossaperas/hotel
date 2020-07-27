@@ -57,8 +57,10 @@ namespace Api.Services.Quartz
 
 			int hour = this.ApiConfiguration.Settings.ApiSettings.EventsNotificationsTime.Hour;
 			int minutes = this.ApiConfiguration.Settings.ApiSettings.EventsNotificationsTime.Minutes;
-			DateTime startDateTime = DateTime.Now.Date.Add(new TimeSpan(hour, minutes, 0));
-
+			
+			var greeceStartDateTime = Utils.GetGreeceLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
+			var startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
+			
 			IJobDetail eventsNotificationsJob = JobBuilder.Create<EventsNotificationsJob>()
 				.WithIdentity(ScheduleConstants.EventsNotificationsJobName + "_" + ScheduleConstants.EventsNotificationsTriggerId, ScheduleConstants.EventsNotificationsGroupName)
 				.UsingJobData("StartTime", startDateTime.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture))
@@ -94,8 +96,8 @@ namespace Api.Services.Quartz
 			int hour = this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsTime.Hour;
 			int minutes = this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsTime.Minutes;
 			
-			var greeceStartDateTime = Utils.GetCurrentLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
-			var startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetLocalTimeZoneInfo(), TimeZoneInfo.Local);
+			var greeceStartDateTime = Utils.GetGreeceLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
+			var startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
 			
 			IJobDetail weatherNotificationsJob = JobBuilder.Create<WeatherNotificationsJob>()
 				.WithIdentity(ScheduleConstants.EventsNotificationsJobName + "_" + ScheduleConstants.WeatherNotificationsTriggerId, ScheduleConstants.WeatherNotificationsGroupName)
@@ -146,7 +148,7 @@ namespace Api.Services.Quartz
 			public Task Execute(IJobExecutionContext context)
 			{
 				DateTime startDateTime = DateTime.ParseExact(context.JobDetail.JobDataMap["StartTime"].ToString(), "dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture);
-				DateTime currentDateTime = Utils.GetCurrentLocalDateTime();
+				DateTime currentDateTime = DateTime.Now;
 
 				var startDateTimeNoSeconds = new DateTime(startDateTime.Year, startDateTime.Month, startDateTime.Day, startDateTime.Hour, startDateTime.Minute, 0);
 				var currentDateTimeNoSeconds = new DateTime(currentDateTime.Year, currentDateTime.Month, currentDateTime.Day, currentDateTime.Hour, currentDateTime.Minute, 0);
@@ -180,7 +182,7 @@ namespace Api.Services.Quartz
 			public Task Execute(IJobExecutionContext context)
 			{
 				DateTime startDateTime = DateTime.ParseExact(context.JobDetail.JobDataMap["StartTime"].ToString(), "dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture);
-				DateTime currentDateTime = Utils.GetCurrentLocalDateTime();
+				DateTime currentDateTime = DateTime.Now;
 
 				var startDateTimeNoSeconds = new DateTime(startDateTime.Year, startDateTime.Month, startDateTime.Day, startDateTime.Hour, startDateTime.Minute, 0);
 				var currentDateTimeNoSeconds = new DateTime(currentDateTime.Year, currentDateTime.Month, currentDateTime.Day, currentDateTime.Hour, currentDateTime.Minute, 0);
@@ -188,8 +190,8 @@ namespace Api.Services.Quartz
 				var result = DateTime.Compare(startDateTimeNoSeconds, currentDateTimeNoSeconds);
 
 				//Fired in the past
-				//if (result < 0) 
-				//	return Task.CompletedTask;
+				if (result < 0) 
+					return Task.CompletedTask;
 
 				Task.Run(async () =>
 				{

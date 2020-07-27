@@ -4,15 +4,15 @@ namespace Api.Helpers
 {
 	public static class Utils
 	{
-		public static DateTime GetCurrentLocalDateTime()
+		public static DateTime GetGreeceLocalDateTime()
 		{
-			TimeZoneInfo tzi = GetLocalTimeZoneInfo();
+			TimeZoneInfo tzi = GetGreeceTimeZoneInfo();
 			DateTime greeceTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, tzi); // convert from utc to local
 			
 			return greeceTime;
 		}
 
-		public static TimeZoneInfo GetLocalTimeZoneInfo()
+		public static TimeZoneInfo GetGreeceTimeZoneInfo()
 		{
 			return TimeZoneInfo.FindSystemTimeZoneById("GTB Standard Time");
 		}
