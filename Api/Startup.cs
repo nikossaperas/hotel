@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 
 namespace Api
 {
@@ -28,6 +29,11 @@ namespace Api
 			services.AddControllers();
 
 			services.Configure<ApiConfiguration>(Configuration);
+
+			services.AddLogging(builder =>
+			{
+				builder.AddApplicationInsights(Configuration.GetSection("Settings:ApiSettings").GetValue(typeof(string), "ApplicationInsightsInstrumentationKey").ToString());
+			});
 
 			services.AddSingleton(typeof(IQuartzScheduleService), typeof(QuartzScheduleService));
 			services.AddSingleton(typeof(IFileService), typeof(FileService));
