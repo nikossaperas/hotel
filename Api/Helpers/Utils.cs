@@ -6,9 +6,9 @@ namespace Api.Helpers
 	{
 		public static DateTime GetCurrentLocalDateTime()
 		{
-			var gmtTime = ((new DateTimeOffset(DateTime.UtcNow)).ToUniversalTime().DateTime);
-			var greeceTime = gmtTime.AddHours(3);
-
+			TimeZoneInfo tzi = TimeZoneInfo.FindSystemTimeZoneById("GTB Standard Time");
+			DateTime greeceTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, tzi); // convert from utc to local
+			
 			return greeceTime;
 		}
 	}
