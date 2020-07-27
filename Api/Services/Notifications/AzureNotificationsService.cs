@@ -107,7 +107,7 @@ namespace Api.Services.Notifications
 			{
 				var alert = "{\"aps\":{" +
 							"\"content-available\":1," +
-							"\"eventId\":" + -99 + "," +
+							"\"eventId\":-99," +
 							"\"alert\":\"" + message + "\"}}";
 
 				iosResult = await this.Hub.SendAppleNativeNotificationAsync(alert, tag);

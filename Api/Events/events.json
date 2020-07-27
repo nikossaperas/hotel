@@ -2,16 +2,17 @@
 	//Add/Remove/Change these values and events used by app will be updated - no need to restart the service!
 	"EventList": [
 		{
-			"Id": "1", 
-			"Title": "SuperParadise",
-			"Date": "12/06/2020",
-			"Description": "DJ Nikos on decks!"
-		},
-		{
-			"Id":"2",  
-			"Title": "Paradise",
-			"Date": "26/07/2020",
-			"Description": "DJ Tiesto on decks!"
+			"Id": "1",
+			"Title": "Saturday July 25 2020: Nammos",
+			"Date": "27/07/2020",
+			"Description": "Saturday July 25 2020. That’s the day DJ Vasili TsiliChristos brings his annual Made in Mykonos party to the tony Nammos restaurant and bar complex at Psarou beach.  It’s the biggest single-night party to take place on Mykonos each summer."
 		}
+		//,
+		//{
+		//	"Id": "2",
+		//	"Title": "SuperParadise",
+		//	"Date": "12/06/2020",
+		//	"Description": "DJ Nikos on decks!"
+		//}
 	]
 }
