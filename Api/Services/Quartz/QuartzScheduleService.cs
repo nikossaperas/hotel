@@ -93,7 +93,7 @@ namespace Api.Services.Quartz
 
 			int hour = this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsTime.Hour;
 			int minutes = this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsTime.Minutes;
-			DateTime startDateTime = DateTime.Now.Date.Add(new TimeSpan(hour, minutes, 0));
+			DateTime startDateTime = Utils.GetCurrentLocalDateTime().Date.Add(new TimeSpan(hour, minutes, 0));
 
 			IJobDetail weatherNotificationsJob = JobBuilder.Create<WeatherNotificationsJob>()
 				.WithIdentity(ScheduleConstants.EventsNotificationsJobName + "_" + ScheduleConstants.WeatherNotificationsTriggerId, ScheduleConstants.WeatherNotificationsGroupName)
