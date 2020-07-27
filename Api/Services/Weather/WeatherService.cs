@@ -44,7 +44,7 @@ namespace Api.Services.Weather
 				HtmlNode windRow = tablebody.SelectNodes("tr")?.ElementAtOrDefault(4);//Fifth Row is the wind row
 				HtmlNode WindTableCellForTwelveOClock = windRow?.SelectNodes("td")?.ElementAtOrDefault(3); //Third column is the wind for 12:00 o clock
 				
-				string bofor = WindTableCellForTwelveOClock?.InnerText?.Split(' ')?.FirstOrDefault();
+				string bofor = WindTableCellForTwelveOClock?.InnerText?.Split('°').Last().Replace("Bf","").Trim();
 				
 				HtmlNode WindDirectionNode = WindTableCellForTwelveOClock?.SelectSingleNode("span");
 				
