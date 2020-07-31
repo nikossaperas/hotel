@@ -99,11 +99,11 @@ namespace Api
 
 			//In ASP.NET core, by default, static files are served from only the wwwroot folder. 
 			// This will add "ViewsAssets" as another valid static content location
-			//app.UseStaticFiles(new StaticFileOptions
-			//{		
-			//	FileProvider = new PhysicalFileProvider(Path.Combine(env.ContentRootPath, @"ViewsAssets")),
-			//	RequestPath = new PathString("/ViewsAssets")
-			//});
+			app.UseStaticFiles(new StaticFileOptions
+			{		
+				FileProvider = new PhysicalFileProvider(Path.Combine(env.ContentRootPath, @"ViewsAssets")),
+				RequestPath = new PathString("/ViewsAssets")
+			});
 		}
 	}
 }

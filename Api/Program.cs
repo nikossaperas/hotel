@@ -17,8 +17,8 @@ namespace Api
 			Host.CreateDefaultBuilder(args)
 			.ConfigureLogging(logging =>
 			{
-				logging.ClearProviders();
-				logging.AddConsole();
+				//logging.ClearProviders();
+				//logging.AddConsole();
 			})
 			.ConfigureWebHostDefaults(webBuilder =>
 			{
