@@ -7,10 +7,14 @@ using Api.Services.Quartz;
 using Api.Services.Weather;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using System.IO;
+using Microsoft.AspNetCore.Mvc;
 
 namespace Api
 {
@@ -26,14 +30,21 @@ namespace Api
 		// This method gets called by the runtime. Use this method to add services to the container.
 		public void ConfigureServices(IServiceCollection services)
 		{
-			services.AddControllers();
+			services.AddMvcCore(o => o.CacheProfiles.Add("ImagesCacheProfile", new CacheProfile
+			{
+				Duration = 10,
+				Location = ResponseCacheLocation.Any
 
+			})).AddRazorViewEngine();
+			
 			services.Configure<ApiConfiguration>(Configuration);
 
 			services.AddLogging(builder =>
 			{
 				builder.AddApplicationInsights(Configuration.GetSection("Settings:ApiSettings").GetValue(typeof(string), "ApplicationInsightsInstrumentationKey").ToString());
 			});
+
+			//services.AddResponseCaching();
 
 			services.AddSingleton(typeof(IQuartzScheduleService), typeof(QuartzScheduleService));
 			services.AddSingleton(typeof(IFileService), typeof(FileService));
@@ -50,7 +61,14 @@ namespace Api
 				app.UseDeveloperExceptionPage();
 			}
 
+			app.UseHttpsRedirection();
+			//app.UseResponseCaching();
 			app.UseRouting();
+
+			app.UseEndpoints(endpoints =>
+			{
+				endpoints.MapControllers();
+			});
 
 			//Initializing Dependency Resolver
 			AppDependencyResolver.Init(app.ApplicationServices);
@@ -70,15 +88,20 @@ namespace Api
 				//Initialize Quartz Service
 				IQuartzScheduleService quartzScheduleService = app.ApplicationServices.GetService<IQuartzScheduleService>();
 				await quartzScheduleService.Start();
-			
+
 				//Initialize Events File Service
 				IFileService fileService = app.ApplicationServices.GetService<IFileService>();
 				fileService.Start();
 			});
+
 			
-			app.UseEndpoints(endpoints =>
+
+			//In ASP.NET core, by default, static files are served from only the wwwroot folder. 
+			// This will add "ViewsAssets" as another valid static content location
+			app.UseStaticFiles(new StaticFileOptions
 			{
-				endpoints.MapControllers();
+				FileProvider = new PhysicalFileProvider(Path.Combine(Directory.GetCurrentDirectory(), @"ViewsAssets")),
+				RequestPath = new PathString("/ViewsAssets")
 			});
 		}
 	}
