@@ -19,12 +19,11 @@ namespace Api.Controllers
 		//http://localhost:65195/HouseImages/Landscape_Anthos_1/100/1200/800
 		[Route("HouseImages/{imageName}/{quality}/{width}/{height}")]
 		[HttpGet]
-		//[ResponseCache(VaryByQueryKeys = new []{ "imageName", "quality", "width", "height" }, CacheProfileName = "ImagesCacheProfile" )]
+		[ResponseCache(VaryByQueryKeys = new []{ "*" }, CacheProfileName = "ImagesCacheProfile" )]
 		public IActionResult GetHouseImage(string imageName, int quality, int width, int height)
 		{	
 			string contentRootPath = _webHostEnvironment.ContentRootPath;
-			string imagePath = Path.Combine(contentRootPath, "Images", "Hotel",imageName);
-			//var imagePath = System.Web.HttpContext.Current.Server.MapPath(string.Format("~/Images/Hotel/{0}/{1}.jpg", imageName));
+			string imagePath = Path.Combine(contentRootPath, "Images", "Hotel",imageName);			
 			byte[] result = GetImage(imagePath + ".jpg", width, height);
 			return File(result, "image/jpeg");		
 		}

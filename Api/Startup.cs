@@ -32,8 +32,9 @@ namespace Api
 		{
 			services.AddMvcCore(o => o.CacheProfiles.Add("ImagesCacheProfile", new CacheProfile
 			{
-				Duration = 10,
-				Location = ResponseCacheLocation.Any
+				//1 year cache
+				Duration = 525600,
+				Location = ResponseCacheLocation.Any		
 
 			})).AddRazorViewEngine();
 			
@@ -44,7 +45,7 @@ namespace Api
 				builder.AddApplicationInsights(Configuration.GetSection("Settings:ApiSettings").GetValue(typeof(string), "ApplicationInsightsInstrumentationKey").ToString());
 			});
 
-			//services.AddResponseCaching();
+			services.AddResponseCaching();
 
 			services.AddSingleton(typeof(IQuartzScheduleService), typeof(QuartzScheduleService));
 			services.AddSingleton(typeof(IFileService), typeof(FileService));
@@ -61,10 +62,12 @@ namespace Api
 				app.UseDeveloperExceptionPage();
 			}
 
-			app.UseHttpsRedirection();
-			//app.UseResponseCaching();
-			app.UseRouting();
+			app.UseResponseCaching();
 
+			app.UseHttpsRedirection();
+			
+			app.UseRouting();
+			
 			app.UseEndpoints(endpoints =>
 			{
 				endpoints.MapControllers();
@@ -92,17 +95,15 @@ namespace Api
 				//Initialize Events File Service
 				IFileService fileService = app.ApplicationServices.GetService<IFileService>();
 				fileService.Start();
-			});
-
-			
+			});			
 
 			//In ASP.NET core, by default, static files are served from only the wwwroot folder. 
 			// This will add "ViewsAssets" as another valid static content location
-			app.UseStaticFiles(new StaticFileOptions
-			{
-				FileProvider = new PhysicalFileProvider(Path.Combine(Directory.GetCurrentDirectory(), @"ViewsAssets")),
-				RequestPath = new PathString("/ViewsAssets")
-			});
+			//app.UseStaticFiles(new StaticFileOptions
+			//{		
+			//	FileProvider = new PhysicalFileProvider(Path.Combine(env.ContentRootPath, @"ViewsAssets")),
+			//	RequestPath = new PathString("/ViewsAssets")
+			//});
 		}
 	}
 }
