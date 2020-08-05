@@ -10,7 +10,7 @@ namespace Api.Services.Notifications
 	public interface IAzureNotificationsService
 	{
 		Task<bool> SendEventNotification(string from, string message, string id, string tag);
-		Task<bool> SendWeatherNotification(string from, string message, string tag);
+		Task<bool> SendWeatherNotification(string from, string message,string data,string tag);
 	}
 
 	public class AzureNotificationsService : IAzureNotificationsService
@@ -93,7 +93,7 @@ namespace Api.Services.Notifications
 			return iosOutcome && androidOutcome;
 		}
 
-		public async Task<bool> SendWeatherNotification(string from, string message, string tag)
+		public async Task<bool> SendWeatherNotification(string from, string message,string data,string tag)
 		{
 
 			NotificationOutcome iosResult = null;
@@ -107,7 +107,8 @@ namespace Api.Services.Notifications
 			{
 				var alert = "{\"aps\":{" +
 							"\"content-available\":1," +
-							"\"eventId\":-99," +
+							"\"eventId\":" + -99 + "," +
+							"\"data\":\"" + data + "\"," +
 							"\"alert\":\"" + message + "\"}}";
 
 				iosResult = await this.Hub.SendAppleNativeNotificationAsync(alert, tag);
@@ -131,6 +132,7 @@ namespace Api.Services.Notifications
 			{
 				var androidNotification = "{\"data\":{" +
 										  "\"eventId\":" + -99 + "," +
+										  "\"data\":\"" + data + "\"," +
 										  "\"alert\":\"" + message + "\"}}";
 				androidResult = await this.Hub.SendFcmNativeNotificationAsync(androidNotification, tag);
 				if (androidResult != null)

@@ -4,8 +4,10 @@ using HtmlAgilityPack;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Api.Helpers;
 
 namespace Api.Services.Weather
 {
@@ -23,7 +25,7 @@ namespace Api.Services.Weather
 
 		private IAzureNotificationsService AzureNotificationsService { get; set; }
 
-		public WeatherService(IAzureNotificationsService azureNotificationsService,IOptionsSnapshot<ApiConfiguration> applicationConfiguration, ILogger<WeatherService> logger)
+		public WeatherService(IAzureNotificationsService azureNotificationsService, IOptionsSnapshot<ApiConfiguration> applicationConfiguration, ILogger<WeatherService> logger)
 		{
 			ApiConfiguration = applicationConfiguration.Value;
 			Logger = logger;
@@ -34,32 +36,28 @@ namespace Api.Services.Weather
 		{
 			try
 			{
-				string weatherLink = "https://freemeteo.gr/kairos/mukonos/oriaia-provlepsi/simera/?gid=257056&language=greek&country=greece";
+				string todayNotificationMessage = GetTodaysNotificationMessage("https://freemeteo.gr/kairos/mukonos/oriaia-provlepsi/simera/?gid=257056&language=greek&country=greece", out string windDirection);
 
-				HtmlWeb web = new HtmlWeb();
-				HtmlDocument document = web.Load(weatherLink);
-
-				HtmlNode wrapperNode = document.DocumentNode.SelectSingleNode("//div[@class ='today table']");
-				HtmlNode tablebody = wrapperNode?.SelectSingleNode("//table/tbody");
-				HtmlNode windRow = tablebody.SelectNodes("tr")?.ElementAtOrDefault(4);//Fifth Row is the wind row
-				HtmlNode WindTableCellForTwelveOClock = windRow?.SelectNodes("td")?.ElementAtOrDefault(3); //Third column is the wind for 12:00 o clock
-				
-				string bofor = WindTableCellForTwelveOClock?.InnerText?.Split('°').Last().Replace("Bf","").Trim();
-				
-				HtmlNode WindDirectionNode = WindTableCellForTwelveOClock?.SelectSingleNode("span");
-				
-				string windDirection = WindDirectionNode.Attributes.FirstOrDefault(a => a.Name == "class")?.Value?.Split(' ')?.LastOrDefault();
-
-				if ((!int.TryParse(bofor, out int boforValue)) || boforValue == 0 || !ValidWindDirections.Contains(windDirection))
+				if (string.IsNullOrEmpty(todayNotificationMessage))
 					return;
 
-				string notifiactionMessage = NotifyForTadaysWeather(boforValue, windDirection);
+				string todayTemperature = GetTemprature("https://freemeteo.gr/kairos/mukonos/oriaia-provlepsi/simera/?gid=257056&language=greek&country=greece");
+				string tomorrowsTemperature = GetTemprature("https://freemeteo.gr/kairos/mukonos/oriaia-provlepsi/aurio/?gid=257056&language=greek&country=greece");
+				string dayTwoTemperature = GetNextDayTemperature("https://freemeteo.gr/kairos/mukonos/imerisia-provlepsi/day2/?gid=257056&language=greek&country=greece");
+				string dayThreeTemperature = GetNextDayTemperature("https://freemeteo.gr/kairos/mukonos/imerisia-provlepsi/day3/?gid=257056&language=greek&country=greece");
+				string dayFourTemperature = GetNextDayTemperature("https://freemeteo.gr/kairos/mukonos/imerisia-provlepsi/day4/?gid=257056&language=greek&country=greece");
+				string dayFiveTemperature = GetNextDayTemperature("https://freemeteo.gr/kairos/mukonos/imerisia-provlepsi/day5/?gid=257056&language=greek&country=greece");
 
-				if (!string.IsNullOrEmpty(notifiactionMessage))
-				{
-					//Sending tag null to include everyone!
-					await this.AzureNotificationsService.SendWeatherNotification(this.ApiConfiguration.Settings.NotificationResources.NotificationFrom,notifiactionMessage,null);
-				}
+				List<string> weekTemperatures = new List<string> { todayTemperature, tomorrowsTemperature, dayTwoTemperature, dayThreeTemperature, dayFourTemperature, dayFiveTemperature };
+
+				string weekTemperaturesString = string.Join('-', weekTemperatures);
+
+				string notificationDate = Utils.GetGreeceLocalDateTime().ToString("dd/MM/yyyy");
+
+				string data = $"{weekTemperaturesString}${windDirection}${notificationDate}";
+
+				//Sending tag null to include everyone!
+				await this.AzureNotificationsService.SendWeatherNotification(this.ApiConfiguration.Settings.NotificationResources.NotificationFrom, todayNotificationMessage, data, null);
 			}
 			catch (Exception ex)
 			{
@@ -69,47 +67,103 @@ namespace Api.Services.Weather
 			await Task.CompletedTask;
 		}
 
-		private string NotifyForTadaysWeather(int bofor, string windDirection)
+		private string GetNextDayTemperature(string weatherLink)
 		{
+			HtmlWeb web = new HtmlWeb();
+			HtmlDocument document = web.Load(weatherLink);
+
+			HtmlNode wrapperNode = document.DocumentNode.SelectSingleNode("//div[@class ='today clearfix']");
+			HtmlNode tempColumn = wrapperNode.SelectNodes("a")?.ElementAtOrDefault(2);//Second Row is the temperature row
+			HtmlNode TemperatureSpanForTwelveOClock = tempColumn?.SelectNodes("span")?.ElementAtOrDefault(2).SelectSingleNode("strong");
+
+			var dayTwoTemperature = TemperatureSpanForTwelveOClock.InnerText.Replace("°C", "").Trim(); ;
+
+			return dayTwoTemperature;
+		}
+
+		private string GetTemprature(string weatherLink)
+		{
+			HtmlWeb web = new HtmlWeb();
+			HtmlDocument document = web.Load(weatherLink);
+
+			HtmlNode wrapperNode = document.DocumentNode.SelectSingleNode("//div[@class ='today table']");
+			HtmlNode tablebody = wrapperNode?.SelectSingleNode("//table/tbody");
+			HtmlNode windRow = tablebody.SelectNodes("tr")?.ElementAtOrDefault(2);//Second Row is the temperature row
+			HtmlNode TemperatureTableCellForTwelveOClock = windRow?.SelectNodes("td")?.ElementAtOrDefault(3); //Third column is the wind for 12:00 o clock
+
+			string temperature = TemperatureTableCellForTwelveOClock?.InnerText?.Replace("°C", "").Trim();
+
+			if (!int.TryParse(temperature, out int temperatureValue))
+				return null;
+
+			return temperatureValue.ToString();
+		}
+
+		private string GetTodaysNotificationMessage(string weatherLink, out string windDirection)
+		{
+			HtmlWeb web = new HtmlWeb();
+			HtmlDocument document = web.Load(weatherLink);
+
+			HtmlNode wrapperNode = document.DocumentNode.SelectSingleNode("//div[@class ='today table']");
+			HtmlNode tablebody = wrapperNode?.SelectSingleNode("//table/tbody");
+			HtmlNode windRow = tablebody.SelectNodes("tr")?.ElementAtOrDefault(4);//Fifth Row is the wind row
+			HtmlNode WindTableCellForTwelveOClock = windRow?.SelectNodes("td")?.ElementAtOrDefault(3); //Third column is the wind for 12:00 o clock
+
+			string bofor = WindTableCellForTwelveOClock?.InnerText?.Split('°').Last().Replace("Bf", "").Trim();
+
+			HtmlNode WindDirectionNode = WindTableCellForTwelveOClock?.SelectSingleNode("span");
+
+			windDirection = WindDirectionNode.Attributes.FirstOrDefault(a => a.Name == "class")?.Value?.Split(' ')?.LastOrDefault();
+
+			if ((!int.TryParse(bofor, out int boforValue)) || boforValue == 0 || !ValidWindDirections.Contains(windDirection))
+				return null;
+
+			return GetTodaysNotificationMessageBasedOnWind(windDirection);
+		}
+
+		private string GetTodaysNotificationMessageBasedOnWind(string windDirection)
+		{
+			var templateMessage = "Planing to go the beach? The wind is {0} today in Mykonos, the beaches suggested are ";
+
 			switch (windDirection)
 			{
 				case "n":
 					{
-						return "Planing to go the beach? The wind is north today in Mykonos, the beaches suggested is Ornos and Xoulakia!";						
+						return string.Format(templateMessage, "north");
 					}
 				case "nnw":
 					{
-						return "Planing to go the beach? The wind is north today in Mykonos, the beaches suggested is Ornos and Xoulakia!";
+						return string.Format(templateMessage, "north west");
 					}
 				case "w":
 					{
-						return "Planing to go the beach? The wind is west today in Mykonos, the beaches suggested is Ornos and Xoulakia!";
+						return string.Format(templateMessage, "west");
 					}
 				case "ssw":
 					{
-						return "Planing to go the beach? The wind is south today in Mykonos, the beaches suggested is Ornos and Xoulakia!";
+						return string.Format(templateMessage, "south west");
 					}
 				case "s":
 					{
-						return "Planing to go the beach? The wind is south today in Mykonos, the beaches suggested is Ornos and Xoulakia!";
+						return string.Format(templateMessage, "south");
 					}
 				case "sse":
 					{
-						return "Planing to go the beach? The wind is south today in Mykonos, the beaches suggested is Ornos and Xoulakia!";
+						return string.Format(templateMessage, "south east");
 					}
 				case "e":
 					{
-						return "Planing to go the beach? The wind is east today in Mykonos, the beaches suggested is Ornos and Xoulakia!";
+						return string.Format(templateMessage, "east");
 					}
 				case "nne":
 					{
-						return "Planing to go the beach? The wind is north today in Mykonos, the beaches suggested is Ornos and Xoulakia!";
+						return string.Format(templateMessage, "north east");
 					}
 				default:
 					{
 						return null;
 					}
-			}			
+			}
 		}
 	}
 }
