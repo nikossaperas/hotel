@@ -18,7 +18,7 @@ namespace Api.Services.Weather
 
 	public class WeatherService : IWeatherService
 	{
-		private static string[] ValidWindDirections = new[] { "n", "nnw", "w", "ssw", "s", "sse", "e", "nne" };
+		private static string[] ValidWindDirections = new[] { "n", "nnw","nw", "w", "ssw","sw" ,"s", "sse","se" ,"e", "nne","ne" };
 		private ApiConfiguration ApiConfiguration { get; set; }
 
 		private ILogger<WeatherService> Logger { get; set; }
@@ -123,7 +123,7 @@ namespace Api.Services.Weather
 
 		private string GetTodaysNotificationMessageBasedOnWind(string windDirection)
 		{
-			var templateMessage = "Planing to go the beach? The wind is {0} today in Mykonos, the beaches suggested are ";
+			var templateMessage = "Planing to go the beach? The wind is {0} today in Mykonos, allow us to suggest some beaches! ";
 
 			switch (windDirection)
 			{
@@ -132,9 +132,13 @@ namespace Api.Services.Weather
 						return string.Format(templateMessage, "north");
 					}
 				case "nnw":
-					{
-						return string.Format(templateMessage, "north west");
-					}
+				{
+					return string.Format(templateMessage, "north west");
+				}
+				case "nw":
+				{
+					return string.Format(templateMessage, "north west");
+				}
 				case "w":
 					{
 						return string.Format(templateMessage, "west");
@@ -143,6 +147,10 @@ namespace Api.Services.Weather
 					{
 						return string.Format(templateMessage, "south west");
 					}
+				case "sw":
+				{
+					return string.Format(templateMessage, "south west");
+				}
 				case "s":
 					{
 						return string.Format(templateMessage, "south");
@@ -151,6 +159,10 @@ namespace Api.Services.Weather
 					{
 						return string.Format(templateMessage, "south east");
 					}
+				case "se":
+				{
+					return string.Format(templateMessage, "south east");
+				}
 				case "e":
 					{
 						return string.Format(templateMessage, "east");
@@ -159,6 +171,10 @@ namespace Api.Services.Weather
 					{
 						return string.Format(templateMessage, "north east");
 					}
+				case "ne":
+				{
+					return string.Format(templateMessage, "north east");
+				}
 				default:
 					{
 						return null;
