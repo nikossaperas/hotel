@@ -42,7 +42,7 @@ namespace Api.Services.HttpRequest
 
 				if (!(resultsResponse.StatusCode == System.Net.HttpStatusCode.Accepted || resultsResponse.StatusCode == System.Net.HttpStatusCode.OK))
 				{
-					this.Logger.LogError($"Push Meal Menu Version to Firebase failed - invalid Status Code - Result Status Code:{resultsResponse.StatusCode}");
+					this.Logger.LogError($"Patch to Firebase failed - invalid Status Code - Result Status Code:{resultsResponse.StatusCode}");
 					operationResult = false;
 				}
 
