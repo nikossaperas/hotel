@@ -14,6 +14,8 @@ using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using System.IO;
+using Api.Services.HttpRequest;
+using Api.Services.Polly;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Api
@@ -52,6 +54,8 @@ namespace Api
 			services.AddTransient(typeof(IEventsService), typeof(EventsService));
 			services.AddTransient(typeof(IAzureNotificationsService), typeof(AzureNotificationsService));
 			services.AddTransient(typeof(IWeatherService), typeof(WeatherService));
+			services.AddScoped(typeof(IPollyService), typeof(PollyService));
+			services.AddTransient(typeof(IHttpRequestService), typeof(HttpRequestService));
 		}
 
 		// This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
