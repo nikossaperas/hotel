@@ -1,18 +1,13 @@
 ﻿using System;
 using System.Threading.Tasks;
 using Api.Configuration;
+using Api.Interfaces;
 using Microsoft.Azure.NotificationHubs;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
 namespace Api.Services.Notifications
 {
-	public interface IAzureNotificationsService
-	{
-		Task<bool> SendEventNotification(string from, string message, string id, string tag);
-		Task<bool> SendWeatherNotification(string from, string message,string data,string tag);
-	}
-
 	public class AzureNotificationsService : IAzureNotificationsService
 	{
 		//https://docs.microsoft.com/en-us/azure/notification-hubs/notification-hubs-aspnet-backend-windows-dotnet-wns-notification
@@ -38,9 +33,6 @@ namespace Api.Services.Notifications
 
 		public async Task<bool> SendEventNotification(string from, string message, string id, string tag)
 		{
-			NotificationOutcome iosResult = null;
-			NotificationOutcome androidResult = null;
-
 			bool iosOutcome = false;
 			bool androidOutcome = false;
 
@@ -52,7 +44,7 @@ namespace Api.Services.Notifications
 							"\"eventId\":" + id + "," +
 							"\"alert\":\"" + message + "\"}}";
 
-				iosResult = await this.Hub.SendAppleNativeNotificationAsync(alert, tag);
+				var iosResult = await this.Hub.SendAppleNativeNotificationAsync(alert, tag);
 
 				if (iosResult != null)
 				{
@@ -75,7 +67,7 @@ namespace Api.Services.Notifications
 										  "\"eventId\":" + id + "," +
 										  "\"alert\":\"" + message + "\"}}";
 
-				androidResult = await this.Hub.SendFcmNativeNotificationAsync(androidNotification, tag);
+				var androidResult = await this.Hub.SendFcmNativeNotificationAsync(androidNotification, tag);
 				if (androidResult != null)
 				{
 					if (!(androidResult.State == NotificationOutcomeState.Abandoned ||
@@ -93,12 +85,8 @@ namespace Api.Services.Notifications
 			return iosOutcome && androidOutcome;
 		}
 
-		public async Task<bool> SendWeatherNotification(string from, string message,string data,string tag)
+		public async Task<bool> SendWeatherNotification(string from, string message, string data, string tag)
 		{
-
-			NotificationOutcome iosResult = null;
-			NotificationOutcome androidResult = null;
-
 			bool iosOutcome = false;
 			bool androidOutcome = false;
 
@@ -111,7 +99,7 @@ namespace Api.Services.Notifications
 							"\"data\":\"" + data + "\"," +
 							"\"alert\":\"" + message + "\"}}";
 
-				iosResult = await this.Hub.SendAppleNativeNotificationAsync(alert, tag);
+				var iosResult = await this.Hub.SendAppleNativeNotificationAsync(alert, tag);
 
 				if (iosResult != null)
 				{
@@ -134,7 +122,7 @@ namespace Api.Services.Notifications
 										  "\"eventId\":" + -99 + "," +
 										  "\"data\":\"" + data + "\"," +
 										  "\"alert\":\"" + message + "\"}}";
-				androidResult = await this.Hub.SendFcmNativeNotificationAsync(androidNotification, tag);
+				var androidResult = await this.Hub.SendFcmNativeNotificationAsync(androidNotification, tag);
 				if (androidResult != null)
 				{
 					if (!(androidResult.State == NotificationOutcomeState.Abandoned ||

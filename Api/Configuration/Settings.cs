@@ -1,4 +1,6 @@
-﻿namespace Api.Configuration
+﻿using System;
+
+namespace Api.Configuration
 {
 	public class Settings
 	{
@@ -33,10 +35,16 @@
 		public ApiSettings()
 		{
 			this.EventsNotificationsTime = new EventsNotificationsTime();
+			this.WeatherNotificationsTime = new WeatherNotificationsTime();
 		}
 
 		public EventsNotificationsTime EventsNotificationsTime { get; set; }
 		public WeatherNotificationsTime WeatherNotificationsTime { get; set; }
+		public string BeachBarConnectionString { get; set; }
+		public int PollyRetryCount { get; set; }
+		public string PollyMaxRetryDurationInSeconds { get; set; }
+		public int[] PollyMaxRetryDurationInSecondsArray { get { return Array.ConvertAll(PollyMaxRetryDurationInSeconds.Split(','), int.Parse); } }
+
 	}
 
 	public class EventsNotificationsTime

@@ -1,18 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using Api.Interfaces;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Logging;
 
 namespace Api.Services.Files
 {
-	public interface IFileService
-	{
-		void Start();
-
-		string GetEventFileContents();
-	}
-
 	public class FileService : IFileService
 	{
 		private IWebHostEnvironment WebHostEnvironment { get; set; }
