@@ -129,8 +129,9 @@ namespace Api.Services.Quartz
 
 			int hour = 23;
 			int minutes = 59;
+			int seconds = 59;
 
-			var greeceStartDateTime = Utils.GetGreeceLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
+			var greeceStartDateTime = Utils.GetGreeceLocalDateTime().Date.AddHours(hour).AddMinutes(minutes).AddSeconds(seconds);
 			var startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
 
 			IJobDetail weatherNotificationsJob = JobBuilder.Create<BasicServicesRequestsCleanUpJob>()

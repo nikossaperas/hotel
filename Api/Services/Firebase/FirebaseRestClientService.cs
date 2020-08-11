@@ -44,7 +44,7 @@ namespace Api.Services.Firebase
 
 			this.Logger = logger;
 
-		 this.RequestsArchiveTemplatePath = contentRootPath + "\\RequestsArcvives\\{0}\\{1}.txt";
+			this.RequestsArchiveTemplatePath = contentRootPath + "\\RequestsArcvives\\{0}\\{1}.txt";
 
 		}
 
