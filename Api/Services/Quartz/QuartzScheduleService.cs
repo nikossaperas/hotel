@@ -7,6 +7,7 @@ using Api.Interfaces;
 using Framework.Helpers;
 using Framework.Models;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Quartz;
 using Quartz.Impl;
@@ -145,7 +146,7 @@ namespace Api.Services.Quartz
 
 			ITrigger jobTrigger = TriggerBuilder.Create()
 				.WithIdentity(ScheduleConstants.BasicServiceRequestsCleanUpTriggerId, ScheduleConstants.BasicServiceRequestsCleanUpGroupName)
-				.StartAt(startDateTime)
+				.StartAt(startDateTime)				
 				.WithSchedule(everyDaySchedule)
 				.Build();
 
@@ -230,6 +231,10 @@ namespace Api.Services.Quartz
 				{
 					using (var scope = AppDependencyResolver.Current.GetScope())
 					{
+						ILogger<WeatherNotificationsJob> logger = scope.ServiceProvider.GetService<ILogger<WeatherNotificationsJob>>();
+
+						logger.LogInformation("Weather Notification job triggered..");
+
 						IWeatherService eventsService = scope.ServiceProvider.GetService<IWeatherService>();
 						await eventsService.NotifyForTodaysWeather();
 					}

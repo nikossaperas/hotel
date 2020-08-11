@@ -56,7 +56,7 @@ namespace Api
 			services.AddTransient(typeof(IEventsService), typeof(EventsService));
 			services.AddTransient(typeof(IAzureNotificationsService), typeof(AzureNotificationsService));
 			services.AddTransient(typeof(IWeatherService), typeof(WeatherService));
-			services.AddScoped(typeof(IPollyService), typeof(PollyService));
+			services.AddTransient(typeof(IPollyService), typeof(PollyService));
 			services.AddTransient(typeof(IHttpRequestService), typeof(HttpRequestService));
 			services.AddTransient(typeof(IFirebaseRestClientService), typeof(FirebaseRestClientService));
 		}

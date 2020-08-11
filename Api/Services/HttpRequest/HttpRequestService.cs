@@ -1,6 +1,5 @@
 ﻿using Api.Configuration;
 using Api.Interfaces;
-using Api.Services.Polly;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using System;
@@ -10,8 +9,6 @@ using System.Threading.Tasks;
 
 namespace Api.Services.HttpRequest
 {
-	
-
 	public class HttpRequestService : IHttpRequestService
 	{
 		private HttpClient HttpClient { get; set; }
@@ -55,13 +52,13 @@ namespace Api.Services.HttpRequest
 			return operationResult;
 		}
 
-		public async Task<string> GetAsync(string url,string accessToken = null)
+		public async Task<string> GetAsync(string url)
 		{
 			string operationResult = null;
 
 			await this.PollyService.RetryControl<Exception>(async (context) =>
 			{
-				var request = new HttpRequestMessage(new HttpMethod(HTTPMethod.GET.ToString()), accessToken == null ? url : $"{url + accessToken}");
+				var request = new HttpRequestMessage(new HttpMethod(HTTPMethod.GET.ToString()),url);
 				
 				var resultsResponse = await this.HttpClient.SendAsync(request);
 
@@ -81,13 +78,13 @@ namespace Api.Services.HttpRequest
 			return operationResult;
 		}
 	
-	    public async Task<bool> DeleteAsync(string url, string accessToken = null)
+	    public async Task<bool> DeleteAsync(string url)
 		{
 			bool operationResult = false;
 
 			await this.PollyService.RetryControl<Exception>(async (context) =>
 			{
-				var request = new HttpRequestMessage(new HttpMethod(HTTPMethod.DELETE.ToString()), accessToken == null ? url : $"{url + accessToken}");
+				var request = new HttpRequestMessage(new HttpMethod(HTTPMethod.DELETE.ToString()),url);
 				
 				var resultsResponse = await this.HttpClient.SendAsync(request);
 

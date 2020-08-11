@@ -1,6 +1,5 @@
 ﻿using Api.Configuration;
 using Api.Interfaces;
-using Api.Services.HttpRequest;
 using Framework.Helpers;
 using Framework.Interfaces;
 using Google.Apis.Auth.OAuth2;
@@ -55,7 +54,7 @@ namespace Api.Services.Firebase
 			{
 				string accessToken = await this.Credential.GetAccessTokenForRequestAsync();
 
-				string operationResult = await this.HttpRequestService.GetAsync(Utils.GetFirebaseCollectionPath<T>(), accessToken);
+				string operationResult = await this.HttpRequestService.GetAsync(Utils.GetFirebaseCollectionPath<T>(accessToken));
 
 				Dictionary<string, T> entriesDictionary = operationResult != null ? JsonConvert.DeserializeObject<Dictionary<string, T>>(operationResult) : null;
 
@@ -111,7 +110,7 @@ namespace Api.Services.Firebase
 
 			try
 			{				
-				await this.HttpRequestService.DeleteAsync(Utils.GetFirebaseCollectionItemPath(entry), accessToken);
+				await this.HttpRequestService.DeleteAsync(Utils.GetFirebaseCollectionItemPath(entry, accessToken));
 			}
 			catch(Exception ex)
 			{

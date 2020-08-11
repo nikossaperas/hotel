@@ -173,7 +173,11 @@ namespace Api.Services.Polly
 		private async Task<TResult> ExecuteAsync<TResult>(Func<Context, Task<TResult>> onRetry, IDictionary<string, object> contextData = null)
 		{
 			if (Policies.Count == 1)
-				return await Policies[0].ExecuteAsync(() => onRetry(null));
+			{
+				var r =  await Policies[0].ExecuteAsync(() => onRetry(null));
+				Policies.Clear();
+				return r;
+			}
 
 			var policyWrap = Policy.WrapAsync(Policies.ToArray());
 			var res = await policyWrap.ExecuteAsync((context) => onRetry(context), contextData);
@@ -186,7 +190,11 @@ namespace Api.Services.Polly
 		private async Task<PolicyResult<TResult>> ExecuteAndCaptureAsync<TResult>(Func<Context, Task<TResult>> onRetry, IDictionary<string, object> contextData = null)
 		{
 			if (Policies.Count == 1)
-				return await Policies[0].ExecuteAndCaptureAsync(() => onRetry(null));
+			{
+				var r = await Policies[0].ExecuteAndCaptureAsync(() => onRetry(null));
+				Policies.Clear();
+				return r;
+			}	
 
 			var policyWrap = Policy.WrapAsync(Policies.ToArray());
 			var res = await policyWrap.ExecuteAndCaptureAsync((context) => onRetry(context), contextData);

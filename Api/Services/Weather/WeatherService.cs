@@ -54,6 +54,8 @@ namespace Api.Services.Weather
 				string data = $"{weekTemperaturesString}${windDirection}${notificationDate}";
 
 				//Sending tag null to include everyone!
+				this.Logger.LogInformation($"Sending wether notification on {Utils.GetGreeceLocalDateTime():dd/MM/yyyy HH:mm} to everyone");
+
 				await this.AzureNotificationsService.SendWeatherNotification(this.ApiConfiguration.Settings.NotificationResources.NotificationFrom, todayNotificationMessage, data, null);
 			}
 			catch (Exception ex)

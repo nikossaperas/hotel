@@ -30,30 +30,30 @@ namespace Framework.Helpers
 			return TimeZoneInfo.FindSystemTimeZoneById("GTB Standard Time");
 		}
 
-		public static string GetFirebaseCollectionPath<T>() where T : IRequestModel
+		public static string GetFirebaseCollectionPath<T>(string accessToken) where T : IRequestModel
 		{
 			if (typeof(T) == typeof(TransferRequestModel))
 			{
-				return $"https://{FirebaseApplicationName}/TransferRequests.json?access_token={0}";
+				return $"https://{FirebaseApplicationName}/TransferRequests.json?access_token={accessToken}";
 			}
 			else if (typeof(T) == typeof(DoNotDisturbRequest))
 			{
-				return $"https://{FirebaseApplicationName}/DoNotDisturbRequests.json?access_token={0}";
+				return $"https://{FirebaseApplicationName}/DoNotDisturbRequests.json?access_token={accessToken}";
 			}
 			return null;
 		}
 
-		public static string GetFirebaseCollectionItemPath<T>(T requestmodel) where T : IRequestModel
+		public static string GetFirebaseCollectionItemPath<T>(T requestmodel, string accessToken) where T : IRequestModel
 		{
 			switch (requestmodel)
 			{
 				case TransferRequestModel transferRequest:
 					{
-						return $"https://{FirebaseApplicationName}/TransferRequests/{requestmodel.Key}.json?access_token={0}";
+						return $"https://{FirebaseApplicationName}/TransferRequests/{requestmodel.Key}.json?access_token={accessToken}";
 					}
 				case DoNotDisturbRequest doNotDisturbRequest:
 					{
-						return $"https://{FirebaseApplicationName}/DoNotDisturbRequests/{requestmodel.Key}.json?access_token={0}";
+						return $"https://{FirebaseApplicationName}/DoNotDisturbRequests/{requestmodel.Key}.json?access_token={accessToken}";
 					}
 				default:
 					return null;
