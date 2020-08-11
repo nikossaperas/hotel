@@ -18,6 +18,7 @@ using Api.Services.HttpRequest;
 using Api.Services.Polly;
 using Microsoft.AspNetCore.Mvc;
 using Api.Interfaces;
+using Api.Services.Firebase;
 
 namespace Api
 {
@@ -57,6 +58,7 @@ namespace Api
 			services.AddTransient(typeof(IWeatherService), typeof(WeatherService));
 			services.AddScoped(typeof(IPollyService), typeof(PollyService));
 			services.AddTransient(typeof(IHttpRequestService), typeof(HttpRequestService));
+			services.AddTransient(typeof(IFirebaseRestClientService), typeof(FirebaseRestClientService));
 		}
 
 		// This method gets called by the runtime. Use this method to configure the HTTP request pipeline.

@@ -144,7 +144,7 @@ namespace Api.Services.Quartz
 				.WithMisfireHandlingInstructionFireNow();
 
 			ITrigger jobTrigger = TriggerBuilder.Create()
-				.WithIdentity(ScheduleConstants.WeatherNotificationsTriggerId, ScheduleConstants.WeatherNotificationsGroupName)
+				.WithIdentity(ScheduleConstants.BasicServiceRequestsCleanUpTriggerId, ScheduleConstants.BasicServiceRequestsCleanUpGroupName)
 				.StartAt(startDateTime)
 				.WithSchedule(everyDaySchedule)
 				.Build();
@@ -163,6 +163,7 @@ namespace Api.Services.Quartz
 
 			await AddEventsNotificationsScheduleToQuartz();
 			await AddWeatherNotificationsScheduleToQuartz();
+			await AddBasicServicesCleanUpScheduleToQuartz();
 		}
 
 		public void Shutdown()

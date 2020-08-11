@@ -61,7 +61,7 @@ namespace Api.Services.Firebase
 
 				if (entriesDictionary == null || entriesDictionary?.Count() == 0)
 				{
-					this.Logger.LogInformation($"{nameof(ClearBasicServiceRequests)} for {nameof(T)} had no requests");
+					this.Logger.LogInformation($"{nameof(ClearBasicServiceRequests)} for {typeof(T).Name} had no requests");
 					return;
 				}
 
@@ -101,11 +101,11 @@ namespace Api.Services.Firebase
 		{
 			try
 			{
-				File.WriteAllText(string.Format(this.RequestsArchiveTemplatePath,nameof(T),entry.Key), JsonConvert.SerializeObject(entry));
+				File.WriteAllText(string.Format(this.RequestsArchiveTemplatePath, typeof(T).Name, entry.Key), JsonConvert.SerializeObject(entry));
 			}
 			catch (Exception ex)
 			{
-				this.Logger.LogError(ex, $"Unable to archive {nameof(T)} requests");
+				this.Logger.LogError(ex, $"Unable to archive { typeof(T).Name} requests");
 				return;
 			}
 
@@ -115,7 +115,7 @@ namespace Api.Services.Firebase
 			}
 			catch(Exception ex)
 			{
-				this.Logger.LogError(ex,$"Unable to delete {nameof(T)} requests");
+				this.Logger.LogError(ex,$"Unable to delete { typeof(T).Name} requests");
 			}
 		}
 
