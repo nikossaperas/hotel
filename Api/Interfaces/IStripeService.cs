@@ -4,6 +4,6 @@ namespace Api.Interfaces
 {
 	public interface IStripeService
 	{
-		Task<bool> SubmitPayment(string requestKey, string requestType, string installationId, string paymentId);
+		Task<bool> SubmitPayment(string requestKey, string requestType, string installationId, string paymentId,string userfirebasetoken);
 	}
 }

@@ -1,5 +1,7 @@
 ﻿using Api.Interfaces;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using System;
 using System.Threading.Tasks;
 
 namespace Api.Controllers
@@ -18,12 +20,21 @@ namespace Api.Controllers
 		//[RequireHttps]
 		public async Task<IActionResult> SubmitPayment(string requestKey, string requestType, string installationId, string paymentId)
 		{
- 			bool submitPaymentResult = await this.StripeService.SubmitPayment(requestKey, requestType, installationId, paymentId);
-
-			return new ContentResult
+			try
 			{
-				Content = submitPaymentResult.ToString()
-			};			
+				Microsoft.Extensions.Primitives.StringValues userfirebasetoken = Request.Headers["FirebaseUserToken"];
+
+				bool submitPaymentResult = await this.StripeService.SubmitPayment(requestKey, requestType, installationId, paymentId, userfirebasetoken);
+
+				return new ContentResult
+				{
+					Content = submitPaymentResult.ToString()
+				};
+			}
+			catch(Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}		
 		}
 	}
 }

@@ -10,14 +10,23 @@ namespace Api.Configuration
 
 		public NotificationResources NotificationResources { get; set; }
 
+		public FirebaseSettings FirebaseSettings { get; set; }
+
 		public Settings()
 		{
 			this.ApiSettings = new ApiSettings();
 			this.AzureNotificationsHubSettings = new AzureNotificationsHubSettings();
 			this.NotificationResources = new NotificationResources();
+			this.FirebaseSettings = new FirebaseSettings();
 		}
 	}
 	
+	public class FirebaseSettings
+	{
+		public string AuthEmail { get; set; }
+		public string AuthPassword { get; set; }
+	}
+
 	public class AzureNotificationsHubSettings
 	{
 		public string FullSharedAccessConnectionString { get; set; }

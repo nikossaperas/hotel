@@ -59,8 +59,12 @@ namespace Framework.Helpers
 					}
 				default:
 					return null;
-
 			}
+		}
+
+		public static string GetFirebaseCollectionItemPathWithAuthToken(string requestType,string requestKey,string authtoken)
+		{
+			return $"https://{FirebaseApplicationName}/{requestType}/{requestKey}.json?access_token={authtoken}";
 		}
 	}
 }

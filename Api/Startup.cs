@@ -61,6 +61,7 @@ namespace Api
 			services.AddTransient(typeof(IHttpRequestService), typeof(HttpRequestService));
 			services.AddTransient(typeof(IFirebaseRestClientService), typeof(FirebaseRestClientService));
 			services.AddScoped(typeof(IStripeService), typeof(StripeService));
+			services.AddSingleton(typeof(IFirebaseAuthService), typeof(FirebaseAuthService));			
 		}
 
 		// This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
@@ -104,6 +105,10 @@ namespace Api
 				//Initialize Events File Service
 				IFileService fileService = app.ApplicationServices.GetService<IFileService>();
 				fileService.Start();
+
+				//Initialize FirebaseAuth Service
+				IFirebaseAuthService firebaseAuthService = app.ApplicationServices.GetService<IFirebaseAuthService>();
+				firebaseAuthService.Start();
 			});			
 
 			//In ASP.NET core, by default, static files are served from only the wwwroot folder. 
