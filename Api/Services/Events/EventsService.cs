@@ -2,21 +2,16 @@
 using System.Linq;
 using System.Threading.Tasks;
 using Api.Configuration;
-using Api.Helpers;
-using Api.Models;
-using Api.Services.Files;
+using Api.Interfaces;
 using Api.Services.Notifications;
+using Framework.Helpers;
+using Framework.Models;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Newtonsoft.Json;
 
 namespace Api.Services.Events
 {
-	public interface IEventsService
-	{
-		Task NotifyForTodayEvents();
-	}
-
 	public class EventsService : IEventsService
 	{
 		private IAzureNotificationsService AzureNotificationsService { get; set; }
@@ -38,7 +33,7 @@ namespace Api.Services.Events
 			{
 				string eventsFileContents = this.FileService.GetEventFileContents();
 
-				Models.Events events = JsonConvert.DeserializeObject<Models.Events>(eventsFileContents);
+				Framework.Models.Events events = JsonConvert.DeserializeObject<Framework.Models.Events>(eventsFileContents);
 
 				DateTime localDateTime = Utils.GetGreeceLocalDateTime();
 

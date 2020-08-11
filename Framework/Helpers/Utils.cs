@@ -1,8 +1,8 @@
-﻿using Api.Interfaces;
-using Api.Models;
+﻿using Framework.Interfaces;
+using Framework.Models;
 using System;
 
-namespace Api.Helpers
+namespace Framework.Helpers
 {
 	public static class Utils
 	{

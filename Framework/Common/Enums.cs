@@ -1,4 +1,5 @@
-﻿namespace Api.Common
+﻿
+namespace Framework.Common
 {
 	public static class Enums
 	{

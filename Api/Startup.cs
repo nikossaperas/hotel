@@ -17,6 +17,7 @@ using System.IO;
 using Api.Services.HttpRequest;
 using Api.Services.Polly;
 using Microsoft.AspNetCore.Mvc;
+using Api.Interfaces;
 
 namespace Api
 {

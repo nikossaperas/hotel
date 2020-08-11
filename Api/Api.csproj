@@ -28,5 +28,9 @@
     <Folder Include="RequestsArcvives\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Framework\Framework.csproj" />
+  </ItemGroup>
+
 
 </Project>

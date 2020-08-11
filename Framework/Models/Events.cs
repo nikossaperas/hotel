@@ -1,4 +1,4 @@
-﻿namespace Api.Models
+﻿namespace Framework.Models
 {
 	public class Events
 	{

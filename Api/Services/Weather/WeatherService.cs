@@ -1,5 +1,6 @@
 ﻿using Api.Configuration;
-using Api.Services.Notifications;
+using Api.Interfaces;
+using Framework.Helpers;
 using HtmlAgilityPack;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -7,14 +8,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Api.Helpers;
 
 namespace Api.Services.Weather
 {
-	public interface IWeatherService
-	{
-		Task NotifyForTodaysWeather();
-	}
+	
 
 	public class WeatherService : IWeatherService
 	{

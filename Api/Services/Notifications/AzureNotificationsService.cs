@@ -1,18 +1,13 @@
 ﻿using System;
 using System.Threading.Tasks;
 using Api.Configuration;
+using Api.Interfaces;
 using Microsoft.Azure.NotificationHubs;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
 namespace Api.Services.Notifications
 {
-	public interface IAzureNotificationsService
-	{
-		Task<bool> SendEventNotification(string from, string message, string id, string tag);
-		Task<bool> SendWeatherNotification(string from, string message,string data,string tag);
-	}
-
 	public class AzureNotificationsService : IAzureNotificationsService
 	{
 		//https://docs.microsoft.com/en-us/azure/notification-hubs/notification-hubs-aspnet-backend-windows-dotnet-wns-notification
@@ -90,7 +85,7 @@ namespace Api.Services.Notifications
 			return iosOutcome && androidOutcome;
 		}
 
-		public async Task<bool> SendWeatherNotification(string from, string message,string data,string tag)
+		public async Task<bool> SendWeatherNotification(string from, string message, string data, string tag)
 		{
 			bool iosOutcome = false;
 			bool androidOutcome = false;

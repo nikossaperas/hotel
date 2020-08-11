@@ -1,4 +1,5 @@
 ﻿using Api.Configuration;
+using Api.Interfaces;
 using Api.Services.Polly;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -9,12 +10,7 @@ using System.Threading.Tasks;
 
 namespace Api.Services.HttpRequest
 {
-	public interface IHttpRequestService
-	{
-		Task<bool> PatchAsync(string url, string value, string accessToken = null);
-		Task<string> GetAsync(string url, string accessToken = null);
-		Task<bool> DeleteAsync(string url, string accessToken = null);
-	}
+	
 
 	public class HttpRequestService : IHttpRequestService
 	{

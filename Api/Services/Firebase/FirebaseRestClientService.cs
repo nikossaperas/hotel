@@ -1,7 +1,8 @@
 ﻿using Api.Configuration;
-using Api.Helpers;
 using Api.Interfaces;
 using Api.Services.HttpRequest;
+using Framework.Helpers;
+using Framework.Interfaces;
 using Google.Apis.Auth.OAuth2;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Logging;
@@ -15,11 +16,6 @@ using System.Threading.Tasks;
 
 namespace Api.Services.Firebase
 {
-	public interface IFirebaseRestClientService
-	{
-		Task<bool> EmptyCollection(string collectionUrlPath);
-	}
-
 	public class FirebaseRestClientService : IFirebaseRestClientService
 	{
 		private ITokenAccess Credential { get; set; }

@@ -8,18 +8,11 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Api.Configuration;
 using System.Text;
+using Api.Interfaces;
 
 namespace Api.Services.Polly
 {
-	public interface IPollyService
-	{
-		Task<TResult> RetryControl<TResult, TException>(Func<Context, Task<TResult>> onRetry, int retryCount, Func<Task> onFailure = null, IDictionary<string, object> contextData = null) where TException : Exception;
-		Task RetryControl<TException>(Func<Context, Task> onRetry, int retryCount, Func<Task> onFailure = null, IDictionary<string, object> contextData = null) where TException : Exception;
-		Task<TResult> RetryForeverControl<TResult, TException>(Func<Context, Task<TResult>> onRetry, Func<Task> onFailure = null, IDictionary<string, object> contextData = null) where TException : Exception;
-		Task RetryForeverControl<TException>(Func<Context, Task> onRetry, Func<Task> onFailure = null, IDictionary<string, object> contextData = null) where TException : Exception;
-		Task<TResult> RetryForeverWithTimeoutControl<TResult, TException>(Func<Context, Task<TResult>> onRetry, int timeout, Func<Task> onFailure = null, IDictionary<string, object> contextData = null) where TException : Exception;
-		Task RetryForeverWithTimeoutControl<TException>(Func<Context, Task> onRetry, int timeout, Func<Task> onFailure = null, IDictionary<string, object> contextData = null) where TException : Exception;
-	}
+	
 
 	public class PollyService : IPollyService
 	{
