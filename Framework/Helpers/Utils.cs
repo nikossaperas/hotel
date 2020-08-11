@@ -30,6 +30,7 @@ namespace Framework.Helpers
 			return TimeZoneInfo.FindSystemTimeZoneById("GTB Standard Time");
 		}
 
+		//TODO:Add the rest
 		public static string GetFirebaseCollectionPath<T>(string accessToken) where T : IRequestModel
 		{
 			if (typeof(T) == typeof(TransferRequestModel))
@@ -43,6 +44,7 @@ namespace Framework.Helpers
 			return null;
 		}
 
+		//TODO:Add the rest
 		public static string GetFirebaseCollectionItemPath<T>(T requestmodel, string accessToken) where T : IRequestModel
 		{
 			switch (requestmodel)
