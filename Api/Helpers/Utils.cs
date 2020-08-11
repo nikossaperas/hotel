@@ -1,20 +1,64 @@
-﻿using System;
+﻿using Api.Interfaces;
+using Api.Models;
+using System;
 
 namespace Api.Helpers
 {
 	public static class Utils
 	{
+		public static string FirebaseApplicationName = "ilianthos-houses.firebaseio.com";
 		public static DateTime GetGreeceLocalDateTime()
 		{
 			TimeZoneInfo tzi = GetGreeceTimeZoneInfo();
 			DateTime greeceTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, tzi); // convert from utc to local
-			
+
 			return greeceTime;
+		}
+		public static DateTime GetDateFromUnixTimeMilliseconds(long requestTimeinUnixMilliseconds)
+		{
+			DateTime unlocalizedDateTime = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddMilliseconds(requestTimeinUnixMilliseconds);
+			DateTime utcUnlocalizedDateTime = TimeZoneInfo.ConvertTimeToUtc(unlocalizedDateTime);
+
+			TimeZoneInfo tzi = GetGreeceTimeZoneInfo();
+			DateTime localizedDateTime = TimeZoneInfo.ConvertTimeFromUtc(utcUnlocalizedDateTime, tzi); // convert from utc to local
+
+			return localizedDateTime;
 		}
 
 		public static TimeZoneInfo GetGreeceTimeZoneInfo()
 		{
 			return TimeZoneInfo.FindSystemTimeZoneById("GTB Standard Time");
+		}
+
+		public static string GetFirebaseCollectionPath<T>() where T : IRequestModel
+		{
+			if (typeof(T) == typeof(TransferRequestModel))
+			{
+				return $"https://{FirebaseApplicationName}/TransferRequests.json?access_token={0}";
+			}
+			else if (typeof(T) == typeof(DoNotDisturbRequest))
+			{
+				return $"https://{FirebaseApplicationName}/DoNotDisturbRequests.json?access_token={0}";
+			}
+			return null;
+		}
+
+		public static string GetFirebaseCollectionItemPath<T>(T requestmodel) where T : IRequestModel
+		{
+			switch (requestmodel)
+			{
+				case TransferRequestModel transferRequest:
+					{
+						return $"https://{FirebaseApplicationName}/TransferRequests/{requestmodel.Key}.json?access_token={0}";
+					}
+				case DoNotDisturbRequest doNotDisturbRequest:
+					{
+						return $"https://{FirebaseApplicationName}/DoNotDisturbRequests/{requestmodel.Key}.json?access_token={0}";
+					}
+				default:
+					return null;
+
+			}
 		}
 	}
 }
