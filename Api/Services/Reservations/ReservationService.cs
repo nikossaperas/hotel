@@ -11,6 +11,7 @@ using System.Data.SqlClient;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
+using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using ZXing;
@@ -77,6 +78,40 @@ namespace Api.Services.Reservations
 			}
 		}
 
+		private async Task UpdateReservationWithInstallationId(string reservationCode,string installationId)
+		{
+			using (var connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			{
+				await connection.ExecuteAsync("Update Reservations " +
+						"SET InstallationId = @InstallationId " +
+						"WHERE ReservationCode = @ReservationCode",
+						new
+						{
+							@InstallationId = installationId,
+							@ReservationCode = reservationCode
+						});
+			}
+		}
+
+		private async Task<ReservationRequest> GetReservation(string reservationCode)
+		{
+			ReservationRequest reservation = null;
+
+			using (var connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			{
+				await connection.OpenAsync();
+
+				string sqlStatement =
+					@"Select * from Reservations
+					WHERE ReservationCode = @ReservationCode;";
+
+				reservation = (await connection.QueryAsync<ReservationRequest>(sqlStatement,param: new { @ReservationCode = reservationCode })).FirstOrDefault();
+						
+			}
+
+			return reservation;
+		}
+
 		private void GenerateQRCode(string reservationId)
 		{
 			var options = new QrCodeEncodingOptions
@@ -120,6 +155,30 @@ namespace Api.Services.Reservations
 					bitmap.Save(QRCodesfilepath, ImageFormat.Png);
 				}
 			}
+		}
+
+		public async Task<AuthorizationModel> VerifyReservationCode(string reservationCode, string installationId)
+		{
+		   ReservationRequest reservation =	await GetReservation(reservationCode);
+			
+		   if (reservation == null)
+				throw new UnauthorizedAccessException();
+
+			await UpdateReservationWithInstallationId(reservationCode, installationId);
+
+			AuthorizationModel authorizationModel = new AuthorizationModel
+			{
+				ServerAPIToken = this.ApiConfiguration.Settings.ApiSettings.ServerAPIToken, 
+				FirebaseUserEmail = this.ApiConfiguration.Settings.FirebaseSettings.AuthEmail,
+				FirebaseUserPassword = this.ApiConfiguration.Settings.FirebaseSettings.AuthPassword,
+				StripePublicToken = this.ApiConfiguration.Settings.StripeSettings.StripePublicToken,
+				CheckinDate = reservation.CheckInDate.ToString(Utils.DateFormatString),
+				CheckoutDate = reservation.CheckOutDate.ToString(Utils.DateFormatString),
+				Email = reservation.EMail,
+				RoomNumber = reservation.RoomNumber.ToString()
+			};
+
+			return authorizationModel;
 		}
 	}
 }
