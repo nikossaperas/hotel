@@ -18,7 +18,7 @@ namespace Api.Controllers
 
 		[Route("VerifyReservation/GetReservationCode")]
 		[HttpPost]
-		[RequireHttps]
+		//[RequireHttps]
 		public async Task<IActionResult> GetReservationCode(GetReservationCodeRequest model)
 		{
 			//TODO:Validate Model
