@@ -22,6 +22,9 @@ using Api.Services.Firebase;
 using Api.Services.Stripe;
 using Api.Services.Reservations;
 using Api.Services.KeyGenerator;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Serialization;
+using Framework.Helpers;
 
 namespace Api
 {
@@ -33,17 +36,20 @@ namespace Api
 		}
 
 		public IConfiguration Configuration { get; }
-
-		// This method gets called by the runtime. Use this method to add services to the container.
+				
 		public void ConfigureServices(IServiceCollection services)
 		{
 			services.AddMvcCore(o => o.CacheProfiles.Add("ImagesCacheProfile", new CacheProfile
 			{
 				//1 year cache
 				Duration = 525600,
-				Location = ResponseCacheLocation.Any		
-
-			})).AddRazorViewEngine();
+				Location = ResponseCacheLocation.Any
+			}))
+			.AddNewtonsoftJson(o => { 
+				o.SerializerSettings.ContractResolver = new DefaultContractResolver();
+				o.SerializerSettings.DateFormatString = Utils.DateFormatString;
+			})
+		    .AddRazorViewEngine();
 			
 			services.Configure<ApiConfiguration>(Configuration);
 
