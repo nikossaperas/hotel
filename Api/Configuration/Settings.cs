@@ -1,4 +1,6 @@
-﻿namespace Api.Configuration
+﻿using System;
+
+namespace Api.Configuration
 {
 	public class Settings
 	{
@@ -8,14 +10,23 @@
 
 		public NotificationResources NotificationResources { get; set; }
 
+		public FirebaseSettings FirebaseSettings { get; set; }
+
 		public Settings()
 		{
 			this.ApiSettings = new ApiSettings();
 			this.AzureNotificationsHubSettings = new AzureNotificationsHubSettings();
 			this.NotificationResources = new NotificationResources();
+			this.FirebaseSettings = new FirebaseSettings();
 		}
 	}
 	
+	public class FirebaseSettings
+	{
+		public string AuthEmail { get; set; }
+		public string AuthPassword { get; set; }
+	}
+
 	public class AzureNotificationsHubSettings
 	{
 		public string FullSharedAccessConnectionString { get; set; }
@@ -33,10 +44,16 @@
 		public ApiSettings()
 		{
 			this.EventsNotificationsTime = new EventsNotificationsTime();
+			this.WeatherNotificationsTime = new WeatherNotificationsTime();
 		}
 
 		public EventsNotificationsTime EventsNotificationsTime { get; set; }
 		public WeatherNotificationsTime WeatherNotificationsTime { get; set; }
+		public string BeachBarConnectionString { get; set; }
+		public int PollyRetryCount { get; set; }
+		public string PollyMaxRetryDurationInSeconds { get; set; }
+		public int[] PollyMaxRetryDurationInSecondsArray { get { return Array.ConvertAll(PollyMaxRetryDurationInSeconds.Split(','), int.Parse); } }
+
 	}
 
 	public class EventsNotificationsTime

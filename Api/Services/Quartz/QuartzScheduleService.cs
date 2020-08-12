@@ -3,9 +3,11 @@ using System.Globalization;
 using System.Threading.Tasks;
 using Api.Configuration;
 using Api.Helpers;
-using Api.Services.Events;
-using Api.Services.Weather;
+using Api.Interfaces;
+using Framework.Helpers;
+using Framework.Models;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Quartz;
 using Quartz.Impl;
@@ -13,13 +15,6 @@ using Quartz.Simpl;
 
 namespace Api.Services.Quartz
 {
-	public interface IQuartzScheduleService
-	{
-		Task Start();
-		void Shutdown();
-		Task AddEventsNotificationsScheduleToQuartz();
-	}
-
 	public class QuartzScheduleService : IQuartzScheduleService
 	{
 		private IScheduler Scheduler { get; set; }
@@ -43,6 +38,7 @@ namespace Api.Services.Quartz
 			{
 				await AddEventsNotificationsScheduleToQuartz();
 				await AddWeatherNotificationsScheduleToQuartz();
+				await AddBasicServicesCleanUpScheduleToQuartz();
 			});
 		}
 
@@ -57,7 +53,9 @@ namespace Api.Services.Quartz
 
 			int hour = this.ApiConfiguration.Settings.ApiSettings.EventsNotificationsTime.Hour;
 			int minutes = this.ApiConfiguration.Settings.ApiSettings.EventsNotificationsTime.Minutes;
-			DateTime startDateTime = DateTime.Now.Date.Add(new TimeSpan(hour, minutes, 0));
+
+			var greeceStartDateTime = Utils.GetGreeceLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
+			var startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
 
 			IJobDetail eventsNotificationsJob = JobBuilder.Create<EventsNotificationsJob>()
 				.WithIdentity(ScheduleConstants.EventsNotificationsJobName + "_" + ScheduleConstants.EventsNotificationsTriggerId, ScheduleConstants.EventsNotificationsGroupName)
@@ -93,11 +91,13 @@ namespace Api.Services.Quartz
 
 			int hour = this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsTime.Hour;
 			int minutes = this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsTime.Minutes;
-			DateTime startDateTime = DateTime.Now.Date.Add(new TimeSpan(hour, minutes, 0));
+
+			var greeceStartDateTime = Utils.GetGreeceLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
+			var startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
 
 			IJobDetail weatherNotificationsJob = JobBuilder.Create<WeatherNotificationsJob>()
-				.WithIdentity(ScheduleConstants.EventsNotificationsJobName + "_" + ScheduleConstants.WeatherNotificationsTriggerId, ScheduleConstants.WeatherNotificationsGroupName)
-				.UsingJobData("StartTime", startDateTime.ToString("dd/MM/yyyy HH:mm",CultureInfo.InvariantCulture))
+				.WithIdentity(ScheduleConstants.WeatherNotificationsJobName + "_" + ScheduleConstants.WeatherNotificationsTriggerId, ScheduleConstants.WeatherNotificationsGroupName)
+				.UsingJobData("StartTime", startDateTime.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture))
 				.StoreDurably(false)
 				.RequestRecovery(true)
 				.Build();
@@ -118,6 +118,44 @@ namespace Api.Services.Quartz
 			await Task.CompletedTask;
 		}
 
+		public async Task AddBasicServicesCleanUpScheduleToQuartz()
+		{
+			TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.BasicServiceRequestsCleanUpTriggerId, ScheduleConstants.BasicServiceRequestsCleanUpGroupName);
+
+			if (await Scheduler.CheckExists(jobTriggerKey))
+			{
+				await Scheduler.UnscheduleJob(jobTriggerKey);
+			}
+
+			int hour = 23;
+			int minutes = 59;
+			int seconds = 59;
+
+			var greeceStartDateTime = Utils.GetGreeceLocalDateTime().Date.AddHours(hour).AddMinutes(minutes).AddSeconds(seconds);
+			var startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
+
+			IJobDetail weatherNotificationsJob = JobBuilder.Create<BasicServicesRequestsCleanUpJob>()
+				.WithIdentity(ScheduleConstants.BasicServiceRequestsCleanUpJobName + "_" + ScheduleConstants.BasicServiceRequestsCleanUpTriggerId, ScheduleConstants.BasicServiceRequestsCleanUpGroupName)
+				.StoreDurably(false)
+				.RequestRecovery(true)
+				.Build();
+
+			SimpleScheduleBuilder everyDaySchedule = SimpleScheduleBuilder.Create()
+				.WithIntervalInHours(24)
+				.RepeatForever()
+				.WithMisfireHandlingInstructionFireNow();
+
+			ITrigger jobTrigger = TriggerBuilder.Create()
+				.WithIdentity(ScheduleConstants.BasicServiceRequestsCleanUpTriggerId, ScheduleConstants.BasicServiceRequestsCleanUpGroupName)
+				.StartAt(startDateTime)				
+				.WithSchedule(everyDaySchedule)
+				.Build();
+
+			await Scheduler.ScheduleJob(weatherNotificationsJob, jobTrigger);
+
+			await Task.CompletedTask;
+		}
+
 		public async Task Start()
 		{
 			ISchedulerFactory schedulerFactory = new StdSchedulerFactory();
@@ -127,6 +165,7 @@ namespace Api.Services.Quartz
 
 			await AddEventsNotificationsScheduleToQuartz();
 			await AddWeatherNotificationsScheduleToQuartz();
+			await AddBasicServicesCleanUpScheduleToQuartz();
 		}
 
 		public void Shutdown()
@@ -168,7 +207,7 @@ namespace Api.Services.Quartz
 			}
 		}
 
-		public class WeatherNotificationsJob:IJob
+		public class WeatherNotificationsJob : IJob
 		{
 			public WeatherNotificationsJob()
 			{
@@ -193,8 +232,36 @@ namespace Api.Services.Quartz
 				{
 					using (var scope = AppDependencyResolver.Current.GetScope())
 					{
+						ILogger<WeatherNotificationsJob> logger = scope.ServiceProvider.GetService<ILogger<WeatherNotificationsJob>>();
+
+						logger.LogInformation("Weather Notification job triggered..");
+
 						IWeatherService eventsService = scope.ServiceProvider.GetService<IWeatherService>();
 						await eventsService.NotifyForTodaysWeather();
+					}
+				});
+
+				return Task.CompletedTask;
+			}
+		}
+
+		public class BasicServicesRequestsCleanUpJob : IJob
+		{
+			public BasicServicesRequestsCleanUpJob()
+			{
+
+			}
+
+			public Task Execute(IJobExecutionContext context)
+			{
+				Task.Run(async () =>
+				{
+					using (var scope = AppDependencyResolver.Current.GetScope())
+					{
+						IFirebaseRestClientService firebaseClientService = scope.ServiceProvider.GetService<IFirebaseRestClientService>();
+						//TODO: add the rest
+						await firebaseClientService.ClearBasicServiceRequests<DoNotDisturbRequest>(); 
+					
 					}
 				});
 
@@ -211,6 +278,10 @@ namespace Api.Services.Quartz
 			public const string WeatherNotificationsTriggerId = "WeatherNotificationsTriggerId";
 			public const string WeatherNotificationsGroupName = "WeatherNotificationsGroupName";
 			public const string WeatherNotificationsJobName = "WeatherNotificationsJobName";
+
+			public const string BasicServiceRequestsCleanUpTriggerId = "BasicServiceRequestsCleanUpTriggerId";
+			public const string BasicServiceRequestsCleanUpGroupName = "BasicServiceRequestsCleanUpGroupName";
+			public const string BasicServiceRequestsCleanUpJobName = "BasicServiceRequestsCleanUpJobName";
 		}
 	}
 }
