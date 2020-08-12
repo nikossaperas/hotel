@@ -6,6 +6,8 @@ namespace Api.Configuration
 	{
 		public ApiSettings ApiSettings { get; set; }
 
+		public ConnectionStrings ConnectionStrings { get; set; }
+
 		public AzureNotificationsHubSettings AzureNotificationsHubSettings { get; set; }
 
 		public NotificationResources NotificationResources { get; set; }
@@ -15,6 +17,7 @@ namespace Api.Configuration
 		public Settings()
 		{
 			this.ApiSettings = new ApiSettings();
+			this.ConnectionStrings = new ConnectionStrings();
 			this.AzureNotificationsHubSettings = new AzureNotificationsHubSettings();
 			this.NotificationResources = new NotificationResources();
 			this.FirebaseSettings = new FirebaseSettings();
@@ -37,6 +40,11 @@ namespace Api.Configuration
 	{
 		public string NotificationFrom { get; set; }
 		public string NotificationMessage { get; set; }
+	}
+
+	public class ConnectionStrings
+	{
+		public string RTHotelConnectionString { get; set; }
 	}
 
 	public class ApiSettings
