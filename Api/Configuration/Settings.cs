@@ -8,6 +8,8 @@ namespace Api.Configuration
 
 		public ConnectionStrings ConnectionStrings { get; set; }
 
+		public StripeSettings StripeSettings { get; set; }
+
 		public AzureNotificationsHubSettings AzureNotificationsHubSettings { get; set; }
 
 		public NotificationResources NotificationResources { get; set; }
@@ -18,6 +20,7 @@ namespace Api.Configuration
 		{
 			this.ApiSettings = new ApiSettings();
 			this.ConnectionStrings = new ConnectionStrings();
+			this.StripeSettings = new StripeSettings();
 			this.AzureNotificationsHubSettings = new AzureNotificationsHubSettings();
 			this.NotificationResources = new NotificationResources();
 			this.FirebaseSettings = new FirebaseSettings();
@@ -42,6 +45,12 @@ namespace Api.Configuration
 		public string NotificationMessage { get; set; }
 	}
 
+	public class StripeSettings
+	{
+		public string StripePublicToken { get; set; }
+		public string StripePrivateToken { get; set; }
+	}
+
 	public class ConnectionStrings
 	{
 		public string RTHotelConnectionString { get; set; }
@@ -59,9 +68,9 @@ namespace Api.Configuration
 		public WeatherNotificationsTime WeatherNotificationsTime { get; set; }
 		public string BeachBarConnectionString { get; set; }
 		public int PollyRetryCount { get; set; }
+		public string ServerAPIToken { get; set; }
 		public string PollyMaxRetryDurationInSeconds { get; set; }
 		public int[] PollyMaxRetryDurationInSecondsArray { get { return Array.ConvertAll(PollyMaxRetryDurationInSeconds.Split(','), int.Parse); } }
-
 	}
 
 	public class EventsNotificationsTime

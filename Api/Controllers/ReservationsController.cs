@@ -16,19 +16,39 @@ namespace Api.Controllers
 			this.ReservationService = reservationService;
 		}
 
+		[Route("VerifyReservation/{code}/{installationId}")]
+		[HttpGet]
+		[RequireHttps]
+		public async Task<IActionResult> VerifyReservationCode(string reservationCode, string installationId)
+		{
+			try
+			{
+				AuthorizationModel authorizationModel = await this.ReservationService.VerifyReservationCode(reservationCode, installationId);
+
+				return new JsonResult(authorizationModel);
+			}
+			catch (UnauthorizedAccessException)
+			{
+				return new ContentResult { Content = null, StatusCode = StatusCodes.Status401Unauthorized };
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+
 		[Route("VerifyReservation/GetReservationCode")]
 		[HttpPost]
 		//[RequireHttps]
-		public async Task<IActionResult> GetReservationCode(GetReservationCodeRequest model)
+		public async Task<IActionResult> CreateReservationCode([FromBody] ReservationRequest model)
 		{
-			//TODO:Validate Model
 			try
 			{
 				string reservationCode = await this.ReservationService.GetReservationCode(model);
 
 				return Content(reservationCode);
 			}
-			catch(Exception)
+			catch (Exception)
 			{
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
