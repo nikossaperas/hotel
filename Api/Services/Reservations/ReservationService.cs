@@ -40,7 +40,7 @@ namespace Api.Services.Reservations
 				string reservationCode = this.KeyGenerator.GetUniqueId();
 
 				//Adding dash en every 6 chars								
-				Regex.Replace(reservationCode, ".{6}(?!$)", "$0-");
+				reservationCode = Regex.Replace(reservationCode, ".{6}(?!$)", "$0-");
 
 				reservationRequest.ReservationCode = reservationCode;
 
