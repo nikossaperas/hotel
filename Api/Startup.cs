@@ -27,6 +27,7 @@ using Framework.Helpers;
 using Api.Services.Mailer;
 using Api.Services.Partners;
 using Api.Services.Book;
+using Api.Services.Images;
 
 namespace Api
 {
@@ -77,6 +78,7 @@ namespace Api
 			services.AddTransient(typeof(IMailerService), typeof(MailerService));
 			services.AddScoped(typeof(IPartnersService), typeof(PartnersService));
 			services.AddScoped(typeof(IBookService), typeof(BookService));
+			services.AddScoped(typeof(IImageService), typeof(ImageService));
 		}
 
 		// This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
