@@ -1,5 +1,4 @@
 ﻿using Api.Interfaces;
-using Framework.Models;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Caching.Memory;
 using System;
@@ -51,7 +50,7 @@ namespace Api.Services.InMemoryCache
 		{
 			try
 			{
-				return this.MemoryCache.Get(MealMenuKey) as MealMenu;			
+				return this.MemoryCache.Get(MealMenuKey) as Framework.Models.MealMenu;			
 			}
 			catch (Exception ex)
 			{
