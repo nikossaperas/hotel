@@ -28,6 +28,7 @@ using Api.Services.Mailer;
 using Api.Services.Partners;
 using Api.Services.Book;
 using Api.Services.Images;
+using Api.Services.Informations;
 
 namespace Api
 {
@@ -39,21 +40,34 @@ namespace Api
 		}
 
 		public IConfiguration Configuration { get; }
-				
+
 		public void ConfigureServices(IServiceCollection services)
 		{
-			services.AddMvcCore(o => o.CacheProfiles.Add("ImagesCacheProfile", new CacheProfile
+			services.AddMvcCore(o =>
 			{
-				//1 year cache
-				Duration = 525600,
-				Location = ResponseCacheLocation.Any
-			}))
-			.AddNewtonsoftJson(o => { 
+				o.CacheProfiles.Add(
+				"ImagesCacheProfile", new CacheProfile
+				{
+					//1 year cache
+					Duration = 525600,
+					Location = ResponseCacheLocation.Any
+				});
+
+				o.CacheProfiles.Add(
+				"InformationItemsCacheProfile", new CacheProfile
+				{
+					//1 year cache
+					Duration = 525600,
+					Location = ResponseCacheLocation.Any
+				});
+			})
+			.AddNewtonsoftJson(o =>
+			{
 				o.SerializerSettings.ContractResolver = new DefaultContractResolver();
 				o.SerializerSettings.DateFormatString = Utils.DateFormatString;
 			})
-		    .AddRazorViewEngine();
-			
+			.AddRazorViewEngine();
+
 			services.Configure<ApiConfiguration>(Configuration);
 
 			services.AddLogging(builder =>
@@ -79,6 +93,7 @@ namespace Api
 			services.AddScoped(typeof(IPartnersService), typeof(PartnersService));
 			services.AddScoped(typeof(IBookService), typeof(BookService));
 			services.AddScoped(typeof(IImageService), typeof(ImageService));
+			services.AddSingleton(typeof(IInformationsService), typeof(InformationsService));
 		}
 
 		// This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
@@ -92,9 +107,9 @@ namespace Api
 			app.UseResponseCaching();
 
 			app.UseHttpsRedirection();
-			
+
 			app.UseRouting();
-			
+
 			app.UseEndpoints(endpoints =>
 			{
 				endpoints.MapControllers();
@@ -130,12 +145,12 @@ namespace Api
 				//Initialize Id Generator
 				IKeyGenerator keyGenerator = app.ApplicationServices.GetService<IKeyGenerator>();
 				keyGenerator.Start();
-			});			
+			});
 
 			//In ASP.NET core, by default, static files are served from only the wwwroot folder. 
 			// This will add "ViewsAssets" as another valid static content location
 			app.UseStaticFiles(new StaticFileOptions
-			{		
+			{
 				FileProvider = new PhysicalFileProvider(Path.Combine(env.ContentRootPath, @"ViewsAssets")),
 				RequestPath = new PathString("/ViewsAssets")
 			});

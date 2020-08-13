@@ -1,6 +1,6 @@
 ﻿namespace Framework.Models
 {
-	public class InfoItem
+	public class InformationItem
 	{
 		public string Title { get; set; }
 
