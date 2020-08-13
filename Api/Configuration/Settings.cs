@@ -10,6 +10,8 @@ namespace Api.Configuration
 
 		public StripeSettings StripeSettings { get; set; }
 
+		public SendGridSettings SendGridSettings { get; set; }
+
 		public AzureNotificationsHubSettings AzureNotificationsHubSettings { get; set; }
 
 		public NotificationResources NotificationResources { get; set; }
@@ -24,6 +26,7 @@ namespace Api.Configuration
 			this.AzureNotificationsHubSettings = new AzureNotificationsHubSettings();
 			this.NotificationResources = new NotificationResources();
 			this.FirebaseSettings = new FirebaseSettings();
+			this.SendGridSettings = new SendGridSettings();
 		}
 	}
 	

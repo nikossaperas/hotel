@@ -24,12 +24,14 @@ namespace Api.Services.Reservations
 		private ILogger<ReservationService> Logger { get; set; }
 		private IKeyGenerator KeyGenerator { get; set; }
 		private IWebHostEnvironment WebHostEnvironment { get; set; }
+		private IMailerService MailerService { get; set; }
 		private ApiConfiguration ApiConfiguration { get; set; }
 
-		public ReservationService(IOptionsSnapshot<ApiConfiguration> configuration,IWebHostEnvironment webHostEnvironment, ILogger<ReservationService> logger, IKeyGenerator keyGenerator)
+		public ReservationService(IOptionsSnapshot<ApiConfiguration> configuration,IMailerService mailerService, IWebHostEnvironment webHostEnvironment, ILogger<ReservationService> logger, IKeyGenerator keyGenerator)
 		{
 			this.Logger = logger;
 			this.KeyGenerator = keyGenerator;
+			this.MailerService = mailerService;
 			this.WebHostEnvironment = webHostEnvironment;
 			this.ApiConfiguration = configuration.Value;
 		}
@@ -49,6 +51,18 @@ namespace Api.Services.Reservations
 
 				await AddReservationCode(reservationRequest);
 
+				if (!string.IsNullOrEmpty(reservationRequest.EMail))
+				{
+					string htmlQRCode = string.Format("<html><head></head><body style='width: 100%; text-align: center'><p style='color: black'>{0}</p><br/><img src ='{1}' alt = 'Ilianthos Houses - Mykonos' width = '35%' height = '35%'></body></html>", 
+						string.Format("Your Reservation Code for using our services is:{0}.<br/> Alternatively you can scan the QR code below.", reservationCode),
+						string.Format("http://{0}/Images/QRImages/{1}.png",Utils.ApplicationDomain,reservationCode));
+
+					_ = Task.Run(async () =>
+					{
+						await this.MailerService.Send($"{Helpers.Constants.HotelName} - Services Reservation Code",htmlQRCode,Utils.ApplicationMailerFrom,reservationRequest.EMail);
+					});
+				}
+
 				return reservationCode;
 			}
 			catch (Exception ex)
@@ -56,11 +70,6 @@ namespace Api.Services.Reservations
 				this.Logger.LogError(ex, ex.Message);
 				throw;
 			}
-		}
-
-		private void SendMailToCustomer()
-		{
-
 		}
 
 		private async Task AddReservationCode(ReservationRequest reservationRequest)
@@ -73,12 +82,12 @@ namespace Api.Services.Reservations
 					@"INSERT INTO Reservations 
 					(ReservationCode,Email,RoomNumber,CheckInDate,CheckOutDate,InstallationId)
 					VALUES (@ReservationCode,@Email,@RoomNumber,@CheckInDate,@CheckOutDate,@InstallationId);";
-				
+
 				await connection.ExecuteAsync(sqlStatement, reservationRequest);
 			}
 		}
 
-		private async Task UpdateReservationWithInstallationId(string reservationCode,string installationId)
+		private async Task UpdateReservationWithInstallationId(string reservationCode, string installationId)
 		{
 			using (var connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
 			{
@@ -105,8 +114,8 @@ namespace Api.Services.Reservations
 					@"Select * from Reservations
 					WHERE ReservationCode = @ReservationCode;";
 
-				reservation = (await connection.QueryAsync<ReservationRequest>(sqlStatement,param: new { @ReservationCode = reservationCode })).FirstOrDefault();
-						
+				reservation = (await connection.QueryAsync<ReservationRequest>(sqlStatement, param: new { @ReservationCode = reservationCode })).FirstOrDefault();
+
 			}
 
 			return reservation;
@@ -159,16 +168,16 @@ namespace Api.Services.Reservations
 
 		public async Task<AuthorizationModel> VerifyReservationCode(string reservationCode, string installationId)
 		{
-		   ReservationRequest reservation =	await GetReservation(reservationCode);
-			
-		   if (reservation == null)
+			ReservationRequest reservation = await GetReservation(reservationCode);
+
+			if (reservation == null)
 				throw new UnauthorizedAccessException();
 
 			await UpdateReservationWithInstallationId(reservationCode, installationId);
 
 			AuthorizationModel authorizationModel = new AuthorizationModel
 			{
-				ServerAPIToken = this.ApiConfiguration.Settings.ApiSettings.ServerAPIToken, 
+				ServerAPIToken = this.ApiConfiguration.Settings.ApiSettings.ServerAPIToken,
 				FirebaseUserEmail = this.ApiConfiguration.Settings.FirebaseSettings.AuthEmail,
 				FirebaseUserPassword = this.ApiConfiguration.Settings.FirebaseSettings.AuthPassword,
 				StripePublicToken = this.ApiConfiguration.Settings.StripeSettings.StripePublicToken,

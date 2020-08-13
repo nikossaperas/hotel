@@ -2,7 +2,6 @@
 using Api.Interfaces;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using System;
 using System.Threading.Tasks;
 
 namespace Api.Services.Mailer
@@ -11,19 +10,22 @@ namespace Api.Services.Mailer
 	{
 		private ApiConfiguration ApiConfiguration { get; set; }
 		private ILogger<MailerService> Logger { get; set; }
-		private static string Mail = "{\"personalizations\": [{\"to\": [{\"email\": \"{0}\"}],\"subject\": \"{1}\"}],\"from\": {\"email\": \"{2}\"},\"content\": [{\"type\": \"text/plain\",\"value\": \"" + "{3}" + "\"}]}";  
+		private IHttpRequestService HttpRequestService { get; set; }
 
-		public MailerService(IOptionsSnapshot<ApiConfiguration> applicationConfiguration, ILogger<MailerService> logger)
+		private static string MailJson = "{\"personalizations\": [{\"to\": [{\"email\": \"{0}\"}],\"subject\": \"{1}\"}],\"from\": {\"email\": \"{2}\"},\"content\": [{\"type\": \"text/plain\",\"value\": \"" + "{3}" + "\"}]}";  
+
+		public MailerService(IOptionsSnapshot<ApiConfiguration> applicationConfiguration,IHttpRequestService httpRequestService, ILogger<MailerService> logger)
 		{
+			this.HttpRequestService = httpRequestService;
 			this.ApiConfiguration = applicationConfiguration.Value;
 			this.Logger = logger;
 		}
 
-		public Task<bool> Send(string subject, string body, string from, string to)
+		public async Task<bool> Send(string subject, string body, string from, string to)
 		{
-			string mailToSend = string.Format(Mail,to,subject,from,body);
+			string mailJsonToSend = string.Format(MailJson, to,subject,from,body);
 
-			throw new NotImplementedException();
+			return await this.HttpRequestService.PostAsync(this.ApiConfiguration.Settings.SendGridSettings.PostUrl, mailJsonToSend,this.ApiConfiguration.Settings.SendGridSettings.APIKey);
 		}
 	}
 }
