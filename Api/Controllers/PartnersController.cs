@@ -23,7 +23,7 @@ namespace Api.Controllers
 		{
 			try
 			{
-				AuthorizationModel authorizationModel = await this.PartnersService.VerifyPartner(email, installationId);
+				Authorization authorizationModel = await this.PartnersService.VerifyPartner(email, installationId);
 
 				return new JsonResult(authorizationModel);
 			}

@@ -5,6 +5,6 @@ namespace Api.Interfaces
 {
 	public interface IPartnersService
 	{
-		Task<AuthorizationModel> VerifyPartner(string email, string installationId);
+		Task<Authorization> VerifyPartner(string email, string installationId);
 	}
 }

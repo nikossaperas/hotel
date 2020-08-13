@@ -1,6 +1,6 @@
 ﻿namespace Framework.Models
 {
-	public class AuthorizationModel
+	public class Authorization
 	{
 		public string ServerAPIToken { get; set; }
 

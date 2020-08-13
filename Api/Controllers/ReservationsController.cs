@@ -22,7 +22,7 @@ namespace Api.Controllers
 		{
 			try
 			{
-				AuthorizationModel authorizationModel = await this.ReservationService.VerifyReservationCode(reservationCode, installationId);
+				Authorization authorizationModel = await this.ReservationService.VerifyReservationCode(reservationCode, installationId);
 
 				return new JsonResult(authorizationModel);
 			}

@@ -23,7 +23,7 @@ namespace Api.Services.Partners
 			this.ApiConfiguration = configuration.Value;
 		}
 
-		public async Task<AuthorizationModel> VerifyPartner(string email, string installationId)
+		public async Task<Authorization> VerifyPartner(string email, string installationId)
 		{
 			Partner partner = await GetPartner(email);
 
@@ -32,7 +32,7 @@ namespace Api.Services.Partners
 
 			await UpdatePartner(email, installationId);
 
-			var authorizationResponse = new AuthorizationModel
+			var authorizationResponse = new Authorization
 			{
 				ServerAPIToken = this.ApiConfiguration.Settings.ApiSettings.ServerAPIToken,
 				FirebaseUserEmail = this.ApiConfiguration.Settings.FirebaseSettings.AuthEmail,

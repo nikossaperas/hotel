@@ -44,7 +44,7 @@ namespace Framework.Helpers
 		//TODO:Add the rest
 		public static string GetFirebaseCollectionPath<T>(string accessToken) where T : IRequestModel
 		{
-			if (typeof(T) == typeof(TransferRequestModel))
+			if (typeof(T) == typeof(TransferRequest))
 			{
 				return $"https://{FirebaseApplicationName}/TransferRequests.json?access_token={accessToken}";
 			}
@@ -60,7 +60,7 @@ namespace Framework.Helpers
 		{
 			switch (requestmodel)
 			{
-				case TransferRequestModel transferRequest:
+				case TransferRequest transferRequest:
 					{
 						return $"https://{FirebaseApplicationName}/TransferRequests/{requestmodel.Key}.json?access_token={accessToken}";
 					}

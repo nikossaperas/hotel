@@ -166,7 +166,7 @@ namespace Api.Services.Reservations
 			}
 		}
 
-		public async Task<AuthorizationModel> VerifyReservationCode(string reservationCode, string installationId)
+		public async Task<Authorization> VerifyReservationCode(string reservationCode, string installationId)
 		{
 			Reservation reservation = await GetReservation(reservationCode);
 
@@ -175,7 +175,7 @@ namespace Api.Services.Reservations
 
 			await UpdateReservationWithInstallationId(reservationCode, installationId);
 
-			AuthorizationModel authorizationModel = new AuthorizationModel
+			Authorization authorizationModel = new Authorization
 			{
 				ServerAPIToken = this.ApiConfiguration.Settings.ApiSettings.ServerAPIToken,
 				FirebaseUserEmail = this.ApiConfiguration.Settings.FirebaseSettings.AuthEmail,

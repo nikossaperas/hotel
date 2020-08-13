@@ -3,7 +3,7 @@ using Framework.Interfaces;
 
 namespace Framework.Models
 {
-	public class BasicServiceRequestModel : IRequestModel
+	public class BasicServiceRequest : IRequestModel
 	{
 		public string Key { get; set; }
 		public long RequestTime { get; set; }
