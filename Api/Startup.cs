@@ -31,6 +31,7 @@ using Api.Services.Images;
 using Api.Services.Informations;
 using Framework.Models;
 using Api.Services.InMemoryCache;
+using Api.Services.MealMenu;
 
 namespace Api
 {
@@ -97,6 +98,7 @@ namespace Api
 			services.AddScoped(typeof(IImageService), typeof(ImageService));
 			services.AddSingleton(typeof(IInformationsService), typeof(InformationsService));
 			services.AddSingleton(typeof(IInMemoryCache<MealMenu>), typeof(MealMenuCache));
+			services.AddSingleton(typeof(IMealMenuService), typeof(MealMenuService));
 		}
 
 		// This method gets called by the runtime. Use this method to configure the HTTP request pipeline.

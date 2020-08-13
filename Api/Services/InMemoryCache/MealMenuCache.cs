@@ -7,7 +7,7 @@ using System.Threading;
 
 namespace Api.Services.InMemoryCache
 {
-	public class MealMenuCache : IInMemoryCache<MealMenu>
+	public class MealMenuCache : IInMemoryCache<Framework.Models.MealMenu>
 	{
 		private static string MealMenuKey = "MealMenuKey";
 		private ILogger<MealMenuCache> Logger { get; set; }
@@ -31,7 +31,7 @@ namespace Api.Services.InMemoryCache
 			}
 		}
 
-		public void Set(MealMenu cachedObject)
+		public void Set(Framework.Models.MealMenu cachedObject)
 		{
 			try
 			{
@@ -47,7 +47,7 @@ namespace Api.Services.InMemoryCache
 			}
 		}
 
-		public MealMenu TryGet()
+		public Framework.Models.MealMenu Get()
 		{
 			try
 			{
