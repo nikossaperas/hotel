@@ -29,6 +29,8 @@ using Api.Services.Partners;
 using Api.Services.Book;
 using Api.Services.Images;
 using Api.Services.Informations;
+using Framework.Models;
+using Api.Services.InMemoryCache;
 
 namespace Api
 {
@@ -94,6 +96,7 @@ namespace Api
 			services.AddScoped(typeof(IBookService), typeof(BookService));
 			services.AddScoped(typeof(IImageService), typeof(ImageService));
 			services.AddSingleton(typeof(IInformationsService), typeof(InformationsService));
+			services.AddSingleton(typeof(IInMemoryCache<MealMenu>), typeof(MealMenuCache));
 		}
 
 		// This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
