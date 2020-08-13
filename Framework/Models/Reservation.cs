@@ -2,7 +2,7 @@
 
 namespace Framework.Models
 {
-	public class ReservationRequest
+	public class Reservation
 	{		
 		public string ReservationCode { get; set; }
 

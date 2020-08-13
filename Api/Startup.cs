@@ -25,6 +25,7 @@ using Api.Services.KeyGenerator;
 using Newtonsoft.Json.Serialization;
 using Framework.Helpers;
 using Api.Services.Mailer;
+using Api.Services.Partners;
 
 namespace Api
 {
@@ -73,6 +74,7 @@ namespace Api
 			services.AddScoped(typeof(IReservationService), typeof(ReservationService));
 			services.AddSingleton(typeof(IKeyGenerator), typeof(KeyGenerator));
 			services.AddTransient(typeof(IMailerService), typeof(MailerService));
+			services.AddScoped(typeof(IPartnersService), typeof(PartnersService));
 		}
 
 		// This method gets called by the runtime. Use this method to configure the HTTP request pipeline.

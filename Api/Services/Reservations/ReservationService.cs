@@ -36,7 +36,7 @@ namespace Api.Services.Reservations
 			this.ApiConfiguration = configuration.Value;
 		}
 
-		public async Task<string> GetReservationCode(ReservationRequest reservationRequest)
+		public async Task<string> GetReservationCode(Reservation reservationRequest)
 		{
 			try
 			{
@@ -72,7 +72,7 @@ namespace Api.Services.Reservations
 			}
 		}
 
-		private async Task AddReservationCode(ReservationRequest reservationRequest)
+		private async Task AddReservationCode(Reservation reservationRequest)
 		{
 			using (var connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
 			{
@@ -102,9 +102,9 @@ namespace Api.Services.Reservations
 			}
 		}
 
-		private async Task<ReservationRequest> GetReservation(string reservationCode)
+		private async Task<Reservation> GetReservation(string reservationCode)
 		{
-			ReservationRequest reservation = null;
+			Reservation reservation = null;
 
 			using (var connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
 			{
@@ -114,7 +114,7 @@ namespace Api.Services.Reservations
 					@"Select * from Reservations
 					WHERE ReservationCode = @ReservationCode;";
 
-				reservation = (await connection.QueryAsync<ReservationRequest>(sqlStatement, param: new { @ReservationCode = reservationCode })).FirstOrDefault();
+				reservation = (await connection.QueryAsync<Reservation>(sqlStatement, param: new { @ReservationCode = reservationCode })).FirstOrDefault();
 
 			}
 
@@ -168,7 +168,7 @@ namespace Api.Services.Reservations
 
 		public async Task<AuthorizationModel> VerifyReservationCode(string reservationCode, string installationId)
 		{
-			ReservationRequest reservation = await GetReservation(reservationCode);
+			Reservation reservation = await GetReservation(reservationCode);
 
 			if (reservation == null)
 				throw new UnauthorizedAccessException();

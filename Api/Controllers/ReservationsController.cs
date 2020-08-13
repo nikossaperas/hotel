@@ -7,7 +7,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Controllers
 {
-
 	public class ReservationsController : ControllerBase
 	{
 		IReservationService ReservationService { get; set; }
@@ -40,7 +39,7 @@ namespace Api.Controllers
 		[Route("VerifyReservation/GetReservationCode")]
 		[HttpPost]
 		//[RequireHttps]
-		public async Task<IActionResult> CreateReservationCode([FromBody] ReservationRequest model)
+		public async Task<IActionResult> CreateReservationCode([FromBody] Reservation model)
 		{
 			try
 			{
