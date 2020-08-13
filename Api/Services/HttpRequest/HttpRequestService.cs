@@ -4,6 +4,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using System;
 using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -104,6 +105,13 @@ namespace Api.Services.HttpRequest
 
 			return operationResult;
 		}
+
+		//public async Task<bool> PostAsync(string url,string jsonValue, string authenticationBearerToken = null)
+		//{
+
+
+
+		//}
 	}
 
 	public enum HTTPMethod

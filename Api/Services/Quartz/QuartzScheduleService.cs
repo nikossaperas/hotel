@@ -103,8 +103,7 @@ namespace Api.Services.Quartz
 				.Build();
 
 			SimpleScheduleBuilder everyDaySchedule = SimpleScheduleBuilder.Create()
-				//.WithIntervalInHours(24)				
-				.WithIntervalInMinutes(5)
+				.WithIntervalInHours(24)				
 				.RepeatForever()
 				.WithMisfireHandlingInstructionFireNow();
 

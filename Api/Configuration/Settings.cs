@@ -51,6 +51,13 @@ namespace Api.Configuration
 		public string StripePrivateToken { get; set; }
 	}
 
+	public class SendGridSettings
+	{
+		public string APIKey { get; set; }
+
+		public string PostUrl { get; set; }
+	}
+
 	public class ConnectionStrings
 	{
 		public string RTHotelConnectionString { get; set; }
