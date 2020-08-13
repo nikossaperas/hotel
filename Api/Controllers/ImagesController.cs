@@ -1,65 +1,135 @@
-﻿using System.IO;
+﻿using System;
+using System.IO;
+using Api.Interfaces;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.Formats;
-using SixLabors.ImageSharp.Processing;
 
 namespace Api.Controllers
 {
 
 	public class ImagesController : ControllerBase
 	{
-		private readonly IWebHostEnvironment _webHostEnvironment;
-		public ImagesController(IWebHostEnvironment webHostEnvironment)
+		private IWebHostEnvironment WebHostEnvironment { get; set; }
+		private IImageService ImageService { get; set; }
+
+		public ImagesController(IImageService imageService, IWebHostEnvironment webHostEnvironment)
 		{
-			_webHostEnvironment = webHostEnvironment;
+			this.ImageService = imageService;
+			this.WebHostEnvironment = webHostEnvironment;
 		}
 
 		//http://localhost:65195/HouseImages/Landscape_Anthos_1/100/1200/800
 		[Route("HouseImages/{imageName}/{quality}/{width}/{height}")]
 		[HttpGet]
-		[ResponseCache(VaryByQueryKeys = new []{ "*" }, CacheProfileName = "ImagesCacheProfile" )]
+		[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
 		public IActionResult GetHouseImage(string imageName, int quality, int width, int height)
-		{	
-			string contentRootPath = _webHostEnvironment.ContentRootPath;
-			string imagePath = Path.Combine(contentRootPath, "Images", "Hotel",imageName);			
-			byte[] result = GetImage(imagePath + ".jpg", width, height);
-			return File(result, "image/jpeg");		
+		{
+			try
+			{
+				string contentRootPath = WebHostEnvironment.ContentRootPath;
+				string imagePath = Path.Combine(contentRootPath, "Images", "Hotel", imageName);
+				byte[] result = this.ImageService.GetImage(imagePath + ".jpg", width, height);
+				return File(result, "image/jpeg");
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+
+		//http://localhost:65195/HouseImages/Landscape_Anthos_1
+		[Route("HouseImages/{imageName}")]
+		[HttpGet]
+		[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
+		public IActionResult GetHouseImage(string imageName)
+		{
+			try
+			{
+				string contentRootPath = WebHostEnvironment.ContentRootPath;
+				string imagePath = Path.Combine(contentRootPath, "Images", "Hotel", imageName);
+				byte[] result = this.ImageService.GetImage(imagePath + ".jpg");
+				return File(result, "image/jpeg");
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+
+		//http://localhost:65195/HouseImages/Landscape_Anthos_1/100/1200/800
+		[Route("MealImages/{imageName}/{quality}/{width}/{height}")]
+		[HttpGet]
+		[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
+		public IActionResult GetMealImage(string imageName, int quality, int width, int height)
+		{
+			try
+			{
+				string contentRootPath = WebHostEnvironment.ContentRootPath;
+				string imagePath = Path.Combine(contentRootPath, "Images", "Meal", imageName);
+				byte[] result = this.ImageService.GetImage(imagePath + ".jpg", width, height);
+				return File(result, "image/jpeg");
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+
+		//http://localhost:65195/NotificationImages/blabla
+		[Route("NotificationImages/{imageName}")]
+		[HttpGet]
+		[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
+		public IActionResult GetNotificationImage(string imageName)
+		{
+			try
+			{
+				string contentRootPath = WebHostEnvironment.ContentRootPath;
+				string imagePath = Path.Combine(contentRootPath, "Images", "Notifications", imageName);
+				byte[] result = this.ImageService.GetImage(imagePath + ".jpg");
+				return File(result, "image/jpeg");
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
 		}
 
 
-		private byte[] GetImage(string imagePath, int? width, int? height)
+		[Route("InfoItemsImages/{imageName}")]
+		[HttpGet]
+		[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
+		public IActionResult GetInfoItemImage(string imageName)
 		{
-			byte[] photoBytes = System.IO.File.ReadAllBytes(imagePath);
-			var inStream = new MemoryStream(photoBytes);
-			var outStream = new MemoryStream();
-
-			if (width != null && height != null)
+			try
 			{
-				IImageFormat format;
-				using (Image image = Image.Load(inStream, out format))
-				{
-					using (Image copy = image.Clone(x => x.Resize(new Size { Width = (int)width, Height = (int)height }).BackgroundColor(Color.FromRgb(27, 49, 71))))
-					{
-						copy.Save(outStream, format);
-					}
-			    }
+				string contentRootPath = WebHostEnvironment.ContentRootPath;
+				string imagePath = Path.Combine(contentRootPath, "Images", "Information", imageName);
+				byte[] result = this.ImageService.GetImage(imagePath + ".jpg");
+				return File(result, "image/jpeg");
 			}
-			else
+			catch (Exception)
 			{
-				IImageFormat format;
-				using (Image image = Image.Load(inStream, out format))
-				{
-					using (Image copy = image.Clone(x => x.BackgroundColor(Color.FromRgb(27, 49, 71))))
-					{
-						copy.Save(outStream, format);
-					}
-				}
+				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
+		}
 
-			inStream.Dispose();
-			return outStream.ToArray();			
+		[Route("ThingsToDoItemsImages/{imageName}")]
+		[HttpGet]
+		[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
+		public IActionResult GetThingsToDoItemImage(string imageName)
+		{
+			try
+			{
+				string contentRootPath = WebHostEnvironment.ContentRootPath;
+				string imagePath = Path.Combine(contentRootPath, "Images", "ThingsToDo", imageName);
+				byte[] result = this.ImageService.GetImage(imagePath + ".jpg");
+				return File(result, "image/jpeg");
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
 		}
 	}
 }

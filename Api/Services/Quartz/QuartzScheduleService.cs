@@ -103,7 +103,7 @@ namespace Api.Services.Quartz
 				.Build();
 
 			SimpleScheduleBuilder everyDaySchedule = SimpleScheduleBuilder.Create()
-				.WithIntervalInHours(24)
+				.WithIntervalInHours(24)				
 				.RepeatForever()
 				.WithMisfireHandlingInstructionFireNow();
 
@@ -182,17 +182,20 @@ namespace Api.Services.Quartz
 
 			public Task Execute(IJobExecutionContext context)
 			{
-				DateTime startDateTime = DateTime.ParseExact(context.JobDetail.JobDataMap["StartTime"].ToString(), "dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture);
-				DateTime currentDateTime = DateTime.Now;
+				if ((context.Trigger as ISimpleTrigger)?.TimesTriggered == 1)
+				{
+					DateTime startDateTime = DateTime.ParseExact(context.JobDetail.JobDataMap["StartTime"].ToString(), "dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture);
+					DateTime currentDateTime = Utils.GetGreeceLocalDateTime();
 
-				var startDateTimeNoSeconds = new DateTime(startDateTime.Year, startDateTime.Month, startDateTime.Day, startDateTime.Hour, startDateTime.Minute, 0);
-				var currentDateTimeNoSeconds = new DateTime(currentDateTime.Year, currentDateTime.Month, currentDateTime.Day, currentDateTime.Hour, currentDateTime.Minute, 0);
+					var startDateTimeNoSeconds = new DateTime(startDateTime.Year, startDateTime.Month, startDateTime.Day, startDateTime.Hour, startDateTime.Minute, 0);
+					var currentDateTimeNoSeconds = new DateTime(currentDateTime.Year, currentDateTime.Month, currentDateTime.Day, currentDateTime.Hour, currentDateTime.Minute, 0);
 
-				var result = DateTime.Compare(startDateTimeNoSeconds, currentDateTimeNoSeconds);
+					var result = DateTime.Compare(startDateTimeNoSeconds, currentDateTimeNoSeconds);
 
-				//Fired in the past
-				if (result < 0)
-					return Task.CompletedTask;
+					//Fired in the past
+					if (result < 0)
+						return Task.CompletedTask;
+				}
 
 				Task.Run(async () =>
 				{
@@ -216,18 +219,21 @@ namespace Api.Services.Quartz
 
 			public Task Execute(IJobExecutionContext context)
 			{
-				DateTime startDateTime = DateTime.ParseExact(context.JobDetail.JobDataMap["StartTime"].ToString(), "dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture);
-				DateTime currentDateTime = DateTime.Now;
+				if ((context.Trigger as ISimpleTrigger)?.TimesTriggered == 1)
+				{
+					DateTime startDateTime = DateTime.ParseExact(context.JobDetail.JobDataMap["StartTime"].ToString(), "dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture);
+					DateTime currentDateTime = Utils.GetGreeceLocalDateTime();
 
-				var startDateTimeNoSeconds = new DateTime(startDateTime.Year, startDateTime.Month, startDateTime.Day, startDateTime.Hour, startDateTime.Minute, 0);
-				var currentDateTimeNoSeconds = new DateTime(currentDateTime.Year, currentDateTime.Month, currentDateTime.Day, currentDateTime.Hour, currentDateTime.Minute, 0);
+					var startDateTimeNoSeconds = new DateTime(startDateTime.Year, startDateTime.Month, startDateTime.Day, startDateTime.Hour, startDateTime.Minute, 0);
+					var currentDateTimeNoSeconds = new DateTime(currentDateTime.Year, currentDateTime.Month, currentDateTime.Day, currentDateTime.Hour, currentDateTime.Minute, 0);
 
-				var result = DateTime.Compare(startDateTimeNoSeconds, currentDateTimeNoSeconds);
+					var result = DateTime.Compare(startDateTimeNoSeconds, currentDateTimeNoSeconds);
 
-				//Fired in the past
-				if (result < 0)
-					return Task.CompletedTask;
-
+					//Fired in the past
+					if (result < 0)
+						return Task.CompletedTask;
+				}
+				
 				Task.Run(async () =>
 				{
 					using (var scope = AppDependencyResolver.Current.GetScope())

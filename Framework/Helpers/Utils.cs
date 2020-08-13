@@ -6,7 +6,18 @@ namespace Framework.Helpers
 {
 	public static class Utils
 	{
+		public static string ApplicationDomain = "www.ilianthoshouses.com";
+		public static string ApplicationMailerFrom = "ilianthoshouses@gmail.com";
+
 		public static string FirebaseApplicationName = "ilianthos-houses.firebaseio.com";
+
+		public static string DateFormatString = "dd/MM/yyyy";
+
+		public static string GetPlatformSelectorPath(string reservationId)
+		{
+			return $"https://www.ilianthoshouses.com/PlatformSelector?uniqueId={reservationId}";
+		}
+
 		public static DateTime GetGreeceLocalDateTime()
 		{
 			TimeZoneInfo tzi = GetGreeceTimeZoneInfo();
@@ -33,7 +44,7 @@ namespace Framework.Helpers
 		//TODO:Add the rest
 		public static string GetFirebaseCollectionPath<T>(string accessToken) where T : IRequestModel
 		{
-			if (typeof(T) == typeof(TransferRequestModel))
+			if (typeof(T) == typeof(TransferRequest))
 			{
 				return $"https://{FirebaseApplicationName}/TransferRequests.json?access_token={accessToken}";
 			}
@@ -49,7 +60,7 @@ namespace Framework.Helpers
 		{
 			switch (requestmodel)
 			{
-				case TransferRequestModel transferRequest:
+				case TransferRequest transferRequest:
 					{
 						return $"https://{FirebaseApplicationName}/TransferRequests/{requestmodel.Key}.json?access_token={accessToken}";
 					}

@@ -1,11 +1,8 @@
 ﻿using Framework.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Framework.Models
 {
-	public class TransferRequestModel : IRequestModel
+	public class TransferRequest : IRequestModel
 	{
 		public string Key { get; set; }
 

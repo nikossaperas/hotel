@@ -4,6 +4,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using System;
 using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -37,7 +38,7 @@ namespace Api.Services.HttpRequest
 
 				if (!(resultsResponse.StatusCode == System.Net.HttpStatusCode.Accepted || resultsResponse.StatusCode == System.Net.HttpStatusCode.OK))
 				{
-					this.Logger.LogError($"Patch to Firebase failed - invalid Status Code - Result Status Code:{resultsResponse.StatusCode}");
+					this.Logger.LogError($"Patch failed - invalid Status Code - Result Status Code:{resultsResponse.StatusCode}");
 					operationResult = false;
 				}
 
@@ -58,39 +59,39 @@ namespace Api.Services.HttpRequest
 
 			await this.PollyService.RetryControl<Exception>(async (context) =>
 			{
-				var request = new HttpRequestMessage(new HttpMethod(HTTPMethod.GET.ToString()),url);
-				
+				var request = new HttpRequestMessage(new HttpMethod(HTTPMethod.GET.ToString()), url);
+
 				var resultsResponse = await this.HttpClient.SendAsync(request);
 
 				if (!(resultsResponse.StatusCode == System.Net.HttpStatusCode.OK))
 				{
-					this.Logger.LogError($"Get to Firebase failed - invalid Status Code - Result Status Code:{resultsResponse.StatusCode}");					
+					this.Logger.LogError($"Get failed - invalid Status Code - Result Status Code:{resultsResponse.StatusCode}");
 				}
 
 				operationResult = await resultsResponse.Content.ReadAsStringAsync();
 
 			}, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
-			{				
+			{
 				return null;
 			});
 
 
 			return operationResult;
 		}
-	
-	    public async Task<bool> DeleteAsync(string url)
+
+		public async Task<bool> DeleteAsync(string url)
 		{
 			bool operationResult = false;
 
 			await this.PollyService.RetryControl<Exception>(async (context) =>
 			{
-				var request = new HttpRequestMessage(new HttpMethod(HTTPMethod.DELETE.ToString()),url);
-				
+				var request = new HttpRequestMessage(new HttpMethod(HTTPMethod.DELETE.ToString()), url);
+
 				var resultsResponse = await this.HttpClient.SendAsync(request);
 
 				if (!(resultsResponse.StatusCode == System.Net.HttpStatusCode.Accepted))
 				{
-					this.Logger.LogError($"Delete to Firebase failed - invalid Status Code - Result Status Code:{resultsResponse.StatusCode}");
+					this.Logger.LogError($"Delete failed - invalid Status Code - Result Status Code:{resultsResponse.StatusCode}");
 					operationResult = false;
 				}
 
@@ -103,6 +104,39 @@ namespace Api.Services.HttpRequest
 			});
 
 			return operationResult;
+		}
+
+		public async Task<bool> PostAsync(string url, string jsonValue, string authenticationBearerToken = null)
+		{
+			bool operationResult = false;
+
+			await this.PollyService.RetryControl<Exception>(async (context) =>
+			{
+				var request = new HttpRequestMessage(new HttpMethod(HTTPMethod.POST.ToString()), url);
+				
+				request.Content = new StringContent(jsonValue, Encoding.UTF8, "application/json");
+
+				if(!string.IsNullOrEmpty(authenticationBearerToken))
+					this.HttpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", authenticationBearerToken);
+
+				var resultsResponse = await this.HttpClient.SendAsync(request);
+
+				if (!(resultsResponse.StatusCode == System.Net.HttpStatusCode.Accepted || resultsResponse.StatusCode == System.Net.HttpStatusCode.OK))
+				{
+					this.Logger.LogError($"Post to failed - invalid Status Code - Result Status Code:{resultsResponse.StatusCode}");
+					operationResult = false;
+				}
+
+				operationResult = true;
+
+			}, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
+			{
+				operationResult = false;
+				return null;
+			});
+
+			return operationResult;
+
 		}
 	}
 

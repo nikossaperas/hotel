@@ -1,6 +1,6 @@
 ﻿namespace Framework.Models
 {
-	public class DoNotDisturbRequest : BasicServiceRequestModel
+	public class DoNotDisturbRequest : BasicServiceRequest
 	{
 
 

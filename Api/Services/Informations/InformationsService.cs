@@ -1,0 +1,286 @@
+﻿using Api.Interfaces;
+using Framework.Models;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Api.Services.Informations
+{
+	public class InformationsService : IInformationsService
+	{
+		private List<InformationItem> _allInformationItems; 
+
+		private List<InformationItem> AllInformationItems
+		{
+			get
+			{
+				if (_allInformationItems == null)
+				{
+					_allInformationItems = GetAllInformationItems();
+				}
+
+				return _allInformationItems;
+			}
+		}
+
+		public List<InformationItem> GetMuseumItems()
+		{
+			return AllInformationItems.Where(i => i.Type == "Museums").ToList();
+		}
+
+		public List<InformationItem> GetRestaurantItems()
+		{
+			return AllInformationItems.Where(i => i.Type == "Restaurants").ToList();
+		}
+
+		public List<InformationItem> GetSouvenirItems()
+		{
+			return AllInformationItems.Where(i => i.Type == "Souvenirs").ToList();
+		}
+
+		public List<InformationItem> GetTransportationItems()
+		{
+			return AllInformationItems.Where(i => i.Type == "Transportation").ToList();
+		}
+
+		private List<InformationItem> GetAllInformationItems()
+		{
+			var infoItems = new List<InformationItem>();
+
+			infoItems.AddRange(GetRestaurants());
+			infoItems.AddRange(GetMuseums());
+			infoItems.AddRange(GetSouvenirs());
+			infoItems.AddRange(GetTransportation());
+
+			return infoItems;
+		}
+
+		private List<InformationItem> GetRestaurants()
+		{
+			var InformationItems = new List<InformationItem>();
+						
+			var Obati = new InformationItem
+			{
+				Title = "Obati",
+				Text = "Local and international kitchen. Interesting wine list. Glastros, Mykonos.",
+				MoreUrl = "https://obati.gr/",
+				Type = "Restaurants",
+				ImageName = "info_obati"
+			};
+			InformationItems.Add(Obati);
+
+			var Limnios = new InformationItem
+			{
+				Title = "Limnios",
+				Text = "Local kitchen. Beautiful view, especially on sundown. Agios Stefanos, up on the hill.",
+				MoreUrl = "http://limniostavern.com/en/",
+				Type = "Restaurants",
+				ImageName = "info_limnios"
+			};
+			InformationItems.Add(Limnios);
+
+			var Tsaf = new InformationItem
+			{
+				Title = "Tsaf",
+				Text = "In Ano Mera square. Fish restaurant.",
+				MoreUrl = "https://www.facebook.com/Tsaf-Mykonos-957213430988781/",
+				Type = "Restaurants",
+				ImageName = "info_tsaf"
+			};
+			InformationItems.Add(Tsaf);
+
+			var Appaloosa = new InformationItem
+			{
+				Title = "Appaloosa",
+				Text = "Multi-ethnic kitchen and cocktail bar. Mavrogeni street, Goumenio Sq.",
+				MoreUrl = "http://www.appaloosa-mykonos.com/",
+				Type = "Restaurants",
+				ImageName = "info_apallosa"
+			};
+			InformationItems.Add(Appaloosa);
+
+			var Maereio = new InformationItem
+			{
+				Title = "Ma’ereio",
+				Text = "Local kitchen. N. Kalogera 16 street. ",
+				MoreUrl = "https://www.facebook.com/pages/Maereio/119902498088335",
+				Type = "Restaurants",
+				ImageName = "info_maereio"
+			};
+			InformationItems.Add(Maereio);
+
+
+			var SevenEpta = new InformationItem
+			{
+				Title = "Seven – Epta",
+				Text = "In Ano Mera square. Greek kitchen. Low prices. Suitable for vegeterians.",
+				MoreUrl = "https://www.tripadvisor.com/Restaurant_Review-g2296448-d12691971-Reviews-Seven-Ano_Mera_Mykonos_Cyclades_South_Aegean.html",
+				Type = "Restaurants",
+				ImageName = "info_seven"
+			};
+			InformationItems.Add(SevenEpta);
+
+			var Meating = new InformationItem
+			{
+				Title = "M-eating",
+				Text = "Mediterranean and local kitchen. N. Kalogera 10 street.",
+				MoreUrl = "https://www.facebook.com/pages/M-eating-RestaurantMykonos/380005862034255",
+				Type = "Restaurants",
+				ImageName = "info_meating"
+			};
+			InformationItems.Add(Meating);
+					
+			return InformationItems;
+		}
+
+		private List<InformationItem> GetMuseums()
+		{
+			var InformationItems = new List<InformationItem>();
+
+			var tourliani = new InformationItem
+			{
+				Title = "Tourliani Monastery",
+				Text = "Historic monastery dedicated to Virgin Mary. Wonderful architecture. Ano Mera sq.",
+				MoreUrl = "https://mykonos.gr/en/ano-mera/",
+				Type = "Museums",
+				ImageName = "info_tourlianimonastery"
+			};
+			InformationItems.Add(tourliani);
+
+			var MunicipalGallery = new InformationItem
+			{
+				Title = "Municipal Gallery",
+				Text = "Interesting exhibitions. Free of charge. Matogianni str.",
+				MoreUrl = "https://www.facebook.com/kdeppam/?ref=br_rs",
+				Type = "Museums",
+				ImageName = "info_municipalgallery"
+			};
+			InformationItems.Add(MunicipalGallery);
+
+			var ArcheologicalMuseum = new InformationItem
+			{
+				Title = "Archeological Museum",
+				Text = "Exhibition of life from pre-historic to late-Hellenistic Rhenia and Mykonos. Current Exhibition: “The Palace at 4 a.m.”: Modern artists are inspired by museum exhibits. Old Port, opposite to taxi station.",
+				MoreUrl = "https://neon.org.gr/en/exhibition/the-palace-at-4-a-m-en/",
+				Type = "Museums",
+				ImageName = "info_archeologicaluseum"
+			};
+			InformationItems.Add(ArcheologicalMuseum);
+
+			var FolkloreMuseum = new InformationItem
+			{
+				Title = "Folklore Museum",
+				Text = "Shows the life of Mykonos’ inhabitants during the last four centuries. Interesting collections. Kastro, near Paraportiani church. Two annexes: “Lena’s House” (Matogianni str.) and “Boni’s Windmill” (Old Road to Ano Mera).",
+				MoreUrl = "https://www.mykonosfolkloremuseum.gr",
+				Type = "Museums",
+				ImageName = "info_folkloremuseum"
+			};
+			InformationItems.Add(FolkloreMuseum);
+
+			var MaritimeMuseum = new InformationItem
+			{
+				Title = "Maritime Museum",
+				Text = "Greek maritime history from ancient times to our days. Matogianni str.",
+				MoreUrl = "http://aegean-maritime-museum.gr/en/aegean-maritime-museum-myconos",
+				Type = "Museums",
+				ImageName = "info_maritimemuseum"
+			};
+			InformationItems.Add(MaritimeMuseum);
+
+			var LenasHouseMuseum = new InformationItem
+			{
+				Title = "'Lena’s House' Museum",
+				Text = "Locally handmade jewelry and toys inspired by museum collections. Matogianni str.",
+				MoreUrl = "https://www.facebook.com/Mykonos-Folklore-Museum-1470868149858200/?eid=ARAymQgdRtlMSi5H-OlaZ10I9rZ6KSu6mrtQOGzYPV4JA8on9JmOQGcvOAKVHGzpkbBl6Romb45ZIDVf",
+				Type = "Museums",
+				ImageName = "info_lenashousemuseum"
+			};
+			InformationItems.Add(LenasHouseMuseum);
+
+			return InformationItems;
+		}
+
+		private List<InformationItem> GetSouvenirs()
+		{
+			var InformationItems = new List<InformationItem>();
+
+			var MykonosFarmers = new InformationItem
+			{
+				Title = "Mykonos Farmers",
+				Text = "Local cheesemaking combining traditional knowledge with modern techniques. Cooking classes. Agios Lazaros, Mykonos.",
+				MoreUrl = "https://mykonosfarmers.com/el/",
+				Type = "Souvenirs",
+				ImageName = "info_mykonosfarmers"
+			};
+			InformationItems.Add(MykonosFarmers);
+
+			var KiposXidaki = new InformationItem
+			{
+				Title = "Kipos Xidaki",
+				Text = "Local wines and spirits handmade in a small vineyard in Koutela.You can find them in Flora Market: 1)opposite to Mykonos aeroport, 2)Ano Mera center.",
+				MoreUrl = "https://www.facebook.com/pg/gxydakis/about/?ref=page_internal",
+				Type = "Souvenirs",
+				ImageName = "info_kiposxidaki"
+			};
+			InformationItems.Add(KiposXidaki);
+
+			var BeerMikonu = new InformationItem
+			{
+				Title = "Beer Mikonu",
+				Text = "You can find the locally made beer in several bars, beach bars, taverns, supermarkets and restaurants. They also organize private tours and tasting.",
+				MoreUrl = "http://www.mikonu.gr/",
+				Type = "Souvenirs",
+				ImageName = "info_beermikonu"
+			};
+			InformationItems.Add(BeerMikonu);
+
+			var Triciclo = new InformationItem
+			{
+				Title = "Triciclo Art Shop",
+				Text = "Handmade souvenirs from Greek artists. Excellent quality. 3 Voinovits Ioanni str.",
+				MoreUrl = "https://el-gr.facebook.com/pages/category/Art-Gallery/Triciclo-art-shop-Mykonos-1422591457989438/",
+				Type = "Souvenirs",
+				ImageName = "info_triciclo"
+			};
+			InformationItems.Add(Triciclo);
+
+			var Delos = new InformationItem
+			{
+				Title = "Delos Market",
+				Text = "At the cheese section, don’t miss local cheese “xinotiro” and spicy spread cheese “kopanisti”. Local brands: Mykonos Farmers and Tyrokomio Mykonou. Argyrena, on the way to Ano Mera, next to Venetis bakery.",
+				MoreUrl = "https://www.facebook.com/%CE%94%CE%97%CE%9B%CE%9F%CE%A3-%CE%9C%CE%B1%CF%81%CE%BA%CE%B5%CF%84-%CE%9C%CF%8D%CE%BA%CE%BF%CE%BD%CE%BF%CF%82-1518984101656778/",
+				Type = "Souvenirs",
+				ImageName = "info_delos"
+			};
+			InformationItems.Add(Delos);
+
+			return InformationItems;
+		}
+
+		private List<InformationItem> GetTransportation()
+		{
+			var InformationItems = new List<InformationItem>();
+
+			var iMove = new InformationItem
+			{
+				Title = "iMovie Taxi",
+				Text = "",
+				MoreUrl = "https://imovetaxi.com/?gclid=EAIaIQobChMI1N-8h5Gb4wIVlYXVCh3eVQWREAAYASAAEgI7aPD_BwE",
+				Type = "Transportation",
+				ImageName = "info_imovetaxi"
+			};
+			InformationItems.Add(iMove);
+
+			var Aegean = new InformationItem
+			{
+				Title = "Aegean Taxi",
+				Text = "",
+				MoreUrl = "https://www.aegeantaxi.com/?gclid=EAIaIQobChMIpfy3oJGb4wIVzOR3Ch257g-REAAYASAAEgIr7_D_BwE",
+				Type = "Transportation",
+				ImageName = "info_aegeantaxi"
+			};
+			InformationItems.Add(Aegean);		
+
+			return InformationItems;
+		}
+	}
+}
