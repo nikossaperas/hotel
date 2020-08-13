@@ -22,9 +22,9 @@ using Api.Services.Firebase;
 using Api.Services.Stripe;
 using Api.Services.Reservations;
 using Api.Services.KeyGenerator;
-using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
 using Framework.Helpers;
+using Api.Services.Mailer;
 
 namespace Api
 {
@@ -71,7 +71,8 @@ namespace Api
 			services.AddScoped(typeof(IStripeService), typeof(StripeService));
 			services.AddSingleton(typeof(IFirebaseAuthService), typeof(FirebaseAuthService));
 			services.AddScoped(typeof(IReservationService), typeof(ReservationService));
-			services.AddSingleton(typeof(IKeyGenerator), typeof(KeyGenerator));			
+			services.AddSingleton(typeof(IKeyGenerator), typeof(KeyGenerator));
+			services.AddTransient(typeof(IMailerService), typeof(MailerService));
 		}
 
 		// This method gets called by the runtime. Use this method to configure the HTTP request pipeline.

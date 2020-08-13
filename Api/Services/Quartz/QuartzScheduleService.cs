@@ -103,7 +103,8 @@ namespace Api.Services.Quartz
 				.Build();
 
 			SimpleScheduleBuilder everyDaySchedule = SimpleScheduleBuilder.Create()
-				.WithIntervalInHours(24)				
+				//.WithIntervalInHours(24)				
+				.WithIntervalInMinutes(5)
 				.RepeatForever()
 				.WithMisfireHandlingInstructionFireNow();
 
@@ -182,12 +183,10 @@ namespace Api.Services.Quartz
 
 			public Task Execute(IJobExecutionContext context)
 			{
-				if (!string.IsNullOrEmpty(context.JobDetail.JobDataMap["StartTime"].ToString()))
+				if ((context.Trigger as ISimpleTrigger)?.TimesTriggered == 1)
 				{
 					DateTime startDateTime = DateTime.ParseExact(context.JobDetail.JobDataMap["StartTime"].ToString(), "dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture);
 					DateTime currentDateTime = Utils.GetGreeceLocalDateTime();
-
-					context.JobDetail.JobDataMap["StartTime"] = null;
 
 					var startDateTimeNoSeconds = new DateTime(startDateTime.Year, startDateTime.Month, startDateTime.Day, startDateTime.Hour, startDateTime.Minute, 0);
 					var currentDateTimeNoSeconds = new DateTime(currentDateTime.Year, currentDateTime.Month, currentDateTime.Day, currentDateTime.Hour, currentDateTime.Minute, 0);
@@ -221,12 +220,10 @@ namespace Api.Services.Quartz
 
 			public Task Execute(IJobExecutionContext context)
 			{
-				if (!string.IsNullOrEmpty(context.JobDetail.JobDataMap["StartTime"].ToString()))
+				if ((context.Trigger as ISimpleTrigger)?.TimesTriggered == 1)
 				{
 					DateTime startDateTime = DateTime.ParseExact(context.JobDetail.JobDataMap["StartTime"].ToString(), "dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture);
 					DateTime currentDateTime = Utils.GetGreeceLocalDateTime();
-
-					context.JobDetail.JobDataMap["StartTime"] = null;
 
 					var startDateTimeNoSeconds = new DateTime(startDateTime.Year, startDateTime.Month, startDateTime.Day, startDateTime.Hour, startDateTime.Minute, 0);
 					var currentDateTimeNoSeconds = new DateTime(currentDateTime.Year, currentDateTime.Month, currentDateTime.Day, currentDateTime.Hour, currentDateTime.Minute, 0);
