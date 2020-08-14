@@ -1,4 +1,5 @@
 ﻿using Api.Interfaces;
+using Framework.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System;
@@ -23,15 +24,15 @@ namespace Api.Controllers
 			{
 				return new JsonResult(this.MealMenuService.GetMealMenu());
 			}
-			catch(Exception)
+			catch (Exception)
 			{
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
 
 		[HttpPost]
-		[Route("PostMealMenu")]		
-		public async Task<IActionResult> Post(Framework.Models.MealMenu mealMenu)
+		[Route("PostMealMenu")]
+		public async Task<IActionResult> Post(MealMenu mealMenu)
 		{
 			try
 			{
@@ -43,6 +44,14 @@ namespace Api.Controllers
 			{
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
+		}
+
+		[HttpPost]
+		[Route("AddMealMenuItem")]		
+		public Task<IActionResult> AddMealMenuItem(MealMenuItem newMenuItem)
+		{
+			//TODO: MOVE ON FROM HERE!
+			throw new NotImplementedException();
 		}
 	}
 }
