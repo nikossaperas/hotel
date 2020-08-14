@@ -6,5 +6,6 @@ namespace Api.Interfaces
 	{
 		Task<bool> EmptyCollection(string collectionUrlPath);
 		Task ClearBasicServiceRequests<T>() where T:IRequestModel;
+		Task<bool> UpdateCollectionItem(string collectionUrlPath, string jsonPatch);
 	}
 }

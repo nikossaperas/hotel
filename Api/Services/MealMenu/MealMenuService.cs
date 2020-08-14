@@ -2,6 +2,13 @@
 using System;
 using Api.Services.InMemoryCache;
 using Microsoft.Extensions.Logging;
+using System.Data.SqlClient;
+using Api.Configuration;
+using Microsoft.Extensions.Options;
+using System.Threading.Tasks;
+using Dapper;
+using System.Linq;
+using Framework.Helpers;
 
 namespace Api.Services.MealMenu
 {
@@ -9,21 +16,32 @@ namespace Api.Services.MealMenu
 	{
 		MealMenuCache MealMenuCache;
 		private ILogger<MealMenuService> Logger { get; set; }
+		private IFirebaseRestClientService FirebaseRestClientService { get; set; }
+		private ApiConfiguration ApiConfiguration { get; set; }
 
-		public MealMenuService(IInMemoryCache<Framework.Models.MealMenu> mealMenuCache,ILogger<MealMenuService> logger)
+		public MealMenuService(IOptionsSnapshot<ApiConfiguration> configuration,IFirebaseRestClientService firebaseRestClientService, IInMemoryCache<Framework.Models.MealMenu> mealMenuCache, ILogger<MealMenuService> logger)
 		{
 			this.MealMenuCache = (MealMenuCache)mealMenuCache;
+			this.FirebaseRestClientService = firebaseRestClientService;
 			this.Logger = logger;
+			this.ApiConfiguration = configuration.Value;
 		}
 
-		public void Update(Framework.Models.MealMenu model)
+		public async Task Update(Framework.Models.MealMenu newMealMenu)
 		{
 			try
 			{
-				//TODO: Update in database
+				Framework.Models.MealMenu existingMenu = this.MealMenuCache.Get();
+				var existingVersion = int.Parse(existingMenu.Version);
+				newMealMenu.Version = (++existingVersion).ToString();
 
-				//then update in cache
-				this.MealMenuCache.Set(model);
+				await UpdateMealMenuToDB(newMealMenu);
+
+				_ = Task.Run(async () => {
+					await UpdateMenuVersionToFirebase(newMealMenu);
+				});
+
+				this.MealMenuCache.Set(newMealMenu);
 			}
 			catch (Exception ex)
 			{
@@ -32,22 +50,66 @@ namespace Api.Services.MealMenu
 			}
 		}
 
+		private async Task UpdateMenuVersionToFirebase(Framework.Models.MealMenu newMealMenu)
+		{
+			string jsonPatch = "{" + $"\"Version\":{newMealMenu.Version}" + "}";
+
+			await this.FirebaseRestClientService.UpdateCollectionItem(Utils.GetFirebaseMealMenuVersionCollectionPath(),jsonPatch);
+		}
+
+		private async Task UpdateMealMenuToDB(Framework.Models.MealMenu model)
+		{
+			using (var connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			{
+				await connection.ExecuteAsync("Update Data " +
+						"SET Value = @Value" +
+						" WHERE DataType = @DataType",
+						new
+						{
+							@DataType = "MealMenu",
+							@Value = Newtonsoft.Json.JsonConvert.SerializeObject(model)
+						});
+			}
+		}
+
+		private async Task<Framework.Models.MealMenu> GetMealMenuFromDB()
+		{
+			Framework.Models.MealMenu mealMenu = null;
+
+			using (var connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			{
+				await connection.OpenAsync();
+
+				string sqlStatement =
+					@"Select * from Data 
+					WHERE DataType = @MealMenu;";
+
+				var mealMenuJson = (await connection.QueryAsync<string>(sqlStatement, param: new { @MealMenu = "MealMenu" })).FirstOrDefault();
+				mealMenu = Newtonsoft.Json.JsonConvert.DeserializeObject<Framework.Models.MealMenu>(mealMenuJson);
+			}
+
+			return mealMenu;
+		}
+
 		public Framework.Models.MealMenu GetMealMenu()
 		{
 			try
 			{
 				return this.MealMenuCache.Get();
 			}
-			catch(Exception ex)
+			catch (Exception ex)
 			{
 				this.Logger.LogError(ex, ex.Message);
 				throw;
-			}		
+			}
 		}
 
-		public void Start()
+		public async Task Start()
 		{
-			//TODO:Load meal menu from database and add in cache!			
+			Framework.Models.MealMenu mealMenu = await GetMealMenuFromDB();
+
+			if (mealMenu != null)
+				this.MealMenuCache.Set(mealMenu);
 		}
 	}
 }

@@ -15,7 +15,7 @@ namespace Framework.Helpers
 
 		public static string GetPlatformSelectorPath(string reservationId)
 		{
-			return $"https://www.ilianthoshouses.com/PlatformSelector?uniqueId={reservationId}";
+			return $"https://{ApplicationDomain}/PlatformSelector?uniqueId={reservationId}";
 		}
 
 		public static DateTime GetGreeceLocalDateTime()
@@ -35,12 +35,10 @@ namespace Framework.Helpers
 
 			return localizedDateTime;
 		}
-
 		public static TimeZoneInfo GetGreeceTimeZoneInfo()
 		{
 			return TimeZoneInfo.FindSystemTimeZoneById("GTB Standard Time");
 		}
-
 		//TODO:Add the rest
 		public static string GetFirebaseCollectionPath<T>(string accessToken) where T : IRequestModel
 		{
@@ -54,7 +52,6 @@ namespace Framework.Helpers
 			}
 			return null;
 		}
-
 		//TODO:Add the rest
 		public static string GetFirebaseCollectionItemPath<T>(T requestmodel, string accessToken) where T : IRequestModel
 		{
@@ -73,7 +70,12 @@ namespace Framework.Helpers
 			}
 		}
 
-		public static string GetFirebaseCollectionItemPathWithAuthToken(string requestType,string requestKey,string authtoken)
+		public static string GetFirebaseMealMenuVersionCollectionPath()
+		{
+			return $"https://{FirebaseApplicationName}/MealMenu.json?access_token=";
+		}
+
+		public static string GetFirebaseCollectionItemPathWithAuthToken(string requestType, string requestKey, string authtoken)
 		{
 			return $"https://{FirebaseApplicationName}/{requestType}/{requestKey}.json?access_token={authtoken}";
 		}

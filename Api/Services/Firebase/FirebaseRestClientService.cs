@@ -118,6 +118,23 @@ namespace Api.Services.Firebase
 			}
 		}
 
+		public async Task<bool> UpdateCollectionItem(string collectionUrlPath,string jsonPatch)
+		{
+			try
+			{
+				string accessToken = await this.Credential.GetAccessTokenForRequestAsync();
+
+				bool operationResult = await this.HttpRequestService.PatchAsync(collectionUrlPath, jsonPatch, accessToken);
+
+				return operationResult;
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+				return false;
+			}
+		}
+
 		public async Task<bool> EmptyCollection(string collectionUrlPath)
 		{
 			try

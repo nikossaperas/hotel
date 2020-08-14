@@ -150,6 +150,10 @@ namespace Api
 				//Initialize Id Generator
 				IKeyGenerator keyGenerator = app.ApplicationServices.GetService<IKeyGenerator>();
 				keyGenerator.Start();
+
+				//Initialize Meal Menu
+				IMealMenuService mealMenuService = app.ApplicationServices.GetService<IMealMenuService>();
+				await mealMenuService.Start();
 			});
 
 			//In ASP.NET core, by default, static files are served from only the wwwroot folder. 

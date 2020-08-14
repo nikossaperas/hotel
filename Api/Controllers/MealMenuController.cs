@@ -1,13 +1,12 @@
 ﻿using Api.Interfaces;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 
 namespace Api.Controllers
 {
-	public class MealMenuController :ControllerBase
+	public class MealMenuController : ControllerBase
 	{
 		private IMealMenuService MealMenuService { get; set; }
 
@@ -16,7 +15,34 @@ namespace Api.Controllers
 			this.MealMenuService = mealMenuService;
 		}
 
+		[Route("GetMealMenu")]
+		[HttpGet]
+		public IActionResult Get()
+		{
+			try
+			{
+				return new JsonResult(this.MealMenuService.GetMealMenu());
+			}
+			catch(Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
 
+		[HttpPost]
+		[Route("PostMealMenu")]		
+		public async Task<IActionResult> Post(Framework.Models.MealMenu mealMenu)
+		{
+			try
+			{
+				await this.MealMenuService.Update(mealMenu);
 
+				return Ok();
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
 	}
 }
