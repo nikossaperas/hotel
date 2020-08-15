@@ -219,6 +219,8 @@ namespace Api.Services.Quartz
 
 			public Task Execute(IJobExecutionContext context)
 			{
+				return Task.CompletedTask;
+
 				//if ((context.Trigger as ISimpleTrigger)?.TimesTriggered == 1)
 				//{
 				//DateTime startDateTime = DateTime.ParseExact(context.JobDetail.JobDataMap["StartTime"].ToString(), "dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture);
