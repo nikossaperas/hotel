@@ -98,7 +98,7 @@ namespace Api
 			services.AddScoped(typeof(IImageService), typeof(ImageService));
 			services.AddSingleton(typeof(IInformationsService), typeof(InformationsService));
 			services.AddSingleton(typeof(IInMemoryCache<MealMenu>), typeof(MealMenuCache));
-			services.AddSingleton(typeof(IMealMenuService), typeof(MealMenuService));
+			//services.AddSingleton(typeof(IMealMenuService), typeof(MealMenuService));
 		}
 
 		// This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
@@ -152,8 +152,8 @@ namespace Api
 				keyGenerator.Start();
 
 				//Initialize Meal Menu
-				IMealMenuService mealMenuService = app.ApplicationServices.GetService<IMealMenuService>();
-				await mealMenuService.Start();
+				//IMealMenuService mealMenuService = app.ApplicationServices.GetService<IMealMenuService>();
+				//await mealMenuService.Start();
 			});
 
 			//In ASP.NET core, by default, static files are served from only the wwwroot folder. 

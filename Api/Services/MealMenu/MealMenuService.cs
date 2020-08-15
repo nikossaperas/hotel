@@ -8,7 +8,9 @@ using Microsoft.Extensions.Options;
 using System.Threading.Tasks;
 using Dapper;
 using System.Linq;
+using Api.Helpers;
 using Framework.Helpers;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Api.Services.MealMenu
 {
@@ -19,12 +21,16 @@ namespace Api.Services.MealMenu
 		private IFirebaseRestClientService FirebaseRestClientService { get; set; }
 		private ApiConfiguration ApiConfiguration { get; set; }
 
-		public MealMenuService(IOptionsSnapshot<ApiConfiguration> configuration,IFirebaseRestClientService firebaseRestClientService, IInMemoryCache<Framework.Models.MealMenu> mealMenuCache, ILogger<MealMenuService> logger)
+		public MealMenuService(IFirebaseRestClientService firebaseRestClientService, IInMemoryCache<Framework.Models.MealMenu> mealMenuCache, ILogger<MealMenuService> logger)
 		{
+			using (var scope = AppDependencyResolver.Current.GetScope())
+			{
+				this.ApiConfiguration = (scope.ServiceProvider.GetService<IOptionsSnapshot<ApiConfiguration>>()).Value;
+			}
+
 			this.MealMenuCache = (MealMenuCache)mealMenuCache;
 			this.FirebaseRestClientService = firebaseRestClientService;
 			this.Logger = logger;
-			this.ApiConfiguration = configuration.Value;
 		}
 
 		public async Task Update(Framework.Models.MealMenu newMealMenu)
