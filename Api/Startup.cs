@@ -151,6 +151,7 @@ namespace Api
 				IKeyGenerator keyGenerator = app.ApplicationServices.GetService<IKeyGenerator>();
 				keyGenerator.Start();
 
+				//TODO:VERIFY THIS!!
 				//Initialize Meal Menu
 				//IMealMenuService mealMenuService = app.ApplicationServices.GetService<IMealMenuService>();
 				//await mealMenuService.Start();
