@@ -24,14 +24,10 @@ namespace Api.Services.Polly
 		private IMailerService MailerService { get; set; }
 		private ApiConfiguration ApiConfiguration { get; set; }
 
-		public PollyService(ILogger<PollyService> logger)
+		public PollyService(ILogger<PollyService> logger, IOptionsSnapshot<ApiConfiguration> apiConfiguration, IMailerService mailerService)
 		{
-			using (var scope = AppDependencyResolver.Current.GetScope())
-			{
-				this.ApiConfiguration = scope.ServiceProvider.GetService<IOptionsSnapshot<ApiConfiguration>>().Value;
-				this.MailerService = scope.ServiceProvider.GetService<IMailerService>();
-			}
-
+			this.ApiConfiguration = apiConfiguration.Value;
+			this.MailerService = mailerService;
 			Policies = new List<IAsyncPolicy>();
 			Logger = logger;
 		}

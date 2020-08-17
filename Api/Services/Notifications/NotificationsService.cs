@@ -15,12 +15,9 @@ namespace Api.Services.Notifications
 	{
 		private ApiConfiguration ApiConfiguration { get; set; }
 
-		public NotificationsService()
+		public NotificationsService(IOptionsSnapshot<ApiConfiguration> apiConfiguration)
 		{
-			using (var scope = AppDependencyResolver.Current.GetScope())
-			{
-				this.ApiConfiguration = (scope.ServiceProvider.GetService<IOptionsSnapshot<ApiConfiguration>>()).Value;
-			}
+			this.ApiConfiguration = apiConfiguration.Value;
 		}
 
 		public async Task<bool> NotificationExists(DateTime dateTime, Enums.NotificationType type)

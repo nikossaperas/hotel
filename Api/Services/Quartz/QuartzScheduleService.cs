@@ -2,16 +2,16 @@
 using System.Globalization;
 using System.Threading.Tasks;
 using Api.Configuration;
-using Api.Helpers;
 using Api.Interfaces;
+using Autofac;
 using Framework.Helpers;
 using Framework.Models;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Quartz;
 using Quartz.Impl;
 using Quartz.Simpl;
+using Quartz.Spi;
 
 namespace Api.Services.Quartz
 {
@@ -20,15 +20,14 @@ namespace Api.Services.Quartz
 		private IScheduler Scheduler { get; set; }
 		private ApiConfiguration ApiConfiguration { get; set; }
 		private IOptionsMonitor<ApiConfiguration> ApiConfigurationMonitor { get; set; }
+		private ICustomJobFactory Factory { get; set; }
 
-		public QuartzScheduleService()
+		public QuartzScheduleService(IOptionsSnapshot<ApiConfiguration> apiConfiguration, IOptionsMonitor<ApiConfiguration> optionsMonitor,ICustomJobFactory factory)
 		{
-			using (var scope = AppDependencyResolver.Current.GetScope())
-			{
-				this.ApiConfiguration = (scope.ServiceProvider.GetService<IOptionsSnapshot<ApiConfiguration>>()).Value;
-				this.ApiConfigurationMonitor = scope.ServiceProvider.GetService<IOptionsMonitor<ApiConfiguration>>();
-				this.ApiConfigurationMonitor.OnChange(ConfigurationChanged);
-			}
+			this.ApiConfiguration = apiConfiguration.Value;
+			this.ApiConfigurationMonitor = optionsMonitor;
+			this.ApiConfigurationMonitor.OnChange(ConfigurationChanged);
+			this.Factory = factory;
 		}
 
 		private void ConfigurationChanged(ApiConfiguration apiConfiguration)
@@ -162,10 +161,8 @@ namespace Api.Services.Quartz
 
 		public async Task Start()
 		{
-			ISchedulerFactory schedulerFactory = new StdSchedulerFactory();
-			Scheduler = await schedulerFactory.GetScheduler();
-			Scheduler.JobFactory = new SimpleJobFactory();
-			await Scheduler.Start();
+			Scheduler = await StdSchedulerFactory.GetDefaultScheduler();
+			Scheduler.JobFactory = (IJobFactory)this.Factory;
 
 			if (this.ApiConfiguration.Settings.ApiSettings.EventsNotificationsTime.Enabled)
 				await AddEventsNotificationsScheduleToQuartz();
@@ -174,6 +171,8 @@ namespace Api.Services.Quartz
 				await AddWeatherNotificationsScheduleToQuartz();
 
 			await AddBasicServicesCleanUpScheduleToQuartz();
+
+			await Scheduler.Start();
 		}
 
 		public void Shutdown()
@@ -182,116 +181,129 @@ namespace Api.Services.Quartz
 		}
 
 		[DisallowConcurrentExecution]
-		public class EventsNotificationsJob : IJob
+		public class EventsNotificationsJob : IJob, IServiceDependentJob
 		{
+			public ILifetimeScope ChildLifeTimeScope { get; set; }
+
 			public EventsNotificationsJob()
 			{
 
 			}
 
-			public Task Execute(IJobExecutionContext context)
+			public async Task Execute(IJobExecutionContext context)
 			{
-
-				DateTime greeceLocalDateTime = Utils.GetGreeceLocalDateTime();
-
-				DateTime greeceLocalDateTimeNoSecs = new DateTime(greeceLocalDateTime.Year, greeceLocalDateTime.Month, greeceLocalDateTime.Day, greeceLocalDateTime.Hour, greeceLocalDateTime.Minute, 0, 0);
-
-				DateTime originalStartDateTime = DateTime.ParseExact(context.JobDetail.JobDataMap["StartTime"].ToString(), "dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture);
-
-				DateTime scheduledRunDateTime = greeceLocalDateTimeNoSecs.Date.AddHours(originalStartDateTime.Hour).AddMinutes(originalStartDateTime.Minute);
-
-
-				if (scheduledRunDateTime == greeceLocalDateTimeNoSecs)
+				try
 				{
-					//Normal Run
-				}
-				//Fired for past date
-				else if (scheduledRunDateTime < greeceLocalDateTimeNoSecs)
-				{
-					return Task.CompletedTask;
-				}
+					DateTime greeceLocalDateTime = Utils.GetGreeceLocalDateTime();
 
-				Task.Run(async () =>
-				{
-					using (var scope = AppDependencyResolver.Current.GetScope())
+					DateTime greeceLocalDateTimeNoSecs = new DateTime(greeceLocalDateTime.Year, greeceLocalDateTime.Month, greeceLocalDateTime.Day, greeceLocalDateTime.Hour, greeceLocalDateTime.Minute, 0, 0);
+
+					DateTime originalStartDateTime = DateTime.ParseExact(context.JobDetail.JobDataMap["StartTime"].ToString(), "dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture);
+
+					DateTime scheduledRunDateTime = greeceLocalDateTimeNoSecs.Date.AddHours(originalStartDateTime.Hour).AddMinutes(originalStartDateTime.Minute);
+
+
+					if (scheduledRunDateTime == greeceLocalDateTimeNoSecs)
 					{
-						IEventsService eventsService = scope.ServiceProvider.GetService<IEventsService>();
-						await eventsService.NotifyForTodayEvents();
+						//Normal Run
 					}
-				});
+					//Fired for past date
+					else if (scheduledRunDateTime < greeceLocalDateTimeNoSecs)
+					{
+						return;
+					}
 
-				return Task.CompletedTask;
+					IEventsService eventsService = this.ChildLifeTimeScope.Resolve<IEventsService>();
+					await eventsService.NotifyForTodayEvents();
+				}
+				catch (Exception)
+				{
+
+				}
+				finally
+				{
+					this.ChildLifeTimeScope.Dispose();
+				}
 			}
 		}
 
 		[DisallowConcurrentExecution]
-		public class WeatherNotificationsJob : IJob
+		public class WeatherNotificationsJob : IJob, IServiceDependentJob
 		{
+			public ILifetimeScope ChildLifeTimeScope { get; set; }
+
 			public WeatherNotificationsJob()
 			{
 
 			}
 
-			public Task Execute(IJobExecutionContext context)
+			public async Task Execute(IJobExecutionContext context)
 			{
-				DateTime greeceLocalDateTime = Utils.GetGreeceLocalDateTime();
-
-				DateTime greeceLocalDateTimeNoSecs = new DateTime(greeceLocalDateTime.Year, greeceLocalDateTime.Month, greeceLocalDateTime.Day, greeceLocalDateTime.Hour, greeceLocalDateTime.Minute, 0, 0);
-
-				DateTime originalStartDateTime = DateTime.ParseExact(context.JobDetail.JobDataMap["StartTime"].ToString(), "dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture);
-
-				DateTime scheduledRunDateTime = greeceLocalDateTimeNoSecs.Date.AddHours(originalStartDateTime.Hour).AddMinutes(originalStartDateTime.Minute);
-
-
-				if (scheduledRunDateTime == greeceLocalDateTimeNoSecs)
+				try
 				{
-					//Normal Run
-				}
-				//Fired for past date
-				else if (scheduledRunDateTime < greeceLocalDateTimeNoSecs)
-				{
-					return Task.CompletedTask;
-				}
+					DateTime greeceLocalDateTime = Utils.GetGreeceLocalDateTime();
 
-				Task.Run(async () =>
-				{
-					using (var scope = AppDependencyResolver.Current.GetScope())
+					DateTime greeceLocalDateTimeNoSecs = new DateTime(greeceLocalDateTime.Year, greeceLocalDateTime.Month, greeceLocalDateTime.Day, greeceLocalDateTime.Hour, greeceLocalDateTime.Minute, 0, 0);
+
+					DateTime originalStartDateTime = DateTime.ParseExact(context.JobDetail.JobDataMap["StartTime"].ToString(), "dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture);
+
+					DateTime scheduledRunDateTime = greeceLocalDateTimeNoSecs.Date.AddHours(originalStartDateTime.Hour).AddMinutes(originalStartDateTime.Minute);
+
+
+					if (scheduledRunDateTime == greeceLocalDateTimeNoSecs)
 					{
-						ILogger<WeatherNotificationsJob> logger = scope.ServiceProvider.GetService<ILogger<WeatherNotificationsJob>>();
-
-						logger.LogInformation("Weather Notification job triggered..");
-
-						IWeatherService eventsService = scope.ServiceProvider.GetService<IWeatherService>();
-						await eventsService.NotifyForTodaysWeather();
+						//Normal Run
 					}
-				});
+					//Fired for past date
+					else if (scheduledRunDateTime < greeceLocalDateTimeNoSecs)
+					{
+						return;
+					}
 
-				return Task.CompletedTask;
+					ILogger<WeatherNotificationsJob> logger = this.ChildLifeTimeScope.Resolve<ILogger<WeatherNotificationsJob>>();
+
+					logger.LogInformation("Weather Notification job triggered..");
+
+					IWeatherService eventsService = this.ChildLifeTimeScope.Resolve<IWeatherService>();
+					await eventsService.NotifyForTodaysWeather();
+				}
+				catch (Exception)
+				{
+
+				}
+				finally
+				{
+					ChildLifeTimeScope.Dispose();
+				}
 			}
 		}
 
 		[DisallowConcurrentExecution]
-		public class BasicServicesRequestsCleanUpJob : IJob
+		public class BasicServicesRequestsCleanUpJob : IJob, IServiceDependentJob
 		{
+			public ILifetimeScope ChildLifeTimeScope { get; set; }
+
 			public BasicServicesRequestsCleanUpJob()
 			{
 
 			}
 
-			public Task Execute(IJobExecutionContext context)
+			public async Task Execute(IJobExecutionContext context)
 			{
-				Task.Run(async () =>
+				try
 				{
-					using (var scope = AppDependencyResolver.Current.GetScope())
-					{
-						IFirebaseRestClientService firebaseClientService = scope.ServiceProvider.GetService<IFirebaseRestClientService>();
-						//TODO: add the rest
-						await firebaseClientService.ClearBasicServiceRequests<DoNotDisturbRequest>();
+					IFirebaseRestClientService firebaseClientService = this.ChildLifeTimeScope.Resolve<IFirebaseRestClientService>();
+					//TODO: add the rest
+					await firebaseClientService.ClearBasicServiceRequests<DoNotDisturbRequest>();
+				}
+				catch (Exception)
+				{
 
-					}
-				});
-
-				return Task.CompletedTask;
+				}
+				finally
+				{
+					this.ChildLifeTimeScope.Dispose();
+				}
 			}
 		}
 
@@ -308,6 +320,28 @@ namespace Api.Services.Quartz
 			public const string BasicServiceRequestsCleanUpTriggerId = "BasicServiceRequestsCleanUpTriggerId";
 			public const string BasicServiceRequestsCleanUpGroupName = "BasicServiceRequestsCleanUpGroupName";
 			public const string BasicServiceRequestsCleanUpJobName = "BasicServiceRequestsCleanUpJobName";
+		}
+	}
+
+	public class CustomJobFactory : SimpleJobFactory, ICustomJobFactory
+	{
+		private readonly ILifetimeScope _LifetimeScope;
+
+		public CustomJobFactory(ILifetimeScope lifetimeScope)
+		{
+			_LifetimeScope = lifetimeScope;
+		}
+
+		public override IJob NewJob(TriggerFiredBundle bundle, IScheduler scheduler)
+		{
+			IJob newJob = base.NewJob(bundle, scheduler);
+
+			if (newJob is IServiceDependentJob serviceDependentJob)
+			{
+				serviceDependentJob.ChildLifeTimeScope = _LifetimeScope.BeginLifetimeScope();
+			}
+
+			return newJob;
 		}
 	}
 }

@@ -21,7 +21,7 @@ namespace Api.Services.Images
 		{
 			try
 			{
-				byte[] photoBytes = System.IO.File.ReadAllBytes(imagePath);
+				byte[] photoBytes = File.ReadAllBytes(imagePath);
 				var inStream = new MemoryStream(photoBytes);
 				var outStream = new MemoryStream();
 

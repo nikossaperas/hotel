@@ -7,10 +7,7 @@ using Api.Configuration;
 using Microsoft.Extensions.Options;
 using System.Threading.Tasks;
 using Dapper;
-using System.Linq;
-using Api.Helpers;
 using Framework.Helpers;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace Api.Services.MealMenu
 {
@@ -21,16 +18,11 @@ namespace Api.Services.MealMenu
 		private IFirebaseRestClientService FirebaseRestClientService { get; set; }
 		private ApiConfiguration ApiConfiguration { get; set; }
 
-		public MealMenuService(IInMemoryCache<Framework.Models.MealMenu> mealMenuCache, ILogger<MealMenuService> logger)
+		public MealMenuService(IInMemoryCache<Framework.Models.MealMenu> mealMenuCache, ILogger<MealMenuService> logger, IOptionsSnapshot<ApiConfiguration> apiConfiguration, IFirebaseRestClientService firebaseRestClientService)
 		{
-			using (var scope = AppDependencyResolver.Current.GetScope())
-			{
-				this.ApiConfiguration = scope.ServiceProvider.GetService<IOptionsSnapshot<ApiConfiguration>>().Value;
-				this.FirebaseRestClientService = scope.ServiceProvider.GetService<IFirebaseRestClientService>();
-			}
-
+			this.ApiConfiguration = apiConfiguration.Value;
+			this.FirebaseRestClientService = firebaseRestClientService;
 			this.MealMenuCache = (MealMenuCache)mealMenuCache;
-			
 			this.Logger = logger;
 		}
 
@@ -44,7 +36,8 @@ namespace Api.Services.MealMenu
 
 				await UpdateMealMenuToDB(newMealMenu);
 
-				_ = Task.Run(async () => {
+				_ = Task.Run(async () =>
+				{
 					await UpdateMenuVersionToFirebase(newMealMenu);
 				});
 
@@ -61,7 +54,7 @@ namespace Api.Services.MealMenu
 		{
 			string jsonPatch = "{" + $"\"Version\":{newMealMenu.Version}" + "}";
 
-			await this.FirebaseRestClientService.UpdateCollectionItem(Utils.GetFirebaseMealMenuVersionCollectionPath(),jsonPatch);
+			await this.FirebaseRestClientService.UpdateCollectionItem(Utils.GetFirebaseMealMenuVersionCollectionPath(), jsonPatch);
 		}
 
 		private async Task UpdateMealMenuToDB(Framework.Models.MealMenu model)
