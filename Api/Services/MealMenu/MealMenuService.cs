@@ -21,15 +21,16 @@ namespace Api.Services.MealMenu
 		private IFirebaseRestClientService FirebaseRestClientService { get; set; }
 		private ApiConfiguration ApiConfiguration { get; set; }
 
-		public MealMenuService(IFirebaseRestClientService firebaseRestClientService, IInMemoryCache<Framework.Models.MealMenu> mealMenuCache, ILogger<MealMenuService> logger)
+		public MealMenuService(IInMemoryCache<Framework.Models.MealMenu> mealMenuCache, ILogger<MealMenuService> logger)
 		{
 			using (var scope = AppDependencyResolver.Current.GetScope())
 			{
-				this.ApiConfiguration = (scope.ServiceProvider.GetService<IOptionsSnapshot<ApiConfiguration>>()).Value;
+				this.ApiConfiguration = scope.ServiceProvider.GetService<IOptionsSnapshot<ApiConfiguration>>().Value;
+				this.FirebaseRestClientService = scope.ServiceProvider.GetService<IFirebaseRestClientService>();
 			}
 
 			this.MealMenuCache = (MealMenuCache)mealMenuCache;
-			this.FirebaseRestClientService = firebaseRestClientService;
+			
 			this.Logger = logger;
 		}
 
@@ -87,10 +88,10 @@ namespace Api.Services.MealMenu
 				await connection.OpenAsync();
 
 				string sqlStatement =
-					@"Select * from Data 
-					WHERE DataType = @MealMenu;";
+					@"Select Value from Data 
+					WHERE DataType = 'MealMenu';";
 
-				var mealMenuJson = (await connection.QueryAsync<string>(sqlStatement, param: new { @MealMenu = "MealMenu" })).FirstOrDefault();
+				var mealMenuJson = await connection.QueryFirstOrDefaultAsync<string>(sqlStatement);
 				mealMenu = Newtonsoft.Json.JsonConvert.DeserializeObject<Framework.Models.MealMenu>(mealMenuJson);
 			}
 
