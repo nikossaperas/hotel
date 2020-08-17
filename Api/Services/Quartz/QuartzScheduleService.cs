@@ -173,6 +173,7 @@ namespace Api.Services.Quartz
 			Scheduler?.Shutdown();
 		}
 
+		[DisallowConcurrentExecution]
 		public class EventsNotificationsJob : IJob
 		{
 			public EventsNotificationsJob()
@@ -182,19 +183,24 @@ namespace Api.Services.Quartz
 
 			public Task Execute(IJobExecutionContext context)
 			{
-				if ((context.Trigger as ISimpleTrigger)?.TimesTriggered == 1)
+
+				DateTime greeceLocalDateTime = Utils.GetGreeceLocalDateTime();
+
+				DateTime greeceLocalDateTimeNoSecs = new DateTime(greeceLocalDateTime.Year, greeceLocalDateTime.Month, greeceLocalDateTime.Day, greeceLocalDateTime.Hour, greeceLocalDateTime.Minute, 0, 0);
+
+				DateTime originalStartDateTime = DateTime.ParseExact(context.JobDetail.JobDataMap["StartTime"].ToString(), "dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture);
+
+				DateTime scheduledRunDateTime = greeceLocalDateTimeNoSecs.Date.AddHours(originalStartDateTime.Hour).AddMinutes(originalStartDateTime.Minute);
+
+
+				if (scheduledRunDateTime == greeceLocalDateTimeNoSecs)
 				{
-					DateTime startDateTime = DateTime.ParseExact(context.JobDetail.JobDataMap["StartTime"].ToString(), "dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture);
-					DateTime currentDateTime = Utils.GetGreeceLocalDateTime();
-
-					var startDateTimeNoSeconds = new DateTime(startDateTime.Year, startDateTime.Month, startDateTime.Day, startDateTime.Hour, startDateTime.Minute, 0);
-					var currentDateTimeNoSeconds = new DateTime(currentDateTime.Year, currentDateTime.Month, currentDateTime.Day, currentDateTime.Hour, currentDateTime.Minute, 0);
-
-					var result = DateTime.Compare(startDateTimeNoSeconds, currentDateTimeNoSeconds);
-
-					//Fired in the past
-					if (result < 0)
-						return Task.CompletedTask;
+					//Normal Run
+				}
+				//Fired for past date
+				else if (scheduledRunDateTime < greeceLocalDateTimeNoSecs)
+				{
+					return Task.CompletedTask;
 				}
 
 				Task.Run(async () =>
@@ -210,6 +216,7 @@ namespace Api.Services.Quartz
 			}
 		}
 
+		[DisallowConcurrentExecution]
 		public class WeatherNotificationsJob : IJob
 		{
 			public WeatherNotificationsJob()
@@ -219,21 +226,24 @@ namespace Api.Services.Quartz
 
 			public Task Execute(IJobExecutionContext context)
 			{
-				return Task.CompletedTask;
+				DateTime greeceLocalDateTime = Utils.GetGreeceLocalDateTime();
 
-				//if ((context.Trigger as ISimpleTrigger)?.TimesTriggered == 1)
-				//{
-				//DateTime startDateTime = DateTime.ParseExact(context.JobDetail.JobDataMap["StartTime"].ToString(), "dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture);
-				//DateTime currentDateTime = Utils.GetGreeceLocalDateTime();
+				DateTime greeceLocalDateTimeNoSecs = new DateTime(greeceLocalDateTime.Year,greeceLocalDateTime.Month,greeceLocalDateTime.Day,greeceLocalDateTime.Hour,greeceLocalDateTime.Minute,0,0);
 
-				//var startDateTimeNoSeconds = new DateTime(startDateTime.Year, startDateTime.Month, startDateTime.Day, startDateTime.Hour, startDateTime.Minute, 0);
-				//var currentDateTimeNoSeconds = new DateTime(currentDateTime.Year, currentDateTime.Month, currentDateTime.Day, currentDateTime.Hour, currentDateTime.Minute, 0);
-				//var result = DateTime.Compare(startDateTimeNoSeconds, currentDateTimeNoSeconds);
+				DateTime originalStartDateTime = DateTime.ParseExact(context.JobDetail.JobDataMap["StartTime"].ToString(), "dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture);
+				
+				DateTime scheduledRunDateTime = greeceLocalDateTimeNoSecs.Date.AddHours(originalStartDateTime.Hour).AddMinutes(originalStartDateTime.Minute);
 
-				//Fired in the past
-				//if (result < 0)
-				//	return Task.CompletedTask;
-				//}
+
+				if (scheduledRunDateTime == greeceLocalDateTimeNoSecs)
+				{
+					//Normal Run
+				}
+				//Fired for past date
+				else if (scheduledRunDateTime < greeceLocalDateTimeNoSecs)
+				{
+					return Task.CompletedTask;
+				}
 
 				Task.Run(async () =>
 				{
@@ -252,6 +262,7 @@ namespace Api.Services.Quartz
 			}
 		}
 
+		[DisallowConcurrentExecution]
 		public class BasicServicesRequestsCleanUpJob : IJob
 		{
 			public BasicServicesRequestsCleanUpJob()

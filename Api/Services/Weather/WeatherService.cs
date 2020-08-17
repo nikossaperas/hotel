@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Framework.Common;
 
 namespace Api.Services.Weather
 {
@@ -22,17 +23,24 @@ namespace Api.Services.Weather
 
 		private IAzureNotificationsService AzureNotificationsService { get; set; }
 
-		public WeatherService(IAzureNotificationsService azureNotificationsService, IOptionsSnapshot<ApiConfiguration> applicationConfiguration, ILogger<WeatherService> logger)
+		private INotificationsService NotificationsService { get; set; }
+
+		public WeatherService(IAzureNotificationsService azureNotificationsService, INotificationsService notificationsService, IOptionsSnapshot<ApiConfiguration> applicationConfiguration, ILogger<WeatherService> logger)
 		{
 			ApiConfiguration = applicationConfiguration.Value;
 			Logger = logger;
 			AzureNotificationsService = azureNotificationsService;
+			NotificationsService = notificationsService;
 		}
 
 		public async Task NotifyForTodaysWeather()
 		{
 			try
 			{
+				bool isWeatherNotificationSentToday = await this.NotificationsService.NotificationExists(Utils.GetGreeceLocalDateTime().Date,Enums.NotificationType.Weather);
+				if (isWeatherNotificationSentToday)
+					return;
+
 				string todayNotificationMessage = GetTodaysNotificationMessage("https://freemeteo.gr/kairos/mukonos/oriaia-provlepsi/simera/?gid=257056&language=greek&country=greece", out string windDirection);
 
 				if (string.IsNullOrEmpty(todayNotificationMessage))
@@ -53,8 +61,10 @@ namespace Api.Services.Weather
 
 				string data = $"{weekTemperaturesString}${windDirection}${notificationDate}";
 
+				await this.NotificationsService.SaveNotification(Utils.GetGreeceLocalDateTime().Date, Enums.NotificationType.Weather);
+
 				//Sending tag null to include everyone!
-				this.Logger.LogInformation($"Sending wether notification on {Utils.GetGreeceLocalDateTime():dd/MM/yyyy HH:mm} to everyone");
+				this.Logger.LogInformation($"Sending weather notification on {Utils.GetGreeceLocalDateTime():dd/MM/yyyy HH:mm} to everyone");
 
 				await this.AzureNotificationsService.SendWeatherNotification(this.ApiConfiguration.Settings.NotificationResources.NotificationFrom, todayNotificationMessage, data, null);
 			}

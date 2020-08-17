@@ -17,5 +17,11 @@ namespace Framework.Common
 			Declined = 2,//Declined by stuff
 			UserCanceled = 6,//Canceled by client
 		}
+
+		public enum NotificationType
+		{
+			Event,
+			Weather
+		}
 	}
 }

@@ -98,6 +98,7 @@ namespace Api
 			services.AddScoped(typeof(IImageService), typeof(ImageService));
 			services.AddSingleton(typeof(IInformationsService), typeof(InformationsService));
 			services.AddSingleton(typeof(IInMemoryCache<MealMenu>), typeof(MealMenuCache));
+			services.AddTransient(typeof(INotificationsService), typeof(NotificationsService));
 			//services.AddSingleton(typeof(IMealMenuService), typeof(MealMenuService));
 		}
 
