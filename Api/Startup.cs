@@ -119,8 +119,8 @@ namespace Api
 				keyGenerator.Start();
 				
 				//Initialize Meal Menu
-				//IMealMenuService mealMenuService = this.AutofacContainer.Resolve<IMealMenuService>();
-				//await mealMenuService.Start();
+				IMealMenuService mealMenuService = this.AutofacContainer.Resolve<IMealMenuService>();
+				await mealMenuService.Start();
 			});
 
 			//Shutting down Quartz on App Stop

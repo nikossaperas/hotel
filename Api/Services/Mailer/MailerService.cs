@@ -3,6 +3,7 @@ using Api.Interfaces;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using System.Threading.Tasks;
+using Autofac;
 
 namespace Api.Services.Mailer
 {
@@ -10,22 +11,28 @@ namespace Api.Services.Mailer
 	{
 		private ApiConfiguration ApiConfiguration { get; set; }
 		private ILogger<MailerService> Logger { get; set; }
-		private IHttpRequestService HttpRequestService { get; set; }
+		private ILifetimeScope LifetimeScope { get; set; }
 
 		private static string MailJson = "{\"personalizations\": [{\"to\": [{\"email\": \"{0}\"}],\"subject\": \"{1}\"}],\"from\": {\"email\": \"{2}\"},\"content\": [{\"type\": \"text/plain\",\"value\": \"" + "{3}" + "\"}]}";  
 
-		public MailerService(IOptionsSnapshot<ApiConfiguration> applicationConfiguration,IHttpRequestService httpRequestService, ILogger<MailerService> logger)
+		public MailerService(IOptionsSnapshot<ApiConfiguration> applicationConfiguration,ILifetimeScope lifetimeScope, ILogger<MailerService> logger)
 		{
-			this.HttpRequestService = httpRequestService;
+			this.LifetimeScope = lifetimeScope;
 			this.ApiConfiguration = applicationConfiguration.Value;
 			this.Logger = logger;
 		}
 
 		public async Task<bool> Send(string subject, string body, string from, string to)
 		{
-			string mailJsonToSend = string.Format(MailJson, to,subject,from,body);
+			using (var childLifeTimeScope = this.LifetimeScope.BeginLifetimeScope())
+			{
+				string mailJsonToSend = string.Format(MailJson, to, subject, from, body);
 
-			return await this.HttpRequestService.PostAsync(this.ApiConfiguration.Settings.SendGridSettings.PostUrl, mailJsonToSend,this.ApiConfiguration.Settings.SendGridSettings.APIKey);
+				IHttpRequestService httpRequestService = childLifeTimeScope.Resolve<IHttpRequestService>();
+
+				return await httpRequestService.PostAsync(this.ApiConfiguration.Settings.SendGridSettings.PostUrl, mailJsonToSend,
+					this.ApiConfiguration.Settings.SendGridSettings.APIKey);
+			}
 		}
 	}
 }

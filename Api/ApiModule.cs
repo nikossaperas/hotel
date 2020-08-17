@@ -31,10 +31,9 @@ namespace Api
 			builder.RegisterType<InformationsService>().As<IInformationsService>().SingleInstance();
 			builder.RegisterType<MealMenuCache>().As<IInMemoryCache<MealMenu>>().SingleInstance();
 			builder.RegisterType<FirebaseAuthService>().As<IFirebaseAuthService>().SingleInstance();
-			
-			//builder.RegisterType<MealMenuService>().As<IMealMenuService>().SingleInstance();
-			
+			builder.RegisterType<MealMenuService>().As<IMealMenuService>().SingleInstance();
 			builder.RegisterType<KeyGenerator>().As<IKeyGenerator>().SingleInstance();
+			builder.RegisterType<CustomJobFactory>().As<ICustomJobFactory>().SingleInstance();
 
 			builder.RegisterType<EventsService>().As<IEventsService>().InstancePerDependency();
 			builder.RegisterType<AzureNotificationsService>().As<IAzureNotificationsService>().InstancePerDependency();
@@ -50,7 +49,6 @@ namespace Api
 			builder.RegisterType<BookService>().As<IBookService>().InstancePerLifetimeScope();
 			builder.RegisterType<ImageService>().As<IImageService>().InstancePerLifetimeScope();
 			builder.RegisterType<StripeService>().As<IStripeService>().InstancePerLifetimeScope();
-			builder.RegisterType<CustomJobFactory>().As<ICustomJobFactory>().SingleInstance();
 		}
 	}
 }
