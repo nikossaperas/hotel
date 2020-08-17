@@ -8,22 +8,31 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Api.Configuration;
 using System.Text;
+using Api.Helpers;
 using Api.Interfaces;
+using Framework.Helpers;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Api.Services.Polly
 {
-	
+
 
 	public class PollyService : IPollyService
 	{
 		private List<IAsyncPolicy> Policies { get; set; }
 		private ILogger<PollyService> Logger { get; set; }
+		private IMailerService MailerService { get; set; }
 		private ApiConfiguration ApiConfiguration { get; set; }
 
-		public PollyService(IOptionsSnapshot<ApiConfiguration> applicationConfiguration, ILogger<PollyService> logger)
+		public PollyService(ILogger<PollyService> logger)
 		{
+			using (var scope = AppDependencyResolver.Current.GetScope())
+			{
+				this.ApiConfiguration = scope.ServiceProvider.GetService<IOptionsSnapshot<ApiConfiguration>>().Value;
+				this.MailerService = scope.ServiceProvider.GetService<IMailerService>();
+			}
+
 			Policies = new List<IAsyncPolicy>();
-			ApiConfiguration = applicationConfiguration.Value;
 			Logger = logger;
 		}
 
@@ -96,7 +105,7 @@ namespace Api.Services.Polly
 				{
 					if (policyResult.Result != null)
 						return policyResult.Result;
-					
+
 					return default(TResult);
 				}
 			}
@@ -174,7 +183,7 @@ namespace Api.Services.Polly
 		{
 			if (Policies.Count == 1)
 			{
-				var r =  await Policies[0].ExecuteAsync(() => onRetry(null));
+				var r = await Policies[0].ExecuteAsync(() => onRetry(null));
 				Policies.Clear();
 				return r;
 			}
@@ -194,7 +203,7 @@ namespace Api.Services.Polly
 				var r = await Policies[0].ExecuteAndCaptureAsync(() => onRetry(null));
 				Policies.Clear();
 				return r;
-			}	
+			}
 
 			var policyWrap = Policy.WrapAsync(Policies.ToArray());
 			var res = await policyWrap.ExecuteAndCaptureAsync((context) => onRetry(context), contextData);
@@ -213,9 +222,7 @@ namespace Api.Services.Polly
 			sb.AppendLine($"Exception Type: [{exception.GetType().ToString()}]<br/>");
 			sb.AppendLine($"DateTime: [{DateTime.UtcNow}] <br/>");
 
-			//TODO: Create an email service
-			//await _emailService.Send(_applicationConfiguration.Settings.MailSettings.MessageSubject, sb.ToString());
-			await Task.CompletedTask;
+			await this.MailerService.Send(nameof(PollyService), sb.ToString(), Utils.ApplicationMailerFrom, Utils.ApplicationMailerFrom);
 		}
 	}
 }

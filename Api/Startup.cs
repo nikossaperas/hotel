@@ -99,7 +99,6 @@ namespace Api
 			services.AddSingleton(typeof(IInformationsService), typeof(InformationsService));
 			services.AddSingleton(typeof(IInMemoryCache<MealMenu>), typeof(MealMenuCache));
 			services.AddTransient(typeof(INotificationsService), typeof(NotificationsService));
-			
 			services.AddSingleton(typeof(IMealMenuService), typeof(MealMenuService));
 
 		}
