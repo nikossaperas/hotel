@@ -36,8 +36,12 @@ namespace Api.Services.Quartz
 			this.ApiConfiguration = apiConfiguration;
 			Task.Run(async () =>
 			{
-				await AddEventsNotificationsScheduleToQuartz();
-				await AddWeatherNotificationsScheduleToQuartz();
+				if (this.ApiConfiguration.Settings.ApiSettings.EventsNotificationsTime.Enabled)
+					await AddEventsNotificationsScheduleToQuartz();
+
+				if (this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsTime.Enabled)
+					await AddWeatherNotificationsScheduleToQuartz();
+
 				await AddBasicServicesCleanUpScheduleToQuartz();
 			});
 		}
@@ -101,7 +105,7 @@ namespace Api.Services.Quartz
 				.StoreDurably(false)
 				.RequestRecovery(true)
 				.Build();
-			
+
 			SimpleScheduleBuilder everyDaySchedule = SimpleScheduleBuilder.Create()
 				.WithIntervalInHours(24)
 				.RepeatForever()
@@ -147,7 +151,7 @@ namespace Api.Services.Quartz
 
 			ITrigger jobTrigger = TriggerBuilder.Create()
 				.WithIdentity(ScheduleConstants.BasicServiceRequestsCleanUpTriggerId, ScheduleConstants.BasicServiceRequestsCleanUpGroupName)
-				.StartAt(startDateTime)				
+				.StartAt(startDateTime)
 				.WithSchedule(everyDaySchedule)
 				.Build();
 
@@ -163,8 +167,12 @@ namespace Api.Services.Quartz
 			Scheduler.JobFactory = new SimpleJobFactory();
 			await Scheduler.Start();
 
-			await AddEventsNotificationsScheduleToQuartz();
-			await AddWeatherNotificationsScheduleToQuartz();
+			if (this.ApiConfiguration.Settings.ApiSettings.EventsNotificationsTime.Enabled)
+				await AddEventsNotificationsScheduleToQuartz();
+
+			if (this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsTime.Enabled)
+				await AddWeatherNotificationsScheduleToQuartz();
+
 			await AddBasicServicesCleanUpScheduleToQuartz();
 		}
 
@@ -228,10 +236,10 @@ namespace Api.Services.Quartz
 			{
 				DateTime greeceLocalDateTime = Utils.GetGreeceLocalDateTime();
 
-				DateTime greeceLocalDateTimeNoSecs = new DateTime(greeceLocalDateTime.Year,greeceLocalDateTime.Month,greeceLocalDateTime.Day,greeceLocalDateTime.Hour,greeceLocalDateTime.Minute,0,0);
+				DateTime greeceLocalDateTimeNoSecs = new DateTime(greeceLocalDateTime.Year, greeceLocalDateTime.Month, greeceLocalDateTime.Day, greeceLocalDateTime.Hour, greeceLocalDateTime.Minute, 0, 0);
 
 				DateTime originalStartDateTime = DateTime.ParseExact(context.JobDetail.JobDataMap["StartTime"].ToString(), "dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture);
-				
+
 				DateTime scheduledRunDateTime = greeceLocalDateTimeNoSecs.Date.AddHours(originalStartDateTime.Hour).AddMinutes(originalStartDateTime.Minute);
 
 
@@ -278,8 +286,8 @@ namespace Api.Services.Quartz
 					{
 						IFirebaseRestClientService firebaseClientService = scope.ServiceProvider.GetService<IFirebaseRestClientService>();
 						//TODO: add the rest
-						await firebaseClientService.ClearBasicServiceRequests<DoNotDisturbRequest>(); 
-					
+						await firebaseClientService.ClearBasicServiceRequests<DoNotDisturbRequest>();
+
 					}
 				});
 

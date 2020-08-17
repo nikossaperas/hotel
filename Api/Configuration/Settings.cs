@@ -85,12 +85,14 @@ namespace Api.Configuration
 
 	public class EventsNotificationsTime
 	{
+		public bool Enabled { get; set; }
 		public int Hour { get; set; }
 		public int Minutes { get; set; }
 	}
 
 	public class WeatherNotificationsTime
 	{
+		public bool Enabled { get; set; }
 		public int Hour { get; set; }
 		public int Minutes { get; set; }
 	}
