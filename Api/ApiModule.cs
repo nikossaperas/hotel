@@ -1,4 +1,5 @@
-﻿using Api.Interfaces;
+﻿using System.Collections.Generic;
+using Api.Interfaces;
 using Api.Services.Book;
 using Api.Services.Events;
 using Api.Services.Files;
@@ -30,6 +31,7 @@ namespace Api
 			builder.RegisterType<FileService>().As<IFileService>().SingleInstance();
 			builder.RegisterType<InformationService>().As<IInformationService>().SingleInstance();
 			builder.RegisterType<MealMenuCache>().As<IInMemoryCache<MealMenu>>().SingleInstance();
+			builder.RegisterType<InformationItemsCache>().As<IInMemoryCache<List<InformationItem>>>().SingleInstance();
 			builder.RegisterType<FirebaseAuthService>().As<IFirebaseAuthService>().SingleInstance();
 			builder.RegisterType<KeyGenerator>().As<IKeyGenerator>().SingleInstance();
 			builder.RegisterType<CustomJobFactory>().As<ICustomJobFactory>().SingleInstance();

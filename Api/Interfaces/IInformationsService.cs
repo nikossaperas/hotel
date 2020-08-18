@@ -9,5 +9,6 @@ namespace Api.Interfaces
 		List<InformationItem> GetRestaurantItems();
 		List<InformationItem> GetSouvenirItems();
 		List<InformationItem> GetTransportationItems();
+		void Start();
 	}
 }

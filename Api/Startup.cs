@@ -1,10 +1,4 @@
 using Api.Configuration;
-using Api.Helpers;
-using Api.Services.Events;
-using Api.Services.Files;
-using Api.Services.Notifications;
-using Api.Services.Quartz;
-using Api.Services.Weather;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
@@ -117,7 +111,11 @@ namespace Api
 				//Initialize Id Generator
 				IKeyGenerator keyGenerator = this.AutofacContainer.Resolve<IKeyGenerator>();
 				keyGenerator.Start();
-				
+
+				//Initialize Information Service
+				IInformationService informationService = this.AutofacContainer.Resolve<IInformationService>();
+				informationService.Start();
+
 				//Initialize Meal Menu
 				IMealMenuService mealMenuService = this.AutofacContainer.Resolve<IMealMenuService>();
 				await mealMenuService.Start();
