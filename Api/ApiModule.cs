@@ -29,7 +29,6 @@ namespace Api
 		{
 			builder.RegisterType<QuartzScheduleService>().As<IQuartzScheduleService>().SingleInstance();
 			builder.RegisterType<FileService>().As<IFileService>().SingleInstance();
-			builder.RegisterType<InformationService>().As<IInformationService>().SingleInstance();
 			builder.RegisterType<MealMenuCache>().As<IInMemoryCache<MealMenu>>().SingleInstance();
 			builder.RegisterType<InformationItemsCache>().As<IInMemoryCache<List<InformationItem>>>().SingleInstance();
 			builder.RegisterType<FirebaseAuthService>().As<IFirebaseAuthService>().SingleInstance();
@@ -49,7 +48,7 @@ namespace Api
 			builder.RegisterType<ImageService>().As<IImageService>().InstancePerLifetimeScope();
 			builder.RegisterType<ReservationService>().As<IReservationService>().InstancePerLifetimeScope();
 			builder.RegisterType<PartnersService>().As<IPartnersService>().InstancePerLifetimeScope();
-			
+			builder.RegisterType<InformationService>().As<IInformationService>().InstancePerLifetimeScope();
 			builder.RegisterType<StripeService>().As<IStripeService>().InstancePerLifetimeScope();
 			builder.RegisterType<MealMenuService>().As<IMealMenuService>().InstancePerLifetimeScope();
 		}
