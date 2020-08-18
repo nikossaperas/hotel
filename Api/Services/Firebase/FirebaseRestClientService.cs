@@ -29,9 +29,9 @@ namespace Api.Services.Firebase
 			this.HttpRequestService = httpRequestService;
 
 			string contentRootPath = webHostEnvironment.ContentRootPath;
-			string pathtojson = contentRootPath + "\\Config\\FirebaseServiceAccount.json";
-			string jsonContent = string.Empty;
-			using (var stream = new StreamReader(pathtojson))
+			string pathToJson = contentRootPath + "\\Config\\FirebaseServiceAccount.json";
+			string jsonContent;
+			using (var stream = new StreamReader(pathToJson))
 			{
 				jsonContent = stream.ReadToEnd();
 			}
@@ -40,11 +40,11 @@ namespace Api.Services.Firebase
 			{"https://www.googleapis.com/auth/firebase.database",
 				"https://www.googleapis.com/auth/userinfo.email" });
 
-			Credential = credential as ITokenAccess;
+			Credential = (ITokenAccess)credential;
 
 			this.Logger = logger;
 
-			this.RequestsArchiveTemplatePath = contentRootPath + "\\RequestsArcvives\\{0}\\{1}.txt";
+			this.RequestsArchiveTemplatePath = contentRootPath + "\\RequestsArchives\\{0}\\{1}.txt";
 
 		}
 
@@ -58,7 +58,7 @@ namespace Api.Services.Firebase
 
 				Dictionary<string, T> entriesDictionary = operationResult != null ? JsonConvert.DeserializeObject<Dictionary<string, T>>(operationResult) : null;
 
-				if (entriesDictionary == null || entriesDictionary?.Count() == 0)
+				if (entriesDictionary == null || !entriesDictionary.Any())
 				{
 					this.Logger.LogInformation($"{nameof(ClearBasicServiceRequests)} for {typeof(T).Name} had no requests");
 					return;

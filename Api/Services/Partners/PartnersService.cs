@@ -25,55 +25,79 @@ namespace Api.Services.Partners
 
 		public async Task<Authorization> VerifyPartner(string email, string installationId)
 		{
-			Partner partner = await GetPartner(email);
-
-			if (partner == null)
-				throw new UnauthorizedAccessException();
-
-			await UpdatePartner(email, installationId);
-
-			var authorizationResponse = new Authorization
+			try
 			{
-				ServerAPIToken = this.ApiConfiguration.Settings.ApiSettings.ServerAPIToken,
-				FirebaseUserEmail = this.ApiConfiguration.Settings.FirebaseSettings.AuthEmail,
-				FirebaseUserPassword = this.ApiConfiguration.Settings.FirebaseSettings.AuthPassword,
-				Role = ((Enums.Role)partner.RoleId).ToString()
-			};
+				Partner partner = await GetPartner(email);
 
-			return authorizationResponse;
+				if (partner == null)
+					throw new UnauthorizedAccessException();
+
+				await UpdatePartner(email, installationId);
+
+				var authorizationResponse = new Authorization
+				{
+					ServerAPIToken = this.ApiConfiguration.Settings.ApiSettings.ServerApiToken,
+					FirebaseUserEmail = this.ApiConfiguration.Settings.FirebaseSettings.AuthEmail,
+					FirebaseUserPassword = this.ApiConfiguration.Settings.FirebaseSettings.AuthPassword,
+					Role = ((Enums.Role)partner.RoleId).ToString()
+				};
+
+				return authorizationResponse;
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex,ex.Message);
+				throw;
+			}
 		}
 
 		private async Task UpdatePartner(string email, string installationId)
 		{
-			using (var connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			try
 			{
-				await connection.ExecuteAsync("Update Partners " +
-						"SET InstallationId = @InstallationId " +
-						"WHERE Email = @Email",
+				using (var connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				{
+					await connection.ExecuteAsync("Update Partners " +
+					                              "SET InstallationId = @InstallationId " +
+					                              "WHERE Email = @Email",
 						new
 						{
 							@InstallationId = installationId,
 							@Email = email
 						});
+				}
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex,ex.Message);
+				throw;
 			}
 		}
 
 		private async Task<Partner> GetPartner(string email)
 		{
-			Partner partner = null;
-
-			using (var connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			try
 			{
-				await connection.OpenAsync();
+				Partner partner;
 
-				string sqlStatement =
-					@"Select * from Partners
+				using (var connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				{
+					await connection.OpenAsync();
+
+					string sqlStatement =
+						@"Select * from Partners
 					WHERE Email = @Email;";
 
-				partner = (await connection.QueryAsync<Partner>(sqlStatement, param: new { @Email = email })).FirstOrDefault();
-			}
+					partner = (await connection.QueryAsync<Partner>(sqlStatement, param: new { @Email = email })).FirstOrDefault();
+				}
 
-			return partner;
+				return partner;
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex,ex.Message);
+				throw;
+			}
 		}
 	}
 }

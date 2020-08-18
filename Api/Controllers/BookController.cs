@@ -18,7 +18,7 @@ namespace Api.Controllers
 
 		[HttpPost]
 		[Route("Book/SubmitForAvailiability")]
-		public async Task<IActionResult> RequestAvailiability(AvailiabilityRequest model)
+		public async Task<IActionResult> RequestAvailability(AvailiabilityRequest model)
 		{
 			try
 			{

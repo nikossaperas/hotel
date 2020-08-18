@@ -1,10 +1,4 @@
 using Api.Configuration;
-using Api.Helpers;
-using Api.Services.Events;
-using Api.Services.Files;
-using Api.Services.Notifications;
-using Api.Services.Quartz;
-using Api.Services.Weather;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
@@ -14,35 +8,30 @@ using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using System.IO;
-using Api.Services.HttpRequest;
-using Api.Services.Polly;
 using Microsoft.AspNetCore.Mvc;
 using Api.Interfaces;
-using Api.Services.Firebase;
-using Api.Services.Stripe;
-using Api.Services.Reservations;
-using Api.Services.KeyGenerator;
 using Newtonsoft.Json.Serialization;
 using Framework.Helpers;
-using Api.Services.Mailer;
-using Api.Services.Partners;
-using Api.Services.Book;
-using Api.Services.Images;
-using Api.Services.Informations;
-using Framework.Models;
-using Api.Services.InMemoryCache;
-using Api.Services.MealMenu;
+using Autofac;
+using Autofac.Extensions.DependencyInjection;
 
 namespace Api
 {
 	public class Startup
 	{
+		public ILifetimeScope AutofacContainer { get; private set; }
+
 		public Startup(IConfiguration configuration)
 		{
 			Configuration = configuration;
 		}
 
 		public IConfiguration Configuration { get; }
+
+		public void ConfigureContainer(ContainerBuilder builder)
+		{
+			builder.RegisterModule(new ApiModule());
+		}
 
 		public void ConfigureServices(IServiceCollection services)
 		{
@@ -79,28 +68,6 @@ namespace Api
 			});
 
 			services.AddResponseCaching();
-
-			services.AddSingleton(typeof(IQuartzScheduleService), typeof(QuartzScheduleService));
-			services.AddSingleton(typeof(IFileService), typeof(FileService));
-			services.AddTransient(typeof(IEventsService), typeof(EventsService));
-			services.AddTransient(typeof(IAzureNotificationsService), typeof(AzureNotificationsService));
-			services.AddTransient(typeof(IWeatherService), typeof(WeatherService));
-			services.AddTransient(typeof(IPollyService), typeof(PollyService));
-			services.AddTransient(typeof(IHttpRequestService), typeof(HttpRequestService));
-			services.AddTransient(typeof(IFirebaseRestClientService), typeof(FirebaseRestClientService));
-			services.AddScoped(typeof(IStripeService), typeof(StripeService));
-			services.AddSingleton(typeof(IFirebaseAuthService), typeof(FirebaseAuthService));
-			services.AddScoped(typeof(IReservationService), typeof(ReservationService));
-			services.AddSingleton(typeof(IKeyGenerator), typeof(KeyGenerator));
-			services.AddTransient(typeof(IMailerService), typeof(MailerService));
-			services.AddScoped(typeof(IPartnersService), typeof(PartnersService));
-			services.AddScoped(typeof(IBookService), typeof(BookService));
-			services.AddScoped(typeof(IImageService), typeof(ImageService));
-			services.AddSingleton(typeof(IInformationsService), typeof(InformationsService));
-			services.AddSingleton(typeof(IInMemoryCache<MealMenu>), typeof(MealMenuCache));
-			services.AddTransient(typeof(INotificationsService), typeof(NotificationsService));
-			services.AddSingleton(typeof(IMealMenuService), typeof(MealMenuService));
-
 		}
 
 		// This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
@@ -122,15 +89,7 @@ namespace Api
 				endpoints.MapControllers();
 			});
 
-			//Initializing Dependency Resolver
-			AppDependencyResolver.Init(app.ApplicationServices);
-
-			//Shutting down Quartz on App Stop
-			appLifeTime.ApplicationStopping.Register(() =>
-			{
-				IQuartzScheduleService quartzScheduleManager = app.ApplicationServices.GetService<IQuartzScheduleService>();
-				quartzScheduleManager.Shutdown();
-			});
+			this.AutofacContainer = app.ApplicationServices.GetAutofacRoot();
 
 			//Setup Quartz on App Start
 			appLifeTime.ApplicationStarted.Register(async () =>
@@ -138,24 +97,35 @@ namespace Api
 				logger.LogInformation("Application Started");
 
 				//Initialize Quartz Service
-				IQuartzScheduleService quartzScheduleService = app.ApplicationServices.GetService<IQuartzScheduleService>();
+				IQuartzScheduleService quartzScheduleService = this.AutofacContainer.Resolve<IQuartzScheduleService>();
 				await quartzScheduleService.Start();
 
 				//Initialize Events File Service
-				IFileService fileService = app.ApplicationServices.GetService<IFileService>();
+				IFileService fileService = this.AutofacContainer.Resolve<IFileService>();
 				fileService.Start();
 
 				//Initialize FirebaseAuth Service
-				IFirebaseAuthService firebaseAuthService = app.ApplicationServices.GetService<IFirebaseAuthService>();
+				IFirebaseAuthService firebaseAuthService = this.AutofacContainer.Resolve<IFirebaseAuthService>();
 				firebaseAuthService.Start();
 
 				//Initialize Id Generator
-				IKeyGenerator keyGenerator = app.ApplicationServices.GetService<IKeyGenerator>();
+				IKeyGenerator keyGenerator = this.AutofacContainer.Resolve<IKeyGenerator>();
 				keyGenerator.Start();
-				
+
+				//Initialize Information Service
+				IInformationService informationService = this.AutofacContainer.Resolve<IInformationService>();
+				informationService.Start();
+
 				//Initialize Meal Menu
-				IMealMenuService mealMenuService = app.ApplicationServices.GetService<IMealMenuService>();
+				IMealMenuService mealMenuService = this.AutofacContainer.Resolve<IMealMenuService>();
 				await mealMenuService.Start();
+			});
+
+			//Shutting down Quartz on App Stop
+			appLifeTime.ApplicationStopping.Register(() =>
+			{
+				IQuartzScheduleService quartzScheduleManager = this.AutofacContainer.Resolve<IQuartzScheduleService>();
+				quartzScheduleManager.Shutdown();
 			});
 
 			//In ASP.NET core, by default, static files are served from only the wwwroot folder. 

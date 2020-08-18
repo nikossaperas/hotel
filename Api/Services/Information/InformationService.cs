@@ -3,23 +3,43 @@ using Framework.Models;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Api.Services.Informations
+namespace Api.Services.Information
 {
-	public class InformationsService : IInformationsService
+	public class InformationService : IInformationService
 	{
-		private List<InformationItem> _allInformationItems; 
+		private IInMemoryCache<List<InformationItem>> InformationItemsCache { get; set; }
+		
+		public InformationService(IInMemoryCache<List<InformationItem>> informationItemsCache)
+		{
+			this.InformationItemsCache = informationItemsCache;
+		}
+		public void Start()
+		{
+			List<InformationItem> allInformationItems = GetAllInformationItems();
+			this.InformationItemsCache.Set(allInformationItems);
+		}
 
 		private List<InformationItem> AllInformationItems
 		{
 			get
 			{
-				if (_allInformationItems == null)
-				{
-					_allInformationItems = GetAllInformationItems();
-				}
+				List<InformationItem> informationItems = this.InformationItemsCache.Get();
+				if (informationItems == null || !informationItems.Any())
+					Start();
 
-				return _allInformationItems;
+				return this.InformationItemsCache.Get();
 			}
+		}
+		private List<InformationItem> GetAllInformationItems()
+		{
+			List<InformationItem> infoItems = new List<InformationItem>();
+
+			infoItems.AddRange(GetRestaurants());
+			infoItems.AddRange(GetMuseums());
+			infoItems.AddRange(GetSouvenirs());
+			infoItems.AddRange(GetTransportation());
+
+			return infoItems;
 		}
 
 		public List<InformationItem> GetMuseumItems()
@@ -42,23 +62,11 @@ namespace Api.Services.Informations
 			return AllInformationItems.Where(i => i.Type == "Transportation").ToList();
 		}
 
-		private List<InformationItem> GetAllInformationItems()
-		{
-			var infoItems = new List<InformationItem>();
-
-			infoItems.AddRange(GetRestaurants());
-			infoItems.AddRange(GetMuseums());
-			infoItems.AddRange(GetSouvenirs());
-			infoItems.AddRange(GetTransportation());
-
-			return infoItems;
-		}
-
 		private List<InformationItem> GetRestaurants()
 		{
-			var InformationItems = new List<InformationItem>();
-						
-			var Obati = new InformationItem
+			var informationItems = new List<InformationItem>();
+
+			var obati = new InformationItem
 			{
 				Title = "Obati",
 				Text = "Local and international kitchen. Interesting wine list. Glastros, Mykonos.",
@@ -66,9 +74,9 @@ namespace Api.Services.Informations
 				Type = "Restaurants",
 				ImageName = "info_obati"
 			};
-			InformationItems.Add(Obati);
+			informationItems.Add(obati);
 
-			var Limnios = new InformationItem
+			var limnios = new InformationItem
 			{
 				Title = "Limnios",
 				Text = "Local kitchen. Beautiful view, especially on sundown. Agios Stefanos, up on the hill.",
@@ -76,9 +84,9 @@ namespace Api.Services.Informations
 				Type = "Restaurants",
 				ImageName = "info_limnios"
 			};
-			InformationItems.Add(Limnios);
+			informationItems.Add(limnios);
 
-			var Tsaf = new InformationItem
+			var tsaf = new InformationItem
 			{
 				Title = "Tsaf",
 				Text = "In Ano Mera square. Fish restaurant.",
@@ -86,9 +94,9 @@ namespace Api.Services.Informations
 				Type = "Restaurants",
 				ImageName = "info_tsaf"
 			};
-			InformationItems.Add(Tsaf);
+			informationItems.Add(tsaf);
 
-			var Appaloosa = new InformationItem
+			var appaloosa = new InformationItem
 			{
 				Title = "Appaloosa",
 				Text = "Multi-ethnic kitchen and cocktail bar. Mavrogeni street, Goumenio Sq.",
@@ -96,9 +104,9 @@ namespace Api.Services.Informations
 				Type = "Restaurants",
 				ImageName = "info_apallosa"
 			};
-			InformationItems.Add(Appaloosa);
+			informationItems.Add(appaloosa);
 
-			var Maereio = new InformationItem
+			var maereio = new InformationItem
 			{
 				Title = "Ma’ereio",
 				Text = "Local kitchen. N. Kalogera 16 street. ",
@@ -106,10 +114,10 @@ namespace Api.Services.Informations
 				Type = "Restaurants",
 				ImageName = "info_maereio"
 			};
-			InformationItems.Add(Maereio);
+			informationItems.Add(maereio);
 
 
-			var SevenEpta = new InformationItem
+			var sevenEpta = new InformationItem
 			{
 				Title = "Seven – Epta",
 				Text = "In Ano Mera square. Greek kitchen. Low prices. Suitable for vegeterians.",
@@ -117,9 +125,9 @@ namespace Api.Services.Informations
 				Type = "Restaurants",
 				ImageName = "info_seven"
 			};
-			InformationItems.Add(SevenEpta);
+			informationItems.Add(sevenEpta);
 
-			var Meating = new InformationItem
+			var meating = new InformationItem
 			{
 				Title = "M-eating",
 				Text = "Mediterranean and local kitchen. N. Kalogera 10 street.",
@@ -127,14 +135,14 @@ namespace Api.Services.Informations
 				Type = "Restaurants",
 				ImageName = "info_meating"
 			};
-			InformationItems.Add(Meating);
-					
-			return InformationItems;
+			informationItems.Add(meating);
+
+			return informationItems;
 		}
 
 		private List<InformationItem> GetMuseums()
 		{
-			var InformationItems = new List<InformationItem>();
+			var informationItems = new List<InformationItem>();
 
 			var tourliani = new InformationItem
 			{
@@ -144,9 +152,9 @@ namespace Api.Services.Informations
 				Type = "Museums",
 				ImageName = "info_tourlianimonastery"
 			};
-			InformationItems.Add(tourliani);
+			informationItems.Add(tourliani);
 
-			var MunicipalGallery = new InformationItem
+			var municipalGallery = new InformationItem
 			{
 				Title = "Municipal Gallery",
 				Text = "Interesting exhibitions. Free of charge. Matogianni str.",
@@ -154,9 +162,9 @@ namespace Api.Services.Informations
 				Type = "Museums",
 				ImageName = "info_municipalgallery"
 			};
-			InformationItems.Add(MunicipalGallery);
+			informationItems.Add(municipalGallery);
 
-			var ArcheologicalMuseum = new InformationItem
+			var archeologicalMuseum = new InformationItem
 			{
 				Title = "Archeological Museum",
 				Text = "Exhibition of life from pre-historic to late-Hellenistic Rhenia and Mykonos. Current Exhibition: “The Palace at 4 a.m.”: Modern artists are inspired by museum exhibits. Old Port, opposite to taxi station.",
@@ -164,9 +172,9 @@ namespace Api.Services.Informations
 				Type = "Museums",
 				ImageName = "info_archeologicaluseum"
 			};
-			InformationItems.Add(ArcheologicalMuseum);
+			informationItems.Add(archeologicalMuseum);
 
-			var FolkloreMuseum = new InformationItem
+			var folkloreMuseum = new InformationItem
 			{
 				Title = "Folklore Museum",
 				Text = "Shows the life of Mykonos’ inhabitants during the last four centuries. Interesting collections. Kastro, near Paraportiani church. Two annexes: “Lena’s House” (Matogianni str.) and “Boni’s Windmill” (Old Road to Ano Mera).",
@@ -174,9 +182,9 @@ namespace Api.Services.Informations
 				Type = "Museums",
 				ImageName = "info_folkloremuseum"
 			};
-			InformationItems.Add(FolkloreMuseum);
+			informationItems.Add(folkloreMuseum);
 
-			var MaritimeMuseum = new InformationItem
+			var maritimeMuseum = new InformationItem
 			{
 				Title = "Maritime Museum",
 				Text = "Greek maritime history from ancient times to our days. Matogianni str.",
@@ -184,9 +192,9 @@ namespace Api.Services.Informations
 				Type = "Museums",
 				ImageName = "info_maritimemuseum"
 			};
-			InformationItems.Add(MaritimeMuseum);
+			informationItems.Add(maritimeMuseum);
 
-			var LenasHouseMuseum = new InformationItem
+			var lenasHouseMuseum = new InformationItem
 			{
 				Title = "'Lena’s House' Museum",
 				Text = "Locally handmade jewelry and toys inspired by museum collections. Matogianni str.",
@@ -194,16 +202,16 @@ namespace Api.Services.Informations
 				Type = "Museums",
 				ImageName = "info_lenashousemuseum"
 			};
-			InformationItems.Add(LenasHouseMuseum);
+			informationItems.Add(lenasHouseMuseum);
 
-			return InformationItems;
+			return informationItems;
 		}
 
 		private List<InformationItem> GetSouvenirs()
 		{
-			var InformationItems = new List<InformationItem>();
+			var informationItems = new List<InformationItem>();
 
-			var MykonosFarmers = new InformationItem
+			var mykonosFarmers = new InformationItem
 			{
 				Title = "Mykonos Farmers",
 				Text = "Local cheesemaking combining traditional knowledge with modern techniques. Cooking classes. Agios Lazaros, Mykonos.",
@@ -211,9 +219,9 @@ namespace Api.Services.Informations
 				Type = "Souvenirs",
 				ImageName = "info_mykonosfarmers"
 			};
-			InformationItems.Add(MykonosFarmers);
+			informationItems.Add(mykonosFarmers);
 
-			var KiposXidaki = new InformationItem
+			var kiposXidaki = new InformationItem
 			{
 				Title = "Kipos Xidaki",
 				Text = "Local wines and spirits handmade in a small vineyard in Koutela.You can find them in Flora Market: 1)opposite to Mykonos aeroport, 2)Ano Mera center.",
@@ -221,9 +229,9 @@ namespace Api.Services.Informations
 				Type = "Souvenirs",
 				ImageName = "info_kiposxidaki"
 			};
-			InformationItems.Add(KiposXidaki);
+			informationItems.Add(kiposXidaki);
 
-			var BeerMikonu = new InformationItem
+			var beerMikonu = new InformationItem
 			{
 				Title = "Beer Mikonu",
 				Text = "You can find the locally made beer in several bars, beach bars, taverns, supermarkets and restaurants. They also organize private tours and tasting.",
@@ -231,9 +239,9 @@ namespace Api.Services.Informations
 				Type = "Souvenirs",
 				ImageName = "info_beermikonu"
 			};
-			InformationItems.Add(BeerMikonu);
+			informationItems.Add(beerMikonu);
 
-			var Triciclo = new InformationItem
+			var triciclo = new InformationItem
 			{
 				Title = "Triciclo Art Shop",
 				Text = "Handmade souvenirs from Greek artists. Excellent quality. 3 Voinovits Ioanni str.",
@@ -241,9 +249,9 @@ namespace Api.Services.Informations
 				Type = "Souvenirs",
 				ImageName = "info_triciclo"
 			};
-			InformationItems.Add(Triciclo);
+			informationItems.Add(triciclo);
 
-			var Delos = new InformationItem
+			var delos = new InformationItem
 			{
 				Title = "Delos Market",
 				Text = "At the cheese section, don’t miss local cheese “xinotiro” and spicy spread cheese “kopanisti”. Local brands: Mykonos Farmers and Tyrokomio Mykonou. Argyrena, on the way to Ano Mera, next to Venetis bakery.",
@@ -251,14 +259,14 @@ namespace Api.Services.Informations
 				Type = "Souvenirs",
 				ImageName = "info_delos"
 			};
-			InformationItems.Add(Delos);
+			informationItems.Add(delos);
 
-			return InformationItems;
+			return informationItems;
 		}
 
 		private List<InformationItem> GetTransportation()
 		{
-			var InformationItems = new List<InformationItem>();
+			var informationItems = new List<InformationItem>();
 
 			var iMove = new InformationItem
 			{
@@ -268,9 +276,9 @@ namespace Api.Services.Informations
 				Type = "Transportation",
 				ImageName = "info_imovetaxi"
 			};
-			InformationItems.Add(iMove);
+			informationItems.Add(iMove);
 
-			var Aegean = new InformationItem
+			var aegean = new InformationItem
 			{
 				Title = "Aegean Taxi",
 				Text = "",
@@ -278,9 +286,9 @@ namespace Api.Services.Informations
 				Type = "Transportation",
 				ImageName = "info_aegeantaxi"
 			};
-			InformationItems.Add(Aegean);		
+			informationItems.Add(aegean);
 
-			return InformationItems;
+			return informationItems;
 		}
 	}
 }
