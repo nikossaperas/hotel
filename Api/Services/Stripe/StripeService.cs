@@ -22,20 +22,20 @@ namespace Api.Services.Stripe
 			this.Logger = logger;
 		}
 
-		public async Task<bool> SubmitPayment(string requestKey, string requestType, string installationId, string paymentId,string userfirebasetoken)
+		public async Task<bool> SubmitPayment(string requestKey, string requestType, string installationId, string paymentId,string userFirebaseToken)
 		{
-			bool firebaseAuthorized = await this.FirebaseAuthService.VerifyFirebaseAuthToken(userfirebasetoken);
+			bool firebaseAuthorized = await this.FirebaseAuthService.VerifyFirebaseAuthToken(userFirebaseToken);
 			
 			if (!firebaseAuthorized)
 				throw new AuthenticationException();
 
-			string url = Utils.GetFirebaseCollectionItemPathWithAuthToken(requestType,requestKey,userfirebasetoken);
+			string url = Utils.GetFirebaseCollectionItemPathWithAuthToken(requestType,requestKey,userFirebaseToken);
 
 			string operationResult = await this.HttpRequestService.GetAsync(url);
 
 			Dictionary<string, IRequestModel> entriesDictionary = operationResult != null ? JsonConvert.DeserializeObject<Dictionary<string, IRequestModel>>(operationResult) : null;
 
-			if (entriesDictionary == null || entriesDictionary?.Count == 0)
+			if (entriesDictionary == null || entriesDictionary.Count == 0)
 			{
 				this.Logger.LogInformation($"{nameof(SubmitPayment)} for {requestKey} had no requests");
 				return false;				

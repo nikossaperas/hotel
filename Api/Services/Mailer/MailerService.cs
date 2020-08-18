@@ -1,4 +1,5 @@
-﻿using Api.Configuration;
+﻿using System;
+using Api.Configuration;
 using Api.Interfaces;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -24,15 +25,25 @@ namespace Api.Services.Mailer
 
 		public async Task<bool> Send(string subject, string body, string from, string to)
 		{
-			using (var childLifeTimeScope = this.LifetimeScope.BeginLifetimeScope())
+			try
 			{
-				string mailJsonToSend = string.Format(MailJson, to, subject, from, body);
+				using (var childLifeTimeScope = this.LifetimeScope.BeginLifetimeScope())
+				{
+					string mailJsonToSend = string.Format(MailJson, to, subject, from, body);
 
-				IHttpRequestService httpRequestService = childLifeTimeScope.Resolve<IHttpRequestService>();
+					IHttpRequestService httpRequestService = childLifeTimeScope.Resolve<IHttpRequestService>();
 
-				return await httpRequestService.PostAsync(this.ApiConfiguration.Settings.SendGridSettings.PostUrl, mailJsonToSend,
-					this.ApiConfiguration.Settings.SendGridSettings.APIKey);
+					return await httpRequestService.PostAsync(this.ApiConfiguration.Settings.SendGridSettings.PostUrl,
+						mailJsonToSend,
+						this.ApiConfiguration.Settings.SendGridSettings.ApiKey);
+				}
 			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex,ex.Message);
+			}
+
+			return false;
 		}
 	}
 }

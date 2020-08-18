@@ -41,8 +41,10 @@ namespace Api.Services.HttpRequest
 					this.Logger.LogError($"Patch failed - invalid Status Code - Result Status Code:{resultsResponse.StatusCode}");
 					operationResult = false;
 				}
-
-				operationResult = true;
+				else
+				{
+					operationResult = true;
+				}
 
 			}, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
 			{
@@ -94,8 +96,10 @@ namespace Api.Services.HttpRequest
 					this.Logger.LogError($"Delete failed - invalid Status Code - Result Status Code:{resultsResponse.StatusCode}");
 					operationResult = false;
 				}
-
-				operationResult = true;
+				else
+				{
+					operationResult = true;
+				}
 
 			}, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
 			{
@@ -113,10 +117,10 @@ namespace Api.Services.HttpRequest
 			await this.PollyService.RetryControl<Exception>(async (context) =>
 			{
 				var request = new HttpRequestMessage(new HttpMethod(HTTPMethod.POST.ToString()), url);
-				
+
 				request.Content = new StringContent(jsonValue, Encoding.UTF8, "application/json");
 
-				if(!string.IsNullOrEmpty(authenticationBearerToken))
+				if (!string.IsNullOrEmpty(authenticationBearerToken))
 					this.HttpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", authenticationBearerToken);
 
 				var resultsResponse = await this.HttpClient.SendAsync(request);
@@ -126,8 +130,10 @@ namespace Api.Services.HttpRequest
 					this.Logger.LogError($"Post to failed - invalid Status Code - Result Status Code:{resultsResponse.StatusCode}");
 					operationResult = false;
 				}
-
-				operationResult = true;
+				else
+				{
+					operationResult = true;
+				}
 
 			}, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
 			{

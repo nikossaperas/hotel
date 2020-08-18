@@ -37,7 +37,7 @@
     <Folder Include="Images\ThingsToDo\" />
     <Folder Include="Images\Notifications\" />
     <Folder Include="Images\QRCodes\" />
-    <Folder Include="RequestsArcvives\DoNotDisturbRequest\" />
+    <Folder Include="RequestsArchives\DoNotDisturbRequest\" />
   </ItemGroup>
 
   <ItemGroup>

@@ -3,9 +3,9 @@ using Framework.Models;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Api.Services.Informations
+namespace Api.Services.Information
 {
-	public class InformationsService : IInformationsService
+	public class InformationService : IInformationService
 	{
 		private List<InformationItem> _allInformationItems; 
 

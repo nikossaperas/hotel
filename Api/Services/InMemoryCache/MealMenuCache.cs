@@ -10,7 +10,7 @@ namespace Api.Services.InMemoryCache
 	{
 		private static string MealMenuKey = "MealMenuKey";
 		private ILogger<MealMenuCache> Logger { get; set; }
-		private readonly IMemoryCache MemoryCache;
+		private IMemoryCache MemoryCache { get; set; }
 		
 		public MealMenuCache(ILogger<MealMenuCache> logger)
 		{

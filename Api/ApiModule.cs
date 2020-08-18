@@ -5,7 +5,7 @@ using Api.Services.Files;
 using Api.Services.Firebase;
 using Api.Services.HttpRequest;
 using Api.Services.Images;
-using Api.Services.Informations;
+using Api.Services.Information;
 using Api.Services.InMemoryCache;
 using Api.Services.KeyGenerator;
 using Api.Services.Mailer;
@@ -28,10 +28,9 @@ namespace Api
 		{
 			builder.RegisterType<QuartzScheduleService>().As<IQuartzScheduleService>().SingleInstance();
 			builder.RegisterType<FileService>().As<IFileService>().SingleInstance();
-			builder.RegisterType<InformationsService>().As<IInformationsService>().SingleInstance();
+			builder.RegisterType<InformationService>().As<IInformationService>().SingleInstance();
 			builder.RegisterType<MealMenuCache>().As<IInMemoryCache<MealMenu>>().SingleInstance();
 			builder.RegisterType<FirebaseAuthService>().As<IFirebaseAuthService>().SingleInstance();
-			builder.RegisterType<MealMenuService>().As<IMealMenuService>().SingleInstance();
 			builder.RegisterType<KeyGenerator>().As<IKeyGenerator>().SingleInstance();
 			builder.RegisterType<CustomJobFactory>().As<ICustomJobFactory>().SingleInstance();
 
@@ -44,11 +43,13 @@ namespace Api
 			builder.RegisterType<MailerService>().As<IMailerService>().InstancePerDependency();
 			builder.RegisterType<NotificationsService>().As<INotificationsService>().InstancePerDependency();
 
-			builder.RegisterType<ReservationService>().As<IReservationService>().InstancePerLifetimeScope();
-			builder.RegisterType<PartnersService>().As<IPartnersService>().InstancePerLifetimeScope();
 			builder.RegisterType<BookService>().As<IBookService>().InstancePerLifetimeScope();
 			builder.RegisterType<ImageService>().As<IImageService>().InstancePerLifetimeScope();
+			builder.RegisterType<ReservationService>().As<IReservationService>().InstancePerLifetimeScope();
+			builder.RegisterType<PartnersService>().As<IPartnersService>().InstancePerLifetimeScope();
+			
 			builder.RegisterType<StripeService>().As<IStripeService>().InstancePerLifetimeScope();
+			builder.RegisterType<MealMenuService>().As<IMealMenuService>().InstancePerLifetimeScope();
 		}
 	}
 }

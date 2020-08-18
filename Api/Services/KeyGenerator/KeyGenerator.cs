@@ -5,21 +5,17 @@ namespace Api.Services.KeyGenerator
 {
 	public class KeyGenerator : IKeyGenerator
 	{
-		private static IdGenerator _generator;
-		public KeyGenerator()
-		{
-
-		}
-
+		private static IdGenerator Generator { get; set; }
+		
 		public string GetUniqueId()
 		{
-			return _generator.CreateId().ToString();
+			return Generator.CreateId().ToString();
 		}
 
 		public void Start()
 		{
-			if (_generator == null)
-				_generator = new IdGenerator(0);
+			if (Generator == null)
+				Generator = new IdGenerator(0);
 		}
 	}
 }

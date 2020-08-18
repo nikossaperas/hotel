@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Api.Interfaces
 {
-	public interface IInformationsService
+	public interface IInformationService
 	{
 		List<InformationItem> GetMuseumItems();
 		List<InformationItem> GetRestaurantItems();

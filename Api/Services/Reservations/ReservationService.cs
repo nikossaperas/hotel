@@ -177,7 +177,7 @@ namespace Api.Services.Reservations
 
 			Authorization authorizationModel = new Authorization
 			{
-				ServerAPIToken = this.ApiConfiguration.Settings.ApiSettings.ServerAPIToken,
+				ServerAPIToken = this.ApiConfiguration.Settings.ApiSettings.ServerApiToken,
 				FirebaseUserEmail = this.ApiConfiguration.Settings.FirebaseSettings.AuthEmail,
 				FirebaseUserPassword = this.ApiConfiguration.Settings.FirebaseSettings.AuthPassword,
 				StripePublicToken = this.ApiConfiguration.Settings.StripeSettings.StripePublicToken,

@@ -216,9 +216,10 @@ namespace Api.Services.Quartz
 					IEventsService eventsService = this.ChildLifeTimeScope.Resolve<IEventsService>();
 					await eventsService.NotifyForTodayEvents();
 				}
-				catch (Exception)
+				catch (Exception ex)
 				{
-
+					ILogger<EventsNotificationsJob> logger =  this.ChildLifeTimeScope.Resolve<ILogger<EventsNotificationsJob>>();
+					logger.LogError(ex,ex.Message);
 				}
 				finally
 				{
@@ -296,9 +297,10 @@ namespace Api.Services.Quartz
 					//TODO: add the rest
 					await firebaseClientService.ClearBasicServiceRequests<DoNotDisturbRequest>();
 				}
-				catch (Exception)
+				catch (Exception ex)
 				{
-
+					ILogger<BasicServicesRequestsCleanUpJob> logger = this.ChildLifeTimeScope.Resolve<ILogger<BasicServicesRequestsCleanUpJob>>();
+					logger.LogError(ex, ex.Message);
 				}
 				finally
 				{
@@ -325,11 +327,11 @@ namespace Api.Services.Quartz
 
 	public class CustomJobFactory : SimpleJobFactory, ICustomJobFactory
 	{
-		private readonly ILifetimeScope _LifetimeScope;
+		private ILifetimeScope LifetimeScope { get; set; }
 
 		public CustomJobFactory(ILifetimeScope lifetimeScope)
 		{
-			_LifetimeScope = lifetimeScope;
+			LifetimeScope = lifetimeScope;
 		}
 
 		public override IJob NewJob(TriggerFiredBundle bundle, IScheduler scheduler)
@@ -338,7 +340,7 @@ namespace Api.Services.Quartz
 
 			if (newJob is IServiceDependentJob serviceDependentJob)
 			{
-				serviceDependentJob.ChildLifeTimeScope = _LifetimeScope.BeginLifetimeScope();
+				serviceDependentJob.ChildLifeTimeScope = LifetimeScope.BeginLifetimeScope();
 			}
 
 			return newJob;
