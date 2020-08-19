@@ -96,10 +96,7 @@ namespace Api
 			appLifeTime.ApplicationStarted.Register(async () =>
 			{
 				logger.LogInformation("Application Started");
-
-				var ss =  Utils.GetFirebaseCollectionPath<DoNotDisturbRequest>("");
-
-
+				
 				//Initialize Quartz Service
 				IQuartzScheduleService quartzScheduleService = this.AutofacContainer.Resolve<IQuartzScheduleService>();
 				await quartzScheduleService.Start();

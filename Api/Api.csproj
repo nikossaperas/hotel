@@ -42,6 +42,7 @@
     <Folder Include="RequestsArchives\EarlyCheckInRequest\" />
     <Folder Include="RequestsArchives\LateCheckOutRequest\" />
     <Folder Include="RequestsArchives\MealRequest\" />
+    <Folder Include="Views\Shared\" />
   </ItemGroup>
 
   <ItemGroup>
