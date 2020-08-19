@@ -193,6 +193,8 @@ namespace Api.Services.Quartz
 
 			public async Task Execute(IJobExecutionContext context)
 			{
+				ILogger<WeatherNotificationsJob> logger = this.ChildLifeTimeScope.Resolve<ILogger<WeatherNotificationsJob>>();
+
 				try
 				{
 					DateTime greeceLocalDateTime = Utils.GetGreeceLocalDateTime();
@@ -219,7 +221,6 @@ namespace Api.Services.Quartz
 				}
 				catch (Exception ex)
 				{
-					ILogger<EventsNotificationsJob> logger =  this.ChildLifeTimeScope.Resolve<ILogger<EventsNotificationsJob>>();
 					logger.LogError(ex,ex.Message);
 				}
 				finally
@@ -241,6 +242,8 @@ namespace Api.Services.Quartz
 
 			public async Task Execute(IJobExecutionContext context)
 			{
+				ILogger<WeatherNotificationsJob> logger = this.ChildLifeTimeScope.Resolve<ILogger<WeatherNotificationsJob>>();
+
 				try
 				{
 					DateTime greeceLocalDateTime = Utils.GetGreeceLocalDateTime();
@@ -250,7 +253,8 @@ namespace Api.Services.Quartz
 					DateTime originalStartDateTime = DateTime.ParseExact(context.JobDetail.JobDataMap["StartTime"].ToString(), "dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture);
 
 					DateTime scheduledRunDateTime = greeceLocalDateTimeNoSecs.Date.AddHours(originalStartDateTime.Hour).AddMinutes(originalStartDateTime.Minute);
-
+					
+					logger.LogInformation("Weather Notification job triggered on date comparison..");
 
 					if (scheduledRunDateTime == greeceLocalDateTimeNoSecs)
 					{
@@ -262,16 +266,14 @@ namespace Api.Services.Quartz
 						return;
 					}
 
-					ILogger<WeatherNotificationsJob> logger = this.ChildLifeTimeScope.Resolve<ILogger<WeatherNotificationsJob>>();
-
-					logger.LogInformation("Weather Notification job triggered..");
+					logger.LogInformation("Weather Notification job: NotifyForTodaysWeather");
 
 					IWeatherService eventsService = this.ChildLifeTimeScope.Resolve<IWeatherService>();
 					await eventsService.NotifyForTodaysWeather();
 				}
-				catch (Exception)
+				catch (Exception ex)
 				{
-
+					logger.LogError(ex,ex.Message);
 				}
 				finally
 				{
@@ -292,6 +294,8 @@ namespace Api.Services.Quartz
 
 			public async Task Execute(IJobExecutionContext context)
 			{
+				ILogger<BasicServicesRequestsCleanUpJob> logger = this.ChildLifeTimeScope.Resolve<ILogger<BasicServicesRequestsCleanUpJob>>();
+
 				try
 				{
 					IFirebaseRestClientService firebaseClientService = this.ChildLifeTimeScope.Resolve<IFirebaseRestClientService>();
@@ -309,7 +313,6 @@ namespace Api.Services.Quartz
 				}
 				catch (Exception ex)
 				{
-					ILogger<BasicServicesRequestsCleanUpJob> logger = this.ChildLifeTimeScope.Resolve<ILogger<BasicServicesRequestsCleanUpJob>>();
 					logger.LogError(ex, ex.Message);
 				}
 				finally
