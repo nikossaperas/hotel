@@ -38,6 +38,10 @@
     <Folder Include="Images\Notifications\" />
     <Folder Include="Images\QRCodes\" />
     <Folder Include="RequestsArchives\DoNotDisturbRequest\" />
+    <Folder Include="RequestsArchives\AmenitiesRequest\" />
+    <Folder Include="RequestsArchives\EarlyCheckInRequest\" />
+    <Folder Include="RequestsArchives\LateCheckOutRequest\" />
+    <Folder Include="RequestsArchives\MealRequest\" />
   </ItemGroup>
 
   <ItemGroup>

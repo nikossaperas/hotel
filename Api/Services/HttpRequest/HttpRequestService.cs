@@ -65,7 +65,7 @@ namespace Api.Services.HttpRequest
 
 				var resultsResponse = await this.HttpClient.SendAsync(request);
 
-				if (!(resultsResponse.StatusCode == System.Net.HttpStatusCode.OK))
+				if (resultsResponse.StatusCode != System.Net.HttpStatusCode.OK)
 				{
 					this.Logger.LogError($"Get failed - invalid Status Code - Result Status Code:{resultsResponse.StatusCode}");
 				}
@@ -91,7 +91,7 @@ namespace Api.Services.HttpRequest
 
 				var resultsResponse = await this.HttpClient.SendAsync(request);
 
-				if (!(resultsResponse.StatusCode == System.Net.HttpStatusCode.Accepted))
+				if (resultsResponse.StatusCode != System.Net.HttpStatusCode.Accepted)
 				{
 					this.Logger.LogError($"Delete failed - invalid Status Code - Result Status Code:{resultsResponse.StatusCode}");
 					operationResult = false;

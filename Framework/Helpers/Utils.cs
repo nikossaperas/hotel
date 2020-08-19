@@ -1,5 +1,4 @@
 ﻿using Framework.Interfaces;
-using Framework.Models;
 using System;
 
 namespace Framework.Helpers
@@ -39,37 +38,25 @@ namespace Framework.Helpers
 		{
 			return TimeZoneInfo.FindSystemTimeZoneById("GTB Standard Time");
 		}
-		//TODO:Add the rest
+		
 		public static string GetFirebaseCollectionPath<T>(string accessToken) where T : IRequestModel
 		{
-			if (typeof(T) == typeof(TransferRequest))
-			{
-				return $"https://{FirebaseApplicationName}/TransferRequests.json?access_token={accessToken}";
-			}
-			else if (typeof(T) == typeof(DoNotDisturbRequest))
-			{
-				return $"https://{FirebaseApplicationName}/DoNotDisturbRequests.json?access_token={accessToken}";
-			}
-			return null;
+			string collectionName = ToPlural(typeof(T).Name);
+
+			return $"https://{FirebaseApplicationName}/{collectionName}.json?access_token={accessToken}";
 		}
-		//TODO:Add the rest
-		public static string GetFirebaseCollectionItemPath<T>(T requestmodel, string accessToken) where T : IRequestModel
+		
+		public static string GetFirebaseCollectionItemPath<T>(T requestModel, string accessToken) where T : IRequestModel
 		{
-			switch (requestmodel)
-			{
-				case TransferRequest transferRequest:
-					{
-						return $"https://{FirebaseApplicationName}/TransferRequests/{requestmodel.Key}.json?access_token={accessToken}";
-					}
-				case DoNotDisturbRequest doNotDisturbRequest:
-					{
-						return $"https://{FirebaseApplicationName}/DoNotDisturbRequests/{requestmodel.Key}.json?access_token={accessToken}";
-					}
-				default:
-					return null;
-			}
+			string collectionName = Utils.ToPlural(typeof(T).Name);
+
+			return $"https://{FirebaseApplicationName}/{collectionName}/{requestModel.Key}.json?access_token={accessToken}";
 		}
 
+		public static string ToPlural(string baseString)
+		{
+			return baseString + "s";
+		}
 		public static string GetFirebaseMealMenuVersionCollectionPath()
 		{
 			return $"https://{FirebaseApplicationName}/MealMenu.json?access_token=";

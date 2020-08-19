@@ -14,6 +14,7 @@ using Newtonsoft.Json.Serialization;
 using Framework.Helpers;
 using Autofac;
 using Autofac.Extensions.DependencyInjection;
+using Framework.Models;
 
 namespace Api
 {
@@ -95,6 +96,9 @@ namespace Api
 			appLifeTime.ApplicationStarted.Register(async () =>
 			{
 				logger.LogInformation("Application Started");
+
+				var ss =  Utils.GetFirebaseCollectionPath<DoNotDisturbRequest>("");
+
 
 				//Initialize Quartz Service
 				IQuartzScheduleService quartzScheduleService = this.AutofacContainer.Resolve<IQuartzScheduleService>();

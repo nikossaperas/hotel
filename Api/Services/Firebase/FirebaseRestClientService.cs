@@ -1,11 +1,9 @@
-﻿using Api.Configuration;
-using Api.Interfaces;
+﻿using Api.Interfaces;
 using Framework.Helpers;
 using Framework.Interfaces;
 using Google.Apis.Auth.OAuth2;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -18,14 +16,12 @@ namespace Api.Services.Firebase
 	public class FirebaseRestClientService : IFirebaseRestClientService
 	{
 		private ITokenAccess Credential { get; set; }
-		private ApiConfiguration ApiConfiguration { get; set; }
 		private IHttpRequestService HttpRequestService { get; set; }
 		private ILogger<FirebaseRestClientService> Logger { get; set; }
 		private string RequestsArchiveTemplatePath { get; set; }
 
-		public FirebaseRestClientService(IWebHostEnvironment webHostEnvironment, IHttpRequestService httpRequestService, IOptionsSnapshot<ApiConfiguration> applicationConfiguration, ILogger<FirebaseRestClientService> logger)
+		public FirebaseRestClientService(IWebHostEnvironment webHostEnvironment, IHttpRequestService httpRequestService, ILogger<FirebaseRestClientService> logger)
 		{
-			this.ApiConfiguration = applicationConfiguration.Value;
 			this.HttpRequestService = httpRequestService;
 
 			string contentRootPath = webHostEnvironment.ContentRootPath;
@@ -36,11 +32,9 @@ namespace Api.Services.Firebase
 				jsonContent = stream.ReadToEnd();
 			}
 
-			GoogleCredential credential = GoogleCredential.FromJson(jsonContent).CreateScoped(new string[]
+			Credential = GoogleCredential.FromJson(jsonContent).CreateScoped(new string[]
 			{"https://www.googleapis.com/auth/firebase.database",
 				"https://www.googleapis.com/auth/userinfo.email" });
-
-			Credential = (ITokenAccess)credential;
 
 			this.Logger = logger;
 
@@ -64,12 +58,14 @@ namespace Api.Services.Firebase
 					return;
 				}
 
-				List<T> entries = entriesDictionary.Select(x =>
+				foreach (var entriesDictionaryKey in entriesDictionary.Keys)
 				{
-					x.Value.Key = x.Key;
-					return x.Value;
-				}).ToList();
+					T value = entriesDictionary[entriesDictionaryKey];
+					value.Key = entriesDictionaryKey;
+				}
 
+				List<T> entries = entriesDictionary.Select(x => x.Value).ToList();
+				
 				//Remove all basic service requests that made two days before
 				List<T> entriesForRemoval = entries.Where(m => (Utils.GetGreeceLocalDateTime() - Utils.GetDateFromUnixTimeMilliseconds(m.RequestTime)).TotalHours >= 48).ToList();
 

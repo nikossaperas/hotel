@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Threading.Tasks;
 using Api.Configuration;
@@ -294,8 +295,17 @@ namespace Api.Services.Quartz
 				try
 				{
 					IFirebaseRestClientService firebaseClientService = this.ChildLifeTimeScope.Resolve<IFirebaseRestClientService>();
-					//TODO: add the rest
-					await firebaseClientService.ClearBasicServiceRequests<DoNotDisturbRequest>();
+					
+					List<Task> tasks = new List<Task>
+					{
+						firebaseClientService.ClearBasicServiceRequests<DoNotDisturbRequest>(),
+						firebaseClientService.ClearBasicServiceRequests<AmenitiesRequest>(),
+						firebaseClientService.ClearBasicServiceRequests<EarlyCheckInRequest>(),
+						firebaseClientService.ClearBasicServiceRequests<LateCheckOutRequest>(),
+						firebaseClientService.ClearBasicServiceRequests<MealRequest>(),
+					};
+
+					await Task.WhenAll(tasks);
 				}
 				catch (Exception ex)
 				{
