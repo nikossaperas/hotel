@@ -1,10 +1,10 @@
-﻿using Api.Interfaces;
+﻿using System;
+using Api.Interfaces;
 using Framework.Helpers;
 using Framework.Interfaces;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using System.Collections.Generic;
-using System.Security.Authentication;
 using System.Threading.Tasks;
 
 namespace Api.Services.Stripe
@@ -27,7 +27,7 @@ namespace Api.Services.Stripe
 			bool firebaseAuthorized = await this.FirebaseAuthService.VerifyFirebaseAuthToken(userFirebaseToken);
 			
 			if (!firebaseAuthorized)
-				throw new AuthenticationException();
+				throw new UnauthorizedAccessException();
 
 			string url = Utils.GetFirebaseCollectionItemPathWithAuthToken(requestType,requestKey,userFirebaseToken);
 

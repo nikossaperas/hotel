@@ -14,7 +14,6 @@ using Newtonsoft.Json.Serialization;
 using Framework.Helpers;
 using Autofac;
 using Autofac.Extensions.DependencyInjection;
-using Framework.Models;
 
 namespace Api
 {
@@ -120,6 +119,10 @@ namespace Api
 				//Initialize Meal Menu
 				IMealMenuService mealMenuService = this.AutofacContainer.Resolve<IMealMenuService>();
 				await mealMenuService.Start();
+
+				//Initialize the locker
+				ILocker locker = this.AutofacContainer.Resolve<ILocker>();
+				locker.Start();
 			});
 
 			//Shutting down Quartz on App Stop

@@ -22,16 +22,14 @@ namespace Api.Controllers
 		{
 			try
 			{
-				Microsoft.Extensions.Primitives.StringValues userfirebasetoken = Request.Headers["FirebaseUserToken"];
-
-				bool submitPaymentResult = await this.StripeService.SubmitPayment(requestKey, requestType, installationId, paymentId, userfirebasetoken);
-
-				return new ContentResult
-				{
-					Content = submitPaymentResult.ToString()
-				};
+				bool result = await this.StripeService.SubmitPayment(requestKey, requestType, installationId, paymentId, Request.Headers["FirebaseUserToken"]);
+				return result ? (IActionResult)Ok() : Problem();
 			}
-			catch(Exception)
+			catch (UnauthorizedAccessException)
+			{
+				return new ContentResult { Content = null, StatusCode = StatusCodes.Status401Unauthorized };
+			}
+			catch (Exception)
 			{
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}		

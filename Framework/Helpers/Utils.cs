@@ -45,7 +45,14 @@ namespace Framework.Helpers
 
 			return $"https://{FirebaseApplicationName}/{collectionName}.json?access_token={accessToken}";
 		}
-		
+
+		public static string GetFirebaseCollectionItemPath<T>(string requestKey,string accessToken = null) where T : IRequestModel
+		{
+			string collectionName = ToPlural(typeof(T).Name);
+
+			return $"https://{FirebaseApplicationName}/{collectionName}/{requestKey}.json?access_token={accessToken??string.Empty}";
+		}
+
 		public static string GetFirebaseCollectionItemPath<T>(T requestModel, string accessToken) where T : IRequestModel
 		{
 			string collectionName = Utils.ToPlural(typeof(T).Name);
@@ -62,9 +69,9 @@ namespace Framework.Helpers
 			return $"https://{FirebaseApplicationName}/MealMenu.json?access_token=";
 		}
 
-		public static string GetFirebaseCollectionItemPathWithAuthToken(string requestType, string requestKey, string authtoken)
+		public static string GetFirebaseCollectionItemPathWithAuthToken(string requestType, string requestKey, string authToken)
 		{
-			return $"https://{FirebaseApplicationName}/{requestType}/{requestKey}.json?access_token={authtoken}";
+			return $"https://{FirebaseApplicationName}/{requestType}/{requestKey}.json?access_token={authToken}";
 		}
 	}
 }

@@ -49,14 +49,10 @@ namespace Api.Services.Firebase
 		{
 			try
 			{
-
-
-
 				UserRecord firebaseUser = await FirebaseAuth.DefaultInstance.GetUserByEmailAsync(this.ApiConfiguration.Settings.FirebaseSettings.AuthEmail);
 				FirebaseToken firebaseReceivedToken = await FirebaseAuth.DefaultInstance.VerifyIdTokenAsync(receivedToken);
 
 				return firebaseUser.Uid == firebaseReceivedToken.Uid;
-
 			}
 			catch (Exception ex)
 			{
