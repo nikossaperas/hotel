@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Api.Configuration;
@@ -40,7 +41,7 @@ namespace Api.Services.Events
 				if (isEventNotificationSentToday)
 					return;
 
-				string eventsFileContents = this.FileService.GetEventFileContents();
+				string eventsFileContents = await this.FileService.GetEventFileContents();
 
 				Framework.Models.Events events = JsonConvert.DeserializeObject<Framework.Models.Events>(eventsFileContents);
 				
@@ -56,13 +57,44 @@ namespace Api.Services.Events
 					//Sending tag null to include everyone!
 					await this.AzureNotificationsService.SendEventNotification(this.ApiConfiguration.Settings.NotificationResources.NotificationFrom,
 						this.ApiConfiguration.Settings.NotificationResources.NotificationMessage,
-						eventTakingPlaceToday.Id,
+						eventTakingPlaceToday.Id.ToString(),
 						null);
 				}
 			}
 			catch (Exception ex)
 			{
 				this.Logger.LogError(ex, ex.Message);
+			}
+		}
+
+		public async Task<Event> GetEvent(int id)
+		{
+			try
+			{
+				string eventsFileContents = await this.FileService.GetEventFileContents();
+				Framework.Models.Events events = JsonConvert.DeserializeObject<Framework.Models.Events>(eventsFileContents);
+				return events.EventList.FirstOrDefault(e => e.Id == id);
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex,ex.Message);
+				throw;
+			}
+		}
+
+		public async Task<List<Event>> GetEvents()
+		{
+			try
+			{
+				string eventsFileContents = await this.FileService.GetEventFileContents();
+				Framework.Models.Events events = JsonConvert.DeserializeObject<Framework.Models.Events>(eventsFileContents);
+
+				return events.EventList.ToList();
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+				throw;
 			}
 		}
 	}

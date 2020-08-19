@@ -2,10 +2,13 @@
 	//Add/Remove/Change these values and events used by app will be updated - no need to restart the service!
 	"EventList": [
 		{
-			"Id": "1",
-			"Title": "Saturday July 25 2020: Nammos",
+			"Id": 1,
+			"Type": "Event",
 			"Date": "06/08/2020",
-			"Description": "Saturday July 25 2020. That’s the day DJ Vasili TsiliChristos brings his annual Made in Mykonos party to the tony Nammos restaurant and bar complex at Psarou beach.  It’s the biggest single-night party to take place on Mykonos each summer."
+			"Description": "Saturday July 25 2020. That's the day DJ Vasili TsiliChristos brings his annual Made in Mykonos party to the tony Nammos restaurant and bar complex at Psarou beach.  It's the biggest single-night party to take place on Mykonos each summer.",
+			"Title": "Saturday July 25 2020: Nammos",
+			"Text": "DJ Vasili TsiliChristos",
+			"ImageName": "Nammos_2020_Vasili TsiliChristos"
 		}
 		//,
 		//{

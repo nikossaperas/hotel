@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Threading.Tasks;
 using Api.Interfaces;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Logging;
@@ -18,10 +19,10 @@ namespace Api.Services.Files
 			this.Logger = logger;
 			this.WebHostEnvironment = webHostEnvironment;
 		}
-		public void Start()
+		public async Task Start()
 		{
 			this.FilesDictionary = new Dictionary<string, string>();
-			GetEventFileContents();
+			await GetEventFileContents();
 
 			InitFileWatcher();
 		}
@@ -39,7 +40,7 @@ namespace Api.Services.Files
 			ClearFileContents(Path.Combine(e.Name));
 		}
 
-		public string GetEventFileContents()
+		public async Task<string> GetEventFileContents()
 		{
 			if (this.FilesDictionary.ContainsKey(Files.Events))
 				return this.FilesDictionary[Files.Events];
@@ -47,7 +48,7 @@ namespace Api.Services.Files
 			try
 			{
 				string path = Path.Combine(this.WebHostEnvironment.ContentRootPath,Files.EventsDirectory,Files.Events);
-				string fileContents = File.ReadAllText(path);
+				string fileContents = await File.ReadAllTextAsync(path);
 				this.FilesDictionary.Add(Files.Events, fileContents);
 				return this.FilesDictionary[Files.Events];
 			}

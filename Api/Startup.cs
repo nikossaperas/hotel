@@ -103,7 +103,7 @@ namespace Api
 
 				//Initialize Events File Service
 				IFileService fileService = this.AutofacContainer.Resolve<IFileService>();
-				fileService.Start();
+				await fileService.Start();
 
 				//Initialize FirebaseAuth Service
 				IFirebaseAuthService firebaseAuthService = this.AutofacContainer.Resolve<IFirebaseAuthService>();

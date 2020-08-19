@@ -1,8 +1,10 @@
-﻿namespace Api.Interfaces
+﻿using System.Threading.Tasks;
+
+namespace Api.Interfaces
 {
 	public interface IFileService
-	{
-		void Start();
-		string GetEventFileContents();
+	{    
+		Task Start();
+		Task<string> GetEventFileContents();
 	}
 }
