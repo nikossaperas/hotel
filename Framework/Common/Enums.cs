@@ -15,7 +15,39 @@
 			Declined = 2,//Declined by stuff
 			UserCanceled = 6,//Canceled by client
 		}
-		
+
+		public enum MealRequestStatus
+		{
+			Received = 0,//Received the request
+			Accepted = 1,//Accepted by chef to fulfill the request
+			Declined = 2,//Declined by chef
+			Paid = 3, //Paid by client
+			PaymentFailed = 4, //Payment Failed
+			Pending = 5,//Chef saw the payment and set request as Pending 
+			UserCanceled = 6,//Canceled by client
+			DriverCanceled = 7,//The chef for any reason canceled the request
+			SystemCanceled = 8, // The System Reconciliation Process determined that it should be canceled
+			Completed = 9,//Done - The chef prepared the order
+			Unknown = 10
+		}
+
+		public enum TransferRequestStatus
+		{
+			Received = 0,//Received the request
+			Accepted = 1,//Accepted by driver to fulfill the request
+			Declined = 2,//Declined by driver
+			Paid = 3, //Paid by client
+			PaymentActionRequired = 99,//Need to Redirect for the payment
+			PaymentFailed = 4, //Payment Failed
+			Pending = 5,//Driver saw the payment and set request as Pending 
+			InProgress = 6, //Driver started driving -> InProgress	- before the client entered the car
+			UserCanceled = 7,//Canceled by client
+			DriverCanceled = 8,//The driver for any reason canceled the request
+			SystemCanceled = 9, // The System Reconciliation Process determined that it should be canceled
+			Completed = 10,//Done - The client entered the car - show mesagge 'have a nice ride'
+			Unknown = 11
+		}
+
 		public enum NotificationType
 		{
 			Event,

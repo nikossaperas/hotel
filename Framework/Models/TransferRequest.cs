@@ -1,4 +1,5 @@
 ﻿using Framework.Interfaces;
+using Newtonsoft.Json.Linq;
 
 namespace Framework.Models
 {
@@ -7,5 +8,37 @@ namespace Framework.Models
 		public string Key { get; set; }
 
 		public long RequestTime { get; set; }
+
+		public string Id { get; set; }
+
+		public string InstallationId { get; set; }
+
+		public string PickUpLat { get; set; }
+
+		public string PickUpLng { get; set; }
+
+		public string DestinationLat { get; set; }
+
+		public string DestinationLng { get; set; }
+		
+		public string ScheduleTime { get; set; }
+
+		public string ClientLocation { get; set; }
+
+		public string DriverLocation { get; set; }
+
+		public string ReservationCode { get; set; }
+
+		public string DriverInstallationId { get; set; }
+
+		public string PickUpAddress { get; set; }
+
+		public string DestinationAddress { get; set; }
+
+		public int Status { get; set; }
+
+		public string Total { get; set; }
+
+		public JToken PaymentInfo { get; set; }
 	}
 }
