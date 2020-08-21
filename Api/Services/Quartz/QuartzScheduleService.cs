@@ -22,28 +22,32 @@ namespace Api.Services.Quartz
 		private ApiConfiguration ApiConfiguration { get; set; }
 		private IOptionsMonitor<ApiConfiguration> ApiConfigurationMonitor { get; set; }
 		private ICustomJobFactory Factory { get; set; }
-
+		private object UpdateLocker { get; set; }
 		public QuartzScheduleService(IOptionsSnapshot<ApiConfiguration> apiConfiguration, IOptionsMonitor<ApiConfiguration> optionsMonitor,ICustomJobFactory factory)
 		{
 			this.ApiConfiguration = apiConfiguration.Value;
 			this.ApiConfigurationMonitor = optionsMonitor;
 			this.ApiConfigurationMonitor.OnChange(ConfigurationChanged);
 			this.Factory = factory;
+			this.UpdateLocker = new object();
 		}
 
 		private void ConfigurationChanged(ApiConfiguration apiConfiguration)
 		{
-			this.ApiConfiguration = apiConfiguration;
-			Task.Run(async () =>
+			lock (this.UpdateLocker)
 			{
-				if (this.ApiConfiguration.Settings.ApiSettings.EventsNotificationsTime.Enabled)
-					await AddEventsNotificationsScheduleToQuartz();
+				this.ApiConfiguration = apiConfiguration;
+				Task.Run(async () =>
+				{
+					if (this.ApiConfiguration.Settings.ApiSettings.EventsNotificationsTime.Enabled)
+						await AddEventsNotificationsScheduleToQuartz();
 
-				if (this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsTime.Enabled)
-					await AddWeatherNotificationsScheduleToQuartz();
+					if (this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsTime.Enabled)
+						await AddWeatherNotificationsScheduleToQuartz();
 
-				await AddBasicServicesCleanUpScheduleToQuartz();
-			});
+					await AddBasicServicesCleanUpScheduleToQuartz();
+				});
+			}
 		}
 
 		public async Task AddEventsNotificationsScheduleToQuartz()
