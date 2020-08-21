@@ -3,27 +3,36 @@ using System;
 using Api.Services.InMemoryCache;
 using Microsoft.Extensions.Logging;
 using System.Data.SqlClient;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.IO;
+using System.Linq;
 using Api.Configuration;
 using Microsoft.Extensions.Options;
 using System.Threading.Tasks;
 using Dapper;
 using Framework.Helpers;
+using Microsoft.AspNetCore.Hosting;
 
 namespace Api.Services.MealMenu
 {
 	public class MealMenuService : IMealMenuService
 	{
-		MealMenuCache MealMenuCache;
+		private MealMenuCache MealMenuCache { get; set; }
 		private ILogger<MealMenuService> Logger { get; set; }
 		private IFirebaseRestClientService FirebaseRestClientService { get; set; }
+		private IKeyGenerator KeyGenerator { get; set; }
+		private IWebHostEnvironment WebHostEnvironment { get; set; }
 		private ApiConfiguration ApiConfiguration { get; set; }
 
-		public MealMenuService(IInMemoryCache<Framework.Models.MealMenu> mealMenuCache, ILogger<MealMenuService> logger, IOptionsSnapshot<ApiConfiguration> apiConfiguration, IFirebaseRestClientService firebaseRestClientService)
+		public MealMenuService(IWebHostEnvironment webHostEnvironment, IKeyGenerator keyGenerator, IInMemoryCache<Framework.Models.MealMenu> mealMenuCache, ILogger<MealMenuService> logger, IOptionsSnapshot<ApiConfiguration> apiConfiguration, IFirebaseRestClientService firebaseRestClientService)
 		{
 			this.ApiConfiguration = apiConfiguration.Value;
 			this.FirebaseRestClientService = firebaseRestClientService;
 			this.MealMenuCache = (MealMenuCache)mealMenuCache;
+			this.WebHostEnvironment = webHostEnvironment;
 			this.Logger = logger;
+			this.KeyGenerator = keyGenerator;
 		}
 
 		public async Task Update(Framework.Models.MealMenu newMealMenu)
@@ -51,21 +60,88 @@ namespace Api.Services.MealMenu
 			}
 		}
 
-		public async Task AddMealMenuItem(Framework.Models.MealMenuItem mealMenuItem)
+		public async Task AddMealMenuItem(Framework.Models.MealMenuItem newMenuItem)
 		{
 			try
 			{
-				//Get existing Menu
-				//Get existing Version
-				//Get the Category the item should be inserted
 				Framework.Models.MealMenu existingMenu = this.MealMenuCache.Get();
 				var existingVersion = int.Parse(existingMenu.Version);
-				await Task.CompletedTask;
+				var existingMenuCategory = existingMenu.MenuCategories.FirstOrDefault(category => category.Id == newMenuItem.CategoryId);
+
+				if (existingMenuCategory == null)
+					throw new InvalidOperationException();
+
+				string filename = this.KeyGenerator.GetUniqueId();
+				newMenuItem.Image = filename;
+
+				existingMenuCategory.CategoryItems.Add(newMenuItem);
+				existingMenu.Version = (++existingVersion).ToString();
+
+				Framework.Models.MealMenu newMenu = existingMenu;
+
+				await SaveImageToDisk(filename, newMenuItem.PhotoEncodedString);
+
+				newMenuItem.PhotoEncodedString = string.Empty;
+
+				await UpdateMealMenuToDatabase(newMenu);
+
+				this.MealMenuCache.Set(newMenu);
+
+				// ReSharper disable once AssignmentIsFullyDiscarded
+				_ = Task.Run(async () =>
+				{
+					await UpdateMenuVersionToFirebase(newMenu);
+				});
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+				throw;
+			}
+		}
+
+		private async Task SaveImageToDisk(string filename, string photoEncodedString)
+		{
+			if (string.IsNullOrWhiteSpace(photoEncodedString))
+				return;
+
+			byte[] data = Convert.FromBase64String(photoEncodedString);
+
+			Image bitmap;
+			using (MemoryStream inStream = new MemoryStream(data))
+			{
+				bitmap = Image.FromStream(inStream);
+			}
+
+			try
+			{
+				string contentRootPath = this.WebHostEnvironment.ContentRootPath;
+				string imagePath = contentRootPath + $"\\Images\\Meal\\{filename}.jpg";
+
+				using (MemoryStream memory = new MemoryStream())
+				{
+					var copy = new Bitmap(bitmap);
+					copy.Save(memory, ImageFormat.Jpeg);
+
+					memory.Position = 0;
+					byte[] image = new byte[memory.Length + 1];
+					memory.Read(image, 0, image.Length);
+
+					using (FileStream fs = new FileStream(imagePath, FileMode.Create, FileAccess.ReadWrite))
+					{
+						await fs.WriteAsync(image, 0, image.Length);
+					}
+
+					copy.Dispose();
+				}
 			}
 			catch (Exception ex)
 			{
 				this.Logger.LogError(ex,ex.Message);
-				throw;
+			}
+			finally
+			{
+				bitmap.Dispose();
 			}
 		}
 
