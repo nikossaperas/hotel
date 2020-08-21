@@ -199,26 +199,30 @@ namespace Api.Services.Quartz
 			{
 				ILogger<WeatherNotificationsJob> logger = this.ChildLifeTimeScope.Resolve<ILogger<WeatherNotificationsJob>>();
 
+				logger.LogInformation("Event Notification job triggered..");
+
 				try
 				{
-					DateTime greeceLocalDateTime = Utils.GetGreeceLocalDateTime();
+					//DateTime greeceLocalDateTime = Utils.GetGreeceLocalDateTime();
 
-					DateTime greeceLocalDateTimeNoSecs = new DateTime(greeceLocalDateTime.Year, greeceLocalDateTime.Month, greeceLocalDateTime.Day, greeceLocalDateTime.Hour, greeceLocalDateTime.Minute, 0, 0);
+					//DateTime greeceLocalDateTimeNoSecs = new DateTime(greeceLocalDateTime.Year, greeceLocalDateTime.Month, greeceLocalDateTime.Day, greeceLocalDateTime.Hour, greeceLocalDateTime.Minute, 0, 0);
 
-					DateTime originalStartDateTime = DateTime.ParseExact(context.JobDetail.JobDataMap["StartTime"].ToString(), "dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture);
+					//DateTime originalStartDateTime = DateTime.ParseExact(context.JobDetail.JobDataMap["StartTime"].ToString(), "dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture);
 
-					DateTime scheduledRunDateTime = greeceLocalDateTimeNoSecs.Date.AddHours(originalStartDateTime.Hour).AddMinutes(originalStartDateTime.Minute);
+					//DateTime scheduledRunDateTime = greeceLocalDateTimeNoSecs.Date.AddHours(originalStartDateTime.Hour).AddMinutes(originalStartDateTime.Minute);
 
 
-					if (scheduledRunDateTime == greeceLocalDateTimeNoSecs)
-					{
-						//Normal Run
-					}
-					//Fired for past date
-					else if (scheduledRunDateTime < greeceLocalDateTimeNoSecs)
-					{
-						return;
-					}
+					//if (scheduledRunDateTime == greeceLocalDateTimeNoSecs)
+					//{
+					//	//Normal Run
+					//}
+					////Fired for past date
+					//else if (scheduledRunDateTime < greeceLocalDateTimeNoSecs)
+					//{
+					//	return;
+					//}
+
+					logger.LogInformation("Event Notification job: NotifyForTodayEvents");
 
 					IEventsService eventsService = this.ChildLifeTimeScope.Resolve<IEventsService>();
 					await eventsService.NotifyForTodayEvents();
@@ -252,27 +256,27 @@ namespace Api.Services.Quartz
 				
 				try
 				{
-					DateTime greeceLocalDateTime = Utils.GetGreeceLocalDateTime();
+					//DateTime greeceLocalDateTime = Utils.GetGreeceLocalDateTime();
 
-					DateTime greeceLocalDateTimeNoSecs = new DateTime(greeceLocalDateTime.Year, greeceLocalDateTime.Month, greeceLocalDateTime.Day, greeceLocalDateTime.Hour, greeceLocalDateTime.Minute, 0, 0);
+					//DateTime greeceLocalDateTimeNoSecs = new DateTime(greeceLocalDateTime.Year, greeceLocalDateTime.Month, greeceLocalDateTime.Day, greeceLocalDateTime.Hour, greeceLocalDateTime.Minute, 0, 0);
 
-					DateTime originalStartDateTime = DateTime.ParseExact(context.JobDetail.JobDataMap["StartTime"].ToString(), "dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture);
+					//DateTime originalStartDateTime = DateTime.ParseExact(context.JobDetail.JobDataMap["StartTime"].ToString(), "dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture);
 
-					DateTime scheduledRunDateTime = greeceLocalDateTimeNoSecs.Date.AddHours(originalStartDateTime.Hour).AddMinutes(originalStartDateTime.Minute);
+					//DateTime scheduledRunDateTime = greeceLocalDateTimeNoSecs.Date.AddHours(originalStartDateTime.Hour).AddMinutes(originalStartDateTime.Minute);
 					
-					logger.LogInformation("Weather Notification job: after date comparison..");
+					//logger.LogInformation("Weather Notification job: after date comparison..");
 
-					if (scheduledRunDateTime == greeceLocalDateTimeNoSecs)
-					{
-						//Normal Run
-						logger.LogInformation("Weather Notification job: Normal Run..");
-					}
-					//Fired for past date
-					else if (scheduledRunDateTime < greeceLocalDateTimeNoSecs)
-					{
-						logger.LogInformation(" Weather Notification job: fired for past date..");
-						return;
-					}
+					//if (scheduledRunDateTime == greeceLocalDateTimeNoSecs)
+					//{
+					//	//Normal Run
+					//	logger.LogInformation("Weather Notification job: Normal Run..");
+					//}
+					////Fired for past date
+					//else if (scheduledRunDateTime < greeceLocalDateTimeNoSecs)
+					//{
+					//	logger.LogInformation(" Weather Notification job: fired for past date..");
+					//	return;
+					//}
 
 					logger.LogInformation("Weather Notification job: NotifyForTodaysWeather");
 
