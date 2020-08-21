@@ -37,8 +37,7 @@ namespace Api.Services.InMemoryCache
 			try
 			{
 				MemoryCacheEntryOptions cacheEntryOptions = new MemoryCacheEntryOptions()
-					.SetAbsoluteExpiration(Timeout.InfiniteTimeSpan)
-					.SetPriority(CacheItemPriority.Normal);
+					.SetPriority(CacheItemPriority.NeverRemove);
 
 				this.MemoryCache.Set(MealMenuKey, cachedObject, cacheEntryOptions);
 			}
