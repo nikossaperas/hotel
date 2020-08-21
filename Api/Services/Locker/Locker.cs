@@ -19,13 +19,21 @@ namespace Api.Services.Locker
 
 		public SemaphoreSlim GetLockObject(string key)
 		{
-		  return this.LockerDictionary.GetOrAdd(key,new SemaphoreSlim(1,1));
+		  return this.LockerDictionary.GetOrAdd(key,new SemaphoreSlim(0));
 		}
 
 		public void ReleaseKey(string key)
 		{
-			this.LockerDictionary.TryRemove(key,out SemaphoreSlim referencedSemaphoreSlim);
-			referencedSemaphoreSlim.Release();
+			SemaphoreSlim semaphoreSlim;
+			if (this.LockerDictionary.TryGetValue(key, out semaphoreSlim))
+			{
+				if (semaphoreSlim.CurrentCount == 0)
+				{
+					this.LockerDictionary.TryRemove(key, out semaphoreSlim);
+				}
+
+				semaphoreSlim?.Release();
+			}
 		}
 	}
 }

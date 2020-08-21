@@ -55,13 +55,13 @@ namespace Api.Services.HttpRequest
 			return operationResult;
 		}
 
-		public async Task<string> GetAsync(string url)
+		public async Task<string> GetAsync(string url, string accessToken = null)
 		{
 			string operationResult = null;
 
 			await this.PollyService.RetryControl<Exception>(async (context) =>
 			{
-				var request = new HttpRequestMessage(new HttpMethod(HTTPMethod.GET.ToString()), url);
+				var request = new HttpRequestMessage(new HttpMethod(HTTPMethod.GET.ToString()), accessToken == null ? url : $"{url + accessToken}");
 
 				var resultsResponse = await this.HttpClient.SendAsync(request);
 
@@ -81,13 +81,13 @@ namespace Api.Services.HttpRequest
 			return operationResult;
 		}
 
-		public async Task<bool> DeleteAsync(string url)
+		public async Task<bool> DeleteAsync(string url, string accessToken)
 		{
 			bool operationResult = false;
 
 			await this.PollyService.RetryControl<Exception>(async (context) =>
 			{
-				var request = new HttpRequestMessage(new HttpMethod(HTTPMethod.DELETE.ToString()), url);
+				var request = new HttpRequestMessage(new HttpMethod(HTTPMethod.DELETE.ToString()), accessToken == null ? url : $"{url + accessToken}");
 
 				var resultsResponse = await this.HttpClient.SendAsync(request);
 

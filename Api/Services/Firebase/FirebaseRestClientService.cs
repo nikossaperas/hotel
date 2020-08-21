@@ -39,7 +39,6 @@ namespace Api.Services.Firebase
 			this.Logger = logger;
 
 			this.RequestsArchiveTemplatePath = contentRootPath + "\\RequestsArchives\\{0}\\{1}.txt";
-
 		}
 
 		public async Task ClearBasicServiceRequests<T>() where T : IRequestModel
@@ -48,7 +47,7 @@ namespace Api.Services.Firebase
 			{
 				string accessToken = await this.Credential.GetAccessTokenForRequestAsync();
 
-				string operationResult = await this.HttpRequestService.GetAsync(Utils.GetFirebaseCollectionPath<T>(accessToken));
+				string operationResult = await this.HttpRequestService.GetAsync(Utils.GetFirebaseCollectionPath<T>(), accessToken);
 
 				Dictionary<string, T> entriesDictionary = operationResult != null ? JsonConvert.DeserializeObject<Dictionary<string, T>>(operationResult) : null;
 
@@ -65,14 +64,14 @@ namespace Api.Services.Firebase
 				}
 
 				List<T> entries = entriesDictionary.Select(x => x.Value).ToList();
-				
+
 				//Remove all basic service requests that made two days before
 				List<T> entriesForRemoval = entries.Where(m => (Utils.GetGreeceLocalDateTime() - Utils.GetDateFromUnixTimeMilliseconds(m.RequestTime)).TotalHours >= 48).ToList();
 
 				if (entriesForRemoval.Any())
 				{
 					List<Task> tasks = new List<Task>();
-					tasks.AddRange(entriesForRemoval.Select(modelForRemoval => { return RemoveBasicServiceRequest(modelForRemoval, accessToken); }));
+					tasks.AddRange(entriesForRemoval.Select(modelForRemoval => { return RemoveBasicServiceRequest(modelForRemoval); }));
 
 					Task entriesRemovalTasks = Task.WhenAll(tasks);
 
@@ -80,10 +79,10 @@ namespace Api.Services.Firebase
 					{
 						await entriesRemovalTasks;
 					}
-					catch(Exception)
+					catch (Exception)
 					{
 						entriesRemovalTasks.Exception.InnerExceptions.ToList().ForEach(e => this.Logger.LogError(e, e.Message));
-					}					
+					}
 				}
 			}
 			catch (Exception ex)
@@ -92,7 +91,7 @@ namespace Api.Services.Firebase
 			}
 		}
 
-		private async Task RemoveBasicServiceRequest<T>(T entry, string accessToken) where T : IRequestModel
+		private async Task RemoveBasicServiceRequest<T>(T entry) where T : IRequestModel
 		{
 			try
 			{
@@ -105,16 +104,17 @@ namespace Api.Services.Firebase
 			}
 
 			try
-			{				
-				await this.HttpRequestService.DeleteAsync(Utils.GetFirebaseCollectionItemPath(entry, accessToken));
-			}
-			catch(Exception ex)
 			{
-				this.Logger.LogError(ex,$"Unable to delete { typeof(T).Name} requests");
+				string accessToken = await this.Credential.GetAccessTokenForRequestAsync();
+				await this.HttpRequestService.DeleteAsync(Utils.GetFirebaseCollectionItemPath<T>(entry.Key), accessToken);
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, $"Unable to delete { typeof(T).Name} requests");
 			}
 		}
 
-		public async Task<bool> UpdateCollectionItem(string collectionUrlPath,string jsonPatch)
+		public async Task<bool> UpdateCollectionItem(string collectionUrlPath, string jsonPatch)
 		{
 			try
 			{
@@ -128,6 +128,23 @@ namespace Api.Services.Firebase
 			{
 				this.Logger.LogError(ex, ex.Message);
 				return false;
+			}
+		}
+
+		public async Task<T> GetCollectionItem<T>(string collectionPath) where T:IRequestModel
+		{
+			try
+			{
+				string accessToken = await this.Credential.GetAccessTokenForRequestAsync();
+
+				var resultItem = await this.HttpRequestService.GetAsync(collectionPath, accessToken);
+
+				return JsonConvert.DeserializeObject<T>(resultItem);
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+				throw;
 			}
 		}
 

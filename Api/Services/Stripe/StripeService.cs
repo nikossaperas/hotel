@@ -6,6 +6,7 @@ using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Framework.Models;
 
 namespace Api.Services.Stripe
 {
@@ -29,9 +30,27 @@ namespace Api.Services.Stripe
 			if (!firebaseAuthorized)
 				throw new UnauthorizedAccessException();
 
-			string url = Utils.GetFirebaseCollectionItemPathWithAuthToken(requestType,requestKey,userFirebaseToken);
+			string collectionItemUrlPath;
 
-			string operationResult = await this.HttpRequestService.GetAsync(url);
+			switch (requestType)
+			{
+				case nameof(MealRequest):
+				{
+					collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<MealRequest>(requestKey);
+					break;
+				}
+				case nameof(TransferRequest):
+				{
+					collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(requestKey);
+						break;
+				}
+				default:
+					throw new InvalidOperationException();
+			}
+
+			//TODO:Use the FirebaseRestClient Service below!
+		    
+			string operationResult = await this.HttpRequestService.GetAsync(collectionItemUrlPath, userFirebaseToken);
 
 			Dictionary<string, IRequestModel> entriesDictionary = operationResult != null ? JsonConvert.DeserializeObject<Dictionary<string, IRequestModel>>(operationResult) : null;
 

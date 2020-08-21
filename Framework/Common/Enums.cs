@@ -1,5 +1,4 @@
-﻿
-namespace Framework.Common
+﻿namespace Framework.Common
 {
 	public static class Enums
 	{
@@ -9,8 +8,7 @@ namespace Framework.Common
 			Driver = 1,
 			Chef = 2
 		}
-
-		public enum ServiceRequestStatus
+		public enum BasicServiceRequestsStatus
 		{
 			Received = 0,//Received the request
 			Accepted = 1,//Accepted by stuff to fulfill the request

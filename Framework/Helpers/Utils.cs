@@ -39,25 +39,18 @@ namespace Framework.Helpers
 			return TimeZoneInfo.FindSystemTimeZoneById("GTB Standard Time");
 		}
 		
-		public static string GetFirebaseCollectionPath<T>(string accessToken) where T : IRequestModel
+		public static string GetFirebaseCollectionPath<T>() where T : IRequestModel
 		{
 			string collectionName = ToPlural(typeof(T).Name);
 
-			return $"https://{FirebaseApplicationName}/{collectionName}.json?access_token={accessToken}";
+			return $"https://{FirebaseApplicationName}/{collectionName}.json?access_token=";
 		}
 
-		public static string GetFirebaseCollectionItemPath<T>(string requestKey,string accessToken = null) where T : IRequestModel
+		public static string GetFirebaseCollectionItemPath<T>(string requestKey) where T : IRequestModel
 		{
 			string collectionName = ToPlural(typeof(T).Name);
 
-			return $"https://{FirebaseApplicationName}/{collectionName}/{requestKey}.json?access_token={accessToken??string.Empty}";
-		}
-
-		public static string GetFirebaseCollectionItemPath<T>(T requestModel, string accessToken) where T : IRequestModel
-		{
-			string collectionName = Utils.ToPlural(typeof(T).Name);
-
-			return $"https://{FirebaseApplicationName}/{collectionName}/{requestModel.Key}.json?access_token={accessToken}";
+			return $"https://{FirebaseApplicationName}/{collectionName}/{requestKey}.json?access_token=";
 		}
 
 		public static string ToPlural(string baseString)
@@ -67,11 +60,6 @@ namespace Framework.Helpers
 		public static string GetFirebaseMealMenuVersionCollectionPath()
 		{
 			return $"https://{FirebaseApplicationName}/MealMenu.json?access_token=";
-		}
-
-		public static string GetFirebaseCollectionItemPathWithAuthToken(string requestType, string requestKey, string authToken)
-		{
-			return $"https://{FirebaseApplicationName}/{requestType}/{requestKey}.json?access_token={authToken}";
 		}
 	}
 }
