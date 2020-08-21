@@ -34,8 +34,9 @@ namespace Api.Services.MealMenu
 				var existingVersion = int.Parse(existingMenu.Version);
 				newMealMenu.Version = (++existingVersion).ToString();
 
-				await UpdateMealMenuToDB(newMealMenu);
+				await UpdateMealMenuToDatabase(newMealMenu);
 
+				// ReSharper disable once AssignmentIsFullyDiscarded
 				_ = Task.Run(async () =>
 				{
 					await UpdateMenuVersionToFirebase(newMealMenu);
@@ -50,6 +51,24 @@ namespace Api.Services.MealMenu
 			}
 		}
 
+		public async Task AddMealMenuItem(Framework.Models.MealMenuItem mealMenuItem)
+		{
+			try
+			{
+				//Get existing Menu
+				//Get existing Version
+				//Get the Category the item should be inserted
+				Framework.Models.MealMenu existingMenu = this.MealMenuCache.Get();
+				var existingVersion = int.Parse(existingMenu.Version);
+				await Task.CompletedTask;
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex,ex.Message);
+				throw;
+			}
+		}
+
 		private async Task UpdateMenuVersionToFirebase(Framework.Models.MealMenu newMealMenu)
 		{
 			string jsonPatch = "{" + $"\"Version\":{newMealMenu.Version}" + "}";
@@ -57,7 +76,7 @@ namespace Api.Services.MealMenu
 			await this.FirebaseRestClientService.UpdateCollectionItem(Utils.GetFirebaseMealMenuVersionCollectionPath(), jsonPatch);
 		}
 
-		private async Task UpdateMealMenuToDB(Framework.Models.MealMenu model)
+		private async Task UpdateMealMenuToDatabase(Framework.Models.MealMenu model)
 		{
 			using (var connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
 			{
@@ -72,9 +91,9 @@ namespace Api.Services.MealMenu
 			}
 		}
 
-		private async Task<Framework.Models.MealMenu> GetMealMenuFromDB()
+		private async Task<Framework.Models.MealMenu> GetMealMenuFromDataBase()
 		{
-			Framework.Models.MealMenu mealMenu = null;
+			Framework.Models.MealMenu mealMenu;
 
 			using (var connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
 			{
@@ -106,7 +125,7 @@ namespace Api.Services.MealMenu
 
 		public async Task Start()
 		{
-			Framework.Models.MealMenu mealMenu = await GetMealMenuFromDB();
+			Framework.Models.MealMenu mealMenu = await GetMealMenuFromDataBase();
 
 			if (mealMenu != null)
 				this.MealMenuCache.Set(mealMenu);

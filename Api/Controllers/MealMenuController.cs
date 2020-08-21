@@ -48,10 +48,17 @@ namespace Api.Controllers
 
 		[HttpPost]
 		[Route("AddMealMenuItem")]		
-		public Task<IActionResult> AddMealMenuItem(MealMenuItem newMenuItem)
+		public async Task<IActionResult> AddMealMenuItem(MealMenuItem newMenuItem)
 		{
-			//TODO: MOVE ON FROM HERE!
-			throw new NotImplementedException();
+			try
+			{
+				await this.MealMenuService.AddMealMenuItem(newMenuItem);
+				return Ok();
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
 		}
 	}
 }

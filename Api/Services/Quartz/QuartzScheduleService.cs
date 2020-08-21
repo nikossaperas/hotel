@@ -248,6 +248,8 @@ namespace Api.Services.Quartz
 			{
 				ILogger<WeatherNotificationsJob> logger = this.ChildLifeTimeScope.Resolve<ILogger<WeatherNotificationsJob>>();
 
+				logger.LogInformation("Weather Notification job triggered..");
+				
 				try
 				{
 					DateTime greeceLocalDateTime = Utils.GetGreeceLocalDateTime();
@@ -258,15 +260,17 @@ namespace Api.Services.Quartz
 
 					DateTime scheduledRunDateTime = greeceLocalDateTimeNoSecs.Date.AddHours(originalStartDateTime.Hour).AddMinutes(originalStartDateTime.Minute);
 					
-					logger.LogInformation("Weather Notification job triggered on date comparison..");
+					logger.LogInformation("Weather Notification job: after date comparison..");
 
 					if (scheduledRunDateTime == greeceLocalDateTimeNoSecs)
 					{
 						//Normal Run
+						logger.LogInformation("Weather Notification job: Normal Run..");
 					}
 					//Fired for past date
 					else if (scheduledRunDateTime < greeceLocalDateTimeNoSecs)
 					{
+						logger.LogInformation(" Weather Notification job: fired for past date..");
 						return;
 					}
 

@@ -7,5 +7,6 @@ namespace Api.Interfaces
 		Task Start();
 		Task Update(Framework.Models.MealMenu model);
 		Framework.Models.MealMenu GetMealMenu();
+		Task AddMealMenuItem(Framework.Models.MealMenuItem mealMenuItem);
 	}
 }
