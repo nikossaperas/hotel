@@ -1,5 +1,7 @@
 $(document).ready(function () {
 
+	Cookies.remove("PartnerToken");
+
 	$("#LogInForm").on("submit", function (event) { event.preventDefault() });
 
 	$("#LoginBtn").click(function () {
@@ -33,7 +35,7 @@ function LogIn() {
 
 			var resultJsonObject = $.parseJSON(result);
 		
-			if (resultJsonObject.Success !== "OK") {
+			if (!resultJsonObject.Success) {
 				$("#LoginErrorLabel").text(resultJsonObject.ErrorMessage);
 				return;
 			} else {

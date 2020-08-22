@@ -35,7 +35,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Remove="ViewsAssets\Scripts\js.cookie.min.js" />
     <None Remove="ViewsAssets\Scripts\login.js" />
+    <None Remove="ViewsAssets\Scripts\reservations.js" />
     <None Remove="ViewsAssets\Styles\login.css" />
   </ItemGroup>
 

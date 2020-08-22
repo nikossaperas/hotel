@@ -121,12 +121,12 @@ namespace Api.Services.Identity
 				if (singInResult.Succeeded)
 				{
 					string loginId = this.KeyGenerator.GetUniqueId();
-					result = new ReceptionLogInResponse { ErrorMessage = string.Empty, LogInId = loginId, Success = "OK" };
+					result = new ReceptionLogInResponse { ErrorMessage = string.Empty, LogInId = loginId, Success = true };
 					this.LogInCache.Set(loginId, result);
 				}
 				else
 				{
-					result = new ReceptionLogInResponse { ErrorMessage = "Invalid E-mail or Password", LogInId = string.Empty, Success = string.Empty };
+					result = new ReceptionLogInResponse { ErrorMessage = "Invalid E-mail or Password", LogInId = string.Empty, Success = false};
 				}
 				return result;
 			}
@@ -142,7 +142,7 @@ namespace Api.Services.Identity
 			try
 			{
 			  ReceptionLogInResponse logInResult =	this.LogInCache.Get(logInId);
-			  return logInResult!=null && logInResult.Success == "OK";
+			  return logInResult!=null && logInResult.Success;
 			}
 			catch(Exception ex)
 			{

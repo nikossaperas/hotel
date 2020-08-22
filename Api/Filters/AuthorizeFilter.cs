@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.Extensions.Options;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using Framework.Common;
 
 namespace Api.Filters
@@ -32,12 +33,6 @@ namespace Api.Filters
 		{
 			Dictionary<string, string> HeaderDictionary = context.HttpContext.Request.Headers.ToDictionary(keyValuePair => keyValuePair.Key, keyValuePair => keyValuePair.Value.ToString());
 
-			if (!HeaderDictionary.ContainsKey("ApiToken"))
-			{
-				context.Result = new UnauthorizedResult();
-				return;
-			}
-
 			switch (this.Role)
 			{
 				case Enums.Role.Administrator:
@@ -51,7 +46,7 @@ namespace Api.Filters
 				}
 				case Enums.Role.Partner:
 				{
-					string partnerToken = HeaderDictionary["PartnerToken"].ToString();
+					string partnerToken = WebUtility.UrlDecode(HeaderDictionary["PartnerToken"]);
 					if (string.IsNullOrEmpty(partnerToken) || partnerToken != ApiConfiguration.Settings.ApiSettings.PartnerToken)
 					{
 						context.Result = new UnauthorizedResult();
@@ -60,6 +55,7 @@ namespace Api.Filters
 				}
 				default:
 				{
+					context.Result = new UnauthorizedResult();
 					break;
 				}
 			}

@@ -1,12 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Framework.Models.Administration.ReceptionResponse
+﻿namespace Framework.Models.Administration.ReceptionResponse
 {
 	public class ReceptionLogInResponse
 	{
-		public string Success { get; set; }
+		public bool Success { get; set; }
 
 		public string LogInId { get; set; }
 

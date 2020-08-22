@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Threading.Tasks;
+using Api.Filters;
 using Api.Interfaces;
+using Framework.Common;
 using Framework.Models.Administration.ReceptionRequest;
 using Framework.Models.Administration.ReceptionResponse;
 using Microsoft.AspNetCore.Http;
@@ -45,6 +47,7 @@ namespace Api.Controllers
 
 		[HttpGet]
 		[Route("Reservations/{logInId}")]
+		//[RequireHttps]
 		public IActionResult Reservations(string logInId)
 		{
 			try
@@ -59,12 +62,24 @@ namespace Api.Controllers
 					return View("LogIn");
 				}
 
+				this.Response.Cookies.Append("PartnerToken", "0Ndj=#Kjd/q7LaPEyl;Q/=Lt`RS%?%",
+					new CookieOptions{ Expires = DateTime.Now.AddMinutes(20d)});
+				
 				return View();
 			}
 			catch (Exception)
 			{
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
+		}
+
+		[HttpPost]
+		[Route("GetQRCode")]
+		//[RequireHttps]
+		[Authorize(Enums.Role.Partner)]
+		public IActionResult GetQRCode([FromBody] object input)
+		{
+			return Ok();
 		}
 	}
 }
