@@ -6,6 +6,7 @@ using Api.Services.Files;
 using Api.Services.Firebase;
 using Api.Services.HotelServices;
 using Api.Services.HttpRequest;
+using Api.Services.Identity;
 using Api.Services.Images;
 using Api.Services.Information;
 using Api.Services.InMemoryCache;
@@ -22,6 +23,7 @@ using Api.Services.Stripe;
 using Api.Services.Weather;
 using Autofac;
 using Framework.Models;
+using Framework.Models.Administration.ReceptionResponse;
 
 namespace Api
 {
@@ -37,7 +39,8 @@ namespace Api
 			builder.RegisterType<KeyGenerator>().As<IKeyGenerator>().SingleInstance();
 			builder.RegisterType<CustomJobFactory>().As<ICustomJobFactory>().SingleInstance();
 			builder.RegisterType<Locker>().As<ILocker>().SingleInstance();
-			
+			builder.RegisterType<LogInCache>().As<IInMemoryCache<ReceptionLogInResponse>>().SingleInstance();
+
 			builder.RegisterType<EventsService>().As<IEventsService>().InstancePerDependency();
 			builder.RegisterType<AzureNotificationsService>().As<IAzureNotificationsService>().InstancePerDependency();
 			builder.RegisterType<WeatherService>().As<IWeatherService>().InstancePerDependency();
@@ -55,7 +58,7 @@ namespace Api
 			builder.RegisterType<StripeService>().As<IStripeService>().InstancePerLifetimeScope();
 			builder.RegisterType<MealMenuService>().As<IMealMenuService>().InstancePerLifetimeScope();
 			builder.RegisterType<HotelServices>().As<IHotelServices>().InstancePerLifetimeScope();
-			
+			builder.RegisterType<IdentityService>().As<IIdentityService>().InstancePerLifetimeScope();
 		}
 	}
 }

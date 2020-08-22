@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Threading;
 using Api.Interfaces;
 using Framework.Models;
 using Microsoft.Extensions.Caching.Memory;
@@ -58,6 +57,16 @@ namespace Api.Services.InMemoryCache
 				this.Logger.LogError(ex, ex.Message);
 				return null;
 			}
+		}
+
+		public List<InformationItem> Get(string key)
+		{
+			throw new NotImplementedException();
+		}
+
+		public void Set(string key, List<InformationItem> cachedObject)
+		{
+			throw new NotImplementedException();
 		}
 	}
 }

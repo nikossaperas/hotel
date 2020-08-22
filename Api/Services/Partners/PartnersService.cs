@@ -39,7 +39,7 @@ namespace Api.Services.Partners
 					ServerAPIToken = this.ApiConfiguration.Settings.ApiSettings.ServerApiToken,
 					FirebaseUserEmail = this.ApiConfiguration.Settings.FirebaseSettings.AuthEmail,
 					FirebaseUserPassword = this.ApiConfiguration.Settings.FirebaseSettings.AuthPassword,
-					Role = ((Enums.Role)partner.RoleId).ToString()
+					Role = ((Enums.Role)partner.Role).ToString()
 				};
 
 				return authorizationResponse;

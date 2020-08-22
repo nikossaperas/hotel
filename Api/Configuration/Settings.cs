@@ -79,6 +79,11 @@ namespace Api.Configuration
 		public string BeachBarConnectionString { get; set; }
 		public int PollyRetryCount { get; set; }
 		public string ServerApiToken { get; set; }
+		public string AdministrationToken { get; set; }
+		public string PartnerToken { get; set; }
+		public string AdministratorEmail { get; set; }
+		public string AdministratorPassword { get; set; }
+		public int LoginTimeoutInMinutes { get; set; }
 		public string PollyMaxRetryDurationInSeconds { get; set; }
 		public int[] PollyMaxRetryDurationInSecondsArray { get { return Array.ConvertAll(PollyMaxRetryDurationInSeconds.Split(','), int.Parse); } }
 	}

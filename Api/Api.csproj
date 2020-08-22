@@ -11,8 +11,11 @@
     <PackageReference Include="Google.Apis.Auth" Version="1.48.0" />
     <PackageReference Include="HtmlAgilityPack" Version="1.11.24" />
     <PackageReference Include="IdGen" Version="3.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity" Version="2.2.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="3.1.7" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="3.1.7" />
     <PackageReference Include="Microsoft.Azure.NotificationHubs" Version="3.3.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="3.1.7" />
     <PackageReference Include="Microsoft.Extensions.Logging.ApplicationInsights" Version="2.14.0" />
     <PackageReference Include="Polly" Version="7.2.1" />
     <PackageReference Include="Quartz" Version="3.0.7" />
@@ -32,6 +35,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Remove="ViewsAssets\Scripts\login.js" />
+    <None Remove="ViewsAssets\Styles\login.css" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Folder Include="Images\Meal\" />
     <Folder Include="Images\Information\" />
     <Folder Include="Images\Events\" />
@@ -43,7 +51,6 @@
     <Folder Include="RequestsArchives\EarlyCheckInRequest\" />
     <Folder Include="RequestsArchives\LateCheckOutRequest\" />
     <Folder Include="RequestsArchives\MealRequest\" />
-    <Folder Include="Views\Shared\" />
   </ItemGroup>
 
   <ItemGroup>

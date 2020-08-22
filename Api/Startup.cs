@@ -10,10 +10,13 @@ using Microsoft.Extensions.Logging;
 using System.IO;
 using Microsoft.AspNetCore.Mvc;
 using Api.Interfaces;
+using Api.Services.Identity;
 using Newtonsoft.Json.Serialization;
 using Framework.Helpers;
 using Autofac;
 using Autofac.Extensions.DependencyInjection;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace Api
 {
@@ -62,6 +65,20 @@ namespace Api
 
 			services.Configure<ApiConfiguration>(Configuration);
 
+			services.AddAuthorization();
+
+			services.AddDbContext<IdentityContext>(o => o.UseSqlServer(Configuration.GetSection("Settings:ConnectionStrings").GetValue(typeof(string), "RTHotelConnectionString").ToString()));
+			services.AddIdentity<IdentityUser, IdentityRole>(options => {
+					options.SignIn.RequireConfirmedAccount = true;
+					options.SignIn.RequireConfirmedEmail = true;
+					options.SignIn.RequireConfirmedPhoneNumber = false;
+					options.User.RequireUniqueEmail = true;
+
+				})
+				.AddDefaultTokenProviders()
+				.AddEntityFrameworkStores<IdentityContext>();
+
+
 			services.AddLogging(builder =>
 			{
 				builder.AddApplicationInsights(Configuration.GetSection("Settings:ApiSettings").GetValue(typeof(string), "ApplicationInsightsInstrumentationKey").ToString());
@@ -83,6 +100,11 @@ namespace Api
 			app.UseHttpsRedirection();
 
 			app.UseRouting();
+
+			//TODO: Is this required? Check Identity controller methods without this!
+			app.UseAuthentication();
+
+			app.UseAuthorization();
 
 			app.UseEndpoints(endpoints =>
 			{
@@ -123,6 +145,10 @@ namespace Api
 				//Initialize the locker
 				ILocker locker = this.AutofacContainer.Resolve<ILocker>();
 				locker.Start();
+
+				//Initialize Identity Service
+				IIdentityService identityService = this.AutofacContainer.Resolve<IIdentityService>();
+				await identityService.Init();
 			});
 
 			//Shutting down Quartz on App Stop
