@@ -28,6 +28,8 @@ namespace Api.Controllers
 		{
 			try
 			{
+				this.Logger.LogInformation("Weather Notification Controller triggered..");
+
 				if (this.ApiConfiguration.Settings.ApiSettings.ServerApiToken != serverApiToken)
 					throw new UnauthorizedAccessException();
 
