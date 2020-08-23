@@ -2,7 +2,6 @@
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Caching.Memory;
 using System;
-using System.Threading;
 
 namespace Api.Services.InMemoryCache
 {
@@ -56,6 +55,16 @@ namespace Api.Services.InMemoryCache
 				this.Logger.LogError(ex, ex.Message);
 				return null;
 			}
+		}
+
+		public Framework.Models.MealMenu Get(string key)
+		{
+			throw new NotImplementedException();
+		}
+
+		public void Set(string key, Framework.Models.MealMenu cachedObject)
+		{
+			throw new NotImplementedException();
 		}
 	}
 }

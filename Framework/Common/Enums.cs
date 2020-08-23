@@ -4,7 +4,8 @@
 	{
 		public enum Role
 		{
-			Admin = 0,
+			Administrator = 0,
+			Partner = -1,//Includes all roles below //TODO:Change the appropriate checks on the mobile apps
 			Driver = 1,
 			Chef = 2
 		}

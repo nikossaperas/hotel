@@ -1,0 +1,33 @@
+﻿
+@{
+	Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Hotel Services Login</title>
+	<link rel="stylesheet" href="~/ViewsAssets/Styles/login.css">
+</head>
+<body>
+
+	<div class="log-form">
+		<h2 style="text-align: center;color: white">Login</h2>
+		<form id="LogInForm">
+			<input id="Email" type="text" title="email" placeholder="email" />
+			<input id="Password" type="password" title="username" placeholder="password" />
+			<button id="LoginBtn" type="submit" class="btn">Login</button>
+			<br />
+			<div id="LoginErrorLabel" style="width: 100%; text-align: center; font-weight: bold;color:red"></div>
+
+		</form>
+	</div>
+
+	<script src="~/ViewsAssets/Scripts/jquery.min.js"></script>
+	<script src="~/ViewsAssets/Scripts/js.cookie.min.js"></script>
+	<script src="~/ViewsAssets/Scripts/login.js"></script>
+
+</body>
+</html>
+
+
+
