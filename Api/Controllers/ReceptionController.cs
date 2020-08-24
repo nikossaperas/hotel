@@ -1,8 +1,10 @@
 ﻿using System;
+using System.Linq;
 using System.Threading.Tasks;
 using Api.Configuration;
 using Api.Filters;
 using Api.Interfaces;
+using FluentValidation.Results;
 using Framework.Common;
 using Framework.Models.Administration.ReceptionRequest;
 using Framework.Models.Administration.ReceptionResponse;
@@ -40,8 +42,25 @@ namespace Api.Controllers
 		{
 			try
 			{
-				ReceptionLogInResponse loginResult = await this.IdentityService.Login(logInRequest.Email, logInRequest.Password);
-				return Json(loginResult);
+				ReceptionLogInRequestValidator validator = new ReceptionLogInRequestValidator();
+				ValidationResult validationResult = validator.Validate(logInRequest);
+
+				if (validationResult.Errors.Any())
+				{
+					ReceptionLogInResponse loginResult = new ReceptionLogInResponse
+					{
+						Success = false,
+						LogInId = string.Empty,
+						ErrorMessage = validationResult.Errors.First().ErrorMessage
+					};
+
+					return Json(loginResult);
+				}
+				else
+				{
+					ReceptionLogInResponse loginResult = await this.IdentityService.Login(logInRequest.Email, logInRequest.Password);
+					return Json(loginResult);
+				}
 			}
 			catch (Exception)
 			{
@@ -60,15 +79,15 @@ namespace Api.Controllers
 					return View("LogIn");
 
 				bool logedIn = this.IdentityService.VerifyLogIn(logInId);
-				
+
 				if (!logedIn)
 				{
 					return View("LogIn");
 				}
 
 				this.Response.Cookies.Append("LogInId", logInId, new CookieOptions { Expires = DateTime.Now.AddYears(50) });
-				this.Response.Cookies.Append("PartnerToken", this.ApiConfiguration.Settings.ApiSettings.PartnerToken, new CookieOptions{ Expires = DateTime.Now.AddYears(50) });
-				
+				this.Response.Cookies.Append("PartnerToken", this.ApiConfiguration.Settings.ApiSettings.PartnerToken, new CookieOptions { Expires = DateTime.Now.AddYears(50) });
+
 				return View();
 			}
 			catch (Exception)
@@ -95,7 +114,7 @@ namespace Api.Controllers
 			if (!this.IdentityService.VerifyLogIn(logInId))
 				return new UnauthorizedResult();
 
-			//Move on from here!
+			//TODO: Move on from here!
 
 			return Ok();
 		}

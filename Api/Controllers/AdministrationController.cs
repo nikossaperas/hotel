@@ -5,7 +5,6 @@ using System.Threading.Tasks;
 using Api.Filters;
 using Api.Interfaces;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Logging;
 using Framework.Common;
 using Microsoft.AspNetCore.Identity;
 using Framework.Models.Administration.AdministrationRequest;
@@ -16,27 +15,26 @@ namespace Api.Controllers
 {
 	[Route("[controller]")]
 	public class AdministrationController : ControllerBase
-	{
-		private ILogger<AdministrationController> Logger { get; set; }
+	{	
 		private IIdentityService IdentityService { get; set; }
 
-		public AdministrationController(IIdentityService identityService, ILogger<AdministrationController> logger)
+		public AdministrationController(IIdentityService identityService)
 		{
-			IdentityService = identityService;
-			Logger = logger;
+			IdentityService = identityService;		
 		}
+
 		[HttpPost, Route("CreateRole")]
 		[Authorize(Enums.Role.Administrator)]
-		public async Task<IActionResult> CreateRole([FromBody]  CreateRoleRequest createRoleRequest)
+		public async Task<IActionResult> CreateRole([FromBody] CreateRoleRequest createRoleRequest)
 		{
 			try
 			{
 				IdentityResult result = await this.IdentityService.CreateRole(createRoleRequest.RoleName);
 				return new JsonResult(new IdentityActionResponse { Succeeded = result.Succeeded, Errors = result.Errors.Select(e => (object)e.Description).ToList() });
 			}
-			catch (Exception ex)
-			{				
-				return new JsonResult(new IdentityActionResponse { Succeeded = false, Errors = new List<object> { ex.GetType().ToString() } });
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
 
@@ -46,27 +44,27 @@ namespace Api.Controllers
 		{
 			try
 			{
-				IdentityResult result = await this.IdentityService.AddUserInRole(addUserInRoleRequest.UserEmail,(Enums.Role)Enum.Parse(typeof(Enums.Role),addUserInRoleRequest.RoleName));
+				IdentityResult result = await this.IdentityService.AddUserInRole(addUserInRoleRequest.UserEmail, (Enums.Role)Enum.Parse(typeof(Enums.Role), addUserInRoleRequest.RoleName));
 				return new JsonResult(new IdentityActionResponse { Succeeded = result.Succeeded, Errors = result.Errors.Select(e => (object)e.Description).ToList() });
 			}
-			catch (Exception ex)
-			{				
-				return new JsonResult(new IdentityActionResponse { Succeeded = false, Errors = new List<object> { ex.GetType().ToString() } });
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
 
 		[HttpPost, Route("ActivateUser")]
 		[Authorize(Enums.Role.Administrator)]
-		public async Task<IActionResult> ActivateUser([FromBody]  ActivateUserRequest activateUserRequest)
+		public async Task<IActionResult> ActivateUser([FromBody] ActivateUserRequest activateUserRequest)
 		{
 			try
 			{
 				IdentityResult result = await this.IdentityService.ActivateUser(activateUserRequest.UserEmail);
 				return new JsonResult(new IdentityActionResponse { Succeeded = result.Succeeded, Errors = result.Errors.Select(e => (object)e.Description).ToList() });
 			}
-			catch (Exception ex)
-			{				
-				return new JsonResult(new IdentityActionResponse { Succeeded = false, Errors = new List<object> { ex.GetType().ToString() } });
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
 
@@ -77,15 +75,15 @@ namespace Api.Controllers
 			try
 			{
 				IdentityResult result = await this.IdentityService.Register(registrationRequest.Email, registrationRequest.Password);
-				return new JsonResult(new IdentityActionResponse { Succeeded = result.Succeeded, Errors = result.Errors.Select(e=>(object)e.Description).ToList()});
+				return new JsonResult(new IdentityActionResponse { Succeeded = result.Succeeded, Errors = result.Errors.Select(e => (object)e.Description).ToList() });
 			}
-			catch (Exception ex)
-			{			
-				return new JsonResult(new IdentityActionResponse { Succeeded = false, Errors = new List<object> { ex.GetType().ToString() } });
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
-	
-		[HttpGet,Route("GetPartners")]
+
+		[HttpGet, Route("GetPartners")]
 		[Authorize(Enums.Role.Administrator)]
 		public async Task<IActionResult> GetPartners()
 		{

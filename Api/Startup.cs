@@ -69,13 +69,20 @@ namespace Api
 			services.AddAuthorization();
 
 			services.AddDbContext<IdentityContext>(o => o.UseSqlServer(Configuration.GetSection("Settings:ConnectionStrings").GetValue(typeof(string), "RTHotelConnectionString").ToString()));
-			services.AddIdentity<IdentityUser, IdentityRole>(options => {
-					options.SignIn.RequireConfirmedAccount = true;
-					options.SignIn.RequireConfirmedEmail = true;
-					options.SignIn.RequireConfirmedPhoneNumber = false;
-					options.User.RequireUniqueEmail = true;
+			services.AddIdentity<IdentityUser, IdentityRole>(options =>
+			{
+				options.SignIn.RequireConfirmedAccount = true;
+				options.SignIn.RequireConfirmedEmail = true;
+				options.SignIn.RequireConfirmedPhoneNumber = false;
+				options.User.RequireUniqueEmail = true;
 
-				})
+				options.Password.RequiredLength = 8;
+				options.Password.RequireNonAlphanumeric = true;
+				options.Password.RequireLowercase = false;
+				options.Password.RequireUppercase = true;
+				options.Password.RequireDigit = true;
+
+			})
 				.AddDefaultTokenProviders()
 				.AddEntityFrameworkStores<IdentityContext>();
 
@@ -112,7 +119,7 @@ namespace Api
 			appLifeTime.ApplicationStarted.Register(async () =>
 			{
 				logger.LogInformation("Application Started");
-				
+
 				//Initialize Quartz Service
 				IQuartzScheduleService quartzScheduleService = this.AutofacContainer.Resolve<IQuartzScheduleService>();
 				await quartzScheduleService.Start();
