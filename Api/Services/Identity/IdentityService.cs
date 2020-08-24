@@ -121,8 +121,7 @@ namespace Api.Services.Identity
 		public async Task<ReceptionLogInResponse> Login(string userEmail, string userPassword)
 		{
 			try
-			{
-				//TODO: Validate the model..
+			{				
 				ReceptionLogInResponse result;
 
 				SignInResult singInResult = await SignInManager.PasswordSignInAsync(userEmail, userPassword, false, false);

@@ -1,18 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using FluentValidation;
-
+﻿using FluentValidation;
 
 namespace Framework.Models.Administration.ReceptionRequest
 {
-	public class ReceptionLogInRequestValidator<T> : AbstractValidator<T> where T: ReceptionLogInRequest
+	public class ReceptionLogInRequestValidator : AbstractValidator<ReceptionLogInRequest> 
 	{
 		public ReceptionLogInRequestValidator()
 		{
-			//TODO: Move on from here!
-			RuleFor(x => x.Email);
-			
+			RuleFor(x => x.Email).NotEmpty().WithMessage("Please provide a valid e-mail address");
+			RuleFor(x => x.Email).EmailAddress().WithMessage("Please provide a valid e-mail address");
+			RuleFor(x => x.Password).NotEmpty().WithMessage("Please provide a password");
         }
 	}
 }
