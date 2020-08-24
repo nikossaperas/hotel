@@ -6,7 +6,7 @@ $(document).ready(function () {
 	$("#LogInForm").on("submit", function (event) { event.preventDefault() });
 
 	$("#LoginBtn").click(function () {
-		$('#LoginErrorLabel').text('');
+		$('#LoginErrorLabel').text(' ');
 		LogIn();
 	});
 
@@ -17,12 +17,7 @@ function LogIn() {
 	var logInModel = {
 		Email: $('#Email').val(),
 		Password: $('#Password').val()
-	};
-
-	if (logInModel.Email.trim() === "" || logInModel.Password.trim() === "") {
-		alert("Email and Password are required");
-		return;
-	}
+	};	
 	
 	$.ajax({
 		url: "/Reception/RequestLogIn/",
