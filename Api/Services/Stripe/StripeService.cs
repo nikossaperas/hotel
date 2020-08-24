@@ -48,7 +48,7 @@ namespace Api.Services.Stripe
 					throw new InvalidOperationException();
 			}
 
-			//TODO:Use the FirebaseRestClient Service below!
+			//TODO: Move on from here! - Use the FirebaseRestClient Service below!
 		    
 			string operationResult = await this.HttpRequestService.GetAsync(collectionItemUrlPath, userFirebaseToken);
 
@@ -59,8 +59,6 @@ namespace Api.Services.Stripe
 				this.Logger.LogInformation($"{nameof(SubmitPayment)} for {requestKey} had no requests");
 				return false;				
 			}
-
-			//TODO:Move on from here!
 
 			return true;
 		}
