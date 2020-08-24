@@ -23,7 +23,6 @@ function GetQRCode() {
 		data: JSON.stringify(createReservationCodeModel),
 		beforeSend: function (request) {
 			request.setRequestHeader("PartnerToken", Cookies.get("PartnerToken"));
-			request.setRequestHeader("LogInId", Cookies.get("LogInId"));
 		},
 		dataType: "text",
 		contentType: "application/json",
