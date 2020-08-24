@@ -1,5 +1,6 @@
 $(document).ready(function () {
 
+	Cookies.remove("LogInId");
 	Cookies.remove("PartnerToken");
 
 	$("#LogInForm").on("submit", function (event) { event.preventDefault() });

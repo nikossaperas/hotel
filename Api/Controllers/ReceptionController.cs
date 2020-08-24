@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Threading.Tasks;
+using Api.Configuration;
 using Api.Filters;
 using Api.Interfaces;
 using Framework.Common;
@@ -7,7 +8,7 @@ using Framework.Models.Administration.ReceptionRequest;
 using Framework.Models.Administration.ReceptionResponse;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using SignInResult = Microsoft.AspNetCore.Identity.SignInResult;
+using Microsoft.Extensions.Options;
 
 namespace Api.Controllers
 {
@@ -16,9 +17,12 @@ namespace Api.Controllers
 	{
 		private IIdentityService IdentityService { get; set; }
 
-		public ReceptionController(IIdentityService identityService)
+		private ApiConfiguration ApiConfiguration { get; set; }
+
+		public ReceptionController(IIdentityService identityService, IOptionsSnapshot<ApiConfiguration> apiConfiguration)
 		{
 			this.IdentityService = identityService;
+			this.ApiConfiguration = apiConfiguration.Value;
 		}
 
 		[HttpGet]
@@ -62,8 +66,8 @@ namespace Api.Controllers
 					return View("LogIn");
 				}
 
-				this.Response.Cookies.Append("PartnerToken", "0Ndj=#Kjd/q7LaPEyl;Q/=Lt`RS%?%",
-					new CookieOptions{ Expires = DateTime.Now.AddMinutes(20d)});
+				this.Response.Cookies.Append("LogInId", logInId, new CookieOptions { Expires = DateTime.Now.AddYears(50) });
+				this.Response.Cookies.Append("PartnerToken", this.ApiConfiguration.Settings.ApiSettings.PartnerToken, new CookieOptions{ Expires = DateTime.Now.AddYears(50) });
 				
 				return View();
 			}
@@ -79,6 +83,20 @@ namespace Api.Controllers
 		[Authorize(Enums.Role.Partner)]
 		public IActionResult GetQRCode([FromBody] object input)
 		{
+			//Get from cookies the LogInId, Check that LoginCache for that cookie 
+			//if exists - you just refreshed the cache!(by doing the Get you made a sliding expiration update)
+			//if not - send Unothorizes result - this should be handled from the ajax call!
+
+			if (!this.Request.Cookies.ContainsKey("LogInId"))
+				return new UnauthorizedResult();
+
+			string logInId = this.Request.Cookies["LogInId"];
+
+			if (!this.IdentityService.VerifyLogIn(logInId))
+				return new UnauthorizedResult();
+
+			//Move on from here!
+
 			return Ok();
 		}
 	}
