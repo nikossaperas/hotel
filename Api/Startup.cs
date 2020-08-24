@@ -63,6 +63,7 @@ namespace Api
 			})
 			.AddRazorViewEngine();
 
+			services.Configure<ConsoleLifetimeOptions>(options => options.SuppressStatusMessages = true);
 			services.Configure<ApiConfiguration>(Configuration);
 
 			services.AddAuthorization();
@@ -77,12 +78,6 @@ namespace Api
 				})
 				.AddDefaultTokenProviders()
 				.AddEntityFrameworkStores<IdentityContext>();
-
-
-			services.AddLogging(builder =>
-			{
-				builder.AddApplicationInsights(Configuration.GetSection("Settings:ApiSettings").GetValue(typeof(string), "ApplicationInsightsInstrumentationKey").ToString());
-			});
 
 			services.AddResponseCaching();
 		}
