@@ -28,7 +28,7 @@ using Framework.Models.Administration.ReceptionResponse;
 namespace Api
 {
 	public class ApiModule : Module
-	{
+	{			
 		protected override void Load(ContainerBuilder builder)
 		{
 			builder.RegisterType<QuartzScheduleService>().As<IQuartzScheduleService>().SingleInstance();
@@ -58,7 +58,7 @@ namespace Api
 			builder.RegisterType<StripeService>().As<IStripeService>().InstancePerLifetimeScope();
 			builder.RegisterType<MealMenuService>().As<IMealMenuService>().InstancePerLifetimeScope();
 			builder.RegisterType<HotelServices>().As<IHotelServices>().InstancePerLifetimeScope();
-			builder.RegisterType<IdentityService>().As<IIdentityService>().InstancePerLifetimeScope();
+			builder.RegisterType<IdentityService>().As<IIdentityService>().InstancePerLifetimeScope();			
 		}
 	}
 }

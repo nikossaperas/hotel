@@ -10,6 +10,7 @@ using Framework.Common;
 using Microsoft.AspNetCore.Identity;
 using Framework.Models.Administration.AdministrationRequest;
 using Framework.Models.Administration.AdministrationResponse;
+using Microsoft.AspNetCore.Http;
 
 namespace Api.Controllers
 {
@@ -34,8 +35,7 @@ namespace Api.Controllers
 				return new JsonResult(new IdentityActionResponse { Succeeded = result.Succeeded, Errors = result.Errors.Select(e => (object)e.Description).ToList() });
 			}
 			catch (Exception ex)
-			{
-				Logger.LogError(ex, ex.Message);
+			{				
 				return new JsonResult(new IdentityActionResponse { Succeeded = false, Errors = new List<object> { ex.GetType().ToString() } });
 			}
 		}
@@ -46,12 +46,11 @@ namespace Api.Controllers
 		{
 			try
 			{
-				IdentityResult result = await this.IdentityService.AddUserInRole(addUserInRoleRequest.UserEmail, addUserInRoleRequest.RoleName);
+				IdentityResult result = await this.IdentityService.AddUserInRole(addUserInRoleRequest.UserEmail,(Enums.Role)Enum.Parse(typeof(Enums.Role),addUserInRoleRequest.RoleName));
 				return new JsonResult(new IdentityActionResponse { Succeeded = result.Succeeded, Errors = result.Errors.Select(e => (object)e.Description).ToList() });
 			}
 			catch (Exception ex)
-			{
-				Logger.LogError(ex, ex.Message);
+			{				
 				return new JsonResult(new IdentityActionResponse { Succeeded = false, Errors = new List<object> { ex.GetType().ToString() } });
 			}
 		}
@@ -66,8 +65,7 @@ namespace Api.Controllers
 				return new JsonResult(new IdentityActionResponse { Succeeded = result.Succeeded, Errors = result.Errors.Select(e => (object)e.Description).ToList() });
 			}
 			catch (Exception ex)
-			{
-				Logger.LogError(ex, ex.Message);
+			{				
 				return new JsonResult(new IdentityActionResponse { Succeeded = false, Errors = new List<object> { ex.GetType().ToString() } });
 			}
 		}
@@ -82,9 +80,23 @@ namespace Api.Controllers
 				return new JsonResult(new IdentityActionResponse { Succeeded = result.Succeeded, Errors = result.Errors.Select(e=>(object)e.Description).ToList()});
 			}
 			catch (Exception ex)
-			{
-				Logger.LogError(ex, ex.Message);
+			{			
 				return new JsonResult(new IdentityActionResponse { Succeeded = false, Errors = new List<object> { ex.GetType().ToString() } });
+			}
+		}
+	
+		[HttpGet,Route("GetPartners")]
+		[Authorize(Enums.Role.Administrator)]
+		public async Task<IActionResult> GetPartners()
+		{
+			try
+			{
+				List<IdentityUser> result = await this.IdentityService.GetPartners();
+				return new JsonResult(result);
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
 	}

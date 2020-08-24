@@ -9,6 +9,8 @@ using System.Linq;
 using System.IO;
 using Api.Interfaces;
 using Framework.Models.Administration.ReceptionResponse;
+using Framework.Common;
+using Microsoft.EntityFrameworkCore;
 
 namespace Api.Services.Identity
 {
@@ -25,7 +27,9 @@ namespace Api.Services.Identity
 
 		private ApiConfiguration ApiConfiguration { get; set; }
 
-		public IdentityService(IInMemoryCache<ReceptionLogInResponse> logInCache, IKeyGenerator keyGenerator, RoleManager<IdentityRole> roleManager, UserManager<IdentityUser> userManager, SignInManager<IdentityUser> signInManager, ILogger<IdentityService> logger, IOptionsSnapshot<ApiConfiguration> apiConfiguration)
+		private IdentityContext IdentityContext { get; set; }
+
+		public IdentityService(IdentityContext identityContext,IInMemoryCache<ReceptionLogInResponse> logInCache, IKeyGenerator keyGenerator, RoleManager<IdentityRole> roleManager, UserManager<IdentityUser> userManager, SignInManager<IdentityUser> signInManager, ILogger<IdentityService> logger, IOptionsSnapshot<ApiConfiguration> apiConfiguration)
 		{
 			this.KeyGenerator = keyGenerator;
 			this.LogInCache = logInCache;
@@ -34,6 +38,7 @@ namespace Api.Services.Identity
 			this.RoleManager = roleManager;
 			this.Logger = logger;
 			this.ApiConfiguration = apiConfiguration.Value;
+			this.IdentityContext = identityContext;
 		}
 
 		public async Task Init()
@@ -42,21 +47,7 @@ namespace Api.Services.Identity
 			{
 				IdentityUser administrationUser = await this.UserManager.FindByEmailAsync(ApiConfiguration.Settings.ApiSettings.AdministratorEmail);
 
-				if (administrationUser != null)
-				{
-					IList<string> rolesOfAdministrator = await this.UserManager.GetRolesAsync(administrationUser);
-
-					if (rolesOfAdministrator?.FirstOrDefault(role => role == "Administrator") != null)
-						return;
-				}
-
-				var administratorRoleExists = await this.RoleManager.RoleExistsAsync("Administrator");
-				if (!administratorRoleExists)
-				{
-					IdentityResult result = await this.RoleManager.CreateAsync(new IdentityRole { Name = "Administrator" });
-					if (!result.Succeeded)
-						throw new Exception("Administrator Role Creation Failed");
-				}
+				await CreateAllRoles();
 
 				IdentityUser newAdministratorUser = new IdentityUser { UserName = ApiConfiguration.Settings.ApiSettings.AdministratorEmail, Email = ApiConfiguration.Settings.ApiSettings.AdministratorEmail, EmailConfirmed = true };
 				IdentityResult newAdministratorUserCreationResult = await UserManager.CreateAsync(newAdministratorUser, ApiConfiguration.Settings.ApiSettings.AdministratorPassword);
@@ -78,15 +69,32 @@ namespace Api.Services.Identity
 			await Task.CompletedTask;
 		}
 
+		private async Task CreateAllRoles()
+		{			
+			foreach (Enums.Role role in Enum.GetValues(typeof(Enums.Role)))
+			{
+				var roleExists = await this.RoleManager.RoleExistsAsync(role.ToString());
+				if (!roleExists)
+				{
+					IdentityResult result = await this.RoleManager.CreateAsync(new IdentityRole { Name = role.ToString() });
+					if (!result.Succeeded)
+						throw new Exception($"{role} Role Creation Failed");
+				}
+			}
+		}
+
 		public async Task<IdentityResult> CreateRole(string roleName)
 		{
+			if (!Enum.TryParse(typeof(Enums.Role), roleName, out _))
+				throw new InvalidOperationException();
+
 			IdentityResult result = await this.RoleManager.CreateAsync(new IdentityRole { Name = roleName });
 			return result;
 		}
 
-		public async Task<IdentityResult> AddUserInRole(string userEmail, string userRole)
+		public async Task<IdentityResult> AddUserInRole(string userEmail, Enums.Role userRole)
 		{
-			IdentityResult result = await this.UserManager.AddToRoleAsync(await this.UserManager.FindByEmailAsync(userEmail), userRole);
+			IdentityResult result = await this.UserManager.AddToRoleAsync(await this.UserManager.FindByEmailAsync(userEmail), userRole.ToString());
 			return result;
 		}
 
@@ -126,13 +134,13 @@ namespace Api.Services.Identity
 				}
 				else
 				{
-					result = new ReceptionLogInResponse { ErrorMessage = "Invalid E-mail or Password", LogInId = string.Empty, Success = false};
+					result = new ReceptionLogInResponse { ErrorMessage = "Invalid E-mail or Password", LogInId = string.Empty, Success = false };
 				}
 				return result;
 			}
-			catch(Exception ex)
+			catch (Exception ex)
 			{
-				this.Logger.LogError(ex,ex.Message);
+				this.Logger.LogError(ex, ex.Message);
 				throw;
 			}
 		}
@@ -141,12 +149,30 @@ namespace Api.Services.Identity
 		{
 			try
 			{
-			  ReceptionLogInResponse logInResult =	this.LogInCache.Get(logInId);
-			  return logInResult!=null && logInResult.Success;
+				ReceptionLogInResponse logInResult = this.LogInCache.Get(logInId);
+				return logInResult != null && logInResult.Success;
 			}
-			catch(Exception ex)
+			catch (Exception ex)
 			{
-				this.Logger.LogError(ex,ex.Message);
+				this.Logger.LogError(ex, ex.Message);
+				throw;
+			}
+		}
+
+		public async Task<List<IdentityUser>> GetPartners()
+		{
+			try
+			{
+				IdentityRole partnerRole = await this.RoleManager.FindByNameAsync(Enums.Role.Partner.ToString());
+
+				List<string> userIds = await this.IdentityContext.UserRoles.Where(ur => ur.RoleId == partnerRole.Id).Select(d=>d.UserId).ToListAsync();
+
+				return await this.IdentityContext.Users.Where(u => userIds.Contains(u.Id)).ToListAsync();
+
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
 				throw;
 			}
 		}
