@@ -35,7 +35,7 @@ function LogIn() {
 				$("#LoginErrorLabel").text(resultJsonObject.ErrorMessage);
 				return;
 			} else {
-				window.location = "/Reception/Reservations/" + resultJsonObject.LogInId;
+				window.location = "/Reservations/New/" + resultJsonObject.LogInId;
 			}
 		},
 		error: function (error) {
