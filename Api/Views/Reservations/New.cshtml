@@ -5,22 +5,23 @@
 <html>
 <head>
 	<title>Hotel Services Login</title>
+	<link rel="stylesheet" href="~/ViewsAssets/Styles/login.css">
 </head>
 
 <body>
 
-	<span> Reception - Reservations</span>
-	
-	<form id="GetQRCodeForm">
+	<div class="log-form">
+		<h2 style="text-align: center;color: white">Create Reservation</h2>
+		<form id="GetQRCodeForm">
+			<input id="CheckInDate" style="width:45%;float:left;display: inline-block;" type="text" title="Check In" placeholder="Check In" />
+			<input id="CheckOutDate" style="width:45%;float:right;display: inline-block;" type="text" title="Check Out" placeholder="Check Out" />
+			<button id="GetQRCodeBtn" type="submit" class="btn">Create</button>
+			<div id="GetQRCodeErrorLabel" style="margin:14px 2px 2px 2px;display:block;height:18px;width:100%;text-align:center;font-size:16px;font-weight:bold;color:red"> </div>
+		</form>
+	</div>
 
-		<button id="GetQRCodeBtn" type="submit" class="btn">Get QR Code</button>
-		<br />
-		<div id="GetQRCodeErrorLabel" style="width: 100%; text-align: center; font-weight: bold;color:red"></div>
-
-	</form>
-
-<script src="~/ViewsAssets/Scripts/jquery.min.js"></script>
-<script src="~/ViewsAssets/Scripts/js.cookie.min.js"></script>
+	<script src="~/ViewsAssets/Scripts/jquery.min.js"></script>
+	<script src="~/ViewsAssets/Scripts/js.cookie.min.js"></script>
 	<script src="~/ViewsAssets/Scripts/reservations.js"></script>
 </body>
 </html>

@@ -39,6 +39,7 @@
     <None Remove="ViewsAssets\Scripts\js.cookie.min.js" />
     <None Remove="ViewsAssets\Scripts\login.js" />
     <None Remove="ViewsAssets\Scripts\reservations.js" />
+    <None Remove="ViewsAssets\Styles\font-awesome.min.css" />
     <None Remove="ViewsAssets\Styles\login.css" />
   </ItemGroup>
 
@@ -54,6 +55,7 @@
     <Folder Include="RequestsArchives\EarlyCheckInRequest\" />
     <Folder Include="RequestsArchives\LateCheckOutRequest\" />
     <Folder Include="RequestsArchives\MealRequest\" />
+    <Folder Include="ViewsAssets\Fonts\" />
   </ItemGroup>
 
   <ItemGroup>

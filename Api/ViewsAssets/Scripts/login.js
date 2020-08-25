@@ -18,7 +18,13 @@ function LogIn() {
 		Email: $('#Email').val(),
 		Password: $('#Password').val()
 	};	
-	
+
+	if (logInModel.Email.trim() === '' || logInModel.Password.trim() === '') {
+		return;
+	}
+
+	$('#LoginBtnLoading').show();
+
 	$.ajax({
 		url: "/Reception/RequestLogIn/",
 		cache: false,
@@ -33,12 +39,14 @@ function LogIn() {
 		
 			if (!resultJsonObject.Success) {
 				$("#LoginErrorLabel").text(resultJsonObject.ErrorMessage);
+				$('#LoginBtnLoading').hide();
 				return;
 			} else {
 				window.location = "/Reservations/New/" + resultJsonObject.LogInId;
 			}
 		},
 		error: function (error) {
+			$('#LoginBtnLoading').hide();
 			console.log(error);
 		}
 	});
