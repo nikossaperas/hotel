@@ -19,4 +19,13 @@ namespace Framework.Models
 
 		public int RoomNumber { get; set; }
 	}
+
+	public class CreateReservationResponse
+	{
+		public bool Success { get; set; }
+
+		public string ErrorMessage { get; set; }
+
+		public string ReservationCode { get; set; }	
+	}
 }

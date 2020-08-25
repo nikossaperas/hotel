@@ -37,7 +37,7 @@ namespace Api.Services.Reservations
 			this.ApiConfiguration = configuration.Value;
 		}
 
-		public async Task<string> GetReservationCode(CreateReservationRequest reservationRequest)
+		public async Task<CreateReservationResponse> GetReservationCode(CreateReservationRequest reservationRequest)
 		{
 			try
 			{
@@ -70,7 +70,7 @@ namespace Api.Services.Reservations
 					});
 				}
 
-				return reservationCode;
+				return new CreateReservationResponse { Success = true, ErrorMessage = string.Empty, ReservationCode = reservationCode };
 			}
 			catch (Exception ex)
 			{

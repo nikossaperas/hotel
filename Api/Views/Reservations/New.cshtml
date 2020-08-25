@@ -5,18 +5,53 @@
 <html>
 <head>
 	<title>Hotel Services Login</title>
+	<link rel="stylesheet" href="~/ViewsAssets/Styles/font-awesome.min.css">
 	<link rel="stylesheet" href="~/ViewsAssets/Styles/login.css">
+
+	<style>
+		.fontawasomeicon {
+			float: right;
+			margin-right: 6px;
+			margin-top: -60px;
+			position: relative;
+			z-index: 2;
+			color: #1fb5bf;
+		}
+	</style>
+
 </head>
 
 <body>
-
 	<div class="log-form">
 		<h2 style="text-align: center;color: white">Create Reservation</h2>
 		<form id="GetQRCodeForm">
-			<input id="CheckInDate" style="width:45%;float:left;display: inline-block;" type="text" title="Check In" placeholder="Check In" />
-			<input id="CheckOutDate" style="width:45%;float:right;display: inline-block;" type="text" title="Check Out" placeholder="Check Out" />
+
+			<div style="width:45%;float:left;display: inline-block;">
+				<input id="CheckInDate" type="text" title="Check In" placeholder="Check In" />
+				<span class="fa fa-calendar fontawasomeicon"></span>
+			</div>
+
+			<div style="width:45%;float:right;display: inline-block;">
+				<input id="CheckOutDate" type="text" title="Check Out" placeholder="Check Out" />
+				<span class="fa fa-calendar fontawasomeicon"></span>
+			</div>
+
+			<input id="EMail" type="text" title="email" placeholder="email" />
+
+			<input id="RoomNumber" type="text" title="Room Number" placeholder="Room Number" />
+
+			<div id="ReservatinoCodeWrapper" class="item" style="width: 100%; text-align: center;">
+				<img style="width: 100px;height:100px" id="ReservatinoCodeImage" src="http://www.ilianthoshouses.com/Images/QRImages/QRCodeTemplate.svg" alt="QRCode">
+				<br />
+				<label id="ReservatinoCodeLabel" style="font-weight: bold;color:black"></label>
+			</div>
+
 			<button id="GetQRCodeBtn" type="submit" class="btn">Create</button>
-			<div id="GetQRCodeErrorLabel" style="margin:14px 2px 2px 2px;display:block;height:18px;width:100%;text-align:center;font-size:16px;font-weight:bold;color:red"> </div>
+
+			<button id="GetReservationCodeFormPrint" style="display: none" type="submit">Print</button>
+
+			<button id="GetReservationCodeFormClear" type="submit" class="btn">Clear</button>
+
 		</form>
 	</div>
 

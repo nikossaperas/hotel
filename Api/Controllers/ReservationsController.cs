@@ -105,10 +105,10 @@ namespace Api.Controllers
 
 				if (!this.IdentityService.VerifyLogIn(logInId))
 					return new UnauthorizedResult();
-				
-				string reservationCode = await this.ReservationService.GetReservationCode(model);
 
-				return Content(reservationCode);
+				CreateReservationResponse createReservationResponse = await this.ReservationService.GetReservationCode(model);
+
+				return Json(createReservationResponse);
 			}
 			catch (Exception)
 			{
