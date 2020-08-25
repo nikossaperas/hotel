@@ -1,12 +1,13 @@
 ﻿using System;
 using Api.Interfaces;
 using Framework.Helpers;
-using Framework.Interfaces;
 using Microsoft.Extensions.Logging;
-using Newtonsoft.Json;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Framework.Models;
+using Stripe;
+using System.Globalization;
+using Api.Helpers;
 
 namespace Api.Services.Stripe
 {
@@ -14,51 +15,80 @@ namespace Api.Services.Stripe
 	{
 		private IFirebaseAuthService FirebaseAuthService { get; set; }
 		private IHttpRequestService HttpRequestService { get; set; }
+		private IFirebaseRestClientService FirebaseRestClientService { get; set; }
 		private ILogger<StripeService> Logger { get; set; }
+		private IReservationService ReservationService { get; set; }
 
-		public StripeService(IFirebaseAuthService firebaseAuthService, IHttpRequestService httpRequestService,ILogger<StripeService> logger)
+		public StripeService(IReservationService reservationService, IFirebaseAuthService firebaseAuthService, IFirebaseRestClientService firebaseRestClientService, IHttpRequestService httpRequestService, ILogger<StripeService> logger)
 		{
 			this.FirebaseAuthService = firebaseAuthService;
 			this.HttpRequestService = httpRequestService;
+			this.FirebaseRestClientService = firebaseRestClientService;
+			this.ReservationService = reservationService;
 			this.Logger = logger;
 		}
 
-		public async Task<bool> SubmitPayment(string requestKey, string requestType, string installationId, string paymentId,string userFirebaseToken)
+		public async Task<bool> SubmitPayment(string requestKey, string requestType, string installationId, string paymentId, string userFirebaseToken)
 		{
 			bool firebaseAuthorized = await this.FirebaseAuthService.VerifyFirebaseAuthToken(userFirebaseToken);
-			
+
 			if (!firebaseAuthorized)
 				throw new UnauthorizedAccessException();
 
 			string collectionItemUrlPath;
-
+						
+			string total;
+			string reservationCode;
 			switch (requestType)
 			{
 				case nameof(MealRequest):
-				{
-					collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<MealRequest>(requestKey);
-					break;
-				}
-				case nameof(TransferRequest):
-				{
-					collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(requestKey);
+					{
+						collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<MealRequest>(requestKey);
+						MealRequest mealRequest = await this.FirebaseRestClientService.GetCollectionItem<MealRequest>(collectionItemUrlPath);
+						if (mealRequest == null)
+							return false;
+
+						total = mealRequest.Total;
+						reservationCode = mealRequest.ReservationCode;
 						break;
-				}
+					}
+				case nameof(TransferRequest):
+					{
+						collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(requestKey);
+						TransferRequest TransferRequestModel = await this.FirebaseRestClientService.GetCollectionItem<TransferRequest>(collectionItemUrlPath);
+						if (TransferRequestModel == null)
+							return false;
+
+						total = TransferRequestModel.Total;
+						reservationCode = TransferRequestModel.ReservationCode;
+						break;
+					}
 				default:
 					throw new InvalidOperationException();
 			}
 
-			//TODO: Move on from here! - Use the FirebaseRestClient Service below!
-		    
-			string operationResult = await this.HttpRequestService.GetAsync(collectionItemUrlPath, userFirebaseToken);
+			Reservation reservation = await this.ReservationService.GetReservation(reservationCode);
 
-			Dictionary<string, IRequestModel> entriesDictionary = operationResult != null ? JsonConvert.DeserializeObject<Dictionary<string, IRequestModel>>(operationResult) : null;
-
-			if (entriesDictionary == null || entriesDictionary.Count == 0)
+			var paymentIntentCreateOptions = new PaymentIntentCreateOptions
 			{
-				this.Logger.LogInformation($"{nameof(SubmitPayment)} for {requestKey} had no requests");
-				return false;				
-			}
+				// convert the amount of £12.50 to pennies i.e. 1250
+				Amount = (long)(decimal.Parse(total,
+										new NumberFormatInfo()
+										{ NumberDecimalSeparator = ".", NumberDecimalDigits = 2 }) * 100),
+				Currency = "eur",
+				PaymentMethodTypes = new List<string>
+					{
+						"card",
+					},
+				Description = !string.IsNullOrEmpty(reservation.RoomNumber.ToString()) ? $"Room Number:{reservation.RoomNumber.ToString()} {(string.IsNullOrEmpty(reservation.EMail.ToString()) ? "" : $" ({reservation.EMail})")} - {requestType}" : $"Email: {reservation.EMail} - {requestType}",
+				// SetupFutureUsage = "off_session",
+				StatementDescriptor = Constants.HotelName,
+				PaymentMethod = paymentId,
+				Confirm = true,
+				ReturnUrl = $"http://{Utils.ApplicationDomain}/Checkouts/ReturnURLHandler/" + requestKey + "/" + requestType
+			};
+
+			//TODO: Move on from here! - Use the FirebaseRestClient Service below!
 
 			return true;
 		}

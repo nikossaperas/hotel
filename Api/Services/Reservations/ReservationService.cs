@@ -109,7 +109,7 @@ namespace Api.Services.Reservations
 			}
 		}
 
-		private async Task<Reservation> GetReservation(string reservationCode)
+		public async Task<Reservation> GetReservation(string reservationCode)
 		{
 			Reservation reservation = null;
 

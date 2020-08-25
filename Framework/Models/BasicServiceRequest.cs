@@ -12,6 +12,6 @@ namespace Framework.Models
 		public string Id { get; set; }
 		public string InstallationId { get; set; }
 		public string ReservationCode { get; set; }
-		public string ActionData { get; set; }
+		public string ActionData { get; set; }		
 	}
 }

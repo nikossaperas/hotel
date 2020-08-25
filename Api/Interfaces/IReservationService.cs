@@ -7,5 +7,6 @@ namespace Api.Interfaces
 	{
 		Task<CreateReservationResponse> GetReservationCode(CreateReservationRequest reservationRequest);
 		Task<Authorization> VerifyReservationCode(string reservationCode, string installationId);
+		Task<Reservation> GetReservation(string reservationCode);
 	}
 }
