@@ -24,6 +24,7 @@ using Api.Services.Weather;
 using Autofac;
 using Framework.Models;
 using Framework.Models.Administration.ReceptionResponse;
+using Framework.Models.Stripe;
 
 namespace Api
 {
@@ -40,6 +41,7 @@ namespace Api
 			builder.RegisterType<CustomJobFactory>().As<ICustomJobFactory>().SingleInstance();
 			builder.RegisterType<Locker>().As<ILocker>().SingleInstance();
 			builder.RegisterType<LogInCache>().As<IInMemoryCache<ReceptionLogInResponse>>().SingleInstance();
+			builder.RegisterType<StripeCache>().As<IInMemoryCache<PaymentRequest>>().SingleInstance();
 
 			builder.RegisterType<EventsService>().As<IEventsService>().InstancePerDependency();
 			builder.RegisterType<AzureNotificationsService>().As<IAzureNotificationsService>().InstancePerDependency();

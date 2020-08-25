@@ -68,6 +68,7 @@ namespace Api.Services.InMemoryCache
 			catch (Exception ex)
 			{
 				this.Logger.LogError(ex, ex.Message);
+				throw;
 			}
 		}
 	}
