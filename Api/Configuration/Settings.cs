@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Security.Permissions;
 
 namespace Api.Configuration
 {
@@ -84,7 +85,8 @@ namespace Api.Configuration
 		public string AdministratorEmail { get; set; }
 		public string AdministratorPassword { get; set; }
 		public int LoginTimeoutInMinutes { get; set; }
-		public string PollyMaxRetryDurationInSeconds { get; set; }
+		public string PollyMaxRetryDurationInSeconds { get; set; }		
+		public int PollyRetryDurationInMinutes { get; set; }
 		public int[] PollyMaxRetryDurationInSecondsArray { get { return Array.ConvertAll(PollyMaxRetryDurationInSeconds.Split(','), int.Parse); } }
 	}
 

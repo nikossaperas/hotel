@@ -11,6 +11,8 @@ using Api.Helpers;
 using Api.Configuration;
 using Microsoft.Extensions.Options;
 using Framework.Models.Stripe;
+using static Framework.Common.Enums;
+using Newtonsoft.Json;
 
 namespace Api.Services.Stripe
 {
@@ -164,7 +166,7 @@ namespace Api.Services.Stripe
 
 				string mailBody = $"<html><head></head><body>Thank you! You can find you invoice <a href='{receiptUrl}'>here</a>.</body></html>";
 
-				await this.Mailer.Send(Constants.HotelName, mailBody,Utils.ApplicationMailerFrom,email);
+				await this.Mailer.Send(Constants.HotelName, mailBody, Utils.ApplicationMailerFrom, email);
 			}
 			catch (Exception ex)
 			{
@@ -174,8 +176,121 @@ namespace Api.Services.Stripe
 
 		public Task HandlePaymentWebHookCall(StripePaymentModel model)
 		{
-			//TODO:Move on from here!
-			throw new NotImplementedException();
+			try
+			{
+				string paymentId = model.data.@object.id;
+				PaymentRequest paymentRequest = this.StripeCache.Get(paymentId);
+
+				if (paymentRequest == null)
+					throw new InvalidOperationException();
+
+				var webHookContent = String.Empty;
+				int UpdatedStatus = -1;
+				string redirectURL = "";
+
+				StripeConfiguration.ApiKey = this.ApiConfiguration.Settings.StripeSettings.StripePrivateToken;
+				PaymentIntentService service = new PaymentIntentService();
+				PaymentIntent paymentIntent = null;
+
+				this.PollyService.RetryForeverWithTimeoutControl<Exception>(async (cntx) =>
+				{
+
+					paymentIntent = await service.GetAsync(paymentId);
+					if (paymentIntent != null && model.type == "payment_intent.created" && paymentIntent.Status == "processing")
+					{
+						paymentIntent = null;
+						this.Logger.LogError("Retry getting processing intent");
+						throw new Exception();
+					}
+
+				}, this.ApiConfiguration.Settings.ApiSettings.PollyRetryDurationInMinutes,
+				onFailure: () =>
+				{
+					paymentIntent = null;
+					this.Logger.LogError("Error Getting Payment Intent in non Processing Status Failed after 3 minutes");
+					return Task.CompletedTask;
+				});
+
+				if (paymentIntent == null)
+					return Task.CompletedTask;
+
+				webHookContent = JsonConvert.SerializeObject(paymentIntent);
+
+				this.Logger.LogInformation($"Got status {paymentIntent.Status} for payment Id {paymentId}");
+
+				if (model.type == "payment_intent.created")
+				{
+					if (paymentIntent.Status == "processing")
+					{
+						this.Logger.LogError("Intent in Processing Status - after 3 minutes");
+						return null;
+					}
+					else
+					{
+						if (paymentIntent.Status == "requires_action")
+						{
+							redirectURL = paymentIntent.NextAction?.RedirectToUrl?.Url;
+							if (string.IsNullOrWhiteSpace(redirectURL))
+							{
+								this.Logger.LogError($"redirectURL is empty on paymentId :{paymentId}");
+								UpdatedStatus = (int)PaymentStatus.PaymentFailed;
+							}
+							else
+							{
+								UpdatedStatus = (int)PaymentStatus.PaymentActionRequired;
+							}
+						}
+						else
+						{
+							this.Logger.LogError("Intent in unhandled Status:" + paymentIntent.Status);
+							return null;
+						}
+					}
+				}
+				else if (model.type == "payment_intent.succeeded")
+				{
+					UpdatedStatus = (int)PaymentStatus.Paid;
+				}
+				else if (model.type == "payment_intent.payment_failed")
+				{
+					UpdatedStatus = (int)PaymentStatus.PaymentFailed;
+				}
+				else if (model.type == "payment_intent.canceled")
+				{
+					UpdatedStatus = (int)PaymentStatus.PaymentFailed;
+				}
+
+				string collectionItemUrlPath;
+				switch (paymentRequest.requesttype)
+				{
+					case nameof(MealRequest):
+						{
+							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<MealRequest>(paymentRequest.requestkey);
+							break;
+						}
+					case nameof(TransferRequest):
+						{
+							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(paymentRequest.requestkey);
+							break;
+						}
+					default:
+						{
+							throw new InvalidOperationException();
+						}
+				}
+
+				//TODO:Move on from here!
+				string jsonPatch = "";
+
+				this.FirebaseRestClientService.UpdateCollectionItem(collectionItemUrlPath, jsonPatch);
+
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+			}
+
+			return Task.CompletedTask;
 		}
 	}
 }
