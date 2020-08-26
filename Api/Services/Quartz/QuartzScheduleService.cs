@@ -142,7 +142,7 @@ namespace Api.Services.Quartz
 			var greeceStartDateTime = Utils.GetGreeceLocalDateTime().Date.AddHours(hour).AddMinutes(minutes).AddSeconds(seconds);
 			var startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
 
-			IJobDetail weatherNotificationsJob = JobBuilder.Create<BasicServicesRequestsCleanUpJob>()
+			IJobDetail BasicServicesCleanUpJob = JobBuilder.Create<BasicServicesRequestsCleanUpJob>()
 				.WithIdentity(ScheduleConstants.BasicServiceRequestsCleanUpJobName + "_" + ScheduleConstants.BasicServiceRequestsCleanUpTriggerId, ScheduleConstants.BasicServiceRequestsCleanUpGroupName)
 				.StoreDurably(false)
 				.RequestRecovery(true)
@@ -159,7 +159,7 @@ namespace Api.Services.Quartz
 				.WithSchedule(everyDaySchedule)
 				.Build();
 
-			await Scheduler.ScheduleJob(weatherNotificationsJob, jobTrigger);
+			await Scheduler.ScheduleJob(BasicServicesCleanUpJob, jobTrigger);
 
 			await Task.CompletedTask;
 		}

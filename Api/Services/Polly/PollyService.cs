@@ -200,7 +200,15 @@ namespace Api.Services.Polly
 			}
 
 			var policyWrap = Policy.WrapAsync(Policies.ToArray());
-			var res = await policyWrap.ExecuteAndCaptureAsync((context) => onRetry(context), contextData);
+			PolicyResult<TResult> res;
+			if (contextData != null)
+			{
+				res = await policyWrap.ExecuteAndCaptureAsync((context) => onRetry(context), contextData);
+			}
+			else
+			{
+				res = await policyWrap.ExecuteAndCaptureAsync((context) => onRetry(context),new Dictionary<string,object>());
+			}
 
 			Policies.Clear();
 
