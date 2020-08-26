@@ -24,8 +24,9 @@ namespace Api.Services.Stripe
 		private ApiConfiguration ApiConfiguration { get; set; }
 		private IPollyService PollyService { get; set; }
 		private IInMemoryCache<PaymentRequest> StripeCache { get; set; }
+		private IMailerService Mailer { get; set; }
 
-		public StripeService(IInMemoryCache<PaymentRequest> stripeCache,IPollyService pollyService, IOptionsSnapshot<ApiConfiguration> apiConfiguration, IReservationService reservationService, IFirebaseAuthService firebaseAuthService, IFirebaseRestClientService firebaseRestClientService, IHttpRequestService httpRequestService, ILogger<StripeService> logger)
+		public StripeService(IMailerService mailer, IInMemoryCache<PaymentRequest> stripeCache, IPollyService pollyService, IOptionsSnapshot<ApiConfiguration> apiConfiguration, IReservationService reservationService, IFirebaseAuthService firebaseAuthService, IFirebaseRestClientService firebaseRestClientService, IHttpRequestService httpRequestService, ILogger<StripeService> logger)
 		{
 			this.FirebaseAuthService = firebaseAuthService;
 			this.HttpRequestService = httpRequestService;
@@ -34,6 +35,7 @@ namespace Api.Services.Stripe
 			this.ApiConfiguration = apiConfiguration.Value;
 			this.PollyService = pollyService;
 			this.StripeCache = stripeCache;
+			this.Mailer = mailer;
 			this.Logger = logger;
 		}
 
@@ -56,7 +58,7 @@ namespace Api.Services.Stripe
 						{
 							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<MealRequest>(requestKey);
 							MealRequest mealRequest = await this.FirebaseRestClientService.GetCollectionItem<MealRequest>(collectionItemUrlPath);
-							
+
 							if (mealRequest == null)
 								return false;
 
@@ -68,7 +70,7 @@ namespace Api.Services.Stripe
 						{
 							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(requestKey);
 							TransferRequest TransferRequestModel = await this.FirebaseRestClientService.GetCollectionItem<TransferRequest>(collectionItemUrlPath);
-							
+
 							if (TransferRequestModel == null)
 								return false;
 
@@ -128,16 +130,52 @@ namespace Api.Services.Stripe
 					installationId = installationId,
 					email = reservation.EMail
 				};
-								
+
 				this.StripeCache.Set(intent.Id, paymentRequestInfoObject);
 
 				return true;
 			}
-			catch(Exception ex)
+			catch (Exception ex)
 			{
 				this.Logger.LogError(ex, ex.Message);
 				throw;
 			}
+		}
+
+		private async Task SendReceiptEmail(string email, string paymentId)
+		{
+			try
+			{
+				if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(paymentId))
+					return;
+
+				StripeConfiguration.ApiKey = this.ApiConfiguration.Settings.StripeSettings.StripePrivateToken;
+				PaymentIntentService stripeService = new PaymentIntentService();
+
+				PaymentIntent paymentIntent = await stripeService.GetAsync(paymentId);
+
+				string receiptUrl = paymentIntent?.Invoice?.HostedInvoiceUrl;
+
+				if (string.IsNullOrEmpty(paymentIntent?.Invoice?.HostedInvoiceUrl))
+				{
+					this.Logger.LogError($"Send Receipt Email Error to: {email} for paymentId:{paymentId} - HostedInvoiceUrl is null");
+					return;
+				}
+
+				string mailBody = $"<html><head></head><body>Thank you! You can find you invoice <a href='{receiptUrl}'>here</a>.</body></html>";
+
+				await this.Mailer.Send(Constants.HotelName, mailBody,Utils.ApplicationMailerFrom,email);
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+			}
+		}
+
+		public Task HandlePaymentWebHookCall(StripePaymentModel model)
+		{
+			//TODO:Move on from here!
+			throw new NotImplementedException();
 		}
 	}
 }

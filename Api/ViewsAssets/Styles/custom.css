@@ -11,6 +11,15 @@
 	overflow: hidden;
 }
 
+.center-screen {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	min-height: 100vh;
+}
+
 @media only screen and (max-width:640px) {
 	 .platfromSelector {
 		 background-image: url('http://www.ilianthoshouses.com/Images/General/PlatformSelector_Small.jpg');
