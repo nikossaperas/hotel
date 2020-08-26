@@ -18,17 +18,12 @@ namespace Api.Services.Identity
 	{
 		private SignInManager<IdentityUser> SignInManager { get; set; }
 		private UserManager<IdentityUser> UserManager { get; set; }
-
 		private RoleManager<IdentityRole> RoleManager { get; set; }
-
 		private IInMemoryCache<ReceptionLogInResponse> LogInCache { get; set; }
 		private IKeyGenerator KeyGenerator { get; set; }
 		private ILogger<IdentityService> Logger { get; set; }
-
 		private ApiConfiguration ApiConfiguration { get; set; }
-
 		private IdentityContext IdentityContext { get; set; }
-
 		public IdentityService(IdentityContext identityContext,IInMemoryCache<ReceptionLogInResponse> logInCache, IKeyGenerator keyGenerator, RoleManager<IdentityRole> roleManager, UserManager<IdentityUser> userManager, SignInManager<IdentityUser> signInManager, ILogger<IdentityService> logger, IOptionsSnapshot<ApiConfiguration> apiConfiguration)
 		{
 			this.KeyGenerator = keyGenerator;
@@ -40,14 +35,16 @@ namespace Api.Services.Identity
 			this.ApiConfiguration = apiConfiguration.Value;
 			this.IdentityContext = identityContext;
 		}
-
 		public async Task Init()
 		{
 			try
 			{
+				await CreateAllRoles();
+
 				IdentityUser administrationUser = await this.UserManager.FindByEmailAsync(ApiConfiguration.Settings.ApiSettings.AdministratorEmail);
 
-				await CreateAllRoles();
+				if (administrationUser != null)
+					return;
 
 				IdentityUser newAdministratorUser = new IdentityUser { UserName = ApiConfiguration.Settings.ApiSettings.AdministratorEmail, Email = ApiConfiguration.Settings.ApiSettings.AdministratorEmail, EmailConfirmed = true };
 				IdentityResult newAdministratorUserCreationResult = await UserManager.CreateAsync(newAdministratorUser, ApiConfiguration.Settings.ApiSettings.AdministratorPassword);
