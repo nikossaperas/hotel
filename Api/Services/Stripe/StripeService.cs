@@ -11,7 +11,7 @@ using Api.Helpers;
 using Api.Configuration;
 using Microsoft.Extensions.Options;
 using Framework.Models.Stripe;
-using static Framework.Common.Enums;
+using Framework.Common;
 using Newtonsoft.Json;
 
 namespace Api.Services.Stripe
@@ -233,11 +233,11 @@ namespace Api.Services.Stripe
 							if (string.IsNullOrWhiteSpace(redirectURL))
 							{
 								this.Logger.LogError($"redirectURL is empty on paymentId :{paymentId}");
-								UpdatedStatus = (int)PaymentStatus.PaymentFailed;
+								UpdatedStatus = (int)Enums.PaymentStatus.PaymentFailed;
 							}
 							else
 							{
-								UpdatedStatus = (int)PaymentStatus.PaymentActionRequired;
+								UpdatedStatus = (int)Enums.PaymentStatus.PaymentActionRequired;
 							}
 						}
 						else
@@ -249,15 +249,15 @@ namespace Api.Services.Stripe
 				}
 				else if (model.type == "payment_intent.succeeded")
 				{
-					UpdatedStatus = (int)PaymentStatus.Paid;
+					UpdatedStatus = (int)Enums.PaymentStatus.Paid;
 				}
 				else if (model.type == "payment_intent.payment_failed")
 				{
-					UpdatedStatus = (int)PaymentStatus.PaymentFailed;
+					UpdatedStatus = (int)Enums.PaymentStatus.PaymentFailed;
 				}
 				else if (model.type == "payment_intent.canceled")
 				{
-					UpdatedStatus = (int)PaymentStatus.PaymentFailed;
+					UpdatedStatus = (int)Enums.PaymentStatus.PaymentFailed;
 				}
 
 				string collectionItemUrlPath;
