@@ -11,10 +11,16 @@ $(document).ready(function () {
 	});
 
 	$("#GetQRCodeBtn").click(function () {
-
 		GetQRCode();
 	});
 
+	var datepickerOptions = {
+		dateFormat: "dd/mm/yy",
+		firstDay: 1
+	};
+
+	$("#CheckInDate").datepicker(datepickerOptions);
+	$("#CheckOutDate").datepicker(datepickerOptions);
 });
 
 function PrintQRCode() {
@@ -24,6 +30,7 @@ function PrintQRCode() {
 	mywindow.document.write('<html><head><title>' + document.title + '</title>');
 	mywindow.document.write("</head><body style='width: 100%; text-align: center'>");
 	mywindow.document.write("<br/><h1>" + document.title + '</h1>');
+	$('#GetReservationCodeFormPrint').hide();
 	mywindow.document.write($('#ReservatinoCodeWrapper').html());
 	mywindow.document.write('</body></html>');
 
@@ -46,21 +53,21 @@ function SubmitForReservationCodeClear() {
 	$('#RoomNumber').val('');
 	$("#ReservatinoCodeLabel").html('');
 	$("#GetReservationCodeFormPrint").hide();
-	$("#ReservatinoCodeImage").attr("src", ("http://www.ilianthoshouses.com/Images/QRImages/QRCodeTemplate.svg"));
+	$("#ReservatinoCodeImage").attr("src", ("/Images/QRImages/QRCodeTemplate.svg"));
 
 }
 
 function GetQRCode() {
 
 	$("#ReservatinoCodeLabel").text('');
-	$("#ReservatinoCodeImage").attr("src", ("http://www.ilianthoshouses.com/Images/QRImages/QRCodeTemplate.svg"));
+	$("#ReservatinoCodeImage").attr("src", ("/Images/QRImages/QRCodeTemplate.svg"));
 	$("#RetReservationCodeFormPrint").hide();
 
 	var createReservationCodeModel = {
 		CheckInDate: $('#CheckInDate').val(),
 		CheckOutDate: $('#CheckOutDate').val(),
-		EMail: $('EMail').val(),
-		RoomNumber: $('RoomNumber').val(),
+		EMail: $('#EMail').val(),
+		RoomNumber: $('#RoomNumber').val(),
 	};	
 
 	if (createReservationCodeModel.CheckInDate.trim() === "" || createReservationCodeModel.CheckOutDate.trim() === "") {
@@ -93,29 +100,26 @@ function GetQRCode() {
 				$("#ReservatinoCodeLabel").text(resultJsonObject.ErrorMessage);
 				return;
 			}
-
-			var checkout = new Date($('#CheckOutDate').val());
-			var year = checkout.getFullYear();
-			var month = checkout.getMonth() + 1;
-			var day = checkout.getDate();
-
-			var checkoutString = day + "/" + month + "/" + year;
-
-			$("#ReservatinoCodeImage").attr("src", ("http://www.ilianthoshouses.com/Images/QRImages/" + result + ".png"));
-			$("#ReservatinoCodeLabel").html(
+			
+			$("#ReservatinoCodeImage").attr("src", ("http://" + window.Domain + "/Images/QRImages/" + resultJsonObject.ReservationCode + ".png"));
+			$("#QRCodeLabel").html(
 				"Scan the " + "<span style='color:#990000'>QR code" + "</span>" + " above to download our application."
 				+ "<br />"
-				+ "Alternatively, find our application  'Ilianthos Houses'  in App Store or Google Play."
+				+ "Alternatively, find our application " + window.HotelName +" in App Store or Google Play."
 				+ "<br />"
 				+ "<br />"
 				+ "Within the app, scan the " + "<span style='color:#990000'>QR code" + "</span>" + "<span style='color:#000000'> again or</span>"
 				+ "<br />"
-				+ " use the code: " + "<span style='color:#990000'> " + result + "</span>" + " to verify your reservation."
+				+ " use the code: " + "<span style='color:#990000'> " + resultJsonObject.ReservationCode + "</span>" + " to verify your reservation."
 				+ "<br />"
 				+ "<br />"
-				+ "Your can use our services until: " + checkoutString
+				+ "Your can use our services until: " + $('#CheckOutDate').val()
 			);
-			$("#GetReservationCodeFormPrint").show();
+
+			$('#GetReservationCodeFormPrint').show();
+			$("#ReservatinoCodeWrapper").dialog({
+				minWidth: 350
+			});
 
 			$('#CheckInDate').val('');
 			$('#CheckOutDate').val('');
