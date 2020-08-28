@@ -103,9 +103,6 @@ namespace Api
 
 			app.UseRouting();
 
-			//TODO: Is this required? Check Identity controller methods without this!
-			app.UseAuthentication();
-
 			app.UseAuthorization();
 
 			app.UseEndpoints(endpoints =>
