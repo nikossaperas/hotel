@@ -160,6 +160,13 @@ namespace Api
 				FileProvider = new PhysicalFileProvider(Path.Combine(env.ContentRootPath, @"ViewsAssets")),
 				RequestPath = new PathString("/ViewsAssets")
 			});
+
+			app.UseStaticFiles(new StaticFileOptions
+			{
+				FileProvider = new PhysicalFileProvider(Path.Combine(env.ContentRootPath, @"Images")),
+				RequestPath = new PathString("/Images")
+			});
+
 		}
 	}
 }
