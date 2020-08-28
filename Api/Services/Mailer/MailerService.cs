@@ -14,8 +14,6 @@ namespace Api.Services.Mailer
 		private ILogger<MailerService> Logger { get; set; }
 		private ILifetimeScope LifetimeScope { get; set; }
 
-		private static string MailJson = "{\"personalizations\": [{\"to\": [{\"email\": \"{0}\"}],\"subject\": \"{1}\"}],\"from\": {\"email\": \"{2}\"},\"content\": [{\"type\": \"text/plain\",\"value\": \"" + "{3}" + "\"}]}";  
-
 		public MailerService(IOptionsSnapshot<ApiConfiguration> applicationConfiguration,ILifetimeScope lifetimeScope, ILogger<MailerService> logger)
 		{
 			this.LifetimeScope = lifetimeScope;
@@ -29,7 +27,7 @@ namespace Api.Services.Mailer
 			{
 				using (var childLifeTimeScope = this.LifetimeScope.BeginLifetimeScope())
 				{
-					string mailJsonToSend = string.Format(MailJson, to, subject, from, body);
+					string mailJsonToSend = "{\"personalizations\": [{\"to\": [{\"email\": \"" + to + "\"}],\"subject\": \"" + subject + "\"}],\"from\": {\"email\": \"" + from + "\"},\"content\": [{\"type\": \"text/plain\",\"value\": \"" + body + "\"}]}";
 
 					IHttpRequestService httpRequestService = childLifeTimeScope.Resolve<IHttpRequestService>();
 
