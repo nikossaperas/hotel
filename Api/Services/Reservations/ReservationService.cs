@@ -62,7 +62,7 @@ namespace Api.Services.Reservations
 
 				if (!string.IsNullOrEmpty(reservationRequest.EMail))
 				{
-					string htmlQRCode = $"<html><head></head><body style='width: 100%; text-align: center'><p style='color: black'>Your Reservation Code for using our services is:{reservationCode}.<br/> Alternatively you can scan the QR code below.</p><br/><img src ='http://{Utils.ApplicationDomain}/Images/QRImages/{reservationCode}.png' alt = '" + Helpers.Constants.HotelName  + "' width = '35%' height = '35%'></body></html>";
+					string htmlQRCode = $"<html><head></head><body style='width: 100%; text-align: center'><p style='color: black'>Your Reservation Code for using our services is:{reservationCode}.<br/> Alternatively you can scan the QR code below.</p><br/><img src ='/Images/QRCodes/{reservationCode}.png' alt = '" + Helpers.Constants.HotelName  + "' width = '35%' height = '35%'></body></html>";
 
 					_ = Task.Run(async () =>
 					{

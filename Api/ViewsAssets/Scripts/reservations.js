@@ -11,6 +11,7 @@ $(document).ready(function () {
 	});
 
 	$("#GetQRCodeBtn").click(function () {
+
 		GetQRCode();
 	});
 
@@ -25,12 +26,15 @@ $(document).ready(function () {
 
 function PrintQRCode() {
 
+	$("#ReservatinoCodeWrapper").dialog("close");
+	$('#GetReservationCodeFormPrint').hide();
+
 	var mywindow = window.open('', 'PRINT', 'height=400,width=600');
 
 	mywindow.document.write('<html><head><title>' + document.title + '</title>');
 	mywindow.document.write("</head><body style='width: 100%; text-align: center'>");
 	mywindow.document.write("<br/><h1>" + document.title + '</h1>');
-	$('#GetReservationCodeFormPrint').hide();
+	
 	mywindow.document.write($('#ReservatinoCodeWrapper').html());
 	mywindow.document.write('</body></html>');
 
@@ -53,14 +57,14 @@ function SubmitForReservationCodeClear() {
 	$('#RoomNumber').val('');
 	$("#ReservatinoCodeLabel").html('');
 	$("#GetReservationCodeFormPrint").hide();
-	$("#ReservatinoCodeImage").attr("src", ("/Images/QRImages/QRCodeTemplate.svg"));
+	$("#ReservatinoCodeImage").attr("src", ("/Images/QRCodes/QRCodeTemplate.svg"));
 
 }
 
 function GetQRCode() {
 
 	$("#ReservatinoCodeLabel").text('');
-	$("#ReservatinoCodeImage").attr("src", ("/Images/QRImages/QRCodeTemplate.svg"));
+	$("#ReservatinoCodeImage").attr("src", ("/Images/QRCodes/QRCodeTemplate.svg"));
 	$("#RetReservationCodeFormPrint").hide();
 
 	var createReservationCodeModel = {
@@ -101,7 +105,7 @@ function GetQRCode() {
 				return;
 			}
 			
-			$("#ReservatinoCodeImage").attr("src", ("http://" + window.Domain + "/Images/QRImages/" + resultJsonObject.ReservationCode + ".png"));
+			$("#ReservatinoCodeImage").attr("src", ("/Images/QRCodes/" + resultJsonObject.ReservationCode + ".png"));
 			$("#QRCodeLabel").html(
 				"Scan the " + "<span style='color:#990000'>QR code" + "</span>" + " above to download our application."
 				+ "<br />"
@@ -118,6 +122,7 @@ function GetQRCode() {
 
 			$('#GetReservationCodeFormPrint').show();
 			$("#ReservatinoCodeWrapper").dialog({
+				draggable: false,
 				minWidth: 350
 			});
 
