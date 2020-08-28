@@ -7,7 +7,6 @@ namespace Framework.Helpers
 	{
 		public static string ApplicationDomain = "www.ilianthoshouses.com";
 		public static string ApplicationMailerFrom = "ilianthoshouses@gmail.com";
-
 		public static string FirebaseApplicationName = "ilianthos-houses.firebaseio.com";
 
 		public static string DateFormatString = "dd/MM/yyyy";

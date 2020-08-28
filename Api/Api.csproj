@@ -53,6 +53,7 @@
     <Folder Include="Images\Meal\" />
     <Folder Include="Images\Information\" />
     <Folder Include="Images\Events\" />
+    <Folder Include="Images\General\" />
     <Folder Include="Images\ThingsToDo\" />
     <Folder Include="Images\Notifications\" />
     <Folder Include="RequestsArchives\DoNotDisturbRequest\" />
