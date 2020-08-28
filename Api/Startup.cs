@@ -140,11 +140,7 @@ namespace Api
 				//Initialize Meal Menu
 				IMealMenuService mealMenuService = this.AutofacContainer.Resolve<IMealMenuService>();
 				await mealMenuService.Start();
-
-				//Initialize the locker
-				ILocker locker = this.AutofacContainer.Resolve<ILocker>();
-				locker.Start();
-
+				
 				//Initialize Identity Service
 				IIdentityService identityService = this.AutofacContainer.Resolve<IIdentityService>();
 				await identityService.Init();

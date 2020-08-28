@@ -49,6 +49,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Helpers\Concurrency\" />
     <Folder Include="Images\Meal\" />
     <Folder Include="Images\Information\" />
     <Folder Include="Images\Events\" />

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Threading.Tasks;
+using Api.Helpers.Concurrency;
 using Api.Interfaces;
 using Framework.Common;
 using Framework.Helpers;
@@ -14,14 +15,14 @@ namespace Api.Services.HotelServices
 		private ILogger<HotelServices> Logger { get; set; }
 		private IFirebaseAuthService FirebaseAuthService { get; set; }
 		private IFirebaseRestClientService FirebaseRestClientService { get; set; }
-		private ILocker Locker { get; set; }
+		private IThreadSafetyGuard<string, ServiceRequestUpdate> ThreadSafetyGuard { get; set; }
 
-		public HotelServices(ILocker locker, ILogger<HotelServices> logger, IFirebaseAuthService firebaseAuthService, IFirebaseRestClientService firebaseRestClientService)
+		public HotelServices(IThreadSafetyGuard<string, ServiceRequestUpdate> threadSafetyGuard, ILogger<HotelServices> logger, IFirebaseAuthService firebaseAuthService, IFirebaseRestClientService firebaseRestClientService)
 		{
 			this.Logger = logger;
 			this.FirebaseAuthService = firebaseAuthService;
 			this.FirebaseRestClientService = firebaseRestClientService;
-			this.Locker = locker;
+			this.ThreadSafetyGuard = threadSafetyGuard;
 		}
 
 		public async Task<bool> UpdateBasicServiceRequestStatus(string hotelServiceType, string requestKey, int newStatus, string partnerInstallationId, string userFirebaseToken)
@@ -35,75 +36,72 @@ namespace Api.Services.HotelServices
 
 			try
 			{
-				await (this.Locker.GetLockObject(requestKey)).WaitAsync();
-
-				string collectionItemUrlPath;
-				BasicServiceRequest currentModel;
-
-				switch (hotelServiceType)
+				using var access = await this.ThreadSafetyGuard.Admit(new ServiceRequestUpdate { RequestKey = requestKey });
 				{
-					case nameof(AmenitiesRequest):
-						{
-							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<AmenitiesRequest>(requestKey);
+					string collectionItemUrlPath;
+					BasicServiceRequest currentModel;
 
-							currentModel = await this.FirebaseRestClientService.GetCollectionItem<AmenitiesRequest>(collectionItemUrlPath);
+					switch (hotelServiceType)
+					{
+						case nameof(AmenitiesRequest):
+							{
+								collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<AmenitiesRequest>(requestKey);
 
-							this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {currentModel.Status} - new status {newStatus}");
+								currentModel = await this.FirebaseRestClientService.GetCollectionItem<AmenitiesRequest>(collectionItemUrlPath);
 
-							break;
-						}
-					case nameof(DoNotDisturbRequest):
-						{
-							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<DoNotDisturbRequest>(requestKey);
+								this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {currentModel.Status} - new status {newStatus}");
 
-							currentModel = await this.FirebaseRestClientService.GetCollectionItem<DoNotDisturbRequest>(collectionItemUrlPath);
+								break;
+							}
+						case nameof(DoNotDisturbRequest):
+							{
+								collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<DoNotDisturbRequest>(requestKey);
 
-							this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {currentModel.Status} - new status {newStatus}");
+								currentModel = await this.FirebaseRestClientService.GetCollectionItem<DoNotDisturbRequest>(collectionItemUrlPath);
 
-							break;
-						}
-					case nameof(EarlyCheckInRequest):
-						{
-							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<EarlyCheckInRequest>(requestKey);
+								this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {currentModel.Status} - new status {newStatus}");
 
-							currentModel = await this.FirebaseRestClientService.GetCollectionItem<EarlyCheckInRequest>(collectionItemUrlPath);
+								break;
+							}
+						case nameof(EarlyCheckInRequest):
+							{
+								collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<EarlyCheckInRequest>(requestKey);
 
-							this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {currentModel.Status} - new status {newStatus}");
+								currentModel = await this.FirebaseRestClientService.GetCollectionItem<EarlyCheckInRequest>(collectionItemUrlPath);
 
-							break;
-						}
-					case nameof(LateCheckOutRequest):
-						{
-							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<LateCheckOutRequest>(requestKey);
+								this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {currentModel.Status} - new status {newStatus}");
 
-							currentModel = await this.FirebaseRestClientService.GetCollectionItem<LateCheckOutRequest>(collectionItemUrlPath);
+								break;
+							}
+						case nameof(LateCheckOutRequest):
+							{
+								collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<LateCheckOutRequest>(requestKey);
 
-							this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {currentModel.Status} - new status {newStatus}");
+								currentModel = await this.FirebaseRestClientService.GetCollectionItem<LateCheckOutRequest>(collectionItemUrlPath);
 
-							break;
-						}
-					default:
-						{
-							throw new InvalidOperationException();
-						}
+								this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {currentModel.Status} - new status {newStatus}");
+
+								break;
+							}
+						default:
+							{
+								throw new InvalidOperationException();
+							}
+					}
+
+					if (!ShouldUpdateBasicServiceRequest(newStatus, (int)currentModel.Status))
+						return false;
+
+					string jsonPatch = GetJsonPatchForBasicServiceRequest(newStatus.ToString(), partnerInstallationId, currentModel.InstallationId);
+
+					result = await this.FirebaseRestClientService.UpdateCollectionItem(collectionItemUrlPath, jsonPatch);
+
+					this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {currentModel.Status} - new status {newStatus} - Success: {result} ");
 				}
-
-				if (!ShouldUpdateBasicServiceRequest(newStatus, (int)currentModel.Status))
-					return false;
-
-				string jsonPatch = GetJsonPatchForBasicServiceRequest(newStatus.ToString(), partnerInstallationId, currentModel.InstallationId);
-
-				result = await this.FirebaseRestClientService.UpdateCollectionItem(collectionItemUrlPath, jsonPatch);
-
-				this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {currentModel.Status} - new status {newStatus} - Success: {result} ");
 			}
 			catch (Exception ex)
 			{
 				this.Logger.LogError(ex, ex.Message);
-			}
-			finally
-			{
-				this.Locker.ReleaseKey(requestKey);
 			}
 
 			return result;
@@ -120,66 +118,64 @@ namespace Api.Services.HotelServices
 
 			try
 			{
-				await (this.Locker.GetLockObject(requestKey)).WaitAsync();
-
-				string collectionItemUrlPath;
-				IRequestModel currentModel;
-				int currentStatus;
-				string installationId;
-				string jsonPatch;
-				switch (hotelServiceType)
+				using var access = await this.ThreadSafetyGuard.Admit(new ServiceRequestUpdate { RequestKey = requestKey });
 				{
-					case nameof(MealRequest):
-						{
-							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<MealRequest>(requestKey);
-							currentModel = await this.FirebaseRestClientService.GetCollectionItem<MealRequest>(collectionItemUrlPath);
-							currentStatus = (int)((MealRequest)currentModel).Status;
-							installationId = ((MealRequest)currentModel).InstallationId;
-							this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {((MealRequest)currentModel).Status} - new status {newStatus}");
-
-							if (!ShouldUpdateMealRequestStatus(newStatus, currentStatus))
+					string collectionItemUrlPath;
+					IRequestModel currentModel;
+					int currentStatus;
+					string installationId;
+					string jsonPatch;
+					switch (hotelServiceType)
+					{
+						case nameof(MealRequest):
 							{
-								return false;
+								collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<MealRequest>(requestKey);
+								currentModel = await this.FirebaseRestClientService.GetCollectionItem<MealRequest>(collectionItemUrlPath);
+								currentStatus = (int)((MealRequest)currentModel).Status;
+								installationId = ((MealRequest)currentModel).InstallationId;
+								this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {((MealRequest)currentModel).Status} - new status {newStatus}");
+
+								if (!ShouldUpdateMealRequestStatus(newStatus, currentStatus))
+								{
+									return false;
+								}
+
+								jsonPatch = GetJsonPatchForMealRequest(installationId, newStatus, partnerInstallationId);
+
+								break;
 							}
-
-							jsonPatch = GetJsonPatchForMealRequest(installationId, newStatus, partnerInstallationId);
-
-							break;
-						}
-					case nameof(TransferRequest):
-						{
-							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(requestKey);
-							currentModel = await this.FirebaseRestClientService.GetCollectionItem<TransferRequest>(collectionItemUrlPath);
-							currentStatus = ((TransferRequest)currentModel).Status;
-							installationId = ((TransferRequest)currentModel).InstallationId;
-							this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {((TransferRequest)currentModel).Status} - new status {newStatus}");
-
-							if (!ShouldUpdateTransferRequestStatus(newStatus, currentStatus))
+						case nameof(TransferRequest):
 							{
-								return false;
+								collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(requestKey);
+								currentModel = await this.FirebaseRestClientService.GetCollectionItem<TransferRequest>(collectionItemUrlPath);
+								currentStatus = ((TransferRequest)currentModel).Status;
+								installationId = ((TransferRequest)currentModel).InstallationId;
+								this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {((TransferRequest)currentModel).Status} - new status {newStatus}");
+
+								if (!ShouldUpdateTransferRequestStatus(newStatus, currentStatus))
+								{
+									return false;
+								}
+
+								jsonPatch = GetJsonPatchForTransferRequest(installationId, newStatus, partnerInstallationId);
+
+								break;
 							}
+						default:
+							{
+								throw new InvalidOperationException();
+							}
+					}
 
-							jsonPatch = GetJsonPatchForTransferRequest(installationId, newStatus, partnerInstallationId);
+					result = await this.FirebaseRestClientService.UpdateCollectionItem(collectionItemUrlPath, jsonPatch);
 
-							break;
-						}
-					default:
-						{
-							throw new InvalidOperationException();
-						}
+					this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {currentStatus} - new status {newStatus} - Success: {result} ");
+
 				}
-
-				result = await this.FirebaseRestClientService.UpdateCollectionItem(collectionItemUrlPath, jsonPatch);
-
-				this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {currentStatus} - new status {newStatus} - Success: {result} ");
 			}
 			catch (Exception ex)
 			{
 				this.Logger.LogError(ex, ex.Message);
-			}
-			finally
-			{
-				this.Locker.ReleaseKey(requestKey);
 			}
 
 			return result;

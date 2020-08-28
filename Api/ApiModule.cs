@@ -11,7 +11,6 @@ using Api.Services.Images;
 using Api.Services.Information;
 using Api.Services.InMemoryCache;
 using Api.Services.KeyGenerator;
-using Api.Services.Locker;
 using Api.Services.Mailer;
 using Api.Services.MealMenu;
 using Api.Services.Notifications;
@@ -25,6 +24,7 @@ using Autofac;
 using Framework.Models;
 using Framework.Models.Administration.ReceptionResponse;
 using Framework.Models.Stripe;
+using Api.Helpers.Concurrency;
 
 namespace Api
 {
@@ -39,9 +39,10 @@ namespace Api
 			builder.RegisterType<FirebaseAuthService>().As<IFirebaseAuthService>().SingleInstance();
 			builder.RegisterType<KeyGenerator>().As<IKeyGenerator>().SingleInstance();
 			builder.RegisterType<CustomJobFactory>().As<ICustomJobFactory>().SingleInstance();
-			builder.RegisterType<Locker>().As<ILocker>().SingleInstance();
 			builder.RegisterType<LogInCache>().As<IInMemoryCache<ReceptionLogInResponse>>().SingleInstance();
 			builder.RegisterType<StripeCache>().As<IInMemoryCache<PaymentRequest>>().SingleInstance();
+			builder.RegisterType<AggregateCriticalSection<string,ServiceRequestUpdate>>().As<IAggregateCriticalSection<string,ServiceRequestUpdate>>().SingleInstance();
+			builder.RegisterType<ThreadSafetyGuard<string, ServiceRequestUpdate>>().As<IThreadSafetyGuard<string, ServiceRequestUpdate>>().SingleInstance();
 
 			builder.RegisterType<EventsService>().As<IEventsService>().InstancePerDependency();
 			builder.RegisterType<AzureNotificationsService>().As<IAzureNotificationsService>().InstancePerDependency();
