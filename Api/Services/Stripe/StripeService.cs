@@ -174,7 +174,7 @@ namespace Api.Services.Stripe
 			}
 		}
 
-		public Task HandlePaymentWebHookCall(StripePaymentModel model)
+		public async Task HandlePaymentWebHookCall(StripePaymentModel model)
 		{
 			try
 			{
@@ -192,7 +192,7 @@ namespace Api.Services.Stripe
 				PaymentIntentService service = new PaymentIntentService();
 				PaymentIntent paymentIntent = null;
 
-				this.PollyService.RetryForeverWithTimeoutControl<Exception>(async (cntx) =>
+				await this.PollyService.RetryForeverWithTimeoutControl<Exception>(async (cntx) =>
 				{
 
 					paymentIntent = await service.GetAsync(paymentId);
@@ -212,7 +212,7 @@ namespace Api.Services.Stripe
 				});
 
 				if (paymentIntent == null)
-					return Task.CompletedTask;
+					return;
 
 				webHookContent = JsonConvert.SerializeObject(paymentIntent);
 
@@ -223,7 +223,7 @@ namespace Api.Services.Stripe
 					if (paymentIntent.Status == "processing")
 					{
 						this.Logger.LogError("Intent in Processing Status - after 3 minutes");
-						return null;
+						return;
 					}
 					else
 					{
@@ -243,7 +243,7 @@ namespace Api.Services.Stripe
 						else
 						{
 							this.Logger.LogError("Intent in unhandled Status:" + paymentIntent.Status);
-							return null;
+							return;
 						}
 					}
 				}
@@ -279,18 +279,49 @@ namespace Api.Services.Stripe
 						}
 				}
 
-				//TODO:Move on from here!
-				string jsonPatch = "";
+				//Patch the new Status 
+				string jsonUpdatedStatusPatch = "";
 
-				this.FirebaseRestClientService.UpdateCollectionItem(collectionItemUrlPath, jsonPatch);
+				if (!string.IsNullOrWhiteSpace(redirectURL))
+				{
+					jsonUpdatedStatusPatch = "{" +
+										 string.Format("\"Status\":{0}", UpdatedStatus)
+										 + "," +
+										 string.Format("\"InstallationId_Status\":{0}", string.Format("\"{0}_{1}\"", paymentRequest.installationId, UpdatedStatus))
+										 + "," +
+										 string.Format("\"Payment3DSecureRedirectUrl\":{0}", string.Format("\"{0}\"", redirectURL))
+										 +
+										 "}";
+				}
+				else
+				{
+					jsonUpdatedStatusPatch = "{" +
+									 string.Format("\"Status\":{0}", UpdatedStatus)
+									 + "," +
+									 string.Format("\"InstallationId_Status\":{0}", string.Format("\"{0}_{1}\"", paymentRequest.installationId, UpdatedStatus))
+									 +
+									 "}";
+				}
+				
+				await this.FirebaseRestClientService.UpdateCollectionItem(collectionItemUrlPath, jsonUpdatedStatusPatch);
 
+				//Patch the payment info
+				string paymentInfoJson = JsonConvert.SerializeObject(new StripePaymentFirebaseObject
+				{
+					PaymentInfo = new StripePaymentFirebaseWrapperObject
+					{
+						WebHookContent = webHookContent
+					}
+				});
+
+				await this.FirebaseRestClientService.UpdateCollectionItem(collectionItemUrlPath, paymentInfoJson);
 			}
 			catch (Exception ex)
 			{
 				this.Logger.LogError(ex, ex.Message);
 			}
 
-			return Task.CompletedTask;
+			return;
 		}
 	}
 }
