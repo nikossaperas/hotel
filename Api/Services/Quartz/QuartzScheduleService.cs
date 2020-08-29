@@ -113,20 +113,9 @@ namespace Api.Services.Quartz
 
 			WeatherJobKey = weatherNotificationsJob.Key;
 
-			//SimpleScheduleBuilder everyDaySchedule = SimpleScheduleBuilder.Create()
-			//	.WithIntervalInHours(24)
-			//	.RepeatForever()
-			//	.WithMisfireHandlingInstructionFireNow();
-
-			//ITrigger jobTrigger = TriggerBuilder.Create()
-			//	.WithIdentity(ScheduleConstants.WeatherNotificationsTriggerId, ScheduleConstants.WeatherNotificationsGroupName)
-			//	.StartAt(startDateTime)
-			//	.WithSchedule(everyDaySchedule)
-			//	.Build();
-
 			ITrigger jobTrigger = TriggerBuilder.Create()
 				.WithIdentity(ScheduleConstants.WeatherNotificationsTriggerId, ScheduleConstants.WeatherNotificationsGroupName)
-			    .WithSchedule(CronScheduleBuilder.DailyAtHourAndMinute(hour,minutes))				
+			    .WithSchedule(CronScheduleBuilder.DailyAtHourAndMinute(startDateTime.Hour, startDateTime.Minute))				
 				.Build();
 
 			await Scheduler.ScheduleJob(weatherNotificationsJob, jobTrigger);
