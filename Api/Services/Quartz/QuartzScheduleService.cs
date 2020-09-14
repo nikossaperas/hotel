@@ -75,15 +75,10 @@ namespace Api.Services.Quartz
 				.RequestRecovery(true)
 				.Build();
 
-			SimpleScheduleBuilder everyDaySchedule = SimpleScheduleBuilder.Create()
-				.WithIntervalInHours(24)
-				.RepeatForever()
-				.WithMisfireHandlingInstructionFireNow();
-
 			ITrigger jobTrigger = TriggerBuilder.Create()
 				.WithIdentity(ScheduleConstants.EventsNotificationsTriggerId, ScheduleConstants.EventsNotificationsGroupName)
 				.StartAt(startDateTime)
-				.WithSchedule(everyDaySchedule)
+				.WithSchedule(CronScheduleBuilder.DailyAtHourAndMinute(startDateTime.Hour, startDateTime.Minute))
 				.Build();
 
 			await Scheduler.ScheduleJob(eventsNotificationsJob, jobTrigger);
