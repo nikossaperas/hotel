@@ -1,19 +1,23 @@
 ﻿using System;
 using System.Threading.Tasks;
 using Api.Interfaces;
+using Framework.Helpers;
 using Framework.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
 
 namespace Api.Controllers
 {
 	public class HotelServicesController : ControllerBase
 	{
 		private IHotelServices HotelServices { get; set; }
+		private ILogger<HotelServicesController> Logger { get; set; }
 
-		public HotelServicesController(IHotelServices hotelServices)
+		public HotelServicesController(IHotelServices hotelServices, ILogger<HotelServicesController> logger)
 		{
 			this.HotelServices = hotelServices;
+			this.Logger = logger;
 		}
 
 		[Route("UpdateStatus/BasicService/{serviceType}/{requestKey}/{newStatus}/{partnerInstallationId}")]
@@ -40,11 +44,11 @@ namespace Api.Controllers
 		[Route("UpdateStatus/MealRequest/{requestKey}/{newStatus}/{partnerInstallationId}")]
 		[HttpGet]
 		[RequireHttps]
-		public async Task<IActionResult> UpdateMealRequestStatus(string requestKey, int newStatus,string partnerInstallationId)
+		public async Task<IActionResult> UpdateMealRequestStatus(string requestKey, int newStatus, string partnerInstallationId)
 		{
 			try
 			{
-				bool result = await this.HotelServices.UpdateServiceRequestStatus(nameof(MealRequest),requestKey, newStatus, partnerInstallationId, Request.Headers["FirebaseUserToken"]);
+				bool result = await this.HotelServices.UpdateServiceRequestStatus(nameof(MealRequest), requestKey, newStatus, partnerInstallationId, Request.Headers["FirebaseUserToken"]);
 				return result ? (IActionResult)Ok() : Problem();
 			}
 			catch (UnauthorizedAccessException)
@@ -70,6 +74,24 @@ namespace Api.Controllers
 			catch (UnauthorizedAccessException)
 			{
 				return StatusCode(StatusCodes.Status401Unauthorized);
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+
+
+		[HttpPost]
+		[Route("UpdateStatus/BaggageRequest")]
+		public IActionResult UpdateBaggageRequest([FromBody] BaggageRequest baggageRequest)
+		{
+			try
+			{
+				string currentDateTimeString = "baggageRequest Update on: " + Utils.GetGreeceLocalDateTime().ToString("dd/MM/yyyy HH:mm");
+				string baggageLocation = " baggage Lat:" + baggageRequest.BaggageLat + "baggage Lng:" + baggageRequest.BaggageLng; 
+				this.Logger.LogInformation(currentDateTimeString + baggageLocation);
+				return Ok();
 			}
 			catch (Exception)
 			{

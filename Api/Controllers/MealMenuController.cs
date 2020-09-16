@@ -32,7 +32,7 @@ namespace Api.Controllers
 
 		[HttpPost]
 		[Route("PostMealMenu")]
-		public async Task<IActionResult> Post(MealMenu mealMenu)
+		public async Task<IActionResult> Post([FromBody] MealMenu mealMenu)
 		{
 			try
 			{
@@ -48,7 +48,7 @@ namespace Api.Controllers
 
 		[HttpPost]
 		[Route("AddMealMenuItem")]		
-		public async Task<IActionResult> AddMealMenuItem(MealMenuItem newMenuItem)
+		public async Task<IActionResult> AddMealMenuItem([FromBody] MealMenuItem newMenuItem)
 		{
 			try
 			{
