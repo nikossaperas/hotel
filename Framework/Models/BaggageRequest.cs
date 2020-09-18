@@ -1,4 +1,5 @@
-﻿using Framework.Interfaces;
+﻿using Framework.Common;
+using Framework.Interfaces;
 
 namespace Framework.Models
 {
@@ -9,5 +10,6 @@ namespace Framework.Models
 		public string BaggageLat { get; set; }
 		public string BaggageLng { get; set; }
 		public int RoomNumber { get; set; }
+		public Enums.BaggageRequestStatus Status { get; set; }
 	}
 }

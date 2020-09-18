@@ -207,9 +207,26 @@ namespace Api.Services.HotelServices
 				this.Logger.LogError(ex, ex.Message);
 			}
 
-			//Add some business logic..
-
 			return results;
+		}
+
+		public async Task<IRequestModel> GetTodaysBaggageRequestForRoomNumber(string roomNumber)
+		{
+			BaggageRequest todaysBaggageRequest = null;
+			try
+			{
+				List<BaggageRequest> baggageRequests = (await GetServiceRequestsFromPropertyValue(typeof(BaggageRequest).Name, "RoomNumber", roomNumber)).ConvertAll(item=>item as BaggageRequest);
+				
+				todaysBaggageRequest = baggageRequests.FirstOrDefault(baggageRequest =>
+					Utils.GetDateFromUnixTimeMilliseconds(baggageRequest.RequestTime).Date ==
+					Utils.GetGreeceLocalDateTime().Date && baggageRequest.Status == Enums.BaggageRequestStatus.Accepted);
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex,ex.Message);
+			}
+
+			return todaysBaggageRequest;
 		}
 
 		private bool ShouldUpdateMealRequestStatus(int newStatus, int currentStatus)

@@ -82,7 +82,7 @@ namespace Api.Controllers
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
-		
+
 		[HttpPost]
 		[Route("UpdateStatus/BaggageRequest")]
 		public IActionResult UpdateBaggageRequest([FromBody] BaggageRequest baggageRequest)
@@ -91,7 +91,7 @@ namespace Api.Controllers
 			{
 				//TODO: Update the baggage Request with lat and long to firebase!
 				string currentDateTimeString = "baggageRequest Update on: " + Utils.GetGreeceLocalDateTime().ToString("dd/MM/yyyy HH:mm");
-				string baggageLocation = " baggage Lat:" + baggageRequest.BaggageLat + "baggage Lng:" + baggageRequest.BaggageLng; 
+				string baggageLocation = " baggage Lat:" + baggageRequest.BaggageLat + "baggage Lng:" + baggageRequest.BaggageLng;
 				this.Logger.LogInformation(currentDateTimeString + baggageLocation);
 				return Ok();
 			}
@@ -115,14 +115,13 @@ namespace Api.Controllers
 		{
 			try
 			{
-			   List<IRequestModel> result =	await this.HotelServices.GetServiceRequestsFromPropertyValue(typeof(BaggageRequest).Name, "RoomNumber",baggageRequest.RoomNumber.ToString());
-			   return new JsonResult(result);
+				IRequestModel result = await this.HotelServices.GetTodaysBaggageRequestForRoomNumber(baggageRequest.RoomNumber.ToString());
+				return new JsonResult(result);
 			}
 			catch (Exception)
 			{
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
-
 	}
 }
