@@ -82,6 +82,37 @@ namespace Api.Controllers
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
+		
+		[HttpPost]
+		[Route("GetBaggageRequestsForRoomNumber")]
+		public async Task<IActionResult> GetBaggageRequestsForRoomNumber([FromBody] BaggageRequest baggageRequest)
+		{
+			try
+			{
+				IRequestModel result = await this.HotelServices.GetTodaysBaggageRequestForRoomNumber(baggageRequest.RoomNumber.ToString());
+				return new JsonResult(result);
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+
+		[HttpPost]
+		[Route("CreateInProgressBaggageRequest")]
+		public async Task<IActionResult> CreateInProgressBaggageRequest([FromBody] InProgressBaggageRequest inProgressBaggageRequest)
+		{
+			try
+			{
+				bool result = await this.HotelServices.CreateInProgressRequest<InProgressBaggageRequest>(inProgressBaggageRequest);
+				return result ? (IActionResult)Ok() : Problem();
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+
 
 		[HttpPost]
 		[Route("UpdateStatus/BaggageRequest")]
@@ -107,21 +138,6 @@ namespace Api.Controllers
 		{
 			this.Logger.LogInformation(baggageRequest.Key);
 			return Ok();
-		}
-
-		[HttpPost]
-		[Route("GetBaggageRequestsForRoomNumber")]
-		public async Task<IActionResult> GetBaggageRequestsForRoomNumber([FromBody] BaggageRequest baggageRequest)
-		{
-			try
-			{
-				IRequestModel result = await this.HotelServices.GetTodaysBaggageRequestForRoomNumber(baggageRequest.RoomNumber.ToString());
-				return new JsonResult(result);
-			}
-			catch (Exception)
-			{
-				return StatusCode(StatusCodes.Status500InternalServerError);
-			}
 		}
 	}
 }

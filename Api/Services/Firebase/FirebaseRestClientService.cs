@@ -132,7 +132,7 @@ namespace Api.Services.Firebase
 			}
 		}
 
-		public async Task<T> GetCollectionItem<T>(string collectionPath) where T:IRequestModel
+		public async Task<T> GetCollectionItem<T>(string collectionPath) where T : IRequestModel
 		{
 			try
 			{
@@ -161,7 +161,7 @@ namespace Api.Services.Firebase
 					return new List<T>();
 
 				dynamic dynamicDataObjectList = JsonConvert.DeserializeObject<dynamic>(resultString);
-				
+
 				List<T> resultList = new List<T>();
 				foreach (var itemDynamic in dynamicDataObjectList)
 				{
@@ -177,7 +177,25 @@ namespace Api.Services.Firebase
 				this.Logger.LogError(ex, ex.Message);
 				throw;
 			}
-		} 
+		}
+
+		public async Task<bool> CreateCollectionItem<T>(string collectionPath, T collectionItem) where T : IRequestModel
+		{
+			try
+			{
+				string accessToken = await this.Credential.GetAccessTokenForRequestAsync();
+				return await this.HttpRequestService.PostAsync
+				(url: collectionPath,
+					jsonValue: JsonConvert.SerializeObject(collectionItem),
+					authenticationBearerToken: null,
+					accessToken: accessToken);
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+				throw;
+			}
+		}
 
 		public async Task<bool> EmptyCollection(string collectionUrlPath)
 		{

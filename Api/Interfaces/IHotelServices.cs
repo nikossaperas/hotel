@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using Framework.Interfaces;
+using Framework.Models;
 
 namespace Api.Interfaces
 {
@@ -12,5 +13,7 @@ namespace Api.Interfaces
 
 		Task<List<IRequestModel>> GetServiceRequestsFromPropertyValue(string hotelServiceType, string filterProperty,string filterValue);
 		Task<IRequestModel> GetTodaysBaggageRequestForRoomNumber(string roomNumber);
+
+		Task<bool> CreateInProgressRequest<T>(T baggageRequest) where T: IRequestModel;
 	}
 }

@@ -33,7 +33,7 @@ namespace Api.Services.Mailer
 
 					return await httpRequestService.PostAsync(this.ApiConfiguration.Settings.SendGridSettings.PostUrl,
 						mailJsonToSend,
-						this.ApiConfiguration.Settings.SendGridSettings.ApiKey);
+						authenticationBearerToken: this.ApiConfiguration.Settings.SendGridSettings.ApiKey);
 				}
 			}
 			catch (Exception ex)

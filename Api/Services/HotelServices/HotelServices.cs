@@ -229,6 +229,22 @@ namespace Api.Services.HotelServices
 			return todaysBaggageRequest;
 		}
 
+		public async Task<bool> CreateInProgressRequest<T>(T baggageRequest) where T : IRequestModel
+		{
+			bool result = false;
+			try
+			{
+				string collectionItemUrlPath = Utils.GetFirebaseCollectionPath<T>();
+				result = await this.FirebaseRestClientService.CreateCollectionItem<T>(collectionItemUrlPath,baggageRequest);
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex,ex.Message);
+			}
+
+			return result;
+		}
+
 		private bool ShouldUpdateMealRequestStatus(int newStatus, int currentStatus)
 		{
 			//From Received to Accepted 

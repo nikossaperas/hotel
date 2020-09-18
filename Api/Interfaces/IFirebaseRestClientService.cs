@@ -3,12 +3,14 @@ using Framework.Interfaces;
 using System.Threading.Tasks;
 
 namespace Api.Interfaces
-{	public interface IFirebaseRestClientService
+{
+	public interface IFirebaseRestClientService
 	{
 		Task<bool> EmptyCollection(string collectionUrlPath);
-		Task ClearBasicServiceRequests<T>() where T:IRequestModel;
 		Task<bool> UpdateCollectionItem(string collectionUrlPath, string jsonPatch);
+		Task ClearBasicServiceRequests<T>() where T : IRequestModel;
 		Task<T> GetCollectionItem<T>(string collectionPath) where T : IRequestModel;
 		Task<List<T>> GetCollectionItems<T>(string collectionPath) where T : IRequestModel;
+		Task<bool> CreateCollectionItem<T>(string collectionPath, T collectionItem) where T : IRequestModel;
 	}
 }
