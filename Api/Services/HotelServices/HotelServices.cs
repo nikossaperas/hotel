@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Api.Helpers.Concurrency;
@@ -210,23 +211,36 @@ namespace Api.Services.HotelServices
 			return results;
 		}
 
-		public async Task<IRequestModel> GetTodaysBaggageRequestForRoomNumber(string roomNumber)
+		public async Task<List<IRequestModel>> GetTodaysRequestsForRoomNumber<T>(string roomNumber) where T : IRequestModel
 		{
-			BaggageRequest todaysBaggageRequest = null;
+			List<IRequestModel> todaysBaggageRequests = new List<IRequestModel>();
 			try
 			{
-				List<BaggageRequest> baggageRequests = (await GetServiceRequestsFromPropertyValue(typeof(BaggageRequest).Name, "RoomNumber", roomNumber)).ConvertAll(item=>item as BaggageRequest);
-				
-				todaysBaggageRequest = baggageRequests.FirstOrDefault(baggageRequest =>
+				List<IRequestModel> baggageRequests = (await GetServiceRequestsFromPropertyValue(typeof(T).Name, "RoomNumber", roomNumber));
+
+				todaysBaggageRequests = baggageRequests.Where(baggageRequest =>
 					Utils.GetDateFromUnixTimeMilliseconds(baggageRequest.RequestTime).Date ==
-					Utils.GetGreeceLocalDateTime().Date && baggageRequest.Status == Enums.BaggageRequestStatus.Accepted);
+					Utils.GetGreeceLocalDateTime().Date).ToList();
 			}
 			catch (Exception ex)
 			{
 				this.Logger.LogError(ex,ex.Message);
 			}
 
-			return todaysBaggageRequest;
+			return todaysBaggageRequests;
+		}
+
+		public async Task<IRequestModel> GetTodaysAcceptedBaggageRequest(string roomNumber)
+		{
+			List<BaggageRequest> todaysBaggageRequests = (await GetTodaysRequestsForRoomNumber<BaggageRequest>(roomNumber)).ConvertAll(item=>item as BaggageRequest);
+
+			if (!todaysBaggageRequests.Any())
+				return null;
+
+			if(todaysBaggageRequests.Count(item=>item.Status == Enums.BaggageRequestStatus.Accepted)>1)
+				throw new InvalidDataException();
+
+			return todaysBaggageRequests.FirstOrDefault(item => item.Status == Enums.BaggageRequestStatus.Accepted);
 		}
 
 		public async Task<bool> CreateInProgressRequest<T>(T baggageRequest) where T : IRequestModel

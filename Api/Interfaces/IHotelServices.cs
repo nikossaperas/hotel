@@ -12,8 +12,11 @@ namespace Api.Interfaces
 		Task<bool> UpdateServiceRequestStatus(string hotelServiceType, string requestKey, int newStatus, string partnerInstallationId,string userFirebaseToken);
 
 		Task<List<IRequestModel>> GetServiceRequestsFromPropertyValue(string hotelServiceType, string filterProperty,string filterValue);
-		Task<IRequestModel> GetTodaysBaggageRequestForRoomNumber(string roomNumber);
+		
+		Task<List<IRequestModel>> GetTodaysRequestsForRoomNumber<T>(string roomNumber) where T : IRequestModel;
 
 		Task<bool> CreateInProgressRequest<T>(T baggageRequest) where T: IRequestModel;
+
+		Task<IRequestModel> GetTodaysAcceptedBaggageRequest(string roomNumber);
 	}
 }

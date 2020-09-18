@@ -89,7 +89,7 @@ namespace Api.Controllers
 		{
 			try
 			{
-				IRequestModel result = await this.HotelServices.GetTodaysBaggageRequestForRoomNumber(baggageRequest.RoomNumber.ToString());
+				IRequestModel result = await this.HotelServices.GetTodaysAcceptedBaggageRequest(baggageRequest.RoomNumber.ToString());
 				return new JsonResult(result);
 			}
 			catch (Exception)
@@ -115,8 +115,8 @@ namespace Api.Controllers
 
 
 		[HttpPost]
-		[Route("UpdateStatus/BaggageRequest")]
-		public IActionResult UpdateBaggageRequest([FromBody] BaggageRequest baggageRequest)
+		[Route("UpdateInProgressBaggageRequest")]
+		public IActionResult UpdateInProgressBaggageRequest([FromBody] InProgressBaggageRequest baggageRequest)
 		{
 			try
 			{
