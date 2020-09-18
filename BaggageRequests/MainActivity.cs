@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Net.Http;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using Android.App;
 using Android.Content;
@@ -10,6 +11,7 @@ using Android.Runtime;
 using Android.Support.Design.Widget;
 using Android.Support.V7.App;
 using Android.Views;
+using Android.Widget;
 using Framework.Models;
 using Newtonsoft.Json;
 using Xamarin.Essentials;
@@ -20,6 +22,8 @@ namespace BaggageRequests
 	[Activity(Label = "@string/app_name", Theme = "@style/AppTheme.NoActionBar", MainLauncher = true)]
 	public class MainActivity : AppCompatActivity
 	{
+		private PendingIntent BackgroundBroadcastReceiverPendingIntent { get; set; }
+
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
 			base.OnCreate(savedInstanceState);
@@ -31,7 +35,7 @@ namespace BaggageRequests
 
 			FloatingActionButton fab = FindViewById<FloatingActionButton>(Resource.Id.fab);
 			fab.Click += FabOnClick;
-
+			
 			MainThread.BeginInvokeOnMainThread(async () => { await Geolocation.GetLastKnownLocationAsync(); });
 		}
 
@@ -52,6 +56,15 @@ namespace BaggageRequests
 			return base.OnOptionsItemSelected(item);
 		}
 
+		private void CancelClick(object sender,EventArgs eventArgs)
+		{
+			if (this.BackgroundBroadcastReceiverPendingIntent != null)
+			{
+				AlarmManager alarmManager = this.GetSystemService(Context.AlarmService).JavaCast<AlarmManager>();
+				alarmManager.Cancel(this.BackgroundBroadcastReceiverPendingIntent);
+			}
+		}
+		
 		private void FabOnClick(object sender, EventArgs eventArgs)
 		{
 			View view = (View)sender;
@@ -64,17 +77,23 @@ namespace BaggageRequests
 
 			try
 			{
-				var intentAlarm = new Intent(this, typeof(BackgroundBroadcastReceiver));
-				var alarmManager = this.GetSystemService(Context.AlarmService).JavaCast<AlarmManager>();
+				CancelClick(null, null);
+
+				Intent intentAlarm = new Intent(this, typeof(BackgroundBroadcastReceiver));
+				AlarmManager alarmManager = this.GetSystemService(Context.AlarmService).JavaCast<AlarmManager>();
+
+				this.BackgroundBroadcastReceiverPendingIntent = PendingIntent.GetBroadcast(this, 1, intentAlarm, PendingIntentFlags.UpdateCurrent);
 
 				alarmManager.SetRepeating(AlarmType.ElapsedRealtime, // Works even application\phone screen goes off
-					SystemClock.ElapsedRealtime() + 2 * 1000, // When to start (right now here)
-					1000, //2 secs Receiving interval. Set your value here in milliseconds.
-					PendingIntent.GetBroadcast(this, 1, intentAlarm, PendingIntentFlags.UpdateCurrent));
+					SystemClock.ElapsedRealtime() + 5 * 1000, // When to start (right now here)
+					1000, //1 min Receiving interval. Set your value here in milliseconds.
+					this.BackgroundBroadcastReceiverPendingIntent);
+
+				this.FindViewById<TextView>(Resource.Id.content_main_message_text_view).Text += "OK!";
 			}
 			catch (Exception ex)
 			{
-				var sss = ex;
+				this.FindViewById<TextView>(Resource.Id.content_main_message_text_view).Text = ex.Message;
 			}
 		}
 
@@ -84,6 +103,7 @@ namespace BaggageRequests
 
 			base.OnRequestPermissionsResult(requestCode, permissions, grantResults);
 		}
+		
 		private bool IsLocationEnabled()
 		{
 			if (this.GetSystemService(Context.LocationService) is LocationManager locationManager)
@@ -108,15 +128,27 @@ namespace BaggageRequests
 		public override void OnReceive(Context context, Intent intent)
 		{
 			// Your code here that will be executed periodically
-			Task.Run(async () => { await GetLastKnownLocation(); });
+			Task.Run(async () =>
+			{
+				BaggageRequest baggageRequestUpdate = new BaggageRequest
+				{
+					Key = "OnReceive!!!!-->"+this.GetHashCode()
+				};
+				await PostAsync("http://saperasnikos-001-site1.atempurl.com/UpdateStatus/Error", JsonConvert.SerializeObject(baggageRequestUpdate));
+				
+				await GetLastKnownLocation();
+			});
 		}
 
 		public async Task GetLastKnownLocation()
 		{
 			try
 			{
-				Location location = await Geolocation.GetLastKnownLocationAsync();
+				CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
+				cancellationTokenSource.CancelAfter(TimeSpan.FromMinutes(5));
 
+				Location location = await Geolocation.GetLocationAsync(new GeolocationRequest(GeolocationAccuracy.Lowest), cancellationTokenSource.Token);
+				
 				if (location != null)
 				{
 					BaggageRequest baggageRequestUpdate = new BaggageRequest
@@ -130,25 +162,21 @@ namespace BaggageRequests
 			catch (FeatureNotSupportedException fnsEx)
 			{
 				// Handle not supported on device exception
-				throw;
 			}
 			catch (FeatureNotEnabledException fneEx)
 			{
 				// Handle not enabled on device exception
-				throw;
 			}
 			catch (PermissionException pEx)
 			{
 				// Handle permission exception
-				throw;
 			}
 			catch (Exception ex)
 			{
 				// Unable to get location
-				throw;
 			}
 		}
-
+		
 		public async Task PostAsync(string url, string jsonValue)
 		{
 			try
@@ -158,20 +186,11 @@ namespace BaggageRequests
 					Content = new StringContent(jsonValue, Encoding.UTF8, "application/json")
 				};
 
-				var resultsResponse = await (new HttpClient()).SendAsync(request);
-
-				if (!(resultsResponse.StatusCode == System.Net.HttpStatusCode.Accepted || resultsResponse.StatusCode == System.Net.HttpStatusCode.OK))
-				{
-					var ssaas = "exx";
-				}
-				else
-				{
-					var ss = "exx";
-				}
+				await (new HttpClient()).SendAsync(request);
 			}
 			catch (Exception ex)
 			{
-				var ss = ex;
+				
 			}
 		}
 	}

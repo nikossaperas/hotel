@@ -98,5 +98,13 @@ namespace Api.Controllers
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
+
+		[HttpPost]
+		[Route("UpdateStatus/Error")]
+		public IActionResult UpdateStatusError([FromBody] BaggageRequest baggageRequest)
+		{
+			this.Logger.LogInformation(baggageRequest.Key);
+			return Ok();
+		}
 	}
 }
