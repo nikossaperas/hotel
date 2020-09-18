@@ -1,4 +1,4 @@
-﻿using System;
+﻿using System.Collections.Generic;
 using Framework.Interfaces;
 using System.Threading.Tasks;
 
@@ -9,5 +9,6 @@ namespace Api.Interfaces
 		Task ClearBasicServiceRequests<T>() where T:IRequestModel;
 		Task<bool> UpdateCollectionItem(string collectionUrlPath, string jsonPatch);
 		Task<T> GetCollectionItem<T>(string collectionPath) where T : IRequestModel;
+		Task<List<T>> GetCollectionItems<T>(string collectionPath) where T : IRequestModel;
 	}
 }

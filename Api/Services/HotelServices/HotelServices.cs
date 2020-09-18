@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Api.Helpers.Concurrency;
 using Api.Interfaces;
@@ -179,6 +181,35 @@ namespace Api.Services.HotelServices
 			}
 
 			return result;
+		}
+
+		public async Task<List<IRequestModel>> GetServiceRequestsFromPropertyValue(string hotelServiceType, string filterProperty, string filterValue)
+		{
+			List<IRequestModel> results =  null;
+			try
+			{
+				switch (hotelServiceType)
+				{
+					case nameof(BaggageRequest):
+					{
+						string collectionItemUrlPath = Utils.GetFirebaseCollectionItemWithFilterPath<BaggageRequest>(filterProperty, filterValue);
+						results = (await this.FirebaseRestClientService.GetCollectionItems<BaggageRequest>(collectionItemUrlPath)).ToList<IRequestModel>();
+						break;
+					}
+					default:
+					{
+						return null;
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+			}
+
+			//Add some business logic..
+
+			return results;
 		}
 
 		private bool ShouldUpdateMealRequestStatus(int newStatus, int currentStatus)

@@ -1,7 +1,9 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using Api.Interfaces;
 using Framework.Helpers;
+using Framework.Interfaces;
 using Framework.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -80,14 +82,14 @@ namespace Api.Controllers
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
-
-
+		
 		[HttpPost]
 		[Route("UpdateStatus/BaggageRequest")]
 		public IActionResult UpdateBaggageRequest([FromBody] BaggageRequest baggageRequest)
 		{
 			try
 			{
+				//TODO: Update the baggage Request with lat and long to firebase!
 				string currentDateTimeString = "baggageRequest Update on: " + Utils.GetGreeceLocalDateTime().ToString("dd/MM/yyyy HH:mm");
 				string baggageLocation = " baggage Lat:" + baggageRequest.BaggageLat + "baggage Lng:" + baggageRequest.BaggageLng; 
 				this.Logger.LogInformation(currentDateTimeString + baggageLocation);
@@ -106,5 +108,21 @@ namespace Api.Controllers
 			this.Logger.LogInformation(baggageRequest.Key);
 			return Ok();
 		}
+
+		[HttpPost]
+		[Route("GetBaggageRequestsForRoomNumber")]
+		public async Task<IActionResult> GetBaggageRequestsForRoomNumber([FromBody] BaggageRequest baggageRequest)
+		{
+			try
+			{
+			   List<IRequestModel> result =	await this.HotelServices.GetServiceRequestsFromPropertyValue(typeof(BaggageRequest).Name, "RoomNumber",baggageRequest.RoomNumber.ToString());
+			   return new JsonResult(result);
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+
 	}
 }

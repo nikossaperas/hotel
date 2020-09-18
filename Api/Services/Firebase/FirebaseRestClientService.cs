@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Newtonsoft.Json.Linq;
 
 namespace Api.Services.Firebase
 {
@@ -147,6 +148,36 @@ namespace Api.Services.Firebase
 				throw;
 			}
 		}
+
+		public async Task<List<T>> GetCollectionItems<T>(string collectionPath) where T : IRequestModel
+		{
+			try
+			{
+				string accessToken = await this.Credential.GetAccessTokenForRequestAsync();
+
+				string resultString = await this.HttpRequestService.GetAsync(collectionPath, accessToken);
+
+				if (string.IsNullOrEmpty(resultString))
+					return new List<T>();
+
+				dynamic dynamicDataObjectList = JsonConvert.DeserializeObject<dynamic>(resultString);
+				
+				List<T> resultList = new List<T>();
+				foreach (var itemDynamic in dynamicDataObjectList)
+				{
+					var item = JsonConvert.DeserializeObject<T>(((JProperty)itemDynamic).Value.ToString());
+					item.Key = ((JProperty)itemDynamic).Name;
+					resultList.Add(item);
+				}
+
+				return resultList;
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+				throw;
+			}
+		} 
 
 		public async Task<bool> EmptyCollection(string collectionUrlPath)
 		{

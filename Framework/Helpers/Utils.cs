@@ -1,5 +1,6 @@
 ﻿using Framework.Interfaces;
 using System;
+using System.Net.NetworkInformation;
 
 namespace Framework.Helpers
 {
@@ -50,6 +51,14 @@ namespace Framework.Helpers
 			string collectionName = ToPlural(typeof(T).Name);
 
 			return $"https://{FirebaseApplicationName}/{collectionName}/{requestKey}.json?access_token=";
+		}
+
+		public static string GetFirebaseCollectionItemWithFilterPath<T>(string filterProperty,string filterValue) where T : IRequestModel
+		{
+			string collectionName = ToPlural(typeof(T).Name);
+
+			return $"https://{FirebaseApplicationName}/{collectionName}.json?orderBy=\"{filterProperty}\"&equalTo={filterValue}&access_token=";
+
 		}
 
 		public static string ToPlural(string baseString)
