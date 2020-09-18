@@ -10,6 +10,7 @@ using Framework.Helpers;
 using Framework.Interfaces;
 using Framework.Models;
 using Microsoft.Extensions.Logging;
+using Newtonsoft.Json;
 
 namespace Api.Services.HotelServices
 {
@@ -243,13 +244,19 @@ namespace Api.Services.HotelServices
 			return todaysBaggageRequests.FirstOrDefault(item => item.Status == Enums.BaggageRequestStatus.Accepted);
 		}
 
-		public async Task<bool> CreateInProgressRequest<T>(T baggageRequest) where T : IRequestModel
+		public async Task<string> CreateInProgressRequest<T>(T requestModel) where T : IRequestModel
 		{
-			bool result = false;
+			string result = null;
 			try
 			{
 				string collectionItemUrlPath = Utils.GetFirebaseCollectionPath<T>();
-				result = await this.FirebaseRestClientService.CreateCollectionItem<T>(collectionItemUrlPath,baggageRequest);
+
+				if (requestModel is IOptionalPropertiesSerializationModel optionalPropertiesSerializationModel)
+					optionalPropertiesSerializationModel.SkipBasicPropertiesSerialization = true;
+
+				string jsonString = JsonConvert.SerializeObject(requestModel);
+
+				result = await this.FirebaseRestClientService.CreateCollectionItem<T>(collectionItemUrlPath, jsonString);
 			}
 			catch (Exception ex)
 			{
@@ -257,6 +264,26 @@ namespace Api.Services.HotelServices
 			}
 
 			return result;
+		}
+
+		public async Task<bool> UpdateInProgressRequest<T>(T requestModel) where T: IRequestModel 
+		{
+			try
+			{
+				string collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<T>(requestModel.Key);
+
+				if (requestModel is IOptionalPropertiesSerializationModel optionalPropertiesSerializationModel)
+					optionalPropertiesSerializationModel.SkipBasicPropertiesSerialization = true;
+
+				string jsonString = JsonConvert.SerializeObject(requestModel);
+
+				return await this.FirebaseRestClientService.UpdateCollectionItem(collectionItemUrlPath, jsonString);
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex,ex.Message);
+				throw;
+			}
 		}
 
 		private bool ShouldUpdateMealRequestStatus(int newStatus, int currentStatus)

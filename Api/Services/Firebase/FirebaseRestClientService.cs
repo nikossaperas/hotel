@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Framework.Models;
 using Newtonsoft.Json.Linq;
 
 namespace Api.Services.Firebase
@@ -179,16 +180,19 @@ namespace Api.Services.Firebase
 			}
 		}
 
-		public async Task<bool> CreateCollectionItem<T>(string collectionPath, T collectionItem) where T : IRequestModel
+		public async Task<string> CreateCollectionItem<T>(string collectionPath, string jsonString) where T : IRequestModel
 		{
 			try
 			{
 				string accessToken = await this.Credential.GetAccessTokenForRequestAsync();
-				return await this.HttpRequestService.PostAsync
+				string keyObject = await this.HttpRequestService.PostAsync
 				(url: collectionPath,
-					jsonValue: JsonConvert.SerializeObject(collectionItem),
-					authenticationBearerToken: null,
+					jsonValue: jsonString,
 					accessToken: accessToken);
+
+				string key = (JsonConvert.DeserializeObject<FirebasePostResponseObject>(keyObject)).name;
+
+				return key;
 			}
 			catch (Exception ex)
 			{

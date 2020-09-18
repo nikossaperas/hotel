@@ -15,7 +15,9 @@ namespace Api.Interfaces
 		
 		Task<List<IRequestModel>> GetTodaysRequestsForRoomNumber<T>(string roomNumber) where T : IRequestModel;
 
-		Task<bool> CreateInProgressRequest<T>(T baggageRequest) where T: IRequestModel;
+		Task<string> CreateInProgressRequest<T>(T requestModel) where T: IRequestModel;
+
+		Task<bool> UpdateInProgressRequest<T>(T requestModel) where T : IRequestModel;
 
 		Task<IRequestModel> GetTodaysAcceptedBaggageRequest(string roomNumber);
 	}

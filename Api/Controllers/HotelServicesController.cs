@@ -1,8 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Threading.Tasks;
 using Api.Interfaces;
-using Framework.Helpers;
 using Framework.Interfaces;
 using Framework.Models;
 using Microsoft.AspNetCore.Http;
@@ -104,27 +102,23 @@ namespace Api.Controllers
 		{
 			try
 			{
-				bool result = await this.HotelServices.CreateInProgressRequest<InProgressBaggageRequest>(inProgressBaggageRequest);
-				return result ? (IActionResult)Ok() : Problem();
+				string result = await this.HotelServices.CreateInProgressRequest<InProgressBaggageRequest>(inProgressBaggageRequest);
+				return string.IsNullOrEmpty(result) ? Problem() : Ok(result);
 			}
 			catch (Exception)
 			{
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
-
-
+		
 		[HttpPost]
 		[Route("UpdateInProgressBaggageRequest")]
-		public IActionResult UpdateInProgressBaggageRequest([FromBody] InProgressBaggageRequest baggageRequest)
+		public async Task<IActionResult> UpdateInProgressBaggageRequest([FromBody] InProgressBaggageRequest baggageRequest)
 		{
 			try
 			{
-				//TODO: Update the baggage Request with lat and long to firebase!
-				string currentDateTimeString = "baggageRequest Update on: " + Utils.GetGreeceLocalDateTime().ToString("dd/MM/yyyy HH:mm");
-				string baggageLocation = " baggage Lat:" + baggageRequest.BaggageLat + "baggage Lng:" + baggageRequest.BaggageLng;
-				this.Logger.LogInformation(currentDateTimeString + baggageLocation);
-				return Ok();
+				bool result = await this.HotelServices.UpdateInProgressRequest<InProgressBaggageRequest>(baggageRequest);
+				return result ? (IActionResult)Ok() : Problem();
 			}
 			catch (Exception)
 			{
