@@ -177,6 +177,8 @@ namespace BaggageRequests
 			{
 				await Cancel();
 				StartButton.Text = "Start";
+				InProgressTextView.Visibility = ViewStates.Gone;
+				NumberPicker.Value = 0;
 			}
 			else
 			{
@@ -321,8 +323,17 @@ namespace BaggageRequests
 				CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
 				cancellationTokenSource.CancelAfter(TimeSpan.FromMinutes(5));
 
-				Location location = await Geolocation.GetLocationAsync(new GeolocationRequest(GeolocationAccuracy.Lowest), cancellationTokenSource.Token);
+				Task<Location> location1Task =  Geolocation.GetLocationAsync(new GeolocationRequest(GeolocationAccuracy.Lowest), cancellationTokenSource.Token);
+				Task<Location> location2Task =  Geolocation.GetLastKnownLocationAsync();
+				
+				await Task.WhenAny(location1Task, location2Task);
 
+				Location location = null;
+				if (location1Task.IsCompleted || location1Task.IsCanceled)
+					location = await location1Task;
+				if (location2Task.IsCompleted || location2Task.IsCanceled)
+				    location = await location2Task;
+				
 				if (location != null)
 				{
 					InProgressBaggageRequest baggageRequestUpdate = new InProgressBaggageRequest
