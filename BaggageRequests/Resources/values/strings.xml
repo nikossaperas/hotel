@@ -1,4 +1,8 @@
 <resources>
     <string name="app_name">Baggage Requests</string>
     <string name="action_settings">Settings</string>
+    <string name="start">Start</string>
+    <string name="room_number">Room Number</string>
+    <string name="main_title_message">Please ensure that there is an accepted Baggage Request made for the room number Entered below today!</string>
+    <string name="in_progress">In Progress!</string>
 </resources>

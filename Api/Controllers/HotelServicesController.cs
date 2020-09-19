@@ -82,8 +82,8 @@ namespace Api.Controllers
 		}
 		
 		[HttpPost]
-		[Route("GetBaggageRequestsForRoomNumber")]
-		public async Task<IActionResult> GetBaggageRequestsForRoomNumber([FromBody] BaggageRequest baggageRequest)
+		[Route("GetTodaysAcceptedBaggageRequestsForRoomNumber")]
+		public async Task<IActionResult> GetTodaysAcceptedBaggageRequestsForRoomNumber([FromBody] BaggageRequest baggageRequest)
 		{
 			try
 			{
@@ -127,10 +127,10 @@ namespace Api.Controllers
 		}
 
 		[HttpPost]
-		[Route("UpdateStatus/Error")]
-		public IActionResult UpdateStatusError([FromBody] BaggageRequest baggageRequest)
+		[Route("HotelServices/Error")]
+		public IActionResult UpdateStatusError([FromBody] ApiError error)
 		{
-			this.Logger.LogInformation(baggageRequest.Key);
+			this.Logger.LogInformation(error.Message);
 			return Ok();
 		}
 	}

@@ -6,6 +6,8 @@ namespace Framework.Helpers
 {
 	public static class Utils
 	{
+		public static int HotelRoomNumbers = 99;
+		public static string ApplicationDomainTemp = "saperasnikos-001-site1.atempurl.com"; //TODO: Use the one below!!!!
 		public static string ApplicationDomain = "www.ilianthoshouses.com";
 		public static string ApplicationMailerFrom = "ilianthoshouses@gmail.com";
 		public static string FirebaseApplicationName = "ilianthos-houses.firebaseio.com";
