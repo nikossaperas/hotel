@@ -33,7 +33,7 @@ namespace BaggageRequests
 		private RelativeLayout ParentRelativeLayout { get; set; }
 		private TextView InProgressTextView { get; set; }
 
-		private static int AutoCancelAfterMinutes = 5;//18 hours (1080 minutes)
+		private static int AutoCancelAfterMinutes = 1440;//24 hours (1440 minutes)
 
 		public static string InProgressKey = "InProgressKey";
 		public static string BaggageRequestKey = "BaggageRequestKey";
