@@ -163,6 +163,12 @@ namespace Api
 
 			app.UseStaticFiles(new StaticFileOptions
 			{
+				FileProvider = new PhysicalFileProvider(Path.Combine(env.ContentRootPath, @"ThemeForest")),
+				RequestPath = new PathString("/ThemeForest")
+			});
+
+			app.UseStaticFiles(new StaticFileOptions
+			{
 				FileProvider = new PhysicalFileProvider(Path.Combine(env.ContentRootPath, @"Images")),
 				RequestPath = new PathString("/Images")
 			});
