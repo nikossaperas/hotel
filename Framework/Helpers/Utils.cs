@@ -1,10 +1,13 @@
 ﻿using Framework.Interfaces;
 using System;
+using System.Net.NetworkInformation;
 
 namespace Framework.Helpers
 {
 	public static class Utils
 	{
+		public static int HotelRoomNumbers = 99;
+		public static string ApplicationDomainTemp = "saperasnikos-001-site1.atempurl.com"; //TODO: Use the one below!!!!
 		public static string ApplicationDomain = "www.ilianthoshouses.com";
 		public static string ApplicationMailerFrom = "ilianthoshouses@gmail.com";
 		public static string FirebaseApplicationName = "ilianthos-houses.firebaseio.com";
@@ -50,6 +53,14 @@ namespace Framework.Helpers
 			string collectionName = ToPlural(typeof(T).Name);
 
 			return $"https://{FirebaseApplicationName}/{collectionName}/{requestKey}.json?access_token=";
+		}
+
+		public static string GetFirebaseCollectionItemWithFilterPath<T>(string filterProperty,string filterValue) where T : IRequestModel
+		{
+			string collectionName = ToPlural(typeof(T).Name);
+
+			return $"https://{FirebaseApplicationName}/{collectionName}.json?orderBy=\"{filterProperty}\"&equalTo={filterValue}&access_token=";
+
 		}
 
 		public static string ToPlural(string baseString)

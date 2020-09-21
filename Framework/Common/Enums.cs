@@ -40,6 +40,13 @@
 			Unknown = -1,			
 		}
 
+		public enum BaggageRequestStatus
+		{
+			Received = 0, 
+			Accepted = 1,
+			Declined = 2,
+		}
+
 		public enum TransferRequestStatus
 		{
 			Received = 0,//Received the request

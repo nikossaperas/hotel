@@ -1,19 +1,23 @@
 ﻿using System;
 using System.Threading.Tasks;
 using Api.Interfaces;
+using Framework.Interfaces;
 using Framework.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
 
 namespace Api.Controllers
 {
 	public class HotelServicesController : ControllerBase
 	{
 		private IHotelServices HotelServices { get; set; }
+		private ILogger<HotelServicesController> Logger { get; set; }
 
-		public HotelServicesController(IHotelServices hotelServices)
+		public HotelServicesController(IHotelServices hotelServices, ILogger<HotelServicesController> logger)
 		{
 			this.HotelServices = hotelServices;
+			this.Logger = logger;
 		}
 
 		[Route("UpdateStatus/BasicService/{serviceType}/{requestKey}/{newStatus}/{partnerInstallationId}")]
@@ -40,11 +44,11 @@ namespace Api.Controllers
 		[Route("UpdateStatus/MealRequest/{requestKey}/{newStatus}/{partnerInstallationId}")]
 		[HttpGet]
 		[RequireHttps]
-		public async Task<IActionResult> UpdateMealRequestStatus(string requestKey, int newStatus,string partnerInstallationId)
+		public async Task<IActionResult> UpdateMealRequestStatus(string requestKey, int newStatus, string partnerInstallationId)
 		{
 			try
 			{
-				bool result = await this.HotelServices.UpdateServiceRequestStatus(nameof(MealRequest),requestKey, newStatus, partnerInstallationId, Request.Headers["FirebaseUserToken"]);
+				bool result = await this.HotelServices.UpdateServiceRequestStatus(nameof(MealRequest), requestKey, newStatus, partnerInstallationId, Request.Headers["FirebaseUserToken"]);
 				return result ? (IActionResult)Ok() : Problem();
 			}
 			catch (UnauthorizedAccessException)
@@ -75,6 +79,59 @@ namespace Api.Controllers
 			{
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
+		}
+		
+		[HttpPost]
+		[Route("GetTodaysAcceptedBaggageRequestsForRoomNumber")]
+		public async Task<IActionResult> GetTodaysAcceptedBaggageRequestsForRoomNumber([FromBody] BaggageRequest baggageRequest)
+		{
+			try
+			{
+				IRequestModel result = await this.HotelServices.GetTodaysAcceptedBaggageRequest(baggageRequest.RoomNumber.ToString());
+				return new JsonResult(result);
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+
+		[HttpPost]
+		[Route("CreateInProgressBaggageRequest")]
+		public async Task<IActionResult> CreateInProgressBaggageRequest([FromBody] InProgressBaggageRequest inProgressBaggageRequest)
+		{
+			try
+			{
+				string result = await this.HotelServices.CreateInProgressRequest<InProgressBaggageRequest>(inProgressBaggageRequest);
+				return string.IsNullOrEmpty(result) ? Problem() : Ok(result);
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+		
+		[HttpPost]
+		[Route("UpdateInProgressBaggageRequest")]
+		public async Task<IActionResult> UpdateInProgressBaggageRequest([FromBody] InProgressBaggageRequest baggageRequest)
+		{
+			try
+			{
+				bool result = await this.HotelServices.UpdateInProgressRequest<InProgressBaggageRequest>(baggageRequest);
+				return result ? (IActionResult)Ok() : Problem();
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+
+		[HttpPost]
+		[Route("HotelServices/Error")]
+		public IActionResult UpdateStatusError([FromBody] ApiError error)
+		{
+			this.Logger.LogInformation(error.Message);
+			return Ok();
 		}
 	}
 }

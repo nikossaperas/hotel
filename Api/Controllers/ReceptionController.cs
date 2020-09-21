@@ -1,14 +1,12 @@
 ﻿using System;
 using System.Linq;
 using System.Threading.Tasks;
-using Api.Configuration;
 using Api.Interfaces;
 using FluentValidation.Results;
 using Framework.Models.Administration.ReceptionRequest;
 using Framework.Models.Administration.ReceptionResponse;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Options;
 
 namespace Api.Controllers
 {

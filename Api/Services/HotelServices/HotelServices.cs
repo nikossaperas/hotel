@@ -1,4 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
 using Api.Helpers.Concurrency;
 using Api.Interfaces;
@@ -7,6 +10,7 @@ using Framework.Helpers;
 using Framework.Interfaces;
 using Framework.Models;
 using Microsoft.Extensions.Logging;
+using Newtonsoft.Json;
 
 namespace Api.Services.HotelServices
 {
@@ -179,6 +183,107 @@ namespace Api.Services.HotelServices
 			}
 
 			return result;
+		}
+
+		public async Task<List<IRequestModel>> GetServiceRequestsFromPropertyValue(string hotelServiceType, string filterProperty, string filterValue)
+		{
+			List<IRequestModel> results =  null;
+			try
+			{
+				switch (hotelServiceType)
+				{
+					case nameof(BaggageRequest):
+					{
+						string collectionItemUrlPath = Utils.GetFirebaseCollectionItemWithFilterPath<BaggageRequest>(filterProperty, filterValue);
+						results = (await this.FirebaseRestClientService.GetCollectionItems<BaggageRequest>(collectionItemUrlPath)).ToList<IRequestModel>();
+						break;
+					}
+					default:
+					{
+						return null;
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+			}
+
+			return results;
+		}
+
+		public async Task<List<IRequestModel>> GetTodaysRequestsForRoomNumber<T>(string roomNumber) where T : IRequestModel
+		{
+			List<IRequestModel> todaysBaggageRequests = new List<IRequestModel>();
+			try
+			{
+				List<IRequestModel> baggageRequests = (await GetServiceRequestsFromPropertyValue(typeof(T).Name, "RoomNumber", roomNumber));
+
+				todaysBaggageRequests = baggageRequests.Where(baggageRequest =>
+					Utils.GetDateFromUnixTimeMilliseconds(baggageRequest.RequestTime).Date ==
+					Utils.GetGreeceLocalDateTime().Date).ToList();
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex,ex.Message);
+			}
+
+			return todaysBaggageRequests;
+		}
+
+		public async Task<IRequestModel> GetTodaysAcceptedBaggageRequest(string roomNumber)
+		{
+			List<BaggageRequest> todaysBaggageRequests = (await GetTodaysRequestsForRoomNumber<BaggageRequest>(roomNumber)).ConvertAll(item=>item as BaggageRequest);
+
+			if (!todaysBaggageRequests.Any())
+				return null;
+
+			if(todaysBaggageRequests.Count(item=>item.Status == Enums.BaggageRequestStatus.Accepted)>1)
+				throw new InvalidDataException();
+
+			return todaysBaggageRequests.FirstOrDefault(item => item.Status == Enums.BaggageRequestStatus.Accepted);
+		}
+
+		public async Task<string> CreateInProgressRequest<T>(T requestModel) where T : IRequestModel
+		{
+			string result = null;
+			try
+			{
+				string collectionItemUrlPath = Utils.GetFirebaseCollectionPath<T>();
+
+				if (requestModel is IOptionalPropertiesSerializationModel optionalPropertiesSerializationModel)
+					optionalPropertiesSerializationModel.SkipBasicPropertiesSerialization = true;
+
+				string jsonString = JsonConvert.SerializeObject(requestModel);
+
+				result = await this.FirebaseRestClientService.CreateCollectionItem<T>(collectionItemUrlPath, jsonString);
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex,ex.Message);
+			}
+
+			return result;
+		}
+
+		public async Task<bool> UpdateInProgressRequest<T>(T requestModel) where T: IRequestModel 
+		{
+			try
+			{
+				string collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<T>(requestModel.Key);
+
+				if (requestModel is IOptionalPropertiesSerializationModel optionalPropertiesSerializationModel)
+					optionalPropertiesSerializationModel.SkipBasicPropertiesSerialization = true;
+
+				string jsonString = JsonConvert.SerializeObject(requestModel);
+
+				return await this.FirebaseRestClientService.UpdateCollectionItem(collectionItemUrlPath, jsonString);
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex,ex.Message);
+				throw;
+			}
 		}
 
 		private bool ShouldUpdateMealRequestStatus(int newStatus, int currentStatus)

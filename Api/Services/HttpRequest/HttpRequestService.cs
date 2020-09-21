@@ -110,20 +110,20 @@ namespace Api.Services.HttpRequest
 			return operationResult;
 		}
 
-		public async Task<bool> PostAsync(string url, string jsonValue, string authenticationBearerToken = null)
+		public async Task<bool> PostAsyncWithBearerToken(string url, string jsonValue, string authenticationBearerToken)
 		{
 			bool operationResult = false;
 
 			await this.PollyService.RetryControl<Exception>(async (context) =>
 			{
-				var request = new HttpRequestMessage(new HttpMethod(HTTPMethod.POST.ToString()), url);
+				HttpRequestMessage request = new HttpRequestMessage(new HttpMethod(HTTPMethod.POST.ToString()), url);
 
 				request.Content = new StringContent(jsonValue, Encoding.UTF8, "application/json");
 
 				if (!string.IsNullOrEmpty(authenticationBearerToken))
 					this.HttpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", authenticationBearerToken);
-
-				var resultsResponse = await this.HttpClient.SendAsync(request);
+				
+				HttpResponseMessage resultsResponse = await this.HttpClient.SendAsync(request);
 
 				if (!(resultsResponse.StatusCode == System.Net.HttpStatusCode.Accepted || resultsResponse.StatusCode == System.Net.HttpStatusCode.OK))
 				{
@@ -142,7 +142,35 @@ namespace Api.Services.HttpRequest
 			});
 
 			return operationResult;
+		}
 
+		public async Task<string> PostAsync(string url, string jsonValue,string accessToken = null)
+		{
+			string operationResult = null;
+
+			await this.PollyService.RetryControl<Exception>(async (context) =>
+			{
+				HttpRequestMessage request = new HttpRequestMessage(new HttpMethod(HTTPMethod.POST.ToString()), accessToken == null ? url : $"{url + accessToken}");
+
+				request.Content = new StringContent(jsonValue, Encoding.UTF8, "application/json");
+				
+				HttpResponseMessage resultsResponse = await this.HttpClient.SendAsync(request);
+
+				if (!(resultsResponse.StatusCode == System.Net.HttpStatusCode.Accepted || resultsResponse.StatusCode == System.Net.HttpStatusCode.OK))
+				{
+					this.Logger.LogError($"Post to failed - invalid Status Code - Result Status Code:{resultsResponse.StatusCode}");
+				}
+				else
+				{
+					operationResult = await resultsResponse.Content.ReadAsStringAsync();
+				}
+
+			}, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
+			{
+				return null;
+			});
+
+			return operationResult;
 		}
 	}
 
