@@ -17,10 +17,13 @@ image: mcr.microsoft.com/dotnet/core/sdk:3.1
 
 pipelines:
   custom:
-    beta_to_master_merge_build_and_push:      
+    beta_to_master_merge_build_and_push:
       - step:
          name: Merge beta to master
+         caches: 
+          - dotnetcore
          script:
+          - export MY_FLAG = false
           - apt-get update -y
           - apt-get install git -y
           - mkdir repos
@@ -30,17 +33,13 @@ pipelines:
           - git config --local user.email nikossaperas@gmail.com
           - git config --local user.name nikossaperas
           - git checkout master          
-          - git merge origin/beta 
-      - step: 
-          name: Build Api project
-          caches: 
-          - dotnetcore
-          script:
+          - git merge origin/beta          
           - dotnet build Api/Api.csproj
-      - step:
-         name: Push to master
-         script:
-          - git push      
+          - export MY_FLAG = true
+          - |
+           if [ "$MYFLAG" = true ]; then
+            - git push
+           fi  
   branches:
     develop:
       - step:
