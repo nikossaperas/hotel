@@ -8,11 +8,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Framework.Common;
 
 namespace Api.Services.Weather
 {
-	
-
 	public class WeatherService : IWeatherService
 	{
 		private static string[] ValidWindDirections = new[] { "n", "nnw","nw", "w", "ssw","sw" ,"s", "sse","se" ,"e", "nne","ne" };
@@ -22,24 +21,31 @@ namespace Api.Services.Weather
 
 		private IAzureNotificationsService AzureNotificationsService { get; set; }
 
-		public WeatherService(IAzureNotificationsService azureNotificationsService, IOptionsSnapshot<ApiConfiguration> applicationConfiguration, ILogger<WeatherService> logger)
+		private INotificationsService NotificationsService { get; set; }
+
+		public WeatherService(IAzureNotificationsService azureNotificationsService, INotificationsService notificationsService, IOptionsSnapshot<ApiConfiguration> applicationConfiguration, ILogger<WeatherService> logger)
 		{
 			ApiConfiguration = applicationConfiguration.Value;
 			Logger = logger;
 			AzureNotificationsService = azureNotificationsService;
+			NotificationsService = notificationsService;
 		}
 
 		public async Task NotifyForTodaysWeather()
 		{
 			try
 			{
+				bool isWeatherNotificationSentToday = await this.NotificationsService.NotificationExists(Utils.GetGreeceLocalDateTime().Date,Enums.NotificationType.Weather);
+				if (isWeatherNotificationSentToday)
+					return;
+
 				string todayNotificationMessage = GetTodaysNotificationMessage("https://freemeteo.gr/kairos/mukonos/oriaia-provlepsi/simera/?gid=257056&language=greek&country=greece", out string windDirection);
 
 				if (string.IsNullOrEmpty(todayNotificationMessage))
 					return;
 
-				string todayTemperature = GetTemprature("https://freemeteo.gr/kairos/mukonos/oriaia-provlepsi/simera/?gid=257056&language=greek&country=greece");
-				string tomorrowsTemperature = GetTemprature("https://freemeteo.gr/kairos/mukonos/oriaia-provlepsi/aurio/?gid=257056&language=greek&country=greece");
+				string todayTemperature = GetTemperature("https://freemeteo.gr/kairos/mukonos/oriaia-provlepsi/simera/?gid=257056&language=greek&country=greece");
+				string tomorrowsTemperature = GetTemperature("https://freemeteo.gr/kairos/mukonos/oriaia-provlepsi/aurio/?gid=257056&language=greek&country=greece");
 				string dayTwoTemperature = GetNextDayTemperature("https://freemeteo.gr/kairos/mukonos/imerisia-provlepsi/day2/?gid=257056&language=greek&country=greece");
 				string dayThreeTemperature = GetNextDayTemperature("https://freemeteo.gr/kairos/mukonos/imerisia-provlepsi/day3/?gid=257056&language=greek&country=greece");
 				string dayFourTemperature = GetNextDayTemperature("https://freemeteo.gr/kairos/mukonos/imerisia-provlepsi/day4/?gid=257056&language=greek&country=greece");
@@ -53,8 +59,10 @@ namespace Api.Services.Weather
 
 				string data = $"{weekTemperaturesString}${windDirection}${notificationDate}";
 
+				await this.NotificationsService.SaveNotification(Utils.GetGreeceLocalDateTime().Date, Enums.NotificationType.Weather);
+
 				//Sending tag null to include everyone!
-				this.Logger.LogInformation($"Sending wether notification on {Utils.GetGreeceLocalDateTime():dd/MM/yyyy HH:mm} to everyone");
+				this.Logger.LogInformation($"Sending weather notification on {Utils.GetGreeceLocalDateTime():dd/MM/yyyy HH:mm} to everyone");
 
 				await this.AzureNotificationsService.SendWeatherNotification(this.ApiConfiguration.Settings.NotificationResources.NotificationFrom, todayNotificationMessage, data, null);
 			}
@@ -73,24 +81,24 @@ namespace Api.Services.Weather
 
 			HtmlNode wrapperNode = document.DocumentNode.SelectSingleNode("//div[@class ='today clearfix']");
 			HtmlNode tempColumn = wrapperNode.SelectNodes("a")?.ElementAtOrDefault(2);//Second Row is the temperature row
-			HtmlNode TemperatureSpanForTwelveOClock = tempColumn?.SelectNodes("span")?.ElementAtOrDefault(2).SelectSingleNode("strong");
+			HtmlNode temperatureSpanForTwelveOClock = tempColumn?.SelectNodes("span")?.ElementAtOrDefault(2)?.SelectSingleNode("strong");
 
-			var dayTwoTemperature = TemperatureSpanForTwelveOClock.InnerText.Replace("°C", "").Trim(); ;
+			var dayTwoTemperature = temperatureSpanForTwelveOClock?.InnerText.Replace("°C", "").Trim();
 
 			return dayTwoTemperature;
 		}
 
-		private string GetTemprature(string weatherLink)
+		private string GetTemperature(string weatherLink)
 		{
 			HtmlWeb web = new HtmlWeb();
 			HtmlDocument document = web.Load(weatherLink);
 
 			HtmlNode wrapperNode = document.DocumentNode.SelectSingleNode("//div[@class ='today table']");
 			HtmlNode tablebody = wrapperNode?.SelectSingleNode("//table/tbody");
-			HtmlNode windRow = tablebody.SelectNodes("tr")?.ElementAtOrDefault(2);//Second Row is the temperature row
-			HtmlNode TemperatureTableCellForTwelveOClock = windRow?.SelectNodes("td")?.ElementAtOrDefault(3); //Third column is the wind for 12:00 o clock
+			HtmlNode windRow = tablebody?.SelectNodes("tr")?.ElementAtOrDefault(2);//Second Row is the temperature row
+			HtmlNode temperatureTableCellForTwelveOClock = windRow?.SelectNodes("td")?.ElementAtOrDefault(3); //Third column is the wind for 12:00 o clock
 
-			string temperature = TemperatureTableCellForTwelveOClock?.InnerText?.Replace("°C", "").Trim();
+			string temperature = temperatureTableCellForTwelveOClock?.InnerText?.Replace("°C", "").Trim();
 
 			if (!int.TryParse(temperature, out int temperatureValue))
 				return null;
@@ -105,14 +113,14 @@ namespace Api.Services.Weather
 
 			HtmlNode wrapperNode = document.DocumentNode.SelectSingleNode("//div[@class ='today table']");
 			HtmlNode tablebody = wrapperNode?.SelectSingleNode("//table/tbody");
-			HtmlNode windRow = tablebody.SelectNodes("tr")?.ElementAtOrDefault(4);//Fifth Row is the wind row
-			HtmlNode WindTableCellForTwelveOClock = windRow?.SelectNodes("td")?.ElementAtOrDefault(3); //Third column is the wind for 12:00 o clock
+			HtmlNode windRow = tablebody?.SelectNodes("tr")?.ElementAtOrDefault(4);//Fifth Row is the wind row
+			HtmlNode windTableCellForTwelveOClock = windRow?.SelectNodes("td")?.ElementAtOrDefault(3); //Third column is the wind for 12:00 o clock
 
-			string bofor = WindTableCellForTwelveOClock?.InnerText?.Split('°').Last().Replace("Bf", "").Trim();
+			string bofor = windTableCellForTwelveOClock?.InnerText?.Split('°').Last().Replace("Bf", "").Trim();
 
-			HtmlNode WindDirectionNode = WindTableCellForTwelveOClock?.SelectSingleNode("span");
-
-			windDirection = WindDirectionNode.Attributes.FirstOrDefault(a => a.Name == "class")?.Value?.Split(' ')?.LastOrDefault();
+			HtmlNode windDirectionNode = windTableCellForTwelveOClock?.SelectSingleNode("span");
+			 
+			windDirection = windDirectionNode?.Attributes?.FirstOrDefault(a => a.Name == "class")?.Value?.Split(' ')?.LastOrDefault();
 
 			if ((!int.TryParse(bofor, out int boforValue)) || boforValue == 0 || !ValidWindDirections.Contains(windDirection))
 				return null;

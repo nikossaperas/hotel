@@ -1,5 +1,5 @@
 ﻿.platfromSelector {
-	background-image: url('http://www.ilianthoshouses.com/Images/General/PlatformSelector_XLarge.jpg');
+	background-image: url('/Images/General/PlatformSelector_XLarge.jpg');
 	background-repeat: no-repeat !important;
 	background-attachment: fixed !important;
 	background-size: cover !important;
@@ -11,20 +11,29 @@
 	overflow: hidden;
 }
 
-@@media only screen and (max-width:640px) {
+.center-screen {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	min-height: 100vh;
+}
+
+@media only screen and (max-width:640px) {
 	 .platfromSelector {
-		 background-image: url('http://www.ilianthoshouses.com/Images/General/PlatformSelector_Small.jpg');
+		 background-image: url('/Images/General/PlatformSelector_Small.jpg');
 	 }
  }
 
-@@media only screen and (max-width:1280px) {
+@media only screen and (max-width:1280px) {
 	 .platfromSelector {
-		 background-image: url('http://www.ilianthoshouses.com/Images/General/PlatformSelector_Medium.jpg');
+		 background-image: url('/Images/General/PlatformSelector_Medium.jpg');
 	 }
  }
 
-@@media only screen and (max-width:1920px) {
+@media only screen and (max-width:1920px) {
 	 .platfromSelector {
-		 background-image: url('http://www.ilianthoshouses.com/Images/General/PlatformSelector_Large.jpg');
+		 background-image: url('/Images/General/PlatformSelector_Large.jpg');
 	 }
  }

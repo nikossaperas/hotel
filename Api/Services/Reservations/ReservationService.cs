@@ -16,6 +16,7 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using ZXing;
 using ZXing.QrCode;
+using ZXing.Rendering;
 
 namespace Api.Services.Reservations
 {
@@ -36,26 +37,32 @@ namespace Api.Services.Reservations
 			this.ApiConfiguration = configuration.Value;
 		}
 
-		public async Task<string> GetReservationCode(Reservation reservationRequest)
+		public async Task<CreateReservationResponse> GetReservationCode(CreateReservationRequest reservationRequest)
 		{
 			try
 			{
+				Reservation reservation = new Reservation
+				{
+					CheckInDate = reservationRequest.CheckInDate,
+					CheckOutDate = reservationRequest.CheckOutDate,
+					RoomNumber =  reservationRequest.RoomNumber,
+					EMail = reservationRequest.EMail
+				};
+
 				string reservationCode = this.KeyGenerator.GetUniqueId();
 
 				//Adding dash en every 6 chars								
 				reservationCode = Regex.Replace(reservationCode, ".{6}(?!$)", "$0-");
 
-				reservationRequest.ReservationCode = reservationCode;
-
+				reservation.ReservationCode = reservationCode;
+				
 				GenerateQRCode(reservationCode);
 
-				await AddReservationCode(reservationRequest);
+				await AddReservationCode(reservation);
 
 				if (!string.IsNullOrEmpty(reservationRequest.EMail))
 				{
-					string htmlQRCode = string.Format("<html><head></head><body style='width: 100%; text-align: center'><p style='color: black'>{0}</p><br/><img src ='{1}' alt = 'Ilianthos Houses - Mykonos' width = '35%' height = '35%'></body></html>", 
-						string.Format("Your Reservation Code for using our services is:{0}.<br/> Alternatively you can scan the QR code below.", reservationCode),
-						string.Format("http://{0}/Images/QRImages/{1}.png",Utils.ApplicationDomain,reservationCode));
+					string htmlQRCode = $"<html><head></head><body style='width: 100%; text-align: center'><p style='color: black'>Your Reservation Code for using our services is:{reservationCode}.<br/> Alternatively you can scan the QR code below.</p><br/><img src ='/Images/QRCodes/{reservationCode}.png' alt = '" + Helpers.Constants.HotelName  + "' width = '35%' height = '35%'></body></html>";
 
 					_ = Task.Run(async () =>
 					{
@@ -63,7 +70,7 @@ namespace Api.Services.Reservations
 					});
 				}
 
-				return reservationCode;
+				return new CreateReservationResponse { Success = true, ErrorMessage = string.Empty, ReservationCode = reservationCode };
 			}
 			catch (Exception ex)
 			{
@@ -72,7 +79,7 @@ namespace Api.Services.Reservations
 			}
 		}
 
-		private async Task AddReservationCode(Reservation reservationRequest)
+		private async Task AddReservationCode(Reservation reservation)
 		{
 			using (var connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
 			{
@@ -83,7 +90,7 @@ namespace Api.Services.Reservations
 					(ReservationCode,Email,RoomNumber,CheckInDate,CheckOutDate,InstallationId)
 					VALUES (@ReservationCode,@Email,@RoomNumber,@CheckInDate,@CheckOutDate,@InstallationId);";
 
-				await connection.ExecuteAsync(sqlStatement, reservationRequest);
+				await connection.ExecuteAsync(sqlStatement, reservation);
 			}
 		}
 
@@ -102,7 +109,7 @@ namespace Api.Services.Reservations
 			}
 		}
 
-		private async Task<Reservation> GetReservation(string reservationCode)
+		public async Task<Reservation> GetReservation(string reservationCode)
 		{
 			Reservation reservation = null;
 
@@ -131,20 +138,18 @@ namespace Api.Services.Reservations
 				Height = 250,
 			};
 
-			var qr = new BarcodeWriterPixelData();
-			qr.Options = options;
-			qr.Format = BarcodeFormat.QR_CODE;
+			BarcodeWriterPixelData qr = new BarcodeWriterPixelData {Options = options, Format = BarcodeFormat.QR_CODE};
 
-			var qrCodeUrlText = Utils.GetPlatformSelectorPath(reservationId);
+			string qrCodeUrlText = Utils.GetPlatformSelectorPath(reservationId);
 
-			var pixelData = qr.Write(qrCodeUrlText);
+			PixelData pixelData = qr.Write(qrCodeUrlText);
 
-			using (var bitmap = new Bitmap(pixelData.Width, pixelData.Height, PixelFormat.Format32bppRgb))
+			using (Bitmap bitmap = new Bitmap(pixelData.Width, pixelData.Height, PixelFormat.Format32bppRgb))
 			{
 				using (var ms = new MemoryStream())
 				{
 					// lock the data area for fast access
-					var bitmapData = bitmap.LockBits(new Rectangle(0, 0, pixelData.Width, pixelData.Height), ImageLockMode.WriteOnly, PixelFormat.Format32bppRgb);
+					BitmapData bitmapData = bitmap.LockBits(new Rectangle(0, 0, pixelData.Width, pixelData.Height), ImageLockMode.WriteOnly, PixelFormat.Format32bppRgb);
 					try
 					{
 						// we assume that the row stride of the bitmap is aligned to 4 byte multiplied by the width of the image
@@ -160,7 +165,7 @@ namespace Api.Services.Reservations
 					string contentRootPath = this.WebHostEnvironment.ContentRootPath;
 					string pathToQRCodes = contentRootPath + "\\Images\\QRCodes";
 
-					var QRCodesfilepath = pathToQRCodes + $"\\{reservationId}.png";
+					string QRCodesfilepath = pathToQRCodes + $"\\{reservationId}.png";
 					bitmap.Save(QRCodesfilepath, ImageFormat.Png);
 				}
 			}
@@ -177,7 +182,7 @@ namespace Api.Services.Reservations
 
 			Authorization authorizationModel = new Authorization
 			{
-				ServerAPIToken = this.ApiConfiguration.Settings.ApiSettings.ServerAPIToken,
+				ServerAPIToken = this.ApiConfiguration.Settings.ApiSettings.ServerApiToken,
 				FirebaseUserEmail = this.ApiConfiguration.Settings.FirebaseSettings.AuthEmail,
 				FirebaseUserPassword = this.ApiConfiguration.Settings.FirebaseSettings.AuthPassword,
 				StripePublicToken = this.ApiConfiguration.Settings.StripeSettings.StripePublicToken,

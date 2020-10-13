@@ -1,0 +1,34 @@
+﻿using System;
+using Framework.Helpers;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
+
+namespace Api.Controllers
+{
+	public class PingController: ControllerBase
+	{
+		private ILogger<PingController> Logger { get; set; }
+
+		public PingController(ILogger<PingController> logger)
+		{
+			this.Logger = logger;
+		}
+
+		[HttpGet]
+		[Route("Ping")]
+		public IActionResult Ping()
+		{
+			try
+			{
+				string currentDateTimeString = "Ping on: " + Utils.GetGreeceLocalDateTime().ToString("dd/MM/yyyy HH:mm");
+				this.Logger.LogInformation(currentDateTimeString);
+				return Ok(currentDateTimeString);
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+	}
+}

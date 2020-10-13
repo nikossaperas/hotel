@@ -18,7 +18,7 @@ namespace Api.Controllers
 
 		[HttpPost]
 		[Route("Book/SubmitForAvailiability")]
-		public async Task<IActionResult> RequestAvailiability(AvailiabilityRequest model)
+		public async Task<IActionResult> RequestAvailability([FromBody] AvailiabilityRequest model)
 		{
 			try
 			{
@@ -34,7 +34,7 @@ namespace Api.Controllers
 
 		[HttpPost]
 		[Route("Book/SubmitForReservationRequest")]
-		public async Task<IActionResult> RequestReservation(ReservationRequest model)
+		public async Task<IActionResult> RequestReservation([FromBody] ReservationRequest model)
 		{
 			try
 			{

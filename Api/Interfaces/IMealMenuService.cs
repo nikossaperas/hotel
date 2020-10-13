@@ -1,9 +1,12 @@
-﻿namespace Api.Interfaces
+﻿using System.Threading.Tasks;
+
+namespace Api.Interfaces
 {
 	public interface IMealMenuService
 	{
-		void Start();
-
+		Task Start();
+		Task Update(Framework.Models.MealMenu model);
 		Framework.Models.MealMenu GetMealMenu();
+		Task AddMealMenuItem(Framework.Models.MealMenuItem mealMenuItem);
 	}
 }

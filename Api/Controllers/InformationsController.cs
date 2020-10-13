@@ -5,13 +5,13 @@ using System;
 
 namespace Api.Controllers
 {
-	public class InformationsController : ControllerBase
+	public class InformationController : ControllerBase
 	{
-		public IInformationsService InformationsService { get; set; }
+		public IInformationService InformationService { get; set; }
 
-		public InformationsController(IInformationsService informationsService)
+		public InformationController(IInformationService informationService)
 		{
-			this.InformationsService = informationsService;
+			this.InformationService = informationService;
 		}
 
 		[HttpGet]
@@ -21,7 +21,7 @@ namespace Api.Controllers
 		{
 			try
 			{
-				return new JsonResult(this.InformationsService.GetRestaurantItems());
+				return new JsonResult(this.InformationService.GetRestaurantItems());
 			}
 			catch (Exception)
 			{
@@ -36,7 +36,7 @@ namespace Api.Controllers
 		{
 			try
 			{
-				return new JsonResult(this.InformationsService.GetMuseumItems());
+				return new JsonResult(this.InformationService.GetMuseumItems());
 			}
 			catch (Exception)
 			{
@@ -51,7 +51,7 @@ namespace Api.Controllers
 		{
 			try
 			{
-				return new JsonResult(this.InformationsService.GetSouvenirItems());
+				return new JsonResult(this.InformationService.GetSouvenirItems());
 			}
 			catch (Exception)
 			{
@@ -66,7 +66,7 @@ namespace Api.Controllers
 		{
 			try
 			{
-				return new JsonResult(this.InformationsService.GetTransportationItems());
+				return new JsonResult(this.InformationService.GetTransportationItems());
 			}
 			catch (Exception)
 			{

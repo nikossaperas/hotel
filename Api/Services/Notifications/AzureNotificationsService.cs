@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using Api.Configuration;
 using Api.Interfaces;
@@ -93,13 +94,19 @@ namespace Api.Services.Notifications
 			// iOS
 			try
 			{
-				var alert = "{\"aps\":{" +
-							"\"content-available\":1," +
-							"\"eventId\":" + -99 + "," +
-							"\"data\":\"" + data + "\"," +
-							"\"alert\":\"" + message + "\"}}";
 
-				var iosResult = await this.Hub.SendAppleNativeNotificationAsync(alert, tag);
+				var alert = "{\"aps\":{" +
+				            "\"content-available\":1," +
+				            "\"eventId\":" + -99 + "," +
+				            "\"data\":\"" + data + "\"," +
+				            "\"alert\":\"" + message + "\"}}";
+
+				//Weather Notifications with the same apns-collapse-id will be collapse into the latest notification - Not working!
+				var apnsHeaders = new Dictionary<string, string> {{"apns-collapse-id", "-99"}};
+
+				var notification = new AppleNotification(alert, apnsHeaders);
+
+				var iosResult = await this.Hub.SendNotificationAsync(notification, tag);
 
 				if (iosResult != null)
 				{

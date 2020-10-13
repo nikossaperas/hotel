@@ -1,0 +1,64 @@
+﻿using System;
+using System.Linq;
+using System.Threading.Tasks;
+using Api.Interfaces;
+using FluentValidation.Results;
+using Framework.Models.Administration.ReceptionRequest;
+using Framework.Models.Administration.ReceptionResponse;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Api.Controllers
+{
+	[Route("[controller]")]
+	public class ReceptionController : Controller
+	{
+		private IIdentityService IdentityService { get; set; }
+		
+		public ReceptionController(IIdentityService identityService)
+		{
+			this.IdentityService = identityService;
+		}
+
+		[HttpGet]
+		[Route("LogIn")]
+		//[RequireHttps]
+		public IActionResult LogIn()
+		{
+			return View();
+		}
+
+		[HttpPost]
+		[Route("RequestLogIn")]
+		//[RequireHttps]
+		public async Task<IActionResult> LogIn([FromBody] ReceptionLogInRequest logInRequest)
+		{
+			try
+			{
+				ReceptionLogInRequestValidator validator = new ReceptionLogInRequestValidator();
+				ValidationResult validationResult = validator.Validate(logInRequest);
+
+				if (validationResult.Errors.Any())
+				{
+					ReceptionLogInResponse loginResult = new ReceptionLogInResponse
+					{
+						Success = false,
+						LogInId = string.Empty,
+						ErrorMessage = validationResult.Errors.First().ErrorMessage
+					};
+
+					return Json(loginResult);
+				}
+				else
+				{
+					ReceptionLogInResponse loginResult = await this.IdentityService.Login(logInRequest.Email, logInRequest.Password);
+					return Json(loginResult);
+				}
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+	}
+}

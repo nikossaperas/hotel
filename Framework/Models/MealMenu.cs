@@ -13,10 +13,10 @@ namespace Framework.Models
         public string Id { get; set; }
         public string Name { get; set; }
         public int Order { get; set; }
-        public List<MealMenuItemModel> CategoryItems { get; set; }
+        public List<MealMenuItem> CategoryItems { get; set; }
     }
 
-    public class MealMenuItemModel
+    public class MealMenuItem
     {
         public string Id { get; set; }
 

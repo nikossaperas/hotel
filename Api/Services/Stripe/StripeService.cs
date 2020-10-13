@@ -1,11 +1,18 @@
-﻿using Api.Interfaces;
+﻿using System;
+using Api.Interfaces;
 using Framework.Helpers;
-using Framework.Interfaces;
 using Microsoft.Extensions.Logging;
-using Newtonsoft.Json;
 using System.Collections.Generic;
-using System.Security.Authentication;
 using System.Threading.Tasks;
+using Framework.Models;
+using Stripe;
+using System.Globalization;
+using Api.Helpers;
+using Api.Configuration;
+using Microsoft.Extensions.Options;
+using Framework.Models.Stripe;
+using Framework.Common;
+using Newtonsoft.Json;
 
 namespace Api.Services.Stripe
 {
@@ -13,37 +20,308 @@ namespace Api.Services.Stripe
 	{
 		private IFirebaseAuthService FirebaseAuthService { get; set; }
 		private IHttpRequestService HttpRequestService { get; set; }
+		private IFirebaseRestClientService FirebaseRestClientService { get; set; }
 		private ILogger<StripeService> Logger { get; set; }
+		private IReservationService ReservationService { get; set; }
+		private ApiConfiguration ApiConfiguration { get; set; }
+		private IPollyService PollyService { get; set; }
+		private IInMemoryCache<PaymentRequest> StripeCache { get; set; }
+		private IMailerService Mailer { get; set; }
 
-		public StripeService(IFirebaseAuthService firebaseAuthService, IHttpRequestService httpRequestService,ILogger<StripeService> logger)
+		public StripeService(IMailerService mailer, IInMemoryCache<PaymentRequest> stripeCache, IPollyService pollyService, IOptionsSnapshot<ApiConfiguration> apiConfiguration, IReservationService reservationService, IFirebaseAuthService firebaseAuthService, IFirebaseRestClientService firebaseRestClientService, IHttpRequestService httpRequestService, ILogger<StripeService> logger)
 		{
 			this.FirebaseAuthService = firebaseAuthService;
 			this.HttpRequestService = httpRequestService;
+			this.FirebaseRestClientService = firebaseRestClientService;
+			this.ReservationService = reservationService;
+			this.ApiConfiguration = apiConfiguration.Value;
+			this.PollyService = pollyService;
+			this.StripeCache = stripeCache;
+			this.Mailer = mailer;
 			this.Logger = logger;
 		}
 
-		public async Task<bool> SubmitPayment(string requestKey, string requestType, string installationId, string paymentId,string userfirebasetoken)
+		public async Task<bool> SubmitPayment(string requestKey, string requestType, string installationId, string paymentId, string userFirebaseToken)
 		{
-			bool firebaseAuthorized = await this.FirebaseAuthService.VerifyFirebaseAuthToken(userfirebasetoken);
-			
-			if (!firebaseAuthorized)
-				throw new AuthenticationException();
-
-			string url = Utils.GetFirebaseCollectionItemPathWithAuthToken(requestType,requestKey,userfirebasetoken);
-
-			string operationResult = await this.HttpRequestService.GetAsync(url);
-
-			Dictionary<string, IRequestModel> entriesDictionary = operationResult != null ? JsonConvert.DeserializeObject<Dictionary<string, IRequestModel>>(operationResult) : null;
-
-			if (entriesDictionary == null || entriesDictionary?.Count == 0)
+			try
 			{
-				this.Logger.LogInformation($"{nameof(SubmitPayment)} for {requestKey} had no requests");
-				return false;				
+				bool firebaseAuthorized = await this.FirebaseAuthService.VerifyFirebaseAuthToken(userFirebaseToken);
+
+				if (!firebaseAuthorized)
+					throw new UnauthorizedAccessException();
+
+				string collectionItemUrlPath;
+
+				string total;
+				string reservationCode;
+				switch (requestType)
+				{
+					case nameof(MealRequest):
+						{
+							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<MealRequest>(requestKey);
+							MealRequest mealRequest = await this.FirebaseRestClientService.GetCollectionItem<MealRequest>(collectionItemUrlPath);
+
+							if (mealRequest == null)
+								return false;
+
+							total = mealRequest.Total;
+							reservationCode = mealRequest.ReservationCode;
+							break;
+						}
+					case nameof(TransferRequest):
+						{
+							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(requestKey);
+							TransferRequest TransferRequestModel = await this.FirebaseRestClientService.GetCollectionItem<TransferRequest>(collectionItemUrlPath);
+
+							if (TransferRequestModel == null)
+								return false;
+
+							total = TransferRequestModel.Total;
+							reservationCode = TransferRequestModel.ReservationCode;
+							break;
+						}
+					default:
+						throw new InvalidOperationException();
+				}
+
+				Reservation reservation = await this.ReservationService.GetReservation(reservationCode);
+
+				var paymentIntentCreateOptions = new PaymentIntentCreateOptions
+				{
+					// convert the amount of £12.50 to pennies i.e. 1250
+					Amount = (long)(decimal.Parse(total,
+											new NumberFormatInfo()
+											{ NumberDecimalSeparator = ".", NumberDecimalDigits = 2 }) * 100),
+					Currency = "eur",
+					PaymentMethodTypes = new List<string>
+					{
+						"card",
+					},
+					Description = !string.IsNullOrEmpty(reservation.RoomNumber.ToString()) ? $"Room Number:{reservation.RoomNumber.ToString()} {(string.IsNullOrEmpty(reservation.EMail.ToString()) ? "" : $" ({reservation.EMail})")} - {requestType}" : $"Email: {reservation.EMail} - {requestType}",
+					// SetupFutureUsage = "off_session",
+					StatementDescriptor = Constants.HotelName,
+					PaymentMethod = paymentId,
+					Confirm = true,
+					ReturnUrl = $"http://{Utils.ApplicationDomain}/Checkouts/ReturnURLHandler/" + requestKey + "/" + requestType
+				};
+
+				StripeConfiguration.ApiKey = this.ApiConfiguration.Settings.StripeSettings.StripePrivateToken;
+				PaymentIntentService stripeService = new PaymentIntentService();
+
+				PaymentIntent intent = null;
+
+				await this.PollyService.RetryControl<Exception>(async (context) =>
+				{
+					intent = await stripeService.CreateAsync(paymentIntentCreateOptions);
+
+				}, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
+				{
+					intent = null;
+					return null;
+				});
+
+				if (intent == null)
+					return false;
+
+				var paymentRequestInfoObject = new PaymentRequest
+				{
+					userfirebasetoken = userFirebaseToken,
+					requestkey = requestKey,
+					requesttype = requestType,
+					amount = total,
+					installationId = installationId,
+					email = reservation.EMail
+				};
+
+				this.StripeCache.Set(intent.Id, paymentRequestInfoObject);
+
+				return true;
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+				throw;
+			}
+		}
+
+		private async Task SendReceiptEmail(string email, string paymentId)
+		{
+			try
+			{
+				if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(paymentId))
+					return;
+
+				StripeConfiguration.ApiKey = this.ApiConfiguration.Settings.StripeSettings.StripePrivateToken;
+				PaymentIntentService stripeService = new PaymentIntentService();
+
+				PaymentIntent paymentIntent = await stripeService.GetAsync(paymentId);
+
+				string receiptUrl = paymentIntent?.Invoice?.HostedInvoiceUrl;
+
+				if (string.IsNullOrEmpty(paymentIntent?.Invoice?.HostedInvoiceUrl))
+				{
+					this.Logger.LogError($"Send Receipt Email Error to: {email} for paymentId:{paymentId} - HostedInvoiceUrl is null");
+					return;
+				}
+
+				string mailBody = $"<html><head></head><body>Thank you! You can find you invoice <a href='{receiptUrl}'>here</a>.</body></html>";
+
+				await this.Mailer.Send(Constants.HotelName, mailBody, Utils.ApplicationMailerFrom, email);
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+			}
+		}
+
+		public async Task HandlePaymentWebHookCall(StripePaymentModel model)
+		{
+			try
+			{
+				string paymentId = model.data.@object.id;
+				PaymentRequest paymentRequest = this.StripeCache.Get(paymentId);
+
+				if (paymentRequest == null)
+					throw new InvalidOperationException();
+
+				var webHookContent = String.Empty;
+				int UpdatedStatus = -1;
+				string redirectURL = "";
+
+				StripeConfiguration.ApiKey = this.ApiConfiguration.Settings.StripeSettings.StripePrivateToken;
+				PaymentIntentService service = new PaymentIntentService();
+				PaymentIntent paymentIntent = null;
+
+				await this.PollyService.RetryForeverWithTimeoutControl<Exception>(async (cntx) =>
+				{
+
+					paymentIntent = await service.GetAsync(paymentId);
+					if (paymentIntent != null && model.type == "payment_intent.created" && paymentIntent.Status == "processing")
+					{
+						paymentIntent = null;
+						this.Logger.LogError("Retry getting processing intent");
+						throw new Exception();
+					}
+
+				}, this.ApiConfiguration.Settings.ApiSettings.PollyRetryDurationInMinutes,
+				onFailure: () =>
+				{
+					paymentIntent = null;
+					this.Logger.LogError("Error Getting Payment Intent in non Processing Status Failed after 3 minutes");
+					return Task.CompletedTask;
+				});
+
+				if (paymentIntent == null)
+					return;
+
+				webHookContent = JsonConvert.SerializeObject(paymentIntent);
+
+				this.Logger.LogInformation($"Got status {paymentIntent.Status} for payment Id {paymentId}");
+
+				if (model.type == "payment_intent.created")
+				{
+					if (paymentIntent.Status == "processing")
+					{
+						this.Logger.LogError("Intent in Processing Status - after 3 minutes");
+						return;
+					}
+					else
+					{
+						if (paymentIntent.Status == "requires_action")
+						{
+							redirectURL = paymentIntent.NextAction?.RedirectToUrl?.Url;
+							if (string.IsNullOrWhiteSpace(redirectURL))
+							{
+								this.Logger.LogError($"redirectURL is empty on paymentId :{paymentId}");
+								UpdatedStatus = (int)Enums.PaymentStatus.PaymentFailed;
+							}
+							else
+							{
+								UpdatedStatus = (int)Enums.PaymentStatus.PaymentActionRequired;
+							}
+						}
+						else
+						{
+							this.Logger.LogError("Intent in unhandled Status:" + paymentIntent.Status);
+							return;
+						}
+					}
+				}
+				else if (model.type == "payment_intent.succeeded")
+				{
+					UpdatedStatus = (int)Enums.PaymentStatus.Paid;
+				}
+				else if (model.type == "payment_intent.payment_failed")
+				{
+					UpdatedStatus = (int)Enums.PaymentStatus.PaymentFailed;
+				}
+				else if (model.type == "payment_intent.canceled")
+				{
+					UpdatedStatus = (int)Enums.PaymentStatus.PaymentFailed;
+				}
+
+				string collectionItemUrlPath;
+				switch (paymentRequest.requesttype)
+				{
+					case nameof(MealRequest):
+						{
+							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<MealRequest>(paymentRequest.requestkey);
+							break;
+						}
+					case nameof(TransferRequest):
+						{
+							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(paymentRequest.requestkey);
+							break;
+						}
+					default:
+						{
+							throw new InvalidOperationException();
+						}
+				}
+
+				//Patch the new Status 
+				string jsonUpdatedStatusPatch = "";
+
+				if (!string.IsNullOrWhiteSpace(redirectURL))
+				{
+					jsonUpdatedStatusPatch = "{" +
+										 string.Format("\"Status\":{0}", UpdatedStatus)
+										 + "," +
+										 string.Format("\"InstallationId_Status\":{0}", string.Format("\"{0}_{1}\"", paymentRequest.installationId, UpdatedStatus))
+										 + "," +
+										 string.Format("\"Payment3DSecureRedirectUrl\":{0}", string.Format("\"{0}\"", redirectURL))
+										 +
+										 "}";
+				}
+				else
+				{
+					jsonUpdatedStatusPatch = "{" +
+									 string.Format("\"Status\":{0}", UpdatedStatus)
+									 + "," +
+									 string.Format("\"InstallationId_Status\":{0}", string.Format("\"{0}_{1}\"", paymentRequest.installationId, UpdatedStatus))
+									 +
+									 "}";
+				}
+				
+				await this.FirebaseRestClientService.UpdateCollectionItem(collectionItemUrlPath, jsonUpdatedStatusPatch);
+
+				//Patch the payment info
+				string paymentInfoJson = JsonConvert.SerializeObject(new StripePaymentFirebaseObject
+				{
+					PaymentInfo = new StripePaymentFirebaseWrapperObject
+					{
+						WebHookContent = webHookContent
+					}
+				});
+
+				await this.FirebaseRestClientService.UpdateCollectionItem(collectionItemUrlPath, paymentInfoJson);
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
 			}
 
-			//TODO:Move on from here!
-
-			return true;
+			return;
 		}
 	}
 }

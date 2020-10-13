@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Security.Permissions;
 
 namespace Api.Configuration
 {
@@ -56,7 +57,7 @@ namespace Api.Configuration
 
 	public class SendGridSettings
 	{
-		public string APIKey { get; set; }
+		public string ApiKey { get; set; }
 
 		public string PostUrl { get; set; }
 	}
@@ -78,19 +79,27 @@ namespace Api.Configuration
 		public WeatherNotificationsTime WeatherNotificationsTime { get; set; }
 		public string BeachBarConnectionString { get; set; }
 		public int PollyRetryCount { get; set; }
-		public string ServerAPIToken { get; set; }
-		public string PollyMaxRetryDurationInSeconds { get; set; }
+		public string ServerApiToken { get; set; }
+		public string AdministrationToken { get; set; }
+		public string PartnerToken { get; set; }
+		public string AdministratorEmail { get; set; }
+		public string AdministratorPassword { get; set; }
+		public int LoginTimeoutInMinutes { get; set; }
+		public string PollyMaxRetryDurationInSeconds { get; set; }		
+		public int PollyRetryDurationInMinutes { get; set; }
 		public int[] PollyMaxRetryDurationInSecondsArray { get { return Array.ConvertAll(PollyMaxRetryDurationInSeconds.Split(','), int.Parse); } }
 	}
 
 	public class EventsNotificationsTime
 	{
+		public bool Enabled { get; set; }
 		public int Hour { get; set; }
 		public int Minutes { get; set; }
 	}
 
 	public class WeatherNotificationsTime
 	{
+		public bool Enabled { get; set; }
 		public int Hour { get; set; }
 		public int Minutes { get; set; }
 	}

@@ -9,21 +9,24 @@ using Microsoft.Extensions.Options;
 using Api.Configuration;
 using System.Text;
 using Api.Interfaces;
+using Framework.Helpers;
 
 namespace Api.Services.Polly
 {
-	
+
 
 	public class PollyService : IPollyService
 	{
 		private List<IAsyncPolicy> Policies { get; set; }
 		private ILogger<PollyService> Logger { get; set; }
+		private IMailerService MailerService { get; set; }
 		private ApiConfiguration ApiConfiguration { get; set; }
 
-		public PollyService(IOptionsSnapshot<ApiConfiguration> applicationConfiguration, ILogger<PollyService> logger)
+		public PollyService(ILogger<PollyService> logger, IOptionsSnapshot<ApiConfiguration> apiConfiguration, IMailerService mailerService)
 		{
+			this.ApiConfiguration = apiConfiguration.Value;
+			this.MailerService = mailerService;
 			Policies = new List<IAsyncPolicy>();
-			ApiConfiguration = applicationConfiguration.Value;
 			Logger = logger;
 		}
 
@@ -96,7 +99,7 @@ namespace Api.Services.Polly
 				{
 					if (policyResult.Result != null)
 						return policyResult.Result;
-					
+
 					return default(TResult);
 				}
 			}
@@ -110,11 +113,11 @@ namespace Api.Services.Polly
 		{
 			var timeoutPolicy = Policy.TimeoutAsync(timeout, TimeoutStrategy.Pessimistic, (context, timeSpan, task) =>
 			{
-				task.ContinueWith(_task =>
+				task.ContinueWith(innerTask =>
 				{
-					if (_task.IsFaulted)
-						Logger.LogError($"{context.PolicyKey} at {context.OperationKey}: execution timed out after {timeSpan.TotalSeconds} seconds. Task terminated with: {_task.Exception}.");
-					else if (_task.IsCanceled)
+					if (innerTask.IsFaulted)
+						Logger.LogError($"{context.PolicyKey} at {context.OperationKey}: execution timed out after {timeSpan.TotalSeconds} seconds. Task terminated with: {innerTask.Exception}.");
+					else if (innerTask.IsCanceled)
 						Logger.LogError($"{context.PolicyKey} at {context.OperationKey}: execution timed out after {timeSpan.TotalSeconds} seconds. Task cancelled.");
 				});
 				return task;
@@ -161,7 +164,7 @@ namespace Api.Services.Polly
 					Logger.LogError($"{context.PolicyKey} at {context.OperationKey}: execution retry after {timeSpan.TotalSeconds} seconds. Task error: {exception}.");
 					if (retryAttempt == ApiConfiguration.Settings.ApiSettings.PollyRetryCount)
 					{
-						await SendEmail(exception, timeSpan, retryAttempt, context);
+						await SendEmail(exception, timeSpan, retryAttempt);
 					}
 				});
 
@@ -174,7 +177,7 @@ namespace Api.Services.Polly
 		{
 			if (Policies.Count == 1)
 			{
-				var r =  await Policies[0].ExecuteAsync(() => onRetry(null));
+				var r = await Policies[0].ExecuteAsync(() => onRetry(null));
 				Policies.Clear();
 				return r;
 			}
@@ -194,28 +197,34 @@ namespace Api.Services.Polly
 				var r = await Policies[0].ExecuteAndCaptureAsync(() => onRetry(null));
 				Policies.Clear();
 				return r;
-			}	
+			}
 
 			var policyWrap = Policy.WrapAsync(Policies.ToArray());
-			var res = await policyWrap.ExecuteAndCaptureAsync((context) => onRetry(context), contextData);
+			PolicyResult<TResult> res;
+			if (contextData != null)
+			{
+				res = await policyWrap.ExecuteAndCaptureAsync((context) => onRetry(context), contextData);
+			}
+			else
+			{
+				res = await policyWrap.ExecuteAndCaptureAsync((context) => onRetry(context),new Dictionary<string,object>());
+			}
 
 			Policies.Clear();
 
 			return res;
 		}
 
-		private async Task SendEmail(Exception exception, TimeSpan timeSpan, int retryAttempt, Context context)
+		private async Task SendEmail(Exception exception, TimeSpan timeSpan, int retryAttempt)
 		{
 			var sb = new StringBuilder();
 			sb.AppendLine("<h3><strong> Too many retries have failed! </strong></h3>");
 			sb.AppendLine($"Current Retry: [{retryAttempt}]<br/>");
 			sb.AppendLine($"Retrying Time: [{timeSpan.TotalMinutes}]<br/>");
-			sb.AppendLine($"Exception Type: [{exception.GetType().ToString()}]<br/>");
+			sb.AppendLine($"Exception Type: [{exception.GetType()}]<br/>");
 			sb.AppendLine($"DateTime: [{DateTime.UtcNow}] <br/>");
 
-			//TODO: Create an email service
-			//await _emailService.Send(_applicationConfiguration.Settings.MailSettings.MessageSubject, sb.ToString());
-			await Task.CompletedTask;
+			await this.MailerService.Send(nameof(PollyService), sb.ToString(), Utils.ApplicationMailerFrom, Utils.ApplicationMailerFrom);
 		}
 	}
 }

@@ -3,6 +3,6 @@
 	public interface IRequestModel
 	{
 		string Key { get; set; }
-		long RequestTime { get; set; }
+		long RequestTime { get; set; }		
 	}
 }

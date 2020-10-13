@@ -10,5 +10,19 @@ namespace Api.Controllers
 		{
 			return View();
 		}
+		
+		[HttpGet]
+		[Route("privacy_policy")]
+		public ActionResult PrivacyPolicy()
+		{
+			return View("privacy_policy_android");
+		}
+		
+		[HttpGet]
+		[Route("privacy_policy_ios")]
+		public ActionResult PrivacyPolicyiOS()
+		{
+			return View("privacy_policy_ios");
+		}
 	}
 }

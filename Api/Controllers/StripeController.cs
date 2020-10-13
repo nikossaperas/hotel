@@ -1,18 +1,22 @@
 ﻿using Api.Interfaces;
+using Framework.Models.Stripe;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
 using System;
 using System.Threading.Tasks;
 
 namespace Api.Controllers
 {
-	public class StripeController : ControllerBase
+	public class StripeController : Controller
 	{
 		private IStripeService StripeService { get; set; }
+		private ILogger<StripeController> Logger { get; set; }
 
-		public StripeController(IStripeService stripeService)
+		public StripeController(IStripeService stripeService,ILogger<StripeController> logger)
 		{
 			this.StripeService = stripeService;
+			this.Logger = logger;
 		}
 
 		[Route("Checkouts/SubmitPayment/{requestKey}/{requestType}/{installationId}/{paymentId}")]
@@ -22,19 +26,50 @@ namespace Api.Controllers
 		{
 			try
 			{
-				Microsoft.Extensions.Primitives.StringValues userfirebasetoken = Request.Headers["FirebaseUserToken"];
-
-				bool submitPaymentResult = await this.StripeService.SubmitPayment(requestKey, requestType, installationId, paymentId, userfirebasetoken);
-
-				return new ContentResult
-				{
-					Content = submitPaymentResult.ToString()
-				};
+				bool result = await this.StripeService.SubmitPayment(requestKey, requestType, installationId, paymentId, Request.Headers["FirebaseUserToken"]);
+				return result ? (IActionResult)Ok() : Problem();
 			}
-			catch(Exception)
+			catch (UnauthorizedAccessException)
+			{
+				return new ContentResult { Content = null, StatusCode = StatusCodes.Status401Unauthorized };
+			}
+			catch (Exception)
 			{
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}		
+		}
+
+		[HttpGet]
+		[Route("Checkouts/Stripe3DSecureProcessing/{requestKey}")]
+		public ActionResult Stripe3DSecureProcessing(string requestKey)
+		{
+			var sourceId = Request.Query["source"].ToString()??Request.Form["source"].ToString()??Request.Cookies["source"].ToString()??string.Empty;
+
+			this.Logger.LogInformation("Stripe Stripe3DsecureProcessing,SourceId:" + sourceId + " Requestkey:" + requestKey);
+
+			ViewBag.Message = "Processing...";
+			return View("Message");
+		}
+
+		[Route("Checkouts/StripePaymentWebhook")]
+		public async Task<ActionResult> StripePaymentWebhook(StripePaymentModel model)
+		{
+			try
+			{
+				await this.StripeService.HandlePaymentWebHookCall(model);
+			}
+			catch(Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+			}
+			return Ok();
+		}
+
+		[Route("Checkouts/ReturnURLHandler/{requestKey}/{requestType}")]
+		[HttpGet]
+		public IActionResult ReturnURLHandler(string requestKey, string requestType)
+		{
+			return View("Loading");
 		}
 	}
 }

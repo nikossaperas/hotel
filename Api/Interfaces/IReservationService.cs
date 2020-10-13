@@ -5,7 +5,8 @@ namespace Api.Interfaces
 {
 	public interface IReservationService
 	{
-		public Task<string> GetReservationCode(Reservation model);
-		public Task<Authorization> VerifyReservationCode(string reservationCode, string installationId);
+		Task<CreateReservationResponse> GetReservationCode(CreateReservationRequest reservationRequest);
+		Task<Authorization> VerifyReservationCode(string reservationCode, string installationId);
+		Task<Reservation> GetReservation(string reservationCode);
 	}
 }

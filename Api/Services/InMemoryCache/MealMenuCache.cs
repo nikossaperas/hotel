@@ -2,7 +2,6 @@
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Caching.Memory;
 using System;
-using System.Threading;
 
 namespace Api.Services.InMemoryCache
 {
@@ -10,7 +9,7 @@ namespace Api.Services.InMemoryCache
 	{
 		private static string MealMenuKey = "MealMenuKey";
 		private ILogger<MealMenuCache> Logger { get; set; }
-		private readonly IMemoryCache MemoryCache;
+		private IMemoryCache MemoryCache { get; set; }
 		
 		public MealMenuCache(ILogger<MealMenuCache> logger)
 		{
@@ -35,9 +34,8 @@ namespace Api.Services.InMemoryCache
 			try
 			{
 				MemoryCacheEntryOptions cacheEntryOptions = new MemoryCacheEntryOptions()
-				.SetAbsoluteExpiration(Timeout.InfiniteTimeSpan)
-				.SetPriority(CacheItemPriority.Normal);
-
+						.SetPriority(CacheItemPriority.NeverRemove);
+			
 				this.MemoryCache.Set(MealMenuKey, cachedObject, cacheEntryOptions);
 			}
 			catch (Exception ex)
@@ -57,6 +55,16 @@ namespace Api.Services.InMemoryCache
 				this.Logger.LogError(ex, ex.Message);
 				return null;
 			}
+		}
+
+		public Framework.Models.MealMenu Get(string key)
+		{
+			throw new NotImplementedException();
+		}
+
+		public void Set(string key, Framework.Models.MealMenu cachedObject)
+		{
+			throw new NotImplementedException();
 		}
 	}
 }
