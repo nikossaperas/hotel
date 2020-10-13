@@ -13,24 +13,34 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BaggageRequests", "BaggageR
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Beta|Any CPU = Beta|Any CPU
 		Debug|Any CPU = Debug|Any CPU
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A66E77AB-4DCE-4DDA-9059-D9E68D2025BF}.Beta|Any CPU.ActiveCfg = Beta|Any CPU
+		{A66E77AB-4DCE-4DDA-9059-D9E68D2025BF}.Beta|Any CPU.Build.0 = Beta|Any CPU
 		{A66E77AB-4DCE-4DDA-9059-D9E68D2025BF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{A66E77AB-4DCE-4DDA-9059-D9E68D2025BF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A66E77AB-4DCE-4DDA-9059-D9E68D2025BF}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A66E77AB-4DCE-4DDA-9059-D9E68D2025BF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B70D7C8F-68D2-4D1D-8297-9D422C6051CB}.Beta|Any CPU.ActiveCfg = Beta|Any CPU
+		{B70D7C8F-68D2-4D1D-8297-9D422C6051CB}.Beta|Any CPU.Build.0 = Beta|Any CPU
 		{B70D7C8F-68D2-4D1D-8297-9D422C6051CB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{B70D7C8F-68D2-4D1D-8297-9D422C6051CB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B70D7C8F-68D2-4D1D-8297-9D422C6051CB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B70D7C8F-68D2-4D1D-8297-9D422C6051CB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C78BA059-3E1C-4D4A-BD9B-4B8101F4F3D7}.Beta|Any CPU.ActiveCfg = Beta|Any CPU
+		{C78BA059-3E1C-4D4A-BD9B-4B8101F4F3D7}.Beta|Any CPU.Build.0 = Beta|Any CPU
+		{C78BA059-3E1C-4D4A-BD9B-4B8101F4F3D7}.Beta|Any CPU.Deploy.0 = Beta|Any CPU
 		{C78BA059-3E1C-4D4A-BD9B-4B8101F4F3D7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{C78BA059-3E1C-4D4A-BD9B-4B8101F4F3D7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C78BA059-3E1C-4D4A-BD9B-4B8101F4F3D7}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
 		{C78BA059-3E1C-4D4A-BD9B-4B8101F4F3D7}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C78BA059-3E1C-4D4A-BD9B-4B8101F4F3D7}.Release|Any CPU.Build.0 = Release|Any CPU
 		{C78BA059-3E1C-4D4A-BD9B-4B8101F4F3D7}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{5FE957E3-8EC7-40A9-A8BA-BEA8D8C31C5E}.Beta|Any CPU.ActiveCfg = Beta|Any CPU
+		{5FE957E3-8EC7-40A9-A8BA-BEA8D8C31C5E}.Beta|Any CPU.Build.0 = Beta|Any CPU
 		{5FE957E3-8EC7-40A9-A8BA-BEA8D8C31C5E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{5FE957E3-8EC7-40A9-A8BA-BEA8D8C31C5E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5FE957E3-8EC7-40A9-A8BA-BEA8D8C31C5E}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
