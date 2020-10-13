@@ -19,6 +19,7 @@ pipelines:
   branches:
     develop:
       - step:
+         name: Merge develop into beta
          script:
           - apt-get update -y
           - apt-get install git -y
@@ -34,6 +35,7 @@ pipelines:
           - git merge origin/develop
           - git push
       - step:
+         name: Build Api project
          caches: 
           - dotnetcore
          script:
