@@ -1,3 +1,4 @@
+using System;
 using Api.Configuration;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -115,35 +116,43 @@ namespace Api
 			//Setup Quartz on App Start
 			appLifeTime.ApplicationStarted.Register(async () =>
 			{
-				logger.LogInformation("Application Started");
+				logger.LogInformation("Application Started..");
 
-				//Initialize Quartz Service
-				IQuartzScheduleService quartzScheduleService = this.AutofacContainer.Resolve<IQuartzScheduleService>();
-				await quartzScheduleService.Start();
+				try
+				{
+					//Initialize Quartz Service
+					IQuartzScheduleService quartzScheduleService = this.AutofacContainer.Resolve<IQuartzScheduleService>();
+					await quartzScheduleService.Start();
 
-				//Initialize Events File Service
-				IFileService fileService = this.AutofacContainer.Resolve<IFileService>();
-				await fileService.Start();
+					//Initialize Events File Service
+					IFileService fileService = this.AutofacContainer.Resolve<IFileService>();
+					await fileService.Start();
 
-				//Initialize FirebaseAuth Service
-				IFirebaseAuthService firebaseAuthService = this.AutofacContainer.Resolve<IFirebaseAuthService>();
-				firebaseAuthService.Start();
+					//Initialize FirebaseAuth Service
+					IFirebaseAuthService firebaseAuthService = this.AutofacContainer.Resolve<IFirebaseAuthService>();
+					firebaseAuthService.Start();
 
-				//Initialize Id Generator
-				IKeyGenerator keyGenerator = this.AutofacContainer.Resolve<IKeyGenerator>();
-				keyGenerator.Start();
+					//Initialize Id Generator
+					IKeyGenerator keyGenerator = this.AutofacContainer.Resolve<IKeyGenerator>();
+					keyGenerator.Start();
 
-				//Initialize Information Service
-				IInformationService informationService = this.AutofacContainer.Resolve<IInformationService>();
-				informationService.Start();
+					//Initialize Information Service
+					IInformationService informationService = this.AutofacContainer.Resolve<IInformationService>();
+					informationService.Start();
 
-				//Initialize Meal Menu
-				IMealMenuService mealMenuService = this.AutofacContainer.Resolve<IMealMenuService>();
-				await mealMenuService.Start();
-				
-				//Initialize Identity Service
-				IIdentityService identityService = this.AutofacContainer.Resolve<IIdentityService>();
-				await identityService.Init();
+					//Initialize Meal Menu
+					IMealMenuService mealMenuService = this.AutofacContainer.Resolve<IMealMenuService>();
+					await mealMenuService.Start();
+
+					//Initialize Identity Service
+					IIdentityService identityService = this.AutofacContainer.Resolve<IIdentityService>();
+					await identityService.Init();
+
+				}
+				catch (Exception ex)
+				{
+					logger.LogError(ex, ex.Message);
+				}
 			});
 
 			//Shutting down Quartz on App Stop
