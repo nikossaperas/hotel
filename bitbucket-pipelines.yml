@@ -13,7 +13,7 @@
 # NOTE: Pay no attention to the image utilized below. I chose dotnet, but it probably doesn't matter
 #       which one you choose since it is script which means we'll be working "from the shell" anyway.
 # -----
-image: microsoft/dotnet:sdk
+image: microsoft/dotnet:onbuild
 
 pipelines:
   branches:
