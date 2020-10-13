@@ -13,7 +13,7 @@
 # NOTE: Pay no attention to the image utilized below. I chose dotnet, but it probably doesn't matter
 #       which one you choose since it is script which means we'll be working "from the shell" anyway.
 # -----
-image: microsoft/dotnet:onbuild
+image: mcr.microsoft.com/dotnet/core/sdk:3.1
 
 pipelines:
   branches:
@@ -34,6 +34,7 @@ pipelines:
           - git merge origin/develop
           - git push
       - step:
+         caches: 
+          - dotnetcore
          script:
-          - dotnet restore
-          - dotnet Api
+          - dotnet build Api/Api.csproj
