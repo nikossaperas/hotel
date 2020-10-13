@@ -38,7 +38,7 @@ pipelines:
           - export flag=true
           - |
            if [ "$flag" = true ]; then
-            - git push
+             git push
            fi  
   branches:
     develop:
