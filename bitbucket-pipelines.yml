@@ -33,3 +33,7 @@ pipelines:
           - git checkout beta          
           - git merge origin/develop
           - git push
+      - step:
+         script:
+          - dotnet restore
+          - dotnet Api
