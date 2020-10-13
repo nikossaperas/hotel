@@ -1,0 +1,35 @@
+# !!!Merges development into beta anytime developemnt is updated!!! 
+
+# Is a bit of hack needed because bitbucket cloud does not, at the time of this creation. 
+# support automatic merges in their cloud product.
+# Built with lots of trial and error. No promises.
+# Useful info: https://confluence.atlassian.com/bitbucket/variables-in-pipelines-794502608.html
+# More guides at https://confluence.atlassian.com/x/5Q4SMw for more examples.
+# Only use spaces to indent your .yml configuration.
+# I tried to use variables where possible to keep it generic
+# Author: Josh Ahlstrom
+# Initial Creation Date: 2019-03-19
+
+# NOTE: Pay no attention to the image utilized below. I chose dotnet, but it probably doesn't matter
+#       which one you choose since it is script which means we'll be working "from the shell" anyway.
+# -----
+image: microsoft/dotnet:sdk
+
+pipelines:
+  branches:
+    develop:
+      - step:
+         script:
+          - apt-get update -y
+          - apt-get install git -y
+          - mkdir repos
+          - cd repos
+          # full name variable used to make things generic
+          - git clone git@bitbucket.org:$BITBUCKET_REPO_FULL_NAME
+          - cd $BITBUCKET_REPO_SLUG
+          # variables for git info such as "$GIT_USERNAME" "$GIT_EMAIL" OR "$GITBOT_EMAIL" "$GITBOT_USERNAME"
+          - git config --local user.email nikossaperas@gmail.com
+          - git config --local user.name nikossaperas
+          - git checkout beta          
+          - git merge origin/develop
+          - git push
