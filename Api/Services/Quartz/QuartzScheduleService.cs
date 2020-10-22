@@ -24,7 +24,6 @@ namespace Api.Services.Quartz
 		private ICustomJobFactory Factory { get; set; }
 		private ILogger<QuartzScheduleService> Logger { get; set; }
 		private object UpdateLocker { get; set; }
-		private JobKey WeatherJobKey { get; set; }
 		public QuartzScheduleService(ILogger<QuartzScheduleService> logger,IOptionsSnapshot<ApiConfiguration> apiConfiguration, IOptionsMonitor<ApiConfiguration> optionsMonitor,ICustomJobFactory factory)
 		{
 			this.ApiConfiguration = apiConfiguration.Value;
@@ -42,18 +41,32 @@ namespace Api.Services.Quartz
 				this.ApiConfiguration = apiConfiguration;
 				Task.Run(async () =>
 				{
+					//Events Notifications
 					if (this.ApiConfiguration.Settings.ApiSettings.EventsNotificationsTime.Enabled)
+					{
 						await AddEventsNotificationsScheduleToQuartz();
+					}
+					else
+					{
+						await RemoveEventsNotificationsScheduleFromQuartz();
+					}
 
+					//Weather Notifications
 					if (this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsTime.Enabled)
+					{
 						await AddWeatherNotificationsScheduleToQuartz();
+					}
+					else
+					{
+						await RemoveWeatherNotificationsScheduleFromQuartz();
+					}
 
-					await AddBasicServicesCleanUpScheduleToQuartz();
+					//await AddBasicServicesCleanUpScheduleToQuartz();
 				});
 			}
 		}
 
-		public async Task AddEventsNotificationsScheduleToQuartz()
+		public async Task RemoveEventsNotificationsScheduleFromQuartz()
 		{
 			TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.EventsNotificationsTriggerId, ScheduleConstants.EventsNotificationsGroupName);
 
@@ -61,6 +74,22 @@ namespace Api.Services.Quartz
 			{
 				await Scheduler.UnscheduleJob(jobTriggerKey);
 			}
+		}
+
+
+		public async Task RemoveWeatherNotificationsScheduleFromQuartz()
+		{
+			TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.WeatherNotificationsTriggerId, ScheduleConstants.WeatherNotificationsGroupName);
+
+			if (await Scheduler.CheckExists(jobTriggerKey))
+			{
+				await Scheduler.UnscheduleJob(jobTriggerKey);
+			}
+		}
+
+		public async Task AddEventsNotificationsScheduleToQuartz()
+		{
+			await RemoveEventsNotificationsScheduleFromQuartz();
 
 			int hour = this.ApiConfiguration.Settings.ApiSettings.EventsNotificationsTime.Hour;
 			int minutes = this.ApiConfiguration.Settings.ApiSettings.EventsNotificationsTime.Minutes;
@@ -88,10 +117,7 @@ namespace Api.Services.Quartz
 
 		public async Task AddWeatherNotificationsScheduleToQuartz()
 		{
-			if (WeatherJobKey!=null)
-			{
-				await Scheduler.DeleteJob(WeatherJobKey);
-			}
+			await RemoveWeatherNotificationsScheduleFromQuartz();
 
 			int hour = this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsTime.Hour;
 			int minutes = this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsTime.Minutes;
@@ -105,8 +131,6 @@ namespace Api.Services.Quartz
 				.StoreDurably(false)
 				.RequestRecovery(true)
 				.Build();
-
-			WeatherJobKey = weatherNotificationsJob.Key;
 
 			ITrigger jobTrigger = TriggerBuilder.Create()
 				.WithIdentity(ScheduleConstants.WeatherNotificationsTriggerId, ScheduleConstants.WeatherNotificationsGroupName)
