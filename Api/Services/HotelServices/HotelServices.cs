@@ -212,36 +212,31 @@ namespace Api.Services.HotelServices
 			return results;
 		}
 
-		public async Task<List<IRequestModel>> GetTodaysRequestsForRoomNumber<T>(string roomNumber) where T : IRequestModel
+		public async Task<List<IRequestModel>> GetRequestsForRoomNumber<T>(string roomNumber) where T : IRequestModel
 		{
-			List<IRequestModel> todaysBaggageRequests = new List<IRequestModel>();
+			List<IRequestModel> baggageRequests = new List<IRequestModel>();
 			try
 			{
-				List<IRequestModel> baggageRequests = (await GetServiceRequestsFromPropertyValue(typeof(T).Name, "RoomNumber", roomNumber));
-
-				todaysBaggageRequests = baggageRequests.Where(baggageRequest =>
-					Utils.GetDateFromUnixTimeMilliseconds(baggageRequest.RequestTime).Date ==
-					Utils.GetGreeceLocalDateTime().Date).ToList();
+			   baggageRequests = (await GetServiceRequestsFromPropertyValue(typeof(T).Name, "RoomNumber", roomNumber));
 			}
 			catch (Exception ex)
 			{
 				this.Logger.LogError(ex,ex.Message);
 			}
 
-			return todaysBaggageRequests;
+			return baggageRequests;
 		}
 
-		public async Task<IRequestModel> GetTodaysAcceptedBaggageRequest(string roomNumber)
+		public async Task<IRequestModel> GetLatestAcceptedBaggageRequest(string roomNumber)
 		{
-			List<BaggageRequest> todaysBaggageRequests = (await GetTodaysRequestsForRoomNumber<BaggageRequest>(roomNumber)).ConvertAll(item=>item as BaggageRequest);
+			List<BaggageRequest> baggageRequests = (await GetRequestsForRoomNumber<BaggageRequest>(roomNumber)).ConvertAll(item=>item as BaggageRequest);
 
-			if (!todaysBaggageRequests.Any())
+			if (!baggageRequests.Any())
 				return null;
 
-			if(todaysBaggageRequests.Count(item=>item.Status == Enums.BaggageRequestStatus.Accepted)>1)
-				throw new InvalidDataException();
+			BaggageRequest latestAcceptedBaggageRequest = baggageRequests.Where(request=>request.Status == Enums.BaggageRequestStatus.Accepted).OrderByDescending(r => Utils.GetDateFromUnixTimeMilliseconds(r.RequestTime)).FirstOrDefault();
 
-			return todaysBaggageRequests.FirstOrDefault(item => item.Status == Enums.BaggageRequestStatus.Accepted);
+			return latestAcceptedBaggageRequest;
 		}
 
 		public async Task<string> CreateInProgressRequest<T>(T requestModel) where T : IRequestModel

@@ -193,7 +193,7 @@ namespace BaggageRequests
 
 					//Check if there is baggage Request made today
 					BaggageRequest baggageRequest = await PostAsync<BaggageRequest>(
-						$"http://{Utils.ApplicationDomainTemp}/GetTodaysAcceptedBaggageRequestsForRoomNumber",
+						$"http://{Utils.ApplicationDomainTemp}/GetLatestAcceptedBaggageRequestsForRoomNumber",
 						JsonConvert.SerializeObject(new BaggageRequest { RoomNumber = roomNumber }));
 
 					if (baggageRequest == null)

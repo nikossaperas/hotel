@@ -82,12 +82,12 @@ namespace Api.Controllers
 		}
 		
 		[HttpPost]
-		[Route("GetTodaysAcceptedBaggageRequestsForRoomNumber")]
-		public async Task<IActionResult> GetTodaysAcceptedBaggageRequestsForRoomNumber([FromBody] BaggageRequest baggageRequest)
+		[Route("GetLatestAcceptedBaggageRequestsForRoomNumber")]
+		public async Task<IActionResult> GetLatestAcceptedBaggageRequestsForRoomNumber([FromBody] BaggageRequest baggageRequest)
 		{
 			try
 			{
-				IRequestModel result = await this.HotelServices.GetTodaysAcceptedBaggageRequest(baggageRequest.RoomNumber.ToString());
+				IRequestModel result = await this.HotelServices.GetLatestAcceptedBaggageRequest(baggageRequest.RoomNumber.ToString());
 				return new JsonResult(result);
 			}
 			catch (Exception)
