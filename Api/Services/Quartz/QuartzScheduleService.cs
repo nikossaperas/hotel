@@ -193,7 +193,7 @@ namespace Api.Services.Quartz
 			if (this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsTime.Enabled)
 				await AddWeatherNotificationsScheduleToQuartz();
 
-			await AddBasicServicesCleanUpScheduleToQuartz();
+			//await AddBasicServicesCleanUpScheduleToQuartz();
 
 			await Scheduler.Start();
 		}
