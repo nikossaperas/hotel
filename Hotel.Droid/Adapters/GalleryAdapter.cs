@@ -1,0 +1,77 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Android.Views;
+using AndroidX.ConstraintLayout.Widget;
+using AndroidX.RecyclerView.Widget;
+using FFImageLoading;
+using Framework.Common;
+using Hotel.Droid.Helpers;
+using Hotel.Droid.ViewHolders;
+
+namespace Hotel.Droid.Adapters
+{
+    public class GalleryAdapter : RecyclerView.Adapter
+    {
+        private List<string> Images;
+
+        public GalleryAdapter(List<string> images)
+        {
+            this.Images = images;
+        }
+
+        public override int ItemCount => this.Images.Count;
+
+        public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
+        {
+            var imageName = this.Images[position];
+
+            if (holder is GalleryViewHolder galleryViewHolder)
+            {
+                if (galleryViewHolder.Image.LayoutParameters is ConstraintLayout.LayoutParams imageLayoutParams)
+                {
+                    imageLayoutParams.DimensionRatio = UIHelper.GetDimensionRatio(imageName);
+                }
+
+                galleryViewHolder.Image.SetImageDrawable(null);
+
+                _ = Task.Run(async () =>
+                {
+                    try
+                    {
+                        await ImageService.Instance
+                            .LoadUrl(UIHelper.GetHouseImageUrl(imageName, 100, UIHelper.GetResizeImageWidth(imageName), UIHelper.GetResizeImageHeight(imageName)))
+                            .Success(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.Home.ToString(), imageName); })
+                            .Retry(3)
+                            .CacheKey(imageName)
+                            .FadeAnimation(true)
+                            .IntoAsync(galleryViewHolder.Image);
+                    }
+                    catch (Exception)
+                    {
+
+                    }
+                });
+            }
+        }
+
+        public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int viewType)
+        {
+            var itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
+            return new GalleryViewHolder(itemView);
+        }
+
+        public override int GetItemViewType(int position)
+        {
+            return Resource.Layout.holder_gallery;
+        }
+
+        public override void OnViewRecycled(Java.Lang.Object holder)
+        {
+            var galleryViewHolder = holder as GalleryViewHolder;
+            galleryViewHolder?.Image.SetImageDrawable(null);
+            galleryViewHolder?.DisposeSubscriptions();
+            base.OnViewRecycled(holder);
+        }
+    }
+}
