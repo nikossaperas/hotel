@@ -12,20 +12,6 @@ using Android.Widget;
 
 namespace Hotel.Droid.Fragments
 {
-	public class MealRequestMonitorItemClickListener
-	{
-		public void OnClick(View senderView, View itemView)
-		{ 
-		}
-	}
-
-	public class MealRequestMonitorMenuItemClickListener
-	{
-		public void OnClick(View senderView, View itemView)
-		{ 
-		}
-	}
-
 	public class NotificationItemClickListener : Java.Lang.Object, View.IOnClickListener
 	{
 		public void OnClick(View v)

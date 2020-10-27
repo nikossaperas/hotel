@@ -18,6 +18,12 @@
 		Administration = 13
 	}
 
+	public enum MealRequestsMonitorPages
+	{
+		MealRequestsPage = 0,
+		MealRequestsMenuPage = 1
+	}
+
 	public enum RequestCodes
 	{
 		GalleryActivity,

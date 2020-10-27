@@ -96,6 +96,15 @@ namespace Hotel.Droid.Helpers
 		{
 			return string.Format("http://ilianthoshouses.com/GetMealMenu");
 		}
+
+		public static string GetPostMealMenuUrl()
+		{
+			return string.Format("http://ilianthoshouses.com/PostMealMenu");
+		}
+		public static string GetPostMealMenuItemUrl()
+		{
+			return string.Format("http://ilianthoshouses.com/AddMealMenuItem");
+		}
 		public static string GetinfoItemImageUrl(string imageName)
 		{
 			return string.Format("http://ilianthoshouses.com/InfoItemsImages/{0}", imageName);

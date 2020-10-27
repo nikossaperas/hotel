@@ -12,6 +12,10 @@ using Android.Widget;
 
 namespace Hotel.Droid.Activities
 {
+	public class AddMenuItemActivity
+	{
+
+	}
 	public class MealRequestItemDetailsActivity
 	{
 
@@ -62,9 +66,12 @@ namespace Hotel.Droid.Activities
 
 	}
 
-	public class MealRequestsMonitorActivity
+	public class MealRequestsMonitorActivity : AbstractActivity
 	{
-
+		public int GetDisplayedChild()
+		{
+			return 0;
+		}
 	}
 
 	public class BasicServiceRequestMonitorItemClickListener

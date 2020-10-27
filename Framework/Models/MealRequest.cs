@@ -18,6 +18,7 @@ namespace Framework.Models
 		public string Total { get; set; }
 		public string ReservationCode { get; set; }
 		public string UserIdentifier { get; set; }
+		public string Payment3DSecureRedirectUrl { get; set; } = "";
 
 	}
 

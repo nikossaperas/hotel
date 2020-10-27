@@ -1,4 +1,5 @@
-﻿using Framework.Models;
+﻿using Framework.Common;
+using Framework.Models;
 
 namespace Hotel.Droid.Factories
 {
@@ -15,6 +16,18 @@ namespace Hotel.Droid.Factories
 				Title = basketItem.Title
 			};
 			return mealMenuItemFlatModel;
+		}
+
+		public static MealRequest FromFirebaseObject(string status, string key, string total = null, string payment3DSecureRedirectUrl = "")
+		{
+			var newMealRequestModel = new MealRequest
+			{
+				Key = key,
+				Status = (Enums.MealRequestStatus)int.Parse(status),
+				Total = total,
+				Payment3DSecureRedirectUrl = payment3DSecureRedirectUrl
+			};
+			return newMealRequestModel;
 		}
 
 	}

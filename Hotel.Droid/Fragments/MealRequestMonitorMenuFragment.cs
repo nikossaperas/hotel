@@ -2,11 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Android.OS;
-using Android.Support.V7.Widget;
 using Android.Views;
-using IlianthosHouses.Adapter;
-using IlianthosHouses.Models;
-using IlianthosHouses.Helpers;
 using Newtonsoft.Json;
 using Android.Widget;
 using System.Net.Http;
@@ -16,8 +12,16 @@ using System.Reactive.Concurrency;
 using System.Text;
 using System.Threading;
 using Android.Content;
-using Android.Support.Design.Widget;
+using AndroidX.RecyclerView.Widget;
+using Framework.Models;
+using Google.Android.Material.FloatingActionButton;
+using Google.Android.Material.Snackbar;
+using Hotel.Droid.Activities;
+using Hotel.Droid.Adapters;
+using Hotel.Droid.Helpers;
+using Hotel.Droid.ViewHolders;
 using Xamarin.Essentials;
+using Framework.Common;
 
 namespace Hotel.Droid.Fragments
 {
@@ -243,7 +247,7 @@ namespace Hotel.Droid.Fragments
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
-				var httpClient = new IlianthosHousesHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+				var httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 				Task<HttpResponseMessage> getModelsTask = httpClient.GetAsync(UIHelper.GetMealMenuUrl());
 
 				Func<Task> getMealMenuModel = async () =>
@@ -300,7 +304,7 @@ namespace Hotel.Droid.Fragments
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
-				var httpClient = new IlianthosHousesHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+				var httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 				
 				Func<Task> addTokensToHeader = async () =>
 				{
