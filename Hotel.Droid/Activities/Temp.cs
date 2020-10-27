@@ -12,6 +12,27 @@ using Android.Widget;
 
 namespace Hotel.Droid.Activities
 {
+	public class MealRequestItemDetailsActivity
+	{
+
+	}
+
+	public class MealRequestBasketActivity
+	{
+
+	}
+
+	public class ContactActivity
+	{
+
+
+	}
+
+	public class FullMapActivity
+	{
+
+	}
+
 	public class BreakfastInBedActivity
 	{
 

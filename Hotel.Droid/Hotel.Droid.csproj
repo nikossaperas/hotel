@@ -97,12 +97,16 @@
     <Compile Include="Fragments\FaethonFragment.cs" />
     <Compile Include="Fragments\HeliosFragment.cs" />
     <Compile Include="Fragments\HotelServicesFragment.cs" />
+    <Compile Include="Fragments\IlianthosHousesFragment.cs" />
+    <Compile Include="Fragments\InfoFragment.cs" />
+    <Compile Include="Fragments\MealRequestFragment.cs" />
     <Compile Include="Fragments\TempFragment.cs" />
     <Compile Include="Helpers\AndroidServicesClient.cs" />
     <Compile Include="Helpers\CenterZoomLayoutManager.cs" />
     <Compile Include="Helpers\DependencyFactory.cs" />
     <Compile Include="Helpers\DroidEnums.cs" />
     <Compile Include="Helpers\DroidUtils.cs" />
+    <Compile Include="Helpers\HotelHttpClient.cs" />
     <Compile Include="Helpers\ImagesKeysHolder.cs" />
     <Compile Include="Helpers\MealRequestBasket.cs" />
     <Compile Include="Helpers\ServicesProvider.cs" />

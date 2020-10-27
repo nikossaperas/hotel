@@ -92,7 +92,10 @@ namespace Hotel.Droid.Helpers
 		{
 			return string.Format("http://ilianthoshouses.com/HouseImages/{0}/{1}/{2}/{3}", imageName, quality, width, height);
 		}
-
+		public static string GetMealMenuUrl()
+		{
+			return string.Format("http://ilianthoshouses.com/GetMealMenu");
+		}
 		public static string GetinfoItemImageUrl(string imageName)
 		{
 			return string.Format("http://ilianthoshouses.com/InfoItemsImages/{0}", imageName);
@@ -141,6 +144,16 @@ namespace Hotel.Droid.Helpers
 			var spannable = new SpannableString(actualTitle);
 			spannable.SetSpan(new StyleSpan(TypefaceStyle.Bold), 0, actualTitle.Length, SpanTypes.ExclusiveExclusive);
 			return spannable;
+		}
+		
+		public static Android.Graphics.Color GetTransparentColor()
+		{
+			return Android.Graphics.Color.ParseColor("#70beccdb");
+		}
+
+		public static Android.Graphics.Color GetDarkTransparentColor()
+		{
+			return Android.Graphics.Color.ParseColor("#95beccdb");
 		}
 	}
 }
