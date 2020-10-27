@@ -41,5 +41,7 @@ namespace Framework.Models
 		public string Total { get; set; }
 
 		public JToken PaymentInfo { get; set; }
+
+		public string UserIdentifier { get; set; }
 	}
 }

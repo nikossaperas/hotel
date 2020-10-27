@@ -110,6 +110,13 @@ namespace Framework.Common
 			MealRequest,
 			ThingsToDo
 		}
+
+		public enum TransferRequestMode
+		{
+			PickUp = 0,
+			Destination = 1,
+			RequestTransfer = 2
+		}
 	}
 
 
