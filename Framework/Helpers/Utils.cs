@@ -69,6 +69,6 @@ namespace Framework.Helpers
 		public static string GetFirebaseMealMenuVersionCollectionPath()
 		{
 			return $"https://{FirebaseApplicationName}/MealMenu.json?access_token=";
-		}
+		}		
 	}
 }

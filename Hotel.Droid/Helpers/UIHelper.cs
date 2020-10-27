@@ -101,5 +101,18 @@ namespace Hotel.Droid.Helpers
 				return "h 3,2";
 			}
 		}
+
+		public static string GetUserIdentifierDisplayText(string userIdentifierText)
+		{
+			int index = userIdentifierText.IndexOf("(", StringComparison.OrdinalIgnoreCase);
+			if (index > 0)
+			{
+				return userIdentifierText.Substring(0, index).Trim();
+			}
+			else
+			{
+				return userIdentifierText;
+			}
+		}
 	}
 }

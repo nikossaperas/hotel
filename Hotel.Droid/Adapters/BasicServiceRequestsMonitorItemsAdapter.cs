@@ -1,0 +1,199 @@
+﻿using System.Collections.Generic;
+using Android.Views;
+using AndroidX.RecyclerView.Widget;
+using Framework.Common;
+using Framework.Models;
+using Hotel.Droid.Activities;
+using Hotel.Droid.Helpers;
+using Hotel.Droid.ViewHolders;
+
+namespace Hotel.Droid.Adapters
+{
+	public class BasicServiceRequestsMonitorItemsAdapter : RecyclerView.Adapter
+	{
+		private List<BasicServiceRequest> BasicServiceRequestModels;
+		private BasicServiceRequestMonitorItemClickListener BasicServiceRequestMonitorItemClickListener;
+		private bool IsInDetailsMode;
+		private string ServiceName;
+
+		public BasicServiceRequestsMonitorItemsAdapter(List<BasicServiceRequest> models, BasicServiceRequestMonitorItemClickListener modelItemClickListener, bool inDetailsMode, string serviceName)
+		{
+			this.BasicServiceRequestModels = models;
+			this.BasicServiceRequestMonitorItemClickListener = modelItemClickListener;
+			this.IsInDetailsMode = inDetailsMode;
+			this.ServiceName = serviceName;
+		}
+
+		public List<BasicServiceRequest> GetModel()
+		{
+			return this.BasicServiceRequestModels;
+		}
+
+		public void SetModel(List<BasicServiceRequest> models)
+		{
+			this.BasicServiceRequestModels = models;
+		}
+
+		public void InsertModelItemOnTop(BasicServiceRequest model)
+		{
+			this.BasicServiceRequestModels.Insert(0, model);
+		}
+
+		public void UpdateModelItem(int position, BasicServiceRequest updatedModel)
+		{
+			this.BasicServiceRequestModels[position] = updatedModel;
+		}
+
+		public void RemoveModelItem(int position)
+		{
+			this.BasicServiceRequestModels.RemoveAt(position);
+		}
+
+		public override int ItemCount => this.BasicServiceRequestModels.Count;
+
+		public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
+		{
+			var modelItem = this.BasicServiceRequestModels[position];
+
+			var itemHolder = holder as BasicServiceRequestsMonitorItemViewHolder;
+
+			if (itemHolder == null)
+				return;
+
+			itemHolder.SetItemClickListener(this.BasicServiceRequestMonitorItemClickListener);
+			itemHolder.BindSubscriptions();
+
+			itemHolder.TextViewStatus.Text = modelItem.Status.ToString();
+			itemHolder.TextViewRequestTime.Text = DroidUtils.GetDateStringFromUnixTimeMilliseconds(modelItem.RequestTime);
+			itemHolder.TextViewReservationId.Text = UIHelper.GetUserIdentifierDisplayText(modelItem.UserIdentifier);
+
+
+			switch (this.ServiceName)
+			{
+				case nameof(Enums.RoomServices.DoNotDisturb):
+					{
+						itemHolder.TextViewActionData.Text = "Do not disturb until:" + modelItem.ActionData;
+						itemHolder.ViewImage.SetImageResource(Resource.Drawable.donotdisturbrequest);
+						break;
+					}
+				case nameof(Enums.RoomServices.ACOnDemand):
+					{
+						itemHolder.TextViewActionData.Text = "A/C on Demand for:" + modelItem.ActionData;
+						itemHolder.ViewImage.SetImageResource(Resource.Drawable.acondeandrequest);
+						break;
+					}
+				case nameof(Enums.RoomServices.Amenities):
+					{
+						itemHolder.TextViewActionData.Text = "Required Amenities:" + modelItem.ActionData;
+						itemHolder.ViewImage.SetImageResource(Resource.Drawable.amenitiesrequest);
+						break;
+					}
+				case nameof(Enums.RoomServices.BreakfastInBed):
+					{
+						itemHolder.ViewImage.SetImageResource(Resource.Drawable.breakfastinbedrequest);
+						break;
+					}
+				case nameof(Enums.RoomServices.MealRequest):
+					{
+						itemHolder.ViewImage.SetImageResource(Resource.Drawable.ic_menu_meal_request);
+						break;
+					}
+				case nameof(Enums.RoomServices.WineConctailRequest):
+					{
+						itemHolder.ViewImage.SetImageResource(Resource.Drawable.cocktailrequest);
+						break;
+					}
+				case nameof(Enums.HotelServices.Baggage):
+					{
+						itemHolder.TextViewActionData.Text = "Baggage Delivery:" + modelItem.ActionData;
+						itemHolder.ViewImage.SetImageResource(Resource.Drawable.baggagesrequest);
+						break;
+					}
+				case nameof(Enums.HotelServices.EarlyCheckIn):
+					{
+						itemHolder.TextViewActionData.Text = "Early Check in:" + modelItem.ActionData;
+						itemHolder.ViewImage.SetImageResource(Resource.Drawable.earlycheckin);
+						break;
+					}
+				case nameof(Enums.HotelServices.HotelShop):
+					{
+						itemHolder.ViewImage.SetImageResource(Resource.Drawable.hoteinshoprequest);
+						break;
+					}
+				case nameof(Enums.HotelServices.LateCheckOut):
+					{
+						itemHolder.TextViewActionData.Text = "Late Check out:" + modelItem.ActionData;
+						itemHolder.ViewImage.SetImageResource(Resource.Drawable.latecheckout);
+						break;
+					}
+				case nameof(Enums.HotelServices.Sunbed):
+					{
+						itemHolder.ViewImage.SetImageResource(Resource.Drawable.sunbedrequest);
+						break;
+					}
+				case nameof(Enums.HotelServices.TransferRequest):
+					{
+						itemHolder.ViewImage.SetImageResource(Resource.Drawable.ic_menu_transfer_request);
+						break;
+					}
+			}
+
+			if (this.IsInDetailsMode)
+			{
+				itemHolder.ButtonA.Visibility = ViewStates.Gone;
+				itemHolder.ProgressBarForButtonA.Visibility = ViewStates.Invisible;
+				itemHolder.ButtonB.Visibility = ViewStates.Gone;
+				itemHolder.ProgressBarForButtonB.Visibility = ViewStates.Invisible;
+			}
+			else
+			{
+				itemHolder.ProgressBarForButtonA.Visibility = ViewStates.Invisible;
+				itemHolder.ProgressBarForButtonB.Visibility = ViewStates.Invisible;
+
+				if (modelItem.Status == Enums.BasicServiceRequestsStatus.Received)
+				{
+					itemHolder.ButtonA.Visibility = ViewStates.Visible;
+					itemHolder.ButtonA.Enabled = true;
+					itemHolder.ButtonA.Text = "Decline";
+
+					itemHolder.ButtonB.Visibility = ViewStates.Visible;
+					itemHolder.ButtonB.Enabled = true;
+					itemHolder.ButtonB.Text = "Accept";
+
+				}
+				else if (modelItem.Status == Enums.BasicServiceRequestsStatus.Accepted)
+				{
+					itemHolder.ButtonA.Visibility = ViewStates.Invisible;
+
+					itemHolder.ButtonB.Visibility = ViewStates.Visible;
+					itemHolder.ButtonB.Enabled = false;
+					itemHolder.ButtonB.Text = "OK";
+				}
+			}
+		}
+
+		public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int viewType)
+		{
+			var itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
+			return new BasicServiceRequestsMonitorItemViewHolder(itemView);
+		}
+
+		public override int GetItemViewType(int position)
+		{
+			return Resource.Layout.holder_basic_service_request_monitor_item;
+		}
+
+		public override void OnViewRecycled(Java.Lang.Object holder)
+		{
+			(holder as BasicServiceRequestsMonitorItemViewHolder)?.DisposeSubscriptions();
+			base.OnViewRecycled(holder);
+		}
+
+		protected override void Dispose(bool disposing)
+		{
+			this.BasicServiceRequestModels = null;
+			this.BasicServiceRequestMonitorItemClickListener = null;
+			base.Dispose(disposing);
+		}
+	}
+}

@@ -64,6 +64,8 @@
     <Compile Include="Activities\AbstractActivity.cs" />
     <Compile Include="Activities\MainActivity.cs" />
     <Compile Include="Activities\Temp.cs" />
+    <Compile Include="Adapters\AmentitiesAdapter.cs" />
+    <Compile Include="Adapters\BasicServiceRequestsMonitorItemsAdapter.cs" />
     <Compile Include="Adapters\CarouselAdapter.cs" />
     <Compile Include="Adapters\SleepingArrangmentsAdapter.cs" />
     <Compile Include="Firebase\FirebaseClient.cs" />
