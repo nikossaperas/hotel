@@ -68,6 +68,7 @@
     <Compile Include="Adapters\BasicServiceRequestsMonitorItemsAdapter.cs" />
     <Compile Include="Adapters\CarouselAdapter.cs" />
     <Compile Include="Adapters\GalleryAdapter.cs" />
+    <Compile Include="Adapters\InfoItemsAdapter.cs" />
     <Compile Include="Adapters\SleepingArrangmentsAdapter.cs" />
     <Compile Include="Firebase\FirebaseClient.cs" />
     <Compile Include="Fragments\AdministrationFragment.cs" />

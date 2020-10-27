@@ -90,6 +90,11 @@ namespace Hotel.Droid.Helpers
 			return string.Format("http://ilianthoshouses.com/HouseImages/{0}/{1}/{2}/{3}", imageName, quality, width, height);
 		}
 
+		public static string GetinfoItemImageUrl(string imageName)
+		{
+			return string.Format("http://ilianthoshouses.com/InfoItemsImages/{0}", imageName);
+		}
+
 		public static string GetDimensionRatio(string image)
 		{
 			if (!string.IsNullOrEmpty(image) && image.StartsWith("Portrait"))
