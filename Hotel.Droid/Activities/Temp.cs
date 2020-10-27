@@ -28,4 +28,39 @@ namespace Hotel.Droid.Activities
 
 	}
 
+	public class BasicServiceRequestMonitorItemClickListener
+	{
+		public void OnClick(View senderView, View itemView)
+		{
+		}
+	}
+
+
+	public class TransferRequestMonitorItemClickListener
+	{
+		public void OnClick(View senderView, View itemView)
+		{ 
+		}
+	}
+
+	public class InfoTypeActivity
+	{
+
+	}
+
+	public class InfoItemClickListener : Java.Lang.Object, View.IOnClickListener
+	{
+		public void OnClick(View v)
+		{
+			throw new NotImplementedException();
+		}
+	}
+
+	public class InfoItemShareClickListener : Java.Lang.Object, View.IOnClickListener
+	{
+		public void OnClick(View v)
+		{
+			throw new NotImplementedException();
+		}
+	}
 }
