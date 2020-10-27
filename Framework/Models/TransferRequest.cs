@@ -1,4 +1,5 @@
-﻿using Framework.Interfaces;
+﻿using Framework.Common;
+using Framework.Interfaces;
 using Newtonsoft.Json.Linq;
 
 namespace Framework.Models
@@ -35,7 +36,7 @@ namespace Framework.Models
 
 		public string DestinationAddress { get; set; }
 
-		public int Status { get; set; }
+		public Enums.TransferRequestStatus Status { get; set; }
 
 		public string Total { get; set; }
 
