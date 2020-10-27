@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    app:layout_behavior="@string/appbar_scrolling_view_behavior"
+    tools:showIn="@layout/app_bar_main">
+
+    <ViewFlipper 
+	android:id="@+id/main_view_flipper"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">	
+				  
+		   <fragment
+            android:id="@+id/fragment_iliantoshousesInfo"
+			android:name="IlianthosHouses.IlianthosHousesFragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+		   <fragment
+            android:id="@+id/fragment_helios"
+			android:name="IlianthosHouses.HeliosFragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+		   <fragment
+            android:id="@+id/fragment_anthos"
+			android:name="IlianthosHouses.AnthosFragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+		   <fragment
+            android:id="@+id/fragment_faethon"
+			android:name="IlianthosHouses.FaethonFragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+		
+		   <fragment
+            android:id="@+id/fragment_thingstodo"
+			android:name="IlianthosHouses.ThingsToDoFragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+		   <fragment
+            android:id="@+id/fragment_notifications"
+			android:name="IlianthosHouses.NotificationsFragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+		   <fragment
+            android:id="@+id/fragment_thingstodomap"
+			android:name="IlianthosHouses.ThingsToDoMapFragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+		   <fragment
+            android:id="@+id/fragment_info"
+			android:name="IlianthosHouses.InfoFragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+		   <fragment
+            android:id="@+id/verify_reservation_fragment"
+			android:name="IlianthosHouses.VerifyReservationFragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+		   <fragment
+            android:id="@+id/requested_services_fragment"
+			android:name="IlianthosHouses.RequestedServicesFragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+           <fragment
+            android:id="@+id/room_services_fragment"
+			android:name="IlianthosHouses.RoomServicesFragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+           <fragment
+            android:id="@+id/hotel_services_fragment"
+			android:name="IlianthosHouses.HotelServicesFragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+           <fragment
+            android:id="@+id/partners_fragment"
+			android:name="IlianthosHouses.VerifyPartnerFragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+           <fragment
+            android:id="@+id/administration_fragment"
+			android:name="IlianthosHouses.AdministrationFragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+	</ViewFlipper>
+
+</RelativeLayout>

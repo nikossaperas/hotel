@@ -1,0 +1,221 @@
+<RelativeLayout
+    android:id="@+id/add_menu_item_activity_relative_content"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="@color/colorBackground"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:id="@+id/add_menu_item_activity_scroll_view"
+        android:layout_above ="@+id/add_menu_item_activity_submit_item_button"
+        android:background="@color/colorBackground"
+        android:layout_alignParentTop = "true"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="vertical"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <android.support.constraint.ConstraintLayout
+                android:id="@+id/add_menu_item_activity_constraint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/colorBackground">
+
+              <android.support.constraint.Guideline
+                android:id="@+id/add_menu_item_activity_guideline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.3"/>
+
+              <Spinner
+                android:id="@+id/add_menu_item_activity_categories_spinner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@android:drawable/btn_dropdown"
+                android:spinnerMode="dropdown"
+                android:layout_marginTop="5dp"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"/>
+
+              <android.support.design.widget.TextInputLayout
+                android:id="@+id/add_menu_item_activity_title_text_input_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:theme="@style/TextInputLayoutAppearance"
+                android:layout_marginTop="5dp"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/add_menu_item_activity_categories_spinner">
+
+                <android.support.design.widget.TextInputEditText
+                  android:id="@+id/add_menu_item_activity_title_edit_text"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:inputType="text"
+                  android:lines="1"
+                  android:maxLines="1"
+                  android:hint="Title" />
+
+              </android.support.design.widget.TextInputLayout>
+
+              <android.support.design.widget.TextInputLayout
+                android:id="@+id/add_menu_item_activity_short_description_text_input_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:theme="@style/TextInputLayoutAppearance"
+                android:layout_marginTop="5dp"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/add_menu_item_activity_title_text_input_layout">
+
+                <android.support.design.widget.TextInputEditText
+                  android:id="@+id/add_menu_item_activity_short_description_edit_text"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:minLines="3"
+                  android:maxLines="5"
+                  android:gravity="top"
+                  android:inputType="textCapSentences|textNoSuggestions|textMultiLine" 
+                  android:hint="Short Description" />
+
+              </android.support.design.widget.TextInputLayout>
+
+              <android.support.design.widget.TextInputLayout
+                android:id="@+id/add_menu_item_activity_long_description_text_input_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:theme="@style/TextInputLayoutAppearance"
+                android:layout_marginTop="5dp"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/add_menu_item_activity_short_description_text_input_layout">
+
+                <android.support.design.widget.TextInputEditText
+                  android:id="@+id/add_menu_item_activity_long_description_edit_text"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:minLines="5"
+                  android:maxLines="10"
+                  android:gravity="top"
+                  android:inputType="textCapSentences|textNoSuggestions|textMultiLine" 
+                  android:hint="Long Description" />
+
+              </android.support.design.widget.TextInputLayout>
+
+              <android.support.design.widget.TextInputLayout
+                android:id="@+id/add_menu_item_activity_price_text_input_layout"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:theme="@style/TextInputLayoutAppearance"
+                android:layout_marginTop="5dp"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/add_menu_item_activity_guideline"
+                app:layout_constraintTop_toBottomOf="@+id/add_menu_item_activity_long_description_text_input_layout">
+
+                <android.support.design.widget.TextInputEditText
+                  android:id="@+id/add_menu_item_activity_price_edit_text"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:inputType="text"
+                  android:lines="1"
+                  android:maxLines="1"
+                  android:hint="Price" />
+
+              </android.support.design.widget.TextInputLayout>
+
+              <CheckBox
+                android:id="@+id/add_menu_item_activity_is_available_checkbox"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                app:layout_constraintTop_toBottomOf="@+id/add_menu_item_activity_price_text_input_layout"
+                app:layout_constraintStart_toStartOf="parent"
+                android:textColor="@color/colorPrimaryDark"
+                android:gravity="right | center_vertical"
+                android:text="Is Available"/>
+                
+              <ImageButton		
+                android:id="@+id/add_menu_item_activity_photo_button"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@drawable/camera"
+                android:scaleType="fitCenter"
+                android:background="@android:color/white"
+                android:layout_marginBottom="5dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/add_menu_item_activity_is_available_checkbox">
+              </ImageButton>
+
+              <android.support.v7.widget.AppCompatImageView
+                android:id="@+id/add_menu_item_activity_photo"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:scaleType="centerCrop"
+                android:adjustViewBounds="true"
+                android:layout_marginTop="5dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/add_menu_item_activity_photo_button"/>  
+
+            </android.support.constraint.ConstraintLayout >
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <Button
+        android:id="@+id/add_menu_item_activity_submit_item_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginRight="32dp"
+        android:layout_marginLeft="32dp"
+        android:padding="15dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="6dp"
+        android:layout_gravity="bottom"
+        android:layout_alignParentBottom="true"
+        android:background="@drawable/button_ripple"
+        android:textColor="@android:color/white"
+        android:textStyle="bold"
+        android:text="Add">
+    </Button>
+
+  <ProgressBar
+    android:id="@+id/add_menu_item_activity_submit_request_progress"
+    style="?android:attr/progressBarStyleSmall"
+    android:theme="@style/AppTheme.WhiteAccent"
+    android:layout_width="45dp"
+    android:layout_height="0dp"            
+    android:padding="5dp"
+    android:visibility="gone"   
+    android:elevation="10dp"
+    app:elevation="10dp"
+    android:layout_alignBottom="@+id/add_menu_item_activity_submit_item_button"
+    android:layout_alignEnd="@+id/add_menu_item_activity_submit_item_button"
+    android:layout_alignStart="@+id/add_menu_item_activity_submit_item_button"
+    android:layout_alignTop="@+id/add_menu_item_activity_submit_item_button"/>
+
+</RelativeLayout>

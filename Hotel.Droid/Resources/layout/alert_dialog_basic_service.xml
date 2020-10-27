@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto" 
+  android:id="@+id/alert_dialog_basic_service_scroll_view"
+  android:background="@color/colorBackground"
+  android:layout_alignParentTop = "true"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:scrollbars="vertical"
+  android:fillViewport="true">
+
+  <android.support.constraint.ConstraintLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <TextView
+      android:id="@+id/alert_dialog_basic_service_action_data_textview"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="5dp"
+      android:textAlignment="viewStart"
+      android:gravity="center_vertical"
+      android:textColor="@color/colorPrimaryDark"
+      android:fontFamily="@font/laila"
+      android:singleLine="true"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintTop_toTopOf="parent"/>
+
+
+  </android.support.constraint.ConstraintLayout>
+    
+  </ScrollView>
