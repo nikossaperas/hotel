@@ -25,6 +25,7 @@ namespace Framework.Helpers
 
 			return greeceTime;
 		}
+		
 		public static DateTime GetDateFromUnixTimeMilliseconds(long requestTimeinUnixMilliseconds)
 		{
 			DateTime unlocalizedDateTime = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddMilliseconds(requestTimeinUnixMilliseconds);
@@ -35,6 +36,7 @@ namespace Framework.Helpers
 
 			return localizedDateTime;
 		}
+		
 		public static TimeZoneInfo GetGreeceTimeZoneInfo()
 		{
 			return TimeZoneInfo.FindSystemTimeZoneById("GTB Standard Time");
@@ -69,6 +71,10 @@ namespace Framework.Helpers
 		public static string GetFirebaseMealMenuVersionCollectionPath()
 		{
 			return $"https://{FirebaseApplicationName}/MealMenu.json?access_token=";
-		}		
+		}
+		public static string GetFirebaseCollectionName<T>() where T : IRequestModel
+		{
+			return typeof(T).Name.Replace("Model", "").Trim() + "s";
+		}
 	}
 }

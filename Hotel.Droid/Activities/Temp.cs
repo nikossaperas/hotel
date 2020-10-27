@@ -12,6 +12,23 @@ using Android.Widget;
 
 namespace Hotel.Droid.Activities
 {
+	public class MealRequestActivity
+	{
+
+	}
+	public class AmenitiesActivity
+	{
+
+	}
+	public class DoNotDisturbActivity
+	{
+
+	}
+	public class NotificationActivity
+	{
+
+	}
+
 	public class AddMenuItemActivity
 	{
 

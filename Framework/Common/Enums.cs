@@ -75,6 +75,14 @@ namespace Framework.Common
 
 
 		//MIGRATED FROM DROID
+		public enum ThingsToDo
+		{
+			Rizes,
+			Vioma,
+			HorseLand,
+			AroundMykonos
+		}
+
 		public enum HotelServices
 		{
 			Sunbed,

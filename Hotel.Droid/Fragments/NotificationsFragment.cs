@@ -9,19 +9,18 @@ using System.Threading;
 using System.Threading.Tasks;
 using Android.App;
 using Android.Content;
-using Android.Graphics;
 using Android.OS;
 using Android.Support.V4.App;
-using Android.Support.V7.Widget;
 using Android.Views;
 using Android.Widget;
-using FFImageLoading;
-using IlianthosHouses.Activities;
-using IlianthosHouses.Adapter;
-using IlianthosHouses.Helpers;
-using Notification = IlianthosHouses.Models.Notification;
+using AndroidX.RecyclerView.Widget;
+using Hotel.Droid.Activities;
+using Hotel.Droid.Adapters;
+using Hotel.Droid.Helpers;
+using Framework.Common;
+using Notification = Framework.Models.Notification;
 
-namespace IlianthosHouses
+namespace Hotel.Droid.Fragments
 {
     public class NotificationsFragment : Android.Support.V4.App.Fragment
     {
@@ -40,7 +39,7 @@ namespace IlianthosHouses
         {
             if (this.Activity is MainActivity mainActivity)
             {
-                if (mainActivity.GetCurrentPage() == Pages.Notifications)
+                if (mainActivity.GetCurrentPage() == DroidPages.Notifications)
                 {
                     this.NotificationsRecycler = this.View.FindViewById<RecyclerView>(Resource.Id.notifications_recyclerView);
                     this.NotificationsRecycler.SetLayoutManager(new LinearLayoutManager(this.Activity, LinearLayoutManager.Vertical, false));
@@ -144,7 +143,7 @@ namespace IlianthosHouses
         private class GetNotificationsTask : AsyncTask
         {
             private WeakReference<NotificationsFragment> notificationsFragment;
-            private List<Models.Notification> Notifications;
+            private List<Notification> Notifications;
             private string Message;
 
             public GetNotificationsTask(NotificationsFragment fragment)
@@ -154,13 +153,13 @@ namespace IlianthosHouses
 
             protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
             {
-                var httpClient = new IlianthosHousesHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+                var httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
                 Task<HttpResponseMessage> getModelsTask = httpClient.GetAsync("http://ilianthoshouses.com/Notifications/en/all?type=json");
 
                 Func<Task> GetModels = async () =>
                 {
                     var resultsResponse = await getModelsTask;
-                    this.Notifications = Newtonsoft.Json.JsonConvert.DeserializeObject<List<Models.Notification>>(resultsResponse.Content.ReadAsStringAsync().Result);
+                    this.Notifications = Newtonsoft.Json.JsonConvert.DeserializeObject<List<Notification>>(resultsResponse.Content.ReadAsStringAsync().Result);
                 };
 
                 try

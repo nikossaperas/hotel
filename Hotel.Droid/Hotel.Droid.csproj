@@ -102,7 +102,12 @@
     <Compile Include="Fragments\MealRequestFragment.cs" />
     <Compile Include="Fragments\MealRequestMonitorMenuFragment.cs" />
     <Compile Include="Fragments\MealRequestMonitorRequestsFragment.cs" />
-    <Compile Include="Fragments\TempFragment.cs" />
+    <Compile Include="Fragments\NotificationsFragment.cs" />
+    <Compile Include="Fragments\RequestedServicesFragment.cs" />
+    <Compile Include="Fragments\RoomServicesFragment.cs" />
+    <Compile Include="Fragments\ThingsToDoFragment.cs" />
+    <Compile Include="Fragments\ThingsToDoItemFragment.cs" />
+    <Compile Include="Helpers\Account.cs" />
     <Compile Include="Helpers\AndroidServicesClient.cs" />
     <Compile Include="Helpers\CenterZoomLayoutManager.cs" />
     <Compile Include="Helpers\DependencyFactory.cs" />
@@ -115,6 +120,7 @@
     <Compile Include="Helpers\ServicesProvider.cs" />
     <Compile Include="Helpers\TransferRequestViewModel.cs" />
     <Compile Include="Helpers\UIHelper.cs" />
+    <Compile Include="Helpers\URLSpanNoUnderline.cs" />
     <Compile Include="HotelApplication.cs" />
     <Compile Include="Interfaces\IAndroidServicesClient.cs" />
     <Compile Include="Interfaces\IFirebaseClient.cs" />
