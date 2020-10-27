@@ -17,6 +17,7 @@ namespace Framework.Models
 		public string Notes { get; set; }
 		public string Total { get; set; }
 		public string ReservationCode { get; set; }
+		public string UserIdentifier { get; set; }
 
 	}
 
