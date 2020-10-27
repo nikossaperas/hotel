@@ -44,6 +44,11 @@ namespace Hotel.Droid.Activities
             return (DroidPages)MainViewFlipper.DisplayedChild;
         }
 
+        public void UpdateMenuForPartner()
+        {
+
+        }
+
         public bool OnNavigationItemSelected(IMenuItem menuItem)
 		{
 			throw new NotImplementedException();

@@ -7,6 +7,7 @@ using Android.Text.Style;
 using Android.Views;
 using Google.Android.Material.Snackbar;
 using Hotel.Droid.Activities;
+using Framework.Common;
 
 namespace Hotel.Droid.Helpers
 {
@@ -50,6 +51,16 @@ namespace Hotel.Droid.Helpers
 			alertDialog.SetTitle(title);
 			alertDialog.SetMessage(message);
 			return alertDialog;
+		}
+
+		public static void ShowAlert(Context context, string message)
+		{
+			AlertDialog.Builder dialogBuilder = new AlertDialog.Builder(context);
+			AlertDialog alertDialog = dialogBuilder.Create();
+			alertDialog.SetTitle(Constants.HotelName);
+			alertDialog.SetMessage(message);
+			alertDialog.SetButton((int)DialogButtonType.Neutral, "OK", new AlertDialogListener(alertDialog));
+			alertDialog.Show();
 		}
 
 		public static int[][] GetStates()
@@ -115,7 +126,10 @@ namespace Hotel.Droid.Helpers
 		{
 			return string.Format("http://ilianthoshouses.com/InfoItemsImages/{0}", imageName);
 		}
-
+		public static string GetVerifyPartnerUrl(string partnerCode, string installationId)
+		{
+			return $"https://ilianthoshouses.com/VerifyPartner/{partnerCode}/{installationId}";
+		}
 		public static string GetNotificationImageUrl(string imageName)
 		{
 			return string.Format("http://ilianthoshouses.com/NotificationImages/{0}", imageName);

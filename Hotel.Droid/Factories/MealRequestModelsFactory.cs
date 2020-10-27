@@ -29,6 +29,5 @@ namespace Hotel.Droid.Factories
 			};
 			return newMealRequestModel;
 		}
-
 	}
 }

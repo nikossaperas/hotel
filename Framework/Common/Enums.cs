@@ -75,12 +75,24 @@ namespace Framework.Common
 
 
 		//MIGRATED FROM DROID
+		public enum PaymentType
+		{
+			TransferRequests,
+			MealRequests
+		}
+
 		public enum ThingsToDo
 		{
 			Rizes,
 			Vioma,
 			HorseLand,
 			AroundMykonos
+		}
+
+		public enum TransferInProgressMode
+		{
+			Client,
+			Driver
 		}
 
 		public enum HotelServices

@@ -12,6 +12,14 @@ using Android.Widget;
 
 namespace Hotel.Droid.Activities
 {
+	public class TransferInProgressClientActivity
+	{
+
+	}
+	public class StripePaymentActivity
+	{
+		
+	}
 	public class MealRequestActivity
 	{
 
