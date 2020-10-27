@@ -19,24 +19,33 @@ using FFImageLoading;
 using FFImageLoading.Cache;
 using Android.Gms.Common;
 using Microsoft.AppCenter.Analytics;
+using Google.Android.Material.Navigation;
+using Hotel.Droid.Helpers;
 
 namespace Hotel.Droid.Activities
 {
 	[Activity(WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme.NoActionBar", ScreenOrientation = ScreenOrientation.Portrait)]
-    public class MainActivity : AppCompatActivity
+    public class MainActivity : AbstractActivity, NavigationView.IOnNavigationItemSelectedListener
     {
+        private ViewFlipper MainViewFlipper;
+
         protected override void OnCreate(Bundle savedInstanceState)
         {
             base.OnCreate(savedInstanceState);
-            Xamarin.Essentials.Platform.Init(this, savedInstanceState);
-            // Set our view from the "main" layout resource
+       
             SetContentView(Resource.Layout.activity_main);
+        
+            
         }
-        public override void OnRequestPermissionsResult(int requestCode, string[] permissions, [GeneratedEnum] Android.Content.PM.Permission[] grantResults)
-        {
-            Xamarin.Essentials.Platform.OnRequestPermissionsResult(requestCode, permissions, grantResults);
 
-            base.OnRequestPermissionsResult(requestCode, permissions, grantResults);
+        public DroidPages GetCurrentPage()
+        {
+            return (DroidPages)MainViewFlipper.DisplayedChild;
         }
-    }
+
+        public bool OnNavigationItemSelected(IMenuItem menuItem)
+		{
+			throw new NotImplementedException();
+		}
+	}
 }

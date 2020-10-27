@@ -61,7 +61,24 @@
     <Reference Include="System.Numerics.Vectors" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Activities\AbstractActivity.cs" />
     <Compile Include="Activities\MainActivity.cs" />
+    <Compile Include="Activities\Temp.cs" />
+    <Compile Include="Firebase\FirebaseClient.cs" />
+    <Compile Include="Fragments\AdministrationFragment.cs" />
+    <Compile Include="Helpers\AndroidServicesClient.cs" />
+    <Compile Include="Helpers\DependencyFactory.cs" />
+    <Compile Include="Helpers\DroidEnums.cs" />
+    <Compile Include="Helpers\DroidUtils.cs" />
+    <Compile Include="Helpers\ImagesKeysHolder.cs" />
+    <Compile Include="Helpers\MealRequestBasket.cs" />
+    <Compile Include="Helpers\ServicesProvider.cs" />
+    <Compile Include="Helpers\UIHelper.cs" />
+    <Compile Include="HotelApplication.cs" />
+    <Compile Include="Interfaces\IAndroidServicesClient.cs" />
+    <Compile Include="Interfaces\IFirebaseClient.cs" />
+    <Compile Include="Interfaces\IImageKeysHolder.cs" />
+    <Compile Include="Interfaces\IMealRequestBasket.cs" />
     <Compile Include="Resources\Resource.designer.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -174,6 +191,12 @@
     </PackageReference>
     <PackageReference Include="Xamarin.Firebase.Messaging">
       <Version>120.1.7</Version>
+    </PackageReference>
+    <PackageReference Include="Xamarin.Google.Android.DataTransport.TransportBackendCct">
+      <Version>2.2.2</Version>
+    </PackageReference>
+    <PackageReference Include="Xamarin.Google.Android.DataTransport.TransportRuntime">
+      <Version>2.2.2</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.Google.Android.Material">
       <Version>1.0.0.1</Version>
@@ -742,6 +765,12 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\menu\menu_main.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Framework\Framework.csproj">
+      <Project>{b70d7c8f-68d2-4d1d-8297-9d422c6051cb}</Project>
+      <Name>Framework</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.

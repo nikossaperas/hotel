@@ -1,0 +1,20 @@
+﻿using System;
+using System.Collections.Generic;
+using Framework.Models;
+
+namespace Hotel.Droid.Interfaces
+{
+    public interface IMealRequestBasket
+    {
+        void SetMenuModel(List<MealMenuItemFlatModel> menu, string version);
+        int GetBasketCount();
+        void AddItemToBasket(MealMenuItemFlatModel model);
+        void RemoveItemFromBasket(string modelId);
+        void ClearBasket();
+        string GetBasketTotal();
+        List<MealMenuItemFlatModel> GetBasketItems();
+        void BasketChanged();
+        IObservable<bool> GetObservable();
+        void UpdateBasketItemsFromLatestMenu();
+    }
+}

@@ -60,7 +60,7 @@ namespace Api.Services.MealMenu
 			}
 		}
 
-		public async Task AddMealMenuItem(Framework.Models.MealMenuItem newMenuItem)
+		public async Task AddMealMenuItem(Framework.Models.MealMenuItemModel newMenuItem)
 		{
 			try
 			{

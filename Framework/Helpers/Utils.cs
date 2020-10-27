@@ -1,6 +1,5 @@
 ﻿using Framework.Interfaces;
 using System;
-using System.Net.NetworkInformation;
 
 namespace Framework.Helpers
 {
