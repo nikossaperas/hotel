@@ -101,6 +101,15 @@ namespace Framework.Common
 			Mastercard = 5,
 			Amex = 3
 		}
+
+		public enum ImageType
+		{
+			Home,
+			Info,
+			Norifiacation,
+			MealRequest,
+			ThingsToDo
+		}
 	}
 
 

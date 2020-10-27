@@ -63,4 +63,19 @@ namespace Hotel.Droid.Activities
 			throw new NotImplementedException();
 		}
 	}
+
+	public class GalleryActivity
+	{
+
+	}
+
+	public class RoomAmenitiesActivity
+	{
+
+	}
+
+	public class GeneralDescriptionActivity
+	{
+
+	}
 }

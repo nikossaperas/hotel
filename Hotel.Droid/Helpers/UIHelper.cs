@@ -9,6 +9,11 @@ namespace Hotel.Droid.Helpers
 {
 	public static class UIHelper
 	{
+		public static int LWidth { get; set; }
+		public static int LHeight { get; set; }
+		public static int PWidth { get; set; }
+		public static int PHeight { get; set; }
+
 		public static Snackbar GetSnackBar(View parentView, String message, int duration)
 		{
 			var snackBar = Snackbar.Make(
@@ -56,5 +61,45 @@ namespace Hotel.Droid.Helpers
 			return states;
 		}
 
+		public static int GetResizeImageWidth(string image)
+		{
+			if (!string.IsNullOrEmpty(image) && image.StartsWith("Portrait"))
+			{
+				return PWidth;
+			}
+			else
+			{
+				return LWidth;
+			}
+		}
+
+		public static int GetResizeImageHeight(string image)
+		{
+			if (!string.IsNullOrEmpty(image) && image.StartsWith("Portrait"))
+			{
+				return PHeight;
+			}
+			else
+			{
+				return LHeight;
+			}
+		}
+
+		public static string GetHouseImageUrl(string imageName, int quality, int width, int height)
+		{
+			return string.Format("http://ilianthoshouses.com/HouseImages/{0}/{1}/{2}/{3}", imageName, quality, width, height);
+		}
+
+		public static string GetDimensionRatio(string image)
+		{
+			if (!string.IsNullOrEmpty(image) && image.StartsWith("Portrait"))
+			{
+				return "h 2,3";
+			}
+			else
+			{
+				return "h 3,2";
+			}
+		}
 	}
 }

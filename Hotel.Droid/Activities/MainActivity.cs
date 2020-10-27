@@ -21,6 +21,7 @@ using Android.Gms.Common;
 using Microsoft.AppCenter.Analytics;
 using Google.Android.Material.Navigation;
 using Hotel.Droid.Helpers;
+using Framework.Models;
 
 namespace Hotel.Droid.Activities
 {
@@ -28,7 +29,7 @@ namespace Hotel.Droid.Activities
     public class MainActivity : AbstractActivity, NavigationView.IOnNavigationItemSelectedListener
     {
         private ViewFlipper MainViewFlipper;
-
+        public List<House> HousesModel;
         protected override void OnCreate(Bundle savedInstanceState)
         {
             base.OnCreate(savedInstanceState);

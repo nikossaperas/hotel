@@ -64,10 +64,14 @@
     <Compile Include="Activities\AbstractActivity.cs" />
     <Compile Include="Activities\MainActivity.cs" />
     <Compile Include="Activities\Temp.cs" />
+    <Compile Include="Adapters\CarouselAdapter.cs" />
+    <Compile Include="Adapters\SleepingArrangmentsAdapter.cs" />
     <Compile Include="Firebase\FirebaseClient.cs" />
     <Compile Include="Fragments\AdministrationFragment.cs" />
+    <Compile Include="Fragments\BaseFragment.cs" />
     <Compile Include="Fragments\TempFragment.cs" />
     <Compile Include="Helpers\AndroidServicesClient.cs" />
+    <Compile Include="Helpers\CenterZoomLayoutManager.cs" />
     <Compile Include="Helpers\DependencyFactory.cs" />
     <Compile Include="Helpers\DroidEnums.cs" />
     <Compile Include="Helpers\DroidUtils.cs" />

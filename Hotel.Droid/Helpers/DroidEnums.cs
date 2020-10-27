@@ -17,4 +17,10 @@
 		VerifyPartner = 12,
 		Administration = 13
 	}
+
+	public enum RequestCodes
+	{
+		GalleryActivity,
+		SplashActivity
+	}
 }

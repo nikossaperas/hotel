@@ -12,14 +12,6 @@ using Android.Widget;
 
 namespace Hotel.Droid.Fragments
 {
-	public class CarouselItemClickListener
-	{
-		public void OnClick(View v)
-		{
-
-		}
-	}
-
 	public class MealRequestMonitorItemClickListener
 	{
 		public void OnClick(View senderView, View itemView)
