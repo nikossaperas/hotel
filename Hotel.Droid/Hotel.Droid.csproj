@@ -73,6 +73,7 @@
     <Compile Include="Adapters\MealRequestBasketAdapter.cs" />
     <Compile Include="Adapters\MealRequestItemsAdapter.cs" />
     <Compile Include="Adapters\MealRequestsMonitorItemsAdapter.cs" />
+    <Compile Include="Adapters\MealRequestsMonitorMenuAdapter.cs" />
     <Compile Include="Adapters\SleepingArrangmentsAdapter.cs" />
     <Compile Include="Firebase\FirebaseClient.cs" />
     <Compile Include="Fragments\AdministrationFragment.cs" />

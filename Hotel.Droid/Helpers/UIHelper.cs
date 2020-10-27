@@ -1,6 +1,9 @@
 ﻿using System;
 using Android.App;
 using Android.Content;
+using Android.Graphics;
+using Android.Text;
+using Android.Text.Style;
 using Android.Views;
 using Google.Android.Material.Snackbar;
 using Hotel.Droid.Activities;
@@ -118,6 +121,21 @@ namespace Hotel.Droid.Helpers
 			{
 				return userIdentifierText;
 			}
+		}
+
+		public static SpannableStringBuilder GetBoldPartString(string title, string baseText)
+		{
+			var spannable = new SpannableStringBuilder(title + baseText);
+			spannable.SetSpan(new StyleSpan(TypefaceStyle.Bold), 0, title.Length, SpanTypes.ExclusiveExclusive);
+			return spannable;
+		}
+
+		public static SpannableString GetBoldString(char[] chars)
+		{
+			var actualTitle = new System.String(chars);
+			var spannable = new SpannableString(actualTitle);
+			spannable.SetSpan(new StyleSpan(TypefaceStyle.Bold), 0, actualTitle.Length, SpanTypes.ExclusiveExclusive);
+			return spannable;
 		}
 	}
 }
