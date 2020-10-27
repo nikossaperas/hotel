@@ -12,7 +12,25 @@ using Android.Widget;
 
 namespace Hotel.Droid.Activities
 {
-	
+	public class BreakfastInBedActivity
+	{
+
+	}
+
+	public class EarlyCheckInLateCheckOutActivity
+	{
+
+	}
+
+	public class BaggageRequestActivity
+	{
+
+	}
+	public class TransferRequestActivity
+	{
+
+	}
+
 	public class BasicServiceRequestMonitorActivity
 	{
 

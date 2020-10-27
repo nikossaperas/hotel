@@ -39,7 +39,7 @@ namespace Hotel.Droid.CustomViews
 
 				JNIEnv.SetField(this.Handle, mScrollerProperty, this.Scroller.Handle);
 			}
-			catch (Java.Lang.Exception ex)
+			catch (Java.Lang.Exception)
 			{
 				
 			}

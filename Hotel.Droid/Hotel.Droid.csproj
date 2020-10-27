@@ -92,7 +92,11 @@
     <Compile Include="Factories\MealRequestModelsFactory.cs" />
     <Compile Include="Firebase\FirebaseClient.cs" />
     <Compile Include="Fragments\AdministrationFragment.cs" />
+    <Compile Include="Fragments\AnthosFragment.cs" />
     <Compile Include="Fragments\BaseFragment.cs" />
+    <Compile Include="Fragments\FaethonFragment.cs" />
+    <Compile Include="Fragments\HeliosFragment.cs" />
+    <Compile Include="Fragments\HotelServicesFragment.cs" />
     <Compile Include="Fragments\TempFragment.cs" />
     <Compile Include="Helpers\AndroidServicesClient.cs" />
     <Compile Include="Helpers\CenterZoomLayoutManager.cs" />
