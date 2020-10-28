@@ -10,7 +10,7 @@
 
       <fragment
             android:id="@+id/fragment_transfer_request"
-			android:name="IlianthosHouses.TransferRequestFragment"
+			android:name="Hotel.Droid.Fragments.TransferRequestFragment"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
