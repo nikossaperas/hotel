@@ -1,5 +1,6 @@
 ﻿using Framework.Interfaces;
 using System;
+using Framework.Common;
 
 namespace Framework.Helpers
 {
@@ -84,6 +85,31 @@ namespace Framework.Helpers
 				: $"Email: {email}";
 
 			return userIdentifier;
+		}
+
+		public static Enums.PaymentNetwork? GetPaymentNetwork(string creditCardNumber)
+		{
+			if (string.IsNullOrEmpty(creditCardNumber))
+			{
+				return null;
+			}
+
+			if (creditCardNumber.StartsWith("4"))
+			{
+				return Enums.PaymentNetwork.Visa;
+			}
+			else if (creditCardNumber.StartsWith("5"))
+			{
+				return Enums.PaymentNetwork.Mastercard;
+			}
+			else if (creditCardNumber.StartsWith("3"))
+			{
+				return Enums.PaymentNetwork.Amex;
+			}
+			else
+			{
+				return null;
+			}
 		}
 	}
 }

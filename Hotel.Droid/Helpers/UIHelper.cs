@@ -19,6 +19,18 @@ namespace Hotel.Droid.Helpers
 		public static int PWidth { get; set; }
 		public static int PHeight { get; set; }
 
+		public static void SetLandscapeResizeDimensions(int w, int h)
+		{
+			LWidth = w;
+			LHeight = h;
+		}
+
+		public static void SetPortraitResizeDimensions(int w, int h)
+		{
+			PWidth = w;
+			PHeight = h;
+		}
+
 		public static Snackbar GetSnackBar(View parentView, String message, int duration)
 		{
 			var snackBar = Snackbar.Make(
@@ -109,7 +121,10 @@ namespace Hotel.Droid.Helpers
 		{
 			return string.Format("http://ilianthoshouses.com/ThingsToDoItemsImages/{0}", imageName);
 		}
-
+		public static string GetWeatherNotificationImageUrl()
+		{
+			return string.Format("http://www.ilianthoshouses.com/Images/General/PlatformSelector_Small.jpg");
+		}
 		public static string GetMealMenuUrl()
 		{
 			return string.Format("http://ilianthoshouses.com/GetMealMenu");
@@ -138,6 +153,16 @@ namespace Hotel.Droid.Helpers
 		public static string GetMealImageUrl(string imageName, int quality, int width, int height)
 		{
 			return string.Format("http://ilianthoshouses.com/MealImages/{0}/{1}/{2}/{3}", imageName, quality, width, height);
+		}
+
+		public static string GetNotificationUrl(string notificationId)
+		{
+			return string.Format("http://ilianthoshouses.com/Notifications/en/{0}?type=json", notificationId);
+		}
+
+		public static string GetSubmitPaymentUrl(string requestKey, string requestType, string installationId, string paymentId)
+		{
+			return $"https://www.ilianthoshouses.com/Checkouts/SubmitPayment/{requestKey}/{requestType}/{installationId}/{paymentId}";
 		}
 
 		public static string GetDimensionRatio(string image)

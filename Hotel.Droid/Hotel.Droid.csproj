@@ -79,7 +79,12 @@
     <Compile Include="Activities\MealRequestBasketActivity.cs" />
     <Compile Include="Activities\MealRequestItemDetailsActivity.cs" />
     <Compile Include="Activities\MealRequestsMonitorActivity.cs" />
+    <Compile Include="Activities\NotificationActivity.cs" />
+    <Compile Include="Activities\RoomAmenitiesActivity.cs" />
     <Compile Include="Activities\ServicesAbstractActivity.cs" />
+    <Compile Include="Activities\SettingsActivity.cs" />
+    <Compile Include="Activities\SplashActivity.cs" />
+    <Compile Include="Activities\StripePaymentActivity.cs" />
     <Compile Include="Activities\Temp.cs" />
     <Compile Include="Adapters\AmentitiesAdapter.cs" />
     <Compile Include="Adapters\BasicServiceRequestsMonitorItemsAdapter.cs" />
@@ -141,6 +146,7 @@
     <Compile Include="Helpers\FirebaseAndLocationCommon.cs" />
     <Compile Include="Helpers\GoogleMapsObjects.cs" />
     <Compile Include="Helpers\HotelHttpClient.cs" />
+    <Compile Include="Helpers\HotelWebViewClient.cs" />
     <Compile Include="Helpers\ImagesKeysHolder.cs" />
     <Compile Include="Helpers\MarginItemDecoration.cs" />
     <Compile Include="Helpers\MealRequestBasket.cs" />
@@ -156,6 +162,7 @@
     <Compile Include="Interfaces\IImageKeysHolder.cs" />
     <Compile Include="Interfaces\IMealRequestBasket.cs" />
     <Compile Include="Interfaces\ITransferInProgressActivity.cs" />
+    <Compile Include="Interfaces\IWebViewPageListener.cs" />
     <Compile Include="Resources\Resource.designer.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ViewHolders\AmenitiesViewHolder.cs" />

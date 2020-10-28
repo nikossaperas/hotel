@@ -16,19 +16,6 @@ namespace Hotel.Droid.Activities
 	{
 
 	}
-	public class StripePaymentActivity
-	{
-		
-	}
-
-	public class RoomAmenitiesActivity{
-
-	}
-
-	public class NotificationActivity
-	{
-
-	}
 	
 	public class TransferRequestActivity
 	{
