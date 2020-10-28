@@ -85,7 +85,10 @@
     <Compile Include="Activities\SettingsActivity.cs" />
     <Compile Include="Activities\SplashActivity.cs" />
     <Compile Include="Activities\StripePaymentActivity.cs" />
-    <Compile Include="Activities\Temp.cs" />
+    <Compile Include="Activities\TransferInProgressClientActivity.cs" />
+    <Compile Include="Activities\TransferInProgressDriverActivity.cs" />
+    <Compile Include="Activities\TransferRequestActivity.cs" />
+    <Compile Include="Activities\TransferRequestsMonitorActivity.cs" />
     <Compile Include="Adapters\AmentitiesAdapter.cs" />
     <Compile Include="Adapters\BasicServiceRequestsMonitorItemsAdapter.cs" />
     <Compile Include="Adapters\CarouselAdapter.cs" />
@@ -152,6 +155,7 @@
     <Compile Include="Helpers\MealRequestBasket.cs" />
     <Compile Include="Helpers\PolylineDecoder.cs" />
     <Compile Include="Helpers\ServicesProvider.cs" />
+    <Compile Include="Helpers\TransferRequestInProgressLocationModel.cs" />
     <Compile Include="Helpers\TransferRequestViewModel.cs" />
     <Compile Include="Helpers\UIHelper.cs" />
     <Compile Include="Helpers\URLSpanNoUnderline.cs" />
