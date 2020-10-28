@@ -14,85 +14,85 @@
 				  
 		   <fragment
             android:id="@+id/fragment_iliantoshousesInfo"
-			android:name="IlianthosHouses.IlianthosHousesFragment"
+			android:name="Hotel.Droid.Fragments.IlianthosHousesFragment"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
 		   <fragment
             android:id="@+id/fragment_helios"
-			android:name="IlianthosHouses.HeliosFragment"
+			android:name="Hotel.Droid.Fragments.HeliosFragment"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
 		   <fragment
             android:id="@+id/fragment_anthos"
-			android:name="IlianthosHouses.AnthosFragment"
+			android:name="Hotel.Droid.Fragments.AnthosFragment"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
 		   <fragment
             android:id="@+id/fragment_faethon"
-			android:name="IlianthosHouses.FaethonFragment"
+			android:name="Hotel.Droid.Fragments.FaethonFragment"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 		
 		   <fragment
             android:id="@+id/fragment_thingstodo"
-			android:name="IlianthosHouses.ThingsToDoFragment"
+			android:name="Hotel.Droid.Fragments.ThingsToDoFragment"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
 		   <fragment
             android:id="@+id/fragment_notifications"
-			android:name="IlianthosHouses.NotificationsFragment"
+			android:name="Hotel.Droid.Fragments.NotificationsFragment"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
 		   <fragment
             android:id="@+id/fragment_thingstodomap"
-			android:name="IlianthosHouses.ThingsToDoMapFragment"
+			android:name="Hotel.Droid.Fragments.ThingsToDoMapFragment"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
 		   <fragment
             android:id="@+id/fragment_info"
-			android:name="IlianthosHouses.InfoFragment"
+			android:name="Hotel.Droid.Fragments.InfoFragment"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
 		   <fragment
             android:id="@+id/verify_reservation_fragment"
-			android:name="IlianthosHouses.VerifyReservationFragment"
+			android:name="Hotel.Droid.Fragments.VerifyReservationFragment"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
 		   <fragment
             android:id="@+id/requested_services_fragment"
-			android:name="IlianthosHouses.RequestedServicesFragment"
+			android:name="Hotel.Droid.Fragments.RequestedServicesFragment"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
            <fragment
             android:id="@+id/room_services_fragment"
-			android:name="IlianthosHouses.RoomServicesFragment"
+			android:name="Hotel.Droid.Fragments.RoomServicesFragment"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
            <fragment
             android:id="@+id/hotel_services_fragment"
-			android:name="IlianthosHouses.HotelServicesFragment"
+			android:name="Hotel.Droid.Fragments.HotelServicesFragment"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
            <fragment
             android:id="@+id/partners_fragment"
-			android:name="IlianthosHouses.VerifyPartnerFragment"
+			android:name="Hotel.Droid.Fragments.VerifyPartnerFragment"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
            <fragment
             android:id="@+id/administration_fragment"
-			android:name="IlianthosHouses.AdministrationFragment"
+			android:name="Hotel.Droid.Fragments.AdministrationFragment"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
