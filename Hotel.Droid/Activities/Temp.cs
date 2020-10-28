@@ -20,26 +20,12 @@ namespace Hotel.Droid.Activities
 	{
 		
 	}
-	public class MealRequestActivity
-	{
-
-	}
 
 	public class RoomAmenitiesActivity{
 
 	}
 
 	public class NotificationActivity
-	{
-
-	}
-	
-	public class MealRequestItemDetailsActivity
-	{
-
-	}
-
-	public class MealRequestBasketActivity
 	{
 
 	}
@@ -52,14 +38,6 @@ namespace Hotel.Droid.Activities
 	public class TransferRequestsMonitorActivity
 	{
 
-	}
-
-	public class MealRequestsMonitorActivity : AbstractActivity
-	{
-		public int GetDisplayedChild()
-		{
-			return 0;
-		}
 	}
 
 	public class TransferRequestMonitorItemClickListener

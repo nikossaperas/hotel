@@ -135,6 +135,10 @@ namespace Hotel.Droid.Helpers
 		{
 			return string.Format("http://ilianthoshouses.com/NotificationImages/{0}", imageName);
 		}
+		public static string GetMealImageUrl(string imageName, int quality, int width, int height)
+		{
+			return string.Format("http://ilianthoshouses.com/MealImages/{0}/{1}/{2}/{3}", imageName, quality, width, height);
+		}
 
 		public static string GetDimensionRatio(string image)
 		{
