@@ -67,6 +67,10 @@
     <Compile Include="Activities\BaggageRequestActivity.cs" />
     <Compile Include="Activities\BasicServiceRequestMonitorActivity.cs" />
     <Compile Include="Activities\BreakfastInBedActivity.cs" />
+    <Compile Include="Activities\ContactActivity.cs" />
+    <Compile Include="Activities\DoNotDisturbActivity.cs" />
+    <Compile Include="Activities\EarlyCheckInLateCheckOutActivity.cs" />
+    <Compile Include="Activities\FullMapActivity.cs" />
     <Compile Include="Activities\MainActivity.cs" />
     <Compile Include="Activities\ServicesAbstractActivity.cs" />
     <Compile Include="Activities\Temp.cs" />

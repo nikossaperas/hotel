@@ -29,10 +29,6 @@ namespace Hotel.Droid.Activities
 
 	}
 
-	public class DoNotDisturbActivity
-	{
-
-	}
 	public class NotificationActivity
 	{
 
@@ -44,22 +40,6 @@ namespace Hotel.Droid.Activities
 	}
 
 	public class MealRequestBasketActivity
-	{
-
-	}
-
-	public class ContactActivity
-	{
-
-
-	}
-
-	public class FullMapActivity
-	{
-
-	}
-
-	public class EarlyCheckInLateCheckOutActivity
 	{
 
 	}
