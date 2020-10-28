@@ -71,6 +71,9 @@
     <Compile Include="Activities\DoNotDisturbActivity.cs" />
     <Compile Include="Activities\EarlyCheckInLateCheckOutActivity.cs" />
     <Compile Include="Activities\FullMapActivity.cs" />
+    <Compile Include="Activities\GalleryActivity.cs" />
+    <Compile Include="Activities\GeneralDescriptionActivity.cs" />
+    <Compile Include="Activities\InfoTypeActivity.cs" />
     <Compile Include="Activities\MainActivity.cs" />
     <Compile Include="Activities\ServicesAbstractActivity.cs" />
     <Compile Include="Activities\Temp.cs" />

@@ -22,12 +22,12 @@ namespace Hotel.Droid.ViewHolders
 		public TextView More { get; set; }
         public AppCompatImageView Share { get; set; }
 
-		private InfoItemClickListener InfoItemClickListener;
-        private InfoItemShareClickListener InfoItemShareClickListener;
+		private InfoTypeActivity.InfoItemClickListener InfoItemClickListener;
+        private InfoTypeActivity.InfoItemShareClickListener InfoItemShareClickListener;
         private IDisposable clickObservable;
         private IDisposable clickShareObservable;
 
-		public InfoItemViewHolder(View itemView, InfoItemClickListener infoItemClickListener, InfoItemShareClickListener infoItemShareClickListener) : base(itemView)
+		public InfoItemViewHolder(View itemView, InfoTypeActivity.InfoItemClickListener infoItemClickListener, InfoTypeActivity.InfoItemShareClickListener infoItemShareClickListener) : base(itemView)
 		{
 			Image = itemView.FindViewById<AppCompatImageView>(Resource.Id.info_item_imageView_thumb);
 			Title = itemView.FindViewById<TextView>(Resource.Id.info_item_title_textView);

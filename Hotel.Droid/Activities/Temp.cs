@@ -68,35 +68,4 @@ namespace Hotel.Droid.Activities
 		{ 
 		}
 	}
-
-	public class InfoTypeActivity
-	{
-
-	}
-
-	public class InfoItemClickListener : Java.Lang.Object, View.IOnClickListener
-	{
-		public void OnClick(View v)
-		{
-			throw new NotImplementedException();
-		}
-	}
-
-	public class InfoItemShareClickListener : Java.Lang.Object, View.IOnClickListener
-	{
-		public void OnClick(View v)
-		{
-			throw new NotImplementedException();
-		}
-	}
-
-	public class GalleryActivity
-	{
-
-	}
-
-	public class GeneralDescriptionActivity
-	{
-
-	}
 }

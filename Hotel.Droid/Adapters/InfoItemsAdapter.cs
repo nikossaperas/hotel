@@ -16,8 +16,8 @@ namespace Hotel.Droid.Adapters
 	public class InfoItemsAdapter : RecyclerView.Adapter
 	{
 		private List<InformationItem> Infos;
-		private InfoItemClickListener InfoItemClickListener;
-		private InfoItemShareClickListener InfoItemShareClickListener;
+		private InfoTypeActivity.InfoItemClickListener InfoItemClickListener;
+		private InfoTypeActivity.InfoItemShareClickListener InfoItemShareClickListener;
 
 		public override int ItemCount => this.Infos.Count;
 
@@ -30,7 +30,7 @@ namespace Hotel.Droid.Adapters
 		{
 		}
 
-		public InfoItemsAdapter(List<InformationItem> infos, InfoItemClickListener infoItemClickListener, InfoItemShareClickListener infoItemShareClickListener)
+		public InfoItemsAdapter(List<InformationItem> infos, InfoTypeActivity.InfoItemClickListener infoItemClickListener, InfoTypeActivity.InfoItemShareClickListener infoItemShareClickListener)
 		{
 			this.Infos = infos;
 			this.InfoItemClickListener = infoItemClickListener;
