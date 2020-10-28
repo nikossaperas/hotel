@@ -89,6 +89,7 @@
     <Compile Include="Activities\TransferInProgressDriverActivity.cs" />
     <Compile Include="Activities\TransferRequestActivity.cs" />
     <Compile Include="Activities\TransferRequestsMonitorActivity.cs" />
+    <Compile Include="Activities\WeatherNotificationActivity.cs" />
     <Compile Include="Adapters\AmentitiesAdapter.cs" />
     <Compile Include="Adapters\BasicServiceRequestsMonitorItemsAdapter.cs" />
     <Compile Include="Adapters\CarouselAdapter.cs" />
