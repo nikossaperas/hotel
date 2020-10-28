@@ -131,6 +131,14 @@ namespace Framework.Common
 			ThingsToDo
 		}
 
+		public enum AmenitiesRequest
+		{
+			Sleepers,
+			Towels,
+			ToiletPapper,
+			ExtraPillow
+		}
+
 		public enum TransferRequestMode
 		{
 			PickUp = 0,

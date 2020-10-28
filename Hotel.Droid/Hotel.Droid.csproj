@@ -62,7 +62,10 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Activities\AbstractActivity.cs" />
+    <Compile Include="Activities\AddMenuItemActivity.cs" />
+    <Compile Include="Activities\AmenitiesActivity.cs" />
     <Compile Include="Activities\MainActivity.cs" />
+    <Compile Include="Activities\ServicesAbstractActivity.cs" />
     <Compile Include="Activities\Temp.cs" />
     <Compile Include="Adapters\AmentitiesAdapter.cs" />
     <Compile Include="Adapters\BasicServiceRequestsMonitorItemsAdapter.cs" />
@@ -89,6 +92,7 @@
     <Compile Include="CustomViews\ParallaxScrollView.cs" />
     <Compile Include="CustomViews\ParallaxViewPager.cs" />
     <Compile Include="CustomViews\TouchableWrapper.cs" />
+    <Compile Include="Factories\BasicServiceRequestModelsFactory.cs" />
     <Compile Include="Factories\MealRequestModelsFactory.cs" />
     <Compile Include="Factories\TransferRequestModelsFactory.cs" />
     <Compile Include="Firebase\FirebaseClient.cs" />

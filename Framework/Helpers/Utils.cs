@@ -76,5 +76,14 @@ namespace Framework.Helpers
 		{
 			return typeof(T).Name.Replace("Model", "").Trim() + "s";
 		}
+
+		public static string GetUserIdentifier(string roomNumber, string email)
+		{
+			var userIdentifier = !string.IsNullOrEmpty(roomNumber)
+				? $"Room Number:{roomNumber} {(string.IsNullOrEmpty(email) ? "" : $" ({email})")}"
+				: $"Email: {email}";
+
+			return userIdentifier;
+		}
 	}
 }

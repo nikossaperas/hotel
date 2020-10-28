@@ -24,10 +24,11 @@ namespace Hotel.Droid.Activities
 	{
 
 	}
-	public class AmenitiesActivity
-	{
+
+	public class RoomAmenitiesActivity{
 
 	}
+
 	public class DoNotDisturbActivity
 	{
 
@@ -36,11 +37,7 @@ namespace Hotel.Droid.Activities
 	{
 
 	}
-
-	public class AddMenuItemActivity
-	{
-
-	}
+	
 	public class MealRequestItemDetailsActivity
 	{
 
@@ -136,11 +133,6 @@ namespace Hotel.Droid.Activities
 	}
 
 	public class GalleryActivity
-	{
-
-	}
-
-	public class RoomAmenitiesActivity
 	{
 
 	}
