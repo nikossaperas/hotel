@@ -64,6 +64,9 @@
     <Compile Include="Activities\AbstractActivity.cs" />
     <Compile Include="Activities\AddMenuItemActivity.cs" />
     <Compile Include="Activities\AmenitiesActivity.cs" />
+    <Compile Include="Activities\BaggageRequestActivity.cs" />
+    <Compile Include="Activities\BasicServiceRequestMonitorActivity.cs" />
+    <Compile Include="Activities\BreakfastInBedActivity.cs" />
     <Compile Include="Activities\MainActivity.cs" />
     <Compile Include="Activities\ServicesAbstractActivity.cs" />
     <Compile Include="Activities\Temp.cs" />
@@ -120,6 +123,7 @@
     <Compile Include="Helpers\AlertDialogListener.cs" />
     <Compile Include="Helpers\AndroidServicesClient.cs" />
     <Compile Include="Helpers\CenterZoomLayoutManager.cs" />
+    <Compile Include="Helpers\CustomTypefaceSpan.cs" />
     <Compile Include="Helpers\DependencyFactory.cs" />
     <Compile Include="Helpers\DroidEnums.cs" />
     <Compile Include="Helpers\DroidUtils.cs" />

@@ -5,7 +5,6 @@ using Android.Content.PM;
 using Android.Views;
 using Android.Widget;
 using Framework.Common;
-using Framework.Models;
 
 namespace Hotel.Droid.Activities
 {

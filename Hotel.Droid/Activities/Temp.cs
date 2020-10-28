@@ -59,26 +59,12 @@ namespace Hotel.Droid.Activities
 
 	}
 
-	public class BreakfastInBedActivity
-	{
-
-	}
-
 	public class EarlyCheckInLateCheckOutActivity
 	{
 
 	}
-
-	public class BaggageRequestActivity
-	{
-
-	}
+	
 	public class TransferRequestActivity
-	{
-
-	}
-
-	public class BasicServiceRequestMonitorActivity
 	{
 
 	}
@@ -95,14 +81,6 @@ namespace Hotel.Droid.Activities
 			return 0;
 		}
 	}
-
-	public class BasicServiceRequestMonitorItemClickListener
-	{
-		public void OnClick(View senderView, View itemView)
-		{
-		}
-	}
-
 
 	public class TransferRequestMonitorItemClickListener
 	{

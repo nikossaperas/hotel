@@ -2,6 +2,7 @@
 using Android.App;
 using Android.Content;
 using Android.Graphics;
+using Android.Support.V4.Content.Res;
 using Android.Text;
 using Android.Text.Style;
 using Android.Views;
@@ -174,7 +175,14 @@ namespace Hotel.Droid.Helpers
 			spannable.SetSpan(new StyleSpan(TypefaceStyle.Bold), 0, actualTitle.Length, SpanTypes.ExclusiveExclusive);
 			return spannable;
 		}
-		
+
+		public static SpannableString GetSpannableWithFontForString(Context context, string input)
+		{
+			SpannableString result = new SpannableString(input);
+			result.SetSpan(new CustomTypefaceSpan(ResourcesCompat.GetFont(context, Resource.Font.Laila)), 0, result.Length(), SpanTypes.ExclusiveExclusive);
+			return result;
+		}
+
 		public static Android.Graphics.Color GetTransparentColor()
 		{
 			return Android.Graphics.Color.ParseColor("#70beccdb");
