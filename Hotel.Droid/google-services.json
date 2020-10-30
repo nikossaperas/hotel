@@ -8,9 +8,9 @@
 	"client": [
 		{
 			"client_info": {
-				"mobilesdk_app_id": "1:879956704031:android:9dfcf85de3fbe707074e2a",
+				"mobilesdk_app_id": "1:879956704031:android:63907bbed04c9903074e2a",
 				"android_client_info": {
-					"package_name": "com.RTMechanics.Hotel.Droid"
+					"package_name": "com.realtimemechanics.hotel.droid"
 				}
 			},
 			"oauth_client": [
