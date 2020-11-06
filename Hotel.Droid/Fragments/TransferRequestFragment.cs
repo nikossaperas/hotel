@@ -866,7 +866,7 @@ namespace Hotel.Droid.Fragments
 		{
 			var appCenterInstallId = (this.Activity.Application as HotelApplication).InstallationId;
 
-			var total = this.TransferRequestCost.ToString(new NumberFormatInfo() { NumberDecimalSeparator = ".", NumberDecimalDigits = 2 });
+			var total = $"{decimal.Parse(this.TransferRequestCost):0.00}";
 
 			this.TransferRequest = TransferRequestModelsFactory.NewTransferRequest(this.TransferRequestCost, appCenterInstallId, this.PickUpLatLong, this.DestinationLatLong,total, this.PickUpAddress, this.DestinationAddress, null);
 
@@ -912,7 +912,8 @@ namespace Hotel.Droid.Fragments
 		private void HandleCheckForInProgressTransferRequests(TransferRequest inprogressTransferRequest)
 		{
 			//Remove the InProgressListener
-			FirebaseCheckForInProgressTransferRequestsQuery?.RemoveEventListener(FirebaseInProgressTransferRequestsEventListener);
+			if (FirebaseInProgressTransferRequestsEventListener != null)
+				FirebaseCheckForInProgressTransferRequestsQuery?.RemoveEventListener(FirebaseInProgressTransferRequestsEventListener);
 
 			if (inprogressTransferRequest != null)
 			{

@@ -81,7 +81,7 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewData.Text = "From: " + transferRequest.PickUpAddress + "\n" + "To: " + transferRequest.DestinationAddress;
 						itemHolder.TextViewTotal.Visibility = ViewStates.Visible;
 						itemHolder.TextViewTotal.Text = "Total: " + transferRequest.Total + "€";
-						itemHolder.ImageView.SetImageResource(Resource.Drawable.map);
+						itemHolder.ImageView.SetImageResource(Resource.Drawable.ic_menu_transfer_request);
 						break;
 					}
 				case LateCheckOutRequest lateCheckOutRequest:
