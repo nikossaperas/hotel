@@ -868,7 +868,7 @@ namespace Hotel.Droid.Fragments
 
 			var total = $"{decimal.Parse(this.TransferRequestCost):0.00}";
 
-			this.TransferRequest = TransferRequestModelsFactory.NewTransferRequest(this.TransferRequestCost, appCenterInstallId, this.PickUpLatLong, this.DestinationLatLong,total, this.PickUpAddress, this.DestinationAddress, null);
+			this.TransferRequest = TransferRequestModelsFactory.NewTransferRequest(appCenterInstallId, this.PickUpLatLong, this.DestinationLatLong,total, this.PickUpAddress, this.DestinationAddress, null);
 
 			this.firebaseTransferRequestTask = new FirebaseTransferRequestsPostTask(this, this.TransferRequest);
 			this.firebaseTransferRequestTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);

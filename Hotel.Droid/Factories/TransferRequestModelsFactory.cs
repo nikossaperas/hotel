@@ -43,7 +43,7 @@ namespace Hotel.Droid.Factories
 			return model;
 		}
 
-		public static TransferRequest NewTransferRequest(string total, string appcenterIntstalltionId, LatLng pickup, LatLng destination, string transferRequestCost, string pickUpAddress, string destinationAddrress, DateTime? scheduleTime = null)
+		public static TransferRequest NewTransferRequest(string appcenterIntstalltionId, LatLng pickup, LatLng destination, string total, string pickUpAddress, string destinationAddrress, DateTime? scheduleTime = null)
 		{
 			var newTransferRequestModel = new TransferRequest
 			{
