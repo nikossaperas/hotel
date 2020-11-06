@@ -147,7 +147,7 @@ namespace Hotel.Droid.Fragments
 				progressBarLoading.Visibility = ViewStates.Gone;
 				if (allRequestedServices.Any())
 				{
-					allRequestedServices.OrderByDescending(s => s.RequestTime).Reverse();
+					allRequestedServices = allRequestedServices.OrderByDescending(s => Utils.GetDateFromUnixTimeMilliseconds(s.RequestTime)).ToList();
 
 					requestedServicesRecycler.Visibility = ViewStates.Visible;
 

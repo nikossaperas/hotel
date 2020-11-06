@@ -38,6 +38,7 @@ using Hotel.Droid.Helpers;
 using Hotel.Droid.Interfaces;
 using Xamarin.Essentials;
 using Location = Android.Locations.Location;
+using System.Globalization;
 
 namespace Hotel.Droid.Fragments
 {
@@ -865,7 +866,9 @@ namespace Hotel.Droid.Fragments
 		{
 			var appCenterInstallId = (this.Activity.Application as HotelApplication).InstallationId;
 
-			this.TransferRequest = TransferRequestModelsFactory.NewTransferRequest(this.TransferRequestCost, appCenterInstallId, this.PickUpLatLong, this.DestinationLatLong, this.TransferRequestCost, this.PickUpAddress, this.DestinationAddress, null);
+			var total = this.TransferRequestCost.ToString(new NumberFormatInfo() { NumberDecimalSeparator = ".", NumberDecimalDigits = 2 });
+
+			this.TransferRequest = TransferRequestModelsFactory.NewTransferRequest(this.TransferRequestCost, appCenterInstallId, this.PickUpLatLong, this.DestinationLatLong,total, this.PickUpAddress, this.DestinationAddress, null);
 
 			this.firebaseTransferRequestTask = new FirebaseTransferRequestsPostTask(this, this.TransferRequest);
 			this.firebaseTransferRequestTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
