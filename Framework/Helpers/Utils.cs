@@ -111,5 +111,20 @@ namespace Framework.Helpers
 				return null;
 			}
 		}
+
+		public static string GetCollectionName(Enums.RoomServices roomService)
+		{
+			return $"{roomService}Requests";
+		}
+
+		public static string GetCollectionName(Enums.HotelServices hotelService)
+		{
+			return $"{hotelService}Requests";
+		}
+
+		public static string GetCollectionName(string serviceName)
+		{
+			return $"{serviceName}Requests";
+		}
 	}
 }

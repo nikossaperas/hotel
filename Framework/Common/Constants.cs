@@ -5,6 +5,7 @@ namespace Framework.Common
 	public static class Constants
 	{
 		public static string HotelName = "Ilianthos Houses";
+		public static string MailTo = "ilianthoshouses@gmail.com";
 		public static int ThrottleMillisecondsSecondsDuration = 1500;
 		public static int ThrottleMillisecondsSecondsCurrentLocationDuration = 1000;
 		public static List<string> PaymentKeys = new List<string> { "RequestKey", "RequestType", "FirebaseUserToken", "ClosePaymentAfterResponse" };

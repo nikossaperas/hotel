@@ -17,8 +17,8 @@ namespace Hotel.Droid.Activities
 	[Activity(WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class ContactActivity : AbstractActivity
 	{
-		private IDisposable phoneClickObservable;
-		private IDisposable mailClickObservable;
+		private IDisposable _phoneClickObservable;
+		private IDisposable _mailClickObservable;
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -34,7 +34,7 @@ namespace Hotel.Droid.Activities
 				this.SupportActionBar.SetDisplayShowTitleEnabled(false);
 
 				var titleBarView = LayoutInflater.From(this).Inflate(Resource.Layout.activity_title_bar, null);
-				titleBarView.FindViewById<TextView>(Resource.Id.activity_title_bar_textview).TextFormatted = UIHelper.GetSpannableWithFontForString(this, "Ilianthos Houses");
+				titleBarView.FindViewById<TextView>(Resource.Id.activity_title_bar_textview).TextFormatted = UIHelper.GetSpannableWithFontForString(this, Constants.HotelName);
 				this.SupportActionBar.CustomView = titleBarView;
 			}
 		}
@@ -44,9 +44,9 @@ namespace Hotel.Droid.Activities
 			var phoneConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.contact_phone_constraint);
 			var mailConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.contact_mail_constraint);
 
-			this.phoneClickObservable?.Dispose();
+			this._phoneClickObservable?.Dispose();
 
-			this.phoneClickObservable = Observable.FromEventPattern(
+			this._phoneClickObservable = Observable.FromEventPattern(
 					handler => phoneConstraint.Click += handler,
 					handler => phoneConstraint.Click -= handler)
 				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
@@ -59,9 +59,9 @@ namespace Hotel.Droid.Activities
 					StartActivity(i);
 				});
 
-			this.mailClickObservable?.Dispose();
+			this._mailClickObservable?.Dispose();
 
-			this.mailClickObservable = Observable.FromEventPattern(
+			this._mailClickObservable = Observable.FromEventPattern(
 					handler => mailConstraint.Click += handler,
 					handler => mailConstraint.Click -= handler)
 				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
@@ -70,7 +70,7 @@ namespace Hotel.Droid.Activities
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (obj) =>
 				{
-					Intent emailIntent = new Intent(Intent.ActionSendto, Android.Net.Uri.FromParts("mailto", "ilianthoshouses@gmail.com", null));
+					Intent emailIntent = new Intent(Intent.ActionSendto, Android.Net.Uri.FromParts("mailto", Constants.MailTo, null));
 					emailIntent.PutExtra(Intent.ExtraSubject, "Subject");
 					emailIntent.PutExtra(Intent.ExtraText, "Body");
 					StartActivity(Intent.CreateChooser(emailIntent, "Send email..."));
@@ -85,8 +85,8 @@ namespace Hotel.Droid.Activities
 
 		public void DisposeSubscriptions()
 		{
-			this.phoneClickObservable?.Dispose();
-			this.mailClickObservable?.Dispose();
+			this._phoneClickObservable?.Dispose();
+			this._mailClickObservable?.Dispose();
 		}
 
 		protected override void OnStop()

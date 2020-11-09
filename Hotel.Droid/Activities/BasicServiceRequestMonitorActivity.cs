@@ -22,30 +22,28 @@ using Hotel.Droid.Adapters;
 using Hotel.Droid.CustomViews;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.ViewHolders;
+using Framework.Helpers;
 
 namespace Hotel.Droid.Activities
 {
 	[Activity(Label = "Basic Service Requests Monitor", ParentActivity = typeof(MainActivity), WindowSoftInputMode = SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class BasicServiceRequestMonitorActivity : AbstractActivity
 	{
-		private string ServiceName { get; set; }
-		private Enums.RoomServices? RoomServices { get; set; }
-		private Enums.HotelServices? HotelServices { get; set; }
-		
-		private RecyclerView BasicServiceRequestsItemsRecycler;
-		private Query FirebaseBasicServiceRequestsQuery;
-		private IChildEventListener FirebaseBasicServiceRequestsChildEventListener;
-		private IValueEventListener FirebaseCountBasicServiceRequestsEventListener;
-		private Android.Support.V4.App.DialogFragment BasicServiceRequestMonitorDialog;
-		private TextView NoItemsTextView;
-		private ProgressBar BasicServiceRequestsProgress;
-		private bool IsInDetailsMode = false;
-		private MarginItemDecoration itemDecoration;
+		private string _serviceName;
+		private Enums.RoomServices? _roomServices;
+		private Enums.HotelServices? _hotelServices;
+		private RecyclerView _basicServiceRequestsItemsRecycler;
+		private Query _firebaseBasicServiceRequestsQuery;
+		private IChildEventListener _firebaseBasicServiceRequestsChildEventListener;
+		private IValueEventListener _firebaseCountBasicServiceRequestsEventListener;
+		private Android.Support.V4.App.DialogFragment _basicServiceRequestMonitorDialog;
+		private TextView _noItemsTextView;
+		private ProgressBar _basicServiceRequestsProgress;
+		private bool _isInDetailsMode;
+		private MarginItemDecoration _itemDecoration;
 		private FloatingActionButton DetailsFab { get; set; }
-
-		private ISimpleAudioPlayer SimpleAudioPlayer;
-
-		private long MonitorLoadTime;
+		private ISimpleAudioPlayer _simpleAudioPlayer;
+		private long _monitorLoadTime;
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -67,124 +65,124 @@ namespace Hotel.Droid.Activities
 		{
 			try
 			{
-				MonitorLoadTime = DroidUtils.GetCurrentUnixTimeInMilliseconds();
+				_monitorLoadTime = DroidUtils.GetCurrentUnixTimeInMilliseconds();
 
-				if (SimpleAudioPlayer == null)
+				if (_simpleAudioPlayer == null)
 				{
-					SimpleAudioPlayer = CrossSimpleAudioPlayer.CreateSimpleAudioPlayer();
-					Stream beepStream = GetType().Assembly.GetManifestResourceStream("IlianthosHouses.Resources.beep.mp3");
-					bool isSuccess = SimpleAudioPlayer.Load(beepStream);
+					_simpleAudioPlayer = CrossSimpleAudioPlayer.CreateSimpleAudioPlayer();
+					Stream beepStream = GetType().Assembly.GetManifestResourceStream("com.realtimemechanics.hotel.droid.Resources.beep.mp3");
+					_simpleAudioPlayer.Load(beepStream);
 				}
 			}
-			catch(Exception ex)
+			catch (Exception ex)
 			{
 				Crashes.TrackError(ex);
 			}
 
-			this.ServiceName = this.Intent.GetStringExtra(nameof(ServiceName));
+			this._serviceName = this.Intent.GetStringExtra(nameof(_serviceName));
 
-			if (string.IsNullOrEmpty(this.ServiceName))
+			if (string.IsNullOrEmpty(this._serviceName))
 				Finish();
 
-			if (Enum.TryParse(typeof(Enums.RoomServices), this.ServiceName, out object roomServices))
-				this.RoomServices = (Enums.RoomServices)roomServices;
+			if (Enum.TryParse(typeof(Enums.RoomServices), this._serviceName, out object roomServices))
+				this._roomServices = (Enums.RoomServices)roomServices;
 
-			if (Enum.TryParse(typeof(Enums.HotelServices), this.ServiceName, out object hotelServices))
-				this.HotelServices = (Enums.HotelServices)hotelServices;
+			if (Enum.TryParse(typeof(Enums.HotelServices), this._serviceName, out object hotelServices))
+				this._hotelServices = (Enums.HotelServices)hotelServices;
 
 			SetPageTitle();
 
 
-			this.BasicServiceRequestsItemsRecycler = this.FindViewById<RecyclerView>(Resource.Id.basic_service_requests_monitor_recyclerView);
-			this.BasicServiceRequestsItemsRecycler.SetLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.Vertical, false));
+			this._basicServiceRequestsItemsRecycler = this.FindViewById<RecyclerView>(Resource.Id.basic_service_requests_monitor_recyclerView);
+			this._basicServiceRequestsItemsRecycler.SetLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.Vertical, false));
 
-			if (this.itemDecoration != null)
-				this.BasicServiceRequestsItemsRecycler.RemoveItemDecoration(this.itemDecoration);
+			if (this._itemDecoration != null)
+				this._basicServiceRequestsItemsRecycler.RemoveItemDecoration(this._itemDecoration);
 
-			this.itemDecoration = new MarginItemDecoration((int)Resources.GetDimension(Resource.Dimension.recycler_items_space));
-			this.BasicServiceRequestsItemsRecycler.AddItemDecoration(itemDecoration);
+			this._itemDecoration = new MarginItemDecoration((int)Resources.GetDimension(Resource.Dimension.recycler_items_space));
+			this._basicServiceRequestsItemsRecycler.AddItemDecoration(_itemDecoration);
 
-			this.BasicServiceRequestsProgress = this.FindViewById<ProgressBar>(Resource.Id.basic_service_requests_monitor_progress);
-			this.NoItemsTextView = this.FindViewById<TextView>(Resource.Id.basic_service_requests_monitor_no_items_text);
+			this._basicServiceRequestsProgress = this.FindViewById<ProgressBar>(Resource.Id.basic_service_requests_monitor_progress);
+			this._noItemsTextView = this.FindViewById<TextView>(Resource.Id.basic_service_requests_monitor_no_items_text);
 
 			this.DetailsFab = this.FindViewById<FloatingActionButton>(Resource.Id.basic_service_requests_monitor_details_fab);
 			this.DetailsFab.SetOnClickListener(new DetailsFabClickListener(this));
 			this.DetailsFab.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor() });
 
 			//Show loader
-			this.BasicServiceRequestsProgress.Visibility = ViewStates.Visible;
+			this._basicServiceRequestsProgress.Visibility = ViewStates.Visible;
 
-			this.BasicServiceRequestsItemsRecycler.SetAdapter(new BasicServiceRequestsMonitorItemsAdapter(new List<BasicServiceRequest>(), new BasicServiceRequestMonitorItemClickListener(this.BasicServiceRequestsItemsRecycler, this), this.IsInDetailsMode,this.ServiceName));
+			this._basicServiceRequestsItemsRecycler.SetAdapter(new BasicServiceRequestsMonitorItemsAdapter(new List<BasicServiceRequest>(), new BasicServiceRequestMonitorItemClickListener(this._basicServiceRequestsItemsRecycler, this), this._isInDetailsMode, this._serviceName));
 
 			//Connect to Firebase and get the models!
-			if (FirebaseBasicServiceRequestsChildEventListener != null)
+			if (_firebaseBasicServiceRequestsChildEventListener != null)
 			{
-				FirebaseBasicServiceRequestsQuery?.RemoveEventListener(FirebaseBasicServiceRequestsChildEventListener);
+				_firebaseBasicServiceRequestsQuery?.RemoveEventListener(_firebaseBasicServiceRequestsChildEventListener);
 			}
 
-			if (FirebaseCountBasicServiceRequestsEventListener != null)
+			if (_firebaseCountBasicServiceRequestsEventListener != null)
 			{
-				FirebaseBasicServiceRequestsQuery?.RemoveEventListener(FirebaseCountBasicServiceRequestsEventListener);
+				_firebaseBasicServiceRequestsQuery?.RemoveEventListener(_firebaseCountBasicServiceRequestsEventListener);
 			}
 
-			if (FirebaseBasicServiceRequestsQuery == null)
+			if (_firebaseBasicServiceRequestsQuery == null)
 			{
-				FirebaseBasicServiceRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference($"{this.ServiceName}Requests").OrderByChild("RequestTime");
+				_firebaseBasicServiceRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(this._serviceName)).OrderByChild("RequestTime");
 			}
 
-			FirebaseBasicServiceRequestsChildEventListener = new FirebaseBasicServiceRequestChildEventListener(this);
+			_firebaseBasicServiceRequestsChildEventListener = new FirebaseBasicServiceRequestChildEventListener(this);
 
-			FirebaseBasicServiceRequestsQuery.AddChildEventListener(FirebaseBasicServiceRequestsChildEventListener);
+			_firebaseBasicServiceRequestsQuery.AddChildEventListener(_firebaseBasicServiceRequestsChildEventListener);
 
-			FirebaseCountBasicServiceRequestsEventListener = new FirebaseBasicServiceRequestCountEventListener(this);
+			_firebaseCountBasicServiceRequestsEventListener = new FirebaseBasicServiceRequestCountEventListener(this);
 
-			FirebaseBasicServiceRequestsQuery.AddListenerForSingleValueEvent(FirebaseCountBasicServiceRequestsEventListener);
+			_firebaseBasicServiceRequestsQuery.AddListenerForSingleValueEvent(_firebaseCountBasicServiceRequestsEventListener);
 		}
 
 		private void SetPageTitle()
 		{
-			if (this.SupportActionBar != null)
-			{
-				string pageTitle = string.Empty;
-				if (this.RoomServices != null)
-				{
-					pageTitle = DroidUtils.GetRoomServicePageTitle((Enums.RoomServices)this.RoomServices);
-				}
-				else if (this.HotelServices != null)
-				{
-					pageTitle = DroidUtils.GetHotelServicePageTitle((Enums.HotelServices)this.HotelServices);
-				}
+			if (this.SupportActionBar == null)
+				return;
 
-				this.SupportActionBar.TitleFormatted = UIHelper.GetSpannableWithFontForString(this, pageTitle);
+			string pageTitle = string.Empty;
+			if (this._roomServices != null)
+			{
+				pageTitle = DroidUtils.GetRoomServicePageTitle((Enums.RoomServices)this._roomServices);
 			}
+			else if (this._hotelServices != null)
+			{
+				pageTitle = DroidUtils.GetHotelServicePageTitle((Enums.HotelServices)this._hotelServices);
+			}
+
+			this.SupportActionBar.TitleFormatted = UIHelper.GetSpannableWithFontForString(this, pageTitle);
 		}
 
 		private void DisposeSubscriptions()
 		{
-			if (FirebaseBasicServiceRequestsChildEventListener != null)
+			if (_firebaseBasicServiceRequestsChildEventListener != null)
 			{
-				FirebaseBasicServiceRequestsQuery?.RemoveEventListener(FirebaseBasicServiceRequestsChildEventListener);
+				_firebaseBasicServiceRequestsQuery?.RemoveEventListener(_firebaseBasicServiceRequestsChildEventListener);
 			}
 
-			FirebaseBasicServiceRequestsChildEventListener = null;
+			_firebaseBasicServiceRequestsChildEventListener = null;
 
-			if (FirebaseCountBasicServiceRequestsEventListener != null)
+			if (_firebaseCountBasicServiceRequestsEventListener != null)
 			{
-				FirebaseBasicServiceRequestsQuery?.RemoveEventListener(FirebaseCountBasicServiceRequestsEventListener);
+				_firebaseBasicServiceRequestsQuery?.RemoveEventListener(_firebaseCountBasicServiceRequestsEventListener);
 			}
 
-			FirebaseCountBasicServiceRequestsEventListener = null;
+			_firebaseCountBasicServiceRequestsEventListener = null;
 
-			FirebaseBasicServiceRequestsQuery = null;
+			_firebaseBasicServiceRequestsQuery = null;
 
-			this.BasicServiceRequestMonitorDialog?.Dismiss();
-			this.BasicServiceRequestMonitorDialog = null;
+			this._basicServiceRequestMonitorDialog?.Dismiss();
+			this._basicServiceRequestMonitorDialog = null;
 
-			this.BasicServiceRequestsItemsRecycler?.SetLayoutManager(null);
-			this.BasicServiceRequestsItemsRecycler?.SetAdapter(null);
+			this._basicServiceRequestsItemsRecycler?.SetLayoutManager(null);
+			this._basicServiceRequestsItemsRecycler?.SetAdapter(null);
 
-			this.SimpleAudioPlayer?.Dispose();
-			this.SimpleAudioPlayer = null;
+			this._simpleAudioPlayer?.Dispose();
+			this._simpleAudioPlayer = null;
 
 		}
 
@@ -196,8 +194,8 @@ namespace Hotel.Droid.Activities
 
 		private void SaveCurrentMode()
 		{
-			var existingExtras = this.Intent.Extras ?? new Bundle();
-			existingExtras.PutString(nameof(ServiceName), this.ServiceName);
+			Bundle existingExtras = this.Intent.Extras ?? new Bundle();
+			existingExtras.PutString(nameof(_serviceName), this._serviceName);
 			this.Intent.PutExtras(existingExtras);
 		}
 
@@ -228,60 +226,50 @@ namespace Hotel.Droid.Activities
 
 		public void HandleDetailsClick()
 		{
-			this.IsInDetailsMode = !this.IsInDetailsMode;
+			this._isInDetailsMode = !this._isInDetailsMode;
 
 			DisposeSubscriptions();
 
 			Init();
 
-			this.DetailsFab.BackgroundTintList = this.IsInDetailsMode ?
+			this.DetailsFab.BackgroundTintList = this._isInDetailsMode ?
 				new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { Android.Graphics.Color.DarkGreen, Android.Graphics.Color.DarkGreen, Android.Graphics.Color.DarkGreen, Android.Graphics.Color.DarkGreen }) :
 				new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor() });
 		}
 
 		public void HandleCountMealRequests(List<BasicServiceRequest> models)
 		{
-			int modelsCount = default(int);
-
-			if (this.IsInDetailsMode)
-			{
-				modelsCount = models.Count;
-			}
-			else
-			{
-				//TODO:Verify this!
-				modelsCount = models.Count(model => model.Status == Enums.BasicServiceRequestsStatus.Received);
-			}
+			int modelsCount = this._isInDetailsMode ? models.Count : models.Count(model => model.Status == Enums.BasicServiceRequestsStatus.Received);
 
 			if (modelsCount == 0)
 			{
 				//Hide the loader				
-				this.BasicServiceRequestsProgress.Visibility = ViewStates.Gone;
+				this._basicServiceRequestsProgress.Visibility = ViewStates.Gone;
 
 				//Show no items msg
-				this.NoItemsTextView.Visibility = ViewStates.Visible;
+				this._noItemsTextView.Visibility = ViewStates.Visible;
 			}
 			else
 			{
 				//Hide the loader
-				this.BasicServiceRequestsProgress.Visibility = ViewStates.Gone;
+				this._basicServiceRequestsProgress.Visibility = ViewStates.Gone;
 
 				//Hide no items msg
-				this.NoItemsTextView.Visibility = ViewStates.Gone;
+				this._noItemsTextView.Visibility = ViewStates.Gone;
 			}
 		}
 
 		public void HandleBasicServiceRequestAdded(BasicServiceRequest addedItem)
 		{
-			if (this.BasicServiceRequestsItemsRecycler.GetAdapter() is BasicServiceRequestsMonitorItemsAdapter basicServiceRequestsMonitorAdapter)
+			if (this._basicServiceRequestsItemsRecycler.GetAdapter() is BasicServiceRequestsMonitorItemsAdapter basicServiceRequestsMonitorAdapter)
 			{
-				if (this.IsInDetailsMode)
+				if (this._isInDetailsMode)
 				{
 					basicServiceRequestsMonitorAdapter.InsertModelItemOnTop(addedItem);
 
 					basicServiceRequestsMonitorAdapter.NotifyItemInserted(0);
 
-					this.BasicServiceRequestsItemsRecycler.SmoothScrollToPosition(0);
+					this._basicServiceRequestsItemsRecycler.SmoothScrollToPosition(0);
 				}
 				else
 				{
@@ -291,11 +279,11 @@ namespace Hotel.Droid.Activities
 
 						basicServiceRequestsMonitorAdapter.NotifyItemInserted(0);
 
-						this.BasicServiceRequestsItemsRecycler.SmoothScrollToPosition(0);
+						this._basicServiceRequestsItemsRecycler.SmoothScrollToPosition(0);
 
-						if(addedItem.RequestTime > MonitorLoadTime)
+						if (addedItem.RequestTime > _monitorLoadTime)
 						{
-							SimpleAudioPlayer?.Play();
+							_simpleAudioPlayer?.Play();
 						}
 					}
 				}
@@ -304,35 +292,35 @@ namespace Hotel.Droid.Activities
 				if (basicServiceRequestsMonitorAdapter.GetModel().Count > 0)
 				{
 					//Hide no items msg
-					this.NoItemsTextView.Visibility = ViewStates.Gone;
+					this._noItemsTextView.Visibility = ViewStates.Gone;
 				}
 			}
 		}
 
 		public void HandleBasicServiceRequestChanged(BasicServiceRequest updatedItem)
 		{
-			if (this.BasicServiceRequestsItemsRecycler.GetAdapter() is BasicServiceRequestsMonitorItemsAdapter basicServiceRequestsMonitorAdapter)
+			if (this._basicServiceRequestsItemsRecycler.GetAdapter() is BasicServiceRequestsMonitorItemsAdapter basicServiceRequestsMonitorAdapter)
 			{
-				var oldItem = basicServiceRequestsMonitorAdapter?.GetModel().FirstOrDefault(m => m.Key == updatedItem.Key);
+				BasicServiceRequest oldItem = basicServiceRequestsMonitorAdapter.GetModel().FirstOrDefault(m => m.Key == updatedItem.Key);
 
-				if (this.IsInDetailsMode)
+				if (this._isInDetailsMode)
 				{
-					var oldItemIndex = basicServiceRequestsMonitorAdapter.GetModel().IndexOf(oldItem);
+					int oldItemIndex = basicServiceRequestsMonitorAdapter.GetModel().IndexOf(oldItem);
 					if (oldItemIndex != -1)
 					{
-						basicServiceRequestsMonitorAdapter.NotifyItemChanged((int)oldItemIndex);
+						basicServiceRequestsMonitorAdapter.NotifyItemChanged(oldItemIndex);
 					}
 				}
 				else
 				{
 					if (oldItem != null && oldItem.Status != updatedItem.Status)
 					{
-						var oldItemIndex = basicServiceRequestsMonitorAdapter.GetModel().IndexOf(oldItem);
+						int oldItemIndex = basicServiceRequestsMonitorAdapter.GetModel().IndexOf(oldItem);
 						if (oldItemIndex != -1)
 						{
-							if (updatedItem.Status == Enums.BasicServiceRequestsStatus.Accepted || 
-							    updatedItem.Status == Enums.BasicServiceRequestsStatus.Declined ||
-							    updatedItem.Status == Enums.BasicServiceRequestsStatus.UserCanceled)
+							if (updatedItem.Status == Enums.BasicServiceRequestsStatus.Accepted ||
+								updatedItem.Status == Enums.BasicServiceRequestsStatus.Declined ||
+								updatedItem.Status == Enums.BasicServiceRequestsStatus.UserCanceled)
 							{
 								basicServiceRequestsMonitorAdapter.RemoveModelItem(oldItemIndex);
 								basicServiceRequestsMonitorAdapter.NotifyItemRemoved(oldItemIndex);
@@ -345,20 +333,20 @@ namespace Hotel.Droid.Activities
 				if (basicServiceRequestsMonitorAdapter.GetModel().Count == 0)
 				{
 					//Show no items msg
-					this.NoItemsTextView.Visibility = ViewStates.Visible;
+					this._noItemsTextView.Visibility = ViewStates.Visible;
 				}
 			}
 		}
 
 		public void HandleBasicServiceRequestRemoved(string removedItemKey)
 		{
-			if (this.BasicServiceRequestsItemsRecycler.GetAdapter() is BasicServiceRequestsMonitorItemsAdapter basicServiceRequestsMonitorAdapter)
+			if (this._basicServiceRequestsItemsRecycler.GetAdapter() is BasicServiceRequestsMonitorItemsAdapter basicServiceRequestsMonitorAdapter)
 			{
-				var oldItem = basicServiceRequestsMonitorAdapter.GetModel().FirstOrDefault(m => m.Key == removedItemKey);
+				BasicServiceRequest oldItem = basicServiceRequestsMonitorAdapter.GetModel().FirstOrDefault(m => m.Key == removedItemKey);
 
 				if (oldItem != null)
 				{
-					var oldItemIndex = basicServiceRequestsMonitorAdapter.GetModel().IndexOf(oldItem);
+					int oldItemIndex = basicServiceRequestsMonitorAdapter.GetModel().IndexOf(oldItem);
 					basicServiceRequestsMonitorAdapter.RemoveModelItem(oldItemIndex);
 					basicServiceRequestsMonitorAdapter.NotifyItemRemoved(oldItemIndex);
 				}
@@ -366,7 +354,7 @@ namespace Hotel.Droid.Activities
 				if (basicServiceRequestsMonitorAdapter.GetModel().Count == 0)
 				{
 					//Show no items msg
-					this.NoItemsTextView.Visibility = ViewStates.Visible;
+					this._noItemsTextView.Visibility = ViewStates.Visible;
 				}
 			}
 		}
@@ -376,7 +364,7 @@ namespace Hotel.Droid.Activities
 			if (currentStatus == Enums.BasicServiceRequestsStatus.Received)
 			{
 				//Decline clicked
-				var updateStatusTask = new UpdateBasicServiceRequestStatusTask(this, this.ServiceName, keyItemClicked, Enums.BasicServiceRequestsStatus.Declined);
+				UpdateBasicServiceRequestStatusTask updateStatusTask = new UpdateBasicServiceRequestStatusTask(this, this._serviceName, keyItemClicked, Enums.BasicServiceRequestsStatus.Declined);
 				updateStatusTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 			}
 		}
@@ -392,24 +380,24 @@ namespace Hotel.Droid.Activities
 
 			if (newStatus != null)
 			{
-				var updateStatusTask = new UpdateBasicServiceRequestStatusTask(this,this.ServiceName, key, (Enums.BasicServiceRequestsStatus)newStatus);
+				UpdateBasicServiceRequestStatusTask updateStatusTask = new UpdateBasicServiceRequestStatusTask(this, this._serviceName, key, (Enums.BasicServiceRequestsStatus)newStatus);
 				updateStatusTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 			}
 			else
 			{
-				var adapter = this.BasicServiceRequestsItemsRecycler.GetAdapter() as BasicServiceRequestsMonitorItemsAdapter;
+				BasicServiceRequestsMonitorItemsAdapter adapter = this._basicServiceRequestsItemsRecycler.GetAdapter() as BasicServiceRequestsMonitorItemsAdapter;
 				if (adapter == null)
 					return;
 
-				var basicServiceRequestModelItem = adapter.GetModel().FirstOrDefault(m => m.Key == key);
+				BasicServiceRequest basicServiceRequestModelItem = adapter.GetModel().FirstOrDefault(m => m.Key == key);
 				if (basicServiceRequestModelItem != null)
 				{
-					var itemIndex = adapter.GetModel().IndexOf(basicServiceRequestModelItem);
+					int itemIndex = adapter.GetModel().IndexOf(basicServiceRequestModelItem);
 
 					if (itemIndex == -1)
 						return;
 
-					if (this.BasicServiceRequestsItemsRecycler.FindViewHolderForAdapterPosition(itemIndex) is
+					if (this._basicServiceRequestsItemsRecycler.FindViewHolderForAdapterPosition(itemIndex) is
 						BasicServiceRequestsMonitorItemViewHolder holder)
 					{
 						holder.ProgressBarForButtonA.Visibility = ViewStates.Gone;
@@ -421,38 +409,38 @@ namespace Hotel.Droid.Activities
 
 		public void HandleButtonClickResponse(string key, bool failed)
 		{
-			var adapter = this.BasicServiceRequestsItemsRecycler.GetAdapter() as BasicServiceRequestsMonitorItemsAdapter;
-			
+			BasicServiceRequestsMonitorItemsAdapter adapter = this._basicServiceRequestsItemsRecycler.GetAdapter() as BasicServiceRequestsMonitorItemsAdapter;
+
 			if (adapter == null)
 				return;
-			
+
 			if (failed)
 			{
-				var basicServiceRequestModelItem = adapter.GetModel().FirstOrDefault(m => m.Key == key);
+				BasicServiceRequest basicServiceRequestModelItem = adapter.GetModel().FirstOrDefault(m => m.Key == key);
 				if (basicServiceRequestModelItem != null)
 				{
-					var itemIndex = adapter.GetModel().IndexOf(basicServiceRequestModelItem);
-					if (this.BasicServiceRequestsItemsRecycler.FindViewHolderForAdapterPosition(itemIndex) is BasicServiceRequestsMonitorItemViewHolder holder)
+					int itemIndex = adapter.GetModel().IndexOf(basicServiceRequestModelItem);
+					if (this._basicServiceRequestsItemsRecycler.FindViewHolderForAdapterPosition(itemIndex) is BasicServiceRequestsMonitorItemViewHolder holder)
 					{
 						holder.ButtonA.Enabled = true;
 						holder.ButtonB.Enabled = true;
 						holder.ProgressBarForButtonA.Visibility = ViewStates.Gone;
 						holder.ProgressBarForButtonB.Visibility = ViewStates.Gone;
-						UIHelper.ShowSnackBar(this, "An error occured. Please try again", Snackbar.LengthLong);
+						UIHelper.ShowSnackBar(this,this.GetString(Resource.String.general_error), Snackbar.LengthLong);
 					}
 				}
 			}
 			else
 			{
-				var basicServiceRequestModelItem = adapter.GetModel().FirstOrDefault(m => m.Key == key);
+				BasicServiceRequest basicServiceRequestModelItem = adapter.GetModel().FirstOrDefault(m => m.Key == key);
 				if (basicServiceRequestModelItem != null)
 				{
-					var itemIndex = adapter.GetModel().IndexOf(basicServiceRequestModelItem);
+					int itemIndex = adapter.GetModel().IndexOf(basicServiceRequestModelItem);
 
 					if (itemIndex == -1)
 						return;
 
-					if (this.BasicServiceRequestsItemsRecycler.FindViewHolderForAdapterPosition(itemIndex) is
+					if (this._basicServiceRequestsItemsRecycler.FindViewHolderForAdapterPosition(itemIndex) is
 						BasicServiceRequestsMonitorItemViewHolder holder)
 					{
 						holder.ProgressBarForButtonA.Visibility = ViewStates.Gone;
@@ -464,20 +452,20 @@ namespace Hotel.Droid.Activities
 
 		public void HandleButtonViewClick(string keyItemClicked)
 		{
-			var basicServiceRequestsMonitorAdapter = this.BasicServiceRequestsItemsRecycler.GetAdapter() as BasicServiceRequestsMonitorItemsAdapter;
-			var modelItem = basicServiceRequestsMonitorAdapter?.GetModel()?.FirstOrDefault(m => m.Key == keyItemClicked);
+			BasicServiceRequestsMonitorItemsAdapter basicServiceRequestsMonitorAdapter = this._basicServiceRequestsItemsRecycler.GetAdapter() as BasicServiceRequestsMonitorItemsAdapter;
+			BasicServiceRequest modelItem = basicServiceRequestsMonitorAdapter?.GetModel()?.FirstOrDefault(m => m.Key == keyItemClicked);
 			if (modelItem != null)
 			{
-				this.BasicServiceRequestMonitorDialog?.Dismiss();
-				this.BasicServiceRequestMonitorDialog = new BasicServiceDialogFragment(modelItem);
-				this.BasicServiceRequestMonitorDialog.Show(this.SupportFragmentManager, "basic_service_dialog");
+				this._basicServiceRequestMonitorDialog?.Dismiss();
+				this._basicServiceRequestMonitorDialog = new BasicServiceDialogFragment(modelItem);
+				this._basicServiceRequestMonitorDialog.Show(this.SupportFragmentManager, "basic_service_dialog");
 			}
 		}
 
 		private class FirebaseBasicServiceRequestChildEventListener : Java.Lang.Object, IChildEventListener
 		{
 			private WeakReference<BasicServiceRequestMonitorActivity> weekBasicServiceRequestMonitorActivity;
-			
+
 
 			public FirebaseBasicServiceRequestChildEventListener(BasicServiceRequestMonitorActivity activity)
 			{
@@ -491,18 +479,18 @@ namespace Hotel.Droid.Activities
 
 			public void OnChildAdded(DataSnapshot snapshot, string previousChildName)
 			{
-				this.weekBasicServiceRequestMonitorActivity.TryGetTarget(out var basicServiceRequestMonitorActivity);
+				this.weekBasicServiceRequestMonitorActivity.TryGetTarget(out BasicServiceRequestMonitorActivity basicServiceRequestMonitorActivity);
 				if (basicServiceRequestMonitorActivity != null && snapshot?.Value != null)
 				{
-					var requestTime = long.Parse(snapshot.Child("RequestTime").Value.ToString());
-					var status = int.Parse(snapshot.Child("Status").Value.ToString()).ToString();
-					var id = snapshot.Child("Id").Value.ToString();
-					var installationId = snapshot.Child("InstallationId").Value.ToString();
-					var actionData = snapshot.Child("ActionData").Value.ToString();
-					var userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
-					var reservationCode = snapshot.Child("ReservationCode").Value.ToString();
-					
-					var basicServiceRequest = BasicServiceRequest.Factory.FromFirebaseObject(status, snapshot.Key);
+					long requestTime = long.Parse(snapshot.Child("RequestTime").Value.ToString());
+					string status = int.Parse(snapshot.Child("Status").Value.ToString()).ToString();
+					string id = snapshot.Child("Id").Value.ToString();
+					string installationId = snapshot.Child("InstallationId").Value.ToString();
+					string actionData = snapshot.Child("ActionData").Value.ToString();
+					string userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
+					string reservationCode = snapshot.Child("ReservationCode").Value.ToString();
+
+					BasicServiceRequest basicServiceRequest = BasicServiceRequest.Factory.FromFirebaseObject(status, snapshot.Key);
 
 					basicServiceRequest.Key = snapshot.Key;
 					basicServiceRequest.Id = id;
@@ -518,19 +506,19 @@ namespace Hotel.Droid.Activities
 
 			public void OnChildChanged(DataSnapshot snapshot, string previousChildName)
 			{
-				this.weekBasicServiceRequestMonitorActivity.TryGetTarget(out var basicServiceRequestMonitorActivity);
+				this.weekBasicServiceRequestMonitorActivity.TryGetTarget(out BasicServiceRequestMonitorActivity basicServiceRequestMonitorActivity);
 				if (basicServiceRequestMonitorActivity != null && snapshot?.Value != null)
 				{
-					var requestTime = long.Parse(snapshot.Child("RequestTime").Value.ToString());
-					var status = int.Parse(snapshot.Child("Status").Value.ToString()).ToString();
-					var id = snapshot.Child("Id").Value.ToString();
-					var installationId = snapshot.Child("InstallationId").Value.ToString();
-					var actionData = snapshot.Child("ActionData").Value.ToString();
-					var userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
-					var reservationCode = snapshot.Child("ReservationCode").Value.ToString();
-					
-					var basicServiceRequest = BasicServiceRequest.Factory.FromFirebaseObject(status, snapshot.Key);
-					
+					long requestTime = long.Parse(snapshot.Child("RequestTime").Value.ToString());
+					string status = int.Parse(snapshot.Child("Status").Value.ToString()).ToString();
+					string id = snapshot.Child("Id").Value.ToString();
+					string installationId = snapshot.Child("InstallationId").Value.ToString();
+					string actionData = snapshot.Child("ActionData").Value.ToString();
+					string userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
+					string reservationCode = snapshot.Child("ReservationCode").Value.ToString();
+
+					BasicServiceRequest basicServiceRequest = BasicServiceRequest.Factory.FromFirebaseObject(status, snapshot.Key);
+
 					basicServiceRequest.Key = snapshot.Key;
 					basicServiceRequest.Id = id;
 					basicServiceRequest.InstallationId = installationId;
@@ -551,10 +539,10 @@ namespace Hotel.Droid.Activities
 
 			public void OnChildRemoved(DataSnapshot snapshot)
 			{
-				this.weekBasicServiceRequestMonitorActivity.TryGetTarget(out var basicServiceRequestMonitorActivity);
+				this.weekBasicServiceRequestMonitorActivity.TryGetTarget(out BasicServiceRequestMonitorActivity basicServiceRequestMonitorActivity);
 				if (basicServiceRequestMonitorActivity != null && snapshot?.Value != null)
 				{
-					var key = snapshot.Key;
+					string key = snapshot.Key;
 					basicServiceRequestMonitorActivity.HandleBasicServiceRequestRemoved(key);
 				}
 			}
@@ -576,16 +564,16 @@ namespace Hotel.Droid.Activities
 
 			public void OnDataChange(DataSnapshot snapshot)
 			{
-				this.weakBasicServiceRequestMonitorActivity.TryGetTarget(out var activity);
+				this.weakBasicServiceRequestMonitorActivity.TryGetTarget(out BasicServiceRequestMonitorActivity activity);
 				if (activity != null)
 				{
-					var basicRequestModels = new List<BasicServiceRequest>();					
+					List<BasicServiceRequest> basicRequestModels = new List<BasicServiceRequest>();
 					if (snapshot?.Value != null)
 					{
 						foreach (DataSnapshot childSnapshot in snapshot.Children.ToEnumerable())
 						{
-							var status = childSnapshot.Child("Status").Value.ToString();
-							var model = BasicServiceRequest.Factory.FromFirebaseObject(status, childSnapshot.Key);
+							string status = childSnapshot.Child("Status").Value.ToString();
+							BasicServiceRequest model = BasicServiceRequest.Factory.FromFirebaseObject(status, childSnapshot.Key);
 							basicRequestModels.Add(model);
 						}
 					}
@@ -613,42 +601,42 @@ namespace Hotel.Droid.Activities
 		private class UpdateBasicServiceRequestStatusTask : AsyncTask
 		{
 			private WeakReference<BasicServiceRequestMonitorActivity> weakBasicServiceRequestMonitorActivity;
-			private Enums.BasicServiceRequestsStatus newStatus;
-			private string updateItemkey;
-			private string resultResponse;
-			private string serviceName;
+			private Enums.BasicServiceRequestsStatus _newStatus;
+			private string _updateItemkey;
+			private string _resultResponse;
+			private string _serviceName;
 
 			public UpdateBasicServiceRequestStatusTask(BasicServiceRequestMonitorActivity activity, string service, string key, Enums.BasicServiceRequestsStatus status)
 			{
 				this.weakBasicServiceRequestMonitorActivity = new WeakReference<BasicServiceRequestMonitorActivity>(activity);
-				this.serviceName = service;
-				this.newStatus = status;
-				this.updateItemkey = key;
+				this._serviceName = service;
+				this._newStatus = status;
+				this._updateItemkey = key;
 			}
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
-				var httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 
 				Func<Task> addTokensToHeader = async () =>
 				{
-					var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
-					httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+					string serverApiToken = await SecureStorage.GetAsync("ServerAPIToken");
+					httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverApiToken);
 
-					var firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+					string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
 					httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
 				};
 
 				addTokensToHeader().Wait();
 
-				var installationId = HotelApplication.Instance.InstallationId;
+				string installationId = HotelApplication.Instance.InstallationId;
 
-				Task<HttpResponseMessage> updateStatusTask = httpClient.GetAsync($"https://www.IlianthosHouses.com/UpdateStatus/BasicService/{this.serviceName}Requests/{this.updateItemkey}/{(int)this.newStatus}/{installationId}");
+				Task<HttpResponseMessage> updateStatusTask = httpClient.GetAsync(Urls.GetBasicServiceStatusUpdateUrl(Utils.GetCollectionName(this._serviceName), this._updateItemkey,((int)this._newStatus).ToString(),installationId));
 
 				Func<Task> updateStatus = async () =>
 				{
-					var response = await updateStatusTask;
-					this.resultResponse = await response.Content.ReadAsStringAsync();
+					HttpResponseMessage response = await updateStatusTask;
+					this._resultResponse = await response.Content.ReadAsStringAsync();
 				};
 
 				try
@@ -664,8 +652,8 @@ namespace Hotel.Droid.Activities
 
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
-				this.weakBasicServiceRequestMonitorActivity.TryGetTarget(out var activity);
-				activity?.HandleButtonClickResponse(this.updateItemkey, string.IsNullOrEmpty(this.resultResponse));
+				this.weakBasicServiceRequestMonitorActivity.TryGetTarget(out BasicServiceRequestMonitorActivity activity);
+				activity?.HandleButtonClickResponse(this._updateItemkey, string.IsNullOrEmpty(this._resultResponse));
 			}
 		}
 	}
@@ -683,18 +671,18 @@ namespace Hotel.Droid.Activities
 
 		public void OnClick(View senderView, View itemView)
 		{
-			this.weakBasicServiceRequestsMonitorRecycler.TryGetTarget(out var recycler);
+			this.weakBasicServiceRequestsMonitorRecycler.TryGetTarget(out RecyclerView recycler);
 			this.weakActivity.TryGetTarget(out BasicServiceRequestMonitorActivity activity);
 
-			if (recycler != null && activity!= null)
+			if (recycler != null && activity != null)
 			{
-				var itemPosition = recycler.GetChildAdapterPosition(itemView);
-				var adapter = recycler.GetAdapter() as BasicServiceRequestsMonitorItemsAdapter;
-				var holder = recycler.FindViewHolderForAdapterPosition(itemPosition) as BasicServiceRequestsMonitorItemViewHolder;
+				int itemPosition = recycler.GetChildAdapterPosition(itemView);
+				BasicServiceRequestsMonitorItemsAdapter adapter = recycler.GetAdapter() as BasicServiceRequestsMonitorItemsAdapter;
+				BasicServiceRequestsMonitorItemViewHolder holder = recycler.FindViewHolderForAdapterPosition(itemPosition) as BasicServiceRequestsMonitorItemViewHolder;
 
 				if (adapter != null && holder != null)
 				{
-					var mealRequestModelItem = adapter.GetModel().ElementAt(itemPosition);
+					BasicServiceRequest mealRequestModelItem = adapter.GetModel().ElementAt(itemPosition);
 
 					//View Image Clicked
 					if (senderView.Id == Resource.Id.basic_service_request_monitor_item_image)

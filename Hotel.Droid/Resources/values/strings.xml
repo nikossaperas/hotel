@@ -207,7 +207,7 @@
   <string name="Information">
     &lt;br/>
     &lt;b>Information&lt;/b> &lt;br/>
-    Ilianthos Houses suggests great and affordable restaurants,pin points the island\'s museums, recomends souvenir shops and provides information about the availiable means of transportation.
+    Ilianthos Houses suggests great and affordable restaurants,pin points the island\'s museums, recommends souvenir shops and provides information about the available means of transportation.
   </string>
   <string name="Administration">
     Please select one of the following Services to monitor
@@ -217,5 +217,23 @@
   </string>
   <string name="ZeroRequestedServices">
      No services requested.
+  </string>
+  <string name="InternetAccessLost">
+     Internet Access Lost!
+  </string>
+  <string name="InternetAccessReestablished">
+    Internet Access Reestablished!
+  </string>
+  <string name="SelectAmenities">
+    Please select the amenities you require.
+  </string>
+  <string name="AmenitiesRequest">
+    Amenities Request
+  </string>
+  <string name="BaggageRequest">
+    Baggage Delivery Request
+  </string>
+  <string name="DeliverBaggage">
+    Please deliver my baggage at:
   </string>
 </resources>
