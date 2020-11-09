@@ -17,6 +17,7 @@ using AndroidX.RecyclerView.Widget;
 using Framework.Common;
 using Framework.Models;
 using Google.Android.Material.FloatingActionButton;
+using Google.Android.Material.Snackbar;
 using Hotel.Droid.Activities;
 using Hotel.Droid.Adapters;
 using Hotel.Droid.CustomViews;
@@ -311,11 +312,11 @@ namespace Hotel.Droid.Fragments
 
 					if (this.MealRequestsItemsRecycler.FindViewHolderForAdapterPosition(itemIndex) is MealRequestsMonitorItemViewHolder holder)
 					{
-						holder.ButtonA.Visibility = ViewStates.Invisible;
-						holder.ButtonB.Visibility = ViewStates.Invisible;
-						holder.ErrorImage.Visibility = ViewStates.Visible;
+						holder.ButtonA.Enabled = true;
+						holder.ButtonB.Enabled = true;
 						holder.ProgressBarForButtonA.Visibility = ViewStates.Gone;
 						holder.ProgressBarForButtonB.Visibility = ViewStates.Gone;
+						UIHelper.ShowSnackBar(this.Activity, "An error occured. Please try again", Snackbar.LengthLong);
 					}
 				}
 			}
