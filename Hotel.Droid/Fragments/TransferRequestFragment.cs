@@ -38,7 +38,6 @@ using Hotel.Droid.Helpers;
 using Hotel.Droid.Interfaces;
 using Xamarin.Essentials;
 using Location = Android.Locations.Location;
-using System.Globalization;
 
 namespace Hotel.Droid.Fragments
 {

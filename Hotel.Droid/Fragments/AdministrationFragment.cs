@@ -217,223 +217,217 @@ namespace Hotel.Droid.Fragments
 
 		public void Init(bool goToMonitorPage = false)
 		{
-			if (this.Activity is MainActivity mainActivity)
+			this.MonitorLoadTime = DroidUtils.GetCurrentUnixTimeInMilliseconds();
+
+			try
 			{
-				if (mainActivity.GetCurrentPage() == DroidPages.Administration)
+				if (SimpleAudioPlayer == null)
 				{
-					this.MonitorLoadTime = DroidUtils.GetCurrentUnixTimeInMilliseconds();
-
-					try
-					{
-						if (SimpleAudioPlayer == null)
-						{
-							SimpleAudioPlayer = CrossSimpleAudioPlayer.CreateSimpleAudioPlayer();
-							Stream beepStream = GetType().Assembly.GetManifestResourceStream("IlianthosHouses.Resources.beep.mp3");
-							bool isSuccess = SimpleAudioPlayer.Load(beepStream);
-						}
-					}
-					catch (Exception ex)
-					{
-						Crashes.TrackError(ex);
-					}
-
-
-					#region clickObservables
-
-					//Transfer Requests
-					this.transferRequestConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_transfer_request_constraint);
-
-					this.transferRequestClickObservable?.Dispose();
-					this.transferRequestClickObservable = Observable.FromEventPattern(
-							handler => transferRequestConstraint.Click += handler,
-							handler => transferRequestConstraint.Click -= handler)
-						.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-						.SelectMany(x => x.Take(1))
-						.Select(x => Observable.FromAsync(async () =>
-						{
-							await GotToTransferRequestsMonitorActivity();
-						}))
-						.Concat()
-						.SubscribeOn(TaskPoolScheduler.Default)
-						.ObserveOn(SynchronizationContext.Current)
-						.Subscribe();
-
-					//Baggage Requests
-					this.baggageRequestConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_BaggageRequest_request_constraint);
-
-					this.baggageRequestClickObservable?.Dispose();
-					this.baggageRequestClickObservable = Observable.FromEventPattern(
-							handler => baggageRequestConstraint.Click += handler,
-							handler => baggageRequestConstraint.Click -= handler)
-						.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-						.SelectMany(x => x.Take(1))
-						.Select(x => Observable.FromAsync(async () =>
-						{
-							await GoToBasicServiceRequestMonitorActivity(Enums.HotelServices.Baggage.ToString());
-						}))
-						.Concat()
-						.SubscribeOn(TaskPoolScheduler.Default)
-						.ObserveOn(SynchronizationContext.Current)
-						.Subscribe();
-
-					//MeaL Requests
-					this.mealRequestsConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_meal_request_constraint);
-
-					this.mealRequestClickObservable?.Dispose();
-					this.mealRequestClickObservable = Observable.FromEventPattern(
-							handler => mealRequestsConstraint.Click += handler,
-							handler => mealRequestsConstraint.Click -= handler)
-						.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-						.SelectMany(x => x.Take(1))
-						.Select(x => Observable.FromAsync(async () =>
-						{
-							await GoToMealRequestMonitorActivity();
-						}))
-						.Concat()
-						.SubscribeOn(TaskPoolScheduler.Default)
-						.ObserveOn(SynchronizationContext.Current)
-						.Subscribe();
-
-					//Do not Disturb
-					this.doNotDisturbConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_DoNotDisturb_request_constraint);
-
-					this.doNotDisturbClickObservable?.Dispose();
-					this.doNotDisturbClickObservable = Observable.FromEventPattern(
-							handler => this.doNotDisturbConstraint.Click += handler,
-							handler => this.doNotDisturbConstraint.Click -= handler)
-						.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-						.SelectMany(x => x.Take(1))
-						.Select(x => Observable.FromAsync(async () =>
-						{
-							await GoToBasicServiceRequestMonitorActivity(Enums.RoomServices.DoNotDisturb.ToString());
-						}))
-						.Concat()
-						.SubscribeOn(TaskPoolScheduler.Default)
-						.ObserveOn(SynchronizationContext.Current)
-						.Subscribe();
-
-					//Breakfast in Bed
-					this.breakfastInBedConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_BreakfastInBed_request_constraint);
-
-					this.breakfastInBedClickObservable?.Dispose();
-					this.breakfastInBedClickObservable = Observable.FromEventPattern(
-							handler => this.breakfastInBedConstraint.Click += handler,
-							handler => this.breakfastInBedConstraint.Click -= handler)
-						.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-						.SelectMany(x => x.Take(1))
-						.Select(x => Observable.FromAsync(async () =>
-						{
-							await GoToBasicServiceRequestMonitorActivity(Enums.RoomServices.BreakfastInBed.ToString());
-						}))
-						.Concat()
-						.SubscribeOn(TaskPoolScheduler.Default)
-						.ObserveOn(SynchronizationContext.Current)
-						.Subscribe();
-
-					//AC on Demand Request
-					this.acOnDemandConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_ACOnDemand_request_constraint);
-
-					this.acOnDemandClickObservable?.Dispose();
-					this.acOnDemandClickObservable = Observable.FromEventPattern(
-							handler => this.acOnDemandConstraint.Click += handler,
-							handler => this.acOnDemandConstraint.Click -= handler)
-						.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-						.SelectMany(x => x.Take(1))
-						.Select(x => Observable.FromAsync(async () =>
-						{
-							await GoToBasicServiceRequestMonitorActivity(Enums.RoomServices.ACOnDemand.ToString());
-						}))
-						.Concat()
-						.SubscribeOn(TaskPoolScheduler.Default)
-						.ObserveOn(SynchronizationContext.Current)
-						.Subscribe();
-
-					//Extra Amenities Requests
-					this.extraAmenitiesConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_ExtraAmenities_request_constraint);
-
-					this.extraAmenitiesClickObservable?.Dispose();
-					this.extraAmenitiesClickObservable = Observable.FromEventPattern(
-							handler => this.extraAmenitiesConstraint.Click += handler,
-							handler => this.extraAmenitiesConstraint.Click -= handler)
-						.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-						.SelectMany(x => x.Take(1))
-						.Select(x => Observable.FromAsync(async () =>
-						{
-							await GoToBasicServiceRequestMonitorActivity(Enums.RoomServices.Amenities.ToString());
-						}))
-						.Concat()
-						.SubscribeOn(TaskPoolScheduler.Default)
-						.ObserveOn(SynchronizationContext.Current)
-						.Subscribe();
-
-					//Late Check Out Requests
-					this.lateCheckOutConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_LateCheckout_request_constraint);
-
-					this.lateCheckOutClickObservable?.Dispose();
-					this.lateCheckOutClickObservable = Observable.FromEventPattern(
-							handler => this.lateCheckOutConstraint.Click += handler,
-							handler => this.lateCheckOutConstraint.Click -= handler)
-						.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-						.SelectMany(x => x.Take(1))
-						.Select(x => Observable.FromAsync(async () =>
-						{
-							await GoToBasicServiceRequestMonitorActivity(Enums.HotelServices.LateCheckOut.ToString());
-						}))
-						.Concat()
-						.SubscribeOn(TaskPoolScheduler.Default)
-						.ObserveOn(SynchronizationContext.Current)
-						.Subscribe();
-
-					//Early Check in Requests
-					this.earlyCheckInConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_EarlyCheckin_request_constraint);
-
-					this.earlyCheckInClickObservable?.Dispose();
-					this.earlyCheckInClickObservable = Observable.FromEventPattern(
-							handler => this.earlyCheckInConstraint.Click += handler,
-							handler => this.earlyCheckInConstraint.Click -= handler)
-						.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-						.SelectMany(x => x.Take(1))
-						.Select(x => Observable.FromAsync(async () =>
-						{
-							await GoToBasicServiceRequestMonitorActivity(Enums.HotelServices.EarlyCheckIn.ToString());
-						}))
-						.Concat()
-						.SubscribeOn(TaskPoolScheduler.Default)
-						.ObserveOn(SynchronizationContext.Current)
-						.Subscribe();
-
-					#endregion
-
-					//DoNotDisturb
-					GetDoNotDisturbReceivedRequests();
-					InitDoNotDisturbListeners();
-
-					//Extra Amenities
-					GetExtraAmenitiesReceivedRequests();
-					InitExtraAmenitiesListeners();
-
-					//Meal Requests
-					GetMealReceivedRequests();
-					InitMealRequestListeners();
-
-					//EarlyCheckIn
-					GetEarlyCheckInReceivedRequests();
-					InitEarlyCheckInListeners();
-
-					//LateCheckOut
-					GetLateCheckOutReceivedRequests();
-					InitLateCheckOutListeners();
-
-					//Transfer Requests
-					GetTransferReceivedRequests();
-					InitTransferRequestListeners();
-
-					//Baggage Requests
-					GetBaggageReceivedRequests();
-					InitBaggageRequestsListeners();
+					SimpleAudioPlayer = CrossSimpleAudioPlayer.CreateSimpleAudioPlayer();
+					Stream beepStream = GetType().Assembly.GetManifestResourceStream("IlianthosHouses.Resources.beep.mp3");
+					bool isSuccess = SimpleAudioPlayer.Load(beepStream);
 				}
 			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+			}
 
+
+			#region clickObservables
+
+			//Transfer Requests
+			this.transferRequestConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_transfer_request_constraint);
+
+			this.transferRequestClickObservable?.Dispose();
+			this.transferRequestClickObservable = Observable.FromEventPattern(
+					handler => transferRequestConstraint.Click += handler,
+					handler => transferRequestConstraint.Click -= handler)
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.Select(x => Observable.FromAsync(async () =>
+				{
+					await GotToTransferRequestsMonitorActivity();
+				}))
+				.Concat()
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe();
+
+			//Baggage Requests
+			this.baggageRequestConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_BaggageRequest_request_constraint);
+
+			this.baggageRequestClickObservable?.Dispose();
+			this.baggageRequestClickObservable = Observable.FromEventPattern(
+					handler => baggageRequestConstraint.Click += handler,
+					handler => baggageRequestConstraint.Click -= handler)
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.Select(x => Observable.FromAsync(async () =>
+				{
+					await GoToBasicServiceRequestMonitorActivity(Enums.HotelServices.Baggage.ToString());
+				}))
+				.Concat()
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe();
+
+			//MeaL Requests
+			this.mealRequestsConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_meal_request_constraint);
+
+			this.mealRequestClickObservable?.Dispose();
+			this.mealRequestClickObservable = Observable.FromEventPattern(
+					handler => mealRequestsConstraint.Click += handler,
+					handler => mealRequestsConstraint.Click -= handler)
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.Select(x => Observable.FromAsync(async () =>
+				{
+					await GoToMealRequestMonitorActivity();
+				}))
+				.Concat()
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe();
+
+			//Do not Disturb
+			this.doNotDisturbConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_DoNotDisturb_request_constraint);
+
+			this.doNotDisturbClickObservable?.Dispose();
+			this.doNotDisturbClickObservable = Observable.FromEventPattern(
+					handler => this.doNotDisturbConstraint.Click += handler,
+					handler => this.doNotDisturbConstraint.Click -= handler)
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.Select(x => Observable.FromAsync(async () =>
+				{
+					await GoToBasicServiceRequestMonitorActivity(Enums.RoomServices.DoNotDisturb.ToString());
+				}))
+				.Concat()
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe();
+
+			//Breakfast in Bed
+			this.breakfastInBedConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_BreakfastInBed_request_constraint);
+
+			this.breakfastInBedClickObservable?.Dispose();
+			this.breakfastInBedClickObservable = Observable.FromEventPattern(
+					handler => this.breakfastInBedConstraint.Click += handler,
+					handler => this.breakfastInBedConstraint.Click -= handler)
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.Select(x => Observable.FromAsync(async () =>
+				{
+					await GoToBasicServiceRequestMonitorActivity(Enums.RoomServices.BreakfastInBed.ToString());
+				}))
+				.Concat()
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe();
+
+			//AC on Demand Request
+			this.acOnDemandConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_ACOnDemand_request_constraint);
+
+			this.acOnDemandClickObservable?.Dispose();
+			this.acOnDemandClickObservable = Observable.FromEventPattern(
+					handler => this.acOnDemandConstraint.Click += handler,
+					handler => this.acOnDemandConstraint.Click -= handler)
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.Select(x => Observable.FromAsync(async () =>
+				{
+					await GoToBasicServiceRequestMonitorActivity(Enums.RoomServices.ACOnDemand.ToString());
+				}))
+				.Concat()
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe();
+
+			//Extra Amenities Requests
+			this.extraAmenitiesConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_ExtraAmenities_request_constraint);
+
+			this.extraAmenitiesClickObservable?.Dispose();
+			this.extraAmenitiesClickObservable = Observable.FromEventPattern(
+					handler => this.extraAmenitiesConstraint.Click += handler,
+					handler => this.extraAmenitiesConstraint.Click -= handler)
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.Select(x => Observable.FromAsync(async () =>
+				{
+					await GoToBasicServiceRequestMonitorActivity(Enums.RoomServices.Amenities.ToString());
+				}))
+				.Concat()
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe();
+
+			//Late Check Out Requests
+			this.lateCheckOutConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_LateCheckout_request_constraint);
+
+			this.lateCheckOutClickObservable?.Dispose();
+			this.lateCheckOutClickObservable = Observable.FromEventPattern(
+					handler => this.lateCheckOutConstraint.Click += handler,
+					handler => this.lateCheckOutConstraint.Click -= handler)
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.Select(x => Observable.FromAsync(async () =>
+				{
+					await GoToBasicServiceRequestMonitorActivity(Enums.HotelServices.LateCheckOut.ToString());
+				}))
+				.Concat()
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe();
+
+			//Early Check in Requests
+			this.earlyCheckInConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_EarlyCheckin_request_constraint);
+
+			this.earlyCheckInClickObservable?.Dispose();
+			this.earlyCheckInClickObservable = Observable.FromEventPattern(
+					handler => this.earlyCheckInConstraint.Click += handler,
+					handler => this.earlyCheckInConstraint.Click -= handler)
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.Select(x => Observable.FromAsync(async () =>
+				{
+					await GoToBasicServiceRequestMonitorActivity(Enums.HotelServices.EarlyCheckIn.ToString());
+				}))
+				.Concat()
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe();
+
+			#endregion
+
+			//DoNotDisturb
+			GetDoNotDisturbReceivedRequests();
+			InitDoNotDisturbListeners();
+
+			//Extra Amenities
+			GetExtraAmenitiesReceivedRequests();
+			InitExtraAmenitiesListeners();
+
+			//Meal Requests
+			GetMealReceivedRequests();
+			InitMealRequestListeners();
+
+			//EarlyCheckIn
+			GetEarlyCheckInReceivedRequests();
+			InitEarlyCheckInListeners();
+
+			//LateCheckOut
+			GetLateCheckOutReceivedRequests();
+			InitLateCheckOutListeners();
+
+			//Transfer Requests
+			GetTransferReceivedRequests();
+			InitTransferRequestListeners();
+
+			//Baggage Requests
+			GetBaggageReceivedRequests();
+			InitBaggageRequestsListeners();
+			
 			//TODO:Maybe this should be moved to the top of the method in order to be invoked from the very start - and have a return statemnt at teh end
 			if (goToMonitorPage)
 			{
@@ -816,11 +810,11 @@ namespace Hotel.Droid.Fragments
 						break;
 					}
 				case nameof(Enums.HotelServices.Baggage):
-				{
-					View baggageRequestBadge = this.View.FindViewById<View>(Resource.Id.fragment_administration_BaggageRequest_request_badge);
-					baggageRequestBadge.Visibility = count == 0 ? ViewStates.Gone : ViewStates.Visible;
-					break;
-				}
+					{
+						View baggageRequestBadge = this.View.FindViewById<View>(Resource.Id.fragment_administration_BaggageRequest_request_badge);
+						baggageRequestBadge.Visibility = count == 0 ? ViewStates.Gone : ViewStates.Visible;
+						break;
+					}
 				case nameof(Enums.HotelServices.LateCheckOut):
 					{
 						View lateCheckOutRequestBadge = this.View.FindViewById<View>(Resource.Id.fragment_administration_LateCheckout_request_badge);

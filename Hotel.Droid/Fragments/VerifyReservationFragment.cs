@@ -60,164 +60,161 @@ namespace Hotel.Droid.Fragments
 
 		public void Init(bool reset = false)
 		{
-			if (this.Activity is MainActivity mainActivity)
+
+			textInputEditTextairbnbCode = this.View.FindViewById<AppCompatEditText>(Resource.Id.edit_airbnb_reservation_code);
+
+			progressBarAirbnbSubmitProgress = this.View.FindViewById<ProgressBar>(Resource.Id.airbnb_submit_progress);
+
+			if (reset)
 			{
-				if (mainActivity.GetCurrentPage() == DroidPages.VerifyReservation)
-				{
-					textInputEditTextairbnbCode = this.View.FindViewById<AppCompatEditText>(Resource.Id.edit_airbnb_reservation_code);
+				textInputEditTextairbnbCode.Text = string.Empty;
+				progressBarAirbnbSubmitProgress.Visibility = ViewStates.Gone;
+			}
 
-					progressBarAirbnbSubmitProgress = this.View.FindViewById<ProgressBar>(Resource.Id.airbnb_submit_progress);
+			submitButton = this.View.FindViewById<Button>(Resource.Id.btn_airbnb_submit);
 
-					if (reset)
-					{
-						textInputEditTextairbnbCode.Text = string.Empty;
-						progressBarAirbnbSubmitProgress.Visibility = ViewStates.Gone;
-					}
+			qrCodeButton = this.View.FindViewById<ImageButton>(Resource.Id.btn_airbnb_qr_code);
 
-					submitButton = this.View.FindViewById<Button>(Resource.Id.btn_airbnb_submit);
+			EplanatoryTextView = this.View.FindViewById<TextView>(Resource.Id.verify_reservation_textview);
 
-					qrCodeButton = this.View.FindViewById<ImageButton>(Resource.Id.btn_airbnb_qr_code);
+			VerifyReservationCardView = this.View.FindViewById<CardView>(Resource.Id.verify_reservation_cardview);
 
-					EplanatoryTextView = this.View.FindViewById<TextView>(Resource.Id.verify_reservation_textview);
+			LogOutButton = this.View.FindViewById<FloatingActionButton>(Resource.Id.fragment_verify_reservation_log_out_fab);
 
-					VerifyReservationCardView = this.View.FindViewById<CardView>(Resource.Id.verify_reservation_cardview);
-
-					LogOutButton = this.View.FindViewById<FloatingActionButton>(Resource.Id.fragment_verify_reservation_log_out_fab);
-
-					LogOutButton.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(),
-					new int[]
-					{
+			LogOutButton.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(),
+			new int[]
+			{
 						   UIHelper.GetDarkTransparentColor(),  UIHelper.GetDarkTransparentColor(),
 						   UIHelper.GetDarkTransparentColor(),  UIHelper.GetDarkTransparentColor()
-					});
+			});
 
-					Task.Run(async () =>
+			Task.Run(async () =>
+			{
+
+				var alreadyVerifiedReservation = await Account.ValidReservation();
+
+				MainThread.BeginInvokeOnMainThread(() =>
+				{
+					if (alreadyVerifiedReservation)
 					{
+						LogOutButton.Visibility = ViewStates.Visible;
+						EplanatoryTextView.Text = GetString(Resource.String.verify_reservation_already_verified);
+						VerifyReservationCardView.Visibility = ViewStates.Gone;
+					}
+					else
+					{
+						LogOutButton.Visibility = ViewStates.Gone;
+						EplanatoryTextView.Text = GetString(Resource.String.verify_reservation_explenatorytext);
+						VerifyReservationCardView.Visibility = ViewStates.Visible;
+					}
+				});
+			});
 
-						var alreadyVerifiedReservation = await Account.ValidReservation();
+			locationFound = new AtomicBoolean(false);
 
-						MainThread.BeginInvokeOnMainThread(() =>
-						{
-							if (alreadyVerifiedReservation)
-							{
-								LogOutButton.Visibility = ViewStates.Visible;
-								EplanatoryTextView.Text = GetString(Resource.String.verify_reservation_already_verified);
-								VerifyReservationCardView.Visibility = ViewStates.Gone;
-							}
-							else
-							{
-								LogOutButton.Visibility = ViewStates.Gone;
-								EplanatoryTextView.Text = GetString(Resource.String.verify_reservation_explenatorytext);
-								VerifyReservationCardView.Visibility = ViewStates.Visible;
-							}
-						});
-					});
+			submitClickObservable?.Dispose();
 
-					locationFound = new AtomicBoolean(false);
+			submitClickObservable = Observable.FromEventPattern(
+					handler => submitButton.Click += handler,
+					handler => submitButton.Click -= handler)
+				.Window(() =>
+					Observable.Interval(
+						TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe(onNext: (obj) =>
+				{
+					if (IsFormValid() && InitializeLocationManager() && CheckGPSPermission())
+					{
+						RequestLocationUpdates();
+					}
+				});
 
-					submitClickObservable?.Dispose();
+			logOutClickObservable?.Dispose();
 
-					submitClickObservable = Observable.FromEventPattern(
-							handler => submitButton.Click += handler,
-							handler => submitButton.Click -= handler)
-						.Window(() =>
-							Observable.Interval(
-								TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-						.SelectMany(x => x.Take(1))
-						.SubscribeOn(TaskPoolScheduler.Default)
-						.ObserveOn(SynchronizationContext.Current)
-						.Subscribe(onNext: (obj) =>
-						{
-							if (IsFormValid() && InitializeLocationManager() && CheckGPSPermission())
-							{
-								RequestLocationUpdates();
-							}
-						});
+			logOutClickObservable = Observable.FromEventPattern(
+				handler => LogOutButton.Click += handler,
+				handler => LogOutButton.Click -= handler)
+			.Window(() =>
+				Observable.Interval(
+					TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+			.SelectMany(x => x.Take(1))
+			.Select(x => Observable.FromAsync(async () =>
+			{
+				await Account.Logout();
 
-					logOutClickObservable?.Dispose();
+				MainThread.BeginInvokeOnMainThread(() =>
+				{
+					LogOutButton.Visibility = ViewStates.Gone;
+					EplanatoryTextView.Text = GetString(Resource.String.verify_reservation_explenatorytext);
+					VerifyReservationCardView.Visibility = ViewStates.Visible;
+				});
 
-					logOutClickObservable = Observable.FromEventPattern(
-						handler => LogOutButton.Click += handler,
-						handler => LogOutButton.Click -= handler)
+			}))
+			.Concat()
+			.SubscribeOn(TaskPoolScheduler.Default)
+			.ObserveOn(SynchronizationContext.Current)
+			.Subscribe();
+
+			qrCodeClickObservable?.Dispose();
+
+			qrCodeClickObservable = Observable.FromEventPattern(
+						handler => qrCodeButton.Click += handler,
+						handler => qrCodeButton.Click -= handler)
 					.Window(() =>
 						Observable.Interval(
 							TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+
 					.SelectMany(x => x.Take(1))
 					.Select(x => Observable.FromAsync(async () =>
 					{
-						await Account.Logout();
+						var status = await Permissions.CheckStatusAsync<Permissions.Camera>();
 
-						MainThread.BeginInvokeOnMainThread(() =>
+						if (status != PermissionStatus.Granted)
 						{
-							LogOutButton.Visibility = ViewStates.Gone;
-							EplanatoryTextView.Text = GetString(Resource.String.verify_reservation_explenatorytext);
-							VerifyReservationCardView.Visibility = ViewStates.Visible;
-						});
+							status = await Permissions.RequestAsync<Permissions.Camera>();
+						}
 
+						if (status != PermissionStatus.Granted)
+							return;
+
+						MobileBarcodeScanner.Initialize(this.Activity.Application);
+
+						var scanner = new MobileBarcodeScanner();
+								//Tell our scanner to use the default overlay
+								scanner.UseCustomOverlay = false;
+
+								//We can customize the top and bottom text of the default overlay
+								scanner.TopText = "Hold the camera up to the barcode\nAbout 6 inches away";
+						scanner.BottomText = "Wait for the barcode to automatically scan!";
+
+						var result = await scanner.Scan();
+
+						if (result != null)
+						{
+							string reservationCode = null;
+							DroidUtils.GetQueryStringDictionaryFromURL(result.Text)?.TryGetValue("uniqueId", out reservationCode);
+							if (!string.IsNullOrWhiteSpace(reservationCode))
+							{
+								textInputEditTextairbnbCode.Text = reservationCode;
+								if (IsFormValid() && InitializeLocationManager() && CheckGPSPermission())
+								{
+									RequestLocationUpdates();
+								}
+							}
+							else
+							{
+								UIHelper.ShowSnackBar(this.Activity, "Please try again", Snackbar.LengthShort);
+							}
+						}
 					}))
 					.Concat()
 					.SubscribeOn(TaskPoolScheduler.Default)
 					.ObserveOn(SynchronizationContext.Current)
 					.Subscribe();
 
-					qrCodeClickObservable?.Dispose();
 
-					qrCodeClickObservable = Observable.FromEventPattern(
-								handler => qrCodeButton.Click += handler,
-								handler => qrCodeButton.Click -= handler)
-							.Window(() =>
-								Observable.Interval(
-									TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-
-							.SelectMany(x => x.Take(1))
-							.Select(x => Observable.FromAsync(async () =>
-							{
-								var status = await Permissions.CheckStatusAsync<Permissions.Camera>();
-
-								if(status != PermissionStatus.Granted)
-								{
-									status = await Permissions.RequestAsync<Permissions.Camera>();
-								}
-
-								if (status != PermissionStatus.Granted)
-									return;
-
-								MobileBarcodeScanner.Initialize(this.Activity.Application);
-
-								var scanner = new MobileBarcodeScanner();
-								//Tell our scanner to use the default overlay
-								scanner.UseCustomOverlay = false;
-
-								//We can customize the top and bottom text of the default overlay
-								scanner.TopText = "Hold the camera up to the barcode\nAbout 6 inches away";
-								scanner.BottomText = "Wait for the barcode to automatically scan!";
-
-								var result = await scanner.Scan();
-								
-								if (result != null)
-								{
-									string reservationCode = null;
-									DroidUtils.GetQueryStringDictionaryFromURL(result.Text)?.TryGetValue("uniqueId", out reservationCode);
-									if (!string.IsNullOrWhiteSpace(reservationCode))
-									{
-										textInputEditTextairbnbCode.Text = reservationCode;
-										if (IsFormValid() && InitializeLocationManager() && CheckGPSPermission())
-										{
-											RequestLocationUpdates();
-										}
-									}
-									else
-									{
-										UIHelper.ShowSnackBar(this.Activity, "Please try again", Snackbar.LengthShort);
-									}
-								}
-							}))
-							.Concat()
-							.SubscribeOn(TaskPoolScheduler.Default)
-							.ObserveOn(SynchronizationContext.Current)
-							.Subscribe();
-				}
-			}
 		}
 
 		public void LocationUpdate(Android.Locations.Location location)

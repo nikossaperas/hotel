@@ -6,7 +6,6 @@ using Android.Support.V4.View;
 using Android.Support.V4.Widget;
 using Android.Support.V7.App;
 using Android.Views;
-using Android.Widget;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -14,7 +13,6 @@ using System.Threading.Tasks;
 using Android.Runtime;
 using Xamarin.Essentials;
 using FFImageLoading;
-using FFImageLoading.Cache;
 using Android.Gms.Common;
 using Framework.Common;
 using Framework.Models;
@@ -28,22 +26,7 @@ namespace Hotel.Droid.Activities
 	[Activity(WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme.NoActionBar", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class MainActivity : AbstractActivity, NavigationView.IOnNavigationItemSelectedListener
 	{
-		private HeliosFragment HeliosFragment;
-		private AnthosFragment AnthosFragment;
-		private FaethonFragment FaethonFragment;
-		private NotificationsFragment NotificationsFragment;
-		private VerifyReservationFragment VerifyReservationFragment;
-		private VerifyPartnerFragment VerifyPartnerFragment;
-		private AdministrationFragment AdministrationFragment;
-		private RequestedServicesFragment RequestedServicesFragment;
-		private InfoFragment InfoFragment;
-		private ThingsToDoFragment ThingsToDoFragment;
-		private ThingsToDoMapFragment ThingsToDoMapFragment;
-		private HotelServicesFragment HotelServicesFragment;
-		private RoomServicesFragment RoomServicesFragment;
-
 		public List<House> HousesModel;
-		private ViewFlipper MainViewFlipper;
 		private IMenuItem PartnerAdministrationMenuItem;
 		private ActionBarDrawerToggle DrawerListener;
 
@@ -58,6 +41,11 @@ namespace Hotel.Droid.Activities
 
 			if (IsPlayServicesAvailable())
 				CreateNotificationChannel();
+
+			if (savedInstanceState == null)
+			{
+				this.SupportFragmentManager.BeginTransaction().Replace(Resource.Id.fragment_container, new IlianthosHousesFragment()).Commit();
+			}
 		}
 
 		private async Task InitModel()
@@ -110,27 +98,9 @@ namespace Hotel.Droid.Activities
 			servicesGroupTitle.SetTitle(UIHelper.GetBoldString(servicesGroupTitle.TitleFormatted.ToArray()));
 
 			navigationView.SetNavigationItemSelectedListener(this);
-
-			this.HeliosFragment = this.SupportFragmentManager.FindFragmentById(Resource.Id.fragment_helios) as HeliosFragment;
-			this.AnthosFragment = this.SupportFragmentManager.FindFragmentById(Resource.Id.fragment_anthos) as AnthosFragment;
-			this.FaethonFragment = this.SupportFragmentManager.FindFragmentById(Resource.Id.fragment_faethon) as FaethonFragment;
-			this.NotificationsFragment = this.SupportFragmentManager.FindFragmentById(Resource.Id.fragment_notifications) as NotificationsFragment;
-			this.RoomServicesFragment = this.SupportFragmentManager.FindFragmentById(Resource.Id.room_services_fragment) as RoomServicesFragment;
-			this.VerifyReservationFragment = this.SupportFragmentManager.FindFragmentById(Resource.Id.verify_reservation_fragment) as VerifyReservationFragment;
-			this.AdministrationFragment = this.SupportFragmentManager.FindFragmentById(Resource.Id.administration_fragment) as AdministrationFragment;
-			this.VerifyPartnerFragment = this.SupportFragmentManager.FindFragmentById(Resource.Id.partners_fragment) as VerifyPartnerFragment;
-			this.RequestedServicesFragment = this.SupportFragmentManager.FindFragmentById(Resource.Id.requested_services_fragment) as RequestedServicesFragment;
-			this.InfoFragment = this.SupportFragmentManager.FindFragmentById(Resource.Id.fragment_info) as InfoFragment;
-			this.ThingsToDoFragment = this.SupportFragmentManager.FindFragmentById(Resource.Id.fragment_thingstodo) as ThingsToDoFragment;
-			this.ThingsToDoMapFragment = this.SupportFragmentManager.FindFragmentById(Resource.Id.fragment_thingstodomap) as ThingsToDoMapFragment;
-			this.HotelServicesFragment = this.SupportFragmentManager.FindFragmentById(Resource.Id.hotel_services_fragment) as HotelServicesFragment;
-
-			this.MainViewFlipper = FindViewById<ViewFlipper>(Resource.Id.main_view_flipper);
-			var displayedChild = this.Intent.GetIntExtra("DisplayedChild", (int)DroidPages.IlianthosHouses);
-			this.MainViewFlipper.DisplayedChild = displayedChild;
-
+			
 			SetToolBarTitle(DroidUtils.GetPageTitle(GetCurrentPage()));
-
+			
 			//PreLoadImages();
 		}
 
@@ -178,15 +148,14 @@ namespace Hotel.Droid.Activities
 			}
 			else
 			{
-				if (MainViewFlipper.DisplayedChild != (int)DroidPages.IlianthosHouses)
+				if (GetCurrentPage() != (int)DroidPages.IlianthosHouses)
 				{
 
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.IlianthosHouses));
-					MainViewFlipper.DisplayedChild = (int)DroidPages.IlianthosHouses;
+					this.SupportFragmentManager.BeginTransaction().Replace(Resource.Id.fragment_container, new IlianthosHousesFragment()).Commit();
 					SaveCurrentSelectedPage();
 
-					DisposeAllSubscriptions();
-					ReclaimMemory();
+					//ReclaimMemory();
 				}
 				else
 				{
@@ -204,7 +173,7 @@ namespace Hotel.Droid.Activities
 			return true;
 		}
 
-		private void ShowPage(int id, bool fromNotification = false)
+		private void ShowPage(int id)
 		{
 			var newPage = GetCurrentDisplayPageFromLayoutId(id);
 
@@ -215,77 +184,63 @@ namespace Hotel.Droid.Activities
 			{
 				case (int)DroidPages.IlianthosHouses:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.IlianthosHouses));
-					this.MainViewFlipper.DisplayedChild = (int)DroidPages.IlianthosHouses;
+					this.SupportFragmentManager.BeginTransaction().Replace(Resource.Id.fragment_container, new IlianthosHousesFragment()).Commit();
 					break;
 				case (int)DroidPages.Helios:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Helios));
-					this.MainViewFlipper.DisplayedChild = (int)DroidPages.Helios;
-					HeliosFragment.Init();
+					this.SupportFragmentManager.BeginTransaction().Replace(Resource.Id.fragment_container, new HeliosFragment()).Commit();
 					break;
 				case (int)DroidPages.Anthos:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Anthos));
-					this.MainViewFlipper.DisplayedChild = (int)DroidPages.Anthos;
-					AnthosFragment.Init();
+					this.SupportFragmentManager.BeginTransaction().Replace(Resource.Id.fragment_container, new AnthosFragment()).Commit();
 					break;
 				case (int)DroidPages.Faethon:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Faethon));
-					this.MainViewFlipper.DisplayedChild = (int)DroidPages.Faethon;
-					FaethonFragment.Init();
+					this.SupportFragmentManager.BeginTransaction().Replace(Resource.Id.fragment_container, new FaethonFragment()).Commit();
 					break;
 				case (int)DroidPages.ThingsToDo:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.ThingsToDo));
-					this.MainViewFlipper.DisplayedChild = (int)DroidPages.ThingsToDo;
-					ThingsToDoFragment.Init();
+					this.SupportFragmentManager.BeginTransaction().Replace(Resource.Id.fragment_container, new ThingsToDoFragment()).Commit();
 					break;
 				case (int)DroidPages.Notifications:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Notifications));
-					this.MainViewFlipper.DisplayedChild = (int)DroidPages.Notifications;
-					NotificationsFragment.Init();
+					this.SupportFragmentManager.BeginTransaction().Replace(Resource.Id.fragment_container, new NotificationsFragment()).Commit();
 					break;
 				case (int)DroidPages.Map:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Map));
-					this.MainViewFlipper.DisplayedChild = (int)DroidPages.Map;
-					ThingsToDoMapFragment.Init();
+					this.SupportFragmentManager.BeginTransaction().Replace(Resource.Id.fragment_container, new ThingsToDoMapFragment()).Commit();
 					break;
 				case (int)DroidPages.Info:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Info));
-					this.MainViewFlipper.DisplayedChild = (int)DroidPages.Info;
-					InfoFragment.Init();
+					this.SupportFragmentManager.BeginTransaction().Replace(Resource.Id.fragment_container, new InfoFragment()).Commit();
 					break;
 				case (int)DroidPages.VerifyReservation:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.VerifyReservation));
-					this.MainViewFlipper.DisplayedChild = (int)DroidPages.VerifyReservation;
-					VerifyReservationFragment.Init(reset: true);
+					this.SupportFragmentManager.BeginTransaction().Replace(Resource.Id.fragment_container, new VerifyReservationFragment()).Commit();
 					break;
 				case (int)DroidPages.RequestedServices:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.RequestedServices));
-					this.MainViewFlipper.DisplayedChild = (int)DroidPages.RequestedServices;
-					RequestedServicesFragment.Init();
+					this.SupportFragmentManager.BeginTransaction().Replace(Resource.Id.fragment_container, new RequestedServicesFragment()).Commit();
 					break;
 				case (int)DroidPages.RoomServices:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.RoomServices));
-					this.MainViewFlipper.DisplayedChild = (int)DroidPages.RoomServices;
-					RoomServicesFragment.Init();
+					this.SupportFragmentManager.BeginTransaction().Replace(Resource.Id.fragment_container, new RoomServicesFragment()).Commit();
 					break;
 				case (int)DroidPages.HotelServices:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.HotelServices));
-					this.MainViewFlipper.DisplayedChild = (int)DroidPages.HotelServices;
-					HotelServicesFragment.Init();
+					this.SupportFragmentManager.BeginTransaction().Replace(Resource.Id.fragment_container, new HotelServicesFragment()).Commit();
 					break;
 				case (int)DroidPages.VerifyPartner:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.VerifyPartner));
-					this.MainViewFlipper.DisplayedChild = (int)DroidPages.VerifyPartner;
-					VerifyPartnerFragment.Init(reset: true);
+					this.SupportFragmentManager.BeginTransaction().Replace(Resource.Id.fragment_container, new VerifyPartnerFragment()).Commit();
 					break;
 				case (int)DroidPages.Administration:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Administration));
-					this.MainViewFlipper.DisplayedChild = (int)DroidPages.Administration;
-					AdministrationFragment.Init(goToMonitorPage: fromNotification);
+					this.SupportFragmentManager.BeginTransaction().Replace(Resource.Id.fragment_container, new AdministrationFragment()).Commit();
 					break;
 			}
-
-			DisposeAllSubscriptions();
-			ReclaimMemory();
+			
+			//ReclaimMemory();
 
 			SaveCurrentSelectedPage();
 		}
@@ -361,7 +316,41 @@ namespace Hotel.Droid.Activities
 
 		public DroidPages GetCurrentPage()
 		{
-			return (DroidPages)MainViewFlipper.DisplayedChild;
+			var currentFragment = this.SupportFragmentManager.Fragments.FirstOrDefault();
+
+			switch (currentFragment)
+			{
+				case IlianthosHousesFragment _:
+					return DroidPages.IlianthosHouses;
+				case HeliosFragment _:
+					return DroidPages.Helios;
+				case AnthosFragment _:
+					return DroidPages.Anthos;
+				case FaethonFragment _:
+					return DroidPages.Faethon;
+				case ThingsToDoFragment _:
+					return DroidPages.ThingsToDo;
+				case NotificationsFragment _:
+					return DroidPages.Notifications;
+				case ThingsToDoMapFragment _:
+					return DroidPages.Map;
+				case InfoFragment _:
+					return DroidPages.Info;
+				case VerifyReservationFragment _:
+					return DroidPages.VerifyReservation;
+				case RequestedServicesFragment _:
+					return DroidPages.RequestedServices;
+				case RoomServicesFragment _:
+					return DroidPages.RoomServices;
+				case HotelServicesFragment _:
+					return DroidPages.HotelServices;
+				case VerifyPartnerFragment _:
+					return DroidPages.VerifyPartner;
+				case AdministrationFragment _:
+					return DroidPages.Administration;
+				default:
+					return DroidPages.IlianthosHouses;
+			}
 		}
 
 		public void UpdateMenuForPartner()
@@ -395,7 +384,7 @@ namespace Hotel.Droid.Activities
 		private void SaveCurrentSelectedPage()
 		{
 			var existingExtras = this.Intent.Extras ?? new Bundle();
-			existingExtras.PutInt("DisplayedChild", this.MainViewFlipper.DisplayedChild);
+			//existingExtras.PutInt("DisplayedChild", this.MainViewFlipper.DisplayedChild);
 			this.Intent.PutExtras(existingExtras);
 		}
 
@@ -407,7 +396,7 @@ namespace Hotel.Droid.Activities
 				case TrimMemory.RunningLow:
 				case TrimMemory.RunningCritical:
 					{
-						ReclaimMemory();
+						//ReclaimMemory();
 						break;
 					}
 			}
@@ -458,137 +447,83 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
-		private void DisposeAllSubscriptions()
-		{
-			//Dispose all non visible fragment subscriptions
-			if (this.GetCurrentPage() != DroidPages.RoomServices)
-			{
-				RoomServicesFragment.DisposeSubscriptions();
-			}
+		//private void ReclaimMemory()
+		//{
+		//	var displayedChild = MainViewFlipper.DisplayedChild;
 
-			if (this.GetCurrentPage() != DroidPages.VerifyReservation)
-			{
-				VerifyReservationFragment.DisposeSubscriptions();
-			}
-
-			if (this.GetCurrentPage() != DroidPages.VerifyPartner)
-			{
-				VerifyPartnerFragment.DisposeSubscriptions();
-			}
-
-			if (this.GetCurrentPage() != DroidPages.Administration)
-			{
-				AdministrationFragment.DisposeSubscriptions();
-			}
-
-			if (this.GetCurrentPage() != DroidPages.RequestedServices)
-			{
-				RequestedServicesFragment.DisposeSubscriptions();
-			}
-
-			if (this.GetCurrentPage() != DroidPages.Info)
-			{
-				InfoFragment.DisposeSubscriptions();
-			}
-
-			if (this.GetCurrentPage() != DroidPages.ThingsToDo)
-			{
-				ThingsToDoFragment.DisposeSubscriptions();
-			}
-
-			if (this.GetCurrentPage() != DroidPages.HotelServices)
-			{
-				HotelServicesFragment.DisposeSubscriptions();
-			}
-
-			if (this.GetCurrentPage() != DroidPages.RoomServices)
-			{
-				RoomServicesFragment.DisposeSubscriptions();
-			}
-
-			if (this.GetCurrentPage() != DroidPages.Notifications)
-			{
-				NotificationsFragment.DisposeSubscriptions();
-			}
-		}
-
-		private void ReclaimMemory()
-		{
-			var displayedChild = MainViewFlipper.DisplayedChild;
-
-			var imageChildren = new List<int> { (int)DroidPages.Helios, (int)DroidPages.Anthos, (int)DroidPages.Faethon, (int)DroidPages.Info, (int)DroidPages.HotelServices, (int)DroidPages.Notifications };
-			var eligibleChildrenExceptDisplayed = imageChildren.Except(new List<int> { displayedChild });
-			foreach (int childToClean in eligibleChildrenExceptDisplayed)
-			{
-				if (childToClean == (int)DroidPages.Helios)
-				{
-					var heliosFragment = HeliosFragment as BaseFragment;
-					heliosFragment.RecycleCarousel();
-					var houseModel = this.HousesModel?.FirstOrDefault(h => h.Name == DroidPages.Helios.ToString());
-					foreach (string imageName in houseModel?.Images ?? new List<string>())
-					{
-						if (!imageName.EndsWith("_1"))
-						{
-							Task.Run(async () =>
-							{
-								await ImageService.Instance.InvalidateCacheEntryAsync(imageName, CacheType.Memory, false);
-							});
-						}
-					}
-				}
-				if (childToClean == (int)DroidPages.Anthos)
-				{
-					var heliosFragment = AnthosFragment as BaseFragment;
-					heliosFragment.RecycleCarousel();
-					var houseModel = this.HousesModel?.FirstOrDefault(h => h.Name == DroidPages.Anthos.ToString());
-					foreach (string imageName in houseModel?.Images ?? new List<string>())
-					{
-						if (!imageName.EndsWith("_1"))
-						{
-							Task.Run(async () =>
-							{
-								await ImageService.Instance.InvalidateCacheEntryAsync(imageName, CacheType.Memory, false);
-							});
-						}
-					}
-				}
-				if (childToClean == (int)DroidPages.Faethon)
-				{
-					var heliosFragment = FaethonFragment as BaseFragment;
-					heliosFragment.RecycleCarousel();
-					var houseModel = this.HousesModel?.FirstOrDefault(h => h.Name == DroidPages.Faethon.ToString());
-					foreach (string imageName in houseModel?.Images ?? new List<string>())
-					{
-						if (!imageName.EndsWith("_1"))
-						{
-							Task.Run(async () =>
-							{
-								await ImageService.Instance.InvalidateCacheEntryAsync(imageName, CacheType.Memory, false);
-							});
-						}
-					}
-				}
-				if (childToClean == (int)DroidPages.Info)
-				{
-					foreach (string imageName in ServicesProvider.ImageKeysHolder.GetImagesForType(Enums.ImageType.Info.ToString()))
-					{
-						Task.Run(async () =>
-						{
-							await ImageService.Instance.InvalidateCacheEntryAsync(imageName, CacheType.Memory, false);
-						});
-					}
-				}
-				if (childToClean == (int)DroidPages.Notifications)
-				{
-					foreach (string imageName in ServicesProvider.ImageKeysHolder.GetImagesForType(Enums.ImageType.Norifiacation.ToString()))
-					{
-						Task.Run(async () =>
-						{
-							await ImageService.Instance.InvalidateCacheEntryAsync(imageName, CacheType.Memory, false);
-						});
-					}
-				}
-			}
-		}
+		//	var imageChildren = new List<int> { (int)DroidPages.Helios, (int)DroidPages.Anthos, (int)DroidPages.Faethon, (int)DroidPages.Info, (int)DroidPages.HotelServices, (int)DroidPages.Notifications };
+		//	var eligibleChildrenExceptDisplayed = imageChildren.Except(new List<int> { displayedChild });
+		//	foreach (int childToClean in eligibleChildrenExceptDisplayed)
+		//	{
+		//		if (childToClean == (int)DroidPages.Helios)
+		//		{
+		//			var heliosFragment = HeliosFragment as BaseFragment;
+		//			heliosFragment.RecycleCarousel();
+		//			var houseModel = this.HousesModel?.FirstOrDefault(h => h.Name == DroidPages.Helios.ToString());
+		//			foreach (string imageName in houseModel?.Images ?? new List<string>())
+		//			{
+		//				if (!imageName.EndsWith("_1"))
+		//				{
+		//					Task.Run(async () =>
+		//					{
+		//						await ImageService.Instance.InvalidateCacheEntryAsync(imageName, CacheType.Memory, false);
+		//					});
+		//				}
+		//			}
+		//		}
+		//		if (childToClean == (int)DroidPages.Anthos)
+		//		{
+		//			var heliosFragment = AnthosFragment as BaseFragment;
+		//			heliosFragment.RecycleCarousel();
+		//			var houseModel = this.HousesModel?.FirstOrDefault(h => h.Name == DroidPages.Anthos.ToString());
+		//			foreach (string imageName in houseModel?.Images ?? new List<string>())
+		//			{
+		//				if (!imageName.EndsWith("_1"))
+		//				{
+		//					Task.Run(async () =>
+		//					{
+		//						await ImageService.Instance.InvalidateCacheEntryAsync(imageName, CacheType.Memory, false);
+		//					});
+		//				}
+		//			}
+		//		}
+		//		if (childToClean == (int)DroidPages.Faethon)
+		//		{
+		//			var heliosFragment = FaethonFragment as BaseFragment;
+		//			heliosFragment.RecycleCarousel();
+		//			var houseModel = this.HousesModel?.FirstOrDefault(h => h.Name == DroidPages.Faethon.ToString());
+		//			foreach (string imageName in houseModel?.Images ?? new List<string>())
+		//			{
+		//				if (!imageName.EndsWith("_1"))
+		//				{
+		//					Task.Run(async () =>
+		//					{
+		//						await ImageService.Instance.InvalidateCacheEntryAsync(imageName, CacheType.Memory, false);
+		//					});
+		//				}
+		//			}
+		//		}
+		//		if (childToClean == (int)DroidPages.Info)
+		//		{
+		//			foreach (string imageName in ServicesProvider.ImageKeysHolder.GetImagesForType(Enums.ImageType.Info.ToString()))
+		//			{
+		//				Task.Run(async () =>
+		//				{
+		//					await ImageService.Instance.InvalidateCacheEntryAsync(imageName, CacheType.Memory, false);
+		//				});
+		//			}
+		//		}
+		//		if (childToClean == (int)DroidPages.Notifications)
+		//		{
+		//			foreach (string imageName in ServicesProvider.ImageKeysHolder.GetImagesForType(Enums.ImageType.Norifiacation.ToString()))
+		//			{
+		//				Task.Run(async () =>
+		//				{
+		//					await ImageService.Instance.InvalidateCacheEntryAsync(imageName, CacheType.Memory, false);
+		//				});
+		//			}
+		//		}
+		//	}
+		//}
 	}
 }

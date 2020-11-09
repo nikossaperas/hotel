@@ -10,7 +10,6 @@ using Android.Views;
 using AndroidX.CardView.Widget;
 using Framework.Common;
 using Hotel.Droid.Activities;
-using Hotel.Droid.Helpers;
 
 namespace Hotel.Droid.Fragments
 {
@@ -35,7 +34,7 @@ namespace Hotel.Droid.Fragments
 
 		private IDisposable TransferRequestClickObservable;
 		private AppCompatImageView TransferRequestImageView;
-		
+
 		public HotelServicesFragment()
 		{
 			// Required empty public constructor
@@ -61,109 +60,103 @@ namespace Hotel.Droid.Fragments
 		}
 		public void Init()
 		{
-			if (this.Activity is MainActivity mainActivity)
-			{
-				if (mainActivity.GetCurrentPage() == DroidPages.HotelServices)
+			SunbedClickObservable = SunbedClickObservable ?? Observable.FromEventPattern(
+					handler => SunbedImageView.Click += handler,
+					handler => SunbedImageView.Click -= handler)
+				.Window(() =>
+					Observable.Interval(
+						TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe(onNext: (obj) =>
 				{
-					SunbedClickObservable = SunbedClickObservable ?? Observable.FromEventPattern(
-							handler => SunbedImageView.Click += handler,
-							handler => SunbedImageView.Click -= handler)
-						.Window(() =>
-							Observable.Interval(
-								TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-						.SelectMany(x => x.Take(1))
-						.SubscribeOn(TaskPoolScheduler.Default)
-						.ObserveOn(SynchronizationContext.Current)
-						.Subscribe(onNext: (obj) =>
-						{
-							var breakfastInBedActivityIntent = new Intent(Application.Context, typeof(BreakfastInBedActivity));
-							this.StartActivity(breakfastInBedActivityIntent);
-						});
+					var breakfastInBedActivityIntent = new Intent(Application.Context, typeof(BreakfastInBedActivity));
+					this.StartActivity(breakfastInBedActivityIntent);
+				});
 
 
-					HotelShopClickObservable = HotelShopClickObservable ?? Observable.FromEventPattern(
-							handler => HotelShopImageView.Click += handler,
-							handler => HotelShopImageView.Click -= handler)
-						.Window(() =>
-							Observable.Interval(
-								TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-						.SelectMany(x => x.Take(1))
-						.SubscribeOn(TaskPoolScheduler.Default)
-						.ObserveOn(SynchronizationContext.Current)
-						.Subscribe(onNext: (obj) =>
-						{
-							var breakfastInBedActivityIntent = new Intent(Application.Context, typeof(BreakfastInBedActivity));
-							this.StartActivity(breakfastInBedActivityIntent);
-						});
+			HotelShopClickObservable = HotelShopClickObservable ?? Observable.FromEventPattern(
+					handler => HotelShopImageView.Click += handler,
+					handler => HotelShopImageView.Click -= handler)
+				.Window(() =>
+					Observable.Interval(
+						TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe(onNext: (obj) =>
+				{
+					var breakfastInBedActivityIntent = new Intent(Application.Context, typeof(BreakfastInBedActivity));
+					this.StartActivity(breakfastInBedActivityIntent);
+				});
 
 
-					EarlyCheckInClickObservable = EarlyCheckInClickObservable ?? Observable.FromEventPattern(
-						handler => EarlyCheckInImageView.Click += handler,
-						handler => EarlyCheckInImageView.Click -= handler)
-					.Window(() =>
-						Observable.Interval(
-							TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-					.SelectMany(x => x.Take(1))
-					.SubscribeOn(TaskPoolScheduler.Default)
-					.ObserveOn(SynchronizationContext.Current)
-					.Subscribe(onNext: (obj) =>
-					{	
-						var breakfastInBedActivityIntent = new Intent(Application.Context, typeof(EarlyCheckInLateCheckOutActivity));
-						breakfastInBedActivityIntent.PutExtra("SelectedService", Enums.HotelServices.EarlyCheckIn.ToString());
-						this.StartActivity(breakfastInBedActivityIntent);
+			EarlyCheckInClickObservable = EarlyCheckInClickObservable ?? Observable.FromEventPattern(
+				handler => EarlyCheckInImageView.Click += handler,
+				handler => EarlyCheckInImageView.Click -= handler)
+			.Window(() =>
+				Observable.Interval(
+					TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+			.SelectMany(x => x.Take(1))
+			.SubscribeOn(TaskPoolScheduler.Default)
+			.ObserveOn(SynchronizationContext.Current)
+			.Subscribe(onNext: (obj) =>
+			{
+				var breakfastInBedActivityIntent = new Intent(Application.Context, typeof(EarlyCheckInLateCheckOutActivity));
+				breakfastInBedActivityIntent.PutExtra("SelectedService", Enums.HotelServices.EarlyCheckIn.ToString());
+				this.StartActivity(breakfastInBedActivityIntent);
 
-					});
-
-
-					LateCheckOutClickObservable = LateCheckOutClickObservable ?? Observable.FromEventPattern(
-						handler => LateCheckOutImageView.Click += handler,
-						handler => LateCheckOutImageView.Click -= handler)
-					.Window(() =>
-						Observable.Interval(
-							TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-					.SelectMany(x => x.Take(1))
-					.SubscribeOn(TaskPoolScheduler.Default)
-					.ObserveOn(SynchronizationContext.Current)
-					.Subscribe(onNext: (obj) =>
-					{
-						var breakfastInBedActivityIntent = new Intent(Application.Context, typeof(EarlyCheckInLateCheckOutActivity));
-						breakfastInBedActivityIntent.PutExtra("SelectedService", Enums.HotelServices.LateCheckOut.ToString());
-						this.StartActivity(breakfastInBedActivityIntent);
-					});
-						
-					
-					BaggageClickObservable = BaggageClickObservable ?? Observable.FromEventPattern(
-						handler => BaggageImageView.Click += handler,
-						handler => BaggageImageView.Click -= handler)
-					.Window(() =>
-						Observable.Interval(
-							TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-					.SelectMany(x => x.Take(1))
-					.SubscribeOn(TaskPoolScheduler.Default)
-					.ObserveOn(SynchronizationContext.Current)
-					.Subscribe(onNext: (obj) =>
-					{
-						var breakfastInBedActivityIntent = new Intent(Application.Context, typeof(BaggageRequestActivity));
-						this.StartActivity(breakfastInBedActivityIntent);
-					});
+			});
 
 
-					TransferRequestClickObservable = TransferRequestClickObservable ?? Observable.FromEventPattern(
-							handler => TransferRequestImageView.Click += handler,
-							handler => TransferRequestImageView.Click -= handler)
-						.Window(() =>
-							Observable.Interval(
-								TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-						.SelectMany(x => x.Take(1))
-						.SubscribeOn(TaskPoolScheduler.Default)
-						.ObserveOn(SynchronizationContext.Current)
-						.Subscribe(onNext: (obj) =>
-						{
-							var transferRequestActivityIntent = new Intent(Application.Context, typeof(TransferRequestActivity));
-							this.StartActivity(transferRequestActivityIntent);
-						});
-				}
-			}
+			LateCheckOutClickObservable = LateCheckOutClickObservable ?? Observable.FromEventPattern(
+				handler => LateCheckOutImageView.Click += handler,
+				handler => LateCheckOutImageView.Click -= handler)
+			.Window(() =>
+				Observable.Interval(
+					TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+			.SelectMany(x => x.Take(1))
+			.SubscribeOn(TaskPoolScheduler.Default)
+			.ObserveOn(SynchronizationContext.Current)
+			.Subscribe(onNext: (obj) =>
+			{
+				var breakfastInBedActivityIntent = new Intent(Application.Context, typeof(EarlyCheckInLateCheckOutActivity));
+				breakfastInBedActivityIntent.PutExtra("SelectedService", Enums.HotelServices.LateCheckOut.ToString());
+				this.StartActivity(breakfastInBedActivityIntent);
+			});
+
+
+			BaggageClickObservable = BaggageClickObservable ?? Observable.FromEventPattern(
+				handler => BaggageImageView.Click += handler,
+				handler => BaggageImageView.Click -= handler)
+			.Window(() =>
+				Observable.Interval(
+					TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+			.SelectMany(x => x.Take(1))
+			.SubscribeOn(TaskPoolScheduler.Default)
+			.ObserveOn(SynchronizationContext.Current)
+			.Subscribe(onNext: (obj) =>
+			{
+				var breakfastInBedActivityIntent = new Intent(Application.Context, typeof(BaggageRequestActivity));
+				this.StartActivity(breakfastInBedActivityIntent);
+			});
+
+
+			TransferRequestClickObservable = TransferRequestClickObservable ?? Observable.FromEventPattern(
+					handler => TransferRequestImageView.Click += handler,
+					handler => TransferRequestImageView.Click -= handler)
+				.Window(() =>
+					Observable.Interval(
+						TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe(onNext: (obj) =>
+				{
+					var transferRequestActivityIntent = new Intent(Application.Context, typeof(TransferRequestActivity));
+					this.StartActivity(transferRequestActivityIntent);
+				});
 		}
 
 		public void DisposeSubscriptions()

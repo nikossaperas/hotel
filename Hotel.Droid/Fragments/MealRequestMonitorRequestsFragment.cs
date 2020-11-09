@@ -38,7 +38,7 @@ namespace Hotel.Droid.Fragments
 		private ProgressBar MealRequestsProgress;
 		private bool IsInDetailsMode = false;
 		private MarginItemDecoration itemDecoration;
-		
+
 		private FloatingActionButton DetailsFab { get; set; }
 
 		private ISimpleAudioPlayer SimpleAudioPlayer;
@@ -68,74 +68,66 @@ namespace Hotel.Droid.Fragments
 
 		public void Init()
 		{
-			if (this.Activity is MealRequestsMonitorActivity mealRequestMonitorActivity)
+			try
 			{
-				if (mealRequestMonitorActivity.GetDisplayedChild() == (int) MealRequestsMonitorPages.MealRequestsPage)
+				MonitorLoadTime = DroidUtils.GetCurrentUnixTimeInMilliseconds();
+
+				if (SimpleAudioPlayer == null)
 				{
-					try
-					{
-						MonitorLoadTime = DroidUtils.GetCurrentUnixTimeInMilliseconds();
-
-						if (SimpleAudioPlayer == null)
-						{
-							SimpleAudioPlayer = CrossSimpleAudioPlayer.CreateSimpleAudioPlayer();
-							Stream beepStream = GetType().Assembly.GetManifestResourceStream("IlianthosHouses.Resources.beep.mp3");
-							bool isSuccess = SimpleAudioPlayer.Load(beepStream);
-						}
-					}
-					catch (Exception ex)
-					{
-						Crashes.TrackError(ex);
-					}
-
-
-					this.MealRequestsItemsRecycler = this.View.FindViewById<RecyclerView>(Resource.Id.meal_requests_monitor_recyclerView);
-					this.MealRequestsItemsRecycler.SetLayoutManager(new LinearLayoutManager(this.Activity, LinearLayoutManager.Vertical, false));
-
-					if (this.itemDecoration != null)
-						this.MealRequestsItemsRecycler.RemoveItemDecoration(this.itemDecoration);
-
-					this.itemDecoration = new MarginItemDecoration((int)Resources.GetDimension(Resource.Dimension.recycler_items_space));
-					this.MealRequestsItemsRecycler.AddItemDecoration(itemDecoration);
-
-					this.MealRequestsProgress = this.View.FindViewById<ProgressBar>(Resource.Id.meal_requests_monitor_progress);
-					this.NoItemsTextView = this.View.FindViewById<TextView>(Resource.Id.meal_requests_monitor_no_items_text);
-
-					this.DetailsFab = this.View.FindViewById<FloatingActionButton>(Resource.Id.meal_requests_monitor_details_fab);
-					this.DetailsFab.SetOnClickListener(new DetailsFabClickListener(this));
-					this.DetailsFab.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor() });
-
-					//Show loader
-					this.MealRequestsProgress.Visibility = ViewStates.Visible;
-
-					this.MealRequestsItemsRecycler.SetAdapter(new MealRequestsMonitorItemsAdapter(new List<MealRequest>(), new MealRequestMonitorItemClickListener(this.MealRequestsItemsRecycler, this), this.IsInDetailsMode));
-
-					//Connect to Firebase and get the models!
-					if (FirebaseMealRequestsChildEventListener != null)
-					{
-						FirebaseMealRequestsQuery?.RemoveEventListener(FirebaseMealRequestsChildEventListener);
-					}
-
-					if (FirebaseCountMealRequestsEventListener != null)
-					{
-						FirebaseMealRequestsQuery?.RemoveEventListener(FirebaseCountMealRequestsEventListener);
-					}
-
-					if (FirebaseMealRequestsQuery == null)
-					{
-						FirebaseMealRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference("MealRequests").OrderByChild("RequestTime");
-					}
-
-					FirebaseMealRequestsChildEventListener = new FirebaseMealRequestChildEventListener(this);
-
-					FirebaseMealRequestsQuery.AddChildEventListener(FirebaseMealRequestsChildEventListener);
-
-					FirebaseCountMealRequestsEventListener = new FirebaseMealRequestCountEventListener(this);
-
-					FirebaseMealRequestsQuery.AddListenerForSingleValueEvent(FirebaseCountMealRequestsEventListener);
-
+					SimpleAudioPlayer = CrossSimpleAudioPlayer.CreateSimpleAudioPlayer();
+					Stream beepStream = GetType().Assembly.GetManifestResourceStream("IlianthosHouses.Resources.beep.mp3");
+					bool isSuccess = SimpleAudioPlayer.Load(beepStream);
 				}
 			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+			}
+
+			this.MealRequestsItemsRecycler = this.View.FindViewById<RecyclerView>(Resource.Id.meal_requests_monitor_recyclerView);
+			this.MealRequestsItemsRecycler.SetLayoutManager(new LinearLayoutManager(this.Activity, LinearLayoutManager.Vertical, false));
+
+			if (this.itemDecoration != null)
+				this.MealRequestsItemsRecycler.RemoveItemDecoration(this.itemDecoration);
+
+			this.itemDecoration = new MarginItemDecoration((int)Resources.GetDimension(Resource.Dimension.recycler_items_space));
+			this.MealRequestsItemsRecycler.AddItemDecoration(itemDecoration);
+
+			this.MealRequestsProgress = this.View.FindViewById<ProgressBar>(Resource.Id.meal_requests_monitor_progress);
+			this.NoItemsTextView = this.View.FindViewById<TextView>(Resource.Id.meal_requests_monitor_no_items_text);
+
+			this.DetailsFab = this.View.FindViewById<FloatingActionButton>(Resource.Id.meal_requests_monitor_details_fab);
+			this.DetailsFab.SetOnClickListener(new DetailsFabClickListener(this));
+			this.DetailsFab.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor() });
+
+			//Show loader
+			this.MealRequestsProgress.Visibility = ViewStates.Visible;
+
+			this.MealRequestsItemsRecycler.SetAdapter(new MealRequestsMonitorItemsAdapter(new List<MealRequest>(), new MealRequestMonitorItemClickListener(this.MealRequestsItemsRecycler, this), this.IsInDetailsMode));
+
+			//Connect to Firebase and get the models!
+			if (FirebaseMealRequestsChildEventListener != null)
+			{
+				FirebaseMealRequestsQuery?.RemoveEventListener(FirebaseMealRequestsChildEventListener);
+			}
+
+			if (FirebaseCountMealRequestsEventListener != null)
+			{
+				FirebaseMealRequestsQuery?.RemoveEventListener(FirebaseCountMealRequestsEventListener);
+			}
+
+			if (FirebaseMealRequestsQuery == null)
+			{
+				FirebaseMealRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference("MealRequests").OrderByChild("RequestTime");
+			}
+
+			FirebaseMealRequestsChildEventListener = new FirebaseMealRequestChildEventListener(this);
+
+			FirebaseMealRequestsQuery.AddChildEventListener(FirebaseMealRequestsChildEventListener);
+
+			FirebaseCountMealRequestsEventListener = new FirebaseMealRequestCountEventListener(this);
+
+			FirebaseMealRequestsQuery.AddListenerForSingleValueEvent(FirebaseCountMealRequestsEventListener);
 		}
 
 		public void HandleMealRequestAdded(MealRequest addedItem)
@@ -161,7 +153,7 @@ namespace Hotel.Droid.Fragments
 						mealRequestsMonitorAdapter.NotifyItemInserted(0);
 
 						this.MealRequestsItemsRecycler.SmoothScrollToPosition(0);
-												
+
 						if (addedItem.RequestTime > MonitorLoadTime)
 						{
 							SimpleAudioPlayer?.Play();
@@ -306,7 +298,7 @@ namespace Hotel.Droid.Fragments
 				if (mealRequestModelItem != null)
 				{
 					var itemIndex = adapter.GetModel().IndexOf(mealRequestModelItem);
-					
+
 					if (itemIndex == -1)
 						return;
 
@@ -368,8 +360,8 @@ namespace Hotel.Droid.Fragments
 				if (mealRequestModelItem != null)
 				{
 					var itemIndex = adapter.GetModel().IndexOf(mealRequestModelItem);
-					
-					if(itemIndex==-1)
+
+					if (itemIndex == -1)
 						return;
 
 					if (this.MealRequestsItemsRecycler.FindViewHolderForAdapterPosition(itemIndex) is
@@ -591,7 +583,7 @@ namespace Hotel.Droid.Fragments
 				this.weekMealRequestMonitorRequestsFragment.TryGetTarget(out var fragment);
 				if (fragment != null)
 				{
-					var mealRequestModels = new List<MealRequest>();					
+					var mealRequestModels = new List<MealRequest>();
 					if (snapshot?.Value != null)
 					{
 						foreach (DataSnapshot childSnapshot in snapshot.Children.ToEnumerable())

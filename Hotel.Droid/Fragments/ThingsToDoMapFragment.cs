@@ -2,8 +2,6 @@
 using Android.Gms.Maps.Model;
 using Android.OS;
 using Android.Views;
-using Hotel.Droid.Activities;
-using Hotel.Droid.Helpers;
 
 namespace Hotel.Droid.Fragments
 {
@@ -22,21 +20,15 @@ namespace Hotel.Droid.Fragments
 
 		public void Init()
 		{
-			if (this.Activity is MainActivity mainActivity)
+			if (mMap == null)
 			{
-				if (mainActivity.GetCurrentPage() == DroidPages.Map)
-				{
-					if (mMap == null)
-					{
-						var options = new GoogleMapOptions()
-							.InvokeMapType(GoogleMap.MapTypeNormal)
-							.InvokeZoomControlsEnabled(true);
+				var options = new GoogleMapOptions()
+					.InvokeMapType(GoogleMap.MapTypeNormal)
+					.InvokeZoomControlsEnabled(true);
 
-						var mapFrag = MapFragment.NewInstance(options);
-						this.Activity.FragmentManager.BeginTransaction().Add(Resource.Id.things_to_do_map_container, mapFrag, "things_to_do_map_fragment").Commit();
-						mapFrag.GetMapAsync(this);
-					}
-				}
+				var mapFrag = MapFragment.NewInstance(options);
+				this.Activity.FragmentManager.BeginTransaction().Add(Resource.Id.things_to_do_map_container, mapFrag, "things_to_do_map_fragment").Commit();
+				mapFrag.GetMapAsync(this);
 			}
 		}
 
@@ -216,7 +208,7 @@ namespace Hotel.Droid.Fragments
 			mMap.AddMarker(LenasHouseMuseummarkerOpt);
 
 			//Souvenirs
-			
+
 			//Anapolo
 			LatLng Anapololocation = new LatLng(37.446795, 25.327655);
 			MarkerOptions AnapolomarkerOpt = new MarkerOptions();

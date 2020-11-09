@@ -49,53 +49,48 @@ namespace Hotel.Droid.Fragments
 
 		public void Init(bool reset = false)
 		{
-			if (this.Activity is MainActivity mainActivity)
+
+			textInputEditTextCode = this.View.FindViewById<AppCompatEditText>(Resource.Id.edit_partners_email);
+
+			progressBarSubmitProgress = this.View.FindViewById<ProgressBar>(Resource.Id.partners_progress);
+
+			if (reset)
 			{
-				if (mainActivity.GetCurrentPage() == DroidPages.VerifyPartner)
-                {
-					textInputEditTextCode = this.View.FindViewById<AppCompatEditText>(Resource.Id.edit_partners_email);
-
-					progressBarSubmitProgress = this.View.FindViewById<ProgressBar>(Resource.Id.partners_progress);
-					
-					if (reset)
-					{
-						textInputEditTextCode.Text = string.Empty;
-						progressBarSubmitProgress.Visibility = ViewStates.Gone;
-					}
-
-					buttonPartnerSubmit = this.View.FindViewById<Button>(Resource.Id.btn_partners_submit);
-
-					locationFound = new AtomicBoolean(false);
-
-					clickObservable?.Dispose();
-
-					clickObservable = Observable.FromEventPattern(
-							handler => buttonPartnerSubmit.Click += handler,
-							handler => buttonPartnerSubmit.Click -= handler)
-                        .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-                        .SelectMany(x => x.Take(1))
-                        .SubscribeOn(TaskPoolScheduler.Default)
-                        .ObserveOn(SynchronizationContext.Current)
-                        .Subscribe(onNext: (obj) =>
-						{
-							if (IsFormValid() && InitializeLocationManager() && CheckGPSPermission())
-							{
-								RequestLocationUpdates();
-							}
-						});
-				}
+				textInputEditTextCode.Text = string.Empty;
+				progressBarSubmitProgress.Visibility = ViewStates.Gone;
 			}
+
+			buttonPartnerSubmit = this.View.FindViewById<Button>(Resource.Id.btn_partners_submit);
+
+			locationFound = new AtomicBoolean(false);
+
+			clickObservable?.Dispose();
+
+			clickObservable = Observable.FromEventPattern(
+					handler => buttonPartnerSubmit.Click += handler,
+					handler => buttonPartnerSubmit.Click -= handler)
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe(onNext: (obj) =>
+				{
+					if (IsFormValid() && InitializeLocationManager() && CheckGPSPermission())
+					{
+						RequestLocationUpdates();
+					}
+				});
 		}
 
 		public void HandlePartnerSubmit()
 		{
-            locationFound.Set(false);
+			locationFound.Set(false);
 
-            progressBarSubmitProgress.Visibility = ViewStates.Gone;
-			
+			progressBarSubmitProgress.Visibility = ViewStates.Gone;
+
 			if (!HotelApplication.Instance.IsPartner)
-            {
-                UIHelper.ShowSnackBar(this.Activity, "Invalid Partner Code",Snackbar.LengthLong);
+			{
+				UIHelper.ShowSnackBar(this.Activity, "Invalid Partner Code", Snackbar.LengthLong);
 			}
 			else
 			{
@@ -112,10 +107,10 @@ namespace Hotel.Droid.Fragments
 		public override void OnStop()
 		{
 			DisposeSubscriptions();
-			
+
 			if (this.progressBarSubmitProgress != null)
 				this.progressBarSubmitProgress.Visibility = ViewStates.Gone;
-			
+
 			base.OnStop();
 		}
 
@@ -136,7 +131,7 @@ namespace Hotel.Droid.Fragments
 				}
 				else
 				{
-					UIHelper.ShowSnackBar(this.Activity, GetString(Resource.String.no_gps_permission_message),Snackbar.LengthLong);
+					UIHelper.ShowSnackBar(this.Activity, GetString(Resource.String.no_gps_permission_message), Snackbar.LengthLong);
 				}
 			}
 		}
@@ -169,7 +164,7 @@ namespace Hotel.Droid.Fragments
 			{
 				if (!locationManager.IsProviderEnabled(LocationManager.GpsProvider))
 				{
-					UIHelper.ShowSnackBar(this.Activity, GetString(Resource.String.no_gps_message),Snackbar.LengthLong);
+					UIHelper.ShowSnackBar(this.Activity, GetString(Resource.String.no_gps_message), Snackbar.LengthLong);
 					return false;
 				}
 			}
@@ -220,7 +215,7 @@ namespace Hotel.Droid.Fragments
 
 		public void LocationUpdate(Android.Locations.Location location)
 		{
-			if (locationFound !=null && !locationFound.GetAndSet(true))
+			if (locationFound != null && !locationFound.GetAndSet(true))
 			{
 				//Do not retrieve any location updates if location is found
 				ClearNetworkLocationListener();
@@ -332,9 +327,9 @@ namespace Hotel.Droid.Fragments
 				catch (Exception ex)
 				{
 					var messagesDictionary = new Dictionary<string, string>
-				    {
+					{
 					   {"message", "Unable to verify partner:" + this.partnerCode}
-				    };
+					};
 					Crashes.TrackError(ex, messagesDictionary);
 				}
 

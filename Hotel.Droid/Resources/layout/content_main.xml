@@ -7,95 +7,10 @@
     app:layout_behavior="@string/appbar_scrolling_view_behavior"
     tools:showIn="@layout/app_bar_main">
 
-    <ViewFlipper 
-	android:id="@+id/main_view_flipper"
+  <FrameLayout 
+    android:id="@+id/fragment_container"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">	
-				  
-		   <fragment
-            android:id="@+id/fragment_iliantoshousesInfo"
-			android:name="Hotel.Droid.Fragments.IlianthosHousesFragment"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
-
-		   <fragment
-            android:id="@+id/fragment_helios"
-			android:name="Hotel.Droid.Fragments.HeliosFragment"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
-
-		   <fragment
-            android:id="@+id/fragment_anthos"
-			android:name="Hotel.Droid.Fragments.AnthosFragment"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
-
-		   <fragment
-            android:id="@+id/fragment_faethon"
-			android:name="Hotel.Droid.Fragments.FaethonFragment"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
-		
-		   <fragment
-            android:id="@+id/fragment_thingstodo"
-			android:name="Hotel.Droid.Fragments.ThingsToDoFragment"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
-
-		   <fragment
-            android:id="@+id/fragment_notifications"
-			android:name="Hotel.Droid.Fragments.NotificationsFragment"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
-
-		   <fragment
-            android:id="@+id/fragment_thingstodomap"
-			android:name="Hotel.Droid.Fragments.ThingsToDoMapFragment"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
-
-		   <fragment
-            android:id="@+id/fragment_info"
-			android:name="Hotel.Droid.Fragments.InfoFragment"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
-
-		   <fragment
-            android:id="@+id/verify_reservation_fragment"
-			android:name="Hotel.Droid.Fragments.VerifyReservationFragment"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
-
-		   <fragment
-            android:id="@+id/requested_services_fragment"
-			android:name="Hotel.Droid.Fragments.RequestedServicesFragment"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
-
-           <fragment
-            android:id="@+id/room_services_fragment"
-			android:name="Hotel.Droid.Fragments.RoomServicesFragment"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
-
-           <fragment
-            android:id="@+id/hotel_services_fragment"
-			android:name="Hotel.Droid.Fragments.HotelServicesFragment"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
-
-           <fragment
-            android:id="@+id/partners_fragment"
-			android:name="Hotel.Droid.Fragments.VerifyPartnerFragment"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
-
-           <fragment
-            android:id="@+id/administration_fragment"
-			android:name="Hotel.Droid.Fragments.AdministrationFragment"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
-
-	</ViewFlipper>
+    android:layout_height="match_parent">
+  </FrameLayout>
 
 </RelativeLayout>

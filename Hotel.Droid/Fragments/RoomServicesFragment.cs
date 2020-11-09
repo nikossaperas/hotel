@@ -33,7 +33,7 @@ namespace Hotel.Droid.Fragments
 		private IDisposable AmenitiesClickObservable;
 		private AppCompatImageView AmenitiesImageView;
 
-		private IDisposable MealRequestClickObservable;  
+		private IDisposable MealRequestClickObservable;
 		private AppCompatImageView MealRequestImageView;
 
 		public RoomServicesFragment()
@@ -64,105 +64,99 @@ namespace Hotel.Droid.Fragments
 
 		public void Init()
 		{
-			if (this.Activity is MainActivity mainActivity)
-			{
-				if (mainActivity.GetCurrentPage() == DroidPages.RoomServices)
+			DoNotDisturbClickObservable = DoNotDisturbClickObservable ?? Observable.FromEventPattern(
+					handler => DoNotDisturbImageView.Click += handler,
+					handler => DoNotDisturbImageView.Click -= handler)
+				.Window(() =>
+					Observable.Interval(
+						TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe(onNext: (obj) =>
 				{
-					DoNotDisturbClickObservable = DoNotDisturbClickObservable ?? Observable.FromEventPattern(
-							handler => DoNotDisturbImageView.Click += handler,
-							handler => DoNotDisturbImageView.Click -= handler)
-						.Window(() =>
-							Observable.Interval(
-								TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-						.SelectMany(x => x.Take(1))
-						.SubscribeOn(TaskPoolScheduler.Default)
-						.ObserveOn(SynchronizationContext.Current)
-						.Subscribe(onNext: (obj) =>
-						{
-							var doNotDisturbActivityIntent = new Intent(Application.Context, typeof(DoNotDisturbActivity));
-							this.StartActivity(doNotDisturbActivityIntent);
-						});
+					var doNotDisturbActivityIntent = new Intent(Application.Context, typeof(DoNotDisturbActivity));
+					this.StartActivity(doNotDisturbActivityIntent);
+				});
 
-					BreakfastInBedClickObservable = BreakfastInBedClickObservable ?? Observable.FromEventPattern(
-							handler => BreakfastInBedImageView.Click += handler,
-							handler => BreakfastInBedImageView.Click -= handler)
-						.Window(() =>
-							Observable.Interval(
-								TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-						.SelectMany(x => x.Take(1))
-						.SubscribeOn(TaskPoolScheduler.Default)
-						.ObserveOn(SynchronizationContext.Current)
-						.Subscribe(onNext: (obj) =>
-						{
-							var breakfastInBedActivityIntent = new Intent(Application.Context, typeof(BreakfastInBedActivity));
-							this.StartActivity(breakfastInBedActivityIntent);
-						});
+			BreakfastInBedClickObservable = BreakfastInBedClickObservable ?? Observable.FromEventPattern(
+					handler => BreakfastInBedImageView.Click += handler,
+					handler => BreakfastInBedImageView.Click -= handler)
+				.Window(() =>
+					Observable.Interval(
+						TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe(onNext: (obj) =>
+				{
+					var breakfastInBedActivityIntent = new Intent(Application.Context, typeof(BreakfastInBedActivity));
+					this.StartActivity(breakfastInBedActivityIntent);
+				});
 
 
-					WineClickObservable = WineClickObservable ?? Observable.FromEventPattern(
-							handler => WineImageView.Click += handler,
-							handler => WineImageView.Click -= handler)
-						.Window(() =>
-							Observable.Interval(
-								TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-						.SelectMany(x => x.Take(1))
-						.SubscribeOn(TaskPoolScheduler.Default)
-						.ObserveOn(SynchronizationContext.Current)
-						.Subscribe(onNext: (obj) =>
-						{
-							var breakfastInBedActivityIntent = new Intent(Application.Context, typeof(BreakfastInBedActivity));
-							this.StartActivity(breakfastInBedActivityIntent);
-						});
+			WineClickObservable = WineClickObservable ?? Observable.FromEventPattern(
+					handler => WineImageView.Click += handler,
+					handler => WineImageView.Click -= handler)
+				.Window(() =>
+					Observable.Interval(
+						TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe(onNext: (obj) =>
+				{
+					var breakfastInBedActivityIntent = new Intent(Application.Context, typeof(BreakfastInBedActivity));
+					this.StartActivity(breakfastInBedActivityIntent);
+				});
 
-					ACOnDemandClickObservable = ACOnDemandClickObservable ?? Observable.FromEventPattern(
-							handler => ACOnDemandImageView.Click += handler,
-							handler => ACOnDemandImageView.Click -= handler)
-						.Window(() =>
-							Observable.Interval(
-								TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-						.SelectMany(x => x.Take(1))
-						.SubscribeOn(TaskPoolScheduler.Default)
-						.ObserveOn(SynchronizationContext.Current)
-						.Subscribe(onNext: (obj) =>
-						{
-							var breakfastInBedActivityIntent = new Intent(Application.Context, typeof(BreakfastInBedActivity));
-							this.StartActivity(breakfastInBedActivityIntent);
-						});
+			ACOnDemandClickObservable = ACOnDemandClickObservable ?? Observable.FromEventPattern(
+					handler => ACOnDemandImageView.Click += handler,
+					handler => ACOnDemandImageView.Click -= handler)
+				.Window(() =>
+					Observable.Interval(
+						TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe(onNext: (obj) =>
+				{
+					var breakfastInBedActivityIntent = new Intent(Application.Context, typeof(BreakfastInBedActivity));
+					this.StartActivity(breakfastInBedActivityIntent);
+				});
 
-					AmenitiesClickObservable = AmenitiesClickObservable?? Observable.FromEventPattern(
-							handler => AmenitiesImageView.Click += handler,
-							handler => AmenitiesImageView.Click -= handler)
-						.Window(() =>
-							Observable.Interval(
-								TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-						.SelectMany(x => x.Take(1))
-						.SubscribeOn(TaskPoolScheduler.Default)
-						.ObserveOn(SynchronizationContext.Current)
-						.Subscribe(onNext: (obj) =>
-						{
-							var amenitiesActivityIntent = new Intent(Application.Context, typeof(AmenitiesActivity));
-							this.StartActivity(amenitiesActivityIntent);
-						});
+			AmenitiesClickObservable = AmenitiesClickObservable ?? Observable.FromEventPattern(
+					handler => AmenitiesImageView.Click += handler,
+					handler => AmenitiesImageView.Click -= handler)
+				.Window(() =>
+					Observable.Interval(
+						TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe(onNext: (obj) =>
+				{
+					var amenitiesActivityIntent = new Intent(Application.Context, typeof(AmenitiesActivity));
+					this.StartActivity(amenitiesActivityIntent);
+				});
 
 
-					MealRequestClickObservable = MealRequestClickObservable ?? Observable.FromEventPattern(
-							handler => MealRequestImageView.Click += handler,
-							handler => MealRequestImageView.Click -= handler)
-						.Window(() =>
-							Observable.Interval(
-								TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-						.SelectMany(x => x.Take(1))
-						.SubscribeOn(TaskPoolScheduler.Default)
-						.ObserveOn(SynchronizationContext.Current)
-						.Subscribe(onNext: (obj) =>
-						{
-							ServicesProvider.MealRequestBasket.ClearBasket();
+			MealRequestClickObservable = MealRequestClickObservable ?? Observable.FromEventPattern(
+					handler => MealRequestImageView.Click += handler,
+					handler => MealRequestImageView.Click -= handler)
+				.Window(() =>
+					Observable.Interval(
+						TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe(onNext: (obj) =>
+				{
+					ServicesProvider.MealRequestBasket.ClearBasket();
 
-							var mealRequestActivityIntent = new Intent(Application.Context, typeof(MealRequestActivity));
-							this.StartActivity(mealRequestActivityIntent);
-						});
-				}
-			}
+					var mealRequestActivityIntent = new Intent(Application.Context, typeof(MealRequestActivity));
+					this.StartActivity(mealRequestActivityIntent);
+				});
 		}
 
 		public override void OnResume()

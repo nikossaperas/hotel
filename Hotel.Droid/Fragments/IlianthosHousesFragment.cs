@@ -59,8 +59,7 @@ namespace Hotel.Droid.Fragments
 
             this.ScrollView = this.View.FindViewById<ParallaxScrollView>(Resource.Id.main_single_item_scrollView);
             this.ScrollView.SetScrollViewListener(new MainParallaxParallaxScrollViewListener());
-
-            //Set the welcome text
+            
             var welcomeTextView = this.View.FindViewById<TextView>(Resource.Id.main_single_item_welcome_textview);
             welcomeTextView.TextFormatted = DroidUtils.FromHtml(GetString(Resource.String.WelcomeText));
 

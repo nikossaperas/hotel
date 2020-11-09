@@ -36,77 +36,76 @@ namespace Hotel.Droid.Fragments
 
 		public void Init()
 		{
-			if (this.Activity is MainActivity mainActivity)
-			{
-				if (mainActivity.GetCurrentPage() == DroidPages.Info)
+
+			var infoExplanatoryText = this.View.FindViewById<TextView>(Resource.Id.fragment_info_explanatory_textview);
+			infoExplanatoryText.TextFormatted = DroidUtils.FromHtml(GetString(Resource.String.Information));
+
+			var restaurantsConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_restaurants_constraint);
+
+			restaurantsClickObservable?.Dispose();
+
+			restaurantsClickObservable = Observable.FromEventPattern(
+					handler => restaurantsConstraint.Click += handler,
+					handler => restaurantsConstraint.Click -= handler)
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe(onNext: (obj) =>
 				{
-					var infoExplanatoryText = this.View.FindViewById<TextView>(Resource.Id.fragment_info_explanatory_textview);
-					infoExplanatoryText.TextFormatted = DroidUtils.FromHtml(GetString(Resource.String.Information));
-					
-					var restaurantsConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_restaurants_constraint);
-
-					restaurantsClickObservable?.Dispose();
-
-					restaurantsClickObservable = Observable.FromEventPattern(
-							handler => restaurantsConstraint.Click += handler,
-							handler => restaurantsConstraint.Click -= handler)
-                        .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-                        .SelectMany(x => x.Take(1))
-                        .SubscribeOn(TaskPoolScheduler.Default)
-                        .ObserveOn(SynchronizationContext.Current)
-                        .Subscribe(onNext: (obj) => {
-							GotToInfoActivity(InfoOptions.Restaurants);
-						});
+					GotToInfoActivity(InfoOptions.Restaurants);
+				});
 
 
-					var museumsConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_museums_constraint);
+			var museumsConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_museums_constraint);
 
-					museumsClickObservable?.Dispose();
+			museumsClickObservable?.Dispose();
 
-					museumsClickObservable = Observable.FromEventPattern(
-							handler => museumsConstraint.Click += handler,
-							handler => museumsConstraint.Click -= handler)
-                        .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-                        .SelectMany(x => x.Take(1))
-                        .SubscribeOn(TaskPoolScheduler.Default)
-                        .ObserveOn(SynchronizationContext.Current)
-                        .Subscribe(onNext: (obj) => {
-							GotToInfoActivity(InfoOptions.Museums);
-						});
-
-
-					var souvenirsConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_souvenirsandlocalproducts_constraint);
-
-					souvenirsClickObservable?.Dispose();
-
-					souvenirsClickObservable = Observable.FromEventPattern(
-							handler => souvenirsConstraint.Click += handler,
-							handler => souvenirsConstraint.Click -= handler)
-                        .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-                        .SelectMany(x => x.Take(1))
-                        .SubscribeOn(TaskPoolScheduler.Default)
-                        .ObserveOn(SynchronizationContext.Current)
-                        .Subscribe(onNext: (obj) => {
-							GotToInfoActivity(InfoOptions.Souvenirs);
-						});
+			museumsClickObservable = Observable.FromEventPattern(
+					handler => museumsConstraint.Click += handler,
+					handler => museumsConstraint.Click -= handler)
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe(onNext: (obj) =>
+				{
+					GotToInfoActivity(InfoOptions.Museums);
+				});
 
 
-					var transportationConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_transportation_constraint);
+			var souvenirsConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_souvenirsandlocalproducts_constraint);
 
-					transportationClickObservable?.Dispose();
+			souvenirsClickObservable?.Dispose();
 
-					transportationClickObservable = Observable.FromEventPattern(
-							handler => transportationConstraint.Click += handler,
-							handler => transportationConstraint.Click -= handler)
-                        .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-                        .SelectMany(x => x.Take(1))
-                        .SubscribeOn(TaskPoolScheduler.Default)
-                        .ObserveOn(SynchronizationContext.Current)
-                        .Subscribe(onNext: (obj) => {
-							GotToInfoActivity(InfoOptions.Transportation);
-						});
-				}
-			}
+			souvenirsClickObservable = Observable.FromEventPattern(
+					handler => souvenirsConstraint.Click += handler,
+					handler => souvenirsConstraint.Click -= handler)
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe(onNext: (obj) =>
+				{
+					GotToInfoActivity(InfoOptions.Souvenirs);
+				});
+
+
+			var transportationConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_transportation_constraint);
+
+			transportationClickObservable?.Dispose();
+
+			transportationClickObservable = Observable.FromEventPattern(
+					handler => transportationConstraint.Click += handler,
+					handler => transportationConstraint.Click -= handler)
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe(onNext: (obj) =>
+				{
+					GotToInfoActivity(InfoOptions.Transportation);
+				});
 		}
 
 		private void GotToInfoActivity(InfoOptions selection)

@@ -55,77 +55,73 @@ namespace Hotel.Droid.Fragments
 
 		public void Init()
 		{
-			if (this.Activity is MealRequestsMonitorActivity mealRequestMonitorActivity)
-			{
-				if (mealRequestMonitorActivity.GetDisplayedChild() == (int)MealRequestsMonitorPages.MealRequestsMenuPage)
-				{
-					this.mealMenuItemsRecycler = this.View.FindViewById<RecyclerView>(Resource.Id.meal_request_monitor_menu_recyclerView);
-					this.mealMenuItemsRecycler.SetLayoutManager(new LinearLayoutManager(this.Activity, LinearLayoutManager.Vertical, false));
-					this.mealMenuItemsRecycler.SetAdapter(null);
 
-					if (this.itemDecoration != null)
-						this.mealMenuItemsRecycler.RemoveItemDecoration(this.itemDecoration);
+			this.mealMenuItemsRecycler = this.View.FindViewById<RecyclerView>(Resource.Id.meal_request_monitor_menu_recyclerView);
+			this.mealMenuItemsRecycler.SetLayoutManager(new LinearLayoutManager(this.Activity, LinearLayoutManager.Vertical, false));
+			this.mealMenuItemsRecycler.SetAdapter(null);
 
-					this.itemDecoration = new MarginItemDecoration((int)Resources.GetDimension(Resource.Dimension.recycler_items_space));
-					this.mealMenuItemsRecycler.AddItemDecoration(itemDecoration);
+			if (this.itemDecoration != null)
+				this.mealMenuItemsRecycler.RemoveItemDecoration(this.itemDecoration);
 
-					//Hide the recycler
-					this.mealMenuItemsRecycler.Visibility = ViewStates.Gone;
+			this.itemDecoration = new MarginItemDecoration((int)Resources.GetDimension(Resource.Dimension.recycler_items_space));
+			this.mealMenuItemsRecycler.AddItemDecoration(itemDecoration);
 
-					//Show the loader
-					this.progressBar = this.View.FindViewById<ProgressBar>(Resource.Id.meal_request_monitor_menu_progressbar_loading);
-					this.progressBar.Visibility = ViewStates.Visible;
+			//Hide the recycler
+			this.mealMenuItemsRecycler.Visibility = ViewStates.Gone;
 
-					this.SubmitProgressBar = this.View.FindViewById<ProgressBar>(Resource.Id.meal_request_monitor_menu_submit_progress);
-					this.SubmitProgressBar.Visibility = ViewStates.Gone;
+			//Show the loader
+			this.progressBar = this.View.FindViewById<ProgressBar>(Resource.Id.meal_request_monitor_menu_progressbar_loading);
+			this.progressBar.Visibility = ViewStates.Visible;
 
-					//Hide the textView
-					this.txtMessage = this.View.FindViewById<TextView>(Resource.Id.meal_request_monitor_menu_txt_message);
-					this.txtMessage.Visibility = ViewStates.Gone;
+			this.SubmitProgressBar = this.View.FindViewById<ProgressBar>(Resource.Id.meal_request_monitor_menu_submit_progress);
+			this.SubmitProgressBar.Visibility = ViewStates.Gone;
 
-					this.submitButton = this.View.FindViewById<Button>(Resource.Id.meal_request_monitor_menu_submit_button);
-					clickSubmitObservable?.Dispose();
-					clickSubmitObservable = Observable.FromEventPattern(
-							handler => this.submitButton.Click += handler,
-							handler => this.submitButton.Click -= handler)
-						.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-						.SelectMany(x => x.Take(1))
-						.SubscribeOn(TaskPoolScheduler.Default)
-						.ObserveOn(SynchronizationContext.Current)
-						.Subscribe(onNext:
-							(obj) =>
-							{
-								SubmitUpdatedMenu();
-							});
+			//Hide the textView
+			this.txtMessage = this.View.FindViewById<TextView>(Resource.Id.meal_request_monitor_menu_txt_message);
+			this.txtMessage.Visibility = ViewStates.Gone;
 
-					this.cancelButton = this.View.FindViewById<Button>(Resource.Id.meal_request_monitor_menu_cancel_button);
-					clickCancelObservable?.Dispose();
-					clickCancelObservable = Observable.FromEventPattern(
-							handler => this.cancelButton.Click += handler,
-							handler => this.cancelButton.Click -= handler)
-						.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-						.SelectMany(x => x.Take(1))
-						.SubscribeOn(TaskPoolScheduler.Default)
-						.ObserveOn(SynchronizationContext.Current)
-						.Subscribe(onNext:(obj) => { Cancel(); });
-				
-					this.AddFab = this.View.FindViewById<FloatingActionButton>(Resource.Id.meal_request_monitor_menu_add_fab);
-					this.AddFab.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor() });
-					clickAddObservable?.Dispose();
-					clickAddObservable = Observable.FromEventPattern(
-							handler => this.AddFab.Click += handler,
-							handler => this.AddFab.Click -= handler)
-						.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-						.SelectMany(x => x.Take(1))
-						.SubscribeOn(TaskPoolScheduler.Default)
-						.ObserveOn(SynchronizationContext.Current)
-						.Subscribe(onNext: (obj) => { Add(); });
+			this.submitButton = this.View.FindViewById<Button>(Resource.Id.meal_request_monitor_menu_submit_button);
+			clickSubmitObservable?.Dispose();
+			clickSubmitObservable = Observable.FromEventPattern(
+					handler => this.submitButton.Click += handler,
+					handler => this.submitButton.Click -= handler)
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe(onNext:
+					(obj) =>
+					{
+						SubmitUpdatedMenu();
+					});
 
-					//Make an Async call to get the model from the server
-					this.getMealMenuTask = new GetMealMenuTask(this);
-					this.getMealMenuTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
-				}
-			}
+			this.cancelButton = this.View.FindViewById<Button>(Resource.Id.meal_request_monitor_menu_cancel_button);
+			clickCancelObservable?.Dispose();
+			clickCancelObservable = Observable.FromEventPattern(
+					handler => this.cancelButton.Click += handler,
+					handler => this.cancelButton.Click -= handler)
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe(onNext: (obj) => { Cancel(); });
+
+			this.AddFab = this.View.FindViewById<FloatingActionButton>(Resource.Id.meal_request_monitor_menu_add_fab);
+			this.AddFab.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor() });
+			clickAddObservable?.Dispose();
+			clickAddObservable = Observable.FromEventPattern(
+					handler => this.AddFab.Click += handler,
+					handler => this.AddFab.Click -= handler)
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe(onNext: (obj) => { Add(); });
+
+			//Make an Async call to get the model from the server
+			this.getMealMenuTask = new GetMealMenuTask(this);
+			this.getMealMenuTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+
 		}
 
 		private void Add()
@@ -142,7 +138,7 @@ namespace Hotel.Droid.Fragments
 		public void SubmitUpdatedMenu()
 		{
 			this.SubmitProgressBar.Visibility = ViewStates.Visible;
-			this.submitMenuMenuTask = new SubmitMealMenuTask(this,(this.mealMenuItemsRecycler.GetAdapter() as MealRequestsMonitorMenuAdapter)?.GetModel(),this.MealMenuCategories);
+			this.submitMenuMenuTask = new SubmitMealMenuTask(this, (this.mealMenuItemsRecycler.GetAdapter() as MealRequestsMonitorMenuAdapter)?.GetModel(), this.MealMenuCategories);
 			this.submitMenuMenuTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
@@ -164,7 +160,7 @@ namespace Hotel.Droid.Fragments
 			{
 				//Hide the loader
 				this.progressBar.Visibility = ViewStates.Gone;
-				
+
 				//Show the massage
 				this.txtMessage.Text = message;
 				this.txtMessage.Visibility = ViewStates.Visible;
@@ -174,7 +170,7 @@ namespace Hotel.Droid.Fragments
 		public void ApplyModel(MealMenu menu)
 		{
 			var menuFlatModel = new List<MealMenuItemFlatModel>();
-			var models = menu.ToMealMenuItemFlatModels().OrderBy(x=>x.Order);
+			var models = menu.ToMealMenuItemFlatModels().OrderBy(x => x.Order);
 			menuFlatModel.AddRange(models);
 
 			this.MealMenuCategories = new List<MealMenuItemFlatModel>();
@@ -188,10 +184,10 @@ namespace Hotel.Droid.Fragments
 
 		public void HandleDeleteButtonViewClick(string id)
 		{
-		   var adapter = this.mealMenuItemsRecycler.GetAdapter() as MealRequestsMonitorMenuAdapter;
-		   var modelItemPosition = adapter.GetModel().FindIndex(item => item.Id == id);
-		   adapter.RemoveModelItem(modelItemPosition);
-		   adapter.NotifyItemRemoved(modelItemPosition);
+			var adapter = this.mealMenuItemsRecycler.GetAdapter() as MealRequestsMonitorMenuAdapter;
+			var modelItemPosition = adapter.GetModel().FindIndex(item => item.Id == id);
+			adapter.RemoveModelItem(modelItemPosition);
+			adapter.NotifyItemRemoved(modelItemPosition);
 		}
 
 		public void HandleIsAvailableChange(string id, bool isAvailable)
@@ -218,7 +214,7 @@ namespace Hotel.Droid.Fragments
 		{
 			this.SubmitProgressBar.Visibility = ViewStates.Gone;
 
-			UIHelper.ShowSnackBar(this.Activity,success ? "Meal Menu Updated!" : this.Activity.GetString(Resource.String.general_error),Snackbar.LengthLong);
+			UIHelper.ShowSnackBar(this.Activity, success ? "Meal Menu Updated!" : this.Activity.GetString(Resource.String.general_error), Snackbar.LengthLong);
 			Init();
 		}
 
@@ -294,7 +290,7 @@ namespace Hotel.Droid.Fragments
 			private string message;
 			private bool success;
 
-			public SubmitMealMenuTask(MealRequestMonitorMenuFragment fragment,List<MealMenuItemFlatModel> menu,List<MealMenuItemFlatModel> categories)
+			public SubmitMealMenuTask(MealRequestMonitorMenuFragment fragment, List<MealMenuItemFlatModel> menu, List<MealMenuItemFlatModel> categories)
 			{
 				this.weakFragment = new WeakReference<MealRequestMonitorMenuFragment>(fragment);
 				this.mealMenuModel = menu;
@@ -305,7 +301,7 @@ namespace Hotel.Droid.Fragments
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
 				var httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-				
+
 				Func<Task> addTokensToHeader = async () =>
 				{
 					var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
@@ -320,7 +316,7 @@ namespace Hotel.Droid.Fragments
 				};
 				var jsonContent = JsonConvert.SerializeObject(mealMenu);
 				var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
-				
+
 				Task<HttpResponseMessage> postModelsTask = httpClient.PostAsync(UIHelper.GetPostMealMenuUrl(), content);
 
 				Func<Task> postMealMenuModel = async () =>

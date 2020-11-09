@@ -41,82 +41,76 @@ namespace Hotel.Droid.Fragments
 
 		public void Init()
 		{
-			if (this.Activity is MainActivity mainActivity)
+			if (RequestedServicesByTypeDictionary == null)
 			{
-				if (mainActivity.GetCurrentPage() == DroidPages.RequestedServices)
+				RequestedServicesByTypeDictionary = new ConcurrentDictionary<Type, List<IRequestModel>>();
+			}
+			else
+			{
+				RequestedServicesByTypeDictionary.Clear();
+			}
+
+			if (QueriesListenersTypeDictionary == null)
+			{
+				QueriesListenersTypeDictionary = new ConcurrentDictionary<Type, Tuple<Query, IValueEventListener>>();
+			}
+			else
+			{
+				QueriesListenersTypeDictionary.Clear();
+			}
+
+			titleTextView = this.View.FindViewById<TextView>(Resource.Id.fragment_requested_services_title_textview);
+			progressBarLoading = this.View.FindViewById<ProgressBar>(Resource.Id.fragment_requested_services_progressbar_loading);
+			requestedServicesRecycler = this.View.FindViewById<RecyclerView>(Resource.Id.fragment_requested_services_recyclerView);
+
+			(requestedServicesRecycler.GetAdapter() as RequestedServicesAdapter)?.SetModel(new List<IRequestModel>());
+			requestedServicesRecycler.GetAdapter()?.NotifyDataSetChanged();
+
+			Task.Run(async () =>
+			{
+				var verifiedReservation = await Account.ValidReservation();
+				MainThread.BeginInvokeOnMainThread(() =>
 				{
-					if (RequestedServicesByTypeDictionary == null)
+					if (!verifiedReservation)
 					{
-						RequestedServicesByTypeDictionary = new ConcurrentDictionary<Type, List<IRequestModel>>();
+						titleTextView.Visibility = ViewStates.Visible;
+						titleTextView.Text = GetString(Resource.String.NotLoggedInText);
+						requestedServicesRecycler.Visibility = ViewStates.Gone;
+						progressBarLoading.Visibility = ViewStates.Gone;
 					}
 					else
 					{
-						RequestedServicesByTypeDictionary.Clear();
+						titleTextView.Visibility = ViewStates.Gone;
+						titleTextView.Text = string.Empty;
+						requestedServicesRecycler.Visibility = ViewStates.Gone;
+						progressBarLoading.Visibility = ViewStates.Visible;
 					}
+				});
 
-					if (QueriesListenersTypeDictionary == null)
-					{
-						QueriesListenersTypeDictionary = new ConcurrentDictionary<Type, Tuple<Query, IValueEventListener>>();
-					}
-					else
-					{
-						QueriesListenersTypeDictionary.Clear();
-					}
-
-					titleTextView = this.View.FindViewById<TextView>(Resource.Id.fragment_requested_services_title_textview);
-					progressBarLoading = this.View.FindViewById<ProgressBar>(Resource.Id.fragment_requested_services_progressbar_loading);
-					requestedServicesRecycler = this.View.FindViewById<RecyclerView>(Resource.Id.fragment_requested_services_recyclerView);
-
-					(requestedServicesRecycler.GetAdapter() as RequestedServicesAdapter)?.SetModel(new List<IRequestModel>());
-					requestedServicesRecycler.GetAdapter()?.NotifyDataSetChanged();
-
-					Task.Run(async () =>
-					{
-						var verifiedReservation = await Account.ValidReservation();
-						MainThread.BeginInvokeOnMainThread(() =>
-						{
-							if (!verifiedReservation)
-							{
-								titleTextView.Visibility = ViewStates.Visible;
-								titleTextView.Text = GetString(Resource.String.NotLoggedInText);
-								requestedServicesRecycler.Visibility = ViewStates.Gone;
-								progressBarLoading.Visibility = ViewStates.Gone;
-							}
-							else
-							{
-								titleTextView.Visibility = ViewStates.Gone;
-								titleTextView.Text = string.Empty;
-								requestedServicesRecycler.Visibility = ViewStates.Gone;
-								progressBarLoading.Visibility = ViewStates.Visible;
-							}
-						});
-
-						if (verifiedReservation)
-						{
-							var reservationCode = await SecureStorage.GetAsync("ReservationCode");
+				if (verifiedReservation)
+				{
+					var reservationCode = await SecureStorage.GetAsync("ReservationCode");
 
 							//Hotel Services						
 							CheckForRequestedServices<SunbedRequest>(reservationCode);
-							CheckForRequestedServices<HotelShopRequest>(reservationCode);
-							CheckForRequestedServices<EarlyCheckInRequest>(reservationCode);
-							CheckForRequestedServices<LateCheckOutRequest>(reservationCode);
-							CheckForRequestedServices<BaggageRequest>(reservationCode);
-							CheckForRequestedServices<TransferRequest>(reservationCode);
+					CheckForRequestedServices<HotelShopRequest>(reservationCode);
+					CheckForRequestedServices<EarlyCheckInRequest>(reservationCode);
+					CheckForRequestedServices<LateCheckOutRequest>(reservationCode);
+					CheckForRequestedServices<BaggageRequest>(reservationCode);
+					CheckForRequestedServices<TransferRequest>(reservationCode);
 
 							////Room Services
 							CheckForRequestedServices<ACOnDemandRequest>(reservationCode);
-							CheckForRequestedServices<WineCoctailRequest>(reservationCode);
-							CheckForRequestedServices<BreakfastInBedRequest>(reservationCode);
-							CheckForRequestedServices<DoNotDisturbRequest>(reservationCode);
-							CheckForRequestedServices<MealRequest>(reservationCode);
-							CheckForRequestedServices<AmenitiesRequest>(reservationCode);
-						}
-					});
+					CheckForRequestedServices<WineCoctailRequest>(reservationCode);
+					CheckForRequestedServices<BreakfastInBedRequest>(reservationCode);
+					CheckForRequestedServices<DoNotDisturbRequest>(reservationCode);
+					CheckForRequestedServices<MealRequest>(reservationCode);
+					CheckForRequestedServices<AmenitiesRequest>(reservationCode);
 				}
-			}
+			});
 		}
 
-		public void HandleRequestedServices(Type type,List<IRequestModel> serviceModels)
+		public void HandleRequestedServices(Type type, List<IRequestModel> serviceModels)
 		{
 			RequestedServicesByTypeDictionary.TryAdd(type, serviceModels.ConvertAll(i => (IRequestModel)i));
 
@@ -147,7 +141,7 @@ namespace Hotel.Droid.Fragments
 				progressBarLoading.Visibility = ViewStates.Gone;
 				if (allRequestedServices.Any())
 				{
-					allRequestedServices = allRequestedServices.OrderByDescending(s => Utils.GetDateFromUnixTimeMilliseconds(s.RequestTime)).ToList();
+					allRequestedServices = allRequestedServices.OrderByDescending(s => DroidUtils.GetDateFromUnixTimeMilliseconds(s.RequestTime)).ToList();
 
 					requestedServicesRecycler.Visibility = ViewStates.Visible;
 
@@ -197,7 +191,7 @@ namespace Hotel.Droid.Fragments
 					.GetReference(Utils.GetFirebaseCollectionName<T>())
 					.OrderByChild("ReservationCode").EqualTo(reservationCode);
 
-			IValueEventListener listener = new FirebaseRequestEventListener(typeof(T),this);
+			IValueEventListener listener = new FirebaseRequestEventListener(typeof(T), this);
 
 			query.AddListenerForSingleValueEvent(listener);
 
@@ -264,8 +258,8 @@ namespace Hotel.Droid.Fragments
 		{
 			private WeakReference<RequestedServicesFragment> weakRequestedServicesFragment;
 			private Type type;
-			
-			public FirebaseRequestEventListener(Type type,RequestedServicesFragment requestedServicesFragment)
+
+			public FirebaseRequestEventListener(Type type, RequestedServicesFragment requestedServicesFragment)
 			{
 				this.weakRequestedServicesFragment = new WeakReference<RequestedServicesFragment>(requestedServicesFragment);
 				this.type = type;
@@ -367,7 +361,7 @@ namespace Hotel.Droid.Fragments
 
 						MainThread.BeginInvokeOnMainThread(() =>
 						{
-							requestedServicesFragment.HandleRequestedServices(type,serviceRequestModels);
+							requestedServicesFragment.HandleRequestedServices(type, serviceRequestModels);
 						});
 
 					});
