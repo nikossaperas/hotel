@@ -305,4 +305,28 @@
   <string name="BasicServiceRequestCancelOption">
     passed and the hotel staff is not responding. You can wait a little longer or cancel you request
   </string>
+ <string name="Payment">
+    Payment
+  </string>
+  <string name="InvalidCardNumber">
+    Invalid Card Number
+  </string>
+  <string name="InvalidCardExpirationDate">
+    Invalid Card Expiration Date
+  </string>
+  <string name="InvalidCardCVV">
+    Invalid Card CVV
+  </string>
+  <string name="InvalidCardDateFormat">
+    Invalid date format
+  </string>
+  <string name="ThreeDSecure">
+    3D Secure in progress..
+  </string>
+  <string name="MealRequestPayed">
+    The restaurant\'s stuff will prepare your order
+  </string>
+  <string name="PaymentFailed">
+    Payment Failed
+  </string>
 </resources>

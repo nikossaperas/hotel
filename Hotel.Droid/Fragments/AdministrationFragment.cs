@@ -596,9 +596,9 @@ namespace Hotel.Droid.Fragments
 				FirebaseTransferReceivedRequestsQuery?.RemoveEventListener(FirebaseTransferReceivedRequestsChildEventListener);
 
 			if (FirebaseTransferReceivedRequestsQuery == null)
-				FirebaseTransferReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference($"{nameof(Enums.HotelServices.TransferRequest)}s").OrderByChild("Status").EqualTo(0);
+				FirebaseTransferReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference($"{Utils.GetCollectionName(Enums.HotelServices.Transfer)}").OrderByChild("Status").EqualTo(0);
 
-			FirebaseTransferReceivedRequestsChildEventListener = new FirebaseBasicServiceReceivedRequestEventListener(this, $"{nameof(Enums.HotelServices.TransferRequest)}s");
+			FirebaseTransferReceivedRequestsChildEventListener = new FirebaseBasicServiceReceivedRequestEventListener(this, $"{Utils.GetCollectionName(Enums.HotelServices.Transfer)}");
 			FirebaseTransferReceivedRequestsQuery.AddListenerForSingleValueEvent(FirebaseTransferReceivedRequestsChildEventListener);
 		}
 		private void InitTransferRequestListeners()
@@ -608,9 +608,9 @@ namespace Hotel.Droid.Fragments
 				FirebaseTransferRequestsQuery?.RemoveEventListener(FirebaseTransferRequestsChildEventListener);
 
 			if (FirebaseTransferRequestsQuery == null)
-				FirebaseTransferRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference($"{nameof(Enums.HotelServices.TransferRequest)}s").OrderByChild("Status");
+				FirebaseTransferRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference($"{Utils.GetCollectionName(Enums.HotelServices.Transfer)}").OrderByChild("Status");
 
-			FirebaseTransferRequestsChildEventListener = new FirebaseRequestChildEventListener(this, $"{nameof(Enums.HotelServices.TransferRequest)}s");
+			FirebaseTransferRequestsChildEventListener = new FirebaseRequestChildEventListener(this, $"{Utils.GetCollectionName(Enums.HotelServices.Transfer)}");
 
 			FirebaseTransferRequestsQuery.AddChildEventListener(FirebaseTransferRequestsChildEventListener);
 		}

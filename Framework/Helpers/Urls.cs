@@ -21,5 +21,15 @@
 		{
 			return $"https://{Utils.ApplicationDomain}/literals/en?type=json";
 		}
+
+		public static string GetSubmitPaymentUrl(string requestKey, string requestType, string installationId, string paymentId)
+		{
+			return $"https://{Utils.ApplicationDomain}/Checkouts/SubmitPayment/{requestKey}/{requestType}/{installationId}/{paymentId}";
+		}
+
+		public static string GetThankYouUrl()
+		{
+			return $"https://{Utils.ApplicationDomain}/Message/Thank%20you";
+		}
 	}
 }

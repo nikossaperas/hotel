@@ -89,30 +89,7 @@ namespace Framework.Helpers
 			return userIdentifier;
 		}
 
-		public static Enums.PaymentNetwork? GetPaymentNetwork(string creditCardNumber)
-		{
-			if (string.IsNullOrEmpty(creditCardNumber))
-			{
-				return null;
-			}
-
-			if (creditCardNumber.StartsWith("4"))
-			{
-				return Enums.PaymentNetwork.Visa;
-			}
-			else if (creditCardNumber.StartsWith("5"))
-			{
-				return Enums.PaymentNetwork.Mastercard;
-			}
-			else if (creditCardNumber.StartsWith("3"))
-			{
-				return Enums.PaymentNetwork.Amex;
-			}
-			else
-			{
-				return null;
-			}
-		}
+		
 
 		public static string GetCollectionName(Enums.RoomServices roomService)
 		{
@@ -141,6 +118,31 @@ namespace Framework.Helpers
 		public static decimal MoneyStringToDecimal(string money)
 		{
 			return (decimal.Parse(money, new NumberFormatInfo() {NumberDecimalSeparator = ".", NumberDecimalDigits = 2}));
+		}
+
+		public static Enums.PaymentNetwork? GetPaymentNetwork(string creditCardNumber)
+		{
+			if (string.IsNullOrEmpty(creditCardNumber))
+			{
+				return null;
+			}
+
+			if (creditCardNumber.StartsWith("4"))
+			{
+				return Enums.PaymentNetwork.Visa;
+			}
+			else if (creditCardNumber.StartsWith("5"))
+			{
+				return Enums.PaymentNetwork.Mastercard;
+			}
+			else if (creditCardNumber.StartsWith("3"))
+			{
+				return Enums.PaymentNetwork.Amex;
+			}
+			else
+			{
+				return null;
+			}
 		}
 
 		public static bool IsRoomService(string service)

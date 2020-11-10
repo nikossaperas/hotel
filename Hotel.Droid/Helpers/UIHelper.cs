@@ -160,11 +160,6 @@ namespace Hotel.Droid.Helpers
 			return string.Format("http://ilianthoshouses.com/Notifications/en/{0}?type=json", notificationId);
 		}
 
-		public static string GetSubmitPaymentUrl(string requestKey, string requestType, string installationId, string paymentId)
-		{
-			return $"https://www.ilianthoshouses.com/Checkouts/SubmitPayment/{requestKey}/{requestType}/{installationId}/{paymentId}";
-		}
-
 		public static string GetDimensionRatio(string image)
 		{
 			if (!string.IsNullOrEmpty(image) && image.StartsWith("Portrait"))

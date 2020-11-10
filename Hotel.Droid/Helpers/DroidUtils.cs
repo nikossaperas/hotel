@@ -227,7 +227,7 @@ namespace Hotel.Droid.Helpers
 					{
 						return "Sunbed Requests Monitor";
 					}
-				case HotelServices.TransferRequest:
+				case HotelServices.Transfer:
 					{
 						return "Transfer Requests Monitor";
 					}

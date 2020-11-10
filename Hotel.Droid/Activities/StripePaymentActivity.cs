@@ -17,6 +17,7 @@ using System.Threading;
 using Android.Graphics;
 using Android.Support.V7.Widget;
 using Android.Text;
+using Android.Views.InputMethods;
 using Android.Webkit;
 using Microsoft.AppCenter.Crashes;
 using Stripe;
@@ -38,67 +39,71 @@ namespace Hotel.Droid.Activities
 	[Activity(ParentActivity = typeof(MainActivity), WindowSoftInputMode = SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class StripePaymentActivity : AbstractActivity
 	{
-		private DatabaseReference FirebaseStatusDatabaseReference;
-		private IValueEventListener FirebaseStatusChangeEventListener;
+		private DatabaseReference firebaseStatusDatabaseReference;
+		private IValueEventListener firebaseStatusChangeEventListener;
 		private IDisposable clickObservable;
-
-		private string RequestKey { get; set; }
-		private string RequestType { get; set; }
-		private bool ClosePaymentAfterResponse { get; set; }
-
-		private AppCompatEditText CreditCardEditText;
-		private ITextWatcher CreditCardInputTextWatcher;
-
-		private AppCompatEditText CreditCardExpirationEditText;
-		private ITextWatcher CreditCardExpirationInputTextWatcher;
-
-		private Button SubmitPaymentButton { get; set; }
-		private TextView CompletedTextView { get; set; }
-		private CardView PaymentCardView { get; set; }
-		private TextView CreditCardMessageTextView { get; set; }
-		private AppCompatEditText CreditCardCvvEditText { get; set; }
-		private TextView TotalTextView { get; set; }
-		private Snackbar MessageSnackBar { get; set; }
-
-		private ProgressBar SubmitProgress { get; set; }
-		
-		private Query FirebaseGetItemQuery { get; set; }
-		
-		private IValueEventListener FirebaseGetItemEventListener { get; set; }
-
-		private GetFromStorageTask _GetFromStorageTask { get; set; }
-
-		private WebView SecureWebView { get; set; }
-		
+		private string requestKey;
+		private string requestType;
+		private bool closePaymentAfterResponse;
+		private AppCompatEditText creditCardEditText;
+		private ITextWatcher creditCardInputTextWatcher;
+		private AppCompatEditText creditCardExpirationEditText;
+		private ITextWatcher creditCardExpirationInputTextWatcher;
+		private Button submitPaymentButton;
+		private TextView completedTextView;
+		private CardView paymentCardView;
+		private TextView creditCardMessageTextView;
+		private AppCompatEditText creditCardCvvEditText;
+		private TextView totalTextView;
+		private Snackbar messageSnackBar;
+		private ProgressBar submitProgress;
+		private Query firebaseGetItemQuery;
+		private IValueEventListener firebaseGetItemEventListener;
+		private GetFromStorageTask getFromStorageTask;
+		private WebView secureWebView;
+		private AtomicBoolean paymentInProgress;
+		private bool paymentCompleted = false;
+		private string total;
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
 			base.OnCreate(savedInstanceState);
 			SetContentView(Resource.Layout.activity_stripe_payment);
 
-			var values = new Dictionary<string, string>();
+			Dictionary<string, string> values = new Dictionary<string, string>();
 			Constants.PaymentKeys.ForEach(key =>
 			{
-				values.Add(key, this.Intent.GetStringExtra(key));
+				string value = this.Intent?.GetStringExtra(key);
+
+				if (string.IsNullOrEmpty(value))
+					values.Add(key, value);
 			});
+
+			if (!values.Keys.Any())
+				Finish();
 
 			values.Keys.ToList().ForEach(async key =>
 			{
 				await SecureStorage.SetAsync(key, values[key]);
 			});
 
-			if (this.SupportActionBar != null)
-			{
-				this.SupportActionBar.SetDisplayHomeAsUpEnabled(true);
-				this.SupportActionBar.SetDisplayShowHomeEnabled(true);
+			if (this.SupportActionBar == null)
+				return;
 
-				this.SupportActionBar.SetDisplayShowCustomEnabled(true);
-				this.SupportActionBar.SetDisplayShowTitleEnabled(false);
+			this.SupportActionBar.SetDisplayHomeAsUpEnabled(true);
+			this.SupportActionBar.SetDisplayShowHomeEnabled(true);
 
-				var titleBarView = LayoutInflater.From(this).Inflate(Resource.Layout.activity_title_bar, null);
-				titleBarView.FindViewById<TextView>(Resource.Id.activity_title_bar_textview).Text = "Payment";
-				this.SupportActionBar.CustomView = titleBarView;
-			}
+			this.SupportActionBar.SetDisplayShowCustomEnabled(true);
+			this.SupportActionBar.SetDisplayShowTitleEnabled(false);
+
+			View titleBarView = LayoutInflater.From(this)?.Inflate(Resource.Layout.activity_title_bar, null);
+			TextView titleBarTextView = titleBarView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
+
+			if (titleBarView == null || titleBarTextView == null)
+				return;
+
+			titleBarTextView.Text = GetString(Resource.String.Payment);
+			this.SupportActionBar.CustomView = titleBarView;
 		}
 
 		public override bool OnOptionsItemSelected(IMenuItem item)
@@ -114,78 +119,79 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
-		private AtomicBoolean PaymentInProgress;
-
-		private bool PaymentCompleted = false;
-
-		private string Total;
-
 		private void Init()
 		{
-			var completed = this.Intent.GetBooleanExtra("PaymentCompleted", false);
+			bool completed = this.Intent?.GetBooleanExtra("PaymentCompleted", false) ?? default(bool);
 			if (completed)
 			{
 				Finish();
 			}
 
-			this.PaymentInProgress = new AtomicBoolean(false);
-
-			this.SecureWebView = FindViewById<WebView>(Resource.Id.stripe_payment_webview);
-			this.SecureWebView.Settings.JavaScriptEnabled = true;
-			this.SecureWebView.Settings.DomStorageEnabled = true;
-			this.SecureWebView.SetWebViewClient(new HotelWebViewClient(null));
-			this.SecureWebView.Visibility = ViewStates.Gone;
-
+			this.secureWebView = FindViewById<WebView>(Resource.Id.stripe_payment_webview);
 			this.ParentView = FindViewById<RelativeLayout>(Resource.Id.stripe_payment_relative_content);
+			this.paymentCardView = FindViewById<CardView>(Resource.Id.stripe_payment_wrapper_cardview);
+			this.completedTextView = FindViewById<TextView>(Resource.Id.stripe_payment_completed_textview);
+			this.creditCardMessageTextView = FindViewById<TextView>(Resource.Id.stripe_payment_message_textview);
+			this.creditCardEditText = FindViewById<AppCompatEditText>(Resource.Id.stripe_payment_credit_card_edittext);
+			this.totalTextView = FindViewById<TextView>(Resource.Id.payment_total_textview);
+			this.creditCardExpirationEditText = FindViewById<AppCompatEditText>(Resource.Id.stripe_payment_expiry_date_edittext);
+			this.creditCardCvvEditText = FindViewById<AppCompatEditText>(Resource.Id.stripe_payment_cvv_edittext);
+			this.submitProgress = FindViewById<ProgressBar>(Resource.Id.stripe_payment_submit_payment_progress);
+
+			if (this.secureWebView == null || this.ParentView == null || this.paymentCardView == null ||
+				this.completedTextView == null || this.creditCardMessageTextView == null ||
+				this.creditCardEditText == null ||
+				this.totalTextView == null || this.creditCardExpirationEditText == null || this.submitProgress == null)
+				return;
+
+
+			this.paymentInProgress = new AtomicBoolean(false);
+
+			if (this.secureWebView.Settings == null)
+			{
+				Crashes.TrackError(new InvalidOperationException(nameof(StripePaymentActivity) + "SecureWebViewSettings null"));
+				Finish();
+			}
+			else
+			{
+				this.secureWebView.Settings.JavaScriptEnabled = true;
+				this.secureWebView.Settings.DomStorageEnabled = true;
+			}
+
+			this.secureWebView.SetWebViewClient(new HotelWebViewClient(null));
+			this.secureWebView.Visibility = ViewStates.Gone;
+
 			this.ParentView.Visibility = ViewStates.Gone;
+			this.paymentCardView.Visibility = ViewStates.Visible;
+			this.completedTextView.Visibility = ViewStates.Gone;
+			this.creditCardMessageTextView.Text = string.Empty;
+			this.creditCardCvvEditText.Text = string.Empty;
+			this.creditCardEditText.Text = string.Empty;
 
-			this.PaymentCardView = FindViewById<CardView>(Resource.Id.stripe_payment_wrapper_cardview);
-			this.PaymentCardView.Visibility = ViewStates.Visible;
-
-			this.CompletedTextView = FindViewById<TextView>(Resource.Id.stripe_payment_completed_textview);
-			this.CompletedTextView.Visibility = ViewStates.Gone;
-
-			this.CreditCardMessageTextView = FindViewById<TextView>(Resource.Id.stripe_payment_message_textview);
-			this.CreditCardMessageTextView.Text = string.Empty;
-
-			this.CreditCardEditText = FindViewById<AppCompatEditText>(Resource.Id.stripe_payment_credit_card_edittext);
-			this.CreditCardEditText.Text = string.Empty;
-
-			this.TotalTextView = FindViewById<TextView>(Resource.Id.payment_total_textview);
-			
-			if (this.CreditCardInputTextWatcher != null)
+			if (this.creditCardInputTextWatcher != null)
 			{
-				this.CreditCardEditText.RemoveTextChangedListener(this.CreditCardInputTextWatcher);
+				this.creditCardEditText.RemoveTextChangedListener(this.creditCardInputTextWatcher);
 			}
 
-			this.CreditCardInputTextWatcher = new CreditCardNumberTextWatcher(this.CreditCardEditText);
-			this.CreditCardEditText.AddTextChangedListener(this.CreditCardInputTextWatcher);
+			this.creditCardInputTextWatcher = new CreditCardNumberTextWatcher(this.creditCardEditText);
+			this.creditCardEditText.AddTextChangedListener(this.creditCardInputTextWatcher);
 
+			this.creditCardExpirationEditText.Text = string.Empty;
 
-			this.CreditCardExpirationEditText = FindViewById<AppCompatEditText>(Resource.Id.stripe_payment_expiry_date_edittext);
-			this.CreditCardExpirationEditText.Text = string.Empty;
+			if (this.creditCardExpirationInputTextWatcher != null)
+				this.creditCardExpirationEditText.RemoveTextChangedListener(this.creditCardExpirationInputTextWatcher);
 
-			if (this.CreditCardExpirationInputTextWatcher != null)
-			{
-				this.CreditCardExpirationEditText.RemoveTextChangedListener(this.CreditCardExpirationInputTextWatcher);
-			}
+			this.creditCardExpirationInputTextWatcher = new CreditCardExpirationTextWatcher(this.creditCardExpirationEditText, this.creditCardMessageTextView);
+			this.creditCardExpirationEditText.AddTextChangedListener(this.creditCardExpirationInputTextWatcher);
 
-			this.CreditCardExpirationInputTextWatcher = new CreditCardExpirationTextWatcher(this.CreditCardExpirationEditText, this.CreditCardMessageTextView);
-			this.CreditCardExpirationEditText.AddTextChangedListener(this.CreditCardExpirationInputTextWatcher);
+			this.submitProgress.Visibility = ViewStates.Gone;
 
-
-			this.CreditCardCvvEditText = FindViewById<AppCompatEditText>(Resource.Id.stripe_payment_cvv_edittext);
-			this.CreditCardCvvEditText.Text = string.Empty;
-
-			this.SubmitProgress = FindViewById<ProgressBar>(Resource.Id.stripe_payment_submit_payment_progress);
-			this.SubmitProgress.Visibility = ViewStates.Gone;
-
-			this.SubmitPaymentButton = FindViewById<Button>(Resource.Id.stripe_payment_submit_payment_button);
+			this.submitPaymentButton = FindViewById<Button>(Resource.Id.stripe_payment_submit_payment_button);
 
 			clickObservable?.Dispose();
 			clickObservable = Observable.FromEventPattern(
-					handler => this.SubmitPaymentButton.Click += handler,
-					handler => this.SubmitPaymentButton.Click -= handler)
+					handler => this.submitPaymentButton.Click += handler,
+					handler => this.submitPaymentButton.Click -= handler)
 				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
 				.SelectMany(x => x.Take(1))
 				.Select(x => Observable.FromAsync(async () => { await SubmitPayment(); }))
@@ -194,56 +200,59 @@ namespace Hotel.Droid.Activities
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe();
 
-			this._GetFromStorageTask = new GetFromStorageTask(this, Constants.PaymentKeys);
-			this._GetFromStorageTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+			this.getFromStorageTask = new GetFromStorageTask(this, Constants.PaymentKeys);
+			this.getFromStorageTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
 		private async Task SubmitPayment()
 		{
-			if (this.PaymentInProgress.GetAndSet(true))
+			if (this.paymentInProgress.GetAndSet(true))
 			{
 				return;
 			}
 
-			this.CreditCardMessageTextView.Visibility = ViewStates.Gone;
+			this.creditCardMessageTextView.Visibility = ViewStates.Gone;
 
-			var validationMessage = ValidatePaymentForm();
+			string validationMessage = ValidatePaymentForm();
 			if (!string.IsNullOrEmpty(validationMessage))
 			{
-				this.CreditCardMessageTextView.Visibility = ViewStates.Visible;
-				this.CreditCardMessageTextView.Text = validationMessage;
+				this.creditCardMessageTextView.Visibility = ViewStates.Visible;
+				this.creditCardMessageTextView.Text = validationMessage;
 				return;
 			}
 
-			var cardNumber = this.CreditCardEditText.Text.Replace(" ", "").Trim();
-			var cardExpiryMonth = this.CreditCardExpirationEditText.Text.Substring(0, 2);
-			var cardExpiryYear = this.CreditCardExpirationEditText.Text.Substring(System.Math.Max(0, this.CreditCardExpirationEditText.Text.Length - 2));
-			var cardCvv = this.CreditCardCvvEditText.Text.Trim();
+			if (string.IsNullOrEmpty(this.creditCardEditText?.Text) || string.IsNullOrEmpty(this.creditCardExpirationEditText?.Text) || string.IsNullOrEmpty(this.creditCardCvvEditText?.Text))
+				return;
 
-			this.SubmitProgress.Visibility = ViewStates.Visible;
-			this.CreditCardMessageTextView.Visibility = ViewStates.Gone;
+			string cardNumber = this.creditCardEditText.Text.Replace(" ", "").Trim();
+			string cardExpiryMonth = this.creditCardExpirationEditText.Text.Substring(0, 2);
+			string cardExpiryYear = this.creditCardExpirationEditText.Text.Substring(System.Math.Max(0, this.creditCardExpirationEditText.Text.Length - 2));
+			string cardCvv = this.creditCardCvvEditText.Text.Trim();
 
-			var stripePaymentId = await CreatePaymentOnStripe(cardNumber, cardExpiryMonth, cardExpiryYear, cardCvv);
+			this.submitProgress.Visibility = ViewStates.Visible;
+			this.creditCardMessageTextView.Visibility = ViewStates.Gone;
+
+			string stripePaymentId = await CreatePaymentOnStripe(cardNumber, cardExpiryMonth, cardExpiryYear, cardCvv);
 
 			if (string.IsNullOrWhiteSpace(stripePaymentId))
 			{
-				this.SubmitProgress.Visibility = ViewStates.Gone;
-				this.CreditCardMessageTextView.Visibility = ViewStates.Visible;
-				this.CreditCardMessageTextView.Text = this.GetString(Resource.String.general_error);
-				this.PaymentInProgress.Set(false);
+				this.submitProgress.Visibility = ViewStates.Gone;
+				this.creditCardMessageTextView.Visibility = ViewStates.Visible;
+				this.creditCardMessageTextView.Text = this.GetString(Resource.String.general_error);
+				this.paymentInProgress.Set(false);
 			}
 			else
 			{
-				var submitPaymentSuccess = await SubmitPayment(stripePaymentId);
+				bool submitPaymentSuccess = await SubmitPayment(stripePaymentId);
 				if (!submitPaymentSuccess)
 				{
-					this.SubmitProgress.Visibility = ViewStates.Gone;
-					this.PaymentInProgress.Set(false);
+					this.submitProgress.Visibility = ViewStates.Gone;
+					this.paymentInProgress.Set(false);
 
-					this.MessageSnackBar = UIHelper.GetSnackBar(this.ParentView, this.GetString(Resource.String.general_error), Snackbar.LengthIndefinite);
-					this.MessageSnackBar.SetAction("OK", new MessageDialogListener(this, paymentFailed: true));
-					this.MessageSnackBar.SetActionTextColor(Color.White);
-					this.MessageSnackBar.Show();
+					this.messageSnackBar = UIHelper.GetSnackBar(this.ParentView, this.GetString(Resource.String.general_error), Snackbar.LengthIndefinite);
+					this.messageSnackBar.SetAction(GetString(Resource.String.OK), new MessageDialogListener(this, paymentFailed: true));
+					this.messageSnackBar.SetActionTextColor(Color.White);
+					this.messageSnackBar.Show();
 				}
 			}
 		}
@@ -254,8 +263,8 @@ namespace Hotel.Droid.Activities
 			{
 				StripeConfiguration.ApiKey = await SecureStorage.GetAsync("StripePublicToken");
 
-				var pms = new PaymentMethodService();
-				var paymentMethodCreateOptions = new PaymentMethodCreateOptions
+				PaymentMethodService pms = new PaymentMethodService();
+				PaymentMethodCreateOptions paymentMethodCreateOptions = new PaymentMethodCreateOptions
 				{
 					Card = new PaymentMethodCardOptions
 					{
@@ -282,14 +291,16 @@ namespace Hotel.Droid.Activities
 		{
 			try
 			{
-				var headers = new Dictionary<string, string>();
-				headers.Add("ServerAPIToken", (await SecureStorage.GetAsync("ServerAPIToken")).ToString());
-				var firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+				Dictionary<string, string> headers = new Dictionary<string, string>
+				{
+					{"ServerAPIToken", await SecureStorage.GetAsync("ServerAPIToken")}
+				};
+				string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
 				headers.Add("FirebaseUserToken", firebaseUserToken);
 
-				var installationId = (await AppCenter.GetInstallIdAsync()).ToString();
+				string installationId = (await AppCenter.GetInstallIdAsync()).ToString();
 
-				var jsonResult = await DroidUtils.GetJson(UIHelper.GetSubmitPaymentUrl(RequestKey, RequestType, installationId, paymentId), (new CancellationTokenSource()).Token, headers);
+				string jsonResult = await DroidUtils.GetJson(Urls.GetSubmitPaymentUrl(requestKey, requestType, installationId, paymentId), CancellationToken.None, headers);
 				if (string.IsNullOrWhiteSpace(jsonResult))
 					return false;
 
@@ -308,131 +319,127 @@ namespace Hotel.Droid.Activities
 
 		private string ValidatePaymentForm()
 		{
-			var cardNumber = this.CreditCardEditText.Text.Replace(" ", "").Trim();
+			string cardNumber = this.creditCardEditText?.Text?.Replace(" ", "").Trim();
 			if (string.IsNullOrEmpty(cardNumber))
 			{
-				return "Invalid Card Number";
+				return GetString(Resource.String.InvalidCardNumber);
 			}
 
-			var cardExpiration = this.CreditCardExpirationEditText.Text.Replace("/", "").Replace(" ", "").Trim();
-
+			string cardExpiration = this.creditCardExpirationEditText?.Text?.Replace("/", "").Replace(" ", "").Trim();
 			if (string.IsNullOrEmpty(cardExpiration) || cardExpiration.Length != 4)
 			{
-				return "Invalid Card Expiration date";
+				return GetString(Resource.String.InvalidCardExpirationDate);
 			}
 
-			var validDateTime = DateTime.TryParseExact(this.CreditCardExpirationEditText.Text, "MM/yy", CultureInfo.InvariantCulture, DateTimeStyles.None, out _);
+			bool validDateTime = DateTime.TryParseExact(this.creditCardExpirationEditText?.Text, "MM/yy", CultureInfo.InvariantCulture, DateTimeStyles.None, out _);
 			if (!validDateTime)
 			{
-				return "Invalid Card Expiration date";
+				return GetString(Resource.String.InvalidCardExpirationDate);
 			}
 
-			var cardCvv = this.CreditCardCvvEditText.Text;
+			string cardCvv = this.creditCardCvvEditText?.Text;
 			if (string.IsNullOrEmpty(cardCvv) || cardCvv.Length != 3)
 			{
-				return "Invalid CVV";
+				return GetString(Resource.String.InvalidCardCVV);
 			}
 			return null;
 		}
 
 		private void HandlePaymentKeys(Dictionary<string, string> values)
 		{
-			this.RequestKey = values["RequestKey"];
-			this.RequestType = values["RequestType"];
-			this.ClosePaymentAfterResponse = bool.Parse(values["ClosePaymentAfterResponse"]);
+			this.requestKey = values["RequestKey"];
+			this.requestType = values["RequestType"];
+			this.closePaymentAfterResponse = bool.Parse(values["ClosePaymentAfterResponse"]);
 
-			GetRequestFromFirebase(RequestType);
+			GetRequestFromFirebase(requestType);
 		}
 
 		private void GetRequestFromFirebase(string request)
 		{
-			if (FirebaseGetItemEventListener != null)
+			if (firebaseGetItemEventListener != null)
 			{
-				FirebaseGetItemQuery?.RemoveEventListener(FirebaseGetItemEventListener);
+				firebaseGetItemQuery?.RemoveEventListener(firebaseGetItemEventListener);
 			}
 
-			if (FirebaseGetItemQuery == null)
+			if (firebaseGetItemQuery == null)
 			{
-				FirebaseGetItemQuery = ServicesProvider.FirebaseClient.Instance
+				firebaseGetItemQuery = ServicesProvider.FirebaseClient.Instance
 					.GetReference(request)
-					.Child(this.RequestKey);
+					.Child(this.requestKey);
 			}
 
-			switch (request)
+			if (request == Utils.GetCollectionName(Enums.HotelServices.Transfer))
 			{
-				case "TransferRequests":
-					FirebaseGetItemEventListener = new FirebaseTransferRequestGetItemEventListener(this);
-					break;
-				case "MealRequests":
-					FirebaseGetItemEventListener = new FirebaseMealRequestGetItemEventListener(this);
-					break;
+				firebaseGetItemEventListener = new FirebaseTransferRequestGetItemEventListener(this);
+			}
+			else if (request == Utils.GetCollectionName(Enums.RoomServices.Meal))
+			{
+				firebaseGetItemEventListener = new FirebaseMealRequestGetItemEventListener(this);
 			}
 
-			FirebaseGetItemQuery.AddListenerForSingleValueEvent(FirebaseGetItemEventListener);
+			firebaseGetItemQuery.AddListenerForSingleValueEvent(firebaseGetItemEventListener);
 		}
 
 		public void HandleTransferRequestItemResponse(TransferRequest transferRequest)
 		{
-			this.Total = transferRequest.Total;
+			this.total = transferRequest.Total;
 
-			this.TotalTextView.Text = $"Total: {this.Total} €" ;
+			this.totalTextView.Text = $"Total: {this.total} €";
 
-			this.MessageSnackBar?.Dismiss();
-			this.MessageSnackBar = null;
+			this.messageSnackBar?.Dismiss();
+			this.messageSnackBar = null;
 
 			//Determine what to do based on item Status
-			var currentStatus = transferRequest.Status;
+			Enums.TransferRequestStatus currentStatus = transferRequest.Status;
 
 			if (currentStatus == Enums.TransferRequestStatus.Accepted)
 			{
 				this.ParentView.Visibility = ViewStates.Visible;
 
 				//Subscribe to Firebase to listen for updates on the Transfer Request				
-				if (FirebaseStatusChangeEventListener != null)
-				{
-					FirebaseStatusDatabaseReference?.RemoveEventListener(FirebaseStatusChangeEventListener);
-				}
+				if (firebaseStatusChangeEventListener != null)
+					firebaseStatusDatabaseReference?.RemoveEventListener(firebaseStatusChangeEventListener);
 
-				FirebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.
-						GetReference("TransferRequests")
-						.Child(RequestKey).Child("Status");
+				firebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.
+						GetReference(Utils.GetCollectionName(Enums.HotelServices.Transfer))
+						.Child(requestKey).Child("Status");
 
-				FirebaseStatusChangeEventListener = new FirebaseTransferRequestOnPaymentStatusChangeListener(this, RequestKey);
+				firebaseStatusChangeEventListener = new FirebaseTransferRequestOnPaymentStatusChangeListener(this, requestKey);
 
-				FirebaseStatusDatabaseReference.AddValueEventListener(FirebaseStatusChangeEventListener);
+				firebaseStatusDatabaseReference.AddValueEventListener(firebaseStatusChangeEventListener);
 			}
 			else if (currentStatus == Enums.TransferRequestStatus.PaymentActionRequired)
 			{
 				this.ParentView.Visibility = ViewStates.Visible;
 
-				var redirectTo = transferRequest.Payment3DSecureRedirectUrl;
+				string redirectTo = transferRequest.Payment3DSecureRedirectUrl;
 				if (!string.IsNullOrWhiteSpace(redirectTo))
 				{
-					this.SecureWebView.Visibility = ViewStates.Visible;
-					this.PaymentCardView.Visibility = ViewStates.Gone;
-					this.SubmitPaymentButton.Visibility = ViewStates.Gone;
-					this.SubmitProgress.Visibility = ViewStates.Gone;
-					this.SecureWebView.LoadUrl(redirectTo);
+					this.secureWebView.Visibility = ViewStates.Visible;
+					this.paymentCardView.Visibility = ViewStates.Gone;
+					this.submitPaymentButton.Visibility = ViewStates.Gone;
+					this.submitProgress.Visibility = ViewStates.Gone;
+					this.secureWebView.LoadUrl(redirectTo);
 
 					//Show Informative snack bar
-					this.MessageSnackBar = Snackbar.Make(this.ParentView, "3D Secure in progress..", Snackbar.LengthLong);
-					this.MessageSnackBar.View.SetBackgroundColor(Color.DarkGreen);
-					this.MessageSnackBar.Show();
+					this.messageSnackBar = Snackbar.Make(this.ParentView, GetString(Resource.String.ThreeDSecure), Snackbar.LengthLong);
+					this.messageSnackBar.View.SetBackgroundColor(Color.DarkGreen);
+					this.messageSnackBar.Show();
 
 					//Hide the keyboard!
-					var imm = (Android.Views.InputMethods.InputMethodManager)(this).GetSystemService(Context.InputMethodService);
-					imm.HideSoftInputFromWindow(this.ParentView.WindowToken, Android.Views.InputMethods.HideSoftInputFlags.None);
+					InputMethodManager imm = (InputMethodManager)(this).GetSystemService(Context.InputMethodService);
+					imm?.HideSoftInputFromWindow(this.ParentView.WindowToken, HideSoftInputFlags.None);
 				}
 				else
 				{
-					this.SubmitProgress.Visibility = ViewStates.Gone;
+					this.submitProgress.Visibility = ViewStates.Gone;
 
-					this.MessageSnackBar = UIHelper.GetSnackBar(this.ParentView, this.GetString(Resource.String.general_error), Snackbar.LengthIndefinite);
-					this.MessageSnackBar.SetAction("OK", new MessageDialogListener(this, paymentFailed: true));
-					this.MessageSnackBar.SetActionTextColor(Color.White);
-					this.MessageSnackBar.Show();
+					this.messageSnackBar = UIHelper.GetSnackBar(this.ParentView, this.GetString(Resource.String.general_error), Snackbar.LengthIndefinite);
+					this.messageSnackBar.SetAction(GetString(Resource.String.OK), new MessageDialogListener(this, paymentFailed: true));
+					this.messageSnackBar.SetActionTextColor(Color.White);
+					this.messageSnackBar.Show();
 
-					this.PaymentInProgress.Set(false);
+					this.paymentInProgress.Set(false);
 				}
 			}
 			else if (currentStatus == Enums.TransferRequestStatus.Paid)
@@ -447,64 +454,64 @@ namespace Hotel.Droid.Activities
 
 		public void HandleMealRequestItemResponse(MealRequest mealRequest)
 		{
-			this.Total = mealRequest.Total;
+			this.total = mealRequest.Total;
 
-			this.TotalTextView.Text = $"Total: {this.Total} €";
+			this.totalTextView.Text = $"Total: {this.total} €";
 
-			this.MessageSnackBar?.Dismiss();
-			this.MessageSnackBar = null;
+			this.messageSnackBar?.Dismiss();
+			this.messageSnackBar = null;
 
 			//Determine what to do based on item Status
-			var currentStatus = mealRequest.Status;
+			Enums.MealRequestStatus currentStatus = mealRequest.Status;
 
 			if (currentStatus == Enums.MealRequestStatus.Accepted)
 			{
 				this.ParentView.Visibility = ViewStates.Visible;
 
 				//Subscribe to Firebase to listen for updates on the Meal Request				
-				if (FirebaseStatusChangeEventListener != null)
+				if (firebaseStatusChangeEventListener != null)
 				{
-					FirebaseStatusDatabaseReference?.RemoveEventListener(FirebaseStatusChangeEventListener);
+					firebaseStatusDatabaseReference?.RemoveEventListener(firebaseStatusChangeEventListener);
 				}
 
-				FirebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.
-					GetReference("MealRequests")
-					.Child(RequestKey).Child("Status");
+				firebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.
+					GetReference(Utils.GetCollectionName(Enums.RoomServices.Meal))
+					.Child(requestKey).Child("Status");
 
-				FirebaseStatusChangeEventListener = new FirebaseMealRequestOnPaymentStatusChangeListener(this, RequestKey);
+				firebaseStatusChangeEventListener = new FirebaseMealRequestOnPaymentStatusChangeListener(this, requestKey);
 
-				FirebaseStatusDatabaseReference.AddValueEventListener(FirebaseStatusChangeEventListener);
+				firebaseStatusDatabaseReference.AddValueEventListener(firebaseStatusChangeEventListener);
 			}
 			else if (currentStatus == Enums.MealRequestStatus.PaymentActionRequired)
 			{
 				this.ParentView.Visibility = ViewStates.Visible;
 
-				var redirectTo = mealRequest.Payment3DSecureRedirectUrl;
+				string redirectTo = mealRequest.Payment3DSecureRedirectUrl;
 				if (!string.IsNullOrWhiteSpace(redirectTo))
 				{
-					this.SecureWebView.Visibility = ViewStates.Visible;
-					this.PaymentCardView.Visibility = ViewStates.Gone;
-					this.SubmitPaymentButton.Visibility = ViewStates.Gone;
-					this.SubmitProgress.Visibility = ViewStates.Gone;
-					this.SecureWebView.LoadUrl(redirectTo);
+					this.secureWebView.Visibility = ViewStates.Visible;
+					this.paymentCardView.Visibility = ViewStates.Gone;
+					this.submitPaymentButton.Visibility = ViewStates.Gone;
+					this.submitProgress.Visibility = ViewStates.Gone;
+					this.secureWebView.LoadUrl(redirectTo);
 
-					this.MessageSnackBar = Snackbar.Make(this.ParentView, "3D Secure in progress..", Snackbar.LengthLong);
-					this.MessageSnackBar.View.SetBackgroundColor(Color.DarkGreen);
-					this.MessageSnackBar.Show();
+					this.messageSnackBar = Snackbar.Make(this.ParentView, GetString(Resource.String.ThreeDSecure), Snackbar.LengthLong);
+					this.messageSnackBar.View.SetBackgroundColor(Color.DarkGreen);
+					this.messageSnackBar.Show();
 
 					//Hide the keyboard!
-					var imm = (Android.Views.InputMethods.InputMethodManager)(this).GetSystemService(Context.InputMethodService);
-					imm.HideSoftInputFromWindow(this.ParentView.WindowToken, Android.Views.InputMethods.HideSoftInputFlags.None);
+					InputMethodManager imm = (InputMethodManager)(this).GetSystemService(Context.InputMethodService);
+					imm?.HideSoftInputFromWindow(this.ParentView.WindowToken, Android.Views.InputMethods.HideSoftInputFlags.None);
 				}
 				else
 				{
-					this.SubmitProgress.Visibility = ViewStates.Gone;
-					this.MessageSnackBar = UIHelper.GetSnackBar(this.ParentView, this.GetString(Resource.String.general_error), Snackbar.LengthIndefinite);
-					this.MessageSnackBar.SetAction("OK", new MessageDialogListener(this, paymentFailed: true));
-					this.MessageSnackBar.SetActionTextColor(Color.White);
-					this.MessageSnackBar.Show();
+					this.submitProgress.Visibility = ViewStates.Gone;
+					this.messageSnackBar = UIHelper.GetSnackBar(this.ParentView, this.GetString(Resource.String.general_error), Snackbar.LengthIndefinite);
+					this.messageSnackBar.SetAction(GetString(Resource.String.OK), new MessageDialogListener(this, paymentFailed: true));
+					this.messageSnackBar.SetActionTextColor(Color.White);
+					this.messageSnackBar.Show();
 
-					this.PaymentInProgress.Set(false);
+					this.paymentInProgress.Set(false);
 				}
 			}
 			else
@@ -516,9 +523,9 @@ namespace Hotel.Droid.Activities
 		private void GoToTransferInProgressActivity()
 		{
 			//Close the activity and navigate to the TransferRequestInProgress for the client
-			var transferInProgressActivityIntent = new Intent(this, typeof(TransferInProgressClientActivity));
-			transferInProgressActivityIntent.PutExtra("RequestKey", RequestKey);
-			transferInProgressActivityIntent.PutExtra("RequestType", RequestType);
+			Intent transferInProgressActivityIntent = new Intent(this, typeof(TransferInProgressClientActivity));
+			transferInProgressActivityIntent.PutExtra("RequestKey", requestKey);
+			transferInProgressActivityIntent.PutExtra("RequestType", requestType);
 
 			StartActivity(transferInProgressActivityIntent);
 			Finish();
@@ -526,60 +533,60 @@ namespace Hotel.Droid.Activities
 
 		public void HandleTransferRequestStatusChangeOnPayment(string newStatus, string key)
 		{
-			var status = int.Parse(newStatus);
+			int status = int.Parse(newStatus);
 
 			if (status == (int)Enums.TransferRequestStatus.Paid)
 			{
-				if (FirebaseStatusChangeEventListener != null)
+				if (firebaseStatusChangeEventListener != null)
 				{
-					FirebaseStatusDatabaseReference?.RemoveEventListener(FirebaseStatusChangeEventListener);
+					firebaseStatusDatabaseReference?.RemoveEventListener(firebaseStatusChangeEventListener);
 				}
-				FirebaseStatusChangeEventListener = null;
-				
-				this.PaymentCardView.Visibility = ViewStates.Gone;
-				this.SubmitPaymentButton.Visibility = ViewStates.Gone;
-				this.SubmitProgress.Visibility = ViewStates.Gone;
-				this.SecureWebView.Visibility = ViewStates.Visible;
-				this.SecureWebView.LoadUrl("https://www.ilianthoshouses.com/Message/Thank%20you");
+				firebaseStatusChangeEventListener = null;
 
-				string message = ClosePaymentAfterResponse ? "You will be notified for your upcoming transfer Request" : "Your driver will start driving shortly...";
-				this.MessageSnackBar = UIHelper.GetSnackBar(this.ParentView, message, Snackbar.LengthIndefinite);
-				this.MessageSnackBar.SetAction("OK", new MessageDialogListener(this, paymentFailed: false));
-				this.MessageSnackBar.SetActionTextColor(Color.White);
-				this.MessageSnackBar.Show();
+				this.paymentCardView.Visibility = ViewStates.Gone;
+				this.submitPaymentButton.Visibility = ViewStates.Gone;
+				this.submitProgress.Visibility = ViewStates.Gone;
+				this.secureWebView.Visibility = ViewStates.Visible;
+				this.secureWebView.LoadUrl(Urls.GetThankYouUrl());
 
-				this.PaymentInProgress.Set(false);
+				string message = closePaymentAfterResponse ? "You will be notified for your upcoming transfer Request" : "Your driver will start driving shortly...";
+				this.messageSnackBar = UIHelper.GetSnackBar(this.ParentView, message, Snackbar.LengthIndefinite);
+				this.messageSnackBar.SetAction(GetString(Resource.String.OK), new MessageDialogListener(this, paymentFailed: false));
+				this.messageSnackBar.SetActionTextColor(Color.White);
+				this.messageSnackBar.Show();
+
+				this.paymentInProgress.Set(false);
 
 			}
 			else if (status == (int)Enums.TransferRequestStatus.PaymentActionRequired)
 			{
-				GetRequestFromFirebase(this.RequestType);
+				GetRequestFromFirebase(this.requestType);
 			}
 			else if (status == (int)Enums.TransferRequestStatus.PaymentFailed)
 			{
-				this.SecureWebView.Visibility = ViewStates.Gone;
-				this.PaymentCardView.Visibility = ViewStates.Visible;
-				this.SubmitPaymentButton.Visibility = ViewStates.Visible;
-				this.SubmitProgress.Visibility = ViewStates.Gone;
+				this.secureWebView.Visibility = ViewStates.Gone;
+				this.paymentCardView.Visibility = ViewStates.Visible;
+				this.submitPaymentButton.Visibility = ViewStates.Visible;
+				this.submitProgress.Visibility = ViewStates.Gone;
 
-				this.MessageSnackBar = UIHelper.GetSnackBar(this.ParentView, "Payment Failed", Snackbar.LengthIndefinite);
-				this.MessageSnackBar.SetAction("OK", new MessageDialogListener(this, paymentFailed: true));
-				this.MessageSnackBar.SetActionTextColor(Color.White);
-				this.MessageSnackBar.Show();
+				this.messageSnackBar = UIHelper.GetSnackBar(this.ParentView, GetString(Resource.String.PaymentFailed), Snackbar.LengthIndefinite);
+				this.messageSnackBar.SetAction(GetString(Resource.String.OK), new MessageDialogListener(this, paymentFailed: true));
+				this.messageSnackBar.SetActionTextColor(Color.White);
+				this.messageSnackBar.Show();
 
-				this.PaymentInProgress.Set(false);
+				this.paymentInProgress.Set(false);
 			}
 		}
 
 		public void HandleMessageDialogSelection(bool paymentFailed)
 		{
-			if (paymentFailed || ClosePaymentAfterResponse)
+			if (paymentFailed || closePaymentAfterResponse)
 			{
 				Finish();
 			}
 			else
 			{
-				if (RequestType == Enums.PaymentType.MealRequests.ToString())
+				if (requestType == Enums.PaymentType.MealRequests.ToString())
 				{
 					ServicesProvider.MealRequestBasket.ClearBasket();
 					Finish();
@@ -593,44 +600,44 @@ namespace Hotel.Droid.Activities
 
 		public void HandleMealRequestStatusChangeOnPayment(string newStatus, string key)
 		{
-			var status = int.Parse(newStatus);
+			int status = int.Parse(newStatus);
 
 			if (status == (int)Enums.MealRequestStatus.Paid)
 			{
-				if (FirebaseStatusChangeEventListener != null)
+				if (firebaseStatusChangeEventListener != null)
 				{
-					FirebaseStatusDatabaseReference?.RemoveEventListener(FirebaseStatusChangeEventListener);
+					firebaseStatusDatabaseReference?.RemoveEventListener(firebaseStatusChangeEventListener);
 				}
-				FirebaseStatusChangeEventListener = null;
+				firebaseStatusChangeEventListener = null;
 
-				
-				this.PaymentCardView.Visibility = ViewStates.Gone;
-				this.SubmitPaymentButton.Visibility = ViewStates.Gone;
-				this.SubmitProgress.Visibility = ViewStates.Gone;
-				this.SecureWebView.Visibility = ViewStates.Visible;
-				this.SecureWebView.LoadUrl("https://www.ilianthoshouses.com/Message/Thank%20you");
 
-				string message = "The restaurant's stuff will prepare your order!";
-				this.MessageSnackBar = UIHelper.GetSnackBar(this.ParentView, message, Snackbar.LengthIndefinite);
-				this.MessageSnackBar.SetAction("OK", new MessageDialogListener(this, paymentFailed: false));
-				this.MessageSnackBar.SetActionTextColor(Color.White);
-				this.MessageSnackBar.Show();
+				this.paymentCardView.Visibility = ViewStates.Gone;
+				this.submitPaymentButton.Visibility = ViewStates.Gone;
+				this.submitProgress.Visibility = ViewStates.Gone;
+				this.secureWebView.Visibility = ViewStates.Visible;
+				this.secureWebView.LoadUrl(Urls.GetThankYouUrl());
 
-				this.PaymentInProgress.Set(false);
+				string message = GetString(Resource.String.MealRequestPayed);
+				this.messageSnackBar = UIHelper.GetSnackBar(this.ParentView, message, Snackbar.LengthIndefinite);
+				this.messageSnackBar.SetAction(GetString(Resource.String.OK), new MessageDialogListener(this, paymentFailed: false));
+				this.messageSnackBar.SetActionTextColor(Color.White);
+				this.messageSnackBar.Show();
+
+				this.paymentInProgress.Set(false);
 
 			}
 			else if (status == (int)Enums.MealRequestStatus.PaymentActionRequired)
 			{
-				GetRequestFromFirebase(this.RequestType);
+				GetRequestFromFirebase(this.requestType);
 			}
 			else if (status == (int)Enums.MealRequestStatus.PaymentFailed)
 			{
-				this.MessageSnackBar = UIHelper.GetSnackBar(this.ParentView, "Payment Failed", Snackbar.LengthIndefinite);
-				this.MessageSnackBar.SetAction("OK", new MessageDialogListener(this, paymentFailed: true));
-				this.MessageSnackBar.SetActionTextColor(Color.White);
-				this.MessageSnackBar.Show();
+				this.messageSnackBar = UIHelper.GetSnackBar(this.ParentView, GetString(Resource.String.PaymentFailed), Snackbar.LengthIndefinite);
+				this.messageSnackBar.SetAction(GetString(Resource.String.OK), new MessageDialogListener(this, paymentFailed: true));
+				this.messageSnackBar.SetActionTextColor(Color.White);
+				this.messageSnackBar.Show();
 
-				this.PaymentInProgress.Set(false);
+				this.paymentInProgress.Set(false);
 			}
 		}
 
@@ -642,23 +649,21 @@ namespace Hotel.Droid.Activities
 
 		private void DisposeSubscriptions()
 		{
-			if (FirebaseStatusChangeEventListener != null)
-			{
-				FirebaseStatusDatabaseReference?.RemoveEventListener(FirebaseStatusChangeEventListener);
-			}
-			FirebaseStatusChangeEventListener = null;
+			if (firebaseStatusChangeEventListener != null)
+				firebaseStatusDatabaseReference?.RemoveEventListener(firebaseStatusChangeEventListener);
 
-			if (FirebaseGetItemEventListener != null)
-			{
-				FirebaseGetItemQuery?.RemoveEventListener(FirebaseGetItemEventListener);
-			}
-			FirebaseGetItemEventListener = null;
+			firebaseStatusChangeEventListener = null;
 
-			this.MessageSnackBar?.Dismiss();
-			this.MessageSnackBar = null;
+			if (firebaseGetItemEventListener != null)
+				firebaseGetItemQuery?.RemoveEventListener(firebaseGetItemEventListener);
 
-			this._GetFromStorageTask?.Cancel(true);
-			this._GetFromStorageTask = null;
+			firebaseGetItemEventListener = null;
+
+			this.messageSnackBar?.Dismiss();
+			this.messageSnackBar = null;
+
+			this.getFromStorageTask?.Cancel(true);
+			this.getFromStorageTask = null;
 
 			clickObservable?.Dispose();
 		}
@@ -671,9 +676,9 @@ namespace Hotel.Droid.Activities
 
 		protected override void OnSaveInstanceState(Bundle outState)
 		{
-			var existingExtras = this.Intent.Extras ?? new Bundle();
-			existingExtras.PutBoolean("PaymentCompleted", this.PaymentCompleted);
-			this.Intent.PutExtras(existingExtras);
+			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
+			existingExtras.PutBoolean("PaymentCompleted", this.paymentCompleted);
+			this.Intent?.PutExtras(existingExtras);
 			base.OnSaveInstanceState(outState);
 		}
 
@@ -705,24 +710,32 @@ namespace Hotel.Droid.Activities
 					return;
 				}
 
-				var paymentNetwork = Utils.GetPaymentNetwork(this.creditCardEditText.Text);
+				Enums.PaymentNetwork? paymentNetwork = Utils.GetPaymentNetwork(this.creditCardEditText.Text);
 
-				var lastPos = this.creditCardEditText.SelectionStart;
-				var oldStr = this.creditCardEditText.Text.Replace(separator, "");
-				var newFormattedStr = "";
-				var previousLength = this.creditCardEditText.Text.Length;
+				int lastPos = this.creditCardEditText.SelectionStart;
+				string oldStr = this.creditCardEditText?.Text?.Replace(separator, "") ?? string.Empty;
+				
+				if (string.IsNullOrEmpty(oldStr))
+					return;
+
+				string newFormattedStr = "";
+				int previousLength = this.creditCardEditText?.Text?.Length ?? 0;
 				if (previousLength > 0)
 				{
+					string cardText = this.creditCardEditText?.Text;
+					if (string.IsNullOrEmpty(cardText))
+						return;
+
 					mBlock = true;
 
-					if (lastPos > 0 && this.creditCardEditText.Text.ToCharArray()[lastPos - 1].ToString() == separator)
+					if (lastPos > 0 && cardText.ToCharArray()[lastPos - 1].ToString() == separator)
 					{
 						lastPos--;
 					}
 
 					for (int i = 0; i < oldStr.ToCharArray().Length; i++)
 					{
-						var c = oldStr.ToCharArray()[i];
+						char c = oldStr.ToCharArray()[i];
 
 						if (paymentNetwork == null || paymentNetwork == Enums.PaymentNetwork.Visa || paymentNetwork == Enums.PaymentNetwork.Mastercard)
 						{
@@ -789,7 +802,7 @@ namespace Hotel.Droid.Activities
 
 			private void ValidateCardExpiringDate(IEditable editable)
 			{
-				var inputString = editable.ToString();
+				string inputString = editable.ToString();
 
 				bool errorInExpiringDate = false;
 				if (inputString.Length >= 1 && !Character.IsDigit(inputString.ElementAt(0)))
@@ -824,7 +837,7 @@ namespace Hotel.Droid.Activities
 
 				if (errorInExpiringDate)
 				{
-					this.creditCardMessageTextView.Text = "Invalid date format";
+					this.creditCardMessageTextView.Text = creditCardExpirationEditText.Context?.GetString(Resource.String.InvalidCardDateFormat)??"Invalid date format";
 				}
 			}
 		}
@@ -833,12 +846,12 @@ namespace Hotel.Droid.Activities
 		{
 			private WeakReference<StripePaymentActivity> weakPaymentActivity;
 			private List<string> keys;
-			private Dictionary<string, string> result;
-			public GetFromStorageTask(StripePaymentActivity activity, List<string> allkeys)
+			private Dictionary<string, string> resultDictionary;
+			public GetFromStorageTask(StripePaymentActivity activity, List<string> allKeys)
 			{
 				this.weakPaymentActivity = new WeakReference<StripePaymentActivity>(activity);
-				this.keys = allkeys;
-				this.result = new Dictionary<string, string>();
+				this.keys = allKeys;
+				this.resultDictionary = new Dictionary<string, string>();
 			}
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
@@ -847,11 +860,11 @@ namespace Hotel.Droid.Activities
 				{
 					this.keys.ToList().ForEach(async key =>
 					{
-						var value = await SecureStorage.GetAsync(key);
-						this.result.Add(key, value);
+						string value = await SecureStorage.GetAsync(key);
+						this.resultDictionary.Add(key, value);
 					});
 
-					this.result.Add("ServerAPIToken", await SecureStorage.GetAsync("ServerAPIToken"));
+					this.resultDictionary.Add("ServerAPIToken", await SecureStorage.GetAsync("ServerAPIToken"));
 				};
 
 				GetValues().Wait();
@@ -861,8 +874,8 @@ namespace Hotel.Droid.Activities
 
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
-				this.weakPaymentActivity.TryGetTarget(out var paymentactivity);
-				paymentactivity?.HandlePaymentKeys(this.result);
+				this.weakPaymentActivity.TryGetTarget(out StripePaymentActivity paymentActivity);
+				paymentActivity?.HandlePaymentKeys(this.resultDictionary);
 			}
 		}
 
@@ -884,8 +897,8 @@ namespace Hotel.Droid.Activities
 
 			public void OnDataChange(DataSnapshot snapshot)
 			{
-				this.paymentActivity.TryGetTarget(out var paymentactivity);
-				paymentactivity?.HandleTransferRequestStatusChangeOnPayment(snapshot.Value.ToString(), this.key);
+				this.paymentActivity.TryGetTarget(out StripePaymentActivity stripePaymentActivity);
+				stripePaymentActivity?.HandleTransferRequestStatusChangeOnPayment(snapshot.Value.ToString(), this.key);
 			}
 		}
 
@@ -907,8 +920,8 @@ namespace Hotel.Droid.Activities
 
 			public void OnDataChange(DataSnapshot snapshot)
 			{
-				this.paymentActivity.TryGetTarget(out var paymentactivity);
-				paymentactivity?.HandleMealRequestStatusChangeOnPayment(snapshot.Value.ToString(), this.key);
+				this.paymentActivity.TryGetTarget(out StripePaymentActivity stripePaymentActivity);
+				stripePaymentActivity?.HandleMealRequestStatusChangeOnPayment(snapshot.Value.ToString(), this.key);
 			}
 		}
 
@@ -928,34 +941,33 @@ namespace Hotel.Droid.Activities
 
 			public void OnDataChange(DataSnapshot snapshot)
 			{
-				StripePaymentActivity paymentactivity;
-				this.paymentActivity.TryGetTarget(out paymentactivity);
-				if (paymentactivity != null)
+				this.paymentActivity.TryGetTarget(out StripePaymentActivity stripePaymentActivity);
+				if (stripePaymentActivity != null)
 				{
 					TransferRequest transferRequest = null;
-					if (snapshot != null && snapshot.Value != null)
+					if (snapshot?.Value != null)
 					{
-						var destinatinLat = snapshot.Child("DestinationLat").Value.ToString();
-						var destinatinLng = snapshot.Child("DestinationLng").Value.ToString();
-						var id = snapshot.Child("Id").Value.ToString();
-						var installationId = snapshot.Child("InstallationId").Value.ToString();
-						var pickUpLat = snapshot.Child("PickUpLat").Value.ToString();
-						var pickUpLng = snapshot.Child("PickUpLng").Value.ToString();
-						var requestTime = long.Parse(snapshot.Child("RequestTime").Value.ToString());
-						var status = snapshot.Child("Status").Value.ToString();
-						var scheduleTime = snapshot.Child("ScheduleTime").Value.ToString();
-						var reservationCode = snapshot.Child("ReservationCode").Value.ToString();
-						var driverInstallationId = snapshot.Child("DriverInstallationId").Value.ToString();
-						var pickupAddress = snapshot.Child("PickUpAddress").Value.ToString();
-						var destinationAddress = snapshot.Child("DestinationAddress").Value.ToString();
-						var total = snapshot.Child("Total").Value.ToString();
-						var payment3DSecureRedirectUrl = snapshot.Child("Payment3DSecureRedirectUrl").Value.ToString();
-						var userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
+						string destinatinLat = snapshot.Child("DestinationLat").Value.ToString();
+						string destinatinLng = snapshot.Child("DestinationLng").Value.ToString();
+						string id = snapshot.Child("Id").Value.ToString();
+						string installationId = snapshot.Child("InstallationId").Value.ToString();
+						string pickUpLat = snapshot.Child("PickUpLat").Value.ToString();
+						string pickUpLng = snapshot.Child("PickUpLng").Value.ToString();
+						long requestTime = long.Parse(snapshot.Child("RequestTime").Value.ToString());
+						string status = snapshot.Child("Status").Value.ToString();
+						string scheduleTime = snapshot.Child("ScheduleTime").Value.ToString();
+						string reservationCode = snapshot.Child("ReservationCode").Value.ToString();
+						string driverInstallationId = snapshot.Child("DriverInstallationId").Value.ToString();
+						string pickupAddress = snapshot.Child("PickUpAddress").Value.ToString();
+						string destinationAddress = snapshot.Child("DestinationAddress").Value.ToString();
+						string total = snapshot.Child("Total").Value.ToString();
+						string payment3DSecureRedirectUrl = snapshot.Child("Payment3DSecureRedirectUrl").Value.ToString();
+						string userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
 
-						transferRequest = TransferRequestModelsFactory.FromFirebaseObject(id, installationId, pickUpLat, pickUpLng, destinatinLat, destinatinLng, requestTime, scheduleTime, reservationCode, status, pickupAddress, destinationAddress, total, driverInstallationId, userIdentifier,payment3DSecureRedirectUrl);
+						transferRequest = TransferRequestModelsFactory.FromFirebaseObject(id, installationId, pickUpLat, pickUpLng, destinatinLat, destinatinLng, requestTime, scheduleTime, reservationCode, status, pickupAddress, destinationAddress, total, driverInstallationId, userIdentifier, payment3DSecureRedirectUrl);
 					}
 
-					paymentactivity.HandleTransferRequestItemResponse(transferRequest);
+					stripePaymentActivity.HandleTransferRequestItemResponse(transferRequest);
 				}
 			}
 		}
@@ -976,21 +988,20 @@ namespace Hotel.Droid.Activities
 
 			public void OnDataChange(DataSnapshot snapshot)
 			{
-				StripePaymentActivity paymentactivity;
-				this.paymentActivity.TryGetTarget(out paymentactivity);
-				if (paymentactivity != null)
+				this.paymentActivity.TryGetTarget(out StripePaymentActivity stripePaymentActivity);
+				if (stripePaymentActivity != null)
 				{
 					MealRequest mealRequest = null;
 					if (snapshot?.Value != null)
 					{
-						var status = snapshot.Child("Status").Value.ToString();
-						var total = snapshot.Child("Total").Value.ToString();
-						var payment3DSecureRedirectUrl = snapshot.Child("Payment3DSecureRedirectUrl").Value.ToString();
+						string status = snapshot.Child("Status").Value.ToString();
+						string total = snapshot.Child("Total").Value.ToString();
+						string payment3DSecureRedirectUrl = snapshot.Child("Payment3DSecureRedirectUrl").Value.ToString();
 
 						mealRequest = MealRequestModelsFactory.FromFirebaseObject(status, snapshot.Key, total, payment3DSecureRedirectUrl);
 					}
 
-					paymentactivity.HandleMealRequestItemResponse(mealRequest);
+					stripePaymentActivity.HandleMealRequestItemResponse(mealRequest);
 				}
 			}
 		}
@@ -998,18 +1009,18 @@ namespace Hotel.Droid.Activities
 		private class MessageDialogListener : Java.Lang.Object, View.IOnClickListener
 		{
 			private WeakReference<StripePaymentActivity> paymentActivity;
-			private bool PaymentFailed = false;
+			private bool paymentFailed = false;
 
 			public MessageDialogListener(StripePaymentActivity activity, bool paymentFailed)
 			{
 				this.paymentActivity = new WeakReference<StripePaymentActivity>(activity);
-				this.PaymentFailed = paymentFailed;
+				this.paymentFailed = paymentFailed;
 			}
 
 			public void OnClick(View v)
 			{
-				this.paymentActivity.TryGetTarget(out var paymentactivity);
-				paymentactivity?.HandleMessageDialogSelection(this.PaymentFailed);
+				this.paymentActivity.TryGetTarget(out StripePaymentActivity stripePaymentActivity);
+				stripePaymentActivity?.HandleMessageDialogSelection(this.paymentFailed);
 			}
 		}
 	}

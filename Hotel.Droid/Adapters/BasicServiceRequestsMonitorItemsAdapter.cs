@@ -131,7 +131,7 @@ namespace Hotel.Droid.Adapters
 						itemHolder.ViewImage.SetImageResource(Resource.Drawable.sunbedrequest);
 						break;
 					}
-				case nameof(Enums.HotelServices.TransferRequest):
+				case nameof(Enums.HotelServices.Transfer):
 					{
 						itemHolder.ViewImage.SetImageResource(Resource.Drawable.ic_menu_transfer_request);
 						break;

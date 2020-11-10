@@ -102,7 +102,7 @@ namespace Framework.Common
 			EarlyCheckIn,
 			LateCheckOut,
 			Baggage,
-			TransferRequest
+			Transfer
 		}
 
 		public enum RoomServices
