@@ -15,22 +15,25 @@ namespace Hotel.Droid.Activities
 
 			SetContentView(Resource.Layout.activity_meal_request);
 
-			if (this.SupportActionBar != null)
-			{
-				this.SupportActionBar.SetDisplayHomeAsUpEnabled(true);
-				this.SupportActionBar.SetDisplayShowHomeEnabled(true);
+			if (this.SupportActionBar == null)
+				return;
 
-				this.SupportActionBar.SetDisplayShowCustomEnabled(true);
-				this.SupportActionBar.SetDisplayShowTitleEnabled(false);
+			this.SupportActionBar.SetDisplayHomeAsUpEnabled(true);
+			this.SupportActionBar.SetDisplayShowHomeEnabled(true);
 
-				var titleBarView = LayoutInflater.From(this).Inflate(Resource.Layout.activity_title_bar, null);
+			this.SupportActionBar.SetDisplayShowCustomEnabled(true);
+			this.SupportActionBar.SetDisplayShowTitleEnabled(false);
+
+			var titleBarView = LayoutInflater.From(this)?.Inflate(Resource.Layout.activity_title_bar, null);
+			if (titleBarView != null)
 				this.SupportActionBar.CustomView = titleBarView;
-			}
 		}
+
 		private void Init()
 		{
-			if (this.SupportActionBar != null)
-				this.SupportActionBar.CustomView.FindViewById<TextView>(Resource.Id.activity_title_bar_textview).Text = "Meal Request";
+			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
+			if (titleBarTextView != null)
+				titleBarTextView.Text = GetString(Resource.String.MealRequest);
 
 			ParentView = this.FindViewById<View>(Resource.Id.activity_meal_request_constraint_layout);
 		}

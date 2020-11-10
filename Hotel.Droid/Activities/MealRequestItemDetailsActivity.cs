@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Globalization;
 using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using System.Threading;
@@ -19,329 +18,343 @@ using Framework.Models;
 using Google.Android.Material.TextField;
 using Hotel.Droid.Helpers;
 using Microsoft.AppCenter.Crashes;
+using Xamarin.Essentials;
+using Framework.Helpers;
 
 namespace Hotel.Droid.Activities
 {
-    [Activity(Label = "@string/app_name", ParentActivity = typeof(MainActivity), WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
-    public class MealRequestItemDetailsActivity : AbstractActivity
-    {
-        private MealMenuItemFlatModel MealMenuItemModel;
-        private IDisposable clickObservable;
-        private IDisposable removeQuantityObservable;
-        private IDisposable addQuantityObservable;
-        private AppCompatImageView Image;
-        private TextView SubTotalTextView;
-        private TextView TotalTextView;
-        private TextInputEditText NotesEditText;
-        private int Quantity;
-        private AlertDialog Dialog;
+	[Activity(Label = "@string/app_name", ParentActivity = typeof(MainActivity), WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
+	public class MealRequestItemDetailsActivity : AbstractActivity
+	{
+		private MealMenuItemFlatModel mealMenuItemModel;
+		private IDisposable clickObservable;
+		private IDisposable removeQuantityObservable;
+		private IDisposable addQuantityObservable;
+		private AppCompatImageView itemDetailsImageView;
+		private TextView subTotalTextView;
+		private TextView totalTextView;
+		private TextView titleTextView;
+		private TextView descriptionTextView;
+		private TextView notAvailableTextView;
+		private AppCompatImageView removeQuantityButton;
+		private AppCompatImageView addQuantityButton;
+		private Button basketButton;
+		private TextInputEditText notesEditText;
+		private int quantity;
+		private AlertDialog dialog;
 
-        protected override void OnCreate(Bundle savedInstanceState)
-        {
-            base.OnCreate(savedInstanceState);
+		protected override void OnCreate(Bundle savedInstanceState)
+		{
+			base.OnCreate(savedInstanceState);
 
-            SetContentView(Resource.Layout.activity_meal_request_item_details);
+			SetContentView(Resource.Layout.activity_meal_request_item_details);
 
-            if (this.SupportActionBar != null)
-            {
-                this.SupportActionBar.SetDisplayHomeAsUpEnabled(true);
-                this.SupportActionBar.SetDisplayShowHomeEnabled(true);
+			if (this.SupportActionBar == null)
+				return;
 
-                this.SupportActionBar.SetDisplayShowCustomEnabled(true);
-                this.SupportActionBar.SetDisplayShowTitleEnabled(false);
+			this.SupportActionBar.SetDisplayHomeAsUpEnabled(true);
+			this.SupportActionBar.SetDisplayShowHomeEnabled(true);
 
-                var titleBarView = LayoutInflater.From(this).Inflate(Resource.Layout.activity_title_bar, null);               
-                this.SupportActionBar.CustomView = titleBarView;
-            }
-        }
+			this.SupportActionBar.SetDisplayShowCustomEnabled(true);
+			this.SupportActionBar.SetDisplayShowTitleEnabled(false);
 
-        public void Init()
-        {
-            if (!string.IsNullOrEmpty(this.Intent.GetStringExtra("ModelJson")))
-            {
-                this.MealMenuItemModel = JsonConvert.DeserializeObject<MealMenuItemFlatModel>(this.Intent.GetStringExtra("ModelJson"));
-            }
-            else
-            {
-                Finish();
-            }
+			View titleBarView = LayoutInflater.From(this)?.Inflate(Resource.Layout.activity_title_bar, null);
+			if (titleBarView != null)
+				this.SupportActionBar.CustomView = titleBarView;
+		}
 
-            if (this.MealMenuItemModel != null)
-            {
-                this.Image = FindViewById<AppCompatImageView>(Resource.Id.meal_request_item_details_image_view_main);
+		public void Init()
+		{
+			string jsonModel = this.Intent?.GetStringExtra("JsonModel");
+			if (!string.IsNullOrEmpty(jsonModel))
+			{
+				this.mealMenuItemModel = JsonConvert.DeserializeObject<MealMenuItemFlatModel>(jsonModel);
+			}
+			else
+			{
+				Finish();
+			}
 
-                var dimensionWidth = (new DisplayMetrics()).WidthPixels;
-                var dimensionHeight = DroidUtils.GetPixelsFromDP(this, 200);
+			if (this.mealMenuItemModel == null)
+				return;
 
-                _ = Task.Run(async () =>
-                {
-	                try
-	                {
-		                await ImageService.Instance
-			                .LoadUrl(UIHelper.GetMealImageUrl(this.MealMenuItemModel.Image, 100, dimensionWidth, dimensionHeight))
-			                .Success(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.MealRequest.ToString(), this.MealMenuItemModel.Image); })
-			                .Retry(3)
-			                .CacheKey(this.MealMenuItemModel.Image)
-			                .FadeAnimation(true)
-			                .IntoAsync(this.Image);
-                    }
-	                catch (Exception)
-	                {
-		               
-	                }
-                });
+			this.itemDetailsImageView = FindViewById<AppCompatImageView>(Resource.Id.meal_request_item_details_image_view_main);
 
-                var titleTextView = FindViewById<TextView>(Resource.Id.meal_request_item_details_title_text_view);
-                titleTextView.Text = this.MealMenuItemModel.Title;
+			int dimensionWidth = (new DisplayMetrics()).WidthPixels;
+			int dimensionHeight = DroidUtils.GetPixelsFromDP(this, 200);
 
-                if (this.SupportActionBar != null)
-                    this.SupportActionBar.CustomView.FindViewById<TextView>(Resource.Id.activity_title_bar_textview).Text = "Meal Menu";
-                
-                var descriptionTextView = FindViewById<TextView>(Resource.Id.meal_request_item_details_description_text_view);
-                descriptionTextView.Text = this.MealMenuItemModel.LongDescription;
+			_ = Task.Run(async () =>
+			{
+				try
+				{
+					await ImageService.Instance
+						.LoadUrl(UIHelper.GetMealImageUrl(this.mealMenuItemModel.Image, 100, dimensionWidth, dimensionHeight))
+						.Success(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.MealRequest.ToString(), this.mealMenuItemModel.Image); })
+						.Retry(3)
+						.CacheKey(this.mealMenuItemModel.Image)
+						.FadeAnimation(true)
+						.IntoAsync(this.itemDetailsImageView);
+				}
+				catch (Exception ex)
+				{
+					Crashes.TrackError(ex);
+				}
+			});
 
-                this.Quantity = this.Intent.GetIntExtra("Quantity", 1);
-                this.MealMenuItemModel.Quantity = this.Quantity;
+			this.titleTextView = FindViewById<TextView>(Resource.Id.meal_request_item_details_title_text_view);
+			this.descriptionTextView = FindViewById<TextView>(Resource.Id.meal_request_item_details_description_text_view);
+			this.subTotalTextView = FindViewById<TextView>(Resource.Id.meal_request_item_details_sub_total_text_view);
+			this.totalTextView = FindViewById<TextView>(Resource.Id.meal_request_item_details_total_text_view);
+			this.notesEditText = FindViewById<TextInputEditText>(Resource.Id.meal_request_item_details_notes_edit_text);
+			this.notAvailableTextView = FindViewById<TextView>(Resource.Id.meal_request_item_details_not_available_text_view);
+			this.removeQuantityButton = FindViewById<AppCompatImageView>(Resource.Id.meal_request_item_details_image_view_remove);
+			this.addQuantityButton = FindViewById<AppCompatImageView>(Resource.Id.meal_request_item_details_image_view_add);
+			this.basketButton = FindViewById<Button>(Resource.Id.meal_request_item_details_add_to_basket_button);
 
-                SubTotalTextView = FindViewById<TextView>(Resource.Id.meal_request_item_details_sub_total_text_view);
-                TotalTextView = FindViewById<TextView>(Resource.Id.meal_request_item_details_total_text_view);
-                EvaluateTotals();
+			if (this.titleTextView == null || this.descriptionTextView == null ||
+				this.subTotalTextView == null || this.totalTextView == null ||
+				this.notesEditText == null || this.notAvailableTextView == null ||
+				this.removeQuantityButton == null || this.addQuantityButton == null ||
+				this.basketButton == null)
+				return;
 
-                this.NotesEditText = FindViewById<TextInputEditText>(Resource.Id.meal_request_item_details_notes_edit_text);
+			this.titleTextView.Text = this.mealMenuItemModel.Title;
+			this.descriptionTextView.Text = this.mealMenuItemModel.LongDescription;
 
-                if (this.MealMenuItemModel.IsAvailable)
-                {
-                    var notAvailableTextView = FindViewById<TextView>(Resource.Id.meal_request_item_details_not_available_text_view);
-                    notAvailableTextView.Visibility = ViewStates.Gone;
+			this.quantity = this.Intent?.GetIntExtra("Quantity", 1) ?? 1;
+			this.mealMenuItemModel.Quantity = this.quantity;
 
-                    var removeQuantityButton = FindViewById<AppCompatImageView>(Resource.Id.meal_request_item_details_image_view_remove);
-                    removeQuantityObservable?.Dispose();
-                    removeQuantityObservable = Observable.FromEventPattern(
-                            handler => removeQuantityButton.Click += handler,
-                            handler => removeQuantityButton.Click -= handler)
-                        .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-                        .SelectMany(x => x.Take(1))
-                        .SubscribeOn(TaskPoolScheduler.Default)
-                        .ObserveOn(SynchronizationContext.Current)
-                        .Subscribe(onNext:
-                            (obj) => { RemoveQuantity(); });
+			EvaluateTotals();
 
-                    var addQuantityButton = FindViewById<AppCompatImageView>(Resource.Id.meal_request_item_details_image_view_add);
-                    addQuantityObservable?.Dispose();
-                    addQuantityObservable = Observable.FromEventPattern(
-                            handler => addQuantityButton.Click += handler,
-                            handler => addQuantityButton.Click -= handler)
-                        .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-                        .SelectMany(x => x.Take(1))
-                        .SubscribeOn(TaskPoolScheduler.Default)
-                        .ObserveOn(SynchronizationContext.Current)
-                        .Subscribe(onNext:
-                            (obj) => { AddQuantity(); });
+			if (this.mealMenuItemModel.IsAvailable)
+			{
+				this.notAvailableTextView.Visibility = ViewStates.Gone;
 
-                    var basketButton = FindViewById<Button>(Resource.Id.meal_request_item_details_add_to_basket_button);
-                    clickObservable?.Dispose();
-                    clickObservable = Observable.FromEventPattern(
-                            handler => basketButton.Click += handler,
-                            handler => basketButton.Click -= handler)
-                        .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-                        .SelectMany(x => x.Take(1))
-                        .Select(x=> Observable.FromAsync(async () =>
-                        {
-	                        if (await IsVerifiedUser())
-	                        {
-		                        AddToBasket();
-		                        Finish();
-	                        }
-						}))
-                        .Concat()
-                        .SubscribeOn(TaskPoolScheduler.Default)
-                        .ObserveOn(SynchronizationContext.Current)
-                        .Subscribe();
-                }
-                else
-                {
-                    var notAvailableTextView = FindViewById<TextView>(Resource.Id.meal_request_item_details_not_available_text_view);
-                    notAvailableTextView.Visibility = ViewStates.Visible;
+				removeQuantityObservable?.Dispose();
+				removeQuantityObservable = Observable.FromEventPattern(
+						handler => removeQuantityButton.Click += handler,
+						handler => removeQuantityButton.Click -= handler)
+					.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+					.SelectMany(x => x.Take(1))
+					.SubscribeOn(TaskPoolScheduler.Default)
+					.ObserveOn(SynchronizationContext.Current)
+					.Subscribe(onNext:
+						(obj) => { RemoveQuantity(); });
 
-                    var basketButton = FindViewById<Button>(Resource.Id.meal_request_item_details_add_to_basket_button);
-                    basketButton.Enabled = false;
-                }
-            }
-        }
+				addQuantityObservable?.Dispose();
+				addQuantityObservable = Observable.FromEventPattern(
+						handler => addQuantityButton.Click += handler,
+						handler => addQuantityButton.Click -= handler)
+					.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+					.SelectMany(x => x.Take(1))
+					.SubscribeOn(TaskPoolScheduler.Default)
+					.ObserveOn(SynchronizationContext.Current)
+					.Subscribe(onNext:
+						(obj) => { AddQuantity(); });
 
-        private void RemoveQuantity()
-        {
-            if (this.Quantity == 1)
-            {
-                Finish();
-            }
-            else
-            {
-                this.Quantity--;
-                this.MealMenuItemModel.Quantity = this.Quantity;
-                EvaluateTotals();
-            }
-        }
+				clickObservable?.Dispose();
+				clickObservable = Observable.FromEventPattern(
+						handler => basketButton.Click += handler,
+						handler => basketButton.Click -= handler)
+					.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+					.SelectMany(x => x.Take(1))
+					.Select(x => Observable.FromAsync(async () =>
+					 {
+						 if (await IsVerifiedUser())
+						 {
+							 AddToBasket();
+							 Finish();
+						 }
+					 }))
+					.Concat()
+					.SubscribeOn(TaskPoolScheduler.Default)
+					.ObserveOn(SynchronizationContext.Current)
+					.Subscribe();
+			}
+			else
+			{
+				this.notAvailableTextView.Visibility = ViewStates.Visible;
+				this.basketButton.Enabled = false;
+			}
 
-        private void AddQuantity()
-        {
-            if (this.Quantity >= 20)
-            {
+			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
+			if (titleBarTextView != null)
+				titleBarTextView.Text = GetString(Resource.String.MealMenu);
+		}
 
-            }
-            else
-            {
-                this.Quantity++;
-                this.MealMenuItemModel.Quantity = this.Quantity;
-                EvaluateTotals();
-            }
-        }
+		private void RemoveQuantity()
+		{
+			if (this.quantity == 1)
+			{
+				Finish();
+			}
+			else
+			{
+				this.quantity--;
+				this.mealMenuItemModel.Quantity = this.quantity;
+				EvaluateTotals();
+			}
+		}
 
-        private void AddToBasket()
-        {
-            this.MealMenuItemModel.Notes = string.IsNullOrEmpty(this.NotesEditText.Text) ? string.Empty : $"{this.MealMenuItemModel.Quantity.ToString()}-{this.NotesEditText.Text}";
-            ServicesProvider.MealRequestBasket.AddItemToBasket(this.MealMenuItemModel.GetCopy());
-        }
+		private void AddQuantity()
+		{
+			if (this.quantity >= 20)
+			{
 
-        private async Task<bool> IsVerifiedUser()
-        {
-	        if (!(await Account.ValidReservation()))
-	        {
-		        if (this.Dialog != null && this.Dialog.IsShowing)
-		        {
+			}
+			else
+			{
+				this.quantity++;
+				this.mealMenuItemModel.Quantity = this.quantity;
+				EvaluateTotals();
+			}
+		}
 
-		        }
-		        else
-		        {
-			        this.Dialog?.Dismiss();
-			        this.Dialog = UIHelper.GetAlert(this, Constants.HotelName, "Please verify your reservation first!");
-			        this.Dialog.SetButton((int)DialogButtonType.Positive, "OK", (IDialogInterfaceOnClickListener)null);
-			        this.Dialog.SetCancelable(false);
-			        this.Dialog.Show();
-		        }
-		        return false;
-            }
-	        else if(await Account.HasReservationExpired())
-	        {
-		        if (this.Dialog != null && this.Dialog.IsShowing)
-		        {
+		private void AddToBasket()
+		{
+			this.mealMenuItemModel.Notes = string.IsNullOrEmpty(this.notesEditText.Text) ? string.Empty : $"{this.mealMenuItemModel.Quantity}-{this.notesEditText.Text}";
+			ServicesProvider.MealRequestBasket.AddItemToBasket(this.mealMenuItemModel.GetCopy());
+		}
 
-		        }
-		        else
-		        {
-			        this.Dialog?.Dismiss();
-			        this.Dialog = UIHelper.GetAlert(this, Constants.HotelName, "Services are provided between check in and check out dates.");
-			        this.Dialog.SetButton((int)DialogButtonType.Positive, "OK", (IDialogInterfaceOnClickListener)null);
-			        this.Dialog.SetCancelable(false);
-			        this.Dialog.Show();
-		        }
-		        return false;
-            }
-	        else
-	        {
-		        bool result = false;
-		        if (ServicesProvider.FirebaseClient.User == null)
-		        {
-			        await Task.Factory.StartNew(action:async () =>
-			        {
-				        await ServicesProvider.FirebaseClient.Authorize();
+		private async Task<bool> IsVerifiedUser()
+		{
+			if (!(await Account.ValidReservation()))
+			{
+				if (this.dialog != null && this.dialog.IsShowing)
+				{
 
-				        if ((this.Application as HotelApplication).IsAppInBackground ||
-					        !((this.Application as HotelApplication).GetCurrentActivity() is MealRequestItemDetailsActivity))
-				        {
-					        return;
-				        }
+				}
+				else
+				{
+					this.dialog?.Dismiss();
+					this.dialog = UIHelper.GetAlert(this, Constants.HotelName, GetString(Resource.String.NotLoggedInText));
+					this.dialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
+					this.dialog.SetCancelable(false);
+					this.dialog.Show();
+				}
+				return false;
+			}
+			else if (await Account.HasReservationExpired())
+			{
+				if (this.dialog != null && this.dialog.IsShowing)
+				{
 
-				        Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
-				        {
-					        if (ServicesProvider.FirebaseClient.User == null)
-					        {
-						        if (this.Dialog != null && this.Dialog.IsShowing)
-						        {
+				}
+				else
+				{
+					this.dialog?.Dismiss();
+					this.dialog = UIHelper.GetAlert(this, Constants.HotelName, GetString(Resource.String.ExpiredReservation));
+					this.dialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
+					this.dialog.SetCancelable(false);
+					this.dialog.Show();
+				}
+				return false;
+			}
+			else
+			{
+				bool result = false;
+				if (ServicesProvider.FirebaseClient.User == null)
+				{
+					await Task.Factory.StartNew(action: async () =>
+					{
+						 await ServicesProvider.FirebaseClient.Authorize();
 
-						        }
-						        else
-						        {
-							        this.Dialog?.Dismiss();
-							        this.Dialog = UIHelper.GetAlert(this, "Meal Request", GetString(Resource.String.general_error));
-							        this.Dialog.SetButton((int)DialogButtonType.Positive, "OK", (IDialogInterfaceOnClickListener)null);
-							        this.Dialog.SetCancelable(false);
-							        this.Dialog.Show();
-						        }
+						 if (this.Application is HotelApplication hotelApplication &&
+						     (hotelApplication.IsAppInBackground || !(hotelApplication.GetCurrentActivity() is MealRequestItemDetailsActivity)))
+						 {
+							 return;
+						 }
 
-						        result = false;
-					        }
-					        else
-					        {
-						        result = true;
-					        }
-				        });
+						 MainThread.BeginInvokeOnMainThread(() =>
+						 {
+							 if (ServicesProvider.FirebaseClient.User == null)
+							 {
+								 if (this.dialog != null && this.dialog.IsShowing)
+								 {
 
-                    });
-		        }
-		        else
-		        {
-			        result = true;
-		        }
+								 }
+								 else
+								 {
+									 this.dialog?.Dismiss();
+									 this.dialog = UIHelper.GetAlert(this, "Meal Request", GetString(Resource.String.general_error));
+									 this.dialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
+									 this.dialog.SetCancelable(false);
+									 this.dialog.Show();
+								 }
 
-		        return result;
-	        }
-        }
+								 result = false;
+							 }
+							 else
+							 {
+								 result = true;
+							 }
+						 });
 
-        private void EvaluateTotals()
-        {
-            SubTotalTextView.Text = $"{this.Quantity} x {this.MealMenuItemModel.Price} €";
-            TotalTextView.Text = $"Total: {(this.Quantity * decimal.Parse(this.MealMenuItemModel.Price, new NumberFormatInfo() { NumberDecimalSeparator = ".", NumberDecimalDigits = 2 })).ToString("N", CultureInfo.InvariantCulture)} €";
-        }
+					});
+				}
+				else
+				{
+					result = true;
+				}
 
-        protected override void OnSaveInstanceState(Bundle outState)
-        {
-            var existingExtras = this.Intent.Extras ?? new Bundle();
-            existingExtras.PutString("ModelJson", JsonConvert.SerializeObject(this.MealMenuItemModel));
-            existingExtras.PutInt("Quantity", this.Quantity);
-            this.Intent.PutExtras(existingExtras);
-            base.OnSaveInstanceState(outState);
-        }
+				return result;
+			}
+		}
 
-        private void DisposeSubscriptions()
-        {
-            clickObservable?.Dispose();
-            removeQuantityObservable?.Dispose();
-            addQuantityObservable?.Dispose();
-            this.Image?.SetImageDrawable(null);
-            try
-            {
-                ImageService.Instance.CancelWorkForView(this.Image);
-            }
-            catch (Exception ex)
-            {
-                Crashes.TrackError(ex);
-            }
-        }
+		private void EvaluateTotals()
+		{
+			subTotalTextView.Text = $"{this.quantity} x {this.mealMenuItemModel.Price} €";
+			totalTextView.Text = $"Total: {Utils.MoneyDecimalToString(this.quantity * Utils.MoneyStringToDecimal(this.mealMenuItemModel.Price))} €";
+		}
 
-        protected override void OnStop()
-        {
-            DisposeSubscriptions();
-            base.OnStop();
-        }
+		protected override void OnSaveInstanceState(Bundle outState)
+		{
+			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
+			existingExtras.PutString("JsonModel", JsonConvert.SerializeObject(this.mealMenuItemModel));
+			existingExtras.PutInt("Quantity", this.quantity);
+			this.Intent?.PutExtras(existingExtras);
+			base.OnSaveInstanceState(outState);
+		}
 
-        protected override void OnResume()
-        {
-            Init();
-            base.OnResume();
-        }
+		private void DisposeSubscriptions()
+		{
+			clickObservable?.Dispose();
+			removeQuantityObservable?.Dispose();
+			addQuantityObservable?.Dispose();
+			this.itemDetailsImageView?.SetImageDrawable(null);
+			try
+			{
+				ImageService.Instance.CancelWorkForView(this.itemDetailsImageView);
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+			}
+		}
 
-        public override bool OnOptionsItemSelected(IMenuItem item)
-        {
-            if (item.ItemId == Android.Resource.Id.Home)
-            {
-                OnBackPressed();
-                return true;
-            }
-            else
-            {
-                return base.OnOptionsItemSelected(item);
-            }
-        }
-    }
+		protected override void OnStop()
+		{
+			DisposeSubscriptions();
+			base.OnStop();
+		}
+
+		protected override void OnResume()
+		{
+			Init();
+			base.OnResume();
+		}
+
+		public override bool OnOptionsItemSelected(IMenuItem item)
+		{
+			if (item.ItemId == Android.Resource.Id.Home)
+			{
+				OnBackPressed();
+				return true;
+			}
+			else
+			{
+				return base.OnOptionsItemSelected(item);
+			}
+		}
+	}
 }

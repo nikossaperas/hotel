@@ -9,7 +9,12 @@
 
 		public static string GetInfosUrl(string infoOptionType)
 		{
-			return "http://ilianthoshouses.com/InfoItems/{infoOptionType}?type=json";
+			return $"http://{Utils.ApplicationDomain}/InfoItems/{infoOptionType}?type=json";
+		}
+
+		public static string GetMealRequestNotificationToPartnerUrl(string key)
+		{
+			return $"https://{Utils.ApplicationDomain}/SendMealRequestNotificationToPartner/{key}";
 		}
 	}
 }

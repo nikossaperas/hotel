@@ -112,7 +112,7 @@ namespace Framework.Common
 			WineConctailRequest,
 			ACOnDemand,
 			Amenities,
-			MealRequest
+			Meal
 		}		
 
 		public enum PaymentNetwork

@@ -18,6 +18,7 @@ using AndroidX.ConstraintLayout.Widget;
 using Hotel.Droid.Helpers;
 using Framework.Common;
 using Google.Android.Material.Snackbar;
+using Framework.Helpers;
 
 namespace Hotel.Droid.Fragments
 {
@@ -511,9 +512,9 @@ namespace Hotel.Droid.Fragments
 				FirebaseMealReceivedRequestsQuery?.RemoveEventListener(FirebaseMealReceivedRequestsChildEventListener);
 
 			if (FirebaseMealReceivedRequestsQuery == null)
-				FirebaseMealReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference($"{nameof(Enums.RoomServices.MealRequest)}s").OrderByChild("Status").EqualTo(0);
+				FirebaseMealReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference($"{Utils.GetCollectionName(Enums.RoomServices.Meal)}").OrderByChild("Status").EqualTo(0);
 
-			FirebaseMealReceivedRequestsChildEventListener = new FirebaseBasicServiceReceivedRequestEventListener(this, $"{nameof(Enums.RoomServices.MealRequest)}s");
+			FirebaseMealReceivedRequestsChildEventListener = new FirebaseBasicServiceReceivedRequestEventListener(this, $"{Utils.GetCollectionName(Enums.RoomServices.Meal)}");
 			FirebaseMealReceivedRequestsQuery.AddListenerForSingleValueEvent(FirebaseMealReceivedRequestsChildEventListener);
 		}
 		private void InitMealRequestListeners()
@@ -523,9 +524,9 @@ namespace Hotel.Droid.Fragments
 				FirebaseMealRequestsQuery?.RemoveEventListener(FirebaseMealRequestsChildEventListener);
 
 			if (FirebaseMealRequestsQuery == null)
-				FirebaseMealRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference($"{nameof(Enums.RoomServices.MealRequest)}s").OrderByChild("Status");
+				FirebaseMealRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference($"{Utils.GetCollectionName(Enums.RoomServices.Meal)}").OrderByChild("Status");
 
-			FirebaseMealRequestsChildEventListener = new FirebaseRequestChildEventListener(this, $"{nameof(Enums.RoomServices.MealRequest)}s");
+			FirebaseMealRequestsChildEventListener = new FirebaseRequestChildEventListener(this, $"{Utils.GetCollectionName(Enums.RoomServices.Meal)}");
 
 			FirebaseMealRequestsQuery.AddChildEventListener(FirebaseMealRequestsChildEventListener);
 		}

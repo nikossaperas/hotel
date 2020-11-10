@@ -1,5 +1,7 @@
 ﻿using Framework.Interfaces;
 using System;
+using System.Diagnostics;
+using System.Globalization;
 using Framework.Common;
 
 namespace Framework.Helpers
@@ -125,6 +127,20 @@ namespace Framework.Helpers
 		public static string GetCollectionName(string serviceName)
 		{
 			return $"{serviceName}Requests";
+		}
+
+		public static string MoneyToString(string money)
+		{
+			return (decimal.Parse(money, new NumberFormatInfo() { NumberDecimalSeparator = ".", NumberDecimalDigits = 2 })).ToString("N", CultureInfo.InvariantCulture);
+		}
+		public static string MoneyDecimalToString(decimal money)
+		{
+			return money.ToString("N", CultureInfo.InvariantCulture);
+		}
+
+		public static decimal MoneyStringToDecimal(string money)
+		{
+			return (decimal.Parse(money, new NumberFormatInfo() {NumberDecimalSeparator = ".", NumberDecimalDigits = 2}));
 		}
 	}
 }

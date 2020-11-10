@@ -254,4 +254,40 @@
   <string name="LateCheckOut">
     I would like to check out early, at:
   </string>
+  <string name="MealRequest">
+    Meal Request
+  </string>
+  <string name="MealOrder">
+    Meal Order
+  </string>
+  <string name="OK">
+    OK
+  </string>
+  <string name="MealRequestAccepted">
+    Restaurant stuff accepted your request!
+  </string>
+  <string name="MealRequestDeclined">
+    Restaurant stuff declined your request
+  </string>
+  <string name="MealRequestStuffNotAvailable">
+    Seems that the restaurant staff is not available at this time.Please try again later.
+  </string>
+  <string name="Cancel">
+    Cancel
+  </string>
+  <string name="MealRequestCancelOption">
+    passed and the restaurant staff is not responding. You can wait a little longer or cancel you request.
+  </string>
+  <string name="MealRequestItemsNotAvailable">
+     Some items in your order are not available
+  </string>
+  <string name="MealRequestPleaseResubmit">
+    Please resubmit your order
+  </string>
+  <string name="MealMenu">
+    Meal Menu
+  </string>
+  <string name="ExpiredReservation">
+    Services are provided between check in and check out dates
+  </string>
 </resources>

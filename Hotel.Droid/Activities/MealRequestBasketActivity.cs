@@ -22,8 +22,11 @@ using Hotel.Droid.Adapters;
 using Hotel.Droid.CustomViews;
 using Hotel.Droid.Factories;
 using Hotel.Droid.Helpers;
+using Java.Util;
 using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
+using Observable = System.Reactive.Linq.Observable;
+using Framework.Helpers;
 
 namespace Hotel.Droid.Activities
 {
@@ -37,6 +40,8 @@ namespace Hotel.Droid.Activities
 		private ProgressBar orderSubmitProgressBar;
 		private MealRequest MealRequest;
 		private RadioButton HaveOnRoomRadioButton;
+		private Button orderSubmitButton;
+
 		private FirebaseMealRequestsPostTask firebaseMealRequestTask;
 
 		private DatabaseReference FirebaseStatusDatabaseReference;
@@ -47,7 +52,7 @@ namespace Hotel.Droid.Activities
 		private IDisposable MealRequestSubscription;
 		private TextView MealRequestNotes;
 
-		private int MealRequestNoPartnerResponseEllapsedTime = default(int);
+		private int MealRequestNoPartnerResponseElapsedTime = default(int);
 		private CustomAlertDialog MealRequestDialog;
 
 		private string RequestKey;
@@ -58,18 +63,23 @@ namespace Hotel.Droid.Activities
 
 			SetContentView(Resource.Layout.activity_meal_request_basket);
 
-			if (this.SupportActionBar != null)
-			{
-				this.SupportActionBar.SetDisplayHomeAsUpEnabled(true);
-				this.SupportActionBar.SetDisplayShowHomeEnabled(true);
+			if (this.SupportActionBar == null)
+				return;
 
-				this.SupportActionBar.SetDisplayShowCustomEnabled(true);
-				this.SupportActionBar.SetDisplayShowTitleEnabled(false);
+			this.SupportActionBar.SetDisplayHomeAsUpEnabled(true);
+			this.SupportActionBar.SetDisplayShowHomeEnabled(true);
 
-				var titleBarView = LayoutInflater.From(this).Inflate(Resource.Layout.activity_title_bar, null);
-				titleBarView.FindViewById<TextView>(Resource.Id.activity_title_bar_textview).Text = "Meal Order";
-				this.SupportActionBar.CustomView = titleBarView;
-			}
+			this.SupportActionBar.SetDisplayShowCustomEnabled(true);
+			this.SupportActionBar.SetDisplayShowTitleEnabled(false);
+
+			View titleBarView = LayoutInflater.From(this)?.Inflate(Resource.Layout.activity_title_bar, null);
+			TextView titleBarTextView = titleBarView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
+
+			if (titleBarView == null || titleBarTextView == null)
+				return;
+
+			titleBarTextView.Text = GetString(Resource.String.MealOrder);
+			this.SupportActionBar.CustomView = titleBarView;
 		}
 		private void Init()
 		{
@@ -79,33 +89,36 @@ namespace Hotel.Droid.Activities
 			}
 
 			this.orderItemsRecycler = FindViewById<RecyclerView>(Resource.Id.meal_request_basket_recyclerView);
-			if (this.orderItemsRecycler.GetLayoutManager() == null)
-			{
-				this.orderItemsRecycler.SetLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.Vertical, false));
-			}
-			this.orderItemsRecycler.SaveEnabled = true;
+			this.orderTotalTextView = FindViewById<TextView>(Resource.Id.meal_request_basket_total_textview);
+			this.orderSubmitProgressBar = FindViewById<ProgressBar>(Resource.Id.meal_request_basket_submit_request_progress);
+			this.HaveOnRoomRadioButton = FindViewById<RadioButton>(Resource.Id.meal_request_basket_room_checkbox);
+			this.MealRequestNotes = FindViewById<TextView>(Resource.Id.meal_request_basket_notes_edit_text);
+			this.ParentView = FindViewById<RelativeLayout>(Resource.Id.meal_request_basket_relative_content);
+			this.orderTotalTextView = FindViewById<TextView>(Resource.Id.meal_request_basket_total_textview);
+			this.orderSubmitButton = FindViewById<Button>(Resource.Id.meal_request_basket_submit_meal_request_button);
 
+			if (this.orderItemsRecycler == null || this.orderTotalTextView == null ||
+				this.orderSubmitProgressBar == null || this.HaveOnRoomRadioButton == null ||
+				this.MealRequestNotes == null || this.ParentView == null ||
+				this.orderTotalTextView == null || this.orderSubmitButton == null)
+				return;
+
+			if (this.orderItemsRecycler.GetLayoutManager() == null)
+				this.orderItemsRecycler.SetLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.Vertical, false));
+
+			this.orderItemsRecycler.SaveEnabled = true;
 			this.orderItemsRecycler.NestedScrollingEnabled = false;
 			this.orderItemsRecycler.SetAdapter(new MealRequestBasketAdapter(ServicesProvider.MealRequestBasket.GetBasketItems()));
 			this.orderItemsRecycler.GetAdapter().NotifyDataSetChanged();
 
-			this.orderTotalTextView = FindViewById<TextView>(Resource.Id.meal_request_basket_total_textview);
 			this.orderTotalTextView.Text = $"Total  {ServicesProvider.MealRequestBasket.GetBasketTotal()} €";
 
-			this.MealRequestNotes = FindViewById<TextView>(Resource.Id.meal_request_basket_notes_edit_text);
-
-			this.HaveOnRoomRadioButton = FindViewById<RadioButton>(Resource.Id.meal_request_basket_room_checkbox);
-
-			this.ParentView = FindViewById<RelativeLayout>(Resource.Id.meal_request_basket_relative_content);
-			this.orderSubmitProgressBar = FindViewById<ProgressBar>(Resource.Id.meal_request_basket_submit_request_progress);
 			this.orderSubmitProgressBar.Visibility = ViewStates.Gone;
-
-			var submitOrderButton = FindViewById<Button>(Resource.Id.meal_request_basket_submit_meal_request_button);
 
 			clickObservable?.Dispose();
 			clickObservable = Observable.FromEventPattern(
-					handler => submitOrderButton.Click += handler,
-					handler => submitOrderButton.Click -= handler)
+					handler => this.orderSubmitButton.Click += handler,
+					handler => this.orderSubmitButton.Click -= handler)
 				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
 				.SelectMany(x => x.Take(1))
 				.SubscribeOn(TaskPoolScheduler.Default)
@@ -127,10 +140,11 @@ namespace Hotel.Droid.Activities
 					 });
 
 
-			var requestKey = this.Intent.GetStringExtra("RequestKey");
+			var requestKey = this.Intent?.GetStringExtra("RequestKey");
 			if (!string.IsNullOrEmpty(requestKey))
 			{
-				UIHelper.ShowSnackBar(this,"Please resubmit your order",Snackbar.LengthLong);
+				//TODO: Verify this snack bar logic!
+				UIHelper.ShowSnackBar(this, GetString(Resource.String.MealRequestPleaseResubmit), Snackbar.LengthLong);
 				this.RequestKey = null;
 			}
 		}
@@ -146,7 +160,6 @@ namespace Hotel.Droid.Activities
 				this.orderItemsRecycler.SetAdapter(new MealRequestBasketAdapter(ServicesProvider.MealRequestBasket.GetBasketItems()));
 				this.orderItemsRecycler.GetAdapter().NotifyDataSetChanged();
 
-				this.orderTotalTextView = FindViewById<TextView>(Resource.Id.meal_request_basket_total_textview);
 				this.orderTotalTextView.Text = $"Total  {ServicesProvider.MealRequestBasket.GetBasketTotal()} €";
 			}
 		}
@@ -192,7 +205,7 @@ namespace Hotel.Droid.Activities
 		{
 			this.orderSubmitProgressBar.Visibility = ViewStates.Visible;
 
-			var getMealMenuTask = new GetMealMenuTask(this);
+			GetMealMenuTask getMealMenuTask = new GetMealMenuTask(this);
 			getMealMenuTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
@@ -209,7 +222,7 @@ namespace Hotel.Droid.Activities
 				else
 				{
 					Init();
-					UIHelper.ShowSnackBar(this, "Some items in your order are not available", Snackbar.LengthLong);
+					UIHelper.ShowSnackBar(this, GetString(Resource.String.MealRequestItemsNotAvailable), Snackbar.LengthLong);
 				}
 			}
 			else
@@ -221,8 +234,7 @@ namespace Hotel.Droid.Activities
 
 		private void RequestMeal()
 		{
-			var appCenterInstallId = (this.Application as HotelApplication)?.InstallationId;
-
+			string appCenterInstallId = (this.Application as HotelApplication)?.InstallationId;
 
 			this.MealRequest = MealRequestModelsFactory.NewMealRequest(appCenterInstallId,
 																	   this.MealRequestNotes.Text,
@@ -247,14 +259,11 @@ namespace Hotel.Droid.Activities
 			//Subscribe to Firebase to listen for updates on the Transfer Request
 			//Any update comes push it to the local subject!
 			if (FirebaseStatusChangeEventListener != null)
-			{
 				FirebaseStatusDatabaseReference?.RemoveEventListener(FirebaseStatusChangeEventListener);
-			}
 
-			FirebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReference("MealRequests").Child(key).Child("Status");
+			FirebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.RoomServices.Meal)).Child(key).Child("Status");
 
 			FirebaseStatusChangeEventListener = new FirebaseMealRequestStatusChangeListener(this, key);
-
 			FirebaseStatusDatabaseReference.AddValueEventListener(FirebaseStatusChangeEventListener);
 		}
 
@@ -265,42 +274,42 @@ namespace Hotel.Droid.Activities
 			this.MealRequestSubject = new Subject<MealRequest>();
 			this.MealRequest.Key = key;
 
-			Func<Exception, IObservable<MealRequest>> myExceptionHandler = (ex) =>
+			Func<Exception, IObservable<MealRequest>> timeoutExceptionHandler = (ex) =>
 			{
 				if (ex is TimeoutException)
 				{
-					this.MealRequestNoPartnerResponseEllapsedTime += 15;
-					var minutes = (TimeSpan.FromSeconds(this.MealRequestNoPartnerResponseEllapsedTime)).Minutes;
+					this.MealRequestNoPartnerResponseElapsedTime += 15;
+					var minutes = (TimeSpan.FromSeconds(this.MealRequestNoPartnerResponseElapsedTime)).Minutes;
 
-					var keepwaiting = minutes < 3;
+					var keepWaiting = minutes < 3;
 
 					Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
 					{
-						var minutesString = string.Empty;
+						string minutesString = string.Empty;
 
 						if (minutes >= 1)
 						{
 							minutesString = minutes.ToString();
-							if (this.MealRequestNoPartnerResponseEllapsedTime % 60 == 30)
+							if (this.MealRequestNoPartnerResponseElapsedTime % 60 == 30)
 							{
 								minutesString += ".5";
 							}
-							else if ((this.MealRequestNoPartnerResponseEllapsedTime - 15) > 0 && (this.MealRequestNoPartnerResponseEllapsedTime - 15) % 60 == 30)
+							else if ((this.MealRequestNoPartnerResponseElapsedTime - 15) > 0 && (this.MealRequestNoPartnerResponseElapsedTime - 15) % 60 == 30)
 							{
 								minutesString += ".5";
 							}
 						}
 
-						if (keepwaiting)
+						if (keepWaiting)
 						{
-							var replacementmessage = !string.IsNullOrEmpty(minutesString) ? $"{minutesString} minute(s)" : $"{this.MealRequestNoPartnerResponseEllapsedTime} seconds";
+							string replacementMessage = !string.IsNullOrEmpty(minutesString) ? $"{minutesString} minute(s)" : $"{this.MealRequestNoPartnerResponseElapsedTime} seconds";
 
-							var message = "{0} passed and the restaurant staff is not responding. You can wait a little longer or cancel you request.";
+							string message = "{0} " + GetString(Resource.String.MealRequestCancelOption);
 
 							if (this.MealRequestDialog == null)
 							{
 								this.MealRequestDialog = new CustomAlertDialog(this, String.Format(message, "15 seconds"), cancelAnimation: false);
-								this.MealRequestDialog.SetButton((int)DialogButtonType.Positive, "Cancel", new MealAlertDialogListener(this, Enums.MealRequestStatus.UserCanceled));
+								this.MealRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.Cancel), new MealAlertDialogListener(this, Enums.MealRequestStatus.UserCanceled));
 								this.MealRequestDialog.SetCancelable(false);
 								this.MealRequestDialog.Show();
 							}
@@ -308,16 +317,16 @@ namespace Hotel.Droid.Activities
 							{
 								if (this.MealRequestDialog.IsShowing)
 								{
-									this.MealRequestDialog.SetMessageAndAnimation(String.Format(message, replacementmessage), cancelAnimation: false);
+									this.MealRequestDialog.SetMessageAndAnimation(string.Format(message, replacementMessage), cancelAnimation: false);
 								}
 								else
 								{
-									this.MealRequestDialog.SetMessageAndAnimation(String.Format(message, "15 seconds"), cancelAnimation: false);
+									this.MealRequestDialog.SetMessageAndAnimation(string.Format(message, "15 seconds"), cancelAnimation: false);
 									this.MealRequestDialog.Show();
 								}
 							}
 						}
-						//After 3 minutes do not let the user wait any more - promt cancel dialog
+						//After 3 minutes do not let the user wait any more - prom cancel dialog
 						else
 						{
 							if (this.MealRequestDialog == null)
@@ -325,13 +334,13 @@ namespace Hotel.Droid.Activities
 								this.MealRequestDialog = new CustomAlertDialog(this, string.Empty, cancelAnimation: true);
 							}
 
-							this.MealRequestDialog.SetMessageAndResetAnimation("Seems that the restaurant staff is not available at this time.Please try again later.");
+							this.MealRequestDialog.SetMessageAndResetAnimation(GetString(Resource.String.MealRequestStuffNotAvailable));
 
-							var positiveButton = this.MealRequestDialog.GetButton((int)DialogButtonType.Positive);
-							this.MealRequestDialog.SetButton((int)DialogButtonType.Positive, "OK", new MealAlertDialogListener(this, Enums.MealRequestStatus.UserCanceled));
+							Button positiveButton = this.MealRequestDialog.GetButton((int)DialogButtonType.Positive);
+							this.MealRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), new MealAlertDialogListener(this, Enums.MealRequestStatus.UserCanceled));
 							if (positiveButton != null)
 							{
-								positiveButton.Text = "OK";
+								positiveButton.Text = GetString(Resource.String.OK);
 							}
 
 							this.MealRequestDialog.SetCancelable(false);
@@ -339,7 +348,7 @@ namespace Hotel.Droid.Activities
 						}
 					});
 
-					if (keepwaiting)
+					if (keepWaiting)
 					{
 						return this.MealRequestObservable;
 					}
@@ -348,7 +357,7 @@ namespace Hotel.Droid.Activities
 						DisposeFirebaseSubscriptions();
 						DisposeMealRequestSubscriptions();
 
-						return System.Reactive.Linq.Observable.Empty<MealRequest>();
+						return Observable.Empty<MealRequest>();
 					}
 				}
 				else
@@ -356,13 +365,13 @@ namespace Hotel.Droid.Activities
 					DisposeFirebaseSubscriptions();
 					DisposeMealRequestSubscriptions();
 
-					return System.Reactive.Linq.Observable.Empty<MealRequest>();
+					return Observable.Empty<MealRequest>();
 				}
 			};
 
 			this.MealRequestObservable = this.MealRequestSubject.AsObservable()
 				.Timeout(TimeSpan.FromSeconds(15))
-				.Catch(myExceptionHandler);
+				.Catch(timeoutExceptionHandler);
 
 			this.MealRequestSubscription = this.MealRequestObservable.
 				ObserveOn(SynchronizationContext.Current)
@@ -374,35 +383,35 @@ namespace Hotel.Droid.Activities
 						this.MealRequestDialog = new CustomAlertDialog(this, string.Empty, cancelAnimation: true);
 					}
 
-					if (response.Status == Enums.MealRequestStatus.Accepted)
+					if (response.Status == Enums.MealRequestStatus.Received)
+					{
+
+					}
+					else if (response.Status == Enums.MealRequestStatus.Accepted)
 					{
 						DisposeFirebaseSubscriptions();
 						DisposeMealRequestSubscriptions();
 
-						this.MealRequestDialog.SetMessageAndAnimation("Restaurant stuff Accepted your request! \n Press OK!", cancelAnimation: true);
-						var positiveButton = this.MealRequestDialog.GetButton((int)DialogButtonType.Positive);
-						this.MealRequestDialog.SetButton((int)DialogButtonType.Positive, "OK!", new MealAlertDialogListener(this, Enums.MealRequestStatus.Accepted));
+						this.MealRequestDialog.SetMessageAndAnimation(GetString(Resource.String.MealRequestAccepted), cancelAnimation: true);
+						Button positiveButton = this.MealRequestDialog.GetButton((int)DialogButtonType.Positive);
+						this.MealRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), new MealAlertDialogListener(this, Enums.MealRequestStatus.Accepted));
 						if (positiveButton != null)
 						{
-							positiveButton.Text = "OK!";
+							positiveButton.Text = GetString(Resource.String.OK);
 						}
 						this.MealRequestDialog.Show();
-					}
-					else if (response.Status == Enums.MealRequestStatus.Received)
-					{
-
 					}
 					else if (response.Status == Enums.MealRequestStatus.Declined)
 					{
 						DisposeFirebaseSubscriptions();
 						DisposeMealRequestSubscriptions();
 
-						this.MealRequestDialog.SetMessageAndAnimation("Restaurant stuff Declined your request", cancelAnimation: true);
-						this.MealRequestDialog.SetButton((int)DialogButtonType.Positive, "OK", new MealAlertDialogListener(this, Enums.MealRequestStatus.Declined));
-						var positiveButton = this.MealRequestDialog.GetButton((int)DialogButtonType.Positive);
+						this.MealRequestDialog.SetMessageAndAnimation(GetString(Resource.String.MealRequestDeclined), cancelAnimation: true);
+						this.MealRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), new MealAlertDialogListener(this, Enums.MealRequestStatus.Declined));
+						Button positiveButton = this.MealRequestDialog.GetButton((int)DialogButtonType.Positive);
 						if (positiveButton != null)
 						{
-							positiveButton.Text = "OK";
+							positiveButton.Text = GetString(Resource.String.OK);
 						}
 						this.MealRequestDialog.Show();
 					}
@@ -414,9 +423,9 @@ namespace Hotel.Droid.Activities
 			//Pressed Ok! when the stuff accepted the request
 			if (action == Enums.MealRequestStatus.Accepted)
 			{
-				var currentFirebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+				string currentFirebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
 
-				var paymentActivityIntent = new Intent(Application.Context, typeof(StripePaymentActivity));
+				Intent paymentActivityIntent = new Intent(Application.Context, typeof(StripePaymentActivity));
 
 				paymentActivityIntent.PutExtra("RequestKey", this.MealRequest.Key);
 				paymentActivityIntent.PutExtra("RequestType", Enums.PaymentType.MealRequests.ToString());
@@ -433,11 +442,11 @@ namespace Hotel.Droid.Activities
 				//Update the status of the meal request to canceled
 				if (!string.IsNullOrEmpty(this.MealRequest.Key))
 				{
-					var cancelRequestTransferTask = new FirebaseMealRequestUpdateStatusTask(this.MealRequest.Key, (this.Application as HotelApplication).InstallationId, Enums.MealRequestStatus.UserCanceled);
+					FirebaseMealRequestUpdateStatusTask cancelRequestTransferTask = new FirebaseMealRequestUpdateStatusTask(this.MealRequest.Key, (this.Application as HotelApplication)?.InstallationId, Enums.MealRequestStatus.UserCanceled);
 					cancelRequestTransferTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 				}
 
-				this.MealRequestNoPartnerResponseEllapsedTime = default(int);
+				this.MealRequestNoPartnerResponseElapsedTime = default(int);
 
 				DisposeMealRequestSubscriptions();
 
@@ -454,7 +463,7 @@ namespace Hotel.Droid.Activities
 
 		private void HandleMealRequestStatusChange(string status, string key)
 		{
-			var mealRequestModel = MealRequestModelsFactory.FromFirebaseObject(status, key);
+			MealRequest mealRequestModel = MealRequestModelsFactory.FromFirebaseObject(status, key);
 
 			MealRequest.Status = mealRequestModel.Status;
 
@@ -484,9 +493,9 @@ namespace Hotel.Droid.Activities
 
 		protected override void OnSaveInstanceState(Bundle outState)
 		{
-			var existingExtras = this.Intent.Extras ?? new Bundle();
+			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
 			existingExtras.PutString("RequestKey", this.RequestKey);
-			this.Intent.PutExtras(existingExtras);
+			this.Intent?.PutExtras(existingExtras);
 			base.OnSaveInstanceState(outState);
 		}
 
@@ -511,7 +520,7 @@ namespace Hotel.Droid.Activities
 			//Update the status of the service request to canceled
 			if (!string.IsNullOrEmpty(this.MealRequest?.Key))
 			{
-				var cancelRequestTransferTask = new FirebaseMealRequestUpdateStatusTask(this.MealRequest.Key, (this.Application as HotelApplication)?.InstallationId, Enums.MealRequestStatus.UserCanceled);
+				FirebaseMealRequestUpdateStatusTask cancelRequestTransferTask = new FirebaseMealRequestUpdateStatusTask(this.MealRequest.Key, (this.Application as HotelApplication)?.InstallationId, Enums.MealRequestStatus.UserCanceled);
 				cancelRequestTransferTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 			}
 		}
@@ -534,8 +543,8 @@ namespace Hotel.Droid.Activities
 
 				Func<Task> getMealMenuModel = async () =>
 				{
-					var resultsresponse = await getModelsTask;
-					this.mealMenuModel = JsonConvert.DeserializeObject<MealMenu>(resultsresponse.Content.ReadAsStringAsync().Result);
+					HttpResponseMessage resultsResponse = await getModelsTask;
+					this.mealMenuModel = JsonConvert.DeserializeObject<MealMenu>(resultsResponse.Content.ReadAsStringAsync().Result);
 				};
 
 				try
@@ -581,7 +590,7 @@ namespace Hotel.Droid.Activities
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
 				var httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-				Task<HttpResponseMessage> sendTransferRequestNotificationToPartner = httpClient.GetAsync($"https://ilianthoshouses.com/SendMealRequestNotificationToPartner/{this.key}");
+				Task<HttpResponseMessage> sendTransferRequestNotificationToPartner = httpClient.GetAsync(Urls.GetMealRequestNotificationToPartnerUrl(this.key));
 
 				Func<Task> SendNotification = async () =>
 				{
@@ -612,7 +621,7 @@ namespace Hotel.Droid.Activities
 				{
 					DatabaseReference databaseReference = ServicesProvider.FirebaseClient.Instance.GetReference("MealRequests").Push();
 
-					var haspmapModel = MealRequestModelsFactory.MealRequestToHashMap(this.mealRequestModel);
+					HashMap haspMapModel = MealRequestModelsFactory.MealRequestToHashMap(this.mealRequestModel);
 
 					string reservationCode = null;
 					string email = string.Empty;
@@ -627,15 +636,15 @@ namespace Hotel.Droid.Activities
 
 					GetReservationCode().Wait();
 
-					haspmapModel.Put("ReservationCode", reservationCode);
+					haspMapModel.Put("ReservationCode", reservationCode);
 
-					var userIdentifier = !string.IsNullOrEmpty(roomNumber)
+					string userIdentifier = !string.IsNullOrEmpty(roomNumber)
 						? $"Room Number:{roomNumber} {(string.IsNullOrEmpty(email) ? "" : $" ({email})")}"
 						: $"Email: {email}";
 
-					haspmapModel.Put("UserIdentifier", userIdentifier);
+					haspMapModel.Put("UserIdentifier", userIdentifier);
 
-					databaseReference.SetValue(haspmapModel);
+					databaseReference.SetValue(haspMapModel);
 
 					this.newMealRequestKey = databaseReference.Key;
 
@@ -702,9 +711,9 @@ namespace Hotel.Droid.Activities
 			private string key;
 			private string installationId;
 
-			public FirebaseMealRequestUpdateStatusTask(string key, string installId, Enums.MealRequestStatus newstatus)
+			public FirebaseMealRequestUpdateStatusTask(string key, string installId, Enums.MealRequestStatus newStatus)
 			{
-				this.status = newstatus;
+				this.status = newStatus;
 				this.installationId = installId;
 				this.key = key;
 			}
@@ -713,14 +722,16 @@ namespace Hotel.Droid.Activities
 				try
 				{
 					DatabaseReference itemRef = ServicesProvider.FirebaseClient.Instance.GetReference("MealRequests").Child(this.key);
-					var updateData = new Dictionary<string, Java.Lang.Object>();
-					updateData.Add("Status", (int)this.status);
-					updateData.Add("InstallationId_Status", string.Format("{0}_{1}", this.installationId, (int)this.status));
+					var updateData = new Dictionary<string, Java.Lang.Object>
+					{
+						{"Status", (int) this.status},
+						{"InstallationId_Status", $"{this.installationId}_{(int) this.status}"}
+					};
 					itemRef.UpdateChildren(updateData);
 				}
-				catch (Exception)
+				catch (Exception ex)
 				{
-
+					Crashes.TrackError(ex);
 				}
 
 				return null;
