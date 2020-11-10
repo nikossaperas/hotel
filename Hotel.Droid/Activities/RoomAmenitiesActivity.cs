@@ -71,7 +71,7 @@ namespace Hotel.Droid.Activities
 			this.amenitiesRecyclerView.SetLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.Vertical, false));
 			
 			if (this.amenitiesRecyclerView.GetAdapter() == null)
-				this.amenitiesRecyclerView.SetAdapter(new AmentitiesAdapter(ConvertToFlatAmenities(this.house.Ammentities)));
+				this.amenitiesRecyclerView.SetAdapter(new AmenitiesAdapter(ConvertToFlatAmenities(this.house.Ammentities)));
 			
 			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
 			if (titleBarTextView != null)
