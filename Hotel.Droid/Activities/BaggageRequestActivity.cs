@@ -32,9 +32,12 @@ namespace Hotel.Droid.Activities
 			this.HarborCheckBox = this.FindViewById<RadioButton>(Resource.Id.activity_baggage_request_port_checkbox);
 
 			this.ServiceTimePicker = this.FindViewById<TimePicker>(Resource.Id.activity_baggage_request_time_picker);
-			this.ServiceTimePicker.SetIs24HourView(new Java.Lang.Boolean(true));
-			this.ServiceTimePicker.Hour = 09;
-			this.ServiceTimePicker.Minute = 0;
+			if (this.ServiceTimePicker != null)
+			{
+				this.ServiceTimePicker.SetIs24HourView(new Java.Lang.Boolean(true));
+				this.ServiceTimePicker.Hour = 09;
+				this.ServiceTimePicker.Minute = 0;
+			}
 
 			this.ServiceProgressBar.Visibility = ViewStates.Gone;
 			this.ServiceTitleTextView.Text = this.ServiceTitleText;
@@ -48,12 +51,13 @@ namespace Hotel.Droid.Activities
 			this.SupportActionBar.SetDisplayShowCustomEnabled(true);
 			this.SupportActionBar.SetDisplayShowTitleEnabled(false);
 
-			var titleBarView = LayoutInflater.From(this).Inflate(Resource.Layout.activity_title_bar, null);
-			var titleBarTextView = titleBarView.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
+			View titleBarView = LayoutInflater.From(this)?.Inflate(Resource.Layout.activity_title_bar, null);
+			TextView titleBarTextView = titleBarView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
 
-			if (titleBarTextView != null)
-				titleBarTextView.Text = this.GetString(Resource.String.BaggageRequest);
+			if (titleBarView == null || titleBarTextView == null)
+				return;
 
+			titleBarTextView.Text = this.GetString(Resource.String.BaggageRequest);
 			this.SupportActionBar.CustomView = titleBarView;
 		}
 

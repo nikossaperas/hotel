@@ -19,39 +19,40 @@ namespace Hotel.Droid.Activities
 			base.OnCreate(savedInstanceState);
 			SetContentView(Resource.Layout.activity_general_description);
 
-			if (this.SupportActionBar != null)
-			{
-				this.SupportActionBar.SetDisplayHomeAsUpEnabled(true);
-				this.SupportActionBar.SetDisplayShowHomeEnabled(true);
+			if (this.SupportActionBar == null)
+				return;
 
-				this.SupportActionBar.SetDisplayShowCustomEnabled(true);
-				this.SupportActionBar.SetDisplayShowTitleEnabled(false);
+			this.SupportActionBar.SetDisplayHomeAsUpEnabled(true);
+			this.SupportActionBar.SetDisplayShowHomeEnabled(true);
 
-				var titleBarView = LayoutInflater.From(this).Inflate(Resource.Layout.activity_title_bar, null);
+			this.SupportActionBar.SetDisplayShowCustomEnabled(true);
+			this.SupportActionBar.SetDisplayShowTitleEnabled(false);
+
+			View titleBarView = LayoutInflater.From(this)?.Inflate(Resource.Layout.activity_title_bar, null);
+			if (titleBarView != null)
 				this.SupportActionBar.CustomView = titleBarView;
-			}
 		}
 
 		private void Init()
 		{
-			if (this.Intent.GetStringExtra("houseModel") != null)
+			string houseModel;
+			if ((houseModel = this.Intent?.GetStringExtra("houseModel")) != null)
 			{
-				this.House = JsonConvert.DeserializeObject<House>(this.Intent.GetStringExtra("houseModel"));
+				this.House = JsonConvert.DeserializeObject<House>(houseModel);
 			}
 			else
 			{
 				Finish();
 			}
+			
+			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
+			if (titleBarTextView != null)
+				titleBarTextView.TextFormatted = UIHelper.GetSpannableWithFontForString(this, DroidUtils.GetHouseName(this.House.Name));
+			
+			TextView fullGeneralDescriptionTextView = FindViewById<TextView>(Resource.Id.full_general_description_textview);
+			if (fullGeneralDescriptionTextView != null)
+				fullGeneralDescriptionTextView.TextFormatted = DroidUtils.FromHtml(this.House.GeneralDescription);
 
-			if (this.SupportActionBar != null)
-				this.SupportActionBar.CustomView.FindViewById<TextView>(Resource.Id.activity_title_bar_textview).TextFormatted = UIHelper.GetSpannableWithFontForString(this, DroidUtils.GetHouseName(this.House.Name));
-
-
-			var fullGeneralDescriptionTextview = FindViewById<TextView>(Resource.Id.full_general_description_textview);
-			if (fullGeneralDescriptionTextview != null)
-			{
-				fullGeneralDescriptionTextview.TextFormatted = DroidUtils.FromHtml(this.House.GeneralDescription);
-			}
 		}
 		private void DisposeSubscriptions()
 		{
@@ -60,9 +61,9 @@ namespace Hotel.Droid.Activities
 
 		protected override void OnSaveInstanceState(Bundle outState)
 		{
-			var existingExtras = this.Intent.Extras ?? new Bundle();
+			var existingExtras = this.Intent?.Extras ?? new Bundle();
 			existingExtras.PutString("houseModel", JsonConvert.SerializeObject(this.House));
-			this.Intent.PutExtras(existingExtras);
+			this.Intent?.PutExtras(existingExtras);
 			base.OnSaveInstanceState(outState);
 		}
 

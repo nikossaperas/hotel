@@ -6,11 +6,12 @@ using Android.Content.PM;
 using Android.Views;
 using Android.Widget;
 using Hotel.Droid.Helpers;
+using Framework.Common;
 
 namespace Hotel.Droid.Activities
 {
 	[Activity(WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
-	public class FullMapActivity : AbstractActivity,IOnMapReadyCallback
+	public class FullMapActivity : AbstractActivity, IOnMapReadyCallback
 	{
 		private GoogleMap mMap;
 
@@ -18,36 +19,42 @@ namespace Hotel.Droid.Activities
 		{
 			base.OnCreate(savedInstanceState);
 
-            //Set the locale
-            //base.SetLocale();
+			//Set the locale
+			//base.SetLocale();
 
-            SetContentView(Resource.Layout.activity_full_map);
+			SetContentView(Resource.Layout.activity_full_map);
 
+			if (this.SupportActionBar == null)
+				return;
 
-			if (this.SupportActionBar != null)
-			{
-				this.SupportActionBar.SetDisplayHomeAsUpEnabled(true);
-				this.SupportActionBar.SetDisplayShowHomeEnabled(true);
+			this.SupportActionBar.SetDisplayHomeAsUpEnabled(true);
+			this.SupportActionBar.SetDisplayShowHomeEnabled(true);
 
-				this.SupportActionBar.SetDisplayShowCustomEnabled(true);
-				this.SupportActionBar.SetDisplayShowTitleEnabled(false);
+			this.SupportActionBar.SetDisplayShowCustomEnabled(true);
+			this.SupportActionBar.SetDisplayShowTitleEnabled(false);
 
-				var titleBarView = LayoutInflater.From(this).Inflate(Resource.Layout.activity_title_bar, null);
-				titleBarView.FindViewById<TextView>(Resource.Id.activity_title_bar_textview).TextFormatted = UIHelper.GetSpannableWithFontForString(this, "Ilianthos Houses");
-				this.SupportActionBar.CustomView = titleBarView;
-			}		
+			View titleBarView = LayoutInflater.From(this)?.Inflate(Resource.Layout.activity_title_bar, null);
+			TextView titleBarTextView = titleBarView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
+
+			if (titleBarView == null || titleBarTextView == null)
+				return;
+
+			titleBarTextView.TextFormatted = UIHelper.GetSpannableWithFontForString(this, Constants.HotelName);
+			this.SupportActionBar.CustomView = titleBarView;
+
 		}
 
 		private void Init()
 		{
 			if (mMap == null)
 			{
-				var options = new GoogleMapOptions()
+				GoogleMapOptions options = new GoogleMapOptions()
 					.InvokeMapType(GoogleMap.MapTypeSatellite)
 					.InvokeZoomControlsEnabled(true);
 
-				var mapFrag = MapFragment.NewInstance(options);
-				this.FragmentManager.BeginTransaction().Add(Resource.Id.full_map_activity_map_container, mapFrag, "full_map_activity_map_fragment").Commit();
+				//TODO:Verify this is displayed!!
+				SupportMapFragment mapFrag = SupportMapFragment.NewInstance(options);
+				this.SupportFragmentManager.BeginTransaction().Add(Resource.Id.full_map_activity_map_container, mapFrag, "full_map_activity_map_fragment").Commit();
 				mapFrag.GetMapAsync(this);
 			}
 		}
@@ -60,7 +67,7 @@ namespace Hotel.Droid.Activities
 
 			MarkerOptions markerOpt1 = new MarkerOptions();
 			markerOpt1.SetPosition(location);
-			markerOpt1.SetTitle("Ilianthos Houses");
+			markerOpt1.SetTitle(Constants.HotelName);
 			mMap.AddMarker(markerOpt1);
 
 			CameraPosition.Builder builder = CameraPosition.InvokeBuilder();

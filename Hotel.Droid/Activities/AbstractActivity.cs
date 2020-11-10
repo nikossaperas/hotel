@@ -11,7 +11,7 @@ namespace Hotel.Droid.Activities
 	[Activity(Label = "AbstractActivity")]
 	public abstract class AbstractActivity : AppCompatActivity
 	{
-		private Snackbar _lostInternetAccessSnackBar;
+		private Snackbar lostInternetAccessSnackBar;
 		public View ParentView { get; set; }
 
 		public override void OnRequestPermissionsResult(int requestCode, string[] permissions, [GeneratedEnum] Android.Content.PM.Permission[] grantResults)
@@ -46,15 +46,15 @@ namespace Hotel.Droid.Activities
 
 		public void LostInternetAccess()
 		{
-			this._lostInternetAccessSnackBar = Snackbar.Make(FindViewById(Android.Resource.Id.Content), Resource.String.InternetAccessLost, Snackbar.LengthIndefinite);
-			this._lostInternetAccessSnackBar.View.SetBackgroundColor(Android.Graphics.Color.DarkRed);
-			this._lostInternetAccessSnackBar.Show();
+			this.lostInternetAccessSnackBar = Snackbar.Make(FindViewById(Android.Resource.Id.Content), Resource.String.InternetAccessLost, Snackbar.LengthIndefinite);
+			this.lostInternetAccessSnackBar.View.SetBackgroundColor(Android.Graphics.Color.DarkRed);
+			this.lostInternetAccessSnackBar.Show();
 		}
 
 		public void RegainedInternetAccess()
 		{
-			this._lostInternetAccessSnackBar?.Dismiss();
-			this._lostInternetAccessSnackBar = null;
+			this.lostInternetAccessSnackBar?.Dismiss();
+			this.lostInternetAccessSnackBar = null;
 			Snackbar snackBar = Snackbar.Make(FindViewById(Android.Resource.Id.Content), Resource.String.InternetAccessReestablished, Snackbar.LengthShort);
 			snackBar.View.SetBackgroundColor(Android.Graphics.Color.DarkGreen);
 			snackBar.Show();

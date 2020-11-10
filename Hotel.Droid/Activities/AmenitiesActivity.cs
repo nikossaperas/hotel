@@ -16,10 +16,10 @@ namespace Hotel.Droid.Activities
 		public override string ServiceTitle => this.GetString(Resource.String.AmenitiesRequest);
 		public override string ServiceTitleText => this.GetString(Resource.String.SelectAmenities);
 
-		private CheckBox _sleepersCheckBox;
-		private CheckBox _towelsCheckBox;
-		private CheckBox _toiletPaperCheckBox;
-		private CheckBox _extraPillowCheckBox;
+		private CheckBox sleepersCheckBox;
+		private CheckBox towelsCheckBox;
+		private CheckBox toiletPaperCheckBox;
+		private CheckBox extraPillowCheckBox;
 
 		public override void InitializeServiceControls()
 		{
@@ -29,10 +29,10 @@ namespace Hotel.Droid.Activities
 			this.ServiceTitleTextView = this.FindViewById<TextView>(Resource.Id.activity_amenities_title_textview);
 			this.ServiceProgressBar = this.FindViewById<ProgressBar>(Resource.Id.activity_amenities_submit_progress);
 
-			this._sleepersCheckBox = this.FindViewById<CheckBox>(Resource.Id.activity_amenities_checkbox_sleepers);
-			this._towelsCheckBox = this.FindViewById<CheckBox>(Resource.Id.activity_amenities_checkbox_towels);
-			this._toiletPaperCheckBox = this.FindViewById<CheckBox>(Resource.Id.activity_amenities_checkbox_Toilet_Paper);
-			this._extraPillowCheckBox = this.FindViewById<CheckBox>(Resource.Id.activity_amenities_checkbox_Toilet_Extra_Pillow);
+			this.sleepersCheckBox = this.FindViewById<CheckBox>(Resource.Id.activity_amenities_checkbox_sleepers);
+			this.towelsCheckBox = this.FindViewById<CheckBox>(Resource.Id.activity_amenities_checkbox_towels);
+			this.toiletPaperCheckBox = this.FindViewById<CheckBox>(Resource.Id.activity_amenities_checkbox_Toilet_Paper);
+			this.extraPillowCheckBox = this.FindViewById<CheckBox>(Resource.Id.activity_amenities_checkbox_Toilet_Extra_Pillow);
 
 			this.ServiceProgressBar.Visibility = ViewStates.Gone;
 			this.ServiceTitleTextView.Text = this.ServiceTitleText;
@@ -46,37 +46,42 @@ namespace Hotel.Droid.Activities
 			this.SupportActionBar.SetDisplayShowCustomEnabled(true);
 			this.SupportActionBar.SetDisplayShowTitleEnabled(false);
 
-			var titleBarView = LayoutInflater.From(this).Inflate(Resource.Layout.activity_title_bar, null);
-			titleBarView.FindViewById<TextView>(Resource.Id.activity_title_bar_textview).Text = this.GetString(Resource.String.AmenitiesRequest);
+			View titleBarView = LayoutInflater.From(this)?.Inflate(Resource.Layout.activity_title_bar, null);
+			TextView titleBarTextView = titleBarView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
+			
+			if (titleBarView == null || titleBarTextView == null)
+				return;
+
+			titleBarTextView.Text = this.GetString(Resource.String.AmenitiesRequest);
 			this.SupportActionBar.CustomView = titleBarView;
 		}
 
 		public override void ResetControls()
 		{
-			if (this._sleepersCheckBox != null)
-				this._sleepersCheckBox.Checked = false;
+			if (this.sleepersCheckBox != null)
+				this.sleepersCheckBox.Checked = false;
 
-			if (this._towelsCheckBox != null)
-				this._towelsCheckBox.Checked = false;
+			if (this.towelsCheckBox != null)
+				this.towelsCheckBox.Checked = false;
 
-			if (this._toiletPaperCheckBox != null)
-				this._toiletPaperCheckBox.Checked = false;
+			if (this.toiletPaperCheckBox != null)
+				this.toiletPaperCheckBox.Checked = false;
 
-			if (this._extraPillowCheckBox != null)
-				this._extraPillowCheckBox.Checked = false;
+			if (this.extraPillowCheckBox != null)
+				this.extraPillowCheckBox.Checked = false;
 		}
 
 		public override string GetActionData()
 		{
 			var actionData = new List<string>();
 
-			if (this._sleepersCheckBox.Checked)
+			if (this.sleepersCheckBox.Checked)
 				actionData.Add(Enums.AmenitiesRequest.Sleepers.ToString());
-			if (this._towelsCheckBox.Checked)
+			if (this.towelsCheckBox.Checked)
 				actionData.Add(Enums.AmenitiesRequest.Towels.ToString());
-			if (this._toiletPaperCheckBox.Checked)
+			if (this.toiletPaperCheckBox.Checked)
 				actionData.Add(Enums.AmenitiesRequest.ToiletPapper.ToString());
-			if (this._extraPillowCheckBox.Checked)
+			if (this.extraPillowCheckBox.Checked)
 				actionData.Add(Enums.AmenitiesRequest.ExtraPillow.ToString());
 
 			return actionData.Any() ? string.Join('-', actionData) : string.Empty;

@@ -180,7 +180,7 @@ namespace Hotel.Droid.Activities
 
 			if ((int)GetCurrentPage() == newPage)
 				return;
-			FragmentTransaction ft;
+			FragmentTransaction fragmentTransaction;
 			switch (newPage)
 			{
 				//https://stackoverflow.com/questions/23421701/how-to-apply-a-fade-in-fade-out-animation-when-replacing-a-fragment
@@ -188,87 +188,87 @@ namespace Hotel.Droid.Activities
 
 				case (int)DroidPages.IlianthosHouses:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.IlianthosHouses));
-					ft = this.SupportFragmentManager.BeginTransaction();
-					ft.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
-					ft.Replace(Resource.Id.fragment_container, new IlianthosHousesFragment()).Commit();
+					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
+					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
+					fragmentTransaction.Replace(Resource.Id.fragment_container, new IlianthosHousesFragment()).Commit();
 					break;
 				case (int)DroidPages.Helios:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Helios));
-					ft = this.SupportFragmentManager.BeginTransaction();
-					ft.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
-					ft.Replace(Resource.Id.fragment_container, new HeliosFragment()).Commit();
+					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
+					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
+					fragmentTransaction.Replace(Resource.Id.fragment_container, new HeliosFragment()).Commit();
 					break;
 				case (int)DroidPages.Anthos:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Anthos));
-					ft = this.SupportFragmentManager.BeginTransaction();
-					ft.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
-					ft.Replace(Resource.Id.fragment_container, new AnthosFragment()).Commit();
+					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
+					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
+					fragmentTransaction.Replace(Resource.Id.fragment_container, new AnthosFragment()).Commit();
 					break;
 				case (int)DroidPages.Faethon:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Faethon));
-					ft = this.SupportFragmentManager.BeginTransaction();
-					ft.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
-					ft.Replace(Resource.Id.fragment_container, new FaethonFragment()).Commit();
+					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
+					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
+					fragmentTransaction.Replace(Resource.Id.fragment_container, new FaethonFragment()).Commit();
 					break;
 				case (int)DroidPages.ThingsToDo:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.ThingsToDo));
-					ft = this.SupportFragmentManager.BeginTransaction();
-					ft.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
-					ft.Replace(Resource.Id.fragment_container, new ThingsToDoFragment()).Commit();
+					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
+					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
+					fragmentTransaction.Replace(Resource.Id.fragment_container, new ThingsToDoFragment()).Commit();
 					break;
 				case (int)DroidPages.Notifications:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Notifications));
-					ft = this.SupportFragmentManager.BeginTransaction();
-					ft.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
-					ft.Replace(Resource.Id.fragment_container, new NotificationsFragment()).Commit();
+					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
+					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
+					fragmentTransaction.Replace(Resource.Id.fragment_container, new NotificationsFragment()).Commit();
 					break;
 				case (int)DroidPages.Map:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Map));
-					ft = this.SupportFragmentManager.BeginTransaction();
-					ft.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
-					ft.Replace(Resource.Id.fragment_container, new ThingsToDoMapFragment()).Commit();
+					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
+					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
+					fragmentTransaction.Replace(Resource.Id.fragment_container, new ThingsToDoMapFragment()).Commit();
 					break;
 				case (int)DroidPages.Info:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Info));
-					ft = this.SupportFragmentManager.BeginTransaction();
-					ft.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
-					ft.Replace(Resource.Id.fragment_container, new InfoFragment()).Commit();
+					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
+					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
+					fragmentTransaction.Replace(Resource.Id.fragment_container, new InfoFragment()).Commit();
 					break;
 				case (int)DroidPages.VerifyReservation:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.VerifyReservation));
-					ft = this.SupportFragmentManager.BeginTransaction();
-					ft.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
-					ft.Replace(Resource.Id.fragment_container, new VerifyReservationFragment()).Commit();
+					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
+					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
+					fragmentTransaction.Replace(Resource.Id.fragment_container, new VerifyReservationFragment()).Commit();
 					break;
 				case (int)DroidPages.RequestedServices:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.RequestedServices));
-					ft = this.SupportFragmentManager.BeginTransaction();
-					ft.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
-					ft.Replace(Resource.Id.fragment_container, new RequestedServicesFragment()).Commit();
+					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
+					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
+					fragmentTransaction.Replace(Resource.Id.fragment_container, new RequestedServicesFragment()).Commit();
 					break;
 				case (int)DroidPages.RoomServices:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.RoomServices));
-					ft = this.SupportFragmentManager.BeginTransaction();
-					ft.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
-					ft.Replace(Resource.Id.fragment_container, new RoomServicesFragment()).Commit();
+					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
+					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
+					fragmentTransaction.Replace(Resource.Id.fragment_container, new RoomServicesFragment()).Commit();
 					break;
 				case (int)DroidPages.HotelServices:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.HotelServices));
-					ft = this.SupportFragmentManager.BeginTransaction();
-					ft.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
-					ft.Replace(Resource.Id.fragment_container, new HotelServicesFragment()).Commit();
+					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
+					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
+					fragmentTransaction.Replace(Resource.Id.fragment_container, new HotelServicesFragment()).Commit();
 					break;
 				case (int)DroidPages.VerifyPartner:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.VerifyPartner));
-					ft = this.SupportFragmentManager.BeginTransaction();
-					ft.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
-					ft.Replace(Resource.Id.fragment_container, new VerifyPartnerFragment()).Commit();
+					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
+					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
+					fragmentTransaction.Replace(Resource.Id.fragment_container, new VerifyPartnerFragment()).Commit();
 					break;
 				case (int)DroidPages.Administration:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Administration));
-					ft = this.SupportFragmentManager.BeginTransaction();
-					ft.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
-					ft.Replace(Resource.Id.fragment_container, new AdministrationFragment()).Commit();
+					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
+					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
+					fragmentTransaction.Replace(Resource.Id.fragment_container, new AdministrationFragment()).Commit();
 					break;
 			}
 			
@@ -319,7 +319,7 @@ namespace Hotel.Droid.Activities
 			MenuInflater.Inflate(Resource.Menu.menu_main, menu);
 
 			PartnerAdministrationMenuItem = menu.FindItem(Resource.Id.nav_administration);
-			PartnerAdministrationMenuItem.SetVisible(false);
+			PartnerAdministrationMenuItem?.SetVisible(false);
 
 			UpdateMenuForPartner();
 

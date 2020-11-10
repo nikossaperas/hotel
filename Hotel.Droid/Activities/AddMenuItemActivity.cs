@@ -29,6 +29,7 @@ using Encoding = System.Text.Encoding;
 using FileProvider = Android.Support.V4.Content.FileProvider;
 using Observable = System.Reactive.Linq.Observable;
 using Framework.Common;
+using Uri = Android.Net.Uri;
 
 namespace Hotel.Droid.Activities
 {
@@ -36,40 +37,42 @@ namespace Hotel.Droid.Activities
 
 	public class AddMenuItemActivity : AbstractActivity
 	{
-		private IDisposable _clickSubmitObservable;
-		private IDisposable _clickTakePhotoObservable;
-		private Button _submitButton;
-		private ProgressBar _submitProgressBar;
-		private SubmitMealMenuItemTask _submitMenuMenuTask;
-	    private TextInputEditText _titleEditText;
-		private TextInputEditText _shortDescriptionEditText;
-		private TextInputEditText _longDescriptionEditText;
-		private TextInputEditText _priceEditText;
-		private CheckBox _isAvailableCheckbox;
-		private Spinner _categoriesSpinner;
-		private AppCompatImageView _photoImageView;
-		private ImageButton _takePhotoButton;
-		private GetMealMenuTask _getMenuTask;
-		private MealMenu _mealMenu;
+		private IDisposable clickSubmitObservable;
+		private IDisposable clickTakePhotoObservable;
+		private Button submitButton;
+		private ProgressBar submitProgressBar;
+		private SubmitMealMenuItemTask submitMenuMenuTask;
+		private TextInputEditText titleEditText;
+		private TextInputEditText shortDescriptionEditText;
+		private TextInputEditText longDescriptionEditText;
+		private TextInputEditText priceEditText;
+		private CheckBox isAvailableCheckbox;
+		private Spinner categoriesSpinner;
+		private AppCompatImageView photoImageView;
+		private ImageButton takePhotoButton;
+		private GetMealMenuTask getMenuTask;
+		private MealMenu mealMenu;
 		private static int REQUEST_IMAGE_CAPTURE = 1;
-		private string _currentPhotoPath;
+		private string currentPhotoPath;
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
 			base.OnCreate(savedInstanceState);
 			SetContentView(Resource.Layout.activity_add_menu_item);
 
-			if (this.SupportActionBar != null)
-			{
-				this.SupportActionBar.SetDisplayHomeAsUpEnabled(true);
-				this.SupportActionBar.SetDisplayShowHomeEnabled(true);
+			if (this.SupportActionBar == null)
+				return;
 
-				this.SupportActionBar.SetDisplayShowCustomEnabled(true);
-				this.SupportActionBar.SetDisplayShowTitleEnabled(false);
+			this.SupportActionBar.SetDisplayHomeAsUpEnabled(true);
+			this.SupportActionBar.SetDisplayShowHomeEnabled(true);
 
-				var titleBarView = LayoutInflater.From(this).Inflate(Resource.Layout.activity_title_bar, null);
+			this.SupportActionBar.SetDisplayShowCustomEnabled(true);
+			this.SupportActionBar.SetDisplayShowTitleEnabled(false);
+
+			View titleBarView = LayoutInflater.From(this)?.Inflate(Resource.Layout.activity_title_bar, null);
+
+			if (titleBarView != null)
 				this.SupportActionBar.CustomView = titleBarView;
-			}
 		}
 
 		public override bool OnOptionsItemSelected(IMenuItem item)
@@ -89,32 +92,32 @@ namespace Hotel.Droid.Activities
 		{
 			this.ParentView = FindViewById<RelativeLayout>(Resource.Id.add_menu_item_activity_relative_content);
 
-			this._titleEditText = FindViewById<TextInputEditText>(Resource.Id.add_menu_item_activity_title_edit_text);
-			this._shortDescriptionEditText = FindViewById<TextInputEditText>(Resource.Id.add_menu_item_activity_short_description_edit_text);
-			this._longDescriptionEditText = FindViewById<TextInputEditText>(Resource.Id.add_menu_item_activity_long_description_edit_text);
+			this.titleEditText = FindViewById<TextInputEditText>(Resource.Id.add_menu_item_activity_title_edit_text);
+			this.shortDescriptionEditText = FindViewById<TextInputEditText>(Resource.Id.add_menu_item_activity_short_description_edit_text);
+			this.longDescriptionEditText = FindViewById<TextInputEditText>(Resource.Id.add_menu_item_activity_long_description_edit_text);
 
-			this._priceEditText = FindViewById<TextInputEditText>(Resource.Id.add_menu_item_activity_price_edit_text);
-			this._isAvailableCheckbox = FindViewById<CheckBox>(Resource.Id.add_menu_item_activity_is_available_checkbox);
+			this.priceEditText = FindViewById<TextInputEditText>(Resource.Id.add_menu_item_activity_price_edit_text);
+			this.isAvailableCheckbox = FindViewById<CheckBox>(Resource.Id.add_menu_item_activity_is_available_checkbox);
 
-			this._submitProgressBar = FindViewById<ProgressBar>(Resource.Id.add_menu_item_activity_submit_request_progress);
-			this._submitProgressBar.Visibility = ViewStates.Gone;
+			this.submitProgressBar = FindViewById<ProgressBar>(Resource.Id.add_menu_item_activity_submit_request_progress);
+			this.submitProgressBar.Visibility = ViewStates.Gone;
 
-			this._submitButton = FindViewById<Button>(Resource.Id.add_menu_item_activity_submit_item_button);
+			this.submitButton = FindViewById<Button>(Resource.Id.add_menu_item_activity_submit_item_button);
 
-			this._photoImageView = FindViewById<AppCompatImageView>(Resource.Id.add_menu_item_activity_photo);
+			this.photoImageView = FindViewById<AppCompatImageView>(Resource.Id.add_menu_item_activity_photo);
 
 			if (this.SupportActionBar != null)
 				this.SupportActionBar.CustomView.FindViewById<TextView>(Resource.Id.activity_title_bar_textview).Text = "Add Menu Item";
 
-			if (string.IsNullOrWhiteSpace(this._currentPhotoPath))
-				this._currentPhotoPath = this.Intent.GetStringExtra("CurrentPhotoPath");
+			if (string.IsNullOrWhiteSpace(this.currentPhotoPath))
+				this.currentPhotoPath = this.Intent.GetStringExtra("CurrentPhotoPath");
 
-			this._takePhotoButton = FindViewById<ImageButton>(Resource.Id.add_menu_item_activity_photo_button);
+			this.takePhotoButton = FindViewById<ImageButton>(Resource.Id.add_menu_item_activity_photo_button);
 
-			_clickSubmitObservable?.Dispose();
-			_clickSubmitObservable = Observable.FromEventPattern(
-					handler => this._submitButton.Click += handler,
-					handler => this._submitButton.Click -= handler)
+			clickSubmitObservable?.Dispose();
+			clickSubmitObservable = Observable.FromEventPattern(
+					handler => this.submitButton.Click += handler,
+					handler => this.submitButton.Click -= handler)
 				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
 				.SelectMany(x => x.Take(1))
 				.SubscribeOn(TaskPoolScheduler.Default)
@@ -125,10 +128,10 @@ namespace Hotel.Droid.Activities
 						SubmitNewMenuItem();
 					});
 
-			_clickTakePhotoObservable?.Dispose();
-			_clickTakePhotoObservable = Observable.FromEventPattern(
-					handler => this._takePhotoButton.Click += handler,
-					handler => this._takePhotoButton.Click -= handler)
+			clickTakePhotoObservable?.Dispose();
+			clickTakePhotoObservable = Observable.FromEventPattern(
+					handler => this.takePhotoButton.Click += handler,
+					handler => this.takePhotoButton.Click -= handler)
 				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
 				.SelectMany(x => x.Take(1))
 				.Select(x => Observable.FromAsync(async () => { await TakePhoto(); }))
@@ -137,21 +140,21 @@ namespace Hotel.Droid.Activities
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe();
 
-			this._categoriesSpinner = FindViewById<Spinner>(Resource.Id.add_menu_item_activity_categories_spinner);
-			if (this._categoriesSpinner.Adapter == null)
-				this._categoriesSpinner.Adapter = new ArrayAdapter(this, Android.Resource.Layout.SimpleSpinnerDropDownItem, new List<string> { "Categories" });
+			this.categoriesSpinner = FindViewById<Spinner>(Resource.Id.add_menu_item_activity_categories_spinner);
+			if (this.categoriesSpinner.Adapter == null)
+				this.categoriesSpinner.Adapter = new ArrayAdapter(this, Android.Resource.Layout.SimpleSpinnerDropDownItem, new List<string> { "Categories" });
 
 			//Make an Async call to get the model from the server
-			if (this._getMenuTask == null || this._getMenuTask.GetStatus() == AsyncTask.Status.Finished)
+			if (this.getMenuTask == null || this.getMenuTask.GetStatus() == AsyncTask.Status.Finished)
 			{
-				this._getMenuTask = new GetMealMenuTask(this);
-				this._getMenuTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+				this.getMenuTask = new GetMealMenuTask(this);
+				this.getMenuTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 			}
 		}
 
 		private async Task TakePhoto()
 		{
-			var cameraStatus = await Permissions.CheckStatusAsync<Permissions.Camera>();
+			PermissionStatus cameraStatus = await Permissions.CheckStatusAsync<Permissions.Camera>();
 			if (cameraStatus != PermissionStatus.Granted)
 			{
 				cameraStatus = await Permissions.RequestAsync<Permissions.Camera>();
@@ -160,7 +163,7 @@ namespace Hotel.Droid.Activities
 			if (cameraStatus != PermissionStatus.Granted)
 				return;
 
-			var storageStatus = await Permissions.CheckStatusAsync<Permissions.StorageWrite>();
+			PermissionStatus storageStatus = await Permissions.CheckStatusAsync<Permissions.StorageWrite>();
 
 			if (storageStatus != PermissionStatus.Granted)
 			{
@@ -217,8 +220,8 @@ namespace Hotel.Droid.Activities
 			//	.FadeAnimation(true)
 			//	.Into(this.PhotoImageView);
 
-			Bitmap image = BitmapFactory.DecodeFile(this._currentPhotoPath);
-			this._photoImageView.SetImageBitmap(image);
+			Bitmap image = BitmapFactory.DecodeFile(this.currentPhotoPath);
+			this.photoImageView.SetImageBitmap(image);
 
 			BroadcastNewImageCreation();
 		}
@@ -235,7 +238,7 @@ namespace Hotel.Droid.Activities
 				storageDir      /* directory */
 			);
 
-			this._currentPhotoPath = image.AbsolutePath;
+			this.currentPhotoPath = image.AbsolutePath;
 
 			return image;
 		}
@@ -245,8 +248,8 @@ namespace Hotel.Droid.Activities
 			try
 			{
 				Intent mediaScanIntent = new Intent(Intent.ActionMediaScannerScanFile);
-				Java.IO.File file = new Java.IO.File(_currentPhotoPath);
-				var contentUri = Android.Net.Uri.FromFile(file);
+				Java.IO.File file = new Java.IO.File(currentPhotoPath);
+				Uri contentUri = Android.Net.Uri.FromFile(file);
 				mediaScanIntent.SetData(contentUri);
 				this.SendBroadcast(mediaScanIntent);
 			}
@@ -258,17 +261,17 @@ namespace Hotel.Droid.Activities
 
 		public void HandlePostMealItemMenuModel(bool success, string message)
 		{
-			this._submitProgressBar.Visibility = ViewStates.Gone;
+			this.submitProgressBar.Visibility = ViewStates.Gone;
 
 			if (success && string.IsNullOrEmpty(message))
 			{
-				this._titleEditText.Text = string.Empty;
-				this._shortDescriptionEditText.Text = string.Empty;
-				this._longDescriptionEditText.Text = string.Empty;
-				this._isAvailableCheckbox.Checked = false;
-				this._priceEditText.Text = string.Empty;
-				this._photoImageView.SetImageBitmap(null);
-				this._categoriesSpinner.SetSelection(0);
+				this.titleEditText.Text = string.Empty;
+				this.shortDescriptionEditText.Text = string.Empty;
+				this.longDescriptionEditText.Text = string.Empty;
+				this.isAvailableCheckbox.Checked = false;
+				this.priceEditText.Text = string.Empty;
+				this.photoImageView.SetImageBitmap(null);
+				this.categoriesSpinner.SetSelection(0);
 
 				UIHelper.ShowSnackBar(this, "New menu item added!", Snackbar.LengthLong);
 			}
@@ -286,70 +289,71 @@ namespace Hotel.Droid.Activities
 			}
 			else
 			{
-				this._mealMenu = mealMenu;
+				this.mealMenu = mealMenu;
 
-				var categories = mealMenu.ToMealMenuItemFlatModels().Where(menuItem => menuItem.IsCategory).OrderBy(category => category.CategoryOrder).Select(category => category.Title).ToList();
-				if (this._categoriesSpinner.Adapter is ArrayAdapter arrayAdapter)
+				List<string> categories = mealMenu.ToMealMenuItemFlatModels().Where(menuItem => menuItem.IsCategory).OrderBy(category => category.CategoryOrder).Select(category => category.Title).ToList();
+				if (this.categoriesSpinner.Adapter is ArrayAdapter arrayAdapter)
 				{
 					arrayAdapter.Clear();
 					arrayAdapter.Add("Categories");
 					arrayAdapter.AddAll(categories);
-					this._categoriesSpinner.Adapter = arrayAdapter;
+					this.categoriesSpinner.Adapter = arrayAdapter;
 				}
 				else
 				{
-					var allCategories = new List<string> { "Categories" };
+					List<string> allCategories = new List<string> { "Categories" };
 					allCategories.AddRange(categories);
-					var newArrayAdapter = new ArrayAdapter(this, Android.Resource.Layout.SimpleSpinnerDropDownItem, allCategories);
-					this._categoriesSpinner.Adapter = newArrayAdapter;
+					ArrayAdapter newArrayAdapter = new ArrayAdapter(this, Android.Resource.Layout.SimpleSpinnerDropDownItem, allCategories);
+					this.categoriesSpinner.Adapter = newArrayAdapter;
 				}
 
-				var selectedCategory = this.Intent.GetIntExtra("SelectedMealMenuCategory", 0);
-				this._categoriesSpinner.SetSelection(selectedCategory);
+				int? selectedCategory = this.Intent?.GetIntExtra("SelectedMealMenuCategory", 0);
+				if (selectedCategory != null)
+					this.categoriesSpinner.SetSelection((int)selectedCategory);
 
-				if (this._categoriesSpinner.OnItemSelectedListener == null)
-					this._categoriesSpinner.OnItemSelectedListener = new SpinnerSelectedListener(this);
+				if (this.categoriesSpinner.OnItemSelectedListener == null)
+					this.categoriesSpinner.OnItemSelectedListener = new SpinnerSelectedListener(this);
 
 			}
 		}
 
 		protected override void OnSaveInstanceState(Bundle outState)
 		{
-			var existingExtras = this.Intent.Extras ?? new Bundle();
-			existingExtras.PutInt("SelectedMealMenuCategory", this._categoriesSpinner.SelectedItemPosition);
-			existingExtras.PutInt("CurrentPhotoPath", this._categoriesSpinner.SelectedItemPosition);
-			this.Intent.PutExtras(existingExtras);
+			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
+			existingExtras.PutInt("SelectedMealMenuCategory", this.categoriesSpinner.SelectedItemPosition);
+			existingExtras.PutInt("CurrentPhotoPath", this.categoriesSpinner.SelectedItemPosition);
+			this.Intent?.PutExtras(existingExtras);
 			base.OnSaveInstanceState(outState);
 		}
 
 		private void SubmitNewMenuItem()
 		{
-			if (this._categoriesSpinner.SelectedItemPosition == 0 ||
-				string.IsNullOrEmpty(this._titleEditText.Text) ||
-				string.IsNullOrEmpty(this._shortDescriptionEditText.Text) ||
-				string.IsNullOrEmpty(this._longDescriptionEditText.Text) ||
-				string.IsNullOrEmpty(this._priceEditText.Text) ||
-				!Regex.Match(this._priceEditText.Text, @"^[0-9]+(\.[0-9]+)?$").Success)
+			if (this.categoriesSpinner.SelectedItemPosition == 0 ||
+				string.IsNullOrEmpty(this.titleEditText.Text) ||
+				string.IsNullOrEmpty(this.shortDescriptionEditText.Text) ||
+				string.IsNullOrEmpty(this.longDescriptionEditText.Text) ||
+				string.IsNullOrEmpty(this.priceEditText.Text) ||
+				!Regex.Match(this.priceEditText.Text, @"^[0-9]+(\.[0-9]+)?$").Success)
 			{
 				UIHelper.ShowSnackBar(this, "Please provide valid information for all fields", Snackbar.LengthLong);
 				return;
 			}
 
-			var newItemModel = new MealMenuItemModel
+			MealMenuItemModel newItemModel = new MealMenuItemModel
 			{
-				Title = this._titleEditText.Text,
-				ShortDescription = this._shortDescriptionEditText.Text,
-				LongDescription = this._longDescriptionEditText.Text,
+				Title = this.titleEditText.Text,
+				ShortDescription = this.shortDescriptionEditText.Text,
+				LongDescription = this.longDescriptionEditText.Text,
 				Id = Guid.NewGuid().ToString(),
-				Price = this._priceEditText.Text,
-				IsAvailable = this._isAvailableCheckbox.Checked,
-				CategoryId = this._mealMenu.ToMealMenuItemFlatModels().Where(menuItem => menuItem.IsCategory).OrderBy(category => category.CategoryOrder).ElementAt(this._categoriesSpinner.SelectedItemPosition - 1).Id,
-				PhotoPath = this._currentPhotoPath
+				Price = this.priceEditText.Text,
+				IsAvailable = this.isAvailableCheckbox.Checked,
+				CategoryId = this.mealMenu.ToMealMenuItemFlatModels().Where(menuItem => menuItem.IsCategory).OrderBy(category => category.CategoryOrder).ElementAt(this.categoriesSpinner.SelectedItemPosition - 1).Id,
+				PhotoPath = this.currentPhotoPath
 			};
 
-			this._submitProgressBar.Visibility = ViewStates.Visible;
-			this._submitMenuMenuTask = new SubmitMealMenuItemTask(this, newItemModel);
-			this._submitMenuMenuTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+			this.submitProgressBar.Visibility = ViewStates.Visible;
+			this.submitMenuMenuTask = new SubmitMealMenuItemTask(this, newItemModel);
+			this.submitMenuMenuTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
 		protected override void OnStop()
@@ -360,16 +364,16 @@ namespace Hotel.Droid.Activities
 
 		private void DisposeSubscriptions()
 		{
-			_clickSubmitObservable?.Dispose();
-			_clickTakePhotoObservable?.Dispose();
+			clickSubmitObservable?.Dispose();
+			clickTakePhotoObservable?.Dispose();
 
-			if (this._categoriesSpinner.OnItemSelectedListener != null)
-				this._categoriesSpinner.OnItemSelectedListener = null;
+			if (this.categoriesSpinner.OnItemSelectedListener != null)
+				this.categoriesSpinner.OnItemSelectedListener = null;
 
-			this._submitMenuMenuTask?.Cancel(true);
-			this._submitMenuMenuTask = null;
-			this._getMenuTask?.Cancel(true);
-			this._getMenuTask = null;
+			this.submitMenuMenuTask?.Cancel(true);
+			this.submitMenuMenuTask = null;
+			this.getMenuTask?.Cancel(true);
+			this.getMenuTask = null;
 		}
 
 		protected override void OnResume()
@@ -380,17 +384,17 @@ namespace Hotel.Droid.Activities
 
 		public void SpinnerValueSelected(int position)
 		{
-			var existingExtras = this.Intent.Extras ?? new Bundle();
+			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
 			existingExtras.PutInt("SelectedMealMenuCategory", position);
-			this.Intent.PutExtras(existingExtras);
+			this.Intent?.PutExtras(existingExtras);
 		}
 
 		private class SubmitMealMenuItemTask : AsyncTask
 		{
 			private WeakReference<AddMenuItemActivity> _weakActivity;
 			private MealMenuItemModel _mealMenuItemModel;
-			private string _message;
-			private bool _success;
+			private string message;
+			private bool success;
 
 			public SubmitMealMenuItemTask(AddMenuItemActivity activity, MealMenuItemModel itemModel)
 			{
@@ -419,18 +423,18 @@ namespace Hotel.Droid.Activities
 						savebmOptions.InJustDecodeBounds = false;
 
 						Bitmap saveBitmap = BitmapFactory.DecodeFile(this._mealMenuItemModel.PhotoPath, savebmOptions);
-						var rotatedSavebitmap = RotateImageIfRequired(saveBitmap, this._mealMenuItemModel.PhotoPath);
-						var photoBitmap = rotatedSavebitmap ?? saveBitmap;
+						Bitmap rotatedSavebitmap = RotateImageIfRequired(saveBitmap, this._mealMenuItemModel.PhotoPath);
+						Bitmap photoBitmap = rotatedSavebitmap ?? saveBitmap;
 
-						using (var stream = new MemoryStream())
+						using (MemoryStream stream = new MemoryStream())
 						{
 							photoBitmap.Compress(Bitmap.CompressFormat.Jpeg, 100, stream);
-							var bytes = stream.ToArray();
+							byte[] bytes = stream.ToArray();
 							this._mealMenuItemModel.PhotoEncodedString = Convert.ToBase64String(bytes);
 						}
 					}
 
-					var httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+					HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 
 					Func<Task> addTokensToHeader = async () =>
 					{
@@ -439,23 +443,23 @@ namespace Hotel.Droid.Activities
 					};
 					addTokensToHeader().Wait();
 
-					var jsonContent = JsonConvert.SerializeObject(this._mealMenuItemModel);
-					var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+					string jsonContent = JsonConvert.SerializeObject(this._mealMenuItemModel);
+					StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
 
 					Task<HttpResponseMessage> postModelsTask = httpClient.PostAsync(UIHelper.GetPostMealMenuItemUrl(), content);
 
 					Func<Task> postMealMenuModel = async () =>
 					{
-						var resultsResponse = await postModelsTask;
-						var response = resultsResponse.Content.ReadAsStringAsync().Result;
+						HttpResponseMessage resultsResponse = await postModelsTask;
+						string response = resultsResponse.Content.ReadAsStringAsync().Result;
 
 						if (string.Equals(response, "true", StringComparison.OrdinalIgnoreCase))
 						{
-							this._success = true;
+							this.success = true;
 						}
 						else
 						{
-							this._success = false;
+							this.success = false;
 							throw new Exception("False Returned by Server");
 						}
 					};
@@ -466,18 +470,18 @@ namespace Hotel.Droid.Activities
 				{
 					Crashes.TrackError(ex);
 
-					this._weakActivity.TryGetTarget(out var activity);
+					this._weakActivity.TryGetTarget(out AddMenuItemActivity activity);
 					if (activity != null)
 					{
 						//No internet connection
 						if (ex.InnerException is Java.Net.UnknownHostException)
 						{
-							this._message = activity.GetString(Resource.String.no_internet_error);
+							this.message = activity.GetString(Resource.String.no_internet_error);
 						}
 						//Any other error
 						else
 						{
-							this._message = activity.GetString(Resource.String.general_error);
+							this.message = activity.GetString(Resource.String.general_error);
 						}
 					}
 				}
@@ -486,8 +490,8 @@ namespace Hotel.Droid.Activities
 
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
-				this._weakActivity.TryGetTarget(out var activity);
-				activity?.HandlePostMealItemMenuModel(this._success, this._message);
+				this._weakActivity.TryGetTarget(out AddMenuItemActivity activity);
+				activity?.HandlePostMealItemMenuModel(this.success, this.message);
 			}
 
 			private Bitmap RotateImageIfRequired(Bitmap bitmap, string photoPath)
@@ -574,12 +578,12 @@ namespace Hotel.Droid.Activities
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
-				var httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 				Task<HttpResponseMessage> getModelsTask = httpClient.GetAsync(UIHelper.GetMealMenuUrl());
 
 				Func<Task> getMealMenuModel = async () =>
 				{
-					var resultsresponse = await getModelsTask;
+					HttpResponseMessage resultsresponse = await getModelsTask;
 					this._mealMenuModel = JsonConvert.DeserializeObject<MealMenu>(resultsresponse.Content.ReadAsStringAsync().Result);
 				};
 
@@ -589,7 +593,7 @@ namespace Hotel.Droid.Activities
 				}
 				catch (Exception ex)
 				{
-					this._weakActivity.TryGetTarget(out var activity);
+					this._weakActivity.TryGetTarget(out AddMenuItemActivity activity);
 					if (activity != null)
 					{
 						//No internet connection
@@ -609,7 +613,7 @@ namespace Hotel.Droid.Activities
 
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
-				this._weakActivity.TryGetTarget(out var activity);
+				this._weakActivity.TryGetTarget(out AddMenuItemActivity activity);
 				activity?.HandleMealMenu(this._mealMenuModel, this._message);
 			}
 		}

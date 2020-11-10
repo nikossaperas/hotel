@@ -14,11 +14,10 @@ namespace Hotel.Droid.Activities
 
 			SetContentView(Resource.Layout.activity_breakfast_in_bed);
 
-			if (this.SupportActionBar != null)
-			{
-				this.SupportActionBar.SetDisplayHomeAsUpEnabled(true);
-				this.SupportActionBar.SetDisplayShowHomeEnabled(true);
-			}
+			if (this.SupportActionBar == null) return;
+
+			this.SupportActionBar.SetDisplayHomeAsUpEnabled(true);
+			this.SupportActionBar.SetDisplayShowHomeEnabled(true);
 		}
 
 		protected override void OnStop()

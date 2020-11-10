@@ -17,64 +17,77 @@ namespace Hotel.Droid.Activities
 	[Activity(WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class ContactActivity : AbstractActivity
 	{
-		private IDisposable _phoneClickObservable;
-		private IDisposable _mailClickObservable;
+		private IDisposable phoneClickObservable;
+		private IDisposable mailClickObservable;
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
 			base.OnCreate(savedInstanceState);
 			SetContentView(Resource.Layout.activity_contact);
 
-			if (this.SupportActionBar != null)
-			{
-				this.SupportActionBar.SetDisplayHomeAsUpEnabled(true);
-				this.SupportActionBar.SetDisplayShowHomeEnabled(true);
+			if (this.SupportActionBar == null)
+				return;
 
-				this.SupportActionBar.SetDisplayShowCustomEnabled(true);
-				this.SupportActionBar.SetDisplayShowTitleEnabled(false);
+			this.SupportActionBar.SetDisplayHomeAsUpEnabled(true);
+			this.SupportActionBar.SetDisplayShowHomeEnabled(true);
 
-				var titleBarView = LayoutInflater.From(this).Inflate(Resource.Layout.activity_title_bar, null);
-				titleBarView.FindViewById<TextView>(Resource.Id.activity_title_bar_textview).TextFormatted = UIHelper.GetSpannableWithFontForString(this, Constants.HotelName);
-				this.SupportActionBar.CustomView = titleBarView;
-			}
+			this.SupportActionBar.SetDisplayShowCustomEnabled(true);
+			this.SupportActionBar.SetDisplayShowTitleEnabled(false);
+
+			View titleBarView = LayoutInflater.From(this)?.Inflate(Resource.Layout.activity_title_bar, null);
+			TextView titleBarTextView = titleBarView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
+
+			if (titleBarView == null || titleBarTextView == null)
+				return;
+
+			titleBarTextView.TextFormatted = UIHelper.GetSpannableWithFontForString(this, Constants.HotelName);
+			this.SupportActionBar.CustomView = titleBarView;
 		}
 
 		public void Init()
 		{
-			var phoneConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.contact_phone_constraint);
-			var mailConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.contact_mail_constraint);
+			ConstraintLayout phoneConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.contact_phone_constraint);
+			
+			if (phoneConstraint != null)
+			{
+				this.phoneClickObservable?.Dispose();
 
-			this._phoneClickObservable?.Dispose();
+				this.phoneClickObservable = Observable.FromEventPattern(
+						handler => phoneConstraint.Click += handler,
+						handler => phoneConstraint.Click -= handler)
+					.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+					.SelectMany(x => x.Take(1))
+					.SubscribeOn(TaskPoolScheduler.Default)
+					.ObserveOn(SynchronizationContext.Current)
+					.Subscribe(onNext: (obj) =>
+					{
+						Intent i = new Intent(Intent.ActionDial, Android.Net.Uri.Parse("tel:" + Constants.ContactPhone));
+						StartActivity(i);
+					});
 
-			this._phoneClickObservable = Observable.FromEventPattern(
-					handler => phoneConstraint.Click += handler,
-					handler => phoneConstraint.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					Intent i = new Intent(Intent.ActionDial, Android.Net.Uri.Parse("tel:" + "+306942487224"));
-					StartActivity(i);
-				});
+			}
 
-			this._mailClickObservable?.Dispose();
+			ConstraintLayout mailConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.contact_mail_constraint);
 
-			this._mailClickObservable = Observable.FromEventPattern(
-					handler => mailConstraint.Click += handler,
-					handler => mailConstraint.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					Intent emailIntent = new Intent(Intent.ActionSendto, Android.Net.Uri.FromParts("mailto", Constants.MailTo, null));
-					emailIntent.PutExtra(Intent.ExtraSubject, "Subject");
-					emailIntent.PutExtra(Intent.ExtraText, "Body");
-					StartActivity(Intent.CreateChooser(emailIntent, "Send email..."));
-				});
+			if (mailConstraint != null)
+			{
+				this.mailClickObservable?.Dispose();
+
+				this.mailClickObservable = Observable.FromEventPattern(
+						handler => mailConstraint.Click += handler,
+						handler => mailConstraint.Click -= handler)
+					.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+					.SelectMany(x => x.Take(1))
+					.SubscribeOn(TaskPoolScheduler.Default)
+					.ObserveOn(SynchronizationContext.Current)
+					.Subscribe(onNext: (obj) =>
+					{
+						Intent emailIntent = new Intent(Intent.ActionSendto, Android.Net.Uri.FromParts("mailto", Constants.MailTo, null));
+						emailIntent.PutExtra(Intent.ExtraSubject, "Subject");
+						emailIntent.PutExtra(Intent.ExtraText, "Body");
+						StartActivity(Intent.CreateChooser(emailIntent, "Send email..."));
+					});
+			}
 		}
 
 		protected override void OnResume()
@@ -85,8 +98,8 @@ namespace Hotel.Droid.Activities
 
 		public void DisposeSubscriptions()
 		{
-			this._phoneClickObservable?.Dispose();
-			this._mailClickObservable?.Dispose();
+			this.phoneClickObservable?.Dispose();
+			this.mailClickObservable?.Dispose();
 		}
 
 		protected override void OnStop()

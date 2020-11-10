@@ -236,4 +236,22 @@
   <string name="DeliverBaggage">
     Please deliver my baggage at:
   </string>
+  <string name="DoNotDisturbRequest">
+    Do not Disturb
+  </string>
+  <string name="DoNotDisturb">
+    Please do not disturb me until:
+  </string>
+  <string name="EarlyCheckInRequest">
+    Early Check In
+  </string>
+  <string name="EarlyCheckIn">
+    Early Check In
+  </string>
+  <string name="LateCheckOutRequest">
+    I would like to check in early, at:
+  </string>
+  <string name="LateCheckOut">
+    I would like to check out early, at:
+  </string>
 </resources>

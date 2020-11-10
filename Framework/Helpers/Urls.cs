@@ -6,5 +6,10 @@
 		{
 			return $"https://{Utils.ApplicationDomain}/UpdateStatus/BasicService/{serviceName}Requests/{updateItemKey}/{newStatus}/{installationId}";
 		}
+
+		public static string GetInfosUrl(string infoOptionType)
+		{
+			return "http://ilianthoshouses.com/InfoItems/{infoOptionType}?type=json";
+		}
 	}
 }
