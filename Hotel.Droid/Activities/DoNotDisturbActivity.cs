@@ -10,7 +10,7 @@ using Framework.Helpers;
 namespace Hotel.Droid.Activities
 {
 	[Activity(ParentActivity = typeof(MainActivity), WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
-	public class DoNotDisturbActivity : ServicesAbstractActivity
+	public class DoNotDisturbActivity : BasicServicesActivity
 	{
 		public override string ServiceRequest => Utils.GetCollectionName(Enums.RoomServices.DoNotDisturb);
 		public override string ServiceTitle => GetString(Resource.String.DoNotDisturbRequest);

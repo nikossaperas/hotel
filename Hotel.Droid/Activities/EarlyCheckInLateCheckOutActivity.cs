@@ -11,7 +11,7 @@ using Framework.Helpers;
 namespace Hotel.Droid.Activities
 {
 	[Activity(ParentActivity = typeof(MainActivity), WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
-	public class EarlyCheckInLateCheckOutActivity : ServicesAbstractActivity
+	public class EarlyCheckInLateCheckOutActivity : BasicServicesActivity
 	{
 		public Enums.HotelServices? SelectedService { get; set; }
 

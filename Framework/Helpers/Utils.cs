@@ -142,5 +142,15 @@ namespace Framework.Helpers
 		{
 			return (decimal.Parse(money, new NumberFormatInfo() {NumberDecimalSeparator = ".", NumberDecimalDigits = 2}));
 		}
+
+		public static bool IsRoomService(string service)
+		{
+			return Enum.TryParse(service, out Enums.RoomServices _);
+		}
+
+		public static bool IsHotelService(string service)
+		{
+			return Enum.TryParse(service, out Enums.HotelServices _);
+		}
 	}
 }

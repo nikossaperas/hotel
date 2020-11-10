@@ -290,4 +290,19 @@
   <string name="ExpiredReservation">
     Services are provided between check in and check out dates
   </string>
+  <string name="MealRequestsMonitor">
+    Meal Requests Monitor
+  </string>
+  <string name="Event">
+    Event
+  </string>
+  <string name="Notification">
+    Notification
+  </string>
+  <string name="BasicServiceStuffNotAvailable">
+    Seems that the hotel staff is not available at this time.Please try again later
+  </string>
+  <string name="BasicServiceRequestCancelOption">
+    passed and the hotel staff is not responding. You can wait a little longer or cancel you request
+  </string>
 </resources>

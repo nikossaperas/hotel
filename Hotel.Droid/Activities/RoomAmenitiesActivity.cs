@@ -12,101 +12,108 @@ using Newtonsoft.Json;
 
 namespace Hotel.Droid.Activities
 {
-    [Activity(WindowSoftInputMode = SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
-    public class RoomAmenitiesActivity : AbstractActivity
-    {
-        private House House;
+	[Activity(WindowSoftInputMode = SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
+	public class RoomAmenitiesActivity : AbstractActivity
+	{
+		private House house;
+		private RecyclerView amenitiesRecyclerView;
 
-        protected override void OnCreate(Bundle savedInstanceState)
-        {
-            base.OnCreate(savedInstanceState);
-            SetContentView(Resource.Layout.activity_amentities);
+		protected override void OnCreate(Bundle savedInstanceState)
+		{
+			base.OnCreate(savedInstanceState);
+			SetContentView(Resource.Layout.activity_amentities);
 
-            if (this.SupportActionBar != null)
-            {
-                this.SupportActionBar.SetDisplayHomeAsUpEnabled(true);
-                this.SupportActionBar.SetDisplayShowHomeEnabled(true);
-                
-                this.SupportActionBar.SetDisplayShowCustomEnabled(true);
-                this.SupportActionBar.SetDisplayShowTitleEnabled(false);
+			if (this.SupportActionBar == null)
+				return;
 
-                var titleBarView = LayoutInflater.From(this).Inflate(Resource.Layout.activity_title_bar, null);
-                this.SupportActionBar.CustomView = titleBarView;
-            }
-        }
+			this.SupportActionBar.SetDisplayHomeAsUpEnabled(true);
+			this.SupportActionBar.SetDisplayShowHomeEnabled(true);
 
-        private List<FlatAmenity> ConvertToFlatAmentities(Ammentities ammentities)
-        {
-            var flatAmetnties = new List<FlatAmenity>();
+			this.SupportActionBar.SetDisplayShowCustomEnabled(true);
+			this.SupportActionBar.SetDisplayShowTitleEnabled(false);
 
-            foreach (var group in ammentities.Groups)
-            {
-                flatAmetnties.Add(new FlatAmenity { Title = group.Title, Type = FlatAmenityType.GroupHeader });
-                foreach (var section in group.Sections)
-                {
-                    flatAmetnties.Add(new FlatAmenity { Title = section.Title, Text = section.Text, Type = FlatAmenityType.GroupItem });
-                }
-            }
-            return flatAmetnties;
-        }
+			View titleBarView = LayoutInflater.From(this)?.Inflate(Resource.Layout.activity_title_bar, null);
+			if (titleBarView != null)
+				this.SupportActionBar.CustomView = titleBarView;
+		}
 
-        private void Init()
-        {
-            if (this.Intent.GetStringExtra("houseModel") != null)
-            {
-                this.House = JsonConvert.DeserializeObject<House>(this.Intent.GetStringExtra("houseModel"));
-            }
-            else
-            {
-                Finish();
-            }
+		private List<FlatAmenity> ConvertToFlatAmenities(Ammentities amenities)
+		{
+			var flatAmenities = new List<FlatAmenity>();
 
-            if (this.SupportActionBar != null)                           
-                this.SupportActionBar.CustomView.FindViewById<TextView>(Resource.Id.activity_title_bar_textview).TextFormatted = UIHelper.GetSpannableWithFontForString(this, DroidUtils.GetHouseName(this.House.Name));                    
-            
-            var amentitiesRecycler = FindViewById<RecyclerView>(Resource.Id.amentities_recyclerView);
-            amentitiesRecycler.SetLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.Vertical, false));
-            if (amentitiesRecycler.GetAdapter() == null)
-            {
-                amentitiesRecycler.SetAdapter(new AmentitiesAdapter(ConvertToFlatAmentities(this.House.Ammentities)));
-            }
-        }
-        private void DisposeSubscriptions()
-        {
+			foreach (var group in amenities.Groups)
+			{
+				flatAmenities.Add(new FlatAmenity { Title = group.Title, Type = FlatAmenityType.GroupHeader });
+				foreach (var section in group.Sections)
+				{
+					flatAmenities.Add(new FlatAmenity { Title = section.Title, Text = section.Text, Type = FlatAmenityType.GroupItem });
+				}
+			}
+			return flatAmenities;
+		}
 
-        }
+		private void Init()
+		{
+			string houseModel = this.Intent?.GetStringExtra("houseModel");
+			if (string.IsNullOrEmpty(houseModel))
+			{
+				Finish();
+			}
+			else
+			{
+				this.house = JsonConvert.DeserializeObject<House>(houseModel);
+			}
 
-        protected override void OnSaveInstanceState(Bundle outState)
-        {
-            var existingExtras = this.Intent.Extras ?? new Bundle();
-            existingExtras.PutString("houseModel", JsonConvert.SerializeObject(this.House));
-            this.Intent.PutExtras(existingExtras);
-            base.OnSaveInstanceState(outState);
-        }
+			this.amenitiesRecyclerView = FindViewById<RecyclerView>(Resource.Id.amentities_recyclerView);
+			if (this.amenitiesRecyclerView == null)
+				return;
 
-        protected override void OnStop()
-        {
-            DisposeSubscriptions();
-            base.OnStop();
-        }
+			this.amenitiesRecyclerView.SetLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.Vertical, false));
+			
+			if (this.amenitiesRecyclerView.GetAdapter() == null)
+				this.amenitiesRecyclerView.SetAdapter(new AmentitiesAdapter(ConvertToFlatAmenities(this.house.Ammentities)));
+			
+			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
+			if (titleBarTextView != null)
+				titleBarTextView.TextFormatted = UIHelper.GetSpannableWithFontForString(this, DroidUtils.GetHouseName(this.house.Name));
 
-        protected override void OnResume()
-        {
-            Init();
-            base.OnResume();
-        }
+		}
+		private void DisposeSubscriptions()
+		{
 
-        public override bool OnOptionsItemSelected(IMenuItem item)
-        {
-            if (item.ItemId == Android.Resource.Id.Home)
-            {
-                OnBackPressed();
-                return true;
-            }
-            else
-            {
-                return base.OnOptionsItemSelected(item);
-            }
-        }
-    }
+		}
+
+		protected override void OnSaveInstanceState(Bundle outState)
+		{
+			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
+			existingExtras.PutString("houseModel", JsonConvert.SerializeObject(this.house));
+			this.Intent?.PutExtras(existingExtras);
+			base.OnSaveInstanceState(outState);
+		}
+
+		protected override void OnStop()
+		{
+			DisposeSubscriptions();
+			base.OnStop();
+		}
+
+		protected override void OnResume()
+		{
+			Init();
+			base.OnResume();
+		}
+
+		public override bool OnOptionsItemSelected(IMenuItem item)
+		{
+			if (item.ItemId == Android.Resource.Id.Home)
+			{
+				OnBackPressed();
+				return true;
+			}
+			else
+			{
+				return base.OnOptionsItemSelected(item);
+			}
+		}
+	}
 }

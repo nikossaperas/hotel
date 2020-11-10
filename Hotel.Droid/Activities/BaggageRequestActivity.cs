@@ -10,7 +10,7 @@ using Framework.Helpers;
 namespace Hotel.Droid.Activities
 {
 	[Activity(ParentActivity = typeof(MainActivity), WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
-	public class BaggageRequestActivity : ServicesAbstractActivity
+	public class BaggageRequestActivity : BasicServicesActivity
 	{
 		public override string ServiceRequest => Utils.GetCollectionName(Enums.HotelServices.Baggage);
 		public override string ServiceTitle => this.GetString(Resource.String.BaggageRequest);

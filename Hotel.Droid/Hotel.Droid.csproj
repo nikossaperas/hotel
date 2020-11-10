@@ -90,7 +90,7 @@
     <Compile Include="Activities\MealRequestsMonitorActivity.cs" />
     <Compile Include="Activities\NotificationActivity.cs" />
     <Compile Include="Activities\RoomAmenitiesActivity.cs" />
-    <Compile Include="Activities\ServicesAbstractActivity.cs" />
+    <Compile Include="Activities\BasicServicesActivity.cs" />
     <Compile Include="Activities\SettingsActivity.cs" />
     <Compile Include="Activities\SplashActivity.cs" />
     <Compile Include="Activities\StripePaymentActivity.cs" />

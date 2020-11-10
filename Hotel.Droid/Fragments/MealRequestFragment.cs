@@ -471,12 +471,12 @@ namespace Hotel.Droid.Fragments
 			public void OnClick(View v)
 			{
 				this.weakFragment.TryGetTarget(out var fragment);
-				if (fragment != null)
+				if (fragment != null && !string.IsNullOrEmpty(v?.Tag?.ToString()))
 				{
 					var id = v.Tag.ToString();
 					var model = fragment.GetMealMenuItemModelCopy(id);
 					var mealRequestItemDetailsActivity = new Intent(fragment.Activity, typeof(MealRequestItemDetailsActivity));
-					mealRequestItemDetailsActivity.PutExtra("ModelJson", JsonConvert.SerializeObject(model));
+					mealRequestItemDetailsActivity.PutExtra("JsonModel", JsonConvert.SerializeObject(model));
 					mealRequestItemDetailsActivity.PutExtra("Quantity", 1);
 					fragment.Activity.StartActivity(mealRequestItemDetailsActivity);
 				}

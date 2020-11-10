@@ -16,5 +16,10 @@
 		{
 			return $"https://{Utils.ApplicationDomain}/SendMealRequestNotificationToPartner/{key}";
 		}
+
+		public static string GetLiteralsUrl()
+		{
+			return $"https://{Utils.ApplicationDomain}/literals/en?type=json";
+		}
 	}
 }

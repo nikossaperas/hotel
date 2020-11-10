@@ -14,8 +14,8 @@ namespace Hotel.Droid.Activities
 
 	public class MealRequestsMonitorActivity : AbstractActivity
 	{
-		private TabLayout TabLayout;
-		private ViewFlipper ViewFlipper;
+		private TabLayout tabLayout;
+		private ViewFlipper viewFlipper;
 		private MealRequestMonitorRequestsFragment mealRequestMonitorRequestsFragment;
 		private MealRequestMonitorMenuFragment mealRequestMonitorMenuFragment;
 
@@ -26,41 +26,48 @@ namespace Hotel.Droid.Activities
 			SetContentView(Resource.Layout.activity_meal_requests_monitor);
 
 			//Keep Screen on
-			Window.AddFlags(WindowManagerFlags.KeepScreenOn);
+			Window?.AddFlags(WindowManagerFlags.KeepScreenOn);
 
-			if (this.SupportActionBar != null)
-			{
-				this.SupportActionBar.SetDisplayHomeAsUpEnabled(true);
-				this.SupportActionBar.SetDisplayShowHomeEnabled(true);
+			if (this.SupportActionBar == null)
+				return;
 
-				this.SupportActionBar.SetDisplayShowCustomEnabled(true);
-				this.SupportActionBar.SetDisplayShowTitleEnabled(false);
+			this.SupportActionBar.SetDisplayHomeAsUpEnabled(true);
+			this.SupportActionBar.SetDisplayShowHomeEnabled(true);
 
-				var titleBarView = LayoutInflater.From(this).Inflate(Resource.Layout.activity_title_bar, null);
-				titleBarView.FindViewById<TextView>(Resource.Id.activity_title_bar_textview).Text = "Meal Requests Monitor";
-				this.SupportActionBar.CustomView = titleBarView;
-			}
+			this.SupportActionBar.SetDisplayShowCustomEnabled(true);
+			this.SupportActionBar.SetDisplayShowTitleEnabled(false);
+
+			View titleBarView = LayoutInflater.From(this)?.Inflate(Resource.Layout.activity_title_bar, null);
+			TextView titleBarTextView = titleBarView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
+
+			if (titleBarView == null || titleBarTextView == null)
+				return;
+
+			titleBarTextView.Text = GetString(Resource.String.MealRequestsMonitor);
+			this.SupportActionBar.CustomView = titleBarView;
 		}
 
 		private void Init()
 		{
 			this.ParentView = this.FindViewById<View>(Resource.Id.activity_meal_requests_monitor_constraint_layout);
+			this.tabLayout = this.FindViewById<TabLayout>(Resource.Id.meal_requests_monitor_tabLayout);
+			this.viewFlipper = this.FindViewById<ViewFlipper>(Resource.Id.meal_requests_monitor_flipper);
 
-			this.TabLayout = this.FindViewById<TabLayout>(Resource.Id.meal_requests_monitor_tabLayout);
+			if (this.ParentView == null || this.tabLayout == null || this.viewFlipper == null)
+				return;
 
-			this.TabLayout.ClearOnTabSelectedListeners();
-			this.TabLayout.AddOnTabSelectedListener(new OnMealRequestMonitorTabSelectedListener(this));
+			this.tabLayout.ClearOnTabSelectedListeners();
+			this.tabLayout.AddOnTabSelectedListener(new OnMealRequestMonitorTabSelectedListener(this));
 
-			this.ViewFlipper = this.FindViewById<ViewFlipper>(Resource.Id.meal_requests_monitor_flipper);
-			var displayedChild = this.Intent.GetIntExtra("MealRequestMonitorDisplayedPage", (int)MealRequestsMonitorPages.MealRequestsPage);
-			this.ViewFlipper.DisplayedChild = displayedChild;
+			int displayedChild = this.Intent?.GetIntExtra("MealRequestMonitorDisplayedPage", (int)MealRequestsMonitorPages.MealRequestsPage) ?? (int)MealRequestsMonitorPages.MealRequestsPage;
+			this.viewFlipper.DisplayedChild = displayedChild;
 		}
 
 		private void DisposeSubscriptions()
 		{
 			this.mealRequestMonitorRequestsFragment?.DisposeSubscriptions();
 			this.mealRequestMonitorMenuFragment?.DisposeSubscriptions();
-			this.TabLayout.ClearOnTabSelectedListeners();
+			this.tabLayout.ClearOnTabSelectedListeners();
 		}
 
 		protected override void OnSaveInstanceState(Bundle outState)
@@ -71,11 +78,11 @@ namespace Hotel.Droid.Activities
 
 		private void SaveCurrentSelectedPage()
 		{
-			var existingExtras = this.Intent.Extras ?? new Bundle();
-			existingExtras.PutInt("MealRequestMonitorDisplayedPage", this.ViewFlipper.DisplayedChild);
-			this.Intent.PutExtras(existingExtras);
+			var existingExtras = this.Intent?.Extras ?? new Bundle();
+			existingExtras.PutInt("MealRequestMonitorDisplayedPage", this.viewFlipper.DisplayedChild);
+			this.Intent?.PutExtras(existingExtras);
 		}
-		
+
 		protected override void OnResume()
 		{
 			Init();
@@ -89,9 +96,9 @@ namespace Hotel.Droid.Activities
 		}
 
 		public void HandleMenuTabSelected(int position)
-		{	
-			this.ViewFlipper.DisplayedChild = position;
-			if (this.ViewFlipper.DisplayedChild == (int)MealRequestsMonitorPages.MealRequestsMenuPage)
+		{
+			this.viewFlipper.DisplayedChild = position;
+			if (this.viewFlipper.DisplayedChild == (int)MealRequestsMonitorPages.MealRequestsMenuPage)
 			{
 				this.mealRequestMonitorRequestsFragment = this.SupportFragmentManager.FindFragmentById(Resource.Id.fragment_meal_requests_monitor_requests) as MealRequestMonitorRequestsFragment;
 				this.mealRequestMonitorRequestsFragment?.DisposeSubscriptions();
@@ -99,7 +106,7 @@ namespace Hotel.Droid.Activities
 				this.mealRequestMonitorMenuFragment = this.SupportFragmentManager.FindFragmentById(Resource.Id.fragment_meal_requests_monitor_menu) as MealRequestMonitorMenuFragment;
 				this.mealRequestMonitorMenuFragment?.Init();
 			}
-			else if(this.ViewFlipper.DisplayedChild == (int)MealRequestsMonitorPages.MealRequestsPage)
+			else if (this.viewFlipper.DisplayedChild == (int)MealRequestsMonitorPages.MealRequestsPage)
 			{
 				this.mealRequestMonitorMenuFragment = this.SupportFragmentManager.FindFragmentById(Resource.Id.fragment_meal_requests_monitor_menu) as MealRequestMonitorMenuFragment;
 				this.mealRequestMonitorMenuFragment?.DisposeSubscriptions();
@@ -107,11 +114,6 @@ namespace Hotel.Droid.Activities
 				this.mealRequestMonitorRequestsFragment = this.SupportFragmentManager.FindFragmentById(Resource.Id.fragment_meal_requests_monitor_requests) as MealRequestMonitorRequestsFragment;
 				this.mealRequestMonitorRequestsFragment?.Init();
 			}
-		}
-
-		public int GetDisplayedChild()
-		{
-			return this.ViewFlipper.DisplayedChild;
 		}
 
 		public override bool OnOptionsItemSelected(IMenuItem item)
