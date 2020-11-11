@@ -36,8 +36,11 @@ using Hotel.Droid.CustomViews;
 using Hotel.Droid.Factories;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.Interfaces;
+using Java.Lang.Reflect;
+using Java.Util;
 using Xamarin.Essentials;
 using Location = Android.Locations.Location;
+using Object = Java.Lang.Object;
 
 namespace Hotel.Droid.Fragments
 {
@@ -126,7 +129,7 @@ namespace Hotel.Droid.Fragments
 			mapFragment = ChildFragmentManager.FindFragmentById(Resource.Id.transfer_request_map_container) as CustomMapFragment;
 			mapFragment.mTouchView?.SetOnTouchListener(new MapTouchListener(this));
 
-			var horizontalScrollview = view.FindViewById<HorizontalScrollView>(Resource.Id.transfer_request_horizontal_scrollView_pager_wrapper);
+			HorizontalScrollView horizontalScrollview = view.FindViewById<HorizontalScrollView>(Resource.Id.transfer_request_horizontal_scrollView_pager_wrapper);
 			horizontalScrollview.Enabled = false;
 
 			viewPager = view.FindViewById<ViewPager>(Resource.Id.transfer_request_viewpager);
@@ -135,9 +138,9 @@ namespace Hotel.Droid.Fragments
 			//Slowing down the pager scrolling
 			try
 			{
-				var mScroller = Java.Lang.Class.FromType(typeof(ViewPager)).GetDeclaredField("mScroller");
+				Field mScroller = Java.Lang.Class.FromType(typeof(ViewPager)).GetDeclaredField("mScroller");
 				mScroller.Accessible = true;
-				var scroller = new FixedSpeedScroller(this.Context, new DecelerateInterpolator());
+				FixedSpeedScroller scroller = new FixedSpeedScroller(this.Context, new DecelerateInterpolator());
 				mScroller.Set(viewPager, scroller);
 			}
 			catch (Exception)
@@ -204,31 +207,31 @@ namespace Hotel.Droid.Fragments
 
 		private void EnableProgressBar()
 		{
-			var adapter = viewPager.Adapter as TransferRequestPagerAdapter;
+			TransferRequestPagerAdapter adapter = viewPager.Adapter as TransferRequestPagerAdapter;
 			adapter.EnableProrgessBar((int)this.currentMode);
 		}
 
 		private void DisableProgressBar()
 		{
-			var adapter = viewPager.Adapter as TransferRequestPagerAdapter;
+			TransferRequestPagerAdapter adapter = viewPager.Adapter as TransferRequestPagerAdapter;
 			adapter.DisableProrgessBar((int)this.currentMode);
 		}
 
 		private void DisableButton()
 		{
-			var adapter = viewPager.Adapter as TransferRequestPagerAdapter;
+			TransferRequestPagerAdapter adapter = viewPager.Adapter as TransferRequestPagerAdapter;
 			adapter.DisableButton((int)this.currentMode);
 		}
 
 		private void EnableButton()
 		{
-			var adapter = viewPager.Adapter as TransferRequestPagerAdapter;
+			TransferRequestPagerAdapter adapter = viewPager.Adapter as TransferRequestPagerAdapter;
 			adapter.EnableButton((int)this.currentMode);
 		}
 
 		private void SetText(string text, string text2 = null, string text3 = null)
 		{
-			var adapter = viewPager.Adapter as TransferRequestPagerAdapter;
+			TransferRequestPagerAdapter adapter = viewPager.Adapter as TransferRequestPagerAdapter;
 			adapter.SetText((int)this.currentMode, text, text2, text3);
 		}
 
@@ -307,7 +310,7 @@ namespace Hotel.Droid.Fragments
 			this.getAddressTask?.Cancel(true);
 
 			//get middle of map and set pick up location
-			var location = new Location("");
+			Location location = new Location("");
 			location.Latitude = mMap.CameraPosition.Target.Latitude;
 			location.Longitude = mMap.CameraPosition.Target.Longitude;
 
@@ -406,8 +409,8 @@ namespace Hotel.Droid.Fragments
 			locationManager?.RequestLocationUpdates(LocationManager.GpsProvider, 0, 0f, gpsLocationListener);
 
 			//Google API-Fused Location API
-			var apiAvailability = GoogleApiAvailability.Instance;
-			var resultCode = apiAvailability.IsGooglePlayServicesAvailable(this.Activity);
+			GoogleApiAvailability apiAvailability = GoogleApiAvailability.Instance;
+			int resultCode = apiAvailability.IsGooglePlayServicesAvailable(this.Activity);
 			if (resultCode == ConnectionResult.Success)
 			{
 				this.fusedLocationProviderClient = LocationServices.GetFusedLocationProviderClient(this.Activity);
@@ -434,7 +437,7 @@ namespace Hotel.Droid.Fragments
 			{
 				this.getAddressTask?.Cancel(true);
 
-				var ilianthosHousesLocation = new Location("");
+				Location ilianthosHousesLocation = new Location("");
 				ilianthosHousesLocation.Latitude = ilianthosHousesLatLong.Latitude;
 				ilianthosHousesLocation.Longitude = ilianthosHousesLatLong.Longitude;
 				this.getAddressTask = new GetAddressTask(this, ilianthosHousesLocation);
@@ -599,7 +602,7 @@ namespace Hotel.Droid.Fragments
 			LatLng setLatLng = new LatLng(location.Latitude, location.Longitude);
 
 			//Determine if they go back home
-			var finalAddress = address;
+			string finalAddress = address;
 
 			if (string.IsNullOrEmpty(finalAddress))
 			{
@@ -706,7 +709,7 @@ namespace Hotel.Droid.Fragments
 			ilianthosHousesCheckbox.Visibility = ViewStates.Visible;
 			backToPickUpLocation.Visibility = ViewStates.Visible;
 
-			var previousMode = currentMode;
+			Enums.TransferRequestMode previousMode = currentMode;
 
 			currentMode = Enums.TransferRequestMode.Destination;
 			viewPager.CurrentItem = (int)currentMode;
@@ -738,16 +741,16 @@ namespace Hotel.Droid.Fragments
 			viewPager.CurrentItem = (int)currentMode;
 
 			//Evaluate the Cost!
-			var DestinationLocation = new Location("");
+			Location DestinationLocation = new Location("");
 			DestinationLocation.Latitude = this.DestinationLatLong.Latitude;
 			DestinationLocation.Longitude = this.DestinationLatLong.Longitude;
 
-			var PickUpLocation = new Location("");
+			Location PickUpLocation = new Location("");
 			PickUpLocation.Latitude = this.PickUpLatLong.Latitude;
 			PickUpLocation.Longitude = this.PickUpLatLong.Longitude;
 
-			var distanceInMetres = (int)DestinationLocation.DistanceTo(PickUpLocation);
-			var distanceInKm = (distanceInMetres * 0.001);
+			int distanceInMetres = (int)DestinationLocation.DistanceTo(PickUpLocation);
+			double distanceInKm = (distanceInMetres * 0.001);
 			this.TransferRequestCost = ((int)(distanceInKm * 3)).ToString();//Charge: 3 Euro per km
 
 			EnableButton();
@@ -863,9 +866,9 @@ namespace Hotel.Droid.Fragments
 
 		private void RequestTransfer()
 		{
-			var appCenterInstallId = (this.Activity.Application as HotelApplication).InstallationId;
+			string appCenterInstallId = (this.Activity.Application as HotelApplication).InstallationId;
 
-			var total = $"{decimal.Parse(this.TransferRequestCost):0.00}";
+			string total = $"{decimal.Parse(this.TransferRequestCost):0.00}";
 
 			this.TransferRequest = TransferRequestModelsFactory.NewTransferRequest(appCenterInstallId, this.PickUpLatLong, this.DestinationLatLong,total, this.PickUpAddress, this.DestinationAddress, null);
 
@@ -875,11 +878,11 @@ namespace Hotel.Droid.Fragments
 
 		private void RequestRoute()
 		{
-			var pickUpLocation = new Location("");
+			Location pickUpLocation = new Location("");
 			pickUpLocation.Latitude = this.PickUpLatLong.Latitude;
 			pickUpLocation.Longitude = this.PickUpLatLong.Longitude;
 
-			var destinationLocation = new Location("");
+			Location destinationLocation = new Location("");
 			destinationLocation.Latitude = this.DestinationLatLong.Latitude;
 			destinationLocation.Longitude = this.DestinationLatLong.Longitude;
 
@@ -896,7 +899,7 @@ namespace Hotel.Droid.Fragments
 
 			if (FirebaseCheckForInProgressTransferRequestsQuery == null)
 			{
-				var installationId = (this.Activity.Application as HotelApplication).InstallationId;
+				string installationId = (this.Activity.Application as HotelApplication).InstallationId;
 
 				FirebaseCheckForInProgressTransferRequestsQuery = ServicesProvider.FirebaseClient.Instance
 										.GetReference("TransferRequests")
@@ -986,7 +989,7 @@ namespace Hotel.Droid.Fragments
 		private void HandleFirebaseTransferResponse(string key)
 		{
 			//Send Notification to Transfer Request Partner
-			var notificationTask = new PostTransferRequestNotificationTask(key);
+			PostTransferRequestNotificationTask notificationTask = new PostTransferRequestNotificationTask(key);
 			notificationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 
 			CreateTransferRequestSubscription(key);
@@ -1009,7 +1012,7 @@ namespace Hotel.Droid.Fragments
 
 		private void HandleTransferRequestStatusChange(string status, string key)
 		{
-			var transferRequestModel = TransferRequestModelsFactory.FromFirebaseObject(status, key);
+			TransferRequest transferRequestModel = TransferRequestModelsFactory.FromFirebaseObject(status, key);
 
 			this.TransferRequest.Status = transferRequestModel.Status;
 
@@ -1029,9 +1032,9 @@ namespace Hotel.Droid.Fragments
 			//Pressed Ok! when the driver accepted the request
 			if (action == Enums.TransferRequestStatus.Accepted)
 			{
-				var currentFirebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+				string currentFirebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
 
-				var paymentActivityIntent = new Intent(Application.Context, typeof(StripePaymentActivity));
+				Intent paymentActivityIntent = new Intent(Application.Context, typeof(StripePaymentActivity));
 
 				paymentActivityIntent.PutExtra("RequestKey", this.TransferRequest.Key);
 				paymentActivityIntent.PutExtra("RequestType", Enums.PaymentType.TransferRequests.ToString());
@@ -1048,7 +1051,7 @@ namespace Hotel.Droid.Fragments
 				//Update the status of the transfer request to canceled
 				if (!string.IsNullOrEmpty(this.TransferRequest.Key))
 				{
-					var cancelRequestTransferTask = new FirebaseTransferRequestUpdateStatusTask(this.TransferRequest.Key, (this.Activity.Application as HotelApplication).InstallationId, Enums.TransferRequestStatus.UserCanceled);
+					FirebaseTransferRequestUpdateStatusTask cancelRequestTransferTask = new FirebaseTransferRequestUpdateStatusTask(this.TransferRequest.Key, (this.Activity.Application as HotelApplication).InstallationId, Enums.TransferRequestStatus.UserCanceled);
 					cancelRequestTransferTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 				}
 
@@ -1065,7 +1068,7 @@ namespace Hotel.Droid.Fragments
 			}
 			else if (action == Enums.TransferRequestStatus.InProgress)
 			{
-				var transferInProgressClientActivity = new Intent(this.Context, typeof(TransferInProgressClientActivity));
+				Intent transferInProgressClientActivity = new Intent(this.Context, typeof(TransferInProgressClientActivity));
 				StartActivity(transferInProgressClientActivity);
 			}
 
@@ -1085,13 +1088,13 @@ namespace Hotel.Droid.Fragments
 				if (ex is TimeoutException)
 				{
 					this.TransferRequestNoDriverResponseEllapsedTime += 15;
-					var minutes = (TimeSpan.FromSeconds(this.TransferRequestNoDriverResponseEllapsedTime)).Minutes;
+					int minutes = (TimeSpan.FromSeconds(this.TransferRequestNoDriverResponseEllapsedTime)).Minutes;
 
-					var keepwaiting = minutes < 3;
+					bool keepwaiting = minutes < 3;
 
 					Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
 					{
-						var minutesString = string.Empty;
+						string minutesString = string.Empty;
 
 						if (minutes >= 1)
 						{
@@ -1108,9 +1111,9 @@ namespace Hotel.Droid.Fragments
 
 						if (keepwaiting)
 						{
-							var replacementmessage = !string.IsNullOrEmpty(minutesString) ? $"{minutesString} minute(s)" : $"{this.TransferRequestNoDriverResponseEllapsedTime} seconds";
+							string replacementmessage = !string.IsNullOrEmpty(minutesString) ? $"{minutesString} minute(s)" : $"{this.TransferRequestNoDriverResponseEllapsedTime} seconds";
 
-							var message = "{0} passed and no driver responding. You can wait a little longer or cancel you request.";
+							string message = "{0} passed and no driver responding. You can wait a little longer or cancel you request.";
 
 							if (this.TransferRequestDialog == null)
 							{
@@ -1142,7 +1145,7 @@ namespace Hotel.Droid.Fragments
 
 							this.TransferRequestDialog.SetMessageAndResetAnimation("Seems that no driver is available at this time.Please try again later.");
 
-							var positiveButton = this.TransferRequestDialog.GetButton((int)DialogButtonType.Positive);
+							Button positiveButton = this.TransferRequestDialog.GetButton((int)DialogButtonType.Positive);
 							this.TransferRequestDialog.SetButton((int)DialogButtonType.Positive, "OK", new TransferAlertDialogListener(this, Enums.TransferRequestStatus.UserCanceled));
 							if (positiveButton != null)
 							{
@@ -1195,7 +1198,7 @@ namespace Hotel.Droid.Fragments
 					DisposeTransferRequestSubscriptions();
 
 					this.TransferRequestDialog.SetMessageAndAnimation("Driver Accepted your request! \n Press OK!", cancelAnimation: true);
-					var positiveButton = this.TransferRequestDialog.GetButton((int)DialogButtonType.Positive);
+					Button positiveButton = this.TransferRequestDialog.GetButton((int)DialogButtonType.Positive);
 					this.TransferRequestDialog.SetButton((int)DialogButtonType.Positive, "OK!", new TransferAlertDialogListener(this, Enums.TransferRequestStatus.Accepted));
 					if (positiveButton != null)
 					{
@@ -1214,7 +1217,7 @@ namespace Hotel.Droid.Fragments
 
 					this.TransferRequestDialog.SetMessageAndAnimation("Driver Declined your request", cancelAnimation: true);
 					this.TransferRequestDialog.SetButton((int)DialogButtonType.Positive, "OK", new TransferAlertDialogListener(this, Enums.TransferRequestStatus.Declined));
-					var positiveButton = this.TransferRequestDialog.GetButton((int)DialogButtonType.Positive);
+					Button positiveButton = this.TransferRequestDialog.GetButton((int)DialogButtonType.Positive);
 					if (positiveButton != null)
 					{
 						positiveButton.Text = "OK";
@@ -1233,7 +1236,7 @@ namespace Hotel.Droid.Fragments
 			//Update the status of the service request to canceled
 			if (!string.IsNullOrEmpty(this.TransferRequest?.Key))
 			{
-				var cancelRequestTransferTask = new FirebaseTransferRequestUpdateStatusTask(this.TransferRequest.Key, (this.Activity.Application as HotelApplication)?.InstallationId, Enums.TransferRequestStatus.UserCanceled);
+				FirebaseTransferRequestUpdateStatusTask cancelRequestTransferTask = new FirebaseTransferRequestUpdateStatusTask(this.TransferRequest.Key, (this.Activity.Application as HotelApplication)?.InstallationId, Enums.TransferRequestStatus.UserCanceled);
 				cancelRequestTransferTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 			}
 		}
@@ -1312,7 +1315,7 @@ namespace Hotel.Droid.Fragments
 
 			public void OnClick(View v)
 			{
-				this.weekTransferRequestFragment.TryGetTarget(out var transferRequestFragment);
+				this.weekTransferRequestFragment.TryGetTarget(out TransferRequestFragment transferRequestFragment);
 				transferRequestFragment?.OnBackClicked();
 
 			}
@@ -1329,7 +1332,7 @@ namespace Hotel.Droid.Fragments
 
 			public void OnClick(View v)
 			{
-				this.weekTransferRequestFragment.TryGetTarget(out var transferRequestFragment);
+				this.weekTransferRequestFragment.TryGetTarget(out TransferRequestFragment transferRequestFragment);
 				transferRequestFragment?.OnButtonClicked();
 			}
 		}
@@ -1348,18 +1351,18 @@ namespace Hotel.Droid.Fragments
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
-				this.weekTransferRequestFragment.TryGetTarget(out var transferRequestFragment);
+				this.weekTransferRequestFragment.TryGetTarget(out TransferRequestFragment transferRequestFragment);
 				if (transferRequestFragment != null && location != null)
 				{
 					Func<Task> getAddress = async () =>
 					{
 						try
 						{
-							var addresses = await Xamarin.Essentials.Geocoding.GetPlacemarksAsync(this.location.Latitude, this.location.Longitude);
-							var mostProbableAddress = addresses?.FirstOrDefault();
+							IEnumerable<Placemark> addresses = await Xamarin.Essentials.Geocoding.GetPlacemarksAsync(this.location.Latitude, this.location.Longitude);
+							Placemark mostProbableAddress = addresses?.FirstOrDefault();
 							if (mostProbableAddress != null)
 							{
-								var firstPart = mostProbableAddress.Thoroughfare == mostProbableAddress.FeatureName ?
+								string firstPart = mostProbableAddress.Thoroughfare == mostProbableAddress.FeatureName ?
 									mostProbableAddress.Thoroughfare
 									: $"{mostProbableAddress.Thoroughfare} {mostProbableAddress.FeatureName}";
 
@@ -1380,7 +1383,7 @@ namespace Hotel.Droid.Fragments
 
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
-				this.weekTransferRequestFragment.TryGetTarget(out var transferRequestFragment);
+				this.weekTransferRequestFragment.TryGetTarget(out TransferRequestFragment transferRequestFragment);
 				transferRequestFragment?.HandleLocationAndAddress(this.evaluatedAddress, this.location);
 			}
 		}
@@ -1411,21 +1414,21 @@ namespace Hotel.Droid.Fragments
 
 						Func<Task> getRoutePoints = async () =>
 						{
-							var lat1 = this.pickupLocation.Latitude.ToString();
-							var lon1 = this.pickupLocation.Longitude.ToString();
-							var lat2 = this.destinationLocation.Latitude.ToString();
-							var lon2 = this.destinationLocation.Longitude.ToString();
+							string lat1 = this.pickupLocation.Latitude.ToString();
+							string lon1 = this.pickupLocation.Longitude.ToString();
+							string lat2 = this.destinationLocation.Latitude.ToString();
+							string lon2 = this.destinationLocation.Longitude.ToString();
 
 							String url = "https://maps.googleapis.com/maps/api/directions/json?origin=" + lat1 + "," + lon1 + "&destination=" + lat2 + "," + lon2 + "&sensor=false&units=metric" + "&key=AIzaSyDkzGg1PQ62RoYv6WAMvGi1PmNdXqO-99Q";
 
-							var httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+							HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 							Task<HttpResponseMessage> getRoutesTask = httpClient.GetAsync(url);
 
-							var resultsresponse = await getRoutesTask;
+							HttpResponseMessage resultsresponse = await getRoutesTask;
 
-							var responseString = await resultsresponse.Content.ReadAsStringAsync();
+							string responseString = await resultsresponse.Content.ReadAsStringAsync();
 
-							var responseObject = Newtonsoft.Json.JsonConvert.DeserializeObject<GoogleDirectionsObject>(responseString);
+							GoogleDirectionsObject responseObject = Newtonsoft.Json.JsonConvert.DeserializeObject<GoogleDirectionsObject>(responseString);
 
 							this.routepoints = PolylineDecoder.DecodePolylinePoints(responseObject.routes.First().overview_polyline.points);
 
@@ -1471,7 +1474,7 @@ namespace Hotel.Droid.Fragments
 				{
 					DatabaseReference databaseReference = ServicesProvider.FirebaseClient.Instance.GetReference("TransferRequests").Push();
 
-					var haspmapModel = TransferRequestModelsFactory.ToHashMap(this.transferRequestModel);
+					HashMap haspmapModel = TransferRequestModelsFactory.ToHashMap(this.transferRequestModel);
 
 					string reservationCode = null;
 					string email = string.Empty;
@@ -1487,7 +1490,7 @@ namespace Hotel.Droid.Fragments
 
 					haspmapModel.Put("ReservationCode", reservationCode);
 
-					var userIdentifier = !string.IsNullOrEmpty(roomNumber)
+					string userIdentifier = !string.IsNullOrEmpty(roomNumber)
 						? $"Room Number:{roomNumber} {(string.IsNullOrEmpty(email) ? "" : $" ({email})")}"
 						: $"Email: {email}";
 
@@ -1507,7 +1510,7 @@ namespace Hotel.Droid.Fragments
 
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
-				this.weekTransferRequestFragment.TryGetTarget(out var transferRequestFragment);
+				this.weekTransferRequestFragment.TryGetTarget(out TransferRequestFragment transferRequestFragment);
 				transferRequestFragment?.HandleFirebaseTransferResponse(this.newTransferRequestKey);
 			}
 		}
@@ -1530,7 +1533,7 @@ namespace Hotel.Droid.Fragments
 
 			public void OnDataChange(DataSnapshot snapshot)
 			{
-				this.weakTransferRequestFragment.TryGetTarget(out var transferRequestFragment);
+				this.weakTransferRequestFragment.TryGetTarget(out TransferRequestFragment transferRequestFragment);
 				transferRequestFragment?.HandleTransferRequestStatusChange(snapshot.Value.ToString(), this.key);
 			}
 		}
@@ -1551,33 +1554,33 @@ namespace Hotel.Droid.Fragments
 
 			public void OnDataChange(DataSnapshot snapshot)
 			{
-				this.weakTransferRequestFragment.TryGetTarget(out var transferRequestFragment);
+				this.weakTransferRequestFragment.TryGetTarget(out TransferRequestFragment transferRequestFragment);
 				if (transferRequestFragment != null)
 				{
 					TransferRequest inprogressTransferRequest = null;
 					if (snapshot?.Value != null)
 					{
-						var transferRequestModels = new List<TransferRequest>();
+						List<TransferRequest> transferRequestModels = new List<TransferRequest>();
 						foreach (DataSnapshot childSnapshot in snapshot.Children.ToEnumerable())
 						{
 
-							var destinatinLat = childSnapshot.Child("DestinationLat").Value.ToString();
-							var destinatinLng = childSnapshot.Child("DestinationLng").Value.ToString();
-							var id = childSnapshot.Child("Id").Value.ToString();
-							var installationId = childSnapshot.Child("InstallationId").Value.ToString();
-							var pickUpLat = childSnapshot.Child("PickUpLat").Value.ToString();
-							var pickUpLng = childSnapshot.Child("PickUpLng").Value.ToString();
-							var requestTime = long.Parse(childSnapshot.Child("RequestTime").Value.ToString());
-							var status = childSnapshot.Child("Status").Value.ToString();
-							var scheduleTime = childSnapshot.Child("ScheduleTime").Value.ToString();
-							var reservationCode = childSnapshot.Child("ReservationCode").Value.ToString();
-							var driverInstallationId = childSnapshot.Child("DriverInstallationId").Value.ToString();
-							var pickupAddress = childSnapshot.Child("PickUpAddress").Value.ToString();
-							var destinationAddress = childSnapshot.Child("DestinationAddress").Value.ToString();
-							var total = childSnapshot.Child("Total").Value.ToString();
-							var userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
+							string destinatinLat = childSnapshot.Child("DestinationLat").Value.ToString();
+							string destinatinLng = childSnapshot.Child("DestinationLng").Value.ToString();
+							string id = childSnapshot.Child("Id").Value.ToString();
+							string installationId = childSnapshot.Child("InstallationId").Value.ToString();
+							string pickUpLat = childSnapshot.Child("PickUpLat").Value.ToString();
+							string pickUpLng = childSnapshot.Child("PickUpLng").Value.ToString();
+							long requestTime = long.Parse(childSnapshot.Child("RequestTime").Value.ToString());
+							string status = childSnapshot.Child("Status").Value.ToString();
+							string scheduleTime = childSnapshot.Child("ScheduleTime").Value.ToString();
+							string reservationCode = childSnapshot.Child("ReservationCode").Value.ToString();
+							string driverInstallationId = childSnapshot.Child("DriverInstallationId").Value.ToString();
+							string pickupAddress = childSnapshot.Child("PickUpAddress").Value.ToString();
+							string destinationAddress = childSnapshot.Child("DestinationAddress").Value.ToString();
+							string total = childSnapshot.Child("Total").Value.ToString();
+							string userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
 
-							var model = TransferRequestModelsFactory.FromFirebaseObject(id, installationId, pickUpLat, pickUpLng, destinatinLat, destinatinLng, requestTime, scheduleTime, reservationCode, status, pickupAddress, destinationAddress, total, driverInstallationId, userIdentifier);
+							TransferRequest model = TransferRequestModelsFactory.FromFirebaseObject(id, installationId, pickUpLat, pickUpLng, destinatinLat, destinatinLng, requestTime, scheduleTime, reservationCode, status, pickupAddress, destinationAddress, total, driverInstallationId, userIdentifier);
 							transferRequestModels.Add(model);
 						}
 						inprogressTransferRequest = transferRequestModels.FirstOrDefault();
@@ -1605,7 +1608,7 @@ namespace Hotel.Droid.Fragments
 				try
 				{
 					DatabaseReference itemRef = ServicesProvider.FirebaseClient.Instance.GetReference("TransferRequests").Child(this.key);
-					var updateData = new Dictionary<string, Java.Lang.Object>();
+					Dictionary<string, Object> updateData = new Dictionary<string, Java.Lang.Object>();
 					updateData.Add("Status", (int)this.status);
 					updateData.Add("InstallationId_Status", string.Format("{0}_{1}", this.installationId, (int)this.status));
 					itemRef.UpdateChildren(updateData);
@@ -1632,7 +1635,7 @@ namespace Hotel.Droid.Fragments
 
 			public void OnClick(IDialogInterface dialog, int which)
 			{
-				this.weakTransferRequestFragment.TryGetTarget(out var transferRequestFragment);
+				this.weakTransferRequestFragment.TryGetTarget(out TransferRequestFragment transferRequestFragment);
 				transferRequestFragment?.HandleTransferRequestDialogSelection(this.action);
 			}
 		}
@@ -1650,14 +1653,14 @@ namespace Hotel.Droid.Fragments
 			{
 				try
 				{
-					var httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+					HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 
 					Func<Task> addTokensToHeader = async () =>
 					{
-						var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+						string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
 						httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
 
-						var firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+						string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
 						httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
 					};
 

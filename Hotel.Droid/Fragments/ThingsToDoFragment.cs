@@ -1,6 +1,7 @@
 ﻿using Android.OS;
 using Android.Views;
 using System.Collections.Generic;
+using Android.Support.V4.App;
 using Android.Support.V4.View;
 using Framework.Common;
 using Google.Android.Material.FloatingActionButton;
@@ -26,7 +27,7 @@ namespace Hotel.Droid.Fragments
 		{
 			this.ViewPager = this.View.FindViewById<ParallaxViewPager>(Resource.Id.main_fragment_viewpager);
 
-			var fragments = new List<Android.Support.V4.App.Fragment>
+			List<Fragment> fragments = new List<Android.Support.V4.App.Fragment>
 					{
 						ThingsToDoItemFragment.GetNewInstance(Enums.ThingsToDo.Rizes.ToString()),
 						ThingsToDoItemFragment.GetNewInstance(Enums.ThingsToDo.Vioma.ToString()),
@@ -85,7 +86,7 @@ namespace Hotel.Droid.Fragments
 
 			public void OnClick(View v)
 			{
-				var currentItem = this.ViewPager.CurrentItem;
+				int currentItem = this.ViewPager.CurrentItem;
 				//If we are in the last item go to start
 				if (currentItem == this.MaxItemsCount - 1)
 				{
@@ -94,7 +95,7 @@ namespace Hotel.Droid.Fragments
 				}
 				else
 				{
-					var nextItem = currentItem + 1;
+					int nextItem = currentItem + 1;
 					if (nextItem < this.MaxItemsCount)
 					{
 						this.ViewPager.OverrideDuaration(true);
@@ -137,7 +138,7 @@ namespace Hotel.Droid.Fragments
 					nextFragmentImageView.TranslationX = (-(currentFragmentImageView.Width - positionOffsetPixels) / 2);
 				}
 
-				var currentItem = position;
+				int currentItem = position;
 				//If we are in before the last item show next
 				if (currentItem < this.MaxItemsCount - 1)
 				{

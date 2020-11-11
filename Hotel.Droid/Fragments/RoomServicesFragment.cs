@@ -75,7 +75,7 @@ namespace Hotel.Droid.Fragments
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (obj) =>
 				{
-					var doNotDisturbActivityIntent = new Intent(Application.Context, typeof(DoNotDisturbActivity));
+					Intent doNotDisturbActivityIntent = new Intent(Application.Context, typeof(DoNotDisturbActivity));
 					this.StartActivity(doNotDisturbActivityIntent);
 				});
 
@@ -90,7 +90,7 @@ namespace Hotel.Droid.Fragments
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (obj) =>
 				{
-					var breakfastInBedActivityIntent = new Intent(Application.Context, typeof(BreakfastInBedActivity));
+					Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(BreakfastInBedActivity));
 					this.StartActivity(breakfastInBedActivityIntent);
 				});
 
@@ -106,7 +106,7 @@ namespace Hotel.Droid.Fragments
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (obj) =>
 				{
-					var breakfastInBedActivityIntent = new Intent(Application.Context, typeof(BreakfastInBedActivity));
+					Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(BreakfastInBedActivity));
 					this.StartActivity(breakfastInBedActivityIntent);
 				});
 
@@ -121,7 +121,7 @@ namespace Hotel.Droid.Fragments
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (obj) =>
 				{
-					var breakfastInBedActivityIntent = new Intent(Application.Context, typeof(BreakfastInBedActivity));
+					Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(BreakfastInBedActivity));
 					this.StartActivity(breakfastInBedActivityIntent);
 				});
 
@@ -136,7 +136,7 @@ namespace Hotel.Droid.Fragments
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (obj) =>
 				{
-					var amenitiesActivityIntent = new Intent(Application.Context, typeof(AmenitiesActivity));
+					Intent amenitiesActivityIntent = new Intent(Application.Context, typeof(AmenitiesActivity));
 					this.StartActivity(amenitiesActivityIntent);
 				});
 
@@ -154,7 +154,7 @@ namespace Hotel.Droid.Fragments
 				{
 					ServicesProvider.MealRequestBasket.ClearBasket();
 
-					var mealRequestActivityIntent = new Intent(Application.Context, typeof(MealRequestActivity));
+					Intent mealRequestActivityIntent = new Intent(Application.Context, typeof(MealRequestActivity));
 					this.StartActivity(mealRequestActivityIntent);
 				});
 		}

@@ -60,7 +60,7 @@ namespace Hotel.Droid.Adapters
             }
             else
             {
-                var modelItem = this.MealItemModels[position];
+                MealMenuItemFlatModel modelItem = this.MealItemModels[position];
 
                 if (modelItem.IsCategory && holder is MealRequestCategoryItemViewHolder categoryItemHolder)
                 {
@@ -94,17 +94,17 @@ namespace Hotel.Droid.Adapters
             {
                 case Resource.Layout.holder_meal_request_header_item:
                     {
-                        var headerView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
+                        View headerView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
                         return new MealRequestHeaderViewHolder(headerView);
                     }
                 case Resource.Layout.holder_meal_request_category_item:
                     {
-                        var itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
+                        View itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
                         return new MealRequestCategoryItemViewHolder(itemView);
                     }
                 case Resource.Layout.holder_meal_request_item:
                     {
-                        var itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
+                        View itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
                         return new MealRequestItemViewHolder(itemView, this.ItemClickListener);
                     }
                 default:
@@ -134,7 +134,7 @@ namespace Hotel.Droid.Adapters
             }
             else
             {
-                var modelItem = this.MealItemModels[position];
+                MealMenuItemFlatModel modelItem = this.MealItemModels[position];
                 return modelItem.IsCategory ? Resource.Layout.holder_meal_request_category_item : Resource.Layout.holder_meal_request_item;
             }
         }

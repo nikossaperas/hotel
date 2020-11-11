@@ -37,10 +37,10 @@ namespace Hotel.Droid.Fragments
 		public void Init()
 		{
 
-			var infoExplanatoryText = this.View.FindViewById<TextView>(Resource.Id.fragment_info_explanatory_textview);
+			TextView infoExplanatoryText = this.View.FindViewById<TextView>(Resource.Id.fragment_info_explanatory_textview);
 			infoExplanatoryText.TextFormatted = DroidUtils.FromHtml(GetString(Resource.String.Information));
 
-			var restaurantsConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_restaurants_constraint);
+			ConstraintLayout restaurantsConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_restaurants_constraint);
 
 			restaurantsClickObservable?.Dispose();
 
@@ -57,7 +57,7 @@ namespace Hotel.Droid.Fragments
 				});
 
 
-			var museumsConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_museums_constraint);
+			ConstraintLayout museumsConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_museums_constraint);
 
 			museumsClickObservable?.Dispose();
 
@@ -74,7 +74,7 @@ namespace Hotel.Droid.Fragments
 				});
 
 
-			var souvenirsConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_souvenirsandlocalproducts_constraint);
+			ConstraintLayout souvenirsConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_souvenirsandlocalproducts_constraint);
 
 			souvenirsClickObservable?.Dispose();
 
@@ -91,7 +91,7 @@ namespace Hotel.Droid.Fragments
 				});
 
 
-			var transportationConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_transportation_constraint);
+			ConstraintLayout transportationConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_transportation_constraint);
 
 			transportationClickObservable?.Dispose();
 
@@ -110,7 +110,7 @@ namespace Hotel.Droid.Fragments
 
 		private void GotToInfoActivity(InfoOptions selection)
 		{
-			var infoActivityIntent = new Intent(Application.Context, typeof(InfoTypeActivity));
+			Intent infoActivityIntent = new Intent(Application.Context, typeof(InfoTypeActivity));
 			infoActivityIntent.PutExtra("InfoOption", selection.ToString());
 			this.Activity.StartActivity(infoActivityIntent);
 		}

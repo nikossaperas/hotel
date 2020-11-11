@@ -40,12 +40,12 @@ namespace Api.Services.Notifications
 			// iOS
 			try
 			{
-				var alert = "{\"aps\":{" +
-							"\"content-available\":1," +
-							"\"eventId\":" + id + "," +
-							"\"alert\":\"" + message + "\"}}";
+				string alert = "{\"aps\":{" +
+				               "\"content-available\":1," +
+				               "\"eventId\":" + id + "," +
+				               "\"alert\":\"" + message + "\"}}";
 
-				var iosResult = await this.Hub.SendAppleNativeNotificationAsync(alert, tag);
+				NotificationOutcome iosResult = await this.Hub.SendAppleNativeNotificationAsync(alert, tag);
 
 				if (iosResult != null)
 				{
@@ -64,11 +64,11 @@ namespace Api.Services.Notifications
 			//Android
 			try
 			{
-				var androidNotification = "{\"data\":{" +
-										  "\"eventId\":" + id + "," +
-										  "\"alert\":\"" + message + "\"}}";
+				string androidNotification = "{\"data\":{" +
+				                             "\"eventId\":" + id + "," +
+				                             "\"alert\":\"" + message + "\"}}";
 
-				var androidResult = await this.Hub.SendFcmNativeNotificationAsync(androidNotification, tag);
+				NotificationOutcome androidResult = await this.Hub.SendFcmNativeNotificationAsync(androidNotification, tag);
 				if (androidResult != null)
 				{
 					if (!(androidResult.State == NotificationOutcomeState.Abandoned ||
@@ -95,18 +95,18 @@ namespace Api.Services.Notifications
 			try
 			{
 
-				var alert = "{\"aps\":{" +
-				            "\"content-available\":1," +
-				            "\"eventId\":" + -99 + "," +
-				            "\"data\":\"" + data + "\"," +
-				            "\"alert\":\"" + message + "\"}}";
+				string alert = "{\"aps\":{" +
+				               "\"content-available\":1," +
+				               "\"eventId\":" + -99 + "," +
+				               "\"data\":\"" + data + "\"," +
+				               "\"alert\":\"" + message + "\"}}";
 
 				//Weather Notifications with the same apns-collapse-id will be collapse into the latest notification - Not working!
-				var apnsHeaders = new Dictionary<string, string> {{"apns-collapse-id", "-99"}};
+				Dictionary<string, string> apnsHeaders = new Dictionary<string, string> {{"apns-collapse-id", "-99"}};
 
-				var notification = new AppleNotification(alert, apnsHeaders);
+				AppleNotification notification = new AppleNotification(alert, apnsHeaders);
 
-				var iosResult = await this.Hub.SendNotificationAsync(notification, tag);
+				NotificationOutcome iosResult = await this.Hub.SendNotificationAsync(notification, tag);
 
 				if (iosResult != null)
 				{
@@ -125,11 +125,11 @@ namespace Api.Services.Notifications
 			//Android
 			try
 			{
-				var androidNotification = "{\"data\":{" +
-										  "\"eventId\":" + -99 + "," +
-										  "\"data\":\"" + data + "\"," +
-										  "\"alert\":\"" + message + "\"}}";
-				var androidResult = await this.Hub.SendFcmNativeNotificationAsync(androidNotification, tag);
+				string androidNotification = "{\"data\":{" +
+				                             "\"eventId\":" + -99 + "," +
+				                             "\"data\":\"" + data + "\"," +
+				                             "\"alert\":\"" + message + "\"}}";
+				NotificationOutcome androidResult = await this.Hub.SendFcmNativeNotificationAsync(androidNotification, tag);
 				if (androidResult != null)
 				{
 					if (!(androidResult.State == NotificationOutcomeState.Abandoned ||

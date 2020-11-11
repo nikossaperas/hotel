@@ -71,7 +71,7 @@ namespace Hotel.Droid.Fragments
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (obj) =>
 				{
-					var breakfastInBedActivityIntent = new Intent(Application.Context, typeof(BreakfastInBedActivity));
+					Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(BreakfastInBedActivity));
 					this.StartActivity(breakfastInBedActivityIntent);
 				});
 
@@ -87,7 +87,7 @@ namespace Hotel.Droid.Fragments
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (obj) =>
 				{
-					var breakfastInBedActivityIntent = new Intent(Application.Context, typeof(BreakfastInBedActivity));
+					Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(BreakfastInBedActivity));
 					this.StartActivity(breakfastInBedActivityIntent);
 				});
 
@@ -103,7 +103,7 @@ namespace Hotel.Droid.Fragments
 			.ObserveOn(SynchronizationContext.Current)
 			.Subscribe(onNext: (obj) =>
 			{
-				var breakfastInBedActivityIntent = new Intent(Application.Context, typeof(EarlyCheckInLateCheckOutActivity));
+				Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(EarlyCheckInLateCheckOutActivity));
 				breakfastInBedActivityIntent.PutExtra("SelectedService", Enums.HotelServices.EarlyCheckIn.ToString());
 				this.StartActivity(breakfastInBedActivityIntent);
 
@@ -121,7 +121,7 @@ namespace Hotel.Droid.Fragments
 			.ObserveOn(SynchronizationContext.Current)
 			.Subscribe(onNext: (obj) =>
 			{
-				var breakfastInBedActivityIntent = new Intent(Application.Context, typeof(EarlyCheckInLateCheckOutActivity));
+				Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(EarlyCheckInLateCheckOutActivity));
 				breakfastInBedActivityIntent.PutExtra("SelectedService", Enums.HotelServices.LateCheckOut.ToString());
 				this.StartActivity(breakfastInBedActivityIntent);
 			});
@@ -138,7 +138,7 @@ namespace Hotel.Droid.Fragments
 			.ObserveOn(SynchronizationContext.Current)
 			.Subscribe(onNext: (obj) =>
 			{
-				var breakfastInBedActivityIntent = new Intent(Application.Context, typeof(BaggageRequestActivity));
+				Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(BaggageRequestActivity));
 				this.StartActivity(breakfastInBedActivityIntent);
 			});
 
@@ -154,7 +154,7 @@ namespace Hotel.Droid.Fragments
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (obj) =>
 				{
-					var transferRequestActivityIntent = new Intent(Application.Context, typeof(TransferRequestActivity));
+					Intent transferRequestActivityIntent = new Intent(Application.Context, typeof(TransferRequestActivity));
 					this.StartActivity(transferRequestActivityIntent);
 				});
 		}

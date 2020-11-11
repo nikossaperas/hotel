@@ -61,9 +61,9 @@ namespace Hotel.Droid.Adapters
 
 		public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
 		{
-			var modelItem = this.TransferRequestsModels[position];
+			TransferRequest modelItem = this.TransferRequestsModels[position];
 
-			var itemHolder = holder as TransferRequestsMonitorItemViewHolder;
+			TransferRequestsMonitorItemViewHolder itemHolder = holder as TransferRequestsMonitorItemViewHolder;
 
 			if (itemHolder == null)
 				return;
@@ -135,7 +135,7 @@ namespace Hotel.Droid.Adapters
 
 		public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int viewType)
 		{
-			var itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
+			View itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
 			return new TransferRequestsMonitorItemViewHolder(itemView);
 		}
 
@@ -146,7 +146,7 @@ namespace Hotel.Droid.Adapters
 
 		public override void OnViewRecycled(Java.Lang.Object holder)
 		{
-			var infoItemHolder = holder as TransferRequestsMonitorItemViewHolder;
+			TransferRequestsMonitorItemViewHolder infoItemHolder = holder as TransferRequestsMonitorItemViewHolder;
 			infoItemHolder?.DisposeSubscriptions();
 			base.OnViewRecycled(holder);
 		}

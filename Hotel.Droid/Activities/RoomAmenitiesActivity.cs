@@ -39,12 +39,12 @@ namespace Hotel.Droid.Activities
 
 		private List<FlatAmenity> ConvertToFlatAmenities(Ammentities amenities)
 		{
-			var flatAmenities = new List<FlatAmenity>();
+			List<FlatAmenity> flatAmenities = new List<FlatAmenity>();
 
-			foreach (var group in amenities.Groups)
+			foreach (Group group in amenities.Groups)
 			{
 				flatAmenities.Add(new FlatAmenity { Title = group.Title, Type = FlatAmenityType.GroupHeader });
-				foreach (var section in group.Sections)
+				foreach (Section section in group.Sections)
 				{
 					flatAmenities.Add(new FlatAmenity { Title = section.Title, Text = section.Text, Type = FlatAmenityType.GroupItem });
 				}

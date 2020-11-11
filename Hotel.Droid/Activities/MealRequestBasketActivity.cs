@@ -27,6 +27,7 @@ using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
 using Observable = System.Reactive.Linq.Observable;
 using Framework.Helpers;
+using Object = Java.Lang.Object;
 
 namespace Hotel.Droid.Activities
 {
@@ -140,7 +141,7 @@ namespace Hotel.Droid.Activities
 					 });
 
 
-			var requestKey = this.Intent?.GetStringExtra("RequestKey");
+			string requestKey = this.Intent?.GetStringExtra("RequestKey");
 			if (!string.IsNullOrEmpty(requestKey))
 			{
 				//TODO: Verify this snack bar logic!
@@ -251,7 +252,7 @@ namespace Hotel.Droid.Activities
 			this.RequestKey = key;
 
 			//Send Notification to Meal Request Partner
-			var notificationTask = new PostMealRequestNotificationTask(key);
+			PostMealRequestNotificationTask notificationTask = new PostMealRequestNotificationTask(key);
 			notificationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 
 			CreateMealRequestSubscription(key);
@@ -279,9 +280,9 @@ namespace Hotel.Droid.Activities
 				if (ex is TimeoutException)
 				{
 					this.MealRequestNoPartnerResponseElapsedTime += 15;
-					var minutes = (TimeSpan.FromSeconds(this.MealRequestNoPartnerResponseElapsedTime)).Minutes;
+					int minutes = (TimeSpan.FromSeconds(this.MealRequestNoPartnerResponseElapsedTime)).Minutes;
 
-					var keepWaiting = minutes < 3;
+					bool keepWaiting = minutes < 3;
 
 					Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
 					{
@@ -538,7 +539,7 @@ namespace Hotel.Droid.Activities
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
-				var httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 				Task<HttpResponseMessage> getModelsTask = httpClient.GetAsync(UIHelper.GetMealMenuUrl());
 
 				Func<Task> getMealMenuModel = async () =>
@@ -553,7 +554,7 @@ namespace Hotel.Droid.Activities
 				}
 				catch (Exception ex)
 				{
-					this.weakActivity.TryGetTarget(out var activity);
+					this.weakActivity.TryGetTarget(out MealRequestBasketActivity activity);
 					if (activity != null)
 					{
 						//No internet connection
@@ -573,7 +574,7 @@ namespace Hotel.Droid.Activities
 
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
-				this.weakActivity.TryGetTarget(out var activity);
+				this.weakActivity.TryGetTarget(out MealRequestBasketActivity activity);
 				activity?.HandleMealMenuSubmitWithLatestMealMenuModel(this.mealMenuModel, this.message);
 			}
 		}
@@ -589,7 +590,7 @@ namespace Hotel.Droid.Activities
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
-				var httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 				Task<HttpResponseMessage> sendTransferRequestNotificationToPartner = httpClient.GetAsync(Urls.GetMealRequestNotificationToPartnerUrl(this.key));
 
 				Func<Task> SendNotification = async () =>
@@ -659,7 +660,7 @@ namespace Hotel.Droid.Activities
 
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
-				this.weekActivity.TryGetTarget(out var activity);
+				this.weekActivity.TryGetTarget(out MealRequestBasketActivity activity);
 				activity?.HandleFirebaseMealRequestResponse(this.newMealRequestKey);
 			}
 		}
@@ -682,7 +683,7 @@ namespace Hotel.Droid.Activities
 
 			public void OnDataChange(DataSnapshot snapshot)
 			{
-				this.weakActivity.TryGetTarget(out var activity);
+				this.weakActivity.TryGetTarget(out MealRequestBasketActivity activity);
 				activity?.HandleMealRequestStatusChange(snapshot.Value.ToString(), this.key);
 			}
 		}
@@ -700,7 +701,7 @@ namespace Hotel.Droid.Activities
 
 			public void OnClick(IDialogInterface dialog, int which)
 			{
-				this.weakActivity.TryGetTarget(out var activity);
+				this.weakActivity.TryGetTarget(out MealRequestBasketActivity activity);
 				activity?.HandleMealRequestDialogSelection(this.action);
 			}
 		}
@@ -722,7 +723,7 @@ namespace Hotel.Droid.Activities
 				try
 				{
 					DatabaseReference itemRef = ServicesProvider.FirebaseClient.Instance.GetReference("MealRequests").Child(this.key);
-					var updateData = new Dictionary<string, Java.Lang.Object>
+					Dictionary<string, Object> updateData = new Dictionary<string, Java.Lang.Object>
 					{
 						{"Status", (int) this.status},
 						{"InstallationId_Status", $"{this.installationId}_{(int) this.status}"}

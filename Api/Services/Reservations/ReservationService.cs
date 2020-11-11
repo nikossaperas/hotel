@@ -82,7 +82,7 @@ namespace Api.Services.Reservations
 
 		private async Task AddReservationCode(Reservation reservation)
 		{
-			using (var connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
 			{
 				await connection.OpenAsync();
 
@@ -97,7 +97,7 @@ namespace Api.Services.Reservations
 
 		private async Task UpdateReservationWithInstallationId(string reservationCode, string installationId)
 		{
-			using (var connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
 			{
 				await connection.ExecuteAsync("Update Reservations " +
 						"SET InstallationId = @InstallationId " +
@@ -114,7 +114,7 @@ namespace Api.Services.Reservations
 		{
 			Reservation reservation = null;
 
-			using (var connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
 			{
 				await connection.OpenAsync();
 
@@ -131,7 +131,7 @@ namespace Api.Services.Reservations
 
 		private void GenerateQRCode(string reservationId)
 		{
-			var options = new QrCodeEncodingOptions
+			QrCodeEncodingOptions options = new QrCodeEncodingOptions
 			{
 				DisableECI = true,
 				CharacterSet = "UTF-8",
@@ -147,7 +147,7 @@ namespace Api.Services.Reservations
 
 			using (Bitmap bitmap = new Bitmap(pixelData.Width, pixelData.Height, PixelFormat.Format32bppRgb))
 			{
-				using (var ms = new MemoryStream())
+				using (MemoryStream ms = new MemoryStream())
 				{
 					// lock the data area for fast access
 					BitmapData bitmapData = bitmap.LockBits(new Rectangle(0, 0, pixelData.Width, pixelData.Height), ImageLockMode.WriteOnly, PixelFormat.Format32bppRgb);

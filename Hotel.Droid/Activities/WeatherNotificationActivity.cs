@@ -43,7 +43,7 @@ namespace Hotel.Droid.Activities
 				this.SupportActionBar.SetDisplayShowCustomEnabled(true);
 				this.SupportActionBar.SetDisplayShowTitleEnabled(false);
 
-				var titleBarView = LayoutInflater.From(this).Inflate(Resource.Layout.activity_title_bar, null);
+				View titleBarView = LayoutInflater.From(this).Inflate(Resource.Layout.activity_title_bar, null);
 				titleBarView.FindViewById<TextView>(Resource.Id.activity_title_bar_textview).TextFormatted = UIHelper.GetSpannableWithFontForString(this, "Weather Notification");
 				this.SupportActionBar.CustomView = titleBarView;
 			}
@@ -104,11 +104,11 @@ namespace Hotel.Droid.Activities
 			if (dataItems.Length != 3)
 				return;
 
-			var weekTemperatures = (dataItems[0]).Split('-', StringSplitOptions.RemoveEmptyEntries).ToList();
+			List<string> weekTemperatures = (dataItems[0]).Split('-', StringSplitOptions.RemoveEmptyEntries).ToList();
 			if (weekTemperatures.Count != 6)
 				return;
 
-			var notificationDate = dataItems[2];
+			string notificationDate = dataItems[2];
 
 			if (string.IsNullOrEmpty(notificationDate))
 				return;
@@ -118,13 +118,13 @@ namespace Hotel.Droid.Activities
 
 			DateTime.TryParseExact(notificationDate, "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime weekDayDateTime);
 
-			var dayOfWeek = weekDayDateTime.DayOfWeek.ToString();
+			string dayOfWeek = weekDayDateTime.DayOfWeek.ToString();
 
 			int MaxTemperature = weekTemperatures.Select(int.Parse).Max();
 
-			foreach (var dayTemperature in weekTemperatures)
+			foreach (string dayTemperature in weekTemperatures)
 			{
-				var chartEntry = new ChartEntry(float.Parse(dayTemperature))
+				ChartEntry chartEntry = new ChartEntry(float.Parse(dayTemperature))
 				{
 					Label = dayOfWeek,
 					ValueLabel = dayTemperature + "°C",
@@ -136,7 +136,7 @@ namespace Hotel.Droid.Activities
 				dayOfWeek = weekDayDateTime.DayOfWeek.ToString();
 			}
 
-			var chartView = new ChartView(this)
+			ChartView chartView = new ChartView(this)
 			{
 				Chart = new LineChart() { Entries = temperaturesEntries },
 				Id = View.GenerateViewId(),
@@ -146,15 +146,15 @@ namespace Hotel.Droid.Activities
 
 			//https://github.com/dotnet-ad/Microcharts/issues/2
 			//Get platform dependent label chart size
-			var displayMetrics = Application.Context.Resources.DisplayMetrics;
-			var size = TypedValue.ApplyDimension(ComplexUnitType.Sp, 14, displayMetrics);
+			DisplayMetrics displayMetrics = Application.Context.Resources.DisplayMetrics;
+			float size = TypedValue.ApplyDimension(ComplexUnitType.Sp, 14, displayMetrics);
 
 			chartView.Chart.LabelTextSize = size;
 			chartView.Chart.BackgroundColor = SKColor.Parse("#fffff5");
 
-			var chartViewWrapper = this.FindViewById<ConstraintLayout>(Resource.Id.constraintlayout_activity_weather_week_temperature);
-			chartViewWrapper.AddView(chartView);
-			var set = new ConstraintSet();
+			ConstraintLayout chartViewWrapper = this.FindViewById<ConstraintLayout>(Resource.Id.constraintlayout_activity_weather_week_temperature);
+			chartViewWrapper?.AddView(chartView);
+			ConstraintSet set = new ConstraintSet();
 			set.Clone(chartViewWrapper);
 			set.Connect(chartView.Id, ConstraintSet.Left, ConstraintSet.ParentId, ConstraintSet.Left);
 			set.Connect(chartView.Id, ConstraintSet.Right, ConstraintSet.ParentId, ConstraintSet.Right);
@@ -192,7 +192,7 @@ namespace Hotel.Droid.Activities
 		{
 			GetSuggestedBeaches();
 
-			foreach (var suggestedBeach in this.SuggestedBeaches)
+			foreach (Tuple<string, LatLng> suggestedBeach in this.SuggestedBeaches)
 			{
 				MarkerOptions suggestedBeachMarker = new MarkerOptions();
 				suggestedBeachMarker.SetPosition(suggestedBeach.Item2);
@@ -219,7 +219,7 @@ namespace Hotel.Droid.Activities
 
 		protected override void OnSaveInstanceState(Bundle outState)
 		{
-			var existingExtras = this.Intent.Extras ?? new Bundle();
+			Bundle existingExtras = this.Intent.Extras ?? new Bundle();
 			existingExtras.PutString("NotificationId", this.NotificationId);
 			existingExtras.PutString("NotificationMessage", this.NotificationMessage);
 			existingExtras.PutString("NotificationData", this.NotificationData);
@@ -260,33 +260,33 @@ namespace Hotel.Droid.Activities
 		private List<Tuple<string, LatLng>> GetSuggestedBeachesBasedOnWind(string windDirection)
 		{
 
-			var Ornos = new Tuple<string, LatLng>("Ornos", new LatLng(37.422635, 25.323263));
-			var Kapari = new Tuple<string, LatLng>("Kapari", new LatLng(37.425532, 25.304773));
-			var AGiannisDiakoftis = new Tuple<string, LatLng>("A. Giannis Diakoftis", new LatLng(37.422818, 25.308957));
-			var Psarou = new Tuple<string, LatLng>("Psarou", new LatLng(37.415690, 25.337898));
-			var MegaliAmos = new Tuple<string, LatLng>("Megali Amos", new LatLng(37.438852, 25.326494));
-			var AgiosStefanos = new Tuple<string, LatLng>("Agios Stefanos", new LatLng(37.469227, 25.318576));
-			var AgiosSostis = new Tuple<string, LatLng>("Agios Sostis", new LatLng(37.484061, 25.359556));
-			var Panormos = new Tuple<string, LatLng>("Panormos", new LatLng(37.474185, 25.362120));
-			var Ftelia = new Tuple<string, LatLng>("Ftelia", new LatLng(37.461225, 25.376454));
-			var Fokos = new Tuple<string, LatLng>("Fokos", new LatLng(37.480452, 25.410679));
-			var Frangias = new Tuple<string, LatLng>("Frangias", new LatLng(37.446115, 25.450634));
-			var Lia = new Tuple<string, LatLng>("Lia", new LatLng(37.444906, 25.436386));
-			var Kalafatis = new Tuple<string, LatLng>("Kalafatis", new LatLng(37.441770, 25.421774));
-			var KaloLivadi = new Tuple<string, LatLng>("Kalo Livadi", new LatLng(37.433505, 25.405350));
-			var Elia = new Tuple<string, LatLng>("Elia", new LatLng(37.422585, 25.390263));
-			var Agrari = new Tuple<string, LatLng>("Agrari", new LatLng(37.420993, 25.382809));
-			var SuperParadise = new Tuple<string, LatLng>("Super Paradise", new LatLng(37.414779, 25.368547));
-			var Paradise = new Tuple<string, LatLng>("Paradise", new LatLng(37.410201, 25.356387));
-			var Paraga = new Tuple<string, LatLng>("Paraga", new LatLng(37.407674, 25.349070));
-			var AgiaAnna = new Tuple<string, LatLng>("Agia Anna", new LatLng(37.408860, 25.348148));
-			var PlatisGialos = new Tuple<string, LatLng>("Platis Gialos", new LatLng(37.413860, 25.344924));
-			var Merhia = new Tuple<string, LatLng>("Merhia", new LatLng(37.471210, 25.428724));
-			var Tigani = new Tuple<string, LatLng>("Tigani", new LatLng(37.460954, 25.460574));
-			var Korfos = new Tuple<string, LatLng>("Korfos", new LatLng(37.426554, 25.322083));
-			var Houlakia = new Tuple<string, LatLng>("Houlakia", new LatLng(37.474092, 25.313221));
+			Tuple<string, LatLng> Ornos = new Tuple<string, LatLng>("Ornos", new LatLng(37.422635, 25.323263));
+			Tuple<string, LatLng> Kapari = new Tuple<string, LatLng>("Kapari", new LatLng(37.425532, 25.304773));
+			Tuple<string, LatLng> AGiannisDiakoftis = new Tuple<string, LatLng>("A. Giannis Diakoftis", new LatLng(37.422818, 25.308957));
+			Tuple<string, LatLng> Psarou = new Tuple<string, LatLng>("Psarou", new LatLng(37.415690, 25.337898));
+			Tuple<string, LatLng> MegaliAmos = new Tuple<string, LatLng>("Megali Amos", new LatLng(37.438852, 25.326494));
+			Tuple<string, LatLng> AgiosStefanos = new Tuple<string, LatLng>("Agios Stefanos", new LatLng(37.469227, 25.318576));
+			Tuple<string, LatLng> AgiosSostis = new Tuple<string, LatLng>("Agios Sostis", new LatLng(37.484061, 25.359556));
+			Tuple<string, LatLng> Panormos = new Tuple<string, LatLng>("Panormos", new LatLng(37.474185, 25.362120));
+			Tuple<string, LatLng> Ftelia = new Tuple<string, LatLng>("Ftelia", new LatLng(37.461225, 25.376454));
+			Tuple<string, LatLng> Fokos = new Tuple<string, LatLng>("Fokos", new LatLng(37.480452, 25.410679));
+			Tuple<string, LatLng> Frangias = new Tuple<string, LatLng>("Frangias", new LatLng(37.446115, 25.450634));
+			Tuple<string, LatLng> Lia = new Tuple<string, LatLng>("Lia", new LatLng(37.444906, 25.436386));
+			Tuple<string, LatLng> Kalafatis = new Tuple<string, LatLng>("Kalafatis", new LatLng(37.441770, 25.421774));
+			Tuple<string, LatLng> KaloLivadi = new Tuple<string, LatLng>("Kalo Livadi", new LatLng(37.433505, 25.405350));
+			Tuple<string, LatLng> Elia = new Tuple<string, LatLng>("Elia", new LatLng(37.422585, 25.390263));
+			Tuple<string, LatLng> Agrari = new Tuple<string, LatLng>("Agrari", new LatLng(37.420993, 25.382809));
+			Tuple<string, LatLng> SuperParadise = new Tuple<string, LatLng>("Super Paradise", new LatLng(37.414779, 25.368547));
+			Tuple<string, LatLng> Paradise = new Tuple<string, LatLng>("Paradise", new LatLng(37.410201, 25.356387));
+			Tuple<string, LatLng> Paraga = new Tuple<string, LatLng>("Paraga", new LatLng(37.407674, 25.349070));
+			Tuple<string, LatLng> AgiaAnna = new Tuple<string, LatLng>("Agia Anna", new LatLng(37.408860, 25.348148));
+			Tuple<string, LatLng> PlatisGialos = new Tuple<string, LatLng>("Platis Gialos", new LatLng(37.413860, 25.344924));
+			Tuple<string, LatLng> Merhia = new Tuple<string, LatLng>("Merhia", new LatLng(37.471210, 25.428724));
+			Tuple<string, LatLng> Tigani = new Tuple<string, LatLng>("Tigani", new LatLng(37.460954, 25.460574));
+			Tuple<string, LatLng> Korfos = new Tuple<string, LatLng>("Korfos", new LatLng(37.426554, 25.322083));
+			Tuple<string, LatLng> Houlakia = new Tuple<string, LatLng>("Houlakia", new LatLng(37.474092, 25.313221));
 
-			var NorthBeaches = new List<Tuple<string, LatLng>>();
+			List<Tuple<string, LatLng>> NorthBeaches = new List<Tuple<string, LatLng>>();
 			NorthBeaches.Add(Ornos);
 			NorthBeaches.Add(Psarou);
 			NorthBeaches.Add(PlatisGialos);
@@ -299,7 +299,7 @@ namespace Hotel.Droid.Activities
 			NorthBeaches.Add(AgiaAnna);
 			NorthBeaches.Add(KaloLivadi);
 
-			var NorthNorthWestBeaches = new List<Tuple<string, LatLng>>();
+			List<Tuple<string, LatLng>> NorthNorthWestBeaches = new List<Tuple<string, LatLng>>();
 			NorthNorthWestBeaches.Add(Panormos);
 			NorthNorthWestBeaches.Add(AgiosSostis);
 			NorthNorthWestBeaches.Add(Ornos);
@@ -315,7 +315,7 @@ namespace Hotel.Droid.Activities
 			NorthNorthWestBeaches.Add(SuperParadise);
 			NorthNorthWestBeaches.Add(Agrari);
 
-			var WestBeaches = new List<Tuple<string, LatLng>>();
+			List<Tuple<string, LatLng>> WestBeaches = new List<Tuple<string, LatLng>>();
 			WestBeaches.Add(Ftelia);
 			WestBeaches.Add(Panormos);
 			WestBeaches.Add(AgiosSostis);
@@ -333,7 +333,7 @@ namespace Hotel.Droid.Activities
 			WestBeaches.Add(Paradise);
 			WestBeaches.Add(SuperParadise);
 
-			var SouthSouthWestBeaches = new List<Tuple<string, LatLng>>();
+			List<Tuple<string, LatLng>> SouthSouthWestBeaches = new List<Tuple<string, LatLng>>();
 			SouthSouthWestBeaches.Add(Korfos);
 			SouthSouthWestBeaches.Add(MegaliAmos);
 			SouthSouthWestBeaches.Add(Ftelia);
@@ -342,7 +342,7 @@ namespace Hotel.Droid.Activities
 			SouthSouthWestBeaches.Add(Tigani);
 			SouthSouthWestBeaches.Add(Lia);
 
-			var SouthBeaches = new List<Tuple<string, LatLng>>();
+			List<Tuple<string, LatLng>> SouthBeaches = new List<Tuple<string, LatLng>>();
 			SouthBeaches.Add(Korfos);
 			SouthBeaches.Add(Kapari);
 			SouthBeaches.Add(Ftelia);
@@ -352,7 +352,7 @@ namespace Hotel.Droid.Activities
 			SouthBeaches.Add(Merhia);
 			SouthBeaches.Add(AGiannisDiakoftis);
 
-			var SouthSouthEastBeaches = new List<Tuple<string, LatLng>>();
+			List<Tuple<string, LatLng>> SouthSouthEastBeaches = new List<Tuple<string, LatLng>>();
 			SouthSouthEastBeaches.Add(AGiannisDiakoftis);
 			SouthSouthEastBeaches.Add(Korfos);
 			SouthSouthEastBeaches.Add(Houlakia);
@@ -361,7 +361,7 @@ namespace Hotel.Droid.Activities
 			SouthSouthEastBeaches.Add(AgiosSostis);
 			SouthSouthEastBeaches.Add(MegaliAmos);
 
-			var EastBeaches = new List<Tuple<string, LatLng>>();
+			List<Tuple<string, LatLng>> EastBeaches = new List<Tuple<string, LatLng>>();
 			EastBeaches.Add(Kalafatis);
 			EastBeaches.Add(Elia);
 			EastBeaches.Add(KaloLivadi);
@@ -379,7 +379,7 @@ namespace Hotel.Droid.Activities
 			EastBeaches.Add(AgiosSostis);
 			EastBeaches.Add(MegaliAmos);
 
-			var NorthNorthEastBeaches = new List<Tuple<string, LatLng>>();
+			List<Tuple<string, LatLng>> NorthNorthEastBeaches = new List<Tuple<string, LatLng>>();
 			NorthNorthEastBeaches.Add(AGiannisDiakoftis);
 			NorthNorthEastBeaches.Add(Kapari);
 			NorthNorthEastBeaches.Add(Ornos);

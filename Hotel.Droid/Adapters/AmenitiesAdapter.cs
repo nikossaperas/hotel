@@ -58,13 +58,13 @@ namespace Hotel.Droid.Adapters
 
 		public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int viewType)
 		{
-			var itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
+			View itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
 			return new AmenitiesViewHolder(itemView);
 		}
 
 		public override int GetItemViewType(int position)
 		{
-			var amenity = this.amenities[position];
+			FlatAmenity amenity = this.amenities[position];
 
 			if (amenity.Type == FlatAmenityType.GroupHeader)
 			{

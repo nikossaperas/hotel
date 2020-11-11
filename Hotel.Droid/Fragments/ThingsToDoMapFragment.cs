@@ -22,11 +22,11 @@ namespace Hotel.Droid.Fragments
 		{
 			if (mMap == null)
 			{
-				var options = new GoogleMapOptions()
+				GoogleMapOptions options = new GoogleMapOptions()
 					.InvokeMapType(GoogleMap.MapTypeNormal)
 					.InvokeZoomControlsEnabled(true);
 
-				var mapFrag = MapFragment.NewInstance(options);
+				MapFragment mapFrag = MapFragment.NewInstance(options);
 				this.Activity.FragmentManager.BeginTransaction().Add(Resource.Id.things_to_do_map_container, mapFrag, "things_to_do_map_fragment").Commit();
 				mapFrag.GetMapAsync(this);
 			}

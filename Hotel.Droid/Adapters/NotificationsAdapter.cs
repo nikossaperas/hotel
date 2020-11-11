@@ -52,7 +52,7 @@ namespace Hotel.Droid.Adapters
 
         public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
         {
-            var notification = this.Notifications[position];
+            Notification notification = this.Notifications[position];
 
 
             if (holder is NotificationViewHolder notificationHolder)
@@ -83,7 +83,7 @@ namespace Hotel.Droid.Adapters
 
         public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int viewType)
         {
-            var itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
+            View itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
             return new NotificationViewHolder(itemView);
         }
 

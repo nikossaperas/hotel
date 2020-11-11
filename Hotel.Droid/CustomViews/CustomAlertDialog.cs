@@ -102,7 +102,7 @@ namespace Hotel.Droid.CustomViews
             {
                 if (dialog is AlertDialog alertDialog)
                 {
-                    var loadingAnimation = alertDialog.FindViewById<LottieAnimationView>(Resource.Id.custom_alert_loading_animation);
+                    LottieAnimationView loadingAnimation = alertDialog.FindViewById<LottieAnimationView>(Resource.Id.custom_alert_loading_animation);
                     loadingAnimation.CancelAnimation();
                     loadingAnimation.Visibility = ViewStates.Gone;
                 }

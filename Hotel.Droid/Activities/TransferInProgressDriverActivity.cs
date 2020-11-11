@@ -19,6 +19,7 @@ using System.Globalization;
 using System.Reactive.Concurrency;
 using AndroidX.ConstraintLayout.Widget;
 using Framework.Common;
+using Framework.Models;
 using Google.Android.Material.Snackbar;
 using Hotel.Droid.CustomViews;
 using Hotel.Droid.Factories;
@@ -96,7 +97,7 @@ namespace Hotel.Droid.Activities
 				this.SupportActionBar.SetDisplayShowCustomEnabled(true);
 				this.SupportActionBar.SetDisplayShowTitleEnabled(false);
 
-				var titleBarView = LayoutInflater.From(this).Inflate(Resource.Layout.activity_title_bar, null);
+				View titleBarView = LayoutInflater.From(this).Inflate(Resource.Layout.activity_title_bar, null);
 				titleBarView.FindViewById<TextView>(Resource.Id.activity_title_bar_textview).Text = "Transfer In Progress";
 				this.SupportActionBar.CustomView = titleBarView;
 			}
@@ -104,7 +105,7 @@ namespace Hotel.Droid.Activities
 
 		protected override void OnSaveInstanceState(Bundle outState)
 		{
-            var existingExtras = this.Intent.Extras ?? new Bundle();
+            Bundle existingExtras = this.Intent.Extras ?? new Bundle();
             existingExtras.PutString("CurrentTransferInProgressKey", this.CurrentTransferInProgressKey);
             this.Intent.PutExtras(existingExtras);
             base.OnSaveInstanceState(outState);
@@ -237,9 +238,9 @@ namespace Hotel.Droid.Activities
 				{
 					if (this.DriverLatestLocation != null)
 					{
-						var clientLatestLocationString = string.Format("{0}-{1}", this.DriverLatestLocation.LatestLocation.Latitude.ToString(), this.DriverLatestLocation.LatestLocation.Longitude.ToString());
+						string clientLatestLocationString = string.Format("{0}-{1}", this.DriverLatestLocation.LatestLocation.Latitude.ToString(), this.DriverLatestLocation.LatestLocation.Longitude.ToString());
 
-						var updateClientLocationTask = new FirebaseTransferRequestInProgressUpdateLocationPostTask(this.CurrentTransferInProgressKey, clientLatestLocationString, Enums.TransferInProgressMode.Driver);
+						FirebaseTransferRequestInProgressUpdateLocationPostTask updateClientLocationTask = new FirebaseTransferRequestInProgressUpdateLocationPostTask(this.CurrentTransferInProgressKey, clientLatestLocationString, Enums.TransferInProgressMode.Driver);
 						updateClientLocationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 					}
 					return this.HeartBeatObservable;
@@ -291,7 +292,7 @@ namespace Hotel.Droid.Activities
 						{
 							TransferRequestNoClientResponseEllapsedTime += 1;
 
-							var message = string.Format("{0} minute(s) passed and the client's location has not been updated. Do you want to cancel the request?", TransferRequestNoClientResponseEllapsedTime);
+							string message = string.Format("{0} minute(s) passed and the client's location has not been updated. Do you want to cancel the request?", TransferRequestNoClientResponseEllapsedTime);
 
 							if (this.TransferRequestInProgressDialog == null)
 							{
@@ -333,11 +334,11 @@ namespace Hotel.Droid.Activities
 					//Reset the timer
 					TransferRequestNoClientResponseEllapsedTime = default(int);
 
-					var lat = response.Split("-")[0];
-					var lng = response.Split("-")[1];
-					var clientsLocation = new LatLng(latitude: double.Parse(lat.Replace(',', '.'), CultureInfo.InvariantCulture), longitude: double.Parse(lng.Replace(',', '.'), CultureInfo.InvariantCulture));
+					string lat = response.Split("-")[0];
+					string lng = response.Split("-")[1];
+					LatLng clientsLocation = new LatLng(latitude: double.Parse(lat.Replace(',', '.'), CultureInfo.InvariantCulture), longitude: double.Parse(lng.Replace(',', '.'), CultureInfo.InvariantCulture));
 
-					var clientsLatestLocation = new Location("")
+					Location clientsLatestLocation = new Location("")
 					{
 						Latitude = clientsLocation.Latitude,
 						Longitude = clientsLocation.Longitude
@@ -350,10 +351,10 @@ namespace Hotel.Droid.Activities
 					AddMarkerOnMap(Enums.TransferInProgressMode.Client, clientsLocation);
 
 					//if the client's latest location and the driver's latest location difference is for some time less than five 25 meters ask the driver to complete the Transfer Request
-					var distance = EvaluateDriverAndClientDistance();
+					float? distance = EvaluateDriverAndClientDistance();
 					if (distance != null)
 					{
-						var distanceInKm = ((decimal)(distance / 1000.0)).ToString("N1", CultureInfo.InvariantCulture);
+						string distanceInKm = ((decimal)(distance / 1000.0)).ToString("N1", CultureInfo.InvariantCulture);
 
 						if ((int)distance <= 25)
 						{
@@ -369,7 +370,7 @@ namespace Hotel.Droid.Activities
 							}
 							else
 							{
-								var snackbarTextView = this.MessageSnackBar.View.FindViewById<TextView>(Resource.Id.snackbar_text);
+								TextView snackbarTextView = this.MessageSnackBar.View.FindViewById<TextView>(Resource.Id.snackbar_text);
 								if (snackbarTextView != null)
 								{
 									this.MessageSnackBar.SetText(message);
@@ -387,7 +388,7 @@ namespace Hotel.Droid.Activities
 							}
 							else if (distance < 1000)
 							{
-								var distanceInMeters = (int)(Math.Floor((decimal)distance));
+								int distanceInMeters = (int)(Math.Floor((decimal)distance));
 
 								message = $"Client is {distanceInMeters} meters away";
 							}
@@ -401,7 +402,7 @@ namespace Hotel.Droid.Activities
 							}
 							else
 							{
-								var snackbarTextView = this.MessageSnackBar.View.FindViewById<TextView>(Resource.Id.snackbar_text);
+								TextView snackbarTextView = this.MessageSnackBar.View.FindViewById<TextView>(Resource.Id.snackbar_text);
 								if (snackbarTextView != null && snackbarTextView.Text != message)
 								{
 									this.MessageSnackBar.SetText(message);
@@ -436,7 +437,7 @@ namespace Hotel.Droid.Activities
 				}
 				catch (Exception ex)
 				{
-					var lks = ex;
+					Exception lks = ex;
 				}
 
 				this.HasZoomedAfterBothLocationUpdates = true;
@@ -447,7 +448,7 @@ namespace Hotel.Droid.Activities
 		{
 			if (this.DriverLatestLocation != null && this.ClientLatestLocation != null)
 			{
-				var distanceInMetres = this.DriverLatestLocation.LatestLocation.DistanceTo(this.ClientLatestLocation.LatestLocation);
+				float distanceInMetres = this.DriverLatestLocation.LatestLocation.DistanceTo(this.ClientLatestLocation.LatestLocation);
 				return distanceInMetres;
 			}
 			return null;
@@ -472,7 +473,7 @@ namespace Hotel.Droid.Activities
 
 		private void HandleCurrentLocation(Location location)
 		{
-			var driverLatestLocationString = string.Format("{0}-{1}", location.Latitude.ToString(), location.Longitude.ToString());
+			string driverLatestLocationString = string.Format("{0}-{1}", location.Latitude.ToString(), location.Longitude.ToString());
 
 			if (this.DriverLatestLocation == null)
 			{
@@ -480,7 +481,7 @@ namespace Hotel.Droid.Activities
 				mMap?.MoveCamera(cameraUpdate);
 			}
 
-			var driverLatestLocation = new Location("");
+			Location driverLatestLocation = new Location("");
 			driverLatestLocation.Latitude = location.Latitude;
 			driverLatestLocation.Longitude = location.Longitude;
 
@@ -488,7 +489,7 @@ namespace Hotel.Droid.Activities
 
 			AddMarkerOnMap(Enums.TransferInProgressMode.Driver, new LatLng(latitude: location.Latitude, longitude: location.Longitude));
 
-			var updateClientLocationTask = new FirebaseTransferRequestInProgressUpdateLocationPostTask(this.CurrentTransferInProgressKey, driverLatestLocationString, Enums.TransferInProgressMode.Driver);
+			FirebaseTransferRequestInProgressUpdateLocationPostTask updateClientLocationTask = new FirebaseTransferRequestInProgressUpdateLocationPostTask(this.CurrentTransferInProgressKey, driverLatestLocationString, Enums.TransferInProgressMode.Driver);
 			updateClientLocationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
@@ -627,8 +628,8 @@ namespace Hotel.Droid.Activities
 			locationManager?.RequestLocationUpdates(LocationManager.GpsProvider, 0, 0f, gpsLocationListener);
 
 			//Google API-Fused Location API
-			var apiAvailability = GoogleApiAvailability.Instance;
-			var resultCode = apiAvailability.IsGooglePlayServicesAvailable(this);
+			GoogleApiAvailability apiAvailability = GoogleApiAvailability.Instance;
+			int resultCode = apiAvailability.IsGooglePlayServicesAvailable(this);
 			if (resultCode == ConnectionResult.Success)
 			{
 				this.fusedLocationProviderClient = LocationServices.GetFusedLocationProviderClient(this);
@@ -644,7 +645,7 @@ namespace Hotel.Droid.Activities
 
 		public void HandleTransferRequestInProgressStatusChange(string status, string key)
 		{
-			var transferRequestModel = TransferRequestModelsFactory.FromFirebaseObject(status, key);
+			TransferRequest transferRequestModel = TransferRequestModelsFactory.FromFirebaseObject(status, key);
 
 			string message = null;
 
@@ -754,7 +755,7 @@ namespace Hotel.Droid.Activities
 
 			public void OnClick(IDialogInterface dialog, int which)
 			{
-				this.weakActivity.TryGetTarget(out var activity);
+				this.weakActivity.TryGetTarget(out TransferInProgressDriverActivity activity);
 				activity?.HandleTransferRequestInProgressDialogSelection(this.action);
 			}
 		}
@@ -770,7 +771,7 @@ namespace Hotel.Droid.Activities
 
 			public void OnClick(View v)
 			{
-				this.weakActivity.TryGetTarget(out var activity);
+				this.weakActivity.TryGetTarget(out TransferInProgressDriverActivity activity);
 				activity?.HandleSnackBarClick();
 			}
 		}

@@ -11,7 +11,7 @@ namespace Hotel.Droid.Factories
 	{
 		public static TransferRequest FromFirebaseObject(string status, string key)
 		{
-			var model = new TransferRequest
+			TransferRequest model = new TransferRequest
 			{
 				Key = key,
 				Status = (Enums.TransferRequestStatus)int.Parse(status)
@@ -21,7 +21,7 @@ namespace Hotel.Droid.Factories
 
 		public static TransferRequest FromFirebaseObject(string id, string installationId, string pickUpLat, string pickUpLng, string destinationLat, string destinationLng, long requestTime, string scheduleTime, string reservationCode, string status, string pickupAddress, string destinationAddress, string cost, string driverInstallationId, string userIdentifier, string payment3DSecureRedirectUrl = "")
 		{
-			var model = new TransferRequest
+			TransferRequest model = new TransferRequest
 			{
 				Id = id,
 				InstallationId = installationId,
@@ -45,7 +45,7 @@ namespace Hotel.Droid.Factories
 
 		public static TransferRequest NewTransferRequest(string appcenterIntstalltionId, LatLng pickup, LatLng destination, string total, string pickUpAddress, string destinationAddrress, DateTime? scheduleTime = null)
 		{
-			var newTransferRequestModel = new TransferRequest
+			TransferRequest newTransferRequestModel = new TransferRequest
 			{
 				Id = Guid.NewGuid().ToString(),
 				InstallationId = appcenterIntstalltionId,

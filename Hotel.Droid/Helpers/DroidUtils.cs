@@ -42,13 +42,13 @@ namespace Hotel.Droid.Helpers
 			{
 				string jsonStringResult;
 
-				using (var client = new HttpClient())
+				using (HttpClient client = new HttpClient())
 				{
 					client.Timeout = TimeSpan.FromMinutes(minutesTimeout);
 
 					if (headers != null && headers.Any())
 					{
-						foreach (var header in headers)
+						foreach (KeyValuePair<string, string> header in headers)
 						{
 							client.DefaultRequestHeaders.Add(header.Key, header.Value);
 						}
@@ -56,7 +56,7 @@ namespace Hotel.Droid.Helpers
 
 					cancellationToken.ThrowIfCancellationRequested();
 
-					using (var response = await client.GetAsync(url, cancellationToken))
+					using (HttpResponseMessage response = await client.GetAsync(url, cancellationToken))
 					{
 						jsonStringResult = await response.Content.ReadAsStringAsync().WithCancellation(cancellationToken);
 					}
@@ -238,15 +238,15 @@ namespace Hotel.Droid.Helpers
 
 		public static DateTime GetCurrentLocalDateTime()
 		{
-			var gmtTime = ((new DateTimeOffset(DateTime.UtcNow)).ToUniversalTime().DateTime);
-			var greeceTime = gmtTime.AddHours(3);
+			DateTime gmtTime = ((new DateTimeOffset(DateTime.UtcNow)).ToUniversalTime().DateTime);
+			DateTime greeceTime = gmtTime.AddHours(3);
 
 			return greeceTime;
 		}
 
 		public static DateTime UTCDateTimeToLocal(DateTime utcDateTime)
 		{
-			var greeceTime = utcDateTime.AddHours(3);
+			DateTime greeceTime = utcDateTime.AddHours(3);
 			return greeceTime;
 		}
 
@@ -292,9 +292,9 @@ namespace Hotel.Droid.Helpers
 
 		public static Dictionary<string, string> GetQueryStringDictionaryFromURL(string url)
 		{
-			var uri = new Uri(url);
-			var query = uri.Query.Substring(uri.Query.IndexOf('?') + 1); // +1 for skipping '?'
-			var pairs = query.Split('&');
+			Uri uri = new Uri(url);
+			string query = uri.Query.Substring(uri.Query.IndexOf('?') + 1); // +1 for skipping '?'
+			string[] pairs = query.Split('&');
 			return pairs
 				.Select(o => o.Split('='))
 				.Where(items => items.Count() == 2)

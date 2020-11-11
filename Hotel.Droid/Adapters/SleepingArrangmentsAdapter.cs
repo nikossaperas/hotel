@@ -17,7 +17,7 @@ namespace Hotel.Droid.Adapters
 
 		public SleepingArrangmentsAdapter(string houseJson)
 		{
-			var house = JsonConvert.DeserializeObject<House>(houseJson);
+			House house = JsonConvert.DeserializeObject<House>(houseJson);
 			this.Amentities = ConvertToFlatAmentities(house.SleepigArrangments);
 		}
 
@@ -35,9 +35,9 @@ namespace Hotel.Droid.Adapters
 
 		public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
 		{
-			var amentity = this.Amentities[position];
+			FlatAmenity amentity = this.Amentities[position];
 
-			var sleepingArrangementsViewHolder = holder as SleepingArrangementsViewHolder;
+			SleepingArrangementsViewHolder sleepingArrangementsViewHolder = holder as SleepingArrangementsViewHolder;
 
 			sleepingArrangementsViewHolder.Title.Text = amentity.Title;
 			sleepingArrangementsViewHolder.Text.Text = amentity.Text;
@@ -65,7 +65,7 @@ namespace Hotel.Droid.Adapters
 
 		public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int viewType)
 		{
-			var itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
+			View itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
 			return new SleepingArrangementsViewHolder(itemView);
 		}
 
@@ -76,13 +76,13 @@ namespace Hotel.Droid.Adapters
 
 		private List<FlatAmenity> ConvertToFlatAmentities(Ammentities ammentities)
 		{
-			var flatAmetnties = new List<FlatAmenity>();
+			List<FlatAmenity> flatAmetnties = new List<FlatAmenity>();
 
-			foreach (var group in ammentities.Groups)
+			foreach (Group group in ammentities.Groups)
 			{
-				foreach (var section in group.Sections)
+				foreach (Section section in group.Sections)
 				{
-					var title = string.IsNullOrEmpty(section.Title) ? group.Title : section.Title;
+					string title = string.IsNullOrEmpty(section.Title) ? group.Title : section.Title;
 
 					flatAmetnties.Add(new FlatAmenity { Title = title, Text = section.Text, Type = FlatAmenityType.GroupItem });
 				}

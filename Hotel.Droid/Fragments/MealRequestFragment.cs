@@ -96,13 +96,13 @@ namespace Hotel.Droid.Fragments
 				this.txtMessage.Text = "Getting today's menu";
 			}
 
-			var currentTabLayoutPosition = this.Arguments?.GetInt("mealRequestTabLayoutPosition") ?? default(int);
+			int currentTabLayoutPosition = this.Arguments?.GetInt("mealRequestTabLayoutPosition") ?? default(int);
 			if (this.TabLayout.TabCount > 0 && currentTabLayoutPosition <= (this.TabLayout.TabCount - 1))
 			{
-				var existingTabPosition = this.TabLayout.SelectedTabPosition;
+				int existingTabPosition = this.TabLayout.SelectedTabPosition;
 				if (existingTabPosition != currentTabLayoutPosition)
 				{
-					var previouslySelectedTab = this.TabLayout.GetTabAt((int)currentTabLayoutPosition);
+					TabLayout.Tab previouslySelectedTab = this.TabLayout.GetTabAt((int)currentTabLayoutPosition);
 					previouslySelectedTab.Select();
 				}
 			}
@@ -115,12 +115,12 @@ namespace Hotel.Droid.Fragments
 						   UIHelper.GetTransparentColor(),  UIHelper.GetTransparentColor()
 				});
 
-			var goToBasketButtonWrapper = this.View.FindViewById<ConstraintLayout>(Resource.Id.meal_request_single_item_fab_constraint);
+			ConstraintLayout goToBasketButtonWrapper = this.View.FindViewById<ConstraintLayout>(Resource.Id.meal_request_single_item_fab_constraint);
 
 			if (ServicesProvider.MealRequestBasket.GetBasketCount() > 0)
 			{
 				goToBasketButtonWrapper.Visibility = ViewStates.Visible;
-				var goToBasketBadgeTextView = this.View.FindViewById<TextView>(Resource.Id.meal_request_single_item_fab_badge);
+				TextView goToBasketBadgeTextView = this.View.FindViewById<TextView>(Resource.Id.meal_request_single_item_fab_badge);
 				goToBasketBadgeTextView.Text = ServicesProvider.MealRequestBasket.GetBasketCount().ToString();
 			}
 			else
@@ -143,7 +143,7 @@ namespace Hotel.Droid.Fragments
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (obj) =>
 				{
-					var mealRequestItemDetailsActivity = new Intent(this.Activity, typeof(MealRequestBasketActivity));
+					Intent mealRequestItemDetailsActivity = new Intent(this.Activity, typeof(MealRequestBasketActivity));
 					this.Activity.StartActivity(mealRequestItemDetailsActivity);
 				});
 
@@ -164,7 +164,7 @@ namespace Hotel.Droid.Fragments
 
 		public void HandleMealMenuVersion(string version)
 		{
-			var fetchMealMenu = false;
+			bool fetchMealMenu = false;
 
 			if (this.MealRequestItemsRecycler.GetAdapter() == null)
 			{
@@ -209,32 +209,32 @@ namespace Hotel.Droid.Fragments
 
 		public void HandleMealRequestScroll(bool scrollingUp, bool reachedTheTop, bool reachedTheBottom)
 		{
-			var headerView = this.MealRequestItemsRecycler.GetChildAt(0);
+			View headerView = this.MealRequestItemsRecycler.GetChildAt(0);
 
 			if (headerView != null && this.MealRequestItemsRecycler.GetChildAdapterPosition(headerView) == 0)
 			{
 				headerView.TranslationY = (-(headerView.Top / 2));
 
-				var visibleOffset = ((-(headerView.Top / 2)));
-				var halfHeight = ((headerView.MeasuredHeight / 2)) / 2;
+				int visibleOffset = ((-(headerView.Top / 2)));
+				int halfHeight = ((headerView.MeasuredHeight / 2)) / 2;
 
 				HandleTabLayoutVisibility(show: visibleOffset > halfHeight);
 			}
 
 			if (scrollingUp)
 			{
-				var firstVisibleItemPosition = (this.MealRequestItemsRecycler.GetLayoutManager() as LinearLayoutManager)?.FindFirstCompletelyVisibleItemPosition();
+				int? firstVisibleItemPosition = (this.MealRequestItemsRecycler.GetLayoutManager() as LinearLayoutManager)?.FindFirstCompletelyVisibleItemPosition();
 				if (firstVisibleItemPosition != null && firstVisibleItemPosition != -1)
 				{
-					var model = (this.MealRequestItemsRecycler.GetAdapter() as MealRequestItemsAdapter)?.GetModel();
-					var nextItemPosition = (int)firstVisibleItemPosition + 2;
+					List<MealMenuItemFlatModel> model = (this.MealRequestItemsRecycler.GetAdapter() as MealRequestItemsAdapter)?.GetModel();
+					int nextItemPosition = (int)firstVisibleItemPosition + 2;
 
 					if (nextItemPosition > model.Count - 1)
 					{
 						nextItemPosition = model.Count - 1;
 					}
 
-					var nextVisibleItem = model.ElementAt(nextItemPosition);
+					MealMenuItemFlatModel nextVisibleItem = model.ElementAt(nextItemPosition);
 
 					if (nextVisibleItem != null && nextVisibleItem.IsCategory)
 					{
@@ -244,12 +244,12 @@ namespace Hotel.Droid.Fragments
 			}
 			else
 			{
-				var lastVisibleItemPosition = (this.MealRequestItemsRecycler.GetLayoutManager() as LinearLayoutManager)?.FindLastCompletelyVisibleItemPosition();
+				int? lastVisibleItemPosition = (this.MealRequestItemsRecycler.GetLayoutManager() as LinearLayoutManager)?.FindLastCompletelyVisibleItemPosition();
 				if (lastVisibleItemPosition != null && lastVisibleItemPosition != -1)
 				{
-					var model = (this.MealRequestItemsRecycler.GetAdapter() as MealRequestItemsAdapter)?.GetModel();
+					List<MealMenuItemFlatModel> model = (this.MealRequestItemsRecycler.GetAdapter() as MealRequestItemsAdapter)?.GetModel();
 
-					var lastVisibleItem = model.ElementAt((int)lastVisibleItemPosition);
+					MealMenuItemFlatModel lastVisibleItem = model.ElementAt((int)lastVisibleItemPosition);
 					if (lastVisibleItem != null && lastVisibleItem.IsCategory)
 					{
 						if (lastVisibleItem.CategoryOrder - 1 >= 0)
@@ -278,7 +278,7 @@ namespace Hotel.Droid.Fragments
 			ServicesProvider.MealRequestBasket.SetMenuModel(menu.ToMealMenuItemFlatModels(), menu.Version);
 			ServicesProvider.MealRequestBasket.UpdateBasketItemsFromLatestMenu();
 
-			var menuFlatModel = new List<MealMenuItemFlatModel>() { new MealMenuItemFlatModel() };
+			List<MealMenuItemFlatModel> menuFlatModel = new List<MealMenuItemFlatModel>() { new MealMenuItemFlatModel() };
 			menuFlatModel.AddRange(menu.ToMealMenuItemFlatModels());
 
 			if (!(this.MealRequestItemsRecycler.GetAdapter() is MealRequestItemsAdapter existingAdapter))
@@ -309,7 +309,7 @@ namespace Hotel.Droid.Fragments
 			{
 				menu.GetCategories().ForEach(category =>
 				{
-					var newTab = this.TabLayout.NewTab().SetText(category.Title);
+					TabLayout.Tab newTab = this.TabLayout.NewTab().SetText(category.Title);
 					this.TabLayout.AddTab(newTab);
 				});
 			}
@@ -354,7 +354,7 @@ namespace Hotel.Droid.Fragments
 
 		public MealMenuItemFlatModel GetMealMenuItemModelCopy(string id)
 		{
-			var originalModel = (this.MealRequestItemsRecycler.GetAdapter() as MealRequestItemsAdapter)?.GetModel().FirstOrDefault(model => model.Id == id);
+			MealMenuItemFlatModel originalModel = (this.MealRequestItemsRecycler.GetAdapter() as MealRequestItemsAdapter)?.GetModel().FirstOrDefault(model => model.Id == id);
 			return originalModel?.GetCopy();
 		}
 
@@ -372,8 +372,8 @@ namespace Hotel.Droid.Fragments
 
 		public void HandleMenuTabSelected(int position)
 		{
-			var menuModel = (this.MealRequestItemsRecycler.GetAdapter() as MealRequestItemsAdapter)?.GetModel();
-			var selectedCategory = menuModel?.FirstOrDefault(model => model.IsCategory && model.CategoryOrder == position);
+			List<MealMenuItemFlatModel> menuModel = (this.MealRequestItemsRecycler.GetAdapter() as MealRequestItemsAdapter)?.GetModel();
+			MealMenuItemFlatModel selectedCategory = menuModel?.FirstOrDefault(model => model.IsCategory && model.CategoryOrder == position);
 			if (selectedCategory != null)
 			{
 				if (this.MealRequestItemsRecycler.ScrollState == RecyclerView.ScrollStateIdle)
@@ -449,7 +449,7 @@ namespace Hotel.Droid.Fragments
 
 			public void OnTabSelected(TabLayout.Tab tab)
 			{
-				this.weakFragment.TryGetTarget(out var fragment);
+				this.weakFragment.TryGetTarget(out MealRequestFragment fragment);
 				fragment?.HandleMenuTabSelected(tab.Position);
 			}
 
@@ -470,12 +470,12 @@ namespace Hotel.Droid.Fragments
 
 			public void OnClick(View v)
 			{
-				this.weakFragment.TryGetTarget(out var fragment);
+				this.weakFragment.TryGetTarget(out MealRequestFragment fragment);
 				if (fragment != null && !string.IsNullOrEmpty(v?.Tag?.ToString()))
 				{
-					var id = v.Tag.ToString();
-					var model = fragment.GetMealMenuItemModelCopy(id);
-					var mealRequestItemDetailsActivity = new Intent(fragment.Activity, typeof(MealRequestItemDetailsActivity));
+					string id = v.Tag.ToString();
+					MealMenuItemFlatModel model = fragment.GetMealMenuItemModelCopy(id);
+					Intent mealRequestItemDetailsActivity = new Intent(fragment.Activity, typeof(MealRequestItemDetailsActivity));
 					mealRequestItemDetailsActivity.PutExtra("JsonModel", JsonConvert.SerializeObject(model));
 					mealRequestItemDetailsActivity.PutExtra("Quantity", 1);
 					fragment.Activity.StartActivity(mealRequestItemDetailsActivity);
@@ -496,8 +496,8 @@ namespace Hotel.Droid.Fragments
 			{
 				base.OnScrolled(recyclerView, dx, dy);
 
-				var reachedTheBottom = false;
-				var reachedTheTop = false;
+				bool reachedTheBottom = false;
+				bool reachedTheTop = false;
 				if (!recyclerView.CanScrollVertically(1))
 				{
 					// bottom of scroll view
@@ -511,9 +511,9 @@ namespace Hotel.Droid.Fragments
 					reachedTheBottom = false;
 				}
 
-				var scrollingUp = dy > 0;
+				bool scrollingUp = dy > 0;
 
-				this.weakFragment.TryGetTarget(out var fragment);
+				this.weakFragment.TryGetTarget(out MealRequestFragment fragment);
 				fragment?.HandleMealRequestScroll(scrollingUp, reachedTheTop, reachedTheBottom);
 			}
 
@@ -548,12 +548,12 @@ namespace Hotel.Droid.Fragments
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
-				var httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 				Task<HttpResponseMessage> getModelsTask = httpClient.GetAsync(UIHelper.GetMealMenuUrl());
 
 				Func<Task> getMealMenuModel = async () =>
 				{
-					var resultsresponse = await getModelsTask;
+					HttpResponseMessage resultsresponse = await getModelsTask;
 					this.mealMenuModel = JsonConvert.DeserializeObject<MealMenu>(resultsresponse.Content.ReadAsStringAsync().Result);
 				};
 
@@ -563,7 +563,7 @@ namespace Hotel.Droid.Fragments
 				}
 				catch (Exception ex)
 				{
-					this.weakFragment.TryGetTarget(out var fragment);
+					this.weakFragment.TryGetTarget(out MealRequestFragment fragment);
 					if (fragment != null)
 					{
 						//No internet connection
@@ -583,7 +583,7 @@ namespace Hotel.Droid.Fragments
 
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
-				this.weakFragment.TryGetTarget(out var fragment);
+				this.weakFragment.TryGetTarget(out MealRequestFragment fragment);
 				fragment?.HandleMealMenuModel(this.mealMenuModel, this.message);
 			}
 		}
@@ -604,10 +604,10 @@ namespace Hotel.Droid.Fragments
 
 			public void OnDataChange(DataSnapshot snapshot)
 			{
-				this.weakFragment.TryGetTarget(out var fragment);
+				this.weakFragment.TryGetTarget(out MealRequestFragment fragment);
 				if (fragment != null && snapshot?.Value != null)
 				{
-					var version = string.Empty;
+					string version = string.Empty;
 					foreach (DataSnapshot childSnapshot in snapshot.Children.ToEnumerable())
 					{
 						version = childSnapshot.Value.ToString();

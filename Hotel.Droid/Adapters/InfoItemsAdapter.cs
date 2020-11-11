@@ -48,7 +48,7 @@ namespace Hotel.Droid.Adapters
 
 		public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
 		{
-			var infoItem = this.Infos[position];
+			InformationItem infoItem = this.Infos[position];
 
 			if (holder is InfoItemViewHolder infoItemHolder)
 			{
@@ -83,7 +83,7 @@ namespace Hotel.Droid.Adapters
 
 		public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int viewType)
 		{
-			var itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
+			View itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
 			return new InfoItemViewHolder(itemView, this.InfoItemClickListener, this.InfoItemShareClickListener);
 		}
 

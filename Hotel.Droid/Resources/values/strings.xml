@@ -329,4 +329,31 @@
   <string name="PaymentFailed">
     Payment Failed
   </string>
+  <string name="TransferRequestDriverWillStart">
+    Your driver will start driving shortly...
+  </string>
+  <string name="TransferRequestClientWillBeNotified">
+    You will be notified for your upcoming transfer Request
+  </string>
+  <string name="TransferInProgress">
+    Transfer In Progress
+  </string>
+  <string name="TransferRefund">
+     minute(s) passed and the driver\'s location has not been updated. Do you want to cancel your request? - You will be eligible for a refund
+  </string>
+  <string name="Yes">
+    Yes
+  </string>
+  <string name="No">
+    No
+  </string>
+  <string name="NoInProgressTransferRequestFound">
+    No In Progress Transfer Request Found
+  </string>
+  <string name="ProgressTransferRequestDriverCanceled">
+    The driver canceled your request
+  </string>
+  <string name="ProgressTransferRequestDriverCompleted">
+    Enjoy your ride!
+  </string>
 </resources>

@@ -12,7 +12,7 @@ namespace Hotel.Droid.Factories
 	{
 		public static MealMenuItemFlatModel MealRequestBasketItemToMealMenuItemFlatModel(MealRequestBasketItem basketItem)
 		{
-			var mealMenuItemFlatModel = new MealMenuItemFlatModel
+			MealMenuItemFlatModel mealMenuItemFlatModel = new MealMenuItemFlatModel
 			{
 				Id = basketItem.Id,
 				Notes = basketItem.Notes,
@@ -25,7 +25,7 @@ namespace Hotel.Droid.Factories
 
 		public static MealRequest FromFirebaseObject(string status, string key, string total = null, string payment3DSecureRedirectUrl = "")
 		{
-			var newMealRequestModel = new MealRequest
+			MealRequest newMealRequestModel = new MealRequest
 			{
 				Key = key,
 				Status = (Enums.MealRequestStatus)int.Parse(status),
@@ -36,7 +36,7 @@ namespace Hotel.Droid.Factories
 		}
 		public static MealRequest NewMealRequest(string appcenterInstallationId, string notes, bool haveOnRoom, List<MealMenuItemFlatModel> basketItems, string total)
 		{
-			var newMealRequestModel = new MealRequest
+			MealRequest newMealRequestModel = new MealRequest
 			{
 				Id = Guid.NewGuid().ToString(),
 				InstallationId = appcenterInstallationId,
@@ -70,9 +70,9 @@ namespace Hotel.Droid.Factories
 			haspMapModel.Put("Payment3DSecureRedirectUrl", model.Payment3DSecureRedirectUrl);
 			haspMapModel.Put("UserIdentifier", model.UserIdentifier);
 
-			var i = 0;
-			var basketItemsHashMap = new HashMap();
-			foreach (var basketItem in model.BasketItems.Values)
+			int i = 0;
+			HashMap basketItemsHashMap = new HashMap();
+			foreach (MealRequestBasketItem basketItem in model.BasketItems.Values)
 			{
 				basketItemsHashMap.Put("BasketItem_" + i, MealRequestBasketItemToHashMap(basketItem));
 				i++;
@@ -84,7 +84,7 @@ namespace Hotel.Droid.Factories
 
 		public static HashMap MealRequestBasketItemToHashMap(MealRequestBasketItem basketItem)
 		{
-			var hashMap = new HashMap();
+			HashMap hashMap = new HashMap();
 			hashMap.Put("Id", basketItem.Id);
 			hashMap.Put("Title", basketItem.Title);
 			hashMap.Put("Price", basketItem.Price);

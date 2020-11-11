@@ -82,7 +82,7 @@ namespace Framework.Helpers
 
 		public static string GetUserIdentifier(string roomNumber, string email)
 		{
-			var userIdentifier = !string.IsNullOrEmpty(roomNumber)
+			string userIdentifier = !string.IsNullOrEmpty(roomNumber)
 				? $"Room Number:{roomNumber} {(string.IsNullOrEmpty(email) ? "" : $" ({email})")}"
 				: $"Email: {email}";
 

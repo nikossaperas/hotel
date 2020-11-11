@@ -33,7 +33,7 @@ namespace Hotel.Droid.Helpers
 
 		public static Snackbar GetSnackBar(View parentView, String message, int duration)
 		{
-			var snackBar = Snackbar.Make(
+			Snackbar snackBar = Snackbar.Make(
 			 parentView,
 			 message,
 			 duration);
@@ -49,7 +49,7 @@ namespace Hotel.Droid.Helpers
 			//check if current Activity is visible
 			if (forActivity.GetType() == currentActivity?.GetType() && parentView != null)
 			{
-				var snackBar = Snackbar.Make(
+				Snackbar snackBar = Snackbar.Make(
 					parentView,
 					message,
 					duration);
@@ -187,15 +187,15 @@ namespace Hotel.Droid.Helpers
 
 		public static SpannableStringBuilder GetBoldPartString(string title, string baseText)
 		{
-			var spannable = new SpannableStringBuilder(title + baseText);
+			SpannableStringBuilder spannable = new SpannableStringBuilder(title + baseText);
 			spannable.SetSpan(new StyleSpan(TypefaceStyle.Bold), 0, title.Length, SpanTypes.ExclusiveExclusive);
 			return spannable;
 		}
 
 		public static SpannableString GetBoldString(char[] chars)
 		{
-			var actualTitle = new System.String(chars);
-			var spannable = new SpannableString(actualTitle);
+			string actualTitle = new System.String(chars);
+			SpannableString spannable = new SpannableString(actualTitle);
 			spannable.SetSpan(new StyleSpan(TypefaceStyle.Bold), 0, actualTitle.Length, SpanTypes.ExclusiveExclusive);
 			return spannable;
 		}

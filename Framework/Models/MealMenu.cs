@@ -12,15 +12,15 @@ namespace Framework.Models
 
         public List<MealMenuItemFlatModel> ToMealMenuItemFlatModels()
         {
-            var flatModels = new List<MealMenuItemFlatModel>();
-            var flatOrder = 0;
-            foreach (var category in this.MenuCategories.OrderBy(c => c.Order))
+            List<MealMenuItemFlatModel> flatModels = new List<MealMenuItemFlatModel>();
+            int flatOrder = 0;
+            foreach (MealMenuCategoryModel category in this.MenuCategories.OrderBy(c => c.Order))
             {
                 flatModels.Add(new MealMenuItemFlatModel { Title = category.Name, IsCategory = true, CategoryOrder = category.Order, Id = category.Id, Order = flatOrder });
                 flatOrder++;
-                foreach (var mealMenuItemModel in category.CategoryItems.OrderBy(i => i.Order))
+                foreach (MealMenuItemModel mealMenuItemModel in category.CategoryItems.OrderBy(i => i.Order))
                 {
-                    var mealMenuItemFlatModel = new MealMenuItemFlatModel();
+                    MealMenuItemFlatModel mealMenuItemFlatModel = new MealMenuItemFlatModel();
                     mealMenuItemFlatModel.Category = mealMenuItemModel.Category;
                     mealMenuItemFlatModel.CategoryId = mealMenuItemModel.CategoryId;
                     mealMenuItemFlatModel.Id = mealMenuItemModel.Id;
@@ -42,9 +42,9 @@ namespace Framework.Models
         public static List<MealMenuCategoryModel> FromMealMenuFlatModel(List<MealMenuItemFlatModel> flatModel, List<MealMenuItemFlatModel> categories)
         {
             List<MealMenuCategoryModel> result = new List<MealMenuCategoryModel>();
-            foreach (var mealMenuCategoryItemFlatModel in categories)
+            foreach (MealMenuItemFlatModel mealMenuCategoryItemFlatModel in categories)
             {
-                var categoryModel = new MealMenuCategoryModel
+                MealMenuCategoryModel categoryModel = new MealMenuCategoryModel
                 {
                     Id = mealMenuCategoryItemFlatModel.Id,
                     Name = mealMenuCategoryItemFlatModel.Title,
@@ -52,9 +52,9 @@ namespace Framework.Models
                     CategoryItems = new List<MealMenuItemModel>()
                 };
 
-                var categoryItems = new List<MealMenuItemModel>();
-                var categoryFlatItems = flatModel.Where(item => item.IsCategory == false && item.CategoryId == mealMenuCategoryItemFlatModel.Id).OrderBy(item => item.Order);
-                foreach (var mealMenuFlatItemModel in categoryFlatItems)
+                List<MealMenuItemModel> categoryItems = new List<MealMenuItemModel>();
+                IOrderedEnumerable<MealMenuItemFlatModel> categoryFlatItems = flatModel.Where(item => item.IsCategory == false && item.CategoryId == mealMenuCategoryItemFlatModel.Id).OrderBy(item => item.Order);
+                foreach (MealMenuItemFlatModel mealMenuFlatItemModel in categoryFlatItems)
                 {
                     categoryItems.Add(new MealMenuItemModel
                     {
@@ -81,9 +81,9 @@ namespace Framework.Models
 
         public List<MealMenuItemFlatModel> GetCategories()
         {
-            var flatModels = new List<MealMenuItemFlatModel>();
-            var flatOrder = 0;
-            foreach (var category in this.MenuCategories.OrderBy(c => c.Order))
+            List<MealMenuItemFlatModel> flatModels = new List<MealMenuItemFlatModel>();
+            int flatOrder = 0;
+            foreach (MealMenuCategoryModel category in this.MenuCategories.OrderBy(c => c.Order))
             {
                 flatModels.Add(new MealMenuItemFlatModel { Title = category.Name, IsCategory = true, Id = category.Id, Order = flatOrder });
                 flatOrder++;
@@ -146,7 +146,7 @@ namespace Framework.Models
 
         public MealMenuItemFlatModel GetCopy()
         {
-            var modelCopy = new MealMenuItemFlatModel
+            MealMenuItemFlatModel modelCopy = new MealMenuItemFlatModel
             {
                 IsCategory = this.IsCategory,
                 CategoryOrder = this.CategoryOrder,

@@ -31,7 +31,7 @@ namespace Api.Services.Firebase
 			string contentRootPath = this.WebHostEnvironment.ContentRootPath;
 			string pathToJson = contentRootPath + "\\Config\\FirebaseServiceAccount.json";
 			string jsonContent;
-			using (var stream = new StreamReader(pathToJson))
+			using (StreamReader stream = new StreamReader(pathToJson))
 			{
 				jsonContent = stream.ReadToEnd();
 			}

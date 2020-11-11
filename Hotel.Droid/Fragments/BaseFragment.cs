@@ -90,13 +90,13 @@ namespace Hotel.Droid.Fragments
 			this.NextImageView.SetOnClickListener(new CarouselPreviousNextClickListener(CarouselRecycler));
 
 			//Set the General Description Text
-			var generalDescriptionTextView = this.View.FindViewById<TextView>(Resource.Id.general_description_textview);
+			TextView generalDescriptionTextView = this.View.FindViewById<TextView>(Resource.Id.general_description_textview);
 			if (generalDescriptionTextView != null)
 			{
 				generalDescriptionTextView.TextFormatted = DroidUtils.FromHtml(HouseModel.GeneralDescription);
 			}
 
-			var generalDescriptionMoreTextView = this.View.FindViewById<TextView>(Resource.Id.general_description_more_textview);
+			TextView generalDescriptionMoreTextView = this.View.FindViewById<TextView>(Resource.Id.general_description_more_textview);
 			if (generalDescriptionMoreTextView != null)
 			{
 				GeneralDescriptionMoreClickObservable?.Dispose();
@@ -110,30 +110,30 @@ namespace Hotel.Droid.Fragments
 					.ObserveOn(SynchronizationContext.Current)
 					.Subscribe(onNext: (obj) =>
 					{
-						var generalActivityIntent = new Intent(Application.Context, typeof(GeneralDescriptionActivity));
+						Intent generalActivityIntent = new Intent(Application.Context, typeof(GeneralDescriptionActivity));
 						generalActivityIntent.PutExtra("houseModel", JsonConvert.SerializeObject(HouseModel));
 						this.Activity.StartActivity(generalActivityIntent);
 					});
 			}
 
 			//Set the Amenities
-			var amenitiesOnDisplay = HouseModel.Ammentities.Groups.SelectMany(g => g.Sections.Where(s => s.OnDisplay));
-			var totalAmenitiesOnDisplay = amenitiesOnDisplay.Count();
-			var column1Count = (int)Math.Ceiling((decimal)(totalAmenitiesOnDisplay / 2.0));
-			var column2Count = totalAmenitiesOnDisplay - column1Count;
+			IEnumerable<Section> amenitiesOnDisplay = HouseModel.Ammentities.Groups.SelectMany(g => g.Sections.Where(s => s.OnDisplay));
+			int totalAmenitiesOnDisplay = amenitiesOnDisplay.Count();
+			int column1Count = (int)Math.Ceiling((decimal)(totalAmenitiesOnDisplay / 2.0));
+			int column2Count = totalAmenitiesOnDisplay - column1Count;
 
-			var column1Amenities = amenitiesOnDisplay.Take(column1Count);
-			var column2Amenities = amenitiesOnDisplay.Skip(column1Count).Take(column2Count);
+			IEnumerable<Section> column1Amenities = amenitiesOnDisplay.Take(column1Count);
+			IEnumerable<Section> column2Amenities = amenitiesOnDisplay.Skip(column1Count).Take(column2Count);
 
-			var amenitiesColumn1TextView = this.View.FindViewById<TextView>(Resource.Id.amentities_column1_textview);
+			TextView amenitiesColumn1TextView = this.View.FindViewById<TextView>(Resource.Id.amentities_column1_textview);
 			if (amenitiesColumn1TextView != null)
 			{
-				var amenityTemplate = " &#8226; {0}";
-				var displayTexts = new List<string>();
+				string amenityTemplate = " &#8226; {0}";
+				List<string> displayTexts = new List<string>();
 
-				foreach (var column1Amenity in column1Amenities)
+				foreach (Section column1Amenity in column1Amenities)
 				{
-					var displayText = String.IsNullOrEmpty(column1Amenity.Title)
+					string displayText = String.IsNullOrEmpty(column1Amenity.Title)
 						? column1Amenity.Text
 						: column1Amenity.Title;
 					displayTexts.Add(string.Format(amenityTemplate, displayText));
@@ -142,15 +142,15 @@ namespace Hotel.Droid.Fragments
 				amenitiesColumn1TextView.TextFormatted = DroidUtils.FromHtml(string.Join("<br/>", displayTexts.ToArray()));
 			}
 
-			var amenitiesColumn2TextView = this.View.FindViewById<TextView>(Resource.Id.amentities_column2_textview);
+			TextView amenitiesColumn2TextView = this.View.FindViewById<TextView>(Resource.Id.amentities_column2_textview);
 			if (amenitiesColumn2TextView != null)
 			{
-				var amenityTemplate = " &#8226; {0}";
-				var displayTexts = new List<string>();
+				string amenityTemplate = " &#8226; {0}";
+				List<string> displayTexts = new List<string>();
 
-				foreach (var column2Amenity in column2Amenities)
+				foreach (Section column2Amenity in column2Amenities)
 				{
-					var displayText = string.IsNullOrEmpty(column2Amenity.Title)
+					string displayText = string.IsNullOrEmpty(column2Amenity.Title)
 						? column2Amenity.Text
 						: column2Amenity.Title;
 					displayTexts.Add(string.Format(amenityTemplate, displayText));
@@ -159,7 +159,7 @@ namespace Hotel.Droid.Fragments
 				amenitiesColumn2TextView.TextFormatted = DroidUtils.FromHtml(string.Join("<br/>", displayTexts.ToArray()));
 			}
 
-			var amenitiesMoreTextView = this.View.FindViewById<TextView>(Resource.Id.amentities_more_textview);
+			TextView amenitiesMoreTextView = this.View.FindViewById<TextView>(Resource.Id.amentities_more_textview);
 			if (amenitiesMoreTextView != null)
 			{
 				AmenitiesDescriptionMoreClickObservable?.Dispose();
@@ -173,14 +173,14 @@ namespace Hotel.Droid.Fragments
 					.ObserveOn(SynchronizationContext.Current)
 					.Subscribe(onNext: (obj) =>
 					{
-						var generalActivityIntent = new Intent(Application.Context, typeof(RoomAmenitiesActivity));
+						Intent generalActivityIntent = new Intent(Application.Context, typeof(RoomAmenitiesActivity));
 						generalActivityIntent.PutExtra("houseModel", JsonConvert.SerializeObject(this.HouseModel));
 						this.Activity.StartActivity(generalActivityIntent);
 					});
 			}
 
 			//Set the Sleeping Arrangements
-			var sleepingRecyclerView = this.View.FindViewById<RecyclerView>(Resource.Id.sleeping_arrangements_recyclerView);
+			RecyclerView sleepingRecyclerView = this.View.FindViewById<RecyclerView>(Resource.Id.sleeping_arrangements_recyclerView);
 			if (sleepingRecyclerView != null)
 			{
 				sleepingRecyclerView.SetLayoutManager(new LinearLayoutManager(this.Activity, LinearLayoutManager.Vertical, false));
@@ -258,14 +258,14 @@ namespace Hotel.Droid.Fragments
 
 		public void OnClick(View v)
 		{
-			carouselRecycler.TryGetTarget(out var recycler);
-			mainActivity.TryGetTarget(out var activity);
+			carouselRecycler.TryGetTarget(out RecyclerView recycler);
+			mainActivity.TryGetTarget(out FragmentActivity activity);
 
 			if (recycler != null && activity != null)
 			{
-				var itemPosition = recycler.GetChildLayoutPosition(v);
+				int itemPosition = recycler.GetChildLayoutPosition(v);
 
-				var carouselActivityIntent = new Intent(Application.Context, typeof(GalleryActivity));
+				Intent carouselActivityIntent = new Intent(Application.Context, typeof(GalleryActivity));
 				carouselActivityIntent.PutExtra("houseModel", this.houseJsonModel);
 				carouselActivityIntent.PutExtra("galleryPosition", itemPosition);
 				activity.StartActivityForResult(carouselActivityIntent, (int)RequestCodes.GalleryActivity);
@@ -284,13 +284,13 @@ namespace Hotel.Droid.Fragments
 
 		public void OnClick(View v)
 		{
-			this.carouselRecycler.TryGetTarget(out var recycler);
+			this.carouselRecycler.TryGetTarget(out RecyclerView recycler);
 
 			if (recycler != null)
 			{
-				var currentPosition = (recycler.GetLayoutManager() as LinearLayoutManager).FindFirstCompletelyVisibleItemPosition();
+				int currentPosition = (recycler.GetLayoutManager() as LinearLayoutManager).FindFirstCompletelyVisibleItemPosition();
 
-				var newPosition = default(int);
+				int newPosition = default(int);
 				switch (v.Id)
 				{
 					case Resource.Id.carousel_imageView_next:

@@ -102,7 +102,7 @@ namespace Hotel.Droid.Fragments
 			{
 				try
 				{
-					var imageName = this.ThingToDoItem.GetImageName();
+					string imageName = this.ThingToDoItem.GetImageName();
 
 					await ImageService.Instance
 						.LoadUrl(UIHelper.GetThingsToDoImageUrl(imageName))
@@ -341,7 +341,7 @@ namespace Hotel.Droid.Fragments
 
 		private SpannableString GetNoUnderlinedLinkFromString(string htmlUrl)
 		{
-			var UrlText = DroidUtils.FromHtml(htmlUrl);
+			ISpanned UrlText = DroidUtils.FromHtml(htmlUrl);
 			SpannableString spannableText = new SpannableString(UrlText);
 			spannableText.SetSpan(new URLSpanNoUnderline(UrlText.ToString()), 0, UrlText.ToString().Length, 0);
 			return spannableText;

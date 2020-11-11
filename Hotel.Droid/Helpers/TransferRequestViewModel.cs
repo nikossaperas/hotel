@@ -19,7 +19,7 @@ namespace Hotel.Droid.Helpers
 
 		public static List<TransferRequestViewModel> GetTransferRequestViewModels()
 		{
-			var models = new List<TransferRequestViewModel>
+			List<TransferRequestViewModel> models = new List<TransferRequestViewModel>
 			{
 				new TransferRequestViewModel(Enums.TransferRequestMode.PickUp,
 					Resource.Layout.transfer_request_view_pager_pick_up_item),

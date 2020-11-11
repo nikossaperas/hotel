@@ -33,9 +33,9 @@ namespace Hotel.Droid.Helpers
 
         public void UpdateBasketItemsFromLatestMenu()
         {
-            foreach (var basketItem in this.Basket.Values)
+            foreach (MealMenuItemFlatModel basketItem in this.Basket.Values)
             {
-                var latestMealMenuItem = this.MealMenu.FirstOrDefault(menuItem => menuItem.Id == basketItem.Id);
+                MealMenuItemFlatModel latestMealMenuItem = this.MealMenu.FirstOrDefault(menuItem => menuItem.Id == basketItem.Id);
                 basketItem.IsAvailable = latestMealMenuItem != null && latestMealMenuItem.IsAvailable;
                 if (latestMealMenuItem != null)
                 {
@@ -51,8 +51,8 @@ namespace Hotel.Droid.Helpers
 
         public string GetBasketTotal()
         {
-            var total = default(decimal);
-            foreach (var mealMenuItemFlatModel in this.Basket.Values.Where(basketItem => basketItem.IsAvailable))
+            decimal total = default(decimal);
+            foreach (MealMenuItemFlatModel mealMenuItemFlatModel in this.Basket.Values.Where(basketItem => basketItem.IsAvailable))
             {
                 total += decimal.Parse(mealMenuItemFlatModel.Price, new NumberFormatInfo() { NumberDecimalSeparator = ".", NumberDecimalDigits = 2 }) * mealMenuItemFlatModel.Quantity;
             }

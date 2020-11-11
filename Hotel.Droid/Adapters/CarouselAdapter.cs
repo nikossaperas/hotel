@@ -37,7 +37,7 @@ namespace Hotel.Droid.Adapters
 
 		public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
 		{
-			var imageName = this.Images[position];
+			string imageName = this.Images[position];
 
 			if (holder is CarouselViewHolder carouselHolder)
 			{
@@ -73,7 +73,7 @@ namespace Hotel.Droid.Adapters
 
 		public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int viewType)
 		{
-			var itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
+			View itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
 			return new CarouselViewHolder(itemView);
 		}
 
@@ -84,7 +84,7 @@ namespace Hotel.Droid.Adapters
 
 		public override void OnViewRecycled(Java.Lang.Object holder)
 		{
-			var carouselHolder = holder as CarouselViewHolder;
+			CarouselViewHolder carouselHolder = holder as CarouselViewHolder;
 			carouselHolder?.Image?.SetImageDrawable(null);
 			carouselHolder?.DisposeSubscriptions();
 			base.OnViewRecycled(holder);

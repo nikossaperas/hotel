@@ -15,6 +15,7 @@ using Android.OS;
 using Android.Runtime;
 using Android.Support.V7.Widget;
 using Android.Views;
+using Android.Views.InputMethods;
 using Android.Widget;
 using Google.Android.Material.Snackbar;
 using Hotel.Droid.Activities;
@@ -97,7 +98,7 @@ namespace Hotel.Droid.Fragments
 				textInputEditTextCode.Text = string.Empty;
 				UIHelper.ShowAlert(this.Activity, this.GetString(Resource.String.general_thank_you_message));
 				//Hide the keyboard!
-				var imm = (Android.Views.InputMethods.InputMethodManager)(this.Activity).GetSystemService(Context.InputMethodService);
+				InputMethodManager imm = (Android.Views.InputMethods.InputMethodManager)(this.Activity).GetSystemService(Context.InputMethodService);
 				imm.HideSoftInputFromWindow(base.View.WindowToken, Android.Views.InputMethods.HideSoftInputFlags.None);
 			}
 
@@ -204,8 +205,8 @@ namespace Hotel.Droid.Fragments
 
 
 			//Google API-Fused Location API
-			var apiAvailability = GoogleApiAvailability.Instance;
-			var resultCode = apiAvailability.IsGooglePlayServicesAvailable(this.Activity);
+			GoogleApiAvailability apiAvailability = GoogleApiAvailability.Instance;
+			int resultCode = apiAvailability.IsGooglePlayServicesAvailable(this.Activity);
 			if (resultCode == ConnectionResult.Success)
 			{
 				this.getFusedLocationTask = new Helpers.GetFusedLocationTask(this);
@@ -280,20 +281,20 @@ namespace Hotel.Droid.Fragments
 			{
 				try
 				{
-					var httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+					HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 					Task<HttpResponseMessage> getVerifyPartner = httpClient.GetAsync(UIHelper.GetVerifyPartnerUrl(this.partnerCode, this.installationId));
 
 					Func<Task> verifyPartner = async () =>
 					{
-						var resultsResponse = await getVerifyPartner;
-						var jsonResponse = resultsResponse.Content.ReadAsStringAsync().Result;
+						HttpResponseMessage resultsResponse = await getVerifyPartner;
+						string jsonResponse = resultsResponse.Content.ReadAsStringAsync().Result;
 						if (!string.IsNullOrEmpty(jsonResponse))
 						{
 							this.authorizationModel = Newtonsoft.Json.JsonConvert.DeserializeObject<AuthorizationModel>(jsonResponse);
 						}
 					};
 
-					this.weekPartnersFragment.TryGetTarget(out var partnersFragment);
+					this.weekPartnersFragment.TryGetTarget(out VerifyPartnerFragment partnersFragment);
 					if (partnersFragment != null)
 					{
 						verifyPartner().Wait();
@@ -326,7 +327,7 @@ namespace Hotel.Droid.Fragments
 				}
 				catch (Exception ex)
 				{
-					var messagesDictionary = new Dictionary<string, string>
+					Dictionary<string, string> messagesDictionary = new Dictionary<string, string>
 					{
 					   {"message", "Unable to verify partner:" + this.partnerCode}
 					};
@@ -338,7 +339,7 @@ namespace Hotel.Droid.Fragments
 
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
-				this.weekPartnersFragment.TryGetTarget(out var partnersFragment);
+				this.weekPartnersFragment.TryGetTarget(out VerifyPartnerFragment partnersFragment);
 				partnersFragment?.HandlePartnerSubmit();
 			}
 		}

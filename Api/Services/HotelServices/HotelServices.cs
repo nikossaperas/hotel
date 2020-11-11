@@ -40,7 +40,7 @@ namespace Api.Services.HotelServices
 
 			try
 			{
-				using var access = await this.ThreadSafetyGuard.Admit(new ServiceRequestUpdate { RequestKey = requestKey });
+				using IDisposable access = await this.ThreadSafetyGuard.Admit(new ServiceRequestUpdate { RequestKey = requestKey });
 				{
 					string collectionItemUrlPath;
 					BasicServiceRequest currentModel;
@@ -122,7 +122,7 @@ namespace Api.Services.HotelServices
 
 			try
 			{
-				using var access = await this.ThreadSafetyGuard.Admit(new ServiceRequestUpdate { RequestKey = requestKey });
+				using IDisposable access = await this.ThreadSafetyGuard.Admit(new ServiceRequestUpdate { RequestKey = requestKey });
 				{
 					string collectionItemUrlPath;
 					IRequestModel currentModel;
@@ -152,7 +152,7 @@ namespace Api.Services.HotelServices
 							{
 								collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(requestKey);
 								currentModel = await this.FirebaseRestClientService.GetCollectionItem<TransferRequest>(collectionItemUrlPath);
-								currentStatus = ((TransferRequest)currentModel).Status;
+								currentStatus = (int)((TransferRequest)currentModel).Status;
 								installationId = ((TransferRequest)currentModel).InstallationId;
 								this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {((TransferRequest)currentModel).Status} - new status {newStatus}");
 

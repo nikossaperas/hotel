@@ -61,7 +61,7 @@ namespace Hotel.Droid.Activities
 
 		protected override void OnSaveInstanceState(Bundle outState)
 		{
-			var existingExtras = this.Intent?.Extras ?? new Bundle();
+			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
 			existingExtras.PutString("houseModel", JsonConvert.SerializeObject(this.House));
 			this.Intent?.PutExtras(existingExtras);
 			base.OnSaveInstanceState(outState);

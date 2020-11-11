@@ -64,9 +64,9 @@ namespace Api.Services.Information
 
 		private List<InformationItem> GetRestaurants()
 		{
-			var informationItems = new List<InformationItem>();
+			List<InformationItem> informationItems = new List<InformationItem>();
 
-			var obati = new InformationItem
+			InformationItem obati = new InformationItem
 			{
 				Title = "Obati",
 				Text = "Local and international kitchen. Interesting wine list. Glastros, Mykonos.",
@@ -76,7 +76,7 @@ namespace Api.Services.Information
 			};
 			informationItems.Add(obati);
 
-			var limnios = new InformationItem
+			InformationItem limnios = new InformationItem
 			{
 				Title = "Limnios",
 				Text = "Local kitchen. Beautiful view, especially on sundown. Agios Stefanos, up on the hill.",
@@ -86,7 +86,7 @@ namespace Api.Services.Information
 			};
 			informationItems.Add(limnios);
 
-			var tsaf = new InformationItem
+			InformationItem tsaf = new InformationItem
 			{
 				Title = "Tsaf",
 				Text = "In Ano Mera square. Fish restaurant.",
@@ -96,7 +96,7 @@ namespace Api.Services.Information
 			};
 			informationItems.Add(tsaf);
 
-			var appaloosa = new InformationItem
+			InformationItem appaloosa = new InformationItem
 			{
 				Title = "Appaloosa",
 				Text = "Multi-ethnic kitchen and cocktail bar. Mavrogeni street, Goumenio Sq.",
@@ -106,7 +106,7 @@ namespace Api.Services.Information
 			};
 			informationItems.Add(appaloosa);
 
-			var maereio = new InformationItem
+			InformationItem maereio = new InformationItem
 			{
 				Title = "Ma’ereio",
 				Text = "Local kitchen. N. Kalogera 16 street. ",
@@ -117,7 +117,7 @@ namespace Api.Services.Information
 			informationItems.Add(maereio);
 
 
-			var sevenEpta = new InformationItem
+			InformationItem sevenEpta = new InformationItem
 			{
 				Title = "Seven – Epta",
 				Text = "In Ano Mera square. Greek kitchen. Low prices. Suitable for vegeterians.",
@@ -127,7 +127,7 @@ namespace Api.Services.Information
 			};
 			informationItems.Add(sevenEpta);
 
-			var meating = new InformationItem
+			InformationItem meating = new InformationItem
 			{
 				Title = "M-eating",
 				Text = "Mediterranean and local kitchen. N. Kalogera 10 street.",
@@ -142,9 +142,9 @@ namespace Api.Services.Information
 
 		private List<InformationItem> GetMuseums()
 		{
-			var informationItems = new List<InformationItem>();
+			List<InformationItem> informationItems = new List<InformationItem>();
 
-			var tourliani = new InformationItem
+			InformationItem tourliani = new InformationItem
 			{
 				Title = "Tourliani Monastery",
 				Text = "Historic monastery dedicated to Virgin Mary. Wonderful architecture. Ano Mera sq.",
@@ -154,7 +154,7 @@ namespace Api.Services.Information
 			};
 			informationItems.Add(tourliani);
 
-			var municipalGallery = new InformationItem
+			InformationItem municipalGallery = new InformationItem
 			{
 				Title = "Municipal Gallery",
 				Text = "Interesting exhibitions. Free of charge. Matogianni str.",
@@ -164,7 +164,7 @@ namespace Api.Services.Information
 			};
 			informationItems.Add(municipalGallery);
 
-			var archeologicalMuseum = new InformationItem
+			InformationItem archeologicalMuseum = new InformationItem
 			{
 				Title = "Archeological Museum",
 				Text = "Exhibition of life from pre-historic to late-Hellenistic Rhenia and Mykonos. Current Exhibition: “The Palace at 4 a.m.”: Modern artists are inspired by museum exhibits. Old Port, opposite to taxi station.",
@@ -174,7 +174,7 @@ namespace Api.Services.Information
 			};
 			informationItems.Add(archeologicalMuseum);
 
-			var folkloreMuseum = new InformationItem
+			InformationItem folkloreMuseum = new InformationItem
 			{
 				Title = "Folklore Museum",
 				Text = "Shows the life of Mykonos’ inhabitants during the last four centuries. Interesting collections. Kastro, near Paraportiani church. Two annexes: “Lena’s House” (Matogianni str.) and “Boni’s Windmill” (Old Road to Ano Mera).",
@@ -184,7 +184,7 @@ namespace Api.Services.Information
 			};
 			informationItems.Add(folkloreMuseum);
 
-			var maritimeMuseum = new InformationItem
+			InformationItem maritimeMuseum = new InformationItem
 			{
 				Title = "Maritime Museum",
 				Text = "Greek maritime history from ancient times to our days. Matogianni str.",
@@ -194,7 +194,7 @@ namespace Api.Services.Information
 			};
 			informationItems.Add(maritimeMuseum);
 
-			var lenasHouseMuseum = new InformationItem
+			InformationItem lenasHouseMuseum = new InformationItem
 			{
 				Title = "'Lena’s House' Museum",
 				Text = "Locally handmade jewelry and toys inspired by museum collections. Matogianni str.",
@@ -209,9 +209,9 @@ namespace Api.Services.Information
 
 		private List<InformationItem> GetSouvenirs()
 		{
-			var informationItems = new List<InformationItem>();
+			List<InformationItem> informationItems = new List<InformationItem>();
 
-			var mykonosFarmers = new InformationItem
+			InformationItem mykonosFarmers = new InformationItem
 			{
 				Title = "Mykonos Farmers",
 				Text = "Local cheesemaking combining traditional knowledge with modern techniques. Cooking classes. Agios Lazaros, Mykonos.",
@@ -221,7 +221,7 @@ namespace Api.Services.Information
 			};
 			informationItems.Add(mykonosFarmers);
 
-			var kiposXidaki = new InformationItem
+			InformationItem kiposXidaki = new InformationItem
 			{
 				Title = "Kipos Xidaki",
 				Text = "Local wines and spirits handmade in a small vineyard in Koutela.You can find them in Flora Market: 1)opposite to Mykonos aeroport, 2)Ano Mera center.",
@@ -231,7 +231,7 @@ namespace Api.Services.Information
 			};
 			informationItems.Add(kiposXidaki);
 
-			var beerMikonu = new InformationItem
+			InformationItem beerMikonu = new InformationItem
 			{
 				Title = "Beer Mikonu",
 				Text = "You can find the locally made beer in several bars, beach bars, taverns, supermarkets and restaurants. They also organize private tours and tasting.",
@@ -241,7 +241,7 @@ namespace Api.Services.Information
 			};
 			informationItems.Add(beerMikonu);
 
-			var triciclo = new InformationItem
+			InformationItem triciclo = new InformationItem
 			{
 				Title = "Triciclo Art Shop",
 				Text = "Handmade souvenirs from Greek artists. Excellent quality. 3 Voinovits Ioanni str.",
@@ -251,7 +251,7 @@ namespace Api.Services.Information
 			};
 			informationItems.Add(triciclo);
 
-			var delos = new InformationItem
+			InformationItem delos = new InformationItem
 			{
 				Title = "Delos Market",
 				Text = "At the cheese section, don’t miss local cheese “xinotiro” and spicy spread cheese “kopanisti”. Local brands: Mykonos Farmers and Tyrokomio Mykonou. Argyrena, on the way to Ano Mera, next to Venetis bakery.",
@@ -266,9 +266,9 @@ namespace Api.Services.Information
 
 		private List<InformationItem> GetTransportation()
 		{
-			var informationItems = new List<InformationItem>();
+			List<InformationItem> informationItems = new List<InformationItem>();
 
-			var iMove = new InformationItem
+			InformationItem iMove = new InformationItem
 			{
 				Title = "iMovie Taxi",
 				Text = "",
@@ -278,7 +278,7 @@ namespace Api.Services.Information
 			};
 			informationItems.Add(iMove);
 
-			var aegean = new InformationItem
+			InformationItem aegean = new InformationItem
 			{
 				Title = "Aegean Taxi",
 				Text = "",

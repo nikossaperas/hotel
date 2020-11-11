@@ -19,6 +19,7 @@ using Hotel.Droid.Helpers;
 using Java.Util;
 using Microsoft.AppCenter.Crashes;
 using Xamarin.Essentials;
+using Object = Java.Lang.Object;
 using Observable = System.Reactive.Linq.Observable;
 
 namespace Hotel.Droid.Activities
@@ -200,7 +201,7 @@ namespace Hotel.Droid.Activities
 
 					MainThread.BeginInvokeOnMainThread(() =>
 					{
-						var minutesString = string.Empty;
+						string minutesString = string.Empty;
 
 						if (minutes >= 1)
 						{
@@ -251,7 +252,7 @@ namespace Hotel.Droid.Activities
 
 							this.serviceRequestDialog.SetMessageAndResetAnimation(GetString(Resource.String.BasicServiceStuffNotAvailable));
 
-							var positiveButton = this.serviceRequestDialog.GetButton((int)DialogButtonType.Positive);
+							Button positiveButton = this.serviceRequestDialog.GetButton((int)DialogButtonType.Positive);
 							this.serviceRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), new ServiceAlertDialogListener(this, Enums.BasicServiceRequestsStatus.UserCanceled));
 							if (positiveButton != null)
 							{
@@ -304,7 +305,7 @@ namespace Hotel.Droid.Activities
 						DisposeServiceRequestSubscriptions();
 
 						this.serviceRequestDialog.SetMessageAndAnimation("Hotel stuff Accepted your request! \n Press OK!", cancelAnimation: true);
-						var positiveButton = this.serviceRequestDialog.GetButton((int)DialogButtonType.Positive);
+						Button positiveButton = this.serviceRequestDialog.GetButton((int)DialogButtonType.Positive);
 						this.serviceRequestDialog.SetButton((int)DialogButtonType.Positive, "OK!", new ServiceAlertDialogListener(this, Enums.BasicServiceRequestsStatus.Accepted));
 						if (positiveButton != null)
 						{
@@ -323,7 +324,7 @@ namespace Hotel.Droid.Activities
 
 						this.serviceRequestDialog.SetMessageAndAnimation("Hotel stuff Declined your request", cancelAnimation: true);
 						this.serviceRequestDialog.SetButton((int)DialogButtonType.Positive, "OK", new ServiceAlertDialogListener(this, Enums.BasicServiceRequestsStatus.Declined));
-						var positiveButton = this.serviceRequestDialog.GetButton((int)DialogButtonType.Positive);
+						Button positiveButton = this.serviceRequestDialog.GetButton((int)DialogButtonType.Positive);
 						if (positiveButton != null)
 						{
 							positiveButton.Text = "OK";
@@ -504,7 +505,7 @@ namespace Hotel.Droid.Activities
 
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
-				this.weekActivity.TryGetTarget(out var activity);
+				this.weekActivity.TryGetTarget(out BasicServicesActivity activity);
 				activity?.HandleFirebaseServiceRequestResponse(this.newServiceRequestKey);
 			}
 		}
@@ -527,7 +528,7 @@ namespace Hotel.Droid.Activities
 
 			public void OnDataChange(DataSnapshot snapshot)
 			{
-				this.weakActivity.TryGetTarget(out var activity);
+				this.weakActivity.TryGetTarget(out BasicServicesActivity activity);
 				activity?.HandleServiceRequestStatusChange(snapshot.Value.ToString(), this.key);
 			}
 		}
@@ -551,7 +552,7 @@ namespace Hotel.Droid.Activities
 				try
 				{
 					DatabaseReference itemRef = ServicesProvider.FirebaseClient.Instance.GetReference(this.serviceType).Child(this.key);
-					var updateData = new Dictionary<string, Java.Lang.Object>
+					Dictionary<string, Object> updateData = new Dictionary<string, Java.Lang.Object>
 					{
 						{"Status", (int) this.status},
 						{"InstallationId_Status", $"{this.installationId}_{(int) this.status}"}
@@ -580,7 +581,7 @@ namespace Hotel.Droid.Activities
 
 			public void OnClick(IDialogInterface dialog, int which)
 			{
-				this.weakActivity.TryGetTarget(out var activity);
+				this.weakActivity.TryGetTarget(out BasicServicesActivity activity);
 				activity?.HandleServiceRequestDialogSelection(this.action);
 			}
 		}

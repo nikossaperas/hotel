@@ -14,12 +14,14 @@ using Android.Runtime;
 using Xamarin.Essentials;
 using FFImageLoading;
 using Android.Gms.Common;
+using Android.Support.V7.Widget;
 using Framework.Common;
 using Framework.Models;
 using Google.Android.Material.Navigation;
 using Microsoft.AppCenter.Analytics;
 using Hotel.Droid.Fragments;
 using Hotel.Droid.Helpers;
+using Fragment = Android.Support.V4.App.Fragment;
 using FragmentTransaction = Android.Support.V4.App.FragmentTransaction;
 
 namespace Hotel.Droid.Activities
@@ -51,7 +53,7 @@ namespace Hotel.Droid.Activities
 
 		private async Task InitModel()
 		{
-			var jsonModel = this.Intent.GetStringExtra("housesModel");
+			string jsonModel = this.Intent.GetStringExtra("housesModel");
 			if (string.IsNullOrEmpty(jsonModel))
 			{
 				jsonModel = await SecureStorage.GetAsync("housesModel");
@@ -70,10 +72,10 @@ namespace Hotel.Droid.Activities
 
 			await InitModel();
 
-			var toolbar = FindViewById<Android.Support.V7.Widget.Toolbar>(Resource.Id.toolbar);
+			Toolbar toolbar = FindViewById<Android.Support.V7.Widget.Toolbar>(Resource.Id.toolbar);
 			SetSupportActionBar(toolbar);
 
-			var drawer = FindViewById<DrawerLayout>(Resource.Id.drawer_layout);
+			DrawerLayout drawer = FindViewById<DrawerLayout>(Resource.Id.drawer_layout);
 
 			if (this.DrawerListener != null)
 			{
@@ -83,19 +85,19 @@ namespace Hotel.Droid.Activities
 			drawer.AddDrawerListener(this.DrawerListener);
 			this.DrawerListener.SyncState();
 
-			var navigationView = FindViewById<NavigationView>(Resource.Id.nav_view);
+			NavigationView navigationView = FindViewById<NavigationView>(Resource.Id.nav_view);
 
 			//Making the Group Titles Bold
-			var ilianthosHousesGroupTitle = navigationView.Menu.FindItem(Resource.Id.nav_group_title_ilianthos_houses);
+			IMenuItem ilianthosHousesGroupTitle = navigationView.Menu.FindItem(Resource.Id.nav_group_title_ilianthos_houses);
 			ilianthosHousesGroupTitle.SetTitle(UIHelper.GetBoldString(ilianthosHousesGroupTitle.TitleFormatted.ToArray()));
 
-			var thingsToDoGroupTitle = navigationView.Menu.FindItem(Resource.Id.nav_group_title_things_to_do);
+			IMenuItem thingsToDoGroupTitle = navigationView.Menu.FindItem(Resource.Id.nav_group_title_things_to_do);
 			thingsToDoGroupTitle.SetTitle(UIHelper.GetBoldString(thingsToDoGroupTitle.TitleFormatted.ToArray()));
 
-			var reservationsDoGroupTitle = navigationView.Menu.FindItem(Resource.Id.nav_group_title_reservations);
+			IMenuItem reservationsDoGroupTitle = navigationView.Menu.FindItem(Resource.Id.nav_group_title_reservations);
 			reservationsDoGroupTitle.SetTitle(UIHelper.GetBoldString(reservationsDoGroupTitle.TitleFormatted.ToArray()));
 
-			var servicesGroupTitle = navigationView.Menu.FindItem(Resource.Id.nav_group_title_services);
+			IMenuItem servicesGroupTitle = navigationView.Menu.FindItem(Resource.Id.nav_group_title_services);
 			servicesGroupTitle.SetTitle(UIHelper.GetBoldString(servicesGroupTitle.TitleFormatted.ToArray()));
 
 			navigationView.SetNavigationItemSelectedListener(this);
@@ -129,14 +131,14 @@ namespace Hotel.Droid.Activities
 				return;
 			}
 
-			var channelName = "NotificationsChannel";
-			var channelDescription = string.Empty;
-			var channel = new NotificationChannel("NotificationsChannel", channelName, NotificationImportance.Default)
+			string channelName = "NotificationsChannel";
+			string channelDescription = string.Empty;
+			NotificationChannel channel = new NotificationChannel("NotificationsChannel", channelName, NotificationImportance.Default)
 			{
 				Description = channelDescription
 			};
 
-			var notificationManager = (NotificationManager)GetSystemService(NotificationService);
+			NotificationManager notificationManager = (NotificationManager)GetSystemService(NotificationService);
 			notificationManager.CreateNotificationChannel(channel);
 		}
 
@@ -176,7 +178,7 @@ namespace Hotel.Droid.Activities
 
 		private void ShowPage(int id)
 		{
-			var newPage = GetCurrentDisplayPageFromLayoutId(id);
+			int newPage = GetCurrentDisplayPageFromLayoutId(id);
 
 			if ((int)GetCurrentPage() == newPage)
 				return;
@@ -333,7 +335,7 @@ namespace Hotel.Droid.Activities
 			{
 				case Resource.Id.action_settings:
 					{
-						var settingsActivityIntent = new Intent(Application.Context, typeof(SettingsActivity));
+						Intent settingsActivityIntent = new Intent(Application.Context, typeof(SettingsActivity));
 						this.StartActivity(settingsActivityIntent);
 						return true;
 					}
@@ -348,7 +350,7 @@ namespace Hotel.Droid.Activities
 
 		public DroidPages GetCurrentPage()
 		{
-			var currentFragment = this.SupportFragmentManager.Fragments.FirstOrDefault();
+			Fragment currentFragment = this.SupportFragmentManager.Fragments.FirstOrDefault();
 
 			switch (currentFragment)
 			{
@@ -415,9 +417,8 @@ namespace Hotel.Droid.Activities
 
 		private void SaveCurrentSelectedPage()
 		{
-			var existingExtras = this.Intent.Extras ?? new Bundle();
-			//existingExtras.PutInt("DisplayedChild", this.MainViewFlipper.DisplayedChild);
-			this.Intent.PutExtras(existingExtras);
+			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
+			this.Intent?.PutExtras(existingExtras);
 		}
 
 		public override void OnTrimMemory([GeneratedEnum] TrimMemory level)
@@ -437,14 +438,14 @@ namespace Hotel.Droid.Activities
 
 		private void PreLoadImages()
 		{
-			var heliosHouseModel = this.HousesModel?.FirstOrDefault(h => h.Name == DroidPages.Helios.ToString());
-			var heliosHouseModelFirstImage = heliosHouseModel?.Images.FirstOrDefault(i => i.EndsWith("_1"));
+			House heliosHouseModel = this.HousesModel?.FirstOrDefault(h => h.Name == DroidPages.Helios.ToString());
+			string heliosHouseModelFirstImage = heliosHouseModel?.Images.FirstOrDefault(i => i.EndsWith("_1"));
 
-			var anthosHouseModel = this.HousesModel?.FirstOrDefault(h => h.Name == DroidPages.Anthos.ToString());
-			var anthosHouseModelFirstImage = anthosHouseModel?.Images.FirstOrDefault(i => i.EndsWith("_1"));
+			House anthosHouseModel = this.HousesModel?.FirstOrDefault(h => h.Name == DroidPages.Anthos.ToString());
+			string anthosHouseModelFirstImage = anthosHouseModel?.Images.FirstOrDefault(i => i.EndsWith("_1"));
 
-			var faethonHouseModel = this.HousesModel?.FirstOrDefault(h => h.Name == DroidPages.Faethon.ToString());
-			var faethonHouseModelFirstImage = faethonHouseModel?.Images.FirstOrDefault(i => i.EndsWith("_1"));
+			House faethonHouseModel = this.HousesModel?.FirstOrDefault(h => h.Name == DroidPages.Faethon.ToString());
+			string faethonHouseModelFirstImage = faethonHouseModel?.Images.FirstOrDefault(i => i.EndsWith("_1"));
 
 			if (heliosHouseModelFirstImage != null && !ServicesProvider.ImageKeysHolder.IsImageInCache(heliosHouseModelFirstImage, Enums.ImageType.Home.ToString()))
 			{

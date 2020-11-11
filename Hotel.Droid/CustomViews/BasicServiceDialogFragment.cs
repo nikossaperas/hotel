@@ -17,7 +17,7 @@ namespace Hotel.Droid.CustomViews
 		}
 		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
 		{
-			var view = inflater.Inflate(Resource.Layout.alert_dialog_basic_service, container, false);
+			View view = inflater.Inflate(Resource.Layout.alert_dialog_basic_service, container, false);
 
 			return view;
 		}

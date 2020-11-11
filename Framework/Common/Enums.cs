@@ -168,7 +168,7 @@ namespace Framework.Common
 		{
 			Type type = value.GetType();
 			FieldInfo fieldInfo = type.GetField(value.ToString());
-			var atts = (EnumAttribute[])fieldInfo.GetCustomAttributes(typeof(EnumAttribute), false);
+			EnumAttribute[] atts = (EnumAttribute[])fieldInfo.GetCustomAttributes(typeof(EnumAttribute), false);
 			return atts.Length > 0 ? (atts[0] as DisplayText)?.Value : value.ToString();
 		}
 	}

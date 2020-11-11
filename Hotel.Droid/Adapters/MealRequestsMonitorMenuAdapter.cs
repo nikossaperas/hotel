@@ -52,7 +52,7 @@ namespace Hotel.Droid.Adapters
 
 		public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
 		{
-			var modelItem = this.MealRequestsModels[position];
+			MealMenuItemFlatModel modelItem = this.MealRequestsModels[position];
 
 			switch (holder)
 			{
@@ -82,12 +82,12 @@ namespace Hotel.Droid.Adapters
 			{
 				case Resource.Layout.holder_meal_request_monitor_menu_category_item:
 					{
-						var itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
+						View itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
 						return new MealRequestsMonitorMenuCategoryItemViewHolder(itemView);
 					}
 				case Resource.Layout.holder_meal_request_monitor_menu_item:
 					{
-						var itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
+						View itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
 						return new MealRequestsMonitorMenuItemViewHolder(itemView);
 					}
 				default:
@@ -97,7 +97,7 @@ namespace Hotel.Droid.Adapters
 
 		public override int GetItemViewType(int position)
 		{
-			var modelItem = this.MealRequestsModels[position];
+			MealMenuItemFlatModel modelItem = this.MealRequestsModels[position];
 			return modelItem.IsCategory ? Resource.Layout.holder_meal_request_monitor_menu_category_item : Resource.Layout.holder_meal_request_monitor_menu_item;
 		}
 

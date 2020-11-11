@@ -73,7 +73,7 @@ namespace Hotel.Droid.Activities
 
 		public override string GetActionData()
 		{
-			var actionData = new List<string>();
+			List<string> actionData = new List<string>();
 
 			if (this.sleepersCheckBox.Checked)
 				actionData.Add(Enums.AmenitiesRequest.Sleepers.ToString());

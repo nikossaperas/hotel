@@ -86,7 +86,7 @@ namespace Api.Services.Stripe
 
 				Reservation reservation = await this.ReservationService.GetReservation(reservationCode);
 
-				var paymentIntentCreateOptions = new PaymentIntentCreateOptions
+				PaymentIntentCreateOptions paymentIntentCreateOptions = new PaymentIntentCreateOptions
 				{
 					// convert the amount of £12.50 to pennies i.e. 1250
 					Amount = (long)(decimal.Parse(total,
@@ -123,7 +123,7 @@ namespace Api.Services.Stripe
 				if (intent == null)
 					return false;
 
-				var paymentRequestInfoObject = new PaymentRequest
+				PaymentRequest paymentRequestInfoObject = new PaymentRequest
 				{
 					userfirebasetoken = userFirebaseToken,
 					requestkey = requestKey,
@@ -184,7 +184,7 @@ namespace Api.Services.Stripe
 				if (paymentRequest == null)
 					throw new InvalidOperationException();
 
-				var webHookContent = String.Empty;
+				string webHookContent = String.Empty;
 				int UpdatedStatus = -1;
 				string redirectURL = "";
 

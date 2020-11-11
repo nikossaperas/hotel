@@ -245,7 +245,7 @@ namespace Hotel.Droid.Activities
 
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
-				this.notificationActivity.TryGetTarget(out var activity);
+				this.notificationActivity.TryGetTarget(out NotificationActivity activity);
 				activity?.HandleModel(this.notification, this.message);
 			}
 		}

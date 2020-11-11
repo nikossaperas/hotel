@@ -24,7 +24,7 @@ namespace Hotel.Droid.Adapters
 
         public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
         {
-            var imageName = this.Images[position];
+            string imageName = this.Images[position];
 
             if (holder is GalleryViewHolder galleryViewHolder)
             {
@@ -57,7 +57,7 @@ namespace Hotel.Droid.Adapters
 
         public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int viewType)
         {
-            var itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
+            View itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
             return new GalleryViewHolder(itemView);
         }
 
@@ -68,7 +68,7 @@ namespace Hotel.Droid.Adapters
 
         public override void OnViewRecycled(Java.Lang.Object holder)
         {
-            var galleryViewHolder = holder as GalleryViewHolder;
+            GalleryViewHolder galleryViewHolder = holder as GalleryViewHolder;
             galleryViewHolder?.Image.SetImageDrawable(null);
             galleryViewHolder?.DisposeSubscriptions();
             base.OnViewRecycled(holder);

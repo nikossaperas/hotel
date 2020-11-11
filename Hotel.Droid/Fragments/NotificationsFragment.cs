@@ -80,7 +80,7 @@ namespace Hotel.Droid.Fragments
 				}
 				else
 				{
-					var newAdapter = new NotificationsAdapter(notifications);
+					NotificationsAdapter newAdapter = new NotificationsAdapter(notifications);
 					newAdapter.SetNotificationItemClickListener(new NotificationItemClickListener(this.NotificationsRecycler, this.Activity));
 					this.NotificationsRecycler.SetAdapter(newAdapter);
 					this.NotificationsRecycler.GetAdapter().NotifyDataSetChanged();
@@ -147,12 +147,12 @@ namespace Hotel.Droid.Fragments
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
-				var httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 				Task<HttpResponseMessage> getModelsTask = httpClient.GetAsync("http://ilianthoshouses.com/Notifications/en/all?type=json");
 
 				Func<Task> GetModels = async () =>
 				{
-					var resultsResponse = await getModelsTask;
+					HttpResponseMessage resultsResponse = await getModelsTask;
 					this.Notifications = Newtonsoft.Json.JsonConvert.DeserializeObject<List<Notification>>(resultsResponse.Content.ReadAsStringAsync().Result);
 				};
 
@@ -162,7 +162,7 @@ namespace Hotel.Droid.Fragments
 				}
 				catch (Exception ex)
 				{
-					this.notificationsFragment.TryGetTarget(out var notificationsfragment);
+					this.notificationsFragment.TryGetTarget(out NotificationsFragment notificationsfragment);
 					if (notificationsfragment != null)
 					{
 						//No internet connection
@@ -182,7 +182,7 @@ namespace Hotel.Droid.Fragments
 
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
-				this.notificationsFragment.TryGetTarget(out var fragment);
+				this.notificationsFragment.TryGetTarget(out NotificationsFragment fragment);
 				fragment?.HandleModel(this.Notifications, this.Message);
 			}
 		}
@@ -207,11 +207,11 @@ namespace Hotel.Droid.Fragments
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (obj) =>
 				{
-					weakMainActivity.TryGetTarget(out var mainActivity);
+					weakMainActivity.TryGetTarget(out FragmentActivity mainActivity);
 					if (mainActivity != null)
 					{
-						var notificationId = obj as string;
-						var notificationActivityIntent = new Intent(Application.Context, typeof(NotificationActivity));
+						string notificationId = obj as string;
+						Intent notificationActivityIntent = new Intent(Application.Context, typeof(NotificationActivity));
 						notificationActivityIntent.PutExtra("NotificationId", notificationId);
 						notificationActivityIntent.PutExtra("Event", true);
 						mainActivity.StartActivity(notificationActivityIntent);
@@ -221,14 +221,14 @@ namespace Hotel.Droid.Fragments
 
 		public void OnClick(View v)
 		{
-			notificationsRecycler.TryGetTarget(out var recycler);
-			weakMainActivity.TryGetTarget(out var activity);
+			notificationsRecycler.TryGetTarget(out RecyclerView recycler);
+			weakMainActivity.TryGetTarget(out FragmentActivity activity);
 
 			if (recycler != null && activity != null)
 			{
-				var itemPosition = recycler.GetChildAdapterPosition(v);
+				int itemPosition = recycler.GetChildAdapterPosition(v);
 
-				var notificationsAdapter = recycler.GetAdapter() as NotificationsAdapter;
+				NotificationsAdapter notificationsAdapter = recycler.GetAdapter() as NotificationsAdapter;
 
 				Notification notification = notificationsAdapter?.GetModel()?.ElementAtOrDefault(itemPosition);
 				if (notification != null)

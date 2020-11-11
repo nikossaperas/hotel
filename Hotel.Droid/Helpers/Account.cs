@@ -9,13 +9,13 @@ namespace Hotel.Droid.Helpers
 	{
 		public static async Task<bool> ValidReservation()
 		{
-			var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
-			var firebaseUserEmail = await SecureStorage.GetAsync("FirebaseUserEmail");
-			var firebaseUserPassword = await SecureStorage.GetAsync("FirebaseUserPassword");
-			var stripePublicToken = await SecureStorage.GetAsync("StripePublicToken");
-			var checkinDate = await SecureStorage.GetAsync("CheckinDate");
-			var checkoutDate = await SecureStorage.GetAsync("CheckoutDate");
-			var reservationCode = await SecureStorage.GetAsync("ReservationCode");
+			string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+			string firebaseUserEmail = await SecureStorage.GetAsync("FirebaseUserEmail");
+			string firebaseUserPassword = await SecureStorage.GetAsync("FirebaseUserPassword");
+			string stripePublicToken = await SecureStorage.GetAsync("StripePublicToken");
+			string checkinDate = await SecureStorage.GetAsync("CheckinDate");
+			string checkoutDate = await SecureStorage.GetAsync("CheckoutDate");
+			string reservationCode = await SecureStorage.GetAsync("ReservationCode");
 
 			if (!string.IsNullOrWhiteSpace(serverAPIToken) &&
 			    !string.IsNullOrWhiteSpace(firebaseUserEmail) &&
@@ -44,26 +44,26 @@ namespace Hotel.Droid.Helpers
 
 		public static async Task<bool> HasReservationExpired()
 		{
-			var checkoutDateString = await SecureStorage.GetAsync("CheckoutDate");
-			var checkinDateString = await SecureStorage.GetAsync("CheckinDate");
+			string checkoutDateString = await SecureStorage.GetAsync("CheckoutDate");
+			string checkinDateString = await SecureStorage.GetAsync("CheckinDate");
 			if (string.IsNullOrWhiteSpace(checkinDateString) || string.IsNullOrWhiteSpace(checkoutDateString))
 				return true;
 
-			var requestOnFutureDate = false;
+			bool requestOnFutureDate = false;
 			if (DateTime.TryParseExact(checkoutDateString, "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime checkoutDate))
 			{
-				var greeceTime = DroidUtils.GetCurrentLocalDateTime();
+				DateTime greeceTime = DroidUtils.GetCurrentLocalDateTime();
 				requestOnFutureDate = greeceTime > checkoutDate.Date.AddHours(12);//Checkout is suppose to happen at 12 noon
 			}
 
-			var requestOnPastDate = false;
+			bool requestOnPastDate = false;
 			if (DateTime.TryParseExact(checkinDateString, "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime checkinDate))
 			{
-				var greeceTime = DroidUtils.GetCurrentLocalDateTime();
+				DateTime greeceTime = DroidUtils.GetCurrentLocalDateTime();
 				requestOnPastDate = greeceTime < checkinDate.Date.AddHours(12);//Checkin is suppose to happen at 12 noon
 			}
 
-			var deniedRequest = requestOnPastDate || requestOnFutureDate;
+			bool deniedRequest = requestOnPastDate || requestOnFutureDate;
 
 			return deniedRequest;
 		}

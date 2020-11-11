@@ -549,7 +549,7 @@ namespace Hotel.Droid.Activities
 				this.secureWebView.Visibility = ViewStates.Visible;
 				this.secureWebView.LoadUrl(Urls.GetThankYouUrl());
 
-				string message = closePaymentAfterResponse ? "You will be notified for your upcoming transfer Request" : "Your driver will start driving shortly...";
+				string message = closePaymentAfterResponse ? GetString(Resource.String.TransferRequestClientWillBeNotified) : GetString(Resource.String.TransferRequestDriverWillStart);
 				this.messageSnackBar = UIHelper.GetSnackBar(this.ParentView, message, Snackbar.LengthIndefinite);
 				this.messageSnackBar.SetAction(GetString(Resource.String.OK), new MessageDialogListener(this, paymentFailed: false));
 				this.messageSnackBar.SetActionTextColor(Color.White);
@@ -714,7 +714,7 @@ namespace Hotel.Droid.Activities
 
 				int lastPos = this.creditCardEditText.SelectionStart;
 				string oldStr = this.creditCardEditText?.Text?.Replace(separator, "") ?? string.Empty;
-				
+
 				if (string.IsNullOrEmpty(oldStr))
 					return;
 
@@ -837,7 +837,7 @@ namespace Hotel.Droid.Activities
 
 				if (errorInExpiringDate)
 				{
-					this.creditCardMessageTextView.Text = creditCardExpirationEditText.Context?.GetString(Resource.String.InvalidCardDateFormat)??"Invalid date format";
+					this.creditCardMessageTextView.Text = creditCardExpirationEditText.Context?.GetString(Resource.String.InvalidCardDateFormat) ?? "Invalid date format";
 				}
 			}
 		}

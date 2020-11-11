@@ -25,7 +25,7 @@ namespace Api.Services.Mailer
 		{
 			try
 			{
-				using (var childLifeTimeScope = this.LifetimeScope.BeginLifetimeScope())
+				using (ILifetimeScope childLifeTimeScope = this.LifetimeScope.BeginLifetimeScope())
 				{
 					string mailJsonToSend = "{\"personalizations\": [{\"to\": [{\"email\": \"" + to + "\"}],\"subject\": \"" + subject + "\"}],\"from\": {\"email\": \"" + from + "\"},\"content\": [{\"type\": \"text/plain\",\"value\": \"" + body + "\"}]}";
 

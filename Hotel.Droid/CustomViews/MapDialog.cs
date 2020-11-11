@@ -61,8 +61,8 @@ namespace Hotel.Droid.CustomViews
 			mMap = googleMap;		
 
 			//Append the markers 
-			var pickupLatLng = new LatLng(double.Parse(this.transferRequestModel.PickUpLat), double.Parse(this.transferRequestModel.PickUpLng));
-			var destinationLatLng = new LatLng(double.Parse(this.transferRequestModel.DestinationLat), double.Parse(this.transferRequestModel.DestinationLng));
+			LatLng pickupLatLng = new LatLng(double.Parse(this.transferRequestModel.PickUpLat), double.Parse(this.transferRequestModel.PickUpLng));
+			LatLng destinationLatLng = new LatLng(double.Parse(this.transferRequestModel.DestinationLat), double.Parse(this.transferRequestModel.DestinationLng));
 
 			AddMarkerOnMap(Enums.TransferRequestMode.PickUp, pickupLatLng);
 			AddMarkerOnMap(Enums.TransferRequestMode.Destination, destinationLatLng);
@@ -77,22 +77,22 @@ namespace Hotel.Droid.CustomViews
 			CameraUpdate cameraUpdate = CameraUpdateFactory.NewLatLngBounds(bounds, padding);
 			mMap.AnimateCamera(cameraUpdate);
 			
-			var pickupAddressTextView = base.FindViewById<TextView>(Resource.Id.alert_dialog_map_pickupaddress_textview);
+			TextView pickupAddressTextView = base.FindViewById<TextView>(Resource.Id.alert_dialog_map_pickupaddress_textview);
 			pickupAddressTextView.Text = this.transferRequestModel.PickUpAddress;
 
-			var destinationAddressTextView = base.FindViewById<TextView>(Resource.Id.alert_dialog_map_destinationaddress_textview);
+			TextView destinationAddressTextView = base.FindViewById<TextView>(Resource.Id.alert_dialog_map_destinationaddress_textview);
 			destinationAddressTextView.Text = this.transferRequestModel.DestinationAddress;
 
-			var statusTextView = base.FindViewById<TextView>(Resource.Id.alert_dialog_map_status_textview);
+			TextView statusTextView = base.FindViewById<TextView>(Resource.Id.alert_dialog_map_status_textview);
 			statusTextView.Text = "Status:" + this.transferRequestModel.Status.ToString();
 
-			var requestTimeTextView = base.FindViewById<TextView>(Resource.Id.alert_dialog_map_requesttime_textview);
+			TextView requestTimeTextView = base.FindViewById<TextView>(Resource.Id.alert_dialog_map_requesttime_textview);
 			requestTimeTextView.Text = "Request Time:" + DroidUtils.GetDateStringFromUnixTimeMilliseconds(this.transferRequestModel.RequestTime);
 			
-			var reservationcodeTextView = base.FindViewById<TextView>(Resource.Id.alert_dialog_map_reservationcode_textview);
+			TextView reservationcodeTextView = base.FindViewById<TextView>(Resource.Id.alert_dialog_map_reservationcode_textview);
 			reservationcodeTextView.Text = "Reservation Code:" + this.transferRequestModel.ReservationCode;
 
-			var costTextView = base.FindViewById<TextView>(Resource.Id.alert_dialog_map_cost_textview);
+			TextView costTextView = base.FindViewById<TextView>(Resource.Id.alert_dialog_map_cost_textview);
 			costTextView.Text = "Cost:" + this.transferRequestModel.Total + " €";
 		}
 
@@ -135,7 +135,7 @@ namespace Hotel.Droid.CustomViews
 			{
 				if (currentactivity != null)
 				{					
-					var mapFragment = ((FragmentActivity)currentactivity).SupportFragmentManager.FindFragmentById(Resource.Id.alert_dialog_map_container) as CustomMapFragment;
+					CustomMapFragment mapFragment = ((FragmentActivity)currentactivity).SupportFragmentManager.FindFragmentById(Resource.Id.alert_dialog_map_container) as CustomMapFragment;
 					mapFragment?.GetMapAsync(dialog as IOnMapReadyCallback);
 				}
 			}

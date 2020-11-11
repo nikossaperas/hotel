@@ -21,7 +21,7 @@ namespace Hotel.Droid.Adapters
 
 		public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
 		{
-			var modelItem = this.OrderItemModels[position];
+			MealMenuItemFlatModel modelItem = this.OrderItemModels[position];
 
 			if (holder is MealRequestBasketOrderItemViewHolder itemHolder)
 			{
@@ -69,7 +69,7 @@ namespace Hotel.Droid.Adapters
 
 		public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int viewType)
 		{
-			var orderItemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
+			View orderItemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
 			return new MealRequestBasketOrderItemViewHolder(orderItemView);
 		}
 

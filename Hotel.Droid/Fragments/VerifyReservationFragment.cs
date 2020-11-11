@@ -20,6 +20,7 @@ using System.Reactive.Linq;
 using Android.Support.V7.Widget;
 using Xamarin.Essentials;
 using System.Threading;
+using Android.Views.InputMethods;
 using AndroidX.CardView.Widget;
 using Framework.Models;
 using Google.Android.Material.FloatingActionButton;
@@ -30,6 +31,7 @@ using Hotel.Droid.Interfaces;
 using Microsoft.AppCenter.Crashes;
 using ZXing.Mobile;
 using Framework.Common;
+using ZXing;
 
 namespace Hotel.Droid.Fragments
 {
@@ -91,7 +93,7 @@ namespace Hotel.Droid.Fragments
 			Task.Run(async () =>
 			{
 
-				var alreadyVerifiedReservation = await Account.ValidReservation();
+				bool alreadyVerifiedReservation = await Account.ValidReservation();
 
 				MainThread.BeginInvokeOnMainThread(() =>
 				{
@@ -169,7 +171,7 @@ namespace Hotel.Droid.Fragments
 					.SelectMany(x => x.Take(1))
 					.Select(x => Observable.FromAsync(async () =>
 					{
-						var status = await Permissions.CheckStatusAsync<Permissions.Camera>();
+						PermissionStatus status = await Permissions.CheckStatusAsync<Permissions.Camera>();
 
 						if (status != PermissionStatus.Granted)
 						{
@@ -181,7 +183,7 @@ namespace Hotel.Droid.Fragments
 
 						MobileBarcodeScanner.Initialize(this.Activity.Application);
 
-						var scanner = new MobileBarcodeScanner();
+						MobileBarcodeScanner scanner = new MobileBarcodeScanner();
 								//Tell our scanner to use the default overlay
 								scanner.UseCustomOverlay = false;
 
@@ -189,7 +191,7 @@ namespace Hotel.Droid.Fragments
 								scanner.TopText = "Hold the camera up to the barcode\nAbout 6 inches away";
 						scanner.BottomText = "Wait for the barcode to automatically scan!";
 
-						var result = await scanner.Scan();
+						Result result = await scanner.Scan();
 
 						if (result != null)
 						{
@@ -255,7 +257,7 @@ namespace Hotel.Droid.Fragments
 					textInputEditTextairbnbCode.Text = string.Empty;
 					UIHelper.ShowAlert(this.Activity, this.GetString(Resource.String.general_thank_you_message));
 					//Hide the keyboard!
-					var imm = (Android.Views.InputMethods.InputMethodManager)(this.Activity).GetSystemService(Context.InputMethodService);
+					InputMethodManager imm = (Android.Views.InputMethods.InputMethodManager)(this.Activity).GetSystemService(Context.InputMethodService);
 					imm.HideSoftInputFromWindow(base.View.WindowToken, Android.Views.InputMethods.HideSoftInputFlags.None);
 
 					//Set the UI
@@ -264,7 +266,7 @@ namespace Hotel.Droid.Fragments
 					VerifyReservationCardView.Visibility = ViewStates.Gone;
 
 					//Find address and send the mail
-					var getAddressAndEmailTask = new GetAddressAndSendEmailTask(this, this.Location, this.textInputEditTextairbnbCode.Text.Trim(), (this.Activity.Application as HotelApplication).InstallationId);
+					GetAddressAndSendEmailTask getAddressAndEmailTask = new GetAddressAndSendEmailTask(this, this.Location, this.textInputEditTextairbnbCode.Text.Trim(), (this.Activity.Application as HotelApplication).InstallationId);
 					getAddressAndEmailTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 				}
 
@@ -343,8 +345,8 @@ namespace Hotel.Droid.Fragments
 			locationManager?.RequestLocationUpdates(LocationManager.GpsProvider, 0, 0f, gpsLocationListener);
 
 			////Google API-Fused Location API
-			var apiAvailability = GoogleApiAvailability.Instance;
-			var resultCode = apiAvailability.IsGooglePlayServicesAvailable(this.Activity);
+			GoogleApiAvailability apiAvailability = GoogleApiAvailability.Instance;
+			int resultCode = apiAvailability.IsGooglePlayServicesAvailable(this.Activity);
 			if (resultCode == ConnectionResult.Success)
 			{
 				this.getFusedLocationTask = new GetFusedLocationTask(this);
@@ -432,13 +434,13 @@ namespace Hotel.Droid.Fragments
 				this.weekVerifyReservationFragment.TryGetTarget(out verifyReservationFragment);
 				if (verifyReservationFragment != null)
 				{
-					var httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+					HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 					Task<HttpResponseMessage> getValidReservationCode = httpClient.GetAsync($"https://ilianthoshouses.com/VerifyReservation/{this.reservationCode}/{this.installationId}");
 
 					Func<Task> ValidReservationCode = async () =>
 					{
-						var resultsresponse = await getValidReservationCode;
-						var jsonResponse = resultsresponse.Content.ReadAsStringAsync().Result;
+						HttpResponseMessage resultsresponse = await getValidReservationCode;
+						string jsonResponse = resultsresponse.Content.ReadAsStringAsync().Result;
 						if (!string.IsNullOrEmpty(jsonResponse))
 						{
 							this.authorizationModel = Newtonsoft.Json.JsonConvert.DeserializeObject<AuthorizationModel>(jsonResponse);
@@ -500,7 +502,7 @@ namespace Hotel.Droid.Fragments
 			}
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
-				this.weekVerifyReservationFragment.TryGetTarget(out var verifyReservationFragment);
+				this.weekVerifyReservationFragment.TryGetTarget(out VerifyReservationFragment verifyReservationFragment);
 				verifyReservationFragment?.HandleVerifyReservationResult(this.validReservationCodeResult, this.message);
 			}
 		}
@@ -529,20 +531,20 @@ namespace Hotel.Droid.Fragments
 				this.weekVerifyReservationFragment.TryGetTarget(out verifyReservationFragment);
 				if (verifyReservationFragment != null)
 				{
-					var httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+					HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 
 					//Evaluate the address
-					var evaluatedAddress = "";
+					string evaluatedAddress = "";
 
 					Func<Task> getAddress = async () =>
 					{
 						try
 						{
-							var addresses = await Xamarin.Essentials.Geocoding.GetPlacemarksAsync(this.currentLocation.Latitude, this.currentLocation.Longitude);
-							var mostProbableAddress = addresses?.FirstOrDefault();
+							IEnumerable<Placemark> addresses = await Xamarin.Essentials.Geocoding.GetPlacemarksAsync(this.currentLocation.Latitude, this.currentLocation.Longitude);
+							Placemark mostProbableAddress = addresses?.FirstOrDefault();
 							if (mostProbableAddress != null)
 							{
-								var firstPart = mostProbableAddress.Thoroughfare == mostProbableAddress.FeatureName ?
+								string firstPart = mostProbableAddress.Thoroughfare == mostProbableAddress.FeatureName ?
 									mostProbableAddress.Thoroughfare
 									: $"{mostProbableAddress.Thoroughfare} {mostProbableAddress.FeatureName}";
 
@@ -557,16 +559,16 @@ namespace Hotel.Droid.Fragments
 
 					getAddress().Wait();
 
-					var appCenterInstallId = (verifyReservationFragment.Activity.Application as HotelApplication).InstallationId;
+					string appCenterInstallId = (verifyReservationFragment.Activity.Application as HotelApplication).InstallationId;
 
 					//Send the email
-					var appCenterIntallIdString = String.Format(" App Center Install Id: {0} ", appCenterInstallId);
-					var reservationCodeString = string.Format(" ReservationCode:{0}-", this.reservationCode);
-					var coordinatesString = string.Format(" (Coordinates:{0},{1})-", this.currentLocation.Latitude, this.currentLocation.Longitude);
-					var addressString = string.Format(" Address:{0}", evaluatedAddress);
-					var jsonContent = verifyReservationFragment.Activity.GetString(Resource.String.email_template, appCenterIntallIdString + reservationCodeString + coordinatesString + addressString);
-					var sendgridAPIKEY = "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";
-					var requestContent = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+					string appCenterIntallIdString = String.Format(" App Center Install Id: {0} ", appCenterInstallId);
+					string reservationCodeString = string.Format(" ReservationCode:{0}-", this.reservationCode);
+					string coordinatesString = string.Format(" (Coordinates:{0},{1})-", this.currentLocation.Latitude, this.currentLocation.Longitude);
+					string addressString = string.Format(" Address:{0}", evaluatedAddress);
+					string jsonContent = verifyReservationFragment.Activity.GetString(Resource.String.email_template, appCenterIntallIdString + reservationCodeString + coordinatesString + addressString);
+					string sendgridAPIKEY = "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";
+					StringContent requestContent = new StringContent(jsonContent, Encoding.UTF8, "application/json");
 
 
 					httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", sendgridAPIKEY);
@@ -576,7 +578,7 @@ namespace Hotel.Droid.Fragments
 					{
 						try
 						{
-							var resultsresponse = await sendMailTask;
+							HttpResponseMessage resultsresponse = await sendMailTask;
 							if (resultsresponse.StatusCode == System.Net.HttpStatusCode.Accepted)
 							{
 								this.mailresult = true;

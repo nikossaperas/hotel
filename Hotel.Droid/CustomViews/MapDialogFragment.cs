@@ -24,7 +24,7 @@ namespace Hotel.Droid.CustomViews
 
 		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
 		{
-			var view = inflater.Inflate(Resource.Layout.alert_dialog_map, container, false);
+			View view = inflater.Inflate(Resource.Layout.alert_dialog_map, container, false);
 			this.mapView = view.FindViewById(Resource.Id.alert_dialog_map_container) as MapView;
 			this.mapView?.OnCreate(savedInstanceState);
 			this.mapView?.GetMapAsync(this);
@@ -36,22 +36,22 @@ namespace Hotel.Droid.CustomViews
 		{
 			base.OnViewCreated(view, savedInstanceState);
 		
-			var pickupAddressTextView = base.View.FindViewById<TextView>(Resource.Id.alert_dialog_map_pickupaddress_textview);
+			TextView pickupAddressTextView = base.View.FindViewById<TextView>(Resource.Id.alert_dialog_map_pickupaddress_textview);
 			pickupAddressTextView.TextFormatted = UIHelper.GetBoldPartString("PickUp Location:", this.transferRequestModel.PickUpAddress.Trim());
 
-			var destinationAddressTextView = base.View.FindViewById<TextView>(Resource.Id.alert_dialog_map_destinationaddress_textview);
+			TextView destinationAddressTextView = base.View.FindViewById<TextView>(Resource.Id.alert_dialog_map_destinationaddress_textview);
 			destinationAddressTextView.TextFormatted = UIHelper.GetBoldPartString("Destination Location:", this.transferRequestModel.DestinationAddress.Trim());
 
-			var statusTextView = base.View.FindViewById<TextView>(Resource.Id.alert_dialog_map_status_textview);
+			TextView statusTextView = base.View.FindViewById<TextView>(Resource.Id.alert_dialog_map_status_textview);
 			statusTextView.TextFormatted = UIHelper.GetBoldPartString("Status:", this.transferRequestModel.Status.ToString());
 
-			var requestTimeTextView = base.View.FindViewById<TextView>(Resource.Id.alert_dialog_map_requesttime_textview);
+			TextView requestTimeTextView = base.View.FindViewById<TextView>(Resource.Id.alert_dialog_map_requesttime_textview);
 			requestTimeTextView.TextFormatted = UIHelper.GetBoldPartString("Request Time: ", DroidUtils.GetDateStringFromUnixTimeMilliseconds(this.transferRequestModel.RequestTime));
 
-			var reservationcodeTextView = base.View.FindViewById<TextView>(Resource.Id.alert_dialog_map_reservationcode_textview);
+			TextView reservationcodeTextView = base.View.FindViewById<TextView>(Resource.Id.alert_dialog_map_reservationcode_textview);
 			reservationcodeTextView.TextFormatted = UIHelper.GetBoldPartString("Reservation Code:", this.transferRequestModel.ReservationCode);
 
-			var costTextView = base.View.FindViewById<TextView>(Resource.Id.alert_dialog_map_cost_textview);
+			TextView costTextView = base.View.FindViewById<TextView>(Resource.Id.alert_dialog_map_cost_textview);
 			costTextView.TextFormatted = UIHelper.GetBoldPartString("Cost:", this.transferRequestModel.Total + " €");
 		}
 
@@ -91,8 +91,8 @@ namespace Hotel.Droid.CustomViews
 			this.mMap = googleMap;
 
 			//Append the markers 
-			var pickupLatLng = new LatLng(double.Parse(this.transferRequestModel.PickUpLat), double.Parse(this.transferRequestModel.PickUpLng));
-			var destinationLatLng = new LatLng(double.Parse(this.transferRequestModel.DestinationLat), double.Parse(this.transferRequestModel.DestinationLng));
+			LatLng pickupLatLng = new LatLng(double.Parse(this.transferRequestModel.PickUpLat), double.Parse(this.transferRequestModel.PickUpLng));
+			LatLng destinationLatLng = new LatLng(double.Parse(this.transferRequestModel.DestinationLat), double.Parse(this.transferRequestModel.DestinationLng));
 						
 			AddMarkerOnMap(TransferRequestMode.PickUp, pickupLatLng);
 			AddMarkerOnMap(TransferRequestMode.Destination, destinationLatLng);
@@ -130,7 +130,7 @@ namespace Hotel.Droid.CustomViews
 
 		public void OnMapLoaded()
 		{
-			this.googleMap.TryGetTarget(out var mMap);
+			this.googleMap.TryGetTarget(out GoogleMap mMap);
 			if (mMap != null)
 			{
 				LatLngBounds.Builder builder = new LatLngBounds.Builder();

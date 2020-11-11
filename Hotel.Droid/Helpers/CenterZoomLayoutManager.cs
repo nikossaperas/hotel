@@ -23,7 +23,7 @@ namespace Hotel.Droid.Helpers
 
         public override void SmoothScrollToPosition(RecyclerView recyclerView, RecyclerView.State state, int position)
         {
-            var smoothScroller = new LinearSmoothScroller(recyclerView.Context);
+            LinearSmoothScroller smoothScroller = new LinearSmoothScroller(recyclerView.Context);
             smoothScroller.TargetPosition = position;
             StartSmoothScroll(smoothScroller);
         }

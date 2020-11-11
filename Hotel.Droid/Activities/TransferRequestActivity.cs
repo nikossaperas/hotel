@@ -26,7 +26,7 @@ namespace Hotel.Droid.Activities
 				this.SupportActionBar.SetDisplayShowCustomEnabled(true);
 				this.SupportActionBar.SetDisplayShowTitleEnabled(false);
 
-				var titleBarView = LayoutInflater.From(this).Inflate(Resource.Layout.activity_title_bar, null);
+				View titleBarView = LayoutInflater.From(this).Inflate(Resource.Layout.activity_title_bar, null);
 				titleBarView.FindViewById<TextView>(Resource.Id.activity_title_bar_textview).Text = "Transfer Request";
 				this.SupportActionBar.CustomView = titleBarView;
 			}

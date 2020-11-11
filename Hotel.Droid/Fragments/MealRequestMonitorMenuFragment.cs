@@ -126,7 +126,7 @@ namespace Hotel.Droid.Fragments
 
 		private void Add()
 		{
-			var addMenuItemIntent = new Intent(this.Context, typeof(AddMenuItemActivity));
+			Intent addMenuItemIntent = new Intent(this.Context, typeof(AddMenuItemActivity));
 			this.Activity.StartActivity(addMenuItemIntent);
 		}
 
@@ -169,14 +169,14 @@ namespace Hotel.Droid.Fragments
 
 		public void ApplyModel(MealMenu menu)
 		{
-			var menuFlatModel = new List<MealMenuItemFlatModel>();
-			var models = menu.ToMealMenuItemFlatModels().OrderBy(x => x.Order);
+			List<MealMenuItemFlatModel> menuFlatModel = new List<MealMenuItemFlatModel>();
+			IOrderedEnumerable<MealMenuItemFlatModel> models = menu.ToMealMenuItemFlatModels().OrderBy(x => x.Order);
 			menuFlatModel.AddRange(models);
 
 			this.MealMenuCategories = new List<MealMenuItemFlatModel>();
 			this.MealMenuCategories.AddRange(menu.ToMealMenuItemFlatModels().Where(item => item.IsCategory));
 
-			var adapter = new MealRequestsMonitorMenuAdapter(menuFlatModel);
+			MealRequestsMonitorMenuAdapter adapter = new MealRequestsMonitorMenuAdapter(menuFlatModel);
 			adapter.SetListener(new MealRequestMonitorMenuItemClickListener(this.mealMenuItemsRecycler, this));
 			this.mealMenuItemsRecycler.SetAdapter(adapter);
 			adapter.NotifyDataSetChanged();
@@ -184,17 +184,17 @@ namespace Hotel.Droid.Fragments
 
 		public void HandleDeleteButtonViewClick(string id)
 		{
-			var adapter = this.mealMenuItemsRecycler.GetAdapter() as MealRequestsMonitorMenuAdapter;
-			var modelItemPosition = adapter.GetModel().FindIndex(item => item.Id == id);
+			MealRequestsMonitorMenuAdapter adapter = this.mealMenuItemsRecycler.GetAdapter() as MealRequestsMonitorMenuAdapter;
+			int modelItemPosition = adapter.GetModel().FindIndex(item => item.Id == id);
 			adapter.RemoveModelItem(modelItemPosition);
 			adapter.NotifyItemRemoved(modelItemPosition);
 		}
 
 		public void HandleIsAvailableChange(string id, bool isAvailable)
 		{
-			var adapter = this.mealMenuItemsRecycler.GetAdapter() as MealRequestsMonitorMenuAdapter;
-			var modelItemPosition = adapter.GetModel().FindIndex(item => item.Id == id);
-			var modelItem = adapter.GetModel().FirstOrDefault(item => item.Id == id);
+			MealRequestsMonitorMenuAdapter adapter = this.mealMenuItemsRecycler.GetAdapter() as MealRequestsMonitorMenuAdapter;
+			int modelItemPosition = adapter.GetModel().FindIndex(item => item.Id == id);
+			MealMenuItemFlatModel modelItem = adapter.GetModel().FirstOrDefault(item => item.Id == id);
 			modelItem.IsAvailable = isAvailable;
 			adapter.NotifyItemChanged(modelItemPosition);
 		}
@@ -243,12 +243,12 @@ namespace Hotel.Droid.Fragments
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
-				var httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 				Task<HttpResponseMessage> getModelsTask = httpClient.GetAsync(UIHelper.GetMealMenuUrl());
 
 				Func<Task> getMealMenuModel = async () =>
 				{
-					var resultsresponse = await getModelsTask;
+					HttpResponseMessage resultsresponse = await getModelsTask;
 					this.mealMenuModel = JsonConvert.DeserializeObject<MealMenu>(resultsresponse.Content.ReadAsStringAsync().Result);
 				};
 
@@ -258,7 +258,7 @@ namespace Hotel.Droid.Fragments
 				}
 				catch (Exception ex)
 				{
-					this.weakFragment.TryGetTarget(out var fragment);
+					this.weakFragment.TryGetTarget(out MealRequestMonitorMenuFragment fragment);
 					if (fragment != null)
 					{
 						//No internet connection
@@ -278,7 +278,7 @@ namespace Hotel.Droid.Fragments
 
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
-				this.weakFragment.TryGetTarget(out var fragment);
+				this.weakFragment.TryGetTarget(out MealRequestMonitorMenuFragment fragment);
 				fragment?.HandleMealMenuModel(this.mealMenuModel, this.message);
 			}
 		}
@@ -300,29 +300,29 @@ namespace Hotel.Droid.Fragments
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
-				var httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 
 				Func<Task> addTokensToHeader = async () =>
 				{
-					var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+					string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
 					httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
 				};
 				addTokensToHeader().Wait();
 
-				var mealMenu = new MealMenu
+				MealMenu mealMenu = new MealMenu
 				{
 					MenuCategories = MealMenu.FromMealMenuFlatModel(this.mealMenuModel, this.mealMenuCategories),
 					Version = string.Empty
 				};
-				var jsonContent = JsonConvert.SerializeObject(mealMenu);
-				var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+				string jsonContent = JsonConvert.SerializeObject(mealMenu);
+				StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
 
 				Task<HttpResponseMessage> postModelsTask = httpClient.PostAsync(UIHelper.GetPostMealMenuUrl(), content);
 
 				Func<Task> postMealMenuModel = async () =>
 				{
-					var resultsResponse = await postModelsTask;
-					var response = resultsResponse.Content.ReadAsStringAsync().Result;
+					HttpResponseMessage resultsResponse = await postModelsTask;
+					string response = resultsResponse.Content.ReadAsStringAsync().Result;
 					if (string.Equals(response, "true", StringComparison.OrdinalIgnoreCase))
 					{
 						this.success = true;
@@ -340,7 +340,7 @@ namespace Hotel.Droid.Fragments
 				}
 				catch (Exception ex)
 				{
-					this.weakFragment.TryGetTarget(out var fragment);
+					this.weakFragment.TryGetTarget(out MealRequestMonitorMenuFragment fragment);
 					if (fragment != null)
 					{
 						//No internet connection
@@ -360,7 +360,7 @@ namespace Hotel.Droid.Fragments
 
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
-				this.weakFragment.TryGetTarget(out var fragment);
+				this.weakFragment.TryGetTarget(out MealRequestMonitorMenuFragment fragment);
 				fragment?.HandlePostMealMenuModel(this.success, this.message);
 			}
 		}
@@ -379,18 +379,18 @@ namespace Hotel.Droid.Fragments
 
 		public void OnClick(View senderView, View itemView)
 		{
-			mealRequestMonitorRecycler.TryGetTarget(out var recycler);
-			mealRequestMonitorFragment.TryGetTarget(out var fragment);
+			mealRequestMonitorRecycler.TryGetTarget(out RecyclerView recycler);
+			mealRequestMonitorFragment.TryGetTarget(out MealRequestMonitorMenuFragment fragment);
 
 			if (recycler != null && fragment != null)
 			{
-				var itemPosition = recycler.GetChildAdapterPosition(itemView);
-				var adapter = recycler.GetAdapter() as MealRequestsMonitorMenuAdapter;
+				int itemPosition = recycler.GetChildAdapterPosition(itemView);
+				MealRequestsMonitorMenuAdapter adapter = recycler.GetAdapter() as MealRequestsMonitorMenuAdapter;
 				RecyclerView.ViewHolder holder = recycler.FindViewHolderForAdapterPosition(itemPosition) as MealRequestsMonitorMenuItemViewHolder;
 
 				if (adapter != null && holder != null)
 				{
-					var mealRequestModelItem = adapter.GetModel().ElementAt(itemPosition);
+					MealMenuItemFlatModel mealRequestModelItem = adapter.GetModel().ElementAt(itemPosition);
 
 					//Delete View Image Clicked
 					if (senderView.Id == Resource.Id.meal_request_monitor_menu_item_delete_image_view)

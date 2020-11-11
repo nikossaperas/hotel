@@ -78,7 +78,7 @@ namespace Hotel.Droid.Activities
 
 		private void SaveCurrentSelectedPage()
 		{
-			var existingExtras = this.Intent?.Extras ?? new Bundle();
+			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
 			existingExtras.PutInt("MealRequestMonitorDisplayedPage", this.viewFlipper.DisplayedChild);
 			this.Intent?.PutExtras(existingExtras);
 		}
@@ -145,7 +145,7 @@ namespace Hotel.Droid.Activities
 
 			public void OnTabSelected(TabLayout.Tab tab)
 			{
-				this.weakActivity.TryGetTarget(out var activity);
+				this.weakActivity.TryGetTarget(out MealRequestsMonitorActivity activity);
 				activity?.HandleMenuTabSelected(tab.Position);
 			}
 

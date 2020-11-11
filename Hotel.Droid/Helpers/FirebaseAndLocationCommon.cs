@@ -14,8 +14,10 @@ using Android.Views;
 using Android.Widget;
 using Firebase.Database;
 using Framework.Common;
+using Hotel.Droid.Activities;
 using Hotel.Droid.Interfaces;
 using Microsoft.AppCenter.Crashes;
+using Object = Java.Lang.Object;
 
 namespace Hotel.Droid.Helpers
 {
@@ -30,7 +32,7 @@ namespace Hotel.Droid.Helpers
 
 		public void OnLocationChanged(Android.Locations.Location location)
 		{
-			this.weakLocationListener.TryGetTarget(out var locationListener);
+			this.weakLocationListener.TryGetTarget(out ICurrentLocationListener locationListener);
 			if (locationListener != null && location != null)
 			{
 				locationListener.LocationUpdate(location);
@@ -65,7 +67,7 @@ namespace Hotel.Droid.Helpers
 
 		public void OnLocationChanged(Android.Locations.Location location)
 		{
-			this.weakLocationListener.TryGetTarget(out var locationListener);
+			this.weakLocationListener.TryGetTarget(out ICurrentLocationListener locationListener);
 			if (locationListener != null && location != null)
 			{
 				locationListener.LocationUpdate(location);
@@ -101,7 +103,7 @@ namespace Hotel.Droid.Helpers
 		{
 			if (result != null)
 			{
-				var location = result.LastLocation;
+				Location location = result.LastLocation;
 
 				ICurrentLocationListener locationListener;
 				this.weakLocationListener.TryGetTarget(out locationListener);
@@ -130,11 +132,11 @@ namespace Hotel.Droid.Helpers
 			{
 				Func<Task> getLastKnownLocationAction = async () =>
 				{
-					this.weakPartnersFragment.TryGetTarget(out var fragment);
-					var currentActivity = HotelApplication.Instance.GetCurrentActivity();
+					this.weakPartnersFragment.TryGetTarget(out ICurrentLocationListener fragment);
+					AbstractActivity currentActivity = HotelApplication.Instance.GetCurrentActivity();
 					if (fragment != null && currentActivity != null)
 					{
-						var fusedLocationProviderClient = LocationServices.GetFusedLocationProviderClient(currentActivity);
+						FusedLocationProviderClient fusedLocationProviderClient = LocationServices.GetFusedLocationProviderClient(currentActivity);
 						this.currentLocation = await fusedLocationProviderClient.GetLastLocationAsync();
 					}
 				};
@@ -150,7 +152,7 @@ namespace Hotel.Droid.Helpers
 
 		protected override void OnPostExecute(Java.Lang.Object result)
 		{
-			this.weakPartnersFragment.TryGetTarget(out var locationListener);
+			this.weakPartnersFragment.TryGetTarget(out ICurrentLocationListener locationListener);
 			if (locationListener != null && this.currentLocation != null)
 			{
 				locationListener.LocationUpdate(this.currentLocation);
@@ -176,14 +178,14 @@ namespace Hotel.Droid.Helpers
 
 		protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 		{
-			var httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+			HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 
 			Func<Task> addTokensToHeader = async () =>
 			{
-				var serverAPIToken = await Xamarin.Essentials.SecureStorage.GetAsync("ServerAPIToken");
+				string serverAPIToken = await Xamarin.Essentials.SecureStorage.GetAsync("ServerAPIToken");
 				httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
 
-				var firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+				string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
 				httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
 			};
 
@@ -193,7 +195,7 @@ namespace Hotel.Droid.Helpers
 
 			Func<Task> updateStatus = async () =>
 			{
-				var response = await updateStatusTask;
+				HttpResponseMessage response = await updateStatusTask;
 				this.resultResponse = await response.Content.ReadAsStringAsync();
 			};
 
@@ -210,7 +212,7 @@ namespace Hotel.Droid.Helpers
 
 		protected override void OnPostExecute(Java.Lang.Object result)
 		{
-			weakActivity.TryGetTarget(out var activity);
+			weakActivity.TryGetTarget(out ITransferInProgressActivity activity);
 			activity?.HandleStatusUpdate(this.newStatus, string.IsNullOrEmpty(this.resultResponse));
 		}
 	}
@@ -233,7 +235,7 @@ namespace Hotel.Droid.Helpers
 
 		public void OnDataChange(DataSnapshot snapshot)
 		{
-			this.weakActivity.TryGetTarget(out var activity);
+			this.weakActivity.TryGetTarget(out ITransferInProgressActivity activity);
 			activity?.HandleTransferRequestInProgressStatusChange(snapshot.Value.ToString(), this.key);
 		}
 	}
@@ -256,7 +258,7 @@ namespace Hotel.Droid.Helpers
 			try
 			{
 				DatabaseReference databaseReference = ServicesProvider.FirebaseClient.Instance.GetReference("TransferRequests").Child(this.transferInProgressKey);
-				var updateData = new Dictionary<string, Java.Lang.Object>();
+				Dictionary<string, Object> updateData = new Dictionary<string, Java.Lang.Object>();
 				updateData.Add(this.mode == Enums.TransferInProgressMode.Client ? "ClientLocation" : "DriverLocation", this.transferInProgressLocation);
 				databaseReference.UpdateChildren(updateData);
 				return null;
@@ -287,13 +289,13 @@ namespace Hotel.Droid.Helpers
 
 		public void OnDataChange(DataSnapshot snapshot)
 		{
-			this.weekTransferInProgressActivity.TryGetTarget(out var activity);
+			this.weekTransferInProgressActivity.TryGetTarget(out ITransferInProgressActivity activity);
 			if (activity != null)
 			{
 				bool? inprogressTransferRequest = null;
 				if (snapshot?.Value != null)
 				{
-					var status = int.Parse(snapshot.Value.ToString());
+					int status = int.Parse(snapshot.Value.ToString());
 					if (this.mode == Enums.TransferInProgressMode.Client)
 					{
 						inprogressTransferRequest = (status == (int)Enums.TransferRequestStatus.Paid || status == (int)Enums.TransferRequestStatus.InProgress);
@@ -325,7 +327,7 @@ namespace Hotel.Droid.Helpers
 
 		public void OnDataChange(DataSnapshot snapshot)
 		{
-			this.weakActivity.TryGetTarget(out var activity);
+			this.weakActivity.TryGetTarget(out ITransferInProgressActivity activity);
 			if (activity != null && snapshot?.Value != null && !string.IsNullOrEmpty(snapshot.Value.ToString()))
 			{
 				activity.HandleTransferInProgressOtherLocationChange(snapshot.Value.ToString());

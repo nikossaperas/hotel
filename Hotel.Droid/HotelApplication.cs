@@ -5,6 +5,7 @@ using Android.App;
 using Android.OS;
 using Android.Runtime;
 using FFImageLoading;
+using FFImageLoading.Config;
 using Hotel.Droid.Activities;
 using Hotel.Droid.Firebase;
 using Hotel.Droid.Helpers;
@@ -78,7 +79,7 @@ namespace Hotel.Droid
 			Connectivity.ConnectivityChanged += ConnectivityChanged;
 
 			//FFImageLoading
-			var config = new FFImageLoading.Config.Configuration()
+			Configuration config = new FFImageLoading.Config.Configuration()
 			{
 				HttpHeadersTimeout = 300,
 				HttpReadTimeout = 300,
@@ -104,7 +105,7 @@ namespace Hotel.Droid
 
 		public void SetUpIsPartner()
 		{
-			var isPartnerString = SecureStorage.GetAsync("isPartner").Result;
+			string isPartnerString = SecureStorage.GetAsync("isPartner").Result;
 			if (!string.IsNullOrEmpty(isPartnerString))
 			{
 				this.Role = SecureStorage.GetAsync("Role").Result;
@@ -221,7 +222,7 @@ namespace Hotel.Droid
 		{
 			if (IsAppInBackground) { return; }
 
-			this.currentActivityReference.TryGetTarget(out var currentActivity);
+			this.currentActivityReference.TryGetTarget(out Activity currentActivity);
 			if (currentActivity != null && currentActivity.GetType() != type)
 			{
 				//if (currentActivity is TransferRequestActivity transferRequestActivity)

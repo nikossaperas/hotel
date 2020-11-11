@@ -83,7 +83,7 @@ namespace Api.Services.Weather
 			HtmlNode tempColumn = wrapperNode.SelectNodes("a")?.ElementAtOrDefault(2);//Second Row is the temperature row
 			HtmlNode temperatureSpanForTwelveOClock = tempColumn?.SelectNodes("span")?.ElementAtOrDefault(2)?.SelectSingleNode("strong");
 
-			var dayTwoTemperature = temperatureSpanForTwelveOClock?.InnerText.Replace("°C", "").Trim();
+			string dayTwoTemperature = temperatureSpanForTwelveOClock?.InnerText.Replace("°C", "").Trim();
 
 			return dayTwoTemperature;
 		}
@@ -130,7 +130,7 @@ namespace Api.Services.Weather
 
 		private string GetTodaysNotificationMessageBasedOnWind(string windDirection)
 		{
-			var templateMessage = "Planing to go the beach? The wind is {0} today in Mykonos, allow us to suggest some beaches! ";
+			string templateMessage = "Planing to go the beach? The wind is {0} today in Mykonos, allow us to suggest some beaches! ";
 
 			switch (windDirection)
 			{

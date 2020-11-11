@@ -24,6 +24,7 @@ using Hotel.Droid.CustomViews;
 using Hotel.Droid.Factories;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.ViewHolders;
+using Object = Java.Lang.Object;
 
 namespace Hotel.Droid.Fragments
 {
@@ -174,11 +175,11 @@ namespace Hotel.Droid.Fragments
 		{
 			if (this.MealRequestsItemsRecycler.GetAdapter() is MealRequestsMonitorItemsAdapter mealRequestsMonitorAdapter)
 			{
-				var oldItem = mealRequestsMonitorAdapter?.GetModel().FirstOrDefault(m => m.Key == updatedItem.Key);
+				MealRequest oldItem = mealRequestsMonitorAdapter?.GetModel().FirstOrDefault(m => m.Key == updatedItem.Key);
 
 				if (this.IsInDetailsMode)
 				{
-					var oldItemIndex = mealRequestsMonitorAdapter.GetModel().IndexOf(oldItem);
+					int oldItemIndex = mealRequestsMonitorAdapter.GetModel().IndexOf(oldItem);
 					if (oldItemIndex != -1)
 					{
 						mealRequestsMonitorAdapter.NotifyItemChanged((int)oldItemIndex);
@@ -188,7 +189,7 @@ namespace Hotel.Droid.Fragments
 				{
 					if (oldItem != null && oldItem.Status != updatedItem.Status)
 					{
-						var oldItemIndex = mealRequestsMonitorAdapter.GetModel().IndexOf(oldItem);
+						int oldItemIndex = mealRequestsMonitorAdapter.GetModel().IndexOf(oldItem);
 						if (oldItemIndex != -1)
 						{
 							if (updatedItem.Status == Enums.MealRequestStatus.Completed ||
@@ -225,11 +226,11 @@ namespace Hotel.Droid.Fragments
 		{
 			if (this.MealRequestsItemsRecycler.GetAdapter() is MealRequestsMonitorItemsAdapter mealRequestsMonitorAdapter)
 			{
-				var oldItem = mealRequestsMonitorAdapter.GetModel().FirstOrDefault(m => m.Key == removedItemKey);
+				MealRequest oldItem = mealRequestsMonitorAdapter.GetModel().FirstOrDefault(m => m.Key == removedItemKey);
 
 				if (oldItem != null)
 				{
-					var oldItemIndex = mealRequestsMonitorAdapter.GetModel().IndexOf(oldItem);
+					int oldItemIndex = mealRequestsMonitorAdapter.GetModel().IndexOf(oldItem);
 					mealRequestsMonitorAdapter.RemoveModelItem(oldItemIndex);
 					mealRequestsMonitorAdapter.NotifyItemRemoved(oldItemIndex);
 				}
@@ -281,23 +282,23 @@ namespace Hotel.Droid.Fragments
 			if (currentStatus == Enums.MealRequestStatus.Received)
 			{
 				//Decline clicked
-				var updateStatusTask = new UpdateMealRequestStatusTask(this, keyItemClicked, Enums.MealRequestStatus.Declined);
+				UpdateMealRequestStatusTask updateStatusTask = new UpdateMealRequestStatusTask(this, keyItemClicked, Enums.MealRequestStatus.Declined);
 				updateStatusTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 			}
 		}
 
 		public void HandleButtonClickResponse(string key, bool failed)
 		{
-			var adapter = this.MealRequestsItemsRecycler.GetAdapter() as MealRequestsMonitorItemsAdapter;
+			MealRequestsMonitorItemsAdapter adapter = this.MealRequestsItemsRecycler.GetAdapter() as MealRequestsMonitorItemsAdapter;
 			if (adapter == null)
 				return;
 
 			if (failed)
 			{
-				var mealRequestModelItem = adapter.GetModel().FirstOrDefault(m => m.Key == key);
+				MealRequest mealRequestModelItem = adapter.GetModel().FirstOrDefault(m => m.Key == key);
 				if (mealRequestModelItem != null)
 				{
-					var itemIndex = adapter.GetModel().IndexOf(mealRequestModelItem);
+					int itemIndex = adapter.GetModel().IndexOf(mealRequestModelItem);
 
 					if (itemIndex == -1)
 						return;
@@ -314,10 +315,10 @@ namespace Hotel.Droid.Fragments
 			}
 			else
 			{
-				var mealRequestModelItem = adapter.GetModel().FirstOrDefault(m => m.Key == key);
+				MealRequest mealRequestModelItem = adapter.GetModel().FirstOrDefault(m => m.Key == key);
 				if (mealRequestModelItem != null)
 				{
-					var itemIndex = adapter.GetModel().IndexOf(mealRequestModelItem);
+					int itemIndex = adapter.GetModel().IndexOf(mealRequestModelItem);
 
 					if (itemIndex == -1)
 						return;
@@ -347,19 +348,19 @@ namespace Hotel.Droid.Fragments
 
 			if (newStatus != null)
 			{
-				var updateStatusTask = new UpdateMealRequestStatusTask(this, key, (Enums.MealRequestStatus)newStatus);
+				UpdateMealRequestStatusTask updateStatusTask = new UpdateMealRequestStatusTask(this, key, (Enums.MealRequestStatus)newStatus);
 				updateStatusTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 			}
 			else
 			{
-				var adapter = this.MealRequestsItemsRecycler.GetAdapter() as MealRequestsMonitorItemsAdapter;
+				MealRequestsMonitorItemsAdapter adapter = this.MealRequestsItemsRecycler.GetAdapter() as MealRequestsMonitorItemsAdapter;
 				if (adapter == null)
 					return;
 
-				var mealRequestModelItem = adapter.GetModel().FirstOrDefault(m => m.Key == key);
+				MealRequest mealRequestModelItem = adapter.GetModel().FirstOrDefault(m => m.Key == key);
 				if (mealRequestModelItem != null)
 				{
-					var itemIndex = adapter.GetModel().IndexOf(mealRequestModelItem);
+					int itemIndex = adapter.GetModel().IndexOf(mealRequestModelItem);
 
 					if (itemIndex == -1)
 						return;
@@ -376,8 +377,8 @@ namespace Hotel.Droid.Fragments
 
 		public void HandleButtonViewClick(string keyItemClicked)
 		{
-			var mealRequestsMonitorAdapter = this.MealRequestsItemsRecycler.GetAdapter() as MealRequestsMonitorItemsAdapter;
-			var modelItem = mealRequestsMonitorAdapter?.GetModel()?.FirstOrDefault(m => m.Key == keyItemClicked);
+			MealRequestsMonitorItemsAdapter mealRequestsMonitorAdapter = this.MealRequestsItemsRecycler.GetAdapter() as MealRequestsMonitorItemsAdapter;
+			MealRequest modelItem = mealRequestsMonitorAdapter?.GetModel()?.FirstOrDefault(m => m.Key == keyItemClicked);
 			if (modelItem != null)
 			{
 				this.MealRequestMonitorDialog?.Dismiss();
@@ -442,28 +443,28 @@ namespace Hotel.Droid.Fragments
 
 			public void OnChildAdded(DataSnapshot snapshot, string previousChildName)
 			{
-				this.weekMealRequestsMonitorFragment.TryGetTarget(out var mealRequestsMonitorFragment);
+				this.weekMealRequestsMonitorFragment.TryGetTarget(out MealRequestMonitorRequestsFragment mealRequestsMonitorFragment);
 				if (mealRequestsMonitorFragment != null && snapshot?.Value != null)
 				{
-					var requestTime = long.Parse(snapshot.Child("RequestTime").Value.ToString());
-					var status = int.Parse(snapshot.Child("Status").Value.ToString()).ToString();
-					var haveOnRestaurant = bool.Parse(snapshot.Child("HaveOnRestaurant").Value.ToString());
-					var haveOnRoom = bool.Parse(snapshot.Child("HaveOnRoom").Value.ToString());
-					var id = snapshot.Child("Id").Value.ToString();
-					var installationId = snapshot.Child("InstallationId").Value.ToString();
-					var notes = snapshot.Child("Notes").Value.ToString();
-					var userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
+					long requestTime = long.Parse(snapshot.Child("RequestTime").Value.ToString());
+					string status = int.Parse(snapshot.Child("Status").Value.ToString()).ToString();
+					bool haveOnRestaurant = bool.Parse(snapshot.Child("HaveOnRestaurant").Value.ToString());
+					bool haveOnRoom = bool.Parse(snapshot.Child("HaveOnRoom").Value.ToString());
+					string id = snapshot.Child("Id").Value.ToString();
+					string installationId = snapshot.Child("InstallationId").Value.ToString();
+					string notes = snapshot.Child("Notes").Value.ToString();
+					string userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
 
-					var hashMap = snapshot.Child("BasketItems").Value.JavaCast<HashMap>();
-					var basketItems = new Dictionary<string, MealRequestBasketItem>();
+					HashMap hashMap = snapshot.Child("BasketItems").Value.JavaCast<HashMap>();
+					Dictionary<string, MealRequestBasketItem> basketItems = new Dictionary<string, MealRequestBasketItem>();
 					foreach (object hashMapKey in hashMap.KeySet())
 					{
 						if (hashMapKey != null)
 						{
-							var key = hashMapKey.ToString();
-							var basketItemObject = hashMap.Get(key);
-							var basketItemHashMap = basketItemObject.JavaCast<HashMap>();
-							var basketItem = new MealRequestBasketItem
+							string key = hashMapKey.ToString();
+							Object basketItemObject = hashMap.Get(key);
+							HashMap basketItemHashMap = basketItemObject.JavaCast<HashMap>();
+							MealRequestBasketItem basketItem = new MealRequestBasketItem
 							{
 								Title = basketItemHashMap.Get("Title").ToString(),
 								Id = basketItemHashMap.Get("Id").ToString(),
@@ -475,10 +476,10 @@ namespace Hotel.Droid.Fragments
 							basketItems.Add(hashMapKey.ToString(), basketItem);
 						}
 					}
-					var reservationCode = snapshot.Child("ReservationCode").Value.ToString();
-					var total = snapshot.Child("Total").Value.ToString();
+					string reservationCode = snapshot.Child("ReservationCode").Value.ToString();
+					string total = snapshot.Child("Total").Value.ToString();
 
-					var mealRequest = MealRequestModelsFactory.FromFirebaseObject(status, snapshot.Key);
+					MealRequest mealRequest = MealRequestModelsFactory.FromFirebaseObject(status, snapshot.Key);
 					mealRequest.Key = snapshot.Key;
 					mealRequest.Id = id;
 					mealRequest.HaveOnRestaurant = haveOnRestaurant;
@@ -497,28 +498,28 @@ namespace Hotel.Droid.Fragments
 
 			public void OnChildChanged(DataSnapshot snapshot, string previousChildName)
 			{
-				this.weekMealRequestsMonitorFragment.TryGetTarget(out var mealRequestsMonitorFragment);
+				this.weekMealRequestsMonitorFragment.TryGetTarget(out MealRequestMonitorRequestsFragment mealRequestsMonitorFragment);
 				if (mealRequestsMonitorFragment != null && snapshot?.Value != null)
 				{
-					var requestTime = long.Parse(snapshot.Child("RequestTime").Value.ToString());
-					var status = int.Parse(snapshot.Child("Status").Value.ToString()).ToString();
-					var haveOnRestaurant = bool.Parse(snapshot.Child("HaveOnRestaurant").Value.ToString());
-					var haveOnRoom = bool.Parse(snapshot.Child("HaveOnRoom").Value.ToString());
-					var id = snapshot.Child("Id").Value.ToString();
-					var installationId = snapshot.Child("InstallationId").Value.ToString();
-					var notes = snapshot.Child("Notes").Value.ToString();
-					var userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
+					long requestTime = long.Parse(snapshot.Child("RequestTime").Value.ToString());
+					string status = int.Parse(snapshot.Child("Status").Value.ToString()).ToString();
+					bool haveOnRestaurant = bool.Parse(snapshot.Child("HaveOnRestaurant").Value.ToString());
+					bool haveOnRoom = bool.Parse(snapshot.Child("HaveOnRoom").Value.ToString());
+					string id = snapshot.Child("Id").Value.ToString();
+					string installationId = snapshot.Child("InstallationId").Value.ToString();
+					string notes = snapshot.Child("Notes").Value.ToString();
+					string userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
 
-					var hashMap = snapshot.Child("BasketItems").Value.JavaCast<HashMap>();
-					var basketItems = new Dictionary<string, MealRequestBasketItem>();
+					HashMap hashMap = snapshot.Child("BasketItems").Value.JavaCast<HashMap>();
+					Dictionary<string, MealRequestBasketItem> basketItems = new Dictionary<string, MealRequestBasketItem>();
 					foreach (object hashMapKey in hashMap.KeySet())
 					{
 						if (hashMapKey != null)
 						{
-							var key = hashMapKey.ToString();
-							var basketItemObject = hashMap.Get(key);
-							var basketItemHashMap = basketItemObject.JavaCast<HashMap>();
-							var basketItem = new MealRequestBasketItem
+							string key = hashMapKey.ToString();
+							Object basketItemObject = hashMap.Get(key);
+							HashMap basketItemHashMap = basketItemObject.JavaCast<HashMap>();
+							MealRequestBasketItem basketItem = new MealRequestBasketItem
 							{
 								Title = basketItemHashMap.Get("Title").ToString(),
 								Id = basketItemHashMap.Get("Id").ToString(),
@@ -529,9 +530,9 @@ namespace Hotel.Droid.Fragments
 							basketItems.Add(hashMapKey.ToString(), basketItem);
 						}
 					}
-					var reservationCode = snapshot.Child("ReservationCode").Value.ToString();
-					var total = snapshot.Child("Total").Value.ToString();
-					var mealRequest = MealRequestModelsFactory.FromFirebaseObject(status, snapshot.Key);
+					string reservationCode = snapshot.Child("ReservationCode").Value.ToString();
+					string total = snapshot.Child("Total").Value.ToString();
+					MealRequest mealRequest = MealRequestModelsFactory.FromFirebaseObject(status, snapshot.Key);
 					mealRequest.Key = snapshot.Key;
 					mealRequest.Id = id;
 					mealRequest.HaveOnRestaurant = haveOnRestaurant;
@@ -555,10 +556,10 @@ namespace Hotel.Droid.Fragments
 
 			public void OnChildRemoved(DataSnapshot snapshot)
 			{
-				this.weekMealRequestsMonitorFragment.TryGetTarget(out var mealRequestsMonitorFragment);
+				this.weekMealRequestsMonitorFragment.TryGetTarget(out MealRequestMonitorRequestsFragment mealRequestsMonitorFragment);
 				if (mealRequestsMonitorFragment != null && snapshot?.Value != null)
 				{
-					var key = snapshot.Key;
+					string key = snapshot.Key;
 					mealRequestsMonitorFragment.HandleMealRequestRemoved(key);
 				}
 			}
@@ -580,16 +581,16 @@ namespace Hotel.Droid.Fragments
 
 			public void OnDataChange(DataSnapshot snapshot)
 			{
-				this.weekMealRequestMonitorRequestsFragment.TryGetTarget(out var fragment);
+				this.weekMealRequestMonitorRequestsFragment.TryGetTarget(out MealRequestMonitorRequestsFragment fragment);
 				if (fragment != null)
 				{
-					var mealRequestModels = new List<MealRequest>();
+					List<MealRequest> mealRequestModels = new List<MealRequest>();
 					if (snapshot?.Value != null)
 					{
 						foreach (DataSnapshot childSnapshot in snapshot.Children.ToEnumerable())
 						{
-							var status = childSnapshot.Child("Status").Value.ToString();
-							var model = MealRequestModelsFactory.FromFirebaseObject(status, childSnapshot.Key);
+							string status = childSnapshot.Child("Status").Value.ToString();
+							MealRequest model = MealRequestModelsFactory.FromFirebaseObject(status, childSnapshot.Key);
 							mealRequestModels.Add(model);
 						}
 					}
@@ -630,26 +631,26 @@ namespace Hotel.Droid.Fragments
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
-				var httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 
 				Func<Task> addTokensToHeader = async () =>
 				{
-					var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+					string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
 					httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
 
-					var firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+					string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
 					httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
 				};
 
 				addTokensToHeader().Wait();
 
-				var installationId = HotelApplication.Instance.InstallationId;
+				string installationId = HotelApplication.Instance.InstallationId;
 
 				Task<HttpResponseMessage> updateStatusTask = httpClient.GetAsync($"https://www.IlianthosHouses.com/UpdateStatus/MealRequest/{this.updateItemkey}/{(int)this.newStatus}/{installationId}");
 
 				Func<Task> updateStatus = async () =>
 				{
-					var response = await updateStatusTask;
+					HttpResponseMessage response = await updateStatusTask;
 					this.resultResponse = await response.Content.ReadAsStringAsync();
 				};
 
@@ -666,7 +667,7 @@ namespace Hotel.Droid.Fragments
 
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
-				this.weakFragment.TryGetTarget(out var fragment);
+				this.weakFragment.TryGetTarget(out MealRequestMonitorRequestsFragment fragment);
 				fragment?.HandleButtonClickResponse(this.updateItemkey, string.IsNullOrEmpty(this.resultResponse));
 			}
 		}
@@ -685,18 +686,18 @@ namespace Hotel.Droid.Fragments
 
 		public void OnClick(View senderView, View itemView)
 		{
-			mealRequestMonitorRecycler.TryGetTarget(out var recycler);
-			mealRequestMonitorFragment.TryGetTarget(out var fragment);
+			mealRequestMonitorRecycler.TryGetTarget(out RecyclerView recycler);
+			mealRequestMonitorFragment.TryGetTarget(out MealRequestMonitorRequestsFragment fragment);
 
 			if (recycler != null && fragment != null)
 			{
-				var itemPosition = recycler.GetChildAdapterPosition(itemView);
-				var adapter = recycler.GetAdapter() as MealRequestsMonitorItemsAdapter;
-				var holder = recycler.FindViewHolderForAdapterPosition(itemPosition) as MealRequestsMonitorItemViewHolder;
+				int itemPosition = recycler.GetChildAdapterPosition(itemView);
+				MealRequestsMonitorItemsAdapter adapter = recycler.GetAdapter() as MealRequestsMonitorItemsAdapter;
+				MealRequestsMonitorItemViewHolder holder = recycler.FindViewHolderForAdapterPosition(itemPosition) as MealRequestsMonitorItemViewHolder;
 
 				if (adapter != null && holder != null)
 				{
-					var mealRequestModelItem = adapter.GetModel().ElementAt(itemPosition);
+					MealRequest mealRequestModelItem = adapter.GetModel().ElementAt(itemPosition);
 
 					//View Image Clicked
 					if (senderView.Id == Resource.Id.meal_request_monitor_item_image)

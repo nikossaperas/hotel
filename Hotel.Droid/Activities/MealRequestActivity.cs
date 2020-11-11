@@ -24,7 +24,7 @@ namespace Hotel.Droid.Activities
 			this.SupportActionBar.SetDisplayShowCustomEnabled(true);
 			this.SupportActionBar.SetDisplayShowTitleEnabled(false);
 
-			var titleBarView = LayoutInflater.From(this)?.Inflate(Resource.Layout.activity_title_bar, null);
+			View titleBarView = LayoutInflater.From(this)?.Inflate(Resource.Layout.activity_title_bar, null);
 			if (titleBarView != null)
 				this.SupportActionBar.CustomView = titleBarView;
 		}

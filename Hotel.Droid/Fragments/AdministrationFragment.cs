@@ -838,7 +838,7 @@ namespace Hotel.Droid.Fragments
 
 			if (HotelApplication.Instance.Role == Enums.Role.Administrator.ToString())
 			{
-				var basicServiceRequestMonitorActivityIntent = new Intent(Application.Context, typeof(BasicServiceRequestMonitorActivity));
+				Intent basicServiceRequestMonitorActivityIntent = new Intent(Application.Context, typeof(BasicServiceRequestMonitorActivity));
 				basicServiceRequestMonitorActivityIntent.PutExtra("ServiceName", service);
 				StartActivity(basicServiceRequestMonitorActivityIntent);
 			}
@@ -854,7 +854,7 @@ namespace Hotel.Droid.Fragments
 
 			if (HotelApplication.Instance.Role == Enums.Role.Driver.ToString() || HotelApplication.Instance.Role == Enums.Role.Administrator.ToString())
 			{
-				var transferRequestsMonitorActivityIntent = new Intent(Application.Context, typeof(TransferRequestsMonitorActivity));
+				Intent transferRequestsMonitorActivityIntent = new Intent(Application.Context, typeof(TransferRequestsMonitorActivity));
 				StartActivity(transferRequestsMonitorActivityIntent);
 			}
 			else
@@ -869,7 +869,7 @@ namespace Hotel.Droid.Fragments
 
 			if (HotelApplication.Instance.Role == Enums.Role.Chef.ToString() || HotelApplication.Instance.Role == Enums.Role.Administrator.ToString())
 			{
-				var mealRequestsMonitorActivityIntent = new Intent(Application.Context, typeof(MealRequestsMonitorActivity));
+				Intent mealRequestsMonitorActivityIntent = new Intent(Application.Context, typeof(MealRequestsMonitorActivity));
 				StartActivity(mealRequestsMonitorActivityIntent);
 			}
 			else
@@ -907,10 +907,10 @@ namespace Hotel.Droid.Fragments
 
 			public void OnChildAdded(DataSnapshot snapshot, string previousChildName)
 			{
-				this.weakAdministrationFragment.TryGetTarget(out var administrationFragment);
+				this.weakAdministrationFragment.TryGetTarget(out AdministrationFragment administrationFragment);
 				if (administrationFragment != null && snapshot?.Value != null)
 				{
-					var requestTime = long.Parse(snapshot.Child("RequestTime").Value.ToString());
+					long requestTime = long.Parse(snapshot.Child("RequestTime").Value.ToString());
 					administrationFragment.HandleReceivedItem(this.ServiceName, requestTime);
 
 				}
@@ -918,7 +918,7 @@ namespace Hotel.Droid.Fragments
 
 			public void OnChildChanged(DataSnapshot snapshot, string previousChildName)
 			{
-				this.weakAdministrationFragment.TryGetTarget(out var administrationFragment);
+				this.weakAdministrationFragment.TryGetTarget(out AdministrationFragment administrationFragment);
 				if (administrationFragment != null && snapshot?.Value != null)
 				{
 					administrationFragment.HandleUpdatedItem(this.ServiceName);
@@ -932,7 +932,7 @@ namespace Hotel.Droid.Fragments
 
 			public void OnChildRemoved(DataSnapshot snapshot)
 			{
-				this.weakAdministrationFragment.TryGetTarget(out var administrationFragment);
+				this.weakAdministrationFragment.TryGetTarget(out AdministrationFragment administrationFragment);
 				if (administrationFragment != null && snapshot?.Value != null)
 				{
 					administrationFragment.HandleRemovedItem(this.ServiceName);
@@ -958,10 +958,10 @@ namespace Hotel.Droid.Fragments
 
 			public void OnDataChange(DataSnapshot snapshot)
 			{
-				this.weakAdministrationFragment.TryGetTarget(out var fragment);
+				this.weakAdministrationFragment.TryGetTarget(out AdministrationFragment fragment);
 				if (fragment != null)
 				{
-					var basicRequestModelsCount = 0;
+					int basicRequestModelsCount = 0;
 					if (snapshot?.Value != null)
 					{
 						foreach (DataSnapshot childSnapshot in snapshot.Children.ToEnumerable())

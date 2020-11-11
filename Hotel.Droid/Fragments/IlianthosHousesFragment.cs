@@ -44,11 +44,11 @@ namespace Hotel.Droid.Fragments
         {
             if (mMap == null)
             {
-                var options = new GoogleMapOptions()
+                GoogleMapOptions options = new GoogleMapOptions()
                     .InvokeMapType(GoogleMap.MapTypeSatellite)
                     .InvokeZoomControlsEnabled(true);
 
-                var mapFrag = MapFragment.NewInstance(options);
+                MapFragment mapFrag = MapFragment.NewInstance(options);
                 this.Activity.FragmentManager.BeginTransaction().Add(Resource.Id.main_single_item_map_container, mapFrag, "map_fragment")
                     .Commit();
                 mapFrag.GetMapAsync(this);
@@ -60,13 +60,13 @@ namespace Hotel.Droid.Fragments
             this.ScrollView = this.View.FindViewById<ParallaxScrollView>(Resource.Id.main_single_item_scrollView);
             this.ScrollView.SetScrollViewListener(new MainParallaxParallaxScrollViewListener());
             
-            var welcomeTextView = this.View.FindViewById<TextView>(Resource.Id.main_single_item_welcome_textview);
+            TextView welcomeTextView = this.View.FindViewById<TextView>(Resource.Id.main_single_item_welcome_textview);
             welcomeTextView.TextFormatted = DroidUtils.FromHtml(GetString(Resource.String.WelcomeText));
 
-            var directionsTextView = this.View.FindViewById<TextView>(Resource.Id.main_single_item_directions);
+            TextView directionsTextView = this.View.FindViewById<TextView>(Resource.Id.main_single_item_directions);
             directionsTextView.TextFormatted = DroidUtils.FromHtml(GetString(Resource.String.Directions));
 
-            var fullMapImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.main_single_item_full_map_imageView);
+            AppCompatImageView fullMapImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.main_single_item_full_map_imageView);
 
             this.FullMapImageViewClickObservable?.Dispose();
             this.FullMapImageViewClickObservable = System.Reactive.Linq.Observable.FromEventPattern(
@@ -78,11 +78,11 @@ namespace Hotel.Droid.Fragments
                 .ObserveOn(SynchronizationContext.Current)
                 .Subscribe(onNext: (obj) =>
                 {
-                    var fullMapActivityIntent = new Intent(Application.Context, typeof(FullMapActivity));
+                    Intent fullMapActivityIntent = new Intent(Application.Context, typeof(FullMapActivity));
                     this.Activity.StartActivity(fullMapActivityIntent);
                 });
 
-            var gotoMapImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.main_single_item_goto_map_imageView);
+            AppCompatImageView gotoMapImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.main_single_item_goto_map_imageView);
 
             this.GoToMapsImageViewClickObservable?.Dispose();
 			this.GoToMapsImageViewClickObservable = Observable.FromEventPattern(
@@ -99,7 +99,7 @@ namespace Hotel.Droid.Fragments
                 .ObserveOn(SynchronizationContext.Current)
                 .Subscribe();
             
-            var gotoContactFab = this.View.FindViewById<FloatingActionButton>(Resource.Id.fragment_ilianthos_houses_go_to_contact_fab);
+            FloatingActionButton gotoContactFab = this.View.FindViewById<FloatingActionButton>(Resource.Id.fragment_ilianthos_houses_go_to_contact_fab);
 
             this.GoToContactClickObservable?.Dispose();
             this.GoToContactClickObservable = Observable.FromEventPattern(
@@ -111,7 +111,7 @@ namespace Hotel.Droid.Fragments
 	            .ObserveOn(SynchronizationContext.Current)
 	            .Subscribe(onNext: (obj) =>
 	            {
-		            var contactActivityIntent = new Intent(Application.Context, typeof(ContactActivity));
+		            Intent contactActivityIntent = new Intent(Application.Context, typeof(ContactActivity));
 		            this.Activity.StartActivity(contactActivityIntent);
 	            });
 

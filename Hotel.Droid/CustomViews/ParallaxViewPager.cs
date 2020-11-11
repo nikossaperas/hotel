@@ -65,7 +65,7 @@ namespace Hotel.Droid.CustomViews
 
 		public override void StartScroll(int startX, int startY, int dx, int dy, int duration)
 		{
-			var customduration = this.OverrideDuration ? 3000 : duration;
+			int customduration = this.OverrideDuration ? 3000 : duration;
 
 			base.StartScroll(startX, startY, dx, dy, customduration);
 			this.OverrideDuration = false;

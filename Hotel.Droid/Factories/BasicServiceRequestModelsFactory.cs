@@ -26,7 +26,7 @@ namespace Hotel.Droid.Factories
 
 		public static BasicServiceRequest NewServiceRequest(string appcenterInstallationId, string reservationCode, int roomNumber, string userIdentifier, string actionData)
 		{
-			var serviceRequest = new BasicServiceRequest
+			BasicServiceRequest serviceRequest = new BasicServiceRequest
 			{
 				Id = Guid.NewGuid().ToString(),
 				InstallationId = appcenterInstallationId,
@@ -42,7 +42,7 @@ namespace Hotel.Droid.Factories
 
 		public static BasicServiceRequest FromStatusAndKey(string status, string key)
 		{
-			var servcieRequestModel = new BasicServiceRequest
+			BasicServiceRequest servcieRequestModel = new BasicServiceRequest
 			{
 				Key = key,
 				Status = (Enums.BasicServiceRequestsStatus)int.Parse(status)

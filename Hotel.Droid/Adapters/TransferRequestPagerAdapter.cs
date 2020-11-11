@@ -33,7 +33,7 @@ namespace Hotel.Droid.Adapters
 
 		public override Java.Lang.Object InstantiateItem(ViewGroup container, int position)
 		{
-			var model = TransferRequestViewModel.GetTransferRequestViewModels().ElementAt(position);
+			TransferRequestViewModel model = TransferRequestViewModel.GetTransferRequestViewModels().ElementAt(position);
 			LayoutInflater inflater = LayoutInflater.From(container.Context);
 			ViewGroup layout = (ViewGroup)inflater.Inflate(model.GetLayoutResId(), container, false);
 			SetLayout(position, layout);

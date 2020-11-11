@@ -98,7 +98,7 @@ namespace Hotel.Droid.Activities
 
 		public void GoToMainActivity()
 		{
-			var mainActivityIntent = new Intent(Application.Context, typeof(MainActivity));
+			Intent mainActivityIntent = new Intent(Application.Context, typeof(MainActivity));
 			mainActivityIntent.PutExtra("housesModel", this.housesModelJson);
 			StartActivity(mainActivityIntent);
 			Finish();
@@ -133,12 +133,12 @@ namespace Hotel.Droid.Activities
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
-				var httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 				Task<HttpResponseMessage> getModelsTask = httpClient.GetAsync(Urls.GetLiteralsUrl());
 
 				Func<Task> getModels = async () =>
 				{
-					var resultsResponse = await getModelsTask;
+					HttpResponseMessage resultsResponse = await getModelsTask;
 					this.housesModelJson = resultsResponse.Content.ReadAsStringAsync().Result;
 				};
 

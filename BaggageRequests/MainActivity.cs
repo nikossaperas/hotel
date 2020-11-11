@@ -136,7 +136,7 @@ namespace BaggageRequests
 
 		protected override void OnSaveInstanceState(Bundle outState)
 		{
-			var existingExtras = this.Intent.Extras ?? new Bundle();
+			Bundle? existingExtras = this.Intent.Extras ?? new Bundle();
 
 			string inprogressKey = SecureStorage.GetAsync(InProgressKey).Result;
 
@@ -261,7 +261,7 @@ namespace BaggageRequests
 		{
 			try
 			{
-				var request = new HttpRequestMessage(new HttpMethod("POST"), url)
+				HttpRequestMessage request = new HttpRequestMessage(new HttpMethod("POST"), url)
 				{
 					Content = new StringContent(jsonValue, Encoding.UTF8, "application/json")
 				};
@@ -381,7 +381,7 @@ namespace BaggageRequests
 		{
 			try
 			{
-				var request = new HttpRequestMessage(new HttpMethod("POST"), url)
+				HttpRequestMessage request = new HttpRequestMessage(new HttpMethod("POST"), url)
 				{
 					Content = new StringContent(jsonValue, Encoding.UTF8, "application/json")
 				};
