@@ -827,8 +827,8 @@ namespace Hotel.Droid.Fragments
 						{
 							await ServicesProvider.FirebaseClient.Authorize();
 
-							if ((!((this.Activity.Application as HotelApplication)?.GetCurrentActivity() is TransferRequestActivity))||
-								(this.Activity.Application as HotelApplication).IsAppInBackground)
+							if (!(HotelApplication.Instance.GetCurrentActivity() is TransferRequestActivity) ||
+								HotelApplication.Instance.IsAppInBackground)
 							{
 								return;
 							}
@@ -866,7 +866,7 @@ namespace Hotel.Droid.Fragments
 
 		private void RequestTransfer()
 		{
-			string appCenterInstallId = (this.Activity.Application as HotelApplication).InstallationId;
+			string appCenterInstallId = HotelApplication.Instance.InstallationId;
 
 			string total = $"{decimal.Parse(this.TransferRequestCost):0.00}";
 
@@ -899,7 +899,7 @@ namespace Hotel.Droid.Fragments
 
 			if (FirebaseCheckForInProgressTransferRequestsQuery == null)
 			{
-				string installationId = (this.Activity.Application as HotelApplication).InstallationId;
+				string installationId = HotelApplication.Instance.InstallationId;
 
 				FirebaseCheckForInProgressTransferRequestsQuery = ServicesProvider.FirebaseClient.Instance
 										.GetReference("TransferRequests")
@@ -1051,7 +1051,7 @@ namespace Hotel.Droid.Fragments
 				//Update the status of the transfer request to canceled
 				if (!string.IsNullOrEmpty(this.TransferRequest.Key))
 				{
-					FirebaseTransferRequestUpdateStatusTask cancelRequestTransferTask = new FirebaseTransferRequestUpdateStatusTask(this.TransferRequest.Key, (this.Activity.Application as HotelApplication).InstallationId, Enums.TransferRequestStatus.UserCanceled);
+					FirebaseTransferRequestUpdateStatusTask cancelRequestTransferTask = new FirebaseTransferRequestUpdateStatusTask(this.TransferRequest.Key, HotelApplication.Instance.InstallationId, Enums.TransferRequestStatus.UserCanceled);
 					cancelRequestTransferTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 				}
 
@@ -1236,7 +1236,7 @@ namespace Hotel.Droid.Fragments
 			//Update the status of the service request to canceled
 			if (!string.IsNullOrEmpty(this.TransferRequest?.Key))
 			{
-				FirebaseTransferRequestUpdateStatusTask cancelRequestTransferTask = new FirebaseTransferRequestUpdateStatusTask(this.TransferRequest.Key, (this.Activity.Application as HotelApplication)?.InstallationId, Enums.TransferRequestStatus.UserCanceled);
+				FirebaseTransferRequestUpdateStatusTask cancelRequestTransferTask = new FirebaseTransferRequestUpdateStatusTask(this.TransferRequest.Key, HotelApplication.Instance.InstallationId, Enums.TransferRequestStatus.UserCanceled);
 				cancelRequestTransferTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 			}
 		}

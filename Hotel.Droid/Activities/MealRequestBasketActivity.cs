@@ -235,7 +235,7 @@ namespace Hotel.Droid.Activities
 
 		private void RequestMeal()
 		{
-			string appCenterInstallId = (this.Application as HotelApplication)?.InstallationId;
+			string appCenterInstallId = HotelApplication.Instance.InstallationId;
 
 			this.MealRequest = MealRequestModelsFactory.NewMealRequest(appCenterInstallId,
 																	   this.MealRequestNotes.Text,
@@ -443,7 +443,7 @@ namespace Hotel.Droid.Activities
 				//Update the status of the meal request to canceled
 				if (!string.IsNullOrEmpty(this.MealRequest.Key))
 				{
-					FirebaseMealRequestUpdateStatusTask cancelRequestTransferTask = new FirebaseMealRequestUpdateStatusTask(this.MealRequest.Key, (this.Application as HotelApplication)?.InstallationId, Enums.MealRequestStatus.UserCanceled);
+					FirebaseMealRequestUpdateStatusTask cancelRequestTransferTask = new FirebaseMealRequestUpdateStatusTask(this.MealRequest.Key, HotelApplication.Instance.InstallationId, Enums.MealRequestStatus.UserCanceled);
 					cancelRequestTransferTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 				}
 
@@ -521,7 +521,7 @@ namespace Hotel.Droid.Activities
 			//Update the status of the service request to canceled
 			if (!string.IsNullOrEmpty(this.MealRequest?.Key))
 			{
-				FirebaseMealRequestUpdateStatusTask cancelRequestTransferTask = new FirebaseMealRequestUpdateStatusTask(this.MealRequest.Key, (this.Application as HotelApplication)?.InstallationId, Enums.MealRequestStatus.UserCanceled);
+				FirebaseMealRequestUpdateStatusTask cancelRequestTransferTask = new FirebaseMealRequestUpdateStatusTask(this.MealRequest.Key, HotelApplication.Instance.InstallationId, Enums.MealRequestStatus.UserCanceled);
 				cancelRequestTransferTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 			}
 		}

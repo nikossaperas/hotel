@@ -43,7 +43,7 @@ namespace Hotel.Droid.Helpers
 
 		public static void ShowSnackBar(Activity forActivity, String message, int duration)
 		{
-			AbstractActivity currentActivity = (forActivity.Application as HotelApplication)?.GetCurrentActivity();
+			AbstractActivity currentActivity = HotelApplication.Instance.GetCurrentActivity();
 			View parentView = (forActivity as AbstractActivity)?.ParentView;
 
 			//check if current Activity is visible

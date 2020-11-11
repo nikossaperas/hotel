@@ -111,7 +111,7 @@ namespace Hotel.Droid.Activities
 			{
 				if (ServicesProvider.FirebaseClient.User == null)
 				{
-					AbstractActivity currentActivity = (this.Application as HotelApplication)?.GetCurrentActivity();
+					AbstractActivity currentActivity = HotelApplication.Instance.GetCurrentActivity();
 
 					await ServicesProvider.FirebaseClient.Authorize();
 
@@ -146,7 +146,7 @@ namespace Hotel.Droid.Activities
 
 		public async Task RequestService()
 		{
-			string appCenterInstallId = (this.Application as HotelApplication)?.InstallationId;
+			string appCenterInstallId = HotelApplication.Instance.InstallationId;
 
 			string reservationCode = (await SecureStorage.GetAsync("ReservationCode")).ToString();
 			string roomNumber = (await SecureStorage.GetAsync("RoomNumber")).ToString();
@@ -436,7 +436,7 @@ namespace Hotel.Droid.Activities
 				//Update the status of the service request to canceled
 				if (!string.IsNullOrEmpty(this.serviceRequestModel.Key))
 				{
-					FirebaseServiceRequestUpdateStatusTask cancelRequestTransferTask = new FirebaseServiceRequestUpdateStatusTask(this.serviceRequestModel.Key, (this.Application as HotelApplication)?.InstallationId, this.ServiceRequest, Enums.BasicServiceRequestsStatus.UserCanceled);
+					FirebaseServiceRequestUpdateStatusTask cancelRequestTransferTask = new FirebaseServiceRequestUpdateStatusTask(this.serviceRequestModel.Key, HotelApplication.Instance.InstallationId, this.ServiceRequest, Enums.BasicServiceRequestsStatus.UserCanceled);
 					cancelRequestTransferTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 				}
 
@@ -463,7 +463,7 @@ namespace Hotel.Droid.Activities
 			//Update the status of the service request to canceled
 			if (!string.IsNullOrEmpty(this.serviceRequestModel?.Key))
 			{
-				FirebaseServiceRequestUpdateStatusTask cancelRequestTransferTask = new FirebaseServiceRequestUpdateStatusTask(this.serviceRequestModel.Key, (this.Application as HotelApplication)?.InstallationId, this.ServiceRequest, Enums.BasicServiceRequestsStatus.UserCanceled);
+				FirebaseServiceRequestUpdateStatusTask cancelRequestTransferTask = new FirebaseServiceRequestUpdateStatusTask(this.serviceRequestModel.Key, HotelApplication.Instance.InstallationId, this.ServiceRequest, Enums.BasicServiceRequestsStatus.UserCanceled);
 				cancelRequestTransferTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 			}
 		}

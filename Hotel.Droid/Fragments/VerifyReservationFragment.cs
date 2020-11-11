@@ -231,7 +231,7 @@ namespace Hotel.Droid.Fragments
 				this.Location = location;
 
 				//Verify the Reservation
-				this.verifyReservationTask = new VerifyReservationTask(this, this.textInputEditTextairbnbCode.Text.Trim(), (this.Activity.Application as HotelApplication)?.InstallationId);
+				this.verifyReservationTask = new VerifyReservationTask(this, this.textInputEditTextairbnbCode.Text.Trim(), HotelApplication.Instance.InstallationId);
 				this.verifyReservationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 			}
 		}
@@ -266,7 +266,7 @@ namespace Hotel.Droid.Fragments
 					VerifyReservationCardView.Visibility = ViewStates.Gone;
 
 					//Find address and send the mail
-					GetAddressAndSendEmailTask getAddressAndEmailTask = new GetAddressAndSendEmailTask(this, this.Location, this.textInputEditTextairbnbCode.Text.Trim(), (this.Activity.Application as HotelApplication).InstallationId);
+					GetAddressAndSendEmailTask getAddressAndEmailTask = new GetAddressAndSendEmailTask(this, this.Location, this.textInputEditTextairbnbCode.Text.Trim(), HotelApplication.Instance.InstallationId);
 					getAddressAndEmailTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 				}
 
@@ -559,13 +559,13 @@ namespace Hotel.Droid.Fragments
 
 					getAddress().Wait();
 
-					string appCenterInstallId = (verifyReservationFragment.Activity.Application as HotelApplication).InstallationId;
+					string appCenterInstallId = HotelApplication.Instance.InstallationId;
 
 					//Send the email
-					string appCenterIntallIdString = String.Format(" App Center Install Id: {0} ", appCenterInstallId);
-					string reservationCodeString = string.Format(" ReservationCode:{0}-", this.reservationCode);
-					string coordinatesString = string.Format(" (Coordinates:{0},{1})-", this.currentLocation.Latitude, this.currentLocation.Longitude);
-					string addressString = string.Format(" Address:{0}", evaluatedAddress);
+					string appCenterIntallIdString = $" App Center Install Id: {appCenterInstallId} ";
+					string reservationCodeString = $" ReservationCode:{this.reservationCode}-";
+					string coordinatesString = $" (Coordinates:{this.currentLocation.Latitude},{this.currentLocation.Longitude})-";
+					string addressString = $" Address:{evaluatedAddress}";
 					string jsonContent = verifyReservationFragment.Activity.GetString(Resource.String.email_template, appCenterIntallIdString + reservationCodeString + coordinatesString + addressString);
 					string sendgridAPIKEY = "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";
 					StringContent requestContent = new StringContent(jsonContent, Encoding.UTF8, "application/json");

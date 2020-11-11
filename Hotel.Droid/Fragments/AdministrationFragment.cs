@@ -885,7 +885,7 @@ namespace Hotel.Droid.Fragments
 				await ServicesProvider.FirebaseClient.Authorize();
 
 				if (ServicesProvider.FirebaseClient.User != null)
-					(this.Activity.Application as HotelApplication)?.SetUpIsPartner();
+					HotelApplication.Instance.SetUpIsPartner();
 			}
 		}
 
