@@ -24,6 +24,7 @@ using Hotel.Droid.CustomViews;
 using Hotel.Droid.Factories;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.ViewHolders;
+using Framework.Helpers;
 
 namespace Hotel.Droid.Activities
 {
@@ -31,19 +32,17 @@ namespace Hotel.Droid.Activities
 
 	public class TransferRequestsMonitorActivity : AbstractActivity
 	{
-		private RecyclerView TransferRequestsItemsRecycler;
-		private Query FirebaseTransferRequestsQuery;
-		private IChildEventListener FirebaseTransferRequestsChildEventListener;
-		private IValueEventListener FirebaseCountTransferRequestsEventListener;
-		private Android.Support.V4.App.DialogFragment TransferRequestMonitorDialog;
-		private TextView NoItemsTextView;
-		private ProgressBar TransferRequestsProgress;
-		private bool IsInDetailsMode = false;
-        private MarginItemDecoration itemDecoration;
-
-		private FloatingActionButton DetailsFab { get; set; }
-
-		private ISimpleAudioPlayer SimpleAudioPlayer;
+		private RecyclerView transferRequestsItemsRecycler;
+		private Query firebaseTransferRequestsQuery;
+		private IChildEventListener firebaseTransferRequestsChildEventListener;
+		private IValueEventListener firebaseCountTransferRequestsEventListener;
+		private Android.Support.V4.App.DialogFragment transferRequestMonitorDialog;
+		private TextView noItemsTextView;
+		private ProgressBar transferRequestsProgress;
+		private bool isInDetailsMode;
+		private MarginItemDecoration itemDecoration;
+		private FloatingActionButton detailsFab;
+		private ISimpleAudioPlayer simpleAudioPlayer;
 
 		private long MonitorLoadTime;
 
@@ -54,29 +53,34 @@ namespace Hotel.Droid.Activities
 			SetContentView(Resource.Layout.activity_transfer_requests_monitor);
 
 			//Keep Screen on
-			Window.AddFlags(WindowManagerFlags.KeepScreenOn);
-						
-			if (this.SupportActionBar != null)
-			{
-				this.SupportActionBar.SetDisplayHomeAsUpEnabled(true);
-				this.SupportActionBar.SetDisplayShowHomeEnabled(true);
+			Window?.AddFlags(WindowManagerFlags.KeepScreenOn);
 
-				this.SupportActionBar.SetDisplayShowCustomEnabled(true);
-				this.SupportActionBar.SetDisplayShowTitleEnabled(false);
+			if (this.SupportActionBar == null)
+				return;
 
-				View titleBarView = LayoutInflater.From(this).Inflate(Resource.Layout.activity_title_bar, null);
-				titleBarView.FindViewById<TextView>(Resource.Id.activity_title_bar_textview).TextFormatted = UIHelper.GetSpannableWithFontForString(this, "Transfer Requests Monitor");
-				this.SupportActionBar.CustomView = titleBarView;
-			}
+			this.SupportActionBar.SetDisplayHomeAsUpEnabled(true);
+			this.SupportActionBar.SetDisplayShowHomeEnabled(true);
+
+			this.SupportActionBar.SetDisplayShowCustomEnabled(true);
+			this.SupportActionBar.SetDisplayShowTitleEnabled(false);
+
+			View titleBarView = LayoutInflater.From(this)?.Inflate(Resource.Layout.activity_title_bar, null);
+			TextView titleBarTextView = titleBarView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
+
+			if (titleBarView == null || titleBarTextView == null)
+				return;
+
+			titleBarTextView.TextFormatted = UIHelper.GetSpannableWithFontForString(this, GetString(Resource.String.TransferRequestMonitor));
+			this.SupportActionBar.CustomView = titleBarView;
 		}
 
 		private void GoToTransferInProgressDriverActivity(string requestKey)
 		{
 			//Navigate to the TransferRequestInProgress for the driver
 			Intent transferInProgressActivityIntent = new Intent(Application.Context, typeof(TransferInProgressDriverActivity));
-			transferInProgressActivityIntent.PutExtra("RequestKey", requestKey);			
+			transferInProgressActivityIntent.PutExtra("RequestKey", requestKey);
 
-			StartActivity(transferInProgressActivityIntent);			
+			StartActivity(transferInProgressActivityIntent);
 		}
 
 		public override bool OnOptionsItemSelected(IMenuItem item)
@@ -98,11 +102,11 @@ namespace Hotel.Droid.Activities
 			{
 				MonitorLoadTime = DroidUtils.GetCurrentUnixTimeInMilliseconds();
 
-				if (SimpleAudioPlayer == null)
+				if (simpleAudioPlayer == null)
 				{
-					SimpleAudioPlayer = CrossSimpleAudioPlayer.CreateSimpleAudioPlayer();
-					Stream beepStream = GetType().Assembly.GetManifestResourceStream("IlianthosHouses.Resources.beep.mp3");
-					bool isSuccess = SimpleAudioPlayer.Load(beepStream);
+					simpleAudioPlayer = CrossSimpleAudioPlayer.CreateSimpleAudioPlayer();
+					Stream beepStream = GetType().Assembly.GetManifestResourceStream("com.realtimemechanics.hotel.droid.Resources.beep.mp3");
+					simpleAudioPlayer.Load(beepStream);
 				}
 			}
 			catch (Exception ex)
@@ -111,57 +115,61 @@ namespace Hotel.Droid.Activities
 			}
 
 
-			this.TransferRequestsItemsRecycler = FindViewById<RecyclerView>(Resource.Id.transfer_requests_monitor_recyclerView);
-            this.TransferRequestsItemsRecycler.SetLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.Vertical, false));
+			this.transferRequestsItemsRecycler = FindViewById<RecyclerView>(Resource.Id.transfer_requests_monitor_recyclerView);
+			this.detailsFab = FindViewById<FloatingActionButton>(Resource.Id.transfer_requests_monitor_details_fab);
+			this.transferRequestsProgress = FindViewById<ProgressBar>(Resource.Id.transfer_requests_monitor_progress);
+			this.noItemsTextView = FindViewById<TextView>(Resource.Id.transfer_requests_monitor_no_items_text);
 
-            if (this.itemDecoration != null)
-                this.TransferRequestsItemsRecycler.RemoveItemDecoration(this.itemDecoration);
+			if (this.transferRequestsItemsRecycler == null || this.detailsFab == null ||
+				this.transferRequestsProgress == null || this.noItemsTextView == null)
+				return;
 
-            this.itemDecoration = new MarginItemDecoration((int)Resources.GetDimension(Resource.Dimension.recycler_items_space));
-            this.TransferRequestsItemsRecycler.AddItemDecoration(itemDecoration);
+			this.transferRequestsItemsRecycler.SetLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.Vertical, false));
 
-            this.TransferRequestsProgress = FindViewById<ProgressBar>(Resource.Id.transfer_requests_monitor_progress);
-            this.NoItemsTextView = FindViewById<TextView>(Resource.Id.transfer_requests_monitor_no_items_text);
+			if (this.itemDecoration != null)
+				this.transferRequestsItemsRecycler.RemoveItemDecoration(this.itemDecoration);
 
-            this.DetailsFab = FindViewById<FloatingActionButton>(Resource.Id.transfer_requests_monitor_details_fab);
-            this.DetailsFab.SetOnClickListener(new DetailsFabClickListener(this));
-            this.DetailsFab.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor() });
+			this.itemDecoration = new MarginItemDecoration((int)Resources.GetDimension(Resource.Dimension.recycler_items_space));
+			this.transferRequestsItemsRecycler.AddItemDecoration(itemDecoration);
 
-            //Show loader
-            this.TransferRequestsProgress.Visibility = ViewStates.Visible;
+			this.detailsFab.SetOnClickListener(new DetailsFabClickListener(this));
+			this.detailsFab.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor() });
 
-			this.TransferRequestsItemsRecycler.SetAdapter(new TransferRequestsMonitorItemsAdapter(new List<TransferRequest>(),new TransferRequestMonitorItemClickListener(this.TransferRequestsItemsRecycler, this),this.IsInDetailsMode));
+			//Show loader
+			this.transferRequestsProgress.Visibility = ViewStates.Visible;
+
+			this.transferRequestsItemsRecycler.SetAdapter(new TransferRequestsMonitorItemsAdapter(new List<TransferRequest>(), new TransferRequestMonitorItemClickListener(this.transferRequestsItemsRecycler, this), this.isInDetailsMode));
 
 			//Connect to Firebase and get the models!
-			if (FirebaseTransferRequestsChildEventListener != null)
+			if (firebaseTransferRequestsChildEventListener != null)
 			{
-				FirebaseTransferRequestsQuery?.RemoveEventListener(FirebaseTransferRequestsChildEventListener);
+				firebaseTransferRequestsQuery?.RemoveEventListener(firebaseTransferRequestsChildEventListener);
 			}
 
-			if (FirebaseCountTransferRequestsEventListener != null)
+			if (firebaseCountTransferRequestsEventListener != null)
 			{
-				FirebaseTransferRequestsQuery?.RemoveEventListener(FirebaseCountTransferRequestsEventListener);
+				firebaseTransferRequestsQuery?.RemoveEventListener(firebaseCountTransferRequestsEventListener);
 			}
 
-			if (FirebaseTransferRequestsQuery == null)
+			if (firebaseTransferRequestsQuery == null)
 			{
-				FirebaseTransferRequestsQuery = ServicesProvider.FirebaseClient.Instance
-										.GetReference("TransferRequests").OrderByChild("RequestTime");
+				firebaseTransferRequestsQuery = ServicesProvider.FirebaseClient.Instance
+										.GetReference(Utils.GetCollectionName(Enums.HotelServices.Transfer)).OrderByChild("RequestTime");
 			}
 
-			FirebaseTransferRequestsChildEventListener = new FirebaseTransferRequestChildEventListener(this);
+			firebaseTransferRequestsChildEventListener = new FirebaseTransferRequestChildEventListener(this);
 
-			FirebaseTransferRequestsQuery.AddChildEventListener(FirebaseTransferRequestsChildEventListener);
+			firebaseTransferRequestsQuery.AddChildEventListener(firebaseTransferRequestsChildEventListener);
 
-			FirebaseCountTransferRequestsEventListener = new FirebaseTransferRequestCountEventListener(this);
+			firebaseCountTransferRequestsEventListener = new FirebaseTransferRequestCountEventListener(this);
 
-			FirebaseTransferRequestsQuery.AddListenerForSingleValueEvent(FirebaseCountTransferRequestsEventListener);
+			firebaseTransferRequestsQuery.AddListenerForSingleValueEvent(firebaseCountTransferRequestsEventListener);
 		}
 
 		public void HandleDetailsClick()
 		{
-			this.IsInDetailsMode = !this.IsInDetailsMode;
-			this.DetailsFab.BackgroundTintList = this.IsInDetailsMode ? 
+			this.isInDetailsMode = !this.isInDetailsMode;
+			this.detailsFab.BackgroundTintList = this.isInDetailsMode ?
 				new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { Android.Graphics.Color.DarkGreen, Android.Graphics.Color.DarkGreen, Android.Graphics.Color.DarkGreen, Android.Graphics.Color.DarkGreen }) :
 				new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor() });
 
@@ -170,33 +178,35 @@ namespace Hotel.Droid.Activities
 
 		public void HandleTransferRequestAdded(TransferRequest addedItem)
 		{
-			TransferRequestsMonitorItemsAdapter transferRequestsMonitorAdapter = this.TransferRequestsItemsRecycler.GetAdapter() as TransferRequestsMonitorItemsAdapter;
+			TransferRequestsMonitorItemsAdapter transferRequestsMonitorAdapter = this.transferRequestsItemsRecycler.GetAdapter() as TransferRequestsMonitorItemsAdapter;
 
-			if (this.IsInDetailsMode)
+			if (transferRequestsMonitorAdapter == null)
+				return;
+
+			if (this.isInDetailsMode)
 			{
 				transferRequestsMonitorAdapter.InsertModelItemOnTop(addedItem);
-
 				transferRequestsMonitorAdapter.NotifyItemInserted(0);
 
-				this.TransferRequestsItemsRecycler.SmoothScrollToPosition(0);
+				this.transferRequestsItemsRecycler.SmoothScrollToPosition(0);
 			}
 			else
 			{
 				if (addedItem.Status == Enums.TransferRequestStatus.Received ||
-				    addedItem.Status == Enums.TransferRequestStatus.Accepted ||
-				    addedItem.Status == Enums.TransferRequestStatus.Paid ||
-				    addedItem.Status == Enums.TransferRequestStatus.InProgress)
+					addedItem.Status == Enums.TransferRequestStatus.Accepted ||
+					addedItem.Status == Enums.TransferRequestStatus.Paid ||
+					addedItem.Status == Enums.TransferRequestStatus.InProgress)
 				{
 
 					transferRequestsMonitorAdapter.InsertModelItemOnTop(addedItem);
 
 					transferRequestsMonitorAdapter.NotifyItemInserted(0);
 
-					this.TransferRequestsItemsRecycler.SmoothScrollToPosition(0);
-										
+					this.transferRequestsItemsRecycler.SmoothScrollToPosition(0);
+
 					if (addedItem.RequestTime > MonitorLoadTime)
 					{
-						SimpleAudioPlayer?.Play();
+						simpleAudioPlayer.Play();
 					}
 				}
 			}
@@ -205,19 +215,23 @@ namespace Hotel.Droid.Activities
 			if (transferRequestsMonitorAdapter.GetModel().Count > 0)
 			{
 				//Hide no items msg
-				this.NoItemsTextView.Visibility = ViewStates.Gone;
+				this.noItemsTextView.Visibility = ViewStates.Gone;
 			}
 		}
 
 		public void HandleTransferRequestChanged(TransferRequest updatedItem)
 		{
-			TransferRequestsMonitorItemsAdapter transferRequestsMonitorAdapter = this.TransferRequestsItemsRecycler.GetAdapter() as TransferRequestsMonitorItemsAdapter;
+			TransferRequestsMonitorItemsAdapter transferRequestsMonitorAdapter = this.transferRequestsItemsRecycler.GetAdapter() as TransferRequestsMonitorItemsAdapter;
+			
+			if (transferRequestsMonitorAdapter == null)
+				return;
+			
 			TransferRequest oldItem = transferRequestsMonitorAdapter.GetModel().FirstOrDefault(m => m.Key == updatedItem.Key);
 
-			if (this.IsInDetailsMode)
+			if (this.isInDetailsMode)
 			{
 				int oldItemIndex = transferRequestsMonitorAdapter.GetModel().IndexOf(oldItem);
-				if (oldItemIndex!=-1)
+				if (oldItemIndex != -1)
 				{
 					transferRequestsMonitorAdapter.NotifyItemChanged(oldItemIndex);
 				}
@@ -239,17 +253,17 @@ namespace Hotel.Droid.Activities
 						}
 					}
 					else if (updatedItem.Status == Enums.TransferRequestStatus.Completed ||
-					         updatedItem.Status == Enums.TransferRequestStatus.Declined ||
-					         updatedItem.Status == Enums.TransferRequestStatus.PaymentFailed ||
-					         updatedItem.Status == Enums.TransferRequestStatus.Pending ||
-					         updatedItem.Status == Enums.TransferRequestStatus.Unknown ||
-					         updatedItem.Status == Enums.TransferRequestStatus.DriverCanceled)
+							 updatedItem.Status == Enums.TransferRequestStatus.Declined ||
+							 updatedItem.Status == Enums.TransferRequestStatus.PaymentFailed ||
+							 updatedItem.Status == Enums.TransferRequestStatus.Pending ||
+							 updatedItem.Status == Enums.TransferRequestStatus.Unknown ||
+							 updatedItem.Status == Enums.TransferRequestStatus.DriverCanceled)
 					{
 						transferRequestsMonitorAdapter.RemoveModelItem(oldItemIndex);
 						transferRequestsMonitorAdapter.NotifyItemRemoved(oldItemIndex);
 					}
 					else if (updatedItem.Status == Enums.TransferRequestStatus.Accepted ||
-					         updatedItem.Status == Enums.TransferRequestStatus.Paid)
+							 updatedItem.Status == Enums.TransferRequestStatus.Paid)
 					{
 						transferRequestsMonitorAdapter.UpdateModelItem(oldItemIndex, updatedItem);
 						transferRequestsMonitorAdapter.NotifyItemChanged(oldItemIndex);
@@ -261,27 +275,31 @@ namespace Hotel.Droid.Activities
 			if (transferRequestsMonitorAdapter.GetModel().Count == 0)
 			{
 				//Show no items msg
-				this.NoItemsTextView.Visibility = ViewStates.Visible;
+				this.noItemsTextView.Visibility = ViewStates.Visible;
 			}
 		}
 
 		public void HandleTransferRequestRemoved(string removedItemKey)
 		{
-			TransferRequestsMonitorItemsAdapter transferRequestsMonitorAdatper = this.TransferRequestsItemsRecycler.GetAdapter() as TransferRequestsMonitorItemsAdapter;
-			TransferRequest oldItem = transferRequestsMonitorAdatper.GetModel().FirstOrDefault(m => m.Key == removedItemKey);
+			TransferRequestsMonitorItemsAdapter transferRequestsMonitorAdapter = this.transferRequestsItemsRecycler.GetAdapter() as TransferRequestsMonitorItemsAdapter;
+			
+			if (transferRequestsMonitorAdapter == null)
+				return;
+			
+			TransferRequest oldItem = transferRequestsMonitorAdapter.GetModel().FirstOrDefault(m => m.Key == removedItemKey);
 
 			if (oldItem != null)
 			{
-				int oldItemIndex = transferRequestsMonitorAdatper.GetModel().IndexOf(oldItem);
-				transferRequestsMonitorAdatper.RemoveModelItem(oldItemIndex);
-				transferRequestsMonitorAdatper.NotifyItemRemoved(oldItemIndex);
+				int oldItemIndex = transferRequestsMonitorAdapter.GetModel().IndexOf(oldItem);
+				transferRequestsMonitorAdapter.RemoveModelItem(oldItemIndex);
+				transferRequestsMonitorAdapter.NotifyItemRemoved(oldItemIndex);
 			}
 
 			//Update UI if no items!
-			if (transferRequestsMonitorAdatper.GetModel().Count == 0)
+			if (transferRequestsMonitorAdapter.GetModel().Count == 0)
 			{
 				//Show no items msg
-				this.NoItemsTextView.Visibility = ViewStates.Visible;
+				this.noItemsTextView.Visibility = ViewStates.Visible;
 			}
 		}
 
@@ -289,60 +307,60 @@ namespace Hotel.Droid.Activities
 		{
 			int modelsCount = default(int);
 
-			if (this.IsInDetailsMode)
+			if (this.isInDetailsMode)
 			{
 				modelsCount = models.Count;
 			}
 			else
 			{
-				 modelsCount = models.Count(model =>
-					model.Status == Enums.TransferRequestStatus.Received ||
-					model.Status == Enums.TransferRequestStatus.Accepted ||
-					model.Status == Enums.TransferRequestStatus.Paid ||
-					model.Status == Enums.TransferRequestStatus.InProgress);
+				modelsCount = models.Count(model =>
+				   model.Status == Enums.TransferRequestStatus.Received ||
+				   model.Status == Enums.TransferRequestStatus.Accepted ||
+				   model.Status == Enums.TransferRequestStatus.Paid ||
+				   model.Status == Enums.TransferRequestStatus.InProgress);
 			}
 
 			if (modelsCount == 0)
 			{
 				//Hide the loader				
-				this.TransferRequestsProgress.Visibility = ViewStates.Gone;
+				this.transferRequestsProgress.Visibility = ViewStates.Gone;
 
 				//Show no items msg
-				this.NoItemsTextView.Visibility = ViewStates.Visible;
+				this.noItemsTextView.Visibility = ViewStates.Visible;
 			}
 			else
 			{
 				//Hide the loader
-				this.TransferRequestsProgress.Visibility = ViewStates.Gone;
+				this.transferRequestsProgress.Visibility = ViewStates.Gone;
 
 				//Hide no items msg
-				this.NoItemsTextView.Visibility = ViewStates.Gone;
+				this.noItemsTextView.Visibility = ViewStates.Gone;
 			}
 		}
 
 		private void DisposeSubscriptions()
 		{
-			if (FirebaseTransferRequestsChildEventListener != null)
+			if (firebaseTransferRequestsChildEventListener != null)
 			{
-				FirebaseTransferRequestsQuery?.RemoveEventListener(FirebaseTransferRequestsChildEventListener);
+				firebaseTransferRequestsQuery?.RemoveEventListener(firebaseTransferRequestsChildEventListener);
 			}
 
-			FirebaseTransferRequestsChildEventListener = null;
+			firebaseTransferRequestsChildEventListener = null;
 
-			if (FirebaseCountTransferRequestsEventListener != null)
+			if (firebaseCountTransferRequestsEventListener != null)
 			{
-				FirebaseTransferRequestsQuery?.RemoveEventListener(FirebaseCountTransferRequestsEventListener);
+				firebaseTransferRequestsQuery?.RemoveEventListener(firebaseCountTransferRequestsEventListener);
 			}
 
-			FirebaseCountTransferRequestsEventListener = null;
+			firebaseCountTransferRequestsEventListener = null;
 
-			FirebaseTransferRequestsQuery = null;
+			firebaseTransferRequestsQuery = null;
 
-			this.TransferRequestMonitorDialog?.Dismiss();
-			this.TransferRequestMonitorDialog = null;
+			this.transferRequestMonitorDialog?.Dismiss();
+			this.transferRequestMonitorDialog = null;
 
-			this.SimpleAudioPlayer?.Dispose();
-			this.SimpleAudioPlayer = null;
+			this.simpleAudioPlayer?.Dispose();
+			this.simpleAudioPlayer = null;
 		}
 
 		public void HandleButtonAClick(string keyItemClicked, Enums.TransferRequestStatus currentStatus)
@@ -395,7 +413,7 @@ namespace Hotel.Droid.Activities
 				}
 				else
 				{
-					TransferRequestsMonitorItemsAdapter adapter = this.TransferRequestsItemsRecycler.GetAdapter() as TransferRequestsMonitorItemsAdapter;
+					TransferRequestsMonitorItemsAdapter adapter = this.transferRequestsItemsRecycler.GetAdapter() as TransferRequestsMonitorItemsAdapter;
 					if (adapter == null)
 						return;
 
@@ -407,7 +425,7 @@ namespace Hotel.Droid.Activities
 						if (itemIndex == -1)
 							return;
 
-						if (this.TransferRequestsItemsRecycler.FindViewHolderForAdapterPosition(itemIndex) is 
+						if (this.transferRequestsItemsRecycler.FindViewHolderForAdapterPosition(itemIndex) is
 							TransferRequestsMonitorItemViewHolder holder)
 						{
 							holder.ProgressBarForButtonA.Visibility = ViewStates.Gone;
@@ -420,53 +438,54 @@ namespace Hotel.Droid.Activities
 
 		public void HandleButtonViewClick(string keyItemClicked)
 		{
-			TransferRequestsMonitorItemsAdapter transferRequestsMonitorAdapter = this.TransferRequestsItemsRecycler.GetAdapter() as TransferRequestsMonitorItemsAdapter;
-			TransferRequest modelItem = transferRequestsMonitorAdapter.GetModel().FirstOrDefault(m => m.Key == keyItemClicked);
+			TransferRequestsMonitorItemsAdapter transferRequestsMonitorAdapter = this.transferRequestsItemsRecycler.GetAdapter() as TransferRequestsMonitorItemsAdapter;
+
+			TransferRequest modelItem = transferRequestsMonitorAdapter?.GetModel().FirstOrDefault(m => m.Key == keyItemClicked);
 			if (modelItem != null)
 			{
-				this.TransferRequestMonitorDialog?.Dismiss();
-				this.TransferRequestMonitorDialog = new MapDialogFragment(modelItem);
-				this.TransferRequestMonitorDialog.Show(this.SupportFragmentManager, "map_dialog");
+				this.transferRequestMonitorDialog?.Dismiss();
+				this.transferRequestMonitorDialog = new MapDialogFragment(modelItem);
+				this.transferRequestMonitorDialog.Show(this.SupportFragmentManager, "map_dialog");
 			}
 		}
 
 		public void HandleButtonClickResponse(string key, bool failed)
 		{
-			TransferRequestsMonitorItemsAdapter adapter = this.TransferRequestsItemsRecycler.GetAdapter() as TransferRequestsMonitorItemsAdapter;
-			if (adapter == null)
+			TransferRequestsMonitorItemsAdapter transferRequestsMonitorAdapter = this.transferRequestsItemsRecycler.GetAdapter() as TransferRequestsMonitorItemsAdapter;
+			if (transferRequestsMonitorAdapter == null)
 				return;
 
 			if (failed)
 			{
-				TransferRequest transferRequestModelItem = adapter.GetModel().FirstOrDefault(m => m.Key == key);
+				TransferRequest transferRequestModelItem = transferRequestsMonitorAdapter.GetModel().FirstOrDefault(m => m.Key == key);
 				if (transferRequestModelItem != null)
 				{
-					int itemIndex = adapter.GetModel().IndexOf(transferRequestModelItem);
+					int itemIndex = transferRequestsMonitorAdapter.GetModel().IndexOf(transferRequestModelItem);
 
 					if (itemIndex == -1)
 						return;
 
-					if (this.TransferRequestsItemsRecycler.FindViewHolderForAdapterPosition(itemIndex) is TransferRequestsMonitorItemViewHolder holder)
+					if (this.transferRequestsItemsRecycler.FindViewHolderForAdapterPosition(itemIndex) is TransferRequestsMonitorItemViewHolder holder)
 					{
 						holder.ButtonA.Enabled = true;
 						holder.ButtonB.Enabled = true;
 						holder.ProgressBarForButtonA.Visibility = ViewStates.Gone;
 						holder.ProgressBarForButtonB.Visibility = ViewStates.Gone;
-						UIHelper.ShowSnackBar(this, "An error occured. Please try again", Snackbar.LengthLong);
+						UIHelper.ShowSnackBar(this, GetString(Resource.String.general_error), Snackbar.LengthLong);
 					}
 				}
 			}
 			else
 			{
-				TransferRequest transferRequestModelItem = adapter.GetModel().FirstOrDefault(m => m.Key == key);
+				TransferRequest transferRequestModelItem = transferRequestsMonitorAdapter.GetModel().FirstOrDefault(m => m.Key == key);
 				if (transferRequestModelItem != null)
 				{
-					int itemIndex = adapter.GetModel().IndexOf(transferRequestModelItem);
+					int itemIndex = transferRequestsMonitorAdapter.GetModel().IndexOf(transferRequestModelItem);
 
 					if (itemIndex == -1)
 						return;
 
-					if (this.TransferRequestsItemsRecycler.FindViewHolderForAdapterPosition(itemIndex) is
+					if (this.transferRequestsItemsRecycler.FindViewHolderForAdapterPosition(itemIndex) is
 						TransferRequestsMonitorItemViewHolder holder)
 					{
 						holder.ProgressBarForButtonA.Visibility = ViewStates.Gone;
@@ -490,11 +509,11 @@ namespace Hotel.Droid.Activities
 
 		private class FirebaseTransferRequestChildEventListener : Java.Lang.Object, IChildEventListener
 		{
-			private WeakReference<TransferRequestsMonitorActivity> weekTransferRequestsMonitorActivity;
+			private WeakReference<TransferRequestsMonitorActivity> weakTransferRequestsMonitorActivity;
 
 			public FirebaseTransferRequestChildEventListener(TransferRequestsMonitorActivity activity)
 			{
-				this.weekTransferRequestsMonitorActivity = new WeakReference<TransferRequestsMonitorActivity>(activity);
+				this.weakTransferRequestsMonitorActivity = new WeakReference<TransferRequestsMonitorActivity>(activity);
 			}
 
 			public void OnCancelled(DatabaseError error)
@@ -504,12 +523,11 @@ namespace Hotel.Droid.Activities
 
 			public void OnChildAdded(DataSnapshot snapshot, string previousChildName)
 			{
-				TransferRequestsMonitorActivity transferrequestsmonitoractivity;
-				this.weekTransferRequestsMonitorActivity.TryGetTarget(out transferrequestsmonitoractivity);
-				if (transferrequestsmonitoractivity != null)
+				this.weakTransferRequestsMonitorActivity.TryGetTarget(out TransferRequestsMonitorActivity transferRequestsMonitorActivity);
+				if (transferRequestsMonitorActivity != null)
 				{
 					TransferRequest transferRequest = null;
-					if (snapshot != null && snapshot.Value != null)
+					if (snapshot?.Value != null)
 					{
 						string destinatinLat = snapshot.Child("DestinationLat").Value.ToString();
 						string destinatinLng = snapshot.Child("DestinationLng").Value.ToString();
@@ -531,19 +549,17 @@ namespace Hotel.Droid.Activities
 						transferRequest = TransferRequestModelsFactory.FromFirebaseObject(id, installationId, pickUpLat, pickUpLng, destinatinLat, destinatinLng, requestTime, scheduleTime, reservationCode, status, pickupAddress, destinationAddress, total, driverInstallationId, userIdentifier);
 						transferRequest.Key = key;
 
-						transferrequestsmonitoractivity.HandleTransferRequestAdded(transferRequest);
+						transferRequestsMonitorActivity.HandleTransferRequestAdded(transferRequest);
 					}
 				}
 			}
 
 			public void OnChildChanged(DataSnapshot snapshot, string previousChildName)
 			{
-				TransferRequestsMonitorActivity transferrequestsmonitoractivity;
-				this.weekTransferRequestsMonitorActivity.TryGetTarget(out transferrequestsmonitoractivity);
-				if (transferrequestsmonitoractivity != null)
+				this.weakTransferRequestsMonitorActivity.TryGetTarget(out TransferRequestsMonitorActivity transferRequestsMonitorActivity);
+				if (transferRequestsMonitorActivity != null)
 				{
-					TransferRequest transferRequest = null;
-					if (snapshot != null && snapshot.Value != null)
+					if (snapshot?.Value != null)
 					{
 						string destinatinLat = snapshot.Child("DestinationLat").Value.ToString();
 						string destinatinLng = snapshot.Child("DestinationLng").Value.ToString();
@@ -562,10 +578,10 @@ namespace Hotel.Droid.Activities
 						string userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
 						string key = snapshot.Key;
 
-						transferRequest = TransferRequestModelsFactory.FromFirebaseObject(id, installationId, pickUpLat, pickUpLng, destinatinLat, destinatinLng, requestTime, scheduleTime, reservationCode, status, pickupAddress, destinationAddress, total, driverInstallationId,userIdentifier);
+						TransferRequest transferRequest = TransferRequestModelsFactory.FromFirebaseObject(id, installationId, pickUpLat, pickUpLng, destinatinLat, destinatinLng, requestTime, scheduleTime, reservationCode, status, pickupAddress, destinationAddress, total, driverInstallationId, userIdentifier);
 						transferRequest.Key = key;
 
-						transferrequestsmonitoractivity.HandleTransferRequestChanged(transferRequest);
+						transferRequestsMonitorActivity.HandleTransferRequestChanged(transferRequest);
 					}
 				}
 			}
@@ -577,13 +593,13 @@ namespace Hotel.Droid.Activities
 
 			public void OnChildRemoved(DataSnapshot snapshot)
 			{
-				this.weekTransferRequestsMonitorActivity.TryGetTarget(out TransferRequestsMonitorActivity transferrequestsmonitoractivity);
-				if (transferrequestsmonitoractivity != null)
+				this.weakTransferRequestsMonitorActivity.TryGetTarget(out TransferRequestsMonitorActivity transferRequestsMonitorActivity);
+				if (transferRequestsMonitorActivity != null)
 				{
 					if (snapshot?.Value != null)
 					{
 						string key = snapshot.Key;
-						transferrequestsmonitoractivity.HandleTransferRequestRemoved(key);
+						transferRequestsMonitorActivity.HandleTransferRequestRemoved(key);
 					}
 				}
 			}
@@ -591,11 +607,11 @@ namespace Hotel.Droid.Activities
 
 		private class FirebaseTransferRequestCountEventListener : Java.Lang.Object, IValueEventListener
 		{
-			private WeakReference<TransferRequestsMonitorActivity> weekTransferRequestsMonitorActivity;
+			private WeakReference<TransferRequestsMonitorActivity> weakTransferRequestsMonitorActivity;
 
 			public FirebaseTransferRequestCountEventListener(TransferRequestsMonitorActivity activity)
 			{
-				this.weekTransferRequestsMonitorActivity = new WeakReference<TransferRequestsMonitorActivity>(activity);
+				this.weakTransferRequestsMonitorActivity = new WeakReference<TransferRequestsMonitorActivity>(activity);
 			}
 
 			public void OnCancelled(DatabaseError error)
@@ -605,12 +621,11 @@ namespace Hotel.Droid.Activities
 
 			public void OnDataChange(DataSnapshot snapshot)
 			{
-				TransferRequestsMonitorActivity activity;
-				this.weekTransferRequestsMonitorActivity.TryGetTarget(out activity);
-				if (activity != null)
+				this.weakTransferRequestsMonitorActivity.TryGetTarget(out TransferRequestsMonitorActivity transferRequestsMonitorActivity);
+				if (transferRequestsMonitorActivity != null)
 				{
-					List<TransferRequest> transferRequestModels = new List<TransferRequest>();					
-					if (snapshot != null && snapshot.Value != null)
+					List<TransferRequest> transferRequestModels = new List<TransferRequest>();
+					if (snapshot?.Value != null)
 					{
 						foreach (DataSnapshot childSnapshot in snapshot.Children.ToEnumerable())
 						{
@@ -630,11 +645,11 @@ namespace Hotel.Droid.Activities
 							string total = childSnapshot.Child("Total").Value.ToString();
 							string userIdentifier = childSnapshot.Child("UserIdentifier").Value.ToString();
 
-							TransferRequest model = TransferRequestModelsFactory.FromFirebaseObject(id, installationId, pickUpLat, pickUpLng, destinatinLat, destinatinLng, requestTime, scheduleTime, reservationCode, status, pickupAddress, destinationAddress, total, driverInstallationId,userIdentifier);
+							TransferRequest model = TransferRequestModelsFactory.FromFirebaseObject(id, installationId, pickUpLat, pickUpLng, destinatinLat, destinatinLng, requestTime, scheduleTime, reservationCode, status, pickupAddress, destinationAddress, total, driverInstallationId, userIdentifier);
 							transferRequestModels.Add(model);
 						}
 					}
-					activity.HandleCountTransferRequests(transferRequestModels);
+					transferRequestsMonitorActivity.HandleCountTransferRequests(transferRequestModels);
 				}
 			}
 		}
@@ -667,10 +682,10 @@ namespace Hotel.Droid.Activities
 				};
 
 				addTokensToHeader().Wait();
-				
+
 				string installationId = HotelApplication.Instance.InstallationId;
 
-				Task<HttpResponseMessage> updateStatusTask = httpClient.GetAsync($"https://www.IlianthosHouses.com/UpdateStatus/{this.updateItemkey}/{(int) this.newStatus}/{installationId}");
+				Task<HttpResponseMessage> updateStatusTask = httpClient.GetAsync(Urls.GetTransferRequestStatusUpdateUrl(this.updateItemkey,((int)this.newStatus).ToString(),installationId));
 
 				Func<Task> updateStatus = async () =>
 				{
@@ -696,7 +711,7 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
-		private class DetailsFabClickListener:Java.Lang.Object, View.IOnClickListener
+		private class DetailsFabClickListener : Java.Lang.Object, View.IOnClickListener
 		{
 			private WeakReference<TransferRequestsMonitorActivity> weakActivity;
 
@@ -732,10 +747,8 @@ namespace Hotel.Droid.Activities
 			if (recycler != null && activity != null)
 			{
 				int itemPosition = recycler.GetChildAdapterPosition(itemView);
-				TransferRequestsMonitorItemViewHolder holder = recycler.FindViewHolderForAdapterPosition(itemPosition) as TransferRequestsMonitorItemViewHolder;
-				TransferRequestsMonitorItemsAdapter adapter = recycler.GetAdapter() as TransferRequestsMonitorItemsAdapter;
-
-				if(adapter!=null && holder != null)
+				
+				if (recycler.GetAdapter() is TransferRequestsMonitorItemsAdapter adapter && recycler.FindViewHolderForAdapterPosition(itemPosition) is TransferRequestsMonitorItemViewHolder holder)
 				{
 					TransferRequest transferRequestModelItem = adapter.GetModel().ElementAt(itemPosition);
 

@@ -6,7 +6,10 @@ using Android.App;
 using Android.Content.PM;
 using Android.Gms.Maps;
 using Android.Gms.Maps.Model;
+using Android.Graphics;
 using Android.OS;
+using Android.Support.V4.Content;
+using Android.Support.V4.Content.Res;
 using Android.Util;
 using Android.Views;
 using Android.Widget;
@@ -16,6 +19,7 @@ using Hotel.Droid.Helpers;
 using Microcharts;
 using Microcharts.Droid;
 using SkiaSharp;
+using Framework.Common;
 
 namespace Hotel.Droid.Activities
 {
@@ -24,10 +28,10 @@ namespace Hotel.Droid.Activities
 	{
 		private CustomMapFragment mapFragment;
 		private GoogleMap mMap;
-		private string NotificationId;
-		private string NotificationMessage;
-		private string NotificationData;
-		private List<Tuple<string, LatLng>> SuggestedBeaches;
+		private string notificationId;
+		private string notificationMessage;
+		private string notificationData;
+		private List<Tuple<string, LatLng>> suggestedBeaches;
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -35,27 +39,33 @@ namespace Hotel.Droid.Activities
 			SetContentView(Resource.Layout.activity_weather_notification);
 
 
-			if (this.SupportActionBar != null)
-			{
-				this.SupportActionBar.SetDisplayHomeAsUpEnabled(true);
-				this.SupportActionBar.SetDisplayShowHomeEnabled(true);
+			if (this.SupportActionBar == null)
+				return;
 
-				this.SupportActionBar.SetDisplayShowCustomEnabled(true);
-				this.SupportActionBar.SetDisplayShowTitleEnabled(false);
+			this.SupportActionBar.SetDisplayHomeAsUpEnabled(true);
+			this.SupportActionBar.SetDisplayShowHomeEnabled(true);
 
-				View titleBarView = LayoutInflater.From(this).Inflate(Resource.Layout.activity_title_bar, null);
-				titleBarView.FindViewById<TextView>(Resource.Id.activity_title_bar_textview).TextFormatted = UIHelper.GetSpannableWithFontForString(this, "Weather Notification");
-				this.SupportActionBar.CustomView = titleBarView;
-			}
+			this.SupportActionBar.SetDisplayShowCustomEnabled(true);
+			this.SupportActionBar.SetDisplayShowTitleEnabled(false);
+
+			View titleBarView = LayoutInflater.From(this)?.Inflate(Resource.Layout.activity_title_bar, null);
+			TextView titleBarTextView = titleBarView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
+
+			if (titleBarView == null || titleBarTextView == null)
+				return;
+
+			titleBarTextView.TextFormatted = UIHelper.GetSpannableWithFontForString(this, "Weather Notification");
+			this.SupportActionBar.CustomView = titleBarView;
+
 		}
 
 		private void Init()
 		{
-			if (this.Intent.GetStringExtra("NotificationId") != null)
+			if (!string.IsNullOrEmpty(this.Intent?.GetStringExtra("NotificationId")))
 			{
-				this.NotificationId = this.Intent.GetStringExtra("NotificationId");
-				this.NotificationMessage = this.Intent.GetStringExtra("NotificationMessage");
-				this.NotificationData = this.Intent.GetStringExtra("NotificationData");
+				this.notificationId = this.Intent.GetStringExtra("NotificationId");
+				this.notificationMessage = this.Intent.GetStringExtra("NotificationMessage");
+				this.notificationData = this.Intent.GetStringExtra("NotificationData");
 			}
 			else
 			{
@@ -63,7 +73,7 @@ namespace Hotel.Droid.Activities
 			}
 
 			mapFragment = SupportFragmentManager.FindFragmentById(Resource.Id.activity_weather_notification_map_container) as CustomMapFragment;
-			mapFragment.mTouchView?.SetOnTouchListener(new MapTouchListener(this));
+			mapFragment?.mTouchView?.SetTouchListener(new MapTouchListener(this));
 
 			if (mMap == null)
 			{
@@ -72,34 +82,36 @@ namespace Hotel.Droid.Activities
 
 			GetSuggestedBeaches();
 
-			string beach1 = this.SuggestedBeaches.ElementAt(0).Item1;
-			string beach2 = this.SuggestedBeaches.ElementAt(1).Item1;
-			string beach3 = this.SuggestedBeaches.ElementAt(2).Item1;
+			string beach1 = this.suggestedBeaches.ElementAt(0).Item1;
+			string beach2 = this.suggestedBeaches.ElementAt(1).Item1;
+			string beach3 = this.suggestedBeaches.ElementAt(2).Item1;
 
 			string beachesMessage = $"{beach1}, {beach2} and {beach3} are the best choices for today.";
 
-			this.FindViewById<TextView>(Resource.Id.textview_activity_weather_notification_message).Text = this.NotificationMessage + beachesMessage;
+			TextView messageTextView = this.FindViewById<TextView>(Resource.Id.textview_activity_weather_notification_message);
+			if (messageTextView != null)
+				messageTextView.Text = this.notificationMessage + beachesMessage;
 
 			SetWeekTemperaturesChart();
 		}
 
 		private List<Tuple<string, LatLng>> GetSuggestedBeaches()
 		{
-			if (this.SuggestedBeaches == null)
+			if (this.suggestedBeaches == null)
 			{
 				string windDirection = GetWindDirection();
-				SuggestedBeaches = GetSuggestedBeachesBasedOnWind(windDirection);
+				suggestedBeaches = GetSuggestedBeachesBasedOnWind(windDirection);
 			}
 
-			return this.SuggestedBeaches;
+			return this.suggestedBeaches;
 		}
 
 		private void SetWeekTemperaturesChart()
 		{
-			if (string.IsNullOrEmpty(this.NotificationData))
+			if (string.IsNullOrEmpty(this.notificationData))
 				return;
 
-			string[] dataItems = this.NotificationData.Split("$", StringSplitOptions.RemoveEmptyEntries);
+			string[] dataItems = this.notificationData.Split("$", StringSplitOptions.RemoveEmptyEntries);
 
 			if (dataItems.Length != 3)
 				return;
@@ -142,14 +154,21 @@ namespace Hotel.Droid.Activities
 				Id = View.GenerateViewId(),
 
 			};
-			chartView.SetBackgroundColor(this.Resources.GetColor(Resource.Color.colorBackground));
+
+			if (Resources != null)
+			{	
+				chartView.SetBackgroundColor(Color.ParseColor(Resources.GetString(GetColor(Resource.Color.colorBackground))));
+			}
 
 			//https://github.com/dotnet-ad/Microcharts/issues/2
 			//Get platform dependent label chart size
-			DisplayMetrics displayMetrics = Application.Context.Resources.DisplayMetrics;
-			float size = TypedValue.ApplyDimension(ComplexUnitType.Sp, 14, displayMetrics);
-
-			chartView.Chart.LabelTextSize = size;
+			DisplayMetrics displayMetrics = Application.Context.Resources?.DisplayMetrics;
+			if (displayMetrics != null)
+			{
+				float size = TypedValue.ApplyDimension(ComplexUnitType.Sp, 14, displayMetrics);
+				chartView.Chart.LabelTextSize = size;
+			}
+				
 			chartView.Chart.BackgroundColor = SKColor.Parse("#fffff5");
 
 			ConstraintLayout chartViewWrapper = this.FindViewById<ConstraintLayout>(Resource.Id.constraintlayout_activity_weather_week_temperature);
@@ -173,7 +192,7 @@ namespace Hotel.Droid.Activities
 
 			MarkerOptions markerOpt1 = new MarkerOptions();
 			markerOpt1.SetPosition(location);
-			markerOpt1.SetTitle("Ilianthos Houses");
+			markerOpt1.SetTitle(Constants.HotelName);
 			mMap.AddMarker(markerOpt1);
 
 			CameraPosition.Builder builder = CameraPosition.InvokeBuilder();
@@ -192,7 +211,7 @@ namespace Hotel.Droid.Activities
 		{
 			GetSuggestedBeaches();
 
-			foreach (Tuple<string, LatLng> suggestedBeach in this.SuggestedBeaches)
+			foreach (Tuple<string, LatLng> suggestedBeach in this.suggestedBeaches)
 			{
 				MarkerOptions suggestedBeachMarker = new MarkerOptions();
 				suggestedBeachMarker.SetPosition(suggestedBeach.Item2);
@@ -204,10 +223,10 @@ namespace Hotel.Droid.Activities
 
 		private string GetWindDirection()
 		{
-			if (string.IsNullOrEmpty(this.NotificationData))
+			if (string.IsNullOrEmpty(this.notificationData))
 				return null;
 
-			string[] dataItems = this.NotificationData.Split("$", StringSplitOptions.RemoveEmptyEntries);
+			string[] dataItems = this.notificationData.Split("$", StringSplitOptions.RemoveEmptyEntries);
 
 			if (dataItems.Length != 3)
 				return null;
@@ -219,11 +238,11 @@ namespace Hotel.Droid.Activities
 
 		protected override void OnSaveInstanceState(Bundle outState)
 		{
-			Bundle existingExtras = this.Intent.Extras ?? new Bundle();
-			existingExtras.PutString("NotificationId", this.NotificationId);
-			existingExtras.PutString("NotificationMessage", this.NotificationMessage);
-			existingExtras.PutString("NotificationData", this.NotificationData);
-			this.Intent.PutExtras(existingExtras);
+			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
+			existingExtras.PutString("NotificationId", this.notificationId);
+			existingExtras.PutString("NotificationMessage", this.notificationMessage);
+			existingExtras.PutString("NotificationData", this.notificationData);
+			this.Intent?.PutExtras(existingExtras);
 			base.OnSaveInstanceState(outState);
 		}
 
@@ -411,10 +430,10 @@ namespace Hotel.Droid.Activities
 						break;
 					}
 				case "nw":
-				{
-					result.AddRange(NorthNorthWestBeaches.OrderBy(x => random.Next()).Take(3));
-					break;
-				}
+					{
+						result.AddRange(NorthNorthWestBeaches.OrderBy(x => random.Next()).Take(3));
+						break;
+					}
 				case "w":
 					{
 						result.AddRange(WestBeaches.OrderBy(x => random.Next()).Take(3));
@@ -428,10 +447,10 @@ namespace Hotel.Droid.Activities
 					}
 				case "sw":
 
-				{
-					result.AddRange(SouthSouthWestBeaches.OrderBy(x => random.Next()).Take(3));
-					break;
-				}
+					{
+						result.AddRange(SouthSouthWestBeaches.OrderBy(x => random.Next()).Take(3));
+						break;
+					}
 				case "s":
 
 					{
@@ -444,10 +463,10 @@ namespace Hotel.Droid.Activities
 						break;
 					}
 				case "se":
-				{
-					result.AddRange(SouthSouthEastBeaches.OrderBy(x => random.Next()).Take(3));
-					break;
-				}
+					{
+						result.AddRange(SouthSouthEastBeaches.OrderBy(x => random.Next()).Take(3));
+						break;
+					}
 				case "e":
 					{
 						result.AddRange(EastBeaches.OrderBy(x => random.Next()).Take(3));
@@ -459,10 +478,10 @@ namespace Hotel.Droid.Activities
 						break;
 					}
 				case "ne":
-				{
-					result.AddRange(NorthNorthEastBeaches.OrderBy(x => random.Next()).Take(3));
-					break;
-				}
+					{
+						result.AddRange(NorthNorthEastBeaches.OrderBy(x => random.Next()).Take(3));
+						break;
+					}
 				default:
 					{
 						result.AddRange(NorthBeaches.OrderBy(x => random.Next()).Take(1));

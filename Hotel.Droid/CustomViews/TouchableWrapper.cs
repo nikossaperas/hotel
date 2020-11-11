@@ -13,7 +13,7 @@ namespace Hotel.Droid.CustomViews
 
 		}
 
-		public void SetOnTouchListener(View.IOnTouchListener listener)
+		public void SetTouchListener(View.IOnTouchListener listener)
 		{
 			this.touchListener = listener;
 		}

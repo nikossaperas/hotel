@@ -127,7 +127,7 @@ namespace Hotel.Droid.Fragments
 			backToPickUpLocation.SetOnClickListener(new BackClickListener(this));
 
 			mapFragment = ChildFragmentManager.FindFragmentById(Resource.Id.transfer_request_map_container) as CustomMapFragment;
-			mapFragment.mTouchView?.SetOnTouchListener(new MapTouchListener(this));
+			mapFragment.mTouchView?.SetTouchListener(new MapTouchListener(this));
 
 			HorizontalScrollView horizontalScrollview = view.FindViewById<HorizontalScrollView>(Resource.Id.transfer_request_horizontal_scrollView_pager_wrapper);
 			horizontalScrollview.Enabled = false;

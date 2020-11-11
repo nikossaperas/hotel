@@ -13,7 +13,7 @@
   <string name="verify_reservation_already_verified">You have verified your reservation.You can now use our services</string>
   <string name="verify_partners_explenatorytext">If you are one of our partners please use your given partner code to verify your identity</string>
   <string name="no_internet_error">No network connection</string>
-  <string name="general_error">A error occured please try again later</string>
+  <string name="general_error">A error occurred please try again later</string>
   <string name="more">More</string>
   <string name="settings">Settings</string>
   <string name="about">About</string>
@@ -355,5 +355,23 @@
   </string>
   <string name="ProgressTransferRequestDriverCompleted">
     Enjoy your ride!
+  </string>
+  <string name="NoInProgressTransferRequestFoundForDriver">
+    No In Progress Transfer Request Found or the Status has changed!
+  </string>
+  <string name="InProgressTransferRequestNoClientUpdate">
+    minute(s) passed and the client\'s location has not been updated. Do you want to cancel the request?
+  </string>
+  <string name="InProgressTransferRequestDriverComplete">
+    You are less than 25 meters away from the client - Complete the request?
+  </string>
+  <string name="InProgressTransferRequestClientCanceled">
+    The client canceled the request
+  </string>
+  <string name="TransferRequest">
+    Transfer Request
+  </string>
+  <string name="TransferRequestMonitor">
+    Transfer Requests Monitor
   </string>
 </resources>

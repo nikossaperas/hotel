@@ -7,6 +7,11 @@
 			return $"https://{Utils.ApplicationDomain}/UpdateStatus/BasicService/{serviceName}Requests/{updateItemKey}/{newStatus}/{installationId}";
 		}
 
+		public static string GetTransferRequestStatusUpdateUrl(string updateItemKey,string newStatus,string installationId)
+		{
+			return $"https://{Utils.ApplicationDomain}/UpdateStatus/{updateItemKey}/{newStatus}/{installationId}";
+		}
+
 		public static string GetInfosUrl(string infoOptionType)
 		{
 			return $"http://{Utils.ApplicationDomain}/InfoItems/{infoOptionType}?type=json";
