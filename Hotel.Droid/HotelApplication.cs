@@ -79,7 +79,7 @@ namespace Hotel.Droid
 			Connectivity.ConnectivityChanged += ConnectivityChanged;
 
 			//FFImageLoading
-			Configuration config = new FFImageLoading.Config.Configuration()
+			Configuration config = new Configuration()
 			{
 				HttpHeadersTimeout = 300,
 				HttpReadTimeout = 300,

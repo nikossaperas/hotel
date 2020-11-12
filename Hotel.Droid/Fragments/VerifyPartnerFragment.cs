@@ -50,10 +50,11 @@ namespace Hotel.Droid.Fragments
 
 		public void Init(bool reset = false)
 		{
+			this.textInputEditTextCode = this.View.FindViewById<AppCompatEditText>(Resource.Id.edit_partners_email);
+			this.progressBarSubmitProgress = this.View.FindViewById<ProgressBar>(Resource.Id.partners_progress);
 
-			textInputEditTextCode = this.View.FindViewById<AppCompatEditText>(Resource.Id.edit_partners_email);
-
-			progressBarSubmitProgress = this.View.FindViewById<ProgressBar>(Resource.Id.partners_progress);
+			if(this.textInputEditTextCode==null || this.progressBarSubmitProgress==null)
+				return;
 
 			if (reset)
 			{
@@ -66,7 +67,6 @@ namespace Hotel.Droid.Fragments
 			locationFound = new AtomicBoolean(false);
 
 			clickObservable?.Dispose();
-
 			clickObservable = Observable.FromEventPattern(
 					handler => buttonPartnerSubmit.Click += handler,
 					handler => buttonPartnerSubmit.Click -= handler)
@@ -98,8 +98,8 @@ namespace Hotel.Droid.Fragments
 				textInputEditTextCode.Text = string.Empty;
 				UIHelper.ShowAlert(this.Activity, this.GetString(Resource.String.general_thank_you_message));
 				//Hide the keyboard!
-				InputMethodManager imm = (Android.Views.InputMethods.InputMethodManager)(this.Activity).GetSystemService(Context.InputMethodService);
-				imm.HideSoftInputFromWindow(base.View.WindowToken, Android.Views.InputMethods.HideSoftInputFlags.None);
+				InputMethodManager imm = (InputMethodManager)(this.Activity).GetSystemService(Context.InputMethodService);
+				imm?.HideSoftInputFromWindow(base.View.WindowToken, Android.Views.InputMethods.HideSoftInputFlags.None);
 			}
 
 			(this.Activity as MainActivity)?.UpdateMenuForPartner();
@@ -196,20 +196,19 @@ namespace Hotel.Droid.Fragments
 			ClearFusedLocationListener();
 
 			//NetworkLocation Listener
-			networkLocationListener = new Helpers.NetworkLocationListener(this);
+			networkLocationListener = new NetworkLocationListener(this);
 			locationManager?.RequestLocationUpdates(LocationManager.NetworkProvider, 0, 0f, networkLocationListener);
 
 			//GPS Location Listener
-			gpsLocationListener = new Helpers.GPSLocationListener(this);
+			gpsLocationListener = new GPSLocationListener(this);
 			locationManager?.RequestLocationUpdates(LocationManager.GpsProvider, 0, 0f, gpsLocationListener);
-
-
+			
 			//Google API-Fused Location API
 			GoogleApiAvailability apiAvailability = GoogleApiAvailability.Instance;
 			int resultCode = apiAvailability.IsGooglePlayServicesAvailable(this.Activity);
 			if (resultCode == ConnectionResult.Success)
 			{
-				this.getFusedLocationTask = new Helpers.GetFusedLocationTask(this);
+				this.getFusedLocationTask = new GetFusedLocationTask(this);
 				this.getFusedLocationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 			}
 		}

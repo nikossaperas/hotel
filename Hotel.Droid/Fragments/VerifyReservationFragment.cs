@@ -40,8 +40,8 @@ namespace Hotel.Droid.Fragments
 		private GetFusedLocationTask getFusedLocationTask;
 		private VerifyReservationTask verifyReservationTask;
 		private LocationManager locationManager;
-		private AppCompatEditText textInputEditTextairbnbCode;
-		private ProgressBar progressBarAirbnbSubmitProgress;
+		private AppCompatEditText reservationCodeEditText;
+		private ProgressBar submitProgress;
 		private ILocationListener networkLocationListener;
 		private ILocationListener gpsLocationListener;
 		private AtomicBoolean locationFound;
@@ -50,10 +50,10 @@ namespace Hotel.Droid.Fragments
 		private IDisposable qrCodeClickObservable;
 		private Button submitButton;
 		private ImageButton qrCodeButton;
-		private TextView EplanatoryTextView;
-		private CardView VerifyReservationCardView;
-		private FloatingActionButton LogOutButton;
-		private Android.Locations.Location Location;
+		private TextView explanatoryTextView;
+		private CardView verifyReservationCardView;
+		private FloatingActionButton logOutButton;
+		private Android.Locations.Location location;
 
 		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
 		{
@@ -62,28 +62,28 @@ namespace Hotel.Droid.Fragments
 
 		public void Init(bool reset = false)
 		{
+			this.reservationCodeEditText = this.View.FindViewById<AppCompatEditText>(Resource.Id.edit_airbnb_reservation_code);
+			this.submitProgress = this.View.FindViewById<ProgressBar>(Resource.Id.airbnb_submit_progress);
+			this.submitButton = this.View.FindViewById<Button>(Resource.Id.btn_airbnb_submit);
+			this.qrCodeButton = this.View.FindViewById<ImageButton>(Resource.Id.btn_airbnb_qr_code);
+			this.explanatoryTextView = this.View.FindViewById<TextView>(Resource.Id.verify_reservation_textview);
+			this.verifyReservationCardView = this.View.FindViewById<CardView>(Resource.Id.verify_reservation_cardview);
+			this.logOutButton = this.View.FindViewById<FloatingActionButton>(Resource.Id.fragment_verify_reservation_log_out_fab);
 
-			textInputEditTextairbnbCode = this.View.FindViewById<AppCompatEditText>(Resource.Id.edit_airbnb_reservation_code);
-
-			progressBarAirbnbSubmitProgress = this.View.FindViewById<ProgressBar>(Resource.Id.airbnb_submit_progress);
+			if (this.reservationCodeEditText == null || this.submitProgress == null || this.submitButton == null ||
+				this.qrCodeButton == null || this.explanatoryTextView == null || this.verifyReservationCardView == null || 
+				this.logOutButton == null)
+				return;
 
 			if (reset)
 			{
-				textInputEditTextairbnbCode.Text = string.Empty;
-				progressBarAirbnbSubmitProgress.Visibility = ViewStates.Gone;
+				reservationCodeEditText.Text = string.Empty;
+				submitProgress.Visibility = ViewStates.Gone;
 			}
 
-			submitButton = this.View.FindViewById<Button>(Resource.Id.btn_airbnb_submit);
 
-			qrCodeButton = this.View.FindViewById<ImageButton>(Resource.Id.btn_airbnb_qr_code);
 
-			EplanatoryTextView = this.View.FindViewById<TextView>(Resource.Id.verify_reservation_textview);
-
-			VerifyReservationCardView = this.View.FindViewById<CardView>(Resource.Id.verify_reservation_cardview);
-
-			LogOutButton = this.View.FindViewById<FloatingActionButton>(Resource.Id.fragment_verify_reservation_log_out_fab);
-
-			LogOutButton.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(),
+			logOutButton.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(),
 			new int[]
 			{
 						   UIHelper.GetDarkTransparentColor(),  UIHelper.GetDarkTransparentColor(),
@@ -99,15 +99,15 @@ namespace Hotel.Droid.Fragments
 				{
 					if (alreadyVerifiedReservation)
 					{
-						LogOutButton.Visibility = ViewStates.Visible;
-						EplanatoryTextView.Text = GetString(Resource.String.verify_reservation_already_verified);
-						VerifyReservationCardView.Visibility = ViewStates.Gone;
+						logOutButton.Visibility = ViewStates.Visible;
+						explanatoryTextView.Text = GetString(Resource.String.verify_reservation_already_verified);
+						verifyReservationCardView.Visibility = ViewStates.Gone;
 					}
 					else
 					{
-						LogOutButton.Visibility = ViewStates.Gone;
-						EplanatoryTextView.Text = GetString(Resource.String.verify_reservation_explenatorytext);
-						VerifyReservationCardView.Visibility = ViewStates.Visible;
+						logOutButton.Visibility = ViewStates.Gone;
+						explanatoryTextView.Text = GetString(Resource.String.verify_reservation_explenatorytext);
+						verifyReservationCardView.Visibility = ViewStates.Visible;
 					}
 				});
 			});
@@ -115,7 +115,6 @@ namespace Hotel.Droid.Fragments
 			locationFound = new AtomicBoolean(false);
 
 			submitClickObservable?.Dispose();
-
 			submitClickObservable = Observable.FromEventPattern(
 					handler => submitButton.Click += handler,
 					handler => submitButton.Click -= handler)
@@ -134,10 +133,9 @@ namespace Hotel.Droid.Fragments
 				});
 
 			logOutClickObservable?.Dispose();
-
 			logOutClickObservable = Observable.FromEventPattern(
-				handler => LogOutButton.Click += handler,
-				handler => LogOutButton.Click -= handler)
+				handler => logOutButton.Click += handler,
+				handler => logOutButton.Click -= handler)
 			.Window(() =>
 				Observable.Interval(
 					TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
@@ -148,9 +146,9 @@ namespace Hotel.Droid.Fragments
 
 				MainThread.BeginInvokeOnMainThread(() =>
 				{
-					LogOutButton.Visibility = ViewStates.Gone;
-					EplanatoryTextView.Text = GetString(Resource.String.verify_reservation_explenatorytext);
-					VerifyReservationCardView.Visibility = ViewStates.Visible;
+					logOutButton.Visibility = ViewStates.Gone;
+					explanatoryTextView.Text = GetString(Resource.String.verify_reservation_explenatorytext);
+					verifyReservationCardView.Visibility = ViewStates.Visible;
 				});
 
 			}))
@@ -160,7 +158,6 @@ namespace Hotel.Droid.Fragments
 			.Subscribe();
 
 			qrCodeClickObservable?.Dispose();
-
 			qrCodeClickObservable = Observable.FromEventPattern(
 						handler => qrCodeButton.Click += handler,
 						handler => qrCodeButton.Click -= handler)
@@ -180,15 +177,15 @@ namespace Hotel.Droid.Fragments
 
 						if (status != PermissionStatus.Granted)
 							return;
-
+						
 						MobileBarcodeScanner.Initialize(this.Activity.Application);
 
 						MobileBarcodeScanner scanner = new MobileBarcodeScanner();
-								//Tell our scanner to use the default overlay
-								scanner.UseCustomOverlay = false;
+						//Tell our scanner to use the default overlay
+						scanner.UseCustomOverlay = false;
 
-								//We can customize the top and bottom text of the default overlay
-								scanner.TopText = "Hold the camera up to the barcode\nAbout 6 inches away";
+						//We can customize the top and bottom text of the default overlay
+						scanner.TopText = "Hold the camera up to the barcode\nAbout 6 inches away";
 						scanner.BottomText = "Wait for the barcode to automatically scan!";
 
 						Result result = await scanner.Scan();
@@ -199,7 +196,7 @@ namespace Hotel.Droid.Fragments
 							DroidUtils.GetQueryStringDictionaryFromURL(result.Text)?.TryGetValue("uniqueId", out reservationCode);
 							if (!string.IsNullOrWhiteSpace(reservationCode))
 							{
-								textInputEditTextairbnbCode.Text = reservationCode;
+								reservationCodeEditText.Text = reservationCode;
 								if (IsFormValid() && InitializeLocationManager() && CheckGPSPermission())
 								{
 									RequestLocationUpdates();
@@ -228,10 +225,10 @@ namespace Hotel.Droid.Fragments
 				ClearGPSLocationListener();
 				ClearFusedLocationListener();
 
-				this.Location = location;
+				this.location = location;
 
 				//Verify the Reservation
-				this.verifyReservationTask = new VerifyReservationTask(this, this.textInputEditTextairbnbCode.Text.Trim(), HotelApplication.Instance.InstallationId);
+				this.verifyReservationTask = new VerifyReservationTask(this, this.reservationCodeEditText.Text.Trim(), HotelApplication.Instance.InstallationId);
 				this.verifyReservationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 			}
 		}
@@ -240,7 +237,7 @@ namespace Hotel.Droid.Fragments
 		{
 			locationFound.Set(false);
 
-			progressBarAirbnbSubmitProgress.Visibility = ViewStates.Gone;
+			submitProgress.Visibility = ViewStates.Gone;
 
 			if (!string.IsNullOrEmpty(message))
 			{
@@ -254,19 +251,19 @@ namespace Hotel.Droid.Fragments
 				}
 				else
 				{
-					textInputEditTextairbnbCode.Text = string.Empty;
+					reservationCodeEditText.Text = string.Empty;
 					UIHelper.ShowAlert(this.Activity, this.GetString(Resource.String.general_thank_you_message));
 					//Hide the keyboard!
 					InputMethodManager imm = (Android.Views.InputMethods.InputMethodManager)(this.Activity).GetSystemService(Context.InputMethodService);
 					imm.HideSoftInputFromWindow(base.View.WindowToken, Android.Views.InputMethods.HideSoftInputFlags.None);
 
 					//Set the UI
-					LogOutButton.Visibility = ViewStates.Visible;
-					EplanatoryTextView.Text = GetString(Resource.String.verify_reservation_already_verified);
-					VerifyReservationCardView.Visibility = ViewStates.Gone;
+					logOutButton.Visibility = ViewStates.Visible;
+					explanatoryTextView.Text = GetString(Resource.String.verify_reservation_already_verified);
+					verifyReservationCardView.Visibility = ViewStates.Gone;
 
 					//Find address and send the mail
-					GetAddressAndSendEmailTask getAddressAndEmailTask = new GetAddressAndSendEmailTask(this, this.Location, this.textInputEditTextairbnbCode.Text.Trim(), HotelApplication.Instance.InstallationId);
+					GetAddressAndSendEmailTask getAddressAndEmailTask = new GetAddressAndSendEmailTask(this, this.location, this.reservationCodeEditText.Text.Trim(), HotelApplication.Instance.InstallationId);
 					getAddressAndEmailTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 				}
 
@@ -293,8 +290,8 @@ namespace Hotel.Droid.Fragments
 		public override void OnStop()
 		{
 			DisposeSubscriptions();
-			if (progressBarAirbnbSubmitProgress != null)
-				progressBarAirbnbSubmitProgress.Visibility = ViewStates.Gone;
+			if (submitProgress != null)
+				submitProgress.Visibility = ViewStates.Gone;
 
 			base.OnStop();
 		}
@@ -330,7 +327,7 @@ namespace Hotel.Droid.Fragments
 
 		private void RequestLocationUpdates()
 		{
-			progressBarAirbnbSubmitProgress.Visibility = ViewStates.Visible;
+			submitProgress.Visibility = ViewStates.Visible;
 
 			ClearNetworkLocationListener();
 			ClearGPSLocationListener();
@@ -388,7 +385,7 @@ namespace Hotel.Droid.Fragments
 
 		private bool IsFormValid()
 		{
-			return !string.IsNullOrEmpty(textInputEditTextairbnbCode.Text);
+			return !string.IsNullOrEmpty(reservationCodeEditText.Text);
 		}
 
 		public void DisposeSubscriptions()
@@ -409,7 +406,7 @@ namespace Hotel.Droid.Fragments
 			verifyReservationTask?.Cancel(true);
 			verifyReservationTask = null;
 
-			this.Location = null;
+			this.location = null;
 		}
 
 		private class VerifyReservationTask : AsyncTask

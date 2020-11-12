@@ -149,7 +149,6 @@
     <Compile Include="Fragments\VerifyPartnerFragment.cs" />
     <Compile Include="Fragments\VerifyReservationFragment.cs" />
     <Compile Include="Helpers\Account.cs" />
-    <Compile Include="Helpers\AlertDialogListener.cs" />
     <Compile Include="Helpers\AndroidServicesClient.cs" />
     <Compile Include="Helpers\CenterZoomLayoutManager.cs" />
     <Compile Include="Helpers\CustomTypefaceSpan.cs" />
@@ -177,6 +176,7 @@
     <Compile Include="Interfaces\IMealRequestBasket.cs" />
     <Compile Include="Interfaces\ITransferInProgressActivity.cs" />
     <Compile Include="Interfaces\IWebViewPageListener.cs" />
+    <Compile Include="Listeners\AlertDialogListener.cs" />
     <Compile Include="Listeners\CarouselItemClickListener.cs" />
     <Compile Include="Listeners\MealRequestMonitorItemClickListener.cs" />
     <Compile Include="Listeners\MealRequestMonitorMenuItemClickListener.cs" />

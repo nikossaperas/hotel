@@ -72,7 +72,7 @@ namespace Hotel.Droid.Activities
 
 			await InitModel();
 
-			Toolbar toolbar = FindViewById<Android.Support.V7.Widget.Toolbar>(Resource.Id.toolbar);
+			Toolbar toolbar = FindViewById<Toolbar>(Resource.Id.toolbar);
 			SetSupportActionBar(toolbar);
 
 			DrawerLayout drawer = FindViewById<DrawerLayout>(Resource.Id.drawer_layout);
@@ -88,19 +88,19 @@ namespace Hotel.Droid.Activities
 			NavigationView navigationView = FindViewById<NavigationView>(Resource.Id.nav_view);
 			
 			//Making the Group Titles Bold
-			IMenuItem ilianthosHousesGroupTitle = navigationView.Menu.FindItem(Resource.Id.nav_group_title_ilianthos_houses);
-			ilianthosHousesGroupTitle.SetTitle(UIHelper.GetBoldString(ilianthosHousesGroupTitle.TitleFormatted.ToArray()));
+			IMenuItem ilianthosHousesGroupTitle = navigationView?.Menu.FindItem(Resource.Id.nav_group_title_ilianthos_houses);
+			ilianthosHousesGroupTitle?.SetTitle(UIHelper.GetBoldString(ilianthosHousesGroupTitle.TitleFormatted?.ToArray()??new char[]{}));
 
-			IMenuItem thingsToDoGroupTitle = navigationView.Menu.FindItem(Resource.Id.nav_group_title_things_to_do);
-			thingsToDoGroupTitle.SetTitle(UIHelper.GetBoldString(thingsToDoGroupTitle.TitleFormatted.ToArray()));
+			IMenuItem thingsToDoGroupTitle = navigationView?.Menu.FindItem(Resource.Id.nav_group_title_things_to_do);
+			thingsToDoGroupTitle?.SetTitle(UIHelper.GetBoldString(thingsToDoGroupTitle.TitleFormatted?.ToArray()??new char[]{}));
 
-			IMenuItem reservationsDoGroupTitle = navigationView.Menu.FindItem(Resource.Id.nav_group_title_reservations);
-			reservationsDoGroupTitle.SetTitle(UIHelper.GetBoldString(reservationsDoGroupTitle.TitleFormatted.ToArray()));
+			IMenuItem reservationsDoGroupTitle = navigationView?.Menu.FindItem(Resource.Id.nav_group_title_reservations);
+			reservationsDoGroupTitle?.SetTitle(UIHelper.GetBoldString(reservationsDoGroupTitle.TitleFormatted?.ToArray()??new char[]{}));
 
-			IMenuItem servicesGroupTitle = navigationView.Menu.FindItem(Resource.Id.nav_group_title_services);
-			servicesGroupTitle.SetTitle(UIHelper.GetBoldString(servicesGroupTitle.TitleFormatted.ToArray()));
+			IMenuItem servicesGroupTitle = navigationView?.Menu.FindItem(Resource.Id.nav_group_title_services);
+			servicesGroupTitle?.SetTitle(UIHelper.GetBoldString(servicesGroupTitle.TitleFormatted?.ToArray()??new char[]{}));
 
-			navigationView.SetNavigationItemSelectedListener(this);
+			navigationView?.SetNavigationItemSelectedListener(this);
 			
 			SetToolBarTitle(DroidUtils.GetPageTitle(GetCurrentPage()));
 			
@@ -139,13 +139,13 @@ namespace Hotel.Droid.Activities
 			};
 
 			NotificationManager notificationManager = (NotificationManager)GetSystemService(NotificationService);
-			notificationManager.CreateNotificationChannel(channel);
+			notificationManager?.CreateNotificationChannel(channel);
 		}
 
 		public override void OnBackPressed()
 		{
 			DrawerLayout drawer = FindViewById<DrawerLayout>(Resource.Id.drawer_layout);
-			if (drawer.IsDrawerOpen(GravityCompat.Start))
+			if (drawer!=null && drawer.IsDrawerOpen(GravityCompat.Start))
 			{
 				drawer.CloseDrawer(GravityCompat.Start);
 			}
@@ -172,7 +172,7 @@ namespace Hotel.Droid.Activities
 			ShowPage(item.ItemId);
 
 			DrawerLayout drawer = FindViewById<DrawerLayout>(Resource.Id.drawer_layout);
-			drawer.CloseDrawer(GravityCompat.Start);
+			drawer?.CloseDrawer(GravityCompat.Start);
 			return true;
 		}
 
