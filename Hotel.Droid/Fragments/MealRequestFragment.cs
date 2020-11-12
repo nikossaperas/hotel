@@ -23,22 +23,23 @@ using Hotel.Droid.Adapters;
 using Hotel.Droid.Helpers;
 using Framework.Common;
 using Hotel.Droid.Activities;
+using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.Droid.Fragments
 {
 	public class MealRequestFragment : Android.Support.V4.App.Fragment
 	{
-		private RecyclerView MealRequestItemsRecycler;
-		private TabLayout TabLayout;
+		private RecyclerView mealRequestItemsRecycler;
+		private TabLayout tabLayout;
 		private TextView txtMessage;
 		private ProgressBar progressBar;
-		private Query FirebaseMealVersionQuery;
-		private IValueEventListener FirebaseMealVersionChildEventListener;
-		private ConstraintLayout FragmentWrapperConstraint;
+		private Query firebaseMealVersionQuery;
+		private IValueEventListener firebaseMealVersionChildEventListener;
 		private IDisposable clickBasketObservable;
-		private FloatingActionButton GoToBasketButton;
-		private LinearSmoothScroller SmoothScroller;
-		private GetMealMenuTask GetMenuTask;
+		private FloatingActionButton goToBasketButton;
+		private GetMealMenuTask getMenuTask;
+		private ConstraintLayout goToBasketButtonWrapper;
+		private TextView goToBasketBadgeTextView;
 
 		public MealRequestFragment()
 		{
@@ -53,74 +54,75 @@ namespace Hotel.Droid.Fragments
 
 		public void Init(bool reset = false)
 		{
-			this.FragmentWrapperConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.meal_request_single_item_wrapper_constraint);
-
-			this.TabLayout = this.View.FindViewById<TabLayout>(Resource.Id.meal_request_single_item_tabLayout);
-
-			this.TabLayout.ClearOnTabSelectedListeners();
-			this.TabLayout.AddOnTabSelectedListener(new OnMealRequestTabSelectedListener(this));
-
-			this.MealRequestItemsRecycler = this.View.FindViewById<RecyclerView>(Resource.Id.meal_request_single_item_recyclerView);
-			if (this.MealRequestItemsRecycler.GetLayoutManager() == null)
-			{
-				this.MealRequestItemsRecycler.SetLayoutManager(new LinearLayoutManager(this.Activity, LinearLayoutManager.Vertical, false));
-			}
-			this.MealRequestItemsRecycler.SaveEnabled = true;
-
-			this.SmoothScroller = new MealRequestItemsSmoothScroller(this.Activity);
-
-			this.MealRequestItemsRecycler.ClearOnScrollListeners();
-			this.MealRequestItemsRecycler.AddOnScrollListener(new MealRequestScrollListener(this));
-
+			this.tabLayout = this.View.FindViewById<TabLayout>(Resource.Id.meal_request_single_item_tabLayout);
+			this.mealRequestItemsRecycler = this.View.FindViewById<RecyclerView>(Resource.Id.meal_request_single_item_recyclerView);
 			this.progressBar = this.View.FindViewById<ProgressBar>(Resource.Id.meal_request_single_item_fragment_progressbar_loading);
 			this.txtMessage = this.View.FindViewById<TextView>(Resource.Id.meal_request_single_item_fragment_txt_message);
+			this.goToBasketButton = this.View.FindViewById<FloatingActionButton>(Resource.Id.meal_request_single_item_go_to_basket_fab);
+			this.goToBasketButtonWrapper = this.View.FindViewById<ConstraintLayout>(Resource.Id.meal_request_single_item_fab_constraint);
+			this.goToBasketBadgeTextView = this.View.FindViewById<TextView>(Resource.Id.meal_request_single_item_fab_badge);
+
+			if (this.tabLayout == null || this.mealRequestItemsRecycler == null || this.progressBar == null ||
+				this.txtMessage == null || this.goToBasketButton == null || this.goToBasketButtonWrapper == null ||
+				this.goToBasketBadgeTextView == null)
+				return;
+
+			this.tabLayout.ClearOnTabSelectedListeners();
+			this.tabLayout.AddOnTabSelectedListener(new OnMealRequestTabSelectedListener(this));
+
+			if (this.mealRequestItemsRecycler.GetLayoutManager() == null)
+			{
+				this.mealRequestItemsRecycler.SetLayoutManager(new LinearLayoutManager(this.Activity, LinearLayoutManager.Vertical, false));
+			}
+			this.mealRequestItemsRecycler.SaveEnabled = true;
+
+			this.mealRequestItemsRecycler.ClearOnScrollListeners();
+			this.mealRequestItemsRecycler.AddOnScrollListener(new MealRequestScrollListener(this));
 
 			if (reset)
 			{
-				this.MealRequestItemsRecycler.SetAdapter(null);
+				this.mealRequestItemsRecycler.SetAdapter(null);
 				this.Arguments?.PutInt("mealRequestTabLayoutPosition", default(int));
 			}
 
-			if (this.MealRequestItemsRecycler.GetAdapter() == null)
+			if (this.mealRequestItemsRecycler.GetAdapter() == null)
 			{
-				this.MealRequestItemsRecycler.SetAdapter(new MealRequestItemsAdapter(new List<MealMenuItemFlatModel>() { new MealMenuItemFlatModel() }, "InitNoVersion", new MealRequestItemClickListener(this)));
-				this.TabLayout.TranslationY = -DroidUtils.GetTabLayoutDefaultHeightPixels(this.Activity);
-				this.MealRequestItemsRecycler.SmoothScrollToPosition(0);
+				this.mealRequestItemsRecycler.SetAdapter(new MealRequestItemsAdapter(new List<MealMenuItemFlatModel>() { new MealMenuItemFlatModel() }, "InitNoVersion", new MealRequestItemClickListener(this)));
+				this.tabLayout.TranslationY = -DroidUtils.GetTabLayoutDefaultHeightPixels(this.Activity);
+				this.mealRequestItemsRecycler.SmoothScrollToPosition(0);
 
 				//Show the loader
 				this.progressBar.Visibility = ViewStates.Visible;
 				//Hide the tabLayout 
-				this.TabLayout.Visibility = ViewStates.Gone;
+				this.tabLayout.Visibility = ViewStates.Gone;
 				//Hide the message                        
 				this.txtMessage.Visibility = ViewStates.Visible;
-				this.txtMessage.Text = "Getting today's menu";
+				this.txtMessage.Text = GetString(Resource.String.MealRequestGettingMenu);
 			}
 
 			int currentTabLayoutPosition = this.Arguments?.GetInt("mealRequestTabLayoutPosition") ?? default(int);
-			if (this.TabLayout.TabCount > 0 && currentTabLayoutPosition <= (this.TabLayout.TabCount - 1))
+			if (this.tabLayout.TabCount > 0 && currentTabLayoutPosition <= (this.tabLayout.TabCount - 1))
 			{
-				int existingTabPosition = this.TabLayout.SelectedTabPosition;
+				int existingTabPosition = this.tabLayout.SelectedTabPosition;
 				if (existingTabPosition != currentTabLayoutPosition)
 				{
-					TabLayout.Tab previouslySelectedTab = this.TabLayout.GetTabAt((int)currentTabLayoutPosition);
+					TabLayout.Tab previouslySelectedTab = this.tabLayout.GetTabAt((int)currentTabLayoutPosition);
 					previouslySelectedTab.Select();
 				}
 			}
 
-			this.GoToBasketButton = this.View.FindViewById<FloatingActionButton>(Resource.Id.meal_request_single_item_go_to_basket_fab);
-			this.GoToBasketButton.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(),
+			this.goToBasketButton.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(),
 				new int[]
 				{
 						   UIHelper.GetTransparentColor(),  UIHelper.GetTransparentColor(),
 						   UIHelper.GetTransparentColor(),  UIHelper.GetTransparentColor()
 				});
 
-			ConstraintLayout goToBasketButtonWrapper = this.View.FindViewById<ConstraintLayout>(Resource.Id.meal_request_single_item_fab_constraint);
 
 			if (ServicesProvider.MealRequestBasket.GetBasketCount() > 0)
 			{
 				goToBasketButtonWrapper.Visibility = ViewStates.Visible;
-				TextView goToBasketBadgeTextView = this.View.FindViewById<TextView>(Resource.Id.meal_request_single_item_fab_badge);
+
 				goToBasketBadgeTextView.Text = ServicesProvider.MealRequestBasket.GetBasketCount().ToString();
 			}
 			else
@@ -135,8 +137,8 @@ namespace Hotel.Droid.Fragments
 		{
 			this.clickBasketObservable?.Dispose();
 			this.clickBasketObservable = Observable.FromEventPattern(
-					handler => this.GoToBasketButton.Click += handler,
-					handler => this.GoToBasketButton.Click -= handler)
+					handler => this.goToBasketButton.Click += handler,
+					handler => this.goToBasketButton.Click -= handler)
 				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
 				.SelectMany(x => x.Take(1))
 				.SubscribeOn(TaskPoolScheduler.Default)
@@ -147,30 +149,26 @@ namespace Hotel.Droid.Fragments
 					this.Activity.StartActivity(mealRequestItemDetailsActivity);
 				});
 
-			if (FirebaseMealVersionChildEventListener != null)
-			{
-				FirebaseMealVersionQuery?.RemoveEventListener(FirebaseMealVersionChildEventListener);
-			}
+			if (firebaseMealVersionChildEventListener != null)
+				firebaseMealVersionQuery?.RemoveEventListener(firebaseMealVersionChildEventListener);
 
-			if (FirebaseMealVersionQuery == null)
-			{
-				FirebaseMealVersionQuery = ServicesProvider.FirebaseClient.Instance.GetReference("MealMenu/Version");
-			}
+			if (firebaseMealVersionQuery == null)
+				firebaseMealVersionQuery = ServicesProvider.FirebaseClient.Instance.GetReference("MealMenu/Version");
 
-			FirebaseMealVersionChildEventListener = new FirebaseMealMenuVersionEventListener(this);
+			firebaseMealVersionChildEventListener = new FirebaseMealMenuVersionEventListener(this);
 
-			FirebaseMealVersionQuery.AddValueEventListener(FirebaseMealVersionChildEventListener);
+			firebaseMealVersionQuery.AddValueEventListener(firebaseMealVersionChildEventListener);
 		}
 
 		public void HandleMealMenuVersion(string version)
 		{
 			bool fetchMealMenu = false;
 
-			if (this.MealRequestItemsRecycler.GetAdapter() == null)
+			if (this.mealRequestItemsRecycler.GetAdapter() == null)
 			{
 				fetchMealMenu = true;
 			}
-			else if ((this.MealRequestItemsRecycler.GetAdapter() as MealRequestItemsAdapter)?.GetModelVersion() != version)
+			else if ((this.mealRequestItemsRecycler.GetAdapter() as MealRequestItemsAdapter)?.GetModelVersion() != version)
 			{
 				fetchMealMenu = true;
 			}
@@ -178,8 +176,8 @@ namespace Hotel.Droid.Fragments
 			if (fetchMealMenu)
 			{
 				//Make an Async call to get the model from the server
-				this.GetMenuTask = new GetMealMenuTask(this);
-				this.GetMenuTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+				this.getMenuTask = new GetMealMenuTask(this);
+				this.getMenuTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 			}
 		}
 
@@ -191,7 +189,7 @@ namespace Hotel.Droid.Fragments
 				//Hide the loader
 				this.progressBar.Visibility = ViewStates.Gone;
 				//Show the tabLayout 
-				this.TabLayout.Visibility = ViewStates.Visible;
+				this.tabLayout.Visibility = ViewStates.Visible;
 				//Hide the message
 				this.txtMessage.Visibility = ViewStates.Gone;
 			}
@@ -200,7 +198,7 @@ namespace Hotel.Droid.Fragments
 				//Hide the loader
 				this.progressBar.Visibility = ViewStates.Gone;
 				//Hide the tabLayout 
-				this.TabLayout.Visibility = ViewStates.Gone;
+				this.tabLayout.Visibility = ViewStates.Gone;
 				//Show the massage
 				this.txtMessage.Text = message;
 				this.txtMessage.Visibility = ViewStates.Visible;
@@ -209,9 +207,9 @@ namespace Hotel.Droid.Fragments
 
 		public void HandleMealRequestScroll(bool scrollingUp, bool reachedTheTop, bool reachedTheBottom)
 		{
-			View headerView = this.MealRequestItemsRecycler.GetChildAt(0);
+			View headerView = this.mealRequestItemsRecycler.GetChildAt(0);
 
-			if (headerView != null && this.MealRequestItemsRecycler.GetChildAdapterPosition(headerView) == 0)
+			if (headerView != null && this.mealRequestItemsRecycler.GetChildAdapterPosition(headerView) == 0)
 			{
 				headerView.TranslationY = (-(headerView.Top / 2));
 
@@ -223,10 +221,13 @@ namespace Hotel.Droid.Fragments
 
 			if (scrollingUp)
 			{
-				int? firstVisibleItemPosition = (this.MealRequestItemsRecycler.GetLayoutManager() as LinearLayoutManager)?.FindFirstCompletelyVisibleItemPosition();
+				int? firstVisibleItemPosition = (this.mealRequestItemsRecycler.GetLayoutManager() as LinearLayoutManager)?.FindFirstCompletelyVisibleItemPosition();
 				if (firstVisibleItemPosition != null && firstVisibleItemPosition != -1)
 				{
-					List<MealMenuItemFlatModel> model = (this.MealRequestItemsRecycler.GetAdapter() as MealRequestItemsAdapter)?.GetModel();
+					List<MealMenuItemFlatModel> model = (this.mealRequestItemsRecycler.GetAdapter() as MealRequestItemsAdapter)?.GetModel();
+					if (model == null)
+						return;
+
 					int nextItemPosition = (int)firstVisibleItemPosition + 2;
 
 					if (nextItemPosition > model.Count - 1)
@@ -238,37 +239,37 @@ namespace Hotel.Droid.Fragments
 
 					if (nextVisibleItem != null && nextVisibleItem.IsCategory)
 					{
-						this.TabLayout.GetTabAt(nextVisibleItem.CategoryOrder).Select();
+						this.tabLayout.GetTabAt(nextVisibleItem.CategoryOrder).Select();
 					}
 				}
 			}
 			else
 			{
-				int? lastVisibleItemPosition = (this.MealRequestItemsRecycler.GetLayoutManager() as LinearLayoutManager)?.FindLastCompletelyVisibleItemPosition();
+				int? lastVisibleItemPosition = (this.mealRequestItemsRecycler.GetLayoutManager() as LinearLayoutManager)?.FindLastCompletelyVisibleItemPosition();
 				if (lastVisibleItemPosition != null && lastVisibleItemPosition != -1)
 				{
-					List<MealMenuItemFlatModel> model = (this.MealRequestItemsRecycler.GetAdapter() as MealRequestItemsAdapter)?.GetModel();
+					List<MealMenuItemFlatModel> model = (this.mealRequestItemsRecycler.GetAdapter() as MealRequestItemsAdapter)?.GetModel();
 
 					MealMenuItemFlatModel lastVisibleItem = model.ElementAt((int)lastVisibleItemPosition);
 					if (lastVisibleItem != null && lastVisibleItem.IsCategory)
 					{
 						if (lastVisibleItem.CategoryOrder - 1 >= 0)
 						{
-							this.TabLayout.GetTabAt(lastVisibleItem.CategoryOrder - 1).Select();
+							this.tabLayout.GetTabAt(lastVisibleItem.CategoryOrder - 1).Select();
 						}
 					}
 				}
 			}
 
-			if (this.TabLayout.TabCount > 0)
+			if (this.tabLayout.TabCount > 0)
 			{
 				if (reachedTheTop)
 				{
-					this.TabLayout.GetTabAt(0).Select();
+					this.tabLayout.GetTabAt(0).Select();
 				}
 				else if (reachedTheBottom)
 				{
-					this.TabLayout.GetTabAt(this.TabLayout.TabCount - 1).Select();
+					this.tabLayout.GetTabAt(this.tabLayout.TabCount - 1).Select();
 				}
 			}
 		}
@@ -281,11 +282,11 @@ namespace Hotel.Droid.Fragments
 			List<MealMenuItemFlatModel> menuFlatModel = new List<MealMenuItemFlatModel>() { new MealMenuItemFlatModel() };
 			menuFlatModel.AddRange(menu.ToMealMenuItemFlatModels());
 
-			if (!(this.MealRequestItemsRecycler.GetAdapter() is MealRequestItemsAdapter existingAdapter))
+			if (!(this.mealRequestItemsRecycler.GetAdapter() is MealRequestItemsAdapter existingAdapter))
 			{
-				this.MealRequestItemsRecycler.SetAdapter(new MealRequestItemsAdapter(menuFlatModel, menu.Version, new MealRequestItemClickListener(this)));
+				this.mealRequestItemsRecycler.SetAdapter(new MealRequestItemsAdapter(menuFlatModel, menu.Version, new MealRequestItemClickListener(this)));
 
-				TabLayout.RemoveAllTabs();
+				tabLayout.RemoveAllTabs();
 			}
 			else
 			{
@@ -294,23 +295,23 @@ namespace Hotel.Droid.Fragments
 				{
 					if (existingAdapter.GetModelVersion() != "InitNoVersion")
 					{
-						UIHelper.ShowSnackBar(this.Activity, "Meal Menu just updated!", Snackbar.LengthShort);
+						UIHelper.ShowSnackBar(this.Activity, GetString(Resource.String.MealRequestMenuUpdated), Snackbar.LengthShort);
 					}
 
 					existingAdapter.SetModel(menuFlatModel);
 					existingAdapter.SetModelVersion(menu.Version);
 					existingAdapter.NotifyDataSetChanged();
 
-					TabLayout.RemoveAllTabs();
+					tabLayout.RemoveAllTabs();
 				}
 			}
 
-			if (TabLayout.TabCount == 0)
+			if (tabLayout.TabCount == 0)
 			{
 				menu.GetCategories().ForEach(category =>
 				{
-					TabLayout.Tab newTab = this.TabLayout.NewTab().SetText(category.Title);
-					this.TabLayout.AddTab(newTab);
+					TabLayout.Tab newTab = this.tabLayout.NewTab().SetText(category.Title);
+					this.tabLayout.AddTab(newTab);
 				});
 			}
 
@@ -346,15 +347,15 @@ namespace Hotel.Droid.Fragments
 					.CacheKey(imageKey)
 					.PreloadAsync();
 			}
-			catch (System.Exception)
+			catch (Exception ex)
 			{
-
+				Crashes.TrackError(ex);
 			}
 		}
 
 		public MealMenuItemFlatModel GetMealMenuItemModelCopy(string id)
 		{
-			MealMenuItemFlatModel originalModel = (this.MealRequestItemsRecycler.GetAdapter() as MealRequestItemsAdapter)?.GetModel().FirstOrDefault(model => model.Id == id);
+			MealMenuItemFlatModel originalModel = (this.mealRequestItemsRecycler.GetAdapter() as MealRequestItemsAdapter)?.GetModel().FirstOrDefault(model => model.Id == id);
 			return originalModel?.GetCopy();
 		}
 
@@ -362,48 +363,48 @@ namespace Hotel.Droid.Fragments
 		{
 			if (show)
 			{
-				this.TabLayout.TranslationY = 0;
+				this.tabLayout.TranslationY = 0;
 			}
 			else
 			{
-				this.TabLayout.TranslationY = -DroidUtils.GetTabLayoutDefaultHeightPixels(this.Activity);
+				this.tabLayout.TranslationY = -DroidUtils.GetTabLayoutDefaultHeightPixels(this.Activity);
 			}
 		}
 
 		public void HandleMenuTabSelected(int position)
 		{
-			List<MealMenuItemFlatModel> menuModel = (this.MealRequestItemsRecycler.GetAdapter() as MealRequestItemsAdapter)?.GetModel();
+			List<MealMenuItemFlatModel> menuModel = (this.mealRequestItemsRecycler.GetAdapter() as MealRequestItemsAdapter)?.GetModel();
 			MealMenuItemFlatModel selectedCategory = menuModel?.FirstOrDefault(model => model.IsCategory && model.CategoryOrder == position);
 			if (selectedCategory != null)
 			{
-				if (this.MealRequestItemsRecycler.ScrollState == RecyclerView.ScrollStateIdle)
+				if (this.mealRequestItemsRecycler.ScrollState == RecyclerView.ScrollStateIdle)
 				{
-					this.MealRequestItemsRecycler.SmoothScrollToPosition(selectedCategory.Order);
+					this.mealRequestItemsRecycler.SmoothScrollToPosition(selectedCategory.Order);
 				}
 			}
 		}
 
 		public void DisposeSubscriptions(bool reset = false)
 		{
-			if (FirebaseMealVersionChildEventListener != null)
+			if (firebaseMealVersionChildEventListener != null)
 			{
-				FirebaseMealVersionQuery?.RemoveEventListener(FirebaseMealVersionChildEventListener);
+				firebaseMealVersionQuery?.RemoveEventListener(firebaseMealVersionChildEventListener);
 			}
-			FirebaseMealVersionChildEventListener = null;
-			FirebaseMealVersionQuery = null;
+			firebaseMealVersionChildEventListener = null;
+			firebaseMealVersionQuery = null;
 
-			this.TabLayout?.ClearOnTabSelectedListeners();
-			this.MealRequestItemsRecycler?.ClearOnScrollListeners();
+			this.tabLayout?.ClearOnTabSelectedListeners();
+			this.mealRequestItemsRecycler?.ClearOnScrollListeners();
 			if (reset)
 			{
-				this.MealRequestItemsRecycler?.SetLayoutManager(null);
-				this.MealRequestItemsRecycler?.SetAdapter(null);
+				this.mealRequestItemsRecycler?.SetLayoutManager(null);
+				this.mealRequestItemsRecycler?.SetAdapter(null);
 			}
 
 			this.clickBasketObservable?.Dispose();
 
-			this.GetMenuTask?.Cancel(true);
-			this.GetMenuTask = null;
+			this.getMenuTask?.Cancel(true);
+			this.getMenuTask = null;
 		}
 
 		public override void OnStop()
@@ -420,17 +421,8 @@ namespace Hotel.Droid.Fragments
 
 		public override void OnSaveInstanceState(Bundle outState)
 		{
-			this.Arguments?.PutInt("mealRequestTabLayoutPosition", this.TabLayout?.SelectedTabPosition ?? default(int));
+			this.Arguments?.PutInt("mealRequestTabLayoutPosition", this.tabLayout?.SelectedTabPosition ?? default(int));
 			base.OnSaveInstanceState(outState);
-		}
-
-		private class MealRequestItemsSmoothScroller : LinearSmoothScroller
-		{
-			public MealRequestItemsSmoothScroller(Context context) : base(context)
-			{
-
-			}
-			protected override int VerticalSnapPreference => LinearSmoothScroller.SnapToStart;
 		}
 
 		private class OnMealRequestTabSelectedListener : Java.Lang.Object, TabLayout.IOnTabSelectedListener
@@ -459,7 +451,7 @@ namespace Hotel.Droid.Fragments
 			}
 		}
 
-		public class MealRequestItemClickListener : Java.Lang.Object, View.IOnClickListener
+		private class MealRequestItemClickListener : Java.Lang.Object, View.IOnClickListener
 		{
 			private WeakReference<MealRequestFragment> weakFragment;
 
@@ -588,7 +580,7 @@ namespace Hotel.Droid.Fragments
 			}
 		}
 
-		public class FirebaseMealMenuVersionEventListener : Java.Lang.Object, IValueEventListener
+		private class FirebaseMealMenuVersionEventListener : Java.Lang.Object, IValueEventListener
 		{
 			private WeakReference<MealRequestFragment> weakFragment;
 

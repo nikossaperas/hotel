@@ -377,4 +377,10 @@
   <string name="UnauthorizedOnMonitor">
      You are not authorized to monitor this service
   </string>
+  <string name="MealRequestGettingMenu">
+    Getting today\'s menu
+  </string>
+  <string name="MealRequestMenuUpdated">
+    Meal Menu just updated!
+  </string>
 </resources>

@@ -355,7 +355,7 @@ namespace Hotel.Droid.Fragments
 									serviceRequestModels.Add(newModel);
 								}
 							}
-							catch (System.Exception ex)
+							catch (Exception ex)
 							{
 								Crashes.TrackError(ex);
 							}
