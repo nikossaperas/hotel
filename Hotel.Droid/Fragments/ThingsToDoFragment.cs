@@ -43,8 +43,8 @@ namespace Hotel.Droid.Fragments
 
 			if (this.viewPager.Adapter == null)
 			{
-				this.viewPager.Adapter = new MainFragmentPagerAdapter(this.ChildFragmentManager, fragments);
-				this.pageListener = new PageChangeListener(this.viewPager.Adapter as MainFragmentPagerAdapter, this.fab, fragments.Count);
+				this.viewPager.Adapter = new ThingsToDoPagerAdapter(this.ChildFragmentManager, fragments);
+				this.pageListener = new PageChangeListener(this.viewPager.Adapter as ThingsToDoPagerAdapter, this.fab, fragments.Count);
 				this.viewPager.ClearOnPageChangeListeners();
 				this.viewPager.AddOnPageChangeListener(this.pageListener);
 			}
@@ -109,13 +109,13 @@ namespace Hotel.Droid.Fragments
 
 		private class PageChangeListener : Java.Lang.Object, ViewPager.IOnPageChangeListener
 		{
-			private MainFragmentPagerAdapter Adapter { get; set; }
+			private ThingsToDoPagerAdapter Adapter { get; set; }
 			private FloatingActionButton Fab { get; set; }
 			private ParallaxViewPager ViewPager { get; set; }
 
 			private int MaxItemsCount { get; set; }
 
-			public PageChangeListener(MainFragmentPagerAdapter adapter, FloatingActionButton fab, int maxitemsCount)
+			public PageChangeListener(ThingsToDoPagerAdapter adapter, FloatingActionButton fab, int maxitemsCount)
 			{
 				this.Adapter = adapter;
 				this.Fab = fab;

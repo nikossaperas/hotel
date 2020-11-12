@@ -178,8 +178,6 @@ namespace Hotel.Droid.Fragments
 						if (status != PermissionStatus.Granted)
 							return;
 						
-						MobileBarcodeScanner.Initialize(this.Activity.Application);
-
 						MobileBarcodeScanner scanner = new MobileBarcodeScanner();
 						//Tell our scanner to use the default overlay
 						scanner.UseCustomOverlay = false;

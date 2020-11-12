@@ -6,24 +6,24 @@ using Android.Views;
 using AndroidX.ConstraintLayout.Widget;
 using AndroidX.RecyclerView.Widget;
 using FFImageLoading;
-using Hotel.Droid.Fragments;
 using Hotel.Droid.ViewHolders;
 using Framework.Common;
 using Framework.Helpers;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.Listeners;
+using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.Droid.Adapters
 {
 	public class CarouselAdapter : RecyclerView.Adapter
 	{
-		private List<string> Images;
-		private CarouselItemClickListener CarouselItemClickListener;
+		private List<string> images;
+		private CarouselItemClickListener carouselItemClickListener;
 
 		public CarouselAdapter(List<string> images, CarouselItemClickListener listener)
 		{
-			this.Images = images;
-			this.CarouselItemClickListener = listener;
+			this.images = images;
+			this.carouselItemClickListener = listener;
 		}
 
 		public CarouselAdapter()
@@ -35,11 +35,11 @@ namespace Hotel.Droid.Adapters
 		{
 		}
 
-		public override int ItemCount => this.Images.Count;
+		public override int ItemCount => this.images.Count;
 
 		public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
 		{
-			string imageName = this.Images[position];
+			string imageName = this.images[position];
 
 			if (holder is CarouselViewHolder carouselHolder)
 			{
@@ -50,7 +50,7 @@ namespace Hotel.Droid.Adapters
 
 				carouselHolder.Image.SetImageResource(Resource.Drawable.loading);
 
-				_ = Task.Run(async () =>
+				Task.Run(async () =>
 				{
 					try
 					{
@@ -62,20 +62,20 @@ namespace Hotel.Droid.Adapters
 							.FadeAnimation(true)
 							.IntoAsync(carouselHolder.Image);
 					}
-					catch (Exception)
+					catch (Exception ex)
 					{
-
+						Crashes.TrackError(ex);
 					}
 				});
 
-				carouselHolder.SetCarouselItemClickListener(this.CarouselItemClickListener);
+				carouselHolder.SetCarouselItemClickListener(this.carouselItemClickListener);
 				carouselHolder.BindSubscriptions();
 			}
 		}
 
 		public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int viewType)
 		{
-			View itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
+			View itemView = LayoutInflater.From(parent.Context)?.Inflate(viewType, parent, false);
 			return new CarouselViewHolder(itemView);
 		}
 

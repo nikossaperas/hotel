@@ -11,61 +11,59 @@ namespace Hotel.Droid.Adapters
 {
 	public class MealRequestsMonitorItemsAdapter : RecyclerView.Adapter
 	{
-		private List<MealRequest> MealRequestsModels;
-		private MealRequestMonitorItemClickListener MealRequestMonitorItemClickListener;
-		private bool IsInDetailsMode;
+		private List<MealRequest> mealRequestsModels;
+		private MealRequestMonitorItemClickListener mealRequestMonitorItemClickListener;
+		private bool isInDetailsMode;
 
 		public MealRequestsMonitorItemsAdapter(List<MealRequest> models, MealRequestMonitorItemClickListener modelItemClickListener, bool inDetailsMode)
 		{
-			this.MealRequestsModels = models;
-			this.MealRequestMonitorItemClickListener = modelItemClickListener;
-			this.IsInDetailsMode = inDetailsMode;
+			this.mealRequestsModels = models;
+			this.mealRequestMonitorItemClickListener = modelItemClickListener;
+			this.isInDetailsMode = inDetailsMode;
 		}
 
 		public List<MealRequest> GetModel()
 		{
-			return this.MealRequestsModels;
+			return this.mealRequestsModels;
 		}
 
 		public void SetModel(List<MealRequest> models)
 		{
-			this.MealRequestsModels = models;
+			this.mealRequestsModels = models;
 		}
 
 		public void InsertModelItemOnTop(MealRequest model)
 		{
-			this.MealRequestsModels.Insert(0, model);
+			this.mealRequestsModels.Insert(0, model);
 		}
 
 		public void UpdateModelItem(int position, MealRequest updatedModel)
 		{
-			this.MealRequestsModels[position] = updatedModel;
+			this.mealRequestsModels[position] = updatedModel;
 		}
 
 		public void RemoveModelItem(int position)
 		{
-			this.MealRequestsModels.RemoveAt(position);
+			this.mealRequestsModels.RemoveAt(position);
 		}
 
-		public override int ItemCount => this.MealRequestsModels.Count;
+		public override int ItemCount => this.mealRequestsModels.Count;
 
 		public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
 		{
-			MealRequest modelItem = this.MealRequestsModels[position];
+			MealRequest modelItem = this.mealRequestsModels[position];
 
-			MealRequestsMonitorItemViewHolder itemHolder = holder as MealRequestsMonitorItemViewHolder;
-
-			if (itemHolder == null)
+			if (!(holder is MealRequestsMonitorItemViewHolder itemHolder))
 				return;
 
-			itemHolder.SetItemClickListener(this.MealRequestMonitorItemClickListener);
+			itemHolder.SetItemClickListener(this.mealRequestMonitorItemClickListener);
 			itemHolder.BindSubscriptions();
 
 			itemHolder.TextViewStatus.Text = modelItem.Status.ToString();
 			itemHolder.TextViewRequestTime.Text = DroidUtils.GetDateStringFromUnixTimeMilliseconds(modelItem.RequestTime);
 			itemHolder.TextViewReservationId.Text = UIHelper.GetUserIdentifierDisplayText(modelItem.UserIdentifier);
 
-			if (this.IsInDetailsMode)
+			if (this.isInDetailsMode)
 			{
 				itemHolder.ButtonA.Visibility = ViewStates.Gone;
 				itemHolder.ProgressBarForButtonA.Visibility = ViewStates.Invisible;
@@ -107,7 +105,7 @@ namespace Hotel.Droid.Adapters
 
 		public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int viewType)
 		{
-			View itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
+			View itemView = LayoutInflater.From(parent.Context)?.Inflate(viewType, parent, false);
 			return new MealRequestsMonitorItemViewHolder(itemView);
 		}
 
@@ -124,8 +122,8 @@ namespace Hotel.Droid.Adapters
 
 		protected override void Dispose(bool disposing)
 		{
-			this.MealRequestsModels = null;
-			this.MealRequestMonitorItemClickListener = null;
+			this.mealRequestsModels = null;
+			this.mealRequestMonitorItemClickListener = null;
 			base.Dispose(disposing);
 		}
 	}

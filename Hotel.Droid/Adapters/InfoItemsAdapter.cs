@@ -11,20 +11,21 @@ using Framework.Models;
 using Hotel.Droid.Activities;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.ViewHolders;
+using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.Droid.Adapters
 {
 	public class InfoItemsAdapter : RecyclerView.Adapter
 	{
-		private List<InformationItem> Infos;
-		private InfoTypeActivity.InfoItemClickListener InfoItemClickListener;
-		private InfoTypeActivity.InfoItemShareClickListener InfoItemShareClickListener;
+		private List<InformationItem> infos;
+		private InfoTypeActivity.InfoItemClickListener infoItemClickListener;
+		private InfoTypeActivity.InfoItemShareClickListener infoItemShareClickListener;
 
-		public override int ItemCount => this.Infos.Count;
+		public override int ItemCount => this.infos.Count;
 
 		public InfoItemsAdapter(List<InformationItem> infos)
 		{
-			this.Infos = infos;
+			this.infos = infos;
 		}
 
 		public InfoItemsAdapter()
@@ -33,9 +34,9 @@ namespace Hotel.Droid.Adapters
 
 		public InfoItemsAdapter(List<InformationItem> infos, InfoTypeActivity.InfoItemClickListener infoItemClickListener, InfoTypeActivity.InfoItemShareClickListener infoItemShareClickListener)
 		{
-			this.Infos = infos;
-			this.InfoItemClickListener = infoItemClickListener;
-			this.InfoItemShareClickListener = infoItemShareClickListener;
+			this.infos = infos;
+			this.infoItemClickListener = infoItemClickListener;
+			this.infoItemShareClickListener = infoItemShareClickListener;
 		}
 
 		public InfoItemsAdapter(IntPtr javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
@@ -44,12 +45,12 @@ namespace Hotel.Droid.Adapters
 
 		public List<InformationItem> GetModel()
 		{
-			return this.Infos;
+			return this.infos;
 		}
 
 		public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
 		{
-			InformationItem infoItem = this.Infos[position];
+			InformationItem infoItem = this.infos[position];
 
 			if (holder is InfoItemViewHolder infoItemHolder)
 			{
@@ -57,7 +58,7 @@ namespace Hotel.Droid.Adapters
 
 				infoItemHolder.Image.SetImageDrawable(null);
 
-				_ = Task.Run(async () =>
+				Task.Run(async () =>
 				{
 					try
 					{
@@ -69,9 +70,9 @@ namespace Hotel.Droid.Adapters
 							.FadeAnimation(true)
 							.IntoAsync(infoItemHolder.Image);
 					}
-					catch (Exception)
+					catch (Exception ex)
 					{
-
+						Crashes.TrackError(ex);
 					}
 				});
 
@@ -84,8 +85,8 @@ namespace Hotel.Droid.Adapters
 
 		public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int viewType)
 		{
-			View itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
-			return new InfoItemViewHolder(itemView, this.InfoItemClickListener, this.InfoItemShareClickListener);
+			View itemView = LayoutInflater.From(parent.Context)?.Inflate(viewType, parent, false);
+			return new InfoItemViewHolder(itemView, this.infoItemClickListener, this.infoItemShareClickListener);
 		}
 
 		public override int GetItemViewType(int position)
@@ -101,9 +102,9 @@ namespace Hotel.Droid.Adapters
 
 		protected override void Dispose(bool disposing)
 		{
-			this.Infos = null;
-			this.InfoItemClickListener = null;
-			this.InfoItemShareClickListener = null;
+			this.infos = null;
+			this.infoItemClickListener = null;
+			this.infoItemShareClickListener = null;
 			base.Dispose(disposing);
 		}
 	}

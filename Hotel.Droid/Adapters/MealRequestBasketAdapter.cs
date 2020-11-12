@@ -10,28 +10,28 @@ namespace Hotel.Droid.Adapters
 {
 	public class MealRequestBasketAdapter : RecyclerView.Adapter
 	{
-		private List<MealMenuItemFlatModel> OrderItemModels;
-		private bool ViewMode;
+		private List<MealMenuItemFlatModel> orderItemModels;
+		private bool viewMode;
 
 		public MealRequestBasketAdapter(List<MealMenuItemFlatModel> orderItemModels, bool viewMode = false)
 		{
-			this.OrderItemModels = orderItemModels;
-			this.ViewMode = viewMode;
+			this.orderItemModels = orderItemModels;
+			this.viewMode = viewMode;
 		}
 
 		public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
 		{
-			MealMenuItemFlatModel modelItem = this.OrderItemModels[position];
+			MealMenuItemFlatModel modelItem = this.orderItemModels[position];
 
 			if (holder is MealRequestBasketOrderItemViewHolder itemHolder)
 			{
-				itemHolder.TextViewOrderItemQuantity.Text = $"{modelItem.Quantity.ToString()} x  ";
+				itemHolder.TextViewOrderItemQuantity.Text = $"{modelItem.Quantity} x  ";
 				itemHolder.TextViewOrderItemTitle.Text = modelItem.Title;
 				itemHolder.TextViewOrderItemPrice.Text = modelItem.Price + " €";
 				itemHolder.ConstraintItemWrapper.Tag = modelItem.Id;
 				itemHolder.TextViewRemoveItem.Tag = modelItem.Id;
 
-				if (this.ViewMode)
+				if (this.viewMode)
 				{
 					itemHolder.TextViewRemoveItem.Visibility = ViewStates.Gone;
 				}
@@ -69,7 +69,7 @@ namespace Hotel.Droid.Adapters
 
 		public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int viewType)
 		{
-			View orderItemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
+			View orderItemView = LayoutInflater.From(parent.Context)?.Inflate(viewType, parent, false);
 			return new MealRequestBasketOrderItemViewHolder(orderItemView);
 		}
 
@@ -78,6 +78,6 @@ namespace Hotel.Droid.Adapters
 			return Resource.Layout.holder_meal_request_order_item;
 		}
 
-		public override int ItemCount => OrderItemModels.Count;
+		public override int ItemCount => orderItemModels.Count;
 	}
 }

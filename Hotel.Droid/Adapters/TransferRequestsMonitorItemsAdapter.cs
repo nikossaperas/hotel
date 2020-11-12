@@ -13,17 +13,17 @@ namespace Hotel.Droid.Adapters
 {
 	public class TransferRequestsMonitorItemsAdapter : RecyclerView.Adapter
 	{
-		private List<TransferRequest> TransferRequestsModels;
-		private TransferRequestMonitorItemClickListener TransferRequestMonitorItemClickListener;
-		private bool IsInDetailsMode;
+		private List<TransferRequest> transferRequestsModels;
+		private TransferRequestMonitorItemClickListener transferRequestMonitorItemClickListener;
+		private bool isInDetailsMode;
 
-		public override int ItemCount => this.TransferRequestsModels.Count;
+		public override int ItemCount => this.transferRequestsModels.Count;
 
 		public TransferRequestsMonitorItemsAdapter(List<TransferRequest> models, TransferRequestMonitorItemClickListener modelItemClickListener, bool inDetailsMode)
 		{
-			this.TransferRequestsModels = models;
-			this.TransferRequestMonitorItemClickListener = modelItemClickListener;
-			this.IsInDetailsMode = inDetailsMode;
+			this.transferRequestsModels = models;
+			this.transferRequestMonitorItemClickListener = modelItemClickListener;
+			this.isInDetailsMode = inDetailsMode;
 		}
 
 		public TransferRequestsMonitorItemsAdapter()
@@ -36,39 +36,37 @@ namespace Hotel.Droid.Adapters
 
 		public List<TransferRequest> GetModel()
 		{
-			return this.TransferRequestsModels;
+			return this.transferRequestsModels;
 		}
 
 		public void SetModel(List<TransferRequest> models)
 		{
-			this.TransferRequestsModels = models;
+			this.transferRequestsModels = models;
 		}
 
 		public void InsertModelItemOnTop(TransferRequest model)
 		{
-			this.TransferRequestsModels.Insert(0, model);
+			this.transferRequestsModels.Insert(0, model);
 		}
 
 		public void UpdateModelItem(int position, TransferRequest updatedModel)
 		{
-			this.TransferRequestsModels[position] = updatedModel;
+			this.transferRequestsModels[position] = updatedModel;
 		}
 
 		public void RemoveModelItem(int position)
 		{
-			this.TransferRequestsModels.RemoveAt(position);
+			this.transferRequestsModels.RemoveAt(position);
 		}
 
 		public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
 		{
-			TransferRequest modelItem = this.TransferRequestsModels[position];
+			TransferRequest modelItem = this.transferRequestsModels[position];
 
-			TransferRequestsMonitorItemViewHolder itemHolder = holder as TransferRequestsMonitorItemViewHolder;
-
-			if (itemHolder == null)
+			if (!(holder is TransferRequestsMonitorItemViewHolder itemHolder))
 				return;
 
-			itemHolder.SetItemClickListener(this.TransferRequestMonitorItemClickListener);
+			itemHolder.SetItemClickListener(this.transferRequestMonitorItemClickListener);
 			itemHolder.BindSubscriptions();
 
 			itemHolder.TextViewStatus.Text = modelItem.Status.ToString();
@@ -76,7 +74,7 @@ namespace Hotel.Droid.Adapters
 			itemHolder.TextViewReservationId.Text = UIHelper.GetUserIdentifierDisplayText(modelItem.UserIdentifier);
 			itemHolder.TextViewScheduleTime.Text = "Scheduled for: " + (string.IsNullOrEmpty(modelItem.ScheduleTime) ? " - " : modelItem.ScheduleTime);
 
-			if (this.IsInDetailsMode)
+			if (this.isInDetailsMode)
 			{
 				itemHolder.ButtonA.Visibility = ViewStates.Gone;
 				itemHolder.ProgressBarForButtonA.Visibility = ViewStates.Gone;
@@ -135,7 +133,7 @@ namespace Hotel.Droid.Adapters
 
 		public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int viewType)
 		{
-			View itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
+			View itemView = LayoutInflater.From(parent.Context)?.Inflate(viewType, parent, false);
 			return new TransferRequestsMonitorItemViewHolder(itemView);
 		}
 
@@ -153,8 +151,8 @@ namespace Hotel.Droid.Adapters
 
 		protected override void Dispose(bool disposing)
 		{
-			this.TransferRequestsModels = null;
-			this.TransferRequestMonitorItemClickListener = null;
+			this.transferRequestsModels = null;
+			this.transferRequestMonitorItemClickListener = null;
 			base.Dispose(disposing);
 		}
 	}

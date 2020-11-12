@@ -13,15 +13,15 @@ namespace Hotel.Droid.Adapters
 	{
 		private List<BasicServiceRequest> BasicServiceRequestModels;
 		private BasicServiceRequestMonitorItemClickListener BasicServiceRequestMonitorItemClickListener;
-		private bool IsInDetailsMode;
-		private string ServiceName;
+		private bool isInDetailsMode;
+		private string serviceName;
 
 		public BasicServiceRequestsMonitorItemsAdapter(List<BasicServiceRequest> models, BasicServiceRequestMonitorItemClickListener modelItemClickListener, bool inDetailsMode, string serviceName)
 		{
 			this.BasicServiceRequestModels = models;
 			this.BasicServiceRequestMonitorItemClickListener = modelItemClickListener;
-			this.IsInDetailsMode = inDetailsMode;
-			this.ServiceName = serviceName;
+			this.isInDetailsMode = inDetailsMode;
+			this.serviceName = serviceName;
 		}
 
 		public List<BasicServiceRequest> GetModel()
@@ -39,11 +39,6 @@ namespace Hotel.Droid.Adapters
 			this.BasicServiceRequestModels.Insert(0, model);
 		}
 
-		public void UpdateModelItem(int position, BasicServiceRequest updatedModel)
-		{
-			this.BasicServiceRequestModels[position] = updatedModel;
-		}
-
 		public void RemoveModelItem(int position)
 		{
 			this.BasicServiceRequestModels.RemoveAt(position);
@@ -55,9 +50,7 @@ namespace Hotel.Droid.Adapters
 		{
 			BasicServiceRequest modelItem = this.BasicServiceRequestModels[position];
 
-			BasicServiceRequestsMonitorItemViewHolder itemHolder = holder as BasicServiceRequestsMonitorItemViewHolder;
-
-			if (itemHolder == null)
+			if (!(holder is BasicServiceRequestsMonitorItemViewHolder itemHolder))
 				return;
 
 			itemHolder.SetItemClickListener(this.BasicServiceRequestMonitorItemClickListener);
@@ -68,7 +61,7 @@ namespace Hotel.Droid.Adapters
 			itemHolder.TextViewReservationId.Text = UIHelper.GetUserIdentifierDisplayText(modelItem.UserIdentifier);
 
 
-			switch (this.ServiceName)
+			switch (this.serviceName)
 			{
 				case nameof(Enums.RoomServices.DoNotDisturb):
 					{
@@ -138,7 +131,7 @@ namespace Hotel.Droid.Adapters
 					}
 			}
 
-			if (this.IsInDetailsMode)
+			if (this.isInDetailsMode)
 			{
 				itemHolder.ButtonA.Visibility = ViewStates.Gone;
 				itemHolder.ProgressBarForButtonA.Visibility = ViewStates.Invisible;
@@ -174,7 +167,7 @@ namespace Hotel.Droid.Adapters
 
 		public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int viewType)
 		{
-			View itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
+			View itemView = LayoutInflater.From(parent.Context)?.Inflate(viewType, parent, false);
 			return new BasicServiceRequestsMonitorItemViewHolder(itemView);
 		}
 

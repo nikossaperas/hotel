@@ -2,9 +2,9 @@
 using Android.Support.V4.View;
 using Android.Views;
 using Android.Widget;
+using Framework.Common;
 using Hotel.Droid.Helpers;
 using Java.Lang;
-using static Framework.Common.Enums;
 
 namespace Hotel.Droid.Adapters
 {
@@ -12,30 +12,30 @@ namespace Hotel.Droid.Adapters
 	{
 		private View.IOnClickListener buttonClickListener;
 
-		private Button PickUpButton;
-		private TextView PickUpTextView;
-		private ProgressBar PickUpProgressBar;
+		private Button pickUpButton;
+		private TextView pickUpTextView;
+		private ProgressBar pickUpProgressBar;
 
-		private Button DestinationButton;
-		private TextView DestinationTextView;
-		private ProgressBar DestinationProgressBar;
+		private Button destinationButton;
+		private TextView destinationTextView;
+		private ProgressBar destinationProgressBar;
 
-		private Button SubmitTransferRequestButton;
-		private TextView SubmitPickUpTextView;
-		private TextView SubmitDestinationTextView;
-		private TextView SubmitTransferRequestCostTextView;
-		private ProgressBar SubmitProgressBar;
+		private Button submitTransferRequestButton;
+		private TextView submitPickUpTextView;
+		private TextView submitDestinationTextView;
+		private TextView submitTransferRequestCostTextView;
+		private ProgressBar submitProgressBar;
 
-		public TransferRequestPagerAdapter(View.IOnClickListener buttonclickListener)
+		public TransferRequestPagerAdapter(View.IOnClickListener buttonClickListener)
 		{
-			this.buttonClickListener = buttonclickListener;
+			this.buttonClickListener = buttonClickListener;
 		}
 
-		public override Java.Lang.Object InstantiateItem(ViewGroup container, int position)
+		public override Object InstantiateItem(ViewGroup container, int position)
 		{
 			TransferRequestViewModel model = TransferRequestViewModel.GetTransferRequestViewModels().ElementAt(position);
 			LayoutInflater inflater = LayoutInflater.From(container.Context);
-			ViewGroup layout = (ViewGroup)inflater.Inflate(model.GetLayoutResId(), container, false);
+			ViewGroup layout = (ViewGroup)inflater?.Inflate(model.GetLayoutResId(), container, false);
 			SetLayout(position, layout);
 			container.AddView(layout);
 			return layout;
@@ -45,35 +45,43 @@ namespace Hotel.Droid.Adapters
 		{
 			switch (mode)
 			{
-				case (int)TransferRequestMode.PickUp:
+				case (int)Enums.TransferRequestMode.PickUp:
 					{
-						this.PickUpTextView = view.FindViewById<TextView>(Resource.Id.transfer_request_pickup_location_textview);
-						this.PickUpProgressBar = view.FindViewById<ProgressBar>(Resource.Id.transfer_request_pickup_progress);
-						this.PickUpButton = view.FindViewById<Button>(Resource.Id.transfer_request_pickup_location_button);
-						this.PickUpButton.SetOnClickListener(this.buttonClickListener);
+						this.pickUpTextView = view.FindViewById<TextView>(Resource.Id.transfer_request_pickup_location_textview);
+						this.pickUpProgressBar = view.FindViewById<ProgressBar>(Resource.Id.transfer_request_pickup_progress);
+						this.pickUpButton = view.FindViewById<Button>(Resource.Id.transfer_request_pickup_location_button);
+						
+						if (this.pickUpTextView == null || this.pickUpProgressBar == null || this.pickUpButton == null)
+							break;
 
-						this.PickUpTextView.Text = "Current Location";
-						this.PickUpButton.Enabled = false;
-						this.PickUpProgressBar.Visibility = ViewStates.Gone;
+						this.pickUpButton.SetOnClickListener(this.buttonClickListener);
+						this.pickUpTextView.Text = "Current Location";
+						this.pickUpButton.Enabled = false;
+						this.pickUpProgressBar.Visibility = ViewStates.Gone;
 
 						break;
 					}
-				case (int)TransferRequestMode.Destination:
+				case (int)Enums.TransferRequestMode.Destination:
 					{
-						this.DestinationTextView = view.FindViewById<TextView>(Resource.Id.transfer_request_destination_location_textview);
-						this.DestinationProgressBar = view.FindViewById<ProgressBar>(Resource.Id.transfer_request_destination_progress);
-						this.DestinationButton = view.FindViewById<Button>(Resource.Id.transfer_request_destination_location_button);
-						this.DestinationButton.SetOnClickListener(this.buttonClickListener);
+						this.destinationTextView = view.FindViewById<TextView>(Resource.Id.transfer_request_destination_location_textview);
+						this.destinationProgressBar = view.FindViewById<ProgressBar>(Resource.Id.transfer_request_destination_progress);
+						this.destinationButton = view.FindViewById<Button>(Resource.Id.transfer_request_destination_location_button);
+						
+						if (this.destinationTextView == null || this.destinationProgressBar == null || this.destinationButton == null)
+							break;
+
+						this.destinationButton.SetOnClickListener(this.buttonClickListener);
 						break;
 					}
-				case (int)TransferRequestMode.RequestTransfer:
+				case (int)Enums.TransferRequestMode.RequestTransfer:
 					{
-						this.SubmitPickUpTextView = view.FindViewById<TextView>(Resource.Id.transfer_request_submit_request_textview_pick_up);
-						this.SubmitDestinationTextView = view.FindViewById<TextView>(Resource.Id.transfer_request_submit_request_textview_destination);
-						this.SubmitProgressBar = view.FindViewById<ProgressBar>(Resource.Id.transfer_request_submit_request_progress);
-						this.SubmitTransferRequestButton = view.FindViewById<Button>(Resource.Id.transfer_request_submit_request_location_button);
-						this.SubmitTransferRequestCostTextView = view.FindViewById<TextView>(Resource.Id.transfer_request_submit_request_textview_cost);
-						this.SubmitTransferRequestButton.SetOnClickListener(this.buttonClickListener);
+						this.submitPickUpTextView = view.FindViewById<TextView>(Resource.Id.transfer_request_submit_request_textview_pick_up);
+						this.submitDestinationTextView = view.FindViewById<TextView>(Resource.Id.transfer_request_submit_request_textview_destination);
+						this.submitProgressBar = view.FindViewById<ProgressBar>(Resource.Id.transfer_request_submit_request_progress);
+						this.submitTransferRequestButton = view.FindViewById<Button>(Resource.Id.transfer_request_submit_request_location_button);
+						this.submitTransferRequestCostTextView = view.FindViewById<TextView>(Resource.Id.transfer_request_submit_request_textview_cost);
+						
+						this.submitTransferRequestButton?.SetOnClickListener(this.buttonClickListener);
 						break;
 					}
 				default:
@@ -88,19 +96,19 @@ namespace Hotel.Droid.Adapters
 			//remove all listeners
 			switch (position)
 			{
-				case (int)TransferRequestMode.PickUp:
+				case (int)Enums.TransferRequestMode.PickUp:
 					{
-						this.PickUpButton?.SetOnClickListener(null);
+						this.pickUpButton?.SetOnClickListener(null);
 						break;
 					}
-				case (int)TransferRequestMode.Destination:
+				case (int)Enums.TransferRequestMode.Destination:
 					{
-						this.DestinationButton?.SetOnClickListener(null);
+						this.destinationButton?.SetOnClickListener(null);
 						break;
 					}
-				case (int)TransferRequestMode.RequestTransfer:
+				case (int)Enums.TransferRequestMode.RequestTransfer:
 					{
-						this.SubmitTransferRequestButton?.SetOnClickListener(null);
+						this.submitTransferRequestButton?.SetOnClickListener(null);
 						break;
 					}
 				default:
@@ -115,41 +123,41 @@ namespace Hotel.Droid.Adapters
 
 		public override int Count => TransferRequestViewModel.GetTransferRequestViewModels().Count;
 
-		public override bool IsViewFromObject(View view, Java.Lang.Object @object)
+		public override bool IsViewFromObject(View view, Object @object)
 		{
 			return view == @object;
 		}
 
 		public override ICharSequence GetPageTitleFormatted(int position)
 		{
-			return new Java.Lang.String("");
+			return new String("");
 		}
 
 		public void DisableButton(int mode)
 		{
 			switch (mode)
 			{
-				case (int)TransferRequestMode.PickUp:
+				case (int)Enums.TransferRequestMode.PickUp:
 					{
-						if (this.PickUpButton != null)
+						if (this.pickUpButton != null)
 						{
-							this.PickUpButton.Enabled = false;
+							this.pickUpButton.Enabled = false;
 						}
 						break;
 					}
-				case (int)TransferRequestMode.Destination:
+				case (int)Enums.TransferRequestMode.Destination:
 					{
-						if (this.DestinationButton != null)
+						if (this.destinationButton != null)
 						{
-							this.DestinationButton.Enabled = false;
+							this.destinationButton.Enabled = false;
 						}
 						break;
 					}
-				case (int)TransferRequestMode.RequestTransfer:
+				case (int)Enums.TransferRequestMode.RequestTransfer:
 					{
-						if (this.SubmitTransferRequestButton != null)
+						if (this.submitTransferRequestButton != null)
 						{
-							this.SubmitTransferRequestButton.Enabled = false;
+							this.submitTransferRequestButton.Enabled = false;
 						}
 						break;
 					}
@@ -159,88 +167,88 @@ namespace Hotel.Droid.Adapters
 		{
 			switch (mode)
 			{
-				case (int)TransferRequestMode.PickUp:
+				case (int)Enums.TransferRequestMode.PickUp:
 					{
-						if (this.PickUpButton != null)
+						if (this.pickUpButton != null)
 						{
-							this.PickUpButton.Enabled = true;
+							this.pickUpButton.Enabled = true;
 						}
 						break;
 					}
-				case (int)TransferRequestMode.Destination:
+				case (int)Enums.TransferRequestMode.Destination:
 					{
-						if (this.DestinationButton != null)
+						if (this.destinationButton != null)
 						{
-							this.DestinationButton.Enabled = true;
+							this.destinationButton.Enabled = true;
 						}
 						break;
 					}
-				case (int)TransferRequestMode.RequestTransfer:
+				case (int)Enums.TransferRequestMode.RequestTransfer:
 					{
-						if (this.SubmitTransferRequestButton != null)
+						if (this.submitTransferRequestButton != null)
 						{
-							this.SubmitTransferRequestButton.Enabled = true;
+							this.submitTransferRequestButton.Enabled = true;
 						}
 						break;
 					}
 			}
 		}
 
-		public void DisableProrgessBar(int mode)
+		public void DisableProgressBar(int mode)
 		{
 			switch (mode)
 			{
-				case (int)TransferRequestMode.PickUp:
+				case (int)Enums.TransferRequestMode.PickUp:
 					{
-						if (this.PickUpProgressBar != null)
+						if (this.pickUpProgressBar != null)
 						{
-							this.PickUpProgressBar.Visibility = ViewStates.Invisible;
+							this.pickUpProgressBar.Visibility = ViewStates.Invisible;
 						}
 						break;
 					}
-				case (int)TransferRequestMode.Destination:
+				case (int)Enums.TransferRequestMode.Destination:
 					{
-						if (this.DestinationProgressBar != null)
+						if (this.destinationProgressBar != null)
 						{
-							this.DestinationProgressBar.Visibility = ViewStates.Invisible;
+							this.destinationProgressBar.Visibility = ViewStates.Invisible;
 						}
 						break;
 					}
-				case (int)TransferRequestMode.RequestTransfer:
+				case (int)Enums.TransferRequestMode.RequestTransfer:
 					{
-						if (this.SubmitProgressBar != null)
+						if (this.submitProgressBar != null)
 						{
-							this.SubmitProgressBar.Visibility = ViewStates.Invisible;
+							this.submitProgressBar.Visibility = ViewStates.Invisible;
 						}
 						break;
 					}
 			}
 		}
-		public void EnableProrgessBar(int mode)
+		public void EnableProgressBar(int mode)
 		{
 			switch (mode)
 			{
-				case (int)TransferRequestMode.PickUp:
+				case (int)Enums.TransferRequestMode.PickUp:
 					{
-						if (this.PickUpProgressBar != null)
+						if (this.pickUpProgressBar != null)
 						{
-							this.PickUpProgressBar.Visibility = ViewStates.Visible;
+							this.pickUpProgressBar.Visibility = ViewStates.Visible;
 						}
 						break;
 					}
-				case (int)TransferRequestMode.Destination:
+				case (int)Enums.TransferRequestMode.Destination:
 					{
-						if (this.DestinationProgressBar != null)
+						if (this.destinationProgressBar != null)
 						{
-							this.DestinationProgressBar.Visibility = ViewStates.Visible;
+							this.destinationProgressBar.Visibility = ViewStates.Visible;
 						}
 						break;
 					}
-				case (int)TransferRequestMode.RequestTransfer:
+				case (int)Enums.TransferRequestMode.RequestTransfer:
 					{
-						if (this.SubmitProgressBar != null)
+						if (this.submitProgressBar != null)
 						{
-							this.SubmitProgressBar.Visibility = ViewStates.Visible;
+							this.submitProgressBar.Visibility = ViewStates.Visible;
 						}
 						break;
 					}
@@ -251,37 +259,37 @@ namespace Hotel.Droid.Adapters
 		{
 			switch (mode)
 			{
-				case (int)TransferRequestMode.PickUp:
+				case (int)Enums.TransferRequestMode.PickUp:
 					{
-						if (this.PickUpTextView != null)
+						if (this.pickUpTextView != null)
 						{
-							this.PickUpTextView.Text = text;
+							this.pickUpTextView.Text = text;
 						}
 						break;
 					}
-				case (int)TransferRequestMode.Destination:
+				case (int)Enums.TransferRequestMode.Destination:
 					{
-						if (this.DestinationTextView != null)
+						if (this.destinationTextView != null)
 						{
-							this.DestinationTextView.Text = text;
+							this.destinationTextView.Text = text;
 						}
 						break;
 					}
-				case (int)TransferRequestMode.RequestTransfer:
+				case (int)Enums.TransferRequestMode.RequestTransfer:
 					{
-						if (this.SubmitPickUpTextView != null)
+						if (this.submitPickUpTextView != null)
 						{
-							this.SubmitPickUpTextView.Text = text;
+							this.submitPickUpTextView.Text = text;
 						}
 
-						if (this.SubmitDestinationTextView != null)
+						if (this.submitDestinationTextView != null)
 						{
-							this.SubmitDestinationTextView.Text = text2;
+							this.submitDestinationTextView.Text = text2;
 						}
 
-						if (this.SubmitTransferRequestCostTextView != null)
+						if (this.submitTransferRequestCostTextView != null)
 						{
-							this.SubmitTransferRequestCostTextView.Text = text3;
+							this.submitTransferRequestCostTextView.Text = text3;
 						}
 						break;
 					}

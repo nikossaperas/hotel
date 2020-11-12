@@ -14,12 +14,12 @@ namespace Hotel.Droid.Adapters
 {
 	public class RequestedServicesAdapter : RecyclerView.Adapter
 	{
-		private RequestedServiceItemClickListener RequestedServiceItemClickListener;
-		private List<IRequestModel> RequestedServices;
+		private RequestedServiceItemClickListener requestedServiceItemClickListener;
+		private List<IRequestModel> requestedServices;
 
 		public RequestedServicesAdapter(List<IRequestModel> requestedServices)
 		{
-			this.RequestedServices = requestedServices;
+			this.requestedServices = requestedServices;
 		}
 
 		public RequestedServicesAdapter()
@@ -31,32 +31,32 @@ namespace Hotel.Droid.Adapters
 		{
 		}
 
-		public void SetRequestedServiceItemItemClickListener(RequestedServiceItemClickListener requestedServiceItemClickListener)
+		public void SetRequestedServiceItemItemClickListener(RequestedServiceItemClickListener clickListener)
 		{
-			this.RequestedServiceItemClickListener = requestedServiceItemClickListener;
+			this.requestedServiceItemClickListener = clickListener;
 		}
 
-		public override int ItemCount => this.RequestedServices.Count;
+		public override int ItemCount => this.requestedServices.Count;
 
-		public void SetModel(List<IRequestModel> requestedServices)
+		public void SetModel(List<IRequestModel> services)
 		{
-			this.RequestedServices = requestedServices;
+			this.requestedServices = services;
 		}
 
 		public List<IRequestModel> GetModel()
 		{
-			return RequestedServices;
+			return requestedServices;
 		}
 
 		public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
 		{
-			IRequestModel modelItem = this.RequestedServices[position];
+			IRequestModel modelItem = this.requestedServices[position];
 			RequestedServicesViewHolder itemHolder = holder as RequestedServicesViewHolder;
 
 			if (itemHolder == null)
 				return;
 
-			itemHolder.SetItemClickListener(this.RequestedServiceItemClickListener);
+			itemHolder.SetItemClickListener(this.requestedServiceItemClickListener);
 			itemHolder.BindSubscriptions();
 
 			switch (modelItem)
@@ -163,12 +163,12 @@ namespace Hotel.Droid.Adapters
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.acondeandrequest);
 						break;
 					}
-				case WineCoctailRequest wineCoctailRequest:
+				case WineCoctailRequest wineCocktailRequest:
 					{
-						itemHolder.TextViewTitle.Text = "Wine-Coctail Request";
-						itemHolder.TextViewStatus.Text = "Status: " + wineCoctailRequest.Status.GetDisplayText();
-						itemHolder.TextViewRequestedOn.Text = "Requested on: " + DroidUtils.GetDateFromUnixTimeMilliseconds(wineCoctailRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
-						itemHolder.TextViewData.Text = wineCoctailRequest.ActionData;
+						itemHolder.TextViewTitle.Text = "Wine-Cocktail Request";
+						itemHolder.TextViewStatus.Text = "Status: " + wineCocktailRequest.Status.GetDisplayText();
+						itemHolder.TextViewRequestedOn.Text = "Requested on: " + DroidUtils.GetDateFromUnixTimeMilliseconds(wineCocktailRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
+						itemHolder.TextViewData.Text = wineCocktailRequest.ActionData;
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
 						itemHolder.TextViewTotal.Text = string.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.cocktailrequest);
@@ -201,7 +201,7 @@ namespace Hotel.Droid.Adapters
 
 		public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int viewType)
 		{
-			View itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
+			View itemView = LayoutInflater.From(parent.Context)?.Inflate(viewType, parent, false);
 			return new RequestedServicesViewHolder(itemView);
 		}
 
@@ -218,8 +218,8 @@ namespace Hotel.Droid.Adapters
 
 		protected override void Dispose(bool disposing)
 		{
-			this.RequestedServices = null;
-			this.RequestedServiceItemClickListener = null;
+			this.requestedServices = null;
+			this.requestedServiceItemClickListener = null;
 			base.Dispose(disposing);
 		}
 	}

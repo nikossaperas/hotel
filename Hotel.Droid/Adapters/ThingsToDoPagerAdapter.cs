@@ -1,0 +1,48 @@
+﻿using System.Collections.Generic;
+using System.Linq;
+using Android.Support.V4.App;
+using Android.Views;
+
+namespace Hotel.Droid.Adapters
+{
+	public class ThingsToDoPagerAdapter : FragmentStatePagerAdapter
+	{
+		private List<Fragment> fragments;
+		private Dictionary<int, Fragment> registeredFragments;
+
+		public ThingsToDoPagerAdapter(FragmentManager fragmentManager, List<Fragment> fragments) : base(fragmentManager)
+		{
+			this.fragments = fragments;
+			this.registeredFragments = new Dictionary<int, Fragment>();
+		}
+
+		public override int Count => this.fragments.Count;
+
+		public override Fragment GetItem(int position)
+		{
+			return this.fragments.ElementAt(position);
+		}
+
+		public override Java.Lang.Object InstantiateItem(ViewGroup container, int position)
+		{
+			Fragment fragment = (Fragment)base.InstantiateItem(container, position);
+			this.registeredFragments.Add(position, fragment);
+			return fragment;
+		}
+
+		public override void DestroyItem(ViewGroup container, int position, Java.Lang.Object @object)
+		{
+			this.registeredFragments.Remove(position);
+			base.DestroyItem(container, position, @object);
+		}
+
+		public Fragment GetRegisteredFragment(int position)
+		{
+			if (this.registeredFragments.ContainsKey(position))
+			{
+				return this.registeredFragments[position];
+			}
+			return null;
+		}
+	}
+}

@@ -9,23 +9,24 @@ using Framework.Common;
 using Framework.Helpers;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.ViewHolders;
+using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.Droid.Adapters
 {
     public class GalleryAdapter : RecyclerView.Adapter
     {
-        private List<string> Images;
+        private List<string> images;
 
         public GalleryAdapter(List<string> images)
         {
-            this.Images = images;
+            this.images = images;
         }
 
-        public override int ItemCount => this.Images.Count;
+        public override int ItemCount => this.images.Count;
 
         public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
         {
-            string imageName = this.Images[position];
+            string imageName = this.images[position];
 
             if (holder is GalleryViewHolder galleryViewHolder)
             {
@@ -36,7 +37,7 @@ namespace Hotel.Droid.Adapters
 
                 galleryViewHolder.Image.SetImageDrawable(null);
 
-                _ = Task.Run(async () =>
+                Task.Run(async () =>
                 {
                     try
                     {
@@ -48,9 +49,9 @@ namespace Hotel.Droid.Adapters
                             .FadeAnimation(true)
                             .IntoAsync(galleryViewHolder.Image);
                     }
-                    catch (Exception)
+                    catch (Exception ex)
                     {
-
+                        Crashes.TrackError(ex);
                     }
                 });
             }
@@ -58,7 +59,7 @@ namespace Hotel.Droid.Adapters
 
         public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int viewType)
         {
-            View itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
+            View itemView = LayoutInflater.From(parent.Context)?.Inflate(viewType, parent, false);
             return new GalleryViewHolder(itemView);
         }
 

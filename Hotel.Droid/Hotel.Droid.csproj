@@ -104,14 +104,14 @@
     <Compile Include="Adapters\CarouselAdapter.cs" />
     <Compile Include="Adapters\GalleryAdapter.cs" />
     <Compile Include="Adapters\InfoItemsAdapter.cs" />
-    <Compile Include="Adapters\MainFragmentPagerAdapter.cs" />
+    <Compile Include="Adapters\ThingsToDoPagerAdapter.cs" />
     <Compile Include="Adapters\MealRequestBasketAdapter.cs" />
     <Compile Include="Adapters\MealRequestItemsAdapter.cs" />
     <Compile Include="Adapters\MealRequestsMonitorItemsAdapter.cs" />
     <Compile Include="Adapters\MealRequestsMonitorMenuAdapter.cs" />
     <Compile Include="Adapters\NotificationsAdapter.cs" />
     <Compile Include="Adapters\RequestedServicesAdapter.cs" />
-    <Compile Include="Adapters\SleepingArrangmentsAdapter.cs" />
+    <Compile Include="Adapters\SleepingArrangementsAdapter.cs" />
     <Compile Include="Adapters\TransferRequestPagerAdapter.cs" />
     <Compile Include="Adapters\TransferRequestsMonitorItemsAdapter.cs" />
     <Compile Include="CustomViews\BasicServiceDialogFragment.cs" />

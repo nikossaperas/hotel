@@ -11,48 +11,49 @@ using Newtonsoft.Json;
 
 namespace Hotel.Droid.Adapters
 {
-	public class SleepingArrangmentsAdapter : RecyclerView.Adapter
+	public class SleepingArrangementsAdapter : RecyclerView.Adapter
 	{
-		private List<FlatAmenity> Amentities;
+		private List<FlatAmenity> amenities;
 
-		public SleepingArrangmentsAdapter(string houseJson)
+		public SleepingArrangementsAdapter(string houseJson)
 		{
 			House house = JsonConvert.DeserializeObject<House>(houseJson);
-			this.Amentities = ConvertToFlatAmentities(house.SleepigArrangments);
+			this.amenities = ConvertToFlatAmenities(house.SleepigArrangments);
 		}
 
-		public SleepingArrangmentsAdapter()
+		public SleepingArrangementsAdapter()
 		{
 
 		}
 
-		public SleepingArrangmentsAdapter(IntPtr javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
+		public SleepingArrangementsAdapter(IntPtr javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
 		{
 		}
 
 
-		public override int ItemCount => Amentities.Count();
+		public override int ItemCount => amenities.Count();
 
 		public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
 		{
-			FlatAmenity amentity = this.Amentities[position];
+			FlatAmenity amenity = this.amenities[position];
 
-			SleepingArrangementsViewHolder sleepingArrangementsViewHolder = holder as SleepingArrangementsViewHolder;
+			if (!(holder is SleepingArrangementsViewHolder sleepingArrangementsViewHolder))
+				return;
 
-			sleepingArrangementsViewHolder.Title.Text = amentity.Title;
-			sleepingArrangementsViewHolder.Text.Text = amentity.Text;
+			sleepingArrangementsViewHolder.Title.Text = amenity.Title;
+			sleepingArrangementsViewHolder.Text.Text = amenity.Text;
 
 			//Set the first image
-			if (amentity.Text.Contains("double"))
+			if (amenity.Text.Contains("double"))
 			{
 				sleepingArrangementsViewHolder.Image.SetImageResource(Resource.Drawable.doublebed);
 			}
-			if (amentity.Text.Contains("sofa") || amentity.Text.Contains("single"))
+			if (amenity.Text.Contains("sofa") || amenity.Text.Contains("single"))
 			{
 				sleepingArrangementsViewHolder.Image.SetImageResource(Resource.Drawable.singlebed);
 			}
-			//Set the second iamge
-			if (amentity.Text.Contains("mattress"))
+			//Set the second image
+			if (amenity.Text.Contains("mattress"))
 			{
 				sleepingArrangementsViewHolder.Image2.Visibility = ViewStates.Visible;
 				sleepingArrangementsViewHolder.Image2.SetImageResource(Resource.Drawable.mattress);
@@ -65,7 +66,7 @@ namespace Hotel.Droid.Adapters
 
 		public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int viewType)
 		{
-			View itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
+			View itemView = LayoutInflater.From(parent.Context)?.Inflate(viewType, parent, false);
 			return new SleepingArrangementsViewHolder(itemView);
 		}
 
@@ -74,20 +75,20 @@ namespace Hotel.Droid.Adapters
 			return Resource.Layout.holder_sleeping_arrangement;
 		}
 
-		private List<FlatAmenity> ConvertToFlatAmentities(Ammentities ammentities)
+		private List<FlatAmenity> ConvertToFlatAmenities(Ammentities allAmenities)
 		{
-			List<FlatAmenity> flatAmetnties = new List<FlatAmenity>();
+			List<FlatAmenity> flatAmenities = new List<FlatAmenity>();
 
-			foreach (Group group in ammentities.Groups)
+			foreach (Group group in allAmenities.Groups)
 			{
 				foreach (Section section in group.Sections)
 				{
 					string title = string.IsNullOrEmpty(section.Title) ? group.Title : section.Title;
 
-					flatAmetnties.Add(new FlatAmenity { Title = title, Text = section.Text, Type = FlatAmenityType.GroupItem });
+					flatAmenities.Add(new FlatAmenity { Title = title, Text = section.Text, Type = FlatAmenityType.GroupItem });
 				}
 			}
-			return flatAmetnties;
+			return flatAmenities;
 		}
 	}
 }

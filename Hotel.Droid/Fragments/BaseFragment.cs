@@ -190,7 +190,7 @@ namespace Hotel.Droid.Fragments
 			if (sleepingRecyclerView != null)
 			{
 				sleepingRecyclerView.SetLayoutManager(new LinearLayoutManager(this.Activity, LinearLayoutManager.Vertical, false));
-				sleepingRecyclerView.SetAdapter(new SleepingArrangmentsAdapter(JsonConvert.SerializeObject(this.HouseModel)));
+				sleepingRecyclerView.SetAdapter(new SleepingArrangementsAdapter(JsonConvert.SerializeObject(this.HouseModel)));
 			}
 		}
 

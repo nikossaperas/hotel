@@ -10,6 +10,7 @@ using Framework.Helpers;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.Listeners;
 using Hotel.Droid.ViewHolders;
+using Microsoft.AppCenter.Crashes;
 using Notification = Framework.Models.Notification;
 
 namespace Hotel.Droid.Adapters
@@ -73,9 +74,9 @@ namespace Hotel.Droid.Adapters
                             .FadeAnimation(true)
                             .IntoAsync(notificationHolder.Image);
                     }
-                    catch (Exception)
+                    catch (Exception ex)
                     {
-
+                        Crashes.TrackError(ex);
                     }
                 });
                 notificationHolder.Title.Text = notification.Title;
@@ -84,7 +85,7 @@ namespace Hotel.Droid.Adapters
 
         public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int viewType)
         {
-            View itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
+            View itemView = LayoutInflater.From(parent.Context)?.Inflate(viewType, parent, false);
             return new NotificationViewHolder(itemView);
         }
 
@@ -97,7 +98,7 @@ namespace Hotel.Droid.Adapters
         {
             if (holder is NotificationViewHolder notificationHolder)
             {
-                notificationHolder?.Image.SetImageDrawable(null);
+                notificationHolder.Image.SetImageDrawable(null);
                 notificationHolder.DisposeSubscriptions();
             }
 

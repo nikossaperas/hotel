@@ -209,13 +209,13 @@ namespace Hotel.Droid.Fragments
 		private void EnableProgressBar()
 		{
 			TransferRequestPagerAdapter adapter = viewPager.Adapter as TransferRequestPagerAdapter;
-			adapter?.EnableProrgessBar((int)this.currentMode);
+			adapter?.EnableProgressBar((int)this.currentMode);
 		}
 
 		private void DisableProgressBar()
 		{
 			TransferRequestPagerAdapter adapter = viewPager.Adapter as TransferRequestPagerAdapter;
-			adapter?.DisableProrgessBar((int)this.currentMode);
+			adapter?.DisableProgressBar((int)this.currentMode);
 		}
 
 		private void DisableButton()

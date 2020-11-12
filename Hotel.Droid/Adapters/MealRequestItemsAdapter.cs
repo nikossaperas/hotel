@@ -94,17 +94,17 @@ namespace Hotel.Droid.Adapters
             {
                 case Resource.Layout.holder_meal_request_header_item:
                     {
-                        View headerView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
+                        View headerView = LayoutInflater.From(parent.Context)?.Inflate(viewType, parent, false);
                         return new MealRequestHeaderViewHolder(headerView);
                     }
                 case Resource.Layout.holder_meal_request_category_item:
                     {
-                        View itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
+                        View itemView = LayoutInflater.From(parent.Context)?.Inflate(viewType, parent, false);
                         return new MealRequestCategoryItemViewHolder(itemView);
                     }
                 case Resource.Layout.holder_meal_request_item:
                     {
-                        View itemView = LayoutInflater.From(parent.Context).Inflate(viewType, parent, false);
+                        View itemView = LayoutInflater.From(parent.Context)?.Inflate(viewType, parent, false);
                         return new MealRequestItemViewHolder(itemView, this.ItemClickListener);
                     }
                 default:
