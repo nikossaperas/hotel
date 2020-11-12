@@ -24,25 +24,24 @@ using Hotel.Droid.Factories;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.ViewHolders;
 using Object = Java.Lang.Object;
+using Framework.Helpers;
+using Hotel.Droid.Listeners;
 
 namespace Hotel.Droid.Fragments
 {
 	public class MealRequestMonitorRequestsFragment : Android.Support.V4.App.Fragment
 	{
-		private RecyclerView MealRequestsItemsRecycler;
-		private Query FirebaseMealRequestsQuery;
-		private IChildEventListener FirebaseMealRequestsChildEventListener;
-		private IValueEventListener FirebaseCountMealRequestsEventListener;
-		private Android.Support.V4.App.DialogFragment MealRequestMonitorDialog;
-		private TextView NoItemsTextView;
-		private ProgressBar MealRequestsProgress;
-		private bool IsInDetailsMode = false;
+		private RecyclerView mealRequestsItemsRecycler;
+		private Query firebaseMealRequestsQuery;
+		private IChildEventListener firebaseMealRequestsChildEventListener;
+		private IValueEventListener firebaseCountMealRequestsEventListener;
+		private Android.Support.V4.App.DialogFragment mealRequestMonitorDialog;
+		private TextView noItemsTextView;
+		private ProgressBar mealRequestsProgress;
+		private bool isInDetailsMode;
 		private MarginItemDecoration itemDecoration;
-
-		private FloatingActionButton DetailsFab { get; set; }
-
+		private FloatingActionButton detailsFab;
 		private ISimpleAudioPlayer SimpleAudioPlayer;
-
 		private long MonitorLoadTime;
 
 		public MealRequestMonitorRequestsFragment()
@@ -57,11 +56,11 @@ namespace Hotel.Droid.Fragments
 
 		public void HandleDetailsClick()
 		{
-			this.IsInDetailsMode = !this.IsInDetailsMode;
+			this.isInDetailsMode = !this.isInDetailsMode;
 
 			Init();
 
-			this.DetailsFab.BackgroundTintList = this.IsInDetailsMode ?
+			this.detailsFab.BackgroundTintList = this.isInDetailsMode ?
 				new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { Android.Graphics.Color.DarkGreen, Android.Graphics.Color.DarkGreen, Android.Graphics.Color.DarkGreen, Android.Graphics.Color.DarkGreen }) :
 				new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor() });
 		}
@@ -75,8 +74,8 @@ namespace Hotel.Droid.Fragments
 				if (SimpleAudioPlayer == null)
 				{
 					SimpleAudioPlayer = CrossSimpleAudioPlayer.CreateSimpleAudioPlayer();
-					Stream beepStream = GetType().Assembly.GetManifestResourceStream("IlianthosHouses.Resources.beep.mp3");
-					bool isSuccess = SimpleAudioPlayer.Load(beepStream);
+					Stream beepStream = GetType().Assembly.GetManifestResourceStream("com.realtimemechanics.hotel.droid.Resources.beep.mp3");
+					SimpleAudioPlayer.Load(beepStream);
 				}
 			}
 			catch (Exception ex)
@@ -84,63 +83,62 @@ namespace Hotel.Droid.Fragments
 				Crashes.TrackError(ex);
 			}
 
-			this.MealRequestsItemsRecycler = this.View.FindViewById<RecyclerView>(Resource.Id.meal_requests_monitor_recyclerView);
-			this.MealRequestsItemsRecycler.SetLayoutManager(new LinearLayoutManager(this.Activity, LinearLayoutManager.Vertical, false));
+			this.mealRequestsItemsRecycler = this.View.FindViewById<RecyclerView>(Resource.Id.meal_requests_monitor_recyclerView);
+			this.mealRequestsProgress = this.View.FindViewById<ProgressBar>(Resource.Id.meal_requests_monitor_progress);
+			this.noItemsTextView = this.View.FindViewById<TextView>(Resource.Id.meal_requests_monitor_no_items_text);
+			this.detailsFab = this.View.FindViewById<FloatingActionButton>(Resource.Id.meal_requests_monitor_details_fab);
+
+			if (this.mealRequestsItemsRecycler == null || this.mealRequestsProgress == null ||
+				this.noItemsTextView == null || this.detailsFab == null)
+				return;
+
+			this.mealRequestsItemsRecycler.SetLayoutManager(new LinearLayoutManager(this.Activity, LinearLayoutManager.Vertical, false));
 
 			if (this.itemDecoration != null)
-				this.MealRequestsItemsRecycler.RemoveItemDecoration(this.itemDecoration);
+				this.mealRequestsItemsRecycler.RemoveItemDecoration(this.itemDecoration);
 
 			this.itemDecoration = new MarginItemDecoration((int)Resources.GetDimension(Resource.Dimension.recycler_items_space));
-			this.MealRequestsItemsRecycler.AddItemDecoration(itemDecoration);
+			this.mealRequestsItemsRecycler.AddItemDecoration(itemDecoration);
 
-			this.MealRequestsProgress = this.View.FindViewById<ProgressBar>(Resource.Id.meal_requests_monitor_progress);
-			this.NoItemsTextView = this.View.FindViewById<TextView>(Resource.Id.meal_requests_monitor_no_items_text);
-
-			this.DetailsFab = this.View.FindViewById<FloatingActionButton>(Resource.Id.meal_requests_monitor_details_fab);
-			this.DetailsFab.SetOnClickListener(new DetailsFabClickListener(this));
-			this.DetailsFab.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor() });
+			this.detailsFab.SetOnClickListener(new DetailsFabClickListener(this));
+			this.detailsFab.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor() });
 
 			//Show loader
-			this.MealRequestsProgress.Visibility = ViewStates.Visible;
+			this.mealRequestsProgress.Visibility = ViewStates.Visible;
 
-			this.MealRequestsItemsRecycler.SetAdapter(new MealRequestsMonitorItemsAdapter(new List<MealRequest>(), new MealRequestMonitorItemClickListener(this.MealRequestsItemsRecycler, this), this.IsInDetailsMode));
+			this.mealRequestsItemsRecycler.SetAdapter(new MealRequestsMonitorItemsAdapter(new List<MealRequest>(), new MealRequestMonitorItemClickListener(this.mealRequestsItemsRecycler, this), this.isInDetailsMode));
 
 			//Connect to Firebase and get the models!
-			if (FirebaseMealRequestsChildEventListener != null)
-			{
-				FirebaseMealRequestsQuery?.RemoveEventListener(FirebaseMealRequestsChildEventListener);
-			}
+			if (firebaseMealRequestsChildEventListener != null)
+				firebaseMealRequestsQuery?.RemoveEventListener(firebaseMealRequestsChildEventListener);
 
-			if (FirebaseCountMealRequestsEventListener != null)
-			{
-				FirebaseMealRequestsQuery?.RemoveEventListener(FirebaseCountMealRequestsEventListener);
-			}
 
-			if (FirebaseMealRequestsQuery == null)
-			{
-				FirebaseMealRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference("MealRequests").OrderByChild("RequestTime");
-			}
+			if (firebaseCountMealRequestsEventListener != null)
+				firebaseMealRequestsQuery?.RemoveEventListener(firebaseCountMealRequestsEventListener);
 
-			FirebaseMealRequestsChildEventListener = new FirebaseMealRequestChildEventListener(this);
+			if (firebaseMealRequestsQuery == null)
+				firebaseMealRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.RoomServices.Meal)).OrderByChild("RequestTime");
 
-			FirebaseMealRequestsQuery.AddChildEventListener(FirebaseMealRequestsChildEventListener);
+			firebaseMealRequestsChildEventListener = new FirebaseMealRequestChildEventListener(this);
 
-			FirebaseCountMealRequestsEventListener = new FirebaseMealRequestCountEventListener(this);
+			firebaseMealRequestsQuery.AddChildEventListener(firebaseMealRequestsChildEventListener);
 
-			FirebaseMealRequestsQuery.AddListenerForSingleValueEvent(FirebaseCountMealRequestsEventListener);
+			firebaseCountMealRequestsEventListener = new FirebaseMealRequestCountEventListener(this);
+
+			firebaseMealRequestsQuery.AddListenerForSingleValueEvent(firebaseCountMealRequestsEventListener);
 		}
 
 		public void HandleMealRequestAdded(MealRequest addedItem)
 		{
-			if (this.MealRequestsItemsRecycler.GetAdapter() is MealRequestsMonitorItemsAdapter mealRequestsMonitorAdapter)
+			if (this.mealRequestsItemsRecycler.GetAdapter() is MealRequestsMonitorItemsAdapter mealRequestsMonitorAdapter)
 			{
-				if (this.IsInDetailsMode)
+				if (this.isInDetailsMode)
 				{
 					mealRequestsMonitorAdapter.InsertModelItemOnTop(addedItem);
 
 					mealRequestsMonitorAdapter.NotifyItemInserted(0);
 
-					this.MealRequestsItemsRecycler.SmoothScrollToPosition(0);
+					this.mealRequestsItemsRecycler.SmoothScrollToPosition(0);
 				}
 				else
 				{
@@ -152,7 +150,7 @@ namespace Hotel.Droid.Fragments
 
 						mealRequestsMonitorAdapter.NotifyItemInserted(0);
 
-						this.MealRequestsItemsRecycler.SmoothScrollToPosition(0);
+						this.mealRequestsItemsRecycler.SmoothScrollToPosition(0);
 
 						if (addedItem.RequestTime > MonitorLoadTime)
 						{
@@ -165,18 +163,18 @@ namespace Hotel.Droid.Fragments
 				if (mealRequestsMonitorAdapter.GetModel().Count > 0)
 				{
 					//Hide no items msg
-					this.NoItemsTextView.Visibility = ViewStates.Gone;
+					this.noItemsTextView.Visibility = ViewStates.Gone;
 				}
 			}
 		}
 
 		public void HandleMealRequestChanged(MealRequest updatedItem)
 		{
-			if (this.MealRequestsItemsRecycler.GetAdapter() is MealRequestsMonitorItemsAdapter mealRequestsMonitorAdapter)
+			if (this.mealRequestsItemsRecycler.GetAdapter() is MealRequestsMonitorItemsAdapter mealRequestsMonitorAdapter)
 			{
-				MealRequest oldItem = mealRequestsMonitorAdapter?.GetModel().FirstOrDefault(m => m.Key == updatedItem.Key);
+				MealRequest oldItem = mealRequestsMonitorAdapter.GetModel().FirstOrDefault(m => m.Key == updatedItem.Key);
 
-				if (this.IsInDetailsMode)
+				if (this.isInDetailsMode)
 				{
 					int oldItemIndex = mealRequestsMonitorAdapter.GetModel().IndexOf(oldItem);
 					if (oldItemIndex != -1)
@@ -216,14 +214,14 @@ namespace Hotel.Droid.Fragments
 				if (mealRequestsMonitorAdapter.GetModel().Count == 0)
 				{
 					//Show no items msg
-					this.NoItemsTextView.Visibility = ViewStates.Visible;
+					this.noItemsTextView.Visibility = ViewStates.Visible;
 				}
 			}
 		}
 
 		public void HandleMealRequestRemoved(string removedItemKey)
 		{
-			if (this.MealRequestsItemsRecycler.GetAdapter() is MealRequestsMonitorItemsAdapter mealRequestsMonitorAdapter)
+			if (this.mealRequestsItemsRecycler.GetAdapter() is MealRequestsMonitorItemsAdapter mealRequestsMonitorAdapter)
 			{
 				MealRequest oldItem = mealRequestsMonitorAdapter.GetModel().FirstOrDefault(m => m.Key == removedItemKey);
 
@@ -237,7 +235,7 @@ namespace Hotel.Droid.Fragments
 				if (mealRequestsMonitorAdapter.GetModel().Count == 0)
 				{
 					//Show no items msg
-					this.NoItemsTextView.Visibility = ViewStates.Visible;
+					this.noItemsTextView.Visibility = ViewStates.Visible;
 				}
 			}
 		}
@@ -246,7 +244,7 @@ namespace Hotel.Droid.Fragments
 		{
 			int modelsCount = default(int);
 
-			if (this.IsInDetailsMode)
+			if (this.isInDetailsMode)
 			{
 				modelsCount = models.Count;
 			}
@@ -261,18 +259,18 @@ namespace Hotel.Droid.Fragments
 			if (modelsCount == 0)
 			{
 				//Hide the loader				
-				this.MealRequestsProgress.Visibility = ViewStates.Gone;
+				this.mealRequestsProgress.Visibility = ViewStates.Gone;
 
 				//Show no items msg
-				this.NoItemsTextView.Visibility = ViewStates.Visible;
+				this.noItemsTextView.Visibility = ViewStates.Visible;
 			}
 			else
 			{
 				//Hide the loader
-				this.MealRequestsProgress.Visibility = ViewStates.Gone;
+				this.mealRequestsProgress.Visibility = ViewStates.Gone;
 
 				//Hide no items msg
-				this.NoItemsTextView.Visibility = ViewStates.Gone;
+				this.noItemsTextView.Visibility = ViewStates.Gone;
 			}
 		}
 
@@ -288,7 +286,7 @@ namespace Hotel.Droid.Fragments
 
 		public void HandleButtonClickResponse(string key, bool failed)
 		{
-			MealRequestsMonitorItemsAdapter adapter = this.MealRequestsItemsRecycler.GetAdapter() as MealRequestsMonitorItemsAdapter;
+			MealRequestsMonitorItemsAdapter adapter = this.mealRequestsItemsRecycler.GetAdapter() as MealRequestsMonitorItemsAdapter;
 			if (adapter == null)
 				return;
 
@@ -302,13 +300,13 @@ namespace Hotel.Droid.Fragments
 					if (itemIndex == -1)
 						return;
 
-					if (this.MealRequestsItemsRecycler.FindViewHolderForAdapterPosition(itemIndex) is MealRequestsMonitorItemViewHolder holder)
+					if (this.mealRequestsItemsRecycler.FindViewHolderForAdapterPosition(itemIndex) is MealRequestsMonitorItemViewHolder holder)
 					{
 						holder.ButtonA.Enabled = true;
 						holder.ButtonB.Enabled = true;
 						holder.ProgressBarForButtonA.Visibility = ViewStates.Gone;
 						holder.ProgressBarForButtonB.Visibility = ViewStates.Gone;
-						UIHelper.ShowSnackBar(this.Activity, "An error occured. Please try again", Snackbar.LengthLong);
+						UIHelper.ShowSnackBar(this.Activity, GetString(Resource.String.general_error), Snackbar.LengthLong);
 					}
 				}
 			}
@@ -322,7 +320,7 @@ namespace Hotel.Droid.Fragments
 					if (itemIndex == -1)
 						return;
 
-					if (this.MealRequestsItemsRecycler.FindViewHolderForAdapterPosition(itemIndex) is
+					if (this.mealRequestsItemsRecycler.FindViewHolderForAdapterPosition(itemIndex) is
 						MealRequestsMonitorItemViewHolder holder)
 					{
 						holder.ProgressBarForButtonA.Visibility = ViewStates.Gone;
@@ -352,7 +350,7 @@ namespace Hotel.Droid.Fragments
 			}
 			else
 			{
-				MealRequestsMonitorItemsAdapter adapter = this.MealRequestsItemsRecycler.GetAdapter() as MealRequestsMonitorItemsAdapter;
+				MealRequestsMonitorItemsAdapter adapter = this.mealRequestsItemsRecycler.GetAdapter() as MealRequestsMonitorItemsAdapter;
 				if (adapter == null)
 					return;
 
@@ -364,7 +362,7 @@ namespace Hotel.Droid.Fragments
 					if (itemIndex == -1)
 						return;
 
-					if (this.MealRequestsItemsRecycler.FindViewHolderForAdapterPosition(itemIndex) is
+					if (this.mealRequestsItemsRecycler.FindViewHolderForAdapterPosition(itemIndex) is
 						MealRequestsMonitorItemViewHolder holder)
 					{
 						holder.ProgressBarForButtonA.Visibility = ViewStates.Gone;
@@ -376,39 +374,39 @@ namespace Hotel.Droid.Fragments
 
 		public void HandleButtonViewClick(string keyItemClicked)
 		{
-			MealRequestsMonitorItemsAdapter mealRequestsMonitorAdapter = this.MealRequestsItemsRecycler.GetAdapter() as MealRequestsMonitorItemsAdapter;
+			MealRequestsMonitorItemsAdapter mealRequestsMonitorAdapter = this.mealRequestsItemsRecycler.GetAdapter() as MealRequestsMonitorItemsAdapter;
 			MealRequest modelItem = mealRequestsMonitorAdapter?.GetModel()?.FirstOrDefault(m => m.Key == keyItemClicked);
 			if (modelItem != null)
 			{
-				this.MealRequestMonitorDialog?.Dismiss();
-				this.MealRequestMonitorDialog = new BasketDialogFragment(modelItem);
-				this.MealRequestMonitorDialog.Show(this.Activity.SupportFragmentManager, "basket_dialog");
+				this.mealRequestMonitorDialog?.Dismiss();
+				this.mealRequestMonitorDialog = new BasketDialogFragment(modelItem);
+				this.mealRequestMonitorDialog.Show(this.Activity.SupportFragmentManager, "basket_dialog");
 			}
 		}
 
 		public void DisposeSubscriptions()
 		{
-			if (FirebaseMealRequestsChildEventListener != null)
+			if (firebaseMealRequestsChildEventListener != null)
 			{
-				FirebaseMealRequestsQuery?.RemoveEventListener(FirebaseMealRequestsChildEventListener);
+				firebaseMealRequestsQuery?.RemoveEventListener(firebaseMealRequestsChildEventListener);
 			}
 
-			FirebaseMealRequestsChildEventListener = null;
+			firebaseMealRequestsChildEventListener = null;
 
-			if (FirebaseCountMealRequestsEventListener != null)
+			if (firebaseCountMealRequestsEventListener != null)
 			{
-				FirebaseMealRequestsQuery?.RemoveEventListener(FirebaseCountMealRequestsEventListener);
+				firebaseMealRequestsQuery?.RemoveEventListener(firebaseCountMealRequestsEventListener);
 			}
 
-			FirebaseCountMealRequestsEventListener = null;
+			firebaseCountMealRequestsEventListener = null;
 
-			FirebaseMealRequestsQuery = null;
+			firebaseMealRequestsQuery = null;
 
-			this.MealRequestMonitorDialog?.Dismiss();
-			this.MealRequestMonitorDialog = null;
+			this.mealRequestMonitorDialog?.Dismiss();
+			this.mealRequestMonitorDialog = null;
 
-			this.MealRequestsItemsRecycler?.SetLayoutManager(null);
-			this.MealRequestsItemsRecycler?.SetAdapter(null);
+			this.mealRequestsItemsRecycler?.SetLayoutManager(null);
+			this.mealRequestsItemsRecycler?.SetAdapter(null);
 
 			this.SimpleAudioPlayer?.Dispose();
 			this.SimpleAudioPlayer = null;
@@ -564,7 +562,7 @@ namespace Hotel.Droid.Fragments
 			}
 		}
 
-		private class FirebaseMealRequestCountEventListener : Java.Lang.Object, IValueEventListener
+		private class FirebaseMealRequestCountEventListener : Object, IValueEventListener
 		{
 			private WeakReference<MealRequestMonitorRequestsFragment> weekMealRequestMonitorRequestsFragment;
 
@@ -598,7 +596,7 @@ namespace Hotel.Droid.Fragments
 			}
 		}
 
-		private class DetailsFabClickListener : Java.Lang.Object, View.IOnClickListener
+		private class DetailsFabClickListener : Object, View.IOnClickListener
 		{
 			private WeakReference<MealRequestMonitorRequestsFragment> weakFragment;
 
@@ -628,7 +626,7 @@ namespace Hotel.Droid.Fragments
 				this.updateItemkey = key;
 			}
 
-			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
+			protected override Object DoInBackground(params Object[] @params)
 			{
 				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 
@@ -645,7 +643,7 @@ namespace Hotel.Droid.Fragments
 
 				string installationId = HotelApplication.Instance.InstallationId;
 
-				Task<HttpResponseMessage> updateStatusTask = httpClient.GetAsync($"https://www.IlianthosHouses.com/UpdateStatus/MealRequest/{this.updateItemkey}/{(int)this.newStatus}/{installationId}");
+				Task<HttpResponseMessage> updateStatusTask = httpClient.GetAsync(Urls.GetMealRequestStatusUpdateUrl(this.updateItemkey, ((int)this.newStatus).ToString(), installationId));
 
 				Func<Task> updateStatus = async () =>
 				{
@@ -668,60 +666,6 @@ namespace Hotel.Droid.Fragments
 			{
 				this.weakFragment.TryGetTarget(out MealRequestMonitorRequestsFragment fragment);
 				fragment?.HandleButtonClickResponse(this.updateItemkey, string.IsNullOrEmpty(this.resultResponse));
-			}
-		}
-	}
-
-	public class MealRequestMonitorItemClickListener
-	{
-		private WeakReference<RecyclerView> mealRequestMonitorRecycler;
-		private WeakReference<MealRequestMonitorRequestsFragment> mealRequestMonitorFragment;
-
-		public MealRequestMonitorItemClickListener(RecyclerView recycler, MealRequestMonitorRequestsFragment fragment)
-		{
-			this.mealRequestMonitorRecycler = new WeakReference<RecyclerView>(recycler);
-			this.mealRequestMonitorFragment = new WeakReference<MealRequestMonitorRequestsFragment>(fragment);
-		}
-
-		public void OnClick(View senderView, View itemView)
-		{
-			mealRequestMonitorRecycler.TryGetTarget(out RecyclerView recycler);
-			mealRequestMonitorFragment.TryGetTarget(out MealRequestMonitorRequestsFragment fragment);
-
-			if (recycler != null && fragment != null)
-			{
-				int itemPosition = recycler.GetChildAdapterPosition(itemView);
-				MealRequestsMonitorItemsAdapter adapter = recycler.GetAdapter() as MealRequestsMonitorItemsAdapter;
-				MealRequestsMonitorItemViewHolder holder = recycler.FindViewHolderForAdapterPosition(itemPosition) as MealRequestsMonitorItemViewHolder;
-
-				if (adapter != null && holder != null)
-				{
-					MealRequest mealRequestModelItem = adapter.GetModel().ElementAt(itemPosition);
-
-					//View Image Clicked
-					if (senderView.Id == Resource.Id.meal_request_monitor_item_image)
-					{
-						fragment.HandleButtonViewClick(mealRequestModelItem.Key);
-					}
-					//Button A Clicked
-					else if (senderView.Id == Resource.Id.meal_request_monitor_item_button_A)
-					{
-						holder.ButtonA.Enabled = false;
-						holder.ButtonB.Enabled = false;
-						holder.ErrorImage.Visibility = ViewStates.Gone;
-						holder.ProgressBarForButtonA.Visibility = ViewStates.Visible;
-						fragment.HandleButtonAClick(mealRequestModelItem.Key, mealRequestModelItem.Status);
-					}
-					//Button B Clicked
-					else if (senderView.Id == Resource.Id.meal_request_monitor_item_button_B)
-					{
-						holder.ButtonA.Enabled = false;
-						holder.ButtonB.Enabled = false;
-						holder.ErrorImage.Visibility = ViewStates.Gone;
-						holder.ProgressBarForButtonB.Visibility = ViewStates.Visible;
-						fragment.HandleButtonBClick(mealRequestModelItem.Key, mealRequestModelItem.Status);
-					}
-				}
 			}
 		}
 	}

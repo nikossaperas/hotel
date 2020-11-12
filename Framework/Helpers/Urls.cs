@@ -9,7 +9,13 @@
 
 		public static string GetTransferRequestStatusUpdateUrl(string updateItemKey,string newStatus,string installationId)
 		{
+			//TODO:This URL must be UpdateStatus/TransferRequest/...
 			return $"https://{Utils.ApplicationDomain}/UpdateStatus/{updateItemKey}/{newStatus}/{installationId}";
+		}
+
+		public static string GetMealRequestStatusUpdateUrl(string updateItemKey,string newStatus,string installationId)
+		{
+			return $"https://{Utils.ApplicationDomain}/UpdateStatus/MealRequest/{updateItemKey}/{newStatus}/{installationId}";
 		}
 
 		public static string GetInfosUrl(string infoOptionType)

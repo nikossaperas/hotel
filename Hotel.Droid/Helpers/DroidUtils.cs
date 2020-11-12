@@ -108,15 +108,15 @@ namespace Hotel.Droid.Helpers
 			{
 				case DroidPages.Anthos:
 					{
-						return String.Format("{0} House", DroidPages.Anthos.ToString());
+						return $"{DroidPages.Anthos} House";
 					}
 				case DroidPages.Faethon:
 					{
-						return String.Format("{0} House", DroidPages.Faethon.ToString());
+						return $"{DroidPages.Faethon} House";
 					}
 				case DroidPages.Helios:
 					{
-						return String.Format("{0} Villa", DroidPages.Helios.ToString());
+						return $"{DroidPages.Helios} Villa";
 					}
 				case DroidPages.ThingsToDo:
 					{
@@ -156,7 +156,7 @@ namespace Hotel.Droid.Helpers
 					}
 				case DroidPages.VerifyPartner:
 					{
-						return DroidPages.VerifyPartner.ToString();
+						return "Verify Partner";
 					}
 				case DroidPages.Administration:
 					{

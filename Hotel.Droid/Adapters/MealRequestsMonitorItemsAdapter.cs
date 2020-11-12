@@ -3,8 +3,8 @@ using Android.Views;
 using AndroidX.RecyclerView.Widget;
 using Framework.Common;
 using Framework.Models;
-using Hotel.Droid.Fragments;
 using Hotel.Droid.Helpers;
+using Hotel.Droid.Listeners;
 using Hotel.Droid.ViewHolders;
 
 namespace Hotel.Droid.Adapters

@@ -178,6 +178,7 @@
     <Compile Include="Interfaces\ITransferInProgressActivity.cs" />
     <Compile Include="Interfaces\IWebViewPageListener.cs" />
     <Compile Include="Listeners\CarouselItemClickListener.cs" />
+    <Compile Include="Listeners\MealRequestMonitorItemClickListener.cs" />
     <Compile Include="Listeners\MealRequestMonitorMenuItemClickListener.cs" />
     <Compile Include="Resources\Resource.designer.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

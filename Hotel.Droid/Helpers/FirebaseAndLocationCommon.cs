@@ -1,17 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Net.Http;
-using System.Text;
 using System.Threading.Tasks;
-using Android.App;
-using Android.Content;
 using Android.Gms.Location;
 using Android.Locations;
 using Android.OS;
 using Android.Runtime;
-using Android.Views;
-using Android.Widget;
 using Firebase.Database;
 using Framework.Common;
 using Hotel.Droid.Activities;
@@ -126,7 +120,7 @@ namespace Hotel.Droid.Helpers
 			this.weakPartnersFragment = new WeakReference<ICurrentLocationListener>(locationListener);
 		}
 
-		protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
+		protected override Object DoInBackground(params Java.Lang.Object[] @params)
 		{
 			try
 			{
