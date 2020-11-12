@@ -21,6 +21,7 @@ using Hotel.Droid.Adapters;
 using Hotel.Droid.Helpers;
 using Xamarin.Essentials;
 using Framework.Common;
+using Framework.Helpers;
 using Hotel.Droid.Listeners;
 
 namespace Hotel.Droid.Fragments
@@ -251,7 +252,7 @@ namespace Hotel.Droid.Fragments
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
 				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-				Task<HttpResponseMessage> getModelsTask = httpClient.GetAsync(UIHelper.GetMealMenuUrl());
+				Task<HttpResponseMessage> getModelsTask = httpClient.GetAsync(Urls.GetMealMenuUrl());
 
 				Func<Task> getMealMenuModel = async () =>
 				{
@@ -325,7 +326,7 @@ namespace Hotel.Droid.Fragments
 				string jsonContent = JsonConvert.SerializeObject(mealMenu);
 				StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
 
-				Task<HttpResponseMessage> postModelsTask = httpClient.PostAsync(UIHelper.GetPostMealMenuUrl(), content);
+				Task<HttpResponseMessage> postModelsTask = httpClient.PostAsync(Urls.GetPostMealMenuUrl(), content);
 
 				Func<Task> postMealMenuModel = async () =>
 				{

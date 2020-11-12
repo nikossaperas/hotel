@@ -32,7 +32,7 @@ namespace Hotel.Droid.Helpers
 			PHeight = h;
 		}
 
-		public static Snackbar GetSnackBar(View parentView, String message, int duration)
+		public static Snackbar GetSnackBar(View parentView, string message, int duration)
 		{
 			Snackbar snackBar = Snackbar.Make(
 			 parentView,
@@ -42,7 +42,7 @@ namespace Hotel.Droid.Helpers
 			return snackBar;
 		}
 
-		public static void ShowSnackBar(Activity forActivity, String message, int duration)
+		public static void ShowSnackBar(Activity forActivity, string message, int duration)
 		{
 			AbstractActivity currentActivity = HotelApplication.Instance.GetCurrentActivity();
 			View parentView = (forActivity as AbstractActivity)?.ParentView;
@@ -62,8 +62,8 @@ namespace Hotel.Droid.Helpers
 		{
 			AlertDialog.Builder dialogBuilder = new AlertDialog.Builder(context);
 			AlertDialog alertDialog = dialogBuilder.Create();
-			alertDialog.SetTitle(title);
-			alertDialog.SetMessage(message);
+			alertDialog?.SetTitle(title);
+			alertDialog?.SetMessage(message);
 			return alertDialog;
 		}
 
@@ -71,10 +71,10 @@ namespace Hotel.Droid.Helpers
 		{
 			AlertDialog.Builder dialogBuilder = new AlertDialog.Builder(context);
 			AlertDialog alertDialog = dialogBuilder.Create();
-			alertDialog.SetTitle(Constants.HotelName);
-			alertDialog.SetMessage(message);
-			alertDialog.SetButton((int)DialogButtonType.Neutral, "OK", new AlertDialogListener(alertDialog));
-			alertDialog.Show();
+			alertDialog?.SetTitle(Constants.HotelName);
+			alertDialog?.SetMessage(message);
+			alertDialog?.SetButton((int)DialogButtonType.Neutral, "OK", new AlertDialogListener(alertDialog));
+			alertDialog?.Show();
 		}
 
 		public static int[][] GetStates()
@@ -113,54 +113,6 @@ namespace Hotel.Droid.Helpers
 			}
 		}
 
-		public static string GetHouseImageUrl(string imageName, int quality, int width, int height)
-		{
-			return string.Format("http://ilianthoshouses.com/HouseImages/{0}/{1}/{2}/{3}", imageName, quality, width, height);
-		}
-
-		public static string GetThingsToDoImageUrl(string imageName)
-		{
-			return string.Format("http://ilianthoshouses.com/ThingsToDoItemsImages/{0}", imageName);
-		}
-		public static string GetWeatherNotificationImageUrl()
-		{
-			return string.Format("http://www.ilianthoshouses.com/Images/General/PlatformSelector_Small.jpg");
-		}
-		public static string GetMealMenuUrl()
-		{
-			return string.Format("http://ilianthoshouses.com/GetMealMenu");
-		}
-
-		public static string GetPostMealMenuUrl()
-		{
-			return string.Format("http://ilianthoshouses.com/PostMealMenu");
-		}
-		public static string GetPostMealMenuItemUrl()
-		{
-			return string.Format("http://ilianthoshouses.com/AddMealMenuItem");
-		}
-		public static string GetinfoItemImageUrl(string imageName)
-		{
-			return string.Format("http://ilianthoshouses.com/InfoItemsImages/{0}", imageName);
-		}
-		public static string GetVerifyPartnerUrl(string partnerCode, string installationId)
-		{
-			return $"https://ilianthoshouses.com/VerifyPartner/{partnerCode}/{installationId}";
-		}
-		public static string GetNotificationImageUrl(string imageName)
-		{
-			return string.Format("http://ilianthoshouses.com/NotificationImages/{0}", imageName);
-		}
-		public static string GetMealImageUrl(string imageName, int quality, int width, int height)
-		{
-			return string.Format("http://ilianthoshouses.com/MealImages/{0}/{1}/{2}/{3}", imageName, quality, width, height);
-		}
-
-		public static string GetNotificationUrl(string notificationId)
-		{
-			return string.Format("http://ilianthoshouses.com/Notifications/en/{0}?type=json", notificationId);
-		}
-
 		public static string GetDimensionRatio(string image)
 		{
 			if (!string.IsNullOrEmpty(image) && image.StartsWith("Portrait"))
@@ -195,7 +147,7 @@ namespace Hotel.Droid.Helpers
 
 		public static SpannableString GetBoldString(char[] chars)
 		{
-			string actualTitle = new System.String(chars);
+			string actualTitle = new string(chars);
 			SpannableString spannable = new SpannableString(actualTitle);
 			spannable.SetSpan(new StyleSpan(TypefaceStyle.Bold), 0, actualTitle.Length, SpanTypes.ExclusiveExclusive);
 			return spannable;
@@ -208,14 +160,14 @@ namespace Hotel.Droid.Helpers
 			return result;
 		}
 
-		public static Android.Graphics.Color GetTransparentColor()
+		public static Color GetTransparentColor()
 		{
-			return Android.Graphics.Color.ParseColor("#70beccdb");
+			return Color.ParseColor("#70beccdb");
 		}
 
-		public static Android.Graphics.Color GetDarkTransparentColor()
+		public static Color GetDarkTransparentColor()
 		{
-			return Android.Graphics.Color.ParseColor("#95beccdb");
+			return Color.ParseColor("#95beccdb");
 		}
 	}
 }

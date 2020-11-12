@@ -25,6 +25,7 @@ using Java.Util.Concurrent.Atomic;
 using Microsoft.AppCenter.Crashes;
 using Xamarin.Essentials;
 using Framework.Common;
+using Framework.Helpers;
 using Framework.Models;
 
 namespace Hotel.Droid.Fragments
@@ -281,7 +282,7 @@ namespace Hotel.Droid.Fragments
 				try
 				{
 					HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-					Task<HttpResponseMessage> getVerifyPartner = httpClient.GetAsync(UIHelper.GetVerifyPartnerUrl(this.partnerCode, this.installationId));
+					Task<HttpResponseMessage> getVerifyPartner = httpClient.GetAsync(Urls.GetVerifyPartnerUrl(this.partnerCode, this.installationId));
 
 					Func<Task> verifyPartner = async () =>
 					{

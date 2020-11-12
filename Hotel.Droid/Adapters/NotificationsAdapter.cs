@@ -6,6 +6,7 @@ using Android.Views;
 using AndroidX.RecyclerView.Widget;
 using FFImageLoading;
 using Framework.Common;
+using Framework.Helpers;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.Listeners;
 using Hotel.Droid.ViewHolders;
@@ -60,12 +61,12 @@ namespace Hotel.Droid.Adapters
                 notificationHolder.SetNotificationItemClickListener(this.NotificationItemClickListener);
                 notificationHolder.BindSubscriptions();
 
-                _ = Task.Run(async () =>
+                Task.Run(async () =>
                 {
                     try
                     {
                         await ImageService.Instance
-                            .LoadUrl(UIHelper.GetNotificationImageUrl(notification.ImageName))
+                            .LoadUrl(Urls.GetNotificationImageUrl(notification.ImageName))
                             .Success(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.Norifiacation.ToString(), notification.ImageName); })
                             .Retry(3)
                             .CacheKey(notification.ImageName)

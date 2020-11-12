@@ -88,7 +88,7 @@ namespace Hotel.Droid.Activities
 				try
 				{
 					await ImageService.Instance
-						.LoadUrl(UIHelper.GetMealImageUrl(this.mealMenuItemModel.Image, 100, dimensionWidth, dimensionHeight))
+						.LoadUrl(Urls.GetMealImageUrl(this.mealMenuItemModel.Image, 100, dimensionWidth, dimensionHeight))
 						.Success(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.MealRequest.ToString(), this.mealMenuItemModel.Image); })
 						.Retry(3)
 						.CacheKey(this.mealMenuItemModel.Image)

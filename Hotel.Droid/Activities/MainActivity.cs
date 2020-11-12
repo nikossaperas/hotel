@@ -16,6 +16,7 @@ using FFImageLoading;
 using Android.Gms.Common;
 using Android.Support.V7.Widget;
 using Framework.Common;
+using Framework.Helpers;
 using Framework.Models;
 using Google.Android.Material.Navigation;
 using Microsoft.AppCenter.Analytics;
@@ -449,15 +450,15 @@ namespace Hotel.Droid.Activities
 
 			if (heliosHouseModelFirstImage != null && !ServicesProvider.ImageKeysHolder.IsImageInCache(heliosHouseModelFirstImage, Enums.ImageType.Home.ToString()))
 			{
-				ThreadPool.QueueUserWorkItem(_ => PreLoadImage(heliosHouseModelFirstImage, UIHelper.GetHouseImageUrl(heliosHouseModelFirstImage, 100, UIHelper.GetResizeImageWidth(heliosHouseModelFirstImage), UIHelper.GetResizeImageHeight(heliosHouseModelFirstImage))));
+				ThreadPool.QueueUserWorkItem(_ => PreLoadImage(heliosHouseModelFirstImage, Urls.GetHouseImageUrl(heliosHouseModelFirstImage, 100, UIHelper.GetResizeImageWidth(heliosHouseModelFirstImage), UIHelper.GetResizeImageHeight(heliosHouseModelFirstImage))));
 			}
 			if (anthosHouseModelFirstImage != null && !ServicesProvider.ImageKeysHolder.IsImageInCache(anthosHouseModelFirstImage, Enums.ImageType.Home.ToString()))
 			{
-				ThreadPool.QueueUserWorkItem(_ => PreLoadImage(anthosHouseModelFirstImage, UIHelper.GetHouseImageUrl(anthosHouseModelFirstImage, 100, UIHelper.GetResizeImageWidth(anthosHouseModelFirstImage), UIHelper.GetResizeImageHeight(anthosHouseModelFirstImage))));
+				ThreadPool.QueueUserWorkItem(_ => PreLoadImage(anthosHouseModelFirstImage, Urls.GetHouseImageUrl(anthosHouseModelFirstImage, 100, UIHelper.GetResizeImageWidth(anthosHouseModelFirstImage), UIHelper.GetResizeImageHeight(anthosHouseModelFirstImage))));
 			}
 			if (faethonHouseModelFirstImage != null && !ServicesProvider.ImageKeysHolder.IsImageInCache(faethonHouseModelFirstImage, Enums.ImageType.Home.ToString()))
 			{
-				ThreadPool.QueueUserWorkItem(_ => PreLoadImage(faethonHouseModelFirstImage, UIHelper.GetHouseImageUrl(faethonHouseModelFirstImage, 100, UIHelper.GetResizeImageWidth(faethonHouseModelFirstImage), UIHelper.GetResizeImageHeight(faethonHouseModelFirstImage))));
+				ThreadPool.QueueUserWorkItem(_ => PreLoadImage(faethonHouseModelFirstImage, Urls.GetHouseImageUrl(faethonHouseModelFirstImage, 100, UIHelper.GetResizeImageWidth(faethonHouseModelFirstImage), UIHelper.GetResizeImageHeight(faethonHouseModelFirstImage))));
 			}
 		}
 

@@ -8,6 +8,7 @@ using Android.Views;
 using Android.Widget;
 using FFImageLoading;
 using Framework.Common;
+using Framework.Helpers;
 using Framework.Models;
 using Hotel.Droid.CustomViews;
 using Hotel.Droid.Helpers;
@@ -105,7 +106,7 @@ namespace Hotel.Droid.Fragments
 					string imageName = this.thingToDoItem.GetImageName();
 
 					await ImageService.Instance
-						.LoadUrl(UIHelper.GetThingsToDoImageUrl(imageName))
+						.LoadUrl(Urls.GetThingsToDoImageUrl(imageName))
 						.Success(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.ThingsToDo.ToString(), imageName); })
 						.Retry(3)
 						.CacheKey(imageName)

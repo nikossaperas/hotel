@@ -8,6 +8,7 @@ using Android.Views;
 using Android.Widget;
 using FFImageLoading;
 using Framework.Common;
+using Framework.Helpers;
 using Hotel.Droid.Helpers;
 using Microsoft.AppCenter.Crashes;
 using Notification = Framework.Models.Notification;
@@ -83,7 +84,7 @@ namespace Hotel.Droid.Activities
 						try
 						{
 							await ImageService.Instance
-								.LoadUrl(UIHelper.GetWeatherNotificationImageUrl())
+								.LoadUrl(Urls.GetWeatherNotificationImageUrl())
 								.Success(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.Norifiacation.ToString(), "WeatherNotificationMessage"); })
 								.Retry(3)
 								.CacheKey("WeatherNotificationMessage")
@@ -157,7 +158,7 @@ namespace Hotel.Droid.Activities
 					try
 					{
 						await ImageService.Instance
-							.LoadUrl(UIHelper.GetNotificationImageUrl(notification.ImageName))
+							.LoadUrl(Urls.GetNotificationImageUrl(notification.ImageName))
 							.Success(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.Norifiacation.ToString(), notification.ImageName); })
 							.Retry(3)
 							.CacheKey(notification.ImageName)
@@ -211,7 +212,7 @@ namespace Hotel.Droid.Activities
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
 				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-				Task<HttpResponseMessage> getModelsTask = httpClient.GetAsync(UIHelper.GetNotificationUrl(this.notificationId.ToString()));
+				Task<HttpResponseMessage> getModelsTask = httpClient.GetAsync(Urls.GetNotificationUrl(this.notificationId.ToString()));
 
 				Func<Task> getModels = async () =>
 				{

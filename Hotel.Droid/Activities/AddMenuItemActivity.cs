@@ -29,6 +29,7 @@ using Encoding = System.Text.Encoding;
 using FileProvider = Android.Support.V4.Content.FileProvider;
 using Observable = System.Reactive.Linq.Observable;
 using Framework.Common;
+using Framework.Helpers;
 using Uri = Android.Net.Uri;
 
 namespace Hotel.Droid.Activities
@@ -446,7 +447,7 @@ namespace Hotel.Droid.Activities
 					string jsonContent = JsonConvert.SerializeObject(this._mealMenuItemModel);
 					StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
 
-					Task<HttpResponseMessage> postModelsTask = httpClient.PostAsync(UIHelper.GetPostMealMenuItemUrl(), content);
+					Task<HttpResponseMessage> postModelsTask = httpClient.PostAsync(Urls.GetPostMealMenuItemUrl(), content);
 
 					Func<Task> postMealMenuModel = async () =>
 					{
@@ -579,7 +580,7 @@ namespace Hotel.Droid.Activities
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
 				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-				Task<HttpResponseMessage> getModelsTask = httpClient.GetAsync(UIHelper.GetMealMenuUrl());
+				Task<HttpResponseMessage> getModelsTask = httpClient.GetAsync(Urls.GetMealMenuUrl());
 
 				Func<Task> getMealMenuModel = async () =>
 				{

@@ -57,5 +57,60 @@
 		{
 			return  "https://maps.googleapis.com/maps/api/directions/json?origin=" + lat1 + "," + lon1 + "&destination=" + lat2 + "," + lon2 + "&sensor=false&units=metric" + "&key=AIzaSyC-2eHkzTsaLlv8NN5GAOJKon375onGJg8";
 		}
+
+		public static string GetHouseImageUrl(string imageName, int quality, int width, int height)
+		{
+			return $"https://{Utils.ApplicationDomain}/HouseImages/{imageName}/{quality}/{width}/{height}";
+		}
+
+		public static string GetThingsToDoImageUrl(string imageName)
+		{
+			return $"https://{Utils.ApplicationDomain}/ThingsToDoItemsImages/{imageName}";
+		}
+
+		public static string GetWeatherNotificationImageUrl()
+		{
+			return $"https://{Utils.ApplicationDomain}/Images/General/PlatformSelector_Small.jpg";
+		}
+
+		public static string GetMealMenuUrl()
+		{
+			return $"https://{Utils.ApplicationDomain}/GetMealMenu";
+		}
+
+		public static string GetPostMealMenuUrl()
+		{
+			return $"https://{Utils.ApplicationDomain}/PostMealMenu";
+		}
+
+		public static string GetPostMealMenuItemUrl()
+		{
+			return $"https://{Utils.ApplicationDomain}/AddMealMenuItem";
+		}
+
+		public static string GetInfoItemImageUrl(string imageName)
+		{
+			return $"https://{Utils.ApplicationDomain}/InfoItemsImages/{imageName}";
+		}
+
+		public static string GetVerifyPartnerUrl(string partnerCode, string installationId)
+		{
+			return $"https://{Utils.ApplicationDomain}/VerifyPartner/{partnerCode}/{installationId}";
+		}
+
+		public static string GetNotificationImageUrl(string imageName)
+		{
+			return $"https://{Utils.ApplicationDomain}/NotificationImages/{imageName}";
+		}
+
+		public static string GetMealImageUrl(string imageName, int quality, int width, int height)
+		{
+			return $"https://{Utils.ApplicationDomain}/MealImages/{imageName}/{quality}/{width}/{height}";
+		}
+
+		public static string GetNotificationUrl(string notificationId)
+		{
+			return $"http://{Utils.ApplicationDomain}/Notifications/en/{notificationId}?type=json";
+		}
 	}
 }

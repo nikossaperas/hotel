@@ -22,6 +22,7 @@ using Google.Android.Material.Tabs;
 using Hotel.Droid.Adapters;
 using Hotel.Droid.Helpers;
 using Framework.Common;
+using Framework.Helpers;
 using Hotel.Droid.Activities;
 using Microsoft.AppCenter.Crashes;
 
@@ -541,7 +542,7 @@ namespace Hotel.Droid.Fragments
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
 				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-				Task<HttpResponseMessage> getModelsTask = httpClient.GetAsync(UIHelper.GetMealMenuUrl());
+				Task<HttpResponseMessage> getModelsTask = httpClient.GetAsync(Urls.GetMealMenuUrl());
 
 				Func<Task> getMealMenuModel = async () =>
 				{

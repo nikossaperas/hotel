@@ -9,6 +9,7 @@ using FFImageLoading;
 using Hotel.Droid.Fragments;
 using Hotel.Droid.ViewHolders;
 using Framework.Common;
+using Framework.Helpers;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.Listeners;
 
@@ -54,7 +55,7 @@ namespace Hotel.Droid.Adapters
 					try
 					{
 						await ImageService.Instance
-							.LoadUrl(UIHelper.GetHouseImageUrl(imageName, 100, UIHelper.GetResizeImageWidth(imageName), UIHelper.GetResizeImageHeight(imageName)))
+							.LoadUrl(Urls.GetHouseImageUrl(imageName, 100, UIHelper.GetResizeImageWidth(imageName), UIHelper.GetResizeImageHeight(imageName)))
 							.Success(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.Home.ToString(), imageName); })
 							.Retry(3)
 							.CacheKey(imageName)

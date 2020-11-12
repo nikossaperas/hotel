@@ -6,6 +6,7 @@ using Android.Views;
 using AndroidX.RecyclerView.Widget;
 using FFImageLoading;
 using Framework.Common;
+using Framework.Helpers;
 using Framework.Models;
 using Hotel.Droid.Activities;
 using Hotel.Droid.Helpers;
@@ -61,7 +62,7 @@ namespace Hotel.Droid.Adapters
 					try
 					{
 						await ImageService.Instance
-							.LoadUrl(UIHelper.GetinfoItemImageUrl(infoItem.ImageName))
+							.LoadUrl(Urls.GetInfoItemImageUrl(infoItem.ImageName))
 							.Success(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.Info.ToString(), infoItem.ImageName); })
 							.Retry(3)
 							.CacheKey(infoItem.ImageName)
