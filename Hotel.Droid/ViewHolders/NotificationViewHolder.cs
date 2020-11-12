@@ -10,7 +10,7 @@ using AndroidX.RecyclerView.Widget;
 using FFImageLoading;
 using Microsoft.AppCenter.Crashes;
 using Framework.Common;
-using Hotel.Droid.Fragments;
+using Hotel.Droid.Listeners;
 
 namespace Hotel.Droid.ViewHolders
 {

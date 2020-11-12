@@ -86,7 +86,7 @@ namespace Hotel.Droid.Activities
 			this.DrawerListener.SyncState();
 
 			NavigationView navigationView = FindViewById<NavigationView>(Resource.Id.nav_view);
-
+			
 			//Making the Group Titles Bold
 			IMenuItem ilianthosHousesGroupTitle = navigationView.Menu.FindItem(Resource.Id.nav_group_title_ilianthos_houses);
 			ilianthosHousesGroupTitle.SetTitle(UIHelper.GetBoldString(ilianthosHousesGroupTitle.TitleFormatted.ToArray()));
@@ -218,11 +218,11 @@ namespace Hotel.Droid.Activities
 					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new ThingsToDoFragment()).Commit();
 					break;
-				case (int)DroidPages.Notifications:
-					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Notifications));
+				case (int)DroidPages.Events:
+					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Events));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
 					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
-					fragmentTransaction.Replace(Resource.Id.fragment_container, new NotificationsFragment()).Commit();
+					fragmentTransaction.Replace(Resource.Id.fragment_container, new EventsFragment()).Commit();
 					break;
 				case (int)DroidPages.Map:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Map));
@@ -294,7 +294,7 @@ namespace Hotel.Droid.Activities
 				case Resource.Id.nav_thingstodo:
 					return (int)DroidPages.ThingsToDo;
 				case Resource.Id.nav_events:
-					return (int)DroidPages.Notifications;
+					return (int)DroidPages.Events;
 				case Resource.Id.nav_thingstodomap:
 					return (int)DroidPages.Map;
 				case Resource.Id.nav_info:
@@ -364,8 +364,8 @@ namespace Hotel.Droid.Activities
 					return DroidPages.Faethon;
 				case ThingsToDoFragment _:
 					return DroidPages.ThingsToDo;
-				case NotificationsFragment _:
-					return DroidPages.Notifications;
+				case EventsFragment _:
+					return DroidPages.Events;
 				case ThingsToDoMapFragment _:
 					return DroidPages.Map;
 				case InfoFragment _:

@@ -42,5 +42,20 @@
 		{
 			return $"https://{Utils.ApplicationDomain}/Message/Thank%20you";
 		}
+
+		public static string GetEventsUrl()
+		{
+			return $"https://{Utils.ApplicationDomain}/Notifications/en/all?type=json";
+		}
+
+		public static string GetSendTransferRequestToPartnerUrl(string key)
+		{
+			return $"https://{Utils.ApplicationDomain}/SendTransferRequestNotificationToPartner/{key}";
+		}
+
+		public static string GetMapsRoutePointsUrl(string lat1,string lon1,string lat2,string lon2)
+		{
+			return  "https://maps.googleapis.com/maps/api/directions/json?origin=" + lat1 + "," + lon1 + "&destination=" + lat2 + "," + lon2 + "&sensor=false&units=metric" + "&key=AIzaSyC-2eHkzTsaLlv8NN5GAOJKon375onGJg8";
+		}
 	}
 }

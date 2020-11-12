@@ -383,4 +383,40 @@
   <string name="MealRequestMenuUpdated">
     Meal Menu just updated!
   </string>
+  <string name="TransferRequestPickUpLocationCurrentLocation">
+    Pick Up Location:\n Current Location
+  </string>
+  <string name="MoveMap">
+    Move Map
+  </string>
+  <string name="PointAOnMap">
+    Point A on Map
+  </string>
+  <string name="PointBOnMap">
+    Point B on Map
+  </string>
+  <string name="CurrentLocation">
+    Current Location
+  </string>
+  <string name="PendingTransferRequest">
+    You have a pending transfer request
+  </string>
+  <string name="PickUpLocation">
+    Pick up Location!
+  </string>
+  <string name="DestinationLocation">
+    Destination Location!
+  </string>
+  <string name="TransferRequestCancelOption">
+    passed and no driver responding. You can wait a little longer or cancel you request.
+  </string>
+  <string name="TransferRequestStuffNotAvailable">
+    Seems that no driver is available at this time.Please try again later.
+  </string>
+  <string name="TransferRequestAccepted">
+    Driver Accepted your request!
+  </string>
+  <string name="TransferRequestDeclined">
+    Driver Declined your request
+  </string>
 </resources>

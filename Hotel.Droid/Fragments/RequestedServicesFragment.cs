@@ -15,11 +15,10 @@ using Framework.Common;
 using Framework.Helpers;
 using Framework.Interfaces;
 using Framework.Models;
-using Hotel.Droid.Activities;
 using Hotel.Droid.Adapters;
 using Hotel.Droid.CustomViews;
 using Hotel.Droid.Helpers;
-using Hotel.Droid.ViewHolders;
+using Hotel.Droid.Listeners;
 using Java.Util;
 using Microsoft.AppCenter.Crashes;
 using Xamarin.Essentials;
@@ -32,10 +31,10 @@ namespace Hotel.Droid.Fragments
 		private TextView titleTextView;
 		private ProgressBar progressBarLoading;
 		private RecyclerView requestedServicesRecycler;
-		private ConcurrentDictionary<Type, List<IRequestModel>> RequestedServicesByTypeDictionary;
-		private ConcurrentDictionary<Type, Tuple<Query, IValueEventListener>> QueriesListenersTypeDictionary;
+		private ConcurrentDictionary<Type, List<IRequestModel>> requestedServicesByTypeDictionary;
+		private ConcurrentDictionary<Type, Tuple<Query, IValueEventListener>> queriesListenersTypeDictionary;
 		private MarginItemDecoration itemDecoration;
-		private Android.Support.V4.App.DialogFragment RequestedServiceDetailsDialog;
+		private Android.Support.V4.App.DialogFragment requestedServiceDetailsDialog;
 		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
 		{
 			return inflater.Inflate(Resource.Layout.fragment_requested_services, container, false);
@@ -43,28 +42,31 @@ namespace Hotel.Droid.Fragments
 
 		public void Init()
 		{
-			if (RequestedServicesByTypeDictionary == null)
+			if (requestedServicesByTypeDictionary == null)
 			{
-				RequestedServicesByTypeDictionary = new ConcurrentDictionary<Type, List<IRequestModel>>();
+				requestedServicesByTypeDictionary = new ConcurrentDictionary<Type, List<IRequestModel>>();
 			}
 			else
 			{
-				RequestedServicesByTypeDictionary.Clear();
+				requestedServicesByTypeDictionary.Clear();
 			}
 
-			if (QueriesListenersTypeDictionary == null)
+			if (queriesListenersTypeDictionary == null)
 			{
-				QueriesListenersTypeDictionary = new ConcurrentDictionary<Type, Tuple<Query, IValueEventListener>>();
+				queriesListenersTypeDictionary = new ConcurrentDictionary<Type, Tuple<Query, IValueEventListener>>();
 			}
 			else
 			{
-				QueriesListenersTypeDictionary.Clear();
+				queriesListenersTypeDictionary.Clear();
 			}
 
-			titleTextView = this.View.FindViewById<TextView>(Resource.Id.fragment_requested_services_title_textview);
-			progressBarLoading = this.View.FindViewById<ProgressBar>(Resource.Id.fragment_requested_services_progressbar_loading);
-			requestedServicesRecycler = this.View.FindViewById<RecyclerView>(Resource.Id.fragment_requested_services_recyclerView);
+			this.titleTextView = this.View.FindViewById<TextView>(Resource.Id.fragment_requested_services_title_textview);
+			this.progressBarLoading = this.View.FindViewById<ProgressBar>(Resource.Id.fragment_requested_services_progressbar_loading);
+			this.requestedServicesRecycler = this.View.FindViewById<RecyclerView>(Resource.Id.fragment_requested_services_recyclerView);
 
+			if(this.titleTextView==null || this.progressBarLoading==null || this.requestedServicesRecycler==null)
+				return;
+			
 			(requestedServicesRecycler.GetAdapter() as RequestedServicesAdapter)?.SetModel(new List<IRequestModel>());
 			requestedServicesRecycler.GetAdapter()?.NotifyDataSetChanged();
 
@@ -114,17 +116,17 @@ namespace Hotel.Droid.Fragments
 
 		public void HandleRequestedServices(Type type, List<IRequestModel> serviceModels)
 		{
-			RequestedServicesByTypeDictionary.TryAdd(type, serviceModels.ConvertAll(i => (IRequestModel)i));
+			requestedServicesByTypeDictionary.TryAdd(type, serviceModels.ConvertAll(i => (IRequestModel)i));
 
-			QueriesListenersTypeDictionary.TryGetValue(type, out Tuple<Query, IValueEventListener> queriesListenersTuple);
+			queriesListenersTypeDictionary.TryGetValue(type, out Tuple<Query, IValueEventListener> queriesListenersTuple);
 			if (queriesListenersTuple?.Item2 != null)
 				queriesListenersTuple.Item1?.RemoveEventListener(queriesListenersTuple.Item2);
 
-			QueriesListenersTypeDictionary.TryRemove(type, out _);
+			queriesListenersTypeDictionary.TryRemove(type, out _);
 
-			if (RequestedServicesByTypeDictionary.Keys.Count == System.Enum.GetNames(typeof(Enums.RoomServices)).Length + System.Enum.GetNames(typeof(Enums.HotelServices)).Length)
+			if (requestedServicesByTypeDictionary.Keys.Count == System.Enum.GetNames(typeof(Enums.RoomServices)).Length + System.Enum.GetNames(typeof(Enums.HotelServices)).Length)
 			{
-				ICollection<Type> keys = RequestedServicesByTypeDictionary.Keys;
+				ICollection<Type> keys = requestedServicesByTypeDictionary.Keys;
 
 				if (!keys.Any())
 					return;
@@ -132,7 +134,7 @@ namespace Hotel.Droid.Fragments
 				List<IRequestModel> allRequestedServices = new List<IRequestModel>();
 				foreach (Type key in keys)
 				{
-					RequestedServicesByTypeDictionary.TryGetValue(key, out List<IRequestModel> requestedServicesByTypeList);
+					requestedServicesByTypeDictionary.TryGetValue(key, out List<IRequestModel> requestedServicesByTypeList);
 
 					if (requestedServicesByTypeList == null || !requestedServicesByTypeList.Any())
 						continue;
@@ -179,7 +181,7 @@ namespace Hotel.Droid.Fragments
 
 		private void CheckForRequestedServices<T>(string reservationCode) where T : IRequestModel
 		{
-			QueriesListenersTypeDictionary.TryGetValue(typeof(T), out Tuple<Query, IValueEventListener> queryListenerTuple);
+			queriesListenersTypeDictionary.TryGetValue(typeof(T), out Tuple<Query, IValueEventListener> queryListenerTuple);
 
 			if (queryListenerTuple?.Item2 != null)
 			{
@@ -187,7 +189,7 @@ namespace Hotel.Droid.Fragments
 				queryListenerTuple?.Item1?.Dispose();
 			}
 
-			QueriesListenersTypeDictionary.TryRemove(typeof(T), out _);
+			queriesListenersTypeDictionary.TryRemove(typeof(T), out _);
 
 			Query query = ServicesProvider.FirebaseClient.Instance
 					.GetReference(Utils.GetFirebaseCollectionName<T>())
@@ -197,7 +199,7 @@ namespace Hotel.Droid.Fragments
 
 			query.AddListenerForSingleValueEvent(listener);
 
-			QueriesListenersTypeDictionary.TryAdd(typeof(T), new Tuple<Query, IValueEventListener>(query, listener));
+			queriesListenersTypeDictionary.TryAdd(typeof(T), new Tuple<Query, IValueEventListener>(query, listener));
 		}
 
 		public override void OnResume()
@@ -208,25 +210,21 @@ namespace Hotel.Droid.Fragments
 
 		public void DisposeSubscriptions()
 		{
-			ICollection<Type> keys = QueriesListenersTypeDictionary?.Keys;
+			ICollection<Type> keys = queriesListenersTypeDictionary?.Keys;
 
 			if (keys == null || !keys.Any())
 				return;
 
 			foreach (Type key in keys)
 			{
-				Tuple<Query, IValueEventListener> queriesListenersTuple;
-				QueriesListenersTypeDictionary.TryGetValue(key, out queriesListenersTuple);
+				queriesListenersTypeDictionary.TryGetValue(key, out Tuple<Query, IValueEventListener> queriesListenersTuple);
 
-				if (queriesListenersTuple == null)
-					continue;
-
-				if (queriesListenersTuple.Item2 != null)
+				if (queriesListenersTuple?.Item2 != null)
 					queriesListenersTuple.Item1?.RemoveEventListener(queriesListenersTuple.Item2);
 			}
 
-			QueriesListenersTypeDictionary?.Clear();
-			RequestedServicesByTypeDictionary?.Clear();
+			queriesListenersTypeDictionary?.Clear();
+			requestedServicesByTypeDictionary?.Clear();
 		}
 
 		public override void OnStop()
@@ -243,15 +241,15 @@ namespace Hotel.Droid.Fragments
 			{
 				if (modelItem is MealRequest mealRequestModel)
 				{
-					this.RequestedServiceDetailsDialog?.Dismiss();
-					this.RequestedServiceDetailsDialog = new BasketDialogFragment(mealRequestModel);
-					this.RequestedServiceDetailsDialog.Show(this.Activity.SupportFragmentManager, "basket_dialog");
+					this.requestedServiceDetailsDialog?.Dismiss();
+					this.requestedServiceDetailsDialog = new BasketDialogFragment(mealRequestModel);
+					this.requestedServiceDetailsDialog.Show(this.Activity.SupportFragmentManager, "basket_dialog");
 				}
 				else if (modelItem is TransferRequest transferRequestModel)
 				{
-					this.RequestedServiceDetailsDialog?.Dismiss();
-					this.RequestedServiceDetailsDialog = new MapDialogFragment(transferRequestModel);
-					this.RequestedServiceDetailsDialog.Show(this.Activity.SupportFragmentManager, "transfer_request_dialog");
+					this.requestedServiceDetailsDialog?.Dismiss();
+					this.requestedServiceDetailsDialog = new MapDialogFragment(transferRequestModel);
+					this.requestedServiceDetailsDialog.Show(this.Activity.SupportFragmentManager, "transfer_request_dialog");
 				}
 			}
 		}
@@ -290,6 +288,9 @@ namespace Hotel.Droid.Fragments
 								{
 									IRequestModel newModel = Activator.CreateInstance(type) as IRequestModel;
 
+									if(newModel==null)
+										throw new InvalidOperationException("Invalid model");
+
 									foreach (PropertyInfo property in objectProperties)
 									{
 										Object propertyValue = childSnapshot.Child(property.Name)?.Value;
@@ -299,7 +300,7 @@ namespace Hotel.Droid.Fragments
 										{
 											if (property.PropertyType.IsEnum)
 											{
-												propertyValueTyped = System.Enum.ToObject(property.PropertyType, int.Parse(propertyValue.ToString()));
+												propertyValueTyped = Enum.ToObject(property.PropertyType, int.Parse(propertyValue.ToString()));
 											}
 											else if (property.PropertyType.GetInterfaces().Where(i => i.IsGenericType)
 												.Select(iType => iType.GetGenericTypeDefinition()).Contains(typeof(IDictionary<,>)))
@@ -307,7 +308,7 @@ namespace Hotel.Droid.Fragments
 
 												Type dictionaryValueType = (property.PropertyType.GetGenericArguments())[1];
 
-												IDictionary myDic = (IDictionary)Activator.CreateInstance(property.PropertyType);
+												IDictionary dictionary = (IDictionary)Activator.CreateInstance(property.PropertyType);
 
 												HashMap hashMap = propertyValue.JavaCast<HashMap>();
 
@@ -323,10 +324,10 @@ namespace Hotel.Droid.Fragments
 
 														foreach (PropertyInfo dicValueModelProperty in dictionaryValueType.GetProperties())
 														{
-															string hashMapValueType = basketItemHashMap.Get(dicValueModelProperty.Name)?.ToString();
+															string hashMapValueType = basketItemHashMap?.Get(dicValueModelProperty.Name)?.ToString();
 															if (hashMapValueType != null)
 															{
-																object dicPropertyValueTyped = Convert.ChangeType(basketItemHashMap.Get(dicValueModelProperty.Name).ToString(), dicValueModelProperty.PropertyType);
+																object dicPropertyValueTyped = Convert.ChangeType(basketItemHashMap.Get(dicValueModelProperty.Name)?.ToString(), dicValueModelProperty.PropertyType);
 
 																dicValueModelProperty.SetValue(dicValueModel, dicPropertyValueTyped, null);
 															}
@@ -335,11 +336,11 @@ namespace Hotel.Droid.Fragments
 
 													if (dicValueModel != null)
 													{
-														myDic.Add(hashMapKey.ToString(), dicValueModel);
+														dictionary.Add(hashMapKey.ToString(), dicValueModel);
 													}
 												}
 
-												propertyValueTyped = myDic;
+												propertyValueTyped = dictionary;
 											}
 											else
 											{
@@ -367,37 +368,6 @@ namespace Hotel.Droid.Fragments
 						});
 
 					});
-				}
-			}
-		}
-	}
-
-	public class RequestedServiceItemClickListener
-	{
-		private WeakReference<RecyclerView> weakRequestedServicesRecycler;
-		private WeakReference<RequestedServicesFragment> weakRequestedServicesFragment;
-
-		public RequestedServiceItemClickListener(RecyclerView recycler, RequestedServicesFragment requestedServicesFragment)
-		{
-			this.weakRequestedServicesRecycler = new WeakReference<RecyclerView>(recycler);
-			this.weakRequestedServicesFragment = new WeakReference<RequestedServicesFragment>(requestedServicesFragment);
-		}
-
-		public void OnClick(View senderView, View itemView)
-		{
-			weakRequestedServicesRecycler.TryGetTarget(out RecyclerView recycler);
-			weakRequestedServicesFragment.TryGetTarget(out RequestedServicesFragment fragment);
-
-			if (recycler != null && fragment != null)
-			{
-				int itemPosition = recycler.GetChildAdapterPosition(itemView);
-				RequestedServicesAdapter adapter = recycler.GetAdapter() as RequestedServicesAdapter;
-				RequestedServicesViewHolder holder = recycler.FindViewHolderForAdapterPosition(itemPosition) as RequestedServicesViewHolder;
-
-				if (adapter != null && holder != null)
-				{
-					IRequestModel requestedServicesModelItem = adapter.GetModel().ElementAt(itemPosition);
-					fragment.HandleButtonViewClick(requestedServicesModelItem.Key);
 				}
 			}
 		}

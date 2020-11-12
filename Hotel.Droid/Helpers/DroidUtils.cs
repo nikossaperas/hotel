@@ -126,7 +126,7 @@ namespace Hotel.Droid.Helpers
 					{
 						return "Ilianthos Houses";
 					}
-				case DroidPages.Notifications:
+				case DroidPages.Events:
 					{
 						return "Events";
 					}

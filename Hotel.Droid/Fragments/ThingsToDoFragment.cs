@@ -5,18 +5,17 @@ using Android.Support.V4.App;
 using Android.Support.V4.View;
 using Framework.Common;
 using Google.Android.Material.FloatingActionButton;
-using Hotel.Droid.Activities;
 using Hotel.Droid.Adapters;
 using Hotel.Droid.CustomViews;
 using Hotel.Droid.Helpers;
 
 namespace Hotel.Droid.Fragments
 {
-	public class ThingsToDoFragment : Android.Support.V4.App.Fragment
+	public class ThingsToDoFragment : Fragment
 	{
-		private ParallaxViewPager ViewPager { get; set; }
-		private FloatingActionButton Fab { get; set; }
-		private PageChangeListener PageListener { get; set; }
+		private ParallaxViewPager viewPager;
+		private FloatingActionButton fab;
+		private PageChangeListener pageListener;
 
 		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
 		{
@@ -25,26 +24,29 @@ namespace Hotel.Droid.Fragments
 
 		public void Init()
 		{
-			this.ViewPager = this.View.FindViewById<ParallaxViewPager>(Resource.Id.main_fragment_viewpager);
+			this.viewPager = this.View.FindViewById<ParallaxViewPager>(Resource.Id.main_fragment_viewpager);
+			this.fab = this.View.FindViewById<FloatingActionButton>(Resource.Id.main_fragment_viewpager_next_fab);
 
-			List<Fragment> fragments = new List<Android.Support.V4.App.Fragment>
-					{
+			if (this.viewPager == null || this.fab == null)
+				return;
+
+			List<Fragment> fragments = new List<Fragment>
+			{
 						ThingsToDoItemFragment.GetNewInstance(Enums.ThingsToDo.Rizes.ToString()),
 						ThingsToDoItemFragment.GetNewInstance(Enums.ThingsToDo.Vioma.ToString()),
 						ThingsToDoItemFragment.GetNewInstance(Enums.ThingsToDo.HorseLand.ToString()),
 						ThingsToDoItemFragment.GetNewInstance(Enums.ThingsToDo.AroundMykonos.ToString())
-					};
+			};
 
-			this.Fab = this.View.FindViewById<FloatingActionButton>(Resource.Id.main_fragment_viewpager_next_fab);
-			this.Fab.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor() });
-			this.Fab.SetOnClickListener(new NextPageClickListener(this.ViewPager, fragments.Count));
+			this.fab.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor() });
+			this.fab.SetOnClickListener(new NextPageClickListener(this.viewPager, fragments.Count));
 
-			if (this.ViewPager.Adapter == null)
+			if (this.viewPager.Adapter == null)
 			{
-				this.ViewPager.Adapter = new MainFragmentPagerAdapter(this.ChildFragmentManager, fragments);
-				this.PageListener = new PageChangeListener(this.ViewPager.Adapter as MainFragmentPagerAdapter, this.Fab, fragments.Count);
-				this.ViewPager.ClearOnPageChangeListeners();
-				this.ViewPager.AddOnPageChangeListener(this.PageListener);
+				this.viewPager.Adapter = new MainFragmentPagerAdapter(this.ChildFragmentManager, fragments);
+				this.pageListener = new PageChangeListener(this.viewPager.Adapter as MainFragmentPagerAdapter, this.fab, fragments.Count);
+				this.viewPager.ClearOnPageChangeListeners();
+				this.viewPager.AddOnPageChangeListener(this.pageListener);
 			}
 		}
 
@@ -56,14 +58,14 @@ namespace Hotel.Droid.Fragments
 
 		public void DisposeSubscriptions()
 		{
-			this.Fab?.SetOnClickListener(null);
+			this.fab?.SetOnClickListener(null);
 
-			if (this.PageListener != null)
+			if (this.pageListener != null)
 			{
-				this.ViewPager?.RemoveOnPageChangeListener(this.PageListener);
+				this.viewPager?.RemoveOnPageChangeListener(this.pageListener);
 			}
 
-			this.PageListener = null;
+			this.pageListener = null;
 		}
 
 		public override void OnStop()
@@ -122,7 +124,7 @@ namespace Hotel.Droid.Fragments
 
 			public void OnPageScrolled(int position, float positionOffset, int positionOffsetPixels)
 			{
-				Android.Support.V4.App.Fragment currentFragment = this.Adapter.GetRegisteredFragment(position);
+				Fragment currentFragment = this.Adapter.GetRegisteredFragment(position);
 				View currentFragmentImageView = null;
 				if (currentFragment != null)
 				{
@@ -130,7 +132,7 @@ namespace Hotel.Droid.Fragments
 					currentFragmentImageView.TranslationX = positionOffsetPixels / 2;
 				}
 
-				Android.Support.V4.App.Fragment nextFragment = this.Adapter.GetRegisteredFragment(position + 1);
+				Fragment nextFragment = this.Adapter.GetRegisteredFragment(position + 1);
 
 				if (currentFragmentImageView != null && nextFragment != null)
 				{

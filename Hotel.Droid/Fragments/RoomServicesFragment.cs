@@ -18,23 +18,23 @@ namespace Hotel.Droid.Fragments
 	{
 		private CardView RoomServicesCardView;
 
-		private IDisposable DoNotDisturbClickObservable;
-		private AppCompatImageView DoNotDisturbImageView;
+		private IDisposable doNotDisturbClickObservable;
+		private AppCompatImageView doNotDisturbImageView;
 
-		private IDisposable BreakfastInBedClickObservable;
-		private AppCompatImageView BreakfastInBedImageView;
+		private IDisposable breakfastInBedClickObservable;
+		private AppCompatImageView breakfastInBedImageView;
 
-		private IDisposable WineClickObservable;
-		private AppCompatImageView WineImageView;
+		private IDisposable wineClickObservable;
+		private AppCompatImageView wineImageView;
 
-		private IDisposable ACOnDemandClickObservable;
-		private AppCompatImageView ACOnDemandImageView;
+		private IDisposable acOnDemandClickObservable;
+		private AppCompatImageView acOnDemandImageView;
 
-		private IDisposable AmenitiesClickObservable;
-		private AppCompatImageView AmenitiesImageView;
+		private IDisposable amenitiesClickObservable;
+		private AppCompatImageView amenitiesImageView;
 
-		private IDisposable MealRequestClickObservable;
-		private AppCompatImageView MealRequestImageView;
+		private IDisposable mealRequestClickObservable;
+		private AppCompatImageView mealRequestImageView;
 
 		public RoomServicesFragment()
 		{
@@ -49,24 +49,28 @@ namespace Hotel.Droid.Fragments
 		public override void OnViewCreated(View view, Bundle savedInstanceState)
 		{
 			base.OnViewCreated(view, savedInstanceState);
-
-			this.DoNotDisturbImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_room_services_do_not_disturb_request_ImageView);
-			this.MealRequestImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_room_services_meal_request_ImageView);
-			this.BreakfastInBedImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_room_services_breakfast_in_bed_request_ImageView);
-			this.WineImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_room_services_wine_request_ImageView);
-			this.ACOnDemandImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_room_services_ac_on_demand_request_ImageView);
-			this.AmenitiesImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_room_services_amenities_request_ImageView);
-
-
+			
 			this.RoomServicesCardView = this.View.FindViewById<CardView>(Resource.Id.fragment_room_services_cardview);
-			this.RoomServicesCardView.SetBackgroundResource(Resource.Drawable.card_view_border);
+			this.RoomServicesCardView?.SetBackgroundResource(Resource.Drawable.card_view_border);
 		}
 
 		public void Init()
 		{
-			DoNotDisturbClickObservable = DoNotDisturbClickObservable ?? Observable.FromEventPattern(
-					handler => DoNotDisturbImageView.Click += handler,
-					handler => DoNotDisturbImageView.Click -= handler)
+			this.doNotDisturbImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_room_services_do_not_disturb_request_ImageView);
+			this.mealRequestImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_room_services_meal_request_ImageView);
+			this.breakfastInBedImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_room_services_breakfast_in_bed_request_ImageView);
+			this.wineImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_room_services_wine_request_ImageView);
+			this.acOnDemandImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_room_services_ac_on_demand_request_ImageView);
+			this.amenitiesImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_room_services_amenities_request_ImageView);
+
+			if (this.doNotDisturbImageView == null || this.mealRequestImageView == null ||
+			    this.breakfastInBedImageView == null ||
+			    this.wineImageView == null || this.acOnDemandImageView == null || this.amenitiesImageView == null)
+				return;
+
+			doNotDisturbClickObservable = doNotDisturbClickObservable ?? Observable.FromEventPattern(
+					handler => doNotDisturbImageView.Click += handler,
+					handler => doNotDisturbImageView.Click -= handler)
 				.Window(() =>
 					Observable.Interval(
 						TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
@@ -79,9 +83,9 @@ namespace Hotel.Droid.Fragments
 					this.StartActivity(doNotDisturbActivityIntent);
 				});
 
-			BreakfastInBedClickObservable = BreakfastInBedClickObservable ?? Observable.FromEventPattern(
-					handler => BreakfastInBedImageView.Click += handler,
-					handler => BreakfastInBedImageView.Click -= handler)
+			breakfastInBedClickObservable = breakfastInBedClickObservable ?? Observable.FromEventPattern(
+					handler => breakfastInBedImageView.Click += handler,
+					handler => breakfastInBedImageView.Click -= handler)
 				.Window(() =>
 					Observable.Interval(
 						TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
@@ -95,9 +99,9 @@ namespace Hotel.Droid.Fragments
 				});
 
 
-			WineClickObservable = WineClickObservable ?? Observable.FromEventPattern(
-					handler => WineImageView.Click += handler,
-					handler => WineImageView.Click -= handler)
+			wineClickObservable = wineClickObservable ?? Observable.FromEventPattern(
+					handler => wineImageView.Click += handler,
+					handler => wineImageView.Click -= handler)
 				.Window(() =>
 					Observable.Interval(
 						TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
@@ -110,9 +114,9 @@ namespace Hotel.Droid.Fragments
 					this.StartActivity(breakfastInBedActivityIntent);
 				});
 
-			ACOnDemandClickObservable = ACOnDemandClickObservable ?? Observable.FromEventPattern(
-					handler => ACOnDemandImageView.Click += handler,
-					handler => ACOnDemandImageView.Click -= handler)
+			acOnDemandClickObservable = acOnDemandClickObservable ?? Observable.FromEventPattern(
+					handler => acOnDemandImageView.Click += handler,
+					handler => acOnDemandImageView.Click -= handler)
 				.Window(() =>
 					Observable.Interval(
 						TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
@@ -125,9 +129,9 @@ namespace Hotel.Droid.Fragments
 					this.StartActivity(breakfastInBedActivityIntent);
 				});
 
-			AmenitiesClickObservable = AmenitiesClickObservable ?? Observable.FromEventPattern(
-					handler => AmenitiesImageView.Click += handler,
-					handler => AmenitiesImageView.Click -= handler)
+			amenitiesClickObservable = amenitiesClickObservable ?? Observable.FromEventPattern(
+					handler => amenitiesImageView.Click += handler,
+					handler => amenitiesImageView.Click -= handler)
 				.Window(() =>
 					Observable.Interval(
 						TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
@@ -141,9 +145,9 @@ namespace Hotel.Droid.Fragments
 				});
 
 
-			MealRequestClickObservable = MealRequestClickObservable ?? Observable.FromEventPattern(
-					handler => MealRequestImageView.Click += handler,
-					handler => MealRequestImageView.Click -= handler)
+			mealRequestClickObservable = mealRequestClickObservable ?? Observable.FromEventPattern(
+					handler => mealRequestImageView.Click += handler,
+					handler => mealRequestImageView.Click -= handler)
 				.Window(() =>
 					Observable.Interval(
 						TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
@@ -173,23 +177,23 @@ namespace Hotel.Droid.Fragments
 
 		public void DisposeSubscriptions()
 		{
-			MealRequestClickObservable?.Dispose();
-			MealRequestClickObservable = null;
+			mealRequestClickObservable?.Dispose();
+			mealRequestClickObservable = null;
 
-			DoNotDisturbClickObservable?.Dispose();
-			DoNotDisturbClickObservable = null;
+			doNotDisturbClickObservable?.Dispose();
+			doNotDisturbClickObservable = null;
 
-			BreakfastInBedClickObservable?.Dispose();
-			BreakfastInBedClickObservable = null;
+			breakfastInBedClickObservable?.Dispose();
+			breakfastInBedClickObservable = null;
 
-			WineClickObservable?.Dispose();
-			WineClickObservable = null;
+			wineClickObservable?.Dispose();
+			wineClickObservable = null;
 
-			ACOnDemandClickObservable?.Dispose();
-			ACOnDemandClickObservable = null;
+			acOnDemandClickObservable?.Dispose();
+			acOnDemandClickObservable = null;
 
-			AmenitiesClickObservable?.Dispose();
-			AmenitiesClickObservable = null;
+			amenitiesClickObservable?.Dispose();
+			amenitiesClickObservable = null;
 		}
 	}
 }

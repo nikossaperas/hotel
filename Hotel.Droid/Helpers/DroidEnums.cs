@@ -7,7 +7,7 @@
 		Anthos = 2,
 		Faethon = 3,
 		ThingsToDo = 4,
-		Notifications = 5,
+		Events = 5,
 		Map = 6,
 		Info = 7,
 		VerifyReservation = 8,

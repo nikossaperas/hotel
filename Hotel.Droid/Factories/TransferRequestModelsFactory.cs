@@ -43,7 +43,7 @@ namespace Hotel.Droid.Factories
 			return model;
 		}
 
-		public static TransferRequest NewTransferRequest(string appcenterIntstalltionId, LatLng pickup, LatLng destination, string total, string pickUpAddress, string destinationAddrress, DateTime? scheduleTime = null)
+		public static TransferRequest NewTransferRequest(string appcenterIntstalltionId, LatLng pickup, LatLng destination, string total, string pickUpAddress, string destinationAddress, DateTime? scheduleTime = null)
 		{
 			TransferRequest newTransferRequestModel = new TransferRequest
 			{
@@ -60,7 +60,7 @@ namespace Hotel.Droid.Factories
 				DriverInstallationId = string.Empty,
 				Total = total,
 				PickUpAddress = pickUpAddress,
-				DestinationAddress = destinationAddrress,
+				DestinationAddress = destinationAddress,
 				Status = (int)Enums.TransferRequestStatus.Received,
 				Payment3DSecureRedirectUrl = string.Empty,
 				UserIdentifier = string.Empty
