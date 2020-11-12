@@ -46,52 +46,45 @@ namespace Hotel.Droid.Fragments
 		private ConstraintLayout lateCheckOutConstraint;
 		private ConstraintLayout earlyCheckInConstraint;
 
-		private ISimpleAudioPlayer SimpleAudioPlayer;
+		private ISimpleAudioPlayer simpleAudioPlayer;
 
 		//DoNotDisturb
-		private IValueEventListener FirebaseDoNotDisturbReceivedRequestsChildEventListener;
-		private Query FirebaseDoNotDisturbReceivedRequestsQuery;
-
-		private IChildEventListener FirebaseDoNotDisturbRequestsChildEventListener;
-		private Query FirebaseDoNotDisturbRequestsQuery;
-
+		private IValueEventListener firebaseDoNotDisturbReceivedRequestsChildEventListener;
+		private Query firebaseDoNotDisturbReceivedRequestsQuery;
+		private IChildEventListener firebaseDoNotDisturbRequestsChildEventListener;
+		private Query firebaseDoNotDisturbRequestsQuery;
 		//ExtraAmenities
-		private IValueEventListener FirebaseExtraAmenitiesReceivedRequestsChildEventListener;
-		private Query FirebaseExtraAmenitiesReceivedRequestsQuery;
-		private IChildEventListener FirebaseExtraAmenitiesRequestsChildEventListener;
-		private Query FirebaseExtraAmenitiesRequestsQuery;
-
+		private IValueEventListener firebaseExtraAmenitiesReceivedRequestsChildEventListener;
+		private Query firebaseExtraAmenitiesReceivedRequestsQuery;
+		private IChildEventListener firebaseExtraAmenitiesRequestsChildEventListener;
+		private Query firebaseExtraAmenitiesRequestsQuery;
 		//Meal Requests
-		private IValueEventListener FirebaseMealReceivedRequestsChildEventListener;
-		private Query FirebaseMealReceivedRequestsQuery;
-		private IChildEventListener FirebaseMealRequestsChildEventListener;
-		private Query FirebaseMealRequestsQuery;
-
+		private IValueEventListener firebaseMealReceivedRequestsChildEventListener;
+		private Query firebaseMealReceivedRequestsQuery;
+		private IChildEventListener firebaseMealRequestsChildEventListener;
+		private Query firebaseMealRequestsQuery;
 		//EarlyCheckIn
 		private IValueEventListener FirebaseEarlyCheckInReceivedRequestsChildEventListener;
 		private Query FirebaseEarlyCheckInReceivedRequestsQuery;
 		private IChildEventListener FirebaseEarlyCheckInRequestsChildEventListener;
 		private Query FirebaseEarlyCheckInRequestsQuery;
-
 		//LateCheckOut
-		private IValueEventListener FirebaseLateCheckOutReceivedRequestsChildEventListener;
-		private Query FirebaseLateCheckOutReceivedRequestsQuery;
-		private IChildEventListener FirebaseLateCheckOutRequestsChildEventListener;
-		private Query FirebaseLateCheckOutRequestsQuery;
-
+		private IValueEventListener firebaseLateCheckOutReceivedRequestsChildEventListener;
+		private Query firebaseLateCheckOutReceivedRequestsQuery;
+		private IChildEventListener firebaseLateCheckOutRequestsChildEventListener;
+		private Query firebaseLateCheckOutRequestsQuery;
 		//Transfer Requests
-		private IValueEventListener FirebaseTransferReceivedRequestsChildEventListener;
-		private Query FirebaseTransferReceivedRequestsQuery;
-		private IChildEventListener FirebaseTransferRequestsChildEventListener;
-		private Query FirebaseTransferRequestsQuery;
-
+		private IValueEventListener firebaseTransferReceivedRequestsChildEventListener;
+		private Query firebaseTransferReceivedRequestsQuery;
+		private IChildEventListener firebaseTransferRequestsChildEventListener;
+		private Query firebaseTransferRequestsQuery;
 		//Baggage Requests
-		private IValueEventListener FirebaseBaggageReceivedRequestsChildEventListener;
-		private Query FirebaseBaggageReceivedRequestsQuery;
-		private IChildEventListener FirebaseBaggageRequestsChildEventListener;
-		private Query FirebaseBaggageRequestsQuery;
+		private IValueEventListener firebaseBaggageReceivedRequestsChildEventListener;
+		private Query firebaseBaggageReceivedRequestsQuery;
+		private IChildEventListener firebaseBaggageRequestsChildEventListener;
+		private Query firebaseBaggageRequestsQuery;
 
-		private long MonitorLoadTime;
+		private long monitorLoadTime;
 
 		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
 		{
@@ -122,43 +115,43 @@ namespace Hotel.Droid.Fragments
 			this.earlyCheckInClickObservable?.Dispose();
 
 			//DoNotDisturb
-			if (FirebaseDoNotDisturbRequestsChildEventListener != null)
-				FirebaseDoNotDisturbRequestsQuery?.RemoveEventListener(FirebaseDoNotDisturbRequestsChildEventListener);
+			if (firebaseDoNotDisturbRequestsChildEventListener != null)
+				firebaseDoNotDisturbRequestsQuery?.RemoveEventListener(firebaseDoNotDisturbRequestsChildEventListener);
 
-			FirebaseDoNotDisturbRequestsChildEventListener = null;
-			FirebaseDoNotDisturbRequestsQuery = null;
+			firebaseDoNotDisturbRequestsChildEventListener = null;
+			firebaseDoNotDisturbRequestsQuery = null;
 
-			if (FirebaseDoNotDisturbRequestsChildEventListener != null)
-				FirebaseDoNotDisturbRequestsQuery?.RemoveEventListener(FirebaseDoNotDisturbRequestsChildEventListener);
+			if (firebaseDoNotDisturbRequestsChildEventListener != null)
+				firebaseDoNotDisturbRequestsQuery?.RemoveEventListener(firebaseDoNotDisturbRequestsChildEventListener);
 
-			FirebaseDoNotDisturbRequestsChildEventListener = null;
-			FirebaseDoNotDisturbRequestsQuery = null;
+			firebaseDoNotDisturbRequestsChildEventListener = null;
+			firebaseDoNotDisturbRequestsQuery = null;
 
 			//ExtraAmenities
-			if (FirebaseExtraAmenitiesRequestsChildEventListener != null)
-				FirebaseExtraAmenitiesRequestsQuery?.RemoveEventListener(FirebaseExtraAmenitiesRequestsChildEventListener);
+			if (firebaseExtraAmenitiesRequestsChildEventListener != null)
+				firebaseExtraAmenitiesRequestsQuery?.RemoveEventListener(firebaseExtraAmenitiesRequestsChildEventListener);
 
-			FirebaseExtraAmenitiesRequestsChildEventListener = null;
-			FirebaseExtraAmenitiesRequestsQuery = null;
+			firebaseExtraAmenitiesRequestsChildEventListener = null;
+			firebaseExtraAmenitiesRequestsQuery = null;
 
-			if (FirebaseExtraAmenitiesRequestsChildEventListener != null)
-				FirebaseExtraAmenitiesRequestsQuery?.RemoveEventListener(FirebaseExtraAmenitiesRequestsChildEventListener);
+			if (firebaseExtraAmenitiesRequestsChildEventListener != null)
+				firebaseExtraAmenitiesRequestsQuery?.RemoveEventListener(firebaseExtraAmenitiesRequestsChildEventListener);
 
-			FirebaseExtraAmenitiesRequestsChildEventListener = null;
-			FirebaseExtraAmenitiesRequestsQuery = null;
+			firebaseExtraAmenitiesRequestsChildEventListener = null;
+			firebaseExtraAmenitiesRequestsQuery = null;
 
 			//MealRequests
-			if (FirebaseMealRequestsChildEventListener != null)
-				FirebaseMealRequestsQuery?.RemoveEventListener(FirebaseMealRequestsChildEventListener);
+			if (firebaseMealRequestsChildEventListener != null)
+				firebaseMealRequestsQuery?.RemoveEventListener(firebaseMealRequestsChildEventListener);
 
-			FirebaseMealRequestsChildEventListener = null;
-			FirebaseMealRequestsQuery = null;
+			firebaseMealRequestsChildEventListener = null;
+			firebaseMealRequestsQuery = null;
 
-			if (FirebaseMealRequestsChildEventListener != null)
-				FirebaseMealRequestsQuery?.RemoveEventListener(FirebaseMealRequestsChildEventListener);
+			if (firebaseMealRequestsChildEventListener != null)
+				firebaseMealRequestsQuery?.RemoveEventListener(firebaseMealRequestsChildEventListener);
 
-			FirebaseMealRequestsChildEventListener = null;
-			FirebaseMealRequestsQuery = null;
+			firebaseMealRequestsChildEventListener = null;
+			firebaseMealRequestsQuery = null;
 
 			//EarlyCheckIn
 			if (FirebaseEarlyCheckInRequestsChildEventListener != null)
@@ -174,59 +167,78 @@ namespace Hotel.Droid.Fragments
 			FirebaseEarlyCheckInRequestsQuery = null;
 
 			//LateCheckOut
-			if (FirebaseLateCheckOutRequestsChildEventListener != null)
-				FirebaseLateCheckOutRequestsQuery?.RemoveEventListener(FirebaseLateCheckOutRequestsChildEventListener);
+			if (firebaseLateCheckOutRequestsChildEventListener != null)
+				firebaseLateCheckOutRequestsQuery?.RemoveEventListener(firebaseLateCheckOutRequestsChildEventListener);
 
-			FirebaseLateCheckOutRequestsChildEventListener = null;
-			FirebaseLateCheckOutRequestsQuery = null;
+			firebaseLateCheckOutRequestsChildEventListener = null;
+			firebaseLateCheckOutRequestsQuery = null;
 
-			if (FirebaseLateCheckOutRequestsChildEventListener != null)
-				FirebaseLateCheckOutRequestsQuery?.RemoveEventListener(FirebaseLateCheckOutRequestsChildEventListener);
+			if (firebaseLateCheckOutRequestsChildEventListener != null)
+				firebaseLateCheckOutRequestsQuery?.RemoveEventListener(firebaseLateCheckOutRequestsChildEventListener);
 
-			FirebaseLateCheckOutRequestsChildEventListener = null;
-			FirebaseLateCheckOutRequestsQuery = null;
+			firebaseLateCheckOutRequestsChildEventListener = null;
+			firebaseLateCheckOutRequestsQuery = null;
 
 
 			//TransferRequests
-			if (FirebaseTransferRequestsChildEventListener != null)
-				FirebaseTransferRequestsQuery?.RemoveEventListener(FirebaseTransferRequestsChildEventListener);
+			if (firebaseTransferRequestsChildEventListener != null)
+				firebaseTransferRequestsQuery?.RemoveEventListener(firebaseTransferRequestsChildEventListener);
 
-			FirebaseTransferRequestsChildEventListener = null;
-			FirebaseTransferRequestsQuery = null;
+			firebaseTransferRequestsChildEventListener = null;
+			firebaseTransferRequestsQuery = null;
 
-			if (FirebaseTransferRequestsChildEventListener != null)
-				FirebaseTransferRequestsQuery?.RemoveEventListener(FirebaseTransferRequestsChildEventListener);
+			if (firebaseTransferRequestsChildEventListener != null)
+				firebaseTransferRequestsQuery?.RemoveEventListener(firebaseTransferRequestsChildEventListener);
 
-			FirebaseTransferRequestsChildEventListener = null;
-			FirebaseTransferRequestsQuery = null;
+			firebaseTransferRequestsChildEventListener = null;
+			firebaseTransferRequestsQuery = null;
 
 
 			//Baggage Requests
-			if (FirebaseBaggageRequestsChildEventListener != null)
-				FirebaseBaggageRequestsQuery?.RemoveEventListener(FirebaseBaggageRequestsChildEventListener);
+			if (firebaseBaggageRequestsChildEventListener != null)
+				firebaseBaggageRequestsQuery?.RemoveEventListener(firebaseBaggageRequestsChildEventListener);
 
-			FirebaseBaggageRequestsChildEventListener = null;
-			FirebaseBaggageRequestsQuery = null;
+			firebaseBaggageRequestsChildEventListener = null;
+			firebaseBaggageRequestsQuery = null;
 
-			if (FirebaseBaggageRequestsChildEventListener != null)
-				FirebaseBaggageRequestsQuery?.RemoveEventListener(FirebaseBaggageRequestsChildEventListener);
+			if (firebaseBaggageRequestsChildEventListener != null)
+				firebaseBaggageRequestsQuery?.RemoveEventListener(firebaseBaggageRequestsChildEventListener);
 
-			FirebaseBaggageRequestsChildEventListener = null;
-			FirebaseBaggageRequestsQuery = null;
+			firebaseBaggageRequestsChildEventListener = null;
+			firebaseBaggageRequestsQuery = null;
 
 		}
 
 		public void Init(bool goToMonitorPage = false)
 		{
-			this.MonitorLoadTime = DroidUtils.GetCurrentUnixTimeInMilliseconds();
+			if (goToMonitorPage)
+			{
+				Xamarin.Essentials.MainThread.InvokeOnMainThreadAsync(async () =>
+				{
+					if (HotelApplication.Instance.Role == Enums.Role.Driver.ToString() ||
+						HotelApplication.Instance.Role == Enums.Role.Administrator.ToString())
+					{
+						await GotToTransferRequestsMonitorActivity();
+					}
+					else if (HotelApplication.Instance.Role == Enums.Role.Chef.ToString() ||
+							 HotelApplication.Instance.Role == Enums.Role.Administrator.ToString())
+					{
+						await GoToMealRequestMonitorActivity();
+					}
+				});
+
+				return;
+			}
+
+			this.monitorLoadTime = DroidUtils.GetCurrentUnixTimeInMilliseconds();
 
 			try
 			{
-				if (SimpleAudioPlayer == null)
+				if (simpleAudioPlayer == null)
 				{
-					SimpleAudioPlayer = CrossSimpleAudioPlayer.CreateSimpleAudioPlayer();
-					Stream beepStream = GetType().Assembly.GetManifestResourceStream("IlianthosHouses.Resources.beep.mp3");
-					bool isSuccess = SimpleAudioPlayer.Load(beepStream);
+					simpleAudioPlayer = CrossSimpleAudioPlayer.CreateSimpleAudioPlayer();
+					Stream beepStream = GetType().Assembly.GetManifestResourceStream("com.realtimemechanics.hotel.droid.Resources.beep.mp3");
+					simpleAudioPlayer.Load(beepStream);
 				}
 			}
 			catch (Exception ex)
@@ -428,51 +440,33 @@ namespace Hotel.Droid.Fragments
 			//Baggage Requests
 			GetBaggageReceivedRequests();
 			InitBaggageRequestsListeners();
-			
-			//TODO:Maybe this should be moved to the top of the method in order to be invoked from the very start - and have a return statemnt at teh end
-			if (goToMonitorPage)
-			{
-				Xamarin.Essentials.MainThread.InvokeOnMainThreadAsync(async () =>
-				{
-					if (HotelApplication.Instance.Role == Enums.Role.Driver.ToString() ||
-						HotelApplication.Instance.Role == Enums.Role.Administrator.ToString())
-					{
-						await GotToTransferRequestsMonitorActivity();
-					}
-					else if (HotelApplication.Instance.Role == Enums.Role.Chef.ToString() ||
-							 HotelApplication.Instance.Role == Enums.Role.Administrator.ToString())
-					{
-						await GoToMealRequestMonitorActivity();
-					}
-				});
-			}
 		}
 
 		#region DoNotDisturb
 		private void GetDoNotDisturbReceivedRequests()
 		{
 			//Get all Requests that have status as received
-			if (FirebaseDoNotDisturbReceivedRequestsChildEventListener != null)
-				FirebaseDoNotDisturbReceivedRequestsQuery?.RemoveEventListener(FirebaseDoNotDisturbReceivedRequestsChildEventListener);
+			if (firebaseDoNotDisturbReceivedRequestsChildEventListener != null)
+				firebaseDoNotDisturbReceivedRequestsQuery?.RemoveEventListener(firebaseDoNotDisturbReceivedRequestsChildEventListener);
 
-			if (FirebaseDoNotDisturbReceivedRequestsQuery == null)
-				FirebaseDoNotDisturbReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference($"{nameof(Enums.RoomServices.DoNotDisturb)}Requests").OrderByChild("Status").EqualTo(0);
+			if (firebaseDoNotDisturbReceivedRequestsQuery == null)
+				firebaseDoNotDisturbReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.RoomServices.DoNotDisturb)).OrderByChild("Status").EqualTo((int)Enums.BasicServiceRequestsStatus.Received);
 
-			FirebaseDoNotDisturbReceivedRequestsChildEventListener = new FirebaseBasicServiceReceivedRequestEventListener(this, $"{nameof(Enums.RoomServices.DoNotDisturb)}Requests");
-			FirebaseDoNotDisturbReceivedRequestsQuery.AddListenerForSingleValueEvent(FirebaseDoNotDisturbReceivedRequestsChildEventListener);
+			firebaseDoNotDisturbReceivedRequestsChildEventListener = new FirebaseBasicServiceReceivedRequestEventListener(this, Utils.GetCollectionName(Enums.RoomServices.DoNotDisturb));
+			firebaseDoNotDisturbReceivedRequestsQuery.AddListenerForSingleValueEvent(firebaseDoNotDisturbReceivedRequestsChildEventListener);
 		}
 		private void InitDoNotDisturbListeners()
 		{
 			//Listen for all changes in the Requests
-			if (FirebaseDoNotDisturbRequestsChildEventListener != null)
-				FirebaseDoNotDisturbRequestsQuery?.RemoveEventListener(FirebaseDoNotDisturbRequestsChildEventListener);
+			if (firebaseDoNotDisturbRequestsChildEventListener != null)
+				firebaseDoNotDisturbRequestsQuery?.RemoveEventListener(firebaseDoNotDisturbRequestsChildEventListener);
 
-			if (FirebaseDoNotDisturbRequestsQuery == null)
-				FirebaseDoNotDisturbRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference($"{nameof(Enums.RoomServices.DoNotDisturb)}Requests").OrderByChild("Status");
+			if (firebaseDoNotDisturbRequestsQuery == null)
+				firebaseDoNotDisturbRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.RoomServices.DoNotDisturb)).OrderByChild("Status");
 
-			FirebaseDoNotDisturbRequestsChildEventListener = new FirebaseRequestChildEventListener(this, $"{nameof(Enums.RoomServices.DoNotDisturb)}Requests");
+			firebaseDoNotDisturbRequestsChildEventListener = new FirebaseRequestChildEventListener(this, Utils.GetCollectionName(Enums.RoomServices.DoNotDisturb));
 
-			FirebaseDoNotDisturbRequestsQuery.AddChildEventListener(FirebaseDoNotDisturbRequestsChildEventListener);
+			firebaseDoNotDisturbRequestsQuery.AddChildEventListener(firebaseDoNotDisturbRequestsChildEventListener);
 		}
 		#endregion
 
@@ -480,27 +474,27 @@ namespace Hotel.Droid.Fragments
 		private void GetExtraAmenitiesReceivedRequests()
 		{
 			//Get all Requests that have status as received
-			if (FirebaseExtraAmenitiesReceivedRequestsChildEventListener != null)
-				FirebaseExtraAmenitiesReceivedRequestsQuery?.RemoveEventListener(FirebaseExtraAmenitiesReceivedRequestsChildEventListener);
+			if (firebaseExtraAmenitiesReceivedRequestsChildEventListener != null)
+				firebaseExtraAmenitiesReceivedRequestsQuery?.RemoveEventListener(firebaseExtraAmenitiesReceivedRequestsChildEventListener);
 
-			if (FirebaseExtraAmenitiesReceivedRequestsQuery == null)
-				FirebaseExtraAmenitiesReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference($"{nameof(Enums.RoomServices.Amenities)}Requests").OrderByChild("Status").EqualTo(0);
+			if (firebaseExtraAmenitiesReceivedRequestsQuery == null)
+				firebaseExtraAmenitiesReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.RoomServices.Amenities)).OrderByChild("Status").EqualTo((int)Enums.BasicServiceRequestsStatus.Received);
 
-			FirebaseExtraAmenitiesReceivedRequestsChildEventListener = new FirebaseBasicServiceReceivedRequestEventListener(this, $"{nameof(Enums.RoomServices.Amenities)}Requests");
-			FirebaseExtraAmenitiesReceivedRequestsQuery.AddListenerForSingleValueEvent(FirebaseExtraAmenitiesReceivedRequestsChildEventListener);
+			firebaseExtraAmenitiesReceivedRequestsChildEventListener = new FirebaseBasicServiceReceivedRequestEventListener(this, Utils.GetCollectionName(Enums.RoomServices.Amenities));
+			firebaseExtraAmenitiesReceivedRequestsQuery.AddListenerForSingleValueEvent(firebaseExtraAmenitiesReceivedRequestsChildEventListener);
 		}
 		private void InitExtraAmenitiesListeners()
 		{
 			//Listen for all changes in the Requests
-			if (FirebaseExtraAmenitiesRequestsChildEventListener != null)
-				FirebaseExtraAmenitiesRequestsQuery?.RemoveEventListener(FirebaseExtraAmenitiesRequestsChildEventListener);
+			if (firebaseExtraAmenitiesRequestsChildEventListener != null)
+				firebaseExtraAmenitiesRequestsQuery?.RemoveEventListener(firebaseExtraAmenitiesRequestsChildEventListener);
 
-			if (FirebaseExtraAmenitiesRequestsQuery == null)
-				FirebaseExtraAmenitiesRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference($"{nameof(Enums.RoomServices.Amenities)}Requests").OrderByChild("Status");
+			if (firebaseExtraAmenitiesRequestsQuery == null)
+				firebaseExtraAmenitiesRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.RoomServices.Amenities)).OrderByChild("Status");
 
-			FirebaseExtraAmenitiesRequestsChildEventListener = new FirebaseRequestChildEventListener(this, $"{nameof(Enums.RoomServices.Amenities)}Requests");
+			firebaseExtraAmenitiesRequestsChildEventListener = new FirebaseRequestChildEventListener(this, Utils.GetCollectionName(Enums.RoomServices.Amenities));
 
-			FirebaseExtraAmenitiesRequestsQuery.AddChildEventListener(FirebaseExtraAmenitiesRequestsChildEventListener);
+			firebaseExtraAmenitiesRequestsQuery.AddChildEventListener(firebaseExtraAmenitiesRequestsChildEventListener);
 		}
 		#endregion
 
@@ -508,27 +502,27 @@ namespace Hotel.Droid.Fragments
 		private void GetMealReceivedRequests()
 		{
 			//Get all Requests that have status as received
-			if (FirebaseMealReceivedRequestsChildEventListener != null)
-				FirebaseMealReceivedRequestsQuery?.RemoveEventListener(FirebaseMealReceivedRequestsChildEventListener);
+			if (firebaseMealReceivedRequestsChildEventListener != null)
+				firebaseMealReceivedRequestsQuery?.RemoveEventListener(firebaseMealReceivedRequestsChildEventListener);
 
-			if (FirebaseMealReceivedRequestsQuery == null)
-				FirebaseMealReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference($"{Utils.GetCollectionName(Enums.RoomServices.Meal)}").OrderByChild("Status").EqualTo(0);
+			if (firebaseMealReceivedRequestsQuery == null)
+				firebaseMealReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.RoomServices.Meal)).OrderByChild("Status").EqualTo(0);
 
-			FirebaseMealReceivedRequestsChildEventListener = new FirebaseBasicServiceReceivedRequestEventListener(this, $"{Utils.GetCollectionName(Enums.RoomServices.Meal)}");
-			FirebaseMealReceivedRequestsQuery.AddListenerForSingleValueEvent(FirebaseMealReceivedRequestsChildEventListener);
+			firebaseMealReceivedRequestsChildEventListener = new FirebaseBasicServiceReceivedRequestEventListener(this, Utils.GetCollectionName(Enums.RoomServices.Meal));
+			firebaseMealReceivedRequestsQuery.AddListenerForSingleValueEvent(firebaseMealReceivedRequestsChildEventListener);
 		}
 		private void InitMealRequestListeners()
 		{
 			//Listen for all changes in the Requests
-			if (FirebaseMealRequestsChildEventListener != null)
-				FirebaseMealRequestsQuery?.RemoveEventListener(FirebaseMealRequestsChildEventListener);
+			if (firebaseMealRequestsChildEventListener != null)
+				firebaseMealRequestsQuery?.RemoveEventListener(firebaseMealRequestsChildEventListener);
 
-			if (FirebaseMealRequestsQuery == null)
-				FirebaseMealRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference($"{Utils.GetCollectionName(Enums.RoomServices.Meal)}").OrderByChild("Status");
+			if (firebaseMealRequestsQuery == null)
+				firebaseMealRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.RoomServices.Meal)).OrderByChild("Status");
 
-			FirebaseMealRequestsChildEventListener = new FirebaseRequestChildEventListener(this, $"{Utils.GetCollectionName(Enums.RoomServices.Meal)}");
+			firebaseMealRequestsChildEventListener = new FirebaseRequestChildEventListener(this, Utils.GetCollectionName(Enums.RoomServices.Meal));
 
-			FirebaseMealRequestsQuery.AddChildEventListener(FirebaseMealRequestsChildEventListener);
+			firebaseMealRequestsQuery.AddChildEventListener(firebaseMealRequestsChildEventListener);
 		}
 		#endregion
 
@@ -540,9 +534,9 @@ namespace Hotel.Droid.Fragments
 				FirebaseEarlyCheckInReceivedRequestsQuery?.RemoveEventListener(FirebaseEarlyCheckInReceivedRequestsChildEventListener);
 
 			if (FirebaseEarlyCheckInReceivedRequestsQuery == null)
-				FirebaseEarlyCheckInReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference($"{nameof(Enums.HotelServices.EarlyCheckIn)}Requests").OrderByChild("Status").EqualTo(0);
+				FirebaseEarlyCheckInReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.HotelServices.EarlyCheckIn)).OrderByChild("Status").EqualTo((int)Enums.BasicServiceRequestsStatus.Received);
 
-			FirebaseEarlyCheckInReceivedRequestsChildEventListener = new FirebaseBasicServiceReceivedRequestEventListener(this, $"{nameof(Enums.HotelServices.EarlyCheckIn)}Requests");
+			FirebaseEarlyCheckInReceivedRequestsChildEventListener = new FirebaseBasicServiceReceivedRequestEventListener(this, Utils.GetCollectionName(Enums.HotelServices.EarlyCheckIn));
 			FirebaseEarlyCheckInReceivedRequestsQuery.AddListenerForSingleValueEvent(FirebaseEarlyCheckInReceivedRequestsChildEventListener);
 		}
 		private void InitEarlyCheckInListeners()
@@ -552,9 +546,9 @@ namespace Hotel.Droid.Fragments
 				FirebaseEarlyCheckInRequestsQuery?.RemoveEventListener(FirebaseEarlyCheckInRequestsChildEventListener);
 
 			if (FirebaseEarlyCheckInRequestsQuery == null)
-				FirebaseEarlyCheckInRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference($"{nameof(Enums.HotelServices.EarlyCheckIn)}Requests").OrderByChild("Status");
+				FirebaseEarlyCheckInRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.HotelServices.EarlyCheckIn)).OrderByChild("Status");
 
-			FirebaseEarlyCheckInRequestsChildEventListener = new FirebaseRequestChildEventListener(this, $"{nameof(Enums.HotelServices.EarlyCheckIn)}Requests");
+			FirebaseEarlyCheckInRequestsChildEventListener = new FirebaseRequestChildEventListener(this, Utils.GetCollectionName(Enums.HotelServices.EarlyCheckIn));
 
 			FirebaseEarlyCheckInRequestsQuery.AddChildEventListener(FirebaseEarlyCheckInRequestsChildEventListener);
 		}
@@ -564,27 +558,27 @@ namespace Hotel.Droid.Fragments
 		private void GetLateCheckOutReceivedRequests()
 		{
 			//Get all Requests that have status as received
-			if (FirebaseLateCheckOutReceivedRequestsChildEventListener != null)
-				FirebaseLateCheckOutReceivedRequestsQuery?.RemoveEventListener(FirebaseLateCheckOutReceivedRequestsChildEventListener);
+			if (firebaseLateCheckOutReceivedRequestsChildEventListener != null)
+				firebaseLateCheckOutReceivedRequestsQuery?.RemoveEventListener(firebaseLateCheckOutReceivedRequestsChildEventListener);
 
-			if (FirebaseLateCheckOutReceivedRequestsQuery == null)
-				FirebaseLateCheckOutReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference($"{nameof(Enums.HotelServices.LateCheckOut)}Requests").OrderByChild("Status").EqualTo(0);
+			if (firebaseLateCheckOutReceivedRequestsQuery == null)
+				firebaseLateCheckOutReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.HotelServices.LateCheckOut)).OrderByChild("Status").EqualTo((int)Enums.BasicServiceRequestsStatus.Received);
 
-			FirebaseLateCheckOutReceivedRequestsChildEventListener = new FirebaseBasicServiceReceivedRequestEventListener(this, $"{nameof(Enums.HotelServices.LateCheckOut)}Requests");
-			FirebaseLateCheckOutReceivedRequestsQuery.AddListenerForSingleValueEvent(FirebaseLateCheckOutReceivedRequestsChildEventListener);
+			firebaseLateCheckOutReceivedRequestsChildEventListener = new FirebaseBasicServiceReceivedRequestEventListener(this, Utils.GetCollectionName(Enums.HotelServices.LateCheckOut));
+			firebaseLateCheckOutReceivedRequestsQuery.AddListenerForSingleValueEvent(firebaseLateCheckOutReceivedRequestsChildEventListener);
 		}
 		private void InitLateCheckOutListeners()
 		{
 			//Listen for all changes in the Requests
-			if (FirebaseLateCheckOutRequestsChildEventListener != null)
-				FirebaseLateCheckOutRequestsQuery?.RemoveEventListener(FirebaseLateCheckOutRequestsChildEventListener);
+			if (firebaseLateCheckOutRequestsChildEventListener != null)
+				firebaseLateCheckOutRequestsQuery?.RemoveEventListener(firebaseLateCheckOutRequestsChildEventListener);
 
-			if (FirebaseLateCheckOutRequestsQuery == null)
-				FirebaseLateCheckOutRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference($"{nameof(Enums.HotelServices.LateCheckOut)}Requests").OrderByChild("Status");
+			if (firebaseLateCheckOutRequestsQuery == null)
+				firebaseLateCheckOutRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.HotelServices.LateCheckOut)).OrderByChild("Status");
 
-			FirebaseLateCheckOutRequestsChildEventListener = new FirebaseRequestChildEventListener(this, $"{nameof(Enums.HotelServices.LateCheckOut)}Requests");
+			firebaseLateCheckOutRequestsChildEventListener = new FirebaseRequestChildEventListener(this, Utils.GetCollectionName(Enums.HotelServices.LateCheckOut));
 
-			FirebaseLateCheckOutRequestsQuery.AddChildEventListener(FirebaseLateCheckOutRequestsChildEventListener);
+			firebaseLateCheckOutRequestsQuery.AddChildEventListener(firebaseLateCheckOutRequestsChildEventListener);
 		}
 		#endregion
 
@@ -592,27 +586,27 @@ namespace Hotel.Droid.Fragments
 		private void GetTransferReceivedRequests()
 		{
 			//Get all Requests that have status as received
-			if (FirebaseTransferReceivedRequestsChildEventListener != null)
-				FirebaseTransferReceivedRequestsQuery?.RemoveEventListener(FirebaseTransferReceivedRequestsChildEventListener);
+			if (firebaseTransferReceivedRequestsChildEventListener != null)
+				firebaseTransferReceivedRequestsQuery?.RemoveEventListener(firebaseTransferReceivedRequestsChildEventListener);
 
-			if (FirebaseTransferReceivedRequestsQuery == null)
-				FirebaseTransferReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference($"{Utils.GetCollectionName(Enums.HotelServices.Transfer)}").OrderByChild("Status").EqualTo(0);
+			if (firebaseTransferReceivedRequestsQuery == null)
+				firebaseTransferReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.HotelServices.Transfer)).OrderByChild("Status").EqualTo((int)Enums.BasicServiceRequestsStatus.Received);
 
-			FirebaseTransferReceivedRequestsChildEventListener = new FirebaseBasicServiceReceivedRequestEventListener(this, $"{Utils.GetCollectionName(Enums.HotelServices.Transfer)}");
-			FirebaseTransferReceivedRequestsQuery.AddListenerForSingleValueEvent(FirebaseTransferReceivedRequestsChildEventListener);
+			firebaseTransferReceivedRequestsChildEventListener = new FirebaseBasicServiceReceivedRequestEventListener(this, Utils.GetCollectionName(Enums.HotelServices.Transfer));
+			firebaseTransferReceivedRequestsQuery.AddListenerForSingleValueEvent(firebaseTransferReceivedRequestsChildEventListener);
 		}
 		private void InitTransferRequestListeners()
 		{
 			//Listen for all changes in the Requests
-			if (FirebaseTransferRequestsChildEventListener != null)
-				FirebaseTransferRequestsQuery?.RemoveEventListener(FirebaseTransferRequestsChildEventListener);
+			if (firebaseTransferRequestsChildEventListener != null)
+				firebaseTransferRequestsQuery?.RemoveEventListener(firebaseTransferRequestsChildEventListener);
 
-			if (FirebaseTransferRequestsQuery == null)
-				FirebaseTransferRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference($"{Utils.GetCollectionName(Enums.HotelServices.Transfer)}").OrderByChild("Status");
+			if (firebaseTransferRequestsQuery == null)
+				firebaseTransferRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.HotelServices.Transfer)).OrderByChild("Status");
 
-			FirebaseTransferRequestsChildEventListener = new FirebaseRequestChildEventListener(this, $"{Utils.GetCollectionName(Enums.HotelServices.Transfer)}");
+			firebaseTransferRequestsChildEventListener = new FirebaseRequestChildEventListener(this, Utils.GetCollectionName(Enums.HotelServices.Transfer));
 
-			FirebaseTransferRequestsQuery.AddChildEventListener(FirebaseTransferRequestsChildEventListener);
+			firebaseTransferRequestsQuery.AddChildEventListener(firebaseTransferRequestsChildEventListener);
 		}
 		#endregion
 
@@ -621,37 +615,37 @@ namespace Hotel.Droid.Fragments
 		private void GetBaggageReceivedRequests()
 		{
 			//Get all Requests that have status as received
-			if (FirebaseBaggageReceivedRequestsChildEventListener != null)
-				FirebaseBaggageReceivedRequestsQuery?.RemoveEventListener(FirebaseBaggageReceivedRequestsChildEventListener);
+			if (firebaseBaggageReceivedRequestsChildEventListener != null)
+				firebaseBaggageReceivedRequestsQuery?.RemoveEventListener(firebaseBaggageReceivedRequestsChildEventListener);
 
-			if (FirebaseBaggageReceivedRequestsQuery == null)
-				FirebaseBaggageReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference($"{nameof(Enums.HotelServices.Baggage)}Requests").OrderByChild("Status").EqualTo(0);
+			if (firebaseBaggageReceivedRequestsQuery == null)
+				firebaseBaggageReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.HotelServices.Baggage)).OrderByChild("Status").EqualTo((int)Enums.BasicServiceRequestsStatus.Received);
 
-			FirebaseBaggageReceivedRequestsChildEventListener = new FirebaseBasicServiceReceivedRequestEventListener(this, $"{nameof(Enums.HotelServices.Baggage)}Requests");
-			FirebaseBaggageReceivedRequestsQuery.AddListenerForSingleValueEvent(FirebaseBaggageReceivedRequestsChildEventListener);
+			firebaseBaggageReceivedRequestsChildEventListener = new FirebaseBasicServiceReceivedRequestEventListener(this, Utils.GetCollectionName(Enums.HotelServices.Baggage));
+			firebaseBaggageReceivedRequestsQuery.AddListenerForSingleValueEvent(firebaseBaggageReceivedRequestsChildEventListener);
 		}
 
 		private void InitBaggageRequestsListeners()
 		{
 			//Listen for all changes in the Requests
-			if (FirebaseBaggageRequestsChildEventListener != null)
-				FirebaseBaggageRequestsQuery?.RemoveEventListener(FirebaseBaggageRequestsChildEventListener);
+			if (firebaseBaggageRequestsChildEventListener != null)
+				firebaseBaggageRequestsQuery?.RemoveEventListener(firebaseBaggageRequestsChildEventListener);
 
-			if (FirebaseBaggageRequestsQuery == null)
-				FirebaseBaggageRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference($"{nameof(Enums.HotelServices.Baggage)}Requests").OrderByChild("Status");
+			if (firebaseBaggageRequestsQuery == null)
+				firebaseBaggageRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.HotelServices.Baggage)).OrderByChild("Status");
 
-			FirebaseBaggageRequestsChildEventListener = new FirebaseRequestChildEventListener(this, $"{nameof(Enums.HotelServices.Baggage)}Requests");
+			firebaseBaggageRequestsChildEventListener = new FirebaseRequestChildEventListener(this, Utils.GetCollectionName(Enums.HotelServices.Baggage));
 
-			FirebaseBaggageRequestsQuery.AddChildEventListener(FirebaseBaggageRequestsChildEventListener);
+			firebaseBaggageRequestsQuery.AddChildEventListener(firebaseBaggageRequestsChildEventListener);
 		}
 
 		#endregion
 
 		public void HandleReceivedItem(string serviceName, long requestTime)
 		{
-			if (requestTime > MonitorLoadTime)
+			if (requestTime > monitorLoadTime)
 			{
-				switch (serviceName.Replace("Requests", ""))
+				switch (Utils.GetServiceNameFromCollectionName(serviceName))
 				{
 					case nameof(Enums.RoomServices.DoNotDisturb):
 						{
@@ -663,7 +657,7 @@ namespace Hotel.Droid.Fragments
 							GetExtraAmenitiesReceivedRequests();
 							break;
 						}
-					case "Meal":
+					case nameof(Enums.RoomServices.Meal):
 						{
 							GetMealReceivedRequests();
 							break;
@@ -683,22 +677,21 @@ namespace Hotel.Droid.Fragments
 							GetBaggageReceivedRequests();
 							break;
 						}
-					case "Transfer":
+					case nameof(Enums.HotelServices.Transfer):
 						{
 							GetTransferReceivedRequests();
 							break;
 						}
-						//TODO:Add the rest services!
 				}
 
-				if (SimpleAudioPlayer != null && !SimpleAudioPlayer.IsPlaying)
-					SimpleAudioPlayer.Play();
+				if (simpleAudioPlayer != null && !simpleAudioPlayer.IsPlaying)
+					simpleAudioPlayer.Play();
 			}
 		}
 
 		public void HandleUpdatedItem(string serviceName)
 		{
-			switch (serviceName.Replace("Requests", ""))
+			switch (Utils.GetServiceNameFromCollectionName(serviceName))
 			{
 				case nameof(Enums.RoomServices.DoNotDisturb):
 					{
@@ -710,7 +703,7 @@ namespace Hotel.Droid.Fragments
 						GetExtraAmenitiesReceivedRequests();
 						break;
 					}
-				case "Meal":
+				case nameof(Enums.RoomServices.Meal):
 					{
 						GetMealReceivedRequests();
 						break;
@@ -730,18 +723,17 @@ namespace Hotel.Droid.Fragments
 						GetLateCheckOutReceivedRequests();
 						break;
 					}
-				case "Transfer":
+				case nameof(Enums.HotelServices.Transfer):
 					{
 						GetTransferReceivedRequests();
 						break;
 					}
-					//TODO:Add the rest services!
 			}
 		}
 
 		public void HandleRemovedItem(string serviceName)
 		{
-			switch (serviceName.Replace("Requests", ""))
+			switch (Utils.GetServiceNameFromCollectionName(serviceName))
 			{
 				case nameof(Enums.RoomServices.DoNotDisturb):
 					{
@@ -753,7 +745,7 @@ namespace Hotel.Droid.Fragments
 						GetExtraAmenitiesReceivedRequests();
 						break;
 					}
-				case "Meal":
+				case nameof(Enums.RoomServices.Meal):
 					{
 						GetMealReceivedRequests();
 						break;
@@ -773,62 +765,67 @@ namespace Hotel.Droid.Fragments
 						GetLateCheckOutReceivedRequests();
 						break;
 					}
-				case "Transfer":
+				case nameof(Enums.HotelServices.Transfer):
 					{
 						GetTransferReceivedRequests();
 						break;
 					}
-					//TODO:Add the rest services!
 			}
 		}
 
 		public void HandleReceivedItems(string serviceName, int count)
 		{
-			switch (serviceName.Replace("Requests", ""))
+			switch (Utils.GetServiceNameFromCollectionName(serviceName))
 			{
 				case nameof(Enums.RoomServices.DoNotDisturb):
 					{
 						View doNotDisturbBadge = this.View.FindViewById<View>(Resource.Id.fragment_administration_DoNotDisturb_request_badge);
-						doNotDisturbBadge.Visibility = count == 0 ? ViewStates.Gone : ViewStates.Visible;
+						if (doNotDisturbBadge != null)
+							doNotDisturbBadge.Visibility = count == 0 ? ViewStates.Gone : ViewStates.Visible;
 						break;
 					}
 				case nameof(Enums.RoomServices.Amenities):
 					{
 						View extraAmenitiesBadge = this.View.FindViewById<View>(Resource.Id.fragment_administration_ExtraAmenities_request_badge);
-						extraAmenitiesBadge.Visibility = count == 0 ? ViewStates.Gone : ViewStates.Visible;
+						if (extraAmenitiesBadge != null)
+							extraAmenitiesBadge.Visibility = count == 0 ? ViewStates.Gone : ViewStates.Visible;
 						break;
 					}
-				case "Meal":
+				case nameof(Enums.RoomServices.Meal):
 					{
 						View mealRequestBadge = this.View.FindViewById<View>(Resource.Id.fragment_administration_meal_request_badge);
-						mealRequestBadge.Visibility = count == 0 ? ViewStates.Gone : ViewStates.Visible;
+						if (mealRequestBadge != null)
+							mealRequestBadge.Visibility = count == 0 ? ViewStates.Gone : ViewStates.Visible;
 						break;
 					}
 				case nameof(Enums.HotelServices.EarlyCheckIn):
 					{
 						View earlyCheckInRequestBadge = this.View.FindViewById<View>(Resource.Id.fragment_administration_EarlyCheckIn_request_badge);
-						earlyCheckInRequestBadge.Visibility = count == 0 ? ViewStates.Gone : ViewStates.Visible;
+						if (earlyCheckInRequestBadge != null)
+							earlyCheckInRequestBadge.Visibility = count == 0 ? ViewStates.Gone : ViewStates.Visible;
 						break;
 					}
 				case nameof(Enums.HotelServices.Baggage):
 					{
 						View baggageRequestBadge = this.View.FindViewById<View>(Resource.Id.fragment_administration_BaggageRequest_request_badge);
-						baggageRequestBadge.Visibility = count == 0 ? ViewStates.Gone : ViewStates.Visible;
+						if (baggageRequestBadge != null)
+							baggageRequestBadge.Visibility = count == 0 ? ViewStates.Gone : ViewStates.Visible;
 						break;
 					}
 				case nameof(Enums.HotelServices.LateCheckOut):
 					{
 						View lateCheckOutRequestBadge = this.View.FindViewById<View>(Resource.Id.fragment_administration_LateCheckout_request_badge);
-						lateCheckOutRequestBadge.Visibility = count == 0 ? ViewStates.Gone : ViewStates.Visible;
+						if (lateCheckOutRequestBadge != null)
+							lateCheckOutRequestBadge.Visibility = count == 0 ? ViewStates.Gone : ViewStates.Visible;
 						break;
 					}
-				case "Transfer":
+				case nameof(Enums.HotelServices.Transfer):
 					{
 						View transferRequestBadge = this.View.FindViewById<View>(Resource.Id.fragment_administration_transfer_request_badge);
-						transferRequestBadge.Visibility = count == 0 ? ViewStates.Gone : ViewStates.Visible;
+						if (transferRequestBadge != null)
+							transferRequestBadge.Visibility = count == 0 ? ViewStates.Gone : ViewStates.Visible;
 						break;
 					}
-					//TODO:Add the rest services!
 			}
 		}
 
@@ -844,7 +841,7 @@ namespace Hotel.Droid.Fragments
 			}
 			else
 			{
-				UIHelper.ShowSnackBar(this.Activity, "You are not authorized to monitor this service", Snackbar.LengthLong);
+				UIHelper.ShowSnackBar(this.Activity, GetString(Resource.String.UnauthorizedOnMonitor), Snackbar.LengthLong);
 			}
 		}
 
@@ -859,7 +856,7 @@ namespace Hotel.Droid.Fragments
 			}
 			else
 			{
-				UIHelper.ShowSnackBar(this.Activity, "You are not authorized to monitor this service", Snackbar.LengthLong);
+				UIHelper.ShowSnackBar(this.Activity, GetString(Resource.String.UnauthorizedOnMonitor), Snackbar.LengthLong);
 			}
 		}
 
@@ -874,7 +871,7 @@ namespace Hotel.Droid.Fragments
 			}
 			else
 			{
-				UIHelper.ShowSnackBar(this.Activity, "You are not authorized to monitor this service", Snackbar.LengthLong);
+				UIHelper.ShowSnackBar(this.Activity, GetString(Resource.String.UnauthorizedOnMonitor), Snackbar.LengthLong);
 			}
 		}
 
@@ -964,7 +961,7 @@ namespace Hotel.Droid.Fragments
 					int basicRequestModelsCount = 0;
 					if (snapshot?.Value != null)
 					{
-						foreach (DataSnapshot childSnapshot in snapshot.Children.ToEnumerable())
+						foreach (DataSnapshot unused in snapshot.Children.ToEnumerable())
 						{
 							basicRequestModelsCount++;
 						}

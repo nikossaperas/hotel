@@ -374,4 +374,7 @@
   <string name="TransferRequestMonitor">
     Transfer Requests Monitor
   </string>
+  <string name="UnauthorizedOnMonitor">
+     You are not authorized to monitor this service
+  </string>
 </resources>

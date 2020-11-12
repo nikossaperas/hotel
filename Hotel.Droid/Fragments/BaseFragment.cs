@@ -4,7 +4,6 @@ using Android.Support.V7.Widget;
 using System;
 using System.Linq;
 using System.Collections.Generic;
-using Android.Support.V4.App;
 using Android.Content;
 using Android.App;
 using Newtonsoft.Json;
@@ -18,31 +17,33 @@ using Hotel.Droid.Helpers;
 using Framework.Common;
 using Framework.Models;
 using Hotel.Droid.Adapters;
+using Hotel.Droid.Listeners;
 
 namespace Hotel.Droid.Fragments
 {
 	public abstract class BaseFragment : Android.Support.V4.App.Fragment
 	{
-		private RecyclerView CarouselRecycler;
-		private IDisposable GeneralDescriptionMoreClickObservable;
-		private IDisposable AmenitiesDescriptionMoreClickObservable;
-		private AppCompatImageView PreviousImageView;
-		private AppCompatImageView NextImageView;
-
+		private RecyclerView carouselRecycler;
+		private IDisposable generalDescriptionMoreClickObservable;
+		private IDisposable amenitiesDescriptionMoreClickObservable;
+		private AppCompatImageView previousImageView;
+		private AppCompatImageView nextImageView;
+		private TextView generalDescriptionTextView;
+		private TextView generalDescriptionMoreTextView;
 		internal House HouseModel;
 
-		public abstract int getLayoutResourceId();
+		public abstract int GetLayoutResourceId();
 
-		public abstract DroidPages getPage();
+		public abstract DroidPages GetPage();
 
 		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
 		{
-			return inflater.Inflate(getLayoutResourceId(), container, false);
+			return inflater.Inflate(GetLayoutResourceId(), container, false);
 		}
 
 		public void Init()
 		{
-			HouseModel = (this.Activity as MainActivity)?.HousesModel?.FirstOrDefault(h => h.Name == getPage().ToString()) ?? new House();
+			HouseModel = (this.Activity as MainActivity)?.HousesModel?.FirstOrDefault(h => h.Name == GetPage().ToString()) ?? new House();
 
 			if (HouseModel.Images == null)
 			{
@@ -60,48 +61,53 @@ namespace Hotel.Droid.Fragments
 			}
 
 			//Set the Carousel
-			this.CarouselRecycler = this.View.FindViewById<RecyclerView>(Resource.Id.main_carousel_recyclerView);
+			this.carouselRecycler = this.View.FindViewById<RecyclerView>(Resource.Id.main_carousel_recyclerView);
+			this.previousImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.carousel_imageView_previous);
+			this.nextImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.carousel_imageView_next);
+			this.generalDescriptionTextView = this.View.FindViewById<TextView>(Resource.Id.general_description_textview);
+			this.generalDescriptionMoreTextView = this.View.FindViewById<TextView>(Resource.Id.general_description_more_textview);
 
-			this.CarouselRecycler.SetLayoutManager(new CenterZoomLayoutManager(this.Activity, LinearLayoutManager.Horizontal, false));
-			this.CarouselRecycler.GetRecycledViewPool().SetMaxRecycledViews(Resource.Layout.holder_carousel, this.HouseModel.Images.Count);
+			if (this.carouselRecycler == null || this.previousImageView == null ||
+				this.nextImageView == null || this.generalDescriptionTextView == null ||
+				this.generalDescriptionMoreTextView == null)
+				return;
 
-			this.CarouselRecycler.SetAdapter(new CarouselAdapter(HouseModel.Images, new CarouselItemClickListener(CarouselRecycler, this.Activity, JsonConvert.SerializeObject(this.HouseModel))));
+			this.carouselRecycler.SetLayoutManager(new CenterZoomLayoutManager(this.Activity, LinearLayoutManager.Horizontal, false));
+			this.carouselRecycler.GetRecycledViewPool().SetMaxRecycledViews(Resource.Layout.holder_carousel, this.HouseModel.Images.Count);
 
-			this.CarouselRecycler.ClearOnScrollListeners();
-			this.CarouselRecycler.AddOnScrollListener(new CarouselScrollListener());
+			this.carouselRecycler.SetAdapter(new CarouselAdapter(HouseModel.Images, new CarouselItemClickListener(carouselRecycler, this.Activity, JsonConvert.SerializeObject(this.HouseModel))));
 
-			if (this.CarouselRecycler.GetOnFlingListener() == null)
+			this.carouselRecycler.ClearOnScrollListeners();
+			this.carouselRecycler.AddOnScrollListener(new CarouselScrollListener());
+
+			if (this.carouselRecycler.GetOnFlingListener() == null)
 			{
-				new PagerSnapHelper().AttachToRecyclerView(CarouselRecycler);
+				new PagerSnapHelper().AttachToRecyclerView(carouselRecycler);
 			}
 
-			if (CarouselRecycler.GetAdapter() == null)
+			if (carouselRecycler.GetAdapter() == null)
 			{
-				CarouselRecycler.SetAdapter(new CarouselAdapter(HouseModel.Images, new CarouselItemClickListener(CarouselRecycler, this.Activity, JsonConvert.SerializeObject(this.HouseModel))));
-				this.CarouselRecycler.GetAdapter().NotifyDataSetChanged();
+				carouselRecycler.SetAdapter(new CarouselAdapter(HouseModel.Images, new CarouselItemClickListener(carouselRecycler, this.Activity, JsonConvert.SerializeObject(this.HouseModel))));
+				this.carouselRecycler.GetAdapter().NotifyDataSetChanged();
 			}
 
-			this.CarouselRecycler.GetLayoutManager().SmoothScrollToPosition(CarouselRecycler, new RecyclerView.State(), 0);
+			this.carouselRecycler.GetLayoutManager().SmoothScrollToPosition(carouselRecycler, new RecyclerView.State(), 0);
 
-			this.PreviousImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.carousel_imageView_previous);
-			this.PreviousImageView.SetOnClickListener(new CarouselPreviousNextClickListener(CarouselRecycler));
 
-			this.NextImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.carousel_imageView_next);
-			this.NextImageView.SetOnClickListener(new CarouselPreviousNextClickListener(CarouselRecycler));
+			this.previousImageView.SetOnClickListener(new CarouselPreviousNextClickListener(carouselRecycler));
+			this.nextImageView.SetOnClickListener(new CarouselPreviousNextClickListener(carouselRecycler));
 
 			//Set the General Description Text
-			TextView generalDescriptionTextView = this.View.FindViewById<TextView>(Resource.Id.general_description_textview);
 			if (generalDescriptionTextView != null)
 			{
 				generalDescriptionTextView.TextFormatted = DroidUtils.FromHtml(HouseModel.GeneralDescription);
 			}
 
-			TextView generalDescriptionMoreTextView = this.View.FindViewById<TextView>(Resource.Id.general_description_more_textview);
 			if (generalDescriptionMoreTextView != null)
 			{
-				GeneralDescriptionMoreClickObservable?.Dispose();
+				generalDescriptionMoreClickObservable?.Dispose();
 
-				GeneralDescriptionMoreClickObservable = Observable.FromEventPattern(
+				generalDescriptionMoreClickObservable = Observable.FromEventPattern(
 						handler => generalDescriptionMoreTextView.Click += handler,
 						handler => generalDescriptionMoreTextView.Click -= handler)
 					.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
@@ -117,7 +123,7 @@ namespace Hotel.Droid.Fragments
 			}
 
 			//Set the Amenities
-			IEnumerable<Section> amenitiesOnDisplay = HouseModel.Ammentities.Groups.SelectMany(g => g.Sections.Where(s => s.OnDisplay));
+			IEnumerable<Section> amenitiesOnDisplay = HouseModel.Ammentities.Groups.SelectMany(g => g.Sections.Where(s => s.OnDisplay)).ToList();
 			int totalAmenitiesOnDisplay = amenitiesOnDisplay.Count();
 			int column1Count = (int)Math.Ceiling((decimal)(totalAmenitiesOnDisplay / 2.0));
 			int column2Count = totalAmenitiesOnDisplay - column1Count;
@@ -162,9 +168,9 @@ namespace Hotel.Droid.Fragments
 			TextView amenitiesMoreTextView = this.View.FindViewById<TextView>(Resource.Id.amentities_more_textview);
 			if (amenitiesMoreTextView != null)
 			{
-				AmenitiesDescriptionMoreClickObservable?.Dispose();
+				amenitiesDescriptionMoreClickObservable?.Dispose();
 
-				AmenitiesDescriptionMoreClickObservable = Observable.FromEventPattern(
+				amenitiesDescriptionMoreClickObservable = Observable.FromEventPattern(
 						handler => amenitiesMoreTextView.Click += handler,
 						handler => amenitiesMoreTextView.Click -= handler)
 					.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
@@ -188,22 +194,15 @@ namespace Hotel.Droid.Fragments
 			}
 		}
 
-		public void RecycleCarousel()
-		{
-			this.CarouselRecycler?.SetLayoutManager(null);
-			this.CarouselRecycler?.SetAdapter(null);
-			this.CarouselRecycler?.ClearOnScrollListeners();
-		}
-
 		public void DisposeSubscriptions()
 		{
-			GeneralDescriptionMoreClickObservable?.Dispose();
-			AmenitiesDescriptionMoreClickObservable?.Dispose();
+			generalDescriptionMoreClickObservable?.Dispose();
+			amenitiesDescriptionMoreClickObservable?.Dispose();
 
-			this.CarouselRecycler?.ClearOnScrollListeners();
+			this.carouselRecycler?.ClearOnScrollListeners();
 
-			this.PreviousImageView?.SetOnClickListener(null);
-			this.NextImageView?.SetOnClickListener(null);
+			this.previousImageView?.SetOnClickListener(null);
+			this.nextImageView?.SetOnClickListener(null);
 		}
 
 		public override void OnResume()
@@ -217,97 +216,67 @@ namespace Hotel.Droid.Fragments
 			DisposeSubscriptions();
 			base.OnStop();
 		}
-	}
 
-	public class CarouselScrollListener : RecyclerView.OnScrollListener
-	{
-		public CarouselScrollListener()
+		private class CarouselPreviousNextClickListener : Java.Lang.Object, View.IOnClickListener
 		{
+			private WeakReference<RecyclerView> carouselRecycler;
 
-		}
-
-		public override void OnScrollStateChanged(RecyclerView recyclerView, int newState)
-		{
-			base.OnScrollStateChanged(recyclerView, newState);
-			switch (newState)
+			public CarouselPreviousNextClickListener(RecyclerView recycler)
 			{
-				case RecyclerView.ScrollStateIdle:
-					//ImageService.Instance.SetPauseWork(false);
-					break;
-				case RecyclerView.ScrollStateDragging:
-					//ImageService.Instance.SetPauseWork(true);
-					break;
-				case RecyclerView.ScrollStateSettling:
-					break;
+				this.carouselRecycler = new WeakReference<RecyclerView>(recycler);
 			}
-		}
-	}
 
-	public class CarouselItemClickListener : Java.Lang.Object, View.IOnClickListener
-	{
-		private WeakReference<RecyclerView> carouselRecycler;
-		private WeakReference<FragmentActivity> mainActivity;
-		private string houseJsonModel;
-
-		public CarouselItemClickListener(RecyclerView recycler, FragmentActivity activity, string houseJson)
-		{
-			this.carouselRecycler = new WeakReference<RecyclerView>(recycler);
-			this.mainActivity = new WeakReference<FragmentActivity>(activity);
-			this.houseJsonModel = houseJson;
-		}
-
-		public void OnClick(View v)
-		{
-			carouselRecycler.TryGetTarget(out RecyclerView recycler);
-			mainActivity.TryGetTarget(out FragmentActivity activity);
-
-			if (recycler != null && activity != null)
+			public void OnClick(View v)
 			{
-				int itemPosition = recycler.GetChildLayoutPosition(v);
+				this.carouselRecycler.TryGetTarget(out RecyclerView recycler);
 
-				Intent carouselActivityIntent = new Intent(Application.Context, typeof(GalleryActivity));
-				carouselActivityIntent.PutExtra("houseModel", this.houseJsonModel);
-				carouselActivityIntent.PutExtra("galleryPosition", itemPosition);
-				activity.StartActivityForResult(carouselActivityIntent, (int)RequestCodes.GalleryActivity);
-			}
-		}
-	}
-
-	public class CarouselPreviousNextClickListener : Java.Lang.Object, View.IOnClickListener
-	{
-		private WeakReference<RecyclerView> carouselRecycler;
-
-		public CarouselPreviousNextClickListener(RecyclerView recycler)
-		{
-			this.carouselRecycler = new WeakReference<RecyclerView>(recycler);
-		}
-
-		public void OnClick(View v)
-		{
-			this.carouselRecycler.TryGetTarget(out RecyclerView recycler);
-
-			if (recycler != null)
-			{
-				int currentPosition = (recycler.GetLayoutManager() as LinearLayoutManager).FindFirstCompletelyVisibleItemPosition();
-
-				int newPosition = default(int);
-				switch (v.Id)
+				if (recycler != null)
 				{
-					case Resource.Id.carousel_imageView_next:
+					int currentPosition = (recycler.GetLayoutManager() as LinearLayoutManager)?.FindFirstCompletelyVisibleItemPosition() ?? default(int);
+
+					int newPosition = default(int);
+					switch (v.Id)
+					{
+						case Resource.Id.carousel_imageView_next:
 						{
 							newPosition = currentPosition + 1;
 							break;
 						}
-					case Resource.Id.carousel_imageView_previous:
+						case Resource.Id.carousel_imageView_previous:
 						{
 							newPosition = currentPosition - 1;
 							break;
 						}
-				}
+					}
 
-				if (newPosition >= 0 && newPosition < recycler.GetAdapter().ItemCount)
+					if (newPosition >= 0 && newPosition < recycler.GetAdapter().ItemCount)
+					{
+						recycler.GetLayoutManager().SmoothScrollToPosition(recycler, new RecyclerView.State(), newPosition);
+					}
+				}
+			}
+		}
+
+		private class CarouselScrollListener : RecyclerView.OnScrollListener
+		{
+			public CarouselScrollListener()
+			{
+
+			}
+
+			public override void OnScrollStateChanged(RecyclerView recyclerView, int newState)
+			{
+				base.OnScrollStateChanged(recyclerView, newState);
+				switch (newState)
 				{
-					recycler.GetLayoutManager().SmoothScrollToPosition(recycler, new RecyclerView.State(), newPosition);
+					case RecyclerView.ScrollStateIdle:
+						//ImageService.Instance.SetPauseWork(false);
+						break;
+					case RecyclerView.ScrollStateDragging:
+						//ImageService.Instance.SetPauseWork(true);
+						break;
+					case RecyclerView.ScrollStateSettling:
+						break;
 				}
 			}
 		}

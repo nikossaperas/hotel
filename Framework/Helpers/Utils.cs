@@ -89,8 +89,6 @@ namespace Framework.Helpers
 			return userIdentifier;
 		}
 
-		
-
 		public static string GetCollectionName(Enums.RoomServices roomService)
 		{
 			return $"{roomService}Requests";
@@ -105,6 +103,11 @@ namespace Framework.Helpers
 		{
 			return $"{serviceName}Requests";
 		}
+
+		public static string GetServiceNameFromCollectionName(string collectionName)
+		{
+			return collectionName.Replace("Requests", "");
+		} 
 
 		public static string MoneyToString(string money)
 		{

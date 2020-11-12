@@ -38,12 +38,19 @@ namespace Hotel.Droid.Fragments
 		{
 
 			TextView infoExplanatoryText = this.View.FindViewById<TextView>(Resource.Id.fragment_info_explanatory_textview);
+			ConstraintLayout restaurantsConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_restaurants_constraint);
+			ConstraintLayout museumsConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_museums_constraint);
+			ConstraintLayout souvenirsConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_souvenirsandlocalproducts_constraint);
+			ConstraintLayout transportationConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_transportation_constraint);
+
+			if (infoExplanatoryText == null || restaurantsConstraint == null ||
+			    museumsConstraint == null || souvenirsConstraint == null || 
+			    transportationConstraint == null)
+				return;
+			
 			infoExplanatoryText.TextFormatted = DroidUtils.FromHtml(GetString(Resource.String.Information));
 
-			ConstraintLayout restaurantsConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_restaurants_constraint);
-
 			restaurantsClickObservable?.Dispose();
-
 			restaurantsClickObservable = Observable.FromEventPattern(
 					handler => restaurantsConstraint.Click += handler,
 					handler => restaurantsConstraint.Click -= handler)
@@ -57,10 +64,7 @@ namespace Hotel.Droid.Fragments
 				});
 
 
-			ConstraintLayout museumsConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_museums_constraint);
-
 			museumsClickObservable?.Dispose();
-
 			museumsClickObservable = Observable.FromEventPattern(
 					handler => museumsConstraint.Click += handler,
 					handler => museumsConstraint.Click -= handler)
@@ -74,10 +78,7 @@ namespace Hotel.Droid.Fragments
 				});
 
 
-			ConstraintLayout souvenirsConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_souvenirsandlocalproducts_constraint);
-
 			souvenirsClickObservable?.Dispose();
-
 			souvenirsClickObservable = Observable.FromEventPattern(
 					handler => souvenirsConstraint.Click += handler,
 					handler => souvenirsConstraint.Click -= handler)
@@ -91,10 +92,7 @@ namespace Hotel.Droid.Fragments
 				});
 
 
-			ConstraintLayout transportationConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_transportation_constraint);
-
 			transportationClickObservable?.Dispose();
-
 			transportationClickObservable = Observable.FromEventPattern(
 					handler => transportationConstraint.Click += handler,
 					handler => transportationConstraint.Click -= handler)

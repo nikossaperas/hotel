@@ -18,162 +18,167 @@ using Xamarin.Essentials;
 using Framework.Common;
 using Hotel.Droid.Activities;
 
+
 namespace Hotel.Droid.Fragments
 {
 	public class IlianthosHousesFragment : Android.Support.V4.App.Fragment, IOnMapReadyCallback
-    {
-        private ParallaxScrollView ScrollView;
-        private GoogleMap mMap;
-        private AppCompatImageView Image { get; set; }
+	{
+		private ParallaxScrollView scrollView;
+		private GoogleMap googleMap;
+		private AppCompatImageView image;
+		private TextView welcomeTextView;
+		private TextView directionsTextView;
+		private AppCompatImageView fullMapImageView;
+		private AppCompatImageView gotoMapImageView;
+		private FloatingActionButton gotoContactFab;
+		private IDisposable fullMapImageViewClickObservable;
+		private IDisposable goToMapsImageViewClickObservable;
+		private IDisposable goToContactClickObservable;
 
-        private IDisposable FullMapImageViewClickObservable;
-        private IDisposable GoToMapsImageViewClickObservable;
-        private IDisposable GoToContactClickObservable;
+		public IlianthosHousesFragment()
+		{
+			// Required empty public constructor
+		}
 
-        public IlianthosHousesFragment()
-        {
-            // Required empty public constructor
-        }
+		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
+		{
+			return inflater.Inflate(Resource.Layout.fragment_ilianthoshouses, container, false);
+		}
 
-        public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
-        {
-            return inflater.Inflate(Resource.Layout.fragment_ilianthoshouses, container, false);
-        }
+		public void Init()
+		{
+			if (googleMap == null)
+			{
+				GoogleMapOptions options = new GoogleMapOptions()
+					.InvokeMapType(GoogleMap.MapTypeSatellite)
+					.InvokeZoomControlsEnabled(true);
 
-        public void Init()
-        {
-            if (mMap == null)
-            {
-                GoogleMapOptions options = new GoogleMapOptions()
-                    .InvokeMapType(GoogleMap.MapTypeSatellite)
-                    .InvokeZoomControlsEnabled(true);
+				SupportMapFragment mapFrag = SupportMapFragment.NewInstance(options);
+				this.Activity.SupportFragmentManager.BeginTransaction().Add(Resource.Id.main_single_item_map_container, mapFrag, "map_fragment").Commit();
+				mapFrag.GetMapAsync(this);
+			}
 
-                MapFragment mapFrag = MapFragment.NewInstance(options);
-                this.Activity.FragmentManager.BeginTransaction().Add(Resource.Id.main_single_item_map_container, mapFrag, "map_fragment")
-                    .Commit();
-                mapFrag.GetMapAsync(this);
-            }
+			this.image = this.View.FindViewById<AppCompatImageView>(Resource.Id.main_single_item_mainimageView);
+			this.scrollView = this.View.FindViewById<ParallaxScrollView>(Resource.Id.main_single_item_scrollView);
+			this.welcomeTextView = this.View.FindViewById<TextView>(Resource.Id.main_single_item_welcome_textview);
+			this.directionsTextView = this.View.FindViewById<TextView>(Resource.Id.main_single_item_directions);
+			this.fullMapImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.main_single_item_full_map_imageView);
+			this.gotoMapImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.main_single_item_goto_map_imageView);
+			this.gotoContactFab = this.View.FindViewById<FloatingActionButton>(Resource.Id.fragment_ilianthos_houses_go_to_contact_fab);
 
-            this.Image = this.View.FindViewById<AppCompatImageView>(Resource.Id.main_single_item_mainimageView);
-            this.Image.SetImageResource(Resource.Drawable.Welcome);
+			if (this.image == null || this.scrollView == null ||
+				this.welcomeTextView == null || this.directionsTextView == null ||
+				this.fullMapImageView == null || this.gotoMapImageView == null ||
+				this.gotoContactFab == null)
+				return;
 
-            this.ScrollView = this.View.FindViewById<ParallaxScrollView>(Resource.Id.main_single_item_scrollView);
-            this.ScrollView.SetScrollViewListener(new MainParallaxParallaxScrollViewListener());
-            
-            TextView welcomeTextView = this.View.FindViewById<TextView>(Resource.Id.main_single_item_welcome_textview);
-            welcomeTextView.TextFormatted = DroidUtils.FromHtml(GetString(Resource.String.WelcomeText));
+			this.image.SetImageResource(Resource.Drawable.Welcome);
+			this.scrollView.SetScrollViewListener(new MainParallaxParallaxScrollViewListener());
+			welcomeTextView.TextFormatted = DroidUtils.FromHtml(GetString(Resource.String.WelcomeText));
+			directionsTextView.TextFormatted = DroidUtils.FromHtml(GetString(Resource.String.Directions));
 
-            TextView directionsTextView = this.View.FindViewById<TextView>(Resource.Id.main_single_item_directions);
-            directionsTextView.TextFormatted = DroidUtils.FromHtml(GetString(Resource.String.Directions));
+			this.fullMapImageViewClickObservable?.Dispose();
+			this.fullMapImageViewClickObservable = Observable.FromEventPattern(
+					handler => fullMapImageView.Click += handler,
+					handler => fullMapImageView.Click -= handler)
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe(onNext: (obj) =>
+				{
+					Intent fullMapActivityIntent = new Intent(Application.Context, typeof(FullMapActivity));
+					this.Activity.StartActivity(fullMapActivityIntent);
+				});
 
-            AppCompatImageView fullMapImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.main_single_item_full_map_imageView);
-
-            this.FullMapImageViewClickObservable?.Dispose();
-            this.FullMapImageViewClickObservable = System.Reactive.Linq.Observable.FromEventPattern(
-                    handler => fullMapImageView.Click += handler,
-                    handler => fullMapImageView.Click -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-                .SelectMany(x => x.Take(1))
-                .SubscribeOn(TaskPoolScheduler.Default)
-                .ObserveOn(SynchronizationContext.Current)
-                .Subscribe(onNext: (obj) =>
-                {
-                    Intent fullMapActivityIntent = new Intent(Application.Context, typeof(FullMapActivity));
-                    this.Activity.StartActivity(fullMapActivityIntent);
-                });
-
-            AppCompatImageView gotoMapImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.main_single_item_goto_map_imageView);
-
-            this.GoToMapsImageViewClickObservable?.Dispose();
-			this.GoToMapsImageViewClickObservable = Observable.FromEventPattern(
+			this.goToMapsImageViewClickObservable?.Dispose();
+			this.goToMapsImageViewClickObservable = Observable.FromEventPattern(
 					handler => gotoMapImageView.Click += handler,
 					handler => gotoMapImageView.Click -= handler)
 				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
 				.SelectMany(x => x.Take(1))
 				.Select(x => Observable.FromAsync(async () =>
 				{
-					await Map.OpenAsync(latitude: 37.459209, longitude: 25.400639, options: new MapLaunchOptions { Name = "Ilianthos Houses", NavigationMode = NavigationMode.Driving });
+					await Map.OpenAsync(latitude: Constants.HotelLatitude, longitude: Constants.HotelLongitude, options: new MapLaunchOptions { Name = Constants.HotelName, NavigationMode = NavigationMode.Driving });
 				}))
 				.Concat()
-                .SubscribeOn(TaskPoolScheduler.Default)
-                .ObserveOn(SynchronizationContext.Current)
-                .Subscribe();
-            
-            FloatingActionButton gotoContactFab = this.View.FindViewById<FloatingActionButton>(Resource.Id.fragment_ilianthos_houses_go_to_contact_fab);
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe();
 
-            this.GoToContactClickObservable?.Dispose();
-            this.GoToContactClickObservable = Observable.FromEventPattern(
-		            handler => gotoContactFab.Click += handler,
-		            handler => gotoContactFab.Click -= handler)
-	            .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-	            .SelectMany(x => x.Take(1))
-	            .SubscribeOn(TaskPoolScheduler.Default)
-	            .ObserveOn(SynchronizationContext.Current)
-	            .Subscribe(onNext: (obj) =>
-	            {
-		            Intent contactActivityIntent = new Intent(Application.Context, typeof(ContactActivity));
-		            this.Activity.StartActivity(contactActivityIntent);
-	            });
+			this.goToContactClickObservable?.Dispose();
+			this.goToContactClickObservable = Observable.FromEventPattern(
+					handler => gotoContactFab.Click += handler,
+					handler => gotoContactFab.Click -= handler)
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe(onNext: (obj) =>
+				{
+					Intent contactActivityIntent = new Intent(Application.Context, typeof(ContactActivity));
+					this.Activity.StartActivity(contactActivityIntent);
+				});
 
-            gotoContactFab.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(),
-                new int[]
-                {
-                           UIHelper.GetDarkTransparentColor(),  UIHelper.GetDarkTransparentColor(),
-                           UIHelper.GetDarkTransparentColor(),  UIHelper.GetDarkTransparentColor()
-                });
-        }
+			gotoContactFab.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(),
+				new int[]
+				{
+						   UIHelper.GetDarkTransparentColor(),  UIHelper.GetDarkTransparentColor(),
+						   UIHelper.GetDarkTransparentColor(),  UIHelper.GetDarkTransparentColor()
+				});
+		}
 
-        public void OnMapReady(GoogleMap googleMap)
-        {
-            mMap = googleMap;
+		public void OnMapReady(GoogleMap map)
+		{
+			this.googleMap = map;
 
-            LatLng location = new LatLng(37.459209, 25.400639);
+			LatLng location = new LatLng(Constants.HotelLatitude, Constants.HotelLongitude);
 
-            MarkerOptions markerOpt1 = new MarkerOptions();
-            markerOpt1.SetPosition(location);
-            markerOpt1.SetTitle("Ilianthos Houses");
-            mMap.AddMarker(markerOpt1);
+			MarkerOptions markerOpt1 = new MarkerOptions();
+			markerOpt1.SetPosition(location);
+			markerOpt1.SetTitle(Constants.HotelName);
+			this.googleMap.AddMarker(markerOpt1);
 
-            CameraPosition.Builder builder = CameraPosition.InvokeBuilder();
-            builder.Target(location);
-            builder.Zoom(11);
-            builder.Tilt(65);
+			CameraPosition.Builder builder = CameraPosition.InvokeBuilder();
+			builder.Target(location);
+			builder.Zoom(11);
+			builder.Tilt(65);
 
-            CameraPosition cameraPosition = builder.Build();
-            CameraUpdate cameraUpdate = CameraUpdateFactory.NewCameraPosition(cameraPosition);
-            mMap.MoveCamera(cameraUpdate);
-        }
+			CameraPosition cameraPosition = builder.Build();
+			CameraUpdate cameraUpdate = CameraUpdateFactory.NewCameraPosition(cameraPosition);
+			this.googleMap.MoveCamera(cameraUpdate);
+		}
 
-        public override void OnResume()
-        {
-            Init();
-            base.OnResume();
-        }
+		public override void OnResume()
+		{
+			Init();
+			base.OnResume();
+		}
 
-        private void DisposeSubscriptions()
-        {
-            this.FullMapImageViewClickObservable?.Dispose();
-            this.GoToMapsImageViewClickObservable?.Dispose();
-            this.GoToContactClickObservable?.Dispose();
-        }
+		private void DisposeSubscriptions()
+		{
+			this.fullMapImageViewClickObservable?.Dispose();
+			this.goToMapsImageViewClickObservable?.Dispose();
+			this.goToContactClickObservable?.Dispose();
+		}
 
-        public override void OnStop()
-        {
-            DisposeSubscriptions();
-            base.OnStop();
-        }
+		public override void OnStop()
+		{
+			DisposeSubscriptions();
+			base.OnStop();
+		}
 
-        private class MainParallaxParallaxScrollViewListener : IParallaxScrollViewListener
-        {
-            public void OnScrollChanged(ParallaxScrollView scrollView, int x, int y, int oldx, int oldy)
-            {
-                View view = scrollView.FindViewById<ConstraintLayout>(Resource.Id.main_single_item_image_constraint);
+		private class MainParallaxParallaxScrollViewListener : IParallaxScrollViewListener
+		{
+			public void OnScrollChanged(ParallaxScrollView scrollView, int x, int y, int oldx, int oldy)
+			{
+				View view = scrollView.FindViewById<ConstraintLayout>(Resource.Id.main_single_item_image_constraint);
 
-                if (view != null)
-                {
-                    view.TranslationY = (scrollView.ScrollY / 2);
-                }
-            }
-        }
-    }
+				if (view != null)
+				{
+					view.TranslationY = (scrollView.ScrollY / 2);
+				}
+			}
+		}
+	}
 }

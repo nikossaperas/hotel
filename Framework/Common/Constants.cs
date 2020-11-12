@@ -9,6 +9,8 @@ namespace Framework.Common
 		public static string ContactPhone = "+306942487224";
 		public static int ThrottleMillisecondsSecondsDuration = 1500;
 		public static int ThrottleMillisecondsSecondsCurrentLocationDuration = 1000;
+		public static double HotelLatitude = 37.459209;
+		public static double HotelLongitude = 25.400639;
 		public static List<string> PaymentKeys = new List<string> { "RequestKey", "RequestType", "FirebaseUserToken", "ClosePaymentAfterResponse" };
 	}
 }

@@ -8,6 +8,7 @@ using FFImageLoading;
 using Microsoft.AppCenter.Crashes;
 using Framework.Common;
 using Hotel.Droid.Fragments;
+using Hotel.Droid.Listeners;
 
 namespace Hotel.Droid.ViewHolders
 {
@@ -35,9 +36,9 @@ namespace Hotel.Droid.ViewHolders
 				});
 		}
 
-		public void SetCarouselItemClickListener(CarouselItemClickListener clickListner)
+		public void SetCarouselItemClickListener(CarouselItemClickListener clickListener)
 		{
-			this.CarouselItemClickListener = clickListner;
+			this.CarouselItemClickListener = clickListener;
 		}
 
         public CarouselViewHolder(IntPtr javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)

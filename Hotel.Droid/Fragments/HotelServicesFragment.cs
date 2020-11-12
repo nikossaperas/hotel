@@ -17,23 +17,23 @@ namespace Hotel.Droid.Fragments
 	{
 		private CardView HotelServicesCardView;
 
-		private IDisposable SunbedClickObservable;
-		private AppCompatImageView SunbedImageView;
+		private IDisposable sunbedClickObservable;
+		private AppCompatImageView sunbedImageView;
 
-		private IDisposable HotelShopClickObservable;
-		private AppCompatImageView HotelShopImageView;
+		private IDisposable hotelShopClickObservable;
+		private AppCompatImageView hotelShopImageView;
 
-		private IDisposable EarlyCheckInClickObservable;
-		private AppCompatImageView EarlyCheckInImageView;
+		private IDisposable earlyCheckInClickObservable;
+		private AppCompatImageView earlyCheckInImageView;
 
-		private IDisposable LateCheckOutClickObservable;
-		private AppCompatImageView LateCheckOutImageView;
+		private IDisposable lateCheckOutClickObservable;
+		private AppCompatImageView lateCheckOutImageView;
 
-		private IDisposable BaggageClickObservable;
-		private AppCompatImageView BaggageImageView;
+		private IDisposable baggageClickObservable;
+		private AppCompatImageView baggageImageView;
 
-		private IDisposable TransferRequestClickObservable;
-		private AppCompatImageView TransferRequestImageView;
+		private IDisposable transferRequestClickObservable;
+		private AppCompatImageView transferRequestImageView;
 
 		public HotelServicesFragment()
 		{
@@ -48,21 +48,21 @@ namespace Hotel.Droid.Fragments
 		{
 			base.OnViewCreated(view, savedInstanceState);
 
-			this.SunbedImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_hotel_services_sunbed_request_ImageView);
-			this.HotelShopImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_hotel_services_hotel_shop_request_ImageView);
-			this.EarlyCheckInImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_hotel_services_early_check_in_requestImageView);
-			this.LateCheckOutImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_hotel_services_late_check_out_request_ImageView);
-			this.BaggageImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_hotel_services_baggage_request_ImageView);
-			this.TransferRequestImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_hotel_services_transfer_request_ImageView);
+			this.sunbedImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_hotel_services_sunbed_request_ImageView);
+			this.hotelShopImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_hotel_services_hotel_shop_request_ImageView);
+			this.earlyCheckInImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_hotel_services_early_check_in_requestImageView);
+			this.lateCheckOutImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_hotel_services_late_check_out_request_ImageView);
+			this.baggageImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_hotel_services_baggage_request_ImageView);
+			this.transferRequestImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_hotel_services_transfer_request_ImageView);
 
 			this.HotelServicesCardView = this.View.FindViewById<CardView>(Resource.Id.fragment_hotel_services_cardview);
-			this.HotelServicesCardView.SetBackgroundResource(Resource.Drawable.card_view_border);
+			this.HotelServicesCardView?.SetBackgroundResource(Resource.Drawable.card_view_border);
 		}
 		public void Init()
 		{
-			SunbedClickObservable = SunbedClickObservable ?? Observable.FromEventPattern(
-					handler => SunbedImageView.Click += handler,
-					handler => SunbedImageView.Click -= handler)
+			sunbedClickObservable = sunbedClickObservable ?? Observable.FromEventPattern(
+					handler => sunbedImageView.Click += handler,
+					handler => sunbedImageView.Click -= handler)
 				.Window(() =>
 					Observable.Interval(
 						TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
@@ -76,9 +76,9 @@ namespace Hotel.Droid.Fragments
 				});
 
 
-			HotelShopClickObservable = HotelShopClickObservable ?? Observable.FromEventPattern(
-					handler => HotelShopImageView.Click += handler,
-					handler => HotelShopImageView.Click -= handler)
+			hotelShopClickObservable = hotelShopClickObservable ?? Observable.FromEventPattern(
+					handler => hotelShopImageView.Click += handler,
+					handler => hotelShopImageView.Click -= handler)
 				.Window(() =>
 					Observable.Interval(
 						TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
@@ -92,9 +92,9 @@ namespace Hotel.Droid.Fragments
 				});
 
 
-			EarlyCheckInClickObservable = EarlyCheckInClickObservable ?? Observable.FromEventPattern(
-				handler => EarlyCheckInImageView.Click += handler,
-				handler => EarlyCheckInImageView.Click -= handler)
+			earlyCheckInClickObservable = earlyCheckInClickObservable ?? Observable.FromEventPattern(
+				handler => earlyCheckInImageView.Click += handler,
+				handler => earlyCheckInImageView.Click -= handler)
 			.Window(() =>
 				Observable.Interval(
 					TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
@@ -103,16 +103,16 @@ namespace Hotel.Droid.Fragments
 			.ObserveOn(SynchronizationContext.Current)
 			.Subscribe(onNext: (obj) =>
 			{
-				Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(EarlyCheckInLateCheckOutActivity));
-				breakfastInBedActivityIntent.PutExtra("SelectedService", Enums.HotelServices.EarlyCheckIn.ToString());
-				this.StartActivity(breakfastInBedActivityIntent);
+				Intent earlyCheckInActivityIntent = new Intent(Application.Context, typeof(EarlyCheckInLateCheckOutActivity));
+				earlyCheckInActivityIntent.PutExtra("SelectedService", Enums.HotelServices.EarlyCheckIn.ToString());
+				this.StartActivity(earlyCheckInActivityIntent);
 
 			});
 
 
-			LateCheckOutClickObservable = LateCheckOutClickObservable ?? Observable.FromEventPattern(
-				handler => LateCheckOutImageView.Click += handler,
-				handler => LateCheckOutImageView.Click -= handler)
+			lateCheckOutClickObservable = lateCheckOutClickObservable ?? Observable.FromEventPattern(
+				handler => lateCheckOutImageView.Click += handler,
+				handler => lateCheckOutImageView.Click -= handler)
 			.Window(() =>
 				Observable.Interval(
 					TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
@@ -121,15 +121,15 @@ namespace Hotel.Droid.Fragments
 			.ObserveOn(SynchronizationContext.Current)
 			.Subscribe(onNext: (obj) =>
 			{
-				Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(EarlyCheckInLateCheckOutActivity));
-				breakfastInBedActivityIntent.PutExtra("SelectedService", Enums.HotelServices.LateCheckOut.ToString());
-				this.StartActivity(breakfastInBedActivityIntent);
+				Intent lateCehckOutActivityIntent = new Intent(Application.Context, typeof(EarlyCheckInLateCheckOutActivity));
+				lateCehckOutActivityIntent.PutExtra("SelectedService", Enums.HotelServices.LateCheckOut.ToString());
+				this.StartActivity(lateCehckOutActivityIntent);
 			});
 
 
-			BaggageClickObservable = BaggageClickObservable ?? Observable.FromEventPattern(
-				handler => BaggageImageView.Click += handler,
-				handler => BaggageImageView.Click -= handler)
+			baggageClickObservable = baggageClickObservable ?? Observable.FromEventPattern(
+				handler => baggageImageView.Click += handler,
+				handler => baggageImageView.Click -= handler)
 			.Window(() =>
 				Observable.Interval(
 					TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
@@ -138,14 +138,14 @@ namespace Hotel.Droid.Fragments
 			.ObserveOn(SynchronizationContext.Current)
 			.Subscribe(onNext: (obj) =>
 			{
-				Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(BaggageRequestActivity));
-				this.StartActivity(breakfastInBedActivityIntent);
+				Intent baggageActivityIntent = new Intent(Application.Context, typeof(BaggageRequestActivity));
+				this.StartActivity(baggageActivityIntent);
 			});
 
 
-			TransferRequestClickObservable = TransferRequestClickObservable ?? Observable.FromEventPattern(
-					handler => TransferRequestImageView.Click += handler,
-					handler => TransferRequestImageView.Click -= handler)
+			transferRequestClickObservable = transferRequestClickObservable ?? Observable.FromEventPattern(
+					handler => transferRequestImageView.Click += handler,
+					handler => transferRequestImageView.Click -= handler)
 				.Window(() =>
 					Observable.Interval(
 						TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
@@ -161,23 +161,23 @@ namespace Hotel.Droid.Fragments
 
 		public void DisposeSubscriptions()
 		{
-			SunbedClickObservable?.Dispose();
-			SunbedClickObservable = null;
+			sunbedClickObservable?.Dispose();
+			sunbedClickObservable = null;
 
-			HotelShopClickObservable?.Dispose();
-			HotelShopClickObservable = null;
+			hotelShopClickObservable?.Dispose();
+			hotelShopClickObservable = null;
 
-			EarlyCheckInClickObservable?.Dispose();
-			EarlyCheckInClickObservable = null;
+			earlyCheckInClickObservable?.Dispose();
+			earlyCheckInClickObservable = null;
 
-			LateCheckOutClickObservable?.Dispose();
-			LateCheckOutClickObservable = null;
+			lateCheckOutClickObservable?.Dispose();
+			lateCheckOutClickObservable = null;
 
-			BaggageClickObservable?.Dispose();
-			BaggageClickObservable = null;
+			baggageClickObservable?.Dispose();
+			baggageClickObservable = null;
 
-			TransferRequestClickObservable?.Dispose();
-			TransferRequestClickObservable = null;
+			transferRequestClickObservable?.Dispose();
+			transferRequestClickObservable = null;
 		}
 
 		public override void OnResume()

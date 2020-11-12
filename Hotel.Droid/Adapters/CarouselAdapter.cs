@@ -10,6 +10,7 @@ using Hotel.Droid.Fragments;
 using Hotel.Droid.ViewHolders;
 using Framework.Common;
 using Hotel.Droid.Helpers;
+using Hotel.Droid.Listeners;
 
 namespace Hotel.Droid.Adapters
 {

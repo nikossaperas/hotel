@@ -63,7 +63,7 @@ namespace Hotel.Droid.Activities
 		{
 			mMap = googleMap;
 
-			LatLng location = new LatLng(37.459209, 25.400639);
+			LatLng location = new LatLng(Constants.HotelLatitude, Constants.HotelLongitude);
 
 			MarkerOptions markerOpt1 = new MarkerOptions();
 			markerOpt1.SetPosition(location);
