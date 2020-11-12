@@ -92,7 +92,7 @@ namespace Hotel.Droid.Fragments
 				//If we are in the last item go to start
 				if (currentItem == this.MaxItemsCount - 1)
 				{
-					this.ViewPager.OverrideDuaration(true);
+					this.ViewPager.OverrideDuration(true);
 					this.ViewPager.SetCurrentItem(0, false);
 				}
 				else
@@ -100,7 +100,7 @@ namespace Hotel.Droid.Fragments
 					int nextItem = currentItem + 1;
 					if (nextItem < this.MaxItemsCount)
 					{
-						this.ViewPager.OverrideDuaration(true);
+						this.ViewPager.OverrideDuration(true);
 						this.ViewPager.SetCurrentItem(nextItem, true);
 					}
 				}

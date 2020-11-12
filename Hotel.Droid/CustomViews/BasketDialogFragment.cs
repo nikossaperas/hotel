@@ -12,13 +12,11 @@ namespace Hotel.Droid.CustomViews
 	public class BasketDialogFragment : Android.Support.V4.App.DialogFragment
 	{
 		private MealRequest mealRequest;
-
 		private RecyclerView orderItemsRecycler;
 		private TextView orderTotalTextView;
-		private RadioButton HaveOnRoomRadioButton;
-		private RadioButton HaveOnRestaurantRadioButton;
-		private TextView MealRequestNotes;
-
+		private RadioButton haveOnRoomRadioButton;
+		private RadioButton haveOnRestaurantRadioButton;
+		private TextView mealRequestNotes;
 
 		public BasketDialogFragment(MealRequest model)
 		{
@@ -28,31 +26,37 @@ namespace Hotel.Droid.CustomViews
 		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
 		{
 			View view = inflater.Inflate(Resource.Layout.alert_dialog_basket, container, false);
-			
+
 			return view;
 		}
 
 		private void Init()
 		{
 			this.orderItemsRecycler = this.View.FindViewById<RecyclerView>(Resource.Id.alert_dialog_basket_recyclerView);
+			this.orderTotalTextView = this.View.FindViewById<TextView>(Resource.Id.alert_dialog_basket_total_textview);
+			this.mealRequestNotes = this.View.FindViewById<TextView>(Resource.Id.alert_dialog_basket_notes_text_view);
+			this.haveOnRoomRadioButton = this.View.FindViewById<RadioButton>(Resource.Id.alert_dialog_basket_room_checkbox);
+			this.haveOnRestaurantRadioButton = this.View.FindViewById<RadioButton>(Resource.Id.alert_dialog_basket_restaurant_checkbox);
+
+			if (this.orderItemsRecycler == null || this.orderTotalTextView == null ||
+				this.mealRequestNotes == null || this.haveOnRoomRadioButton == null ||
+				this.haveOnRestaurantRadioButton == null)
+				return;
+
 			this.orderItemsRecycler.SetLayoutManager(new LinearLayoutManager(this.Context, LinearLayoutManager.Vertical, false));
 			this.orderItemsRecycler.NestedScrollingEnabled = false;
-			this.orderItemsRecycler.SetAdapter(new MealRequestBasketAdapter(this.mealRequest.BasketItems.Values.Select(item => { return MealRequestModelsFactory.MealRequestBasketItemToMealMenuItemFlatModel(item);}).ToList(),viewMode:true));
+			this.orderItemsRecycler.SetAdapter(new MealRequestBasketAdapter(this.mealRequest.BasketItems.Values.Select(item => { return MealRequestModelsFactory.MealRequestBasketItemToMealMenuItemFlatModel(item); }).ToList(), viewMode: true));
 			this.orderItemsRecycler.GetAdapter().NotifyDataSetChanged();
 
-			this.orderTotalTextView = this.View.FindViewById<TextView>(Resource.Id.alert_dialog_basket_total_textview);
 			this.orderTotalTextView.Text = $"Total  {this.mealRequest.Total} €";
 
-			this.MealRequestNotes = this.View.FindViewById<TextView>(Resource.Id.alert_dialog_basket_notes_text_view);
-			this.MealRequestNotes.Text = this.mealRequest.Notes;
+			this.mealRequestNotes.Text = this.mealRequest.Notes;
 
-			this.HaveOnRoomRadioButton = this.View.FindViewById<RadioButton>(Resource.Id.alert_dialog_basket_room_checkbox);
-			this.HaveOnRoomRadioButton.Checked = this.mealRequest.HaveOnRoom;
-			this.HaveOnRoomRadioButton.Enabled = false;
+			this.haveOnRoomRadioButton.Checked = this.mealRequest.HaveOnRoom;
+			this.haveOnRoomRadioButton.Enabled = false;
 
-			this.HaveOnRestaurantRadioButton = this.View.FindViewById<RadioButton>(Resource.Id.alert_dialog_basket_restaurant_checkbox);
-			this.HaveOnRestaurantRadioButton.Checked = this.mealRequest.HaveOnRestaurant;
-			this.HaveOnRestaurantRadioButton.Enabled = false;
+			this.haveOnRestaurantRadioButton.Checked = this.mealRequest.HaveOnRestaurant;
+			this.haveOnRestaurantRadioButton.Enabled = false;
 		}
 
 		public void DisposeSubscriptions()

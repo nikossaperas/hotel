@@ -3,12 +3,13 @@ using Android.Content;
 using Android.Runtime;
 using Android.Util;
 using Android.Widget;
+using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.Droid.CustomViews
 {
 	public class ParallaxViewPager : Android.Support.V4.View.ViewPager
 	{
-		private ExtendedViewPagerScoller Scroller { get; set; }
+		private ExtendedViewPagerScroller scroller;
 
 		public ParallaxViewPager(Context context) : base(context)
 		{
@@ -23,9 +24,9 @@ namespace Hotel.Droid.CustomViews
 			PostInitViewPager();
 		}
 
-		public void OverrideDuaration(bool overrideduration)
+		public void OverrideDuration(bool duration)
 		{
-			this.Scroller?.OverrideDuaration(overrideduration);
+			this.scroller?.OverrideDuration(duration);
 		}
 
 		private void PostInitViewPager()
@@ -35,40 +36,40 @@ namespace Hotel.Droid.CustomViews
 				IntPtr ViewPagerClass = JNIEnv.FindClass("androidx/viewpager/widget/ViewPager");
 				IntPtr mScrollerProperty = JNIEnv.GetFieldID(ViewPagerClass, "mScroller", "Landroid/widget/Scroller;");
 
-				this.Scroller = new ExtendedViewPagerScoller(Context);
+				this.scroller = new ExtendedViewPagerScroller(Context);
 
-				JNIEnv.SetField(this.Handle, mScrollerProperty, this.Scroller.Handle);
+				JNIEnv.SetField(this.Handle, mScrollerProperty, this.scroller.Handle);
 			}
-			catch (Java.Lang.Exception)
+			catch (Java.Lang.Exception javaException)
 			{
-				
+				Crashes.TrackError(javaException);
 			}
-			catch (Exception)
+			catch (Exception ex)
 			{
-
+				Crashes.TrackError(ex);
 			}			
 		}
 	}
 
-	class ExtendedViewPagerScoller : Scroller
+	public class ExtendedViewPagerScroller : Scroller
 	{
-		private bool OverrideDuration = false;
+		private bool OverridenDuration = false;
 
-		public ExtendedViewPagerScoller(Context context) : base(context)
+		public ExtendedViewPagerScroller(Context context) : base(context)
 		{
 		}
 
-		public void OverrideDuaration(bool overrideduration)
+		public void OverrideDuration(bool duration)
 		{
-			this.OverrideDuration = overrideduration;
+			this.OverridenDuration = duration;
 		}
 
 		public override void StartScroll(int startX, int startY, int dx, int dy, int duration)
 		{
-			int customduration = this.OverrideDuration ? 3000 : duration;
+			int customDuration = this.OverridenDuration ? 3000 : duration;
 
-			base.StartScroll(startX, startY, dx, dy, customduration);
-			this.OverrideDuration = false;
+			base.StartScroll(startX, startY, dx, dy, customDuration);
+			this.OverridenDuration = false;
 		}		
 	}
 }

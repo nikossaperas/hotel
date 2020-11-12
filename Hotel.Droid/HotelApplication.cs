@@ -126,7 +126,7 @@ namespace Hotel.Droid
 
 		private void HandleExceptions(object sender, UnhandledExceptionEventArgs e)
 		{
-			Crashes.TrackError((System.Exception)e.ExceptionObject);
+			Crashes.TrackError((Exception)e.ExceptionObject);
 		}
 
 		protected override void Dispose(bool disposing)

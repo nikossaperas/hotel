@@ -42,12 +42,12 @@ namespace Hotel.Droid.Factories
 
 		public static BasicServiceRequest FromStatusAndKey(string status, string key)
 		{
-			BasicServiceRequest servcieRequestModel = new BasicServiceRequest
+			BasicServiceRequest serviceRequestModel = new BasicServiceRequest
 			{
 				Key = key,
 				Status = (Enums.BasicServiceRequestsStatus)int.Parse(status)
 			};
-			return servcieRequestModel;
+			return serviceRequestModel;
 		}
 	}
 }

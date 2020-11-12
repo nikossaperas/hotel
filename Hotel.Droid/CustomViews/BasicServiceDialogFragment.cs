@@ -24,15 +24,19 @@ namespace Hotel.Droid.CustomViews
 
 		private void Init()
 		{
-			this.Dialog.Window.SetLayout((int)(this.Resources.DisplayMetrics.WidthPixels*0.8),(int)(this.Resources.DisplayMetrics.HeightPixels*0.5));
+			if (this.Resources.DisplayMetrics == null)
+				return;
+
+			this.Dialog?.Window?.SetLayout((int)(this.Resources.DisplayMetrics.WidthPixels * 0.8), (int)(this.Resources.DisplayMetrics.HeightPixels * 0.5));
 
 			this.basicServiceActionDataTextView = this.View.FindViewById<TextView>(Resource.Id.alert_dialog_basic_service_action_data_textview);
-			this.basicServiceActionDataTextView.Text = this.basicServiceRequest.ActionData;
+			if (this.basicServiceActionDataTextView != null)
+				this.basicServiceActionDataTextView.Text = this.basicServiceRequest.ActionData;
 		}
 
 		public void DisposeSubscriptions()
 		{
-			
+
 		}
 
 		public override void OnResume()

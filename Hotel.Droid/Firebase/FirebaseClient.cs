@@ -10,6 +10,7 @@ using Hotel.Droid.Helpers;
 using Hotel.Droid.Interfaces;
 using Microsoft.AppCenter.Crashes;
 using Object = Java.Lang.Object;
+using Xamarin.Essentials;
 
 namespace Hotel.Droid.Firebase
 {
@@ -23,22 +24,36 @@ namespace Hotel.Droid.Firebase
 
 		public FirebaseClient(Context context)
 		{
-			FirebaseApp app = FirebaseApp.InitializeApp(context);
-			this.Instance = FirebaseDatabase.GetInstance(app);
-			this.AuthInstance = FirebaseAuth.GetInstance(app);
+			try
+			{
+				FirebaseApp app = FirebaseApp.InitializeApp(context);
+				this.Instance = FirebaseDatabase.GetInstance(app);
+				this.AuthInstance = FirebaseAuth.GetInstance(app);
 
-			FirebaseAuthorizationTask firebaseAuthTask = new FirebaseAuthorizationTask(this);
-			firebaseAuthTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+				FirebaseAuthorizationTask firebaseAuthTask = new FirebaseAuthorizationTask(this);
+				firebaseAuthTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+			}
 		}
 
 		public async Task Authorize()
 		{
-			string useremail = await Xamarin.Essentials.SecureStorage.GetAsync("FirebaseUserEmail");
-			string userpassword = await Xamarin.Essentials.SecureStorage.GetAsync("FirebaseUserPassword");
-			if (!string.IsNullOrEmpty(useremail) && !string.IsNullOrEmpty(userpassword))
+			try
 			{
-				IAuthResult authResult = await AuthInstance.SignInWithEmailAndPasswordAsync(useremail, userpassword);
-				User = authResult?.User;
+				string useremail = await SecureStorage.GetAsync("FirebaseUserEmail");
+				string userpassword = await SecureStorage.GetAsync("FirebaseUserPassword");
+				if (!string.IsNullOrEmpty(useremail) && !string.IsNullOrEmpty(userpassword))
+				{
+					IAuthResult authResult = await AuthInstance.SignInWithEmailAndPasswordAsync(useremail, userpassword);
+					User = authResult?.User;
+				}
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
 			}
 		}
 
@@ -49,14 +64,22 @@ namespace Hotel.Droid.Firebase
 
 		public async Task<string> GetIdToken()
 		{
-			if (this.User == null)
+			try
 			{
-				await Authorize();
+				if (this.User == null)
+				{
+					await Authorize();
+				}
+
+				Object tokenResult = await this.User.GetIdToken(true); 
+				return tokenResult.ToString();
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
 			}
 
-			Object tokenResult = await this.User.GetIdToken(true); //.GetIdTokenAsync(true);
-			return tokenResult.ToString();
-			//return tokenResult.Token;
+			return null;
 		}
 	}
 
@@ -69,14 +92,14 @@ namespace Hotel.Droid.Firebase
 			this.FirebaseClient = firebaseClient;
 		}
 
-		protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
+		protected override Object DoInBackground(params Java.Lang.Object[] @params)
 		{
 			try
 			{
 				Func<Task> authorizeFirebase = async () =>
 				{
-					string useremail = await Xamarin.Essentials.SecureStorage.GetAsync("FirebaseUserEmail");
-					string userpassword = await Xamarin.Essentials.SecureStorage.GetAsync("FirebaseUserPassword");
+					string useremail = await SecureStorage.GetAsync("FirebaseUserEmail");
+					string userpassword = await SecureStorage.GetAsync("FirebaseUserPassword");
 					if (!string.IsNullOrEmpty(useremail) && !string.IsNullOrEmpty(userpassword))
 					{
 						IAuthResult authResult = await this.FirebaseClient.AuthInstance.SignInWithEmailAndPasswordAsync(useremail, userpassword);
@@ -86,7 +109,7 @@ namespace Hotel.Droid.Firebase
 
 				authorizeFirebase().Wait();
 			}
-			catch (System.Exception ex)
+			catch (Exception ex)
 			{
 				Crashes.TrackError(ex);
 			}
@@ -94,7 +117,7 @@ namespace Hotel.Droid.Firebase
 			return null;
 		}
 
-		protected override void OnPostExecute(Java.Lang.Object result)
+		protected override void OnPostExecute(Object result)
 		{
 			if (this.FirebaseClient.User != null)
 			{

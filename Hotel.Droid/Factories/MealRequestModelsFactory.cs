@@ -92,6 +92,5 @@ namespace Hotel.Droid.Factories
 			hashMap.Put("Notes", basketItem.Notes);
 			return hashMap;
 		}
-
 	}
 }

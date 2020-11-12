@@ -87,7 +87,7 @@ namespace Hotel.Droid.Factories
 			haspMapModel.Put("DriverInstallationId", model.DriverInstallationId);
 			haspMapModel.Put("PickUpAddress", model.PickUpAddress);
 			haspMapModel.Put("DestinationAddress", model.DestinationAddress);
-			haspMapModel.Put("InstallationId_Status", string.Format("{0}_{1}", model.InstallationId, ((int)model.Status).ToString()));
+			haspMapModel.Put("InstallationId_Status", $"{model.InstallationId}_{((int) model.Status).ToString()}");
 			haspMapModel.Put("Payment3DSecureRedirectUrl", model.Payment3DSecureRedirectUrl);
 			haspMapModel.Put("UserIdentifier", model.UserIdentifier);
 			return haspMapModel;
