@@ -25,7 +25,7 @@ namespace Api.Controllers
 		{
 			try
 			{
-				this.MailerService.Send(contact.subject, contact.email, contact.name, this.ApiConfiguration.Settings.ApiSettings.AdministratorEmail);
+				this.MailerService.Send(contact.subject + " by:" + contact.name + " with email:" + contact.email, contact.message, this.ApiConfiguration.Settings.ApiSettings.AdministratorEmail, this.ApiConfiguration.Settings.ApiSettings.AdministratorEmail);
 				return Json(new ContactResponse{ response = "success"});
 			}
 			catch (Exception)
