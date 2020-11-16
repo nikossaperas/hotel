@@ -1,0 +1,12 @@
+{
+  "type": "service_account",
+  "project_id": "api-6914528394455079882-656086",
+  "private_key_id": "818dfca63bebcc11c0a8253e856abaa47db73f38",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQC/fNIFgsdD2TFK\nJflLS12zeFcw5p9TYSPdW3EIWsswdYkVTleEgK4qhk6G2Dat7Ij1/cbIVmnGulJ/\nlLHh29PwzgSP7+jgLkZm3n76d4coLk1bYJOyZHtIMEihEFpCqZrYQ3JvMTwE6pKk\n+orQYZqHZx7iGMPRJ6vyYjgCT5VBwkfPqQgz/1S0q7bMunXRL8Dc44haSy0M714Q\n+F0LzLlQv9OMaukB4cVqgvJIM8hd0h0H6TC8TVVqUElyaCH0+kaczTp/dHp3twX8\nemzCNfqaIBkV3lDDNzNrDbq1VvU0FraL8l+qULEwBd1+nv0SyUC0FcFzLvl/scsH\nfKQHEdNfAgMBAAECggEANxFPWLReV727NgarpaKb5MPj1zVLdnAGH19vpyZtLpdu\nf8kS1BEphSMwrAi72NKgJJYBt5VaQANPPE9nxHsyfRrSJw6oWugT6Pttatw66yw9\npNymPPQ2m/D+wgrw2iDqXe0vmJiBGSzYVUeT6g9XoD7gm8bhcWHGSiNC1i9Kzijw\neDPLilZOdclv/WHBCoJdbkMwquZgb+zfUTgbIsSY87tli8ssCFXcK17gIrXAgTmx\nxjoFBZJopEeGpflAr5/nQxw8KtaGw8RWFLvloV4rRUTMY1H/Txds9VPSbcpq0kC2\nEuhQaOhLaSwaaj/NfhE75mwNBClqEvpbR0RTyL2pUQKBgQDpHcJ+AbXb6zyT+JGc\n+Estf+JVDjyq6yrwSNX/HA837/mOANV6Dw5Tu3zXEBf0PA/vqR6DMp3mJ7AY5n9Z\nQlHMWy3prESfZM6NHlwf/WPHNJQIjQh0JhUarY1XfzwFKH/lraxUAceT+wrEbl7W\nkb4tSkDYMFMKk4s6/jiRSheSZwKBgQDSSO1SPvnE57LWSmdSytsmWcbuE5rYDeQd\nZV203quC+fIrGLA8MgCS4KffrTkxOwG4A4CzfiW9fUZvCRCkLLiaKasrguNVjGFL\nqYni6ZRgJZxXfaa7y8D9mslDlOdM1e3FLazIlQjKYnolWfMHfuaejKVPZyWvpbB+\nw3683XnMSQKBgBZyxjLqKUAXRAsfya3q/xpPkVUNfOwcn1LqQKlDY3fIhSiWjfgm\nEQQhLuFq7FOZoRM8HvMVYb0zHzMWpzbKOyRJt38kFquewoE2ZjqyZPRe7M5x/llo\n/WlHQzAk0XvRrZdJhSnFzhlC+IN3+WwCNuUXnGz1IloHYUX6Cyp6jxCLAoGAcnIm\nV2DW5weDGYWc/j5RT2oFDoW0/GlzAVytx0Z46evGlRX2tIwyK74BH4dTXSvUH6Yo\nYYgCWkLYFo5EdFWykpSjCCdQOrsQKPG4jbq6eil+EU/dcs/N1Ths2U8tI3A629mj\n8/bItf0qpTFzR10VfqzlO3XT2OjASf1z+K5BH6ECgYBo/Mpq65x/XzKidauK3pBU\n8Avfwa8PllOOWIkRcOZiFLihb1ETadJNKNWsuZoVsnzpVmQTB5HZOIekVluAKntn\n8BWj8stjNIUsjJJ5aLRtCGMhAYkFfx7/lkrCZAveVLWJPISvrWlcfcfVUxgf61NB\nuBHuFfBqnA7KELvBmsbeWg==\n-----END PRIVATE KEY-----\n",
+  "client_email": "ilianthos-houses-app-center-ac@api-6914528394455079882-656086.iam.gserviceaccount.com",
+  "client_id": "104661146462758613592",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/ilianthos-houses-app-center-ac%40api-6914528394455079882-656086.iam.gserviceaccount.com"
+}

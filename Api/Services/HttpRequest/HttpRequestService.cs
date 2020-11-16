@@ -31,10 +31,10 @@ namespace Api.Services.HttpRequest
 
 			await this.PollyService.RetryControl<Exception>(async (context) =>
 			{
-				var request = new HttpRequestMessage(new HttpMethod(HTTPMethod.PATCH.ToString()), accessToken == null ? url : $"{url + accessToken}");
+				HttpRequestMessage request = new HttpRequestMessage(new HttpMethod(HTTPMethod.PATCH.ToString()), accessToken == null ? url : $"{url + accessToken}");
 				request.Content = new StringContent(jsonValue, Encoding.UTF8, "application/json");
 
-				var resultsResponse = await this.HttpClient.SendAsync(request);
+				HttpResponseMessage resultsResponse = await this.HttpClient.SendAsync(request);
 
 				if (!(resultsResponse.StatusCode == System.Net.HttpStatusCode.Accepted || resultsResponse.StatusCode == System.Net.HttpStatusCode.OK))
 				{
@@ -61,9 +61,9 @@ namespace Api.Services.HttpRequest
 
 			await this.PollyService.RetryControl<Exception>(async (context) =>
 			{
-				var request = new HttpRequestMessage(new HttpMethod(HTTPMethod.GET.ToString()), accessToken == null ? url : $"{url + accessToken}");
+				HttpRequestMessage request = new HttpRequestMessage(new HttpMethod(HTTPMethod.GET.ToString()), accessToken == null ? url : $"{url + accessToken}");
 
-				var resultsResponse = await this.HttpClient.SendAsync(request);
+				HttpResponseMessage resultsResponse = await this.HttpClient.SendAsync(request);
 
 				if (resultsResponse.StatusCode != System.Net.HttpStatusCode.OK)
 				{
@@ -87,9 +87,9 @@ namespace Api.Services.HttpRequest
 
 			await this.PollyService.RetryControl<Exception>(async (context) =>
 			{
-				var request = new HttpRequestMessage(new HttpMethod(HTTPMethod.DELETE.ToString()), accessToken == null ? url : $"{url + accessToken}");
+				HttpRequestMessage request = new HttpRequestMessage(new HttpMethod(HTTPMethod.DELETE.ToString()), accessToken == null ? url : $"{url + accessToken}");
 
-				var resultsResponse = await this.HttpClient.SendAsync(request);
+				HttpResponseMessage resultsResponse = await this.HttpClient.SendAsync(request);
 
 				if (resultsResponse.StatusCode != System.Net.HttpStatusCode.Accepted || resultsResponse.StatusCode != System.Net.HttpStatusCode.OK)
 				{

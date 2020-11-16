@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout 
+	xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+	android:background="@color/colorBackground">
+
+	<android.support.constraint.Guideline
+							android:id="@+id/fragment_info_top_guideline"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:orientation="horizontal"
+							app:layout_constraintGuide_percent="0.25" />
+
+	<android.support.constraint.Guideline
+							android:id="@+id/fragment_info_middle_vertical_guideline"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:orientation="vertical"
+							app:layout_constraintGuide_percent="0.5" />
+
+	<android.support.constraint.Guideline
+							android:id="@+id/fragment_info_middle_horizontal_guideline"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:orientation="horizontal"
+							app:layout_constraintGuide_percent="0.5" />
+
+	<android.support.constraint.Guideline
+							android:id="@+id/fragment_info_bottom_guideline"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:orientation="horizontal"
+							app:layout_constraintGuide_percent="0.75" />
+
+	<TextView
+						android:id="@+id/fragment_info_explanatory_textview"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"			
+						android:text="@string/Information"			
+						android:layout_margin="5dp"
+			            android:textAlignment="center"
+			     		android:gravity="center_horizontal"
+						android:textColor="@color/colorPrimaryDark"
+						android:fontFamily="@font/laila"
+						app:layout_constraintStart_toStartOf="parent"
+						app:layout_constraintEnd_toEndOf="parent"
+						app:layout_constraintBottom_toTopOf="@+id/fragment_info_top_guideline"
+						app:layout_constraintTop_toTopOf="parent"/>
+
+	<android.support.constraint.ConstraintLayout 
+			android:id="@+id/fragment_info_restaurants_constraint"
+			android:layout_width="0dp"
+			android:layout_height="0dp"
+		    android:background="@drawable/rounded_rectangle_no_radious"
+		    android:layout_margin="10dp"
+		    app:layout_constraintStart_toStartOf="parent"
+		    app:layout_constraintEnd_toEndOf="@+id/fragment_info_middle_vertical_guideline"
+			app:layout_constraintTop_toBottomOf="@+id/fragment_info_top_guideline"
+			app:layout_constraintBottom_toTopOf="@+id/fragment_info_middle_horizontal_guideline">
+
+		       <android.support.constraint.Guideline
+							android:id="@+id/fragment_info_restaurants_horizontal_guideline"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:orientation="horizontal"
+							app:layout_constraintGuide_percent="0.8" />
+
+		       <android.support.v7.widget.CardView
+					android:id="@+id/fragment_info_restaurants_cardview"				
+					android:layout_width="0dp"
+					android:layout_height="0dp"
+					android:layout_margin="0dp"
+					app:cardElevation="4dp"
+					app:cardCornerRadius="0dp"	
+					android:gravity="center"
+					app:cardBackgroundColor="@color/colorPrimaryDark"
+					app:layout_constraintStart_toStartOf="parent"
+					app:layout_constraintEnd_toEndOf="parent"
+					app:layout_constraintTop_toTopOf="parent"
+		            app:layout_constraintBottom_toTopOf="@+id/fragment_info_restaurants_horizontal_guideline">
+
+		       <android.support.v7.widget.AppCompatImageView
+			        android:id="@+id/fragment_info_restaurants_imageView"
+					android:layout_width="match_parent"
+					android:layout_height="match_parent"	
+			        android:scaleType="centerCrop"
+					android:src="@drawable/Restaurants"				
+					app:layout_constraintStart_toStartOf="parent"
+					app:layout_constraintEnd_toEndOf="parent"
+					app:layout_constraintTop_toTopOf="parent"
+		            app:layout_constraintBottom_toTopOf="parent"/>
+
+			</android.support.v7.widget.CardView>
+
+		       <TextView
+						android:id="@+id/fragment_info_restaurants_textview"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"			
+						android:text="Restaurants"			
+						android:layout_margin="5dp"
+			            android:textAlignment="center"
+			     		android:gravity="center_horizontal"
+						android:textColor="@color/colorPrimaryDark"
+						android:fontFamily="@font/laila"
+						app:layout_constraintStart_toStartOf="parent"
+						app:layout_constraintEnd_toEndOf="parent"
+						app:layout_constraintTop_toBottomOf="@+id/fragment_info_restaurants_cardview"
+						app:layout_constraintBottom_toBottomOf="parent"/>
+		      
+			   <View 
+					    android:layout_width="match_parent"
+						android:layout_height="1dp"
+			            android:background="@color/colorPrimaryDark"
+		                app:layout_constraintStart_toStartOf="parent"
+						app:layout_constraintEnd_toEndOf="parent"
+						app:layout_constraintTop_toBottomOf="@+id/fragment_info_restaurants_textview"
+						app:layout_constraintBottom_toBottomOf="parent"/>
+
+		</android.support.constraint.ConstraintLayout>
+
+	<android.support.constraint.ConstraintLayout 
+			android:id="@+id/fragment_info_museums_constraint"
+			android:layout_width="0dp"
+			android:layout_height="0dp"
+		    android:background="@drawable/rounded_rectangle_no_radious"
+		    android:layout_margin="10dp"
+		    app:layout_constraintStart_toStartOf="@+id/fragment_info_middle_vertical_guideline"
+		    app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintTop_toBottomOf="@+id/fragment_info_top_guideline"
+			app:layout_constraintBottom_toTopOf="@+id/fragment_info_middle_horizontal_guideline">
+
+		       <android.support.constraint.Guideline
+							android:id="@+id/fragment_info_museums_horizontal_guideline"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:orientation="horizontal"
+							app:layout_constraintGuide_percent="0.8" />
+
+		<android.support.v7.widget.CardView
+					android:id="@+id/fragment_info_museums_cardview"				
+					android:layout_width="0dp"
+					android:layout_height="0dp"
+					android:layout_margin="0dp"
+					app:cardElevation="4dp"
+					app:cardCornerRadius="0dp"	
+					android:gravity="center"
+					app:cardBackgroundColor="@color/colorPrimaryDark"
+					app:layout_constraintStart_toStartOf="parent"
+					app:layout_constraintEnd_toEndOf="parent"
+					app:layout_constraintTop_toTopOf="parent"
+		            app:layout_constraintBottom_toTopOf="@+id/fragment_info_museums_horizontal_guideline">
+
+		       <android.support.v7.widget.AppCompatImageView
+			        android:id="@+id/fragment_info_museums_imageView"
+					android:layout_width="match_parent"
+					android:layout_height="match_parent"	
+			        android:scaleType="centerCrop"
+					android:src="@drawable/Museums"				
+					app:layout_constraintStart_toStartOf="parent"
+					app:layout_constraintEnd_toEndOf="parent"
+					app:layout_constraintTop_toTopOf="parent"
+		            app:layout_constraintBottom_toTopOf="parent"/>
+
+			</android.support.v7.widget.CardView>
+
+		       <TextView
+						android:id="@+id/fragment_info_museums_textview"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"			
+						android:text="Museums"			
+						android:layout_margin="5dp"
+			            android:textAlignment="center"
+			     		android:gravity="center_horizontal"
+						android:textColor="@color/colorPrimaryDark"
+						android:fontFamily="@font/laila"
+						app:layout_constraintStart_toStartOf="parent"
+						app:layout_constraintEnd_toEndOf="parent"
+						app:layout_constraintTop_toBottomOf="@+id/fragment_info_museums_cardview"
+						app:layout_constraintBottom_toBottomOf="parent"/>
+		      
+				<View 
+					    android:layout_width="match_parent"
+						android:layout_height="1dp"
+			            android:background="@color/colorPrimaryDark"
+		                app:layout_constraintStart_toStartOf="parent"
+						app:layout_constraintEnd_toEndOf="parent"
+						app:layout_constraintTop_toBottomOf="@+id/fragment_info_museums_textview"
+						app:layout_constraintBottom_toBottomOf="parent"/>
+
+		</android.support.constraint.ConstraintLayout>
+
+	<android.support.constraint.ConstraintLayout 
+				android:id="@+id/fragment_info_souvenirsandlocalproducts_constraint"
+				android:layout_width="0dp"
+				android:layout_height="0dp"
+		        android:background="@drawable/rounded_rectangle_no_radious"
+		        android:layout_margin="10dp"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintEnd_toEndOf="@+id/fragment_info_middle_vertical_guideline"
+				app:layout_constraintTop_toBottomOf="@+id/fragment_info_middle_horizontal_guideline"
+				app:layout_constraintBottom_toTopOf="@+id/fragment_info_bottom_guideline">
+
+		   <android.support.constraint.Guideline
+							android:id="@+id/fragment_info_souvenirsandlocalproducts_horizontal_guideline"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:orientation="horizontal"
+							app:layout_constraintGuide_percent="0.8" />
+
+		<android.support.v7.widget.CardView
+					android:id="@+id/fragment_info_souvenirsandlocalproducts_cardview"				
+					android:layout_width="0dp"
+					android:layout_height="0dp"
+					android:layout_margin="0dp"
+					app:cardElevation="4dp"
+					app:cardCornerRadius="0dp"	
+					android:gravity="center"
+					app:cardBackgroundColor="@color/colorPrimaryDark"
+					app:layout_constraintStart_toStartOf="parent"
+					app:layout_constraintEnd_toEndOf="parent"
+					app:layout_constraintTop_toTopOf="parent"
+		            app:layout_constraintBottom_toTopOf="@+id/fragment_info_souvenirsandlocalproducts_horizontal_guideline">
+
+		       <android.support.v7.widget.AppCompatImageView
+			        android:id="@+id/fragment_info_souvenirsandlocalproducts_imageView"
+					android:layout_width="match_parent"
+					android:layout_height="match_parent"	
+			        android:scaleType="centerCrop"
+					android:src="@drawable/Souvenirs"				
+					app:layout_constraintStart_toStartOf="parent"
+					app:layout_constraintEnd_toEndOf="parent"
+					app:layout_constraintTop_toTopOf="parent"
+		            app:layout_constraintBottom_toTopOf="parent"/>
+
+			</android.support.v7.widget.CardView>
+
+		       <TextView
+						android:id="@+id/fragment_info_souvenirsandlocalproducts_textview"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"			
+						android:text="Souvenirs"			
+						android:layout_margin="5dp"
+			            android:textAlignment="center"
+			     		android:gravity="center_horizontal"
+						android:textColor="@color/colorPrimaryDark"
+						android:fontFamily="@font/laila"
+						app:layout_constraintStart_toStartOf="parent"
+						app:layout_constraintEnd_toEndOf="parent"
+						app:layout_constraintTop_toBottomOf="@+id/fragment_info_souvenirsandlocalproducts_cardview"
+						app:layout_constraintBottom_toBottomOf="parent"/>
+		      
+				<View 
+					    android:layout_width="match_parent"
+						android:layout_height="1dp"
+			            android:background="@color/colorPrimaryDark"
+		                app:layout_constraintStart_toStartOf="parent"
+						app:layout_constraintEnd_toEndOf="parent"
+						app:layout_constraintTop_toBottomOf="@+id/fragment_info_souvenirsandlocalproducts_textview"
+						app:layout_constraintBottom_toBottomOf="parent"/>
+
+			</android.support.constraint.ConstraintLayout>
+
+	<android.support.constraint.ConstraintLayout 
+				android:id="@+id/fragment_info_transportation_constraint"
+				android:layout_width="0dp"
+				android:layout_height="0dp"
+		        android:background="@drawable/rounded_rectangle_no_radious"
+		        android:layout_margin="10dp"
+				app:layout_constraintStart_toStartOf="@+id/fragment_info_middle_vertical_guideline"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintTop_toBottomOf="@+id/fragment_info_middle_horizontal_guideline"
+				app:layout_constraintBottom_toTopOf="@+id/fragment_info_bottom_guideline">
+
+		  <android.support.constraint.Guideline
+							android:id="@+id/fragment_info_transportation_horizontal_guideline"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:orientation="horizontal"
+							app:layout_constraintGuide_percent="0.8" />
+
+		       <android.support.v7.widget.CardView
+					android:id="@+id/fragment_info_transportation_cardview"				
+					android:layout_width="0dp"
+					android:layout_height="0dp"
+					android:layout_margin="0dp"
+					app:cardElevation="4dp"
+					app:cardCornerRadius="0dp"	
+					android:gravity="center"
+					app:cardBackgroundColor="@color/colorPrimaryDark"
+					app:layout_constraintStart_toStartOf="parent"
+					app:layout_constraintEnd_toEndOf="parent"
+					app:layout_constraintTop_toTopOf="parent"
+		            app:layout_constraintBottom_toTopOf="@+id/fragment_info_transportation_horizontal_guideline">
+
+		       <android.support.v7.widget.AppCompatImageView
+			        android:id="@+id/fragment_info_transportation_imageView"
+					android:layout_width="match_parent"
+					android:layout_height="match_parent"	
+			        android:scaleType="centerCrop"
+					android:src="@drawable/Transportation"				
+					app:layout_constraintStart_toStartOf="parent"
+					app:layout_constraintEnd_toEndOf="parent"
+					app:layout_constraintTop_toTopOf="parent"
+		            app:layout_constraintBottom_toTopOf="parent"/>
+
+			</android.support.v7.widget.CardView>
+
+		       <TextView
+						android:id="@+id/fragment_info_transportation_textview"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"			
+						android:text="Transportation"			
+						android:layout_margin="5dp"
+			            android:textAlignment="center"
+			     		android:gravity="center_horizontal"
+						android:textColor="@color/colorPrimaryDark"
+						android:fontFamily="@font/laila"
+						app:layout_constraintStart_toStartOf="parent"
+						app:layout_constraintEnd_toEndOf="parent"
+						app:layout_constraintTop_toBottomOf="@+id/fragment_info_transportation_cardview"
+						app:layout_constraintBottom_toBottomOf="parent"/>
+		      
+			   <View 
+					    android:layout_width="match_parent"
+						android:layout_height="1dp"
+			            android:background="@color/colorPrimaryDark"
+		                app:layout_constraintStart_toStartOf="parent"
+						app:layout_constraintEnd_toEndOf="parent"
+						app:layout_constraintTop_toBottomOf="@+id/fragment_info_transportation_textview"
+						app:layout_constraintBottom_toBottomOf="parent"/>
+
+			</android.support.constraint.ConstraintLayout>
+
+</android.support.constraint.ConstraintLayout >

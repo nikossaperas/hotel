@@ -1,6 +1,7 @@
 ﻿using Api.Configuration;
 using Api.Interfaces;
 using Dapper;
+using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
 using Microsoft.AspNetCore.Hosting;
@@ -62,11 +63,11 @@ namespace Api.Services.Reservations
 
 				if (!string.IsNullOrEmpty(reservationRequest.EMail))
 				{
-					string htmlQRCode = $"<html><head></head><body style='width: 100%; text-align: center'><p style='color: black'>Your Reservation Code for using our services is:{reservationCode}.<br/> Alternatively you can scan the QR code below.</p><br/><img src ='/Images/QRCodes/{reservationCode}.png' alt = '" + Helpers.Constants.HotelName  + "' width = '35%' height = '35%'></body></html>";
+					string htmlQRCode = $"<html><head></head><body style='width: 100%; text-align: center'><p style='color: black'>Your Reservation Code for using our services is:{reservationCode}.<br/> Alternatively you can scan the QR code below.</p><br/><img src ='/Images/QRCodes/{reservationCode}.png' alt = '" + Constants.HotelName  + "' width = '35%' height = '35%'></body></html>";
 
 					_ = Task.Run(async () =>
 					{
-						await this.MailerService.Send($"{Helpers.Constants.HotelName} - Services Reservation Code",htmlQRCode,Utils.ApplicationMailerFrom,reservationRequest.EMail);
+						await this.MailerService.Send($"{Constants.HotelName} - Services Reservation Code",htmlQRCode,Utils.ApplicationMailerFrom,reservationRequest.EMail);
 					});
 				}
 
@@ -81,7 +82,7 @@ namespace Api.Services.Reservations
 
 		private async Task AddReservationCode(Reservation reservation)
 		{
-			using (var connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
 			{
 				await connection.OpenAsync();
 
@@ -96,7 +97,7 @@ namespace Api.Services.Reservations
 
 		private async Task UpdateReservationWithInstallationId(string reservationCode, string installationId)
 		{
-			using (var connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
 			{
 				await connection.ExecuteAsync("Update Reservations " +
 						"SET InstallationId = @InstallationId " +
@@ -113,7 +114,7 @@ namespace Api.Services.Reservations
 		{
 			Reservation reservation = null;
 
-			using (var connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
 			{
 				await connection.OpenAsync();
 
@@ -130,7 +131,7 @@ namespace Api.Services.Reservations
 
 		private void GenerateQRCode(string reservationId)
 		{
-			var options = new QrCodeEncodingOptions
+			QrCodeEncodingOptions options = new QrCodeEncodingOptions
 			{
 				DisableECI = true,
 				CharacterSet = "UTF-8",
@@ -146,7 +147,7 @@ namespace Api.Services.Reservations
 
 			using (Bitmap bitmap = new Bitmap(pixelData.Width, pixelData.Height, PixelFormat.Format32bppRgb))
 			{
-				using (var ms = new MemoryStream())
+				using (MemoryStream ms = new MemoryStream())
 				{
 					// lock the data area for fast access
 					BitmapData bitmapData = bitmap.LockBits(new Rectangle(0, 0, pixelData.Width, pixelData.Height), ImageLockMode.WriteOnly, PixelFormat.Format32bppRgb);

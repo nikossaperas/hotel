@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/scrollview_activity_payment"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:scrollbars="vertical"
+    android:fitsSystemWindows="true"
+    android:fillViewport="true"
+    android:background="@color/colorBackground">
+
+      <LinearLayout
+        android:id="@+id/linear_parent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:layout_weight="1.0">
+
+          <android.support.constraint.ConstraintLayout
+            android:id="@+id/constraint_payment_parent"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+        <android.webkit.WebView
+            android:id="@+id/webview_payment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <ProgressBar
+            android:id="@+id/payment_progress"
+            style="?android:attr/progressBarStyleSmall"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:padding="5dp"
+            app:layout_constraintBottom_toBottomOf="@+id/webview_payment"
+            app:layout_constraintEnd_toEndOf="@+id/webview_payment"
+            app:layout_constraintStart_toStartOf="@+id/webview_payment"
+            app:layout_constraintTop_toTopOf="@+id/webview_payment"/>
+
+    </android.support.constraint.ConstraintLayout>
+
+         </LinearLayout>
+
+  
+
+</ScrollView>
+
+
+
+
+

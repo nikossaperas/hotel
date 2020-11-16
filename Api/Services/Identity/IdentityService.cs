@@ -70,7 +70,7 @@ namespace Api.Services.Identity
 		{			
 			foreach (Enums.Role role in Enum.GetValues(typeof(Enums.Role)))
 			{
-				var roleExists = await this.RoleManager.RoleExistsAsync(role.ToString());
+				bool roleExists = await this.RoleManager.RoleExistsAsync(role.ToString());
 				if (!roleExists)
 				{
 					IdentityResult result = await this.RoleManager.CreateAsync(new IdentityRole { Name = role.ToString() });

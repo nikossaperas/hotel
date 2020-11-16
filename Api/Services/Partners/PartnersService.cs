@@ -34,7 +34,7 @@ namespace Api.Services.Partners
 
 				await UpdatePartner(email, installationId);
 
-				var authorizationResponse = new Authorization
+				Authorization authorizationResponse = new Authorization
 				{
 					ServerAPIToken = this.ApiConfiguration.Settings.ApiSettings.ServerApiToken,
 					FirebaseUserEmail = this.ApiConfiguration.Settings.FirebaseSettings.AuthEmail,
@@ -55,7 +55,7 @@ namespace Api.Services.Partners
 		{
 			try
 			{
-				using (var connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
 				{
 					await connection.ExecuteAsync("Update Partners " +
 					                              "SET InstallationId = @InstallationId " +
@@ -80,7 +80,7 @@ namespace Api.Services.Partners
 			{
 				Partner partner;
 
-				using (var connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
 				{
 					await connection.OpenAsync();
 

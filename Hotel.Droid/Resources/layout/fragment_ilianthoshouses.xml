@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout
+              xmlns:android="http://schemas.android.com/apk/res/android"
+              xmlns:app="http://schemas.android.com/apk/res-auto"
+              xmlns:tools="http://schemas.android.com/tools"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:background="@color/colorPrimaryDark">
+
+	<Hotel.Droid.CustomViews.ParallaxScrollView
+		android:id="@+id/main_single_item_scrollView"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"		
+		app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintTop_toTopOf="parent"
+		app:layout_constraintBottom_toBottomOf="parent">
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:orientation="vertical">
+			
+			<RelativeLayout
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content">
+				
+			    <android.support.constraint.ConstraintLayout
+					android:id="@+id/main_single_item_image_constraint"	
+			    	android:layout_width="match_parent"
+		    		android:layout_height="wrap_content">
+
+				<android.support.v7.widget.AppCompatImageView
+					android:id="@+id/main_single_item_image_frame"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:scaleType="fitCenter"		
+					android:adjustViewBounds="true"
+					app:srcCompat="@drawable/carousel_frame"
+					app:layout_constraintEnd_toEndOf="parent"
+					app:layout_constraintStart_toStartOf="parent"
+					app:layout_constraintTop_toTopOf="parent"
+					app:layout_constraintDimensionRatio="h 3,2"/>
+
+				<android.support.v7.widget.CardView
+					android:id="@+id/ilianthoshouses_main_image_cardview"				
+					android:layout_width="0dp"
+					android:layout_height="0dp"
+					android:layout_margin="0dp"
+					app:cardElevation="4dp"
+					app:cardCornerRadius="0dp"	
+					android:gravity="center"
+					app:cardBackgroundColor="@color/colorPrimaryDark"
+					app:layout_constraintStart_toStartOf="@+id/main_single_item_image_frame"
+					app:layout_constraintEnd_toEndOf="@+id/main_single_item_image_frame"
+					app:layout_constraintTop_toTopOf="@+id/main_single_item_image_frame"
+					app:layout_constraintBottom_toBottomOf="@+id/main_single_item_image_frame">
+
+					<android.support.v7.widget.AppCompatImageView
+						android:id="@+id/main_single_item_mainimageView"                       
+						android:layout_width="match_parent"
+						android:layout_height="match_parent"
+						app:layout_constraintStart_toStartOf="parent"
+						app:layout_constraintEnd_toEndOf="parent"
+						app:layout_constraintTop_toTopOf="parent"
+						app:layout_constraintBottom_toBottomOf="parent"
+						android:scaleType="fitCenter"
+						app:layout_constraintDimensionRatio="h 3,2"/>  
+
+				</android.support.v7.widget.CardView>
+
+			</android.support.constraint.ConstraintLayout>
+
+			</RelativeLayout>
+
+			<RelativeLayout
+				android:layout_width="match_parent"				
+				android:layout_height="wrap_content">
+			
+				<android.support.constraint.ConstraintLayout 			
+			      android:layout_width="match_parent"
+			      android:layout_height="wrap_content">			
+					   
+						<android.support.constraint.Guideline
+						android:id="@+id/main_single_item_start_guideline"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:orientation="vertical"
+						app:layout_constraintGuide_percent="0.25" />
+
+					   <android.support.constraint.Guideline
+						android:id="@+id/main_single_item_end_guideline"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:orientation="vertical"
+						app:layout_constraintGuide_percent="0.75" />
+
+					   <TextView
+						android:id="@+id/main_single_item_welcome_textview"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"			
+						android:text="@string/WelcomeText"
+		                android:paddingTop="5dp"
+						android:paddingLeft="5dp"
+						android:paddingRight="5dp"
+						android:paddingBottom="5dp"						
+						android:textAlignment="center"
+						android:gravity="center_horizontal"
+						android:textColor="@android:color/white"
+						android:fontFamily="@font/laila"
+						android:singleLine="false"	
+						app:layout_constraintStart_toStartOf="parent"
+						app:layout_constraintEnd_toEndOf="parent"/>
+			
+				       <android.support.v7.widget.AppCompatImageView
+						android:id="@+id/main_single_item_floral_imageView"
+						android:layout_width="0dp"
+						android:layout_height="0dp"
+						android:layout_marginTop="5dp"
+						android:padding="0dp"
+						app:layout_constraintDimensionRatio="h 8,3"
+						android:scaleType="fitCenter"
+						app:layout_constraintTop_toBottomOf="@+id/main_single_item_welcome_textview"
+						app:layout_constraintStart_toStartOf="@+id/main_single_item_start_guideline"
+ 						app:layout_constraintEnd_toEndOf="@+id/main_single_item_end_guideline"  		
+						app:srcCompat="@drawable/floral"/> 
+
+					   <android.support.v7.widget.CardView
+									android:id="@+id/main_single_itemmap_cardview"				
+									android:layout_width="match_parent"
+									android:layout_height="280dp"
+									android:layout_marginTop="5dp"
+						            android:layout_marginBottom="5dp"
+						            android:layout_marginLeft="0dp"
+						            android:layout_marginRight="0dp"
+						            android:padding="0dp"
+									app:cardElevation="4dp"
+									app:cardCornerRadius="0dp"	    
+									app:cardBackgroundColor="@color/colorPrimaryDark"
+									app:layout_constraintStart_toStartOf="parent"
+									app:layout_constraintEnd_toEndOf="parent"									
+									app:layout_constraintTop_toBottomOf="@+id/main_single_item_floral_imageView">
+
+						    <android.support.constraint.ConstraintLayout 			
+			                     android:layout_width="match_parent"
+			                     android:layout_height="match_parent">		
+
+								<FrameLayout		
+											android:id="@+id/main_single_item_map_container"
+											android:layout_width="match_parent"
+											android:layout_height="match_parent"
+											android:layout_marginTop="0dp"
+						                    android:padding="0dp"
+							                app:layout_constraintStart_toStartOf="parent"
+									        app:layout_constraintEnd_toEndOf="parent"									
+									        app:layout_constraintTop_toTopOf="parent"
+							                app:layout_constraintBottom_toBottomOf="parent"/>
+
+                            	<android.support.v7.widget.AppCompatImageView
+									android:id="@+id/main_single_item_goto_map_imageView"
+									android:layout_width="60dp"
+									android:layout_height="60dp"
+									android:layout_marginTop="-12dp"                                  
+                                    android:layout_marginRight="-12dp"
+                                    android:padding="15dp"
+                                    android:foreground="@drawable/custom_ripple_circle"
+									app:srcCompat="@drawable/gotomap"
+									app:layout_constraintEnd_toStartOf="@+id/main_single_item_full_map_imageView"
+									app:layout_constraintTop_toTopOf="@+id/main_single_item_map_container"/>
+
+								<android.support.v7.widget.AppCompatImageView
+									android:id="@+id/main_single_item_full_map_imageView"
+									android:layout_width="60dp"
+									android:layout_height="60dp"
+									android:layout_marginTop="-12dp"                                  
+                                    android:layout_marginRight="-12dp"
+                                    android:padding="15dp"
+                                    android:foreground="@drawable/custom_ripple_circle"
+									app:srcCompat="@drawable/fullmap"
+									app:layout_constraintEnd_toEndOf="@+id/main_single_item_map_container"
+									app:layout_constraintTop_toTopOf="@+id/main_single_item_map_container"/>
+							
+							</android.support.constraint.ConstraintLayout>
+									
+
+				       </android.support.v7.widget.CardView>					    		     
+						
+					   <TextView
+						  android:id="@+id/main_single_item_directions"
+						  android:layout_width="match_parent"
+						  android:layout_height="wrap_content"
+						  android:paddingLeft="5dp"
+					      android:paddingRight="5dp"
+					      android:paddingBottom="15dp"
+						  android:textAlignment="center"
+			     		  android:gravity="center_horizontal"
+						  android:textColor="@android:color/white"
+						  android:fontFamily="@font/laila"
+						  android:singleLine="false"						
+						  app:layout_constraintStart_toStartOf="parent"
+						  app:layout_constraintEnd_toEndOf="parent"  
+	    				  app:layout_constraintTop_toBottomOf="@+id/main_single_itemmap_cardview"/>
+
+		        </android.support.constraint.ConstraintLayout>
+
+			</RelativeLayout>
+
+			<View
+                android:layout_width="match_parent"
+                android:layout_height="56dp"/>
+
+		</LinearLayout> 
+
+	</Hotel.Droid.CustomViews.ParallaxScrollView>
+
+	<android.support.design.widget.FloatingActionButton
+            android:id="@+id/fragment_ilianthos_houses_go_to_contact_fab"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            app:fabCustomSize="56dp"
+            app:fabSize="normal"    
+            app:maxImageSize="24dp"
+            app:elevation="0dp"
+            app:pressedTranslationZ="0dp" 
+		    android:layout_margin="5dp"
+            app:srcCompat="@drawable/ic_menu_contact"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
+
+</android.support.constraint.ConstraintLayout>
+
+

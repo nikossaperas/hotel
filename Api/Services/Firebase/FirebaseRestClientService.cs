@@ -29,7 +29,7 @@ namespace Api.Services.Firebase
 			string contentRootPath = webHostEnvironment.ContentRootPath;
 			string pathToJson = contentRootPath + "\\Config\\FirebaseServiceAccount.json";
 			string jsonContent;
-			using (var stream = new StreamReader(pathToJson))
+			using (StreamReader stream = new StreamReader(pathToJson))
 			{
 				jsonContent = stream.ReadToEnd();
 			}
@@ -59,7 +59,7 @@ namespace Api.Services.Firebase
 					return;
 				}
 
-				foreach (var entriesDictionaryKey in entriesDictionary.Keys)
+				foreach (string entriesDictionaryKey in entriesDictionary.Keys)
 				{
 					T value = entriesDictionary[entriesDictionaryKey];
 					value.Key = entriesDictionaryKey;
@@ -139,7 +139,7 @@ namespace Api.Services.Firebase
 			{
 				string accessToken = await this.Credential.GetAccessTokenForRequestAsync();
 
-				var resultItem = await this.HttpRequestService.GetAsync(collectionPath, accessToken);
+				string resultItem = await this.HttpRequestService.GetAsync(collectionPath, accessToken);
 
 				return JsonConvert.DeserializeObject<T>(resultItem);
 			}
@@ -164,9 +164,9 @@ namespace Api.Services.Firebase
 				dynamic dynamicDataObjectList = JsonConvert.DeserializeObject<dynamic>(resultString);
 
 				List<T> resultList = new List<T>();
-				foreach (var itemDynamic in dynamicDataObjectList)
+				foreach (dynamic itemDynamic in dynamicDataObjectList)
 				{
-					var item = JsonConvert.DeserializeObject<T>(((JProperty)itemDynamic).Value.ToString());
+					T item = JsonConvert.DeserializeObject<T>(((JProperty)itemDynamic).Value.ToString());
 					item.Key = ((JProperty)itemDynamic).Name;
 					resultList.Add(item);
 				}
