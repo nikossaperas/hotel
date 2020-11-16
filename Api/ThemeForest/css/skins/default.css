@@ -790,12 +790,12 @@ html .btn-primary {
 	color: #FFF;
 }
 
-html .btn-primary:hover,
-html .btn-primary.hover {
-	background-color: #00a1f2;
-	border-color: #00aaff #00aaff #1B3147;
-	color: #FFF;
-}
+	html .btn-primary:hover,
+	html .btn-primary.hover {
+		background-color: #687E94;
+		border-color: #00aaff #00aaff #1B3147;
+		color: #FFF;
+	}
 
 html .btn-primary:focus,
 html .btn-primary.focus {
