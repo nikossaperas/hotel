@@ -6,7 +6,7 @@ using Framework.Common;
 
 namespace Hotel.Droid.Fragments
 {
-	public class ThingsToDoMapFragment : Android.Support.V4.App.Fragment, IOnMapReadyCallback
+	public class ThingsToDoMapFragment : AbstractFragment, IOnMapReadyCallback
 	{
 		private GoogleMap googleMap;
 

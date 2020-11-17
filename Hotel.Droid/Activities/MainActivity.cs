@@ -351,7 +351,9 @@ namespace Hotel.Droid.Activities
 
 		public DroidPages GetCurrentPage()
 		{
-			Fragment currentFragment = this.SupportFragmentManager.Fragments.FirstOrDefault();
+			var currentFragments = this.SupportFragmentManager.Fragments.Where(fragment => fragment != null && fragment.IsVisible && fragment is AbstractFragment).ToList();
+
+			Fragment currentFragment = currentFragments.FirstOrDefault();
 
 			switch (currentFragment)
 			{

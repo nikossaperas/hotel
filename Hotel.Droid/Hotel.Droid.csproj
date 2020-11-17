@@ -128,6 +128,7 @@
     <Compile Include="Factories\MealRequestModelsFactory.cs" />
     <Compile Include="Factories\TransferRequestModelsFactory.cs" />
     <Compile Include="Firebase\FirebaseClient.cs" />
+    <Compile Include="Fragments\AbstractFragment.cs" />
     <Compile Include="Fragments\AdministrationFragment.cs" />
     <Compile Include="Fragments\AnthosFragment.cs" />
     <Compile Include="Fragments\BaseFragment.cs" />

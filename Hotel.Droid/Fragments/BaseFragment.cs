@@ -21,7 +21,7 @@ using Hotel.Droid.Listeners;
 
 namespace Hotel.Droid.Fragments
 {
-	public abstract class BaseFragment : Android.Support.V4.App.Fragment
+	public abstract class BaseFragment : AbstractFragment
 	{
 		private RecyclerView carouselRecycler;
 		private IDisposable generalDescriptionMoreClickObservable;

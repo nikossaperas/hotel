@@ -29,7 +29,7 @@ using Hotel.Droid.Listeners;
 
 namespace Hotel.Droid.Fragments
 {
-	public class MealRequestMonitorRequestsFragment : Android.Support.V4.App.Fragment
+	public class MealRequestMonitorRequestsFragment : AbstractFragment
 	{
 		private RecyclerView mealRequestsItemsRecycler;
 		private Query firebaseMealRequestsQuery;

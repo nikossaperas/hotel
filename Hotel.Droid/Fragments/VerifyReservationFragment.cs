@@ -35,7 +35,7 @@ using ZXing;
 
 namespace Hotel.Droid.Fragments
 {
-	public class VerifyReservationFragment : Android.Support.V4.App.Fragment, ICurrentLocationListener
+	public class VerifyReservationFragment : AbstractFragment, ICurrentLocationListener
 	{
 		private GetFusedLocationTask getFusedLocationTask;
 		private VerifyReservationTask verifyReservationTask;

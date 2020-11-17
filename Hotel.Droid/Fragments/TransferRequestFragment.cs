@@ -46,7 +46,7 @@ using Framework.Helpers;
 
 namespace Hotel.Droid.Fragments
 {
-	public class TransferRequestFragment : Android.Support.V4.App.Fragment, ICurrentLocationListener, IOnMapReadyCallback
+	public class TransferRequestFragment : AbstractFragment, ICurrentLocationListener, IOnMapReadyCallback
 	{
 		private GoogleMap mMap;
 		private LocationManager locationManager;

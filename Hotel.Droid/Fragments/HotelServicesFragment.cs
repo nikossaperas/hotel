@@ -13,7 +13,7 @@ using Hotel.Droid.Activities;
 
 namespace Hotel.Droid.Fragments
 {
-	public class HotelServicesFragment : Android.Support.V4.App.Fragment
+	public class HotelServicesFragment : AbstractFragment
 	{
 		private CardView HotelServicesCardView;
 
