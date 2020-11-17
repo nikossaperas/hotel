@@ -31,6 +31,7 @@ using Hotel.Droid.Interfaces;
 using Microsoft.AppCenter.Crashes;
 using ZXing.Mobile;
 using Framework.Common;
+using Hotel.Droid.Listeners;
 using ZXing;
 
 namespace Hotel.Droid.Fragments
