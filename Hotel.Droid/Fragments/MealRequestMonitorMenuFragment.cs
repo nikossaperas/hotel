@@ -26,7 +26,7 @@ using Hotel.Droid.Listeners;
 
 namespace Hotel.Droid.Fragments
 {
-	public class MealRequestMonitorMenuFragment : Android.Support.V4.App.Fragment
+	public class MealRequestMonitorMenuFragment : AbstractFragment
 	{
 		private IDisposable clickSubmitObservable;
 		private IDisposable clickCancelObservable;

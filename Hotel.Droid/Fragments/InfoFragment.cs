@@ -14,7 +14,7 @@ using Framework.Common;
 
 namespace Hotel.Droid.Fragments
 {
-	public class InfoFragment : Android.Support.V4.App.Fragment
+	public class InfoFragment : AbstractFragment
 	{
 		private IDisposable restaurantsClickObservable;
 		private IDisposable museumsClickObservable;

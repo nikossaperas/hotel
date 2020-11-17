@@ -14,7 +14,7 @@ using Notification = Framework.Models.Notification;
 
 namespace Hotel.Droid.Fragments
 {
-	public class EventsFragment : Android.Support.V4.App.Fragment
+	public class EventsFragment : AbstractFragment
 	{
 		private GetEventsTask getNotificationsTask;
 		private RecyclerView notificationsRecycler;

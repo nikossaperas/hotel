@@ -14,7 +14,7 @@ using Framework.Common;
 
 namespace Hotel.Droid.Fragments
 {
-	public class RoomServicesFragment : Android.Support.V4.App.Fragment
+	public class RoomServicesFragment : AbstractFragment
 	{
 		private CardView RoomServicesCardView;
 

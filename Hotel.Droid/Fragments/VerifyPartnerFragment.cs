@@ -30,7 +30,7 @@ using Framework.Models;
 
 namespace Hotel.Droid.Fragments
 {
-	public class VerifyPartnerFragment : Android.Support.V4.App.Fragment, ICurrentLocationListener
+	public class VerifyPartnerFragment : AbstractFragment, ICurrentLocationListener
 	{
 		private AppCompatEditText textInputEditTextCode;
 		private ProgressBar progressBarSubmitProgress;

@@ -22,7 +22,7 @@ using Framework.Helpers;
 
 namespace Hotel.Droid.Fragments
 {
-	public class AdministrationFragment : Android.Support.V4.App.Fragment
+	public class AdministrationFragment : AbstractFragment
 	{
 		private IDisposable transferRequestClickObservable;
 		private IDisposable baggageRequestClickObservable;

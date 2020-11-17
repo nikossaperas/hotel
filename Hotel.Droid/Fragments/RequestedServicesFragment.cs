@@ -26,7 +26,7 @@ using Object = Java.Lang.Object;
 
 namespace Hotel.Droid.Fragments
 {
-	public class RequestedServicesFragment : Android.Support.V4.App.Fragment
+	public class RequestedServicesFragment : AbstractFragment
 	{
 		private TextView titleTextView;
 		private ProgressBar progressBarLoading;

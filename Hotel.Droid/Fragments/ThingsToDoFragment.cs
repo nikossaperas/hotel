@@ -11,7 +11,7 @@ using Hotel.Droid.Helpers;
 
 namespace Hotel.Droid.Fragments
 {
-	public class ThingsToDoFragment : Fragment
+	public class ThingsToDoFragment : AbstractFragment
 	{
 		private ParallaxViewPager viewPager;
 		private FloatingActionButton fab;

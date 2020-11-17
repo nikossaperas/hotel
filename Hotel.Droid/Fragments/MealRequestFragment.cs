@@ -28,7 +28,7 @@ using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.Droid.Fragments
 {
-	public class MealRequestFragment : Android.Support.V4.App.Fragment
+	public class MealRequestFragment : AbstractFragment
 	{
 		private RecyclerView mealRequestItemsRecycler;
 		private TabLayout tabLayout;
