@@ -96,7 +96,6 @@
     <Compile Include="Activities\StripePaymentActivity.cs" />
     <Compile Include="Activities\TransferInProgressClientActivity.cs" />
     <Compile Include="Activities\TransferInProgressDriverActivity.cs" />
-    <Compile Include="Activities\TransferRequestActivity.cs" />
     <Compile Include="Activities\TransferRequestsMonitorActivity.cs" />
     <Compile Include="Activities\WeatherNotificationActivity.cs" />
     <Compile Include="Adapters\AmenitiesAdapter.cs" />
@@ -146,7 +145,7 @@
     <Compile Include="Fragments\ThingsToDoFragment.cs" />
     <Compile Include="Fragments\ThingsToDoItemFragment.cs" />
     <Compile Include="Fragments\ThingsToDoMapFragment.cs" />
-    <Compile Include="Fragments\TransferRequestFragment.cs" />
+    <Compile Include="Activities\TransferRequestActivity.cs" />
     <Compile Include="Fragments\VerifyPartnerFragment.cs" />
     <Compile Include="Fragments\VerifyReservationFragment.cs" />
     <Compile Include="Helpers\Account.cs" />
@@ -518,9 +517,6 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\layout\fragment_thingstodomap.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <AndroidResource Include="Resources\layout\fragment_transfer_request.xml" />
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\layout\fragment_verify_reservation.xml" />

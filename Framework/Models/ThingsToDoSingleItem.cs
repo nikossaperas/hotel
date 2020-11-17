@@ -20,7 +20,7 @@ namespace Framework.Models
 			return this.Title;
 		}
 
-		public Enums.ThingsToDo GetType()
+		public Enums.ThingsToDo GetItemType()
 		{
 			return this.Type;
 		}
