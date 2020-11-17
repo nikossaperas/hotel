@@ -262,7 +262,7 @@ namespace Hotel.Droid.Fragments
 					verifyReservationCardView.Visibility = ViewStates.Gone;
 
 					//Find address and send the mail
-					GetAddressAndSendEmailTask getAddressAndEmailTask = new GetAddressAndSendEmailTask(this, this.location, this.reservationCodeEditText.Text.Trim(), HotelApplication.Instance.InstallationId);
+					GetAddressAndSendEmailTask getAddressAndEmailTask = new GetAddressAndSendEmailTask(this, this.location, this.reservationCodeEditText.Text.Trim());
 					getAddressAndEmailTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 				}
 
@@ -507,18 +507,14 @@ namespace Hotel.Droid.Fragments
 		{
 			private WeakReference<VerifyReservationFragment> weekVerifyReservationFragment;
 			private Android.Locations.Location currentLocation;
-			private AuthorizationModel authorizationModel;
-			private bool mailresult = false;
-			private bool validReservationCodeResult = false;
 			private string reservationCode = null;
-			private string installationId = null;
+		
 
-			public GetAddressAndSendEmailTask(VerifyReservationFragment verifyReservationActivity, Android.Locations.Location currentLocation, string code, string installid)
+			public GetAddressAndSendEmailTask(VerifyReservationFragment verifyReservationActivity, Android.Locations.Location currentLocation, string code)
 			{
 				this.weekVerifyReservationFragment = new WeakReference<VerifyReservationFragment>(verifyReservationActivity);
 				this.currentLocation = currentLocation;
 				this.reservationCode = code;
-				this.installationId = installid;
 			}
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
@@ -575,18 +571,14 @@ namespace Hotel.Droid.Fragments
 						try
 						{
 							HttpResponseMessage resultsresponse = await sendMailTask;
-							if (resultsresponse.StatusCode == System.Net.HttpStatusCode.Accepted)
+							if (resultsresponse.StatusCode != System.Net.HttpStatusCode.Accepted || resultsresponse.StatusCode != System.Net.HttpStatusCode.OK)
 							{
-								this.mailresult = true;
-							}
-							else
-							{
-								this.mailresult = false;
+								Crashes.TrackError(new InvalidOperationException("Mail Send Failure"));
 							}
 						}
-						catch (System.Exception)
+						catch (Exception ex)
 						{
-							this.mailresult = false;
+							Crashes.TrackError(ex);
 						}
 					};
 

@@ -164,7 +164,7 @@ namespace Hotel.Droid.Fragments
 				this.descriptionTextViewSeven == null)
 				return view;
 
-			switch (this.thingToDoItem.GetType())
+			switch (this.thingToDoItem.GetItemType())
 			{
 				case Enums.ThingsToDo.Rizes:
 					{
