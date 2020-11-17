@@ -6,6 +6,7 @@ using System.Globalization;
 using System.Linq;
 using System.Reactive.Linq;
 using System.Reactive.Subjects;
+
 namespace Hotel.Droid.Helpers
 {
     public class MealRequestBasket : IMealRequestBasket
@@ -25,6 +26,7 @@ namespace Hotel.Droid.Helpers
             this.basketSubject = new Subject<bool>();
             this.basketObservable = this.basketSubject.AsObservable();
         }
+
         public void SetMenuModel(List<MealMenuItemFlatModel> menu, string version)
         {
             this.MealMenu = menu;

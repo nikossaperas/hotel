@@ -42,13 +42,12 @@ namespace Hotel.Droid.Helpers
 			return snackBar;
 		}
 
-		public static void ShowSnackBar(Activity forActivity, string message, int duration)
+		public static void ShowSnackBar(Activity activity, string message, int duration)
 		{
-			AbstractActivity currentActivity = HotelApplication.Instance.GetCurrentActivity();
-			View parentView = (forActivity as AbstractActivity)?.ParentView;
+			View parentView = (activity as AbstractActivity)?.ParentView;
 
 			//check if current Activity is visible
-			if (forActivity.GetType() == currentActivity?.GetType() && parentView != null)
+			if (IsActivityVisible(activity) && parentView != null)
 			{
 				Snackbar snackBar = Snackbar.Make(
 					parentView,
@@ -58,6 +57,17 @@ namespace Hotel.Droid.Helpers
 				snackBar.Show();
 			}
 		}
+
+		public static bool IsActivityVisible(Activity activity)
+		{	
+			if (activity == null || activity.IsFinishing)
+				return false;
+
+			AbstractActivity currentActivity = HotelApplication.Instance.GetCurrentActivity();
+
+			return activity.GetType() == currentActivity.GetType();
+		}
+
 		public static AlertDialog GetAlert(Context context, string title, string message)
 		{
 			AlertDialog.Builder dialogBuilder = new AlertDialog.Builder(context);
@@ -67,14 +77,15 @@ namespace Hotel.Droid.Helpers
 			return alertDialog;
 		}
 
-		public static void ShowAlert(Context context, string message)
+		public static void ShowAlert(Activity activity, string message)
 		{
-			AlertDialog.Builder dialogBuilder = new AlertDialog.Builder(context);
+			AlertDialog.Builder dialogBuilder = new AlertDialog.Builder(activity);
 			AlertDialog alertDialog = dialogBuilder.Create();
 			alertDialog?.SetTitle(Constants.HotelName);
 			alertDialog?.SetMessage(message);
 			alertDialog?.SetButton((int)DialogButtonType.Neutral, "OK", new AlertDialogListener(alertDialog));
-			alertDialog?.Show();
+			if (IsActivityVisible(activity))
+				alertDialog?.Show();
 		}
 
 		public static int[][] GetStates()
