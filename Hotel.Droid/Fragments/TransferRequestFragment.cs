@@ -43,6 +43,7 @@ using Xamarin.Essentials;
 using Location = Android.Locations.Location;
 using Object = Java.Lang.Object;
 using Framework.Helpers;
+using Hotel.Droid.Listeners;
 
 namespace Hotel.Droid.Fragments
 {

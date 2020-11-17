@@ -27,6 +27,7 @@ using Xamarin.Essentials;
 using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
+using Hotel.Droid.Listeners;
 
 namespace Hotel.Droid.Fragments
 {
