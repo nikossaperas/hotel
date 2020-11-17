@@ -186,7 +186,8 @@ namespace Hotel.Droid.Activities
 				this.transferRequestInProgressDialog = UIHelper.GetAlert(this, GetString(Resource.String.TransferInProgress), GetString(Resource.String.NoInProgressTransferRequestFoundForDriver));
 				this.transferRequestInProgressDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), new TransferInProgressDriverAlertDialogListener(this, null));
 				this.transferRequestInProgressDialog.SetCancelable(false);
-				this.transferRequestInProgressDialog.Show();
+				if (UIHelper.IsActivityVisible(this))
+					this.transferRequestInProgressDialog.Show();
 			}
 		}
 
@@ -291,7 +292,8 @@ namespace Hotel.Droid.Activities
 								this.transferRequestInProgressDialog = UIHelper.GetAlert(this, GetString(Resource.String.TransferInProgress), message);
 								this.transferRequestInProgressDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.Cancel), new TransferInProgressDriverAlertDialogListener(this, Enums.TransferRequestStatus.DriverCanceled));
 								this.transferRequestInProgressDialog.SetCancelable(false);
-								this.transferRequestInProgressDialog.Show();
+								if (UIHelper.IsActivityVisible(this))
+									this.transferRequestInProgressDialog.Show();
 							}
 							else
 							{
@@ -470,7 +472,7 @@ namespace Hotel.Droid.Activities
 				mMap?.MoveCamera(cameraUpdate);
 			}
 
-			Location latestLocation = new Location("") {Latitude = location.Latitude, Longitude = location.Longitude};
+			Location latestLocation = new Location("") { Latitude = location.Latitude, Longitude = location.Longitude };
 
 			this.driverLatestLocation = new TransferRequestInProgressLocationModel { LatestUpdate = DroidUtils.GetCurrentLocalDateTime(), LatestLocation = latestLocation };
 
@@ -657,10 +659,11 @@ namespace Hotel.Droid.Activities
 			{
 				if (this.transferRequestInProgressDialog == null)
 				{
-					this.transferRequestInProgressDialog = UIHelper.GetAlert(this,GetString(Resource.String.TransferInProgress), message);
-					this.transferRequestInProgressDialog.SetButton((int)DialogButtonType.Positive,  GetString(Resource.String.OK), new TransferInProgressDriverAlertDialogListener(this, transferRequestModel.Status));
+					this.transferRequestInProgressDialog = UIHelper.GetAlert(this, GetString(Resource.String.TransferInProgress), message);
+					this.transferRequestInProgressDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), new TransferInProgressDriverAlertDialogListener(this, transferRequestModel.Status));
 					this.transferRequestInProgressDialog.SetCancelable(false);
-					this.transferRequestInProgressDialog.Show();
+					if (UIHelper.IsActivityVisible(this))
+						this.transferRequestInProgressDialog.Show();
 				}
 				else
 				{

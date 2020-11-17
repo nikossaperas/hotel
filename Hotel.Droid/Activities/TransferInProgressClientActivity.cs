@@ -371,7 +371,8 @@ namespace Hotel.Droid.Activities
 								this.transferRequestInProgressDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.Yes), new TransferInProgressClientAlertDialogListener(this, Enums.TransferRequestStatus.UserCanceled));
 								this.transferRequestInProgressDialog.SetButton((int)DialogButtonType.Negative, GetString(Resource.String.No), new TransferInProgressClientAlertDialogListener(this, Enums.TransferRequestStatus.InProgress));
 								this.transferRequestInProgressDialog.SetCancelable(false);
-								this.transferRequestInProgressDialog.Show();
+								if (UIHelper.IsActivityVisible(this))
+									this.transferRequestInProgressDialog.Show();
 							}
 							else
 							{
@@ -674,7 +675,8 @@ namespace Hotel.Droid.Activities
 				this.transferRequestInProgressDialog = UIHelper.GetAlert(this, GetString(Resource.String.TransferInProgress), GetString(Resource.String.NoInProgressTransferRequestFound));
 				this.transferRequestInProgressDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), new TransferInProgressClientAlertDialogListener(this, null));
 				this.transferRequestInProgressDialog.SetCancelable(false);
-				this.transferRequestInProgressDialog.Show();
+				if (UIHelper.IsActivityVisible(this))
+					this.transferRequestInProgressDialog.Show();
 			}
 		}
 
@@ -694,7 +696,8 @@ namespace Hotel.Droid.Activities
 				this.transferRequestInProgressDialog = UIHelper.GetAlert(this, GetString(Resource.String.TransferInProgress), GetString(Resource.String.NoInProgressTransferRequestFound));
 				this.transferRequestInProgressDialog.SetButton((int)DialogButtonType.Positive, "OK", new TransferInProgressClientAlertDialogListener(this, null));
 				this.transferRequestInProgressDialog.SetCancelable(false);
-				this.transferRequestInProgressDialog.Show();
+				if (UIHelper.IsActivityVisible(this))
+					this.transferRequestInProgressDialog.Show();
 			}
 		}
 
@@ -751,7 +754,8 @@ namespace Hotel.Droid.Activities
 					this.transferRequestInProgressDialog = UIHelper.GetAlert(this, GetString(Resource.String.TransferInProgress), message);
 					this.transferRequestInProgressDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), new TransferInProgressClientAlertDialogListener(this, transferRequestModel.Status));
 					this.transferRequestInProgressDialog.SetCancelable(false);
-					this.transferRequestInProgressDialog.Show();
+					if (UIHelper.IsActivityVisible(this))
+						this.transferRequestInProgressDialog.Show();
 				}
 				else
 				{

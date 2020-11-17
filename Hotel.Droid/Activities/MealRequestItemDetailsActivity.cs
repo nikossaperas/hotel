@@ -230,7 +230,8 @@ namespace Hotel.Droid.Activities
 					this.dialog = UIHelper.GetAlert(this, Constants.HotelName, GetString(Resource.String.NotLoggedInText));
 					this.dialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
 					this.dialog.SetCancelable(false);
-					this.dialog.Show();
+					if (UIHelper.IsActivityVisible(this))
+						this.dialog.Show();
 				}
 				return false;
 			}
@@ -246,7 +247,8 @@ namespace Hotel.Droid.Activities
 					this.dialog = UIHelper.GetAlert(this, Constants.HotelName, GetString(Resource.String.ExpiredReservation));
 					this.dialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
 					this.dialog.SetCancelable(false);
-					this.dialog.Show();
+					if (UIHelper.IsActivityVisible(this))
+						this.dialog.Show();
 				}
 				return false;
 			}
@@ -257,38 +259,39 @@ namespace Hotel.Droid.Activities
 				{
 					await Task.Factory.StartNew(action: async () =>
 					{
-						 await ServicesProvider.FirebaseClient.Authorize();
+						await ServicesProvider.FirebaseClient.Authorize();
 
-						 if (this.Application is HotelApplication hotelApplication &&
-						     (hotelApplication.IsAppInBackground || !(hotelApplication.GetCurrentActivity() is MealRequestItemDetailsActivity)))
-						 {
-							 return;
-						 }
+						if (this.Application is HotelApplication hotelApplication &&
+							(hotelApplication.IsAppInBackground || !(hotelApplication.GetCurrentActivity() is MealRequestItemDetailsActivity)))
+						{
+							return;
+						}
 
-						 MainThread.BeginInvokeOnMainThread(() =>
-						 {
-							 if (ServicesProvider.FirebaseClient.User == null)
-							 {
-								 if (this.dialog != null && this.dialog.IsShowing)
-								 {
+						MainThread.BeginInvokeOnMainThread(() =>
+						{
+							if (ServicesProvider.FirebaseClient.User == null)
+							{
+								if (this.dialog != null && this.dialog.IsShowing)
+								{
 
-								 }
-								 else
-								 {
-									 this.dialog?.Dismiss();
-									 this.dialog = UIHelper.GetAlert(this, "Meal Request", GetString(Resource.String.general_error));
-									 this.dialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
-									 this.dialog.SetCancelable(false);
-									 this.dialog.Show();
-								 }
+								}
+								else
+								{
+									this.dialog?.Dismiss();
+									this.dialog = UIHelper.GetAlert(this, "Meal Request", GetString(Resource.String.general_error));
+									this.dialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
+									this.dialog.SetCancelable(false);
+									if (UIHelper.IsActivityVisible(this))
+										this.dialog.Show();
+								}
 
-								 result = false;
-							 }
-							 else
-							 {
-								 result = true;
-							 }
-						 });
+								result = false;
+							}
+							else
+							{
+								result = true;
+							}
+						});
 
 					});
 				}
