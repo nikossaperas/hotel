@@ -244,12 +244,6 @@ namespace Hotel.Droid.Helpers
 			return greeceTime;
 		}
 
-		public static DateTime UTCDateTimeToLocal(DateTime utcDateTime)
-		{
-			DateTime greeceTime = utcDateTime.AddHours(3);
-			return greeceTime;
-		}
-
 		public static long GetCurrentUnixTimeInMilliseconds()
 		{
 			return new DateTimeOffset(GetCurrentLocalDateTime()).ToUnixTimeMilliseconds();
@@ -263,31 +257,6 @@ namespace Hotel.Droid.Helpers
 		public static DateTime GetDateFromUnixTimeMilliseconds(long requestTimeinUnixMilliseconds)
 		{
 			return (new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddMilliseconds(requestTimeinUnixMilliseconds).ToUniversalTime().AddHours(3));
-		}
-
-		public static PaymentNetwork? GetPaymentNetwork(string creditCardNumber)
-		{
-			if (string.IsNullOrEmpty(creditCardNumber))
-			{
-				return null;
-			}
-
-			if (creditCardNumber.StartsWith("4"))
-			{
-				return PaymentNetwork.Visa;
-			}
-			else if (creditCardNumber.StartsWith("5"))
-			{
-				return PaymentNetwork.Mastercard;
-			}
-			else if (creditCardNumber.StartsWith("3"))
-			{
-				return PaymentNetwork.Amex;
-			}
-			else
-			{
-				return null;
-			}
 		}
 
 		public static Dictionary<string, string> GetQueryStringDictionaryFromURL(string url)
