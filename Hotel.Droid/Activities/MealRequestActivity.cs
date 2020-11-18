@@ -14,6 +14,7 @@ using System.Reactive.Concurrency;
 using System.Threading;
 using Android.App;
 using Android.Content.PM;
+using Android.Runtime;
 using AndroidX.ConstraintLayout.Widget;
 using AndroidX.RecyclerView.Widget;
 using FFImageLoading;
@@ -110,6 +111,7 @@ namespace Hotel.Droid.Activities
 				this.mealRequestItemsRecycler.SetAdapter(new MealRequestItemsAdapter(new List<MealMenuItemFlatModel>() { new MealMenuItemFlatModel() }, "InitNoVersion", new MealRequestItemClickListener(this)));
 				this.tabLayout.TranslationY = -DroidUtils.GetTabLayoutDefaultHeightPixels(this);
 				this.mealRequestItemsRecycler.SmoothScrollToPosition(0);
+				this.mealRequestItemsRecycler.Tag = string.Empty;
 
 				//Show the loader
 				this.progressBar.Visibility = ViewStates.Visible;
@@ -227,6 +229,9 @@ namespace Hotel.Droid.Activities
 
 		public void HandleMealRequestScroll(bool scrollingUp, bool reachedTheTop, bool reachedTheBottom)
 		{
+			if (this.mealRequestItemsRecycler.Tag?.ToString() == "MenuItemSelected")
+				return;
+
 			View headerView = this.mealRequestItemsRecycler.GetChildAt(0);
 
 			if (headerView != null && this.mealRequestItemsRecycler.GetChildAdapterPosition(headerView) == 0)
@@ -239,47 +244,27 @@ namespace Hotel.Droid.Activities
 				HandleTabLayoutVisibility(show: visibleOffset > halfHeight);
 			}
 
-			if (scrollingUp)
+
+			int? firstVisibleItemPosition = (this.mealRequestItemsRecycler.GetLayoutManager() as LinearLayoutManager)?.FindFirstCompletelyVisibleItemPosition();
+			int? lastVisibleItemPosition = (this.mealRequestItemsRecycler.GetLayoutManager() as LinearLayoutManager)?.FindLastCompletelyVisibleItemPosition();
+
+			if (firstVisibleItemPosition == null || lastVisibleItemPosition == null)
+				return;
+
+			int middleItemOffset = (int)Math.Floor((decimal)((int)lastVisibleItemPosition - (int)firstVisibleItemPosition) / 3);
+			int middleItemPosition = (int)firstVisibleItemPosition + middleItemOffset;
+			List<MealMenuItemFlatModel> models = (this.mealRequestItemsRecycler.GetAdapter() as MealRequestItemsAdapter)?.GetModel();
+
+			int oneItemAboveTheCenterItemPosition = scrollingUp?middleItemPosition + 1: middleItemPosition - 1;
+			if (models != null && oneItemAboveTheCenterItemPosition > 0 && oneItemAboveTheCenterItemPosition < models.Count)
 			{
-				int? firstVisibleItemPosition = (this.mealRequestItemsRecycler.GetLayoutManager() as LinearLayoutManager)?.FindFirstCompletelyVisibleItemPosition();
-				if (firstVisibleItemPosition != null && firstVisibleItemPosition != -1)
+				MealMenuItemFlatModel visibleItem = models.ElementAt(oneItemAboveTheCenterItemPosition);
+				if (visibleItem != null && visibleItem.IsCategory)
 				{
-					List<MealMenuItemFlatModel> model = (this.mealRequestItemsRecycler.GetAdapter() as MealRequestItemsAdapter)?.GetModel();
-					if (model == null)
-						return;
-
-					int nextItemPosition = (int)firstVisibleItemPosition + 2;
-
-					if (nextItemPosition > model.Count - 1)
-					{
-						nextItemPosition = model.Count - 1;
-					}
-
-					MealMenuItemFlatModel nextVisibleItem = model.ElementAt(nextItemPosition);
-
-					if (nextVisibleItem != null && nextVisibleItem.IsCategory)
-					{
-						this.tabLayout.GetTabAt(nextVisibleItem.CategoryOrder).Select();
-					}
+					this.tabLayout.GetTabAt(visibleItem.CategoryOrder).Select();
 				}
 			}
-			else
-			{
-				int? lastVisibleItemPosition = (this.mealRequestItemsRecycler.GetLayoutManager() as LinearLayoutManager)?.FindLastCompletelyVisibleItemPosition();
-				if (lastVisibleItemPosition != null && lastVisibleItemPosition != -1)
-				{
-					List<MealMenuItemFlatModel> model = (this.mealRequestItemsRecycler.GetAdapter() as MealRequestItemsAdapter)?.GetModel();
 
-					MealMenuItemFlatModel lastVisibleItem = model.ElementAt((int)lastVisibleItemPosition);
-					if (lastVisibleItem != null && lastVisibleItem.IsCategory)
-					{
-						if (lastVisibleItem.CategoryOrder - 1 >= 0)
-						{
-							this.tabLayout.GetTabAt(lastVisibleItem.CategoryOrder - 1).Select();
-						}
-					}
-				}
-			}
 
 			if (this.tabLayout.TabCount > 0)
 			{
@@ -292,6 +277,11 @@ namespace Hotel.Droid.Activities
 					this.tabLayout.GetTabAt(this.tabLayout.TabCount - 1).Select();
 				}
 			}
+		}
+
+		public void HandleMealRequestScrollStateIdle()
+		{
+			this.mealRequestItemsRecycler.Tag = string.Empty;
 		}
 
 		public void ApplyModel(MealMenu menu)
@@ -393,14 +383,26 @@ namespace Hotel.Droid.Activities
 
 		public void HandleMenuTabSelected(int position)
 		{
+			if (this.mealRequestItemsRecycler.ScrollState != RecyclerView.ScrollStateIdle)
+				return;
+			
 			List<MealMenuItemFlatModel> menuModel = (this.mealRequestItemsRecycler.GetAdapter() as MealRequestItemsAdapter)?.GetModel();
 			MealMenuItemFlatModel selectedCategory = menuModel?.FirstOrDefault(model => model.IsCategory && model.CategoryOrder == position);
-			if (selectedCategory != null)
+			if (selectedCategory == null)
+				return;
+
+			if (selectedCategory.CategoryOrder != 0)
 			{
-				if (this.mealRequestItemsRecycler.ScrollState == RecyclerView.ScrollStateIdle)
+				this.mealRequestItemsRecycler.Tag = "MenuItemSelected";
+				CustomSmoothScroller scroller = new CustomSmoothScroller(this)
 				{
-					this.mealRequestItemsRecycler.SmoothScrollToPosition(selectedCategory.Order);
-				}
+					TargetPosition = selectedCategory.Order
+				};
+				this.mealRequestItemsRecycler.GetLayoutManager().StartSmoothScroll(scroller);
+			}
+			else
+			{
+				this.mealRequestItemsRecycler.SmoothScrollToPosition(0);
 			}
 		}
 
@@ -552,9 +554,15 @@ namespace Hotel.Droid.Activities
 					case RecyclerView.ScrollStateDragging:
 						//ImageService.Instance.SetPauseWork(true);
 						break;
-
 					case RecyclerView.ScrollStateIdle:
-						//ImageService.Instance.SetPauseWork(false);
+						{
+							this.weakFragment.TryGetTarget(out MealRequestActivity fragment);
+							fragment?.HandleMealRequestScrollStateIdle();
+							//ImageService.Instance.SetPauseWork(false);
+						}
+						break;
+					case RecyclerView.ScrollStateSettling:
+						//ImageService.Instance.SetPauseWork(true);
 						break;
 					default:
 						break;
@@ -642,6 +650,19 @@ namespace Hotel.Droid.Activities
 					fragment.HandleMealMenuVersion(version);
 				}
 			}
+		}
+
+		private class CustomSmoothScroller : LinearSmoothScroller
+		{
+			protected CustomSmoothScroller(IntPtr javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
+			{
+			}
+
+			public CustomSmoothScroller(Context context) : base(context)
+			{
+			}
+
+			protected override int VerticalSnapPreference => LinearSmoothScroller.SnapToStart;
 		}
 	}
 }
