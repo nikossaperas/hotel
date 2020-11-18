@@ -35,7 +35,7 @@ namespace Api.Services.Events
 		{
 			try
 			{
-				DateTime greeceLocalDateTime = Utils.GetGreeceLocalDateTime();
+				DateTime greeceLocalDateTime = Utils.GetCurrentLocalDateTime();
 
 				bool isEventNotificationSentToday = await this.NotificationsService.NotificationExists(greeceLocalDateTime.Date, Enums.NotificationType.Event);
 				if (isEventNotificationSentToday)
@@ -52,7 +52,7 @@ namespace Api.Services.Events
 					await this.NotificationsService.SaveNotification(greeceLocalDateTime.Date, Enums.NotificationType.Event);
 
 					//Sending tag null to include everyone!
-					this.Logger.LogInformation($"Sending event notification on {Utils.GetGreeceLocalDateTime():dd/MM/yyyy HH:mm} to everyone");
+					this.Logger.LogInformation($"Sending event notification on {Utils.GetCurrentLocalDateTime():dd/MM/yyyy HH:mm} to everyone");
 
 					//Sending tag null to include everyone!
 					await this.AzureNotificationsService.SendEventNotification(this.ApiConfiguration.Settings.NotificationResources.NotificationFrom,

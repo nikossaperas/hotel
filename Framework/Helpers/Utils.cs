@@ -21,7 +21,7 @@ namespace Framework.Helpers
 			return $"https://{ApplicationDomain}/PlatformSelector?uniqueId={reservationId}";
 		}
 
-		public static DateTime GetGreeceLocalDateTime()
+		public static DateTime GetCurrentLocalDateTime()
 		{
 			TimeZoneInfo tzi = GetGreeceTimeZoneInfo();
 			DateTime greeceTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, tzi); // convert from utc to local

@@ -21,7 +21,7 @@ namespace Api.Controllers
 		{
 			try
 			{
-				string currentDateTimeString = "Ping on: " + Utils.GetGreeceLocalDateTime().ToString("dd/MM/yyyy HH:mm");
+				string currentDateTimeString = "Ping on: " + Utils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm");
 				this.Logger.LogInformation(currentDateTimeString);
 				return Ok(currentDateTimeString);
 			}

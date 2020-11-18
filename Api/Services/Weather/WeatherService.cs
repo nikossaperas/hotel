@@ -35,7 +35,7 @@ namespace Api.Services.Weather
 		{
 			try
 			{
-				bool isWeatherNotificationSentToday = await this.NotificationsService.NotificationExists(Utils.GetGreeceLocalDateTime().Date,Enums.NotificationType.Weather);
+				bool isWeatherNotificationSentToday = await this.NotificationsService.NotificationExists(Utils.GetCurrentLocalDateTime().Date,Enums.NotificationType.Weather);
 				if (isWeatherNotificationSentToday)
 					return;
 
@@ -55,14 +55,14 @@ namespace Api.Services.Weather
 
 				string weekTemperaturesString = string.Join('-', weekTemperatures);
 
-				string notificationDate = Utils.GetGreeceLocalDateTime().ToString("dd/MM/yyyy");
+				string notificationDate = Utils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy");
 
 				string data = $"{weekTemperaturesString}${windDirection}${notificationDate}";
 
-				await this.NotificationsService.SaveNotification(Utils.GetGreeceLocalDateTime().Date, Enums.NotificationType.Weather);
+				await this.NotificationsService.SaveNotification(Utils.GetCurrentLocalDateTime().Date, Enums.NotificationType.Weather);
 
 				//Sending tag null to include everyone!
-				this.Logger.LogInformation($"Sending weather notification on {Utils.GetGreeceLocalDateTime():dd/MM/yyyy HH:mm} to everyone");
+				this.Logger.LogInformation($"Sending weather notification on {Utils.GetCurrentLocalDateTime():dd/MM/yyyy HH:mm} to everyone");
 
 				await this.AzureNotificationsService.SendWeatherNotification(this.ApiConfiguration.Settings.NotificationResources.NotificationFrom, todayNotificationMessage, data, null);
 			}

@@ -238,10 +238,28 @@ namespace Hotel.Droid.Helpers
 
 		public static DateTime GetCurrentLocalDateTime()
 		{
-			DateTime gmtTime = ((new DateTimeOffset(DateTime.UtcNow)).ToUniversalTime().DateTime);
-			DateTime greeceTime = gmtTime.AddHours(3);
+			DateTime greeceTime;
+			try
+			{
+				TimeZoneInfo tzi = GetGreeceTimeZoneInfo();
+				greeceTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, tzi); // convert from utc to local
+
+				return greeceTime;
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+
+				DateTime gmtTime = ((new DateTimeOffset(DateTime.UtcNow)).ToUniversalTime().DateTime);
+				greeceTime = gmtTime.AddHours(3);
+			}
 
 			return greeceTime;
+		}
+
+		public static TimeZoneInfo GetGreeceTimeZoneInfo()
+		{
+			return TimeZoneInfo.FindSystemTimeZoneById("Europe/Athens");
 		}
 
 		public static long GetCurrentUnixTimeInMilliseconds()
@@ -251,12 +269,25 @@ namespace Hotel.Droid.Helpers
 
 		public static string GetDateStringFromUnixTimeMilliseconds(long requestTimeinUnixMilliseconds)
 		{
-			return (new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddMilliseconds(requestTimeinUnixMilliseconds).ToUniversalTime().AddHours(3)).ToString("dd/MM/yyyy HH:mm:ss");
+			return GetDateFromUnixTimeMilliseconds(requestTimeinUnixMilliseconds).ToString("dd/MM/yyyy HH:mm:ss");
 		}
 
 		public static DateTime GetDateFromUnixTimeMilliseconds(long requestTimeinUnixMilliseconds)
 		{
-			return (new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddMilliseconds(requestTimeinUnixMilliseconds).ToUniversalTime().AddHours(3));
+			DateTime dateInUTC = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddMilliseconds(requestTimeinUnixMilliseconds).ToUniversalTime();
+			DateTime localTime;
+			try
+			{
+				TimeZoneInfo tzi = GetGreeceTimeZoneInfo();
+				localTime = TimeZoneInfo.ConvertTimeFromUtc(dateInUTC, tzi); // convert from utc to local
+
+				return localTime;
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+				return dateInUTC.AddHours(3);
+			}
 		}
 
 		public static Dictionary<string, string> GetQueryStringDictionaryFromURL(string url)
