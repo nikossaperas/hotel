@@ -94,7 +94,7 @@ namespace Api.Services.Quartz
 			int hour = this.ApiConfiguration.Settings.ApiSettings.EventsNotificationsTime.Hour;
 			int minutes = this.ApiConfiguration.Settings.ApiSettings.EventsNotificationsTime.Minutes;
 
-			DateTime greeceStartDateTime = Utils.GetGreeceLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
+			DateTime greeceStartDateTime = Utils.GetCurrentLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
 			DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
 
 			IJobDetail eventsNotificationsJob = JobBuilder.Create<EventsNotificationsJob>()
@@ -122,7 +122,7 @@ namespace Api.Services.Quartz
 			int hour = this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsTime.Hour;
 			int minutes = this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsTime.Minutes;
 
-			DateTime greeceStartDateTime = Utils.GetGreeceLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
+			DateTime greeceStartDateTime = Utils.GetCurrentLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
 			DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
 
 			IJobDetail weatherNotificationsJob = JobBuilder.Create<WeatherNotificationsJob>()
@@ -157,7 +157,7 @@ namespace Api.Services.Quartz
 			int minutes = 59;
 			int seconds = 59;
 
-			DateTime greeceStartDateTime = Utils.GetGreeceLocalDateTime().Date.AddHours(hour).AddMinutes(minutes).AddSeconds(seconds);
+			DateTime greeceStartDateTime = Utils.GetCurrentLocalDateTime().Date.AddHours(hour).AddMinutes(minutes).AddSeconds(seconds);
 			DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
 
 			IJobDetail BasicServicesCleanUpJob = JobBuilder.Create<BasicServicesRequestsCleanUpJob>()

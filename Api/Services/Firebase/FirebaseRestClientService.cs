@@ -68,7 +68,7 @@ namespace Api.Services.Firebase
 				List<T> entries = entriesDictionary.Select(x => x.Value).ToList();
 
 				//Remove all basic service requests that made two days before
-				List<T> entriesForRemoval = entries.Where(m => (Utils.GetGreeceLocalDateTime() - Utils.GetDateFromUnixTimeMilliseconds(m.RequestTime)).TotalHours >= 48).ToList();
+				List<T> entriesForRemoval = entries.Where(m => (Utils.GetCurrentLocalDateTime() - Utils.GetDateFromUnixTimeMilliseconds(m.RequestTime)).TotalHours >= 48).ToList();
 
 				if (entriesForRemoval.Any())
 				{
