@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 namespace Hotel.Droid.Helpers
 {
-    public class ImagesKeysHolder : IImageKeysHolder
+    public class ImagesKeysHolder : IImagesKeysHolder
     {
         private ConcurrentDictionary<string, List<string>> ImagesTypeDictionary;
 

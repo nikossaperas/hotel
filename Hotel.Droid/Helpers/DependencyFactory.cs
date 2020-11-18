@@ -1,23 +1,36 @@
-﻿using Unity;
+﻿using Android.Content;
+using Autofac;
+using Hotel.Droid.Firebase;
+using Hotel.Droid.Interfaces;
 
 namespace Hotel.Droid.Helpers
 {
 	public static class DependencyFactory
 	{
-		public static IUnityContainer Container { get; private set; }
+		private static IContainer _container;
 
-		static DependencyFactory()
+		public static void Initialize(Context context)
 		{
-			Container = new UnityContainer();
+			if (_container == null) 
+			{ 
+				var builder = new ContainerBuilder();
+
+				builder.Register(c=>new ImagesKeysHolder()).As<IImagesKeysHolder>().SingleInstance(); 
+				builder.Register(c=>new AndroidServicesClient()).As<IAndroidServicesClient>().SingleInstance(); 
+				builder.Register(c=> new FirebaseClient(context)).As<IFirebaseClient>().SingleInstance(); 
+				builder.Register(c=>new MealRequestBasket()).As<IMealRequestBasket>().SingleInstance(); 
+				
+				_container = builder.Build(); 
+			}
 		}
 	
 		public static T Resolve<T>()
 		{
 			T ret = default(T);
 
-			if (Container.IsRegistered(typeof(T)))
+			if (_container.IsRegistered(typeof(T)))
 			{
-				ret = Container.Resolve<T>();
+				ret = _container.Resolve<T>();
 			}
 
 			return ret;
