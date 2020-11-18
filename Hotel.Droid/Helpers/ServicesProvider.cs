@@ -10,6 +10,6 @@ namespace Hotel.Droid.Helpers
 
         public static IMealRequestBasket MealRequestBasket => DependencyFactory.Resolve<IMealRequestBasket>();
 
-        public static IImageKeysHolder ImageKeysHolder => DependencyFactory.Resolve<IImageKeysHolder>();
+        public static IImagesKeysHolder ImageKeysHolder => DependencyFactory.Resolve<IImagesKeysHolder>();
     }
 }

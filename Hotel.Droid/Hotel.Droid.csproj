@@ -251,6 +251,9 @@
     <AndroidResource Include="Resources\drawable\splashilianthoshouseslogo.png" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="Autofac">
+      <Version>6.0.0</Version>
+    </PackageReference>
     <PackageReference Include="Com.Airbnb.Android.Lottie">
       <Version>3.0.6</Version>
     </PackageReference>
@@ -280,9 +283,6 @@
     </PackageReference>
     <PackageReference Include="System.Threading.Tasks.Extensions">
       <Version>4.5.4</Version>
-    </PackageReference>
-    <PackageReference Include="Unity">
-      <Version>5.11.7</Version>
     </PackageReference>
     <PackageReference Include="Xam.Plugin.SimpleAudioPlayer">
       <Version>1.4.0</Version>

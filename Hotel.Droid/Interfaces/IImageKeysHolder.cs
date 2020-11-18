@@ -2,7 +2,7 @@
 
 namespace Hotel.Droid.Interfaces
 {
-    public interface IImageKeysHolder
+    public interface IImagesKeysHolder
     {
         void AddImageInCache(string type, string key);
 

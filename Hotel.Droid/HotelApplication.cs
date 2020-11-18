@@ -7,14 +7,10 @@ using Android.Runtime;
 using FFImageLoading;
 using FFImageLoading.Config;
 using Hotel.Droid.Activities;
-using Hotel.Droid.Firebase;
 using Hotel.Droid.Helpers;
-using Hotel.Droid.Interfaces;
 using Microsoft.AppCenter;
 using Microsoft.AppCenter.Analytics;
 using Microsoft.AppCenter.Crashes;
-using Unity;
-using Unity.Lifetime;
 using Xamarin.Android.Net;
 using Xamarin.Essentials;
 
@@ -55,25 +51,7 @@ namespace Hotel.Droid
 			SetUpIsPartner();
 			SetUpGlobalExceptionHandling();
 
-			//ImagesKeyHolder singleton
-			DependencyFactory.Container.RegisterType<IImageKeysHolder>(new SingletonLifetimeManager());
-			DependencyFactory.Container.RegisterType<IImageKeysHolder, ImagesKeysHolder>(new SingletonLifetimeManager());
-			DependencyFactory.Container.RegisterInstance(new ImagesKeysHolder());
-
-			//AndroidServices client singleton
-			DependencyFactory.Container.RegisterType<IAndroidServicesClient>(new SingletonLifetimeManager());
-			DependencyFactory.Container.RegisterType<IAndroidServicesClient, AndroidServicesClient>(new SingletonLifetimeManager());
-			DependencyFactory.Container.RegisterInstance(new AndroidServicesClient());
-
-			//Firebase client singleton
-			DependencyFactory.Container.RegisterType<IFirebaseClient>(new SingletonLifetimeManager());
-			DependencyFactory.Container.RegisterType<IFirebaseClient, FirebaseClient>(new SingletonLifetimeManager());
-			DependencyFactory.Container.RegisterInstance(new FirebaseClient(this));
-
-			//MealRequest Basket
-			DependencyFactory.Container.RegisterType<IMealRequestBasket>(new SingletonLifetimeManager());
-			DependencyFactory.Container.RegisterType<IMealRequestBasket, MealRequestBasket>(new SingletonLifetimeManager());
-			DependencyFactory.Container.RegisterInstance(new MealRequestBasket());
+			DependencyFactory.Initialize(this);
 
 			//Connectivity SetUp
 			Connectivity.ConnectivityChanged += ConnectivityChanged;
