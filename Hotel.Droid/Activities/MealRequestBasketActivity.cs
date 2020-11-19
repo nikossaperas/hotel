@@ -55,9 +55,7 @@ namespace Hotel.Droid.Activities
 
 		private int MealRequestNoPartnerResponseElapsedTime = default(int);
 		private CustomAlertDialog MealRequestDialog;
-
-		private string RequestKey;
-
+		
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
 			base.OnCreate(savedInstanceState);
@@ -82,6 +80,7 @@ namespace Hotel.Droid.Activities
 			titleBarTextView.Text = GetString(Resource.String.MealOrder);
 			this.SupportActionBar.CustomView = titleBarView;
 		}
+
 		private void Init()
 		{
 			if (ServicesProvider.MealRequestBasket.GetBasketItems().Count == 0)
@@ -140,14 +139,7 @@ namespace Hotel.Droid.Activities
 						 UpdateBasketView();
 					 });
 
-
-			string requestKey = this.Intent?.GetStringExtra("RequestKey");
-			if (!string.IsNullOrEmpty(requestKey))
-			{
-				//TODO: Verify this snack bar logic!
-				UIHelper.ShowSnackBar(this, GetString(Resource.String.MealRequestPleaseResubmit), Snackbar.LengthLong);
-				this.RequestKey = null;
-			}
+			this.MealRequest = null;
 		}
 
 		private void UpdateBasketView()
@@ -174,6 +166,9 @@ namespace Hotel.Droid.Activities
 
 			this.firebaseMealRequestTask?.Cancel(true);
 			this.firebaseMealRequestTask = null;
+
+			MealRequestDialog?.Dismiss();
+			MealRequestDialog = null;
 
 			DisposeMealRequestSubscriptions();
 			DisposeFirebaseSubscriptions();
@@ -249,7 +244,14 @@ namespace Hotel.Droid.Activities
 
 		public void HandleFirebaseMealRequestResponse(string key)
 		{
-			this.RequestKey = key;
+			if (this.MealRequest != null)
+			{
+				this.MealRequest.Key = key;
+			}
+			else
+			{
+				UIHelper.ShowSnackBar(this,GetString(Resource.String.general_error), Snackbar.LengthShort);
+			}
 
 			//Send Notification to Meal Request Partner
 			PostMealRequestNotificationTask notificationTask = new PostMealRequestNotificationTask(key);
@@ -257,7 +259,7 @@ namespace Hotel.Droid.Activities
 
 			CreateMealRequestSubscription(key);
 
-			//Subscribe to Firebase to listen for updates on the Transfer Request
+			//Subscribe to Firebase to listen for updates on the Meal Request
 			//Any update comes push it to the local subject!
 			if (FirebaseStatusChangeEventListener != null)
 				FirebaseStatusDatabaseReference?.RemoveEventListener(FirebaseStatusChangeEventListener);
@@ -495,7 +497,6 @@ namespace Hotel.Droid.Activities
 		protected override void OnSaveInstanceState(Bundle outState)
 		{
 			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
-			existingExtras.PutString("RequestKey", this.RequestKey);
 			this.Intent?.PutExtras(existingExtras);
 			base.OnSaveInstanceState(outState);
 		}
@@ -639,11 +640,11 @@ namespace Hotel.Droid.Activities
 
 					haspMapModel.Put("RoomNumber", int.Parse(roomNumber));
 					haspMapModel.Put("ReservationCode", reservationCode);
-					
+
 					string userIdentifier = !string.IsNullOrEmpty(roomNumber)
 						? $"Room Number:{roomNumber} {(string.IsNullOrEmpty(email) ? "" : $" ({email})")}"
 						: $"Email: {email}";
-					
+
 					haspMapModel.Put("UserIdentifier", userIdentifier);
 
 					databaseReference.SetValue(haspMapModel);
