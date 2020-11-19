@@ -51,8 +51,7 @@ namespace Hotel.Droid.Activities
 				GoogleMapOptions options = new GoogleMapOptions()
 					.InvokeMapType(GoogleMap.MapTypeSatellite)
 					.InvokeZoomControlsEnabled(true);
-
-				//TODO:Verify this is displayed!!
+				
 				SupportMapFragment mapFrag = SupportMapFragment.NewInstance(options);
 				this.SupportFragmentManager.BeginTransaction().Add(Resource.Id.full_map_activity_map_container, mapFrag, "full_map_activity_map_fragment").Commit();
 				mapFrag.GetMapAsync(this);
