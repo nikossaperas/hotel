@@ -90,6 +90,7 @@ namespace Hotel.Droid.Factories
 			haspMapModel.Put("InstallationId_Status", $"{model.InstallationId}_{((int) model.Status).ToString()}");
 			haspMapModel.Put("Payment3DSecureRedirectUrl", model.Payment3DSecureRedirectUrl);
 			haspMapModel.Put("UserIdentifier", model.UserIdentifier);
+			haspMapModel.Put("RoomNumber", model.RoomNumber);
 			return haspMapModel;
 		}
 	}
