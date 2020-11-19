@@ -56,6 +56,7 @@ namespace Hotel.Droid.Factories
 			};
 			return newMealRequestModel;
 		}
+
 		public static HashMap MealRequestToHashMap(MealRequest model)
 		{
 			HashMap haspMapModel = new HashMap();
@@ -69,6 +70,7 @@ namespace Hotel.Droid.Factories
 			haspMapModel.Put("Notes", model.Notes);
 			haspMapModel.Put("Payment3DSecureRedirectUrl", model.Payment3DSecureRedirectUrl);
 			haspMapModel.Put("UserIdentifier", model.UserIdentifier);
+			haspMapModel.Put("RoomNumber", model.RoomNumber);
 
 			int i = 0;
 			HashMap basketItemsHashMap = new HashMap();
