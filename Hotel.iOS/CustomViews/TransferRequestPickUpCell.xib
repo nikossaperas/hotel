@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16096" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16086"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="1" customClass="TransferRequestPickUpCell">
+            <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="PickUp" translatesAutoresizingMaskIntoConstraints="NO" id="dj5-ml-QyI">
+                    <rect key="frame" x="11" y="35.5" width="33" height="33"/>
+                    <color key="tintColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="33" id="JSR-Fq-dR8"/>
+                        <constraint firstAttribute="height" constant="33" id="b3M-OU-0AE"/>
+                    </constraints>
+                </imageView>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="10" translatesAutoresizingMaskIntoConstraints="NO" id="bkn-dn-KZd">
+                    <rect key="frame" x="55" y="5" width="348" height="94"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="94" id="bLj-b4-Dj7"/>
+                    </constraints>
+                    <fontDescription key="fontDescription" name="Laila-Medium" family="Laila Medium" pointSize="17"/>
+                    <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="1gn-L4-K5m">
+                    <rect key="frame" x="11" y="110" width="392" height="55"/>
+                    <color key="backgroundColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="55" id="fR3-cL-6bP"/>
+                    </constraints>
+                    <fontDescription key="fontDescription" name="Laila-SemiBold" family="Laila SemiBold" pointSize="16"/>
+                    <state key="normal" title="PICK UP LOCATION">
+                        <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    </state>
+                    <userDefinedRuntimeAttributes>
+                        <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                            <real key="value" value="4"/>
+                        </userDefinedRuntimeAttribute>
+                    </userDefinedRuntimeAttributes>
+                </button>
+                <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" style="whiteLarge" translatesAutoresizingMaskIntoConstraints="NO" id="3Uy-QB-Fi0">
+                    <rect key="frame" x="185" y="115.5" width="44" height="44"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="44" id="SwV-3m-EFV"/>
+                        <constraint firstAttribute="width" constant="44" id="tUA-NV-pGJ"/>
+                    </constraints>
+                    <color key="color" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </activityIndicatorView>
+            </subviews>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="3Uy-QB-Fi0" firstAttribute="centerY" secondItem="1gn-L4-K5m" secondAttribute="centerY" id="7D7-cV-CF7"/>
+                <constraint firstItem="bkn-dn-KZd" firstAttribute="top" secondItem="1" secondAttribute="top" constant="5" id="7i0-j5-paR"/>
+                <constraint firstItem="dj5-ml-QyI" firstAttribute="centerY" secondItem="bkn-dn-KZd" secondAttribute="centerY" id="CDe-Tv-vcR"/>
+                <constraint firstItem="3Uy-QB-Fi0" firstAttribute="centerX" secondItem="1gn-L4-K5m" secondAttribute="centerX" id="FHc-lz-Ww1"/>
+                <constraint firstItem="bkn-dn-KZd" firstAttribute="leading" secondItem="dj5-ml-QyI" secondAttribute="trailing" constant="11" id="QkF-By-ut8"/>
+                <constraint firstItem="1gn-L4-K5m" firstAttribute="leading" secondItem="1" secondAttribute="leading" constant="11" id="b2A-4w-Zfk"/>
+                <constraint firstItem="1gn-L4-K5m" firstAttribute="top" secondItem="bkn-dn-KZd" secondAttribute="bottom" constant="11" id="bkX-cQ-wAX"/>
+                <constraint firstItem="dj5-ml-QyI" firstAttribute="leading" secondItem="1" secondAttribute="leading" constant="11" id="hfN-KE-gHP"/>
+                <constraint firstAttribute="trailing" secondItem="bkn-dn-KZd" secondAttribute="trailing" constant="11" id="ih0-Zt-CqS"/>
+                <constraint firstAttribute="trailing" secondItem="1gn-L4-K5m" secondAttribute="trailing" constant="11" id="qcV-60-3Hd"/>
+            </constraints>
+            <edgeInsets key="layoutMargins" top="0.0" left="0.0" bottom="0.0" right="0.0"/>
+            <connections>
+                <outlet property="PickUpAddressUILabel" destination="bkn-dn-KZd" id="name-outlet-bkn-dn-KZd"/>
+                <outlet property="PickUpLocationUIActivityIndicator" destination="3Uy-QB-Fi0" id="name-outlet-3Uy-QB-Fi0"/>
+                <outlet property="SetPickUpLocationUIButton" destination="1gn-L4-K5m" id="name-outlet-1gn-L4-K5m"/>
+            </connections>
+            <point key="canvasLocation" x="87" y="26"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="PickUp" width="512" height="512"/>
+    </resources>
+</document>

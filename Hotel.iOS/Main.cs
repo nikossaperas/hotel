@@ -1,6 +1,6 @@
 ﻿using UIKit;
 
-namespace Hotel.iOS
+namespace IlianthosHouses
 {
     public class Application
     {
