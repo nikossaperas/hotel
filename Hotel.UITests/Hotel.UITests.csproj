@@ -33,6 +33,7 @@
     <PackageReference Include="NUnit3TestAdapter" Version="3.13.0" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Instructions.txt" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AndroidTests.cs" />
