@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BaggageRequests", "BaggageR
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hotel.Droid", "Hotel.Droid\Hotel.Droid.csproj", "{1E02FEF5-467D-46B9-9B07-3B9EA8A459AA}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hotel.UITests", "Hotel.UITests\Hotel.UITests.csproj", "{4D0448B8-6D5E-4D64-9013-D72EE5ACADAC}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Beta|Any CPU = Beta|Any CPU
@@ -58,6 +60,12 @@ Global
 		{1E02FEF5-467D-46B9-9B07-3B9EA8A459AA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{1E02FEF5-467D-46B9-9B07-3B9EA8A459AA}.Release|Any CPU.Build.0 = Release|Any CPU
 		{1E02FEF5-467D-46B9-9B07-3B9EA8A459AA}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{4D0448B8-6D5E-4D64-9013-D72EE5ACADAC}.Beta|Any CPU.ActiveCfg = Debug|Any CPU
+		{4D0448B8-6D5E-4D64-9013-D72EE5ACADAC}.Beta|Any CPU.Build.0 = Debug|Any CPU
+		{4D0448B8-6D5E-4D64-9013-D72EE5ACADAC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4D0448B8-6D5E-4D64-9013-D72EE5ACADAC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4D0448B8-6D5E-4D64-9013-D72EE5ACADAC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4D0448B8-6D5E-4D64-9013-D72EE5ACADAC}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
