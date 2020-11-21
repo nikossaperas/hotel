@@ -54,7 +54,7 @@
     <CodesignEntitlements>Entitlements.plist</CodesignEntitlements>
     <CodesignKey>iPhone Developer: Stamatina Kontou (SB7QRMRYK3)</CodesignKey>
     <MtouchDebug>true</MtouchDebug>
-    <CodesignProvision>Ilianthos Houses Provisioning Development Profile</CodesignProvision>
+    <CodesignProvision>Hotel Provisioning Development Profile</CodesignProvision>
     <MtouchLink>SdkOnly</MtouchLink>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|iPhone' ">
