@@ -17,9 +17,9 @@
 	<key>NSCalendarsUsageDescription</key>
 	<string>The app would like to use your calendar</string>
 	<key>CFBundleDisplayName</key>
-	<string>Ilianthos</string>
+	<string>Hotel</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.Ilianthoshouses.ios</string>
+	<string>com.RealTimeMechanics.Hotel.ios</string>
 	<key>CFBundleShortVersionString</key>
 	<string>11.0</string>
 	<key>CFBundleVersion</key>
@@ -57,7 +57,7 @@
 	<key>XSAppIconAssets</key>
 	<string>Assets.xcassets/AppIcon.appiconset</string>
 	<key>CFBundleName</key>
-	<string>IlianthosHouses</string>
+	<string>Hotel</string>
 	<key>XSLaunchImageAssets</key>
 	<string>Assets.xcassets/LaunchImage.launchimage</string>
 	<key>UIBackgroundModes</key>
