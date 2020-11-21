@@ -608,67 +608,189 @@
     <ImageAsset Include="Assets.xcassets\Loading.imageset\loading.pdf">
       <Visible>false</Visible>
     </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\QRCode.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\QRCode.imageset\qr-code.pdf" />
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\40.png" />
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\60.png" />
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\58.png" />
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\87.png" />
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\80.png" />
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\120.png" />
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\120-1.png" />
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\180.png" />
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\40-1.png" />
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\29.png" />
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\58-1.png" />
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\40-2.png" />
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\80-1.png" />
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\20.png" />
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\76.png" />
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\152.png" />
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\167.png" />
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\1024.png" />
-    <ImageAsset Include="Assets.xcassets\FloralR.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\FloralR.imageset\FloralRight.pdf" />
-    <ImageAsset Include="Assets.xcassets\FloralL.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\FloralL.imageset\FloralLeft.pdf" />
-    <ImageAsset Include="Assets.xcassets\MealRequest.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\MealRequest.imageset\MealRequest.pdf" />
-    <ImageAsset Include="Assets.xcassets\MealRequestMenu.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\MealRequestMenu.imageset\MealRequestMenu.pdf" />
-    <ImageAsset Include="Assets.xcassets\Plus.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Plus.imageset\plus.pdf" />
-    <ImageAsset Include="Assets.xcassets\Minus.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Minus.imageset\minus.pdf" />
-    <ImageAsset Include="Assets.xcassets\DoNotDisturb.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\DoNotDisturb.imageset\DoNotDisturb.pdf" />
-    <ImageAsset Include="Assets.xcassets\BreakfastInBed.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\BreakfastInBed.imageset\BreakfastInBed.pdf" />
-    <ImageAsset Include="Assets.xcassets\Coctail.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Coctail.imageset\Cocktail.pdf" />
-    <ImageAsset Include="Assets.xcassets\AirCondition.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Amenities.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Amenities.imageset\Amenities.pdf" />
-    <ImageAsset Include="Assets.xcassets\Baggage.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Baggage.imageset\Baggage.pdf" />
-    <ImageAsset Include="Assets.xcassets\EarlyCheckIn.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\EarlyCheckIn.imageset\CheckIn.pdf" />
-    <ImageAsset Include="Assets.xcassets\LateCheckOut.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\LateCheckOut.imageset\LateCheckOut.pdf" />
-    <ImageAsset Include="Assets.xcassets\HotelShop.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Sunbed.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\HotelShop.imageset\HotelShop.pdf" />
-    <ImageAsset Include="Assets.xcassets\Sunbed.imageset\Sunbed.pdf" />
-    <ImageAsset Include="Assets.xcassets\TransferRequest.imageset\TransferRequest.pdf" />
-    <ImageAsset Include="Assets.xcassets\AirCondition.imageset\AirConditionRequest.pdf" />
-    <ImageAsset Include="Assets.xcassets\Contact.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Contact.imageset\Contact.pdf" />
-    <ImageAsset Include="Assets.xcassets\Email.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Email.imageset\Email.pdf" />
-    <ImageAsset Include="Assets.xcassets\Phone.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Phone.imageset\Phone.pdf" />
-    <ImageAsset Include="Assets.xcassets\Logout.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Logout.imageset\logout.pdf" />
+    <ImageAsset Include="Assets.xcassets\QRCode.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\QRCode.imageset\qr-code.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\40.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\60.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\58.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\87.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\80.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\120.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\120-1.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\180.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\40-1.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\29.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\58-1.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\40-2.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\80-1.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\20.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\76.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\152.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\167.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\1024.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\FloralR.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\FloralR.imageset\FloralRight.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\FloralL.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\FloralL.imageset\FloralLeft.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\MealRequest.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\MealRequest.imageset\MealRequest.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\MealRequestMenu.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\MealRequestMenu.imageset\MealRequestMenu.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Plus.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Plus.imageset\plus.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Minus.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Minus.imageset\minus.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\DoNotDisturb.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\DoNotDisturb.imageset\DoNotDisturb.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\BreakfastInBed.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\BreakfastInBed.imageset\BreakfastInBed.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Coctail.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Coctail.imageset\Cocktail.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\AirCondition.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Amenities.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Amenities.imageset\Amenities.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Baggage.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Baggage.imageset\Baggage.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\EarlyCheckIn.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\EarlyCheckIn.imageset\CheckIn.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\LateCheckOut.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\LateCheckOut.imageset\LateCheckOut.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\HotelShop.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Sunbed.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\HotelShop.imageset\HotelShop.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Sunbed.imageset\Sunbed.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\TransferRequest.imageset\TransferRequest.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\AirCondition.imageset\AirConditionRequest.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Contact.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Contact.imageset\Contact.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Email.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Email.imageset\Email.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Phone.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Phone.imageset\Phone.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Logout.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Logout.imageset\logout.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
