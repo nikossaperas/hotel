@@ -238,7 +238,7 @@ namespace Hotel.Droid.Fragments
 				if (simpleAudioPlayer == null)
 				{
 					simpleAudioPlayer = CrossSimpleAudioPlayer.CreateSimpleAudioPlayer();
-					Stream beepStream = GetType().Assembly.GetManifestResourceStream("com.realtimemechanics.hotel.droid.Resources.beep.mp3");
+					Stream beepStream = GetType().Assembly.GetManifestResourceStream("Hotel.Droid.Resources.beep.mp3");
 					simpleAudioPlayer.Load(beepStream);
 				}
 			}

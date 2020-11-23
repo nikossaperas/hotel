@@ -87,9 +87,8 @@ namespace Hotel.Droid.CustomViews
 
 		public void OnMapReady(GoogleMap map)
 		{
-			googleMap.MapType = GoogleMap.MapTypeNormal;
-
 			this.googleMap = map;
+			this.googleMap.MapType = GoogleMap.MapTypeNormal;
 
 			//Append the markers 
 			LatLng pickupLatLng = new LatLng(double.Parse(this.transferRequestModel.PickUpLat), double.Parse(this.transferRequestModel.PickUpLng));
