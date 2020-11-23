@@ -26,6 +26,7 @@ using Hotel.Droid.ViewHolders;
 using Object = Java.Lang.Object;
 using Framework.Helpers;
 using Hotel.Droid.Listeners;
+using Hotel.Droid.Services;
 
 namespace Hotel.Droid.Fragments
 {

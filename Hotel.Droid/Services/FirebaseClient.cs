@@ -6,13 +6,12 @@ using Android.OS;
 using Firebase;
 using Firebase.Auth;
 using Firebase.Database;
-using Hotel.Droid.Helpers;
 using Hotel.Droid.Interfaces;
 using Microsoft.AppCenter.Crashes;
 using Object = Java.Lang.Object;
 using Xamarin.Essentials;
 
-namespace Hotel.Droid.Firebase
+namespace Hotel.Droid.Services
 {
 	public class FirebaseClient : IFirebaseClient
 	{

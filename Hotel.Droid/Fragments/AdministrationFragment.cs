@@ -19,6 +19,7 @@ using Hotel.Droid.Helpers;
 using Framework.Common;
 using Google.Android.Material.Snackbar;
 using Framework.Helpers;
+using Hotel.Droid.Services;
 
 namespace Hotel.Droid.Fragments
 {

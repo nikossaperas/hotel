@@ -2,7 +2,7 @@
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 
-namespace Hotel.Droid.Helpers
+namespace Hotel.Droid.Services
 {
     public class ImagesKeysHolder : IImagesKeysHolder
     {

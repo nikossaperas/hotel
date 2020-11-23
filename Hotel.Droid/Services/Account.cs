@@ -1,13 +1,15 @@
 ﻿using System;
 using System.Globalization;
 using System.Threading.Tasks;
+using Hotel.Droid.Helpers;
+using Hotel.Droid.Interfaces;
 using Xamarin.Essentials;
 
-namespace Hotel.Droid.Helpers
+namespace Hotel.Droid.Services
 {
-	public static class Account
+	public class Account :IAccount
 	{
-		public static async Task<bool> ValidReservation()
+		public async Task<bool> ValidReservation()
 		{
 			string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
 			string firebaseUserEmail = await SecureStorage.GetAsync("FirebaseUserEmail");
@@ -31,7 +33,7 @@ namespace Hotel.Droid.Helpers
 			return false;
 		}
 
-		public static async Task Logout()
+		public async Task Logout()
 		{
 			await SecureStorage.SetAsync("ServerAPIToken", string.Empty);
 			await SecureStorage.SetAsync("FirebaseUserEmail", string.Empty);
@@ -42,7 +44,7 @@ namespace Hotel.Droid.Helpers
 			await SecureStorage.SetAsync("ReservationCode", string.Empty);
 		}
 
-		public static async Task<bool> HasReservationExpired()
+		public async Task<bool> HasReservationExpired()
 		{
 			string checkoutDateString = await SecureStorage.GetAsync("CheckoutDate");
 			string checkinDateString = await SecureStorage.GetAsync("CheckinDate");

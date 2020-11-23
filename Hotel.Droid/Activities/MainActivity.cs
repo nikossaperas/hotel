@@ -22,6 +22,7 @@ using Google.Android.Material.Navigation;
 using Microsoft.AppCenter.Analytics;
 using Hotel.Droid.Fragments;
 using Hotel.Droid.Helpers;
+using Hotel.Droid.Services;
 using Fragment = Android.Support.V4.App.Fragment;
 using FragmentTransaction = Android.Support.V4.App.FragmentTransaction;
 

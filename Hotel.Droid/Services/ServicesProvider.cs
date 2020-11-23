@@ -1,6 +1,6 @@
 ﻿using Hotel.Droid.Interfaces;
 
-namespace Hotel.Droid.Helpers
+namespace Hotel.Droid.Services
 {
     public static class ServicesProvider
     {
@@ -11,5 +11,7 @@ namespace Hotel.Droid.Helpers
         public static IMealRequestBasket MealRequestBasket => DependencyFactory.Resolve<IMealRequestBasket>();
 
         public static IImagesKeysHolder ImageKeysHolder => DependencyFactory.Resolve<IImagesKeysHolder>();
+
+        public static IAccount Account => DependencyFactory.Resolve<IAccount>();
     }
 }

@@ -11,6 +11,7 @@ using Framework.Common;
 using Framework.Helpers;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.Listeners;
+using Hotel.Droid.Services;
 using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.Droid.Adapters

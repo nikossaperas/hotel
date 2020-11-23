@@ -9,7 +9,7 @@ using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
 using Hotel.Droid.Activities;
-using Hotel.Droid.Helpers;
+using Hotel.Droid.Services;
 using Hotel.Droid.ViewHolders;
 using Microsoft.AppCenter.Crashes;
 
