@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16096" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16086"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="1" customClass="RequestTransferCell">
+            <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="headTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" minimumFontSize="1" translatesAutoresizingMaskIntoConstraints="NO" id="ur2-HU-KDC">
+                    <rect key="frame" x="160" y="5" width="94" height="94"/>
+                    <accessibility key="accessibilityConfiguration">
+                        <accessibilityTraits key="traits" staticText="YES" notEnabled="YES"/>
+                    </accessibility>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="94" id="k04-Wq-Syc"/>
+                        <constraint firstAttribute="height" constant="94" id="vzP-UO-vEi"/>
+                    </constraints>
+                    <edgeInsets key="layoutMargins" top="0.0" left="0.0" bottom="0.0" right="0.0"/>
+                    <fontDescription key="fontDescription" name="Laila-SemiBold" family="Laila SemiBold" pointSize="17"/>
+                    <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="PickUp" translatesAutoresizingMaskIntoConstraints="NO" id="fHv-sH-E8Q">
+                    <rect key="frame" x="92.5" y="5" width="22" height="22"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="22" id="4Qe-eS-oFj"/>
+                        <constraint firstAttribute="height" constant="22" id="RnO-ml-hph"/>
+                    </constraints>
+                </imageView>
+                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Destination" translatesAutoresizingMaskIntoConstraints="NO" id="qso-vt-LLt">
+                    <rect key="frame" x="299.5" y="5" width="22" height="22"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="22" id="A9V-Hz-AXW"/>
+                        <constraint firstAttribute="width" constant="22" id="SS5-Di-lby"/>
+                    </constraints>
+                </imageView>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumFontSize="6" translatesAutoresizingMaskIntoConstraints="NO" id="qjg-P9-RcA">
+                    <rect key="frame" x="11" y="27" width="149" height="72"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="72" id="2gg-aj-AQY"/>
+                    </constraints>
+                    <fontDescription key="fontDescription" name="Laila-SemiBold" family="Laila SemiBold" pointSize="17"/>
+                    <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumFontSize="6" translatesAutoresizingMaskIntoConstraints="NO" id="gQB-6U-tZy">
+                    <rect key="frame" x="254" y="27" width="149" height="72"/>
+                    <color key="tintColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="72" id="Rav-Y8-hqX"/>
+                    </constraints>
+                    <fontDescription key="fontDescription" name="Laila-SemiBold" family="Laila SemiBold" pointSize="17"/>
+                    <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="QSH-10-ZhA">
+                    <rect key="frame" x="11" y="110" width="392" height="55"/>
+                    <color key="backgroundColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="55" id="2cl-Co-KMF"/>
+                    </constraints>
+                    <fontDescription key="fontDescription" name="Laila-SemiBold" family="Laila SemiBold" pointSize="17"/>
+                    <state key="normal" title="SEND TRANSFER REQUEST">
+                        <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    </state>
+                    <userDefinedRuntimeAttributes>
+                        <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                            <real key="value" value="4"/>
+                        </userDefinedRuntimeAttribute>
+                    </userDefinedRuntimeAttributes>
+                </button>
+                <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" style="whiteLarge" translatesAutoresizingMaskIntoConstraints="NO" id="ORB-3q-GuD">
+                    <rect key="frame" x="185" y="115.5" width="44" height="44"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="44" id="eTc-GE-ir2"/>
+                        <constraint firstAttribute="height" constant="44" id="scr-gE-j6V"/>
+                    </constraints>
+                </activityIndicatorView>
+            </subviews>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="qjg-P9-RcA" firstAttribute="trailing" secondItem="ur2-HU-KDC" secondAttribute="leading" id="5jB-cV-BYi"/>
+                <constraint firstItem="fHv-sH-E8Q" firstAttribute="centerX" secondItem="1" secondAttribute="centerX" multiplier="0.5" id="C6C-lR-7CT"/>
+                <constraint firstItem="qso-vt-LLt" firstAttribute="centerX" secondItem="1" secondAttribute="centerX" multiplier="1.5" id="Fy6-fY-OGC"/>
+                <constraint firstItem="fHv-sH-E8Q" firstAttribute="top" secondItem="1" secondAttribute="top" constant="5" id="Jgv-6K-rR4"/>
+                <constraint firstItem="ur2-HU-KDC" firstAttribute="centerX" secondItem="1" secondAttribute="centerX" id="K6z-Gw-720"/>
+                <constraint firstItem="QSH-10-ZhA" firstAttribute="leading" secondItem="1" secondAttribute="leading" constant="11" id="K9c-I8-tEx"/>
+                <constraint firstItem="gQB-6U-tZy" firstAttribute="top" secondItem="qso-vt-LLt" secondAttribute="bottom" id="NSZ-DC-l0a"/>
+                <constraint firstItem="gQB-6U-tZy" firstAttribute="leading" secondItem="ur2-HU-KDC" secondAttribute="trailing" id="QKP-o4-fm4"/>
+                <constraint firstItem="ORB-3q-GuD" firstAttribute="centerY" secondItem="QSH-10-ZhA" secondAttribute="centerY" id="S61-HP-4p4"/>
+                <constraint firstItem="QSH-10-ZhA" firstAttribute="top" secondItem="ur2-HU-KDC" secondAttribute="bottom" constant="11" id="SDJ-oN-nCV"/>
+                <constraint firstItem="qjg-P9-RcA" firstAttribute="top" secondItem="fHv-sH-E8Q" secondAttribute="bottom" id="T6A-TV-pXo"/>
+                <constraint firstItem="qjg-P9-RcA" firstAttribute="leading" secondItem="1" secondAttribute="leading" constant="11" id="UQR-Hv-7o0"/>
+                <constraint firstItem="qso-vt-LLt" firstAttribute="top" secondItem="1" secondAttribute="top" constant="5" id="Ym3-Xo-sGr"/>
+                <constraint firstItem="ur2-HU-KDC" firstAttribute="top" secondItem="1" secondAttribute="top" constant="5" id="a4Q-mB-sb4"/>
+                <constraint firstAttribute="trailing" secondItem="QSH-10-ZhA" secondAttribute="trailing" constant="11" id="hb4-IF-2xa"/>
+                <constraint firstItem="ORB-3q-GuD" firstAttribute="centerX" secondItem="QSH-10-ZhA" secondAttribute="centerX" id="oYh-30-b2k"/>
+                <constraint firstAttribute="trailing" secondItem="gQB-6U-tZy" secondAttribute="trailing" constant="11" id="s23-zr-dEO"/>
+            </constraints>
+            <connections>
+                <outlet property="CostUILabel" destination="ur2-HU-KDC" id="name-outlet-ur2-HU-KDC"/>
+                <outlet property="DestinationAddressUILabel" destination="gQB-6U-tZy" id="name-outlet-gQB-6U-tZy"/>
+                <outlet property="PickUpAddressUILabel" destination="qjg-P9-RcA" id="name-outlet-qjg-P9-RcA"/>
+                <outlet property="RequestTransferUIActivityIndicator" destination="ORB-3q-GuD" id="name-outlet-ORB-3q-GuD"/>
+                <outlet property="SendTransferRequestUIButton" destination="QSH-10-ZhA" id="name-outlet-QSH-10-ZhA"/>
+            </connections>
+            <point key="canvasLocation" x="24.637681159420293" y="51.5625"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="Destination" width="512" height="512"/>
+        <image name="PickUp" width="512" height="512"/>
+    </resources>
+</document>
