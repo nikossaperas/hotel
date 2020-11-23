@@ -27,6 +27,7 @@ using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
 using Observable = System.Reactive.Linq.Observable;
 using Framework.Helpers;
+using Hotel.Droid.Services;
 using Object = Java.Lang.Object;
 
 namespace Hotel.Droid.Activities

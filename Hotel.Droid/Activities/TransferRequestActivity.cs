@@ -43,6 +43,7 @@ using Location = Android.Locations.Location;
 using Object = Java.Lang.Object;
 using Framework.Helpers;
 using Hotel.Droid.Listeners;
+using Hotel.Droid.Services;
 
 namespace Hotel.Droid.Activities
 {
@@ -843,7 +844,7 @@ namespace Hotel.Droid.Activities
 			}
 			else if (currentMode == Enums.TransferRequestMode.RequestTransfer)
 			{
-				if (!(await Account.ValidReservation()))
+				if (!(await ServicesProvider.Account.ValidReservation()))
 				{
 					this.transferRequestDialog?.Dismiss();
 					this.transferRequestDialog = new CustomAlertDialog(this, GetString(Resource.String.NotLoggedInText), cancelAnimation: true);
@@ -851,7 +852,7 @@ namespace Hotel.Droid.Activities
 					this.transferRequestDialog.SetCancelable(true);
 					this.transferRequestDialog.Show();
 				}
-				else if (await Account.HasReservationExpired())
+				else if (await ServicesProvider.Account.HasReservationExpired())
 				{
 					this.transferRequestDialog?.Dismiss();
 					this.transferRequestDialog = new CustomAlertDialog(this, GetString(Resource.String.ExpiredReservation), cancelAnimation: true);

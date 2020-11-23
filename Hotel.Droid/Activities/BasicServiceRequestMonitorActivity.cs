@@ -23,6 +23,7 @@ using Hotel.Droid.CustomViews;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.ViewHolders;
 using Framework.Helpers;
+using Hotel.Droid.Services;
 
 namespace Hotel.Droid.Activities
 {

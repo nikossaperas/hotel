@@ -10,6 +10,7 @@ using FFImageLoading;
 using Framework.Common;
 using Framework.Helpers;
 using Hotel.Droid.Helpers;
+using Hotel.Droid.Services;
 using Microsoft.AppCenter.Crashes;
 using Notification = Framework.Models.Notification;
 

@@ -1,9 +1,8 @@
 ﻿using Android.Content;
 using Autofac;
-using Hotel.Droid.Firebase;
 using Hotel.Droid.Interfaces;
 
-namespace Hotel.Droid.Helpers
+namespace Hotel.Droid.Services
 {
 	public static class DependencyFactory
 	{
@@ -18,7 +17,8 @@ namespace Hotel.Droid.Helpers
 				builder.Register(c=>new ImagesKeysHolder()).As<IImagesKeysHolder>().SingleInstance(); 
 				builder.Register(c=>new AndroidServicesClient()).As<IAndroidServicesClient>().SingleInstance(); 
 				builder.Register(c=> new FirebaseClient(context)).As<IFirebaseClient>().SingleInstance(); 
-				builder.Register(c=>new MealRequestBasket()).As<IMealRequestBasket>().SingleInstance(); 
+				builder.Register(c=>new MealRequestBasket()).As<IMealRequestBasket>().SingleInstance();
+				builder.Register(c => new Account()).As<IAccount>().SingleInstance();
 				
 				_container = builder.Build(); 
 			}

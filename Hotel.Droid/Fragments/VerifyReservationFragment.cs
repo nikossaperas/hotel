@@ -32,6 +32,7 @@ using Microsoft.AppCenter.Crashes;
 using ZXing.Mobile;
 using Framework.Common;
 using Hotel.Droid.Listeners;
+using Hotel.Droid.Services;
 using ZXing;
 
 namespace Hotel.Droid.Fragments
@@ -94,7 +95,7 @@ namespace Hotel.Droid.Fragments
 			Task.Run(async () =>
 			{
 
-				bool alreadyVerifiedReservation = await Account.ValidReservation();
+				bool alreadyVerifiedReservation = await ServicesProvider.Account.ValidReservation();
 
 				MainThread.BeginInvokeOnMainThread(() =>
 				{
@@ -143,7 +144,7 @@ namespace Hotel.Droid.Fragments
 			.SelectMany(x => x.Take(1))
 			.Select(x => Observable.FromAsync(async () =>
 			{
-				await Account.Logout();
+				await ServicesProvider.Account.Logout();
 
 				MainThread.BeginInvokeOnMainThread(() =>
 				{

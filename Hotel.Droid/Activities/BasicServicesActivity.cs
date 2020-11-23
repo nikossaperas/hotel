@@ -16,6 +16,7 @@ using Framework.Models;
 using Hotel.Droid.CustomViews;
 using Hotel.Droid.Factories;
 using Hotel.Droid.Helpers;
+using Hotel.Droid.Services;
 using Java.Util;
 using Microsoft.AppCenter.Crashes;
 using Xamarin.Essentials;
@@ -91,7 +92,7 @@ namespace Hotel.Droid.Activities
 
 			MainThread.BeginInvokeOnMainThread(ServiceRequestButtonStartLoading);
 
-			if (!(await Account.ValidReservation()))
+			if (!(await ServicesProvider.Account.ValidReservation()))
 			{
 				MainThread.BeginInvokeOnMainThread(() =>
 				{
@@ -99,7 +100,7 @@ namespace Hotel.Droid.Activities
 					UIHelper.ShowAlert(this, GetString(Resource.String.NotLoggedInText));
 				});
 			}
-			else if (await Account.HasReservationExpired())
+			else if (await ServicesProvider.Account.HasReservationExpired())
 			{
 				MainThread.BeginInvokeOnMainThread(() =>
 				{

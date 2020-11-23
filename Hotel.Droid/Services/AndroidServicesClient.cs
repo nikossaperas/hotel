@@ -1,6 +1,6 @@
 ﻿using Hotel.Droid.Interfaces;
 
-namespace Hotel.Droid.Helpers
+namespace Hotel.Droid.Services
 {
 	public class AndroidServicesClient : IAndroidServicesClient
 	{

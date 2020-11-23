@@ -7,7 +7,7 @@ using System.Linq;
 using System.Reactive.Linq;
 using System.Reactive.Subjects;
 
-namespace Hotel.Droid.Helpers
+namespace Hotel.Droid.Services
 {
     public class MealRequestBasket : IMealRequestBasket
     {

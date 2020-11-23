@@ -6,6 +6,7 @@ using Android.OS;
 using Firebase.Database;
 using Framework.Common;
 using Hotel.Droid.Interfaces;
+using Hotel.Droid.Services;
 using Microsoft.AppCenter.Crashes;
 using Object = Java.Lang.Object;
 
