@@ -1,0 +1,422 @@
+<resources>
+ <string name="app_name">Ilianthos Houses</string>
+  <string name="navigation_drawer_open">Open navigation drawer</string>
+  <string name="navigation_drawer_close">Close navigation drawer</string>
+  <string name="action_settings">Settings</string>
+  <string name="no_gps_message">Please enable your GPS and submit again</string>
+  <string name="no_gps_permission_message">Please enable location permission to help us verify your identity</string>
+  <string name="general_thank_you_message">Thank you!</string>
+  <string name="general_error_message">An error occured</string>
+  <string name="verify_reservation_form_hint">Reservation code</string>
+  <string name="verify_reservation_form_error">Reservation code is required</string>
+  <string name="verify_reservation_explenatorytext">If you have made a reservation please fill in your reservation code and let the app send us your location for verification proposes.\nThis is a required process if you want to use our services.</string>
+  <string name="verify_reservation_already_verified">You have verified your reservation.You can now use our services</string>
+  <string name="verify_partners_explenatorytext">If you are one of our partners please use your given partner code to verify your identity</string>
+  <string name="no_internet_error">No network connection</string>
+  <string name="general_error">A error occurred please try again later</string>
+  <string name="more">More</string>
+  <string name="settings">Settings</string>
+  <string name="about">About</string>
+  <string name="amentities">Amenities</string>
+  <string name="sleeping_arrangements">Sleeping Arrangements</string>
+  <string name="email_template">
+    {
+    \"personalizations\": [
+    {
+    \"to\": [
+    {
+    \"email\": \"nikossaperas@gmail.com\"
+    }
+    ],
+    \"subject\": \"ilianthos houses - reservation confirmation\"
+    }
+    ],
+    \"from\": {
+    \"email\": \"ilianthoshouses@gmail.com\"
+    },
+    \"content\": [
+    {
+    \"type\": \"text/plain\",
+    \"value\": \"%s\"
+    }
+    ]
+    }
+  </string>
+
+  <string name="AroundMykonos_Title_One">
+    Tour in Mykonos land
+  </string>
+  <string name="AroundMykonos_Description_One">
+    Guided tours to traditional vineyard, olive grove and wine press. Getting to know local music and savouring local treats. Marathi, Mykonos.
+  </string>
+  <string name="AroundMykonos_More_One">
+    <![CDATA[<a href="https://www.tourinmykonos.com/en/" target="_blank">More</a>]]>
+  </string>
+
+  <string name="AroundMykonos_Title_Two">
+    Daily cruises around Mykonos
+  </string>
+  <string name="AroundMykonos_Description_Two">
+    Get to know Mykonos from the sea!
+  </string>
+  <string name="AroundMykonos_More_Two">
+    <![CDATA[<a href="https://www.setsailmykonos.com/en/home" target="_blank">More</a>]]>
+  </string>
+
+  <string name="AroundMykonos_Title_Three">
+    Delos island archaiological site
+  </string>
+  <string name="AroundMykonos_Description_Three">
+    One hour by boat. One of the most important mythological, historical and archaeological sites of the Mediterranean.
+  </string>
+  <string name="AroundMykonos_More_Three">
+    <![CDATA[<a href="https://www.delostours.gr/en/" target="_blank">More</a>]]>
+  </string>
+
+  <string name="AroundMykonos_Title_Four">
+    One day trip to Syros island
+  </string>
+  <string name="AroundMykonos_Description_Four">
+    One hour by boat. Capital of Cyclades. Hermoupolis, the harbor and main town of Syros is a must visit. Classical architecture. Peaceful coexistence of Greek Orthodox and Catholics seen in monasteries and churches.
+  </string>
+  <string name="AroundMykonos_More_Four">
+    <![CDATA[<a href="https://www.syrosisland.gr/en/" target="_blank">More</a>]]>
+  </string>
+
+  <string name="AroundMykonos_Title_Five">
+    One day trip to Naxos island
+  </string>
+  <string name="AroundMykonos_Description_Five">
+    Less than an hour by boat. Rural island with important archaeological monuments. Don’t miss Bazeos Tower- medieval building with rich history.
+  </string>
+  <string name="AroundMykonos_More_Five">
+    <![CDATA[<a href="https://www.naxos.gr/?lang=en" target="_blank">More</a>]]>
+  </string>
+
+  <string name="AroundMykonos_Title_Six">
+    One day trip to Tinos island
+  </string>
+  <string name="AroundMykonos_Description_Six">
+    Half an hour by boat. The so called “handmade” island, island of artists. Definitely visit the museum of marble crafts.
+  </string>
+  <string name="AroundMykonos_More_Six">
+    <![CDATA[<a href="https://tinos.gr/en/" target="_blank">More</a>]]>
+  </string>
+
+  <string name="AroundMykonos_Title_Seven">
+    Tickets
+  </string>
+  <string name="AroundMykonos_Description_Seven">
+    There are many travel agencies you can choose from.Ilianthos Houses proposes:
+  </string>
+  <string name="AroundMykonos_More_Seven">
+    <![CDATA[<a href="http://www.seasky.gr" target="_blank">Sea and Sky</a>]]>
+  </string>
+  <string name="Rizes_Title_One">
+    Small folk museum with local cuisine!
+  </string>
+  <string name="Rizes_Description_One">
+    Newly open restaurant with local cuisine. Small folk museum showing how rural life in Mykonos was.Rizes is organising many activities like the follwing:
+  </string>
+  <string name="Rizes_More_One">
+  </string>
+  <string name="Rizes_Title_Two">
+    Guided Tour
+  </string>
+  <string name="Rizes_Description_Two">
+    A private guided tour through mykonian tradition, culture and folk history.You will discover secrets hidden in time of an authentic daily life.
+  </string>
+  <string name="Rizes_More_Two">
+  </string>
+  <string name="Rizes_Title_Three">
+    Cooking Class
+  </string>
+  <string name="Rizes_Description_Three">
+    Cook with traditional mykonian recipes and savor lunch along with other culinary treasures and local drinks at the heart of the farmstead!
+  </string>
+  <string name="Rizes_More_Three">
+  </string>
+  <string name="Rizes_Title_Four">
+    Bread Making
+  </string>
+  <string name="Rizes_Description_Four">
+    You will knead and bake the morning bread in an authentic stone oven by following the old fashion process. You wlll have a rich traditional breakfast and a journey through tradition wil unfold!
+  </string>
+  <string name="Rizes_More_Four">
+    <![CDATA[<a href="https://www.facebook.com/rizes.mykonos/" target="_blank">More</a>]]>
+  </string>
+
+  <string name="Vioma_Title_One">
+    True Mykonos Experience!
+  </string>
+  <string name="Vioma_Description_One">
+    Organic farm where you can have lunch or dinner. Organising activities like: wine and local products tasting, guided tours to the vineyard, bicycle tours and more.
+  </string>
+  <string name="Vioma_More_One">
+  </string>
+  <string name="Vioma_Title_Two">
+    Explore the culture of Mykonos!
+  </string>
+  <string name="Vioma_Description_Two">
+    A testimony of genuine Mykonos at the old monastery vineyard of Maou, Ano Mera.
+    Based on the value of tradition, wisdom of nature and good music for growing healthy grapes of the island.
+    Wine, honey, greengrocery, dairy products made in the organic farm Mykonos Vioma.
+    Wine tasting, tours, authentic hospitality.
+  </string>
+  <string name="Vioma_More_Two">
+    <![CDATA[<a href="https://www.mykonosvioma.com/index.html" target="_blank">More</a>]]>
+  </string>
+
+  <string name="HorseLand_Title_One">
+    Unique horse-riding experience!
+  </string>
+  <string name="HorseLand_Description_One">
+    Horseland provides a memorable riding experience on one of the most beautiful Islands in the Cyclades.  It offers the opportunity to discover and ride through unique and breath-taking scenery on the island of Mykonos, from Horseland in Ano Mera to Fokos Beach.
+  </string>
+  <string name="HorseLand_More_One">
+  </string>
+  <string name="HorseLand_Title_Two">
+    Come closer to nature!
+  </string>
+  <string name="HorseLand_Description_Two">
+    Horseland provides special packages for those looking to combine our beautiful horses with a romantic or even more memorable experience.Transportation to and from your hotel, anywhere on the island is available if required.
+  </string>
+  <string name="HorseLand_More_Two">
+  </string>
+  <string name="HorseLand_Title_Three">
+    About the owner
+  </string>
+  <string name="HorseLand_Description_Three">
+    Horseland proprietor Fanis Rouvas is a professional-riding instructor, horse-trainer and breeder. He has worked with and cared for rescue horses and bred from these horses for over 24 years.
+  </string>
+  <string name="HorseLand_More_Three">
+    <![CDATA[<a href="https://www.mykonoshorse.com/" target="_blank">More</a>]]>
+  </string>
+
+
+  <string name="WelcomeText">
+    &lt;br/>
+    &lt;b>Welcome to Ilianthos houses!&lt;/b> &lt;br/>
+    Whether you are planning to visit Mykonos for summer vacation or business, Ilianthos Houses can provide you with an ideal residence. It\'s located in a quiet area at Ano Mera(the only village in Mykonos), just 15 minutes from town and few minutes drive from the island\'s most beautiful beaches. The house was build in 2016 and is composed from a superior villa and two houses.There is free parking area inside the premises while the property includes a farmyard with the family\'s orchard and olive trees.
+  </string>
+  <string name="Directions">
+    &lt;br/>
+    &lt;b>Directions&lt;/b> &lt;br/>
+    Ilianthos houses is located on Ano Mera region. On the way to Fokos beach, after the last crossroad it\'s the first house on your left!
+  </string>
+  <string name="Information">
+    &lt;br/>
+    &lt;b>Information&lt;/b> &lt;br/>
+    Ilianthos Houses suggests great and affordable restaurants,pin points the island\'s museums, recommends souvenir shops and provides information about the available means of transportation.
+  </string>
+  <string name="Administration">
+    Please select one of the following Services to monitor
+  </string>
+  <string name="NotLoggedInText">
+    Please verify your reservation. 
+  </string>
+  <string name="ZeroRequestedServices">
+     No services requested.
+  </string>
+  <string name="InternetAccessLost">
+     Internet Access Lost!
+  </string>
+  <string name="InternetAccessReestablished">
+    Internet Access Reestablished!
+  </string>
+  <string name="SelectAmenities">
+    Please select the amenities you require.
+  </string>
+  <string name="AmenitiesRequest">
+    Amenities Request
+  </string>
+  <string name="BaggageRequest">
+    Baggage Delivery Request
+  </string>
+  <string name="DeliverBaggage">
+    Please deliver my baggage at:
+  </string>
+  <string name="DoNotDisturbRequest">
+    Do not Disturb
+  </string>
+  <string name="DoNotDisturb">
+    Please do not disturb me until:
+  </string>
+  <string name="EarlyCheckInRequest">
+    Early Check In
+  </string>
+  <string name="EarlyCheckIn">
+    Early Check In
+  </string>
+  <string name="LateCheckOutRequest">
+    I would like to check in early, at:
+  </string>
+  <string name="LateCheckOut">
+    I would like to check out early, at:
+  </string>
+  <string name="MealRequest">
+    Meal Request
+  </string>
+  <string name="MealOrder">
+    Meal Order
+  </string>
+  <string name="OK">
+    OK
+  </string>
+  <string name="MealRequestAccepted">
+    Restaurant stuff accepted your request!
+  </string>
+  <string name="MealRequestDeclined">
+    Restaurant stuff declined your request
+  </string>
+  <string name="MealRequestStuffNotAvailable">
+    Seems that the restaurant staff is not available at this time.Please try again later.
+  </string>
+  <string name="Cancel">
+    Cancel
+  </string>
+  <string name="MealRequestCancelOption">
+    passed and the restaurant staff is not responding. You can wait a little longer or cancel you request.
+  </string>
+  <string name="MealRequestItemsNotAvailable">
+     Some items in your order are not available
+  </string>
+  <string name="MealRequestPleaseResubmit">
+    Please resubmit your order
+  </string>
+  <string name="MealMenu">
+    Meal Menu
+  </string>
+  <string name="ExpiredReservation">
+    Services are provided between check in and check out dates
+  </string>
+  <string name="MealRequestsMonitor">
+    Meal Requests Monitor
+  </string>
+  <string name="Event">
+    Event
+  </string>
+  <string name="Notification">
+    Notification
+  </string>
+  <string name="BasicServiceStuffNotAvailable">
+    Seems that the hotel staff is not available at this time.Please try again later
+  </string>
+  <string name="BasicServiceRequestCancelOption">
+    passed and the hotel staff is not responding. You can wait a little longer or cancel you request
+  </string>
+ <string name="Payment">
+    Payment
+  </string>
+  <string name="InvalidCardNumber">
+    Invalid Card Number
+  </string>
+  <string name="InvalidCardExpirationDate">
+    Invalid Card Expiration Date
+  </string>
+  <string name="InvalidCardCVV">
+    Invalid Card CVV
+  </string>
+  <string name="InvalidCardDateFormat">
+    Invalid date format
+  </string>
+  <string name="ThreeDSecure">
+    3D Secure in progress..
+  </string>
+  <string name="MealRequestPayed">
+    The restaurant\'s stuff will prepare your order
+  </string>
+  <string name="PaymentFailed">
+    Payment Failed
+  </string>
+  <string name="TransferRequestDriverWillStart">
+    Your driver will start driving shortly...
+  </string>
+  <string name="TransferRequestClientWillBeNotified">
+    You will be notified for your upcoming transfer Request
+  </string>
+  <string name="TransferInProgress">
+    Transfer In Progress
+  </string>
+  <string name="TransferRefund">
+     minute(s) passed and the driver\'s location has not been updated. Do you want to cancel your request? - You will be eligible for a refund
+  </string>
+  <string name="Yes">
+    Yes
+  </string>
+  <string name="No">
+    No
+  </string>
+  <string name="NoInProgressTransferRequestFound">
+    No In Progress Transfer Request Found
+  </string>
+  <string name="ProgressTransferRequestDriverCanceled">
+    The driver canceled your request
+  </string>
+  <string name="ProgressTransferRequestDriverCompleted">
+    Enjoy your ride!
+  </string>
+  <string name="NoInProgressTransferRequestFoundForDriver">
+    No In Progress Transfer Request Found or the Status has changed!
+  </string>
+  <string name="InProgressTransferRequestNoClientUpdate">
+    minute(s) passed and the client\'s location has not been updated. Do you want to cancel the request?
+  </string>
+  <string name="InProgressTransferRequestDriverComplete">
+    You are less than 25 meters away from the client - Complete the request?
+  </string>
+  <string name="InProgressTransferRequestClientCanceled">
+    The client canceled the request
+  </string>
+  <string name="TransferRequest">
+    Transfer Request
+  </string>
+  <string name="TransferRequestMonitor">
+    Transfer Requests Monitor
+  </string>
+  <string name="UnauthorizedOnMonitor">
+     You are not authorized to monitor this service
+  </string>
+  <string name="MealRequestGettingMenu">
+    Getting today\'s menu
+  </string>
+  <string name="MealRequestMenuUpdated">
+    Meal Menu just updated!
+  </string>
+  <string name="TransferRequestPickUpLocationCurrentLocation">
+    Pick Up Location:\n Current Location
+  </string>
+  <string name="MoveMap">
+    Move Map
+  </string>
+  <string name="PointAOnMap">
+    Point A on Map
+  </string>
+  <string name="PointBOnMap">
+    Point B on Map
+  </string>
+  <string name="CurrentLocation">
+    Current Location
+  </string>
+  <string name="PendingTransferRequest">
+    You have a pending transfer request
+  </string>
+  <string name="PickUpLocation">
+    Pick up Location!
+  </string>
+  <string name="DestinationLocation">
+    Destination Location!
+  </string>
+  <string name="TransferRequestCancelOption">
+    passed and no driver responding. You can wait a little longer or cancel you request.
+  </string>
+  <string name="TransferRequestStuffNotAvailable">
+    Seems that no driver is available at this time.Please try again later.
+  </string>
+  <string name="TransferRequestAccepted">
+    Driver Accepted your request!
+  </string>
+  <string name="TransferRequestDeclined">
+    Driver Declined your request
+  </string>
+</resources>

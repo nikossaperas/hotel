@@ -1,0 +1,43 @@
+﻿using Android.App;
+using Android.Content;
+using Android.Views;
+using System;
+using AndroidX.RecyclerView.Widget;
+using Hotel.Droid.Activities;
+using Hotel.Droid.Helpers;
+using Android.Support.V4.App;
+
+namespace Hotel.Droid.Listeners
+{
+	public class CarouselItemClickListener : Java.Lang.Object, View.IOnClickListener
+	{
+		private WeakReference<RecyclerView> carouselRecycler;
+		private WeakReference<FragmentActivity> mainActivity;
+		private string houseJsonModel;
+
+		public CarouselItemClickListener(RecyclerView recycler, FragmentActivity activity, string houseJson)
+		{
+			this.carouselRecycler = new WeakReference<RecyclerView>(recycler);
+			this.mainActivity = new WeakReference<FragmentActivity>(activity);
+			this.houseJsonModel = houseJson;
+		}
+
+		public void OnClick(View v)
+		{
+			carouselRecycler.TryGetTarget(out RecyclerView recycler);
+			mainActivity.TryGetTarget(out FragmentActivity activity);
+
+			if (recycler != null && activity != null)
+			{
+				int itemPosition = recycler.GetChildLayoutPosition(v);
+
+				Intent carouselActivityIntent = new Intent(Application.Context, typeof(GalleryActivity));
+				carouselActivityIntent.PutExtra("houseModel", this.houseJsonModel);
+				carouselActivityIntent.PutExtra("galleryPosition", itemPosition);
+				activity.StartActivityForResult(carouselActivityIntent, (int)RequestCodes.GalleryActivity);
+			}
+		}
+
+		
+	}
+}

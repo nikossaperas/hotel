@@ -1,4 +1,7 @@
-﻿namespace Framework.Common
+﻿using System;
+using System.Reflection;
+
+namespace Framework.Common
 {
 	public static class Enums
 	{
@@ -69,5 +72,106 @@
 			Event,
 			Weather
 		}
+
+
+		//MIGRATED FROM DROID
+		public enum PaymentType
+		{
+			TransferRequests,
+			MealRequests
+		}
+
+		public enum ThingsToDo
+		{
+			Rizes,
+			Vioma,
+			HorseLand,
+			AroundMykonos
+		}
+
+		public enum TransferInProgressMode
+		{
+			Client,
+			Driver
+		}
+
+		public enum HotelServices
+		{
+			Sunbed,
+			HotelShop,
+			EarlyCheckIn,
+			LateCheckOut,
+			Baggage,
+			Transfer
+		}
+
+		public enum RoomServices
+		{
+			DoNotDisturb,
+			BreakfastInBed,
+			WineConctailRequest,
+			ACOnDemand,
+			Amenities,
+			Meal
+		}		
+
+		public enum PaymentNetwork
+		{
+			Visa = 4,
+			Mastercard = 5,
+			Amex = 3
+		}
+
+		public enum ImageType
+		{
+			Home,
+			Info,
+			Norifiacation,
+			MealRequest,
+			ThingsToDo
+		}
+
+		public enum AmenitiesRequest
+		{
+			Sleepers,
+			Towels,
+			ToiletPapper,
+			ExtraPillow
+		}
+
+		public enum TransferRequestMode
+		{
+			PickUp = 0,
+			Destination = 1,
+			RequestTransfer = 2
+		}
 	}
+
+
+	#region Enum Helpers
+	[AttributeUsage(AttributeTargets.Field, AllowMultiple = false, Inherited = true)]
+	public class EnumAttribute : Attribute
+	{
+		public EnumAttribute()
+		{
+		}
+	}
+
+	public class DisplayText : EnumAttribute
+	{
+		public string Value { get; set; }
+	}
+
+	public static class EnumExtension
+	{
+		public static string GetDisplayText(this Enum value)
+		{
+			Type type = value.GetType();
+			FieldInfo fieldInfo = type.GetField(value.ToString());
+			EnumAttribute[] atts = (EnumAttribute[])fieldInfo.GetCustomAttributes(typeof(EnumAttribute), false);
+			return atts.Length > 0 ? (atts[0] as DisplayText)?.Value : value.ToString();
+		}
+	}
+
+	#endregion
 }

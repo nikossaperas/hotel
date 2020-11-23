@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout 
+	android:id="@+id/carousel_constraintLayout"
+	xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+	android:layout_marginTop="5dp"
+	android:layout_marginBottom="5dp"
+	android:background="@drawable/recycler_item_border">	   
+	
+			 <android.support.v7.widget.AppCompatImageView
+				android:id="@+id/sleeping_arrangements_imageView"
+				android:layout_width="48dp"
+				android:layout_height="48dp"
+		        android:padding="4dp"
+				android:scaleType="centerCrop"
+				app:layout_constraintDimensionRatio="h 1,1"
+				app:layout_constraintBottom_toBottomOf="parent"
+				app:layout_constraintTop_toTopOf="parent"
+				app:layout_constraintStart_toStartOf="parent" 			
+	            app:srcCompat="@drawable/splashilianthoshouseslogo" />  
+	
+		 <android.support.v7.widget.AppCompatImageView
+				android:id="@+id/sleeping_arrangements_imageView2"
+				android:layout_width="48dp"
+				android:layout_height="48dp"
+		        android:layout_marginLeft="4dp"
+		        android:padding="4dp"
+				android:scaleType="centerCrop"
+		        android:visibility="gone"
+				app:layout_constraintDimensionRatio="h 1,1"
+				app:layout_constraintBottom_toBottomOf="parent"
+				app:layout_constraintTop_toTopOf="parent"
+				app:layout_constraintStart_toEndOf="@+id/sleeping_arrangements_imageView" 			
+	            app:srcCompat="@drawable/splashilianthoshouseslogo" />  
+	
+		   <android.support.constraint.Barrier
+					android:id="@+id/sleeping_arrangements_images_barrier"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					app:barrierDirection="end"					
+					app:constraint_referenced_ids="sleeping_arrangements_imageView,sleeping_arrangements_imageView2" /> 	
+
+		  <TextView
+					android:id="@+id/sleeping_arrangements_title"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:textColor="@android:color/white"	    	       
+					android:fontFamily="@font/laila"
+			        android:textSize="16sp"
+		            android:padding="6dp"	                
+				    app:layout_constraintStart_toStartOf="@+id/sleeping_arrangements_images_barrier"
+ 					app:layout_constraintEnd_toEndOf="parent"
+					app:layout_constraintTop_toTopOf="parent"/>
+
+		    <TextView
+					android:id="@+id/sleeping_arrangements_text"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:textColor="@android:color/white"	    	        
+					android:fontFamily="@font/laila"
+			        android:textSize="16sp"
+		            android:padding="6dp"
+				    app:layout_constraintStart_toStartOf="@+id/sleeping_arrangements_images_barrier"
+ 					app:layout_constraintEnd_toEndOf="parent"
+					app:layout_constraintTop_toBottomOf="@+id/sleeping_arrangements_title"
+	                app:layout_constraintBottom_toBottomOf="parent"/>  	
+
+
+</android.support.constraint.ConstraintLayout>

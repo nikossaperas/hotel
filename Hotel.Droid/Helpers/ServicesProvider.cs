@@ -1,0 +1,15 @@
+﻿using Hotel.Droid.Interfaces;
+
+namespace Hotel.Droid.Helpers
+{
+    public static class ServicesProvider
+    {
+        public static IFirebaseClient FirebaseClient => DependencyFactory.Resolve<IFirebaseClient>();
+
+        public static IAndroidServicesClient AndroidServicesClient => DependencyFactory.Resolve<IAndroidServicesClient>();
+
+        public static IMealRequestBasket MealRequestBasket => DependencyFactory.Resolve<IMealRequestBasket>();
+
+        public static IImagesKeysHolder ImageKeysHolder => DependencyFactory.Resolve<IImagesKeysHolder>();
+    }
+}

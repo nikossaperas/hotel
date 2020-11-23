@@ -43,7 +43,7 @@ namespace Api.Controllers
 		[Route("Checkouts/Stripe3DSecureProcessing/{requestKey}")]
 		public ActionResult Stripe3DSecureProcessing(string requestKey)
 		{
-			var sourceId = Request.Query["source"].ToString()??Request.Form["source"].ToString()??Request.Cookies["source"].ToString()??string.Empty;
+			string sourceId = Request.Query["source"].ToString()??Request.Form["source"].ToString()??Request.Cookies["source"].ToString()??string.Empty;
 
 			this.Logger.LogInformation("Stripe Stripe3DsecureProcessing,SourceId:" + sourceId + " Requestkey:" + requestKey);
 

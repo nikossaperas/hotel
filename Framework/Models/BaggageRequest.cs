@@ -11,5 +11,6 @@ namespace Framework.Models
 		public string BaggageLng { get; set; }
 		public int RoomNumber { get; set; }
 		public Enums.BaggageRequestStatus Status { get; set; }
+		public string ActionData { get; set; }
 	}
 }

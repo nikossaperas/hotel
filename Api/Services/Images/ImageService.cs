@@ -22,8 +22,8 @@ namespace Api.Services.Images
 			try
 			{
 				byte[] photoBytes = File.ReadAllBytes(imagePath);
-				var inStream = new MemoryStream(photoBytes);
-				var outStream = new MemoryStream();
+				MemoryStream inStream = new MemoryStream(photoBytes);
+				MemoryStream outStream = new MemoryStream();
 
 				if (width != null && height != null)
 				{

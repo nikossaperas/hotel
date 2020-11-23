@@ -48,7 +48,7 @@ namespace Api.Controllers
 
 		[HttpPost]
 		[Route("AddMealMenuItem")]		
-		public async Task<IActionResult> AddMealMenuItem([FromBody] MealMenuItem newMenuItem)
+		public async Task<IActionResult> AddMealMenuItem([FromBody] MealMenuItemModel newMenuItem)
 		{
 			try
 			{

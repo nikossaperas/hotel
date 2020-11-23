@@ -1,0 +1,24 @@
+﻿using System;
+using Android.Runtime;
+using Android.Support.V7.Widget;
+using Android.Views;
+using AndroidX.RecyclerView.Widget;
+
+namespace Hotel.Droid.ViewHolders
+{
+    public abstract class CommonViewHolder: RecyclerView.ViewHolder
+    {
+        public AppCompatImageView Image { get; private set; }
+
+        public abstract int getImageId();
+
+        public CommonViewHolder(View itemView) : base(itemView)
+        {
+            Image = itemView.FindViewById<AppCompatImageView>(getImageId());
+        }
+
+        public CommonViewHolder(IntPtr javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
+        {
+        }
+	}
+}

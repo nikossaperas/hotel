@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent">
+
+  <android.support.v7.widget.RecyclerView
+				android:id="@+id/meal_requests_monitor_recyclerView"
+				android:layout_width="match_parent"
+				android:layout_height="match_parent"
+		    app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintStart_toStartOf="parent"
+	    	app:layout_constraintTop_toTopOf="parent"/>
+
+  <ProgressBar
+   android:id="@+id/meal_requests_monitor_progress"
+   style="?android:attr/progressBarStyleSmall"
+   android:layout_width="45dp"
+   android:layout_height="45dp"
+   android:padding="5dp"
+   android:visibility="gone"
+   android:elevation="10dp"
+   app:elevation="10dp"
+   app:layout_constraintBottom_toBottomOf="@+id/meal_requests_monitor_recyclerView"
+   app:layout_constraintEnd_toEndOf="@+id/meal_requests_monitor_recyclerView"
+   app:layout_constraintStart_toStartOf="@+id/meal_requests_monitor_recyclerView"
+   app:layout_constraintTop_toTopOf="@+id/meal_requests_monitor_recyclerView"/>
+
+  <TextView
+     android:id="@+id/meal_requests_monitor_no_items_text"
+     android:layout_width="wrap_content"
+     android:layout_height="wrap_content"
+     android:textColor="@color/colorPrimary"
+     android:textSize="16sp"
+     android:visibility="gone"
+     android:text="No Meal Requests"
+     android:fontFamily="@font/laila"
+     android:layout_margin="5dp"
+     android:lines="1"
+     android:singleLine="true"
+     app:layout_constraintBottom_toBottomOf="@+id/meal_requests_monitor_recyclerView"
+     app:layout_constraintEnd_toEndOf="@+id/meal_requests_monitor_recyclerView"
+     app:layout_constraintStart_toStartOf="@+id/meal_requests_monitor_recyclerView"
+     app:layout_constraintTop_toTopOf="@+id/meal_requests_monitor_recyclerView"/>
+
+  <android.support.design.widget.FloatingActionButton
+     android:id="@+id/meal_requests_monitor_details_fab"
+     android:layout_width="56dp"
+     android:layout_height="56dp"
+     app:fabCustomSize="56dp"
+     app:fabSize="normal"
+     app:maxImageSize="24dp"
+     app:elevation="0dp"
+     app:pressedTranslationZ="0dp"
+     app:layout_constraintBottom_toBottomOf="parent"
+     app:layout_constraintEnd_toEndOf="parent"
+     android:layout_margin="@dimen/fab_margin"
+     app:srcCompat="@drawable/details_fab" />
+
+</android.support.constraint.ConstraintLayout>

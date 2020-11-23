@@ -10,6 +10,8 @@ using Api.Configuration;
 using System.Text;
 using Api.Interfaces;
 using Framework.Helpers;
+using Polly.Retry;
+using Polly.Wrap;
 
 namespace Api.Services.Polly
 {
@@ -111,7 +113,7 @@ namespace Api.Services.Polly
 
 		private PollyService TimeOutPolicy(int timeout)
 		{
-			var timeoutPolicy = Policy.TimeoutAsync(timeout, TimeoutStrategy.Pessimistic, (context, timeSpan, task) =>
+			AsyncTimeoutPolicy timeoutPolicy = Policy.TimeoutAsync(timeout, TimeoutStrategy.Pessimistic, (context, timeSpan, task) =>
 			{
 				task.ContinueWith(innerTask =>
 				{
@@ -130,7 +132,7 @@ namespace Api.Services.Polly
 
 		private PollyService RetryPolicy<TException>(int retryCount) where TException : Exception
 		{
-			var retryPolicy = Policy
+			AsyncRetryPolicy retryPolicy = Policy
 			.Handle<TException>()
 			.RetryAsync(retryCount,
 			(exception, retryAttempt, context) =>
@@ -144,7 +146,7 @@ namespace Api.Services.Polly
 
 		private PollyService RetryForEverPolicy<TException>() where TException : Exception
 		{
-			var retryForEverPolicy = Policy
+			AsyncRetryPolicy retryForEverPolicy = Policy
 				.Handle<TException>(ex =>
 				{
 					Logger.LogError(ex, ex.Message);
@@ -177,13 +179,13 @@ namespace Api.Services.Polly
 		{
 			if (Policies.Count == 1)
 			{
-				var r = await Policies[0].ExecuteAsync(() => onRetry(null));
+				TResult r = await Policies[0].ExecuteAsync(() => onRetry(null));
 				Policies.Clear();
 				return r;
 			}
 
-			var policyWrap = Policy.WrapAsync(Policies.ToArray());
-			var res = await policyWrap.ExecuteAsync((context) => onRetry(context), contextData);
+			AsyncPolicyWrap policyWrap = Policy.WrapAsync(Policies.ToArray());
+			TResult res = await policyWrap.ExecuteAsync((context) => onRetry(context), contextData);
 
 			Policies.Clear();
 
@@ -194,12 +196,12 @@ namespace Api.Services.Polly
 		{
 			if (Policies.Count == 1)
 			{
-				var r = await Policies[0].ExecuteAndCaptureAsync(() => onRetry(null));
+				PolicyResult<TResult> r = await Policies[0].ExecuteAndCaptureAsync(() => onRetry(null));
 				Policies.Clear();
 				return r;
 			}
 
-			var policyWrap = Policy.WrapAsync(Policies.ToArray());
+			AsyncPolicyWrap policyWrap = Policy.WrapAsync(Policies.ToArray());
 			PolicyResult<TResult> res;
 			if (contextData != null)
 			{
@@ -217,7 +219,7 @@ namespace Api.Services.Polly
 
 		private async Task SendEmail(Exception exception, TimeSpan timeSpan, int retryAttempt)
 		{
-			var sb = new StringBuilder();
+			StringBuilder sb = new StringBuilder();
 			sb.AppendLine("<h3><strong> Too many retries have failed! </strong></h3>");
 			sb.AppendLine($"Current Retry: [{retryAttempt}]<br/>");
 			sb.AppendLine($"Retrying Time: [{timeSpan.TotalMinutes}]<br/>");

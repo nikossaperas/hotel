@@ -1,0 +1,195 @@
+﻿<RelativeLayout
+     android:id="@+id/meal_request_basket_relative_content"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="@color/colorBackground"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:id="@+id/meal_request_basket_scroll_view"
+        android:layout_above ="@+id/meal_request_basket_submit_meal_request_button"
+        android:background="@color/colorBackground"
+        android:layout_alignParentTop = "true"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="vertical"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <android.support.constraint.ConstraintLayout
+                android:id="@+id/meal_request_basket_constraint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/colorBackground">
+
+                <TextView
+                    android:id="@+id/meal_request_basket_meal_location_textview"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="You will have your meal"
+                    android:layout_marginTop="5dp"
+                    android:textAlignment="center"
+                    android:gravity="center_horizontal"
+                    android:textColor="@color/colorPrimaryDark"
+                    android:fontFamily="@font/laila"
+                    android:textStyle="bold"
+                    android:singleLine="true"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"/>
+
+                <RadioGroup
+                    android:id="@+id/meal_request_basket_radio_group"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginLeft="5dp"
+                    android:layout_marginRight="5dp"
+                    android:padding="5dp"
+                    android:background="@color/colorBackground"
+                    android:gravity="center_horizontal"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/meal_request_basket_meal_location_textview">
+                  
+                    <RadioButton
+                        android:id="@+id/meal_request_basket_restaurant_checkbox"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:text="At the Restaurant"/>
+
+                    <RadioButton
+                      android:id="@+id/meal_request_basket_dummy_checkbox"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:visibility="invisible"
+                      android:text=""/>
+
+                    <RadioButton
+                        android:id="@+id/meal_request_basket_room_checkbox"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="On my Room"/>
+                </RadioGroup>
+
+                <View
+                    android:id="@+id/meal_request_basket_top_horizontal_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="5dp"
+                    app:layout_constraintTop_toBottomOf="@+id/meal_request_basket_radio_group"
+                    android:background="@color/colorPrimaryLight"/>
+
+                <TextView
+                    android:id="@+id/meal_request_basket_order_textview"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Your Order"
+                    android:layout_marginTop="5dp"
+                    android:textAlignment="center"
+                    android:gravity="center_horizontal"
+                    android:textColor="@color/colorPrimaryDark"
+                    android:fontFamily="@font/laila"
+                    android:textStyle="bold"
+                    android:singleLine="true"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/meal_request_basket_top_horizontal_view"/>
+
+                <android.support.v7.widget.RecyclerView
+                    android:id="@+id/meal_request_basket_recyclerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/meal_request_basket_order_textview"/>
+
+                <TextView
+                  android:id="@+id/meal_request_basket_total_textview"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="15dp"
+                  android:layout_marginRight="20dp"
+                  android:textColor="@color/colorPrimaryDark"
+                  android:fontFamily="@font/laila"
+                  android:textStyle="bold"
+                  android:singleLine="true"
+                  app:layout_constraintEnd_toEndOf="parent"
+                  app:layout_constraintTop_toBottomOf="@+id/meal_request_basket_recyclerView"/>
+
+                <View
+                    android:id="@+id/meal_request_basket_bottom_line_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="15dp"
+                    android:background="@color/colorPrimaryLight"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/meal_request_basket_total_textview"/>
+
+                <android.support.design.widget.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:theme="@style/TextInputLayoutAppearance"
+                    android:layout_marginTop="15dp"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginRight="10dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/meal_request_basket_bottom_line_view">
+
+                    <android.support.design.widget.TextInputEditText
+                        android:id="@+id/meal_request_basket_notes_edit_text"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Add your order notes" />
+
+                </android.support.design.widget.TextInputLayout>
+
+            </android.support.constraint.ConstraintLayout >
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <Button
+        android:id="@+id/meal_request_basket_submit_meal_request_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginRight="32dp"
+        android:layout_marginLeft="32dp"
+        android:padding="15dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="6dp"
+        android:layout_gravity="bottom"
+        android:layout_alignParentBottom="true"
+        android:background="@drawable/button_ripple"
+        android:textColor="@android:color/white"
+        android:textStyle="bold"
+        android:text="Send Meal Request">
+    </Button>
+
+  <ProgressBar
+    android:id="@+id/meal_request_basket_submit_request_progress"
+    style="?android:attr/progressBarStyleSmall"
+    android:theme="@style/AppTheme.WhiteAccent"
+    android:layout_width="45dp"
+    android:layout_height="0dp"            
+    android:padding="5dp"
+    android:visibility="gone"   
+    android:elevation="10dp"
+    app:elevation="10dp"
+    android:layout_alignBottom="@+id/meal_request_basket_submit_meal_request_button"
+    android:layout_alignEnd="@+id/meal_request_basket_submit_meal_request_button"
+    android:layout_alignStart="@+id/meal_request_basket_submit_meal_request_button"
+    android:layout_alignTop="@+id/meal_request_basket_submit_meal_request_button"/>
+
+</RelativeLayout>

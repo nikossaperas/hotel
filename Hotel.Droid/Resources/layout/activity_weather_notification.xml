@@ -1,0 +1,98 @@
+<ScrollView   	        
+    android:id="@+id/scrollview_activity_weather_notification"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:scrollbars="vertical"
+    android:fillViewport="true"
+    android:background="@color/colorBackground">
+
+    <android.support.constraint.ConstraintLayout 
+      android:id="@+id/constraint_layout_activity_weather_notification_map"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:padding="8dp">
+
+      <android.support.v7.widget.CardView
+        android:id="@+id/cardview_activity_weather_notification_map"				
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintDimensionRatio="H,4:3"
+        android:layout_weight="1"
+        app:cardElevation="4dp"
+        app:cardCornerRadius="4dp"  
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"									
+        app:layout_constraintTop_toTopOf="parent">
+
+       <!-- <FrameLayout		
+          android:id="@+id/frameLayout_activity_weather_notification_map_container"
+          android:layout_width="match_parent"
+          android:layout_height="match_parent"
+          android:layout_margin="0dp"
+          android:padding="0dp"
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintEnd_toEndOf="parent"									
+          app:layout_constraintTop_toTopOf="parent"
+          app:layout_constraintBottom_toBottomOf="parent"/>-->
+
+       <fragment		
+         android:id="@+id/activity_weather_notification_map_container"
+         android:layout_width="match_parent"
+         android:layout_height="wrap_content"
+         app:layout_constraintDimensionRatio="H,4:3"
+         android:layout_margin="0dp"
+         android:padding="0dp"
+         android:name="Hotel.Droid.CustomViews.CustomMapFragment"
+         app:layout_constraintStart_toStartOf="parent"
+         app:layout_constraintEnd_toEndOf="parent"									
+         app:layout_constraintTop_toTopOf="parent"
+         app:layout_constraintBottom_toBottomOf="parent"/>
+
+      </android.support.v7.widget.CardView>	
+
+      <TextView
+        android:id="@+id/textview_activity_weather_notification_message"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/colorPrimary"
+        android:textSize="16sp"
+        android:gravity="center"
+        android:layout_marginTop="12dp"
+        android:fontFamily="@font/laila"
+        android:singleLine="false"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/cardview_activity_weather_notification_map"/>
+
+      <TextView
+        android:id="@+id/textview_activity_weather_notification_temperatures_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/colorPrimary"
+        android:textSize="16sp"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:textStyle="bold"
+        android:text="Week Temperatures"
+        android:fontFamily="@font/laila"
+        android:singleLine="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textview_activity_weather_notification_message"/>
+        
+      <android.support.constraint.ConstraintLayout 
+        android:id="@+id/constraintlayout_activity_weather_week_temperature"
+        android:layout_width="match_parent"
+        android:layout_height="250dp"
+        android:layout_marginTop="4dp"
+        android:background="@color/colorBackground"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textview_activity_weather_notification_temperatures_title"/> 
+
+    </android.support.constraint.ConstraintLayout>		
+
+  </ScrollView>
