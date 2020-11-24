@@ -67,7 +67,7 @@ namespace Api.Services.Reservations
 
 					_ = Task.Run(async () =>
 					{
-						await this.MailerService.Send($"{Constants.HotelName} - Services Reservation Code",htmlQRCode,Utils.ApplicationMailerFrom,reservationRequest.EMail);
+						await this.MailerService.Send($"{Constants.HotelName} - Services Reservation Code",htmlQRCode,Constants.ApplicationMailerFrom,reservationRequest.EMail);
 					});
 				}
 

@@ -9,6 +9,7 @@ using Microsoft.Extensions.Options;
 using Api.Configuration;
 using System.Text;
 using Api.Interfaces;
+using Framework.Common;
 using Framework.Helpers;
 using Polly.Retry;
 using Polly.Wrap;
@@ -226,7 +227,7 @@ namespace Api.Services.Polly
 			sb.AppendLine($"Exception Type: [{exception.GetType()}]<br/>");
 			sb.AppendLine($"DateTime: [{DateTime.UtcNow}] <br/>");
 
-			await this.MailerService.Send(nameof(PollyService), sb.ToString(), Utils.ApplicationMailerFrom, Utils.ApplicationMailerFrom);
+			await this.MailerService.Send(nameof(PollyService), sb.ToString(), Constants.ApplicationMailerFrom, Constants.ApplicationMailerFrom);
 		}
 	}
 }
