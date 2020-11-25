@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using System;
+using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Drawing.Imaging;
@@ -27,15 +28,18 @@ namespace Api.Services.Reservations
 		private IKeyGenerator KeyGenerator { get; set; }
 		private IWebHostEnvironment WebHostEnvironment { get; set; }
 		private IMailerService MailerService { get; set; }
+		private IPMSService PMSService { get; set; } 
+
 		private ApiConfiguration ApiConfiguration { get; set; }
 
-		public ReservationService(IOptionsSnapshot<ApiConfiguration> configuration,IMailerService mailerService, IWebHostEnvironment webHostEnvironment, ILogger<ReservationService> logger, IKeyGenerator keyGenerator)
+		public ReservationService(IOptionsSnapshot<ApiConfiguration> configuration,IMailerService mailerService,IPMSService pmsService, IWebHostEnvironment webHostEnvironment, ILogger<ReservationService> logger, IKeyGenerator keyGenerator)
 		{
 			this.Logger = logger;
 			this.KeyGenerator = keyGenerator;
 			this.MailerService = mailerService;
 			this.WebHostEnvironment = webHostEnvironment;
 			this.ApiConfiguration = configuration.Value;
+			this.PMSService = pmsService;
 		}
 
 		public async Task<CreateReservationResponse> GetReservationCode(CreateReservationRequest reservationRequest)
@@ -76,6 +80,64 @@ namespace Api.Services.Reservations
 			catch (Exception ex)
 			{
 				this.Logger.LogError(ex, ex.Message);
+				throw;
+			}
+		}
+
+		public async Task<Dictionary<string, bool>> CreateReservations(List<Reservation> reservations)
+		{
+			Dictionary<string,bool> createReservationResults = new Dictionary<string, bool>();
+			try
+			{	
+				foreach (var reservation in reservations)
+				{
+					try
+					{ 
+						Reservation existingReservation = await GetReservation(reservation.ReservationCode);
+						
+						if(existingReservation!=null)
+							continue;
+
+						GenerateQRCode(reservation.ReservationCode);
+						await AddReservationCode(reservation);
+					
+						if (!string.IsNullOrEmpty(reservation.EMail))
+						{
+							string htmlQRCode = $"<html><head></head><body style='width: 100%; text-align: center'><p style='color: black'>Your Reservation Code for using our services is:{reservation.ReservationCode}.<br/> Alternatively you can scan the QR code below.</p><br/><img src ='/Images/QRCodes/{reservation.ReservationCode}.png' alt = '" + Constants.HotelName  + "' width = '35%' height = '35%'></body></html>";
+							await this.MailerService.Send($"{Constants.HotelName} - Services Reservation Code",htmlQRCode,Constants.ApplicationMailerFrom,reservation.EMail);
+						}
+
+						createReservationResults.Add(reservation.ReservationCode,true);
+					}
+					catch (Exception ex)
+					{
+						this.Logger.LogError(ex,ex.Message);
+						createReservationResults.Add(reservation.ReservationCode,false);
+					}
+				}
+				
+				return createReservationResults;
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+				throw;
+			}
+		}
+
+		public async Task CreatePMSReservations()
+		{
+			try
+			{
+				List<Reservation> pmsReservations = await this.PMSService.GetReservations(Utils.GetCurrentLocalDateTime().Date);
+				if (pmsReservations != null && pmsReservations.Any())
+				{
+					await CreateReservations(pmsReservations);
+				}
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex,ex.Message);
 				throw;
 			}
 		}
@@ -131,6 +193,14 @@ namespace Api.Services.Reservations
 
 		private void GenerateQRCode(string reservationId)
 		{
+			string contentRootPath = this.WebHostEnvironment.ContentRootPath;
+			string pathToQRCodes = contentRootPath + "\\Images\\QRCodes";
+			string QRCodesfilepath = pathToQRCodes + $"\\{reservationId}.png";
+
+			//TODO:TEST THIS!
+			if (File.Exists(QRCodesfilepath))
+				return;
+
 			QrCodeEncodingOptions options = new QrCodeEncodingOptions
 			{
 				DisableECI = true,
@@ -163,10 +233,6 @@ namespace Api.Services.Reservations
 					// save to stream as PNG
 					bitmap.Save(ms, ImageFormat.Png);
 
-					string contentRootPath = this.WebHostEnvironment.ContentRootPath;
-					string pathToQRCodes = contentRootPath + "\\Images\\QRCodes";
-
-					string QRCodesfilepath = pathToQRCodes + $"\\{reservationId}.png";
 					bitmap.Save(QRCodesfilepath, ImageFormat.Png);
 				}
 			}
@@ -190,7 +256,7 @@ namespace Api.Services.Reservations
 				CheckinDate = reservation.CheckInDate.ToString(Utils.DateFormatString),
 				CheckoutDate = reservation.CheckOutDate.ToString(Utils.DateFormatString),
 				Email = reservation.EMail,
-				RoomNumber = reservation.RoomNumber.ToString()
+				RoomNumber = reservation.RoomNumber
 			};
 
 			return authorizationModel;

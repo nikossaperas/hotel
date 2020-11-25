@@ -17,7 +17,7 @@ namespace Framework.Models
 
 		public string EMail { get; set; }
 
-		public int RoomNumber { get; set; }
+		public string RoomNumber { get; set; }
 	}
 
 	public class CreateReservationResponse

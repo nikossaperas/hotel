@@ -20,6 +20,7 @@ using Api.Services.Quartz;
 using Api.Services.Reservations;
 using Api.Services.Stripe;
 using Api.Services.Weather;
+using Api.Services.PMS;
 using Autofac;
 using Framework.Models;
 using Framework.Models.Administration.ReceptionResponse;
@@ -52,6 +53,7 @@ namespace Api
 			builder.RegisterType<FirebaseRestClientService>().As<IFirebaseRestClientService>().InstancePerDependency();
 			builder.RegisterType<MailerService>().As<IMailerService>().InstancePerDependency();
 			builder.RegisterType<NotificationsService>().As<INotificationsService>().InstancePerDependency();
+			builder.RegisterType<ProtelPMSServiceService>().As<IPMSService>().InstancePerDependency();
 
 			builder.RegisterType<BookService>().As<IBookService>().InstancePerLifetimeScope();
 			builder.RegisterType<ImageService>().As<IImageService>().InstancePerLifetimeScope();
@@ -61,7 +63,7 @@ namespace Api
 			builder.RegisterType<StripeService>().As<IStripeService>().InstancePerLifetimeScope();
 			builder.RegisterType<MealMenuService>().As<IMealMenuService>().InstancePerLifetimeScope();
 			builder.RegisterType<HotelServices>().As<IHotelServices>().InstancePerLifetimeScope();
-			builder.RegisterType<IdentityService>().As<IIdentityService>().InstancePerLifetimeScope();			
+			builder.RegisterType<IdentityService>().As<IIdentityService>().InstancePerLifetimeScope();
 		}
 	}
 }
