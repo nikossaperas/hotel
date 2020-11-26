@@ -1,5 +1,5 @@
-using CoreLocation;
-using IlianthosHouses.Helpers;
+﻿using CoreLocation;
+using Hotel.iOS.Helpers;
 using Microsoft.AppCenter.Crashes;
 using System;
 using System.Linq;
@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 using UIKit;
 using Xamarin.Essentials;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class ServicesViewController : AbstractViewController
     {

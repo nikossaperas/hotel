@@ -1,18 +1,18 @@
-using Foundation;
+﻿using Foundation;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using CoreGraphics;
 using UIKit;
-using IlianthosHouses.Helpers;
-using IlianthosHouses.Models;
+using Hotel.iOS.Helpers;
+using Hotel.iOS.Models;
 using ObjCRuntime;
 using FFImageLoading;
 using System.Reactive.Linq;
 using System.Threading;
 using System.Reactive.Concurrency;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class CarouselUITableViewCell : AbstractTableViewCell
     {

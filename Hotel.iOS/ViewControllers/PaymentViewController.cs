@@ -1,7 +1,7 @@
-using CoreGraphics;
+﻿using CoreGraphics;
 using Firebase.Database;
-using IlianthosHouses.Helpers;
-using IlianthosHouses.Models;
+using Hotel.iOS.Helpers;
+using Hotel.iOS.Models;
 using Microsoft.AppCenter;
 using Microsoft.AppCenter.Crashes;
 using Stripe;
@@ -15,9 +15,9 @@ using System.Threading.Tasks;
 using TTGSnackBar;
 using UIKit;
 using Xamarin.Essentials;
-using static IlianthosHouses.Helpers.Enums;
+using static Hotel.iOS.Helpers.Enums;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
 	public partial class PaymentViewController : AbstractViewController
 	{

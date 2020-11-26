@@ -1,16 +1,16 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Linq;
 using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using System.Threading;
 using Foundation;
-using IlianthosHouses.CustomViews;
-using IlianthosHouses.Helpers;
-using IlianthosHouses.Models;
+using Hotel.iOS.CustomViews;
+using Hotel.iOS.Helpers;
+using Hotel.iOS.Models;
 using UIKit;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class HomeViewController : AbstractViewController
     {

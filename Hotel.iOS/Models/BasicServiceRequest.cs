@@ -1,12 +1,12 @@
 ﻿using System;
 using Firebase.Database;
 using Foundation;
-using IlianthosHouses.Helpers;
+using Hotel.iOS.Helpers;
 using System.Collections.Generic;
 using System.Linq;
-using static IlianthosHouses.Helpers.Enums;
+using static Hotel.iOS.Helpers.Enums;
 
-namespace IlianthosHouses.Models
+namespace Hotel.iOS.Models
 {
     public class BasicServiceRequest : IRequestModel
     {

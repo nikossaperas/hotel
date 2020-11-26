@@ -1,15 +1,15 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Foundation;
-using IlianthosHouses.Helpers;
-using IlianthosHouses.Models;
+using Hotel.iOS.Helpers;
+using Hotel.iOS.Models;
 using Microsoft.AppCenter.Crashes;
 using UIKit;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class InformationItemsViewController : AbstractViewController
     {

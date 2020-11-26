@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
@@ -8,8 +8,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using CoreLocation;
 using Foundation;
-using IlianthosHouses.Helpers;
-using IlianthosHouses.Models;
+using Hotel.iOS.Helpers;
+using Hotel.iOS.Models;
 using Microsoft.AppCenter;
 using Microsoft.AppCenter.Crashes;
 using UIKit;
@@ -17,7 +17,7 @@ using Xamarin.Essentials;
 using ZXing.Mobile;
 using CoreGraphics;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class AccountViewController : UIViewController, IAccountViewController
     {

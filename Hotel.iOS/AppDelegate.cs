@@ -4,7 +4,7 @@ using UIKit;
 using Microsoft.AppCenter.Analytics;
 using Microsoft.AppCenter.Crashes;
 using Microsoft.AppCenter;
-using IlianthosHouses.Helpers;
+using Hotel.iOS.Helpers;
 using Unity;
 using Unity.Lifetime;
 using FFImageLoading;
@@ -15,9 +15,9 @@ using Plugin.Geolocator;
 using WindowsAzure.Messaging;
 using UserNotifications;
 using TTGSnackBar;
-using IlianthosHouses.Models;
+using Hotel.iOS.Models;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     // The UIApplicationDelegate for the application. This class is responsible for launching the
     // User Interface of the application, as well as listening (and optionally responding) to application events from iOS.

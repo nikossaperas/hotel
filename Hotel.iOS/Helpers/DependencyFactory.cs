@@ -1,6 +1,6 @@
 ﻿using Unity;
 
-namespace IlianthosHouses.Helpers
+namespace Hotel.iOS.Helpers
 {
     public static class DependencyFactory
     {

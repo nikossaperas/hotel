@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace IlianthosHouses.Helpers
+namespace Hotel.iOS.Helpers
 {
     public interface IStaticDataHolder
     {

@@ -6,13 +6,13 @@ using System.Threading;
 using System.Threading.Tasks;
 using Firebase.Database;
 using Foundation;
-using IlianthosHouses.Helpers;
-using IlianthosHouses.Models;
+using Hotel.iOS.Helpers;
+using Hotel.iOS.Models;
 using Microsoft.AppCenter.Crashes;
 using UIKit;
 using Xamarin.Essentials;
 
-namespace IlianthosHouses.ViewControllers
+namespace Hotel.iOS.ViewControllers
 {
     public abstract class ServicesAbstractViewController : AbstractViewController
     {

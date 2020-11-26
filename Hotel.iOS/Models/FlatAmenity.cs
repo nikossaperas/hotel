@@ -6,7 +6,7 @@ using System.Text;
 using Foundation;
 using UIKit;
 
-namespace IlianthosHouses.Models
+namespace Hotel.iOS.Models
 {
 	public enum FlatAmenityType
 	{

@@ -1,6 +1,6 @@
-﻿using IlianthosHouses.Helpers;
+﻿using Hotel.iOS.Helpers;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
 	public interface IDisposableViewController
 	{

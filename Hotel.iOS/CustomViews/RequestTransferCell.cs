@@ -1,9 +1,9 @@
-using Foundation;
+﻿using Foundation;
 using System;
 using UIKit;
 using ObjCRuntime;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class RequestTransferCell : UIView
     {

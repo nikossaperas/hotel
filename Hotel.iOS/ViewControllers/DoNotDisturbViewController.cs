@@ -1,9 +1,9 @@
-using System;
-using IlianthosHouses.Helpers;
-using IlianthosHouses.ViewControllers;
+﻿using System;
+using Hotel.iOS.Helpers;
+using Hotel.iOS.ViewControllers;
 using UIKit;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class DoNotDisturbViewController : ServicesAbstractViewController
     {

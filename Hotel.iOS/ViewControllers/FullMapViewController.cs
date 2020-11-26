@@ -1,10 +1,10 @@
-using System;
+﻿using System;
 using CoreLocation;
-using IlianthosHouses.Helpers;
+using Hotel.iOS.Helpers;
 using MapKit;
 using UIKit;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class FullMapViewController : AbstractViewController
     {

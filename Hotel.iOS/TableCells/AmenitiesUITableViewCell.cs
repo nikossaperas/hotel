@@ -1,11 +1,11 @@
-using System;
+﻿using System;
 using UIKit;
-using IlianthosHouses.Models;
+using Hotel.iOS.Models;
 using System.Linq;
 using System.Collections.Generic;
-using IlianthosHouses.Helpers;
+using Hotel.iOS.Helpers;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class AmenitiesUITableViewCell : UITableViewCell
     {

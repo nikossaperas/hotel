@@ -1,10 +1,10 @@
-using Foundation;
+﻿using Foundation;
 using System;
 using UIKit;
-using IlianthosHouses.Models;
-using IlianthosHouses.Helpers;
+using Hotel.iOS.Models;
+using Hotel.iOS.Helpers;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class HouseDescriptionUITableViewCell : UITableViewCell
     {

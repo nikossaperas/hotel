@@ -1,9 +1,9 @@
-using System;
+﻿using System;
 using UIKit;
 using System.Linq;
-using IlianthosHouses.Helpers;
+using Hotel.iOS.Helpers;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
 	public partial class MainController : UITabBarController
 	{

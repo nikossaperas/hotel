@@ -1,11 +1,11 @@
-using IlianthosHouses.Helpers;
+﻿using Hotel.iOS.Helpers;
 using System;
 using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using System.Threading;
 using UIKit;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class NotesViewController : UIViewController, IDisposableViewController
     {

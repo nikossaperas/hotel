@@ -1,4 +1,4 @@
-﻿namespace IlianthosHouses.Helpers
+﻿namespace Hotel.iOS.Helpers
 {
     public static class ServicesProvider
     {

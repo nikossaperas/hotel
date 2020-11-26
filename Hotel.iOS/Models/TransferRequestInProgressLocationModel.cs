@@ -1,7 +1,7 @@
 ﻿using System;
 using Xamarin.Essentials;
 
-namespace IlianthosHouses.Models
+namespace Hotel.iOS.Models
 {
 	public class TransferRequestInProgressLocationModel
 	{

@@ -1,12 +1,12 @@
-using CoreAnimation;
+﻿using CoreAnimation;
 using CoreGraphics;
 using FFImageLoading;
-using IlianthosHouses.Helpers;
-using IlianthosHouses.Models;
+using Hotel.iOS.Helpers;
+using Hotel.iOS.Models;
 using System;
 using UIKit;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class InfoItemUITableViewCell : UITableViewCell
     {

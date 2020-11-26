@@ -6,7 +6,7 @@ using MapKit;
 using UIKit;
 using Xamarin.Essentials;
 
-namespace IlianthosHouses.Helpers
+namespace Hotel.iOS.Helpers
 {
 	public class MapPinDelegate : MKMapViewDelegate
 	{

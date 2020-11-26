@@ -1,6 +1,6 @@
-using System;
+﻿using System;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class BreakfastInBedViewController : AbstractViewController
     {

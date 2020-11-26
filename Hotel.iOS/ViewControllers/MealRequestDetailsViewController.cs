@@ -1,15 +1,15 @@
-using Foundation;
+﻿using Foundation;
 using System;
 using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using System.Threading;
 using UIKit;
-using IlianthosHouses.Helpers;
-using IlianthosHouses.Models;
+using Hotel.iOS.Helpers;
+using Hotel.iOS.Models;
 using System.Linq;
 using System.Collections.Generic;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class MealRequestDetailsViewController : UIViewController, IDisposableViewController
     {        

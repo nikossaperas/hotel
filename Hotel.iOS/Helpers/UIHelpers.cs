@@ -2,10 +2,10 @@
 using System.Globalization;
 using CoreGraphics;
 using Foundation;
-using IlianthosHouses.Models;
+using Hotel.iOS.Models;
 using UIKit;
 
-namespace IlianthosHouses.Helpers
+namespace Hotel.iOS.Helpers
 {
     public static class UIHelpers
     {
