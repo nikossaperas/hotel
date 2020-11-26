@@ -8,8 +8,6 @@ namespace Framework.Helpers
 {
 	public static class Utils
 	{
-		
-
 		public static string DateFormatString = "dd/MM/yyyy";
 
 		public static string GetPlatformSelectorPath(string reservationId)
