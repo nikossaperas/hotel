@@ -1,6 +1,6 @@
-using CoreGraphics;
+﻿using CoreGraphics;
 using CoreLocation;
-using IlianthosHouses.Helpers;
+using Hotel.iOS.Helpers;
 using MapKit;
 using Microcharts;
 using Microcharts.iOS;
@@ -11,7 +11,7 @@ using System.Globalization;
 using System.Linq;
 using UIKit;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class WhetherNotificationUIViewController : AbstractViewController
     {

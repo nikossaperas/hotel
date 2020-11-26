@@ -1,8 +1,8 @@
-using IlianthosHouses.Helpers;
+﻿using Hotel.iOS.Helpers;
 using System;
 using UIKit;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
 	public partial class ThingsToDoItemSimpleUITableViewCell : UITableViewCell
 	{

@@ -9,7 +9,7 @@ using Foundation;
 using Microsoft.AppCenter.Crashes;
 using Xamarin.Essentials;
 
-namespace IlianthosHouses.Helpers
+namespace Hotel.iOS.Helpers
 {
     public static class Utils
     {

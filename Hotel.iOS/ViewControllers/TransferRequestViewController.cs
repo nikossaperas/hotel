@@ -1,4 +1,4 @@
-using Foundation;
+﻿using Foundation;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,22 +7,22 @@ using System.Threading;
 using System.Threading.Tasks;
 using CoreGraphics;
 using CoreLocation;
-using IlianthosHouses.Helpers;
+using Hotel.iOS.Helpers;
 using MapKit;
 using Microsoft.AppCenter.Crashes;
 using ObjCRuntime;
 using UIKit;
 using Xamarin.Essentials;
-using Constants = IlianthosHouses.Helpers.Constants;
+using Constants = Hotel.iOS.Helpers.Constants;
 using System.Reactive.Linq;
 using System.Reactive.Concurrency;
 using System.Reactive.Subjects;
 using Airbnb.Lottie;
 using Firebase.Database;
-using IlianthosHouses.Models;
+using Hotel.iOS.Models;
 
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class TransferRequestViewController : AbstractViewController
     {

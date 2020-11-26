@@ -1,12 +1,12 @@
-using Foundation;
-using IlianthosHouses.Helpers;
-using IlianthosHouses.ViewControllers;
+﻿using Foundation;
+using Hotel.iOS.Helpers;
+using Hotel.iOS.ViewControllers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using UIKit;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class AmenitiesRequestViewController : ServicesAbstractViewController
     {

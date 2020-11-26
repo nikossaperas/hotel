@@ -4,9 +4,9 @@ using System.Globalization;
 using System.Linq;
 using System.Reactive.Linq;
 using System.Reactive.Subjects;
-using IlianthosHouses.Models;
+using Hotel.iOS.Models;
 
-namespace IlianthosHouses.Helpers
+namespace Hotel.iOS.Helpers
 {
     public interface IMealRequestBasket
     {

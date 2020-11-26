@@ -1,7 +1,7 @@
-using System;
+﻿using System;
 using UIKit;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class CheckBoxUITableViewCell : UITableViewCell
     {

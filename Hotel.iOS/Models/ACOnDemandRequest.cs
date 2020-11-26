@@ -1,5 +1,4 @@
-﻿using System;
-namespace IlianthosHouses.Models
+﻿namespace Hotel.iOS.Models
 {
     public class ACOnDemandRequest : BasicServiceRequest
     {

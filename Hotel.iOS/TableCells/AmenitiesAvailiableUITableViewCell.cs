@@ -1,8 +1,8 @@
-using Foundation;
+﻿using Foundation;
 using System;
 using UIKit;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class AmenitiesAvailiableUITableViewCell : UITableViewCell
     {

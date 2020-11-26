@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using Firebase.Database;
 using Foundation;
-using IlianthosHouses.Helpers;
+using Hotel.iOS.Helpers;
 using Xamarin.Essentials;
 
-namespace IlianthosHouses.Models
+namespace Hotel.iOS.Models
 {
     public interface IRequestModel
     {

@@ -1,9 +1,9 @@
-using IlianthosHouses.Helpers;
-using IlianthosHouses.Models;
+﻿using Hotel.iOS.Helpers;
+using Hotel.iOS.Models;
 using System;
 using UIKit;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class MenuItemUITableViewCell : UITableViewCell
     {

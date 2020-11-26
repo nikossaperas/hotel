@@ -1,8 +1,8 @@
-using Firebase.Database;
+﻿using Firebase.Database;
 using Foundation;
-using IlianthosHouses.CustomViews;
-using IlianthosHouses.Helpers;
-using IlianthosHouses.Models;
+using Hotel.iOS.CustomViews;
+using Hotel.iOS.Helpers;
+using Hotel.iOS.Models;
 using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
 using System;
@@ -15,7 +15,7 @@ using System.Threading.Tasks;
 using TTGSnackBar;
 using UIKit;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class MealRequestViewController : AbstractViewController
     {

@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Reflection;
 
-namespace IlianthosHouses.Helpers
+namespace Hotel.iOS.Helpers
 {
 	public class Enums
 	{

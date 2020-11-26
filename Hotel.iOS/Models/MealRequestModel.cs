@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using Firebase.Database;
 using Foundation;
-using IlianthosHouses.Helpers;
-using static IlianthosHouses.Helpers.Enums;
+using Hotel.iOS.Helpers;
+using static Hotel.iOS.Helpers.Enums;
 
-namespace IlianthosHouses.Models
+namespace Hotel.iOS.Models
 {
     public class MealRequestModel : IRequestModel
 	{

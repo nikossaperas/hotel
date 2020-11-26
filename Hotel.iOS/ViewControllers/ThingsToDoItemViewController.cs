@@ -1,12 +1,12 @@
-using Foundation;
-using IlianthosHouses.CustomViews;
-using IlianthosHouses.Helpers;
+﻿using Foundation;
+using Hotel.iOS.CustomViews;
+using Hotel.iOS.Helpers;
 using System;
 using System.Drawing;
 using System.Linq;
 using UIKit;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class ThingsToDoItemViewController : UIViewController
     {

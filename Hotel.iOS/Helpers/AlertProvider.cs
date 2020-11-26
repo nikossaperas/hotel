@@ -5,7 +5,7 @@ using System.Reactive.Subjects;
 using System.Threading;
 using UIKit;
 
-namespace IlianthosHouses.Helpers
+namespace Hotel.iOS.Helpers
 {
     public class AlertProvider: IAlertProvider        
     {

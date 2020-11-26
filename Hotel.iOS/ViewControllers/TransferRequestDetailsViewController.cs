@@ -1,8 +1,8 @@
-using CoreGraphics;
+﻿using CoreGraphics;
 using CoreLocation;
 using Foundation;
-using IlianthosHouses.Helpers;
-using IlianthosHouses.Models;
+using Hotel.iOS.Helpers;
+using Hotel.iOS.Models;
 using MapKit;
 using System;
 using System.Linq;
@@ -12,7 +12,7 @@ using System.Threading;
 using UIKit;
 using Xamarin.Essentials;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class TransferRequestDetailsViewController : UIViewController
     {

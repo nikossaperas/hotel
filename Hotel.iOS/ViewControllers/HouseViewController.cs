@@ -1,12 +1,12 @@
-using Foundation;
+﻿using Foundation;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using UIKit;
-using IlianthosHouses.Helpers;
-using IlianthosHouses.Models;
+using Hotel.iOS.Helpers;
+using Hotel.iOS.Models;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class HouseViewController : AbstractViewController
     {

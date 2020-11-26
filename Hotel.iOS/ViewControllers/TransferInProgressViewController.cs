@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Globalization;
 using System.Reactive.Concurrency;
 using System.Reactive.Linq;
@@ -9,8 +9,8 @@ using CoreGraphics;
 using CoreLocation;
 using Firebase.Database;
 using Foundation;
-using IlianthosHouses.Helpers;
-using IlianthosHouses.Models;
+using Hotel.iOS.Helpers;
+using Hotel.iOS.Models;
 using MapKit;
 using Microsoft.AppCenter.Crashes;
 using Plugin.Geolocator;
@@ -19,7 +19,7 @@ using TTGSnackBar;
 using UIKit;
 using Xamarin.Essentials;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
 	public partial class TransferInProgressViewController : AbstractViewController
 	{

@@ -9,7 +9,7 @@ using System;
 using System.CodeDom.Compiler;
 using UIKit;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     [Register("AbstractViewController")]
     partial class AbstractViewController

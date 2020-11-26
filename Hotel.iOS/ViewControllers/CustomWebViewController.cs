@@ -1,9 +1,9 @@
-using Foundation;
-using IlianthosHouses.Helpers;
+﻿using Foundation;
+using Hotel.iOS.Helpers;
 using System;
 using UIKit;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class CustomWebViewController : UIViewController, IDisposableViewController
     {

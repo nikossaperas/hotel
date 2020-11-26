@@ -1,12 +1,12 @@
-using System;
+﻿using System;
 using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using System.Threading;
 using UIKit;
 using System.Linq;
-using IlianthosHouses.Helpers;
+using Hotel.iOS.Helpers;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class MykonosPopoverMenuViewController : UIViewController, IDisposableViewController
     {

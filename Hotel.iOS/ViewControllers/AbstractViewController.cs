@@ -5,10 +5,10 @@ using System.Reactive.Linq;
 using UIKit;
 using Xamarin.Essentials;
 using System.Threading;
-using IlianthosHouses.Helpers;
-using IlianthosHouses.Models;
+using Hotel.iOS.Helpers;
+using Hotel.iOS.Models;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class AbstractViewController : UIViewController,IDisposableViewController
     {

@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace IlianthosHouses.Models
+namespace Hotel.iOS.Models
 {
 	public class GeocodedWaypoint
 	{

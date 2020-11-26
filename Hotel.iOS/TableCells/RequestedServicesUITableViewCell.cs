@@ -1,6 +1,6 @@
-using CoreGraphics;
-using IlianthosHouses.Helpers;
-using IlianthosHouses.Models;
+﻿using CoreGraphics;
+using Hotel.iOS.Helpers;
+using Hotel.iOS.Models;
 using System;
 using UIKit;
 using System.Reactive;
@@ -9,7 +9,7 @@ using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using Foundation;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class RequestedServicesUITableViewCell : AbstractTableViewCell
     {

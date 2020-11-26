@@ -1,15 +1,15 @@
-using System;
+﻿using System;
 using System.Linq;
 using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using System.Threading;
-using IlianthosHouses.Helpers;
+using Hotel.iOS.Helpers;
 using MapKit;
 using UIKit;
 using Xamarin.Essentials;
 using CoreLocation;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
 	public partial class MapTableViewCell : AbstractTableViewCell
     {

@@ -2,7 +2,7 @@
 using System.Linq;
 using Newtonsoft.Json;
 
-namespace IlianthosHouses.Models
+namespace Hotel.iOS.Models
 {
     public class MealMenu
     {

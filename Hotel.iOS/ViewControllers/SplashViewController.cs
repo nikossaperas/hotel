@@ -1,12 +1,12 @@
-using IlianthosHouses.Helpers;
+﻿using Hotel.iOS.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
-using IlianthosHouses.Models;
+using Hotel.iOS.Models;
 using UIKit;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class SplashViewController : AbstractViewController
     {

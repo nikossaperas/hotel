@@ -1,5 +1,5 @@
-using System;
-using IlianthosHouses.Helpers;
+﻿using System;
+using Hotel.iOS.Helpers;
 using UIKit;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,7 +7,7 @@ using System.Reactive.Linq;
 using System.Reactive.Concurrency;
 using System.Threading;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class ThingsToDoViewController : AbstractViewController, IDisposableViewController
     {

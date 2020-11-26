@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace IlianthosHouses.Models
+namespace Hotel.iOS.Models
 {  
 
     [Serializable]

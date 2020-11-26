@@ -1,13 +1,13 @@
-using System;
+﻿using System;
 using UIKit;
 using System.Linq;
 using System.Collections.Generic;
-using IlianthosHouses.Helpers;
+using Hotel.iOS.Helpers;
 using System.Reactive.Linq;
 using System.Reactive.Concurrency;
 using System.Threading;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class ReservationViewController : AbstractViewController
     {

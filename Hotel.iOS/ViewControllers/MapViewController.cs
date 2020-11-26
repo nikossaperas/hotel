@@ -1,13 +1,13 @@
-using System;
+Ôªøusing System;
 using System.Collections.Generic;
 using CoreGraphics;
 using CoreLocation;
 using Foundation;
-using IlianthosHouses.Helpers;
+using Hotel.iOS.Helpers;
 using MapKit;
 using UIKit;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
     public partial class MapViewController : AbstractViewController
     {
@@ -138,10 +138,10 @@ namespace IlianthosHouses
 	            Coordinate = new CLLocationCoordinate2D(37.445988, 25.329259)
             });
 
-            //Maíereio
+            //MaÊäèreio
             annotations.Add(new MKPointAnnotation()
             {
-	            Title = "Maíereio",
+	            Title = "MaÊäèreio",
 	            Coordinate = new CLLocationCoordinate2D(37.445940, 25.328646)
             });
 
@@ -217,10 +217,10 @@ namespace IlianthosHouses
 	            Coordinate = new CLLocationCoordinate2D(37.445245, 25.328406)
             });
 
-            //Lenaís House Museum
+            //LenaÊäØ House Museum
             annotations.Add(new MKPointAnnotation()
             {
-	            Title = "Lenaís House Museum",
+	            Title = "LenaÊäØ House Museum",
 	            Coordinate = new CLLocationCoordinate2D(37.445320, 25.328513)
             });
 

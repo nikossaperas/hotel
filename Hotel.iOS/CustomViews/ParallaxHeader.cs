@@ -1,9 +1,9 @@
 ﻿using System.Drawing;
 using FFImageLoading;
-using IlianthosHouses.Helpers;
+using Hotel.iOS.Helpers;
 using UIKit;
 
-namespace IlianthosHouses.CustomViews
+namespace Hotel.iOS.CustomViews
 {
     public class ParallaxHeader : UIScrollView
     {

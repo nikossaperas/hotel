@@ -5,7 +5,7 @@ using Firebase.Database;
 using Foundation;
 using UIKit;
 
-namespace IlianthosHouses.Helpers
+namespace Hotel.iOS.Helpers
 {
 	public class FirebaseTransferInProgressService
 	{

@@ -1,7 +1,7 @@
-using IlianthosHouses.Models;
+﻿using Hotel.iOS.Models;
 using System;
 using FFImageLoading;
-using IlianthosHouses.Helpers;
+using Hotel.iOS.Helpers;
 using System.Threading.Tasks;
 using System.Threading;
 using System.Collections.Generic;
@@ -9,7 +9,7 @@ using Microsoft.AppCenter.Crashes;
 using System.Linq;
 using UIKit;
 
-namespace IlianthosHouses
+namespace Hotel.iOS
 {
 	public partial class EventViewController : AbstractViewController
 	{
