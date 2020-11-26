@@ -113,12 +113,16 @@ namespace Api.Configuration
 			ProtelSettings = new ProtelSettings();
 		}
 		public ProtelSettings ProtelSettings { get; set; }
+
+		public bool CreatePMSReservationsEnabled { get; set; }
 	}
 
 	public class ProtelSettings
-	{
+	{	
 		public string AuthorizationToken { get; set; }
 
 		public string HotelId { get; set; }
+
+		public int CreatePMSReservationsSecondsInterval { get; set; }
 	}
 }

@@ -8,20 +8,20 @@ using Quartz;
 namespace Api.Services.Quartz
 {
 	[DisallowConcurrentExecution]
-	public class GetPMSReservationsJob: IJob, IServiceDependentJob
+	public class CreatePMSReservationsJob: IJob, IServiceDependentJob
 	{
 		public ILifetimeScope ChildLifeTimeScope { get; set; }
 
-		public GetPMSReservationsJob()
+		public CreatePMSReservationsJob()
 		{
 
 		}
 
 		public async Task Execute(IJobExecutionContext context)
 		{
-			ILogger<GetPMSReservationsJob> logger = this.ChildLifeTimeScope.Resolve<ILogger<GetPMSReservationsJob>>();
+			ILogger<CreatePMSReservationsJob> logger = this.ChildLifeTimeScope.Resolve<ILogger<CreatePMSReservationsJob>>();
 
-			logger.LogInformation("Get PMS Reservations job triggered..");
+			logger.LogInformation("Create PMS Reservations job triggered..");
 
 			try
 			{
