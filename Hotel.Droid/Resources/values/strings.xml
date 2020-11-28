@@ -1,12 +1,12 @@
 <resources>
- <string name="app_name">Ilianthos Houses</string>
+ <string name="app_name">Hotel</string>
   <string name="navigation_drawer_open">Open navigation drawer</string>
   <string name="navigation_drawer_close">Close navigation drawer</string>
   <string name="action_settings">Settings</string>
   <string name="no_gps_message">Please enable your GPS and submit again</string>
   <string name="no_gps_permission_message">Please enable location permission to help us verify your identity</string>
   <string name="general_thank_you_message">Thank you!</string>
-  <string name="general_error_message">An error occured</string>
+  <string name="general_error_message">An error occurred</string>
   <string name="verify_reservation_form_hint">Reservation code</string>
   <string name="verify_reservation_form_error">Reservation code is required</string>
   <string name="verify_reservation_explenatorytext">If you have made a reservation please fill in your reservation code and let the app send us your location for verification proposes.\nThis is a required process if you want to use our services.</string>
@@ -64,7 +64,7 @@
   </string>
 
   <string name="AroundMykonos_Title_Three">
-    Delos island archaiological site
+    Delos island archeological site
   </string>
   <string name="AroundMykonos_Description_Three">
     One hour by boat. One of the most important mythological, historical and archaeological sites of the Mediterranean.
@@ -305,7 +305,7 @@
   <string name="BasicServiceRequestCancelOption">
     passed and the hotel staff is not responding. You can wait a little longer or cancel you request
   </string>
- <string name="Payment">
+  <string name="Payment">
     Payment
   </string>
   <string name="InvalidCardNumber">
