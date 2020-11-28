@@ -12,21 +12,21 @@ using AndroidX.RecyclerView.Widget;
 using Hotel.Droid.Activities;
 using Hotel.Droid.Adapters;
 using Framework.Common;
-using Notification = Framework.Models.Notification;
+using Framework.Models;
 
 namespace Hotel.Droid.Listeners
 {
-	public class NotificationItemClickListener : Java.Lang.Object, View.IOnClickListener
+	public class EventsItemClickListener : Java.Lang.Object, View.IOnClickListener
 	{
 		private WeakReference<RecyclerView> notificationsRecycler;
-		private WeakReference<FragmentActivity> weakMainActivity;
+		private WeakReference<FragmentActivity> weakFragmentActivity;
 
 		private Subject<string> clickSubject = new Subject<string>();
 
-		public NotificationItemClickListener(RecyclerView recycler, FragmentActivity activity)
+		public EventsItemClickListener(RecyclerView recycler, FragmentActivity activity)
 		{
 			this.notificationsRecycler = new WeakReference<RecyclerView>(recycler);
-			this.weakMainActivity = new WeakReference<FragmentActivity>(activity);
+			this.weakFragmentActivity = new WeakReference<FragmentActivity>(activity);
 
 			this.clickSubject
 				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
@@ -35,11 +35,11 @@ namespace Hotel.Droid.Listeners
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (obj) =>
 				{
-					weakMainActivity.TryGetTarget(out FragmentActivity mainActivity);
+					weakFragmentActivity.TryGetTarget(out FragmentActivity mainActivity);
 					if (mainActivity != null)
 					{
 						string notificationId = obj as string;
-						Intent notificationActivityIntent = new Intent(Application.Context, typeof(NotificationActivity));
+						Intent notificationActivityIntent = new Intent(Application.Context, typeof(EventActivity));
 						notificationActivityIntent.PutExtra("NotificationId", notificationId);
 						notificationActivityIntent.PutExtra("Event", true);
 						mainActivity.StartActivity(notificationActivityIntent);
@@ -50,18 +50,18 @@ namespace Hotel.Droid.Listeners
 		public void OnClick(View v)
 		{
 			notificationsRecycler.TryGetTarget(out RecyclerView recycler);
-			weakMainActivity.TryGetTarget(out FragmentActivity activity);
+			weakFragmentActivity.TryGetTarget(out FragmentActivity activity);
 
 			if (recycler != null && activity != null)
 			{
 				int itemPosition = recycler.GetChildAdapterPosition(v);
 
-				NotificationsAdapter notificationsAdapter = recycler.GetAdapter() as NotificationsAdapter;
+				EventsAdapter eventsAdapter = recycler.GetAdapter() as EventsAdapter;
 
-				Notification notification = notificationsAdapter?.GetModel()?.ElementAtOrDefault(itemPosition);
-				if (notification != null)
+				EventItem eventItem = eventsAdapter?.GetModel()?.ElementAtOrDefault(itemPosition);
+				if (eventItem != null)
 				{
-					this.clickSubject.OnNext(notification.Id.ToString());
+					this.clickSubject.OnNext(eventItem.Id.ToString());
 				}
 			}
 		}

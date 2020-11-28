@@ -4,18 +4,59 @@
 		{
 			"Id": 1,
 			"Type": "Event",
-			"Date": "06/08/2020",
+			"Date": "25/07/2020",
 			"Description": "Saturday July 25 2020. That's the day DJ Vasili TsiliChristos brings his annual Made in Mykonos party to the tony Nammos restaurant and bar complex at Psarou beach.  It's the biggest single-night party to take place on Mykonos each summer.",
 			"Title": "Saturday July 25 2020: Nammos",
 			"Text": "DJ Vasili TsiliChristos",
 			"ImageName": "Nammos_2020_Vasili TsiliChristos"
+		},
+		{
+			"Id": 2,
+			"Type": "Event",
+			"Date": "22/07/2020",
+			"Title": "Monday July 22:Cavo Paradiso",
+			"Text": "Cavo Paradiso has just announced that The Chainsmokers will be appearing at the club on Monday July 22, along with Nick Martin",
+			"ImageName": "Cavo-Paradiso-Mykonos-presents-The-Chainsmokers"
+		},
+		{
+			"Id": 3,
+			"Type": "Event",
+			"Date": "27/07/2020",
+			"Title": "Saturday July 27:Cavo Paradiso",
+			"Text": "Tchami & Malaa will be the Cavo Paradiso’s headline acts on Saturday July 27",
+			"ImageName": "Cavo-Paradiso-Mykonos-presents-Tchami-Malaa"
+		},
+		{
+			"Id": 4,
+			"Type": "Event",
+			"Date": "28/08/2020",
+			"Title": "Friday August 28:Cavo Paradiso",
+			"Text": "Mathame & Fideles, 2 of the hottest brands of melodic techno scene, performing together for the first time in Greece!",
+			"ImageName": "Mathame"
+		},
+		{
+			"Id": 5,
+			"Type": "Event",
+			"Title": "Friday July 3rd:Cavo Paradiso",
+			"Date": "03/07/2020",
+			"Text": "The famous Swiss duo Adriatique is back in Greece for a special 5 hr EXTENDED SET at Bolivar Beach Bar",
+			"ImageName": "Adriatique"
+		},
+		{
+			"Id": 6,
+			"Type": "Event",
+			"Date": "22/08/2020",
+			"Title": "Saturday 22 August:Cavo Paradiso",
+			"Text": "Sunset Stories with ARTBAT | Freespirit",
+			"ImageName": "artbat"
+		},
+		{
+			"Id": 8,
+			"Type": "Event",
+			"Date": "26/08/2020",
+			"Title": "Wensday August 26:Cavo Paradiso",
+			"Text": "Detlef | Freespirit",
+			"ImageName": "detlef"
 		}
-		//,
-		//{
-		//	"Id": "2",
-		//	"Title": "SuperParadise",
-		//	"Date": "12/06/2020",
-		//	"Description": "DJ Nikos on decks!"
-		//}
 	]
 }

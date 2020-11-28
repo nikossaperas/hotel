@@ -32,7 +32,7 @@ namespace Api.Controllers
 		/// <param name="reservationCode"></param>
 		/// <param name="installationId"></param>
 		/// <returns></returns>
-		[Route("VerifyReservation/{code}/{installationId}")]
+		[Route("VerifyReservation/{reservationCode}/{installationId}")]
 		[HttpGet]
 		[RequireHttps]
 		public async Task<IActionResult> VerifyReservationCode(string reservationCode, string installationId)
@@ -55,7 +55,7 @@ namespace Api.Controllers
 
 		[HttpGet]
 		[Route("New/{logInId}")]
-		//[RequireHttps]
+		[RequireHttps]
 		public IActionResult New(string logInId)
 		{
 			try
@@ -89,7 +89,7 @@ namespace Api.Controllers
 		[Route("GetQRCode")]
 		[HttpPost]
 		[Authorize(Enums.Role.Partner)]
-		//[RequireHttps]
+		[RequireHttps]
 		public async Task<IActionResult> GetQRCode([FromBody] CreateReservationRequest model)
 		{
 			try

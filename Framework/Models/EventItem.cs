@@ -1,6 +1,6 @@
 ﻿namespace Framework.Models
 {
-	public class Notification
+	public class EventItem
 	{
 		public string Title { get; set; }
 

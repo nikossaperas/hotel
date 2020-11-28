@@ -268,25 +268,25 @@ namespace Api.Services.Information
 		{
 			List<InformationItem> informationItems = new List<InformationItem>();
 
-			InformationItem iMove = new InformationItem
+			var iMove = new InformationItem
 			{
-				Title = "iMovie Taxi",
+				Title = "Sixt",
 				Text = "",
-				MoreUrl = "https://imovetaxi.com/?gclid=EAIaIQobChMI1N-8h5Gb4wIVlYXVCh3eVQWREAAYASAAEgI7aPD_BwE",
+				MoreUrl = "https://www.sixt.global/",
 				Type = "Transportation",
-				ImageName = "info_imovetaxi"
+				ImageName = "info_sixt"
 			};
 			informationItems.Add(iMove);
 
-			InformationItem aegean = new InformationItem
+			var Aegean = new InformationItem
 			{
-				Title = "Aegean Taxi",
+				Title = "Kayak",
 				Text = "",
-				MoreUrl = "https://www.aegeantaxi.com/?gclid=EAIaIQobChMIpfy3oJGb4wIVzOR3Ch257g-REAAYASAAEgIr7_D_BwE",
+				MoreUrl = "https://www.kayak.com/cars/",
 				Type = "Transportation",
-				ImageName = "info_aegeantaxi"
+				ImageName = "info_kayak"
 			};
-			informationItems.Add(aegean);
+			informationItems.Add(Aegean);
 
 			return informationItems;
 		}

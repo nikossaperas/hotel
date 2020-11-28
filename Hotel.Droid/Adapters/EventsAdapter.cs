@@ -7,60 +7,59 @@ using AndroidX.RecyclerView.Widget;
 using FFImageLoading;
 using Framework.Common;
 using Framework.Helpers;
-using Hotel.Droid.Helpers;
+using Framework.Models;
 using Hotel.Droid.Listeners;
 using Hotel.Droid.Services;
 using Hotel.Droid.ViewHolders;
 using Microsoft.AppCenter.Crashes;
-using Notification = Framework.Models.Notification;
 
 namespace Hotel.Droid.Adapters
 {
-    public class NotificationsAdapter : RecyclerView.Adapter
+    public class EventsAdapter : RecyclerView.Adapter
     {
-        private List<Notification> Notifications;
-        private NotificationItemClickListener NotificationItemClickListener;
+        private List<EventItem> Notifications;
+        private EventsItemClickListener EventsItemClickListener;
 
-        public NotificationsAdapter(List<Notification> notifications)
+        public EventsAdapter(List<EventItem> notifications)
         {
             this.Notifications = notifications;
 
         }
 
-        public NotificationsAdapter()
+        public EventsAdapter()
         {
 
         }
 
-        public NotificationsAdapter(IntPtr javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
+        public EventsAdapter(IntPtr javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
         {
         }
 
-        public void SetModel(List<Notification> notifications)
+        public void SetModel(List<EventItem> notifications)
         {
             this.Notifications = notifications;
         }
 
-        public List<Notification> GetModel()
+        public List<EventItem> GetModel()
         {
             return this.Notifications;
         }
 
-        public void SetNotificationItemClickListener(NotificationItemClickListener notificationItemClickListener)
+        public void SetNotificationItemClickListener(EventsItemClickListener eventsItemClickListener)
         {
-            this.NotificationItemClickListener = notificationItemClickListener;
+            this.EventsItemClickListener = eventsItemClickListener;
         }
 
-        public override int ItemCount => this.Notifications.Count;
+        public override int ItemCount => this.Notifications?.Count??0;
 
         public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
         {
-            Notification notification = this.Notifications[position];
+            EventItem eventItem = this.Notifications[position];
 
 
             if (holder is NotificationViewHolder notificationHolder)
             {
-                notificationHolder.SetNotificationItemClickListener(this.NotificationItemClickListener);
+                notificationHolder.SetNotificationItemClickListener(this.EventsItemClickListener);
                 notificationHolder.BindSubscriptions();
 
                 Task.Run(async () =>
@@ -68,10 +67,10 @@ namespace Hotel.Droid.Adapters
                     try
                     {
                         await ImageService.Instance
-                            .LoadUrl(Urls.GetNotificationImageUrl(notification.ImageName))
-                            .Success(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.Norifiacation.ToString(), notification.ImageName); })
+                            .LoadUrl(Urls.GetEventsImageUrl(eventItem.ImageName))
+                            .Success(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.Norifiacation.ToString(), eventItem.ImageName); })
                             .Retry(3)
-                            .CacheKey(notification.ImageName)
+                            .CacheKey(eventItem.ImageName)
                             .FadeAnimation(true)
                             .IntoAsync(notificationHolder.Image);
                     }
@@ -80,7 +79,7 @@ namespace Hotel.Droid.Adapters
                         Crashes.TrackError(ex);
                     }
                 });
-                notificationHolder.Title.Text = notification.Title;
+                notificationHolder.Title.Text = eventItem.Title;
             }
         }
 
@@ -109,7 +108,7 @@ namespace Hotel.Droid.Adapters
         protected override void Dispose(bool disposing)
         {
             this.Notifications = null;
-            this.NotificationItemClickListener = null;
+            this.EventsItemClickListener = null;
             base.Dispose(disposing);
         }
     }
