@@ -9,15 +9,15 @@ using Android.Widget;
 using FFImageLoading;
 using Framework.Common;
 using Framework.Helpers;
+using Framework.Models;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.Services;
 using Microsoft.AppCenter.Crashes;
-using Notification = Framework.Models.Notification;
 
 namespace Hotel.Droid.Activities
 {
 	[Activity(ParentActivity = typeof(MainActivity), WindowSoftInputMode = SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
-	public class NotificationActivity : AbstractActivity
+	public class EventActivity : AbstractActivity
 	{
 		private GetNotificationTask getNotificationTask;
 		private TextView notificationTextView;
@@ -147,22 +147,22 @@ namespace Hotel.Droid.Activities
 			base.OnResume();
 		}
 
-		public void HandleModel(Notification notification, string message)
+		public void HandleModel(EventItem eventItem, string message)
 		{
-			if (notification != null)
+			if (eventItem != null)
 			{
 				this.notificationTextView.Visibility = ViewStates.Visible;
-				this.notificationTextView.Text = notification.Text;
+				this.notificationTextView.Text = eventItem.Text;
 
 				Task.Run(async () =>
 				{
 					try
 					{
 						await ImageService.Instance
-							.LoadUrl(Urls.GetNotificationImageUrl(notification.ImageName))
-							.Success(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.Norifiacation.ToString(), notification.ImageName); })
+							.LoadUrl(Urls.GetEventsImageUrl(eventItem.ImageName))
+							.Success(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.Norifiacation.ToString(), eventItem.ImageName); })
 							.Retry(3)
-							.CacheKey(notification.ImageName)
+							.CacheKey(eventItem.ImageName)
 							.FadeAnimation(true)
 							.IntoAsync(this.notificationImageView);
 					}
@@ -199,14 +199,14 @@ namespace Hotel.Droid.Activities
 
 		private class GetNotificationTask : AsyncTask
 		{
-			private WeakReference<NotificationActivity> notificationActivity;
-			private Notification notification;
+			private WeakReference<EventActivity> notificationActivity;
+			private EventItem EventItem;
 			private string message;
 			private int notificationId;
 
-			public GetNotificationTask(NotificationActivity activity, int notificationId)
+			public GetNotificationTask(EventActivity activity, int notificationId)
 			{
-				this.notificationActivity = new WeakReference<NotificationActivity>(activity);
+				this.notificationActivity = new WeakReference<EventActivity>(activity);
 				this.notificationId = notificationId;
 			}
 
@@ -218,7 +218,7 @@ namespace Hotel.Droid.Activities
 				Func<Task> getModels = async () =>
 				{
 					HttpResponseMessage resultsResponse = await getModelsTask;
-					this.notification =  Newtonsoft.Json.JsonConvert.DeserializeObject<Notification>(resultsResponse.Content.ReadAsStringAsync().Result);;
+					this.EventItem =  Newtonsoft.Json.JsonConvert.DeserializeObject<EventItem>(resultsResponse.Content.ReadAsStringAsync().Result);;
 				};
 
 				try
@@ -227,7 +227,7 @@ namespace Hotel.Droid.Activities
 				}
 				catch (Exception ex)
 				{
-					this.notificationActivity.TryGetTarget(out NotificationActivity activity);
+					this.notificationActivity.TryGetTarget(out EventActivity activity);
 					if (activity != null)
 					{
 						//No internet connection
@@ -247,8 +247,8 @@ namespace Hotel.Droid.Activities
 
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
-				this.notificationActivity.TryGetTarget(out NotificationActivity activity);
-				activity?.HandleModel(this.notification, this.message);
+				this.notificationActivity.TryGetTarget(out EventActivity activity);
+				activity?.HandleModel(this.EventItem, this.message);
 			}
 		}
 	}

@@ -19,7 +19,7 @@ namespace Hotel.Droid.ViewHolders
 		public AppCompatImageView Image { get; private set; }
 		public TextView Title { get; set; }
 		
-		private NotificationItemClickListener NotificationItemClickListener;
+		private EventsItemClickListener EventsItemClickListener;
 		private IDisposable clickObservable;
 
 		public NotificationViewHolder(View itemView) : base(itemView)
@@ -32,9 +32,9 @@ namespace Hotel.Droid.ViewHolders
 		{
 		}
 
-		public void SetNotificationItemClickListener(NotificationItemClickListener notificationItemClickListener)
+		public void SetNotificationItemClickListener(EventsItemClickListener eventsItemClickListener)
 		{
-			this.NotificationItemClickListener = notificationItemClickListener;
+			this.EventsItemClickListener = eventsItemClickListener;
 		}
 
 		public void BindSubscriptions()
@@ -48,14 +48,14 @@ namespace Hotel.Droid.ViewHolders
                         .SubscribeOn(TaskPoolScheduler.Default)
                         .ObserveOn(SynchronizationContext.Current)
 				        .Subscribe(onNext: (obj) => {
-					        this.NotificationItemClickListener?.OnClick(obj.Sender as View);
+					        this.EventsItemClickListener?.OnClick(obj.Sender as View);
 				        });
 		}
 
 		public void DisposeSubscriptions()
 		{
 			this.clickObservable?.Dispose();
-			this.NotificationItemClickListener = null;
+			this.EventsItemClickListener = null;
             try
             {
                 ImageService.Instance.CancelWorkForView(this.Image);

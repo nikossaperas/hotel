@@ -10,9 +10,8 @@ namespace Framework.Helpers
 		}
 
 		public static string GetTransferRequestStatusUpdateUrl(string updateItemKey,string newStatus,string installationId)
-		{
-			//TODO:This URL must be UpdateStatus/TransferRequest/...
-			return $"https://{Constants.ApplicationDomain}/UpdateStatus/{updateItemKey}/{newStatus}/{installationId}";
+		{	
+			return $"https://{Constants.ApplicationDomain}/UpdateStatus/TransferRequest/{updateItemKey}/{newStatus}/{installationId}";
 		}
 
 		public static string GetMealRequestStatusUpdateUrl(string updateItemKey,string newStatus,string installationId)
@@ -32,7 +31,7 @@ namespace Framework.Helpers
 
 		public static string GetLiteralsUrl()
 		{
-			return $"https://{Constants.ApplicationDomain}/literals/en?type=json";
+			return $"https://{Constants.ApplicationDomain}/literals";
 		}
 
 		public static string GetSubmitPaymentUrl(string requestKey, string requestType, string installationId, string paymentId)
@@ -47,7 +46,7 @@ namespace Framework.Helpers
 
 		public static string GetEventsUrl()
 		{
-			return $"https://{Constants.ApplicationDomain}/Notifications/en/all?type=json";
+			return $"https://{Constants.ApplicationDomain}/Events/All";
 		}
 
 		public static string GetSendTransferRequestToPartnerUrl(string key)
@@ -100,11 +99,16 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/VerifyPartner/{partnerCode}/{installationId}";
 		}
 
-		public static string GetNotificationImageUrl(string imageName)
+		public static string GetVerifyReservationURL(string reservationId,string installationId)
 		{
-			return $"https://{Constants.ApplicationDomain}/NotificationImages/{imageName}";
+			return $"https://{Constants.ApplicationDomain}/Reservations/VerifyReservation/{reservationId}/{installationId}";
 		}
 
+		public static string GetEventsImageUrl(string imageName)
+		{
+			return $"https://{Constants.ApplicationDomain}/EventsImages/{imageName}";
+		}
+		
 		public static string GetMealImageUrl(string imageName, int quality, int width, int height)
 		{
 			return $"https://{Constants.ApplicationDomain}/MealImages/{imageName}/{quality}/{width}/{height}";

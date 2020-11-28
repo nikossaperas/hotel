@@ -9,8 +9,8 @@ using AndroidX.RecyclerView.Widget;
 using Hotel.Droid.Adapters;
 using Hotel.Droid.Helpers;
 using Framework.Helpers;
+using Framework.Models;
 using Hotel.Droid.Listeners;
-using Notification = Framework.Models.Notification;
 
 namespace Hotel.Droid.Fragments
 {
@@ -38,7 +38,7 @@ namespace Hotel.Droid.Fragments
 
 			this.notificationsRecycler.SetLayoutManager(new LinearLayoutManager(this.Activity, LinearLayoutManager.Vertical, false));
 			this.notificationsRecycler.ClearOnScrollListeners();
-			this.notificationsRecycler.AddOnScrollListener(new NotificationsRecyclerScrollListener());
+			this.notificationsRecycler.AddOnScrollListener(new EventsRecyclerScrollListener());
 
 			if (this.itemDecoration != null)
 				this.notificationsRecycler.RemoveItemDecoration(this.itemDecoration);
@@ -54,7 +54,7 @@ namespace Hotel.Droid.Fragments
 			this.getNotificationsTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
-		public void HandleModel(List<Notification> notifications, string message)
+		public void HandleModel(List<EventItem> notifications, string message)
 		{
 			this.progressBar.Visibility = ViewStates.Gone;
 
@@ -66,16 +66,16 @@ namespace Hotel.Droid.Fragments
 			}
 			else
 			{
-				if (this.notificationsRecycler.GetAdapter() is NotificationsAdapter notificationsAdapter)
+				if (this.notificationsRecycler.GetAdapter() is EventsAdapter notificationsAdapter)
 				{
 					notificationsAdapter.SetModel(notifications);
-					notificationsAdapter.SetNotificationItemClickListener(new NotificationItemClickListener(this.notificationsRecycler, this.Activity));
+					notificationsAdapter.SetNotificationItemClickListener(new EventsItemClickListener(this.notificationsRecycler, this.Activity));
 					notificationsAdapter.NotifyDataSetChanged();
 				}
 				else
 				{
-					NotificationsAdapter newAdapter = new NotificationsAdapter(notifications);
-					newAdapter.SetNotificationItemClickListener(new NotificationItemClickListener(this.notificationsRecycler, this.Activity));
+					EventsAdapter newAdapter = new EventsAdapter(notifications);
+					newAdapter.SetNotificationItemClickListener(new EventsItemClickListener(this.notificationsRecycler, this.Activity));
 					this.notificationsRecycler.SetAdapter(newAdapter);
 					this.notificationsRecycler.GetAdapter().NotifyDataSetChanged();
 				}
@@ -104,9 +104,9 @@ namespace Hotel.Droid.Fragments
 			base.OnStop();
 		}
 
-		public class NotificationsRecyclerScrollListener : RecyclerView.OnScrollListener
+		public class EventsRecyclerScrollListener : RecyclerView.OnScrollListener
 		{
-			public NotificationsRecyclerScrollListener()
+			public EventsRecyclerScrollListener()
 			{
 
 			}
@@ -133,7 +133,7 @@ namespace Hotel.Droid.Fragments
 		private class GetEventsTask : AsyncTask
 		{
 			private WeakReference<EventsFragment> notificationsFragment;
-			private List<Notification> Notifications;
+			private List<EventItem> Notifications;
 			private string Message;
 
 			public GetEventsTask(EventsFragment fragment)
@@ -149,7 +149,7 @@ namespace Hotel.Droid.Fragments
 				Func<Task> GetModels = async () =>
 				{
 					HttpResponseMessage resultsResponse = await getModelsTask;
-					this.Notifications = Newtonsoft.Json.JsonConvert.DeserializeObject<List<Notification>>(resultsResponse.Content.ReadAsStringAsync().Result);
+					this.Notifications = Newtonsoft.Json.JsonConvert.DeserializeObject<List<EventItem>>(resultsResponse.Content.ReadAsStringAsync().Result);
 				};
 
 				try

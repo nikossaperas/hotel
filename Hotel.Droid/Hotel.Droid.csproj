@@ -91,7 +91,7 @@
     <Compile Include="Activities\MealRequestBasketActivity.cs" />
     <Compile Include="Activities\MealRequestItemDetailsActivity.cs" />
     <Compile Include="Activities\MealRequestsMonitorActivity.cs" />
-    <Compile Include="Activities\NotificationActivity.cs" />
+    <Compile Include="Activities\EventActivity.cs" />
     <Compile Include="Activities\RoomAmenitiesActivity.cs" />
     <Compile Include="Activities\BasicServicesActivity.cs" />
     <Compile Include="Activities\SettingsActivity.cs" />
@@ -111,7 +111,7 @@
     <Compile Include="Adapters\MealRequestItemsAdapter.cs" />
     <Compile Include="Adapters\MealRequestsMonitorItemsAdapter.cs" />
     <Compile Include="Adapters\MealRequestsMonitorMenuAdapter.cs" />
-    <Compile Include="Adapters\NotificationsAdapter.cs" />
+    <Compile Include="Adapters\EventsAdapter.cs" />
     <Compile Include="Adapters\RequestedServicesAdapter.cs" />
     <Compile Include="Adapters\SleepingArrangementsAdapter.cs" />
     <Compile Include="Adapters\TransferRequestPagerAdapter.cs" />
@@ -186,7 +186,7 @@
     <Compile Include="Listeners\LocationListeners.cs" />
     <Compile Include="Listeners\MealRequestMonitorItemClickListener.cs" />
     <Compile Include="Listeners\MealRequestMonitorMenuItemClickListener.cs" />
-    <Compile Include="Listeners\NotificationItemClickListener.cs" />
+    <Compile Include="Listeners\EventsItemClickListener.cs" />
     <Compile Include="Listeners\RequestedServiceItemClickListener.cs" />
     <Compile Include="Listeners\TransferRequestListeners.cs" />
     <Compile Include="Resources\Resource.designer.cs" />
