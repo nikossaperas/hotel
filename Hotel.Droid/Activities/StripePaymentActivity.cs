@@ -301,15 +301,9 @@ namespace Hotel.Droid.Activities
 
 				string installationId = (await AppCenter.GetInstallIdAsync()).ToString();
 
-				string jsonResult = await DroidUtils.GetJson(Urls.GetSubmitPaymentUrl(requestKey, requestType, installationId, paymentId), CancellationToken.None, headers);
-				if (string.IsNullOrWhiteSpace(jsonResult))
-					return false;
-
-				if (bool.TryParse(jsonResult, out bool result))
-				{
-					return result;
-				}
-				return false;
+				bool result = await Utils.Get(Urls.GetSubmitPaymentUrl(requestKey, requestType, installationId, paymentId), headers);
+				
+				return result;
 			}
 			catch (Exception ex)
 			{
