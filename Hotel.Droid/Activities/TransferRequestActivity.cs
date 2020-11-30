@@ -1089,7 +1089,7 @@ namespace Hotel.Droid.Activities
 				Intent paymentActivityIntent = new Intent(Application.Context, typeof(StripePaymentActivity));
 
 				paymentActivityIntent.PutExtra("RequestKey", this.transferRequest.Key);
-				paymentActivityIntent.PutExtra("RequestType", Enums.PaymentType.TransferRequests.ToString());
+				paymentActivityIntent.PutExtra("RequestType", Enums.PaymentType.TransferRequest);
 				paymentActivityIntent.PutExtra("FirebaseUserToken", currentFirebaseUserToken);
 				paymentActivityIntent.PutExtra("ClosePaymentAfterResponse", (!string.IsNullOrEmpty(this.transferRequest.ScheduleTime)).ToString());
 

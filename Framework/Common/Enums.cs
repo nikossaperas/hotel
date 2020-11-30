@@ -73,12 +73,11 @@ namespace Framework.Common
 			Weather
 		}
 
-
-		//MIGRATED FROM DROID
-		public enum PaymentType
+		public static class PaymentType
 		{
-			TransferRequests,
-			MealRequests
+			public const string TransferRequest = nameof(TransferRequest);
+
+			public const string MealRequest = nameof(MealRequest);
 		}
 
 		public enum ThingsToDo

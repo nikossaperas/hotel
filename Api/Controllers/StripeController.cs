@@ -13,7 +13,7 @@ namespace Api.Controllers
 		private IStripeService StripeService { get; set; }
 		private ILogger<StripeController> Logger { get; set; }
 
-		public StripeController(IStripeService stripeService,ILogger<StripeController> logger)
+		public StripeController(IStripeService stripeService, ILogger<StripeController> logger)
 		{
 			this.StripeService = stripeService;
 			this.Logger = logger;
@@ -36,14 +36,14 @@ namespace Api.Controllers
 			catch (Exception)
 			{
 				return StatusCode(StatusCodes.Status500InternalServerError);
-			}		
+			}
 		}
 
 		[HttpGet]
 		[Route("Checkouts/Stripe3DSecureProcessing/{requestKey}")]
 		public ActionResult Stripe3DSecureProcessing(string requestKey)
 		{
-			string sourceId = Request.Query["source"].ToString()??Request.Form["source"].ToString()??Request.Cookies["source"].ToString()??string.Empty;
+			string sourceId = Request.Query["source"].ToString() ?? Request.Form["source"].ToString() ?? Request.Cookies["source"].ToString() ?? string.Empty;
 
 			this.Logger.LogInformation("Stripe Stripe3DsecureProcessing,SourceId:" + sourceId + " Requestkey:" + requestKey);
 
@@ -54,14 +54,8 @@ namespace Api.Controllers
 		[Route("Checkouts/StripePaymentWebhook")]
 		public async Task<ActionResult> StripePaymentWebhook(StripePaymentModel model)
 		{
-			try
-			{
-				await this.StripeService.HandlePaymentWebHookCall(model);
-			}
-			catch(Exception ex)
-			{
-				this.Logger.LogError(ex, ex.Message);
-			}
+			await this.StripeService.HandlePaymentWebHookCall(model);
+
 			return Ok();
 		}
 

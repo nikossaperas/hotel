@@ -346,10 +346,10 @@ namespace Hotel.Droid.Activities
 			this.requestType = values["RequestType"];
 			this.closePaymentAfterResponse = bool.Parse(values["ClosePaymentAfterResponse"]);
 
-			GetRequestFromFirebase(requestType);
+			GetRequestFromFirebase(this.requestType);
 		}
 
-		private void GetRequestFromFirebase(string request)
+		private void GetRequestFromFirebase(string requestType)
 		{
 			if (firebaseGetItemEventListener != null)
 			{
@@ -359,19 +359,19 @@ namespace Hotel.Droid.Activities
 			if (firebaseGetItemQuery == null)
 			{
 				firebaseGetItemQuery = ServicesProvider.FirebaseClient.Instance
-					.GetReference(request)
+					.GetReference(Utils.ToPlural(requestType))
 					.Child(this.requestKey);
 			}
 
-			if (request == Utils.GetCollectionName(Enums.HotelServices.Transfer))
+			if (requestType == Enums.PaymentType.TransferRequest)
 			{
 				firebaseGetItemEventListener = new FirebaseTransferRequestGetItemEventListener(this);
 			}
-			else if (request == Utils.GetCollectionName(Enums.RoomServices.Meal))
+			else if (requestType == Enums.PaymentType.MealRequest)
 			{
 				firebaseGetItemEventListener = new FirebaseMealRequestGetItemEventListener(this);
 			}
-
+			
 			firebaseGetItemQuery.AddListenerForSingleValueEvent(firebaseGetItemEventListener);
 		}
 
@@ -581,7 +581,7 @@ namespace Hotel.Droid.Activities
 			}
 			else
 			{
-				if (requestType == Enums.PaymentType.MealRequests.ToString())
+				if (requestType == Enums.PaymentType.MealRequest)
 				{
 					ServicesProvider.MealRequestBasket.ClearBasket();
 					Finish();
