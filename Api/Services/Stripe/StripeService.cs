@@ -53,9 +53,11 @@ namespace Api.Services.Stripe
 
 				string total;
 				string reservationCode;
+
+
 				switch (requestType)
 				{
-					case nameof(MealRequest):
+					case Enums.PaymentType.MealRequest:
 						{
 							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<MealRequest>(requestKey);
 							MealRequest mealRequest = await this.FirebaseRestClientService.GetCollectionItem<MealRequest>(collectionItemUrlPath);
@@ -67,16 +69,16 @@ namespace Api.Services.Stripe
 							reservationCode = mealRequest.ReservationCode;
 							break;
 						}
-					case nameof(TransferRequest):
+					case Enums.PaymentType.TransferRequest:
 						{
 							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(requestKey);
-							TransferRequest TransferRequestModel = await this.FirebaseRestClientService.GetCollectionItem<TransferRequest>(collectionItemUrlPath);
+							TransferRequest transferRequestModel = await this.FirebaseRestClientService.GetCollectionItem<TransferRequest>(collectionItemUrlPath);
 
-							if (TransferRequestModel == null)
+							if (transferRequestModel == null)
 								return false;
 
-							total = TransferRequestModel.Total;
-							reservationCode = TransferRequestModel.ReservationCode;
+							total = transferRequestModel.Total;
+							reservationCode = transferRequestModel.ReservationCode;
 							break;
 						}
 					default:
@@ -96,7 +98,7 @@ namespace Api.Services.Stripe
 					{
 						"card",
 					},
-					Description = !string.IsNullOrEmpty(reservation.RoomNumber.ToString()) ? $"Room Number:{reservation.RoomNumber.ToString()} {(string.IsNullOrEmpty(reservation.EMail.ToString()) ? "" : $" ({reservation.EMail})")} - {requestType}" : $"Email: {reservation.EMail} - {requestType}",
+					Description = !string.IsNullOrEmpty(reservation.RoomNumber) ? $"Room Number:{reservation.RoomNumber} {(string.IsNullOrEmpty(reservation.EMail) ? "" : $" ({reservation.EMail})")} - {requestType}" : $"Email: {reservation.EMail} - {requestType}",
 					// SetupFutureUsage = "off_session",
 					StatementDescriptor = Constants.HotelName,
 					PaymentMethod = paymentId,

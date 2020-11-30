@@ -432,7 +432,7 @@ namespace Hotel.Droid.Activities
 
 				Intent paymentActivityIntent = new Intent(Application.Context, typeof(StripePaymentActivity));
 				paymentActivityIntent.PutExtra("RequestKey", this.MealRequest.Key);
-				paymentActivityIntent.PutExtra("RequestType", Enums.PaymentType.MealRequests.ToString());
+				paymentActivityIntent.PutExtra("RequestType", Enums.PaymentType.MealRequest);
 				paymentActivityIntent.PutExtra("FirebaseUserToken", currentFirebaseUserToken);
 				paymentActivityIntent.PutExtra("PaymentAmount", this.MealRequest.Total);
 				paymentActivityIntent.PutExtra("ClosePaymentAfterResponse", false.ToString());
