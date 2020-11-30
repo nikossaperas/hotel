@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 
+
 namespace Api.Controllers
 {
 	[Route("[controller]")]
@@ -24,7 +25,6 @@ namespace Api.Controllers
 			this.ReservationService = reservationService;
 			this.ApiConfiguration = apiConfiguration.Value;
 		}
-
 
 		/// <summary>
 		/// Used by all clients (mobile apps) to verify a reservation Code
@@ -70,8 +70,8 @@ namespace Api.Controllers
 					RedirectToAction("LogIn", "Reception");
 				}
 
-				this.Response.Cookies.Append("LogInId", logInId, new CookieOptions { Expires = DateTime.Now.AddYears(50) });
-				this.Response.Cookies.Append("PartnerToken", this.ApiConfiguration.Settings.ApiSettings.PartnerToken, new CookieOptions { Expires = DateTime.Now.AddYears(50) });
+				this.Response.Cookies.Append("LogInId", logInId, new CookieOptions { Expires = DateTime.Now.AddYears(50),Secure = true});
+				this.Response.Cookies.Append("PartnerToken", this.ApiConfiguration.Settings.ApiSettings.PartnerToken, new CookieOptions { Expires = DateTime.Now.AddYears(50),Secure = true});
 
 				return View();
 			}
@@ -94,7 +94,7 @@ namespace Api.Controllers
 		{
 			try
 			{
-				//Get from cookies the LogInId, Check that LoginCache for that cookie 
+				//Get from cookies the LogInId, Check the LoginCache for that cookie 
 				//if exists - you just refreshed the cache!(by doing the Get you made a sliding expiration update)
 				//if not - send Unauthorized result - this should be handled from the ajax call!
 
