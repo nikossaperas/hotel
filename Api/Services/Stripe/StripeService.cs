@@ -7,7 +7,6 @@ using System.Threading.Tasks;
 using Framework.Models;
 using Stripe;
 using System.Globalization;
-using Api.Helpers;
 using Api.Configuration;
 using Microsoft.Extensions.Options;
 using Framework.Models.Stripe;
