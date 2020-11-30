@@ -1,6 +1,12 @@
 ﻿using Framework.Interfaces;
 using System;
+using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Threading;
+using System.Threading.Tasks;
 using Framework.Common;
 
 
@@ -141,6 +147,48 @@ namespace Framework.Helpers
 				return null;
 			}
 		}
+
+		public static async Task<bool> Get(string url,Dictionary<string, string> headers = null, int minutesTimeout = 5)
+		{
+			try
+			{
+				bool success;
+
+				using (HttpClient client = new HttpClient())
+				{
+					client.Timeout = TimeSpan.FromMinutes(minutesTimeout);
+
+					if (headers != null && headers.Any())
+					{
+						foreach (KeyValuePair<string, string> header in headers)
+						{
+							client.DefaultRequestHeaders.Add(header.Key, header.Value);
+						}
+					}
+
+					using (HttpResponseMessage response = await client.GetAsync(url, CancellationToken.None))
+					{
+						success = response.StatusCode == HttpStatusCode.OK;
+					}
+				}
+
+				return success;
+			}
+			catch (Exception ex) when (ex is System.OperationCanceledException)
+			{
+
+			}
+			catch (Exception ex) when (ex is WebException exception && exception.Status == WebExceptionStatus.RequestCanceled)
+			{
+
+			}
+			catch (Exception ex)
+			{
+				throw ex;
+			}
+			return default;
+		}
+
 
 		public static bool IsRoomService(string service)
 		{

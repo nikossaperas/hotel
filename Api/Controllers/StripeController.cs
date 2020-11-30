@@ -21,7 +21,7 @@ namespace Api.Controllers
 
 		[Route("Checkouts/SubmitPayment/{requestKey}/{requestType}/{installationId}/{paymentId}")]
 		[HttpGet]
-		//[RequireHttps]
+		[RequireHttps]
 		public async Task<IActionResult> SubmitPayment(string requestKey, string requestType, string installationId, string paymentId)
 		{
 			try
