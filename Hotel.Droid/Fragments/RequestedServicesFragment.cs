@@ -19,6 +19,7 @@ using Hotel.Droid.Adapters;
 using Hotel.Droid.CustomViews;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.Listeners;
+using Hotel.Droid.Services;
 using Java.Util;
 using Microsoft.AppCenter.Crashes;
 using Xamarin.Essentials;
@@ -72,7 +73,7 @@ namespace Hotel.Droid.Fragments
 
 			Task.Run(async () =>
 			{
-				bool verifiedReservation = await Account.ValidReservation();
+				bool verifiedReservation = await ServicesProvider.Account.ValidReservation();
 				MainThread.BeginInvokeOnMainThread(() =>
 				{
 					if (!verifiedReservation)

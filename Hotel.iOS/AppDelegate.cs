@@ -1,0 +1,372 @@
+﻿using System;
+using Foundation;
+using UIKit;
+using Microsoft.AppCenter.Analytics;
+using Microsoft.AppCenter.Crashes;
+using Microsoft.AppCenter;
+using Hotel.iOS.Helpers;
+using Unity;
+using Unity.Lifetime;
+using FFImageLoading;
+using FFImageLoading.Config;
+using System.Net.Http;
+using System.Threading.Tasks;
+using Plugin.Geolocator;
+using WindowsAzure.Messaging;
+using UserNotifications;
+using TTGSnackBar;
+using Hotel.iOS.Models;
+
+namespace Hotel.iOS
+{
+    // The UIApplicationDelegate for the application. This class is responsible for launching the
+    // User Interface of the application, as well as listening (and optionally responding) to application events from iOS.
+    [Register("AppDelegate")]
+    public class AppDelegate : UIApplicationDelegate
+    {
+        private SBNotificationHub Hub { get; set; }
+
+        public string InstallationId { get; set; }
+
+        public override UIWindow Window
+        {
+            get;
+            set;
+        }
+
+        public override bool FinishedLaunching(UIApplication application, NSDictionary launchOptions)
+        {
+            // Override point for customization after application launch.
+            // If not required for your application you can safely delete this method
+
+            //App center SetUp
+            SetUpAppCenter();
+
+            SetUpInstallationId();
+
+            DependencyFactory.Container.RegisterType<IStaticDataHolder>(new SingletonLifetimeManager());
+            DependencyFactory.Container.RegisterType<IStaticDataHolder, StaticDataHolder>(new SingletonLifetimeManager());
+            DependencyFactory.Container.RegisterInstance(new StaticDataHolder());
+
+            DependencyFactory.Container.RegisterType<IFirebaseClient>(new SingletonLifetimeManager());
+            DependencyFactory.Container.RegisterType<IFirebaseClient, FirebaseClient>(new SingletonLifetimeManager());
+            DependencyFactory.Container.RegisterInstance(new FirebaseClient());
+
+            DependencyFactory.Container.RegisterType<IAlertProvider>(new SingletonLifetimeManager());
+            DependencyFactory.Container.RegisterType<IAlertProvider, AlertProvider>(new SingletonLifetimeManager());
+            DependencyFactory.Container.RegisterInstance(new AlertProvider());
+
+            DependencyFactory.Container.RegisterType<IServicesClient>(new SingletonLifetimeManager());
+            DependencyFactory.Container.RegisterType<IServicesClient, ServicesClient>(new SingletonLifetimeManager());
+            DependencyFactory.Container.RegisterInstance(new ServicesClient());
+
+            DependencyFactory.Container.RegisterType<IMealRequestBasket>(new SingletonLifetimeManager());
+            DependencyFactory.Container.RegisterType<IMealRequestBasket, MealRequestBasket>(new SingletonLifetimeManager());
+            DependencyFactory.Container.RegisterInstance(new MealRequestBasket());
+
+            ImageService.Instance.Initialize(new Configuration
+            {
+                HttpClient = new HttpClient(new NSUrlSessionHandler()
+                {
+                    //NSUrlSessionHandler enables compression by default - so the line below from FFImageLoading documentation is not required
+                    //AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate,
+                })
+                ,
+                ExecuteCallbacksOnUIThread = true
+                ,
+                ClearMemoryCacheOnOutOfMemory = true
+            });
+
+            SetUpGeolocation();
+
+            SetUpNotifications();
+
+            CheckLaunchComesFromNotification(launchOptions);
+
+            return true;
+        }
+
+        private void CheckLaunchComesFromNotification(NSDictionary launchOptions)
+        {
+            //Results to true when app launches from a notification
+            if (launchOptions != null && (launchOptions[UIApplication.LaunchOptionsRemoteNotificationKey] != null))
+            {
+                NotificationBase notification = null;
+
+                NSDictionary options = launchOptions[UIApplication.LaunchOptionsRemoteNotificationKey] as NSDictionary;
+
+                if (null != options && options.ContainsKey(new NSString("aps")))
+                {
+                    notification = ParseNotification(options);                   
+                }
+
+                if (notification!=null)
+                {
+                    ServicesProvider.StaticDataHolder.AddStaticObject("Notification", notification);
+                }
+            }
+        }
+
+        private NotificationBase ParseNotification(NSDictionary options)
+        {
+            string message = string.Empty;
+            string eventId = string.Empty;
+            string data = string.Empty;
+
+            NSDictionary aps = options.ObjectForKey(new NSString("aps")) as NSDictionary;
+            //Extract the alert, the event id and the data	
+            if (aps.ContainsKey(new NSString("alert")))
+            {
+                message = (aps[new NSString("alert")] as NSString).ToString();
+            }
+            if (aps.ContainsKey(new NSString("eventId")))
+            {
+                eventId = (aps[new NSString("eventId")] as NSNumber).ToString();
+            }
+            if (aps.ContainsKey(new NSString("data")))
+            {
+                data = (aps[new NSString("data")] as NSString).ToString();
+            }
+
+            NotificationBase notification;
+
+            int.TryParse(eventId, out int id);
+
+            if (id < 0)
+            {
+                notification = new WeatherNotification { Message = message, Data = data, Id = eventId };
+            }
+            else if(id == 0)
+            {
+                notification = null;
+            }
+            else
+            {
+                notification = new EventNotification { Message = message, Id = eventId };
+            }
+
+            return notification;
+        }
+
+
+        private void SetUpNotifications()
+        {
+            if (UIDevice.CurrentDevice.CheckSystemVersion(10, 0))
+            {
+                UNUserNotificationCenter.Current.RequestAuthorization(UNAuthorizationOptions.Alert | UNAuthorizationOptions.Badge | UNAuthorizationOptions.Sound,
+                                                                        (granted, error) =>
+                                                                        {
+                                                                            if (granted)
+                                                                                InvokeOnMainThread(UIApplication.SharedApplication.RegisterForRemoteNotifications);
+                                                                        });
+            }
+            else if (UIDevice.CurrentDevice.CheckSystemVersion(8, 0))
+            {
+                var pushSettings = UIUserNotificationSettings.GetSettingsForTypes(
+                        UIUserNotificationType.Alert | UIUserNotificationType.Badge | UIUserNotificationType.Sound,
+                        new NSSet());
+
+                UIApplication.SharedApplication.RegisterUserNotificationSettings(pushSettings);
+                UIApplication.SharedApplication.RegisterForRemoteNotifications();
+            }
+            else
+            {
+                UIRemoteNotificationType notificationTypes = UIRemoteNotificationType.Alert | UIRemoteNotificationType.Badge | UIRemoteNotificationType.Sound;
+                UIApplication.SharedApplication.RegisterForRemoteNotificationTypes(notificationTypes);
+            }
+        }
+
+        public override void RegisteredForRemoteNotifications(UIApplication application, NSData deviceToken)
+        {
+            try
+            {
+                string installationId = AppCenter.GetInstallIdAsync().GetAwaiter().GetResult().ToString();
+
+                Hub = new SBNotificationHub(UIHelpers.ListenConnectionString, UIHelpers.NotificationHubName);
+
+                Hub.UnregisterAll(deviceToken, (error) =>
+                {
+                    if (error != null)
+                    {
+                        System.Diagnostics.Debug.WriteLine("Error calling Unregister: {0}", error.ToString());
+                        return;
+                    }
+
+                    NSSet tags = new NSSet(installationId);
+                    Hub.RegisterNativeAsync(deviceToken, tags);
+                });
+            }
+            catch (Exception ex)
+            {
+                Crashes.TrackError(ex);
+            }                    	
+        }
+
+        public override void ReceivedRemoteNotification(UIApplication application, NSDictionary userInfo)
+        {
+            //Raised when notification comes and the app is open
+            ProcessNotification(userInfo, false);
+        }
+
+        [Export("application:didFailToRegisterForRemoteNotificationsWithError:")]
+        public override void FailedToRegisterForRemoteNotifications(UIApplication application, NSError error)
+        {
+            Crashes.TrackError(new Exception(error.Description));
+        }
+
+        void ProcessNotification(NSDictionary options, bool fromFinishedLaunching)
+        {
+            // Check to see if the dictionary has the aps key.  This is the notification payload you would have sent
+            if (null != options && options.ContainsKey(new NSString("aps")))
+            {
+                var notification = ParseNotification(options);
+                              
+                //If this came from the ReceivedRemoteNotification while the app was running,
+                // we of course need to manually process things like the sound, badge, and alert.
+                if (!fromFinishedLaunching)
+                {
+                    //Manually show an alert
+                    if (notification!=null)
+                    {
+                        var currentViewController = UIHelpers.GetCurrentViewController();
+                        if (currentViewController is AbstractViewController currentAbstractViewController)
+                        {
+                            currentAbstractViewController.PresentNotification(notification);
+                        }
+                        else
+                        {
+                            var notificationSnackBar = new TTGSnackbar(notification.Message)
+                            {
+                                BackgroundColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(255f, 255f, 245f)),
+                                MessageTextColor = UIColor.Black,
+                                MessageTextAlign = UITextAlignment.Center,
+                                Duration = TimeSpan.FromSeconds(5),
+                                AnimationType = TTGSnackbarAnimationType.FadeInFadeOut
+                            };
+                            var snackbarheight = notificationSnackBar.Frame.Height;
+                            var bottomMargin = UIHelpers.GetScreenHeight() - snackbarheight - 33;
+                            notificationSnackBar.BottomMargin = (float)bottomMargin;
+
+                            notificationSnackBar.Show();
+                        }
+                    }
+                }
+            }
+        }
+
+        private void SetUpGeolocation()
+        {
+            try
+            {
+                var geolocator = CrossGeolocator.Current;
+                var isLocationAvailable = geolocator?.IsGeolocationAvailable;
+            }
+            catch (Exception ex)
+            {
+                Crashes.TrackError(ex);
+            }
+        }
+
+        public override void OnResignActivation(UIApplication application)
+        {
+            // Invoked when the application is about to move from active to inactive state.
+            // This can occur for certain types of temporary interruptions (such as an incoming phone call or SMS message)
+            // or when the user quits the application and it begins the transition to the background state.
+            // Games should use this method to pause the game.
+            ImageService.Instance.SetExitTasksEarly(true);
+            DeActivated();
+        }
+
+        public override void DidEnterBackground(UIApplication application)
+        {
+            // Use this method to release shared resources, save user data, invalidate timers and store the application state.
+            // If your application supports background exection this method is called instead of WillTerminate when the user quits.            
+        }
+
+        public override void WillEnterForeground(UIApplication application)
+        {
+            // Called as part of the transiton from background to active state.
+            // Here you can undo many of the changes made on entering the background.           
+        }
+
+        public override void OnActivated(UIApplication application)
+        {
+            // Restart any tasks that were paused (or not yet started) while the application was inactive.
+            // If the application was previously in the background, optionally refresh the user interface.
+            ImageService.Instance.SetExitTasksEarly(false);
+            Activated();
+        }
+
+        public override void WillTerminate(UIApplication application)
+        {
+            // Called when the application is about to terminate. Save data, if needed. See also DidEnterBackground.
+        }
+
+        private void SetUpAppCenter()
+        {
+            InvokeOnMainThread(() =>
+            {
+                AppCenter.Start("934ec660-ec10-4f02-84f8-97dc71ee2e48", new[] { typeof(Crashes), typeof(Analytics) });
+            });
+        }
+
+        private void SetUpInstallationId()
+        {
+            Task.Factory.StartNew(async () =>
+            {
+                try
+                {
+                    var installationIdGuid = await AppCenter.GetInstallIdAsync();
+                    this.InstallationId = installationIdGuid.ToString();
+                }
+                catch (Exception ex)
+                {
+                    Crashes.TrackError(ex);
+                }
+            });
+        }
+
+        private void Activated()
+        {
+            var topViewController = UIHelpers.FindTopViewController(UIHelpers.FindPresentedViewController());
+
+            if (topViewController is IDisposableViewController topAbstractViewController)
+            {
+                topAbstractViewController.Activated();
+            }
+
+            ServicesProvider.ServicesClient.StartServices();
+        }
+
+        private void DeActivated()
+        {
+            var topViewController = UIHelpers.FindTopViewController(UIHelpers.FindPresentedViewController());
+
+            if (topViewController is IDisposableViewController topAbstractViewController)
+            {
+                topAbstractViewController.DeActivated();
+            }
+
+            ServicesProvider.ServicesClient.StopServices();
+
+            ServicesProvider.AlertProvider?.Dismiss();
+        }
+
+        public void ShowMessageForInProgressTransferRequest()
+        {
+            InvokeOnMainThread(() =>
+            {
+                var topViewController = UIHelpers.FindTopViewController(UIHelpers.FindPresentedViewController());
+                if (topViewController is TransferRequestViewController)
+                {
+                    //do nothing if current view controller is TransferRequestViewController
+                }
+                else
+                {
+                    ServicesProvider.AlertProvider.Show(Constants.YouHaveATransferRequestInProgress);
+                }
+            });
+        }
+    }
+}
+

@@ -76,16 +76,16 @@ namespace Api.Controllers
 			}
 		}
 
-		//http://localhost:65195/NotificationImages/blabla
-		[Route("NotificationImages/{imageName}")]
+		//http://localhost:65195/EventsImages/blabla
+		[Route("EventsImages/{imageName}")]
 		[HttpGet]
 		[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
-		public IActionResult GetNotificationImage(string imageName)
+		public IActionResult GetEventsImage(string imageName)
 		{
 			try
 			{
 				string contentRootPath = WebHostEnvironment.ContentRootPath;
-				string imagePath = Path.Combine(contentRootPath, "Images", "Notifications", imageName);
+				string imagePath = Path.Combine(contentRootPath, "Images", "Events", imageName);
 				byte[] result = this.ImageService.GetImage(imagePath + ".jpg");
 				return File(result, "image/jpeg");
 			}

@@ -30,6 +30,8 @@ using FileProvider = Android.Support.V4.Content.FileProvider;
 using Observable = System.Reactive.Linq.Observable;
 using Framework.Common;
 using Framework.Helpers;
+using Exception = System.Exception;
+using Stream = System.IO.Stream;
 using Uri = Android.Net.Uri;
 
 namespace Hotel.Droid.Activities
@@ -40,6 +42,7 @@ namespace Hotel.Droid.Activities
 	{
 		private IDisposable clickSubmitObservable;
 		private IDisposable clickTakePhotoObservable;
+		private IDisposable clickSelectFileObservable;
 		private Button submitButton;
 		private ProgressBar submitProgressBar;
 		private SubmitMealMenuItemTask submitMenuMenuTask;
@@ -51,10 +54,12 @@ namespace Hotel.Droid.Activities
 		private Spinner categoriesSpinner;
 		private AppCompatImageView photoImageView;
 		private ImageButton takePhotoButton;
+		private ImageButton selectFileButton;
 		private GetMealMenuTask getMenuTask;
 		private MealMenu mealMenu;
 		private static int REQUEST_IMAGE_CAPTURE = 1;
 		private string currentPhotoPath;
+		private FileResult selectedFileResult;
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -92,29 +97,32 @@ namespace Hotel.Droid.Activities
 		private void Init()
 		{
 			this.ParentView = FindViewById<RelativeLayout>(Resource.Id.add_menu_item_activity_relative_content);
-
 			this.titleEditText = FindViewById<TextInputEditText>(Resource.Id.add_menu_item_activity_title_edit_text);
 			this.shortDescriptionEditText = FindViewById<TextInputEditText>(Resource.Id.add_menu_item_activity_short_description_edit_text);
 			this.longDescriptionEditText = FindViewById<TextInputEditText>(Resource.Id.add_menu_item_activity_long_description_edit_text);
-
 			this.priceEditText = FindViewById<TextInputEditText>(Resource.Id.add_menu_item_activity_price_edit_text);
 			this.isAvailableCheckbox = FindViewById<CheckBox>(Resource.Id.add_menu_item_activity_is_available_checkbox);
-
 			this.submitProgressBar = FindViewById<ProgressBar>(Resource.Id.add_menu_item_activity_submit_request_progress);
+			this.submitButton = FindViewById<Button>(Resource.Id.add_menu_item_activity_submit_item_button);
+			this.photoImageView = FindViewById<AppCompatImageView>(Resource.Id.add_menu_item_activity_photo);
+			this.takePhotoButton = FindViewById<ImageButton>(Resource.Id.add_menu_item_activity_photo_button);
+			this.selectFileButton =  FindViewById<ImageButton>(Resource.Id.add_menu_item_activity_file_button);
+			this.categoriesSpinner = FindViewById<Spinner>(Resource.Id.add_menu_item_activity_categories_spinner);
+
+			if (this.ParentView == null || this.titleEditText == null || this.shortDescriptionEditText == null ||
+			    this.longDescriptionEditText == null ||
+			    this.priceEditText == null || this.isAvailableCheckbox == null || this.submitProgressBar == null ||
+			    this.submitButton == null ||
+			    this.photoImageView == null || this.takePhotoButton == null || this.selectFileButton == null ||
+			    this.categoriesSpinner == null)
+				return;
+
 			this.submitProgressBar.Visibility = ViewStates.Gone;
 
-			this.submitButton = FindViewById<Button>(Resource.Id.add_menu_item_activity_submit_item_button);
-
-			this.photoImageView = FindViewById<AppCompatImageView>(Resource.Id.add_menu_item_activity_photo);
-
-			if (this.SupportActionBar != null)
-				this.SupportActionBar.CustomView.FindViewById<TextView>(Resource.Id.activity_title_bar_textview).Text = "Add Menu Item";
-
-			if (string.IsNullOrWhiteSpace(this.currentPhotoPath))
-				this.currentPhotoPath = this.Intent.GetStringExtra("CurrentPhotoPath");
-
-			this.takePhotoButton = FindViewById<ImageButton>(Resource.Id.add_menu_item_activity_photo_button);
-
+			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
+			if (titleBarTextView != null)
+				titleBarTextView.Text = "Add Menu Item";
+			
 			clickSubmitObservable?.Dispose();
 			clickSubmitObservable = Observable.FromEventPattern(
 					handler => this.submitButton.Click += handler,
@@ -135,13 +143,35 @@ namespace Hotel.Droid.Activities
 					handler => this.takePhotoButton.Click -= handler)
 				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
 				.SelectMany(x => x.Take(1))
-				.Select(x => Observable.FromAsync(async () => { await TakePhoto(); }))
+				.Select(x => Observable.FromAsync(async () =>
+				{
+					this.selectedFileResult = null;
+					await TakePhoto();
+
+				}))
 				.Concat()
 				.SubscribeOn(TaskPoolScheduler.Default)
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe();
 
-			this.categoriesSpinner = FindViewById<Spinner>(Resource.Id.add_menu_item_activity_categories_spinner);
+			clickSelectFileObservable?.Dispose();
+			clickSelectFileObservable = Observable.FromEventPattern(
+					handler => this.selectFileButton.Click += handler,
+					handler => this.selectFileButton.Click -= handler)
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.Select(x => Observable.FromAsync(async () =>
+				{
+					this.currentPhotoPath = null;
+					await PickImage();
+
+				}))
+				.Concat()
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe();
+			
+			
 			if (this.categoriesSpinner.Adapter == null)
 				this.categoriesSpinner.Adapter = new ArrayAdapter(this, Android.Resource.Layout.SimpleSpinnerDropDownItem, new List<string> { "Categories" });
 
@@ -196,6 +226,7 @@ namespace Hotel.Droid.Activities
 				}
 			}
 		}
+		
 
 		protected override void OnActivityResult(int requestCode, Result resultCode, Intent data)
 		{
@@ -242,6 +273,42 @@ namespace Hotel.Droid.Activities
 			this.currentPhotoPath = image.AbsolutePath;
 
 			return image;
+		}
+
+		private async Task PickImage()
+		{
+			try
+			{
+				this.selectedFileResult = await FilePicker.PickAsync(new PickOptions { FileTypes = FilePickerFileType.Images });
+
+				if (this.selectedFileResult != null)
+				{
+					Bitmap bitmap = null;
+					await Task.Run(async () =>
+					{
+						Stream stream = await this.selectedFileResult.OpenReadAsync();
+						byte[] byteArrayImage = null;
+						using (MemoryStream ms = new MemoryStream())
+						{
+							await stream.CopyToAsync(ms);
+							byteArrayImage = ms.ToArray();
+						}
+						bitmap = await BitmapFactory.DecodeByteArrayAsync(byteArrayImage, 0, byteArrayImage.Length);
+					});
+
+					if (bitmap != null)
+					{	
+						MainThread.BeginInvokeOnMainThread(() =>
+						{
+							this.photoImageView.SetImageBitmap(bitmap);
+						});
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+			}
 		}
 
 		private void BroadcastNewImageCreation()
@@ -322,7 +389,6 @@ namespace Hotel.Droid.Activities
 		{
 			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
 			existingExtras.PutInt("SelectedMealMenuCategory", this.categoriesSpinner.SelectedItemPosition);
-			existingExtras.PutInt("CurrentPhotoPath", this.categoriesSpinner.SelectedItemPosition);
 			this.Intent?.PutExtras(existingExtras);
 			base.OnSaveInstanceState(outState);
 		}
@@ -353,7 +419,7 @@ namespace Hotel.Droid.Activities
 			};
 
 			this.submitProgressBar.Visibility = ViewStates.Visible;
-			this.submitMenuMenuTask = new SubmitMealMenuItemTask(this, newItemModel);
+			this.submitMenuMenuTask = new SubmitMealMenuItemTask(this, newItemModel,this.selectedFileResult);
 			this.submitMenuMenuTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
@@ -367,9 +433,11 @@ namespace Hotel.Droid.Activities
 		{
 			clickSubmitObservable?.Dispose();
 			clickTakePhotoObservable?.Dispose();
+			clickSelectFileObservable?.Dispose();
 
-			if (this.categoriesSpinner.OnItemSelectedListener != null)
-				this.categoriesSpinner.OnItemSelectedListener = null;
+			this.photoImageView?.SetImageBitmap(null);
+
+			this.categoriesSpinner.OnItemSelectedListener = null;
 
 			this.submitMenuMenuTask?.Cancel(true);
 			this.submitMenuMenuTask = null;
@@ -394,13 +462,15 @@ namespace Hotel.Droid.Activities
 		{
 			private WeakReference<AddMenuItemActivity> _weakActivity;
 			private MealMenuItemModel _mealMenuItemModel;
+			private FileResult _selectedFileResult;
 			private string message;
 			private bool success;
 
-			public SubmitMealMenuItemTask(AddMenuItemActivity activity, MealMenuItemModel itemModel)
+			public SubmitMealMenuItemTask(AddMenuItemActivity activity, MealMenuItemModel itemModel,FileResult selectedFileResult)
 			{
 				this._weakActivity = new WeakReference<AddMenuItemActivity>(activity);
 				this._mealMenuItemModel = itemModel;
+				this._selectedFileResult = selectedFileResult;
 			}
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
@@ -410,7 +480,6 @@ namespace Hotel.Droid.Activities
 					if (!string.IsNullOrWhiteSpace(this._mealMenuItemModel.PhotoPath))
 					{
 						//Process the image
-
 						BitmapFactory.Options bmOptions = new BitmapFactory.Options();
 						bmOptions.InJustDecodeBounds = true;
 
@@ -431,6 +500,27 @@ namespace Hotel.Droid.Activities
 						{
 							photoBitmap.Compress(Bitmap.CompressFormat.Jpeg, 100, stream);
 							byte[] bytes = stream.ToArray();
+							this._mealMenuItemModel.PhotoEncodedString = Convert.ToBase64String(bytes);
+						}
+					}
+					else if (this._selectedFileResult!=null)
+					{
+						byte[] bytes = null;
+						Func<Task> loadImage = async () =>
+						{
+							Stream stream = await this._selectedFileResult.OpenReadAsync();
+							
+							using (MemoryStream ms = new MemoryStream())
+							{
+								await stream.CopyToAsync(ms);
+								bytes = ms.ToArray();
+							}
+						};
+
+						loadImage().Wait();
+
+						if(bytes != null)
+						{
 							this._mealMenuItemModel.PhotoEncodedString = Convert.ToBase64String(bytes);
 						}
 					}

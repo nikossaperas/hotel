@@ -7,6 +7,5 @@ namespace Api.Interfaces
 		Task Reset();
 		Task Start();
 		void Shutdown();
-		Task AddEventsNotificationsScheduleToQuartz();
 	}
 }

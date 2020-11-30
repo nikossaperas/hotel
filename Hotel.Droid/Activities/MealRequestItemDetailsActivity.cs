@@ -20,6 +20,7 @@ using Hotel.Droid.Helpers;
 using Microsoft.AppCenter.Crashes;
 using Xamarin.Essentials;
 using Framework.Helpers;
+using Hotel.Droid.Services;
 
 namespace Hotel.Droid.Activities
 {
@@ -218,7 +219,7 @@ namespace Hotel.Droid.Activities
 
 		private async Task<bool> IsVerifiedUser()
 		{
-			if (!(await Account.ValidReservation()))
+			if (!(await ServicesProvider.Account.ValidReservation()))
 			{
 				if (this.dialog != null && this.dialog.IsShowing)
 				{
@@ -235,7 +236,7 @@ namespace Hotel.Droid.Activities
 				}
 				return false;
 			}
-			else if (await Account.HasReservationExpired())
+			else if (await ServicesProvider.Account.HasReservationExpired())
 			{
 				if (this.dialog != null && this.dialog.IsShowing)
 				{

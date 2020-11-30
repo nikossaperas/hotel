@@ -12,6 +12,7 @@ using Framework.Helpers;
 using Framework.Models;
 using Hotel.Droid.CustomViews;
 using Hotel.Droid.Helpers;
+using Hotel.Droid.Services;
 
 namespace Hotel.Droid.Fragments
 {

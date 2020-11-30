@@ -9,6 +9,7 @@ using AndroidX.ConstraintLayout.Widget;
 using AndroidX.RecyclerView.Widget;
 using Framework.Common;
 using Hotel.Droid.Helpers;
+using Hotel.Droid.Services;
 
 namespace Hotel.Droid.ViewHolders
 {

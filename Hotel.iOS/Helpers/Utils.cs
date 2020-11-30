@@ -1,0 +1,223 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Threading;
+using System.Threading.Tasks;
+using Foundation;
+using Microsoft.AppCenter.Crashes;
+using Xamarin.Essentials;
+
+namespace Hotel.iOS.Helpers
+{
+    public static class Utils
+    {
+        public static async Task<string> GetJson(string url, CancellationToken cancellationToken, Dictionary<string, string> headers = null, int minutesTimeout = 5)
+        {
+            try
+            {
+                string jsonStringResult;
+
+                using (var client = new HttpClient())
+                {
+                    client.Timeout = TimeSpan.FromMinutes(minutesTimeout);
+
+                    if (headers != null && headers.Any())
+                    {
+                        foreach (var header in headers)
+                        {
+                            client.DefaultRequestHeaders.Add(header.Key, header.Value);
+                        }
+                    }
+
+                    cancellationToken.ThrowIfCancellationRequested();
+
+                    using (var response = await client.GetAsync(url, cancellationToken))
+                    {
+                        jsonStringResult = await response.Content.ReadAsStringAsync().WithCancellation(cancellationToken);
+                    }
+                }
+
+                return jsonStringResult;
+            }
+            catch (Exception ex) when (ex is OperationCanceledException)
+            {                
+               
+            }
+            catch (Exception ex) when (ex is WebException exception && exception.Status == WebExceptionStatus.RequestCanceled)
+            {
+               
+            }
+            catch (Exception ex)
+            {
+                
+                Crashes.TrackError(ex);
+            }
+            return default;
+        }
+
+        public static async Task<string> PostJson(string url, string jsonString, CancellationToken cancellationToken, Dictionary<string, string> headers = null, int minutesTimeout = 5)
+        {
+            try
+            {
+                string jsonStringResult;
+
+                using (var client = new HttpClient())
+                {
+                    client.Timeout = TimeSpan.FromMinutes(minutesTimeout);
+
+                    if (headers != null && headers.Any())
+                    {
+                        foreach (var header in headers)
+                        {
+                            client.DefaultRequestHeaders.Add(header.Key, header.Value);
+                        }
+                    }
+
+                    cancellationToken.ThrowIfCancellationRequested();
+
+                    using (var response = await client.PostAsync(url, new StringContent(jsonString), cancellationToken))
+                    {
+                        jsonStringResult = await response.Content.ReadAsStringAsync().WithCancellation(cancellationToken);
+                    }
+                }
+
+                return jsonStringResult;
+            }
+            catch (Exception ex) when (ex is OperationCanceledException)
+            {
+
+            }
+            catch (Exception ex) when (ex is WebException exception && exception.Status == WebExceptionStatus.RequestCanceled)
+            {
+
+            }
+            catch (Exception ex)
+            {
+                Crashes.TrackError(ex);
+            }
+            return default;
+        }
+
+        public static Task<T> WithCancellation<T>(this Task<T> task, CancellationToken cancellationToken)
+        {
+            return task.IsCompleted
+            ? task : task.ContinueWith(completedTask => completedTask.GetAwaiter().GetResult(), cancellationToken, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
+        }
+
+        public static DateTime GetCurrentLocalDateTime()
+        {
+            var gmtTime = ((new DateTimeOffset(DateTime.UtcNow)).ToUniversalTime().DateTime);
+            var greeceTime = gmtTime.AddHours(3);
+
+            return greeceTime;
+        }
+
+        public static DateTime UTCDateTimeToLocal(DateTime utcDateTime)
+        {            
+            var greeceTime = utcDateTime.AddHours(3);
+            return greeceTime;
+        }
+
+        public static long GetCurrentUnixTimeInMilliseconds()
+        {
+            return new DateTimeOffset(GetCurrentLocalDateTime()).ToUnixTimeMilliseconds();
+        }
+
+        public static DateTime GetDateFromUnixTimeMilliseconds(long requestTimeinUnixMilliseconds)
+        {
+            return (new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddMilliseconds(requestTimeinUnixMilliseconds).ToUniversalTime().AddHours(3));
+        }
+
+        public static string RemoveSpecialCharactersFromString(string input)
+        {
+            return string.Concat(input.Where(x => char.IsDigit(x) && !char.IsSymbol(x)));
+        }
+
+        public static Dictionary<string, string> GetQueryStringDictionaryFromURL(string url)
+        {
+            var uri = new Uri(url);
+            var query = uri.Query.Substring(uri.Query.IndexOf('?') + 1); // +1 for skipping '?'
+            var pairs = query.Split('&');
+            return pairs
+                .Select(o => o.Split('='))
+                .Where(items => items.Count() == 2)
+                .ToDictionary(pair => Uri.UnescapeDataString(pair[0]),
+                pair => Uri.UnescapeDataString(pair[1]));
+        }
+    }
+
+    public static class PolylineDecoder
+    {
+        public static List<Location> DecodePolylinePoints(string encodedPoints)
+        {
+            if (encodedPoints == null || encodedPoints == "") return null;
+            List<Location> poly = new List<Location>();
+            char[] polylinechars = encodedPoints.ToCharArray();
+            int index = 0;
+            int currentLat = 0;
+            int currentLng = 0;
+            int next5bits;
+            int sum;
+            int shifter;
+            try
+            {
+                while (index < polylinechars.Length)
+                {
+                    // calculate next latitude
+                    sum = 0;
+                    shifter = 0;
+                    do
+                    {
+                        next5bits = (int)polylinechars[index++] - 63;
+                        sum |= (next5bits & 31) << shifter;
+                        shifter += 5;
+                    } while (next5bits >= 32 && index < polylinechars.Length);
+                    if (index >= polylinechars.Length)
+                        break;
+                    currentLat += (sum & 1) == 1 ? ~(sum >> 1) : (sum >> 1);
+                    //calculate next longitude
+                    sum = 0;
+                    shifter = 0;
+                    do
+                    {
+                        next5bits = (int)polylinechars[index++] - 63;
+                        sum |= (next5bits & 31) << shifter;
+                        shifter += 5;
+                    } while (next5bits >= 32 && index < polylinechars.Length);
+                    if (index >= polylinechars.Length && next5bits >= 32)
+                        break;
+                    currentLng += (sum & 1) == 1 ? ~(sum >> 1) : (sum >> 1);
+                    Location p = new Location(Convert.ToDouble(currentLat) / 100000.0,
+                        Convert.ToDouble(currentLng) / 100000.0);
+                    poly.Add(p);
+                }
+            }
+            catch (Exception ex)
+            {
+                Crashes.TrackError(ex);
+            }
+            return poly;
+        }
+    }
+
+    public static class NSDateExtensions
+    {
+        static DateTime reference = new DateTime(2001, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc);
+
+        public static DateTime ToDateTime(this NSDate date)
+        {
+            var utcDateTime = reference.AddSeconds(date.SecondsSinceReferenceDate);
+            var dateTime = utcDateTime.ToLocalTime();
+            return dateTime;
+        }
+
+        public static NSDate ToNSDate(this DateTime datetime)
+        {
+            var utcDateTime = datetime.ToUniversalTime();
+            var date = NSDate.FromTimeIntervalSinceReferenceDate((utcDateTime - reference).TotalSeconds);
+            return date;
+        }
+    }
+}

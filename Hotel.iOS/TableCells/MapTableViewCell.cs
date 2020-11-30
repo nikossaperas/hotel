@@ -1,0 +1,117 @@
+﻿using System;
+using System.Linq;
+using System.Reactive.Concurrency;
+using System.Reactive.Linq;
+using System.Threading;
+using Hotel.iOS.Helpers;
+using MapKit;
+using UIKit;
+using Xamarin.Essentials;
+using CoreLocation;
+
+namespace Hotel.iOS
+{
+	public partial class MapTableViewCell : AbstractTableViewCell
+    {
+		private IDisposable _goToFullMapClickObservable;
+		private IDisposable _openMapAppClickObservable;
+
+		public UIView MapWrapper => MapViewWrapper;
+
+		public UIButton FullMapButton => GoToFullMapButton;
+
+		public UIButton OpenMapAppButton => GoToMapAppButton;
+
+		public MapTableViewCell(IntPtr handle) : base(handle)
+		{
+            
+        }
+        
+		public void InitializeMap()
+		{
+            var existingMapView = this.MapViewWrapper.Subviews.FirstOrDefault(v => v is MKMapView) as MKMapView;
+
+            if (existingMapView != null)
+            {
+                existingMapView.RemoveAnnotations();
+                existingMapView.Delegate = null;
+            } 
+            
+			var mapView = existingMapView?? new MKMapView(new CoreGraphics.CGRect(0, 0, UIHelpers.GetStandardImageWidth(), UIHelpers.GetStandardImageHeight()));
+            mapView.SetRegion(new MKCoordinateRegion(new CLLocationCoordinate2D { Latitude = Constants.IlianthosHousesLatitude, Longitude = Constants.IlianthosHousesLongitude }, new MKCoordinateSpan(0.1, 0.1)), animated: false);
+            mapView.Delegate = new MapPinDelegate();
+
+			// add an annotation
+			mapView.AddAnnotations(new MKPointAnnotation()
+			{
+				Title = Constants.IlianthosHouses,
+				Coordinate = new CLLocationCoordinate2D(Constants.IlianthosHousesLatitude, Constants.IlianthosHousesLongitude)
+			});
+
+            mapView.MapType = MKMapType.Standard;
+            mapView.ZoomEnabled = false;
+            mapView.UserInteractionEnabled = false;
+            mapView.ScrollEnabled = false;
+            mapView.ShowsUserLocation = false;
+
+            if (existingMapView != null)
+            {
+                mapView.SetNeedsDisplay();
+            }
+            else
+            {
+                NSLayoutConstraint.Create(this.MapWrapper, NSLayoutAttribute.Height, NSLayoutRelation.Equal, 0, UIHelpers.GetStandardImageHeight()).Active = true;
+                this.MapWrapper.AddSubview(mapView);
+                this.MapWrapper.BringSubviewToFront(this.FullMapButton);
+                this.MapWrapper.BringSubviewToFront(this.OpenMapAppButton);
+            }
+		}
+
+		public override void DisposeSubscriptions()
+		{
+			this._goToFullMapClickObservable?.Dispose();
+			this._goToFullMapClickObservable = null;
+			this._openMapAppClickObservable?.Dispose();
+			this._openMapAppClickObservable = null;
+
+			base.DisposeSubscriptions();
+        }
+
+		public override void BindSubscriptions()
+		{
+			this._goToFullMapClickObservable = this._goToFullMapClickObservable ?? Observable.FromEventPattern(
+				  handler => this.FullMapButton.TouchUpInside += handler,
+				  handler => this.FullMapButton.TouchUpInside -= handler)
+			  .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+			  .SelectMany(x => x.Take(1))
+			  .SubscribeOn(TaskPoolScheduler.Default)
+			  .ObserveOn(SynchronizationContext.Current)
+			  .Subscribe(onNext: (obj) =>
+			  {
+				  if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
+					  return;
+
+				  var homeUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == Enums.NavigationControllers.HomeUINavigationController.ToString());
+				  var targetViewController = UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(Enums.Controllers.FullMapViewController.ToString());
+				  (homeUiNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
+
+			  });
+
+			this._openMapAppClickObservable = this._openMapAppClickObservable ?? Observable.FromEventPattern(
+					handler => this.OpenMapAppButton.TouchUpInside += handler,
+					handler => this.OpenMapAppButton.TouchUpInside -= handler)
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.Select(x => Observable.FromAsync(async () =>
+				{
+					await Map.OpenAsync(latitude: Constants.IlianthosHousesLatitude, longitude: Constants.IlianthosHousesLongitude, options: new MapLaunchOptions { Name = Constants.IlianthosHouses, NavigationMode = NavigationMode.Driving });
+				}))
+				.Concat()
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe();
+
+            base.BindSubscriptions();
+        }
+	}
+}

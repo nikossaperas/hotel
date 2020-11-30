@@ -31,7 +31,9 @@ using Hotel.Droid.Interfaces;
 using Microsoft.AppCenter.Crashes;
 using ZXing.Mobile;
 using Framework.Common;
+using Framework.Helpers;
 using Hotel.Droid.Listeners;
+using Hotel.Droid.Services;
 using ZXing;
 
 namespace Hotel.Droid.Fragments
@@ -94,7 +96,7 @@ namespace Hotel.Droid.Fragments
 			Task.Run(async () =>
 			{
 
-				bool alreadyVerifiedReservation = await Account.ValidReservation();
+				bool alreadyVerifiedReservation = await ServicesProvider.Account.ValidReservation();
 
 				MainThread.BeginInvokeOnMainThread(() =>
 				{
@@ -143,7 +145,7 @@ namespace Hotel.Droid.Fragments
 			.SelectMany(x => x.Take(1))
 			.Select(x => Observable.FromAsync(async () =>
 			{
-				await Account.Logout();
+				await ServicesProvider.Account.Logout();
 
 				MainThread.BeginInvokeOnMainThread(() =>
 				{
@@ -431,7 +433,7 @@ namespace Hotel.Droid.Fragments
 				if (verifyReservationFragment != null)
 				{
 					HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-					Task<HttpResponseMessage> getValidReservationCode = httpClient.GetAsync($"https://ilianthoshouses.com/VerifyReservation/{this.reservationCode}/{this.installationId}");
+					Task<HttpResponseMessage> getValidReservationCode = httpClient.GetAsync(Urls.GetVerifyReservationURL(this.reservationCode,this.installationId));
 
 					Func<Task> ValidReservationCode = async () =>
 					{

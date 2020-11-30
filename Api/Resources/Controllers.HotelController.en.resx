@@ -1,0 +1,831 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Anthos_House_Amentities_Json" xml:space="preserve">
+    <value>{
+  "Groups": [
+    {
+      "Title": "Basic",
+      "Sections": [
+        {
+          "Title": "Wifi",
+          "Text": "Continuous access in the listing",
+          "OnDisplay": true
+        },
+        {
+          "Title": "",
+          "Text": "Air conditioning",
+          "OnDisplay": true
+        },
+        {
+          "Title": "",
+          "Text": "Iron",
+          "OnDisplay": false
+        },
+        {
+          "Title": "Laptop friendly workspace",
+          "Text": "A table or desk with space for a laptop and a chair that’s comfortable to work in",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "TV",
+          "OnDisplay": true
+        },
+        {
+          "Title": "Essentials",
+          "Text": "Towels, bed sheets, soap, and toilet paper",
+          "OnDisplay": false
+        },
+        {
+          "Title": "Heating",
+          "Text": "Central heating or a heater in the listing",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Ethernet connection",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Hot water",
+          "OnDisplay": true
+        }
+      ]
+    },
+    {
+      "Title": "Family features",
+      "Sections": [
+        {
+          "Title": "",
+          "Text": "Free parking on premises",
+          "OnDisplay": true
+        },
+        {
+          "Title": "Single level home",
+          "Text": "No stairs in home",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Free street parking",
+          "OnDisplay": false
+        }
+      ]
+    },
+    {
+      "Title": "Dining",
+      "Sections": [
+        {
+          "Title": "Kitchen",
+          "Text": "Space where guests can cook their own meals",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Coffee maker",
+          "OnDisplay": false
+        },
+        {
+          "Title": "Cooking basics",
+          "Text": "Pots and pans, oil, salt and pepper",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Dishes and silverware",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Refrigerator",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Oven",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Stove",
+          "OnDisplay": false
+        }
+      ]
+    },
+    {
+      "Title": "Guest access",
+      "Sections": [
+        {
+          "Title": "",
+          "Text": "Host greets you",
+          "OnDisplay": false
+        }
+      ]
+    },
+    {
+      "Title": "Logistics",
+      "Sections": [
+        {
+          "Title": "Luggage dropoff allowed",
+          "Text": "For guests' convenience when they have early arrival or late departure",
+          "OnDisplay": true
+        }
+      ]
+    },
+    {
+      "Title": "Bed and bath",
+      "Sections": [
+        {
+          "Title": "",
+          "Text": "Hair dryer",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Hangers",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Shampoo",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Bed linens",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Extra pillows and blankets",
+          "OnDisplay": false
+        }
+      ]
+    },
+    {
+      "Title": "Outdoor",
+      "Sections": [
+        {
+          "Title": "",
+          "Text": "Patio or balcony",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Garden or backyard",
+          "OnDisplay": false
+        }
+      ]
+    },
+    {
+      "Title": "Safety features",
+      "Sections": [
+        {
+          "Title": "",
+          "Text": "First aid kit",
+          "OnDisplay": false
+        }
+      ]
+    }
+  ]
+}</value>
+  </data>
+  <data name="Anthos_House_General_Description" xml:space="preserve">
+    <value>&lt;p&gt;Beautiful house in a quiet area at Ano Mera. Just 9,6 km from town and few minutes drive from the island's most beautiful beaches.
+The house has a living room with a single bed and a sofa bed, 1 separate bedroom with one double bed, 1 bathroom and a fully equipped kitchen. It's part of a modern - cycladic compound inside a farmyard.&lt;/p&gt;</value>
+  </data>
+  <data name="Anthos_House_Getting_Around" xml:space="preserve">
+    <value>&lt;p&gt;The house is 25 min. walk away from the bus stop in Ano Mera. The bus can take you to Mykonos town, Elia beach and Kalafatis beach.
+Inside the property, there is free parking.
+It is strongly recommended to rent a car/scooter/atv to travel around the island.&lt;/p&gt;</value>
+  </data>
+  <data name="Anthos_House_Guest_Access" xml:space="preserve">
+    <value>&lt;p&gt;There is free parking area inside the premises.
+The farmyard includes the familly's orchard and olive trees.&lt;/p&gt;</value>
+  </data>
+  <data name="Anthos_House_House_Accessibility_Json" xml:space="preserve">
+    <value>{"Groups":[{"Title":"Entering the home","Sections":[{"Title":"","Text":"Wide doorway"},{"Title":"","Text":"Well-lit path to entrance"}]},{"Title":"Getting around","Sections":[{"Title":"Wide hallway clearance","Text":"The hallways on the ground floor are at least 36 inches wide."}]}]}</value>
+  </data>
+  <data name="Anthos_House_Neighborhood" xml:space="preserve">
+    <value>&lt;p&gt;Asimina’s home is located in Mikonos, Egeo, Greece.&lt;p&gt; &lt;p&gt;The house is located in a quiet neighbourhood. In 1,9 km there is the center of Ano Mera village, where you can find restaurants, super markets, butcher shop, bakeries, grocery store, tobacco shop, pharmacy, souvenir shops. There is also the 17th century monastery of Panagia Tourliani, which you should visit!
+The nearest beaches are: Fokos beach (3 km - 9 min.), Lia beach (5,5 km - 12 min.), Ftelia (4 km - 9 min.), Kalo Livadi and Kalafatis beach (4,4 km - 10 min.) and much more. &lt;/p&gt; &lt;p&gt; In a walking distance, there is 'Mykonos Vioma - Organic Vineyard' and 'Mykonos Horseland'. Also, you will find 'Mykonos Brewing Company' and the traditional cheese makers 'Mykonos Farmers', which you can visit upon request. They all worth visiting!&lt;/p&gt;</value>
+  </data>
+  <data name="Anthos_House_Sleeping_Arrangements_Json" xml:space="preserve">
+    <value>{"Groups":[{"Title":"Berdrooms","Sections":[{"Title":"Berdroom1","Text":"1 double bed"}]},{"Title":"Common spaces","Sections":[{"Title":"","Text":"1 single bed, 1 sofa bed"}]}]}</value>
+  </data>
+  <data name="Anthos_House_The_Space" xml:space="preserve">
+    <value>&lt;p&gt;Welcome to Ilianthos houses!
+The house was build in 2016 and can host 2-4 persons. There is a living room with a fully equipped kitchen and enough space to relax. There is one bedroom with a double bed 1,50 m. x 2,00 m. and one bathroom. The visitors can use the smart TV (with Netflix).
+The house has a beautiful yard with a pergola where you can take your afternoon coffee.
+The house is part of a three houses compound which you can find in the platform too.&lt;/p&gt;</value>
+  </data>
+  <data name="Faethon_House_Amentities_Json" xml:space="preserve">
+    <value>{
+  "Groups": [
+    {
+      "Title": "Basic",
+      "Sections": [
+        {
+          "Title": "Wifi",
+          "Text": "Continuous access in the listing",
+          "OnDisplay": true
+        },
+        {
+          "Title": "",
+          "Text": "Air conditioning",
+          "OnDisplay": true
+        },
+        {
+          "Title": "",
+          "Text": "Iron",
+          "OnDisplay": false
+        },      
+        {
+          "Title": "",
+          "Text": "TV",
+          "OnDisplay": true
+        },
+        {
+          "Title": "Essentials",
+          "Text": "Towels, bed sheets, soap, and toilet paper",
+          "OnDisplay": false
+        },
+        {
+          "Title": "Heating",
+          "Text": "Central heating or a heater in the listing",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Ethernet connection",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Hot water",
+          "OnDisplay": true
+        }
+      ]
+    },
+    {
+      "Title": "Family features",
+      "Sections": [
+        {
+          "Title": "",
+          "Text": "Free parking on premises",
+          "OnDisplay": true
+        },
+        {
+          "Title": "Single level home",
+          "Text": "No stairs in home",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Free street parking",
+          "OnDisplay": false
+        }
+      ]
+    },
+    {
+      "Title": "Dining",
+      "Sections": [
+        {
+          "Title": "Kitchen",
+          "Text": "Space where guests can cook their own meals",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Coffee maker",
+          "OnDisplay": false
+        },
+        {
+          "Title": "Cooking basics",
+          "Text": "Pots and pans, oil, salt and pepper",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Dishes and silverware",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Refrigerator",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Oven",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Stove",
+          "OnDisplay": false
+        }
+      ]
+    },
+    {
+      "Title": "Guest access",
+      "Sections": [
+        {
+          "Title": "",
+          "Text": "Host greets you",
+          "OnDisplay": false
+        }
+      ]
+    },
+    {
+      "Title": "Logistics",
+      "Sections": [
+        {
+          "Title": "Luggage dropoff allowed",
+          "Text": "For guests' convenience when they have early arrival or late departure",
+          "OnDisplay": true
+        }
+      ]
+    },
+    {
+      "Title": "Bed and bath",
+      "Sections": [
+        {
+          "Title": "",
+          "Text": "Hair dryer",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Hangers",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Shampoo",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Bed linens",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Extra pillows and blankets",
+          "OnDisplay": false
+        }
+      ]
+    },
+    {
+      "Title": "Outdoor",
+      "Sections": [
+        {
+          "Title": "",
+          "Text": "Patio or balcony",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Garden or backyard",
+          "OnDisplay": false
+        }
+      ]
+    },
+    {
+      "Title": "Safety features",
+      "Sections": [
+        {
+          "Title": "",
+          "Text": "First aid kit",
+          "OnDisplay": false
+        }
+      ]
+    }
+  ]
+}</value>
+  </data>
+  <data name="Faethon_House_General_Description" xml:space="preserve">
+    <value>&lt;p&gt;Adorable house in a property within farmyard. It is 1,9 km from the centre of Ano Mera village and 9,6 km from Mykonos Town. Really close to Mykonos' best beaches. Private front yard with view to the family's orchard.&lt;/p&gt;</value>
+  </data>
+  <data name="Faethon_House_Getting_Around" xml:space="preserve">
+    <value>&lt;p&gt;The house is ideal for two people. It includes a double bed 1,60 x 2,00 m. and a sofa bed. There is a fully equipped kitchen and a private bathroom. There is a covered front yard in the entrance with a build-in sofa and a large table. The house is really peaceful and serene.&lt;/p&gt;</value>
+  </data>
+  <data name="Faethon_House_Guest_Access" xml:space="preserve">
+    <value>&lt;p&gt;There is free parking area inside the premises.
+The farmyard includes the familly's orchard and olive trees.&lt;/p&gt;</value>
+  </data>
+  <data name="Faethon_House_House_Accessibility_Json" xml:space="preserve">
+    <value>{"Groups":[{"Title":"Entering the home","Sections":[{"Title":"","Text":"Wide doorway"},{"Title":"","Text":"Well-lit path to entrance"}]},{"Title":"Getting around","Sections":[{"Title":"Wide hallway clearance","Text":"The hallways on the ground floor are at least 36 inches wide."}]}]}</value>
+  </data>
+  <data name="Faethon_House_Neighborhood" xml:space="preserve">
+    <value>&lt;p&gt;Asimina’s home is located in Mikonos, Egeo, Greece.&lt;p&gt; &lt;p&gt;The house is located in a quiet neighbourhood. In 1,9 km there is the center of Ano Mera village, where you can find restaurants, super markets, butcher shop, bakeries, grocery store, tobacco shop, pharmacy, souvenir shops. There is also the 17th century monastery of Panagia Tourliani, which you should visit!
+The nearest beaches are: Fokos beach (3 km - 9 min.), Lia beach (5,5 km - 12 min.), Ftelia (4 km - 9 min.), Kalo Livadi and Kalafatis beach (4,4 km - 10 min.) and much more. &lt;/p&gt; &lt;p&gt; In a walking distance, there is 'Mykonos Vioma - Organic Vineyard' and 'Mykonos Horseland'. Also, you will find 'Mykonos Brewing Company' and the traditional cheese makers 'Mykonos Farmers', which you can visit upon request. They all worth visiting!&lt;/p&gt;</value>
+  </data>
+  <data name="Faethon_House_Sleeping_Arrangements_Json" xml:space="preserve">
+    <value>{"Groups":[{"Title":"Berdrooms","Sections":[{"Title":"Berdroom1","Text":"1 double bed"}]}]}</value>
+  </data>
+  <data name="Faethon_House_The_Space" xml:space="preserve">
+    <value>&lt;p&gt;Welcome to Ilianthos houses!
+The house is ideal for two people. It includes a double bed 1,60 x 2,00 m. and a sofa bed. There is a fully equipped kitchen and a private bathroom. There is a covered front yard in the entrance with a build-in sofa and a large table. The house is really peaceful and serene.
+It is part of a three houses compound which you can find in the platform too.&lt;/p&gt;</value>
+  </data>
+  <data name="Helios_House_Amentities_Json" xml:space="preserve">
+    <value>{
+  "Groups": [
+    {
+      "Title": "Basic",
+      "Sections": [
+        {
+          "Title": "Wifi",
+          "Text": "Continuous access in the listing",
+          "OnDisplay": true
+        },
+        {
+          "Title": "Washer",
+          "Text": "In the building, free or for a fee",
+          "OnDisplay": true
+        },
+        {
+          "Title": "",
+          "Text": "Air conditioning",
+          "OnDisplay": true
+        },
+        {
+          "Title": "",
+          "Text": "Iron",
+          "OnDisplay": false
+        },
+        {
+          "Title": "Laptop friendly workspace",
+          "Text": "A table or desk with space for a laptop and a chair that’s comfortable to work in",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "TV",
+          "OnDisplay": true
+        },
+        {
+          "Title": "Essentials",
+          "Text": "Towels, bed sheets, soap, and toilet paper",
+          "OnDisplay": false
+        },
+        {
+          "Title": "Heating",
+          "Text": "Central heating or a heater in the listing",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Ethernet connection",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Hot water",
+          "OnDisplay": true
+        }
+      ]
+    },
+    {
+      "Title": "Facilities",
+      "Sections": [
+        {
+          "Title": "",
+          "Text": "Free parking on premises",
+          "OnDisplay": true
+        },
+        {
+          "Title": "",
+          "Text": "Free street parking",
+          "OnDisplay": false
+        }
+      ]
+    },
+    {
+      "Title": "Dining",
+      "Sections": [
+        {
+          "Title": "Kitchen",
+          "Text": "Space where guests can cook their own meals",
+          "OnDisplay": true
+        },
+        {
+          "Title": "",
+          "Text": "Coffee maker",
+          "OnDisplay": false
+        },
+        {
+          "Title": "Cooking basics",
+          "Text": "Pots and pans, oil, salt and pepper",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Dishes and silverware",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Refrigerator",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Oven",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Stove",
+          "OnDisplay": false
+        }
+      ]
+    },
+    {
+      "Title": "Guest access",
+      "Sections": [
+        {
+          "Title": "",
+          "Text": "Host greets you",
+          "OnDisplay": false
+        }
+      ]
+    },
+    {
+      "Title": "Logistics",
+      "Sections": [
+        {
+          "Title": "Luggage dropoff allowed",
+          "Text": "For guests' convenience when they have early arrival or late departure",
+          "OnDisplay": true
+        }
+      ]
+    },
+    {
+      "Title": "Bed and bath",
+      "Sections": [
+        {
+          "Title": "",
+          "Text": "Hair dryer",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Hangers",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Shampoo",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Bed linens",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Extra pillows and blankets",
+          "OnDisplay": false
+        }
+      ]
+    },
+    {
+      "Title": "Outdoor",
+      "Sections": [
+        {
+          "Title": "",
+          "Text": "Patio or balcony",
+          "OnDisplay": false
+        },
+        {
+          "Title": "",
+          "Text": "Garden or backyard",
+          "OnDisplay": false
+        }
+      ]
+    },
+    {
+      "Title": "Safety features",
+      "Sections": [
+        {
+          "Title": "",
+          "Text": "First aid kit",
+          "OnDisplay": false
+        }
+      ]
+    }
+  ]
+}</value>
+  </data>
+  <data name="Helios_House_General_Description" xml:space="preserve">
+    <value>&lt;p&gt;Tranquil countryside house for up to 4 people in Ano Mera in an orchard estate.
+110 m2 (2 floors) independent house in a quiet estate at Ano Mera, Myconos' only village, 8 km from town and few min. drive from the island's beaches. Two bedrooms, three bathrooms, sitting area, kitchen, private balconies, garden &amp; view to our orchard.&lt;/p&gt;</value>
+  </data>
+  <data name="Helios_House_Getting_Around" xml:space="preserve">
+    <value>&lt;p&gt;The house is 25 min. walk away from the bus stop in Ano Mera. The bus can take you to Mykonos town, Elia beach, Kalafatis beach. 
+Inside the property, there is free parking.
+It is strongly recommended that you rent a car/scooter/atv.&lt;/p&gt;</value>
+  </data>
+  <data name="Helios_House_Guest_Access" xml:space="preserve">
+    <value>&lt;p&gt;There is free parking area inside the premises. There is also the familly's orchard and some olive trees in the property.&lt;/p&gt;</value>
+  </data>
+  <data name="Helios_House_House_Accessibility_Json" xml:space="preserve">
+    <value>{  
+   "Groups":[  
+      {  
+         "Title":"Entering the home",
+         "Sections":[  
+            {  
+               "Title":"",
+               "Text":"Wide doorway"
+            },
+            {  
+               "Title":"",
+               "Text":"Well-lit path to entrance"
+            },
+			{  
+               "Title":"",
+               "Text":"Flat path to front door"
+            }
+         ]
+      },
+      {  
+         "Title":"Common areas",
+         "Sections":[  
+            {  
+               "Title":"",
+               "Text":"Step-free access"
+            },
+			{  
+               "Title":"",
+               "Text":"Wide entryway"
+            }
+         ]
+      }
+   ]
+}</value>
+  </data>
+  <data name="Helios_House_Neighborhood" xml:space="preserve">
+    <value>&lt;p&gt;Asimina’s home is located in Mikonos, Egeo, Greece.&lt;/p&gt;
+&lt;p&gt;The house is located in a quiet neighbourhood. In 1,9 km there is the center of Ano Mera village, where you can find restaurants, super markets, butcher shop, bakeries, grocery store, tobacco shop, drugstore, souvenir shops. There is also the 17th century monastery of Panagia Tourliani, which you should visit!&lt;/p&gt; 
+&lt;p&gt;The nearest beaches are: Fokos beach (3 km - 9 min.), Lia beach (5,5 km - 12 min.), Ftelia (4 km - 9 min.), Kalo Livadi Kalafatis beach (4,4 km - 10 min.) and much more.
+In the neighbourhood, there is 'Mykonos Vioma - Organic Vineyard' and 'Mykonos Horseland'. Also, you will find 'Mykonos Brewing Company' and the traditional cheese makers 'Mykonos Farmers', which you can visit upon request. They all worth visiting!&lt;/p&gt;</value>
+  </data>
+  <data name="Helios_House_Sleeping_Arrangements_Json" xml:space="preserve">
+    <value>{  
+   "Groups":[  
+      {  
+         "Title":"Berdrooms",
+         "Sections":[  
+            {  
+               "Title":"First Berdroom",
+               "Text":"1 double bed"
+            },
+			 {  
+               "Title":"Second Berdroom",
+               "Text":"1 double bed"
+            }
+         ]
+      },
+      {  
+         "Title":"Common spaces",
+         "Sections":[  
+            {  
+               "Title":"",
+               "Text":"1 sofa bed,1 floor mattress"
+            }
+         ]
+      }
+   ]
+}</value>
+  </data>
+  <data name="Helios_House_The_Space" xml:space="preserve">
+    <value>&lt;p&gt;The villa is on two levels. Level 1 has a kitchen, a large sitting area, a bathroom, a very big outside verandah and a small garden. The sitting area sofa can be transformed into bed. Level 2 has two en-suite bedrooms with a balcony. 
+Bedding and towels are provided. There is an excellently equipped large kitchen / sitting area with a wood burning oven (which can also be used as a b-b-q). SmartTV which connects to Netflix (you connect with your own account) and can be used as internet browser. WiFi is available as well. A waching machine is on Level 1. A sunny verandah, perfect for breakfast, morning coffee and cocktails can also provide you the best memories. &lt;/p&gt;</value>
+  </data>
+  <data name="NotificationExpired" xml:space="preserve">
+    <value>The notification has expired</value>
+  </data>
+</root>

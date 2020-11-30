@@ -25,6 +25,7 @@ using Hotel.Droid.Factories;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.ViewHolders;
 using Framework.Helpers;
+using Hotel.Droid.Services;
 
 namespace Hotel.Droid.Activities
 {
@@ -105,7 +106,7 @@ namespace Hotel.Droid.Activities
 				if (simpleAudioPlayer == null)
 				{
 					simpleAudioPlayer = CrossSimpleAudioPlayer.CreateSimpleAudioPlayer();
-					Stream beepStream = GetType().Assembly.GetManifestResourceStream("com.realtimemechanics.hotel.droid.Resources.beep.mp3");
+					Stream beepStream = GetType().Assembly.GetManifestResourceStream("Hotel.Droid.Resources.beep.mp3");
 					simpleAudioPlayer.Load(beepStream);
 				}
 			}
@@ -257,7 +258,8 @@ namespace Hotel.Droid.Activities
 							 updatedItem.Status == Enums.TransferRequestStatus.PaymentFailed ||
 							 updatedItem.Status == Enums.TransferRequestStatus.Pending ||
 							 updatedItem.Status == Enums.TransferRequestStatus.Unknown ||
-							 updatedItem.Status == Enums.TransferRequestStatus.DriverCanceled)
+							 updatedItem.Status == Enums.TransferRequestStatus.DriverCanceled ||
+							 updatedItem.Status == Enums.TransferRequestStatus.UserCanceled)
 					{
 						transferRequestsMonitorAdapter.RemoveModelItem(oldItemIndex);
 						transferRequestsMonitorAdapter.NotifyItemRemoved(oldItemIndex);

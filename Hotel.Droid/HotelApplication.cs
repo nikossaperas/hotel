@@ -7,7 +7,7 @@ using Android.Runtime;
 using FFImageLoading;
 using FFImageLoading.Config;
 using Hotel.Droid.Activities;
-using Hotel.Droid.Helpers;
+using Hotel.Droid.Services;
 using Microsoft.AppCenter;
 using Microsoft.AppCenter.Analytics;
 using Microsoft.AppCenter.Crashes;

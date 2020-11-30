@@ -33,6 +33,7 @@ using Hotel.Droid.Helpers;
 using Framework.Helpers;
 using Framework.Models;
 using Hotel.Droid.Factories;
+using Hotel.Droid.Services;
 
 namespace Hotel.Droid.Activities
 {

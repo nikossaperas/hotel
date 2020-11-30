@@ -26,6 +26,7 @@ using Hotel.Droid.ViewHolders;
 using Object = Java.Lang.Object;
 using Framework.Helpers;
 using Hotel.Droid.Listeners;
+using Hotel.Droid.Services;
 
 namespace Hotel.Droid.Fragments
 {
@@ -74,7 +75,7 @@ namespace Hotel.Droid.Fragments
 				if (SimpleAudioPlayer == null)
 				{
 					SimpleAudioPlayer = CrossSimpleAudioPlayer.CreateSimpleAudioPlayer();
-					Stream beepStream = GetType().Assembly.GetManifestResourceStream("com.realtimemechanics.hotel.droid.Resources.beep.mp3");
+					Stream beepStream = GetType().Assembly.GetManifestResourceStream("Hotel.Droid.Resources.beep.mp3");
 					SimpleAudioPlayer.Load(beepStream);
 				}
 			}

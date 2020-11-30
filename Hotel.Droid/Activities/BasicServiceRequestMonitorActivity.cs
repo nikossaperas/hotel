@@ -23,6 +23,7 @@ using Hotel.Droid.CustomViews;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.ViewHolders;
 using Framework.Helpers;
+using Hotel.Droid.Services;
 
 namespace Hotel.Droid.Activities
 {
@@ -70,7 +71,7 @@ namespace Hotel.Droid.Activities
 				if (simpleAudioPlayer == null)
 				{
 					simpleAudioPlayer = CrossSimpleAudioPlayer.CreateSimpleAudioPlayer();
-					Stream beepStream = GetType().Assembly.GetManifestResourceStream("com.realtimemechanics.hotel.droid.Resources.beep.mp3");
+					Stream beepStream = GetType().Assembly.GetManifestResourceStream("Hotel.Droid.Resources.beep.mp3");
 					simpleAudioPlayer.Load(beepStream);
 				}
 			}

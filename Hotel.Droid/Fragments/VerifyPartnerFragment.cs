@@ -28,6 +28,7 @@ using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
 using Hotel.Droid.Listeners;
+using Hotel.Droid.Services;
 
 namespace Hotel.Droid.Fragments
 {

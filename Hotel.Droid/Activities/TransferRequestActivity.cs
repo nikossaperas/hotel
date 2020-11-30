@@ -43,6 +43,8 @@ using Location = Android.Locations.Location;
 using Object = Java.Lang.Object;
 using Framework.Helpers;
 using Hotel.Droid.Listeners;
+using Hotel.Droid.Services;
+using Locale = Java.Util.Locale;
 
 namespace Hotel.Droid.Activities
 {
@@ -843,7 +845,7 @@ namespace Hotel.Droid.Activities
 			}
 			else if (currentMode == Enums.TransferRequestMode.RequestTransfer)
 			{
-				if (!(await Account.ValidReservation()))
+				if (!(await ServicesProvider.Account.ValidReservation()))
 				{
 					this.transferRequestDialog?.Dismiss();
 					this.transferRequestDialog = new CustomAlertDialog(this, GetString(Resource.String.NotLoggedInText), cancelAnimation: true);
@@ -851,7 +853,7 @@ namespace Hotel.Droid.Activities
 					this.transferRequestDialog.SetCancelable(true);
 					this.transferRequestDialog.Show();
 				}
-				else if (await Account.HasReservationExpired())
+				else if (await ServicesProvider.Account.HasReservationExpired())
 				{
 					this.transferRequestDialog?.Dismiss();
 					this.transferRequestDialog = new CustomAlertDialog(this, GetString(Resource.String.ExpiredReservation), cancelAnimation: true);
@@ -1406,15 +1408,24 @@ namespace Hotel.Droid.Activities
 					{
 						try
 						{
-							IEnumerable<Placemark> addresses = await Geocoding.GetPlacemarksAsync(this.location.Latitude, this.location.Longitude);
-							Placemark mostProbableAddress = addresses?.FirstOrDefault();
-							if (mostProbableAddress != null)
-							{
-								string firstPart = mostProbableAddress.Thoroughfare == mostProbableAddress.FeatureName ?
-									mostProbableAddress.Thoroughfare
-									: $"{mostProbableAddress.Thoroughfare} {mostProbableAddress.FeatureName}";
+							//GetPlaceMarksAsync method does not support Locale at the moment
+							//IEnumerable<Placemark> addresses = await Geocoding.GetPlacemarksAsync(this.location.Latitude, this.location.Longitude);
+							//Placemark mostProbableAddress = addresses?.FirstOrDefault();
 
-								this.evaluatedAddress = $"{firstPart} - {mostProbableAddress.Locality}";
+							IList<Address> addressList;
+							using (Geocoder geoCoder = new Geocoder(Platform.AppContext, Locale.English))
+							{
+								addressList = await geoCoder.GetFromLocationAsync(this.location.Latitude, this.location.Longitude, 1);
+							}
+
+							Address mostProbableAddress = addressList?.FirstOrDefault();
+							if (mostProbableAddress  != null)
+							{
+								string firstPart = mostProbableAddress .Thoroughfare == mostProbableAddress .FeatureName ?
+									mostProbableAddress .Thoroughfare
+										: $"{mostProbableAddress .Thoroughfare} {mostProbableAddress .FeatureName}";
+
+									this.evaluatedAddress = $"{firstPart} - {mostProbableAddress .Locality}";
 							}
 						}
 						catch (Exception ex)

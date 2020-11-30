@@ -11,6 +11,7 @@ using AndroidX.CardView.Widget;
 using Hotel.Droid.Activities;
 using Hotel.Droid.Helpers;
 using Framework.Common;
+using Hotel.Droid.Services;
 
 namespace Hotel.Droid.Fragments
 {

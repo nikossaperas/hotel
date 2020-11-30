@@ -1,0 +1,29 @@
+﻿// WARNING
+//
+// This file has been generated automatically by Visual Studio from the outlets and
+// actions declared in your storyboard file.
+// Manual changes to this file will not be maintained.
+//
+using Foundation;
+using System;
+using System.CodeDom.Compiler;
+using UIKit;
+
+namespace Hotel.iOS
+{
+    [Register ("HouseViewController")]
+    partial class HouseViewController
+    {
+        [Outlet]
+        [GeneratedCode ("iOS Designer", "1.0")]
+        UIKit.UITableView HouseUITableView { get; set; }
+
+        void ReleaseDesignerOutlets ()
+        {
+            if (HouseUITableView != null) {
+                HouseUITableView.Dispose ();
+                HouseUITableView = null;
+            }
+        }
+    }
+}

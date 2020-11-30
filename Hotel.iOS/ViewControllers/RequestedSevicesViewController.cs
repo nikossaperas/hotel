@@ -1,0 +1,454 @@
+﻿using System;
+using Hotel.iOS.Helpers;
+using System.Threading.Tasks;
+using Firebase.Database;
+using System.Collections.Generic;
+using Hotel.iOS.Models;
+using Foundation;
+using Xamarin.Essentials;
+using System.Collections.Concurrent;
+using System.Linq;
+using UIKit;
+
+namespace Hotel.iOS
+{
+    public partial class RequestedSevicesViewController : UIViewController, IAccountViewController
+    {
+        public Enums.Account AccountItem { get; set; }
+        private ConcurrentDictionary<Type, List<IRequestModel>> RequestedServicesByTypeDictionary;
+        private ConcurrentDictionary<Type, DatabaseQuery> QueriesTypeDictionary;
+        private List<IRequestModel> RequestedServices;
+        private MealRequestDetailsViewController MealRequestDetailsViewController;
+        private TransferRequestDetailsViewController TransferRequestDetailsViewController;
+
+        public RequestedSevicesViewController(IntPtr handle) : base(handle)
+        {
+
+        }
+
+        public override void ViewDidLoad()
+        {
+            base.ViewDidLoad();
+            Initialize();
+        }
+
+        public override void ViewWillAppear(bool animated)
+        {
+            base.ViewWillAppear(animated);
+            BindSubscriptions();
+        }
+
+        public override void ViewDidDisappear(bool animated)
+        {
+            base.ViewDidDisappear(animated);
+            DisposeSubscriptions();
+        }
+
+        private void Initialize()
+        {
+            this.RequestedServiceItemsUILabel.Hidden = true;
+            this.RequestedServicesUITableView.Source = null;
+            this.RequestedServicesUITableView.ReloadData();
+
+            if (RequestedServicesByTypeDictionary == null)
+            {
+                RequestedServicesByTypeDictionary = new ConcurrentDictionary<Type, List<IRequestModel>>();
+            }
+            else
+            {
+                RequestedServicesByTypeDictionary.Clear();
+            }
+
+            if (QueriesTypeDictionary == null)
+            {
+                QueriesTypeDictionary = new ConcurrentDictionary<Type, DatabaseQuery>();
+            }
+            else
+            {
+                QueriesTypeDictionary.Clear();
+            }
+
+
+            Task.Run(async () =>
+            {
+                var validReservation = await Common.ValidReservation();
+                if (!validReservation)
+                {
+                    MainThread.BeginInvokeOnMainThread(() => {
+                        this.RequestedServiceItemsUILabel.Hidden = false;
+                        this.RequestedServiceItemsUILabel.Text = Constants.PleaseVerifyYourReservationFirst;
+                        this.RequestedServicesUITableView.Hidden = true;
+                    });                   
+                }
+                else
+                {
+                    //Get the requested services from firebase!
+                    if (ServicesProvider.FirebaseClient.Instance == null)
+                    {
+                        MainThread.BeginInvokeOnMainThread(() =>
+                        {
+                            ServicesProvider.AlertProvider.Show(Constants.GeneralErrorMessage);
+                        });
+                    }
+                    else
+                    {
+                        if (ServicesProvider.FirebaseClient.User == null)
+                        {
+                            //Do nothing
+                        }
+                        else
+                        {
+                            MainThread.BeginInvokeOnMainThread(() => {
+                                this.RequestedServicesUIActivityIndicator.Hidden = false;
+                                this.RequestedServicesUIActivityIndicator.StartAnimating();
+                            });
+
+                            var reservationCode = await SecureStorage.GetAsync("ReservationCode");
+
+                            //Hotel Services	
+                            CheckForRequestedServices<SunbedRequest>(reservationCode);
+                            CheckForRequestedServices<HotelShopRequest>(reservationCode);
+                            CheckForRequestedServices<EarlyCheckInRequest>(reservationCode);
+                            CheckForRequestedServices<LateCheckOutRequest>(reservationCode);
+                            CheckForRequestedServices<BaggageRequest>(reservationCode);
+                            CheckForRequestedServices<TransferRequestModel>(reservationCode);
+
+                            //Room Services  
+                            CheckForRequestedServices<ACOnDemandRequest>(reservationCode);
+                            CheckForRequestedServices<WineCoctailRequest>(reservationCode);
+                            CheckForRequestedServices<BreakfastInBedRequest>(reservationCode);
+                            CheckForRequestedServices<DoNotDisturbRequest>(reservationCode);
+                            CheckForRequestedServices<MealRequestModel>(reservationCode);
+                            CheckForRequestedServices<AmenitiesRequest>(reservationCode);
+                        }
+                    }
+                }
+            });
+        }
+
+        private void HandleRequestedServices<T>(List<IRequestModel> serviceModels) where T:IRequestModel
+        {            
+            if (RequestedServicesByTypeDictionary.Keys.Count == Enum.GetNames(typeof(Enums.RoomServices)).Length + Enum.GetNames(typeof(Enums.HotelServices)).Length)
+            {
+                this.RequestedServices = new List<IRequestModel>();
+                foreach (var key in RequestedServicesByTypeDictionary.Keys)
+                {
+                    RequestedServicesByTypeDictionary.TryGetValue(key, out var requestedServicesByTypeList);
+
+                    if (requestedServicesByTypeList == null || !requestedServicesByTypeList.Any())
+                        continue;
+
+                    this.RequestedServices.AddRange(requestedServicesByTypeList);
+                }
+
+                this.RequestedServicesUIActivityIndicator.StopAnimating();
+
+                if (this.RequestedServices.Any())
+                {
+                    this.RequestedServices = this.RequestedServices.OrderByDescending(x => Utils.GetDateFromUnixTimeMilliseconds(x.RequestTime)).ToList();
+
+                    this.RequestedServiceItemsUILabel.Hidden = true;
+                    this.RequestedServiceItemsUILabel.Text = string.Empty;
+                    this.RequestedServicesUITableView.Hidden = false;
+                    this.RequestedServicesUITableView.Source = new RequestedServiceItemsTableViewSource(this,this.RequestedServices);
+                    this.RequestedServicesUITableView.ReloadData();
+                }
+                else
+                {
+                    this.RequestedServiceItemsUILabel.Hidden = false;
+                    this.RequestedServiceItemsUILabel.Text = Constants.ZeroRequestedServices;
+                    this.RequestedServicesUITableView.Hidden = true;
+                }
+            }               
+        }
+
+        private void CheckForRequestedServices<T>(string reservationCode) where T : IRequestModel
+        {
+            QueriesTypeDictionary.TryGetValue(typeof(T), out var databaseQuery);
+
+            if (databaseQuery != null)
+            {
+                databaseQuery.RemoveAllObservers();
+                databaseQuery.Dispose();
+                databaseQuery = null;
+            }
+
+            QueriesTypeDictionary.TryRemove(typeof(T), out _);
+
+            var newDatabaseQuery =
+                ServicesProvider.FirebaseClient.Instance
+                    .GetReferenceFromUrl(UIHelpers.GetServiceRequestUrl<T>())
+                    .GetQueryOrderedByChild("ReservationCode").GetQueryEqualToValue(new NSString(reservationCode));
+
+            QueriesTypeDictionary.TryAdd(typeof(T), newDatabaseQuery);
+
+            newDatabaseQuery.ObserveSingleEvent(DataEventType.Value, (snapshot) =>
+            {
+                List<IRequestModel> requestedServicesForType = new List<IRequestModel>();
+
+                if (snapshot != null && snapshot.HasChildren)
+                {
+                    requestedServicesForType.AddRange(GetRequestedServicesModel<T>(snapshot));
+                }
+
+                RequestedServicesByTypeDictionary.TryAdd(typeof(T), requestedServicesForType);
+
+
+                QueriesTypeDictionary.TryGetValue(typeof(T), out var query);
+                if (query != null)
+                {
+                    query.RemoveAllObservers();
+                    query = null;
+                }
+                QueriesTypeDictionary.TryRemove(typeof(T), out _);
+
+                MainThread.BeginInvokeOnMainThread(() =>
+                {
+                    HandleRequestedServices<T>(requestedServicesForType);
+                });
+            });            
+        }
+
+        private List<IRequestModel> GetRequestedServicesModel<T>(DataSnapshot snapShot) where T: IRequestModel
+        {
+            var serviceRequestModels = new List<IRequestModel>();
+             
+            if (snapShot == null)
+                return serviceRequestModels;
+
+            if(typeof(T) == typeof(TransferRequestModel))
+            {
+                serviceRequestModels.AddRange(TransferRequestModel.Factory.FromFirebaseObjects(snapShot));
+            }
+            else if(typeof(T) == typeof(MealRequestModel))
+            {
+                serviceRequestModels.AddRange(MealRequestModel.Factory.FromFirebaseObjects(snapShot));
+            }
+            else if(typeof(T) == typeof(SunbedRequest))
+            {
+                var basicServiceRequests = BasicServiceRequest.Factory.FromFirebaseObjects(snapShot);
+
+                List<SunbedRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new SunbedRequest(r)).ToList();
+
+                serviceRequestModels.AddRange(typedBasicServiceRequests);
+            }
+            else if (typeof(T) == typeof(HotelShopRequest))
+            {
+                var basicServiceRequests = BasicServiceRequest.Factory.FromFirebaseObjects(snapShot);
+
+                List<HotelShopRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new HotelShopRequest(r)).ToList();
+
+                serviceRequestModels.AddRange(typedBasicServiceRequests);
+            }
+            else if (typeof(T) == typeof(EarlyCheckInRequest))
+            {
+                var basicServiceRequests = BasicServiceRequest.Factory.FromFirebaseObjects(snapShot);
+
+                List<EarlyCheckInRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new EarlyCheckInRequest(r)).ToList();
+
+                serviceRequestModels.AddRange(typedBasicServiceRequests);
+            }
+            else if (typeof(T) == typeof(LateCheckOutRequest))
+            {
+                var basicServiceRequests = BasicServiceRequest.Factory.FromFirebaseObjects(snapShot);
+
+                List<LateCheckOutRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new LateCheckOutRequest(r)).ToList();
+
+                serviceRequestModels.AddRange(typedBasicServiceRequests);
+            }
+            else if (typeof(T) == typeof(BaggageRequest))
+            {
+                var basicServiceRequests = BasicServiceRequest.Factory.FromFirebaseObjects(snapShot);
+
+                List<BaggageRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new BaggageRequest(r)).ToList();
+
+                serviceRequestModels.AddRange(typedBasicServiceRequests);
+            }
+            else if (typeof(T) == typeof(BaggageRequest))
+            {
+                var basicServiceRequests = BasicServiceRequest.Factory.FromFirebaseObjects(snapShot);
+
+                List<BaggageRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new BaggageRequest(r)).ToList();
+
+                serviceRequestModels.AddRange(typedBasicServiceRequests);
+            }
+            else if (typeof(T) == typeof(ACOnDemandRequest))
+            {
+                var basicServiceRequests = BasicServiceRequest.Factory.FromFirebaseObjects(snapShot);
+
+                List<ACOnDemandRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new ACOnDemandRequest(r)).ToList();
+
+                serviceRequestModels.AddRange(typedBasicServiceRequests);
+            }
+            else if (typeof(T) == typeof(WineCoctailRequest))
+            {
+                var basicServiceRequests = BasicServiceRequest.Factory.FromFirebaseObjects(snapShot);
+
+                List<WineCoctailRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new WineCoctailRequest(r)).ToList();
+
+                serviceRequestModels.AddRange(typedBasicServiceRequests);
+            }
+            else if (typeof(T) == typeof(BreakfastInBedRequest))
+            {
+                var basicServiceRequests = BasicServiceRequest.Factory.FromFirebaseObjects(snapShot);
+
+                List<BreakfastInBedRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new BreakfastInBedRequest(r)).ToList();
+
+                serviceRequestModels.AddRange(typedBasicServiceRequests);
+            }
+            else if (typeof(T) == typeof(DoNotDisturbRequest))
+            {
+                var basicServiceRequests = BasicServiceRequest.Factory.FromFirebaseObjects(snapShot);
+
+                List<DoNotDisturbRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new DoNotDisturbRequest(r)).ToList();
+
+                serviceRequestModels.AddRange(typedBasicServiceRequests);
+            }
+            else if (typeof(T) == typeof(AmenitiesRequest))
+            {
+                var basicServiceRequests = BasicServiceRequest.Factory.FromFirebaseObjects(snapShot);
+
+                List<AmenitiesRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new AmenitiesRequest(r)).ToList();
+
+                serviceRequestModels.AddRange(typedBasicServiceRequests);
+            }           
+
+            return serviceRequestModels;
+        }
+
+        public void Activated()
+        {
+            BindSubscriptions();            
+        }
+
+        public void DeActivated()
+        {
+            DisposeSubscriptions();            
+        }
+
+        public void BindSubscriptions()
+        {
+            
+        }
+
+        public void DisposeSubscriptions()
+        {
+            var keys = QueriesTypeDictionary?.Keys;
+
+            if (keys == null || !keys.Any())
+                return;
+
+            foreach (var key in keys)
+            {
+                QueriesTypeDictionary.TryGetValue(key, out DatabaseQuery databaseQuery);
+                                
+                databaseQuery?.RemoveAllObservers();
+                databaseQuery?.Dispose(); 
+            }
+
+            QueriesTypeDictionary?.Clear();
+            RequestedServicesByTypeDictionary?.Clear();            
+        }
+
+        public void HandleEventSelected(int itemIndex)
+        {
+            var selectedItem = this.RequestedServices?.ElementAtOrDefault(itemIndex);
+            if(selectedItem is MealRequestModel mealRequestSelectedItem) 
+            {
+                this.MealRequestDetailsViewController = MealRequestDetailsViewController.Create();
+                this.MealRequestDetailsViewController.Set(mealRequestSelectedItem, new DetailsDismissedListener(this));
+                this.MealRequestDetailsViewController.Show();
+            }
+            else if(selectedItem is TransferRequestModel transferRequestSelectedItem)
+            {
+                this.TransferRequestDetailsViewController = TransferRequestDetailsViewController.Create();
+                this.TransferRequestDetailsViewController.Set(transferRequestSelectedItem, new DetailsDismissedListener(this));
+                this.TransferRequestDetailsViewController.Show();
+            }
+        }
+
+        public void DetailsControllerDismissed()
+        {
+            this.MealRequestDetailsViewController = null;
+            this.TransferRequestDetailsViewController = null;
+        }
+
+        public void SelectRow(int rowIndex)
+        {            
+            (this.RequestedServicesUITableView.Source as RequestedServiceItemsTableViewSource)?.RowSelected(this.RequestedServicesUITableView, NSIndexPath.FromRowSection((nint)rowIndex, 1));
+        }
+
+        private class RequestedServiceItemsTableViewSource : UITableViewSource
+        {
+            private WeakReference<RequestedSevicesViewController> WeakRequestedSevicesViewController;
+            private List<IRequestModel> RequestedServiceItems { get; set; }
+
+            public RequestedServiceItemsTableViewSource(RequestedSevicesViewController requestedSevicesViewController, List<IRequestModel> requestedServiceItems)
+            {
+                this.WeakRequestedSevicesViewController = new WeakReference<RequestedSevicesViewController>(requestedSevicesViewController);
+                this.RequestedServiceItems = requestedServiceItems;
+            }
+
+            public override void WillDisplay(UITableView tableView, UITableViewCell cell, NSIndexPath indexPath)
+            {
+                if (cell is IDisposableTableCell bindableCell)
+                {
+                    bindableCell.BindSubscriptions();
+                }
+            }
+
+            public override void CellDisplayingEnded(UITableView tableView, UITableViewCell cell, NSIndexPath indexPath)
+            {
+                if (cell is IDisposableTableCell bindableCell)
+                {
+                    bindableCell.DisposeSubscriptions();
+                }
+            }
+
+            public override UITableViewCell GetCell(UITableView tableView, NSIndexPath indexPath)
+            {
+                var tableCell = tableView.DequeueReusableCell("RequestedServicesUITableViewCell");
+                var requestedServiceItem = RequestedServiceItems?.ElementAtOrDefault(indexPath.Row);
+
+                if (tableCell is RequestedServicesUITableViewCell requestedServicesUITableViewCell && requestedServiceItem != null)
+                {
+                    requestedServicesUITableViewCell.MakeCardView();
+
+                    requestedServicesUITableViewCell.UpdateContent(requestedServiceItem);
+                }
+
+                tableCell.Tag = indexPath.Row;
+                return tableCell;
+            }
+
+            public override nint RowsInSection(UITableView tableview, nint section)
+            {
+                return RequestedServiceItems?.Count ?? 0;
+            }
+
+            public override void RowSelected(UITableView tableView, NSIndexPath indexPath)
+            {
+                this.WeakRequestedSevicesViewController.TryGetTarget(out RequestedSevicesViewController requestedSevicesViewController);
+                requestedSevicesViewController?.HandleEventSelected(indexPath.Row);
+
+                tableView.DeselectRow(indexPath, false);
+            }            
+        }
+
+        private class DetailsDismissedListener : IOnDismissedListener
+        {
+            private WeakReference<RequestedSevicesViewController> WeakRequestedSevicesViewController;
+
+            public DetailsDismissedListener(RequestedSevicesViewController requestedSevicesViewController)
+            {
+                this.WeakRequestedSevicesViewController = new WeakReference<RequestedSevicesViewController>(requestedSevicesViewController);
+            }
+
+            public void OnDismissed()
+            {
+                this.WeakRequestedSevicesViewController.TryGetTarget(out RequestedSevicesViewController requestedSevicesViewController);                
+                requestedSevicesViewController?.DetailsControllerDismissed();                
+            }
+        }
+    }
+}

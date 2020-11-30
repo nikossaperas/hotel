@@ -102,7 +102,7 @@ namespace Api.Services.Stripe
 					StatementDescriptor = Constants.HotelName,
 					PaymentMethod = paymentId,
 					Confirm = true,
-					ReturnUrl = $"http://{Utils.ApplicationDomain}/Checkouts/ReturnURLHandler/" + requestKey + "/" + requestType
+					ReturnUrl = $"http://{Constants.ApplicationDomain}/Checkouts/ReturnURLHandler/" + requestKey + "/" + requestType
 				};
 
 				StripeConfiguration.ApiKey = this.ApiConfiguration.Settings.StripeSettings.StripePrivateToken;
@@ -166,7 +166,7 @@ namespace Api.Services.Stripe
 
 				string mailBody = $"<html><head></head><body>Thank you! You can find you invoice <a href='{receiptUrl}'>here</a>.</body></html>";
 
-				await this.Mailer.Send(Constants.HotelName, mailBody, Utils.ApplicationMailerFrom, email);
+				await this.Mailer.Send(Constants.HotelName, mailBody, Constants.ApplicationMailerFrom, email);
 			}
 			catch (Exception ex)
 			{

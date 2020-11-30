@@ -156,18 +156,50 @@
                 android:gravity="right | center_vertical"
                 android:text="Is Available"/>
                 
-              <ImageButton		
-                android:id="@+id/add_menu_item_activity_photo_button"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:src="@drawable/camera"
-                android:scaleType="fitCenter"
-                android:background="@android:color/white"
+              <android.support.constraint.ConstraintLayout
+                android:id="@+id/add_menu_item_image_buttons_constraint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/colorBackground"
                 android:layout_marginBottom="5dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/add_menu_item_activity_is_available_checkbox">
-              </ImageButton>
+
+                <android.support.constraint.Guideline
+                  android:id="@+id/add_menu_item_activity_image_buttons_guideline"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:orientation="vertical"
+                  app:layout_constraintGuide_percent="0.5"/>
+
+                <ImageButton		
+                  android:id="@+id/add_menu_item_activity_photo_button"
+                  android:layout_width="48dp"
+                  android:layout_height="48dp"
+                  android:src="@drawable/camera"
+                  android:scaleType="fitCenter"
+                  app:layout_constraintTop_toTopOf="parent"
+                  app:layout_constraintBottom_toBottomOf="parent"
+                  app:layout_constraintStart_toStartOf="parent"
+                  app:layout_constraintEnd_toStartOf="@+id/add_menu_item_activity_image_buttons_guideline"
+                  android:background="@android:color/white">
+                </ImageButton>
+
+                <ImageButton		
+                  android:id="@+id/add_menu_item_activity_file_button"
+                  android:layout_width="48dp"
+                  android:layout_height="48dp"
+                  android:src="@drawable/photos"
+                  android:scaleType="fitCenter"
+                  app:layout_constraintTop_toTopOf="parent"
+                  app:layout_constraintBottom_toBottomOf="parent"
+                  app:layout_constraintStart_toEndOf="@+id/add_menu_item_activity_image_buttons_guideline"
+                  app:layout_constraintEnd_toEndOf="parent"
+                  android:background="@android:color/white">
+                </ImageButton>
+
+              </android.support.constraint.ConstraintLayout>
 
               <android.support.v7.widget.AppCompatImageView
                 android:id="@+id/add_menu_item_activity_photo"
@@ -208,7 +240,7 @@
     style="?android:attr/progressBarStyleSmall"
     android:theme="@style/AppTheme.WhiteAccent"
     android:layout_width="45dp"
-    android:layout_height="0dp"            
+    android:layout_height="45dp"
     android:padding="5dp"
     android:visibility="gone"   
     android:elevation="10dp"

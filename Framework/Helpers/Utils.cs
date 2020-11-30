@@ -8,17 +8,11 @@ namespace Framework.Helpers
 {
 	public static class Utils
 	{
-		public static int HotelRoomNumbers = 99;
-		public static string ApplicationDomainTemp = "saperasnikos-001-site1.atempurl.com"; //TODO: Use the one below!!!!
-		public static string ApplicationDomain = "www.ilianthoshouses.com";
-		public static string ApplicationMailerFrom = "ilianthoshouses@gmail.com";
-		public static string FirebaseApplicationName = "ilianthos-houses.firebaseio.com";
-
 		public static string DateFormatString = "dd/MM/yyyy";
 
 		public static string GetPlatformSelectorPath(string reservationId)
 		{
-			return $"https://{ApplicationDomain}/PlatformSelector?uniqueId={reservationId}";
+			return $"https://{Constants.ApplicationDomain}/PlatformSelector?uniqueId={reservationId}";
 		}
 
 		public static DateTime GetCurrentLocalDateTime()
@@ -49,21 +43,21 @@ namespace Framework.Helpers
 		{
 			string collectionName = ToPlural(typeof(T).Name);
 
-			return $"https://{FirebaseApplicationName}/{collectionName}.json?access_token=";
+			return $"https://{Constants.FirebaseApplicationName}/{collectionName}.json?access_token=";
 		}
 
 		public static string GetFirebaseCollectionItemPath<T>(string requestKey) where T : IRequestModel
 		{
 			string collectionName = ToPlural(typeof(T).Name);
 
-			return $"https://{FirebaseApplicationName}/{collectionName}/{requestKey}.json?access_token=";
+			return $"https://{Constants.FirebaseApplicationName}/{collectionName}/{requestKey}.json?access_token=";
 		}
 
 		public static string GetFirebaseCollectionItemWithFilterPath<T>(string filterProperty,string filterValue) where T : IRequestModel
 		{
 			string collectionName = ToPlural(typeof(T).Name);
 
-			return $"https://{FirebaseApplicationName}/{collectionName}.json?orderBy=\"{filterProperty}\"&equalTo={filterValue}&access_token=";
+			return $"https://{Constants.FirebaseApplicationName}/{collectionName}.json?orderBy=\"{filterProperty}\"&equalTo={filterValue}&access_token=";
 
 		}
 
@@ -73,7 +67,7 @@ namespace Framework.Helpers
 		}
 		public static string GetFirebaseMealMenuVersionCollectionPath()
 		{
-			return $"https://{FirebaseApplicationName}/MealMenu.json?access_token=";
+			return $"https://{Constants.FirebaseApplicationName}/MealMenu.json?access_token=";
 		}
 		public static string GetFirebaseCollectionName<T>() where T : IRequestModel
 		{

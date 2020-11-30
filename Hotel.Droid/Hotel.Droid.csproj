@@ -38,6 +38,10 @@
     <AndroidUseSharedRuntime>True</AndroidUseSharedRuntime>
     <AndroidLinkMode>None</AndroidLinkMode>
     <EmbedAssembliesIntoApk>False</EmbedAssembliesIntoApk>
+    <AotAssemblies>false</AotAssemblies>
+    <EnableLLVM>false</EnableLLVM>
+    <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
+    <BundleAssemblies>false</BundleAssemblies>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugSymbols>True</DebugSymbols>
@@ -87,7 +91,7 @@
     <Compile Include="Activities\MealRequestBasketActivity.cs" />
     <Compile Include="Activities\MealRequestItemDetailsActivity.cs" />
     <Compile Include="Activities\MealRequestsMonitorActivity.cs" />
-    <Compile Include="Activities\NotificationActivity.cs" />
+    <Compile Include="Activities\EventActivity.cs" />
     <Compile Include="Activities\RoomAmenitiesActivity.cs" />
     <Compile Include="Activities\BasicServicesActivity.cs" />
     <Compile Include="Activities\SettingsActivity.cs" />
@@ -107,7 +111,7 @@
     <Compile Include="Adapters\MealRequestItemsAdapter.cs" />
     <Compile Include="Adapters\MealRequestsMonitorItemsAdapter.cs" />
     <Compile Include="Adapters\MealRequestsMonitorMenuAdapter.cs" />
-    <Compile Include="Adapters\NotificationsAdapter.cs" />
+    <Compile Include="Adapters\EventsAdapter.cs" />
     <Compile Include="Adapters\RequestedServicesAdapter.cs" />
     <Compile Include="Adapters\SleepingArrangementsAdapter.cs" />
     <Compile Include="Adapters\TransferRequestPagerAdapter.cs" />
@@ -125,7 +129,8 @@
     <Compile Include="Factories\BasicServiceRequestModelsFactory.cs" />
     <Compile Include="Factories\MealRequestModelsFactory.cs" />
     <Compile Include="Factories\TransferRequestModelsFactory.cs" />
-    <Compile Include="Firebase\FirebaseClient.cs" />
+    <Compile Include="Interfaces\IAccount.cs" />
+    <Compile Include="Services\FirebaseClient.cs" />
     <Compile Include="Fragments\AbstractFragment.cs" />
     <Compile Include="Fragments\AdministrationFragment.cs" />
     <Compile Include="Fragments\AnthosFragment.cs" />
@@ -147,11 +152,11 @@
     <Compile Include="Activities\TransferRequestActivity.cs" />
     <Compile Include="Fragments\VerifyPartnerFragment.cs" />
     <Compile Include="Fragments\VerifyReservationFragment.cs" />
-    <Compile Include="Helpers\Account.cs" />
-    <Compile Include="Helpers\AndroidServicesClient.cs" />
+    <Compile Include="Services\Account.cs" />
+    <Compile Include="Services\AndroidServicesClient.cs" />
     <Compile Include="Helpers\CenterZoomLayoutManager.cs" />
     <Compile Include="Helpers\CustomTypefaceSpan.cs" />
-    <Compile Include="Helpers\DependencyFactory.cs" />
+    <Compile Include="Services\DependencyFactory.cs" />
     <Compile Include="Helpers\DroidEnums.cs" />
     <Compile Include="Helpers\DroidUtils.cs" />
     <Compile Include="Helpers\LocationTasks.cs" />
@@ -159,11 +164,11 @@
     <Compile Include="Helpers\GoogleMapsObjects.cs" />
     <Compile Include="Helpers\HotelHttpClient.cs" />
     <Compile Include="Helpers\HotelWebViewClient.cs" />
-    <Compile Include="Helpers\ImagesKeysHolder.cs" />
+    <Compile Include="Services\ImagesKeysHolder.cs" />
     <Compile Include="Helpers\MarginItemDecoration.cs" />
-    <Compile Include="Helpers\MealRequestBasket.cs" />
+    <Compile Include="Services\MealRequestBasket.cs" />
     <Compile Include="Helpers\PolylineDecoder.cs" />
-    <Compile Include="Helpers\ServicesProvider.cs" />
+    <Compile Include="Services\ServicesProvider.cs" />
     <Compile Include="Helpers\TransferRequestInProgressLocationModel.cs" />
     <Compile Include="Helpers\TransferRequestViewModel.cs" />
     <Compile Include="Helpers\UIHelper.cs" />
@@ -181,7 +186,7 @@
     <Compile Include="Listeners\LocationListeners.cs" />
     <Compile Include="Listeners\MealRequestMonitorItemClickListener.cs" />
     <Compile Include="Listeners\MealRequestMonitorMenuItemClickListener.cs" />
-    <Compile Include="Listeners\NotificationItemClickListener.cs" />
+    <Compile Include="Listeners\EventsItemClickListener.cs" />
     <Compile Include="Listeners\RequestedServiceItemClickListener.cs" />
     <Compile Include="Listeners\TransferRequestListeners.cs" />
     <Compile Include="Resources\Resource.designer.cs" />
@@ -308,7 +313,7 @@
     <PackageReference Include="Xamarin.Azure.NotificationHubs.Android">
       <Version>1.1.1</Version>
     </PackageReference>
-    <PackageReference Include="Xamarin.Essentials" Version="1.5.3.2" />
+    <PackageReference Include="Xamarin.Essentials" Version="1.6.0-pre4" />
     <PackageReference Include="Xamarin.FFImageLoading">
       <Version>2.4.11.982</Version>
     </PackageReference>
@@ -1021,7 +1026,9 @@
   <ItemGroup>
     <AndroidResource Include="Resources\anim\custom_fade_in.xml" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <AndroidResource Include="Resources\drawable\photos.xml" />
+  </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
     Other similar extension points exist, see Microsoft.Common.targets.
