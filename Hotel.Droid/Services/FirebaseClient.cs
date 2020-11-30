@@ -70,8 +70,8 @@ namespace Hotel.Droid.Services
 					await Authorize();
 				}
 
-				Object tokenResult = await this.User.GetIdToken(true); 
-				return tokenResult.ToString();
+				GetTokenResult tokenResult = await this.User.GetIdToken(true).AsAsync<GetTokenResult>();
+				return tokenResult.Token;
 			}
 			catch (Exception ex)
 			{

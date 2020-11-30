@@ -37,7 +37,7 @@ using Hotel.Droid.Services;
 
 namespace Hotel.Droid.Activities
 {
-	[Activity(ParentActivity = typeof(MainActivity), WindowSoftInputMode = SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
+	[Activity(WindowSoftInputMode = SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class StripePaymentActivity : AbstractActivity
 	{
 		private DatabaseReference firebaseStatusDatabaseReference;
@@ -76,7 +76,7 @@ namespace Hotel.Droid.Activities
 			{
 				string value = this.Intent?.GetStringExtra(key);
 
-				if (string.IsNullOrEmpty(value))
+				if (!string.IsNullOrEmpty(value))
 					values.Add(key, value);
 			});
 
