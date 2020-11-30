@@ -58,10 +58,10 @@ namespace Api.Controllers
 		}
 
 		//http://localhost:65195/HouseImages/Landscape_Anthos_1/100/1200/800
-		[Route("MealImages/{imageName}/{quality}/{width}/{height}")]
+		[Route("MealImages/{imageName}/{width}/{height}")]
 		[HttpGet]
 		[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
-		public IActionResult GetMealImage(string imageName, int quality, int width, int height)
+		public IActionResult GetMealImage(string imageName, int width, int height)
 		{
 			try
 			{
