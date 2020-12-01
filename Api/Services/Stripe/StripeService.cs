@@ -190,13 +190,13 @@ namespace Api.Services.Stripe
 				string redirectURL = "";
 
 				StripeConfiguration.ApiKey = this.ApiConfiguration.Settings.StripeSettings.StripePrivateToken;
-				PaymentIntentService service = new PaymentIntentService();
+				PaymentIntentService paymentService = new PaymentIntentService();
 				PaymentIntent paymentIntent = null;
 
 				await this.PollyService.RetryForeverWithTimeoutControl<Exception>(async (cntx) =>
 				{
 
-					paymentIntent = await service.GetAsync(paymentId);
+					paymentIntent = await paymentService.GetAsync(paymentId);
 					if (paymentIntent != null && model.type == "payment_intent.created" && paymentIntent.Status == "processing")
 					{
 						paymentIntent = null;
@@ -286,21 +286,21 @@ namespace Api.Services.Stripe
 				if (!string.IsNullOrWhiteSpace(redirectURL))
 				{
 					jsonUpdatedStatusPatch = "{" +
-										 string.Format("\"Status\":{0}", UpdatedStatus)
-										 + "," +
-										 string.Format("\"InstallationId_Status\":{0}", string.Format("\"{0}_{1}\"", paymentRequest.installationId, UpdatedStatus))
-										 + "," +
-										 string.Format("\"Payment3DSecureRedirectUrl\":{0}", string.Format("\"{0}\"", redirectURL))
-										 +
+					                         $"\"Status\":{UpdatedStatus}"
+					                         + "," +
+					                         $"\"InstallationId_Status\":\"{paymentRequest.installationId}_{UpdatedStatus}\""
+					                         + "," +
+					                         $"\"Payment3DSecureRedirectUrl\":\"{redirectURL}\""
+					                         +
 										 "}";
 				}
 				else
 				{
 					jsonUpdatedStatusPatch = "{" +
-									 string.Format("\"Status\":{0}", UpdatedStatus)
-									 + "," +
-									 string.Format("\"InstallationId_Status\":{0}", string.Format("\"{0}_{1}\"", paymentRequest.installationId, UpdatedStatus))
-									 +
+					                         $"\"Status\":{UpdatedStatus}"
+					                         + "," +
+					                         $"\"InstallationId_Status\":\"{paymentRequest.installationId}_{UpdatedStatus}\""
+					                         +
 									 "}";
 				}
 				
@@ -321,8 +321,6 @@ namespace Api.Services.Stripe
 			{
 				this.Logger.LogError(ex, ex.Message);
 			}
-
-			return;
 		}
 	}
 }
