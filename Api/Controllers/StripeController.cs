@@ -52,7 +52,7 @@ namespace Api.Controllers
 		}
 
 		[Route("Checkouts/StripePaymentWebhook")]
-		public async Task<ActionResult> StripePaymentWebhook(StripePaymentModel model)
+		public async Task<ActionResult> StripePaymentWebhook([FromBody] StripePaymentModel model)
 		{
 			await this.StripeService.HandlePaymentWebHookCall(model);
 
