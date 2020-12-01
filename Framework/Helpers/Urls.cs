@@ -114,9 +114,9 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/MealImages/{imageName}/{width}/{height}";
 		}
 
-		public static string GetNotificationUrl(string notificationId)
+		public static string GetEventUrl(string notificationId)
 		{
-			return $"http://{Constants.ApplicationDomain}/Notifications/en/{notificationId}?type=json";
+			return $"http://{Constants.ApplicationDomain}/Events/{notificationId}";
 		}
 	}
 }
