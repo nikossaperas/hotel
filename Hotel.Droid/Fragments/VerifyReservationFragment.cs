@@ -1,21 +1,11 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Net.Http;
-using System.Net.Http.Headers;
 using System.Reactive.Concurrency;
-using System.Text;
 using System.Threading.Tasks;
-using Android;
 using Android.Content;
-using Android.Content.PM;
-using Android.Gms.Common;
-using Android.Locations;
 using Android.OS;
-using Android.Runtime;
 using Android.Views;
 using Android.Widget;
-using Java.Util.Concurrent.Atomic;
 using System.Reactive.Linq;
 using Android.Support.V7.Widget;
 using Xamarin.Essentials;
@@ -27,27 +17,20 @@ using Google.Android.Material.FloatingActionButton;
 using Google.Android.Material.Snackbar;
 using Hotel.Droid.Activities;
 using Hotel.Droid.Helpers;
-using Hotel.Droid.Interfaces;
 using Microsoft.AppCenter.Crashes;
 using ZXing.Mobile;
 using Framework.Common;
 using Framework.Helpers;
-using Hotel.Droid.Listeners;
 using Hotel.Droid.Services;
 using ZXing;
 
 namespace Hotel.Droid.Fragments
 {
-	public class VerifyReservationFragment : AbstractFragment, ICurrentLocationListener
+	public class VerifyReservationFragment : AbstractFragment
 	{
-		private GetFusedLocationTask getFusedLocationTask;
 		private VerifyReservationTask verifyReservationTask;
-		private LocationManager locationManager;
 		private AppCompatEditText reservationCodeEditText;
 		private ProgressBar submitProgress;
-		private ILocationListener networkLocationListener;
-		private ILocationListener gpsLocationListener;
-		private AtomicBoolean locationFound;
 		private IDisposable submitClickObservable;
 		private IDisposable logOutClickObservable;
 		private IDisposable qrCodeClickObservable;
@@ -56,7 +39,7 @@ namespace Hotel.Droid.Fragments
 		private TextView explanatoryTextView;
 		private CardView verifyReservationCardView;
 		private FloatingActionButton logOutButton;
-		private Android.Locations.Location location;
+		private ScrollView verifyReservationScrollView;
 
 		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
 		{
@@ -72,10 +55,11 @@ namespace Hotel.Droid.Fragments
 			this.explanatoryTextView = this.View.FindViewById<TextView>(Resource.Id.verify_reservation_textview);
 			this.verifyReservationCardView = this.View.FindViewById<CardView>(Resource.Id.verify_reservation_cardview);
 			this.logOutButton = this.View.FindViewById<FloatingActionButton>(Resource.Id.fragment_verify_reservation_log_out_fab);
+			this.verifyReservationScrollView = this.View.FindViewById<ScrollView>(Resource.Id.scrollview_fragment_verify_reservation);
 
 			if (this.reservationCodeEditText == null || this.submitProgress == null || this.submitButton == null ||
-				this.qrCodeButton == null || this.explanatoryTextView == null || this.verifyReservationCardView == null || 
-				this.logOutButton == null)
+				this.qrCodeButton == null || this.explanatoryTextView == null || this.verifyReservationCardView == null ||
+				this.logOutButton == null | this.verifyReservationScrollView == null)
 				return;
 
 			if (reset)
@@ -83,7 +67,6 @@ namespace Hotel.Droid.Fragments
 				reservationCodeEditText.Text = string.Empty;
 				submitProgress.Visibility = ViewStates.Gone;
 			}
-
 
 
 			logOutButton.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(),
@@ -115,8 +98,6 @@ namespace Hotel.Droid.Fragments
 				});
 			});
 
-			locationFound = new AtomicBoolean(false);
-
 			submitClickObservable?.Dispose();
 			submitClickObservable = Observable.FromEventPattern(
 					handler => submitButton.Click += handler,
@@ -129,9 +110,13 @@ namespace Hotel.Droid.Fragments
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (obj) =>
 				{
-					if (IsFormValid() && InitializeLocationManager() && CheckGPSPermission())
+					if (IsFormValid())
 					{
-						RequestLocationUpdates();
+						//Verify the Reservation
+						this.submitProgress.Visibility = ViewStates.Visible;
+
+						this.verifyReservationTask = new VerifyReservationTask(this, this.reservationCodeEditText.Text.Trim(), HotelApplication.Instance.InstallationId);
+						this.verifyReservationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 					}
 				});
 
@@ -180,7 +165,7 @@ namespace Hotel.Droid.Fragments
 
 						if (status != PermissionStatus.Granted)
 							return;
-						
+
 						MobileBarcodeScanner scanner = new MobileBarcodeScanner();
 						//Tell our scanner to use the default overlay
 						scanner.UseCustomOverlay = false;
@@ -198,9 +183,13 @@ namespace Hotel.Droid.Fragments
 							if (!string.IsNullOrWhiteSpace(reservationCode))
 							{
 								reservationCodeEditText.Text = reservationCode;
-								if (IsFormValid() && InitializeLocationManager() && CheckGPSPermission())
+								if (IsFormValid())
 								{
-									RequestLocationUpdates();
+									this.submitProgress.Visibility = ViewStates.Visible;
+
+									//Verify the Reservation
+									this.verifyReservationTask = new VerifyReservationTask(this, this.reservationCodeEditText.Text.Trim(), HotelApplication.Instance.InstallationId);
+									this.verifyReservationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 								}
 							}
 							else
@@ -213,78 +202,38 @@ namespace Hotel.Droid.Fragments
 					.SubscribeOn(TaskPoolScheduler.Default)
 					.ObserveOn(SynchronizationContext.Current)
 					.Subscribe();
-
-
-		}
-
-		public void LocationUpdate(Android.Locations.Location location)
-		{
-			if (locationFound != null && !locationFound.GetAndSet(true))
-			{
-				//Do not retrieve any location updates if location is found
-				ClearNetworkLocationListener();
-				ClearGPSLocationListener();
-				ClearFusedLocationListener();
-
-				this.location = location;
-
-				//Verify the Reservation
-				this.verifyReservationTask = new VerifyReservationTask(this, this.reservationCodeEditText.Text.Trim(), HotelApplication.Instance.InstallationId);
-				this.verifyReservationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
-			}
 		}
 
 		public void HandleVerifyReservationResult(bool validReservationCode, string message)
 		{
-			locationFound.Set(false);
-
 			submitProgress.Visibility = ViewStates.Gone;
 
 			if (!string.IsNullOrEmpty(message))
 			{
-				UIHelper.ShowSnackBar(this.Activity, message, Snackbar.LengthLong);
+				UIHelper.ShowSnackBar(this.Activity, message, Snackbar.LengthLong, this.verifyReservationScrollView);
 			}
 			else
 			{
 				if (!validReservationCode)
 				{
-					UIHelper.ShowSnackBar(this.Activity, "Invalid Reservation Code", Snackbar.LengthLong);
+					UIHelper.ShowSnackBar(this.Activity, "Invalid Reservation Code", Snackbar.LengthLong, this.verifyReservationScrollView);
 				}
 				else
 				{
+					//Hide the keyboard!
+					InputMethodManager imm = (InputMethodManager)(this.Activity).GetSystemService(Context.InputMethodService);
+					imm.HideSoftInputFromWindow(base.View.WindowToken, HideSoftInputFlags.None);
+
 					reservationCodeEditText.Text = string.Empty;
 					UIHelper.ShowAlert(this.Activity, this.GetString(Resource.String.general_thank_you_message));
-					//Hide the keyboard!
-					InputMethodManager imm = (Android.Views.InputMethods.InputMethodManager)(this.Activity).GetSystemService(Context.InputMethodService);
-					imm.HideSoftInputFromWindow(base.View.WindowToken, Android.Views.InputMethods.HideSoftInputFlags.None);
 
 					//Set the UI
 					logOutButton.Visibility = ViewStates.Visible;
 					explanatoryTextView.Text = GetString(Resource.String.verify_reservation_already_verified);
 					verifyReservationCardView.Visibility = ViewStates.Gone;
-
-					//Find address and send the mail
-					GetAddressAndSendEmailTask getAddressAndEmailTask = new GetAddressAndSendEmailTask(this, this.location, this.reservationCodeEditText.Text.Trim());
-					getAddressAndEmailTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 				}
 
 				(this.Activity as MainActivity)?.UpdateMenuForPartner();
-			}
-		}
-
-		public override void OnRequestPermissionsResult(int requestCode, string[] permissions, [GeneratedEnum] Permission[] grantResults)
-		{
-			base.OnRequestPermissionsResult(requestCode, permissions, grantResults);
-			if (requestCode == Resources.GetInteger(Resource.Integer.MY_PERMISSIONS_REQUEST_ACCESS_LOCATION))
-			{
-				if (grantResults.Any() && grantResults[0] == Permission.Granted)
-				{
-					RequestLocationUpdates();
-				}
-				else
-				{
-					UIHelper.ShowSnackBar(this.Activity, GetString(Resource.String.no_gps_permission_message), Snackbar.LengthLong);
-				}
 			}
 		}
 
@@ -303,87 +252,6 @@ namespace Hotel.Droid.Fragments
 			base.OnResume();
 		}
 
-		private bool InitializeLocationManager()
-		{
-			if (locationManager == null)
-			{
-				locationManager = this.Activity.GetSystemService(Context.LocationService) as LocationManager;
-			}
-
-			if (locationManager != null)
-			{
-				if (!locationManager.IsProviderEnabled(LocationManager.GpsProvider))
-				{
-					UIHelper.ShowSnackBar(this.Activity, GetString(Resource.String.no_gps_message), Snackbar.LengthLong);
-					return false;
-				}
-			}
-			else
-			{
-				return false;
-			}
-
-			return true;
-		}
-
-		private void RequestLocationUpdates()
-		{
-			submitProgress.Visibility = ViewStates.Visible;
-
-			ClearNetworkLocationListener();
-			ClearGPSLocationListener();
-			ClearFusedLocationListener();
-
-			//NetworkLocation Listener
-			networkLocationListener = new NetworkLocationListener(this);
-			locationManager?.RequestLocationUpdates(LocationManager.NetworkProvider, 0, 0f, networkLocationListener);
-
-			//GPS Location Listener
-			gpsLocationListener = new GPSLocationListener(this);
-			locationManager?.RequestLocationUpdates(LocationManager.GpsProvider, 0, 0f, gpsLocationListener);
-
-			////Google API-Fused Location API
-			GoogleApiAvailability apiAvailability = GoogleApiAvailability.Instance;
-			int resultCode = apiAvailability.IsGooglePlayServicesAvailable(this.Activity);
-			if (resultCode == ConnectionResult.Success)
-			{
-				this.getFusedLocationTask = new GetFusedLocationTask(this);
-				this.getFusedLocationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
-			}
-		}
-
-		private bool CheckGPSPermission()
-		{
-			if (this.Activity.CheckSelfPermission(Manifest.Permission.AccessFineLocation) != Permission.Granted)
-			{
-				this.RequestPermissions(new[] { Manifest.Permission.AccessFineLocation }, Resources.GetInteger(Resource.Integer.MY_PERMISSIONS_REQUEST_ACCESS_LOCATION));
-				return false;
-			}
-			return true;
-		}
-
-		private void ClearNetworkLocationListener()
-		{
-			if (networkLocationListener != null)
-			{
-				locationManager?.RemoveUpdates(networkLocationListener);
-			}
-		}
-
-		private void ClearGPSLocationListener()
-		{
-			if (gpsLocationListener != null)
-			{
-				locationManager?.RemoveUpdates(gpsLocationListener);
-			}
-		}
-
-		private void ClearFusedLocationListener()
-		{
-			this.getFusedLocationTask?.Cancel(true);
-			this.getFusedLocationTask = null;
-		}
-
 		private bool IsFormValid()
 		{
 			return !string.IsNullOrEmpty(reservationCodeEditText.Text);
@@ -391,23 +259,12 @@ namespace Hotel.Droid.Fragments
 
 		public void DisposeSubscriptions()
 		{
-			ClearNetworkLocationListener();
-			ClearGPSLocationListener();
-			ClearFusedLocationListener();
-
-			locationManager = null;
-
-			locationFound?.Dispose();
-			locationFound = null;
-
 			submitClickObservable?.Dispose();
 			qrCodeClickObservable?.Dispose();
 			logOutClickObservable?.Dispose();
 
 			verifyReservationTask?.Cancel(true);
 			verifyReservationTask = null;
-
-			this.location = null;
 		}
 
 		private class VerifyReservationTask : AsyncTask
@@ -433,7 +290,7 @@ namespace Hotel.Droid.Fragments
 				if (verifyReservationFragment != null)
 				{
 					HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-					Task<HttpResponseMessage> getValidReservationCode = httpClient.GetAsync(Urls.GetVerifyReservationURL(this.reservationCode,this.installationId));
+					Task<HttpResponseMessage> getValidReservationCode = httpClient.GetAsync(Urls.GetVerifyReservationURL(this.reservationCode, this.installationId));
 
 					Func<Task> ValidReservationCode = async () =>
 					{
@@ -502,92 +359,6 @@ namespace Hotel.Droid.Fragments
 			{
 				this.weekVerifyReservationFragment.TryGetTarget(out VerifyReservationFragment verifyReservationFragment);
 				verifyReservationFragment?.HandleVerifyReservationResult(this.validReservationCodeResult, this.message);
-			}
-		}
-
-		private class GetAddressAndSendEmailTask : AsyncTask
-		{
-			private WeakReference<VerifyReservationFragment> weekVerifyReservationFragment;
-			private Android.Locations.Location currentLocation;
-			private string reservationCode = null;
-		
-
-			public GetAddressAndSendEmailTask(VerifyReservationFragment verifyReservationActivity, Android.Locations.Location currentLocation, string code)
-			{
-				this.weekVerifyReservationFragment = new WeakReference<VerifyReservationFragment>(verifyReservationActivity);
-				this.currentLocation = currentLocation;
-				this.reservationCode = code;
-			}
-
-			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
-			{
-				VerifyReservationFragment verifyReservationFragment;
-				this.weekVerifyReservationFragment.TryGetTarget(out verifyReservationFragment);
-				if (verifyReservationFragment != null)
-				{
-					HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-
-					//Evaluate the address
-					string evaluatedAddress = "";
-
-					Func<Task> getAddress = async () =>
-					{
-						try
-						{
-							IEnumerable<Placemark> addresses = await Xamarin.Essentials.Geocoding.GetPlacemarksAsync(this.currentLocation.Latitude, this.currentLocation.Longitude);
-							Placemark mostProbableAddress = addresses?.FirstOrDefault();
-							if (mostProbableAddress != null)
-							{
-								string firstPart = mostProbableAddress.Thoroughfare == mostProbableAddress.FeatureName ?
-									mostProbableAddress.Thoroughfare
-									: $"{mostProbableAddress.Thoroughfare} {mostProbableAddress.FeatureName}";
-
-								evaluatedAddress = $"{firstPart} - {mostProbableAddress.Locality}";
-							}
-						}
-						catch (Java.Lang.Exception)
-						{
-
-						}
-					};
-
-					getAddress().Wait();
-
-					string appCenterInstallId = HotelApplication.Instance.InstallationId;
-
-					//Send the email
-					string appCenterIntallIdString = $" App Center Install Id: {appCenterInstallId} ";
-					string reservationCodeString = $" ReservationCode:{this.reservationCode}-";
-					string coordinatesString = $" (Coordinates:{this.currentLocation.Latitude},{this.currentLocation.Longitude})-";
-					string addressString = $" Address:{evaluatedAddress}";
-					string jsonContent = verifyReservationFragment.Activity.GetString(Resource.String.email_template, appCenterIntallIdString + reservationCodeString + coordinatesString + addressString);
-					string sendgridAPIKEY = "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";
-					StringContent requestContent = new StringContent(jsonContent, Encoding.UTF8, "application/json");
-
-
-					httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", sendgridAPIKEY);
-					Task<HttpResponseMessage> sendMailTask = httpClient.PostAsync("https://api.sendgrid.com/v3/mail/send", requestContent);
-
-					Func<Task> sendEmail = async () =>
-					{
-						try
-						{
-							HttpResponseMessage resultsresponse = await sendMailTask;
-							if (resultsresponse.StatusCode != System.Net.HttpStatusCode.Accepted || resultsresponse.StatusCode != System.Net.HttpStatusCode.OK)
-							{
-								Crashes.TrackError(new InvalidOperationException("Mail Send Failure"));
-							}
-						}
-						catch (Exception ex)
-						{
-							Crashes.TrackError(ex);
-						}
-					};
-
-					sendEmail().Wait();
-				}
-
-				return null;
 			}
 		}
 	}
