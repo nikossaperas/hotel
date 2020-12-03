@@ -1,0 +1,155 @@
+﻿using System;
+using System.Collections.Generic;
+using Android.App;
+using Firebase.Messaging;
+using WindowsAzure.Messaging;
+using Android.Content;
+using Android.Support.V4.App;
+using Framework.Common;
+using Hotel.Droid.Activities;
+using Microsoft.AppCenter.Crashes;
+using Framework.Helpers;
+using TaskStackBuilder = Android.App.TaskStackBuilder;
+
+namespace Hotel.Droid.Services
+{
+	[Service]
+	[IntentFilter(new[] { "com.google.firebase.MESSAGING_EVENT" })]
+	[IntentFilter(new[] { "com.google.firebase.INSTANCE_ID_EVENT" })]
+	public class IlianthosHousesFirebaseMessagingService : FirebaseMessagingService
+	{
+		NotificationHub hub;
+
+		public override void OnMessageReceived(RemoteMessage message)
+		{
+			if (message.Data.Count > 0)
+			{
+				string eventId = string.Empty;
+				string notificationMessage = string.Empty;
+				string data = string.Empty;
+				foreach (KeyValuePair<string, string> kvp in message.Data)
+				{
+					var key = kvp.Key;
+					var value = kvp.Value;
+					if (key == "eventId")
+					{
+						eventId = value;
+					}
+					else if (key == "alert")
+					{
+						notificationMessage = value;
+					}
+					else if (key == "data")
+					{
+						data = value;
+					}
+				}
+
+				ShowNotification(eventId, notificationMessage, data);
+			}
+		}
+		public void ShowNotification(string eventId, string contentText, string data)
+		{
+			var notificationManager = NotificationManagerCompat.From(Application.Context);
+
+			if (string.IsNullOrEmpty(eventId) || string.IsNullOrEmpty(contentText))
+				return;
+
+			if (!string.IsNullOrEmpty(eventId) && int.TryParse(eventId, out int notificationId) && notificationId == 0)
+			{
+				if (!HotelApplication.Instance.IsPartner)
+					return;
+
+				NotificationCompat.Builder notificationBuilder = new Android.Support.V4.App.NotificationCompat.Builder(ApplicationContext, "NotificationsChannel")
+					.SetSmallIcon(Resource.Drawable.splashilianthoshouseslogo)
+					.SetContentTitle("Client Request")
+					.SetContentText(contentText)
+					.SetAutoCancel(true)
+					.SetVisibility((int)NotificationVisibility.Public)
+					.SetCategory(Android.App.Notification.CategoryPromo)
+					.SetShowWhen(false)
+					.SetTimeoutAfter(60000); //Hide the notification after 1 minute
+
+				notificationManager.Notify(notificationId, notificationBuilder.Build());
+
+			}
+			else if (int.TryParse(eventId, out int eventNotificationId) && eventNotificationId != 0)
+			{
+				if (HotelApplication.Instance.IsPartner)
+					return;
+
+				PendingIntent notificationPendingIntent;
+
+				var currentActivity = (this.Application as HotelApplication)?.GetCurrentActivity();
+				Type notificationType = eventNotificationId > 0 ? typeof(EventActivity) : typeof(WeatherNotificationActivity);
+
+				if (currentActivity != null)
+				{
+					Intent notificationActivityIntent = new Intent(this, notificationType);
+					notificationActivityIntent.PutExtra("NotificationId", eventNotificationId.ToString());
+					notificationActivityIntent.PutExtra("NotificationMessage", contentText);
+					notificationActivityIntent.PutExtra("NotificationData", data);
+					notificationPendingIntent = PendingIntent.GetActivity(this, 0, notificationActivityIntent, PendingIntentFlags.UpdateCurrent);
+				}
+				else
+				{
+					Intent notificationActivityIntent = new Intent(this, notificationType);
+					notificationActivityIntent.PutExtra("NotificationId", eventNotificationId.ToString());
+					notificationActivityIntent.PutExtra("NotificationMessage", contentText);
+					notificationActivityIntent.PutExtra("NotificationData", data);
+					TaskStackBuilder stackBuilder = TaskStackBuilder.Create(this);
+					stackBuilder.AddNextIntentWithParentStack(notificationActivityIntent);
+
+					// Get the PendingIntent containing the entire back stack
+					notificationPendingIntent = stackBuilder.GetPendingIntent(0, PendingIntentFlags.UpdateCurrent);
+				}
+
+				NotificationCompat.Builder notificationBuilder = new NotificationCompat.Builder(ApplicationContext, "NotificationsChannel")
+					.SetSmallIcon(Resource.Drawable.splashilianthoshouseslogo)
+					.SetContentTitle(eventNotificationId > 0 ? "Event" : "Notification")
+					.SetContentText(contentText)
+					.SetAutoCancel(true)
+					.SetContentIntent(notificationPendingIntent)
+					.SetVisibility((int)NotificationVisibility.Public)
+					.SetCategory(Notification.CategoryPromo)
+					.SetShowWhen(false);
+
+				//https://developer.android.com/guide/topics/ui/notifiers/notifications
+				//Weather Notifications hav the same Id(-99), so they sit on top to each other
+				//The notification interupts the user(with sound, vibration, or visual clues) only the first time the notification appears and not for later updates.
+				if (eventNotificationId < 0)
+				{
+					notificationBuilder.SetOnlyAlertOnce(true);
+				}
+
+				notificationManager.Notify(eventNotificationId, notificationBuilder.Build());
+			}
+		}
+
+		public override void OnNewToken(string token)
+		{
+			SendRegistrationToServer(token);
+		}
+
+		void SendRegistrationToServer(string token)
+		{
+			try
+			{
+				hub = new NotificationHub(Constants.AzureNotificationHubPath, Urls.GetAzureNotificationHubUrl(), this);
+
+				//Adding the app center Id as a listening tag
+
+				var installationIdTag = HotelApplication.Instance.InstallationId;
+
+				var tags = new List<string>() { installationIdTag };
+				var regID = hub.Register(token, tags.ToArray()).RegistrationId;
+
+				//Successful registration of ID {regID}
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+			}
+		}
+	}
+}

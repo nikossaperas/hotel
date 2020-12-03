@@ -188,16 +188,5 @@ namespace Framework.Helpers
 			}
 			return default;
 		}
-
-
-		public static bool IsRoomService(string service)
-		{
-			return Enum.TryParse(service, out Enums.RoomServices _);
-		}
-
-		public static bool IsHotelService(string service)
-		{
-			return Enum.TryParse(service, out Enums.HotelServices _);
-		}
 	}
 }

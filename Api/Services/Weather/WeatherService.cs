@@ -14,7 +14,7 @@ namespace Api.Services.Weather
 {
 	public class WeatherService : IWeatherService
 	{
-		private static string[] ValidWindDirections = new[] { "n", "nnw","nw", "w", "ssw","sw" ,"s", "sse","se" ,"e", "nne","ne" };
+		private static string[] ValidWindDirections = new[] { "n", "nnw","nw", "w", "ssw","sw" ,"s", "sse","se" ,"e", "nne","ne","ene" };
 		private ApiConfiguration ApiConfiguration { get; set; }
 
 		private ILogger<WeatherService> Logger { get; set; }
@@ -179,6 +179,10 @@ namespace Api.Services.Weather
 						return string.Format(templateMessage, "north east");
 					}
 				case "ne":
+				{
+					return string.Format(templateMessage, "north east");
+				}
+				case "ene":
 				{
 					return string.Format(templateMessage, "north east");
 				}
