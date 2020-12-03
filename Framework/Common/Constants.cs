@@ -17,5 +17,6 @@ namespace Framework.Common
 		public static double HotelLongitude = 25.400639;
 		public static int TransferCostPerKilometer = 3;
 		public static List<string> PaymentKeys = new List<string> { "RequestKey", "RequestType", "FirebaseUserToken", "ClosePaymentAfterResponse" };
+		public static string AzureNotificationHubPath = "RTHotelNotificationHub";
 	}
 }

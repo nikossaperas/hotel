@@ -118,5 +118,10 @@ namespace Framework.Helpers
 		{
 			return $"http://{Constants.ApplicationDomain}/Events/{notificationId}";
 		}
+
+		public static string GetAzureNotificationHubUrl()
+		{
+			return "Endpoint=sb://rthotel.servicebus.windows.net/;SharedAccessKeyName=DefaultListenSharedAccessSignature;SharedAccessKey=2ZveGFaCSyo19jdnssibr5h4ox/reVFJ3Cy6FDmsQyo=";
+		}
 	}
 }
