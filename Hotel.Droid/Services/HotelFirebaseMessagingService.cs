@@ -9,6 +9,7 @@ using Framework.Common;
 using Hotel.Droid.Activities;
 using Microsoft.AppCenter.Crashes;
 using Framework.Helpers;
+using Microsoft.AppCenter;
 using TaskStackBuilder = Android.App.TaskStackBuilder;
 
 namespace Hotel.Droid.Services
@@ -16,7 +17,7 @@ namespace Hotel.Droid.Services
 	[Service]
 	[IntentFilter(new[] { "com.google.firebase.MESSAGING_EVENT" })]
 	[IntentFilter(new[] { "com.google.firebase.INSTANCE_ID_EVENT" })]
-	public class IlianthosHousesFirebaseMessagingService : FirebaseMessagingService
+	public class HotelFirebaseMessagingService : FirebaseMessagingService
 	{
 		NotificationHub hub;
 
@@ -48,6 +49,7 @@ namespace Hotel.Droid.Services
 				ShowNotification(eventId, notificationMessage, data);
 			}
 		}
+
 		public void ShowNotification(string eventId, string contentText, string data)
 		{
 			var notificationManager = NotificationManagerCompat.From(Application.Context);
@@ -137,11 +139,9 @@ namespace Hotel.Droid.Services
 			{
 				hub = new NotificationHub(Constants.AzureNotificationHubPath, Urls.GetAzureNotificationHubUrl(), this);
 
-				//Adding the app center Id as a listening tag
-
-				var installationIdTag = HotelApplication.Instance.InstallationId;
-
-				var tags = new List<string>() { installationIdTag };
+				//Adding the app center Id as a listening tag - notifications sent without tag will also been received
+				var installationIdTag = AppCenter.GetInstallIdAsync().Result.ToString();
+				var tags = new List<string>() {installationIdTag};
 				var regID = hub.Register(token, tags.ToArray()).RegistrationId;
 
 				//Successful registration of ID {regID}
