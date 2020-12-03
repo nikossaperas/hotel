@@ -7,6 +7,7 @@ using Xamarin.Essentials;
 using System.Threading;
 using Hotel.iOS.Helpers;
 using Hotel.iOS.Models;
+using Hotel.iOS.Interfaces;
 
 namespace Hotel.iOS
 {

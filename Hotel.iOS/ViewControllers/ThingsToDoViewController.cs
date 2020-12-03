@@ -6,6 +6,7 @@ using System.Linq;
 using System.Reactive.Linq;
 using System.Reactive.Concurrency;
 using System.Threading;
+using Hotel.iOS.Interfaces;
 
 namespace Hotel.iOS
 {

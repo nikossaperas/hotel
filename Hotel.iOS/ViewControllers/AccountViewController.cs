@@ -16,6 +16,7 @@ using UIKit;
 using Xamarin.Essentials;
 using ZXing.Mobile;
 using CoreGraphics;
+using Hotel.iOS.Interfaces;
 
 namespace Hotel.iOS
 {

@@ -18,6 +18,7 @@ using Plugin.Geolocator.Abstractions;
 using TTGSnackBar;
 using UIKit;
 using Xamarin.Essentials;
+using Hotel.iOS.Interfaces;
 
 namespace Hotel.iOS
 {

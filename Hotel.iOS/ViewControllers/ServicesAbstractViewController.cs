@@ -11,6 +11,7 @@ using Hotel.iOS.Models;
 using Microsoft.AppCenter.Crashes;
 using UIKit;
 using Xamarin.Essentials;
+using Hotel.iOS.Interfaces;
 
 namespace Hotel.iOS.ViewControllers
 {

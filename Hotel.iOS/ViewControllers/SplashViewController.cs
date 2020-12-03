@@ -45,7 +45,7 @@ namespace Hotel.iOS
 			this._getHouseModelsCts?.Dispose();
 			this._getHouseModelsCts = new CancellationTokenSource();
 
-			_ = Task.Factory.StartNew(async () =>
+			Task.Run(async () =>
 	        {
 		        var jsonResult = await Utils.GetJson(UIHelpers.GetHouseModelsUrl(), this._getHouseModelsCts.Token,minutesTimeout:2);
 		        if (!string.IsNullOrEmpty(jsonResult))

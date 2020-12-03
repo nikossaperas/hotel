@@ -6,6 +6,7 @@ using FFImageLoading;
 using Hotel.iOS.Helpers;
 using Hotel.iOS.Models;
 using UIKit;
+using Hotel.iOS.Interfaces;
 
 namespace Hotel.iOS
 {

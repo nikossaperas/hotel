@@ -14,6 +14,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using TTGSnackBar;
 using UIKit;
+using Hotel.iOS.Interfaces;
 
 namespace Hotel.iOS
 {
