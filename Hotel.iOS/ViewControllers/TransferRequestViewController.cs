@@ -20,7 +20,7 @@ using System.Reactive.Subjects;
 using Airbnb.Lottie;
 using Firebase.Database;
 using Hotel.iOS.Models;
-
+using Hotel.iOS.Interfaces;
 
 namespace Hotel.iOS
 {

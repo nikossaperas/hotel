@@ -5,6 +5,7 @@ using System.Threading;
 using Airbnb.Lottie;
 using Hotel.iOS.Helpers;
 using UIKit;
+using Hotel.iOS.Interfaces;
 
 namespace Hotel.iOS
 {

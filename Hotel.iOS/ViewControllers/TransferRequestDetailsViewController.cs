@@ -11,6 +11,7 @@ using System.Reactive.Linq;
 using System.Threading;
 using UIKit;
 using Xamarin.Essentials;
+using Hotel.iOS.Interfaces;
 
 namespace Hotel.iOS
 {

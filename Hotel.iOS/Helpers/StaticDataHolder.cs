@@ -1,14 +1,8 @@
 ﻿using System.Collections.Generic;
+using Hotel.iOS.Interfaces;
 
 namespace Hotel.iOS.Helpers
 {
-    public interface IStaticDataHolder
-    {
-        void AddStaticObject(string key, object actualobject);
-        void RemoveStaticObject(string key);
-        object GetStaticObject(string key);
-    }
-
     public class StaticDataHolder : IStaticDataHolder
     {
         private Dictionary<string, object> StaticObjectsDictionary;

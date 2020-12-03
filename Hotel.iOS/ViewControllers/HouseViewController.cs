@@ -5,6 +5,7 @@ using System.Linq;
 using UIKit;
 using Hotel.iOS.Helpers;
 using Hotel.iOS.Models;
+using Hotel.iOS.Interfaces;
 
 namespace Hotel.iOS
 {

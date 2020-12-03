@@ -3,6 +3,7 @@ using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using System.Reactive.Subjects;
 using System.Threading;
+using Hotel.iOS.Interfaces;
 using UIKit;
 
 namespace Hotel.iOS.Helpers

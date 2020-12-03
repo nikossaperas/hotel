@@ -9,6 +9,7 @@ using Xamarin.Essentials;
 using System.Collections.Concurrent;
 using System.Linq;
 using UIKit;
+using Hotel.iOS.Interfaces;
 
 namespace Hotel.iOS
 {

@@ -16,6 +16,7 @@ using TTGSnackBar;
 using UIKit;
 using Xamarin.Essentials;
 using static Hotel.iOS.Helpers.Enums;
+using Hotel.iOS.Interfaces;
 
 namespace Hotel.iOS
 {

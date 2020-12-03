@@ -5,6 +5,7 @@ using System;
 using System.Drawing;
 using System.Linq;
 using UIKit;
+using Hotel.iOS.Interfaces;
 
 namespace Hotel.iOS
 {

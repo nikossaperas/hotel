@@ -8,6 +8,7 @@ using Hotel.iOS.Helpers;
 using Hotel.iOS.Models;
 using System.Linq;
 using System.Collections.Generic;
+using Hotel.iOS.Interfaces;
 
 namespace Hotel.iOS
 {

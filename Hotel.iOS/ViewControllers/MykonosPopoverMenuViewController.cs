@@ -5,6 +5,7 @@ using System.Threading;
 using UIKit;
 using System.Linq;
 using Hotel.iOS.Helpers;
+using Hotel.iOS.Interfaces;
 
 namespace Hotel.iOS
 {

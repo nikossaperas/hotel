@@ -1,6 +1,7 @@
 ﻿using Firebase.Database;
 using Foundation;
 using Hotel.iOS.Helpers;
+using Hotel.iOS.Interfaces;
 using Hotel.iOS.Models;
 using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;

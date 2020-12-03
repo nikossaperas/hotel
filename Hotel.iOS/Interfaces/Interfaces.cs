@@ -1,6 +1,9 @@
-﻿using Hotel.iOS.Helpers;
+﻿using System.Threading.Tasks;
+using Firebase.Auth;
+using Firebase.Database;
+using Hotel.iOS.Helpers;
 
-namespace Hotel.iOS
+namespace Hotel.iOS.Interfaces
 {
 	public interface IDisposableViewController
 	{
@@ -34,4 +37,26 @@ namespace Hotel.iOS
     {
 		void OnDismissed();
     }
+
+	public interface IFirebaseClient
+	{
+		User User { get; set; }
+
+		Database Instance { get; set; }
+
+		Auth AuthInstance { get; set; }
+
+		Task Authorize();
+
+		void Unauthorize();
+
+		Task<string> GetIdToken();
+	}
+
+	public interface IStaticDataHolder
+	{
+		void AddStaticObject(string key, object actualobject);
+		void RemoveStaticObject(string key);
+		object GetStaticObject(string key);
+	}
 }
