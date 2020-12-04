@@ -1,5 +1,6 @@
 ﻿using CoreGraphics;
 using CoreLocation;
+using Framework.Common;
 using Hotel.iOS.Helpers;
 using MapKit;
 using Microcharts;
@@ -61,7 +62,7 @@ namespace Hotel.iOS
 			MapView.AddAnnotations(new MKPointAnnotation()
 			{
 				Title = Framework.Common.Constants.HotelName,
-				Coordinate = new CLLocationCoordinate2D(iOSConstants.IlianthosHousesLatitude, iOSConstants.IlianthosHousesLongitude),
+				Coordinate = new CLLocationCoordinate2D(Constants.HotelLatitude, Constants.HotelLongitude),
 			
 			});
 

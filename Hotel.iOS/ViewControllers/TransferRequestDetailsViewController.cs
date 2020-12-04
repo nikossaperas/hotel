@@ -13,6 +13,7 @@ using UIKit;
 using Xamarin.Essentials;
 using Hotel.iOS.Interfaces;
 using Framework.Helpers;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -51,7 +52,7 @@ namespace Hotel.iOS
         public override void ViewWillAppear(bool animated)
         {
             base.ViewWillAppear(animated);
-            InitializeMap(new Location { Latitude = iOSConstants.IlianthosHousesLatitude, Longitude = iOSConstants.IlianthosHousesLongitude });
+            InitializeMap(new Location { Latitude = Constants.HotelLatitude, Longitude = Constants.HotelLongitude });
             UpdateContent();
             BindSubscriptions();
         }
@@ -154,7 +155,7 @@ namespace Hotel.iOS
 
         public void Activated()
         {
-            InitializeMap(new Location { Latitude = iOSConstants.IlianthosHousesLatitude, Longitude = iOSConstants.IlianthosHousesLongitude });
+            InitializeMap(new Location { Latitude = Constants.HotelLatitude, Longitude = Constants.HotelLongitude });
             UpdateContent();
             BindSubscriptions();
         }
