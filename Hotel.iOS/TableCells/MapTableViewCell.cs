@@ -83,7 +83,7 @@ namespace Hotel.iOS
 			this._goToFullMapClickObservable = this._goToFullMapClickObservable ?? Observable.FromEventPattern(
 				  handler => this.FullMapButton.TouchUpInside += handler,
 				  handler => this.FullMapButton.TouchUpInside -= handler)
-			  .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
+			  .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
 			  .SelectMany(x => x.Take(1))
 			  .SubscribeOn(TaskPoolScheduler.Default)
 			  .ObserveOn(SynchronizationContext.Current)
@@ -101,7 +101,7 @@ namespace Hotel.iOS
 			this._openMapAppClickObservable = this._openMapAppClickObservable ?? Observable.FromEventPattern(
 					handler => this.OpenMapAppButton.TouchUpInside += handler,
 					handler => this.OpenMapAppButton.TouchUpInside -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
 				.SelectMany(x => x.Take(1))
 				.Select(x => Observable.FromAsync(async () =>
 				{

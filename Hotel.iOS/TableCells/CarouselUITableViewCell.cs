@@ -41,7 +41,7 @@ namespace Hotel.iOS
             this._NextImageClickObservable = this._NextImageClickObservable ?? Observable.FromEventPattern(
                   handler => this.CarouselNextButton.TouchUpInside += handler,
                   handler => this.CarouselNextButton.TouchUpInside -= handler)
-              .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration / 2)))
+              .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Framework.Common.Constants.ThrottleMillisecondsSecondsDuration / 2)))
               .SelectMany(x => x.Take(1))
               .SubscribeOn(TaskPoolScheduler.Default)
               .ObserveOn(SynchronizationContext.Current)
@@ -60,7 +60,7 @@ namespace Hotel.iOS
             this._PreviousImagelickObservable = this._PreviousImagelickObservable ?? Observable.FromEventPattern(
                   handler => this.CarouselBackButton.TouchUpInside += handler,
                   handler => this.CarouselBackButton.TouchUpInside -= handler)
-              .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration / 2)))
+              .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Framework.Common.Constants.ThrottleMillisecondsSecondsDuration / 2)))
               .SelectMany(x => x.Take(1))
               .SubscribeOn(TaskPoolScheduler.Default)
               .ObserveOn(SynchronizationContext.Current)

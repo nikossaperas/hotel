@@ -17,6 +17,7 @@ using Xamarin.Essentials;
 using ZXing.Mobile;
 using CoreGraphics;
 using Hotel.iOS.Interfaces;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -129,7 +130,7 @@ namespace Hotel.iOS
             this._submitReservationClickObservable = this._submitReservationClickObservable ?? Observable.FromEventPattern(
                     handler => this.VerifyReservationUIButton.TouchUpInside += handler,
                     handler => this.VerifyReservationUIButton.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
+                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
                 .SelectMany(x => x.Take(1))
                 .Select(x => Observable.FromAsync(async () =>
                 {
@@ -145,7 +146,7 @@ namespace Hotel.iOS
             this._qrCodeScanClickObservable = this._qrCodeScanClickObservable ?? Observable.FromEventPattern(
                    handler => this.QRCodeUIButton.TouchUpInside += handler,
                    handler => this.QRCodeUIButton.TouchUpInside -= handler)
-               .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
+               .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
                .SelectMany(x => x.Take(1))
                .Select(x => Observable.FromAsync(async () =>
                {
@@ -196,7 +197,7 @@ namespace Hotel.iOS
             this._logOutClickObservable = this._logOutClickObservable ?? Observable.FromEventPattern(
                    handler => this.LogOutUIButton.TouchUpInside += handler,
                    handler => this.LogOutUIButton.TouchUpInside -= handler)
-               .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
+               .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
                .SelectMany(x => x.Take(1))
                .Select(x => Observable.FromAsync(async () =>
                {

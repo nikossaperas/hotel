@@ -6,6 +6,7 @@ using UIKit;
 using System.Linq;
 using Hotel.iOS.Helpers;
 using Hotel.iOS.Interfaces;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -67,7 +68,7 @@ namespace Hotel.iOS
 	       return Observable.FromEventPattern(
 			        handler => button.TouchUpInside += handler,
 			        handler => button.TouchUpInside -= handler)
-		        .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
+		        .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
 		        .SelectMany(x => x.Take(1))
 		        .SubscribeOn(TaskPoolScheduler.Default)
 		        .ObserveOn(SynchronizationContext.Current)
