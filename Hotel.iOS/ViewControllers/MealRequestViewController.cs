@@ -172,7 +172,7 @@ namespace Hotel.iOS
                                 {
                                     this.MealRequestUIActivityIndicator.StopAnimating();
                                     this.MealRequestUILabel.Hidden = true;
-                                    ServicesProvider.AlertProvider.Show(Constants.GeneralErrorMessage);
+                                    ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
                                 }
                             });
                         }
@@ -206,7 +206,7 @@ namespace Hotel.iOS
             this.GoToBasketClickObservable = this.GoToBasketClickObservable ?? Observable.FromEventPattern(
                     handler => this.MealRequestBasketButton.TouchUpInside += handler,
                     handler => this.MealRequestBasketButton.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration / 2)))
+                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration / 2)))
                 .SelectMany(x => x.Take(1))
                 .SubscribeOn(TaskPoolScheduler.Default)
                 .ObserveOn(SynchronizationContext.Current)
@@ -215,9 +215,9 @@ namespace Hotel.iOS
 
                         //Goto MealRequestBasketiewController
                         var currentNavigationController = UIHelpers.GetCurrentNavigationController();
-                        if (currentNavigationController.Title == Enums.NavigationControllers.ServicesUINavigationController.ToString())
+                        if (currentNavigationController.Title == iOSEnums.NavigationControllers.ServicesUINavigationController.ToString())
                         {
-                            var targetViewController = UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(Enums.Controllers.MealRequestBasketViewController.ToString());
+                            var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.MealRequestBasketViewController.ToString());
                                                                                    
                             (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
                         }
@@ -234,9 +234,9 @@ namespace Hotel.iOS
             {
                 //Goto MealMenuItemViewController
                 var currentNavigationController = UIHelpers.GetCurrentNavigationController();
-                if (currentNavigationController.Title == Enums.NavigationControllers.ServicesUINavigationController.ToString())
+                if (currentNavigationController.Title == iOSEnums.NavigationControllers.ServicesUINavigationController.ToString())
                 {
-                    var targetViewController = UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(Enums.Controllers.MealRequestItemViewController.ToString());
+                    var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.MealRequestItemViewController.ToString());
 
                     if (!(targetViewController is MealRequestItemViewController mealRequestItemViewController))
                         return;

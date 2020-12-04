@@ -2,6 +2,7 @@
 using Hotel.iOS.Helpers;
 using Hotel.iOS.ViewControllers;
 using UIKit;
+using Framework.Common;
 
 namespace Hotel.iOS
 {

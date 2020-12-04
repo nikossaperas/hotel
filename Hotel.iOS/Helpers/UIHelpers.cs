@@ -188,16 +188,16 @@ namespace Hotel.iOS.Helpers
             return 1;
         }
 
-        public static string GetHouseTitle(Enums.Houses house)
+        public static string GetHouseTitle(iOSEnums.Houses house)
         {
             switch (house)
             {
-                case Enums.Houses.Helios:
-                    return Enums.Houses.Helios.ToString() + " Villa";
-                case Enums.Houses.Anthos:
-                    return Enums.Houses.Anthos.ToString() + " House";
-                case Enums.Houses.Faethon:
-                    return Enums.Houses.Faethon.ToString() + "House";
+                case iOSEnums.Houses.Helios:
+                    return iOSEnums.Houses.Helios.ToString() + " Villa";
+                case iOSEnums.Houses.Anthos:
+                    return iOSEnums.Houses.Anthos.ToString() + " House";
+                case iOSEnums.Houses.Faethon:
+                    return iOSEnums.Houses.Faethon.ToString() + "House";
                 default:
                     return string.Empty;
             }

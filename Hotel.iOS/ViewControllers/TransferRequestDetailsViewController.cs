@@ -12,6 +12,7 @@ using System.Threading;
 using UIKit;
 using Xamarin.Essentials;
 using Hotel.iOS.Interfaces;
+using Framework.Helpers;
 
 namespace Hotel.iOS
 {
@@ -31,7 +32,7 @@ namespace Hotel.iOS
 
         public static TransferRequestDetailsViewController Create()
         {
-            if (!(UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(Enums.Controllers.TransferRequestDetailsViewController.ToString()) is TransferRequestDetailsViewController transferRequestDetailsViewController))
+            if (!(UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.TransferRequestDetailsViewController.ToString()) is TransferRequestDetailsViewController transferRequestDetailsViewController))
                 return null;
 
             transferRequestDetailsViewController.ModalPresentationStyle = UIModalPresentationStyle.OverCurrentContext;
@@ -50,7 +51,7 @@ namespace Hotel.iOS
         public override void ViewWillAppear(bool animated)
         {
             base.ViewWillAppear(animated);
-            InitializeMap(new Location { Latitude = Constants.IlianthosHousesLatitude, Longitude = Constants.IlianthosHousesLongitude });
+            InitializeMap(new Location { Latitude = iOSConstants.IlianthosHousesLatitude, Longitude = iOSConstants.IlianthosHousesLongitude });
             UpdateContent();
             BindSubscriptions();
         }
@@ -64,7 +65,7 @@ namespace Hotel.iOS
         {
             this.TransferRequestDetailsPickUpLocationUILabel.Text = $"From: {this.TransferRequest.PickUpAddress}";
             this.TransferRequestDetailsDestinationLocationUILabel.Text = $"To: {this.TransferRequest.DestinationAddress}";
-            this.TransferRequestDetailsRequestTimeUILabel.Text = $"Requested On: {Utils.GetDateFromUnixTimeMilliseconds(this.TransferRequest.RequestTime).ToString("dd/MM/yyyy HH:mm")}";
+            this.TransferRequestDetailsRequestTimeUILabel.Text = $"Requested On: {Hotel.iOS.Helpers.Utils.GetDateFromUnixTimeMilliseconds(this.TransferRequest.RequestTime).ToString("dd/MM/yyyy HH:mm")}";
             this.TransferRequestDetailsStatusUILabel.Text = $"Status: {this.TransferRequest.Status.GetDisplayText()}";
             this.TransferRequestDetailsCostUILabel.Text = $"Total {this.TransferRequest.Total} €";
         }
@@ -123,13 +124,13 @@ namespace Hotel.iOS
         {
             this.PickUpAnnotation = new MKPointAnnotation()
             {
-                Title = Constants.PickUpLocation,
+                Title = iOSConstants.PickUpLocation,
                 Coordinate = new CLLocationCoordinate2D(double.Parse(this.TransferRequest.PickUpLat), double.Parse(this.TransferRequest.PickUpLng))
             };
 
             this.DestinationAnnotation = new MKPointAnnotation()
             {
-                Title = Constants.DestinationLocation,
+                Title = iOSConstants.DestinationLocation,
                 Coordinate = new CLLocationCoordinate2D(double.Parse(this.TransferRequest.DestinationLat), double.Parse(this.TransferRequest.DestinationLng))
             };
 
@@ -153,7 +154,7 @@ namespace Hotel.iOS
 
         public void Activated()
         {
-            InitializeMap(new Location { Latitude = Constants.IlianthosHousesLatitude, Longitude = Constants.IlianthosHousesLongitude });
+            InitializeMap(new Location { Latitude = iOSConstants.IlianthosHousesLatitude, Longitude = iOSConstants.IlianthosHousesLongitude });
             UpdateContent();
             BindSubscriptions();
         }
@@ -163,7 +164,7 @@ namespace Hotel.iOS
             this.CloseClickObservable = this.CloseClickObservable ?? Observable.FromEventPattern(
                   handler => this.TransferRequestDetailsCloseUIButton.TouchUpInside += handler,
                   handler => this.TransferRequestDetailsCloseUIButton.TouchUpInside -= handler)
-              .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+              .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
               .SelectMany(x => x.Take(1))
               .SubscribeOn(TaskPoolScheduler.Default)
               .ObserveOn(SynchronizationContext.Current)
@@ -237,7 +238,7 @@ namespace Hotel.iOS
 
                 MKAnnotationView pinView = new MKPinAnnotationView(annotation, pId);
 
-                if (annotation.GetTitle() == Constants.PickUpLocation)
+                if (annotation.GetTitle() == iOSConstants.PickUpLocation)
                 {
                     pinView = new MKMarkerAnnotationView(annotation, mId);
                     (pinView as MKMarkerAnnotationView).MarkerTintColor = UIColor.FromCGColor(new CGColor(27, 49, 71));//rgb for PrimaryColor

@@ -74,7 +74,7 @@ namespace Hotel.iOS
             this._phoneClickObservable = this._phoneClickObservable ?? Observable.FromEventPattern(
               handler => this.PhoneUIButton.TouchUpInside += handler,
               handler => this.PhoneUIButton.TouchUpInside -= handler)
-          .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+          .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
           .SelectMany(x => x.Take(1))
           .SubscribeOn(TaskPoolScheduler.Default)
           .ObserveOn(SynchronizationContext.Current)
@@ -87,7 +87,7 @@ namespace Hotel.iOS
             this._mailClickObservable = this._mailClickObservable ?? Observable.FromEventPattern(
              handler => this.MailUIButton.TouchUpInside += handler,
              handler => this.MailUIButton.TouchUpInside -= handler)
-         .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+         .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
          .SelectMany(x => x.Take(1))
          .SubscribeOn(TaskPoolScheduler.Default)
          .ObserveOn(SynchronizationContext.Current)

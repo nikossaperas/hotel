@@ -21,7 +21,7 @@ namespace Hotel.iOS
 
         public static NotesViewController Create()
         {
-            if (!(UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(Enums.Controllers.NotesViewController.ToString()) is NotesViewController notesViewController))
+            if (!(UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.NotesViewController.ToString()) is NotesViewController notesViewController))
                 return null;
 
             notesViewController.ModalPresentationStyle = UIModalPresentationStyle.OverCurrentContext;
@@ -59,7 +59,7 @@ namespace Hotel.iOS
             this.OKClickObservable = this.OKClickObservable?? Observable.FromEventPattern(
                   handler => this.NotesOKUIButton.TouchUpInside += handler,
                   handler => this.NotesOKUIButton.TouchUpInside -= handler)
-              .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+              .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
               .SelectMany(x => x.Take(1))
               .SubscribeOn(TaskPoolScheduler.Default)
               .ObserveOn(SynchronizationContext.Current)
@@ -74,7 +74,7 @@ namespace Hotel.iOS
             this.CancelClickObservalble = this.CancelClickObservalble ?? Observable.FromEventPattern(
                   handler => this.NotesCancelUIButton.TouchUpInside += handler,
                   handler => this.NotesCancelUIButton.TouchUpInside -= handler)
-              .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+              .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
               .SelectMany(x => x.Take(1))
               .SubscribeOn(TaskPoolScheduler.Default)
               .ObserveOn(SynchronizationContext.Current)

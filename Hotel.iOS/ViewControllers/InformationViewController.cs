@@ -13,7 +13,7 @@ namespace Hotel.iOS
 		private IDisposable _SouvenirsClickObservable;
 		private IDisposable _MouseumsClickObservable;
 		private IDisposable _RestaurantsClickObservable;
-		private Enums.InfoOptions? _SelectedOption;
+		private iOSEnums.InfoOptions? _SelectedOption;
 
 		public InformationViewController(IntPtr handle) : base(handle)
 		{
@@ -114,16 +114,16 @@ namespace Hotel.iOS
 
 		public override void BindSubscriptions()
 		{	
-			this.MuseumsUIButton.Tag = (int)Enums.InfoOptions.Museums;
+			this.MuseumsUIButton.Tag = (int)iOSEnums.InfoOptions.Museums;
 			_MouseumsClickObservable = GetButtonClickObservable(this.MuseumsUIButton);
             			
-			RestaurantsUIButton.Tag = (int)Enums.InfoOptions.Restaurants;
+			RestaurantsUIButton.Tag = (int)iOSEnums.InfoOptions.Restaurants;
 			_RestaurantsClickObservable = GetButtonClickObservable(this.RestaurantsUIButton);
             			
-			this.SouvenirsUIButton.Tag = (int)Enums.InfoOptions.Souvenirs;
+			this.SouvenirsUIButton.Tag = (int)iOSEnums.InfoOptions.Souvenirs;
 			_SouvenirsClickObservable = GetButtonClickObservable(this.SouvenirsUIButton);
             			
-			this.TransportationUIButton.Tag = (int)Enums.InfoOptions.Transportation;
+			this.TransportationUIButton.Tag = (int)iOSEnums.InfoOptions.Transportation;
 			_TransportationClickObservable = GetButtonClickObservable(this.TransportationUIButton);
 
 			base.BindSubscriptions();
@@ -134,7 +134,7 @@ namespace Hotel.iOS
 			return Observable.FromEventPattern(
 					handler => button.TouchUpInside += handler,
 					handler => button.TouchUpInside -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
 				.SelectMany(x => x.Take(1))
 				.SubscribeOn(TaskPoolScheduler.Default)
 				.ObserveOn(SynchronizationContext.Current)
@@ -147,15 +147,15 @@ namespace Hotel.iOS
 
 					//Goto InformationItemsViewController
 					var currentNavigationController = UIHelpers.GetCurrentNavigationController();
-					if (currentNavigationController.Title == Enums.NavigationControllers.MykonosUINavigationController.ToString())
+					if (currentNavigationController.Title == iOSEnums.NavigationControllers.MykonosUINavigationController.ToString())
 					{
-						var targetViewController = UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(Enums.Controllers.InformationItemsViewController.ToString());
+						var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.InformationItemsViewController.ToString());
 						
 						if (!(targetViewController is InformationItemsViewController informationItemsViewController))
 						   return;
 
-                        this._SelectedOption = (Enums.InfoOptions)(int)tag;
-						informationItemsViewController.Option = (Enums.InfoOptions)this._SelectedOption;
+                        this._SelectedOption = (iOSEnums.InfoOptions)(int)tag;
+						informationItemsViewController.Option = (iOSEnums.InfoOptions)this._SelectedOption;
 
 						(currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
 					}

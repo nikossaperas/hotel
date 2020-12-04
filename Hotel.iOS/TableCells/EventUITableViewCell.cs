@@ -17,7 +17,7 @@ namespace Hotel.iOS
             this.EventTitleUILabel.Text = notification.Title;
             ImageService.Instance.LoadUrl(UIHelpers.GetNotificationImageUrl(notification.ImageName))
                    .LoadingPlaceholder("Loading", FFImageLoading.Work.ImageSource.ApplicationBundle)
-                   .Retry(Constants.ImageRetryAttempts)
+                   .Retry(iOSConstants.ImageRetryAttempts)
                    .FadeAnimation(true)
                    .Into(this.EventUIImageView);
         }

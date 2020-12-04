@@ -8,7 +8,7 @@ using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using Framework.Common;
-
+using System.Reflection;
 
 namespace Framework.Helpers
 {
@@ -189,4 +189,32 @@ namespace Framework.Helpers
 			return default;
 		}
 	}
+
+	#region Enum Helpers
+	[AttributeUsage(AttributeTargets.Field, AllowMultiple = false, Inherited = true)]
+	public class EnumAttribute : Attribute
+	{
+		public EnumAttribute()
+		{
+		}
+	}
+
+	public class DisplayText : EnumAttribute
+	{
+		public string Value { get; set; }
+	}
+
+	public static class EnumExtension
+	{
+		public static string GetDisplayText(this Enum value)
+		{
+			Type type = value.GetType();
+			FieldInfo fieldInfo = type.GetField(value.ToString());
+			EnumAttribute[] atts = (EnumAttribute[])fieldInfo.GetCustomAttributes(typeof(EnumAttribute), false);
+			return atts.Length > 0 ? (atts[0] as DisplayText)?.Value : value.ToString();
+		}
+	}
+
+	#endregion
+
 }

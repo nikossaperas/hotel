@@ -23,7 +23,7 @@ namespace Hotel.iOS.Helpers
 
         public void Show(string message,IOnClickListener buttonClickListener=null)
         {
-            this.GenericAlertController = UIAlertController.Create(Constants.IlianthosHouses, message, UIAlertControllerStyle.Alert);
+            this.GenericAlertController = UIAlertController.Create(iOSConstants.IlianthosHouses, message, UIAlertControllerStyle.Alert);
             this.ButtonClickListener = buttonClickListener;
             this.GenericAlertController.AddAction(UIAlertAction.Create("OK",UIAlertActionStyle.Default, (action) =>
             {
@@ -51,7 +51,7 @@ namespace Hotel.iOS.Helpers
             };
 
             this.TimerObservable = this.TimerSubject.AsObservable()           
-            .Timeout(TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds))
+            .Timeout(TimeSpan.FromSeconds(iOSConstants.AlertShowDurationSeconds))
             .Catch(myExceptionHandler);
 
            this.TimerSubscription = this.TimerObservable

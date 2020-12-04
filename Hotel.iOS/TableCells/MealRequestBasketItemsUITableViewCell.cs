@@ -24,7 +24,7 @@ namespace Hotel.iOS
             this.RemoveBasketItemClickObservable = this.RemoveBasketItemClickObservable ?? Observable.FromEventPattern(
                     handler => this.MealRequestBasketItemRemoveButton.TouchUpInside += handler,
                     handler => this.MealRequestBasketItemRemoveButton.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration / 2)))
+                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration / 2)))
                 .SelectMany(x => x.Take(1))
                 .SubscribeOn(TaskPoolScheduler.Default)
                 .ObserveOn(SynchronizationContext.Current)

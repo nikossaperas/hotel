@@ -4,6 +4,7 @@ using System.Linq;
 using Firebase.Database;
 using Foundation;
 using UIKit;
+using Framework.Common;
 
 namespace Hotel.iOS.Helpers
 {

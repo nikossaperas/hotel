@@ -4,7 +4,7 @@ using Foundation;
 using Hotel.iOS.Helpers;
 using System.Collections.Generic;
 using System.Linq;
-using static Hotel.iOS.Helpers.Enums;
+using Framework.Common;
 
 namespace Hotel.iOS.Models
 {
@@ -18,7 +18,7 @@ namespace Hotel.iOS.Models
         public string ReservationCode { get; set; }
         public string ActionData { get; set; }
         public int RoomNumber { get; set; }
-        public ServiceRequestStatus Status { get; set; }
+        public Enums.BasicServiceRequestsStatus Status { get; set; }
 
         public static class Factory
         {
@@ -27,7 +27,7 @@ namespace Hotel.iOS.Models
                 var servcieRequestModel = new BasicServiceRequest
                 {
                     Key = key,
-                    Status = (ServiceRequestStatus)int.Parse(status)                    
+                    Status = (Enums.BasicServiceRequestsStatus)int.Parse(status)                    
                 };
                 return servcieRequestModel;
             }
@@ -85,7 +85,7 @@ namespace Hotel.iOS.Models
 
                 if (childrenDictionary.ContainsKey(new NSString("Status")) && int.TryParse(childrenDictionary["Status"]?.ToString(), out int status))
                 {
-                    BasicServiceRequest.Status = (Enums.ServiceRequestStatus)status;
+                    BasicServiceRequest.Status = (Enums.BasicServiceRequestsStatus)status;
                 }
 
                 BasicServiceRequest.UserIdentifier = childrenDictionary.ContainsKey(new NSString("UserIdentifier")) ? childrenDictionary["UserIdentifier"].ToString() : null;
@@ -130,7 +130,7 @@ namespace Hotel.iOS.Models
                         basicServiceRequestModel.InstallationId = GetStringValue(childDictionary, "InstallationId");
                         basicServiceRequestModel.ReservationCode = GetStringValue(childDictionary, "ReservationCode");
                         basicServiceRequestModel.RequestTime = long.Parse(GetStringValue(childDictionary, "RequestTime"));
-                        basicServiceRequestModel.Status =(Enums.ServiceRequestStatus)int.Parse(GetStringValue(childDictionary, "Status"));
+                        basicServiceRequestModel.Status = (Enums.BasicServiceRequestsStatus)int.Parse(GetStringValue(childDictionary, "Status"));
                         basicServiceRequestModel.UserIdentifier = GetStringValue(childDictionary, "UserIdentifier");
                     }
 

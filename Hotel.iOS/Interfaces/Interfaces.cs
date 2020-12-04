@@ -13,7 +13,7 @@ namespace Hotel.iOS.Interfaces
 
 	public interface IAccountViewController : IDisposableViewController
 	{
-		Enums.Account AccountItem { get; set; }
+		iOSEnums.Account AccountItem { get; set; }
 	}
 
 	public interface IDisposableTableCell

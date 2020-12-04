@@ -19,6 +19,7 @@ using TTGSnackBar;
 using UIKit;
 using Xamarin.Essentials;
 using Hotel.iOS.Interfaces;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -165,7 +166,7 @@ namespace Hotel.iOS
 				}
 				else
 				{
-					ServicesProvider.AlertProvider.Show(Constants.UnableToGetCurrentLocation);
+					ServicesProvider.AlertProvider.Show(iOSConstants.UnableToGetCurrentLocation);
 				}
 			});
 		}
@@ -441,7 +442,7 @@ namespace Hotel.iOS
 			{
 				DisposeSubscriptions();
 				var currentNavigationController = UIHelpers.GetCurrentNavigationController();
-				if (currentNavigationController.Title == Enums.NavigationControllers.ServicesUINavigationController.ToString())
+				if (currentNavigationController.Title == iOSEnums.NavigationControllers.ServicesUINavigationController.ToString())
 				{
 					(currentNavigationController as UINavigationController)?.PopToRootViewController(animated: false);
 				}
@@ -621,7 +622,7 @@ namespace Hotel.iOS
 				this.GetCurrentLocationCts?.Cancel();
 				this.GetCurrentLocationCts = new CancellationTokenSource();
 
-				var geolocationRequest = new GeolocationRequest(GeolocationAccuracy.Best, TimeSpan.FromMinutes(Constants.GetLocationTimeoutMinutes));
+				var geolocationRequest = new GeolocationRequest(GeolocationAccuracy.Best, TimeSpan.FromMinutes(iOSConstants.GetLocationTimeoutMinutes));
 				currentLocation = await Geolocation.GetLocationAsync(geolocationRequest, this.GetCurrentLocationCts.Token);
 			}
 			catch (Exception ex) when (ex is OperationCanceledException)
@@ -640,7 +641,7 @@ namespace Hotel.iOS
 		{
 			if (ServicesProvider.FirebaseClient.Instance == null)
 			{
-				ServicesProvider.AlertProvider.Show(Constants.GeneralErrorMessage);
+				ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
 				return;
 			}
 
@@ -659,7 +660,7 @@ namespace Hotel.iOS
 				}
 				else
 				{
-					ServicesProvider.AlertProvider.Show(Constants.NoTransferRequestInProgressFound);
+					ServicesProvider.AlertProvider.Show(iOSConstants.NoTransferRequestInProgressFound);
 				}
 			});
 		}

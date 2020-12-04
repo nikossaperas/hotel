@@ -345,7 +345,7 @@ namespace Hotel.iOS
                 }
                 else
                 {
-                    ServicesProvider.AlertProvider.Show(Constants.YouHaveATransferRequestInProgress);
+                    ServicesProvider.AlertProvider.Show(iOSConstants.YouHaveATransferRequestInProgress);
                 }
             });
         }
