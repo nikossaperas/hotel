@@ -20,5 +20,10 @@ namespace Framework.Common
 		public static int TransferCostPerKilometer = 3;
 		public static List<string> PaymentKeys = new List<string> { "RequestKey", "RequestType", "FirebaseUserToken", "ClosePaymentAfterResponse" };
 		public static string AzureNotificationHubPath = "RTHotelNotificationHub";
+
+		//TODO: Check these: They are used in iOS but not in Android
+		public static int GetLocationTimeoutMinutes = 3;
+		public static int ImageRetryAttempts = 3;
+		public static int AlertShowDurationSeconds = 4;
 	}
 }

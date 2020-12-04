@@ -388,7 +388,7 @@ namespace Hotel.iOS
                 else if (status == PermissionStatus.Unknown)
                 {
                     _requestedLocationPermissions = true;
-                    var geolocationRequest = new GeolocationRequest(GeolocationAccuracy.Best, TimeSpan.FromMinutes(iOSConstants.GetLocationTimeoutMinutes));
+                    var geolocationRequest = new GeolocationRequest(GeolocationAccuracy.Best, TimeSpan.FromMinutes(Constants.GetLocationTimeoutMinutes));
                     var currentLocation = await Geolocation.GetLocationAsync(geolocationRequest, this._servicesCts.Token);
                     return;
                 }

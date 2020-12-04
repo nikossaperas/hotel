@@ -320,7 +320,7 @@ namespace Hotel.iOS
 
                 this.GetCurrentLocationCts = new CancellationTokenSource();
 
-                var geolocationRequest = new GeolocationRequest(GeolocationAccuracy.Best, TimeSpan.FromMinutes(iOSConstants.GetLocationTimeoutMinutes));
+                var geolocationRequest = new GeolocationRequest(GeolocationAccuracy.Best, TimeSpan.FromMinutes(Framework.Common.Constants.GetLocationTimeoutMinutes));
                 currentLocation = await Geolocation.GetLocationAsync(geolocationRequest, this.GetCurrentLocationCts.Token);
             }
             catch (FeatureNotSupportedException)
@@ -1178,7 +1178,7 @@ namespace Hotel.iOS
 
                 //Evaluate cost
                 var distanceInKm = Location.CalculateDistance(this.PickUpLocation, this.DestinationLocation, DistanceUnits.Kilometers);
-                this.TransferRequestCost = ((int)(distanceInKm * 3)).ToString();//Charge: 3 Euro per km
+                this.TransferRequestCost = ((int)(distanceInKm * Framework.Common.Constants.TransferCostPerKilometer)).ToString();//Charge: 3 Euro per km
 
                 //Set the texts
                 var euroSymbol = new NSString(NSData.FromString(new NSString("\\u20AC"), NSStringEncoding.UTF8), NSStringEncoding.NonLossyASCII);

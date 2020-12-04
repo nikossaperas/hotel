@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using Microsoft.AppCenter.Crashes;
 using System.Linq;
 using UIKit;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -82,7 +83,7 @@ namespace Hotel.iOS
 
 			ImageService.Instance.LoadUrl(UIHelpers.GetNotificationImageUrl(Event.ImageName))
 				.LoadingPlaceholder("Loading", FFImageLoading.Work.ImageSource.ApplicationBundle)
-				.Retry(iOSConstants.ImageRetryAttempts)
+				.Retry(Constants.ImageRetryAttempts)
 				.FadeAnimation(true)
 				.Into(this.EventUIImageView);
 		}

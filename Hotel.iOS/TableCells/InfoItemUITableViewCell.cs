@@ -1,6 +1,7 @@
 ﻿using CoreAnimation;
 using CoreGraphics;
 using FFImageLoading;
+using Framework.Common;
 using Hotel.iOS.Helpers;
 using Hotel.iOS.Models;
 using System;
@@ -48,7 +49,7 @@ namespace Hotel.iOS
             
             ImageService.Instance.LoadUrl(UIHelpers.GetInformationImageUrl(infoItem.ImageName))
                  .LoadingPlaceholder("Loading", FFImageLoading.Work.ImageSource.ApplicationBundle)
-                 .Retry(iOSConstants.ImageRetryAttempts)
+                 .Retry(Constants.ImageRetryAttempts)
                  .FadeAnimation(true)
                  .Into(this.InfoItemUIImageView);
         }       

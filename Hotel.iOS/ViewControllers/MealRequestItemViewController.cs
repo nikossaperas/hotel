@@ -57,7 +57,7 @@ namespace Hotel.iOS
 
             ImageService.Instance.LoadUrl(UIHelpers.GetMealImageUrl(MealMenuItemModel.Image))   
                 .LoadingPlaceholder("Loading", FFImageLoading.Work.ImageSource.ApplicationBundle)
-                .Retry(iOSConstants.ImageRetryAttempts)
+                .Retry(Constants.ImageRetryAttempts)
                 .DownSampleInDip(width: (int)Math.Ceiling(UIHelpers.GetStandardImageWidth()))
                 .FadeAnimation(true)
                 .Into(this.MenuItemUIImageView);

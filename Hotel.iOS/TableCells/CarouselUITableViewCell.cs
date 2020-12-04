@@ -126,7 +126,7 @@ namespace Hotel.iOS
                 this.ImageView.Image = null;
 
                 ImageService.Instance.LoadUrl(UIHelpers.GetHouseImageUrl(this.ImageName))
-                    .LoadingPlaceholder("Loading", FFImageLoading.Work.ImageSource.ApplicationBundle).Retry(iOSConstants.ImageRetryAttempts)
+                    .LoadingPlaceholder("Loading", FFImageLoading.Work.ImageSource.ApplicationBundle).Retry(Framework.Common.Constants.ImageRetryAttempts)
                     .FadeAnimation(true)
                     .Into(this.ImageView);
             }

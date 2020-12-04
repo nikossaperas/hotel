@@ -71,10 +71,12 @@ namespace Framework.Helpers
 		{
 			return baseString + "s";
 		}
+
 		public static string GetFirebaseMealMenuVersionCollectionPath()
 		{
 			return $"https://{Constants.FirebaseApplicationName}/MealMenu.json?access_token=";
 		}
+
 		public static string GetFirebaseCollectionName<T>() where T : IRequestModel
 		{
 			return typeof(T).Name.Replace("Model", "").Trim() + "s";
@@ -113,6 +115,7 @@ namespace Framework.Helpers
 		{
 			return (decimal.Parse(money, new NumberFormatInfo() { NumberDecimalSeparator = ".", NumberDecimalDigits = 2 })).ToString("N", CultureInfo.InvariantCulture);
 		}
+
 		public static string MoneyDecimalToString(decimal money)
 		{
 			return money.ToString("N", CultureInfo.InvariantCulture);

@@ -1,5 +1,6 @@
 ﻿using System.Drawing;
 using FFImageLoading;
+using Framework.Common;
 using Hotel.iOS.Helpers;
 using UIKit;
 
@@ -33,7 +34,7 @@ namespace Hotel.iOS.CustomViews
                 ImageService.Instance.LoadUrl(UIHelpers.GetThingsToDoItemsImage(imageName))
                 .LoadingPlaceholder("Loading", FFImageLoading.Work.ImageSource.ApplicationBundle)
                 .DownSampleInDip(width: (int)UIScreen.MainScreen.Bounds.Size.Width)
-                .Retry(iOSConstants.ImageRetryAttempts)
+                .Retry(Constants.ImageRetryAttempts)
                 .FadeAnimation(true)
 
                 .Into(this.ImageView);
