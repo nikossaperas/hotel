@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Android.Runtime;
 using Android.Views;
 using AndroidX.RecyclerView.Widget;
-using Framework.Common;
+using Framework.Helpers;
 using Framework.Interfaces;
 using Framework.Models;
 using Hotel.Droid.Helpers;
