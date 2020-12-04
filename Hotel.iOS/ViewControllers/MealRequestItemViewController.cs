@@ -7,6 +7,7 @@ using Hotel.iOS.Helpers;
 using Hotel.iOS.Models;
 using UIKit;
 using Hotel.iOS.Interfaces;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -78,7 +79,7 @@ namespace Hotel.iOS
             this.RemoveQuantityObservable = this.RemoveQuantityObservable ?? Observable.FromEventPattern(
                     handler => this.RemoveQuantityUIButton.TouchUpInside += handler,
                     handler => this.RemoveQuantityUIButton.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration / 2)))
+                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration / 2)))
                 .SelectMany(x => x.Take(1))
                 .SubscribeOn(TaskPoolScheduler.Default)
                 .ObserveOn(SynchronizationContext.Current)
@@ -88,7 +89,7 @@ namespace Hotel.iOS
             this.AddQuantityObservable = this.AddQuantityObservable ?? Observable.FromEventPattern(
                     handler => this.AddQuantityUIButton.TouchUpInside += handler,
                     handler => this.AddQuantityUIButton.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration / 2)))
+                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration / 2)))
                 .SelectMany(x => x.Take(1))
                 .SubscribeOn(TaskPoolScheduler.Default)
                 .ObserveOn(SynchronizationContext.Current)
@@ -98,7 +99,7 @@ namespace Hotel.iOS
             this.AddToBasketObservable = this.AddToBasketObservable ?? Observable.FromEventPattern(
                    handler => this.MealMenuItemAddToBasketUIButton.TouchUpInside += handler,
                    handler => this.MealMenuItemAddToBasketUIButton.TouchUpInside -= handler)
-               .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
+               .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
                .SelectMany(x => x.Take(1))
                .SubscribeOn(TaskPoolScheduler.Default)
                .ObserveOn(SynchronizationContext.Current)

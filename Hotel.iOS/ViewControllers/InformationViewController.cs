@@ -2,6 +2,7 @@
 using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using System.Threading;
+using Framework.Common;
 using Hotel.iOS.Helpers;
 using UIKit;
 
@@ -134,7 +135,7 @@ namespace Hotel.iOS
 			return Observable.FromEventPattern(
 					handler => button.TouchUpInside += handler,
 					handler => button.TouchUpInside -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
 				.SelectMany(x => x.Take(1))
 				.SubscribeOn(TaskPoolScheduler.Default)
 				.ObserveOn(SynchronizationContext.Current)

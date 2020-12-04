@@ -3,8 +3,7 @@
 namespace Hotel.iOS.Helpers
 {
 	public static class iOSConstants
-	{
-		public static int ThrottleMillisecondsSecondsDuration = 1500;
+	{		
 		public static int ThrottleMillisecondsSecondsCurrentLocationDuration = 1000;
 		public static List<string> PaymentKeys = new List<string> { "RequestKey", "RequestType", "FirebaseUserToken", "ClosePaymentAfterResponse" };
 		public static string Mykonos = "Mykonos";        
@@ -18,9 +17,7 @@ namespace Hotel.iOS.Helpers
         public static string VerifiedReservationRequired = "If you have made a reservation please fill in your reservation code and let the app send us your location for verification purposes.This is a required process if you want to use our services.";
         public static string TransferRequestInProgressFound = "You have a pending transfer request";
         public static string PleaseTryAgain = "Please try again";
-        public static int GetLocationTimeoutMinutes = 3;        
-        public static double MykonosCenterLatitude = 37.451182;
-        public static double MykonosCenterLongitude = 25.387066;
+        public static int GetLocationTimeoutMinutes = 3;
         public static int ImageRetryAttempts = 3;
         public static int AlertShowDurationSeconds = 4;
         public static string PaymentFailed = "Payment Failed";

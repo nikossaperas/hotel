@@ -6,6 +6,7 @@ using Airbnb.Lottie;
 using Hotel.iOS.Helpers;
 using UIKit;
 using Hotel.iOS.Interfaces;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -61,7 +62,7 @@ namespace Hotel.iOS
             this.PositiveClickObservable = Observable.FromEventPattern(
                     handler => this.CustomAlertUIBottonPositive.TouchUpInside += handler,
                     handler => this.CustomAlertUIBottonPositive.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
+                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
                 .SelectMany(x => x.Take(1))
                 .SubscribeOn(TaskPoolScheduler.Default)
                 .ObserveOn(SynchronizationContext.Current)
@@ -75,7 +76,7 @@ namespace Hotel.iOS
             this.NegativeClickObservable = Observable.FromEventPattern(
                     handler => this.CustomAlertUIButtonNegative.TouchUpInside += handler,
                     handler => this.CustomAlertUIButtonNegative.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
+                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
                 .SelectMany(x => x.Take(1))
                 .SubscribeOn(TaskPoolScheduler.Default)
                 .ObserveOn(SynchronizationContext.Current)

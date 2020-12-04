@@ -5,6 +5,7 @@ using System.Reactive.Linq;
 using System.Threading;
 using UIKit;
 using Hotel.iOS.Interfaces;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -59,7 +60,7 @@ namespace Hotel.iOS
             this.OKClickObservable = this.OKClickObservable?? Observable.FromEventPattern(
                   handler => this.NotesOKUIButton.TouchUpInside += handler,
                   handler => this.NotesOKUIButton.TouchUpInside -= handler)
-              .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
+              .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
               .SelectMany(x => x.Take(1))
               .SubscribeOn(TaskPoolScheduler.Default)
               .ObserveOn(SynchronizationContext.Current)
@@ -74,7 +75,7 @@ namespace Hotel.iOS
             this.CancelClickObservalble = this.CancelClickObservalble ?? Observable.FromEventPattern(
                   handler => this.NotesCancelUIButton.TouchUpInside += handler,
                   handler => this.NotesCancelUIButton.TouchUpInside -= handler)
-              .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
+              .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
               .SelectMany(x => x.Take(1))
               .SubscribeOn(TaskPoolScheduler.Default)
               .ObserveOn(SynchronizationContext.Current)

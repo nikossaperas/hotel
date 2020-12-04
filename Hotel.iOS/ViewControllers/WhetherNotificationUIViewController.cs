@@ -55,7 +55,7 @@ namespace Hotel.iOS
 
 			MapView = existingMapView ?? new MKMapView(new CGRect(0, 0, UIHelpers.GetStandardImageWidth(), (float)((3.0/4.0)* UIHelpers.GetStandardImageWidth())));
 			MapView.LayoutMargins = new UIEdgeInsets(11,11,11,11);
-			MapView.SetRegion(new MKCoordinateRegion(new CLLocationCoordinate2D { Latitude = iOSConstants.MykonosCenterLatitude, Longitude = iOSConstants.MykonosCenterLongitude }, new MKCoordinateSpan(0.1, 0.1)), animated: false);
+			MapView.SetRegion(new MKCoordinateRegion(new CLLocationCoordinate2D { Latitude = Constants.MykonosCenterLatitude, Longitude = Constants.MykonosCenterLongitude }, new MKCoordinateSpan(0.1, 0.1)), animated: false);
 			MapView.Delegate = new MapPinDelegate();
 
 			//Add Ilianthos House annotation

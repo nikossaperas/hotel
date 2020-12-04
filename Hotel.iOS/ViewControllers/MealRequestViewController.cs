@@ -15,6 +15,7 @@ using System.Threading.Tasks;
 using TTGSnackBar;
 using UIKit;
 using Hotel.iOS.Interfaces;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -206,7 +207,7 @@ namespace Hotel.iOS
             this.GoToBasketClickObservable = this.GoToBasketClickObservable ?? Observable.FromEventPattern(
                     handler => this.MealRequestBasketButton.TouchUpInside += handler,
                     handler => this.MealRequestBasketButton.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration / 2)))
+                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration / 2)))
                 .SelectMany(x => x.Take(1))
                 .SubscribeOn(TaskPoolScheduler.Default)
                 .ObserveOn(SynchronizationContext.Current)

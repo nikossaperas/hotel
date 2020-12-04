@@ -6,6 +6,7 @@ using System.Threading;
 using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using Framework.Helpers;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -35,7 +36,7 @@ namespace Hotel.iOS
             this.ViewDetailsClickObservable = this.ViewDetailsClickObservable ?? Observable.FromEventPattern(
                     handler => this.RequestedServiceItemButton.TouchUpInside += handler,
                     handler => this.RequestedServiceItemButton.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration / 2)))
+                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration / 2)))
                 .SelectMany(x => x.Take(1))
                 .SubscribeOn(TaskPoolScheduler.Default)
                 .ObserveOn(SynchronizationContext.Current)

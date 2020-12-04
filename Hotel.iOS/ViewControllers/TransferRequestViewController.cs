@@ -176,7 +176,7 @@ namespace Hotel.iOS
             this.BackClickObservable = Observable.FromEventPattern(
                     handler => this.BackButton.TouchUpInside += handler,
                     handler => this.BackButton.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
+                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Framework.Common.Constants.ThrottleMillisecondsSecondsDuration)))
                 .SelectMany(x => x.Take(1))
                 .Select(x => Observable.FromAsync(async () =>
                 {
@@ -1577,7 +1577,7 @@ namespace Hotel.iOS
                 this.PickUpLocationClickObservable = this.PickUpLocationClickObservable ?? Observable.FromEventPattern(
                 handler => this.PickUpCell.PickUpLocationButton.TouchUpInside += handler,
                 handler => this.PickUpCell.PickUpLocationButton.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
+                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Framework.Common.Constants.ThrottleMillisecondsSecondsDuration)))
                 .SelectMany(x => x.Take(1))
                 .SubscribeOn(TaskPoolScheduler.Default)
                 .ObserveOn(SynchronizationContext.Current)
@@ -1662,7 +1662,7 @@ namespace Hotel.iOS
                 this.DestinationLocationClickObservable = this.DestinationLocationClickObservable ?? Observable.FromEventPattern(
                 handler => this.DestinationCell.DestinationLocationButton.TouchUpInside += handler,
                 handler => this.DestinationCell.DestinationLocationButton.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
+                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Framework.Common.Constants.ThrottleMillisecondsSecondsDuration)))
                 .SelectMany(x => x.Take(1))
                 .SubscribeOn(TaskPoolScheduler.Default)
                 .ObserveOn(SynchronizationContext.Current)
@@ -1748,7 +1748,7 @@ namespace Hotel.iOS
                 this.RequestTransferClickObservable = this.RequestTransferClickObservable ?? Observable.FromEventPattern(
                 handler => this.RequestTransferCell.SendTransferRequestButton.TouchUpInside += handler,
                 handler => this.RequestTransferCell.SendTransferRequestButton.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
+                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Framework.Common.Constants.ThrottleMillisecondsSecondsDuration)))
                 .SelectMany(x => x.Take(1))
                 .SubscribeOn(TaskPoolScheduler.Default)
                 .ObserveOn(SynchronizationContext.Current)

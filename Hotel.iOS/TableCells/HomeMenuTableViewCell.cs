@@ -1,4 +1,5 @@
-﻿using Hotel.iOS.Helpers;
+﻿using Framework.Common;
+using Hotel.iOS.Helpers;
 using System;
 using System.Linq;
 using System.Reactive.Concurrency;
@@ -31,7 +32,7 @@ namespace Hotel.iOS
             this._goToHouseClickObservable = this._goToHouseClickObservable ?? Observable.FromEventPattern(
                   handler => this.HomeMenuSegmentedControl.ValueChanged += handler,
                   handler => this.HomeMenuSegmentedControl.ValueChanged -= handler)
-              .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
+              .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
               .SelectMany(x => x.Take(1))
               .SubscribeOn(TaskPoolScheduler.Default)
               .ObserveOn(SynchronizationContext.Current)

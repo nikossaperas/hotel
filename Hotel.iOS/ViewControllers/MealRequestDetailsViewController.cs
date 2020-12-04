@@ -9,6 +9,7 @@ using Hotel.iOS.Models;
 using System.Linq;
 using System.Collections.Generic;
 using Hotel.iOS.Interfaces;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -75,7 +76,7 @@ namespace Hotel.iOS
             this.CloseClickObservable = this.CloseClickObservable ?? Observable.FromEventPattern(
                   handler => this.CloseUIButton.TouchUpInside += handler,
                   handler => this.CloseUIButton.TouchUpInside -= handler)
-              .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
+              .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
               .SelectMany(x => x.Take(1))
               .SubscribeOn(TaskPoolScheduler.Default)
               .ObserveOn(SynchronizationContext.Current)

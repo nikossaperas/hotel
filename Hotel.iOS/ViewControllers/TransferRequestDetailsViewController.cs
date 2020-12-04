@@ -165,7 +165,7 @@ namespace Hotel.iOS
             this.CloseClickObservable = this.CloseClickObservable ?? Observable.FromEventPattern(
                   handler => this.TransferRequestDetailsCloseUIButton.TouchUpInside += handler,
                   handler => this.TransferRequestDetailsCloseUIButton.TouchUpInside -= handler)
-              .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
+              .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
               .SelectMany(x => x.Take(1))
               .SubscribeOn(TaskPoolScheduler.Default)
               .ObserveOn(SynchronizationContext.Current)

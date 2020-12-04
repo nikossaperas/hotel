@@ -15,6 +15,8 @@ namespace Framework.Common
 		public static int ThrottleMillisecondsSecondsCurrentLocationDuration = 1000;
 		public static double HotelLatitude = 37.459209;
 		public static double HotelLongitude = 25.400639;
+		public static double MykonosCenterLatitude = 37.451182;
+		public static double MykonosCenterLongitude = 25.387066;
 		public static int TransferCostPerKilometer = 3;
 		public static List<string> PaymentKeys = new List<string> { "RequestKey", "RequestType", "FirebaseUserToken", "ClosePaymentAfterResponse" };
 		public static string AzureNotificationHubPath = "RTHotelNotificationHub";

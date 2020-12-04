@@ -10,6 +10,7 @@ using Hotel.iOS.Helpers;
 using Hotel.iOS.Models;
 using UIKit;
 using Hotel.iOS.Interfaces;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -82,7 +83,7 @@ namespace Hotel.iOS
             this._goToContactClickObservable = this._goToContactClickObservable ?? Observable.FromEventPattern(
                  handler => this.ContactButton.TouchUpInside += handler,
                  handler => this.ContactButton.TouchUpInside -= handler)
-             .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
+             .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
              .SelectMany(x => x.Take(1))
              .SubscribeOn(TaskPoolScheduler.Default)
              .ObserveOn(SynchronizationContext.Current)
