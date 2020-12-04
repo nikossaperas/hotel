@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using CoreGraphics;
 using CoreLocation;
 using Foundation;
+using Framework.Common;
 using Hotel.iOS.Helpers;
 using MapKit;
 using UIKit;
@@ -83,7 +84,7 @@ namespace Hotel.iOS
             //Ilianthos Houses
             annotations.Add(new MKPointAnnotation()
             {
-                Title = iOSConstants.IlianthosHouses,
+                Title = Constants.HotelName,
                 Coordinate = new CLLocationCoordinate2D(iOSConstants.IlianthosHousesLatitude, iOSConstants.IlianthosHousesLongitude)
             });
 
@@ -306,7 +307,7 @@ namespace Hotel.iOS
                     return null;
 
                 MKAnnotationView pinView;
-                if (annotation.GetTitle() != iOSConstants.IlianthosHouses)
+                if (annotation.GetTitle() != Constants.HotelName)
                 {
                     MKAnnotationView clientAnnotationView = mapView.DequeueReusableAnnotation(ThingToDoMarkerId) ?? new MKMarkerAnnotationView(annotation, ThingToDoMarkerId);
                     if (clientAnnotationView is MKMarkerAnnotationView view)

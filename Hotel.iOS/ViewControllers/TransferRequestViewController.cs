@@ -664,7 +664,7 @@ namespace Hotel.iOS
             var firstCell = this.TransferRequestCheckBoxesUITableView.CellAt(NSIndexPath.FromRowSection(0, 0));
             if (firstCell != null && firstCell.Tag == 0 && firstCell is CheckBoxUITableViewCell firstCheckBoxCell)
             {
-                firstCheckBoxCell.CheckBoxLabel.Text = (this.CurrentMode == Enums.TransferRequestMode.PickUp) ? "Current Location" : iOSConstants.IlianthosHouses;
+                firstCheckBoxCell.CheckBoxLabel.Text = (this.CurrentMode == Enums.TransferRequestMode.PickUp) ? "Current Location" : Framework.Common.Constants.HotelName;
                 if (this.CurrentMode == Enums.TransferRequestMode.PickUp)
                 {
                     firstCell.Accessory = currentLocationChecked ? UITableViewCellAccessory.Checkmark : UITableViewCellAccessory.None;
@@ -1257,7 +1257,7 @@ namespace Hotel.iOS
 
             if (location.Latitude.Equals(iOSConstants.IlianthosHousesLatitude) && location.Longitude.Equals(iOSConstants.IlianthosHousesLongitude))
             {
-                finalAddress = iOSConstants.IlianthosHouses;
+                finalAddress = Framework.Common.Constants.HotelName;
             }
 
             //Set the location text
@@ -1389,9 +1389,9 @@ namespace Hotel.iOS
 
                             RemoveAnnotationFromMap();
 
-                            SetLocationAndAddress(iOSConstants.IlianthosHouses, new Location { Latitude = iOSConstants.IlianthosHousesLatitude, Longitude = iOSConstants.IlianthosHousesLongitude });
+                            SetLocationAndAddress(Framework.Common.Constants.HotelName, new Location { Latitude = iOSConstants.IlianthosHousesLatitude, Longitude = iOSConstants.IlianthosHousesLongitude });
 
-                            SetText(string.Empty, iOSConstants.IlianthosHouses);
+                            SetText(string.Empty, Framework.Common.Constants.HotelName);
 
                             (MapView.Delegate as TransferRequestMapViewDelegate).EventsEnabled = false;
 

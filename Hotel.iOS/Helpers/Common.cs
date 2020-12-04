@@ -2,6 +2,7 @@
 using System.Globalization;
 using System.Threading.Tasks;
 using Foundation;
+using Framework.Common;
 using MapKit;
 using UIKit;
 using Xamarin.Essentials;
@@ -45,7 +46,7 @@ namespace Hotel.iOS.Helpers
             {
                 ((MKPinAnnotationView)pinView).LeftCalloutAccessoryView = new UIImageView(UIImage.FromBundle("Destination"));
             }
-			else if (annotation.GetTitle() == iOSConstants.IlianthosHouses)
+			else if (annotation.GetTitle() == Constants.HotelName)
             {
 				((MKPinAnnotationView)pinView).PinColor = MKPinAnnotationColor.Green;
 			}

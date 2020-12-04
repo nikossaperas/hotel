@@ -3,6 +3,7 @@ using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using System.Reactive.Subjects;
 using System.Threading;
+using Framework.Common;
 using Hotel.iOS.Interfaces;
 using UIKit;
 
@@ -23,7 +24,7 @@ namespace Hotel.iOS.Helpers
 
         public void Show(string message,IOnClickListener buttonClickListener=null)
         {
-            this.GenericAlertController = UIAlertController.Create(iOSConstants.IlianthosHouses, message, UIAlertControllerStyle.Alert);
+            this.GenericAlertController = UIAlertController.Create(Constants.HotelName, message, UIAlertControllerStyle.Alert);
             this.ButtonClickListener = buttonClickListener;
             this.GenericAlertController.AddAction(UIAlertAction.Create("OK",UIAlertActionStyle.Default, (action) =>
             {

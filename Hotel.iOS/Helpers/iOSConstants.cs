@@ -7,8 +7,7 @@ namespace Hotel.iOS.Helpers
 		public static int ThrottleMillisecondsSecondsDuration = 1500;
 		public static int ThrottleMillisecondsSecondsCurrentLocationDuration = 1000;
 		public static List<string> PaymentKeys = new List<string> { "RequestKey", "RequestType", "FirebaseUserToken", "ClosePaymentAfterResponse" };
-		public static string Mykonos = "Mykonos";
-        public static string IlianthosHouses = "Ilianthos Houses";
+		public static string Mykonos = "Mykonos";        
         public static string PickUpLocation = "Pick Up";
         public static string DestinationLocation = "Destination";
         public static string GeneralErrorMessage = "An error occured";
