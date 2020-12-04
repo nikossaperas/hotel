@@ -24,7 +24,7 @@ namespace Hotel.iOS
 
         public static CustomAlertViewController Create()
         {
-            if (!(UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(Enums.Controllers.CustomAlertViewController.ToString()) is CustomAlertViewController customAlertViewController))
+            if (!(UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.CustomAlertViewController.ToString()) is CustomAlertViewController customAlertViewController))
                 return null;
 
             customAlertViewController.ModalPresentationStyle = UIModalPresentationStyle.OverCurrentContext;
@@ -61,7 +61,7 @@ namespace Hotel.iOS
             this.PositiveClickObservable = Observable.FromEventPattern(
                     handler => this.CustomAlertUIBottonPositive.TouchUpInside += handler,
                     handler => this.CustomAlertUIBottonPositive.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
                 .SelectMany(x => x.Take(1))
                 .SubscribeOn(TaskPoolScheduler.Default)
                 .ObserveOn(SynchronizationContext.Current)
@@ -75,7 +75,7 @@ namespace Hotel.iOS
             this.NegativeClickObservable = Observable.FromEventPattern(
                     handler => this.CustomAlertUIButtonNegative.TouchUpInside += handler,
                     handler => this.CustomAlertUIButtonNegative.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
                 .SelectMany(x => x.Take(1))
                 .SubscribeOn(TaskPoolScheduler.Default)
                 .ObserveOn(SynchronizationContext.Current)

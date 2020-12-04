@@ -2,7 +2,7 @@
 
 namespace Hotel.iOS.Helpers
 {
-	public static class Constants
+	public static class iOSConstants
 	{
 		public static int ThrottleMillisecondsSecondsDuration = 1500;
 		public static int ThrottleMillisecondsSecondsCurrentLocationDuration = 1000;

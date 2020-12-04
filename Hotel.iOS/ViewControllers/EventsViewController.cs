@@ -84,7 +84,7 @@ namespace Hotel.iOS
                     {
                         EventsUIActivityIndicator.Hidden = true;
                         EventsUIActivityIndicator.StopAnimating();
-                        ServicesProvider.AlertProvider.Show(Constants.GeneralErrorMessage);
+                        ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
                     });
                 }
             });
@@ -97,9 +97,9 @@ namespace Hotel.iOS
             {
                 //Goto EventViewController
                 var currentNavigationController = UIHelpers.GetCurrentNavigationController();
-                if (currentNavigationController.Title == Enums.NavigationControllers.MykonosUINavigationController.ToString())
+                if (currentNavigationController.Title == iOSEnums.NavigationControllers.MykonosUINavigationController.ToString())
                 {
-                    var targetViewController = UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(Enums.Controllers.EventViewController.ToString());
+                    var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.EventViewController.ToString());
 
                     if (!(targetViewController is EventViewController eventViewController))
                         return;

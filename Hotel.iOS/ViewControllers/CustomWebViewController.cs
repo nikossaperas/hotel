@@ -14,7 +14,7 @@ namespace Hotel.iOS
 
         public static CustomWebViewController Create()
         {
-            if (!(UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(Enums.Controllers.CustomWebViewController.ToString()) is CustomWebViewController customWebViewController))
+            if (!(UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.CustomWebViewController.ToString()) is CustomWebViewController customWebViewController))
                 return null;
 
             customWebViewController.ModalPresentationStyle = UIModalPresentationStyle.OverCurrentContext;

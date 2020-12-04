@@ -65,7 +65,7 @@ namespace Hotel.iOS
 
 						InvokeOnMainThread(() =>
 						{							
-							ServicesProvider.AlertProvider.Show(Constants.GeneralErrorMessage);
+							ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
 						});
 					}
 				});
@@ -82,7 +82,7 @@ namespace Hotel.iOS
 
 			ImageService.Instance.LoadUrl(UIHelpers.GetNotificationImageUrl(Event.ImageName))
 				.LoadingPlaceholder("Loading", FFImageLoading.Work.ImageSource.ApplicationBundle)
-				.Retry(Constants.ImageRetryAttempts)
+				.Retry(iOSConstants.ImageRetryAttempts)
 				.FadeAnimation(true)
 				.Into(this.EventUIImageView);
 		}

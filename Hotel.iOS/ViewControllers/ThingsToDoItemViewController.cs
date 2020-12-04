@@ -6,6 +6,7 @@ using System.Drawing;
 using System.Linq;
 using UIKit;
 using Hotel.iOS.Interfaces;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -29,7 +30,7 @@ namespace Hotel.iOS
 
             var safeAreaHeight = UIApplication.SharedApplication.KeyWindow.SafeAreaInsets.Top;
 
-            var mykonosUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == Enums.NavigationControllers.MykonosUINavigationController.ToString());
+            var mykonosUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == iOSEnums.NavigationControllers.MykonosUINavigationController.ToString());
 
             var navigationBarHeight = (mykonosUiNavigationController as UINavigationController)?.NavigationBar.Frame.Size.Height ?? 0;
 

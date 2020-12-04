@@ -1,6 +1,7 @@
 ﻿using Hotel.iOS.Helpers;
 using System;
 using UIKit;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -20,20 +21,20 @@ namespace Hotel.iOS
 						{
 							case 0:
 								{
-									this.ThingsToDoItemSimpleTitleUILabel.Text = Constants.Rizes1TitleHtml;
-									this.ThingsToDoItemSimpleUILabel.Text = Constants.Rizes1Html;
+									this.ThingsToDoItemSimpleTitleUILabel.Text = iOSConstants.Rizes1TitleHtml;
+									this.ThingsToDoItemSimpleUILabel.Text = iOSConstants.Rizes1Html;
 									break;
 								}
 							case 1:
 								{
-									this.ThingsToDoItemSimpleTitleUILabel.Text = Constants.Rizes2TitleHtml;
-									this.ThingsToDoItemSimpleUILabel.Text = Constants.Rizes2Html;
+									this.ThingsToDoItemSimpleTitleUILabel.Text = iOSConstants.Rizes2TitleHtml;
+									this.ThingsToDoItemSimpleUILabel.Text = iOSConstants.Rizes2Html;
 									break;
 								}
 							case 2:
 								{
-									this.ThingsToDoItemSimpleTitleUILabel.Text = Constants.Rizes3TitleHtml;
-									this.ThingsToDoItemSimpleUILabel.Text = Constants.Rizes3Html;
+									this.ThingsToDoItemSimpleTitleUILabel.Text = iOSConstants.Rizes3TitleHtml;
+									this.ThingsToDoItemSimpleUILabel.Text = iOSConstants.Rizes3Html;
 									break;
 								}
 						}
@@ -45,8 +46,8 @@ namespace Hotel.iOS
 						{
 							case 0:
 								{
-									this.ThingsToDoItemSimpleTitleUILabel.Text = Constants.Vioma1TitleHtml;
-									this.ThingsToDoItemSimpleUILabel.Text = Constants.Vioma1Html;
+									this.ThingsToDoItemSimpleTitleUILabel.Text = iOSConstants.Vioma1TitleHtml;
+									this.ThingsToDoItemSimpleUILabel.Text = iOSConstants.Vioma1Html;
 									break;
 								}
 						}
@@ -58,14 +59,14 @@ namespace Hotel.iOS
 						{
 							case 0:
 								{
-									this.ThingsToDoItemSimpleTitleUILabel.Text = Constants.HorseLand1TitleHtml;
-									this.ThingsToDoItemSimpleUILabel.Text = Constants.HorseLand1Html;
+									this.ThingsToDoItemSimpleTitleUILabel.Text = iOSConstants.HorseLand1TitleHtml;
+									this.ThingsToDoItemSimpleUILabel.Text = iOSConstants.HorseLand1Html;
 									break;
 								}
 							case 1:
 								{
-									this.ThingsToDoItemSimpleTitleUILabel.Text = Constants.HorseLand2TitleHtml;
-									this.ThingsToDoItemSimpleUILabel.Text = Constants.HorseLand2Html;
+									this.ThingsToDoItemSimpleTitleUILabel.Text = iOSConstants.HorseLand2TitleHtml;
+									this.ThingsToDoItemSimpleUILabel.Text = iOSConstants.HorseLand2Html;
 									break;
 								}
 						}
@@ -77,38 +78,38 @@ namespace Hotel.iOS
 						{
 							case 0:
 								{
-									this.ThingsToDoItemSimpleTitleUILabel.Text = Constants.AroundMykonos1TitleHtml;
-									this.ThingsToDoItemSimpleUILabel.Text = Constants.AroundMykonos1Html;
+									this.ThingsToDoItemSimpleTitleUILabel.Text = iOSConstants.AroundMykonos1TitleHtml;
+									this.ThingsToDoItemSimpleUILabel.Text = iOSConstants.AroundMykonos1Html;
 									break;
 								}
 							case 1:
 								{
-									this.ThingsToDoItemSimpleTitleUILabel.Text = Constants.AroundMykonos2TitleHtml;
-									this.ThingsToDoItemSimpleUILabel.Text = Constants.AroundMykonos2Html;
+									this.ThingsToDoItemSimpleTitleUILabel.Text = iOSConstants.AroundMykonos2TitleHtml;
+									this.ThingsToDoItemSimpleUILabel.Text = iOSConstants.AroundMykonos2Html;
 									break;
 								}
 							case 2:
 								{
-									this.ThingsToDoItemSimpleTitleUILabel.Text = Constants.AroundMykonos3TitleHtml;
-									this.ThingsToDoItemSimpleUILabel.Text = Constants.AroundMykonos3Html;
+									this.ThingsToDoItemSimpleTitleUILabel.Text = iOSConstants.AroundMykonos3TitleHtml;
+									this.ThingsToDoItemSimpleUILabel.Text = iOSConstants.AroundMykonos3Html;
 									break;
 								}
 							case 3:
 								{
-									this.ThingsToDoItemSimpleTitleUILabel.Text = Constants.AroundMykonos4TitleHtml;
-									this.ThingsToDoItemSimpleUILabel.Text = Constants.AroundMykonos4Html;
+									this.ThingsToDoItemSimpleTitleUILabel.Text = iOSConstants.AroundMykonos4TitleHtml;
+									this.ThingsToDoItemSimpleUILabel.Text = iOSConstants.AroundMykonos4Html;
 									break;
 								}
 							case 4:
 								{
-									this.ThingsToDoItemSimpleTitleUILabel.Text = Constants.AroundMykonos5TitleHtml;
-									this.ThingsToDoItemSimpleUILabel.Text = Constants.AroundMykonos5Html;
+									this.ThingsToDoItemSimpleTitleUILabel.Text = iOSConstants.AroundMykonos5TitleHtml;
+									this.ThingsToDoItemSimpleUILabel.Text = iOSConstants.AroundMykonos5Html;
 									break;
 								}
 							case 5:
 								{
-									this.ThingsToDoItemSimpleTitleUILabel.Text = Constants.AroundMykonos6TitleHtml;
-									this.ThingsToDoItemSimpleUILabel.Text = Constants.AroundMykonos6Html;
+									this.ThingsToDoItemSimpleTitleUILabel.Text = iOSConstants.AroundMykonos6TitleHtml;
+									this.ThingsToDoItemSimpleUILabel.Text = iOSConstants.AroundMykonos6Html;
 									break;
 								}
 						}

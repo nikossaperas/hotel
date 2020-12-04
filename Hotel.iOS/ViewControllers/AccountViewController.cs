@@ -46,7 +46,7 @@ namespace Hotel.iOS
         {
         }       
 
-        public Enums.Account AccountItem { get; set; }
+        public iOSEnums.Account AccountItem { get; set; }
 
         public override void ViewDidLoad()
         {
@@ -95,7 +95,7 @@ namespace Hotel.iOS
                 {
                     InvokeOnMainThread(() =>
                     {
-                        AccountUILabel.Text = Constants.VerifiedReservation;
+                        AccountUILabel.Text = iOSConstants.VerifiedReservation;
                         AccountUILabel.Hidden = false;
                         AccountElementsUIView.Hidden = true;
                         LogOutUIButton.Hidden = false;
@@ -105,7 +105,7 @@ namespace Hotel.iOS
                 {
                     InvokeOnMainThread(() =>
                     {
-                        AccountUILabel.Text = Constants.VerifiedReservationRequired;
+                        AccountUILabel.Text = iOSConstants.VerifiedReservationRequired;
                         AccountUILabel.Hidden = false;
                         AccountElementsUIView.Hidden = false;
                         LogOutUIButton.Hidden = true;
@@ -129,7 +129,7 @@ namespace Hotel.iOS
             this._submitReservationClickObservable = this._submitReservationClickObservable ?? Observable.FromEventPattern(
                     handler => this.VerifyReservationUIButton.TouchUpInside += handler,
                     handler => this.VerifyReservationUIButton.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
                 .SelectMany(x => x.Take(1))
                 .Select(x => Observable.FromAsync(async () =>
                 {
@@ -145,7 +145,7 @@ namespace Hotel.iOS
             this._qrCodeScanClickObservable = this._qrCodeScanClickObservable ?? Observable.FromEventPattern(
                    handler => this.QRCodeUIButton.TouchUpInside += handler,
                    handler => this.QRCodeUIButton.TouchUpInside -= handler)
-               .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+               .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
                .SelectMany(x => x.Take(1))
                .Select(x => Observable.FromAsync(async () =>
                {
@@ -177,7 +177,7 @@ namespace Hotel.iOS
                            else
                            {
                                InvokeOnMainThread(() => {
-                                   ServicesProvider.AlertProvider.Show(Constants.PleaseTryAgain);
+                                   ServicesProvider.AlertProvider.Show(iOSConstants.PleaseTryAgain);
                                });
                            }
                        }
@@ -196,7 +196,7 @@ namespace Hotel.iOS
             this._logOutClickObservable = this._logOutClickObservable ?? Observable.FromEventPattern(
                    handler => this.LogOutUIButton.TouchUpInside += handler,
                    handler => this.LogOutUIButton.TouchUpInside -= handler)
-               .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+               .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
                .SelectMany(x => x.Take(1))
                .Select(x => Observable.FromAsync(async () =>
                {
@@ -204,7 +204,7 @@ namespace Hotel.iOS
 
                    MainThread.BeginInvokeOnMainThread(() => {
 
-                       AccountUILabel.Text = Constants.VerifiedReservationRequired;
+                       AccountUILabel.Text = iOSConstants.VerifiedReservationRequired;
                        AccountUILabel.Hidden = false;
                        AccountElementsUIView.Hidden = false;
                        LogOutUIButton.Hidden = true;
@@ -270,7 +270,7 @@ namespace Hotel.iOS
                     else
                     {
                         InvokeOnMainThread(() => {
-                            ServicesProvider.AlertProvider.Show(Constants.DisabledLocationPermissions);
+                            ServicesProvider.AlertProvider.Show(iOSConstants.DisabledLocationPermissions);
                         });
                     }
                 }
@@ -337,7 +337,7 @@ namespace Hotel.iOS
                 {
                     MainThread.BeginInvokeOnMainThread(() => {
 
-                        AccountUILabel.Text = Constants.VerifiedReservation;
+                        AccountUILabel.Text = iOSConstants.VerifiedReservation;
                         AccountUILabel.Hidden = false;
                         AccountElementsUIView.Hidden = true;
                         LogOutUIButton.Hidden = false;
@@ -352,7 +352,7 @@ namespace Hotel.iOS
                 {
                     MainThread.BeginInvokeOnMainThread(() => {
 
-                        AccountUILabel.Text = Constants.VerifiedReservationRequired;
+                        AccountUILabel.Text = iOSConstants.VerifiedReservationRequired;
                         AccountUILabel.Hidden = false;
                         AccountElementsUIView.Hidden = false;
                         LogOutUIButton.Hidden = true;
@@ -387,13 +387,13 @@ namespace Hotel.iOS
 
                 if (status == PermissionStatus.Granted)
                 {
-                    var geolocationRequest = new GeolocationRequest(GeolocationAccuracy.Best, TimeSpan.FromMinutes(Constants.GetLocationTimeoutMinutes));
+                    var geolocationRequest = new GeolocationRequest(GeolocationAccuracy.Best, TimeSpan.FromMinutes(iOSConstants.GetLocationTimeoutMinutes));
                     currentLocation = await Geolocation.GetLocationAsync(geolocationRequest, this._submitReservationCts.Token);
                 }
                 else if (status == PermissionStatus.Unknown)
                 {
                     _requestedLocationPermissions = true;
-                    var geolocationRequest = new GeolocationRequest(GeolocationAccuracy.Best, TimeSpan.FromMinutes(Constants.GetLocationTimeoutMinutes));
+                    var geolocationRequest = new GeolocationRequest(GeolocationAccuracy.Best, TimeSpan.FromMinutes(iOSConstants.GetLocationTimeoutMinutes));
                     currentLocation = await Geolocation.GetLocationAsync(geolocationRequest, this._submitReservationCts.Token);
                     return;
                 }
@@ -401,7 +401,7 @@ namespace Hotel.iOS
                 {
                     InvokeOnMainThread(() => {
                         this.ReservationFormUIActivityIndicator.StopAnimating();
-                        ServicesProvider.AlertProvider.Show(Constants.DisabledLocationPermissions);
+                        ServicesProvider.AlertProvider.Show(iOSConstants.DisabledLocationPermissions);
                     });
                     return;
                 }

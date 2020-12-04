@@ -38,14 +38,14 @@ namespace Hotel.iOS
             } 
             
 			var mapView = existingMapView?? new MKMapView(new CoreGraphics.CGRect(0, 0, UIHelpers.GetStandardImageWidth(), UIHelpers.GetStandardImageHeight()));
-            mapView.SetRegion(new MKCoordinateRegion(new CLLocationCoordinate2D { Latitude = Constants.IlianthosHousesLatitude, Longitude = Constants.IlianthosHousesLongitude }, new MKCoordinateSpan(0.1, 0.1)), animated: false);
+            mapView.SetRegion(new MKCoordinateRegion(new CLLocationCoordinate2D { Latitude = iOSConstants.IlianthosHousesLatitude, Longitude = iOSConstants.IlianthosHousesLongitude }, new MKCoordinateSpan(0.1, 0.1)), animated: false);
             mapView.Delegate = new MapPinDelegate();
 
 			// add an annotation
 			mapView.AddAnnotations(new MKPointAnnotation()
 			{
-				Title = Constants.IlianthosHouses,
-				Coordinate = new CLLocationCoordinate2D(Constants.IlianthosHousesLatitude, Constants.IlianthosHousesLongitude)
+				Title = iOSConstants.IlianthosHouses,
+				Coordinate = new CLLocationCoordinate2D(iOSConstants.IlianthosHousesLatitude, iOSConstants.IlianthosHousesLongitude)
 			});
 
             mapView.MapType = MKMapType.Standard;
@@ -82,7 +82,7 @@ namespace Hotel.iOS
 			this._goToFullMapClickObservable = this._goToFullMapClickObservable ?? Observable.FromEventPattern(
 				  handler => this.FullMapButton.TouchUpInside += handler,
 				  handler => this.FullMapButton.TouchUpInside -= handler)
-			  .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+			  .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
 			  .SelectMany(x => x.Take(1))
 			  .SubscribeOn(TaskPoolScheduler.Default)
 			  .ObserveOn(SynchronizationContext.Current)
@@ -91,8 +91,8 @@ namespace Hotel.iOS
 				  if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
 					  return;
 
-				  var homeUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == Enums.NavigationControllers.HomeUINavigationController.ToString());
-				  var targetViewController = UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(Enums.Controllers.FullMapViewController.ToString());
+				  var homeUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == iOSEnums.NavigationControllers.HomeUINavigationController.ToString());
+				  var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.FullMapViewController.ToString());
 				  (homeUiNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
 
 			  });
@@ -100,11 +100,11 @@ namespace Hotel.iOS
 			this._openMapAppClickObservable = this._openMapAppClickObservable ?? Observable.FromEventPattern(
 					handler => this.OpenMapAppButton.TouchUpInside += handler,
 					handler => this.OpenMapAppButton.TouchUpInside -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
 				.SelectMany(x => x.Take(1))
 				.Select(x => Observable.FromAsync(async () =>
 				{
-					await Map.OpenAsync(latitude: Constants.IlianthosHousesLatitude, longitude: Constants.IlianthosHousesLongitude, options: new MapLaunchOptions { Name = Constants.IlianthosHouses, NavigationMode = NavigationMode.Driving });
+					await Map.OpenAsync(latitude: iOSConstants.IlianthosHousesLatitude, longitude: iOSConstants.IlianthosHousesLongitude, options: new MapLaunchOptions { Name = iOSConstants.IlianthosHouses, NavigationMode = NavigationMode.Driving });
 				}))
 				.Concat()
 				.SubscribeOn(TaskPoolScheduler.Default)

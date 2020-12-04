@@ -48,7 +48,7 @@ namespace Hotel.iOS
             
             ImageService.Instance.LoadUrl(UIHelpers.GetInformationImageUrl(infoItem.ImageName))
                  .LoadingPlaceholder("Loading", FFImageLoading.Work.ImageSource.ApplicationBundle)
-                 .Retry(Constants.ImageRetryAttempts)
+                 .Retry(iOSConstants.ImageRetryAttempts)
                  .FadeAnimation(true)
                  .Into(this.InfoItemUIImageView);
         }       

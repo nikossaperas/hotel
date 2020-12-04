@@ -37,15 +37,15 @@ namespace Hotel.iOS.Helpers
             ((MKPinAnnotationView)pinView).PinColor = MKPinAnnotationColor.Red;
 			pinView.CanShowCallout = true;
 
-            if (annotation.GetTitle() == Constants.PickUpLocation)
+            if (annotation.GetTitle() == iOSConstants.PickUpLocation)
             {
                 ((MKPinAnnotationView)pinView).LeftCalloutAccessoryView = new UIImageView(UIImage.FromBundle("PickUp"));
             }
-            else if (annotation.GetTitle() == Constants.DestinationLocation)
+            else if (annotation.GetTitle() == iOSConstants.DestinationLocation)
             {
                 ((MKPinAnnotationView)pinView).LeftCalloutAccessoryView = new UIImageView(UIImage.FromBundle("Destination"));
             }
-			else if (annotation.GetTitle() == Constants.IlianthosHouses)
+			else if (annotation.GetTitle() == iOSConstants.IlianthosHouses)
             {
 				((MKPinAnnotationView)pinView).PinColor = MKPinAnnotationColor.Green;
 			}

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Reflection;
+using Framework.Helpers;
 
 namespace Framework.Common
 {
@@ -12,11 +13,16 @@ namespace Framework.Common
 			Driver = 1,
 			Chef = 2
 		}
+
 		public enum BasicServiceRequestsStatus
 		{
+			[DisplayText(Value = "Received")]
 			Received = 0,//Received the request
+			[DisplayText(Value = "Accepted")]
 			Accepted = 1,//Accepted by stuff to fulfill the request
+			[DisplayText(Value = "Declined")]
 			Declined = 2,//Declined by stuff
+			[DisplayText(Value = "Uncompleted (Canceled)")]
 			UserCanceled = 6,//Canceled by client
 		}
 
@@ -26,21 +32,33 @@ namespace Framework.Common
 			Paid = 3,
 			PaymentFailed = 4,
 		}
-				
+		
 		public enum MealRequestStatus
 		{
+			[DisplayText(Value = "Received")]
 			Received = 0,//Received the request
+			[DisplayText(Value = "Accepted (Unfulfilled Payment)")]
 			Accepted = 1,//Accepted by chef to fulfill the request
+			[DisplayText(Value = "Declined")]
 			Declined = 2,//Declined by chef
-			PaymentActionRequired = (int)PaymentStatus.PaymentActionRequired,//Need to Redirect for the payment
+			[DisplayText(Value = "Paid")]
 			Paid = (int)PaymentStatus.Paid, //Paid by client
+			[DisplayText(Value = "Uncompleted (Payment Failed)")]
 			PaymentFailed = (int)PaymentStatus.PaymentFailed, //Payment Failed
+			[DisplayText(Value = "Uncompleted (Payment Incomplete)")]
+			PaymentActionRequired = (int)PaymentStatus.PaymentActionRequired,//Need to Redirect for the payment
+			[DisplayText(Value = "Pending")]
 			Pending = 5,//Chef saw the payment and set request as Pending 
+			[DisplayText(Value = "Uncompleted (Canceled)")]
 			UserCanceled = 6,//Canceled by client
+			[DisplayText(Value = "Canceled")]
 			DriverCanceled = 7,//The chef for any reason canceled the request
+			[DisplayText(Value = "Auto Canceled")]
 			SystemCanceled = 8, // The System Reconciliation Process determined that it should be canceled
+			[DisplayText(Value = "Completed")]
 			Completed = 9,//Done - The chef prepared the order
-			Unknown = -1,			
+			[DisplayText(Value = "System Error")]
+			Unknown = -1
 		}
 
 		public enum BaggageRequestStatus
@@ -52,18 +70,31 @@ namespace Framework.Common
 
 		public enum TransferRequestStatus
 		{
+			[DisplayText(Value = "Received")]
 			Received = 0,//Received the request
+			[DisplayText(Value = "Accepted (Unfulfilled Payment)")]
 			Accepted = 1,//Accepted by driver to fulfill the request
+			[DisplayText(Value = "Declined")]
 			Declined = 2,//Declined by driver
-			PaymentActionRequired = (int)PaymentStatus.PaymentActionRequired,//Need to Redirect for the payment
+			[DisplayText(Value = "Paid")]
 			Paid = (int)PaymentStatus.Paid, //Paid by client
+			[DisplayText(Value = "Uncompleted (Payment Incomplete)")]
+			PaymentActionRequired = (int)PaymentStatus.PaymentActionRequired,//Need to Redirect for the payment
+			[DisplayText(Value = "Uncompleted (Payment Failed)")]
 			PaymentFailed = (int)PaymentStatus.PaymentFailed, //Payment Failed
+			[DisplayText(Value = "Pending")]
 			Pending = 5,//Driver saw the payment and set request as Pending 
+			[DisplayText(Value = "InProgress")]
 			InProgress = 6, //Driver started driving -> InProgress	- before the client entered the car
+			[DisplayText(Value = "Uncompleted (Canceled)")]
 			UserCanceled = 7,//Canceled by client
+			[DisplayText(Value = "Canceled")]
 			DriverCanceled = 8,//The driver for any reason canceled the request
+			[DisplayText(Value = "Auto Canceled")]
 			SystemCanceled = 9, // The System Reconciliation Process determined that it should be canceled
-			Completed = 10,//Done - The client entered the car - show mesagge 'have a nice ride'
+			[DisplayText(Value = "Completed")]
+			Completed = 10,//Done - The client entered the car
+			[DisplayText(Value = "System Error")]
 			Unknown = -1
 		}
 
@@ -75,7 +106,7 @@ namespace Framework.Common
 
 		public static class PaymentType
 		{
-			public const string TransferRequest = nameof(TransferRequest);
+			public const string TransferRequest = nameof(TransferRequest);//TODO:on iOS needs the plural s
 
 			public const string MealRequest = nameof(MealRequest);
 		}
@@ -111,8 +142,8 @@ namespace Framework.Common
 			WineConctailRequest,
 			ACOnDemand,
 			Amenities,
-			Meal
-		}		
+			Meal //TODO:on iOS its MealRequest
+		}
 
 		public enum PaymentNetwork
 		{
@@ -144,33 +175,5 @@ namespace Framework.Common
 			Destination = 1,
 			RequestTransfer = 2
 		}
-	}
-
-
-	#region Enum Helpers
-	[AttributeUsage(AttributeTargets.Field, AllowMultiple = false, Inherited = true)]
-	public class EnumAttribute : Attribute
-	{
-		public EnumAttribute()
-		{
-		}
-	}
-
-	public class DisplayText : EnumAttribute
-	{
-		public string Value { get; set; }
-	}
-
-	public static class EnumExtension
-	{
-		public static string GetDisplayText(this Enum value)
-		{
-			Type type = value.GetType();
-			FieldInfo fieldInfo = type.GetField(value.ToString());
-			EnumAttribute[] atts = (EnumAttribute[])fieldInfo.GetCustomAttributes(typeof(EnumAttribute), false);
-			return atts.Length > 0 ? (atts[0] as DisplayText)?.Value : value.ToString();
-		}
-	}
-
-	#endregion
+	}	
 }

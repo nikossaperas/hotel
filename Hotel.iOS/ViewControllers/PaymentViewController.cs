@@ -15,8 +15,9 @@ using System.Threading.Tasks;
 using TTGSnackBar;
 using UIKit;
 using Xamarin.Essentials;
-using static Hotel.iOS.Helpers.Enums;
+using static Hotel.iOS.Helpers.iOSEnums;
 using Hotel.iOS.Interfaces;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -175,7 +176,7 @@ namespace Hotel.iOS
 
 			if (!ValidPaymentForm())
 			{
-				ServicesProvider.AlertProvider.Show(Constants.InvalidPaymentErrorMessage);
+				ServicesProvider.AlertProvider.Show(iOSConstants.InvalidPaymentErrorMessage);
 				return;
 			}
 			else
@@ -196,7 +197,7 @@ namespace Hotel.iOS
 					{
 						InvokeOnMainThread(() =>
 						{
-							ServicesProvider.AlertProvider.Show(Constants.GeneralErrorMessage);
+							ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
 							HideLoader();
 							EnablePaymentForm();
 							PaymentInProgress.Set(false);
@@ -209,7 +210,7 @@ namespace Hotel.iOS
 						{
 							InvokeOnMainThread(() =>
 							{
-								ServicesProvider.AlertProvider.Show(Constants.GeneralErrorMessage);
+								ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
 								HideLoader();
 								EnablePaymentForm();
 								PaymentInProgress.Set(false);
@@ -340,7 +341,7 @@ namespace Hotel.iOS
 		{
 			this.FirebaseGetRequestsQuery?.RemoveAllObservers();
 
-			if (this.RequestType == PaymentType.TransferRequests.ToString())
+			if (this.RequestType == Enums.PaymentType.TransferRequest.ToString())
 			{
 				this.FirebaseGetRequestsQuery = ServicesProvider.FirebaseClient.Instance
 					.GetReferenceFromUrl(UIHelpers.GetTransferRequestUrl()).GetChild(RequestKey);
@@ -351,7 +352,7 @@ namespace Hotel.iOS
 					{
 						HideLoader();
 						DisablePaymentButton();
-						ServicesProvider.AlertProvider.Show(Constants.GeneralErrorMessage);
+						ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
 					}
 					else
 					{
@@ -359,7 +360,7 @@ namespace Hotel.iOS
 					}
 				});
 			}
-			else if (this.RequestType == PaymentType.MealRequests.ToString())
+			else if (this.RequestType == Enums.PaymentType.MealRequest.ToString())
 			{
 				this.FirebaseGetRequestsQuery = ServicesProvider.FirebaseClient.Instance
 					.GetReferenceFromUrl(UIHelpers.GetMealRequestUrl()).GetChild(RequestKey);
@@ -370,7 +371,7 @@ namespace Hotel.iOS
 					{
 						HideLoader();
 						DisablePaymentButton();
-						ServicesProvider.AlertProvider.Show(Constants.GeneralErrorMessage);
+						ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
 					}
 					else
 					{
@@ -388,7 +389,7 @@ namespace Hotel.iOS
 			//Determine what to do based on item Status
 			var currentStatus = mealRequest.Status;
 
-			if (currentStatus == MealRequestStatus.Accepted)
+			if (currentStatus == Enums.MealRequestStatus.Accepted)
 			{
 				//Subscribe to Firebase to listen for updates on the Meal Request				
 				if (this.FirebaseStatusDatabaseReference != null && this.FirebaseStatusObserver != null)
@@ -403,7 +404,7 @@ namespace Hotel.iOS
 					var mealRequestModel = this.RequestModel as MealRequestModel;
 					if (mealRequestModel != null)
 					{
-						mealRequestModel.Status = (MealRequestStatus)int.Parse(snapshot.GetValue().ToString());
+						mealRequestModel.Status = (Enums.MealRequestStatus)int.Parse(snapshot.GetValue().ToString());
 						HandleMealRequestStatusChangeOnPayment(newStatus: snapshot.GetValue().ToString(), key: mealRequestModel.Key);
 					}
 				});
@@ -422,7 +423,7 @@ namespace Hotel.iOS
 					DisablePaymentForm();
 				}
 			}
-			else if (currentStatus == MealRequestStatus.PaymentActionRequired)
+			else if (currentStatus == Enums.MealRequestStatus.PaymentActionRequired)
 			{
 				TotalCostUILabel.Text = "Total Cost: " + mealRequest.Total + " €";
 				ShowLoader();
@@ -437,7 +438,7 @@ namespace Hotel.iOS
 					this.WebViewController?.Show(redirectTo);
 
 					this.MessageSnackBar?.Dismiss();
-					this.MessageSnackBar = new TTGSnackbar(Constants.ThreeDSecureinProgress)
+					this.MessageSnackBar = new TTGSnackbar(iOSConstants.ThreeDSecureinProgress)
 					{
 						Duration = TimeSpan.FromSeconds(8),
 						BottomMargin = UIHelpers.GetSnackBarBottomMargin()
@@ -449,10 +450,10 @@ namespace Hotel.iOS
 					HideLoader();
 					EnablePaymentForm();
 					EnablePaymentButton();
-					ServicesProvider.AlertProvider.Show(Constants.GeneralErrorMessage);
+					ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
 				}
 			}
-			else if (currentStatus == MealRequestStatus.Paid)
+			else if (currentStatus == Enums.MealRequestStatus.Paid)
 			{
 				this.MessageSnackBar?.Dismiss();
 				this.MessageSnackBar = new TTGSnackbar("The Restaurant's stuff will prepare your order!")
@@ -467,7 +468,7 @@ namespace Hotel.iOS
 				HideLoader();
 				EnablePaymentForm();
 				EnablePaymentButton();
-				ServicesProvider.AlertProvider.Show(Constants.GeneralErrorMessage);
+				ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
 			}
 
 		}
@@ -479,7 +480,7 @@ namespace Hotel.iOS
 			//Determine what to do based on item Status
 			var currentStatus = transferRequest.Status;
 
-			if (currentStatus == TransferRequestStatus.Accepted)
+			if (currentStatus == Enums.TransferRequestStatus.Accepted)
 			{
 				//Subscribe to Firebase to listen for updates on the Transfer Request				
 				if (this.FirebaseStatusDatabaseReference != null && this.FirebaseStatusObserver != null)
@@ -494,7 +495,7 @@ namespace Hotel.iOS
 					var transferRequestModel = this.RequestModel as TransferRequestModel;
 					if (transferRequestModel != null)
 					{
-						transferRequestModel.Status = (TransferRequestStatus)int.Parse(snapshot.GetValue().ToString());
+						transferRequestModel.Status = (Enums.TransferRequestStatus)int.Parse(snapshot.GetValue().ToString());
 						HandleTransferRequestStatusChangeOnPayment(newStatus: snapshot.GetValue().ToString(), key: transferRequestModel.Key);
 					}
 				});
@@ -513,7 +514,7 @@ namespace Hotel.iOS
 					DisablePaymentForm();
 				}
 			}
-			else if (currentStatus == TransferRequestStatus.PaymentActionRequired)
+			else if (currentStatus == Enums.TransferRequestStatus.PaymentActionRequired)
 			{
 				TotalCostUILabel.Text = "Total Cost: " + transferRequest.Total + " €";
 				ShowLoader();
@@ -528,7 +529,7 @@ namespace Hotel.iOS
 					this.WebViewController?.Show(redirectTo);
 
 					this.MessageSnackBar?.Dismiss();
-					this.MessageSnackBar = new TTGSnackbar(Constants.ThreeDSecureinProgress)
+					this.MessageSnackBar = new TTGSnackbar(iOSConstants.ThreeDSecureinProgress)
 					{
 						Duration = TimeSpan.FromSeconds(8),
 						BottomMargin = UIHelpers.GetSnackBarBottomMargin()
@@ -540,10 +541,10 @@ namespace Hotel.iOS
 					HideLoader();
 					EnablePaymentForm();
 					EnablePaymentButton();
-					ServicesProvider.AlertProvider.Show(Constants.GeneralErrorMessage);
+					ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
 				}
 			}
-			else if (currentStatus == TransferRequestStatus.Paid)
+			else if (currentStatus == Enums.TransferRequestStatus.Paid)
 			{
 				GoToTransferInProgressViewController();
 			}
@@ -552,7 +553,7 @@ namespace Hotel.iOS
 				HideLoader();
 				EnablePaymentForm();
 				EnablePaymentButton();
-				ServicesProvider.AlertProvider.Show(Constants.GeneralErrorMessage);
+				ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
 			}
 		}
 
@@ -560,14 +561,14 @@ namespace Hotel.iOS
 		{
 			var status = int.Parse(newStatus);
 
-			if (status == (int)MealRequestStatus.Paid)
+			if (status == (int)Enums.MealRequestStatus.Paid)
 			{
 				this.WebViewController?.DismissViewController(false, null);
 
 				this.FirebaseStatusDatabaseReference?.RemoveAllObservers();
 				this.FirebaseStatusDatabaseReference = null;
 
-				string message = bool.Parse(this.ClosePaymentAfterResponse) ? Constants.YouWillBeNotifiedForYourUpcomingMealRequest : Constants.MealRequestPaymentSuccess;
+				string message = bool.Parse(this.ClosePaymentAfterResponse) ? iOSConstants.YouWillBeNotifiedForYourUpcomingMealRequest : iOSConstants.MealRequestPaymentSuccess;
 
 				this.PaymentDialog?.DismissViewController(false, null);
 				this.PaymentDialog = CustomAlertViewController.Create();
@@ -577,16 +578,16 @@ namespace Hotel.iOS
 				DisablePaymentButton();
 				DisablePaymentForm();
 			}
-			else if (status == (int)MealRequestStatus.PaymentActionRequired)
+			else if (status == (int)Enums.MealRequestStatus.PaymentActionRequired)
 			{
 				GetRequestFromFirebase();
 			}
-			else if (status == (int)MealRequestStatus.PaymentFailed)
+			else if (status == (int)Enums.MealRequestStatus.PaymentFailed)
 			{
 				this.WebViewController?.DismissViewController(false, null);
 				this.PaymentDialog?.DismissViewController(false, null);
 				this.PaymentDialog = CustomAlertViewController.Create();
-				this.PaymentDialog.Show(Constants.PaymentFailed, "OK", string.Empty, "error", new MessageDialogListener(this, paymentFailed: true), true);
+				this.PaymentDialog.Show(iOSConstants.PaymentFailed, "OK", string.Empty, "error", new MessageDialogListener(this, paymentFailed: true), true);
 
 				HideLoader();
 				PaymentInProgress.Set(false);
@@ -599,14 +600,14 @@ namespace Hotel.iOS
 		{
 			var status = int.Parse(newStatus);
 
-			if (status == (int)TransferRequestStatus.Paid)
+			if (status == (int)Enums.TransferRequestStatus.Paid)
 			{
 				this.WebViewController?.DismissViewController(false, null);
 
 				this.FirebaseStatusDatabaseReference?.RemoveAllObservers();
 				this.FirebaseStatusDatabaseReference = null;
 
-				string message = bool.Parse(this.ClosePaymentAfterResponse) ? Constants.YouWillBeNotifiedForYourUpcomingRequest: Constants.YourDriverWillStartDrivingShortly;
+				string message = bool.Parse(this.ClosePaymentAfterResponse) ? iOSConstants.YouWillBeNotifiedForYourUpcomingRequest: iOSConstants.YourDriverWillStartDrivingShortly;
 
 				this.PaymentDialog?.DismissViewController(false, null);
 				this.PaymentDialog = CustomAlertViewController.Create();
@@ -616,16 +617,16 @@ namespace Hotel.iOS
 				DisablePaymentButton();
 				DisablePaymentForm();
 			}
-			else if (status == (int)TransferRequestStatus.PaymentActionRequired)
+			else if (status == (int)Enums.TransferRequestStatus.PaymentActionRequired)
 			{
 				GetRequestFromFirebase();
 			}
-			else if (status == (int)TransferRequestStatus.PaymentFailed)
+			else if (status == (int)Enums.TransferRequestStatus.PaymentFailed)
 			{
 				this.WebViewController?.DismissViewController(false, null);
 				this.PaymentDialog?.DismissViewController(false, null);
 				this.PaymentDialog = CustomAlertViewController.Create();
-				this.PaymentDialog.Show(Constants.PaymentFailed, "OK", string.Empty,"error", new MessageDialogListener(this, paymentFailed: true), true);
+				this.PaymentDialog.Show(iOSConstants.PaymentFailed, "OK", string.Empty,"error", new MessageDialogListener(this, paymentFailed: true), true);
 
 				HideLoader();
 				PaymentInProgress.Set(false);
@@ -642,7 +643,7 @@ namespace Hotel.iOS
 			}
 			else
 			{
-				if (this.RequestType == PaymentType.MealRequests.ToString())
+				if (this.RequestType == Enums.PaymentType.MealRequest.ToString())
 				{
 					ServicesProvider.MealRequestBasket.ClearBasket();
 					(UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
@@ -664,8 +665,8 @@ namespace Hotel.iOS
 			if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
 				return;
 
-			var servicesUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == Enums.NavigationControllers.ServicesUINavigationController.ToString());
-			var targetViewController = UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(Enums.Controllers.TransferInProgressViewController.ToString());
+			var servicesUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == iOSEnums.NavigationControllers.ServicesUINavigationController.ToString());
+			var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.TransferInProgressViewController.ToString());
 
 			if (!(targetViewController is TransferInProgressViewController transferInProgressViewController))
 				return;

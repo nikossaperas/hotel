@@ -31,7 +31,7 @@ namespace Hotel.iOS
             this._goToHouseClickObservable = this._goToHouseClickObservable ?? Observable.FromEventPattern(
                   handler => this.HomeMenuSegmentedControl.ValueChanged += handler,
                   handler => this.HomeMenuSegmentedControl.ValueChanged -= handler)
-              .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+              .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
               .SelectMany(x => x.Take(1))
               .SubscribeOn(TaskPoolScheduler.Default)
               .ObserveOn(SynchronizationContext.Current)
@@ -40,10 +40,10 @@ namespace Hotel.iOS
                   if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
                       return;
                                   
-                  var homeUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == Enums.NavigationControllers.HomeUINavigationController.ToString());
-                  var targetViewController = UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(Enums.Controllers.HouseViewController.ToString());
+                  var homeUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == iOSEnums.NavigationControllers.HomeUINavigationController.ToString());
+                  var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.HouseViewController.ToString());
 
-                  ((HouseViewController)targetViewController).House = (Enums.Houses)((int)this.HomeMenuSegmentedControl.SelectedSegment);
+                  ((HouseViewController)targetViewController).House = (iOSEnums.Houses)((int)this.HomeMenuSegmentedControl.SelectedSegment);
 
                   (homeUiNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
 

@@ -56,7 +56,7 @@ namespace Hotel.iOS
 
             ImageService.Instance.LoadUrl(UIHelpers.GetMealImageUrl(MealMenuItemModel.Image))   
                 .LoadingPlaceholder("Loading", FFImageLoading.Work.ImageSource.ApplicationBundle)
-                .Retry(Constants.ImageRetryAttempts)
+                .Retry(iOSConstants.ImageRetryAttempts)
                 .DownSampleInDip(width: (int)Math.Ceiling(UIHelpers.GetStandardImageWidth()))
                 .FadeAnimation(true)
                 .Into(this.MenuItemUIImageView);
@@ -78,7 +78,7 @@ namespace Hotel.iOS
             this.RemoveQuantityObservable = this.RemoveQuantityObservable ?? Observable.FromEventPattern(
                     handler => this.RemoveQuantityUIButton.TouchUpInside += handler,
                     handler => this.RemoveQuantityUIButton.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration / 2)))
+                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration / 2)))
                 .SelectMany(x => x.Take(1))
                 .SubscribeOn(TaskPoolScheduler.Default)
                 .ObserveOn(SynchronizationContext.Current)
@@ -88,7 +88,7 @@ namespace Hotel.iOS
             this.AddQuantityObservable = this.AddQuantityObservable ?? Observable.FromEventPattern(
                     handler => this.AddQuantityUIButton.TouchUpInside += handler,
                     handler => this.AddQuantityUIButton.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration / 2)))
+                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration / 2)))
                 .SelectMany(x => x.Take(1))
                 .SubscribeOn(TaskPoolScheduler.Default)
                 .ObserveOn(SynchronizationContext.Current)
@@ -98,7 +98,7 @@ namespace Hotel.iOS
             this.AddToBasketObservable = this.AddToBasketObservable ?? Observable.FromEventPattern(
                    handler => this.MealMenuItemAddToBasketUIButton.TouchUpInside += handler,
                    handler => this.MealMenuItemAddToBasketUIButton.TouchUpInside -= handler)
-               .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+               .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
                .SelectMany(x => x.Take(1))
                .SubscribeOn(TaskPoolScheduler.Default)
                .ObserveOn(SynchronizationContext.Current)

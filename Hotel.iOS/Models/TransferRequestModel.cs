@@ -5,6 +5,7 @@ using Firebase.Database;
 using Foundation;
 using Hotel.iOS.Helpers;
 using Xamarin.Essentials;
+using Framework.Common;
 
 namespace Hotel.iOS.Models
 {

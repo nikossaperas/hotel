@@ -12,6 +12,7 @@ using Microsoft.AppCenter.Crashes;
 using UIKit;
 using Xamarin.Essentials;
 using Hotel.iOS.Interfaces;
+using Framework.Common;
 
 namespace Hotel.iOS.ViewControllers
 {
@@ -118,7 +119,7 @@ namespace Hotel.iOS.ViewControllers
                 InvokeOnMainThread(() =>
                 {
                     ServiceRequestButtonStopLoading();
-                    ServicesProvider.AlertProvider.Show(Constants.PleaseVerifyYourReservationFirst);
+                    ServicesProvider.AlertProvider.Show(iOSConstants.PleaseVerifyYourReservationFirst);
                 });
             }
             else if (await Common.HasReservationExpired())
@@ -126,7 +127,7 @@ namespace Hotel.iOS.ViewControllers
                 InvokeOnMainThread(() =>
                 {
                     ServiceRequestButtonStopLoading();
-                    ServicesProvider.AlertProvider.Show(Constants.PassedServicesDates);
+                    ServicesProvider.AlertProvider.Show(iOSConstants.PassedServicesDates);
                 });
             }
             else
@@ -149,7 +150,7 @@ namespace Hotel.iOS.ViewControllers
                         InvokeOnMainThread(() =>
                         {
                             ServiceRequestButtonStopLoading();
-                            ServicesProvider.AlertProvider.Show(Constants.GeneralErrorMessage);
+                            ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
                         });
                     }
                     else
@@ -200,7 +201,7 @@ namespace Hotel.iOS.ViewControllers
             {
                 Crashes.TrackError(ex);
                 ServiceRequestButtonStopLoading();
-                ServicesProvider.AlertProvider.Show(Constants.GeneralErrorMessage);
+                ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
             }
         }
 
@@ -222,7 +223,7 @@ namespace Hotel.iOS.ViewControllers
             {
                 var basicServiceRequest = BasicServiceRequest.Factory.FromStatusAndKey((snapshot.GetValue()).ToString(), this.BasicServiceRequest.Key);
 
-                if (basicServiceRequest.Status == Enums.ServiceRequestStatus.Received)
+                if (basicServiceRequest.Status == Enums.BasicServiceRequestsStatus.Received)
                 {
 
                 }
@@ -282,7 +283,7 @@ namespace Hotel.iOS.ViewControllers
                                 this.ServiceRequestDialog = CustomAlertViewController.Create();
                                 this.ServiceRequestDialog.Show(String.Format(message, "15 seconds"),
                                                                 "Cancel", null, "transfer_request_loading",
-                                                                new ServiceAlertDialogClickListener(this, Enums.ServiceRequestStatus.UserCanceled), false);
+                                                                new ServiceAlertDialogClickListener(this, Enums.BasicServiceRequestsStatus.UserCanceled), false);
                             }
                         }
                         //After 3 minutes do not let the user wait any more - promt cancel dialog
@@ -301,7 +302,7 @@ namespace Hotel.iOS.ViewControllers
                                 this.ServiceRequestDialog = CustomAlertViewController.Create();
                                 this.ServiceRequestDialog.Show(message,
                                                                 "Cancel", null, "transfer_request_loading",
-                                                                new ServiceAlertDialogClickListener(this, Enums.ServiceRequestStatus.UserCanceled), false);
+                                                                new ServiceAlertDialogClickListener(this, Enums.BasicServiceRequestsStatus.UserCanceled), false);
                             }
                         }
 
@@ -340,7 +341,7 @@ namespace Hotel.iOS.ViewControllers
                     //Hide any timeout pop ups 
                     this.ServiceRequestDialog = this.ServiceRequestDialog ?? CustomAlertViewController.Create();
 
-                    if (response.Status == Enums.ServiceRequestStatus.Accepted)
+                    if (response.Status == Enums.BasicServiceRequestsStatus.Accepted)
                     {
                         DisposeFirebaseSubscriptions();
                         DisposeServiceRequestSubscriptions();
@@ -358,11 +359,11 @@ namespace Hotel.iOS.ViewControllers
                             this.ServiceRequestDialog.Show(message, "OK!", string.Empty, "transfer_request_loading", new ServiceAlertDialogClickListener(this, response.Status), true);
                         }
                     }
-                    else if (response.Status == Enums.ServiceRequestStatus.Received)
+                    else if (response.Status == Enums.BasicServiceRequestsStatus.Received)
                     {
 
                     }
-                    else if (response.Status == Enums.ServiceRequestStatus.Declined)
+                    else if (response.Status == Enums.BasicServiceRequestsStatus.Declined)
                     {
                         DisposeFirebaseSubscriptions();
                         DisposeServiceRequestSubscriptions();
@@ -432,7 +433,7 @@ namespace Hotel.iOS.ViewControllers
 
         private void CancelCurrentServiceRequest()
         {
-            if(this.BasicServiceRequest!=null && this.BasicServiceRequest.Key!=null && this.BasicServiceRequest.Status == Enums.ServiceRequestStatus.Received)
+            if(this.BasicServiceRequest!=null && this.BasicServiceRequest.Key!=null && this.BasicServiceRequest.Status == Enums.BasicServiceRequestsStatus.Received)
             {           
                      nint taskID = UIApplication.SharedApplication.BeginBackgroundTask(() => { });
 
@@ -448,7 +449,7 @@ namespace Hotel.iOS.ViewControllers
                                  headers.Add("ServerAPIToken", serverAPIToken);
                                  headers.Add("FirebaseUserToken", firebaseUserToken);
 
-                                 string updateBasicServiceStatusURL = UIHelpers.GetUpdateBasicServiceStatusUrl(this.ServiceRequest, this.BasicServiceRequest.Key, (int)Enums.ServiceRequestStatus.UserCanceled);
+                                 string updateBasicServiceStatusURL = UIHelpers.GetUpdateBasicServiceStatusUrl(this.ServiceRequest, this.BasicServiceRequest.Key, (int)Enums.BasicServiceRequestsStatus.UserCanceled);
 
                                  await Utils.GetJson(updateBasicServiceStatusURL, CancellationToken.None, headers);
 
@@ -476,17 +477,17 @@ namespace Hotel.iOS.ViewControllers
             this.ServiceActivityIndicator.Hidden = false;
         }
 
-        public void HandleServiceRequestDialogSelection(Enums.ServiceRequestStatus action)
+        public void HandleServiceRequestDialogSelection(Enums.BasicServiceRequestsStatus action)
         {
             switch (action)
             {
-                case Enums.ServiceRequestStatus.Accepted:
+                case Enums.BasicServiceRequestsStatus.Accepted:
                     {
                         this.ResetServiceViewController();
                         break;
                     }
                     
-                case Enums.ServiceRequestStatus.UserCanceled:
+                case Enums.BasicServiceRequestsStatus.UserCanceled:
 
                     //Pressed Cancel - do not wait any more and cancel the request
                     DisposeFirebaseSubscriptions();
@@ -515,7 +516,7 @@ namespace Hotel.iOS.ViewControllers
                     ServiceRequestButtonStopLoading();
 
                     break;
-                case Enums.ServiceRequestStatus.Declined:
+                case Enums.BasicServiceRequestsStatus.Declined:
                     //The stuff denied the request
                     break;
             }
@@ -527,9 +528,9 @@ namespace Hotel.iOS.ViewControllers
         private class ServiceAlertDialogClickListener : IOnClickListener
         {
             private WeakReference<ServicesAbstractViewController> WeakServiceRequestBasketViewController;
-            private Enums.ServiceRequestStatus Action;
+            private Enums.BasicServiceRequestsStatus Action;
 
-            public ServiceAlertDialogClickListener(ServicesAbstractViewController serviceRequestBasketViewController, Enums.ServiceRequestStatus action)
+            public ServiceAlertDialogClickListener(ServicesAbstractViewController serviceRequestBasketViewController, Enums.BasicServiceRequestsStatus action)
             {
                 this.WeakServiceRequestBasketViewController = new WeakReference<ServicesAbstractViewController>(serviceRequestBasketViewController);
                 this.Action = action;

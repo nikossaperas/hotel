@@ -50,24 +50,24 @@ namespace Hotel.iOS
         private void BindSubscriptions()
         {
             this._thingsToDoClickObservable?.Dispose();
-            this._thingsToDoClickObservable = GetButtonClickObservable(this.ThingsToDoButton, Enums.Controllers.ThingsToDoViewController);
+            this._thingsToDoClickObservable = GetButtonClickObservable(this.ThingsToDoButton, iOSEnums.Controllers.ThingsToDoViewController);
 
             this._mapClickObservable?.Dispose();
-            this._mapClickObservable = GetButtonClickObservable(this.MapUIButton, Enums.Controllers.MapViewController);
+            this._mapClickObservable = GetButtonClickObservable(this.MapUIButton, iOSEnums.Controllers.MapViewController);
 
             this._eventsClickObservable?.Dispose();
-            this._eventsClickObservable = GetButtonClickObservable(this.EventsUIButton, Enums.Controllers.EventsViewController);
+            this._eventsClickObservable = GetButtonClickObservable(this.EventsUIButton, iOSEnums.Controllers.EventsViewController);
 
             this._informationClickObservable?.Dispose();
-            this._informationClickObservable = GetButtonClickObservable(this.InformationUIButton,Enums.Controllers.InformationViewController);
+            this._informationClickObservable = GetButtonClickObservable(this.InformationUIButton,iOSEnums.Controllers.InformationViewController);
         }
 
-        private IDisposable GetButtonClickObservable(UIButton button,Enums.Controllers targetController)
+        private IDisposable GetButtonClickObservable(UIButton button,iOSEnums.Controllers targetController)
         {
 	       return Observable.FromEventPattern(
 			        handler => button.TouchUpInside += handler,
 			        handler => button.TouchUpInside -= handler)
-		        .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+		        .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(iOSConstants.ThrottleMillisecondsSecondsDuration)))
 		        .SelectMany(x => x.Take(1))
 		        .SubscribeOn(TaskPoolScheduler.Default)
 		        .ObserveOn(SynchronizationContext.Current)
@@ -78,13 +78,13 @@ namespace Hotel.iOS
                     if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
 				        return;
 
-			        var mykonosUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == Enums.NavigationControllers.MykonosUINavigationController.ToString());
+			        var mykonosUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == iOSEnums.NavigationControllers.MykonosUINavigationController.ToString());
 
-			        var targetViewController = UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(targetController.ToString());
+			        var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(targetController.ToString());
 
 			        (mykonosUiNavigationController as UINavigationController)?.SetViewControllers(new[] { targetViewController }, false);
 
-			        var mykonosTabBarIndex = mainController.TabBar.Items.ToList().FindIndex(i => i.Title == Constants.Mykonos);
+			        var mykonosTabBarIndex = mainController.TabBar.Items.ToList().FindIndex(i => i.Title == iOSConstants.Mykonos);
                     
                     mainController.PreviousIndex = mykonosTabBarIndex;
 			        mainController.SelectedIndex = mykonosTabBarIndex;
