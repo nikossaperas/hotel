@@ -8,6 +8,7 @@ using System.Threading;
 using Hotel.iOS.Helpers;
 using Hotel.iOS.Models;
 using Hotel.iOS.Interfaces;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -31,7 +32,7 @@ namespace Hotel.iOS
         
         private void Initialize()
         {
-            this._connectivityAlertController = this._connectivityAlertController ?? UIAlertController.Create(iOSConstants.IlianthosHouses, string.Empty, UIAlertControllerStyle.ActionSheet);
+            this._connectivityAlertController = this._connectivityAlertController ?? UIAlertController.Create(Constants.HotelName, string.Empty, UIAlertControllerStyle.ActionSheet);
             this._timerSubject = this._timerSubject ?? new Subject<object>();
         }
 

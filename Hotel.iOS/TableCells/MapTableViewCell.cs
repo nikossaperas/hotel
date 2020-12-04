@@ -8,6 +8,7 @@ using MapKit;
 using UIKit;
 using Xamarin.Essentials;
 using CoreLocation;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -44,7 +45,7 @@ namespace Hotel.iOS
 			// add an annotation
 			mapView.AddAnnotations(new MKPointAnnotation()
 			{
-				Title = iOSConstants.IlianthosHouses,
+				Title = Constants.HotelName,
 				Coordinate = new CLLocationCoordinate2D(iOSConstants.IlianthosHousesLatitude, iOSConstants.IlianthosHousesLongitude)
 			});
 
@@ -104,7 +105,7 @@ namespace Hotel.iOS
 				.SelectMany(x => x.Take(1))
 				.Select(x => Observable.FromAsync(async () =>
 				{
-					await Map.OpenAsync(latitude: iOSConstants.IlianthosHousesLatitude, longitude: iOSConstants.IlianthosHousesLongitude, options: new MapLaunchOptions { Name = iOSConstants.IlianthosHouses, NavigationMode = NavigationMode.Driving });
+					await Map.OpenAsync(latitude: iOSConstants.IlianthosHousesLatitude, longitude: iOSConstants.IlianthosHousesLongitude, options: new MapLaunchOptions { Name = Constants.HotelName, NavigationMode = NavigationMode.Driving });
 				}))
 				.Concat()
 				.SubscribeOn(TaskPoolScheduler.Default)

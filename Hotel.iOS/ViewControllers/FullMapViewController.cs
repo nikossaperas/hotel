@@ -1,5 +1,6 @@
 ﻿using System;
 using CoreLocation;
+using Framework.Common;
 using Hotel.iOS.Helpers;
 using MapKit;
 using UIKit;
@@ -75,7 +76,7 @@ namespace Hotel.iOS
 			// add an annotation
 			_mapView.AddAnnotations(new MKPointAnnotation()
 	        {
-		        Title = iOSConstants.IlianthosHouses,
+		        Title = Constants.HotelName,
 		        Coordinate = new CLLocationCoordinate2D(iOSConstants.IlianthosHousesLatitude, iOSConstants.IlianthosHousesLongitude)
 	        });
 

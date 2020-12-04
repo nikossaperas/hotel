@@ -60,7 +60,7 @@ namespace Hotel.iOS
 			//Add Ilianthos House annotation
 			MapView.AddAnnotations(new MKPointAnnotation()
 			{
-				Title = iOSConstants.IlianthosHouses,
+				Title = Framework.Common.Constants.HotelName,
 				Coordinate = new CLLocationCoordinate2D(iOSConstants.IlianthosHousesLatitude, iOSConstants.IlianthosHousesLongitude),
 			
 			});
