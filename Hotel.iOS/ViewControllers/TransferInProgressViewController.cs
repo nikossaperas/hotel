@@ -622,7 +622,7 @@ namespace Hotel.iOS
 				this.GetCurrentLocationCts?.Cancel();
 				this.GetCurrentLocationCts = new CancellationTokenSource();
 
-				var geolocationRequest = new GeolocationRequest(GeolocationAccuracy.Best, TimeSpan.FromMinutes(iOSConstants.GetLocationTimeoutMinutes));
+				var geolocationRequest = new GeolocationRequest(GeolocationAccuracy.Best, TimeSpan.FromMinutes(Constants.GetLocationTimeoutMinutes));
 				currentLocation = await Geolocation.GetLocationAsync(geolocationRequest, this.GetCurrentLocationCts.Token);
 			}
 			catch (Exception ex) when (ex is OperationCanceledException)

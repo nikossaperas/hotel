@@ -388,13 +388,13 @@ namespace Hotel.iOS
 
                 if (status == PermissionStatus.Granted)
                 {
-                    var geolocationRequest = new GeolocationRequest(GeolocationAccuracy.Best, TimeSpan.FromMinutes(iOSConstants.GetLocationTimeoutMinutes));
+                    var geolocationRequest = new GeolocationRequest(GeolocationAccuracy.Best, TimeSpan.FromMinutes(Constants.GetLocationTimeoutMinutes));
                     currentLocation = await Geolocation.GetLocationAsync(geolocationRequest, this._submitReservationCts.Token);
                 }
                 else if (status == PermissionStatus.Unknown)
                 {
                     _requestedLocationPermissions = true;
-                    var geolocationRequest = new GeolocationRequest(GeolocationAccuracy.Best, TimeSpan.FromMinutes(iOSConstants.GetLocationTimeoutMinutes));
+                    var geolocationRequest = new GeolocationRequest(GeolocationAccuracy.Best, TimeSpan.FromMinutes(Constants.GetLocationTimeoutMinutes));
                     currentLocation = await Geolocation.GetLocationAsync(geolocationRequest, this._submitReservationCts.Token);
                     return;
                 }
