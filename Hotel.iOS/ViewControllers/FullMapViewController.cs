@@ -70,14 +70,14 @@ namespace Hotel.iOS
 	        {
 		        MapType = MKMapType.Standard, ZoomEnabled = true, ScrollEnabled = true, ShowsUserLocation = false
 	        };
-	        _mapView.SetRegion(new MKCoordinateRegion(new CLLocationCoordinate2D { Latitude = iOSConstants.IlianthosHousesLatitude, Longitude = iOSConstants.IlianthosHousesLongitude }, new MKCoordinateSpan(0.1, 0.1)), animated: false);
+	        _mapView.SetRegion(new MKCoordinateRegion(new CLLocationCoordinate2D { Latitude = Constants.HotelLatitude, Longitude = Constants.HotelLongitude }, new MKCoordinateSpan(0.1, 0.1)), animated: false);
 			_mapView.Delegate = new MapPinDelegate();
 
 			// add an annotation
 			_mapView.AddAnnotations(new MKPointAnnotation()
 	        {
 		        Title = Constants.HotelName,
-		        Coordinate = new CLLocationCoordinate2D(iOSConstants.IlianthosHousesLatitude, iOSConstants.IlianthosHousesLongitude)
+		        Coordinate = new CLLocationCoordinate2D(Constants.HotelLatitude, Constants.HotelLongitude)
 	        });
 
 			View = _mapView;

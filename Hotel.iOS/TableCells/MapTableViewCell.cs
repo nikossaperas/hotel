@@ -39,14 +39,14 @@ namespace Hotel.iOS
             } 
             
 			var mapView = existingMapView?? new MKMapView(new CoreGraphics.CGRect(0, 0, UIHelpers.GetStandardImageWidth(), UIHelpers.GetStandardImageHeight()));
-            mapView.SetRegion(new MKCoordinateRegion(new CLLocationCoordinate2D { Latitude = iOSConstants.IlianthosHousesLatitude, Longitude = iOSConstants.IlianthosHousesLongitude }, new MKCoordinateSpan(0.1, 0.1)), animated: false);
+            mapView.SetRegion(new MKCoordinateRegion(new CLLocationCoordinate2D { Latitude = Constants.HotelLatitude, Longitude = Constants.HotelLongitude }, new MKCoordinateSpan(0.1, 0.1)), animated: false);
             mapView.Delegate = new MapPinDelegate();
 
 			// add an annotation
 			mapView.AddAnnotations(new MKPointAnnotation()
 			{
 				Title = Constants.HotelName,
-				Coordinate = new CLLocationCoordinate2D(iOSConstants.IlianthosHousesLatitude, iOSConstants.IlianthosHousesLongitude)
+				Coordinate = new CLLocationCoordinate2D(Constants.HotelLatitude, Constants.HotelLongitude)
 			});
 
             mapView.MapType = MKMapType.Standard;
@@ -105,7 +105,7 @@ namespace Hotel.iOS
 				.SelectMany(x => x.Take(1))
 				.Select(x => Observable.FromAsync(async () =>
 				{
-					await Map.OpenAsync(latitude: iOSConstants.IlianthosHousesLatitude, longitude: iOSConstants.IlianthosHousesLongitude, options: new MapLaunchOptions { Name = Constants.HotelName, NavigationMode = NavigationMode.Driving });
+					await Map.OpenAsync(latitude: Constants.HotelLatitude, longitude: Constants.HotelLongitude, options: new MapLaunchOptions { Name = Constants.HotelName, NavigationMode = NavigationMode.Driving });
 				}))
 				.Concat()
 				.SubscribeOn(TaskPoolScheduler.Default)

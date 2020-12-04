@@ -19,8 +19,6 @@ namespace Hotel.iOS.Helpers
         public static string TransferRequestInProgressFound = "You have a pending transfer request";
         public static string PleaseTryAgain = "Please try again";
         public static int GetLocationTimeoutMinutes = 3;        
-        public static double IlianthosHousesLatitude = 37.459209;
-        public static double IlianthosHousesLongitude = 25.400639;
         public static double MykonosCenterLatitude = 37.451182;
         public static double MykonosCenterLongitude = 25.387066;
         public static int ImageRetryAttempts = 3;

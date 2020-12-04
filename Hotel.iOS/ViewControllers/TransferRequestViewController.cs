@@ -111,7 +111,7 @@ namespace Hotel.iOS
             //Hide the CheckBoxes
             this.TransferRequestCheckBoxesUITableView.Hidden = true;
 
-            InitializeMap(new Location { Latitude = iOSConstants.IlianthosHousesLatitude, Longitude = iOSConstants.IlianthosHousesLongitude });
+            InitializeMap(new Location { Latitude = Framework.Common.Constants.HotelLatitude, Longitude = Framework.Common.Constants.HotelLongitude });
 
             Task.Factory.StartNew(async () =>
             {
@@ -1255,7 +1255,7 @@ namespace Hotel.iOS
                 }
             }
 
-            if (location.Latitude.Equals(iOSConstants.IlianthosHousesLatitude) && location.Longitude.Equals(iOSConstants.IlianthosHousesLongitude))
+            if (location.Latitude.Equals(Framework.Common.Constants.HotelLatitude) && location.Longitude.Equals(Framework.Common.Constants.HotelLongitude))
             {
                 finalAddress = Framework.Common.Constants.HotelName;
             }
@@ -1389,7 +1389,7 @@ namespace Hotel.iOS
 
                             RemoveAnnotationFromMap();
 
-                            SetLocationAndAddress(Framework.Common.Constants.HotelName, new Location { Latitude = iOSConstants.IlianthosHousesLatitude, Longitude = iOSConstants.IlianthosHousesLongitude });
+                            SetLocationAndAddress(Framework.Common.Constants.HotelName, new Location { Latitude = Framework.Common.Constants.HotelLatitude, Longitude = Framework.Common.Constants.HotelLongitude });
 
                             SetText(string.Empty, Framework.Common.Constants.HotelName);
 
