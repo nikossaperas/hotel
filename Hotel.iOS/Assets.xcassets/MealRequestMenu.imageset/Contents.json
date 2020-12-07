@@ -4,17 +4,17 @@
       "idiom" : "universal"
     },
     {
-      "filename" : "MealRequest@1x.png",
+      "filename" : "MealRequest.jpg",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "MealRequest@2x.png",
+      "filename" : "MealRequest@2x.jpg",
       "idiom" : "universal",
       "scale" : "2x"
     },
     {
-      "filename" : "MealRequest@3x.png",
+      "filename" : "MealRequest@3x.jpg",
       "idiom" : "universal",
       "scale" : "3x"
     }

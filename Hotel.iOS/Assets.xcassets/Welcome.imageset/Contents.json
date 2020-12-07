@@ -4,17 +4,17 @@
       "idiom" : "universal"
     },
     {
-      "filename" : "Welcome@1x.png",
+      "filename" : "Welcome.jpg",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "Welcome@2x.png",
+      "filename" : "Welcome@2x.jpg",
       "idiom" : "universal",
       "scale" : "2x"
     },
     {
-      "filename" : "Welcome@3x.png",
+      "filename" : "Welcome@3x.jpg",
       "idiom" : "universal",
       "scale" : "3x"
     }
