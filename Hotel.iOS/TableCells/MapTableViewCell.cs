@@ -8,6 +8,7 @@ using MapKit;
 using UIKit;
 using Xamarin.Essentials;
 using CoreLocation;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -38,14 +39,14 @@ namespace Hotel.iOS
             } 
             
 			var mapView = existingMapView?? new MKMapView(new CoreGraphics.CGRect(0, 0, UIHelpers.GetStandardImageWidth(), UIHelpers.GetStandardImageHeight()));
-            mapView.SetRegion(new MKCoordinateRegion(new CLLocationCoordinate2D { Latitude = Constants.IlianthosHousesLatitude, Longitude = Constants.IlianthosHousesLongitude }, new MKCoordinateSpan(0.1, 0.1)), animated: false);
+            mapView.SetRegion(new MKCoordinateRegion(new CLLocationCoordinate2D { Latitude = Constants.HotelLatitude, Longitude = Constants.HotelLongitude }, new MKCoordinateSpan(0.1, 0.1)), animated: false);
             mapView.Delegate = new MapPinDelegate();
 
 			// add an annotation
 			mapView.AddAnnotations(new MKPointAnnotation()
 			{
-				Title = Constants.IlianthosHouses,
-				Coordinate = new CLLocationCoordinate2D(Constants.IlianthosHousesLatitude, Constants.IlianthosHousesLongitude)
+				Title = Constants.HotelName,
+				Coordinate = new CLLocationCoordinate2D(Constants.HotelLatitude, Constants.HotelLongitude)
 			});
 
             mapView.MapType = MKMapType.Standard;
@@ -91,8 +92,8 @@ namespace Hotel.iOS
 				  if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
 					  return;
 
-				  var homeUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == Enums.NavigationControllers.HomeUINavigationController.ToString());
-				  var targetViewController = UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(Enums.Controllers.FullMapViewController.ToString());
+				  var homeUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == iOSEnums.NavigationControllers.HomeUINavigationController.ToString());
+				  var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.FullMapViewController.ToString());
 				  (homeUiNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
 
 			  });
@@ -104,7 +105,7 @@ namespace Hotel.iOS
 				.SelectMany(x => x.Take(1))
 				.Select(x => Observable.FromAsync(async () =>
 				{
-					await Map.OpenAsync(latitude: Constants.IlianthosHousesLatitude, longitude: Constants.IlianthosHousesLongitude, options: new MapLaunchOptions { Name = Constants.IlianthosHouses, NavigationMode = NavigationMode.Driving });
+					await Map.OpenAsync(latitude: Constants.HotelLatitude, longitude: Constants.HotelLongitude, options: new MapLaunchOptions { Name = Constants.HotelName, NavigationMode = NavigationMode.Driving });
 				}))
 				.Concat()
 				.SubscribeOn(TaskPoolScheduler.Default)

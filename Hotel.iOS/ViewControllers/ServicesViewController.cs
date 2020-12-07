@@ -9,6 +9,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using UIKit;
 using Xamarin.Essentials;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -117,7 +118,7 @@ namespace Hotel.iOS
                .Subscribe(onNext: (obj) =>
                {
                    ServicesProvider.MealRequestBasket.ClearBasket();
-                   GoToViewController(Enums.Controllers.MealRequestViewController);
+                   GoToViewController(iOSEnums.Controllers.MealRequestViewController);
                });
 
 
@@ -130,7 +131,7 @@ namespace Hotel.iOS
              .ObserveOn(SynchronizationContext.Current)
              .Subscribe(onNext: (obj) =>
              {
-                 GoToViewController(Enums.Controllers.DoNotDisturbViewController);
+                 GoToViewController(iOSEnums.Controllers.DoNotDisturbViewController);
              });
 
             this._goToAmenitiesRequestClickObservable = this._goToAmenitiesRequestClickObservable ?? Observable.FromEventPattern(
@@ -142,7 +143,7 @@ namespace Hotel.iOS
             .ObserveOn(SynchronizationContext.Current)
             .Subscribe(onNext: (obj) =>
             {
-                GoToViewController(Enums.Controllers.AmenitiesRequestViewController);
+                GoToViewController(iOSEnums.Controllers.AmenitiesRequestViewController);
             });
 
             this._goToEarlyCheckInClickObservable = this._goToEarlyCheckInClickObservable ?? Observable.FromEventPattern(
@@ -158,8 +159,8 @@ namespace Hotel.iOS
                if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
                    return;
 
-               var servicesUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(c => c.Title == Enums.NavigationControllers.ServicesUINavigationController.ToString());
-               var targetViewController = UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(Enums.Controllers.EarlyCheckInLateCheckOutViewController.ToString());
+               var servicesUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(c => c.Title == iOSEnums.NavigationControllers.ServicesUINavigationController.ToString());
+               var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.EarlyCheckInLateCheckOutViewController.ToString());
                if (targetViewController is EarlyCheckInLateCheckOutViewController earlyCheckInLateCheckOutViewController)
                {
                    earlyCheckInLateCheckOutViewController.SelectedService = Enums.HotelServices.EarlyCheckIn;
@@ -181,8 +182,8 @@ namespace Hotel.iOS
                if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
                    return;
 
-               var servicesUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(c => c.Title == Enums.NavigationControllers.ServicesUINavigationController.ToString());
-               var targetViewController = UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(Enums.Controllers.EarlyCheckInLateCheckOutViewController.ToString());
+               var servicesUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(c => c.Title == iOSEnums.NavigationControllers.ServicesUINavigationController.ToString());
+               var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.EarlyCheckInLateCheckOutViewController.ToString());
                if (targetViewController is EarlyCheckInLateCheckOutViewController earlyCheckInLateCheckOutViewController)
                {
                    earlyCheckInLateCheckOutViewController.SelectedService = Enums.HotelServices.LateCheckOut;
@@ -200,7 +201,7 @@ namespace Hotel.iOS
            .ObserveOn(SynchronizationContext.Current)
            .Subscribe(onNext: (obj) =>
            {
-               GoToViewController(Enums.Controllers.BreakfastInBedViewController);
+               GoToViewController(iOSEnums.Controllers.BreakfastInBedViewController);
            });
 
             this._goToCoctailInBedClickObservable = this._goToCoctailInBedClickObservable ?? Observable.FromEventPattern(
@@ -212,7 +213,7 @@ namespace Hotel.iOS
           .ObserveOn(SynchronizationContext.Current)
           .Subscribe(onNext: (obj) =>
           {
-              GoToViewController(Enums.Controllers.BreakfastInBedViewController);
+              GoToViewController(iOSEnums.Controllers.BreakfastInBedViewController);
           });
 
             this._goToACOnDemandClickObservable = this._goToACOnDemandClickObservable ?? Observable.FromEventPattern(
@@ -224,7 +225,7 @@ namespace Hotel.iOS
         .ObserveOn(SynchronizationContext.Current)
         .Subscribe(onNext: (obj) =>
         {
-            GoToViewController(Enums.Controllers.BreakfastInBedViewController);
+            GoToViewController(iOSEnums.Controllers.BreakfastInBedViewController);
         });
 
 
@@ -237,7 +238,7 @@ namespace Hotel.iOS
            .ObserveOn(SynchronizationContext.Current)
            .Subscribe(onNext: (obj) =>
            {
-               GoToViewController(Enums.Controllers.BreakfastInBedViewController);
+               GoToViewController(iOSEnums.Controllers.BreakfastInBedViewController);
          });
 
             this._goToHotelShopClickObservable = this._goToHotelShopClickObservable ?? Observable.FromEventPattern(
@@ -249,7 +250,7 @@ namespace Hotel.iOS
                        .ObserveOn(SynchronizationContext.Current)
                        .Subscribe(onNext: (obj) =>
                        {
-                           GoToViewController(Enums.Controllers.BreakfastInBedViewController);
+                           GoToViewController(iOSEnums.Controllers.BreakfastInBedViewController);
                        });
 
             this._goToBaggageRequestClickObservable = this._goToBaggageRequestClickObservable ?? Observable.FromEventPattern(
@@ -261,7 +262,7 @@ namespace Hotel.iOS
                        .ObserveOn(SynchronizationContext.Current)
                        .Subscribe(onNext: (obj) =>
                        {
-                           GoToViewController(Enums.Controllers.BaggageRequestViewController);
+                           GoToViewController(iOSEnums.Controllers.BaggageRequestViewController);
                        });
 
             if (_CCLocationManager == null)
@@ -336,7 +337,7 @@ namespace Hotel.iOS
                         InvokeOnMainThread(() =>
                         {
                             BindSubscriptions();
-                            ServicesProvider.AlertProvider.Show(Constants.DisabledLocationPermissions);
+                            ServicesProvider.AlertProvider.Show(iOSConstants.DisabledLocationPermissions);
                         });
                     }
                 }
@@ -350,8 +351,8 @@ namespace Hotel.iOS
                 if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
                     return;
 
-                var servicesUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == Enums.NavigationControllers.ServicesUINavigationController.ToString());
-                var targetViewController = UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(Enums.Controllers.TransferRequestViewController.ToString());
+                var servicesUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == iOSEnums.NavigationControllers.ServicesUINavigationController.ToString());
+                var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.TransferRequestViewController.ToString());
 
                 (targetViewController as TransferRequestViewController).RequestedLocationPermissions = requestedLocationPermissions;
 
@@ -360,13 +361,13 @@ namespace Hotel.iOS
             });
         }
 
-        private void GoToViewController(Enums.Controllers controller)
+        private void GoToViewController(iOSEnums.Controllers controller)
         {
             if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
                 return;
 
-            var servicesUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(c => c.Title == Enums.NavigationControllers.ServicesUINavigationController.ToString());
-            var targetViewController = UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(controller.ToString());
+            var servicesUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(c => c.Title == iOSEnums.NavigationControllers.ServicesUINavigationController.ToString());
+            var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(controller.ToString());
             (servicesUiNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
         }
 
@@ -395,7 +396,7 @@ namespace Hotel.iOS
                 {
                     InvokeOnMainThread(() =>
                     {
-                        ServicesProvider.AlertProvider.Show(Constants.DisabledLocationPermissions);
+                        ServicesProvider.AlertProvider.Show(iOSConstants.DisabledLocationPermissions);
                     });
                     return;
                 }
@@ -428,7 +429,7 @@ namespace Hotel.iOS
                 Crashes.TrackError(ex);
                 InvokeOnMainThread(() =>
                 {
-                    ServicesProvider.AlertProvider.Show(Constants.DisabledLocationPermissions);
+                    ServicesProvider.AlertProvider.Show(iOSConstants.DisabledLocationPermissions);
                 });
 
                 return;

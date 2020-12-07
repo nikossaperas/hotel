@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using CoreGraphics;
 using CoreLocation;
 using Foundation;
+using Framework.Common;
 using Hotel.iOS.Helpers;
 using MapKit;
 using UIKit;
@@ -75,7 +76,7 @@ namespace Hotel.iOS
                 ScrollEnabled = true,
                 ShowsUserLocation = false
             };
-            _mapView.SetRegion(new MKCoordinateRegion(new CLLocationCoordinate2D { Latitude = Constants.IlianthosHousesLatitude, Longitude = Constants.IlianthosHousesLongitude }, new MKCoordinateSpan(0.1, 0.1)), animated: false);
+            _mapView.SetRegion(new MKCoordinateRegion(new CLLocationCoordinate2D { Latitude = Constants.HotelLatitude, Longitude = Constants.HotelLongitude }, new MKCoordinateSpan(0.1, 0.1)), animated: false);
             _mapView.Delegate = new MapViewDelegate();
             
             var annotations = new List<IMKAnnotation>();
@@ -83,8 +84,8 @@ namespace Hotel.iOS
             //Ilianthos Houses
             annotations.Add(new MKPointAnnotation()
             {
-                Title = Constants.IlianthosHouses,
-                Coordinate = new CLLocationCoordinate2D(Constants.IlianthosHousesLatitude, Constants.IlianthosHousesLongitude)
+                Title = Constants.HotelName,
+                Coordinate = new CLLocationCoordinate2D(Constants.HotelLatitude, Constants.HotelLongitude)
             });
 
             //RIZES
@@ -306,7 +307,7 @@ namespace Hotel.iOS
                     return null;
 
                 MKAnnotationView pinView;
-                if (annotation.GetTitle() != Constants.IlianthosHouses)
+                if (annotation.GetTitle() != Constants.HotelName)
                 {
                     MKAnnotationView clientAnnotationView = mapView.DequeueReusableAnnotation(ThingToDoMarkerId) ?? new MKMarkerAnnotationView(annotation, ThingToDoMarkerId);
                     if (clientAnnotationView is MKMarkerAnnotationView view)

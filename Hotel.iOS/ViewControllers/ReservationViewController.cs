@@ -6,6 +6,7 @@ using Hotel.iOS.Helpers;
 using System.Reactive.Linq;
 using System.Reactive.Concurrency;
 using System.Threading;
+using Hotel.iOS.Interfaces;
 
 namespace Hotel.iOS
 {
@@ -80,22 +81,22 @@ namespace Hotel.iOS
                   if (selectedIndex == -1)
                       return;
 
-                  var newIndex = selectedIndex == (int)Enums.Account.VerifyReservation ?
-                  (int)Enums.Account.RequestedServices : (int)Enums.Account.VerifyReservation;
+                  var newIndex = selectedIndex == (int)iOSEnums.Account.VerifyReservation ?
+                  (int)iOSEnums.Account.RequestedServices : (int)iOSEnums.Account.VerifyReservation;
 
-                  if (newIndex == (int)Enums.Account.VerifyReservation)
+                  if (newIndex == (int)iOSEnums.Account.VerifyReservation)
                   {
-                      var next = ViewControllerAtIndex((int)Enums.Account.RequestedServices);
+                      var next = ViewControllerAtIndex((int)iOSEnums.Account.RequestedServices);
                       //show Requested Services
                       this.PageViewController.SetViewControllers(new UIViewController[] { next }, UIPageViewControllerNavigationDirection.Forward, true, null);
-                      this.CurrentControllerIndex = (int)Enums.Account.RequestedServices;
+                      this.CurrentControllerIndex = (int)iOSEnums.Account.RequestedServices;
                   }
-                  else if(newIndex == (int)Enums.Account.RequestedServices)
+                  else if(newIndex == (int)iOSEnums.Account.RequestedServices)
                   {
-                      var previous = ViewControllerAtIndex((int)Enums.Account.VerifyReservation);
+                      var previous = ViewControllerAtIndex((int)iOSEnums.Account.VerifyReservation);
                       //show Verify Reservation
                       this.PageViewController.SetViewControllers(new UIViewController[] { previous }, UIPageViewControllerNavigationDirection.Reverse, true, null);
-                      this.CurrentControllerIndex = (int)Enums.Account.VerifyReservation;
+                      this.CurrentControllerIndex = (int)iOSEnums.Account.VerifyReservation;
                   }
               });
 
@@ -116,10 +117,10 @@ namespace Hotel.iOS
 
         private void Initialize()
         {
-            this.PageViewController = UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController("PageViewController") as UIPageViewController;
+            this.PageViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController("PageViewController") as UIPageViewController;
             //Setting the default background color to the page controller view
             this.PageViewController.View.BackgroundColor = UIColor.FromCGColor(new CoreGraphics.CGColor(255, 255, 245));
-            this.PageViewController.DataSource = new AccountPageViewControllerDataSource(this, Enum.GetValues(typeof(Enums.Account)).Cast<Enums.Account>().ToList());
+            this.PageViewController.DataSource = new AccountPageViewControllerDataSource(this, Enum.GetValues(typeof(iOSEnums.Account)).Cast<iOSEnums.Account>().ToList());
 
             this.CurrentControllerIndex = 0;
             this.ReservationUISegmentedControl.SelectedSegment = this.CurrentControllerIndex;
@@ -147,11 +148,11 @@ namespace Hotel.iOS
 
                 if (currentController is AccountViewController)
                 {
-                    this.CurrentControllerIndex = (int)Enums.Account.VerifyReservation;
+                    this.CurrentControllerIndex = (int)iOSEnums.Account.VerifyReservation;
                 }
                 else if (currentController is RequestedSevicesViewController)
                 {
-                    this.CurrentControllerIndex = (int)Enums.Account.RequestedServices;
+                    this.CurrentControllerIndex = (int)iOSEnums.Account.RequestedServices;
                 }                       
 
                 var selectedSegment = this.ReservationUISegmentedControl.SelectedSegment;
@@ -174,16 +175,16 @@ namespace Hotel.iOS
 
         public UIViewController ViewControllerAtIndex(int index)
         {
-            if (index == (int)Enums.Account.VerifyReservation)
+            if (index == (int)iOSEnums.Account.VerifyReservation)
             {
-                var accountViewController = UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(Enums.Controllers.AccountViewController.ToString()) as IAccountViewController;
-                accountViewController.AccountItem = Enum.GetValues(typeof(Enums.Account)).Cast<Enums.Account>().ToList().ElementAt(index);
+                var accountViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.AccountViewController.ToString()) as IAccountViewController;
+                accountViewController.AccountItem = Enum.GetValues(typeof(iOSEnums.Account)).Cast<iOSEnums.Account>().ToList().ElementAt(index);
                 return accountViewController as UIViewController;
             }
             else
             {
-                var requestedServicesViewController = UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(Enums.Controllers.RequestedSevicesViewController.ToString()) as IAccountViewController;
-                requestedServicesViewController.AccountItem = Enum.GetValues(typeof(Enums.Account)).Cast<Enums.Account>().ToList().ElementAt(index);
+                var requestedServicesViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.RequestedSevicesViewController.ToString()) as IAccountViewController;
+                requestedServicesViewController.AccountItem = Enum.GetValues(typeof(iOSEnums.Account)).Cast<iOSEnums.Account>().ToList().ElementAt(index);
                 return requestedServicesViewController as UIViewController;
             }
         }
@@ -191,9 +192,9 @@ namespace Hotel.iOS
         private class AccountPageViewControllerDataSource : UIPageViewControllerDataSource
         {
             private WeakReference<ReservationViewController> WeakReservationViewController { get; set; }
-            private List<Enums.Account> AcountItems { get; set; }
+            private List<iOSEnums.Account> AcountItems { get; set; }
 
-            public AccountPageViewControllerDataSource(ReservationViewController reservationViewController, List<Enums.Account> acountItems)
+            public AccountPageViewControllerDataSource(ReservationViewController reservationViewController, List<iOSEnums.Account> acountItems)
             {
                 this.WeakReservationViewController = new WeakReference<ReservationViewController>(reservationViewController);
                 this.AcountItems = acountItems;

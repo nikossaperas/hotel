@@ -9,6 +9,8 @@ using Hotel.iOS.CustomViews;
 using Hotel.iOS.Helpers;
 using Hotel.iOS.Models;
 using UIKit;
+using Hotel.iOS.Interfaces;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -90,8 +92,8 @@ namespace Hotel.iOS
                  if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
                      return;
 
-                 var homeUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == Enums.NavigationControllers.HomeUINavigationController.ToString());
-                 var targetViewController = UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(Enums.Controllers.ContactViewController.ToString());
+                 var homeUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == iOSEnums.NavigationControllers.HomeUINavigationController.ToString());
+                 var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.ContactViewController.ToString());
 
                  (homeUiNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
 

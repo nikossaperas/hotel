@@ -29,9 +29,9 @@ namespace Hotel.iOS
 
 		public override void ItemSelected(UITabBar tabBar, UITabBarItem item)
 		{
-			if (item.Title == Enums.TabItems.Mykonos.ToString())
+			if (item.Title == iOSEnums.TabItems.Mykonos.ToString())
 			{
-				if (!(UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(Enums.Controllers.MykonosPopoverMenuViewController.ToString()) is MykonosPopoverMenuViewController mykonosPopoverMenuViewController))
+				if (!(UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.MykonosPopoverMenuViewController.ToString()) is MykonosPopoverMenuViewController mykonosPopoverMenuViewController))
 					return;
 
 				mykonosPopoverMenuViewController.ModalPresentationStyle = UIModalPresentationStyle.Popover;
@@ -53,19 +53,19 @@ namespace Hotel.iOS
 
 				UINavigationController selectedNavigationController = null;
 
-				if (item.Title == Enums.TabItems.Home.ToString())
+				if (item.Title == iOSEnums.TabItems.Home.ToString())
 				{
-					var homeUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == Enums.NavigationControllers.HomeUINavigationController.ToString());
+					var homeUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == iOSEnums.NavigationControllers.HomeUINavigationController.ToString());
 					selectedNavigationController = homeUiNavigationController as UINavigationController;
 				}
-				else if (item.Title == Enums.TabItems.Services.ToString())
+				else if (item.Title == iOSEnums.TabItems.Services.ToString())
 				{
-					var servicesUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == Enums.NavigationControllers.ServicesUINavigationController.ToString());
+					var servicesUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == iOSEnums.NavigationControllers.ServicesUINavigationController.ToString());
 					selectedNavigationController = servicesUiNavigationController as UINavigationController;
 				}
-				else if (item.Title == Enums.TabItems.Account.ToString())
+				else if (item.Title == iOSEnums.TabItems.Account.ToString())
 				{
-					var reservationUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == Enums.NavigationControllers.AccountUINavigationController.ToString());
+					var reservationUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == iOSEnums.NavigationControllers.AccountUINavigationController.ToString());
 					selectedNavigationController = reservationUiNavigationController as UINavigationController;
 				}
 				selectedNavigationController?.PopToRootViewController(animated: false);

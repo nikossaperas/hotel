@@ -1,5 +1,6 @@
 ﻿using CoreGraphics;
 using CoreLocation;
+using Framework.Common;
 using Hotel.iOS.Helpers;
 using MapKit;
 using Microcharts;
@@ -60,8 +61,8 @@ namespace Hotel.iOS
 			//Add Ilianthos House annotation
 			MapView.AddAnnotations(new MKPointAnnotation()
 			{
-				Title = Constants.IlianthosHouses,
-				Coordinate = new CLLocationCoordinate2D(Constants.IlianthosHousesLatitude, Constants.IlianthosHousesLongitude),
+				Title = Framework.Common.Constants.HotelName,
+				Coordinate = new CLLocationCoordinate2D(Constants.HotelLatitude, Constants.HotelLongitude),
 			
 			});
 

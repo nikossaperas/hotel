@@ -1,4 +1,7 @@
-﻿namespace Hotel.iOS.Helpers
+﻿using Hotel.iOS.Interfaces;
+using Hotel.iOS.Services;
+
+namespace Hotel.iOS.Helpers
 {
     public static class ServicesProvider
     {

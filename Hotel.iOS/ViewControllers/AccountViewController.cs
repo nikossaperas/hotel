@@ -16,6 +16,8 @@ using UIKit;
 using Xamarin.Essentials;
 using ZXing.Mobile;
 using CoreGraphics;
+using Hotel.iOS.Interfaces;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -45,7 +47,7 @@ namespace Hotel.iOS
         {
         }       
 
-        public Enums.Account AccountItem { get; set; }
+        public iOSEnums.Account AccountItem { get; set; }
 
         public override void ViewDidLoad()
         {
@@ -94,7 +96,7 @@ namespace Hotel.iOS
                 {
                     InvokeOnMainThread(() =>
                     {
-                        AccountUILabel.Text = Constants.VerifiedReservation;
+                        AccountUILabel.Text = iOSConstants.VerifiedReservation;
                         AccountUILabel.Hidden = false;
                         AccountElementsUIView.Hidden = true;
                         LogOutUIButton.Hidden = false;
@@ -104,7 +106,7 @@ namespace Hotel.iOS
                 {
                     InvokeOnMainThread(() =>
                     {
-                        AccountUILabel.Text = Constants.VerifiedReservationRequired;
+                        AccountUILabel.Text = iOSConstants.VerifiedReservationRequired;
                         AccountUILabel.Hidden = false;
                         AccountElementsUIView.Hidden = false;
                         LogOutUIButton.Hidden = true;
@@ -176,7 +178,7 @@ namespace Hotel.iOS
                            else
                            {
                                InvokeOnMainThread(() => {
-                                   ServicesProvider.AlertProvider.Show(Constants.PleaseTryAgain);
+                                   ServicesProvider.AlertProvider.Show(iOSConstants.PleaseTryAgain);
                                });
                            }
                        }
@@ -203,7 +205,7 @@ namespace Hotel.iOS
 
                    MainThread.BeginInvokeOnMainThread(() => {
 
-                       AccountUILabel.Text = Constants.VerifiedReservationRequired;
+                       AccountUILabel.Text = iOSConstants.VerifiedReservationRequired;
                        AccountUILabel.Hidden = false;
                        AccountElementsUIView.Hidden = false;
                        LogOutUIButton.Hidden = true;
@@ -269,7 +271,7 @@ namespace Hotel.iOS
                     else
                     {
                         InvokeOnMainThread(() => {
-                            ServicesProvider.AlertProvider.Show(Constants.DisabledLocationPermissions);
+                            ServicesProvider.AlertProvider.Show(iOSConstants.DisabledLocationPermissions);
                         });
                     }
                 }
@@ -336,7 +338,7 @@ namespace Hotel.iOS
                 {
                     MainThread.BeginInvokeOnMainThread(() => {
 
-                        AccountUILabel.Text = Constants.VerifiedReservation;
+                        AccountUILabel.Text = iOSConstants.VerifiedReservation;
                         AccountUILabel.Hidden = false;
                         AccountElementsUIView.Hidden = true;
                         LogOutUIButton.Hidden = false;
@@ -351,7 +353,7 @@ namespace Hotel.iOS
                 {
                     MainThread.BeginInvokeOnMainThread(() => {
 
-                        AccountUILabel.Text = Constants.VerifiedReservationRequired;
+                        AccountUILabel.Text = iOSConstants.VerifiedReservationRequired;
                         AccountUILabel.Hidden = false;
                         AccountElementsUIView.Hidden = false;
                         LogOutUIButton.Hidden = true;
@@ -400,7 +402,7 @@ namespace Hotel.iOS
                 {
                     InvokeOnMainThread(() => {
                         this.ReservationFormUIActivityIndicator.StopAnimating();
-                        ServicesProvider.AlertProvider.Show(Constants.DisabledLocationPermissions);
+                        ServicesProvider.AlertProvider.Show(iOSConstants.DisabledLocationPermissions);
                     });
                     return;
                 }

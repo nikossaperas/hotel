@@ -1,4 +1,5 @@
 ﻿using CoreGraphics;
+using Framework.Common;
 using Hotel.iOS.Helpers;
 using Hotel.iOS.Models;
 using System;

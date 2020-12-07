@@ -4,6 +4,8 @@ using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using System.Threading;
 using UIKit;
+using Hotel.iOS.Interfaces;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -20,7 +22,7 @@ namespace Hotel.iOS
 
         public static NotesViewController Create()
         {
-            if (!(UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(Enums.Controllers.NotesViewController.ToString()) is NotesViewController notesViewController))
+            if (!(UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.NotesViewController.ToString()) is NotesViewController notesViewController))
                 return null;
 
             notesViewController.ModalPresentationStyle = UIModalPresentationStyle.OverCurrentContext;

@@ -8,6 +8,8 @@ using Hotel.iOS.Helpers;
 using Hotel.iOS.Models;
 using System.Linq;
 using System.Collections.Generic;
+using Hotel.iOS.Interfaces;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -24,7 +26,7 @@ namespace Hotel.iOS
 
         public static MealRequestDetailsViewController Create()
         {
-            if (!(UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(Enums.Controllers.MealRequestDetailsViewController.ToString()) is MealRequestDetailsViewController mealRequestDetailsViewController))
+            if (!(UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.MealRequestDetailsViewController.ToString()) is MealRequestDetailsViewController mealRequestDetailsViewController))
                 return null;
 
             mealRequestDetailsViewController.ModalPresentationStyle = UIModalPresentationStyle.OverCurrentContext;

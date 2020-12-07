@@ -6,6 +6,7 @@ using Android.Support.V4.Content.Res;
 using Android.Text;
 using Android.Text.Style;
 using Android.Views;
+using Android.Views.InputMethods;
 using Google.Android.Material.Snackbar;
 using Hotel.Droid.Activities;
 using Framework.Common;
@@ -42,9 +43,9 @@ namespace Hotel.Droid.Helpers
 			return snackBar;
 		}
 
-		public static void ShowSnackBar(Activity activity, string message, int duration)
+		public static void ShowSnackBar(Activity activity, string message, int duration,View view = null)
 		{
-			View parentView = (activity as AbstractActivity)?.ParentView;
+			View parentView = view ?? (activity as AbstractActivity)?.ParentView;
 
 			//check if current Activity is visible
 			if (IsActivityVisible(activity) && parentView != null)
@@ -57,7 +58,7 @@ namespace Hotel.Droid.Helpers
 				snackBar.Show();
 			}
 		}
-
+		
 		public static bool IsActivityVisible(Activity activity)
 		{	
 			if (activity == null || activity.IsFinishing)

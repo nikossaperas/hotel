@@ -1,5 +1,6 @@
 ﻿using System.Drawing;
 using FFImageLoading;
+using Framework.Common;
 using Hotel.iOS.Helpers;
 using UIKit;
 

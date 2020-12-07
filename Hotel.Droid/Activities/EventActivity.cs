@@ -213,7 +213,7 @@ namespace Hotel.Droid.Activities
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
 				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-				Task<HttpResponseMessage> getModelsTask = httpClient.GetAsync(Urls.GetNotificationUrl(this.notificationId.ToString()));
+				Task<HttpResponseMessage> getModelsTask = httpClient.GetAsync(Urls.GetEventUrl(this.notificationId.ToString()));
 
 				Func<Task> getModels = async () =>
 				{

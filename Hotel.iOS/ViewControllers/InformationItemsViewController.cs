@@ -13,7 +13,7 @@ namespace Hotel.iOS
 {
     public partial class InformationItemsViewController : AbstractViewController
     {
-        public Enums.InfoOptions Option { get; set; }
+        public iOSEnums.InfoOptions Option { get; set; }
 
         private CancellationTokenSource GetInformationItemsCTS { get; set; }
 
@@ -74,7 +74,7 @@ namespace Hotel.iOS
 
 			        InvokeOnMainThread(() =>
 			        {
-				        ServicesProvider.AlertProvider.Show(Constants.GeneralErrorMessage);
+				        ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
 			        });
 		        }
 	        });

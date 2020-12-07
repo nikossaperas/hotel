@@ -1,6 +1,7 @@
 ﻿using Hotel.iOS.Helpers;
 using System;
 using UIKit;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -20,8 +21,8 @@ namespace Hotel.iOS
 						{
 							case 3:
 								{
-									this.ThingsToDoItemTitleUILabel.Text = Constants.Rizes4TitleHtml;
-									this.ThingsToDoItemUILabel.Text = Constants.Rizes4Html;
+									this.ThingsToDoItemTitleUILabel.Text = iOSConstants.Rizes4TitleHtml;
+									this.ThingsToDoItemUILabel.Text = iOSConstants.Rizes4Html;
 									this.MoreLinkUITextView.AttributedText = UIHelpers.GetHTMLHyperLinkAttributedText("More", "https://www.facebook.com/rizes.mykonos/");
 									break;
 								}
@@ -34,8 +35,8 @@ namespace Hotel.iOS
 						{
 							case 1:
 								{
-									this.ThingsToDoItemTitleUILabel.Text = Constants.Vioma2TitleHtml;
-									this.ThingsToDoItemUILabel.Text = Constants.Vioma2Html;
+									this.ThingsToDoItemTitleUILabel.Text = iOSConstants.Vioma2TitleHtml;
+									this.ThingsToDoItemUILabel.Text = iOSConstants.Vioma2Html;
 									this.MoreLinkUITextView.AttributedText = UIHelpers.GetHTMLHyperLinkAttributedText("More", "https://www.mykonosvioma.com/index.html");
 									break;
 								}
@@ -48,8 +49,8 @@ namespace Hotel.iOS
 						{
 							case 2:
 								{
-									this.ThingsToDoItemTitleUILabel.Text = Constants.HorseLand3TitleHtml;
-									this.ThingsToDoItemUILabel.Text = Constants.HorseLand3Html;
+									this.ThingsToDoItemTitleUILabel.Text = iOSConstants.HorseLand3TitleHtml;
+									this.ThingsToDoItemUILabel.Text = iOSConstants.HorseLand3Html;
 									this.MoreLinkUITextView.AttributedText = UIHelpers.GetHTMLHyperLinkAttributedText("More", "https://www.mykonoshorse.com/");
 									break;
 								}
@@ -62,8 +63,8 @@ namespace Hotel.iOS
 						{
 							case 6:
 								{
-									this.ThingsToDoItemTitleUILabel.Text = Constants.AroundMykonos7TitleHtml;
-									this.ThingsToDoItemUILabel.Text = Constants.AroundMykonos7Html;
+									this.ThingsToDoItemTitleUILabel.Text = iOSConstants.AroundMykonos7TitleHtml;
+									this.ThingsToDoItemUILabel.Text = iOSConstants.AroundMykonos7Html;
 									this.MoreLinkUITextView.AttributedText = UIHelpers.GetHTMLHyperLinkAttributedText("Sea and Sky", "http://www.seasky.gr");
 									break;
 								}

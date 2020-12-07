@@ -2,6 +2,7 @@
 using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using System.Threading;
+using Framework.Common;
 using Hotel.iOS.Helpers;
 using UIKit;
 

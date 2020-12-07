@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using Microsoft.AppCenter.Crashes;
 using System.Linq;
 using UIKit;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -65,7 +66,7 @@ namespace Hotel.iOS
 
 						InvokeOnMainThread(() =>
 						{							
-							ServicesProvider.AlertProvider.Show(Constants.GeneralErrorMessage);
+							ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
 						});
 					}
 				});

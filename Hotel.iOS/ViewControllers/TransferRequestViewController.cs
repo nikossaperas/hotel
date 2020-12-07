@@ -13,14 +13,14 @@ using Microsoft.AppCenter.Crashes;
 using ObjCRuntime;
 using UIKit;
 using Xamarin.Essentials;
-using Constants = Hotel.iOS.Helpers.Constants;
 using System.Reactive.Linq;
 using System.Reactive.Concurrency;
 using System.Reactive.Subjects;
 using Airbnb.Lottie;
 using Firebase.Database;
 using Hotel.iOS.Models;
-
+using Hotel.iOS.Interfaces;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -111,7 +111,7 @@ namespace Hotel.iOS
             //Hide the CheckBoxes
             this.TransferRequestCheckBoxesUITableView.Hidden = true;
 
-            InitializeMap(new Location { Latitude = Constants.IlianthosHousesLatitude, Longitude = Constants.IlianthosHousesLongitude });
+            InitializeMap(new Location { Latitude = Framework.Common.Constants.HotelLatitude, Longitude = Framework.Common.Constants.HotelLongitude });
 
             Task.Factory.StartNew(async () =>
             {
@@ -122,7 +122,7 @@ namespace Hotel.iOS
                 {
                     if (UIHelpers.GetCurrentViewController() is TransferRequestViewController)
                     {
-                        ServicesProvider.AlertProvider.Show(Constants.UnableToGetCurrentLocation);
+                        ServicesProvider.AlertProvider.Show(iOSConstants.UnableToGetCurrentLocation);
                     }
                     return;
                 }
@@ -139,7 +139,7 @@ namespace Hotel.iOS
 
                     if (ServicesProvider.FirebaseClient.Instance == null)
                     {
-                        ServicesProvider.AlertProvider.Show(Constants.GeneralErrorMessage);
+                        ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
                     }
                     else
                     {
@@ -176,7 +176,7 @@ namespace Hotel.iOS
             this.BackClickObservable = Observable.FromEventPattern(
                     handler => this.BackButton.TouchUpInside += handler,
                     handler => this.BackButton.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Framework.Common.Constants.ThrottleMillisecondsSecondsDuration)))
                 .SelectMany(x => x.Take(1))
                 .Select(x => Observable.FromAsync(async () =>
                 {
@@ -320,7 +320,7 @@ namespace Hotel.iOS
 
                 this.GetCurrentLocationCts = new CancellationTokenSource();
 
-                var geolocationRequest = new GeolocationRequest(GeolocationAccuracy.Best, TimeSpan.FromMinutes(Constants.GetLocationTimeoutMinutes));
+                var geolocationRequest = new GeolocationRequest(GeolocationAccuracy.Best, TimeSpan.FromMinutes(Framework.Common.Constants.GetLocationTimeoutMinutes));
                 currentLocation = await Geolocation.GetLocationAsync(geolocationRequest, this.GetCurrentLocationCts.Token);
             }
             catch (FeatureNotSupportedException)
@@ -425,7 +425,7 @@ namespace Hotel.iOS
 
         private void Initialize()
         {
-            this.Title = Constants.TransferRequest;
+            this.Title = iOSConstants.TransferRequest;
 
             this.TransferRequestUICollectionView.RegisterClassForCell(typeof(PickUpCollectionViewCell), new NSString("PickUpCellId"));
             this.TransferRequestUICollectionView.RegisterClassForCell(typeof(DestinationCollectionViewCell), new NSString("DestinationCellId"));
@@ -484,14 +484,14 @@ namespace Hotel.iOS
                     {
                         InvokeOnMainThread(() =>
                         {
-                            ServicesProvider.AlertProvider.Show(Constants.PleaseVerifyYourReservationFirst);
+                            ServicesProvider.AlertProvider.Show(iOSConstants.PleaseVerifyYourReservationFirst);
                         });
                     }
                     else if ((await Common.HasReservationExpired()))
                     {
                         InvokeOnMainThread(() =>
                         {
-                            ServicesProvider.AlertProvider.Show(Constants.PassedServicesDates);
+                            ServicesProvider.AlertProvider.Show(iOSConstants.PassedServicesDates);
                         });
                     }
                     else
@@ -512,7 +512,7 @@ namespace Hotel.iOS
                             {
                                 InvokeOnMainThread(() =>
                                 {
-                                    ServicesProvider.AlertProvider.Show(Constants.GeneralErrorMessage);
+                                    ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
                                 });
                             }
                             else
@@ -640,7 +640,7 @@ namespace Hotel.iOS
                     {
                         this.PickUpAnnotation = new MKPointAnnotation()
                         {
-                            Title = Constants.PickUpLocation,
+                            Title = iOSConstants.PickUpLocation,
                             Coordinate = new CLLocationCoordinate2D(location.Latitude, location.Longitude)
                         };
                         MapView.AddAnnotations(this.PickUpAnnotation);
@@ -650,7 +650,7 @@ namespace Hotel.iOS
                     {
                         this.DestinationAnnotation = new MKPointAnnotation()
                         {
-                            Title = Constants.DestinationLocation,
+                            Title = iOSConstants.DestinationLocation,
                             Coordinate = new CLLocationCoordinate2D(location.Latitude, location.Longitude)
                         };
                         MapView.AddAnnotations(this.DestinationAnnotation);
@@ -664,7 +664,7 @@ namespace Hotel.iOS
             var firstCell = this.TransferRequestCheckBoxesUITableView.CellAt(NSIndexPath.FromRowSection(0, 0));
             if (firstCell != null && firstCell.Tag == 0 && firstCell is CheckBoxUITableViewCell firstCheckBoxCell)
             {
-                firstCheckBoxCell.CheckBoxLabel.Text = (this.CurrentMode == Enums.TransferRequestMode.PickUp) ? "Current Location" : Constants.IlianthosHouses;
+                firstCheckBoxCell.CheckBoxLabel.Text = (this.CurrentMode == Enums.TransferRequestMode.PickUp) ? "Current Location" : Framework.Common.Constants.HotelName;
                 if (this.CurrentMode == Enums.TransferRequestMode.PickUp)
                 {
                     firstCell.Accessory = currentLocationChecked ? UITableViewCellAccessory.Checkmark : UITableViewCellAccessory.None;
@@ -753,13 +753,13 @@ namespace Hotel.iOS
         {
             this.PickUpAnnotation = new MKPointAnnotation()
             {
-                Title = Constants.PickUpLocation,
+                Title = iOSConstants.PickUpLocation,
                 Coordinate = new CLLocationCoordinate2D(this.PickUpLocation.Latitude, this.PickUpLocation.Longitude)
             };
 
             this.DestinationAnnotation = new MKPointAnnotation()
             {
-                Title = Constants.DestinationLocation,
+                Title = iOSConstants.DestinationLocation,
                 Coordinate = new CLLocationCoordinate2D(this.DestinationLocation.Latitude, this.DestinationLocation.Longitude)
             };
 
@@ -862,7 +862,7 @@ namespace Hotel.iOS
                 {
                     Crashes.TrackError(ex);
 
-                    ServicesProvider.AlertProvider.Show(Constants.GeneralErrorMessage);
+                    ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
                 }
             });
         }
@@ -920,7 +920,7 @@ namespace Hotel.iOS
             if (!string.IsNullOrWhiteSpace(transferRequestInProgressKey))
             {
                 this.TransferRequestInProgressKey = transferRequestInProgressKey;
-                ServicesProvider.AlertProvider.Show(Constants.TransferRequestInProgressFound, new TransferRequestInProgressAlertClickListener(this));
+                ServicesProvider.AlertProvider.Show(iOSConstants.TransferRequestInProgressFound, new TransferRequestInProgressAlertClickListener(this));
             }
             else
             {
@@ -935,8 +935,8 @@ namespace Hotel.iOS
             if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
                 return;
 
-            var servicesUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == Enums.NavigationControllers.ServicesUINavigationController.ToString());
-            var targetViewController = UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(Enums.Controllers.TransferInProgressViewController.ToString());
+            var servicesUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == iOSEnums.NavigationControllers.ServicesUINavigationController.ToString());
+            var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.TransferInProgressViewController.ToString());
 
 
             if (!(targetViewController is TransferInProgressViewController transferInProgressViewController))
@@ -1178,7 +1178,7 @@ namespace Hotel.iOS
 
                 //Evaluate cost
                 var distanceInKm = Location.CalculateDistance(this.PickUpLocation, this.DestinationLocation, DistanceUnits.Kilometers);
-                this.TransferRequestCost = ((int)(distanceInKm * 3)).ToString();//Charge: 3 Euro per km
+                this.TransferRequestCost = ((int)(distanceInKm * Framework.Common.Constants.TransferCostPerKilometer)).ToString();//Charge: 3 Euro per km
 
                 //Set the texts
                 var euroSymbol = new NSString(NSData.FromString(new NSString("\\u20AC"), NSStringEncoding.UTF8), NSStringEncoding.NonLossyASCII);
@@ -1255,9 +1255,9 @@ namespace Hotel.iOS
                 }
             }
 
-            if (location.Latitude.Equals(Constants.IlianthosHousesLatitude) && location.Longitude.Equals(Constants.IlianthosHousesLongitude))
+            if (location.Latitude.Equals(Framework.Common.Constants.HotelLatitude) && location.Longitude.Equals(Framework.Common.Constants.HotelLongitude))
             {
-                finalAddress = Constants.IlianthosHouses;
+                finalAddress = Framework.Common.Constants.HotelName;
             }
 
             //Set the location text
@@ -1389,9 +1389,9 @@ namespace Hotel.iOS
 
                             RemoveAnnotationFromMap();
 
-                            SetLocationAndAddress(Constants.IlianthosHouses, new Location { Latitude = Constants.IlianthosHousesLatitude, Longitude = Constants.IlianthosHousesLongitude });
+                            SetLocationAndAddress(Framework.Common.Constants.HotelName, new Location { Latitude = Framework.Common.Constants.HotelLatitude, Longitude = Framework.Common.Constants.HotelLongitude });
 
-                            SetText(string.Empty, Constants.IlianthosHouses);
+                            SetText(string.Empty, Framework.Common.Constants.HotelName);
 
                             (MapView.Delegate as TransferRequestMapViewDelegate).EventsEnabled = false;
 
@@ -1446,14 +1446,14 @@ namespace Hotel.iOS
                             if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
                                 return;
 
-                            var servicesUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == Enums.NavigationControllers.ServicesUINavigationController.ToString());
-                            var targetViewController = UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(Enums.Controllers.PaymentViewController.ToString());
+                            var servicesUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == iOSEnums.NavigationControllers.ServicesUINavigationController.ToString());
+                            var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.PaymentViewController.ToString());
 
                             if (!(targetViewController is PaymentViewController paymentViewController))
                                 return;
 
                             paymentViewController.RequestKey = this.TransferRequest.Key;
-                            paymentViewController.RequestType = Enums.PaymentType.TransferRequests.ToString();
+                            paymentViewController.RequestType = Enums.PaymentType.TransferRequest.ToString();
                             paymentViewController.FirebaseUserToken = currentFirebaseUserToken;
                             paymentViewController.ClosePaymentAfterResponse = (!string.IsNullOrEmpty(this.TransferRequest.ScheduleTime)).ToString();
 
@@ -1577,7 +1577,7 @@ namespace Hotel.iOS
                 this.PickUpLocationClickObservable = this.PickUpLocationClickObservable ?? Observable.FromEventPattern(
                 handler => this.PickUpCell.PickUpLocationButton.TouchUpInside += handler,
                 handler => this.PickUpCell.PickUpLocationButton.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Framework.Common.Constants.ThrottleMillisecondsSecondsDuration)))
                 .SelectMany(x => x.Take(1))
                 .SubscribeOn(TaskPoolScheduler.Default)
                 .ObserveOn(SynchronizationContext.Current)
@@ -1662,7 +1662,7 @@ namespace Hotel.iOS
                 this.DestinationLocationClickObservable = this.DestinationLocationClickObservable ?? Observable.FromEventPattern(
                 handler => this.DestinationCell.DestinationLocationButton.TouchUpInside += handler,
                 handler => this.DestinationCell.DestinationLocationButton.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Framework.Common.Constants.ThrottleMillisecondsSecondsDuration)))
                 .SelectMany(x => x.Take(1))
                 .SubscribeOn(TaskPoolScheduler.Default)
                 .ObserveOn(SynchronizationContext.Current)
@@ -1748,7 +1748,7 @@ namespace Hotel.iOS
                 this.RequestTransferClickObservable = this.RequestTransferClickObservable ?? Observable.FromEventPattern(
                 handler => this.RequestTransferCell.SendTransferRequestButton.TouchUpInside += handler,
                 handler => this.RequestTransferCell.SendTransferRequestButton.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Framework.Common.Constants.ThrottleMillisecondsSecondsDuration)))
                 .SelectMany(x => x.Take(1))
                 .SubscribeOn(TaskPoolScheduler.Default)
                 .ObserveOn(SynchronizationContext.Current)
@@ -2064,7 +2064,7 @@ namespace Hotel.iOS
                     }
                     else
                     {
-                        if (annotation.GetTitle() == Constants.PickUpLocation)
+                        if (annotation.GetTitle() == iOSConstants.PickUpLocation)
                         {
                             pinView = new MKMarkerAnnotationView(annotation, mId);
                             (pinView as MKMarkerAnnotationView).MarkerTintColor = UIColor.FromCGColor(new CGColor(27, 49, 71));//rgb for PrimaryColor

@@ -109,14 +109,19 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/EventsImages/{imageName}";
 		}
 		
-		public static string GetMealImageUrl(string imageName, int quality, int width, int height)
+		public static string GetMealImageUrl(string imageName, int width, int height)
 		{
-			return $"https://{Constants.ApplicationDomain}/MealImages/{imageName}/{quality}/{width}/{height}";
+			return $"https://{Constants.ApplicationDomain}/MealImages/{imageName}/{width}/{height}";
 		}
 
-		public static string GetNotificationUrl(string notificationId)
+		public static string GetEventUrl(string notificationId)
 		{
-			return $"http://{Constants.ApplicationDomain}/Notifications/en/{notificationId}?type=json";
+			return $"http://{Constants.ApplicationDomain}/Events/{notificationId}";
+		}
+
+		public static string GetAzureNotificationHubUrl()
+		{
+			return "Endpoint=sb://rthotel.servicebus.windows.net/;SharedAccessKeyName=DefaultListenSharedAccessSignature;SharedAccessKey=2ZveGFaCSyo19jdnssibr5h4ox/reVFJ3Cy6FDmsQyo=";
 		}
 	}
 }

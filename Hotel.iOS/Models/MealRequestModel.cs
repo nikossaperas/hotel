@@ -4,7 +4,7 @@ using System.Linq;
 using Firebase.Database;
 using Foundation;
 using Hotel.iOS.Helpers;
-using static Hotel.iOS.Helpers.Enums;
+using Framework.Common;
 
 namespace Hotel.iOS.Models
 {
@@ -17,7 +17,7 @@ namespace Hotel.iOS.Models
 		public bool HaveOnRoom { get; set; }
 		public bool HaveOnRestaurant { get; set; }
 		public Dictionary<string, MealRequestBasketItem> BasketItems { get; set; }
-		public MealRequestStatus Status { get; set; }
+		public Enums.MealRequestStatus Status { get; set; }
 		public string Total { get; set; }
 		public string ReservationCode { get; set; }
 		public string Notes { get; set; }
@@ -31,7 +31,7 @@ namespace Hotel.iOS.Models
 				var newMealRequestModel = new MealRequestModel
 				{
 					Key = key,
-					Status = (MealRequestStatus)int.Parse(status),
+					Status = (Enums.MealRequestStatus)int.Parse(status),
 					Total = total
 				};
 				return newMealRequestModel;

@@ -1,14 +1,8 @@
-﻿using System.Collections.Generic;
-
-namespace Hotel.iOS.Helpers
+﻿namespace Hotel.iOS.Helpers
 {
-	public static class Constants
-	{
-		public static int ThrottleMillisecondsSecondsDuration = 1500;
-		public static int ThrottleMillisecondsSecondsCurrentLocationDuration = 1000;
-		public static List<string> PaymentKeys = new List<string> { "RequestKey", "RequestType", "FirebaseUserToken", "ClosePaymentAfterResponse" };
-		public static string Mykonos = "Mykonos";
-        public static string IlianthosHouses = "Ilianthos Houses";
+	public static class iOSConstants
+	{		
+		public static string Mykonos = "Mykonos";        
         public static string PickUpLocation = "Pick Up";
         public static string DestinationLocation = "Destination";
         public static string GeneralErrorMessage = "An error occured";
@@ -19,13 +13,6 @@ namespace Hotel.iOS.Helpers
         public static string VerifiedReservationRequired = "If you have made a reservation please fill in your reservation code and let the app send us your location for verification purposes.This is a required process if you want to use our services.";
         public static string TransferRequestInProgressFound = "You have a pending transfer request";
         public static string PleaseTryAgain = "Please try again";
-        public static int GetLocationTimeoutMinutes = 3;        
-        public static double IlianthosHousesLatitude = 37.459209;
-        public static double IlianthosHousesLongitude = 25.400639;
-        public static double MykonosCenterLatitude = 37.451182;
-        public static double MykonosCenterLongitude = 25.387066;
-        public static int ImageRetryAttempts = 3;
-        public static int AlertShowDurationSeconds = 4;
         public static string PaymentFailed = "Payment Failed";
         public static string YouWillBeNotifiedForYourUpcomingMealRequest = "You will be notified for your upcoming meal Request";
         public static string YouWillBeNotifiedForYourUpcomingRequest = "You will be notified for your upcoming transfer Request";
@@ -38,8 +25,6 @@ namespace Hotel.iOS.Helpers
         public static string ThreeDSecureinProgress = "3D Secure in progress..";
         public static string MealRequestPaymentSuccess = "The Restaurnat's stuff will prepare your order!";
         public static string ZeroRequestedServices = "No services requested.";
-
-
         public static string Rizes1TitleHtml = "Visit Rizes";
         public static string Rizes1Html = @"Rizes is a small folk museum showing how rural life in Mykonos was.Rizes is organising many activities like the follwing:";
 

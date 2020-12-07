@@ -14,6 +14,7 @@ using Android.OS;
 using Android.Views;
 using Android.Widget;
 using AndroidX.RecyclerView.Widget;
+using FFImageLoading.Helpers;
 using Firebase.Database;
 using Framework.Common;
 using Framework.Models;
@@ -32,7 +33,7 @@ using Object = Java.Lang.Object;
 
 namespace Hotel.Droid.Activities
 {
-	[Activity(ParentActivity = typeof(MainActivity), WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
+	[Activity(WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class MealRequestBasketActivity : AbstractActivity
 	{
 		private IDisposable clickObservable;
@@ -56,7 +57,7 @@ namespace Hotel.Droid.Activities
 
 		private int MealRequestNoPartnerResponseElapsedTime = default(int);
 		private CustomAlertDialog MealRequestDialog;
-		
+
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
 			base.OnCreate(savedInstanceState);
@@ -251,7 +252,7 @@ namespace Hotel.Droid.Activities
 			}
 			else
 			{
-				UIHelper.ShowSnackBar(this,GetString(Resource.String.general_error), Snackbar.LengthShort);
+				UIHelper.ShowSnackBar(this, GetString(Resource.String.general_error), Snackbar.LengthShort);
 			}
 
 			//Send Notification to Meal Request Partner
@@ -430,13 +431,13 @@ namespace Hotel.Droid.Activities
 				string currentFirebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
 
 				Intent paymentActivityIntent = new Intent(Application.Context, typeof(StripePaymentActivity));
-
 				paymentActivityIntent.PutExtra("RequestKey", this.MealRequest.Key);
-				paymentActivityIntent.PutExtra("RequestType", Enums.PaymentType.MealRequests.ToString());
+				paymentActivityIntent.PutExtra("RequestType", Enums.PaymentType.MealRequest);
 				paymentActivityIntent.PutExtra("FirebaseUserToken", currentFirebaseUserToken);
 				paymentActivityIntent.PutExtra("PaymentAmount", this.MealRequest.Total);
 				paymentActivityIntent.PutExtra("ClosePaymentAfterResponse", false.ToString());
-				this.StartActivity(paymentActivityIntent);
+
+				StartActivity(paymentActivityIntent);
 			}
 			else if (action == Enums.MealRequestStatus.UserCanceled)
 			{

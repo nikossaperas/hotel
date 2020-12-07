@@ -1,5 +1,6 @@
 ﻿using System;
 using CoreLocation;
+using Framework.Common;
 using Hotel.iOS.Helpers;
 using MapKit;
 using UIKit;
@@ -69,14 +70,14 @@ namespace Hotel.iOS
 	        {
 		        MapType = MKMapType.Standard, ZoomEnabled = true, ScrollEnabled = true, ShowsUserLocation = false
 	        };
-	        _mapView.SetRegion(new MKCoordinateRegion(new CLLocationCoordinate2D { Latitude = Constants.IlianthosHousesLatitude, Longitude = Constants.IlianthosHousesLongitude }, new MKCoordinateSpan(0.1, 0.1)), animated: false);
+	        _mapView.SetRegion(new MKCoordinateRegion(new CLLocationCoordinate2D { Latitude = Constants.HotelLatitude, Longitude = Constants.HotelLongitude }, new MKCoordinateSpan(0.1, 0.1)), animated: false);
 			_mapView.Delegate = new MapPinDelegate();
 
 			// add an annotation
 			_mapView.AddAnnotations(new MKPointAnnotation()
 	        {
-		        Title = Constants.IlianthosHouses,
-		        Coordinate = new CLLocationCoordinate2D(Constants.IlianthosHousesLatitude, Constants.IlianthosHousesLongitude)
+		        Title = Constants.HotelName,
+		        Coordinate = new CLLocationCoordinate2D(Constants.HotelLatitude, Constants.HotelLongitude)
 	        });
 
 			View = _mapView;

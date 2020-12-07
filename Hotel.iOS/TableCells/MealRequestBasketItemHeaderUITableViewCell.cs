@@ -1,4 +1,5 @@
 ﻿using System;
+using Hotel.iOS.Interfaces;
 
 namespace Hotel.iOS
 {

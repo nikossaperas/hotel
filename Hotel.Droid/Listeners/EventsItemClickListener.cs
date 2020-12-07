@@ -19,14 +19,14 @@ namespace Hotel.Droid.Listeners
 	public class EventsItemClickListener : Java.Lang.Object, View.IOnClickListener
 	{
 		private WeakReference<RecyclerView> notificationsRecycler;
-		private WeakReference<FragmentActivity> weakFragmentActivity;
+		private WeakReference<Activity> weakFragmentActivity;
 
 		private Subject<string> clickSubject = new Subject<string>();
 
-		public EventsItemClickListener(RecyclerView recycler, FragmentActivity activity)
+		public EventsItemClickListener(RecyclerView recycler, Activity activity)
 		{
 			this.notificationsRecycler = new WeakReference<RecyclerView>(recycler);
-			this.weakFragmentActivity = new WeakReference<FragmentActivity>(activity);
+			this.weakFragmentActivity = new WeakReference<Activity>(activity);
 
 			this.clickSubject
 				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
@@ -35,7 +35,7 @@ namespace Hotel.Droid.Listeners
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (obj) =>
 				{
-					weakFragmentActivity.TryGetTarget(out FragmentActivity mainActivity);
+					weakFragmentActivity.TryGetTarget(out Activity mainActivity);
 					if (mainActivity != null)
 					{
 						string notificationId = obj as string;
@@ -50,7 +50,7 @@ namespace Hotel.Droid.Listeners
 		public void OnClick(View v)
 		{
 			notificationsRecycler.TryGetTarget(out RecyclerView recycler);
-			weakFragmentActivity.TryGetTarget(out FragmentActivity activity);
+			weakFragmentActivity.TryGetTarget(out Activity activity);
 
 			if (recycler != null && activity != null)
 			{

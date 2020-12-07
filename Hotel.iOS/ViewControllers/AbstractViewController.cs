@@ -7,6 +7,8 @@ using Xamarin.Essentials;
 using System.Threading;
 using Hotel.iOS.Helpers;
 using Hotel.iOS.Models;
+using Hotel.iOS.Interfaces;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -30,7 +32,7 @@ namespace Hotel.iOS
         
         private void Initialize()
         {
-            this._connectivityAlertController = this._connectivityAlertController ?? UIAlertController.Create(Constants.IlianthosHouses, string.Empty, UIAlertControllerStyle.ActionSheet);
+            this._connectivityAlertController = this._connectivityAlertController ?? UIAlertController.Create(Constants.HotelName, string.Empty, UIAlertControllerStyle.ActionSheet);
             this._timerSubject = this._timerSubject ?? new Subject<object>();
         }
 
@@ -136,7 +138,7 @@ namespace Hotel.iOS
 
                     var currentNavigationController = UIHelpers.GetCurrentNavigationController();
 
-                    var targetViewController = UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(Enums.Controllers.EventViewController.ToString());
+                    var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.EventViewController.ToString());
 
                     if (!(targetViewController is EventViewController eventViewController))
                         return;
@@ -161,7 +163,7 @@ namespace Hotel.iOS
 
                     var currentNavigationController = UIHelpers.GetCurrentNavigationController();
 
-                    var targetViewController = UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(Enums.Controllers.WhetherNotificationUIViewController.ToString());
+                    var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.WhetherNotificationUIViewController.ToString());
 
                     if (!(targetViewController is WhetherNotificationUIViewController weatherNotificationViewController))
                         return;

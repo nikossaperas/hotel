@@ -5,6 +5,8 @@ using System.Threading;
 using Airbnb.Lottie;
 using Hotel.iOS.Helpers;
 using UIKit;
+using Hotel.iOS.Interfaces;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -23,7 +25,7 @@ namespace Hotel.iOS
 
         public static CustomAlertViewController Create()
         {
-            if (!(UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(Enums.Controllers.CustomAlertViewController.ToString()) is CustomAlertViewController customAlertViewController))
+            if (!(UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.CustomAlertViewController.ToString()) is CustomAlertViewController customAlertViewController))
                 return null;
 
             customAlertViewController.ModalPresentationStyle = UIModalPresentationStyle.OverCurrentContext;

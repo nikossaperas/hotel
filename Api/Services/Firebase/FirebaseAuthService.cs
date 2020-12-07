@@ -37,7 +37,7 @@ namespace Api.Services.Firebase
 			}
 
 			GoogleCredential credential = GoogleCredential.FromJson(jsonContent).CreateScoped(new string[]
-			{"https://www.googleapis.com/auth/firebase.database","https://www.googleapis.com/auth/userinfo.email" });
+			{"https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email" });
 
 			FirebaseApp.Create(new AppOptions()
 			{

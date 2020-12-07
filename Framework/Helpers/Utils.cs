@@ -1,8 +1,14 @@
 ﻿using Framework.Interfaces;
 using System;
+using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Threading;
+using System.Threading.Tasks;
 using Framework.Common;
-
+using System.Reflection;
 
 namespace Framework.Helpers
 {
@@ -65,10 +71,12 @@ namespace Framework.Helpers
 		{
 			return baseString + "s";
 		}
+
 		public static string GetFirebaseMealMenuVersionCollectionPath()
 		{
 			return $"https://{Constants.FirebaseApplicationName}/MealMenu.json?access_token=";
 		}
+
 		public static string GetFirebaseCollectionName<T>() where T : IRequestModel
 		{
 			return typeof(T).Name.Replace("Model", "").Trim() + "s";
@@ -107,6 +115,7 @@ namespace Framework.Helpers
 		{
 			return (decimal.Parse(money, new NumberFormatInfo() { NumberDecimalSeparator = ".", NumberDecimalDigits = 2 })).ToString("N", CultureInfo.InvariantCulture);
 		}
+
 		public static string MoneyDecimalToString(decimal money)
 		{
 			return money.ToString("N", CultureInfo.InvariantCulture);
@@ -142,14 +151,73 @@ namespace Framework.Helpers
 			}
 		}
 
-		public static bool IsRoomService(string service)
+		public static async Task<bool> Get(string url,Dictionary<string, string> headers = null, int minutesTimeout = 5)
 		{
-			return Enum.TryParse(service, out Enums.RoomServices _);
-		}
+			try
+			{
+				bool success;
 
-		public static bool IsHotelService(string service)
-		{
-			return Enum.TryParse(service, out Enums.HotelServices _);
+				using (HttpClient client = new HttpClient())
+				{
+					client.Timeout = TimeSpan.FromMinutes(minutesTimeout);
+
+					if (headers != null && headers.Any())
+					{
+						foreach (KeyValuePair<string, string> header in headers)
+						{
+							client.DefaultRequestHeaders.Add(header.Key, header.Value);
+						}
+					}
+
+					using (HttpResponseMessage response = await client.GetAsync(url, CancellationToken.None))
+					{
+						success = response.StatusCode == HttpStatusCode.OK;
+					}
+				}
+
+				return success;
+			}
+			catch (Exception ex) when (ex is System.OperationCanceledException)
+			{
+
+			}
+			catch (Exception ex) when (ex is WebException exception && exception.Status == WebExceptionStatus.RequestCanceled)
+			{
+
+			}
+			catch (Exception ex)
+			{
+				throw ex;
+			}
+			return default;
 		}
 	}
+
+	#region Enum Helpers
+	[AttributeUsage(AttributeTargets.Field, AllowMultiple = false, Inherited = true)]
+	public class EnumAttribute : Attribute
+	{
+		public EnumAttribute()
+		{
+		}
+	}
+
+	public class DisplayText : EnumAttribute
+	{
+		public string Value { get; set; }
+	}
+
+	public static class EnumExtension
+	{
+		public static string GetDisplayText(this Enum value)
+		{
+			Type type = value.GetType();
+			FieldInfo fieldInfo = type.GetField(value.ToString());
+			EnumAttribute[] atts = (EnumAttribute[])fieldInfo.GetCustomAttributes(typeof(EnumAttribute), false);
+			return atts.Length > 0 ? (atts[0] as DisplayText)?.Value : value.ToString();
+		}
+	}
+
+	#endregion
+
 }

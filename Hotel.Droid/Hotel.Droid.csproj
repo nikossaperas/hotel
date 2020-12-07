@@ -164,6 +164,7 @@
     <Compile Include="Helpers\GoogleMapsObjects.cs" />
     <Compile Include="Helpers\HotelHttpClient.cs" />
     <Compile Include="Helpers\HotelWebViewClient.cs" />
+    <Compile Include="Services\HotelFirebaseMessagingService.cs" />
     <Compile Include="Services\ImagesKeysHolder.cs" />
     <Compile Include="Helpers\MarginItemDecoration.cs" />
     <Compile Include="Services\MealRequestBasket.cs" />

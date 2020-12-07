@@ -5,12 +5,13 @@ using System.Linq;
 using UIKit;
 using Hotel.iOS.Helpers;
 using Hotel.iOS.Models;
+using Hotel.iOS.Interfaces;
 
 namespace Hotel.iOS
 {
     public partial class HouseViewController : AbstractViewController
     {
-        public Enums.Houses House { get; set; }
+        public iOSEnums.Houses House { get; set; }
                
 
         public HouseViewController(IntPtr handle) : base(handle)
@@ -25,13 +26,13 @@ namespace Hotel.iOS
 
         private void Initialize()
         {
-            var houseModels = ServicesProvider.StaticDataHolder.GetStaticObject(Enums.StaticObjectsKeys.HouseModels.ToString()) as List<House>;
+            var houseModels = ServicesProvider.StaticDataHolder.GetStaticObject(iOSEnums.StaticObjectsKeys.HouseModels.ToString()) as List<House>;
             var houseModel = houseModels?.FirstOrDefault(model => model.Name == this.House.ToString());
 
             if (houseModel == null)
                 return;                       
 
-            Enum.TryParse(houseModel.Name, out Enums.Houses house);
+            Enum.TryParse(houseModel.Name, out iOSEnums.Houses house);
             this.Title = UIHelpers.GetHouseTitle(house);
                         
             this.HouseUITableView.Source = new HouseTableViewSource(houseModel);

@@ -1,10 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Net;
-using System.Net.Http;
-using System.Threading;
-using System.Threading.Tasks;
 using Android.OS;
 using Android.Text;
 using Android.Content;
@@ -35,56 +31,7 @@ namespace Hotel.Droid.Helpers
 			}
 		}
 #pragma warning restore CS0618 // Type or member is obsolete
-
-		public static async Task<string> GetJson(string url, CancellationToken cancellationToken, Dictionary<string, string> headers = null, int minutesTimeout = 5)
-		{
-			try
-			{
-				string jsonStringResult;
-
-				using (HttpClient client = new HttpClient())
-				{
-					client.Timeout = TimeSpan.FromMinutes(minutesTimeout);
-
-					if (headers != null && headers.Any())
-					{
-						foreach (KeyValuePair<string, string> header in headers)
-						{
-							client.DefaultRequestHeaders.Add(header.Key, header.Value);
-						}
-					}
-
-					cancellationToken.ThrowIfCancellationRequested();
-
-					using (HttpResponseMessage response = await client.GetAsync(url, cancellationToken))
-					{
-						jsonStringResult = await response.Content.ReadAsStringAsync().WithCancellation(cancellationToken);
-					}
-				}
-
-				return jsonStringResult;
-			}
-			catch (Exception ex) when (ex is System.OperationCanceledException)
-			{
-
-			}
-			catch (Exception ex) when (ex is WebException exception && exception.Status == WebExceptionStatus.RequestCanceled)
-			{
-
-			}
-			catch (Exception ex)
-			{
-				Crashes.TrackError(ex);
-			}
-			return default;
-		}
-
-		public static Task<T> WithCancellation<T>(this Task<T> task, CancellationToken cancellationToken)
-		{
-			return task.IsCompleted
-				? task : task.ContinueWith(completedTask => completedTask.GetAwaiter().GetResult(), cancellationToken, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
-		}
-
+		
 		public static string GetHouseName(string pagename)
 		{
 			Enum.TryParse(pagename, out DroidPages page);

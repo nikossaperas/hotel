@@ -14,6 +14,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using TTGSnackBar;
 using UIKit;
+using Hotel.iOS.Interfaces;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -171,7 +173,7 @@ namespace Hotel.iOS
                                 {
                                     this.MealRequestUIActivityIndicator.StopAnimating();
                                     this.MealRequestUILabel.Hidden = true;
-                                    ServicesProvider.AlertProvider.Show(Constants.GeneralErrorMessage);
+                                    ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
                                 }
                             });
                         }
@@ -214,9 +216,9 @@ namespace Hotel.iOS
 
                         //Goto MealRequestBasketiewController
                         var currentNavigationController = UIHelpers.GetCurrentNavigationController();
-                        if (currentNavigationController.Title == Enums.NavigationControllers.ServicesUINavigationController.ToString())
+                        if (currentNavigationController.Title == iOSEnums.NavigationControllers.ServicesUINavigationController.ToString())
                         {
-                            var targetViewController = UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(Enums.Controllers.MealRequestBasketViewController.ToString());
+                            var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.MealRequestBasketViewController.ToString());
                                                                                    
                             (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
                         }
@@ -233,9 +235,9 @@ namespace Hotel.iOS
             {
                 //Goto MealMenuItemViewController
                 var currentNavigationController = UIHelpers.GetCurrentNavigationController();
-                if (currentNavigationController.Title == Enums.NavigationControllers.ServicesUINavigationController.ToString())
+                if (currentNavigationController.Title == iOSEnums.NavigationControllers.ServicesUINavigationController.ToString())
                 {
-                    var targetViewController = UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(Enums.Controllers.MealRequestItemViewController.ToString());
+                    var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.MealRequestItemViewController.ToString());
 
                     if (!(targetViewController is MealRequestItemViewController mealRequestItemViewController))
                         return;

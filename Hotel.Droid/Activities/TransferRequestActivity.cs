@@ -48,7 +48,7 @@ using Locale = Java.Util.Locale;
 
 namespace Hotel.Droid.Activities
 {
-	[Activity(WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
+	[Activity(WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class TransferRequestActivity : AbstractActivity, ICurrentLocationListener, IOnMapReadyCallback
 	{
 		private GoogleMap mMap;
@@ -845,6 +845,9 @@ namespace Hotel.Droid.Activities
 			}
 			else if (currentMode == Enums.TransferRequestMode.RequestTransfer)
 			{
+				if (decimal.Parse(this.transferRequestCost) == 0)
+					return;
+
 				if (!(await ServicesProvider.Account.ValidReservation()))
 				{
 					this.transferRequestDialog?.Dismiss();
@@ -1089,7 +1092,7 @@ namespace Hotel.Droid.Activities
 				Intent paymentActivityIntent = new Intent(Application.Context, typeof(StripePaymentActivity));
 
 				paymentActivityIntent.PutExtra("RequestKey", this.transferRequest.Key);
-				paymentActivityIntent.PutExtra("RequestType", Enums.PaymentType.TransferRequests.ToString());
+				paymentActivityIntent.PutExtra("RequestType", Enums.PaymentType.TransferRequest);
 				paymentActivityIntent.PutExtra("FirebaseUserToken", currentFirebaseUserToken);
 				paymentActivityIntent.PutExtra("ClosePaymentAfterResponse", (!string.IsNullOrEmpty(this.transferRequest.ScheduleTime)).ToString());
 

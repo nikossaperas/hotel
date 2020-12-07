@@ -5,8 +5,6 @@ using Microsoft.AppCenter.Analytics;
 using Microsoft.AppCenter.Crashes;
 using Microsoft.AppCenter;
 using Hotel.iOS.Helpers;
-using Unity;
-using Unity.Lifetime;
 using FFImageLoading;
 using FFImageLoading.Config;
 using System.Net.Http;
@@ -16,6 +14,8 @@ using WindowsAzure.Messaging;
 using UserNotifications;
 using TTGSnackBar;
 using Hotel.iOS.Models;
+using Hotel.iOS.Services;
+using Hotel.iOS.Interfaces;
 
 namespace Hotel.iOS
 {
@@ -44,25 +44,7 @@ namespace Hotel.iOS
 
             SetUpInstallationId();
 
-            DependencyFactory.Container.RegisterType<IStaticDataHolder>(new SingletonLifetimeManager());
-            DependencyFactory.Container.RegisterType<IStaticDataHolder, StaticDataHolder>(new SingletonLifetimeManager());
-            DependencyFactory.Container.RegisterInstance(new StaticDataHolder());
-
-            DependencyFactory.Container.RegisterType<IFirebaseClient>(new SingletonLifetimeManager());
-            DependencyFactory.Container.RegisterType<IFirebaseClient, FirebaseClient>(new SingletonLifetimeManager());
-            DependencyFactory.Container.RegisterInstance(new FirebaseClient());
-
-            DependencyFactory.Container.RegisterType<IAlertProvider>(new SingletonLifetimeManager());
-            DependencyFactory.Container.RegisterType<IAlertProvider, AlertProvider>(new SingletonLifetimeManager());
-            DependencyFactory.Container.RegisterInstance(new AlertProvider());
-
-            DependencyFactory.Container.RegisterType<IServicesClient>(new SingletonLifetimeManager());
-            DependencyFactory.Container.RegisterType<IServicesClient, ServicesClient>(new SingletonLifetimeManager());
-            DependencyFactory.Container.RegisterInstance(new ServicesClient());
-
-            DependencyFactory.Container.RegisterType<IMealRequestBasket>(new SingletonLifetimeManager());
-            DependencyFactory.Container.RegisterType<IMealRequestBasket, MealRequestBasket>(new SingletonLifetimeManager());
-            DependencyFactory.Container.RegisterInstance(new MealRequestBasket());
+            DependencyFactory.Initialize();
 
             ImageService.Instance.Initialize(new Configuration
             {
@@ -363,7 +345,7 @@ namespace Hotel.iOS
                 }
                 else
                 {
-                    ServicesProvider.AlertProvider.Show(Constants.YouHaveATransferRequestInProgress);
+                    ServicesProvider.AlertProvider.Show(iOSConstants.YouHaveATransferRequestInProgress);
                 }
             });
         }

@@ -45,12 +45,12 @@ namespace Hotel.iOS
 			this._getHouseModelsCts?.Dispose();
 			this._getHouseModelsCts = new CancellationTokenSource();
 
-			_ = Task.Factory.StartNew(async () =>
+			Task.Run(async () =>
 	        {
 		        var jsonResult = await Utils.GetJson(UIHelpers.GetHouseModelsUrl(), this._getHouseModelsCts.Token,minutesTimeout:2);
 		        if (!string.IsNullOrEmpty(jsonResult))
 		        {
-			        ServicesProvider.StaticDataHolder.AddStaticObject(Enums.StaticObjectsKeys.HouseModels.ToString(), Newtonsoft.Json.JsonConvert.DeserializeObject<List<House>>(jsonResult));
+			        ServicesProvider.StaticDataHolder.AddStaticObject(iOSEnums.StaticObjectsKeys.HouseModels.ToString(), Newtonsoft.Json.JsonConvert.DeserializeObject<List<House>>(jsonResult));
 
 			        InvokeOnMainThread(() =>
 			        {
@@ -68,7 +68,7 @@ namespace Hotel.iOS
 				        StartUpActivityIndicator.StopAnimating();
 				        StartUpActivityIndicator.Hidden = true;
 				        StartUpLabel.Hidden = false;
-				        StartUpLabel.Text = cancelationRequested?"":Constants.GeneralErrorMessage;
+				        StartUpLabel.Text = cancelationRequested?"": iOSConstants.GeneralErrorMessage;
 			        });
 		        }
 	        });
@@ -81,7 +81,7 @@ namespace Hotel.iOS
 
         private void GoToMainController()
         {
-            MainController mainController = UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(Enums.Controllers.MainController.ToString()) as MainController;
+            MainController mainController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.MainController.ToString()) as MainController;
             if(UIApplication.SharedApplication.Delegate is AppDelegate appDelegate)
                appDelegate.Window.RootViewController = mainController;
         }

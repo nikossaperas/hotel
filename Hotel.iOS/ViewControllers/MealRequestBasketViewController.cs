@@ -1,6 +1,7 @@
 ﻿using Firebase.Database;
 using Foundation;
 using Hotel.iOS.Helpers;
+using Hotel.iOS.Interfaces;
 using Hotel.iOS.Models;
 using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
@@ -14,6 +15,7 @@ using System.Threading.Tasks;
 using TTGSnackBar;
 using UIKit;
 using Xamarin.Essentials;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -140,7 +142,7 @@ namespace Hotel.iOS
                 InvokeOnMainThread(() =>
                 {
                     MealRequestButtonStopLoading();
-                    ServicesProvider.AlertProvider.Show(Constants.PleaseVerifyYourReservationFirst);
+                    ServicesProvider.AlertProvider.Show(iOSConstants.PleaseVerifyYourReservationFirst);
                 });
             }
             else if ((await Common.HasReservationExpired()))
@@ -148,7 +150,7 @@ namespace Hotel.iOS
                 InvokeOnMainThread(() =>
                 {
                     MealRequestButtonStopLoading();
-                    ServicesProvider.AlertProvider.Show(Constants.PassedServicesDates);
+                    ServicesProvider.AlertProvider.Show(iOSConstants.PassedServicesDates);
                 });
             }
             else
@@ -174,7 +176,7 @@ namespace Hotel.iOS
                         InvokeOnMainThread(() =>
                         {
                             MealRequestButtonStopLoading();
-                            ServicesProvider.AlertProvider.Show(Constants.GeneralErrorMessage);
+                            ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
                         });
                     }
                     else
@@ -213,7 +215,7 @@ namespace Hotel.iOS
             {
                 InvokeOnMainThread(() =>
                 {
-                    ServicesProvider.AlertProvider.Show(Constants.GeneralErrorMessage);
+                    ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
                 });
                 return false;
             }
@@ -291,7 +293,7 @@ namespace Hotel.iOS
             {
                 Crashes.TrackError(ex);
                 MealRequestButtonStopLoading();
-                ServicesProvider.AlertProvider.Show(Constants.GeneralErrorMessage);
+                ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
             }
         }
 
@@ -490,14 +492,14 @@ namespace Hotel.iOS
                             if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
                                 return;
 
-                            var servicesUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == Enums.NavigationControllers.ServicesUINavigationController.ToString());
-                            var targetViewController = UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController(Enums.Controllers.PaymentViewController.ToString());
+                            var servicesUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == iOSEnums.NavigationControllers.ServicesUINavigationController.ToString());
+                            var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.PaymentViewController.ToString());
 
                             if (!(targetViewController is PaymentViewController paymentViewController))
                                 return;
 
                             paymentViewController.RequestKey = this.MealRequest.Key;
-                            paymentViewController.RequestType = Enums.PaymentType.MealRequests.ToString();
+                            paymentViewController.RequestType = Enums.PaymentType.MealRequest.ToString();
                             paymentViewController.FirebaseUserToken = currentFirebaseUserToken;
                             paymentViewController.ClosePaymentAfterResponse = (false).ToString();
 

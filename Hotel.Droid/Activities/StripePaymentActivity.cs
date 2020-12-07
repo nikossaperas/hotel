@@ -37,7 +37,7 @@ using Hotel.Droid.Services;
 
 namespace Hotel.Droid.Activities
 {
-	[Activity(ParentActivity = typeof(MainActivity), WindowSoftInputMode = SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
+	[Activity(WindowSoftInputMode = SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class StripePaymentActivity : AbstractActivity
 	{
 		private DatabaseReference firebaseStatusDatabaseReference;
@@ -76,7 +76,7 @@ namespace Hotel.Droid.Activities
 			{
 				string value = this.Intent?.GetStringExtra(key);
 
-				if (string.IsNullOrEmpty(value))
+				if (!string.IsNullOrEmpty(value))
 					values.Add(key, value);
 			});
 
@@ -301,15 +301,9 @@ namespace Hotel.Droid.Activities
 
 				string installationId = (await AppCenter.GetInstallIdAsync()).ToString();
 
-				string jsonResult = await DroidUtils.GetJson(Urls.GetSubmitPaymentUrl(requestKey, requestType, installationId, paymentId), CancellationToken.None, headers);
-				if (string.IsNullOrWhiteSpace(jsonResult))
-					return false;
-
-				if (bool.TryParse(jsonResult, out bool result))
-				{
-					return result;
-				}
-				return false;
+				bool result = await Utils.Get(Urls.GetSubmitPaymentUrl(requestKey, requestType, installationId, paymentId), headers);
+				
+				return result;
 			}
 			catch (Exception ex)
 			{
@@ -352,10 +346,10 @@ namespace Hotel.Droid.Activities
 			this.requestType = values["RequestType"];
 			this.closePaymentAfterResponse = bool.Parse(values["ClosePaymentAfterResponse"]);
 
-			GetRequestFromFirebase(requestType);
+			GetRequestFromFirebase(this.requestType);
 		}
 
-		private void GetRequestFromFirebase(string request)
+		private void GetRequestFromFirebase(string requestType)
 		{
 			if (firebaseGetItemEventListener != null)
 			{
@@ -365,19 +359,19 @@ namespace Hotel.Droid.Activities
 			if (firebaseGetItemQuery == null)
 			{
 				firebaseGetItemQuery = ServicesProvider.FirebaseClient.Instance
-					.GetReference(request)
+					.GetReference(Utils.ToPlural(requestType))
 					.Child(this.requestKey);
 			}
 
-			if (request == Utils.GetCollectionName(Enums.HotelServices.Transfer))
+			if (requestType == Enums.PaymentType.TransferRequest)
 			{
 				firebaseGetItemEventListener = new FirebaseTransferRequestGetItemEventListener(this);
 			}
-			else if (request == Utils.GetCollectionName(Enums.RoomServices.Meal))
+			else if (requestType == Enums.PaymentType.MealRequest)
 			{
 				firebaseGetItemEventListener = new FirebaseMealRequestGetItemEventListener(this);
 			}
-
+			
 			firebaseGetItemQuery.AddListenerForSingleValueEvent(firebaseGetItemEventListener);
 		}
 
@@ -587,7 +581,7 @@ namespace Hotel.Droid.Activities
 			}
 			else
 			{
-				if (requestType == Enums.PaymentType.MealRequests.ToString())
+				if (requestType == Enums.PaymentType.MealRequest)
 				{
 					ServicesProvider.MealRequestBasket.ClearBasket();
 					Finish();

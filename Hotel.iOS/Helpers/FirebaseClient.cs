@@ -4,23 +4,11 @@ using Firebase.Auth;
 using Firebase.Database;
 using Microsoft.AppCenter.Crashes;
 using Xamarin.Essentials;
+using Hotel.iOS.Interfaces;
 
 namespace Hotel.iOS.Helpers
 {
-    public interface IFirebaseClient
-    {
-        User User { get; set; }
-
-        Database Instance { get; set; }
-
-        Auth AuthInstance { get; set; }
-
-        Task Authorize();
-
-        void Unauthorize();
-
-        Task<string> GetIdToken();
-    }
+    
 
     public class FirebaseClient : IFirebaseClient
     {

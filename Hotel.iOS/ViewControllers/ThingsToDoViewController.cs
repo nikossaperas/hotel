@@ -6,6 +6,8 @@ using System.Linq;
 using System.Reactive.Linq;
 using System.Reactive.Concurrency;
 using System.Threading;
+using Hotel.iOS.Interfaces;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -40,7 +42,7 @@ namespace Hotel.iOS
 
         private void Initialize()
         {
-            this.PageViewController = UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController("PageViewController") as UIPageViewController;
+            this.PageViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController("PageViewController") as UIPageViewController;
             //Setting the default background color to the page controller view
             this.PageViewController.View.BackgroundColor = UIColor.FromCGColor(new CoreGraphics.CGColor(255, 255, 245));
             this.PageViewController.DataSource = new PageViewControllerDataSource(this, Enum.GetValues(typeof(Enums.ThingsToDo)).Cast<Enums.ThingsToDo>().ToList());
@@ -176,7 +178,7 @@ namespace Hotel.iOS
 
         public UIViewController ViewControllerAtIndex(int index)
         {
-            var thingsToDoItemViewController = UIStoryboard.FromName(Enums.Storyboards.Main.ToString(), null).InstantiateViewController("ThingsToDoItemViewController") as ThingsToDoItemViewController;
+            var thingsToDoItemViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController("ThingsToDoItemViewController") as ThingsToDoItemViewController;
             thingsToDoItemViewController.ThingsToDoItem = Enum.GetValues(typeof(Enums.ThingsToDo)).Cast<Enums.ThingsToDo>().ToList().ElementAt(index);
             return thingsToDoItemViewController;
         }

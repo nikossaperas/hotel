@@ -9,12 +9,14 @@ using Xamarin.Essentials;
 using System.Collections.Concurrent;
 using System.Linq;
 using UIKit;
+using Hotel.iOS.Interfaces;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
     public partial class RequestedSevicesViewController : UIViewController, IAccountViewController
     {
-        public Enums.Account AccountItem { get; set; }
+        public iOSEnums.Account AccountItem { get; set; }
         private ConcurrentDictionary<Type, List<IRequestModel>> RequestedServicesByTypeDictionary;
         private ConcurrentDictionary<Type, DatabaseQuery> QueriesTypeDictionary;
         private List<IRequestModel> RequestedServices;
@@ -76,7 +78,7 @@ namespace Hotel.iOS
                 {
                     MainThread.BeginInvokeOnMainThread(() => {
                         this.RequestedServiceItemsUILabel.Hidden = false;
-                        this.RequestedServiceItemsUILabel.Text = Constants.PleaseVerifyYourReservationFirst;
+                        this.RequestedServiceItemsUILabel.Text = iOSConstants.PleaseVerifyYourReservationFirst;
                         this.RequestedServicesUITableView.Hidden = true;
                     });                   
                 }
@@ -87,7 +89,7 @@ namespace Hotel.iOS
                     {
                         MainThread.BeginInvokeOnMainThread(() =>
                         {
-                            ServicesProvider.AlertProvider.Show(Constants.GeneralErrorMessage);
+                            ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
                         });
                     }
                     else
@@ -156,7 +158,7 @@ namespace Hotel.iOS
                 else
                 {
                     this.RequestedServiceItemsUILabel.Hidden = false;
-                    this.RequestedServiceItemsUILabel.Text = Constants.ZeroRequestedServices;
+                    this.RequestedServiceItemsUILabel.Text = iOSConstants.ZeroRequestedServices;
                     this.RequestedServicesUITableView.Hidden = true;
                 }
             }               
