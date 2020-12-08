@@ -74,10 +74,14 @@ namespace Api.Services.PMS
 
 				if (readResponse.OTA_ResRetrieveRS.Items != null && readResponse.OTA_ResRetrieveRS.Items.Length > 0)
 				{
+					string reservationId = null;
+
 					foreach (var item in readResponse.OTA_ResRetrieveRS.Items)
 					{
 						if (item is HotelReservationType hotelReservation)
 						{
+							reservationId = hotelReservation.UniqueID.FirstOrDefault()?.ID_Context;
+
 							DateTime reservationCheckInDate = default(DateTime);
 							DateTime reservationCheckOutDate = default(DateTime);
 							string reservationEmail;
@@ -106,11 +110,16 @@ namespace Api.Services.PMS
 							{
 								foreach (string roomId in roomIds)
 								{
-									Reservation newReservation = new Reservation();
-									newReservation.CheckInDate = reservationCheckInDate;
-									newReservation.CheckOutDate = reservationCheckOutDate;
-									newReservation.RoomNumber = roomId;
-									newReservation.EMail = reservationEmail;
+									Reservation newReservation = new Reservation
+									{
+										CheckInDate = reservationCheckInDate,
+										CheckOutDate = reservationCheckOutDate,
+										RoomNumber = roomId,
+										EMail = reservationEmail
+									};
+
+									//TODO:Generate the NewReservationId from the KeyGeneratorService, replace the last chars from the reservationId variable and then add dashes to create the final reseravtion code
+									//newReservation.ReservationCode = 
 
 									reservationRequests.Add(newReservation);
 								}
