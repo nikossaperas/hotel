@@ -51,7 +51,7 @@ namespace Api.Filters
 						}
 						break;
 					}
-					case Enums.Role.Partner:
+					case Enums.Role.PartnersAdministrator:
 					{
 						string partnerToken = headerDictionary["PartnerToken"];
 						if (string.IsNullOrEmpty(partnerToken) || WebUtility.UrlDecode(partnerToken) != ApiConfiguration.Settings.ApiSettings.PartnerToken)

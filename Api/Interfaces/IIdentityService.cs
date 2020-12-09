@@ -23,5 +23,9 @@ namespace Api.Interfaces
 		bool VerifyLogIn(string logInId);
 
 		Task<List<IdentityUser>> GetPartners();
+
+		Task<IdentityUser> GetUser(string email);
+
+		Task<string> GetRoleForUser(IdentityUser user);
 	}
 }

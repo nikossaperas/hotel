@@ -217,12 +217,12 @@ namespace Hotel.Droid.Fragments
 				Xamarin.Essentials.MainThread.InvokeOnMainThreadAsync(async () =>
 				{
 					if (HotelApplication.Instance.Role == Enums.Role.Driver.ToString() ||
-						HotelApplication.Instance.Role == Enums.Role.Administrator.ToString())
+						HotelApplication.Instance.Role == Enums.Role.PartnersAdministrator.ToString())
 					{
 						await GotToTransferRequestsMonitorActivity();
 					}
 					else if (HotelApplication.Instance.Role == Enums.Role.Chef.ToString() ||
-							 HotelApplication.Instance.Role == Enums.Role.Administrator.ToString())
+							 HotelApplication.Instance.Role == Enums.Role.PartnersAdministrator.ToString())
 					{
 						await GoToMealRequestMonitorActivity();
 					}
@@ -834,7 +834,7 @@ namespace Hotel.Droid.Fragments
 		{
 			await AuthFireBaseIfRequired();
 
-			if (HotelApplication.Instance.Role == Enums.Role.Administrator.ToString())
+			if (HotelApplication.Instance.Role == Enums.Role.PartnersAdministrator.ToString())
 			{
 				Intent basicServiceRequestMonitorActivityIntent = new Intent(Application.Context, typeof(BasicServiceRequestMonitorActivity));
 				basicServiceRequestMonitorActivityIntent.PutExtra("ServiceName", service);
@@ -850,7 +850,7 @@ namespace Hotel.Droid.Fragments
 		{
 			await AuthFireBaseIfRequired();
 
-			if (HotelApplication.Instance.Role == Enums.Role.Driver.ToString() || HotelApplication.Instance.Role == Enums.Role.Administrator.ToString())
+			if (HotelApplication.Instance.Role == Enums.Role.Driver.ToString() || HotelApplication.Instance.Role == Enums.Role.PartnersAdministrator.ToString())
 			{
 				Intent transferRequestsMonitorActivityIntent = new Intent(Application.Context, typeof(TransferRequestsMonitorActivity));
 				StartActivity(transferRequestsMonitorActivityIntent);
@@ -865,7 +865,7 @@ namespace Hotel.Droid.Fragments
 		{
 			await AuthFireBaseIfRequired();
 
-			if (HotelApplication.Instance.Role == Enums.Role.Chef.ToString() || HotelApplication.Instance.Role == Enums.Role.Administrator.ToString())
+			if (HotelApplication.Instance.Role == Enums.Role.Chef.ToString() || HotelApplication.Instance.Role == Enums.Role.PartnersAdministrator.ToString())
 			{
 				Intent mealRequestsMonitorActivityIntent = new Intent(Application.Context, typeof(MealRequestsMonitorActivity));
 				StartActivity(mealRequestsMonitorActivityIntent);

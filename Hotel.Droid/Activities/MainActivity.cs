@@ -153,10 +153,10 @@ namespace Hotel.Droid.Activities
 			}
 			else
 			{
-				if (GetCurrentPage() != (int)DroidPages.IlianthosHouses)
+				if (GetCurrentPage() != (int)DroidPages.Home)
 				{
 
-					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.IlianthosHouses));
+					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Home));
 					this.SupportFragmentManager.BeginTransaction().Replace(Resource.Id.fragment_container, new IlianthosHousesFragment()).Commit();
 					SaveCurrentSelectedPage();
 
@@ -190,8 +190,8 @@ namespace Hotel.Droid.Activities
 				//https://stackoverflow.com/questions/23421701/how-to-apply-a-fade-in-fade-out-animation-when-replacing-a-fragment
 				//https://stackoverflow.com/questions/3337513/what-are-the-actual-ms-time-values-for-androids-animtime-constants
 
-				case (int)DroidPages.IlianthosHouses:
-					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.IlianthosHouses));
+				case (int)DroidPages.Home:
+					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Home));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
 					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new IlianthosHousesFragment()).Commit();
@@ -262,12 +262,6 @@ namespace Hotel.Droid.Activities
 					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new HotelServicesFragment()).Commit();
 					break;
-				case (int)DroidPages.VerifyPartner:
-					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.VerifyPartner));
-					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
-					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
-					fragmentTransaction.Replace(Resource.Id.fragment_container, new VerifyPartnerFragment()).Commit();
-					break;
 				case (int)DroidPages.Administration:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Administration));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
@@ -286,7 +280,7 @@ namespace Hotel.Droid.Activities
 			switch (layoutId)
 			{
 				case Resource.Id.nav_ilianthos_houses:
-					return (int)DroidPages.IlianthosHouses;
+					return (int)DroidPages.Home;
 				case Resource.Id.nav_helios:
 					return (int)DroidPages.Helios;
 				case Resource.Id.nav_anthos:
@@ -309,12 +303,10 @@ namespace Hotel.Droid.Activities
 					return (int)DroidPages.RoomServices;
 				case Resource.Id.nav_hotel_services:
 					return (int)DroidPages.HotelServices;
-				case Resource.Id.nav_partners:
-					return (int)DroidPages.VerifyPartner;
 				case Resource.Id.nav_administration:
 					return (int)DroidPages.Administration;
 				default:
-					return (int)DroidPages.IlianthosHouses;
+					return (int)DroidPages.Home;
 			}
 		}
 
@@ -341,7 +333,6 @@ namespace Hotel.Droid.Activities
 						this.StartActivity(settingsActivityIntent);
 						return true;
 					}
-				case Resource.Id.nav_partners:
 				case Resource.Id.nav_administration:
 					ShowPage(id);
 					return true;
@@ -359,7 +350,7 @@ namespace Hotel.Droid.Activities
 			switch (currentFragment)
 			{
 				case IlianthosHousesFragment _:
-					return DroidPages.IlianthosHouses;
+					return DroidPages.Home;
 				case HeliosFragment _:
 					return DroidPages.Helios;
 				case AnthosFragment _:
@@ -382,12 +373,10 @@ namespace Hotel.Droid.Activities
 					return DroidPages.RoomServices;
 				case HotelServicesFragment _:
 					return DroidPages.HotelServices;
-				case VerifyPartnerFragment _:
-					return DroidPages.VerifyPartner;
 				case AdministrationFragment _:
 					return DroidPages.Administration;
 				default:
-					return DroidPages.IlianthosHouses;
+					return DroidPages.Home;
 			}
 		}
 
