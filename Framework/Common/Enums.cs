@@ -1,6 +1,4 @@
-﻿using System;
-using System.Reflection;
-using Framework.Helpers;
+﻿using Framework.Helpers;
 
 namespace Framework.Common
 {
@@ -9,9 +7,9 @@ namespace Framework.Common
 		public enum Role
 		{
 			Administrator = 0,
-			Partner = -1,//Includes all roles below //TODO:Change the appropriate checks on the mobile apps
-			Driver = 1,
-			Chef = 2
+			PartnersAdministrator = 1, //Includes all roles below //TODO:Change the appropriate checks on the mobile apps
+			Driver = 2,
+			Chef = 3
 		}
 
 		public enum BasicServiceRequestsStatus

@@ -5,10 +5,7 @@
         android:id="@+id/action_settings"        
         android:title="@string/about"
         app:showAsAction="never" />
-	<item
-		android:id="@+id/nav_partners"		
-		android:title="Partners" />
-	<item
+    <item
 	  android:id="@+id/nav_administration"	  
 	  android:title="Administration" />
 </menu>

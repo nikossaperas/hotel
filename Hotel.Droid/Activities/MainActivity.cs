@@ -309,8 +309,6 @@ namespace Hotel.Droid.Activities
 					return (int)DroidPages.RoomServices;
 				case Resource.Id.nav_hotel_services:
 					return (int)DroidPages.HotelServices;
-				case Resource.Id.nav_partners:
-					return (int)DroidPages.VerifyPartner;
 				case Resource.Id.nav_administration:
 					return (int)DroidPages.Administration;
 				default:
@@ -341,7 +339,6 @@ namespace Hotel.Droid.Activities
 						this.StartActivity(settingsActivityIntent);
 						return true;
 					}
-				case Resource.Id.nav_partners:
 				case Resource.Id.nav_administration:
 					ShowPage(id);
 					return true;
