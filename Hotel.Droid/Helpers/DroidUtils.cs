@@ -69,7 +69,7 @@ namespace Hotel.Droid.Helpers
 					{
 						return "Things to do";
 					}
-				case DroidPages.IlianthosHouses:
+				case DroidPages.Home:
 					{
 						return "Ilianthos Houses";
 					}
@@ -100,10 +100,6 @@ namespace Hotel.Droid.Helpers
 				case DroidPages.HotelServices:
 					{
 						return "Hotel Services";
-					}
-				case DroidPages.VerifyPartner:
-					{
-						return "Verify Partner";
 					}
 				case DroidPages.Administration:
 					{

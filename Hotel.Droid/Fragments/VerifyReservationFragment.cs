@@ -251,7 +251,7 @@ namespace Hotel.Droid.Fragments
 
 		public void HandlePartnerSubmit()
 		{
-			//progressBarSubmitProgress.Visibility = ViewStates.Gone;
+			submitProgress.Visibility = ViewStates.Gone;
 
 			if (!HotelApplication.Instance.IsPartner)
 			{
@@ -259,7 +259,7 @@ namespace Hotel.Droid.Fragments
 			}
 			else
 			{
-				//textInputEditTextCode.Text = string.Empty;
+				reservationCodeEditText.Text = string.Empty;
 				UIHelper.ShowAlert(this.Activity, this.GetString(Resource.String.general_thank_you_message));
 				//Hide the keyboard!
 				InputMethodManager imm = (InputMethodManager)(this.Activity).GetSystemService(Context.InputMethodService);
