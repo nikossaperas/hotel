@@ -7,9 +7,10 @@ namespace Framework.Common
 		public enum Role
 		{
 			Administrator = 0,
-			PartnersAdministrator = 1, //Includes all roles below //TODO:Change the appropriate checks on the mobile apps
-			Driver = 2,
-			Chef = 3
+			MobileClient = 1,
+			PartnersAdministrator = 2, //Includes all roles below //TODO:Change the appropriate checks on the mobile apps
+			Driver = 3,
+			Chef = 4
 		}
 
 		public enum BasicServiceRequestsStatus
@@ -30,7 +31,7 @@ namespace Framework.Common
 			Paid = 3,
 			PaymentFailed = 4,
 		}
-		
+
 		public enum MealRequestStatus
 		{
 			[DisplayText(Value = "Received")]
@@ -61,7 +62,7 @@ namespace Framework.Common
 
 		public enum BaggageRequestStatus
 		{
-			Received = 0, 
+			Received = 0,
 			Accepted = 1,
 			Declined = 2,
 		}
@@ -173,5 +174,5 @@ namespace Framework.Common
 			Destination = 1,
 			RequestTransfer = 2
 		}
-	}	
+	}
 }

@@ -64,7 +64,7 @@ namespace Api.Services.Weather
 				//Sending tag null to include everyone!
 				this.Logger.LogInformation($"Sending weather notification on {Utils.GetCurrentLocalDateTime():dd/MM/yyyy HH:mm} to everyone");
 
-				await this.AzureNotificationsService.SendWeatherNotification(this.ApiConfiguration.Settings.NotificationResources.NotificationFrom, todayNotificationMessage, data, null);
+				await this.AzureNotificationsService.SendWeatherNotification(todayNotificationMessage, data, null);
 			}
 			catch (Exception ex)
 			{

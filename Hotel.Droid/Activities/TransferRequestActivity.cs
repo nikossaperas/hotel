@@ -1717,21 +1717,18 @@ namespace Hotel.Droid.Activities
 					{
 						string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
 						httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
-
-						string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
-						httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
 					};
 
 					addTokensToHeader().Wait();
 
 					Task<HttpResponseMessage> sendTransferRequestNotificationToPartner = httpClient.GetAsync(Urls.GetSendTransferRequestToPartnerUrl(this.key));
 
-					Func<Task> SendNotification = async () =>
+					Func<Task> sendNotification = async () =>
 					{
 						await sendTransferRequestNotificationToPartner;
 					};
 
-					SendNotification();
+					sendNotification();
 				}
 				catch (Exception ex)
 				{

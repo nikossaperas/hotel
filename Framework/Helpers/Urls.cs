@@ -26,7 +26,7 @@ namespace Framework.Helpers
 
 		public static string GetMealRequestNotificationToPartnerUrl(string key)
 		{
-			return $"https://{Constants.ApplicationDomain}/SendMealRequestNotificationToPartner/{key}";
+			return $"https://{Constants.ApplicationDomain}/Notifications/SendMealRequestNotificationToPartners/{key}";
 		}
 
 		public static string GetLiteralsUrl()
@@ -51,7 +51,7 @@ namespace Framework.Helpers
 
 		public static string GetSendTransferRequestToPartnerUrl(string key)
 		{
-			return $"https://{Constants.ApplicationDomain}/SendTransferRequestNotificationToPartner/{key}";
+			return $"https://{Constants.ApplicationDomain}/Notifications/SendTransferRequestNotificationToPartners/{key}";
 		}
 
 		public static string GetMapsRoutePointsUrl(string lat1,string lon1,string lat2,string lon2)

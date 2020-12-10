@@ -12,10 +12,15 @@ using Microsoft.Extensions.Logging;
 namespace Api.Filters
 {
 	public class AuthorizeAttribute : TypeFilterAttribute
-	{
+	{	
 		public AuthorizeAttribute(Enums.Role role) : base(typeof(AuthorizeActionFilter))
 		{
 			Arguments = new object[] { role };
+		}
+
+		public AuthorizeAttribute(Enums.Role[] roles) : base(typeof(AuthorizeActionFilter))
+		{
+			Arguments = new object[] { roles };
 		}
 	}
 
@@ -23,14 +28,21 @@ namespace Api.Filters
 	{
 		private ILogger<AuthorizeActionFilter> Logger { get; set; }
 
-		Enums.Role Role { get; set; }
+		private Enums.Role[] Roles { get; set; }
 
 		private ApiConfiguration ApiConfiguration { get; set; }
 
 		public AuthorizeActionFilter(IOptionsSnapshot<ApiConfiguration> apiConfiguration, Enums.Role role, ILogger<AuthorizeActionFilter> logger)
 		{
 			ApiConfiguration = apiConfiguration.Value;
-			Role = role;
+			Roles = new []{role};
+			Logger = logger;
+		}
+
+		public AuthorizeActionFilter(IOptionsSnapshot<ApiConfiguration> apiConfiguration, Enums.Role[] roles, ILogger<AuthorizeActionFilter> logger)
+		{
+			ApiConfiguration = apiConfiguration.Value;
+			Roles = roles;
 			Logger = logger;
 		}
 
@@ -38,38 +50,50 @@ namespace Api.Filters
 		{
 			try
 			{
+				if (this.Roles == null || !this.Roles.Any())
+				{
+					context.Result = new UnauthorizedResult();
+					return;
+				}
+				
 				Dictionary<string, string> headerDictionary = context.HttpContext.Request.Headers.ToDictionary(keyValuePair => keyValuePair.Key, keyValuePair => keyValuePair.Value.ToString());
 
-				switch (this.Role)
+				//if Authorization Attribute is used for a Mobile Client check for correct ServerAPI token 
+				if (this.Roles.Length == 1 && this.Roles.FirstOrDefault() == Enums.Role.MobileClient)
 				{
-					case Enums.Role.Administrator:
-					{
-						string apiToken = headerDictionary["ApiToken"];
-						if (string.IsNullOrEmpty(apiToken) || apiToken != ApiConfiguration.Settings.ApiSettings.AdministrationToken)
-						{
-							context.Result = new UnauthorizedResult();
-						}
-						break;
-					}
-					case Enums.Role.PartnersAdministrator:
-					{
-						string partnerToken = headerDictionary["PartnerToken"];
-						if (string.IsNullOrEmpty(partnerToken) || WebUtility.UrlDecode(partnerToken) != ApiConfiguration.Settings.ApiSettings.PartnerToken)
-						{
-							context.Result = new UnauthorizedResult();
-						}
-						break;
-					}
-					default:
+					string apiToken = headerDictionary["ServerApiToken"];
+					if (string.IsNullOrEmpty(apiToken) || apiToken != ApiConfiguration.Settings.ApiSettings.ServerApiToken)
 					{
 						context.Result = new UnauthorizedResult();
-						break;
 					}
+				}
+				//if Authorization Attribute is used for the Administration role, check for correct Administrator token
+				else if (this.Roles.Length == 1 && this.Roles.FirstOrDefault() == Enums.Role.Administrator)
+				{
+					string apiToken = headerDictionary["ApiToken"];
+					if (string.IsNullOrEmpty(apiToken) || apiToken != ApiConfiguration.Settings.ApiSettings.AdministrationToken)
+					{
+						context.Result = new UnauthorizedResult();
+					}
+				}
+				//if this.Roles is any subset of Chef/Driver/PartnersAdministrator
+				else if (!this.Roles.Except(new List<Enums.Role> { Enums.Role.Chef, Enums.Role.Driver, Enums.Role.PartnersAdministrator }).Any())
+				{
+					string partnerToken = headerDictionary["PartnerToken"];
+					if (string.IsNullOrEmpty(partnerToken) || WebUtility.UrlDecode(partnerToken) != ApiConfiguration.Settings.ApiSettings.PartnerToken)
+					{
+						context.Result = new UnauthorizedResult();
+					}
+				}
+				else
+				{
+					context.Result = new UnauthorizedResult();
 				}
 			}
 			catch (Exception ex)
 			{
 				Logger.LogError(ex.Message);
+				context.Result = new UnauthorizedResult();
 			}
 		}
 	}

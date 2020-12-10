@@ -4,11 +4,13 @@ using Framework.Models;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Data.SqlClient;
 using Dapper;
 using System.Linq;
 using Framework.Common;
+using Framework.Helpers;
 using Microsoft.AspNetCore.Identity;
 
 namespace Api.Services.Partners
@@ -17,13 +19,17 @@ namespace Api.Services.Partners
 	{
 		private ILogger<PartnersService> Logger { get; set; }
 		private IIdentityService IdentityService { get; set; }
+		private IFirebaseRestClientService FirebaseRestClientService { get; set; }
+		private IAzureNotificationsService AzureNotificationService { get; set; }
 		private ApiConfiguration ApiConfiguration { get; set; }
 
-		public PartnersService(IOptionsSnapshot<ApiConfiguration> configuration, IIdentityService identityService, ILogger<PartnersService> logger)
+		public PartnersService(IOptionsSnapshot<ApiConfiguration> configuration, IIdentityService identityService, IFirebaseRestClientService firebaseRestClientService, IAzureNotificationsService azureNotificationService, ILogger<PartnersService> logger)
 		{
 			this.Logger = logger;
 			this.ApiConfiguration = configuration.Value;
 			this.IdentityService = identityService;
+			this.FirebaseRestClientService = firebaseRestClientService;
+			this.AzureNotificationService = azureNotificationService;
 		}
 
 		public async Task<Authorization> VerifyPartner(string email, string installationId)
@@ -39,10 +45,11 @@ namespace Api.Services.Partners
 					await SetPartnersInstallationId(partner.UserId, installationId);
 				else
 					await UpdatePartnerInstallationId(partner.UserId, installationId);
-				
+
 				Authorization authorizationResponse = new Authorization
 				{
 					ServerAPIToken = this.ApiConfiguration.Settings.ApiSettings.ServerApiToken,
+					PartnerToken = this.ApiConfiguration.Settings.ApiSettings.PartnerToken,
 					FirebaseUserEmail = this.ApiConfiguration.Settings.FirebaseSettings.AuthEmail,
 					FirebaseUserPassword = this.ApiConfiguration.Settings.FirebaseSettings.AuthPassword,
 					Role = ((Enums.Role)partner.Role).ToString(),
@@ -58,6 +65,60 @@ namespace Api.Services.Partners
 			}
 		}
 
+		public async Task SendTransferRequestNotification(string key)
+		{
+			try
+			{
+				string collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(key);
+				TransferRequest transferRequest = await this.FirebaseRestClientService.GetCollectionItem<TransferRequest>(collectionItemUrlPath);
+
+				if (transferRequest == null)
+					throw new InvalidOperationException();
+
+				//Get all Drivers!
+				List<IdentityUser> drivers = await this.IdentityService.GetPartners(inRole: Enums.Role.Driver);
+
+				if (!drivers.Any())
+					return;
+
+				//Send Notifications to all of them!
+				foreach (var driver in drivers)
+				{
+					Installation driverInstallationId = await GetPartnersInstallationId(driver.Id);
+					
+					if (driverInstallationId == null)
+						continue;
+
+					await this.AzureNotificationService.SendNewServiceRequestNotification<TransferRequest>(driverInstallationId.InstallationId);
+				}
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+				throw;
+			}
+		}
+
+		private async Task<Installation> GetPartnersInstallationId(string userId)
+		{
+			try
+			{
+				Installation userInstallation;
+
+				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				{
+					userInstallation = await connection.QueryFirstOrDefaultAsync<Installation>("select top 1 * from InstallationIds where UserId = @UserId", new { @UserId = userId });
+				}
+
+				return userInstallation;
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+				throw;
+			}
+		}
+
 		private async Task SetPartnersInstallationId(string userId, string installationId)
 		{
 			try
@@ -65,7 +126,7 @@ namespace Api.Services.Partners
 				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
 				{
 					await connection.ExecuteAsync("insert into InstallationIds (UserId, InstallationId) " +
-					                              "values (@UserId,@InstallationId) ",
+												  "values (@UserId,@InstallationId) ",
 						new
 						{
 							@InstallationId = installationId,
