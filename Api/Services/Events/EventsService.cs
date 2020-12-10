@@ -55,7 +55,7 @@ namespace Api.Services.Events
 					this.Logger.LogInformation($"Sending event notification on {Utils.GetCurrentLocalDateTime():dd/MM/yyyy HH:mm} to everyone");
 
 					//Sending tag null to include everyone!
-					await this.AzureNotificationsService.SendEventNotification(this.ApiConfiguration.Settings.NotificationResources.NotificationFrom,
+					await this.AzureNotificationsService.SendEventNotification(
 						this.ApiConfiguration.Settings.NotificationResources.NotificationMessage,
 						eventTakingPlaceToday.Id.ToString(),
 						null);

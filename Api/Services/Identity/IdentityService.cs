@@ -185,18 +185,28 @@ namespace Api.Services.Identity
 			}
 		}
 
-		public async Task<List<IdentityUser>> GetPartners()
+		public async Task<List<IdentityUser>> GetPartners(Enums.Role? inRole = null)
 		{
 			try
 			{
 				List<string> allUserIds = new List<string>();
 
-				foreach (Enums.Role role in Enum.GetValues(typeof(Enums.Role)))
+				if (inRole == null)
 				{
-					if(role == Enums.Role.Administrator)
-						continue;
+					foreach (Enums.Role role in Enum.GetValues(typeof(Enums.Role)))
+					{
+						if(role == Enums.Role.Administrator)
+							continue;
 
-					IdentityRole partnerRole = await this.RoleManager.FindByNameAsync(role.ToString());
+						IdentityRole partnerRole = await this.RoleManager.FindByNameAsync(role.ToString());
+						List<string> userIds = await this.IdentityContext.UserRoles.Where(ur => ur.RoleId == partnerRole.Id).Select(d=>d.UserId).ToListAsync();
+
+						allUserIds.AddRange(userIds);
+					}
+				}
+				else
+				{
+					IdentityRole partnerRole = await this.RoleManager.FindByNameAsync(inRole.ToString());
 					List<string> userIds = await this.IdentityContext.UserRoles.Where(ur => ur.RoleId == partnerRole.Id).Select(d=>d.UserId).ToListAsync();
 
 					allUserIds.AddRange(userIds);

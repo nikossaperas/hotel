@@ -1,10 +1,12 @@
 ﻿using System.Threading.Tasks;
+using Framework.Interfaces;
 
 namespace Api.Interfaces
 {
 	public interface IAzureNotificationsService
 	{
-		Task<bool> SendEventNotification(string from, string message, string id, string tag);
-		Task<bool> SendWeatherNotification(string from, string message, string data, string tag);
+		Task<bool> SendEventNotification(string message, string id, string tag);
+		Task<bool> SendWeatherNotification(string message, string data, string tag);
+		Task<bool> SendNewServiceRequestNotification<T>(string tag) where T : IRequestModel;
 	}
 }

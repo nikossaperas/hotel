@@ -22,7 +22,7 @@ namespace Api.Interfaces
 
 		bool VerifyLogIn(string logInId);
 
-		Task<List<IdentityUser>> GetPartners();
+		Task<List<IdentityUser>> GetPartners(Enums.Role? inRole = null);
 
 		Task<IdentityUser> GetUser(string email);
 

@@ -4,6 +4,8 @@
 	{
 		public string ServerAPIToken { get; set; }
 
+		public string PartnerToken { get; set; }
+
 		public string FirebaseUserEmail { get; set; }
 
 		public string FirebaseUserPassword { get; set; }

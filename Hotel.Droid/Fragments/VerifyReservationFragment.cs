@@ -305,7 +305,7 @@ namespace Hotel.Droid.Fragments
 		private class VerifyReservationTask : AsyncTask
 		{
 			private WeakReference<VerifyReservationFragment> weakVerifyReservationFragment;
-			private AuthorizationModel authorizationModel;
+			private Authorization authorizationModel;
 			private bool validReservationCodeResult = false;
 			private string reservationCode = null;
 			private string installationId = null;
@@ -333,7 +333,7 @@ namespace Hotel.Droid.Fragments
 						string jsonResponse = resultsresponse.Content.ReadAsStringAsync().Result;
 						if (!string.IsNullOrEmpty(jsonResponse))
 						{
-							this.authorizationModel = Newtonsoft.Json.JsonConvert.DeserializeObject<AuthorizationModel>(jsonResponse);
+							this.authorizationModel = Newtonsoft.Json.JsonConvert.DeserializeObject<Authorization>(jsonResponse);
 							SecureStorage.SetAsync("ServerAPIToken", this.authorizationModel.ServerAPIToken).Wait();
 							SecureStorage.SetAsync("FirebaseUserEmail", this.authorizationModel.FirebaseUserEmail).Wait();
 							SecureStorage.SetAsync("FirebaseUserPassword", this.authorizationModel.FirebaseUserPassword).Wait();
@@ -402,7 +402,7 @@ namespace Hotel.Droid.Fragments
 		{
 			private WeakReference<VerifyReservationFragment> weakVerifyReservationFragment;
 			private string partnerCode;
-			private AuthorizationModel authorizationModel;
+			private Authorization authorizationModel;
 			private string installationId;
 
 			public VerifyPartnerTask(VerifyReservationFragment partnersFragment, string code, string installId)
@@ -425,7 +425,7 @@ namespace Hotel.Droid.Fragments
 						string jsonResponse = resultsResponse.Content.ReadAsStringAsync().Result;
 						if (!string.IsNullOrEmpty(jsonResponse))
 						{
-							this.authorizationModel = Newtonsoft.Json.JsonConvert.DeserializeObject<AuthorizationModel>(jsonResponse);
+							this.authorizationModel = Newtonsoft.Json.JsonConvert.DeserializeObject<Authorization>(jsonResponse);
 						}
 					};
 
@@ -437,6 +437,7 @@ namespace Hotel.Droid.Fragments
 						{
 							SecureStorage.SetAsync("isPartner", false.ToString()).Wait();
 							SecureStorage.SetAsync("Role", string.Empty).Wait();
+							SecureStorage.SetAsync("PartnerToken", string.Empty).Wait();
 							HotelApplication.Instance.IsPartner = false;
 							HotelApplication.Instance.Role = null;
 						}
@@ -445,6 +446,7 @@ namespace Hotel.Droid.Fragments
 							SecureStorage.SetAsync("isPartner", true.ToString()).Wait();
 							SecureStorage.SetAsync("Role", this.authorizationModel.Role).Wait();
 							SecureStorage.SetAsync("ServerAPIToken", this.authorizationModel.ServerAPIToken).Wait();
+							SecureStorage.SetAsync("PartnerToken", this.authorizationModel.PartnerToken).Wait();
 							SecureStorage.SetAsync("FirebaseUserEmail", this.authorizationModel.FirebaseUserEmail).Wait();
 							SecureStorage.SetAsync("FirebaseUserPassword", this.authorizationModel.FirebaseUserPassword).Wait();
 
