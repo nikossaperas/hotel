@@ -4,6 +4,7 @@ using Api.Configuration;
 using Api.Filters;
 using Api.Interfaces;
 using Framework.Common;
+using Framework.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
@@ -56,7 +57,7 @@ namespace Api.Controllers
 		{
 			try
 			{
-				await this.PartnerService.SendTransferRequestNotification(key);
+				await this.PartnerService.SendServiceRequestNotification<TransferRequest>(key);
 				return Ok();
 			}
 			catch (UnauthorizedAccessException)
@@ -69,6 +70,25 @@ namespace Api.Controllers
 			}
 		}
 
-		//SendMealRequestNotificationToPartner
+		[Route("SendMealRequestNotificationToPartners/{key}")]
+		[HttpGet]
+		//[RequireHttps]
+		[Authorize(Enums.Role.MobileClient)]
+		public async Task<IActionResult> SendMealRequestNotificationToPartners(string key)
+		{
+			try
+			{
+				await this.PartnerService.SendServiceRequestNotification<MealRequest>(key);
+				return Ok();
+			}
+			catch (UnauthorizedAccessException)
+			{
+				return StatusCode(StatusCodes.Status401Unauthorized);
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
 	}
 }

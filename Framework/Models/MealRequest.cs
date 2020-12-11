@@ -1,9 +1,11 @@
 ﻿using Framework.Interfaces;
 using System.Collections.Generic;
 using Framework.Common;
+using Framework.Models.Attributes;
 
 namespace Framework.Models
 {
+	[ServiceRequestRoleHandler(Enums.Role.Chef)]
 	public class MealRequest : IRequestModel
 	{
 		public string Key { get; set; }

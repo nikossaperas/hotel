@@ -1,5 +1,6 @@
 ﻿using Framework.Models;
 using System.Threading.Tasks;
+using Framework.Interfaces;
 
 namespace Api.Interfaces
 {
@@ -7,6 +8,6 @@ namespace Api.Interfaces
 	{
 		Task<Authorization> VerifyPartner(string email, string installationId);
 
-		Task SendTransferRequestNotification(string key);
+		Task SendServiceRequestNotification<T>(string key) where T : IRequestModel;
 	}
 }
