@@ -11,6 +11,8 @@ using Dapper;
 using System.Linq;
 using Framework.Common;
 using Framework.Helpers;
+using Framework.Interfaces;
+using Framework.Models.Attributes;
 using Microsoft.AspNetCore.Identity;
 
 namespace Api.Services.Partners
@@ -65,32 +67,36 @@ namespace Api.Services.Partners
 			}
 		}
 
-		public async Task SendTransferRequestNotification(string key)
+		public async Task SendServiceRequestNotification<T>(string key) where T : IRequestModel
 		{
 			try
 			{
-				string collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(key);
-				TransferRequest transferRequest = await this.FirebaseRestClientService.GetCollectionItem<TransferRequest>(collectionItemUrlPath);
+				string collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<T>(key);
+				IRequestModel serviceRequest = await this.FirebaseRestClientService.GetCollectionItem<T>(collectionItemUrlPath);
 
-				if (transferRequest == null)
+				if (serviceRequest == null)
 					throw new InvalidOperationException();
 
-				//Get all Drivers!
-				List<IdentityUser> drivers = await this.IdentityService.GetPartners(inRole: Enums.Role.Driver);
+				Attribute attribute = Attribute.GetCustomAttributes(typeof(T)).FirstOrDefault(a => a is ServiceRequestRoleHandlerAttribute);
 
-				if (!drivers.Any())
+				if (!(attribute is ServiceRequestRoleHandlerAttribute serviceRequestRoleHandlerAttribute))
 					return;
 
-				//Send Notifications to all of them!
-				foreach (var driver in drivers)
+				Enums.Role handlerRole = serviceRequestRoleHandlerAttribute.GetRole();
+
+				//Get all Partners in Role!
+				List<IdentityUser> partnersInRole = await this.IdentityService.GetPartners(inRole: handlerRole);
+
+				foreach (var partner in partnersInRole)
 				{
-					Installation driverInstallationId = await GetPartnersInstallationId(driver.Id);
-					
-					if (driverInstallationId == null)
+					Installation partnerInstallationId = await GetPartnersInstallationId(partner.Id);
+
+					if (partnerInstallationId == null)
 						continue;
 
-					await this.AzureNotificationService.SendNewServiceRequestNotification<TransferRequest>(driverInstallationId.InstallationId);
+					await this.AzureNotificationService.SendNewServiceRequestNotification<T>(partnerInstallationId.InstallationId);
 				}
+
 			}
 			catch (Exception ex)
 			{
