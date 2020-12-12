@@ -61,7 +61,7 @@ namespace Api.Filters
 				//if Authorization Attribute is used for a Mobile Client check for correct ServerAPI token 
 				if (this.Roles.Length == 1 && this.Roles.FirstOrDefault() == Enums.Role.MobileClient)
 				{
-					string apiToken = headerDictionary["ServerApiToken"];
+					string apiToken = headerDictionary["ServerAPIToken"];
 					if (string.IsNullOrEmpty(apiToken) || apiToken != ApiConfiguration.Settings.ApiSettings.ServerApiToken)
 					{
 						context.Result = new UnauthorizedResult();

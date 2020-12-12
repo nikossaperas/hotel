@@ -9,6 +9,7 @@ using Framework.Common;
 using Hotel.Droid.Activities;
 using Microsoft.AppCenter.Crashes;
 using Framework.Helpers;
+using Hotel.Droid.Helpers;
 using Microsoft.AppCenter;
 using TaskStackBuilder = Android.App.TaskStackBuilder;
 
@@ -59,11 +60,12 @@ namespace Hotel.Droid.Services
 			
 			AbstractActivity currentActivity = (this.Application as HotelApplication)?.GetCurrentActivity();
 
-			if (!string.IsNullOrEmpty(eventId) && int.TryParse(eventId, out int notificationId) && notificationId == 0)
+			//Notification Id = 0 is for Partners!
+			if (!string.IsNullOrEmpty(eventId) && int.TryParse(eventId, out int notificationType) && notificationType == (int)Enums.NotificationType.RequestedService)
 			{
 				if (!HotelApplication.Instance.IsPartner)
 					return;
-
+				
 				NotificationCompat.Builder notificationBuilder =
 					new Android.Support.V4.App.NotificationCompat.Builder(ApplicationContext, "NotificationsChannel")
 						.SetSmallIcon(Resource.Drawable.splashilianthoshouseslogo)
@@ -77,8 +79,16 @@ namespace Hotel.Droid.Services
 				//The app is open 
 				if (currentActivity != null)
 				{
-					//Hide the notification after 1 minute
-					notificationBuilder.SetTimeoutAfter(60000);
+					if (currentActivity is MainActivity mainActivity && mainActivity.GetCurrentPage() == DroidPages.Administration)
+					{
+						//if Administration fragment is open do nothing
+					}
+					else
+					{
+						//Show the notification and hide after 1 minute
+						notificationBuilder.SetTimeoutAfter(60000);
+						notificationManager.Notify((int)Enums.NotificationType.RequestedService, notificationBuilder.Build());
+					}
 				}
 				else  //The app is closed
 				{
@@ -92,9 +102,9 @@ namespace Hotel.Droid.Services
 					// Get the PendingIntent containing the entire back stack
 					PendingIntent notificationPendingIntent = stackBuilder.GetPendingIntent(0, PendingIntentFlags.UpdateCurrent);
 					notificationBuilder.SetContentIntent(notificationPendingIntent);
-				}
 
-				notificationManager.Notify(notificationId, notificationBuilder.Build());
+					notificationManager.Notify((int)Enums.NotificationType.RequestedService, notificationBuilder.Build());
+				}
 			}
 			else if (!string.IsNullOrEmpty(eventId) &&  int.TryParse(eventId, out int eventNotificationId) && eventNotificationId != 0)
 			{
@@ -104,11 +114,11 @@ namespace Hotel.Droid.Services
 				PendingIntent notificationPendingIntent;
 
 				
-				Type notificationType = eventNotificationId > 0 ? typeof(EventActivity) : typeof(WeatherNotificationActivity);
+				Type notificationActivityType = eventNotificationId > 0 ? typeof(EventActivity) : typeof(WeatherNotificationActivity);
 
 				if (currentActivity != null)
 				{
-					Intent notificationActivityIntent = new Intent(this, notificationType);
+					Intent notificationActivityIntent = new Intent(this, notificationActivityType);
 					notificationActivityIntent.PutExtra("NotificationId", eventNotificationId.ToString());
 					notificationActivityIntent.PutExtra("NotificationMessage", contentText);
 					notificationActivityIntent.PutExtra("NotificationData", data);
@@ -116,7 +126,7 @@ namespace Hotel.Droid.Services
 				}
 				else
 				{
-					Intent notificationActivityIntent = new Intent(this, notificationType);
+					Intent notificationActivityIntent = new Intent(this, notificationActivityType);
 					notificationActivityIntent.PutExtra("NotificationId", eventNotificationId.ToString());
 					notificationActivityIntent.PutExtra("NotificationMessage", contentText);
 					notificationActivityIntent.PutExtra("NotificationData", data);
