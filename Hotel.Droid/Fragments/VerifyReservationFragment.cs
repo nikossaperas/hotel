@@ -249,13 +249,17 @@ namespace Hotel.Droid.Fragments
 			}
 		}
 
-		public void HandlePartnerSubmit()
+		public void HandlePartnerSubmit(string message)
 		{
 			submitProgress.Visibility = ViewStates.Gone;
 
-			if (!HotelApplication.Instance.IsPartner)
+			if (!string.IsNullOrEmpty(message))
 			{
-				UIHelper.ShowSnackBar(this.Activity, "Invalid Partner Code", Snackbar.LengthLong);
+				UIHelper.ShowSnackBar(this.Activity, message, Snackbar.LengthLong, this.verifyReservationScrollView);
+			}
+			else if (!HotelApplication.Instance.IsPartner)
+			{
+				UIHelper.ShowSnackBar(this.Activity, "Invalid Partner Code", Snackbar.LengthLong, this.verifyReservationScrollView);
 			}
 			else
 			{
@@ -404,6 +408,7 @@ namespace Hotel.Droid.Fragments
 			private string partnerCode;
 			private Authorization authorizationModel;
 			private string installationId;
+			private string message = null;
 
 			public VerifyPartnerTask(VerifyReservationFragment partnersFragment, string code, string installId)
 			{
@@ -469,6 +474,8 @@ namespace Hotel.Droid.Fragments
 					   {"message", "Unable to verify partner:" + this.partnerCode}
 					};
 					Crashes.TrackError(ex, messagesDictionary);
+					this.weakVerifyReservationFragment.TryGetTarget(out VerifyReservationFragment verifyReservationFragment);
+					this.message = verifyReservationFragment?.Activity?.GetString(Resource.String.general_error);
 				}
 
 				return null;
@@ -477,7 +484,7 @@ namespace Hotel.Droid.Fragments
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
 				this.weakVerifyReservationFragment.TryGetTarget(out VerifyReservationFragment verifyReservationFragment);
-				verifyReservationFragment?.HandlePartnerSubmit();
+				verifyReservationFragment?.HandlePartnerSubmit(this.message);
 			}
 		}
 	}

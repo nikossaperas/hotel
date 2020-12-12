@@ -99,8 +99,9 @@ namespace Framework.Common
 
 		public enum NotificationType
 		{
-			Event,
-			Weather
+			RequestedService = 0,
+			Event = 1,
+			Weather = -99
 		}
 
 		public static class PaymentType
