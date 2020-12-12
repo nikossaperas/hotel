@@ -65,6 +65,9 @@ namespace Api.Services.Stripe
 							if (mealRequest == null)
 								return false;
 
+							if (mealRequest.Status == Enums.MealRequestStatus.Paid)
+								return false;
+
 							total = mealRequest.Total;
 							reservationCode = mealRequest.ReservationCode;
 							break;
@@ -75,6 +78,9 @@ namespace Api.Services.Stripe
 							TransferRequest transferRequestModel = await this.FirebaseRestClientService.GetCollectionItem<TransferRequest>(collectionItemUrlPath);
 
 							if (transferRequestModel == null)
+								return false;
+
+							if (transferRequestModel.Status == Enums.TransferRequestStatus.Paid)
 								return false;
 
 							total = transferRequestModel.Total;
