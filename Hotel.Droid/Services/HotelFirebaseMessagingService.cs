@@ -106,15 +106,26 @@ namespace Hotel.Droid.Services
 					notificationManager.Notify((int)Enums.NotificationType.RequestedService, notificationBuilder.Build());
 				}
 			}
-			else if (!string.IsNullOrEmpty(eventId) &&  int.TryParse(eventId, out int eventNotificationId) && eventNotificationId != 0)
+			//Other than zero(positive is for events - negative is for other notifications(Welcome/Goodbye/Weather)
+			else if (!string.IsNullOrEmpty(eventId) &&  int.TryParse(eventId, out int eventNotificationId) && eventNotificationId != (int)Enums.NotificationType.RequestedService)
 			{
 				if (HotelApplication.Instance.IsPartner)
 					return;
 
 				PendingIntent notificationPendingIntent;
-
 				
 				Type notificationActivityType = eventNotificationId > 0 ? typeof(EventActivity) : typeof(WeatherNotificationActivity);
+
+				//Will be used when creating the rest notifications
+				//Type notificationActivityType;
+				//if (eventNotificationId > 0)
+				//{
+				//	notificationActivityType = typeof(EventActivity);
+				//}
+				//else if (eventNotificationId == (int) Enums.NotificationType.Weather)
+				//{
+				//	notificationActivityType = typeof(WeatherNotificationActivity);
+				//}
 
 				if (currentActivity != null)
 				{

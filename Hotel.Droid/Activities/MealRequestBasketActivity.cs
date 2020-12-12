@@ -29,6 +29,7 @@ using Newtonsoft.Json;
 using Observable = System.Reactive.Linq.Observable;
 using Framework.Helpers;
 using Hotel.Droid.Services;
+using Xamarin.Essentials;
 using Object = Java.Lang.Object;
 
 namespace Hotel.Droid.Activities
@@ -594,6 +595,15 @@ namespace Hotel.Droid.Activities
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
 				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+
+				Func<Task> addTokensToHeader = async () =>
+				{
+					string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+					httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+				};
+
+				addTokensToHeader().Wait();
+
 				Task<HttpResponseMessage> sendTransferRequestNotificationToPartner = httpClient.GetAsync(Urls.GetMealRequestNotificationToPartnerUrl(this.key));
 
 				Func<Task> SendNotification = async () =>

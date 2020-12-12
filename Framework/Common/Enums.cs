@@ -101,7 +101,10 @@ namespace Framework.Common
 		{
 			RequestedService = 0,
 			Event = 1,
-			Weather = -99
+			Weather = -99,
+			//Welcome = -1,
+			//Goodbye = -2,
+			//Evaluation = -3
 		}
 
 		public static class PaymentType
