@@ -1,8 +1,22 @@
 {
   "images" : [
     {
-      "filename" : "Restaurants.pdf",
       "idiom" : "universal"
+    },
+    {
+      "filename" : "Restaurants.jpg",
+      "idiom" : "universal",
+      "scale" : "1x"
+    },
+    {
+      "filename" : "Restaurants@2x.jpg",
+      "idiom" : "universal",
+      "scale" : "2x"
+    },
+    {
+      "filename" : "Restaurants@3x.jpg",
+      "idiom" : "universal",
+      "scale" : "3x"
     }
   ],
   "info" : {
@@ -10,6 +24,6 @@
     "version" : 1
   },
   "properties" : {
-    "preserves-vector-representation" : true
+    "template-rendering-intent" : "original"
   }
 }

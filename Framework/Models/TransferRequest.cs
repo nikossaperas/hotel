@@ -1,9 +1,11 @@
 ﻿using Framework.Common;
 using Framework.Interfaces;
+using Framework.Models.Attributes;
 using Newtonsoft.Json.Linq;
 
 namespace Framework.Models
 {
+	[ServiceRequestRoleHandler(Enums.Role.Driver)]
 	public class TransferRequest : IRequestModel
 	{
 		public string Key { get; set; }

@@ -88,7 +88,7 @@ namespace Api.Controllers
 		/// <returns></returns>
 		[Route("GetQRCode")]
 		[HttpPost]
-		[Authorize(Enums.Role.Partner)]
+		[Authorize(Enums.Role.PartnersAdministrator)]
 		[RequireHttps]
 		public async Task<IActionResult> GetQRCode([FromBody] CreateReservationRequest model)
 		{

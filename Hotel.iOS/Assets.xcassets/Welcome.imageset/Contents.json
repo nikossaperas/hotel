@@ -1,8 +1,22 @@
 {
   "images" : [
     {
-      "filename" : "Welcome.pdf",
       "idiom" : "universal"
+    },
+    {
+      "filename" : "Welcome.jpg",
+      "idiom" : "universal",
+      "scale" : "1x"
+    },
+    {
+      "filename" : "Welcome@2x.jpg",
+      "idiom" : "universal",
+      "scale" : "2x"
+    },
+    {
+      "filename" : "Welcome@3x.jpg",
+      "idiom" : "universal",
+      "scale" : "3x"
     }
   ],
   "info" : {
@@ -10,6 +24,6 @@
     "version" : 1
   },
   "properties" : {
-    "preserves-vector-representation" : true
+    "template-rendering-intent" : "original"
   }
 }

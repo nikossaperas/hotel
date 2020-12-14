@@ -390,12 +390,6 @@
     <ImageAsset Include="Assets.xcassets\SplashLogo.imageset\Contents.json">
       <Visible>false</Visible>
     </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Welcome.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Welcome.imageset\Welcome.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
     <ImageAsset Include="Assets.xcassets\Floral.imageset\Contents.json">
       <Visible>false</Visible>
     </ImageAsset>
@@ -564,30 +558,6 @@
     <ImageAsset Include="Assets.xcassets\Info.imageset\Info%403x.png">
       <Visible>false</Visible>
     </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Museums.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Museums.imageset\Museums.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Transportation.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Transportation.imageset\Transportation.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Souvenirs.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Souvenirs.imageset\Souvenirs.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Restaurants.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Restaurants.imageset\Restaurants.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
     <ImageAsset Include="Assets.xcassets\ThingsToDo.imageset\Contents.json">
       <Visible>false</Visible>
     </ImageAsset>
@@ -687,12 +657,6 @@
     <ImageAsset Include="Assets.xcassets\MealRequest.imageset\MealRequest.pdf">
       <Visible>false</Visible>
     </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\MealRequestMenu.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\MealRequestMenu.imageset\MealRequestMenu.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
     <ImageAsset Include="Assets.xcassets\Plus.imageset\Contents.json">
       <Visible>false</Visible>
     </ImageAsset>
@@ -790,6 +754,78 @@
       <Visible>false</Visible>
     </ImageAsset>
     <ImageAsset Include="Assets.xcassets\Logout.imageset\logout.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Welcome.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Welcome.imageset\Welcome.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Welcome.imageset\Welcome%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Welcome.imageset\Welcome%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Transportation.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Transportation.imageset\Transportation.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Transportation.imageset\Transportation%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Transportation.imageset\Transportation%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Souvenirs.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Souvenirs.imageset\Souvenirs.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Souvenirs.imageset\Souvenirs%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Souvenirs.imageset\Souvenirs%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Restaurants.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Restaurants.imageset\Restaurants.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Restaurants.imageset\Restaurants%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Restaurants.imageset\Restaurants%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Museums.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Museums.imageset\Museums.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Museums.imageset\Museums%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Museums.imageset\Museums%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\MealRequestMenu.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\MealRequestMenu.imageset\MealRequest.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\MealRequestMenu.imageset\MealRequest%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\MealRequestMenu.imageset\MealRequest%403x.jpg">
       <Visible>false</Visible>
     </ImageAsset>
   </ItemGroup>
@@ -914,6 +950,25 @@
     <Folder Include="Assets.xcassets\Logout.imageset\" />
     <Folder Include="Services\" />
     <Folder Include="Interfaces\" />
+    <Folder Include="Assets.xcassets\Welcome.imageset\" />
+    <Folder Include="Assets.xcassets\MealRequestMenu.imageset\" />
+    <Folder Include="Assets.xcassets\Museums.imageset\" />
+    <Folder Include="Assets.xcassets\Restaurants.imageset\" />
+    <Folder Include="Assets.xcassets\Souvenirs.imageset\" />
+    <Folder Include="Assets.xcassets\Transportation.imageset\" />
+    <Folder Include="Assets.xcassets\Welcome.imageset\" />
+    <Folder Include="Assets.xcassets\Welcome.imageset\" />
+    <Folder Include="Assets.xcassets\Souvenirs.imageset\" />
+    <Folder Include="Assets.xcassets\MealRequestMenu.imageset\" />
+    <Folder Include="Assets.xcassets\Museums.imageset\" />
+    <Folder Include="Assets.xcassets\Restaurants.imageset\" />
+    <Folder Include="Assets.xcassets\Transportation.imageset\" />
+    <Folder Include="Assets.xcassets\Welcome.imageset\" />
+    <Folder Include="Assets.xcassets\Transportation.imageset\" />
+    <Folder Include="Assets.xcassets\Souvenirs.imageset\" />
+    <Folder Include="Assets.xcassets\Restaurants.imageset\" />
+    <Folder Include="Assets.xcassets\Museums.imageset\" />
+    <Folder Include="Assets.xcassets\MealRequestMenu.imageset\" />
   </ItemGroup>
   <ItemGroup>
     <BundleResource Include="GoogleService-Info.plist" />

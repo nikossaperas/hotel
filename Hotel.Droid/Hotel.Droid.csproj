@@ -150,7 +150,6 @@
     <Compile Include="Fragments\ThingsToDoItemFragment.cs" />
     <Compile Include="Fragments\ThingsToDoMapFragment.cs" />
     <Compile Include="Activities\TransferRequestActivity.cs" />
-    <Compile Include="Fragments\VerifyPartnerFragment.cs" />
     <Compile Include="Fragments\VerifyReservationFragment.cs" />
     <Compile Include="Services\Account.cs" />
     <Compile Include="Services\AndroidServicesClient.cs" />

@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using System;
 using System.Linq;
 using System.IO;
+using System.Security.Claims;
 using Api.Interfaces;
 using Framework.Models.Administration.ReceptionResponse;
 using Framework.Common;
@@ -35,6 +36,7 @@ namespace Api.Services.Identity
 			this.ApiConfiguration = apiConfiguration.Value;
 			this.IdentityContext = identityContext;
 		}
+		
 		public async Task Init()
 		{
 			try
@@ -65,7 +67,7 @@ namespace Api.Services.Identity
 
 			await Task.CompletedTask;
 		}
-
+		
 		private async Task CreateAllRoles()
 		{			
 			foreach (Enums.Role role in Enum.GetValues(typeof(Enums.Role)))
@@ -155,15 +157,62 @@ namespace Api.Services.Identity
 			}
 		}
 
-		public async Task<List<IdentityUser>> GetPartners()
+		public async Task<IdentityUser> GetUser(string email)
 		{
 			try
 			{
-				IdentityRole partnerRole = await this.RoleManager.FindByNameAsync(Enums.Role.Partner.ToString());
+				return await this.IdentityContext.Users.Where(u => u.Email == email).FirstOrDefaultAsync();
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+				throw;
+			}
+		}
 
-				List<string> userIds = await this.IdentityContext.UserRoles.Where(ur => ur.RoleId == partnerRole.Id).Select(d=>d.UserId).ToListAsync();
 
-				return await this.IdentityContext.Users.Where(u => userIds.Contains(u.Id)).ToListAsync();
+		public async Task<string> GetRoleForUser(IdentityUser user)
+		{
+			try
+			{
+				return (await this.UserManager.GetRolesAsync(user)).FirstOrDefault();
+
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+				throw;
+			}
+		}
+
+		public async Task<List<IdentityUser>> GetPartners(Enums.Role? inRole = null)
+		{
+			try
+			{
+				List<string> allUserIds = new List<string>();
+
+				if (inRole == null)
+				{
+					foreach (Enums.Role role in Enum.GetValues(typeof(Enums.Role)))
+					{
+						if(role == Enums.Role.Administrator)
+							continue;
+
+						IdentityRole partnerRole = await this.RoleManager.FindByNameAsync(role.ToString());
+						List<string> userIds = await this.IdentityContext.UserRoles.Where(ur => ur.RoleId == partnerRole.Id).Select(d=>d.UserId).ToListAsync();
+
+						allUserIds.AddRange(userIds);
+					}
+				}
+				else
+				{
+					IdentityRole partnerRole = await this.RoleManager.FindByNameAsync(inRole.ToString());
+					List<string> userIds = await this.IdentityContext.UserRoles.Where(ur => ur.RoleId == partnerRole.Id).Select(d=>d.UserId).ToListAsync();
+
+					allUserIds.AddRange(userIds);
+				}
+
+				return await this.IdentityContext.Users.Where(u => allUserIds.Contains(u.Id)).ToListAsync();
 
 			}
 			catch (Exception ex)

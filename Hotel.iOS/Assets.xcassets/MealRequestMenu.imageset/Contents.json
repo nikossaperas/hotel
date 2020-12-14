@@ -1,12 +1,29 @@
 {
   "images" : [
     {
-      "filename" : "MealRequestMenu.pdf",
       "idiom" : "universal"
+    },
+    {
+      "filename" : "MealRequest.jpg",
+      "idiom" : "universal",
+      "scale" : "1x"
+    },
+    {
+      "filename" : "MealRequest@2x.jpg",
+      "idiom" : "universal",
+      "scale" : "2x"
+    },
+    {
+      "filename" : "MealRequest@3x.jpg",
+      "idiom" : "universal",
+      "scale" : "3x"
     }
   ],
   "info" : {
     "author" : "xcode",
     "version" : 1
+  },
+  "properties" : {
+    "template-rendering-intent" : "original"
   }
 }

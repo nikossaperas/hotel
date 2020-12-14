@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Net.Http;
 using System.Reactive.Concurrency;
 using System.Threading.Tasks;
@@ -29,6 +30,7 @@ namespace Hotel.Droid.Fragments
 	public class VerifyReservationFragment : AbstractFragment
 	{
 		private VerifyReservationTask verifyReservationTask;
+		private VerifyPartnerTask verifyPartnerTask;
 		private AppCompatEditText reservationCodeEditText;
 		private ProgressBar submitProgress;
 		private IDisposable submitClickObservable;
@@ -115,8 +117,18 @@ namespace Hotel.Droid.Fragments
 						//Verify the Reservation
 						this.submitProgress.Visibility = ViewStates.Visible;
 
-						this.verifyReservationTask = new VerifyReservationTask(this, this.reservationCodeEditText.Text.Trim(), HotelApplication.Instance.InstallationId);
-						this.verifyReservationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+						bool checkForPartner = Utils.IsValidEmail(this.reservationCodeEditText.Text.Trim());
+
+						if (checkForPartner)
+						{
+							this.verifyPartnerTask = new VerifyPartnerTask(this, this.reservationCodeEditText.Text.Trim(), HotelApplication.Instance.InstallationId);
+							this.verifyPartnerTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+						}
+						else
+						{
+							this.verifyReservationTask = new VerifyReservationTask(this, this.reservationCodeEditText.Text.Trim(), HotelApplication.Instance.InstallationId);
+							this.verifyReservationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+						}
 					}
 				});
 
@@ -237,6 +249,30 @@ namespace Hotel.Droid.Fragments
 			}
 		}
 
+		public void HandlePartnerSubmit(string message)
+		{
+			submitProgress.Visibility = ViewStates.Gone;
+
+			if (!string.IsNullOrEmpty(message))
+			{
+				UIHelper.ShowSnackBar(this.Activity, message, Snackbar.LengthLong, this.verifyReservationScrollView);
+			}
+			else if (!HotelApplication.Instance.IsPartner)
+			{
+				UIHelper.ShowSnackBar(this.Activity, "Invalid Partner Code", Snackbar.LengthLong, this.verifyReservationScrollView);
+			}
+			else
+			{
+				reservationCodeEditText.Text = string.Empty;
+				UIHelper.ShowAlert(this.Activity, this.GetString(Resource.String.general_thank_you_message));
+				//Hide the keyboard!
+				InputMethodManager imm = (InputMethodManager)(this.Activity).GetSystemService(Context.InputMethodService);
+				imm?.HideSoftInputFromWindow(base.View.WindowToken, Android.Views.InputMethods.HideSoftInputFlags.None);
+			}
+
+			(this.Activity as MainActivity)?.UpdateMenuForPartner();
+		}
+
 		public override void OnStop()
 		{
 			DisposeSubscriptions();
@@ -265,12 +301,15 @@ namespace Hotel.Droid.Fragments
 
 			verifyReservationTask?.Cancel(true);
 			verifyReservationTask = null;
+
+			verifyPartnerTask?.Cancel(true);
+			verifyPartnerTask = null;
 		}
 
 		private class VerifyReservationTask : AsyncTask
 		{
-			private WeakReference<VerifyReservationFragment> weekVerifyReservationFragment;
-			private AuthorizationModel authorizationModel;
+			private WeakReference<VerifyReservationFragment> weakVerifyReservationFragment;
+			private Authorization authorizationModel;
 			private bool validReservationCodeResult = false;
 			private string reservationCode = null;
 			private string installationId = null;
@@ -278,7 +317,7 @@ namespace Hotel.Droid.Fragments
 
 			public VerifyReservationTask(VerifyReservationFragment verifyReservationActivity, string code, string installid)
 			{
-				this.weekVerifyReservationFragment = new WeakReference<VerifyReservationFragment>(verifyReservationActivity);
+				this.weakVerifyReservationFragment = new WeakReference<VerifyReservationFragment>(verifyReservationActivity);
 				this.reservationCode = code;
 				this.installationId = installid;
 			}
@@ -286,7 +325,7 @@ namespace Hotel.Droid.Fragments
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
 				VerifyReservationFragment verifyReservationFragment;
-				this.weekVerifyReservationFragment.TryGetTarget(out verifyReservationFragment);
+				this.weakVerifyReservationFragment.TryGetTarget(out verifyReservationFragment);
 				if (verifyReservationFragment != null)
 				{
 					HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
@@ -298,7 +337,7 @@ namespace Hotel.Droid.Fragments
 						string jsonResponse = resultsresponse.Content.ReadAsStringAsync().Result;
 						if (!string.IsNullOrEmpty(jsonResponse))
 						{
-							this.authorizationModel = Newtonsoft.Json.JsonConvert.DeserializeObject<AuthorizationModel>(jsonResponse);
+							this.authorizationModel = Newtonsoft.Json.JsonConvert.DeserializeObject<Authorization>(jsonResponse);
 							SecureStorage.SetAsync("ServerAPIToken", this.authorizationModel.ServerAPIToken).Wait();
 							SecureStorage.SetAsync("FirebaseUserEmail", this.authorizationModel.FirebaseUserEmail).Wait();
 							SecureStorage.SetAsync("FirebaseUserPassword", this.authorizationModel.FirebaseUserPassword).Wait();
@@ -357,8 +396,95 @@ namespace Hotel.Droid.Fragments
 			}
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
-				this.weekVerifyReservationFragment.TryGetTarget(out VerifyReservationFragment verifyReservationFragment);
+				this.weakVerifyReservationFragment.TryGetTarget(out VerifyReservationFragment verifyReservationFragment);
 				verifyReservationFragment?.HandleVerifyReservationResult(this.validReservationCodeResult, this.message);
+			}
+		}
+
+
+		private class VerifyPartnerTask : AsyncTask
+		{
+			private WeakReference<VerifyReservationFragment> weakVerifyReservationFragment;
+			private string partnerCode;
+			private Authorization authorizationModel;
+			private string installationId;
+			private string message = null;
+
+			public VerifyPartnerTask(VerifyReservationFragment partnersFragment, string code, string installId)
+			{
+				this.weakVerifyReservationFragment = new WeakReference<VerifyReservationFragment>(partnersFragment);
+				this.partnerCode = code;
+				this.installationId = installId;
+			}
+
+			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
+			{
+				try
+				{
+					HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+					Task<HttpResponseMessage> getVerifyPartner = httpClient.GetAsync(Urls.GetVerifyPartnerUrl(this.partnerCode, this.installationId));
+
+					Func<Task> verifyPartner = async () =>
+					{
+						HttpResponseMessage resultsResponse = await getVerifyPartner;
+						string jsonResponse = resultsResponse.Content.ReadAsStringAsync().Result;
+						if (!string.IsNullOrEmpty(jsonResponse))
+						{
+							this.authorizationModel = Newtonsoft.Json.JsonConvert.DeserializeObject<Authorization>(jsonResponse);
+						}
+					};
+
+					this.weakVerifyReservationFragment.TryGetTarget(out VerifyReservationFragment verifyReservationFragment);
+					if (verifyReservationFragment != null)
+					{
+						verifyPartner().Wait();
+						if (this.authorizationModel == null)
+						{
+							SecureStorage.SetAsync("isPartner", false.ToString()).Wait();
+							SecureStorage.SetAsync("Role", string.Empty).Wait();
+							SecureStorage.SetAsync("PartnerToken", string.Empty).Wait();
+							HotelApplication.Instance.IsPartner = false;
+							HotelApplication.Instance.Role = null;
+						}
+						else
+						{
+							SecureStorage.SetAsync("isPartner", true.ToString()).Wait();
+							SecureStorage.SetAsync("Role", this.authorizationModel.Role).Wait();
+							SecureStorage.SetAsync("ServerAPIToken", this.authorizationModel.ServerAPIToken).Wait();
+							SecureStorage.SetAsync("PartnerToken", this.authorizationModel.PartnerToken).Wait();
+							SecureStorage.SetAsync("FirebaseUserEmail", this.authorizationModel.FirebaseUserEmail).Wait();
+							SecureStorage.SetAsync("FirebaseUserPassword", this.authorizationModel.FirebaseUserPassword).Wait();
+
+							HotelApplication.Instance.IsPartner = true;
+							HotelApplication.Instance.Role = this.authorizationModel.Role;
+
+							Func<Task> authorizeFirebase = async () =>
+							{
+								await ServicesProvider.FirebaseClient.Authorize();
+							};
+
+							authorizeFirebase().Wait();
+						}
+					}
+				}
+				catch (Exception ex)
+				{
+					Dictionary<string, string> messagesDictionary = new Dictionary<string, string>
+					{
+					   {"message", "Unable to verify partner:" + this.partnerCode}
+					};
+					Crashes.TrackError(ex, messagesDictionary);
+					this.weakVerifyReservationFragment.TryGetTarget(out VerifyReservationFragment verifyReservationFragment);
+					this.message = verifyReservationFragment?.Activity?.GetString(Resource.String.general_error);
+				}
+
+				return null;
+			}
+
+			protected override void OnPostExecute(Java.Lang.Object result)
+			{
+				this.weakVerifyReservationFragment.TryGetTarget(out VerifyReservationFragment verifyReservationFragment);
+				verifyReservationFragment?.HandlePartnerSubmit(this.message);
 			}
 		}
 	}

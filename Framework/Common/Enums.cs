@@ -1,6 +1,4 @@
-﻿using System;
-using System.Reflection;
-using Framework.Helpers;
+﻿using Framework.Helpers;
 
 namespace Framework.Common
 {
@@ -9,9 +7,10 @@ namespace Framework.Common
 		public enum Role
 		{
 			Administrator = 0,
-			Partner = -1,//Includes all roles below //TODO:Change the appropriate checks on the mobile apps
-			Driver = 1,
-			Chef = 2
+			MobileClient = 1,
+			PartnersAdministrator = 2, //Includes all roles below //TODO:Change the appropriate checks on the mobile apps
+			Driver = 3,
+			Chef = 4
 		}
 
 		public enum BasicServiceRequestsStatus
@@ -32,7 +31,7 @@ namespace Framework.Common
 			Paid = 3,
 			PaymentFailed = 4,
 		}
-		
+
 		public enum MealRequestStatus
 		{
 			[DisplayText(Value = "Received")]
@@ -63,7 +62,7 @@ namespace Framework.Common
 
 		public enum BaggageRequestStatus
 		{
-			Received = 0, 
+			Received = 0,
 			Accepted = 1,
 			Declined = 2,
 		}
@@ -100,8 +99,12 @@ namespace Framework.Common
 
 		public enum NotificationType
 		{
-			Event,
-			Weather
+			RequestedService = 0,
+			Event = 1,
+			Weather = -99,
+			//Welcome = -1,
+			//Goodbye = -2,
+			//Evaluation = -3
 		}
 
 		public static class PaymentType
@@ -175,5 +178,5 @@ namespace Framework.Common
 			Destination = 1,
 			RequestTransfer = 2
 		}
-	}	
+	}
 }

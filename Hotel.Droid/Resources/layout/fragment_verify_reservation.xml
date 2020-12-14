@@ -80,7 +80,7 @@
 				    	android:textColor="@color/colorPrimary" 
 						android:textCursorDrawable="@drawable/custom_cursor"
 						android:layout_width="0dp"
-                        android:maxLength="20"
+                        android:maxLength="40"
 						android:layout_height="wrap_content"
 						app:layout_constraintEnd_toStartOf="@+id/btn_airbnb_qr_code"
 					    app:layout_constraintStart_toStartOf="parent"

@@ -1,8 +1,22 @@
 {
   "images" : [
     {
-      "filename" : "Souvenirs.pdf",
       "idiom" : "universal"
+    },
+    {
+      "filename" : "Souvenirs.jpg",
+      "idiom" : "universal",
+      "scale" : "1x"
+    },
+    {
+      "filename" : "Souvenirs@2x.jpg",
+      "idiom" : "universal",
+      "scale" : "2x"
+    },
+    {
+      "filename" : "Souvenirs@3x.jpg",
+      "idiom" : "universal",
+      "scale" : "3x"
     }
   ],
   "info" : {
@@ -10,6 +24,6 @@
     "version" : 1
   },
   "properties" : {
-    "preserves-vector-representation" : true
+    "template-rendering-intent" : "original"
   }
 }
