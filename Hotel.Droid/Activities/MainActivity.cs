@@ -2,8 +2,6 @@
 using Android.Content;
 using Android.Content.PM;
 using Android.OS;
-using Android.Support.V4.View;
-using Android.Support.V4.Widget;
 using Android.Support.V7.App;
 using Android.Views;
 using System.Collections.Generic;
@@ -18,7 +16,7 @@ using Android.Support.V7.Widget;
 using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
-using Google.Android.Material.Navigation;
+using Google.Android.Material.BottomNavigation;
 using Microsoft.AppCenter.Analytics;
 using Hotel.Droid.Fragments;
 using Hotel.Droid.Helpers;
@@ -29,12 +27,12 @@ using FragmentTransaction = Android.Support.V4.App.FragmentTransaction;
 namespace Hotel.Droid.Activities
 {
 	[Activity(WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme.NoActionBar", ScreenOrientation = ScreenOrientation.Portrait)]
-	public class MainActivity : AbstractActivity, NavigationView.IOnNavigationItemSelectedListener
+	public class MainActivity : AbstractActivity//, NavigationView.IOnNavigationItemSelectedListener
 	{
 		public List<House> HousesModel;
 		private IMenuItem PartnerAdministrationMenuItem;
-		private ActionBarDrawerToggle DrawerListener;
-
+		private BottomNavigationView BottomNavigation;
+		
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
 			base.OnCreate(savedInstanceState);
@@ -51,6 +49,17 @@ namespace Hotel.Droid.Activities
 			{
 				this.SupportFragmentManager.BeginTransaction().Replace(Resource.Id.fragment_container, new IlianthosHousesFragment()).Commit();
 			}
+
+			this.BottomNavigation = FindViewById<BottomNavigationView>(Resource.Id.bottom_navigation);
+			this.BottomNavigation.NavigationItemSelected += BottomNavigation_NavigationItemSelected;
+			
+			//Show Home!
+			ShowPage(Resource.Id.nav_ilianthos_houses);
+		}
+
+		private void BottomNavigation_NavigationItemSelected(object sender, BottomNavigationView.NavigationItemSelectedEventArgs e)
+		{
+			ShowPage(e.Item.ItemId);
 		}
 
 		private async Task InitModel()
@@ -70,39 +79,38 @@ namespace Hotel.Droid.Activities
 
 		private async Task Init()
 		{
-			this.ParentView = FindViewById<View>(Resource.Id.drawer_layout);
+			this.ParentView = FindViewById<View>(Resource.Id.fragment_container);
 
 			await InitModel();
 
 			Toolbar toolbar = FindViewById<Toolbar>(Resource.Id.toolbar);
 			SetSupportActionBar(toolbar);
 
-			DrawerLayout drawer = FindViewById<DrawerLayout>(Resource.Id.drawer_layout);
+			//DrawerLayout drawer = FindViewById<DrawerLayout>(Resource.Id.drawer_layout);
+			//if (this.DrawerListener != null)
+			//{
+			//	drawer.RemoveDrawerListener(this.DrawerListener);
+			//}
+			//this.DrawerListener = new ActionBarDrawerToggle(this, drawer, toolbar, Resource.String.navigation_drawer_open, Resource.String.navigation_drawer_close);
+			//drawer.AddDrawerListener(this.DrawerListener);
+			//this.DrawerListener.SyncState();
 
-			if (this.DrawerListener != null)
-			{
-				drawer.RemoveDrawerListener(this.DrawerListener);
-			}
-			this.DrawerListener = new ActionBarDrawerToggle(this, drawer, toolbar, Resource.String.navigation_drawer_open, Resource.String.navigation_drawer_close);
-			drawer.AddDrawerListener(this.DrawerListener);
-			this.DrawerListener.SyncState();
-
-			NavigationView navigationView = FindViewById<NavigationView>(Resource.Id.nav_view);
+			//NavigationView navigationView = FindViewById<NavigationView>(Resource.Id.nav_view);
 			
-			//Making the Group Titles Bold
-			IMenuItem ilianthosHousesGroupTitle = navigationView?.Menu.FindItem(Resource.Id.nav_group_title_ilianthos_houses);
-			ilianthosHousesGroupTitle?.SetTitle(UIHelper.GetBoldString(ilianthosHousesGroupTitle.TitleFormatted?.ToArray()??new char[]{}));
+			////Making the Group Titles Bold
+			//IMenuItem ilianthosHousesGroupTitle = navigationView?.Menu.FindItem(Resource.Id.nav_group_title_ilianthos_houses);
+			//ilianthosHousesGroupTitle?.SetTitle(UIHelper.GetBoldString(ilianthosHousesGroupTitle.TitleFormatted?.ToArray()??new char[]{}));
 
-			IMenuItem thingsToDoGroupTitle = navigationView?.Menu.FindItem(Resource.Id.nav_group_title_things_to_do);
-			thingsToDoGroupTitle?.SetTitle(UIHelper.GetBoldString(thingsToDoGroupTitle.TitleFormatted?.ToArray()??new char[]{}));
+			//IMenuItem thingsToDoGroupTitle = navigationView?.Menu.FindItem(Resource.Id.nav_group_title_things_to_do);
+			//thingsToDoGroupTitle?.SetTitle(UIHelper.GetBoldString(thingsToDoGroupTitle.TitleFormatted?.ToArray()??new char[]{}));
 
-			IMenuItem reservationsDoGroupTitle = navigationView?.Menu.FindItem(Resource.Id.nav_group_title_reservations);
-			reservationsDoGroupTitle?.SetTitle(UIHelper.GetBoldString(reservationsDoGroupTitle.TitleFormatted?.ToArray()??new char[]{}));
+			//IMenuItem reservationsDoGroupTitle = navigationView?.Menu.FindItem(Resource.Id.nav_group_title_reservations);
+			//reservationsDoGroupTitle?.SetTitle(UIHelper.GetBoldString(reservationsDoGroupTitle.TitleFormatted?.ToArray()??new char[]{}));
 
-			IMenuItem servicesGroupTitle = navigationView?.Menu.FindItem(Resource.Id.nav_group_title_services);
-			servicesGroupTitle?.SetTitle(UIHelper.GetBoldString(servicesGroupTitle.TitleFormatted?.ToArray()??new char[]{}));
+			//IMenuItem servicesGroupTitle = navigationView?.Menu.FindItem(Resource.Id.nav_group_title_services);
+			//servicesGroupTitle?.SetTitle(UIHelper.GetBoldString(servicesGroupTitle.TitleFormatted?.ToArray()??new char[]{}));
 
-			navigationView?.SetNavigationItemSelectedListener(this);
+			//navigationView?.SetNavigationItemSelectedListener(this);
 			
 			SetToolBarTitle(DroidUtils.GetPageTitle(GetCurrentPage()));
 			
@@ -146,13 +154,13 @@ namespace Hotel.Droid.Activities
 
 		public override void OnBackPressed()
 		{
-			DrawerLayout drawer = FindViewById<DrawerLayout>(Resource.Id.drawer_layout);
-			if (drawer!=null && drawer.IsDrawerOpen(GravityCompat.Start))
-			{
-				drawer.CloseDrawer(GravityCompat.Start);
-			}
-			else
-			{
+			//DrawerLayout drawer = FindViewById<DrawerLayout>(Resource.Id.drawer_layout);
+			//if (drawer!=null && drawer.IsDrawerOpen(GravityCompat.Start))
+			//{
+			//	drawer.CloseDrawer(GravityCompat.Start);
+			//}
+			//else
+			//{
 				if (GetCurrentPage() != (int)DroidPages.Home)
 				{
 
@@ -166,17 +174,17 @@ namespace Hotel.Droid.Activities
 				{
 					base.OnBackPressed();
 				}
-			}
+			//}
 		}
 
-		public bool OnNavigationItemSelected(IMenuItem item)
-		{
-			ShowPage(item.ItemId);
+		//public bool OnNavigationItemSelected(IMenuItem item)
+		//{
+		//	ShowPage(item.ItemId);
 
-			DrawerLayout drawer = FindViewById<DrawerLayout>(Resource.Id.drawer_layout);
-			drawer?.CloseDrawer(GravityCompat.Start);
-			return true;
-		}
+		//	//DrawerLayout drawer = FindViewById<DrawerLayout>(Resource.Id.drawer_layout);
+		//	//drawer?.CloseDrawer(GravityCompat.Start);
+		//	return true;
+		//}
 
 		private void ShowPage(int id)
 		{

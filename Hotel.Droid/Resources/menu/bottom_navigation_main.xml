@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+      xmlns:app="http://schemas.android.com/apk/res-auto">
+  <item
+    android:id="@+id/nav_ilianthos_houses"
+    android:enabled="true"
+    android:icon="@drawable/ic_menu_ilianthos_houses"
+    android:title="Home"
+    app:showAsAction="ifRoom" />
+
+  <item
+    android:id="@+id/nav_thingstodo"
+    android:enabled="true"
+    android:icon="@drawable/ic_menu_thingstodo"			
+    android:title="Services"
+    app:showAsAction="ifRoom" />
+
+  <item
+    android:id="@+id/nav_verify_reservation"
+    android:enabled="true"
+    android:icon="@drawable/ic_menu_ilianthos_houses"
+    android:title="Home3"
+    app:showAsAction="ifRoom" />
+</menu>
