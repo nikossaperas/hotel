@@ -129,6 +129,7 @@
     <Compile Include="Factories\BasicServiceRequestModelsFactory.cs" />
     <Compile Include="Factories\MealRequestModelsFactory.cs" />
     <Compile Include="Factories\TransferRequestModelsFactory.cs" />
+    <Compile Include="Fragments\ServicesFragment.cs" />
     <Compile Include="Interfaces\IAccount.cs" />
     <Compile Include="Services\FirebaseClient.cs" />
     <Compile Include="Fragments\AbstractFragment.cs" />
@@ -145,7 +146,6 @@
     <Compile Include="Fragments\MealRequestMonitorRequestsFragment.cs" />
     <Compile Include="Fragments\EventsFragment.cs" />
     <Compile Include="Fragments\RequestedServicesFragment.cs" />
-    <Compile Include="Fragments\RoomServicesFragment.cs" />
     <Compile Include="Fragments\ThingsToDoFragment.cs" />
     <Compile Include="Fragments\ThingsToDoItemFragment.cs" />
     <Compile Include="Fragments\ThingsToDoMapFragment.cs" />
@@ -503,9 +503,6 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\layout\fragment_requested_services.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <AndroidResource Include="Resources\layout\fragment_room_services.xml" />
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\layout\fragment_thingstodo.xml" />
@@ -1031,6 +1028,9 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\menu\mykonos_menu_main.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\fragment_services.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.

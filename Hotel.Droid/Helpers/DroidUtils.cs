@@ -101,6 +101,10 @@ namespace Hotel.Droid.Helpers
 					{
 						return "Hotel Services";
 					}
+				case DroidPages.Services:
+				{
+					return "Services";
+				}
 				case DroidPages.Administration:
 					{
 						return DroidPages.Administration.ToString();

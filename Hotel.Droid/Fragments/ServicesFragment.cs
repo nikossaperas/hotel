@@ -9,14 +9,14 @@ using Android.App;
 using Android.Support.V7.Widget;
 using AndroidX.CardView.Widget;
 using Hotel.Droid.Activities;
-using Hotel.Droid.Helpers;
 using Framework.Common;
 using Hotel.Droid.Services;
 
 namespace Hotel.Droid.Fragments
 {
-	public class RoomServicesFragment : AbstractFragment
+	public class ServicesFragment: AbstractFragment
 	{
+		
 		private CardView RoomServicesCardView;
 
 		private IDisposable doNotDisturbClickObservable;
@@ -37,14 +37,9 @@ namespace Hotel.Droid.Fragments
 		private IDisposable mealRequestClickObservable;
 		private AppCompatImageView mealRequestImageView;
 
-		public RoomServicesFragment()
-		{
-
-		}
-
 		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
 		{
-			return inflater.Inflate(Resource.Layout.fragment_room_services, container, false);
+			return inflater.Inflate(Resource.Layout.fragment_services, container, false);
 		}
 
 		public override void OnViewCreated(View view, Bundle savedInstanceState)

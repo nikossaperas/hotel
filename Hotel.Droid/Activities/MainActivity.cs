@@ -28,7 +28,7 @@ using FragmentTransaction = Android.Support.V4.App.FragmentTransaction;
 namespace Hotel.Droid.Activities
 {
 	[Activity(WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme.NoActionBar", ScreenOrientation = ScreenOrientation.Portrait)]
-	public class MainActivity : AbstractActivity//, NavigationView.IOnNavigationItemSelectedListener
+	public class MainActivity : AbstractActivity
 	{
 		public List<House> HousesModel;
 		private IMenuItem PartnerAdministrationMenuItem;
@@ -85,16 +85,7 @@ namespace Hotel.Droid.Activities
 
 			Toolbar toolbar = FindViewById<Toolbar>(Resource.Id.toolbar);
 			SetSupportActionBar(toolbar);
-
-			//DrawerLayout drawer = FindViewById<DrawerLayout>(Resource.Id.drawer_layout);
-			//if (this.DrawerListener != null)
-			//{
-			//	drawer.RemoveDrawerListener(this.DrawerListener);
-			//}
-			//this.DrawerListener = new ActionBarDrawerToggle(this, drawer, toolbar, Resource.String.navigation_drawer_open, Resource.String.navigation_drawer_close);
-			//drawer.AddDrawerListener(this.DrawerListener);
-			//this.DrawerListener.SyncState();
-
+			
 			//NavigationView navigationView = FindViewById<NavigationView>(Resource.Id.nav_view);
 
 			////Making the Group Titles Bold
@@ -262,10 +253,10 @@ namespace Hotel.Droid.Activities
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new RequestedServicesFragment()).Commit();
 					break;
-				case (int)DroidPages.RoomServices:
-					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.RoomServices));
+				case (int)DroidPages.Services:
+					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Services));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
-					fragmentTransaction.Replace(Resource.Id.fragment_container, new RoomServicesFragment()).Commit();
+					fragmentTransaction.Replace(Resource.Id.fragment_container, new ServicesFragment()).Commit();
 					break;
 				case (int)DroidPages.HotelServices:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.HotelServices));
@@ -384,10 +375,10 @@ namespace Hotel.Droid.Activities
 					return DroidPages.VerifyReservation;
 				case RequestedServicesFragment _:
 					return DroidPages.RequestedServices;
-				case RoomServicesFragment _:
-					return DroidPages.RoomServices;
 				case HotelServicesFragment _:
 					return DroidPages.HotelServices;
+				case ServicesFragment _:
+					return DroidPages.Services;
 				case AdministrationFragment _:
 					return DroidPages.Administration;
 				default:
