@@ -14,7 +14,10 @@
 		RequestedServices = 9,
 		RoomServices = 10,
 		HotelServices = 11,
-		Administration = 12
+		Administration = 12,
+		Services = 13,
+		Account = 14,
+		Mykonos = 15,
 	}
 
 	public enum MealRequestsMonitorPages

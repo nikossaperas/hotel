@@ -1,8 +1,8 @@
-﻿using Android.App;
+﻿using System;
+using Android.App;
 using Android.Content;
 using Android.Content.PM;
 using Android.OS;
-using Android.Support.V7.App;
 using Android.Views;
 using System.Collections.Generic;
 using System.Linq;
@@ -32,13 +32,11 @@ namespace Hotel.Droid.Activities
 		public List<House> HousesModel;
 		private IMenuItem PartnerAdministrationMenuItem;
 		private BottomNavigationView BottomNavigation;
-		
+		private PopupMenu PopupMenu;
+
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
 			base.OnCreate(savedInstanceState);
-
-			//Set the locale
-			//base.SetLocale();
 
 			SetContentView(Resource.Layout.activity_main);
 
@@ -46,15 +44,16 @@ namespace Hotel.Droid.Activities
 				CreateNotificationChannel();
 
 			if (savedInstanceState == null)
-			{
-				this.SupportFragmentManager.BeginTransaction().Replace(Resource.Id.fragment_container, new IlianthosHousesFragment()).Commit();
-			}
+				this.SupportFragmentManager.BeginTransaction().Replace(Resource.Id.fragment_container, new HomeFragment()).Commit();
 
 			this.BottomNavigation = FindViewById<BottomNavigationView>(Resource.Id.bottom_navigation);
+			if (this.BottomNavigation == null)
+				return;
+
 			this.BottomNavigation.NavigationItemSelected += BottomNavigation_NavigationItemSelected;
-			
+
 			//Show Home!
-			ShowPage(Resource.Id.nav_ilianthos_houses);
+			ShowPage(Resource.Id.nav_home);
 		}
 
 		private void BottomNavigation_NavigationItemSelected(object sender, BottomNavigationView.NavigationItemSelectedEventArgs e)
@@ -64,7 +63,7 @@ namespace Hotel.Droid.Activities
 
 		private async Task InitModel()
 		{
-			string jsonModel = this.Intent.GetStringExtra("housesModel");
+			string jsonModel = this.Intent?.GetStringExtra("housesModel");
 			if (string.IsNullOrEmpty(jsonModel))
 			{
 				jsonModel = await SecureStorage.GetAsync("housesModel");
@@ -96,7 +95,7 @@ namespace Hotel.Droid.Activities
 			//this.DrawerListener.SyncState();
 
 			//NavigationView navigationView = FindViewById<NavigationView>(Resource.Id.nav_view);
-			
+
 			////Making the Group Titles Bold
 			//IMenuItem ilianthosHousesGroupTitle = navigationView?.Menu.FindItem(Resource.Id.nav_group_title_ilianthos_houses);
 			//ilianthosHousesGroupTitle?.SetTitle(UIHelper.GetBoldString(ilianthosHousesGroupTitle.TitleFormatted?.ToArray()??new char[]{}));
@@ -111,9 +110,9 @@ namespace Hotel.Droid.Activities
 			//servicesGroupTitle?.SetTitle(UIHelper.GetBoldString(servicesGroupTitle.TitleFormatted?.ToArray()??new char[]{}));
 
 			//navigationView?.SetNavigationItemSelectedListener(this);
-			
+
 			SetToolBarTitle(DroidUtils.GetPageTitle(GetCurrentPage()));
-			
+
 			//PreLoadImages();
 		}
 
@@ -161,30 +160,39 @@ namespace Hotel.Droid.Activities
 			//}
 			//else
 			//{
-				if (GetCurrentPage() != (int)DroidPages.Home)
-				{
+			if (GetCurrentPage() != (int)DroidPages.Home)
+			{
 
-					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Home));
-					this.SupportFragmentManager.BeginTransaction().Replace(Resource.Id.fragment_container, new IlianthosHousesFragment()).Commit();
-					SaveCurrentSelectedPage();
+				SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Home));
+				this.SupportFragmentManager.BeginTransaction().Replace(Resource.Id.fragment_container, new HomeFragment()).Commit();
+				SaveCurrentSelectedPage();
 
-					//ReclaimMemory();
-				}
-				else
-				{
-					base.OnBackPressed();
-				}
+				//ReclaimMemory();
+			}
+			else
+			{
+				base.OnBackPressed();
+			}
 			//}
 		}
 
-		//public bool OnNavigationItemSelected(IMenuItem item)
-		//{
-		//	ShowPage(item.ItemId);
+		private void ShowMykonosPopUpMenu()
+		{
+			if (this.PopupMenu == null)
+			{
+				this.PopupMenu = new PopupMenu(this, FindViewById(Resource.Id.nav_mykonos));
+				MenuInflater inflater = this.PopupMenu.MenuInflater;
+				inflater.Inflate(Resource.Menu.mykonos_menu_main, this.PopupMenu.Menu);
+				this.PopupMenu.SetOnMenuItemClickListener(new MykonosPopMenuItemClickListener(this));
+			}
 
-		//	//DrawerLayout drawer = FindViewById<DrawerLayout>(Resource.Id.drawer_layout);
-		//	//drawer?.CloseDrawer(GravityCompat.Start);
-		//	return true;
-		//}
+			this.PopupMenu.Show();
+		}
+
+		public void HandleMykonosMenuPopUpItemClickListener(int id)
+		{
+			ShowPage(id);
+		}
 
 		private void ShowPage(int id)
 		{
@@ -201,83 +209,73 @@ namespace Hotel.Droid.Activities
 				case (int)DroidPages.Home:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Home));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
-					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
-					fragmentTransaction.Replace(Resource.Id.fragment_container, new IlianthosHousesFragment()).Commit();
+					fragmentTransaction.Replace(Resource.Id.fragment_container, new HomeFragment()).Commit();
+					break;
+				case (int)DroidPages.Mykonos:
+					ShowMykonosPopUpMenu();
 					break;
 				case (int)DroidPages.Helios:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Helios));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
-					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new HeliosFragment()).Commit();
 					break;
 				case (int)DroidPages.Anthos:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Anthos));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
-					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new AnthosFragment()).Commit();
 					break;
 				case (int)DroidPages.Faethon:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Faethon));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
-					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new FaethonFragment()).Commit();
 					break;
 				case (int)DroidPages.ThingsToDo:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.ThingsToDo));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
-					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new ThingsToDoFragment()).Commit();
 					break;
 				case (int)DroidPages.Events:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Events));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
-					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new EventsFragment()).Commit();
 					break;
 				case (int)DroidPages.Map:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Map));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
-					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new ThingsToDoMapFragment()).Commit();
 					break;
 				case (int)DroidPages.Info:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Info));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
-					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new InfoFragment()).Commit();
 					break;
 				case (int)DroidPages.VerifyReservation:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.VerifyReservation));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
-					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new VerifyReservationFragment()).Commit();
 					break;
 				case (int)DroidPages.RequestedServices:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.RequestedServices));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
-					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new RequestedServicesFragment()).Commit();
 					break;
 				case (int)DroidPages.RoomServices:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.RoomServices));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
-					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new RoomServicesFragment()).Commit();
 					break;
 				case (int)DroidPages.HotelServices:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.HotelServices));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
-					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new HotelServicesFragment()).Commit();
 					break;
 				case (int)DroidPages.Administration:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Administration));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
-					fragmentTransaction.SetCustomAnimations(Resource.Animation.custom_fade_in, Resource.Animation.custom_fade_out);
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new AdministrationFragment()).Commit();
 					break;
 			}
-			
+
 			//ReclaimMemory();
 
 			SaveCurrentSelectedPage();
@@ -287,8 +285,14 @@ namespace Hotel.Droid.Activities
 		{
 			switch (layoutId)
 			{
-				case Resource.Id.nav_ilianthos_houses:
+				case Resource.Id.nav_home:
 					return (int)DroidPages.Home;
+				case Resource.Id.nav_services:
+					return (int)DroidPages.Services;
+				case Resource.Id.nav_account:
+					return (int)DroidPages.Account;
+				case Resource.Id.nav_mykonos:
+					return (int)DroidPages.Mykonos;
 				case Resource.Id.nav_helios:
 					return (int)DroidPages.Helios;
 				case Resource.Id.nav_anthos:
@@ -357,7 +361,7 @@ namespace Hotel.Droid.Activities
 
 			switch (currentFragment)
 			{
-				case IlianthosHousesFragment _:
+				case HomeFragment _:
 					return DroidPages.Home;
 				case HeliosFragment _:
 					return DroidPages.Helios;
@@ -478,6 +482,25 @@ namespace Hotel.Droid.Activities
 			catch (System.Exception)
 			{
 
+			}
+		}
+
+		private class MykonosPopMenuItemClickListener : Java.Lang.Object, PopupMenu.IOnMenuItemClickListener
+		{
+			private WeakReference<MainActivity> WeakMainActivity;
+			public MykonosPopMenuItemClickListener(MainActivity mainActivity)
+			{
+				this.WeakMainActivity = new WeakReference<MainActivity>(mainActivity);
+			}
+
+			public bool OnMenuItemClick(IMenuItem item)
+			{
+				if (this.WeakMainActivity.TryGetTarget(out MainActivity activity))
+				{
+					activity.HandleMykonosMenuPopUpItemClickListener(item.ItemId);
+				}
+
+				return true;
 			}
 		}
 

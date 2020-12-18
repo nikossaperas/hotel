@@ -27,22 +27,7 @@
 
 	<item android:id="@+id/nav_group_title_things_to_do" android:title="Mykonos">
 		<menu>
-			<item
-				android:id="@+id/nav_thingstodo"
-				android:icon="@drawable/ic_menu_thingstodo"				
-				android:title="Things to do" />
-			<item
-				android:id="@+id/nav_events"
-				android:icon="@drawable/ic_menu_events"				
-				android:title="Events" />
-			<item
-				android:id="@+id/nav_thingstodomap"
-				android:icon="@drawable/ic_menu_map"
-				android:title="Map" />
-			<item
-				android:id="@+id/nav_info"
-				android:icon="@drawable/ic_menu_info"
-				android:title="Information" />
+		
 		</menu>
 	</item>
 

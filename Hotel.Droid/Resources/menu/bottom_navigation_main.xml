@@ -2,23 +2,31 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
       xmlns:app="http://schemas.android.com/apk/res-auto">
   <item
-    android:id="@+id/nav_ilianthos_houses"
+    android:id="@+id/nav_home"
     android:enabled="true"
     android:icon="@drawable/ic_menu_ilianthos_houses"
     android:title="Home"
-    app:showAsAction="ifRoom" />
+    app:showAsAction="always" />
 
   <item
-    android:id="@+id/nav_thingstodo"
+    android:id="@+id/nav_services"
     android:enabled="true"
-    android:icon="@drawable/ic_menu_thingstodo"			
+    android:icon="@drawable/requested_services"			
     android:title="Services"
-    app:showAsAction="ifRoom" />
+    app:showAsAction="always" />
 
   <item
-    android:id="@+id/nav_verify_reservation"
+    android:id="@+id/nav_account"
     android:enabled="true"
-    android:icon="@drawable/ic_menu_ilianthos_houses"
-    android:title="Home3"
-    app:showAsAction="ifRoom" />
+    android:icon="@drawable/ic_menu_account"			
+    android:title="Services"
+    app:showAsAction="always" />
+
+  <item
+    android:id="@+id/nav_mykonos"
+    android:enabled="true"
+    android:icon="@drawable/ic_menu_small_circle_solid"
+    android:title="Mykonos"
+    app:actionViewClass="android.widget.ImageButton"
+    app:showAsAction="always" />
 </menu>

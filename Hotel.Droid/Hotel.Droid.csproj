@@ -138,7 +138,7 @@
     <Compile Include="Fragments\FaethonFragment.cs" />
     <Compile Include="Fragments\HeliosFragment.cs" />
     <Compile Include="Fragments\HotelServicesFragment.cs" />
-    <Compile Include="Fragments\IlianthosHousesFragment.cs" />
+    <Compile Include="Fragments\HomeFragment.cs" />
     <Compile Include="Fragments\InfoFragment.cs" />
     <Compile Include="Activities\MealRequestActivity.cs" />
     <Compile Include="Fragments\MealRequestMonitorMenuFragment.cs" />
@@ -1028,6 +1028,9 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\menu\bottom_navigation_main.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\menu\mykonos_menu_main.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
