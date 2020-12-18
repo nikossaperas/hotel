@@ -12,6 +12,7 @@ using Android.Runtime;
 using Xamarin.Essentials;
 using FFImageLoading;
 using Android.Gms.Common;
+using Android.Support.V7.View.Menu;
 using Android.Support.V7.Widget;
 using Framework.Common;
 using Framework.Helpers;
@@ -178,15 +179,17 @@ namespace Hotel.Droid.Activities
 
 		private void ShowMykonosPopUpMenu()
 		{
+			View menuItem = FindViewById(Resource.Id.nav_mykonos);
+
 			if (this.PopupMenu == null)
-			{
-				this.PopupMenu = new PopupMenu(this, FindViewById(Resource.Id.nav_mykonos));
-				MenuInflater inflater = this.PopupMenu.MenuInflater;
-				inflater.Inflate(Resource.Menu.mykonos_menu_main, this.PopupMenu.Menu);
+			{	
+				this.PopupMenu = new PopupMenu(this, menuItem);
+				this.PopupMenu.Inflate(Resource.Menu.mykonos_menu_main);
 				this.PopupMenu.SetOnMenuItemClickListener(new MykonosPopMenuItemClickListener(this));
 			}
-
-			this.PopupMenu.Show();
+			MenuPopupHelper menuHelper = new MenuPopupHelper(this, (MenuBuilder) this.PopupMenu.Menu, menuItem);
+			menuHelper.SetForceShowIcon(true);
+			menuHelper.Show();
 		}
 
 		public void HandleMykonosMenuPopUpItemClickListener(int id)
