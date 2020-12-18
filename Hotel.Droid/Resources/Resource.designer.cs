@@ -9659,31 +9659,31 @@ namespace Hotel.Droid
 			public const int activity_contact = 2131492899;
 			
 			// aapt resource value: 0x7F0C0024
-			public const int activity_full_map = 2131492900;
+			public const int activity_event = 2131492900;
 			
 			// aapt resource value: 0x7F0C0025
-			public const int activity_general_description = 2131492901;
+			public const int activity_full_map = 2131492901;
 			
 			// aapt resource value: 0x7F0C0026
-			public const int activity_info_type = 2131492902;
+			public const int activity_general_description = 2131492902;
 			
 			// aapt resource value: 0x7F0C0027
-			public const int activity_main = 2131492903;
+			public const int activity_info_type = 2131492903;
 			
 			// aapt resource value: 0x7F0C0028
-			public const int activity_meal_request = 2131492904;
-			
-			// aapt resource value: 0x7F0C002B
-			public const int activity_meal_requests_monitor = 2131492907;
+			public const int activity_main = 2131492904;
 			
 			// aapt resource value: 0x7F0C0029
-			public const int activity_meal_request_basket = 2131492905;
-			
-			// aapt resource value: 0x7F0C002A
-			public const int activity_meal_request_item_details = 2131492906;
+			public const int activity_meal_request = 2131492905;
 			
 			// aapt resource value: 0x7F0C002C
-			public const int activity_notification = 2131492908;
+			public const int activity_meal_requests_monitor = 2131492908;
+			
+			// aapt resource value: 0x7F0C002A
+			public const int activity_meal_request_basket = 2131492906;
+			
+			// aapt resource value: 0x7F0C002B
+			public const int activity_meal_request_item_details = 2131492907;
 			
 			// aapt resource value: 0x7F0C002D
 			public const int activity_payment = 2131492909;
@@ -9794,28 +9794,28 @@ namespace Hotel.Droid
 			public const int fragment_anthos = 2131492944;
 			
 			// aapt resource value: 0x7F0C0051
-			public const int fragment_faethon = 2131492945;
+			public const int fragment_events = 2131492945;
 			
 			// aapt resource value: 0x7F0C0052
-			public const int fragment_helios = 2131492946;
+			public const int fragment_faethon = 2131492946;
 			
 			// aapt resource value: 0x7F0C0053
-			public const int fragment_house_common = 2131492947;
+			public const int fragment_helios = 2131492947;
 			
 			// aapt resource value: 0x7F0C0054
-			public const int fragment_ilianthoshouses = 2131492948;
+			public const int fragment_house_common = 2131492948;
 			
 			// aapt resource value: 0x7F0C0055
-			public const int fragment_info = 2131492949;
+			public const int fragment_ilianthoshouses = 2131492949;
 			
 			// aapt resource value: 0x7F0C0056
-			public const int fragment_meal_requests_monitor_menu = 2131492950;
+			public const int fragment_info = 2131492950;
 			
 			// aapt resource value: 0x7F0C0057
-			public const int fragment_meal_requests_monitor_requests = 2131492951;
+			public const int fragment_meal_requests_monitor_menu = 2131492951;
 			
 			// aapt resource value: 0x7F0C0058
-			public const int fragment_notifications = 2131492952;
+			public const int fragment_meal_requests_monitor_requests = 2131492952;
 			
 			// aapt resource value: 0x7F0C0059
 			public const int fragment_partners = 2131492953;
@@ -9851,34 +9851,34 @@ namespace Hotel.Droid
 			public const int holder_carousel = 2131492963;
 			
 			// aapt resource value: 0x7F0C0064
-			public const int holder_gallery = 2131492964;
+			public const int holder_event = 2131492964;
 			
 			// aapt resource value: 0x7F0C0065
-			public const int holder_infoitem = 2131492965;
+			public const int holder_gallery = 2131492965;
 			
 			// aapt resource value: 0x7F0C0066
-			public const int holder_meal_request_category_item = 2131492966;
+			public const int holder_infoitem = 2131492966;
 			
 			// aapt resource value: 0x7F0C0067
-			public const int holder_meal_request_header_item = 2131492967;
+			public const int holder_meal_request_category_item = 2131492967;
 			
 			// aapt resource value: 0x7F0C0068
-			public const int holder_meal_request_item = 2131492968;
+			public const int holder_meal_request_header_item = 2131492968;
 			
 			// aapt resource value: 0x7F0C0069
-			public const int holder_meal_request_monitor_item = 2131492969;
+			public const int holder_meal_request_item = 2131492969;
 			
 			// aapt resource value: 0x7F0C006A
-			public const int holder_meal_request_monitor_menu_category_item = 2131492970;
+			public const int holder_meal_request_monitor_item = 2131492970;
 			
 			// aapt resource value: 0x7F0C006B
-			public const int holder_meal_request_monitor_menu_item = 2131492971;
+			public const int holder_meal_request_monitor_menu_category_item = 2131492971;
 			
 			// aapt resource value: 0x7F0C006C
-			public const int holder_meal_request_order_item = 2131492972;
+			public const int holder_meal_request_monitor_menu_item = 2131492972;
 			
 			// aapt resource value: 0x7F0C006D
-			public const int holder_notification = 2131492973;
+			public const int holder_meal_request_order_item = 2131492973;
 			
 			// aapt resource value: 0x7F0C006E
 			public const int holder_requested_services_request_item = 2131492974;

@@ -411,7 +411,7 @@
     <AndroidResource Include="Resources\layout\activity_meal_requests_monitor.xml" />
   </ItemGroup>
   <ItemGroup>
-    <AndroidResource Include="Resources\layout\activity_notification.xml" />
+    <AndroidResource Include="Resources\layout\activity_event.xml" />
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\layout\activity_payment.xml" />
@@ -492,7 +492,7 @@
     <AndroidResource Include="Resources\layout\fragment_meal_requests_monitor_requests.xml" />
   </ItemGroup>
   <ItemGroup>
-    <AndroidResource Include="Resources\layout\fragment_notifications.xml" />
+    <AndroidResource Include="Resources\layout\fragment_events.xml" />
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\layout\fragment_partners.xml" />
@@ -552,7 +552,7 @@
     <AndroidResource Include="Resources\layout\holder_meal_request_order_item.xml" />
   </ItemGroup>
   <ItemGroup>
-    <AndroidResource Include="Resources\layout\holder_notification.xml" />
+    <AndroidResource Include="Resources\layout\holder_event.xml" />
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\layout\holder_requested_services_request_item.xml" />
