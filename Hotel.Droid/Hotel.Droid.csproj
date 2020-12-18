@@ -129,6 +129,7 @@
     <Compile Include="Factories\BasicServiceRequestModelsFactory.cs" />
     <Compile Include="Factories\MealRequestModelsFactory.cs" />
     <Compile Include="Factories\TransferRequestModelsFactory.cs" />
+    <Compile Include="Fragments\AccountFragment.cs" />
     <Compile Include="Fragments\ServicesFragment.cs" />
     <Compile Include="Interfaces\IAccount.cs" />
     <Compile Include="Services\FirebaseClient.cs" />
@@ -1027,6 +1028,9 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\layout\fragment_services.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\fragment_account.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.

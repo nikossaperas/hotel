@@ -205,6 +205,11 @@ namespace Hotel.Droid.Activities
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new HomeFragment()).Commit();
 					break;
+				case (int)DroidPages.Account:
+					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Account));
+					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
+					fragmentTransaction.Replace(Resource.Id.fragment_container, new AccountFragment()).Commit();
+					break;
 				case (int)DroidPages.Mykonos:
 					ShowMykonosPopUpMenu();
 					break;

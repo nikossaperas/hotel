@@ -401,7 +401,6 @@ namespace Hotel.Droid.Fragments
 			}
 		}
 
-
 		private class VerifyPartnerTask : AsyncTask
 		{
 			private WeakReference<VerifyReservationFragment> weakVerifyReservationFragment;

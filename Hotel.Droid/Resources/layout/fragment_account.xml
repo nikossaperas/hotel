@@ -1,0 +1,52 @@
+﻿  <android.support.constraint.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:background="@android:color/darker_gray"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+     <LinearLayout 
+       android:id="@+id/fragment_account_linear_layout"
+       android:layout_width="wrap_content"
+       android:layout_height="wrap_content"
+       android:orientation="horizontal"
+       app:layout_constraintStart_toStartOf="parent"
+       app:layout_constraintEnd_toEndOf="parent"
+       app:layout_constraintTop_toTopOf="parent"
+       android:padding="2dp">
+      
+       <Button
+         android:id="@+id/fragment_account_verify_reservation_button"
+         android:layout_width="wrap_content"
+         android:layout_height="wrap_content"
+         android:textSize="12sp"
+         android:background="@color/colorPrimary"
+         android:textColor="@android:color/white"
+         android:text="Verify Reservation"/>
+
+       <Button
+         android:id="@+id/fragment_account_requested_services_button"
+         android:layout_width="wrap_content"
+         android:layout_height="wrap_content"
+         android:textSize="12sp"
+         android:background="@color/colorPrimary"
+         android:textColor="@android:color/white"
+         android:text="Requested Services"/>
+
+     </LinearLayout>
+
+    <FrameLayout 
+      android:id="@+id/fragment_account_container"
+      android:layout_width="match_parent"
+      android:layout_height="0dp"
+      android:layout_weight="1"
+      android:background="@android:color/black"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintTop_toBottomOf="@+id/fragment_account_linear_layout"
+      app:layout_constraintBottom_toBottomOf="parent">
+    </FrameLayout>
+
+  </android.support.constraint.ConstraintLayout>
+
