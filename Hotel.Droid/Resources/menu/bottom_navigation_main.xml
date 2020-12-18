@@ -19,7 +19,7 @@
     android:id="@+id/nav_account"
     android:enabled="true"
     android:icon="@drawable/ic_menu_account"			
-    android:title="Services"
+    android:title="Account"
     app:showAsAction="always" />
 
   <item
