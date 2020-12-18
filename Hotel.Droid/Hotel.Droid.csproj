@@ -138,7 +138,6 @@
     <Compile Include="Fragments\BaseFragment.cs" />
     <Compile Include="Fragments\FaethonFragment.cs" />
     <Compile Include="Fragments\HeliosFragment.cs" />
-    <Compile Include="Fragments\HotelServicesFragment.cs" />
     <Compile Include="Fragments\HomeFragment.cs" />
     <Compile Include="Fragments\InfoFragment.cs" />
     <Compile Include="Activities\MealRequestActivity.cs" />
@@ -476,9 +475,6 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\layout\fragment_helios.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <AndroidResource Include="Resources\layout\fragment_hotel_services.xml" />
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\layout\fragment_house_common.xml" />

@@ -12,12 +12,10 @@
 		Info = 7,
 		VerifyReservation = 8,
 		RequestedServices = 9,
-		RoomServices = 10,
-		HotelServices = 11,
-		Administration = 12,
-		Services = 13,
-		Account = 14,
-		Mykonos = 15,
+		Administration = 10,
+		Services = 11,
+		Account = 12,
+		Mykonos = 13,
 	}
 
 	public enum MealRequestsMonitorPages

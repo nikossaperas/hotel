@@ -258,11 +258,6 @@ namespace Hotel.Droid.Activities
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new ServicesFragment()).Commit();
 					break;
-				case (int)DroidPages.HotelServices:
-					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.HotelServices));
-					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
-					fragmentTransaction.Replace(Resource.Id.fragment_container, new HotelServicesFragment()).Commit();
-					break;
 				case (int)DroidPages.Administration:
 					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Administration));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
@@ -305,10 +300,6 @@ namespace Hotel.Droid.Activities
 					return (int)DroidPages.VerifyReservation;
 				case Resource.Id.nav_requested_services:
 					return (int)DroidPages.RequestedServices;
-				case Resource.Id.nav_room_services:
-					return (int)DroidPages.RoomServices;
-				case Resource.Id.nav_hotel_services:
-					return (int)DroidPages.HotelServices;
 				case Resource.Id.nav_administration:
 					return (int)DroidPages.Administration;
 				default:
@@ -375,8 +366,6 @@ namespace Hotel.Droid.Activities
 					return DroidPages.VerifyReservation;
 				case RequestedServicesFragment _:
 					return DroidPages.RequestedServices;
-				case HotelServicesFragment _:
-					return DroidPages.HotelServices;
 				case ServicesFragment _:
 					return DroidPages.Services;
 				case AdministrationFragment _:

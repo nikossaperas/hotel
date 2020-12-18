@@ -45,14 +45,7 @@
     </item>
 	<item android:id="@+id/nav_group_title_services" android:title="Services">
 		<menu>
-			<item
-                android:id="@+id/nav_room_services"
-                android:icon="@drawable/ic_menu_small_circle_solid"
-                android:title="Room Services" />
-			<item
-				android:id="@+id/nav_hotel_services"
-        android:icon="@drawable/ic_menu_small_circle_solid"
-				android:title="Hotel Services" />
+		
 		</menu>			
 	</item>	
 </menu>

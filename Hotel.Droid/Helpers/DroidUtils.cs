@@ -93,14 +93,6 @@ namespace Hotel.Droid.Helpers
 					{
 						return "Information";
 					}
-				case DroidPages.RoomServices:
-					{
-						return "Room Services";
-					}
-				case DroidPages.HotelServices:
-					{
-						return "Hotel Services";
-					}
 				case DroidPages.Services:
 				{
 					return "Services";
