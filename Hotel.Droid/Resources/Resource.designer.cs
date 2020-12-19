@@ -7496,16 +7496,16 @@ namespace Hotel.Droid
 			public const int forever = 2131296509;
 			
 			// aapt resource value: 0x7F0900FE
-			public const int fragment_account_container = 2131296510;
+			public const int fragment_account_linear_layout = 2131296510;
 			
 			// aapt resource value: 0x7F0900FF
-			public const int fragment_account_linear_layout = 2131296511;
+			public const int fragment_account_requested_services_button = 2131296511;
 			
 			// aapt resource value: 0x7F090100
-			public const int fragment_account_requested_services_button = 2131296512;
+			public const int fragment_account_verify_reservation_button = 2131296512;
 			
 			// aapt resource value: 0x7F090101
-			public const int fragment_account_verify_reservation_button = 2131296513;
+			public const int fragment_account_viewpager = 2131296513;
 			
 			// aapt resource value: 0x7F090102
 			public const int fragment_administration_ACOnDemand_request_badge = 2131296514;

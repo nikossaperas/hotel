@@ -1,11 +1,15 @@
 ﻿using System;
+using System.Collections.Generic;
 using Android.OS;
 using Android.Views;
 using Android.Widget;
 using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using System.Threading;
+using Android.Support.V4.App;
 using Framework.Common;
+using Hotel.Droid.Adapters;
+using Hotel.Droid.CustomViews;
 
 namespace Hotel.Droid.Fragments
 {
@@ -15,6 +19,7 @@ namespace Hotel.Droid.Fragments
 		private IDisposable requestedServicesClickObservable;
 		private Button verifyReservationButton;
 		private Button requestedServicesButton;
+		private ParallaxViewPager viewPager;
 
 		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
 		{
@@ -25,8 +30,9 @@ namespace Hotel.Droid.Fragments
 		{
 			this.verifyReservationButton = this.View.FindViewById<Button>(Resource.Id.fragment_account_verify_reservation_button);
 			this.requestedServicesButton = this.View.FindViewById<Button>(Resource.Id.fragment_account_requested_services_button);
+			this.viewPager = this.View.FindViewById<ParallaxViewPager>(Resource.Id.fragment_account_viewpager);
 
-			if (this.verifyReservationButton == null || this.requestedServicesButton == null)
+			if (this.verifyReservationButton == null || this.requestedServicesButton == null || this.viewPager == null)
 				return;
 
 			verifyReservationClickObservable?.Dispose();
@@ -43,7 +49,7 @@ namespace Hotel.Droid.Fragments
 					{
 						this.verifyReservationButton.Selected = true;
 						this.requestedServicesButton.Selected = false;
-						SetSelectedFragment();
+						SelectFragment();
 					});
 
 
@@ -61,7 +67,7 @@ namespace Hotel.Droid.Fragments
 					{
 						this.verifyReservationButton.Selected = false;
 						this.requestedServicesButton.Selected = true;
-						SetSelectedFragment();
+						SelectFragment();
 					});
 
 
@@ -71,37 +77,59 @@ namespace Hotel.Droid.Fragments
 			{
 				this.requestedServicesButton.Selected = true;
 				this.verifyReservationButton.Selected = false;
-				SetSelectedFragment();
+				
 			}
 			else
 			{
 				this.requestedServicesButton.Selected = false;
 				this.verifyReservationButton.Selected = true;
-				SetSelectedFragment();
+				
 			}
+
+			SetAdapter();
 		}
 
 		public void DisposeSubscriptions()
 		{
-			if(this.ChildFragmentManager.BackStackEntryCount>0)
+			if (this.ChildFragmentManager.BackStackEntryCount > 0)
 				this.ChildFragmentManager.PopBackStack();
 
 			verifyReservationClickObservable?.Dispose();
 			requestedServicesClickObservable?.Dispose();
 		}
 
-		private void SetSelectedFragment()
+
+		private void SelectFragment()
 		{
-			if (this.verifyReservationButton.Selected)
+			int currentItem = this.viewPager.CurrentItem;
+			if (currentItem == 0)
 			{
-				this.ChildFragmentManager.BeginTransaction().Replace(Resource.Id.fragment_account_container, new VerifyReservationFragment()).Commit();
+				int se = currentItem + 1;
+				this.viewPager.OverrideDuration(true);
+				this.viewPager.SetCurrentItem(se, true);
 			}
-			else if (this.requestedServicesButton.Selected)
+			else
 			{
-				this.ChildFragmentManager.BeginTransaction().Replace(Resource.Id.fragment_account_container, new RequestedServicesFragment()).Commit();
+				int se = currentItem - 1;
+				this.viewPager.OverrideDuration(true);
+				this.viewPager.SetCurrentItem(se, true);
 			}
 		}
-		
+
+		private void SetAdapter()
+		{
+			if (this.viewPager.Adapter == null)
+			{
+				List<Fragment> fragments = new List<Fragment>
+				{
+					new VerifyReservationFragment(),
+					new RequestedServicesFragment()
+				};
+
+				this.viewPager.Adapter = new ThingsToDoPagerAdapter(this.ChildFragmentManager, fragments);
+			}
+		}
+
 		public override void OnResume()
 		{
 			Init();
@@ -117,7 +145,7 @@ namespace Hotel.Droid.Fragments
 		public override void OnSaveInstanceState(Bundle outState)
 		{
 			Bundle existingExtras = this.Activity.Intent?.Extras ?? new Bundle();
-			existingExtras.PutBoolean("accountIsRequestedServicesSelected",this.requestedServicesButton.Selected);
+			existingExtras.PutBoolean("accountIsRequestedServicesSelected", this.requestedServicesButton.Selected);
 			this.Activity.Intent?.PutExtras(existingExtras);
 			base.OnSaveInstanceState(outState);
 		}
