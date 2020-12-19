@@ -134,6 +134,53 @@
 
             </android.support.v7.widget.CardView>
 
+            <android.support.v7.widget.CardView
+              android:id="@+id/partner_cardview"
+              android:visibility="gone"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_margin="5dp"
+              app:cardElevation="4dp"
+              app:cardCornerRadius="4dp"
+              app:cardBackgroundColor="@android:color/white"
+              app:layout_constraintStart_toStartOf="parent"
+              app:layout_constraintEnd_toEndOf="parent"
+              app:layout_constraintTop_toBottomOf="@+id/verify_reservation_guideline">
+
+              <android.support.constraint.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <Button
+                  android:id="@+id/btn_partner_administration"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:background="@color/colorPrimary"
+                  android:textColor="@android:color/white"
+                  android:text="Administration"
+                  android:layout_margin="5dp"
+                  app:layout_constraintEnd_toEndOf="parent"
+                  app:layout_constraintStart_toStartOf="parent"
+                  app:layout_constraintTop_toTopOf="parent">
+                </Button>
+
+                <Button
+                  android:id="@+id/btn_partner_payments"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:background="@color/colorPrimary"
+                  android:textColor="@android:color/white"
+                  android:text="Payments"
+                  android:layout_margin="5dp"
+                  app:layout_constraintEnd_toEndOf="parent"
+                  app:layout_constraintStart_toStartOf="parent"
+                  app:layout_constraintTop_toBottomOf="@+id/btn_partner_administration">
+                </Button>
+
+              </android.support.constraint.ConstraintLayout>
+
+            </android.support.v7.widget.CardView>
+
         </android.support.constraint.ConstraintLayout>
 
     </ScrollView>

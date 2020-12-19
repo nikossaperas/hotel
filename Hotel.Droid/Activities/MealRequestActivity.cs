@@ -31,7 +31,7 @@ using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.Droid.Activities
 {
-	[Activity(WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
+	[Activity(WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 
 	public class MealRequestActivity : AbstractActivity
 	{
@@ -74,8 +74,7 @@ namespace Hotel.Droid.Activities
 				titleBarTextView.Text = GetString(Resource.String.MealRequest);
 
 			ParentView = this.FindViewById<View>(Resource.Id.activity_meal_request_constraint_layout);
-
-
+			
 			this.tabLayout = this.FindViewById<TabLayout>(Resource.Id.meal_request_single_item_tabLayout);
 			this.mealRequestItemsRecycler = this.FindViewById<RecyclerView>(Resource.Id.meal_request_single_item_recyclerView);
 			this.progressBar = this.FindViewById<ProgressBar>(Resource.Id.meal_request_single_item_fragment_progressbar_loading);

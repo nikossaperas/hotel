@@ -27,11 +27,10 @@ using FragmentTransaction = Android.Support.V4.App.FragmentTransaction;
 
 namespace Hotel.Droid.Activities
 {
-	[Activity(WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme.NoActionBar", ScreenOrientation = ScreenOrientation.Portrait)]
+	[Activity(WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme.NoActionBar", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class MainActivity : AbstractActivity
 	{
 		public List<House> HousesModel;
-		private IMenuItem PartnerAdministrationMenuItem;
 		private BottomNavigationView BottomNavigation;
 		private PopupMenu PopupMenu;
 
@@ -53,7 +52,7 @@ namespace Hotel.Droid.Activities
 
 			this.BottomNavigation.NavigationItemSelected += BottomNavigation_NavigationItemSelected;
 
-			//Show Home!
+			//Show Home
 			ShowPage(Resource.Id.nav_home);
 		}
 
@@ -80,31 +79,7 @@ namespace Hotel.Droid.Activities
 		private async Task Init()
 		{
 			this.ParentView = FindViewById<View>(Resource.Id.fragment_container);
-
 			await InitModel();
-
-			Toolbar toolbar = FindViewById<Toolbar>(Resource.Id.toolbar);
-			SetSupportActionBar(toolbar);
-			
-			//NavigationView navigationView = FindViewById<NavigationView>(Resource.Id.nav_view);
-
-			////Making the Group Titles Bold
-			//IMenuItem ilianthosHousesGroupTitle = navigationView?.Menu.FindItem(Resource.Id.nav_group_title_ilianthos_houses);
-			//ilianthosHousesGroupTitle?.SetTitle(UIHelper.GetBoldString(ilianthosHousesGroupTitle.TitleFormatted?.ToArray()??new char[]{}));
-
-			//IMenuItem thingsToDoGroupTitle = navigationView?.Menu.FindItem(Resource.Id.nav_group_title_things_to_do);
-			//thingsToDoGroupTitle?.SetTitle(UIHelper.GetBoldString(thingsToDoGroupTitle.TitleFormatted?.ToArray()??new char[]{}));
-
-			//IMenuItem reservationsDoGroupTitle = navigationView?.Menu.FindItem(Resource.Id.nav_group_title_reservations);
-			//reservationsDoGroupTitle?.SetTitle(UIHelper.GetBoldString(reservationsDoGroupTitle.TitleFormatted?.ToArray()??new char[]{}));
-
-			//IMenuItem servicesGroupTitle = navigationView?.Menu.FindItem(Resource.Id.nav_group_title_services);
-			//servicesGroupTitle?.SetTitle(UIHelper.GetBoldString(servicesGroupTitle.TitleFormatted?.ToArray()??new char[]{}));
-
-			//navigationView?.SetNavigationItemSelectedListener(this);
-
-			SetToolBarTitle(DroidUtils.GetPageTitle(GetCurrentPage()));
-
 			//PreLoadImages();
 		}
 
@@ -145,27 +120,16 @@ namespace Hotel.Droid.Activities
 
 		public override void OnBackPressed()
 		{
-			//DrawerLayout drawer = FindViewById<DrawerLayout>(Resource.Id.drawer_layout);
-			//if (drawer!=null && drawer.IsDrawerOpen(GravityCompat.Start))
-			//{
-			//	drawer.CloseDrawer(GravityCompat.Start);
-			//}
-			//else
-			//{
 			if (GetCurrentPage() != (int)DroidPages.Home)
 			{
-
-				SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Home));
 				this.SupportFragmentManager.BeginTransaction().Replace(Resource.Id.fragment_container, new HomeFragment()).Commit();
 				SaveCurrentSelectedPage();
-
 				//ReclaimMemory();
 			}
 			else
 			{
 				base.OnBackPressed();
 			}
-			//}
 		}
 
 		private void ShowMykonosPopUpMenu()
@@ -201,12 +165,12 @@ namespace Hotel.Droid.Activities
 				//https://stackoverflow.com/questions/3337513/what-are-the-actual-ms-time-values-for-androids-animtime-constants
 
 				case (int)DroidPages.Home:
-					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Home));
+					//SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Home));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new HomeFragment()).Commit();
 					break;
 				case (int)DroidPages.Account:
-					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Account));
+					//SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Account));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new AccountFragment()).Commit();
 					break;
@@ -214,59 +178,54 @@ namespace Hotel.Droid.Activities
 					ShowMykonosPopUpMenu();
 					break;
 				case (int)DroidPages.Helios:
-					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Helios));
+					//SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Helios));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new HeliosFragment()).Commit();
 					break;
 				case (int)DroidPages.Anthos:
-					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Anthos));
+					//SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Anthos));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new AnthosFragment()).Commit();
 					break;
 				case (int)DroidPages.Faethon:
-					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Faethon));
+					//SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Faethon));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new FaethonFragment()).Commit();
 					break;
 				case (int)DroidPages.ThingsToDo:
-					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.ThingsToDo));
+					//SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.ThingsToDo));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new ThingsToDoFragment()).Commit();
 					break;
 				case (int)DroidPages.Events:
-					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Events));
+					//SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Events));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new EventsFragment()).Commit();
 					break;
-				case (int)DroidPages.Map:
-					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Map));
+				case (int)DroidPages.ThingsToMap:
+					//SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.ThingsToMap));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new ThingsToDoMapFragment()).Commit();
 					break;
 				case (int)DroidPages.Info:
-					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Info));
+					//SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Info));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new InfoFragment()).Commit();
 					break;
 				case (int)DroidPages.VerifyReservation:
-					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.VerifyReservation));
+					//SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.VerifyReservation));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new VerifyReservationFragment()).Commit();
 					break;
 				case (int)DroidPages.RequestedServices:
-					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.RequestedServices));
+					//SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.RequestedServices));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new RequestedServicesFragment()).Commit();
 					break;
 				case (int)DroidPages.Services:
-					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Services));
+					//SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Services));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new ServicesFragment()).Commit();
-					break;
-				case (int)DroidPages.Administration:
-					SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Administration));
-					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
-					fragmentTransaction.Replace(Resource.Id.fragment_container, new AdministrationFragment()).Commit();
 					break;
 			}
 
@@ -298,48 +257,15 @@ namespace Hotel.Droid.Activities
 				case Resource.Id.nav_events:
 					return (int)DroidPages.Events;
 				case Resource.Id.nav_thingstodomap:
-					return (int)DroidPages.Map;
+					return (int)DroidPages.ThingsToMap;
 				case Resource.Id.nav_info:
 					return (int)DroidPages.Info;
 				case Resource.Id.nav_verify_reservation:
 					return (int)DroidPages.VerifyReservation;
 				case Resource.Id.nav_requested_services:
 					return (int)DroidPages.RequestedServices;
-				case Resource.Id.nav_administration:
-					return (int)DroidPages.Administration;
 				default:
 					return (int)DroidPages.Home;
-			}
-		}
-
-		public override bool OnCreateOptionsMenu(IMenu menu)
-		{
-			MenuInflater.Inflate(Resource.Menu.menu_main, menu);
-
-			PartnerAdministrationMenuItem = menu.FindItem(Resource.Id.nav_administration);
-			PartnerAdministrationMenuItem?.SetVisible(false);
-
-			UpdateMenuForPartner();
-
-			return true;
-		}
-
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			int id = item.ItemId;
-			switch (id)
-			{
-				case Resource.Id.action_settings:
-					{
-						Intent settingsActivityIntent = new Intent(Application.Context, typeof(SettingsActivity));
-						this.StartActivity(settingsActivityIntent);
-						return true;
-					}
-				case Resource.Id.nav_administration:
-					ShowPage(id);
-					return true;
-				default:
-					return base.OnOptionsItemSelected(item);
 			}
 		}
 
@@ -353,6 +279,8 @@ namespace Hotel.Droid.Activities
 			{
 				case HomeFragment _:
 					return DroidPages.Home;
+				case AccountFragment _:
+					return DroidPages.Account;
 				case HeliosFragment _:
 					return DroidPages.Helios;
 				case AnthosFragment _:
@@ -364,7 +292,7 @@ namespace Hotel.Droid.Activities
 				case EventsFragment _:
 					return DroidPages.Events;
 				case ThingsToDoMapFragment _:
-					return DroidPages.Map;
+					return DroidPages.ThingsToMap;
 				case InfoFragment _:
 					return DroidPages.Info;
 				case VerifyReservationFragment _:
@@ -373,16 +301,9 @@ namespace Hotel.Droid.Activities
 					return DroidPages.RequestedServices;
 				case ServicesFragment _:
 					return DroidPages.Services;
-				case AdministrationFragment _:
-					return DroidPages.Administration;
 				default:
 					return DroidPages.Home;
 			}
-		}
-
-		public void UpdateMenuForPartner()
-		{
-			this.PartnerAdministrationMenuItem.SetVisible(HotelApplication.Instance.IsPartner);
 		}
 
 		private void DisposeSubscriptions()

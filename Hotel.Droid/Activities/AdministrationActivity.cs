@@ -9,7 +9,6 @@ using Android.Content;
 using Android.OS;
 using Android.Views;
 using Firebase.Database;
-using Hotel.Droid.Activities;
 using Plugin.SimpleAudioPlayer;
 using Observable = System.Reactive.Linq.Observable;
 using System.IO;
@@ -20,10 +19,14 @@ using Framework.Common;
 using Google.Android.Material.Snackbar;
 using Framework.Helpers;
 using Hotel.Droid.Services;
+using Android.Content.PM;
+using Android.Widget;
 
-namespace Hotel.Droid.Fragments
+namespace Hotel.Droid.Activities
 {
-	public class AdministrationFragment : AbstractFragment
+	[Activity(ParentActivity = typeof(MainActivity),WindowSoftInputMode = SoftInput.AdjustResize,Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
+
+	public class AdministrationActivity : AbstractActivity
 	{
 		private IDisposable transferRequestClickObservable;
 		private IDisposable baggageRequestClickObservable;
@@ -87,21 +90,48 @@ namespace Hotel.Droid.Fragments
 
 		private long monitorLoadTime;
 
-		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
+		protected override void OnCreate(Bundle savedInstanceState)
 		{
-			return inflater.Inflate(Resource.Layout.fragment_administration, container, false);
-		}
+			base.OnCreate(savedInstanceState);
+			SetContentView(Resource.Layout.activity_administration);
 
-		public override void OnResume()
+			if (this.SupportActionBar == null)
+				return;
+
+			this.SupportActionBar.SetDisplayHomeAsUpEnabled(true);
+			this.SupportActionBar.SetDisplayShowHomeEnabled(true);
+
+			this.SupportActionBar.SetDisplayShowCustomEnabled(true);
+			this.SupportActionBar.SetDisplayShowTitleEnabled(false);
+
+			View titleBarView = LayoutInflater.From(this)?.Inflate(Resource.Layout.activity_title_bar, null);
+			if (titleBarView != null)
+				this.SupportActionBar.CustomView = titleBarView;
+		}
+		
+		protected override void OnResume()
 		{
 			Init();
 			base.OnResume();
 		}
 
-		public override void OnStop()
+		protected override void OnStop()
 		{
 			DisposeSubscriptions();
 			base.OnStop();
+		}
+
+		public override bool OnOptionsItemSelected(IMenuItem item)
+		{
+			if (item.ItemId == Android.Resource.Id.Home)
+			{
+				OnBackPressed();
+				return true;
+			}
+			else
+			{
+				return base.OnOptionsItemSelected(item);
+			}
 		}
 
 		public void DisposeSubscriptions()
@@ -210,26 +240,13 @@ namespace Hotel.Droid.Fragments
 
 		}
 
-		public void Init(bool goToMonitorPage = false)
+		public void Init()
 		{
-			if (goToMonitorPage)
-			{
-				Xamarin.Essentials.MainThread.InvokeOnMainThreadAsync(async () =>
-				{
-					if (HotelApplication.Instance.Role == Enums.Role.Driver.ToString() ||
-						HotelApplication.Instance.Role == Enums.Role.PartnersAdministrator.ToString())
-					{
-						await GotToTransferRequestsMonitorActivity();
-					}
-					else if (HotelApplication.Instance.Role == Enums.Role.Chef.ToString() ||
-							 HotelApplication.Instance.Role == Enums.Role.PartnersAdministrator.ToString())
-					{
-						await GoToMealRequestMonitorActivity();
-					}
-				});
+			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
+			if (titleBarTextView != null)
+				titleBarTextView.Text = GetString(Resource.String.Administration);
 
-				return;
-			}
+			this.ParentView = this.FindViewById<ScrollView>(Resource.Id.activity_administration_scrollview);
 
 			this.monitorLoadTime = DroidUtils.GetCurrentUnixTimeInMilliseconds();
 
@@ -251,7 +268,7 @@ namespace Hotel.Droid.Fragments
 			#region clickObservables
 
 			//Transfer Requests
-			this.transferRequestConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_transfer_request_constraint);
+			this.transferRequestConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_transfer_request_constraint);
 
 			this.transferRequestClickObservable?.Dispose();
 			this.transferRequestClickObservable = Observable.FromEventPattern(
@@ -269,7 +286,7 @@ namespace Hotel.Droid.Fragments
 				.Subscribe();
 
 			//Baggage Requests
-			this.baggageRequestConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_BaggageRequest_request_constraint);
+			this.baggageRequestConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_BaggageRequest_request_constraint);
 
 			this.baggageRequestClickObservable?.Dispose();
 			this.baggageRequestClickObservable = Observable.FromEventPattern(
@@ -287,7 +304,7 @@ namespace Hotel.Droid.Fragments
 				.Subscribe();
 
 			//MeaL Requests
-			this.mealRequestsConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_meal_request_constraint);
+			this.mealRequestsConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_meal_request_constraint);
 
 			this.mealRequestClickObservable?.Dispose();
 			this.mealRequestClickObservable = Observable.FromEventPattern(
@@ -305,7 +322,7 @@ namespace Hotel.Droid.Fragments
 				.Subscribe();
 
 			//Do not Disturb
-			this.doNotDisturbConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_DoNotDisturb_request_constraint);
+			this.doNotDisturbConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_DoNotDisturb_request_constraint);
 
 			this.doNotDisturbClickObservable?.Dispose();
 			this.doNotDisturbClickObservable = Observable.FromEventPattern(
@@ -323,7 +340,7 @@ namespace Hotel.Droid.Fragments
 				.Subscribe();
 
 			//Breakfast in Bed
-			this.breakfastInBedConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_BreakfastInBed_request_constraint);
+			this.breakfastInBedConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_BreakfastInBed_request_constraint);
 
 			this.breakfastInBedClickObservable?.Dispose();
 			this.breakfastInBedClickObservable = Observable.FromEventPattern(
@@ -341,7 +358,7 @@ namespace Hotel.Droid.Fragments
 				.Subscribe();
 
 			//AC on Demand Request
-			this.acOnDemandConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_ACOnDemand_request_constraint);
+			this.acOnDemandConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_ACOnDemand_request_constraint);
 
 			this.acOnDemandClickObservable?.Dispose();
 			this.acOnDemandClickObservable = Observable.FromEventPattern(
@@ -359,7 +376,7 @@ namespace Hotel.Droid.Fragments
 				.Subscribe();
 
 			//Extra Amenities Requests
-			this.extraAmenitiesConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_ExtraAmenities_request_constraint);
+			this.extraAmenitiesConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_ExtraAmenities_request_constraint);
 
 			this.extraAmenitiesClickObservable?.Dispose();
 			this.extraAmenitiesClickObservable = Observable.FromEventPattern(
@@ -377,7 +394,7 @@ namespace Hotel.Droid.Fragments
 				.Subscribe();
 
 			//Late Check Out Requests
-			this.lateCheckOutConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_LateCheckout_request_constraint);
+			this.lateCheckOutConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_LateCheckout_request_constraint);
 
 			this.lateCheckOutClickObservable?.Dispose();
 			this.lateCheckOutClickObservable = Observable.FromEventPattern(
@@ -395,7 +412,7 @@ namespace Hotel.Droid.Fragments
 				.Subscribe();
 
 			//Early Check in Requests
-			this.earlyCheckInConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_EarlyCheckin_request_constraint);
+			this.earlyCheckInConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_EarlyCheckin_request_constraint);
 
 			this.earlyCheckInClickObservable?.Dispose();
 			this.earlyCheckInClickObservable = Observable.FromEventPattern(
@@ -780,49 +797,49 @@ namespace Hotel.Droid.Fragments
 			{
 				case nameof(Enums.RoomServices.DoNotDisturb):
 					{
-						View doNotDisturbBadge = this.View.FindViewById<View>(Resource.Id.fragment_administration_DoNotDisturb_request_badge);
+						View doNotDisturbBadge = this.FindViewById<View>(Resource.Id.fragment_administration_DoNotDisturb_request_badge);
 						if (doNotDisturbBadge != null)
 							doNotDisturbBadge.Visibility = count == 0 ? ViewStates.Gone : ViewStates.Visible;
 						break;
 					}
 				case nameof(Enums.RoomServices.Amenities):
 					{
-						View extraAmenitiesBadge = this.View.FindViewById<View>(Resource.Id.fragment_administration_ExtraAmenities_request_badge);
+						View extraAmenitiesBadge = this.FindViewById<View>(Resource.Id.fragment_administration_ExtraAmenities_request_badge);
 						if (extraAmenitiesBadge != null)
 							extraAmenitiesBadge.Visibility = count == 0 ? ViewStates.Gone : ViewStates.Visible;
 						break;
 					}
 				case nameof(Enums.RoomServices.Meal):
 					{
-						View mealRequestBadge = this.View.FindViewById<View>(Resource.Id.fragment_administration_meal_request_badge);
+						View mealRequestBadge = this.FindViewById<View>(Resource.Id.fragment_administration_meal_request_badge);
 						if (mealRequestBadge != null)
 							mealRequestBadge.Visibility = count == 0 ? ViewStates.Gone : ViewStates.Visible;
 						break;
 					}
 				case nameof(Enums.HotelServices.EarlyCheckIn):
 					{
-						View earlyCheckInRequestBadge = this.View.FindViewById<View>(Resource.Id.fragment_administration_EarlyCheckIn_request_badge);
+						View earlyCheckInRequestBadge = this.FindViewById<View>(Resource.Id.fragment_administration_EarlyCheckIn_request_badge);
 						if (earlyCheckInRequestBadge != null)
 							earlyCheckInRequestBadge.Visibility = count == 0 ? ViewStates.Gone : ViewStates.Visible;
 						break;
 					}
 				case nameof(Enums.HotelServices.Baggage):
 					{
-						View baggageRequestBadge = this.View.FindViewById<View>(Resource.Id.fragment_administration_BaggageRequest_request_badge);
+						View baggageRequestBadge = this.FindViewById<View>(Resource.Id.fragment_administration_BaggageRequest_request_badge);
 						if (baggageRequestBadge != null)
 							baggageRequestBadge.Visibility = count == 0 ? ViewStates.Gone : ViewStates.Visible;
 						break;
 					}
 				case nameof(Enums.HotelServices.LateCheckOut):
 					{
-						View lateCheckOutRequestBadge = this.View.FindViewById<View>(Resource.Id.fragment_administration_LateCheckout_request_badge);
+						View lateCheckOutRequestBadge = this.FindViewById<View>(Resource.Id.fragment_administration_LateCheckout_request_badge);
 						if (lateCheckOutRequestBadge != null)
 							lateCheckOutRequestBadge.Visibility = count == 0 ? ViewStates.Gone : ViewStates.Visible;
 						break;
 					}
 				case nameof(Enums.HotelServices.Transfer):
 					{
-						View transferRequestBadge = this.View.FindViewById<View>(Resource.Id.fragment_administration_transfer_request_badge);
+						View transferRequestBadge = this.FindViewById<View>(Resource.Id.fragment_administration_transfer_request_badge);
 						if (transferRequestBadge != null)
 							transferRequestBadge.Visibility = count == 0 ? ViewStates.Gone : ViewStates.Visible;
 						break;
@@ -842,7 +859,7 @@ namespace Hotel.Droid.Fragments
 			}
 			else
 			{
-				UIHelper.ShowSnackBar(this.Activity, GetString(Resource.String.UnauthorizedOnMonitor), Snackbar.LengthLong);
+				UIHelper.ShowSnackBar(this, GetString(Resource.String.UnauthorizedOnMonitor), Snackbar.LengthLong,this.ParentView);
 			}
 		}
 
@@ -857,7 +874,7 @@ namespace Hotel.Droid.Fragments
 			}
 			else
 			{
-				UIHelper.ShowSnackBar(this.Activity, GetString(Resource.String.UnauthorizedOnMonitor), Snackbar.LengthLong);
+				UIHelper.ShowSnackBar(this, GetString(Resource.String.UnauthorizedOnMonitor), Snackbar.LengthLong,this.ParentView);
 			}
 		}
 
@@ -872,7 +889,7 @@ namespace Hotel.Droid.Fragments
 			}
 			else
 			{
-				UIHelper.ShowSnackBar(this.Activity, GetString(Resource.String.UnauthorizedOnMonitor), Snackbar.LengthLong);
+				UIHelper.ShowSnackBar(this, GetString(Resource.String.UnauthorizedOnMonitor), Snackbar.LengthLong,this.ParentView);
 			}
 		}
 
@@ -889,12 +906,12 @@ namespace Hotel.Droid.Fragments
 
 		private class FirebaseRequestChildEventListener : Java.Lang.Object, IChildEventListener
 		{
-			private WeakReference<AdministrationFragment> weakAdministrationFragment;
+			private WeakReference<AdministrationActivity> weakAdministrationFragment;
 			private string ServiceName;
 
-			public FirebaseRequestChildEventListener(AdministrationFragment fragment, string serviceName)
+			public FirebaseRequestChildEventListener(AdministrationActivity activity, string serviceName)
 			{
-				this.weakAdministrationFragment = new WeakReference<AdministrationFragment>(fragment);
+				this.weakAdministrationFragment = new WeakReference<AdministrationActivity>(activity);
 				this.ServiceName = serviceName;
 			}
 
@@ -905,7 +922,7 @@ namespace Hotel.Droid.Fragments
 
 			public void OnChildAdded(DataSnapshot snapshot, string previousChildName)
 			{
-				this.weakAdministrationFragment.TryGetTarget(out AdministrationFragment administrationFragment);
+				this.weakAdministrationFragment.TryGetTarget(out AdministrationActivity administrationFragment);
 				if (administrationFragment != null && snapshot?.Value != null)
 				{
 					long requestTime = long.Parse(snapshot.Child("RequestTime").Value.ToString());
@@ -916,7 +933,7 @@ namespace Hotel.Droid.Fragments
 
 			public void OnChildChanged(DataSnapshot snapshot, string previousChildName)
 			{
-				this.weakAdministrationFragment.TryGetTarget(out AdministrationFragment administrationFragment);
+				this.weakAdministrationFragment.TryGetTarget(out AdministrationActivity administrationFragment);
 				if (administrationFragment != null && snapshot?.Value != null)
 				{
 					administrationFragment.HandleUpdatedItem(this.ServiceName);
@@ -930,7 +947,7 @@ namespace Hotel.Droid.Fragments
 
 			public void OnChildRemoved(DataSnapshot snapshot)
 			{
-				this.weakAdministrationFragment.TryGetTarget(out AdministrationFragment administrationFragment);
+				this.weakAdministrationFragment.TryGetTarget(out AdministrationActivity administrationFragment);
 				if (administrationFragment != null && snapshot?.Value != null)
 				{
 					administrationFragment.HandleRemovedItem(this.ServiceName);
@@ -941,11 +958,11 @@ namespace Hotel.Droid.Fragments
 		private class FirebaseBasicServiceReceivedRequestEventListener : Java.Lang.Object, IValueEventListener
 		{
 			private string ServiceName;
-			private WeakReference<AdministrationFragment> weakAdministrationFragment;
+			private WeakReference<AdministrationActivity> weakAdministrationFragment;
 
-			public FirebaseBasicServiceReceivedRequestEventListener(AdministrationFragment fragment, string serviceName)
+			public FirebaseBasicServiceReceivedRequestEventListener(AdministrationActivity activity, string serviceName)
 			{
-				this.weakAdministrationFragment = new WeakReference<AdministrationFragment>(fragment);
+				this.weakAdministrationFragment = new WeakReference<AdministrationActivity>(activity);
 				this.ServiceName = serviceName;
 			}
 
@@ -956,7 +973,7 @@ namespace Hotel.Droid.Fragments
 
 			public void OnDataChange(DataSnapshot snapshot)
 			{
-				this.weakAdministrationFragment.TryGetTarget(out AdministrationFragment fragment);
+				this.weakAdministrationFragment.TryGetTarget(out AdministrationActivity fragment);
 				if (fragment != null)
 				{
 					int basicRequestModelsCount = 0;

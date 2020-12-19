@@ -29,7 +29,7 @@ using Hotel.Droid.Services;
 
 namespace Hotel.Droid.Activities
 {
-	[Activity(ParentActivity = typeof(MainActivity), WindowSoftInputMode = SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
+	[Activity(ParentActivity = typeof(AdministrationActivity), WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 
 	public class TransferRequestsMonitorActivity : AbstractActivity
 	{

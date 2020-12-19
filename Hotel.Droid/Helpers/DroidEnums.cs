@@ -8,14 +8,13 @@
 		Faethon = 3,
 		ThingsToDo = 4,
 		Events = 5,
-		Map = 6,
+		ThingsToMap = 6,
 		Info = 7,
 		VerifyReservation = 8,
 		RequestedServices = 9,
-		Administration = 10,
-		Services = 11,
-		Account = 12,
-		Mykonos = 13,
+		Services = 10,
+		Account = 11,
+		Mykonos = 12,
 	}
 
 	public enum MealRequestsMonitorPages

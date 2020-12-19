@@ -5,6 +5,7 @@ using Android.OS;
 using Android.Text;
 using Android.Content;
 using Microsoft.AppCenter.Crashes;
+using Framework.Common;
 using static Framework.Common.Enums;
 
 namespace Hotel.Droid.Helpers
@@ -71,7 +72,7 @@ namespace Hotel.Droid.Helpers
 					}
 				case DroidPages.Home:
 					{
-						return "Ilianthos Houses";
+						return Constants.HotelName;
 					}
 				case DroidPages.Events:
 					{
@@ -85,9 +86,9 @@ namespace Hotel.Droid.Helpers
 					{
 						return "Requested Services";
 					}
-				case DroidPages.Map:
+				case DroidPages.ThingsToMap:
 					{
-						return DroidPages.Map.ToString();
+						return DroidPages.ThingsToMap.ToString();
 					}
 				case DroidPages.Info:
 					{
@@ -101,14 +102,10 @@ namespace Hotel.Droid.Helpers
 				{
 					return "Account";
 				}
-				case DroidPages.Administration:
-					{
-						return DroidPages.Administration.ToString();
-					}
 				default:
-					{
-						return string.Empty;
-					}
+				{
+					return Constants.HotelName;
+				}
 			}
 		}
 
