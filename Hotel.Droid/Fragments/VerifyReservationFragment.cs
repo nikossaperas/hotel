@@ -27,7 +27,7 @@ using ZXing;
 
 namespace Hotel.Droid.Fragments
 {
-	public class VerifyReservationFragment : AbstractFragment
+	public class VerifyReservationFragment : Android.Support.V4.App.Fragment
 	{
 		private VerifyReservationTask verifyReservationTask;
 		private VerifyPartnerTask verifyPartnerTask;
@@ -227,7 +227,7 @@ namespace Hotel.Droid.Fragments
 					imm.HideSoftInputFromWindow(base.View.WindowToken, HideSoftInputFlags.None);
 
 					reservationCodeEditText.Text = string.Empty;
-					UIHelper.ShowAlert(this.Activity, this.GetString(Resource.String.general_thank_you_message));
+					UIHelper.ShowAlert(this.Activity, this.Activity.GetString(Resource.String.general_thank_you_message));
 				}
 
 				SetPage();
@@ -247,7 +247,7 @@ namespace Hotel.Droid.Fragments
 						logOutButton.Visibility = ViewStates.Visible;
 						verifyReservationCardView.Visibility = ViewStates.Gone;
 						partnerCardView.Visibility = ViewStates.Visible;
-						explanatoryTextView.Text = GetString(Resource.String.verify_partners_explenatorytext);
+						explanatoryTextView.Text = this.Activity.GetString(Resource.String.verify_partners_explenatorytext);
 					});
 				}
 				else
@@ -259,7 +259,7 @@ namespace Hotel.Droid.Fragments
 						MainThread.BeginInvokeOnMainThread(() =>
 						{
 							logOutButton.Visibility = ViewStates.Visible;
-							explanatoryTextView.Text = GetString(Resource.String.verify_reservation_already_verified);
+							explanatoryTextView.Text = this.Activity.GetString(Resource.String.verify_reservation_already_verified);
 							verifyReservationCardView.Visibility = ViewStates.Gone;
 							partnerCardView.Visibility = ViewStates.Gone;
 						});
@@ -269,7 +269,7 @@ namespace Hotel.Droid.Fragments
 						MainThread.BeginInvokeOnMainThread(() =>
 						{
 							logOutButton.Visibility = ViewStates.Gone;
-							explanatoryTextView.Text = GetString(Resource.String.verify_reservation_explenatorytext);
+							explanatoryTextView.Text = this.Activity.GetString(Resource.String.verify_reservation_explenatorytext);
 							verifyReservationCardView.Visibility = ViewStates.Visible;
 							partnerCardView.Visibility = ViewStates.Gone;
 						});
@@ -293,7 +293,7 @@ namespace Hotel.Droid.Fragments
 			else
 			{
 				reservationCodeEditText.Text = string.Empty;
-				UIHelper.ShowAlert(this.Activity, this.GetString(Resource.String.general_thank_you_message));
+				UIHelper.ShowAlert(this.Activity, this.Activity.GetString(Resource.String.general_thank_you_message));
 				//Hide the keyboard!
 				InputMethodManager imm = (InputMethodManager)(this.Activity).GetSystemService(Context.InputMethodService);
 				imm?.HideSoftInputFromWindow(base.View.WindowToken, Android.Views.InputMethods.HideSoftInputFlags.None);

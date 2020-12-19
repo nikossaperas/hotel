@@ -419,4 +419,10 @@
   <string name="TransferRequestDeclined">
     Driver Declined your request
   </string>
+  <string name="verify_reservation">
+    Verify Reservation
+  </string>
+  <string name="requested_services">
+    Requested Services
+  </string>
 </resources>
