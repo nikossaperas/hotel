@@ -106,7 +106,7 @@
     <Compile Include="Adapters\CarouselAdapter.cs" />
     <Compile Include="Adapters\GalleryAdapter.cs" />
     <Compile Include="Adapters\InfoItemsAdapter.cs" />
-    <Compile Include="Adapters\ThingsToDoPagerAdapter.cs" />
+    <Compile Include="Adapters\CustomPagerAdapter.cs" />
     <Compile Include="Adapters\MealRequestBasketAdapter.cs" />
     <Compile Include="Adapters\MealRequestItemsAdapter.cs" />
     <Compile Include="Adapters\MealRequestsMonitorItemsAdapter.cs" />

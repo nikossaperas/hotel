@@ -5,12 +5,12 @@ using Android.Views;
 
 namespace Hotel.Droid.Adapters
 {
-	public class ThingsToDoPagerAdapter : FragmentStatePagerAdapter
+	public class CustomPagerAdapter : FragmentStatePagerAdapter
 	{
 		private List<Fragment> fragments;
 		private Dictionary<int, Fragment> registeredFragments;
 
-		public ThingsToDoPagerAdapter(FragmentManager fragmentManager, List<Fragment> fragments) : base(fragmentManager)
+		public CustomPagerAdapter(FragmentManager fragmentManager, List<Fragment> fragments) : base(fragmentManager)
 		{
 			this.fragments = fragments;
 			this.registeredFragments = new Dictionary<int, Fragment>();

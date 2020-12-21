@@ -7,9 +7,11 @@ using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using System.Threading;
 using Android.Support.V4.App;
+using Android.Support.V4.View;
 using Framework.Common;
 using Hotel.Droid.Adapters;
 using Hotel.Droid.CustomViews;
+using Hotel.Droid.Helpers;
 
 namespace Hotel.Droid.Fragments
 {
@@ -20,6 +22,7 @@ namespace Hotel.Droid.Fragments
 		private Button verifyReservationButton;
 		private Button requestedServicesButton;
 		private ParallaxViewPager viewPager;
+		private AccountPageChangeListener AccountPageListener;
 
 		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
 		{
@@ -49,7 +52,7 @@ namespace Hotel.Droid.Fragments
 					{
 						this.verifyReservationButton.Selected = true;
 						this.requestedServicesButton.Selected = false;
-						SelectFragment();
+						SelectPageButtonClick();
 					});
 
 
@@ -67,7 +70,7 @@ namespace Hotel.Droid.Fragments
 					{
 						this.verifyReservationButton.Selected = false;
 						this.requestedServicesButton.Selected = true;
-						SelectFragment();
+						SelectPageButtonClick();
 					});
 
 
@@ -77,16 +80,28 @@ namespace Hotel.Droid.Fragments
 			{
 				this.requestedServicesButton.Selected = true;
 				this.verifyReservationButton.Selected = false;
-				
+
 			}
 			else
 			{
 				this.requestedServicesButton.Selected = false;
 				this.verifyReservationButton.Selected = true;
-				
+
 			}
 
-			SetAdapter();
+			if (this.viewPager.Adapter == null)
+			{
+				List<Fragment> fragments = new List<Fragment>
+				{
+					new VerifyReservationFragment(),
+					new RequestedServicesFragment()
+				};
+
+				this.viewPager.Adapter = new CustomPagerAdapter(this.ChildFragmentManager, fragments);
+				this.AccountPageListener = new AccountPageChangeListener(this);
+				this.viewPager.ClearOnPageChangeListeners();
+				this.viewPager.AddOnPageChangeListener(this.AccountPageListener);
+			}
 		}
 
 		public void DisposeSubscriptions()
@@ -99,34 +114,32 @@ namespace Hotel.Droid.Fragments
 		}
 
 
-		private void SelectFragment()
+		private void SelectPageButtonClick()
+		{
+			if (this.viewPager.CurrentItem == (int)AccountPages.VerifyReservation)
+			{
+				this.viewPager.OverrideDuration(true);
+				this.viewPager.SetCurrentItem(this.viewPager.CurrentItem + 1, true);
+			}
+			else if (this.viewPager.CurrentItem == (int)AccountPages.RequestedServices)
+			{
+				this.viewPager.OverrideDuration(true);
+				this.viewPager.SetCurrentItem(this.viewPager.CurrentItem - 1, true);
+			}
+		}
+
+		private void HandlePagerScroll()
 		{
 			int currentItem = this.viewPager.CurrentItem;
 			if (currentItem == 0)
 			{
-				int se = currentItem + 1;
-				this.viewPager.OverrideDuration(true);
-				this.viewPager.SetCurrentItem(se, true);
+				this.requestedServicesButton.Selected = false;
+				this.verifyReservationButton.Selected = true;
 			}
-			else
+			else if (currentItem == 1)
 			{
-				int se = currentItem - 1;
-				this.viewPager.OverrideDuration(true);
-				this.viewPager.SetCurrentItem(se, true);
-			}
-		}
-
-		private void SetAdapter()
-		{
-			if (this.viewPager.Adapter == null)
-			{
-				List<Fragment> fragments = new List<Fragment>
-				{
-					new VerifyReservationFragment(),
-					new RequestedServicesFragment()
-				};
-
-				this.viewPager.Adapter = new ThingsToDoPagerAdapter(this.ChildFragmentManager, fragments);
+				this.requestedServicesButton.Selected = true;
+				this.verifyReservationButton.Selected = false;
 			}
 		}
 
@@ -148,6 +161,34 @@ namespace Hotel.Droid.Fragments
 			existingExtras.PutBoolean("accountIsRequestedServicesSelected", this.requestedServicesButton.Selected);
 			this.Activity.Intent?.PutExtras(existingExtras);
 			base.OnSaveInstanceState(outState);
+		}
+
+		private class AccountPageChangeListener : Java.Lang.Object, ViewPager.IOnPageChangeListener
+		{
+			private WeakReference<AccountFragment> WeakAccountFragment { get; set; }
+
+			public AccountPageChangeListener(AccountFragment accountFragment)
+			{
+				this.WeakAccountFragment = new WeakReference<AccountFragment>(accountFragment);
+			}
+
+			public void OnPageScrolled(int position, float positionOffset, int positionOffsetPixels)
+			{
+
+			}
+
+			public void OnPageScrollStateChanged(int state)
+			{
+				if (state == ViewPager.ScrollStateIdle && this.WeakAccountFragment.TryGetTarget(out AccountFragment accountFragment))
+				{
+					accountFragment.HandlePagerScroll();
+				}
+			}
+
+			public void OnPageSelected(int position)
+			{
+
+			}
 		}
 	}
 }

@@ -23,6 +23,12 @@
 		MealRequestsMenuPage = 1
 	}
 
+	public enum AccountPages
+	{
+		VerifyReservation = 0,
+		RequestedServices = 1
+	}
+
 	public enum RequestCodes
 	{
 		GalleryActivity,
