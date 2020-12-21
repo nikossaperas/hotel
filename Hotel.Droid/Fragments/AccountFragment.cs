@@ -128,20 +128,29 @@ namespace Hotel.Droid.Fragments
 			}
 		}
 
+		public void RefreshRequestedServices()
+		{
+			//Get the Requested Services Fragment and update!
+			if((this.viewPager.Adapter as CustomPagerAdapter)?.GetRegisteredFragment((int)AccountPages.RequestedServices) is RequestedServicesFragment requestedServicesFragment)
+				requestedServicesFragment.SetPage();
+		}
+
 		private void HandlePagerScroll()
 		{
 			int currentItem = this.viewPager.CurrentItem;
-			if (currentItem == 0)
+			if (currentItem == (int)AccountPages.VerifyReservation)
 			{
 				this.requestedServicesButton.Selected = false;
 				this.verifyReservationButton.Selected = true;
 			}
-			else if (currentItem == 1)
+			else if (currentItem == (int)AccountPages.RequestedServices)
 			{
 				this.requestedServicesButton.Selected = true;
 				this.verifyReservationButton.Selected = false;
 			}
 		}
+
+
 
 		public override void OnResume()
 		{

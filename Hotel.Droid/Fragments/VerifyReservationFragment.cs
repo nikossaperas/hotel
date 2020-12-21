@@ -274,6 +274,8 @@ namespace Hotel.Droid.Fragments
 							partnerCardView.Visibility = ViewStates.Gone;
 						});
 					}
+
+					(this.ParentFragment as AccountFragment)?.RefreshRequestedServices();
 				}
 			});
 		}
