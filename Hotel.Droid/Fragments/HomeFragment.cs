@@ -21,7 +21,7 @@ using Hotel.Droid.Activities;
 
 namespace Hotel.Droid.Fragments
 {
-	public class IlianthosHousesFragment : AbstractFragment, IOnMapReadyCallback
+	public class HomeFragment : AbstractFragment, IOnMapReadyCallback
 	{
 		private ParallaxScrollView scrollView;
 		private GoogleMap googleMap;
@@ -35,7 +35,7 @@ namespace Hotel.Droid.Fragments
 		private IDisposable goToMapsImageViewClickObservable;
 		private IDisposable goToContactClickObservable;
 
-		public IlianthosHousesFragment()
+		public HomeFragment()
 		{
 			// Required empty public constructor
 		}

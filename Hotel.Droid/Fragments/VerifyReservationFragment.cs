@@ -16,18 +16,18 @@ using AndroidX.CardView.Widget;
 using Framework.Models;
 using Google.Android.Material.FloatingActionButton;
 using Google.Android.Material.Snackbar;
-using Hotel.Droid.Activities;
 using Hotel.Droid.Helpers;
 using Microsoft.AppCenter.Crashes;
 using ZXing.Mobile;
 using Framework.Common;
 using Framework.Helpers;
+using Hotel.Droid.Activities;
 using Hotel.Droid.Services;
 using ZXing;
 
 namespace Hotel.Droid.Fragments
 {
-	public class VerifyReservationFragment : AbstractFragment
+	public class VerifyReservationFragment : Android.Support.V4.App.Fragment
 	{
 		private VerifyReservationTask verifyReservationTask;
 		private VerifyPartnerTask verifyPartnerTask;
@@ -36,10 +36,13 @@ namespace Hotel.Droid.Fragments
 		private IDisposable submitClickObservable;
 		private IDisposable logOutClickObservable;
 		private IDisposable qrCodeClickObservable;
+		private IDisposable administrationClickObservable;
 		private Button submitButton;
+		private Button administrationButton;
 		private ImageButton qrCodeButton;
 		private TextView explanatoryTextView;
 		private CardView verifyReservationCardView;
+		private CardView partnerCardView;
 		private FloatingActionButton logOutButton;
 		private ScrollView verifyReservationScrollView;
 
@@ -48,7 +51,7 @@ namespace Hotel.Droid.Fragments
 			return inflater.Inflate(Resource.Layout.fragment_verify_reservation, container, false);
 		}
 
-		public void Init(bool reset = false)
+		public void Init()
 		{
 			this.reservationCodeEditText = this.View.FindViewById<AppCompatEditText>(Resource.Id.edit_airbnb_reservation_code);
 			this.submitProgress = this.View.FindViewById<ProgressBar>(Resource.Id.airbnb_submit_progress);
@@ -56,48 +59,21 @@ namespace Hotel.Droid.Fragments
 			this.qrCodeButton = this.View.FindViewById<ImageButton>(Resource.Id.btn_airbnb_qr_code);
 			this.explanatoryTextView = this.View.FindViewById<TextView>(Resource.Id.verify_reservation_textview);
 			this.verifyReservationCardView = this.View.FindViewById<CardView>(Resource.Id.verify_reservation_cardview);
+			this.partnerCardView = this.View.FindViewById<CardView>(Resource.Id.partner_cardview);
 			this.logOutButton = this.View.FindViewById<FloatingActionButton>(Resource.Id.fragment_verify_reservation_log_out_fab);
 			this.verifyReservationScrollView = this.View.FindViewById<ScrollView>(Resource.Id.scrollview_fragment_verify_reservation);
+			this.administrationButton = this.View.FindViewById<Button>(Resource.Id.btn_partner_administration);
 
 			if (this.reservationCodeEditText == null || this.submitProgress == null || this.submitButton == null ||
 				this.qrCodeButton == null || this.explanatoryTextView == null || this.verifyReservationCardView == null ||
-				this.logOutButton == null | this.verifyReservationScrollView == null)
+				this.logOutButton == null | this.verifyReservationScrollView == null || this.administrationButton == null)
 				return;
-
-			if (reset)
-			{
-				reservationCodeEditText.Text = string.Empty;
-				submitProgress.Visibility = ViewStates.Gone;
-			}
-
 
 			logOutButton.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(),
 			new int[]
 			{
 						   UIHelper.GetDarkTransparentColor(),  UIHelper.GetDarkTransparentColor(),
 						   UIHelper.GetDarkTransparentColor(),  UIHelper.GetDarkTransparentColor()
-			});
-
-			Task.Run(async () =>
-			{
-
-				bool alreadyVerifiedReservation = await ServicesProvider.Account.ValidReservation();
-
-				MainThread.BeginInvokeOnMainThread(() =>
-				{
-					if (alreadyVerifiedReservation)
-					{
-						logOutButton.Visibility = ViewStates.Visible;
-						explanatoryTextView.Text = GetString(Resource.String.verify_reservation_already_verified);
-						verifyReservationCardView.Visibility = ViewStates.Gone;
-					}
-					else
-					{
-						logOutButton.Visibility = ViewStates.Gone;
-						explanatoryTextView.Text = GetString(Resource.String.verify_reservation_explenatorytext);
-						verifyReservationCardView.Visibility = ViewStates.Visible;
-					}
-				});
 			});
 
 			submitClickObservable?.Dispose();
@@ -144,12 +120,7 @@ namespace Hotel.Droid.Fragments
 			{
 				await ServicesProvider.Account.Logout();
 
-				MainThread.BeginInvokeOnMainThread(() =>
-				{
-					logOutButton.Visibility = ViewStates.Gone;
-					explanatoryTextView.Text = GetString(Resource.String.verify_reservation_explenatorytext);
-					verifyReservationCardView.Visibility = ViewStates.Visible;
-				});
+				SetPage();
 
 			}))
 			.Concat()
@@ -214,6 +185,25 @@ namespace Hotel.Droid.Fragments
 					.SubscribeOn(TaskPoolScheduler.Default)
 					.ObserveOn(SynchronizationContext.Current)
 					.Subscribe();
+
+
+			administrationClickObservable?.Dispose();
+			administrationClickObservable = Observable.FromEventPattern(
+					handler => administrationButton.Click += handler,
+					handler => administrationButton.Click -= handler)
+				.Window(() =>
+					Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe(onNext:
+					(obj) =>
+					{
+						Intent administrationActivityIntent = new Intent(this.Context, typeof(AdministrationActivity));
+						this.StartActivity(administrationActivityIntent);
+					});
+
+			SetPage();
 		}
 
 		public void HandleVerifyReservationResult(bool validReservationCode, string message)
@@ -237,19 +227,60 @@ namespace Hotel.Droid.Fragments
 					imm.HideSoftInputFromWindow(base.View.WindowToken, HideSoftInputFlags.None);
 
 					reservationCodeEditText.Text = string.Empty;
-					UIHelper.ShowAlert(this.Activity, this.GetString(Resource.String.general_thank_you_message));
-
-					//Set the UI
-					logOutButton.Visibility = ViewStates.Visible;
-					explanatoryTextView.Text = GetString(Resource.String.verify_reservation_already_verified);
-					verifyReservationCardView.Visibility = ViewStates.Gone;
+					UIHelper.ShowAlert(this.Activity, this.Activity.GetString(Resource.String.general_thank_you_message));
 				}
 
-				(this.Activity as MainActivity)?.UpdateMenuForPartner();
+				SetPage();
 			}
 		}
 
-		public void HandlePartnerSubmit(string message)
+		private void SetPage()
+		{
+			Task.Run(async () =>
+			{
+				string isPartner = await SecureStorage.GetAsync("isPartner");
+
+				if (!string.IsNullOrEmpty(isPartner) && bool.Parse(isPartner))
+				{
+					MainThread.BeginInvokeOnMainThread(() =>
+					{
+						logOutButton.Visibility = ViewStates.Visible;
+						verifyReservationCardView.Visibility = ViewStates.Gone;
+						partnerCardView.Visibility = ViewStates.Visible;
+						explanatoryTextView.Text = this.Activity.GetString(Resource.String.verify_partners_explenatorytext);
+					});
+				}
+				else
+				{
+					bool validReservation = await ServicesProvider.Account.ValidReservation();
+					bool hasReservationExpired = await ServicesProvider.Account.HasReservationExpired();
+					if (validReservation && !hasReservationExpired)
+					{
+						MainThread.BeginInvokeOnMainThread(() =>
+						{
+							logOutButton.Visibility = ViewStates.Visible;
+							explanatoryTextView.Text = this.Activity.GetString(Resource.String.verify_reservation_already_verified);
+							verifyReservationCardView.Visibility = ViewStates.Gone;
+							partnerCardView.Visibility = ViewStates.Gone;
+						});
+					}
+					else
+					{
+						MainThread.BeginInvokeOnMainThread(() =>
+						{
+							logOutButton.Visibility = ViewStates.Gone;
+							explanatoryTextView.Text = this.Activity.GetString(Resource.String.verify_reservation_explenatorytext);
+							verifyReservationCardView.Visibility = ViewStates.Visible;
+							partnerCardView.Visibility = ViewStates.Gone;
+						});
+					}
+
+					(this.ParentFragment as AccountFragment)?.RefreshRequestedServices();
+				}
+			});
+		}
+
+		public void HandlePartnerSubmitResult(string message)
 		{
 			submitProgress.Visibility = ViewStates.Gone;
 
@@ -264,13 +295,13 @@ namespace Hotel.Droid.Fragments
 			else
 			{
 				reservationCodeEditText.Text = string.Empty;
-				UIHelper.ShowAlert(this.Activity, this.GetString(Resource.String.general_thank_you_message));
+				UIHelper.ShowAlert(this.Activity, this.Activity.GetString(Resource.String.general_thank_you_message));
 				//Hide the keyboard!
 				InputMethodManager imm = (InputMethodManager)(this.Activity).GetSystemService(Context.InputMethodService);
 				imm?.HideSoftInputFromWindow(base.View.WindowToken, Android.Views.InputMethods.HideSoftInputFlags.None);
 			}
 
-			(this.Activity as MainActivity)?.UpdateMenuForPartner();
+			SetPage();
 		}
 
 		public override void OnStop()
@@ -298,6 +329,7 @@ namespace Hotel.Droid.Fragments
 			submitClickObservable?.Dispose();
 			qrCodeClickObservable?.Dispose();
 			logOutClickObservable?.Dispose();
+			administrationClickObservable?.Dispose();
 
 			verifyReservationTask?.Cancel(true);
 			verifyReservationTask = null;
@@ -401,7 +433,6 @@ namespace Hotel.Droid.Fragments
 			}
 		}
 
-
 		private class VerifyPartnerTask : AsyncTask
 		{
 			private WeakReference<VerifyReservationFragment> weakVerifyReservationFragment;
@@ -484,7 +515,7 @@ namespace Hotel.Droid.Fragments
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
 				this.weakVerifyReservationFragment.TryGetTarget(out VerifyReservationFragment verifyReservationFragment);
-				verifyReservationFragment?.HandlePartnerSubmit(this.message);
+				verifyReservationFragment?.HandlePartnerSubmitResult(this.message);
 			}
 		}
 	}

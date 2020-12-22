@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:keepScreenOn="true"
-    android:id="@+id/scrollview_fragment_administration"
+    android:id="@+id/activity_administration_scrollview"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:scrollbars="vertical"

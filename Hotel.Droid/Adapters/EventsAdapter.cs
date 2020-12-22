@@ -91,7 +91,7 @@ namespace Hotel.Droid.Adapters
 
         public override int GetItemViewType(int position)
         {
-            return Resource.Layout.holder_notification;
+            return Resource.Layout.holder_event;
         }
 
         public override void OnViewRecycled(Java.Lang.Object holder)

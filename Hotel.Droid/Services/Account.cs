@@ -42,6 +42,9 @@ namespace Hotel.Droid.Services
 			await SecureStorage.SetAsync("CheckinDate", string.Empty);
 			await SecureStorage.SetAsync("CheckoutDate", string.Empty);
 			await SecureStorage.SetAsync("ReservationCode", string.Empty);
+			await SecureStorage.SetAsync("isPartner", string.Empty);
+			await SecureStorage.SetAsync("Role", string.Empty);
+			await SecureStorage.SetAsync("PartnerToken", string.Empty);
 		}
 
 		public async Task<bool> HasReservationExpired()

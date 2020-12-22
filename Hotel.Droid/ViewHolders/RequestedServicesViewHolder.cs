@@ -6,6 +6,7 @@ using Android.Runtime;
 using Android.Support.V7.Widget;
 using Android.Views;
 using Android.Widget;
+using AndroidX.CardView.Widget;
 using AndroidX.RecyclerView.Widget;
 using Framework.Common;
 using Hotel.Droid.Listeners;
@@ -32,6 +33,8 @@ namespace Hotel.Droid.ViewHolders
 			TextViewTitle = itemView.FindViewById<TextView>(Resource.Id.requested_service_item_title_textview);
 			TextViewRequestedOn = itemView.FindViewById<TextView>(Resource.Id.requested_service_item_requested_on_textview);
 			TextViewData = itemView.FindViewById<TextView>(Resource.Id.requested_service_item_data_textview);
+			CardView cardView = itemView.FindViewById<CardView>(Resource.Id.requested_service_item_card_view);
+			cardView?.SetBackgroundResource(Resource.Drawable.card_view_border);
 		}
 
 		public RequestedServicesViewHolder(IntPtr javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)

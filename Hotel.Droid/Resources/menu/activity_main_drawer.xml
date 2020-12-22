@@ -27,22 +27,7 @@
 
 	<item android:id="@+id/nav_group_title_things_to_do" android:title="Mykonos">
 		<menu>
-			<item
-				android:id="@+id/nav_thingstodo"
-				android:icon="@drawable/ic_menu_thingstodo"				
-				android:title="Things to do" />
-			<item
-				android:id="@+id/nav_events"
-				android:icon="@drawable/ic_menu_events"				
-				android:title="Events" />
-			<item
-				android:id="@+id/nav_thingstodomap"
-				android:icon="@drawable/ic_menu_map"
-				android:title="Map" />
-			<item
-				android:id="@+id/nav_info"
-				android:icon="@drawable/ic_menu_info"
-				android:title="Information" />
+		
 		</menu>
 	</item>
 
@@ -60,14 +45,7 @@
     </item>
 	<item android:id="@+id/nav_group_title_services" android:title="Services">
 		<menu>
-			<item
-                android:id="@+id/nav_room_services"
-                android:icon="@drawable/ic_menu_small_circle_solid"
-                android:title="Room Services" />
-			<item
-				android:id="@+id/nav_hotel_services"
-        android:icon="@drawable/ic_menu_small_circle_solid"
-				android:title="Hotel Services" />
+		
 		</menu>			
 	</item>	
 </menu>

@@ -24,7 +24,7 @@ namespace Hotel.Droid.Fragments
 
 		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
 		{
-			return inflater.Inflate(Resource.Layout.fragment_notifications, container, false);
+			return inflater.Inflate(Resource.Layout.fragment_events, container, false);
 		}
 
 		public void Init()
