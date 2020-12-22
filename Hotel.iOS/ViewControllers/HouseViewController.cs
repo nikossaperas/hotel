@@ -4,8 +4,8 @@ using System.Collections.Generic;
 using System.Linq;
 using UIKit;
 using Hotel.iOS.Helpers;
-using Hotel.iOS.Models;
 using Hotel.iOS.Interfaces;
+using Framework.Models;
 
 namespace Hotel.iOS
 {

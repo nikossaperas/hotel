@@ -1,11 +1,10 @@
-﻿using CoreAnimation;
-using CoreGraphics;
+﻿using CoreGraphics;
 using FFImageLoading;
 using Framework.Common;
 using Hotel.iOS.Helpers;
-using Hotel.iOS.Models;
 using System;
 using UIKit;
+using Framework.Models;
 
 namespace Hotel.iOS
 {
@@ -41,7 +40,7 @@ namespace Hotel.iOS
             this.CardViewMade = true;
         }
 
-        public void UpdateContent(InfoItem infoItem)
+        public void UpdateContent(InformationItem infoItem)
         {
             this.InfoItemTitleUILabel.Text = infoItem.Title;
             this.InfoItemContentUILabel.Text = infoItem.Text;

@@ -5,9 +5,9 @@ using System.Threading;
 using System.Threading.Tasks;
 using Foundation;
 using Hotel.iOS.Helpers;
-using Hotel.iOS.Models;
 using Microsoft.AppCenter.Crashes;
 using UIKit;
+using Framework.Models;
 
 namespace Hotel.iOS
 {
@@ -59,7 +59,7 @@ namespace Hotel.iOS
 
 		        try
 		        {
-			        var infoItems = Newtonsoft.Json.JsonConvert.DeserializeObject<List<InfoItem>>(jsonResult);
+			        var infoItems = Newtonsoft.Json.JsonConvert.DeserializeObject<List<InformationItem>>(jsonResult);
 			        if (infoItems.Any())
 			        {
 				        InvokeOnMainThread(() =>
@@ -80,7 +80,7 @@ namespace Hotel.iOS
 	        });
         }
 
-        public void HandleModel(List<InfoItem> infoItems)
+        public void HandleModel(List<InformationItem> infoItems)
         {			
 			this.InfoItemUITableView.Source = new InfoItemsTableViewSource(infoItems);
 			this.InfoItemUITableView.ReloadData();
@@ -113,9 +113,9 @@ namespace Hotel.iOS
 
 		private class InfoItemsTableViewSource : UITableViewSource
         {
-	        private List<InfoItem> InfoItems { get; set; }
+	        private List<InformationItem> InfoItems { get; set; }
 
-			public InfoItemsTableViewSource(List<InfoItem> infoItems)
+			public InfoItemsTableViewSource(List<InformationItem> infoItems)
 			{
 				this.InfoItems = infoItems;
 			}

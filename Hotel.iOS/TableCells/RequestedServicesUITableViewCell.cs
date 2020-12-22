@@ -1,5 +1,4 @@
 ﻿using Hotel.iOS.Helpers;
-using Hotel.iOS.Models;
 using System;
 using UIKit;
 using System.Threading;
@@ -7,6 +6,8 @@ using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using Framework.Helpers;
 using Framework.Common;
+using Framework.Models;
+using Framework.Interfaces;
 
 namespace Hotel.iOS
 {
@@ -61,7 +62,7 @@ namespace Hotel.iOS
         {
             switch (modelItem)
             {
-                case TransferRequestModel transferRequest:
+                case TransferRequest transferRequest:
                     {
                         this.RequestedServiceItemButton.SetImage(UIImage.FromBundle("TransferRequest"), forState: UIControlState.Normal);
                         this.RequestedServiceItemButton.TintColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB((float)27.0, (float)49.0, (float)71.0));
@@ -75,7 +76,7 @@ namespace Hotel.iOS
                         this.RequestedServiceItemDataUILabel.Text = "From: " + transferRequest.PickUpAddress + "\n" + "To: " + transferRequest.DestinationAddress;                        
                         break;
                     }
-                case MealRequestModel mealRequest:
+                case MealRequest mealRequest:
                     {
                         this.RequestedServiceItemButton.SetImage(UIImage.FromBundle("MealRequest"), forState: UIControlState.Normal);
                         this.RequestedServiceItemButton.TintColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB((float)27.0, (float)49.0, (float)71.0));

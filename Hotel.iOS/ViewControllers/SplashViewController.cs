@@ -3,8 +3,8 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
-using Hotel.iOS.Models;
 using UIKit;
+using Framework.Models;
 
 namespace Hotel.iOS
 {

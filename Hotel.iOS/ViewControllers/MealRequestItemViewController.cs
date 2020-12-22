@@ -4,10 +4,10 @@ using System.Reactive.Linq;
 using System.Threading;
 using FFImageLoading;
 using Hotel.iOS.Helpers;
-using Hotel.iOS.Models;
 using UIKit;
 using Hotel.iOS.Interfaces;
 using Framework.Common;
+using Framework.Models;
 
 namespace Hotel.iOS
 {

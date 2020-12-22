@@ -2,8 +2,8 @@
 using System.Globalization;
 using CoreGraphics;
 using Foundation;
-using Hotel.iOS.Models;
 using UIKit;
+using Framework.Interfaces;
 
 namespace Hotel.iOS.Helpers
 {
