@@ -182,7 +182,7 @@ namespace Hotel.Droid.Services
 		{
 			try
 			{
-				hub = new NotificationHub(Constants.AzureNotificationHubPath, Urls.GetAzureNotificationHubUrl(), this);
+				hub = new NotificationHub(Framework.Common.Constants.AzureNotificationHubPath, Urls.GetAzureNotificationHubUrl(), this);
 
 				//Adding the app center Id as a listening tag - notifications sent without tag will also been received
 				var installationIdTag = AppCenter.GetInstallIdAsync().Result.ToString();
