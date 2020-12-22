@@ -1,8 +1,7 @@
-﻿using Foundation;
-using System;
+﻿using System;
 using UIKit;
-using Hotel.iOS.Models;
 using Hotel.iOS.Helpers;
+using Framework.Models;
 
 namespace Hotel.iOS
 {

@@ -7,12 +7,13 @@ using System.Threading.Tasks;
 using Firebase.Database;
 using Foundation;
 using Hotel.iOS.Helpers;
-using Hotel.iOS.Models;
 using Microsoft.AppCenter.Crashes;
 using UIKit;
 using Xamarin.Essentials;
 using Hotel.iOS.Interfaces;
 using Framework.Common;
+using Framework.Models;
+using Hotel.iOS.Factories;
 
 namespace Hotel.iOS.ViewControllers
 {
@@ -183,7 +184,7 @@ namespace Hotel.iOS.ViewControllers
 
             var actionData = this.GetActionData();
 
-            this.BasicServiceRequest = BasicServiceRequest.Factory.NewServiceRequest(appCenterInstallId, reservationCode,int.Parse(roomNumber),userIdentifier, actionData);
+            this.BasicServiceRequest = BasicServiceRequestModelsFactory.NewServiceRequest(appCenterInstallId, reservationCode,int.Parse(roomNumber),userIdentifier, actionData);
             
             try
             {
@@ -191,7 +192,7 @@ namespace Hotel.iOS.ViewControllers
 
                 var childReference = databaseReference.GetChildByAutoId();
 
-                childReference.SetValue(BasicServiceRequest.Factory.ToMutableDictionary(this.BasicServiceRequest));
+                childReference.SetValue(BasicServiceRequestModelsFactory.ToMutableDictionary(this.BasicServiceRequest));
 
                 this.BasicServiceRequest.Key = childReference.Key;
 
@@ -221,7 +222,7 @@ namespace Hotel.iOS.ViewControllers
 
             this.FirebaseStatusDatabaseReference.ObserveEvent(DataEventType.Value, snapshot =>
             {
-                var basicServiceRequest = BasicServiceRequest.Factory.FromStatusAndKey((snapshot.GetValue()).ToString(), this.BasicServiceRequest.Key);
+                var basicServiceRequest = BasicServiceRequestModelsFactory.FromStatusAndKey((snapshot.GetValue()).ToString(), this.BasicServiceRequest.Key);
 
                 if (basicServiceRequest.Status == Enums.BasicServiceRequestsStatus.Received)
                 {

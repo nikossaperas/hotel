@@ -86,13 +86,9 @@
     <Compile Include="Main.cs" />
     <Compile Include="AppDelegate.cs" />
     <None Include="Info.plist" />
-    <Compile Include="Models\FlatAmenity.cs" />
     <Compile Include="Models\GoogleMapModels.cs" />
-    <Compile Include="Models\House.cs" />
-    <Compile Include="Models\InfoItem.cs" />
     <Compile Include="Models\Notification.cs" />
     <Compile Include="Models\TransferRequestInProgressLocationModel.cs" />
-    <Compile Include="Models\TransferRequestModel.cs" />
     <Compile Include="Models\VerifyReservationMail.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <InterfaceDefinition Include="Resources\LaunchScreen.xib" />
@@ -136,7 +132,6 @@
       <DependentUpon>ReservationViewController.cs</DependentUpon>
     </Compile>
     <Compile Include="Helpers\ServicesProvider.cs" />
-    <Compile Include="Models\AuthorizationModel.cs" />
     <Compile Include="Helpers\FirebaseClient.cs" />
     <Compile Include="Helpers\AlertProvider.cs" />
     <BundleResource Include="Resources\Fonts\Laila_Bold.ttf" />
@@ -271,7 +266,6 @@
     <Compile Include="ViewControllers\MealRequestViewController.designer.cs">
       <DependentUpon>MealRequestViewController.cs</DependentUpon>
     </Compile>
-    <Compile Include="Models\MealMenu.cs" />
     <Compile Include="TableCells\SectionHeaderUITableViewCell.cs" />
     <Compile Include="TableCells\SectionHeaderUITableViewCell.designer.cs">
       <DependentUpon>SectionHeaderUITableViewCell.cs</DependentUpon>
@@ -307,7 +301,6 @@
     <Compile Include="ViewControllers\NotesViewController.designer.cs">
       <DependentUpon>NotesViewController.cs</DependentUpon>
     </Compile>
-    <Compile Include="Models\MealRequestModel.cs" />
     <Compile Include="ViewControllers\BreakfastInBedViewController.cs" />
     <Compile Include="ViewControllers\BreakfastInBedViewController.designer.cs">
       <DependentUpon>BreakfastInBedViewController.cs</DependentUpon>
@@ -329,7 +322,6 @@
       <DependentUpon>EarlyCheckInLateCheckOutViewController.cs</DependentUpon>
     </Compile>
     <Compile Include="ViewControllers\ServicesAbstractViewController.cs" />
-    <Compile Include="Models\BasicServiceRequest.cs" />
     <Compile Include="ViewControllers\WhetherNotificationUIViewController.cs" />
     <Compile Include="ViewControllers\WhetherNotificationUIViewController.designer.cs">
       <DependentUpon>WhetherNotificationUIViewController.cs</DependentUpon>
@@ -356,16 +348,6 @@
     <Compile Include="TableCells\RequestedServicesUITableViewCell.designer.cs">
       <DependentUpon>RequestedServicesUITableViewCell.cs</DependentUpon>
     </Compile>
-    <Compile Include="Models\SunbedRequest.cs" />
-    <Compile Include="Models\DoNotDisturbRequest.cs" />
-    <Compile Include="Models\HotelShopRequest.cs" />
-    <Compile Include="Models\EarlyCheckInRequest.cs" />
-    <Compile Include="Models\LateCheckOutRequest.cs" />
-    <Compile Include="Models\BaggageRequest.cs" />
-    <Compile Include="Models\ACOnDemandRequest.cs" />
-    <Compile Include="Models\WineCoctailRequest.cs" />
-    <Compile Include="Models\BreakfastInBedRequest.cs" />
-    <Compile Include="Models\AmenitiesRequest.cs" />
     <Compile Include="ViewControllers\MealRequestDetailsViewController.cs" />
     <Compile Include="ViewControllers\MealRequestDetailsViewController.designer.cs">
       <DependentUpon>MealRequestDetailsViewController.cs</DependentUpon>
@@ -376,6 +358,9 @@
     </Compile>
     <Compile Include="Services\DependencyFactory.cs" />
     <Compile Include="Interfaces\Interfaces.cs" />
+    <Compile Include="Factories\BasicServiceRequestModelsFactory.cs" />
+    <Compile Include="Factories\TransferRequestModelsFactory.cs" />
+    <Compile Include="Factories\MealRequestModelsFactory.cs" />
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">
@@ -969,6 +954,7 @@
     <Folder Include="Assets.xcassets\Restaurants.imageset\" />
     <Folder Include="Assets.xcassets\Museums.imageset\" />
     <Folder Include="Assets.xcassets\MealRequestMenu.imageset\" />
+    <Folder Include="Factories\" />
   </ItemGroup>
   <ItemGroup>
     <BundleResource Include="GoogleService-Info.plist" />

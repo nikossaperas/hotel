@@ -20,6 +20,8 @@ using UIKit;
 using Xamarin.Essentials;
 using Hotel.iOS.Interfaces;
 using Framework.Common;
+using Framework.Models;
+using Hotel.iOS.Factories;
 
 namespace Hotel.iOS
 {
@@ -147,7 +149,7 @@ namespace Hotel.iOS
 
 		}
 
-		private void InitTransferInProgressFlow(TransferRequestModel transferRequest)
+		private void InitTransferInProgressFlow(TransferRequest transferRequest)
 		{
 			Task.Factory.StartNew(async () =>
 			{
@@ -489,7 +491,7 @@ namespace Hotel.iOS
 
 			this.FirebaseStatusDatabaseReference.ObserveEvent(DataEventType.Value, snapshot =>
 			{
-				var transferRequestModel = TransferRequestModel.Factory.FromStatusAndKey((snapshot.GetValue()).ToString(), this.CurrentTransferInProgressKey);
+				var transferRequestModel = TransferRequestModelsFactory.FromStatusAndKey((snapshot.GetValue()).ToString(), this.CurrentTransferInProgressKey);
 				
 				string message = null;
 				if (transferRequestModel.Status == Enums.TransferRequestStatus.InProgress)
@@ -652,7 +654,7 @@ namespace Hotel.iOS
 
 			this.FirebaseGetRequestsQuery.ObserveSingleEvent(DataEventType.Value, (snapshot) =>
 			{
-				var transferRequest = snapshot != null ? TransferRequestModel.Factory.FromFirebaseObject(snapshot) : null;
+				var transferRequest = snapshot != null ? TransferRequestModelsFactory.FromFirebaseObject(snapshot) : null;
 
 				if (transferRequest?.Status == Enums.TransferRequestStatus.Paid || transferRequest?.Status == Enums.TransferRequestStatus.InProgress)
 				{

@@ -21,6 +21,8 @@ using Firebase.Database;
 using Hotel.iOS.Models;
 using Hotel.iOS.Interfaces;
 using Framework.Common;
+using Framework.Models;
+using Hotel.iOS.Factories;
 
 namespace Hotel.iOS
 {
@@ -42,12 +44,12 @@ namespace Hotel.iOS
         private CustomAlertViewController TransferRequestDialog { get; set; }
 
         private int TransferRequestNoDriverResponseEllapsedTime = default(int);
-        private TransferRequestModel TransferRequest { get; set; }
+        private TransferRequest TransferRequest { get; set; }
         private MKPolyline Polyline { get; set; }
         private DatabaseReference FirebaseStatusDatabaseReference { get; set; }
         private DatabaseQuery FirebaseCheckForInProgressTransferRequestsQuery { get; set; }
-        private Subject<TransferRequestModel> TransferRequestSubject { get; set; }
-        private IObservable<TransferRequestModel> TransferRequestObservable { get; set; }
+        private Subject<TransferRequest> TransferRequestSubject { get; set; }
+        private IObservable<TransferRequest> TransferRequestObservable { get; set; }
         private IDisposable TransferRequestSubscription { get; set; }
         private LOTAnimationView MapLoadingAnimation { get; set; }
         private IDisposable BackClickObservable { get; set; }
@@ -844,7 +846,7 @@ namespace Hotel.iOS
                 var email = (await SecureStorage.GetAsync("Email")).ToString();
                 var userIdentifier = Common.GetUserIdentifier(roomNumber, email);
 
-                this.TransferRequest = TransferRequestModel.Factory.NewTransferRequest(this.TransferRequestCost, userIdentifier, appCenterInstallId, reservationCode, this.PickUpLocation, this.DestinationLocation, this.PickUpAddress, this.DestinationAddress, null);
+                this.TransferRequest = TransferRequestModelsFactory.NewTransferRequest(this.TransferRequestCost, userIdentifier, appCenterInstallId, reservationCode, this.PickUpLocation, this.DestinationLocation, this.PickUpAddress, this.DestinationAddress, null);
 
                 try
                 {
@@ -852,7 +854,7 @@ namespace Hotel.iOS
 
                     var childReference = databaseReference.GetChildByAutoId();
 
-                    childReference.SetValue(TransferRequestModel.Factory.ToMutableDictionary(this.TransferRequest));
+                    childReference.SetValue(TransferRequestModelsFactory.ToMutableDictionary(this.TransferRequest));
 
                     this.TransferRequest.Key = childReference.Key;
 
@@ -883,7 +885,7 @@ namespace Hotel.iOS
                 string transferRequestKey = string.Empty;
                 if (snapshot != null && snapshot.HasChildren)
                 {
-                    var transferRequest = TransferRequestModel.Factory.FromFirebaseObject(snapshot);
+                    var transferRequest = TransferRequestModelsFactory.FromFirebaseObject(snapshot);
                     transferRequestKey = transferRequest.Key;
                 }
                 HandleCheckForInProgressTransferRequests(transferRequestKey);
@@ -960,7 +962,7 @@ namespace Hotel.iOS
 
             this.FirebaseStatusDatabaseReference.ObserveEvent(DataEventType.Value, snapshot =>
             {
-                var transferRequestModel = TransferRequestModel.Factory.FromStatusAndKey((snapshot.GetValue()).ToString(), this.TransferRequest.Key);
+                var transferRequestModel = TransferRequestModelsFactory.FromStatusAndKey((snapshot.GetValue()).ToString(), this.TransferRequest.Key);
 
                 if (transferRequestModel.Status == Enums.TransferRequestStatus.Received)
                 {
@@ -978,9 +980,9 @@ namespace Hotel.iOS
         {
             DisposeTransferRequestSubscriptions();
 
-            this.TransferRequestSubject = new Subject<TransferRequestModel>();
+            this.TransferRequestSubject = new Subject<TransferRequest>();
 
-            Func<Exception, IObservable<TransferRequestModel>> myExceptionHandler = (ex) =>
+            Func<Exception, IObservable<TransferRequest>> myExceptionHandler = (ex) =>
             {
                 if (ex is TimeoutException)
                 {
@@ -1055,7 +1057,7 @@ namespace Hotel.iOS
                         DisposeFirebaseSubscriptions();
                         DisposeTransferRequestSubscriptions();
 
-                        return Observable.Empty<TransferRequestModel>();
+                        return Observable.Empty<TransferRequest>();
                     }
                 }
                 else
@@ -1063,7 +1065,7 @@ namespace Hotel.iOS
                     DisposeFirebaseSubscriptions();
                     DisposeTransferRequestSubscriptions();
 
-                    return Observable.Empty<TransferRequestModel>();
+                    return Observable.Empty<TransferRequest>();
                 }
             };
 

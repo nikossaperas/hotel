@@ -3,7 +3,6 @@ using Hotel.iOS.Helpers;
 using System.Threading.Tasks;
 using Firebase.Database;
 using System.Collections.Generic;
-using Hotel.iOS.Models;
 using Foundation;
 using Xamarin.Essentials;
 using System.Collections.Concurrent;
@@ -11,6 +10,9 @@ using System.Linq;
 using UIKit;
 using Hotel.iOS.Interfaces;
 using Framework.Common;
+using Framework.Models;
+using Framework.Interfaces;
+using Hotel.iOS.Factories;
 
 namespace Hotel.iOS
 {
@@ -113,14 +115,14 @@ namespace Hotel.iOS
                             CheckForRequestedServices<EarlyCheckInRequest>(reservationCode);
                             CheckForRequestedServices<LateCheckOutRequest>(reservationCode);
                             CheckForRequestedServices<BaggageRequest>(reservationCode);
-                            CheckForRequestedServices<TransferRequestModel>(reservationCode);
+                            CheckForRequestedServices<TransferRequest>(reservationCode);
 
                             //Room Services  
                             CheckForRequestedServices<ACOnDemandRequest>(reservationCode);
                             CheckForRequestedServices<WineCoctailRequest>(reservationCode);
                             CheckForRequestedServices<BreakfastInBedRequest>(reservationCode);
                             CheckForRequestedServices<DoNotDisturbRequest>(reservationCode);
-                            CheckForRequestedServices<MealRequestModel>(reservationCode);
+                            CheckForRequestedServices<MealRequest>(reservationCode);
                             CheckForRequestedServices<AmenitiesRequest>(reservationCode);
                         }
                     }
@@ -218,17 +220,17 @@ namespace Hotel.iOS
             if (snapShot == null)
                 return serviceRequestModels;
 
-            if(typeof(T) == typeof(TransferRequestModel))
+            if(typeof(T) == typeof(TransferRequest))
             {
-                serviceRequestModels.AddRange(TransferRequestModel.Factory.FromFirebaseObjects(snapShot));
+                serviceRequestModels.AddRange(TransferRequestModelsFactory.FromFirebaseObjects(snapShot));
             }
-            else if(typeof(T) == typeof(MealRequestModel))
+            else if(typeof(T) == typeof(MealRequest))
             {
-                serviceRequestModels.AddRange(MealRequestModel.Factory.FromFirebaseObjects(snapShot));
+                serviceRequestModels.AddRange(MealRequestModelsFactory.FromFirebaseObjects(snapShot));
             }
             else if(typeof(T) == typeof(SunbedRequest))
             {
-                var basicServiceRequests = BasicServiceRequest.Factory.FromFirebaseObjects(snapShot);
+                var basicServiceRequests = BasicServiceRequestModelsFactory.FromFirebaseObjects(snapShot);
 
                 List<SunbedRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new SunbedRequest(r)).ToList();
 
@@ -236,7 +238,7 @@ namespace Hotel.iOS
             }
             else if (typeof(T) == typeof(HotelShopRequest))
             {
-                var basicServiceRequests = BasicServiceRequest.Factory.FromFirebaseObjects(snapShot);
+                var basicServiceRequests = BasicServiceRequestModelsFactory.FromFirebaseObjects(snapShot);
 
                 List<HotelShopRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new HotelShopRequest(r)).ToList();
 
@@ -244,7 +246,7 @@ namespace Hotel.iOS
             }
             else if (typeof(T) == typeof(EarlyCheckInRequest))
             {
-                var basicServiceRequests = BasicServiceRequest.Factory.FromFirebaseObjects(snapShot);
+                var basicServiceRequests = BasicServiceRequestModelsFactory.FromFirebaseObjects(snapShot);
 
                 List<EarlyCheckInRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new EarlyCheckInRequest(r)).ToList();
 
@@ -252,7 +254,7 @@ namespace Hotel.iOS
             }
             else if (typeof(T) == typeof(LateCheckOutRequest))
             {
-                var basicServiceRequests = BasicServiceRequest.Factory.FromFirebaseObjects(snapShot);
+                var basicServiceRequests = BasicServiceRequestModelsFactory.FromFirebaseObjects(snapShot);
 
                 List<LateCheckOutRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new LateCheckOutRequest(r)).ToList();
 
@@ -260,7 +262,7 @@ namespace Hotel.iOS
             }
             else if (typeof(T) == typeof(BaggageRequest))
             {
-                var basicServiceRequests = BasicServiceRequest.Factory.FromFirebaseObjects(snapShot);
+                var basicServiceRequests = BasicServiceRequestModelsFactory.FromFirebaseObjects(snapShot);
 
                 List<BaggageRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new BaggageRequest(r)).ToList();
 
@@ -268,7 +270,7 @@ namespace Hotel.iOS
             }
             else if (typeof(T) == typeof(BaggageRequest))
             {
-                var basicServiceRequests = BasicServiceRequest.Factory.FromFirebaseObjects(snapShot);
+                var basicServiceRequests = BasicServiceRequestModelsFactory.FromFirebaseObjects(snapShot);
 
                 List<BaggageRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new BaggageRequest(r)).ToList();
 
@@ -276,7 +278,7 @@ namespace Hotel.iOS
             }
             else if (typeof(T) == typeof(ACOnDemandRequest))
             {
-                var basicServiceRequests = BasicServiceRequest.Factory.FromFirebaseObjects(snapShot);
+                var basicServiceRequests = BasicServiceRequestModelsFactory.FromFirebaseObjects(snapShot);
 
                 List<ACOnDemandRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new ACOnDemandRequest(r)).ToList();
 
@@ -284,7 +286,7 @@ namespace Hotel.iOS
             }
             else if (typeof(T) == typeof(WineCoctailRequest))
             {
-                var basicServiceRequests = BasicServiceRequest.Factory.FromFirebaseObjects(snapShot);
+                var basicServiceRequests = BasicServiceRequestModelsFactory.FromFirebaseObjects(snapShot);
 
                 List<WineCoctailRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new WineCoctailRequest(r)).ToList();
 
@@ -292,7 +294,7 @@ namespace Hotel.iOS
             }
             else if (typeof(T) == typeof(BreakfastInBedRequest))
             {
-                var basicServiceRequests = BasicServiceRequest.Factory.FromFirebaseObjects(snapShot);
+                var basicServiceRequests = BasicServiceRequestModelsFactory.FromFirebaseObjects(snapShot);
 
                 List<BreakfastInBedRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new BreakfastInBedRequest(r)).ToList();
 
@@ -300,7 +302,7 @@ namespace Hotel.iOS
             }
             else if (typeof(T) == typeof(DoNotDisturbRequest))
             {
-                var basicServiceRequests = BasicServiceRequest.Factory.FromFirebaseObjects(snapShot);
+                var basicServiceRequests = BasicServiceRequestModelsFactory.FromFirebaseObjects(snapShot);
 
                 List<DoNotDisturbRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new DoNotDisturbRequest(r)).ToList();
 
@@ -308,7 +310,7 @@ namespace Hotel.iOS
             }
             else if (typeof(T) == typeof(AmenitiesRequest))
             {
-                var basicServiceRequests = BasicServiceRequest.Factory.FromFirebaseObjects(snapShot);
+                var basicServiceRequests = BasicServiceRequestModelsFactory.FromFirebaseObjects(snapShot);
 
                 List<AmenitiesRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new AmenitiesRequest(r)).ToList();
 
@@ -355,13 +357,13 @@ namespace Hotel.iOS
         public void HandleEventSelected(int itemIndex)
         {
             var selectedItem = this.RequestedServices?.ElementAtOrDefault(itemIndex);
-            if(selectedItem is MealRequestModel mealRequestSelectedItem) 
+            if(selectedItem is MealRequest mealRequestSelectedItem) 
             {
                 this.MealRequestDetailsViewController = MealRequestDetailsViewController.Create();
                 this.MealRequestDetailsViewController.Set(mealRequestSelectedItem, new DetailsDismissedListener(this));
                 this.MealRequestDetailsViewController.Show();
             }
-            else if(selectedItem is TransferRequestModel transferRequestSelectedItem)
+            else if(selectedItem is TransferRequest transferRequestSelectedItem)
             {
                 this.TransferRequestDetailsViewController = TransferRequestDetailsViewController.Create();
                 this.TransferRequestDetailsViewController.Set(transferRequestSelectedItem, new DetailsDismissedListener(this));

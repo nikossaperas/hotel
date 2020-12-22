@@ -5,18 +5,19 @@ using System.Reactive.Linq;
 using System.Threading;
 using UIKit;
 using Hotel.iOS.Helpers;
-using Hotel.iOS.Models;
 using System.Linq;
 using System.Collections.Generic;
 using Hotel.iOS.Interfaces;
 using Framework.Common;
+using Framework.Models;
+using Hotel.iOS.Factories;
 
 namespace Hotel.iOS
 {
     public partial class MealRequestDetailsViewController : UIViewController, IDisposableViewController
     {        
         private IDisposable CloseClickObservable { get; set; }
-        private MealRequestModel MealRequest { get; set; }
+        private MealRequest MealRequest { get; set; }
         private IOnDismissedListener DismissedListener { get; set; }
 
         public MealRequestDetailsViewController (IntPtr handle) : base (handle)
@@ -115,7 +116,7 @@ namespace Hotel.iOS
             currentNavigationController.PresentViewController(this, true, null);            
         }
 
-        public void Set(MealRequestModel mealRequest,IOnDismissedListener dismissedListener)
+        public void Set(MealRequest mealRequest,IOnDismissedListener dismissedListener)
         {
             this.MealRequest = mealRequest;
             this.DismissedListener = dismissedListener;           
@@ -131,13 +132,13 @@ namespace Hotel.iOS
          
         private class MealRequestDetailsBasketItemsTableViewSource : UITableViewSource
         {           
-            private MealRequestModel MealRequest { get; set; }
+            private MealRequest MealRequest { get; set; }
             private List<MealMenuItemFlatModel> BasketItems { get; set; }
 
-            public MealRequestDetailsBasketItemsTableViewSource(MealRequestModel mealRequest)
+            public MealRequestDetailsBasketItemsTableViewSource(MealRequest mealRequest)
             {                
                 this.MealRequest = mealRequest;
-                this.BasketItems = this.MealRequest.BasketItems.Values.Select(i => MealRequestBasketItem.ToMealMenuItemFlatModel(i)).ToList();
+                this.BasketItems = this.MealRequest.BasketItems.Values.Select(i => MealRequestBasketItemModelsFactory.ToMealMenuItemFlatModel(i)).ToList();
             }
 
             public override void WillDisplay(UITableView tableView, UITableViewCell cell, NSIndexPath indexPath)

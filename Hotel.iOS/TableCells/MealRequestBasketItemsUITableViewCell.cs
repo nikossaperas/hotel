@@ -1,13 +1,13 @@
 ﻿using CoreGraphics;
 using Framework.Common;
 using Hotel.iOS.Helpers;
-using Hotel.iOS.Models;
 using System;
 using System.Linq;
 using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using System.Threading;
 using UIKit;
+using Framework.Models;
 
 namespace Hotel.iOS
 {
