@@ -18,6 +18,7 @@ using Xamarin.Essentials;
 using Framework.Common;
 using Framework.Models;
 using Hotel.iOS.Factories;
+using Framework.Helpers;
 
 namespace Hotel.iOS
 {
@@ -202,7 +203,7 @@ namespace Hotel.iOS
         private async Task<bool> ValidOrder()
         {
             this.GetMenuCTS = new CancellationTokenSource();
-            var jsonResult = await Utils.GetJson(UIHelpers.GetMealMenuUrl(), this.GetMenuCTS.Token, null);
+            var jsonResult = await Helpers.Utils.GetJson(UIHelpers.GetMealMenuUrl(), this.GetMenuCTS.Token, null);
 
             try
             {
@@ -561,7 +562,7 @@ namespace Hotel.iOS
                 headers.Add("FirebaseUserToken", firebaseUserToken);
 
 
-                await Utils.GetJson(UIHelpers.GetSendMealRequestNotificationToPartnerUrl(key), CancellationToken.None,headers);
+                await Helpers.Utils.GetJson(UIHelpers.GetSendMealRequestNotificationToPartnerUrl(key), CancellationToken.None,headers);
             }
             catch (Exception ex)
             {
@@ -650,9 +651,9 @@ namespace Hotel.iOS
                             headers.Add("ServerAPIToken", serverAPIToken);
                             headers.Add("FirebaseUserToken", firebaseUserToken);
 
-                            string updateBasicServiceStatusURL = UIHelpers.GetUpdateMealRequestStatusUrl(this.MealRequest.Key, (int)Enums.MealRequestStatus.UserCanceled);
+                            string updateBasicServiceStatusURL = Urls.GetMealRequestStatusUpdateUrl(this.MealRequest.Key, ((int)Enums.MealRequestStatus.UserCanceled).ToString(), (UIApplication.SharedApplication.Delegate as AppDelegate)?.InstallationId);
 
-                            await Utils.GetJson(updateBasicServiceStatusURL, CancellationToken.None, headers);
+                            await Helpers.Utils.GetJson(updateBasicServiceStatusURL, CancellationToken.None, headers);
 
                         }));
                     }
