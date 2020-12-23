@@ -233,7 +233,7 @@ namespace Api.Services.HotelServices
 			if (!baggageRequests.Any())
 				return null;
 
-			BaggageRequest latestAcceptedBaggageRequest = baggageRequests.Where(request=>request.Status == Enums.BaggageRequestStatus.Accepted).OrderByDescending(r => Utils.GetDateFromUnixTimeMilliseconds(r.RequestTime)).FirstOrDefault();
+			BaggageRequest latestAcceptedBaggageRequest = baggageRequests.Where(request=>request.Status == Enums.BasicServiceRequestsStatus.Accepted).OrderByDescending(r => Utils.GetDateFromUnixTimeMilliseconds(r.RequestTime)).FirstOrDefault();
 
 			return latestAcceptedBaggageRequest;
 		}
