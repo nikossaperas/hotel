@@ -149,7 +149,7 @@ namespace Hotel.iOS
 
                 if (this.RequestedServices.Any())
                 {
-                    this.RequestedServices = this.RequestedServices.OrderByDescending(x => Utils.GetDateFromUnixTimeMilliseconds(x.RequestTime)).ToList();
+                    this.RequestedServices = this.RequestedServices.OrderByDescending(x => Helpers.Utils.GetDateFromUnixTimeMilliseconds(x.RequestTime)).ToList();
 
                     this.RequestedServiceItemsUILabel.Hidden = true;
                     this.RequestedServiceItemsUILabel.Text = string.Empty;
@@ -181,7 +181,7 @@ namespace Hotel.iOS
 
             var newDatabaseQuery =
                 ServicesProvider.FirebaseClient.Instance
-                    .GetReferenceFromUrl(UIHelpers.GetServiceRequestUrl<T>())
+                    .GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<T>())
                     .GetQueryOrderedByChild("ReservationCode").GetQueryEqualToValue(new NSString(reservationCode));
 
             QueriesTypeDictionary.TryAdd(typeof(T), newDatabaseQuery);

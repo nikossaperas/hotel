@@ -23,6 +23,7 @@ using Hotel.iOS.Interfaces;
 using Framework.Common;
 using Framework.Models;
 using Hotel.iOS.Factories;
+using Framework.Helpers;
 
 namespace Hotel.iOS
 {
@@ -244,9 +245,9 @@ namespace Hotel.iOS
                             headers.Add("ServerAPIToken", serverAPIToken);
                             headers.Add("FirebaseUserToken", firebaseUserToken);
 
-                            string updateBasicServiceStatusURL = UIHelpers.GetUpdateTransferRequestStatusUrl(this.TransferRequest.Key, (int)Enums.TransferRequestStatus.UserCanceled);
+                            string updateBasicServiceStatusURL = Urls.GetMealRequestStatusUpdateUrl(this.TransferRequest.Key, ((int)Enums.TransferRequestStatus.UserCanceled).ToString(), "NaN");
 
-                            await Utils.GetJson(updateBasicServiceStatusURL, CancellationToken.None, headers);
+                            await Helpers.Utils.GetJson(updateBasicServiceStatusURL, CancellationToken.None, headers);
 
                         }));
                     }

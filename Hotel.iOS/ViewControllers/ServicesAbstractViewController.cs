@@ -14,6 +14,7 @@ using Hotel.iOS.Interfaces;
 using Framework.Common;
 using Framework.Models;
 using Hotel.iOS.Factories;
+using Framework.Helpers;
 
 namespace Hotel.iOS.ViewControllers
 {
@@ -450,9 +451,9 @@ namespace Hotel.iOS.ViewControllers
                                  headers.Add("ServerAPIToken", serverAPIToken);
                                  headers.Add("FirebaseUserToken", firebaseUserToken);
 
-                                 string updateBasicServiceStatusURL = UIHelpers.GetUpdateBasicServiceStatusUrl(this.ServiceRequest, this.BasicServiceRequest.Key, (int)Enums.BasicServiceRequestsStatus.UserCanceled);
+                                 string updateBasicServiceStatusURL = Urls.GetBasicServiceStatusUpdateUrl(this.ServiceRequest, this.BasicServiceRequest.Key, ((int)Enums.BasicServiceRequestsStatus.UserCanceled).ToString(), "NaN");
 
-                                 await Utils.GetJson(updateBasicServiceStatusURL, CancellationToken.None, headers);
+                                 await Helpers.Utils.GetJson(updateBasicServiceStatusURL, CancellationToken.None, headers);
 
                              }));
                          }
