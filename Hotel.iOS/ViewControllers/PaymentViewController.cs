@@ -19,6 +19,7 @@ using Framework.Common;
 using Framework.Models;
 using Framework.Interfaces;
 using Hotel.iOS.Factories;
+using Framework.Helpers;
 
 namespace Hotel.iOS
 {
@@ -345,7 +346,7 @@ namespace Hotel.iOS
 			if (this.RequestType == Enums.PaymentType.TransferRequest.ToString())
 			{
 				this.FirebaseGetRequestsQuery = ServicesProvider.FirebaseClient.Instance
-					.GetReferenceFromUrl(UIHelpers.GetTransferRequestUrl()).GetChild(RequestKey);
+					.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>()).GetChild(RequestKey);
 
 				this.FirebaseGetRequestsQuery.ObserveSingleEvent(DataEventType.Value, (snapshot) =>
 				{
@@ -489,7 +490,7 @@ namespace Hotel.iOS
 					this.FirebaseStatusDatabaseReference.RemoveObserver((nuint)this.FirebaseStatusObserver);
 				}
 
-				this.FirebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(UIHelpers.GetTransferRequestUrl()).GetChild(transferRequest.Key).GetChild("Status");
+				this.FirebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>()).GetChild(transferRequest.Key).GetChild("Status");
 
 				this.FirebaseStatusObserver = this.FirebaseStatusDatabaseReference.ObserveEvent(DataEventType.Value, snapshot =>
 				{
@@ -679,7 +680,7 @@ namespace Hotel.iOS
 
 		private string FormatCreditCardNumber(string input)
 		{
-			var result = Utils.RemoveSpecialCharactersFromString(input).Replace(" ", "");
+			var result = iOS.Helpers.Utils.RemoveSpecialCharactersFromString(input).Replace(" ", "");
 
 			switch (result.Length)
 			{
@@ -720,7 +721,7 @@ namespace Hotel.iOS
 
 		private string FormatExpirationMonthYear(string input)
 		{
-			var result = Utils.RemoveSpecialCharactersFromString(input).Replace("/", "");
+			var result = iOS.Helpers.Utils.RemoveSpecialCharactersFromString(input).Replace("/", "");
 			
 			switch (result.Length)
 			{
@@ -745,7 +746,7 @@ namespace Hotel.iOS
 
 		private string FormatCVV(string input)
 		{
-			var result = Utils.RemoveSpecialCharactersFromString(input);
+			var result = iOS.Helpers.Utils.RemoveSpecialCharactersFromString(input);
 
 			if (result.Length > 3)
 				result = result.Substring(0, 3);
@@ -794,7 +795,7 @@ namespace Hotel.iOS
 
 				var installationId = (await AppCenter.GetInstallIdAsync()).ToString();
 
-				var jsonResult = await Utils.GetJson(UIHelpers.GetSubmitPaymentUrl(RequestKey, RequestType, installationId, paymentId), (new CancellationTokenSource()).Token, headers);
+				var jsonResult = await iOS.Helpers.Utils.GetJson(UIHelpers.GetSubmitPaymentUrl(RequestKey, RequestType, installationId, paymentId), (new CancellationTokenSource()).Token, headers);
 				if (string.IsNullOrWhiteSpace(jsonResult))
 					return false;
 

@@ -851,7 +851,7 @@ namespace Hotel.iOS
 
                 try
                 {
-                    var databaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(UIHelpers.GetTransferRequestUrl());
+                    var databaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>());
 
                     var childReference = databaseReference.GetChildByAutoId();
 
@@ -878,7 +878,7 @@ namespace Hotel.iOS
 
             this.FirebaseCheckForInProgressTransferRequestsQuery = this.FirebaseCheckForInProgressTransferRequestsQuery ??
                 ServicesProvider.FirebaseClient.Instance
-                    .GetReferenceFromUrl(UIHelpers.GetTransferRequestUrl())
+                    .GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>())
                     .GetQueryOrderedByChild("InstallationId_Status").GetQueryEqualToValue(new NSString($"{installationId}_{((int)Enums.TransferRequestStatus.InProgress).ToString()}")).GetQueryLimitedToFirst(1);
 
             this.FirebaseCheckForInProgressTransferRequestsQuery.ObserveSingleEvent(DataEventType.Value, (snapshot) =>
@@ -959,7 +959,7 @@ namespace Hotel.iOS
 
             this.FirebaseStatusDatabaseReference?.RemoveAllObservers();
 
-            this.FirebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(UIHelpers.GetTransferRequestUrl()).GetChild(this.TransferRequest.Key).GetChild("Status");
+            this.FirebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>()).GetChild(this.TransferRequest.Key).GetChild("Status");
 
             this.FirebaseStatusDatabaseReference.ObserveEvent(DataEventType.Value, snapshot =>
             {
@@ -1478,7 +1478,7 @@ namespace Hotel.iOS
                         {
                             var installationId = (UIApplication.SharedApplication.Delegate as AppDelegate)?.InstallationId;
 
-                            var itemRef = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(UIHelpers.GetTransferRequestUrl()).GetChild(this.TransferRequest.Key);
+                            var itemRef = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>()).GetChild(this.TransferRequest.Key);
 
                             var updateData = new NSMutableDictionary();
                             updateData.Add(new NSString("Status"), new NSNumber((int)action));

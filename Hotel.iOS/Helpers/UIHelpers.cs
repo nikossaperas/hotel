@@ -11,11 +11,6 @@ namespace Hotel.iOS.Helpers
         public const string ListenConnectionString = "Endpoint=sb://hotelhubsnamespace.servicebus.windows.net/;SharedAccessKeyName=DefaultListenSharedAccessSignature;SharedAccessKey=YXadi5dq9f8I2eBqOjDGEatcNITly0QBVpqjZG0Ykiw=";
         public const string NotificationHubName = "Hotel";
 
-        public static string GetTransferRequestUrl()
-        {
-            return "https://ilianthos-houses.firebaseio.com/TransferRequests";
-        }
-
         public static string GetMealRequestUrl()
         {
             return "https://ilianthos-houses.firebaseio.com/MealRequests";

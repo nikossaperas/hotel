@@ -246,7 +246,7 @@ namespace Hotel.iOS
 				{
 					var clientLatestLocationString = $"{this.ClientLatestLocation.Latitude.ToString(CultureInfo.InvariantCulture)}-{this.ClientLatestLocation.Longitude.ToString(CultureInfo.InvariantCulture)}";
 
-					var firebaseTransferInProgressReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(UIHelpers.GetTransferRequestUrl()).GetChild(this.CurrentTransferInProgressKey);
+					var firebaseTransferInProgressReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>()).GetChild(this.CurrentTransferInProgressKey);
 					var updateData = new NSDictionary();
 					updateData["ClientLocation"] = new NSString(clientLatestLocationString);
 					firebaseTransferInProgressReference.UpdateChildValues(updateData);
@@ -314,7 +314,7 @@ namespace Hotel.iOS
 			}
 
 			this.FirebaseTransferInProgressDriverLocationDatabaseReference = ServicesProvider.FirebaseClient.Instance
-				.GetReferenceFromUrl(UIHelpers.GetTransferRequestUrl()).GetChild(this.CurrentTransferInProgressKey).GetChild("DriverLocation");
+				.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>()).GetChild(this.CurrentTransferInProgressKey).GetChild("DriverLocation");
 
 			this.FirebaseTransferInProgressDriverLocationDatabaseReferenceObserver = this.FirebaseTransferInProgressDriverLocationDatabaseReference.ObserveEvent(DataEventType.Value, snapshot =>
 			{
@@ -456,7 +456,7 @@ namespace Hotel.iOS
 				{
 					var installationId = (UIApplication.SharedApplication.Delegate as AppDelegate)?.InstallationId;
 
-					var itemRef = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(UIHelpers.GetTransferRequestUrl()).GetChild(this.CurrentTransferInProgressKey);
+					var itemRef = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>()).GetChild(this.CurrentTransferInProgressKey);
 					
 					var updateData = new NSMutableDictionary();
 					updateData.Add(new NSString("Status"), new NSNumber((int)action));
@@ -487,7 +487,7 @@ namespace Hotel.iOS
 		{
 			this.FirebaseStatusDatabaseReference?.RemoveAllObservers();
 
-			this.FirebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(UIHelpers.GetTransferRequestUrl()).GetChild(this.CurrentTransferInProgressKey).GetChild("Status");
+			this.FirebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>()).GetChild(this.CurrentTransferInProgressKey).GetChild("Status");
 
 			this.FirebaseStatusDatabaseReference.ObserveEvent(DataEventType.Value, snapshot =>
 			{
@@ -542,7 +542,7 @@ namespace Hotel.iOS
 							{
 								var clientLatestLocationString = $"{this.ClientLatestLocation.Latitude.ToString(CultureInfo.InvariantCulture)}-{this.ClientLatestLocation.Longitude.ToString(CultureInfo.InvariantCulture)}";
 
-								var firebaseTransferInProgressReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(UIHelpers.GetTransferRequestUrl()).GetChild(this.CurrentTransferInProgressKey);
+								var firebaseTransferInProgressReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>()).GetChild(this.CurrentTransferInProgressKey);
 								var updateData = new NSDictionary();
 								updateData["ClientLocation"] = new NSString(clientLatestLocationString);
 								firebaseTransferInProgressReference.UpdateChildValues(updateData);
@@ -650,7 +650,7 @@ namespace Hotel.iOS
 			this.FirebaseGetRequestsQuery?.RemoveAllObservers();
 
 			this.FirebaseGetRequestsQuery = ServicesProvider.FirebaseClient.Instance
-				.GetReferenceFromUrl(UIHelpers.GetTransferRequestUrl()).GetChild(this.CurrentTransferInProgressKey);
+				.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>()).GetChild(this.CurrentTransferInProgressKey);
 
 			this.FirebaseGetRequestsQuery.ObserveSingleEvent(DataEventType.Value, (snapshot) =>
 			{
