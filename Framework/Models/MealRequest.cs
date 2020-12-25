@@ -8,6 +8,11 @@ namespace Framework.Models
 	[ServiceRequestRoleHandler(Enums.Role.Chef)]
 	public class MealRequest : IRequestModel
 	{
+		public MealRequest()
+		{
+
+		}
+
 		public string Key { get; set; }
 		public string Id { get; set; }
 		public string InstallationId { get; set; }

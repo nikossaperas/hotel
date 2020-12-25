@@ -2,6 +2,11 @@
 {
 	public class DoNotDisturbRequest : BasicServiceRequest
 	{
+		public DoNotDisturbRequest()
+		{
+
+		}
+
         public DoNotDisturbRequest(BasicServiceRequest model) : base()
         {
             this.ActionData = model.ActionData;

@@ -122,6 +122,9 @@ namespace Hotel.Droid.Fragments
 
 		public void HandleRequestedServices(Type type, List<IRequestModel> serviceModels)
 		{
+			//Verify that the Fragment is not destroyed after getting the response  
+			if (!this.IsAdded) return;
+
 			requestedServicesByTypeDictionary.TryAdd(type, serviceModels.ConvertAll(i => (IRequestModel)i));
 
 			queriesListenersTypeDictionary.TryGetValue(type, out Tuple<Query, IValueEventListener> queriesListenersTuple);

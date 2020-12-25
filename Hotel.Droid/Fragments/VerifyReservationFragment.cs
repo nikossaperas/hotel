@@ -24,6 +24,7 @@ using Framework.Helpers;
 using Hotel.Droid.Activities;
 using Hotel.Droid.Services;
 using ZXing;
+using Exception = System.Exception;
 
 namespace Hotel.Droid.Fragments
 {
@@ -244,10 +245,14 @@ namespace Hotel.Droid.Fragments
 				{
 					MainThread.BeginInvokeOnMainThread(() =>
 					{
+						//Verify that the Fragment is not destroyed after getting the response  
+						if (!this.IsAdded) return;
+
 						logOutButton.Visibility = ViewStates.Visible;
 						verifyReservationCardView.Visibility = ViewStates.Gone;
 						partnerCardView.Visibility = ViewStates.Visible;
 						explanatoryTextView.Text = this.Activity.GetString(Resource.String.verify_partners_explenatorytext);
+
 					});
 				}
 				else
@@ -258,20 +263,28 @@ namespace Hotel.Droid.Fragments
 					{
 						MainThread.BeginInvokeOnMainThread(() =>
 						{
+							//Verify that the Fragment is not destroyed after getting the response  
+							if (!this.IsAdded) return;
+
 							logOutButton.Visibility = ViewStates.Visible;
 							explanatoryTextView.Text = this.Activity.GetString(Resource.String.verify_reservation_already_verified);
 							verifyReservationCardView.Visibility = ViewStates.Gone;
 							partnerCardView.Visibility = ViewStates.Gone;
+
 						});
 					}
 					else
 					{
 						MainThread.BeginInvokeOnMainThread(() =>
 						{
+							//Verify that the Fragment is not destroyed after getting the response  
+							if (!this.IsAdded) return;
+
 							logOutButton.Visibility = ViewStates.Gone;
 							explanatoryTextView.Text = this.Activity.GetString(Resource.String.verify_reservation_explenatorytext);
 							verifyReservationCardView.Visibility = ViewStates.Visible;
 							partnerCardView.Visibility = ViewStates.Gone;
+
 						});
 					}
 

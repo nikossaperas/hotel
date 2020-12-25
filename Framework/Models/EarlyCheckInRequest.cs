@@ -2,6 +2,11 @@
 {
 	public class EarlyCheckInRequest : BasicServiceRequest
 	{
+        public EarlyCheckInRequest()
+        {
+	        
+        }
+
         public EarlyCheckInRequest(BasicServiceRequest model) : base()
         {
             this.ActionData = model.ActionData;

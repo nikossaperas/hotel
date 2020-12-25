@@ -2,6 +2,11 @@
 {
 	public class SunbedRequest : BasicServiceRequest
 	{
+		public SunbedRequest()
+		{
+
+		}
+
         public SunbedRequest(BasicServiceRequest model) : base()
         {
             this.ActionData = model.ActionData;

@@ -3,7 +3,12 @@
 	public class BaggageRequest : BasicServiceRequest
     {		
 		public string BaggageLat { get; set; }
-		public string BaggageLng { get; set; }	
+		public string BaggageLng { get; set; }
+
+		public BaggageRequest()
+		{
+
+		}
 
         public BaggageRequest(BasicServiceRequest model) : base()
         {
