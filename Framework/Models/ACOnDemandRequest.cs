@@ -2,6 +2,11 @@
 {
 	public class ACOnDemandRequest : BasicServiceRequest
 	{
+		public ACOnDemandRequest()
+		{
+
+		}
+
         public ACOnDemandRequest(BasicServiceRequest model) : base()
         {
             this.ActionData = model.ActionData;

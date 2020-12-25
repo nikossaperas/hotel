@@ -2,6 +2,11 @@
 {
 	public class LateCheckOutRequest : BasicServiceRequest
 	{
+		public LateCheckOutRequest()
+		{
+
+		}
+
         public LateCheckOutRequest(BasicServiceRequest model) : base()
         {
             this.ActionData = model.ActionData;

@@ -2,6 +2,11 @@
 {
 	public class WineCoctailRequest : BasicServiceRequest
 	{
+		public WineCoctailRequest()
+		{
+
+		}
+
         public WineCoctailRequest(BasicServiceRequest model) : base()
         {
             this.ActionData = model.ActionData;

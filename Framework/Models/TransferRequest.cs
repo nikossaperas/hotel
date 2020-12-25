@@ -8,6 +8,11 @@ namespace Framework.Models
 	[ServiceRequestRoleHandler(Enums.Role.Driver)]
 	public class TransferRequest : IRequestModel
 	{
+		public TransferRequest()
+		{
+
+		} 
+
 		public string Key { get; set; }
 
 		public long RequestTime { get; set; }

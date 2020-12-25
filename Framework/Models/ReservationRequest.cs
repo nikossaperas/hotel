@@ -1,7 +1,12 @@
 ﻿namespace Framework.Models
 {
 	public class ReservationRequest
-	{		
+	{
+		public ReservationRequest()
+		{
+
+		}
+
 		public string Arrival { get; set; }	
 		public string Departure { get; set; }		
 		public string Email { get; set; }	

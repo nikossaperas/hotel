@@ -2,6 +2,11 @@
 {
 	public class AmenitiesRequest : BasicServiceRequest
 	{
+		public AmenitiesRequest()
+		{
+
+		}
+
         public AmenitiesRequest(BasicServiceRequest model) : base()
         {
             this.ActionData = model.ActionData;

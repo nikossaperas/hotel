@@ -2,6 +2,11 @@
 {
 	public class HotelShopRequest : BasicServiceRequest
 	{
+		public HotelShopRequest()
+		{
+
+		}
+
         public HotelShopRequest(BasicServiceRequest model) : base()
         {
             this.ActionData = model.ActionData;
