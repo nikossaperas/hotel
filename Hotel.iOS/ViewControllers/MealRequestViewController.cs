@@ -16,6 +16,7 @@ using TTGSnackBar;
 using UIKit;
 using Hotel.iOS.Interfaces;
 using Framework.Common;
+using Framework.Models;
 
 namespace Hotel.iOS
 {

@@ -13,6 +13,7 @@ using Framework.Models;
 using Hotel.Droid.CustomViews;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.Services;
+using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.Droid.Fragments
 {
@@ -100,7 +101,7 @@ namespace Hotel.Droid.Fragments
 
 			this.imageView = view.FindViewById<AppCompatImageView>(Resource.Id.mainitem_imageView);
 
-			_ = Task.Run(async () =>
+			Task.Run(async () =>
 			{
 				try
 				{
@@ -114,9 +115,9 @@ namespace Hotel.Droid.Fragments
 						.FadeAnimation(true)
 						.IntoAsync(this.imageView);
 				}
-				catch (Exception)
+				catch (Exception ex)
 				{
-
+					Crashes.TrackError(ex);
 				}
 			});
 

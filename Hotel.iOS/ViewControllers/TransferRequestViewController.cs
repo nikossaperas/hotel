@@ -21,6 +21,9 @@ using Firebase.Database;
 using Hotel.iOS.Models;
 using Hotel.iOS.Interfaces;
 using Framework.Common;
+using Framework.Models;
+using Hotel.iOS.Factories;
+using Framework.Helpers;
 
 namespace Hotel.iOS
 {
@@ -42,12 +45,12 @@ namespace Hotel.iOS
         private CustomAlertViewController TransferRequestDialog { get; set; }
 
         private int TransferRequestNoDriverResponseEllapsedTime = default(int);
-        private TransferRequestModel TransferRequest { get; set; }
+        private TransferRequest TransferRequest { get; set; }
         private MKPolyline Polyline { get; set; }
         private DatabaseReference FirebaseStatusDatabaseReference { get; set; }
         private DatabaseQuery FirebaseCheckForInProgressTransferRequestsQuery { get; set; }
-        private Subject<TransferRequestModel> TransferRequestSubject { get; set; }
-        private IObservable<TransferRequestModel> TransferRequestObservable { get; set; }
+        private Subject<TransferRequest> TransferRequestSubject { get; set; }
+        private IObservable<TransferRequest> TransferRequestObservable { get; set; }
         private IDisposable TransferRequestSubscription { get; set; }
         private LOTAnimationView MapLoadingAnimation { get; set; }
         private IDisposable BackClickObservable { get; set; }
@@ -242,9 +245,9 @@ namespace Hotel.iOS
                             headers.Add("ServerAPIToken", serverAPIToken);
                             headers.Add("FirebaseUserToken", firebaseUserToken);
 
-                            string updateBasicServiceStatusURL = UIHelpers.GetUpdateTransferRequestStatusUrl(this.TransferRequest.Key, (int)Enums.TransferRequestStatus.UserCanceled);
+                            string updateBasicServiceStatusURL = Urls.GetMealRequestStatusUpdateUrl(this.TransferRequest.Key, ((int)Enums.TransferRequestStatus.UserCanceled).ToString(), "NaN");
 
-                            await Utils.GetJson(updateBasicServiceStatusURL, CancellationToken.None, headers);
+                            await Helpers.Utils.GetJson(updateBasicServiceStatusURL, CancellationToken.None, headers);
 
                         }));
                     }
@@ -844,15 +847,15 @@ namespace Hotel.iOS
                 var email = (await SecureStorage.GetAsync("Email")).ToString();
                 var userIdentifier = Common.GetUserIdentifier(roomNumber, email);
 
-                this.TransferRequest = TransferRequestModel.Factory.NewTransferRequest(this.TransferRequestCost, userIdentifier, appCenterInstallId, reservationCode, this.PickUpLocation, this.DestinationLocation, this.PickUpAddress, this.DestinationAddress, null);
+                this.TransferRequest = TransferRequestModelsFactory.NewTransferRequest(this.TransferRequestCost, userIdentifier, appCenterInstallId, reservationCode, this.PickUpLocation, this.DestinationLocation, this.PickUpAddress, this.DestinationAddress, null);
 
                 try
                 {
-                    var databaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(UIHelpers.GetTransferRequestUrl());
+                    var databaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>());
 
                     var childReference = databaseReference.GetChildByAutoId();
 
-                    childReference.SetValue(TransferRequestModel.Factory.ToMutableDictionary(this.TransferRequest));
+                    childReference.SetValue(TransferRequestModelsFactory.ToMutableDictionary(this.TransferRequest));
 
                     this.TransferRequest.Key = childReference.Key;
 
@@ -875,7 +878,7 @@ namespace Hotel.iOS
 
             this.FirebaseCheckForInProgressTransferRequestsQuery = this.FirebaseCheckForInProgressTransferRequestsQuery ??
                 ServicesProvider.FirebaseClient.Instance
-                    .GetReferenceFromUrl(UIHelpers.GetTransferRequestUrl())
+                    .GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>())
                     .GetQueryOrderedByChild("InstallationId_Status").GetQueryEqualToValue(new NSString($"{installationId}_{((int)Enums.TransferRequestStatus.InProgress).ToString()}")).GetQueryLimitedToFirst(1);
 
             this.FirebaseCheckForInProgressTransferRequestsQuery.ObserveSingleEvent(DataEventType.Value, (snapshot) =>
@@ -883,7 +886,7 @@ namespace Hotel.iOS
                 string transferRequestKey = string.Empty;
                 if (snapshot != null && snapshot.HasChildren)
                 {
-                    var transferRequest = TransferRequestModel.Factory.FromFirebaseObject(snapshot);
+                    var transferRequest = TransferRequestModelsFactory.FromFirebaseObject(snapshot);
                     transferRequestKey = transferRequest.Key;
                 }
                 HandleCheckForInProgressTransferRequests(transferRequestKey);
@@ -956,11 +959,11 @@ namespace Hotel.iOS
 
             this.FirebaseStatusDatabaseReference?.RemoveAllObservers();
 
-            this.FirebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(UIHelpers.GetTransferRequestUrl()).GetChild(this.TransferRequest.Key).GetChild("Status");
+            this.FirebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>()).GetChild(this.TransferRequest.Key).GetChild("Status");
 
             this.FirebaseStatusDatabaseReference.ObserveEvent(DataEventType.Value, snapshot =>
             {
-                var transferRequestModel = TransferRequestModel.Factory.FromStatusAndKey((snapshot.GetValue()).ToString(), this.TransferRequest.Key);
+                var transferRequestModel = TransferRequestModelsFactory.FromStatusAndKey((snapshot.GetValue()).ToString(), this.TransferRequest.Key);
 
                 if (transferRequestModel.Status == Enums.TransferRequestStatus.Received)
                 {
@@ -978,9 +981,9 @@ namespace Hotel.iOS
         {
             DisposeTransferRequestSubscriptions();
 
-            this.TransferRequestSubject = new Subject<TransferRequestModel>();
+            this.TransferRequestSubject = new Subject<TransferRequest>();
 
-            Func<Exception, IObservable<TransferRequestModel>> myExceptionHandler = (ex) =>
+            Func<Exception, IObservable<TransferRequest>> myExceptionHandler = (ex) =>
             {
                 if (ex is TimeoutException)
                 {
@@ -1055,7 +1058,7 @@ namespace Hotel.iOS
                         DisposeFirebaseSubscriptions();
                         DisposeTransferRequestSubscriptions();
 
-                        return Observable.Empty<TransferRequestModel>();
+                        return Observable.Empty<TransferRequest>();
                     }
                 }
                 else
@@ -1063,7 +1066,7 @@ namespace Hotel.iOS
                     DisposeFirebaseSubscriptions();
                     DisposeTransferRequestSubscriptions();
 
-                    return Observable.Empty<TransferRequestModel>();
+                    return Observable.Empty<TransferRequest>();
                 }
             };
 
@@ -1475,7 +1478,7 @@ namespace Hotel.iOS
                         {
                             var installationId = (UIApplication.SharedApplication.Delegate as AppDelegate)?.InstallationId;
 
-                            var itemRef = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(UIHelpers.GetTransferRequestUrl()).GetChild(this.TransferRequest.Key);
+                            var itemRef = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>()).GetChild(this.TransferRequest.Key);
 
                             var updateData = new NSMutableDictionary();
                             updateData.Add(new NSString("Status"), new NSNumber((int)action));

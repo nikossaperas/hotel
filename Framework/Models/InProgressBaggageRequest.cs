@@ -11,6 +11,11 @@ namespace Framework.Models
 	
 	public class InProgressBaggageRequest : IOptionalPropertiesSerializationModel, IRequestModel
 	{
+		public InProgressBaggageRequest()
+		{
+
+		}
+
 		public string Key { get; set; }
 		public long RequestTime { get; set; }
 		public bool SkipBasicPropertiesSerialization { get; set; }

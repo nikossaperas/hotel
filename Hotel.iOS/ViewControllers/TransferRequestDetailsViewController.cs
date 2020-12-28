@@ -2,7 +2,6 @@
 using CoreLocation;
 using Foundation;
 using Hotel.iOS.Helpers;
-using Hotel.iOS.Models;
 using MapKit;
 using System;
 using System.Linq;
@@ -14,13 +13,14 @@ using Xamarin.Essentials;
 using Hotel.iOS.Interfaces;
 using Framework.Helpers;
 using Framework.Common;
+using Framework.Models;
 
 namespace Hotel.iOS
 {
     public partial class TransferRequestDetailsViewController : UIViewController
     {
         private IDisposable CloseClickObservable { get; set; }
-        private TransferRequestModel TransferRequest { get; set; }
+        private TransferRequest TransferRequest { get; set; }
         private IOnDismissedListener DismissedListener { get; set; }
         private MKMapView MapView { get; set; }
         private MKPointAnnotation PickUpAnnotation { get; set; }
@@ -207,7 +207,7 @@ namespace Hotel.iOS
             currentNavigationController.PresentViewController(this, true, null);
         }
 
-        public void Set(TransferRequestModel transferRequestModel, IOnDismissedListener dismissedListener)
+        public void Set(TransferRequest transferRequestModel, IOnDismissedListener dismissedListener)
         {
             this.TransferRequest = transferRequestModel;
             this.DismissedListener = dismissedListener;

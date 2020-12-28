@@ -11,6 +11,7 @@ using FFImageLoading;
 using System.Reactive.Linq;
 using System.Threading;
 using System.Reactive.Concurrency;
+using Framework.Models;
 
 namespace Hotel.iOS
 {

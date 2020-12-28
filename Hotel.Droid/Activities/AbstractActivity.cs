@@ -1,10 +1,8 @@
 ﻿using Android.App;
 using Android.Runtime;
 using Android.Views;
-using Android.Widget;
 using Android.Support.V7.App;
 using Google.Android.Material.Snackbar;
-using Toolbar = Android.Support.V7.Widget.Toolbar;
 
 namespace Hotel.Droid.Activities
 {
@@ -20,16 +18,16 @@ namespace Hotel.Droid.Activities
 			base.OnRequestPermissionsResult(requestCode, permissions, grantResults);
 		}
 
-		public void SetToolBarTitle(string title)
-		{
-			Toolbar toolbar = FindViewById<Toolbar>(Resource.Id.toolbar);
-			TextView toolBarTitleTextView = toolbar.FindViewById<TextView>(Resource.Id.activity_toolbar_title);
+		//public void SetToolBarTitle(string title)
+		//{
+		//	Toolbar toolbar = FindViewById<Toolbar>(Resource.Id.toolbar);
+		//	TextView toolBarTitleTextView = toolbar?.FindViewById<TextView>(Resource.Id.activity_toolbar_title);
 
-			if (toolBarTitleTextView != null)
-				toolBarTitleTextView.Text = title;
+		//	if (toolBarTitleTextView != null)
+		//		toolBarTitleTextView.Text = title;
 
-			SupportActionBar.SetDisplayShowTitleEnabled(false);
-		}
+		//	SupportActionBar.SetDisplayShowTitleEnabled(false);
+		//}
 
 		//public void SetLocale()
 		//{

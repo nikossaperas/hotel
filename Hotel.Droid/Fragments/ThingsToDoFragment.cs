@@ -15,7 +15,7 @@ namespace Hotel.Droid.Fragments
 	{
 		private ParallaxViewPager viewPager;
 		private FloatingActionButton fab;
-		private PageChangeListener pageListener;
+		private ThingsToDoPageChangeListener ThingsToDoPageListener;
 
 		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
 		{
@@ -43,10 +43,10 @@ namespace Hotel.Droid.Fragments
 
 			if (this.viewPager.Adapter == null)
 			{
-				this.viewPager.Adapter = new ThingsToDoPagerAdapter(this.ChildFragmentManager, fragments);
-				this.pageListener = new PageChangeListener(this.viewPager.Adapter as ThingsToDoPagerAdapter, this.fab, fragments.Count);
+				this.viewPager.Adapter = new CustomPagerAdapter(this.ChildFragmentManager, fragments);
+				this.ThingsToDoPageListener = new ThingsToDoPageChangeListener(this.viewPager.Adapter as CustomPagerAdapter, this.fab, fragments.Count);
 				this.viewPager.ClearOnPageChangeListeners();
-				this.viewPager.AddOnPageChangeListener(this.pageListener);
+				this.viewPager.AddOnPageChangeListener(this.ThingsToDoPageListener);
 			}
 		}
 
@@ -60,12 +60,12 @@ namespace Hotel.Droid.Fragments
 		{
 			this.fab?.SetOnClickListener(null);
 
-			if (this.pageListener != null)
+			if (this.ThingsToDoPageListener != null)
 			{
-				this.viewPager?.RemoveOnPageChangeListener(this.pageListener);
+				this.viewPager?.RemoveOnPageChangeListener(this.ThingsToDoPageListener);
 			}
 
-			this.pageListener = null;
+			this.ThingsToDoPageListener = null;
 		}
 
 		public override void OnStop()
@@ -107,15 +107,15 @@ namespace Hotel.Droid.Fragments
 			}
 		}
 
-		private class PageChangeListener : Java.Lang.Object, ViewPager.IOnPageChangeListener
+		private class ThingsToDoPageChangeListener : Java.Lang.Object, ViewPager.IOnPageChangeListener
 		{
-			private ThingsToDoPagerAdapter Adapter { get; set; }
+			private CustomPagerAdapter Adapter { get; set; }
 			private FloatingActionButton Fab { get; set; }
 			private ParallaxViewPager ViewPager { get; set; }
 
 			private int MaxItemsCount { get; set; }
 
-			public PageChangeListener(ThingsToDoPagerAdapter adapter, FloatingActionButton fab, int maxitemsCount)
+			public ThingsToDoPageChangeListener(CustomPagerAdapter adapter, FloatingActionButton fab, int maxitemsCount)
 			{
 				this.Adapter = adapter;
 				this.Fab = fab;

@@ -2,7 +2,6 @@
 using System.Globalization;
 using CoreGraphics;
 using Foundation;
-using Hotel.iOS.Models;
 using UIKit;
 
 namespace Hotel.iOS.Helpers
@@ -11,39 +10,6 @@ namespace Hotel.iOS.Helpers
     {
         public const string ListenConnectionString = "Endpoint=sb://hotelhubsnamespace.servicebus.windows.net/;SharedAccessKeyName=DefaultListenSharedAccessSignature;SharedAccessKey=YXadi5dq9f8I2eBqOjDGEatcNITly0QBVpqjZG0Ykiw=";
         public const string NotificationHubName = "Hotel";
-
-        public static string GetUpdateBasicServiceStatusUrl(string service,string requestkey,int newStatus)
-        {
-            string partnerInstallationId = "NaN";
-            return $"https://ilianthoshouses.com/UpdateStatus/BasicService/{service}/{requestkey}/{newStatus}/{partnerInstallationId}";
-        }
-
-        public static string GetUpdateMealRequestStatusUrl(string requestkey, int newStatus)
-        {
-            string partnerInstallationId = "NaN";
-            return $"https://ilianthoshouses.com/UpdateStatus/MealRequest/{requestkey}/{newStatus}/{partnerInstallationId}";
-        }
-
-        public static string GetUpdateTransferRequestStatusUrl(string requestkey, int newStatus)
-        {
-            string partnerInstallationId = "NaN";
-            return $"https://ilianthoshouses.com/UpdateStatus/{requestkey}/{newStatus}/{partnerInstallationId}";
-        }
-
-        public static string GetFirebaseCollectionName<T>() where T : IRequestModel
-        {
-            return typeof(T).Name.Replace("Model", "").Trim() + "s";
-        }
-
-        public static string GetServiceRequestUrl<T>() where T: IRequestModel
-        {
-            return "https://ilianthos-houses.firebaseio.com/" + GetFirebaseCollectionName<T>();
-        }
-
-        public static string GetTransferRequestUrl()
-        {
-            return "https://ilianthos-houses.firebaseio.com/TransferRequests";
-        }
 
         public static string GetMealRequestUrl()
         {

@@ -44,7 +44,12 @@ namespace Framework.Helpers
 		{
 			return TimeZoneInfo.FindSystemTimeZoneById("GTB Standard Time");
 		}
-		
+
+		public static string GetServiceRequestUrl<T>() where T : IRequestModel
+		{
+			return $"https://{Constants.FirebaseApplicationName}/" + GetFirebaseCollectionName<T>();
+		}
+
 		public static string GetFirebaseCollectionPath<T>() where T : IRequestModel
 		{
 			string collectionName = ToPlural(typeof(T).Name);

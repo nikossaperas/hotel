@@ -16,6 +16,9 @@ using TTGSnackBar;
 using UIKit;
 using Xamarin.Essentials;
 using Framework.Common;
+using Framework.Models;
+using Hotel.iOS.Factories;
+using Framework.Helpers;
 
 namespace Hotel.iOS
 {
@@ -27,11 +30,11 @@ namespace Hotel.iOS
         private CancellationTokenSource GetMenuCTS;
         private MealMenu MealMenuModel;
         private TTGSnackbar MessageSnackBar;
-        private MealRequestModel MealRequest;
+        private MealRequest MealRequest;
         private bool HaveMealOnRoom;
 
-        private Subject<MealRequestModel> MealRequestSubject { get; set; }
-        private IObservable<MealRequestModel> MealRequestObservable { get; set; }
+        private Subject<MealRequest> MealRequestSubject { get; set; }
+        private IObservable<MealRequest> MealRequestObservable { get; set; }
         private IDisposable MealRequestSubscription { get; set; }
 
         private DatabaseReference FirebaseStatusDatabaseReference { get; set; }
@@ -200,7 +203,7 @@ namespace Hotel.iOS
         private async Task<bool> ValidOrder()
         {
             this.GetMenuCTS = new CancellationTokenSource();
-            var jsonResult = await Utils.GetJson(UIHelpers.GetMealMenuUrl(), this.GetMenuCTS.Token, null);
+            var jsonResult = await Helpers.Utils.GetJson(UIHelpers.GetMealMenuUrl(), this.GetMenuCTS.Token, null);
 
             try
             {
@@ -271,7 +274,7 @@ namespace Hotel.iOS
             var email = (await SecureStorage.GetAsync("Email")).ToString();
             var userIdentifier = Common.GetUserIdentifier(roomNumber, email);
 
-            this.MealRequest = MealRequestModel.Factory.NewMealRequest(appCenterInstallId, reservationCode, userIdentifier,
+            this.MealRequest = MealRequestModelsFactory.NewMealRequest(appCenterInstallId, reservationCode, userIdentifier,
                                                                        this.MealRequestBasketNotesUITextField.Text,
                                                                        this.HaveMealOnRoom,
                                                                        ServicesProvider.MealRequestBasket.GetBasketItems(),
@@ -283,7 +286,7 @@ namespace Hotel.iOS
 
                 var childReference = databaseReference.GetChildByAutoId();
 
-                childReference.SetValue(MealRequestModel.Factory.ToMutableDictionary(this.MealRequest));
+                childReference.SetValue(MealRequestModelsFactory.ToMutableDictionary(this.MealRequest));
 
                 this.MealRequest.Key = childReference.Key;
 
@@ -313,7 +316,7 @@ namespace Hotel.iOS
 
             this.FirebaseStatusDatabaseReference.ObserveEvent(DataEventType.Value, snapshot =>
             {
-                var mealRequestModel = MealRequestModel.Factory.FromStatusAndKey((snapshot.GetValue()).ToString(), this.MealRequest.Key);
+                var mealRequestModel = MealRequestModelsFactory.FromStatusAndKey((snapshot.GetValue()).ToString(), this.MealRequest.Key);
 
                 if (mealRequestModel.Status == Enums.MealRequestStatus.Received)
                 {
@@ -332,9 +335,9 @@ namespace Hotel.iOS
         {
             DisposeMealRequestSubscriptions();
 
-            this.MealRequestSubject = new Subject<MealRequestModel>();
+            this.MealRequestSubject = new Subject<MealRequest>();
 
-            Func<Exception, IObservable<MealRequestModel>> myExceptionHandler = (ex) =>
+            Func<Exception, IObservable<MealRequest>> myExceptionHandler = (ex) =>
             {
                 if (ex is TimeoutException)
                 {
@@ -409,7 +412,7 @@ namespace Hotel.iOS
                         DisposeFirebaseSubscriptions();
                         DisposeMealRequestSubscriptions();
 
-                        return Observable.Empty<MealRequestModel>();
+                        return Observable.Empty<MealRequest>();
                     }
                 }
                 else
@@ -417,7 +420,7 @@ namespace Hotel.iOS
                     DisposeFirebaseSubscriptions();
                     DisposeMealRequestSubscriptions();
 
-                    return Observable.Empty<MealRequestModel>();
+                    return Observable.Empty<MealRequest>();
                 }
             };
 
@@ -559,7 +562,7 @@ namespace Hotel.iOS
                 headers.Add("FirebaseUserToken", firebaseUserToken);
 
 
-                await Utils.GetJson(UIHelpers.GetSendMealRequestNotificationToPartnerUrl(key), CancellationToken.None,headers);
+                await Helpers.Utils.GetJson(UIHelpers.GetSendMealRequestNotificationToPartnerUrl(key), CancellationToken.None,headers);
             }
             catch (Exception ex)
             {
@@ -648,9 +651,9 @@ namespace Hotel.iOS
                             headers.Add("ServerAPIToken", serverAPIToken);
                             headers.Add("FirebaseUserToken", firebaseUserToken);
 
-                            string updateBasicServiceStatusURL = UIHelpers.GetUpdateMealRequestStatusUrl(this.MealRequest.Key, (int)Enums.MealRequestStatus.UserCanceled);
+                            string updateBasicServiceStatusURL = Urls.GetMealRequestStatusUpdateUrl(this.MealRequest.Key, ((int)Enums.MealRequestStatus.UserCanceled).ToString(), (UIApplication.SharedApplication.Delegate as AppDelegate)?.InstallationId);
 
-                            await Utils.GetJson(updateBasicServiceStatusURL, CancellationToken.None, headers);
+                            await Helpers.Utils.GetJson(updateBasicServiceStatusURL, CancellationToken.None, headers);
 
                         }));
                     }

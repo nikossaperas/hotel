@@ -4,7 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Reactive.Linq;
 using System.Reactive.Subjects;
-using Hotel.iOS.Models;
+using Framework.Models;
 
 namespace Hotel.iOS.Helpers
 {

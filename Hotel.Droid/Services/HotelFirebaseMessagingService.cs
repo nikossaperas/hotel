@@ -9,7 +9,6 @@ using Framework.Common;
 using Hotel.Droid.Activities;
 using Microsoft.AppCenter.Crashes;
 using Framework.Helpers;
-using Hotel.Droid.Helpers;
 using Microsoft.AppCenter;
 using TaskStackBuilder = Android.App.TaskStackBuilder;
 
@@ -67,7 +66,7 @@ namespace Hotel.Droid.Services
 					return;
 				
 				NotificationCompat.Builder notificationBuilder =
-					new Android.Support.V4.App.NotificationCompat.Builder(ApplicationContext, "NotificationsChannel")
+					new  NotificationCompat.Builder(ApplicationContext, "NotificationsChannel")
 						.SetSmallIcon(Resource.Drawable.splashilianthoshouseslogo)
 						.SetContentTitle("Client Request")
 						.SetContentText(contentText)
@@ -79,9 +78,9 @@ namespace Hotel.Droid.Services
 				//The app is open 
 				if (currentActivity != null)
 				{
-					if (currentActivity is MainActivity mainActivity && mainActivity.GetCurrentPage() == DroidPages.Administration)
+					if (currentActivity is AdministrationActivity)
 					{
-						//if Administration fragment is open do nothing
+						//if Administration activity is open do nothing
 					}
 					else
 					{
@@ -164,7 +163,7 @@ namespace Hotel.Droid.Services
 
 				//https://developer.android.com/guide/topics/ui/notifiers/notifications
 				//Weather Notifications hav the same Id(-99), so they sit on top to each other
-				//The notification interupts the user(with sound, vibration, or visual clues) only the first time the notification appears and not for later updates.
+				//The notification interrupts the user(with sound, vibration, or visual clues) only the first time the notification appears and not for later updates.
 				if (eventNotificationId < 0)
 				{
 					notificationBuilder.SetOnlyAlertOnce(true);
@@ -183,13 +182,12 @@ namespace Hotel.Droid.Services
 		{
 			try
 			{
-				hub = new NotificationHub(Constants.AzureNotificationHubPath, Urls.GetAzureNotificationHubUrl(), this);
+				hub = new NotificationHub(Framework.Common.Constants.AzureNotificationHubPath, Urls.GetAzureNotificationHubUrl(), this);
 
 				//Adding the app center Id as a listening tag - notifications sent without tag will also been received
 				var installationIdTag = AppCenter.GetInstallIdAsync().Result.ToString();
 				var tags = new List<string>() {installationIdTag};
-				var regID = hub.Register(token, tags.ToArray()).RegistrationId;
-
+				var regId = hub.Register(token, tags.ToArray()).RegistrationId;
 				//Successful registration of ID {regID}
 			}
 			catch (Exception ex)

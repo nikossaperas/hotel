@@ -442,7 +442,7 @@ namespace Hotel.iOS
 
                     if (!string.IsNullOrEmpty(jsonResult))
                     {
-                        AuthorizationModel authorizationModel = Newtonsoft.Json.JsonConvert.DeserializeObject<AuthorizationModel>(jsonResult);
+                        Framework.Models.Authorization authorizationModel = Newtonsoft.Json.JsonConvert.DeserializeObject<Framework.Models.Authorization>(jsonResult);
 
                         await SecureStorage.SetAsync("ServerAPIToken", authorizationModel.ServerAPIToken);
                         await SecureStorage.SetAsync("FirebaseUserEmail", authorizationModel.FirebaseUserEmail);

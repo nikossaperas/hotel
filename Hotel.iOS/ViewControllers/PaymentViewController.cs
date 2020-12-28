@@ -1,7 +1,6 @@
 ﻿using CoreGraphics;
 using Firebase.Database;
 using Hotel.iOS.Helpers;
-using Hotel.iOS.Models;
 using Microsoft.AppCenter;
 using Microsoft.AppCenter.Crashes;
 using Stripe;
@@ -15,9 +14,12 @@ using System.Threading.Tasks;
 using TTGSnackBar;
 using UIKit;
 using Xamarin.Essentials;
-using static Hotel.iOS.Helpers.iOSEnums;
 using Hotel.iOS.Interfaces;
 using Framework.Common;
+using Framework.Models;
+using Framework.Interfaces;
+using Hotel.iOS.Factories;
+using Framework.Helpers;
 
 namespace Hotel.iOS
 {
@@ -344,7 +346,7 @@ namespace Hotel.iOS
 			if (this.RequestType == Enums.PaymentType.TransferRequest.ToString())
 			{
 				this.FirebaseGetRequestsQuery = ServicesProvider.FirebaseClient.Instance
-					.GetReferenceFromUrl(UIHelpers.GetTransferRequestUrl()).GetChild(RequestKey);
+					.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>()).GetChild(RequestKey);
 
 				this.FirebaseGetRequestsQuery.ObserveSingleEvent(DataEventType.Value, (snapshot) =>
 				{
@@ -356,7 +358,7 @@ namespace Hotel.iOS
 					}
 					else
 					{
-						HandleTransferRequestItemResponse(TransferRequestModel.Factory.FromFirebaseObject(snapshot));
+						HandleTransferRequestItemResponse(TransferRequestModelsFactory.FromFirebaseObject(snapshot));
 					}
 				});
 			}
@@ -375,14 +377,14 @@ namespace Hotel.iOS
 					}
 					else
 					{
-						HandleMealRequestItemResponse(MealRequestModel.Factory.FromFirebaseObject(snapshot));
+						HandleMealRequestItemResponse(MealRequestModelsFactory.FromFirebaseObject(snapshot));
 					}
 				});
 
 			}
 		}
 
-		public void HandleMealRequestItemResponse(MealRequestModel mealRequest)
+		public void HandleMealRequestItemResponse(MealRequest mealRequest)
         {
 			this.RequestModel = mealRequest;
 
@@ -401,7 +403,7 @@ namespace Hotel.iOS
 
 				this.FirebaseStatusObserver = this.FirebaseStatusDatabaseReference.ObserveEvent(DataEventType.Value, snapshot =>
 				{
-					var mealRequestModel = this.RequestModel as MealRequestModel;
+					var mealRequestModel = this.RequestModel as MealRequest;
 					if (mealRequestModel != null)
 					{
 						mealRequestModel.Status = (Enums.MealRequestStatus)int.Parse(snapshot.GetValue().ToString());
@@ -473,7 +475,7 @@ namespace Hotel.iOS
 
 		}
 
-		public void HandleTransferRequestItemResponse(TransferRequestModel transferRequest)
+		public void HandleTransferRequestItemResponse(TransferRequest transferRequest)
 		{
 			this.RequestModel = transferRequest;
 
@@ -488,11 +490,11 @@ namespace Hotel.iOS
 					this.FirebaseStatusDatabaseReference.RemoveObserver((nuint)this.FirebaseStatusObserver);
 				}
 
-				this.FirebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(UIHelpers.GetTransferRequestUrl()).GetChild(transferRequest.Key).GetChild("Status");
+				this.FirebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>()).GetChild(transferRequest.Key).GetChild("Status");
 
 				this.FirebaseStatusObserver = this.FirebaseStatusDatabaseReference.ObserveEvent(DataEventType.Value, snapshot =>
 				{
-					var transferRequestModel = this.RequestModel as TransferRequestModel;
+					var transferRequestModel = this.RequestModel as TransferRequest;
 					if (transferRequestModel != null)
 					{
 						transferRequestModel.Status = (Enums.TransferRequestStatus)int.Parse(snapshot.GetValue().ToString());
@@ -678,7 +680,7 @@ namespace Hotel.iOS
 
 		private string FormatCreditCardNumber(string input)
 		{
-			var result = Utils.RemoveSpecialCharactersFromString(input).Replace(" ", "");
+			var result = iOS.Helpers.Utils.RemoveSpecialCharactersFromString(input).Replace(" ", "");
 
 			switch (result.Length)
 			{
@@ -719,7 +721,7 @@ namespace Hotel.iOS
 
 		private string FormatExpirationMonthYear(string input)
 		{
-			var result = Utils.RemoveSpecialCharactersFromString(input).Replace("/", "");
+			var result = iOS.Helpers.Utils.RemoveSpecialCharactersFromString(input).Replace("/", "");
 			
 			switch (result.Length)
 			{
@@ -744,7 +746,7 @@ namespace Hotel.iOS
 
 		private string FormatCVV(string input)
 		{
-			var result = Utils.RemoveSpecialCharactersFromString(input);
+			var result = iOS.Helpers.Utils.RemoveSpecialCharactersFromString(input);
 
 			if (result.Length > 3)
 				result = result.Substring(0, 3);
@@ -793,7 +795,7 @@ namespace Hotel.iOS
 
 				var installationId = (await AppCenter.GetInstallIdAsync()).ToString();
 
-				var jsonResult = await Utils.GetJson(UIHelpers.GetSubmitPaymentUrl(RequestKey, RequestType, installationId, paymentId), (new CancellationTokenSource()).Token, headers);
+				var jsonResult = await iOS.Helpers.Utils.GetJson(UIHelpers.GetSubmitPaymentUrl(RequestKey, RequestType, installationId, paymentId), (new CancellationTokenSource()).Token, headers);
 				if (string.IsNullOrWhiteSpace(jsonResult))
 					return false;
 

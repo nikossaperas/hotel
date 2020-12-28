@@ -20,6 +20,8 @@ using UIKit;
 using Xamarin.Essentials;
 using Hotel.iOS.Interfaces;
 using Framework.Common;
+using Framework.Models;
+using Hotel.iOS.Factories;
 
 namespace Hotel.iOS
 {
@@ -147,7 +149,7 @@ namespace Hotel.iOS
 
 		}
 
-		private void InitTransferInProgressFlow(TransferRequestModel transferRequest)
+		private void InitTransferInProgressFlow(TransferRequest transferRequest)
 		{
 			Task.Factory.StartNew(async () =>
 			{
@@ -244,7 +246,7 @@ namespace Hotel.iOS
 				{
 					var clientLatestLocationString = $"{this.ClientLatestLocation.Latitude.ToString(CultureInfo.InvariantCulture)}-{this.ClientLatestLocation.Longitude.ToString(CultureInfo.InvariantCulture)}";
 
-					var firebaseTransferInProgressReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(UIHelpers.GetTransferRequestUrl()).GetChild(this.CurrentTransferInProgressKey);
+					var firebaseTransferInProgressReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>()).GetChild(this.CurrentTransferInProgressKey);
 					var updateData = new NSDictionary();
 					updateData["ClientLocation"] = new NSString(clientLatestLocationString);
 					firebaseTransferInProgressReference.UpdateChildValues(updateData);
@@ -312,7 +314,7 @@ namespace Hotel.iOS
 			}
 
 			this.FirebaseTransferInProgressDriverLocationDatabaseReference = ServicesProvider.FirebaseClient.Instance
-				.GetReferenceFromUrl(UIHelpers.GetTransferRequestUrl()).GetChild(this.CurrentTransferInProgressKey).GetChild("DriverLocation");
+				.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>()).GetChild(this.CurrentTransferInProgressKey).GetChild("DriverLocation");
 
 			this.FirebaseTransferInProgressDriverLocationDatabaseReferenceObserver = this.FirebaseTransferInProgressDriverLocationDatabaseReference.ObserveEvent(DataEventType.Value, snapshot =>
 			{
@@ -454,7 +456,7 @@ namespace Hotel.iOS
 				{
 					var installationId = (UIApplication.SharedApplication.Delegate as AppDelegate)?.InstallationId;
 
-					var itemRef = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(UIHelpers.GetTransferRequestUrl()).GetChild(this.CurrentTransferInProgressKey);
+					var itemRef = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>()).GetChild(this.CurrentTransferInProgressKey);
 					
 					var updateData = new NSMutableDictionary();
 					updateData.Add(new NSString("Status"), new NSNumber((int)action));
@@ -485,11 +487,11 @@ namespace Hotel.iOS
 		{
 			this.FirebaseStatusDatabaseReference?.RemoveAllObservers();
 
-			this.FirebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(UIHelpers.GetTransferRequestUrl()).GetChild(this.CurrentTransferInProgressKey).GetChild("Status");
+			this.FirebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>()).GetChild(this.CurrentTransferInProgressKey).GetChild("Status");
 
 			this.FirebaseStatusDatabaseReference.ObserveEvent(DataEventType.Value, snapshot =>
 			{
-				var transferRequestModel = TransferRequestModel.Factory.FromStatusAndKey((snapshot.GetValue()).ToString(), this.CurrentTransferInProgressKey);
+				var transferRequestModel = TransferRequestModelsFactory.FromStatusAndKey((snapshot.GetValue()).ToString(), this.CurrentTransferInProgressKey);
 				
 				string message = null;
 				if (transferRequestModel.Status == Enums.TransferRequestStatus.InProgress)
@@ -540,7 +542,7 @@ namespace Hotel.iOS
 							{
 								var clientLatestLocationString = $"{this.ClientLatestLocation.Latitude.ToString(CultureInfo.InvariantCulture)}-{this.ClientLatestLocation.Longitude.ToString(CultureInfo.InvariantCulture)}";
 
-								var firebaseTransferInProgressReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(UIHelpers.GetTransferRequestUrl()).GetChild(this.CurrentTransferInProgressKey);
+								var firebaseTransferInProgressReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>()).GetChild(this.CurrentTransferInProgressKey);
 								var updateData = new NSDictionary();
 								updateData["ClientLocation"] = new NSString(clientLatestLocationString);
 								firebaseTransferInProgressReference.UpdateChildValues(updateData);
@@ -648,11 +650,11 @@ namespace Hotel.iOS
 			this.FirebaseGetRequestsQuery?.RemoveAllObservers();
 
 			this.FirebaseGetRequestsQuery = ServicesProvider.FirebaseClient.Instance
-				.GetReferenceFromUrl(UIHelpers.GetTransferRequestUrl()).GetChild(this.CurrentTransferInProgressKey);
+				.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>()).GetChild(this.CurrentTransferInProgressKey);
 
 			this.FirebaseGetRequestsQuery.ObserveSingleEvent(DataEventType.Value, (snapshot) =>
 			{
-				var transferRequest = snapshot != null ? TransferRequestModel.Factory.FromFirebaseObject(snapshot) : null;
+				var transferRequest = snapshot != null ? TransferRequestModelsFactory.FromFirebaseObject(snapshot) : null;
 
 				if (transferRequest?.Status == Enums.TransferRequestStatus.Paid || transferRequest?.Status == Enums.TransferRequestStatus.InProgress)
 				{

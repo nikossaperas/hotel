@@ -1,8 +1,8 @@
 ﻿using CoreGraphics;
 using Hotel.iOS.Helpers;
-using Hotel.iOS.Models;
 using System;
 using UIKit;
+using Framework.Models;
 
 namespace Hotel.iOS
 {

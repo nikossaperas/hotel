@@ -27,7 +27,7 @@ using Object = Java.Lang.Object;
 
 namespace Hotel.Droid.Fragments
 {
-	public class RequestedServicesFragment : AbstractFragment
+	public class RequestedServicesFragment : Android.Support.V4.App.Fragment
 	{
 		private TextView titleTextView;
 		private ProgressBar progressBarLoading;
@@ -71,6 +71,11 @@ namespace Hotel.Droid.Fragments
 			(requestedServicesRecycler.GetAdapter() as RequestedServicesAdapter)?.SetModel(new List<IRequestModel>());
 			requestedServicesRecycler.GetAdapter()?.NotifyDataSetChanged();
 
+			SetPage();
+		}
+
+		public void SetPage()
+		{
 			Task.Run(async () =>
 			{
 				bool verifiedReservation = await ServicesProvider.Account.ValidReservation();
@@ -96,16 +101,16 @@ namespace Hotel.Droid.Fragments
 				{
 					string reservationCode = await SecureStorage.GetAsync("ReservationCode");
 
-							//Hotel Services						
-							CheckForRequestedServices<SunbedRequest>(reservationCode);
+					//Hotel Services						
+					CheckForRequestedServices<SunbedRequest>(reservationCode);
 					CheckForRequestedServices<HotelShopRequest>(reservationCode);
 					CheckForRequestedServices<EarlyCheckInRequest>(reservationCode);
 					CheckForRequestedServices<LateCheckOutRequest>(reservationCode);
 					CheckForRequestedServices<BaggageRequest>(reservationCode);
 					CheckForRequestedServices<TransferRequest>(reservationCode);
 
-							////Room Services
-							CheckForRequestedServices<ACOnDemandRequest>(reservationCode);
+					////Room Services
+					CheckForRequestedServices<ACOnDemandRequest>(reservationCode);
 					CheckForRequestedServices<WineCoctailRequest>(reservationCode);
 					CheckForRequestedServices<BreakfastInBedRequest>(reservationCode);
 					CheckForRequestedServices<DoNotDisturbRequest>(reservationCode);
@@ -117,6 +122,9 @@ namespace Hotel.Droid.Fragments
 
 		public void HandleRequestedServices(Type type, List<IRequestModel> serviceModels)
 		{
+			//Verify that the Fragment is not destroyed after getting the response  
+			if (!this.IsAdded) return;
+
 			requestedServicesByTypeDictionary.TryAdd(type, serviceModels.ConvertAll(i => (IRequestModel)i));
 
 			queriesListenersTypeDictionary.TryGetValue(type, out Tuple<Query, IValueEventListener> queriesListenersTuple);

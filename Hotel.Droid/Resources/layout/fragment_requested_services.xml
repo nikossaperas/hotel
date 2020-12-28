@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/colorPrimaryDark">
+    android:background="@android:color/white">
 
     <TextView
         android:id="@+id/fragment_requested_services_title_textview"
@@ -14,7 +14,7 @@
         android:padding="5dp"
         android:textAlignment="center"
         android:gravity="center_horizontal"
-        android:textColor="@android:color/white"
+        android:textColor="@color/colorPrimaryDark"
         android:fontFamily="@font/laila"
         android:singleLine="false"
         android:visibility="gone"
@@ -44,6 +44,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
-        android:theme="@style/AppTheme.WhiteAccent"/>
+        android:theme="@style/AppTheme.DarkAccent"/>
 
 </android.support.constraint.ConstraintLayout>

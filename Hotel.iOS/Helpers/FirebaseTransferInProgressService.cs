@@ -5,6 +5,7 @@ using Firebase.Database;
 using Foundation;
 using UIKit;
 using Framework.Common;
+using Framework.Models;
 
 namespace Hotel.iOS.Helpers
 {
@@ -42,7 +43,7 @@ namespace Hotel.iOS.Helpers
 				var installationId = (UIApplication.SharedApplication.Delegate as AppDelegate)?.InstallationId;
 
 				FirebaseCheckForInstallationIdTransferRequestsQuery = ServicesProvider.FirebaseClient.Instance
-					.GetReferenceFromUrl(UIHelpers.GetTransferRequestUrl())
+					.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>())
 					.GetQueryOrderedByChild("InstallationId")
 					.GetQueryEqualToValue(new NSString(installationId));
 			}

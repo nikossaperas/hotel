@@ -5,6 +5,11 @@ namespace Framework.Models
 {
 	public class BasicServiceRequest : IRequestModel
 	{
+		public BasicServiceRequest()
+		{
+
+		}
+
 		public string Key { get; set; }
 		public long RequestTime { get; set; }
 		public Enums.BasicServiceRequestsStatus Status { get; set; }
