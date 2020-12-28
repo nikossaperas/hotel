@@ -7,16 +7,7 @@ using UIKit;
 namespace Hotel.iOS.Helpers
 {
     public static class UIHelpers
-    {
-        public const string ListenConnectionString = "Endpoint=sb://hotelhubsnamespace.servicebus.windows.net/;SharedAccessKeyName=DefaultListenSharedAccessSignature;SharedAccessKey=YXadi5dq9f8I2eBqOjDGEatcNITly0QBVpqjZG0Ykiw=";
-        public const string NotificationHubName = "Hotel";
-
-        //TODO: Delete this urls, it is not needed
-        public static string GetVerifyReservationSendMailUrl()
-        {
-            return $"https://www.ilianthoshouses.com/VerifyReservationMail";
-        }
-
+    {       
         public static string GetHouseImageUrl(string imageName)
         {
             var widthInPixels = (int)Math.Floor(UIScreen.MainScreen.NativeBounds.Size.Width);
