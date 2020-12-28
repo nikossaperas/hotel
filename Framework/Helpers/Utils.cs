@@ -45,6 +45,16 @@ namespace Framework.Helpers
 			return TimeZoneInfo.FindSystemTimeZoneById("GTB Standard Time");
 		}
 
+		public static string GetMealMenuVersionUrl()
+		{
+			return $"https://{Constants.FirebaseApplicationName}/MealMenu/Version";
+		}
+
+		public static string GetServiceRequestUrl(string serviceRequest)
+		{
+		    return $"https://{Constants.FirebaseApplicationName}/"+ serviceRequest;
+		}
+
 		public static string GetServiceRequestUrl<T>() where T : IRequestModel
 		{
 			return $"https://{Constants.FirebaseApplicationName}/" + GetFirebaseCollectionName<T>();

@@ -11,64 +11,10 @@ namespace Hotel.iOS.Helpers
         public const string ListenConnectionString = "Endpoint=sb://hotelhubsnamespace.servicebus.windows.net/;SharedAccessKeyName=DefaultListenSharedAccessSignature;SharedAccessKey=YXadi5dq9f8I2eBqOjDGEatcNITly0QBVpqjZG0Ykiw=";
         public const string NotificationHubName = "Hotel";
 
-        public static string GetMealRequestUrl()
-        {
-            return "https://ilianthos-houses.firebaseio.com/MealRequests";
-        }
-
-        public static string GetServiceRequestUrl(string serviceRequest)
-        {
-            return $"https://ilianthos-houses.firebaseio.com/{serviceRequest}";
-        }
-
-        public static string GetMealMenuVersionUrl()
-        {
-            return "https://ilianthos-houses.firebaseio.com/MealMenu/Version";
-        }
-
-        public static string GetMealMenuUrl()
-        {
-            return "https://ilianthoshouses.com/GetMealMenu";
-        }
-
-        public static string GetSendTransferRequestNotificationToPartnerUrl(string key)
-        {
-            return "https://www.ilianthoushouses.com/SendTransferRequestNotificationToPartner/{key}";
-        }
-
-        public static string GetEventsUrl()
-        {
-            return "https://www.ilianthoshouses.com/Notifications/en/all?type=json";
-        }
-
-        public static string GetSendMealRequestNotificationToPartnerUrl(string key)
-        {
-            return $"https://www.ilianthoushouses.com/SendMealRequestNotificationToPartner/{key}";
-        }
-
-        public static string GetInformationItemsUrl(string infoOption)
-        {
-            return $"https://www.ilianthoshouses.com/InfoItems/{infoOption}?type=json";
-        }
-
-        public static string GetVerifyReservationUrl(string reservationCode, string installationId)
-        {
-            return $"https://www.ilianthoshouses.com/VerifyReservation/{reservationCode}/{installationId}";
-        }
-
+        //TODO: Delete this urls, it is not needed
         public static string GetVerifyReservationSendMailUrl()
         {
             return $"https://www.ilianthoshouses.com/VerifyReservationMail";
-        }
-
-        public static string GetSubmitPaymentUrl(string requestKey, string requestType, string installationId, string paymentId)
-        {
-            return $"https://www.ilianthoshouses.com/Checkouts/SubmitPayment/{requestKey}/{requestType}/{installationId}/{paymentId}";
-        }
-
-        public static string GetHouseModelsUrl()
-        {
-            return "https://www.ilianthoshouses.com/literals/en?type=json";
         }
 
         public static string GetHouseImageUrl(string imageName)
@@ -76,15 +22,15 @@ namespace Hotel.iOS.Helpers
             var widthInPixels = (int)Math.Floor(UIScreen.MainScreen.NativeBounds.Size.Width);
             var heightInPixels = (int)Math.Floor((float)(2.0 / 3.0) * widthInPixels);
 
-            return $"https://www.ilianthoshouses.com/HouseImages/{imageName}/{100}/{widthInPixels}/{heightInPixels}";
+            return Framework.Helpers.Urls.GetHouseImageUrl(imageName, 100, widthInPixels, heightInPixels);            
         }
 
         public static string GetMealImageUrl(string imageName)
         {
             var widthInPixels = (int)Math.Ceiling(UIScreen.MainScreen.NativeBounds.Size.Width);
             var heightInPixels = (int)Math.Ceiling((float)(2.0 / 3.0) * widthInPixels);
-
-            return $"https://ilianthoshouses.com/MealImages/{imageName}/100/{widthInPixels}/{heightInPixels}";
+            
+            return Framework.Helpers.Urls.GetMealImageUrl(imageName, widthInPixels, heightInPixels);            
         }
 
         public static string GetThingsToDoItemsImage(string imageName)
@@ -97,18 +43,8 @@ namespace Hotel.iOS.Helpers
             if (imageName == "HorseLand")
                 finalImageName = "HorseRiding";
 
-            return $"https://www.ilianthoshouses.com/ThingsToDoItemsImages/{finalImageName}";
-        }
-
-        public static string GetNotificationImageUrl(string imageName)
-        {
-            return $"https://www.ilianthoshouses.com/NotificationImages/{imageName}";
-        }
-
-        public static string GetInformationImageUrl(string imageName)
-        {
-            return $"https://www.ilianthoshouses.com/InfoItemsImages/{imageName}";
-        }
+            return Framework.Helpers.Urls.GetThingsToDoImageUrl(finalImageName);            
+        }       
 
         public static float GetStandardImageWidth()
         {

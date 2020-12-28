@@ -189,7 +189,7 @@ namespace Hotel.iOS.ViewControllers
             
             try
             {
-                var databaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(UIHelpers.GetServiceRequestUrl(this.ServiceRequest));
+                var databaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl(this.ServiceRequest));
 
                 var childReference = databaseReference.GetChildByAutoId();
 
@@ -219,7 +219,7 @@ namespace Hotel.iOS.ViewControllers
 
             this.FirebaseStatusDatabaseReference?.RemoveAllObservers();
 
-            this.FirebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(UIHelpers.GetServiceRequestUrl(this.ServiceRequest)).GetChild(this.BasicServiceRequest.Key).GetChild("Status");
+            this.FirebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl(this.ServiceRequest)).GetChild(this.BasicServiceRequest.Key).GetChild("Status");
 
             this.FirebaseStatusDatabaseReference.ObserveEvent(DataEventType.Value, snapshot =>
             {
@@ -501,7 +501,7 @@ namespace Hotel.iOS.ViewControllers
                         {
                             var installationId = (UIApplication.SharedApplication.Delegate as AppDelegate)?.InstallationId;
 
-                            var itemRef = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(UIHelpers.GetServiceRequestUrl(this.ServiceRequest)).GetChild(this.BasicServiceRequest.Key);
+                            var itemRef = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl(this.ServiceRequest)).GetChild(this.BasicServiceRequest.Key);
 
                             var updateData = new NSMutableDictionary();
                             updateData.Add(new NSString("Status"), new NSNumber((int)action));

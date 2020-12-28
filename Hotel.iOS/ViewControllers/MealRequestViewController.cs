@@ -17,6 +17,7 @@ using UIKit;
 using Hotel.iOS.Interfaces;
 using Framework.Common;
 using Framework.Models;
+using Framework.Helpers;
 
 namespace Hotel.iOS
 {
@@ -115,7 +116,7 @@ namespace Hotel.iOS
                     this.FirebaseMealMenuVersionReference.RemoveObserver((nuint)FirebaseMealMenuVersionReferenceObserver);
                 }
 
-                this.FirebaseMealMenuVersionReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(UIHelpers.GetMealMenuVersionUrl());
+                this.FirebaseMealMenuVersionReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetMealMenuVersionUrl());
 
                 this.FirebaseMealMenuVersionReferenceObserver = this.FirebaseMealMenuVersionReference.ObserveEvent(DataEventType.Value, snapshot =>
                 {
@@ -126,7 +127,7 @@ namespace Hotel.iOS
                     Task.Run(async () =>
                     {
                         this.GetMenuCTS = new CancellationTokenSource();
-                        var jsonResult = await Utils.GetJson(UIHelpers.GetMealMenuUrl(), this.GetMenuCTS.Token, null);
+                        var jsonResult = await Helpers.Utils.GetJson(Urls.GetMealMenuUrl(), this.GetMenuCTS.Token, null);
 
                         try
                         {

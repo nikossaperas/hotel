@@ -99,7 +99,7 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/VerifyPartner/{partnerCode}/{installationId}";
 		}
 
-		public static string GetVerifyReservationURL(string reservationId,string installationId)
+		public static string GetVerifyReservationUrl(string reservationId,string installationId)
 		{
 			return $"https://{Constants.ApplicationDomain}/Reservations/VerifyReservation/{reservationId}/{installationId}";
 		}

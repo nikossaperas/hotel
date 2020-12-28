@@ -365,7 +365,7 @@ namespace Hotel.iOS
 			else if (this.RequestType == Enums.PaymentType.MealRequest.ToString())
 			{
 				this.FirebaseGetRequestsQuery = ServicesProvider.FirebaseClient.Instance
-					.GetReferenceFromUrl(UIHelpers.GetMealRequestUrl()).GetChild(RequestKey);
+					.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<MealRequest>()).GetChild(RequestKey);
 
 				this.FirebaseGetRequestsQuery.ObserveSingleEvent(DataEventType.Value, (snapshot) =>
 				{
@@ -399,7 +399,7 @@ namespace Hotel.iOS
 					this.FirebaseStatusDatabaseReference.RemoveObserver((nuint)this.FirebaseStatusObserver);
 				}
 
-				this.FirebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(UIHelpers.GetMealRequestUrl()).GetChild(mealRequest.Key).GetChild("Status");
+				this.FirebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<MealRequest>()).GetChild(mealRequest.Key).GetChild("Status");
 
 				this.FirebaseStatusObserver = this.FirebaseStatusDatabaseReference.ObserveEvent(DataEventType.Value, snapshot =>
 				{
@@ -795,7 +795,7 @@ namespace Hotel.iOS
 
 				var installationId = (await AppCenter.GetInstallIdAsync()).ToString();
 
-				var jsonResult = await iOS.Helpers.Utils.GetJson(UIHelpers.GetSubmitPaymentUrl(RequestKey, RequestType, installationId, paymentId), (new CancellationTokenSource()).Token, headers);
+				var jsonResult = await iOS.Helpers.Utils.GetJson(Urls.GetSubmitPaymentUrl(RequestKey, RequestType, installationId, paymentId), (new CancellationTokenSource()).Token, headers);
 				if (string.IsNullOrWhiteSpace(jsonResult))
 					return false;
 
