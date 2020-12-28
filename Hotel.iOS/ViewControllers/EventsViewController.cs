@@ -58,7 +58,7 @@ namespace Hotel.iOS
             EventsUIActivityIndicator.Hidden = false;
             EventsUIActivityIndicator.StartAnimating();
             
-            Task.Factory.StartNew(async () =>
+            Task.Run(async () =>
             {
                 this.GetEventsCTS = new CancellationTokenSource();
                 var jsonResult = await Helpers.Utils.GetJson(Urls.GetEventsUrl(), this.GetEventsCTS.Token, null);

@@ -116,7 +116,7 @@ namespace Hotel.iOS
 
             InitializeMap(new Location { Latitude = Framework.Common.Constants.HotelLatitude, Longitude = Framework.Common.Constants.HotelLongitude });
 
-            Task.Factory.StartNew(async () =>
+            Task.Run(async () =>
             {
 
                 this.PickUpLocation = await GetCurrentLocation();
@@ -481,7 +481,7 @@ namespace Hotel.iOS
             }
             else if (this.CurrentMode == Enums.TransferRequestMode.RequestTransfer)
             {
-                _ = Task.Factory.StartNew(async () =>
+                _ = Task.Run(async () =>
                 {
                     if (!(await Common.ValidReservation()))
                     {
@@ -771,7 +771,7 @@ namespace Hotel.iOS
 
         private void DrawPolyline()
         {
-            Task.Factory.StartNew(async () =>
+            Task.Run(async () =>
             {
                 List<Location> route = await GetRoute();
                 InvokeOnMainThread(() =>
@@ -839,7 +839,7 @@ namespace Hotel.iOS
         #region Actions
         private void RequestTransfer()
         {
-            Task.Factory.StartNew(async () =>
+            Task.Run(async () =>
             {
                 var appCenterInstallId = (UIApplication.SharedApplication.Delegate as AppDelegate)?.InstallationId;
                 var reservationCode = (await SecureStorage.GetAsync("ReservationCode")).ToString();
@@ -895,7 +895,7 @@ namespace Hotel.iOS
 
         private void SendTransferRequestNotificationToPartner(string key)
         {
-            Task.Factory.StartNew(async () =>
+            Task.Run(async () =>
             {
                 try
                 {
@@ -1323,7 +1323,7 @@ namespace Hotel.iOS
 
                             RemoveAnnotationFromMap();
 
-                            Task.Factory.StartNew(async () =>
+                            Task.Run(async () =>
                             {
                                 this.PickUpLocation = await GetCurrentLocation();
                                 this.PickUpAddress = await GetAddress(this.PickUpLocation);
@@ -1440,7 +1440,7 @@ namespace Hotel.iOS
             {
                 case Enums.TransferRequestStatus.Accepted:
 
-                    Task.Factory.StartNew(async () =>
+                    Task.Run(async () =>
                     {
                         var currentFirebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
                         InvokeOnMainThread(() =>
@@ -1472,7 +1472,7 @@ namespace Hotel.iOS
                     DisposeFirebaseSubscriptions();
 
                     //Update the status of the transfer request to canceled
-                    Task.Factory.StartNew(() =>
+                    Task.Run(() =>
                     {
                         if (!string.IsNullOrEmpty(this.TransferRequest.Key))
                         {

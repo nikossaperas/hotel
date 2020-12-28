@@ -99,7 +99,7 @@ namespace Hotel.iOS
 			this.FirebaseGetRequestsQuery?.RemoveAllObservers();
 			this.FirebaseGetRequestsQuery = null;
 
-			Task.Factory.StartNew(async () => { await StopListeningCurrentLocationUpdates(); });
+			Task.Run(async () => { await StopListeningCurrentLocationUpdates(); });
 
 			DisposeLocationSubscriptions();
 
@@ -151,7 +151,7 @@ namespace Hotel.iOS
 
 		private void InitTransferInProgressFlow(TransferRequest transferRequest)
 		{
-			Task.Factory.StartNew(async () =>
+			Task.Run(async () =>
 			{
 				Location currentLocation = await GetCurrentLocation();
 				if (currentLocation != null)
@@ -240,7 +240,7 @@ namespace Hotel.iOS
 			AddMarkerOnMap(Enums.TransferInProgressMode.Client, this.ClientLatestLocation);
 
 			//Update firebase
-			Task.Factory.StartNew(() =>
+			Task.Run(() =>
 			{
 				try
 				{
@@ -452,7 +452,7 @@ namespace Hotel.iOS
 			else if (action == Enums.TransferRequestStatus.UserCanceled)
 			{
 				//Update the status of the transfer request to canceled
-				Task.Factory.StartNew(() =>
+				Task.Run(() =>
 				{
 					var installationId = (UIApplication.SharedApplication.Delegate as AppDelegate)?.InstallationId;
 
@@ -536,7 +536,7 @@ namespace Hotel.iOS
 					if (this.ClientLatestLocation != null)
 					{   
 						//Update firebase
-						Task.Factory.StartNew(() =>
+						Task.Run(() =>
 						{
 							try
 							{

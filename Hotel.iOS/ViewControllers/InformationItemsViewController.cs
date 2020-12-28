@@ -53,7 +53,7 @@ namespace Hotel.iOS
 
         private void InitializeInformationItemsFlow()
         {
-	        Task.Factory.StartNew(async () =>
+	        Task.Run(async () =>
 	        {
 		        this.GetInformationItemsCTS = new CancellationTokenSource();
 		        var jsonResult = await Helpers.Utils.GetJson(Urls.GetInfosUrl(this.Option.ToString()), this.GetInformationItemsCTS.Token, null);

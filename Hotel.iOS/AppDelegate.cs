@@ -294,7 +294,7 @@ namespace Hotel.iOS
 
         private void SetUpInstallationId()
         {
-            Task.Factory.StartNew(async () =>
+            Task.Run(async () =>
             {
                 try
                 {

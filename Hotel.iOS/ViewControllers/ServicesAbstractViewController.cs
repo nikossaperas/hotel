@@ -495,7 +495,7 @@ namespace Hotel.iOS.ViewControllers
                     DisposeFirebaseSubscriptions();
 
                     //Update the status of the service request to canceled
-                    Task.Factory.StartNew(() =>
+                    Task.Run(() =>
                     {
                         if (!string.IsNullOrEmpty(this.BasicServiceRequest.Key))
                         {

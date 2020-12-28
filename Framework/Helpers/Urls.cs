@@ -21,7 +21,7 @@ namespace Framework.Helpers
 
 		public static string GetInfosUrl(string infoOptionType)
 		{
-			return $"http://{Constants.ApplicationDomain}/InfoItems/{infoOptionType}?type=json";
+			return $"https://{Constants.ApplicationDomain}/InfoItems/{infoOptionType}?type=json";
 		}
 
 		public static string GetMealRequestNotificationToPartnerUrl(string key)
