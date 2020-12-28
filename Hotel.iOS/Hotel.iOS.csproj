@@ -9,7 +9,7 @@
     <OutputType>Exe</OutputType>
     <RootNamespace>Hotel.iOS</RootNamespace>
     <IPhoneResourcePrefix>Resources</IPhoneResourcePrefix>
-    <AssemblyName>IlianthosHouses</AssemblyName>
+    <AssemblyName>Hotel.iOS</AssemblyName>
     <MtouchEnableSGenConc>true</MtouchEnableSGenConc>
     <MtouchHttpClientHandler>NSUrlSessionHandler</MtouchHttpClientHandler>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
@@ -27,7 +27,7 @@
     <MtouchLink>SdkOnly</MtouchLink>
     <MtouchDebug>true</MtouchDebug>
     <CodesignKey>iPhone Developer: Stamatina Kontou (SB7QRMRYK3)</CodesignKey>
-    <CodesignProvision>Ilianthos Houses Provisioning Development Profile</CodesignProvision>
+    <CodesignProvision>Hotel Provisioning Development Profile</CodesignProvision>
     <OptimizePNGs>false</OptimizePNGs>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|iPhoneSimulator' ">
@@ -361,6 +361,7 @@
     <Compile Include="Factories\BasicServiceRequestModelsFactory.cs" />
     <Compile Include="Factories\TransferRequestModelsFactory.cs" />
     <Compile Include="Factories\MealRequestModelsFactory.cs" />
+    <BundleResource Include="GoogleService-Info.plist" />
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">
@@ -955,9 +956,6 @@
     <Folder Include="Assets.xcassets\Museums.imageset\" />
     <Folder Include="Assets.xcassets\MealRequestMenu.imageset\" />
     <Folder Include="Factories\" />
-  </ItemGroup>
-  <ItemGroup>
-    <BundleResource Include="GoogleService-Info.plist" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup />
