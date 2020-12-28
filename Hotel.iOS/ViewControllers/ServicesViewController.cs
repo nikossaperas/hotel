@@ -320,7 +320,7 @@ namespace Hotel.iOS
 
         private void CCLocationManagerAuthorizationChanged(object obj1, CLAuthorizationChangedEventArgs e)
         {
-            Task.Factory.StartNew(async () =>
+            Task.Run(async () =>
             {
 
                 var status = await Permissions.CheckStatusAsync<Permissions.LocationWhenInUse>();

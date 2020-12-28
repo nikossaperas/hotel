@@ -256,7 +256,7 @@ namespace Hotel.iOS
 
         private void CCLocationManagerAuthorizationChanged(object obj1, CLAuthorizationChangedEventArgs e)
         {
-            Task.Factory.StartNew(async () => {
+            Task.Run(async () => {
                 var status = await Permissions.CheckStatusAsync<Permissions.LocationWhenInUse>();
                 if (_requestedLocationPermissions)
                 {
@@ -430,7 +430,7 @@ namespace Hotel.iOS
             }
 
             var reservationCode = VerifyReservationTextField.Text.Trim();
-            this._submitReservationTask = Task.Factory.StartNew(async () =>
+            this._submitReservationTask = Task.Run(async () =>
             {
                 try
                 {
@@ -451,7 +451,7 @@ namespace Hotel.iOS
                         await SecureStorage.SetAsync("Email", authorizationModel.Email);
                         await SecureStorage.SetAsync("RoomNumber", authorizationModel.RoomNumber);
 
-                        _ = Task.Factory.StartNew(async () =>
+                        _ = Task.Run(async () =>
                         {
                             await ServicesProvider.FirebaseClient.Authorize();
                             //Starting the Service
@@ -473,7 +473,7 @@ namespace Hotel.iOS
                         await SecureStorage.SetAsync("Email", string.Empty);
                         await SecureStorage.SetAsync("RoomNumber", string.Empty);
 
-                        _ = Task.Factory.StartNew(() =>
+                        _ = Task.Run(() =>
                         {
                             ServicesProvider.FirebaseClient.Unauthorize();
                             ServicesProvider.ServicesClient.StopServices();

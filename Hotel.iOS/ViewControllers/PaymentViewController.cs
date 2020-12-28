@@ -191,7 +191,7 @@ namespace Hotel.iOS
 				var cardExpirationMonthYear = CardExpirationMonthYearUITextField.Text;
 				var cardCVV = CardCVVUITextFiled.Text;
 
-				_ = Task.Factory.StartNew(async () =>
+				_ = Task.Run(async () =>
 				{
 					var stripePaymentId = await CreatePaymentOnStripe(cardNumber, cardExpirationMonthYear, cardCVV);
 

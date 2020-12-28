@@ -486,7 +486,7 @@ namespace Hotel.iOS
             {
                 case Enums.MealRequestStatus.Accepted:
 
-                    Task.Factory.StartNew(async () =>
+                    Task.Run(async () =>
                     {
                         var currentFirebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
                         InvokeOnMainThread(() =>
@@ -518,7 +518,7 @@ namespace Hotel.iOS
                     DisposeFirebaseSubscriptions();
 
                     //Update the status of the meal request to canceled
-                    Task.Factory.StartNew(() =>
+                    Task.Run(() =>
                     {
                         if (!string.IsNullOrEmpty(this.MealRequest.Key))
                         {
