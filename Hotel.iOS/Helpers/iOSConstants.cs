@@ -10,7 +10,7 @@
         public static string UnableToGetCurrentLocation = "Unable to get current location";
         public static string PleaseVerifyYourReservationFirst = "Please verify your reservation first";
         public static string VerifiedReservation = "You have verified your reservation.You can now use our services";
-        public static string VerifiedReservationRequired = "If you have made a reservation please fill in your reservation code and let the app send us your location for verification purposes.This is a required process if you want to use our services.";
+        public static string VerifiedReservationRequired = "If you have made a reservation please fill in your reservation code,or scan the QR code provided to you.This is a required process if you want to use our services.";
         public static string TransferRequestInProgressFound = "You have a pending transfer request";
         public static string PleaseTryAgain = "Please try again";
         public static string PaymentFailed = "Payment Failed";
