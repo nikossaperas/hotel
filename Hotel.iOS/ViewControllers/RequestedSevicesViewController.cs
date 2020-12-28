@@ -179,11 +179,13 @@ namespace Hotel.iOS
 
             QueriesTypeDictionary.TryRemove(typeof(T), out _);
 
-            var newDatabaseQuery =
-                ServicesProvider.FirebaseClient.Instance
-                    .GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<T>())
-                    .GetQueryOrderedByChild("ReservationCode").GetQueryEqualToValue(new NSString(reservationCode));
+            string serviceRequestUrl = Framework.Helpers.Utils.GetServiceRequestUrl<T>();
 
+            DatabaseQuery newDatabaseQuery =
+                ServicesProvider.FirebaseClient.Instance
+                    .GetReferenceFromUrl(serviceRequestUrl)
+                    .GetQueryOrderedByChild("ReservationCode").GetQueryEqualToValue(new NSString(reservationCode));
+                        
             QueriesTypeDictionary.TryAdd(typeof(T), newDatabaseQuery);
 
             newDatabaseQuery.ObserveSingleEvent(DataEventType.Value, (snapshot) =>
