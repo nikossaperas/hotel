@@ -904,7 +904,7 @@ namespace Hotel.iOS
                         httpClient.DefaultRequestHeaders.Add("ServerAPIToken", (await SecureStorage.GetAsync("ServerAPIToken")).ToString());
                         httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", ServicesProvider.FirebaseClient.GetIdToken().ToString());
 
-                        await httpClient.GetAsync(UIHelpers.GetSendTransferRequestNotificationToPartnerUrl(key));
+                        await httpClient.GetAsync(Urls.GetSendTransferRequestToPartnerUrl(key));
                     }
                 }
                 catch (Exception ex)

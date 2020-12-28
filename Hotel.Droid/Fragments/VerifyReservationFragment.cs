@@ -374,7 +374,7 @@ namespace Hotel.Droid.Fragments
 				if (verifyReservationFragment != null)
 				{
 					HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-					Task<HttpResponseMessage> getValidReservationCode = httpClient.GetAsync(Urls.GetVerifyReservationURL(this.reservationCode, this.installationId));
+					Task<HttpResponseMessage> getValidReservationCode = httpClient.GetAsync(Urls.GetVerifyReservationUrl(this.reservationCode, this.installationId));
 
 					Func<Task> ValidReservationCode = async () =>
 					{

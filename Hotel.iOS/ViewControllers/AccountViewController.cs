@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Reactive.Concurrency;
@@ -9,7 +8,6 @@ using System.Threading.Tasks;
 using CoreLocation;
 using Foundation;
 using Hotel.iOS.Helpers;
-using Hotel.iOS.Models;
 using Microsoft.AppCenter;
 using Microsoft.AppCenter.Crashes;
 using UIKit;
@@ -18,6 +16,7 @@ using ZXing.Mobile;
 using CoreGraphics;
 using Hotel.iOS.Interfaces;
 using Framework.Common;
+using Framework.Helpers;
 
 namespace Hotel.iOS
 {
@@ -166,7 +165,7 @@ namespace Hotel.iOS
                        if (result != null)
                        {
                            string reservationCode = null;
-                           Utils.GetQueryStringDictionaryFromURL(result.Text)?.TryGetValue("uniqueId", out reservationCode);
+                           Helpers.Utils.GetQueryStringDictionaryFromURL(result.Text)?.TryGetValue("uniqueId", out reservationCode);
 
                            if (!string.IsNullOrWhiteSpace(reservationCode))
                            {
@@ -345,9 +344,7 @@ namespace Hotel.iOS
 
                     });
 
-                    ServicesProvider.AlertProvider.Show("Thank you!");
-
-                    GetAddressAndSendMail(currentLocation, reservationCode);
+                    ServicesProvider.AlertProvider.Show("Thank you!");                    
                 }
                 else
                 {
@@ -438,7 +435,7 @@ namespace Hotel.iOS
                 try
                 {
                     var installationId = (await AppCenter.GetInstallIdAsync()).ToString();
-                    var jsonResult = await Utils.GetJson(UIHelpers.GetVerifyReservationUrl(reservationCode, installationId), this._submitReservationCts.Token);
+                    var jsonResult = await Helpers.Utils.GetJson(Urls.GetVerifyReservationUrl(reservationCode, installationId), this._submitReservationCts.Token);
 
                     if (!string.IsNullOrEmpty(jsonResult))
                     {
@@ -505,46 +502,6 @@ namespace Hotel.iOS
                     this.HandleVerifyReservationResult(success, message, currentLocation, reservationCode);
                 });
 
-            });
-        }
-
-        private void GetAddressAndSendMail(Location currentLocation, string reservationCode)
-        {
-            if (currentLocation == null || string.IsNullOrEmpty(reservationCode))
-                return;
-
-            Task.Factory.StartNew(async () =>
-            {
-                try
-                {
-                    var evaluatedAddress = string.Empty;
-                    var installationId = (await AppCenter.GetInstallIdAsync()).ToString();
-
-                    var addresses = await Geocoding.GetPlacemarksAsync(currentLocation.Latitude, currentLocation.Longitude);
-                    var mostProbableAddress = addresses?.FirstOrDefault();
-                    if (mostProbableAddress != null)
-                    {
-                        var firstPart = mostProbableAddress.Thoroughfare == mostProbableAddress.FeatureName ? mostProbableAddress.Thoroughfare : $"{mostProbableAddress.Thoroughfare} {mostProbableAddress.FeatureName}";
-                        evaluatedAddress = $"{firstPart} - {mostProbableAddress.Locality}";
-                    }
-
-                    var emailObject = new VerifyReservationMail
-                    {
-                        InstallationId = $" App Center Install Id: {installationId} ",
-                        AddressString = $" Address:{evaluatedAddress}",
-                        CoordinatesString = $" (Coordinates:{currentLocation.Latitude},{currentLocation.Longitude})",
-                        ReservationCode = reservationCode
-                    };
-
-                    var headers = new Dictionary<string, string>();
-                    headers.Add("ServerAPIToken", (await SecureStorage.GetAsync("ServerAPIToken")).ToString());
-
-                    await Utils.PostJson(UIHelpers.GetVerifyReservationSendMailUrl(), Newtonsoft.Json.JsonConvert.SerializeObject(emailObject), (new CancellationTokenSource()).Token, headers);
-                }
-                catch (Exception ex)
-                {
-                    Crashes.TrackError(ex);
-                }
             });
         }
 

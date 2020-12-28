@@ -5,6 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using UIKit;
 using Framework.Models;
+using Framework.Helpers;
 
 namespace Hotel.iOS
 {
@@ -47,7 +48,7 @@ namespace Hotel.iOS
 
 			Task.Run(async () =>
 	        {
-		        var jsonResult = await Utils.GetJson(UIHelpers.GetHouseModelsUrl(), this._getHouseModelsCts.Token,minutesTimeout:2);
+		        var jsonResult = await Helpers.Utils.GetJson(Urls.GetLiteralsUrl(), this._getHouseModelsCts.Token,minutesTimeout:2);
 		        if (!string.IsNullOrEmpty(jsonResult))
 		        {
 			        ServicesProvider.StaticDataHolder.AddStaticObject(iOSEnums.StaticObjectsKeys.HouseModels.ToString(), Newtonsoft.Json.JsonConvert.DeserializeObject<List<House>>(jsonResult));

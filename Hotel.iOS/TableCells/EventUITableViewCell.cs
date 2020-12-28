@@ -4,6 +4,7 @@ using Hotel.iOS.Helpers;
 using Hotel.iOS.Models;
 using System;
 using UIKit;
+using Framework.Helpers;
 
 namespace Hotel.iOS
 {
@@ -16,7 +17,7 @@ namespace Hotel.iOS
         public void UpdateContent(Notification notification) 
         {
             this.EventTitleUILabel.Text = notification.Title;
-            ImageService.Instance.LoadUrl(UIHelpers.GetNotificationImageUrl(notification.ImageName))
+            ImageService.Instance.LoadUrl(Urls.GetEventsImageUrl(notification.ImageName))
                    .LoadingPlaceholder("Loading", FFImageLoading.Work.ImageSource.ApplicationBundle)
                    .Retry(Constants.ImageRetryAttempts)
                    .FadeAnimation(true)
