@@ -162,7 +162,7 @@ namespace Hotel.iOS
                        if (result != null)
                        {
                            string reservationCode = null;
-                           Helpers.Utils.GetQueryStringDictionaryFromURL(result.Text)?.TryGetValue("uniqueId", out reservationCode);
+                           Helpers.iOSUtils.GetQueryStringDictionaryFromURL(result.Text)?.TryGetValue("uniqueId", out reservationCode);
 
                            if (!string.IsNullOrWhiteSpace(reservationCode))
                            {
@@ -342,7 +342,7 @@ namespace Hotel.iOS
                 try
                 {
                     var installationId = (await AppCenter.GetInstallIdAsync()).ToString();
-                    var jsonResult = await Helpers.Utils.GetJson(Urls.GetVerifyReservationUrl(reservationCode, installationId), this._submitReservationCts.Token);
+                    var jsonResult = await Helpers.iOSUtils.GetJson(Urls.GetVerifyReservationUrl(reservationCode, installationId), this._submitReservationCts.Token);
 
                     if (!string.IsNullOrEmpty(jsonResult))
                     {

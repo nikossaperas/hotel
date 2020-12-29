@@ -29,7 +29,7 @@ namespace Hotel.iOS.Factories
                 Id = Guid.NewGuid().ToString(),
                 InstallationId = appcenterInstallationId,
                 ReservationCode = reservationCode,
-                RequestTime = Utils.GetCurrentUnixTimeInMilliseconds(),
+                RequestTime = iOSUtils.GetCurrentUnixTimeInMilliseconds(),
                 UserIdentifier = userIdentifier,
                 ActionData = actionData,
                 RoomNumber = roomNumber

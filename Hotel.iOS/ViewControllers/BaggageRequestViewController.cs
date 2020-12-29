@@ -20,20 +20,20 @@ namespace Hotel.iOS
 
         public override void InitializeServiceControlls()
         {
-            this.BaggageRequestDatePicker.MinimumDate = NSDateExtensions.ToNSDate(Utils.GetCurrentLocalDateTime().AddDays(-1));
-            this.BaggageRequestDatePicker.MaximumDate = NSDateExtensions.ToNSDate(Utils.GetCurrentLocalDateTime().AddDays(1));
-            this.BaggageRequestDatePicker.SetDate(NSDateExtensions.ToNSDate(Utils.GetCurrentLocalDateTime().Date.AddHours(Utils.GetCurrentLocalDateTime().Hour)), false);
+            this.BaggageRequestDatePicker.MinimumDate = NSDateExtensions.ToNSDate(iOSUtils.GetCurrentLocalDateTime().AddDays(-1));
+            this.BaggageRequestDatePicker.MaximumDate = NSDateExtensions.ToNSDate(iOSUtils.GetCurrentLocalDateTime().AddDays(1));
+            this.BaggageRequestDatePicker.SetDate(NSDateExtensions.ToNSDate(iOSUtils.GetCurrentLocalDateTime().Date.AddHours(iOSUtils.GetCurrentLocalDateTime().Hour)), false);
         }
 
         public override void ResetServiceViewController()
         {
             this.BaggageRequestSegmentedControl.SelectedSegment = 0;
-            this.BaggageRequestDatePicker.SetDate(NSDateExtensions.ToNSDate(Utils.GetCurrentLocalDateTime().Date.AddHours(Utils.GetCurrentLocalDateTime().Hour)), false);
+            this.BaggageRequestDatePicker.SetDate(NSDateExtensions.ToNSDate(iOSUtils.GetCurrentLocalDateTime().Date.AddHours(iOSUtils.GetCurrentLocalDateTime().Hour)), false);
         }
 
         public override string GetActionData()
         {
-            string deliveryTime = (Utils.UTCDateTimeToLocal((DateTime)this.BaggageRequestDatePicker.Date).ToString("HH:mm"));
+            string deliveryTime = (iOSUtils.UTCDateTimeToLocal((DateTime)this.BaggageRequestDatePicker.Date).ToString("HH:mm"));
             string deliveryAt = this.BaggageRequestSegmentedControl.SelectedSegment == 0 ? "airport" : "port";
 
             return $"At the {deliveryAt} on {deliveryTime}";

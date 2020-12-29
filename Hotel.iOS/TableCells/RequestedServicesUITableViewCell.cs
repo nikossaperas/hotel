@@ -72,7 +72,7 @@ namespace Hotel.iOS
                         this.RequestedServiceItemInProgressButton.Hidden = true;//TODO:think this through
                         this.RequestedServiceItemTypeTitleUILabel.Text = "Transfer Request";
                         this.RequestedServiceItemStatusUILabel.Text = "Status: " + transferRequest.Status.GetDisplayText();
-                        this.RequestedServiceItemRequestedOnUILAbel.Text = "Requested on: " + Helpers.Utils.GetDateFromUnixTimeMilliseconds(transferRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
+                        this.RequestedServiceItemRequestedOnUILAbel.Text = "Requested on: " + Helpers.iOSUtils.GetDateFromUnixTimeMilliseconds(transferRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
                         this.RequestedServiceItemDataUILabel.Text = "From: " + transferRequest.PickUpAddress + "\n" + "To: " + transferRequest.DestinationAddress;                        
                         break;
                     }
@@ -86,7 +86,7 @@ namespace Hotel.iOS
                         this.RequestedServiceItemInProgressButton.Hidden = true;//TODO:think this through
                         this.RequestedServiceItemTypeTitleUILabel.Text = "Meal Request";
                         this.RequestedServiceItemStatusUILabel.Text = "Status: " + mealRequest.Status.GetDisplayText();
-                        this.RequestedServiceItemRequestedOnUILAbel.Text = "Requested on: " + Helpers.Utils.GetDateFromUnixTimeMilliseconds(mealRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
+                        this.RequestedServiceItemRequestedOnUILAbel.Text = "Requested on: " + Helpers.iOSUtils.GetDateFromUnixTimeMilliseconds(mealRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
                         this.RequestedServiceItemDataUILabel.Text = mealRequest.HaveOnRestaurant ? "On the Restaurant" : "On the Room";                        
                         break;
                     }
@@ -100,7 +100,7 @@ namespace Hotel.iOS
                         this.RequestedServiceItemInProgressButton.Hidden = true;//TODO:think this through
                         this.RequestedServiceItemTypeTitleUILabel.Text = "Sunbed Request";
                         this.RequestedServiceItemStatusUILabel.Text = "Status: " + sunbedRequest.Status.GetDisplayText();
-                        this.RequestedServiceItemRequestedOnUILAbel.Text = "Requested on: " + Helpers.Utils.GetDateFromUnixTimeMilliseconds(sunbedRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
+                        this.RequestedServiceItemRequestedOnUILAbel.Text = "Requested on: " + Helpers.iOSUtils.GetDateFromUnixTimeMilliseconds(sunbedRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
                         this.RequestedServiceItemDataUILabel.Text = sunbedRequest.ActionData;                        
                         break;
                     }
@@ -114,7 +114,7 @@ namespace Hotel.iOS
                         this.RequestedServiceItemInProgressButton.Hidden = true;//TODO:think this through
                         this.RequestedServiceItemTypeTitleUILabel.Text = "Shop Request";
                         this.RequestedServiceItemStatusUILabel.Text = "Status: " + hotelShopRequest.Status.GetDisplayText();
-                        this.RequestedServiceItemRequestedOnUILAbel.Text = "Requested on: " + Helpers.Utils.GetDateFromUnixTimeMilliseconds(hotelShopRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
+                        this.RequestedServiceItemRequestedOnUILAbel.Text = "Requested on: " + Helpers.iOSUtils.GetDateFromUnixTimeMilliseconds(hotelShopRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
                         this.RequestedServiceItemDataUILabel.Text = hotelShopRequest.ActionData;                        
                         break;
                     }
@@ -128,7 +128,7 @@ namespace Hotel.iOS
                         this.RequestedServiceItemInProgressButton.Hidden = true;//TODO:think this through
                         this.RequestedServiceItemTypeTitleUILabel.Text = "Early Check In Request";
                         this.RequestedServiceItemStatusUILabel.Text = "Status: " + earlyCheckInRequest.Status.GetDisplayText();
-                        this.RequestedServiceItemRequestedOnUILAbel.Text = "Requested on: " + Helpers.Utils.GetDateFromUnixTimeMilliseconds(earlyCheckInRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
+                        this.RequestedServiceItemRequestedOnUILAbel.Text = "Requested on: " + Helpers.iOSUtils.GetDateFromUnixTimeMilliseconds(earlyCheckInRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
                         this.RequestedServiceItemDataUILabel.Text = earlyCheckInRequest.ActionData;
                         
                         break;
@@ -143,7 +143,7 @@ namespace Hotel.iOS
                         this.RequestedServiceItemInProgressButton.Hidden = true;//TODO:think this through
                         this.RequestedServiceItemTypeTitleUILabel.Text = "Late Check Out Request";
                         this.RequestedServiceItemStatusUILabel.Text = "Status: " + lateCheckOutRequest.Status.GetDisplayText();
-                        this.RequestedServiceItemRequestedOnUILAbel.Text = "Requested on: " + Helpers.Utils.GetDateFromUnixTimeMilliseconds(lateCheckOutRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
+                        this.RequestedServiceItemRequestedOnUILAbel.Text = "Requested on: " + Helpers.iOSUtils.GetDateFromUnixTimeMilliseconds(lateCheckOutRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
                         this.RequestedServiceItemDataUILabel.Text = lateCheckOutRequest.ActionData;
                         
                         break;
@@ -158,7 +158,7 @@ namespace Hotel.iOS
                         this.RequestedServiceItemInProgressButton.Hidden = true;//TODO:think this through
                         this.RequestedServiceItemTypeTitleUILabel.Text = "Baggage Request";
                         this.RequestedServiceItemStatusUILabel.Text = "Status: " + baggageRequest.Status.GetDisplayText();
-                        this.RequestedServiceItemRequestedOnUILAbel.Text = "Requested on: " + Helpers.Utils.GetDateFromUnixTimeMilliseconds(baggageRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
+                        this.RequestedServiceItemRequestedOnUILAbel.Text = "Requested on: " + Helpers.iOSUtils.GetDateFromUnixTimeMilliseconds(baggageRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
                         this.RequestedServiceItemDataUILabel.Text = baggageRequest.ActionData;
                         
                         break;
@@ -173,7 +173,7 @@ namespace Hotel.iOS
                         this.RequestedServiceItemInProgressButton.Hidden = true;//TODO:think this through
                         this.RequestedServiceItemTypeTitleUILabel.Text = "A/C On Demand Request";
                         this.RequestedServiceItemStatusUILabel.Text = "Status: " + acOnDemandRequest.Status.GetDisplayText();
-                        this.RequestedServiceItemRequestedOnUILAbel.Text = "Requested on: " + Helpers.Utils.GetDateFromUnixTimeMilliseconds(acOnDemandRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
+                        this.RequestedServiceItemRequestedOnUILAbel.Text = "Requested on: " + Helpers.iOSUtils.GetDateFromUnixTimeMilliseconds(acOnDemandRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
                         this.RequestedServiceItemDataUILabel.Text = acOnDemandRequest.ActionData;
                         
                         break;
@@ -188,7 +188,7 @@ namespace Hotel.iOS
                         this.RequestedServiceItemInProgressButton.Hidden = true;//TODO:think this through
                         this.RequestedServiceItemTypeTitleUILabel.Text = "Wine Coctail Request";
                         this.RequestedServiceItemStatusUILabel.Text = "Status: " + wineCoctailRequest.Status.GetDisplayText();
-                        this.RequestedServiceItemRequestedOnUILAbel.Text = "Requested on: " + Helpers.Utils.GetDateFromUnixTimeMilliseconds(wineCoctailRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
+                        this.RequestedServiceItemRequestedOnUILAbel.Text = "Requested on: " + Helpers.iOSUtils.GetDateFromUnixTimeMilliseconds(wineCoctailRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
                         this.RequestedServiceItemDataUILabel.Text = wineCoctailRequest.ActionData;
                        
                         break;
@@ -203,7 +203,7 @@ namespace Hotel.iOS
                         this.RequestedServiceItemInProgressButton.Hidden = true;//TODO:think this through
                         this.RequestedServiceItemTypeTitleUILabel.Text = "Breakfast In Bed Request";
                         this.RequestedServiceItemStatusUILabel.Text = "Status: " + breakfastInBedRequest.Status.GetDisplayText();
-                        this.RequestedServiceItemRequestedOnUILAbel.Text = "Requested on: " + Helpers.Utils.GetDateFromUnixTimeMilliseconds(breakfastInBedRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
+                        this.RequestedServiceItemRequestedOnUILAbel.Text = "Requested on: " + Helpers.iOSUtils.GetDateFromUnixTimeMilliseconds(breakfastInBedRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
                         this.RequestedServiceItemDataUILabel.Text = breakfastInBedRequest.ActionData;
                         
                         break;
@@ -218,7 +218,7 @@ namespace Hotel.iOS
                         this.RequestedServiceItemInProgressButton.Hidden = true;//TODO:think this through
                         this.RequestedServiceItemTypeTitleUILabel.Text = "Do Not Disturb Request";
                         this.RequestedServiceItemStatusUILabel.Text = "Status: " + doNotDisturbRequest.Status.GetDisplayText();
-                        this.RequestedServiceItemRequestedOnUILAbel.Text = "Requested on: " + Helpers.Utils.GetDateFromUnixTimeMilliseconds(doNotDisturbRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
+                        this.RequestedServiceItemRequestedOnUILAbel.Text = "Requested on: " + Helpers.iOSUtils.GetDateFromUnixTimeMilliseconds(doNotDisturbRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
                         this.RequestedServiceItemDataUILabel.Text = doNotDisturbRequest.ActionData;
                         
                         break;
@@ -233,7 +233,7 @@ namespace Hotel.iOS
                         this.RequestedServiceItemInProgressButton.Hidden = true;//TODO:think this through
                         this.RequestedServiceItemTypeTitleUILabel.Text = "Amenities Request";
                         this.RequestedServiceItemStatusUILabel.Text = "Status: " + amenitiesRequest.Status.GetDisplayText();
-                        this.RequestedServiceItemRequestedOnUILAbel.Text = "Requested on: " + Helpers.Utils.GetDateFromUnixTimeMilliseconds(amenitiesRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
+                        this.RequestedServiceItemRequestedOnUILAbel.Text = "Requested on: " + Helpers.iOSUtils.GetDateFromUnixTimeMilliseconds(amenitiesRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
                         this.RequestedServiceItemDataUILabel.Text = amenitiesRequest.ActionData;
                         
                         break;

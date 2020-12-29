@@ -203,7 +203,7 @@ namespace Hotel.iOS
         private async Task<bool> ValidOrder()
         {
             this.GetMenuCTS = new CancellationTokenSource();
-            var jsonResult = await Helpers.Utils.GetJson(Urls.GetMealMenuUrl(), this.GetMenuCTS.Token, null);
+            var jsonResult = await Helpers.iOSUtils.GetJson(Urls.GetMealMenuUrl(), this.GetMenuCTS.Token, null);
 
             try
             {
@@ -562,7 +562,7 @@ namespace Hotel.iOS
                 headers.Add("FirebaseUserToken", firebaseUserToken);
 
 
-                await Helpers.Utils.GetJson(Urls.GetMealRequestNotificationToPartnerUrl(key), CancellationToken.None,headers);
+                await Helpers.iOSUtils.GetJson(Urls.GetMealRequestNotificationToPartnerUrl(key), CancellationToken.None,headers);
             }
             catch (Exception ex)
             {
@@ -653,7 +653,7 @@ namespace Hotel.iOS
 
                             string updateBasicServiceStatusURL = Urls.GetMealRequestStatusUpdateUrl(this.MealRequest.Key, ((int)Enums.MealRequestStatus.UserCanceled).ToString(), (UIApplication.SharedApplication.Delegate as AppDelegate)?.InstallationId);
 
-                            await Helpers.Utils.GetJson(updateBasicServiceStatusURL, CancellationToken.None, headers);
+                            await Helpers.iOSUtils.GetJson(updateBasicServiceStatusURL, CancellationToken.None, headers);
 
                         }));
                     }

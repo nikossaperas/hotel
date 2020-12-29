@@ -11,7 +11,7 @@ using Xamarin.Essentials;
 
 namespace Hotel.iOS.Helpers
 {
-    public static class Utils
+    public static class iOSUtils
     {
         public static async Task<string> GetJson(string url, CancellationToken cancellationToken, Dictionary<string, string> headers = null, int minutesTimeout = 5)
         {

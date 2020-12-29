@@ -680,7 +680,7 @@ namespace Hotel.iOS
 
 		private string FormatCreditCardNumber(string input)
 		{
-			var result = iOS.Helpers.Utils.RemoveSpecialCharactersFromString(input).Replace(" ", "");
+			var result = iOS.Helpers.iOSUtils.RemoveSpecialCharactersFromString(input).Replace(" ", "");
 
 			switch (result.Length)
 			{
@@ -721,7 +721,7 @@ namespace Hotel.iOS
 
 		private string FormatExpirationMonthYear(string input)
 		{
-			var result = iOS.Helpers.Utils.RemoveSpecialCharactersFromString(input).Replace("/", "");
+			var result = iOS.Helpers.iOSUtils.RemoveSpecialCharactersFromString(input).Replace("/", "");
 			
 			switch (result.Length)
 			{
@@ -746,7 +746,7 @@ namespace Hotel.iOS
 
 		private string FormatCVV(string input)
 		{
-			var result = iOS.Helpers.Utils.RemoveSpecialCharactersFromString(input);
+			var result = iOS.Helpers.iOSUtils.RemoveSpecialCharactersFromString(input);
 
 			if (result.Length > 3)
 				result = result.Substring(0, 3);
@@ -795,7 +795,7 @@ namespace Hotel.iOS
 
 				var installationId = (await AppCenter.GetInstallIdAsync()).ToString();
 
-				var jsonResult = await iOS.Helpers.Utils.GetJson(Urls.GetSubmitPaymentUrl(RequestKey, RequestType, installationId, paymentId), (new CancellationTokenSource()).Token, headers);
+				var jsonResult = await iOS.Helpers.iOSUtils.GetJson(Urls.GetSubmitPaymentUrl(RequestKey, RequestType, installationId, paymentId), (new CancellationTokenSource()).Token, headers);
 				if (string.IsNullOrWhiteSpace(jsonResult))
 					return false;
 

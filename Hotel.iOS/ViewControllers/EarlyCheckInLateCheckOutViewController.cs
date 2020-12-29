@@ -20,19 +20,19 @@ namespace Hotel.iOS
 
         public override void InitializeServiceControlls()
         {
-            this.EarlyCheckInLateCheckOutUIDatePicker.MinimumDate = NSDateExtensions.ToNSDate(Utils.GetCurrentLocalDateTime().AddDays(-1));
-            this.EarlyCheckInLateCheckOutUIDatePicker.MaximumDate = NSDateExtensions.ToNSDate(Utils.GetCurrentLocalDateTime().AddDays(1));
-            this.EarlyCheckInLateCheckOutUIDatePicker.SetDate(NSDateExtensions.ToNSDate(Utils.GetCurrentLocalDateTime().Date.AddHours(9)), false);
+            this.EarlyCheckInLateCheckOutUIDatePicker.MinimumDate = NSDateExtensions.ToNSDate(iOSUtils.GetCurrentLocalDateTime().AddDays(-1));
+            this.EarlyCheckInLateCheckOutUIDatePicker.MaximumDate = NSDateExtensions.ToNSDate(iOSUtils.GetCurrentLocalDateTime().AddDays(1));
+            this.EarlyCheckInLateCheckOutUIDatePicker.SetDate(NSDateExtensions.ToNSDate(iOSUtils.GetCurrentLocalDateTime().Date.AddHours(9)), false);
         }
 
         public override string GetActionData()
         {
-            return (Utils.UTCDateTimeToLocal((DateTime)this.EarlyCheckInLateCheckOutUIDatePicker.Date).ToString("HH:mm"));
+            return (iOSUtils.UTCDateTimeToLocal((DateTime)this.EarlyCheckInLateCheckOutUIDatePicker.Date).ToString("HH:mm"));
         }
 
         public override void ResetServiceViewController()
         {
-            this.EarlyCheckInLateCheckOutUIDatePicker.SetDate(NSDateExtensions.ToNSDate(Utils.GetCurrentLocalDateTime().Date.AddHours(9)), false);
+            this.EarlyCheckInLateCheckOutUIDatePicker.SetDate(NSDateExtensions.ToNSDate(iOSUtils.GetCurrentLocalDateTime().Date.AddHours(9)), false);
         }
 
         public EarlyCheckInLateCheckOutViewController(IntPtr handle) : base(handle)

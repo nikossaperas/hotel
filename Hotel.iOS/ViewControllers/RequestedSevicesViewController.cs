@@ -149,7 +149,7 @@ namespace Hotel.iOS
 
                 if (this.RequestedServices.Any())
                 {
-                    this.RequestedServices = this.RequestedServices.OrderByDescending(x => Helpers.Utils.GetDateFromUnixTimeMilliseconds(x.RequestTime)).ToList();
+                    this.RequestedServices = this.RequestedServices.OrderByDescending(x => Helpers.iOSUtils.GetDateFromUnixTimeMilliseconds(x.RequestTime)).ToList();
 
                     this.RequestedServiceItemsUILabel.Hidden = true;
                     this.RequestedServiceItemsUILabel.Text = string.Empty;

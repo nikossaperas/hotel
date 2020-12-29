@@ -19,19 +19,19 @@ namespace Hotel.iOS
 
         public override void InitializeServiceControlls()
         {
-            this.DoNotDisturbUIDatePicker.MinimumDate = NSDateExtensions.ToNSDate(Utils.GetCurrentLocalDateTime().AddDays(-1));
-            this.DoNotDisturbUIDatePicker.MaximumDate = NSDateExtensions.ToNSDate(Utils.GetCurrentLocalDateTime().AddDays(1));
-            this.DoNotDisturbUIDatePicker.SetDate(NSDateExtensions.ToNSDate(Utils.GetCurrentLocalDateTime().Date.AddHours(9)), false);
+            this.DoNotDisturbUIDatePicker.MinimumDate = NSDateExtensions.ToNSDate(iOSUtils.GetCurrentLocalDateTime().AddDays(-1));
+            this.DoNotDisturbUIDatePicker.MaximumDate = NSDateExtensions.ToNSDate(iOSUtils.GetCurrentLocalDateTime().AddDays(1));
+            this.DoNotDisturbUIDatePicker.SetDate(NSDateExtensions.ToNSDate(iOSUtils.GetCurrentLocalDateTime().Date.AddHours(9)), false);
         }
 
         public override void ResetServiceViewController()
         {
-            this.DoNotDisturbUIDatePicker.SetDate(NSDateExtensions.ToNSDate(Utils.GetCurrentLocalDateTime().Date.AddHours(9)), false);
+            this.DoNotDisturbUIDatePicker.SetDate(NSDateExtensions.ToNSDate(iOSUtils.GetCurrentLocalDateTime().Date.AddHours(9)), false);
         }
 
         public override string GetActionData()
         {
-            return (Utils.UTCDateTimeToLocal((DateTime)this.DoNotDisturbUIDatePicker.Date).ToString("HH:mm"));
+            return (iOSUtils.UTCDateTimeToLocal((DateTime)this.DoNotDisturbUIDatePicker.Date).ToString("HH:mm"));
         }
     }
 }

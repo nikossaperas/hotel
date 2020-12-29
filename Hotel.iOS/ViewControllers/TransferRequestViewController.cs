@@ -247,7 +247,7 @@ namespace Hotel.iOS
 
                             string updateBasicServiceStatusURL = Urls.GetMealRequestStatusUpdateUrl(this.TransferRequest.Key, ((int)Enums.TransferRequestStatus.UserCanceled).ToString(), "NaN");
 
-                            await Helpers.Utils.GetJson(updateBasicServiceStatusURL, CancellationToken.None, headers);
+                            await Helpers.iOSUtils.GetJson(updateBasicServiceStatusURL, CancellationToken.None, headers);
 
                         }));
                     }

@@ -22,7 +22,7 @@ namespace Hotel.iOS.Factories
 				PickUpLng = pickup.Longitude.ToString(),
 				DestinationLat = destination.Latitude.ToString(),
 				DestinationLng = destination.Longitude.ToString(),
-				RequestTime = Utils.GetCurrentUnixTimeInMilliseconds(),
+				RequestTime = iOSUtils.GetCurrentUnixTimeInMilliseconds(),
 				ScheduleTime = scheduleTime != null ? ((DateTime)scheduleTime).ToString("dd/MM/yyyy hh:mm:ss") : string.Empty,
 				ClientLocation = string.Empty,
 				DriverLocation = string.Empty,

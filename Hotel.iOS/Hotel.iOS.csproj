@@ -101,7 +101,7 @@
     <Compile Include="ViewControllers\SplashViewController.designer.cs">
       <DependentUpon>SplashViewController.cs</DependentUpon>
     </Compile>
-    <Compile Include="Helpers\Utils.cs" />
+    <Compile Include="Helpers\iOSUtils.cs" />
     <Compile Include="ViewControllers\AbstractViewController.cs" />
     <Compile Include="ViewControllers\AbstractViewController.designer.cs">
       <DependentUpon>AbstractViewController.cs</DependentUpon>
