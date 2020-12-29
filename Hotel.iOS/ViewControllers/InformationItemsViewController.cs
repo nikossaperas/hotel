@@ -56,7 +56,7 @@ namespace Hotel.iOS
 	        Task.Run(async () =>
 	        {
 		        this.GetInformationItemsCTS = new CancellationTokenSource();
-		        var jsonResult = await Helpers.iOSUtils.GetJson(Urls.GetInfosUrl(this.Option.ToString()), this.GetInformationItemsCTS.Token, null);
+		        var jsonResult = await iOSUtils.GetJson(Urls.GetInfosUrl(this.Option.ToString()), this.GetInformationItemsCTS.Token, null);
 
 		        try
 		        {

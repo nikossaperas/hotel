@@ -89,7 +89,6 @@
     <Compile Include="Models\GoogleMapModels.cs" />
     <Compile Include="Models\Notification.cs" />
     <Compile Include="Models\TransferRequestInProgressLocationModel.cs" />
-    <Compile Include="Models\VerifyReservationMail.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <InterfaceDefinition Include="Resources\LaunchScreen.xib" />
     <InterfaceDefinition Include="LaunchScreen.storyboard" />
