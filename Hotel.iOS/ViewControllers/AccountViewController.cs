@@ -49,13 +49,13 @@ namespace Hotel.iOS
         {
             base.ViewDidLoad();
             Initialize();
-        }
+        }       
 
         public override void ViewWillAppear(bool animated)
         {
             base.ViewWillAppear(animated);
             BindSubscriptions();
-        }
+        }        
 
         public override void ViewDidDisappear(bool animated)
         {
@@ -422,8 +422,8 @@ namespace Hotel.iOS
                 var val = (NSValue)notification.UserInfo.ValueForKey(UIKeyboard.FrameEndUserInfoKey);
                 CGRect r = val.CGRectValue;
 
-                // Verify that Reservation TextField opened the keyboard 
-                if (!this.VerifyReservationTextField.IsFirstResponder)
+                // Verify that Reservation TextField opened the keyboard or the keyboard is alerady up 
+                if (!this.VerifyReservationTextField.IsFirstResponder || KeyboardMoveViewUp)
                     return;
 
                 // Bottom of the controller = initial position + height + offset      
@@ -453,7 +453,11 @@ namespace Hotel.iOS
         {
             try
             {
-                if (KeyboardMoveViewUp) { ScrollTheView(false); }
+                if (KeyboardMoveViewUp)
+                {
+                    KeyboardMoveViewUp = false;
+                    ScrollTheView(false);
+                }
             }
             catch(Exception ex)
             {
@@ -461,7 +465,7 @@ namespace Hotel.iOS
             }           
         }
 
-        public void ScrollTheView(bool move)
+        public void ScrollTheView(bool moveUp)
         {
             // scroll the view up or down
             UIView.BeginAnimations(string.Empty, System.IntPtr.Zero);
@@ -469,7 +473,7 @@ namespace Hotel.iOS
 
             CGRect frame = View.Frame;
 
-            if (move)
+            if (moveUp)
             {
                 frame.Y -= KeyboardScrollAmount;
             }
