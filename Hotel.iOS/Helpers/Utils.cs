@@ -108,16 +108,49 @@ namespace Hotel.iOS.Helpers
 
         public static DateTime GetCurrentLocalDateTime()
         {
-            var gmtTime = ((new DateTimeOffset(DateTime.UtcNow)).ToUniversalTime().DateTime);
-            var greeceTime = gmtTime.AddHours(3);
+            DateTime greeceTime;
+            try
+            {
+                TimeZoneInfo tzi = GetGreeceTimeZoneInfo();
+                greeceTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, tzi); // convert from utc to local
+
+                return greeceTime;
+            }
+            catch (Exception ex)
+            {
+                Crashes.TrackError(ex);
+
+                DateTime gmtTime = ((new DateTimeOffset(DateTime.UtcNow)).ToUniversalTime().DateTime);
+                greeceTime = gmtTime.AddHours(3);
+            }
 
             return greeceTime;
         }
 
+        public static TimeZoneInfo GetGreeceTimeZoneInfo()
+        {
+            return TimeZoneInfo.FindSystemTimeZoneById("Europe/Athens");
+        }
+
         public static DateTime UTCDateTimeToLocal(DateTime utcDateTime)
-        {            
-            var greeceTime = utcDateTime.AddHours(3);
-            return greeceTime;
+        {
+            DateTime greeceTime;
+            try
+            {
+                TimeZoneInfo tzi = GetGreeceTimeZoneInfo();
+                greeceTime = TimeZoneInfo.ConvertTimeFromUtc(utcDateTime, tzi); // convert from utc to local
+
+                return greeceTime;
+            }
+            catch (Exception ex)
+            {
+                Crashes.TrackError(ex);
+
+                DateTime gmtTime = ((new DateTimeOffset(utcDateTime)).ToUniversalTime().DateTime);
+                greeceTime = gmtTime.AddHours(3);
+            }
+
+            return greeceTime;            
         }
 
         public static long GetCurrentUnixTimeInMilliseconds()
@@ -127,7 +160,22 @@ namespace Hotel.iOS.Helpers
 
         public static DateTime GetDateFromUnixTimeMilliseconds(long requestTimeinUnixMilliseconds)
         {
-            return (new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddMilliseconds(requestTimeinUnixMilliseconds).ToUniversalTime().AddHours(3));
+            DateTime dateInUTC = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddMilliseconds(requestTimeinUnixMilliseconds).ToUniversalTime();
+            DateTime localTime;
+            try
+            {
+                TimeZoneInfo tzi = GetGreeceTimeZoneInfo();
+                localTime = TimeZoneInfo.ConvertTimeFromUtc(dateInUTC, tzi); // convert from utc to local
+
+                return localTime;
+            }
+            catch (Exception ex)
+            {
+                Crashes.TrackError(ex);
+
+                DateTime gmtTime = ((new DateTimeOffset(dateInUTC)).ToUniversalTime().DateTime);
+                return gmtTime.AddHours(3);
+            }
         }
 
         public static string RemoveSpecialCharactersFromString(string input)
