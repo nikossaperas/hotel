@@ -2131,7 +2131,7 @@
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="88" sectionHeaderHeight="1" sectionFooterHeight="1" translatesAutoresizingMaskIntoConstraints="NO" id="zk2-h8-383" userLabel="Events Table View">
                                 <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                <color key="separatorColor" red="0.99995630979537997" green="0.99902325868606601" blue="0.96872073411941495" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <color key="separatorColor" colorSpace="custom" customColorSpace="sRGB" red="0.1058823529" green="0.1921568627" blue="0.2784313725" alpha="1"/>
                                 <inset key="separatorInset" minX="22" minY="0.0" maxX="22" maxY="0.0"/>
                                 <color key="sectionIndexBackgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <prototypes>
@@ -2155,7 +2155,7 @@
                                                         <constraint firstAttribute="height" relation="greaterThanOrEqual" id="mjS-CN-LrX"/>
                                                     </constraints>
                                                     <fontDescription key="fontDescription" name="Laila-Light" family="Laila Light" pointSize="17"/>
-                                                    <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <color key="textColor" colorSpace="custom" customColorSpace="sRGB" red="0.1058823529" green="0.1921568627" blue="0.2784313725" alpha="1"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                             </subviews>
@@ -2168,7 +2168,7 @@
                                                 <constraint firstItem="A7e-sy-7Kp" firstAttribute="trailing" secondItem="GMZ-PS-1Vl" secondAttribute="trailing" constant="-11" id="p5Z-EY-n7S"/>
                                             </constraints>
                                         </tableViewCellContentView>
-                                        <color key="backgroundColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <color key="backgroundColor" colorSpace="custom" customColorSpace="sRGB" red="0.99995630979538" green="0.999023258686066" blue="0.968720734119415" alpha="1"/>
                                         <connections>
                                             <outlet property="EventTitleUILabel" destination="A7e-sy-7Kp" id="name-outlet-A7e-sy-7Kp"/>
                                             <outlet property="EventUIImageView" destination="hEn-kW-1bu" id="name-outlet-hEn-kW-1bu"/>
@@ -2178,10 +2178,10 @@
                             </tableView>
                             <activityIndicatorView hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="whiteLarge" translatesAutoresizingMaskIntoConstraints="NO" id="oKG-X7-fTs">
                                 <rect key="frame" x="169" y="387.5" width="37" height="37"/>
-                                <color key="color" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <color key="color" colorSpace="custom" customColorSpace="sRGB" red="0.1058823529" green="0.1921568627" blue="0.2784313725" alpha="1"/>
                             </activityIndicatorView>
                         </subviews>
-                        <color key="backgroundColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <color key="backgroundColor" colorSpace="custom" customColorSpace="sRGB" red="0.99995630979538" green="0.999023258686066" blue="0.968720734119415" alpha="1"/>
                         <constraints>
                             <constraint firstItem="zk2-h8-383" firstAttribute="centerY" secondItem="27566" secondAttribute="centerY" id="0rb-5J-SrI"/>
                             <constraint firstItem="zk2-h8-383" firstAttribute="centerX" secondItem="27566" secondAttribute="centerX" id="8nY-Mr-iEg"/>
@@ -2606,7 +2606,7 @@
                         <subviews>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" bounces="NO" showsHorizontalScrollIndicator="NO" bouncesZoom="NO" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" sectionFooterHeight="1" translatesAutoresizingMaskIntoConstraints="NO" id="flO-Rt-fHP">
                                 <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
-                                <color key="backgroundColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <color key="backgroundColor" colorSpace="custom" customColorSpace="sRGB" red="0.99995630979538" green="0.999023258686066" blue="0.968720734119415" alpha="1"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="ThingsToDoItemUITableViewCell" id="nXw-Em-U6c" customClass="ThingsToDoItemUITableViewCell">
                                         <rect key="frame" x="0.0" y="28" width="375" height="105"/>
@@ -2621,7 +2621,7 @@
                                                         <constraint firstAttribute="height" constant="22" id="9Zu-Kk-PH6"/>
                                                     </constraints>
                                                     <fontDescription key="fontDescription" name="Laila-SemiBold" family="Laila SemiBold" pointSize="17"/>
-                                                    <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <color key="textColor" colorSpace="custom" customColorSpace="sRGB" red="0.1058823529" green="0.1921568627" blue="0.2784313725" alpha="1"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                                 <label opaque="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="RYk-Kl-gyg" userLabel="ThingsToDoItemUILabel">
@@ -2633,17 +2633,17 @@
                                                         <constraint firstAttribute="height" relation="greaterThanOrEqual" id="2jm-LM-RhG"/>
                                                     </constraints>
                                                     <fontDescription key="fontDescription" name="Laila-Light" family="Laila Light" pointSize="17"/>
-                                                    <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <color key="textColor" colorSpace="custom" customColorSpace="sRGB" red="0.1058823529" green="0.1921568627" blue="0.2784313725" alpha="1"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                                 <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" bounces="NO" scrollEnabled="NO" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" editable="NO" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="gou-6I-bZH">
                                                     <rect key="frame" x="11" y="50" width="353" height="33"/>
-                                                    <color key="backgroundColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                    <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <color key="backgroundColor" colorSpace="custom" customColorSpace="sRGB" red="0.99995630979538" green="0.999023258686066" blue="0.968720734119415" alpha="1"/>
+                                                    <color key="tintColor" colorSpace="custom" customColorSpace="sRGB" red="0.1058823529" green="0.1921568627" blue="0.2784313725" alpha="1"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" relation="lessThanOrEqual" constant="33" id="TVC-pR-2gB"/>
                                                     </constraints>
-                                                    <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <color key="textColor" colorSpace="custom" customColorSpace="sRGB" red="0.1058823529" green="0.1921568627" blue="0.2784313725" alpha="1"/>
                                                     <fontDescription key="fontDescription" name="Laila-SemiBold" family="Laila SemiBold" pointSize="17"/>
                                                     <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
                                                 </textView>
@@ -2661,7 +2661,7 @@
                                                 <constraint firstItem="gou-6I-bZH" firstAttribute="leading" secondItem="4JZ-SH-bUo" secondAttribute="leading" constant="11" id="tuT-hr-AOM"/>
                                             </constraints>
                                         </tableViewCellContentView>
-                                        <color key="backgroundColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <color key="backgroundColor" colorSpace="custom" customColorSpace="sRGB" red="0.99995630979538" green="0.999023258686066" blue="0.968720734119415" alpha="1"/>
                                         <connections>
                                             <outlet property="MoreLinkUITextView" destination="gou-6I-bZH" id="name-outlet-gou-6I-bZH"/>
                                             <outlet property="ThingsToDoItemTitleUILabel" destination="we3-p0-2e9" id="name-outlet-we3-p0-2e9"/>
@@ -2681,7 +2681,7 @@
                                                         <constraint firstAttribute="height" constant="22" id="pRg-pX-e0n"/>
                                                     </constraints>
                                                     <fontDescription key="fontDescription" name="Laila-SemiBold" family="Laila SemiBold" pointSize="17"/>
-                                                    <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <color key="textColor" colorSpace="custom" customColorSpace="sRGB" red="0.1058823529" green="0.1921568627" blue="0.2784313725" alpha="1"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MQ4-Tk-GC6" userLabel="ThingsToDoItemSimpleUILabel">
@@ -2690,7 +2690,7 @@
                                                         <constraint firstAttribute="height" relation="greaterThanOrEqual" id="rZs-pQ-lil"/>
                                                     </constraints>
                                                     <fontDescription key="fontDescription" name="Laila-Light" family="Laila Light" pointSize="17"/>
-                                                    <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <color key="textColor" colorSpace="custom" customColorSpace="sRGB" red="0.1058823529" green="0.1921568627" blue="0.2784313725" alpha="1"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                             </subviews>
@@ -2704,7 +2704,7 @@
                                                 <constraint firstItem="u0Y-X7-jDk" firstAttribute="top" secondItem="Fdw-Rl-i5h" secondAttribute="top" constant="22" id="y1h-La-H9s"/>
                                             </constraints>
                                         </tableViewCellContentView>
-                                        <color key="backgroundColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <color key="backgroundColor" colorSpace="custom" customColorSpace="sRGB" red="0.99995630979538" green="0.999023258686066" blue="0.968720734119415" alpha="1"/>
                                         <connections>
                                             <outlet property="ThingsToDoItemSimpleTitleUILabel" destination="u0Y-X7-jDk" id="name-outlet-u0Y-X7-jDk"/>
                                             <outlet property="ThingsToDoItemSimpleUILabel" destination="MQ4-Tk-GC6" id="name-outlet-MQ4-Tk-GC6"/>
@@ -2713,7 +2713,7 @@
                                 </prototypes>
                             </tableView>
                         </subviews>
-                        <color key="backgroundColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <color key="backgroundColor" colorSpace="custom" customColorSpace="sRGB" red="0.99995630979538" green="0.999023258686066" blue="0.968720734119415" alpha="1"/>
                         <constraints>
                             <constraint firstItem="flO-Rt-fHP" firstAttribute="centerX" secondItem="31406" secondAttribute="centerX" id="DJx-60-QmY"/>
                             <constraint firstItem="flO-Rt-fHP" firstAttribute="centerY" secondItem="31406" secondAttribute="centerY" id="GkR-gV-6ba"/>
@@ -4890,20 +4890,20 @@
         <image name="Map" width="32" height="32"/>
         <image name="MealRequest" width="409.6" height="409.6"/>
         <image name="Minus" width="512" height="512"/>
-        <image name="Museums" width="1670" height="1007"/>
+        <image name="Museums" width="556.6667" height="335.6667"/>
         <image name="Navigation" width="409.6" height="409.6"/>
         <image name="Phone" width="371.9474" height="371.9474"/>
         <image name="Plus" width="512" height="512"/>
         <image name="QRCode" width="409.6" height="409.6"/>
-        <image name="Restaurants" width="1670" height="1077"/>
+        <image name="Restaurants" width="556.6667" height="359"/>
         <image name="RightArrow" width="192.8" height="192.8"/>
         <image name="Search" width="409.6" height="409.6"/>
         <image name="Services" width="25" height="25"/>
-        <image name="Souvenirs" width="1670" height="1118"/>
+        <image name="Souvenirs" width="556.6667" height="372.6667"/>
         <image name="SplashLogo" width="409.6" height="409.6"/>
         <image name="Sunbed" width="409.6" height="409.6"/>
         <image name="ThingsToDo" width="32" height="32"/>
         <image name="TransferRequest" width="409.6" height="409.6"/>
-        <image name="Transportation" width="1670" height="1114"/>
+        <image name="Transportation" width="556.6667" height="371.3333"/>
     </resources>
 </document>

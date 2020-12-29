@@ -120,6 +120,15 @@ namespace Hotel.iOS.Helpers
             return attributedString;
         }
 
+        public static NSAttributedString GetHTMLHyperLinkDarkAttributedText(string text, string url)
+        {
+            var attributedString = new NSMutableAttributedString(text);
+            var stringAttributes = new UIStringAttributes { Link = new NSUrl(url), Font = UIFont.FromName("Laila SemiBold", 17), ForegroundColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(27f, 49f, 71f)), ParagraphStyle = new NSMutableParagraphStyle() { Alignment = UITextAlignment.Left } };
+            attributedString.AddAttributes(stringAttributes.Dictionary, new NSRange(0, attributedString.Length));
+
+            return attributedString;
+        }
+
         public static bool IsViewConstrollerVisible(UIViewController viewController)
         {            
            return viewController.IsViewLoaded && (viewController.View.Window != null);
