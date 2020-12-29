@@ -763,7 +763,7 @@ namespace Hotel.iOS
 				var pms = new PaymentMethodService();
 				var paymentMethodCreateOptions = new PaymentMethodCreateOptions
 				{
-					Card = new PaymentMethodCardCreateOptions
+					Card = new PaymentMethodCardOptions
 					{
 						Number = cardNumber.Replace(" ", "").Trim(),
 						Cvc = cardCVV.Trim(),
