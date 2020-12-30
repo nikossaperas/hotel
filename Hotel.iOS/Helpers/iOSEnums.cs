@@ -19,7 +19,7 @@
 			AmenitiesViewController,
 			MykonosPopoverMenuViewController,
 			ReservationViewController,
-			AccountViewController,
+			VerifyReservationViewController,
 			RequestedSevicesViewController,
 			ServicesViewController,
 			PaymentViewController,

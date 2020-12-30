@@ -335,10 +335,6 @@
     <Compile Include="ViewControllers\BaggageRequestViewController.designer.cs">
       <DependentUpon>BaggageRequestViewController.cs</DependentUpon>
     </Compile>
-    <Compile Include="ViewControllers\AccountViewController.cs" />
-    <Compile Include="ViewControllers\AccountViewController.designer.cs">
-      <DependentUpon>AccountViewController.cs</DependentUpon>
-    </Compile>
     <Compile Include="ViewControllers\RequestedSevicesViewController.cs" />
     <Compile Include="ViewControllers\RequestedSevicesViewController.designer.cs">
       <DependentUpon>RequestedSevicesViewController.cs</DependentUpon>
@@ -361,6 +357,10 @@
     <Compile Include="Factories\TransferRequestModelsFactory.cs" />
     <Compile Include="Factories\MealRequestModelsFactory.cs" />
     <BundleResource Include="GoogleService-Info.plist" />
+    <Compile Include="ViewControllers\VerifyReservationViewController.cs" />
+    <Compile Include="ViewControllers\VerifyReservationViewController.designer.cs">
+      <DependentUpon>VerifyReservationViewController.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">

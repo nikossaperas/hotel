@@ -1,4 +1,4 @@
-﻿// WARNING
+// WARNING
 //
 // This file has been generated automatically by Visual Studio from the outlets and
 // actions declared in your storyboard file.
@@ -11,8 +11,8 @@ using UIKit;
 
 namespace Hotel.iOS
 {
-    [Register ("AccountViewController")]
-    partial class AccountViewController
+    [Register ("VerifyReservationViewController")]
+    partial class VerifyReservationViewController
     {
         [Outlet]
         [GeneratedCode ("iOS Designer", "1.0")]

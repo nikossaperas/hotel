@@ -146,7 +146,7 @@ namespace Hotel.iOS
                 if (currentController == null)
                     return;
 
-                if (currentController is AccountViewController)
+                if (currentController is VerifyReservationViewController)
                 {
                     this.CurrentControllerIndex = (int)iOSEnums.Account.VerifyReservation;
                 }
@@ -177,7 +177,7 @@ namespace Hotel.iOS
         {
             if (index == (int)iOSEnums.Account.VerifyReservation)
             {
-                var accountViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.AccountViewController.ToString()) as IAccountViewController;
+                var accountViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.VerifyReservationViewController.ToString()) as IAccountViewController;
                 accountViewController.AccountItem = Enum.GetValues(typeof(iOSEnums.Account)).Cast<iOSEnums.Account>().ToList().ElementAt(index);
                 return accountViewController as UIViewController;
             }

@@ -4304,7 +4304,7 @@
         <!--Account View Controller-->
         <scene sceneID="62360">
             <objects>
-                <viewController storyboardIdentifier="AccountViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="62361" customClass="AccountViewController" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="VerifyReservationViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="62361" customClass="VerifyReservationViewController" sceneMemberID="viewController">
                     <layoutGuides>
                         <viewControllerLayoutGuide type="top" id="62358"/>
                         <viewControllerLayoutGuide type="bottom" id="62359"/>
@@ -4471,12 +4471,12 @@
                     </view>
                     <connections>
                         <outlet property="AccountElementsUIView" destination="62400" id="name-outlet-62400"/>
-                        <outlet property="AccountUILabel" destination="62398" id="name-outlet-62398"/>
                         <outlet property="LogOutUIButton" destination="Yqo-L7-o82" id="name-outlet-Yqo-L7-o82"/>
                         <outlet property="QRCodeUIButton" destination="62406" id="name-outlet-62406"/>
                         <outlet property="ReservationFormUIActivityIndicator" destination="62416" id="name-outlet-62416"/>
                         <outlet property="VerifyReservationTextField" destination="62403" id="name-outlet-62403"/>
                         <outlet property="VerifyReservationUIButton" destination="62414" id="name-outlet-62414"/>
+                        <outlet property="AccountUILabel" destination="62398" id="name-outlet-62398"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="62363" userLabel="First Responder" sceneMemberID="firstResponder"/>

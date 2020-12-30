@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Net;
 using System.Reactive.Concurrency;
@@ -19,13 +19,13 @@ using Framework.Helpers;
 
 namespace Hotel.iOS
 {
-    public partial class AccountViewController : UIViewController, IAccountViewController
+    public partial class VerifyReservationViewController : UIViewController, IAccountViewController
     {
         private IDisposable _submitReservationClickObservable;
         private IDisposable _qrCodeScanClickObservable;
         private IDisposable _logOutClickObservable;
         private CancellationTokenSource _submitReservationCts;
-        private Task _submitReservationTask; 
+        private Task _submitReservationTask;
 
         //Keyboard Required properties
         //http://www.gooorack.com/2013/08/28/xamarin-moving-the-view-on-keyboard-show/
@@ -39,9 +39,9 @@ namespace Hotel.iOS
         //Account label top = 11
         //Total = 187
 
-        public AccountViewController (IntPtr handle) : base (handle)
+        public VerifyReservationViewController(IntPtr handle) : base(handle)
         {
-        }       
+        }
 
         public iOSEnums.Account AccountItem { get; set; }
 
@@ -49,13 +49,13 @@ namespace Hotel.iOS
         {
             base.ViewDidLoad();
             Initialize();
-        }       
+        }
 
         public override void ViewWillAppear(bool animated)
         {
             base.ViewWillAppear(animated);
             BindSubscriptions();
-        }        
+        }
 
         public override void ViewDidDisappear(bool animated)
         {
@@ -113,12 +113,12 @@ namespace Hotel.iOS
 
         public void Activated()
         {
-            BindSubscriptions();            
+            BindSubscriptions();
         }
 
         public void DeActivated()
         {
-            DisposeSubscriptions();            
+            DisposeSubscriptions();
         }
 
         public void BindSubscriptions()
@@ -213,8 +213,8 @@ namespace Hotel.iOS
                .SubscribeOn(TaskPoolScheduler.Default)
                .ObserveOn(SynchronizationContext.Current)
                .Subscribe();
-            
-            this.VerifyReservationTextField.ShouldChangeCharacters += CheckTexfieldMaxLength; 
+
+            this.VerifyReservationTextField.ShouldChangeCharacters += CheckTexfieldMaxLength;
         }
 
         //https://stackoverflow.com/questions/17240655/uitextfield-max-length-in-c-sharp-with-xamarin-ios
@@ -242,7 +242,7 @@ namespace Hotel.iOS
                 + textField.Text.Substring((int)range.Location + (int)range.Length, emptySpace >= maxLength ? 0 : (maxLength - (int)range.Location - emptySpace));
                 return false;
             }
-        }       
+        }
 
         public void DisposeSubscriptions()
         {
@@ -260,7 +260,7 @@ namespace Hotel.iOS
             this._logOutClickObservable = null;
 
             this._submitReservationTask = null;
-                       
+
             this.VerifyReservationTextField.ShouldChangeCharacters -= CheckTexfieldMaxLength;
 
             //Keyboard Notifications
@@ -272,9 +272,9 @@ namespace Hotel.iOS
                 NSNotificationCenter.DefaultCenter.RemoveObserver(this.KeyboardDownObserver);
 
             this.keyboardUpObserver = null;
-            this.KeyboardDownObserver = null;           
+            this.KeyboardDownObserver = null;
         }
-       
+
         private void HandleVerifyReservationResult(bool success, string message, string reservationCode = null)
         {
             this.ReservationFormUIActivityIndicator.Hidden = true;
@@ -289,7 +289,7 @@ namespace Hotel.iOS
                 this.VerifyReservationTextField.Text = string.Empty;
                 this.VerifyReservationTextField.ResignFirstResponder();
 
-                
+
 
                 if (success)
                 {
@@ -302,7 +302,7 @@ namespace Hotel.iOS
 
                     });
 
-                    ServicesProvider.AlertProvider.Show("Thank you!");                    
+                    ServicesProvider.AlertProvider.Show("Thank you!");
                 }
                 else
                 {
@@ -315,7 +315,7 @@ namespace Hotel.iOS
 
                     });
 
-                    ServicesProvider.AlertProvider.Show("An error occured please try again.");                    
+                    ServicesProvider.AlertProvider.Show("An error occured please try again.");
                 }
             }
         }
@@ -335,7 +335,7 @@ namespace Hotel.iOS
 
             string message = default;
             bool success = default;
-            
+
             var reservationCode = VerifyReservationTextField.Text.Trim();
             this._submitReservationTask = Task.Run(async () =>
             {
@@ -360,7 +360,7 @@ namespace Hotel.iOS
 
                         _ = Task.Run(async () =>
                         {
-                            await ServicesProvider.FirebaseClient.Authorize();                            
+                            await ServicesProvider.FirebaseClient.Authorize();
                             ServicesProvider.ServicesClient.StartServices();
                         });
 
@@ -443,10 +443,10 @@ namespace Hotel.iOS
                     KeyboardMoveViewUp = false;
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 Crashes.TrackError(ex);
-            }            
+            }
         }
 
         public virtual void KeyBoardDownNotification(NSNotification notification)
@@ -459,10 +459,10 @@ namespace Hotel.iOS
                     ScrollTheView(false);
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 Crashes.TrackError(ex);
-            }           
+            }
         }
 
         public void ScrollTheView(bool moveUp)
