@@ -126,10 +126,6 @@
     <Compile Include="ViewControllers\AmenitiesViewController.designer.cs">
       <DependentUpon>AmenitiesViewController.cs</DependentUpon>
     </Compile>
-    <Compile Include="ViewControllers\ReservationViewController.cs" />
-    <Compile Include="ViewControllers\ReservationViewController.designer.cs">
-      <DependentUpon>ReservationViewController.cs</DependentUpon>
-    </Compile>
     <Compile Include="Helpers\ServicesProvider.cs" />
     <Compile Include="Helpers\FirebaseClient.cs" />
     <Compile Include="Helpers\AlertProvider.cs" />
@@ -360,6 +356,10 @@
     <Compile Include="ViewControllers\VerifyReservationViewController.cs" />
     <Compile Include="ViewControllers\VerifyReservationViewController.designer.cs">
       <DependentUpon>VerifyReservationViewController.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewControllers\AccountViewController.cs" />
+    <Compile Include="ViewControllers\AccountViewController.designer.cs">
+      <DependentUpon>AccountViewController.cs</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>

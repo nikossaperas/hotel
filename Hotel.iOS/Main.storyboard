@@ -1390,7 +1390,7 @@
         <!--ReservationViewController-->
         <scene sceneID="17907">
             <objects>
-                <viewController storyboardIdentifier="ReservationViewController" title="ReservationViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="17908" customClass="ReservationViewController" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="AccountViewController" title="AccountViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="17908" customClass="AccountViewController" sceneMemberID="viewController">
                     <layoutGuides>
                         <viewControllerLayoutGuide type="top" id="17905"/>
                         <viewControllerLayoutGuide type="bottom" id="17906"/>

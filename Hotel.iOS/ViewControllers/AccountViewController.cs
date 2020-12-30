@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UIKit;
 using System.Linq;
 using System.Collections.Generic;
@@ -10,13 +10,13 @@ using Hotel.iOS.Interfaces;
 
 namespace Hotel.iOS
 {
-    public partial class ReservationViewController : AbstractViewController
+    public partial class AccountViewController : AbstractViewController
     {
         private IDisposable _selectControllerClickObservable;
         private UIPageViewController PageViewController;
-        private int CurrentControllerIndex; 
+        private int CurrentControllerIndex;
 
-        public ReservationViewController(IntPtr handle) : base(handle)
+        public AccountViewController(IntPtr handle) : base(handle)
         {
         }
 
@@ -31,12 +31,12 @@ namespace Hotel.iOS
             base.ViewWillAppear(animated);
 
             this.NavigationController.NavigationBar.Hidden = true;
-            
-            BindSubscriptions();            
+
+            BindSubscriptions();
         }
 
         public override void Activated()
-        {            
+        {
             BindSubscriptions();
 
             foreach (var viewController in this.PageViewController?.ViewControllers)
@@ -91,7 +91,7 @@ namespace Hotel.iOS
                       this.PageViewController.SetViewControllers(new UIViewController[] { next }, UIPageViewControllerNavigationDirection.Forward, true, null);
                       this.CurrentControllerIndex = (int)iOSEnums.Account.RequestedServices;
                   }
-                  else if(newIndex == (int)iOSEnums.Account.RequestedServices)
+                  else if (newIndex == (int)iOSEnums.Account.RequestedServices)
                   {
                       var previous = ViewControllerAtIndex((int)iOSEnums.Account.VerifyReservation);
                       //show Verify Reservation
@@ -134,7 +134,7 @@ namespace Hotel.iOS
             NSLayoutConstraint.Create(this.PageViewController.View, NSLayoutAttribute.Width, NSLayoutRelation.Equal, this.PageViewConotrllerWrapper, NSLayoutAttribute.Width, 1f, 0).Active = true;
             NSLayoutConstraint.Create(this.PageViewController.View, NSLayoutAttribute.Height, NSLayoutRelation.Equal, this.PageViewConotrllerWrapper, NSLayoutAttribute.Height, 1f, 0).Active = true;
 
-            this.PageViewController.DidMoveToParentViewController(this);           
+            this.PageViewController.DidMoveToParentViewController(this);
         }
 
         private void PageViewController_DidFinishAnimating(object sender, UIPageViewFinishedAnimationEventArgs e)
@@ -153,13 +153,13 @@ namespace Hotel.iOS
                 else if (currentController is RequestedSevicesViewController)
                 {
                     this.CurrentControllerIndex = (int)iOSEnums.Account.RequestedServices;
-                }                       
+                }
 
                 var selectedSegment = this.ReservationUISegmentedControl.SelectedSegment;
-                if((int)selectedSegment != CurrentControllerIndex)
+                if ((int)selectedSegment != CurrentControllerIndex)
                 {
                     this.ReservationUISegmentedControl.SelectedSegment = CurrentControllerIndex;
-                }                
+                }
             }
         }
 
@@ -191,12 +191,12 @@ namespace Hotel.iOS
 
         private class AccountPageViewControllerDataSource : UIPageViewControllerDataSource
         {
-            private WeakReference<ReservationViewController> WeakReservationViewController { get; set; }
+            private WeakReference<AccountViewController> WeakAccountViewController { get; set; }
             private List<iOSEnums.Account> AcountItems { get; set; }
 
-            public AccountPageViewControllerDataSource(ReservationViewController reservationViewController, List<iOSEnums.Account> acountItems)
+            public AccountPageViewControllerDataSource(AccountViewController accountViewController, List<iOSEnums.Account> acountItems)
             {
-                this.WeakReservationViewController = new WeakReference<ReservationViewController>(reservationViewController);
+                this.WeakAccountViewController = new WeakReference<AccountViewController>(accountViewController);
                 this.AcountItems = acountItems;
             }
 
@@ -211,7 +211,7 @@ namespace Hotel.iOS
                 else
                 {
                     index--;
-                    if (this.WeakReservationViewController.TryGetTarget(out ReservationViewController parentViewController))
+                    if (this.WeakAccountViewController.TryGetTarget(out AccountViewController parentViewController))
                     {
                         return parentViewController.ViewControllerAtIndex(index);
                     }
@@ -231,7 +231,7 @@ namespace Hotel.iOS
                 else
                 {
                     index++;
-                    if (this.WeakReservationViewController.TryGetTarget(out ReservationViewController parentViewController))
+                    if (this.WeakAccountViewController.TryGetTarget(out AccountViewController parentViewController))
                     {
                         return parentViewController.ViewControllerAtIndex(index);
                     }

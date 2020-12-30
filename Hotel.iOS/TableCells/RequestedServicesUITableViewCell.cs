@@ -45,9 +45,9 @@ namespace Hotel.iOS
                     (obj) =>
                     {
                         var currentController = UIHelpers.GetCurrentViewController();
-                        if (currentController is ReservationViewController reservationViewController)
+                        if (currentController is AccountViewController accountViewController)
                         {                           
-                            var currentPagerViewController = reservationViewController.GetCurrentController();
+                            var currentPagerViewController = accountViewController.GetCurrentController();
                             if(currentPagerViewController is RequestedSevicesViewController requestedSevicesViewController)
                             {
                                 requestedSevicesViewController.SelectRow((int)this.Tag);

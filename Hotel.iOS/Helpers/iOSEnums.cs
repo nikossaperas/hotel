@@ -18,7 +18,7 @@
 			FullMapViewController,
 			AmenitiesViewController,
 			MykonosPopoverMenuViewController,
-			ReservationViewController,
+			AccountViewController,
 			VerifyReservationViewController,
 			RequestedSevicesViewController,
 			ServicesViewController,
