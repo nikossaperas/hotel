@@ -111,6 +111,11 @@ namespace Framework.Helpers
 			return $"{roomService}Requests";
 		}
 
+		public static string GetCollectionType(string collectionName)
+        {
+			return collectionName.TrimEnd('s');
+        }
+
 		public static string GetCollectionName(Enums.HotelServices hotelService)
 		{
 			return $"{hotelService}Requests";

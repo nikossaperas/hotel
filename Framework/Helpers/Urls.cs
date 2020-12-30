@@ -6,7 +6,7 @@ namespace Framework.Helpers
 	{
 		public static string GetBasicServiceStatusUpdateUrl(string serviceName,string updateItemKey,string newStatus,string installationId)
 		{
-			return $"https://{Constants.ApplicationDomain}/UpdateStatus/BasicService/{serviceName}Requests/{updateItemKey}/{newStatus}/{installationId}";
+			return $"https://{Constants.ApplicationDomain}/UpdateStatus/BasicService/{serviceName}/{updateItemKey}/{newStatus}/{installationId}";
 		}
 
 		public static string GetTransferRequestStatusUpdateUrl(string updateItemKey,string newStatus,string installationId)

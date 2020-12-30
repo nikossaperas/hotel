@@ -3,18 +3,19 @@ using Hotel.iOS.ViewControllers;
 using System;
 using UIKit;
 using Framework.Common;
+using Framework.Helpers;
 
 namespace Hotel.iOS
 {
-    public partial class BaggageRequestViewController : ServicesAbstractViewController
+    public partial class BaggageRequestViewController : BasicServiceViewController
     {
         public BaggageRequestViewController(IntPtr handle) : base(handle)
         {
 
         }
 
-        public override string ServiceRequest { get => $"{Enums.HotelServices.Baggage}Requests"; }
-        public override string ServiceTitle { get => "Do not Disturb"; }
+        public override string ServiceRequest { get => Utils.GetCollectionName(Enums.HotelServices.Baggage); }
+        public override string ServiceTitle { get => "Baggage Delivery"; }
         public override UIButton ServiceSubmitUIButton { get => this.BaggageRequestSubmitButton; }
         public override UIActivityIndicatorView ServiceActivityIndicator { get => this.BaggageRequestActivityIndicator; }
 

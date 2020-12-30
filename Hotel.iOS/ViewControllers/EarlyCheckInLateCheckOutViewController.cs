@@ -3,14 +3,15 @@ using Hotel.iOS.ViewControllers;
 using System;
 using UIKit;
 using Framework.Common;
+using Framework.Helpers;
 
 namespace Hotel.iOS
 {
-    public partial class EarlyCheckInLateCheckOutViewController : ServicesAbstractViewController
+    public partial class EarlyCheckInLateCheckOutViewController : BasicServiceViewController
     {
         public Enums.HotelServices SelectedService { get; set; }
 
-        public override string ServiceRequest { get => $"{this.SelectedService}Requests"; }
+        public override string ServiceRequest { get => Utils.GetCollectionName(this.SelectedService); }
         public override string ServiceTitle { get => this.SelectedService == Enums.HotelServices.EarlyCheckIn ? "Early CheckIn" : "Late CheckOut"; }
         public override string ServiceTitleUILabelText { get => this.SelectedService == Enums.HotelServices.EarlyCheckIn ? "I would like to check in early,at:" : "I would like to check out late,at:"; }
 

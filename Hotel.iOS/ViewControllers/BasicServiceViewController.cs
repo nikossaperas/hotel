@@ -18,7 +18,7 @@ using Framework.Helpers;
 
 namespace Hotel.iOS.ViewControllers
 {
-    public abstract class ServicesAbstractViewController : AbstractViewController
+    public abstract class BasicServiceViewController : AbstractViewController
     {
         public virtual string ServiceTitle { get; set; }
         public virtual string ServiceRequest { get; set; }
@@ -46,7 +46,7 @@ namespace Hotel.iOS.ViewControllers
         private IDisposable ServiceRequestSubscription { get; set; }
 
 
-        public ServicesAbstractViewController(IntPtr handle) : base(handle)
+        public BasicServiceViewController(IntPtr handle) : base(handle)
         {
 
         }
@@ -189,7 +189,7 @@ namespace Hotel.iOS.ViewControllers
             
             try
             {
-                var databaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl(this.ServiceRequest));
+                var databaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Utils.GetServiceRequestUrl(this.ServiceRequest));
 
                 var childReference = databaseReference.GetChildByAutoId();
 
@@ -209,7 +209,7 @@ namespace Hotel.iOS.ViewControllers
 
         private void HandleFirebaseServiceRequestResponse()
         {
-
+            //TODO!
             //_ = Task.Run(async () =>
             //{
             //    await SendNotificationToServiceRequestPartner(this.ServiceRequest.Key);
@@ -219,7 +219,7 @@ namespace Hotel.iOS.ViewControllers
 
             this.FirebaseStatusDatabaseReference?.RemoveAllObservers();
 
-            this.FirebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl(this.ServiceRequest)).GetChild(this.BasicServiceRequest.Key).GetChild("Status");
+            this.FirebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Utils.GetServiceRequestUrl(this.ServiceRequest)).GetChild(this.BasicServiceRequest.Key).GetChild("Status");
 
             this.FirebaseStatusDatabaseReference.ObserveEvent(DataEventType.Value, snapshot =>
             {
@@ -451,9 +451,9 @@ namespace Hotel.iOS.ViewControllers
                                  headers.Add("ServerAPIToken", serverAPIToken);
                                  headers.Add("FirebaseUserToken", firebaseUserToken);
 
-                                 string updateBasicServiceStatusURL = Urls.GetBasicServiceStatusUpdateUrl(this.ServiceRequest, this.BasicServiceRequest.Key, ((int)Enums.BasicServiceRequestsStatus.UserCanceled).ToString(), "NaN");
+                                 string updateBasicServiceStatusURL = Urls.GetBasicServiceStatusUpdateUrl(Utils.GetCollectionType(this.ServiceRequest), this.BasicServiceRequest.Key, ((int)Enums.BasicServiceRequestsStatus.UserCanceled).ToString(), "NaN");
 
-                                 await Helpers.iOSUtils.GetJson(updateBasicServiceStatusURL, CancellationToken.None, headers);
+                                 await iOSUtils.GetJson(updateBasicServiceStatusURL, CancellationToken.None, headers);
 
                              }));
                          }
@@ -529,18 +529,18 @@ namespace Hotel.iOS.ViewControllers
 
         private class ServiceAlertDialogClickListener : IOnClickListener
         {
-            private WeakReference<ServicesAbstractViewController> WeakServiceRequestBasketViewController;
+            private WeakReference<BasicServiceViewController> WeakServiceRequestBasketViewController;
             private Enums.BasicServiceRequestsStatus Action;
 
-            public ServiceAlertDialogClickListener(ServicesAbstractViewController serviceRequestBasketViewController, Enums.BasicServiceRequestsStatus action)
+            public ServiceAlertDialogClickListener(BasicServiceViewController serviceRequestBasketViewController, Enums.BasicServiceRequestsStatus action)
             {
-                this.WeakServiceRequestBasketViewController = new WeakReference<ServicesAbstractViewController>(serviceRequestBasketViewController);
+                this.WeakServiceRequestBasketViewController = new WeakReference<BasicServiceViewController>(serviceRequestBasketViewController);
                 this.Action = action;
             }
 
             public void OnClick(object input)
             {
-                this.WeakServiceRequestBasketViewController.TryGetTarget(out ServicesAbstractViewController serviceRequestBasketViewController);
+                this.WeakServiceRequestBasketViewController.TryGetTarget(out BasicServiceViewController serviceRequestBasketViewController);
                 serviceRequestBasketViewController?.HandleServiceRequestDialogSelection(this.Action);
             }
         }       

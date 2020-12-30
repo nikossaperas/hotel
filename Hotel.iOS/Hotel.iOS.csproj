@@ -320,7 +320,7 @@
     <Compile Include="ViewControllers\EarlyCheckInLateCheckOutViewController.designer.cs">
       <DependentUpon>EarlyCheckInLateCheckOutViewController.cs</DependentUpon>
     </Compile>
-    <Compile Include="ViewControllers\ServicesAbstractViewController.cs" />
+    <Compile Include="ViewControllers\BasicServiceViewController.cs" />
     <Compile Include="ViewControllers\WhetherNotificationUIViewController.cs" />
     <Compile Include="ViewControllers\WhetherNotificationUIViewController.designer.cs">
       <DependentUpon>WhetherNotificationUIViewController.cs</DependentUpon>
