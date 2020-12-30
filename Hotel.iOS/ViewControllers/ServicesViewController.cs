@@ -20,8 +20,7 @@ namespace Hotel.iOS
         private IDisposable _goToDoNotDisturbClickObservable;
         private IDisposable _goToEarlyCheckInClickObservable;
         private IDisposable _goToLateCheckOutClickObservable;
-
-        //TODO: Incomplete Services
+                
         private IDisposable _goToAmenitiesRequestClickObservable;
         private IDisposable _goToBreakfastInBedClickObservable;
         private IDisposable _goToCoctailInBedClickObservable;

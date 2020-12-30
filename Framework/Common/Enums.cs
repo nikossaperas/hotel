@@ -8,7 +8,7 @@ namespace Framework.Common
 		{
 			Administrator = 0,
 			MobileClient = 1,
-			PartnersAdministrator = 2, //Includes all roles below //TODO:Change the appropriate checks on the mobile apps
+			PartnersAdministrator = 2, //Includes all roles below
 			Driver = 3,
 			Chef = 4
 		}
@@ -109,7 +109,7 @@ namespace Framework.Common
 
 		public static class PaymentType
 		{
-			public const string TransferRequest = nameof(TransferRequest);//TODO:on iOS needs the plural s
+			public const string TransferRequest = nameof(TransferRequest);
 
 			public const string MealRequest = nameof(MealRequest);
 		}
@@ -145,7 +145,7 @@ namespace Framework.Common
 			WineConctailRequest,
 			ACOnDemand,
 			Amenities,
-			Meal //TODO:on iOS its MealRequest
+			Meal
 		}
 
 		public enum PaymentNetwork
