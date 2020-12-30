@@ -54,6 +54,12 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/Notifications/SendTransferRequestNotificationToPartners/{key}";
 		}
 
+		public static string GetSendBasicServiceRequestToPartnerUrl(string serviceType,string key)
+        {
+			//TODO:Implement this method on the Web api!
+			return $"https://{Constants.ApplicationDomain}/Notifications/SendBasicServiceRequestToPartners/{serviceType}/{key}";
+		}
+
 		public static string GetMapsRoutePointsUrl(string lat1,string lon1,string lat2,string lon2)
 		{
 			return  "https://maps.googleapis.com/maps/api/directions/json?origin=" + lat1 + "," + lon1 + "&destination=" + lat2 + "," + lon2 + "&sensor=false&units=metric" + "&key=AIzaSyC-2eHkzTsaLlv8NN5GAOJKon375onGJg8";

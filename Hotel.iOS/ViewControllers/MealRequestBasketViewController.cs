@@ -2,7 +2,7 @@
 using Foundation;
 using Hotel.iOS.Helpers;
 using Hotel.iOS.Interfaces;
-using Hotel.iOS.Models;
+using System.Collections.Generic;
 using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
 using System;
@@ -41,8 +41,6 @@ namespace Hotel.iOS
 
         private int MealRequestNoPartnerResponseEllapsedTime = default(int);
         private CustomAlertViewController MealRequestDialog { get; set; }
-
-
 
         public MealRequestBasketViewController(IntPtr handle) : base(handle)
         {
@@ -203,7 +201,7 @@ namespace Hotel.iOS
         private async Task<bool> ValidOrder()
         {
             this.GetMenuCTS = new CancellationTokenSource();
-            var jsonResult = await Helpers.iOSUtils.GetJson(Urls.GetMealMenuUrl(), this.GetMenuCTS.Token, null);
+            var jsonResult = await iOSUtils.GetJson(Urls.GetMealMenuUrl(), this.GetMenuCTS.Token, null);
 
             try
             {
@@ -282,7 +280,7 @@ namespace Hotel.iOS
 
             try
             {
-                var databaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<MealRequest>());
+                var databaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Utils.GetServiceRequestUrl<MealRequest>());
 
                 var childReference = databaseReference.GetChildByAutoId();
 
@@ -302,11 +300,10 @@ namespace Hotel.iOS
 
         private void HandleFirebaseMealRequestResponse()
         {
-            _ = Task.Run(async () =>
+            Task.Run(async () =>
             {
                 await SendNotificationToMealRequestPartner(this.MealRequest.Key);
             });
-
 
             CreateMealRequestSubscription(this.MealRequest.Key);
 
@@ -328,7 +325,6 @@ namespace Hotel.iOS
                     this.MealRequestSubject?.OnNext(mealRequestModel);
                 }
             });
-
         }
 
         private void CreateMealRequestSubscription(string key)
@@ -557,12 +553,11 @@ namespace Hotel.iOS
                 var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
                 var firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
 
-                var headers = new System.Collections.Generic.Dictionary<string, string>();
+                var headers = new Dictionary<string, string>();
                 headers.Add("ServerAPIToken", serverAPIToken);
                 headers.Add("FirebaseUserToken", firebaseUserToken);
 
-
-                await Helpers.iOSUtils.GetJson(Urls.GetMealRequestNotificationToPartnerUrl(key), CancellationToken.None,headers);
+                await iOSUtils.GetJson(Urls.GetMealRequestNotificationToPartnerUrl(key), CancellationToken.None,headers);
             }
             catch (Exception ex)
             {

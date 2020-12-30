@@ -233,11 +233,13 @@ namespace Hotel.iOS
             {
                 nint taskID = UIApplication.SharedApplication.BeginBackgroundTask(() => { });
 
-                new Task(() => {
+                new Task(() =>
+                {
 
                     try
                     {
-                        ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler(async (token, error) => {
+                        ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler(async (token, error) =>
+                        {
                             var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
                             var firebaseUserToken = token;
 
@@ -305,10 +307,10 @@ namespace Hotel.iOS
         public async Task BackButtonClick()
         {
             if (!IsOperationInProgress())
-            { 
+            {
                 var pickUpRect = this.TransferRequestUICollectionView.GetLayoutAttributesForItem(NSIndexPath.FromItemSection((int)Enums.TransferRequestMode.PickUp, 0)).Frame;
                 this.TransferRequestUICollectionView.ScrollRectToVisible(pickUpRect, false);
-                InitializeTransferRequestFlow();                
+                InitializeTransferRequestFlow();
             }
             await Task.CompletedTask;
         }
@@ -587,7 +589,7 @@ namespace Hotel.iOS
             this.CurrentMode = Enums.TransferRequestMode.PickUp;
 
             var pickUpRect = this.TransferRequestUICollectionView.GetLayoutAttributesForItem(NSIndexPath.FromItemSection((int)Enums.TransferRequestMode.PickUp, 0)).Frame;
-            this.TransferRequestUICollectionView.ScrollRectToVisible(pickUpRect, false);            
+            this.TransferRequestUICollectionView.ScrollRectToVisible(pickUpRect, false);
 
             //Show the CheckBoxes
             this.TransferRequestCheckBoxesUITableView.Hidden = false;
@@ -618,7 +620,7 @@ namespace Hotel.iOS
                 }
 
                 EnableButton();
-            }            
+            }
         }
 
         private bool CheckLocationPermissions(CLAuthorizationStatus status)
@@ -893,25 +895,23 @@ namespace Hotel.iOS
             });
         }
 
-        private void SendTransferRequestNotificationToPartner(string key)
+        private async Task SendTransferRequestNotificationToPartner(string key)
         {
-            Task.Run(async () =>
+            try
             {
-                try
-                {
-                    using (var httpClient = new HttpClient())
-                    {
-                        httpClient.DefaultRequestHeaders.Add("ServerAPIToken", (await SecureStorage.GetAsync("ServerAPIToken")).ToString());
-                        httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", ServicesProvider.FirebaseClient.GetIdToken().ToString());
+                var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+                var firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
 
-                        await httpClient.GetAsync(Urls.GetSendTransferRequestToPartnerUrl(key));
-                    }
-                }
-                catch (Exception ex)
-                {
-                    Crashes.TrackError(ex);
-                }
-            });
+                var headers = new Dictionary<string, string>();
+                headers.Add("ServerAPIToken", serverAPIToken);
+                headers.Add("FirebaseUserToken", firebaseUserToken);
+
+                await iOSUtils.GetJson(Urls.GetSendTransferRequestToPartnerUrl(key), CancellationToken.None, headers);                
+            }
+            catch (Exception ex)
+            {
+                Crashes.TrackError(ex);
+            }
         }
 
         #endregion
@@ -953,7 +953,10 @@ namespace Hotel.iOS
         private void HandleFirebaseTransferResponse()
         {
             //Send Notification to Transfer Request Partner
-            SendTransferRequestNotificationToPartner(this.TransferRequest.Key);
+            Task.Run(async () =>
+            {
+                await SendTransferRequestNotificationToPartner(this.TransferRequest.Key);
+            });
 
             CreateTransferRequestSubscription(this.TransferRequest.Key);
 
@@ -1023,7 +1026,7 @@ namespace Hotel.iOS
                                 this.TransferRequestDialog?.DismissViewController(false, null);
                                 this.TransferRequestDialog = CustomAlertViewController.Create();
                                 this.TransferRequestDialog.Show(String.Format(message, "15 seconds"),
-                                                                "Cancel",null, "transfer_request_loading",
+                                                                "Cancel", null, "transfer_request_loading",
                                                                 new TransferAlertDialogClickListener(this, Enums.TransferRequestStatus.UserCanceled), false);
                             }
                         }
@@ -1042,7 +1045,7 @@ namespace Hotel.iOS
                                 this.TransferRequestDialog?.DismissViewController(false, null);
                                 this.TransferRequestDialog = CustomAlertViewController.Create();
                                 this.TransferRequestDialog.Show(message,
-                                                                "Cancel",null, "transfer_request_loading",
+                                                                "Cancel", null, "transfer_request_loading",
                                                                 new TransferAlertDialogClickListener(this, Enums.TransferRequestStatus.UserCanceled), false);
                             }
                         }
@@ -1097,7 +1100,7 @@ namespace Hotel.iOS
                         {
                             this.TransferRequestDialog?.DismissViewController(false, null);
                             this.TransferRequestDialog = CustomAlertViewController.Create();
-                            this.TransferRequestDialog.Show(message, "OK!",string.Empty, "transfer_request_loading", new TransferAlertDialogClickListener(this, response.Status), true);
+                            this.TransferRequestDialog.Show(message, "OK!", string.Empty, "transfer_request_loading", new TransferAlertDialogClickListener(this, response.Status), true);
                         }
                     }
                     else if (response.Status == Enums.TransferRequestStatus.Received)

@@ -16,6 +16,8 @@ using TTGSnackBar;
 using Hotel.iOS.Models;
 using Hotel.iOS.Services;
 using Hotel.iOS.Interfaces;
+using Framework.Common;
+using Framework.Helpers;
 
 namespace Hotel.iOS
 {
@@ -113,23 +115,23 @@ namespace Hotel.iOS
             NotificationBase notification;
 
             int.TryParse(eventId, out int id);
-
-            if (id < 0)
-            {
-                notification = new WeatherNotification { Message = message, Data = data, Id = eventId };
-            }
-            else if(id == 0)
+            
+            if(id == 0)
             {
                 notification = null;
             }
+            //Other than zero(positive is for events - negative is for other notifications(Welcome/Goodbye/Weather)
+            else if (id > 0)
+            {
+                notification = new EventNotification { Message = message, Id = eventId };                
+            }            
             else
             {
-                notification = new EventNotification { Message = message, Id = eventId };
+                notification = new WeatherNotification { Message = message, Data = data, Id = eventId };
             }
 
             return notification;
         }
-
 
         private void SetUpNotifications()
         {
@@ -164,13 +166,13 @@ namespace Hotel.iOS
             {
                 string installationId = AppCenter.GetInstallIdAsync().GetAwaiter().GetResult().ToString();
 
-                Hub = new SBNotificationHub(Framework.Helpers.Urls.GetAzureNotificationHubUrl(), Framework.Common.Constants.AzureNotificationHubPath);
+                Hub = new SBNotificationHub(Urls.GetAzureNotificationHubUrl(), Constants.AzureNotificationHubPath);
 
                 Hub.UnregisterAll(deviceToken, (error) =>
                 {
                     if (error != null)
                     {
-                        System.Diagnostics.Debug.WriteLine("Error calling Unregister: {0}", error.ToString());
+                        Crashes.TrackError(new Exception($"Error calling Unregister: {error}"));                        
                         return;
                     }
 

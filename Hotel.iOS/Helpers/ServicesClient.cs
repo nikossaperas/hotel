@@ -21,7 +21,7 @@
 		{
 			lock (lockerObject)
 			{
-				this.FirebaseTransferInProgressService.Init();
+				//this.FirebaseTransferInProgressService.Init();
 			}
 		}
 
@@ -29,7 +29,7 @@
 		{
 			lock (lockerObject)
 			{
-				this.FirebaseTransferInProgressService.Stop();
+				//this.FirebaseTransferInProgressService.Stop();
 			}
 		}
 	}

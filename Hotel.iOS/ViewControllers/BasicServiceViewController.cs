@@ -209,11 +209,10 @@ namespace Hotel.iOS.ViewControllers
 
         private void HandleFirebaseServiceRequestResponse()
         {
-            //TODO!
-            //_ = Task.Run(async () =>
-            //{
-            //    await SendNotificationToServiceRequestPartner(this.ServiceRequest.Key);
-            //});
+            Task.Run(async () =>
+            {
+                await SendNotificationBasicServiceRequestPartner(Utils.GetServiceRequestUrl(this.ServiceRequest), this.BasicServiceRequest.Key);
+            });
 
             CreateServiceRequestSubscription(this.BasicServiceRequest.Key);
 
@@ -235,7 +234,25 @@ namespace Hotel.iOS.ViewControllers
                     this.ServiceRequestSubject?.OnNext(BasicServiceRequest);
                 }
             });
+        }
 
+        private async Task SendNotificationBasicServiceRequestPartner(string serviceType,string key)
+        {
+            try
+            {
+                var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+                var firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+
+                var headers = new System.Collections.Generic.Dictionary<string, string>();
+                headers.Add("ServerAPIToken", serverAPIToken);
+                headers.Add("FirebaseUserToken", firebaseUserToken);
+
+                await iOSUtils.GetJson(Urls.GetSendBasicServiceRequestToPartnerUrl(serviceType,key), CancellationToken.None, headers);
+            }
+            catch (Exception ex)
+            {
+                Crashes.TrackError(ex);
+            }
         }
 
         private void CreateServiceRequestSubscription(string key)

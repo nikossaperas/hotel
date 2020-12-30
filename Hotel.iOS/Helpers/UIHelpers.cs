@@ -242,7 +242,7 @@ namespace Hotel.iOS.Helpers
         //}
 
         #region Extensions  
-        public static void AddBorder(this UIView view, CoreGraphics.CGColor color, BorderSide side, float width)
+        public static void AddBorder(this UIView view, CGColor color, BorderSide side, float width)
         {
             var border = new UIView();
             border.TranslatesAutoresizingMaskIntoConstraints = false;
