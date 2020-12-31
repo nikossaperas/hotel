@@ -76,22 +76,25 @@ namespace Hotel.iOS
               .ObserveOn(SynchronizationContext.Current)
               .Subscribe(onNext: (obj) =>
               {
-                  var selectedIndex = (int)this.ReservationUISegmentedControl.SelectedSegment;
+                  int newIndex = this.CurrentControllerIndex;
 
-                  if (selectedIndex == -1)
-                      return;
+                  if (this.CurrentControllerIndex == (int)iOSEnums.Account.VerifyReservation)
+                  {
+                      newIndex = (int)iOSEnums.Account.RequestedServices;
+                  }                      
+                  else if(this.CurrentControllerIndex == (int)iOSEnums.Account.RequestedServices)
+                  {
+                      newIndex = (int)iOSEnums.Account.VerifyReservation;
+                  }                                  
 
-                  var newIndex = selectedIndex == (int)iOSEnums.Account.VerifyReservation ?
-                  (int)iOSEnums.Account.RequestedServices : (int)iOSEnums.Account.VerifyReservation;
-
-                  if (newIndex == (int)iOSEnums.Account.VerifyReservation)
+                  if (this.CurrentControllerIndex == (int)iOSEnums.Account.VerifyReservation)
                   {
                       var next = ViewControllerAtIndex((int)iOSEnums.Account.RequestedServices);
                       //show Requested Services
                       this.PageViewController.SetViewControllers(new UIViewController[] { next }, UIPageViewControllerNavigationDirection.Forward, true, null);
                       this.CurrentControllerIndex = (int)iOSEnums.Account.RequestedServices;
                   }
-                  else if (newIndex == (int)iOSEnums.Account.RequestedServices)
+                  else if (this.CurrentControllerIndex == (int)iOSEnums.Account.RequestedServices)
                   {
                       var previous = ViewControllerAtIndex((int)iOSEnums.Account.VerifyReservation);
                       //show Verify Reservation
@@ -122,7 +125,7 @@ namespace Hotel.iOS
             this.PageViewController.View.BackgroundColor = UIColor.FromCGColor(new CoreGraphics.CGColor(255, 255, 245));
             this.PageViewController.DataSource = new AccountPageViewControllerDataSource(this, Enum.GetValues(typeof(iOSEnums.Account)).Cast<iOSEnums.Account>().ToList());
 
-            this.CurrentControllerIndex = 0;
+            this.CurrentControllerIndex = (int)iOSEnums.Account.VerifyReservation;
             this.ReservationUISegmentedControl.SelectedSegment = this.CurrentControllerIndex;
             var startViewController = this.ViewControllerAtIndex(this.CurrentControllerIndex);
             this.PageViewController.SetViewControllers(new UIViewController[] { startViewController }, UIPageViewControllerNavigationDirection.Forward, false, null);
