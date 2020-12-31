@@ -18,11 +18,20 @@ namespace Hotel.iOS
         [GeneratedCode ("iOS Designer", "1.0")]
         UIKit.UITableView InfoItemUITableView { get; set; }
 
+        [Outlet]
+        [GeneratedCode ("iOS Designer", "1.0")]
+        UIKit.UIActivityIndicatorView InformationItemsUIActivityIndicator { get; set; }
+
         void ReleaseDesignerOutlets ()
         {
             if (InfoItemUITableView != null) {
                 InfoItemUITableView.Dispose ();
                 InfoItemUITableView = null;
+            }
+
+            if (InformationItemsUIActivityIndicator != null) {
+                InformationItemsUIActivityIndicator.Dispose ();
+                InformationItemsUIActivityIndicator = null;
             }
         }
     }
