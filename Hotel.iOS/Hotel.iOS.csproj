@@ -361,6 +361,7 @@
     <Compile Include="ViewControllers\AccountViewController.designer.cs">
       <DependentUpon>AccountViewController.cs</DependentUpon>
     </Compile>
+    <None Include="AuthKey_78B96NBZPV.p8" />
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">
