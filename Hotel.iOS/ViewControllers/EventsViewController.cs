@@ -8,6 +8,7 @@ using Hotel.iOS.Helpers;
 using Hotel.iOS.Models;
 using Microsoft.AppCenter.Crashes;
 using UIKit;
+using Framework.Helpers;
 
 namespace Hotel.iOS
 {
@@ -57,10 +58,10 @@ namespace Hotel.iOS
             EventsUIActivityIndicator.Hidden = false;
             EventsUIActivityIndicator.StartAnimating();
             
-            Task.Factory.StartNew(async () =>
+            Task.Run(async () =>
             {
                 this.GetEventsCTS = new CancellationTokenSource();
-                var jsonResult = await Utils.GetJson(UIHelpers.GetEventsUrl(), this.GetEventsCTS.Token, null);
+                var jsonResult = await Helpers.Utils.GetJson(Urls.GetEventsUrl(), this.GetEventsCTS.Token, null);
 
                 try
                 {

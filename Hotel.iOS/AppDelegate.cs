@@ -164,7 +164,7 @@ namespace Hotel.iOS
             {
                 string installationId = AppCenter.GetInstallIdAsync().GetAwaiter().GetResult().ToString();
 
-                Hub = new SBNotificationHub(UIHelpers.ListenConnectionString, UIHelpers.NotificationHubName);
+                Hub = new SBNotificationHub(Framework.Helpers.Urls.GetAzureNotificationHubUrl(), Framework.Common.Constants.AzureNotificationHubPath);
 
                 Hub.UnregisterAll(deviceToken, (error) =>
                 {
@@ -294,7 +294,7 @@ namespace Hotel.iOS
 
         private void SetUpInstallationId()
         {
-            Task.Factory.StartNew(async () =>
+            Task.Run(async () =>
             {
                 try
                 {

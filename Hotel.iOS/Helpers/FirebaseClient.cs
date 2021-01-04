@@ -25,7 +25,7 @@ namespace Hotel.iOS.Helpers
             this.Instance = Database.DefaultInstance;
             this.AuthInstance = Auth.DefaultInstance;
 
-            _ = Task.Factory.StartNew(async () =>
+            _ = Task.Run(async () =>
             {
                 await Authorize();
             });

@@ -1,15 +1,12 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using CoreLocation;
 using Foundation;
 using Hotel.iOS.Helpers;
-using Hotel.iOS.Models;
 using Microsoft.AppCenter;
 using Microsoft.AppCenter.Crashes;
 using UIKit;
@@ -18,6 +15,7 @@ using ZXing.Mobile;
 using CoreGraphics;
 using Hotel.iOS.Interfaces;
 using Framework.Common;
+using Framework.Helpers;
 
 namespace Hotel.iOS
 {
@@ -27,9 +25,7 @@ namespace Hotel.iOS
         private IDisposable _qrCodeScanClickObservable;
         private IDisposable _logOutClickObservable;
         private CancellationTokenSource _submitReservationCts;
-        private Task _submitReservationTask;
-        private CLLocationManager _CCLocationManager;
-        private bool _requestedLocationPermissions;
+        private Task _submitReservationTask; 
 
         //Keyboard Required properties
         //http://www.gooorack.com/2013/08/28/xamarin-moving-the-view-on-keyboard-show/
@@ -166,7 +162,7 @@ namespace Hotel.iOS
                        if (result != null)
                        {
                            string reservationCode = null;
-                           Utils.GetQueryStringDictionaryFromURL(result.Text)?.TryGetValue("uniqueId", out reservationCode);
+                           Helpers.Utils.GetQueryStringDictionaryFromURL(result.Text)?.TryGetValue("uniqueId", out reservationCode);
 
                            if (!string.IsNullOrWhiteSpace(reservationCode))
                            {
@@ -218,13 +214,6 @@ namespace Hotel.iOS
                .ObserveOn(SynchronizationContext.Current)
                .Subscribe();
             
-
-            if (_CCLocationManager == null)
-            {
-                _CCLocationManager = new CLLocationManager();
-                _CCLocationManager.AuthorizationChanged += CCLocationManagerAuthorizationChanged;
-            }
-
             this.VerifyReservationTextField.ShouldChangeCharacters += CheckTexfieldMaxLength; 
         }
 
@@ -253,30 +242,7 @@ namespace Hotel.iOS
                 + textField.Text.Substring((int)range.Location + (int)range.Length, emptySpace >= maxLength ? 0 : (maxLength - (int)range.Location - emptySpace));
                 return false;
             }
-        }
-
-        private void CCLocationManagerAuthorizationChanged(object obj1, CLAuthorizationChangedEventArgs e)
-        {
-            Task.Factory.StartNew(async () => {
-                var status = await Permissions.CheckStatusAsync<Permissions.LocationWhenInUse>();
-                if (_requestedLocationPermissions)
-                {
-                    _requestedLocationPermissions = false;
-                    if (status == PermissionStatus.Granted)
-                    {
-                        InvokeOnMainThread(async () => {
-                            await SubmitReservationForm();
-                        });
-                    }
-                    else
-                    {
-                        InvokeOnMainThread(() => {
-                            ServicesProvider.AlertProvider.Show(iOSConstants.DisabledLocationPermissions);
-                        });
-                    }
-                }
-            });
-        }
+        }       
 
         public void DisposeSubscriptions()
         {
@@ -294,16 +260,7 @@ namespace Hotel.iOS
             this._logOutClickObservable = null;
 
             this._submitReservationTask = null;
-
-            if (!_requestedLocationPermissions)
-            {
-                if (_CCLocationManager != null)
-                {
-                    _CCLocationManager.AuthorizationChanged -= CCLocationManagerAuthorizationChanged;
-                    _CCLocationManager = null;
-                }
-            }
-
+                       
             this.VerifyReservationTextField.ShouldChangeCharacters -= CheckTexfieldMaxLength;
 
             //Keyboard Notifications
@@ -318,7 +275,7 @@ namespace Hotel.iOS
             this.KeyboardDownObserver = null;           
         }
        
-        private void HandleVerifyReservationResult(bool success, string message, Location currentLocation = null, string reservationCode = null)
+        private void HandleVerifyReservationResult(bool success, string message, string reservationCode = null)
         {
             this.ReservationFormUIActivityIndicator.Hidden = true;
             this.ReservationFormUIActivityIndicator.StopAnimating();
@@ -345,9 +302,7 @@ namespace Hotel.iOS
 
                     });
 
-                    ServicesProvider.AlertProvider.Show("Thank you!");
-
-                    GetAddressAndSendMail(currentLocation, reservationCode);
+                    ServicesProvider.AlertProvider.Show("Thank you!");                    
                 }
                 else
                 {
@@ -365,80 +320,29 @@ namespace Hotel.iOS
             }
         }
 
-        private async Task SubmitReservationForm()
+        private Task SubmitReservationForm()
         {
             if (string.IsNullOrEmpty(VerifyReservationTextField.Text.Trim()))
-                return;
+                return Task.CompletedTask;
 
             this._submitReservationCts?.Cancel();
             this._submitReservationCts = new CancellationTokenSource();
 
             if (this._submitReservationTask != null && this._submitReservationTask.Status.Equals(TaskStatus.Running))
             {
-                return;
+                return Task.CompletedTask;
             }
 
             string message = default;
             bool success = default;
-            Location currentLocation = null;
-
-            try
-            {
-                var status = await Permissions.CheckStatusAsync<Permissions.LocationWhenInUse>();
-
-                if (status == PermissionStatus.Granted)
-                {
-                    var geolocationRequest = new GeolocationRequest(GeolocationAccuracy.Best, TimeSpan.FromMinutes(Constants.GetLocationTimeoutMinutes));
-                    currentLocation = await Geolocation.GetLocationAsync(geolocationRequest, this._submitReservationCts.Token);
-                }
-                else if (status == PermissionStatus.Unknown)
-                {
-                    _requestedLocationPermissions = true;
-                    var geolocationRequest = new GeolocationRequest(GeolocationAccuracy.Best, TimeSpan.FromMinutes(Constants.GetLocationTimeoutMinutes));
-                    currentLocation = await Geolocation.GetLocationAsync(geolocationRequest, this._submitReservationCts.Token);
-                    return;
-                }
-                else if (status == PermissionStatus.Denied || status == PermissionStatus.Disabled || status == PermissionStatus.Restricted)
-                {
-                    InvokeOnMainThread(() => {
-                        this.ReservationFormUIActivityIndicator.StopAnimating();
-                        ServicesProvider.AlertProvider.Show(iOSConstants.DisabledLocationPermissions);
-                    });
-                    return;
-                }
-            }
-            catch (Exception ex) when (ex is FeatureNotSupportedException ||
-                                      ex is FeatureNotEnabledException ||
-                                      ex is PermissionException ||
-                                      ex is OperationCanceledException)
-            {
-                InvokeOnMainThread(() => {
-                    this.ReservationFormUIActivityIndicator.Hidden = true;
-                    this.ReservationFormUIActivityIndicator.StopAnimating();
-                });
-                return;
-            }
-            catch (Exception ex)
-            {
-                Crashes.TrackError(ex);
-                success = false;
-                message = "Unable to get your current location.Please try again.";
-
-                InvokeOnMainThread(() =>
-                {
-                    this.HandleVerifyReservationResult(success, message);
-                });
-
-                return;
-            }
-
+            
             var reservationCode = VerifyReservationTextField.Text.Trim();
-            this._submitReservationTask = Task.Factory.StartNew(async () =>
+            this._submitReservationTask = Task.Run(async () =>
             {
                 try
                 {
                     var installationId = (await AppCenter.GetInstallIdAsync()).ToString();
-                    var jsonResult = await Utils.GetJson(UIHelpers.GetVerifyReservationUrl(reservationCode, installationId), this._submitReservationCts.Token);
+                    var jsonResult = await Helpers.Utils.GetJson(Urls.GetVerifyReservationUrl(reservationCode, installationId), this._submitReservationCts.Token);
 
                     if (!string.IsNullOrEmpty(jsonResult))
                     {
@@ -454,10 +358,9 @@ namespace Hotel.iOS
                         await SecureStorage.SetAsync("Email", authorizationModel.Email);
                         await SecureStorage.SetAsync("RoomNumber", authorizationModel.RoomNumber);
 
-                        _ = Task.Factory.StartNew(async () =>
+                        _ = Task.Run(async () =>
                         {
-                            await ServicesProvider.FirebaseClient.Authorize();
-                            //Starting the Service
+                            await ServicesProvider.FirebaseClient.Authorize();                            
                             ServicesProvider.ServicesClient.StartServices();
                         });
 
@@ -476,7 +379,7 @@ namespace Hotel.iOS
                         await SecureStorage.SetAsync("Email", string.Empty);
                         await SecureStorage.SetAsync("RoomNumber", string.Empty);
 
-                        _ = Task.Factory.StartNew(() =>
+                        _ = Task.Run(() =>
                         {
                             ServicesProvider.FirebaseClient.Unauthorize();
                             ServicesProvider.ServicesClient.StopServices();
@@ -502,50 +405,12 @@ namespace Hotel.iOS
 
                 InvokeOnMainThread(() =>
                 {
-                    this.HandleVerifyReservationResult(success, message, currentLocation, reservationCode);
+                    this.HandleVerifyReservationResult(success, message, reservationCode);
                 });
 
             });
-        }
 
-        private void GetAddressAndSendMail(Location currentLocation, string reservationCode)
-        {
-            if (currentLocation == null || string.IsNullOrEmpty(reservationCode))
-                return;
-
-            Task.Factory.StartNew(async () =>
-            {
-                try
-                {
-                    var evaluatedAddress = string.Empty;
-                    var installationId = (await AppCenter.GetInstallIdAsync()).ToString();
-
-                    var addresses = await Geocoding.GetPlacemarksAsync(currentLocation.Latitude, currentLocation.Longitude);
-                    var mostProbableAddress = addresses?.FirstOrDefault();
-                    if (mostProbableAddress != null)
-                    {
-                        var firstPart = mostProbableAddress.Thoroughfare == mostProbableAddress.FeatureName ? mostProbableAddress.Thoroughfare : $"{mostProbableAddress.Thoroughfare} {mostProbableAddress.FeatureName}";
-                        evaluatedAddress = $"{firstPart} - {mostProbableAddress.Locality}";
-                    }
-
-                    var emailObject = new VerifyReservationMail
-                    {
-                        InstallationId = $" App Center Install Id: {installationId} ",
-                        AddressString = $" Address:{evaluatedAddress}",
-                        CoordinatesString = $" (Coordinates:{currentLocation.Latitude},{currentLocation.Longitude})",
-                        ReservationCode = reservationCode
-                    };
-
-                    var headers = new Dictionary<string, string>();
-                    headers.Add("ServerAPIToken", (await SecureStorage.GetAsync("ServerAPIToken")).ToString());
-
-                    await Utils.PostJson(UIHelpers.GetVerifyReservationSendMailUrl(), Newtonsoft.Json.JsonConvert.SerializeObject(emailObject), (new CancellationTokenSource()).Token, headers);
-                }
-                catch (Exception ex)
-                {
-                    Crashes.TrackError(ex);
-                }
-            });
+            return Task.CompletedTask;
         }
 
         #region Keyboard Up/Down Methods       

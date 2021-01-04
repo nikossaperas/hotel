@@ -5,6 +5,7 @@ using Hotel.iOS.Helpers;
 using System;
 using UIKit;
 using Framework.Models;
+using Framework.Helpers;
 
 namespace Hotel.iOS
 {
@@ -46,7 +47,7 @@ namespace Hotel.iOS
             this.InfoItemContentUILabel.Text = infoItem.Text;
             this.MoreLinkUITextView.AttributedText = UIHelpers.GetHTMLHyperLinkAttributedText("More", infoItem.MoreUrl);
             
-            ImageService.Instance.LoadUrl(UIHelpers.GetInformationImageUrl(infoItem.ImageName))
+            ImageService.Instance.LoadUrl(Urls.GetInfoItemImageUrl(infoItem.ImageName))
                  .LoadingPlaceholder("Loading", FFImageLoading.Work.ImageSource.ApplicationBundle)
                  .Retry(Constants.ImageRetryAttempts)
                  .FadeAnimation(true)

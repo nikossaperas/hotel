@@ -9,6 +9,7 @@ using Microsoft.AppCenter.Crashes;
 using System.Linq;
 using UIKit;
 using Framework.Common;
+using Framework.Helpers;
 
 namespace Hotel.iOS
 {
@@ -34,10 +35,10 @@ namespace Hotel.iOS
 		{
 			if(EventId!=null)
             {
-				Task.Factory.StartNew(async () =>
+				Task.Run(async () =>
 				{
 					this.GetEventsCTS = new CancellationTokenSource();
-					var jsonResult = await Utils.GetJson(UIHelpers.GetEventsUrl(), this.GetEventsCTS.Token, null);
+					var jsonResult = await Helpers.Utils.GetJson(Urls.GetEventsUrl(), this.GetEventsCTS.Token, null);
 
 					try
 					{
@@ -81,7 +82,7 @@ namespace Hotel.iOS
         {
 			this.EventDescriptionUILabel.Text = Event.Text;
 
-			ImageService.Instance.LoadUrl(UIHelpers.GetNotificationImageUrl(Event.ImageName))
+			ImageService.Instance.LoadUrl(Urls.GetEventsImageUrl(Event.ImageName))
 				.LoadingPlaceholder("Loading", FFImageLoading.Work.ImageSource.ApplicationBundle)
 				.Retry(Constants.ImageRetryAttempts)
 				.FadeAnimation(true)

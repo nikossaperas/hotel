@@ -21,7 +21,7 @@ namespace Framework.Helpers
 
 		public static string GetInfosUrl(string infoOptionType)
 		{
-			return $"http://{Constants.ApplicationDomain}/InfoItems/{infoOptionType}?type=json";
+			return $"https://{Constants.ApplicationDomain}/InfoItems/{infoOptionType}?type=json";
 		}
 
 		public static string GetMealRequestNotificationToPartnerUrl(string key)
@@ -99,7 +99,7 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/VerifyPartner/{partnerCode}/{installationId}";
 		}
 
-		public static string GetVerifyReservationURL(string reservationId,string installationId)
+		public static string GetVerifyReservationUrl(string reservationId,string installationId)
 		{
 			return $"https://{Constants.ApplicationDomain}/Reservations/VerifyReservation/{reservationId}/{installationId}";
 		}
@@ -122,6 +122,6 @@ namespace Framework.Helpers
 		public static string GetAzureNotificationHubUrl()
 		{
 			return "Endpoint=sb://rthotel.servicebus.windows.net/;SharedAccessKeyName=DefaultListenSharedAccessSignature;SharedAccessKey=2ZveGFaCSyo19jdnssibr5h4ox/reVFJ3Cy6FDmsQyo=";
-		}
+		}		
 	}
 }

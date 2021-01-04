@@ -203,7 +203,7 @@ namespace Hotel.iOS
         private async Task<bool> ValidOrder()
         {
             this.GetMenuCTS = new CancellationTokenSource();
-            var jsonResult = await Helpers.Utils.GetJson(UIHelpers.GetMealMenuUrl(), this.GetMenuCTS.Token, null);
+            var jsonResult = await Helpers.Utils.GetJson(Urls.GetMealMenuUrl(), this.GetMenuCTS.Token, null);
 
             try
             {
@@ -282,7 +282,7 @@ namespace Hotel.iOS
 
             try
             {
-                var databaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(UIHelpers.GetMealRequestUrl());
+                var databaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<MealRequest>());
 
                 var childReference = databaseReference.GetChildByAutoId();
 
@@ -312,7 +312,7 @@ namespace Hotel.iOS
 
             this.FirebaseStatusDatabaseReference?.RemoveAllObservers();
 
-            this.FirebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(UIHelpers.GetMealRequestUrl()).GetChild(this.MealRequest.Key).GetChild("Status");
+            this.FirebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<MealRequest>()).GetChild(this.MealRequest.Key).GetChild("Status");
 
             this.FirebaseStatusDatabaseReference.ObserveEvent(DataEventType.Value, snapshot =>
             {
@@ -486,7 +486,7 @@ namespace Hotel.iOS
             {
                 case Enums.MealRequestStatus.Accepted:
 
-                    Task.Factory.StartNew(async () =>
+                    Task.Run(async () =>
                     {
                         var currentFirebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
                         InvokeOnMainThread(() =>
@@ -518,13 +518,13 @@ namespace Hotel.iOS
                     DisposeFirebaseSubscriptions();
 
                     //Update the status of the meal request to canceled
-                    Task.Factory.StartNew(() =>
+                    Task.Run(() =>
                     {
                         if (!string.IsNullOrEmpty(this.MealRequest.Key))
                         {
                             var installationId = (UIApplication.SharedApplication.Delegate as AppDelegate)?.InstallationId;
 
-                            var itemRef = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(UIHelpers.GetMealRequestUrl()).GetChild(this.MealRequest.Key);
+                            var itemRef = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<MealRequest>()).GetChild(this.MealRequest.Key);
 
                             var updateData = new NSMutableDictionary();
                             updateData.Add(new NSString("Status"), new NSNumber((int)action));
@@ -562,7 +562,7 @@ namespace Hotel.iOS
                 headers.Add("FirebaseUserToken", firebaseUserToken);
 
 
-                await Helpers.Utils.GetJson(UIHelpers.GetSendMealRequestNotificationToPartnerUrl(key), CancellationToken.None,headers);
+                await Helpers.Utils.GetJson(Urls.GetMealRequestNotificationToPartnerUrl(key), CancellationToken.None,headers);
             }
             catch (Exception ex)
             {

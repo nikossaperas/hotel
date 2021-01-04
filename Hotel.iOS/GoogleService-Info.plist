@@ -3,21 +3,21 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>1022311658224-j2acsufntjh40cel4glfdlqp5o08280u.apps.googleusercontent.com</string>
+	<string>879956704031-mj9oa9i8s8fakf2oes8bn43919anph4b.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.1022311658224-j2acsufntjh40cel4glfdlqp5o08280u</string>
+	<string>com.googleusercontent.apps.879956704031-mj9oa9i8s8fakf2oes8bn43919anph4b</string>
 	<key>API_KEY</key>
-	<string>AIzaSyA2jNMYKX_B8XuIPDaU32vYx6InnKNp-9c</string>
+	<string>AIzaSyBFgng-Wmz3ePhXX8MjNJ8RgmUYLWHDp7M</string>
 	<key>GCM_SENDER_ID</key>
-	<string>1022311658224</string>
+	<string>879956704031</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.ilianthoshouses.ios.IlianthosHouses</string>
+	<string>com.RealTimeMechanics.Hotel.ios</string>
 	<key>PROJECT_ID</key>
-	<string>ilianthos-houses</string>
+	<string>real-time-hotel</string>
 	<key>STORAGE_BUCKET</key>
-	<string>ilianthos-houses.appspot.com</string>
+	<string>real-time-hotel.appspot.com</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -29,8 +29,8 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:1022311658224:ios:c50cbd0433146fa7fe8835</string>
+	<string>1:879956704031:ios:64013b90032c252c074e2a</string>
 	<key>DATABASE_URL</key>
-	<string>https://ilianthos-houses.firebaseio.com</string>
+	<string>https://real-time-hotel.firebaseio.com</string>
 </dict>
 </plist>

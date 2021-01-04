@@ -8,6 +8,7 @@ using Hotel.iOS.Helpers;
 using Microsoft.AppCenter.Crashes;
 using UIKit;
 using Framework.Models;
+using Framework.Helpers;
 
 namespace Hotel.iOS
 {
@@ -52,10 +53,10 @@ namespace Hotel.iOS
 
         private void InitializeInformationItemsFlow()
         {
-	        Task.Factory.StartNew(async () =>
+	        Task.Run(async () =>
 	        {
 		        this.GetInformationItemsCTS = new CancellationTokenSource();
-		        var jsonResult = await Utils.GetJson(UIHelpers.GetInformationItemsUrl(this.Option.ToString()), this.GetInformationItemsCTS.Token, null);
+		        var jsonResult = await Helpers.Utils.GetJson(Urls.GetInfosUrl(this.Option.ToString()), this.GetInformationItemsCTS.Token, null);
 
 		        try
 		        {
