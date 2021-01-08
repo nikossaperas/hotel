@@ -6,15 +6,13 @@
 		Helios = 1,
 		Anthos = 2,
 		Faethon = 3,
-		ThingsToDo = 4,
-		Events = 5,
-		ThingsToMap = 6,
-		Info = 7,
-		VerifyReservation = 8,
-		RequestedServices = 9,
-		Services = 10,
-		Account = 11,
-		Mykonos = 12,
+		Services = 4,
+		Account = 5,
+		Mykonos = 6,
+		ThingsToDo = 7,
+		Events = 8,
+		ThingsToMap = 9,
+		Info = 10
 	}
 
 	public enum MealRequestsMonitorPages

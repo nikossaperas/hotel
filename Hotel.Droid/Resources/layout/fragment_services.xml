@@ -100,9 +100,8 @@
 
                 <android.support.v7.widget.AppCompatImageView
                     android:id="@+id/fragment_room_services_do_not_disturb_request_ImageView"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    app:layout_constraintDimensionRatio="H,1:1"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     app:layout_constraintStart_toStartOf="@+id/fragment_room_services_middle_vertical_first_guideline"
                     app:layout_constraintEnd_toEndOf="@+id/fragment_room_services_middle_vertical_third_guideline"
                     app:layout_constraintTop_toTopOf="parent"
@@ -125,9 +124,8 @@
                 <!-- Breakfast in Bed -->
                 <android.support.v7.widget.AppCompatImageView
                     android:id="@+id/fragment_room_services_breakfast_in_bed_request_ImageView"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    app:layout_constraintDimensionRatio="H,1:1"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     app:layout_constraintStart_toStartOf="@+id/fragment_room_services_middle_vertical_fifth_guideline"
                     app:layout_constraintEnd_toEndOf="@+id/fragment_room_services_middle_vertical_eighth_guideline"
                     app:layout_constraintTop_toTopOf="parent"
@@ -150,10 +148,9 @@
                 <!-- Wine/Cocktail -->
                 <android.support.v7.widget.AppCompatImageView
                     android:id="@+id/fragment_room_services_wine_request_ImageView"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:layout_marginTop="10dp"
-                    app:layout_constraintDimensionRatio="H,1:1"
                     app:layout_constraintStart_toStartOf="@+id/fragment_room_services_middle_vertical_first_guideline"
                     app:layout_constraintEnd_toEndOf="@+id/fragment_room_services_middle_vertical_third_guideline"
                     app:layout_constraintTop_toBottomOf="@+id/fragment_room_services_breakfast_in_bed_request_textview"
@@ -176,10 +173,9 @@
                 <!-- AC on Demand -->
                 <android.support.v7.widget.AppCompatImageView
                     android:id="@+id/fragment_room_services_ac_on_demand_request_ImageView"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:layout_marginTop="10dp"
-                    app:layout_constraintDimensionRatio="H,1:1"
                     app:layout_constraintStart_toStartOf="@+id/fragment_room_services_middle_vertical_fifth_guideline"
                     app:layout_constraintEnd_toEndOf="@+id/fragment_room_services_middle_vertical_eighth_guideline"
                     app:layout_constraintTop_toBottomOf="@+id/fragment_room_services_breakfast_in_bed_request_textview"
@@ -202,10 +198,9 @@
                 <!-- Amenities -->
                 <android.support.v7.widget.AppCompatImageView
                     android:id="@+id/fragment_room_services_amenities_request_ImageView"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:layout_marginTop="10dp"
-                    app:layout_constraintDimensionRatio="H,1:1"
                     app:layout_constraintStart_toStartOf="@+id/fragment_room_services_middle_vertical_first_guideline"
                     app:layout_constraintEnd_toEndOf="@+id/fragment_room_services_middle_vertical_third_guideline"
                     app:layout_constraintTop_toBottomOf="@+id/fragment_room_services_wine_request_textview"
@@ -228,10 +223,9 @@
                 <!-- Meal Request -->
                 <android.support.v7.widget.AppCompatImageView
                     android:id="@+id/fragment_room_services_meal_request_ImageView"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:layout_marginTop="10dp"
-                    app:layout_constraintDimensionRatio="H,1:1"
                     app:layout_constraintStart_toStartOf="@+id/fragment_room_services_middle_vertical_fifth_guideline"
                     app:layout_constraintEnd_toEndOf="@+id/fragment_room_services_middle_vertical_eighth_guideline"
                     app:layout_constraintTop_toBottomOf="@+id/fragment_room_services_ac_on_demand_request_textview"
@@ -342,9 +336,8 @@
 
                 <android.support.v7.widget.AppCompatImageView
                     android:id="@+id/fragment_hotel_services_sunbed_request_ImageView"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    app:layout_constraintDimensionRatio="H,1:1"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     app:layout_constraintStart_toStartOf="@+id/fragment_hotel_services_middle_vertical_first_guideline"
                     app:layout_constraintEnd_toEndOf="@+id/fragment_hotel_services_middle_vertical_third_guideline"
                     app:layout_constraintTop_toTopOf="parent"
@@ -367,9 +360,8 @@
                 <!-- Hotel Shop -->
                 <android.support.v7.widget.AppCompatImageView
                     android:id="@+id/fragment_hotel_services_hotel_shop_request_ImageView"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    app:layout_constraintDimensionRatio="H,1:1"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     app:layout_constraintStart_toStartOf="@+id/fragment_hotel_services_middle_vertical_fifth_guideline"
                     app:layout_constraintEnd_toEndOf="@+id/fragment_hotel_services_middle_vertical_eighth_guideline"
                     app:layout_constraintTop_toTopOf="parent"
@@ -392,10 +384,9 @@
                 <!-- Early Check In -->
                 <android.support.v7.widget.AppCompatImageView
                     android:id="@+id/fragment_hotel_services_early_check_in_requestImageView"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:layout_marginTop="10dp"
-                    app:layout_constraintDimensionRatio="H,1:1"
                     app:layout_constraintStart_toStartOf="@+id/fragment_hotel_services_middle_vertical_first_guideline"
                     app:layout_constraintEnd_toEndOf="@+id/fragment_hotel_services_middle_vertical_third_guideline"
                     app:layout_constraintTop_toBottomOf="@+id/fragment_hotel_services_hotel_shop_request_textview"
@@ -418,10 +409,9 @@
                 <!-- Late Check Out -->
                 <android.support.v7.widget.AppCompatImageView
                     android:id="@+id/fragment_hotel_services_late_check_out_request_ImageView"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:layout_marginTop="10dp"
-                    app:layout_constraintDimensionRatio="H,1:1"
                     app:layout_constraintStart_toStartOf="@+id/fragment_hotel_services_middle_vertical_fifth_guideline"
                     app:layout_constraintEnd_toEndOf="@+id/fragment_hotel_services_middle_vertical_eighth_guideline"
                     app:layout_constraintTop_toBottomOf="@+id/fragment_hotel_services_hotel_shop_request_textview"
@@ -444,10 +434,9 @@
                 <!-- Baggage Request -->
                 <android.support.v7.widget.AppCompatImageView
                     android:id="@+id/fragment_hotel_services_baggage_request_ImageView"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:layout_marginTop="10dp"
-                    app:layout_constraintDimensionRatio="H,1:1"
                     app:layout_constraintStart_toStartOf="@+id/fragment_hotel_services_middle_vertical_first_guideline"
                     app:layout_constraintEnd_toEndOf="@+id/fragment_hotel_services_middle_vertical_third_guideline"
                     app:layout_constraintTop_toBottomOf="@+id/fragment_hotel_services_early_check_in_requesttextview"
@@ -470,10 +459,9 @@
                 <!-- Transfer Request -->
                 <android.support.v7.widget.AppCompatImageView
                     android:id="@+id/fragment_hotel_services_transfer_request_ImageView"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:layout_marginTop="10dp"
-                    app:layout_constraintDimensionRatio="H,1:1"
                     app:layout_constraintStart_toStartOf="@+id/fragment_hotel_services_middle_vertical_fifth_guideline"
                     app:layout_constraintEnd_toEndOf="@+id/fragment_hotel_services_middle_vertical_eighth_guideline"
                     app:layout_constraintTop_toBottomOf="@+id/fragment_hotel_services_late_check_out_request_textview"
