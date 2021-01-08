@@ -410,7 +410,7 @@ namespace Hotel.Droid.Activities
 
 					string lat = response.Split("-")[0];
 					string lng = response.Split("-")[1];
-					LatLng driversLocation = new LatLng(latitude: double.Parse(lat.Replace(',', '.'), CultureInfo.InvariantCulture), longitude: double.Parse(lng.Replace(',', '.'), CultureInfo.InvariantCulture));
+					LatLng driversLocation = new LatLng(double.Parse(lat.Replace(',', '.'), CultureInfo.InvariantCulture), double.Parse(lng.Replace(',', '.'), CultureInfo.InvariantCulture));
 
 					Location driversLatestLocation = new Location("")
 					{
@@ -574,7 +574,7 @@ namespace Hotel.Droid.Activities
 
 			this.clientLatestLocation = new TransferRequestInProgressLocationModel { LatestUpdate = DroidUtils.GetCurrentLocalDateTime(), LatestLocation = latestLocation };
 
-			AddMarkerOnMap(Enums.TransferInProgressMode.Client, new LatLng(latitude: location.Latitude, longitude: location.Longitude));
+			AddMarkerOnMap(Enums.TransferInProgressMode.Client, new LatLng(location.Latitude,location.Longitude));
 
 			FirebaseTransferRequestInProgressUpdateLocationPostTask updateClientLocationTask = new FirebaseTransferRequestInProgressUpdateLocationPostTask(this.currentTransferInProgressKey, clientLatestLocationString, Enums.TransferInProgressMode.Client);
 			updateClientLocationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);

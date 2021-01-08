@@ -3,11 +3,12 @@ using Android.Content;
 using Android.Runtime;
 using Android.Util;
 using Android.Widget;
+using AndroidX.ViewPager.Widget;
 using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.Droid.CustomViews
 {
-	public class ParallaxViewPager : Android.Support.V4.View.ViewPager
+	public class ParallaxViewPager : ViewPager
 	{
 		private ExtendedViewPagerScroller scroller;
 

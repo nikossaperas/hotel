@@ -6,7 +6,7 @@ using Android.Content;
 using Android.OS;
 using Android.Views;
 using Android.App;
-using Android.Support.V7.Widget;
+using AndroidX.AppCompat.Widget;
 using AndroidX.CardView.Widget;
 using Hotel.Droid.Activities;
 using Framework.Common;

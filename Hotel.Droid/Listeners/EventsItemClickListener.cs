@@ -6,7 +6,6 @@ using System.Reactive.Subjects;
 using System.Threading;
 using Android.App;
 using Android.Content;
-using Android.Support.V4.App;
 using Android.Views;
 using AndroidX.RecyclerView.Widget;
 using Hotel.Droid.Activities;

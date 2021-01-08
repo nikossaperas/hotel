@@ -5,11 +5,12 @@ using AndroidX.RecyclerView.Widget;
 using Framework.Models;
 using Hotel.Droid.Adapters;
 using System.Linq;
+using AndroidX.Fragment.App;
 using Hotel.Droid.Factories;
 
 namespace Hotel.Droid.CustomViews
 {
-	public class BasketDialogFragment : Android.Support.V4.App.DialogFragment
+	public class BasketDialogFragment : DialogFragment
 	{
 		private MealRequest mealRequest;
 		private RecyclerView orderItemsRecycler;

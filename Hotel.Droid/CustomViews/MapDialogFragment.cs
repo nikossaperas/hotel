@@ -8,11 +8,12 @@ using Android.Widget;
 using Framework.Models;
 using Hotel.Droid.Helpers;
 using Microsoft.AppCenter.Crashes;
+using AndroidX.Fragment.App;
 using static Framework.Common.Enums;
 
 namespace Hotel.Droid.CustomViews
 {
-	public class MapDialogFragment : Android.Support.V4.App.DialogFragment, IOnMapReadyCallback
+	public class MapDialogFragment : DialogFragment, IOnMapReadyCallback
 	{
 		private GoogleMap googleMap;
 		private TransferRequest transferRequestModel;

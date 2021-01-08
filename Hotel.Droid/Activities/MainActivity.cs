@@ -12,8 +12,8 @@ using Android.Runtime;
 using Xamarin.Essentials;
 using FFImageLoading;
 using Android.Gms.Common;
-using Android.Support.V7.View.Menu;
-using Android.Support.V7.Widget;
+using AndroidX.AppCompat.View.Menu;
+using AndroidX.AppCompat.Widget;
 using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
@@ -22,8 +22,6 @@ using Microsoft.AppCenter.Analytics;
 using Hotel.Droid.Fragments;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.Services;
-using Fragment = Android.Support.V4.App.Fragment;
-using FragmentTransaction = Android.Support.V4.App.FragmentTransaction;
 
 namespace Hotel.Droid.Activities
 {
@@ -158,7 +156,7 @@ namespace Hotel.Droid.Activities
 
 			if ((int)GetCurrentPage() == newPage)
 				return;
-			FragmentTransaction fragmentTransaction;
+			AndroidX.Fragment.App.FragmentTransaction fragmentTransaction;
 			switch (newPage)
 			{
 				//https://stackoverflow.com/questions/23421701/how-to-apply-a-fade-in-fade-out-animation-when-replacing-a-fragment
@@ -229,9 +227,9 @@ namespace Hotel.Droid.Activities
 
 		public DroidPages GetCurrentPage()
 		{
-			var currentFragments = this.SupportFragmentManager.Fragments.Where(fragment => fragment != null && fragment.IsVisible && fragment is AbstractFragment).ToList();
+			List<AndroidX.Fragment.App.Fragment> currentFragments = this.SupportFragmentManager.Fragments.Where(fragment => fragment != null && fragment.IsVisible && fragment is AbstractFragment).ToList();
 
-			Fragment currentFragment = currentFragments.FirstOrDefault();
+			AndroidX.Fragment.App.Fragment currentFragment = currentFragments.FirstOrDefault();
 
 			switch (currentFragment)
 			{

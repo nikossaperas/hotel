@@ -1,13 +1,13 @@
-﻿using Android.OS;
+﻿using System.Collections.Generic;
+using Android.OS;
 using Android.Views;
-using System.Collections.Generic;
-using Android.Support.V4.App;
-using Android.Support.V4.View;
-using Framework.Common;
+using AndroidX.Fragment.App;
+using AndroidX.ViewPager.Widget;
 using Google.Android.Material.FloatingActionButton;
 using Hotel.Droid.Adapters;
 using Hotel.Droid.CustomViews;
 using Hotel.Droid.Helpers;
+using Framework.Common;
 
 namespace Hotel.Droid.Fragments
 {

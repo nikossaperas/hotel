@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
- <android.support.v7.widget.CardView		
+ <androidx.cardview.widget.CardView		
 		xmlns:android="http://schemas.android.com/apk/res/android"
 	    xmlns:app="http://schemas.android.com/apk/res-auto"
 	    xmlns:tools="http://schemas.android.com/tools"
@@ -9,16 +9,16 @@
         app:cardCornerRadius="4dp"	    
 		app:cardBackgroundColor="@color/colorBackground">
 
-        <android.support.constraint.ConstraintLayout
+        <androidx.constraintlayout.widget.ConstraintLayout
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content">
 
-                <android.support.constraint.ConstraintLayout
+             <androidx.constraintlayout.widget.ConstraintLayout
                android:id="@+id/info_item_imageView_wrapper"
 			    android:layout_width="match_parent"
 			    android:layout_height="280dp">
 
-                    <android.support.v7.widget.AppCompatImageView
+                    <androidx.appcompat.widget.AppCompatImageView
 						        android:id="@+id/info_item_imageView_loading"
 		                        android:layout_width="24dp"
 						        android:layout_height="24dp"	                    											
@@ -28,7 +28,7 @@
 		                        app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintBottom_toBottomOf="parent"/>
             
-                     <android.support.v7.widget.AppCompatImageView
+                    <androidx.appcompat.widget.AppCompatImageView
 						        android:id="@+id/info_item_imageView_thumb"
 		                        android:layout_width="match_parent"                                
 						        android:layout_height="280dp"	                    											
@@ -38,9 +38,8 @@
 		                        app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintBottom_toBottomOf="parent"/> 
 
-            </android.support.constraint.ConstraintLayout>
-	        	    
-
+            </androidx.constraintlayout.widget.ConstraintLayout>
+	        
 	         <TextView
 					  android:id="@+id/info_item_title_textView"
 					  android:layout_width="0dp"
@@ -70,9 +69,8 @@
 	                  app:layout_constraintStart_toStartOf="parent"
 		              app:layout_constraintEnd_toEndOf="parent"
 	    	          app:layout_constraintTop_toBottomOf="@+id/info_item_title_textView"/>
-
               
-             <android.support.v7.widget.AppCompatImageView
+             <androidx.appcompat.widget.AppCompatImageView
 						        android:id="@+id/info_item_imageView_share"
 		                        android:layout_width="24dp"
 						        android:layout_height="24dp"
@@ -99,6 +97,6 @@
 	                  app:layout_constraintEnd_toEndOf="parent"
                       app:layout_constraintBottom_toBottomOf="@+id/info_item_imageView_share"/>
 
-    </android.support.constraint.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
-	</android.support.v7.widget.CardView>	
+	</androidx.cardview.widget.CardView>	

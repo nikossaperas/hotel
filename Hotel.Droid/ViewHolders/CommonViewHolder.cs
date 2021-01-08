@@ -1,7 +1,7 @@
 ﻿using System;
 using Android.Runtime;
-using Android.Support.V7.Widget;
 using Android.Views;
+using AndroidX.AppCompat.Widget;
 using AndroidX.RecyclerView.Widget;
 
 namespace Hotel.Droid.ViewHolders
