@@ -1,6 +1,5 @@
 ﻿using Android.OS;
 using Android.Views;
-using Android.Support.V7.Widget;
 using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -11,6 +10,7 @@ using Android.Widget;
 using System.Reactive.Linq;
 using System.Threading;
 using System.Reactive.Concurrency;
+using AndroidX.AppCompat.Widget;
 using AndroidX.RecyclerView.Widget;
 using Hotel.Droid.Activities;
 using Hotel.Droid.Helpers;

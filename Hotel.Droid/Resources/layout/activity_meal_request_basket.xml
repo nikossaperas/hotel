@@ -23,7 +23,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
-            <android.support.constraint.ConstraintLayout
+            <androidx.constraintlayout.widget.ConstraintLayout 
                 android:id="@+id/meal_request_basket_constraint"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -104,13 +104,13 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/meal_request_basket_top_horizontal_view"/>
 
-                <android.support.v7.widget.RecyclerView
-                    android:id="@+id/meal_request_basket_recyclerView"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/meal_request_basket_order_textview"/>
+                <androidx.recyclerview.widget.RecyclerView
+                   android:id="@+id/meal_request_basket_recyclerView"
+                   android:layout_width="match_parent"
+                   android:layout_height="wrap_content"
+                   app:layout_constraintStart_toStartOf="parent"
+                   app:layout_constraintEnd_toEndOf="parent"
+                   app:layout_constraintTop_toBottomOf="@+id/meal_request_basket_order_textview"/>
 
                 <TextView
                   android:id="@+id/meal_request_basket_total_textview"
@@ -135,7 +135,7 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/meal_request_basket_total_textview"/>
 
-                <android.support.design.widget.TextInputLayout
+                <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:theme="@style/TextInputLayoutAppearance"
@@ -146,15 +146,15 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/meal_request_basket_bottom_line_view">
 
-                    <android.support.design.widget.TextInputEditText
+                    <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/meal_request_basket_notes_edit_text"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="Add your order notes" />
 
-                </android.support.design.widget.TextInputLayout>
+                </com.google.android.material.textfield.TextInputLayout>
 
-            </android.support.constraint.ConstraintLayout >
+            </androidx.constraintlayout.widget.ConstraintLayout >
 
         </LinearLayout>
 

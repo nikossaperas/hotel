@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.v7.widget.CardView
+<androidx.cardview.widget.CardView
         xmlns:app="http://schemas.android.com/apk/res-auto"
         xmlns:android="http://schemas.android.com/apk/res/android"
 		android:id="@+id/transfer_request_destination_cardview"		
@@ -10,12 +10,12 @@
         android:layout_margin="5dp"
         app:cardBackgroundColor="@color/colorBackground">
 
-        <android.support.constraint.ConstraintLayout 
+        <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/transfer_request_destination_cardview_constraint"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent">
             
-            <android.support.constraint.Guideline
+            <androidx.constraintlayout.widget.Guideline
 							android:id="@+id/transfer_request_destination_center_card_guideline"
 							android:layout_width="wrap_content"
 							android:layout_height="wrap_content"
@@ -71,6 +71,6 @@
 							app:layout_constraintBottom_toBottomOf="parent">
 			</Button>
                         
-        </android.support.constraint.ConstraintLayout >
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
-</android.support.v7.widget.CardView>
+</androidx.cardview.widget.CardView>

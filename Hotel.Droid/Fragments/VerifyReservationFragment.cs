@@ -8,11 +8,12 @@ using Android.OS;
 using Android.Views;
 using Android.Widget;
 using System.Reactive.Linq;
-using Android.Support.V7.Widget;
 using Xamarin.Essentials;
 using System.Threading;
 using Android.Views.InputMethods;
+using AndroidX.AppCompat.Widget;
 using AndroidX.CardView.Widget;
+using AndroidX.Fragment.App;
 using Framework.Models;
 using Google.Android.Material.FloatingActionButton;
 using Google.Android.Material.Snackbar;
@@ -28,7 +29,7 @@ using Exception = System.Exception;
 
 namespace Hotel.Droid.Fragments
 {
-	public class VerifyReservationFragment : Android.Support.V4.App.Fragment
+	public class VerifyReservationFragment : Fragment
 	{
 		private VerifyReservationTask verifyReservationTask;
 		private VerifyPartnerTask verifyPartnerTask;

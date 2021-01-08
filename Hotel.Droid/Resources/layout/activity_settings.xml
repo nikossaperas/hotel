@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.design.widget.CoordinatorLayout 
+<androidx.coordinatorlayout.widget.CoordinatorLayout 
 	xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
 	android:background="@color/colorPrimary">
 
-	<android.support.constraint.ConstraintLayout  
+	<androidx.constraintlayout.widget.ConstraintLayout 
 	android:layout_width="match_parent"
     android:layout_height="match_parent"
     app:layout_behavior="@string/appbar_scrolling_view_behavior">
@@ -25,7 +25,7 @@
  					app:layout_constraintEnd_toEndOf="parent"
 					app:layout_constraintBottom_toBottomOf="parent"/>		
 
-		<android.support.constraint.ConstraintLayout
+		<androidx.constraintlayout.widget.ConstraintLayout
 			android:id="@+id/settings_more_constraint"
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
@@ -36,7 +36,7 @@
 			app:layout_constraintEnd_toEndOf="parent"
 			app:layout_constraintTop_toBottomOf="@+id/versionnumber_textview">
 
-			<android.support.v7.widget.AppCompatImageView
+			<androidx.appcompat.widget.AppCompatImageView
 				android:id="@+id/settings_imageView_more"
 				android:layout_width="24dp"
 				android:layout_height="24dp"			    
@@ -46,7 +46,7 @@
 				app:layout_constraintTop_toTopOf="parent"
 				app:layout_constraintBottom_toBottomOf="parent"/>
 
-			<android.support.constraint.Guideline
+			<androidx.constraintlayout.widget.Guideline
 						android:id="@+id/settings_more_guideline"
 						android:layout_width="wrap_content"
 						android:layout_height="wrap_content"
@@ -65,8 +65,8 @@
 					app:layout_constraintTop_toTopOf="@+id/settings_imageView_more"
 					app:layout_constraintBottom_toBottomOf="@+id/settings_imageView_more"/>
 
-		</android.support.constraint.ConstraintLayout>		
+		</androidx.constraintlayout.widget.ConstraintLayout>		
 
-	</android.support.constraint.ConstraintLayout>
+	</androidx.constraintlayout.widget.ConstraintLayout>
 
-</android.support.design.widget.CoordinatorLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

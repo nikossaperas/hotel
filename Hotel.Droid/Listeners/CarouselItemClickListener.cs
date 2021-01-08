@@ -1,11 +1,11 @@
-﻿using Android.App;
+﻿using System;
+using Android.App;
 using Android.Content;
 using Android.Views;
-using System;
+using AndroidX.Fragment.App;
 using AndroidX.RecyclerView.Widget;
 using Hotel.Droid.Activities;
 using Hotel.Droid.Helpers;
-using Android.Support.V4.App;
 
 namespace Hotel.Droid.Listeners
 {

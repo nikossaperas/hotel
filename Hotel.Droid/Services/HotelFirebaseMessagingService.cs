@@ -4,7 +4,7 @@ using Android.App;
 using Firebase.Messaging;
 using WindowsAzure.Messaging;
 using Android.Content;
-using Android.Support.V4.App;
+using AndroidX.Core.App;
 using Framework.Common;
 using Hotel.Droid.Activities;
 using Microsoft.AppCenter.Crashes;

@@ -2,11 +2,10 @@
 using Android.App;
 using Android.Content;
 using Android.Graphics;
-using Android.Support.V4.Content.Res;
 using Android.Text;
 using Android.Text.Style;
 using Android.Views;
-using Android.Views.InputMethods;
+using AndroidX.Core.Content.Resources;
 using Google.Android.Material.Snackbar;
 using Hotel.Droid.Activities;
 using Framework.Common;

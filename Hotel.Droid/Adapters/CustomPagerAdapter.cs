@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using Android.Support.V4.App;
 using Android.Views;
+using AndroidX.Fragment.App;
 
 namespace Hotel.Droid.Adapters
 {

@@ -1,7 +1,7 @@
 ﻿using System.Linq;
-using Android.Support.V4.View;
 using Android.Views;
 using Android.Widget;
+using AndroidX.ViewPager.Widget;
 using Framework.Common;
 using Hotel.Droid.Helpers;
 using Java.Lang;

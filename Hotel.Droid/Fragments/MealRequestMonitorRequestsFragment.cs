@@ -13,6 +13,7 @@ using Microsoft.AppCenter.Crashes;
 using Xamarin.Essentials;
 using Plugin.SimpleAudioPlayer;
 using System.IO;
+using AndroidX.Fragment.App;
 using AndroidX.RecyclerView.Widget;
 using Framework.Common;
 using Framework.Models;
@@ -36,7 +37,7 @@ namespace Hotel.Droid.Fragments
 		private Query firebaseMealRequestsQuery;
 		private IChildEventListener firebaseMealRequestsChildEventListener;
 		private IValueEventListener firebaseCountMealRequestsEventListener;
-		private Android.Support.V4.App.DialogFragment mealRequestMonitorDialog;
+		private DialogFragment mealRequestMonitorDialog;
 		private TextView noItemsTextView;
 		private ProgressBar mealRequestsProgress;
 		private bool isInDetailsMode;

@@ -37,7 +37,7 @@ namespace Hotel.Droid.Activities
 		private Query firebaseBasicServiceRequestsQuery;
 		private IChildEventListener firebaseBasicServiceRequestsChildEventListener;
 		private IValueEventListener firebaseCountBasicServiceRequestsEventListener;
-		private Android.Support.V4.App.DialogFragment basicServiceRequestMonitorDialog;
+		private AndroidX.Fragment.App.DialogFragment basicServiceRequestMonitorDialog;
 		private TextView noItemsTextView;
 		private ProgressBar basicServiceRequestsProgress;
 		private bool isInDetailsMode;
