@@ -78,14 +78,6 @@ namespace Hotel.Droid.Helpers
 					{
 						return "Events";
 					}
-				case DroidPages.VerifyReservation:
-					{
-						return "Verify Reservation";
-					}
-				case DroidPages.RequestedServices:
-					{
-						return "Requested Services";
-					}
 				case DroidPages.ThingsToMap:
 					{
 						return DroidPages.ThingsToMap.ToString();

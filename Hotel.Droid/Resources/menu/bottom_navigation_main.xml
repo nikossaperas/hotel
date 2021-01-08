@@ -25,7 +25,7 @@
   <item
     android:id="@+id/nav_mykonos"
     android:enabled="true"
-    android:icon="@drawable/ic_menu_small_circle_solid"
+    android:icon="@drawable/ic_menu_island"
     android:title="Mykonos"
     app:actionViewClass="android.widget.ImageButton"
     app:showAsAction="always" />
