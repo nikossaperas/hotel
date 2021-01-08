@@ -73,7 +73,7 @@
 					android:layout_width="0dp"
 					android:layout_height="0dp"
 					android:layout_margin="0dp"
-					app:cardElevation="4dp"
+					app:cardElevation="0dp"
 					app:cardCornerRadius="0dp"	
 					android:gravity="center"
 					app:cardBackgroundColor="@color/colorPrimaryDark"
@@ -101,18 +101,18 @@
 						android:layout_height="wrap_content"			
 						android:text="Restaurants"			
 						android:layout_margin="5dp"
-			            android:textAlignment="center"
+                        android:textAlignment="center"
 			     		android:gravity="center_horizontal"
 						android:textColor="@color/colorPrimaryDark"
 						android:fontFamily="@font/laila"
 						app:layout_constraintStart_toStartOf="parent"
 						app:layout_constraintEnd_toEndOf="parent"
-						app:layout_constraintTop_toBottomOf="@+id/fragment_info_restaurants_cardview"
-						app:layout_constraintBottom_toBottomOf="parent"/>
+						app:layout_constraintTop_toBottomOf="@+id/fragment_info_restaurants_cardview"/>
 		      
 			   <View 
 					    android:layout_width="match_parent"
 						android:layout_height="1dp"
+			            android:layout_marginBottom="3dp"
 			            android:background="@color/colorPrimaryDark"
 		                app:layout_constraintStart_toStartOf="parent"
 						app:layout_constraintEnd_toEndOf="parent"
@@ -139,12 +139,12 @@
 							android:orientation="horizontal"
 							app:layout_constraintGuide_percent="0.8" />
 
-		<android.support.v7.widget.CardView
+		       <android.support.v7.widget.CardView
 					android:id="@+id/fragment_info_museums_cardview"				
 					android:layout_width="0dp"
 					android:layout_height="0dp"
 					android:layout_margin="0dp"
-					app:cardElevation="4dp"
+					app:cardElevation="0dp"
 					app:cardCornerRadius="0dp"	
 					android:gravity="center"
 					app:cardBackgroundColor="@color/colorPrimaryDark"
@@ -181,10 +181,11 @@
 						app:layout_constraintTop_toBottomOf="@+id/fragment_info_museums_cardview"
 						app:layout_constraintBottom_toBottomOf="parent"/>
 		      
-				<View 
+			   <View 
 					    android:layout_width="match_parent"
-						android:layout_height="1dp"
-			            android:background="@color/colorPrimaryDark"
+                        android:layout_height="1dp"
+                        android:layout_marginBottom="3dp"
+                        android:background="@color/colorPrimaryDark"
 		                app:layout_constraintStart_toStartOf="parent"
 						app:layout_constraintEnd_toEndOf="parent"
 						app:layout_constraintTop_toBottomOf="@+id/fragment_info_museums_textview"
@@ -210,12 +211,12 @@
 							android:orientation="horizontal"
 							app:layout_constraintGuide_percent="0.8" />
 
-		<android.support.v7.widget.CardView
+	       <android.support.v7.widget.CardView
 					android:id="@+id/fragment_info_souvenirsandlocalproducts_cardview"				
 					android:layout_width="0dp"
 					android:layout_height="0dp"
 					android:layout_margin="0dp"
-					app:cardElevation="4dp"
+					app:cardElevation="0dp"
 					app:cardCornerRadius="0dp"	
 					android:gravity="center"
 					app:cardBackgroundColor="@color/colorPrimaryDark"
@@ -237,7 +238,7 @@
 
 			</android.support.v7.widget.CardView>
 
-		       <TextView
+		   <TextView
 						android:id="@+id/fragment_info_souvenirsandlocalproducts_textview"
 						android:layout_width="wrap_content"
 						android:layout_height="wrap_content"			
@@ -252,16 +253,17 @@
 						app:layout_constraintTop_toBottomOf="@+id/fragment_info_souvenirsandlocalproducts_cardview"
 						app:layout_constraintBottom_toBottomOf="parent"/>
 		      
-				<View 
+           <View 
 					    android:layout_width="match_parent"
-						android:layout_height="1dp"
-			            android:background="@color/colorPrimaryDark"
+                        android:layout_height="1dp"
+                        android:layout_marginBottom="3dp"
+                        android:background="@color/colorPrimaryDark"
 		                app:layout_constraintStart_toStartOf="parent"
 						app:layout_constraintEnd_toEndOf="parent"
 						app:layout_constraintTop_toBottomOf="@+id/fragment_info_souvenirsandlocalproducts_textview"
 						app:layout_constraintBottom_toBottomOf="parent"/>
 
-			</android.support.constraint.ConstraintLayout>
+           </android.support.constraint.ConstraintLayout>
 
 	<android.support.constraint.ConstraintLayout 
 				android:id="@+id/fragment_info_transportation_constraint"
@@ -274,7 +276,7 @@
 				app:layout_constraintTop_toBottomOf="@+id/fragment_info_middle_horizontal_guideline"
 				app:layout_constraintBottom_toTopOf="@+id/fragment_info_bottom_guideline">
 
-		  <android.support.constraint.Guideline
+               <android.support.constraint.Guideline
 							android:id="@+id/fragment_info_transportation_horizontal_guideline"
 							android:layout_width="wrap_content"
 							android:layout_height="wrap_content"
@@ -286,7 +288,7 @@
 					android:layout_width="0dp"
 					android:layout_height="0dp"
 					android:layout_margin="0dp"
-					app:cardElevation="4dp"
+					app:cardElevation="0dp"
 					app:cardCornerRadius="0dp"	
 					android:gravity="center"
 					app:cardBackgroundColor="@color/colorPrimaryDark"
@@ -325,8 +327,9 @@
 		      
 			   <View 
 					    android:layout_width="match_parent"
-						android:layout_height="1dp"
-			            android:background="@color/colorPrimaryDark"
+                        android:layout_height="1dp"
+                        android:layout_marginBottom="3dp"
+                        android:background="@color/colorPrimaryDark"
 		                app:layout_constraintStart_toStartOf="parent"
 						app:layout_constraintEnd_toEndOf="parent"
 						app:layout_constraintTop_toBottomOf="@+id/fragment_info_transportation_textview"
