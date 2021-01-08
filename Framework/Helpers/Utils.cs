@@ -81,7 +81,6 @@ namespace Framework.Helpers
 			return $"https://{Constants.FirebaseApplicationName}/{collectionName}.json?orderBy=\"{filterProperty}\"&equalTo={filterValue}&access_token=";
 
 		}
-
 		public static string ToPlural(string baseString)
 		{
 			return baseString + "s";
@@ -111,9 +110,9 @@ namespace Framework.Helpers
 			return $"{roomService}Requests";
 		}
 
-		public static string GetCollectionType(string collectionName)
+		public static string GetServiceType(string serviceName)
         {
-			return collectionName.TrimEnd('s');
+			return serviceName.TrimEnd('s');
         }
 
 		public static string GetCollectionName(Enums.HotelServices hotelService)
@@ -130,7 +129,7 @@ namespace Framework.Helpers
 		{
 			return collectionName.Replace("Requests", "");
 		} 
-
+		
 		public static string MoneyToString(string money)
 		{
 			return (decimal.Parse(money, new NumberFormatInfo() { NumberDecimalSeparator = ".", NumberDecimalDigits = 2 })).ToString("N", CultureInfo.InvariantCulture);
@@ -197,7 +196,7 @@ namespace Framework.Helpers
 
 				return success;
 			}
-			catch (Exception ex) when (ex is System.OperationCanceledException)
+			catch (Exception ex) when (ex is OperationCanceledException)
 			{
 
 			}

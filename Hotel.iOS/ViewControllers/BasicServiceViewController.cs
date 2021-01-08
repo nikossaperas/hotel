@@ -468,7 +468,7 @@ namespace Hotel.iOS.ViewControllers
                                  headers.Add("ServerAPIToken", serverAPIToken);
                                  headers.Add("FirebaseUserToken", firebaseUserToken);
 
-                                 string updateBasicServiceStatusURL = Urls.GetBasicServiceStatusUpdateUrl(Utils.GetCollectionType(this.ServiceRequest), this.BasicServiceRequest.Key, ((int)Enums.BasicServiceRequestsStatus.UserCanceled).ToString(), "NaN");
+                                 string updateBasicServiceStatusURL = Urls.GetBasicServiceStatusUpdateUrl(Utils.GetServiceType(this.ServiceRequest), this.BasicServiceRequest.Key, ((int)Enums.BasicServiceRequestsStatus.UserCanceled).ToString(), "NaN");
 
                                  await iOSUtils.GetJson(updateBasicServiceStatusURL, CancellationToken.None, headers);
 

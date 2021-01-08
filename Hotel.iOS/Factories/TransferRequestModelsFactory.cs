@@ -26,7 +26,7 @@ namespace Hotel.iOS.Factories
 				ScheduleTime = scheduleTime != null ? ((DateTime)scheduleTime).ToString("dd/MM/yyyy hh:mm:ss") : string.Empty,
 				ClientLocation = string.Empty,
 				DriverLocation = string.Empty,
-				DriverInstallationId = string.Empty,
+				PartnerInstallationId = string.Empty,
 				ReservationCode = reservationCode,
 				Total = total,
 				PickUpAddress = pickUpAddress,
@@ -54,7 +54,7 @@ namespace Hotel.iOS.Factories
 			haspMapModel.Add((NSString)"DriverLocation", (NSString)model.DriverLocation);
 			haspMapModel.Add((NSString)"ClientLocation", (NSString)model.ClientLocation);
 			haspMapModel.Add((NSString)"ScheduleTime", (NSString)model.ScheduleTime);
-			haspMapModel.Add((NSString)"DriverInstallationId", (NSString)model.DriverInstallationId);
+			haspMapModel.Add((NSString)"PartnerInstallationId", (NSString)model.PartnerInstallationId);
 			haspMapModel.Add((NSString)"PickUpAddress", (NSString)model.PickUpAddress);
 			haspMapModel.Add((NSString)"DestinationAddress", (NSString)model.DestinationAddress);
 			haspMapModel.Add((NSString)"InstallationId_Status", (NSString)$"{model.InstallationId}_{((int)model.Status).ToString()}");
@@ -120,7 +120,7 @@ namespace Hotel.iOS.Factories
 					transferRequestModel.DriverLocation = GetStringValue(childDictionary, "DriverLocation");
 					transferRequestModel.ClientLocation = GetStringValue(childDictionary, "ClientLocation");
 					transferRequestModel.ScheduleTime = GetStringValue(childDictionary, "ScheduleTime");
-					transferRequestModel.DriverInstallationId = GetStringValue(childDictionary, "DriverInstallationId");
+					transferRequestModel.PartnerInstallationId = GetStringValue(childDictionary, "PartnerInstallationId");
 					transferRequestModel.PickUpAddress = GetStringValue(childDictionary, "PickUpAddress");
 					transferRequestModel.DestinationAddress = GetStringValue(childDictionary, "DestinationAddress");
 					transferRequestModel.Payment3DSecureRedirectUrl = GetStringValue(childDictionary, "Payment3DSecureRedirectUrl");
@@ -168,7 +168,7 @@ namespace Hotel.iOS.Factories
 				transferRequestModel.DriverLocation = childrenDictionary.ContainsKey(new NSString("DriverLocation")) ? childrenDictionary["DriverLocation"].ToString() : null;
 				transferRequestModel.ClientLocation = childrenDictionary.ContainsKey(new NSString("ClientLocation")) ? childrenDictionary["ClientLocation"].ToString() : null;
 				transferRequestModel.ScheduleTime = childrenDictionary.ContainsKey(new NSString("ScheduleTime")) ? childrenDictionary["ScheduleTime"].ToString() : null;
-				transferRequestModel.DriverInstallationId = childrenDictionary.ContainsKey(new NSString("DriverInstallationId")) ? childrenDictionary["DriverInstallationId"].ToString() : null;
+				transferRequestModel.PartnerInstallationId = childrenDictionary.ContainsKey(new NSString("PartnerInstallationId")) ? childrenDictionary["PartnerInstallationId"].ToString() : null;
 				transferRequestModel.PickUpAddress = childrenDictionary.ContainsKey(new NSString("PickUpAddress")) ? childrenDictionary["PickUpAddress"].ToString() : null;
 				transferRequestModel.DestinationAddress = childrenDictionary.ContainsKey(new NSString("DestinationAddress")) ? childrenDictionary["DestinationAddress"].ToString() : null;
 				transferRequestModel.Payment3DSecureRedirectUrl = childrenDictionary.ContainsKey(new NSString("Payment3DSecureRedirectUrl")) ? childrenDictionary["Payment3DSecureRedirectUrl"].ToString() : null;
@@ -232,7 +232,7 @@ namespace Hotel.iOS.Factories
 						transferRequestModel.DriverLocation = GetStringValue(childDictionary, "DriverLocation");
 						transferRequestModel.ClientLocation = GetStringValue(childDictionary, "ClientLocation");
 						transferRequestModel.ScheduleTime = GetStringValue(childDictionary, "ScheduleTime");
-						transferRequestModel.DriverInstallationId = GetStringValue(childDictionary, "DriverInstallationId");
+						transferRequestModel.PartnerInstallationId = GetStringValue(childDictionary, "PartnerInstallationId");
 						transferRequestModel.PickUpAddress = GetStringValue(childDictionary, "PickUpAddress");
 						transferRequestModel.DestinationAddress = GetStringValue(childDictionary, "DestinationAddress");
 						transferRequestModel.Payment3DSecureRedirectUrl = GetStringValue(childDictionary, "Payment3DSecureRedirectUrl");

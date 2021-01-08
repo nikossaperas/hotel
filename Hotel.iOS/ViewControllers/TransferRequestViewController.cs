@@ -98,7 +98,7 @@ namespace Hotel.iOS
                     }
                     else
                     {
-                        (UIHelpers.GetCurrentNavigationController() as UINavigationController).PopViewController(false);
+                        (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
                         return;
                     }
                 };

@@ -248,7 +248,7 @@ namespace Hotel.Droid.Activities
 						transferRequestsMonitorAdapter.NotifyItemRemoved(oldItemIndex);
 
 						//Check if the driver on the request is the current driver
-						if (updatedItem.DriverInstallationId == HotelApplication.Instance.InstallationId)
+						if (updatedItem.PartnerInstallationId == HotelApplication.Instance.InstallationId)
 						{
 							GoToTransferInProgressDriverActivity(updatedItem.Key);
 						}
@@ -541,14 +541,14 @@ namespace Hotel.Droid.Activities
 						string status = snapshot.Child("Status").Value.ToString();
 						string scheduleTime = snapshot.Child("ScheduleTime").Value.ToString();
 						string reservationCode = snapshot.Child("ReservationCode").Value.ToString();
-						string driverInstallationId = snapshot.Child("DriverInstallationId").Value.ToString();
+						string partnerInstallationId = snapshot.Child("PartnerInstallationId").Value.ToString();
 						string pickupAddress = snapshot.Child("PickUpAddress").Value.ToString();
 						string destinationAddress = snapshot.Child("DestinationAddress").Value.ToString();
 						string total = snapshot.Child("Total").Value.ToString();
 						string userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
 						string key = snapshot.Key;
 
-						transferRequest = TransferRequestModelsFactory.FromFirebaseObject(id, installationId, pickUpLat, pickUpLng, destinatinLat, destinatinLng, requestTime, scheduleTime, reservationCode, status, pickupAddress, destinationAddress, total, driverInstallationId, userIdentifier);
+						transferRequest = TransferRequestModelsFactory.FromFirebaseObject(id, installationId, pickUpLat, pickUpLng, destinatinLat, destinatinLng, requestTime, scheduleTime, reservationCode, status, pickupAddress, destinationAddress, total, partnerInstallationId, userIdentifier);
 						transferRequest.Key = key;
 
 						transferRequestsMonitorActivity.HandleTransferRequestAdded(transferRequest);
@@ -573,14 +573,14 @@ namespace Hotel.Droid.Activities
 						string status = snapshot.Child("Status").Value.ToString();
 						string scheduleTime = snapshot.Child("ScheduleTime").Value.ToString();
 						string reservationCode = snapshot.Child("ReservationCode").Value.ToString();
-						string driverInstallationId = snapshot.Child("DriverInstallationId").Value.ToString();
+						string partnerInstallationId = snapshot.Child("PartnerInstallationId").Value.ToString();
 						string pickupAddress = snapshot.Child("PickUpAddress").Value.ToString();
 						string destinationAddress = snapshot.Child("DestinationAddress").Value.ToString();
 						string total = snapshot.Child("Total").Value.ToString();
 						string userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
 						string key = snapshot.Key;
 
-						TransferRequest transferRequest = TransferRequestModelsFactory.FromFirebaseObject(id, installationId, pickUpLat, pickUpLng, destinatinLat, destinatinLng, requestTime, scheduleTime, reservationCode, status, pickupAddress, destinationAddress, total, driverInstallationId, userIdentifier);
+						TransferRequest transferRequest = TransferRequestModelsFactory.FromFirebaseObject(id, installationId, pickUpLat, pickUpLng, destinatinLat, destinatinLng, requestTime, scheduleTime, reservationCode, status, pickupAddress, destinationAddress, total, partnerInstallationId, userIdentifier);
 						transferRequest.Key = key;
 
 						transferRequestsMonitorActivity.HandleTransferRequestChanged(transferRequest);
@@ -641,13 +641,13 @@ namespace Hotel.Droid.Activities
 							string status = childSnapshot.Child("Status").Value.ToString();
 							string scheduleTime = childSnapshot.Child("ScheduleTime").Value.ToString();
 							string reservationCode = childSnapshot.Child("ReservationCode").Value.ToString();
-							string driverInstallationId = childSnapshot.Child("DriverInstallationId").Value.ToString();
+							string partnerInstallationId = childSnapshot.Child("PartnerInstallationId").Value.ToString();
 							string pickupAddress = childSnapshot.Child("PickUpAddress").Value.ToString();
 							string destinationAddress = childSnapshot.Child("DestinationAddress").Value.ToString();
 							string total = childSnapshot.Child("Total").Value.ToString();
 							string userIdentifier = childSnapshot.Child("UserIdentifier").Value.ToString();
 
-							TransferRequest model = TransferRequestModelsFactory.FromFirebaseObject(id, installationId, pickUpLat, pickUpLng, destinatinLat, destinatinLng, requestTime, scheduleTime, reservationCode, status, pickupAddress, destinationAddress, total, driverInstallationId, userIdentifier);
+							TransferRequest model = TransferRequestModelsFactory.FromFirebaseObject(id, installationId, pickUpLat, pickUpLng, destinatinLat, destinatinLng, requestTime, scheduleTime, reservationCode, status, pickupAddress, destinationAddress, total, partnerInstallationId, userIdentifier);
 							transferRequestModels.Add(model);
 						}
 					}

@@ -952,14 +952,14 @@ namespace Hotel.Droid.Activities
 						string status = snapshot.Child("Status").Value.ToString();
 						string scheduleTime = snapshot.Child("ScheduleTime").Value.ToString();
 						string reservationCode = snapshot.Child("ReservationCode").Value.ToString();
-						string driverInstallationId = snapshot.Child("DriverInstallationId").Value.ToString();
+						string partnerInstallationId = snapshot.Child("PartnerInstallationId").Value.ToString();
 						string pickupAddress = snapshot.Child("PickUpAddress").Value.ToString();
 						string destinationAddress = snapshot.Child("DestinationAddress").Value.ToString();
 						string total = snapshot.Child("Total").Value.ToString();
 						string payment3DSecureRedirectUrl = snapshot.Child("Payment3DSecureRedirectUrl").Value.ToString();
 						string userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
 
-						transferRequest = TransferRequestModelsFactory.FromFirebaseObject(id, installationId, pickUpLat, pickUpLng, destinatinLat, destinatinLng, requestTime, scheduleTime, reservationCode, status, pickupAddress, destinationAddress, total, driverInstallationId, userIdentifier, payment3DSecureRedirectUrl);
+						transferRequest = TransferRequestModelsFactory.FromFirebaseObject(id, installationId, pickUpLat, pickUpLng, destinatinLat, destinatinLng, requestTime, scheduleTime, reservationCode, status, pickupAddress, destinationAddress, total, partnerInstallationId, userIdentifier, payment3DSecureRedirectUrl);
 					}
 
 					stripePaymentActivity.HandleTransferRequestItemResponse(transferRequest);

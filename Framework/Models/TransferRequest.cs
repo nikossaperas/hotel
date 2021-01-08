@@ -37,7 +37,7 @@ namespace Framework.Models
 
 		public string ReservationCode { get; set; }
 
-		public string DriverInstallationId { get; set; }
+		public string PartnerInstallationId { get; set; }
 
 		public string PickUpAddress { get; set; }
 

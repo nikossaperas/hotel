@@ -4,19 +4,19 @@ namespace Framework.Helpers
 {
 	public static class Urls
 	{
-		public static string GetBasicServiceStatusUpdateUrl(string serviceName,string updateItemKey,string newStatus,string installationId)
+		public static string GetBasicServiceStatusUpdateUrl(string serviceType,string updateItemKey,string newStatus,string partnerInstallationId = null)
 		{
-			return $"https://{Constants.ApplicationDomain}/UpdateStatus/BasicService/{serviceName}/{updateItemKey}/{newStatus}/{installationId}";
+			return $"https://{Constants.ApplicationDomain}/UpdateStatus/BasicService/{serviceType}/{updateItemKey}/{newStatus}/{partnerInstallationId??"NaN"}";
 		}
 
-		public static string GetTransferRequestStatusUpdateUrl(string updateItemKey,string newStatus,string installationId)
+		public static string GetTransferRequestStatusUpdateUrl(string updateItemKey,string newStatus,string partnerInstallationId = null)
 		{	
-			return $"https://{Constants.ApplicationDomain}/UpdateStatus/TransferRequest/{updateItemKey}/{newStatus}/{installationId}";
+			return $"https://{Constants.ApplicationDomain}/UpdateStatus/TransferRequest/{updateItemKey}/{newStatus}/{partnerInstallationId??"NaN"}";
 		}
 
-		public static string GetMealRequestStatusUpdateUrl(string updateItemKey,string newStatus,string installationId)
+		public static string GetMealRequestStatusUpdateUrl(string updateItemKey,string newStatus,string partnerInstallationId = null)
 		{
-			return $"https://{Constants.ApplicationDomain}/UpdateStatus/MealRequest/{updateItemKey}/{newStatus}/{installationId}";
+			return $"https://{Constants.ApplicationDomain}/UpdateStatus/MealRequest/{updateItemKey}/{newStatus}/{partnerInstallationId??"NaN"}";
 		}
 
 		public static string GetInfosUrl(string infoOptionType)

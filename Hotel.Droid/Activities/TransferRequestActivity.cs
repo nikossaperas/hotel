@@ -1630,13 +1630,13 @@ namespace Hotel.Droid.Activities
 							string status = childSnapshot.Child("Status").Value.ToString();
 							string scheduleTime = childSnapshot.Child("ScheduleTime").Value.ToString();
 							string reservationCode = childSnapshot.Child("ReservationCode").Value.ToString();
-							string driverInstallationId = childSnapshot.Child("DriverInstallationId").Value.ToString();
+							string partnerInstallationId = childSnapshot.Child("PartnerInstallationId").Value.ToString();
 							string pickupAddress = childSnapshot.Child("PickUpAddress").Value.ToString();
 							string destinationAddress = childSnapshot.Child("DestinationAddress").Value.ToString();
 							string total = childSnapshot.Child("Total").Value.ToString();
 							string userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
 
-							TransferRequest model = TransferRequestModelsFactory.FromFirebaseObject(id, installationId, pickUpLat, pickUpLng, destinatinLat, destinatinLng, requestTime, scheduleTime, reservationCode, status, pickupAddress, destinationAddress, total, driverInstallationId, userIdentifier);
+							TransferRequest model = TransferRequestModelsFactory.FromFirebaseObject(id, installationId, pickUpLat, pickUpLng, destinatinLat, destinatinLng, requestTime, scheduleTime, reservationCode, status, pickupAddress, destinationAddress, total, partnerInstallationId, userIdentifier);
 							transferRequestModels.Add(model);
 						}
 						inprogressTransferRequest = transferRequestModels.FirstOrDefault();
