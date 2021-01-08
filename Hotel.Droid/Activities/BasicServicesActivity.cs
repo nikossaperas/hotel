@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Reactive.Linq;
 using System.Reactive.Subjects;
 using System.Threading.Tasks;
@@ -556,41 +555,6 @@ namespace Hotel.Droid.Activities
 				activity?.HandleServiceRequestStatusChange(snapshot.Value.ToString(), this.key);
 			}
 		}
-
-		//private class FirebaseServiceRequestUpdateStatusTask : AsyncTask
-		//{
-		//	private Enums.BasicServiceRequestsStatus status;
-		//	private string key;
-		//	private string installationId;
-		//	private string serviceType;
-
-		//	public FirebaseServiceRequestUpdateStatusTask(string key, string installId, string service, Enums.BasicServiceRequestsStatus newStatus)
-		//	{
-		//		this.status = newStatus;
-		//		this.installationId = installId;
-		//		this.key = key;
-		//		this.serviceType = service;
-		//	}
-		//	protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
-		//	{
-		//		try
-		//		{
-		//			DatabaseReference itemRef = ServicesProvider.FirebaseClient.Instance.GetReference(this.serviceType).Child(this.key);
-		//			Dictionary<string, Object> updateData = new Dictionary<string, Java.Lang.Object>
-		//			{
-		//				{"Status", (int) this.status},
-		//				{"InstallationId_Status", $"{this.installationId}_{(int) this.status}"}
-		//			};
-		//			itemRef.UpdateChildren(updateData);
-		//		}
-		//		catch (Exception ex)
-		//		{
-		//			Crashes.TrackError(ex);
-		//		}
-
-		//		return null;
-		//	}
-		//}
 
 		private class ServiceAlertDialogListener : Java.Lang.Object, IDialogInterfaceOnClickListener
 		{
