@@ -215,14 +215,7 @@ namespace Hotel.Droid.Activities
 				}
 				else
 				{
-					if (ServicesProvider.FirebaseClient.User == null)
-					{
-						InitTransferRequestFlow();
-					}
-					else
-					{
-						CheckForInProgressTransferRequests();
-					}
+					InitTransferRequestFlow();
 				}
 			}
 		}
@@ -424,7 +417,7 @@ namespace Hotel.Droid.Activities
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (obj) => { HandleCurrentLocation(obj); });
 
-			//NetworkLcation Listener
+			//NetworkLocation Listener
 			networkLocationListener = new NetworkLocationListener(this);
 			locationManager?.RequestLocationUpdates(LocationManager.NetworkProvider, 0, 0f, networkLocationListener);
 
@@ -980,10 +973,9 @@ namespace Hotel.Droid.Activities
 		}
 
 		private void InitTransferRequestFlow()
-		{
+		{	
 			if (InitializeLocationManager() && CheckGPSPermission())
 			{
-				//Show the progress bar
 				EnableProgressBar();
 				RequestLocationUpdates();
 			}
