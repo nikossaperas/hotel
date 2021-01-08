@@ -1,49 +1,24 @@
-﻿using System;
-using System.Linq;
-using System.Net;
-using System.Reactive.Concurrency;
-using System.Reactive.Linq;
-using System.Threading;
-using System.Threading.Tasks;
-using Foundation;
-using Hotel.iOS.Helpers;
-using Microsoft.AppCenter;
-using Microsoft.AppCenter.Crashes;
+using System;
 using UIKit;
-using Xamarin.Essentials;
-using ZXing.Mobile;
-using CoreGraphics;
+using System.Linq;
+using System.Collections.Generic;
+using Hotel.iOS.Helpers;
+using System.Reactive.Linq;
+using System.Reactive.Concurrency;
+using System.Threading;
 using Hotel.iOS.Interfaces;
-using Framework.Common;
-using Framework.Helpers;
 
 namespace Hotel.iOS
 {
-    public partial class AccountViewController : UIViewController, IAccountViewController
+    public partial class AccountViewController : AbstractViewController
     {
-        private IDisposable _submitReservationClickObservable;
-        private IDisposable _qrCodeScanClickObservable;
-        private IDisposable _logOutClickObservable;
-        private CancellationTokenSource _submitReservationCts;
-        private Task _submitReservationTask; 
+        private IDisposable _selectControllerClickObservable;
+        private UIPageViewController PageViewController;
+        private int CurrentControllerIndex;
 
-        //Keyboard Required properties
-        //http://www.gooorack.com/2013/08/28/xamarin-moving-the-view-on-keyboard-show/
-        public virtual float KeyboardScrollAmount { get; set; } // amount to scroll
-        public virtual bool KeyboardMoveViewUp { get; set; } // which direction are we moving
-        public virtual NSObject keyboardUpObserver { get; set; } // Keyboard up movement observer
-        public virtual NSObject KeyboardDownObserver { get; set; } // Keyboard down movement observer
-        public virtual float KeyboardBottomOffset { get { return 187.0f; } }// extra offset
-        //Segmented control height = 44 + 22 + 22 = 88 (Segmened control height + top + bottom margins - from Reservations view controller)
-        //Submit button heigth = 44 + 22 + 22 = 88 (button heigth + top + bottom margins - from Account View controller)
-        //Account label top = 11
-        //Total = 187
-
-        public AccountViewController (IntPtr handle) : base (handle)
+        public AccountViewController(IntPtr handle) : base(handle)
         {
-        }       
-
-        public iOSEnums.Account AccountItem { get; set; }
+        }
 
         public override void ViewDidLoad()
         {
@@ -54,7 +29,36 @@ namespace Hotel.iOS
         public override void ViewWillAppear(bool animated)
         {
             base.ViewWillAppear(animated);
+
+            this.NavigationController.NavigationBar.Hidden = true;
+
             BindSubscriptions();
+        }
+
+        public override void Activated()
+        {
+            BindSubscriptions();
+
+            foreach (var viewController in this.PageViewController?.ViewControllers)
+            {
+                if (viewController is IDisposableViewController disposableViewController)
+                {
+                    disposableViewController.Activated();
+                }
+            }
+        }
+
+        public override void DeActivated()
+        {
+            DisposeSubscriptions();
+
+            foreach (var viewController in this.PageViewController?.ViewControllers)
+            {
+                if (viewController is IDisposableViewController disposableViewController)
+                {
+                    disposableViewController.DeActivated();
+                }
+            }
         }
 
         public override void ViewDidDisappear(bool animated)
@@ -63,425 +67,180 @@ namespace Hotel.iOS
             DisposeSubscriptions();
         }
 
+        public override void BindSubscriptions()
+        {
+            this._selectControllerClickObservable = this._selectControllerClickObservable ?? Observable.FromEventPattern(
+                  handler => this.ReservationUISegmentedControl.ValueChanged += handler,
+                  handler => this.ReservationUISegmentedControl.ValueChanged -= handler)
+              .SubscribeOn(TaskPoolScheduler.Default)
+              .ObserveOn(SynchronizationContext.Current)
+              .Subscribe(onNext: (obj) =>
+              {
+                  int newIndex = this.CurrentControllerIndex;
+
+                  if (this.CurrentControllerIndex == (int)iOSEnums.Account.VerifyReservation)
+                  {
+                      newIndex = (int)iOSEnums.Account.RequestedServices;
+                  }                      
+                  else if(this.CurrentControllerIndex == (int)iOSEnums.Account.RequestedServices)
+                  {
+                      newIndex = (int)iOSEnums.Account.VerifyReservation;
+                  }                                  
+
+                  if (this.CurrentControllerIndex == (int)iOSEnums.Account.VerifyReservation)
+                  {
+                      var next = ViewControllerAtIndex((int)iOSEnums.Account.RequestedServices);
+                      //show Requested Services
+                      this.PageViewController.SetViewControllers(new UIViewController[] { next }, UIPageViewControllerNavigationDirection.Forward, true, null);
+                      this.CurrentControllerIndex = (int)iOSEnums.Account.RequestedServices;
+                  }
+                  else if (this.CurrentControllerIndex == (int)iOSEnums.Account.RequestedServices)
+                  {
+                      var previous = ViewControllerAtIndex((int)iOSEnums.Account.VerifyReservation);
+                      //show Verify Reservation
+                      this.PageViewController.SetViewControllers(new UIViewController[] { previous }, UIPageViewControllerNavigationDirection.Reverse, true, null);
+                      this.CurrentControllerIndex = (int)iOSEnums.Account.VerifyReservation;
+                  }
+              });
+
+            this.PageViewController.DidFinishAnimating += PageViewController_DidFinishAnimating;
+
+            base.BindSubscriptions();
+        }
+
+        public override void DisposeSubscriptions()
+        {
+            _selectControllerClickObservable?.Dispose();
+            _selectControllerClickObservable = null;
+
+            this.PageViewController.DidFinishAnimating -= PageViewController_DidFinishAnimating;
+
+            base.DisposeSubscriptions();
+        }
+
         private void Initialize()
         {
-            //Hide keyboard on every parent View click
-            var gestureRecognizer = new UITapGestureRecognizer(() =>
-            {
-                View.EndEditing(true);
-            });
+            this.PageViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController("PageViewController") as UIPageViewController;
+            //Setting the default background color to the page controller view
+            this.PageViewController.View.BackgroundColor = UIColor.FromCGColor(new CoreGraphics.CGColor(255, 255, 245));
+            this.PageViewController.DataSource = new AccountPageViewControllerDataSource(this, Enum.GetValues(typeof(iOSEnums.Account)).Cast<iOSEnums.Account>().ToList());
 
-            View.AddGestureRecognizer(gestureRecognizer);
+            this.CurrentControllerIndex = (int)iOSEnums.Account.VerifyReservation;
+            this.ReservationUISegmentedControl.SelectedSegment = this.CurrentControllerIndex;
+            var startViewController = this.ViewControllerAtIndex(this.CurrentControllerIndex);
+            this.PageViewController.SetViewControllers(new UIViewController[] { startViewController }, UIPageViewControllerNavigationDirection.Forward, false, null);
 
-            this.ReservationFormUIActivityIndicator.Hidden = true;
-            this.ReservationFormUIActivityIndicator.StopAnimating();
+            AddChildViewController(this.PageViewController);
+            this.PageViewConotrllerWrapper.AddSubview(this.PageViewController.View);
 
-            // Keyboard popup
-            NSNotificationCenter.DefaultCenter.AddObserver
-            (UIKeyboard.DidShowNotification, KeyBoardUpNotification);
+            this.PageViewController.View.TranslatesAutoresizingMaskIntoConstraints = false;
+            NSLayoutConstraint.Create(this.PageViewController.View, NSLayoutAttribute.Width, NSLayoutRelation.Equal, this.PageViewConotrllerWrapper, NSLayoutAttribute.Width, 1f, 0).Active = true;
+            NSLayoutConstraint.Create(this.PageViewController.View, NSLayoutAttribute.Height, NSLayoutRelation.Equal, this.PageViewConotrllerWrapper, NSLayoutAttribute.Height, 1f, 0).Active = true;
 
-            // Keyboard Down
-            NSNotificationCenter.DefaultCenter.AddObserver
-            (UIKeyboard.WillHideNotification, KeyBoardDownNotification);
-
-            this.LogOutUIButton.ImageEdgeInsets = new UIEdgeInsets(11, 11, 11, 11);
-
-            Task.Run(async () => {
-
-                if (await Common.ValidReservation())
-                {
-                    InvokeOnMainThread(() =>
-                    {
-                        AccountUILabel.Text = iOSConstants.VerifiedReservation;
-                        AccountUILabel.Hidden = false;
-                        AccountElementsUIView.Hidden = true;
-                        LogOutUIButton.Hidden = false;
-                    });
-                }
-                else
-                {
-                    InvokeOnMainThread(() =>
-                    {
-                        AccountUILabel.Text = iOSConstants.VerifiedReservationRequired;
-                        AccountUILabel.Hidden = false;
-                        AccountElementsUIView.Hidden = false;
-                        LogOutUIButton.Hidden = true;
-                    });
-                }
-            });
+            this.PageViewController.DidMoveToParentViewController(this);
         }
 
-        public void Activated()
+        private void PageViewController_DidFinishAnimating(object sender, UIPageViewFinishedAnimationEventArgs e)
         {
-            BindSubscriptions();            
-        }
-
-        public void DeActivated()
-        {
-            DisposeSubscriptions();            
-        }
-
-        public void BindSubscriptions()
-        {
-            this._submitReservationClickObservable = this._submitReservationClickObservable ?? Observable.FromEventPattern(
-                    handler => this.VerifyReservationUIButton.TouchUpInside += handler,
-                    handler => this.VerifyReservationUIButton.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-                .SelectMany(x => x.Take(1))
-                .Select(x => Observable.FromAsync(async () =>
-                {
-                    this.ReservationFormUIActivityIndicator.Hidden = false;
-                    this.ReservationFormUIActivityIndicator.StartAnimating();
-                    await SubmitReservationForm();
-                }))
-                .Concat()
-                .SubscribeOn(TaskPoolScheduler.Default)
-                .ObserveOn(SynchronizationContext.Current)
-                .Subscribe();
-
-            this._qrCodeScanClickObservable = this._qrCodeScanClickObservable ?? Observable.FromEventPattern(
-                   handler => this.QRCodeUIButton.TouchUpInside += handler,
-                   handler => this.QRCodeUIButton.TouchUpInside -= handler)
-               .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-               .SelectMany(x => x.Take(1))
-               .Select(x => Observable.FromAsync(async () =>
-               {
-
-                   try
-                   {
-                       var scanner = new MobileBarcodeScanner();
-                       //Tell our scanner to use the default overlay
-                       scanner.UseCustomOverlay = false;
-
-                       //We can customize the top and bottom text of the default overlay
-                       scanner.TopText = "Hold the camera up to the barcode\nAbout 6 inches away";
-                       scanner.BottomText = "Wait for the barcode to automatically scan!";
-
-                       var result = await scanner.Scan();
-
-                       if (result != null)
-                       {
-                           string reservationCode = null;
-                           Helpers.Utils.GetQueryStringDictionaryFromURL(result.Text)?.TryGetValue("uniqueId", out reservationCode);
-
-                           if (!string.IsNullOrWhiteSpace(reservationCode))
-                           {
-                               this.VerifyReservationTextField.Text = reservationCode;
-                               this.ReservationFormUIActivityIndicator.Hidden = false;
-                               this.ReservationFormUIActivityIndicator.StartAnimating();
-                               await SubmitReservationForm();
-                           }
-                           else
-                           {
-                               InvokeOnMainThread(() => {
-                                   ServicesProvider.AlertProvider.Show(iOSConstants.PleaseTryAgain);
-                               });
-                           }
-                       }
-                   }
-                   catch (Exception ex)
-                   {
-                       Crashes.TrackError(ex);
-                   }
-
-               }))
-               .Concat()
-               .SubscribeOn(TaskPoolScheduler.Default)
-               .ObserveOn(SynchronizationContext.Current)
-               .Subscribe();
-
-            this._logOutClickObservable = this._logOutClickObservable ?? Observable.FromEventPattern(
-                   handler => this.LogOutUIButton.TouchUpInside += handler,
-                   handler => this.LogOutUIButton.TouchUpInside -= handler)
-               .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-               .SelectMany(x => x.Take(1))
-               .Select(x => Observable.FromAsync(async () =>
-               {
-                   await Common.LogOut();
-
-                   MainThread.BeginInvokeOnMainThread(() => {
-
-                       AccountUILabel.Text = iOSConstants.VerifiedReservationRequired;
-                       AccountUILabel.Hidden = false;
-                       AccountElementsUIView.Hidden = false;
-                       LogOutUIButton.Hidden = true;
-
-                   });
-
-               }))
-               .Concat()
-               .SubscribeOn(TaskPoolScheduler.Default)
-               .ObserveOn(SynchronizationContext.Current)
-               .Subscribe();
-            
-            this.VerifyReservationTextField.ShouldChangeCharacters += CheckTexfieldMaxLength; 
-        }
-
-        //https://stackoverflow.com/questions/17240655/uitextfield-max-length-in-c-sharp-with-xamarin-ios
-        private bool CheckTexfieldMaxLength(UITextField textField, NSRange range, string replacementString)
-        {
-            int maxLength = 18;
-
-            if (string.IsNullOrEmpty(textField.Text))
-                return true;
-
-            int newLength = (textField.Text.Length - (int)range.Length) + replacementString.Length;
-            if (newLength <= maxLength)
+            if (e.Completed)
             {
-                return true;
-            }
-            else
-            {
-                if (range.Length == 0 && range.Location > 0 && replacementString.Length > 0 && textField.Text.Length >= maxLength)
-                    return false;
+                var currentController = this.PageViewController.ViewControllers?.FirstOrDefault();
 
-                int emptySpace = maxLength - (textField.Text.Length - (int)range.Length);
-
-                textField.Text = textField.Text.Substring(0, (int)range.Location)
-                + replacementString.Substring(0, emptySpace)
-                + textField.Text.Substring((int)range.Location + (int)range.Length, emptySpace >= maxLength ? 0 : (maxLength - (int)range.Location - emptySpace));
-                return false;
-            }
-        }       
-
-        public void DisposeSubscriptions()
-        {
-            this._submitReservationCts?.Cancel();
-            this._submitReservationCts?.Dispose();
-            this._submitReservationCts = null;
-
-            this._submitReservationClickObservable?.Dispose();
-            this._submitReservationClickObservable = null;
-
-            this._qrCodeScanClickObservable?.Dispose();
-            this._qrCodeScanClickObservable = null;
-
-            this._logOutClickObservable?.Dispose();
-            this._logOutClickObservable = null;
-
-            this._submitReservationTask = null;
-                       
-            this.VerifyReservationTextField.ShouldChangeCharacters -= CheckTexfieldMaxLength;
-
-            //Keyboard Notifications
-            // Keyboard popup
-            if (this.keyboardUpObserver != null)
-                NSNotificationCenter.DefaultCenter.RemoveObserver(this.keyboardUpObserver);
-            // Keyboard Down
-            if (this.KeyboardDownObserver != null)
-                NSNotificationCenter.DefaultCenter.RemoveObserver(this.KeyboardDownObserver);
-
-            this.keyboardUpObserver = null;
-            this.KeyboardDownObserver = null;           
-        }
-       
-        private void HandleVerifyReservationResult(bool success, string message, string reservationCode = null)
-        {
-            this.ReservationFormUIActivityIndicator.Hidden = true;
-            this.ReservationFormUIActivityIndicator.StopAnimating();
-
-            if (!string.IsNullOrEmpty(message))
-            {
-                ServicesProvider.AlertProvider.Show(message);
-            }
-            else
-            {
-                this.VerifyReservationTextField.Text = string.Empty;
-                this.VerifyReservationTextField.ResignFirstResponder();
-
-                
-
-                if (success)
-                {
-                    MainThread.BeginInvokeOnMainThread(() => {
-
-                        AccountUILabel.Text = iOSConstants.VerifiedReservation;
-                        AccountUILabel.Hidden = false;
-                        AccountElementsUIView.Hidden = true;
-                        LogOutUIButton.Hidden = false;
-
-                    });
-
-                    ServicesProvider.AlertProvider.Show("Thank you!");                    
-                }
-                else
-                {
-                    MainThread.BeginInvokeOnMainThread(() => {
-
-                        AccountUILabel.Text = iOSConstants.VerifiedReservationRequired;
-                        AccountUILabel.Hidden = false;
-                        AccountElementsUIView.Hidden = false;
-                        LogOutUIButton.Hidden = true;
-
-                    });
-
-                    ServicesProvider.AlertProvider.Show("An error occured please try again.");                    
-                }
-            }
-        }
-
-        private Task SubmitReservationForm()
-        {
-            if (string.IsNullOrEmpty(VerifyReservationTextField.Text.Trim()))
-                return Task.CompletedTask;
-
-            this._submitReservationCts?.Cancel();
-            this._submitReservationCts = new CancellationTokenSource();
-
-            if (this._submitReservationTask != null && this._submitReservationTask.Status.Equals(TaskStatus.Running))
-            {
-                return Task.CompletedTask;
-            }
-
-            string message = default;
-            bool success = default;
-            
-            var reservationCode = VerifyReservationTextField.Text.Trim();
-            this._submitReservationTask = Task.Run(async () =>
-            {
-                try
-                {
-                    var installationId = (await AppCenter.GetInstallIdAsync()).ToString();
-                    var jsonResult = await Helpers.Utils.GetJson(Urls.GetVerifyReservationUrl(reservationCode, installationId), this._submitReservationCts.Token);
-
-                    if (!string.IsNullOrEmpty(jsonResult))
-                    {
-                        Framework.Models.Authorization authorizationModel = Newtonsoft.Json.JsonConvert.DeserializeObject<Framework.Models.Authorization>(jsonResult);
-
-                        await SecureStorage.SetAsync("ServerAPIToken", authorizationModel.ServerAPIToken);
-                        await SecureStorage.SetAsync("FirebaseUserEmail", authorizationModel.FirebaseUserEmail);
-                        await SecureStorage.SetAsync("FirebaseUserPassword", authorizationModel.FirebaseUserPassword);
-                        await SecureStorage.SetAsync("StripePublicToken", authorizationModel.StripePublicToken);
-                        await SecureStorage.SetAsync("ReservationCode", reservationCode);
-                        await SecureStorage.SetAsync("CheckinDate", authorizationModel.CheckinDate);
-                        await SecureStorage.SetAsync("CheckoutDate", authorizationModel.CheckoutDate);
-                        await SecureStorage.SetAsync("Email", authorizationModel.Email);
-                        await SecureStorage.SetAsync("RoomNumber", authorizationModel.RoomNumber);
-
-                        _ = Task.Run(async () =>
-                        {
-                            await ServicesProvider.FirebaseClient.Authorize();                            
-                            ServicesProvider.ServicesClient.StartServices();
-                        });
-
-                        success = true;
-                    }
-                    else
-                    {
-                        success = false;
-                        message = "Invalid reservation code";
-
-                        await SecureStorage.SetAsync("FirebaseUserEmail", string.Empty);
-                        await SecureStorage.SetAsync("FirebaseUserPassword", string.Empty);
-                        await SecureStorage.SetAsync("ReservationCode", string.Empty);
-                        await SecureStorage.SetAsync("CheckinDate", string.Empty);
-                        await SecureStorage.SetAsync("CheckoutDate", string.Empty);
-                        await SecureStorage.SetAsync("Email", string.Empty);
-                        await SecureStorage.SetAsync("RoomNumber", string.Empty);
-
-                        _ = Task.Run(() =>
-                        {
-                            ServicesProvider.FirebaseClient.Unauthorize();
-                            ServicesProvider.ServicesClient.StopServices();
-                        });
-                    }
-                }
-                catch (Exception ex) when (ex is OperationCanceledException ||
-                                           ex is WebException exception && exception.Status == WebExceptionStatus.RequestCanceled)
-                {
-
-                    InvokeOnMainThread(() => {
-                        this.ReservationFormUIActivityIndicator.Hidden = true;
-                        this.ReservationFormUIActivityIndicator.StopAnimating();
-                    });
-                    return;
-                }
-                catch (Exception ex)
-                {
-                    Crashes.TrackError(ex);
-                    success = false;
-                    message = "An error occured.Please try again later";
-                }
-
-                InvokeOnMainThread(() =>
-                {
-                    this.HandleVerifyReservationResult(success, message, reservationCode);
-                });
-
-            });
-
-            return Task.CompletedTask;
-        }
-
-        #region Keyboard Up/Down Methods       
-        public virtual void KeyBoardUpNotification(NSNotification notification)
-        {
-            try
-            {
-                // Get the keyboard size
-                var val = (NSValue)notification.UserInfo.ValueForKey(UIKeyboard.FrameEndUserInfoKey);
-                CGRect r = val.CGRectValue;
-
-                // Verify that Reservation TextField opened the keyboard 
-                if (!this.VerifyReservationTextField.IsFirstResponder)
+                if (currentController == null)
                     return;
 
-                // Bottom of the controller = initial position + height + offset      
-                var keyboardBottomPoint = (float)(this.VerifyReservationTextField.Superview.Frame.Y + this.VerifyReservationTextField.Frame.Height + KeyboardBottomOffset);
-
-                // Calculate how far we need to scroll
-                this.KeyboardScrollAmount = (float)(r.Height - (View.Frame.Size.Height - keyboardBottomPoint));
-
-                // Perform the scrolling
-                if (this.KeyboardScrollAmount > 0)
+                if (currentController is VerifyReservationViewController)
                 {
-                    KeyboardMoveViewUp = true;
-                    ScrollTheView(KeyboardMoveViewUp);
+                    this.CurrentControllerIndex = (int)iOSEnums.Account.VerifyReservation;
                 }
-                else
+                else if (currentController is RequestedSevicesViewController)
                 {
-                    KeyboardMoveViewUp = false;
+                    this.CurrentControllerIndex = (int)iOSEnums.Account.RequestedServices;
+                }
+
+                var selectedSegment = this.ReservationUISegmentedControl.SelectedSegment;
+                if ((int)selectedSegment != CurrentControllerIndex)
+                {
+                    this.ReservationUISegmentedControl.SelectedSegment = CurrentControllerIndex;
                 }
             }
-            catch(Exception ex)
-            {
-                Crashes.TrackError(ex);
-            }            
         }
 
-        public virtual void KeyBoardDownNotification(NSNotification notification)
+        public UIViewController GetCurrentController()
         {
-            try
-            {
-                if (KeyboardMoveViewUp) { ScrollTheView(false); }
-            }
-            catch(Exception ex)
-            {
-                Crashes.TrackError(ex);
-            }           
+            var controllers = this.PageViewController?.ViewControllers;
+
+            if (controllers == null)
+                return null;
+
+            return this.PageViewController.ViewControllers?.FirstOrDefault();
         }
 
-        public void ScrollTheView(bool move)
+        public UIViewController ViewControllerAtIndex(int index)
         {
-            // scroll the view up or down
-            UIView.BeginAnimations(string.Empty, System.IntPtr.Zero);
-            UIView.SetAnimationDuration(0.3);
-
-            CGRect frame = View.Frame;
-
-            if (move)
+            if (index == (int)iOSEnums.Account.VerifyReservation)
             {
-                frame.Y -= KeyboardScrollAmount;
+                var accountViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.VerifyReservationViewController.ToString()) as IAccountViewController;
+                accountViewController.AccountItem = Enum.GetValues(typeof(iOSEnums.Account)).Cast<iOSEnums.Account>().ToList().ElementAt(index);
+                return accountViewController as UIViewController;
             }
             else
             {
-                frame.Y += KeyboardScrollAmount;
-                KeyboardScrollAmount = 0;
+                var requestedServicesViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.RequestedSevicesViewController.ToString()) as IAccountViewController;
+                requestedServicesViewController.AccountItem = Enum.GetValues(typeof(iOSEnums.Account)).Cast<iOSEnums.Account>().ToList().ElementAt(index);
+                return requestedServicesViewController as UIViewController;
+            }
+        }
+
+        private class AccountPageViewControllerDataSource : UIPageViewControllerDataSource
+        {
+            private WeakReference<AccountViewController> WeakAccountViewController { get; set; }
+            private List<iOSEnums.Account> AcountItems { get; set; }
+
+            public AccountPageViewControllerDataSource(AccountViewController accountViewController, List<iOSEnums.Account> acountItems)
+            {
+                this.WeakAccountViewController = new WeakReference<AccountViewController>(accountViewController);
+                this.AcountItems = acountItems;
             }
 
-            View.Frame = frame;
-            UIView.CommitAnimations();
+            public override UIViewController GetPreviousViewController(UIPageViewController pageViewController, UIViewController referenceViewController)
+            {
+                var vc = referenceViewController as IAccountViewController;
+                var index = (int)vc.AccountItem;
+                if (index == 0)
+                {
+                    return null;
+                }
+                else
+                {
+                    index--;
+                    if (this.WeakAccountViewController.TryGetTarget(out AccountViewController parentViewController))
+                    {
+                        return parentViewController.ViewControllerAtIndex(index);
+                    }
+                    return null;
+                }
+            }
+
+            public override UIViewController GetNextViewController(UIPageViewController pageViewController, UIViewController referenceViewController)
+            {
+                var vc = referenceViewController as IAccountViewController;
+                var index = (int)vc.AccountItem;
+
+                if (index + 1 == this.AcountItems.Count)
+                {
+                    return null;
+                }
+                else
+                {
+                    index++;
+                    if (this.WeakAccountViewController.TryGetTarget(out AccountViewController parentViewController))
+                    {
+                        return parentViewController.ViewControllerAtIndex(index);
+                    }
+                    return null;
+                }
+            }
         }
-        #endregion
     }
 }

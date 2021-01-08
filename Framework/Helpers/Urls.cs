@@ -4,19 +4,19 @@ namespace Framework.Helpers
 {
 	public static class Urls
 	{
-		public static string GetBasicServiceStatusUpdateUrl(string serviceName,string updateItemKey,string newStatus,string installationId)
+		public static string GetBasicServiceStatusUpdateUrl(string serviceType,string updateItemKey,string newStatus,string partnerInstallationId = null)
 		{
-			return $"https://{Constants.ApplicationDomain}/UpdateStatus/BasicService/{serviceName}Requests/{updateItemKey}/{newStatus}/{installationId}";
+			return $"https://{Constants.ApplicationDomain}/UpdateStatus/BasicService/{serviceType}/{updateItemKey}/{newStatus}/{partnerInstallationId??"NaN"}";
 		}
 
-		public static string GetTransferRequestStatusUpdateUrl(string updateItemKey,string newStatus,string installationId)
+		public static string GetTransferRequestStatusUpdateUrl(string updateItemKey,string newStatus,string partnerInstallationId = null)
 		{	
-			return $"https://{Constants.ApplicationDomain}/UpdateStatus/TransferRequest/{updateItemKey}/{newStatus}/{installationId}";
+			return $"https://{Constants.ApplicationDomain}/UpdateStatus/TransferRequest/{updateItemKey}/{newStatus}/{partnerInstallationId??"NaN"}";
 		}
 
-		public static string GetMealRequestStatusUpdateUrl(string updateItemKey,string newStatus,string installationId)
+		public static string GetMealRequestStatusUpdateUrl(string updateItemKey,string newStatus,string partnerInstallationId = null)
 		{
-			return $"https://{Constants.ApplicationDomain}/UpdateStatus/MealRequest/{updateItemKey}/{newStatus}/{installationId}";
+			return $"https://{Constants.ApplicationDomain}/UpdateStatus/MealRequest/{updateItemKey}/{newStatus}/{partnerInstallationId??"NaN"}";
 		}
 
 		public static string GetInfosUrl(string infoOptionType)
@@ -52,6 +52,12 @@ namespace Framework.Helpers
 		public static string GetSendTransferRequestToPartnerUrl(string key)
 		{
 			return $"https://{Constants.ApplicationDomain}/Notifications/SendTransferRequestNotificationToPartners/{key}";
+		}
+
+		public static string GetSendBasicServiceRequestToPartnerUrl(string serviceType,string key)
+        {
+			//TODO:Implement this method on the Web api!
+			return $"https://{Constants.ApplicationDomain}/Notifications/SendBasicServiceRequestToPartners/{serviceType}/{key}";
 		}
 
 		public static string GetMapsRoutePointsUrl(string lat1,string lon1,string lat2,string lon2)

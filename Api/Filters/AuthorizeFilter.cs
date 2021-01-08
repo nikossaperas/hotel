@@ -76,7 +76,7 @@ namespace Api.Filters
 						context.Result = new UnauthorizedResult();
 					}
 				}
-				//if this.Roles is any subset of Chef/Driver/PartnersAdministrator
+				//if this.Roles is any subset of Chef/Driver/PartnersAdministrator, check for correct Partner token
 				else if (!this.Roles.Except(new List<Enums.Role> { Enums.Role.Chef, Enums.Role.Driver, Enums.Role.PartnersAdministrator }).Any())
 				{
 					string partnerToken = headerDictionary["PartnerToken"];

@@ -500,7 +500,7 @@ namespace Api.Services.HotelServices
 				jsonUpdatePart = "{" +
 								 $"\"Status\":{newStatus}"
 								 + "," +
-								 $"\"DriverInstallationId\":\"{partnerInstallationId}\"" //TODO: DriverInstallationId property name should be changed to PartnerInstallationId and have a common method
+								 $"\"PartnerInstallationId\":\"{partnerInstallationId}\""
 								 + "," +
 								 $"\"InstallationId_Status\":\"{installationId}_{newStatus}\""
 								 +
@@ -513,15 +513,31 @@ namespace Api.Services.HotelServices
 
 		private string GetJsonPatchForBasicServiceRequest(string newStatus, string partnerInstallationId, string installationId)
 		{
-			string jsonUpdatePart =
-				"{" +
-				$"\"Status\":{newStatus}"
-				+ "," +
-				$"\"PartnerInstallationId\":\"{partnerInstallationId}\""
-				+ "," +
-				$"\"InstallationId_Status\":\"{installationId}_{newStatus}\""
-				+
-				"}";
+			string jsonUpdatePart;
+
+			if (string.Equals(partnerInstallationId, "NaN", StringComparison.OrdinalIgnoreCase))
+			{
+				jsonUpdatePart =
+					"{" +
+					$"\"Status\":{newStatus}"
+					+
+					"," +
+					$"\"InstallationId_Status\":\"{installationId}_{newStatus}\""
+					+
+					"}";
+			}
+			else
+			{
+				jsonUpdatePart =
+					"{" +
+					$"\"Status\":{newStatus}"
+					+ "," +
+					$"\"PartnerInstallationId\":\"{partnerInstallationId}\""
+					+ "," +
+					$"\"InstallationId_Status\":\"{installationId}_{newStatus}\""
+					+
+					"}";
+			}
 
 			return jsonUpdatePart;
 		}

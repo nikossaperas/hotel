@@ -19,7 +19,7 @@ namespace Hotel.Droid.Factories
 			return model;
 		}
 
-		public static TransferRequest FromFirebaseObject(string id, string installationId, string pickUpLat, string pickUpLng, string destinationLat, string destinationLng, long requestTime, string scheduleTime, string reservationCode, string status, string pickupAddress, string destinationAddress, string cost, string driverInstallationId, string userIdentifier, string payment3DSecureRedirectUrl = "")
+		public static TransferRequest FromFirebaseObject(string id, string installationId, string pickUpLat, string pickUpLng, string destinationLat, string destinationLng, long requestTime, string scheduleTime, string reservationCode, string status, string pickupAddress, string destinationAddress, string cost, string partnerInstallationId, string userIdentifier, string payment3DSecureRedirectUrl = "")
 		{
 			TransferRequest model = new TransferRequest
 			{
@@ -32,7 +32,7 @@ namespace Hotel.Droid.Factories
 				RequestTime = requestTime,
 				ScheduleTime = scheduleTime,
 				ReservationCode = reservationCode,
-				DriverInstallationId = driverInstallationId,
+				PartnerInstallationId = partnerInstallationId,
 				PickUpAddress = pickupAddress,
 				DestinationAddress = destinationAddress,
 				Total = cost,
@@ -57,7 +57,7 @@ namespace Hotel.Droid.Factories
 				ScheduleTime = scheduleTime != null ? ((DateTime)scheduleTime).ToString("dd/MM/yyyy hh:mm:ss") : string.Empty,
 				ClientLocation = string.Empty,
 				DriverLocation = string.Empty,
-				DriverInstallationId = string.Empty,
+				PartnerInstallationId = string.Empty,
 				Total = total,
 				PickUpAddress = pickUpAddress,
 				DestinationAddress = destinationAddress,
@@ -84,7 +84,7 @@ namespace Hotel.Droid.Factories
 			haspMapModel.Put("DriverLocation", model.DriverLocation);
 			haspMapModel.Put("ClientLocation", model.ClientLocation);
 			haspMapModel.Put("ScheduleTime", model.ScheduleTime);
-			haspMapModel.Put("DriverInstallationId", model.DriverInstallationId);
+			haspMapModel.Put("PartnerInstallationId", model.PartnerInstallationId);
 			haspMapModel.Put("PickUpAddress", model.PickUpAddress);
 			haspMapModel.Put("DestinationAddress", model.DestinationAddress);
 			haspMapModel.Put("InstallationId_Status", $"{model.InstallationId}_{((int) model.Status).ToString()}");

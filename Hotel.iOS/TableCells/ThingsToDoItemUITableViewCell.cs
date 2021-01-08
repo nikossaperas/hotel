@@ -23,7 +23,7 @@ namespace Hotel.iOS
 								{
 									this.ThingsToDoItemTitleUILabel.Text = iOSConstants.Rizes4TitleHtml;
 									this.ThingsToDoItemUILabel.Text = iOSConstants.Rizes4Html;
-									this.MoreLinkUITextView.AttributedText = UIHelpers.GetHTMLHyperLinkAttributedText("More", "https://www.facebook.com/rizes.mykonos/");
+									this.MoreLinkUITextView.AttributedText = UIHelpers.GetHTMLHyperLinkDarkAttributedText("More", "https://www.facebook.com/rizes.mykonos/");
 									break;
 								}
 						}
@@ -37,7 +37,7 @@ namespace Hotel.iOS
 								{
 									this.ThingsToDoItemTitleUILabel.Text = iOSConstants.Vioma2TitleHtml;
 									this.ThingsToDoItemUILabel.Text = iOSConstants.Vioma2Html;
-									this.MoreLinkUITextView.AttributedText = UIHelpers.GetHTMLHyperLinkAttributedText("More", "https://www.mykonosvioma.com/index.html");
+									this.MoreLinkUITextView.AttributedText = UIHelpers.GetHTMLHyperLinkDarkAttributedText("More", "https://www.mykonosvioma.com/index.html");
 									break;
 								}
 						}
@@ -51,7 +51,7 @@ namespace Hotel.iOS
 								{
 									this.ThingsToDoItemTitleUILabel.Text = iOSConstants.HorseLand3TitleHtml;
 									this.ThingsToDoItemUILabel.Text = iOSConstants.HorseLand3Html;
-									this.MoreLinkUITextView.AttributedText = UIHelpers.GetHTMLHyperLinkAttributedText("More", "https://www.mykonoshorse.com/");
+									this.MoreLinkUITextView.AttributedText = UIHelpers.GetHTMLHyperLinkDarkAttributedText("More", "https://www.mykonoshorse.com/");
 									break;
 								}
 						}
@@ -65,7 +65,7 @@ namespace Hotel.iOS
 								{
 									this.ThingsToDoItemTitleUILabel.Text = iOSConstants.AroundMykonos7TitleHtml;
 									this.ThingsToDoItemUILabel.Text = iOSConstants.AroundMykonos7Html;
-									this.MoreLinkUITextView.AttributedText = UIHelpers.GetHTMLHyperLinkAttributedText("Sea and Sky", "http://www.seasky.gr");
+									this.MoreLinkUITextView.AttributedText = UIHelpers.GetHTMLHyperLinkDarkAttributedText("Sea and Sky", "http://www.seasky.gr");
 									break;
 								}
 						}

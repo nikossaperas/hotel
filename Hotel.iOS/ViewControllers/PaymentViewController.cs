@@ -346,7 +346,7 @@ namespace Hotel.iOS
 			if (this.RequestType == Enums.PaymentType.TransferRequest.ToString())
 			{
 				this.FirebaseGetRequestsQuery = ServicesProvider.FirebaseClient.Instance
-					.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>()).GetChild(RequestKey);
+					.GetReferenceFromUrl(Utils.GetServiceRequestUrl<TransferRequest>()).GetChild(RequestKey);
 
 				this.FirebaseGetRequestsQuery.ObserveSingleEvent(DataEventType.Value, (snapshot) =>
 				{
@@ -365,7 +365,7 @@ namespace Hotel.iOS
 			else if (this.RequestType == Enums.PaymentType.MealRequest.ToString())
 			{
 				this.FirebaseGetRequestsQuery = ServicesProvider.FirebaseClient.Instance
-					.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<MealRequest>()).GetChild(RequestKey);
+					.GetReferenceFromUrl(Utils.GetServiceRequestUrl<MealRequest>()).GetChild(RequestKey);
 
 				this.FirebaseGetRequestsQuery.ObserveSingleEvent(DataEventType.Value, (snapshot) =>
 				{
@@ -680,7 +680,7 @@ namespace Hotel.iOS
 
 		private string FormatCreditCardNumber(string input)
 		{
-			var result = iOS.Helpers.Utils.RemoveSpecialCharactersFromString(input).Replace(" ", "");
+			var result = iOSUtils.RemoveSpecialCharactersFromString(input).Replace(" ", "");
 
 			switch (result.Length)
 			{
@@ -721,7 +721,7 @@ namespace Hotel.iOS
 
 		private string FormatExpirationMonthYear(string input)
 		{
-			var result = iOS.Helpers.Utils.RemoveSpecialCharactersFromString(input).Replace("/", "");
+			var result = iOSUtils.RemoveSpecialCharactersFromString(input).Replace("/", "");
 			
 			switch (result.Length)
 			{
@@ -746,7 +746,7 @@ namespace Hotel.iOS
 
 		private string FormatCVV(string input)
 		{
-			var result = iOS.Helpers.Utils.RemoveSpecialCharactersFromString(input);
+			var result = iOSUtils.RemoveSpecialCharactersFromString(input);
 
 			if (result.Length > 3)
 				result = result.Substring(0, 3);
@@ -763,7 +763,7 @@ namespace Hotel.iOS
 				var pms = new PaymentMethodService();
 				var paymentMethodCreateOptions = new PaymentMethodCreateOptions
 				{
-					Card = new PaymentMethodCardCreateOptions
+					Card = new PaymentMethodCardOptions
 					{
 						Number = cardNumber.Replace(" ", "").Trim(),
 						Cvc = cardCVV.Trim(),
@@ -795,7 +795,7 @@ namespace Hotel.iOS
 
 				var installationId = (await AppCenter.GetInstallIdAsync()).ToString();
 
-				var jsonResult = await iOS.Helpers.Utils.GetJson(Urls.GetSubmitPaymentUrl(RequestKey, RequestType, installationId, paymentId), (new CancellationTokenSource()).Token, headers);
+				var jsonResult = await iOS.Helpers.iOSUtils.GetJson(Urls.GetSubmitPaymentUrl(RequestKey, RequestType, installationId, paymentId), (new CancellationTokenSource()).Token, headers);
 				if (string.IsNullOrWhiteSpace(jsonResult))
 					return false;
 

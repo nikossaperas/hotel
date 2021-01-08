@@ -48,7 +48,7 @@ namespace Hotel.iOS
 
 			Task.Run(async () =>
 	        {
-		        var jsonResult = await Helpers.Utils.GetJson(Urls.GetLiteralsUrl(), this._getHouseModelsCts.Token,minutesTimeout:2);
+		        var jsonResult = await Helpers.iOSUtils.GetJson(Urls.GetLiteralsUrl(), this._getHouseModelsCts.Token,minutesTimeout:2);
 		        if (!string.IsNullOrEmpty(jsonResult))
 		        {
 			        ServicesProvider.StaticDataHolder.AddStaticObject(iOSEnums.StaticObjectsKeys.HouseModels.ToString(), Newtonsoft.Json.JsonConvert.DeserializeObject<List<House>>(jsonResult));

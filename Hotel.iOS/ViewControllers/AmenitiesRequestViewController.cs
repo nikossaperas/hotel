@@ -5,17 +5,18 @@ using System.Collections.Generic;
 using System.Linq;
 using UIKit;
 using Framework.Common;
+using Framework.Helpers;
 
 namespace Hotel.iOS
 {
-    public partial class AmenitiesRequestViewController : ServicesAbstractViewController
+    public partial class AmenitiesRequestViewController : BasicServiceViewController
     {
         public AmenitiesRequestViewController (IntPtr handle) : base (handle)
         {
 
         }
 
-        public override string ServiceRequest { get => $"{Enums.RoomServices.Amenities}Requests"; }
+        public override string ServiceRequest { get => Utils.GetCollectionName(Enums.RoomServices.Amenities); }
         public override string ServiceTitle { get => "Amenities"; }
         public override UIButton ServiceSubmitUIButton { get => this.AmenitiesRequestUIButton; }
         public override UIActivityIndicatorView ServiceActivityIndicator { get => this.AmenitiesRequestUIActivityindicator; }
