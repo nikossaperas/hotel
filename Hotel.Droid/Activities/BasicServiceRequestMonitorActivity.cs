@@ -27,7 +27,7 @@ using Hotel.Droid.Services;
 
 namespace Hotel.Droid.Activities
 {
-	[Activity(Label = "Basic Service Requests Monitor", ParentActivity = typeof(AdministrationActivity), WindowSoftInputMode = SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
+	[Activity(Label = "Basic Service Requests Monitor", ParentActivity = typeof(AdministrationActivity), WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class BasicServiceRequestMonitorActivity : AbstractActivity
 	{
 		private string serviceName;
@@ -80,7 +80,7 @@ namespace Hotel.Droid.Activities
 				Crashes.TrackError(ex);
 			}
 
-			this.serviceName = this.Intent?.GetStringExtra(nameof(serviceName));
+			this.serviceName = this.Intent?.GetStringExtra("ServiceName");
 
 			if (string.IsNullOrEmpty(this.serviceName))
 				Finish();
