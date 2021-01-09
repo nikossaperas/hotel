@@ -212,6 +212,9 @@
   <string name="Administration">
     Please select one of the following Services to monitor
   </string>
+  <string name="AdministrationTitle">
+    Administration
+  </string>
   <string name="NotLoggedInText">
     Please verify your reservation. 
   </string>

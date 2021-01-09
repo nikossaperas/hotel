@@ -5,13 +5,13 @@
   android:layout_width="match_parent"
   android:layout_height="match_parent">
 
-  <RecyclerView
+  <androidx.recyclerview.widget.RecyclerView
 				android:id="@+id/basic_service_requests_monitor_recyclerView"
 				android:layout_width="match_parent"
 				android:layout_height="match_parent"
-		    app:layout_constraintEnd_toEndOf="parent"
+		        app:layout_constraintEnd_toEndOf="parent"
 				app:layout_constraintStart_toStartOf="parent"
-	    	app:layout_constraintTop_toTopOf="parent"/>
+	    	    app:layout_constraintTop_toTopOf="parent"/>
 
   <ProgressBar
    android:id="@+id/basic_service_requests_monitor_progress"
