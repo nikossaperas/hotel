@@ -636,7 +636,7 @@ namespace Hotel.Droid.Activities
 
 				string installationId = HotelApplication.Instance.InstallationId;
 
-				Task<HttpResponseMessage> updateStatusTask = httpClient.GetAsync(Urls.GetBasicServiceStatusUpdateUrl(Utils.GetServiceType(this._serviceName), this._updateItemkey, ((int)this._newStatus).ToString(), installationId));
+				Task<HttpResponseMessage> updateStatusTask = httpClient.GetAsync(Urls.GetBasicServiceStatusUpdateUrl(Utils.GetServiceType(Utils.GetCollectionName(this._serviceName)), this._updateItemkey, ((int)this._newStatus).ToString(), installationId));
 
 				Func<Task> updateStatus = async () =>
 				{
