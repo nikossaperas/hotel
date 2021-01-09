@@ -15,6 +15,7 @@ using System.Threading;
 using Android.App;
 using Android.Content.PM;
 using Android.Runtime;
+using Android.Views.InputMethods;
 using AndroidX.ConstraintLayout.Widget;
 using AndroidX.RecyclerView.Widget;
 using FFImageLoading;
@@ -27,6 +28,7 @@ using Hotel.Droid.Helpers;
 using Framework.Common;
 using Framework.Helpers;
 using Hotel.Droid.Services;
+using Java.Interop;
 using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.Droid.Activities
@@ -73,8 +75,8 @@ namespace Hotel.Droid.Activities
 			if (titleBarTextView != null)
 				titleBarTextView.Text = GetString(Resource.String.MealRequest);
 
-			ParentView = this.FindViewById<View>(Resource.Id.activity_meal_request_constraint_layout);
-			
+			this.ParentView = this.FindViewById<View>(Resource.Id.activity_meal_request_constraint_layout);
+
 			this.tabLayout = this.FindViewById<TabLayout>(Resource.Id.meal_request_single_item_tabLayout);
 			this.mealRequestItemsRecycler = this.FindViewById<RecyclerView>(Resource.Id.meal_request_single_item_recyclerView);
 			this.progressBar = this.FindViewById<ProgressBar>(Resource.Id.meal_request_single_item_fragment_progressbar_loading);
@@ -89,7 +91,8 @@ namespace Hotel.Droid.Activities
 				return;
 
 			this.tabLayout.ClearOnTabSelectedListeners();
-			this.tabLayout.AddOnTabSelectedListener(new OnMealRequestTabSelectedListener(this));
+			this.tabLayout.TabSelected += TabSelectedListener;
+			//this.tabLayout.AddOnTabSelectedListener(new OnMealRequestTabSelectedListener(this));
 
 			if (this.mealRequestItemsRecycler.GetLayoutManager() == null)
 			{
@@ -153,6 +156,15 @@ namespace Hotel.Droid.Activities
 			}
 
 			CreateMealMenuVersionSubscriptions();
+
+			//Hide the keyboard
+			InputMethodManager imm = (InputMethodManager)(this).GetSystemService(Context.InputMethodService);
+			imm?.HideSoftInputFromWindow(this.ParentView.WindowToken, HideSoftInputFlags.None);
+		}
+
+		private void TabSelectedListener(object sender, TabLayout.TabSelectedEventArgs args)
+		{
+			HandleMenuTabSelected(args.Tab.Position);
 		}
 
 		private void CreateMealMenuVersionSubscriptions()
@@ -255,7 +267,7 @@ namespace Hotel.Droid.Activities
 			int middleItemPosition = (int)firstVisibleItemPosition + middleItemOffset;
 			List<MealMenuItemFlatModel> models = (this.mealRequestItemsRecycler.GetAdapter() as MealRequestItemsAdapter)?.GetModel();
 
-			int oneItemAboveTheCenterItemPosition = scrollingUp?middleItemPosition + 1: middleItemPosition - 1;
+			int oneItemAboveTheCenterItemPosition = scrollingUp ? middleItemPosition + 1 : middleItemPosition - 1;
 			if (models != null && oneItemAboveTheCenterItemPosition > 0 && oneItemAboveTheCenterItemPosition < models.Count)
 			{
 				MealMenuItemFlatModel visibleItem = models.ElementAt(oneItemAboveTheCenterItemPosition);
@@ -385,7 +397,7 @@ namespace Hotel.Droid.Activities
 		{
 			if (this.mealRequestItemsRecycler.ScrollState != RecyclerView.ScrollStateIdle)
 				return;
-			
+
 			List<MealMenuItemFlatModel> menuModel = (this.mealRequestItemsRecycler.GetAdapter() as MealRequestItemsAdapter)?.GetModel();
 			MealMenuItemFlatModel selectedCategory = menuModel?.FirstOrDefault(model => model.IsCategory && model.CategoryOrder == position);
 			if (selectedCategory == null)
@@ -406,7 +418,7 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
-		public void DisposeSubscriptions(bool reset = false)
+		public void DisposeSubscriptions()
 		{
 			if (firebaseMealVersionChildEventListener != null)
 			{
@@ -417,11 +429,6 @@ namespace Hotel.Droid.Activities
 
 			this.tabLayout?.ClearOnTabSelectedListeners();
 			this.mealRequestItemsRecycler?.ClearOnScrollListeners();
-			if (reset)
-			{
-				this.mealRequestItemsRecycler?.SetLayoutManager(null);
-				this.mealRequestItemsRecycler?.SetAdapter(null);
-			}
 
 			this.clickBasketObservable?.Dispose();
 
@@ -459,32 +466,6 @@ namespace Hotel.Droid.Activities
 			else
 			{
 				return base.OnOptionsItemSelected(item);
-			}
-		}
-
-		private class OnMealRequestTabSelectedListener : Java.Lang.Object, TabLayout.IOnTabSelectedListener
-		{
-			private WeakReference<MealRequestActivity> weakFragment;
-
-			public OnMealRequestTabSelectedListener(MealRequestActivity activity)
-			{
-				this.weakFragment = new WeakReference<MealRequestActivity>(activity);
-			}
-
-			public void OnTabReselected(TabLayout.Tab tab)
-			{
-
-			}
-
-			public void OnTabSelected(TabLayout.Tab tab)
-			{
-				this.weakFragment.TryGetTarget(out MealRequestActivity fragment);
-				fragment?.HandleMenuTabSelected(tab.Position);
-			}
-
-			public void OnTabUnselected(TabLayout.Tab tab)
-			{
-
 			}
 		}
 

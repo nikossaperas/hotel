@@ -289,7 +289,7 @@ namespace Hotel.Droid.Fragments
 						});
 					}
 
-					(this.ParentFragment as AccountFragment)?.RefreshRequestedServices();
+					//(this.ParentFragment as AccountFragment)?.RefreshRequestedServices();
 				}
 			});
 		}

@@ -9,8 +9,7 @@ namespace Hotel.Droid.Adapters
 	{
 		private List<Fragment> fragments;
 		private Dictionary<int, Fragment> registeredFragments;
-
-		public CustomPagerAdapter(FragmentManager fragmentManager, List<Fragment> fragments) : base(fragmentManager)
+		public CustomPagerAdapter(FragmentManager fragmentManager, List<Fragment> fragments) : base(fragmentManager,BehaviorResumeOnlyCurrentFragment)
 		{
 			this.fragments = fragments;
 			this.registeredFragments = new Dictionary<int, Fragment>();

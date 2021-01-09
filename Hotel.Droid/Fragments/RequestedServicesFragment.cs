@@ -82,6 +82,8 @@ namespace Hotel.Droid.Fragments
 				bool verifiedReservation = await ServicesProvider.Account.ValidReservation();
 				MainThread.BeginInvokeOnMainThread(() =>
 				{
+					if (!this.IsAdded) return;
+					
 					if (!verifiedReservation)
 					{
 						titleTextView.Visibility = ViewStates.Visible;

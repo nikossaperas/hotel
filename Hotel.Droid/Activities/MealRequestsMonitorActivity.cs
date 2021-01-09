@@ -57,17 +57,22 @@ namespace Hotel.Droid.Activities
 				return;
 
 			this.tabLayout.ClearOnTabSelectedListeners();
-			this.tabLayout.AddOnTabSelectedListener(new OnMealRequestMonitorTabSelectedListener(this));
+			this.tabLayout.TabSelected += TabSelectedListener;
 
 			int displayedChild = this.Intent?.GetIntExtra("MealRequestMonitorDisplayedPage", (int)MealRequestsMonitorPages.MealRequestsPage) ?? (int)MealRequestsMonitorPages.MealRequestsPage;
 			this.viewFlipper.DisplayedChild = displayedChild;
+		}
+
+		private void TabSelectedListener(object sender, TabLayout.TabSelectedEventArgs args)
+		{
+			HandleMenuTabSelected(args.Tab.Position);
 		}
 
 		private void DisposeSubscriptions()
 		{
 			this.mealRequestMonitorRequestsFragment?.DisposeSubscriptions();
 			this.mealRequestMonitorMenuFragment?.DisposeSubscriptions();
-			this.tabLayout.ClearOnTabSelectedListeners();
+			this.tabLayout?.ClearOnTabSelectedListeners();
 		}
 
 		protected override void OnSaveInstanceState(Bundle outState)
@@ -126,32 +131,6 @@ namespace Hotel.Droid.Activities
 			else
 			{
 				return base.OnOptionsItemSelected(item);
-			}
-		}
-
-		private class OnMealRequestMonitorTabSelectedListener : Java.Lang.Object, TabLayout.IOnTabSelectedListener
-		{
-			private WeakReference<MealRequestsMonitorActivity> weakActivity;
-
-			public OnMealRequestMonitorTabSelectedListener(MealRequestsMonitorActivity activity)
-			{
-				this.weakActivity = new WeakReference<MealRequestsMonitorActivity>(activity);
-			}
-
-			public void OnTabReselected(TabLayout.Tab tab)
-			{
-
-			}
-
-			public void OnTabSelected(TabLayout.Tab tab)
-			{
-				this.weakActivity.TryGetTarget(out MealRequestsMonitorActivity activity);
-				activity?.HandleMenuTabSelected(tab.Position);
-			}
-
-			public void OnTabUnselected(TabLayout.Tab tab)
-			{
-
 			}
 		}
 	}
