@@ -25,7 +25,7 @@ using Xamarin.Essentials;
 
 namespace Hotel.Droid.Activities
 {
-	[Activity(ParentActivity = typeof(MainActivity),WindowSoftInputMode = SoftInput.AdjustResize,Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
+	[Activity(ParentActivity = typeof(MainActivity), WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 
 	public class AdministrationActivity : AbstractActivity
 	{
@@ -109,7 +109,7 @@ namespace Hotel.Droid.Activities
 			if (titleBarView != null)
 				this.SupportActionBar.CustomView = titleBarView;
 		}
-		
+
 		protected override void OnResume()
 		{
 			Init();
@@ -245,7 +245,7 @@ namespace Hotel.Droid.Activities
 		{
 			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
 			if (titleBarTextView != null)
-				titleBarTextView.Text = GetString(Resource.String.Administration);
+				titleBarTextView.Text = GetString(Resource.String.AdministrationTitle);
 
 			this.ParentView = this.FindViewById<ScrollView>(Resource.Id.activity_administration_scrollview);
 
@@ -265,27 +265,47 @@ namespace Hotel.Droid.Activities
 				Crashes.TrackError(ex);
 			}
 
-
-			#region clickObservables
-
-			//Transfer Requests
-			this.transferRequestConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_transfer_request_constraint);
-
-			this.transferRequestClickObservable?.Dispose();
-			this.transferRequestClickObservable = Observable.FromEventPattern(
-					handler => transferRequestConstraint.Click += handler,
-					handler => transferRequestConstraint.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.Select(x => Observable.FromAsync(async () =>
+			Task.Run(async () =>
+			{
+				string role = await SecureStorage.GetAsync("Role");
+				switch (role)
 				{
-					await GotToTransferRequestsMonitorActivity();
-				}))
-				.Concat()
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe();
+					case nameof(Enums.Role.Driver):
+						{
+							MainThread.BeginInvokeOnMainThread(() =>
+							{
+								SetTransferRequests();
+							});
+							break;
+						}
+					case nameof(Enums.Role.Chef):
+						{
+							MainThread.BeginInvokeOnMainThread(() =>
+							{
+								SetMealRequests();
+							});
+							break;
+						}
+					case nameof(Enums.Role.PartnersAdministrator):
+						{
+							MainThread.BeginInvokeOnMainThread(() =>
+							{
+								SetBasicServiceRequests();
+								SetTransferRequests();
+								SetMealRequests();
+							});
+							break;
+						}
+					default:
+						{
+							break;
+						}
+				}
+			});
+		}
 
+		private void SetBasicServiceRequests()
+		{
 			//Baggage Requests
 			this.baggageRequestConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_BaggageRequest_request_constraint);
 
@@ -298,24 +318,6 @@ namespace Hotel.Droid.Activities
 				.Select(x => Observable.FromAsync(async () =>
 				{
 					await GoToBasicServiceRequestMonitorActivity(Enums.HotelServices.Baggage.ToString());
-				}))
-				.Concat()
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe();
-
-			//MeaL Requests
-			this.mealRequestsConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_meal_request_constraint);
-
-			this.mealRequestClickObservable?.Dispose();
-			this.mealRequestClickObservable = Observable.FromEventPattern(
-					handler => mealRequestsConstraint.Click += handler,
-					handler => mealRequestsConstraint.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.Select(x => Observable.FromAsync(async () =>
-				{
-					await GoToMealRequestMonitorActivity();
 				}))
 				.Concat()
 				.SubscribeOn(TaskPoolScheduler.Default)
@@ -430,7 +432,7 @@ namespace Hotel.Droid.Activities
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe();
 
-			#endregion
+
 
 			//DoNotDisturb
 			GetDoNotDisturbReceivedRequests();
@@ -440,10 +442,6 @@ namespace Hotel.Droid.Activities
 			GetExtraAmenitiesReceivedRequests();
 			InitExtraAmenitiesListeners();
 
-			//Meal Requests
-			GetMealReceivedRequests();
-			InitMealRequestListeners();
-
 			//EarlyCheckIn
 			GetEarlyCheckInReceivedRequests();
 			InitEarlyCheckInListeners();
@@ -452,13 +450,59 @@ namespace Hotel.Droid.Activities
 			GetLateCheckOutReceivedRequests();
 			InitLateCheckOutListeners();
 
-			//Transfer Requests
-			GetTransferReceivedRequests();
-			InitTransferRequestListeners();
-
 			//Baggage Requests
 			GetBaggageReceivedRequests();
 			InitBaggageRequestsListeners();
+		}
+
+		private void SetTransferRequests()
+		{
+			//Transfer Requests
+			this.transferRequestConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_transfer_request_constraint);
+
+			this.transferRequestClickObservable?.Dispose();
+			this.transferRequestClickObservable = Observable.FromEventPattern(
+					handler => transferRequestConstraint.Click += handler,
+					handler => transferRequestConstraint.Click -= handler)
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.Select(x => Observable.FromAsync(async () =>
+				{
+					await GotToTransferRequestsMonitorActivity();
+				}))
+				.Concat()
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe();
+
+			//Transfer Requests
+			GetTransferReceivedRequests();
+			InitTransferRequestListeners();
+		}
+
+		private void SetMealRequests()
+		{
+			//MeaL Requests
+			this.mealRequestsConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_meal_request_constraint);
+
+			this.mealRequestClickObservable?.Dispose();
+			this.mealRequestClickObservable = Observable.FromEventPattern(
+					handler => mealRequestsConstraint.Click += handler,
+					handler => mealRequestsConstraint.Click -= handler)
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.Select(x => Observable.FromAsync(async () =>
+				{
+					await GoToMealRequestMonitorActivity();
+				}))
+				.Concat()
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe();
+
+			//Meal Requests
+			GetMealReceivedRequests();
+			InitMealRequestListeners();
 		}
 
 		#region DoNotDisturb
@@ -862,7 +906,7 @@ namespace Hotel.Droid.Activities
 			}
 			else
 			{
-				UIHelper.ShowSnackBar(this, GetString(Resource.String.UnauthorizedOnMonitor), Snackbar.LengthLong,this.ParentView);
+				UIHelper.ShowSnackBar(this, GetString(Resource.String.UnauthorizedOnMonitor), Snackbar.LengthLong, this.ParentView);
 			}
 		}
 
@@ -870,7 +914,7 @@ namespace Hotel.Droid.Activities
 		{
 			await AuthFireBaseIfRequired();
 
-			string role  = await SecureStorage.GetAsync("Role");
+			string role = await SecureStorage.GetAsync("Role");
 
 			if (role == Enums.Role.Driver.ToString() || role == Enums.Role.PartnersAdministrator.ToString())
 			{
@@ -879,7 +923,7 @@ namespace Hotel.Droid.Activities
 			}
 			else
 			{
-				UIHelper.ShowSnackBar(this, GetString(Resource.String.UnauthorizedOnMonitor), Snackbar.LengthLong,this.ParentView);
+				UIHelper.ShowSnackBar(this, GetString(Resource.String.UnauthorizedOnMonitor), Snackbar.LengthLong, this.ParentView);
 			}
 		}
 
@@ -896,7 +940,7 @@ namespace Hotel.Droid.Activities
 			}
 			else
 			{
-				UIHelper.ShowSnackBar(this, GetString(Resource.String.UnauthorizedOnMonitor), Snackbar.LengthLong,this.ParentView);
+				UIHelper.ShowSnackBar(this, GetString(Resource.String.UnauthorizedOnMonitor), Snackbar.LengthLong, this.ParentView);
 			}
 		}
 
