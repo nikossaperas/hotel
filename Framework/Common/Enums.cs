@@ -17,12 +17,14 @@ namespace Framework.Common
 		{
 			[DisplayText(Value = "Received")]
 			Received = 0,//Received the request
-			[DisplayText(Value = "Accepted")]
-			Accepted = 1,//Accepted by stuff to fulfill the request
-			[DisplayText(Value = "Declined")]
-			Declined = 2,//Declined by stuff
+			[DisplayText(Value = "Keep")]
+			Keep = 1,//Keep by client
 			[DisplayText(Value = "Uncompleted (Canceled)")]
-			UserCanceled = 6,//Canceled by client
+   			UserCanceled = 2,//Canceled by client
+            [DisplayText(Value = "Declined")] 
+            Declined = 3,//Declined by stuff
+			[DisplayText(Value = "Accepted")]
+			Accepted = 4,//Accepted by stuff 
 		}
 
 		public enum PaymentStatus
