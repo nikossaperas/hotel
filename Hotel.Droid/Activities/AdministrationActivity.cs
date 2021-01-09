@@ -21,6 +21,7 @@ using Framework.Helpers;
 using Hotel.Droid.Services;
 using Android.Content.PM;
 using Android.Widget;
+using Xamarin.Essentials;
 
 namespace Hotel.Droid.Activities
 {
@@ -851,7 +852,9 @@ namespace Hotel.Droid.Activities
 		{
 			await AuthFireBaseIfRequired();
 
-			if (HotelApplication.Instance.Role == Enums.Role.PartnersAdministrator.ToString())
+			string role = await SecureStorage.GetAsync("Role");
+
+			if (role == Enums.Role.PartnersAdministrator.ToString())
 			{
 				Intent basicServiceRequestMonitorActivityIntent = new Intent(Application.Context, typeof(BasicServiceRequestMonitorActivity));
 				basicServiceRequestMonitorActivityIntent.PutExtra("ServiceName", service);
@@ -867,7 +870,9 @@ namespace Hotel.Droid.Activities
 		{
 			await AuthFireBaseIfRequired();
 
-			if (HotelApplication.Instance.Role == Enums.Role.Driver.ToString() || HotelApplication.Instance.Role == Enums.Role.PartnersAdministrator.ToString())
+			string role  = await SecureStorage.GetAsync("Role");
+
+			if (role == Enums.Role.Driver.ToString() || role == Enums.Role.PartnersAdministrator.ToString())
 			{
 				Intent transferRequestsMonitorActivityIntent = new Intent(Application.Context, typeof(TransferRequestsMonitorActivity));
 				StartActivity(transferRequestsMonitorActivityIntent);
@@ -882,7 +887,9 @@ namespace Hotel.Droid.Activities
 		{
 			await AuthFireBaseIfRequired();
 
-			if (HotelApplication.Instance.Role == Enums.Role.Chef.ToString() || HotelApplication.Instance.Role == Enums.Role.PartnersAdministrator.ToString())
+			string role = await SecureStorage.GetAsync("Role");
+
+			if (role == Enums.Role.Chef.ToString() || role == Enums.Role.PartnersAdministrator.ToString())
 			{
 				Intent mealRequestsMonitorActivityIntent = new Intent(Application.Context, typeof(MealRequestsMonitorActivity));
 				StartActivity(mealRequestsMonitorActivityIntent);
@@ -898,9 +905,6 @@ namespace Hotel.Droid.Activities
 			if (ServicesProvider.FirebaseClient.User == null)
 			{
 				await ServicesProvider.FirebaseClient.Authorize();
-
-				if (ServicesProvider.FirebaseClient.User != null)
-					HotelApplication.Instance.SetUpIsPartner();
 			}
 		}
 

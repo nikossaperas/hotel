@@ -24,16 +24,10 @@ namespace Hotel.Droid
 	public class HotelApplication : Application, Application.IActivityLifecycleCallbacks
 	{
 		private WeakReference<Activity> currentActivityReference;
-
 		public static HotelApplication Instance { get; set; }
-
 		public string InstallationId { get; set; }
-		public bool IsPartner { get; set; }
-		public string Role { get; set; }
-
 		private int numStarted = 0;
 		public bool IsAppInBackground { get; set; }
-
 		public HotelApplication(IntPtr handle, JniHandleOwnership ownerShip) : base(handle, ownerShip)
 		{
 
@@ -45,16 +39,13 @@ namespace Hotel.Droid
 
 			Instance = this;
 
-			//App center SetUp
 			SetUpAppCenter();
 			SetUpInstallationId();
-			SetUpIsPartner();
 			SetUpGlobalExceptionHandling();
+			SetUpConnectivityChanged();
 
+			//Autofac 
 			DependencyFactory.Initialize(this);
-
-			//Connectivity SetUp
-			Connectivity.ConnectivityChanged += ConnectivityChanged;
 
 			//FFImageLoading
 			Configuration config = new Configuration()
@@ -66,7 +57,7 @@ namespace Hotel.Droid
 				ExecuteCallbacksOnUIThread = true,
 				HttpClient = new HttpClient(new AndroidClientHandler()
 				{
-					ConnectTimeout = TimeSpan.FromMinutes(5),
+					ConnectTimeout = TimeSpan.FromMinutes(10),
 					AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate,
 				}),
 			};
@@ -81,16 +72,6 @@ namespace Hotel.Droid
 			this.InstallationId = AppCenter.GetInstallIdAsync().Result.ToString();
 		}
 
-		public void SetUpIsPartner()
-		{
-			string isPartnerString = SecureStorage.GetAsync("isPartner").Result;
-			if (!string.IsNullOrEmpty(isPartnerString))
-			{
-				this.Role = SecureStorage.GetAsync("Role").Result;
-				this.IsPartner = bool.Parse(isPartnerString);
-			}
-		}
-
 		private void SetUpAppCenter()
 		{
 			AppCenter.Start("b4a16b68-d693-4951-9584-60a77b1e7c46", new[] { typeof(Crashes), typeof(Analytics) });
@@ -102,6 +83,12 @@ namespace Hotel.Droid
 			currentDomain.UnhandledException += HandleExceptions;
 		}
 
+		private void SetUpConnectivityChanged()
+		{
+			//Connectivity SetUp
+			Connectivity.ConnectivityChanged += ConnectivityChanged;
+		}
+
 		private void HandleExceptions(object sender, UnhandledExceptionEventArgs e)
 		{
 			Crashes.TrackError((Exception)e.ExceptionObject);
@@ -110,6 +97,9 @@ namespace Hotel.Droid
 		protected override void Dispose(bool disposing)
 		{
 			Connectivity.ConnectivityChanged -= ConnectivityChanged;
+
+			AppDomain currentDomain = AppDomain.CurrentDomain;
+			currentDomain.UnhandledException -= HandleExceptions;
 			base.Dispose(disposing);
 		}
 
