@@ -210,7 +210,7 @@
                 android:layout_marginTop="5dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/add_menu_item_activity_photo_button"/>  
+                app:layout_constraintTop_toBottomOf="@+id/add_menu_item_image_buttons_constraint"/>  
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
