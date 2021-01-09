@@ -105,15 +105,15 @@ namespace Hotel.Droid.Activities
 			this.submitButton = FindViewById<Button>(Resource.Id.add_menu_item_activity_submit_item_button);
 			this.photoImageView = FindViewById<AppCompatImageView>(Resource.Id.add_menu_item_activity_photo);
 			this.takePhotoButton = FindViewById<ImageButton>(Resource.Id.add_menu_item_activity_photo_button);
-			this.selectFileButton =  FindViewById<ImageButton>(Resource.Id.add_menu_item_activity_file_button);
+			this.selectFileButton = FindViewById<ImageButton>(Resource.Id.add_menu_item_activity_file_button);
 			this.categoriesSpinner = FindViewById<Spinner>(Resource.Id.add_menu_item_activity_categories_spinner);
 
 			if (this.ParentView == null || this.titleEditText == null || this.shortDescriptionEditText == null ||
-			    this.longDescriptionEditText == null ||
-			    this.priceEditText == null || this.isAvailableCheckbox == null || this.submitProgressBar == null ||
-			    this.submitButton == null ||
-			    this.photoImageView == null || this.takePhotoButton == null || this.selectFileButton == null ||
-			    this.categoriesSpinner == null)
+				this.longDescriptionEditText == null ||
+				this.priceEditText == null || this.isAvailableCheckbox == null || this.submitProgressBar == null ||
+				this.submitButton == null ||
+				this.photoImageView == null || this.takePhotoButton == null || this.selectFileButton == null ||
+				this.categoriesSpinner == null)
 				return;
 
 			this.submitProgressBar.Visibility = ViewStates.Gone;
@@ -121,7 +121,7 @@ namespace Hotel.Droid.Activities
 			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
 			if (titleBarTextView != null)
 				titleBarTextView.Text = "Add Menu Item";
-			
+
 			clickSubmitObservable?.Dispose();
 			clickSubmitObservable = Observable.FromEventPattern(
 					handler => this.submitButton.Click += handler,
@@ -169,8 +169,8 @@ namespace Hotel.Droid.Activities
 				.SubscribeOn(TaskPoolScheduler.Default)
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe();
-			
-			
+
+
 			if (this.categoriesSpinner.Adapter == null)
 				this.categoriesSpinner.Adapter = new ArrayAdapter(this, Android.Resource.Layout.SimpleSpinnerDropDownItem, new List<string> { "Categories" });
 
@@ -225,7 +225,7 @@ namespace Hotel.Droid.Activities
 				}
 			}
 		}
-		
+
 
 		protected override void OnActivityResult(int requestCode, Result resultCode, Intent data)
 		{
@@ -296,7 +296,7 @@ namespace Hotel.Droid.Activities
 					});
 
 					if (bitmap != null)
-					{	
+					{
 						MainThread.BeginInvokeOnMainThread(() =>
 						{
 							this.photoImageView.SetImageBitmap(bitmap);
@@ -314,11 +314,16 @@ namespace Hotel.Droid.Activities
 		{
 			try
 			{
-				Intent mediaScanIntent = new Intent(Intent.ActionMediaScannerScanFile);
+				//https://stackoverflow.com/questions/60203353/action-media-scanner-scan-filestring-is-deprecated
 				Java.IO.File file = new Java.IO.File(currentPhotoPath);
-				Uri contentUri = Android.Net.Uri.FromFile(file);
-				mediaScanIntent.SetData(contentUri);
-				this.SendBroadcast(mediaScanIntent);
+				MediaScannerConnection.ScanFile(this,
+				new String[] { file.ToString() },
+				new String[] { file.Name }, null);
+
+				//Intent mediaScanIntent = new Intent(Intent.ActionMediaScannerScanFile);
+				//Uri contentUri = Android.Net.Uri.FromFile(file);
+				//mediaScanIntent.SetData(contentUri);
+				//this.SendBroadcast(mediaScanIntent);
 			}
 			catch (Exception ex)
 			{
@@ -418,7 +423,7 @@ namespace Hotel.Droid.Activities
 			};
 
 			this.submitProgressBar.Visibility = ViewStates.Visible;
-			this.submitMenuMenuTask = new SubmitMealMenuItemTask(this, newItemModel,this.selectedFileResult);
+			this.submitMenuMenuTask = new SubmitMealMenuItemTask(this, newItemModel, this.selectedFileResult);
 			this.submitMenuMenuTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
@@ -465,7 +470,7 @@ namespace Hotel.Droid.Activities
 			private string message;
 			private bool success;
 
-			public SubmitMealMenuItemTask(AddMenuItemActivity activity, MealMenuItemModel itemModel,FileResult selectedFileResult)
+			public SubmitMealMenuItemTask(AddMenuItemActivity activity, MealMenuItemModel itemModel, FileResult selectedFileResult)
 			{
 				this._weakActivity = new WeakReference<AddMenuItemActivity>(activity);
 				this._mealMenuItemModel = itemModel;
@@ -502,13 +507,13 @@ namespace Hotel.Droid.Activities
 							this._mealMenuItemModel.PhotoEncodedString = Convert.ToBase64String(bytes);
 						}
 					}
-					else if (this._selectedFileResult!=null)
+					else if (this._selectedFileResult != null)
 					{
 						byte[] bytes = null;
 						Func<Task> loadImage = async () =>
 						{
 							Stream stream = await this._selectedFileResult.OpenReadAsync();
-							
+
 							using (MemoryStream ms = new MemoryStream())
 							{
 								await stream.CopyToAsync(ms);
@@ -518,7 +523,7 @@ namespace Hotel.Droid.Activities
 
 						loadImage().Wait();
 
-						if(bytes != null)
+						if (bytes != null)
 						{
 							this._mealMenuItemModel.PhotoEncodedString = Convert.ToBase64String(bytes);
 						}

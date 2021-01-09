@@ -25,6 +25,7 @@ using System.Threading.Tasks;
 using Microsoft.AppCenter.Crashes;
 using Android.Views.Animations;
 using System.Reactive.Concurrency;
+using Android.Views.InputMethods;
 using AndroidX.AppCompat.Widget;
 using AndroidX.ViewPager.Widget;
 using Com.Airbnb.Lottie;
@@ -218,6 +219,10 @@ namespace Hotel.Droid.Activities
 					InitTransferRequestFlow();
 				}
 			}
+
+			//Hide the keyboard
+			InputMethodManager imm = (InputMethodManager)(this).GetSystemService(Context.InputMethodService);
+			imm?.HideSoftInputFromWindow(this.ParentView.WindowToken, HideSoftInputFlags.None);
 		}
 
 		private void EnableProgressBar()
