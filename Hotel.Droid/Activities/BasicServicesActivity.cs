@@ -224,8 +224,9 @@ namespace Hotel.Droid.Activities
 
 							if (this.serviceRequestDialog == null)
 							{
-								this.serviceRequestDialog = new CustomAlertDialog(this, String.Format(message, "15 seconds"), cancelAnimation: false);
-								this.serviceRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.Cancel), new ServiceAlertDialogListener(this, Enums.BasicServiceRequestsStatus.UserCanceled));
+								this.serviceRequestDialog = new CustomAlertDialog(this, string.Format(message, "15 seconds"), cancelAnimation: false);
+								this.serviceRequestDialog.SetButton((int)DialogButtonType.Negative, GetString(Resource.String.Keep), new ServiceAlertDialogListener(this, Enums.BasicServiceRequestsStatus.Keep));
+								this.serviceRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.Discard), new ServiceAlertDialogListener(this, Enums.BasicServiceRequestsStatus.UserCanceled));
 								this.serviceRequestDialog.SetCancelable(false);
 								this.serviceRequestDialog.Show();
 							}
@@ -248,18 +249,19 @@ namespace Hotel.Droid.Activities
 							if (this.serviceRequestDialog == null)
 							{
 								this.serviceRequestDialog = new CustomAlertDialog(this, string.Empty, cancelAnimation: true);
+								this.serviceRequestDialog.SetButton((int)DialogButtonType.Negative, GetString(Resource.String.Keep), new ServiceAlertDialogListener(this, Enums.BasicServiceRequestsStatus.Keep));
+								this.serviceRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.Discard), new ServiceAlertDialogListener(this, Enums.BasicServiceRequestsStatus.UserCanceled));
+								this.serviceRequestDialog.SetCancelable(false);
 							}
 
 							this.serviceRequestDialog.SetMessageAndResetAnimation(GetString(Resource.String.BasicServiceStuffNotAvailable));
 
-							Button positiveButton = this.serviceRequestDialog.GetButton((int)DialogButtonType.Positive);
-							this.serviceRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), new ServiceAlertDialogListener(this, Enums.BasicServiceRequestsStatus.UserCanceled));
-							if (positiveButton != null)
-							{
-								positiveButton.Text = GetString(Resource.String.OK);
-							}
+							//Button positiveButton = this.serviceRequestDialog.GetButton((int)DialogButtonType.Positive);
+							//if (positiveButton != null)
+							//{
+							//	positiveButton.Text = GetString(Resource.String.OK);
+							//}
 
-							this.serviceRequestDialog.SetCancelable(false);
 							this.serviceRequestDialog.Show();
 						}
 					});
@@ -304,13 +306,15 @@ namespace Hotel.Droid.Activities
 						DisposeFirebaseSubscriptions();
 						DisposeServiceRequestSubscriptions();
 
-						this.serviceRequestDialog.SetMessageAndAnimation("Hotel stuff Accepted your request! \n Press OK!", cancelAnimation: true);
+						this.serviceRequestDialog.SetMessageAndAnimation("Hotel stuff accepted your request!", cancelAnimation: true);
+						Button negativeButton = this.serviceRequestDialog.GetButton((int)DialogButtonType.Negative);
+						if (negativeButton != null)
+							negativeButton.Visibility = ViewStates.Gone;
 						Button positiveButton = this.serviceRequestDialog.GetButton((int)DialogButtonType.Positive);
-						this.serviceRequestDialog.SetButton((int)DialogButtonType.Positive, "OK!", new ServiceAlertDialogListener(this, Enums.BasicServiceRequestsStatus.Accepted));
 						if (positiveButton != null)
-						{
-							positiveButton.Text = "OK!";
-						}
+							positiveButton.Text = "OK";
+
+						this.serviceRequestDialog.SetButton((int)DialogButtonType.Positive, "OK", new ServiceAlertDialogListener(this, Enums.BasicServiceRequestsStatus.Accepted));
 						this.serviceRequestDialog.Show();
 					}
 					else if (response.Status == Enums.BasicServiceRequestsStatus.Received)
@@ -322,13 +326,16 @@ namespace Hotel.Droid.Activities
 						DisposeFirebaseSubscriptions();
 						DisposeServiceRequestSubscriptions();
 
-						this.serviceRequestDialog.SetMessageAndAnimation("Hotel stuff Declined your request", cancelAnimation: true);
-						this.serviceRequestDialog.SetButton((int)DialogButtonType.Positive, "OK", new ServiceAlertDialogListener(this, Enums.BasicServiceRequestsStatus.Declined));
+						this.serviceRequestDialog.SetMessageAndAnimation("Hotel stuff declined your request", cancelAnimation: true);
+						
+						Button negativeButton = this.serviceRequestDialog.GetButton((int)DialogButtonType.Negative);
+						if (negativeButton != null)
+							negativeButton.Visibility = ViewStates.Gone;
 						Button positiveButton = this.serviceRequestDialog.GetButton((int)DialogButtonType.Positive);
 						if (positiveButton != null)
-						{
 							positiveButton.Text = "OK";
-						}
+
+						this.serviceRequestDialog.SetButton((int)DialogButtonType.Positive, "OK", new ServiceAlertDialogListener(this, Enums.BasicServiceRequestsStatus.Declined));
 						this.serviceRequestDialog.Show();
 					}
 				});
@@ -427,6 +434,23 @@ namespace Hotel.Droid.Activities
 			if (action == Enums.BasicServiceRequestsStatus.Accepted)
 			{
 				this.ResetControls();
+			}
+			else if (action == Enums.BasicServiceRequestsStatus.Keep)
+			{
+				//Pressed Cancel - do not wait any more and set the Status of the request to Keep
+				DisposeFirebaseSubscriptions();
+
+				//Update the status of the service request to Keep
+				if (!string.IsNullOrEmpty(this.serviceRequestModel.Key))
+				{
+					UpdateServiceStatus(this.serviceRequestModel.Key, this.ServiceRequest, Enums.BasicServiceRequestsStatus.Keep);
+				}
+
+				this.serviceRequestNoPartnerResponseElapsedTime = default(int);
+
+				DisposeServiceRequestSubscriptions();
+
+				this.ServiceProgressBar.Visibility = ViewStates.Gone;
 			}
 			else if (action == Enums.BasicServiceRequestsStatus.UserCanceled)
 			{

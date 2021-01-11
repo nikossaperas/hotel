@@ -39,6 +39,12 @@ namespace Hotel.Droid.Adapters
 			this.BasicServiceRequestModels.Insert(0, model);
 		}
 
+		public void UpdateModelItem(int position, BasicServiceRequest model)
+		{
+			if (position < this.BasicServiceRequestModels.Count)
+				this.BasicServiceRequestModels[position] = model;
+		}
+
 		public void RemoveModelItem(int position)
 		{
 			this.BasicServiceRequestModels.RemoveAt(position);
@@ -143,7 +149,7 @@ namespace Hotel.Droid.Adapters
 				itemHolder.ProgressBarForButtonA.Visibility = ViewStates.Invisible;
 				itemHolder.ProgressBarForButtonB.Visibility = ViewStates.Invisible;
 
-				if (modelItem.Status == Enums.BasicServiceRequestsStatus.Received)
+				if (modelItem.Status == Enums.BasicServiceRequestsStatus.Received || modelItem.Status == Enums.BasicServiceRequestsStatus.Keep)
 				{
 					itemHolder.ButtonA.Visibility = ViewStates.Visible;
 					itemHolder.ButtonA.Enabled = true;

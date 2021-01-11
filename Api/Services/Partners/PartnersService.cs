@@ -58,9 +58,14 @@ namespace Api.Services.Partners
 					Email = partner.Email
 				};
 
-				if (authorizationResponse.Role != Enums.Role.PartnersAdministrator.ToString() ||
-				    authorizationResponse.Role != Enums.Role.Chef.ToString() ||
-				    authorizationResponse.Role != Enums.Role.Driver.ToString())
+				List<string> validPartnerRoles = new List<string>
+				{
+					Enums.Role.PartnersAdministrator.ToString(),
+					Enums.Role.Chef.ToString(),
+					Enums.Role.Driver.ToString()
+				};
+
+				if (!validPartnerRoles.Contains(authorizationResponse.Role))
 				{
 					throw new UnauthorizedAccessException();
 				}
