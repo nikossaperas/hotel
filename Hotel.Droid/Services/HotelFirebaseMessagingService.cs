@@ -4,12 +4,13 @@ using Android.App;
 using Firebase.Messaging;
 using WindowsAzure.Messaging;
 using Android.Content;
-using Android.Support.V4.App;
+using AndroidX.Core.App;
 using Framework.Common;
 using Hotel.Droid.Activities;
 using Microsoft.AppCenter.Crashes;
 using Framework.Helpers;
 using Microsoft.AppCenter;
+using Xamarin.Essentials;
 using TaskStackBuilder = Android.App.TaskStackBuilder;
 
 namespace Hotel.Droid.Services
@@ -62,7 +63,9 @@ namespace Hotel.Droid.Services
 			//Notification Id = 0 is for Partners!
 			if (!string.IsNullOrEmpty(eventId) && int.TryParse(eventId, out int notificationType) && notificationType == (int)Enums.NotificationType.RequestedService)
 			{
-				if (!HotelApplication.Instance.IsPartner)
+				string isPartner = SecureStorage.GetAsync("isPartner").Result;
+
+				if (string.IsNullOrEmpty(isPartner) || !bool.Parse(isPartner))
 					return;
 				
 				NotificationCompat.Builder notificationBuilder =
@@ -108,7 +111,9 @@ namespace Hotel.Droid.Services
 			//Other than zero(positive is for events - negative is for other notifications(Welcome/Goodbye/Weather)
 			else if (!string.IsNullOrEmpty(eventId) &&  int.TryParse(eventId, out int eventNotificationId) && eventNotificationId != (int)Enums.NotificationType.RequestedService)
 			{
-				if (HotelApplication.Instance.IsPartner)
+				string isPartner = SecureStorage.GetAsync("isPartner").Result;
+
+				if ((!string.IsNullOrEmpty(isPartner)) && bool.Parse(isPartner))
 					return;
 
 				PendingIntent notificationPendingIntent;

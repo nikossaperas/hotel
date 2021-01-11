@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Threading.Tasks;
+using Api.Filters;
 using Api.Interfaces;
+using Framework.Common;
 using Framework.Interfaces;
 using Framework.Models;
 using Microsoft.AspNetCore.Http;
@@ -23,11 +25,13 @@ namespace Api.Controllers
 		[Route("UpdateStatus/BasicService/{serviceType}/{requestKey}/{newStatus}/{partnerInstallationId}")]
 		[HttpGet]
 		[RequireHttps]
-		public async Task<IActionResult> UpdateBasicServiceRequestStatus(string hotelServiceType, string requestKey, int newStatus, string partnerInstallationId)
+		[Authorize(Enums.Role.MobileClient)]
+
+		public async Task<IActionResult> UpdateBasicServiceRequestStatus(string serviceType, string requestKey, int newStatus, string partnerInstallationId)
 		{
 			try
 			{
-				bool result = await this.HotelServices.UpdateBasicServiceRequestStatus(hotelServiceType, requestKey, newStatus, partnerInstallationId, Request.Headers["FirebaseUserToken"]);
+				bool result = await this.HotelServices.UpdateBasicServiceRequestStatus(serviceType, requestKey, newStatus, partnerInstallationId, Request.Headers["FirebaseUserToken"]);
 				return result ? (IActionResult)Ok() : Problem();
 			}
 			catch (UnauthorizedAccessException)

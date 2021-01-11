@@ -446,10 +446,9 @@ namespace Hotel.Droid.Activities
 				DisposeFirebaseSubscriptions();
 
 				//Update the status of the meal request to canceled
-				if (!string.IsNullOrEmpty(this.MealRequest.Key))
+				if (!string.IsNullOrEmpty(this.MealRequest?.Key))
 				{
-					FirebaseMealRequestUpdateStatusTask cancelRequestTransferTask = new FirebaseMealRequestUpdateStatusTask(this.MealRequest.Key, HotelApplication.Instance.InstallationId, Enums.MealRequestStatus.UserCanceled);
-					cancelRequestTransferTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+					UpdateServiceStatus(this.MealRequest.Key,Enums.MealRequestStatus.UserCanceled);
 				}
 
 				this.MealRequestNoPartnerResponseElapsedTime = default(int);
@@ -525,11 +524,35 @@ namespace Hotel.Droid.Activities
 			//Update the status of the service request to canceled
 			if (!string.IsNullOrEmpty(this.MealRequest?.Key))
 			{
-				FirebaseMealRequestUpdateStatusTask cancelRequestTransferTask = new FirebaseMealRequestUpdateStatusTask(this.MealRequest.Key, HotelApplication.Instance.InstallationId, Enums.MealRequestStatus.UserCanceled);
-				cancelRequestTransferTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+				UpdateServiceStatus(this.MealRequest.Key,Enums.MealRequestStatus.UserCanceled);
 			}
 		}
 
+		private void UpdateServiceStatus(string serviceKey, Enums.MealRequestStatus newStatus)
+		{
+			try
+			{
+				string url = Urls.GetMealRequestStatusUpdateUrl(serviceKey, ((int)newStatus).ToString());
+
+				Task.Run(async () =>
+				{
+					HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+
+					string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+					httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+
+					string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+					httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
+
+					await httpClient.GetAsync(url);
+				});
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+			}
+		}
+		
 		private class GetMealMenuTask : AsyncTask
 		{
 			private WeakReference<MealRequestBasketActivity> weakActivity;
@@ -717,39 +740,6 @@ namespace Hotel.Droid.Activities
 			{
 				this.weakActivity.TryGetTarget(out MealRequestBasketActivity activity);
 				activity?.HandleMealRequestDialogSelection(this.action);
-			}
-		}
-
-		private class FirebaseMealRequestUpdateStatusTask : AsyncTask
-		{
-			private Enums.MealRequestStatus status;
-			private string key;
-			private string installationId;
-
-			public FirebaseMealRequestUpdateStatusTask(string key, string installId, Enums.MealRequestStatus newStatus)
-			{
-				this.status = newStatus;
-				this.installationId = installId;
-				this.key = key;
-			}
-			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
-			{
-				try
-				{
-					DatabaseReference itemRef = ServicesProvider.FirebaseClient.Instance.GetReference("MealRequests").Child(this.key);
-					Dictionary<string, Object> updateData = new Dictionary<string, Java.Lang.Object>
-					{
-						{"Status", (int) this.status},
-						{"InstallationId_Status", $"{this.installationId}_{(int) this.status}"}
-					};
-					itemRef.UpdateChildren(updateData);
-				}
-				catch (Exception ex)
-				{
-					Crashes.TrackError(ex);
-				}
-
-				return null;
 			}
 		}
 	}

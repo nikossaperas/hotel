@@ -127,7 +127,7 @@ namespace Hotel.iOS
                     Task.Run(async () =>
                     {
                         this.GetMenuCTS = new CancellationTokenSource();
-                        var jsonResult = await Helpers.Utils.GetJson(Urls.GetMealMenuUrl(), this.GetMenuCTS.Token, null);
+                        var jsonResult = await Helpers.iOSUtils.GetJson(Urls.GetMealMenuUrl(), this.GetMenuCTS.Token, null);
 
                         try
                         {

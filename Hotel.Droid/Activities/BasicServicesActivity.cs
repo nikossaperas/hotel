@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Reactive.Linq;
 using System.Reactive.Subjects;
 using System.Threading.Tasks;
@@ -437,8 +436,7 @@ namespace Hotel.Droid.Activities
 				//Update the status of the service request to canceled
 				if (!string.IsNullOrEmpty(this.serviceRequestModel.Key))
 				{
-					FirebaseServiceRequestUpdateStatusTask cancelRequestTransferTask = new FirebaseServiceRequestUpdateStatusTask(this.serviceRequestModel.Key, HotelApplication.Instance.InstallationId, this.ServiceRequest, Enums.BasicServiceRequestsStatus.UserCanceled);
-					cancelRequestTransferTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+					UpdateServiceStatus(this.serviceRequestModel.Key, this.ServiceRequest, Enums.BasicServiceRequestsStatus.UserCanceled);
 				}
 
 				this.serviceRequestNoPartnerResponseElapsedTime = default(int);
@@ -464,8 +462,32 @@ namespace Hotel.Droid.Activities
 			//Update the status of the service request to canceled
 			if (!string.IsNullOrEmpty(this.serviceRequestModel?.Key))
 			{
-				FirebaseServiceRequestUpdateStatusTask cancelRequestTransferTask = new FirebaseServiceRequestUpdateStatusTask(this.serviceRequestModel.Key, HotelApplication.Instance.InstallationId, this.ServiceRequest, Enums.BasicServiceRequestsStatus.UserCanceled);
-				cancelRequestTransferTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+				UpdateServiceStatus(this.serviceRequestModel.Key, this.ServiceRequest, Enums.BasicServiceRequestsStatus.UserCanceled);
+			}
+		}
+
+		private void UpdateServiceStatus(string serviceKey, string serviceName, Enums.BasicServiceRequestsStatus newStatus)
+		{
+			try
+			{
+				string url = Urls.GetBasicServiceStatusUpdateUrl(Utils.GetServiceType(serviceName), serviceKey, ((int)newStatus).ToString());
+
+				Task.Run(async () =>
+				{
+					HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+
+					string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+					httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+
+					string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+					httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
+
+					await httpClient.GetAsync(url);
+				});
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
 			}
 		}
 
@@ -531,41 +553,6 @@ namespace Hotel.Droid.Activities
 			{
 				this.weakActivity.TryGetTarget(out BasicServicesActivity activity);
 				activity?.HandleServiceRequestStatusChange(snapshot.Value.ToString(), this.key);
-			}
-		}
-
-		private class FirebaseServiceRequestUpdateStatusTask : AsyncTask
-		{
-			private Enums.BasicServiceRequestsStatus status;
-			private string key;
-			private string installationId;
-			private string serviceType;
-
-			public FirebaseServiceRequestUpdateStatusTask(string key, string installId, string service, Enums.BasicServiceRequestsStatus newStatus)
-			{
-				this.status = newStatus;
-				this.installationId = installId;
-				this.key = key;
-				this.serviceType = service;
-			}
-			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
-			{
-				try
-				{
-					DatabaseReference itemRef = ServicesProvider.FirebaseClient.Instance.GetReference(this.serviceType).Child(this.key);
-					Dictionary<string, Object> updateData = new Dictionary<string, Java.Lang.Object>
-					{
-						{"Status", (int) this.status},
-						{"InstallationId_Status", $"{this.installationId}_{(int) this.status}"}
-					};
-					itemRef.UpdateChildren(updateData);
-				}
-				catch (Exception ex)
-				{
-					Crashes.TrackError(ex);
-				}
-
-				return null;
 			}
 		}
 

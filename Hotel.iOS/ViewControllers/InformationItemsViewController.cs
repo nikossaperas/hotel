@@ -55,19 +55,35 @@ namespace Hotel.iOS
         {
 	        Task.Run(async () =>
 	        {
-		        this.GetInformationItemsCTS = new CancellationTokenSource();
-		        var jsonResult = await Helpers.Utils.GetJson(Urls.GetInfosUrl(this.Option.ToString()), this.GetInformationItemsCTS.Token, null);
+				InvokeOnMainThread(() =>
+				{
+					InformationItemsUIActivityIndicator.Hidden = false;
+					InformationItemsUIActivityIndicator.StartAnimating();
+				});
+
+				this.GetInformationItemsCTS = new CancellationTokenSource();
+		        var jsonResult = await iOSUtils.GetJson(Urls.GetInfosUrl(this.Option.ToString()), this.GetInformationItemsCTS.Token, null);
 
 		        try
 		        {
-			        var infoItems = Newtonsoft.Json.JsonConvert.DeserializeObject<List<InformationItem>>(jsonResult);
+					var infoItems = Newtonsoft.Json.JsonConvert.DeserializeObject<List<InformationItem>>(jsonResult);
 			        if (infoItems.Any())
 			        {
 				        InvokeOnMainThread(() =>
 				        {
 					        HandleModel(infoItems);
-				        });
+							InformationItemsUIActivityIndicator.Hidden = true;
+							InformationItemsUIActivityIndicator.StopAnimating();
+						});
 			        }
+                    else
+                    {
+						InvokeOnMainThread(() =>
+						{
+							InformationItemsUIActivityIndicator.Hidden = true;
+							InformationItemsUIActivityIndicator.StopAnimating();
+						});
+					}
 		        }
 		        catch (Exception ex)
 		        {
@@ -75,7 +91,9 @@ namespace Hotel.iOS
 
 			        InvokeOnMainThread(() =>
 			        {
-				        ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
+						InformationItemsUIActivityIndicator.Hidden = true;
+						InformationItemsUIActivityIndicator.StopAnimating();
+						ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
 			        });
 		        }
 	        });

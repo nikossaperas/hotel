@@ -1,11 +1,12 @@
 ﻿using Android.OS;
 using Android.Views;
 using Android.Widget;
+using AndroidX.Fragment.App;
 using Framework.Models;
 
 namespace Hotel.Droid.CustomViews
 {
-	public class BasicServiceDialogFragment : Android.Support.V4.App.DialogFragment
+	public class BasicServiceDialogFragment : DialogFragment
 	{
 		private BasicServiceRequest basicServiceRequest;
 		private TextView basicServiceActionDataTextView;

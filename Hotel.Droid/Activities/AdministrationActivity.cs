@@ -21,10 +21,11 @@ using Framework.Helpers;
 using Hotel.Droid.Services;
 using Android.Content.PM;
 using Android.Widget;
+using Xamarin.Essentials;
 
 namespace Hotel.Droid.Activities
 {
-	[Activity(ParentActivity = typeof(MainActivity),WindowSoftInputMode = SoftInput.AdjustResize,Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
+	[Activity(ParentActivity = typeof(MainActivity), WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 
 	public class AdministrationActivity : AbstractActivity
 	{
@@ -108,7 +109,7 @@ namespace Hotel.Droid.Activities
 			if (titleBarView != null)
 				this.SupportActionBar.CustomView = titleBarView;
 		}
-		
+
 		protected override void OnResume()
 		{
 			Init();
@@ -244,7 +245,7 @@ namespace Hotel.Droid.Activities
 		{
 			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
 			if (titleBarTextView != null)
-				titleBarTextView.Text = GetString(Resource.String.Administration);
+				titleBarTextView.Text = GetString(Resource.String.AdministrationTitle);
 
 			this.ParentView = this.FindViewById<ScrollView>(Resource.Id.activity_administration_scrollview);
 
@@ -264,27 +265,47 @@ namespace Hotel.Droid.Activities
 				Crashes.TrackError(ex);
 			}
 
-
-			#region clickObservables
-
-			//Transfer Requests
-			this.transferRequestConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_transfer_request_constraint);
-
-			this.transferRequestClickObservable?.Dispose();
-			this.transferRequestClickObservable = Observable.FromEventPattern(
-					handler => transferRequestConstraint.Click += handler,
-					handler => transferRequestConstraint.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.Select(x => Observable.FromAsync(async () =>
+			Task.Run(async () =>
+			{
+				string role = await SecureStorage.GetAsync("Role");
+				switch (role)
 				{
-					await GotToTransferRequestsMonitorActivity();
-				}))
-				.Concat()
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe();
+					case nameof(Enums.Role.Driver):
+						{
+							MainThread.BeginInvokeOnMainThread(() =>
+							{
+								SetTransferRequests();
+							});
+							break;
+						}
+					case nameof(Enums.Role.Chef):
+						{
+							MainThread.BeginInvokeOnMainThread(() =>
+							{
+								SetMealRequests();
+							});
+							break;
+						}
+					case nameof(Enums.Role.PartnersAdministrator):
+						{
+							MainThread.BeginInvokeOnMainThread(() =>
+							{
+								SetBasicServiceRequests();
+								SetTransferRequests();
+								SetMealRequests();
+							});
+							break;
+						}
+					default:
+						{
+							break;
+						}
+				}
+			});
+		}
 
+		private void SetBasicServiceRequests()
+		{
 			//Baggage Requests
 			this.baggageRequestConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_BaggageRequest_request_constraint);
 
@@ -297,24 +318,6 @@ namespace Hotel.Droid.Activities
 				.Select(x => Observable.FromAsync(async () =>
 				{
 					await GoToBasicServiceRequestMonitorActivity(Enums.HotelServices.Baggage.ToString());
-				}))
-				.Concat()
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe();
-
-			//MeaL Requests
-			this.mealRequestsConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_meal_request_constraint);
-
-			this.mealRequestClickObservable?.Dispose();
-			this.mealRequestClickObservable = Observable.FromEventPattern(
-					handler => mealRequestsConstraint.Click += handler,
-					handler => mealRequestsConstraint.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.Select(x => Observable.FromAsync(async () =>
-				{
-					await GoToMealRequestMonitorActivity();
 				}))
 				.Concat()
 				.SubscribeOn(TaskPoolScheduler.Default)
@@ -429,7 +432,7 @@ namespace Hotel.Droid.Activities
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe();
 
-			#endregion
+
 
 			//DoNotDisturb
 			GetDoNotDisturbReceivedRequests();
@@ -439,10 +442,6 @@ namespace Hotel.Droid.Activities
 			GetExtraAmenitiesReceivedRequests();
 			InitExtraAmenitiesListeners();
 
-			//Meal Requests
-			GetMealReceivedRequests();
-			InitMealRequestListeners();
-
 			//EarlyCheckIn
 			GetEarlyCheckInReceivedRequests();
 			InitEarlyCheckInListeners();
@@ -451,13 +450,59 @@ namespace Hotel.Droid.Activities
 			GetLateCheckOutReceivedRequests();
 			InitLateCheckOutListeners();
 
-			//Transfer Requests
-			GetTransferReceivedRequests();
-			InitTransferRequestListeners();
-
 			//Baggage Requests
 			GetBaggageReceivedRequests();
 			InitBaggageRequestsListeners();
+		}
+
+		private void SetTransferRequests()
+		{
+			//Transfer Requests
+			this.transferRequestConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_transfer_request_constraint);
+
+			this.transferRequestClickObservable?.Dispose();
+			this.transferRequestClickObservable = Observable.FromEventPattern(
+					handler => transferRequestConstraint.Click += handler,
+					handler => transferRequestConstraint.Click -= handler)
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.Select(x => Observable.FromAsync(async () =>
+				{
+					await GotToTransferRequestsMonitorActivity();
+				}))
+				.Concat()
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe();
+
+			//Transfer Requests
+			GetTransferReceivedRequests();
+			InitTransferRequestListeners();
+		}
+
+		private void SetMealRequests()
+		{
+			//MeaL Requests
+			this.mealRequestsConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_meal_request_constraint);
+
+			this.mealRequestClickObservable?.Dispose();
+			this.mealRequestClickObservable = Observable.FromEventPattern(
+					handler => mealRequestsConstraint.Click += handler,
+					handler => mealRequestsConstraint.Click -= handler)
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.Select(x => Observable.FromAsync(async () =>
+				{
+					await GoToMealRequestMonitorActivity();
+				}))
+				.Concat()
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe();
+
+			//Meal Requests
+			GetMealReceivedRequests();
+			InitMealRequestListeners();
 		}
 
 		#region DoNotDisturb
@@ -468,7 +513,7 @@ namespace Hotel.Droid.Activities
 				firebaseDoNotDisturbReceivedRequestsQuery?.RemoveEventListener(firebaseDoNotDisturbReceivedRequestsChildEventListener);
 
 			if (firebaseDoNotDisturbReceivedRequestsQuery == null)
-				firebaseDoNotDisturbReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.RoomServices.DoNotDisturb)).OrderByChild("Status").EqualTo((int)Enums.BasicServiceRequestsStatus.Received);
+				firebaseDoNotDisturbReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.RoomServices.DoNotDisturb)).OrderByChild("Status").StartAt((int)Enums.BasicServiceRequestsStatus.Received).EndAt((int)Enums.BasicServiceRequestsStatus.Keep);
 
 			firebaseDoNotDisturbReceivedRequestsChildEventListener = new FirebaseBasicServiceReceivedRequestEventListener(this, Utils.GetCollectionName(Enums.RoomServices.DoNotDisturb));
 			firebaseDoNotDisturbReceivedRequestsQuery.AddListenerForSingleValueEvent(firebaseDoNotDisturbReceivedRequestsChildEventListener);
@@ -496,7 +541,7 @@ namespace Hotel.Droid.Activities
 				firebaseExtraAmenitiesReceivedRequestsQuery?.RemoveEventListener(firebaseExtraAmenitiesReceivedRequestsChildEventListener);
 
 			if (firebaseExtraAmenitiesReceivedRequestsQuery == null)
-				firebaseExtraAmenitiesReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.RoomServices.Amenities)).OrderByChild("Status").EqualTo((int)Enums.BasicServiceRequestsStatus.Received);
+				firebaseExtraAmenitiesReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.RoomServices.Amenities)).OrderByChild("Status").StartAt((int)Enums.BasicServiceRequestsStatus.Received).EndAt((int)Enums.BasicServiceRequestsStatus.Keep);
 
 			firebaseExtraAmenitiesReceivedRequestsChildEventListener = new FirebaseBasicServiceReceivedRequestEventListener(this, Utils.GetCollectionName(Enums.RoomServices.Amenities));
 			firebaseExtraAmenitiesReceivedRequestsQuery.AddListenerForSingleValueEvent(firebaseExtraAmenitiesReceivedRequestsChildEventListener);
@@ -524,7 +569,7 @@ namespace Hotel.Droid.Activities
 				firebaseMealReceivedRequestsQuery?.RemoveEventListener(firebaseMealReceivedRequestsChildEventListener);
 
 			if (firebaseMealReceivedRequestsQuery == null)
-				firebaseMealReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.RoomServices.Meal)).OrderByChild("Status").EqualTo(0);
+				firebaseMealReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.RoomServices.Meal)).OrderByChild("Status").EqualTo((int)Enums.MealRequestStatus.Received);
 
 			firebaseMealReceivedRequestsChildEventListener = new FirebaseBasicServiceReceivedRequestEventListener(this, Utils.GetCollectionName(Enums.RoomServices.Meal));
 			firebaseMealReceivedRequestsQuery.AddListenerForSingleValueEvent(firebaseMealReceivedRequestsChildEventListener);
@@ -552,7 +597,7 @@ namespace Hotel.Droid.Activities
 				FirebaseEarlyCheckInReceivedRequestsQuery?.RemoveEventListener(FirebaseEarlyCheckInReceivedRequestsChildEventListener);
 
 			if (FirebaseEarlyCheckInReceivedRequestsQuery == null)
-				FirebaseEarlyCheckInReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.HotelServices.EarlyCheckIn)).OrderByChild("Status").EqualTo((int)Enums.BasicServiceRequestsStatus.Received);
+				FirebaseEarlyCheckInReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.HotelServices.EarlyCheckIn)).OrderByChild("Status").StartAt((int)Enums.BasicServiceRequestsStatus.Received).EndAt((int)Enums.BasicServiceRequestsStatus.Keep);
 
 			FirebaseEarlyCheckInReceivedRequestsChildEventListener = new FirebaseBasicServiceReceivedRequestEventListener(this, Utils.GetCollectionName(Enums.HotelServices.EarlyCheckIn));
 			FirebaseEarlyCheckInReceivedRequestsQuery.AddListenerForSingleValueEvent(FirebaseEarlyCheckInReceivedRequestsChildEventListener);
@@ -580,7 +625,7 @@ namespace Hotel.Droid.Activities
 				firebaseLateCheckOutReceivedRequestsQuery?.RemoveEventListener(firebaseLateCheckOutReceivedRequestsChildEventListener);
 
 			if (firebaseLateCheckOutReceivedRequestsQuery == null)
-				firebaseLateCheckOutReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.HotelServices.LateCheckOut)).OrderByChild("Status").EqualTo((int)Enums.BasicServiceRequestsStatus.Received);
+				firebaseLateCheckOutReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.HotelServices.LateCheckOut)).OrderByChild("Status").StartAt((int)Enums.BasicServiceRequestsStatus.Received).EndAt((int)Enums.BasicServiceRequestsStatus.Keep);
 
 			firebaseLateCheckOutReceivedRequestsChildEventListener = new FirebaseBasicServiceReceivedRequestEventListener(this, Utils.GetCollectionName(Enums.HotelServices.LateCheckOut));
 			firebaseLateCheckOutReceivedRequestsQuery.AddListenerForSingleValueEvent(firebaseLateCheckOutReceivedRequestsChildEventListener);
@@ -608,7 +653,7 @@ namespace Hotel.Droid.Activities
 				firebaseTransferReceivedRequestsQuery?.RemoveEventListener(firebaseTransferReceivedRequestsChildEventListener);
 
 			if (firebaseTransferReceivedRequestsQuery == null)
-				firebaseTransferReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.HotelServices.Transfer)).OrderByChild("Status").EqualTo((int)Enums.BasicServiceRequestsStatus.Received);
+				firebaseTransferReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.HotelServices.Transfer)).OrderByChild("Status").EqualTo((int)Enums.TransferRequestStatus.Received);
 
 			firebaseTransferReceivedRequestsChildEventListener = new FirebaseBasicServiceReceivedRequestEventListener(this, Utils.GetCollectionName(Enums.HotelServices.Transfer));
 			firebaseTransferReceivedRequestsQuery.AddListenerForSingleValueEvent(firebaseTransferReceivedRequestsChildEventListener);
@@ -637,7 +682,7 @@ namespace Hotel.Droid.Activities
 				firebaseBaggageReceivedRequestsQuery?.RemoveEventListener(firebaseBaggageReceivedRequestsChildEventListener);
 
 			if (firebaseBaggageReceivedRequestsQuery == null)
-				firebaseBaggageReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.HotelServices.Baggage)).OrderByChild("Status").EqualTo((int)Enums.BasicServiceRequestsStatus.Received);
+				firebaseBaggageReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.HotelServices.Baggage)).OrderByChild("Status").StartAt((int)Enums.BasicServiceRequestsStatus.Received).EndAt((int)Enums.BasicServiceRequestsStatus.Keep);
 
 			firebaseBaggageReceivedRequestsChildEventListener = new FirebaseBasicServiceReceivedRequestEventListener(this, Utils.GetCollectionName(Enums.HotelServices.Baggage));
 			firebaseBaggageReceivedRequestsQuery.AddListenerForSingleValueEvent(firebaseBaggageReceivedRequestsChildEventListener);
@@ -851,7 +896,9 @@ namespace Hotel.Droid.Activities
 		{
 			await AuthFireBaseIfRequired();
 
-			if (HotelApplication.Instance.Role == Enums.Role.PartnersAdministrator.ToString())
+			string role = await SecureStorage.GetAsync("Role");
+
+			if (role == Enums.Role.PartnersAdministrator.ToString())
 			{
 				Intent basicServiceRequestMonitorActivityIntent = new Intent(Application.Context, typeof(BasicServiceRequestMonitorActivity));
 				basicServiceRequestMonitorActivityIntent.PutExtra("ServiceName", service);
@@ -859,7 +906,7 @@ namespace Hotel.Droid.Activities
 			}
 			else
 			{
-				UIHelper.ShowSnackBar(this, GetString(Resource.String.UnauthorizedOnMonitor), Snackbar.LengthLong,this.ParentView);
+				UIHelper.ShowSnackBar(this, GetString(Resource.String.UnauthorizedOnMonitor), Snackbar.LengthLong, this.ParentView);
 			}
 		}
 
@@ -867,14 +914,16 @@ namespace Hotel.Droid.Activities
 		{
 			await AuthFireBaseIfRequired();
 
-			if (HotelApplication.Instance.Role == Enums.Role.Driver.ToString() || HotelApplication.Instance.Role == Enums.Role.PartnersAdministrator.ToString())
+			string role = await SecureStorage.GetAsync("Role");
+
+			if (role == Enums.Role.Driver.ToString() || role == Enums.Role.PartnersAdministrator.ToString())
 			{
 				Intent transferRequestsMonitorActivityIntent = new Intent(Application.Context, typeof(TransferRequestsMonitorActivity));
 				StartActivity(transferRequestsMonitorActivityIntent);
 			}
 			else
 			{
-				UIHelper.ShowSnackBar(this, GetString(Resource.String.UnauthorizedOnMonitor), Snackbar.LengthLong,this.ParentView);
+				UIHelper.ShowSnackBar(this, GetString(Resource.String.UnauthorizedOnMonitor), Snackbar.LengthLong, this.ParentView);
 			}
 		}
 
@@ -882,14 +931,16 @@ namespace Hotel.Droid.Activities
 		{
 			await AuthFireBaseIfRequired();
 
-			if (HotelApplication.Instance.Role == Enums.Role.Chef.ToString() || HotelApplication.Instance.Role == Enums.Role.PartnersAdministrator.ToString())
+			string role = await SecureStorage.GetAsync("Role");
+
+			if (role == Enums.Role.Chef.ToString() || role == Enums.Role.PartnersAdministrator.ToString())
 			{
 				Intent mealRequestsMonitorActivityIntent = new Intent(Application.Context, typeof(MealRequestsMonitorActivity));
 				StartActivity(mealRequestsMonitorActivityIntent);
 			}
 			else
 			{
-				UIHelper.ShowSnackBar(this, GetString(Resource.String.UnauthorizedOnMonitor), Snackbar.LengthLong,this.ParentView);
+				UIHelper.ShowSnackBar(this, GetString(Resource.String.UnauthorizedOnMonitor), Snackbar.LengthLong, this.ParentView);
 			}
 		}
 
@@ -898,9 +949,6 @@ namespace Hotel.Droid.Activities
 			if (ServicesProvider.FirebaseClient.User == null)
 			{
 				await ServicesProvider.FirebaseClient.Authorize();
-
-				if (ServicesProvider.FirebaseClient.User != null)
-					HotelApplication.Instance.SetUpIsPartner();
 			}
 		}
 

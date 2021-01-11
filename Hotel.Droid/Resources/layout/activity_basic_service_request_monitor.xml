@@ -1,17 +1,17 @@
 
-<android.support.constraint.ConstraintLayout
+<androidx.constraintlayout.widget.ConstraintLayout
   xmlns:android="http://schemas.android.com/apk/res/android"
   xmlns:app="http://schemas.android.com/apk/res-auto"
   android:layout_width="match_parent"
   android:layout_height="match_parent">
 
-  <android.support.v7.widget.RecyclerView
+  <androidx.recyclerview.widget.RecyclerView
 				android:id="@+id/basic_service_requests_monitor_recyclerView"
 				android:layout_width="match_parent"
 				android:layout_height="match_parent"
-		    app:layout_constraintEnd_toEndOf="parent"
+		        app:layout_constraintEnd_toEndOf="parent"
 				app:layout_constraintStart_toStartOf="parent"
-	    	app:layout_constraintTop_toTopOf="parent"/>
+	    	    app:layout_constraintTop_toTopOf="parent"/>
 
   <ProgressBar
    android:id="@+id/basic_service_requests_monitor_progress"
@@ -44,7 +44,7 @@
      app:layout_constraintStart_toStartOf="@+id/basic_service_requests_monitor_recyclerView"
      app:layout_constraintTop_toTopOf="@+id/basic_service_requests_monitor_recyclerView"/>
 
-  <android.support.design.widget.FloatingActionButton
+  <com.google.android.material.floatingactionbutton.FloatingActionButton
      android:id="@+id/basic_service_requests_monitor_details_fab"
      android:layout_width="56dp"
      android:layout_height="56dp"
@@ -58,4 +58,4 @@
      android:layout_margin="@dimen/fab_margin"
      app:srcCompat="@drawable/details_fab" />
 
-</android.support.constraint.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

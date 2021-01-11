@@ -8,11 +8,12 @@ using Android.OS;
 using Android.Views;
 using Android.Widget;
 using System.Reactive.Linq;
-using Android.Support.V7.Widget;
 using Xamarin.Essentials;
 using System.Threading;
 using Android.Views.InputMethods;
+using AndroidX.AppCompat.Widget;
 using AndroidX.CardView.Widget;
+using AndroidX.Fragment.App;
 using Framework.Models;
 using Google.Android.Material.FloatingActionButton;
 using Google.Android.Material.Snackbar;
@@ -28,7 +29,7 @@ using Exception = System.Exception;
 
 namespace Hotel.Droid.Fragments
 {
-	public class VerifyReservationFragment : Android.Support.V4.App.Fragment
+	public class VerifyReservationFragment : Fragment
 	{
 		private VerifyReservationTask verifyReservationTask;
 		private VerifyPartnerTask verifyPartnerTask;
@@ -288,12 +289,12 @@ namespace Hotel.Droid.Fragments
 						});
 					}
 
-					(this.ParentFragment as AccountFragment)?.RefreshRequestedServices();
+					//(this.ParentFragment as AccountFragment)?.RefreshRequestedServices();
 				}
 			});
 		}
 
-		public void HandlePartnerSubmitResult(string message)
+		public void HandlePartnerSubmitResult(bool validPartnerCode,string message)
 		{
 			submitProgress.Visibility = ViewStates.Gone;
 
@@ -301,7 +302,7 @@ namespace Hotel.Droid.Fragments
 			{
 				UIHelper.ShowSnackBar(this.Activity, message, Snackbar.LengthLong, this.verifyReservationScrollView);
 			}
-			else if (!HotelApplication.Instance.IsPartner)
+			else if (!validPartnerCode)
 			{
 				UIHelper.ShowSnackBar(this.Activity, "Invalid Partner Code", Snackbar.LengthLong, this.verifyReservationScrollView);
 			}
@@ -369,50 +370,51 @@ namespace Hotel.Droid.Fragments
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
-				VerifyReservationFragment verifyReservationFragment;
-				this.weakVerifyReservationFragment.TryGetTarget(out verifyReservationFragment);
-				if (verifyReservationFragment != null)
+				try
 				{
-					HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-					Task<HttpResponseMessage> getValidReservationCode = httpClient.GetAsync(Urls.GetVerifyReservationUrl(this.reservationCode, this.installationId));
-
 					Func<Task> ValidReservationCode = async () =>
 					{
-						HttpResponseMessage resultsresponse = await getValidReservationCode;
-						string jsonResponse = resultsresponse.Content.ReadAsStringAsync().Result;
+						this.weakVerifyReservationFragment.TryGetTarget(out var verifyReservationFragment);
+						if (verifyReservationFragment == null)
+							return;
+
+						HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+						Task<HttpResponseMessage> getValidReservationCode = httpClient.GetAsync(Urls.GetVerifyReservationUrl(this.reservationCode, this.installationId));
+
+						HttpResponseMessage resultsResponse = await getValidReservationCode;
+						string jsonResponse = await resultsResponse.Content.ReadAsStringAsync();
 						if (!string.IsNullOrEmpty(jsonResponse))
 						{
 							this.authorizationModel = Newtonsoft.Json.JsonConvert.DeserializeObject<Authorization>(jsonResponse);
-							SecureStorage.SetAsync("ServerAPIToken", this.authorizationModel.ServerAPIToken).Wait();
-							SecureStorage.SetAsync("FirebaseUserEmail", this.authorizationModel.FirebaseUserEmail).Wait();
-							SecureStorage.SetAsync("FirebaseUserPassword", this.authorizationModel.FirebaseUserPassword).Wait();
-							SecureStorage.SetAsync("StripePublicToken", this.authorizationModel.StripePublicToken).Wait();
-							SecureStorage.SetAsync("CheckinDate", this.authorizationModel.CheckinDate).Wait();
-							SecureStorage.SetAsync("CheckoutDate", this.authorizationModel.CheckoutDate).Wait();
-							SecureStorage.SetAsync("ReservationCode", this.reservationCode).Wait();
-							SecureStorage.SetAsync("Email", this.authorizationModel.Email).Wait();
-							SecureStorage.SetAsync("RoomNumber", this.authorizationModel.RoomNumber).Wait();
+							await SecureStorage.SetAsync("ServerAPIToken", this.authorizationModel.ServerAPIToken);
+							await SecureStorage.SetAsync("FirebaseUserEmail", this.authorizationModel.FirebaseUserEmail);
+							await SecureStorage.SetAsync("FirebaseUserPassword", this.authorizationModel.FirebaseUserPassword);
+							await SecureStorage.SetAsync("StripePublicToken", this.authorizationModel.StripePublicToken);
+							await SecureStorage.SetAsync("CheckinDate", this.authorizationModel.CheckinDate);
+							await SecureStorage.SetAsync("CheckoutDate", this.authorizationModel.CheckoutDate);
+							await SecureStorage.SetAsync("ReservationCode", this.reservationCode);
+							await SecureStorage.SetAsync("Email", this.authorizationModel.Email);
+							await SecureStorage.SetAsync("RoomNumber", this.authorizationModel.RoomNumber);
 
-							Func<Task> authrizeFirebase = async () =>
-							{
-								await ServicesProvider.FirebaseClient.Authorize();
-							};
-							authrizeFirebase().Wait();
+							await ServicesProvider.FirebaseClient.Authorize();
 
 							//Starting the Service
 							ServicesProvider.AndroidServicesClient.StartServices();
+
+							await SecureStorage.SetAsync("Role", string.Empty);
+							await SecureStorage.SetAsync("isPartner", false.ToString());
 						}
 						else
 						{
-							SecureStorage.SetAsync("ServerAPIToken", string.Empty).Wait();
-							SecureStorage.SetAsync("FirebaseUserEmail", string.Empty).Wait();
-							SecureStorage.SetAsync("FirebaseUserPassword", string.Empty).Wait();
-							SecureStorage.SetAsync("StripePublicToken", string.Empty).Wait();
-							SecureStorage.SetAsync("CheckinDate", string.Empty).Wait();
-							SecureStorage.SetAsync("CheckoutDate", string.Empty).Wait();
-							SecureStorage.SetAsync("ReservationCode", string.Empty).Wait();
-							SecureStorage.SetAsync("Email", string.Empty).Wait();
-							SecureStorage.SetAsync("RoomNumber", string.Empty).Wait();
+							await SecureStorage.SetAsync("ServerAPIToken", string.Empty);
+							await SecureStorage.SetAsync("FirebaseUserEmail", string.Empty);
+							await SecureStorage.SetAsync("FirebaseUserPassword", string.Empty);
+							await SecureStorage.SetAsync("StripePublicToken", string.Empty);
+							await SecureStorage.SetAsync("CheckinDate", string.Empty);
+							await SecureStorage.SetAsync("CheckoutDate", string.Empty);
+							await SecureStorage.SetAsync("ReservationCode", string.Empty);
+							await SecureStorage.SetAsync("Email", string.Empty);
+							await SecureStorage.SetAsync("RoomNumber", string.Empty);
 
 							ServicesProvider.FirebaseClient.UnAuthorize();
 
@@ -420,23 +422,18 @@ namespace Hotel.Droid.Fragments
 						}
 					};
 
-					try
-					{
-						ValidReservationCode().Wait();
-					}
-					catch (Exception ex)
-					{
-						Crashes.TrackError(ex);
-						this.authorizationModel = null;
-						this.message = verifyReservationFragment.Activity.GetString(Resource.String.general_error);
-					}
-
-					this.validReservationCodeResult = this.authorizationModel != null;
-
-					HotelApplication.Instance.Role = null;
-					HotelApplication.Instance.IsPartner = false;
+					ValidReservationCode().Wait();
+				}
+				catch (Exception ex)
+				{
+					Crashes.TrackError(ex);
+					this.authorizationModel = null;
+					this.weakVerifyReservationFragment.TryGetTarget(out VerifyReservationFragment verifyReservationFragment);
+					this.message = verifyReservationFragment?.Activity?.GetString(Resource.String.general_error);
 				}
 
+				this.validReservationCodeResult = this.authorizationModel != null;
+				
 				return null;
 			}
 			protected override void OnPostExecute(Java.Lang.Object result)
@@ -453,6 +450,7 @@ namespace Hotel.Droid.Fragments
 			private Authorization authorizationModel;
 			private string installationId;
 			private string message = null;
+			private bool validPartnerCode;
 
 			public VerifyPartnerTask(VerifyReservationFragment partnersFragment, string code, string installId)
 			{
@@ -465,51 +463,44 @@ namespace Hotel.Droid.Fragments
 			{
 				try
 				{
-					HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-					Task<HttpResponseMessage> getVerifyPartner = httpClient.GetAsync(Urls.GetVerifyPartnerUrl(this.partnerCode, this.installationId));
-
 					Func<Task> verifyPartner = async () =>
 					{
+						this.weakVerifyReservationFragment.TryGetTarget(out VerifyReservationFragment verifyReservationFragment);
+						if (verifyReservationFragment == null)
+							return;
+
+						HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+						Task<HttpResponseMessage> getVerifyPartner = httpClient.GetAsync(Urls.GetVerifyPartnerUrl(this.partnerCode, this.installationId));
 						HttpResponseMessage resultsResponse = await getVerifyPartner;
-						string jsonResponse = resultsResponse.Content.ReadAsStringAsync().Result;
+
+						string jsonResponse = await resultsResponse.Content.ReadAsStringAsync();
 						if (!string.IsNullOrEmpty(jsonResponse))
 						{
 							this.authorizationModel = Newtonsoft.Json.JsonConvert.DeserializeObject<Authorization>(jsonResponse);
 						}
-					};
 
-					this.weakVerifyReservationFragment.TryGetTarget(out VerifyReservationFragment verifyReservationFragment);
-					if (verifyReservationFragment != null)
-					{
-						verifyPartner().Wait();
 						if (this.authorizationModel == null)
 						{
-							SecureStorage.SetAsync("isPartner", false.ToString()).Wait();
-							SecureStorage.SetAsync("Role", string.Empty).Wait();
-							SecureStorage.SetAsync("PartnerToken", string.Empty).Wait();
-							HotelApplication.Instance.IsPartner = false;
-							HotelApplication.Instance.Role = null;
+							await SecureStorage.SetAsync("isPartner", false.ToString());
+							await SecureStorage.SetAsync("Role", string.Empty);
+							await SecureStorage.SetAsync("PartnerToken", string.Empty);
 						}
 						else
 						{
-							SecureStorage.SetAsync("isPartner", true.ToString()).Wait();
-							SecureStorage.SetAsync("Role", this.authorizationModel.Role).Wait();
-							SecureStorage.SetAsync("ServerAPIToken", this.authorizationModel.ServerAPIToken).Wait();
-							SecureStorage.SetAsync("PartnerToken", this.authorizationModel.PartnerToken).Wait();
-							SecureStorage.SetAsync("FirebaseUserEmail", this.authorizationModel.FirebaseUserEmail).Wait();
-							SecureStorage.SetAsync("FirebaseUserPassword", this.authorizationModel.FirebaseUserPassword).Wait();
+							await SecureStorage.SetAsync("isPartner", true.ToString());
+							await SecureStorage.SetAsync("Role", this.authorizationModel.Role);
+							await SecureStorage.SetAsync("ServerAPIToken", this.authorizationModel.ServerAPIToken);
+							await SecureStorage.SetAsync("PartnerToken", this.authorizationModel.PartnerToken);
+							await SecureStorage.SetAsync("FirebaseUserEmail", this.authorizationModel.FirebaseUserEmail);
+							await SecureStorage.SetAsync("FirebaseUserPassword", this.authorizationModel.FirebaseUserPassword);
 
-							HotelApplication.Instance.IsPartner = true;
-							HotelApplication.Instance.Role = this.authorizationModel.Role;
+							this.validPartnerCode = true;
 
-							Func<Task> authorizeFirebase = async () =>
-							{
-								await ServicesProvider.FirebaseClient.Authorize();
-							};
-
-							authorizeFirebase().Wait();
+							await ServicesProvider.FirebaseClient.Authorize();
 						}
-					}
+					};
+
+					verifyPartner().Wait();
 				}
 				catch (Exception ex)
 				{
@@ -528,7 +519,7 @@ namespace Hotel.Droid.Fragments
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
 				this.weakVerifyReservationFragment.TryGetTarget(out VerifyReservationFragment verifyReservationFragment);
-				verifyReservationFragment?.HandlePartnerSubmitResult(this.message);
+				verifyReservationFragment?.HandlePartnerSubmitResult(this.validPartnerCode,this.message);
 			}
 		}
 	}

@@ -1,11 +1,12 @@
 ﻿using System;
 using System.Threading.Tasks;
 using Android.OS;
-using Android.Support.V7.Widget;
 using Android.Text;
 using Android.Text.Method;
 using Android.Views;
 using Android.Widget;
+using AndroidX.AppCompat.Widget;
+using AndroidX.Fragment.App;
 using FFImageLoading;
 using Framework.Common;
 using Framework.Helpers;
@@ -17,7 +18,7 @@ using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.Droid.Fragments
 {
-	public class ThingsToDoItemFragment : Android.Support.V4.App.Fragment
+	public class ThingsToDoItemFragment : Fragment
 	{
 		private ThingsToDoSingleItem thingToDoItem;
 		private AppCompatImageView imageView;

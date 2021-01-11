@@ -58,6 +58,13 @@ namespace Api.Services.Partners
 					Email = partner.Email
 				};
 
+				if (authorizationResponse.Role != Enums.Role.PartnersAdministrator.ToString() ||
+				    authorizationResponse.Role != Enums.Role.Chef.ToString() ||
+				    authorizationResponse.Role != Enums.Role.Driver.ToString())
+				{
+					throw new UnauthorizedAccessException();
+				}
+
 				return authorizationResponse;
 			}
 			catch (Exception ex)

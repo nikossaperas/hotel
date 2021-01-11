@@ -340,7 +340,7 @@ namespace Hotel.iOS
 				if (ex is TimeoutException)
 				{
 					//if the driver's location has not updated or is null after one minutes show message - options "keep waiting the driver.." - cancel!
-					if (this.DriverLatestLocation == null || ((Utils.GetCurrentLocalDateTime() - this.DriverLatestLocation.LatestUpdate).TotalMinutes >= 1))
+					if (this.DriverLatestLocation == null || ((iOSUtils.GetCurrentLocalDateTime() - this.DriverLatestLocation.LatestUpdate).TotalMinutes >= 1))
 					{
 						InvokeOnMainThread(() =>
 						{
@@ -389,7 +389,7 @@ namespace Hotel.iOS
 					var lng = response.Split("-")[1];
 					var driversLatestLocation = new Location(latitude: double.Parse(lat.Replace(',', '.'), CultureInfo.InvariantCulture), longitude: double.Parse(lng.Replace(',', '.'), CultureInfo.InvariantCulture));
 
-					this.DriverLatestLocation = new TransferRequestInProgressLocationModel { LatestUpdate = Utils.GetCurrentLocalDateTime(), LatestLocation = driversLatestLocation };
+					this.DriverLatestLocation = new TransferRequestInProgressLocationModel { LatestUpdate = iOSUtils.GetCurrentLocalDateTime(), LatestLocation = driversLatestLocation };
 
 					var distance = EvaluateDriverAndClientDistance();
 					if (distance != null)

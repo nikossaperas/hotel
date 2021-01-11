@@ -9,12 +9,9 @@ using Android.OS;
 using Android.Runtime;
 using Android.Views;
 using Android.Widget;
+using AndroidX.Fragment.App;
 using AndroidX.RecyclerView.Widget;
 using Firebase.Database;
-using Framework.Common;
-using Framework.Helpers;
-using Framework.Interfaces;
-using Framework.Models;
 using Hotel.Droid.Adapters;
 using Hotel.Droid.CustomViews;
 using Hotel.Droid.Helpers;
@@ -23,11 +20,15 @@ using Hotel.Droid.Services;
 using Java.Util;
 using Microsoft.AppCenter.Crashes;
 using Xamarin.Essentials;
+using Framework.Common;
+using Framework.Helpers;
+using Framework.Interfaces;
+using Framework.Models;
 using Object = Java.Lang.Object;
 
 namespace Hotel.Droid.Fragments
 {
-	public class RequestedServicesFragment : Android.Support.V4.App.Fragment
+	public class RequestedServicesFragment : Fragment
 	{
 		private TextView titleTextView;
 		private ProgressBar progressBarLoading;
@@ -35,7 +36,7 @@ namespace Hotel.Droid.Fragments
 		private ConcurrentDictionary<Type, List<IRequestModel>> requestedServicesByTypeDictionary;
 		private ConcurrentDictionary<Type, Tuple<Query, IValueEventListener>> queriesListenersTypeDictionary;
 		private MarginItemDecoration itemDecoration;
-		private Android.Support.V4.App.DialogFragment requestedServiceDetailsDialog;
+		private DialogFragment requestedServiceDetailsDialog;
 		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
 		{
 			return inflater.Inflate(Resource.Layout.fragment_requested_services, container, false);
@@ -81,6 +82,8 @@ namespace Hotel.Droid.Fragments
 				bool verifiedReservation = await ServicesProvider.Account.ValidReservation();
 				MainThread.BeginInvokeOnMainThread(() =>
 				{
+					if (!this.IsAdded) return;
+					
 					if (!verifiedReservation)
 					{
 						titleTextView.Visibility = ViewStates.Visible;

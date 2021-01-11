@@ -2,8 +2,8 @@
 using System.Collections.Generic;
 using Android.Graphics;
 using Android.Runtime;
-using Android.Support.V4.Content;
 using Android.Views;
+using AndroidX.Core.Content;
 using AndroidX.RecyclerView.Widget;
 using Framework.Models;
 using Hotel.Droid.ViewHolders;

@@ -86,6 +86,16 @@ namespace Api.Services.HotelServices
 
 								break;
 							}
+						case nameof(BaggageRequest):
+							{
+								collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<BaggageRequest>(requestKey);
+
+								currentModel = await this.FirebaseRestClientService.GetCollectionItem<BaggageRequest>(collectionItemUrlPath);
+
+								this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {currentModel.Status} - new status {newStatus}");
+
+								break;
+							}
 						default:
 							{
 								throw new InvalidOperationException();
@@ -186,21 +196,21 @@ namespace Api.Services.HotelServices
 
 		public async Task<List<IRequestModel>> GetServiceRequestsFromPropertyValue(string hotelServiceType, string filterProperty, string filterValue)
 		{
-			List<IRequestModel> results =  null;
+			List<IRequestModel> results = null;
 			try
 			{
 				switch (hotelServiceType)
 				{
 					case nameof(BaggageRequest):
-					{
-						string collectionItemUrlPath = Utils.GetFirebaseCollectionItemWithFilterPath<BaggageRequest>(filterProperty, filterValue);
-						results = (await this.FirebaseRestClientService.GetCollectionItems<BaggageRequest>(collectionItemUrlPath)).ToList<IRequestModel>();
-						break;
-					}
+						{
+							string collectionItemUrlPath = Utils.GetFirebaseCollectionItemWithFilterPath<BaggageRequest>(filterProperty, filterValue);
+							results = (await this.FirebaseRestClientService.GetCollectionItems<BaggageRequest>(collectionItemUrlPath)).ToList<IRequestModel>();
+							break;
+						}
 					default:
-					{
-						return null;
-					}
+						{
+							return null;
+						}
 				}
 			}
 			catch (Exception ex)
@@ -216,11 +226,11 @@ namespace Api.Services.HotelServices
 			List<IRequestModel> baggageRequests = new List<IRequestModel>();
 			try
 			{
-			   baggageRequests = (await GetServiceRequestsFromPropertyValue(typeof(T).Name, "RoomNumber", roomNumber));
+				baggageRequests = (await GetServiceRequestsFromPropertyValue(typeof(T).Name, "RoomNumber", roomNumber));
 			}
 			catch (Exception ex)
 			{
-				this.Logger.LogError(ex,ex.Message);
+				this.Logger.LogError(ex, ex.Message);
 			}
 
 			return baggageRequests;
@@ -228,12 +238,12 @@ namespace Api.Services.HotelServices
 
 		public async Task<IRequestModel> GetLatestAcceptedBaggageRequest(string roomNumber)
 		{
-			List<BaggageRequest> baggageRequests = (await GetRequestsForRoomNumber<BaggageRequest>(roomNumber)).ConvertAll(item=>item as BaggageRequest);
+			List<BaggageRequest> baggageRequests = (await GetRequestsForRoomNumber<BaggageRequest>(roomNumber)).ConvertAll(item => item as BaggageRequest);
 
 			if (!baggageRequests.Any())
 				return null;
 
-			BaggageRequest latestAcceptedBaggageRequest = baggageRequests.Where(request=>request.Status == Enums.BasicServiceRequestsStatus.Accepted).OrderByDescending(r => Utils.GetDateFromUnixTimeMilliseconds(r.RequestTime)).FirstOrDefault();
+			BaggageRequest latestAcceptedBaggageRequest = baggageRequests.Where(request => request.Status == Enums.BasicServiceRequestsStatus.Accepted).OrderByDescending(r => Utils.GetDateFromUnixTimeMilliseconds(r.RequestTime)).FirstOrDefault();
 
 			return latestAcceptedBaggageRequest;
 		}
@@ -254,13 +264,13 @@ namespace Api.Services.HotelServices
 			}
 			catch (Exception ex)
 			{
-				this.Logger.LogError(ex,ex.Message);
+				this.Logger.LogError(ex, ex.Message);
 			}
 
 			return result;
 		}
 
-		public async Task<bool> UpdateInProgressRequest<T>(T requestModel) where T: IRequestModel 
+		public async Task<bool> UpdateInProgressRequest<T>(T requestModel) where T : IRequestModel
 		{
 			try
 			{
@@ -275,7 +285,7 @@ namespace Api.Services.HotelServices
 			}
 			catch (Exception ex)
 			{
-				this.Logger.LogError(ex,ex.Message);
+				this.Logger.LogError(ex, ex.Message);
 				throw;
 			}
 		}
@@ -500,7 +510,7 @@ namespace Api.Services.HotelServices
 				jsonUpdatePart = "{" +
 								 $"\"Status\":{newStatus}"
 								 + "," +
-								 $"\"DriverInstallationId\":\"{partnerInstallationId}\"" //TODO: DriverInstallationId property name should be changed to PartnerInstallationId and have a common method
+								 $"\"PartnerInstallationId\":\"{partnerInstallationId}\""
 								 + "," +
 								 $"\"InstallationId_Status\":\"{installationId}_{newStatus}\""
 								 +
@@ -513,15 +523,31 @@ namespace Api.Services.HotelServices
 
 		private string GetJsonPatchForBasicServiceRequest(string newStatus, string partnerInstallationId, string installationId)
 		{
-			string jsonUpdatePart =
-				"{" +
-				$"\"Status\":{newStatus}"
-				+ "," +
-				$"\"PartnerInstallationId\":\"{partnerInstallationId}\""
-				+ "," +
-				$"\"InstallationId_Status\":\"{installationId}_{newStatus}\""
-				+
-				"}";
+			string jsonUpdatePart;
+
+			if (string.Equals(partnerInstallationId, "NaN", StringComparison.OrdinalIgnoreCase))
+			{
+				jsonUpdatePart =
+					"{" +
+					$"\"Status\":{newStatus}"
+					+
+					"," +
+					$"\"InstallationId_Status\":\"{installationId}_{newStatus}\""
+					+
+					"}";
+			}
+			else
+			{
+				jsonUpdatePart =
+					"{" +
+					$"\"Status\":{newStatus}"
+					+ "," +
+					$"\"PartnerInstallationId\":\"{partnerInstallationId}\""
+					+ "," +
+					$"\"InstallationId_Status\":\"{installationId}_{newStatus}\""
+					+
+					"}";
+			}
 
 			return jsonUpdatePart;
 		}

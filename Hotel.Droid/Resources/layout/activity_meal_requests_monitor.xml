@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.constraint.ConstraintLayout  
+<androidx.constraintlayout.widget.ConstraintLayout 
   xmlns:android="http://schemas.android.com/apk/res/android"
   xmlns:app="http://schemas.android.com/apk/res-auto"
   android:id="@+id/activity_meal_requests_monitor_constraint_layout"
@@ -7,7 +7,7 @@
   android:layout_height="match_parent"
   android:background="@color/colorBackground">
 
-  <android.support.design.widget.TabLayout
+  <com.google.android.material.tabs.TabLayout
     android:id="@+id/meal_requests_monitor_tabLayout"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -23,17 +23,17 @@
     app:layout_constraintStart_toStartOf="parent"
     app:layout_constraintTop_toTopOf="parent">
     
-    <android.support.design.widget.TabItem
+    <com.google.android.material.tabs.TabItem
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
       android:text="Requests" />
 
-    <android.support.design.widget.TabItem
+    <com.google.android.material.tabs.TabItem
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
       android:text="Menu" />
 
-  </android.support.design.widget.TabLayout>
+  </com.google.android.material.tabs.TabLayout>
 
   <ViewFlipper 
     android:id="@+id/meal_requests_monitor_flipper"
@@ -58,7 +58,7 @@
 
   </ViewFlipper>
 
-</android.support.constraint.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
 
 
 

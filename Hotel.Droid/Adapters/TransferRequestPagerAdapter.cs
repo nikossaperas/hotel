@@ -1,7 +1,7 @@
 ﻿using System.Linq;
-using Android.Support.V4.View;
 using Android.Views;
 using Android.Widget;
+using AndroidX.ViewPager.Widget;
 using Framework.Common;
 using Hotel.Droid.Helpers;
 using Java.Lang;
@@ -25,6 +25,8 @@ namespace Hotel.Droid.Adapters
 		private TextView submitDestinationTextView;
 		private TextView submitTransferRequestCostTextView;
 		private ProgressBar submitProgressBar;
+
+		private bool pickUpProgressBarLoading;
 
 		public TransferRequestPagerAdapter(View.IOnClickListener buttonClickListener)
 		{
@@ -58,6 +60,8 @@ namespace Hotel.Droid.Adapters
 						this.pickUpTextView.Text = "Current Location";
 						this.pickUpButton.Enabled = false;
 						this.pickUpProgressBar.Visibility = ViewStates.Gone;
+
+						this.pickUpProgressBar.Visibility = this.pickUpProgressBarLoading ? ViewStates.Visible : ViewStates.Gone;
 
 						break;
 					}
@@ -200,9 +204,10 @@ namespace Hotel.Droid.Adapters
 			{
 				case (int)Enums.TransferRequestMode.PickUp:
 					{
+						this.pickUpProgressBarLoading = false;
 						if (this.pickUpProgressBar != null)
 						{
-							this.pickUpProgressBar.Visibility = ViewStates.Invisible;
+							this.pickUpProgressBar.Visibility = ViewStates.Gone;
 						}
 						break;
 					}
@@ -210,7 +215,7 @@ namespace Hotel.Droid.Adapters
 					{
 						if (this.destinationProgressBar != null)
 						{
-							this.destinationProgressBar.Visibility = ViewStates.Invisible;
+							this.destinationProgressBar.Visibility = ViewStates.Gone;
 						}
 						break;
 					}
@@ -218,7 +223,7 @@ namespace Hotel.Droid.Adapters
 					{
 						if (this.submitProgressBar != null)
 						{
-							this.submitProgressBar.Visibility = ViewStates.Invisible;
+							this.submitProgressBar.Visibility = ViewStates.Gone;
 						}
 						break;
 					}
@@ -230,6 +235,7 @@ namespace Hotel.Droid.Adapters
 			{
 				case (int)Enums.TransferRequestMode.PickUp:
 					{
+						this.pickUpProgressBarLoading = true;
 						if (this.pickUpProgressBar != null)
 						{
 							this.pickUpProgressBar.Visibility = ViewStates.Visible;

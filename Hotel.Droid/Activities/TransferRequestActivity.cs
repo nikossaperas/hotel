@@ -10,7 +10,6 @@ using Android.Graphics;
 using Android.Locations;
 using Android.OS;
 using Android.Runtime;
-using Android.Support.V7.Widget;
 using Android.Views;
 using Android.Widget;
 using Firebase.Database;
@@ -24,9 +23,11 @@ using System.Reactive.Subjects;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.AppCenter.Crashes;
-using Android.Support.V4.View;
 using Android.Views.Animations;
 using System.Reactive.Concurrency;
+using Android.Views.InputMethods;
+using AndroidX.AppCompat.Widget;
+using AndroidX.ViewPager.Widget;
 using Com.Airbnb.Lottie;
 using Framework.Common;
 using Framework.Models;
@@ -134,8 +135,7 @@ namespace Hotel.Droid.Activities
 			titleBarTextView.Text = GetString(Resource.String.TransferRequest);
 			this.SupportActionBar.CustomView = titleBarView;
 		}
-
-
+		
 		public void Init()
 		{
 			this.ParentView = this.FindViewById<View>(Resource.Id.activity_transfer_request_constraint_layout);
@@ -216,16 +216,13 @@ namespace Hotel.Droid.Activities
 				}
 				else
 				{
-					if (ServicesProvider.FirebaseClient.User == null)
-					{
-						InitTransferRequestFlow();
-					}
-					else
-					{
-						CheckForInProgressTransferRequests();
-					}
+					InitTransferRequestFlow();
 				}
 			}
+
+			//Hide the keyboard
+			InputMethodManager imm = (InputMethodManager)(this).GetSystemService(Context.InputMethodService);
+			imm?.HideSoftInputFromWindow(this.ParentView.WindowToken, HideSoftInputFlags.None);
 		}
 
 		private void EnableProgressBar()
@@ -425,7 +422,7 @@ namespace Hotel.Droid.Activities
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (obj) => { HandleCurrentLocation(obj); });
 
-			//NetworkLcation Listener
+			//NetworkLocation Listener
 			networkLocationListener = new NetworkLocationListener(this);
 			locationManager?.RequestLocationUpdates(LocationManager.NetworkProvider, 0, 0f, networkLocationListener);
 
@@ -981,10 +978,9 @@ namespace Hotel.Droid.Activities
 		}
 
 		private void InitTransferRequestFlow()
-		{
+		{	
 			if (InitializeLocationManager() && CheckGPSPermission())
 			{
-				//Show the progress bar
 				EnableProgressBar();
 				RequestLocationUpdates();
 			}
@@ -1104,10 +1100,9 @@ namespace Hotel.Droid.Activities
 				DisposeFirebaseSubscriptions();
 
 				//Update the status of the transfer request to canceled
-				if (!string.IsNullOrEmpty(this.transferRequest.Key))
-				{
-					FirebaseTransferRequestUpdateStatusTask cancelRequestTransferTask = new FirebaseTransferRequestUpdateStatusTask(this.transferRequest.Key, HotelApplication.Instance.InstallationId, Enums.TransferRequestStatus.UserCanceled);
-					cancelRequestTransferTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+				if (!string.IsNullOrEmpty(this.transferRequest?.Key))
+				{	
+					UpdateServiceStatus(this.transferRequest.Key, Enums.TransferRequestStatus.UserCanceled);
 				}
 
 				this.transferRequestNoDriverResponseElapsedTime = default(int);
@@ -1290,9 +1285,33 @@ namespace Hotel.Droid.Activities
 
 			//Update the status of the service request to canceled
 			if (!string.IsNullOrEmpty(this.transferRequest?.Key))
+			{	
+				UpdateServiceStatus(this.transferRequest.Key, Enums.TransferRequestStatus.UserCanceled);
+			}
+		}
+
+		private void UpdateServiceStatus(string serviceKey,Enums.TransferRequestStatus newStatus)
+		{
+			try
 			{
-				FirebaseTransferRequestUpdateStatusTask cancelRequestTransferTask = new FirebaseTransferRequestUpdateStatusTask(this.transferRequest.Key, HotelApplication.Instance.InstallationId, Enums.TransferRequestStatus.UserCanceled);
-				cancelRequestTransferTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+				string url = Urls.GetTransferRequestStatusUpdateUrl(serviceKey, ((int)newStatus).ToString());
+
+				Task.Run(async () =>
+				{
+					HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+
+					string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+					httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+
+					string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+					httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
+
+					await httpClient.GetAsync(url);
+				});
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
 			}
 		}
 
@@ -1630,13 +1649,13 @@ namespace Hotel.Droid.Activities
 							string status = childSnapshot.Child("Status").Value.ToString();
 							string scheduleTime = childSnapshot.Child("ScheduleTime").Value.ToString();
 							string reservationCode = childSnapshot.Child("ReservationCode").Value.ToString();
-							string driverInstallationId = childSnapshot.Child("DriverInstallationId").Value.ToString();
+							string partnerInstallationId = childSnapshot.Child("PartnerInstallationId").Value.ToString();
 							string pickupAddress = childSnapshot.Child("PickUpAddress").Value.ToString();
 							string destinationAddress = childSnapshot.Child("DestinationAddress").Value.ToString();
 							string total = childSnapshot.Child("Total").Value.ToString();
 							string userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
 
-							TransferRequest model = TransferRequestModelsFactory.FromFirebaseObject(id, installationId, pickUpLat, pickUpLng, destinatinLat, destinatinLng, requestTime, scheduleTime, reservationCode, status, pickupAddress, destinationAddress, total, driverInstallationId, userIdentifier);
+							TransferRequest model = TransferRequestModelsFactory.FromFirebaseObject(id, installationId, pickUpLat, pickUpLng, destinatinLat, destinatinLng, requestTime, scheduleTime, reservationCode, status, pickupAddress, destinationAddress, total, partnerInstallationId, userIdentifier);
 							transferRequestModels.Add(model);
 						}
 						inprogressTransferRequest = transferRequestModels.FirstOrDefault();
@@ -1644,39 +1663,6 @@ namespace Hotel.Droid.Activities
 
 					transferRequestFragment.HandleCheckForInProgressTransferRequests(inprogressTransferRequest);
 				}
-			}
-		}
-
-		private class FirebaseTransferRequestUpdateStatusTask : AsyncTask
-		{
-			private Enums.TransferRequestStatus status;
-			private string key;
-			private string installationId;
-
-			public FirebaseTransferRequestUpdateStatusTask(string key, string installId, Enums.TransferRequestStatus newstatus)
-			{
-				this.status = newstatus;
-				this.installationId = installId;
-				this.key = key;
-			}
-			protected override Object DoInBackground(params Object[] @params)
-			{
-				try
-				{
-					DatabaseReference itemRef = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.HotelServices.Transfer)).Child(this.key);
-					Dictionary<string, Object> updateData = new Dictionary<string, Object>
-					{
-						{"Status", (int) this.status},
-						{"InstallationId_Status", $"{this.installationId}_{(int) this.status}"}
-					};
-					itemRef.UpdateChildren(updateData);
-				}
-				catch (Exception ex)
-				{
-					Crashes.TrackError(ex);
-				}
-
-				return null;
 			}
 		}
 

@@ -12,8 +12,8 @@ using Android.Runtime;
 using Xamarin.Essentials;
 using FFImageLoading;
 using Android.Gms.Common;
-using Android.Support.V7.View.Menu;
-using Android.Support.V7.Widget;
+using AndroidX.AppCompat.View.Menu;
+using AndroidX.AppCompat.Widget;
 using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
@@ -22,8 +22,6 @@ using Microsoft.AppCenter.Analytics;
 using Hotel.Droid.Fragments;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.Services;
-using Fragment = Android.Support.V4.App.Fragment;
-using FragmentTransaction = Android.Support.V4.App.FragmentTransaction;
 
 namespace Hotel.Droid.Activities
 {
@@ -158,72 +156,40 @@ namespace Hotel.Droid.Activities
 
 			if ((int)GetCurrentPage() == newPage)
 				return;
-			FragmentTransaction fragmentTransaction;
+			AndroidX.Fragment.App.FragmentTransaction fragmentTransaction;
 			switch (newPage)
 			{
 				//https://stackoverflow.com/questions/23421701/how-to-apply-a-fade-in-fade-out-animation-when-replacing-a-fragment
 				//https://stackoverflow.com/questions/3337513/what-are-the-actual-ms-time-values-for-androids-animtime-constants
 
 				case (int)DroidPages.Home:
-					//SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Home));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new HomeFragment()).Commit();
 					break;
 				case (int)DroidPages.Account:
-					//SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Account));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new AccountFragment()).Commit();
 					break;
 				case (int)DroidPages.Mykonos:
 					ShowMykonosPopUpMenu();
 					break;
-				case (int)DroidPages.Helios:
-					//SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Helios));
-					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
-					fragmentTransaction.Replace(Resource.Id.fragment_container, new HeliosFragment()).Commit();
-					break;
-				case (int)DroidPages.Anthos:
-					//SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Anthos));
-					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
-					fragmentTransaction.Replace(Resource.Id.fragment_container, new AnthosFragment()).Commit();
-					break;
-				case (int)DroidPages.Faethon:
-					//SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Faethon));
-					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
-					fragmentTransaction.Replace(Resource.Id.fragment_container, new FaethonFragment()).Commit();
-					break;
 				case (int)DroidPages.ThingsToDo:
-					//SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.ThingsToDo));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new ThingsToDoFragment()).Commit();
 					break;
 				case (int)DroidPages.Events:
-					//SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Events));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new EventsFragment()).Commit();
 					break;
 				case (int)DroidPages.ThingsToMap:
-					//SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.ThingsToMap));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new ThingsToDoMapFragment()).Commit();
 					break;
 				case (int)DroidPages.Info:
-					//SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Info));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new InfoFragment()).Commit();
 					break;
-				case (int)DroidPages.VerifyReservation:
-					//SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.VerifyReservation));
-					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
-					fragmentTransaction.Replace(Resource.Id.fragment_container, new VerifyReservationFragment()).Commit();
-					break;
-				case (int)DroidPages.RequestedServices:
-					//SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.RequestedServices));
-					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
-					fragmentTransaction.Replace(Resource.Id.fragment_container, new RequestedServicesFragment()).Commit();
-					break;
 				case (int)DroidPages.Services:
-					//SetToolBarTitle(DroidUtils.GetPageTitle(DroidPages.Services));
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new ServicesFragment()).Commit();
 					break;
@@ -246,12 +212,6 @@ namespace Hotel.Droid.Activities
 					return (int)DroidPages.Account;
 				case Resource.Id.nav_mykonos:
 					return (int)DroidPages.Mykonos;
-				case Resource.Id.nav_helios:
-					return (int)DroidPages.Helios;
-				case Resource.Id.nav_anthos:
-					return (int)DroidPages.Anthos;
-				case Resource.Id.nav_faethon:
-					return (int)DroidPages.Faethon;
 				case Resource.Id.nav_thingstodo:
 					return (int)DroidPages.ThingsToDo;
 				case Resource.Id.nav_events:
@@ -260,10 +220,6 @@ namespace Hotel.Droid.Activities
 					return (int)DroidPages.ThingsToMap;
 				case Resource.Id.nav_info:
 					return (int)DroidPages.Info;
-				case Resource.Id.nav_verify_reservation:
-					return (int)DroidPages.VerifyReservation;
-				case Resource.Id.nav_requested_services:
-					return (int)DroidPages.RequestedServices;
 				default:
 					return (int)DroidPages.Home;
 			}
@@ -271,22 +227,18 @@ namespace Hotel.Droid.Activities
 
 		public DroidPages GetCurrentPage()
 		{
-			var currentFragments = this.SupportFragmentManager.Fragments.Where(fragment => fragment != null && fragment.IsVisible && fragment is AbstractFragment).ToList();
+			List<AndroidX.Fragment.App.Fragment> currentFragments = this.SupportFragmentManager.Fragments.Where(fragment => fragment != null && fragment.IsVisible && fragment is AbstractFragment).ToList();
 
-			Fragment currentFragment = currentFragments.FirstOrDefault();
+			AndroidX.Fragment.App.Fragment currentFragment = currentFragments.FirstOrDefault();
 
 			switch (currentFragment)
 			{
 				case HomeFragment _:
 					return DroidPages.Home;
+				case ServicesFragment _:
+					return DroidPages.Services;
 				case AccountFragment _:
 					return DroidPages.Account;
-				case HeliosFragment _:
-					return DroidPages.Helios;
-				case AnthosFragment _:
-					return DroidPages.Anthos;
-				case FaethonFragment _:
-					return DroidPages.Faethon;
 				case ThingsToDoFragment _:
 					return DroidPages.ThingsToDo;
 				case EventsFragment _:
@@ -295,12 +247,6 @@ namespace Hotel.Droid.Activities
 					return DroidPages.ThingsToMap;
 				case InfoFragment _:
 					return DroidPages.Info;
-				case VerifyReservationFragment _:
-					return DroidPages.VerifyReservation;
-				case RequestedServicesFragment _:
-					return DroidPages.RequestedServices;
-				case ServicesFragment _:
-					return DroidPages.Services;
 				default:
 					return DroidPages.Home;
 			}

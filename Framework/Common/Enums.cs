@@ -8,7 +8,7 @@ namespace Framework.Common
 		{
 			Administrator = 0,
 			MobileClient = 1,
-			PartnersAdministrator = 2, //Includes all roles below //TODO:Change the appropriate checks on the mobile apps
+			PartnersAdministrator = 2, //Includes all roles below
 			Driver = 3,
 			Chef = 4
 		}
@@ -17,12 +17,14 @@ namespace Framework.Common
 		{
 			[DisplayText(Value = "Received")]
 			Received = 0,//Received the request
-			[DisplayText(Value = "Accepted")]
-			Accepted = 1,//Accepted by stuff to fulfill the request
-			[DisplayText(Value = "Declined")]
-			Declined = 2,//Declined by stuff
+			[DisplayText(Value = "Keep")]
+			Keep = 1,//Keep by client
 			[DisplayText(Value = "Uncompleted (Canceled)")]
-			UserCanceled = 6,//Canceled by client
+   			UserCanceled = 2,//Canceled by client
+            [DisplayText(Value = "Declined")] 
+            Declined = 3,//Declined by stuff
+			[DisplayText(Value = "Accepted")]
+			Accepted = 4,//Accepted by stuff 
 		}
 
 		public enum PaymentStatus
@@ -109,7 +111,7 @@ namespace Framework.Common
 
 		public static class PaymentType
 		{
-			public const string TransferRequest = nameof(TransferRequest);//TODO:on iOS needs the plural s
+			public const string TransferRequest = nameof(TransferRequest);
 
 			public const string MealRequest = nameof(MealRequest);
 		}
@@ -145,7 +147,7 @@ namespace Framework.Common
 			WineConctailRequest,
 			ACOnDemand,
 			Amenities,
-			Meal //TODO:on iOS its MealRequest
+			Meal
 		}
 
 		public enum PaymentNetwork

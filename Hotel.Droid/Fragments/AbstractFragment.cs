@@ -1,6 +1,8 @@
-﻿namespace Hotel.Droid.Fragments
+﻿using AndroidX.Fragment.App;
+
+namespace Hotel.Droid.Fragments
 {
-	public abstract class AbstractFragment : Android.Support.V4.App.Fragment
+	public abstract class AbstractFragment : Fragment
 	{
 
 	}

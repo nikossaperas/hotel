@@ -91,8 +91,7 @@ namespace Hotel.Droid.Listeners
 			{
 				Location location = result.LastLocation;
 
-				ICurrentLocationListener locationListener;
-				this.weakLocationListener.TryGetTarget(out locationListener);
+				this.weakLocationListener.TryGetTarget(out var locationListener);
 				if (locationListener != null && location != null)
 				{
 					locationListener.LocationUpdate(location);

@@ -8,14 +8,14 @@
     android:background="@color/colorBackground"
     android:orientation="vertical">
     
-    <android.support.constraint.ConstraintLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/meal_request_monitor_menu_constraint"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentTop = "true"
         android:layout_above ="@+id/meal_request_monitor_menu_buttons_wrapper">
 
-        <android.support.v7.widget.RecyclerView
+        <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/meal_request_monitor_menu_recyclerView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -54,7 +54,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/meal_request_monitor_menu_progressbar_loading"/>
 
-        <android.support.design.widget.FloatingActionButton
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
           android:id="@+id/meal_request_monitor_menu_add_fab"
           android:layout_width="56dp"
           android:layout_height="56dp"
@@ -68,16 +68,16 @@
           android:layout_margin="@dimen/fab_margin"
           app:srcCompat="@drawable/add" />
 
-    </android.support.constraint.ConstraintLayout >
+    </androidx.constraintlayout.widget.ConstraintLayout >
 
-    <android.support.constraint.ConstraintLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
       android:id="@+id/meal_request_monitor_menu_buttons_wrapper"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
         android:layout_alignParentBottom="true">
 
-      <android.support.constraint.Guideline
+      <androidx.constraintlayout.widget.Guideline
         android:id="@+id/meal_request_monitor_menu_guideline"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -137,6 +137,6 @@
         android:text="Cancel">
       </Button>
 
-    </android.support.constraint.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </RelativeLayout>

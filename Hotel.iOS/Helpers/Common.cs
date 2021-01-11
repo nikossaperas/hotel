@@ -89,7 +89,7 @@ namespace Hotel.iOS.Helpers
 
 			if (DateTime.TryParseExact(checkoutDateString, "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime checkoutDate))
 			{
-				var greeceTime = Utils.GetCurrentLocalDateTime();
+				var greeceTime = iOSUtils.GetCurrentLocalDateTime();
 				return greeceTime > checkoutDate.Date.AddHours(12);//Checkout is suppose to happen at 12 noon
 			}
 

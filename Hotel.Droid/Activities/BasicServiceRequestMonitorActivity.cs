@@ -27,7 +27,7 @@ using Hotel.Droid.Services;
 
 namespace Hotel.Droid.Activities
 {
-	[Activity(Label = "Basic Service Requests Monitor", ParentActivity = typeof(AdministrationActivity), WindowSoftInputMode = SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
+	[Activity(Label = "Basic Service Requests Monitor", ParentActivity = typeof(AdministrationActivity), WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class BasicServiceRequestMonitorActivity : AbstractActivity
 	{
 		private string serviceName;
@@ -37,7 +37,7 @@ namespace Hotel.Droid.Activities
 		private Query firebaseBasicServiceRequestsQuery;
 		private IChildEventListener firebaseBasicServiceRequestsChildEventListener;
 		private IValueEventListener firebaseCountBasicServiceRequestsEventListener;
-		private Android.Support.V4.App.DialogFragment basicServiceRequestMonitorDialog;
+		private AndroidX.Fragment.App.DialogFragment basicServiceRequestMonitorDialog;
 		private TextView noItemsTextView;
 		private ProgressBar basicServiceRequestsProgress;
 		private bool isInDetailsMode;
@@ -80,7 +80,7 @@ namespace Hotel.Droid.Activities
 				Crashes.TrackError(ex);
 			}
 
-			this.serviceName = this.Intent?.GetStringExtra(nameof(serviceName));
+			this.serviceName = this.Intent?.GetStringExtra("ServiceName");
 
 			if (string.IsNullOrEmpty(this.serviceName))
 				Finish();
@@ -636,7 +636,7 @@ namespace Hotel.Droid.Activities
 
 				string installationId = HotelApplication.Instance.InstallationId;
 
-				Task<HttpResponseMessage> updateStatusTask = httpClient.GetAsync(Urls.GetBasicServiceStatusUpdateUrl(Utils.GetCollectionName(this._serviceName), this._updateItemkey, ((int)this._newStatus).ToString(), installationId));
+				Task<HttpResponseMessage> updateStatusTask = httpClient.GetAsync(Urls.GetBasicServiceStatusUpdateUrl(Utils.GetServiceType(Utils.GetCollectionName(this._serviceName)), this._updateItemkey, ((int)this._newStatus).ToString(), installationId));
 
 				Func<Task> updateStatus = async () =>
 				{

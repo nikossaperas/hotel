@@ -21,12 +21,12 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <android.support.constraint.ConstraintLayout
+        <androidx.constraintlayout.widget.ConstraintLayout
           android:id="@+id/meal_request_item_details_imageView_wrapper"
           android:layout_width="match_parent"
           android:layout_height="200dp">
 
-          <android.support.v7.widget.AppCompatImageView
+          <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/meal_request_item_details_image_view_loading"
             android:layout_width="24dp"
             android:layout_height="24dp"	                    											
@@ -36,7 +36,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"/>
                   
-          <android.support.v7.widget.AppCompatImageView
+          <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/meal_request_item_details_image_view_main"
             android:layout_width="match_parent"                                
             android:layout_height="200dp"	                    											
@@ -46,9 +46,9 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"/> 
 
-        </android.support.constraint.ConstraintLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <android.support.constraint.ConstraintLayout
+        <androidx.constraintlayout.widget.ConstraintLayout
           android:id="@+id/meal_request_item_details_details_wrapper"
           android:layout_width="match_parent"
           android:layout_height="wrap_content"
@@ -89,7 +89,7 @@
             app:layout_constraintTop_toBottomOf="@+id/meal_request_item_details_description_text_view"
             android:background="@color/colorPrimaryLight"/>
 
-          <android.support.v7.widget.AppCompatImageView
+          <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/meal_request_item_details_image_view_remove"
             android:layout_width="32dp"
             android:layout_height="32dp" 
@@ -129,7 +129,7 @@
             app:layout_constraintEnd_toStartOf="@+id/meal_request_item_details_image_view_add"
             app:layout_constraintTop_toBottomOf="@+id/meal_request_item_details_sub_total_text_view"/>
 
-          <android.support.v7.widget.AppCompatImageView
+          <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/meal_request_item_details_image_view_add"
             android:layout_width="32dp"
             android:layout_height="32dp"	
@@ -167,7 +167,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/meal_request_item_details_bottom_line_view"/>	
 
-          <android.support.design.widget.TextInputLayout
+          <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:theme="@style/TextInputLayoutAppearance"
@@ -176,15 +176,15 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/meal_request_item_details_not_available_text_view">
 
-            <android.support.design.widget.TextInputEditText
+            <com.google.android.material.textfield.TextInputEditText
               android:id="@+id/meal_request_item_details_notes_edit_text"
               android:layout_width="match_parent"
               android:layout_height="wrap_content"
               android:hint="Add your notes" />
 
-          </android.support.design.widget.TextInputLayout>
+          </com.google.android.material.textfield.TextInputLayout>
 
-        </android.support.constraint.ConstraintLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
             
     </LinearLayout>	
 

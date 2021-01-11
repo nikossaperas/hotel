@@ -1,4 +1,4 @@
-﻿// WARNING
+// WARNING
 //
 // This file has been generated automatically by Visual Studio from the outlets and
 // actions declared in your storyboard file.
@@ -16,67 +16,22 @@ namespace Hotel.iOS
     {
         [Outlet]
         [GeneratedCode ("iOS Designer", "1.0")]
-        UIKit.UIView AccountElementsUIView { get; set; }
+        UIKit.UIView PageViewConotrllerWrapper { get; set; }
 
         [Outlet]
         [GeneratedCode ("iOS Designer", "1.0")]
-        UIKit.UILabel AccountUILabel { get; set; }
-
-        [Outlet]
-        [GeneratedCode ("iOS Designer", "1.0")]
-        UIKit.UIButton LogOutUIButton { get; set; }
-
-        [Outlet]
-        [GeneratedCode ("iOS Designer", "1.0")]
-        UIKit.UIButton QRCodeUIButton { get; set; }
-
-        [Outlet]
-        [GeneratedCode ("iOS Designer", "1.0")]
-        UIKit.UIActivityIndicatorView ReservationFormUIActivityIndicator { get; set; }
-
-        [Outlet]
-        [GeneratedCode ("iOS Designer", "1.0")]
-        UIKit.UITextField VerifyReservationTextField { get; set; }
-
-        [Outlet]
-        [GeneratedCode ("iOS Designer", "1.0")]
-        UIKit.UIButton VerifyReservationUIButton { get; set; }
+        UIKit.UISegmentedControl ReservationUISegmentedControl { get; set; }
 
         void ReleaseDesignerOutlets ()
         {
-            if (AccountElementsUIView != null) {
-                AccountElementsUIView.Dispose ();
-                AccountElementsUIView = null;
+            if (PageViewConotrllerWrapper != null) {
+                PageViewConotrllerWrapper.Dispose ();
+                PageViewConotrllerWrapper = null;
             }
 
-            if (AccountUILabel != null) {
-                AccountUILabel.Dispose ();
-                AccountUILabel = null;
-            }
-
-            if (LogOutUIButton != null) {
-                LogOutUIButton.Dispose ();
-                LogOutUIButton = null;
-            }
-
-            if (QRCodeUIButton != null) {
-                QRCodeUIButton.Dispose ();
-                QRCodeUIButton = null;
-            }
-
-            if (ReservationFormUIActivityIndicator != null) {
-                ReservationFormUIActivityIndicator.Dispose ();
-                ReservationFormUIActivityIndicator = null;
-            }
-
-            if (VerifyReservationTextField != null) {
-                VerifyReservationTextField.Dispose ();
-                VerifyReservationTextField = null;
-            }
-
-            if (VerifyReservationUIButton != null) {
-                VerifyReservationUIButton.Dispose ();
-                VerifyReservationUIButton = null;
+            if (ReservationUISegmentedControl != null) {
+                ReservationUISegmentedControl.Dispose ();
+                ReservationUISegmentedControl = null;
             }
         }
     }

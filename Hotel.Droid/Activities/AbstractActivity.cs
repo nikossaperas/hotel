@@ -1,7 +1,7 @@
 ﻿using Android.App;
 using Android.Runtime;
 using Android.Views;
-using Android.Support.V7.App;
+using AndroidX.AppCompat.App;
 using Google.Android.Material.Snackbar;
 
 namespace Hotel.Droid.Activities
