@@ -220,7 +220,7 @@ namespace Hotel.Droid.Activities
 						{
 							string replacementMessage = !string.IsNullOrEmpty(minutesString) ? $"{minutesString} minute(s)" : $"{this.serviceRequestNoPartnerResponseElapsedTime} seconds";
 
-							string message = "{0} " + GetString(Resource.String.BasicServiceRequestCancelOption);
+							string message = "\n{0} " + GetString(Resource.String.BasicServiceRequestCancelOption);
 
 							if (this.serviceRequestDialog == null)
 							{
@@ -255,13 +255,7 @@ namespace Hotel.Droid.Activities
 							}
 
 							this.serviceRequestDialog.SetMessageAndResetAnimation(GetString(Resource.String.BasicServiceStuffNotAvailable));
-
-							//Button positiveButton = this.serviceRequestDialog.GetButton((int)DialogButtonType.Positive);
-							//if (positiveButton != null)
-							//{
-							//	positiveButton.Text = GetString(Resource.String.OK);
-							//}
-
+							
 							this.serviceRequestDialog.Show();
 						}
 					});
@@ -310,10 +304,7 @@ namespace Hotel.Droid.Activities
 						Button negativeButton = this.serviceRequestDialog.GetButton((int)DialogButtonType.Negative);
 						if (negativeButton != null)
 							negativeButton.Visibility = ViewStates.Gone;
-						Button positiveButton = this.serviceRequestDialog.GetButton((int)DialogButtonType.Positive);
-						if (positiveButton != null)
-							positiveButton.Text = "OK";
-
+						
 						this.serviceRequestDialog.SetButton((int)DialogButtonType.Positive, "OK", new ServiceAlertDialogListener(this, Enums.BasicServiceRequestsStatus.Accepted));
 						this.serviceRequestDialog.Show();
 					}
@@ -331,10 +322,7 @@ namespace Hotel.Droid.Activities
 						Button negativeButton = this.serviceRequestDialog.GetButton((int)DialogButtonType.Negative);
 						if (negativeButton != null)
 							negativeButton.Visibility = ViewStates.Gone;
-						Button positiveButton = this.serviceRequestDialog.GetButton((int)DialogButtonType.Positive);
-						if (positiveButton != null)
-							positiveButton.Text = "OK";
-
+					
 						this.serviceRequestDialog.SetButton((int)DialogButtonType.Positive, "OK", new ServiceAlertDialogListener(this, Enums.BasicServiceRequestsStatus.Declined));
 						this.serviceRequestDialog.Show();
 					}

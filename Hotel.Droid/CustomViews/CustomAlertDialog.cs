@@ -1,9 +1,12 @@
 ﻿using System;
 using Android.App;
 using Android.Content;
+using Android.Graphics;
 using Android.Runtime;
 using Android.Views;
+using Android.Widget;
 using Com.Airbnb.Lottie;
+using Hotel.Droid.Helpers;
 
 namespace Hotel.Droid.CustomViews
 {
@@ -17,7 +20,8 @@ namespace Hotel.Droid.CustomViews
 			this.SetCustomTitle(this.titleView);
 			this.SetMessage(message);
 			this.SetOnDismissListener(new CustomAlertDialogDismissListener());
-
+			this.SetOnShowListener(new CustomAlertDialogShowListener());
+			
 			if (this.titleView?.FindViewById(Resource.Id.custom_alert_loading_animation) is LottieAnimationView loadingAnimation)
 			{
 				if (cancelAnimation)
@@ -107,6 +111,39 @@ namespace Hotel.Droid.CustomViews
 					{
 						loadingAnimation.CancelAnimation();
 						loadingAnimation.Visibility = ViewStates.Gone;
+					}
+				}
+			}
+		}
+
+		private class CustomAlertDialogShowListener : Java.Lang.Object, IDialogInterfaceOnShowListener
+		{
+			public void OnShow(IDialogInterface dialog)
+			{
+				if (dialog is AlertDialog alertDialog)
+				{
+					Button negativeButton = alertDialog.GetButton((int)DialogButtonType.Negative);
+					Button positiveButton = alertDialog.GetButton((int)DialogButtonType.Positive);
+					
+					var marginsInDP = DroidUtils.GetPixelsFromDP(alertDialog.Context, 4); 
+					if (negativeButton != null && alertDialog.Context.Resources!=null && negativeButton.LayoutParameters is LinearLayout.LayoutParams negativeButtonLayoutParams)
+					{	
+						//Adding margin to the buttons
+						negativeButtonLayoutParams?.SetMargins(marginsInDP, marginsInDP, marginsInDP, marginsInDP);
+						negativeButton.LayoutParameters = negativeButtonLayoutParams;
+
+						negativeButton.SetTextColor(Color.White);
+						negativeButton.SetBackgroundColor(Color.ParseColor(alertDialog.Context.GetString(Resource.Color.colorPrimaryDark)));
+					}
+
+					if (positiveButton != null && alertDialog.Context.Resources!=null && positiveButton.LayoutParameters is LinearLayout.LayoutParams positiveButtonLayoutParams)
+					{
+						//Adding margin to the buttons
+						positiveButtonLayoutParams?.SetMargins(marginsInDP, marginsInDP, marginsInDP, marginsInDP);
+						positiveButton.LayoutParameters = positiveButtonLayoutParams;
+						
+						positiveButton.SetTextColor(Color.White);
+						positiveButton.SetBackgroundColor(Color.ParseColor(alertDialog.Context.GetString(Resource.Color.colorPrimaryDark)));
 					}
 				}
 			}
