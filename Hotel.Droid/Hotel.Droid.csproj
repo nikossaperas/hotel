@@ -94,6 +94,7 @@
     <Compile Include="Activities\EventActivity.cs" />
     <Compile Include="Activities\RoomAmenitiesActivity.cs" />
     <Compile Include="Activities\BasicServicesActivity.cs" />
+    <Compile Include="Activities\ServiceRequestNotificationActivity.cs" />
     <Compile Include="Activities\SettingsActivity.cs" />
     <Compile Include="Activities\SplashActivity.cs" />
     <Compile Include="Activities\StripePaymentActivity.cs" />
@@ -1036,6 +1037,9 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\drawable\ic_menu_island.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\activity_service_request_notification.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
