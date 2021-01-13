@@ -2,12 +2,14 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Api.Controllers;
 using Api.Helpers.Concurrency;
 using Api.Interfaces;
 using Framework.Common;
 using Framework.Helpers;
 using Framework.Interfaces;
 using Framework.Models;
+using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 
@@ -18,14 +20,17 @@ namespace Api.Services.HotelServices
 		private ILogger<HotelServices> Logger { get; set; }
 		private IFirebaseAuthService FirebaseAuthService { get; set; }
 		private IFirebaseRestClientService FirebaseRestClientService { get; set; }
+		private IAzureNotificationsService AzureNotificationsService { get; set; }
 		private IThreadSafetyGuard<string, ServiceRequestUpdate> ThreadSafetyGuard { get; set; }
-
-		public HotelServices(IThreadSafetyGuard<string, ServiceRequestUpdate> threadSafetyGuard, ILogger<HotelServices> logger, IFirebaseAuthService firebaseAuthService, IFirebaseRestClientService firebaseRestClientService)
+		private IStringLocalizer<HotelController> Localizer { get; set; }
+		public HotelServices(IStringLocalizer<HotelController> localizer, IAzureNotificationsService azureNotificationsService, IThreadSafetyGuard<string, ServiceRequestUpdate> threadSafetyGuard, ILogger<HotelServices> logger, IFirebaseAuthService firebaseAuthService, IFirebaseRestClientService firebaseRestClientService)
 		{
 			this.Logger = logger;
 			this.FirebaseAuthService = firebaseAuthService;
 			this.FirebaseRestClientService = firebaseRestClientService;
 			this.ThreadSafetyGuard = threadSafetyGuard;
+			this.AzureNotificationsService = azureNotificationsService;
+			this.Localizer = localizer;
 		}
 
 		public async Task<bool> UpdateBasicServiceRequestStatus(string hotelServiceType, string requestKey, int newStatus, string partnerInstallationId, string userFirebaseToken)
@@ -108,10 +113,28 @@ namespace Api.Services.HotelServices
 					string jsonPatch = GetJsonPatchForBasicServiceRequest(newStatus.ToString(), partnerInstallationId, currentModel.InstallationId);
 
 					result = await this.FirebaseRestClientService.UpdateCollectionItem(collectionItemUrlPath, jsonPatch);
-					
-					if (result && ShouldSendNotificationForServiceRequest(newStatus,(int)currentModel.Status))
+
+					if (result && ShouldSendNotificationForServiceRequest(newStatus, (int)currentModel.Status))
 					{
-						//TODO:Send Notification!
+						string message;
+						if (newStatus == (int)Enums.BasicServiceRequestsStatus.Accepted)
+						{
+							message = this.Localizer["ServiceRequestAcceptedNotificationMessage"];
+						}
+						else if (newStatus == (int)Enums.BasicServiceRequestsStatus.Declined)
+						{
+							message = this.Localizer["ServiceRequestDeclinedNotificationMessage"];
+						}
+						else
+						{
+							throw new InvalidOperationException("");
+						}
+
+						string data = currentModel.Key;
+
+						string tag = currentModel.InstallationId;
+
+						await this.AzureNotificationsService.SendStatusUpdateServiceRequestNotification(message, data, tag);
 					}
 
 					this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {currentModel.Status} - new status {newStatus} - Success: {result} ");
@@ -602,14 +625,14 @@ namespace Api.Services.HotelServices
 			else if (newStatus == (int)Enums.BasicServiceRequestsStatus.UserCanceled)
 			{
 				//if current Status is Keep, do not update
-				if (currentStatus == (int) Enums.BasicServiceRequestsStatus.Keep)
+				if (currentStatus == (int)Enums.BasicServiceRequestsStatus.Keep)
 				{
 					return false;
 				}
 				//Any other than Keep
-				else 
+				else
 				{
-					if (currentStatus != (int) Enums.BasicServiceRequestsStatus.UserCanceled)
+					if (currentStatus != (int)Enums.BasicServiceRequestsStatus.UserCanceled)
 					{
 						//Do the update
 						return true;
@@ -619,7 +642,7 @@ namespace Api.Services.HotelServices
 						return false;
 					}
 				}
-				
+
 			}
 			return false;
 		}
