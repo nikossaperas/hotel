@@ -1,27 +1,31 @@
-﻿using Android.App;
+﻿using System;
+using Android.App;
 using Android.Content.PM;
 using Android.OS;
 using Android.Views;
 using Android.Widget;
+using Com.Airbnb.Lottie;
 using Hotel.Droid.Helpers;
-using Xamarin.Essentials;
-using System.Threading.Tasks;
+using Framework.Models;
+using Framework.Common;
 
 namespace Hotel.Droid.Activities
 {
 	[Activity(ParentActivity = typeof(MainActivity), WindowSoftInputMode = SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
-	public class ServiceRequestNotificationActivity: AbstractActivity
+	public class ServiceRequestNotificationActivity : AbstractActivity
 	{
 		private TextView messageTextView;
-		private string notificationId;
-		private string notificationMessage;
+		private LottieAnimationView animationView;
 		private string notificationData;
+		private string requestedServiceKey;
+		private string requestedServiceType;
+		private string requestedServiceStatusString;
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
 			base.OnCreate(savedInstanceState);
 			SetContentView(Resource.Layout.activity_service_request_notification);
-			
+
 			if (this.SupportActionBar == null)
 				return;
 
@@ -37,17 +41,23 @@ namespace Hotel.Droid.Activities
 			if (titleBarView == null || titleBarTextView == null)
 				return;
 
-			titleBarTextView.TextFormatted = UIHelper.GetSpannableWithFontForString(this, "Requested Service Notification");
+			titleBarTextView.TextFormatted = UIHelper.GetSpannableWithFontForString(this, "Requested Service");
 			this.SupportActionBar.CustomView = titleBarView;
 		}
 
 		private void Init()
 		{
-			if (!string.IsNullOrEmpty(this.Intent?.GetStringExtra("NotificationId")))
+			this.notificationData = this.Intent?.GetStringExtra("NotificationData");
+			if (!string.IsNullOrEmpty(this.notificationData))
 			{
-				this.notificationId = this.Intent.GetStringExtra("NotificationId");
-				this.notificationMessage = this.Intent.GetStringExtra("NotificationMessage");
-				this.notificationData = this.Intent.GetStringExtra("NotificationData");
+				string[] dataItems = this.notificationData.Split("$", StringSplitOptions.RemoveEmptyEntries);
+
+				if (dataItems.Length < 3)
+					Finish();
+
+				this.requestedServiceKey = dataItems[0];
+				this.requestedServiceType = dataItems[1];
+				this.requestedServiceStatusString = dataItems[2];
 			}
 			else
 			{
@@ -55,25 +65,60 @@ namespace Hotel.Droid.Activities
 			}
 
 			this.messageTextView = this.FindViewById<TextView>(Resource.Id.activity_service_request_message_textview);
+			this.animationView = this.FindViewById<LottieAnimationView>(Resource.Id.activity_service_request_animation);
 
-			Task.Run(async () =>
+			if (this.messageTextView == null || this.animationView == null)
+				Finish();
+
+			this.messageTextView.Text = $"Your {GetServiceRequestText()} has been {this.requestedServiceStatusString.ToLower()}.";
+
+			this.animationView.RepeatCount = 1;
+			this.animationView.Progress = 0f;
+			this.animationView.Speed = 1;
+			if (this.requestedServiceStatusString == Enums.BasicServiceRequestsStatus.Accepted.ToString())
+				this.animationView.SetAnimation("requested_service_accepted.json");
+			else if(this.requestedServiceStatusString == Enums.BasicServiceRequestsStatus.Declined.ToString())
+				this.animationView.SetAnimation("requested_service_declined.json");
+			this.animationView.PlayAnimation();
+		}
+
+		public string GetServiceRequestText()
+		{
+
+			switch (this.requestedServiceType)
 			{
-				string serverApiToken = await SecureStorage.GetAsync("ServerAPIToken");
+				case nameof(AmenitiesRequest):
+					{
+						return "amenities request";
+					}
+				case nameof(DoNotDisturbRequest):
+					{
+						return "do not disturb request";
+					}
+				case nameof(EarlyCheckInRequest):
+					{
 
-				MainThread.BeginInvokeOnMainThread(() =>
-				{
-					this.messageTextView.Text = serverApiToken;
+						return "early check in request";
+					}
+				case nameof(LateCheckOutRequest):
+					{
+						return "late check out request";
 
-
-				});
-			});
+					}
+				case nameof(BaggageRequest):
+					{
+						return "baggage request";
+					}
+				default:
+					{
+						return null;
+					}
+			}
 		}
 
 		protected override void OnSaveInstanceState(Bundle outState)
 		{
 			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
-			existingExtras.PutString("NotificationId", this.notificationId);
-			existingExtras.PutString("NotificationMessage", this.notificationMessage);
 			existingExtras.PutString("NotificationData", this.notificationData);
 			this.Intent?.PutExtras(existingExtras);
 			base.OnSaveInstanceState(outState);
@@ -81,7 +126,7 @@ namespace Hotel.Droid.Activities
 
 		private void DisposeSubscriptions()
 		{
-
+			this.animationView?.CancelAnimation();
 		}
 
 		protected override void OnStop()
@@ -108,6 +153,5 @@ namespace Hotel.Droid.Activities
 				return base.OnOptionsItemSelected(item);
 			}
 		}
-
 	}
 }

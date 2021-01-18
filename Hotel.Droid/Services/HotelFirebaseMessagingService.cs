@@ -146,10 +146,10 @@ namespace Hotel.Droid.Services
 					// Get the PendingIntent containing the entire back stack
 					notificationPendingIntent = stackBuilder.GetPendingIntent(0, PendingIntentFlags.UpdateCurrent);
 				}
-
+				
 				NotificationCompat.Builder notificationBuilder = new NotificationCompat.Builder(ApplicationContext, "NotificationsChannel")
 					.SetSmallIcon(Resource.Drawable.splashilianthoshouseslogo)
-					.SetContentTitle(eventNotificationId > 0 ? "Event" : "Notification")
+					.SetContentTitle(GetNotificationTitle(eventNotificationId))
 					.SetContentText(contentText)
 					.SetAutoCancel(true)
 					.SetContentIntent(notificationPendingIntent)
@@ -167,6 +167,26 @@ namespace Hotel.Droid.Services
 
 				notificationManager.Notify(eventNotificationId, notificationBuilder.Build());
 			}
+		}
+
+		private string GetNotificationTitle(int eventNotificationId)
+		{
+			string contentTitle = "Notification";
+			
+			if (eventNotificationId > 0)
+			{
+				contentTitle = "Today's Event";
+			}
+			else if (eventNotificationId  == (int)Enums.NotificationType.Weather)
+			{
+				contentTitle = "Beach Suggestion";
+			}
+			else if (eventNotificationId == (int)Enums.NotificationType.RequestedServiceStatusUpdate)
+			{
+				contentTitle = "Requested Service Response";
+			}
+
+			return contentTitle;
 		}
 
 		private Type GetNotificationActivity(int eventNotificationId)

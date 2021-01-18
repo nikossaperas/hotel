@@ -130,7 +130,8 @@ namespace Api.Services.HotelServices
 							throw new InvalidOperationException("");
 						}
 
-						string data = currentModel.Key;
+						string statusString = newStatus == (int) Enums.BasicServiceRequestsStatus.Accepted ? Enums.BasicServiceRequestsStatus.Accepted.ToString() : Enums.BasicServiceRequestsStatus.Declined.ToString();
+						string data = $"{requestKey}${hotelServiceType}${statusString}";
 
 						string tag = currentModel.InstallationId;
 

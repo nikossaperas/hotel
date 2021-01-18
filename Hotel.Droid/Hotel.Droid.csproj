@@ -215,6 +215,8 @@
     <AndroidAsset Include="Assets\map_loading.json" />
     <AndroidAsset Include="Assets\transfer_request_loading.json" />
     <GoogleServicesJson Include="google-services.json" />
+    <AndroidAsset Include="Assets\requested_service_declined.json" />
+    <AndroidAsset Include="Assets\requested_service_accepted.json" />
     <None Include="KeystoreFiles\RealTimeHotel.keyInfo" />
     <None Include="KeystoreFiles\RealTimeHotel.keystore" />
     <None Include="Resources\AboutResources.txt" />
