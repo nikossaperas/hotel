@@ -2,14 +2,11 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Api.Configuration;
-using Api.Controllers;
 using Api.Interfaces;
-using Framework.Interfaces;
-using Framework.Models;
 using Microsoft.Azure.NotificationHubs;
-using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using static Framework.Common.Enums;
 
 namespace Api.Services.Notifications
 {
@@ -18,17 +15,14 @@ namespace Api.Services.Notifications
 		//https://docs.microsoft.com/en-us/azure/notification-hubs/notification-hubs-aspnet-backend-windows-dotnet-wns-notification
 
 		private ApiConfiguration ApiConfiguration { get; set; }
-
-		private IStringLocalizer<HotelController> Localizer { get; set; }
-
+		
 		private ILogger<AzureNotificationsService> Logger { get; set; }
 
 		public NotificationHubClient Hub { get; set; }
 
-		public AzureNotificationsService(IOptionsSnapshot<ApiConfiguration> applicationConfiguration,IStringLocalizer<HotelController> localizer, ILogger<AzureNotificationsService> logger)
+		public AzureNotificationsService(IOptionsSnapshot<ApiConfiguration> applicationConfiguration,ILogger<AzureNotificationsService> logger)
 		{
 			this.ApiConfiguration = applicationConfiguration.Value;
-			this.Localizer = localizer;
 			this.Logger = logger;
 			this.Hub = NotificationHubClient.CreateClientFromConnectionString(this.ApiConfiguration.Settings.AzureNotificationsHubSettings.FullSharedAccessConnectionString, this.ApiConfiguration.Settings.AzureNotificationsHubSettings.HubName);
 		}
@@ -98,7 +92,7 @@ namespace Api.Services.Notifications
 
 				string alert = "{\"aps\":{" +
 							   "\"content-available\":1," +
-							   "\"eventId\":" + -99 + "," +
+							   "\"eventId\":" + (int)NotificationType.Weather + "," +
 							   "\"data\":\"" + data + "\"," +
 							   "\"alert\":\"" + message + "\"}}";
 
@@ -127,7 +121,7 @@ namespace Api.Services.Notifications
 			try
 			{
 				string androidNotification = "{\"data\":{" +
-											 "\"eventId\":" + -99 + "," +
+											 "\"eventId\":" + (int)NotificationType.Weather + "," +
 											 "\"data\":\"" + data + "\"," +
 											 "\"alert\":\"" + message + "\"}}";
 				NotificationOutcome androidResult = await this.Hub.SendFcmNativeNotificationAsync(androidNotification, tag);
@@ -148,30 +142,15 @@ namespace Api.Services.Notifications
 			return iosOutcome && androidOutcome;
 		}
 
-		public async Task<bool> SendNewServiceRequestNotification<T>(string tag) where T: IRequestModel
+		public async Task<bool> SendNewServiceRequestNotification(string message,string tag) 
 		{
 			bool androidOutcome = false;
 
 			//Android
 			try
 			{
-				string message;
-
-				if (typeof(T) == typeof(TransferRequest))
-				{
-					message = Localizer["New_Transfer_Request_Message"];
-				}
-				else if (typeof(T) == typeof(MealRequest))
-				{
-					message = Localizer["New_Meal_Request_Message"];
-				}
-				else
-				{
-					return false;
-				}
-
 				string androidNotification = "{\"data\":{" +
-											 "\"eventId\":" + 0 + "," +
+											 "\"eventId\":" + (int)NotificationType.RequestedService + "," +
 											 "\"data\":\"" + string.Empty + "\"," +
 											 "\"alert\":\"" + message + "\"}}";
 
@@ -191,6 +170,67 @@ namespace Api.Services.Notifications
 			}
 
 			return androidOutcome;
+		}
+
+		public async Task<bool> SendStatusUpdateServiceRequestNotification(string message,string data,string tag)
+		{
+			bool iosOutcome = false;
+			bool androidOutcome = false;
+
+			// iOS
+			try
+			{
+
+				string alert = "{\"aps\":{" +
+				               "\"content-available\":1," +
+				               "\"eventId\":" + (int)NotificationType.RequestedServiceStatusUpdate + "," +
+				               "\"data\":\"" + data + "\"," +
+				               "\"alert\":\"" + message + "\"}}";
+
+				//Weather Notifications with the same apns-collapse-id will be collapse into the latest notification - Not working!
+				Dictionary<string, string> apnsHeaders = new Dictionary<string, string> { { "apns-collapse-id", "-99" } };
+
+				AppleNotification notification = new AppleNotification(alert, apnsHeaders);
+
+				NotificationOutcome iosResult = await this.Hub.SendNotificationAsync(notification, tag);
+
+				if (iosResult != null)
+				{
+					if (!(iosResult.State == NotificationOutcomeState.Abandoned ||
+					      iosResult.State == NotificationOutcomeState.Unknown))
+					{
+						iosOutcome = true;
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+			}
+
+			//Android
+			try
+			{
+				string androidNotification = "{\"data\":{" +
+				                             "\"eventId\":" + (int)NotificationType.RequestedServiceStatusUpdate + "," +
+				                             "\"data\":\"" + data + "\"," +
+				                             "\"alert\":\"" + message + "\"}}";
+				NotificationOutcome androidResult = await this.Hub.SendFcmNativeNotificationAsync(androidNotification, tag);
+				if (androidResult != null)
+				{
+					if (!(androidResult.State == NotificationOutcomeState.Abandoned ||
+					      androidResult.State == NotificationOutcomeState.Unknown))
+					{
+						androidOutcome = true;
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+			}
+
+			return iosOutcome && androidOutcome;
 		}
 	}
 }

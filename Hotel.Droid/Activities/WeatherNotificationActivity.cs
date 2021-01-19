@@ -35,8 +35,7 @@ namespace Hotel.Droid.Activities
 		{
 			base.OnCreate(savedInstanceState);
 			SetContentView(Resource.Layout.activity_weather_notification);
-
-
+			
 			if (this.SupportActionBar == null)
 				return;
 

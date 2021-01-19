@@ -4,6 +4,7 @@ using Android.App;
 using Android.Content.PM;
 using Android.Views;
 using Android.Widget;
+using AndroidX.ConstraintLayout.Widget;
 using Framework.Common;
 using Framework.Helpers;
 
@@ -25,6 +26,8 @@ namespace Hotel.Droid.Activities
 			this.ServiceTitleTextView = this.FindViewById<TextView>(Resource.Id.activity_time_picker_service_title_textview);
 			this.ServiceProgressBar = this.FindViewById<ProgressBar>(Resource.Id.activity_time_picker_service_submit_progress);
 			this.ServiceTimePicker = this.FindViewById<TimePicker>(Resource.Id.activity_time_picker_service_title_time_picker);
+			this.ParentView = this.FindViewById<ConstraintLayout>(Resource.Id.activity_time_picker_service_constraintlayout);
+
 			if (ServiceTimePicker != null)
 			{
 				this.ServiceTimePicker?.SetIs24HourView(new Java.Lang.Boolean(true));

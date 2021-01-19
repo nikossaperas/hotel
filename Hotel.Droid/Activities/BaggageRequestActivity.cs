@@ -4,6 +4,7 @@ using Android.App;
 using Android.Content.PM;
 using Android.Views;
 using Android.Widget;
+using AndroidX.ConstraintLayout.Widget;
 using Framework.Common;
 using Framework.Helpers;
 
@@ -30,7 +31,8 @@ namespace Hotel.Droid.Activities
 
 			this.AirportCheckBox = this.FindViewById<RadioButton>(Resource.Id.activity_baggage_request_airport_checkbox);
 			this.HarborCheckBox = this.FindViewById<RadioButton>(Resource.Id.activity_baggage_request_port_checkbox);
-
+			this.ParentView = this.FindViewById<ConstraintLayout>(Resource.Id.activity_baggage_request_constraintlayout);
+			
 			this.ServiceTimePicker = this.FindViewById<TimePicker>(Resource.Id.activity_baggage_request_time_picker);
 			if (this.ServiceTimePicker != null)
 			{

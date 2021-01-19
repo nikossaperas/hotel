@@ -4,6 +4,7 @@ using Android.App;
 using Android.Content.PM;
 using Android.Views;
 using Android.Widget;
+using AndroidX.ConstraintLayout.Widget;
 using Framework.Common;
 using Framework.Helpers;
 
@@ -33,6 +34,7 @@ namespace Hotel.Droid.Activities
 			this.towelsCheckBox = this.FindViewById<CheckBox>(Resource.Id.activity_amenities_checkbox_towels);
 			this.toiletPaperCheckBox = this.FindViewById<CheckBox>(Resource.Id.activity_amenities_checkbox_Toilet_Paper);
 			this.extraPillowCheckBox = this.FindViewById<CheckBox>(Resource.Id.activity_amenities_checkbox_Toilet_Extra_Pillow);
+			this.ParentView = this.FindViewById<ConstraintLayout>(Resource.Id.activity_amenities_constraintlayout);
 
 			this.ServiceProgressBar.Visibility = ViewStates.Gone;
 			this.ServiceTitleTextView.Text = this.ServiceTitleText;

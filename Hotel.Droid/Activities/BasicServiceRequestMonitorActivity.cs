@@ -109,8 +109,7 @@ namespace Hotel.Droid.Activities
 
 			this.basicServiceRequestsProgress = this.FindViewById<ProgressBar>(Resource.Id.basic_service_requests_monitor_progress);
 			this.noItemsTextView = this.FindViewById<TextView>(Resource.Id.basic_service_requests_monitor_no_items_text);
-
-
+			
 			this.DetailsFab.SetOnClickListener(new DetailsFabClickListener(this));
 			this.DetailsFab.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor() });
 
@@ -132,6 +131,7 @@ namespace Hotel.Droid.Activities
 
 			if (firebaseBasicServiceRequestsQuery == null)
 			{
+				//TODO: Set the Query based on the Mode
 				firebaseBasicServiceRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(this.serviceName)).OrderByChild("RequestTime");
 			}
 
@@ -200,7 +200,7 @@ namespace Hotel.Droid.Activities
 		private void SaveCurrentMode()
 		{
 			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
-			existingExtras.PutString(nameof(serviceName), this.serviceName);
+			existingExtras.PutString("ServiceName", this.serviceName);
 			this.Intent?.PutExtras(existingExtras);
 		}
 
@@ -242,9 +242,9 @@ namespace Hotel.Droid.Activities
 				new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor() });
 		}
 
-		public void HandleCountMealRequests(List<BasicServiceRequest> models)
+		public void HandleCountBasicServiceRequests(List<BasicServiceRequest> models)
 		{
-			int modelsCount = this.isInDetailsMode ? models.Count : models.Count(model => model.Status == Enums.BasicServiceRequestsStatus.Received);
+			int modelsCount = this.isInDetailsMode ? models.Count : models.Count(model => model.Status == Enums.BasicServiceRequestsStatus.Received || model.Status == Enums.BasicServiceRequestsStatus.Keep);
 
 			if (modelsCount == 0)
 			{
@@ -278,7 +278,8 @@ namespace Hotel.Droid.Activities
 				}
 				else
 				{
-					if (addedItem.Status == Enums.BasicServiceRequestsStatus.Received)
+					//When a request is added normally will have only Received Status
+					if (addedItem.Status == Enums.BasicServiceRequestsStatus.Received || addedItem.Status == Enums.BasicServiceRequestsStatus.Keep)
 					{
 						basicServiceRequestsMonitorAdapter.InsertModelItemOnTop(addedItem);
 
@@ -313,6 +314,7 @@ namespace Hotel.Droid.Activities
 					int oldItemIndex = basicServiceRequestsMonitorAdapter.GetModel().IndexOf(oldItem);
 					if (oldItemIndex != -1)
 					{
+						basicServiceRequestsMonitorAdapter.UpdateModelItem(oldItemIndex,updatedItem);
 						basicServiceRequestsMonitorAdapter.NotifyItemChanged(oldItemIndex);
 					}
 				}
@@ -325,10 +327,16 @@ namespace Hotel.Droid.Activities
 						{
 							if (updatedItem.Status == Enums.BasicServiceRequestsStatus.Accepted ||
 								updatedItem.Status == Enums.BasicServiceRequestsStatus.Declined ||
-								updatedItem.Status == Enums.BasicServiceRequestsStatus.UserCanceled)
+								updatedItem.Status == Enums.BasicServiceRequestsStatus.UserCanceled ||
+								updatedItem.Status == Enums.BasicServiceRequestsStatus.SystemCanceled)
 							{
 								basicServiceRequestsMonitorAdapter.RemoveModelItem(oldItemIndex);
 								basicServiceRequestsMonitorAdapter.NotifyItemRemoved(oldItemIndex);
+							}
+							else if (updatedItem.Status == Enums.BasicServiceRequestsStatus.Keep)
+							{
+								basicServiceRequestsMonitorAdapter.UpdateModelItem(oldItemIndex,updatedItem);
+								basicServiceRequestsMonitorAdapter.NotifyItemChanged(oldItemIndex);
 							}
 						}
 					}
@@ -366,7 +374,7 @@ namespace Hotel.Droid.Activities
 
 		public void HandleButtonAClick(string keyItemClicked, Enums.BasicServiceRequestsStatus currentStatus)
 		{
-			if (currentStatus == Enums.BasicServiceRequestsStatus.Received)
+			if (currentStatus == Enums.BasicServiceRequestsStatus.Received || currentStatus == Enums.BasicServiceRequestsStatus.Keep)
 			{
 				//Decline clicked
 				UpdateBasicServiceRequestStatusTask updateStatusTask = new UpdateBasicServiceRequestStatusTask(this, this.serviceName, keyItemClicked, Enums.BasicServiceRequestsStatus.Declined);
@@ -377,7 +385,7 @@ namespace Hotel.Droid.Activities
 		public void HandleButtonBClick(string key, Enums.BasicServiceRequestsStatus currentStatus)
 		{
 			Enums.BasicServiceRequestsStatus? newStatus = null;
-			if (currentStatus == Enums.BasicServiceRequestsStatus.Received)
+			if (currentStatus == Enums.BasicServiceRequestsStatus.Received || currentStatus == Enums.BasicServiceRequestsStatus.Keep)
 			{
 				//Accept Clicked
 				newStatus = Enums.BasicServiceRequestsStatus.Accepted;
@@ -402,6 +410,8 @@ namespace Hotel.Droid.Activities
 					if (itemIndex == -1)
 						return;
 
+					adapter.NotifyItemChanged(itemIndex);
+
 					if (this.basicServiceRequestsItemsRecycler.FindViewHolderForAdapterPosition(itemIndex) is
 						BasicServiceRequestsMonitorItemViewHolder holder)
 					{
@@ -410,6 +420,14 @@ namespace Hotel.Droid.Activities
 					}
 				}
 			}
+		}
+
+		public void HandleButtonCClick(string key)
+		{
+			Enums.BasicServiceRequestsStatus newStatus = Enums.BasicServiceRequestsStatus.SystemCanceled;
+
+			UpdateBasicServiceRequestStatusTask updateStatusTask = new UpdateBasicServiceRequestStatusTask(this, this.serviceName, key, newStatus);
+			updateStatusTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
 		public void HandleButtonClickResponse(string key, bool failed)
@@ -582,7 +600,7 @@ namespace Hotel.Droid.Activities
 							basicRequestModels.Add(model);
 						}
 					}
-					activity.HandleCountMealRequests(basicRequestModels);
+					activity.HandleCountBasicServiceRequests(basicRequestModels);
 				}
 			}
 		}
@@ -699,7 +717,7 @@ namespace Hotel.Droid.Activities
 					{
 						holder.ButtonA.Enabled = false;
 						holder.ButtonB.Enabled = false;
-						holder.ErrorImage.Visibility = ViewStates.Gone;
+						holder.ButtonC.Enabled = false;
 						holder.ProgressBarForButtonA.Visibility = ViewStates.Visible;
 						activity.HandleButtonAClick(mealRequestModelItem.Key, mealRequestModelItem.Status);
 					}
@@ -708,9 +726,18 @@ namespace Hotel.Droid.Activities
 					{
 						holder.ButtonA.Enabled = false;
 						holder.ButtonB.Enabled = false;
-						holder.ErrorImage.Visibility = ViewStates.Gone;
+						holder.ButtonC.Enabled = false;
 						holder.ProgressBarForButtonB.Visibility = ViewStates.Visible;
 						activity.HandleButtonBClick(mealRequestModelItem.Key, mealRequestModelItem.Status);
+					}
+					//Button C Clicked
+					else if (senderView.Id == Resource.Id.basic_service_request_monitor_item_button_C)
+					{
+						holder.ButtonA.Enabled = false;
+						holder.ButtonB.Enabled = false;
+						holder.ButtonC.Enabled = false;
+						holder.ProgressBarForButtonC.Visibility = ViewStates.Visible;
+						activity.HandleButtonCClick(mealRequestModelItem.Key);
 					}
 				}
 			}
