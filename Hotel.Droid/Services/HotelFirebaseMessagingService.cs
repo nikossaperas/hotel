@@ -57,7 +57,7 @@ namespace Hotel.Droid.Services
 
 			if (string.IsNullOrEmpty(eventId) || string.IsNullOrEmpty(contentText))
 				return;
-			
+
 			AbstractActivity currentActivity = (this.Application as HotelApplication)?.GetCurrentActivity();
 
 			//Notification Id = 0 is for Partners!
@@ -67,14 +67,14 @@ namespace Hotel.Droid.Services
 
 				if (string.IsNullOrEmpty(isPartner) || !bool.Parse(isPartner))
 					return;
-				
+
 				NotificationCompat.Builder notificationBuilder =
-					new  NotificationCompat.Builder(ApplicationContext, "NotificationsChannel")
+					new NotificationCompat.Builder(ApplicationContext, "NotificationsChannel")
 						.SetSmallIcon(Resource.Drawable.splashilianthoshouseslogo)
 						.SetContentTitle("Client Request")
 						.SetContentText(contentText)
 						.SetAutoCancel(true)
-						.SetVisibility((int) NotificationVisibility.Public)
+						.SetVisibility((int)NotificationVisibility.Public)
 						.SetCategory(Notification.CategoryPromo)
 						.SetShowWhen(false);
 
@@ -109,28 +109,19 @@ namespace Hotel.Droid.Services
 				}
 			}
 			//Other than zero(positive is for events - negative is for other notifications(Welcome/Goodbye/Weather)
-			else if (!string.IsNullOrEmpty(eventId) &&  int.TryParse(eventId, out int eventNotificationId) && eventNotificationId != (int)Enums.NotificationType.RequestedService)
+			else if (!string.IsNullOrEmpty(eventId) && int.TryParse(eventId, out int eventNotificationId) && eventNotificationId != (int)Enums.NotificationType.RequestedService)
 			{
 				string isPartner = SecureStorage.GetAsync("isPartner").Result;
 
 				if ((!string.IsNullOrEmpty(isPartner)) && bool.Parse(isPartner))
 					return;
+				
+				Type notificationActivityType = GetNotificationActivity(eventNotificationId);
+
+				if (notificationActivityType == null)
+					return;
 
 				PendingIntent notificationPendingIntent;
-				
-				Type notificationActivityType = eventNotificationId > 0 ? typeof(EventActivity) : typeof(WeatherNotificationActivity);
-
-				//Will be used when creating the rest notifications
-				//Type notificationActivityType;
-				//if (eventNotificationId > 0)
-				//{
-				//	notificationActivityType = typeof(EventActivity);
-				//}
-				//else if (eventNotificationId == (int) Enums.NotificationType.Weather)
-				//{
-				//	notificationActivityType = typeof(WeatherNotificationActivity);
-				//}
-
 				if (currentActivity != null)
 				{
 					Intent notificationActivityIntent = new Intent(this, notificationActivityType);
@@ -155,10 +146,10 @@ namespace Hotel.Droid.Services
 					// Get the PendingIntent containing the entire back stack
 					notificationPendingIntent = stackBuilder.GetPendingIntent(0, PendingIntentFlags.UpdateCurrent);
 				}
-
+				
 				NotificationCompat.Builder notificationBuilder = new NotificationCompat.Builder(ApplicationContext, "NotificationsChannel")
 					.SetSmallIcon(Resource.Drawable.splashilianthoshouseslogo)
-					.SetContentTitle(eventNotificationId > 0 ? "Event" : "Notification")
+					.SetContentTitle(GetNotificationTitle(eventNotificationId))
 					.SetContentText(contentText)
 					.SetAutoCancel(true)
 					.SetContentIntent(notificationPendingIntent)
@@ -169,13 +160,52 @@ namespace Hotel.Droid.Services
 				//https://developer.android.com/guide/topics/ui/notifiers/notifications
 				//Weather Notifications hav the same Id(-99), so they sit on top to each other
 				//The notification interrupts the user(with sound, vibration, or visual clues) only the first time the notification appears and not for later updates.
-				if (eventNotificationId < 0)
+				if (notificationActivityType == typeof(WeatherNotificationActivity))
 				{
 					notificationBuilder.SetOnlyAlertOnce(true);
 				}
 
 				notificationManager.Notify(eventNotificationId, notificationBuilder.Build());
 			}
+		}
+
+		private string GetNotificationTitle(int eventNotificationId)
+		{
+			string contentTitle = "Notification";
+			
+			if (eventNotificationId > 0)
+			{
+				contentTitle = "Today's Event";
+			}
+			else if (eventNotificationId  == (int)Enums.NotificationType.Weather)
+			{
+				contentTitle = "Beach Suggestion";
+			}
+			else if (eventNotificationId == (int)Enums.NotificationType.RequestedServiceStatusUpdate)
+			{
+				contentTitle = "Requested Service Response";
+			}
+
+			return contentTitle;
+		}
+
+		private Type GetNotificationActivity(int eventNotificationId)
+		{
+			Type notificationActivityType = null;
+			if (eventNotificationId > 0)
+			{
+				notificationActivityType = typeof(EventActivity);
+			}
+			else if (eventNotificationId == (int)Enums.NotificationType.Weather)
+			{
+				notificationActivityType = typeof(WeatherNotificationActivity);
+			}
+			else if (eventNotificationId == (int)Enums.NotificationType.RequestedServiceStatusUpdate)
+			{
+				notificationActivityType = typeof(ServiceRequestNotificationActivity);
+			}
+
+			return notificationActivityType;
 		}
 
 		public override void OnNewToken(string token)
@@ -191,7 +221,7 @@ namespace Hotel.Droid.Services
 
 				//Adding the app center Id as a listening tag - notifications sent without tag will also been received
 				var installationIdTag = AppCenter.GetInstallIdAsync().Result.ToString();
-				var tags = new List<string>() {installationIdTag};
+				var tags = new List<string>() { installationIdTag };
 				var regId = hub.Register(token, tags.ToArray()).RegistrationId;
 				//Successful registration of ID {regID}
 			}

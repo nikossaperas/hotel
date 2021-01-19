@@ -302,12 +302,8 @@
   <string name="Notification">
     Notification
   </string>
-  <string name="BasicServiceStuffNotAvailable">
-    Seems that the hotel staff is not available at this time.Please try again later
-  </string>
-  <string name="BasicServiceRequestCancelOption">
-    passed and the hotel staff is not responding. You can wait a little longer or cancel you request
-  </string>
+  <string name="BasicServiceStuffNotAvailable">\nSeems that the hotel staff is not available at the moment.\nWe can keep your request and notify you upon response or discard it.\n</string>
+  <string name="BasicServiceRequestCancelOption">passed and the hotel staff is not responding.\nWe can keep your request and notify you upon response or discard it.\n</string>
   <string name="Payment">
     Payment
   </string>
@@ -428,4 +424,7 @@
   <string name="requested_services">
     Requested Services
   </string>
+  <string name="Discard">Discard</string>
+  <string name="Keep">Keep</string>
+  <string name="WillBeNotifiedForYourKeepRequest"> will notify you about your request.</string>
 </resources>

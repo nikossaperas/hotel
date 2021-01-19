@@ -60,6 +60,8 @@ namespace Hotel.Droid.Fragments
 		{
 			this.isInDetailsMode = !this.isInDetailsMode;
 
+			DisposeSubscriptions();
+
 			Init();
 
 			this.detailsFab.BackgroundTintList = this.isInDetailsMode ?

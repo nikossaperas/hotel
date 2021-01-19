@@ -18,14 +18,21 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            app:layout_constraintGuide_percent="0.3"/>
+            app:layout_constraintGuide_percent="0.25"/>
 
         <androidx.constraintlayout.widget.Guideline
             android:id="@+id/basic_service_request_monitor_item_vertical_guideline_2"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            app:layout_constraintGuide_percent="0.65"/>
+            app:layout_constraintGuide_percent="0.50"/>
+
+        <androidx.constraintlayout.widget.Guideline
+          android:id="@+id/basic_service_request_monitor_item_vertical_guideline_3"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:orientation="vertical"
+          app:layout_constraintGuide_percent="0.75"/>
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/basic_service_request_monitor_item_image"
@@ -38,12 +45,12 @@
 
         <TextView
             android:id="@+id/basic_service_request_monitor_item_status_textview"
-            android:layout_width="0dp"
-            android:layout_weight="1"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textAlignment="center"
             android:textColor="@color/colorPrimary"
             android:textSize="15sp"
+            tools:text="Status"
             android:fontFamily="@font/laila"
             android:paddingTop="5dp"
             android:paddingBottom="5dp"
@@ -62,6 +69,7 @@
             android:textColor="@color/colorPrimary"
             android:textAlignment="center"
             android:textSize="14sp"
+            tools:text="Request Time"
             android:textStyle="bold"
             android:fontFamily="@font/laila"
             android:layout_margin="7dp"
@@ -75,13 +83,13 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="@color/colorPrimary"
+            tools:text="reservationId"
             android:fontFamily="@font/laila"
             android:layout_margin="7dp"
             android:textSize="14sp"
             android:singleLine="true"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/basic_service_request_monitor_item_request_time_textview"
-            app:layout_constraintBottom_toTopOf="@+id/basic_service_request_monitor_item_scheduletime_textview"
             app:layout_constraintStart_toEndOf="@+id/basic_service_request_monitor_item_vertical_guideline_1"/>
         
         <TextView
@@ -92,38 +100,57 @@
           android:fontFamily="@font/laila"
           android:layout_margin="7dp"
           android:textSize="14sp"
+          tools:text="Data"
           android:singleLine="true"
           app:layout_constraintEnd_toEndOf="parent"
           app:layout_constraintTop_toBottomOf="@+id/basic_service_request_monitor_item_reservationId_textview"
-          app:layout_constraintBottom_toTopOf="@+id/basic_service_request_monitor_item_scheduletime_textview"
           app:layout_constraintStart_toEndOf="@+id/basic_service_request_monitor_item_vertical_guideline_1"/>
-        
 
         <TextView
             android:id="@+id/basic_service_request_monitor_item_scheduletime_textview"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="@color/colorPrimary"
+            tools:text="Scheduled Time"
             android:textSize="14sp"
             android:textAlignment="center"
             android:fontFamily="@font/laila"
             android:layout_margin="5dp"
             android:lines="1"
             android:singleLine="true"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/basic_service_request_monitor_item_action_data_textview"
-            app:layout_constraintBottom_toTopOf="@+id/basic_service_request_monitor_item_button_A"
             app:layout_constraintStart_toEndOf="@+id/basic_service_request_monitor_item_vertical_guideline_1"/>
-
-        <androidx.appcompat.widget.AppCompatImageView
-            android:id="@+id/basic_service_request_monitor_item_error_image"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            app:srcCompat="@drawable/error"
-            android:visibility="gone"
-            app:layout_constraintTop_toBottomOf="@+id/basic_service_request_monitor_item_scheduletime_textview"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/basic_service_request_monitor_item_vertical_guideline_1"           
-            app:layout_constraintEnd_toEndOf="parent"/>
+        
+        <Button
+          android:id="@+id/basic_service_request_monitor_item_button_C"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:text="Ignore"
+          android:background="@drawable/button_background"
+          android:textColor="@android:color/white"
+          android:textSize="15sp"
+          android:padding="5dp"
+          android:layout_margin="5dp"    
+          app:layout_constraintTop_toBottomOf="@+id/basic_service_request_monitor_item_scheduletime_textview"
+          app:layout_constraintStart_toEndOf="@+id/basic_service_request_monitor_item_vertical_guideline_1"
+          app:layout_constraintEnd_toStartOf="@+id/basic_service_request_monitor_item_vertical_guideline_2"
+          app:layout_constraintBottom_toBottomOf="parent"/>
+        
+        <ProgressBar
+          android:id="@+id/basic_service_request_monitor_button_C_progress_bar"
+          style="?android:attr/progressBarStyleSmall"
+          android:layout_width="45dp"
+          android:layout_height="45dp"
+          android:padding="5dp"
+          android:visibility="gone"
+          android:elevation="10dp"
+          app:elevation="10dp"
+          app:layout_constraintBottom_toBottomOf="@+id/basic_service_request_monitor_item_button_C"
+          app:layout_constraintEnd_toEndOf="@+id/basic_service_request_monitor_item_button_C"
+          app:layout_constraintStart_toStartOf="@+id/basic_service_request_monitor_item_button_C"
+          app:layout_constraintTop_toTopOf="@+id/basic_service_request_monitor_item_button_C"/>
 
         <Button
             android:id="@+id/basic_service_request_monitor_item_button_A"
@@ -134,10 +161,10 @@
             android:textColor="@android:color/white"
             android:textSize="15sp"
             android:padding="5dp"
-            android:layout_margin="10dp"    
+            android:layout_margin="5dp"    
             app:layout_constraintTop_toBottomOf="@+id/basic_service_request_monitor_item_scheduletime_textview"
-            app:layout_constraintEnd_toEndOf="@+id/basic_service_request_monitor_item_vertical_guideline_2"
-            app:layout_constraintStart_toEndOf="@+id/basic_service_request_monitor_item_vertical_guideline_1"
+            app:layout_constraintStart_toEndOf="@+id/basic_service_request_monitor_item_vertical_guideline_2"
+            app:layout_constraintEnd_toStartOf="@+id/basic_service_request_monitor_item_vertical_guideline_3"
             app:layout_constraintBottom_toBottomOf="parent"/>
         
         <ProgressBar
@@ -153,8 +180,7 @@
           app:layout_constraintEnd_toEndOf="@+id/basic_service_request_monitor_item_button_A"
           app:layout_constraintStart_toStartOf="@+id/basic_service_request_monitor_item_button_A"
           app:layout_constraintTop_toTopOf="@+id/basic_service_request_monitor_item_button_A"/>
-
-
+        
         <Button
             android:id="@+id/basic_service_request_monitor_item_button_B"
             android:layout_width="0dp"
@@ -164,10 +190,10 @@
             android:textColor="@android:color/white"
             android:textSize="15sp"
             android:padding="5dp"
-            android:layout_margin="10dp"
+            android:layout_margin="5dp"
             app:layout_constraintTop_toBottomOf="@+id/basic_service_request_monitor_item_scheduletime_textview"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/basic_service_request_monitor_item_vertical_guideline_2"
+            app:layout_constraintStart_toEndOf="@+id/basic_service_request_monitor_item_vertical_guideline_3"
             app:layout_constraintBottom_toBottomOf="parent">
         </Button>
         

@@ -94,6 +94,7 @@
     <Compile Include="Activities\EventActivity.cs" />
     <Compile Include="Activities\RoomAmenitiesActivity.cs" />
     <Compile Include="Activities\BasicServicesActivity.cs" />
+    <Compile Include="Activities\ServiceRequestNotificationActivity.cs" />
     <Compile Include="Activities\SettingsActivity.cs" />
     <Compile Include="Activities\SplashActivity.cs" />
     <Compile Include="Activities\StripePaymentActivity.cs" />
@@ -214,6 +215,8 @@
     <AndroidAsset Include="Assets\map_loading.json" />
     <AndroidAsset Include="Assets\transfer_request_loading.json" />
     <GoogleServicesJson Include="google-services.json" />
+    <AndroidAsset Include="Assets\requested_service_declined.json" />
+    <AndroidAsset Include="Assets\requested_service_accepted.json" />
     <None Include="KeystoreFiles\RealTimeHotel.keyInfo" />
     <None Include="KeystoreFiles\RealTimeHotel.keystore" />
     <None Include="Resources\AboutResources.txt" />
@@ -1036,6 +1039,9 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\drawable\ic_menu_island.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\activity_service_request_notification.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.

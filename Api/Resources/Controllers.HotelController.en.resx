@@ -834,4 +834,10 @@ Bedding and towels are provided. There is an excellently equipped large kitchen 
   <data name="NotificationExpired" xml:space="preserve">
     <value>The notification has expired</value>
   </data>
+  <data name="ServiceRequestAcceptedNotificationMessage" xml:space="preserve">
+    <value>Your request has been accepted!</value>
+  </data>
+  <data name="ServiceRequestDeclinedNotificationMessage" xml:space="preserve">
+    <value>Your request has been declined!</value>
+  </data>
 </root>
