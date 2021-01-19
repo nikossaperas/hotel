@@ -327,7 +327,8 @@ namespace Hotel.Droid.Activities
 						{
 							if (updatedItem.Status == Enums.BasicServiceRequestsStatus.Accepted ||
 								updatedItem.Status == Enums.BasicServiceRequestsStatus.Declined ||
-								updatedItem.Status == Enums.BasicServiceRequestsStatus.UserCanceled)
+								updatedItem.Status == Enums.BasicServiceRequestsStatus.UserCanceled ||
+								updatedItem.Status == Enums.BasicServiceRequestsStatus.SystemCanceled)
 							{
 								basicServiceRequestsMonitorAdapter.RemoveModelItem(oldItemIndex);
 								basicServiceRequestsMonitorAdapter.NotifyItemRemoved(oldItemIndex);
@@ -419,6 +420,14 @@ namespace Hotel.Droid.Activities
 					}
 				}
 			}
+		}
+
+		public void HandleButtonCClick(string key)
+		{
+			Enums.BasicServiceRequestsStatus newStatus = Enums.BasicServiceRequestsStatus.SystemCanceled;
+
+			UpdateBasicServiceRequestStatusTask updateStatusTask = new UpdateBasicServiceRequestStatusTask(this, this.serviceName, key, newStatus);
+			updateStatusTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
 		public void HandleButtonClickResponse(string key, bool failed)
@@ -708,7 +717,7 @@ namespace Hotel.Droid.Activities
 					{
 						holder.ButtonA.Enabled = false;
 						holder.ButtonB.Enabled = false;
-						holder.ErrorImage.Visibility = ViewStates.Gone;
+						holder.ButtonC.Enabled = false;
 						holder.ProgressBarForButtonA.Visibility = ViewStates.Visible;
 						activity.HandleButtonAClick(mealRequestModelItem.Key, mealRequestModelItem.Status);
 					}
@@ -717,9 +726,18 @@ namespace Hotel.Droid.Activities
 					{
 						holder.ButtonA.Enabled = false;
 						holder.ButtonB.Enabled = false;
-						holder.ErrorImage.Visibility = ViewStates.Gone;
+						holder.ButtonC.Enabled = false;
 						holder.ProgressBarForButtonB.Visibility = ViewStates.Visible;
 						activity.HandleButtonBClick(mealRequestModelItem.Key, mealRequestModelItem.Status);
+					}
+					//Button C Clicked
+					else if (senderView.Id == Resource.Id.basic_service_request_monitor_item_button_C)
+					{
+						holder.ButtonA.Enabled = false;
+						holder.ButtonB.Enabled = false;
+						holder.ButtonC.Enabled = false;
+						holder.ProgressBarForButtonC.Visibility = ViewStates.Visible;
+						activity.HandleButtonCClick(mealRequestModelItem.Key);
 					}
 				}
 			}

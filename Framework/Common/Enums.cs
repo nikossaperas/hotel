@@ -21,10 +21,12 @@ namespace Framework.Common
 			Keep = 1,//Keep by client
 			[DisplayText(Value = "Uncompleted (Canceled)")]
    			UserCanceled = 2,//Canceled by client
+            [DisplayText(Value = "System Canceled")]
+            SystemCanceled = 3,//Canceled by the system(hotel stuff or reconciliation process)
             [DisplayText(Value = "Declined")] 
-            Declined = 3,//Declined by stuff
+            Declined = 4,//Declined by stuff
 			[DisplayText(Value = "Accepted")]
-			Accepted = 4,//Accepted by stuff 
+			Accepted = 5,//Accepted by stuff 
 		}
 
 		public enum PaymentStatus

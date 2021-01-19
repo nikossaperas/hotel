@@ -170,11 +170,14 @@ namespace Hotel.Droid.Activities
 		public void HandleDetailsClick()
 		{
 			this.isInDetailsMode = !this.isInDetailsMode;
+
+			DisposeSubscriptions();
+			
+			Init();
+
 			this.detailsFab.BackgroundTintList = this.isInDetailsMode ?
 				new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { Android.Graphics.Color.DarkGreen, Android.Graphics.Color.DarkGreen, Android.Graphics.Color.DarkGreen, Android.Graphics.Color.DarkGreen }) :
 				new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor() });
-
-			Init();
 		}
 
 		public void HandleTransferRequestAdded(TransferRequest addedItem)

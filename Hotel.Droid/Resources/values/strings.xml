@@ -426,4 +426,5 @@
   </string>
   <string name="Discard">Discard</string>
   <string name="Keep">Keep</string>
+  <string name="WillBeNotifiedForYourKeepRequest"> will notify you about your request.</string>
 </resources>

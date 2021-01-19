@@ -20,6 +20,8 @@ namespace Hotel.Droid.ViewHolders
 
 		private IDisposable ButtonBClickObservable;
 
+		private IDisposable ButtonCClickObservable;
+
 		public TextView TextViewReservationId { get; private set; }
 		public TextView TextViewActionData { get; private set; }
 		public TextView TextViewRequestTime { get; private set; }
@@ -27,11 +29,12 @@ namespace Hotel.Droid.ViewHolders
 		public TextView TextViewStatus { get; private set; }
 		public Button ButtonA { get; private set; }
 		public Button ButtonB { get; private set; }
-		public AppCompatImageView ErrorImage { get; set; }
+		public Button ButtonC { get; private set; }
 		public ProgressBar ProgressBarForButtonA { get; set; }
 		public ProgressBar ProgressBarForButtonB { get; set; }
+		public ProgressBar ProgressBarForButtonC { get; set; }
 
-		private BasicServiceRequestMonitorItemClickListener mealRequestMonitorItemClickListener;
+		private BasicServiceRequestMonitorItemClickListener basicServiceRequestMonitorItemClickListener;
 
 		public BasicServiceRequestsMonitorItemViewHolder(IntPtr javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
 		{
@@ -45,15 +48,17 @@ namespace Hotel.Droid.ViewHolders
 			ViewImage = itemView.FindViewById<AppCompatImageView>(Resource.Id.basic_service_request_monitor_item_image);
 			ButtonA = itemView.FindViewById<Button>(Resource.Id.basic_service_request_monitor_item_button_A);
 			ButtonB = itemView.FindViewById<Button>(Resource.Id.basic_service_request_monitor_item_button_B);
-			ErrorImage = itemView.FindViewById<AppCompatImageView>(Resource.Id.basic_service_request_monitor_item_error_image);
+			ButtonC = itemView.FindViewById<Button>(Resource.Id.basic_service_request_monitor_item_button_C);
+
 			TextViewActionData = itemView.FindViewById<TextView>(Resource.Id.basic_service_request_monitor_item_action_data_textview);
 			ProgressBarForButtonA = itemView.FindViewById<ProgressBar>(Resource.Id.basic_service_request_monitor_button_A_progress_bar);
 			ProgressBarForButtonB = itemView.FindViewById<ProgressBar>(Resource.Id.basic_service_request_monitor_button_B_progress_bar);
+			ProgressBarForButtonC = itemView.FindViewById<ProgressBar>(Resource.Id.basic_service_request_monitor_button_C_progress_bar);
 		}
 
 		public void SetItemClickListener(BasicServiceRequestMonitorItemClickListener itemClickListener)
 		{
-			this.mealRequestMonitorItemClickListener = itemClickListener;
+			this.basicServiceRequestMonitorItemClickListener = itemClickListener;
 		}
 
 		public void DisposeSubscriptions()
@@ -61,7 +66,8 @@ namespace Hotel.Droid.ViewHolders
 			this.ButtonViewClickObservable?.Dispose();
 			this.ButtonAClickObservable?.Dispose();
 			this.ButtonBClickObservable?.Dispose();
-			this.mealRequestMonitorItemClickListener = null;
+			this.ButtonCClickObservable?.Dispose();
+			this.basicServiceRequestMonitorItemClickListener = null;
 		}
 
 		public void BindSubscriptions()
@@ -85,7 +91,7 @@ namespace Hotel.Droid.ViewHolders
 				.SubscribeOn(TaskPoolScheduler.Default)
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (obj) => {
-					this.mealRequestMonitorItemClickListener?.OnClick(obj.Sender as View, base.ItemView);
+					this.basicServiceRequestMonitorItemClickListener?.OnClick(obj.Sender as View, base.ItemView);
 				});
 
 			this.ButtonBClickObservable = Observable.FromEventPattern(
@@ -96,7 +102,18 @@ namespace Hotel.Droid.ViewHolders
 				.SubscribeOn(TaskPoolScheduler.Default)
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (obj) => {
-					this.mealRequestMonitorItemClickListener?.OnClick(obj.Sender as View, base.ItemView);
+					this.basicServiceRequestMonitorItemClickListener?.OnClick(obj.Sender as View, base.ItemView);
+				});
+
+			this.ButtonCClickObservable = Observable.FromEventPattern(
+					handler => this.ButtonC.Click += handler,
+					handler => this.ButtonC.Click -= handler)
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe(onNext: (obj) => {
+					this.basicServiceRequestMonitorItemClickListener?.OnClick(obj.Sender as View, base.ItemView);
 				});
 		}
 	}

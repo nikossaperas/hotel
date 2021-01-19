@@ -14,6 +14,7 @@ using Dapper;
 using Framework.Helpers;
 using Framework.Models;
 using Microsoft.AspNetCore.Hosting;
+using ProtelService;
 
 namespace Api.Services.MealMenu
 {
@@ -46,7 +47,6 @@ namespace Api.Services.MealMenu
 
 				await UpdateMealMenuToDatabase(newMealMenu);
 
-				// ReSharper disable once AssignmentIsFullyDiscarded
 				_ = Task.Run(async () =>
 				{
 					await UpdateMenuVersionToFirebase(newMealMenu);
@@ -88,7 +88,6 @@ namespace Api.Services.MealMenu
 
 				this.MealMenuCache.Set(newMenu);
 
-				// ReSharper disable once AssignmentIsFullyDiscarded
 				_ = Task.Run(async () =>
 				{
 					await UpdateMenuVersionToFirebase(newMenu);
@@ -138,7 +137,7 @@ namespace Api.Services.MealMenu
 			}
 			catch (Exception ex)
 			{
-				this.Logger.LogError(ex,ex.Message);
+				this.Logger.LogError(ex, ex.Message);
 			}
 			finally
 			{

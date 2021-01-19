@@ -116,26 +116,30 @@ namespace Api.Services.HotelServices
 
 					if (result && ShouldSendNotificationForServiceRequest(newStatus, (int)currentModel.Status))
 					{
-						string message;
-						if (newStatus == (int)Enums.BasicServiceRequestsStatus.Accepted)
+						_ = Task.Run(async () =>
 						{
-							message = this.Localizer["ServiceRequestAcceptedNotificationMessage"];
-						}
-						else if (newStatus == (int)Enums.BasicServiceRequestsStatus.Declined)
-						{
-							message = this.Localizer["ServiceRequestDeclinedNotificationMessage"];
-						}
-						else
-						{
-							throw new InvalidOperationException("");
-						}
+							string message;
+							if (newStatus == (int)Enums.BasicServiceRequestsStatus.Accepted)
+							{
+								message = this.Localizer["ServiceRequestAcceptedNotificationMessage"];
+							}
+							else if (newStatus == (int)Enums.BasicServiceRequestsStatus.Declined)
+							{
+								message = this.Localizer["ServiceRequestDeclinedNotificationMessage"];
+							}
+							else
+							{
+								return;
+							}
 
-						string statusString = newStatus == (int) Enums.BasicServiceRequestsStatus.Accepted ? Enums.BasicServiceRequestsStatus.Accepted.ToString() : Enums.BasicServiceRequestsStatus.Declined.ToString();
-						string data = $"{requestKey}${hotelServiceType}${statusString}";
+							string statusString = newStatus == (int) Enums.BasicServiceRequestsStatus.Accepted ? Enums.BasicServiceRequestsStatus.Accepted.ToString() : Enums.BasicServiceRequestsStatus.Declined.ToString();
+							string data = $"{requestKey}${hotelServiceType}${statusString}";
 
-						string tag = currentModel.InstallationId;
+							string tag = currentModel.InstallationId;
 
-						await this.AzureNotificationsService.SendStatusUpdateServiceRequestNotification(message, data, tag);
+							await this.AzureNotificationsService.SendStatusUpdateServiceRequestNotification(message, data, tag);
+
+						});
 					}
 
 					this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {currentModel.Status} - new status {newStatus} - Success: {result} ");
@@ -492,6 +496,105 @@ namespace Api.Services.HotelServices
 			return false;
 		}
 
+		private bool ShouldUpdateBasicServiceRequest(int newStatus, int currentStatus)
+		{
+			//From Received or Keep to Accepted 
+			if (newStatus == (int)Enums.BasicServiceRequestsStatus.Accepted)
+			{
+				if (currentStatus == (int)Enums.BasicServiceRequestsStatus.Received || currentStatus == (int)Enums.BasicServiceRequestsStatus.Keep)
+				{
+					//Do the update
+					return true;
+				}
+				else
+				{
+					return false;
+				}
+			}
+			//From Received or Keep to Declined
+			else if (newStatus == (int)Enums.BasicServiceRequestsStatus.Declined)
+			{
+				if (currentStatus == (int)Enums.BasicServiceRequestsStatus.Received || currentStatus == (int)Enums.BasicServiceRequestsStatus.Keep)
+				{
+					//Do the update
+					return true;
+				}
+				else
+				{
+					return false;
+				}
+			}
+			//From Received to Keep 
+			else if (newStatus == (int)Enums.BasicServiceRequestsStatus.Keep)
+			{
+				if (currentStatus == (int)Enums.BasicServiceRequestsStatus.Received)
+				{
+					//Do the update
+					return true;
+				}
+				else
+				{
+					return false;
+				}
+			}
+			//Form any Status other than Keep to UserCanceled
+			else if (newStatus == (int)Enums.BasicServiceRequestsStatus.UserCanceled)
+			{
+				//if current Status is Keep/SystemCanceled/UserCanceled, do not update
+				if (currentStatus == (int)Enums.BasicServiceRequestsStatus.Keep || 
+				    currentStatus == (int)Enums.BasicServiceRequestsStatus.SystemCanceled || 
+				    currentStatus == (int)Enums.BasicServiceRequestsStatus.UserCanceled)
+				{
+					return false;
+				}
+				//Any other
+				else
+				{
+					return true;
+				}
+			}
+			//From any Status to System Canceled
+			else if (newStatus == (int)Enums.BasicServiceRequestsStatus.SystemCanceled)
+			{
+				return true;
+			}
+			return false;
+		}
+
+		private bool ShouldSendNotificationForServiceRequest(int newStatus, int currentStatus)
+		{
+			//From Received or Keep to Accepted 
+			if (newStatus == (int)Enums.BasicServiceRequestsStatus.Accepted)
+			{
+				if (currentStatus == (int)Enums.BasicServiceRequestsStatus.Keep)
+				{
+					//Send Notification
+					return true;
+				}
+				else
+				{
+					return false;
+				}
+			}
+			//From Received or Keep to Declined
+			else if (newStatus == (int)Enums.BasicServiceRequestsStatus.Declined)
+			{
+				if (currentStatus == (int)Enums.BasicServiceRequestsStatus.Keep)
+				{
+					//Send Notification
+					return true;
+				}
+				else
+				{
+					return false;
+				}
+			}
+			else
+			{
+				return false;
+			}
+		}
+
 		private string GetJsonPatchForMealRequest(string installationId, int newStatus, string partnerInstallationId)
 		{
 			string jsonUpdatePart;
@@ -579,107 +682,6 @@ namespace Api.Services.HotelServices
 			}
 
 			return jsonUpdatePart;
-		}
-
-		private bool ShouldUpdateBasicServiceRequest(int newStatus, int currentStatus)
-		{
-			//From Received or Keep to Accepted 
-			if (newStatus == (int)Enums.BasicServiceRequestsStatus.Accepted)
-			{
-				if (currentStatus == (int)Enums.BasicServiceRequestsStatus.Received || currentStatus == (int)Enums.BasicServiceRequestsStatus.Keep)
-				{
-					//Do the update
-					return true;
-				}
-				else
-				{
-					return false;
-				}
-			}
-			//From Received or Keep to Declined
-			else if (newStatus == (int)Enums.BasicServiceRequestsStatus.Declined)
-			{
-				if (currentStatus == (int)Enums.BasicServiceRequestsStatus.Received || currentStatus == (int)Enums.BasicServiceRequestsStatus.Keep)
-				{
-					//Do the update
-					return true;
-				}
-				else
-				{
-					return false;
-				}
-			}
-			//From Received to Keep 
-			if (newStatus == (int)Enums.BasicServiceRequestsStatus.Keep)
-			{
-				if (currentStatus == (int)Enums.BasicServiceRequestsStatus.Received)
-				{
-					//Do the update
-					return true;
-				}
-				else
-				{
-					return false;
-				}
-			}
-			//Form any Status other than Keep to UserCanceled
-			else if (newStatus == (int)Enums.BasicServiceRequestsStatus.UserCanceled)
-			{
-				//if current Status is Keep, do not update
-				if (currentStatus == (int)Enums.BasicServiceRequestsStatus.Keep)
-				{
-					return false;
-				}
-				//Any other than Keep
-				else
-				{
-					if (currentStatus != (int)Enums.BasicServiceRequestsStatus.UserCanceled)
-					{
-						//Do the update
-						return true;
-					}
-					else
-					{
-						return false;
-					}
-				}
-
-			}
-			return false;
-		}
-
-		private bool ShouldSendNotificationForServiceRequest(int newStatus, int currentStatus)
-		{
-			//From Received or Keep to Accepted 
-			if (newStatus == (int)Enums.BasicServiceRequestsStatus.Accepted)
-			{
-				if (currentStatus == (int)Enums.BasicServiceRequestsStatus.Keep)
-				{
-					//Send Notification
-					return true;
-				}
-				else
-				{
-					return false;
-				}
-			}
-			//From Received or Keep to Declined
-			else if (newStatus == (int)Enums.BasicServiceRequestsStatus.Declined)
-			{
-				if (currentStatus == (int)Enums.BasicServiceRequestsStatus.Keep)
-				{
-					//Send Notification
-					return true;
-				}
-				else
-				{
-					return false;
-				}
-			}
-			else
-			{
-				return false;
-			}
 		}
 	}
 }

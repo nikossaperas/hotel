@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Net.Http;
 using System.Reactive.Linq;
 using System.Reactive.Subjects;
 using System.Threading.Tasks;
@@ -12,6 +13,7 @@ using Firebase.Database;
 using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
+using Google.Android.Material.Snackbar;
 using Hotel.Droid.CustomViews;
 using Hotel.Droid.Factories;
 using Hotel.Droid.Helpers;
@@ -347,6 +349,8 @@ namespace Hotel.Droid.Activities
 			this.firebaseServiceRequestTask?.Cancel(true);
 			this.firebaseServiceRequestTask = null;
 
+			this.serviceRequestDialog?.Dismiss();
+
 			DisposeServiceRequestSubscriptions();
 			DisposeFirebaseSubscriptions();
 		}
@@ -405,7 +409,7 @@ namespace Hotel.Droid.Activities
 
 			this.serviceRequestModel.Status = serviceModel.Status;
 
-			if (serviceRequestModel.Status == Enums.BasicServiceRequestsStatus.Received)
+			if (this.serviceRequestModel.Status == Enums.BasicServiceRequestsStatus.Received || this.serviceRequestModel.Status == Enums.BasicServiceRequestsStatus.SystemCanceled)
 			{
 
 			}
@@ -431,7 +435,18 @@ namespace Hotel.Droid.Activities
 				//Update the status of the service request to Keep
 				if (!string.IsNullOrEmpty(this.serviceRequestModel.Key))
 				{
-					UpdateServiceStatus(this.serviceRequestModel.Key, this.ServiceRequest, Enums.BasicServiceRequestsStatus.Keep);
+					Task.Run(async () =>
+					{
+						bool success = await UpdateServiceStatusAsync(this.serviceRequestModel.Key, this.ServiceRequest, Enums.BasicServiceRequestsStatus.Keep);
+						if (success)
+						{
+							MainThread.BeginInvokeOnMainThread(() =>
+							{
+								//Show Snack Bar
+								UIHelper.ShowSnackBar(this,Constants.HotelName + this.GetString(Resource.String.WillBeNotifiedForYourKeepRequest),Snackbar.LengthLong,this.ParentView);
+							});
+						}
+					});
 				}
 
 				this.serviceRequestNoPartnerResponseElapsedTime = default(int);
@@ -475,6 +490,31 @@ namespace Hotel.Droid.Activities
 			if (!string.IsNullOrEmpty(this.serviceRequestModel?.Key))
 			{
 				UpdateServiceStatus(this.serviceRequestModel.Key, this.ServiceRequest, Enums.BasicServiceRequestsStatus.UserCanceled);
+			}
+		}
+
+		private async Task<bool> UpdateServiceStatusAsync(string serviceKey, string serviceName, Enums.BasicServiceRequestsStatus newStatus)
+		{
+			try
+			{
+				string url = Urls.GetBasicServiceStatusUpdateUrl(Utils.GetServiceType(serviceName), serviceKey, ((int)newStatus).ToString());
+				
+				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+
+				string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+				httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+
+				string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+				httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
+
+				HttpResponseMessage response = await httpClient.GetAsync(url);
+
+				return response.IsSuccessStatusCode;
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+				return false;
 			}
 		}
 
