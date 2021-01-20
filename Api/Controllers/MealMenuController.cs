@@ -4,6 +4,8 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Threading.Tasks;
+using Api.Filters;
+using Framework.Common;
 
 namespace Api.Controllers
 {
@@ -32,6 +34,7 @@ namespace Api.Controllers
 
 		[HttpPost]
 		[Route("PostMealMenu")]
+		[Authorize(new []{Enums.Role.Chef,Enums.Role.PartnersAdministrator})]
 		public async Task<IActionResult> Post([FromBody] MealMenu mealMenu)
 		{
 			try
@@ -47,7 +50,8 @@ namespace Api.Controllers
 		}
 
 		[HttpPost]
-		[Route("AddMealMenuItem")]		
+		[Route("AddMealMenuItem")]
+		[Authorize(new []{Enums.Role.Chef,Enums.Role.PartnersAdministrator})]
 		public async Task<IActionResult> AddMealMenuItem([FromBody] MealMenuItemModel newMenuItem)
 		{
 			try

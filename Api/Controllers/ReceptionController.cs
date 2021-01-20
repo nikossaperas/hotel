@@ -22,7 +22,7 @@ namespace Api.Controllers
 
 		[HttpGet]
 		[Route("LogIn")]
-		[RequireHttps]
+		[RequireHttps] 
 		public IActionResult LogIn()
 		{
 			return View();

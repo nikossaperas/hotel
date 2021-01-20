@@ -56,8 +56,7 @@ namespace Framework.Helpers
 
 		public static string GetSendBasicServiceRequestToPartnerUrl(string serviceType,string key)
         {
-			//TODO:Implement this method on the Web api!
-			return $"https://{Constants.ApplicationDomain}/Notifications/SendBasicServiceRequestToPartners/{serviceType}/{key}";
+	        return $"https://{Constants.ApplicationDomain}/Notifications/SendBasicServiceRequestToPartners/{serviceType}/{key}";
 		}
 
 		public static string GetMapsRoutePointsUrl(string lat1,string lon1,string lat2,string lon2)

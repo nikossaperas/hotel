@@ -51,7 +51,7 @@ namespace Api.Controllers
 
 		[Route("SendTransferRequestNotificationToPartners/{key}")]
 		[HttpGet]
-		//[RequireHttps]
+		[RequireHttps]
 		[Authorize(Enums.Role.MobileClient)]
 		public async Task<IActionResult> SendTransferRequestNotificationToPartners(string key)
 		{
@@ -72,13 +72,66 @@ namespace Api.Controllers
 
 		[Route("SendMealRequestNotificationToPartners/{key}")]
 		[HttpGet]
-		//[RequireHttps]
+		[RequireHttps]
 		[Authorize(Enums.Role.MobileClient)]
 		public async Task<IActionResult> SendMealRequestNotificationToPartners(string key)
 		{
 			try
 			{
 				await this.PartnerService.SendServiceRequestNotification<MealRequest>(key);
+				return Ok();
+			}
+			catch (UnauthorizedAccessException)
+			{
+				return StatusCode(StatusCodes.Status401Unauthorized);
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+
+		[Route("SendBasicServiceRequestToPartners/{serviceType}/{key}")]
+		[HttpGet]
+		[RequireHttps]
+		[Authorize(Enums.Role.MobileClient)]
+		public async Task<IActionResult> SendBasicServiceRequestToPartners(string serviceType, string key)
+		{
+			try
+			{
+				switch (serviceType)
+				{
+					case nameof(AmenitiesRequest):
+						{
+							await this.PartnerService.SendServiceRequestNotification<AmenitiesRequest>(key);
+							break;
+						}
+					case nameof(DoNotDisturbRequest):
+						{
+							await this.PartnerService.SendServiceRequestNotification<DoNotDisturbRequest>(key);
+							break;
+						}
+					case nameof(EarlyCheckInRequest):
+						{
+							await this.PartnerService.SendServiceRequestNotification<EarlyCheckInRequest>(key);
+							break;
+						}
+					case nameof(LateCheckOutRequest):
+						{
+							await this.PartnerService.SendServiceRequestNotification<LateCheckOutRequest>(key);
+							break;
+						}
+					case nameof(BaggageRequest):
+						{
+							await this.PartnerService.SendServiceRequestNotification<BaggageRequest>(key);
+							break;
+						}
+					default:
+						{
+							throw new InvalidOperationException();
+						}
+				}
+
 				return Ok();
 			}
 			catch (UnauthorizedAccessException)
