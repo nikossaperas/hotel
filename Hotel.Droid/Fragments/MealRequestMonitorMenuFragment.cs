@@ -316,6 +316,9 @@ namespace Hotel.Droid.Fragments
 				{
 					string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
 					httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+
+					string partnerToken = await SecureStorage.GetAsync("PartnerToken");
+					httpClient.DefaultRequestHeaders.Add("PartnerToken", partnerToken);
 				};
 				addTokensToHeader().Wait();
 

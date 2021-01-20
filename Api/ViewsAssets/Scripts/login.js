@@ -1,8 +1,7 @@
 $(document).ready(function () {
 
 	Cookies.remove("LogInId");
-	Cookies.remove("PartnerToken");
-
+	
 	$("#LogInForm").on("submit", function (event) { event.preventDefault() });
 
 	$("#LoginBtn").click(function () {
@@ -42,7 +41,8 @@ function LogIn() {
 				$('#LoginBtnLoading').hide();
 				return;
 			} else {
-				window.location = "/Reservations/New/" + resultJsonObject.LogInId;
+				Cookies.set("LogInId",resultJsonObject.LogInId,{ secure: true, expires: 1 });//Change this on debug
+				window.location = "/Reservations/New";
 			}
 		},
 		error: function (error) {

@@ -6,13 +6,15 @@ using Microsoft.Extensions.Options;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
+using Api.Interfaces;
 using Framework.Common;
+using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Logging;
 
 namespace Api.Filters
 {
 	public class AuthorizeAttribute : TypeFilterAttribute
-	{	
+	{
 		public AuthorizeAttribute(Enums.Role role) : base(typeof(AuthorizeActionFilter))
 		{
 			Arguments = new object[] { role };
@@ -27,21 +29,24 @@ namespace Api.Filters
 	public class AuthorizeActionFilter : IAuthorizationFilter
 	{
 		private ILogger<AuthorizeActionFilter> Logger { get; set; }
+		private IIdentityService IdentityService { get; set; }
 
 		private Enums.Role[] Roles { get; set; }
 
 		private ApiConfiguration ApiConfiguration { get; set; }
 
-		public AuthorizeActionFilter(IOptionsSnapshot<ApiConfiguration> apiConfiguration, Enums.Role role, ILogger<AuthorizeActionFilter> logger)
+		public AuthorizeActionFilter(IOptionsSnapshot<ApiConfiguration> apiConfiguration, IIdentityService identityService, Enums.Role role, ILogger<AuthorizeActionFilter> logger)
 		{
 			ApiConfiguration = apiConfiguration.Value;
-			Roles = new []{role};
+			IdentityService = identityService;
+			Roles = new[] { role };
 			Logger = logger;
 		}
 
-		public AuthorizeActionFilter(IOptionsSnapshot<ApiConfiguration> apiConfiguration, Enums.Role[] roles, ILogger<AuthorizeActionFilter> logger)
+		public AuthorizeActionFilter(IOptionsSnapshot<ApiConfiguration> apiConfiguration, IIdentityService identityService, Enums.Role[] roles, ILogger<AuthorizeActionFilter> logger)
 		{
 			ApiConfiguration = apiConfiguration.Value;
+			IdentityService = identityService;
 			Roles = roles;
 			Logger = logger;
 		}
@@ -55,7 +60,7 @@ namespace Api.Filters
 					context.Result = new UnauthorizedResult();
 					return;
 				}
-				
+
 				Dictionary<string, string> headerDictionary = context.HttpContext.Request.Headers.ToDictionary(keyValuePair => keyValuePair.Key, keyValuePair => keyValuePair.Value.ToString());
 
 				//if Authorization Attribute is used for a Mobile Client check for correct ServerAPI token 
@@ -72,6 +77,37 @@ namespace Api.Filters
 				{
 					string apiToken = headerDictionary["ApiToken"];
 					if (string.IsNullOrEmpty(apiToken) || apiToken != ApiConfiguration.Settings.ApiSettings.AdministrationToken)
+					{
+						context.Result = new UnauthorizedResult();
+					}
+				}
+				else if (this.Roles.Length == 1 && this.Roles.FirstOrDefault() == Enums.Role.PartnersAdministrator)
+				{
+					//Partner Administrator from Web
+					if (context.HttpContext.Request.Cookies.ContainsKey("LogInId"))
+					{
+						string loginId = context.HttpContext.Request.Cookies["LogInId"];
+						if (string.IsNullOrEmpty(loginId))
+							context.Result = new UnauthorizedResult();
+
+						bool isLoggedIn = IdentityService.VerifyLogIn(loginId);
+						if (!isLoggedIn)
+						{
+							context.Result = new RedirectToRouteResult(
+								new RouteValueDictionary(new { controller = "Reception", action = "LogIn" })
+							);
+						}
+					}
+					//Partner Administrator from Mobile 
+					else if (headerDictionary.ContainsKey("PartnerToken"))
+					{
+						string partnerToken = headerDictionary["PartnerToken"];
+						if (string.IsNullOrEmpty(partnerToken) || WebUtility.UrlDecode(partnerToken) != ApiConfiguration.Settings.ApiSettings.PartnerToken)
+						{
+							context.Result = new UnauthorizedResult();
+						}
+					}
+					else
 					{
 						context.Result = new UnauthorizedResult();
 					}

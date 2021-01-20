@@ -110,7 +110,6 @@ namespace Api.Services.Partners
 					if (partnerInstallationId == null)
 						continue;
 
-
 					string message;
 
 					if (typeof(T) == typeof(TransferRequest))
@@ -123,7 +122,7 @@ namespace Api.Services.Partners
 					}
 					else
 					{
-						throw new InvalidOperationException("Unsupported Service for notification");
+						message = "You have a new service request!";
 					}
 					
 					await this.AzureNotificationService.SendNewServiceRequestNotification(message,partnerInstallationId.InstallationId);
