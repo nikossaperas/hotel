@@ -63,6 +63,7 @@ namespace Hotel.iOS
                 .Into(this.MenuItemUIImageView);
 
             this.MenuItemTitleUILabel.Text = MealMenuItemModel.Title;
+            this.MenuItemDescriptionUILabel.AdjustsFontForContentSizeCategory = true;
             this.MenuItemDescriptionUILabel.Text = MealMenuItemModel.LongDescription;
             this.MenuItemSubtotalUILabel.Text = $"1 x {UIHelpers.GetDecimalStringFormatted(MealMenuItemModel.Price)} €";
             this.MenuItemTotalUILabel.Text = $"Total: {UIHelpers.GetDecimalStringFormatted(MealMenuItemModel.Price)} €";                     
