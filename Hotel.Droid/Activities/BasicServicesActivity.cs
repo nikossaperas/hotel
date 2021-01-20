@@ -443,7 +443,7 @@ namespace Hotel.Droid.Activities
 							MainThread.BeginInvokeOnMainThread(() =>
 							{
 								//Show Snack Bar
-								UIHelper.ShowSnackBar(this,Constants.HotelName + this.GetString(Resource.String.WillBeNotifiedForYourKeepRequest),Snackbar.LengthLong,this.ParentView);
+								UIHelper.ShowSnackBar(this,$"{Constants.HotelName} {this.GetString(Resource.String.WillBeNotifiedForYourKeepRequest)}" ,Snackbar.LengthLong,this.ParentView);
 							});
 						}
 					});
