@@ -103,7 +103,7 @@ namespace Api.Services.HotelServices
 							}
 						default:
 							{
-								throw new InvalidOperationException();
+								throw new InvalidOperationException("Invalid Hotel Service Type Name");
 							}
 					}
 

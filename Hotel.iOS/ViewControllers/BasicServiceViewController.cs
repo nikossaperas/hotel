@@ -14,6 +14,8 @@ using Framework.Common;
 using Framework.Models;
 using Hotel.iOS.Factories;
 using Framework.Helpers;
+using Microsoft.AppCenter.Analytics;
+using System.Collections.Generic;
 
 namespace Hotel.iOS.ViewControllers
 {
@@ -77,9 +79,9 @@ namespace Hotel.iOS.ViewControllers
 
         public override void ViewWillDisappear(bool animated)
         {
-            base.ViewWillDisappear(animated);
             CancelCurrentServiceRequest();
             DisposeSubscriptions();
+            base.ViewWillDisappear(animated);            
         }
 
         public override void BindSubscriptions()
@@ -444,8 +446,8 @@ namespace Hotel.iOS.ViewControllers
 
         public override void DeActivated()
         {
+            CancelBasicServiceRequestOnBackground();
             DisposeSubscriptions();
-            CancelCurrentServiceRequestOnBackground();
             base.DeActivated();
         }
 
@@ -457,35 +459,40 @@ namespace Hotel.iOS.ViewControllers
             }            
         }
 
-        private void CancelCurrentServiceRequestOnBackground()
+        private void CancelBasicServiceRequestOnBackground()
         {
-            nint taskID = UIApplication.SharedApplication.BeginBackgroundTask(() => { });
-
-            new Task(() => {
-
-                try
+            try
+            {
+                Task.Run(async () =>
                 {
-                    ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler(async (token, error) => {
-                        var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
-                        var firebaseUserToken = token;
+                    var iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelMealServiceRequest", ExpirationHandler);
 
-                        var headers = new System.Collections.Generic.Dictionary<string, string>();
-                        headers.Add("ServerAPIToken", serverAPIToken);
-                        headers.Add("FirebaseUserToken", firebaseUserToken);
+                    string firebaseUserToken = string.Empty;
+                    ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler((token, error) => { firebaseUserToken = token; }));
 
-                        string updateBasicServiceStatusURL = Urls.GetBasicServiceStatusUpdateUrl(Utils.GetServiceType(this.ServiceRequest), this.BasicServiceRequest.Key, ((int)Enums.BasicServiceRequestsStatus.UserCanceled).ToString(), "NaN");
+                    var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
 
-                        await iOSUtils.GetJson(updateBasicServiceStatusURL, CancellationToken.None, headers);
+                    var headers = new Dictionary<string, string>();
+                    headers.Add("ServerAPIToken", serverAPIToken);
+                    headers.Add("FirebaseUserToken", firebaseUserToken);
 
-                    }));
-                }
-                catch (Exception ex)
-                {
-                    Crashes.TrackError(ex);
-                }
+                    string updateMealRequestStatusURL = Urls.GetBasicServiceStatusUpdateUrl(Utils.GetServiceType(this.ServiceRequest),this.BasicServiceRequest.Key, ((int)Enums.BasicServiceRequestsStatus.UserCanceled).ToString(), "NaN");
 
-                UIApplication.SharedApplication.EndBackgroundTask(taskID);
-            }).Start();
+                    await Helpers.iOSUtils.GetJson(updateMealRequestStatusURL, CancellationToken.None, headers);
+
+
+                    UIApplication.SharedApplication.EndBackgroundTask(iOSTaskId);
+                });
+            }
+            catch (Exception ex)
+            {
+                Crashes.TrackError(ex);
+            }
+        }
+
+        private void ExpirationHandler()
+        {
+            Analytics.TrackEvent("Canceling Basic Service Request on background expired");
         }
 
         public void ServiceRequestButtonStopLoading()

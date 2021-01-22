@@ -33,7 +33,7 @@ namespace Hotel.iOS.Helpers
 
                     cancellationToken.ThrowIfCancellationRequested();
 
-                    using (var response = await client.GetAsync(url, cancellationToken))
+                    using (var response = await client.GetAsync(url,cancellationToken))
                     {
                         jsonStringResult = await response.Content.ReadAsStringAsync().WithCancellation(cancellationToken);
                     }
