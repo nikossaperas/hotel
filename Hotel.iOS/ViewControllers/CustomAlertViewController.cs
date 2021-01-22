@@ -68,7 +68,7 @@ namespace Hotel.iOS
                 .ObserveOn(SynchronizationContext.Current)
                 .Subscribe(onNext: (obj) =>
                 {
-                    this.ClickListener?.OnClick();
+                    this.ClickListener?.OnClick("DISCARD");
                     this.DismissViewController(true, null);
                 });
 
@@ -81,7 +81,8 @@ namespace Hotel.iOS
                 .SubscribeOn(TaskPoolScheduler.Default)
                 .ObserveOn(SynchronizationContext.Current)
                 .Subscribe(onNext: (obj) =>
-                {                    
+                {
+                    this.ClickListener?.OnClick("KEEP");
                     this.DismissViewController(true, null);
                 });
         }
@@ -188,9 +189,30 @@ namespace Hotel.iOS
             this.ClickListener = listener;
         }
 
+        public void SetNegativeButtonText(string buttonText)
+        {
+            if (string.IsNullOrEmpty(buttonText))
+            {
+                this.CustomAlertUIButtonNegative.Hidden = true;
+            }
+            else
+            {
+                this.CustomAlertUIButtonNegative.Hidden = false;
+                this.CustomAlertUIButtonNegative.SetTitle(buttonText, UIControlState.Normal);
+            }
+        }
+
         public void SetPositiveButtonText(string buttonText)
         {
-            this.CustomAlertUIBottonPositive.SetTitle(buttonText, UIControlState.Normal);
+            if (string.IsNullOrEmpty(buttonText))
+            {
+                this.CustomAlertUIBottonPositive.Hidden = true;
+            }
+            else
+            {
+                this.CustomAlertUIBottonPositive.Hidden = false;
+                this.CustomAlertUIBottonPositive.SetTitle(buttonText, UIControlState.Normal);
+            }            
         }
 
         protected override void Dispose(bool disposing)
