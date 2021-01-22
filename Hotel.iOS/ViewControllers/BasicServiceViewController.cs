@@ -232,6 +232,10 @@ namespace Hotel.iOS.ViewControllers
                 {
 
                 }
+                else if (basicServiceRequest.Status == Enums.BasicServiceRequestsStatus.SystemCanceled)
+                {
+
+                }
                 else
                 {
                     ServiceRequestButtonStopLoading();
