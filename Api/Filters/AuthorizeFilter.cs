@@ -61,24 +61,38 @@ namespace Api.Filters
 					return;
 				}
 
-				Dictionary<string, string> headerDictionary = context.HttpContext.Request.Headers.ToDictionary(keyValuePair => keyValuePair.Key, keyValuePair => keyValuePair.Value.ToString());
+				Dictionary<string, string> headerDictionary = context.HttpContext.Request.Headers.ToDictionary(keyValuePair => keyValuePair.Key, keyValuePair => keyValuePair.Value.ToString(), StringComparer.InvariantCultureIgnoreCase);
 
 				//if Authorization Attribute is used for a Mobile Client check for correct ServerAPI token 
 				if (this.Roles.Length == 1 && this.Roles.FirstOrDefault() == Enums.Role.MobileClient)
 				{
-					string apiToken = headerDictionary["ServerAPIToken"];
-					if (string.IsNullOrEmpty(apiToken) || apiToken != ApiConfiguration.Settings.ApiSettings.ServerApiToken)
+					if (!headerDictionary.ContainsKey("ServerAPIToken"))
 					{
 						context.Result = new UnauthorizedResult();
+					}
+					else
+					{
+						string apiToken = headerDictionary["ServerAPIToken"];
+						if (string.IsNullOrEmpty(apiToken) || apiToken != ApiConfiguration.Settings.ApiSettings.ServerApiToken)
+						{
+							context.Result = new UnauthorizedResult();
+						}
 					}
 				}
 				//if Authorization Attribute is used for the Administration role, check for correct Administrator token
 				else if (this.Roles.Length == 1 && this.Roles.FirstOrDefault() == Enums.Role.Administrator)
 				{
-					string apiToken = headerDictionary["ApiToken"];
-					if (string.IsNullOrEmpty(apiToken) || apiToken != ApiConfiguration.Settings.ApiSettings.AdministrationToken)
+					if (!headerDictionary.ContainsKey("ApiToken"))
 					{
 						context.Result = new UnauthorizedResult();
+					}
+					else
+					{
+						string apiToken = headerDictionary["ApiToken"];
+						if (string.IsNullOrEmpty(apiToken) || apiToken != ApiConfiguration.Settings.ApiSettings.AdministrationToken)
+						{
+							context.Result = new UnauthorizedResult();
+						}
 					}
 				}
 				else if (this.Roles.Length == 1 && this.Roles.FirstOrDefault() == Enums.Role.PartnersAdministrator)
@@ -115,10 +129,17 @@ namespace Api.Filters
 				//if this.Roles is any subset of Chef/Driver/PartnersAdministrator, check for correct Partner token
 				else if (!this.Roles.Except(new List<Enums.Role> { Enums.Role.Chef, Enums.Role.Driver, Enums.Role.PartnersAdministrator }).Any())
 				{
-					string partnerToken = headerDictionary["PartnerToken"];
-					if (string.IsNullOrEmpty(partnerToken) || WebUtility.UrlDecode(partnerToken) != ApiConfiguration.Settings.ApiSettings.PartnerToken)
+					if (!headerDictionary.ContainsKey("PartnerToken"))
 					{
 						context.Result = new UnauthorizedResult();
+					}
+					else
+					{
+						string partnerToken = headerDictionary["PartnerToken"];
+						if (string.IsNullOrEmpty(partnerToken) || WebUtility.UrlDecode(partnerToken) != ApiConfiguration.Settings.ApiSettings.PartnerToken)
+						{
+							context.Result = new UnauthorizedResult();
+						}
 					}
 				}
 				else
