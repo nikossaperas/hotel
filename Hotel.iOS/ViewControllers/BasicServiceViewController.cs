@@ -5,7 +5,6 @@ using System.Reactive.Subjects;
 using System.Threading;
 using System.Threading.Tasks;
 using Firebase.Database;
-using Foundation;
 using Hotel.iOS.Helpers;
 using Microsoft.AppCenter.Crashes;
 using UIKit;
@@ -446,42 +445,47 @@ namespace Hotel.iOS.ViewControllers
         public override void DeActivated()
         {
             DisposeSubscriptions();
-            CancelCurrentServiceRequest();
+            CancelCurrentServiceRequestOnBackground();
             base.DeActivated();
         }
 
         private void CancelCurrentServiceRequest()
         {
             if(this.BasicServiceRequest!=null && this.BasicServiceRequest.Key!=null && this.BasicServiceRequest.Status == Enums.BasicServiceRequestsStatus.Received)
-            {           
-                     nint taskID = UIApplication.SharedApplication.BeginBackgroundTask(() => { });
-
-                     new Task(() => {
-
-                         try
-                         {
-                             ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler(async (token, error) => {
-                                 var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
-                                 var firebaseUserToken = token;
-
-                                 var headers = new System.Collections.Generic.Dictionary<string, string>();
-                                 headers.Add("ServerAPIToken", serverAPIToken);
-                                 headers.Add("FirebaseUserToken", firebaseUserToken);
-
-                                 string updateBasicServiceStatusURL = Urls.GetBasicServiceStatusUpdateUrl(Utils.GetServiceType(this.ServiceRequest), this.BasicServiceRequest.Key, ((int)Enums.BasicServiceRequestsStatus.UserCanceled).ToString(), "NaN");
-
-                                 await iOSUtils.GetJson(updateBasicServiceStatusURL, CancellationToken.None, headers);
-
-                             }));
-                         }
-                         catch(Exception ex)
-                         {
-                             Crashes.TrackError(ex);
-                         }                            
-
-                      UIApplication.SharedApplication.EndBackgroundTask(taskID);
-                    }).Start(); 
+            {
+                UpdateBasicServiceRequestStatus(Enums.BasicServiceRequestsStatus.UserCanceled);
             }            
+        }
+
+        private void CancelCurrentServiceRequestOnBackground()
+        {
+            nint taskID = UIApplication.SharedApplication.BeginBackgroundTask(() => { });
+
+            new Task(() => {
+
+                try
+                {
+                    ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler(async (token, error) => {
+                        var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+                        var firebaseUserToken = token;
+
+                        var headers = new System.Collections.Generic.Dictionary<string, string>();
+                        headers.Add("ServerAPIToken", serverAPIToken);
+                        headers.Add("FirebaseUserToken", firebaseUserToken);
+
+                        string updateBasicServiceStatusURL = Urls.GetBasicServiceStatusUpdateUrl(Utils.GetServiceType(this.ServiceRequest), this.BasicServiceRequest.Key, ((int)Enums.BasicServiceRequestsStatus.UserCanceled).ToString(), "NaN");
+
+                        await iOSUtils.GetJson(updateBasicServiceStatusURL, CancellationToken.None, headers);
+
+                    }));
+                }
+                catch (Exception ex)
+                {
+                    Crashes.TrackError(ex);
+                }
+
+                UIApplication.SharedApplication.EndBackgroundTask(taskID);
+            }).Start();
         }
 
         public void ServiceRequestButtonStopLoading()
@@ -494,6 +498,27 @@ namespace Hotel.iOS.ViewControllers
         {
             this.ServiceActivityIndicator.StartAnimating();
             this.ServiceActivityIndicator.Hidden = false;
+        }
+
+        private void UpdateBasicServiceRequestStatus(Enums.BasicServiceRequestsStatus newStatus)
+        {
+            ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler((token, error) => {
+
+                Task.Run(async () =>
+                {
+                    var firebaseUserToken = token;
+                    var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+
+                    var headers = new System.Collections.Generic.Dictionary<string, string>();
+                    headers.Add("ServerAPIToken", serverAPIToken);
+                    headers.Add("FirebaseUserToken", firebaseUserToken);
+
+                    string updateBasicServiceStatusURL = Urls.GetBasicServiceStatusUpdateUrl(Utils.GetServiceType(this.ServiceRequest), this.BasicServiceRequest.Key, ((int)newStatus).ToString(), "NaN");
+
+                    await Helpers.iOSUtils.GetJson(updateBasicServiceStatusURL, CancellationToken.None, headers);
+                });
+
+            }));
         }
 
         public void HandleServiceRequestDialogSelection(Enums.BasicServiceRequestsStatus action)
@@ -512,21 +537,7 @@ namespace Hotel.iOS.ViewControllers
                     DisposeFirebaseSubscriptions();
 
                     //Update the status of the service request to canceled
-                    Task.Run(() =>
-                    {
-                        if (!string.IsNullOrEmpty(this.BasicServiceRequest.Key))
-                        {
-                            var installationId = (UIApplication.SharedApplication.Delegate as AppDelegate)?.InstallationId;
-
-                            var itemRef = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl(this.ServiceRequest)).GetChild(this.BasicServiceRequest.Key);
-
-                            var updateData = new NSMutableDictionary();
-                            updateData.Add(new NSString("Status"), new NSNumber((int)action));
-                            updateData.Add(new NSString("InstallationId_Status"), new NSString($"{installationId}_{(int)action}"));
-
-                            itemRef.UpdateChildValues(updateData);
-                        }
-                    });
+                    UpdateBasicServiceRequestStatus(Enums.BasicServiceRequestsStatus.UserCanceled);
 
                     this.ServiceRequestNoPartnerResponseEllapsedTime = default(int);
 
