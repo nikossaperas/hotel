@@ -128,6 +128,11 @@
                                         <state key="normal" title="Positive">
                                             <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         </state>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute keyPath="layer.cornerRadius" type="number">
+                                                <real key="value" value="4"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
                                     </button>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SYZ-8O-hgg" userLabel="Custom AlertUI Button Negative">
                                         <rect key="frame" x="44.5" y="169.5" width="88" height="44"/>
@@ -136,7 +141,7 @@
                                             <constraint firstAttribute="height" constant="44" id="2ta-Hc-5uc"/>
                                             <constraint firstAttribute="width" constant="88" id="BWQ-Hc-661"/>
                                         </constraints>
-                                        <fontDescription key="fontDescription" name="Laila-SemiBold" family="Laila SemiBold" pointSize="17"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                         <state key="normal" title="Negative">
                                             <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         </state>
@@ -4912,8 +4917,5 @@
         <image name="ThingsToDo" width="32" height="32"/>
         <image name="TransferRequest" width="409.6" height="409.6"/>
         <image name="Transportation" width="556.6667" height="371.3333"/>
-        <systemColor name="systemGreenColor">
-            <color red="0.20392156862745098" green="0.7803921568627451" blue="0.34901960784313724" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </systemColor>
     </resources>
 </document>
