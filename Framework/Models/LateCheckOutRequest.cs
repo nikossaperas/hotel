@@ -1,5 +1,9 @@
-﻿namespace Framework.Models
+﻿using Framework.Common;
+using Framework.Models.Attributes;
+
+namespace Framework.Models
 {
+	[ServiceRequestRoleHandler(new[] { Enums.Role.PartnersAdministrator })]
 	public class LateCheckOutRequest : BasicServiceRequest
 	{
 		public LateCheckOutRequest()

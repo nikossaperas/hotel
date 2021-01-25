@@ -4,8 +4,8 @@ using Framework.Models.Attributes;
 using Newtonsoft.Json.Linq;
 
 namespace Framework.Models
-{
-	[ServiceRequestRoleHandler(Enums.Role.Driver)]
+{	
+	[ServiceRequestRoleHandler(new[] { Enums.Role.PartnersAdministrator,Enums.Role.Driver })]
 	public class TransferRequest : IRequestModel
 	{
 		public TransferRequest()

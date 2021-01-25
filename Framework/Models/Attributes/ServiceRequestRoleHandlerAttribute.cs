@@ -6,16 +6,16 @@ namespace Framework.Models.Attributes
 	[AttributeUsage(AttributeTargets.Class,AllowMultiple = false, Inherited = false)]
 	public class ServiceRequestRoleHandlerAttribute : Attribute
 	{
-		private Enums.Role Role { get; set; }
+		private Enums.Role[] Roles { get; set; }
 
-		public ServiceRequestRoleHandlerAttribute(Enums.Role role)
+		public ServiceRequestRoleHandlerAttribute(Enums.Role[] roles)
 		{
-			this.Role = role;
+			this.Roles = roles;
 		}
 
-		public Enums.Role GetRole()
+		public Enums.Role[] GetRoles()
 		{
-			return this.Role;
+			return this.Roles;
 		}
 	}
 }

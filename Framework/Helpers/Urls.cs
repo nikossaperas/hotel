@@ -24,7 +24,7 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/InfoItems/{infoOptionType}?type=json";
 		}
 
-		public static string GetMealRequestNotificationToPartnerUrl(string key)
+		public static string GetSendMealRequestNotificationToPartnerUrl(string key)
 		{
 			return $"https://{Constants.ApplicationDomain}/Notifications/SendMealRequestNotificationToPartners/{key}";
 		}
@@ -49,12 +49,12 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/Events/All";
 		}
 
-		public static string GetSendTransferRequestToPartnerUrl(string key)
+		public static string GetSendTransferRequestNotificationToPartnerUrl(string key)
 		{
 			return $"https://{Constants.ApplicationDomain}/Notifications/SendTransferRequestNotificationToPartners/{key}";
 		}
 
-		public static string GetSendBasicServiceRequestToPartnerUrl(string serviceType,string key)
+		public static string GetSendBasicServiceRequestNotificationToPartnerUrl(string serviceType,string key)
         {
 	        return $"https://{Constants.ApplicationDomain}/Notifications/SendBasicServiceRequestToPartners/{serviceType}/{key}";
 		}
