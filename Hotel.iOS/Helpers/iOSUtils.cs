@@ -13,7 +13,7 @@ namespace Hotel.iOS.Helpers
 {
     public static class iOSUtils
     {
-        public static async Task<string> GetJson(string url, CancellationToken cancellationToken, Dictionary<string, string> headers = null, int minutesTimeout = 5)
+        public static async Task<string> GetJson(string url, CancellationToken cancellationToken,Dictionary<string, string> headers = null, int minutesTimeout = 5)
         {
             try
             {
@@ -33,7 +33,7 @@ namespace Hotel.iOS.Helpers
 
                     cancellationToken.ThrowIfCancellationRequested();
 
-                    using (var response = await client.GetAsync(url, cancellationToken))
+                    using (var response = await client.GetAsync(url,cancellationToken))
                     {
                         jsonStringResult = await response.Content.ReadAsStringAsync().WithCancellation(cancellationToken);
                     }
@@ -52,6 +52,50 @@ namespace Hotel.iOS.Helpers
             catch (Exception ex)
             {
                 
+                Crashes.TrackError(ex);
+            }
+            return default;
+        }
+
+        public static async Task<bool> GetAsync(string url, CancellationToken cancellationToken, Dictionary<string, string> headers = null, int minutesTimeout = 5)
+        {
+            try
+            {
+                bool result;
+
+                using (var client = new HttpClient())
+                {
+                    client.Timeout = TimeSpan.FromMinutes(minutesTimeout);
+
+                    if (headers != null && headers.Any())
+                    {
+                        foreach (var header in headers)
+                        {
+                            client.DefaultRequestHeaders.Add(header.Key, header.Value);
+                        }
+                    }
+
+                    cancellationToken.ThrowIfCancellationRequested();
+
+                    using (var response = await client.GetAsync(url, cancellationToken))
+                    {
+                        result = response.IsSuccessStatusCode;
+                    }
+                }
+
+                return result;
+            }
+            catch (Exception ex) when (ex is OperationCanceledException)
+            {
+
+            }
+            catch (Exception ex) when (ex is WebException exception && exception.Status == WebExceptionStatus.RequestCanceled)
+            {
+
+            }
+            catch (Exception ex)
+            {
+
                 Crashes.TrackError(ex);
             }
             return default;
@@ -99,7 +143,7 @@ namespace Hotel.iOS.Helpers
             }
             return default;
         }
-
+                
         public static Task<T> WithCancellation<T>(this Task<T> task, CancellationToken cancellationToken)
         {
             return task.IsCompleted

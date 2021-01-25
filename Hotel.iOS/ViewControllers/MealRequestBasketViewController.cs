@@ -19,6 +19,7 @@ using Framework.Common;
 using Framework.Models;
 using Hotel.iOS.Factories;
 using Framework.Helpers;
+using Microsoft.AppCenter.Analytics;
 
 namespace Hotel.iOS
 {
@@ -102,7 +103,7 @@ namespace Hotel.iOS
             CancelMealServiceRequest();
             DisposeSubscriptions();
             base.ViewWillDisappear(animated);
-        }       
+        }                       
 
         public override void BindSubscriptions()
         {
@@ -514,21 +515,7 @@ namespace Hotel.iOS
                     DisposeFirebaseSubscriptions();
 
                     //Update the status of the meal request to canceled
-                    Task.Run(() =>
-                    {
-                        if (!string.IsNullOrEmpty(this.MealRequest.Key))
-                        {
-                            var installationId = (UIApplication.SharedApplication.Delegate as AppDelegate)?.InstallationId;
-
-                            var itemRef = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<MealRequest>()).GetChild(this.MealRequest.Key);
-
-                            var updateData = new NSMutableDictionary();
-                            updateData.Add(new NSString("Status"), new NSNumber((int)action));
-                            updateData.Add(new NSString("InstallationId_Status"), new NSString($"{installationId}_{(int)action}"));
-
-                            itemRef.UpdateChildValues(updateData);
-                        }
-                    });
+                    CancelMealServiceRequest();
 
                     this.MealRequestNoPartnerResponseEllapsedTime = default(int);
 
@@ -624,7 +611,7 @@ namespace Hotel.iOS
         public override void DeActivated()
         {
             DisposeSubscriptions();
-            CancelMealServiceRequest();
+            CancelMealServiceRequestOnBackground();
             base.DeActivated();
         }
 
@@ -632,34 +619,75 @@ namespace Hotel.iOS
         {
             if (this.MealRequest != null && this.MealRequest.Key != null && this.MealRequest.Status == Enums.MealRequestStatus.Received)
             {
-                nint taskID = UIApplication.SharedApplication.BeginBackgroundTask(() => { });
-
-                new Task(() => {
-
-                    try
-                    {
-                        ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler(async (token, error) => {
-                            var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
-                            var firebaseUserToken = token;
-
-                            var headers = new System.Collections.Generic.Dictionary<string, string>();
-                            headers.Add("ServerAPIToken", serverAPIToken);
-                            headers.Add("FirebaseUserToken", firebaseUserToken);
-
-                            string updateBasicServiceStatusURL = Urls.GetMealRequestStatusUpdateUrl(this.MealRequest.Key, ((int)Enums.MealRequestStatus.UserCanceled).ToString(), (UIApplication.SharedApplication.Delegate as AppDelegate)?.InstallationId);
-
-                            await Helpers.iOSUtils.GetJson(updateBasicServiceStatusURL, CancellationToken.None, headers);
-
-                        }));
-                    }
-                    catch (Exception ex)
-                    {
-                        Crashes.TrackError(ex);
-                    }
-
-                    UIApplication.SharedApplication.EndBackgroundTask(taskID);
-                }).Start();
+               UpdateMealServiceRequest(Enums.MealRequestStatus.UserCanceled);
             }
+        }
+
+        private void UpdateMealServiceRequest(Enums.MealRequestStatus newStatus)
+        {
+            try
+            {
+                
+                ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler((token, error) => {
+
+                    Task.Run(async () =>
+                    {
+                        var firebaseUserToken = token;
+                        var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+
+                        var headers = new Dictionary<string, string>();
+                        headers.Add("ServerAPIToken", serverAPIToken);
+                        headers.Add("FirebaseUserToken", firebaseUserToken);
+
+                        string updateMealRequestStatusURL = Urls.GetMealRequestStatusUpdateUrl(this.MealRequest.Key, ((int)newStatus).ToString(), "NaN");
+
+                        await Helpers.iOSUtils.GetJson(updateMealRequestStatusURL, CancellationToken.None, headers);
+                    });
+
+                   
+                }));
+               
+            }
+            catch(Exception ex)
+            {
+                Crashes.TrackError(ex);
+            }                           
+        }
+
+        private void CancelMealServiceRequestOnBackground()
+        {
+            try
+            {
+                Task.Run(async () =>
+                {
+                    var iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelMealServiceRequest", ExpirationHandler);
+
+                    string firebaseUserToken=string.Empty;
+                    ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler((token, error) => {firebaseUserToken = token; }));
+
+                    var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+
+                    var headers = new Dictionary<string, string>();
+                    headers.Add("ServerAPIToken", serverAPIToken);
+                    headers.Add("FirebaseUserToken", firebaseUserToken);
+
+                    string updateMealRequestStatusURL = Urls.GetMealRequestStatusUpdateUrl(this.MealRequest.Key, ((int)Enums.MealRequestStatus.UserCanceled).ToString(), "NaN");
+
+                    await Helpers.iOSUtils.GetJson(updateMealRequestStatusURL, CancellationToken.None, headers);
+
+
+                    UIApplication.SharedApplication.EndBackgroundTask(iOSTaskId);
+                });
+            }
+            catch(Exception ex)
+            {
+                Crashes.TrackError(ex);
+            }
+        }
+
+        private void ExpirationHandler()
+        {
+            Analytics.TrackEvent("Canceling Meal Service Request on background expired");
         }
 
         private void SetNotesText(string text)

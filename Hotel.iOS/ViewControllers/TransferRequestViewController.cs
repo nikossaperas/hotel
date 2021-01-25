@@ -24,6 +24,7 @@ using Framework.Common;
 using Framework.Models;
 using Hotel.iOS.Factories;
 using Framework.Helpers;
+using Microsoft.AppCenter.Analytics;
 
 namespace Hotel.iOS
 {
@@ -152,9 +153,11 @@ namespace Hotel.iOS
                         }
                         else
                         {
-                            EnableProgressBar();
-                            DisableButton();
-                            CheckForInProgressTransferRequests();
+                            //EnableProgressBar();
+                            //DisableButton();
+                            //CheckForInProgressTransferRequests();
+                            DisableProgressBar();
+                            EnableButton();
                         }
                     }
 
@@ -170,8 +173,9 @@ namespace Hotel.iOS
 
         public override void ViewWillDisappear(bool animated)
         {
-            base.ViewWillDisappear(animated);
+            CancelTransferServiceRequest();
             DisposeSubscriptions();
+            base.ViewWillDisappear(animated);            
         }
 
         public override void BindSubscriptions()
@@ -222,7 +226,7 @@ namespace Hotel.iOS
 
             DisposeTransferRequestSubscriptions();
 
-            CancelTransferServiceRequest();
+            CancelTransferRequestOnBackground();
 
             base.DisposeSubscriptions();
         }
@@ -231,36 +235,66 @@ namespace Hotel.iOS
         {
             if (this.TransferRequest != null && this.TransferRequest.Key != null && this.TransferRequest.Status == Enums.TransferRequestStatus.Received)
             {
-                nint taskID = UIApplication.SharedApplication.BeginBackgroundTask(() => { });
-
-                new Task(() =>
-                {
-
-                    try
-                    {
-                        ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler(async (token, error) =>
-                        {
-                            var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
-                            var firebaseUserToken = token;
-
-                            var headers = new Dictionary<string, string>();
-                            headers.Add("ServerAPIToken", serverAPIToken);
-                            headers.Add("FirebaseUserToken", firebaseUserToken);
-
-                            string updateBasicServiceStatusURL = Urls.GetMealRequestStatusUpdateUrl(this.TransferRequest.Key, ((int)Enums.TransferRequestStatus.UserCanceled).ToString(), "NaN");
-
-                            await Helpers.iOSUtils.GetJson(updateBasicServiceStatusURL, CancellationToken.None, headers);
-
-                        }));
-                    }
-                    catch (Exception ex)
-                    {
-                        Crashes.TrackError(ex);
-                    }
-
-                    UIApplication.SharedApplication.EndBackgroundTask(taskID);
-                }).Start();
+                UpdateTransferRequestStatus(Enums.TransferRequestStatus.UserCanceled);
             }
+        }
+
+        private void UpdateTransferRequestStatus(Enums.TransferRequestStatus newStatus)
+        {
+            ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler((token, error) => {
+
+                Task.Run(async () =>
+                {
+                    var firebaseUserToken = token;
+                    var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+
+                    var headers = new Dictionary<string, string>();
+                    headers.Add("ServerAPIToken", serverAPIToken);
+                    headers.Add("FirebaseUserToken", firebaseUserToken);
+
+                    string updateTransferRequestStatusURL = Urls.GetTransferRequestStatusUpdateUrl(this.TransferRequest.Key, ((int)newStatus).ToString(), "NaN");
+
+                    await Helpers.iOSUtils.GetJson(updateTransferRequestStatusURL, CancellationToken.None, headers);
+                });
+
+
+            }));
+        }
+
+        private void CancelTransferRequestOnBackground()
+        {
+            try
+            {
+                Task.Run(async () =>
+                {
+                    var iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelMealServiceRequest", ExpirationHandler);
+
+                    string firebaseUserToken = string.Empty;
+                    ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler((token, error) => { firebaseUserToken = token; }));
+
+                    var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+
+                    var headers = new Dictionary<string, string>();
+                    headers.Add("ServerAPIToken", serverAPIToken);
+                    headers.Add("FirebaseUserToken", firebaseUserToken);
+
+                    string updateMealRequestStatusURL = Urls.GetTransferRequestStatusUpdateUrl(this.TransferRequest.Key, ((int)Enums.TransferRequestStatus.UserCanceled).ToString(), "NaN");
+
+                    await Helpers.iOSUtils.GetJson(updateMealRequestStatusURL, CancellationToken.None, headers);
+
+
+                    UIApplication.SharedApplication.EndBackgroundTask(iOSTaskId);
+                });
+            }
+            catch (Exception ex)
+            {
+                Crashes.TrackError(ex);
+            }
+        }
+
+        private void ExpirationHandler()
+        {
+            Analytics.TrackEvent("Canceling Transfer Service Request on background expired");
         }
 
         private void DisposeFirebaseSubscriptions()
@@ -300,6 +334,7 @@ namespace Hotel.iOS
 
         public override void DeActivated()
         {
+            CancelTransferRequestOnBackground();
             DisposeSubscriptions();
             base.DeActivated();
         }
@@ -1475,21 +1510,7 @@ namespace Hotel.iOS
                     DisposeFirebaseSubscriptions();
 
                     //Update the status of the transfer request to canceled
-                    Task.Run(() =>
-                    {
-                        if (!string.IsNullOrEmpty(this.TransferRequest.Key))
-                        {
-                            var installationId = (UIApplication.SharedApplication.Delegate as AppDelegate)?.InstallationId;
-
-                            var itemRef = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>()).GetChild(this.TransferRequest.Key);
-
-                            var updateData = new NSMutableDictionary();
-                            updateData.Add(new NSString("Status"), new NSNumber((int)action));
-                            updateData.Add(new NSString("InstallationId_Status"), new NSString($"{installationId}_{(int)action}"));
-
-                            itemRef.UpdateChildValues(updateData);
-                        }
-                    });
+                    UpdateTransferRequestStatus(Enums.TransferRequestStatus.UserCanceled);
 
                     this.TransferRequestNoDriverResponseEllapsedTime = default(int);
 

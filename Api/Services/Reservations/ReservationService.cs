@@ -197,7 +197,6 @@ namespace Api.Services.Reservations
 			string pathToQRCodes = contentRootPath + "\\Images\\QRCodes";
 			string QRCodesfilepath = pathToQRCodes + $"\\{reservationId}.png";
 
-			//TODO:TEST THIS!
 			if (File.Exists(QRCodesfilepath))
 				return;
 

@@ -2,12 +2,14 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Api.Controllers;
 using Api.Helpers.Concurrency;
 using Api.Interfaces;
 using Framework.Common;
 using Framework.Helpers;
 using Framework.Interfaces;
 using Framework.Models;
+using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 
@@ -18,14 +20,17 @@ namespace Api.Services.HotelServices
 		private ILogger<HotelServices> Logger { get; set; }
 		private IFirebaseAuthService FirebaseAuthService { get; set; }
 		private IFirebaseRestClientService FirebaseRestClientService { get; set; }
+		private IAzureNotificationsService AzureNotificationsService { get; set; }
 		private IThreadSafetyGuard<string, ServiceRequestUpdate> ThreadSafetyGuard { get; set; }
-
-		public HotelServices(IThreadSafetyGuard<string, ServiceRequestUpdate> threadSafetyGuard, ILogger<HotelServices> logger, IFirebaseAuthService firebaseAuthService, IFirebaseRestClientService firebaseRestClientService)
+		private IStringLocalizer<HotelController> Localizer { get; set; }
+		public HotelServices(IStringLocalizer<HotelController> localizer, IAzureNotificationsService azureNotificationsService, IThreadSafetyGuard<string, ServiceRequestUpdate> threadSafetyGuard, ILogger<HotelServices> logger, IFirebaseAuthService firebaseAuthService, IFirebaseRestClientService firebaseRestClientService)
 		{
 			this.Logger = logger;
 			this.FirebaseAuthService = firebaseAuthService;
 			this.FirebaseRestClientService = firebaseRestClientService;
 			this.ThreadSafetyGuard = threadSafetyGuard;
+			this.AzureNotificationsService = azureNotificationsService;
+			this.Localizer = localizer;
 		}
 
 		public async Task<bool> UpdateBasicServiceRequestStatus(string hotelServiceType, string requestKey, int newStatus, string partnerInstallationId, string userFirebaseToken)
@@ -98,16 +103,44 @@ namespace Api.Services.HotelServices
 							}
 						default:
 							{
-								throw new InvalidOperationException();
+								throw new InvalidOperationException("Invalid Hotel Service Type Name");
 							}
 					}
 
 					if (!ShouldUpdateBasicServiceRequest(newStatus, (int)currentModel.Status))
 						return false;
 
-					string jsonPatch = GetJsonPatchForBasicServiceRequest(newStatus.ToString(), partnerInstallationId, currentModel.InstallationId);
+					string jsonPatch = GetJsonPatchForStatusUpdate(currentModel.InstallationId,newStatus, partnerInstallationId);
 
 					result = await this.FirebaseRestClientService.UpdateCollectionItem(collectionItemUrlPath, jsonPatch);
+
+					if (result && ShouldSendNotificationForServiceRequest(newStatus, (int)currentModel.Status))
+					{
+						_ = Task.Run(async () =>
+						{
+							string message;
+							if (newStatus == (int)Enums.BasicServiceRequestsStatus.Accepted)
+							{
+								message = this.Localizer["ServiceRequestAcceptedNotificationMessage"];
+							}
+							else if (newStatus == (int)Enums.BasicServiceRequestsStatus.Declined)
+							{
+								message = this.Localizer["ServiceRequestDeclinedNotificationMessage"];
+							}
+							else
+							{
+								return;
+							}
+
+							string statusString = newStatus == (int)Enums.BasicServiceRequestsStatus.Accepted ? Enums.BasicServiceRequestsStatus.Accepted.ToString() : Enums.BasicServiceRequestsStatus.Declined.ToString();
+							string data = $"{requestKey}${hotelServiceType}${statusString}";
+
+							string tag = currentModel.InstallationId;
+
+							await this.AzureNotificationsService.SendStatusUpdateServiceRequestNotification(message, data, tag);
+
+						});
+					}
 
 					this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {currentModel.Status} - new status {newStatus} - Success: {result} ");
 				}
@@ -146,14 +179,14 @@ namespace Api.Services.HotelServices
 								currentModel = await this.FirebaseRestClientService.GetCollectionItem<MealRequest>(collectionItemUrlPath);
 								currentStatus = (int)((MealRequest)currentModel).Status;
 								installationId = ((MealRequest)currentModel).InstallationId;
-								this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {((MealRequest)currentModel).Status} - new status {newStatus}");
+								this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {((MealRequest)currentModel).Status} - new status {(Enums.MealRequestStatus)newStatus}");
 
 								if (!ShouldUpdateMealRequestStatus(newStatus, currentStatus))
 								{
 									return false;
 								}
 
-								jsonPatch = GetJsonPatchForMealRequest(installationId, newStatus, partnerInstallationId);
+								jsonPatch = GetJsonPatchForStatusUpdate(installationId, newStatus, partnerInstallationId);
 
 								break;
 							}
@@ -163,14 +196,14 @@ namespace Api.Services.HotelServices
 								currentModel = await this.FirebaseRestClientService.GetCollectionItem<TransferRequest>(collectionItemUrlPath);
 								currentStatus = (int)((TransferRequest)currentModel).Status;
 								installationId = ((TransferRequest)currentModel).InstallationId;
-								this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {((TransferRequest)currentModel).Status} - new status {newStatus}");
+								this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {((TransferRequest)currentModel).Status} - new status {(Enums.TransferRequestStatus)newStatus}");
 
 								if (!ShouldUpdateTransferRequestStatus(newStatus, currentStatus))
 								{
 									return false;
 								}
 
-								jsonPatch = GetJsonPatchForTransferRequest(installationId, newStatus, partnerInstallationId);
+								jsonPatch = GetJsonPatchForStatusUpdate(installationId, newStatus, partnerInstallationId);
 
 								break;
 							}
@@ -182,8 +215,19 @@ namespace Api.Services.HotelServices
 
 					result = await this.FirebaseRestClientService.UpdateCollectionItem(collectionItemUrlPath, jsonPatch);
 
-					this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {currentStatus} - new status {newStatus} - Success: {result} ");
-
+					switch (hotelServiceType)
+					{
+						case nameof(MealRequest):
+							{
+								this.Logger.LogInformation($"Update Status Result for {hotelServiceType} with key {requestKey} - current status {(Enums.MealRequestStatus)currentStatus} - new status {(Enums.MealRequestStatus)newStatus} - Success: {result} ");
+								break;
+							}
+						case nameof(TransferRequest):
+							{
+								this.Logger.LogInformation($"Updated Status Result for {hotelServiceType} with key {requestKey} - current status {(Enums.TransferRequestStatus)currentStatus} - new status {(Enums.TransferRequestStatus)newStatus} - Success: {result} ");
+								break;
+							}
+					}
 				}
 			}
 			catch (Exception ex)
@@ -463,101 +507,12 @@ namespace Api.Services.HotelServices
 			return false;
 		}
 
-		private string GetJsonPatchForMealRequest(string installationId, int newStatus, string partnerInstallationId)
-		{
-			string jsonUpdatePart;
-
-			if (string.Equals(partnerInstallationId, "NaN", StringComparison.OrdinalIgnoreCase))
-			{
-				jsonUpdatePart = "{" +
-								 $"\"Status\":{newStatus}"
-								 + "," +
-								 $"\"InstallationId_Status\":\"{installationId}_{newStatus}\""
-								 +
-								 "}";
-			}
-			else
-			{
-				jsonUpdatePart = "{" +
-								 $"\"Status\":{newStatus}"
-								 + "," +
-								 $"\"PartnerInstallationId\":\"{partnerInstallationId}\""
-								 + "," +
-								 $"\"InstallationId_Status\":\"{installationId}_{newStatus}\""
-								 +
-								 "}";
-
-			}
-
-			return jsonUpdatePart;
-		}
-
-		private string GetJsonPatchForTransferRequest(string installationId, int newStatus, string partnerInstallationId)
-		{
-			string jsonUpdatePart;
-
-			if (string.Equals(partnerInstallationId, "NaN", StringComparison.OrdinalIgnoreCase))
-			{
-				jsonUpdatePart = "{" +
-								 $"\"Status\":{newStatus}"
-								 + "," +
-								 $"\"InstallationId_Status\":\"{installationId}_{newStatus}\""
-								 +
-								 "}";
-			}
-			else
-			{
-				jsonUpdatePart = "{" +
-								 $"\"Status\":{newStatus}"
-								 + "," +
-								 $"\"PartnerInstallationId\":\"{partnerInstallationId}\""
-								 + "," +
-								 $"\"InstallationId_Status\":\"{installationId}_{newStatus}\""
-								 +
-								 "}";
-
-			}
-
-			return jsonUpdatePart;
-		}
-
-		private string GetJsonPatchForBasicServiceRequest(string newStatus, string partnerInstallationId, string installationId)
-		{
-			string jsonUpdatePart;
-
-			if (string.Equals(partnerInstallationId, "NaN", StringComparison.OrdinalIgnoreCase))
-			{
-				jsonUpdatePart =
-					"{" +
-					$"\"Status\":{newStatus}"
-					+
-					"," +
-					$"\"InstallationId_Status\":\"{installationId}_{newStatus}\""
-					+
-					"}";
-			}
-			else
-			{
-				jsonUpdatePart =
-					"{" +
-					$"\"Status\":{newStatus}"
-					+ "," +
-					$"\"PartnerInstallationId\":\"{partnerInstallationId}\""
-					+ "," +
-					$"\"InstallationId_Status\":\"{installationId}_{newStatus}\""
-					+
-					"}";
-			}
-
-			return jsonUpdatePart;
-		}
-
 		private bool ShouldUpdateBasicServiceRequest(int newStatus, int currentStatus)
 		{
-			//From Received to Accepted 
+			//From Received or Keep to Accepted 
 			if (newStatus == (int)Enums.BasicServiceRequestsStatus.Accepted)
 			{
-				if (currentStatus == (int)Enums.BasicServiceRequestsStatus.Received)
+				if (currentStatus == (int)Enums.BasicServiceRequestsStatus.Received || currentStatus == (int)Enums.BasicServiceRequestsStatus.Keep)
 				{
 					//Do the update
 					return true;
@@ -567,10 +522,10 @@ namespace Api.Services.HotelServices
 					return false;
 				}
 			}
-			//From Received to Declined
+			//From Received or Keep to Declined
 			else if (newStatus == (int)Enums.BasicServiceRequestsStatus.Declined)
 			{
-				if (currentStatus == (int)Enums.BasicServiceRequestsStatus.Received)
+				if (currentStatus == (int)Enums.BasicServiceRequestsStatus.Received || currentStatus == (int)Enums.BasicServiceRequestsStatus.Keep)
 				{
 					//Do the update
 					return true;
@@ -580,8 +535,8 @@ namespace Api.Services.HotelServices
 					return false;
 				}
 			}
-			//Form Received to UserCanceled
-			else if (newStatus == (int)Enums.BasicServiceRequestsStatus.UserCanceled)
+			//From Received to Keep 
+			else if (newStatus == (int)Enums.BasicServiceRequestsStatus.Keep)
 			{
 				if (currentStatus == (int)Enums.BasicServiceRequestsStatus.Received)
 				{
@@ -593,7 +548,91 @@ namespace Api.Services.HotelServices
 					return false;
 				}
 			}
+			//Form any Status other than Keep to UserCanceled
+			else if (newStatus == (int)Enums.BasicServiceRequestsStatus.UserCanceled)
+			{
+				//if current Status is Keep/SystemCanceled/UserCanceled, do not update
+				if (currentStatus == (int)Enums.BasicServiceRequestsStatus.Keep ||
+					currentStatus == (int)Enums.BasicServiceRequestsStatus.SystemCanceled ||
+					currentStatus == (int)Enums.BasicServiceRequestsStatus.UserCanceled)
+				{
+					return false;
+				}
+				//Any other
+				else
+				{
+					return true;
+				}
+			}
+			//From any Status to System Canceled
+			else if (newStatus == (int)Enums.BasicServiceRequestsStatus.SystemCanceled)
+			{
+				return true;
+			}
 			return false;
+		}
+
+		private bool ShouldSendNotificationForServiceRequest(int newStatus, int currentStatus)
+		{
+			//From Received or Keep to Accepted 
+			if (newStatus == (int)Enums.BasicServiceRequestsStatus.Accepted)
+			{
+				if (currentStatus == (int)Enums.BasicServiceRequestsStatus.Keep)
+				{
+					//Send Notification
+					return true;
+				}
+				else
+				{
+					return false;
+				}
+			}
+			//From Received or Keep to Declined
+			else if (newStatus == (int)Enums.BasicServiceRequestsStatus.Declined)
+			{
+				if (currentStatus == (int)Enums.BasicServiceRequestsStatus.Keep)
+				{
+					//Send Notification
+					return true;
+				}
+				else
+				{
+					return false;
+				}
+			}
+			else
+			{
+				return false;
+			}
+		}
+
+		private string GetJsonPatchForStatusUpdate(string installationId, int newStatus, string partnerInstallationId)
+		{
+			string jsonUpdatePart;
+
+			if (string.Equals(partnerInstallationId, "NaN", StringComparison.OrdinalIgnoreCase))
+			{
+				jsonUpdatePart = "{" +
+								 $"\"Status\":{newStatus}"
+								 + "," +
+								 $"\"InstallationId_Status\":\"{installationId}_{newStatus}\""
+								 +
+								 "}";
+			}
+			else
+			{
+				jsonUpdatePart = "{" +
+								 $"\"Status\":{newStatus}"
+								 + "," +
+								 $"\"PartnerInstallationId\":\"{partnerInstallationId}\""
+								 + "," +
+								 $"\"InstallationId_Status\":\"{installationId}_{newStatus}\""
+								 +
+								 "}";
+
+			}
+
+			return jsonUpdatePart;
 		}
 	}
 }

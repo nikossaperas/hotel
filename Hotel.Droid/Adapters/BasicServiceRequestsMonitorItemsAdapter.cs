@@ -39,6 +39,12 @@ namespace Hotel.Droid.Adapters
 			this.BasicServiceRequestModels.Insert(0, model);
 		}
 
+		public void UpdateModelItem(int position, BasicServiceRequest model)
+		{
+			if (position < this.BasicServiceRequestModels.Count)
+				this.BasicServiceRequestModels[position] = model;
+		}
+
 		public void RemoveModelItem(int position)
 		{
 			this.BasicServiceRequestModels.RemoveAt(position);
@@ -137,13 +143,16 @@ namespace Hotel.Droid.Adapters
 				itemHolder.ProgressBarForButtonA.Visibility = ViewStates.Invisible;
 				itemHolder.ButtonB.Visibility = ViewStates.Gone;
 				itemHolder.ProgressBarForButtonB.Visibility = ViewStates.Invisible;
+				itemHolder.ButtonC.Visibility = ViewStates.Gone;
+				itemHolder.ProgressBarForButtonC.Visibility = ViewStates.Invisible;
 			}
 			else
 			{
 				itemHolder.ProgressBarForButtonA.Visibility = ViewStates.Invisible;
 				itemHolder.ProgressBarForButtonB.Visibility = ViewStates.Invisible;
-
-				if (modelItem.Status == Enums.BasicServiceRequestsStatus.Received)
+				itemHolder.ProgressBarForButtonC.Visibility = ViewStates.Invisible;
+				
+				if (modelItem.Status == Enums.BasicServiceRequestsStatus.Received || modelItem.Status == Enums.BasicServiceRequestsStatus.Keep)
 				{
 					itemHolder.ButtonA.Visibility = ViewStates.Visible;
 					itemHolder.ButtonA.Enabled = true;
@@ -153,6 +162,8 @@ namespace Hotel.Droid.Adapters
 					itemHolder.ButtonB.Enabled = true;
 					itemHolder.ButtonB.Text = "Accept";
 
+					itemHolder.ButtonC.Visibility = ViewStates.Visible;
+					itemHolder.ButtonC.Enabled = true;
 				}
 				else if (modelItem.Status == Enums.BasicServiceRequestsStatus.Accepted)
 				{
@@ -161,6 +172,10 @@ namespace Hotel.Droid.Adapters
 					itemHolder.ButtonB.Visibility = ViewStates.Visible;
 					itemHolder.ButtonB.Enabled = false;
 					itemHolder.ButtonB.Text = "OK";
+
+					itemHolder.ButtonC.Visibility = ViewStates.Visible;
+					itemHolder.ButtonC.Enabled = false;
+
 				}
 			}
 		}

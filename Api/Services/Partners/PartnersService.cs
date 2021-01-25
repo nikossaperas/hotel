@@ -9,11 +9,13 @@ using System.Threading.Tasks;
 using System.Data.SqlClient;
 using Dapper;
 using System.Linq;
+using Api.Controllers;
 using Framework.Common;
 using Framework.Helpers;
 using Framework.Interfaces;
 using Framework.Models.Attributes;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Localization;
 
 namespace Api.Services.Partners
 {
@@ -24,14 +26,16 @@ namespace Api.Services.Partners
 		private IFirebaseRestClientService FirebaseRestClientService { get; set; }
 		private IAzureNotificationsService AzureNotificationService { get; set; }
 		private ApiConfiguration ApiConfiguration { get; set; }
+		private IStringLocalizer<HotelController> Localizer { get; set; }
 
-		public PartnersService(IOptionsSnapshot<ApiConfiguration> configuration, IIdentityService identityService, IFirebaseRestClientService firebaseRestClientService, IAzureNotificationsService azureNotificationService, ILogger<PartnersService> logger)
+		public PartnersService(IOptionsSnapshot<ApiConfiguration> configuration, IIdentityService identityService,IStringLocalizer<HotelController> localizer, IFirebaseRestClientService firebaseRestClientService, IAzureNotificationsService azureNotificationService, ILogger<PartnersService> logger)
 		{
 			this.Logger = logger;
 			this.ApiConfiguration = configuration.Value;
 			this.IdentityService = identityService;
 			this.FirebaseRestClientService = firebaseRestClientService;
 			this.AzureNotificationService = azureNotificationService;
+			this.Localizer = localizer;
 		}
 
 		public async Task<Authorization> VerifyPartner(string email, string installationId)
@@ -58,9 +62,14 @@ namespace Api.Services.Partners
 					Email = partner.Email
 				};
 
-				if (authorizationResponse.Role != Enums.Role.PartnersAdministrator.ToString() ||
-				    authorizationResponse.Role != Enums.Role.Chef.ToString() ||
-				    authorizationResponse.Role != Enums.Role.Driver.ToString())
+				List<string> validPartnerRoles = new List<string>
+				{
+					Enums.Role.PartnersAdministrator.ToString(),
+					Enums.Role.Chef.ToString(),
+					Enums.Role.Driver.ToString()
+				};
+
+				if (!validPartnerRoles.Contains(authorizationResponse.Role))
 				{
 					throw new UnauthorizedAccessException();
 				}
@@ -101,7 +110,22 @@ namespace Api.Services.Partners
 					if (partnerInstallationId == null)
 						continue;
 
-					await this.AzureNotificationService.SendNewServiceRequestNotification<T>(partnerInstallationId.InstallationId);
+					string message;
+
+					if (typeof(T) == typeof(TransferRequest))
+					{
+						message = Localizer["New_Transfer_Request_Message"];
+					}
+					else if (typeof(T) == typeof(MealRequest))
+					{
+						message = Localizer["New_Meal_Request_Message"];
+					}
+					else
+					{
+						message = "You have a new service request!";
+					}
+					
+					await this.AzureNotificationService.SendNewServiceRequestNotification(message,partnerInstallationId.InstallationId);
 				}
 
 			}

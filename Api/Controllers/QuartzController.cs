@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Threading.Tasks;
-using Api.Configuration;
+using Api.Filters;
 using Api.Interfaces;
+using Framework.Common;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
 
 namespace Api.Controllers
 {
@@ -14,26 +14,22 @@ namespace Api.Controllers
 	{
 		private ILogger<QuartzController> Logger { get; set; }
 		private IQuartzScheduleService QuartzScheduleService { get; set; }
-		private ApiConfiguration ApiConfiguration { get; set; }
-
-		public QuartzController(IQuartzScheduleService quartzScheduleService, IOptionsSnapshot<ApiConfiguration> applicationConfiguration, ILogger<QuartzController> logger)
+		
+		public QuartzController(IQuartzScheduleService quartzScheduleService, ILogger<QuartzController> logger)
 		{
 			this.Logger = logger;
 			this.QuartzScheduleService = quartzScheduleService;
-			this.ApiConfiguration = applicationConfiguration.Value;
 		}
-		[Route("Reset/{serverApiToken}")]
+
+		[Route("Reset")]
 		[HttpGet]
-		
-		public async Task<IActionResult> Reset(string serverApiToken)
+		[Authorize(Enums.Role.Administrator)]
+		public async Task<IActionResult> Reset()
 		{
 			try
 			{
 				this.Logger.LogInformation("Reset Quartz triggered..");
-
-				if (this.ApiConfiguration.Settings.ApiSettings.ServerApiToken != serverApiToken)
-					throw new UnauthorizedAccessException();
-
+				
 				await this.QuartzScheduleService.Reset();
 				return Ok();
 			}

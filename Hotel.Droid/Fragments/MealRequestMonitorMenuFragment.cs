@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using Android.OS;
 using Android.Views;
 using Newtonsoft.Json;
@@ -65,8 +66,8 @@ namespace Hotel.Droid.Fragments
 			this.addFab = this.View.FindViewById<FloatingActionButton>(Resource.Id.meal_request_monitor_menu_add_fab);
 
 			if (this.mealMenuItemsRecycler == null || this.progressBar == null || this.SubmitProgressBar == null
-			    || this.txtMessage == null || this.cancelButton == null || this.submitButton == null || 
-			    this.addFab == null) 
+				|| this.txtMessage == null || this.cancelButton == null || this.submitButton == null ||
+				this.addFab == null)
 				return;
 
 			this.mealMenuItemsRecycler.SetLayoutManager(new LinearLayoutManager(this.Activity, LinearLayoutManager.Vertical, false));
@@ -87,9 +88,9 @@ namespace Hotel.Droid.Fragments
 			this.SubmitProgressBar.Visibility = ViewStates.Gone;
 
 			//Hide the textView
-			
+
 			this.txtMessage.Visibility = ViewStates.Gone;
-			
+
 			clickSubmitObservable?.Dispose();
 			clickSubmitObservable = Observable.FromEventPattern(
 					handler => this.submitButton.Click += handler,
@@ -104,7 +105,7 @@ namespace Hotel.Droid.Fragments
 						SubmitUpdatedMenu();
 					});
 
-			
+
 			clickCancelObservable?.Dispose();
 			clickCancelObservable = Observable.FromEventPattern(
 					handler => this.cancelButton.Click += handler,
@@ -115,7 +116,7 @@ namespace Hotel.Droid.Fragments
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (obj) => { Cancel(); });
 
-			
+
 			this.addFab.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor() });
 			clickAddObservable?.Dispose();
 			clickAddObservable = Observable.FromEventPattern(
@@ -315,6 +316,9 @@ namespace Hotel.Droid.Fragments
 				{
 					string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
 					httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+
+					string partnerToken = await SecureStorage.GetAsync("PartnerToken");
+					httpClient.DefaultRequestHeaders.Add("PartnerToken", partnerToken);
 				};
 				addTokensToHeader().Wait();
 
@@ -331,8 +335,8 @@ namespace Hotel.Droid.Fragments
 				Func<Task> postMealMenuModel = async () =>
 				{
 					HttpResponseMessage resultsResponse = await postModelsTask;
-					string response = resultsResponse.Content.ReadAsStringAsync().Result;
-					if (string.Equals(response, "true", StringComparison.OrdinalIgnoreCase))
+
+					if (resultsResponse.IsSuccessStatusCode)
 					{
 						this.success = true;
 					}

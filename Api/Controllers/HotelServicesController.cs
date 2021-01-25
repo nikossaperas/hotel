@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Net;
 using System.Threading.Tasks;
 using Api.Filters;
 using Api.Interfaces;
@@ -26,7 +27,6 @@ namespace Api.Controllers
 		[HttpGet]
 		[RequireHttps]
 		[Authorize(Enums.Role.MobileClient)]
-
 		public async Task<IActionResult> UpdateBasicServiceRequestStatus(string serviceType, string requestKey, int newStatus, string partnerInstallationId)
 		{
 			try
@@ -43,11 +43,11 @@ namespace Api.Controllers
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
-
-
+		
 		[Route("UpdateStatus/MealRequest/{requestKey}/{newStatus}/{partnerInstallationId}")]
 		[HttpGet]
 		[RequireHttps]
+		[Authorize(Enums.Role.MobileClient)]
 		public async Task<IActionResult> UpdateMealRequestStatus(string requestKey, int newStatus, string partnerInstallationId)
 		{
 			try
@@ -68,6 +68,7 @@ namespace Api.Controllers
 		[Route("UpdateStatus/TransferRequest/{requestKey}/{newStatus}/{partnerInstallationId}")]
 		[HttpGet]
 		[RequireHttps]
+		[Authorize(Enums.Role.MobileClient)]
 		public async Task<IActionResult> UpdateTransferRequestStatus(string requestKey, int newStatus, string partnerInstallationId)
 		{
 			try
