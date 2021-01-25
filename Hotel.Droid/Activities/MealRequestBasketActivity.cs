@@ -627,7 +627,7 @@ namespace Hotel.Droid.Activities
 
 				addTokensToHeader().Wait();
 
-				Task<HttpResponseMessage> sendTransferRequestNotificationToPartner = httpClient.GetAsync(Urls.GetMealRequestNotificationToPartnerUrl(this.key));
+				Task<HttpResponseMessage> sendTransferRequestNotificationToPartner = httpClient.GetAsync(Urls.GetSendMealRequestNotificationToPartnerUrl(this.key));
 
 				Func<Task> SendNotification = async () =>
 				{

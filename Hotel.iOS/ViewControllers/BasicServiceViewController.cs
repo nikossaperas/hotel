@@ -255,7 +255,7 @@ namespace Hotel.iOS.ViewControllers
                 headers.Add("ServerAPIToken", serverAPIToken);
                 headers.Add("FirebaseUserToken", firebaseUserToken);
 
-                await iOSUtils.GetJson(Urls.GetSendBasicServiceRequestToPartnerUrl(serviceType,key), CancellationToken.None, headers);
+                await iOSUtils.GetJson(Urls.GetSendBasicServiceRequestNotificationToPartnerUrl(serviceType,key), CancellationToken.None, headers);
             }
             catch (Exception ex)
             {

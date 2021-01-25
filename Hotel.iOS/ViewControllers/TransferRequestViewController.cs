@@ -941,7 +941,7 @@ namespace Hotel.iOS
                 headers.Add("ServerAPIToken", serverAPIToken);
                 headers.Add("FirebaseUserToken", firebaseUserToken);
 
-                await iOSUtils.GetJson(Urls.GetSendTransferRequestToPartnerUrl(key), CancellationToken.None, headers);                
+                await iOSUtils.GetJson(Urls.GetSendTransferRequestNotificationToPartnerUrl(key), CancellationToken.None, headers);                
             }
             catch (Exception ex)
             {

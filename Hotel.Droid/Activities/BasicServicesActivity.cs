@@ -166,8 +166,8 @@ namespace Hotel.Droid.Activities
 		public void HandleFirebaseServiceRequestResponse(string key)
 		{
 			//Send Notification to Service Request Partner
-			//var notificationTask = new PostMealRequestNotificationTask(key);
-			//notificationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+			var notificationTask = new PostBasicServiceRequestNotificationTask(Utils.GetServiceType(this.ServiceRequest),key);
+			notificationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 
 			CreateServiceRequestSubscription(key);
 
@@ -307,7 +307,11 @@ namespace Hotel.Droid.Activities
 						if (negativeButton != null)
 							negativeButton.Visibility = ViewStates.Gone;
 						
-						this.serviceRequestDialog.SetButton((int)DialogButtonType.Positive, "OK", new ServiceAlertDialogListener(this, Enums.BasicServiceRequestsStatus.Accepted));
+						Button positiveButton = this.serviceRequestDialog.GetButton((int)DialogButtonType.Positive);
+						this.serviceRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), new ServiceAlertDialogListener(this, Enums.BasicServiceRequestsStatus.Accepted));
+						if (positiveButton != null)
+						    positiveButton.Text = GetString(Resource.String.OK);
+						
 						this.serviceRequestDialog.Show();
 					}
 					else if (response.Status == Enums.BasicServiceRequestsStatus.Received)
@@ -324,8 +328,12 @@ namespace Hotel.Droid.Activities
 						Button negativeButton = this.serviceRequestDialog.GetButton((int)DialogButtonType.Negative);
 						if (negativeButton != null)
 							negativeButton.Visibility = ViewStates.Gone;
-					
-						this.serviceRequestDialog.SetButton((int)DialogButtonType.Positive, "OK", new ServiceAlertDialogListener(this, Enums.BasicServiceRequestsStatus.Declined));
+
+						Button positiveButton = this.serviceRequestDialog.GetButton((int)DialogButtonType.Positive);
+						this.serviceRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), new ServiceAlertDialogListener(this, Enums.BasicServiceRequestsStatus.Declined));
+						if (positiveButton != null)
+							positiveButton.Text = GetString(Resource.String.OK);
+
 						this.serviceRequestDialog.Show();
 					}
 				});
@@ -623,6 +631,50 @@ namespace Hotel.Droid.Activities
 			{
 				this.weakActivity.TryGetTarget(out BasicServicesActivity activity);
 				activity?.HandleServiceRequestDialogSelection(this.action);
+			}
+		}
+
+		private class PostBasicServiceRequestNotificationTask : AsyncTask
+		{
+			private string key;
+			private string serviceType;
+
+			public PostBasicServiceRequestNotificationTask(string serviceType, string key)
+			{
+				this.key = key;
+				this.serviceType = serviceType;
+			}
+
+			protected override Object DoInBackground(params Object[] @params)
+			{
+				try
+				{
+					HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+
+					Func<Task> addTokensToHeader = async () =>
+					{
+						string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+						httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+
+
+					};
+
+					addTokensToHeader().Wait();
+
+					Task<HttpResponseMessage> sendBasicServiceRequestNotificationToPartner = httpClient.GetAsync(Urls.GetSendBasicServiceRequestNotificationToPartnerUrl(this.serviceType,this.key));
+
+					Func<Task> sendNotification = async () =>
+					{
+						await sendBasicServiceRequestNotificationToPartner;
+					};
+
+					sendNotification();
+				}
+				catch (Exception ex)
+				{
+					Crashes.TrackError(ex);
+				}
+				return null;
 			}
 		}
 	}
