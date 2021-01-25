@@ -81,9 +81,12 @@ namespace Hotel.Droid.Services
 				//The app is open 
 				if (currentActivity != null)
 				{
-					if (currentActivity is AdministrationActivity)
+					if (currentActivity is AdministrationActivity ||
+					    currentActivity is BasicServiceRequestMonitorActivity || 
+					    currentActivity is TransferRequestsMonitorActivity || 
+					    currentActivity is MealRequestsMonitorActivity)
 					{
-						//if Administration activity is open do nothing
+						//if Administration or any other monitor activity is open do nothing
 					}
 					else
 					{
