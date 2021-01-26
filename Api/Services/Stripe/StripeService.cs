@@ -268,6 +268,7 @@ namespace Api.Services.Stripe
 				}
 
 				string collectionItemUrlPath;
+				string inProgressKey = null;
 				switch (paymentRequest.requesttype)
 				{
 					case nameof(MealRequest):
@@ -278,6 +279,11 @@ namespace Api.Services.Stripe
 					case nameof(TransferRequest):
 						{
 							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(paymentRequest.requestkey);
+							if (UpdatedStatus == (int)Enums.PaymentStatus.Paid)
+							{
+								string jsonString = JsonConvert.SerializeObject(new TransferInProgressRequest());
+								inProgressKey = await this.FirebaseRestClientService.CreateCollectionItem<TransferInProgressRequest>(Utils.GetFirebaseCollectionPath<TransferInProgressRequest>(), jsonString);
+							}
 							break;
 						}
 					default:
@@ -288,7 +294,7 @@ namespace Api.Services.Stripe
 
 				//Patch the new Status 
 				string jsonUpdatedStatusPatch = "";
-
+				
 				if (!string.IsNullOrWhiteSpace(redirectURL))
 				{
 					jsonUpdatedStatusPatch = "{" +
@@ -298,6 +304,8 @@ namespace Api.Services.Stripe
 					                         + "," +
 					                         $"\"Payment3DSecureRedirectUrl\":\"{redirectURL}\""
 					                         +
+												 $"{(!string.IsNullOrEmpty(inProgressKey) ? $"\"InProgressKey\":\"{redirectURL}\"" : "")}"
+											 +
 										 "}";
 				}
 				else
@@ -306,6 +314,8 @@ namespace Api.Services.Stripe
 					                         $"\"Status\":{UpdatedStatus}"
 					                         + "," +
 					                         $"\"InstallationId_Status\":\"{paymentRequest.installationId}_{UpdatedStatus}\""
+					                         +
+						                         $"{(!string.IsNullOrEmpty(inProgressKey) ? $"\"InProgressKey\":\"{redirectURL}\"" : "")}"
 					                         +
 									 "}";
 				}
@@ -322,6 +332,14 @@ namespace Api.Services.Stripe
 				});
 
 				await this.FirebaseRestClientService.UpdateCollectionItem(collectionItemUrlPath, paymentInfoJson);
+
+				if (UpdatedStatus == (int) Enums.PaymentStatus.Paid)
+				{
+					_= Task.Run(async ()=>
+					{
+						await SendReceiptEmail(paymentIntent?.ReceiptEmail,paymentId);
+					});
+				}
 			}
 			catch (Exception ex)
 			{
