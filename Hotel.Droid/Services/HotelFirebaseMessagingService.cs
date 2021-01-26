@@ -70,7 +70,7 @@ namespace Hotel.Droid.Services
 
 				NotificationCompat.Builder notificationBuilder =
 					new NotificationCompat.Builder(ApplicationContext, "NotificationsChannel")
-						.SetSmallIcon(Resource.Drawable.splashilianthoshouseslogo)
+						.SetSmallIcon(Resource.Drawable.splashhotellogo)
 						.SetContentTitle("Client Request")
 						.SetContentText(contentText)
 						.SetAutoCancel(true)
@@ -151,7 +151,7 @@ namespace Hotel.Droid.Services
 				}
 				
 				NotificationCompat.Builder notificationBuilder = new NotificationCompat.Builder(ApplicationContext, "NotificationsChannel")
-					.SetSmallIcon(Resource.Drawable.splashilianthoshouseslogo)
+					.SetSmallIcon(Resource.Drawable.splashhotellogo)
 					.SetContentTitle(GetNotificationTitle(eventNotificationId))
 					.SetContentText(contentText)
 					.SetAutoCancel(true)
