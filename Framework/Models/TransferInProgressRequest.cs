@@ -8,8 +8,9 @@ namespace Framework.Models
 		{
 
 		} 
-
 		public string Key { get; set; }
+
+		public string ServiceRequestKey { get; set; }
 
 		public long RequestTime { get; set; }
 
