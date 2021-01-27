@@ -1,5 +1,5 @@
 <resources>
- <string name="app_name">Hotel</string>
+ <string name="app_name">Imperial Hotel</string>
   <string name="navigation_drawer_open">Open navigation drawer</string>
   <string name="navigation_drawer_close">Close navigation drawer</string>
   <string name="action_settings">Settings</string>
@@ -196,7 +196,7 @@
 
   <string name="WelcomeText">
     &lt;br/>
-    &lt;b>Welcome to Ilianthos houses!&lt;/b> &lt;br/>
+    &lt;b>Welcome to Imperial Hotel!&lt;/b> &lt;br/>
     Whether you are planning to visit Mykonos for summer vacation or business, Ilianthos Houses can provide you with an ideal residence. It\'s located in a quiet area at Ano Mera(the only village in Mykonos), just 15 minutes from town and few minutes drive from the island\'s most beautiful beaches. The house was build in 2016 and is composed from a superior villa and two houses.There is free parking area inside the premises while the property includes a farmyard with the family\'s orchard and olive trees.
   </string>
   <string name="Directions">

@@ -23,7 +23,7 @@
             android:visibility = "visible"
 			app:layout_constraintEnd_toEndOf="parent"
 	        app:layout_constraintStart_toStartOf="parent"
-	    	android:theme="@style/AppTheme.WhiteAccent"
+	    	android:theme="@style/AppTheme.DarkAccent"
             app:layout_constraintTop_toBottomOf="@id/splash_middle_guideline"/>
 
 	<TextView
