@@ -55,8 +55,6 @@ namespace Hotel.Droid.Factories
 				DestinationLng = destination.Longitude.ToString(),
 				RequestTime = DroidUtils.GetCurrentUnixTimeInMilliseconds(),
 				ScheduleTime = scheduleTime != null ? ((DateTime)scheduleTime).ToString("dd/MM/yyyy hh:mm:ss") : string.Empty,
-				ClientLocation = string.Empty,
-				DriverLocation = string.Empty,
 				PartnerInstallationId = string.Empty,
 				Total = total,
 				PickUpAddress = pickUpAddress,
@@ -81,8 +79,6 @@ namespace Hotel.Droid.Factories
 			haspMapModel.Put("RequestTime", model.RequestTime);
 			haspMapModel.Put("Status", (int)model.Status);
 			haspMapModel.Put("Total", model.Total);
-			haspMapModel.Put("DriverLocation", model.DriverLocation);
-			haspMapModel.Put("ClientLocation", model.ClientLocation);
 			haspMapModel.Put("ScheduleTime", model.ScheduleTime);
 			haspMapModel.Put("PartnerInstallationId", model.PartnerInstallationId);
 			haspMapModel.Put("PickUpAddress", model.PickUpAddress);

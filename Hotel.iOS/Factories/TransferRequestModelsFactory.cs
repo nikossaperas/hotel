@@ -49,10 +49,9 @@ namespace Hotel.iOS.Factories
 			haspMapModel.Add((NSString)"DestinationLng", (NSString)model.DestinationLng);
 			haspMapModel.Add((NSString)"RequestTime", (NSNumber)model.RequestTime);
 			haspMapModel.Add((NSString)"ReservationCode", (NSString)model.ReservationCode);
+			haspMapModel.Add((NSString)"InProgressKey", (NSString)model.InProgressKey);
 			haspMapModel.Add((NSString)"Status", (NSNumber)(int)model.Status);
 			haspMapModel.Add((NSString)"Total", (NSString)model.Total);
-			haspMapModel.Add((NSString)"DriverLocation", (NSString)model.DriverLocation);
-			haspMapModel.Add((NSString)"ClientLocation", (NSString)model.ClientLocation);
 			haspMapModel.Add((NSString)"ScheduleTime", (NSString)model.ScheduleTime);
 			haspMapModel.Add((NSString)"PartnerInstallationId", (NSString)model.PartnerInstallationId);
 			haspMapModel.Add((NSString)"PickUpAddress", (NSString)model.PickUpAddress);
@@ -117,8 +116,7 @@ namespace Hotel.iOS.Factories
 						transferRequestModel.Status = (Enums.TransferRequestStatus)status;
 
 					transferRequestModel.Total = GetStringValue(childDictionary, "Total");
-					transferRequestModel.DriverLocation = GetStringValue(childDictionary, "DriverLocation");
-					transferRequestModel.ClientLocation = GetStringValue(childDictionary, "ClientLocation");
+					transferRequestModel.InProgressKey = GetStringValue(childDictionary, "InProgressKey");
 					transferRequestModel.ScheduleTime = GetStringValue(childDictionary, "ScheduleTime");
 					transferRequestModel.PartnerInstallationId = GetStringValue(childDictionary, "PartnerInstallationId");
 					transferRequestModel.PickUpAddress = GetStringValue(childDictionary, "PickUpAddress");
@@ -165,8 +163,7 @@ namespace Hotel.iOS.Factories
 				}
 
 				transferRequestModel.Total = childrenDictionary.ContainsKey(new NSString("Total")) ? childrenDictionary["Total"].ToString() : null;
-				transferRequestModel.DriverLocation = childrenDictionary.ContainsKey(new NSString("DriverLocation")) ? childrenDictionary["DriverLocation"].ToString() : null;
-				transferRequestModel.ClientLocation = childrenDictionary.ContainsKey(new NSString("ClientLocation")) ? childrenDictionary["ClientLocation"].ToString() : null;
+				transferRequestModel.DriverLocation = childrenDictionary.ContainsKey(new NSString("InProgressKey")) ? childrenDictionary["InProgressKey"].ToString() : null;
 				transferRequestModel.ScheduleTime = childrenDictionary.ContainsKey(new NSString("ScheduleTime")) ? childrenDictionary["ScheduleTime"].ToString() : null;
 				transferRequestModel.PartnerInstallationId = childrenDictionary.ContainsKey(new NSString("PartnerInstallationId")) ? childrenDictionary["PartnerInstallationId"].ToString() : null;
 				transferRequestModel.PickUpAddress = childrenDictionary.ContainsKey(new NSString("PickUpAddress")) ? childrenDictionary["PickUpAddress"].ToString() : null;
@@ -247,6 +244,5 @@ namespace Hotel.iOS.Factories
 
 			return transferRequestModels;
 		}
-
-	}
+    }
 }
