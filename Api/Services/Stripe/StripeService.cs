@@ -268,6 +268,7 @@ namespace Api.Services.Stripe
 				}
 
 				string collectionItemUrlPath;
+				string inProgressKey = null;
 				switch (paymentRequest.requesttype)
 				{
 					case nameof(MealRequest):
@@ -278,6 +279,11 @@ namespace Api.Services.Stripe
 					case nameof(TransferRequest):
 						{
 							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(paymentRequest.requestkey);
+							if (UpdatedStatus == (int)Enums.PaymentStatus.Paid)
+							{
+								string jsonString = JsonConvert.SerializeObject(new TransferInProgressRequest{ServiceRequestKey = paymentRequest.requestkey});
+								inProgressKey = await this.FirebaseRestClientService.CreateCollectionItem<TransferInProgressRequest>(Utils.GetFirebaseCollectionPath<TransferInProgressRequest>(), jsonString);
+							}
 							break;
 						}
 					default:
@@ -287,29 +293,19 @@ namespace Api.Services.Stripe
 				}
 
 				//Patch the new Status 
-				string jsonUpdatedStatusPatch = "";
+				string jsonUpdatedStatusPatch = "{"
+				                             +
+				                             $"\"Status\":{UpdatedStatus}"
+				                             +
+				                             $",\"InstallationId_Status\":\"{paymentRequest.installationId}_{UpdatedStatus}\""
+				                             +
+				                             $"{(!string.IsNullOrEmpty(redirectURL) ? $",\"Payment3DSecureRedirectUrl\":\"{redirectURL}\"" : "")}"
+				                             +
+				                             $"{(!string.IsNullOrEmpty(inProgressKey) ? $",\"InProgressKey\":\"{inProgressKey}\"" : "")}"
+				                             +
+				                             "}";
 
-				if (!string.IsNullOrWhiteSpace(redirectURL))
-				{
-					jsonUpdatedStatusPatch = "{" +
-					                         $"\"Status\":{UpdatedStatus}"
-					                         + "," +
-					                         $"\"InstallationId_Status\":\"{paymentRequest.installationId}_{UpdatedStatus}\""
-					                         + "," +
-					                         $"\"Payment3DSecureRedirectUrl\":\"{redirectURL}\""
-					                         +
-										 "}";
-				}
-				else
-				{
-					jsonUpdatedStatusPatch = "{" +
-					                         $"\"Status\":{UpdatedStatus}"
-					                         + "," +
-					                         $"\"InstallationId_Status\":\"{paymentRequest.installationId}_{UpdatedStatus}\""
-					                         +
-									 "}";
-				}
-				
+
 				await this.FirebaseRestClientService.UpdateCollectionItem(collectionItemUrlPath, jsonUpdatedStatusPatch);
 
 				//Patch the payment info
@@ -322,6 +318,14 @@ namespace Api.Services.Stripe
 				});
 
 				await this.FirebaseRestClientService.UpdateCollectionItem(collectionItemUrlPath, paymentInfoJson);
+
+				if (UpdatedStatus == (int)Enums.PaymentStatus.Paid)
+				{
+					_ = Task.Run(async () =>
+					 {
+						 await SendReceiptEmail(paymentIntent?.ReceiptEmail, paymentId);
+					 });
+				}
 			}
 			catch (Exception ex)
 			{

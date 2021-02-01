@@ -824,8 +824,10 @@ namespace Hotel.Droid.Activities
 						string destinationAddress = childSnapshot.Child("DestinationAddress").Value.ToString();
 						string total = childSnapshot.Child("Total").Value.ToString();
 						string userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
+						string inProgressKey = snapshot.Child("InProgressKey").Value.ToString();
 
-						TransferRequest model = TransferRequestModelsFactory.FromFirebaseObject(id, installationId, pickUpLat, pickUpLng, destinationLat, destinationLng, requestTime, scheduleTime, reservationCode, status, pickupAddress, destinationAddress, total, userIdentifier, partnerInstallationId);
+						TransferRequest model = TransferRequestModelsFactory.FromFirebaseObject(id, installationId, pickUpLat, pickUpLng, destinationLat, destinationLng, requestTime, scheduleTime, reservationCode, status, pickupAddress, destinationAddress, total, partnerInstallationId, userIdentifier);
+						model.InProgressKey = inProgressKey;
 						model.Key = childSnapshot.Key;
 
 						transferRequestModels.Add(model);
