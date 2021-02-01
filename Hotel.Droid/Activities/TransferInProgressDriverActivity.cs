@@ -65,7 +65,8 @@ namespace Hotel.Droid.Activities
 		private IValueEventListener firebaseStatusChangeEventListener;
 		private float defaultZoomLevel = 15f;
 		private Snackbar messageSnackBar;
-		private string currentTransferInProgressKey;
+		private string currentRequestKey;
+		private string currentInProgressKey;
 		private AlertDialog transferRequestInProgressDialog;
 		private int transferRequestNoClientResponseElapsedTime = default(int);
 		private bool hasZoomedAfterBothLocationUpdates;
@@ -73,10 +74,7 @@ namespace Hotel.Droid.Activities
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
 			base.OnCreate(savedInstanceState);
-
-			//Set the locale
-			//base.SetLocale();
-
+			
 			SetContentView(Resource.Layout.activity_transfer_in_progress_driver);
 
 			if (this.SupportActionBar == null)
@@ -100,7 +98,7 @@ namespace Hotel.Droid.Activities
 		protected override void OnSaveInstanceState(Bundle outState)
 		{
 			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
-			existingExtras.PutString("CurrentTransferInProgressKey", this.currentTransferInProgressKey);
+			existingExtras.PutString("RequestKey", this.currentRequestKey);
 			this.Intent?.PutExtras(existingExtras);
 			base.OnSaveInstanceState(outState);
 		}
@@ -119,25 +117,24 @@ namespace Hotel.Droid.Activities
 
 		private void Init()
 		{
-			if (!string.IsNullOrEmpty(this.Intent?.GetStringExtra("RequestKey")))
-			{
-				this.currentTransferInProgressKey = this.Intent.GetStringExtra("RequestKey");
-			}
-
-			if (this.currentTransferInProgressKey == null)
+			if (string.IsNullOrEmpty(this.Intent?.GetStringExtra("RequestKey")))
 			{
 				Finish();
 			}
-
-			mapFragment = this.SupportFragmentManager.FindFragmentById(Resource.Id.transfer_in_progress_driver_map_container) as CustomMapFragment;
-			ParentView = FindViewById<ConstraintLayout>(Resource.Id.transfer_in_progress_driver_constraint);
-			if (mMap == null)
-			{
-				mapFragment?.GetMapAsync(this);
-			}
 			else
 			{
-				CheckForInProgressTransferRequests();
+				this.currentRequestKey = this.Intent.GetStringExtra("RequestKey");
+
+				mapFragment = this.SupportFragmentManager.FindFragmentById(Resource.Id.transfer_in_progress_driver_map_container) as CustomMapFragment;
+				ParentView = FindViewById<ConstraintLayout>(Resource.Id.transfer_in_progress_driver_constraint);
+				if (mMap == null)
+				{
+					mapFragment?.GetMapAsync(this);
+				}
+				else
+				{
+					CheckForTransferRequest();
+				}
 			}
 		}
 
@@ -147,10 +144,10 @@ namespace Hotel.Droid.Activities
 
 			mMap = googleMap;
 
-			CheckForInProgressTransferRequests();
+			CheckForTransferRequest();
 		}
 
-		private void CheckForInProgressTransferRequests()
+		private void CheckForTransferRequest()
 		{
 			if (firebaseInProgressTransferRequestsEventListener != null)
 			{
@@ -161,24 +158,19 @@ namespace Hotel.Droid.Activities
 			{
 				firebaseCheckForInProgressTransferRequestsQuery = ServicesProvider.FirebaseClient.Instance
 										.GetReference(Utils.GetCollectionName(Enums.HotelServices.Transfer))
-										.Child(this.currentTransferInProgressKey).Child("Status");
+										.Child(this.currentRequestKey);
 			}
 
-			firebaseInProgressTransferRequestsEventListener = new FirebaseTransferRequestInProgressEventListener(this, Enums.TransferInProgressMode.Driver);
-
+			firebaseInProgressTransferRequestsEventListener = new FirebaseTransferRequestEventListener(this);
 			firebaseCheckForInProgressTransferRequestsQuery.AddListenerForSingleValueEvent(firebaseInProgressTransferRequestsEventListener);
 		}
 
-		public void HandleCheckForInProgressTransferRequests(bool? inprogressTransferRequest)
+		public void HandleTransferRequest(TransferRequest model)
 		{
-			if (firebaseInProgressTransferRequestsEventListener != null)
+			if (model.Status == Enums.TransferRequestStatus.InProgress)
 			{
-				//Remove the InProgressListener
-				firebaseCheckForInProgressTransferRequestsQuery?.RemoveEventListener(firebaseInProgressTransferRequestsEventListener);
-			}
-
-			if (inprogressTransferRequest != null && inprogressTransferRequest == true)
-			{
+				this.currentRequestKey = model.Key;
+				this.currentInProgressKey = model.InProgressKey;
 				InitTransferInProgressFlow();
 			}
 			else
@@ -201,14 +193,14 @@ namespace Hotel.Droid.Activities
 			}
 			else if (action == Enums.TransferRequestStatus.DriverCanceled)
 			{
-				(new UpdateTransferRequestStatusTask(this, this.currentTransferInProgressKey, Enums.TransferRequestStatus.DriverCanceled, Enums.TransferInProgressMode.Driver))
+				(new UpdateTransferRequestStatusTask(this, this.currentRequestKey, Enums.TransferRequestStatus.DriverCanceled, Enums.TransferInProgressMode.Driver))
 					.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 			}
 		}
 
 		private void HandleSnackBarClick()
 		{
-			(new UpdateTransferRequestStatusTask(this, this.currentTransferInProgressKey, Enums.TransferRequestStatus.Completed, Enums.TransferInProgressMode.Driver))
+			(new UpdateTransferRequestStatusTask(this, this.currentRequestKey, Enums.TransferRequestStatus.Completed, Enums.TransferInProgressMode.Driver))
 				.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
@@ -233,10 +225,9 @@ namespace Hotel.Droid.Activities
 				{
 					if (this.driverLatestLocation != null)
 					{
-						string clientLatestLocationString =
-							$"{this.driverLatestLocation.LatestLocation.Latitude}-{this.driverLatestLocation.LatestLocation.Longitude}";
-
-						FirebaseTransferRequestInProgressUpdateLocationPostTask updateClientLocationTask = new FirebaseTransferRequestInProgressUpdateLocationPostTask(this.currentTransferInProgressKey, clientLatestLocationString, Enums.TransferInProgressMode.Driver);
+						string driverLatestLocationString = $"{this.driverLatestLocation.LatestLocation.Latitude}-{this.driverLatestLocation.LatestLocation.Longitude}";
+						
+						FirebaseTransferRequestInProgressUpdateLocationPostTask updateClientLocationTask = new FirebaseTransferRequestInProgressUpdateLocationPostTask(this.currentInProgressKey, driverLatestLocationString, Enums.TransferInProgressMode.Driver);
 						updateClientLocationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 					}
 					return this.heartBeatObservable;
@@ -261,8 +252,8 @@ namespace Hotel.Droid.Activities
 				firebaseTransferInProgressClientLocationDatabaseReference?.RemoveEventListener(firebaseTransferInProgressClientLocationChangeEventListener);
 
 			firebaseTransferInProgressClientLocationDatabaseReference = ServicesProvider.FirebaseClient.Instance.
-					GetReference(Utils.GetCollectionName(Enums.HotelServices.Transfer))
-					.Child(this.currentTransferInProgressKey).Child("ClientLocation");
+					GetReference(Utils.GetFirebaseCollectionName<TransferInProgressRequest>())
+					.Child(this.currentInProgressKey).Child("ClientLocation");
 
 			firebaseTransferInProgressClientLocationChangeEventListener = new FirebaseTransferRequestInProgressLocationChangeEventListener(this);
 
@@ -456,10 +447,9 @@ namespace Hotel.Droid.Activities
 
 			firebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.
 					GetReference(Utils.GetCollectionName(Enums.HotelServices.Transfer))
-					.Child(this.currentTransferInProgressKey).Child("Status");
+					.Child(this.currentRequestKey).Child("Status");
 
-			firebaseStatusChangeEventListener = new FirebaseTransferRequestInProgressStatusChangeListener(this, this.currentTransferInProgressKey);
-
+			firebaseStatusChangeEventListener = new FirebaseTransferRequestInProgressStatusChangeListener(this, this.currentRequestKey);
 			firebaseStatusDatabaseReference.AddValueEventListener(firebaseStatusChangeEventListener);
 		}
 
@@ -479,7 +469,7 @@ namespace Hotel.Droid.Activities
 
 			AddMarkerOnMap(Enums.TransferInProgressMode.Driver, new LatLng( location.Latitude, location.Longitude));
 
-			FirebaseTransferRequestInProgressUpdateLocationPostTask updateClientLocationTask = new FirebaseTransferRequestInProgressUpdateLocationPostTask(this.currentTransferInProgressKey, driverLatestLocationString, Enums.TransferInProgressMode.Driver);
+			FirebaseTransferRequestInProgressUpdateLocationPostTask updateClientLocationTask = new FirebaseTransferRequestInProgressUpdateLocationPostTask(this.currentInProgressKey, driverLatestLocationString, Enums.TransferInProgressMode.Driver);
 			updateClientLocationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
@@ -774,5 +764,51 @@ namespace Hotel.Droid.Activities
 				activity?.HandleSnackBarClick();
 			}
 		}
+
+		private class FirebaseTransferRequestEventListener : Java.Lang.Object, IValueEventListener
+		{
+			private WeakReference<TransferInProgressDriverActivity> weakActivity;
+
+			public FirebaseTransferRequestEventListener(TransferInProgressDriverActivity activity)
+			{
+				this.weakActivity = new WeakReference<TransferInProgressDriverActivity>(activity);
+			}
+
+			public void OnCancelled(DatabaseError error)
+			{
+
+			}
+
+			public void OnDataChange(DataSnapshot snapshot)
+			{
+				this.weakActivity.TryGetTarget(out TransferInProgressDriverActivity activity);
+				if (activity != null && snapshot?.Value != null)
+				{
+					string destinationLat = snapshot.Child("DestinationLat").Value.ToString();
+					string destinationLng = snapshot.Child("DestinationLng").Value.ToString();
+					string id = snapshot.Child("Id").Value.ToString();
+					string installationId = snapshot.Child("InstallationId").Value.ToString();
+					string pickUpLat = snapshot.Child("PickUpLat").Value.ToString();
+					string pickUpLng = snapshot.Child("PickUpLng").Value.ToString();
+					long requestTime = long.Parse(snapshot.Child("RequestTime").Value.ToString());
+					string status = snapshot.Child("Status").Value.ToString();
+					string scheduleTime = snapshot.Child("ScheduleTime").Value.ToString();
+					string reservationCode = snapshot.Child("ReservationCode").Value.ToString();
+					string partnerInstallationId = snapshot.Child("PartnerInstallationId").Value.ToString();
+					string pickupAddress = snapshot.Child("PickUpAddress").Value.ToString();
+					string destinationAddress = snapshot.Child("DestinationAddress").Value.ToString();
+					string total = snapshot.Child("Total").Value.ToString();
+					string userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
+					string inProgressKey = snapshot.Child("InProgressKey").Value.ToString();
+
+					TransferRequest model = TransferRequestModelsFactory.FromFirebaseObject(id, installationId, pickUpLat, pickUpLng, destinationLat, destinationLng, requestTime, scheduleTime, reservationCode, status, pickupAddress, destinationAddress, total, partnerInstallationId, userIdentifier);
+					model.InProgressKey = inProgressKey;
+					model.Key = snapshot.Key;
+					
+					activity.HandleTransferRequest(model);
+				}
+			}
+		}
+
 	}
 }

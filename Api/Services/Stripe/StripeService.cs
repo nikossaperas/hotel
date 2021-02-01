@@ -282,7 +282,14 @@ namespace Api.Services.Stripe
 							if (UpdatedStatus == (int)Enums.PaymentStatus.Paid)
 							{
 								string jsonString = JsonConvert.SerializeObject(new TransferInProgressRequest{ServiceRequestKey = paymentRequest.requestkey});
-								inProgressKey = await this.FirebaseRestClientService.CreateCollectionItem<TransferInProgressRequest>(Utils.GetFirebaseCollectionPath<TransferInProgressRequest>(), jsonString);
+								try
+								{
+									inProgressKey = await this.FirebaseRestClientService.CreateCollectionItem<TransferInProgressRequest>(Utils.GetFirebaseCollectionPath<TransferInProgressRequest>(), jsonString);
+								}
+								catch (Exception ex)
+								{
+									this.Logger.LogError("Unable to get InProgress key:" + ex.Message);
+								}
 							}
 							break;
 						}

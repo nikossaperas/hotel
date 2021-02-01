@@ -33,10 +33,6 @@ namespace Framework.Models
 
 		public string InProgressKey { get; set; }
 		
-		public string ClientLocation { get; set; }
-
-		public string DriverLocation { get; set; }
-
 		public string ReservationCode { get; set; }
 
 		public string PartnerInstallationId { get; set; }
