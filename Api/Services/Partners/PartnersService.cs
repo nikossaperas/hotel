@@ -98,10 +98,22 @@ namespace Api.Services.Partners
 				if (!(attribute is ServiceRequestRoleHandlerAttribute serviceRequestRoleHandlerAttribute))
 					return;
 
-				Enums.Role handlerRole = serviceRequestRoleHandlerAttribute.GetRole();
+				Enums.Role[] roles = serviceRequestRoleHandlerAttribute.GetRoles();
 
 				//Get all Partners in Role!
-				List<IdentityUser> partnersInRole = await this.IdentityService.GetPartners(inRole: handlerRole);
+				List<IdentityUser> partnersInRole = new List<IdentityUser>();
+
+				foreach (var role in roles)
+				{
+					List<IdentityUser> partners = await this.IdentityService.GetPartners(inRole: role);
+					foreach (var partner in partners)
+					{
+						if (partnersInRole.All(x => x.Id != partner.Id))
+						{
+							partnersInRole.Add(partner);
+						}
+					}
+				}
 
 				foreach (var partner in partnersInRole)
 				{

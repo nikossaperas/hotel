@@ -1,10 +1,8 @@
 ﻿using Framework.Common;
 using Framework.Interfaces;
-using Framework.Models.Attributes;
 
 namespace Framework.Models
-{
-	[ServiceRequestRoleHandler(Enums.Role.PartnersAdministrator)]
+{	
 	public class BasicServiceRequest : IRequestModel
 	{
 		public BasicServiceRequest()
