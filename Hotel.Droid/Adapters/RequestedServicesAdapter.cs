@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Android.Runtime;
 using Android.Views;
 using AndroidX.RecyclerView.Widget;
+using Framework.Common;
 using Framework.Helpers;
 using Framework.Interfaces;
 using Framework.Models;
@@ -71,6 +72,7 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
 						itemHolder.TextViewTotal.Text = string.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.baggagesrequest);
+						itemHolder.ButtonInProgress.Visibility = ViewStates.Gone;
 						break;
 					}
 				case TransferRequest transferRequest:
@@ -82,6 +84,7 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewTotal.Visibility = ViewStates.Visible;
 						itemHolder.TextViewTotal.Text = "Total: " + transferRequest.Total + "€";
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.ic_menu_transfer_request);
+						itemHolder.ButtonInProgress.Visibility = transferRequest.Status == Enums.TransferRequestStatus.InProgress ? ViewStates.Visible : ViewStates.Gone;
 						break;
 					}
 				case LateCheckOutRequest lateCheckOutRequest:
@@ -93,6 +96,7 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
 						itemHolder.TextViewTotal.Text = string.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.latecheckout);
+						itemHolder.ButtonInProgress.Visibility = ViewStates.Gone;
 						break;
 					}
 				case EarlyCheckInRequest earlyCheckInRequest:
@@ -104,6 +108,7 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
 						itemHolder.TextViewTotal.Text = string.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.earlycheckin);
+						itemHolder.ButtonInProgress.Visibility = ViewStates.Gone;
 						break;
 					}
 				case HotelShopRequest hotelShopRequest:
@@ -115,6 +120,7 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
 						itemHolder.TextViewTotal.Text = string.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.hoteinshoprequest);
+						itemHolder.ButtonInProgress.Visibility = ViewStates.Gone;
 						break;
 					}
 				case SunbedRequest sunbedRequest:
@@ -126,6 +132,7 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
 						itemHolder.TextViewTotal.Text = string.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.sunbedrequest);
+						itemHolder.ButtonInProgress.Visibility = ViewStates.Gone;
 						break;
 					}
 
@@ -139,6 +146,7 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewTotal.Visibility = ViewStates.Visible;
 						itemHolder.TextViewTotal.Text = "Total: " + mealRequest.Total + "€";
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.ic_menu_meal_request);
+						itemHolder.ButtonInProgress.Visibility = ViewStates.Gone;
 						break;
 					}
 				case AmenitiesRequest amenitiesRequest:
@@ -150,6 +158,7 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
 						itemHolder.TextViewTotal.Text = string.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.amenitiesrequest);
+						itemHolder.ButtonInProgress.Visibility = ViewStates.Gone;
 						break;
 					}
 				case ACOnDemandRequest aCOnDemandRequest:
@@ -161,6 +170,7 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
 						itemHolder.TextViewTotal.Text = string.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.acondeandrequest);
+						itemHolder.ButtonInProgress.Visibility = ViewStates.Gone;
 						break;
 					}
 				case WineCoctailRequest wineCocktailRequest:
@@ -172,6 +182,7 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
 						itemHolder.TextViewTotal.Text = string.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.cocktailrequest);
+						itemHolder.ButtonInProgress.Visibility = ViewStates.Gone;
 						break;
 					}
 				case BreakfastInBedRequest breakfastInBedRequest:
@@ -183,6 +194,7 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
 						itemHolder.TextViewTotal.Text = string.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.breakfastinbedrequest);
+						itemHolder.ButtonInProgress.Visibility = ViewStates.Gone;
 						break;
 					}
 				case DoNotDisturbRequest doNotDisturbRequest:
@@ -194,6 +206,7 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
 						itemHolder.TextViewTotal.Text = string.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.donotdisturbrequest);
+						itemHolder.ButtonInProgress.Visibility = ViewStates.Gone;
 						break;
 					}
 			}

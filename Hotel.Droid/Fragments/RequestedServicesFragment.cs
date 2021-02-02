@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
+using Android.Content;
 using Android.OS;
 using Android.Runtime;
 using Android.Views;
@@ -24,6 +25,7 @@ using Framework.Common;
 using Framework.Helpers;
 using Framework.Interfaces;
 using Framework.Models;
+using Hotel.Droid.Activities;
 using Object = Java.Lang.Object;
 
 namespace Hotel.Droid.Fragments
@@ -245,7 +247,7 @@ namespace Hotel.Droid.Fragments
 			base.OnStop();
 		}
 
-		public void HandleButtonViewClick(string keyItemClicked)
+		public void HandleButtonViewClick(View senderView,string keyItemClicked)
 		{
 			RequestedServicesAdapter mealRequestsMonitorAdapter = this.requestedServicesRecycler.GetAdapter() as RequestedServicesAdapter;
 			IRequestModel modelItem = mealRequestsMonitorAdapter?.GetModel()?.FirstOrDefault(m => m.Key == keyItemClicked);
@@ -259,11 +261,27 @@ namespace Hotel.Droid.Fragments
 				}
 				else if (modelItem is TransferRequest transferRequestModel)
 				{
-					this.requestedServiceDetailsDialog?.Dismiss();
-					this.requestedServiceDetailsDialog = new MapDialogFragment(transferRequestModel);
-					this.requestedServiceDetailsDialog.Show(this.Activity.SupportFragmentManager, "transfer_request_dialog");
+					if (senderView.Id == Resource.Id.requested_service_item_image)
+					{
+						this.requestedServiceDetailsDialog?.Dismiss();
+						this.requestedServiceDetailsDialog = new MapDialogFragment(transferRequestModel);
+						this.requestedServiceDetailsDialog.Show(this.Activity.SupportFragmentManager, "transfer_request_dialog");
+					}
+					else if (senderView.Id == Resource.Id.requested_service_item_inprogress_button)
+					{
+						GoToTransferInProgressActivity(transferRequestModel.Key,Enums.PaymentType.TransferRequest);
+					}
 				}
 			}
+		}
+
+		private void GoToTransferInProgressActivity(string requestKey,string requestType)
+		{
+			//Navigate to the TransferRequestInProgress for the client
+			Intent transferInProgressActivityIntent = new Intent(this.Context, typeof(TransferInProgressClientActivity));
+			transferInProgressActivityIntent.PutExtra("RequestKey", requestKey);
+			transferInProgressActivityIntent.PutExtra("RequestType", requestType);
+			StartActivity(transferInProgressActivityIntent);
 		}
 
 		private class FirebaseRequestEventListener : Java.Lang.Object, IValueEventListener

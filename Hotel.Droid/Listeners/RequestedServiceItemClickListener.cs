@@ -34,7 +34,7 @@ namespace Hotel.Droid.Listeners
 				if (adapter != null && holder != null)
 				{
 					IRequestModel requestedServicesModelItem = adapter.GetModel().ElementAt(itemPosition);
-					fragment.HandleButtonViewClick(requestedServicesModelItem.Key);
+					fragment.HandleButtonViewClick(senderView,requestedServicesModelItem.Key);
 				}
 			}
 		}
