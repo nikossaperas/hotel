@@ -13,6 +13,7 @@ using Android.Content;
 using Framework.Common;
 using Android.Content.PM;
 using Android.Graphics;
+using AndroidX.ConstraintLayout.Widget;
 using Firebase.Database;
 using Framework.Helpers;
 using Framework.Models;
@@ -75,8 +76,9 @@ namespace Hotel.Droid.Activities
 			this.ChargeTheRoomButton = this.FindViewById<Button>(Resource.Id.paymentmethod_chargetheroom_button);
 			this.CreditCardButton = this.FindViewById<Button>(Resource.Id.paymentmethod_creditcard_button);
 			this.ChargeTheRoomProgressBar = this.FindViewById<ProgressBar>(Resource.Id.paymentmethod_chargetheroom_chargetheroom_progress);
+			this.ParentView = this.FindViewById<ConstraintLayout>(Resource.Id.paymentmethod_chargetheroom_wrapper);
 
-			if (this.ChargeTheRoomButton == null || this.CreditCardButton == null || this.ChargeTheRoomProgressBar == null)
+			if (this.ChargeTheRoomButton == null || this.CreditCardButton == null || this.ChargeTheRoomProgressBar == null || this.ParentView == null)
 				return;
 
 			if (string.IsNullOrEmpty(this.RequestKey) || string.IsNullOrEmpty(this.RequestType))
@@ -97,20 +99,20 @@ namespace Hotel.Droid.Activities
 						this.CreditCardButton.Enabled = false;
 						this.ChargeTheRoomButton.Enabled = false;
 						this.ChargeTheRoomProgressBar.Visibility = ViewStates.Visible;
-						
-						bool successfullyChargedTheRoom = await ChargeTheRoom(this.RequestType,this.RequestKey);
-						
+
+						bool successfullyChargedTheRoom = await ChargeTheRoom(this.RequestType, this.RequestKey);
+
 						if (successfullyChargedTheRoom)
 						{
 							this.CreditCardButton.Enabled = true;
 							this.ChargeTheRoomButton.Enabled = true;
 							this.ChargeTheRoomProgressBar.Visibility = ViewStates.Gone;
-							
+
 							string message = null;
 
 							if (this.RequestType == Enums.PaymentType.TransferRequest)
 							{
-								message =  this.ClosePaymentAfterResponse ? GetString(Resource.String.TransferRequestClientWillBeNotified) : GetString(Resource.String.TransferRequestDriverWillStart);
+								message = this.ClosePaymentAfterResponse ? GetString(Resource.String.TransferRequestClientWillBeNotified) : GetString(Resource.String.TransferRequestDriverWillStart);
 							}
 							else if (this.RequestType == Enums.PaymentType.MealRequest)
 							{
@@ -138,7 +140,7 @@ namespace Hotel.Droid.Activities
 					.SubscribeOn(TaskPoolScheduler.Default)
 					.ObserveOn(SynchronizationContext.Current)
 					.Subscribe();
-			
+
 			this.CreditCardClickObservable?.Dispose();
 			this.CreditCardClickObservable = Observable.FromEventPattern(
 					handler => this.CreditCardButton.Click += handler,
@@ -152,21 +154,21 @@ namespace Hotel.Droid.Activities
 					this.CreditCardButton.Enabled = false;
 					this.ChargeTheRoomButton.Enabled = false;
 					this.ChargeTheRoomProgressBar.Visibility = ViewStates.Gone;
-					
+
 					//GoToStripePaymentActivity
 					Intent paymentActivityIntent = new Intent(Application.Context, typeof(StripePaymentActivity));
 					paymentActivityIntent.PutExtra("RequestKey", this.RequestKey);
 					paymentActivityIntent.PutExtra("RequestType", this.RequestType);
 					paymentActivityIntent.PutExtra("ClosePaymentAfterResponse", this.ClosePaymentAfterResponse);
-					
+
 					StartActivity(paymentActivityIntent);
-					
+
 					Finish();
 				});
-			
+
 			InitPaymentMethodSelectionFlow();
 		}
-		
+
 		private void InitPaymentMethodSelectionFlow()
 		{
 			GetRequestFromFirebase();
@@ -267,10 +269,10 @@ namespace Hotel.Droid.Activities
 			{
 				firebaseGetItemEventListener = new FirebaseMealRequestGetItemEventListener(this);
 			}
-			
+
 			firebaseGetItemQuery.AddListenerForSingleValueEvent(firebaseGetItemEventListener);
 		}
-		
+
 		private async Task<bool> ChargeTheRoom(string serviceType, string serviceKey)
 		{
 			try

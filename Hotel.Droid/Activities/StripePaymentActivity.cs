@@ -344,7 +344,8 @@ namespace Hotel.Droid.Activities
 		{
 			this.requestKey = values["RequestKey"];
 			this.requestType = values["RequestType"];
-			this.closePaymentAfterResponse = bool.Parse(values["ClosePaymentAfterResponse"]);
+			//TODO:Why this is null??
+			bool.TryParse(values["ClosePaymentAfterResponse"],out this.closePaymentAfterResponse);
 
 			GetRequestFromFirebase(this.requestType);
 		}
