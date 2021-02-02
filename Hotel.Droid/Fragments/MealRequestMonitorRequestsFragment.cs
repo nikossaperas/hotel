@@ -447,15 +447,6 @@ namespace Hotel.Droid.Fragments
 				this.weekMealRequestsMonitorFragment.TryGetTarget(out MealRequestMonitorRequestsFragment mealRequestsMonitorFragment);
 				if (mealRequestsMonitorFragment != null && snapshot?.Value != null)
 				{
-					long requestTime = long.Parse(snapshot.Child("RequestTime").Value.ToString());
-					string status = int.Parse(snapshot.Child("Status").Value.ToString()).ToString();
-					bool haveOnRestaurant = bool.Parse(snapshot.Child("HaveOnRestaurant").Value.ToString());
-					bool haveOnRoom = bool.Parse(snapshot.Child("HaveOnRoom").Value.ToString());
-					string id = snapshot.Child("Id").Value.ToString();
-					string installationId = snapshot.Child("InstallationId").Value.ToString();
-					string notes = snapshot.Child("Notes").Value.ToString();
-					string userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
-
 					HashMap hashMap = snapshot.Child("BasketItems").Value.JavaCast<HashMap>();
 					Dictionary<string, MealRequestBasketItem> basketItems = new Dictionary<string, MealRequestBasketItem>();
 					foreach (object hashMapKey in hashMap.KeySet())
@@ -477,20 +468,8 @@ namespace Hotel.Droid.Fragments
 							basketItems.Add(hashMapKey.ToString(), basketItem);
 						}
 					}
-					string reservationCode = snapshot.Child("ReservationCode").Value.ToString();
-					string total = snapshot.Child("Total").Value.ToString();
-
-					MealRequest mealRequest = MealRequestModelsFactory.FromFirebaseObject(status, snapshot.Key);
-					mealRequest.Key = snapshot.Key;
-					mealRequest.Id = id;
-					mealRequest.HaveOnRestaurant = haveOnRestaurant;
-					mealRequest.HaveOnRoom = haveOnRoom;
-					mealRequest.InstallationId = installationId;
-					mealRequest.RequestTime = requestTime;
-					mealRequest.ReservationCode = reservationCode;
-					mealRequest.Total = total;
-					mealRequest.Notes = notes;
-					mealRequest.UserIdentifier = userIdentifier;
+					
+					MealRequest mealRequest = MealRequestModelsFactory.FromSnapshot(snapshot);
 					mealRequest.BasketItems = basketItems;
 
 					mealRequestsMonitorFragment.HandleMealRequestAdded(mealRequest);
@@ -502,15 +481,6 @@ namespace Hotel.Droid.Fragments
 				this.weekMealRequestsMonitorFragment.TryGetTarget(out MealRequestMonitorRequestsFragment mealRequestsMonitorFragment);
 				if (mealRequestsMonitorFragment != null && snapshot?.Value != null)
 				{
-					long requestTime = long.Parse(snapshot.Child("RequestTime").Value.ToString());
-					string status = int.Parse(snapshot.Child("Status").Value.ToString()).ToString();
-					bool haveOnRestaurant = bool.Parse(snapshot.Child("HaveOnRestaurant").Value.ToString());
-					bool haveOnRoom = bool.Parse(snapshot.Child("HaveOnRoom").Value.ToString());
-					string id = snapshot.Child("Id").Value.ToString();
-					string installationId = snapshot.Child("InstallationId").Value.ToString();
-					string notes = snapshot.Child("Notes").Value.ToString();
-					string userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
-
 					HashMap hashMap = snapshot.Child("BasketItems").Value.JavaCast<HashMap>();
 					Dictionary<string, MealRequestBasketItem> basketItems = new Dictionary<string, MealRequestBasketItem>();
 					foreach (object hashMapKey in hashMap.KeySet())
@@ -531,19 +501,9 @@ namespace Hotel.Droid.Fragments
 							basketItems.Add(hashMapKey.ToString(), basketItem);
 						}
 					}
-					string reservationCode = snapshot.Child("ReservationCode").Value.ToString();
-					string total = snapshot.Child("Total").Value.ToString();
-					MealRequest mealRequest = MealRequestModelsFactory.FromFirebaseObject(status, snapshot.Key);
-					mealRequest.Key = snapshot.Key;
-					mealRequest.Id = id;
-					mealRequest.HaveOnRestaurant = haveOnRestaurant;
-					mealRequest.HaveOnRoom = haveOnRoom;
-					mealRequest.InstallationId = installationId;
-					mealRequest.RequestTime = requestTime;
-					mealRequest.ReservationCode = reservationCode;
-					mealRequest.Total = total;
-					mealRequest.Notes = notes;
-					mealRequest.UserIdentifier = userIdentifier;
+					
+					MealRequest mealRequest = MealRequestModelsFactory.FromSnapshot(snapshot);
+					
 					mealRequest.BasketItems = basketItems;
 
 					mealRequestsMonitorFragment.HandleMealRequestChanged(mealRequest);

@@ -94,6 +94,7 @@
     <Compile Include="Activities\MealRequestItemDetailsActivity.cs" />
     <Compile Include="Activities\MealRequestsMonitorActivity.cs" />
     <Compile Include="Activities\EventActivity.cs" />
+    <Compile Include="Activities\PaymentMethodSelectionActivity.cs" />
     <Compile Include="Activities\RoomAmenitiesActivity.cs" />
     <Compile Include="Activities\BasicServicesActivity.cs" />
     <Compile Include="Activities\ServiceRequestNotificationActivity.cs" />
@@ -1041,6 +1042,9 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\drawable\button_red_ripple.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\activity_payment_method_selection.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.

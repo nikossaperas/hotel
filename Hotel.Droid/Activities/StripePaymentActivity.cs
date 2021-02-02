@@ -942,24 +942,7 @@ namespace Hotel.Droid.Activities
 					TransferRequest transferRequest = null;
 					if (snapshot?.Value != null)
 					{
-						string destinatinLat = snapshot.Child("DestinationLat").Value.ToString();
-						string destinatinLng = snapshot.Child("DestinationLng").Value.ToString();
-						string id = snapshot.Child("Id").Value.ToString();
-						string installationId = snapshot.Child("InstallationId").Value.ToString();
-						string pickUpLat = snapshot.Child("PickUpLat").Value.ToString();
-						string pickUpLng = snapshot.Child("PickUpLng").Value.ToString();
-						long requestTime = long.Parse(snapshot.Child("RequestTime").Value.ToString());
-						string status = snapshot.Child("Status").Value.ToString();
-						string scheduleTime = snapshot.Child("ScheduleTime").Value.ToString();
-						string reservationCode = snapshot.Child("ReservationCode").Value.ToString();
-						string partnerInstallationId = snapshot.Child("PartnerInstallationId").Value.ToString();
-						string pickupAddress = snapshot.Child("PickUpAddress").Value.ToString();
-						string destinationAddress = snapshot.Child("DestinationAddress").Value.ToString();
-						string total = snapshot.Child("Total").Value.ToString();
-						string payment3DSecureRedirectUrl = snapshot.Child("Payment3DSecureRedirectUrl").Value.ToString();
-						string userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
-
-						transferRequest = TransferRequestModelsFactory.FromFirebaseObject(id, installationId, pickUpLat, pickUpLng, destinatinLat, destinatinLng, requestTime, scheduleTime, reservationCode, status, pickupAddress, destinationAddress, total, partnerInstallationId, userIdentifier, payment3DSecureRedirectUrl);
+						transferRequest = TransferRequestModelsFactory.FromSnapshot(snapshot);
 					}
 
 					stripePaymentActivity.HandleTransferRequestItemResponse(transferRequest);
@@ -993,7 +976,9 @@ namespace Hotel.Droid.Activities
 						string total = snapshot.Child("Total").Value.ToString();
 						string payment3DSecureRedirectUrl = snapshot.Child("Payment3DSecureRedirectUrl").Value.ToString();
 
-						mealRequest = MealRequestModelsFactory.FromFirebaseObject(status, snapshot.Key, total, payment3DSecureRedirectUrl);
+						mealRequest = MealRequestModelsFactory.FromFirebaseObject(status, snapshot.Key);
+						mealRequest.Total = total;
+						mealRequest.Payment3DSecureRedirectUrl = payment3DSecureRedirectUrl;
 					}
 
 					stripePaymentActivity.HandleMealRequestItemResponse(mealRequest);

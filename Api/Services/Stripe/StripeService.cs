@@ -306,6 +306,8 @@ namespace Api.Services.Stripe
 				                             +
 				                             $",\"InstallationId_Status\":\"{paymentRequest.installationId}_{UpdatedStatus}\""
 				                             +
+				                             $",\"PaymentMethod\":\"{Enums.PaymentMethods.CreditCard}\""
+				                             +
 				                             $"{(!string.IsNullOrEmpty(redirectURL) ? $",\"Payment3DSecureRedirectUrl\":\"{redirectURL}\"" : "")}"
 				                             +
 				                             $"{(!string.IsNullOrEmpty(inProgressKey) ? $",\"InProgressKey\":\"{inProgressKey}\"" : "")}"

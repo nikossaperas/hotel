@@ -135,7 +135,7 @@ namespace Hotel.Droid.Activities
 			titleBarTextView.Text = GetString(Resource.String.TransferRequest);
 			this.SupportActionBar.CustomView = titleBarView;
 		}
-		
+
 		public void Init()
 		{
 			this.ParentView = this.FindViewById<View>(Resource.Id.activity_transfer_request_constraint_layout);
@@ -978,7 +978,7 @@ namespace Hotel.Droid.Activities
 		}
 
 		private void InitTransferRequestFlow()
-		{	
+		{
 			if (InitializeLocationManager() && CheckGPSPermission())
 			{
 				EnableProgressBar();
@@ -1083,16 +1083,12 @@ namespace Hotel.Droid.Activities
 			//Pressed Ok! when the driver accepted the request
 			if (action == Enums.TransferRequestStatus.Accepted)
 			{
-				string currentFirebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+				Intent paymentMethodSelectionActivityIntent = new Intent(Application.Context, typeof(PaymentMethodSelectionActivity));
+				paymentMethodSelectionActivityIntent.PutExtra("RequestKey", this.transferRequest.Key);
+				paymentMethodSelectionActivityIntent.PutExtra("RequestType", Enums.PaymentType.TransferRequest);
+				paymentMethodSelectionActivityIntent.PutExtra("ClosePaymentAfterResponse", (!string.IsNullOrEmpty(this.transferRequest.ScheduleTime)).ToString());
 
-				Intent paymentActivityIntent = new Intent(Application.Context, typeof(StripePaymentActivity));
-
-				paymentActivityIntent.PutExtra("RequestKey", this.transferRequest.Key);
-				paymentActivityIntent.PutExtra("RequestType", Enums.PaymentType.TransferRequest);
-				paymentActivityIntent.PutExtra("FirebaseUserToken", currentFirebaseUserToken);
-				paymentActivityIntent.PutExtra("ClosePaymentAfterResponse", (!string.IsNullOrEmpty(this.transferRequest.ScheduleTime)).ToString());
-
-				this.StartActivity(paymentActivityIntent);
+				StartActivity(paymentMethodSelectionActivityIntent);
 			}
 			else if (action == Enums.TransferRequestStatus.UserCanceled)
 			{
@@ -1101,7 +1097,7 @@ namespace Hotel.Droid.Activities
 
 				//Update the status of the transfer request to canceled
 				if (!string.IsNullOrEmpty(this.transferRequest?.Key))
-				{	
+				{
 					UpdateServiceStatus(this.transferRequest.Key, Enums.TransferRequestStatus.UserCanceled);
 				}
 
@@ -1285,12 +1281,12 @@ namespace Hotel.Droid.Activities
 
 			//Update the status of the service request to canceled
 			if (!string.IsNullOrEmpty(this.transferRequest?.Key))
-			{	
+			{
 				UpdateServiceStatus(this.transferRequest.Key, Enums.TransferRequestStatus.UserCanceled);
 			}
 		}
 
-		private void UpdateServiceStatus(string serviceKey,Enums.TransferRequestStatus newStatus)
+		private void UpdateServiceStatus(string serviceKey, Enums.TransferRequestStatus newStatus)
 		{
 			try
 			{
@@ -1441,13 +1437,13 @@ namespace Hotel.Droid.Activities
 							}
 
 							Address mostProbableAddress = addressList?.FirstOrDefault();
-							if (mostProbableAddress  != null)
+							if (mostProbableAddress != null)
 							{
-								string firstPart = mostProbableAddress .Thoroughfare == mostProbableAddress .FeatureName ?
-									mostProbableAddress .Thoroughfare
-										: $"{mostProbableAddress .Thoroughfare} {mostProbableAddress .FeatureName}";
+								string firstPart = mostProbableAddress.Thoroughfare == mostProbableAddress.FeatureName ?
+									mostProbableAddress.Thoroughfare
+										: $"{mostProbableAddress.Thoroughfare} {mostProbableAddress.FeatureName}";
 
-									this.evaluatedAddress = $"{firstPart} - {mostProbableAddress .Locality}";
+								this.evaluatedAddress = $"{firstPart} - {mostProbableAddress.Locality}";
 							}
 						}
 						catch (Exception ex)
@@ -1638,24 +1634,7 @@ namespace Hotel.Droid.Activities
 						List<TransferRequest> transferRequestModels = new List<TransferRequest>();
 						foreach (DataSnapshot childSnapshot in snapshot.Children.ToEnumerable())
 						{
-
-							string destinatinLat = childSnapshot.Child("DestinationLat").Value.ToString();
-							string destinatinLng = childSnapshot.Child("DestinationLng").Value.ToString();
-							string id = childSnapshot.Child("Id").Value.ToString();
-							string installationId = childSnapshot.Child("InstallationId").Value.ToString();
-							string pickUpLat = childSnapshot.Child("PickUpLat").Value.ToString();
-							string pickUpLng = childSnapshot.Child("PickUpLng").Value.ToString();
-							long requestTime = long.Parse(childSnapshot.Child("RequestTime").Value.ToString());
-							string status = childSnapshot.Child("Status").Value.ToString();
-							string scheduleTime = childSnapshot.Child("ScheduleTime").Value.ToString();
-							string reservationCode = childSnapshot.Child("ReservationCode").Value.ToString();
-							string partnerInstallationId = childSnapshot.Child("PartnerInstallationId").Value.ToString();
-							string pickupAddress = childSnapshot.Child("PickUpAddress").Value.ToString();
-							string destinationAddress = childSnapshot.Child("DestinationAddress").Value.ToString();
-							string total = childSnapshot.Child("Total").Value.ToString();
-							string userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
-
-							TransferRequest model = TransferRequestModelsFactory.FromFirebaseObject(id, installationId, pickUpLat, pickUpLng, destinatinLat, destinatinLng, requestTime, scheduleTime, reservationCode, status, pickupAddress, destinationAddress, total, partnerInstallationId, userIdentifier);
+							TransferRequest model = TransferRequestModelsFactory.FromSnapshot(childSnapshot);
 							transferRequestModels.Add(model);
 						}
 						inprogressTransferRequest = transferRequestModels.FirstOrDefault();
