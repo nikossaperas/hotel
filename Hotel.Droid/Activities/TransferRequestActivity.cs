@@ -1078,7 +1078,7 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
-		private async void HandleTransferRequestDialogSelection(Enums.TransferRequestStatus action)
+		private void HandleTransferRequestDialogSelection(Enums.TransferRequestStatus action)
 		{
 			//Pressed Ok! when the driver accepted the request
 			if (action == Enums.TransferRequestStatus.Accepted)

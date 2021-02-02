@@ -424,7 +424,7 @@ namespace Hotel.Droid.Activities
 				});
 		}
 
-		public async void HandleMealRequestDialogSelection(Enums.MealRequestStatus action)
+		public void HandleMealRequestDialogSelection(Enums.MealRequestStatus action)
 		{
 			//Pressed Ok! when the stuff accepted the request
 			if (action == Enums.MealRequestStatus.Accepted)

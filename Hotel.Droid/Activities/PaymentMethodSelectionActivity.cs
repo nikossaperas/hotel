@@ -43,7 +43,7 @@ namespace Hotel.Droid.Activities
 		{
 			base.OnCreate(savedInstanceState);
 
-			SetContentView(Resource.Layout.activity_meal_request_basket);
+			SetContentView(Resource.Layout.activity_payment_method_selection);
 
 			SetPaymentKeys();
 
@@ -130,6 +130,8 @@ namespace Hotel.Droid.Activities
 							this.CreditCardButton.Enabled = true;
 							this.ChargeTheRoomButton.Enabled = true;
 							this.ChargeTheRoomProgressBar.Visibility = ViewStates.Gone;
+							this.messageSnackBar = UIHelper.GetSnackBar(this.ParentView, GetString(Resource.String.general_error), Snackbar.LengthShort);
+							this.messageSnackBar.Show();
 						}
 					}))
 					.Concat()

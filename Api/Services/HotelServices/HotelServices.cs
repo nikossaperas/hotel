@@ -110,7 +110,7 @@ namespace Api.Services.HotelServices
 					if (!ShouldUpdateBasicServiceRequest(newStatus, (int)currentModel.Status))
 						return false;
 
-					string jsonPatch = GetJsonPatchForStatusUpdate(currentModel.InstallationId,newStatus, partnerInstallationId);
+					string jsonPatch = GetJsonPatchForStatusUpdate(currentModel.InstallationId, newStatus, partnerInstallationId);
 
 					result = await this.FirebaseRestClientService.UpdateCollectionItem(collectionItemUrlPath, jsonPatch);
 
@@ -240,35 +240,43 @@ namespace Api.Services.HotelServices
 
 		public async Task<bool> ChargeTheRoom(string requestKey, string requestType, string userFirebaseToken)
 		{
-			bool firebaseAuthorized = await this.FirebaseAuthService.VerifyFirebaseAuthToken(userFirebaseToken);
-
-			if (!firebaseAuthorized)
-				throw new UnauthorizedAccessException();
-			
-			bool result = default;
-
-			string collectionItemUrlPath;
-			switch (requestType)
+			try
 			{
-				case nameof(MealRequest):
-				{
-					collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<MealRequest>(requestKey);
-					break;
-				}
-				case nameof(TransferRequest):
-				{
-					collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(requestKey);
-					break;
-				}
-				default:
-				{
-					throw new InvalidOperationException();
-				}
-			}
+				this.Logger.LogInformation("Charging the Room for request with key:" + requestKey);
 
-			//TODO:Charge the Room through PMS
-			string jsonUpdatedPaymentInfoPatch = "{"+ $"\"PaymentMethod\":{Enums.PaymentMethods.ChargeTheRoom}"+"}";
-			return await this.FirebaseRestClientService.UpdateCollectionItem(collectionItemUrlPath, jsonUpdatedPaymentInfoPatch);
+				bool firebaseAuthorized = await this.FirebaseAuthService.VerifyFirebaseAuthToken(userFirebaseToken);
+
+				if (!firebaseAuthorized)
+					throw new UnauthorizedAccessException();
+				
+				string collectionItemUrlPath;
+				switch (requestType)
+				{
+					case nameof(MealRequest):
+						{
+							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<MealRequest>(requestKey);
+							break;
+						}
+					case nameof(TransferRequest):
+						{
+							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(requestKey);
+							break;
+						}
+					default:
+						{
+							throw new InvalidOperationException();
+						}
+				}
+
+				//TODO:Charge the Room through PMS
+				string jsonUpdatedPaymentInfoPatch = "{" + $"\"PaymentMethod\":\"{Enums.PaymentMethods.ChargeTheRoom}\"" + "}";
+				return await this.FirebaseRestClientService.UpdateCollectionItem(collectionItemUrlPath, jsonUpdatedPaymentInfoPatch);
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+				return false;
+			}
 		}
 
 		public async Task<List<IRequestModel>> GetServiceRequestsFromPropertyValue(string hotelServiceType, string filterProperty, string filterValue)

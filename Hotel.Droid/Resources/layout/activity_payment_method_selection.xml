@@ -60,10 +60,10 @@
               android:visibility="gone"   
               android:elevation="10dp"
               app:elevation="10dp"
-              android:layout_alignBottom="@+id/paymentmethod_chargetheroom_button"
-              android:layout_alignEnd="@+id/paymentmethod_chargetheroom_button"
-              android:layout_alignStart="@+id/paymentmethod_chargetheroom_button"
-              android:layout_alignTop="@+id/paymentmethod_chargetheroom_button"/>
+              app:layout_constraintStart_toStartOf="@+id/paymentmethod_chargetheroom_button"
+              app:layout_constraintBottom_toBottomOf="@+id/paymentmethod_chargetheroom_button"
+              app:layout_constraintEnd_toEndOf="@+id/paymentmethod_chargetheroom_button"
+              app:layout_constraintTop_toTopOf="@+id/paymentmethod_chargetheroom_button"/>
 
         </androidx.constraintlayout.widget.ConstraintLayout >
 
