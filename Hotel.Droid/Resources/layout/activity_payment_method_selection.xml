@@ -30,7 +30,7 @@
                 android:id="@+id/paymentmethod_imageView_chargetheroom"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
-                app:srcCompat="@drawable/phone"
+                app:srcCompat="@drawable/charge_the_room"
                 android:layout_margin="5dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
@@ -54,7 +54,7 @@
             <ProgressBar
               android:id="@+id/paymentmethod_chargetheroom_chargetheroom_progress"
               style="?android:attr/progressBarStyleSmall"
-              android:theme="@style/AppTheme.WhiteAccent"
+              android:theme="@style/AppTheme.DarkAccent"
               android:layout_width="45dp"
               android:layout_height="45dp"
               android:padding="5dp"
@@ -84,7 +84,7 @@
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:layout_margin="4dp"
-                app:srcCompat="@drawable/email"
+                app:srcCompat="@drawable/credit_card"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent"/>
