@@ -19,30 +19,6 @@
   <string name="about">About</string>
   <string name="amentities">Amenities</string>
   <string name="sleeping_arrangements">Sleeping Arrangements</string>
-  <string name="email_template">
-    {
-    \"personalizations\": [
-    {
-    \"to\": [
-    {
-    \"email\": \"nikossaperas@gmail.com\"
-    }
-    ],
-    \"subject\": \"ilianthos houses - reservation confirmation\"
-    }
-    ],
-    \"from\": {
-    \"email\": \"ilianthoshouses@gmail.com\"
-    },
-    \"content\": [
-    {
-    \"type\": \"text/plain\",
-    \"value\": \"%s\"
-    }
-    ]
-    }
-  </string>
-
   <string name="AroundMykonos_Title_One">
     Tour in Mykonos land
   </string>
@@ -107,7 +83,7 @@
     Tickets
   </string>
   <string name="AroundMykonos_Description_Seven">
-    There are many travel agencies you can choose from.Ilianthos Houses proposes:
+    There are many travel agencies you can choose from.Imperial Hotel proposes:
   </string>
   <string name="AroundMykonos_More_Seven">
     <![CDATA[<a href="http://www.seasky.gr" target="_blank">Sea and Sky</a>]]>
@@ -197,17 +173,17 @@
   <string name="WelcomeText">
     &lt;br/>
     &lt;b>Welcome to Imperial Hotel!&lt;/b> &lt;br/>
-    Whether you are planning to visit Mykonos for summer vacation or business, Ilianthos Houses can provide you with an ideal residence. It\'s located in a quiet area at Ano Mera(the only village in Mykonos), just 15 minutes from town and few minutes drive from the island\'s most beautiful beaches. The house was build in 2016 and is composed from a superior villa and two houses.There is free parking area inside the premises while the property includes a farmyard with the family\'s orchard and olive trees.
+    Whether you are planning to visit Mykonos for summer vacation or business, Imperial Hotel can provide you with an ideal residence. It\'s located in a quiet area at Ano Mera(the only village in Mykonos), just 15 minutes from town and few minutes drive from the island\'s most beautiful beaches. The house was build in 2016 and is composed from a superior villa and two houses.There is free parking area inside the premises while the property includes a farmyard with the family\'s orchard and olive trees.
   </string>
   <string name="Directions">
     &lt;br/>
     &lt;b>Directions&lt;/b> &lt;br/>
-    Ilianthos houses is located on Ano Mera region. On the way to Fokos beach, after the last crossroad it\'s the first house on your left!
+    Imperial Hotel is located on Ano Mera region. On the way to Fokos beach, after the last crossroad it\'s the first house on your left!
   </string>
   <string name="Information">
     &lt;br/>
     &lt;b>Information&lt;/b> &lt;br/>
-    Ilianthos Houses suggests great and affordable restaurants,pin points the island\'s museums, recommends souvenir shops and provides information about the available means of transportation.
+    Imperial Hotel suggests great and affordable restaurants,pin points the island\'s museums, recommends souvenir shops and provides information about the available means of transportation.
   </string>
   <string name="Administration">
     Please select one of the following Services to monitor

@@ -4,7 +4,7 @@ namespace Framework.Common
 {
 	public static class Constants
 	{
-		public static string HotelName = "Ilianthos Houses";
+		public static string HotelName = "Imperial Hotel";
 		public static string MailTo = "support@realtimemechanics.com";
 		public static string ContactPhone = "+306942487224";
 		public static int HotelRoomNumbers = 99;
