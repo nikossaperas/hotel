@@ -129,7 +129,7 @@
                                             <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         </state>
                                         <userDefinedRuntimeAttributes>
-                                            <userDefinedRuntimeAttribute keyPath="layer.cornerRadius" type="number">
+                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
                                                 <real key="value" value="4"/>
                                             </userDefinedRuntimeAttribute>
                                         </userDefinedRuntimeAttributes>
@@ -1947,7 +1947,7 @@
                                         </connections>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="SleepingArrangementsTitle" id="Waa-pB-MnO" userLabel="Sleeping Arrangements Title Table View Cell">
-                                        <rect key="frame" x="0.0" y="532.6666" width="375" height="42"/>
+                                        <rect key="frame" x="0.0" y="532.6667" width="375" height="42"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Waa-pB-MnO" id="lRL-Vj-7l4">
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="42"/>
@@ -1975,7 +1975,7 @@
                                         <accessibility key="accessibilityConfiguration" identifier="SleepingArrangementsTitle"/>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="SleepingArrangementsTableViewCell" id="BI4-iJ-1MJ" userLabel="SleepingArrangementsTableViewCell" customClass="SleepingArrangementsTableViewCell">
-                                        <rect key="frame" x="0.0" y="574.6666" width="375" height="88"/>
+                                        <rect key="frame" x="0.0" y="574.6667" width="375" height="88"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="BI4-iJ-1MJ" id="E5v-wJ-2y4">
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="88"/>
@@ -4875,6 +4875,134 @@
             </objects>
             <point key="canvasLocation" x="-2857" y="2823"/>
         </scene>
+        <!--Payment Method Selection View Controller-->
+        <scene sceneID="72630">
+            <objects>
+                <viewController storyboardIdentifier="PaymentMethodSelectionViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="72631" customClass="PaymentMethodSelectionViewController" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="72628"/>
+                        <viewControllerLayoutGuide type="bottom" id="72629"/>
+                    </layoutGuides>
+                    <view key="view" contentMode="scaleToFill" id="72632">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="equalSpacing" alignment="center" spacing="33" translatesAutoresizingMaskIntoConstraints="NO" id="72653">
+                                <rect key="frame" x="38" y="312.5" width="299" height="187"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="72654">
+                                        <rect key="frame" x="0.0" y="0.0" width="299" height="77"/>
+                                        <subviews>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="N8t-ik-Gja" userLabel="ChargeTheRoom Image View">
+                                                <rect key="frame" x="11" y="0.0" width="77" height="77"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="77" id="0Ax-Fc-cIK"/>
+                                                    <constraint firstAttribute="height" constant="77" id="cRb-od-hh3"/>
+                                                </constraints>
+                                            </imageView>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="72656" userLabel="ChargeTheRoom Button">
+                                                <rect key="frame" x="99" y="0.0" width="200" height="77"/>
+                                                <color key="backgroundColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="77" id="72657"/>
+                                                    <constraint firstAttribute="width" constant="200" id="72658"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="19"/>
+                                                <color key="tintColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <inset key="contentEdgeInsets" minX="11" minY="11" maxX="0.0" maxY="11"/>
+                                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="77" maxY="0.0"/>
+                                                <state key="normal" title="CHARGE THE ROOM">
+                                                    <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                </state>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <real key="value" value="4"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                            </button>
+                                        </subviews>
+                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="299" id="72659"/>
+                                            <constraint firstItem="72656" firstAttribute="centerY" secondItem="72654" secondAttribute="centerY" id="72661"/>
+                                            <constraint firstAttribute="height" constant="77" id="72664"/>
+                                            <constraint firstItem="N8t-ik-Gja" firstAttribute="leading" secondItem="72654" secondAttribute="leading" constant="11" id="2PX-V3-ESL"/>
+                                            <constraint firstItem="72656" firstAttribute="trailing" secondItem="72654" secondAttribute="trailing" id="kQy-QH-tVj"/>
+                                            <constraint firstItem="N8t-ik-Gja" firstAttribute="centerY" secondItem="72654" secondAttribute="centerY" id="ls5-pt-JyT"/>
+                                        </constraints>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                <real key="value" value="4"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                    </view>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="72666">
+                                        <rect key="frame" x="0.0" y="110" width="299" height="77"/>
+                                        <subviews>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="ADM-75-6Uu" userLabel="CreditCard Image View">
+                                                <rect key="frame" x="11" y="0.0" width="77" height="77"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="77" id="qps-RZ-NOT"/>
+                                                    <constraint firstAttribute="height" constant="77" id="z2y-Sz-y7v"/>
+                                                </constraints>
+                                            </imageView>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="72668" userLabel="CreditCard Button">
+                                                <rect key="frame" x="99" y="0.0" width="200" height="77"/>
+                                                <color key="backgroundColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="77" id="72669"/>
+                                                    <constraint firstAttribute="width" constant="200" id="72670"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" name="Laila-Medium" family="Laila Medium" pointSize="17"/>
+                                                <color key="tintColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <inset key="contentEdgeInsets" minX="11" minY="11" maxX="0.0" maxY="11"/>
+                                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="77" maxY="0.0"/>
+                                                <state key="normal" title="CREDIT/DEBIT CARD">
+                                                    <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                </state>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <real key="value" value="4"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                            </button>
+                                        </subviews>
+                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstItem="72668" firstAttribute="centerY" secondItem="72666" secondAttribute="centerY" id="72672"/>
+                                            <constraint firstAttribute="height" constant="77" id="72673"/>
+                                            <constraint firstAttribute="width" constant="299" id="72675"/>
+                                            <constraint firstItem="ADM-75-6Uu" firstAttribute="centerY" secondItem="72666" secondAttribute="centerY" id="7T3-qW-zMx"/>
+                                            <constraint firstItem="ADM-75-6Uu" firstAttribute="leading" secondItem="72666" secondAttribute="leading" constant="11" id="Qbr-eI-eLa"/>
+                                            <constraint firstAttribute="trailing" secondItem="72668" secondAttribute="trailing" id="wL8-76-Cri"/>
+                                        </constraints>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                <real key="value" value="4"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                    </view>
+                                </subviews>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </stackView>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="72653" firstAttribute="centerY" secondItem="72632" secondAttribute="centerY" id="a3C-h0-5k4"/>
+                            <constraint firstItem="72653" firstAttribute="centerX" secondItem="72632" secondAttribute="centerX" id="tOy-Xk-7zq"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="ChargeTheRoomButton" destination="72656" id="name-outlet-72656"/>
+                        <outlet property="CreditCardButton" destination="72668" id="name-outlet-72668"/>
+                        <outlet property="ChargeTheRoomImageView" destination="N8t-ik-Gja" id="name-outlet-N8t-ik-Gja"/>
+                        <outlet property="CreditCardImageView" destination="ADM-75-6Uu" id="name-outlet-ADM-75-6Uu"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="72633" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2029" y="2582"/>
+        </scene>
     </scenes>
     <resources>
         <image name="Account" width="25" height="25"/>
@@ -4917,5 +5045,14 @@
         <image name="ThingsToDo" width="32" height="32"/>
         <image name="TransferRequest" width="409.6" height="409.6"/>
         <image name="Transportation" width="556.6667" height="371.3333"/>
+        <systemColor name="systemBlueColor">
+            <color red="0.0" green="0.47843137254901963" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBrownColor">
+            <color red="0.0" green="0.46000000000000002" blue="0.89000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemGreenColor">
+            <color red="0.20392156862745098" green="0.7803921568627451" blue="0.34901960784313724" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
     </resources>
 </document>

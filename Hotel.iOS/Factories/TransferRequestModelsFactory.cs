@@ -23,9 +23,7 @@ namespace Hotel.iOS.Factories
 				DestinationLat = destination.Latitude.ToString(),
 				DestinationLng = destination.Longitude.ToString(),
 				RequestTime = iOSUtils.GetCurrentUnixTimeInMilliseconds(),
-				ScheduleTime = scheduleTime != null ? ((DateTime)scheduleTime).ToString("dd/MM/yyyy hh:mm:ss") : string.Empty,
-				ClientLocation = string.Empty,
-				DriverLocation = string.Empty,
+				ScheduleTime = scheduleTime != null ? ((DateTime)scheduleTime).ToString("dd/MM/yyyy hh:mm:ss") : string.Empty,				
 				PartnerInstallationId = string.Empty,
 				ReservationCode = reservationCode,
 				Total = total,
@@ -162,8 +160,7 @@ namespace Hotel.iOS.Factories
 					transferRequestModel.Status = (Enums.TransferRequestStatus)status;
 				}
 
-				transferRequestModel.Total = childrenDictionary.ContainsKey(new NSString("Total")) ? childrenDictionary["Total"].ToString() : null;
-				transferRequestModel.DriverLocation = childrenDictionary.ContainsKey(new NSString("InProgressKey")) ? childrenDictionary["InProgressKey"].ToString() : null;
+				transferRequestModel.Total = childrenDictionary.ContainsKey(new NSString("Total")) ? childrenDictionary["Total"].ToString() : null;				
 				transferRequestModel.ScheduleTime = childrenDictionary.ContainsKey(new NSString("ScheduleTime")) ? childrenDictionary["ScheduleTime"].ToString() : null;
 				transferRequestModel.PartnerInstallationId = childrenDictionary.ContainsKey(new NSString("PartnerInstallationId")) ? childrenDictionary["PartnerInstallationId"].ToString() : null;
 				transferRequestModel.PickUpAddress = childrenDictionary.ContainsKey(new NSString("PickUpAddress")) ? childrenDictionary["PickUpAddress"].ToString() : null;
@@ -225,9 +222,7 @@ namespace Hotel.iOS.Factories
 						if (int.TryParse(GetStringValue(childDictionary, "Status"), out int status))
 							transferRequestModel.Status = (Enums.TransferRequestStatus)status;
 
-						transferRequestModel.Total = GetStringValue(childDictionary, "Total");
-						transferRequestModel.DriverLocation = GetStringValue(childDictionary, "DriverLocation");
-						transferRequestModel.ClientLocation = GetStringValue(childDictionary, "ClientLocation");
+						transferRequestModel.Total = GetStringValue(childDictionary, "Total");						
 						transferRequestModel.ScheduleTime = GetStringValue(childDictionary, "ScheduleTime");
 						transferRequestModel.PartnerInstallationId = GetStringValue(childDictionary, "PartnerInstallationId");
 						transferRequestModel.PickUpAddress = GetStringValue(childDictionary, "PickUpAddress");

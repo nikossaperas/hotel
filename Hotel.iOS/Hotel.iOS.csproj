@@ -362,6 +362,10 @@
       <DependentUpon>AccountViewController.cs</DependentUpon>
     </Compile>
     <None Include="AuthKey_78B96NBZPV.p8" />
+    <Compile Include="ViewControllers\PaymentMethodSelectionViewController.cs" />
+    <Compile Include="ViewControllers\PaymentMethodSelectionViewController.designer.cs">
+      <DependentUpon>PaymentMethodSelectionViewController.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">
