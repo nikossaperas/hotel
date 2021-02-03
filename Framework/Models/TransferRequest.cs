@@ -47,7 +47,10 @@ namespace Framework.Models
 
 		public JToken PaymentInfo { get; set; }
 
+		public string PaymentMethod { get;set; }
+
 		public string UserIdentifier { get; set; }
+
 		public int RoomNumber { get; set; }
 
 		public string Payment3DSecureRedirectUrl { get; set; } = "";

@@ -784,27 +784,7 @@ namespace Hotel.Droid.Activities
 				this.weakActivity.TryGetTarget(out TransferInProgressDriverActivity activity);
 				if (activity != null && snapshot?.Value != null)
 				{
-					string destinationLat = snapshot.Child("DestinationLat").Value.ToString();
-					string destinationLng = snapshot.Child("DestinationLng").Value.ToString();
-					string id = snapshot.Child("Id").Value.ToString();
-					string installationId = snapshot.Child("InstallationId").Value.ToString();
-					string pickUpLat = snapshot.Child("PickUpLat").Value.ToString();
-					string pickUpLng = snapshot.Child("PickUpLng").Value.ToString();
-					long requestTime = long.Parse(snapshot.Child("RequestTime").Value.ToString());
-					string status = snapshot.Child("Status").Value.ToString();
-					string scheduleTime = snapshot.Child("ScheduleTime").Value.ToString();
-					string reservationCode = snapshot.Child("ReservationCode").Value.ToString();
-					string partnerInstallationId = snapshot.Child("PartnerInstallationId").Value.ToString();
-					string pickupAddress = snapshot.Child("PickUpAddress").Value.ToString();
-					string destinationAddress = snapshot.Child("DestinationAddress").Value.ToString();
-					string total = snapshot.Child("Total").Value.ToString();
-					string userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
-					string inProgressKey = snapshot.Child("InProgressKey").Value.ToString();
-
-					TransferRequest model = TransferRequestModelsFactory.FromFirebaseObject(id, installationId, pickUpLat, pickUpLng, destinationLat, destinationLng, requestTime, scheduleTime, reservationCode, status, pickupAddress, destinationAddress, total, partnerInstallationId, userIdentifier);
-					model.InProgressKey = inProgressKey;
-					model.Key = snapshot.Key;
-					
+					TransferRequest model = TransferRequestModelsFactory.FromSnapshot(snapshot);
 					activity.HandleTransferRequest(model);
 				}
 			}
