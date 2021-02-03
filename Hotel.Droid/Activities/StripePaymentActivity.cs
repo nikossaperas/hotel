@@ -45,7 +45,6 @@ namespace Hotel.Droid.Activities
 		private IDisposable clickObservable;
 		private string requestKey;
 		private string requestType;
-		private bool closePaymentAfterResponse;
 		private AppCompatEditText creditCardEditText;
 		private ITextWatcher creditCardInputTextWatcher;
 		private AppCompatEditText creditCardExpirationEditText;
@@ -65,6 +64,7 @@ namespace Hotel.Droid.Activities
 		private AtomicBoolean paymentInProgress;
 		private bool paymentCompleted = false;
 		private string total;
+		private bool scheduled;
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -344,9 +344,6 @@ namespace Hotel.Droid.Activities
 		{
 			this.requestKey = values["RequestKey"];
 			this.requestType = values["RequestType"];
-			//TODO:Why this is null??
-			bool.TryParse(values["ClosePaymentAfterResponse"],out this.closePaymentAfterResponse);
-
 			GetRequestFromFirebase(this.requestType);
 		}
 
@@ -379,6 +376,8 @@ namespace Hotel.Droid.Activities
 		public void HandleTransferRequestItemResponse(TransferRequest transferRequest)
 		{
 			this.total = transferRequest.Total;
+
+			this.scheduled = !string.IsNullOrEmpty(transferRequest.ScheduleTime);
 
 			this.totalTextView.Text = $"Total: {this.total} €";
 
@@ -545,7 +544,7 @@ namespace Hotel.Droid.Activities
 				this.secureWebView.Visibility = ViewStates.Visible;
 				this.secureWebView.LoadUrl(Urls.GetThankYouUrl());
 
-				string message = closePaymentAfterResponse ? GetString(Resource.String.TransferRequestClientWillBeNotified) : GetString(Resource.String.TransferRequestDriverWillStart);
+				string message = this.scheduled ? GetString(Resource.String.TransferRequestClientWillBeNotified) : GetString(Resource.String.TransferRequestDriverWillStart);
 				this.messageSnackBar = UIHelper.GetSnackBar(this.ParentView, message, Snackbar.LengthIndefinite);
 				this.messageSnackBar.SetAction(GetString(Resource.String.OK), new MessageDialogListener(this, paymentFailed: false));
 				this.messageSnackBar.SetActionTextColor(Color.White);
@@ -576,7 +575,7 @@ namespace Hotel.Droid.Activities
 
 		public void HandleMessageDialogSelection(bool paymentFailed)
 		{
-			if (paymentFailed || closePaymentAfterResponse)
+			if (paymentFailed)
 			{
 				Finish();
 			}

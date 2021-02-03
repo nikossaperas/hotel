@@ -36,10 +36,10 @@ namespace Hotel.Droid.Activities
 		private ProgressBar ChargeTheRoomProgressBar { get; set; }
 		private string RequestKey { get; set; }
 		private string RequestType { get; set; }
-		private bool ClosePaymentAfterResponse { get; set; }
 		private Query firebaseGetItemQuery;
 		private IValueEventListener firebaseGetItemEventListener;
 		private Snackbar messageSnackBar;
+		private bool scheduled;
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
 			base.OnCreate(savedInstanceState);
@@ -69,8 +69,7 @@ namespace Hotel.Droid.Activities
 			titleBarTextView.Text = GetString(Resource.String.PaymentMethod);
 			this.SupportActionBar.CustomView = titleBarView;
 		}
-
-
+		
 		public void Init()
 		{
 			this.ChargeTheRoomButton = this.FindViewById<Button>(Resource.Id.paymentmethod_chargetheroom_button);
@@ -112,7 +111,7 @@ namespace Hotel.Droid.Activities
 
 							if (this.RequestType == Enums.PaymentType.TransferRequest)
 							{
-								message = this.ClosePaymentAfterResponse ? GetString(Resource.String.TransferRequestClientWillBeNotified) : GetString(Resource.String.TransferRequestDriverWillStart);
+								message = this.scheduled ? GetString(Resource.String.TransferRequestClientWillBeNotified) : GetString(Resource.String.TransferRequestDriverWillStart);
 							}
 							else if (this.RequestType == Enums.PaymentType.MealRequest)
 							{
@@ -159,8 +158,7 @@ namespace Hotel.Droid.Activities
 					Intent paymentActivityIntent = new Intent(Application.Context, typeof(StripePaymentActivity));
 					paymentActivityIntent.PutExtra("RequestKey", this.RequestKey);
 					paymentActivityIntent.PutExtra("RequestType", this.RequestType);
-					paymentActivityIntent.PutExtra("ClosePaymentAfterResponse", this.ClosePaymentAfterResponse);
-
+					
 					StartActivity(paymentActivityIntent);
 
 					Finish();
@@ -176,7 +174,7 @@ namespace Hotel.Droid.Activities
 
 		public void HandleMessageDialogSelection(bool paymentFailed)
 		{
-			if (paymentFailed || this.ClosePaymentAfterResponse)
+			if (paymentFailed)
 			{
 				Finish();
 			}
@@ -208,6 +206,8 @@ namespace Hotel.Droid.Activities
 
 		public void HandleTransferRequestItemResponse(TransferRequest transferRequest)
 		{
+			this.scheduled = !string.IsNullOrEmpty(transferRequest.ScheduleTime);
+
 			if (transferRequest.Status == Enums.TransferRequestStatus.Paid)
 			{
 				this.CreditCardButton.Enabled = false;
@@ -302,7 +302,6 @@ namespace Hotel.Droid.Activities
 			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
 			existingExtras.PutString("RequestKey", this.RequestKey);
 			existingExtras.PutString("RequestType", this.RequestType);
-			existingExtras.PutString("ClosePaymentAfterResponse", this.ClosePaymentAfterResponse.ToString());
 			this.Intent?.PutExtras(existingExtras);
 			base.OnSaveInstanceState(outState);
 		}
@@ -338,7 +337,6 @@ namespace Hotel.Droid.Activities
 
 			this.RequestKey = values.ContainsKey("RequestKey") ? values["RequestKey"] : null;
 			this.RequestType = values.ContainsKey("RequestType") ? values["RequestType"] : null;
-			this.ClosePaymentAfterResponse = values.ContainsKey("ClosePaymentAfterResponse") && bool.Parse(values["ClosePaymentAfterResponse"]);
 		}
 
 		private class FirebaseTransferRequestGetItemEventListener : Java.Lang.Object, IValueEventListener
