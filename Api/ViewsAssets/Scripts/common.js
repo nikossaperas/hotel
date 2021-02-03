@@ -1,3 +1,3 @@
 ﻿
 window.Domain = "www.realtimemechanics.com";
-window.HotelName = "Hotel Name";
+window.HotelName = "Imperial Hotel";

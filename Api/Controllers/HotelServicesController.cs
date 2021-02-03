@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Net;
 using System.Threading.Tasks;
 using Api.Filters;
 using Api.Interfaces;
@@ -43,7 +42,7 @@ namespace Api.Controllers
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
-		
+
 		[Route("UpdateStatus/MealRequest/{requestKey}/{newStatus}/{partnerInstallationId}")]
 		[HttpGet]
 		[RequireHttps]
@@ -85,7 +84,28 @@ namespace Api.Controllers
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
-		
+
+		[Route("ChargeTheRoom/{requestKey}/{requestType}")]
+		[HttpGet]
+		[RequireHttps]
+		[Authorize(Enums.Role.MobileClient)]
+		public async Task<IActionResult> ChargeTheRoom(string requestKey, string requestType)
+		{
+			try
+			{
+				bool result = await this.HotelServices.ChargeTheRoom(requestKey, requestType, Request.Headers["FirebaseUserToken"]);
+				return result ? (IActionResult)Ok() : Problem();
+			}
+			catch (UnauthorizedAccessException)
+			{
+				return StatusCode(StatusCodes.Status401Unauthorized);
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+
 		[HttpPost]
 		[Route("GetLatestAcceptedBaggageRequestsForRoomNumber")]
 		public async Task<IActionResult> GetLatestAcceptedBaggageRequestsForRoomNumber([FromBody] BaggageRequest baggageRequest)
@@ -115,7 +135,7 @@ namespace Api.Controllers
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
-		
+
 		[HttpPost]
 		[Route("UpdateInProgressBaggageRequest")]
 		public async Task<IActionResult> UpdateInProgressBaggageRequest([FromBody] InProgressBaggageRequest baggageRequest)

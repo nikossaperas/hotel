@@ -110,7 +110,7 @@ namespace Api.Services.HotelServices
 					if (!ShouldUpdateBasicServiceRequest(newStatus, (int)currentModel.Status))
 						return false;
 
-					string jsonPatch = GetJsonPatchForStatusUpdate(currentModel.InstallationId,newStatus, partnerInstallationId);
+					string jsonPatch = GetJsonPatchForStatusUpdate(currentModel.InstallationId, newStatus, partnerInstallationId);
 
 					result = await this.FirebaseRestClientService.UpdateCollectionItem(collectionItemUrlPath, jsonPatch);
 
@@ -236,6 +236,61 @@ namespace Api.Services.HotelServices
 			}
 
 			return result;
+		}
+
+		public async Task<bool> ChargeTheRoom(string requestKey, string requestType, string userFirebaseToken)
+		{
+			try
+			{
+				this.Logger.LogInformation("Charging the Room for request with key:" + requestKey);
+
+				bool firebaseAuthorized = await this.FirebaseAuthService.VerifyFirebaseAuthToken(userFirebaseToken);
+
+				if (!firebaseAuthorized)
+					throw new UnauthorizedAccessException();
+
+				string collectionItemUrlPath;
+				string installationId;
+				int newStatus;
+				switch (requestType)
+				{
+					case nameof(MealRequest):
+						{
+							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<MealRequest>(requestKey);
+							MealRequest currentModel = await this.FirebaseRestClientService.GetCollectionItem<MealRequest>(collectionItemUrlPath);
+							installationId = currentModel.InstallationId;
+							newStatus = (int)Enums.MealRequestStatus.Paid;
+							break;
+						}
+					case nameof(TransferRequest):
+						{
+							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(requestKey);
+							TransferRequest currentModel = await this.FirebaseRestClientService.GetCollectionItem<TransferRequest>(collectionItemUrlPath);
+							installationId = currentModel.InstallationId;
+							newStatus = (int)Enums.TransferRequestStatus.Paid;
+							break;
+						}
+					default:
+						{
+							throw new InvalidOperationException();
+						}
+				}
+
+				string jsonUpdatedPaymentInfoPatch = "{" +
+															$"\"Status\":{newStatus}"
+															+ "," +
+															$"\"InstallationId_Status\":\"{installationId}_{newStatus}\""
+															+ "," +
+															$"\"PaymentMethod\":\"{Enums.PaymentMethods.ChargeTheRoom}\""
+													  + "}";
+
+				return await this.FirebaseRestClientService.UpdateCollectionItem(collectionItemUrlPath, jsonUpdatedPaymentInfoPatch);
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+				return false;
+			}
 		}
 
 		public async Task<List<IRequestModel>> GetServiceRequestsFromPropertyValue(string hotelServiceType, string filterProperty, string filterValue)

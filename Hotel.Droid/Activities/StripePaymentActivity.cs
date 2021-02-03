@@ -45,7 +45,6 @@ namespace Hotel.Droid.Activities
 		private IDisposable clickObservable;
 		private string requestKey;
 		private string requestType;
-		private bool closePaymentAfterResponse;
 		private AppCompatEditText creditCardEditText;
 		private ITextWatcher creditCardInputTextWatcher;
 		private AppCompatEditText creditCardExpirationEditText;
@@ -65,6 +64,7 @@ namespace Hotel.Droid.Activities
 		private AtomicBoolean paymentInProgress;
 		private bool paymentCompleted = false;
 		private string total;
+		private bool scheduled;
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -344,8 +344,6 @@ namespace Hotel.Droid.Activities
 		{
 			this.requestKey = values["RequestKey"];
 			this.requestType = values["RequestType"];
-			this.closePaymentAfterResponse = bool.Parse(values["ClosePaymentAfterResponse"]);
-
 			GetRequestFromFirebase(this.requestType);
 		}
 
@@ -378,6 +376,8 @@ namespace Hotel.Droid.Activities
 		public void HandleTransferRequestItemResponse(TransferRequest transferRequest)
 		{
 			this.total = transferRequest.Total;
+
+			this.scheduled = !string.IsNullOrEmpty(transferRequest.ScheduleTime);
 
 			this.totalTextView.Text = $"Total: {this.total} €";
 
@@ -544,7 +544,7 @@ namespace Hotel.Droid.Activities
 				this.secureWebView.Visibility = ViewStates.Visible;
 				this.secureWebView.LoadUrl(Urls.GetThankYouUrl());
 
-				string message = closePaymentAfterResponse ? GetString(Resource.String.TransferRequestClientWillBeNotified) : GetString(Resource.String.TransferRequestDriverWillStart);
+				string message = this.scheduled ? GetString(Resource.String.TransferRequestClientWillBeNotified) : GetString(Resource.String.TransferRequestDriverWillStart);
 				this.messageSnackBar = UIHelper.GetSnackBar(this.ParentView, message, Snackbar.LengthIndefinite);
 				this.messageSnackBar.SetAction(GetString(Resource.String.OK), new MessageDialogListener(this, paymentFailed: false));
 				this.messageSnackBar.SetActionTextColor(Color.White);
@@ -575,7 +575,7 @@ namespace Hotel.Droid.Activities
 
 		public void HandleMessageDialogSelection(bool paymentFailed)
 		{
-			if (paymentFailed || closePaymentAfterResponse)
+			if (paymentFailed)
 			{
 				Finish();
 			}
@@ -942,24 +942,7 @@ namespace Hotel.Droid.Activities
 					TransferRequest transferRequest = null;
 					if (snapshot?.Value != null)
 					{
-						string destinatinLat = snapshot.Child("DestinationLat").Value.ToString();
-						string destinatinLng = snapshot.Child("DestinationLng").Value.ToString();
-						string id = snapshot.Child("Id").Value.ToString();
-						string installationId = snapshot.Child("InstallationId").Value.ToString();
-						string pickUpLat = snapshot.Child("PickUpLat").Value.ToString();
-						string pickUpLng = snapshot.Child("PickUpLng").Value.ToString();
-						long requestTime = long.Parse(snapshot.Child("RequestTime").Value.ToString());
-						string status = snapshot.Child("Status").Value.ToString();
-						string scheduleTime = snapshot.Child("ScheduleTime").Value.ToString();
-						string reservationCode = snapshot.Child("ReservationCode").Value.ToString();
-						string partnerInstallationId = snapshot.Child("PartnerInstallationId").Value.ToString();
-						string pickupAddress = snapshot.Child("PickUpAddress").Value.ToString();
-						string destinationAddress = snapshot.Child("DestinationAddress").Value.ToString();
-						string total = snapshot.Child("Total").Value.ToString();
-						string payment3DSecureRedirectUrl = snapshot.Child("Payment3DSecureRedirectUrl").Value.ToString();
-						string userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
-
-						transferRequest = TransferRequestModelsFactory.FromFirebaseObject(id, installationId, pickUpLat, pickUpLng, destinatinLat, destinatinLng, requestTime, scheduleTime, reservationCode, status, pickupAddress, destinationAddress, total, partnerInstallationId, userIdentifier, payment3DSecureRedirectUrl);
+						transferRequest = TransferRequestModelsFactory.FromSnapshot(snapshot);
 					}
 
 					stripePaymentActivity.HandleTransferRequestItemResponse(transferRequest);
@@ -993,7 +976,9 @@ namespace Hotel.Droid.Activities
 						string total = snapshot.Child("Total").Value.ToString();
 						string payment3DSecureRedirectUrl = snapshot.Child("Payment3DSecureRedirectUrl").Value.ToString();
 
-						mealRequest = MealRequestModelsFactory.FromFirebaseObject(status, snapshot.Key, total, payment3DSecureRedirectUrl);
+						mealRequest = MealRequestModelsFactory.FromFirebaseObject(status, snapshot.Key);
+						mealRequest.Total = total;
+						mealRequest.Payment3DSecureRedirectUrl = payment3DSecureRedirectUrl;
 					}
 
 					stripePaymentActivity.HandleMealRequestItemResponse(mealRequest);

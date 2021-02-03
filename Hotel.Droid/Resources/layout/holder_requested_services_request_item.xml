@@ -12,20 +12,21 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:padding="6dp">
 
         <androidx.constraintlayout.widget.Guideline
           android:id="@+id/requested_service_item_guideline"
           android:layout_width="wrap_content"
           android:layout_height="wrap_content"
           android:orientation="vertical"
-          app:layout_constraintGuide_begin="52dp"/> 
+          app:layout_constraintGuide_begin="90dp"/> 
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/requested_service_item_image"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:layout_marginTop="4dp"
+            android:layout_margin="4dp"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/requested_service_item_guideline"
             app:layout_constraintStart_toStartOf="parent"/>
@@ -38,27 +39,32 @@
             android:textSize="12sp"
             android:textStyle="bold"
             android:gravity="center"
+            android:autoSizeTextType="uniform"
             android:fontFamily="@font/laila"
             android:layout_margin="4dp"
             android:lines="1"
             android:singleLine="true"
-            app:layout_constraintTop_toBottomOf="@+id/requested_service_item_image"
-            app:layout_constraintStart_toStartOf="parent"          
-            app:layout_constraintBottom_toBottomOf="parent"/>
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/requested_service_item_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/requested_service_item_image"/>
 
         <Button		
           android:id="@+id/requested_service_item_inprogress_button"
-          android:layout_width="0dp"
-          android:layout_height="0dp"
-          android:layout_margin="4dp"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:padding="6dp"
           android:visibility="gone"
           android:background="@drawable/button_red_ripple"
           android:textColor="@android:color/white"
+          android:textAllCaps="false"
+          android:textSize="14sp"
           android:text="In Progress"
           android:autoSizeTextType="uniform"
           app:layout_constraintEnd_toStartOf="@+id/requested_service_item_guideline"
-          app:layout_constraintStart_toStartOf="parent"				   
-          app:layout_constraintTop_toBottomOf="@+id/requested_service_item_total_textview">
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintTop_toBottomOf="@+id/requested_service_item_total_textview"
+          app:layout_constraintBottom_toBottomOf="parent">
+
         </Button>
 
         <TextView
@@ -70,7 +76,8 @@
             android:textStyle="bold"
             android:gravity="center"
             android:fontFamily="@font/laila"
-            android:layout_margin="10dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="10dp"
             android:lines="1"
             android:singleLine="true"
             app:layout_constraintTop_toTopOf="parent"
