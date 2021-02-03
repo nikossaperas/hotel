@@ -248,18 +248,26 @@ namespace Api.Services.HotelServices
 
 				if (!firebaseAuthorized)
 					throw new UnauthorizedAccessException();
-				
+
 				string collectionItemUrlPath;
+				string installationId;
+				int newStatus;
 				switch (requestType)
 				{
 					case nameof(MealRequest):
 						{
 							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<MealRequest>(requestKey);
+							MealRequest currentModel = await this.FirebaseRestClientService.GetCollectionItem<MealRequest>(collectionItemUrlPath);
+							installationId = currentModel.InstallationId;
+							newStatus = (int)Enums.MealRequestStatus.Paid;
 							break;
 						}
 					case nameof(TransferRequest):
 						{
 							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(requestKey);
+							TransferRequest currentModel = await this.FirebaseRestClientService.GetCollectionItem<TransferRequest>(collectionItemUrlPath);
+							installationId = currentModel.InstallationId;
+							newStatus = (int)Enums.TransferRequestStatus.Paid;
 							break;
 						}
 					default:
@@ -268,8 +276,14 @@ namespace Api.Services.HotelServices
 						}
 				}
 
-				//TODO:Charge the Room through PMS
-				string jsonUpdatedPaymentInfoPatch = "{" + $"\"PaymentMethod\":\"{Enums.PaymentMethods.ChargeTheRoom}\"" + "}";
+				string jsonUpdatedPaymentInfoPatch = "{" +
+															$"\"Status\":{newStatus}"
+															+ "," +
+															$"\"InstallationId_Status\":\"{installationId}_{newStatus}\""
+															+ "," +
+															$"\"PaymentMethod\":\"{Enums.PaymentMethods.ChargeTheRoom}\""
+													  + "}";
+
 				return await this.FirebaseRestClientService.UpdateCollectionItem(collectionItemUrlPath, jsonUpdatedPaymentInfoPatch);
 			}
 			catch (Exception ex)
