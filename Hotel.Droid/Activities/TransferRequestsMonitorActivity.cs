@@ -610,7 +610,7 @@ namespace Hotel.Droid.Activities
 			private WeakReference<TransferRequestsMonitorActivity> weakTransferRequestMonotorActivity;
 			private Enums.TransferRequestStatus newStatus;
 			private string updateItemkey;
-			private string resultResponse;
+			private bool resultResponse;
 
 			public UpdateTransferRequestStatusTask(TransferRequestsMonitorActivity activity, string key, Enums.TransferRequestStatus status)
 			{
@@ -641,7 +641,7 @@ namespace Hotel.Droid.Activities
 				Func<Task> updateStatus = async () =>
 				{
 					HttpResponseMessage response = await updateStatusTask;
-					this.resultResponse = await response.Content.ReadAsStringAsync();
+					this.resultResponse = response.IsSuccessStatusCode;
 				};
 
 				try
@@ -658,7 +658,7 @@ namespace Hotel.Droid.Activities
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
 				weakTransferRequestMonotorActivity.TryGetTarget(out TransferRequestsMonitorActivity activity);
-				activity?.HandleButtonClickResponse(this.updateItemkey, string.IsNullOrEmpty(this.resultResponse));
+				activity?.HandleButtonClickResponse(this.updateItemkey, !this.resultResponse);
 			}
 		}
 

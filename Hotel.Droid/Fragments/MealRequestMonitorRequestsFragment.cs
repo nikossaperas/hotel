@@ -581,7 +581,7 @@ namespace Hotel.Droid.Fragments
 			private WeakReference<MealRequestMonitorRequestsFragment> weakFragment;
 			private Enums.MealRequestStatus newStatus;
 			private string updateItemkey;
-			private string resultResponse;
+			private bool resultResponse;
 
 			public UpdateMealRequestStatusTask(MealRequestMonitorRequestsFragment fragment, string key, Enums.MealRequestStatus status)
 			{
@@ -612,7 +612,7 @@ namespace Hotel.Droid.Fragments
 				Func<Task> updateStatus = async () =>
 				{
 					HttpResponseMessage response = await updateStatusTask;
-					this.resultResponse = await response.Content.ReadAsStringAsync();
+					this.resultResponse = response.IsSuccessStatusCode;
 				};
 
 				try
@@ -629,7 +629,7 @@ namespace Hotel.Droid.Fragments
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
 				this.weakFragment.TryGetTarget(out MealRequestMonitorRequestsFragment fragment);
-				fragment?.HandleButtonClickResponse(this.updateItemkey, string.IsNullOrEmpty(this.resultResponse));
+				fragment?.HandleButtonClickResponse(this.updateItemkey, !this.resultResponse);
 			}
 		}
 	}

@@ -626,7 +626,7 @@ namespace Hotel.Droid.Activities
 			private WeakReference<BasicServiceRequestMonitorActivity> weakBasicServiceRequestMonitorActivity;
 			private Enums.BasicServiceRequestsStatus _newStatus;
 			private string _updateItemkey;
-			private string _resultResponse;
+			private bool _resultResponse;
 			private string _serviceName;
 
 			public UpdateBasicServiceRequestStatusTask(BasicServiceRequestMonitorActivity activity, string service, string key, Enums.BasicServiceRequestsStatus status)
@@ -659,7 +659,7 @@ namespace Hotel.Droid.Activities
 				Func<Task> updateStatus = async () =>
 				{
 					HttpResponseMessage response = await updateStatusTask;
-					this._resultResponse = await response.Content.ReadAsStringAsync();
+					this._resultResponse = response.IsSuccessStatusCode;
 				};
 
 				try
@@ -676,7 +676,7 @@ namespace Hotel.Droid.Activities
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
 				this.weakBasicServiceRequestMonitorActivity.TryGetTarget(out BasicServiceRequestMonitorActivity activity);
-				activity?.HandleButtonClickResponse(this._updateItemkey, string.IsNullOrEmpty(this._resultResponse));
+				activity?.HandleButtonClickResponse(this._updateItemkey, !this._resultResponse);
 			}
 		}
 	}
