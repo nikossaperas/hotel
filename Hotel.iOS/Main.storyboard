@@ -4920,6 +4920,10 @@
                                                     </userDefinedRuntimeAttribute>
                                                 </userDefinedRuntimeAttributes>
                                             </button>
+                                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="whiteLarge" translatesAutoresizingMaskIntoConstraints="NO" id="Avi-bA-sFu" userLabel="ChargeTheRoom Activity Indicator">
+                                                <rect key="frame" x="180.5" y="20" width="37" height="37"/>
+                                                <color key="color" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            </activityIndicatorView>
                                         </subviews>
                                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <constraints>
@@ -4927,8 +4931,10 @@
                                             <constraint firstItem="72656" firstAttribute="centerY" secondItem="72654" secondAttribute="centerY" id="72661"/>
                                             <constraint firstAttribute="height" constant="77" id="72664"/>
                                             <constraint firstItem="N8t-ik-Gja" firstAttribute="leading" secondItem="72654" secondAttribute="leading" constant="11" id="2PX-V3-ESL"/>
+                                            <constraint firstItem="Avi-bA-sFu" firstAttribute="centerY" secondItem="72656" secondAttribute="centerY" id="BY2-Uz-bZu"/>
                                             <constraint firstItem="72656" firstAttribute="trailing" secondItem="72654" secondAttribute="trailing" id="kQy-QH-tVj"/>
                                             <constraint firstItem="N8t-ik-Gja" firstAttribute="centerY" secondItem="72654" secondAttribute="centerY" id="ls5-pt-JyT"/>
+                                            <constraint firstItem="Avi-bA-sFu" firstAttribute="centerX" secondItem="72656" secondAttribute="centerX" id="vgg-NW-jS6"/>
                                         </constraints>
                                         <userDefinedRuntimeAttributes>
                                             <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
@@ -4994,9 +5000,10 @@
                     </view>
                     <connections>
                         <outlet property="ChargeTheRoomButton" destination="72656" id="name-outlet-72656"/>
-                        <outlet property="CreditCardButton" destination="72668" id="name-outlet-72668"/>
                         <outlet property="ChargeTheRoomImageView" destination="N8t-ik-Gja" id="name-outlet-N8t-ik-Gja"/>
+                        <outlet property="CreditCardButton" destination="72668" id="name-outlet-72668"/>
                         <outlet property="CreditCardImageView" destination="ADM-75-6Uu" id="name-outlet-ADM-75-6Uu"/>
+                        <outlet property="ChargeTheRoomActivityIndicator" destination="Avi-bA-sFu" id="name-outlet-Avi-bA-sFu"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="72633" userLabel="First Responder" sceneMemberID="firstResponder"/>

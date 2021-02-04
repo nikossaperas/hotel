@@ -923,7 +923,7 @@ namespace Hotel.iOS
                 string transferRequestKey = string.Empty;
                 if (snapshot != null && snapshot.HasChildren)
                 {
-                    var transferRequest = TransferRequestModelsFactory.FromFirebaseObject(snapshot);
+                    var transferRequest = TransferRequestModelsFactory.FromSnapshot(snapshot);
                     transferRequestKey = transferRequest.Key;
                 }
                 HandleCheckForInProgressTransferRequests(transferRequestKey);

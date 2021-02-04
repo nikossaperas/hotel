@@ -77,7 +77,7 @@ namespace Hotel.iOS.Factories
 			return haspMapModel;
 		}
 
-		public static MealRequest FromFirebaseObject(DataSnapshot snapShot)
+		public static MealRequest FromSnapshot(DataSnapshot snapShot)
 		{
 			//Multiple Transfer Requests snapshot (parsing the first one only)
 			if (snapShot.Key == "MealRequests")
@@ -224,7 +224,7 @@ namespace Hotel.iOS.Factories
 			}
 		}
 
-		public static List<MealRequest> FromFirebaseObjects(DataSnapshot snapShot)
+		public static List<MealRequest> FromSnapshots(DataSnapshot snapShot)
 		{
 			List<MealRequest> mealRequestModels = new List<MealRequest>();
 

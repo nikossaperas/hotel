@@ -70,7 +70,7 @@ namespace Hotel.iOS.Factories
 			return model;
 		}
 
-		public static TransferRequest FromFirebaseObject(DataSnapshot snapShot)
+		public static TransferRequest FromSnapshot(DataSnapshot snapShot)
 		{
 			//Multiple Transfer Requests snapshot (parsing the first one only)
 			if (snapShot.Key == "TransferRequests")
@@ -171,7 +171,7 @@ namespace Hotel.iOS.Factories
 			}
 		}
 
-		public static List<TransferRequest> FromFirebaseObjects(DataSnapshot snapShot)
+		public static List<TransferRequest> FromSnapshots(DataSnapshot snapShot)
 		{
 			List<TransferRequest> transferRequestModels = new List<TransferRequest>();
 

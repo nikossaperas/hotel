@@ -654,7 +654,7 @@ namespace Hotel.iOS
 
 			this.FirebaseGetRequestsQuery.ObserveSingleEvent(DataEventType.Value, (snapshot) =>
 			{
-				var transferRequest = snapshot != null ? TransferRequestModelsFactory.FromFirebaseObject(snapshot) : null;
+				var transferRequest = snapshot != null ? TransferRequestModelsFactory.FromSnapshot(snapshot) : null;
 
 				if (transferRequest?.Status == Enums.TransferRequestStatus.Paid || transferRequest?.Status == Enums.TransferRequestStatus.InProgress)
 				{

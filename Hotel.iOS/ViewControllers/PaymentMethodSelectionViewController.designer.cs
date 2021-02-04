@@ -16,6 +16,10 @@ namespace Hotel.iOS
     {
         [Outlet]
         [GeneratedCode ("iOS Designer", "1.0")]
+        UIKit.UIActivityIndicatorView ChargeTheRoomActivityIndicator { get; set; }
+
+        [Outlet]
+        [GeneratedCode ("iOS Designer", "1.0")]
         UIKit.UIButton ChargeTheRoomButton { get; set; }
 
         [Outlet]
@@ -32,6 +36,11 @@ namespace Hotel.iOS
 
         void ReleaseDesignerOutlets ()
         {
+            if (ChargeTheRoomActivityIndicator != null) {
+                ChargeTheRoomActivityIndicator.Dispose ();
+                ChargeTheRoomActivityIndicator = null;
+            }
+
             if (ChargeTheRoomButton != null) {
                 ChargeTheRoomButton.Dispose ();
                 ChargeTheRoomButton = null;

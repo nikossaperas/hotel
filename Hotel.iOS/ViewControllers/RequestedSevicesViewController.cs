@@ -233,11 +233,11 @@ namespace Hotel.iOS
 
             if (typeof(T) == typeof(TransferRequest))
             {
-                serviceRequestModels.AddRange(TransferRequestModelsFactory.FromFirebaseObjects(snapShot));
+                serviceRequestModels.AddRange(TransferRequestModelsFactory.FromSnapshots(snapShot));
             }
             else if (typeof(T) == typeof(MealRequest))
             {
-                serviceRequestModels.AddRange(MealRequestModelsFactory.FromFirebaseObjects(snapShot));
+                serviceRequestModels.AddRange(MealRequestModelsFactory.FromSnapshots(snapShot));
             }
             else if (typeof(T) == typeof(SunbedRequest))
             {
