@@ -273,9 +273,12 @@ namespace Hotel.iOS
             var email = (await SecureStorage.GetAsync("Email")).ToString();
             var userIdentifier = Common.GetUserIdentifier(roomNumber, email);
 
-            this.MealRequest = MealRequestModelsFactory.NewMealRequest(appCenterInstallId, reservationCode, userIdentifier,
+            this.MealRequest = MealRequestModelsFactory.NewMealRequest(appCenterInstallId,
+                                                                       reservationCode,
+                                                                       userIdentifier,
                                                                        this.MealRequestBasketNotesUITextField.Text,
                                                                        this.HaveMealOnRoom,
+                                                                       roomNumber,
                                                                        ServicesProvider.MealRequestBasket.GetBasketItems(),
                                                                        ServicesProvider.MealRequestBasket.GetBasketTotal());
 

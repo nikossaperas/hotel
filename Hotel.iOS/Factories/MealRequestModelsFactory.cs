@@ -22,7 +22,7 @@ namespace Hotel.iOS.Factories
 			return newMealRequestModel;
 		}
 
-		public static MealRequest NewMealRequest(string appcenterInstallationId, string reservationCode, string userIdentifier, string notes, bool haveOnRoom, List<MealMenuItemFlatModel> basketItems, string total)
+		public static MealRequest NewMealRequest(string appcenterInstallationId, string reservationCode, string userIdentifier, string notes, bool haveOnRoom,string roomNumber,List<MealMenuItemFlatModel> basketItems, string total)
 		{
 			var newMealRequestModel = new MealRequest
 			{
@@ -44,7 +44,8 @@ namespace Hotel.iOS.Factories
 					Notes = item.Value.Notes
 				}),
 				Total = total,
-				PaymentMethod = string.Empty,				
+				PaymentMethod = string.Empty,
+				RoomNumber = int.Parse(roomNumber)
 			};
 			return newMealRequestModel;
 		}
@@ -64,6 +65,7 @@ namespace Hotel.iOS.Factories
 			haspMapModel.Add((NSString)"InstallationId_Status", (NSString)$"{model.InstallationId}_{((int)model.Status).ToString()}");
 			haspMapModel.Add((NSString)"Payment3DSecureRedirectUrl", (NSString)model.Payment3DSecureRedirectUrl);
 			haspMapModel.Add((NSString)"UserIdentifier", (NSString)model.UserIdentifier);
+			haspMapModel.Add((NSString)"RoomNumber", (NSNumber)model.RoomNumber);
 			haspMapModel.Add((NSString)"PaymentMethod", (NSString)model.PaymentMethod);
 
 			var i = 0;
@@ -142,9 +144,12 @@ namespace Hotel.iOS.Factories
 					mealRequestModel.Payment3DSecureRedirectUrl = GetStringValue(childDictionary, "Payment3DSecureRedirectUrl");
 					mealRequestModel.ReservationCode = GetStringValue(childDictionary, "ReservationCode");
 					mealRequestModel.PaymentMethod = GetStringValue(childDictionary, "PaymentMethod");
-
+					
 					if (int.TryParse(GetStringValue(childDictionary, "Status"), out int status))
 						mealRequestModel.Status = (Enums.MealRequestStatus)status;
+
+					if (int.TryParse(GetStringValue(childDictionary, "RoomNumber"), out int roomNumber))
+						mealRequestModel.RoomNumber = roomNumber;
 
 					if (long.TryParse(GetStringValue(childDictionary, "RequestTime"), out long requestTime))
 						mealRequestModel.RequestTime = requestTime;
@@ -197,6 +202,11 @@ namespace Hotel.iOS.Factories
 				if (childrenDictionary.ContainsKey(new NSString("RequestTime")) && long.TryParse(childrenDictionary["RequestTime"]?.ToString(), out long requestTime))
 				{
 					mealRequestModel.RequestTime = requestTime;
+				}
+
+				if (childrenDictionary.ContainsKey(new NSString("RoomNumber")) && int.TryParse(childrenDictionary["RoomNumber"]?.ToString(), out int roomNumber))
+				{
+					mealRequestModel.RoomNumber = roomNumber;
 				}
 
 				if (childrenDictionary.ContainsKey(new NSString("Status")) && int.TryParse(childrenDictionary["Status"]?.ToString(), out int status))
@@ -296,6 +306,9 @@ namespace Hotel.iOS.Factories
 
 						if (int.TryParse(GetStringValue(childDictionary, "Status"), out int status))
 							mealRequestModel.Status = (Enums.MealRequestStatus)status;
+
+						if (int.TryParse(GetStringValue(childDictionary, "RoomNumber"), out int roomNumber))
+							mealRequestModel.RoomNumber = roomNumber;
 
 						if (long.TryParse(GetStringValue(childDictionary, "RequestTime"), out long requestTime))
 							mealRequestModel.RequestTime = requestTime;
