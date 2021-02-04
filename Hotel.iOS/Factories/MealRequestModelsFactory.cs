@@ -43,7 +43,8 @@ namespace Hotel.iOS.Factories
 					Price = item.Value.Price,
 					Notes = item.Value.Notes
 				}),
-				Total = total
+				Total = total,
+				PaymentMethod = string.Empty,				
 			};
 			return newMealRequestModel;
 		}
@@ -63,6 +64,7 @@ namespace Hotel.iOS.Factories
 			haspMapModel.Add((NSString)"InstallationId_Status", (NSString)$"{model.InstallationId}_{((int)model.Status).ToString()}");
 			haspMapModel.Add((NSString)"Payment3DSecureRedirectUrl", (NSString)model.Payment3DSecureRedirectUrl);
 			haspMapModel.Add((NSString)"UserIdentifier", (NSString)model.UserIdentifier);
+			haspMapModel.Add((NSString)"PaymentMethod", (NSString)model.PaymentMethod);
 
 			var i = 0;
 			var basketItemsHashMap = new NSMutableDictionary();
@@ -139,6 +141,7 @@ namespace Hotel.iOS.Factories
 					mealRequestModel.Notes = GetStringValue(childDictionary, "Notes");
 					mealRequestModel.Payment3DSecureRedirectUrl = GetStringValue(childDictionary, "Payment3DSecureRedirectUrl");
 					mealRequestModel.ReservationCode = GetStringValue(childDictionary, "ReservationCode");
+					mealRequestModel.PaymentMethod = GetStringValue(childDictionary, "PaymentMethod");
 
 					if (int.TryParse(GetStringValue(childDictionary, "Status"), out int status))
 						mealRequestModel.Status = (Enums.MealRequestStatus)status;
@@ -187,9 +190,9 @@ namespace Hotel.iOS.Factories
 				mealRequestModel.HaveOnRoom = childrenDictionary.ContainsKey(new NSString("HaveOnRoom")) ? ((NSNumber)childrenDictionary["HaveOnRoom"]).BoolValue : default(bool);
 				mealRequestModel.Notes = childrenDictionary.ContainsKey(new NSString("Notes")) ? childrenDictionary["Notes"].ToString() : null;
 				mealRequestModel.Payment3DSecureRedirectUrl = childrenDictionary.ContainsKey(new NSString("Payment3DSecureRedirectUrl")) ? childrenDictionary["Payment3DSecureRedirectUrl"].ToString() : null;
-
 				mealRequestModel.InstallationId = childrenDictionary.ContainsKey(new NSString("InstallationId")) ? childrenDictionary["InstallationId"].ToString() : null;
 				mealRequestModel.ReservationCode = childrenDictionary.ContainsKey(new NSString("ReservationCode")) ? childrenDictionary["ReservationCode"].ToString() : null;
+				mealRequestModel.PaymentMethod = childrenDictionary.ContainsKey(new NSString("PaymentMethod")) ? childrenDictionary["PaymentMethod"].ToString() : null;
 
 				if (childrenDictionary.ContainsKey(new NSString("RequestTime")) && long.TryParse(childrenDictionary["RequestTime"]?.ToString(), out long requestTime))
 				{
@@ -289,6 +292,7 @@ namespace Hotel.iOS.Factories
 						mealRequestModel.Notes = GetStringValue(childDictionary, "Notes");
 						mealRequestModel.Payment3DSecureRedirectUrl = GetStringValue(childDictionary, "Payment3DSecureRedirectUrl");
 						mealRequestModel.ReservationCode = GetStringValue(childDictionary, "ReservationCode");
+						mealRequestModel.PaymentMethod = GetStringValue(childDictionary, "PaymentMethod");
 
 						if (int.TryParse(GetStringValue(childDictionary, "Status"), out int status))
 							mealRequestModel.Status = (Enums.MealRequestStatus)status;

@@ -30,7 +30,9 @@ namespace Hotel.iOS.Factories
 				PickUpAddress = pickUpAddress,
 				DestinationAddress = destinationAddrress,
 				Status = (int)Enums.TransferRequestStatus.Received,
-				UserIdentifier = userIdentifier
+				UserIdentifier = userIdentifier,
+				InProgressKey = string.Empty,
+				PaymentMethod = string.Empty
 			};
 
 			return newTransferRequestModel;
@@ -57,6 +59,9 @@ namespace Hotel.iOS.Factories
 			haspMapModel.Add((NSString)"InstallationId_Status", (NSString)$"{model.InstallationId}_{((int)model.Status).ToString()}");
 			haspMapModel.Add((NSString)"Payment3DSecureRedirectUrl", (NSString)model.Payment3DSecureRedirectUrl);
 			haspMapModel.Add((NSString)"UserIdentifier", (NSString)model.UserIdentifier);
+			haspMapModel.Add((NSString)"PaymentMethod", (NSString)model.PaymentMethod);
+			haspMapModel.Add((NSString)"InProgressKey", (NSString)model.InProgressKey);
+
 			return haspMapModel;
 		}
 
@@ -106,6 +111,8 @@ namespace Hotel.iOS.Factories
 					transferRequestModel.DestinationLat = GetStringValue(childDictionary, "DestinationLat");
 					transferRequestModel.DestinationLng = GetStringValue(childDictionary, "DestinationLng");
 					transferRequestModel.ReservationCode = GetStringValue(childDictionary, "ReservationCode");
+					transferRequestModel.InProgressKey = GetStringValue(childDictionary, "InProgressKey");
+					transferRequestModel.PaymentMethod = GetStringValue(childDictionary, "PaymentMethod");
 
 					if (long.TryParse(GetStringValue(childDictionary, "RequestTime"), out long requestTime))
 						transferRequestModel.RequestTime = requestTime;
@@ -148,7 +155,8 @@ namespace Hotel.iOS.Factories
 				transferRequestModel.DestinationLat = childrenDictionary.ContainsKey(new NSString("DestinationLat")) ? childrenDictionary["DestinationLat"].ToString() : null;
 				transferRequestModel.DestinationLng = childrenDictionary.ContainsKey(new NSString("DestinationLng")) ? childrenDictionary["DestinationLng"].ToString() : null;
 				transferRequestModel.ReservationCode = childrenDictionary.ContainsKey(new NSString("ReservationCode")) ? childrenDictionary["ReservationCode"].ToString() : null;
-
+				transferRequestModel.InProgressKey = childrenDictionary.ContainsKey(new NSString("InProgressKey")) ? childrenDictionary["InProgressKey"].ToString() : null;
+				transferRequestModel.PaymentMethod = childrenDictionary.ContainsKey(new NSString("PaymentMethod")) ? childrenDictionary["PaymentMethod"].ToString() : null;
 
 				if (childrenDictionary.ContainsKey(new NSString("RequestTime")) && long.TryParse(childrenDictionary["RequestTime"]?.ToString(), out long requestTime))
 				{
@@ -215,6 +223,8 @@ namespace Hotel.iOS.Factories
 						transferRequestModel.DestinationLat = GetStringValue(childDictionary, "DestinationLat");
 						transferRequestModel.DestinationLng = GetStringValue(childDictionary, "DestinationLng");
 						transferRequestModel.ReservationCode = GetStringValue(childDictionary, "ReservationCode");
+						transferRequestModel.InProgressKey = GetStringValue(childDictionary, "InProgressKey");
+						transferRequestModel.PaymentMethod = GetStringValue(childDictionary, "PaymentMethod");
 
 						if (long.TryParse(GetStringValue(childDictionary, "RequestTime"), out long requestTime))
 							transferRequestModel.RequestTime = requestTime;
