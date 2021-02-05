@@ -818,10 +818,18 @@
     <ImageAsset Include="Assets.xcassets\MealRequestMenu.imageset\MealRequest%403x.jpg">
       <Visible>false</Visible>
     </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\ChargeTheRoom.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\CreditCard.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\ChargeTheRoom.imageset\ChargeTheRoom.pdf" />
-    <ImageAsset Include="Assets.xcassets\CreditCard.imageset\CreditCard.pdf" />
+    <ImageAsset Include="Assets.xcassets\ChargeTheRoom.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\CreditCard.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\ChargeTheRoom.imageset\ChargeTheRoom.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\CreditCard.imageset\CreditCard.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
