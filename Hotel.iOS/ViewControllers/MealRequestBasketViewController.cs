@@ -75,7 +75,9 @@ namespace Hotel.iOS
         {
             if (ServicesProvider.MealRequestBasket.GetBasketUniqueCount() == 0)
             {
+                this.MealRequest = null;
                 (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
+                return;
             }
 
             var itemsHight = ServicesProvider.MealRequestBasket.GetBasketUniqueCount() * UIHelpers.GetBasketItemCellHeight();
@@ -273,9 +275,12 @@ namespace Hotel.iOS
             var email = (await SecureStorage.GetAsync("Email")).ToString();
             var userIdentifier = Common.GetUserIdentifier(roomNumber, email);
 
-            this.MealRequest = MealRequestModelsFactory.NewMealRequest(appCenterInstallId, reservationCode, userIdentifier,
+            this.MealRequest = MealRequestModelsFactory.NewMealRequest(appCenterInstallId,
+                                                                       reservationCode,
+                                                                       userIdentifier,
                                                                        this.MealRequestBasketNotesUITextField.Text,
                                                                        this.HaveMealOnRoom,
+                                                                       roomNumber,
                                                                        ServicesProvider.MealRequestBasket.GetBasketItems(),
                                                                        ServicesProvider.MealRequestBasket.GetBasketTotal());
 
@@ -438,11 +443,11 @@ namespace Hotel.iOS
                         DisposeFirebaseSubscriptions();
                         DisposeMealRequestSubscriptions();
 
-                        var message = "Restaurant stuff Accepted your request! \n Press OK!";
+                        var message = "Restaurant stuff Accepted your request!";
 
                         if (this.MealRequestDialog != null && UIHelpers.IsViewConstrollerVisible(this.MealRequestDialog))
                         {
-                            this.MealRequestDialog.SetMessagePositiveButtonTextAnimationAndListener(message, "OK!", true, new MealAlertDialogClickListener(this, response.Status));
+                            this.MealRequestDialog.SetMessagePositiveButtonTextAnimationAndListener(message, "OK", true, new MealAlertDialogClickListener(this, response.Status));
                         }
                         else
                         {
@@ -488,23 +493,20 @@ namespace Hotel.iOS
                         var currentFirebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
                         InvokeOnMainThread(() =>
                         {
-                            //goto PaymentViewController
+                            //goto PaymentMethodSelectionViewController
                             if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
                                 return;
 
                             var servicesUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == iOSEnums.NavigationControllers.ServicesUINavigationController.ToString());
-                            var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.PaymentViewController.ToString());
+                            var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.PaymentMethodSelectionViewController.ToString());
 
-                            if (!(targetViewController is PaymentViewController paymentViewController))
-                                return;
+                            if (!(targetViewController is PaymentMethodSelectionViewController paymentMethodSelectionViewController))
+                               return;
 
-                            paymentViewController.RequestKey = this.MealRequest.Key;
-                            paymentViewController.RequestType = Enums.PaymentType.MealRequest.ToString();
-                            paymentViewController.FirebaseUserToken = currentFirebaseUserToken;
-                            paymentViewController.ClosePaymentAfterResponse = (false).ToString();
+                            paymentMethodSelectionViewController.RequestKey = this.MealRequest.Key;
+                            paymentMethodSelectionViewController.RequestType = Enums.PaymentType.MealRequest.ToString();
 
-                            (servicesUiNavigationController as UINavigationController)?.PushViewController(paymentViewController, true);
-
+                            (servicesUiNavigationController as UINavigationController)?.PushViewController(paymentMethodSelectionViewController, true);
                         });
                     });
 
@@ -660,6 +662,9 @@ namespace Hotel.iOS
             {
                 Task.Run(async () =>
                 {
+                    if (this.MealRequest == null)
+                        return;
+
                     var iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelMealServiceRequest", ExpirationHandler);
 
                     string firebaseUserToken=string.Empty;
