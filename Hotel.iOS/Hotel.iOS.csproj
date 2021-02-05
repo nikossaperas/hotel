@@ -818,6 +818,10 @@
     <ImageAsset Include="Assets.xcassets\MealRequestMenu.imageset\MealRequest%403x.jpg">
       <Visible>false</Visible>
     </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\ChargeTheRoom.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\CreditCard.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\ChargeTheRoom.imageset\ChargeTheRoom.pdf" />
+    <ImageAsset Include="Assets.xcassets\CreditCard.imageset\CreditCard.pdf" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -960,6 +964,8 @@
     <Folder Include="Assets.xcassets\Museums.imageset\" />
     <Folder Include="Assets.xcassets\MealRequestMenu.imageset\" />
     <Folder Include="Factories\" />
+    <Folder Include="Assets.xcassets\ChargeTheRoom.imageset\" />
+    <Folder Include="Assets.xcassets\CreditCard.imageset\" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup />

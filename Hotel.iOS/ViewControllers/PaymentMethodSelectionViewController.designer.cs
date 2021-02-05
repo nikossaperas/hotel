@@ -28,11 +28,19 @@ namespace Hotel.iOS
 
         [Outlet]
         [GeneratedCode ("iOS Designer", "1.0")]
+        UIKit.UIView ChargeTheRoomWrapper { get; set; }
+
+        [Outlet]
+        [GeneratedCode ("iOS Designer", "1.0")]
         UIKit.UIButton CreditCardButton { get; set; }
 
         [Outlet]
         [GeneratedCode ("iOS Designer", "1.0")]
         UIKit.UIImageView CreditCardImageView { get; set; }
+
+        [Outlet]
+        [GeneratedCode ("iOS Designer", "1.0")]
+        UIKit.UIView CreditCardWrapper { get; set; }
 
         void ReleaseDesignerOutlets ()
         {
@@ -51,6 +59,11 @@ namespace Hotel.iOS
                 ChargeTheRoomImageView = null;
             }
 
+            if (ChargeTheRoomWrapper != null) {
+                ChargeTheRoomWrapper.Dispose ();
+                ChargeTheRoomWrapper = null;
+            }
+
             if (CreditCardButton != null) {
                 CreditCardButton.Dispose ();
                 CreditCardButton = null;
@@ -59,6 +72,11 @@ namespace Hotel.iOS
             if (CreditCardImageView != null) {
                 CreditCardImageView.Dispose ();
                 CreditCardImageView = null;
+            }
+
+            if (CreditCardWrapper != null) {
+                CreditCardWrapper.Dispose ();
+                CreditCardWrapper = null;
             }
         }
     }

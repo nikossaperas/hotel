@@ -42,6 +42,17 @@ namespace Hotel.iOS
         
         private void Initialize()
         {
+            var borderColor = UIHelpers.GetCGColorFromRGB(27f, 49f, 71f);
+            var borderWidth = 1.0f;
+
+            this.ChargeTheRoomWrapper.Layer.BorderColor = borderColor;
+            this.ChargeTheRoomWrapper.Layer.BorderWidth = borderWidth;
+            this.ChargeTheRoomWrapper.Layer.CornerRadius = 4;
+
+            this.CreditCardWrapper.Layer.BorderColor = borderColor;
+            this.CreditCardWrapper.Layer.BorderWidth = borderWidth;
+            this.CreditCardWrapper.Layer.CornerRadius = 4;
+
             this.Title = "Payment Method Selection";
         }
 
