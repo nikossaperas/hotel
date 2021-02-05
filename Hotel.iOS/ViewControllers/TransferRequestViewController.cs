@@ -923,7 +923,7 @@ namespace Hotel.iOS
                 string transferRequestKey = string.Empty;
                 if (snapshot != null && snapshot.HasChildren)
                 {
-                    var transferRequest = TransferRequestModelsFactory.FromFirebaseObject(snapshot);
+                    var transferRequest = TransferRequestModelsFactory.FromSnapshot(snapshot);
                     transferRequestKey = transferRequest.Key;
                 }
                 HandleCheckForInProgressTransferRequests(transferRequestKey);
@@ -1125,11 +1125,11 @@ namespace Hotel.iOS
                         DisposeFirebaseSubscriptions();
                         DisposeTransferRequestSubscriptions();
 
-                        var message = "Driver Accepted your request! \n Press OK!";
+                        var message = "Driver Accepted your request!";
 
                         if (this.TransferRequestDialog != null && UIHelpers.IsViewConstrollerVisible(this.TransferRequestDialog))
                         {
-                            this.TransferRequestDialog.SetMessagePositiveButtonTextAnimationAndListener(message, "OK!", true, new TransferAlertDialogClickListener(this, response.Status));
+                            this.TransferRequestDialog.SetMessagePositiveButtonTextAnimationAndListener(message, "OK", true, new TransferAlertDialogClickListener(this, response.Status));
                         }
                         else
                         {
@@ -1483,22 +1483,20 @@ namespace Hotel.iOS
                         var currentFirebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
                         InvokeOnMainThread(() =>
                         {
-                            //goto PaymentViewController
+                            //goto PaymentMethodSelectionViewController
                             if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
                                 return;
 
                             var servicesUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == iOSEnums.NavigationControllers.ServicesUINavigationController.ToString());
-                            var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.PaymentViewController.ToString());
+                            var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.PaymentMethodSelectionViewController.ToString());
 
-                            if (!(targetViewController is PaymentViewController paymentViewController))
+                            if (!(targetViewController is PaymentMethodSelectionViewController paymentMethodSelectionViewController))
                                 return;
 
-                            paymentViewController.RequestKey = this.TransferRequest.Key;
-                            paymentViewController.RequestType = Enums.PaymentType.TransferRequest.ToString();
-                            paymentViewController.FirebaseUserToken = currentFirebaseUserToken;
-                            paymentViewController.ClosePaymentAfterResponse = (!string.IsNullOrEmpty(this.TransferRequest.ScheduleTime)).ToString();
+                            paymentMethodSelectionViewController.RequestKey = this.TransferRequest.Key;
+                            paymentMethodSelectionViewController.RequestType = Enums.PaymentType.TransferRequest.ToString();
 
-                            (servicesUiNavigationController as UINavigationController)?.PushViewController(paymentViewController, true);
+                            (servicesUiNavigationController as UINavigationController)?.PushViewController(paymentMethodSelectionViewController, true);
 
                         });
                     });

@@ -103,6 +103,7 @@ namespace Hotel.Droid.Activities
 
 						if (successfullyChargedTheRoom)
 						{
+							//TODO:The two below should be false i think
 							this.CreditCardButton.Enabled = true;
 							this.ChargeTheRoomButton.Enabled = true;
 							this.ChargeTheRoomProgressBar.Visibility = ViewStates.Gone;

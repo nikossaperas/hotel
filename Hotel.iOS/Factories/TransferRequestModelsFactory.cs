@@ -23,16 +23,16 @@ namespace Hotel.iOS.Factories
 				DestinationLat = destination.Latitude.ToString(),
 				DestinationLng = destination.Longitude.ToString(),
 				RequestTime = iOSUtils.GetCurrentUnixTimeInMilliseconds(),
-				ScheduleTime = scheduleTime != null ? ((DateTime)scheduleTime).ToString("dd/MM/yyyy hh:mm:ss") : string.Empty,
-				ClientLocation = string.Empty,
-				DriverLocation = string.Empty,
+				ScheduleTime = scheduleTime != null ? ((DateTime)scheduleTime).ToString("dd/MM/yyyy hh:mm:ss") : string.Empty,				
 				PartnerInstallationId = string.Empty,
 				ReservationCode = reservationCode,
 				Total = total,
 				PickUpAddress = pickUpAddress,
 				DestinationAddress = destinationAddrress,
 				Status = (int)Enums.TransferRequestStatus.Received,
-				UserIdentifier = userIdentifier
+				UserIdentifier = userIdentifier,
+				InProgressKey = string.Empty,
+				PaymentMethod = string.Empty
 			};
 
 			return newTransferRequestModel;
@@ -59,6 +59,9 @@ namespace Hotel.iOS.Factories
 			haspMapModel.Add((NSString)"InstallationId_Status", (NSString)$"{model.InstallationId}_{((int)model.Status).ToString()}");
 			haspMapModel.Add((NSString)"Payment3DSecureRedirectUrl", (NSString)model.Payment3DSecureRedirectUrl);
 			haspMapModel.Add((NSString)"UserIdentifier", (NSString)model.UserIdentifier);
+			haspMapModel.Add((NSString)"PaymentMethod", (NSString)model.PaymentMethod);
+			haspMapModel.Add((NSString)"InProgressKey", (NSString)model.InProgressKey);
+
 			return haspMapModel;
 		}
 
@@ -72,7 +75,7 @@ namespace Hotel.iOS.Factories
 			return model;
 		}
 
-		public static TransferRequest FromFirebaseObject(DataSnapshot snapShot)
+		public static TransferRequest FromSnapshot(DataSnapshot snapShot)
 		{
 			//Multiple Transfer Requests snapshot (parsing the first one only)
 			if (snapShot.Key == "TransferRequests")
@@ -108,6 +111,8 @@ namespace Hotel.iOS.Factories
 					transferRequestModel.DestinationLat = GetStringValue(childDictionary, "DestinationLat");
 					transferRequestModel.DestinationLng = GetStringValue(childDictionary, "DestinationLng");
 					transferRequestModel.ReservationCode = GetStringValue(childDictionary, "ReservationCode");
+					transferRequestModel.InProgressKey = GetStringValue(childDictionary, "InProgressKey");
+					transferRequestModel.PaymentMethod = GetStringValue(childDictionary, "PaymentMethod");
 
 					if (long.TryParse(GetStringValue(childDictionary, "RequestTime"), out long requestTime))
 						transferRequestModel.RequestTime = requestTime;
@@ -150,7 +155,8 @@ namespace Hotel.iOS.Factories
 				transferRequestModel.DestinationLat = childrenDictionary.ContainsKey(new NSString("DestinationLat")) ? childrenDictionary["DestinationLat"].ToString() : null;
 				transferRequestModel.DestinationLng = childrenDictionary.ContainsKey(new NSString("DestinationLng")) ? childrenDictionary["DestinationLng"].ToString() : null;
 				transferRequestModel.ReservationCode = childrenDictionary.ContainsKey(new NSString("ReservationCode")) ? childrenDictionary["ReservationCode"].ToString() : null;
-
+				transferRequestModel.InProgressKey = childrenDictionary.ContainsKey(new NSString("InProgressKey")) ? childrenDictionary["InProgressKey"].ToString() : null;
+				transferRequestModel.PaymentMethod = childrenDictionary.ContainsKey(new NSString("PaymentMethod")) ? childrenDictionary["PaymentMethod"].ToString() : null;
 
 				if (childrenDictionary.ContainsKey(new NSString("RequestTime")) && long.TryParse(childrenDictionary["RequestTime"]?.ToString(), out long requestTime))
 				{
@@ -162,8 +168,7 @@ namespace Hotel.iOS.Factories
 					transferRequestModel.Status = (Enums.TransferRequestStatus)status;
 				}
 
-				transferRequestModel.Total = childrenDictionary.ContainsKey(new NSString("Total")) ? childrenDictionary["Total"].ToString() : null;
-				transferRequestModel.DriverLocation = childrenDictionary.ContainsKey(new NSString("InProgressKey")) ? childrenDictionary["InProgressKey"].ToString() : null;
+				transferRequestModel.Total = childrenDictionary.ContainsKey(new NSString("Total")) ? childrenDictionary["Total"].ToString() : null;				
 				transferRequestModel.ScheduleTime = childrenDictionary.ContainsKey(new NSString("ScheduleTime")) ? childrenDictionary["ScheduleTime"].ToString() : null;
 				transferRequestModel.PartnerInstallationId = childrenDictionary.ContainsKey(new NSString("PartnerInstallationId")) ? childrenDictionary["PartnerInstallationId"].ToString() : null;
 				transferRequestModel.PickUpAddress = childrenDictionary.ContainsKey(new NSString("PickUpAddress")) ? childrenDictionary["PickUpAddress"].ToString() : null;
@@ -174,7 +179,7 @@ namespace Hotel.iOS.Factories
 			}
 		}
 
-		public static List<TransferRequest> FromFirebaseObjects(DataSnapshot snapShot)
+		public static List<TransferRequest> FromSnapshots(DataSnapshot snapShot)
 		{
 			List<TransferRequest> transferRequestModels = new List<TransferRequest>();
 
@@ -218,6 +223,8 @@ namespace Hotel.iOS.Factories
 						transferRequestModel.DestinationLat = GetStringValue(childDictionary, "DestinationLat");
 						transferRequestModel.DestinationLng = GetStringValue(childDictionary, "DestinationLng");
 						transferRequestModel.ReservationCode = GetStringValue(childDictionary, "ReservationCode");
+						transferRequestModel.InProgressKey = GetStringValue(childDictionary, "InProgressKey");
+						transferRequestModel.PaymentMethod = GetStringValue(childDictionary, "PaymentMethod");
 
 						if (long.TryParse(GetStringValue(childDictionary, "RequestTime"), out long requestTime))
 							transferRequestModel.RequestTime = requestTime;
@@ -225,9 +232,7 @@ namespace Hotel.iOS.Factories
 						if (int.TryParse(GetStringValue(childDictionary, "Status"), out int status))
 							transferRequestModel.Status = (Enums.TransferRequestStatus)status;
 
-						transferRequestModel.Total = GetStringValue(childDictionary, "Total");
-						transferRequestModel.DriverLocation = GetStringValue(childDictionary, "DriverLocation");
-						transferRequestModel.ClientLocation = GetStringValue(childDictionary, "ClientLocation");
+						transferRequestModel.Total = GetStringValue(childDictionary, "Total");						
 						transferRequestModel.ScheduleTime = GetStringValue(childDictionary, "ScheduleTime");
 						transferRequestModel.PartnerInstallationId = GetStringValue(childDictionary, "PartnerInstallationId");
 						transferRequestModel.PickUpAddress = GetStringValue(childDictionary, "PickUpAddress");
