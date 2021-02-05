@@ -296,8 +296,7 @@ namespace Hotel.iOS
 
 		private void InitializePaymentFlow()
 		{
-			PayUIButton.Enabled = false;
-
+			DisablePaymentButton();
 			GetRequestFromFirebase();
 		}
 

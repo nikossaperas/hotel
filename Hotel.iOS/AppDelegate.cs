@@ -293,7 +293,7 @@ namespace Hotel.iOS
         {
             InvokeOnMainThread(() =>
             {
-                AppCenter.Start("934ec660-ec10-4f02-84f8-97dc71ee2e48", new[] { typeof(Crashes), typeof(Analytics) });
+                AppCenter.Start("5f255914-8c24-4302-b67a-84d0d9d62669", new[] { typeof(Crashes), typeof(Analytics) });
             });
         }
 

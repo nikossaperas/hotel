@@ -419,7 +419,7 @@ namespace Hotel.iOS
 							{
 								this.MessageSnackBar = new TTGSnackbar(message)
 								{
-									Duration = Timeout.InfiniteTimeSpan,
+									Duration = TimeSpan.FromDays(360),//Timeout.InfiniteTimeSpan not working
 									BottomMargin = UIHelpers.GetSnackBarBottomMargin()
 								};
 								this.MessageSnackBar.Show();

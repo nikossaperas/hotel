@@ -75,7 +75,9 @@ namespace Hotel.iOS
         {
             if (ServicesProvider.MealRequestBasket.GetBasketUniqueCount() == 0)
             {
+                this.MealRequest = null;
                 (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
+                return;
             }
 
             var itemsHight = ServicesProvider.MealRequestBasket.GetBasketUniqueCount() * UIHelpers.GetBasketItemCellHeight();
@@ -441,11 +443,11 @@ namespace Hotel.iOS
                         DisposeFirebaseSubscriptions();
                         DisposeMealRequestSubscriptions();
 
-                        var message = "Restaurant stuff Accepted your request! \n Press OK!";
+                        var message = "Restaurant stuff Accepted your request!";
 
                         if (this.MealRequestDialog != null && UIHelpers.IsViewConstrollerVisible(this.MealRequestDialog))
                         {
-                            this.MealRequestDialog.SetMessagePositiveButtonTextAnimationAndListener(message, "OK!", true, new MealAlertDialogClickListener(this, response.Status));
+                            this.MealRequestDialog.SetMessagePositiveButtonTextAnimationAndListener(message, "OK", true, new MealAlertDialogClickListener(this, response.Status));
                         }
                         else
                         {
@@ -660,6 +662,9 @@ namespace Hotel.iOS
             {
                 Task.Run(async () =>
                 {
+                    if (this.MealRequest == null)
+                        return;
+
                     var iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelMealServiceRequest", ExpirationHandler);
 
                     string firebaseUserToken=string.Empty;

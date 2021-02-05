@@ -1125,11 +1125,11 @@ namespace Hotel.iOS
                         DisposeFirebaseSubscriptions();
                         DisposeTransferRequestSubscriptions();
 
-                        var message = "Driver Accepted your request! \n Press OK!";
+                        var message = "Driver Accepted your request!";
 
                         if (this.TransferRequestDialog != null && UIHelpers.IsViewConstrollerVisible(this.TransferRequestDialog))
                         {
-                            this.TransferRequestDialog.SetMessagePositiveButtonTextAnimationAndListener(message, "OK!", true, new TransferAlertDialogClickListener(this, response.Status));
+                            this.TransferRequestDialog.SetMessagePositiveButtonTextAnimationAndListener(message, "OK", true, new TransferAlertDialogClickListener(this, response.Status));
                         }
                         else
                         {
