@@ -106,9 +106,7 @@ namespace Hotel.Droid.Services
 						if (!string.IsNullOrEmpty(referrerUrl))
 						{
 							Analytics.TrackEvent("VerifyReservationFromInstallReferrerParameter GetReferrerAndApply...Referrer Url:"+referrerUrl);
-
-							string reservationCode = null;
-							DroidUtils.GetQueryStringDictionaryFromURL(referrerUrl)?.TryGetValue("uniqueId", out reservationCode);
+							string reservationCode = referrerUrl;
 							if (!string.IsNullOrEmpty(reservationCode))
 							{
 								VerifyReservationFromInstallReferrer(reservationCode);
