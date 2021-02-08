@@ -61,7 +61,6 @@ namespace Hotel.Droid.Activities
 		{
 			try
 			{
-
 				ServicesProvider.GooglePlayInstallReferrerService.VerifyReservationFromInstallReferrerParameter();
 			}
 			catch (Exception ex)
