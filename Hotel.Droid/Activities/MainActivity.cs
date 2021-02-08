@@ -22,6 +22,7 @@ using Microsoft.AppCenter.Analytics;
 using Hotel.Droid.Fragments;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.Services;
+using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.Droid.Activities
 {
@@ -52,6 +53,21 @@ namespace Hotel.Droid.Activities
 
 			//Show Home
 			ShowPage(Resource.Id.nav_home);
+
+			VerifyReservationFromInstallReferer();
+		}
+
+		private void VerifyReservationFromInstallReferer()
+		{
+			try
+			{
+
+				ServicesProvider.GooglePlayInstallReferrerService.VerifyReservationFromInstallReferrerParameter();
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+			}
 		}
 
 		private void BottomNavigation_NavigationItemSelected(object sender, BottomNavigationView.NavigationItemSelectedEventArgs e)
@@ -135,12 +151,12 @@ namespace Hotel.Droid.Activities
 			View menuItem = FindViewById(Resource.Id.nav_mykonos);
 
 			if (this.PopupMenu == null)
-			{	
+			{
 				this.PopupMenu = new PopupMenu(this, menuItem);
 				this.PopupMenu.Inflate(Resource.Menu.mykonos_menu_main);
 				this.PopupMenu.SetOnMenuItemClickListener(new MykonosPopMenuItemClickListener(this));
 			}
-			MenuPopupHelper menuHelper = new MenuPopupHelper(this, (MenuBuilder) this.PopupMenu.Menu, menuItem);
+			MenuPopupHelper menuHelper = new MenuPopupHelper(this, (MenuBuilder)this.PopupMenu.Menu, menuItem);
 			menuHelper.SetForceShowIcon(true);
 			menuHelper.Show();
 		}
