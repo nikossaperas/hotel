@@ -165,17 +165,12 @@ namespace Hotel.Droid.Fragments
 						{
 							string reservationCode = null;
 							DroidUtils.GetQueryStringDictionaryFromURL(result.Text)?.TryGetValue("uniqueId", out reservationCode);
-							if (!string.IsNullOrWhiteSpace(reservationCode))
+							if (!string.IsNullOrEmpty(reservationCode?.Trim()))
 							{
-								reservationCodeEditText.Text = reservationCode;
-								if (IsFormValid())
-								{
-									this.submitProgress.Visibility = ViewStates.Visible;
-
-									//Verify the Reservation
-									this.verifyReservationTask = new VerifyReservationTask(this, this.reservationCodeEditText.Text.Trim(), HotelApplication.Instance.InstallationId);
-									this.verifyReservationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
-								}
+								this.submitProgress.Visibility = ViewStates.Visible;
+								//Verify the Reservation
+								this.verifyReservationTask = new VerifyReservationTask(this, reservationCode.Trim(), HotelApplication.Instance.InstallationId);
+								this.verifyReservationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 							}
 							else
 							{
@@ -262,13 +257,16 @@ namespace Hotel.Droid.Fragments
 					bool hasReservationExpired = await ServicesProvider.Account.HasReservationExpired();
 					if (validReservation && !hasReservationExpired)
 					{
+						string roomNumber = await SecureStorage.GetAsync("RoomNumber");
+						
 						MainThread.BeginInvokeOnMainThread(() =>
 						{
 							//Verify that the Fragment is not destroyed after getting the response  
 							if (!this.IsAdded) return;
 
 							logOutButton.Visibility = ViewStates.Visible;
-							explanatoryTextView.Text = this.Activity.GetString(Resource.String.verify_reservation_already_verified);
+							
+							explanatoryTextView.Text = String.Format(this.Activity.GetString(Resource.String.verify_reservation_already_verified),roomNumber);
 							verifyReservationCardView.Visibility = ViewStates.Gone;
 							partnerCardView.Visibility = ViewStates.Gone;
 
@@ -294,7 +292,7 @@ namespace Hotel.Droid.Fragments
 			});
 		}
 
-		public void HandlePartnerSubmitResult(bool validPartnerCode,string message)
+		public void HandlePartnerSubmitResult(bool validPartnerCode, string message)
 		{
 			submitProgress.Visibility = ViewStates.Gone;
 
@@ -433,7 +431,7 @@ namespace Hotel.Droid.Fragments
 				}
 
 				this.validReservationCodeResult = this.authorizationModel != null;
-				
+
 				return null;
 			}
 			protected override void OnPostExecute(Java.Lang.Object result)
@@ -519,7 +517,7 @@ namespace Hotel.Droid.Fragments
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
 				this.weakVerifyReservationFragment.TryGetTarget(out VerifyReservationFragment verifyReservationFragment);
-				verifyReservationFragment?.HandlePartnerSubmitResult(this.validPartnerCode,this.message);
+				verifyReservationFragment?.HandlePartnerSubmitResult(this.validPartnerCode, this.message);
 			}
 		}
 	}

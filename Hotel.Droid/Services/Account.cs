@@ -18,6 +18,7 @@ namespace Hotel.Droid.Services
 			string checkinDate = await SecureStorage.GetAsync("CheckinDate");
 			string checkoutDate = await SecureStorage.GetAsync("CheckoutDate");
 			string reservationCode = await SecureStorage.GetAsync("ReservationCode");
+			string roomNumber = await SecureStorage.GetAsync("RoomNumber");
 
 			if (!string.IsNullOrWhiteSpace(serverAPIToken) &&
 			    !string.IsNullOrWhiteSpace(firebaseUserEmail) &&
@@ -25,7 +26,8 @@ namespace Hotel.Droid.Services
 			    !string.IsNullOrWhiteSpace(stripePublicToken) &&
 			    !string.IsNullOrWhiteSpace(checkinDate) &&
 			    !string.IsNullOrWhiteSpace(checkoutDate) &&
-			    !string.IsNullOrWhiteSpace(reservationCode))
+			    !string.IsNullOrWhiteSpace(reservationCode) &&
+			    !string.IsNullOrWhiteSpace(roomNumber))
 			{
 				return true;
 			}

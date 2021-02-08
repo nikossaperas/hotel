@@ -10,7 +10,7 @@
   <string name="verify_reservation_form_hint">Reservation code</string>
   <string name="verify_reservation_form_error">Reservation code is required</string>
   <string name="verify_reservation_explenatorytext">If you have made a reservation please fill in your reservation code, or scan the QR code provided to you.\nThis is a required process if you want to use our services.</string>
-  <string name="verify_reservation_already_verified">You have verified your reservation.You can now use our services</string>
+  <string name="verify_reservation_already_verified">You have verified your reservation for room number {0}.You can now use our services.</string>
   <string name="verify_partners_explenatorytext">Dear partner, use the buttons below to navigate to the administration menu</string>
   <string name="no_internet_error">No network connection</string>
   <string name="general_error">A error occurred please try again later</string>

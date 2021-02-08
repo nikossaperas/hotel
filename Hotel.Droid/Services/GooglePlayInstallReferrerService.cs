@@ -32,15 +32,11 @@ namespace Hotel.Droid.Services
 		{
 			try
 			{
-				Analytics.TrackEvent("VerifyReservationFromInstallReferrerParameter...");
-				
 				Task.Run(async () =>
 				{
 					bool validReservation = await ServicesProvider.Account.ValidReservation();
 					if (!validReservation)
 					{
-						Analytics.TrackEvent("VerifyReservationFromInstallReferrerParameter StartConnection...");
-
 						ReferrerClient?.StartConnection(new ReferrerListener(this.ReferrerClient));
 					}
 				});
@@ -56,6 +52,7 @@ namespace Hotel.Droid.Services
 			try
 			{
 				this.ReferrerClient?.EndConnection();
+				this.ReferrerClient = null;
 			}
 			catch (Exception ex)
 			{
@@ -83,7 +80,6 @@ namespace Hotel.Droid.Services
 				{
 					case InstallReferrerClient.InstallReferrerResponse.Ok:
 						// Connection established.
-						Analytics.TrackEvent("VerifyReservationFromInstallReferrerParameter Connection Established...");
 						GetReferrerAndApply();
 						break;
 					case InstallReferrerClient.InstallReferrerResponse.FeatureNotSupported:
@@ -105,12 +101,9 @@ namespace Hotel.Droid.Services
 						string referrerUrl = response.InstallReferrer;
 						if (!string.IsNullOrEmpty(referrerUrl))
 						{
-							Analytics.TrackEvent("VerifyReservationFromInstallReferrerParameter GetReferrerAndApply...Referrer Url:"+referrerUrl);
+							Analytics.TrackEvent("VerifyReservationFromInstallReferrerParameter GetReferrerAndApply...Referrer Url:" + referrerUrl);
 							string reservationCode = referrerUrl;
-							if (!string.IsNullOrEmpty(reservationCode))
-							{
-								VerifyReservationFromInstallReferrer(reservationCode);
-							}
+							VerifyReservationFromInstallReferrer(reservationCode);
 						}
 					}
 				}
@@ -137,8 +130,8 @@ namespace Hotel.Droid.Services
 							Task<HttpResponseMessage> getValidReservationCode = httpClient.GetAsync(Urls.GetVerifyReservationUrl(reservationCode, HotelApplication.Instance.InstallationId));
 
 							HttpResponseMessage resultsResponse = await getValidReservationCode;
-							
-							if(!resultsResponse.IsSuccessStatusCode)
+
+							if (!resultsResponse.IsSuccessStatusCode)
 								return;
 
 							string jsonResponse = await resultsResponse.Content.ReadAsStringAsync();
