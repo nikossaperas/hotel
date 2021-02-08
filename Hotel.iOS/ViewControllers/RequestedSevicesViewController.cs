@@ -365,7 +365,7 @@ namespace Hotel.iOS
             RequestedServicesByTypeDictionary?.Clear();
         }
 
-        public void HandleEventSelected(int itemIndex)
+        public void HandleEventSelected(int itemIndex,int buttonSelectionIndex)
         {
             var selectedItem = this.RequestedServices?.ElementAtOrDefault(itemIndex);
             if (selectedItem is MealRequest mealRequestSelectedItem)
@@ -376,11 +376,36 @@ namespace Hotel.iOS
             }
             else if (selectedItem is TransferRequest transferRequestSelectedItem)
             {
-                this.TransferRequestDetailsViewController = TransferRequestDetailsViewController.Create();
-                this.TransferRequestDetailsViewController.Set(transferRequestSelectedItem, new DetailsDismissedListener(this));
-                this.TransferRequestDetailsViewController.Show();
+                if(buttonSelectionIndex == (int)RequestedServicesUITableViewCell.RequestedServicesUIButtonsIndex.ViewButton)
+                {
+                    this.TransferRequestDetailsViewController = TransferRequestDetailsViewController.Create();
+                    this.TransferRequestDetailsViewController.Set(transferRequestSelectedItem, new DetailsDismissedListener(this));
+                    this.TransferRequestDetailsViewController.Show();
+                }
+                else if (buttonSelectionIndex == (int)RequestedServicesUITableViewCell.RequestedServicesUIButtonsIndex.InProgressButton)
+                {
+                    GoToTransferInProgressViewController(transferRequestSelectedItem.Key);
+                }
             }
         }
+
+        private void GoToTransferInProgressViewController(string requestKey)
+        {
+            //goto TransferInProgressViewController
+            if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
+                return;
+
+            var accountUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == iOSEnums.NavigationControllers.AccountUINavigationController.ToString());
+            var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.TransferInProgressViewController.ToString());
+
+            if (!(targetViewController is TransferInProgressViewController transferInProgressViewController))
+                return;
+
+            transferInProgressViewController.CurrentTransferInProgressKey = requestKey;
+
+            (accountUiNavigationController as UINavigationController)?.PushViewController(transferInProgressViewController, true);
+        }
+
 
         public void DetailsControllerDismissed()
         {
@@ -388,8 +413,10 @@ namespace Hotel.iOS
             this.TransferRequestDetailsViewController = null;
         }
 
-        public void SelectRow(int rowIndex)
+        public void SelectRow(int rowIndex,int buttonSelectionIndex)
         {
+            this.RequestedServicesUITableView.Tag = (nint)buttonSelectionIndex;
+
             (this.RequestedServicesUITableView.Source as RequestedServiceItemsTableViewSource)?.RowSelected(this.RequestedServicesUITableView, NSIndexPath.FromRowSection((nint)rowIndex, 1));
         }
 
@@ -444,7 +471,7 @@ namespace Hotel.iOS
             public override void RowSelected(UITableView tableView, NSIndexPath indexPath)
             {
                 this.WeakRequestedSevicesViewController.TryGetTarget(out RequestedSevicesViewController requestedSevicesViewController);
-                requestedSevicesViewController?.HandleEventSelected(indexPath.Row);
+                requestedSevicesViewController?.HandleEventSelected(indexPath.Row,(int)tableView.Tag);
 
                 tableView.DeselectRow(indexPath, false);
             }

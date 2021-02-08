@@ -101,6 +101,53 @@ namespace Hotel.iOS.Helpers
             return default;
         }
 
+        public static async Task<Tuple<bool,string>> GetJsonAsync(string url, CancellationToken cancellationToken, Dictionary<string, string> headers = null, int minutesTimeout = 5)
+        {
+            try
+            {
+                bool result;
+                string jsonStringResult;
+
+                using (var client = new HttpClient())
+                {
+                    client.Timeout = TimeSpan.FromMinutes(minutesTimeout);
+
+                    if (headers != null && headers.Any())
+                    {
+                        foreach (var header in headers)
+                        {
+                            client.DefaultRequestHeaders.Add(header.Key, header.Value);
+                        }
+                    }
+
+                    cancellationToken.ThrowIfCancellationRequested();
+
+                    using (var response = await client.GetAsync(url, cancellationToken))
+                    {
+                        result = response.IsSuccessStatusCode;
+                        jsonStringResult = await response.Content.ReadAsStringAsync().WithCancellation(cancellationToken);
+                    }
+                }
+
+                return new Tuple<bool, string>(result, jsonStringResult);
+            }
+            catch (Exception ex) when (ex is OperationCanceledException)
+            {
+
+            }
+            catch (Exception ex) when (ex is WebException exception && exception.Status == WebExceptionStatus.RequestCanceled)
+            {
+
+            }
+            catch (Exception ex)
+            {
+
+                Crashes.TrackError(ex);
+            }
+            return new Tuple<bool, string>(false, null);
+        }
+
+
         public static async Task<string> PostJson(string url, string jsonString, CancellationToken cancellationToken, Dictionary<string, string> headers = null, int minutesTimeout = 5)
         {
             try

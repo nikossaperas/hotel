@@ -66,6 +66,7 @@ namespace Hotel.iOS.Helpers
 			var checkinDate = await SecureStorage.GetAsync("CheckinDate");
 			var checkoutDate = await SecureStorage.GetAsync("CheckoutDate");
 			var reservationCode = await SecureStorage.GetAsync("ReservationCode");
+			var roomNumber = await SecureStorage.GetAsync("RoomNumber");
 
 			if (!string.IsNullOrWhiteSpace(serverAPIToken) &&
 				!string.IsNullOrWhiteSpace(firebaseUserEmail) &&
@@ -73,7 +74,8 @@ namespace Hotel.iOS.Helpers
 				!string.IsNullOrWhiteSpace(stripePublicToken) &&
 				!string.IsNullOrWhiteSpace(checkinDate) &&
 				!string.IsNullOrWhiteSpace(checkoutDate) &&
-				!string.IsNullOrWhiteSpace(reservationCode))
+				!string.IsNullOrWhiteSpace(reservationCode) &&
+				!string.IsNullOrWhiteSpace(roomNumber))
 			{
 				return true;
 			}
