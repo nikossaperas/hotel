@@ -14,7 +14,14 @@ namespace Hotel.iOS
     public partial class RequestedServicesUITableViewCell : AbstractTableViewCell
     {
         private IDisposable ViewDetailsClickObservable;
+        private IDisposable RequestedServiceItemInProgresslickObservable;
         private bool CardViewMade { get; set; }
+
+        public enum RequestedServicesUIButtonsIndex
+        {
+            ViewButton =  0,
+            InProgressButton
+        }
 
         public RequestedServicesUITableViewCell(IntPtr handle) : base(handle)
         {
@@ -27,7 +34,9 @@ namespace Hotel.iOS
 
             RequestedServicesItemCardUIView.Layer.CornerRadius = 20.0f;
             RequestedServicesItemCardUIView.Layer.BorderWidth = 1;
-            RequestedServicesItemCardUIView.Layer.BorderColor  = UIHelpers.GetCGColorFromRGB((float)27.0, (float)49.0, (float)71.0);          
+            RequestedServicesItemCardUIView.Layer.BorderColor  = UIHelpers.GetCGColorFromRGB((float)27.0, (float)49.0, (float)71.0);
+
+            this.RequestedServiceItemInProgressButton.TitleLabel.AdjustsFontForContentSizeCategory = true;
 
             this.CardViewMade = true;
         }
@@ -50,10 +59,32 @@ namespace Hotel.iOS
                             var currentPagerViewController = accountViewController.GetCurrentController();
                             if(currentPagerViewController is RequestedSevicesViewController requestedSevicesViewController)
                             {
-                                requestedSevicesViewController.SelectRow((int)this.Tag);
+                                requestedSevicesViewController.SelectRow((int)this.Tag,(int)RequestedServicesUIButtonsIndex.ViewButton);
                             }                                                     
                         }
                     });
+
+            this.RequestedServiceItemInProgresslickObservable = this.ViewDetailsClickObservable ?? Observable.FromEventPattern(
+                    handler => this.RequestedServiceItemInProgressButton.TouchUpInside += handler,
+                    handler => this.RequestedServiceItemInProgressButton.TouchUpInside -= handler)
+                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration / 2)))
+                .SelectMany(x => x.Take(1))
+                .SubscribeOn(TaskPoolScheduler.Default)
+                .ObserveOn(SynchronizationContext.Current)
+                .Subscribe(onNext:
+                    (obj) =>
+                    {
+                        var currentController = UIHelpers.GetCurrentViewController();
+                        if (currentController is AccountViewController accountViewController)
+                        {
+                            var currentPagerViewController = accountViewController.GetCurrentController();
+                            if (currentPagerViewController is RequestedSevicesViewController requestedSevicesViewController)
+                            {
+                                requestedSevicesViewController.SelectRow((int)this.Tag, (int)RequestedServicesUIButtonsIndex.InProgressButton);
+                            }
+                        }
+                    });
+
 
             base.BindSubscriptions();
         }
@@ -69,7 +100,7 @@ namespace Hotel.iOS
                         this.RequestedServiceItemButton.ContentMode = UIViewContentMode.ScaleAspectFit;
                         this.RequestedServiceItemTotalLabel.Hidden = false;
                         this.RequestedServiceItemTotalLabel.Text = "Total: " + transferRequest.Total + "€";
-                        this.RequestedServiceItemInProgressButton.Hidden = true;//TODO:think this through
+                        this.RequestedServiceItemInProgressButton.Hidden = transferRequest.Status != Enums.TransferRequestStatus.InProgress;
                         this.RequestedServiceItemTypeTitleUILabel.Text = "Transfer Request";
                         this.RequestedServiceItemStatusUILabel.Text = "Status: " + transferRequest.Status.GetDisplayText();
                         this.RequestedServiceItemRequestedOnUILAbel.Text = "Requested on: " + Helpers.iOSUtils.GetDateFromUnixTimeMilliseconds(transferRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
@@ -249,6 +280,9 @@ namespace Hotel.iOS
         {
             this.ViewDetailsClickObservable?.Dispose();
             this.ViewDetailsClickObservable = null;
+
+            this.RequestedServiceItemInProgresslickObservable?.Dispose();
+            this.RequestedServiceItemInProgresslickObservable = null;
 
             base.DisposeSubscriptions();
         }

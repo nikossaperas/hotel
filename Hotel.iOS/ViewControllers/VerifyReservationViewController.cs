@@ -86,13 +86,15 @@ namespace Hotel.iOS
 
             this.LogOutUIButton.ImageEdgeInsets = new UIEdgeInsets(11, 11, 11, 11);
 
-            Task.Run(async () => {
+            Task.Run(async () =>
+            {
 
                 if (await Common.ValidReservation())
                 {
-                    InvokeOnMainThread(() =>
+                    InvokeOnMainThread(async () =>
                     {
-                        AccountUILabel.Text = iOSConstants.VerifiedReservation;
+                        string roomNumber = await SecureStorage.GetAsync("RoomNumber");
+                        AccountUILabel.Text = string.Format(iOSConstants.VerifiedReservation, roomNumber);
                         AccountUILabel.Hidden = false;
                         AccountElementsUIView.Hidden = true;
                         LogOutUIButton.Hidden = false;
@@ -132,7 +134,7 @@ namespace Hotel.iOS
                 {
                     this.ReservationFormUIActivityIndicator.Hidden = false;
                     this.ReservationFormUIActivityIndicator.StartAnimating();
-                    await SubmitReservationForm();
+                    await SubmitReservationForm(VerifyReservationTextField.Text.Trim());
                 }))
                 .Concat()
                 .SubscribeOn(TaskPoolScheduler.Default)
@@ -159,21 +161,21 @@ namespace Hotel.iOS
 
                        var result = await scanner.Scan();
 
-                       if (result != null)
+                       if (!string.IsNullOrEmpty(result?.Text))
                        {
                            string reservationCode = null;
-                           Helpers.iOSUtils.GetQueryStringDictionaryFromURL(result.Text)?.TryGetValue("uniqueId", out reservationCode);
+                           iOSUtils.GetQueryStringDictionaryFromURL(result.Text)?.TryGetValue("uniqueId", out reservationCode);
 
-                           if (!string.IsNullOrWhiteSpace(reservationCode))
+                           if (!string.IsNullOrEmpty(reservationCode))
                            {
-                               this.VerifyReservationTextField.Text = reservationCode;
                                this.ReservationFormUIActivityIndicator.Hidden = false;
                                this.ReservationFormUIActivityIndicator.StartAnimating();
-                               await SubmitReservationForm();
+                               await SubmitReservationForm(reservationCode);
                            }
                            else
                            {
-                               InvokeOnMainThread(() => {
+                               InvokeOnMainThread(() =>
+                               {
                                    ServicesProvider.AlertProvider.Show(iOSConstants.PleaseTryAgain);
                                });
                            }
@@ -199,7 +201,8 @@ namespace Hotel.iOS
                {
                    await Common.LogOut();
 
-                   MainThread.BeginInvokeOnMainThread(() => {
+                   MainThread.BeginInvokeOnMainThread(() =>
+                   {
 
                        AccountUILabel.Text = iOSConstants.VerifiedReservationRequired;
                        AccountUILabel.Hidden = false;
@@ -289,13 +292,13 @@ namespace Hotel.iOS
                 this.VerifyReservationTextField.Text = string.Empty;
                 this.VerifyReservationTextField.ResignFirstResponder();
 
-
-
                 if (success)
                 {
-                    MainThread.BeginInvokeOnMainThread(() => {
+                    MainThread.BeginInvokeOnMainThread(async () =>
+                    {
 
-                        AccountUILabel.Text = iOSConstants.VerifiedReservation;
+                        string roomNumber = await SecureStorage.GetAsync("RoomNumber");
+                        AccountUILabel.Text = string.Format(iOSConstants.VerifiedReservation, roomNumber);
                         AccountUILabel.Hidden = false;
                         AccountElementsUIView.Hidden = true;
                         LogOutUIButton.Hidden = false;
@@ -306,7 +309,8 @@ namespace Hotel.iOS
                 }
                 else
                 {
-                    MainThread.BeginInvokeOnMainThread(() => {
+                    MainThread.BeginInvokeOnMainThread(() =>
+                    {
 
                         AccountUILabel.Text = iOSConstants.VerifiedReservationRequired;
                         AccountUILabel.Hidden = false;
@@ -320,9 +324,9 @@ namespace Hotel.iOS
             }
         }
 
-        private Task SubmitReservationForm()
+        private Task SubmitReservationForm(string reservationCode)
         {
-            if (string.IsNullOrEmpty(VerifyReservationTextField.Text.Trim()))
+            if (string.IsNullOrEmpty(reservationCode))
                 return Task.CompletedTask;
 
             this._submitReservationCts?.Cancel();
@@ -336,17 +340,19 @@ namespace Hotel.iOS
             string message = default;
             bool success = default;
 
-            var reservationCode = VerifyReservationTextField.Text.Trim();
             this._submitReservationTask = Task.Run(async () =>
             {
                 try
                 {
                     var installationId = (await AppCenter.GetInstallIdAsync()).ToString();
-                    var jsonResult = await Helpers.iOSUtils.GetJson(Urls.GetVerifyReservationUrl(reservationCode, installationId), this._submitReservationCts.Token);
+                    var result = await iOSUtils.GetJsonAsync(Urls.GetVerifyReservationUrl(reservationCode, installationId), this._submitReservationCts.Token);
 
-                    if (!string.IsNullOrEmpty(jsonResult))
+                    bool requestSuccess = result.Item1;
+                    string jsonStringResult = result.Item2;
+
+                    if (requestSuccess && !string.IsNullOrEmpty(jsonStringResult))
                     {
-                        Framework.Models.Authorization authorizationModel = Newtonsoft.Json.JsonConvert.DeserializeObject<Framework.Models.Authorization>(jsonResult);
+                        Framework.Models.Authorization authorizationModel = Newtonsoft.Json.JsonConvert.DeserializeObject<Framework.Models.Authorization>(jsonStringResult);
 
                         await SecureStorage.SetAsync("ServerAPIToken", authorizationModel.ServerAPIToken);
                         await SecureStorage.SetAsync("FirebaseUserEmail", authorizationModel.FirebaseUserEmail);
@@ -369,7 +375,7 @@ namespace Hotel.iOS
                     else
                     {
                         success = false;
-                        message = "Invalid reservation code";
+                        message = !requestSuccess ? iOSConstants.GeneralErrorMessage : "Invalid reservation code";
 
                         await SecureStorage.SetAsync("FirebaseUserEmail", string.Empty);
                         await SecureStorage.SetAsync("FirebaseUserPassword", string.Empty);
@@ -390,7 +396,8 @@ namespace Hotel.iOS
                                            ex is WebException exception && exception.Status == WebExceptionStatus.RequestCanceled)
                 {
 
-                    InvokeOnMainThread(() => {
+                    InvokeOnMainThread(() =>
+                    {
                         this.ReservationFormUIActivityIndicator.Hidden = true;
                         this.ReservationFormUIActivityIndicator.StopAnimating();
                     });
