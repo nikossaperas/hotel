@@ -424,21 +424,17 @@ namespace Hotel.Droid.Activities
 				});
 		}
 
-		public async void HandleMealRequestDialogSelection(Enums.MealRequestStatus action)
+		public void HandleMealRequestDialogSelection(Enums.MealRequestStatus action)
 		{
 			//Pressed Ok! when the stuff accepted the request
 			if (action == Enums.MealRequestStatus.Accepted)
 			{
-				string currentFirebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+				Intent paymentMethodSelectionActivityIntent = new Intent(Application.Context, typeof(PaymentMethodSelectionActivity));
+				paymentMethodSelectionActivityIntent.PutExtra("RequestKey", this.MealRequest.Key);
+				paymentMethodSelectionActivityIntent.PutExtra("RequestType", Enums.PaymentType.MealRequest);
+				paymentMethodSelectionActivityIntent.PutExtra("ClosePaymentAfterResponse", false.ToString());
 
-				Intent paymentActivityIntent = new Intent(Application.Context, typeof(StripePaymentActivity));
-				paymentActivityIntent.PutExtra("RequestKey", this.MealRequest.Key);
-				paymentActivityIntent.PutExtra("RequestType", Enums.PaymentType.MealRequest);
-				paymentActivityIntent.PutExtra("FirebaseUserToken", currentFirebaseUserToken);
-				paymentActivityIntent.PutExtra("PaymentAmount", this.MealRequest.Total);
-				paymentActivityIntent.PutExtra("ClosePaymentAfterResponse", false.ToString());
-
-				StartActivity(paymentActivityIntent);
+				StartActivity(paymentMethodSelectionActivityIntent);
 			}
 			else if (action == Enums.MealRequestStatus.UserCanceled)
 			{
@@ -469,7 +465,7 @@ namespace Hotel.Droid.Activities
 		private void HandleMealRequestStatusChange(string status, string key)
 		{
 			MealRequest mealRequestModel = MealRequestModelsFactory.FromFirebaseObject(status, key);
-
+			
 			MealRequest.Status = mealRequestModel.Status;
 
 			if (mealRequestModel.Status == Enums.MealRequestStatus.Received)
@@ -672,7 +668,7 @@ namespace Hotel.Droid.Activities
 					};
 
 					GetReservationCode().Wait();
-
+					
 					haspMapModel.Put("RoomNumber", int.Parse(roomNumber));
 					haspMapModel.Put("ReservationCode", reservationCode);
 

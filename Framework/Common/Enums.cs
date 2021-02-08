@@ -119,6 +119,13 @@ namespace Framework.Common
 			public const string MealRequest = nameof(MealRequest);
 		}
 
+		public enum PaymentMethods
+		{
+			ChargeTheRoom,
+            CreditCard
+		}
+
+
 		public enum ThingsToDo
 		{
 			Rizes,

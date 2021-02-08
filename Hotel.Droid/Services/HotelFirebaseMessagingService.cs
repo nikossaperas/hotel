@@ -70,7 +70,7 @@ namespace Hotel.Droid.Services
 
 				NotificationCompat.Builder notificationBuilder =
 					new NotificationCompat.Builder(ApplicationContext, "NotificationsChannel")
-						.SetSmallIcon(Resource.Drawable.splashilianthoshouseslogo)
+						.SetSmallIcon(Resource.Drawable.splashhotellogo)
 						.SetContentTitle("Client Request")
 						.SetContentText(contentText)
 						.SetAutoCancel(true)
@@ -81,9 +81,12 @@ namespace Hotel.Droid.Services
 				//The app is open 
 				if (currentActivity != null)
 				{
-					if (currentActivity is AdministrationActivity)
+					if (currentActivity is AdministrationActivity ||
+					    currentActivity is BasicServiceRequestMonitorActivity || 
+					    currentActivity is TransferRequestsMonitorActivity || 
+					    currentActivity is MealRequestsMonitorActivity)
 					{
-						//if Administration activity is open do nothing
+						//if Administration or any other monitor activity is open do nothing
 					}
 					else
 					{
@@ -148,7 +151,7 @@ namespace Hotel.Droid.Services
 				}
 				
 				NotificationCompat.Builder notificationBuilder = new NotificationCompat.Builder(ApplicationContext, "NotificationsChannel")
-					.SetSmallIcon(Resource.Drawable.splashilianthoshouseslogo)
+					.SetSmallIcon(Resource.Drawable.splashhotellogo)
 					.SetContentTitle(GetNotificationTitle(eventNotificationId))
 					.SetContentText(contentText)
 					.SetAutoCancel(true)

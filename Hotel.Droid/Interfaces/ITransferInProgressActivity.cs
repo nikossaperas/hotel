@@ -7,9 +7,7 @@ namespace Hotel.Droid.Interfaces
 		void HandleStatusUpdate(Enums.TransferRequestStatus newStatus, bool failed);
 
 		void HandleTransferRequestInProgressStatusChange(string status, string key);
-
-		void HandleCheckForInProgressTransferRequests(bool? inprogressTransferRequest);
-
+		
 		void HandleTransferInProgressOtherLocationChange(string otherLocationString);
 	}
 }

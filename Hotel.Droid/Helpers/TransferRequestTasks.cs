@@ -5,6 +5,8 @@ using System.Threading.Tasks;
 using Android.OS;
 using Firebase.Database;
 using Framework.Common;
+using Framework.Helpers;
+using Framework.Models;
 using Hotel.Droid.Interfaces;
 using Hotel.Droid.Services;
 using Microsoft.AppCenter.Crashes;
@@ -17,7 +19,7 @@ namespace Hotel.Droid.Helpers
 		private WeakReference<ITransferInProgressActivity> weakActivity;
 		private Enums.TransferRequestStatus newStatus;
 		private string updateItemkey;
-		private string resultResponse;
+		private bool resultResponse;
 		private Enums.TransferInProgressMode mode;
 
 		public UpdateTransferRequestStatusTask(ITransferInProgressActivity activity, string key, Enums.TransferRequestStatus status, Enums.TransferInProgressMode clientordrivermode)
@@ -42,13 +44,13 @@ namespace Hotel.Droid.Helpers
 			};
 
 			addTokensToHeader().Wait();
-
-			Task<HttpResponseMessage> updateStatusTask = httpClient.GetAsync(string.Format("https://www.IlianthosHouses.com/UpdateStatus/{0}/{1}/{2}", this.updateItemkey, (int)this.newStatus, this.mode == Enums.TransferInProgressMode.Client ? "NaN" : HotelApplication.Instance.InstallationId));
+			
+			Task<HttpResponseMessage> updateStatusTask = httpClient.GetAsync(Urls.GetTransferRequestStatusUpdateUrl(this.updateItemkey, ((int)this.newStatus).ToString(), this.mode == Enums.TransferInProgressMode.Client ? "NaN" : HotelApplication.Instance.InstallationId));
 
 			Func<Task> updateStatus = async () =>
 			{
 				HttpResponseMessage response = await updateStatusTask;
-				this.resultResponse = await response.Content.ReadAsStringAsync();
+				this.resultResponse = response.IsSuccessStatusCode;
 			};
 
 			try
@@ -65,7 +67,7 @@ namespace Hotel.Droid.Helpers
 		protected override void OnPostExecute(Java.Lang.Object result)
 		{
 			weakActivity.TryGetTarget(out ITransferInProgressActivity activity);
-			activity?.HandleStatusUpdate(this.newStatus, string.IsNullOrEmpty(this.resultResponse));
+			activity?.HandleStatusUpdate(this.newStatus, this.resultResponse);
 		}
 	}
 
@@ -86,7 +88,7 @@ namespace Hotel.Droid.Helpers
 		{
 			try
 			{
-				DatabaseReference databaseReference = ServicesProvider.FirebaseClient.Instance.GetReference("TransferRequests").Child(this.transferInProgressKey);
+				DatabaseReference databaseReference = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetFirebaseCollectionName<TransferInProgressRequest>()).Child(this.transferInProgressKey);
 				Dictionary<string, Object> updateData = new Dictionary<string, Java.Lang.Object>();
 				updateData.Add(this.mode == Enums.TransferInProgressMode.Client ? "ClientLocation" : "DriverLocation", this.transferInProgressLocation);
 				databaseReference.UpdateChildren(updateData);

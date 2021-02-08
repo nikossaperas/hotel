@@ -296,8 +296,7 @@ namespace Hotel.iOS
 
 		private void InitializePaymentFlow()
 		{
-			PayUIButton.Enabled = false;
-
+			DisablePaymentButton();
 			GetRequestFromFirebase();
 		}
 
@@ -358,7 +357,7 @@ namespace Hotel.iOS
 					}
 					else
 					{
-						HandleTransferRequestItemResponse(TransferRequestModelsFactory.FromFirebaseObject(snapshot));
+						HandleTransferRequestItemResponse(TransferRequestModelsFactory.FromSnapshot(snapshot));
 					}
 				});
 			}
@@ -377,7 +376,7 @@ namespace Hotel.iOS
 					}
 					else
 					{
-						HandleMealRequestItemResponse(MealRequestModelsFactory.FromFirebaseObject(snapshot));
+						HandleMealRequestItemResponse(MealRequestModelsFactory.FromSnapshot(snapshot));
 					}
 				});
 

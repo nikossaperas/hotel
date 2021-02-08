@@ -534,26 +534,7 @@ namespace Hotel.Droid.Activities
 					TransferRequest transferRequest = null;
 					if (snapshot?.Value != null)
 					{
-						string destinatinLat = snapshot.Child("DestinationLat").Value.ToString();
-						string destinatinLng = snapshot.Child("DestinationLng").Value.ToString();
-						string id = snapshot.Child("Id").Value.ToString();
-						string installationId = snapshot.Child("InstallationId").Value.ToString();
-						string pickUpLat = snapshot.Child("PickUpLat").Value.ToString();
-						string pickUpLng = snapshot.Child("PickUpLng").Value.ToString();
-						long requestTime = long.Parse(snapshot.Child("RequestTime").Value.ToString());
-						string status = snapshot.Child("Status").Value.ToString();
-						string scheduleTime = snapshot.Child("ScheduleTime").Value.ToString();
-						string reservationCode = snapshot.Child("ReservationCode").Value.ToString();
-						string partnerInstallationId = snapshot.Child("PartnerInstallationId").Value.ToString();
-						string pickupAddress = snapshot.Child("PickUpAddress").Value.ToString();
-						string destinationAddress = snapshot.Child("DestinationAddress").Value.ToString();
-						string total = snapshot.Child("Total").Value.ToString();
-						string userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
-						string key = snapshot.Key;
-
-						transferRequest = TransferRequestModelsFactory.FromFirebaseObject(id, installationId, pickUpLat, pickUpLng, destinatinLat, destinatinLng, requestTime, scheduleTime, reservationCode, status, pickupAddress, destinationAddress, total, partnerInstallationId, userIdentifier);
-						transferRequest.Key = key;
-
+						transferRequest = TransferRequestModelsFactory.FromSnapshot(snapshot);
 						transferRequestsMonitorActivity.HandleTransferRequestAdded(transferRequest);
 					}
 				}
@@ -566,26 +547,7 @@ namespace Hotel.Droid.Activities
 				{
 					if (snapshot?.Value != null)
 					{
-						string destinatinLat = snapshot.Child("DestinationLat").Value.ToString();
-						string destinatinLng = snapshot.Child("DestinationLng").Value.ToString();
-						string id = snapshot.Child("Id").Value.ToString();
-						string installationId = snapshot.Child("InstallationId").Value.ToString();
-						string pickUpLat = snapshot.Child("PickUpLat").Value.ToString();
-						string pickUpLng = snapshot.Child("PickUpLng").Value.ToString();
-						long requestTime = long.Parse(snapshot.Child("RequestTime").Value.ToString());
-						string status = snapshot.Child("Status").Value.ToString();
-						string scheduleTime = snapshot.Child("ScheduleTime").Value.ToString();
-						string reservationCode = snapshot.Child("ReservationCode").Value.ToString();
-						string partnerInstallationId = snapshot.Child("PartnerInstallationId").Value.ToString();
-						string pickupAddress = snapshot.Child("PickUpAddress").Value.ToString();
-						string destinationAddress = snapshot.Child("DestinationAddress").Value.ToString();
-						string total = snapshot.Child("Total").Value.ToString();
-						string userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
-						string key = snapshot.Key;
-
-						TransferRequest transferRequest = TransferRequestModelsFactory.FromFirebaseObject(id, installationId, pickUpLat, pickUpLng, destinatinLat, destinatinLng, requestTime, scheduleTime, reservationCode, status, pickupAddress, destinationAddress, total, partnerInstallationId, userIdentifier);
-						transferRequest.Key = key;
-
+						TransferRequest transferRequest = TransferRequestModelsFactory.FromSnapshot(snapshot);
 						transferRequestsMonitorActivity.HandleTransferRequestChanged(transferRequest);
 					}
 				}
@@ -634,23 +596,7 @@ namespace Hotel.Droid.Activities
 					{
 						foreach (DataSnapshot childSnapshot in snapshot.Children.ToEnumerable())
 						{
-							string destinatinLat = childSnapshot.Child("DestinationLat").Value.ToString();
-							string destinatinLng = childSnapshot.Child("DestinationLng").Value.ToString();
-							string id = childSnapshot.Child("Id").Value.ToString();
-							string installationId = childSnapshot.Child("InstallationId").Value.ToString();
-							string pickUpLat = childSnapshot.Child("PickUpLat").Value.ToString();
-							string pickUpLng = childSnapshot.Child("PickUpLng").Value.ToString();
-							long requestTime = long.Parse(childSnapshot.Child("RequestTime").Value.ToString());
-							string status = childSnapshot.Child("Status").Value.ToString();
-							string scheduleTime = childSnapshot.Child("ScheduleTime").Value.ToString();
-							string reservationCode = childSnapshot.Child("ReservationCode").Value.ToString();
-							string partnerInstallationId = childSnapshot.Child("PartnerInstallationId").Value.ToString();
-							string pickupAddress = childSnapshot.Child("PickUpAddress").Value.ToString();
-							string destinationAddress = childSnapshot.Child("DestinationAddress").Value.ToString();
-							string total = childSnapshot.Child("Total").Value.ToString();
-							string userIdentifier = childSnapshot.Child("UserIdentifier").Value.ToString();
-
-							TransferRequest model = TransferRequestModelsFactory.FromFirebaseObject(id, installationId, pickUpLat, pickUpLng, destinatinLat, destinatinLng, requestTime, scheduleTime, reservationCode, status, pickupAddress, destinationAddress, total, partnerInstallationId, userIdentifier);
+							TransferRequest model = TransferRequestModelsFactory.FromSnapshot(childSnapshot);
 							transferRequestModels.Add(model);
 						}
 					}
@@ -664,7 +610,7 @@ namespace Hotel.Droid.Activities
 			private WeakReference<TransferRequestsMonitorActivity> weakTransferRequestMonotorActivity;
 			private Enums.TransferRequestStatus newStatus;
 			private string updateItemkey;
-			private string resultResponse;
+			private bool resultResponse;
 
 			public UpdateTransferRequestStatusTask(TransferRequestsMonitorActivity activity, string key, Enums.TransferRequestStatus status)
 			{
@@ -695,7 +641,7 @@ namespace Hotel.Droid.Activities
 				Func<Task> updateStatus = async () =>
 				{
 					HttpResponseMessage response = await updateStatusTask;
-					this.resultResponse = await response.Content.ReadAsStringAsync();
+					this.resultResponse = response.IsSuccessStatusCode;
 				};
 
 				try
@@ -712,7 +658,7 @@ namespace Hotel.Droid.Activities
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
 				weakTransferRequestMonotorActivity.TryGetTarget(out TransferRequestsMonitorActivity activity);
-				activity?.HandleButtonClickResponse(this.updateItemkey, string.IsNullOrEmpty(this.resultResponse));
+				activity?.HandleButtonClickResponse(this.updateItemkey, !this.resultResponse);
 			}
 		}
 

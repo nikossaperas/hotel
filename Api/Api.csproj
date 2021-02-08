@@ -47,10 +47,12 @@
     <None Remove="ViewsAssets\Scripts\jquery-ui.js" />
     <None Remove="ViewsAssets\Scripts\js.cookie.min.js" />
     <None Remove="ViewsAssets\Scripts\login.js" />
+    <None Remove="ViewsAssets\Scripts\platformselector.js" />
     <None Remove="ViewsAssets\Scripts\reservations.js" />
     <None Remove="ViewsAssets\Styles\font-awesome.min.css" />
     <None Remove="ViewsAssets\Styles\jquery-ui.css" />
     <None Remove="ViewsAssets\Styles\login.css" />
+    <None Remove="ViewsAssets\Styles\platformselector.css" />
   </ItemGroup>
 
   <ItemGroup>

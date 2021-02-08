@@ -3,6 +3,7 @@ using Framework.Common;
 using Framework.Models;
 using System.Collections.Generic;
 using System.Linq;
+using Firebase.Database;
 using Hotel.Droid.Helpers;
 using Java.Util;
 
@@ -22,18 +23,55 @@ namespace Hotel.Droid.Factories
 			};
 			return mealMenuItemFlatModel;
 		}
-
-		public static MealRequest FromFirebaseObject(string status, string key, string total = null, string payment3DSecureRedirectUrl = "")
+		
+		public static MealRequest FromFirebaseObject(string status, string key)
 		{
 			MealRequest newMealRequestModel = new MealRequest
 			{
 				Key = key,
-				Status = (Enums.MealRequestStatus)int.Parse(status),
-				Total = total,
-				Payment3DSecureRedirectUrl = payment3DSecureRedirectUrl
+				Status = (Enums.MealRequestStatus)int.Parse(status)
 			};
 			return newMealRequestModel;
 		}
+
+		public static MealRequest FromSnapshot(DataSnapshot snapshot)
+		{
+			long requestTime = long.Parse(snapshot.Child("RequestTime").Value.ToString());
+			string status = int.Parse(snapshot.Child("Status").Value.ToString()).ToString();
+			bool haveOnRestaurant = bool.Parse(snapshot.Child("HaveOnRestaurant").Value.ToString());
+			bool haveOnRoom = bool.Parse(snapshot.Child("HaveOnRoom").Value.ToString());
+			string id = snapshot.Child("Id").Value.ToString();
+			string installationId = snapshot.Child("InstallationId").Value.ToString();
+			string notes = snapshot.Child("Notes").Value.ToString();
+			string userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
+			string total = snapshot.Child("Total").Value.ToString();
+			string paymentMethod = snapshot.Child("PaymentMethod").Value.ToString();
+			string payment3DSecureRedirectUrl = snapshot.Child("Payment3DSecureRedirectUrl").Value.ToString();
+			string roomNumber =  snapshot.Child("RoomNumber").Value.ToString();
+			string reservationCode = snapshot.Child("ReservationCode").Value.ToString();
+		    
+			MealRequest mealRequestModel = new MealRequest
+			{
+				RequestTime = requestTime,
+				Status = (Enums.MealRequestStatus)int.Parse(status),
+				HaveOnRestaurant = haveOnRestaurant,
+				HaveOnRoom = haveOnRoom,
+				Id = id,
+				InstallationId = installationId,
+				Notes = notes,
+				UserIdentifier = userIdentifier,
+				Payment3DSecureRedirectUrl = payment3DSecureRedirectUrl,
+				PaymentMethod = paymentMethod,
+				Total = total,
+				RoomNumber = int.Parse(roomNumber),
+				ReservationCode = reservationCode
+			};
+
+			mealRequestModel.Key = snapshot.Key;
+
+			return mealRequestModel;
+		}
+
 		public static MealRequest NewMealRequest(string appcenterInstallationId, string notes, bool haveOnRoom, List<MealMenuItemFlatModel> basketItems, string total)
 		{
 			MealRequest newMealRequestModel = new MealRequest
@@ -52,7 +90,9 @@ namespace Hotel.Droid.Factories
 					Price = item.Value.Price,
 					Notes = item.Value.Notes
 				}),
-				Total = total
+				Total = total,
+				Payment3DSecureRedirectUrl = string.Empty,
+				PaymentMethod = string.Empty,
 			};
 			return newMealRequestModel;
 		}
@@ -71,6 +111,7 @@ namespace Hotel.Droid.Factories
 			haspMapModel.Put("Payment3DSecureRedirectUrl", model.Payment3DSecureRedirectUrl);
 			haspMapModel.Put("UserIdentifier", model.UserIdentifier);
 			haspMapModel.Put("RoomNumber", model.RoomNumber);
+			haspMapModel.Put("PaymentMethod", model.PaymentMethod);
 
 			int i = 0;
 			HashMap basketItemsHashMap = new HashMap();

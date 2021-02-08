@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Globalization;
 using Android.Gms.Maps.Model;
+using Firebase.Database;
 using Framework.Common;
 using Framework.Models;
 using Hotel.Droid.Helpers;
@@ -18,9 +20,28 @@ namespace Hotel.Droid.Factories
 			};
 			return model;
 		}
-
-		public static TransferRequest FromFirebaseObject(string id, string installationId, string pickUpLat, string pickUpLng, string destinationLat, string destinationLng, long requestTime, string scheduleTime, string reservationCode, string status, string pickupAddress, string destinationAddress, string cost, string partnerInstallationId, string userIdentifier, string payment3DSecureRedirectUrl = "")
+		
+		public static TransferRequest FromSnapshot(DataSnapshot snapshot)
 		{
+			string destinationLat = snapshot.Child("DestinationLat").Value.ToString();
+			string destinationLng = snapshot.Child("DestinationLng").Value.ToString();
+			string id = snapshot.Child("Id").Value.ToString();
+			string installationId = snapshot.Child("InstallationId").Value.ToString();
+			string pickUpLat = snapshot.Child("PickUpLat").Value.ToString();
+			string pickUpLng = snapshot.Child("PickUpLng").Value.ToString();
+			long requestTime = long.Parse(snapshot.Child("RequestTime").Value.ToString());
+			string status = snapshot.Child("Status").Value.ToString();
+			string scheduleTime = snapshot.Child("ScheduleTime").Value.ToString();
+			string reservationCode = snapshot.Child("ReservationCode").Value.ToString();
+			string partnerInstallationId = snapshot.Child("PartnerInstallationId").Value.ToString();
+			string pickupAddress = snapshot.Child("PickUpAddress").Value.ToString();
+			string destinationAddress = snapshot.Child("DestinationAddress").Value.ToString();
+			string total = snapshot.Child("Total").Value.ToString();
+			string payment3DSecureRedirectUrl = snapshot.Child("Payment3DSecureRedirectUrl").Value.ToString();
+			string userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
+			string inProgressKey = snapshot.Child("InProgressKey").Value.ToString();
+			string paymentMethod = snapshot.Child("PaymentMethod").Value.ToString();
+			
 			TransferRequest model = new TransferRequest
 			{
 				Id = id,
@@ -35,11 +56,16 @@ namespace Hotel.Droid.Factories
 				PartnerInstallationId = partnerInstallationId,
 				PickUpAddress = pickupAddress,
 				DestinationAddress = destinationAddress,
-				Total = cost,
+				Total = total,
 				Status = (Enums.TransferRequestStatus)int.Parse(status),
 				Payment3DSecureRedirectUrl = payment3DSecureRedirectUrl,
-				UserIdentifier = userIdentifier
+				UserIdentifier = userIdentifier,
+				InProgressKey = inProgressKey,
+				PaymentMethod = paymentMethod
 			};
+
+			model.Key = snapshot.Key;
+
 			return model;
 		}
 
@@ -49,21 +75,21 @@ namespace Hotel.Droid.Factories
 			{
 				Id = Guid.NewGuid().ToString(),
 				InstallationId = appcenterIntstalltionId,
-				PickUpLat = pickup.Latitude.ToString(),
-				PickUpLng = pickup.Longitude.ToString(),
-				DestinationLat = destination.Latitude.ToString(),
-				DestinationLng = destination.Longitude.ToString(),
+				PickUpLat = pickup.Latitude.ToString(CultureInfo.InvariantCulture),
+				PickUpLng = pickup.Longitude.ToString(CultureInfo.InvariantCulture),
+				DestinationLat = destination.Latitude.ToString(CultureInfo.InvariantCulture),
+				DestinationLng = destination.Longitude.ToString(CultureInfo.InvariantCulture),
 				RequestTime = DroidUtils.GetCurrentUnixTimeInMilliseconds(),
 				ScheduleTime = scheduleTime != null ? ((DateTime)scheduleTime).ToString("dd/MM/yyyy hh:mm:ss") : string.Empty,
-				ClientLocation = string.Empty,
-				DriverLocation = string.Empty,
 				PartnerInstallationId = string.Empty,
 				Total = total,
 				PickUpAddress = pickUpAddress,
 				DestinationAddress = destinationAddress,
 				Status = (int)Enums.TransferRequestStatus.Received,
 				Payment3DSecureRedirectUrl = string.Empty,
-				UserIdentifier = string.Empty
+				UserIdentifier = string.Empty,
+				InProgressKey = string.Empty,
+				PaymentMethod = string.Empty
 			};
 
 			return newTransferRequestModel;
@@ -81,8 +107,6 @@ namespace Hotel.Droid.Factories
 			haspMapModel.Put("RequestTime", model.RequestTime);
 			haspMapModel.Put("Status", (int)model.Status);
 			haspMapModel.Put("Total", model.Total);
-			haspMapModel.Put("DriverLocation", model.DriverLocation);
-			haspMapModel.Put("ClientLocation", model.ClientLocation);
 			haspMapModel.Put("ScheduleTime", model.ScheduleTime);
 			haspMapModel.Put("PartnerInstallationId", model.PartnerInstallationId);
 			haspMapModel.Put("PickUpAddress", model.PickUpAddress);
@@ -91,6 +115,8 @@ namespace Hotel.Droid.Factories
 			haspMapModel.Put("Payment3DSecureRedirectUrl", model.Payment3DSecureRedirectUrl);
 			haspMapModel.Put("UserIdentifier", model.UserIdentifier);
 			haspMapModel.Put("RoomNumber", model.RoomNumber);
+			haspMapModel.Put("InProgressKey", model.InProgressKey);
+			haspMapModel.Put("PaymentMethod", model.PaymentMethod);
 			return haspMapModel;
 		}
 	}

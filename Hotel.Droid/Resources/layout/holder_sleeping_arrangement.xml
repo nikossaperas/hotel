@@ -20,7 +20,7 @@
 				app:layout_constraintBottom_toBottomOf="parent"
 				app:layout_constraintTop_toTopOf="parent"
 				app:layout_constraintStart_toStartOf="parent" 			
-	            app:srcCompat="@drawable/splashilianthoshouseslogo" />  
+	            app:srcCompat="@drawable/splashhotellogo" />  
 	
 		 <androidx.appcompat.widget.AppCompatImageView
 				android:id="@+id/sleeping_arrangements_imageView2"
@@ -34,7 +34,7 @@
 				app:layout_constraintBottom_toBottomOf="parent"
 				app:layout_constraintTop_toTopOf="parent"
 				app:layout_constraintStart_toEndOf="@+id/sleeping_arrangements_imageView" 			
-	            app:srcCompat="@drawable/splashilianthoshouseslogo" />  
+	            app:srcCompat="@drawable/splashhotellogo" />  
 	
 		   <Barrier
 					android:id="@+id/sleeping_arrangements_images_barrier"

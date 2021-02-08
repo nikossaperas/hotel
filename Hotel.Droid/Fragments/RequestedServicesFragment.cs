@@ -5,6 +5,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
+using Android;
+using Android.Content;
 using Android.OS;
 using Android.Runtime;
 using Android.Views;
@@ -24,6 +26,9 @@ using Framework.Common;
 using Framework.Helpers;
 using Framework.Interfaces;
 using Framework.Models;
+using Hotel.Droid.Activities;
+using Android.Content.PM;
+using Google.Android.Material.Snackbar;
 using Object = Java.Lang.Object;
 
 namespace Hotel.Droid.Fragments
@@ -37,6 +42,8 @@ namespace Hotel.Droid.Fragments
 		private ConcurrentDictionary<Type, Tuple<Query, IValueEventListener>> queriesListenersTypeDictionary;
 		private MarginItemDecoration itemDecoration;
 		private DialogFragment requestedServiceDetailsDialog;
+		private string transferRequestModelKey;
+
 		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
 		{
 			return inflater.Inflate(Resource.Layout.fragment_requested_services, container, false);
@@ -245,7 +252,7 @@ namespace Hotel.Droid.Fragments
 			base.OnStop();
 		}
 
-		public void HandleButtonViewClick(string keyItemClicked)
+		public void HandleButtonClick(View senderView,string keyItemClicked)
 		{
 			RequestedServicesAdapter mealRequestsMonitorAdapter = this.requestedServicesRecycler.GetAdapter() as RequestedServicesAdapter;
 			IRequestModel modelItem = mealRequestsMonitorAdapter?.GetModel()?.FirstOrDefault(m => m.Key == keyItemClicked);
@@ -259,11 +266,58 @@ namespace Hotel.Droid.Fragments
 				}
 				else if (modelItem is TransferRequest transferRequestModel)
 				{
-					this.requestedServiceDetailsDialog?.Dismiss();
-					this.requestedServiceDetailsDialog = new MapDialogFragment(transferRequestModel);
-					this.requestedServiceDetailsDialog.Show(this.Activity.SupportFragmentManager, "transfer_request_dialog");
+					this.transferRequestModelKey = transferRequestModel.Key;
+
+					if (senderView.Id == Resource.Id.requested_service_item_image)
+					{
+						this.requestedServiceDetailsDialog?.Dismiss();
+						this.requestedServiceDetailsDialog = new MapDialogFragment(transferRequestModel);
+						this.requestedServiceDetailsDialog.Show(this.Activity.SupportFragmentManager, "transfer_request_dialog");
+					}
+					else if (senderView.Id == Resource.Id.requested_service_item_inprogress_button)
+					{
+						if (CheckGPSPermission())
+						{
+							GoToTransferInProgressActivity(this.transferRequestModelKey,Enums.PaymentType.TransferRequest);
+						}
+					}
 				}
 			}
+		}
+		
+		public bool CheckGPSPermission()
+		{
+			if (this.Activity.CheckSelfPermission(Manifest.Permission.AccessFineLocation) != Permission.Granted)
+			{
+				this.RequestPermissions(new[] { Manifest.Permission.AccessFineLocation }, Resources.GetInteger(Resource.Integer.MY_PERMISSIONS_REQUEST_ACCESS_LOCATION));
+				return false;
+			}
+			return true;
+		}
+
+		public override void OnRequestPermissionsResult(int requestCode, string[] permissions, [GeneratedEnum] Permission[] grantResults)
+		{
+			base.OnRequestPermissionsResult(requestCode, permissions, grantResults);
+			if (requestCode == Resources.GetInteger(Resource.Integer.MY_PERMISSIONS_REQUEST_ACCESS_LOCATION))
+			{
+				if (grantResults.Any() && grantResults[0] == Permission.Granted)
+				{
+					GoToTransferInProgressActivity(this.transferRequestModelKey,Enums.PaymentType.TransferRequest);
+				}
+				else
+				{
+					UIHelper.ShowSnackBar(this.Activity, GetString(Resource.String.no_gps_permission_message), Snackbar.LengthLong);
+				}
+			}
+		}
+		
+		private void GoToTransferInProgressActivity(string requestKey,string requestType)
+		{
+			//Navigate to the TransferRequestInProgress for the client
+			Intent transferInProgressActivityIntent = new Intent(this.Context, typeof(TransferInProgressClientActivity));
+			transferInProgressActivityIntent.PutExtra("RequestKey", requestKey);
+			transferInProgressActivityIntent.PutExtra("RequestType", requestType);
+			StartActivity(transferInProgressActivityIntent);
 		}
 
 		private class FirebaseRequestEventListener : Java.Lang.Object, IValueEventListener
