@@ -30,6 +30,7 @@
                             </imageView>
                             <activityIndicatorView opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" style="whiteLarge" translatesAutoresizingMaskIntoConstraints="NO" id="4314">
                                 <rect key="frame" x="169" y="466" width="37" height="37"/>
+                                <color key="color" colorSpace="custom" customColorSpace="sRGB" red="0.1058823529" green="0.1921568627" blue="0.2784313725" alpha="1"/>
                             </activityIndicatorView>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="d5r-Id-r7q">
                                 <rect key="frame" x="16" y="466" width="343" height="0.0"/>
@@ -38,7 +39,7 @@
                                 <nil key="highlightedColor"/>
                             </label>
                         </subviews>
-                        <color key="backgroundColor" red="0.105882352941176" green="0.19215686274509799" blue="0.27843137254902001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <color key="backgroundColor" colorSpace="custom" customColorSpace="sRGB" red="0.789933085441589" green="0.838221371173859" blue="0.886426329612732" alpha="1"/>
                         <accessibility key="accessibilityConfiguration">
                             <accessibilityTraits key="traits" notEnabled="YES"/>
                         </accessibility>
@@ -1947,7 +1948,7 @@
                                         </connections>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="SleepingArrangementsTitle" id="Waa-pB-MnO" userLabel="Sleeping Arrangements Title Table View Cell">
-                                        <rect key="frame" x="0.0" y="532.6667" width="375" height="42"/>
+                                        <rect key="frame" x="0.0" y="532.6666" width="375" height="42"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Waa-pB-MnO" id="lRL-Vj-7l4">
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="42"/>
@@ -1975,7 +1976,7 @@
                                         <accessibility key="accessibilityConfiguration" identifier="SleepingArrangementsTitle"/>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="SleepingArrangementsTableViewCell" id="BI4-iJ-1MJ" userLabel="SleepingArrangementsTableViewCell" customClass="SleepingArrangementsTableViewCell">
-                                        <rect key="frame" x="0.0" y="574.6667" width="375" height="88"/>
+                                        <rect key="frame" x="0.0" y="574.6666" width="375" height="88"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="BI4-iJ-1MJ" id="E5v-wJ-2y4">
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="88"/>
@@ -5070,9 +5071,6 @@
         <image name="ThingsToDo" width="32" height="32"/>
         <image name="TransferRequest" width="409.6" height="409.6"/>
         <image name="Transportation" width="556.6667" height="371.3333"/>
-        <systemColor name="systemBlueColor">
-            <color red="0.0" green="0.47843137254901963" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </systemColor>
         <systemColor name="systemBrownColor">
             <color red="0.0" green="0.46000000000000002" blue="0.89000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
