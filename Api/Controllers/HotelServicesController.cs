@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Threading.Tasks;
+using Api.Filters;
 using Api.Interfaces;
+using Framework.Common;
 using Framework.Interfaces;
 using Framework.Models;
 using Microsoft.AspNetCore.Http;
@@ -23,11 +25,12 @@ namespace Api.Controllers
 		[Route("UpdateStatus/BasicService/{serviceType}/{requestKey}/{newStatus}/{partnerInstallationId}")]
 		[HttpGet]
 		[RequireHttps]
-		public async Task<IActionResult> UpdateBasicServiceRequestStatus(string hotelServiceType, string requestKey, int newStatus, string partnerInstallationId)
+		[Authorize(Enums.Role.MobileClient)]
+		public async Task<IActionResult> UpdateBasicServiceRequestStatus(string serviceType, string requestKey, int newStatus, string partnerInstallationId)
 		{
 			try
 			{
-				bool result = await this.HotelServices.UpdateBasicServiceRequestStatus(hotelServiceType, requestKey, newStatus, partnerInstallationId, Request.Headers["FirebaseUserToken"]);
+				bool result = await this.HotelServices.UpdateBasicServiceRequestStatus(serviceType, requestKey, newStatus, partnerInstallationId, Request.Headers["FirebaseUserToken"]);
 				return result ? (IActionResult)Ok() : Problem();
 			}
 			catch (UnauthorizedAccessException)
@@ -40,10 +43,10 @@ namespace Api.Controllers
 			}
 		}
 
-
 		[Route("UpdateStatus/MealRequest/{requestKey}/{newStatus}/{partnerInstallationId}")]
 		[HttpGet]
 		[RequireHttps]
+		[Authorize(Enums.Role.MobileClient)]
 		public async Task<IActionResult> UpdateMealRequestStatus(string requestKey, int newStatus, string partnerInstallationId)
 		{
 			try
@@ -64,6 +67,7 @@ namespace Api.Controllers
 		[Route("UpdateStatus/TransferRequest/{requestKey}/{newStatus}/{partnerInstallationId}")]
 		[HttpGet]
 		[RequireHttps]
+		[Authorize(Enums.Role.MobileClient)]
 		public async Task<IActionResult> UpdateTransferRequestStatus(string requestKey, int newStatus, string partnerInstallationId)
 		{
 			try
@@ -80,14 +84,35 @@ namespace Api.Controllers
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
-		
-		[HttpPost]
-		[Route("GetTodaysAcceptedBaggageRequestsForRoomNumber")]
-		public async Task<IActionResult> GetTodaysAcceptedBaggageRequestsForRoomNumber([FromBody] BaggageRequest baggageRequest)
+
+		[Route("ChargeTheRoom/{requestKey}/{requestType}")]
+		[HttpGet]
+		[RequireHttps]
+		[Authorize(Enums.Role.MobileClient)]
+		public async Task<IActionResult> ChargeTheRoom(string requestKey, string requestType)
 		{
 			try
 			{
-				IRequestModel result = await this.HotelServices.GetTodaysAcceptedBaggageRequest(baggageRequest.RoomNumber.ToString());
+				bool result = await this.HotelServices.ChargeTheRoom(requestKey, requestType, Request.Headers["FirebaseUserToken"]);
+				return result ? (IActionResult)Ok() : Problem();
+			}
+			catch (UnauthorizedAccessException)
+			{
+				return StatusCode(StatusCodes.Status401Unauthorized);
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+
+		[HttpPost]
+		[Route("GetLatestAcceptedBaggageRequestsForRoomNumber")]
+		public async Task<IActionResult> GetLatestAcceptedBaggageRequestsForRoomNumber([FromBody] BaggageRequest baggageRequest)
+		{
+			try
+			{
+				IRequestModel result = await this.HotelServices.GetLatestAcceptedBaggageRequest(baggageRequest.RoomNumber.ToString());
 				return new JsonResult(result);
 			}
 			catch (Exception)
@@ -110,7 +135,7 @@ namespace Api.Controllers
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
-		
+
 		[HttpPost]
 		[Route("UpdateInProgressBaggageRequest")]
 		public async Task<IActionResult> UpdateInProgressBaggageRequest([FromBody] InProgressBaggageRequest baggageRequest)

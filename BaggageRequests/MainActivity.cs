@@ -14,7 +14,7 @@ using Android.Support.Design.Widget;
 using Android.Support.V7.App;
 using Android.Views;
 using Android.Widget;
-using Framework.Helpers;
+using Framework.Common;
 using Framework.Models;
 using Newtonsoft.Json;
 using Xamarin.Essentials;
@@ -61,11 +61,11 @@ namespace BaggageRequests
 			StartProgressBar = FindViewById<ProgressBar>(Resource.Id.content_main_start_progress);
 
 			NumberPicker = FindViewById<NumberPicker>(Resource.Id.content_room_number_number_picker);
-			NumberPicker.MaxValue = Utils.HotelRoomNumbers;
+			NumberPicker.MaxValue = Constants.HotelRoomNumbers;
 			NumberPicker.MinValue = 0;
 
 			List<string> displayedValues = new List<string> { "Please Select" };
-			displayedValues.AddRange(Enumerable.Range(1, Utils.HotelRoomNumbers).Select(i => i.ToString()));
+			displayedValues.AddRange(Enumerable.Range(1, Constants.HotelRoomNumbers).Select(i => i.ToString()));
 
 			NumberPicker.SetDisplayedValues(displayedValues.ToArray());
 
@@ -136,7 +136,7 @@ namespace BaggageRequests
 
 		protected override void OnSaveInstanceState(Bundle outState)
 		{
-			var existingExtras = this.Intent.Extras ?? new Bundle();
+			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
 
 			string inprogressKey = SecureStorage.GetAsync(InProgressKey).Result;
 
@@ -193,7 +193,7 @@ namespace BaggageRequests
 
 					//Check if there is baggage Request made today
 					BaggageRequest baggageRequest = await PostAsync<BaggageRequest>(
-						$"http://{Utils.ApplicationDomainTemp}/GetTodaysAcceptedBaggageRequestsForRoomNumber",
+						$"http://{Constants.ApplicationDomain}/GetLatestAcceptedBaggageRequestsForRoomNumber",
 						JsonConvert.SerializeObject(new BaggageRequest { RoomNumber = roomNumber }));
 
 					if (baggageRequest == null)
@@ -205,7 +205,7 @@ namespace BaggageRequests
 					{
 						//Create the in progress Request
 						string inprogressKey = await PostAsync<string>(
-							$"http://{Utils.ApplicationDomainTemp}/CreateInProgressBaggageRequest",
+							$"http://{Constants.ApplicationDomain}/CreateInProgressBaggageRequest",
 							JsonConvert.SerializeObject(new InProgressBaggageRequest { BaggageLat = string.Empty, BaggageLng = string.Empty, BaggageRequestKey = baggageRequest.Key }), deserialze: false);
 
 						if (string.IsNullOrEmpty(inprogressKey))
@@ -261,7 +261,7 @@ namespace BaggageRequests
 		{
 			try
 			{
-				var request = new HttpRequestMessage(new HttpMethod("POST"), url)
+				HttpRequestMessage request = new HttpRequestMessage(new HttpMethod("POST"), url)
 				{
 					Content = new StringContent(jsonValue, Encoding.UTF8, "application/json")
 				};
@@ -346,7 +346,7 @@ namespace BaggageRequests
 
 					string jsonValue = JsonConvert.SerializeObject(baggageRequestUpdate);
 
-					await PostAsync($"http://{Utils.ApplicationDomainTemp}/UpdateInProgressBaggageRequest", jsonValue);
+					await PostAsync($"http://{Constants.ApplicationDomain}/UpdateInProgressBaggageRequest", jsonValue);
 				}
 			}
 			catch (FeatureNotSupportedException fnsEx)
@@ -372,7 +372,7 @@ namespace BaggageRequests
 
 			if (!string.IsNullOrEmpty(locationRetrievingErrorMessage))
 			{
-				await PostAsync($"http://{Utils.ApplicationDomainTemp}/HotelServices/Error",
+				await PostAsync($"http://{Constants.ApplicationDomain}/HotelServices/Error",
 					JsonConvert.SerializeObject(new ApiError { Message = locationRetrievingErrorMessage }));
 			}
 		}
@@ -381,7 +381,7 @@ namespace BaggageRequests
 		{
 			try
 			{
-				var request = new HttpRequestMessage(new HttpMethod("POST"), url)
+				HttpRequestMessage request = new HttpRequestMessage(new HttpMethod("POST"), url)
 				{
 					Content = new StringContent(jsonValue, Encoding.UTF8, "application/json")
 				};

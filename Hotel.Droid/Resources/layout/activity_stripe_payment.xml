@@ -1,0 +1,221 @@
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/stripe_payment_relative_content"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:visibility="gone"
+    android:background="@android:color/white"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_alignParentTop = "true"
+        android:gravity="center_vertical | center_horizontal"
+        android:layout_above ="@+id/stripe_payment_submit_payment_button">
+
+        <ScrollView
+            android:id="@+id/stripe_payment_scroll_view"
+            android:background="@android:color/white"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical | center_horizontal"
+            android:scrollbars="vertical"
+            android:fillViewport="true">
+            
+          <LinearLayout
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:orientation="vertical"
+              android:gravity="center">
+
+            <TextView
+              android:id="@+id/payment_total_textview"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:padding="10dp"
+              android:textSize="24sp"
+              android:textStyle="bold"
+              android:textAlignment="center"
+              android:gravity="center_horizontal"
+              android:textColor="@color/colorPrimaryDark"
+              android:singleLine="true"/>  
+
+            <TextView
+              android:id="@+id/stripe_payment_completed_textview"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:padding="10dp"
+              android:visibility="gone"
+              android:text="Thank you!"
+              android:textSize="24sp"
+              android:textStyle="bold"
+              android:textAlignment="center"
+              android:gravity="center_horizontal"
+              android:textColor="@color/colorGreen"
+              android:singleLine="true"/>  
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/stripe_payment_wrapper_cardview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardElevation="4dp"
+                app:cardCornerRadius="0dp"
+                android:layout_marginBottom="20dp"
+                android:layout_marginTop="20dp"
+                app:cardBackgroundColor="@android:color/white"
+                app:layout_constraintTop_toBottomOf="@+id/btn_airbnb_submit"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent">
+
+                <androidx.constraintlayout.widget.ConstraintLayout 
+                    android:id="@+id/stripe_payment_constraint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop ="15dp"
+                    android:paddingBottom ="15dp"
+                    android:paddingLeft ="15dp"
+                    android:paddingRight ="15dp">
+
+                    <androidx.appcompat.widget.AppCompatEditText
+                        android:id="@+id/stripe_payment_credit_card_edittext"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="10dp"
+                        android:hint="Card Number"
+                        android:textColorHint="@color/colorSecondary"
+                        android:background="@drawable/general_border_light"
+                        android:textSize = "22sp"
+                        android:textColor="@color/colorPrimaryDark"
+                        android:textCursorDrawable="@drawable/custom_cursor"
+                        android:drawableLeft="@drawable/credit_card_front"
+                        android:drawablePadding="6dp"
+                        android:digits="01234 56789"
+                        android:inputType="number"
+                        android:maxLines="1"
+                        android:maxLength="19"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"/>
+
+                    <androidx.constraintlayout.widget.Guideline
+                        android:id="@+id/stripe_payment_guideline"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        app:layout_constraintGuide_percent="0.65"/>
+                        
+                    <androidx.appcompat.widget.AppCompatEditText
+                        android:id="@+id/stripe_payment_expiry_date_edittext"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:padding="10dp"
+                        android:layout_marginTop ="10dp"
+                        android:layout_marginRight ="5dp"
+                        android:hint="MM/YY"
+                        android:textColorHint="@color/colorSecondary"
+                        android:background="@drawable/general_border_light"
+                        android:textSize = "22sp"
+                        android:textColor="@color/colorPrimaryDark"
+                        android:textCursorDrawable="@drawable/custom_cursor"
+                        android:drawableLeft="@drawable/credit_card_expiration_date"
+                        android:drawablePadding="6dp"
+                        android:digits="01234/56789"
+                        android:inputType="number"
+                        android:maxLines="1"
+                        android:maxLength="5"
+                        app:layout_constraintTop_toBottomOf="@+id/stripe_payment_credit_card_edittext"
+                        app:layout_constraintEnd_toStartOf="@+id/stripe_payment_guideline"
+                        app:layout_constraintStart_toStartOf="parent"/>
+
+                    <androidx.appcompat.widget.AppCompatEditText
+                        android:id="@+id/stripe_payment_cvv_edittext"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:padding="10dp"
+                        android:layout_marginTop ="10dp"
+                        android:hint="CVV"
+                        android:textColorHint="@color/colorSecondary"
+                        android:background="@drawable/general_border_light"
+                        android:textSize = "22sp"
+                        android:textColor="@color/colorPrimaryDark"
+                        android:textCursorDrawable="@drawable/custom_cursor"
+                        android:drawableLeft="@drawable/credit_card_cvv"
+                        android:drawablePadding="6dp"
+                        android:digits="0123456789"
+                        android:inputType="number"
+                        android:maxLines="1"
+                        android:maxLength="3"
+                        app:layout_constraintTop_toBottomOf="@+id/stripe_payment_credit_card_edittext"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/stripe_payment_guideline"/>
+
+                    <TextView
+                      android:id="@+id/stripe_payment_message_textview"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:padding="10dp"
+                      android:textAlignment="center"
+                      android:gravity="center_horizontal"
+                      android:textColor="@color/colorRed"
+                      android:singleLine="false"	
+                      app:layout_constraintTop_toBottomOf="@+id/stripe_payment_cvv_edittext"
+                      app:layout_constraintEnd_toEndOf="parent"
+                      app:layout_constraintStart_toStartOf="parent"/>
+
+                </androidx.constraintlayout.widget.ConstraintLayout >
+
+            </androidx.cardview.widget.CardView>
+
+         </LinearLayout>
+
+        </ScrollView>
+
+    </LinearLayout>
+
+    <android.webkit.WebView
+    android:id="@+id/stripe_payment_webview"
+    android:layout_width="match_parent"
+    android:visibility="gone"
+    android:layout_height="0dp"
+    android:layout_alignParentTop = "true"
+    android:layout_alignParentBottom = "true"
+    android:gravity="center_vertical | center_horizontal"/>
+
+    <Button
+        android:id="@+id/stripe_payment_submit_payment_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginRight="32dp"
+        android:layout_marginLeft="32dp"
+        android:padding="15dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="6dp"
+        android:layout_gravity="bottom"
+        android:layout_alignParentBottom="true"
+        android:background="@drawable/button_ripple"
+        android:textColor="@android:color/white"
+        android:textStyle="bold"
+        android:text="Pay">
+    </Button>
+
+    <ProgressBar
+        android:id="@+id/stripe_payment_submit_payment_progress"
+        style="?android:attr/progressBarStyleSmall"
+        android:theme="@style/AppTheme.WhiteAccent"
+        android:layout_width="45dp"
+        android:layout_height="0dp"
+        android:padding="5dp"
+        android:visibility="gone"
+        android:elevation="10dp"
+        app:elevation="10dp"
+        android:layout_alignBottom="@+id/stripe_payment_submit_payment_button"
+        android:layout_alignEnd="@+id/stripe_payment_submit_payment_button"
+        android:layout_alignStart="@+id/stripe_payment_submit_payment_button"
+        android:layout_alignTop="@+id/stripe_payment_submit_payment_button"/>
+
+</RelativeLayout>

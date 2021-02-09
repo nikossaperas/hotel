@@ -6,6 +6,7 @@ using Api.Interfaces;
 using Microsoft.Azure.NotificationHubs;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using static Framework.Common.Enums;
 
 namespace Api.Services.Notifications
 {
@@ -13,26 +14,20 @@ namespace Api.Services.Notifications
 	{
 		//https://docs.microsoft.com/en-us/azure/notification-hubs/notification-hubs-aspnet-backend-windows-dotnet-wns-notification
 
-		public enum NotificationTags
-		{
-			Everyone,//Everyone that has downloaded the app
-			RegisteredClients //Everyone that has downloaded the app and verified the reservation
-		}
-
 		private ApiConfiguration ApiConfiguration { get; set; }
-
+		
 		private ILogger<AzureNotificationsService> Logger { get; set; }
 
 		public NotificationHubClient Hub { get; set; }
 
-		public AzureNotificationsService(IOptionsSnapshot<ApiConfiguration> applicationConfiguration, ILogger<AzureNotificationsService> logger)
+		public AzureNotificationsService(IOptionsSnapshot<ApiConfiguration> applicationConfiguration,ILogger<AzureNotificationsService> logger)
 		{
 			this.ApiConfiguration = applicationConfiguration.Value;
 			this.Logger = logger;
 			this.Hub = NotificationHubClient.CreateClientFromConnectionString(this.ApiConfiguration.Settings.AzureNotificationsHubSettings.FullSharedAccessConnectionString, this.ApiConfiguration.Settings.AzureNotificationsHubSettings.HubName);
 		}
 
-		public async Task<bool> SendEventNotification(string from, string message, string id, string tag)
+		public async Task<bool> SendEventNotification(string message, string id, string tag)
 		{
 			bool iosOutcome = false;
 			bool androidOutcome = false;
@@ -40,12 +35,12 @@ namespace Api.Services.Notifications
 			// iOS
 			try
 			{
-				var alert = "{\"aps\":{" +
-							"\"content-available\":1," +
-							"\"eventId\":" + id + "," +
-							"\"alert\":\"" + message + "\"}}";
+				string alert = "{\"aps\":{" +
+							   "\"content-available\":1," +
+							   "\"eventId\":" + id + "," +
+							   "\"alert\":\"" + message + "\"}}";
 
-				var iosResult = await this.Hub.SendAppleNativeNotificationAsync(alert, tag);
+				NotificationOutcome iosResult = await this.Hub.SendAppleNativeNotificationAsync(alert, tag);
 
 				if (iosResult != null)
 				{
@@ -64,11 +59,11 @@ namespace Api.Services.Notifications
 			//Android
 			try
 			{
-				var androidNotification = "{\"data\":{" +
-										  "\"eventId\":" + id + "," +
-										  "\"alert\":\"" + message + "\"}}";
+				string androidNotification = "{\"data\":{" +
+											 "\"eventId\":" + id + "," +
+											 "\"alert\":\"" + message + "\"}}";
 
-				var androidResult = await this.Hub.SendFcmNativeNotificationAsync(androidNotification, tag);
+				NotificationOutcome androidResult = await this.Hub.SendFcmNativeNotificationAsync(androidNotification, tag);
 				if (androidResult != null)
 				{
 					if (!(androidResult.State == NotificationOutcomeState.Abandoned ||
@@ -86,7 +81,7 @@ namespace Api.Services.Notifications
 			return iosOutcome && androidOutcome;
 		}
 
-		public async Task<bool> SendWeatherNotification(string from, string message, string data, string tag)
+		public async Task<bool> SendWeatherNotification(string message, string data, string tag)
 		{
 			bool iosOutcome = false;
 			bool androidOutcome = false;
@@ -95,18 +90,18 @@ namespace Api.Services.Notifications
 			try
 			{
 
-				var alert = "{\"aps\":{" +
-				            "\"content-available\":1," +
-				            "\"eventId\":" + -99 + "," +
-				            "\"data\":\"" + data + "\"," +
-				            "\"alert\":\"" + message + "\"}}";
+				string alert = "{\"aps\":{" +
+							   "\"content-available\":1," +
+							   "\"eventId\":" + (int)NotificationType.Weather + "," +
+							   "\"data\":\"" + data + "\"," +
+							   "\"alert\":\"" + message + "\"}}";
 
 				//Weather Notifications with the same apns-collapse-id will be collapse into the latest notification - Not working!
-				var apnsHeaders = new Dictionary<string, string> {{"apns-collapse-id", "-99"}};
+				Dictionary<string, string> apnsHeaders = new Dictionary<string, string> { { "apns-collapse-id", "-99" } };
 
-				var notification = new AppleNotification(alert, apnsHeaders);
+				AppleNotification notification = new AppleNotification(alert, apnsHeaders);
 
-				var iosResult = await this.Hub.SendNotificationAsync(notification, tag);
+				NotificationOutcome iosResult = await this.Hub.SendNotificationAsync(notification, tag);
 
 				if (iosResult != null)
 				{
@@ -125,15 +120,106 @@ namespace Api.Services.Notifications
 			//Android
 			try
 			{
-				var androidNotification = "{\"data\":{" +
-										  "\"eventId\":" + -99 + "," +
-										  "\"data\":\"" + data + "\"," +
-										  "\"alert\":\"" + message + "\"}}";
-				var androidResult = await this.Hub.SendFcmNativeNotificationAsync(androidNotification, tag);
+				string androidNotification = "{\"data\":{" +
+											 "\"eventId\":" + (int)NotificationType.Weather + "," +
+											 "\"data\":\"" + data + "\"," +
+											 "\"alert\":\"" + message + "\"}}";
+				NotificationOutcome androidResult = await this.Hub.SendFcmNativeNotificationAsync(androidNotification, tag);
 				if (androidResult != null)
 				{
 					if (!(androidResult.State == NotificationOutcomeState.Abandoned ||
 						  androidResult.State == NotificationOutcomeState.Unknown))
+					{
+						androidOutcome = true;
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+			}
+
+			return iosOutcome && androidOutcome;
+		}
+
+		public async Task<bool> SendNewServiceRequestNotification(string message,string tag) 
+		{
+			bool androidOutcome = false;
+
+			//Android
+			try
+			{
+				string androidNotification = "{\"data\":{" +
+											 "\"eventId\":" + (int)NotificationType.RequestedService + "," +
+											 "\"data\":\"" + string.Empty + "\"," +
+											 "\"alert\":\"" + message + "\"}}";
+
+				NotificationOutcome androidResult = await this.Hub.SendFcmNativeNotificationAsync(androidNotification, tag);
+				if (androidResult != null)
+				{
+					if (!(androidResult.State == NotificationOutcomeState.Abandoned ||
+						  androidResult.State == NotificationOutcomeState.Unknown))
+					{
+						androidOutcome = true;
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+			}
+
+			return androidOutcome;
+		}
+
+		public async Task<bool> SendStatusUpdateServiceRequestNotification(string message,string data,string tag)
+		{
+			bool iosOutcome = false;
+			bool androidOutcome = false;
+
+			// iOS
+			try
+			{
+
+				string alert = "{\"aps\":{" +
+				               "\"content-available\":1," +
+				               "\"eventId\":" + (int)NotificationType.RequestedServiceStatusUpdate + "," +
+				               "\"data\":\"" + data + "\"," +
+				               "\"alert\":\"" + message + "\"}}";
+
+				//Weather Notifications with the same apns-collapse-id will be collapse into the latest notification - Not working!
+				Dictionary<string, string> apnsHeaders = new Dictionary<string, string> { { "apns-collapse-id", "-99" } };
+
+				AppleNotification notification = new AppleNotification(alert, apnsHeaders);
+
+				NotificationOutcome iosResult = await this.Hub.SendNotificationAsync(notification, tag);
+
+				if (iosResult != null)
+				{
+					if (!(iosResult.State == NotificationOutcomeState.Abandoned ||
+					      iosResult.State == NotificationOutcomeState.Unknown))
+					{
+						iosOutcome = true;
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+			}
+
+			//Android
+			try
+			{
+				string androidNotification = "{\"data\":{" +
+				                             "\"eventId\":" + (int)NotificationType.RequestedServiceStatusUpdate + "," +
+				                             "\"data\":\"" + data + "\"," +
+				                             "\"alert\":\"" + message + "\"}}";
+				NotificationOutcome androidResult = await this.Hub.SendFcmNativeNotificationAsync(androidNotification, tag);
+				if (androidResult != null)
+				{
+					if (!(androidResult.State == NotificationOutcomeState.Abandoned ||
+					      androidResult.State == NotificationOutcomeState.Unknown))
 					{
 						androidOutcome = true;
 					}

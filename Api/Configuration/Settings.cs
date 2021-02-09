@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Security.Permissions;
 
 namespace Api.Configuration
 {
@@ -19,6 +18,8 @@ namespace Api.Configuration
 
 		public FirebaseSettings FirebaseSettings { get; set; }
 
+		public PMSSettings PmsSettings { get; set; }
+
 		public Settings()
 		{
 			this.ApiSettings = new ApiSettings();
@@ -28,6 +29,7 @@ namespace Api.Configuration
 			this.NotificationResources = new NotificationResources();
 			this.FirebaseSettings = new FirebaseSettings();
 			this.SendGridSettings = new SendGridSettings();
+			this.PmsSettings = new PMSSettings();
 		}
 	}
 	
@@ -102,5 +104,25 @@ namespace Api.Configuration
 		public bool Enabled { get; set; }
 		public int Hour { get; set; }
 		public int Minutes { get; set; }
+	}
+
+	public class PMSSettings
+	{
+		public PMSSettings()
+		{
+			ProtelSettings = new ProtelSettings();
+		}
+		public ProtelSettings ProtelSettings { get; set; }
+
+		public bool CreatePMSReservationsEnabled { get; set; }
+	}
+
+	public class ProtelSettings
+	{	
+		public string AuthorizationToken { get; set; }
+
+		public string HotelId { get; set; }
+
+		public int CreatePMSReservationsSecondsInterval { get; set; }
 	}
 }

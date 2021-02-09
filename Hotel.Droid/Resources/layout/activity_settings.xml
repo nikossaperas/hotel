@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout 
+	xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+	android:background="@color/colorPrimary">
+
+	<androidx.constraintlayout.widget.ConstraintLayout 
+	android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    app:layout_behavior="@string/appbar_scrolling_view_behavior">
+		
+		<TextView
+					android:id="@+id/versionnumber_textview"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:textColor="@android:color/white"
+					android:fontFamily="@font/laila"
+			        android:gravity="center"
+	                android:singleLine="true"	
+			        app:layout_constraintTop_toTopOf="parent"
+			        app:layout_constraintStart_toStartOf="parent"
+ 					app:layout_constraintEnd_toEndOf="parent"
+					app:layout_constraintBottom_toBottomOf="parent"/>		
+
+		<androidx.constraintlayout.widget.ConstraintLayout
+			android:id="@+id/settings_more_constraint"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_margin="15dp"
+			android:padding="25dp"
+			android:background="@drawable/rounded_rectangle"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintTop_toBottomOf="@+id/versionnumber_textview">
+
+			<androidx.appcompat.widget.AppCompatImageView
+				android:id="@+id/settings_imageView_more"
+				android:layout_width="24dp"
+				android:layout_height="24dp"			    
+		        app:srcCompat="@drawable/gear"				
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintEnd_toStartOf="@+id/settings_more_guideline"
+				app:layout_constraintTop_toTopOf="parent"
+				app:layout_constraintBottom_toBottomOf="parent"/>
+
+			<androidx.constraintlayout.widget.Guideline
+						android:id="@+id/settings_more_guideline"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:orientation="vertical"
+						app:layout_constraintGuide_percent="0.3" />
+
+			<TextView
+					android:id="@+id/settings_more_textview"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+			     	android:textColor="@color/colorPrimaryDark"					
+					android:text="@string/settings"			
+					android:layout_margin="5dp"
+					app:layout_constraintStart_toStartOf="@+id/settings_more_guideline"
+					app:layout_constraintEnd_toEndOf="parent"
+					app:layout_constraintTop_toTopOf="@+id/settings_imageView_more"
+					app:layout_constraintBottom_toBottomOf="@+id/settings_imageView_more"/>
+
+		</androidx.constraintlayout.widget.ConstraintLayout>		
+
+	</androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

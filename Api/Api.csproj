@@ -24,6 +24,10 @@
     <PackageReference Include="SixLabors.ImageSharp" Version="1.0.0-rc0003" />
     <PackageReference Include="Stripe.net" Version="37.34.0" />
     <PackageReference Include="System.Drawing.Common" Version="4.7.0" />
+    <PackageReference Include="System.ServiceModel.Duplex" Version="4.4.*" />
+    <PackageReference Include="System.ServiceModel.Http" Version="4.4.*" />
+    <PackageReference Include="System.ServiceModel.NetTcp" Version="4.4.*" />
+    <PackageReference Include="System.ServiceModel.Security" Version="4.4.*" />
     <PackageReference Include="ZXing.Net" Version="0.16.5" />
 
     <Content Include="Images\**">
@@ -43,10 +47,12 @@
     <None Remove="ViewsAssets\Scripts\jquery-ui.js" />
     <None Remove="ViewsAssets\Scripts\js.cookie.min.js" />
     <None Remove="ViewsAssets\Scripts\login.js" />
+    <None Remove="ViewsAssets\Scripts\platformselector.js" />
     <None Remove="ViewsAssets\Scripts\reservations.js" />
     <None Remove="ViewsAssets\Styles\font-awesome.min.css" />
     <None Remove="ViewsAssets\Styles\jquery-ui.css" />
     <None Remove="ViewsAssets\Styles\login.css" />
+    <None Remove="ViewsAssets\Styles\platformselector.css" />
   </ItemGroup>
 
   <ItemGroup>
@@ -67,6 +73,10 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Framework\Framework.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services" />
   </ItemGroup>
 
 

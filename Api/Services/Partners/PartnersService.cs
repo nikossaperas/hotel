@@ -4,23 +4,38 @@ using Framework.Models;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Data.SqlClient;
 using Dapper;
 using System.Linq;
+using Api.Controllers;
 using Framework.Common;
+using Framework.Helpers;
+using Framework.Interfaces;
+using Framework.Models.Attributes;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Localization;
 
 namespace Api.Services.Partners
 {
 	public class PartnersService : IPartnersService
 	{
 		private ILogger<PartnersService> Logger { get; set; }
+		private IIdentityService IdentityService { get; set; }
+		private IFirebaseRestClientService FirebaseRestClientService { get; set; }
+		private IAzureNotificationsService AzureNotificationService { get; set; }
 		private ApiConfiguration ApiConfiguration { get; set; }
+		private IStringLocalizer<HotelController> Localizer { get; set; }
 
-		public PartnersService(IOptionsSnapshot<ApiConfiguration> configuration, ILogger<PartnersService> logger)
+		public PartnersService(IOptionsSnapshot<ApiConfiguration> configuration, IIdentityService identityService,IStringLocalizer<HotelController> localizer, IFirebaseRestClientService firebaseRestClientService, IAzureNotificationsService azureNotificationService, ILogger<PartnersService> logger)
 		{
 			this.Logger = logger;
 			this.ApiConfiguration = configuration.Value;
+			this.IdentityService = identityService;
+			this.FirebaseRestClientService = firebaseRestClientService;
+			this.AzureNotificationService = azureNotificationService;
+			this.Localizer = localizer;
 		}
 
 		public async Task<Authorization> VerifyPartner(string email, string installationId)
@@ -32,44 +47,168 @@ namespace Api.Services.Partners
 				if (partner == null)
 					throw new UnauthorizedAccessException();
 
-				await UpdatePartner(email, installationId);
+				if (string.IsNullOrEmpty(partner.InstallationId))
+					await SetPartnersInstallationId(partner.UserId, installationId);
+				else
+					await UpdatePartnerInstallationId(partner.UserId, installationId);
 
-				var authorizationResponse = new Authorization
+				Authorization authorizationResponse = new Authorization
 				{
 					ServerAPIToken = this.ApiConfiguration.Settings.ApiSettings.ServerApiToken,
+					PartnerToken = this.ApiConfiguration.Settings.ApiSettings.PartnerToken,
 					FirebaseUserEmail = this.ApiConfiguration.Settings.FirebaseSettings.AuthEmail,
 					FirebaseUserPassword = this.ApiConfiguration.Settings.FirebaseSettings.AuthPassword,
-					Role = ((Enums.Role)partner.Role).ToString()
+					Role = ((Enums.Role)partner.Role).ToString(),
+					Email = partner.Email
 				};
+
+				List<string> validPartnerRoles = new List<string>
+				{
+					Enums.Role.PartnersAdministrator.ToString(),
+					Enums.Role.Chef.ToString(),
+					Enums.Role.Driver.ToString()
+				};
+
+				if (!validPartnerRoles.Contains(authorizationResponse.Role))
+				{
+					throw new UnauthorizedAccessException();
+				}
 
 				return authorizationResponse;
 			}
 			catch (Exception ex)
 			{
-				this.Logger.LogError(ex,ex.Message);
+				this.Logger.LogError(ex, ex.Message);
 				throw;
 			}
 		}
 
-		private async Task UpdatePartner(string email, string installationId)
+		public async Task SendServiceRequestNotification<T>(string key) where T : IRequestModel
 		{
 			try
 			{
-				using (var connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				string collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<T>(key);
+				IRequestModel serviceRequest = await this.FirebaseRestClientService.GetCollectionItem<T>(collectionItemUrlPath);
+
+				if (serviceRequest == null)
+					throw new InvalidOperationException();
+
+				Attribute attribute = Attribute.GetCustomAttributes(typeof(T)).FirstOrDefault(a => a is ServiceRequestRoleHandlerAttribute);
+
+				if (!(attribute is ServiceRequestRoleHandlerAttribute serviceRequestRoleHandlerAttribute))
+					return;
+
+				Enums.Role[] roles = serviceRequestRoleHandlerAttribute.GetRoles();
+
+				//Get all Partners in Role!
+				List<IdentityUser> partnersInRole = new List<IdentityUser>();
+
+				foreach (var role in roles)
 				{
-					await connection.ExecuteAsync("Update Partners " +
-					                              "SET InstallationId = @InstallationId " +
-					                              "WHERE Email = @Email",
+					List<IdentityUser> partners = await this.IdentityService.GetPartners(inRole: role);
+					foreach (var partner in partners)
+					{
+						if (partnersInRole.All(x => x.Id != partner.Id))
+						{
+							partnersInRole.Add(partner);
+						}
+					}
+				}
+
+				foreach (var partner in partnersInRole)
+				{
+					Installation partnerInstallationId = await GetPartnersInstallationId(partner.Id);
+
+					if (partnerInstallationId == null)
+						continue;
+
+					string message;
+
+					if (typeof(T) == typeof(TransferRequest))
+					{
+						message = Localizer["New_Transfer_Request_Message"];
+					}
+					else if (typeof(T) == typeof(MealRequest))
+					{
+						message = Localizer["New_Meal_Request_Message"];
+					}
+					else
+					{
+						message = "You have a new service request!";
+					}
+					
+					await this.AzureNotificationService.SendNewServiceRequestNotification(message,partnerInstallationId.InstallationId);
+				}
+
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+				throw;
+			}
+		}
+
+		private async Task<Installation> GetPartnersInstallationId(string userId)
+		{
+			try
+			{
+				Installation userInstallation;
+
+				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				{
+					userInstallation = await connection.QueryFirstOrDefaultAsync<Installation>("select top 1 * from InstallationIds where UserId = @UserId", new { @UserId = userId });
+				}
+
+				return userInstallation;
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+				throw;
+			}
+		}
+
+		private async Task SetPartnersInstallationId(string userId, string installationId)
+		{
+			try
+			{
+				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				{
+					await connection.ExecuteAsync("insert into InstallationIds (UserId, InstallationId) " +
+												  "values (@UserId,@InstallationId) ",
 						new
 						{
 							@InstallationId = installationId,
-							@Email = email
+							@UserId = userId
 						});
 				}
 			}
 			catch (Exception ex)
 			{
-				this.Logger.LogError(ex,ex.Message);
+				this.Logger.LogError(ex, ex.Message);
+				throw;
+			}
+		}
+
+		private async Task UpdatePartnerInstallationId(string userId, string installationId)
+		{
+			try
+			{
+				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				{
+					await connection.ExecuteAsync("Update InstallationIds " +
+											  "SET InstallationId = @InstallationId " +
+											  "WHERE UserId = @UserId",
+					new
+					{
+						@InstallationId = installationId,
+						@UserId = userId
+					});
+				}
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
 				throw;
 			}
 		}
@@ -78,24 +217,37 @@ namespace Api.Services.Partners
 		{
 			try
 			{
-				Partner partner;
+				IdentityUser user = await this.IdentityService.GetUser(email);
 
-				using (var connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				if (user == null)
+					return null;
+
+				string role = await this.IdentityService.GetRoleForUser(user);
+
+				InstallationIdEntry installationIdEntry;
+
+				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
 				{
 					await connection.OpenAsync();
 
 					string sqlStatement =
-						@"Select * from Partners
-					WHERE Email = @Email;";
+						@"Select * from InstallationIds
+					         WHERE UserId = @UserId;";
 
-					partner = (await connection.QueryAsync<Partner>(sqlStatement, param: new { @Email = email })).FirstOrDefault();
+					installationIdEntry = (await connection.QueryAsync<InstallationIdEntry>(sqlStatement, param: new { @UserId = user.Id })).FirstOrDefault();
 				}
 
-				return partner;
+				return new Partner
+				{
+					Email = user.Email,
+					UserId = user.Id,
+					Role = string.IsNullOrEmpty(role) ? default(int) : (int)Enum.Parse(typeof(Enums.Role), role),
+					InstallationId = installationIdEntry?.InstallationId
+				};
 			}
 			catch (Exception ex)
 			{
-				this.Logger.LogError(ex,ex.Message);
+				this.Logger.LogError(ex, ex.Message);
 				throw;
 			}
 		}

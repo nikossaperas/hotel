@@ -12,7 +12,9 @@ using Microsoft.Extensions.Options;
 using System.Threading.Tasks;
 using Dapper;
 using Framework.Helpers;
+using Framework.Models;
 using Microsoft.AspNetCore.Hosting;
+using ProtelService;
 
 namespace Api.Services.MealMenu
 {
@@ -40,12 +42,11 @@ namespace Api.Services.MealMenu
 			try
 			{
 				Framework.Models.MealMenu existingMenu = this.MealMenuCache.Get();
-				var existingVersion = int.Parse(existingMenu.Version);
+				int existingVersion = int.Parse(existingMenu.Version);
 				newMealMenu.Version = (++existingVersion).ToString();
 
 				await UpdateMealMenuToDatabase(newMealMenu);
 
-				// ReSharper disable once AssignmentIsFullyDiscarded
 				_ = Task.Run(async () =>
 				{
 					await UpdateMenuVersionToFirebase(newMealMenu);
@@ -60,13 +61,13 @@ namespace Api.Services.MealMenu
 			}
 		}
 
-		public async Task AddMealMenuItem(Framework.Models.MealMenuItem newMenuItem)
+		public async Task AddMealMenuItem(Framework.Models.MealMenuItemModel newMenuItem)
 		{
 			try
 			{
 				Framework.Models.MealMenu existingMenu = this.MealMenuCache.Get();
-				var existingVersion = int.Parse(existingMenu.Version);
-				var existingMenuCategory = existingMenu.MenuCategories.FirstOrDefault(category => category.Id == newMenuItem.CategoryId);
+				int existingVersion = int.Parse(existingMenu.Version);
+				MealMenuCategoryModel existingMenuCategory = existingMenu.MenuCategories.FirstOrDefault(category => category.Id == newMenuItem.CategoryId);
 
 				if (existingMenuCategory == null)
 					throw new InvalidOperationException();
@@ -87,7 +88,6 @@ namespace Api.Services.MealMenu
 
 				this.MealMenuCache.Set(newMenu);
 
-				// ReSharper disable once AssignmentIsFullyDiscarded
 				_ = Task.Run(async () =>
 				{
 					await UpdateMenuVersionToFirebase(newMenu);
@@ -120,7 +120,7 @@ namespace Api.Services.MealMenu
 
 				using (MemoryStream memory = new MemoryStream())
 				{
-					var copy = new Bitmap(bitmap);
+					Bitmap copy = new Bitmap(bitmap);
 					copy.Save(memory, ImageFormat.Jpeg);
 
 					memory.Position = 0;
@@ -137,7 +137,7 @@ namespace Api.Services.MealMenu
 			}
 			catch (Exception ex)
 			{
-				this.Logger.LogError(ex,ex.Message);
+				this.Logger.LogError(ex, ex.Message);
 			}
 			finally
 			{
@@ -154,7 +154,7 @@ namespace Api.Services.MealMenu
 
 		private async Task UpdateMealMenuToDatabase(Framework.Models.MealMenu model)
 		{
-			using (var connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
 			{
 				await connection.ExecuteAsync("Update Data " +
 						"SET Value = @Value" +
@@ -171,7 +171,7 @@ namespace Api.Services.MealMenu
 		{
 			Framework.Models.MealMenu mealMenu;
 
-			using (var connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
 			{
 				await connection.OpenAsync();
 
@@ -179,7 +179,7 @@ namespace Api.Services.MealMenu
 					@"Select Value from Data 
 					WHERE DataType = 'MealMenu';";
 
-				var mealMenuJson = await connection.QueryFirstOrDefaultAsync<string>(sqlStatement);
+				string mealMenuJson = await connection.QueryFirstOrDefaultAsync<string>(sqlStatement);
 				mealMenu = Newtonsoft.Json.JsonConvert.DeserializeObject<Framework.Models.MealMenu>(mealMenuJson);
 			}
 

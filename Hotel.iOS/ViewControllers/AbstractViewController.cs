@@ -1,0 +1,195 @@
+﻿using System;
+using System.Reactive.Concurrency;
+using System.Reactive.Subjects;
+using System.Reactive.Linq;
+using UIKit;
+using Xamarin.Essentials;
+using System.Threading;
+using Hotel.iOS.Helpers;
+using Hotel.iOS.Models;
+using Hotel.iOS.Interfaces;
+using Framework.Common;
+
+namespace Hotel.iOS
+{
+    public partial class AbstractViewController : UIViewController,IDisposableViewController
+    {
+        private UIAlertController _connectivityAlertController;
+        private Subject<object> _timerSubject;
+        private IDisposable _timerSubscription;
+        private UIAlertController _notificationAlertController;
+        
+        public AbstractViewController(IntPtr handle) : base(handle)
+        {
+            
+        }
+        
+        public override void ViewDidLoad()
+        {
+	        Initialize();
+			base.ViewDidLoad();
+        }
+        
+        private void Initialize()
+        {
+            this._connectivityAlertController = this._connectivityAlertController ?? UIAlertController.Create(Constants.HotelName, string.Empty, UIAlertControllerStyle.ActionSheet);
+            this._timerSubject = this._timerSubject ?? new Subject<object>();
+        }
+
+        public virtual void DeActivated()
+        {
+            _notificationAlertController?.DismissViewController(false, null);
+            _notificationAlertController = null;
+        }
+
+        public virtual void Activated()
+        {
+
+        }
+
+        public virtual void DisposeSubscriptions()
+        {            
+            Connectivity.ConnectivityChanged -= ConnectivityChanged;
+            this._timerSubscription?.Dispose();
+        }
+
+        public virtual void BindSubscriptions()
+        {
+            Initialize();
+
+            Connectivity.ConnectivityChanged += ConnectivityChanged;
+
+			this._timerSubscription = this._timerSubject.AsObservable()
+		        .Select(_ => Observable.Timer(TimeSpan.FromSeconds(4)))
+		        .Switch()
+		        .SubscribeOn(TaskPoolScheduler.Default)
+		        .ObserveOn(SynchronizationContext.Current)
+		        .Subscribe(_ => {
+			        this._connectivityAlertController.DismissViewController(animated: true, completionHandler: null);
+		        });
+		}
+        		
+        protected override void Dispose(bool disposing)
+        {
+	        this._timerSubject?.Dispose();
+	        this._timerSubject = null;
+
+	        this._connectivityAlertController?.Dispose();
+	        this._connectivityAlertController = null;
+
+			base.Dispose(disposing);
+        }
+
+        private void ConnectivityChanged(object sender, ConnectivityChangedEventArgs e)
+        {
+            if (e.NetworkAccess != NetworkAccess.Internet)
+            {
+                this.LostInternetAccess();
+            }
+
+            if (e.NetworkAccess == NetworkAccess.Internet)
+            {
+                this.RegainedInternetAccess();
+            }
+        }
+
+        private void LostInternetAccess()
+        {
+            this._connectivityAlertController.Message = "Internet Access Lost!";            
+            if (!this._connectivityAlertController.IsBeingPresented)
+            {
+                PresentViewController(this._connectivityAlertController,animated: true, completionHandler: null);
+            }
+			//Resetting-Start the timer
+			this._timerSubject?.OnNext(new object());
+        }
+		
+        private void RegainedInternetAccess()
+        {
+            this._connectivityAlertController.Message = "Internet Access Reestablished!";
+            if (!this._connectivityAlertController.IsBeingPresented)
+            {
+                PresentViewController(this._connectivityAlertController, animated: true, completionHandler: null);
+            }
+            //Resetting-Start the timer
+            this._timerSubject?.OnNext(new object());
+        }
+
+        public void PresentNotification(NotificationBase notification)
+        {
+            _notificationAlertController?.DismissViewController(false, null);
+            _notificationAlertController = null;
+
+            //Create Alert
+            _notificationAlertController = UIAlertController.Create("Notification", notification.Message, UIAlertControllerStyle.Alert);
+
+            //Two Notification Modes at the moment - Weather Message Notification and Event Message Notification
+
+            int.TryParse(notification.Id, out int intEventId);
+            bool eventNotification = intEventId > 0;
+            bool weatherNotification = !eventNotification;
+
+            if (eventNotification)
+            {
+                _notificationAlertController.AddAction(UIAlertAction.Create("Details", UIAlertActionStyle.Default, alert => {
+
+                    _notificationAlertController?.DismissViewController(false, null);
+                    _notificationAlertController = null;
+
+                    var currentNavigationController = UIHelpers.GetCurrentNavigationController();
+
+                    var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.EventViewController.ToString());
+
+                    if (!(targetViewController is EventViewController eventViewController))
+                        return;
+
+                    eventViewController.EventId = notification.Id;
+
+                    (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
+
+                }));
+
+                _notificationAlertController.AddAction(UIAlertAction.Create("Cancel", UIAlertActionStyle.Default, alert => {
+                    _notificationAlertController?.DismissViewController(true, null);
+                    _notificationAlertController = null;
+                }));
+            }
+            else if (weatherNotification)
+            {
+                _notificationAlertController.AddAction(UIAlertAction.Create("Details", UIAlertActionStyle.Default, alert => {
+
+                    _notificationAlertController?.DismissViewController(false, null);
+                    _notificationAlertController = null;
+
+                    var currentNavigationController = UIHelpers.GetCurrentNavigationController();
+
+                    var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.WhetherNotificationUIViewController.ToString());
+
+                    if (!(targetViewController is WhetherNotificationUIViewController weatherNotificationViewController))
+                        return;
+
+                    var weatherNotificationObject = notification as WeatherNotification;
+
+                    if (weatherNotificationObject == null)
+                        return;
+
+                    weatherNotificationViewController.NotificationMessage = weatherNotificationObject.Message;
+                    weatherNotificationViewController.NotificationId = weatherNotificationObject.Id;
+                    weatherNotificationViewController.NotificationData = weatherNotificationObject.Data;
+
+                    (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
+
+                }));
+
+                _notificationAlertController.AddAction(UIAlertAction.Create("OK", UIAlertActionStyle.Default, alert => {
+                    _notificationAlertController?.DismissViewController(true, null);
+                    _notificationAlertController = null;
+                }));
+
+            }           
+
+            PresentViewController(_notificationAlertController, true, null);
+        }
+    }
+}
+

@@ -1,0 +1,146 @@
+﻿using Hotel.iOS.Helpers;
+using System;
+using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
+using UIKit;
+using Framework.Models;
+using Framework.Helpers;
+using Xamarin.Essentials;
+using Microsoft.AppCenter.Crashes;
+using Microsoft.AppCenter;
+using Microsoft.AppCenter.Analytics;
+
+namespace Hotel.iOS
+{
+    public partial class SplashViewController : AbstractViewController
+    {
+        private CancellationTokenSource _getHouseModelsCts;
+
+        public SplashViewController(IntPtr handle) : base(handle)
+        {
+        }
+
+        public override void ViewDidDisappear(bool animated)
+        {
+            DisposeSubscriptions();
+            base.ViewDidDisappear(animated);
+        }
+
+        public override void Activated()
+        {
+            VerifyReservationFromInstallReferrer();
+            BindSubscriptions();
+            base.Activated();
+        }
+
+        public override void DeActivated()
+        {
+            DisposeSubscriptions();
+            base.DeActivated();
+        }
+
+        public override void BindSubscriptions()
+        {
+            StartUpActivityIndicator.Hidden = false;
+            StartUpActivityIndicator.StartAnimating();
+
+            StartUpLabel.Hidden = true;
+
+            this._getHouseModelsCts?.Cancel();
+            this._getHouseModelsCts?.Dispose();
+            this._getHouseModelsCts = new CancellationTokenSource();
+
+            Task.Run(async () =>
+            {
+                var jsonResult = await iOSUtils.GetJson(Urls.GetLiteralsUrl(), this._getHouseModelsCts.Token, minutesTimeout: 2);
+                if (!string.IsNullOrEmpty(jsonResult))
+                {
+                    ServicesProvider.StaticDataHolder.AddStaticObject(iOSEnums.StaticObjectsKeys.HouseModels.ToString(), Newtonsoft.Json.JsonConvert.DeserializeObject<List<House>>(jsonResult));
+
+                    InvokeOnMainThread(() =>
+                    {
+                        StartUpActivityIndicator.StopAnimating();
+                        StartUpActivityIndicator.Hidden = true;
+                        GoToMainController();
+                    });
+                }
+                else
+                {
+                    bool cancelationRequested = this._getHouseModelsCts?.IsCancellationRequested ?? false;
+
+                    InvokeOnMainThread(() =>
+                    {
+                        StartUpActivityIndicator.StopAnimating();
+                        StartUpActivityIndicator.Hidden = true;
+                        StartUpLabel.Hidden = false;
+                        StartUpLabel.Text = cancelationRequested ? "" : iOSConstants.GeneralErrorMessage;
+                    });
+                }
+            });
+        }
+
+        private void VerifyReservationFromInstallReferrer()
+        {
+            try
+            {
+                Task.Run(async () =>
+                {
+
+                    bool validReservation = await Common.ValidReservation();
+
+                    if (validReservation)
+                        return;
+
+                    string reservationCode = Clipboard.HasText ? await Clipboard.GetTextAsync() : string.Empty;
+
+                    Analytics.TrackEvent("Reservation Code from install referrer-->"+reservationCode);
+
+                    if (string.IsNullOrEmpty(reservationCode))
+                        return;
+
+                    string installationId = (await AppCenter.GetInstallIdAsync()).ToString();
+                    string jsonStringResult = await iOSUtils.GetJson(Urls.GetVerifyReservationUrl(reservationCode, installationId), CancellationToken.None);
+
+                    if (!string.IsNullOrEmpty(jsonStringResult))
+                    {
+                        Authorization authorizationModel = Newtonsoft.Json.JsonConvert.DeserializeObject<Authorization>(jsonStringResult);
+
+                        await SecureStorage.SetAsync("ServerAPIToken", authorizationModel.ServerAPIToken);
+                        await SecureStorage.SetAsync("FirebaseUserEmail", authorizationModel.FirebaseUserEmail);
+                        await SecureStorage.SetAsync("FirebaseUserPassword", authorizationModel.FirebaseUserPassword);
+                        await SecureStorage.SetAsync("StripePublicToken", authorizationModel.StripePublicToken);
+                        await SecureStorage.SetAsync("ReservationCode", reservationCode);
+                        await SecureStorage.SetAsync("CheckinDate", authorizationModel.CheckinDate);
+                        await SecureStorage.SetAsync("CheckoutDate", authorizationModel.CheckoutDate);
+                        await SecureStorage.SetAsync("Email", authorizationModel.Email);
+                        await SecureStorage.SetAsync("RoomNumber", authorizationModel.RoomNumber);
+
+                        _ = Task.Run(async () =>
+                        {
+                            await ServicesProvider.FirebaseClient.Authorize();
+                            ServicesProvider.ServicesClient.StartServices();
+                        });
+                    }
+
+                });
+            }
+            catch (Exception ex)
+            {
+                Crashes.TrackError(ex);
+            }
+        }
+
+        public override void DisposeSubscriptions()
+        {
+            this._getHouseModelsCts?.Cancel();
+        }
+
+        private void GoToMainController()
+        {
+            MainController mainController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.MainController.ToString()) as MainController;
+            if (UIApplication.SharedApplication.Delegate is AppDelegate appDelegate)
+                appDelegate.Window.RootViewController = mainController;
+        }
+    }
+}

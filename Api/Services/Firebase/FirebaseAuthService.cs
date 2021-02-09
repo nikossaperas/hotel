@@ -31,13 +31,13 @@ namespace Api.Services.Firebase
 			string contentRootPath = this.WebHostEnvironment.ContentRootPath;
 			string pathToJson = contentRootPath + "\\Config\\FirebaseServiceAccount.json";
 			string jsonContent;
-			using (var stream = new StreamReader(pathToJson))
+			using (StreamReader stream = new StreamReader(pathToJson))
 			{
 				jsonContent = stream.ReadToEnd();
 			}
 
 			GoogleCredential credential = GoogleCredential.FromJson(jsonContent).CreateScoped(new string[]
-			{"https://www.googleapis.com/auth/firebase.database","https://www.googleapis.com/auth/userinfo.email" });
+			{"https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email" });
 
 			FirebaseApp.Create(new AppOptions()
 			{

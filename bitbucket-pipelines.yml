@@ -17,13 +17,13 @@ image: mcr.microsoft.com/dotnet/core/sdk:3.1
 
 pipelines:
   custom:
-    beta_to_master_merge_build_and_push:      
+    syncMasterWithBeta:      
       - step:
-         name: Merge beta to master
+         name: Merge beta to master build and push
          caches: 
           - dotnetcore          
          script:
-          - export flag=false
+          - export MergedAndBuildFlag=false
           - apt-get update -y
           - apt-get install git -y
           - mkdir repos
@@ -35,10 +35,10 @@ pipelines:
           - git checkout master          
           - git merge origin/beta          
           - dotnet build Api/Api.csproj
-          - export flag=true
+          - export MergedAndBuildFlag=true
           - |
-           if [ "$flag" = true ]; then
-            - git push
+           if [ "$MergedAndBuildFlag" = true ]; then
+             git push
            fi  
   branches:
     develop:

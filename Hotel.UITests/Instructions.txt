@@ -1,0 +1,29 @@
+﻿App Center Test
+--------------------------
+1) Install node.js in my pc(use msi from https://nodejs.org/en/download/ )
+2) Install app center:  npm install -g appcenter-cli - up to here done to my pc
+3) You need to have installed the Android SDKs that the app will be tested against.
+
+To do that - use visual studio - open SDK manager and install the appropriate ones.   
+Add Android_Home variable to User Variables(Android_Home:C:\Program Files (x86)\Android\android-sdk)
+Add tools and platform-tools to System Variables on PATH: 
+C:\Program Files (x86)\Android\android-sdk\tools  AND
+C:\Program Files (x86)\Android\android-sdk\platform-tools
+
+https://www.360logica.com/blog/how-to-set-path-environmental-variable-for-sdk-in-windows/
+
+4) You need to have installed JAVA SDK 
+
+Go to JAVA website and download JDK 
+https://www.oracle.com/java/technologies/javase-downloads.html
+- prefer the latest Java SE version 
+click Oracle -> Download JDK and then select Windows 64 installer
+After installation add JAVA_Home variable 
+
+https://confluence.atlassian.com/doc/setting-the-java_home-variable-in-windows-8895.html
+
+example: Java_Home -> C:\Program Files\Java\jdk-13.0.2
+
+5)Create a Test Series in the app center and then run the following from cmd(no need to navigate to any direcotry): 
+
+appcenter test run uitest --app "Real-Time-Mechanics/Real-Time-Hotel-Droid" --uitest-tools-dir C:\Users\Nikos\.nuget\packages\xamarin.uitest\3.0.9\tools --devices b7b2e5b4 --app-path C:\Users\Nikos\Desktop\Publish\RealTimeHotel\com.realtimemechanics.hotel.droid.apk --test-series "master" --locale "en_US" --build-dir "C:\Users\Nikos\source\repos\Hotel\Hotel.UITests\bin\Debug"

@@ -1,0 +1,137 @@
+﻿using Framework.Common;
+
+namespace Framework.Helpers
+{
+	public static class Urls
+	{
+		public static string GetBasicServiceStatusUpdateUrl(string serviceType,string updateItemKey,string newStatus,string partnerInstallationId = null)
+		{
+			return $"https://{Constants.ApplicationDomain}/UpdateStatus/BasicService/{serviceType}/{updateItemKey}/{newStatus}/{partnerInstallationId??"NaN"}";
+		}
+
+		public static string GetTransferRequestStatusUpdateUrl(string updateItemKey,string newStatus,string partnerInstallationId = null)
+		{	
+			return $"https://{Constants.ApplicationDomain}/UpdateStatus/TransferRequest/{updateItemKey}/{newStatus}/{partnerInstallationId??"NaN"}";
+		}
+
+		public static string GetMealRequestStatusUpdateUrl(string updateItemKey,string newStatus,string partnerInstallationId = null)
+		{
+			return $"https://{Constants.ApplicationDomain}/UpdateStatus/MealRequest/{updateItemKey}/{newStatus}/{partnerInstallationId??"NaN"}";
+		}
+
+		public static string GetChargeTheRoomUrl(string serviceType,string requestKey)
+		{
+			return $"https://{Constants.ApplicationDomain}/ChargeTheRoom/{requestKey}/{serviceType}";
+		}
+
+		public static string GetInfosUrl(string infoOptionType)
+		{
+			return $"https://{Constants.ApplicationDomain}/InfoItems/{infoOptionType}?type=json";
+		}
+
+		public static string GetSendMealRequestNotificationToPartnerUrl(string key)
+		{
+			return $"https://{Constants.ApplicationDomain}/Notifications/SendMealRequestNotificationToPartners/{key}";
+		}
+
+		public static string GetLiteralsUrl()
+		{
+			return $"https://{Constants.ApplicationDomain}/literals";
+		}
+
+		public static string GetSubmitPaymentUrl(string requestKey, string requestType, string installationId, string paymentId)
+		{
+			return $"https://{Constants.ApplicationDomain}/Checkouts/SubmitPayment/{requestKey}/{requestType}/{installationId}/{paymentId}";
+		}
+
+		public static string GetThankYouUrl()
+		{
+			return $"https://{Constants.ApplicationDomain}/Message/Thank%20you";
+		}
+
+		public static string GetEventsUrl()
+		{
+			return $"https://{Constants.ApplicationDomain}/Events/All";
+		}
+
+		public static string GetSendTransferRequestNotificationToPartnerUrl(string key)
+		{
+			return $"https://{Constants.ApplicationDomain}/Notifications/SendTransferRequestNotificationToPartners/{key}";
+		}
+
+		public static string GetSendBasicServiceRequestNotificationToPartnerUrl(string serviceType,string key)
+        {
+	        return $"https://{Constants.ApplicationDomain}/Notifications/SendBasicServiceRequestToPartners/{serviceType}/{key}";
+		}
+
+		public static string GetMapsRoutePointsUrl(string lat1,string lon1,string lat2,string lon2)
+		{
+			return  "https://maps.googleapis.com/maps/api/directions/json?origin=" + lat1 + "," + lon1 + "&destination=" + lat2 + "," + lon2 + "&sensor=false&units=metric" + "&key=AIzaSyC-2eHkzTsaLlv8NN5GAOJKon375onGJg8";
+		}
+
+		public static string GetHouseImageUrl(string imageName, int quality, int width, int height)
+		{
+			return $"https://{Constants.ApplicationDomain}/HouseImages/{imageName}/{quality}/{width}/{height}";
+		}
+
+		public static string GetThingsToDoImageUrl(string imageName)
+		{
+			return $"https://{Constants.ApplicationDomain}/ThingsToDoItemsImages/{imageName}";
+		}
+
+		public static string GetWeatherNotificationImageUrl()
+		{
+			return $"https://{Constants.ApplicationDomain}/Images/General/PlatformSelector_Small.jpg";
+		}
+
+		public static string GetMealMenuUrl()
+		{
+			return $"https://{Constants.ApplicationDomain}/GetMealMenu";
+		}
+
+		public static string GetPostMealMenuUrl()
+		{
+			return $"https://{Constants.ApplicationDomain}/PostMealMenu";
+		}
+
+		public static string GetPostMealMenuItemUrl()
+		{
+			return $"https://{Constants.ApplicationDomain}/AddMealMenuItem";
+		}
+
+		public static string GetInfoItemImageUrl(string imageName)
+		{
+			return $"https://{Constants.ApplicationDomain}/InfoItemsImages/{imageName}";
+		}
+
+		public static string GetVerifyPartnerUrl(string partnerCode, string installationId)
+		{
+			return $"https://{Constants.ApplicationDomain}/VerifyPartner/{partnerCode}/{installationId}";
+		}
+
+		public static string GetVerifyReservationUrl(string reservationId,string installationId)
+		{
+			return $"https://{Constants.ApplicationDomain}/Reservations/VerifyReservation/{reservationId}/{installationId}";
+		}
+
+		public static string GetEventsImageUrl(string imageName)
+		{
+			return $"https://{Constants.ApplicationDomain}/EventsImages/{imageName}";
+		}
+		
+		public static string GetMealImageUrl(string imageName, int width, int height)
+		{
+			return $"https://{Constants.ApplicationDomain}/MealImages/{imageName}/{width}/{height}";
+		}
+
+		public static string GetEventUrl(string notificationId)
+		{
+			return $"http://{Constants.ApplicationDomain}/Events/{notificationId}";
+		}
+
+		public static string GetAzureNotificationHubUrl()
+		{
+			return "Endpoint=sb://rthotel.servicebus.windows.net/;SharedAccessKeyName=DefaultListenSharedAccessSignature;SharedAccessKey=2ZveGFaCSyo19jdnssibr5h4ox/reVFJ3Cy6FDmsQyo=";
+		}		
+	}
+}

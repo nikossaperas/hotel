@@ -1,7 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using Framework.Interfaces;
-using Framework.Models;
 
 namespace Api.Interfaces
 {
@@ -13,12 +12,13 @@ namespace Api.Interfaces
 
 		Task<List<IRequestModel>> GetServiceRequestsFromPropertyValue(string hotelServiceType, string filterProperty,string filterValue);
 		
-		Task<List<IRequestModel>> GetTodaysRequestsForRoomNumber<T>(string roomNumber) where T : IRequestModel;
+		Task<List<IRequestModel>> GetRequestsForRoomNumber<T>(string roomNumber) where T : IRequestModel;
 
 		Task<string> CreateInProgressRequest<T>(T requestModel) where T: IRequestModel;
 
 		Task<bool> UpdateInProgressRequest<T>(T requestModel) where T : IRequestModel;
 
-		Task<IRequestModel> GetTodaysAcceptedBaggageRequest(string roomNumber);
+		Task<IRequestModel> GetLatestAcceptedBaggageRequest(string roomNumber);
+		Task<bool> ChargeTheRoom(string requestKey, string requestType, string userFirebaseToken);
 	}
 }

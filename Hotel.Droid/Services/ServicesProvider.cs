@@ -1,0 +1,19 @@
+﻿using Hotel.Droid.Interfaces;
+
+namespace Hotel.Droid.Services
+{
+    public static class ServicesProvider
+    {
+        public static IFirebaseClient FirebaseClient => DependencyFactory.Resolve<IFirebaseClient>();
+
+        public static IAndroidServicesClient AndroidServicesClient => DependencyFactory.Resolve<IAndroidServicesClient>();
+
+        public static IMealRequestBasket MealRequestBasket => DependencyFactory.Resolve<IMealRequestBasket>();
+
+        public static IImagesKeysHolder ImageKeysHolder => DependencyFactory.Resolve<IImagesKeysHolder>();
+
+        public static IAccount Account => DependencyFactory.Resolve<IAccount>();
+
+        public static IGooglePlayInstallReferrerService GooglePlayInstallReferrerService => DependencyFactory.Resolve<IGooglePlayInstallReferrerService>();
+    }
+}

@@ -7,7 +7,6 @@ using System.Threading.Tasks;
 using Framework.Models;
 using Stripe;
 using System.Globalization;
-using Api.Helpers;
 using Api.Configuration;
 using Microsoft.Extensions.Options;
 using Framework.Models.Stripe;
@@ -54,9 +53,11 @@ namespace Api.Services.Stripe
 
 				string total;
 				string reservationCode;
+
+
 				switch (requestType)
 				{
-					case nameof(MealRequest):
+					case Enums.PaymentType.MealRequest:
 						{
 							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<MealRequest>(requestKey);
 							MealRequest mealRequest = await this.FirebaseRestClientService.GetCollectionItem<MealRequest>(collectionItemUrlPath);
@@ -64,20 +65,26 @@ namespace Api.Services.Stripe
 							if (mealRequest == null)
 								return false;
 
+							if (mealRequest.Status == Enums.MealRequestStatus.Paid)
+								return false;
+
 							total = mealRequest.Total;
 							reservationCode = mealRequest.ReservationCode;
 							break;
 						}
-					case nameof(TransferRequest):
+					case Enums.PaymentType.TransferRequest:
 						{
 							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(requestKey);
-							TransferRequest TransferRequestModel = await this.FirebaseRestClientService.GetCollectionItem<TransferRequest>(collectionItemUrlPath);
+							TransferRequest transferRequestModel = await this.FirebaseRestClientService.GetCollectionItem<TransferRequest>(collectionItemUrlPath);
 
-							if (TransferRequestModel == null)
+							if (transferRequestModel == null)
 								return false;
 
-							total = TransferRequestModel.Total;
-							reservationCode = TransferRequestModel.ReservationCode;
+							if (transferRequestModel.Status == Enums.TransferRequestStatus.Paid)
+								return false;
+
+							total = transferRequestModel.Total;
+							reservationCode = transferRequestModel.ReservationCode;
 							break;
 						}
 					default:
@@ -86,7 +93,7 @@ namespace Api.Services.Stripe
 
 				Reservation reservation = await this.ReservationService.GetReservation(reservationCode);
 
-				var paymentIntentCreateOptions = new PaymentIntentCreateOptions
+				PaymentIntentCreateOptions paymentIntentCreateOptions = new PaymentIntentCreateOptions
 				{
 					// convert the amount of £12.50 to pennies i.e. 1250
 					Amount = (long)(decimal.Parse(total,
@@ -97,12 +104,12 @@ namespace Api.Services.Stripe
 					{
 						"card",
 					},
-					Description = !string.IsNullOrEmpty(reservation.RoomNumber.ToString()) ? $"Room Number:{reservation.RoomNumber.ToString()} {(string.IsNullOrEmpty(reservation.EMail.ToString()) ? "" : $" ({reservation.EMail})")} - {requestType}" : $"Email: {reservation.EMail} - {requestType}",
+					Description = !string.IsNullOrEmpty(reservation.RoomNumber) ? $"Room Number:{reservation.RoomNumber} {(string.IsNullOrEmpty(reservation.EMail) ? "" : $" ({reservation.EMail})")} - {requestType}" : $"Email: {reservation.EMail} - {requestType}",
 					// SetupFutureUsage = "off_session",
 					StatementDescriptor = Constants.HotelName,
 					PaymentMethod = paymentId,
 					Confirm = true,
-					ReturnUrl = $"http://{Utils.ApplicationDomain}/Checkouts/ReturnURLHandler/" + requestKey + "/" + requestType
+					ReturnUrl = $"http://{Constants.ApplicationDomain}/Checkouts/ReturnURLHandler/" + requestKey + "/" + requestType
 				};
 
 				StripeConfiguration.ApiKey = this.ApiConfiguration.Settings.StripeSettings.StripePrivateToken;
@@ -123,7 +130,7 @@ namespace Api.Services.Stripe
 				if (intent == null)
 					return false;
 
-				var paymentRequestInfoObject = new PaymentRequest
+				PaymentRequest paymentRequestInfoObject = new PaymentRequest
 				{
 					userfirebasetoken = userFirebaseToken,
 					requestkey = requestKey,
@@ -166,7 +173,7 @@ namespace Api.Services.Stripe
 
 				string mailBody = $"<html><head></head><body>Thank you! You can find you invoice <a href='{receiptUrl}'>here</a>.</body></html>";
 
-				await this.Mailer.Send(Constants.HotelName, mailBody, Utils.ApplicationMailerFrom, email);
+				await this.Mailer.Send(Constants.HotelName, mailBody, Constants.ApplicationMailerFrom, email);
 			}
 			catch (Exception ex)
 			{
@@ -184,18 +191,18 @@ namespace Api.Services.Stripe
 				if (paymentRequest == null)
 					throw new InvalidOperationException();
 
-				var webHookContent = String.Empty;
+				string webHookContent = String.Empty;
 				int UpdatedStatus = -1;
 				string redirectURL = "";
 
 				StripeConfiguration.ApiKey = this.ApiConfiguration.Settings.StripeSettings.StripePrivateToken;
-				PaymentIntentService service = new PaymentIntentService();
+				PaymentIntentService paymentService = new PaymentIntentService();
 				PaymentIntent paymentIntent = null;
 
 				await this.PollyService.RetryForeverWithTimeoutControl<Exception>(async (cntx) =>
 				{
 
-					paymentIntent = await service.GetAsync(paymentId);
+					paymentIntent = await paymentService.GetAsync(paymentId);
 					if (paymentIntent != null && model.type == "payment_intent.created" && paymentIntent.Status == "processing")
 					{
 						paymentIntent = null;
@@ -261,6 +268,7 @@ namespace Api.Services.Stripe
 				}
 
 				string collectionItemUrlPath;
+				string inProgressKey = null;
 				switch (paymentRequest.requesttype)
 				{
 					case nameof(MealRequest):
@@ -271,6 +279,18 @@ namespace Api.Services.Stripe
 					case nameof(TransferRequest):
 						{
 							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(paymentRequest.requestkey);
+							if (UpdatedStatus == (int)Enums.PaymentStatus.Paid)
+							{
+								string jsonString = JsonConvert.SerializeObject(new TransferInProgressRequest{ServiceRequestKey = paymentRequest.requestkey});
+								try
+								{
+									inProgressKey = await this.FirebaseRestClientService.CreateCollectionItem<TransferInProgressRequest>(Utils.GetFirebaseCollectionPath<TransferInProgressRequest>(), jsonString);
+								}
+								catch (Exception ex)
+								{
+									this.Logger.LogError("Unable to get InProgress key:" + ex.Message);
+								}
+							}
 							break;
 						}
 					default:
@@ -280,29 +300,21 @@ namespace Api.Services.Stripe
 				}
 
 				//Patch the new Status 
-				string jsonUpdatedStatusPatch = "";
+				string jsonUpdatedStatusPatch = "{"
+				                             +
+				                             $"\"Status\":{UpdatedStatus}"
+				                             +
+				                             $",\"InstallationId_Status\":\"{paymentRequest.installationId}_{UpdatedStatus}\""
+				                             +
+				                             $",\"PaymentMethod\":\"{Enums.PaymentMethods.CreditCard}\""
+				                             +
+				                             $"{(!string.IsNullOrEmpty(redirectURL) ? $",\"Payment3DSecureRedirectUrl\":\"{redirectURL}\"" : "")}"
+				                             +
+				                             $"{(!string.IsNullOrEmpty(inProgressKey) ? $",\"InProgressKey\":\"{inProgressKey}\"" : "")}"
+				                             +
+				                             "}";
 
-				if (!string.IsNullOrWhiteSpace(redirectURL))
-				{
-					jsonUpdatedStatusPatch = "{" +
-										 string.Format("\"Status\":{0}", UpdatedStatus)
-										 + "," +
-										 string.Format("\"InstallationId_Status\":{0}", string.Format("\"{0}_{1}\"", paymentRequest.installationId, UpdatedStatus))
-										 + "," +
-										 string.Format("\"Payment3DSecureRedirectUrl\":{0}", string.Format("\"{0}\"", redirectURL))
-										 +
-										 "}";
-				}
-				else
-				{
-					jsonUpdatedStatusPatch = "{" +
-									 string.Format("\"Status\":{0}", UpdatedStatus)
-									 + "," +
-									 string.Format("\"InstallationId_Status\":{0}", string.Format("\"{0}_{1}\"", paymentRequest.installationId, UpdatedStatus))
-									 +
-									 "}";
-				}
-				
+
 				await this.FirebaseRestClientService.UpdateCollectionItem(collectionItemUrlPath, jsonUpdatedStatusPatch);
 
 				//Patch the payment info
@@ -315,13 +327,19 @@ namespace Api.Services.Stripe
 				});
 
 				await this.FirebaseRestClientService.UpdateCollectionItem(collectionItemUrlPath, paymentInfoJson);
+
+				if (UpdatedStatus == (int)Enums.PaymentStatus.Paid)
+				{
+					_ = Task.Run(async () =>
+					 {
+						 await SendReceiptEmail(paymentIntent?.ReceiptEmail, paymentId);
+					 });
+				}
 			}
 			catch (Exception ex)
 			{
 				this.Logger.LogError(ex, ex.Message);
 			}
-
-			return;
 		}
 	}
 }

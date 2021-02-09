@@ -1,0 +1,93 @@
+﻿namespace Hotel.iOS.Helpers
+{
+	public class iOSEnums
+	{
+		public enum Storyboards
+		{
+			Launch,
+			Main
+		}
+
+		public enum Controllers
+		{
+			SplashViewViewController,
+			MainController,
+			HomeViewController,
+            HouseViewController,
+			ContactViewController,
+			FullMapViewController,
+			AmenitiesViewController,
+			MykonosPopoverMenuViewController,
+			AccountViewController,
+			VerifyReservationViewController,
+			RequestedSevicesViewController,
+			ServicesViewController,
+			PaymentViewController,
+			PaymentMethodSelectionViewController,
+			TransferInProgressViewController,
+			ThingsToDoViewController,
+			MapViewController,
+			EventsViewController,
+			TransferRequestViewController,
+			MealRequestViewController,
+			MealRequestItemViewController,
+			MealRequestBasketViewController,
+			CustomAlertViewController,
+			NotesViewController,
+            CustomWebViewController,
+            EventViewController,
+			InformationViewController,
+			InformationItemsViewController,
+			DoNotDisturbViewController,
+			BreakfastInBedViewController,
+			AmenitiesRequestViewController,
+			EarlyCheckInLateCheckOutViewController,
+			WhetherNotificationUIViewController,
+			BaggageRequestViewController,
+			MealRequestDetailsViewController,
+			TransferRequestDetailsViewController
+		}
+
+		public enum TabItems
+		{
+			Home,
+			Services,
+			Account,
+			Mykonos
+		}
+
+		public enum NavigationControllers
+		{
+			HomeUINavigationController,
+			ServicesUINavigationController,
+			AccountUINavigationController,			
+			MykonosUINavigationController,
+        }
+
+		public enum StaticObjectsKeys
+		{
+			HouseModels
+		}
+
+        public enum Houses
+        {
+            Helios = 0,
+            Anthos = 1,
+            Faethon = 2
+        }
+
+		public enum InfoOptions
+		{
+			Restaurants,
+			Museums,
+			Souvenirs,
+			Transportation
+		}
+
+		public enum Account
+        {
+			VerifyReservation,
+			RequestedServices
+        }	
+	}	
+}

@@ -14,7 +14,7 @@ namespace Api.Services.Weather
 {
 	public class WeatherService : IWeatherService
 	{
-		private static string[] ValidWindDirections = new[] { "n", "nnw","nw", "w", "ssw","sw" ,"s", "sse","se" ,"e", "nne","ne" };
+		private static string[] ValidWindDirections = new[] { "n", "nnw","nw", "w", "ssw","sw" ,"s", "sse","se" ,"e", "nne","ne","ene" };
 		private ApiConfiguration ApiConfiguration { get; set; }
 
 		private ILogger<WeatherService> Logger { get; set; }
@@ -35,7 +35,7 @@ namespace Api.Services.Weather
 		{
 			try
 			{
-				bool isWeatherNotificationSentToday = await this.NotificationsService.NotificationExists(Utils.GetGreeceLocalDateTime().Date,Enums.NotificationType.Weather);
+				bool isWeatherNotificationSentToday = await this.NotificationsService.NotificationExists(Utils.GetCurrentLocalDateTime().Date,Enums.NotificationType.Weather);
 				if (isWeatherNotificationSentToday)
 					return;
 
@@ -55,16 +55,16 @@ namespace Api.Services.Weather
 
 				string weekTemperaturesString = string.Join('-', weekTemperatures);
 
-				string notificationDate = Utils.GetGreeceLocalDateTime().ToString("dd/MM/yyyy");
+				string notificationDate = Utils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy");
 
 				string data = $"{weekTemperaturesString}${windDirection}${notificationDate}";
 
-				await this.NotificationsService.SaveNotification(Utils.GetGreeceLocalDateTime().Date, Enums.NotificationType.Weather);
+				await this.NotificationsService.SaveNotification(Utils.GetCurrentLocalDateTime().Date, Enums.NotificationType.Weather);
 
 				//Sending tag null to include everyone!
-				this.Logger.LogInformation($"Sending weather notification on {Utils.GetGreeceLocalDateTime():dd/MM/yyyy HH:mm} to everyone");
+				this.Logger.LogInformation($"Sending weather notification on {Utils.GetCurrentLocalDateTime():dd/MM/yyyy HH:mm} to everyone");
 
-				await this.AzureNotificationsService.SendWeatherNotification(this.ApiConfiguration.Settings.NotificationResources.NotificationFrom, todayNotificationMessage, data, null);
+				await this.AzureNotificationsService.SendWeatherNotification(todayNotificationMessage, data, null);
 			}
 			catch (Exception ex)
 			{
@@ -83,7 +83,7 @@ namespace Api.Services.Weather
 			HtmlNode tempColumn = wrapperNode.SelectNodes("a")?.ElementAtOrDefault(2);//Second Row is the temperature row
 			HtmlNode temperatureSpanForTwelveOClock = tempColumn?.SelectNodes("span")?.ElementAtOrDefault(2)?.SelectSingleNode("strong");
 
-			var dayTwoTemperature = temperatureSpanForTwelveOClock?.InnerText.Replace("°C", "").Trim();
+			string dayTwoTemperature = temperatureSpanForTwelveOClock?.InnerText.Replace("°C", "").Trim();
 
 			return dayTwoTemperature;
 		}
@@ -130,7 +130,7 @@ namespace Api.Services.Weather
 
 		private string GetTodaysNotificationMessageBasedOnWind(string windDirection)
 		{
-			var templateMessage = "Planing to go the beach? The wind is {0} today in Mykonos, allow us to suggest some beaches! ";
+			string templateMessage = "Planing to go the beach? The wind is {0} today in Mykonos, allow us to suggest some beaches! ";
 
 			switch (windDirection)
 			{
@@ -179,6 +179,10 @@ namespace Api.Services.Weather
 						return string.Format(templateMessage, "north east");
 					}
 				case "ne":
+				{
+					return string.Format(templateMessage, "north east");
+				}
+				case "ene":
 				{
 					return string.Format(templateMessage, "north east");
 				}

@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout 
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  xmlns:android="http://schemas.android.com/apk/res/android"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fitsSystemWindows="true"
+                android:background="@color/colorBackground"
+                android:orientation="vertical" >
+  <ScrollView
+    android:id="@+id/meal_request_item_details_scroll_view"
+    android:layout_above ="@+id/meal_request_item_details_add_to_basket_button"
+    android:layout_alignParentTop = "true"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:scrollbars="vertical"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:orientation="vertical"	
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+          android:id="@+id/meal_request_item_details_imageView_wrapper"
+          android:layout_width="match_parent"
+          android:layout_height="200dp">
+
+          <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/meal_request_item_details_image_view_loading"
+            android:layout_width="24dp"
+            android:layout_height="24dp"	                    											
+            app:srcCompat="@drawable/loadingdark"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
+                  
+          <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/meal_request_item_details_image_view_main"
+            android:layout_width="match_parent"                                
+            android:layout_height="200dp"	                    											
+            android:scaleType="centerCrop"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/> 
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+          android:id="@+id/meal_request_item_details_details_wrapper"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="10dp">
+
+          <TextView
+            android:id="@+id/meal_request_item_details_title_text_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:textColor="@color/colorPrimaryDark"
+            android:fontFamily="@font/laila"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:singleLine="true"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>	
+
+          <TextView
+            android:id="@+id/meal_request_item_details_description_text_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:textColor="@color/colorPrimaryLight"
+            android:fontFamily="@font/laila"
+            android:gravity="center"
+            android:singleLine="false"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/meal_request_item_details_title_text_view"/>	
+
+          <View 
+            android:id="@+id/meal_request_item_details_top_line_view"
+            android:layout_width="match_parent" 
+            android:layout_height="1dp" 
+            android:layout_marginTop="10dp"
+            app:layout_constraintTop_toBottomOf="@+id/meal_request_item_details_description_text_view"
+            android:background="@color/colorPrimaryLight"/>
+
+          <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/meal_request_item_details_image_view_remove"
+            android:layout_width="32dp"
+            android:layout_height="32dp" 
+            android:layout_marginLeft="10dp"
+            app:srcCompat="@drawable/remove"
+            android:foreground="@drawable/custom_ripple_circle"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/meal_request_item_details_top_line_view"
+            app:layout_constraintBottom_toTopOf="@+id/meal_request_item_details_bottom_line_view"/>
+       
+          <TextView
+            android:id="@+id/meal_request_item_details_sub_total_text_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            style="@style/AppTheme.Text"
+            android:textColor="@color/colorPrimaryLight"
+            android:fontFamily="@font/laila"
+            android:gravity="center"
+            android:singleLine="false"
+            app:layout_constraintStart_toEndOf="@+id/meal_request_item_details_image_view_remove"
+            app:layout_constraintEnd_toStartOf="@+id/meal_request_item_details_image_view_add"
+            app:layout_constraintTop_toBottomOf="@+id/meal_request_item_details_top_line_view"/>
+
+          <TextView
+            android:id="@+id/meal_request_item_details_total_text_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            style="@style/AppTheme.Text"
+            android:textColor="@color/colorPrimaryDark"
+            android:fontFamily="@font/laila"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:singleLine="false"
+            app:layout_constraintStart_toEndOf="@+id/meal_request_item_details_image_view_remove"
+            app:layout_constraintEnd_toStartOf="@+id/meal_request_item_details_image_view_add"
+            app:layout_constraintTop_toBottomOf="@+id/meal_request_item_details_sub_total_text_view"/>
+
+          <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/meal_request_item_details_image_view_add"
+            android:layout_width="32dp"
+            android:layout_height="32dp"	
+            android:layout_marginRight="10dp"
+            app:srcCompat="@drawable/add"
+            android:foreground="@drawable/custom_ripple_circle"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/meal_request_item_details_top_line_view"
+            app:layout_constraintBottom_toTopOf="@+id/meal_request_item_details_bottom_line_view"/>
+              
+          <View 
+            android:id="@+id/meal_request_item_details_bottom_line_view"
+            android:layout_width="match_parent" 
+            android:layout_height="1dp" 
+            android:layout_marginTop="15dp"
+            android:background="@color/colorPrimaryLight"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/meal_request_item_details_total_text_view"/>
+
+          <TextView
+            android:id="@+id/meal_request_item_details_not_available_text_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:layout_marginTop="15dp"
+            android:layout_marginBottom="15dp"
+            android:text="Currently unavailable"
+            android:textColor="@color/colorRed"
+            android:fontFamily="@font/laila"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:singleLine="true"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/meal_request_item_details_bottom_line_view"/>	
+
+          <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:theme="@style/TextInputLayoutAppearance"
+            android:layout_margin="10dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/meal_request_item_details_not_available_text_view">
+
+            <com.google.android.material.textfield.TextInputEditText
+              android:id="@+id/meal_request_item_details_notes_edit_text"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:hint="Add your notes" />
+
+          </com.google.android.material.textfield.TextInputLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+            
+    </LinearLayout>	
+
+  </ScrollView>
+
+  <Button		
+    android:id="@+id/meal_request_item_details_add_to_basket_button"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginRight="32dp"
+    android:layout_marginLeft="32dp"
+    android:padding="15dp"
+    android:layout_marginTop="6dp"
+    android:layout_marginBottom="6dp"
+    android:layout_gravity="bottom"
+    android:layout_alignParentBottom="true" 
+    android:background="@drawable/button_ripple"
+    android:textColor="@android:color/white"
+    android:textStyle="bold"
+    android:text="Add to my order">
+  </Button>
+
+  </RelativeLayout>
+
+

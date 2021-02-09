@@ -1,11 +1,18 @@
 ﻿using Framework.Interfaces;
 using System.Collections.Generic;
 using Framework.Common;
+using Framework.Models.Attributes;
 
 namespace Framework.Models
 {
+	[ServiceRequestRoleHandler(new[] { Enums.Role.PartnersAdministrator,Enums.Role.Chef })]
 	public class MealRequest : IRequestModel
 	{
+		public MealRequest()
+		{
+
+		}
+
 		public string Key { get; set; }
 		public string Id { get; set; }
 		public string InstallationId { get; set; }
@@ -16,7 +23,11 @@ namespace Framework.Models
 		public Enums.MealRequestStatus Status { get; set; }
 		public string Notes { get; set; }
 		public string Total { get; set; }
+		public int RoomNumber { get; set; }
 		public string ReservationCode { get; set; }
+		public string UserIdentifier { get; set; }
+		public string Payment3DSecureRedirectUrl { get; set; } = "";
+		public string PaymentMethod { get;set; }
 
 	}
 
