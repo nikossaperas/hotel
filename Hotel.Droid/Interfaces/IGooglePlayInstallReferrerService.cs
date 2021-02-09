@@ -2,7 +2,8 @@
 {
 	public interface IGooglePlayInstallReferrerService
 	{
-		public void VerifyReservationFromInstallReferrerParameter();
+		public void VerifyReservationFromInstallReferrer();
 		public void EndConnection();
+		public string GetReferrerUrl();
 	}
 }

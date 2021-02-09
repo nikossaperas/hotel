@@ -28,7 +28,7 @@ namespace Hotel.Droid.Services
 			}
 		}
 
-		public void VerifyReservationFromInstallReferrerParameter()
+		public void VerifyReservationFromInstallReferrer()
 		{
 			try
 			{
@@ -37,13 +37,32 @@ namespace Hotel.Droid.Services
 					bool validReservation = await ServicesProvider.Account.ValidReservation();
 					if (!validReservation)
 					{
-						ReferrerClient?.StartConnection(new ReferrerListener(this.ReferrerClient));
+						ReferrerClient?.StartConnection(new ReferrerListener());
 					}
 				});
 			}
 			catch (Exception ex)
 			{
 				Crashes.TrackError(ex);
+			}
+		}
+
+		public string GetReferrerUrl()
+		{
+			try
+			{
+				ReferrerDetails response = ReferrerClient?.InstallReferrer;
+				string referrerUrl = response?.InstallReferrer;
+
+				//TODO:remove this!
+				Analytics.TrackEvent("VerifyReservationFromInstallReferrerParameter GetReferrerAndApply...Referrer Url:" + referrerUrl);
+				
+				return referrerUrl;
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+				return null;
 			}
 		}
 
@@ -62,11 +81,9 @@ namespace Hotel.Droid.Services
 
 		private class ReferrerListener : Java.Lang.Object, IInstallReferrerStateListener
 		{
-			private WeakReference<InstallReferrerClient> WeakReferrerClient { get; set; }
-
-			public ReferrerListener(InstallReferrerClient referrerClient)
+			public ReferrerListener()
 			{
-				this.WeakReferrerClient = new WeakReference<InstallReferrerClient>(referrerClient);
+
 			}
 
 			public void OnInstallReferrerServiceDisconnected()
@@ -95,16 +112,12 @@ namespace Hotel.Droid.Services
 			{
 				try
 				{
-					if (this.WeakReferrerClient.TryGetTarget(out InstallReferrerClient referrerClient))
-					{
-						ReferrerDetails response = referrerClient.InstallReferrer;
-						string referrerUrl = response.InstallReferrer;
-						if (!string.IsNullOrEmpty(referrerUrl))
-						{
-							Analytics.TrackEvent("VerifyReservationFromInstallReferrerParameter GetReferrerAndApply...Referrer Url:" + referrerUrl);
-							string reservationCode = referrerUrl;
-							VerifyReservationFromInstallReferrer(reservationCode);
-						}
+					string referrerUrl = ServicesProvider.GooglePlayInstallReferrerService.GetReferrerUrl();
+
+					if (!string.IsNullOrEmpty(referrerUrl))
+					{	
+						string reservationCode = referrerUrl;
+						VerifyReservationFromInstallReferrer(reservationCode);
 					}
 				}
 				catch (Exception ex)
