@@ -19,7 +19,7 @@
         public static string YourDriverWillStartDrivingShortly = "Your driver will start driving shortly...";
         public static string YouHaveATransferRequestInProgress = "You have a pending transfer request-please go to transfer request menu";
         public static string NoTransferRequestInProgressFound = "No In Progress Transfer Request Found!";
-        public static string DisabledLocationPermissions = "You have disabled location permissions for Ilianthos Houses Application - Please enable location permissions from deveice settings";
+        public static string DisabledLocationPermissions = "You have disabled location permissions for Imperial Hotel - Please enable location permissions from deveice settings";
         public static string TransferRequest = "Transfer Request";
         public static string PassedServicesDates = "Services are provided between check in and check out dates.";
         public static string ThreeDSecureinProgress = "3D Secure in progress..";
@@ -71,6 +71,6 @@
         public static string AroundMykonos6Html = @"Half an hour by boat. The so called “handmade” island, island of artists. Definitely visit the museum of marble crafts.";
 
         public static string AroundMykonos7TitleHtml = "Tickets";
-        public static string AroundMykonos7Html = @"There are many travel agencies you can choose from.Ilianthos Houses proposes:";
+        public static string AroundMykonos7Html = @"There are many travel agencies you can choose from. Imperial Hotel proposes:";
 	}
 }
