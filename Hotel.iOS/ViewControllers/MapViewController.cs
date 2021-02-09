@@ -81,7 +81,7 @@ namespace Hotel.iOS
             
             var annotations = new List<IMKAnnotation>();
 
-            //Ilianthos Houses
+            //Hotel
             annotations.Add(new MKPointAnnotation()
             {
                 Title = Constants.HotelName,
@@ -298,7 +298,7 @@ namespace Hotel.iOS
         private class MapViewDelegate : MKMapViewDelegate
         {
             private string ThingToDoMarkerId = "ThingToDoMarkerAnnotation";
-            private string IlianthosHousesPinId = "IlianthosHousesPinAnnotation";
+            private string HotelPinId = "HotelPinAnnotation";
 
             [Export("mapView:viewForAnnotation:")]
             public override MKAnnotationView GetViewForAnnotation(MKMapView mapView, IMKAnnotation annotation)
@@ -319,7 +319,7 @@ namespace Hotel.iOS
                 }
                 else
                 {
-                    pinView = new MKPinAnnotationView(annotation, IlianthosHousesPinId);
+                    pinView = new MKPinAnnotationView(annotation, HotelPinId);
                     ((MKPinAnnotationView)pinView).PinColor = MKPinAnnotationColor.Red;
                     pinView.CanShowCallout = true;
                 }

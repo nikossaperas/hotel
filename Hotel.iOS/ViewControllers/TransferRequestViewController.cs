@@ -699,7 +699,7 @@ namespace Hotel.iOS
             }
         }
 
-        private void SetCheckBoxes(bool currentLocationChecked = false, bool locationFromMapChecked = false, bool ilianthosHousesChecked = false)
+        private void SetCheckBoxes(bool currentLocationChecked = false, bool locationFromMapChecked = false, bool hotelChecked = false)
         {
             var firstCell = this.TransferRequestCheckBoxesUITableView.CellAt(NSIndexPath.FromRowSection(0, 0));
             if (firstCell != null && firstCell.Tag == 0 && firstCell is CheckBoxUITableViewCell firstCheckBoxCell)
@@ -711,7 +711,7 @@ namespace Hotel.iOS
                 }
                 else
                 {
-                    firstCell.Accessory = ilianthosHousesChecked ? UITableViewCellAccessory.Checkmark : UITableViewCellAccessory.None;
+                    firstCell.Accessory = hotelChecked ? UITableViewCellAccessory.Checkmark : UITableViewCellAccessory.None;
                 }
             }
 
@@ -1186,7 +1186,7 @@ namespace Hotel.iOS
                 //Show Back Button
                 this.BackButton.Hidden = true;
 
-                SetCheckBoxes(currentLocationChecked: false, locationFromMapChecked: true, ilianthosHousesChecked: false);
+                SetCheckBoxes(currentLocationChecked: false, locationFromMapChecked: true, hotelChecked: false);
 
                 DisableButton();
 
@@ -1426,7 +1426,7 @@ namespace Hotel.iOS
                                 return;
                             }
 
-                            SetCheckBoxes(currentLocationChecked: false, locationFromMapChecked: false, ilianthosHousesChecked: true);
+                            SetCheckBoxes(currentLocationChecked: false, locationFromMapChecked: false, hotelChecked: true);
 
                             RemoveAnnotationFromMap();
 
@@ -1453,7 +1453,7 @@ namespace Hotel.iOS
                                 return;
                             }
 
-                            SetCheckBoxes(currentLocationChecked: false, locationFromMapChecked: true, ilianthosHousesChecked: false);
+                            SetCheckBoxes(currentLocationChecked: false, locationFromMapChecked: true, hotelChecked: false);
 
                             RemoveAnnotationFromMap();
 
