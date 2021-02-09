@@ -12,6 +12,7 @@ using Android.Views;
 using Framework.Models;
 using Hotel.Droid.Helpers;
 using Framework.Helpers;
+using Hotel.Droid.Services;
 using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.Droid.Activities
@@ -32,6 +33,19 @@ namespace Hotel.Droid.Activities
 
 			SetContentView(Resource.Layout.activity_splash);
 			SetResizeDimensions();
+			VerifyReservationFromInstallReferer();
+		}
+
+		private void VerifyReservationFromInstallReferer()
+		{
+			try
+			{
+				ServicesProvider.GooglePlayInstallReferrerService.VerifyReservationFromInstallReferrer();
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+			}
 		}
 
 		private void SetResizeDimensions()

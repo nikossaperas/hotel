@@ -53,22 +53,8 @@ namespace Hotel.Droid.Activities
 
 			//Show Home
 			ShowPage(Resource.Id.nav_home);
-
-			VerifyReservationFromInstallReferer();
 		}
-
-		private void VerifyReservationFromInstallReferer()
-		{
-			try
-			{
-				ServicesProvider.GooglePlayInstallReferrerService.VerifyReservationFromInstallReferrerParameter();
-			}
-			catch (Exception ex)
-			{
-				Crashes.TrackError(ex);
-			}
-		}
-
+		
 		private void BottomNavigation_NavigationItemSelected(object sender, BottomNavigationView.NavigationItemSelectedEventArgs e)
 		{
 			ShowPage(e.Item.ItemId);
