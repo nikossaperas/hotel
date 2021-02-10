@@ -223,7 +223,7 @@ namespace Hotel.iOS
         //https://stackoverflow.com/questions/17240655/uitextfield-max-length-in-c-sharp-with-xamarin-ios
         private bool CheckTexfieldMaxLength(UITextField textField, NSRange range, string replacementString)
         {
-            int maxLength = 18;
+            int maxLength = 20;
 
             if (string.IsNullOrEmpty(textField.Text))
                 return true;
