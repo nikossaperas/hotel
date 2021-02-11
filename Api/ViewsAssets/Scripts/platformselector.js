@@ -58,7 +58,7 @@ function SetVisibilityBasedOnMobile() {
 }
 
 function GetUniqueIdQueryStringParameter() {
-	var result = window.location.search.replace('?UniqueId=','');
+	var result = window.location.search.replace('?uniqueId=','');
 	return result;
 }
 
