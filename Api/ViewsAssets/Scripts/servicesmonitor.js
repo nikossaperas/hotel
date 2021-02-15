@@ -3,7 +3,7 @@
 	window.ServicesMonitorHelpers = new Helpers();
 	FirebaseAuthorize();
 	GetServicesCount();
-	
+	InitServicesListeners();
 });
 
 Helpers = function() 
@@ -32,8 +32,8 @@ function FirebaseAuthorize() {
 function GetServicesCount() {
 
 	//Get Basic Service Requests
-	GetPendingBasicServiceRequests("BaggageRequests");
 	GetPendingBasicServiceRequests("DoNotDisturbRequests");
+	GetPendingBasicServiceRequests("BaggageRequests");
 	GetPendingBasicServiceRequests("AmenitiesRequests");
 	GetPendingBasicServiceRequests("LateCheckOutRequests");
 	GetPendingBasicServiceRequests("EarlyCheckInRequests");
@@ -75,5 +75,30 @@ function GetPendingNonBasicServiceRequests(requestType) {
 	catch (exception)
 	{
 		console.log(exception);
+	}
+}
+
+function InitServicesListeners() {
+	InitBasicServiceRequestsListener("DoNotDisturbRequests");
+}
+
+function InitBasicServiceRequestsListener(requestType) {
+
+	try {
+		var collectionRef = firebase.database().ref().child(requestType).orderByChild("Status");
+		
+		collectionRef.RequestType = requestType;
+
+		collectionRef.on("child_added", snapshot => {
+		
+			var requestTime = snapshot.child("RequestTime");
+			var monitorLoadTime = window.ServicesMonitorHelpers.GetMonitorLoadTime();
+			if (requestTime > monitorLoadTime) {
+				GetPendingBasicServiceRequests(snpashot.collectionRef.RequestType);
+			}
+		});
+	}
+	catch (exception) {
+			console.log(exception);
 	}
 }
