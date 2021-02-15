@@ -94,7 +94,7 @@ namespace Hotel.iOS
          .ObserveOn(SynchronizationContext.Current)
          .Subscribe(onNext: (obj) =>
          {
-             UIApplication.SharedApplication.OpenUrl(Foundation.NSUrl.FromString("mailto:ilianthoshouses@gmail.com"));
+             UIApplication.SharedApplication.OpenUrl(Foundation.NSUrl.FromString("mailto:"+Constants.MailTo));
          });
 
 

@@ -44,15 +44,18 @@
   <ItemGroup>
     <None Remove="Images\QRCodes\QRCodeTemplate.svg" />
     <None Remove="ViewsAssets\Scripts\common.js" />
+    <None Remove="ViewsAssets\Scripts\firebase.setup.js" />
     <None Remove="ViewsAssets\Scripts\jquery-ui.js" />
     <None Remove="ViewsAssets\Scripts\js.cookie.min.js" />
     <None Remove="ViewsAssets\Scripts\login.js" />
     <None Remove="ViewsAssets\Scripts\platformselector.js" />
     <None Remove="ViewsAssets\Scripts\reservations.js" />
+    <None Remove="ViewsAssets\Scripts\servicesmonitor.js" />
     <None Remove="ViewsAssets\Styles\font-awesome.min.css" />
     <None Remove="ViewsAssets\Styles\jquery-ui.css" />
     <None Remove="ViewsAssets\Styles\login.css" />
     <None Remove="ViewsAssets\Styles\platformselector.css" />
+    <None Remove="ViewsAssets\Styles\servicesmonitor.css" />
   </ItemGroup>
 
   <ItemGroup>

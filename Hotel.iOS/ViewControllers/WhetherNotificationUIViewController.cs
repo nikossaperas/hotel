@@ -58,7 +58,7 @@ namespace Hotel.iOS
 			MapView.SetRegion(new MKCoordinateRegion(new CLLocationCoordinate2D { Latitude = Constants.MykonosCenterLatitude, Longitude = Constants.MykonosCenterLongitude }, new MKCoordinateSpan(0.1, 0.1)), animated: false);
 			MapView.Delegate = new MapPinDelegate();
 
-			//Add Ilianthos House annotation
+			//Add Hotel annotation
 			MapView.AddAnnotations(new MKPointAnnotation()
 			{
 				Title = Framework.Common.Constants.HotelName,

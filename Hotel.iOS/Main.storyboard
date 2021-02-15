@@ -408,7 +408,7 @@
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="44"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Welcome to Ilianthos Houses!" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Qo6-wY-HGQ">
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Welcome to Imperial Hotel!" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Qo6-wY-HGQ">
                                                     <rect key="frame" x="0.0" y="0.0" width="375" height="44"/>
                                                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                     <accessibility key="accessibilityConfiguration">
@@ -452,7 +452,7 @@
                                                         <constraint firstAttribute="height" relation="greaterThanOrEqual" id="c3b-Nk-q3e"/>
                                                     </constraints>
                                                     <edgeInsets key="layoutMargins" top="0.0" left="0.0" bottom="0.0" right="0.0"/>
-                                                    <string key="text">Whether you are planning to visit Mykonos for summer vacation or business, Ilianthos Houses can provide you with an ideal residence. It 's located in a quiet area at Ano Mera(the only village in Mykonos), just 15 minutes from town and few minutes drive from the island's most beautiful beaches. The house was build in 2016 and is composed from a superior villa and two houses.There is free parking area inside the premises while the property includes a farmyard with the family's orchard and olive trees.</string>
+                                                    <string key="text">Whether you are planning to visit Mykonos for summer vacation or business, Imperial Hotel can provide you with an ideal residence. It 's located in a quiet area at Ano Mera(the only village in Mykonos), just 15 minutes from town and few minutes drive from the island's most beautiful beaches. The house was build in 2016 and is composed from a superior villa and two houses.There is free parking area inside the premises while the property includes a farmyard with the family's orchard and olive trees.</string>
                                                     <fontDescription key="fontDescription" name="Laila-Medium" family="Laila Medium" pointSize="17"/>
                                                     <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                     <nil key="highlightedColor"/>
@@ -604,10 +604,10 @@
                                                     <constraints>
                                                         <constraint firstAttribute="height" relation="greaterThanOrEqual" id="PdR-T5-whJ"/>
                                                     </constraints>
-                                                    <string key="text">Ilianthos houses is located in Ano Mera region. On the way to Fokos beach, after the last crossroad it's the first house on your left!</string>
                                                     <fontDescription key="fontDescription" name="Laila-Light" family="Laila Light" pointSize="17"/>
                                                     <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                     <nil key="highlightedColor"/>
+                                                    <string key="text">Imperial Hotel is located in Ano Mera region. On the way to Fokos beach, after the last crossroad it's the first house on your left!</string>
                                                 </label>
                                             </subviews>
                                             <accessibility key="accessibilityConfiguration">
@@ -2223,7 +2223,7 @@
                                 <constraints>
                                     <constraint firstAttribute="height" relation="greaterThanOrEqual" id="CO7-Rx-Lil"/>
                                 </constraints>
-                                <string key="text">Ilianthos Houses suggests great and affordable restaurants, pin points the island's museums, recomends souvenir shops and provides information about the availiable means of transportation.</string>
+                                <string key="text">Imperial Hotel suggests great and affordable restaurants, pin points the island's museums, recomends souvenir shops and provides information about the availiable means of transportation.</string>
                                 <fontDescription key="fontDescription" name="Laila-Light" family="Laila Light" pointSize="17"/>
                                 <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <nil key="highlightedColor"/>
@@ -5071,9 +5071,6 @@
         <image name="ThingsToDo" width="32" height="32"/>
         <image name="TransferRequest" width="409.6" height="409.6"/>
         <image name="Transportation" width="556.6667" height="371.3333"/>
-        <systemColor name="systemBrownColor">
-            <color red="0.0" green="0.46000000000000002" blue="0.89000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </systemColor>
         <systemColor name="systemGreenColor">
             <color red="0.20392156862745098" green="0.7803921568627451" blue="0.34901960784313724" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
