@@ -31,9 +31,9 @@ function GetServicesCount() {
 	//Get Basic Service Requests
 	GetPendingBasicServiceRequests("DoNotDisturbRequests");
 	GetPendingBasicServiceRequests("AmenitiesRequests");
-	GetPendingBasicServiceRequests("BaggageRequests");
-	GetPendingBasicServiceRequests("LateCheckOutRequests");
 	GetPendingBasicServiceRequests("EarlyCheckInRequests");
+	GetPendingBasicServiceRequests("LateCheckOutRequests");
+	GetPendingBasicServiceRequests("BaggageRequests");
 	
 	//Get Non Basic Service Requests
 	GetPendingNonBasicServiceRequests("TransferRequests");
@@ -77,9 +77,13 @@ function InitServicesListeners() {
 	//Init Listeners for Basic Service Requests
 	InitServiceRequestsListener("DoNotDisturbRequests");
 	InitServiceRequestsListener("AmenitiesRequests");
+	InitServiceRequestsListener("EarlyCheckInRequests");
+	InitServiceRequestsListener("LateCheckOutRequests");
+	InitServiceRequestsListener("BaggageRequests");
 
 	//Init Listeners for Non Basic Service Requests
 	InitServiceRequestsListener("MealRequests");
+	InitServiceRequestsListener("TransferRequests");
 }
 
 function IsBasicRequestType(requestType) {

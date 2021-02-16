@@ -45,7 +45,13 @@
     <None Remove="Images\QRCodes\QRCodeTemplate.svg" />
     <None Remove="Images\ServiceIcons\ic_menu_ac_on_demand.svg" />
     <None Remove="Images\ServiceIcons\ic_menu_amenities.svg" />
+    <None Remove="Images\ServiceIcons\ic_menu_baggage_request.svg" />
+    <None Remove="Images\ServiceIcons\ic_menu_early_check_in.svg" />
+    <None Remove="Images\ServiceIcons\ic_menu_late_check_out.svg" />
     <None Remove="Images\ServiceIcons\ic_menu_meal_request.svg" />
+    <None Remove="Images\ServiceIcons\ic_menu_shop_request.svg" />
+    <None Remove="Images\ServiceIcons\ic_menu_sunbed.svg" />
+    <None Remove="Images\ServiceIcons\ic_menu_transfer_request.svg" />
     <None Remove="Images\ServiceIcons\ic_menu_wine.svg" />
     <None Remove="ViewsAssets\Scripts\common.js" />
     <None Remove="ViewsAssets\Scripts\firebase.setup.js" />
