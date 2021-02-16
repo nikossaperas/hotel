@@ -43,6 +43,10 @@
 
   <ItemGroup>
     <None Remove="Images\QRCodes\QRCodeTemplate.svg" />
+    <None Remove="Images\ServiceIcons\ic_menu_ac_on_demand.svg" />
+    <None Remove="Images\ServiceIcons\ic_menu_amenities.svg" />
+    <None Remove="Images\ServiceIcons\ic_menu_meal_request.svg" />
+    <None Remove="Images\ServiceIcons\ic_menu_wine.svg" />
     <None Remove="ViewsAssets\Scripts\common.js" />
     <None Remove="ViewsAssets\Scripts\firebase.setup.js" />
     <None Remove="ViewsAssets\Scripts\jquery-ui.js" />
@@ -64,7 +68,6 @@
     <Folder Include="Images\Information\" />
     <Folder Include="Images\Events\" />
     <Folder Include="Images\General\" />
-    <Folder Include="Images\ServiceIcons\" />
     <Folder Include="Images\ThingsToDo\" />
     <Folder Include="Images\Notifications\" />
     <Folder Include="RequestsArchives\DoNotDisturbRequest\" />

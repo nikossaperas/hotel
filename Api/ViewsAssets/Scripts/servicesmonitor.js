@@ -1,16 +1,14 @@
 ﻿$(document).ready(function () {
-	
+
 	window.ServicesMonitorHelpers = new Helpers();
 	FirebaseAuthorize();
 	GetServicesCount();
 	InitServicesListeners();
 });
 
-Helpers = function() 
-{
+Helpers = function () {
 	this.monitorLoadTime = Date.now();
-	this.GetMonitorLoadTime = function()
-	{
+	this.GetMonitorLoadTime = function () {
 		return this.monitorLoadTime;
 	};
 };
@@ -18,13 +16,12 @@ Helpers = function()
 function FirebaseAuthorize() {
 
 	try {
-	    var result = firebase.auth().signInWithEmailAndPassword("nikossaperas@gmail.com","p@$$w0rdn");
-	    result.catch(function(error) {
-		    console.log(error.message);
-	    });
+		var result = firebase.auth().signInWithEmailAndPassword("nikossaperas@gmail.com", "p@$$w0rdn");
+		result.catch(function (error) {
+			console.log(error.message);
+		});
 	}
-	catch (exception)
-	{
+	catch (exception) {
 		console.error(exception);
 	}
 }
@@ -33,12 +30,11 @@ function GetServicesCount() {
 
 	//Get Basic Service Requests
 	GetPendingBasicServiceRequests("DoNotDisturbRequests");
-	GetPendingBasicServiceRequests("BaggageRequests");
 	GetPendingBasicServiceRequests("AmenitiesRequests");
+	GetPendingBasicServiceRequests("BaggageRequests");
 	GetPendingBasicServiceRequests("LateCheckOutRequests");
 	GetPendingBasicServiceRequests("EarlyCheckInRequests");
-	GetPendingBasicServiceRequests("EarlyCheckInRequests");
-
+	
 	//Get Non Basic Service Requests
 	GetPendingNonBasicServiceRequests("TransferRequests");
 	GetPendingNonBasicServiceRequests("MealRequests");
@@ -46,17 +42,16 @@ function GetServicesCount() {
 
 function GetPendingBasicServiceRequests(requestType) {
 	try {
-		 var collectionRef = firebase.database().ref().child(requestType).orderByChild("Status").startAt(0).endAt(1);
-		 collectionRef.once('value', (snapshot) => {
-			 if (snapshot.numChildren() > 0) {
-				 $("#" + requestType.toLowerCase()).addClass("badge");
-			 } else {
-				 $("#" + requestType.toLowerCase()).removeClass("badge");
-			 }
-		 });
+		var collectionRef = firebase.database().ref().child(requestType).orderByChild("Status").startAt(0).endAt(1);
+		collectionRef.once('value', (snapshot) => {
+			if (snapshot.numChildren() > 0) {
+				$("#" + requestType.toLowerCase()).addClass("badge");
+			} else {
+				$("#" + requestType.toLowerCase()).removeClass("badge");
+			}
+		});
 	}
-	catch (exception)
-	{
+	catch (exception) {
 		console.log(exception);
 	}
 }
@@ -72,33 +67,79 @@ function GetPendingNonBasicServiceRequests(requestType) {
 			}
 		});
 	}
-	catch (exception)
-	{
+	catch (exception) {
 		console.log(exception);
 	}
 }
 
 function InitServicesListeners() {
-	InitBasicServiceRequestsListener("DoNotDisturbRequests");
+
+	//Init Listeners for Basic Service Requests
+	InitServiceRequestsListener("DoNotDisturbRequests");
+	InitServiceRequestsListener("AmenitiesRequests");
+
+	//Init Listeners for Non Basic Service Requests
+	InitServiceRequestsListener("MealRequests");
 }
 
-function InitBasicServiceRequestsListener(requestType) {
+function IsBasicRequestType(requestType) {
+	
+	var basicServicesArray = ["DoNotDisturbRequests", "AmenitiesRequests", "BaggageRequests", "LateCheckOutRequests", "EarlyCheckInRequests"];
+    var basicServicesArrayContainsRequestType = (basicServicesArray.indexOf(requestType) > -1);
+	
+	return basicServicesArrayContainsRequestType;
+}
+
+function InitServiceRequestsListener(requestType) {
 
 	try {
+
 		var collectionRef = firebase.database().ref().child(requestType).orderByChild("Status");
 		
-		collectionRef.RequestType = requestType;
-
 		collectionRef.on("child_added", snapshot => {
-		
-			var requestTime = snapshot.child("RequestTime");
+
+			var requestType = snapshot.ref.path.pieces_[0];
+			var isBasicRequestType = IsBasicRequestType(requestType);
+
+			var requestTime = snapshot.child("RequestTime").val();
 			var monitorLoadTime = window.ServicesMonitorHelpers.GetMonitorLoadTime();
 			if (requestTime > monitorLoadTime) {
-				GetPendingBasicServiceRequests(snpashot.collectionRef.RequestType);
+				if (isBasicRequestType) {
+					GetPendingBasicServiceRequests(requestType);
+				}
+				else {
+					GetPendingNonBasicServiceRequests(requestType);
+				}
+			}
+		});
+
+		collectionRef.on("child_changed", snapshot => {
+			
+			var requestType = snapshot.ref.path.pieces_[0];
+			var isBasicRequestType = IsBasicRequestType(requestType);
+
+			if (isBasicRequestType) {				
+				GetPendingBasicServiceRequests(requestType);
+			}
+			else {
+				GetPendingNonBasicServiceRequests(requestType);
+			}
+		});
+
+		collectionRef.on("child_removed", snapshot => {
+
+			var requestType = snapshot.ref.path.pieces_[0];
+			var isBasicRequestType = IsBasicRequestType(requestType);
+
+			if (isBasicRequestType) {
+				GetPendingBasicServiceRequests(requestType);
+			}
+			else {
+				GetPendingNonBasicServiceRequests(requestType);
 			}
 		});
 	}
 	catch (exception) {
-			console.log(exception);
+		console.log(exception);
 	}
 }
