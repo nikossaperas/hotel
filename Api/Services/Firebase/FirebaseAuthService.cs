@@ -60,5 +60,22 @@ namespace Api.Services.Firebase
 				return false;
 			}
 		}
+
+		public async Task<string> GetCustomToken()
+		{
+			try
+			{
+				UserRecord firebaseAuthUser = await FirebaseAuth.DefaultInstance.GetUserByEmailAsync(this.ApiConfiguration.Settings.FirebaseSettings.AuthEmail);
+
+				string customToken = await FirebaseAuth.DefaultInstance.CreateCustomTokenAsync(firebaseAuthUser.Uid);
+
+				return customToken;
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex,ex.Message);
+				return null;
+			}
+		}
 	}
 }

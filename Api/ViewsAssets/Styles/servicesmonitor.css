@@ -1,2 +1,61 @@
-﻿body {
+﻿* {
+	box-sizing: border-box;
+}
+
+/* Create two equal columns that floats next to each other */
+.column {
+	float: left;
+	width: 50%;
+	padding: 10px;
+	height: auto;
+}
+
+/* Clear floats after the columns */
+.row:after {
+	content: "";
+	display: table;
+	clear: both;
+}
+
+.card {
+	padding: 8px;
+	text-align: center;
+}
+
+.table {
+	box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+	padding: 8px;
+	background-color: #f1f1f1;
+	padding: 50px;
+	margin: 50px;
+}
+
+.cardcontent {
+	border: 1px solid #1B3147;
+	border-radius: 5px;
+	display:inline-block;
+	padding:5px;
+}
+
+.badge {
+	position: absolute;
+	color: #fff;
+	background-color: #990000;
+	border-radius: 50%;
+	/* font-family: "Roboto"; */
+	line-height: 0;
+	display: inline-block;
+	justify-content: center;
+	align-items: center;
+	width: 20px;
+	height: 20px;
+	margin-left: -10px;
+	margin-top: -10px;
+}
+
+	/* Height = width */
+.badge::after {
+		content: "";
+		display: block;
+		padding-bottom: 100%;
 }

@@ -6,5 +6,7 @@ namespace Api.Interfaces
 	{
 		void Start();
 		Task<bool> VerifyFirebaseAuthToken(string receivedToken);
+
+		Task<string> GetCustomToken();
 	}
 }
