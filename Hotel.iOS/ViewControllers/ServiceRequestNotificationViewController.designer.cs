@@ -16,22 +16,22 @@ namespace Hotel.iOS
     {
         [Outlet]
         [GeneratedCode ("iOS Designer", "1.0")]
-        UIKit.UILabel ServiceRequestnotificationUILabel { get; set; }
+        UIKit.UIView ServiceRequestNotificationImageUIView { get; set; }
 
         [Outlet]
         [GeneratedCode ("iOS Designer", "1.0")]
-        UIKit.UIView ServiceRequestNotificationUIView { get; set; }
+        UIKit.UILabel ServiceRequestnotificationUILabel { get; set; }
 
         void ReleaseDesignerOutlets ()
         {
+            if (ServiceRequestNotificationImageUIView != null) {
+                ServiceRequestNotificationImageUIView.Dispose ();
+                ServiceRequestNotificationImageUIView = null;
+            }
+
             if (ServiceRequestnotificationUILabel != null) {
                 ServiceRequestnotificationUILabel.Dispose ();
                 ServiceRequestnotificationUILabel = null;
-            }
-
-            if (ServiceRequestNotificationUIView != null) {
-                ServiceRequestNotificationUIView.Dispose ();
-                ServiceRequestNotificationUIView = null;
             }
         }
     }

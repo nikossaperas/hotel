@@ -25,7 +25,9 @@ namespace Hotel.iOS
 
         public override void ViewDidLoad()
         {
-            base.ViewDidLoad();            
+			UpdateView();
+			
+			base.ViewDidLoad();            
         }
 
 		private void UpdateView()
@@ -65,16 +67,22 @@ namespace Hotel.iOS
 				(UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
 				return;
 			}
-			
+
 			this.AnimationView = LOTAnimationView.AnimationNamed(animationName);
 			this.AnimationView.ContentMode = UIViewContentMode.ScaleAspectFill;
 			this.AnimationView.LoopAnimation = false;
 			//this.AnimationView.RepeatCount = 2;
 			this.AnimationView.AnimationSpeed = 1;
+						
+			this.ServiceRequestNotificationImageUIView.AddSubview(this.AnimationView);
 
-			this.AnimationView.Frame = new CoreGraphics.CGRect(0, 0, this.ServiceRequestNotificationUIView.Frame.Width, this.ServiceRequestNotificationUIView.Frame.Height);
-			this.ServiceRequestNotificationUIView.AddSubview(this.AnimationView);
-
+			this.AnimationView.TranslatesAutoresizingMaskIntoConstraints = false;
+			NSLayoutConstraint.Create(this.AnimationView, NSLayoutAttribute.Width, NSLayoutRelation.Equal, this.ServiceRequestNotificationImageUIView, NSLayoutAttribute.Width, 1f, 0).Active = true;
+			NSLayoutConstraint.Create(this.AnimationView, NSLayoutAttribute.Height, NSLayoutRelation.Equal, this.ServiceRequestNotificationImageUIView, NSLayoutAttribute.Width, 1f, 0).Active = true;
+			NSLayoutConstraint.Create(this.AnimationView, NSLayoutAttribute.CenterX, NSLayoutRelation.Equal, this.ServiceRequestNotificationImageUIView, NSLayoutAttribute.CenterX, 1f, 0).Active = true;
+			NSLayoutConstraint.Create(this.AnimationView, NSLayoutAttribute.CenterY, NSLayoutRelation.Equal, this.ServiceRequestNotificationImageUIView, NSLayoutAttribute.CenterY, 1f, 0).Active = true;
+					
+			
 			if (!this.AnimationView.IsAnimationPlaying)
 			{
 				this.AnimationView.AnimationProgress = 0;
@@ -124,9 +132,8 @@ namespace Hotel.iOS
 			{
 				this.NavigationController.NavigationBar.TopItem.Title = "Back";
 			}
-			
+
 			BindSubscriptions();
-			UpdateView();
 
 			base.ViewWillAppear(animated);
 		}
