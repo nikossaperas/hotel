@@ -21,4 +21,13 @@
         {
         }
     }
+
+    public class ServiceRequestNotification: NotificationBase
+    {
+        public string Data { get; set; }
+
+        public ServiceRequestNotification()
+        {
+        }
+    }
 }

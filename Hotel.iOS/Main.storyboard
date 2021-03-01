@@ -5046,6 +5046,62 @@
             </objects>
             <point key="canvasLocation" x="2029" y="2582"/>
         </scene>
+        <!--Service Request Notification View Controller-->
+        <scene sceneID="78287">
+            <objects>
+                <viewController storyboardIdentifier="ServiceRequestNotificationViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="78288" customClass="ServiceRequestNotificationViewController" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="78285"/>
+                        <viewControllerLayoutGuide type="bottom" id="78286"/>
+                    </layoutGuides>
+                    <view key="view" contentMode="scaleToFill" id="78289">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="w7W-Hf-59e" userLabel="WrapperView">
+                                <rect key="frame" x="0.0" y="44" width="375" height="406"/>
+                                <subviews>
+                                    <view contentMode="scaleAspectFill" translatesAutoresizingMaskIntoConstraints="NO" id="UBk-hK-OrF" userLabel="Image Wrapper View">
+                                        <rect key="frame" x="37.666666666666657" y="40.666666666666657" width="300" height="324.66666666666674"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    </view>
+                                </subviews>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstItem="UBk-hK-OrF" firstAttribute="height" secondItem="w7W-Hf-59e" secondAttribute="height" multiplier="0.8" id="QUU-Dc-LJ4"/>
+                                    <constraint firstItem="UBk-hK-OrF" firstAttribute="centerY" secondItem="w7W-Hf-59e" secondAttribute="centerY" id="lLI-8h-SvQ"/>
+                                    <constraint firstItem="UBk-hK-OrF" firstAttribute="centerX" secondItem="w7W-Hf-59e" secondAttribute="centerX" id="vST-aa-Xid"/>
+                                    <constraint firstItem="UBk-hK-OrF" firstAttribute="width" secondItem="w7W-Hf-59e" secondAttribute="width" multiplier="0.8" id="vpo-CO-ckb"/>
+                                </constraints>
+                            </view>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nZg-7t-LU7">
+                                <rect key="frame" x="37.666666666666657" y="494" width="300" height="20"/>
+                                <fontDescription key="fontDescription" name="Laila-Medium" family="Laila Medium" pointSize="17"/>
+                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="w7W-Hf-59e" firstAttribute="top" secondItem="78285" secondAttribute="bottom" id="2S5-m4-myu"/>
+                            <constraint firstItem="w7W-Hf-59e" firstAttribute="centerX" secondItem="78289" secondAttribute="centerX" id="9fx-LS-Rkn"/>
+                            <constraint firstItem="nZg-7t-LU7" firstAttribute="top" secondItem="w7W-Hf-59e" secondAttribute="bottom" constant="44" id="G2x-6V-Qrj"/>
+                            <constraint firstItem="78286" firstAttribute="top" relation="greaterThanOrEqual" secondItem="nZg-7t-LU7" secondAttribute="bottom" id="JJR-yC-oAx"/>
+                            <constraint firstItem="w7W-Hf-59e" firstAttribute="width" secondItem="78289" secondAttribute="width" id="O1y-Kp-eSX"/>
+                            <constraint firstItem="w7W-Hf-59e" firstAttribute="height" secondItem="78289" secondAttribute="height" multiplier="0.5" id="b3C-88-rNc"/>
+                            <constraint firstItem="nZg-7t-LU7" firstAttribute="width" secondItem="78289" secondAttribute="width" multiplier="0.8" id="qKh-H4-clY"/>
+                            <constraint firstItem="nZg-7t-LU7" firstAttribute="centerX" secondItem="78289" secondAttribute="centerX" id="xcF-v9-Dcv"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="ServiceRequestNotificationUIView" destination="UBk-hK-OrF" id="name-outlet-UBk-hK-OrF"/>
+                        <outlet property="ServiceRequestnotificationUILabel" destination="nZg-7t-LU7" id="name-outlet-nZg-7t-LU7"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="78290" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-1945" y="2822"/>
+        </scene>
     </scenes>
     <resources>
         <image name="Account" width="25" height="25"/>
