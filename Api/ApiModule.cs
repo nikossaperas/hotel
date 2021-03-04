@@ -53,6 +53,7 @@ namespace Api
 			builder.RegisterType<FirebaseRestClientService>().As<IFirebaseRestClientService>().InstancePerDependency();
 			builder.RegisterType<MailerService>().As<IMailerService>().InstancePerDependency();
 			builder.RegisterType<NotificationsService>().As<INotificationsService>().InstancePerDependency();
+			builder.RegisterType<HotelServicesConfiguration>().As<IHotelServicesConfiguration>().InstancePerDependency();
 			builder.RegisterType<ProtelPMSServiceService>().As<IPMSService>().InstancePerDependency();
 
 			builder.RegisterType<BookService>().As<IBookService>().InstancePerLifetimeScope();

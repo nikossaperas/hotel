@@ -7,9 +7,15 @@ namespace Hotel.Droid.Listeners
 	public class AlertDialogListener : Java.Lang.Object, IDialogInterfaceOnClickListener
 	{
 		private WeakReference<AlertDialog> alertDialog;
+		private Action AfterDismissAction;
 		public AlertDialogListener(AlertDialog alertDialog)
 		{
 			this.alertDialog = new WeakReference<AlertDialog>(alertDialog);
+		}
+
+		public void SetAfterDismissAction(Action action)
+		{
+			this.AfterDismissAction = action;
 		}
 
 		public void OnClick(IDialogInterface dialog, int which)
@@ -21,6 +27,9 @@ namespace Hotel.Droid.Listeners
 				if (alertdialog.IsShowing)
 				{
 					alertdialog.Dismiss();
+
+					if(this.AfterDismissAction!=null)
+						this.AfterDismissAction();
 				}
 			}
 		}
