@@ -24,6 +24,7 @@ using Xamarin.Essentials;
 using Object = Java.Lang.Object;
 using Observable = System.Reactive.Linq.Observable;
 using AndroidX.Core.App;
+using Hotel.Droid.Listeners;
 
 namespace Hotel.Droid.Activities
 {
@@ -189,13 +190,90 @@ namespace Hotel.Droid.Activities
 			}
 			else
 			{
-				string message = this.GetString(Resource.String.WillBeNotifiedForYourKeepRequest);
+				string message;
+				if (string.IsNullOrEmpty(key))
+				{
+					message = this.GetString(Resource.String.general_error);
+					MainThread.BeginInvokeOnMainThread(() =>
+					{
+						ServiceRequestButtonStopLoading();
+						UIHelper.ShowAlert(this, message);
+					});
 
-				bool arePushNotificationsEnabled = NotificationManagerCompat.From(this).AreNotificationsEnabled();
-				if (!arePushNotificationsEnabled)
-					message += string.Format(this.GetString(Resource.String.EnablePushNotifications), Constants.HotelName);
+				}
+				else
+				{
+					message = $"{this.GetString(Resource.String.general_thank_you_message)} \n{Constants.HotelName} {this.GetString(Resource.String.WillBeNotifiedForYourKeepRequest)}";
 
-				UIHelper.ShowAlert(this, message);
+					bool arePushNotificationsEnabled = NotificationManagerCompat.From(this).AreNotificationsEnabled();
+					if (arePushNotificationsEnabled)
+					{
+						MainThread.BeginInvokeOnMainThread(() =>
+						{
+							ServiceRequestButtonStopLoading();
+							UIHelper.ShowAlert(this, message);
+						});
+					}
+					else
+					{
+						message += "\n\n" + string.Format(this.GetString(Resource.String.EnablePushNotifications), Constants.HotelName);
+
+						MainThread.BeginInvokeOnMainThread(() =>
+						{
+							ServiceRequestButtonStopLoading();
+							Android.App.AlertDialog alertDialog = UIHelper.GetAlert(this, Constants.HotelName, message);
+
+							AlertDialogListener alertDialogListener = new AlertDialogListener(alertDialog);
+							alertDialogListener.SetAfterDismissAction(() =>
+							{
+								//navigate to the notification setting page to remind the user to check the option
+								GoToNotificationSettings(HotelApplication.Context);								
+							});
+
+							alertDialog?.SetButton((int)DialogButtonType.Positive, "OK", alertDialogListener);
+
+							if (UIHelper.IsActivityVisible(this))
+								alertDialog?.Show();
+						});
+					}
+				}
+			}
+		}
+
+		public void GoToNotificationSettings(Context context)
+		{
+			String packageName = context.PackageName;
+
+			try
+			{
+				Intent intent = new Intent();
+				if (Build.VERSION.SdkInt > BuildVersionCodes.O)
+				{
+					intent.SetAction(Android.Provider.Settings.ActionAppNotificationSettings);
+					intent.PutExtra(Android.Provider.Settings.ExtraAppPackage, packageName);
+					intent.AddFlags(ActivityFlags.NewTask);
+				}
+				else if (Build.VERSION.SdkInt == BuildVersionCodes.O)
+				{
+					intent.SetAction(Android.Provider.Settings.ActionAppNotificationSettings);
+					intent.PutExtra("android.provider.extra.APP_PACKAGE", packageName);
+				}
+				else if (Build.VERSION.SdkInt >= BuildVersionCodes.Lollipop)
+				{
+					intent.SetAction("android.settings.APP_NOTIFICATION_SETTINGS");
+					intent.PutExtra("app_package", packageName);
+					intent.PutExtra("app_uid", context.ApplicationInfo.Uid);
+				}
+				else
+				{
+					return;
+				}
+
+				StartActivity(intent);
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
 			}
 		}
 

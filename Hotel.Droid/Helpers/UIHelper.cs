@@ -83,7 +83,7 @@ namespace Hotel.Droid.Helpers
 			AlertDialog alertDialog = dialogBuilder.Create();
 			alertDialog?.SetTitle(Constants.HotelName);
 			alertDialog?.SetMessage(message);
-			alertDialog?.SetButton((int)DialogButtonType.Neutral, "OK", new AlertDialogListener(alertDialog));
+			alertDialog?.SetButton((int)DialogButtonType.Positive, "OK", new AlertDialogListener(alertDialog));
 			if (IsActivityVisible(activity))
 				alertDialog?.Show();
 		}
