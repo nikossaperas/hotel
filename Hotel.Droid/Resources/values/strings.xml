@@ -404,4 +404,5 @@
   <string name="Keep">Keep</string>
   <string name="WillBeNotifiedForYourKeepRequest">will notify you about your request.</string>
   <string name="PaymentMethod">Payment Method</string>
+  <string name="EnablePushNotifications">Please Enable notifications for {0} application to be notified for the response of your request.</string>
 </resources>

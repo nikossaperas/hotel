@@ -23,6 +23,8 @@ using Microsoft.AppCenter.Crashes;
 using Xamarin.Essentials;
 using Object = Java.Lang.Object;
 using Observable = System.Reactive.Linq.Observable;
+using AndroidX.Core.App;
+using Hotel.Droid.Listeners;
 
 namespace Hotel.Droid.Activities
 {
@@ -163,26 +165,116 @@ namespace Hotel.Droid.Activities
 			this.firebaseServiceRequestTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
-		public void HandleFirebaseServiceRequestResponse(string key)
+		public void HandleFirebaseServiceRequestResponse(bool isRealTime, string key)
 		{
 			//Send Notification to Service Request Partner
-			var notificationTask = new PostBasicServiceRequestNotificationTask(Utils.GetServiceType(this.ServiceRequest),key);
+			var notificationTask = new PostBasicServiceRequestNotificationTask(Utils.GetServiceType(this.ServiceRequest), key);
 			notificationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 
-			CreateServiceRequestSubscription(key);
-
-			//Subscribe to Firebase to listen for updates on the Service Request
-			//Any update comes push it to the local subject!
-			if (firebaseStatusChangeEventListener != null)
+			if (isRealTime)
 			{
-				firebaseStatusDatabaseReference?.RemoveEventListener(firebaseStatusChangeEventListener);
+				CreateServiceRequestSubscription(key);
+
+				//Subscribe to Firebase to listen for updates on the Service Request
+				//Any update comes push it to the local subject!
+				if (firebaseStatusChangeEventListener != null)
+				{
+					firebaseStatusDatabaseReference?.RemoveEventListener(firebaseStatusChangeEventListener);
+				}
+
+				firebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReference(this.ServiceRequest).Child(key).Child("Status");
+
+				firebaseStatusChangeEventListener = new FirebaseServiceRequestStatusChangeListener(this, key);
+
+				firebaseStatusDatabaseReference.AddValueEventListener(firebaseStatusChangeEventListener);
 			}
+			else
+			{
+				string message;
+				if (string.IsNullOrEmpty(key))
+				{
+					message = this.GetString(Resource.String.general_error);
+					MainThread.BeginInvokeOnMainThread(() =>
+					{
+						ServiceRequestButtonStopLoading();
+						UIHelper.ShowAlert(this, message);
+					});
 
-			firebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReference(this.ServiceRequest).Child(key).Child("Status");
+				}
+				else
+				{
+					message = $"{this.GetString(Resource.String.general_thank_you_message)} \n{Constants.HotelName} {this.GetString(Resource.String.WillBeNotifiedForYourKeepRequest)}";
 
-			firebaseStatusChangeEventListener = new FirebaseServiceRequestStatusChangeListener(this, key);
+					bool arePushNotificationsEnabled = NotificationManagerCompat.From(this).AreNotificationsEnabled();
+					if (arePushNotificationsEnabled)
+					{
+						MainThread.BeginInvokeOnMainThread(() =>
+						{
+							ServiceRequestButtonStopLoading();
+							UIHelper.ShowAlert(this, message);
+						});
+					}
+					else
+					{
+						message += "\n\n" + string.Format(this.GetString(Resource.String.EnablePushNotifications), Constants.HotelName);
 
-			firebaseStatusDatabaseReference.AddValueEventListener(firebaseStatusChangeEventListener);
+						MainThread.BeginInvokeOnMainThread(() =>
+						{
+							ServiceRequestButtonStopLoading();
+							Android.App.AlertDialog alertDialog = UIHelper.GetAlert(this, Constants.HotelName, message);
+
+							AlertDialogListener alertDialogListener = new AlertDialogListener(alertDialog);
+							alertDialogListener.SetAfterDismissAction(() =>
+							{
+								//navigate to the notification setting page to remind the user to check the option
+								GoToNotificationSettings(HotelApplication.Context);								
+							});
+
+							alertDialog?.SetButton((int)DialogButtonType.Positive, "OK", alertDialogListener);
+
+							if (UIHelper.IsActivityVisible(this))
+								alertDialog?.Show();
+						});
+					}
+				}
+			}
+		}
+
+		public void GoToNotificationSettings(Context context)
+		{
+			String packageName = context.PackageName;
+
+			try
+			{
+				Intent intent = new Intent();
+				if (Build.VERSION.SdkInt > BuildVersionCodes.O)
+				{
+					intent.SetAction(Android.Provider.Settings.ActionAppNotificationSettings);
+					intent.PutExtra(Android.Provider.Settings.ExtraAppPackage, packageName);
+					intent.AddFlags(ActivityFlags.NewTask);
+				}
+				else if (Build.VERSION.SdkInt == BuildVersionCodes.O)
+				{
+					intent.SetAction(Android.Provider.Settings.ActionAppNotificationSettings);
+					intent.PutExtra("android.provider.extra.APP_PACKAGE", packageName);
+				}
+				else if (Build.VERSION.SdkInt >= BuildVersionCodes.Lollipop)
+				{
+					intent.SetAction("android.settings.APP_NOTIFICATION_SETTINGS");
+					intent.PutExtra("app_package", packageName);
+					intent.PutExtra("app_uid", context.ApplicationInfo.Uid);
+				}
+				else
+				{
+					return;
+				}
+
+				StartActivity(intent);
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+			}
 		}
 
 		private void CreateServiceRequestSubscription(string key)
@@ -257,7 +349,7 @@ namespace Hotel.Droid.Activities
 							}
 
 							this.serviceRequestDialog.SetMessageAndResetAnimation(GetString(Resource.String.BasicServiceStuffNotAvailable));
-							
+
 							this.serviceRequestDialog.Show();
 						}
 					});
@@ -306,12 +398,12 @@ namespace Hotel.Droid.Activities
 						Button negativeButton = this.serviceRequestDialog.GetButton((int)DialogButtonType.Negative);
 						if (negativeButton != null)
 							negativeButton.Visibility = ViewStates.Gone;
-						
+
 						Button positiveButton = this.serviceRequestDialog.GetButton((int)DialogButtonType.Positive);
 						this.serviceRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), new ServiceAlertDialogListener(this, Enums.BasicServiceRequestsStatus.Accepted));
 						if (positiveButton != null)
-						    positiveButton.Text = GetString(Resource.String.OK);
-						
+							positiveButton.Text = GetString(Resource.String.OK);
+
 						this.serviceRequestDialog.Show();
 					}
 					else if (response.Status == Enums.BasicServiceRequestsStatus.Received)
@@ -324,7 +416,7 @@ namespace Hotel.Droid.Activities
 						DisposeServiceRequestSubscriptions();
 
 						this.serviceRequestDialog.SetMessageAndAnimation("Hotel stuff declined your request", cancelAnimation: true);
-						
+
 						Button negativeButton = this.serviceRequestDialog.GetButton((int)DialogButtonType.Negative);
 						if (negativeButton != null)
 							negativeButton.Visibility = ViewStates.Gone;
@@ -451,7 +543,7 @@ namespace Hotel.Droid.Activities
 							MainThread.BeginInvokeOnMainThread(() =>
 							{
 								//Show Snack Bar
-								UIHelper.ShowSnackBar(this,$"{Constants.HotelName} {this.GetString(Resource.String.WillBeNotifiedForYourKeepRequest)}" ,Snackbar.LengthLong,this.ParentView);
+								UIHelper.ShowSnackBar(this, $"{Constants.HotelName} {this.GetString(Resource.String.WillBeNotifiedForYourKeepRequest)}", Snackbar.LengthLong, this.ParentView);
 							});
 						}
 					});
@@ -506,7 +598,7 @@ namespace Hotel.Droid.Activities
 			try
 			{
 				string url = Urls.GetBasicServiceStatusUpdateUrl(Utils.GetServiceType(serviceName), serviceKey, ((int)newStatus).ToString());
-				
+
 				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 
 				string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
@@ -557,6 +649,7 @@ namespace Hotel.Droid.Activities
 			private BasicServiceRequest serviceRequestModel;
 			private string newServiceRequestKey;
 			private string serviceRequestType;
+			private bool isRealTime;
 
 			public FirebaseServiceRequestsPostTask(BasicServicesActivity activity, BasicServiceRequest model, string serviceType)
 			{
@@ -569,6 +662,23 @@ namespace Hotel.Droid.Activities
 			{
 				try
 				{
+					//Check if the Service mode is real time 
+					Func<Task> getisRealTime = async () =>
+					{
+						using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler()))
+						{
+							string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+							httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+
+							HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetIsRealTimeServiceUrl(this.serviceRequestType));
+							this.isRealTime = bool.Parse(await resultsResponse.Content.ReadAsStringAsync());
+						}
+					};
+
+					getisRealTime().Wait();
+
+					this.serviceRequestModel.Status = this.isRealTime ? Enums.BasicServiceRequestsStatus.Received : Enums.BasicServiceRequestsStatus.Keep;
+
 					DatabaseReference databaseReference = ServicesProvider.FirebaseClient.Instance.GetReference(this.serviceRequestType).Push();
 
 					HashMap haspMapModel = BasicServiceRequestModelsFactory.ToHashMap(this.serviceRequestModel);
@@ -589,7 +699,7 @@ namespace Hotel.Droid.Activities
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
 				this.weekActivity.TryGetTarget(out BasicServicesActivity activity);
-				activity?.HandleFirebaseServiceRequestResponse(this.newServiceRequestKey);
+				activity?.HandleFirebaseServiceRequestResponse(this.isRealTime, this.newServiceRequestKey);
 			}
 		}
 
@@ -655,13 +765,11 @@ namespace Hotel.Droid.Activities
 					{
 						string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
 						httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
-
-
 					};
 
 					addTokensToHeader().Wait();
 
-					Task<HttpResponseMessage> sendBasicServiceRequestNotificationToPartner = httpClient.GetAsync(Urls.GetSendBasicServiceRequestNotificationToPartnerUrl(this.serviceType,this.key));
+					Task<HttpResponseMessage> sendBasicServiceRequestNotificationToPartner = httpClient.GetAsync(Urls.GetSendBasicServiceRequestNotificationToPartnerUrl(this.serviceType, this.key));
 
 					Func<Task> sendNotification = async () =>
 					{
