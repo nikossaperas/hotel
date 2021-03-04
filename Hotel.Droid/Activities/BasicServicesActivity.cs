@@ -190,7 +190,7 @@ namespace Hotel.Droid.Activities
 			else
 			{
 				string message = this.GetString(Resource.String.WillBeNotifiedForYourKeepRequest);
-				
+
 				bool arePushNotificationsEnabled = NotificationManagerCompat.From(this).AreNotificationsEnabled();
 				if (!arePushNotificationsEnabled)
 					message += string.Format(this.GetString(Resource.String.EnablePushNotifications), Constants.HotelName);
@@ -589,6 +589,9 @@ namespace Hotel.Droid.Activities
 					{
 						using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler()))
 						{
+							string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+							httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+
 							HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetIsRealTimeServiceUrl(this.serviceRequestType));
 							this.isRealTime = bool.Parse(await resultsResponse.Content.ReadAsStringAsync());
 						}
@@ -684,8 +687,6 @@ namespace Hotel.Droid.Activities
 					{
 						string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
 						httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
-
-
 					};
 
 					addTokensToHeader().Wait();
