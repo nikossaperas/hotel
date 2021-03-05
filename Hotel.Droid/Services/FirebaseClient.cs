@@ -26,6 +26,7 @@ namespace Hotel.Droid.Services
 			try
 			{
 				FirebaseApp app = FirebaseApp.InitializeApp(context);
+
 				this.Instance = FirebaseDatabase.GetInstance(app);
 				this.AuthInstance = FirebaseAuth.GetInstance(app);
 
@@ -46,7 +47,7 @@ namespace Hotel.Droid.Services
 				string userpassword = await SecureStorage.GetAsync("FirebaseUserPassword");
 				if (!string.IsNullOrEmpty(useremail) && !string.IsNullOrEmpty(userpassword))
 				{
-					IAuthResult authResult = await AuthInstance.SignInWithEmailAndPasswordAsync(useremail, userpassword);
+					IAuthResult authResult = await this.AuthInstance.SignInWithEmailAndPasswordAsync(useremail, userpassword);
 					User = authResult?.User;
 				}
 			}

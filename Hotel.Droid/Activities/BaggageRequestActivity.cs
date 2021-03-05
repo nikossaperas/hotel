@@ -13,7 +13,8 @@ namespace Hotel.Droid.Activities
 	[Activity(ParentActivity = typeof(MainActivity), WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class BaggageRequestActivity : BasicServicesActivity
 	{
-		public override string ServiceRequest => Utils.GetCollectionName(Enums.HotelServices.Baggage);
+		public override string ServiceType => Enums.HotelServices.Baggage.ToString();
+		public override string ServiceRequestCollectionName => Utils.GetCollectionName(Enums.HotelServices.Baggage);
 		public override string ServiceTitle => this.GetString(Resource.String.BaggageRequest);
 		public override string ServiceTitleText => GetString(Resource.String.DeliverBaggage);
 
