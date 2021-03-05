@@ -11,7 +11,8 @@ namespace Hotel.iOS
     {
         public Enums.HotelServices SelectedService { get; set; }
 
-        public override string ServiceRequest { get => Utils.GetCollectionName(this.SelectedService); }
+        public override string ServiceType { get => this.SelectedService.ToString(); }
+        public override string ServiceRequestCollectionName { get => Utils.GetCollectionName(this.SelectedService); }
         public override string ServiceTitle { get => this.SelectedService == Enums.HotelServices.EarlyCheckIn ? "Early CheckIn" : "Late CheckOut"; }
         public override string ServiceTitleUILabelText { get => this.SelectedService == Enums.HotelServices.EarlyCheckIn ? "I would like to check in early,at:" : "I would like to check out late,at:"; }
 

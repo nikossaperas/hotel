@@ -5,6 +5,7 @@
 		public static string Mykonos = "Mykonos";        
         public static string PickUpLocation = "Pick Up";
         public static string DestinationLocation = "Destination";
+        public static string GeneralThankYouMessage = "Thank You!";
         public static string GeneralErrorMessage = "An error occured";
         public static string InvalidPaymentErrorMessage = "Invalid payment input details";
         public static string UnableToGetCurrentLocation = "Unable to get current location";
@@ -14,8 +15,9 @@
         public static string TransferRequestInProgressFound = "You have a pending transfer request";
         public static string PleaseTryAgain = "Please try again";
         public static string PaymentFailed = "Payment Failed";
-        public static string YouWillBeNotifiedForYourUpcomingMealRequest = "You will be notified for your upcoming meal Request";
-        public static string YouWillBeNotifiedForYourUpcomingRequest = "You will be notified for your upcoming transfer Request";
+        public static string YouWillBeNotifiedForYourUpcomingMealRequest = "You will be notified for your upcoming meal request";
+        public static string YouWillBeNotifiedForYourUpcomingTransferRequest = "You will be notified for your upcoming transfer request";
+        public static string YouWillBeNotifiedForYourUpcomingRequest = "will notify you about your request.";
         public static string YourDriverWillStartDrivingShortly = "Your driver will start driving shortly...";
         public static string YouHaveATransferRequestInProgress = "You have a pending transfer request-please go to transfer request menu";
         public static string NoTransferRequestInProgressFound = "No In Progress Transfer Request Found!";
@@ -25,6 +27,8 @@
         public static string ThreeDSecureinProgress = "3D Secure in progress..";
         public static string MealRequestPaymentSuccess = "The Restaurnat's stuff will prepare your order!";
         public static string ZeroRequestedServices = "No services requested.";
+        public static string EnablePushNotifications = "Please Enable notifications for {0} application to be notified for the response of your request.";
+
         public static string Rizes1TitleHtml = "Visit Rizes";
         public static string Rizes1Html = @"Rizes is a small folk museum showing how rural life in Mykonos was.Rizes is organising many activities like the follwing:";
 

@@ -175,7 +175,7 @@ namespace Hotel.iOS
                                 {
                                     this.MealRequestUIActivityIndicator.StopAnimating();
                                     this.MealRequestUILabel.Hidden = true;
-                                    ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
+                                    ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
                                 }
                             });
                         }

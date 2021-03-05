@@ -176,7 +176,7 @@ namespace Hotel.iOS
                            {
                                InvokeOnMainThread(() =>
                                {
-                                   ServicesProvider.AlertProvider.Show(iOSConstants.PleaseTryAgain);
+                                   ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseTryAgain);
                                });
                            }
                        }
@@ -285,7 +285,7 @@ namespace Hotel.iOS
 
             if (!string.IsNullOrEmpty(message))
             {
-                ServicesProvider.AlertProvider.Show(message);
+                ServicesProvider.AlertProvider.ShowAndAutoDismiss(message);
             }
             else
             {
@@ -305,7 +305,7 @@ namespace Hotel.iOS
 
                     });
 
-                    ServicesProvider.AlertProvider.Show("Thank you!");
+                    ServicesProvider.AlertProvider.ShowAndAutoDismiss("Thank you!");
                 }
                 else
                 {
@@ -319,7 +319,7 @@ namespace Hotel.iOS
 
                     });
 
-                    ServicesProvider.AlertProvider.Show("An error occured please try again.");
+                    ServicesProvider.AlertProvider.ShowAndAutoDismiss("An error occured please try again.");
                 }
             }
         }

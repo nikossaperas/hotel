@@ -67,7 +67,7 @@ namespace Hotel.iOS
 
 						InvokeOnMainThread(() =>
 						{							
-							ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
+							ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
 						});
 					}
 				});
