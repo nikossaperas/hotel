@@ -16,7 +16,8 @@ namespace Hotel.iOS
 
         }
 
-        public override string ServiceRequest { get => Utils.GetCollectionName(Enums.RoomServices.Amenities); }
+        public override string ServiceType { get => Enums.RoomServices.Amenities.ToString(); }
+        public override string ServiceRequestCollectionName { get => Utils.GetCollectionName(Enums.RoomServices.Amenities); }
         public override string ServiceTitle { get => "Amenities"; }
         public override UIButton ServiceSubmitUIButton { get => this.AmenitiesRequestUIButton; }
         public override UIActivityIndicatorView ServiceActivityIndicator { get => this.AmenitiesRequestUIActivityindicator; }

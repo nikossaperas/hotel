@@ -92,7 +92,7 @@ namespace Hotel.iOS
                     {
                         MainThread.BeginInvokeOnMainThread(() =>
                         {
-                            ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
+                            ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
                         });
                     }
                     else
@@ -112,7 +112,7 @@ namespace Hotel.iOS
                         {
                             MainThread.BeginInvokeOnMainThread(() =>
                             {
-                                ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
+                                ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
                             });
                         }
 

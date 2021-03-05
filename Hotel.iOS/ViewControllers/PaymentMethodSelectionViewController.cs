@@ -206,7 +206,7 @@ namespace Hotel.iOS
 
                 if (this.RequestType == Enums.PaymentType.TransferRequest)
                 {
-                    message = this._scheduled ? iOSConstants.YouWillBeNotifiedForYourUpcomingRequest : iOSConstants.YourDriverWillStartDrivingShortly;
+                    message = this._scheduled ? iOSConstants.YouWillBeNotifiedForYourUpcomingTransferRequest : iOSConstants.YourDriverWillStartDrivingShortly;
                 }
                 else if (this.RequestType == Enums.PaymentType.MealRequest)
                 {

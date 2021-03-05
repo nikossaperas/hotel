@@ -147,7 +147,6 @@ namespace Hotel.iOS.Helpers
             return new Tuple<bool, string>(false, null);
         }
 
-
         public static async Task<string> PostJson(string url, string jsonString, CancellationToken cancellationToken, Dictionary<string, string> headers = null, int minutesTimeout = 5)
         {
             try

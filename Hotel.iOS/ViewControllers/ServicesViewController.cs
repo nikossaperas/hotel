@@ -336,7 +336,7 @@ namespace Hotel.iOS
                         InvokeOnMainThread(() =>
                         {
                             BindSubscriptions();
-                            ServicesProvider.AlertProvider.Show(iOSConstants.DisabledLocationPermissions);
+                            ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.DisabledLocationPermissions);
                         });
                     }
                 }
@@ -395,7 +395,7 @@ namespace Hotel.iOS
                 {
                     InvokeOnMainThread(() =>
                     {
-                        ServicesProvider.AlertProvider.Show(iOSConstants.DisabledLocationPermissions);
+                        ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.DisabledLocationPermissions);
                     });
                     return;
                 }
@@ -428,7 +428,7 @@ namespace Hotel.iOS
                 Crashes.TrackError(ex);
                 InvokeOnMainThread(() =>
                 {
-                    ServicesProvider.AlertProvider.Show(iOSConstants.DisabledLocationPermissions);
+                    ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.DisabledLocationPermissions);
                 });
 
                 return;

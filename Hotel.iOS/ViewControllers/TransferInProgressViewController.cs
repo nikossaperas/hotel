@@ -168,7 +168,7 @@ namespace Hotel.iOS
 				}
 				else
 				{
-					ServicesProvider.AlertProvider.Show(iOSConstants.UnableToGetCurrentLocation);
+					ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.UnableToGetCurrentLocation);
 				}
 			});
 		}
@@ -643,7 +643,7 @@ namespace Hotel.iOS
 		{
 			if (ServicesProvider.FirebaseClient.Instance == null)
 			{
-				ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
+				ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
 				return;
 			}
 
@@ -662,7 +662,7 @@ namespace Hotel.iOS
 				}
 				else
 				{
-					ServicesProvider.AlertProvider.Show(iOSConstants.NoTransferRequestInProgressFound);
+					ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.NoTransferRequestInProgressFound);
 				}
 			});
 		}
