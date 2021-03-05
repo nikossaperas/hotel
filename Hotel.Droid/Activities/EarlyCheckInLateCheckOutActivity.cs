@@ -14,8 +14,8 @@ namespace Hotel.Droid.Activities
 	public class EarlyCheckInLateCheckOutActivity : BasicServicesActivity
 	{
 		public Enums.HotelServices? SelectedService { get; set; }
-
-		public override string ServiceRequest => Utils.GetCollectionName(this.SelectedService.ToString());
+		public override string ServiceType => this.SelectedService.ToString();
+		public override string ServiceRequestCollectionName => Utils.GetCollectionName(this.SelectedService.ToString());
 		public override string ServiceTitle => this.SelectedService == Enums.HotelServices.EarlyCheckIn ? this.GetString(Resource.String.EarlyCheckInRequest) : this.GetString(Resource.String.LateCheckOutRequest);
 		public override string ServiceTitleText => this.SelectedService == Enums.HotelServices.EarlyCheckIn ? this.GetString(Resource.String.EarlyCheckIn) : this.GetString(Resource.String.LateCheckOut);
 		public TimePicker ServiceTimePicker { get; set; }

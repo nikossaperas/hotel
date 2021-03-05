@@ -25,13 +25,15 @@ using Object = Java.Lang.Object;
 using Observable = System.Reactive.Linq.Observable;
 using AndroidX.Core.App;
 using Hotel.Droid.Listeners;
+using Firebase.Auth;
 
 namespace Hotel.Droid.Activities
 {
 	public class BasicServicesActivity : AbstractActivity
 	{
 		public virtual string ServiceTitle { get; set; }
-		public virtual string ServiceRequest { get; set; }
+		public virtual string ServiceRequestCollectionName { get; set; }
+		public virtual string ServiceType { get; set; }
 		public virtual string ServiceTitleText { get; set; }
 		public virtual string GetActionData() { return null; }
 		public virtual void InitializeServiceControls() { }
@@ -90,85 +92,86 @@ namespace Hotel.Droid.Activities
 			if (this.ServiceProgressBar.Visibility == ViewStates.Visible)
 				return;
 
-			if (string.IsNullOrEmpty(this.GetActionData()))
+			string actionData = this.GetActionData();
+			if (string.IsNullOrEmpty(actionData))
 				return;
 
-			MainThread.BeginInvokeOnMainThread(ServiceRequestButtonStartLoading);
+			ServiceRequestButtonStartLoading();
 
 			if (!(await ServicesProvider.Account.ValidReservation()))
 			{
-				MainThread.BeginInvokeOnMainThread(() =>
-				{
-					ServiceRequestButtonStopLoading();
-					UIHelper.ShowAlert(this, GetString(Resource.String.NotLoggedInText));
-				});
+				ServiceRequestButtonStopLoading();
+				UIHelper.ShowAlert(this, GetString(Resource.String.NotLoggedInText));
 			}
 			else if (await ServicesProvider.Account.HasReservationExpired())
 			{
-				MainThread.BeginInvokeOnMainThread(() =>
-				{
-					ServiceRequestButtonStopLoading();
-					UIHelper.ShowAlert(this, GetString(Resource.String.ExpiredReservation));
-				});
+				ServiceRequestButtonStopLoading();
+				UIHelper.ShowAlert(this, GetString(Resource.String.ExpiredReservation));
 			}
 			else
 			{
 				if (ServicesProvider.FirebaseClient.User == null)
-				{
-					AbstractActivity currentActivity = HotelApplication.Instance.GetCurrentActivity();
+				{	
+					await Task.Run(async () => { await ServicesProvider.FirebaseClient.Authorize(); });
 
-					await ServicesProvider.FirebaseClient.Authorize();
-
-					if (currentActivity == null || (currentActivity.IsFinishing || currentActivity.IsDestroyed))
+					if (!UIHelper.IsActivityVisible(this))
 						return;
 
 					if (ServicesProvider.FirebaseClient.User == null)
 					{
-						MainThread.BeginInvokeOnMainThread(() =>
-						{
-							ServiceRequestButtonStopLoading();
-							UIHelper.ShowAlert(this, GetString(Resource.String.general_error));
-						});
+						ServiceRequestButtonStopLoading();
+						UIHelper.ShowAlert(this, GetString(Resource.String.general_error));
 					}
 					else
 					{
-						MainThread.BeginInvokeOnMainThread(async () =>
+						_ = Task.Run(async () =>
 						{
-							await RequestService();
+							await RequestService(actionData);
 						});
 					}
 				}
 				else
 				{
-					MainThread.BeginInvokeOnMainThread(async () =>
-					{
-						await RequestService();
+					_ = Task.Run(async () =>
+					{							
+						await RequestService(actionData);
 					});
 				}
 			}
 		}
 
-		public async Task RequestService()
+		public async Task RequestService(string actionData)
 		{
 			string appCenterInstallId = HotelApplication.Instance.InstallationId;
-
 			string reservationCode = (await SecureStorage.GetAsync("ReservationCode")).ToString();
 			string roomNumber = (await SecureStorage.GetAsync("RoomNumber")).ToString();
 			string email = (await SecureStorage.GetAsync("Email")).ToString();
 			string userIdentifier = Utils.GetUserIdentifier(roomNumber, email);
 
-			string actionData = this.GetActionData();
-
 			this.serviceRequestModel = BasicServiceRequestModelsFactory.NewServiceRequest(appCenterInstallId, reservationCode, int.Parse(roomNumber), userIdentifier, actionData);
 
-			this.firebaseServiceRequestTask = new FirebaseServiceRequestsPostTask(this, this.serviceRequestModel, this.ServiceRequest);
+			this.firebaseServiceRequestTask = new FirebaseServiceRequestsPostTask(this, this.serviceRequestModel,this.ServiceRequestCollectionName, this.ServiceType);
 			this.firebaseServiceRequestTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
 		public void HandleFirebaseServiceRequestResponse(bool isRealTime, string key)
 		{
+			if (!UIHelper.IsActivityVisible(this))
+				return;
+
+			if (string.IsNullOrEmpty(key))
+			{
+				MainThread.BeginInvokeOnMainThread(() =>
+				{
+					ServiceRequestButtonStopLoading();
+					UIHelper.ShowAlert(this, this.GetString(Resource.String.general_error));
+				});
+
+				return;
+			}
+
 			//Send Notification to Service Request Partner
-			var notificationTask = new PostBasicServiceRequestNotificationTask(Utils.GetServiceType(this.ServiceRequest), key);
+			var notificationTask = new PostBasicServiceRequestNotificationTask(Utils.GetServiceType(this.ServiceRequestCollectionName), key);
 			notificationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 
 			if (isRealTime)
@@ -182,7 +185,7 @@ namespace Hotel.Droid.Activities
 					firebaseStatusDatabaseReference?.RemoveEventListener(firebaseStatusChangeEventListener);
 				}
 
-				firebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReference(this.ServiceRequest).Child(key).Child("Status");
+				firebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReference(this.ServiceRequestCollectionName).Child(key).Child("Status");
 
 				firebaseStatusChangeEventListener = new FirebaseServiceRequestStatusChangeListener(this, key);
 
@@ -190,52 +193,36 @@ namespace Hotel.Droid.Activities
 			}
 			else
 			{
-				string message;
-				if (string.IsNullOrEmpty(key))
+				string message = $"{this.GetString(Resource.String.general_thank_you_message)} \n{Constants.HotelName} {this.GetString(Resource.String.WillBeNotifiedForYourKeepRequest)}";
+
+				bool arePushNotificationsEnabled = NotificationManagerCompat.From(this).AreNotificationsEnabled();
+				if (arePushNotificationsEnabled)
 				{
-					message = this.GetString(Resource.String.general_error);
 					MainThread.BeginInvokeOnMainThread(() =>
 					{
 						ServiceRequestButtonStopLoading();
 						UIHelper.ShowAlert(this, message);
 					});
-
 				}
 				else
 				{
-					message = $"{this.GetString(Resource.String.general_thank_you_message)} \n{Constants.HotelName} {this.GetString(Resource.String.WillBeNotifiedForYourKeepRequest)}";
+					message += "\n\n" + string.Format(this.GetString(Resource.String.EnablePushNotifications), Constants.HotelName);
 
-					bool arePushNotificationsEnabled = NotificationManagerCompat.From(this).AreNotificationsEnabled();
-					if (arePushNotificationsEnabled)
+					MainThread.BeginInvokeOnMainThread(() =>
 					{
-						MainThread.BeginInvokeOnMainThread(() =>
+						ServiceRequestButtonStopLoading();
+						Android.App.AlertDialog alertDialog = UIHelper.GetAlert(this, Constants.HotelName, message);
+
+						AlertDialogListener alertDialogListener = new AlertDialogListener(alertDialog);
+						alertDialogListener.SetAfterDismissAction(() =>
 						{
-							ServiceRequestButtonStopLoading();
-							UIHelper.ShowAlert(this, message);
+							//navigate to the notification setting page to remind the user to check the option
+							GoToNotificationSettings(HotelApplication.Context);
 						});
-					}
-					else
-					{
-						message += "\n\n" + string.Format(this.GetString(Resource.String.EnablePushNotifications), Constants.HotelName);
 
-						MainThread.BeginInvokeOnMainThread(() =>
-						{
-							ServiceRequestButtonStopLoading();
-							Android.App.AlertDialog alertDialog = UIHelper.GetAlert(this, Constants.HotelName, message);
-
-							AlertDialogListener alertDialogListener = new AlertDialogListener(alertDialog);
-							alertDialogListener.SetAfterDismissAction(() =>
-							{
-								//navigate to the notification setting page to remind the user to check the option
-								GoToNotificationSettings(HotelApplication.Context);								
-							});
-
-							alertDialog?.SetButton((int)DialogButtonType.Positive, "OK", alertDialogListener);
-
-							if (UIHelper.IsActivityVisible(this))
-								alertDialog?.Show();
-						});
-					}
+						alertDialog?.SetButton((int)DialogButtonType.Positive, "OK", alertDialogListener);
+						alertDialog?.Show();
+					});
 				}
 			}
 		}
@@ -537,7 +524,7 @@ namespace Hotel.Droid.Activities
 				{
 					Task.Run(async () =>
 					{
-						bool success = await UpdateServiceStatusAsync(this.serviceRequestModel.Key, this.ServiceRequest, Enums.BasicServiceRequestsStatus.Keep);
+						bool success = await UpdateServiceStatusAsync(this.serviceRequestModel.Key, this.ServiceRequestCollectionName, Enums.BasicServiceRequestsStatus.Keep);
 						if (success)
 						{
 							MainThread.BeginInvokeOnMainThread(() =>
@@ -563,7 +550,7 @@ namespace Hotel.Droid.Activities
 				//Update the status of the service request to canceled
 				if (!string.IsNullOrEmpty(this.serviceRequestModel.Key))
 				{
-					UpdateServiceStatus(this.serviceRequestModel.Key, this.ServiceRequest, Enums.BasicServiceRequestsStatus.UserCanceled);
+					UpdateServiceStatus(this.serviceRequestModel.Key, this.ServiceRequestCollectionName, Enums.BasicServiceRequestsStatus.UserCanceled);
 				}
 
 				this.serviceRequestNoPartnerResponseElapsedTime = default(int);
@@ -589,7 +576,7 @@ namespace Hotel.Droid.Activities
 			//Update the status of the service request to canceled
 			if (!string.IsNullOrEmpty(this.serviceRequestModel?.Key))
 			{
-				UpdateServiceStatus(this.serviceRequestModel.Key, this.ServiceRequest, Enums.BasicServiceRequestsStatus.UserCanceled);
+				UpdateServiceStatus(this.serviceRequestModel.Key, this.ServiceRequestCollectionName, Enums.BasicServiceRequestsStatus.UserCanceled);
 			}
 		}
 
@@ -648,14 +635,16 @@ namespace Hotel.Droid.Activities
 			private WeakReference<BasicServicesActivity> weekActivity;
 			private BasicServiceRequest serviceRequestModel;
 			private string newServiceRequestKey;
+			private string serviceRequestCollectionName;
 			private string serviceRequestType;
 			private bool isRealTime;
 
-			public FirebaseServiceRequestsPostTask(BasicServicesActivity activity, BasicServiceRequest model, string serviceType)
+			public FirebaseServiceRequestsPostTask(BasicServicesActivity activity, BasicServiceRequest model,string serviceCollectionName, string serviceType)
 			{
 				this.weekActivity = new WeakReference<BasicServicesActivity>(activity);
 				this.serviceRequestModel = model;
 				this.serviceRequestType = serviceType;
+				this.serviceRequestCollectionName = serviceCollectionName;
 			}
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
@@ -679,7 +668,7 @@ namespace Hotel.Droid.Activities
 
 					this.serviceRequestModel.Status = this.isRealTime ? Enums.BasicServiceRequestsStatus.Received : Enums.BasicServiceRequestsStatus.Keep;
 
-					DatabaseReference databaseReference = ServicesProvider.FirebaseClient.Instance.GetReference(this.serviceRequestType).Push();
+					DatabaseReference databaseReference = ServicesProvider.FirebaseClient.Instance.GetReference(this.serviceRequestCollectionName).Push();
 
 					HashMap haspMapModel = BasicServiceRequestModelsFactory.ToHashMap(this.serviceRequestModel);
 

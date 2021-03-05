@@ -13,7 +13,8 @@ namespace Hotel.Droid.Activities
 	[Activity(ParentActivity = typeof(MainActivity), WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class AmenitiesActivity : BasicServicesActivity
 	{
-		public override string ServiceRequest => Utils.GetCollectionName(Enums.RoomServices.Amenities);
+		public override string ServiceType => Enums.RoomServices.Amenities.ToString();
+		public override string ServiceRequestCollectionName => Utils.GetCollectionName(Enums.RoomServices.Amenities);
 		public override string ServiceTitle => this.GetString(Resource.String.AmenitiesRequest);
 		public override string ServiceTitleText => this.GetString(Resource.String.SelectAmenities);
 
