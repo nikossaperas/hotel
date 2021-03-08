@@ -46,6 +46,10 @@ namespace Hotel.iOS
         [GeneratedCode ("iOS Designer", "1.0")]
         UIKit.UITextView MoreLinkUITextView { get; set; }
 
+        [Outlet]
+        [GeneratedCode ("iOS Designer", "1.0")]
+        UIKit.UIButton ShareUIButton { get; set; }
+
         void ReleaseDesignerOutlets ()
         {
             if (BottomUIView != null) {
@@ -86,6 +90,11 @@ namespace Hotel.iOS
             if (MoreLinkUITextView != null) {
                 MoreLinkUITextView.Dispose ();
                 MoreLinkUITextView = null;
+            }
+
+            if (ShareUIButton != null) {
+                ShareUIButton.Dispose ();
+                ShareUIButton = null;
             }
         }
     }
