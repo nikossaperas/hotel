@@ -25,6 +25,7 @@ using Framework.Models;
 using Hotel.iOS.Factories;
 using Framework.Helpers;
 using Microsoft.AppCenter.Analytics;
+using TTGSnackBar;
 
 namespace Hotel.iOS
 {
@@ -54,8 +55,8 @@ namespace Hotel.iOS
         private IObservable<TransferRequest> TransferRequestObservable { get; set; }
         private IDisposable TransferRequestSubscription { get; set; }
         private LOTAnimationView MapLoadingAnimation { get; set; }
-        private IDisposable BackClickObservable { get; set; }
-        private string TransferRequestInProgressKey { get; set; }
+        private IDisposable BackClickObservable { get; set; }       
+        private TTGSnackbar MessageSnackBar { get; set; }
 
         public bool RequestedLocationPermissions { get; set; }
 
@@ -111,8 +112,7 @@ namespace Hotel.iOS
         private void InitializeTransferRequestFlow()
         {
             ClearMap();
-
-            //Hide the CheckBoxes
+                        
             this.TransferRequestCheckBoxesUITableView.Hidden = true;
 
             InitializeMap(new Location { Latitude = Framework.Common.Constants.HotelLatitude, Longitude = Framework.Common.Constants.HotelLongitude });
@@ -133,7 +133,7 @@ namespace Hotel.iOS
 
                 this.PickUpAddress = await GetAddress(this.PickUpLocation);
 
-                InvokeOnMainThread(() =>
+                InvokeOnMainThread(async () =>
                 {
                     DisableButton();
 
@@ -141,26 +141,30 @@ namespace Hotel.iOS
 
                     SetPickUpLocationUI(true);
 
-                    if (ServicesProvider.FirebaseClient.Instance == null)
+                    if (ServicesProvider.FirebaseClient.User == null)
                     {
-                        ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
-                    }
-                    else
-                    {
+                        await Task.Run(async () => { await ServicesProvider.FirebaseClient.Authorize(); });
+
+                        if (!UIHelpers.IsViewConstrollerVisible(this))
+                            return;
+
                         if (ServicesProvider.FirebaseClient.User == null)
-                        {
-                            //Do nothing
+                        {                            
+                            ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
                         }
                         else
                         {
-                            //EnableProgressBar();
-                            //DisableButton();
-                            //CheckForInProgressTransferRequests();
+                            _ = Task.Run(() => { CheckForInProgressTransferRequests(); });  
                             DisableProgressBar();
                             EnableButton();
                         }
                     }
-
+                    else
+                    {
+                        _ = Task.Run(() => { CheckForInProgressTransferRequests(); });
+                        DisableProgressBar();
+                        EnableButton();
+                    }                    
                 });
             });
         }
@@ -216,11 +220,10 @@ namespace Hotel.iOS
             this.BackClickObservable?.Dispose();
             this.BackClickObservable = null;
 
-            ServicesProvider.AlertProvider.Dismiss();
-
-            this.TransferRequestInProgressKey = null;
+            ServicesProvider.AlertProvider.Dismiss();            
 
             this.TransferRequestDialog?.DismissViewController(false, null);
+            this.MessageSnackBar?.Dismiss();
 
             DisposeFirebaseSubscriptions();
 
@@ -256,7 +259,6 @@ namespace Hotel.iOS
 
                     await Helpers.iOSUtils.GetJson(updateTransferRequestStatusURL, CancellationToken.None, headers);
                 });
-
 
             }));
         }
@@ -915,18 +917,18 @@ namespace Hotel.iOS
 
             this.FirebaseCheckForInProgressTransferRequestsQuery = this.FirebaseCheckForInProgressTransferRequestsQuery ??
                 ServicesProvider.FirebaseClient.Instance
-                    .GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>())
+                    .GetReferenceFromUrl(Utils.GetServiceRequestUrl<TransferRequest>())
                     .GetQueryOrderedByChild("InstallationId_Status").GetQueryEqualToValue(new NSString($"{installationId}_{((int)Enums.TransferRequestStatus.InProgress).ToString()}")).GetQueryLimitedToFirst(1);
 
             this.FirebaseCheckForInProgressTransferRequestsQuery.ObserveSingleEvent(DataEventType.Value, (snapshot) =>
             {
-                string transferRequestKey = string.Empty;
+                string transferRequestInProgressKey = string.Empty;
                 if (snapshot != null && snapshot.HasChildren)
                 {
                     var transferRequest = TransferRequestModelsFactory.FromSnapshot(snapshot);
-                    transferRequestKey = transferRequest.Key;
+                    transferRequestInProgressKey = transferRequest.InProgressKey;
                 }
-                HandleCheckForInProgressTransferRequests(transferRequestKey);
+                HandleCheckForInProgressTransferRequests(transferRequestInProgressKey);
             });
         }
 
@@ -957,33 +959,18 @@ namespace Hotel.iOS
         {
             if (!string.IsNullOrWhiteSpace(transferRequestInProgressKey))
             {
-                this.TransferRequestInProgressKey = transferRequestInProgressKey;
-                ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.TransferRequestInProgressFound, new TransferRequestInProgressAlertClickListener(this));
-            }
-            else
-            {
-                DisableProgressBar();
-                EnableButton();
-            }
-        }
-
-        private void HandleTransferRequestInProgressFound()
-        {
-            //goto TransferInProgressViewController
-            if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
-                return;
-
-            var servicesUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == iOSEnums.NavigationControllers.ServicesUINavigationController.ToString());
-            var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.TransferInProgressViewController.ToString());
-
-
-            if (!(targetViewController is TransferInProgressViewController transferInProgressViewController))
-                return;
-
-            transferInProgressViewController.CurrentTransferInProgressKey = this.TransferRequestInProgressKey;
-
-            (servicesUiNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
-        }
+                InvokeOnMainThread(() =>
+                {
+                    this.MessageSnackBar?.Dismiss();
+                    this.MessageSnackBar = new TTGSnackbar(iOSConstants.TransferRequestInProgressFound)
+                    {
+                        Duration = TimeSpan.FromSeconds(8),
+                        BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                    };
+                    this.MessageSnackBar.Show();
+                });                           
+            }            
+        }       
 
         private void HandleFirebaseTransferResponse()
         {
@@ -1980,22 +1967,6 @@ namespace Hotel.iOS
             {
                 this.weakTransferRequestViewController.TryGetTarget(out var transferRequestViewController);
                 transferRequestViewController?.OnButtonClicked();
-            }
-        }
-
-        private class TransferRequestInProgressAlertClickListener : IOnClickListener
-        {
-            private WeakReference<TransferRequestViewController> WeakTransferRequestViewController;
-
-            public TransferRequestInProgressAlertClickListener(TransferRequestViewController transferRequestViewController)
-            {
-                this.WeakTransferRequestViewController = new WeakReference<TransferRequestViewController>(transferRequestViewController);
-            }
-
-            public void OnClick(object input)
-            {
-                this.WeakTransferRequestViewController.TryGetTarget(out TransferRequestViewController transferRequestViewController);
-                transferRequestViewController?.HandleTransferRequestInProgressFound();
             }
         }
 
