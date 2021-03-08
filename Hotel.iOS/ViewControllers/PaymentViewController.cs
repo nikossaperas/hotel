@@ -670,9 +670,7 @@ namespace Hotel.iOS
 			if (!(targetViewController is TransferInProgressViewController transferInProgressViewController))
 				return;
 
-			string inProgressKey = (this.RequestModel as TransferRequest)?.InProgressKey;
-
-			transferInProgressViewController.CurrentTransferInProgressKey = inProgressKey;
+			transferInProgressViewController.CurrentTransferRequestKey = this.RequestKey;
 
 			(servicesUiNavigationController as UINavigationController)?.PushViewController(transferInProgressViewController, true);
 		}
