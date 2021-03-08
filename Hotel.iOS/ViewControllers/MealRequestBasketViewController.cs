@@ -146,7 +146,7 @@ namespace Hotel.iOS
                 InvokeOnMainThread(() =>
                 {
                     MealRequestButtonStopLoading();
-                    ServicesProvider.AlertProvider.Show(iOSConstants.PleaseVerifyYourReservationFirst);
+                    ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseVerifyYourReservationFirst);
                 });
             }
             else if ((await Common.HasReservationExpired()))
@@ -154,7 +154,7 @@ namespace Hotel.iOS
                 InvokeOnMainThread(() =>
                 {
                     MealRequestButtonStopLoading();
-                    ServicesProvider.AlertProvider.Show(iOSConstants.PassedServicesDates);
+                    ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PassedServicesDates);
                 });
             }
             else
@@ -180,7 +180,7 @@ namespace Hotel.iOS
                         InvokeOnMainThread(() =>
                         {
                             MealRequestButtonStopLoading();
-                            ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
+                            ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
                         });
                     }
                     else
@@ -219,7 +219,7 @@ namespace Hotel.iOS
             {
                 InvokeOnMainThread(() =>
                 {
-                    ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
+                    ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
                 });
                 return false;
             }
@@ -300,7 +300,7 @@ namespace Hotel.iOS
             {
                 Crashes.TrackError(ex);
                 MealRequestButtonStopLoading();
-                ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
+                ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
             }
         }
 

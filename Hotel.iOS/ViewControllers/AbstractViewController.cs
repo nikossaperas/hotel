@@ -123,11 +123,9 @@ namespace Hotel.iOS
             //Create Alert
             _notificationAlertController = UIAlertController.Create("Notification", notification.Message, UIAlertControllerStyle.Alert);
 
-            //Two Notification Modes at the moment - Weather Message Notification and Event Message Notification
-
-            int.TryParse(notification.Id, out int intEventId);
-            bool eventNotification = intEventId > 0;
-            bool weatherNotification = !eventNotification;
+            bool eventNotification = notification is EventNotification;
+            bool weatherNotification = notification is WeatherNotification;
+            bool requestedServiceNotification = notification is ServiceRequestNotification;
 
             if (eventNotification)
             {
@@ -187,6 +185,38 @@ namespace Hotel.iOS
                 }));
 
             }           
+            else if (requestedServiceNotification)
+            {
+                _notificationAlertController.AddAction(UIAlertAction.Create("Details", UIAlertActionStyle.Default, alert => {
+
+                    _notificationAlertController?.DismissViewController(false, null);
+                    _notificationAlertController = null;
+
+                    var currentNavigationController = UIHelpers.GetCurrentNavigationController();
+
+                    var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.ServiceRequestNotificationViewController.ToString());
+
+                    if (!(targetViewController is ServiceRequestNotificationViewController serviceRequestNotificationViewController))
+                        return;
+
+                    var requestedServiceNotificationObject = notification as ServiceRequestNotification;
+
+                    if (requestedServiceNotificationObject == null)
+                        return;
+
+                    serviceRequestNotificationViewController.NotificationMessage = requestedServiceNotificationObject.Message;
+                    serviceRequestNotificationViewController.NotificationId = requestedServiceNotificationObject.Id;
+                    serviceRequestNotificationViewController.NotificationData = requestedServiceNotificationObject.Data;
+
+                    (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
+
+                }));
+
+                _notificationAlertController.AddAction(UIAlertAction.Create("OK", UIAlertActionStyle.Default, alert => {
+                    _notificationAlertController?.DismissViewController(true, null);
+                    _notificationAlertController = null;
+                }));
+            }
 
             PresentViewController(_notificationAlertController, true, null);
         }

@@ -178,7 +178,7 @@ namespace Hotel.iOS
 
 			if (!ValidPaymentForm())
 			{
-				ServicesProvider.AlertProvider.Show(iOSConstants.InvalidPaymentErrorMessage);
+				ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.InvalidPaymentErrorMessage);
 				return;
 			}
 			else
@@ -199,7 +199,7 @@ namespace Hotel.iOS
 					{
 						InvokeOnMainThread(() =>
 						{
-							ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
+							ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
 							HideLoader();
 							EnablePaymentForm();
 							PaymentInProgress.Set(false);
@@ -212,7 +212,7 @@ namespace Hotel.iOS
 						{
 							InvokeOnMainThread(() =>
 							{
-								ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
+								ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
 								HideLoader();
 								EnablePaymentForm();
 								PaymentInProgress.Set(false);
@@ -353,7 +353,7 @@ namespace Hotel.iOS
 					{
 						HideLoader();
 						DisablePaymentButton();
-						ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
+						ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
 					}
 					else
 					{
@@ -372,7 +372,7 @@ namespace Hotel.iOS
 					{
 						HideLoader();
 						DisablePaymentButton();
-						ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
+						ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
 					}
 					else
 					{
@@ -451,7 +451,7 @@ namespace Hotel.iOS
 					HideLoader();
 					EnablePaymentForm();
 					EnablePaymentButton();
-					ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
+					ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
 				}
 			}
 			else if (currentStatus == Enums.MealRequestStatus.Paid)
@@ -469,7 +469,7 @@ namespace Hotel.iOS
 				HideLoader();
 				EnablePaymentForm();
 				EnablePaymentButton();
-				ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
+				ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
 			}
 
 		}
@@ -542,7 +542,7 @@ namespace Hotel.iOS
 					HideLoader();
 					EnablePaymentForm();
 					EnablePaymentButton();
-					ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
+					ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
 				}
 			}
 			else if (currentStatus == Enums.TransferRequestStatus.Paid)
@@ -554,7 +554,7 @@ namespace Hotel.iOS
 				HideLoader();
 				EnablePaymentForm();
 				EnablePaymentButton();
-				ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
+				ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
 			}
 		}
 
@@ -608,7 +608,7 @@ namespace Hotel.iOS
 				this.FirebaseStatusDatabaseReference?.RemoveAllObservers();
 				this.FirebaseStatusDatabaseReference = null;
 
-				string message = bool.Parse(this.ClosePaymentAfterResponse) ? iOSConstants.YouWillBeNotifiedForYourUpcomingRequest: iOSConstants.YourDriverWillStartDrivingShortly;
+				string message = bool.Parse(this.ClosePaymentAfterResponse) ? iOSConstants.YouWillBeNotifiedForYourUpcomingTransferRequest: iOSConstants.YourDriverWillStartDrivingShortly;
 
 				this.PaymentDialog?.DismissViewController(false, null);
 				this.PaymentDialog = CustomAlertViewController.Create();

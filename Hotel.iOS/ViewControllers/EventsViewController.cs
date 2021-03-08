@@ -85,7 +85,7 @@ namespace Hotel.iOS
                     {
                         EventsUIActivityIndicator.Hidden = true;
                         EventsUIActivityIndicator.StopAnimating();
-                        ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
+                        ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
                     });
                 }
             });

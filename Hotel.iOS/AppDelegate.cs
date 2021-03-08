@@ -112,22 +112,23 @@ namespace Hotel.iOS
                 data = (aps[new NSString("data")] as NSString).ToString();
             }
 
-            NotificationBase notification;
+            NotificationBase notification = null;
 
-            int.TryParse(eventId, out int id);
-            
-            if(id == 0)
+            if(int.TryParse(eventId, out int id) && id != (int)Enums.NotificationType.RequestedService)
             {
-                notification = null;
-            }
-            //Other than zero(positive is for events - negative is for other notifications(Welcome/Goodbye/Weather)
-            else if (id > 0)
-            {
-                notification = new EventNotification { Message = message, Id = eventId };                
-            }            
-            else
-            {
-                notification = new WeatherNotification { Message = message, Data = data, Id = eventId };
+                //Other than zero(positive is for events - negative is for other notifications(Welcome/Goodbye/Weather)
+                if (id > 0)
+                {
+                    notification = new EventNotification { Message = message, Id = eventId };
+                }
+                else if (id == (int)Enums.NotificationType.Weather)
+                {
+                    notification = new WeatherNotification { Message = message, Data = data, Id = eventId };
+                }
+                else if (id == (int)Enums.NotificationType.RequestedServiceStatusUpdate)
+                {
+                    notification = new ServiceRequestNotification { Message = message, Data = data, Id = eventId };
+                }
             }
 
             return notification;
@@ -350,7 +351,7 @@ namespace Hotel.iOS
                 }
                 else
                 {
-                    ServicesProvider.AlertProvider.Show(iOSConstants.YouHaveATransferRequestInProgress);
+                    ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.YouHaveATransferRequestInProgress);
                 }
             });
         }

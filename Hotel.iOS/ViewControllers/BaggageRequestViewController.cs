@@ -14,7 +14,8 @@ namespace Hotel.iOS
 
         }
 
-        public override string ServiceRequest { get => Utils.GetCollectionName(Enums.HotelServices.Baggage); }
+        public override string ServiceType { get => Enums.HotelServices.Baggage.ToString(); }
+        public override string ServiceRequestCollectionName { get => Utils.GetCollectionName(Enums.HotelServices.Baggage); }
         public override string ServiceTitle { get => "Baggage Delivery"; }
         public override UIButton ServiceSubmitUIButton { get => this.BaggageRequestSubmitButton; }
         public override UIActivityIndicatorView ServiceActivityIndicator { get => this.BaggageRequestActivityIndicator; }

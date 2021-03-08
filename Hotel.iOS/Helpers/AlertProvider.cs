@@ -22,7 +22,21 @@ namespace Hotel.iOS.Helpers
 
         }
 
-        public void Show(string message,IOnClickListener buttonClickListener=null)
+        public void Show(string message, IOnClickListener buttonClickListener = null)
+        {
+            this.GenericAlertController = UIAlertController.Create(Constants.HotelName, message, UIAlertControllerStyle.Alert);
+            this.ButtonClickListener = buttonClickListener;
+            this.GenericAlertController.AddAction(UIAlertAction.Create("OK", UIAlertActionStyle.Default, (action) =>
+            {
+                this.ButtonClickListener?.OnClick();
+
+                Dismiss();                
+            }));
+
+            UIApplication.SharedApplication.KeyWindow.RootViewController.PresentViewController(this.GenericAlertController, true, null);           
+        }
+
+        public void ShowAndAutoDismiss(string message,IOnClickListener buttonClickListener=null)
         {
             this.GenericAlertController = UIAlertController.Create(Constants.HotelName, message, UIAlertControllerStyle.Alert);
             this.ButtonClickListener = buttonClickListener;

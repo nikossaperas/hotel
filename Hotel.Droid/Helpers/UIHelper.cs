@@ -60,12 +60,12 @@ namespace Hotel.Droid.Helpers
 		
 		public static bool IsActivityVisible(Activity activity)
 		{	
-			if (activity == null || activity.IsFinishing)
+			if (activity == null || activity.IsFinishing || activity.IsDestroyed)
 				return false;
 
 			AbstractActivity currentActivity = HotelApplication.Instance.GetCurrentActivity();
 
-			return activity.GetType() == currentActivity.GetType();
+			return activity.GetType() == currentActivity.GetType() && ReferenceEquals(activity,currentActivity);
 		}
 
 		public static AlertDialog GetAlert(Context context, string title, string message)
@@ -83,7 +83,7 @@ namespace Hotel.Droid.Helpers
 			AlertDialog alertDialog = dialogBuilder.Create();
 			alertDialog?.SetTitle(Constants.HotelName);
 			alertDialog?.SetMessage(message);
-			alertDialog?.SetButton((int)DialogButtonType.Neutral, "OK", new AlertDialogListener(alertDialog));
+			alertDialog?.SetButton((int)DialogButtonType.Positive, "OK", new AlertDialogListener(alertDialog));
 			if (IsActivityVisible(activity))
 				alertDialog?.Show();
 		}

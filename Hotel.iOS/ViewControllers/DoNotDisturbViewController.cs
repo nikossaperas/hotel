@@ -13,7 +13,8 @@ namespace Hotel.iOS
         {
         }
 
-        public override string ServiceRequest { get => Utils.GetCollectionName(Enums.RoomServices.DoNotDisturb); } 
+        public override string ServiceType { get => Enums.RoomServices.DoNotDisturb.ToString(); }
+        public override string ServiceRequestCollectionName { get => Utils.GetCollectionName(Enums.RoomServices.DoNotDisturb); } 
         public override string ServiceTitle { get => "Do not Disturb"; }
         public override UIButton ServiceSubmitUIButton { get => this.DoNotDisturbUIButton; }        
         public override UIActivityIndicatorView ServiceActivityIndicator { get => this.DoNotDisturbUIActivityIndicator;}

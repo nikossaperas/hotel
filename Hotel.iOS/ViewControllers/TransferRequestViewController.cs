@@ -126,7 +126,7 @@ namespace Hotel.iOS
                 {
                     if (UIHelpers.GetCurrentViewController() is TransferRequestViewController)
                     {
-                        ServicesProvider.AlertProvider.Show(iOSConstants.UnableToGetCurrentLocation);
+                        ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.UnableToGetCurrentLocation);
                     }
                     return;
                 }
@@ -143,7 +143,7 @@ namespace Hotel.iOS
 
                     if (ServicesProvider.FirebaseClient.Instance == null)
                     {
-                        ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
+                        ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
                     }
                     else
                     {
@@ -524,14 +524,14 @@ namespace Hotel.iOS
                     {
                         InvokeOnMainThread(() =>
                         {
-                            ServicesProvider.AlertProvider.Show(iOSConstants.PleaseVerifyYourReservationFirst);
+                            ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseVerifyYourReservationFirst);
                         });
                     }
                     else if ((await Common.HasReservationExpired()))
                     {
                         InvokeOnMainThread(() =>
                         {
-                            ServicesProvider.AlertProvider.Show(iOSConstants.PassedServicesDates);
+                            ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PassedServicesDates);
                         });
                     }
                     else
@@ -552,7 +552,7 @@ namespace Hotel.iOS
                             {
                                 InvokeOnMainThread(() =>
                                 {
-                                    ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
+                                    ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
                                 });
                             }
                             else
@@ -902,7 +902,7 @@ namespace Hotel.iOS
                 {
                     Crashes.TrackError(ex);
 
-                    ServicesProvider.AlertProvider.Show(iOSConstants.GeneralErrorMessage);
+                    ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
                 }
             });
         }
@@ -958,7 +958,7 @@ namespace Hotel.iOS
             if (!string.IsNullOrWhiteSpace(transferRequestInProgressKey))
             {
                 this.TransferRequestInProgressKey = transferRequestInProgressKey;
-                ServicesProvider.AlertProvider.Show(iOSConstants.TransferRequestInProgressFound, new TransferRequestInProgressAlertClickListener(this));
+                ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.TransferRequestInProgressFound, new TransferRequestInProgressAlertClickListener(this));
             }
             else
             {
