@@ -9,6 +9,7 @@ using Microsoft.AppCenter.Crashes;
 using UIKit;
 using Framework.Models;
 using Framework.Helpers;
+using Hotel.iOS.Interfaces;
 
 namespace Hotel.iOS
 {
@@ -139,7 +140,23 @@ namespace Hotel.iOS
 				this.InfoItems = infoItems;
 			}
 
-	        public override UITableViewCell GetCell(UITableView tableView, NSIndexPath indexPath)
+			public override void WillDisplay(UITableView tableView, UITableViewCell cell, NSIndexPath indexPath)
+			{
+				if (cell is IDisposableTableCell bindableCell)
+				{
+					bindableCell.BindSubscriptions();
+				}
+			}
+
+			public override void CellDisplayingEnded(UITableView tableView, UITableViewCell cell, NSIndexPath indexPath)
+			{
+				if (cell is IDisposableTableCell bindableCell)
+				{
+					bindableCell.DisposeSubscriptions();
+				}
+			}
+
+			public override UITableViewCell GetCell(UITableView tableView, NSIndexPath indexPath)
 	        {
 		        var tableCell = tableView.DequeueReusableCell("InfoItemUITableViewCell");
 		        var infoItem = InfoItems?.ElementAtOrDefault(indexPath.Row);
@@ -148,7 +165,6 @@ namespace Hotel.iOS
 				{
 
 					infoItemUITableViewCell.MakeCardView();
-
 				   infoItemUITableViewCell.UpdateContent(infoItem);
 				}
 
