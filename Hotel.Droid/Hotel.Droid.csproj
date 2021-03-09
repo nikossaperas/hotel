@@ -216,7 +216,6 @@
     <Compile Include="ViewHolders\TransferRequestsMonitorItemViewHolder.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="AppCenterFiles\api-6914528394455079882-656086-818dfca63beb.json" />
     <AndroidAsset Include="Assets\map_loading.json" />
     <AndroidAsset Include="Assets\transfer_request_loading.json" />
     <GoogleServicesJson Include="google-services.json" />
@@ -485,7 +484,7 @@
     <AndroidResource Include="Resources\layout\fragment_house_common.xml" />
   </ItemGroup>
   <ItemGroup>
-    <AndroidResource Include="Resources\layout\fragment_ilianthoshouses.xml" />
+    <AndroidResource Include="Resources\layout\fragment_home.xml" />
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\layout\fragment_info.xml" />
@@ -737,7 +736,7 @@
     <AndroidResource Include="Resources\drawable\ic_menu_hotel_shop.xml" />
   </ItemGroup>
   <ItemGroup>
-    <AndroidResource Include="Resources\drawable\ic_menu_ilianthos_houses.xml" />
+    <AndroidResource Include="Resources\drawable\ic_menu_home.xml" />
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\drawable\ic_menu_info.xml" />

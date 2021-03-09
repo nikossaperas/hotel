@@ -81,11 +81,11 @@
                 android:layout_height="wrap_content"
                 android:text="Current Location"/>
             <RadioButton
-                android:id="@+id/transfer_request_ilianthos_houses_checkbox"
+                android:id="@+id/transfer_request_hotel_checkbox"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:visibility="gone"
-                android:text="Ilianthos Houses"/>
+                android:text=""/>
             <RadioButton
                 android:id="@+id/transfer_request_location_from_map_checkbox"
                 android:layout_width="wrap_content"
