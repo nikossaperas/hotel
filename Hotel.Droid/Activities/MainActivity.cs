@@ -22,7 +22,6 @@ using Microsoft.AppCenter.Analytics;
 using Hotel.Droid.Fragments;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.Services;
-using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.Droid.Activities
 {
@@ -50,7 +49,7 @@ namespace Hotel.Droid.Activities
 				return;
 
 			this.BottomNavigation.NavigationItemSelected += BottomNavigation_NavigationItemSelected;
-
+			
 			//Show Home
 			ShowPage(Resource.Id.nav_home);
 		}

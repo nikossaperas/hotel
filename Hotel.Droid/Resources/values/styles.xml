@@ -13,6 +13,9 @@
     <item name="colorPrimary">@color/colorPrimaryDark</item>
     <item name="android:windowNoTitle">true</item>
     <item name="android:colorPrimaryDark">@color/colorPrimaryDark</item>
+    <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    <item name="android:statusBarColor">@android:color/transparent</item>
+    <item name="android:windowTranslucentStatus">true</item>
   </style>
 
   <style name="AppTheme.WhiteAccent">
@@ -26,6 +29,9 @@
   <style name="AppTheme.NoActionBar">
     <item name="windowActionBar">false</item>
     <item name="windowNoTitle">true</item>
+    <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    <item name="android:statusBarColor">@android:color/transparent</item>
+    <item name="android:windowTranslucentStatus">true</item>
   </style>
 
   <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
