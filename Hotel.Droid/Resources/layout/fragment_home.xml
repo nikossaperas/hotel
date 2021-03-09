@@ -43,7 +43,7 @@
 					app:layout_constraintDimensionRatio="h 3,2"/>
 
 				<androidx.cardview.widget.CardView
-					android:id="@+id/ilianthoshouses_main_image_cardview"				
+					android:id="@+id/fragment_home_main_image_cardview"				
 					android:layout_width="0dp"
 					android:layout_height="0dp"
 					android:layout_margin="0dp"
@@ -214,7 +214,7 @@
 	</Hotel.Droid.CustomViews.ParallaxScrollView>
 
 	<com.google.android.material.floatingactionbutton.FloatingActionButton
-            android:id="@+id/fragment_ilianthos_houses_go_to_contact_fab"
+            android:id="@+id/fragment_home_go_to_contact_fab"
             android:layout_width="56dp"
             android:layout_height="56dp"
             app:fabCustomSize="56dp"

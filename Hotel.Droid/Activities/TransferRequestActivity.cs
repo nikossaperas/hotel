@@ -71,7 +71,7 @@ namespace Hotel.Droid.Activities
 		private AppCompatImageView backToPickUpLocation;
 		private LottieAnimationView mapCenterAnimationView;
 		private HorizontalScrollView horizontalScrollView;
-
+		
 		private ViewPager viewPager;
 		private Subject<Location> currentLocationSubject;
 		private IObservable<Location> currentLocationObservable;
@@ -144,7 +144,7 @@ namespace Hotel.Droid.Activities
 			this.mapCenterAnimationView = FindViewById<LottieAnimationView>(Resource.Id.transfer_request_map_center_pointer_animation);
 			this.currentLocationCheckbox = FindViewById<RadioButton>(Resource.Id.transfer_request_use_current_location_checkbox);
 			this.locationFromMapCheckbox = FindViewById<RadioButton>(Resource.Id.transfer_request_location_from_map_checkbox);
-			this.hotelCheckbox = FindViewById<RadioButton>(Resource.Id.transfer_request_ilianthos_houses_checkbox);
+			this.hotelCheckbox = FindViewById<RadioButton>(Resource.Id.transfer_request_hotel_checkbox);
 			this.backToPickUpLocation = FindViewById<AppCompatImageView>(Resource.Id.transfer_request_back);
 			this.mapFragment = SupportFragmentManager.FindFragmentById(Resource.Id.transfer_request_map_container) as CustomMapFragment;
 			this.horizontalScrollView = FindViewById<HorizontalScrollView>(Resource.Id.transfer_request_horizontal_scrollView_pager_wrapper);
@@ -154,6 +154,8 @@ namespace Hotel.Droid.Activities
 				this.locationFromMapCheckbox == null || this.hotelCheckbox == null || this.backToPickUpLocation == null ||
 				this.mapFragment == null || this.horizontalScrollView == null || this.viewPager == null)
 				return;
+
+			this.hotelCheckbox.Text = Constants.HotelName;
 
 			backToPickUpLocation.SetOnClickListener(new BackClickListener(this));
 			mapFragment.mTouchView?.SetTouchListener(new MapTouchListener(this));
@@ -362,7 +364,7 @@ namespace Hotel.Droid.Activities
 						break;
 					}
 
-				case Resource.Id.transfer_request_ilianthos_houses_checkbox:
+				case Resource.Id.transfer_request_hotel_checkbox:
 					{
 						SetMapOnHotel(false);
 						break;
