@@ -91,10 +91,10 @@ namespace Api.Services.Partners
 				IRequestModel serviceRequest = await this.FirebaseRestClientService.GetCollectionItem<T>(collectionItemUrlPath);
 
 				if (serviceRequest == null)
-					throw new InvalidOperationException();
+					throw new InvalidOperationException("Invalid Service Request object");
 
 				Attribute attribute = Attribute.GetCustomAttributes(typeof(T)).FirstOrDefault(a => a is ServiceRequestRoleHandlerAttribute);
-
+				
 				if (!(attribute is ServiceRequestRoleHandlerAttribute serviceRequestRoleHandlerAttribute))
 					return;
 
@@ -113,7 +113,7 @@ namespace Api.Services.Partners
 							partnersInRole.Add(partner);
 						}
 					}
-				}
+				}				
 
 				foreach (var partner in partnersInRole)
 				{
@@ -135,8 +135,8 @@ namespace Api.Services.Partners
 					else
 					{
 						message = "You have a new service request!";
-					}
-					
+					}	
+
 					await this.AzureNotificationService.SendNewServiceRequestNotification(message,partnerInstallationId.InstallationId);
 				}
 

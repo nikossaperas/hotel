@@ -61,23 +61,22 @@ namespace Api.Services.HttpRequest
 
 			await this.PollyService.RetryControl<Exception>(async (context) =>
 			{
-				HttpRequestMessage request = new HttpRequestMessage(new HttpMethod(HTTPMethod.GET.ToString()), accessToken == null ? url : $"{url + accessToken}");
+				string sendurl = accessToken == null ? url : url + accessToken; 
 
-				HttpResponseMessage resultsResponse = await this.HttpClient.SendAsync(request);
+				HttpResponseMessage resultsResponse = await this.HttpClient.GetAsync(sendurl);
 
 				if (resultsResponse.StatusCode != System.Net.HttpStatusCode.OK)
 				{
 					this.Logger.LogError($"Get failed - invalid Status Code - Result Status Code:{resultsResponse.StatusCode}");
-				}
-
+				}	
+				
 				operationResult = await resultsResponse.Content.ReadAsStringAsync();
 
 			}, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
 			{
 				return null;
 			});
-
-
+			
 			return operationResult;
 		}
 
