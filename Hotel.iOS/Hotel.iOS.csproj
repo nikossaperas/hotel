@@ -836,8 +836,12 @@
     <ImageAsset Include="Assets.xcassets\CreditCard.imageset\CreditCard.pdf">
       <Visible>false</Visible>
     </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Share.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Share.imageset\Share-1.pdf" />
+    <ImageAsset Include="Assets.xcassets\Share.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Share.imageset\Share-1.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
