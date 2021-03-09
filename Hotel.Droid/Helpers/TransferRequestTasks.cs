@@ -32,34 +32,32 @@ namespace Hotel.Droid.Helpers
 
 		protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 		{
-			HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-
-			Func<Task> addTokensToHeader = async () =>
-			{
-				string serverAPIToken = await Xamarin.Essentials.SecureStorage.GetAsync("ServerAPIToken");
-				httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
-
-				string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
-				httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
-			};
-
-			addTokensToHeader().Wait();
-			
-			Task<HttpResponseMessage> updateStatusTask = httpClient.GetAsync(Urls.GetTransferRequestStatusUpdateUrl(this.updateItemkey, ((int)this.newStatus).ToString(), this.mode == Enums.TransferInProgressMode.Client ? "NaN" : HotelApplication.Instance.InstallationId));
-
-			Func<Task> updateStatus = async () =>
-			{
-				HttpResponseMessage response = await updateStatusTask;
-				this.resultResponse = response.IsSuccessStatusCode;
-			};
-
+			HotelHttpClient httpClient = null;
 			try
 			{
-				updateStatus().Wait();
+				httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+
+				Func<Task> UpdateStatus = async () =>
+				{
+					string serverAPIToken = await Xamarin.Essentials.SecureStorage.GetAsync("ServerAPIToken");
+					httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+
+					string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+					httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
+
+					HttpResponseMessage response = await httpClient.GetAsync(Urls.GetTransferRequestStatusUpdateUrl(this.updateItemkey, ((int)this.newStatus).ToString(), this.mode == Enums.TransferInProgressMode.Client ? "NaN" : HotelApplication.Instance.InstallationId));;
+					this.resultResponse = response.IsSuccessStatusCode;
+				};
+
+				UpdateStatus().Wait();
 			}
 			catch (Exception ex)
 			{
 				Crashes.TrackError(ex);
+			}
+			finally
+			{
+				httpClient?.Dispose();
 			}
 			return null;
 		}

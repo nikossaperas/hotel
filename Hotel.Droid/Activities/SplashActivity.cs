@@ -147,18 +147,18 @@ namespace Hotel.Droid.Activities
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
-				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-				Task<HttpResponseMessage> getModelsTask = httpClient.GetAsync(Urls.GetLiteralsUrl());
-
-				Func<Task> getModels = async () =>
-				{
-					HttpResponseMessage resultsResponse = await getModelsTask;
-					this.housesModelJson = resultsResponse.Content.ReadAsStringAsync().Result;
-				};
-
+				HotelHttpClient httpClient = null;
 				try
 				{
-					getModels().Wait();
+					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+					
+					Func<Task> GetModels = async () =>
+					{
+						HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetLiteralsUrl());
+						this.housesModelJson = resultsResponse.Content.ReadAsStringAsync().Result;
+					};
+
+					GetModels().Wait();
 				}
 				catch (Exception ex)
 				{
@@ -176,6 +176,10 @@ namespace Hotel.Droid.Activities
 							this.message = splashActivity.GetString(Resource.String.general_error);
 						}
 					}
+				}
+				finally
+				{
+					httpClient?.Dispose();
 				}
 				return null;
 			}

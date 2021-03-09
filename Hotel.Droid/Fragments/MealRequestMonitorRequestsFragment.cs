@@ -468,7 +468,7 @@ namespace Hotel.Droid.Fragments
 							basketItems.Add(hashMapKey.ToString(), basketItem);
 						}
 					}
-					
+
 					MealRequest mealRequest = MealRequestModelsFactory.FromSnapshot(snapshot);
 					mealRequest.BasketItems = basketItems;
 
@@ -501,9 +501,9 @@ namespace Hotel.Droid.Fragments
 							basketItems.Add(hashMapKey.ToString(), basketItem);
 						}
 					}
-					
+
 					MealRequest mealRequest = MealRequestModelsFactory.FromSnapshot(snapshot);
-					
+
 					mealRequest.BasketItems = basketItems;
 
 					mealRequestsMonitorFragment.HandleMealRequestChanged(mealRequest);
@@ -591,37 +591,35 @@ namespace Hotel.Droid.Fragments
 			}
 
 			protected override Object DoInBackground(params Object[] @params)
-			{
-				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-
-				Func<Task> addTokensToHeader = async () =>
-				{
-					string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
-					httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
-
-					string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
-					httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
-				};
-
-				addTokensToHeader().Wait();
-
-				string installationId = HotelApplication.Instance.InstallationId;
-
-				Task<HttpResponseMessage> updateStatusTask = httpClient.GetAsync(Urls.GetMealRequestStatusUpdateUrl(this.updateItemkey, ((int)this.newStatus).ToString(), installationId));
-
-				Func<Task> updateStatus = async () =>
-				{
-					HttpResponseMessage response = await updateStatusTask;
-					this.resultResponse = response.IsSuccessStatusCode;
-				};
-
+			{ 
+				HotelHttpClient httpClient = null; 
 				try
 				{
+					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+
+					Func<Task> updateStatus = async () =>
+					{
+						string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+						httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+
+						string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+						httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
+
+						string installationId = HotelApplication.Instance.InstallationId;
+
+						HttpResponseMessage response = await httpClient.GetAsync(Urls.GetMealRequestStatusUpdateUrl(this.updateItemkey, ((int)this.newStatus).ToString(), installationId));;
+						this.resultResponse = response.IsSuccessStatusCode;
+					};
+
 					updateStatus().Wait();
 				}
 				catch (Exception ex)
 				{
 					Crashes.TrackError(ex);
+				}
+				finally
+				{
+					httpClient?.Dispose();
 				}
 				return null;
 			}

@@ -252,18 +252,18 @@ namespace Hotel.Droid.Fragments
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
-				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-				Task<HttpResponseMessage> getModelsTask = httpClient.GetAsync(Urls.GetMealMenuUrl());
-
-				Func<Task> getMealMenuModel = async () =>
-				{
-					HttpResponseMessage resultsresponse = await getModelsTask;
-					this.mealMenuModel = JsonConvert.DeserializeObject<MealMenu>(resultsresponse.Content.ReadAsStringAsync().Result);
-				};
-
+				HotelHttpClient httpClient = null;
 				try
 				{
-					getMealMenuModel().Wait();
+					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+
+					Func<Task> GetMealMenuModel = async () =>
+					{
+						HttpResponseMessage resultsresponse = await httpClient.GetAsync(Urls.GetMealMenuUrl());
+						this.mealMenuModel = JsonConvert.DeserializeObject<MealMenu>(resultsresponse.Content.ReadAsStringAsync().Result);
+					};
+
+					GetMealMenuModel().Wait();
 				}
 				catch (Exception ex)
 				{
@@ -281,6 +281,10 @@ namespace Hotel.Droid.Fragments
 							this.message = fragment.Activity.GetString(Resource.String.general_error);
 						}
 					}
+				}
+				finally
+				{
+					httpClient?.Dispose();
 				}
 				return null;
 			}
@@ -305,51 +309,46 @@ namespace Hotel.Droid.Fragments
 				this.weakFragment = new WeakReference<MealRequestMonitorMenuFragment>(fragment);
 				this.mealMenuModel = menu;
 				this.mealMenuCategories = categories;
-
 			}
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
-				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-
-				Func<Task> addTokensToHeader = async () =>
-				{
-					string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
-					httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
-
-					string partnerToken = await SecureStorage.GetAsync("PartnerToken");
-					httpClient.DefaultRequestHeaders.Add("PartnerToken", partnerToken);
-				};
-				addTokensToHeader().Wait();
-
-				MealMenu mealMenu = new MealMenu
-				{
-					MenuCategories = MealMenu.FromMealMenuFlatModel(this.mealMenuModel, this.mealMenuCategories),
-					Version = string.Empty
-				};
-				string jsonContent = JsonConvert.SerializeObject(mealMenu);
-				StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
-
-				Task<HttpResponseMessage> postModelsTask = httpClient.PostAsync(Urls.GetPostMealMenuUrl(), content);
-
-				Func<Task> postMealMenuModel = async () =>
-				{
-					HttpResponseMessage resultsResponse = await postModelsTask;
-
-					if (resultsResponse.IsSuccessStatusCode)
-					{
-						this.success = true;
-					}
-					else
-					{
-						this.success = false;
-						throw new Exception();
-					}
-				};
-
+				HotelHttpClient httpClient = null;
 				try
 				{
-					postMealMenuModel().Wait();
+					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+
+					Func<Task> PostMealMenuModel = async () =>
+					{
+						string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+						httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+
+						string partnerToken = await SecureStorage.GetAsync("PartnerToken");
+						httpClient.DefaultRequestHeaders.Add("PartnerToken", partnerToken);
+
+						MealMenu mealMenu = new MealMenu
+						{
+							MenuCategories = MealMenu.FromMealMenuFlatModel(this.mealMenuModel, this.mealMenuCategories),
+							Version = string.Empty
+						};
+
+						string jsonContent = JsonConvert.SerializeObject(mealMenu);
+						StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+
+						HttpResponseMessage resultsResponse = await httpClient.PostAsync(Urls.GetPostMealMenuUrl(), content);
+
+						if (resultsResponse.IsSuccessStatusCode)
+						{
+							this.success = true;
+						}
+						else
+						{
+							this.success = false;
+							throw new Exception();
+						}
+					};
+
+					PostMealMenuModel().Wait();
 				}
 				catch (Exception ex)
 				{
@@ -367,6 +366,10 @@ namespace Hotel.Droid.Fragments
 							this.message = fragment.Activity.GetString(Resource.String.general_error);
 						}
 					}
+				}
+				finally
+				{
+					httpClient?.Dispose();
 				}
 				return null;
 			}
