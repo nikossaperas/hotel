@@ -1290,19 +1290,20 @@ namespace Hotel.Droid.Activities
 		{
 			try
 			{
-				string url = Urls.GetTransferRequestStatusUpdateUrl(serviceKey, ((int)newStatus).ToString());
-
 				Task.Run(async () =>
 				{
-					HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+					using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler()))
+					{
+						string url = Urls.GetTransferRequestStatusUpdateUrl(serviceKey, ((int)newStatus).ToString());
 
-					string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
-					httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+						string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+						httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
 
-					string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
-					httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
+						string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+						httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
 
-					await httpClient.GetAsync(url);
+						await httpClient.GetAsync(url);
+					}
 				});
 			}
 			catch (Exception ex)
@@ -1482,38 +1483,42 @@ namespace Hotel.Droid.Activities
 
 			protected override Object DoInBackground(params Object[] @params)
 			{
-				TransferRequestActivity transferRequestActivity;
-				this.weekTransferRequestFragment.TryGetTarget(out transferRequestActivity);
-				if (transferRequestActivity != null)
+				HotelHttpClient httpClient = null;
+				try
 				{
-					try
+					TransferRequestActivity transferRequestActivity;
+					this.weekTransferRequestFragment.TryGetTarget(out transferRequestActivity);
+
+					if (transferRequestActivity == null)
+						return null;
+
+					Func<Task> GetRoutePoints = async () =>
 					{
+						string lat1 = this.pickupLocation.Latitude.ToString(CultureInfo.InvariantCulture);
+						string lon1 = this.pickupLocation.Longitude.ToString(CultureInfo.InvariantCulture);
+						string lat2 = this.destinationLocation.Latitude.ToString(CultureInfo.InvariantCulture);
+						string lon2 = this.destinationLocation.Longitude.ToString(CultureInfo.InvariantCulture);
 
-						Func<Task> getRoutePoints = async () =>
-						{
-							string lat1 = this.pickupLocation.Latitude.ToString(CultureInfo.InvariantCulture);
-							string lon1 = this.pickupLocation.Longitude.ToString(CultureInfo.InvariantCulture);
-							string lat2 = this.destinationLocation.Latitude.ToString(CultureInfo.InvariantCulture);
-							string lon2 = this.destinationLocation.Longitude.ToString(CultureInfo.InvariantCulture);
+						httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+						
+						HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetMapsRoutePointsUrl(lat1, lon1, lat2, lon2));
 
-							HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-							Task<HttpResponseMessage> getRoutesTask = httpClient.GetAsync(Urls.GetMapsRoutePointsUrl(lat1, lon1, lat2, lon2));
+						string responseString = await resultsResponse.Content.ReadAsStringAsync();
 
-							HttpResponseMessage resultsResponse = await getRoutesTask;
+						GoogleDirectionsObject responseObject = Newtonsoft.Json.JsonConvert.DeserializeObject<GoogleDirectionsObject>(responseString);
 
-							string responseString = await resultsResponse.Content.ReadAsStringAsync();
+						this.routepoints = PolylineDecoder.DecodePolylinePoints(responseObject.routes.First().overview_polyline.points);
+					};
 
-							GoogleDirectionsObject responseObject = Newtonsoft.Json.JsonConvert.DeserializeObject<GoogleDirectionsObject>(responseString);
-
-							this.routepoints = PolylineDecoder.DecodePolylinePoints(responseObject.routes.First().overview_polyline.points);
-						};
-
-						getRoutePoints().Wait();
-					}
-					catch (Exception ex)
-					{
-						Crashes.TrackError(ex);
-					}
+					GetRoutePoints().Wait();
+				}
+				catch (Exception ex)
+				{
+					Crashes.TrackError(ex);
+				}
+				finally
+				{
+					httpClient?.Dispose();
 				}
 
 				return null;
@@ -1674,30 +1679,27 @@ namespace Hotel.Droid.Activities
 
 			protected override Object DoInBackground(params Object[] @params)
 			{
+				HotelHttpClient httpClient = null;
 				try
 				{
-					HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 
-					Func<Task> addTokensToHeader = async () =>
+					Func<Task> SendNotification = async () =>
 					{
 						string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
 						httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+						await httpClient.GetAsync(Urls.GetSendTransferRequestNotificationToPartnerUrl(this.key));
 					};
 
-					addTokensToHeader().Wait();
-
-					Task<HttpResponseMessage> sendTransferRequestNotificationToPartner = httpClient.GetAsync(Urls.GetSendTransferRequestNotificationToPartnerUrl(this.key));
-
-					Func<Task> sendNotification = async () =>
-					{
-						await sendTransferRequestNotificationToPartner;
-					};
-
-					sendNotification();
+					SendNotification().Wait();
 				}
 				catch (Exception ex)
 				{
 					Crashes.TrackError(ex);
+				}
+				finally
+				{
+					httpClient?.Dispose();
 				}
 				return null;
 			}

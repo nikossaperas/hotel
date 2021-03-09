@@ -172,7 +172,7 @@ namespace Hotel.Droid.Activities
 			this.isInDetailsMode = !this.isInDetailsMode;
 
 			DisposeSubscriptions();
-			
+
 			Init();
 
 			this.detailsFab.BackgroundTintList = this.isInDetailsMode ?
@@ -226,10 +226,10 @@ namespace Hotel.Droid.Activities
 		public void HandleTransferRequestChanged(TransferRequest updatedItem)
 		{
 			TransferRequestsMonitorItemsAdapter transferRequestsMonitorAdapter = this.transferRequestsItemsRecycler.GetAdapter() as TransferRequestsMonitorItemsAdapter;
-			
+
 			if (transferRequestsMonitorAdapter == null)
 				return;
-			
+
 			TransferRequest oldItem = transferRequestsMonitorAdapter.GetModel().FirstOrDefault(m => m.Key == updatedItem.Key);
 
 			if (this.isInDetailsMode)
@@ -287,10 +287,10 @@ namespace Hotel.Droid.Activities
 		public void HandleTransferRequestRemoved(string removedItemKey)
 		{
 			TransferRequestsMonitorItemsAdapter transferRequestsMonitorAdapter = this.transferRequestsItemsRecycler.GetAdapter() as TransferRequestsMonitorItemsAdapter;
-			
+
 			if (transferRequestsMonitorAdapter == null)
 				return;
-			
+
 			TransferRequest oldItem = transferRequestsMonitorAdapter.GetModel().FirstOrDefault(m => m.Key == removedItemKey);
 
 			if (oldItem != null)
@@ -621,36 +621,34 @@ namespace Hotel.Droid.Activities
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
-				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-
-				Func<Task> addTokensToHeader = async () =>
-				{
-					string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
-					httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
-
-					string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
-					httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
-				};
-
-				addTokensToHeader().Wait();
-
-				string installationId = HotelApplication.Instance.InstallationId;
-
-				Task<HttpResponseMessage> updateStatusTask = httpClient.GetAsync(Urls.GetTransferRequestStatusUpdateUrl(this.updateItemkey,((int)this.newStatus).ToString(),installationId));
-
-				Func<Task> updateStatus = async () =>
-				{
-					HttpResponseMessage response = await updateStatusTask;
-					this.resultResponse = response.IsSuccessStatusCode;
-				};
-
+				HotelHttpClient httpClient = null;
 				try
 				{
-					updateStatus().Wait();
+					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+
+					Func<Task> UpdateStatus = async () =>
+					{
+						string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+						httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+
+						string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+						httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
+
+						string installationId = HotelApplication.Instance.InstallationId;
+
+						HttpResponseMessage response = await httpClient.GetAsync(Urls.GetTransferRequestStatusUpdateUrl(this.updateItemkey, ((int)this.newStatus).ToString(), installationId));;
+						this.resultResponse = response.IsSuccessStatusCode;
+					};
+
+					UpdateStatus().Wait();
 				}
 				catch (Exception ex)
 				{
 					Crashes.TrackError(ex);
+				}
+				finally
+				{
+					httpClient?.Dispose();
 				}
 				return null;
 			}
@@ -698,7 +696,7 @@ namespace Hotel.Droid.Activities
 			if (recycler != null && activity != null)
 			{
 				int itemPosition = recycler.GetChildAdapterPosition(itemView);
-				
+
 				if (recycler.GetAdapter() is TransferRequestsMonitorItemsAdapter adapter && recycler.FindViewHolderForAdapterPosition(itemPosition) is TransferRequestsMonitorItemViewHolder holder)
 				{
 					TransferRequest transferRequestModelItem = adapter.GetModel().ElementAt(itemPosition);

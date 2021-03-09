@@ -143,17 +143,17 @@ namespace Hotel.Droid.Fragments
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
-				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-				Task<HttpResponseMessage> getModelsTask = httpClient.GetAsync(Urls.GetEventsUrl());
-
-				Func<Task> GetModels = async () =>
-				{
-					HttpResponseMessage resultsResponse = await getModelsTask;
-					this.Notifications = Newtonsoft.Json.JsonConvert.DeserializeObject<List<EventItem>>(resultsResponse.Content.ReadAsStringAsync().Result);
-				};
-
+				HotelHttpClient httpClient = null;
 				try
 				{
+					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+					
+					Func<Task> GetModels = async () =>
+					{
+						HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetEventsUrl());
+						this.Notifications = Newtonsoft.Json.JsonConvert.DeserializeObject<List<EventItem>>(resultsResponse.Content.ReadAsStringAsync().Result);
+					};
+
 					GetModels().Wait();
 				}
 				catch (Exception ex)
@@ -172,6 +172,10 @@ namespace Hotel.Droid.Fragments
 							this.Message = notificationsfragment.GetString(Resource.String.general_error);
 						}
 					}
+				}
+				finally
+				{
+					httpClient?.Dispose();
 				}
 				return null;
 			}

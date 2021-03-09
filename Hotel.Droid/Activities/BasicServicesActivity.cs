@@ -111,7 +111,7 @@ namespace Hotel.Droid.Activities
 			else
 			{
 				if (ServicesProvider.FirebaseClient.User == null)
-				{	
+				{
 					await Task.Run(async () => { await ServicesProvider.FirebaseClient.Authorize(); });
 
 					if (!UIHelper.IsActivityVisible(this))
@@ -133,7 +133,7 @@ namespace Hotel.Droid.Activities
 				else
 				{
 					_ = Task.Run(async () =>
-					{							
+					{
 						await RequestService(actionData);
 					});
 				}
@@ -150,7 +150,7 @@ namespace Hotel.Droid.Activities
 
 			this.serviceRequestModel = BasicServiceRequestModelsFactory.NewServiceRequest(appCenterInstallId, reservationCode, int.Parse(roomNumber), userIdentifier, actionData);
 
-			this.firebaseServiceRequestTask = new FirebaseServiceRequestsPostTask(this, this.serviceRequestModel,this.ServiceRequestCollectionName, this.ServiceType);
+			this.firebaseServiceRequestTask = new FirebaseServiceRequestsPostTask(this, this.serviceRequestModel, this.ServiceRequestCollectionName, this.ServiceType);
 			this.firebaseServiceRequestTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
@@ -584,19 +584,20 @@ namespace Hotel.Droid.Activities
 		{
 			try
 			{
-				string url = Urls.GetBasicServiceStatusUpdateUrl(Utils.GetServiceType(serviceName), serviceKey, ((int)newStatus).ToString());
+				using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler()))
+				{
+					string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+					httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
 
-				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+					string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+					httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
 
-				string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
-				httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+					string url = Urls.GetBasicServiceStatusUpdateUrl(Utils.GetServiceType(serviceName), serviceKey, ((int)newStatus).ToString());
 
-				string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
-				httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
+					HttpResponseMessage response = await httpClient.GetAsync(url);
 
-				HttpResponseMessage response = await httpClient.GetAsync(url);
-
-				return response.IsSuccessStatusCode;
+					return response.IsSuccessStatusCode;
+				}
 			}
 			catch (Exception ex)
 			{
@@ -609,19 +610,20 @@ namespace Hotel.Droid.Activities
 		{
 			try
 			{
-				string url = Urls.GetBasicServiceStatusUpdateUrl(Utils.GetServiceType(serviceName), serviceKey, ((int)newStatus).ToString());
-
 				Task.Run(async () =>
 				{
-					HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+					using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler()))
+					{
+						string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+						httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
 
-					string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
-					httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+						string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+						httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
 
-					string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
-					httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
+						string url = Urls.GetBasicServiceStatusUpdateUrl(Utils.GetServiceType(serviceName), serviceKey, ((int)newStatus).ToString());
 
-					await httpClient.GetAsync(url);
+						await httpClient.GetAsync(url);
+					}
 				});
 			}
 			catch (Exception ex)
@@ -639,7 +641,7 @@ namespace Hotel.Droid.Activities
 			private string serviceRequestType;
 			private bool isRealTime;
 
-			public FirebaseServiceRequestsPostTask(BasicServicesActivity activity, BasicServiceRequest model,string serviceCollectionName, string serviceType)
+			public FirebaseServiceRequestsPostTask(BasicServicesActivity activity, BasicServiceRequest model, string serviceCollectionName, string serviceType)
 			{
 				this.weekActivity = new WeakReference<BasicServicesActivity>(activity);
 				this.serviceRequestModel = model;
@@ -649,22 +651,22 @@ namespace Hotel.Droid.Activities
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
+				HotelHttpClient httpClient = null;
 				try
 				{
 					//Check if the Service mode is real time 
-					Func<Task> getisRealTime = async () =>
+					Func<Task> GetisRealTime = async () =>
 					{
-						using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler()))
-						{
-							string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
-							httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+						httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 
-							HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetIsRealTimeServiceUrl(this.serviceRequestType));
-							this.isRealTime = bool.Parse(await resultsResponse.Content.ReadAsStringAsync());
-						}
+						string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+						httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+
+						HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetIsRealTimeServiceUrl(this.serviceRequestType));
+						this.isRealTime = bool.Parse(await resultsResponse.Content.ReadAsStringAsync());
 					};
 
-					getisRealTime().Wait();
+					GetisRealTime().Wait();
 
 					this.serviceRequestModel.Status = this.isRealTime ? Enums.BasicServiceRequestsStatus.Received : Enums.BasicServiceRequestsStatus.Keep;
 
@@ -682,6 +684,10 @@ namespace Hotel.Droid.Activities
 				{
 					Crashes.TrackError(ex);
 					return null;
+				}
+				finally
+				{
+					httpClient?.Dispose();
 				}
 			}
 
@@ -746,30 +752,28 @@ namespace Hotel.Droid.Activities
 
 			protected override Object DoInBackground(params Object[] @params)
 			{
+				HotelHttpClient httpClient = null;
 				try
 				{
-					HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 
-					Func<Task> addTokensToHeader = async () =>
+					Func<Task> SendNotification = async () =>
 					{
 						string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
 						httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+
+						await httpClient.GetAsync(Urls.GetSendBasicServiceRequestNotificationToPartnerUrl(this.serviceType, this.key));
 					};
 
-					addTokensToHeader().Wait();
-
-					Task<HttpResponseMessage> sendBasicServiceRequestNotificationToPartner = httpClient.GetAsync(Urls.GetSendBasicServiceRequestNotificationToPartnerUrl(this.serviceType, this.key));
-
-					Func<Task> sendNotification = async () =>
-					{
-						await sendBasicServiceRequestNotificationToPartner;
-					};
-
-					sendNotification();
+					SendNotification().Wait();
 				}
 				catch (Exception ex)
 				{
 					Crashes.TrackError(ex);
+				}
+				finally
+				{
+					httpClient?.Dispose();
 				}
 				return null;
 			}
