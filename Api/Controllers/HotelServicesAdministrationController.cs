@@ -1,4 +1,6 @@
-﻿using Api.Interfaces;
+﻿using Api.Filters;
+using Api.Interfaces;
+using Framework.Common;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System;
@@ -18,8 +20,7 @@ namespace Api.Controllers
 
 		[HttpGet]
 		[Route("ServicesMonitor")]
-		//[Authorize(Enums.Role.PartnersAdministrator)]
-		//TODO: Add the line above!
+		[Authorize(Enums.Role.PartnersAdministrator)]
 		public IActionResult ServicesMonitor()
 		{
 			return View();
@@ -27,8 +28,7 @@ namespace Api.Controllers
 
 		[HttpGet]
 		[Route("GetFirebaseCustomToken")]
-		//[Authorize(Enums.Role.PartnersAdministrator)]
-		//TODO: Add the line above!
+		[Authorize(Enums.Role.PartnersAdministrator)]
 		public async Task<IActionResult> GetFirebaseCustomToken()
 		{
 			try
