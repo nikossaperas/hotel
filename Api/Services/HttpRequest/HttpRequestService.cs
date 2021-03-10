@@ -70,7 +70,8 @@ namespace Api.Services.HttpRequest
 					this.Logger.LogError($"Get failed - invalid Status Code - Result Status Code:{resultsResponse.StatusCode}");
 				}	
 				
-				operationResult = await resultsResponse.Content.ReadAsStringAsync();
+				//Strange bug - using await sometimes fails-sometimes works - using Result to get the string content
+				operationResult = resultsResponse.Content.ReadAsStringAsync().Result;
 
 			}, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
 			{
