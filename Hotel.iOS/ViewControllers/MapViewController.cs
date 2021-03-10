@@ -29,12 +29,8 @@ namespace Hotel.iOS
         {
             base.ViewWillAppear(animated);
 
-            this.NavigationController.NavigationBar.Hidden = false;
-            if (this.NavigationController.NavigationBar.TopItem != null)
-            {
-                this.NavigationController.NavigationBar.TopItem.Title = "Selections on Map";
-            }
-
+            this.NavigationController.NavigationBar.Hidden = true;
+           
             BindSubscriptions();
         }
 

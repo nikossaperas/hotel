@@ -32,11 +32,11 @@ namespace Hotel.iOS
         {
             base.ViewWillAppear(animated);
 
-            this.NavigationController.NavigationBar.Hidden = false;
-            if (this.NavigationController.NavigationBar.TopItem != null)
-            {
-                this.NavigationController.NavigationBar.TopItem.Title = "Events";
-            }
+            this.NavigationController.NavigationBar.Hidden = true;
+            //if (this.NavigationController.NavigationBar.TopItem != null)
+            //{
+            //    this.NavigationController.NavigationBar.TopItem.Title = "Events";
+            //}
 
             BindSubscriptions();
             InitEventsFlow();

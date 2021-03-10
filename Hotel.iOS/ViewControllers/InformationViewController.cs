@@ -75,12 +75,8 @@ namespace Hotel.iOS
 		{
 			base.ViewWillAppear(animated);
 
-			this.NavigationController.NavigationBar.Hidden = false;			
-			if (this.NavigationController.NavigationBar.TopItem != null)
-			{
-				this.NavigationController.NavigationBar.TopItem.Title = "Information";				
-			}
-
+			this.NavigationController.NavigationBar.Hidden = true;			
+			
 			BindSubscriptions();
 		}
 
