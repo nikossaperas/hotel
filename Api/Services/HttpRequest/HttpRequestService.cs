@@ -3,6 +3,7 @@ using Api.Interfaces;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using System;
+using System.IO;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
@@ -71,7 +72,11 @@ namespace Api.Services.HttpRequest
 				}	
 				
 				//Strange bug - using await sometimes fails-sometimes works - using Result to get the string content
-				operationResult = resultsResponse.Content.ReadAsStringAsync().Result;
+				//operationResult = resultsResponse.Content.ReadAsStringAsync().Result;
+
+				var stream = resultsResponse.Content.ReadAsStreamAsync().Result;
+				StreamReader reader = new StreamReader(stream);
+				operationResult = reader.ReadToEnd();
 
 			}, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
 			{
