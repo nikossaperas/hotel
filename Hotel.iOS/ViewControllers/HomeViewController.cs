@@ -31,7 +31,7 @@ namespace Hotel.iOS
         public override void ViewWillAppear(bool animated)
         {
             base.ViewWillAppear(animated);
-            this.NavigationController.NavigationBar.Hidden = true;
+            this.NavigationController.NavigationBar.Hidden = true; 
             BindSubscriptions();
         }
 
@@ -118,6 +118,11 @@ namespace Hotel.iOS
 
         private void Initialize()
         {
+
+            //This was added so that the table view slips down the status bar
+            float statusBarHeight = (float)UIApplication.SharedApplication.StatusBarFrame.Height;
+            this.StatusBarHeightConstraint.Constant = -statusBarHeight;
+
             this.ContactButton.ImageEdgeInsets = new UIEdgeInsets(11, 11, 11, 11);
 
             var parallaxHeader = new ParallaxHeader(UIImage.FromBundle("Welcome"), new RectangleF(0, 0, UIHelpers.GetStandardImageWidth(), UIHelpers.GetStandardImageHeight()));
@@ -197,7 +202,13 @@ namespace Hotel.iOS
 
             public override void Scrolled(UIScrollView scrollView)
             {
-                float scrollOffset = (float)scrollView.ContentOffset.Y;
+                if (this.tableHeaderImageView == null)
+                    return;
+
+                //This value was added so that the table view slips down the status bar
+                float statusBarHeight = (float)UIApplication.SharedApplication.StatusBarFrame.Height;
+
+                float scrollOffset = (float)scrollView.ContentOffset.Y + statusBarHeight;
                 var headerImageFrame = this.tableHeaderImageView.Frame;
 
                 if (scrollOffset < 0)
