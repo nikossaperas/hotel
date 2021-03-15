@@ -2,6 +2,7 @@
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="17701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES" initialViewController="228">
     <device id="retina5_9" orientation="portrait" appearance="light"/>
     <dependencies>
+        <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17703"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="collection view cell content view" minToolsVersion="11.0"/>
@@ -356,7 +357,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" bounces="NO" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" sectionFooterHeight="1" translatesAutoresizingMaskIntoConstraints="NO" id="7CL-F7-05F">
-                                <rect key="frame" x="0.0" y="88" width="375" height="641"/>
+                                <rect key="frame" x="0.0" y="0.0" width="375" height="729"/>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <color key="sectionIndexBackgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <prototypes>
@@ -655,7 +656,7 @@
                             <constraint firstItem="uyH-AM-fHt" firstAttribute="centerX" secondItem="16108" secondAttribute="centerX" id="8GP-8q-WdC"/>
                             <constraint firstItem="7CL-F7-05F" firstAttribute="width" secondItem="16108" secondAttribute="width" id="CPO-fw-ITK"/>
                             <constraint firstItem="uyH-AM-fHt" firstAttribute="bottom" secondItem="16105" secondAttribute="top" constant="-11" id="M1E-Kq-sOS"/>
-                            <constraint firstItem="7CL-F7-05F" firstAttribute="top" secondItem="16104" secondAttribute="bottom" id="MEd-IJ-2wt"/>
+                            <constraint firstItem="7CL-F7-05F" firstAttribute="top" secondItem="16108" secondAttribute="top" identifier="StatusBarHeightConstraint" id="MEd-IJ-2wt"/>
                             <constraint firstItem="7CL-F7-05F" firstAttribute="centerX" secondItem="16108" secondAttribute="centerX" id="OYO-tW-LjR"/>
                             <constraint firstItem="7CL-F7-05F" firstAttribute="bottom" secondItem="16105" secondAttribute="top" id="t4U-Kr-MAx"/>
                         </constraints>
@@ -664,6 +665,7 @@
                     <connections>
                         <outlet property="ContactButton" destination="uyH-AM-fHt" id="name-outlet-uyH-AM-fHt"/>
                         <outlet property="HomeViewTableView" destination="7CL-F7-05F" id="name-outlet-7CL-F7-05F"/>
+                        <outlet property="StatusBarHeightConstraint" destination="MEd-IJ-2wt" id="al2-99-iq0"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="16109" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -5104,48 +5106,48 @@
     </scenes>
     <resources>
         <image name="Account" width="25" height="25"/>
-        <image name="AirCondition" width="409.60000610351562" height="409.60000610351562"/>
-        <image name="Amenities" width="409.60000610351562" height="409.60000610351562"/>
+        <image name="AirCondition" width="410" height="410"/>
+        <image name="Amenities" width="410" height="410"/>
         <image name="Back" width="308" height="308"/>
-        <image name="Baggage" width="409.60000610351562" height="409.60000610351562"/>
-        <image name="BreakfastInBed" width="409.60000610351562" height="409.60000610351562"/>
+        <image name="Baggage" width="410" height="410"/>
+        <image name="BreakfastInBed" width="410" height="410"/>
         <image name="Calendar" width="32" height="32"/>
         <image name="ChargeTheRoom" width="640" height="640"/>
-        <image name="Coctail" width="409.60000610351562" height="409.60000610351562"/>
-        <image name="Contact" width="409.635498046875" height="409.635498046875"/>
-        <image name="CreditCard" width="409.60000610351562" height="409.60000610351562"/>
-        <image name="DoNotDisturb" width="409.60000610351562" height="409.60000610351562"/>
-        <image name="EarlyCheckIn" width="409.60000610351562" height="409.60000610351562"/>
-        <image name="Email" width="409.60000610351562" height="409.60000610351562"/>
-        <image name="Floral" width="384.0535888671875" height="144.02009582519531"/>
+        <image name="Coctail" width="410" height="410"/>
+        <image name="Contact" width="410" height="410"/>
+        <image name="CreditCard" width="410" height="410"/>
+        <image name="DoNotDisturb" width="410" height="410"/>
+        <image name="EarlyCheckIn" width="410" height="410"/>
+        <image name="Email" width="410" height="410"/>
+        <image name="Floral" width="384" height="144"/>
         <image name="FloralL" width="280" height="280"/>
         <image name="FloralR" width="280" height="280"/>
-        <image name="HotelShop" width="409.60000610351562" height="409.60000610351562"/>
+        <image name="HotelShop" width="410" height="410"/>
         <image name="House" width="25" height="25"/>
         <image name="Info" width="32" height="32"/>
         <image name="Island" width="25" height="25"/>
-        <image name="LateCheckOut" width="409.60000610351562" height="409.60000610351562"/>
-        <image name="LeftArrow" width="192.80000305175781" height="192.80000305175781"/>
-        <image name="Logout" width="409.635498046875" height="409.635498046875"/>
+        <image name="LateCheckOut" width="410" height="410"/>
+        <image name="LeftArrow" width="193" height="193"/>
+        <image name="Logout" width="410" height="410"/>
         <image name="Map" width="32" height="32"/>
-        <image name="MealRequest" width="409.60000610351562" height="409.60000610351562"/>
+        <image name="MealRequest" width="410" height="410"/>
         <image name="Minus" width="512" height="512"/>
-        <image name="Museums" width="556.66668701171875" height="335.66668701171875"/>
-        <image name="Navigation" width="409.60000610351562" height="409.60000610351562"/>
-        <image name="Phone" width="371.9473876953125" height="371.9473876953125"/>
+        <image name="Museums" width="556.66668701171875" height="335.66665649414062"/>
+        <image name="Navigation" width="410" height="410"/>
+        <image name="Phone" width="372" height="372"/>
         <image name="Plus" width="512" height="512"/>
-        <image name="QRCode" width="409.60000610351562" height="409.60000610351562"/>
+        <image name="QRCode" width="410" height="410"/>
         <image name="Restaurants" width="556.66668701171875" height="359"/>
-        <image name="RightArrow" width="192.80000305175781" height="192.80000305175781"/>
-        <image name="Search" width="409.60000610351562" height="409.60000610351562"/>
+        <image name="RightArrow" width="193" height="193"/>
+        <image name="Search" width="410" height="410"/>
         <image name="Services" width="25" height="25"/>
-        <image name="Share" width="409.60000610351562" height="409.60000610351562"/>
-        <image name="Souvenirs" width="556.66668701171875" height="372.66668701171875"/>
-        <image name="SplashLogo" width="409.635498046875" height="409.635498046875"/>
-        <image name="Sunbed" width="409.60000610351562" height="409.60000610351562"/>
+        <image name="Share" width="410" height="410"/>
+        <image name="Souvenirs" width="556.66668701171875" height="372.66665649414062"/>
+        <image name="SplashLogo" width="410" height="410"/>
+        <image name="Sunbed" width="410" height="410"/>
         <image name="ThingsToDo" width="32" height="32"/>
-        <image name="TransferRequest" width="409.60000610351562" height="409.60000610351562"/>
-        <image name="Transportation" width="556.66668701171875" height="371.33331298828125"/>
+        <image name="TransferRequest" width="410" height="410"/>
+        <image name="Transportation" width="556.66668701171875" height="371.33334350585938"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
