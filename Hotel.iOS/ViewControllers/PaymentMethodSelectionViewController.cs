@@ -152,7 +152,7 @@ namespace Hotel.iOS
             if (!(targetViewController is TransferInProgressViewController transferInProgressViewController))
                 return;
 
-            transferInProgressViewController.CurrentTransferInProgressKey = this.RequestKey;
+            transferInProgressViewController.CurrentTransferRequestKey = this.RequestKey;
 
             var activeViewControllers = (servicesUiNavigationController as UINavigationController)?.ViewControllers?.ToList();
             if (activeViewControllers == null)

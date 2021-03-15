@@ -29,7 +29,7 @@ namespace Hotel.iOS
 		public string RequestType { get; set; }
 		public string FirebaseUserToken { get; set; }
 		public string ClosePaymentAfterResponse { get; set; }
-
+		
 		private DatabaseQuery FirebaseGetRequestsQuery { get; set; }
 
 		private DatabaseReference FirebaseStatusDatabaseReference { get; set; }
@@ -379,7 +379,6 @@ namespace Hotel.iOS
 						HandleMealRequestItemResponse(MealRequestModelsFactory.FromSnapshot(snapshot));
 					}
 				});
-
 			}
 		}
 
@@ -484,9 +483,9 @@ namespace Hotel.iOS
 			if (currentStatus == Enums.TransferRequestStatus.Accepted)
 			{
 				//Subscribe to Firebase to listen for updates on the Transfer Request				
-				if (this.FirebaseStatusDatabaseReference != null && this.FirebaseStatusObserver != null)
+				if (this.FirebaseStatusObserver != null)
 				{
-					this.FirebaseStatusDatabaseReference.RemoveObserver((nuint)this.FirebaseStatusObserver);
+					this.FirebaseStatusDatabaseReference?.RemoveObserver((nuint)this.FirebaseStatusObserver);
 				}
 
 				this.FirebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>()).GetChild(transferRequest.Key).GetChild("Status");
@@ -654,8 +653,7 @@ namespace Hotel.iOS
 					//Remove the payment view controller from the stack
 					(UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
 
-					//TODO:ON FUTURE RELEASE REMOVE THIS!!
-					//GoToTransferInProgressViewController();
+					GoToTransferInProgressViewController();
 				}
 			}
 		}
@@ -672,7 +670,7 @@ namespace Hotel.iOS
 			if (!(targetViewController is TransferInProgressViewController transferInProgressViewController))
 				return;
 
-			transferInProgressViewController.CurrentTransferInProgressKey = this.RequestKey;
+			transferInProgressViewController.CurrentTransferRequestKey = this.RequestKey;
 
 			(servicesUiNavigationController as UINavigationController)?.PushViewController(transferInProgressViewController, true);
 		}

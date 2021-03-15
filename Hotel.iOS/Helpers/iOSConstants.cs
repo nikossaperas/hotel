@@ -12,7 +12,7 @@
         public static string PleaseVerifyYourReservationFirst = "Please verify your reservation first";
         public static string VerifiedReservation = "You have verified your reservation for room number {0}.You can now use our services";
         public static string VerifiedReservationRequired = "If you have made a reservation please fill in your reservation code,or scan the QR code provided to you.This is a required process if you want to use our services.";
-        public static string TransferRequestInProgressFound = "You have a pending transfer request";
+        public static string TransferRequestInProgressFound = "You can view your in progress trasnfer requests on your services";
         public static string PleaseTryAgain = "Please try again";
         public static string PaymentFailed = "Payment Failed";
         public static string YouWillBeNotifiedForYourUpcomingMealRequest = "You will be notified for your upcoming meal request";
@@ -20,7 +20,7 @@
         public static string YouWillBeNotifiedForYourUpcomingRequest = "will notify you about your request.";
         public static string YourDriverWillStartDrivingShortly = "Your driver will start driving shortly...";
         public static string YouHaveATransferRequestInProgress = "You have a pending transfer request-please go to transfer request menu";
-        public static string NoTransferRequestInProgressFound = "No In Progress Transfer Request Found!";
+        public static string NoTransferRequestInProgressFound = "No in progress transfer request Found!";
         public static string DisabledLocationPermissions = "You have disabled location permissions for Imperial Hotel - Please enable location permissions from deveice settings";
         public static string TransferRequest = "Transfer Request";
         public static string PassedServicesDates = "Services are provided between check in and check out dates.";

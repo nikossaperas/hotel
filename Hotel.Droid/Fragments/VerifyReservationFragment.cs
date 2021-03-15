@@ -258,15 +258,15 @@ namespace Hotel.Droid.Fragments
 					if (validReservation && !hasReservationExpired)
 					{
 						string roomNumber = await SecureStorage.GetAsync("RoomNumber");
-						
+
 						MainThread.BeginInvokeOnMainThread(() =>
 						{
 							//Verify that the Fragment is not destroyed after getting the response  
 							if (!this.IsAdded) return;
 
 							logOutButton.Visibility = ViewStates.Visible;
-							
-							explanatoryTextView.Text = String.Format(this.Activity.GetString(Resource.String.verify_reservation_already_verified),roomNumber);
+
+							explanatoryTextView.Text = String.Format(this.Activity.GetString(Resource.String.verify_reservation_already_verified), roomNumber);
 							verifyReservationCardView.Visibility = ViewStates.Gone;
 							partnerCardView.Visibility = ViewStates.Gone;
 
@@ -368,6 +368,7 @@ namespace Hotel.Droid.Fragments
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
+				HotelHttpClient httpClient = null;
 				try
 				{
 					Func<Task> ValidReservationCode = async () =>
@@ -376,10 +377,9 @@ namespace Hotel.Droid.Fragments
 						if (verifyReservationFragment == null)
 							return;
 
-						HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-						Task<HttpResponseMessage> getValidReservationCode = httpClient.GetAsync(Urls.GetVerifyReservationUrl(this.reservationCode, this.installationId));
-
-						HttpResponseMessage resultsResponse = await getValidReservationCode;
+						httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+						
+						HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetVerifyReservationUrl(this.reservationCode, this.installationId));;
 						string jsonResponse = await resultsResponse.Content.ReadAsStringAsync();
 						if (!string.IsNullOrEmpty(jsonResponse))
 						{
@@ -429,6 +429,10 @@ namespace Hotel.Droid.Fragments
 					this.weakVerifyReservationFragment.TryGetTarget(out VerifyReservationFragment verifyReservationFragment);
 					this.message = verifyReservationFragment?.Activity?.GetString(Resource.String.general_error);
 				}
+				finally
+				{
+					httpClient?.Dispose();
+				}
 
 				this.validReservationCodeResult = this.authorizationModel != null;
 
@@ -459,6 +463,7 @@ namespace Hotel.Droid.Fragments
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
+				HotelHttpClient httpClient = null;
 				try
 				{
 					Func<Task> verifyPartner = async () =>
@@ -467,9 +472,9 @@ namespace Hotel.Droid.Fragments
 						if (verifyReservationFragment == null)
 							return;
 
-						HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-						Task<HttpResponseMessage> getVerifyPartner = httpClient.GetAsync(Urls.GetVerifyPartnerUrl(this.partnerCode, this.installationId));
-						HttpResponseMessage resultsResponse = await getVerifyPartner;
+						httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+						
+						HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetVerifyPartnerUrl(this.partnerCode, this.installationId));;
 
 						string jsonResponse = await resultsResponse.Content.ReadAsStringAsync();
 						if (!string.IsNullOrEmpty(jsonResponse))
@@ -509,6 +514,10 @@ namespace Hotel.Droid.Fragments
 					Crashes.TrackError(ex, messagesDictionary);
 					this.weakVerifyReservationFragment.TryGetTarget(out VerifyReservationFragment verifyReservationFragment);
 					this.message = verifyReservationFragment?.Activity?.GetString(Resource.String.general_error);
+				}
+				finally
+				{
+					httpClient?.Dispose();
 				}
 
 				return null;

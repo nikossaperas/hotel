@@ -109,7 +109,7 @@ namespace Hotel.Droid.Activities
 
 			this.basicServiceRequestsProgress = this.FindViewById<ProgressBar>(Resource.Id.basic_service_requests_monitor_progress);
 			this.noItemsTextView = this.FindViewById<TextView>(Resource.Id.basic_service_requests_monitor_no_items_text);
-			
+
 			this.DetailsFab.SetOnClickListener(new DetailsFabClickListener(this));
 			this.DetailsFab.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor() });
 
@@ -314,7 +314,7 @@ namespace Hotel.Droid.Activities
 					int oldItemIndex = basicServiceRequestsMonitorAdapter.GetModel().IndexOf(oldItem);
 					if (oldItemIndex != -1)
 					{
-						basicServiceRequestsMonitorAdapter.UpdateModelItem(oldItemIndex,updatedItem);
+						basicServiceRequestsMonitorAdapter.UpdateModelItem(oldItemIndex, updatedItem);
 						basicServiceRequestsMonitorAdapter.NotifyItemChanged(oldItemIndex);
 					}
 				}
@@ -335,7 +335,7 @@ namespace Hotel.Droid.Activities
 							}
 							else if (updatedItem.Status == Enums.BasicServiceRequestsStatus.Keep)
 							{
-								basicServiceRequestsMonitorAdapter.UpdateModelItem(oldItemIndex,updatedItem);
+								basicServiceRequestsMonitorAdapter.UpdateModelItem(oldItemIndex, updatedItem);
 								basicServiceRequestsMonitorAdapter.NotifyItemChanged(oldItemIndex);
 							}
 						}
@@ -639,37 +639,36 @@ namespace Hotel.Droid.Activities
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
-				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-
-				Func<Task> addTokensToHeader = async () =>
-				{
-					string serverApiToken = await SecureStorage.GetAsync("ServerAPIToken");
-					httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverApiToken);
-
-					string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
-					httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
-				};
-
-				addTokensToHeader().Wait();
-
-				string installationId = HotelApplication.Instance.InstallationId;
-
-				Task<HttpResponseMessage> updateStatusTask = httpClient.GetAsync(Urls.GetBasicServiceStatusUpdateUrl(Utils.GetServiceType(Utils.GetCollectionName(this._serviceName)), this._updateItemkey, ((int)this._newStatus).ToString(), installationId));
-
-				Func<Task> updateStatus = async () =>
-				{
-					HttpResponseMessage response = await updateStatusTask;
-					this._resultResponse = response.IsSuccessStatusCode;
-				};
-
+				HotelHttpClient httpClient = null;
 				try
 				{
-					updateStatus().Wait();
+					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+
+					Func<Task> UpdateStatus = async () =>
+					{
+						string serverApiToken = await SecureStorage.GetAsync("ServerAPIToken");
+						httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverApiToken);
+
+						string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+						httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
+
+						string installationId = HotelApplication.Instance.InstallationId;
+
+						HttpResponseMessage response = await  httpClient.GetAsync(Urls.GetBasicServiceStatusUpdateUrl(Utils.GetServiceType(Utils.GetCollectionName(this._serviceName)), this._updateItemkey, ((int)this._newStatus).ToString(), installationId));;
+						this._resultResponse = response.IsSuccessStatusCode;
+					};
+
+					UpdateStatus().Wait();
 				}
 				catch (Exception ex)
 				{
 					Crashes.TrackError(ex);
 				}
+				finally
+				{
+					httpClient?.Dispose();
+				}
+
 				return null;
 			}
 

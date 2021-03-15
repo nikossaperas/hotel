@@ -836,6 +836,12 @@
     <ImageAsset Include="Assets.xcassets\CreditCard.imageset\CreditCard.pdf">
       <Visible>false</Visible>
     </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Share.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Share.imageset\Share-1.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -980,6 +986,7 @@
     <Folder Include="Factories\" />
     <Folder Include="Assets.xcassets\ChargeTheRoom.imageset\" />
     <Folder Include="Assets.xcassets\CreditCard.imageset\" />
+    <Folder Include="Assets.xcassets\Share.imageset\" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup />

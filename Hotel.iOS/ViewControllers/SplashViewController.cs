@@ -94,8 +94,6 @@ namespace Hotel.iOS
 
                     string reservationCode = Clipboard.HasText ? await Clipboard.GetTextAsync() : string.Empty;
 
-                    Analytics.TrackEvent("Reservation Code from install referrer-->"+reservationCode);
-
                     if (string.IsNullOrEmpty(reservationCode))
                         return;
 
@@ -120,9 +118,10 @@ namespace Hotel.iOS
                         {
                             await ServicesProvider.FirebaseClient.Authorize();
                             ServicesProvider.ServicesClient.StartServices();
+
+                            await Clipboard.SetTextAsync(string.Empty);
                         });
                     }
-
                 });
             }
             catch (Exception ex)

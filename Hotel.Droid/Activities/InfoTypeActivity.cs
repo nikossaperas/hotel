@@ -81,7 +81,7 @@ namespace Hotel.Droid.Activities
 			if (this.itemDecoration != null)
 				this.InfosItemsRecycler.RemoveItemDecoration(this.itemDecoration);
 
-			int recyclerItemSpace = (int) (Resources?.GetDimension(Resource.Dimension.recycler_items_space) ?? default(int));
+			int recyclerItemSpace = (int)(Resources?.GetDimension(Resource.Dimension.recycler_items_space) ?? default(int));
 			this.itemDecoration = new MarginItemDecoration(recyclerItemSpace);
 			this.InfosItemsRecycler.AddItemDecoration(itemDecoration);
 
@@ -173,18 +173,18 @@ namespace Hotel.Droid.Activities
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
-				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-				Task<HttpResponseMessage> getModelsTask = httpClient.GetAsync(Urls.GetInfosUrl(this.infoOptionType));
-
-				Func<Task> getModels = async () =>
-				{
-					HttpResponseMessage resultsresponse = await getModelsTask;
-					this.infos = Newtonsoft.Json.JsonConvert.DeserializeObject<List<InformationItem>>(resultsresponse.Content.ReadAsStringAsync().Result);
-				};
-
+				HotelHttpClient httpClient = null;
 				try
 				{
-					getModels().Wait();
+					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+					
+					Func<Task> GetModels = async () =>
+					{
+						HttpResponseMessage resultsresponse = await httpClient.GetAsync(Urls.GetInfosUrl(this.infoOptionType));
+						this.infos = Newtonsoft.Json.JsonConvert.DeserializeObject<List<InformationItem>>(resultsresponse.Content.ReadAsStringAsync().Result);
+					};
+
+					GetModels().Wait();
 				}
 				catch (Exception ex)
 				{
@@ -202,6 +202,10 @@ namespace Hotel.Droid.Activities
 							this.Message = infoActivity.GetString(Resource.String.general_error);
 						}
 					}
+				}
+				finally
+				{
+					httpClient?.Dispose();
 				}
 				return null;
 			}
@@ -229,7 +233,7 @@ namespace Hotel.Droid.Activities
 				itemsInfoRecycler.TryGetTarget(out RecyclerView recycler);
 				infoTypeActivity.TryGetTarget(out InfoTypeActivity activity);
 
-				if (recycler != null && activity != null && v.Tag!=null)
+				if (recycler != null && activity != null && v.Tag != null)
 				{
 					if (int.TryParse(v.Tag.ToString(), out int itemPosition))
 					{
@@ -276,7 +280,7 @@ namespace Hotel.Droid.Activities
 			{
 				itemsInfoRecycler.TryGetTarget(out RecyclerView recycler);
 
-				if (recycler != null && v.Tag!=null)
+				if (recycler != null && v.Tag != null)
 				{
 					if (int.TryParse(v.Tag.ToString(), out int itemPosition))
 					{

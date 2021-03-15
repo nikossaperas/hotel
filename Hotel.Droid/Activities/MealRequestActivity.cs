@@ -564,18 +564,18 @@ namespace Hotel.Droid.Activities
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
-				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-				Task<HttpResponseMessage> getModelsTask = httpClient.GetAsync(Urls.GetMealMenuUrl());
-
-				Func<Task> getMealMenuModel = async () =>
-				{
-					HttpResponseMessage resultsresponse = await getModelsTask;
-					this.mealMenuModel = JsonConvert.DeserializeObject<MealMenu>(resultsresponse.Content.ReadAsStringAsync().Result);
-				};
-
+				HotelHttpClient httpClient = null;
 				try
 				{
-					getMealMenuModel().Wait();
+					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+					
+					Func<Task> GetMealMenuModel = async () =>
+					{
+						HttpResponseMessage resultsresponse = await httpClient.GetAsync(Urls.GetMealMenuUrl());
+						this.mealMenuModel = JsonConvert.DeserializeObject<MealMenu>(resultsresponse.Content.ReadAsStringAsync().Result);
+					};
+
+					GetMealMenuModel().Wait();
 				}
 				catch (Exception ex)
 				{
@@ -594,6 +594,11 @@ namespace Hotel.Droid.Activities
 						}
 					}
 				}
+				finally
+				{
+					httpClient?.Dispose();
+				}
+
 				return null;
 			}
 

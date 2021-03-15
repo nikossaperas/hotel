@@ -42,7 +42,7 @@ namespace Hotel.Droid.Fragments
 
 		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
 		{
-			return inflater.Inflate(Resource.Layout.fragment_ilianthoshouses, container, false);
+			return inflater.Inflate(Resource.Layout.fragment_home, container, false);
 		}
 
 		public void Init()
@@ -64,7 +64,7 @@ namespace Hotel.Droid.Fragments
 			this.directionsTextView = this.View.FindViewById<TextView>(Resource.Id.main_single_item_directions);
 			this.fullMapImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.main_single_item_full_map_imageView);
 			this.gotoMapImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.main_single_item_goto_map_imageView);
-			this.gotoContactFab = this.View.FindViewById<FloatingActionButton>(Resource.Id.fragment_ilianthos_houses_go_to_contact_fab);
+			this.gotoContactFab = this.View.FindViewById<FloatingActionButton>(Resource.Id.fragment_home_go_to_contact_fab);
 
 			if (this.image == null || this.scrollView == null ||
 				this.welcomeTextView == null || this.directionsTextView == null ||

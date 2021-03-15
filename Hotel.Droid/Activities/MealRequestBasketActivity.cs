@@ -444,7 +444,7 @@ namespace Hotel.Droid.Activities
 				//Update the status of the meal request to canceled
 				if (!string.IsNullOrEmpty(this.MealRequest?.Key))
 				{
-					UpdateServiceStatus(this.MealRequest.Key,Enums.MealRequestStatus.UserCanceled);
+					UpdateServiceStatus(this.MealRequest.Key, Enums.MealRequestStatus.UserCanceled);
 				}
 
 				this.MealRequestNoPartnerResponseElapsedTime = default(int);
@@ -465,7 +465,7 @@ namespace Hotel.Droid.Activities
 		private void HandleMealRequestStatusChange(string status, string key)
 		{
 			MealRequest mealRequestModel = MealRequestModelsFactory.FromFirebaseObject(status, key);
-			
+
 			MealRequest.Status = mealRequestModel.Status;
 
 			if (mealRequestModel.Status == Enums.MealRequestStatus.Received)
@@ -520,7 +520,7 @@ namespace Hotel.Droid.Activities
 			//Update the status of the service request to canceled
 			if (!string.IsNullOrEmpty(this.MealRequest?.Key))
 			{
-				UpdateServiceStatus(this.MealRequest.Key,Enums.MealRequestStatus.UserCanceled);
+				UpdateServiceStatus(this.MealRequest.Key, Enums.MealRequestStatus.UserCanceled);
 			}
 		}
 
@@ -528,19 +528,20 @@ namespace Hotel.Droid.Activities
 		{
 			try
 			{
-				string url = Urls.GetMealRequestStatusUpdateUrl(serviceKey, ((int)newStatus).ToString());
-
 				Task.Run(async () =>
 				{
-					HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+					using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler()))
+					{
+						string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+						httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
 
-					string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
-					httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+						string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+						httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
 
-					string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
-					httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
+						string url = Urls.GetMealRequestStatusUpdateUrl(serviceKey, ((int)newStatus).ToString());
 
-					await httpClient.GetAsync(url);
+						await httpClient.GetAsync(url);
+					}
 				});
 			}
 			catch (Exception ex)
@@ -548,7 +549,7 @@ namespace Hotel.Droid.Activities
 				Crashes.TrackError(ex);
 			}
 		}
-		
+
 		private class GetMealMenuTask : AsyncTask
 		{
 			private WeakReference<MealRequestBasketActivity> weakActivity;
@@ -562,18 +563,18 @@ namespace Hotel.Droid.Activities
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
-				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-				Task<HttpResponseMessage> getModelsTask = httpClient.GetAsync(Urls.GetMealMenuUrl());
-
-				Func<Task> getMealMenuModel = async () =>
-				{
-					HttpResponseMessage resultsResponse = await getModelsTask;
-					this.mealMenuModel = JsonConvert.DeserializeObject<MealMenu>(resultsResponse.Content.ReadAsStringAsync().Result);
-				};
-
+				HotelHttpClient httpClient = null;
 				try
 				{
-					getMealMenuModel().Wait();
+					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+					
+					Func<Task> GetMealMenuModel = async () =>
+					{
+						HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetMealMenuUrl());
+						this.mealMenuModel = JsonConvert.DeserializeObject<MealMenu>(resultsResponse.Content.ReadAsStringAsync().Result);
+					};
+
+					GetMealMenuModel().Wait();
 				}
 				catch (Exception ex)
 				{
@@ -591,6 +592,10 @@ namespace Hotel.Droid.Activities
 							this.message = activity.GetString(Resource.String.general_error);
 						}
 					}
+				}
+				finally
+				{
+					httpClient?.Dispose();
 				}
 				return null;
 			}
@@ -613,24 +618,28 @@ namespace Hotel.Droid.Activities
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
-				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-
-				Func<Task> addTokensToHeader = async () =>
+				HotelHttpClient httpClient = null;
+				try
 				{
-					string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
-					httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
-				};
+					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 
-				addTokensToHeader().Wait();
+					Func<Task> SendNotification = async () =>
+					{
+						string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+						httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+						await httpClient.GetAsync(Urls.GetSendMealRequestNotificationToPartnerUrl(this.key));
+					};
 
-				Task<HttpResponseMessage> sendTransferRequestNotificationToPartner = httpClient.GetAsync(Urls.GetSendMealRequestNotificationToPartnerUrl(this.key));
-
-				Func<Task> SendNotification = async () =>
+					SendNotification().Wait();
+				}
+				catch (Exception ex)
 				{
-					await sendTransferRequestNotificationToPartner;
-				};
-
-				SendNotification();
+					Crashes.TrackError(ex);
+				}
+				finally
+				{
+					httpClient?.Dispose();
+				}
 
 				return null;
 			}
@@ -668,7 +677,7 @@ namespace Hotel.Droid.Activities
 					};
 
 					GetReservationCode().Wait();
-					
+
 					haspMapModel.Put("RoomNumber", int.Parse(roomNumber));
 					haspMapModel.Put("ReservationCode", reservationCode);
 

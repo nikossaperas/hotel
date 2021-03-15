@@ -69,7 +69,7 @@ namespace Hotel.Droid.Activities
 			titleBarTextView.Text = GetString(Resource.String.PaymentMethod);
 			this.SupportActionBar.CustomView = titleBarView;
 		}
-		
+
 		public void Init()
 		{
 			this.ChargeTheRoomButton = this.FindViewById<Button>(Resource.Id.paymentmethod_chargetheroom_button);
@@ -159,7 +159,7 @@ namespace Hotel.Droid.Activities
 					Intent paymentActivityIntent = new Intent(Application.Context, typeof(StripePaymentActivity));
 					paymentActivityIntent.PutExtra("RequestKey", this.RequestKey);
 					paymentActivityIntent.PutExtra("RequestType", this.RequestType);
-					
+
 					StartActivity(paymentActivityIntent);
 
 					Finish();
@@ -278,18 +278,19 @@ namespace Hotel.Droid.Activities
 		{
 			try
 			{
-				string url = Urls.GetChargeTheRoomUrl(serviceType, serviceKey);
+				using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler()))
+				{
+					string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+					httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
 
-				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+					string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+					httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
 
-				string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
-				httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+					string url = Urls.GetChargeTheRoomUrl(serviceType, serviceKey);
 
-				string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
-				httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
-
-				HttpResponseMessage response = await httpClient.GetAsync(url);
-				return response.IsSuccessStatusCode;
+					HttpResponseMessage response = await httpClient.GetAsync(url);
+					return response.IsSuccessStatusCode;
+				}
 			}
 			catch (Exception ex)
 			{

@@ -107,9 +107,9 @@ namespace Hotel.Droid.Activities
 			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
 			if (titleBarTextView != null)
 			{
-				string titleString = this.comingFromEvent ? GetString(Resource.String.Event): GetString(Resource.String.Notification);
+				string titleString = this.comingFromEvent ? GetString(Resource.String.Event) : GetString(Resource.String.Notification);
 				titleBarTextView.TextFormatted = UIHelper.GetSpannableWithFontForString(this, titleString);
-			}	
+			}
 		}
 
 		protected override void OnSaveInstanceState(Bundle outState)
@@ -212,18 +212,18 @@ namespace Hotel.Droid.Activities
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
-				HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-				Task<HttpResponseMessage> getModelsTask = httpClient.GetAsync(Urls.GetEventUrl(this.notificationId.ToString()));
-
-				Func<Task> getModels = async () =>
-				{
-					HttpResponseMessage resultsResponse = await getModelsTask;
-					this.EventItem =  Newtonsoft.Json.JsonConvert.DeserializeObject<EventItem>(resultsResponse.Content.ReadAsStringAsync().Result);;
-				};
-
+				HotelHttpClient httpClient = null;
 				try
 				{
-					getModels().Wait();
+					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+
+					Func<Task> GetModels = async () =>
+					{
+						HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetEventUrl(this.notificationId.ToString()));
+						this.EventItem = Newtonsoft.Json.JsonConvert.DeserializeObject<EventItem>(resultsResponse.Content.ReadAsStringAsync().Result); ;
+					};
+
+					GetModels().Wait();
 				}
 				catch (Exception ex)
 				{
@@ -242,6 +242,11 @@ namespace Hotel.Droid.Activities
 						}
 					}
 				}
+				finally
+				{
+					httpClient?.Dispose();
+				}
+
 				return null;
 			}
 
