@@ -2650,7 +2650,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" bounces="NO" showsHorizontalScrollIndicator="NO" bouncesZoom="NO" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" sectionFooterHeight="1" translatesAutoresizingMaskIntoConstraints="NO" id="flO-Rt-fHP">
-                                <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
+                                <rect key="frame" x="0.0" y="0.0" width="375" height="778"/>
                                 <color key="backgroundColor" red="0.99995630979537997" green="0.99902325868606601" blue="0.96872073411941495" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="ThingsToDoItemUITableViewCell" id="nXw-Em-U6c" customClass="ThingsToDoItemUITableViewCell">
@@ -2761,12 +2761,13 @@
                         <color key="backgroundColor" red="0.99995630979537997" green="0.99902325868606601" blue="0.96872073411941495" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
                             <constraint firstItem="flO-Rt-fHP" firstAttribute="centerX" secondItem="31406" secondAttribute="centerX" id="DJx-60-QmY"/>
-                            <constraint firstItem="flO-Rt-fHP" firstAttribute="centerY" secondItem="31406" secondAttribute="centerY" id="GkR-gV-6ba"/>
-                            <constraint firstItem="flO-Rt-fHP" firstAttribute="height" secondItem="31406" secondAttribute="height" id="X5E-e6-gz0"/>
+                            <constraint firstItem="flO-Rt-fHP" firstAttribute="bottom" secondItem="31403" secondAttribute="top" id="Ite-qo-Tdk"/>
                             <constraint firstItem="flO-Rt-fHP" firstAttribute="width" secondItem="31406" secondAttribute="width" id="XOG-tK-0uV"/>
+                            <constraint firstItem="flO-Rt-fHP" firstAttribute="top" secondItem="31406" secondAttribute="top" identifier="StatusBarTopConstraint" id="znr-71-CV5"/>
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="StatusBarTopConstraint" destination="znr-71-CV5" id="f3j-3b-C1K"/>
                         <outlet property="ThingsToDoItemUITableView" destination="flO-Rt-fHP" id="name-outlet-flO-Rt-fHP"/>
                     </connections>
                 </viewController>
