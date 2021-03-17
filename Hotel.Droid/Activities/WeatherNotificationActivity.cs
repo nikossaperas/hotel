@@ -18,6 +18,7 @@ using Microcharts;
 using Microcharts.Droid;
 using SkiaSharp;
 using Framework.Common;
+using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.Droid.Activities
 {
@@ -153,8 +154,16 @@ namespace Hotel.Droid.Activities
 			};
 
 			if (Resources != null)
-			{	
-				chartView.SetBackgroundColor(Color.ParseColor(Resources.GetString(GetColor(Resource.Color.colorBackground))));
+			{
+				try
+				{
+				  Color backgroundColorHex = Color.ParseColor("#"+(GetColor(Resource.Color.colorBackground)).ToString("X"));
+				  chartView.SetBackgroundColor(backgroundColorHex);
+				}
+				catch(Exception ex)
+				{
+					Crashes.TrackError(ex);
+				}				
 			}
 
 			//https://github.com/dotnet-ad/Microcharts/issues/2
