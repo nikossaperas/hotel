@@ -154,9 +154,13 @@ namespace Api
 					IInformationService informationService = this.AutofacContainer.Resolve<IInformationService>();
 					informationService.Start();
 
-					//Initialize Meal Menu
+					//Initialize Meal Menu Service
 					IMealMenuService mealMenuService = this.AutofacContainer.Resolve<IMealMenuService>();
 					await mealMenuService.Start();
+
+					//Initialize Breakfast Menu Service
+					IBreakfastMenuService breakfastMenuService = this.AutofacContainer.Resolve<IBreakfastMenuService>();
+					await breakfastMenuService.Start();
 
 					//Initialize Identity Service
 					IIdentityService identityService = this.AutofacContainer.Resolve<IIdentityService>();

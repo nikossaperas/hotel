@@ -26,6 +26,7 @@ using Framework.Models;
 using Framework.Models.Administration.ReceptionResponse;
 using Framework.Models.Stripe;
 using Api.Helpers.Concurrency;
+using Api.Services.BreakfastMenu;
 
 namespace Api
 {
@@ -36,6 +37,7 @@ namespace Api
 			builder.RegisterType<QuartzScheduleService>().As<IQuartzScheduleService>().SingleInstance();
 			builder.RegisterType<FileService>().As<IFileService>().SingleInstance();
 			builder.RegisterType<MealMenuCache>().As<IInMemoryCache<MealMenu>>().SingleInstance();
+			builder.RegisterType<BreakfastMenuCache>().As<IInMemoryCache<BreakfastMenu>>().SingleInstance();			
 			builder.RegisterType<InformationItemsCache>().As<IInMemoryCache<List<InformationItem>>>().SingleInstance();
 			builder.RegisterType<FirebaseAuthService>().As<IFirebaseAuthService>().SingleInstance();
 			builder.RegisterType<KeyGenerator>().As<IKeyGenerator>().SingleInstance();
@@ -63,6 +65,7 @@ namespace Api
 			builder.RegisterType<InformationService>().As<IInformationService>().InstancePerLifetimeScope();
 			builder.RegisterType<StripeService>().As<IStripeService>().InstancePerLifetimeScope();
 			builder.RegisterType<MealMenuService>().As<IMealMenuService>().InstancePerLifetimeScope();
+			builder.RegisterType<BreakfastMenuService>().As<IBreakfastMenuService>().InstancePerLifetimeScope();
 			builder.RegisterType<HotelServices>().As<IHotelServices>().InstancePerLifetimeScope();
 			builder.RegisterType<IdentityService>().As<IIdentityService>().InstancePerLifetimeScope();
 		}
