@@ -405,4 +405,7 @@
   <string name="WillBeNotifiedForYourKeepRequest">will notify you about your request.</string>
   <string name="PaymentMethod">Payment Method</string>
   <string name="EnablePushNotifications">Please Enable notifications for {0} application to be notified for the response of your request.</string>
+  <string name="BreakfastRequest">Breakfast Request</string>
+  <string name="BreakfastRequestGettingMenu">Getting today\'s breakfast menu</string>
+  <string name="BreakfastRequestMenuUpdated">Breakfast menu has just been updated!</string>
 </resources>

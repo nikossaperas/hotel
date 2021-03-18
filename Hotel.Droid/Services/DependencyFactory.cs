@@ -10,21 +10,22 @@ namespace Hotel.Droid.Services
 
 		public static void Initialize(Context context)
 		{
-			if (_container == null) 
-			{ 
+			if (_container == null)
+			{
 				var builder = new ContainerBuilder();
 
-				builder.Register(c=>new ImagesKeysHolder()).As<IImagesKeysHolder>().SingleInstance(); 
-				builder.Register(c=>new AndroidServicesClient()).As<IAndroidServicesClient>().SingleInstance(); 
-				builder.Register(c=> new FirebaseClient(context)).As<IFirebaseClient>().SingleInstance(); 
-				builder.Register(c=>new MealRequestBasket()).As<IMealRequestBasket>().SingleInstance();
+				builder.Register(c => new ImagesKeysHolder()).As<IImagesKeysHolder>().SingleInstance();
+				builder.Register(c => new AndroidServicesClient()).As<IAndroidServicesClient>().SingleInstance();
+				builder.Register(c => new FirebaseClient(context)).As<IFirebaseClient>().SingleInstance();
+				builder.Register(c => new MealRequestBasket()).As<IMealRequestBasket>().SingleInstance();
+				builder.Register(c => new BreakfastRequestBasket()).As<IBreakfastRequestBasket>().SingleInstance();
 				builder.Register(c => new Account()).As<IAccount>().SingleInstance();
 				builder.Register(c => new GooglePlayInstallReferrerService(context)).As<IGooglePlayInstallReferrerService>().SingleInstance();
 
-				_container = builder.Build(); 
+				_container = builder.Build();
 			}
 		}
-	
+
 		public static T Resolve<T>()
 		{
 			T ret = default(T);

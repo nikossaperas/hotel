@@ -1,0 +1,97 @@
+﻿using Framework.Models;
+using Hotel.Droid.Interfaces;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reactive.Linq;
+using System.Reactive.Subjects;
+
+namespace Hotel.Droid.Services
+{
+	public class BreakfastRequestBasket : IBreakfastRequestBasket
+    {
+        private List<BreakfastMenuItemFlatModel> BreakfastMenu { get; set; }
+
+        private string MenuVersion { get; set; }
+
+        private Dictionary<string, BreakfastMenuItemFlatModel> Basket { get; set; }
+
+        private Subject<bool> basketSubject;
+        private IObservable<bool> basketObservable;
+
+        public BreakfastRequestBasket()
+        {
+            this.Basket = new Dictionary<string, BreakfastMenuItemFlatModel>();
+            this.basketSubject = new Subject<bool>();
+            this.basketObservable = this.basketSubject.AsObservable();
+        }
+
+        public void SetMenuModel(List<BreakfastMenuItemFlatModel> menu, string version)
+        {
+            this.BreakfastMenu = menu;
+            this.MenuVersion = version;
+        }
+
+        public void UpdateBasketItemsFromLatestMenu()
+        {
+            foreach (BreakfastMenuItemFlatModel basketItem in this.Basket.Values)
+            {
+                BreakfastMenuItemFlatModel latestBreakfastMenuItem = this.BreakfastMenu.FirstOrDefault(menuItem => menuItem.Id == basketItem.Id);
+                basketItem.IsAvailable = latestBreakfastMenuItem != null && latestBreakfastMenuItem.IsAvailable;
+                if (latestBreakfastMenuItem != null)
+                {
+                    basketItem.Price = latestBreakfastMenuItem.Price;
+                }
+            }
+        }
+
+        public int GetBasketCount()
+        {
+            return this.Basket.Values.Where(basketItem => basketItem.IsAvailable).Sum(basketItem => basketItem.Quantity);
+        }
+
+        public List<BreakfastMenuItemFlatModel> GetBasketItems()
+        {
+            return this.Basket.Values.ToList();
+        }
+
+        public void BasketChanged()
+        {
+            this.basketSubject.OnNext(true);
+        }
+
+        public IObservable<bool> GetObservable()
+        {
+            return this.basketObservable;
+        }
+
+        public void AddItemToBasket(BreakfastMenuItemFlatModel model)
+        {
+            if (this.Basket.ContainsKey(model.Id))
+            {
+                this.Basket[model.Id].Quantity += model.Quantity;
+                if (!string.IsNullOrEmpty(model.Notes))
+                {
+                    this.Basket[model.Id].Notes += "," + model.Notes;
+                }
+            }
+            else
+            {
+                this.Basket.Add(model.Id, model);
+            }
+        }
+
+        public void RemoveItemFromBasket(string modelId)
+        {
+            if (this.Basket.ContainsKey(modelId))
+            {
+                this.Basket.Remove(modelId);
+            }
+        }
+
+        public void ClearBasket()
+        {
+            this.Basket.Clear();
+        }
+    }
+}

@@ -28,7 +28,6 @@ using Hotel.Droid.Helpers;
 using Framework.Common;
 using Framework.Helpers;
 using Hotel.Droid.Services;
-using Java.Interop;
 using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.Droid.Activities

@@ -117,10 +117,9 @@ namespace Hotel.Droid.Fragments
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (obj) =>
 				{
-					Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(BreakfastInBedActivity));
-					this.StartActivity(breakfastInBedActivityIntent);
+					Intent breakfastRequestActivityIntent = new Intent(Application.Context, typeof(BreakfastRequestActivity));
+					this.StartActivity(breakfastRequestActivityIntent);
 				});
-
 
 			wineClickObservable = wineClickObservable ?? Observable.FromEventPattern(
 					handler => wineImageView.Click += handler,
@@ -133,7 +132,7 @@ namespace Hotel.Droid.Fragments
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (obj) =>
 				{
-					Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(BreakfastInBedActivity));
+					Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(ServiceNotImplementedActivity));
 					this.StartActivity(breakfastInBedActivityIntent);
 				});
 
@@ -148,7 +147,7 @@ namespace Hotel.Droid.Fragments
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (obj) =>
 				{
-					Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(BreakfastInBedActivity));
+					Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(ServiceNotImplementedActivity));
 					this.StartActivity(breakfastInBedActivityIntent);
 				});
 
@@ -205,7 +204,7 @@ namespace Hotel.Droid.Fragments
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (obj) =>
 				{
-					Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(BreakfastInBedActivity));
+					Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(ServiceNotImplementedActivity));
 					this.StartActivity(breakfastInBedActivityIntent);
 				});
 
@@ -221,7 +220,7 @@ namespace Hotel.Droid.Fragments
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (obj) =>
 				{
-					Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(BreakfastInBedActivity));
+					Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(ServiceNotImplementedActivity));
 					this.StartActivity(breakfastInBedActivityIntent);
 				});
 

@@ -10,6 +10,8 @@ namespace Hotel.Droid.Services
 
         public static IMealRequestBasket MealRequestBasket => DependencyFactory.Resolve<IMealRequestBasket>();
 
+        public static IBreakfastRequestBasket BreakfastRequestBasket => DependencyFactory.Resolve<IBreakfastRequestBasket>();
+
         public static IImagesKeysHolder ImageKeysHolder => DependencyFactory.Resolve<IImagesKeysHolder>();
 
         public static IAccount Account => DependencyFactory.Resolve<IAccount>();

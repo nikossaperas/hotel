@@ -72,7 +72,8 @@ namespace Hotel.Droid.Adapters
                     itemHolder.TextViewMealItemShortDescription.Text = modelItem.ShortDescription;
                     itemHolder.TextViewMealItemPrice.Text = modelItem.Price + " €";
                     itemHolder.ConstraintItemWrapper.Tag = modelItem.Id;
-                    itemHolder.CreateSubscriptions();
+                    itemHolder.SetClickListener(this.ItemClickListener);
+                    itemHolder.BindSubscriptions();
 
                     if (modelItem.IsAvailable)
                     {
@@ -105,7 +106,7 @@ namespace Hotel.Droid.Adapters
                 case Resource.Layout.holder_meal_request_item:
                     {
                         View itemView = LayoutInflater.From(parent.Context)?.Inflate(viewType, parent, false);
-                        return new MealRequestItemViewHolder(itemView, this.ItemClickListener);
+                        return new MealRequestItemViewHolder(itemView);
                     }
                 default:
                     {
@@ -116,7 +117,7 @@ namespace Hotel.Droid.Adapters
 
         public override void OnViewRecycled(Java.Lang.Object holder)
         {
-            (holder as MealRequestItemViewHolder)?.DisposeSubscriptions();
+            (holder as BreakfastRequestCategoryItemViewHolder)?.DisposeSubscriptions();
             base.OnViewRecycled(holder);
         }
 

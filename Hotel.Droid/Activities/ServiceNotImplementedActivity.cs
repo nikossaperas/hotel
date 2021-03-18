@@ -6,7 +6,7 @@ using Android.Views;
 namespace Hotel.Droid.Activities
 {
 	[Activity(ParentActivity = typeof(MainActivity), WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
-	public class BreakfastInBedActivity: AbstractActivity
+	public class ServiceNotImplementedActivity: AbstractActivity
 	{
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
