@@ -41,6 +41,7 @@ namespace Hotel.Droid.Activities
 		private GetBreakfastMenuTask getMenuTask;
 		private ConstraintLayout goToBasketButtonWrapper;
 		private TextView goToBasketBadgeTextView;
+		private MarginItemDecoration itemDecoration;
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -81,6 +82,12 @@ namespace Hotel.Droid.Activities
 				this.txtMessage == null || this.goToBasketButton == null || this.goToBasketButtonWrapper == null ||
 				this.goToBasketBadgeTextView == null)
 				return;
+
+			if (this.itemDecoration != null)
+				this.breakfastRequestCategoriesRecycler.RemoveItemDecoration(this.itemDecoration);
+
+			this.itemDecoration = new MarginItemDecoration((int)Resources.GetDimension(Resource.Dimension.recycler_items_space));
+			this.breakfastRequestCategoriesRecycler.AddItemDecoration(itemDecoration);
 
 			if (this.breakfastRequestCategoriesRecycler.GetLayoutManager() == null)
 			{
