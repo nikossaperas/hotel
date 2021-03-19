@@ -32,6 +32,16 @@ namespace Hotel.Droid.Services
             this.MenuVersion = version;
         }
 
+        public bool IsValidMenu(string version)
+		{
+			return this.BreakfastMenu!=null && this.MenuVersion == version;
+		}
+
+        public List<BreakfastMenuItemFlatModel> GetBreakfastMenu()
+		{
+            return this.BreakfastMenu;
+		}
+
         public void UpdateBasketItemsFromLatestMenu()
         {
             foreach (BreakfastMenuItemFlatModel basketItem in this.Basket.Values)
@@ -93,5 +103,10 @@ namespace Hotel.Droid.Services
         {
             this.Basket.Clear();
         }
-    }
+
+		public string GetBreakfastMenuVersion()
+		{
+			return this.MenuVersion;
+		}
+	}
 }
