@@ -50,14 +50,68 @@ namespace Hotel.Droid.Adapters
 		}
 
 		public override int ItemCount => BreakfastCategoriesModels.Count;
-				
+
 		public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
 		{
 			if (holder is BreakfastRequestCategoryItemViewHolder itemHolder)
 			{
 				BreakfastMenuItemFlatModel modelItem = this.BreakfastCategoriesModels[position];
 				itemHolder.CategoryTitleTextView.Text = modelItem.Title;
-				//TODO: Here!! Set the category image
+				
+				switch (modelItem.Title.Replace(" ","").Trim())
+				{
+					case nameof(BreakfastMenuCategory.Beverages):
+						{
+							itemHolder.Image.SetImageResource(Resource.Drawable.Beverages);
+							break;
+						}
+					case nameof(BreakfastMenuCategory.ColdCuts):
+						{
+							itemHolder.Image.SetImageResource(Resource.Drawable.Cold_Cuts);
+							break;
+						}
+					case nameof(BreakfastMenuCategory.Dairy):
+						{
+							itemHolder.Image.SetImageResource(Resource.Drawable.Dairy);
+							break;
+						}
+					case nameof(BreakfastMenuCategory.Eggs):
+						{
+							itemHolder.Image.SetImageResource(Resource.Drawable.Eggs);
+							break;
+						}
+					case nameof(BreakfastMenuCategory.Fruits):
+						{
+							itemHolder.Image.SetImageResource(Resource.Drawable.Fruits);
+							break;
+						}
+					case nameof(BreakfastMenuCategory.Pastries):
+						{
+							itemHolder.Image.SetImageResource(Resource.Drawable.Pastries);
+							break;
+						}
+					case nameof(BreakfastMenuCategory.Savory):
+						{
+							itemHolder.Image.SetImageResource(Resource.Drawable.Savory);
+							break;
+						}
+					case nameof(BreakfastMenuCategory.Serials):
+						{
+							itemHolder.Image.SetImageResource(Resource.Drawable.Serials);
+							break;
+						}
+					case nameof(BreakfastMenuCategory.Spreads):
+						{
+							itemHolder.Image.SetImageResource(Resource.Drawable.Spreads);
+							break;
+						}
+					case nameof(BreakfastMenuCategory.Sweets):
+						{
+							itemHolder.Image.SetImageResource(Resource.Drawable.Sweets);
+							break;
+						}
+				}
+
 				itemHolder.SetClickListener(this.ItemClickListener);
 				itemHolder.BindSubscriptions();
 			}

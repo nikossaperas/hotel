@@ -91,7 +91,7 @@ namespace Hotel.Droid.Activities
 
 			if (this.breakfastRequestCategoriesRecycler.GetAdapter() == null)
 			{
-				this.breakfastRequestCategoriesRecycler.SetAdapter(new BreakfastRequestCategoriesAdapter(new List<BreakfastMenuItemFlatModel>() { new BreakfastMenuItemFlatModel() }, "InitNoVersion", new BreakfastRequestItemClickListener(this)));
+				this.breakfastRequestCategoriesRecycler.SetAdapter(new BreakfastRequestCategoriesAdapter(new List<BreakfastMenuItemFlatModel>() { }, "InitNoVersion", new BreakfastRequestItemClickListener(this)));
 				this.breakfastRequestCategoriesRecycler.SmoothScrollToPosition(0);
 				this.breakfastRequestCategoriesRecycler.Tag = string.Empty;
 
