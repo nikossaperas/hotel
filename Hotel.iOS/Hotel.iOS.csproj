@@ -372,6 +372,14 @@
     </Compile>
     <BundleResource Include="Resources\requested_service_accepted.json" />
     <BundleResource Include="Resources\requested_service_declined.json" />
+    <Compile Include="ViewControllers\BreakfastRequestViewController.cs" />
+    <Compile Include="ViewControllers\BreakfastRequestViewController.designer.cs">
+      <DependentUpon>BreakfastRequestViewController.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TableCells\BreakfastRequestCategoryItemTableViewCell.cs" />
+    <Compile Include="TableCells\BreakfastRequestCategoryItemTableViewCell.designer.cs">
+      <DependentUpon>BreakfastRequestCategoryItemTableViewCell.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">
