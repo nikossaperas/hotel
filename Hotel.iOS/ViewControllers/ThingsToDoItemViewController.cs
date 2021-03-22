@@ -26,21 +26,15 @@ namespace Hotel.iOS
 
         private void Initialize()
         {
-            var mainController = (UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController as MainController;
-
-            var safeAreaHeight = UIApplication.SharedApplication.KeyWindow.SafeAreaInsets.Top;
-
-            var mykonosUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == iOSEnums.NavigationControllers.MykonosUINavigationController.ToString());
-
-            var navigationBarHeight = (mykonosUiNavigationController as UINavigationController)?.NavigationBar.Frame.Size.Height ?? 0;
-
-            var topHeight = navigationBarHeight + safeAreaHeight;
+            //This was added so that the table view slips down the status bar
+            float statusBarHeight = (float)UIApplication.SharedApplication.StatusBarFrame.Height;
+            StatusBarTopConstraint.Constant = -statusBarHeight;
 
             var parallaxHeader = new ParallaxHeader(null, new RectangleF(0, 0, UIHelpers.GetStandardImageWidth(), UIHelpers.GetStandardImageHeight()));
             parallaxHeader.Initialize(this.ThingsToDoItem.ToString());
 
             this.ThingsToDoItemUITableView.TableHeaderView = parallaxHeader;
-            this.ThingsToDoItemUITableView.Source = new ThingsToDoTableViewSource(this.ThingsToDoItem, topHeight);
+            this.ThingsToDoItemUITableView.Source = new ThingsToDoTableViewSource(this.ThingsToDoItem);
             this.ThingsToDoItemUITableView.AllowsSelection = false;
 
             this.ThingsToDoItemUITableView.ReloadData();
@@ -51,12 +45,10 @@ namespace Hotel.iOS
             private Enums.ThingsToDo ThingsToDoItem { get; set; }
             private UIImageView TableHeaderImageView { get; set; }
             private float OriginalTableHeaderHeight = UIHelpers.GetStandardImageHeight();
-            private float TopHeight { get; set; }
-
-            public ThingsToDoTableViewSource(Enums.ThingsToDo thingsToDoItem, nfloat topHeight)
+           
+            public ThingsToDoTableViewSource(Enums.ThingsToDo thingsToDoItem)
             {
-                this.ThingsToDoItem = thingsToDoItem;
-                this.TopHeight = (float)topHeight;
+                this.ThingsToDoItem = thingsToDoItem;               
             }
 
             public override void WillDisplay(UITableView tableView, UITableViewCell cell, NSIndexPath indexPath)
@@ -118,7 +110,10 @@ namespace Hotel.iOS
 
             public override void Scrolled(UIScrollView scrollView)
             {
-                float scrollOffset = (float)scrollView.ContentOffset.Y + this.TopHeight;
+                //This value was added so that the table view slips down the status bar
+                float statusBarHeight = (float)UIApplication.SharedApplication.StatusBarFrame.Height;
+
+                float scrollOffset = (float)scrollView.ContentOffset.Y + statusBarHeight;
                 var headerImageFrame = this.TableHeaderImageView.Frame;
 
                 if (scrollOffset < 0)
