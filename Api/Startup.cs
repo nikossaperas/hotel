@@ -159,7 +159,7 @@ namespace Api
 					await mealMenuService.Start();
 
 					//Initialize Breakfast Menu Service
-					IBreakfastMenuService breakfastMenuService = this.AutofacContainer.Resolve<IBreakfastMenuService>();
+					IBreakfastService breakfastMenuService = this.AutofacContainer.Resolve<IBreakfastService>();
 					await breakfastMenuService.Start();
 
 					//Initialize Identity Service

@@ -122,7 +122,7 @@ namespace Hotel.Droid.Fragments
 					////Room Services
 					CheckForRequestedServices<ACOnDemandRequest>(reservationCode);
 					CheckForRequestedServices<WineCoctailRequest>(reservationCode);
-					CheckForRequestedServices<BreakfastInBedRequest>(reservationCode);
+					CheckForRequestedServices<BreakfastRequest>(reservationCode);
 					CheckForRequestedServices<DoNotDisturbRequest>(reservationCode);
 					CheckForRequestedServices<MealRequest>(reservationCode);
 					CheckForRequestedServices<AmenitiesRequest>(reservationCode);

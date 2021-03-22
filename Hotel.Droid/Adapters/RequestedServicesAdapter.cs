@@ -185,7 +185,7 @@ namespace Hotel.Droid.Adapters
 						itemHolder.ButtonInProgress.Visibility = ViewStates.Gone;
 						break;
 					}
-				case BreakfastInBedRequest breakfastInBedRequest:
+				case BreakfastRequest breakfastInBedRequest:
 					{
 						itemHolder.TextViewTitle.Text = "Breakfast In Bed Request";
 						itemHolder.TextViewStatus.Text = "Status: " + breakfastInBedRequest.Status.GetDisplayText();

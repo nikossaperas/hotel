@@ -1,12 +1,14 @@
-﻿using System.Threading.Tasks;
+﻿using Framework.Models;
+using System.Threading.Tasks;
 
 namespace Api.Interfaces
 {
-	public interface IBreakfastMenuService
+	public interface IBreakfastService
 	{
 		Task Start();
 		Task Update(Framework.Models.BreakfastMenu model);
 		Framework.Models.BreakfastMenu GetBreakfastMenu();
 		Task AddBreakfastMenuItem(Framework.Models.BreakfastMenuItemModel mealMenuItem);
+		Task<string> SubmitBreakfastRequest(BreakfastRequest breakfastRequest);
 	}
 }

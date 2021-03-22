@@ -65,7 +65,7 @@ namespace Api
 			builder.RegisterType<InformationService>().As<IInformationService>().InstancePerLifetimeScope();
 			builder.RegisterType<StripeService>().As<IStripeService>().InstancePerLifetimeScope();
 			builder.RegisterType<MealMenuService>().As<IMealMenuService>().InstancePerLifetimeScope();
-			builder.RegisterType<BreakfastMenuService>().As<IBreakfastMenuService>().InstancePerLifetimeScope();
+			builder.RegisterType<BreakfastService>().As<IBreakfastService>().InstancePerLifetimeScope();
 			builder.RegisterType<HotelServices>().As<IHotelServices>().InstancePerLifetimeScope();
 			builder.RegisterType<IdentityService>().As<IIdentityService>().InstancePerLifetimeScope();
 		}

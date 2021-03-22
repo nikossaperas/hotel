@@ -129,7 +129,7 @@ namespace Hotel.iOS
                         //Room Services  
                         CheckForRequestedServices<ACOnDemandRequest>(reservationCode);
                         CheckForRequestedServices<WineCoctailRequest>(reservationCode);
-                        CheckForRequestedServices<BreakfastInBedRequest>(reservationCode);
+                        CheckForRequestedServices<BreakfastRequest>(reservationCode);
                         CheckForRequestedServices<DoNotDisturbRequest>(reservationCode);
                         CheckForRequestedServices<MealRequest>(reservationCode);
                         CheckForRequestedServices<AmenitiesRequest>(reservationCode);
@@ -303,11 +303,11 @@ namespace Hotel.iOS
 
                 serviceRequestModels.AddRange(typedBasicServiceRequests);
             }
-            else if (typeof(T) == typeof(BreakfastInBedRequest))
+            else if (typeof(T) == typeof(BreakfastRequest))
             {
                 var basicServiceRequests = BasicServiceRequestModelsFactory.FromFirebaseObjects(snapShot);
 
-                List<BreakfastInBedRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new BreakfastInBedRequest(r)).ToList();
+                List<BreakfastRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new BreakfastRequest(r)).ToList();
 
                 serviceRequestModels.AddRange(typedBasicServiceRequests);
             }

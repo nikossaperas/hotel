@@ -14,19 +14,29 @@ using Dapper;
 using Framework.Helpers;
 using Framework.Models;
 using Microsoft.AspNetCore.Hosting;
+using System.Threading;
 
 namespace Api.Services.BreakfastMenu
 {
-	public class BreakfastMenuService: IBreakfastMenuService
+	public class BreakfastService : IBreakfastService
 	{
 		private BreakfastMenuCache BreakfastMenuCache { get; set; }
-		private ILogger<BreakfastMenuService> Logger { get; set; }
+		private ILogger<BreakfastService> Logger { get; set; }
 		private IFirebaseRestClientService FirebaseRestClientService { get; set; }
 		private IKeyGenerator KeyGenerator { get; set; }
 		private IWebHostEnvironment WebHostEnvironment { get; set; }
 		private ApiConfiguration ApiConfiguration { get; set; }
+		//http://www.albahari.com/threading/part2.aspx#_ManualResetEvent
+		private static ManualResetEvent MenuUpdateOperation { get; set; }
 
-		public BreakfastMenuService(IWebHostEnvironment webHostEnvironment, IKeyGenerator keyGenerator, IInMemoryCache<Framework.Models.BreakfastMenu> breakfastMenuCache, ILogger<BreakfastMenuService> logger, IOptionsSnapshot<ApiConfiguration> apiConfiguration, IFirebaseRestClientService firebaseRestClientService)
+		static BreakfastService()
+		{
+			MenuUpdateOperation = new ManualResetEvent(true);
+			//Open the gate
+			MenuUpdateOperation.Set();
+		}
+
+		public BreakfastService(IWebHostEnvironment webHostEnvironment, IKeyGenerator keyGenerator, IInMemoryCache<Framework.Models.BreakfastMenu> breakfastMenuCache, ILogger<BreakfastService> logger, IOptionsSnapshot<ApiConfiguration> apiConfiguration, IFirebaseRestClientService firebaseRestClientService)
 		{
 			this.ApiConfiguration = apiConfiguration.Value;
 			this.FirebaseRestClientService = firebaseRestClientService;
@@ -40,6 +50,13 @@ namespace Api.Services.BreakfastMenu
 		{
 			try
 			{
+				//Wait in case other operation has closed the gate
+				MenuUpdateOperation.WaitOne();
+
+				//When the Gate is opened by any other operation
+				//Close the gate so that any thread calling WaitOne need to wait
+				MenuUpdateOperation.Reset();
+
 				Framework.Models.BreakfastMenu existingMenu = this.BreakfastMenuCache.Get();
 				int existingVersion = int.Parse(existingMenu.Version);
 				newBreakfastMenu.Version = (++existingVersion).ToString();
@@ -58,12 +75,24 @@ namespace Api.Services.BreakfastMenu
 				this.Logger.LogError(ex, ex.Message);
 				throw;
 			}
+			finally
+			{
+				//Re Open the gate
+				MenuUpdateOperation.Set();
+			}
 		}
 
 		public async Task AddBreakfastMenuItem(BreakfastMenuItemModel newMenuItem)
 		{
 			try
 			{
+				//Wait in case other operation has closed the gate
+				MenuUpdateOperation.WaitOne();
+
+				//When the Gate is opened by any other operation
+				//Close the gate so that any thread calling WaitOne need to wait
+				MenuUpdateOperation.Reset();
+
 				Framework.Models.BreakfastMenu existingMenu = this.BreakfastMenuCache.Get();
 				int existingVersion = int.Parse(existingMenu.Version);
 				BreakfastMenuCategoryModel existingMenuCategory = existingMenu.MenuCategories.FirstOrDefault(category => category.Id == newMenuItem.CategoryId);
@@ -96,6 +125,11 @@ namespace Api.Services.BreakfastMenu
 			{
 				this.Logger.LogError(ex, ex.Message);
 				throw;
+			}
+			finally
+			{
+				//Re Open the gate
+				MenuUpdateOperation.Set();
 			}
 		}
 
@@ -190,6 +224,25 @@ namespace Api.Services.BreakfastMenu
 			try
 			{
 				return this.BreakfastMenuCache.Get();
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+				throw;
+			}
+		}
+
+		public async Task<string> SubmitBreakfastRequest(BreakfastRequest breakfastRequest)
+		{
+			try
+			{
+				MenuUpdateOperation.WaitOne();
+
+				await Task.CompletedTask;
+
+				//TODO: POST BreakFastRequestToFirebase
+
+				return "NewBreakfastRequestKey";
 			}
 			catch (Exception ex)
 			{

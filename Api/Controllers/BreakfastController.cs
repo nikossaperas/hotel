@@ -9,11 +9,11 @@ using Framework.Common;
 
 namespace Api.Controllers
 {
-	public class BreakfastMenuController : ControllerBase
+	public class BreakfastController : ControllerBase
 	{
-		private IBreakfastMenuService BreakfastMenuService { get; set; }
+		private IBreakfastService BreakfastMenuService { get; set; }
 
-		public BreakfastMenuController(IBreakfastMenuService breakfastMenuService)
+		public BreakfastController(IBreakfastService breakfastMenuService)
 		{
 			this.BreakfastMenuService = breakfastMenuService;
 		}
@@ -64,5 +64,23 @@ namespace Api.Controllers
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
+
+		[HttpPost]
+		[Route("SubmitBreakfastRequest")]
+		[Authorize(new[] { Enums.Role.Chef, Enums.Role.PartnersAdministrator })]
+		public async Task<IActionResult> SubmitBreakfastRequest(BreakfastRequest breakfastRequest)
+		{
+			try
+			{
+				string newRequestKey = await this.BreakfastMenuService.SubmitBreakfastRequest(breakfastRequest);
+
+				return Ok(newRequestKey);
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+
 	}
 }

@@ -224,7 +224,7 @@ namespace Hotel.iOS
                        
                         break;
                     }
-                case BreakfastInBedRequest breakfastInBedRequest:
+                case BreakfastRequest breakfastInBedRequest:
                     {
                         this.RequestedServiceItemButton.SetImage(UIImage.FromBundle("BreakfastInBed"), forState: UIControlState.Normal);
                         this.RequestedServiceItemButton.TintColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB((float)27.0, (float)49.0, (float)71.0));
