@@ -26,7 +26,7 @@ using Framework.Models;
 using Framework.Models.Administration.ReceptionResponse;
 using Framework.Models.Stripe;
 using Api.Helpers.Concurrency;
-using Api.Services.BreakfastMenu;
+using Api.Services.Breakfast;
 
 namespace Api
 {
@@ -46,6 +46,8 @@ namespace Api
 			builder.RegisterType<StripeCache>().As<IInMemoryCache<PaymentRequest>>().SingleInstance();
 			builder.RegisterType<AggregateCriticalSection<string,ServiceRequestUpdate>>().As<IAggregateCriticalSection<string,ServiceRequestUpdate>>().SingleInstance();
 			builder.RegisterType<ThreadSafetyGuard<string, ServiceRequestUpdate>>().As<IThreadSafetyGuard<string, ServiceRequestUpdate>>().SingleInstance();
+			builder.RegisterType<AggregateCriticalSection<string,BreakfastMenuUpdate>>().As<IAggregateCriticalSection<string,BreakfastMenuUpdate>>().SingleInstance();
+			builder.RegisterType<ThreadSafetyGuard<string, BreakfastMenuUpdate>>().As<IThreadSafetyGuard<string, BreakfastMenuUpdate>>().SingleInstance();
 
 			builder.RegisterType<EventsService>().As<IEventsService>().InstancePerDependency();
 			builder.RegisterType<AzureNotificationsService>().As<IAzureNotificationsService>().InstancePerDependency();

@@ -9,6 +9,8 @@ namespace Api.Helpers.Concurrency
 		Task<IDisposable> Admit(TAggregateRootEntity request);
 
 		bool IsLocked(TKey key);
+
+		int WaitingThreads { get; }
 	}
 
 	public class ThreadSafetyGuard<TKey, TAggregateRootEntity> : IThreadSafetyGuard<TKey, TAggregateRootEntity> where TAggregateRootEntity : IThreadSafeRequest
@@ -29,5 +31,7 @@ namespace Api.Helpers.Concurrency
 		{
 			return _aggregateCriticalSection.IsLocked(key);
 		}
+
+		public int WaitingThreads { get { return _aggregateCriticalSection.WaitingThreads; } }
 	}
 }

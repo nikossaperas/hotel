@@ -15,8 +15,9 @@ using Framework.Helpers;
 using Framework.Models;
 using Microsoft.AspNetCore.Hosting;
 using System.Threading;
+using Api.Helpers.Concurrency;
 
-namespace Api.Services.BreakfastMenu
+namespace Api.Services.Breakfast
 {
 	public class BreakfastService : IBreakfastService
 	{
@@ -26,6 +27,7 @@ namespace Api.Services.BreakfastMenu
 		private IKeyGenerator KeyGenerator { get; set; }
 		private IWebHostEnvironment WebHostEnvironment { get; set; }
 		private ApiConfiguration ApiConfiguration { get; set; }
+		private IThreadSafetyGuard<string, BreakfastMenuUpdate> ThreadSafetyGuard { get; set; }
 		//http://www.albahari.com/threading/part2.aspx#_ManualResetEvent
 		private static ManualResetEvent MenuUpdateOperation { get; set; }
 
@@ -36,100 +38,101 @@ namespace Api.Services.BreakfastMenu
 			MenuUpdateOperation.Set();
 		}
 
-		public BreakfastService(IWebHostEnvironment webHostEnvironment, IKeyGenerator keyGenerator, IInMemoryCache<Framework.Models.BreakfastMenu> breakfastMenuCache, ILogger<BreakfastService> logger, IOptionsSnapshot<ApiConfiguration> apiConfiguration, IFirebaseRestClientService firebaseRestClientService)
+		public BreakfastService(IWebHostEnvironment webHostEnvironment, IKeyGenerator keyGenerator, IInMemoryCache<BreakfastMenu> breakfastMenuCache, IThreadSafetyGuard<string, BreakfastMenuUpdate> threadSafetyGuard, ILogger<BreakfastService> logger, IOptionsSnapshot<ApiConfiguration> apiConfiguration, IFirebaseRestClientService firebaseRestClientService)
 		{
 			this.ApiConfiguration = apiConfiguration.Value;
 			this.FirebaseRestClientService = firebaseRestClientService;
 			this.BreakfastMenuCache = (BreakfastMenuCache)breakfastMenuCache;
+			this.ThreadSafetyGuard = threadSafetyGuard;
 			this.WebHostEnvironment = webHostEnvironment;
 			this.Logger = logger;
 			this.KeyGenerator = keyGenerator;
 		}
 
-		public async Task Update(Framework.Models.BreakfastMenu newBreakfastMenu)
+		public async Task Update(BreakfastMenu newBreakfastMenu)
 		{
-			try
+			using IDisposable access = await this.ThreadSafetyGuard.Admit(new BreakfastMenuUpdate());
 			{
-				//Wait in case other operation has closed the gate
-				MenuUpdateOperation.WaitOne();
+				try
+				{					
+					//Close the gate so that any thread calling WaitOne need to wait
+					MenuUpdateOperation.Reset();
 
-				//When the Gate is opened by any other operation
-				//Close the gate so that any thread calling WaitOne need to wait
-				MenuUpdateOperation.Reset();
+					BreakfastMenu existingMenu = this.BreakfastMenuCache.Get();
+					int existingVersion = int.Parse(existingMenu.Version);
+					newBreakfastMenu.Version = (++existingVersion).ToString();
 
-				Framework.Models.BreakfastMenu existingMenu = this.BreakfastMenuCache.Get();
-				int existingVersion = int.Parse(existingMenu.Version);
-				newBreakfastMenu.Version = (++existingVersion).ToString();
+					await UpdateBreakfastMenuToDatabase(newBreakfastMenu);
 
-				await UpdateBreakfastMenuToDatabase(newBreakfastMenu);
+					_ = Task.Run(async () =>
+					{
+						await UpdateMenuVersionToFirebase(newBreakfastMenu);
+					});
 
-				_ = Task.Run(async () =>
+					this.BreakfastMenuCache.Set(newBreakfastMenu);
+				}
+				catch (Exception ex)
 				{
-					await UpdateMenuVersionToFirebase(newBreakfastMenu);
-				});
-
-				this.BreakfastMenuCache.Set(newBreakfastMenu);
-			}
-			catch (Exception ex)
-			{
-				this.Logger.LogError(ex, ex.Message);
-				throw;
-			}
-			finally
-			{
-				//Re Open the gate
-				MenuUpdateOperation.Set();
+					this.Logger.LogError(ex, ex.Message);
+					throw;
+				}
+				finally
+				{
+					//Re Open the gate if no more Breakfast Updates are waiting
+					if (!(this.ThreadSafetyGuard.WaitingThreads >= 1))
+						MenuUpdateOperation.Set();
+				}
 			}
 		}
 
 		public async Task AddBreakfastMenuItem(BreakfastMenuItemModel newMenuItem)
 		{
-			try
+			using IDisposable access = await this.ThreadSafetyGuard.Admit(new BreakfastMenuUpdate());
 			{
-				//Wait in case other operation has closed the gate
-				MenuUpdateOperation.WaitOne();
+				try
+				{					
+					//Close the gate so that any thread calling WaitOne need to wait
+					MenuUpdateOperation.Reset();
 
-				//When the Gate is opened by any other operation
-				//Close the gate so that any thread calling WaitOne need to wait
-				MenuUpdateOperation.Reset();
+					BreakfastMenu existingMenu = this.BreakfastMenuCache.Get();
+					int existingVersion = int.Parse(existingMenu.Version);
+					BreakfastMenuCategoryModel existingMenuCategory = existingMenu.MenuCategories.FirstOrDefault(category => category.Id == newMenuItem.CategoryId);
 
-				Framework.Models.BreakfastMenu existingMenu = this.BreakfastMenuCache.Get();
-				int existingVersion = int.Parse(existingMenu.Version);
-				BreakfastMenuCategoryModel existingMenuCategory = existingMenu.MenuCategories.FirstOrDefault(category => category.Id == newMenuItem.CategoryId);
+					if (existingMenuCategory == null)
+						throw new InvalidOperationException();
 
-				if (existingMenuCategory == null)
-					throw new InvalidOperationException();
+					string filename = this.KeyGenerator.GetUniqueId();
+					newMenuItem.Image = filename;
 
-				string filename = this.KeyGenerator.GetUniqueId();
-				newMenuItem.Image = filename;
+					existingMenuCategory.CategoryItems.Add(newMenuItem);
+					existingMenu.Version = (++existingVersion).ToString();
 
-				existingMenuCategory.CategoryItems.Add(newMenuItem);
-				existingMenu.Version = (++existingVersion).ToString();
+					BreakfastMenu newMenu = existingMenu;
 
-				Framework.Models.BreakfastMenu newMenu = existingMenu;
+					await SaveImageToDisk(filename, newMenuItem.PhotoEncodedString);
 
-				await SaveImageToDisk(filename, newMenuItem.PhotoEncodedString);
+					newMenuItem.PhotoEncodedString = string.Empty;
 
-				newMenuItem.PhotoEncodedString = string.Empty;
+					await UpdateBreakfastMenuToDatabase(newMenu);
 
-				await UpdateBreakfastMenuToDatabase(newMenu);
+					this.BreakfastMenuCache.Set(newMenu);
 
-				this.BreakfastMenuCache.Set(newMenu);
-
-				_ = Task.Run(async () =>
+					_ = Task.Run(async () =>
+					{
+						await UpdateMenuVersionToFirebase(newMenu);
+					});
+				}
+				catch (Exception ex)
 				{
-					await UpdateMenuVersionToFirebase(newMenu);
-				});
-			}
-			catch (Exception ex)
-			{
-				this.Logger.LogError(ex, ex.Message);
-				throw;
-			}
-			finally
-			{
-				//Re Open the gate
-				MenuUpdateOperation.Set();
+					this.Logger.LogError(ex, ex.Message);
+					throw;
+				}
+				finally
+				{
+					//Re Open the gate if no more Breakfast Updates are waiting
+					if (!(this.ThreadSafetyGuard.WaitingThreads >= 1))
+						MenuUpdateOperation.Set();
+				}
 			}
 		}
 
@@ -178,14 +181,14 @@ namespace Api.Services.BreakfastMenu
 			}
 		}
 
-		private async Task UpdateMenuVersionToFirebase(Framework.Models.BreakfastMenu newBreakfastMenu)
+		private async Task UpdateMenuVersionToFirebase(BreakfastMenu newBreakfastMenu)
 		{
 			string jsonPatch = "{" + $"\"Version\":{newBreakfastMenu.Version}" + "}";
 
 			await this.FirebaseRestClientService.UpdateCollectionItem(Utils.GetFirebaseBreakfastMenuVersionCollectionPath(), jsonPatch);
 		}
 
-		private async Task UpdateBreakfastMenuToDatabase(Framework.Models.BreakfastMenu model)
+		private async Task UpdateBreakfastMenuToDatabase(BreakfastMenu model)
 		{
 			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
 			{
@@ -200,9 +203,9 @@ namespace Api.Services.BreakfastMenu
 			}
 		}
 
-		private async Task<Framework.Models.BreakfastMenu> GetBreakfastMenuFromDataBase()
+		private async Task<BreakfastMenu> GetBreakfastMenuFromDataBase()
 		{
-			Framework.Models.BreakfastMenu breakfastMenu;
+			BreakfastMenu breakfastMenu;
 
 			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
 			{
@@ -219,7 +222,7 @@ namespace Api.Services.BreakfastMenu
 			return breakfastMenu;
 		}
 
-		public Framework.Models.BreakfastMenu GetBreakfastMenu()
+		public BreakfastMenu GetBreakfastMenu()
 		{
 			try
 			{
@@ -236,11 +239,19 @@ namespace Api.Services.BreakfastMenu
 		{
 			try
 			{
+				//Wait until any update operation on the menu completes
 				MenuUpdateOperation.WaitOne();
 
+				//TODO: POST BreakFastRequestToFirebase
 				await Task.CompletedTask;
 
-				//TODO: POST BreakFastRequestToFirebase
+				//What happens if after the post on firebase the menu is been updated?
+				//Soultion: Before returning the result check that the menu is not currently been updated
+				//if (this.ThreadSafetyGuard.IsLocked(BreakfastMenuUpdate.BreakfastMenuUpdateLockId))
+				//{
+					//TODO: Remove the previous Breakfast Request and reSubmit
+				//	await SubmitBreakfastRequest(breakfastRequest);
+				//}					
 
 				return "NewBreakfastRequestKey";
 			}
