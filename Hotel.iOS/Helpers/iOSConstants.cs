@@ -76,5 +76,8 @@
 
         public static string AroundMykonos7TitleHtml = "Tickets";
         public static string AroundMykonos7Html = @"There are many travel agencies you can choose from. Imperial Hotel proposes:";
-	}
+
+        public static string BreakfastRequestGettingMenu = "Getting today's breakfast menu";
+        public static string BreakfastRequestMenuUpdated = "Breakfast menu has just been updated!";
+    }
 }

@@ -78,7 +78,6 @@ namespace Framework.Models
             return result;
         }
 
-
         public List<BreakfastMenuItemFlatModel> GetCategories()
         {
             List<BreakfastMenuItemFlatModel> flatModels = new List<BreakfastMenuItemFlatModel>();

@@ -10,5 +10,6 @@ namespace Hotel.iOS.Helpers
         public static IAlertProvider AlertProvider => DependencyFactory.Resolve<IAlertProvider>();
         public static IServicesClient ServicesClient => DependencyFactory.Resolve<IServicesClient>();
         public static IMealRequestBasket MealRequestBasket => DependencyFactory.Resolve<IMealRequestBasket>();
+        public static IBreakfastRequestBasket BreakfastRequestBasket => DependencyFactory.Resolve<IBreakfastRequestBasket>();
     }
 }

@@ -1,5 +1,6 @@
 using System;
 using CoreGraphics;
+using Framework.Models;
 using UIKit;
 
 namespace Hotel.iOS
@@ -12,6 +13,11 @@ namespace Hotel.iOS
 		{
 
 		}
+
+        public void UpdateContent(BreakfastMenuItemFlatModel categoryItem)
+        {
+
+        }
 
         public void MakeCardView()
         {
