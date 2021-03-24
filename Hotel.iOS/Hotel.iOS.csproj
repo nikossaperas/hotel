@@ -847,46 +847,126 @@
     <ImageAsset Include="Assets.xcassets\Share.imageset\Share-1.pdf">
       <Visible>false</Visible>
     </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Beverages.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Cold_Cuts.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Dairy.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Eggs.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Fruits.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Pastries.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Savory.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Serials.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Spreads.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Sweets.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Beverages.imageset\Beverages.jpg" />
-    <ImageAsset Include="Assets.xcassets\Beverages.imageset\Beverages%402x.jpg" />
-    <ImageAsset Include="Assets.xcassets\Beverages.imageset\Beverages%403x.jpg" />
-    <ImageAsset Include="Assets.xcassets\Cold_Cuts.imageset\Cold_Cuts.jpg" />
-    <ImageAsset Include="Assets.xcassets\Cold_Cuts.imageset\Cold_Cuts%402x.jpg" />
-    <ImageAsset Include="Assets.xcassets\Cold_Cuts.imageset\Cold_Cuts%403x.jpg" />
-    <ImageAsset Include="Assets.xcassets\Dairy.imageset\Dairy.jpg" />
-    <ImageAsset Include="Assets.xcassets\Dairy.imageset\Dairy%402x.jpg" />
-    <ImageAsset Include="Assets.xcassets\Dairy.imageset\Dairy%403x.jpg" />
-    <ImageAsset Include="Assets.xcassets\Eggs.imageset\Eggs.jpg" />
-    <ImageAsset Include="Assets.xcassets\Eggs.imageset\Eggs%402x.jpg" />
-    <ImageAsset Include="Assets.xcassets\Eggs.imageset\Eggs%403x.jpg" />
-    <ImageAsset Include="Assets.xcassets\Fruits.imageset\Fruits.jpg" />
-    <ImageAsset Include="Assets.xcassets\Fruits.imageset\Fruits%402x.jpg" />
-    <ImageAsset Include="Assets.xcassets\Fruits.imageset\Fruits%403x.jpg" />
-    <ImageAsset Include="Assets.xcassets\Pastries.imageset\Pastries.jpg" />
-    <ImageAsset Include="Assets.xcassets\Pastries.imageset\Pastries%402x.jpg" />
-    <ImageAsset Include="Assets.xcassets\Pastries.imageset\Pastries%403x.jpg" />
-    <ImageAsset Include="Assets.xcassets\Savory.imageset\Savory.jpg" />
-    <ImageAsset Include="Assets.xcassets\Savory.imageset\Savory%402x.jpg" />
-    <ImageAsset Include="Assets.xcassets\Savory.imageset\Savory%403x.jpg" />
-    <ImageAsset Include="Assets.xcassets\Serials.imageset\Serials.jpg" />
-    <ImageAsset Include="Assets.xcassets\Serials.imageset\Serials%402x.jpg" />
-    <ImageAsset Include="Assets.xcassets\Serials.imageset\Serials%403x.jpg" />
-    <ImageAsset Include="Assets.xcassets\Spreads.imageset\Spreads.jpg" />
-    <ImageAsset Include="Assets.xcassets\Spreads.imageset\Spreads%402x.jpg" />
-    <ImageAsset Include="Assets.xcassets\Spreads.imageset\Spreads%403x.jpg" />
-    <ImageAsset Include="Assets.xcassets\Sweets.imageset\Sweets.jpg" />
-    <ImageAsset Include="Assets.xcassets\Sweets.imageset\Sweets%402x.jpg" />
-    <ImageAsset Include="Assets.xcassets\Sweets.imageset\Sweets%403x.jpg" />
+    <ImageAsset Include="Assets.xcassets\Beverages.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Cold_Cuts.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Dairy.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Eggs.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Fruits.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Pastries.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Savory.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Serials.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Spreads.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Sweets.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Beverages.imageset\Beverages.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Beverages.imageset\Beverages%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Beverages.imageset\Beverages%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Cold_Cuts.imageset\Cold_Cuts.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Cold_Cuts.imageset\Cold_Cuts%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Cold_Cuts.imageset\Cold_Cuts%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Dairy.imageset\Dairy.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Dairy.imageset\Dairy%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Dairy.imageset\Dairy%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Eggs.imageset\Eggs.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Eggs.imageset\Eggs%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Eggs.imageset\Eggs%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Fruits.imageset\Fruits.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Fruits.imageset\Fruits%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Fruits.imageset\Fruits%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Pastries.imageset\Pastries.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Pastries.imageset\Pastries%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Pastries.imageset\Pastries%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Savory.imageset\Savory.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Savory.imageset\Savory%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Savory.imageset\Savory%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Serials.imageset\Serials.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Serials.imageset\Serials%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Serials.imageset\Serials%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Spreads.imageset\Spreads.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Spreads.imageset\Spreads%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Spreads.imageset\Spreads%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Sweets.imageset\Sweets.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Sweets.imageset\Sweets%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Sweets.imageset\Sweets%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
