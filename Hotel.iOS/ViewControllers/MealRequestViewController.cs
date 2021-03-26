@@ -111,11 +111,9 @@ namespace Hotel.iOS
                     this.MealRequestUILabel.Hidden = false;
                 }
 
-                if (this.FirebaseMealMenuVersionReference != null && this.FirebaseMealMenuVersionReferenceObserver != null)
-                {
-                    this.FirebaseMealMenuVersionReference.RemoveObserver((nuint)FirebaseMealMenuVersionReferenceObserver);
-                }
-
+                if (this.FirebaseMealMenuVersionReferenceObserver != null)
+                    this.FirebaseMealMenuVersionReference?.RemoveObserver((nuint)FirebaseMealMenuVersionReferenceObserver);
+                
                 this.FirebaseMealMenuVersionReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetMealMenuVersionUrl());
 
                 this.FirebaseMealMenuVersionReferenceObserver = this.FirebaseMealMenuVersionReference.ObserveEvent(DataEventType.Value, snapshot =>
@@ -258,6 +256,12 @@ namespace Hotel.iOS
 
         public override void DisposeSubscriptions()
         {
+            if (this.FirebaseMealMenuVersionReferenceObserver != null)
+                this.FirebaseMealMenuVersionReference?.RemoveObserver((nuint)FirebaseMealMenuVersionReferenceObserver);
+
+            this.FirebaseMealMenuVersionReferenceObserver = null;
+            this.FirebaseMealMenuVersionReference = null;
+
             this.GoToBasketClickObservable?.Dispose();
             this.GoToBasketClickObservable = null;
 

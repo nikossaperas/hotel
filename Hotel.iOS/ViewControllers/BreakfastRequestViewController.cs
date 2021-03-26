@@ -5,19 +5,25 @@ using Firebase.Database;
 using Foundation;
 using Framework.Models;
 using Hotel.iOS.Helpers;
+using System.Threading.Tasks;
 using UIKit;
+using System.Threading;
+using Framework.Helpers;
+using Newtonsoft.Json;
+using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.iOS
 {
-	public partial class BreakfastRequestViewController : AbstractViewController
-	{
+    public partial class BreakfastRequestViewController : AbstractViewController
+    {
         private DatabaseReference FirebaseBreakfastMenuVersionReference;
         private nuint? FirebaseBreakfastMenuVersionReferenceObserver;
+        private CancellationTokenSource GetMenuCTS;
 
-        public BreakfastRequestViewController (IntPtr handle) : base (handle)
-		{
+        public BreakfastRequestViewController(IntPtr handle) : base(handle)
+        {
 
-		}
+        }
 
         public override void ViewDidLoad()
         {
@@ -50,7 +56,7 @@ namespace Hotel.iOS
             //Check the Breakfast Basket if there is a menu withinit
             //if yes create a source from this menu
             List<BreakfastMenuItemFlatModel> basketBreakfastMenu = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu();
-            
+
             if (basketBreakfastMenu != null)
             {
                 List<BreakfastMenuItemFlatModel> breakfastCategories = basketBreakfastMenu.Where(item => item.IsCategory).Select(item => item.GetCopy()).ToList();
@@ -65,7 +71,7 @@ namespace Hotel.iOS
             }
             else if (basketBreakfastMenu == null || this.BreakfastCategoriesUITableView.Source == null)
             {
-                this.BreakfastCategoriesUITableView.Source = new BreakfastCategoriesTableViewSource(this,new List<BreakfastMenuItemFlatModel>(),"InitNoVersion");
+                this.BreakfastCategoriesUITableView.Source = new BreakfastCategoriesTableViewSource(this, new List<BreakfastMenuItemFlatModel>(), "InitNoVersion");
 
                 this.BreakfastRequestActivityIndicator.Hidden = false;
                 this.BreakfastRequestActivityIndicator.StartAnimating();
@@ -80,8 +86,61 @@ namespace Hotel.iOS
 
         private void CreateBreakfastMenuVersionSubscriptions()
         {
-            //TODO: Move on from here as in MealRequestViewController(for the Firebase Listener)
-            //And the logic from the BreakfastRequestActivity
+            if (this.FirebaseBreakfastMenuVersionReferenceObserver != null)
+                this.FirebaseBreakfastMenuVersionReference?.RemoveObserver((nuint)FirebaseBreakfastMenuVersionReferenceObserver);
+
+            this.FirebaseBreakfastMenuVersionReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetBreakfastMenuVersionUrl());
+
+            this.FirebaseBreakfastMenuVersionReferenceObserver = this.FirebaseBreakfastMenuVersionReference.ObserveEvent(DataEventType.Value, snapshot =>
+            {
+                string latestMenuVersion = snapshot.GetValue().ToString();
+                HandleBreakfastMenuVersion(latestMenuVersion);
+            });
+        }
+
+        public void HandleBreakfastMenuVersion(string version)
+        {
+            bool fetchBreakfastMenu = false;
+
+            //There is no adapter
+            if (this.BreakfastCategoriesUITableView.Source == null)
+            {
+                fetchBreakfastMenu = true;
+            }
+            //There is an adapter but with not the current version
+            else if ((this.BreakfastCategoriesUITableView.Source as BreakfastCategoriesTableViewSource)?.GetModelVersion() != version)
+            {
+                fetchBreakfastMenu = true;
+            }
+            //There is a BreakfastMenu in the Basket but with not the current version
+            else if (ServicesProvider.BreakfastRequestBasket.GetBreakfastMenuVersion() != version)
+            {
+                fetchBreakfastMenu = true;
+            }
+
+            if (fetchBreakfastMenu)
+            {
+                try
+                {
+                    Task.Run(async () =>
+                    {
+                        this.GetMenuCTS = new CancellationTokenSource();
+                        string jsonResult = await iOSUtils.GetJson(Urls.GetBreakfastMenuUrl(), this.GetMenuCTS.Token, null);
+                        BreakfastMenu breakfastMenuModel = JsonConvert.DeserializeObject<BreakfastMenu>(jsonResult);
+                        HandleBreakfstMenuModel(breakfastMenuModel, null);
+                    });
+                }
+                catch(Exception ex)
+                {
+                    Crashes.TrackError(ex);
+                    HandleBreakfstMenuModel(null,"Error!");
+                }
+            }
+        }
+
+        private void HandleBreakfstMenuModel(BreakfastMenu breakfastMenu,string message)
+        {
+
         }
 
         public void HandleCategorySelected(int categoryIndex)
@@ -102,6 +161,14 @@ namespace Hotel.iOS
 
         public override void DisposeSubscriptions()
         {
+            if (this.FirebaseBreakfastMenuVersionReferenceObserver != null)
+                this.FirebaseBreakfastMenuVersionReference?.RemoveObserver((nuint)FirebaseBreakfastMenuVersionReferenceObserver);
+
+            this.FirebaseBreakfastMenuVersionReferenceObserver = null;
+            this.FirebaseBreakfastMenuVersionReference = null;
+
+
+
             base.DisposeSubscriptions();
         }
 
@@ -132,8 +199,13 @@ namespace Hotel.iOS
                 this.MenuCategories = menuCtegories;
             }
 
+            public string GetModelVersion()
+            {
+                return this.MenuVersion;
+            }
+
             public override UITableViewCell GetCell(UITableView tableView, NSIndexPath indexPath)
-            {               
+            {
                 var tableCell = tableView.DequeueReusableCell("BreakfastRequestCategoryItemTableViewCell");
                 var categoryItem = this.MenuCategories?.ElementAtOrDefault(indexPath.Row);
                 if (tableCell is BreakfastRequestCategoryItemTableViewCell breakfastRequestCategoryItemTableViewCell && categoryItem != null)
@@ -146,7 +218,7 @@ namespace Hotel.iOS
             }
 
             public override nint RowsInSection(UITableView tableview, nint section)
-            {                
+            {
                 return this.MenuCategories?.Count ?? 0;
             }
 
