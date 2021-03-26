@@ -321,10 +321,9 @@ namespace Hotel.Droid.Activities
 				this.weakFragment.TryGetTarget(out BreakfastRequestActivity activity);
 				if (activity != null && !string.IsNullOrEmpty(v?.Tag?.ToString()))
 				{
-					string id = v.Tag.ToString();
-					BreakfastMenuItemFlatModel model = activity.GetBreakfastMenuItemModelCopy(id);
+					string categoryId = v.Tag.ToString();
 					Intent mealRequestItemDetailsActivity = new Intent(activity, typeof(BreakfastRequestCategoryItemsActivity));
-					mealRequestItemDetailsActivity.PutExtra("JsonModel", JsonConvert.SerializeObject(model));
+					mealRequestItemDetailsActivity.PutExtra("CategoryId", categoryId);
 					activity.StartActivity(mealRequestItemDetailsActivity);
 				}
 			}
