@@ -22,7 +22,7 @@ namespace Hotel.iOS
         private IDisposable _goToLateCheckOutClickObservable;
                 
         private IDisposable _goToAmenitiesRequestClickObservable;
-        private IDisposable _goToBreakfastInBedClickObservable;
+        private IDisposable _goToBreakfastRequestClickObservable;
         private IDisposable _goToCoctailInBedClickObservable;
         private IDisposable _goToACOnDemandClickObservable;
         private IDisposable _goToSunbedRequestClickObservable;
@@ -191,7 +191,7 @@ namespace Hotel.iOS
            });
 
 
-            this._goToBreakfastInBedClickObservable = this._goToBreakfastInBedClickObservable ?? Observable.FromEventPattern(
+            this._goToBreakfastRequestClickObservable = this._goToBreakfastRequestClickObservable ?? Observable.FromEventPattern(
                handler => this.BreakfastInBedUIButton.TouchUpInside += handler,
                handler => this.BreakfastInBedUIButton.TouchUpInside -= handler)
            .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
@@ -200,7 +200,7 @@ namespace Hotel.iOS
            .ObserveOn(SynchronizationContext.Current)
            .Subscribe(onNext: (obj) =>
            {
-               GoToViewController(iOSEnums.Controllers.BreakfastInBedViewController);
+               GoToViewController(iOSEnums.Controllers.BreakfastRequestViewController);
            });
 
             this._goToCoctailInBedClickObservable = this._goToCoctailInBedClickObservable ?? Observable.FromEventPattern(
@@ -212,7 +212,7 @@ namespace Hotel.iOS
           .ObserveOn(SynchronizationContext.Current)
           .Subscribe(onNext: (obj) =>
           {
-              GoToViewController(iOSEnums.Controllers.BreakfastInBedViewController);
+              //GoToViewController(iOSEnums.Controllers.BreakfastInBedViewController);
           });
 
             this._goToACOnDemandClickObservable = this._goToACOnDemandClickObservable ?? Observable.FromEventPattern(
@@ -224,7 +224,7 @@ namespace Hotel.iOS
         .ObserveOn(SynchronizationContext.Current)
         .Subscribe(onNext: (obj) =>
         {
-            GoToViewController(iOSEnums.Controllers.BreakfastInBedViewController);
+            //GoToViewController(iOSEnums.Controllers.BreakfastInBedViewController);
         });
 
 
@@ -237,7 +237,7 @@ namespace Hotel.iOS
            .ObserveOn(SynchronizationContext.Current)
            .Subscribe(onNext: (obj) =>
            {
-               GoToViewController(iOSEnums.Controllers.BreakfastInBedViewController);
+               //GoToViewController(iOSEnums.Controllers.BreakfastInBedViewController);
          });
 
             this._goToHotelShopClickObservable = this._goToHotelShopClickObservable ?? Observable.FromEventPattern(
@@ -249,7 +249,7 @@ namespace Hotel.iOS
                        .ObserveOn(SynchronizationContext.Current)
                        .Subscribe(onNext: (obj) =>
                        {
-                           GoToViewController(iOSEnums.Controllers.BreakfastInBedViewController);
+                           //GoToViewController(iOSEnums.Controllers.BreakfastInBedViewController);
                        });
 
             this._goToBaggageRequestClickObservable = this._goToBaggageRequestClickObservable ?? Observable.FromEventPattern(
@@ -288,8 +288,8 @@ namespace Hotel.iOS
             this._goToLateCheckOutClickObservable?.Dispose();
             this._goToLateCheckOutClickObservable = null;
 
-            this._goToBreakfastInBedClickObservable?.Dispose();
-            this._goToBreakfastInBedClickObservable = null;
+            this._goToBreakfastRequestClickObservable?.Dispose();
+            this._goToBreakfastRequestClickObservable = null;
             this._goToCoctailInBedClickObservable?.Dispose();
             this._goToCoctailInBedClickObservable = null;
             this._goToACOnDemandClickObservable?.Dispose();

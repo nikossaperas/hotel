@@ -377,6 +377,7 @@
       <DependentUpon>BreakfastRequestCategoryItemTableViewCell.cs</DependentUpon>
     </Compile>
     <Compile Include="Services\BreakfastRequestBasket.cs" />
+    <BundleResource Include="Resources\.DS_Store" />
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">
@@ -850,9 +851,6 @@
     <ImageAsset Include="Assets.xcassets\Beverages.imageset\Contents.json">
       <Visible>false</Visible>
     </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Cold_Cuts.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
     <ImageAsset Include="Assets.xcassets\Dairy.imageset\Contents.json">
       <Visible>false</Visible>
     </ImageAsset>
@@ -884,15 +882,6 @@
       <Visible>false</Visible>
     </ImageAsset>
     <ImageAsset Include="Assets.xcassets\Beverages.imageset\Beverages%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Cold_Cuts.imageset\Cold_Cuts.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Cold_Cuts.imageset\Cold_Cuts%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Cold_Cuts.imageset\Cold_Cuts%403x.jpg">
       <Visible>false</Visible>
     </ImageAsset>
     <ImageAsset Include="Assets.xcassets\Dairy.imageset\Dairy.jpg">
@@ -965,6 +954,18 @@
       <Visible>false</Visible>
     </ImageAsset>
     <ImageAsset Include="Assets.xcassets\Sweets.imageset\Sweets%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\ColdCuts.imageset\Cold_Cuts.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\ColdCuts.imageset\Cold_Cuts%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\ColdCuts.imageset\Cold_Cuts%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\ColdCuts.imageset\Contents.json">
       <Visible>false</Visible>
     </ImageAsset>
   </ItemGroup>
@@ -1113,7 +1114,6 @@
     <Folder Include="Assets.xcassets\CreditCard.imageset\" />
     <Folder Include="Assets.xcassets\Share.imageset\" />
     <Folder Include="Assets.xcassets\Beverages.imageset\" />
-    <Folder Include="Assets.xcassets\Cold_Cuts.imageset\" />
     <Folder Include="Assets.xcassets\Dairy.imageset\" />
     <Folder Include="Assets.xcassets\Eggs.imageset\" />
     <Folder Include="Assets.xcassets\Fruits.imageset\" />
@@ -1122,6 +1122,7 @@
     <Folder Include="Assets.xcassets\Serials.imageset\" />
     <Folder Include="Assets.xcassets\Spreads.imageset\" />
     <Folder Include="Assets.xcassets\Sweets.imageset\" />
+    <Folder Include="Assets.xcassets\ColdCuts.imageset\" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup />

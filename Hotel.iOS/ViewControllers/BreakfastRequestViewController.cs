@@ -10,7 +10,7 @@ using UIKit;
 using System.Threading;
 using Framework.Helpers;
 using Newtonsoft.Json;
-using Microsoft.AppCenter.Crashes;
+using TTGSnackBar;
 
 namespace Hotel.iOS
 {
@@ -19,6 +19,7 @@ namespace Hotel.iOS
         private DatabaseReference FirebaseBreakfastMenuVersionReference;
         private nuint? FirebaseBreakfastMenuVersionReferenceObserver;
         private CancellationTokenSource GetMenuCTS;
+        private TTGSnackbar MessageSnackBar { get; set; }
 
         public BreakfastRequestViewController(IntPtr handle) : base(handle)
         {
@@ -42,11 +43,7 @@ namespace Hotel.iOS
 
             this.Title = "Breakfast Request";
             this.NavigationController.NavigationBar.Hidden = false;
-            //if (this.NavigationController.NavigationBar.TopItem != null)
-            //{
-            //    this.NavigationController.NavigationBar.TopItem.Title = "Back";
-            //}
-
+           
             BindSubscriptions();
             InitBreakfastRequestFlow();
         }
@@ -89,7 +86,7 @@ namespace Hotel.iOS
             if (this.FirebaseBreakfastMenuVersionReferenceObserver != null)
                 this.FirebaseBreakfastMenuVersionReference?.RemoveObserver((nuint)FirebaseBreakfastMenuVersionReferenceObserver);
 
-            this.FirebaseBreakfastMenuVersionReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetBreakfastMenuVersionUrl());
+            this.FirebaseBreakfastMenuVersionReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Utils.GetBreakfastMenuVersionUrl());
 
             this.FirebaseBreakfastMenuVersionReferenceObserver = this.FirebaseBreakfastMenuVersionReference.ObserveEvent(DataEventType.Value, snapshot =>
             {
@@ -120,31 +117,101 @@ namespace Hotel.iOS
 
             if (fetchBreakfastMenu)
             {
-                try
+                Task.Run(async () =>
                 {
-                    Task.Run(async () =>
+                    this.GetMenuCTS = new CancellationTokenSource();
+                    string jsonResult = await iOSUtils.GetJson(Urls.GetBreakfastMenuUrl(), this.GetMenuCTS.Token, null);
+                    if (!string.IsNullOrEmpty(jsonResult))
                     {
-                        this.GetMenuCTS = new CancellationTokenSource();
-                        string jsonResult = await iOSUtils.GetJson(Urls.GetBreakfastMenuUrl(), this.GetMenuCTS.Token, null);
                         BreakfastMenu breakfastMenuModel = JsonConvert.DeserializeObject<BreakfastMenu>(jsonResult);
-                        HandleBreakfstMenuModel(breakfastMenuModel, null);
-                    });
-                }
-                catch(Exception ex)
+                        InvokeOnMainThread(() => {
+                            HandleBreakfstMenuModel(breakfastMenuModel, null);
+                        });                        
+                    }
+                    else
+                    {
+                        InvokeOnMainThread(() => {
+                            HandleBreakfstMenuModel(null, iOSConstants.GeneralErrorMessage);
+                        });                        
+                    }
+                });
+            }
+        }
+
+        private void HandleBreakfstMenuModel(BreakfastMenu menu, string message)
+        {
+            if (menu != null && string.IsNullOrEmpty(message))
+            {
+                ApplyModel(menu);
+                //Hide the loader
+                this.BreakfastRequestActivityIndicator.Hidden = true;
+                this.BreakfastRequestActivityIndicator.StopAnimating();
+
+                //Hide the message
+                this.BreakfastRequestMessageLabel.Text = string.Empty;
+                this.BreakfastRequestMessageLabel.Hidden = true;
+            }
+            else
+            {
+                //Hide the loader
+                this.BreakfastRequestActivityIndicator.Hidden = true;
+                this.BreakfastRequestActivityIndicator.StopAnimating();
+
+                if ((this.BreakfastCategoriesUITableView.Source as BreakfastCategoriesTableViewSource)?.GetModelVersion() == "InitNoVersion")
                 {
-                    Crashes.TrackError(ex);
-                    HandleBreakfstMenuModel(null,"Error!");
+                    //Show the massage
+                    this.BreakfastRequestMessageLabel.Text = message;
+                    this.BreakfastRequestMessageLabel.Hidden = false;
+                }
+                else
+                {
+                    this.MessageSnackBar = new TTGSnackbar(message)
+                    {
+                        Duration = TimeSpan.FromSeconds(4),
+                        BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                    };
+                    this.MessageSnackBar.Show();
                 }
             }
         }
 
-        private void HandleBreakfstMenuModel(BreakfastMenu breakfastMenu,string message)
+        private void ApplyModel(BreakfastMenu menu)
         {
+            ServicesProvider.BreakfastRequestBasket.SetMenuModel(menu.ToBreakfastMenuItemFlatModels(), menu.Version);
+            ServicesProvider.BreakfastRequestBasket.UpdateBasketItemsFromLatestMenu();
 
+            List<BreakfastMenuItemFlatModel> menuFlatModel = new List<BreakfastMenuItemFlatModel>();
+            menuFlatModel.AddRange(menu.ToBreakfastMenuItemFlatModels().Where(modelItem => modelItem.IsCategory).Select(i => i.GetCopy()));
+
+            if (!(this.BreakfastCategoriesUITableView.Source is BreakfastCategoriesTableViewSource existingSource))
+            {
+                this.BreakfastCategoriesUITableView.Source = new BreakfastCategoriesTableViewSource(this, menuFlatModel, string.Copy(menu.Version));                
+            }
+            else
+            {
+                //The current Menu version has changed
+                if (existingSource.GetModelVersion() != menu.Version)
+                {
+                    if (existingSource.GetModelVersion() != "InitNoVersion")
+                    {
+                        this.MessageSnackBar = new TTGSnackbar("Breakfast Menu has just been updated!")
+                        {
+                            Duration = TimeSpan.FromSeconds(4),
+                            BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                        };
+                        this.MessageSnackBar.Show();
+                    }
+
+                    existingSource.SetModel(menuFlatModel);
+                    existingSource.SetModelVersion(menu.Version);
+                    this.BreakfastCategoriesUITableView.ReloadData();
+                }
+            }
         }
 
         public void HandleCategorySelected(int categoryIndex)
         {
+
 
         }
 
@@ -161,13 +228,17 @@ namespace Hotel.iOS
 
         public override void DisposeSubscriptions()
         {
+            this.GetMenuCTS?.Cancel();
+            this.GetMenuCTS = null;
+
             if (this.FirebaseBreakfastMenuVersionReferenceObserver != null)
                 this.FirebaseBreakfastMenuVersionReference?.RemoveObserver((nuint)FirebaseBreakfastMenuVersionReferenceObserver);
 
             this.FirebaseBreakfastMenuVersionReferenceObserver = null;
             this.FirebaseBreakfastMenuVersionReference = null;
 
-
+            this.MessageSnackBar?.Dismiss();
+            this.MessageSnackBar = null;
 
             base.DisposeSubscriptions();
         }
@@ -199,22 +270,38 @@ namespace Hotel.iOS
                 this.MenuCategories = menuCtegories;
             }
 
+            public void SetModel(List<BreakfastMenuItemFlatModel> menuCategories)
+            {
+                this.MenuCategories = menuCategories;
+            }
+
+            public void SetModelVersion(string latestversion)
+            {
+                this.MenuVersion = latestversion;
+            }
+
             public string GetModelVersion()
             {
                 return this.MenuVersion;
-            }
+            } 
 
             public override UITableViewCell GetCell(UITableView tableView, NSIndexPath indexPath)
             {
                 var tableCell = tableView.DequeueReusableCell("BreakfastRequestCategoryItemTableViewCell");
-                var categoryItem = this.MenuCategories?.ElementAtOrDefault(indexPath.Row);
+                BreakfastMenuItemFlatModel categoryItem = this.MenuCategories?.ElementAtOrDefault(indexPath.Row);
                 if (tableCell is BreakfastRequestCategoryItemTableViewCell breakfastRequestCategoryItemTableViewCell && categoryItem != null)
                 {
+                    breakfastRequestCategoryItemTableViewCell.MakeCardView();
                     breakfastRequestCategoryItemTableViewCell.UpdateContent(categoryItem);
                 }
 
                 tableCell.Tag = indexPath.Row;
                 return tableCell;
+            }
+
+            public override nint NumberOfSections(UITableView tableView)
+            {
+                return 1;
             }
 
             public override nint RowsInSection(UITableView tableview, nint section)

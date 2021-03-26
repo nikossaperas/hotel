@@ -39,7 +39,7 @@
 			InformationViewController,
 			InformationItemsViewController,
 			DoNotDisturbViewController,
-			BreakfastInBedViewController,
+			BreakfastRequestViewController,
 			AmenitiesRequestViewController,
 			EarlyCheckInLateCheckOutViewController,
 			WhetherNotificationUIViewController,

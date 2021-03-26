@@ -50,8 +50,7 @@ namespace Hotel.iOS.Helpers
                
             }
             catch (Exception ex)
-            {
-                
+            {                
                 Crashes.TrackError(ex);
             }
             return default;

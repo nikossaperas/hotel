@@ -5,24 +5,32 @@ using UIKit;
 
 namespace Hotel.iOS
 {
-	public partial class BreakfastRequestCategoryItemTableViewCell : AbstractTableViewCell
-	{
-		private bool CardViewMade { get; set; }
+	public partial class BreakfastRequestCategoryItemTableViewCell : UITableViewCell
+    {
+		private bool CardViewMade { get; set; }       
+        private BreakfastMenuItemFlatModel BreakfastMenuCategoryItem;
 
-		public BreakfastRequestCategoryItemTableViewCell (IntPtr handle) : base (handle)
+        public BreakfastRequestCategoryItemTableViewCell (IntPtr handle) : base (handle)
 		{
 
 		}
 
         public void UpdateContent(BreakfastMenuItemFlatModel categoryItem)
         {
+            this.BreakfastMenuCategoryItem = categoryItem;
 
+            this.BreakfastRequestCategoryItemCardLabel.Text = this.BreakfastMenuCategoryItem.Title;
+                        
+            BreakfastRequestCategoryItemCardImageView.Image = UIImage.FromBundle(this.BreakfastMenuCategoryItem.Title.Replace(" ", "").Trim());
         }
 
         public void MakeCardView()
         {
             if (this.CardViewMade)
                 return;
+
+            this.BreakfastRequestCategoryItemCardLabel.Layer.CornerRadius = 4.0f;
+            this.BreakfastRequestCategoryItemCardLabel.Layer.MasksToBounds = true;
 
             BreakfastRequestCategoryItemCardView.Layer.CornerRadius = 20.0f;
             BreakfastRequestCategoryItemCardView.Layer.ShadowColor = UIColor.Gray.CGColor;
