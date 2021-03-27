@@ -139,6 +139,7 @@
     <Compile Include="Factories\MealRequestModelsFactory.cs" />
     <Compile Include="Factories\TransferRequestModelsFactory.cs" />
     <Compile Include="Fragments\AccountFragment.cs" />
+    <Compile Include="Fragments\BreakfastRequestItemBottomSheetDialogFragment.cs" />
     <Compile Include="Fragments\ServicesFragment.cs" />
     <Compile Include="Interfaces\IAccount.cs" />
     <Compile Include="Interfaces\IBreakfastRequestBasket.cs" />
@@ -1292,6 +1293,11 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\layout\holder_breakfast_request_category_items.xml">
+      <SubType>Designer</SubType>
+    </AndroidResource>
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\dialog_fragment_breakfast_request_item.xml">
       <SubType>Designer</SubType>
     </AndroidResource>
   </ItemGroup>

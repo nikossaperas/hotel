@@ -10,6 +10,7 @@ using System.Linq;
 using Framework.Models;
 using Hotel.Droid.Adapters;
 using Android.Widget;
+using Hotel.Droid.Fragments;
 
 namespace Hotel.Droid.Activities
 {
@@ -123,9 +124,12 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
-		public void CategoryItemClick(string categoryItemId)
+		public void CategoryItemClick(string itemId)
 		{
 			//TODO: Category Item Click -> Show Bottom Dialog Fragment
+
+			BreakfastRequestItemBottomSheetDialogFragment bottomSheetDialogFragment = new BreakfastRequestItemBottomSheetDialogFragment();			
+			bottomSheetDialogFragment.Show(this.SupportFragmentManager,itemId);			
 		}
 
 		private class CategoryItemClickListener : Java.Lang.Object, View.IOnClickListener
