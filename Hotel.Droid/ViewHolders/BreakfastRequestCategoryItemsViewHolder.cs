@@ -1,6 +1,4 @@
-﻿using Android.Views;
-using AndroidX.RecyclerView.Widget;
-using System;
+﻿using System;
 using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using Framework.Common;
@@ -8,14 +6,16 @@ using System.Threading;
 using Android.Widget;
 using FFImageLoading;
 using Microsoft.AppCenter.Crashes;
-using Google.Android.Material.FloatingActionButton;
+using Android.Views;
+using AndroidX.RecyclerView.Widget;
+using AndroidX.AppCompat.Widget;
 
 namespace Hotel.Droid.ViewHolders
 {
 	public class BreakfastRequestCategoryItemsViewHolder : RecyclerView.ViewHolder
 	{
-		public FloatingActionButton FloatActionButtonOne { get; private set; }
-		public FloatingActionButton FloatActionButtonTwo { get; private set; }
+		public AppCompatImageView ImageViewOne { get; private set; }
+		public AppCompatImageView ImageViewTwo { get; private set; }
 		public TextView CategoryItemTitleTextViewOne { get; private set; }
 		public TextView CategoryItemTitleTextViewTwo { get; private set; }
 		private View.IOnClickListener ItemClickListener { get; set; }
@@ -24,8 +24,8 @@ namespace Hotel.Droid.ViewHolders
 
 		public BreakfastRequestCategoryItemsViewHolder(View itemView, View.IOnClickListener clickListener) : base(itemView)
 		{
-			this.FloatActionButtonOne = itemView.FindViewById<FloatingActionButton>(Resource.Id.breakfast_request_category_item_one_fab);
-			this.FloatActionButtonTwo = itemView.FindViewById<FloatingActionButton>(Resource.Id.breakfast_request_category_item_two_fab);
+			this.ImageViewOne = itemView.FindViewById<AppCompatImageView>(Resource.Id.breakfast_request_category_item_one_imageview);
+			this.ImageViewTwo = itemView.FindViewById<AppCompatImageView>(Resource.Id.breakfast_request_category_item_two_imageview);
 			this.CategoryItemTitleTextViewOne = itemView.FindViewById<TextView>(Resource.Id.breakfast_request_category_item_one_textview);
 			this.CategoryItemTitleTextViewTwo = itemView.FindViewById<TextView>(Resource.Id.breakfast_request_category_item_two_textview);
 			this.ItemClickListener = clickListener;
@@ -40,8 +40,8 @@ namespace Hotel.Droid.ViewHolders
 		{
 			ItemOneClickObservable?.Dispose();
 			ItemOneClickObservable = Observable.FromEventPattern(
-					handler => this.FloatActionButtonOne.Click += handler,
-					handler => this.FloatActionButtonOne.Click -= handler)
+					handler => this.ImageViewOne.Click += handler,
+					handler => this.ImageViewOne.Click -= handler)
 				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
 				.SelectMany(x => x.Take(1))
 				.SubscribeOn(TaskPoolScheduler.Default)
@@ -53,8 +53,8 @@ namespace Hotel.Droid.ViewHolders
 
 			ItemTwoClickObservable?.Dispose();
 			ItemTwoClickObservable = Observable.FromEventPattern(
-					handler => this.FloatActionButtonTwo.Click += handler,
-					handler => this.FloatActionButtonTwo.Click -= handler)
+					handler => this.ImageViewTwo.Click += handler,
+					handler => this.ImageViewTwo.Click -= handler)
 				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
 				.SelectMany(x => x.Take(1))
 				.SubscribeOn(TaskPoolScheduler.Default)
@@ -74,14 +74,14 @@ namespace Hotel.Droid.ViewHolders
 			
 			try
 			{
-				ImageService.Instance.CancelWorkForView(this.FloatActionButtonOne);
-				ImageService.Instance.CancelWorkForView(this.FloatActionButtonTwo);
+				ImageService.Instance.CancelWorkForView(this.ImageViewOne);
+				ImageService.Instance.CancelWorkForView(this.ImageViewTwo);
 
-				this.FloatActionButtonOne.Tag = null;
-				this.FloatActionButtonTwo.Tag = null;
+				this.ImageViewOne.Tag = null;
+				this.ImageViewTwo.Tag = null;
 
-				this.FloatActionButtonOne.SetImageDrawable(null);
-				this.FloatActionButtonTwo.SetImageDrawable(null);
+				this.ImageViewOne.SetImageDrawable(null);
+				this.ImageViewTwo.SetImageDrawable(null);
 			}
 			catch (Exception ex)
 			{

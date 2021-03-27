@@ -38,8 +38,8 @@ namespace Hotel.Droid.ViewHolders
 		{
 			clickObservable?.Dispose();
 			clickObservable = Observable.FromEventPattern(
-					handler => ConstraintItemWrapper.Click += handler,
-					handler => ConstraintItemWrapper.Click -= handler)
+					handler => this.ConstraintItemWrapper.Click += handler,
+					handler => this.ConstraintItemWrapper.Click -= handler)
 				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
 				.SelectMany(x => x.Take(1))
 				.SubscribeOn(TaskPoolScheduler.Default)
@@ -52,8 +52,12 @@ namespace Hotel.Droid.ViewHolders
 
 		public void DisposeSubscriptions()
 		{
-			clickObservable?.Dispose();
+			this.clickObservable?.Dispose();
 			this.ItemClickListener = null;
+
+			if (this.ConstraintItemWrapper != null)
+				this.ConstraintItemWrapper.Tag = null;
+
 			try
 			{
 				ImageService.Instance.CancelWorkForView(this.Image);

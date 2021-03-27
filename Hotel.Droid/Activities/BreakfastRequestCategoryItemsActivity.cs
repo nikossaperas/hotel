@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Framework.Models;
 using Hotel.Droid.Adapters;
+using Android.Widget;
 
 namespace Hotel.Droid.Activities
 {
@@ -46,6 +47,14 @@ namespace Hotel.Droid.Activities
 			if (string.IsNullOrEmpty(this.categoryId))
 				Finish();
 
+			string categoryTitle = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu()?.FirstOrDefault(i => i.IsCategory && i.Id == this.categoryId)?.Title;
+			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
+			if (titleBarTextView != null)
+			{
+				titleBarTextView.Text = categoryTitle;
+			}
+
+
 			this.breakfastRequestCategoryItemsRecycler = this.FindViewById<RecyclerView>(Resource.Id.activity_breakfast_request_category_items_recyclerView);
 
 			if (this.breakfastRequestCategoryItemsRecycler == null)
@@ -55,12 +64,18 @@ namespace Hotel.Droid.Activities
 				.Where(i => i.IsCategory == false && i.CategoryId == this.categoryId)?
 				.Select(i => i.GetCopy())?.ToList();
 
+			if (this.breakfastRequestCategoryItemsRecycler.GetLayoutManager() == null)
+			{
+				this.breakfastRequestCategoryItemsRecycler.SetLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.Vertical, false));
+			}
+			this.breakfastRequestCategoryItemsRecycler.SaveEnabled = true;
+
 			if (this.breakfastRequestCategoryItemsRecycler.GetAdapter() == null)
 			{
-				this.breakfastRequestCategoryItemsRecycler.SetAdapter(new BreakfastRequestCategoryItemsAdapter(categoryItems, ServicesProvider.BreakfastRequestBasket.GetBreakfastMenuVersion(), new CategoryItemClickListener(this)));
-			}				
+				this.breakfastRequestCategoryItemsRecycler.SetAdapter(new BreakfastRequestCategoryItemsAdapter(categoryItems, ServicesProvider.BreakfastRequestBasket.GetBreakfastMenuVersion(), new CategoryItemClickListener(this)));			
+			}
 
-			CrreateSubscriptions();
+			CreateSubscriptions();
 		}
 
 
@@ -72,7 +87,7 @@ namespace Hotel.Droid.Activities
 			base.OnSaveInstanceState(outState);
 		}
 
-		private void CrreateSubscriptions()
+		private void CreateSubscriptions()
 		{
 			//Create Basket button click subscription
 		}

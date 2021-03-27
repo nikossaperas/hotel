@@ -57,7 +57,8 @@ namespace Hotel.Droid.Adapters
 			{
 				BreakfastMenuItemFlatModel modelItem = this.BreakfastCategoriesModels[position];
 				itemHolder.CategoryTitleTextView.Text = modelItem.Title;
-				
+				itemHolder.ConstraintItemWrapper.Tag = modelItem.Id;
+
 				switch (modelItem.Title.Replace(" ","").Trim())
 				{
 					case nameof(BreakfastMenuCategory.Beverages):

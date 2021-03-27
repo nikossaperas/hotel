@@ -6,12 +6,13 @@
   xmlns:tools="http://schemas.android.com/tools"
   android:layout_width="match_parent"
   android:layout_height="match_parent"
+  android:paddingTop="44dp"  
   android:background="@color/colorBackground">
 
    <androidx.recyclerview.widget.RecyclerView
     android:id="@+id/activity_breakfast_request_category_items_recyclerView"		        
     android:layout_width="match_parent"
-    android:layout_height="wrap_content" 
+    android:layout_height="match_parent" 
     app:layout_constraintEnd_toEndOf="parent"
     app:layout_constraintStart_toStartOf="parent"
     app:layout_constraintTop_toTopOf="parent"

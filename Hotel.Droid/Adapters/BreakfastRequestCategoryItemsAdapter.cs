@@ -48,39 +48,38 @@ namespace Hotel.Droid.Adapters
 			return this.BreakfastCategoryItemsModels;
 		}
 
-		public override int ItemCount => BreakfastCategoryItemsModels.Count;
+		public override int ItemCount => (int)Math.Ceiling((decimal)BreakfastCategoryItemsModels.Count / 2);
 
 		public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
 		{
 			if (holder is BreakfastRequestCategoryItemsViewHolder itemHolder)
 			{
 				int itemOneIndex = position * 2;
-				int itemTwoIindex = itemOneIndex + 1;
+				int itemTwoIndex = itemOneIndex + 1;
 
 				BreakfastMenuItemFlatModel modelOneItem = itemOneIndex <= this.BreakfastCategoryItemsModels.Count - 1 ? this.BreakfastCategoryItemsModels[itemOneIndex] : null;
-				BreakfastMenuItemFlatModel modelTwoItem = itemTwoIindex <= this.BreakfastCategoryItemsModels.Count - 1 ? this.BreakfastCategoryItemsModels[itemTwoIindex] : null;
+				BreakfastMenuItemFlatModel modelTwoItem = itemOneIndex <= this.BreakfastCategoryItemsModels.Count - 1 ? this.BreakfastCategoryItemsModels[itemTwoIndex] : null;
 
 				if (modelOneItem != null)
 				{
-					itemHolder.FloatActionButtonOne.Tag = modelOneItem.Id.ToString();
+					itemHolder.ImageViewOne.Tag = modelOneItem.Id.ToString();
 					itemHolder.CategoryItemTitleTextViewOne.Text = modelOneItem.Title;
+					SetImageOne(itemHolder, modelOneItem.Image, modelOneItem.Id);
 				}
 
 				if (modelTwoItem != null)
 				{
-					itemHolder.FloatActionButtonTwo.Tag = modelTwoItem.Id.ToString();
+					itemHolder.ImageViewTwo.Tag = modelTwoItem.Id.ToString();
 					itemHolder.CategoryItemTitleTextViewTwo.Text = modelTwoItem.Title;
+					SetImageTwo(itemHolder, modelTwoItem.Image, modelTwoItem.Id);
 				}
-
-				SetImageOneOnFab(itemHolder, modelOneItem.Image, modelOneItem.Id);
-				SetImageTwoOnFab(itemHolder, modelTwoItem.Image, modelTwoItem.Id);
 
 				itemHolder.SetClickListener(this.ItemClickListener);
 				itemHolder.BindSubscriptions();
 			}
 		}
 
-		private void SetImageOneOnFab(BreakfastRequestCategoryItemsViewHolder itemHolder, string imageName, string id)
+		private void SetImageOne(BreakfastRequestCategoryItemsViewHolder itemHolder, string imageName, string id)
 		{
 			Task.Run(async () =>
 			{
@@ -92,8 +91,8 @@ namespace Hotel.Droid.Adapters
 						 .FadeAnimation(true)
 						 .AsBitmapDrawableAsync();
 
-					if (drawableOne != null && itemHolder?.FloatActionButtonOne?.Tag?.ToString() == id)
-						itemHolder.FloatActionButtonOne.SetImageDrawable(drawableOne);
+					if (drawableOne != null && itemHolder?.ImageViewOne?.Tag?.ToString() == id)
+						itemHolder.ImageViewOne.SetImageDrawable(drawableOne);
 
 				}
 				catch (Exception ex)
@@ -103,7 +102,7 @@ namespace Hotel.Droid.Adapters
 			});
 		}
 
-		private void SetImageTwoOnFab(BreakfastRequestCategoryItemsViewHolder itemHolder, string imageName, string id)
+		private void SetImageTwo(BreakfastRequestCategoryItemsViewHolder itemHolder, string imageName, string title)
 		{
 			Task.Run(async () =>
 			{
@@ -115,8 +114,8 @@ namespace Hotel.Droid.Adapters
 						 .FadeAnimation(true)
 						 .AsBitmapDrawableAsync();
 
-					if (drawableTwo != null && itemHolder?.FloatActionButtonTwo?.Tag?.ToString() == id)
-						itemHolder.FloatActionButtonTwo.SetImageDrawable(drawableTwo);
+					if (drawableTwo != null && itemHolder?.ImageViewTwo?.Tag?.ToString() == title)
+						itemHolder.ImageViewTwo.SetImageDrawable(drawableTwo);
 
 				}
 				catch (Exception ex)
