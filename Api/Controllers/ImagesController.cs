@@ -94,7 +94,24 @@ namespace Api.Controllers
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
-
+				
+		[Route("BreakfastImages/{imageName}")]
+		[HttpGet]
+		[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
+		public IActionResult GetBreakfastImage(string imageName)
+		{
+			try
+			{
+				string contentRootPath = WebHostEnvironment.ContentRootPath;
+				string imagePath = Path.Combine(contentRootPath, "Images", "Breakfast", imageName);
+				byte[] result = this.ImageService.GetImage(imagePath + ".jpg");
+				return File(result, "image/jpeg");
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
 
 		[Route("InfoItemsImages/{imageName}")]
 		[HttpGet]
