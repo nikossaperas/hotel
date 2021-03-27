@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/breakfast_request_category_items_constraintlayout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/colorBackground"
+    android:padding="24dp">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/breakfast_request_category_items_guideline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.5"/>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/breakfast_request_category_item_one_fab"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        app:fabCustomSize="56dp"
+        app:fabSize="normal"
+        app:maxImageSize="24dp"
+        app:elevation="0dp"
+        app:pressedTranslationZ="0dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/breakfast_request_category_items_guideline"
+        android:layout_margin="@dimen/fab_margin"
+        app:srcCompat="@drawable/details_fab" />
+
+    <TextView
+        android:id="@+id/breakfast_request_category_item_one_textview"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="0dp"
+        style="@style/AppTheme.Text"
+        android:textAlignment="center"
+        android:gravity="center_horizontal"
+        android:textColor="@color/colorPrimaryDark"
+        android:fontFamily="@font/laila"
+        app:layout_constraintTop_toBottomOf="@+id/breakfast_request_category_item_one_fab"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/breakfast_request_category_items_guideline"/>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/breakfast_request_category_item_two_fab"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        app:fabCustomSize="56dp"
+        app:fabSize="normal"
+        app:maxImageSize="24dp"
+        app:elevation="0dp"
+        app:pressedTranslationZ="0dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/breakfast_request_category_items_guideline"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_margin="@dimen/fab_margin"
+        app:srcCompat="@drawable/details_fab" />
+
+     <TextView
+        android:id="@+id/breakfast_request_category_item_two_textview"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="0dp"
+        style="@style/AppTheme.Text"
+        android:textAlignment="center"
+        android:gravity="center_horizontal"
+        android:textColor="@color/colorPrimaryDark"
+        android:fontFamily="@font/laila"
+        app:layout_constraintTop_toBottomOf="@+id/breakfast_request_category_item_two_fab"
+        app:layout_constraintStart_toEndOf="@+id/breakfast_request_category_items_guideline"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

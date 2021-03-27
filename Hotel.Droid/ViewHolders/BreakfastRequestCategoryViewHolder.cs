@@ -13,7 +13,7 @@ using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.Droid.ViewHolders
 {
-	public class BreakfastRequestCategoryItemViewHolder : RecyclerView.ViewHolder
+	public class BreakfastRequestCategoryViewHolder : RecyclerView.ViewHolder
 	{
 		public ConstraintLayout ConstraintItemWrapper { get; private set; }
 		public AppCompatImageView Image { get; private set; }
@@ -21,11 +21,11 @@ namespace Hotel.Droid.ViewHolders
 		private View.IOnClickListener ItemClickListener { get; set; }
 		private IDisposable clickObservable;
 
-		public BreakfastRequestCategoryItemViewHolder(View itemView, View.IOnClickListener clickListener) : base(itemView)
+		public BreakfastRequestCategoryViewHolder(View itemView, View.IOnClickListener clickListener) : base(itemView)
 		{
-			this.ConstraintItemWrapper = itemView.FindViewById<ConstraintLayout>(Resource.Id.breakfast_request_category_item_wrapper_constraintlayout);
-			this.CategoryTitleTextView = itemView.FindViewById<TextView>(Resource.Id.holder_breakfast_request_category_item_title_textView);
-			this.Image = itemView.FindViewById<AppCompatImageView>(Resource.Id.holder_breakfast_request_category_item_imageView);
+			this.ConstraintItemWrapper = itemView.FindViewById<ConstraintLayout>(Resource.Id.breakfast_request_category_wrapper_constraintlayout);
+			this.CategoryTitleTextView = itemView.FindViewById<TextView>(Resource.Id.holder_breakfast_request_category_title_textView);
+			this.Image = itemView.FindViewById<AppCompatImageView>(Resource.Id.holder_breakfast_request_category_imageView);
 			this.ItemClickListener = clickListener;
 		}
 

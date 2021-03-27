@@ -11,13 +11,13 @@
     app:cardBackgroundColor="@color/colorBackground">
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/breakfast_request_category_item_wrapper_constraintlayout"
+        android:id="@+id/breakfast_request_category_wrapper_constraintlayout"
         android:layout_width="match_parent"        
         android:layout_height="180dp"
         app:cardBackgroundColor="@color/colorBackground">
 
         <androidx.appcompat.widget.AppCompatImageView
-            android:id="@+id/holder_breakfast_request_category_item_imageView"
+            android:id="@+id/holder_breakfast_request_category_imageView"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:scaleType="centerCrop"
@@ -27,7 +27,7 @@
             app:layout_constraintBottom_toBottomOf="parent"/>
 
             <TextView
-                android:id="@+id/holder_breakfast_request_category_item_title_textView"
+                android:id="@+id/holder_breakfast_request_category_title_textView"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_margin="6dp"                

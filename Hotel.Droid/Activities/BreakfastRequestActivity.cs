@@ -102,7 +102,7 @@ namespace Hotel.Droid.Activities
 			{
 				List<BreakfastMenuItemFlatModel> clonedBreakfastMenuCategories = basketBreakfastMenu.Where(i => i.IsCategory).Select(i => i.GetCopy()).ToList();
 
-				this.breakfastRequestCategoriesRecycler.SetAdapter(new BreakfastRequestCategoriesAdapter(clonedBreakfastMenuCategories, ServicesProvider.BreakfastRequestBasket.GetBreakfastMenuVersion(), new BreakfastRequestItemClickListener(this)));
+				this.breakfastRequestCategoriesRecycler.SetAdapter(new BreakfastRequestCategoriesAdapter(clonedBreakfastMenuCategories, ServicesProvider.BreakfastRequestBasket.GetBreakfastMenuVersion(), new BreakfastRequestCategoryClickListener(this)));
 				this.breakfastRequestCategoriesRecycler.SmoothScrollToPosition(0);
 				this.breakfastRequestCategoriesRecycler.Tag = string.Empty;
 
@@ -113,7 +113,7 @@ namespace Hotel.Droid.Activities
 			}
 			else if (basketBreakfastMenu == null || this.breakfastRequestCategoriesRecycler.GetAdapter() == null)
 			{
-				this.breakfastRequestCategoriesRecycler.SetAdapter(new BreakfastRequestCategoriesAdapter(new List<BreakfastMenuItemFlatModel>() { }, "InitNoVersion", new BreakfastRequestItemClickListener(this)));
+				this.breakfastRequestCategoriesRecycler.SetAdapter(new BreakfastRequestCategoriesAdapter(new List<BreakfastMenuItemFlatModel>() { }, "InitNoVersion", new BreakfastRequestCategoryClickListener(this)));
 				this.breakfastRequestCategoriesRecycler.SmoothScrollToPosition(0);
 				this.breakfastRequestCategoriesRecycler.Tag = string.Empty;
 
@@ -240,7 +240,7 @@ namespace Hotel.Droid.Activities
 
 			if (!(this.breakfastRequestCategoriesRecycler.GetAdapter() is BreakfastRequestCategoriesAdapter existingAdapter))
 			{
-				this.breakfastRequestCategoriesRecycler.SetAdapter(new BreakfastRequestCategoriesAdapter(menuFlatModel, string.Copy(menu.Version), new BreakfastRequestItemClickListener(this)));
+				this.breakfastRequestCategoriesRecycler.SetAdapter(new BreakfastRequestCategoriesAdapter(menuFlatModel, string.Copy(menu.Version), new BreakfastRequestCategoryClickListener(this)));
 			}
 			else
 			{
@@ -307,11 +307,11 @@ namespace Hotel.Droid.Activities
 			return originalModel?.GetCopy();
 		}
 
-		private class BreakfastRequestItemClickListener : Java.Lang.Object, View.IOnClickListener
+		private class BreakfastRequestCategoryClickListener : Java.Lang.Object, View.IOnClickListener
 		{
 			private WeakReference<BreakfastRequestActivity> weakFragment;
 
-			public BreakfastRequestItemClickListener(BreakfastRequestActivity activity)
+			public BreakfastRequestCategoryClickListener(BreakfastRequestActivity activity)
 			{
 				this.weakFragment = new WeakReference<BreakfastRequestActivity>(activity);
 			}

@@ -117,7 +117,7 @@ namespace Hotel.Droid.Adapters
 
         public override void OnViewRecycled(Java.Lang.Object holder)
         {
-            (holder as BreakfastRequestCategoryItemViewHolder)?.DisposeSubscriptions();
+            (holder as BreakfastRequestCategoryViewHolder)?.DisposeSubscriptions();
             base.OnViewRecycled(holder);
         }
 

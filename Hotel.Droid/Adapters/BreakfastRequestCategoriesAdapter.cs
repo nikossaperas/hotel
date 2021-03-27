@@ -53,7 +53,7 @@ namespace Hotel.Droid.Adapters
 
 		public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
 		{
-			if (holder is BreakfastRequestCategoryItemViewHolder itemHolder)
+			if (holder is BreakfastRequestCategoryViewHolder itemHolder)
 			{
 				BreakfastMenuItemFlatModel modelItem = this.BreakfastCategoriesModels[position];
 				itemHolder.CategoryTitleTextView.Text = modelItem.Title;
@@ -120,12 +120,12 @@ namespace Hotel.Droid.Adapters
 		public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int viewType)
 		{
 			View itemView = LayoutInflater.From(parent.Context)?.Inflate(viewType, parent, false);
-			return new BreakfastRequestCategoryItemViewHolder(itemView, this.ItemClickListener);
+			return new BreakfastRequestCategoryViewHolder(itemView, this.ItemClickListener);
 		}
 
 		public override void OnViewRecycled(Java.Lang.Object holder)
 		{
-			(holder as BreakfastRequestCategoryItemViewHolder)?.DisposeSubscriptions();
+			(holder as BreakfastRequestCategoryViewHolder)?.DisposeSubscriptions();
 			base.OnViewRecycled(holder);
 		}
 
@@ -137,7 +137,7 @@ namespace Hotel.Droid.Adapters
 
 		public override int GetItemViewType(int position)
 		{
-			return Resource.Layout.holder_breakfast_request_category_item;
+			return Resource.Layout.holder_breakfast_request_category;
 		}
 	}
 }

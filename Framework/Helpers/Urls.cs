@@ -129,6 +129,11 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/EventsImages/{imageName}";
 		}
 		
+		public static string GetBreakfastImageUrl(string imageName)
+		{
+			return $"https://{Constants.ApplicationDomain}/BreakfastImages/{imageName}";
+		}
+
 		public static string GetMealImageUrl(string imageName, int width, int height)
 		{
 			return $"https://{Constants.ApplicationDomain}/MealImages/{imageName}/{width}/{height}";

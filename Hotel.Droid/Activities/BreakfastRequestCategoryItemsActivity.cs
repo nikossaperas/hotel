@@ -1,20 +1,19 @@
 ﻿using Android.App;
-using Android.Content;
 using Android.Content.PM;
 using Android.OS;
-using Android.Runtime;
 using Android.Views;
-using Android.Widget;
 using AndroidX.RecyclerView.Widget;
+using Hotel.Droid.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
+using Framework.Models;
+using Hotel.Droid.Adapters;
 
 namespace Hotel.Droid.Activities
 {
 	[Activity(WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
-	public class BreakfastRequestCategoryItemsActivity: AbstractActivity
+	public class BreakfastRequestCategoryItemsActivity : AbstractActivity
 	{
 		private RecyclerView breakfastRequestCategoryItemsRecycler;
 		private string categoryId;
@@ -41,12 +40,25 @@ namespace Hotel.Droid.Activities
 
 
 		public void Init()
-		{		
+		{
 			this.categoryId = this.Intent?.GetStringExtra("CategoryId");
+
 			if (string.IsNullOrEmpty(this.categoryId))
 				Finish();
-			
 
+			this.breakfastRequestCategoryItemsRecycler = this.FindViewById<RecyclerView>(Resource.Id.activity_breakfast_request_category_items_recyclerView);
+
+			if (this.breakfastRequestCategoryItemsRecycler == null)
+				return;
+
+			List<BreakfastMenuItemFlatModel> categoryItems = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu()?
+				.Where(i => i.IsCategory == false && i.CategoryId == this.categoryId)?
+				.Select(i => i.GetCopy())?.ToList();
+
+			if (this.breakfastRequestCategoryItemsRecycler.GetAdapter() == null)
+			{
+				this.breakfastRequestCategoryItemsRecycler.SetAdapter(new BreakfastRequestCategoryItemsAdapter(categoryItems, ServicesProvider.BreakfastRequestBasket.GetBreakfastMenuVersion(), new CategoryItemClickListener(this)));
+			}				
 
 			CrreateSubscriptions();
 		}
@@ -55,7 +67,7 @@ namespace Hotel.Droid.Activities
 		protected override void OnSaveInstanceState(Bundle outState)
 		{
 			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
-			existingExtras.PutString("CategoryId", this.categoryId);			
+			existingExtras.PutString("CategoryId", this.categoryId);
 			this.Intent?.PutExtras(existingExtras);
 			base.OnSaveInstanceState(outState);
 		}
@@ -66,8 +78,9 @@ namespace Hotel.Droid.Activities
 		}
 
 		public void DisposeSubscriptions()
-		{ 
-			
+		{
+			this.breakfastRequestCategoryItemsRecycler?.GetAdapter()?.Dispose();
+			this.breakfastRequestCategoryItemsRecycler?.SetAdapter(null);
 		}
 
 		protected override void OnStop()
@@ -92,6 +105,31 @@ namespace Hotel.Droid.Activities
 			else
 			{
 				return base.OnOptionsItemSelected(item);
+			}
+		}
+
+		public void CategoryItemClick(string categoryItemId)
+		{
+			//TODO: Category Item Click -> Show Bottom Dialog Fragment
+		}
+
+		private class CategoryItemClickListener : Java.Lang.Object, View.IOnClickListener
+		{
+			private WeakReference<BreakfastRequestCategoryItemsActivity> BreakfastRequestCategoryItemsWeakActivity;
+
+			public CategoryItemClickListener(BreakfastRequestCategoryItemsActivity breakfastRequestCategoryItemsActivity)
+			{
+				this.BreakfastRequestCategoryItemsWeakActivity = new WeakReference<BreakfastRequestCategoryItemsActivity>(breakfastRequestCategoryItemsActivity);
+			}
+
+			public void OnClick(View v)
+			{
+				BreakfastRequestCategoryItemsActivity breakfastRequestCategoryItemsActivity;
+				if (this.BreakfastRequestCategoryItemsWeakActivity.TryGetTarget(out breakfastRequestCategoryItemsActivity))
+				{
+					string categoryItemId = v.Tag.ToString();
+					breakfastRequestCategoryItemsActivity.CategoryItemClick(categoryItemId);
+				}
 			}
 		}
 	}

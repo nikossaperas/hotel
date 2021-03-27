@@ -5,7 +5,8 @@ using AndroidX.Fragment.App;
 
 namespace Hotel.Droid.Adapters
 {
-	public class CustomPagerAdapter : FragmentStatePagerAdapter
+	
+	public class CustomPagerAdapter : FragmentStatePagerAdapter //https://stackoverflow.com/questions/51131172/fragmentstatepageradapter-is-deprecated-from-api-27
 	{
 		private List<Fragment> fragments;
 		private Dictionary<int, Fragment> registeredFragments;
