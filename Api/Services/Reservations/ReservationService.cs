@@ -63,7 +63,7 @@ namespace Api.Services.Reservations
 				
 				GenerateQRCode(reservationCode);
 
-				await AddReservationCode(reservation);
+				await AddReservation(reservation);
 
 				if (!string.IsNullOrEmpty(reservationRequest.EMail))
 				{
@@ -99,7 +99,7 @@ namespace Api.Services.Reservations
 							continue;
 
 						GenerateQRCode(reservation.ReservationCode);
-						await AddReservationCode(reservation);
+						await AddReservation(reservation);
 					
 						if (!string.IsNullOrEmpty(reservation.EMail))
 						{
@@ -142,7 +142,7 @@ namespace Api.Services.Reservations
 			}
 		}
 
-		private async Task AddReservationCode(Reservation reservation)
+		private async Task AddReservation(Reservation reservation)
 		{
 			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
 			{

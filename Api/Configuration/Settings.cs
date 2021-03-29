@@ -18,6 +18,9 @@ namespace Api.Configuration
 
 		public FirebaseSettings FirebaseSettings { get; set; }
 
+		public ProtelSettings ProtelSettings {get;set;}
+		public MockPMSSettings MockPMSSettings { get; set; }
+
 		public PMSSettings PmsSettings { get; set; }
 
 		public Settings()
@@ -30,9 +33,11 @@ namespace Api.Configuration
 			this.FirebaseSettings = new FirebaseSettings();
 			this.SendGridSettings = new SendGridSettings();
 			this.PmsSettings = new PMSSettings();
+			this.MockPMSSettings = new MockPMSSettings();
+			this.ProtelSettings = new ProtelSettings();
 		}
 	}
-	
+
 	public class FirebaseSettings
 	{
 		public string AuthEmail { get; set; }
@@ -87,7 +92,7 @@ namespace Api.Configuration
 		public string AdministratorEmail { get; set; }
 		public string AdministratorPassword { get; set; }
 		public int LoginTimeoutInMinutes { get; set; }
-		public string PollyMaxRetryDurationInSeconds { get; set; }		
+		public string PollyMaxRetryDurationInSeconds { get; set; }
 		public int PollyRetryDurationInMinutes { get; set; }
 		public int[] PollyMaxRetryDurationInSecondsArray { get { return Array.ConvertAll(PollyMaxRetryDurationInSeconds.Split(','), int.Parse); } }
 	}
@@ -110,19 +115,25 @@ namespace Api.Configuration
 	{
 		public PMSSettings()
 		{
-			ProtelSettings = new ProtelSettings();
-		}
-		public ProtelSettings ProtelSettings { get; set; }
+
+		}	
 
 		public bool CreatePMSReservationsEnabled { get; set; }
+		public int CreatePMSReservationsSecondsInterval { get; set; }
 	}
 
 	public class ProtelSettings
-	{	
+	{
 		public string AuthorizationToken { get; set; }
 
-		public string HotelId { get; set; }
+		public string HotelId { get; set; }		
+	}
 
-		public int CreatePMSReservationsSecondsInterval { get; set; }
+	public class MockPMSSettings
+	{
+		public string CheckInDate { get; set; }
+		public string CheckOutDate { get; set; }
+		public string RoomNumber { get; set; }
+		public string Email { get; set; }
 	}
 }

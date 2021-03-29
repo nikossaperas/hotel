@@ -165,7 +165,7 @@ namespace Api.Services.Quartz
 		{
 			await RemoveCreatePMSReservationsScheduleFromQuartz();
 
-			int repeatInSeconds = this.ApiConfiguration.Settings.PmsSettings.ProtelSettings.CreatePMSReservationsSecondsInterval;
+			int repeatInSeconds = this.ApiConfiguration.Settings.PmsSettings.CreatePMSReservationsSecondsInterval;
 
 			IJobDetail createPMSReservationsJob = JobBuilder.Create<CreatePMSReservationsJob>()
 				.WithIdentity(ScheduleConstants.CreatePMSReservationsJobName + "_" + ScheduleConstants.CreatePMSReservationsTriggerId, ScheduleConstants.CreatePMSReservationsGroupName)
