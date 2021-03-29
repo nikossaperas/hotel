@@ -104,7 +104,7 @@ namespace Api.Services.Reservations
 
 						if (!string.IsNullOrEmpty(reservation.EMail))
 						{							
-							string reservationMail = await this.ViewRenderService.RenderToStringAsync("Emails/ReservationMail",new ReservationMail{ ReservationCode = reservation.ReservationCode });
+							string reservationMail = (await this.ViewRenderService.RenderToStringAsync("Emails/ReservationMail",new ReservationMail{ ReservationCode = reservation.ReservationCode })).Replace("\r\n", string.Empty);
 
 							await this.MailerService.Send($"{Constants.HotelName} - Services Reservation Code", reservationMail, Constants.ApplicationMailerFrom, reservation.EMail);
 						}
