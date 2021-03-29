@@ -28,11 +28,11 @@ namespace Api.Services.Reservations
 		private IKeyGenerator KeyGenerator { get; set; }
 		private IWebHostEnvironment WebHostEnvironment { get; set; }
 		private IMailerService MailerService { get; set; }
-		private IPMSService PMSService { get; set; } 
-
+		private IPMSService PMSService { get; set; }
+		private IViewRenderService ViewRenderService { get; set; }
 		private ApiConfiguration ApiConfiguration { get; set; }
 
-		public ReservationService(IOptionsSnapshot<ApiConfiguration> configuration,IMailerService mailerService,IPMSService pmsService, IWebHostEnvironment webHostEnvironment, ILogger<ReservationService> logger, IKeyGenerator keyGenerator)
+		public ReservationService(IOptionsSnapshot<ApiConfiguration> configuration, IMailerService mailerService, IPMSService pmsService, IWebHostEnvironment webHostEnvironment, ILogger<ReservationService> logger, IKeyGenerator keyGenerator,IViewRenderService viewRenderService)
 		{
 			this.Logger = logger;
 			this.KeyGenerator = keyGenerator;
@@ -40,6 +40,7 @@ namespace Api.Services.Reservations
 			this.WebHostEnvironment = webHostEnvironment;
 			this.ApiConfiguration = configuration.Value;
 			this.PMSService = pmsService;
+			this.ViewRenderService = viewRenderService;
 		}
 
 		public async Task<CreateReservationResponse> GetReservationCode(CreateReservationRequest reservationRequest)
@@ -50,7 +51,7 @@ namespace Api.Services.Reservations
 				{
 					CheckInDate = reservationRequest.CheckInDate,
 					CheckOutDate = reservationRequest.CheckOutDate,
-					RoomNumber =  reservationRequest.RoomNumber,
+					RoomNumber = reservationRequest.RoomNumber,
 					EMail = reservationRequest.EMail
 				};
 
@@ -60,18 +61,18 @@ namespace Api.Services.Reservations
 				reservationCode = Regex.Replace(reservationCode, ".{6}(?!$)", "$0-");
 
 				reservation.ReservationCode = reservationCode;
-				
+
 				GenerateQRCode(reservationCode);
 
 				await AddReservation(reservation);
 
 				if (!string.IsNullOrEmpty(reservationRequest.EMail))
-				{
-					string htmlQRCode = $"<html><head></head><body style='width: 100%; text-align: center'><p style='color: black'>Your Reservation Code for using our services is:{reservationCode}.<br/> Alternatively you can scan the QR code below.</p><br/><img src ='/Images/QRCodes/{reservationCode}.png' alt = '" + Constants.HotelName  + "' width = '35%' height = '35%'></body></html>";
+				{					
+					string reservationMail = await this.ViewRenderService.RenderToStringAsync("Emails/ReservationMail",new ReservationMail{ ReservationCode = reservationCode });
 
 					_ = Task.Run(async () =>
 					{
-						await this.MailerService.Send($"{Constants.HotelName} - Services Reservation Code",htmlQRCode,Constants.ApplicationMailerFrom,reservationRequest.EMail);
+						await this.MailerService.Send($"{Constants.HotelName} - Services Reservation Code", reservationMail, Constants.ApplicationMailerFrom, reservationRequest.EMail);
 					});
 				}
 
@@ -86,36 +87,37 @@ namespace Api.Services.Reservations
 
 		public async Task<Dictionary<string, bool>> CreateReservations(List<Reservation> reservations)
 		{
-			Dictionary<string,bool> createReservationResults = new Dictionary<string, bool>();
+			Dictionary<string, bool> createReservationResults = new Dictionary<string, bool>();
 			try
-			{	
+			{
 				foreach (var reservation in reservations)
 				{
 					try
-					{ 
+					{
 						Reservation existingReservation = await GetReservation(reservation.ReservationCode);
-						
-						if(existingReservation!=null)
+
+						if (existingReservation != null)
 							continue;
 
 						GenerateQRCode(reservation.ReservationCode);
 						await AddReservation(reservation);
-					
+
 						if (!string.IsNullOrEmpty(reservation.EMail))
-						{
-							string htmlQRCode = $"<html><head></head><body style='width: 100%; text-align: center'><p style='color: black'>Your Reservation Code for using our services is:{reservation.ReservationCode}.<br/> Alternatively you can scan the QR code below.</p><br/><img src ='/Images/QRCodes/{reservation.ReservationCode}.png' alt = '" + Constants.HotelName  + "' width = '35%' height = '35%'></body></html>";
-							await this.MailerService.Send($"{Constants.HotelName} - Services Reservation Code",htmlQRCode,Constants.ApplicationMailerFrom,reservation.EMail);
+						{							
+							string reservationMail = await this.ViewRenderService.RenderToStringAsync("Emails/ReservationMail",new ReservationMail{ ReservationCode = reservation.ReservationCode });
+
+							await this.MailerService.Send($"{Constants.HotelName} - Services Reservation Code", reservationMail, Constants.ApplicationMailerFrom, reservation.EMail);
 						}
 
-						createReservationResults.Add(reservation.ReservationCode,true);
+						createReservationResults.Add(reservation.ReservationCode, true);
 					}
 					catch (Exception ex)
 					{
-						this.Logger.LogError(ex,ex.Message);
-						createReservationResults.Add(reservation.ReservationCode,false);
+						this.Logger.LogError(ex, ex.Message);
+						createReservationResults.Add(reservation.ReservationCode, false);
 					}
 				}
-				
+
 				return createReservationResults;
 			}
 			catch (Exception ex)
@@ -137,7 +139,7 @@ namespace Api.Services.Reservations
 			}
 			catch (Exception ex)
 			{
-				this.Logger.LogError(ex,ex.Message);
+				this.Logger.LogError(ex, ex.Message);
 				throw;
 			}
 		}
@@ -208,7 +210,7 @@ namespace Api.Services.Reservations
 				Height = 250,
 			};
 
-			BarcodeWriterPixelData qr = new BarcodeWriterPixelData {Options = options, Format = BarcodeFormat.QR_CODE};
+			BarcodeWriterPixelData qr = new BarcodeWriterPixelData { Options = options, Format = BarcodeFormat.QR_CODE };
 
 			string qrCodeUrlText = Utils.GetPlatformSelectorPath(reservationId);
 

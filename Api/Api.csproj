@@ -65,6 +65,7 @@
     <None Remove="ViewsAssets\Styles\font-awesome.min.css" />
     <None Remove="ViewsAssets\Styles\jquery-ui.css" />
     <None Remove="ViewsAssets\Styles\login.css" />
+    <None Remove="ViewsAssets\Styles\newreservation.css" />
     <None Remove="ViewsAssets\Styles\platformselector.css" />
     <None Remove="ViewsAssets\Styles\servicesmonitor.css" />
   </ItemGroup>

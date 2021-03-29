@@ -27,6 +27,7 @@ using Framework.Models.Administration.ReceptionResponse;
 using Framework.Models.Stripe;
 using Api.Helpers.Concurrency;
 using Api.Services.Breakfast;
+using Api.Services.ViewRender;
 
 namespace Api
 {
@@ -60,7 +61,7 @@ namespace Api
 			builder.RegisterType<HotelServicesConfiguration>().As<IHotelServicesConfiguration>().InstancePerDependency();
 			//builder.RegisterType<ProtelPMSServiceService>().As<IPMSService>().InstancePerDependency();
 			builder.RegisterType<MockPMSService>().As<IPMSService>().InstancePerDependency();
-
+		
 			builder.RegisterType<BookService>().As<IBookService>().InstancePerLifetimeScope();
 			builder.RegisterType<ImageService>().As<IImageService>().InstancePerLifetimeScope();
 			builder.RegisterType<ReservationService>().As<IReservationService>().InstancePerLifetimeScope();
@@ -71,6 +72,7 @@ namespace Api
 			builder.RegisterType<BreakfastService>().As<IBreakfastService>().InstancePerLifetimeScope();
 			builder.RegisterType<HotelServices>().As<IHotelServices>().InstancePerLifetimeScope();
 			builder.RegisterType<IdentityService>().As<IIdentityService>().InstancePerLifetimeScope();
+			builder.RegisterType<ViewRenderService>().As<IViewRenderService>().InstancePerLifetimeScope();
 		}
 	}
 }

@@ -1,0 +1,29 @@
+﻿@{
+	Layout = null;	
+}
+@using Framework.Common;
+@using Framework.Helpers;
+
+<!DOCTYPE html>
+<html>
+<head>
+
+</head>
+
+<body style='width: 100%; background:url(@Html.Raw($"\"http://{Constants.ApplicationDomain}/Images/General/PlatformSelector_Medium.jpg\"")) no-repeat center center fixed;text-align: center'>
+	<div style='width:100%'>
+		<div style='display: inline-block; width: 20%; margin:100px; background-color:white; border-radius:15px; color: black;padding:50px;'>
+			Thank you for your reservation on @Html.Raw(Constants.HotelName)
+			You can download our application for <a href="@Html.Raw(Utils.GetPlatformSelectorPath(Model.ReservationCode))">here</a> and use our services.
+			<br />
+			Your Reservation Code is:@Html.Raw(Model.ReservationCode)
+			<br />
+			<br /> Alternatively you can directly scan the QR code below.
+		</div>
+	</div>
+	<br/>
+
+	<img src='@Html.Raw($"http://{Constants.ApplicationDomain}/Images/QRCodes/{Model.ReservationCode}.png")' alt='@Html.Raw(Constants.HotelName)'  width='350px' height='350px'>
+</body>
+
+</html>

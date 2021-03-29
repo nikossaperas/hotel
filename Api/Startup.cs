@@ -134,6 +134,10 @@ namespace Api
 
 				try
 				{
+					//Initialize Id Generator
+					IKeyGenerator keyGenerator = this.AutofacContainer.Resolve<IKeyGenerator>();
+					keyGenerator.Start();
+
 					//Initialize Quartz Service
 					IQuartzScheduleService quartzScheduleService = this.AutofacContainer.Resolve<IQuartzScheduleService>();
 					await quartzScheduleService.Start();
@@ -145,10 +149,6 @@ namespace Api
 					//Initialize FirebaseAuth Service
 					IFirebaseAuthService firebaseAuthService = this.AutofacContainer.Resolve<IFirebaseAuthService>();
 					firebaseAuthService.Start();
-
-					//Initialize Id Generator
-					IKeyGenerator keyGenerator = this.AutofacContainer.Resolve<IKeyGenerator>();
-					keyGenerator.Start();
 
 					//Initialize Information Service
 					IInformationService informationService = this.AutofacContainer.Resolve<IInformationService>();
@@ -165,7 +165,6 @@ namespace Api
 					//Initialize Identity Service
 					IIdentityService identityService = this.AutofacContainer.Resolve<IIdentityService>();
 					await identityService.Init();
-
 				}
 				catch (Exception ex)
 				{
