@@ -32,7 +32,7 @@ namespace Api.Services.Reservations
 		private IViewRenderService ViewRenderService { get; set; }
 		private ApiConfiguration ApiConfiguration { get; set; }
 
-		public ReservationService(IOptionsSnapshot<ApiConfiguration> configuration, IMailerService mailerService, IPMSService pmsService, IWebHostEnvironment webHostEnvironment, ILogger<ReservationService> logger, IKeyGenerator keyGenerator,IViewRenderService viewRenderService)
+		public ReservationService(IOptionsSnapshot<ApiConfiguration> configuration, IMailerService mailerService, IPMSService pmsService, IWebHostEnvironment webHostEnvironment, ILogger<ReservationService> logger, IKeyGenerator keyGenerator, IViewRenderService viewRenderService)
 		{
 			this.Logger = logger;
 			this.KeyGenerator = keyGenerator;
@@ -67,8 +67,8 @@ namespace Api.Services.Reservations
 				await AddReservation(reservation);
 
 				if (!string.IsNullOrEmpty(reservationRequest.EMail))
-				{					
-					string reservationMail = await this.ViewRenderService.RenderToStringAsync("Emails/ReservationMail",new ReservationMail{ ReservationCode = reservationCode });
+				{
+					string reservationMail = await this.ViewRenderService.RenderToStringAsync("Emails/ReservationMail", new ReservationMail { ReservationCode = reservationCode });
 
 					_ = Task.Run(async () =>
 					{
@@ -103,8 +103,8 @@ namespace Api.Services.Reservations
 						await AddReservation(reservation);
 
 						if (!string.IsNullOrEmpty(reservation.EMail))
-						{							
-							string reservationMail = (await this.ViewRenderService.RenderToStringAsync("Emails/ReservationMail",new ReservationMail{ ReservationCode = reservation.ReservationCode })).Replace("\r\n", string.Empty);
+						{
+							string reservationMail = (await this.ViewRenderService.RenderToStringAsync("Emails/ReservationMail", new ReservationMail { ReservationCode = reservation.ReservationCode })).Replace("\r\n", string.Empty);
 
 							await this.MailerService.Send($"{Constants.HotelName} - Services Reservation Code", reservationMail, Constants.ApplicationMailerFrom, reservation.EMail);
 						}
@@ -117,6 +117,8 @@ namespace Api.Services.Reservations
 						createReservationResults.Add(reservation.ReservationCode, false);
 					}
 				}
+
+				this.Logger.LogInformation($"Created Reservations:{string.Join(',', createReservationResults.Where(kvp => kvp.Value == true).Select(kvp => kvp.Key).ToArray())}");
 
 				return createReservationResults;
 			}
@@ -241,10 +243,15 @@ namespace Api.Services.Reservations
 
 		public async Task<Authorization> VerifyReservationCode(string reservationCode, string installationId)
 		{
+			this.Logger.LogInformation($"Verifying Reservation Code: {reservationCode}");
+
 			Reservation reservation = await GetReservation(reservationCode);
 
 			if (reservation == null)
+			{
+				this.Logger.LogInformation($"Verifying Reservation Code: {reservationCode} failed");
 				throw new UnauthorizedAccessException();
+			}
 
 			await UpdateReservationWithInstallationId(reservationCode, installationId);
 
@@ -259,6 +266,8 @@ namespace Api.Services.Reservations
 				Email = reservation.EMail,
 				RoomNumber = reservation.RoomNumber
 			};
+
+			this.Logger.LogInformation($"Verify Reservation Code {reservationCode} success");
 
 			return authorizationModel;
 		}
