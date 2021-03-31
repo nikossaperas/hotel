@@ -244,9 +244,6 @@ namespace Api.Services.Reservations
 
 		public async Task<Authorization> VerifyReservationCode(string reservationCode, string installationId)
 		{
-			//TODO: Remove this!
-			this.Logger.LogInformation($"Verifying Reservation Code: {reservationCode}");
-
 			Reservation reservation = await GetReservation(reservationCode);
 
 			if (reservation == null)
@@ -268,10 +265,7 @@ namespace Api.Services.Reservations
 				Email = reservation.EMail,
 				RoomNumber = reservation.RoomNumber
 			};
-
-			//TODO: Remove this!
-			this.Logger.LogInformation($"Verify Reservation Code {reservationCode} success - returning authorization Model: {JsonConvert.SerializeObject(authorizationModel)}");
-
+			
 			return authorizationModel;
 		}
 	}

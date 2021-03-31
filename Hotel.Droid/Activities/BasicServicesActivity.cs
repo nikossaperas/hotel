@@ -103,7 +103,7 @@ namespace Hotel.Droid.Activities
 				ServiceRequestButtonStopLoading();
 				UIHelper.ShowAlert(this, GetString(Resource.String.NotLoggedInText));
 			}
-			else if (await ServicesProvider.Account.HasReservationExpired())
+			else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
 			{
 				ServiceRequestButtonStopLoading();
 				UIHelper.ShowAlert(this, GetString(Resource.String.ExpiredReservation));
