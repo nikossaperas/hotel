@@ -211,8 +211,23 @@ namespace Hotel.iOS
 
         public void HandleCategorySelected(int categoryIndex)
         {
+            //Goto BreakfastRequestCategoryItemsViewController
+            var currentNavigationController = UIHelpers.GetCurrentNavigationController();
+            var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.BreakfastRequestCategoryItemsViewController.ToString());
 
+            if (!(targetViewController is BreakfastRequestCategoryItemsViewController breakfastRequestCategoryItemsViewController))
+                    return;
 
+            string categoryId = (this.BreakfastCategoriesUITableView.Source as BreakfastCategoriesTableViewSource)?.GetModel()?.ElementAt(categoryIndex)?.CategoryId;
+
+            bool validCategoryId = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().Any(i=>i.CategoryId == categoryId && i.IsCategory);
+
+            if (string.IsNullOrEmpty(categoryId) || !validCategoryId)
+                return;
+
+            breakfastRequestCategoryItemsViewController.CategoryId = categoryId;
+
+            (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
         }
 
         public override void ViewDidDisappear(bool animated)
@@ -283,7 +298,12 @@ namespace Hotel.iOS
             public string GetModelVersion()
             {
                 return this.MenuVersion;
-            } 
+            }
+
+            public List<BreakfastMenuItemFlatModel> GetModel()
+            {
+                return this.MenuCategories;
+            }
 
             public override UITableViewCell GetCell(UITableView tableView, NSIndexPath indexPath)
             {

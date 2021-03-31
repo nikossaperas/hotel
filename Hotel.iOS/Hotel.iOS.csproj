@@ -378,6 +378,14 @@
     </Compile>
     <Compile Include="Services\BreakfastRequestBasket.cs" />
     <BundleResource Include="Resources\.DS_Store" />
+    <Compile Include="ViewControllers\BreakfastRequestCategoryItemsViewController.cs" />
+    <Compile Include="ViewControllers\BreakfastRequestCategoryItemsViewController.designer.cs">
+      <DependentUpon>BreakfastRequestCategoryItemsViewController.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TableCells\BreakfastRequestCategoryItemsTableViewCell.cs" />
+    <Compile Include="TableCells\BreakfastRequestCategoryItemsTableViewCell.designer.cs">
+      <DependentUpon>BreakfastRequestCategoryItemsTableViewCell.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">
