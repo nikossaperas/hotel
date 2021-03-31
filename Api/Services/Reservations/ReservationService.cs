@@ -7,6 +7,7 @@ using Framework.Models;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -243,6 +244,7 @@ namespace Api.Services.Reservations
 
 		public async Task<Authorization> VerifyReservationCode(string reservationCode, string installationId)
 		{
+			//TODO: Remove this!
 			this.Logger.LogInformation($"Verifying Reservation Code: {reservationCode}");
 
 			Reservation reservation = await GetReservation(reservationCode);
@@ -267,7 +269,8 @@ namespace Api.Services.Reservations
 				RoomNumber = reservation.RoomNumber
 			};
 
-			this.Logger.LogInformation($"Verify Reservation Code {reservationCode} success");
+			//TODO: Remove this!
+			this.Logger.LogInformation($"Verify Reservation Code {reservationCode} success - returning authorization Model: {JsonConvert.SerializeObject(authorizationModel)}");
 
 			return authorizationModel;
 		}
