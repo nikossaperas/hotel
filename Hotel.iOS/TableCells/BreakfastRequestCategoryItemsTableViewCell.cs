@@ -27,8 +27,12 @@ namespace Hotel.iOS
         public void MakeLayout()
         {
             //Making the Buttons round
-            //this.FirstButton.Layer.CornerRadius = 22;
-            //this.SecondButton.Layer.CornerRadius = 22;
+            this.FirstImageView.Layer.CornerRadius = this.FirstImageView.Frame.Size.Height/2;
+            this.FirstImageView.Layer.MasksToBounds = false;
+            this.FirstImageView.ClipsToBounds = true;
+            this.SecondImageView.Layer.CornerRadius = this.SecondImageView.Frame.Size.Height/2;
+            this.SecondImageView.Layer.MasksToBounds = false;
+            this.SecondImageView.ClipsToBounds = true;
         }
 
         public void UpdateContent(BreakfastMenuItemFlatModel firstCategoryItem, BreakfastMenuItemFlatModel secondCategoryItem)
@@ -47,21 +51,18 @@ namespace Hotel.iOS
             Task.Run(async () =>
             {
                 try
-                {
-                    //TODO: Set the place holder image!
-
-                    UIImage imageOneStream = await ImageService.Instance
+                {                    
+                    UIImage uiImageOne = await ImageService.Instance
                          .LoadUrl(Urls.GetBreakfastImageUrl(imageName))
                          .Retry(3)
                          .AsUIImageAsync();
                     
                     if (this.FirstItemId == id)
-                    {
-                        //UIImage imageOne = UIImage.LoadFromData(NSData.FromStream(imageOneStream));
+                    {                        
                         MainThread.BeginInvokeOnMainThread(() =>
                         {
-                            this.FirstButton.SetImage(imageOneStream, UIControlState.Normal);
-                            this.FirstButton.ContentMode = UIViewContentMode.ScaleAspectFill;
+                            this.FirstImageView.Image = uiImageOne;
+                            this.FirstImageView.ContentMode = UIViewContentMode.ScaleAspectFill;
                         });
                     }
                 }
@@ -78,19 +79,17 @@ namespace Hotel.iOS
             {
                 try
                 {
-                    //TODO: Set the place holder image!
-
-                    System.IO.Stream imageTwoStream = await ImageService.Instance
+                    UIImage uiImageTwo = await ImageService.Instance
                          .LoadUrl(Urls.GetBreakfastImageUrl(imageName))
                          .Retry(3)
-                         .AsJPGStreamAsync();
+                        .AsUIImageAsync();
 
                     if (this.SecondItemId == id)
-                    {
-                        UIImage imageOne = UIImage.LoadFromData(NSData.FromStream(imageTwoStream));
+                    {                        
                         MainThread.BeginInvokeOnMainThread(() =>
-                        {
-                            this.SecondButton.SetImage(imageOne, UIControlState.Normal);
+                        {                            
+                            this.SecondImageView.Image = uiImageTwo;
+                            this.SecondImageView.ContentMode = UIViewContentMode.ScaleAspectFill;
                         });
                     }
                 }
@@ -139,6 +138,9 @@ namespace Hotel.iOS
 
             if (this.SecondItemGestureRecognizer != null)
                 this.SecondStackView?.RemoveGestureRecognizer(this.SecondItemGestureRecognizer);
+
+            this.FirstImageView.Image = null;
+            this.SecondImageView.Image = null;
 
             this.ClickListener = null;
             base.DisposeSubscriptions();

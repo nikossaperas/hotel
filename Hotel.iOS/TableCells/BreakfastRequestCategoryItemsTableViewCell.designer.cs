@@ -13,7 +13,7 @@ namespace Hotel.iOS
 	partial class BreakfastRequestCategoryItemsTableViewCell
 	{
 		[Outlet]
-		UIKit.UIButton FirstButton { get; set; }
+		UIKit.UIImageView FirstImageView { get; set; }
 
 		[Outlet]
 		UIKit.UILabel FirstLabel { get; set; }
@@ -22,7 +22,7 @@ namespace Hotel.iOS
 		UIKit.UIStackView FirstStackView { get; set; }
 
 		[Outlet]
-		UIKit.UIButton SecondButton { get; set; }
+		UIKit.UIImageView SecondImageView { get; set; }
 
 		[Outlet]
 		UIKit.UILabel SecondLabel { get; set; }
@@ -32,34 +32,34 @@ namespace Hotel.iOS
 		
 		void ReleaseDesignerOutlets ()
 		{
-			if (FirstStackView != null) {
-				FirstStackView.Dispose ();
-				FirstStackView = null;
-			}
-
-			if (FirstButton != null) {
-				FirstButton.Dispose ();
-				FirstButton = null;
-			}
-
 			if (FirstLabel != null) {
 				FirstLabel.Dispose ();
 				FirstLabel = null;
 			}
 
-			if (SecondStackView != null) {
-				SecondStackView.Dispose ();
-				SecondStackView = null;
+			if (FirstImageView != null) {
+				FirstImageView.Dispose ();
+				FirstImageView = null;
 			}
 
-			if (SecondButton != null) {
-				SecondButton.Dispose ();
-				SecondButton = null;
+			if (FirstStackView != null) {
+				FirstStackView.Dispose ();
+				FirstStackView = null;
 			}
 
 			if (SecondLabel != null) {
 				SecondLabel.Dispose ();
 				SecondLabel = null;
+			}
+
+			if (SecondImageView != null) {
+				SecondImageView.Dispose ();
+				SecondImageView = null;
+			}
+
+			if (SecondStackView != null) {
+				SecondStackView.Dispose ();
+				SecondStackView = null;
 			}
 		}
 	}
