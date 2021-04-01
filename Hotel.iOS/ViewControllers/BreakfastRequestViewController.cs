@@ -218,9 +218,9 @@ namespace Hotel.iOS
             if (!(targetViewController is BreakfastRequestCategoryItemsViewController breakfastRequestCategoryItemsViewController))
                     return;
 
-            string categoryId = (this.BreakfastCategoriesUITableView.Source as BreakfastCategoriesTableViewSource)?.GetModel()?.ElementAt(categoryIndex)?.CategoryId;
+            string categoryId = (this.BreakfastCategoriesUITableView.Source as BreakfastCategoriesTableViewSource)?.GetModel()?.ElementAt(categoryIndex)?.Id;
 
-            bool validCategoryId = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().Any(i=>i.CategoryId == categoryId && i.IsCategory);
+            bool validCategoryId = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().Any(i=>i.Id == categoryId && i.IsCategory);
 
             if (string.IsNullOrEmpty(categoryId) || !validCategoryId)
                 return;

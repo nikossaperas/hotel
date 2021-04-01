@@ -249,7 +249,7 @@ namespace Api.Services.Breakfast
 				//Soultion: Before returning the result check that the menu is not currently been updated
 				//if (this.ThreadSafetyGuard.IsLocked(BreakfastMenuUpdate.BreakfastMenuUpdateLockId))
 				//{
-					//TODO: Remove the previous Breakfast Request and reSubmit
+					//Remove the previous Breakfast Request and reSubmit
 				//	await SubmitBreakfastRequest(breakfastRequest);
 				//}					
 

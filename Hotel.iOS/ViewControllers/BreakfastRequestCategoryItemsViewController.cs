@@ -5,6 +5,8 @@ using Hotel.iOS.Helpers;
 using Framework.Models;
 using UIKit;
 using System.Collections.Generic;
+using Hotel.iOS.Interfaces;
+using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.iOS
 {
@@ -32,7 +34,7 @@ namespace Hotel.iOS
         {
             base.ViewWillAppear(animated);
 
-            BreakfastMenuItemFlatModel category = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.CategoryId == this.CategoryId && i.IsCategory);
+            BreakfastMenuItemFlatModel category = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == this.CategoryId && i.IsCategory);
             if (category == null)
                 return;
 
@@ -45,7 +47,7 @@ namespace Hotel.iOS
 
         private void InitFlow()
         {
-            BreakfastMenuItemFlatModel category = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.CategoryId == this.CategoryId && i.IsCategory);
+            BreakfastMenuItemFlatModel category = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == this.CategoryId && i.IsCategory);
             if (category == null)
                 return;
 
@@ -66,24 +68,22 @@ namespace Hotel.iOS
         public override void DisposeSubscriptions()
         {
             //Dispose all click subscriptions on all cells!
-            var totalRows = this.BreakfastRequestCategoryItemsUITableView.NumberOfRowsInSection(1);
+            var totalRows = this.BreakfastRequestCategoryItemsUITableView.NumberOfRowsInSection((nint)0);
             for(int i = 0; i < totalRows; i++)
             {
                 try
-                {
-                    //TODO:Move on from here!(Set the listener on every cell - set Bind Subscriptions/Dispose etc etc)
-                    BreakfastRequestCategoryItemsTableViewCell cell = this.BreakfastRequestCategoryItemsUITableView.CellAt(NSIndexPath.FromIndex((nuint)i)) as BreakfastRequestCategoryItemsTableViewCell;
-                    //cell.DisposeSubscriptions();
+                {                    
+                    IDisposableTableCell disposableTableCell = this.BreakfastRequestCategoryItemsUITableView.CellAt(NSIndexPath.FromRowSection((nint)i,(nint)0)) as IDisposableTableCell;
+                    disposableTableCell?.DisposeSubscriptions();
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
-
+                    Crashes.TrackError(ex);
                 }
             }            
 
             base.DisposeSubscriptions();
         }
-
 
         public override void Activated()
         {
@@ -96,6 +96,11 @@ namespace Hotel.iOS
         {
             DisposeSubscriptions();
             base.DeActivated();
+        }
+
+        public void CategoryItemClicked(string itemId)
+        {
+            //Show the botom shit dialog fragment
         }
 
         private class BreakfastCategoryItemsTableViewSource : UITableViewSource
@@ -121,6 +126,8 @@ namespace Hotel.iOS
                 {
                     breakfastRequestCategoryItemsTableViewCell.MakeLayout();
                     breakfastRequestCategoryItemsTableViewCell.UpdateContent(modelOneItem,modelTwoItem);
+                    breakfastRequestCategoryItemsTableViewCell.SetClickListener(new CategoryItemClickListener());
+                    breakfastRequestCategoryItemsTableViewCell.BindSubscriptions();
                 }
 
                 return tableCell;
@@ -134,6 +141,19 @@ namespace Hotel.iOS
             public override nint RowsInSection(UITableView tableview, nint section)
             {
                 return (int)Math.Ceiling((decimal)this.BreakfastCategoryItemsModels.Count / 2);
+            }
+        }
+
+        private class CategoryItemClickListener : IOnClickListener
+        {
+            public void OnClick(object input = null)
+            {
+                //Get current View controller
+                var currentViewController = UIHelpers.GetCurrentViewController();
+                if(currentViewController is BreakfastRequestCategoryItemsViewController breakfastRequestCategoryItemsViewController)
+                {
+                    breakfastRequestCategoryItemsViewController.CategoryItemClicked(input?.ToString());                    
+                }                
             }
         }
     }
