@@ -17,8 +17,9 @@ namespace Hotel.Droid.Activities
 	[Activity(WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class BreakfastRequestCategoryItemsActivity : AbstractActivity
 	{
-		private RecyclerView breakfastRequestCategoryItemsRecycler;
-		private string categoryId;
+		private RecyclerView breakfastRequestCategoryItemsRecycler {get;set; }
+		private BreakfastRequestItemBottomSheetDialogFragment BreakfastRequestItemBottomSheetDialogFragment{get;set;}
+		private string CategoryId{get;set;}
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -40,15 +41,14 @@ namespace Hotel.Droid.Activities
 				this.SupportActionBar.CustomView = titleBarView;
 		}
 
-
 		public void Init()
 		{
-			this.categoryId = this.Intent?.GetStringExtra("CategoryId");
+			this.CategoryId = this.Intent?.GetStringExtra("CategoryId");
 
-			if (string.IsNullOrEmpty(this.categoryId))
+			if (string.IsNullOrEmpty(this.CategoryId))
 				Finish();
 
-			string categoryTitle = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu()?.FirstOrDefault(i => i.IsCategory && i.Id == this.categoryId)?.Title;
+			string categoryTitle = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu()?.FirstOrDefault(i => i.IsCategory && i.Id == this.CategoryId)?.Title;
 			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
 			if (titleBarTextView != null)
 			{
@@ -62,7 +62,7 @@ namespace Hotel.Droid.Activities
 				return;
 
 			List<BreakfastMenuItemFlatModel> categoryItems = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu()?
-				.Where(i => i.IsCategory == false && i.CategoryId == this.categoryId)?
+				.Where(i => i.IsCategory == false && i.CategoryId == this.CategoryId)?
 				.Select(i => i.GetCopy())?.ToList();
 
 			if (this.breakfastRequestCategoryItemsRecycler.GetLayoutManager() == null)
@@ -79,11 +79,10 @@ namespace Hotel.Droid.Activities
 			CreateSubscriptions();
 		}
 
-
 		protected override void OnSaveInstanceState(Bundle outState)
 		{
 			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
-			existingExtras.PutString("CategoryId", this.categoryId);
+			existingExtras.PutString("CategoryId", this.CategoryId);
 			this.Intent?.PutExtras(existingExtras);
 			base.OnSaveInstanceState(outState);
 		}
@@ -126,9 +125,7 @@ namespace Hotel.Droid.Activities
 
 		public void CategoryItemClick(string itemId)
 		{
-			//TODO: Category Item Click -> Show Bottom Dialog Fragment
-
-			BreakfastRequestItemBottomSheetDialogFragment bottomSheetDialogFragment = new BreakfastRequestItemBottomSheetDialogFragment();			
+			BreakfastRequestItemBottomSheetDialogFragment bottomSheetDialogFragment = new BreakfastRequestItemBottomSheetDialogFragment(itemId);			
 			bottomSheetDialogFragment.Show(this.SupportFragmentManager,itemId);			
 		}
 
