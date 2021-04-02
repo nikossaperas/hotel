@@ -205,7 +205,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="110" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="eP5-Sf-V3Z" userLabel="Breakfast Request Category Items Table View">
-                                <rect key="frame" x="0.0" y="44" width="375" height="734"/>
+                                <rect key="frame" x="0.0" y="88" width="375" height="690"/>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="BreakfastRequestCategoryItemsTableViewCell" id="wkI-Oc-xNY" customClass="BreakfastRequestCategoryItemsTableViewCell">
@@ -334,7 +334,7 @@
                         <constraints>
                             <constraint firstItem="WyD-ZJ-EY0" firstAttribute="top" secondItem="UdI-vr-J4h" secondAttribute="bottom" id="A6I-Nb-h74"/>
                             <constraint firstItem="eP5-Sf-V3Z" firstAttribute="leading" secondItem="cIf-bP-VZd" secondAttribute="leading" id="KA5-rh-sQ4"/>
-                            <constraint firstItem="eP5-Sf-V3Z" firstAttribute="top" secondItem="8de-w0-YbV" secondAttribute="bottom" id="Q3s-uq-WdA"/>
+                            <constraint firstItem="eP5-Sf-V3Z" firstAttribute="top" secondItem="8de-w0-YbV" secondAttribute="bottom" constant="44" id="Onk-EZ-mKR"/>
                             <constraint firstItem="UdI-vr-J4h" firstAttribute="leading" secondItem="cIf-bP-VZd" secondAttribute="leading" id="WrL-Kl-p6l"/>
                             <constraint firstItem="eP5-Sf-V3Z" firstAttribute="trailing" secondItem="cIf-bP-VZd" secondAttribute="trailing" id="cJG-Bc-QVS"/>
                             <constraint firstAttribute="trailing" secondItem="UdI-vr-J4h" secondAttribute="trailing" id="loe-9R-N5t"/>

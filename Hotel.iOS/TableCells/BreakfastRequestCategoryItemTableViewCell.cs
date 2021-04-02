@@ -32,13 +32,13 @@ namespace Hotel.iOS
             this.BreakfastRequestCategoryItemCardLabel.Layer.CornerRadius = 4.0f;
             this.BreakfastRequestCategoryItemCardLabel.Layer.MasksToBounds = true;
 
-            BreakfastRequestCategoryItemCardView.Layer.CornerRadius = 20.0f;
+            BreakfastRequestCategoryItemCardView.Layer.CornerRadius = 4.0f;
             BreakfastRequestCategoryItemCardView.Layer.ShadowColor = UIColor.Gray.CGColor;
             BreakfastRequestCategoryItemCardView.Layer.ShadowOffset = new CGSize(width: 0.0, height: 0.0);
             BreakfastRequestCategoryItemCardView.Layer.ShadowRadius = 12.0f;
             BreakfastRequestCategoryItemCardView.Layer.ShadowOpacity = 0.7f;
 
-            BreakfastRequestCategoryItemCardWrapper.Layer.CornerRadius = 20.0f;
+            BreakfastRequestCategoryItemCardWrapper.Layer.CornerRadius = 4.0f;
             BreakfastRequestCategoryItemCardWrapper.Layer.MasksToBounds = true;
                         
             this.BreakfastRequestCategoryItemCardImageView.ContentMode = UIViewContentMode.ScaleAspectFill;
