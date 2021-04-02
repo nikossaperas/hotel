@@ -68,12 +68,12 @@ namespace Hotel.iOS
         public override void DisposeSubscriptions()
         {
             //Dispose all click subscriptions on all cells!
-            var totalRows = this.BreakfastRequestCategoryItemsUITableView.NumberOfRowsInSection((nint)0);
+            var totalRows = this.BreakfastRequestCategoryItemsUITableView.NumberOfRowsInSection(0);
             for(int i = 0; i < totalRows; i++)
             {
                 try
                 {                    
-                    IDisposableTableCell disposableTableCell = this.BreakfastRequestCategoryItemsUITableView.CellAt(NSIndexPath.FromRowSection((nint)i,(nint)0)) as IDisposableTableCell;
+                    IDisposableTableCell disposableTableCell = this.BreakfastRequestCategoryItemsUITableView.CellAt(NSIndexPath.FromRowSection(i,0)) as IDisposableTableCell;
                     disposableTableCell?.DisposeSubscriptions();
                 }
                 catch (Exception ex)
@@ -101,6 +101,25 @@ namespace Hotel.iOS
         public void CategoryItemClicked(string itemId)
         {
             //Show the botom shit dialog fragment
+            ShowBottomSheetDialogView();
+        }
+
+        private void ShowBottomSheetDialogView()
+        {
+            UIView.Animate(0.3, () => {
+
+                BreakfastRequestBottomSheetDialogViewHeightConstraint.Constant = 400;
+                this.View.LayoutIfNeeded();
+            });
+        }
+
+        private void HideBottomSheetDialogView()
+        {
+            UIView.Animate(0.3, () => {
+
+                BreakfastRequestBottomSheetDialogViewHeightConstraint.Constant = 0;
+                this.View.LayoutIfNeeded();
+            });
         }
 
         private class BreakfastCategoryItemsTableViewSource : UITableViewSource

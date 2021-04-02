@@ -322,16 +322,27 @@
                                     </tableViewCell>
                                 </prototypes>
                             </tableView>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="UdI-vr-J4h" userLabel="Batotm Sheet Dialog View">
+                                <rect key="frame" x="0.0" y="778" width="375" height="0.0"/>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" id="waD-eM-hEU"/>
+                                </constraints>
+                            </view>
                         </subviews>
                         <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="calibratedRGB"/>
                         <constraints>
+                            <constraint firstItem="WyD-ZJ-EY0" firstAttribute="top" secondItem="UdI-vr-J4h" secondAttribute="bottom" id="A6I-Nb-h74"/>
                             <constraint firstItem="eP5-Sf-V3Z" firstAttribute="leading" secondItem="cIf-bP-VZd" secondAttribute="leading" id="KA5-rh-sQ4"/>
                             <constraint firstItem="eP5-Sf-V3Z" firstAttribute="top" secondItem="8de-w0-YbV" secondAttribute="bottom" id="Q3s-uq-WdA"/>
+                            <constraint firstItem="UdI-vr-J4h" firstAttribute="leading" secondItem="cIf-bP-VZd" secondAttribute="leading" id="WrL-Kl-p6l"/>
                             <constraint firstItem="eP5-Sf-V3Z" firstAttribute="trailing" secondItem="cIf-bP-VZd" secondAttribute="trailing" id="cJG-Bc-QVS"/>
+                            <constraint firstAttribute="trailing" secondItem="UdI-vr-J4h" secondAttribute="trailing" id="loe-9R-N5t"/>
                             <constraint firstItem="eP5-Sf-V3Z" firstAttribute="bottom" secondItem="WyD-ZJ-EY0" secondAttribute="top" id="w4j-Q9-g5m"/>
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="BreakfastRequestBottomSheetDialogViewHeightConstraint" destination="waD-eM-hEU" id="3Q2-Sy-JRs"/>
                         <outlet property="BreakfastRequestCategoryItemsUITableView" destination="eP5-Sf-V3Z" id="QFA-oc-Njo"/>
                     </connections>
                 </viewController>

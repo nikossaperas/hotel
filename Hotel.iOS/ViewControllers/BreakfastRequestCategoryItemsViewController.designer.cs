@@ -13,6 +13,9 @@ namespace Hotel.iOS
 	partial class BreakfastRequestCategoryItemsViewController
 	{
 		[Outlet]
+		UIKit.NSLayoutConstraint BreakfastRequestBottomSheetDialogViewHeightConstraint { get; set; }
+
+		[Outlet]
 		UIKit.UITableView BreakfastRequestCategoryItemsUITableView { get; set; }
 		
 		void ReleaseDesignerOutlets ()
@@ -20,6 +23,11 @@ namespace Hotel.iOS
 			if (BreakfastRequestCategoryItemsUITableView != null) {
 				BreakfastRequestCategoryItemsUITableView.Dispose ();
 				BreakfastRequestCategoryItemsUITableView = null;
+			}
+
+			if (BreakfastRequestBottomSheetDialogViewHeightConstraint != null) {
+				BreakfastRequestBottomSheetDialogViewHeightConstraint.Dispose ();
+				BreakfastRequestBottomSheetDialogViewHeightConstraint = null;
 			}
 		}
 	}
