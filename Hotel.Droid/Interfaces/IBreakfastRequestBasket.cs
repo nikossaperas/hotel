@@ -8,7 +8,7 @@ namespace Hotel.Droid.Interfaces
 	{
 		void SetMenuModel(List<BreakfastMenuItemFlatModel> menu, string version);
 		int GetBasketCount();
-		void AddItemToBasket(BreakfastMenuItemFlatModel model);
+		void SetItemToBasket(BreakfastMenuItemFlatModel model);
 		void RemoveItemFromBasket(string modelId);
 		void ClearBasket();
 		List<BreakfastMenuItemFlatModel> GetBasketItems();

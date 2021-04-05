@@ -75,15 +75,11 @@ namespace Hotel.Droid.Services
             return this.basketObservable;
         }
 
-        public void AddItemToBasket(BreakfastMenuItemFlatModel model)
+        public void SetItemToBasket(BreakfastMenuItemFlatModel model)
         {
             if (this.Basket.ContainsKey(model.Id))
             {
-                this.Basket[model.Id].Quantity += model.Quantity;
-                if (!string.IsNullOrEmpty(model.Notes))
-                {
-                    this.Basket[model.Id].Notes += "," + model.Notes;
-                }
+                this.Basket[model.Id].Quantity = model.Quantity;               
             }
             else
             {

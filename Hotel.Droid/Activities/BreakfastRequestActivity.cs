@@ -131,14 +131,14 @@ namespace Hotel.Droid.Activities
 						   UIHelper.GetTransparentColor(),  UIHelper.GetTransparentColor()
 			});
 
-			if (ServicesProvider.BreakfastRequestBasket.GetBasketCount() > 0)
+			if (ServicesProvider.BreakfastRequestBasket.GetBasketCount() == 0)
 			{
-				goToBasketButtonWrapper.Visibility = ViewStates.Visible;
-				goToBasketBadgeTextView.Text = ServicesProvider.MealRequestBasket.GetBasketCount().ToString();
+				goToBasketButtonWrapper.Visibility = ViewStates.Gone;
 			}
 			else
 			{
-				goToBasketButtonWrapper.Visibility = ViewStates.Gone;
+				goToBasketButtonWrapper.Visibility = ViewStates.Visible;
+				goToBasketBadgeTextView.Text = ServicesProvider.MealRequestBasket.GetBasketCount().ToString();
 			}
 
 			CreateBreakfastMenuVersionSubscriptions();

@@ -1,34 +1,41 @@
-﻿using Android.App;
-using Android.Content;
-using Android.OS;
-using Android.Runtime;
+﻿using Android.OS;
 using Android.Views;
 using Android.Widget;
 using AndroidX.AppCompat.Widget;
 using Google.Android.Material.BottomSheet;
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Reactive.Concurrency;
 using System.Reactive.Linq;
-using System.Text;
 using System.Threading;
 using Framework.Common;
+using Hotel.Droid.Services;
+using System.Threading.Tasks;
+using FFImageLoading;
+using Microsoft.AppCenter.Crashes;
+using Framework.Helpers;
+using Framework.Models;
 
 namespace Hotel.Droid.Fragments
 {
 	public class BreakfastRequestItemBottomSheetDialogFragment : BottomSheetDialogFragment
 	{
-		private Button CloseButton { get; set; }
+		private ImageButton CloseButton { get; set; }
 		private AppCompatImageView ItemImageView { get; set; }
 		private AppCompatImageView RemoveImageView { get; set; }
 		private AppCompatImageView AddImageView { get; set; }
+		private TextView ItemCountTextView { get; set; }
+		private Button AddToBasketButton { get; set; }
 		private IDisposable CloseClickObservable { get; set; }
-		private string CategoryItem {get;set;}
+		private IDisposable AddClickObservable { get; set; }
+		private IDisposable RemoveClickObservable { get; set; }
+		private IDisposable AddtoBasketClickObservable { get; set; }
 
-		public BreakfastRequestItemBottomSheetDialogFragment(string categoryItem)
+		private string ItemId { get; set; }
+
+		public BreakfastRequestItemBottomSheetDialogFragment(string itemId)
 		{
-			this.CategoryItem = categoryItem;
+			this.ItemId = itemId;
 		}
 
 		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
@@ -38,14 +45,53 @@ namespace Hotel.Droid.Fragments
 
 		private void Init()
 		{
-			this.CloseButton = this.View.FindViewById<Button>(Resource.Id.dialog_fragment_breakfast_request_close_button);
+			this.CloseButton = this.View.FindViewById<ImageButton>(Resource.Id.dialog_fragment_breakfast_request_close_button);
 			this.ItemImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.dialog_fragment_breakfast_request_item_image_view);
 			this.RemoveImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.dialog_fragment_breakfast_request_item_details_image_view_remove);
 			this.AddImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.dialog_fragment_breakfast_request_item_details_image_view_add);
+			this.ItemCountTextView = this.View.FindViewById<TextView>(Resource.Id.dialog_fragment_breakfast_request_item_count);
+			this.AddToBasketButton = this.View.FindViewById<Button>(Resource.Id.dialog_fragment_breakfast_request_add_to_basket_button);
 
-			if (this.CloseButton == null || this.ItemImageView == null || this.RemoveImageView == null || this.AddImageView == null)
+			if (this.CloseButton == null || this.ItemImageView == null || this.RemoveImageView == null || this.AddImageView == null || this.ItemCountTextView == null || this.AddToBasketButton == null)
 				return;
 
+			int itemCount = ServicesProvider.BreakfastRequestBasket.GetBasketItems().Count(i => i.Id == this.ItemId);
+			this.ItemCountTextView.Text = itemCount == 0 ? "1" : itemCount.ToString();
+
+			SetImage();
+
+			BindSubscriptions();
+		}
+
+		private void SetImage()
+		{
+			Task.Run(async () =>
+			{
+				try
+				{
+					var imageName = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == this.ItemId)?.Image;
+
+					if (string.IsNullOrEmpty(imageName))
+						return;
+
+					var drawable = await ImageService.Instance
+						 .LoadUrl(Urls.GetBreakfastImageUrl(imageName))
+						 .Retry(3)
+						 .FadeAnimation(true)
+						 .AsBitmapDrawableAsync();
+
+					this.ItemImageView.SetImageDrawable(drawable);
+
+				}
+				catch (Exception ex)
+				{
+					Crashes.TrackError(ex);
+				}
+			});
+		}
+
+		private void BindSubscriptions()
+		{
 			//Close Button
 			this.CloseClickObservable?.Dispose();
 			this.CloseClickObservable = Observable.FromEventPattern(
@@ -56,17 +102,75 @@ namespace Hotel.Droid.Fragments
 				.SubscribeOn(TaskPoolScheduler.Default)
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (obj) =>
-				{
-					DisposeSubscriptions();
+				{					
 					this.Dismiss();
+				});
+
+			//Add Button
+			this.AddClickObservable?.Dispose();
+			this.AddClickObservable = Observable.FromEventPattern(
+					handler => this.AddImageView.Click += handler,
+					handler => this.AddImageView.Click -= handler)
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe(onNext: (obj) =>
+				{
+					int currentCount = int.Parse(this.ItemCountTextView.Text);
+					this.ItemCountTextView.Text = (++currentCount).ToString();
+				});
+
+			//Remove Button
+			this.RemoveClickObservable?.Dispose();
+			this.RemoveClickObservable = Observable.FromEventPattern(
+					handler => this.RemoveImageView.Click += handler,
+					handler => this.RemoveImageView.Click -= handler)
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe(onNext: (obj) =>
+				{
+					int currentCount = int.Parse(this.ItemCountTextView.Text);
+					if (currentCount == 1)
+					{
+						this.Dismiss();
+					}
+					else
+					{
+						this.ItemCountTextView.Text = (--currentCount).ToString();
+					}
+				});
+
+			//Add to Bsasket Button
+			this.AddtoBasketClickObservable?.Dispose();
+			this.AddtoBasketClickObservable = Observable.FromEventPattern(
+					handler => this.AddToBasketButton.Click += handler,
+					handler => this.AddToBasketButton.Click -= handler)
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe(onNext: (obj) =>
+				{
+					BreakfastMenuItemFlatModel item = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == this.ItemId)?.GetCopy();
+					item.Quantity = int.Parse(this.ItemCountTextView.Text);
+					ServicesProvider.BreakfastRequestBasket.SetItemToBasket(item);
+										
+					this.Dismiss();
+
 				});
 		}
 
 		private void DisposeSubscriptions()
 		{
+			ImageService.Instance.CancelWorkForView(this.ItemImageView);
+			this.ItemImageView.SetImageDrawable(null);
 			this.CloseClickObservable?.Dispose();
-
-
+			this.AddClickObservable?.Dispose();
+			this.RemoveClickObservable?.Dispose();
+			this.AddtoBasketClickObservable?.Dispose();
 		}
 
 		public override void OnResume()
@@ -80,6 +184,5 @@ namespace Hotel.Droid.Fragments
 			DisposeSubscriptions();
 			base.OnStop();
 		}
-
 	}
 }

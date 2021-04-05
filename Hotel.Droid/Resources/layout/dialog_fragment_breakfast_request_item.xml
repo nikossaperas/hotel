@@ -3,18 +3,22 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:background="@color/colorBackground">
 
-    <Button
+    <ImageButton
         android:id="@+id/dialog_fragment_breakfast_request_close_button"
         android:layout_width="44dp"
         android:layout_height="44dp"
         android:layout_marginTop="16dp"
+        android:padding="4dp"
         android:background="@drawable/button_ripple"
+        android:scaleType="fitCenter"
+        android:src="@drawable/close"        
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
-    </Button>
+    </ImageButton>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -76,7 +80,6 @@
             android:textColor="@color/colorPrimaryDark"
             android:fontFamily="@font/laila"
             android:gravity="center"
-            android:text="100"
             android:singleLine="true"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
@@ -106,14 +109,13 @@
             android:id="@+id/dialog_fragment_breakfast_request_add_to_basket_button"
             android:layout_width="match_parent"
             android:layout_height="44dp"
-            android:layout_margin="32dp"
-            android:layout_gravity="bottom"
-            android:layout_alignParentBottom="true"
+            android:layout_margin="32dp"           
             android:background="@drawable/button_ripple"
             android:textColor="@android:color/white"
             android:textStyle="bold"
             android:text="Add to my breakfast"
-            app:layout_constraintTop_toBottomOf="@+id/dialog_fragment_breakfast_request_bottom_line_view">
+            app:layout_constraintTop_toBottomOf="@+id/dialog_fragment_breakfast_request_bottom_line_view"
+            app:layout_constraintBottom_toBottomOf="parent">
         </Button>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
