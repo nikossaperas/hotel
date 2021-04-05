@@ -25,6 +25,7 @@ namespace Hotel.Droid.Fragments
 		private AppCompatImageView RemoveImageView { get; set; }
 		private AppCompatImageView AddImageView { get; set; }
 		private TextView ItemCountTextView { get; set; }
+		private TextView ItemTitleTextView { get; set; }
 		private Button AddToBasketButton { get; set; }
 		private IDisposable CloseClickObservable { get; set; }
 		private IDisposable AddClickObservable { get; set; }
@@ -51,37 +52,45 @@ namespace Hotel.Droid.Fragments
 			this.AddImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.dialog_fragment_breakfast_request_item_details_image_view_add);
 			this.ItemCountTextView = this.View.FindViewById<TextView>(Resource.Id.dialog_fragment_breakfast_request_item_count);
 			this.AddToBasketButton = this.View.FindViewById<Button>(Resource.Id.dialog_fragment_breakfast_request_add_to_basket_button);
+			this.ItemTitleTextView = this.View.FindViewById<TextView>(Resource.Id.dialog_fragment_breakfast_request_item_title);
 
-			if (this.CloseButton == null || this.ItemImageView == null || this.RemoveImageView == null || this.AddImageView == null || this.ItemCountTextView == null || this.AddToBasketButton == null)
+			if (this.CloseButton == null || this.ItemImageView == null || this.RemoveImageView == null ||
+				this.AddImageView == null || this.ItemCountTextView == null || this.AddToBasketButton == null ||
+				this.ItemTitleTextView == null)
 				return;
+
+			//Make dialog transparent
+			(this.View?.Parent as View)?.SetBackgroundColor(Android.Graphics.Color.Transparent);
 
 			int itemCount = ServicesProvider.BreakfastRequestBasket.GetBasketItems().Count(i => i.Id == this.ItemId);
 			this.ItemCountTextView.Text = itemCount == 0 ? "1" : itemCount.ToString();
 
-			SetImage();
+			BreakfastMenuItemFlatModel item = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == this.ItemId);
+
+			if (item == null)
+				this.Dismiss();
+
+			this.ItemTitleTextView.Text = item.Title;
+
+			SetImage(item.Image);
 
 			BindSubscriptions();
 		}
 
-		private void SetImage()
+		private void SetImage(string imageName)
 		{
+			if (string.IsNullOrEmpty(imageName))
+				return;
+
 			Task.Run(async () =>
 			{
 				try
 				{
-					var imageName = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == this.ItemId)?.Image;
-
-					if (string.IsNullOrEmpty(imageName))
-						return;
-
-					var drawable = await ImageService.Instance
-						 .LoadUrl(Urls.GetBreakfastImageUrl(imageName))
-						 .Retry(3)
-						 .FadeAnimation(true)
-						 .AsBitmapDrawableAsync();
-
-					this.ItemImageView.SetImageDrawable(drawable);
-
+					await ImageService.Instance
+						.LoadUrl(Urls.GetBreakfastImageUrl(imageName))
+						.Retry(3)
+						.FadeAnimation(true)
+						.IntoAsync(this.ItemImageView);
 				}
 				catch (Exception ex)
 				{
@@ -102,7 +111,7 @@ namespace Hotel.Droid.Fragments
 				.SubscribeOn(TaskPoolScheduler.Default)
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (obj) =>
-				{					
+				{
 					this.Dismiss();
 				});
 
@@ -111,7 +120,7 @@ namespace Hotel.Droid.Fragments
 			this.AddClickObservable = Observable.FromEventPattern(
 					handler => this.AddImageView.Click += handler,
 					handler => this.AddImageView.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsNormalDuration)))
 				.SelectMany(x => x.Take(1))
 				.SubscribeOn(TaskPoolScheduler.Default)
 				.ObserveOn(SynchronizationContext.Current)
@@ -126,7 +135,7 @@ namespace Hotel.Droid.Fragments
 			this.RemoveClickObservable = Observable.FromEventPattern(
 					handler => this.RemoveImageView.Click += handler,
 					handler => this.RemoveImageView.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsNormalDuration)))
 				.SelectMany(x => x.Take(1))
 				.SubscribeOn(TaskPoolScheduler.Default)
 				.ObserveOn(SynchronizationContext.Current)
@@ -157,7 +166,7 @@ namespace Hotel.Droid.Fragments
 					BreakfastMenuItemFlatModel item = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == this.ItemId)?.GetCopy();
 					item.Quantity = int.Parse(this.ItemCountTextView.Text);
 					ServicesProvider.BreakfastRequestBasket.SetItemToBasket(item);
-										
+
 					this.Dismiss();
 
 				});
