@@ -57,7 +57,7 @@ namespace Hotel.Droid.Services
 
         public int GetBasketCount()
         {
-            return this.Basket.Values.Where(basketItem => basketItem.IsAvailable).Sum(basketItem => basketItem.Quantity);
+            return this.Basket.Values.Sum(basketItem => basketItem.Quantity);
         }
 
         public List<BreakfastMenuItemFlatModel> GetBasketItems()
@@ -85,6 +85,8 @@ namespace Hotel.Droid.Services
             {
                 this.Basket.Add(model.Id, model);
             }
+
+            BasketChanged();
         }
 
         public void RemoveItemFromBasket(string modelId)

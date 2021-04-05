@@ -95,7 +95,7 @@ namespace Hotel.Droid.Activities
 						   UIHelper.GetTransparentColor(),  UIHelper.GetTransparentColor()
 				});
 
-			CreateSubscriptions();
+			BindSubscriptions();
 		}
 
 		protected override void OnSaveInstanceState(Bundle outState)
@@ -106,11 +106,11 @@ namespace Hotel.Droid.Activities
 			base.OnSaveInstanceState(outState);
 		}
 
-		private void CreateSubscriptions()
+		private void BindSubscriptions()
 		{
 			//Create Basket subscription
 			this.BasketSubscription?.Dispose();
-			this.BasketSubscription = ServicesProvider.MealRequestBasket.GetObservable().
+			this.BasketSubscription = ServicesProvider.BreakfastRequestBasket.GetObservable().
 			 SubscribeOn(TaskPoolScheduler.Default)
 			.ObserveOn(SynchronizationContext.Current)
 			.Subscribe(onNext:
