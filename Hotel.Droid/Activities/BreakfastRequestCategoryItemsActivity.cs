@@ -19,6 +19,7 @@ using Google.Android.Material.FloatingActionButton;
 using Hotel.Droid.Helpers;
 using Framework.Common;
 using Android.Content;
+using Xamarin.Essentials;
 
 namespace Hotel.Droid.Activities
 {
@@ -95,6 +96,8 @@ namespace Hotel.Droid.Activities
 						   UIHelper.GetTransparentColor(),  UIHelper.GetTransparentColor()
 				});
 
+			UpdateBasketView();
+
 			BindSubscriptions();
 		}
 
@@ -108,7 +111,7 @@ namespace Hotel.Droid.Activities
 
 		private void BindSubscriptions()
 		{
-			//Create Basket subscription
+			////Create Basket subscription
 			this.BasketSubscription?.Dispose();
 			this.BasketSubscription = ServicesProvider.BreakfastRequestBasket.GetObservable().
 			 SubscribeOn(TaskPoolScheduler.Default)
@@ -116,7 +119,10 @@ namespace Hotel.Droid.Activities
 			.Subscribe(onNext:
 				 (obj) =>
 				 {
-					 UpdateBasketView();
+					 MainThread.BeginInvokeOnMainThread(() =>
+					 {
+						 UpdateBasketView();
+					 });
 				 });
 
 			//Create Basket button click subscription
@@ -135,20 +141,20 @@ namespace Hotel.Droid.Activities
 				});
 		}
 
-		private void UpdateBasketView()
+		public void UpdateBasketView()
 		{
 			int breakfastItemCount = ServicesProvider.BreakfastRequestBasket.GetBasketCount();
 			if (breakfastItemCount == 0)
 			{
 				//Hide the basket
-				this.BasketConstraintLayout.Visibility = ViewStates.Gone;
+				this.BasketConstraintLayout.Visibility = ViewStates.Invisible;
 			}
 			else
 			{
-				//Set the bakset items count
+				//Set the bakset items count			
 				this.BasketConstraintLayout.Visibility = ViewStates.Visible;
 				this.BasketCountBadge.Text = breakfastItemCount.ToString();
-			}
+			}			
 		}
 
 		public void DisposeSubscriptions()

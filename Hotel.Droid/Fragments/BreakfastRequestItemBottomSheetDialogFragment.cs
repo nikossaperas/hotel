@@ -167,8 +167,7 @@ namespace Hotel.Droid.Fragments
 					item.Quantity = int.Parse(this.ItemCountTextView.Text);
 					ServicesProvider.BreakfastRequestBasket.SetItemToBasket(item);
 
-					this.Dismiss();
-
+					this.Dismiss();					
 				});
 		}
 
