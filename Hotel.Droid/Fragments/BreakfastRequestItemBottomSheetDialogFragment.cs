@@ -127,6 +127,7 @@ namespace Hotel.Droid.Fragments
 				.Subscribe(onNext: (obj) =>
 				{
 					int currentCount = int.Parse(this.ItemCountTextView.Text);
+					this.AddToBasketButton.Text = this.GetString(Resource.String.AddToMyBreakfast);
 					this.ItemCountTextView.Text = (++currentCount).ToString();
 				});
 
@@ -142,9 +143,13 @@ namespace Hotel.Droid.Fragments
 				.Subscribe(onNext: (obj) =>
 				{
 					int currentCount = int.Parse(this.ItemCountTextView.Text);
-					if (currentCount == 1)
+					int newCount = currentCount - 1;
+					if (newCount < 0)
+					{ }
+					else if (newCount == 0)
 					{
-						this.Dismiss();
+						this.ItemCountTextView.Text = newCount.ToString();
+						this.AddToBasketButton.Text = this.GetString(Resource.String.RemoveFromMyBreakfast);
 					}
 					else
 					{
@@ -163,9 +168,18 @@ namespace Hotel.Droid.Fragments
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (obj) =>
 				{
-					BreakfastMenuItemFlatModel item = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == this.ItemId)?.GetCopy();
-					item.Quantity = int.Parse(this.ItemCountTextView.Text);
-					ServicesProvider.BreakfastRequestBasket.SetItemToBasket(item);
+					int newItemQuantity = int.Parse(this.ItemCountTextView.Text);
+
+					if (newItemQuantity == 0)
+					{
+						ServicesProvider.BreakfastRequestBasket.RemoveItemFromBasket(this.ItemId);
+					}
+					else
+					{
+						BreakfastMenuItemFlatModel item = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == this.ItemId)?.GetCopy();
+						item.Quantity = newItemQuantity;
+						ServicesProvider.BreakfastRequestBasket.SetItemToBasket(item);
+					}
 
 					this.Dismiss();
 				});

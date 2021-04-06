@@ -141,14 +141,10 @@ namespace Hotel.Droid.Activities
 				goToBasketBadgeTextView.Text = ServicesProvider.BreakfastRequestBasket.GetBasketCount().ToString();
 			}
 
-			CreateBreakfastMenuVersionSubscriptions();
-
-			//Hide the keyboard
-			InputMethodManager imm = (InputMethodManager)(this).GetSystemService(Context.InputMethodService);
-			imm?.HideSoftInputFromWindow(this.ParentView.WindowToken, HideSoftInputFlags.None);
+			BindSubscriptions();
 		}
 
-		private void CreateBreakfastMenuVersionSubscriptions()
+		private void BindSubscriptions()
 		{
 			this.clickBasketObservable?.Dispose();
 			this.clickBasketObservable = Observable.FromEventPattern(

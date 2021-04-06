@@ -151,7 +151,7 @@
                         android:background="@drawable/button_ripple"
                         android:textColor="@android:color/white"
                         android:textStyle="bold"
-                        android:text="Add to my breakfast"
+                        android:text="@string/AddToMyBreakfast"
                         app:layout_constraintTop_toBottomOf="@+id/dialog_fragment_breakfast_request_bottom_line_view"
                         app:layout_constraintBottom_toBottomOf="parent">
                     </Button>
@@ -160,9 +160,6 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-    </androidx.cardview.widget.CardView>
-
-    
- 
+    </androidx.cardview.widget.CardView> 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

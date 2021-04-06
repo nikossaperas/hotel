@@ -94,6 +94,7 @@ namespace Hotel.Droid.Services
             if (this.Basket.ContainsKey(modelId))
             {
                 this.Basket.Remove(modelId);
+                 BasketChanged();
             }
         }
 

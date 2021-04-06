@@ -408,4 +408,6 @@
   <string name="BreakfastRequest">Breakfast Request</string>
   <string name="BreakfastRequestGettingMenu">Getting today\'s breakfast menu</string>
   <string name="BreakfastRequestMenuUpdated">Breakfast menu has just been updated!</string>
+  <string name="AddToMyBreakfast">ADD TO MY BREAKFAST</string>
+  <string name="RemoveFromMyBreakfast">REMOVE FROM MY BREAKFAST</string>
 </resources>

@@ -117,6 +117,8 @@ namespace Hotel.Droid.Fragments
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (obj) =>
 				{
+					ServicesProvider.BreakfastRequestBasket.ClearBasket();
+
 					Intent breakfastRequestActivityIntent = new Intent(Application.Context, typeof(BreakfastRequestActivity));
 					this.StartActivity(breakfastRequestActivityIntent);
 				});
