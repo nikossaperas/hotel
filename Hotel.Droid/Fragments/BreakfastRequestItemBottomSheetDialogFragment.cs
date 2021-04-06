@@ -62,7 +62,7 @@ namespace Hotel.Droid.Fragments
 			//Make dialog transparent
 			(this.View?.Parent as View)?.SetBackgroundColor(Android.Graphics.Color.Transparent);
 
-			int itemCount = ServicesProvider.BreakfastRequestBasket.GetBasketItems().Count(i => i.Id == this.ItemId);
+			int itemCount = ServicesProvider.BreakfastRequestBasket.GetBasketItems().FirstOrDefault(i => i.Id == this.ItemId)?.Quantity ?? 0;
 			this.ItemCountTextView.Text = itemCount == 0 ? "1" : itemCount.ToString();
 
 			BreakfastMenuItemFlatModel item = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == this.ItemId);
@@ -167,7 +167,7 @@ namespace Hotel.Droid.Fragments
 					item.Quantity = int.Parse(this.ItemCountTextView.Text);
 					ServicesProvider.BreakfastRequestBasket.SetItemToBasket(item);
 
-					this.Dismiss();					
+					this.Dismiss();
 				});
 		}
 

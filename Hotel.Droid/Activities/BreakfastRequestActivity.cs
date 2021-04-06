@@ -138,7 +138,7 @@ namespace Hotel.Droid.Activities
 			else
 			{
 				goToBasketButtonWrapper.Visibility = ViewStates.Visible;
-				goToBasketBadgeTextView.Text = ServicesProvider.MealRequestBasket.GetBasketCount().ToString();
+				goToBasketBadgeTextView.Text = ServicesProvider.BreakfastRequestBasket.GetBasketCount().ToString();
 			}
 
 			CreateBreakfastMenuVersionSubscriptions();
