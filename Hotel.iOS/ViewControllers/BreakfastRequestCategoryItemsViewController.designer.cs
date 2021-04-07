@@ -19,6 +19,15 @@ namespace Hotel.iOS
 		UIKit.UIButton AddToBreakfastButton { get; set; }
 
 		[Outlet]
+		UIKit.UIButton BasketButton { get; set; }
+
+		[Outlet]
+		UIKit.UIView BottomSheetBackgroundView { get; set; }
+
+		[Outlet]
+		UIKit.UIView BottomSheetDialogView { get; set; }
+
+		[Outlet]
 		UIKit.NSLayoutConstraint BreakfastRequestBottomSheetDialogViewHeightConstraint { get; set; }
 
 		[Outlet]
@@ -41,6 +50,26 @@ namespace Hotel.iOS
 		
 		void ReleaseDesignerOutlets ()
 		{
+			if (AddButton != null) {
+				AddButton.Dispose ();
+				AddButton = null;
+			}
+
+			if (AddToBreakfastButton != null) {
+				AddToBreakfastButton.Dispose ();
+				AddToBreakfastButton = null;
+			}
+
+			if (BasketButton != null) {
+				BasketButton.Dispose ();
+				BasketButton = null;
+			}
+
+			if (BottomSheetDialogView != null) {
+				BottomSheetDialogView.Dispose ();
+				BottomSheetDialogView = null;
+			}
+
 			if (BreakfastRequestBottomSheetDialogViewHeightConstraint != null) {
 				BreakfastRequestBottomSheetDialogViewHeightConstraint.Dispose ();
 				BreakfastRequestBottomSheetDialogViewHeightConstraint = null;
@@ -66,24 +95,19 @@ namespace Hotel.iOS
 				ItemTitleLabel = null;
 			}
 
-			if (RemoveButton != null) {
-				RemoveButton.Dispose ();
-				RemoveButton = null;
-			}
-
-			if (AddButton != null) {
-				AddButton.Dispose ();
-				AddButton = null;
-			}
-
 			if (QuantityLabel != null) {
 				QuantityLabel.Dispose ();
 				QuantityLabel = null;
 			}
 
-			if (AddToBreakfastButton != null) {
-				AddToBreakfastButton.Dispose ();
-				AddToBreakfastButton = null;
+			if (RemoveButton != null) {
+				RemoveButton.Dispose ();
+				RemoveButton = null;
+			}
+
+			if (BottomSheetBackgroundView != null) {
+				BottomSheetBackgroundView.Dispose ();
+				BottomSheetBackgroundView = null;
 			}
 		}
 	}

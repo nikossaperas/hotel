@@ -26,6 +26,7 @@ namespace Hotel.iOS
         private IDisposable AddButtonClickObservable { get; set; }
         private IDisposable AddToMyBreakfastClickObservable { get; set; }
         private IDisposable BasketSubscription { get; set; }
+        private UILabel BasketItemsCountBadgeUILabel { get; set; }
 
         public BreakfastRequestCategoryItemsViewController (IntPtr handle) : base (handle)
 		{
@@ -46,7 +47,30 @@ namespace Hotel.iOS
             this.ItemImageView.Layer.CornerRadius = this.ItemImageView.Frame.Size.Height / 2;
             this.ItemImageView.Layer.MasksToBounds = false;
             this.ItemImageView.ClipsToBounds = true;
-            this.ItemImageView.ContentMode = UIViewContentMode.ScaleAspectFill;            
+            this.ItemImageView.ContentMode = UIViewContentMode.ScaleAspectFill;
+
+
+            //Set the Basket Button
+            this.BasketButton.ImageEdgeInsets = new UIEdgeInsets(11, 11, 11, 11);
+
+            this.BasketItemsCountBadgeUILabel = new UILabel()
+            {
+                Frame = new CoreGraphics.CGRect(44, 0, 22, 22)
+            };
+            this.BasketItemsCountBadgeUILabel.BackgroundColor = UIColor.Red;
+            this.BasketItemsCountBadgeUILabel.Layer.MasksToBounds = true;
+            this.BasketItemsCountBadgeUILabel.Layer.CornerRadius = 11;
+
+            this.BasketItemsCountBadgeUILabel.TextAlignment = UITextAlignment.Center;
+            this.BasketItemsCountBadgeUILabel.TextColor = UIColor.White;
+
+            this.BasketButton.AddSubview(this.BasketItemsCountBadgeUILabel);
+            this.BasketButton.BringSubviewToFront(this.BasketItemsCountBadgeUILabel);
+
+            //Set Corner Radious on the dialog sheet
+            this.BottomSheetDialogView.ClipsToBounds = true;
+            this.BottomSheetDialogView.Layer.CornerRadius = 4;
+            this.BottomSheetDialogView.Layer.MaskedCorners = CoreAnimation.CACornerMask.MaxXMinYCorner|CoreAnimation.CACornerMask.MinXMinYCorner;
         }
 
         public override void ViewWillAppear(bool animated)
@@ -189,13 +213,15 @@ namespace Hotel.iOS
             if (breakfastItemCount == 0)
             {
                 //Hide the basket
-                //this.BasketConstraintLayout.Visibility = ViewStates.Invisible;
+                this.BasketButton.Hidden = true;
+                this.BasketItemsCountBadgeUILabel.Hidden = true;               
             }
             else
             {
-                //Set the bakset items count			
-                //this.BasketConstraintLayout.Visibility = ViewStates.Visible;
-                //this.BasketCountBadge.Text = breakfastItemCount.ToString();
+                //Set the bakset items count		
+                this.BasketButton.Hidden = false;
+                this.BasketItemsCountBadgeUILabel.Hidden = false;
+                this.BasketItemsCountBadgeUILabel.Text = breakfastItemCount.ToString();
             }
         }
 
@@ -283,6 +309,8 @@ namespace Hotel.iOS
             this.QuantityLabel.Text = itemCount == 0 ? "1" : itemCount.ToString();
 
             //Show the dialog
+            this.BottomSheetBackgroundView.Hidden = false;
+
             UIView.Animate(0.3, () => {
 
                 BreakfastRequestBottomSheetDialogViewHeightConstraint.Constant = 409;
@@ -296,6 +324,9 @@ namespace Hotel.iOS
             this.ItemImageView.Image = null;
 
             //ImageService.Instance.CancelWorkForView(this.ItemImageView);
+
+            //Hide the dialog
+            this.BottomSheetBackgroundView.Hidden = true;
 
             UIView.Animate(0.3, () => {
 
@@ -316,6 +347,8 @@ namespace Hotel.iOS
             public override UITableViewCell GetCell(UITableView tableView, NSIndexPath indexPath)
             {
                 var tableCell = tableView.DequeueReusableCell("BreakfastRequestCategoryItemsTableViewCell");
+
+                tableCell.SelectionStyle = UITableViewCellSelectionStyle.None;
 
                 int itemOneIndex = indexPath.Row * 2;
                 int itemTwoIndex = itemOneIndex + 1;

@@ -308,6 +308,9 @@ namespace Hotel.iOS
             public override UITableViewCell GetCell(UITableView tableView, NSIndexPath indexPath)
             {
                 var tableCell = tableView.DequeueReusableCell("BreakfastRequestCategoryItemTableViewCell");
+
+                tableCell.SelectionStyle = UITableViewCellSelectionStyle.None;
+
                 BreakfastMenuItemFlatModel categoryItem = this.MenuCategories?.ElementAtOrDefault(indexPath.Row);
                 if (tableCell is BreakfastRequestCategoryItemTableViewCell breakfastRequestCategoryItemTableViewCell && categoryItem != null)
                 {
