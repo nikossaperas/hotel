@@ -9,19 +9,21 @@ using Framework.Helpers;
 using Framework.Models;
 using Hotel.Droid.ViewHolders;
 using Microsoft.AppCenter.Crashes;
+using Android.Graphics;
+using AndroidX.Core.Content;
 
 namespace Hotel.Droid.Adapters
 {
 	public class BreakfastRequestCategoryItemsAdapter : RecyclerView.Adapter
 	{
 		private List<BreakfastMenuItemFlatModel> BreakfastCategoryItemsModels;
-		private string ModelVersion;
+		private string MenuVersion;
 		private View.IOnClickListener ItemClickListener { get; set; }
 
-		public BreakfastRequestCategoryItemsAdapter(List<BreakfastMenuItemFlatModel> models, string modelVersion, View.IOnClickListener clickListener)
+		public BreakfastRequestCategoryItemsAdapter(List<BreakfastMenuItemFlatModel> models, string menuVersion, View.IOnClickListener clickListener)
 		{
 			this.BreakfastCategoryItemsModels = models;
-			this.ModelVersion = modelVersion;
+			this.MenuVersion = menuVersion;
 			this.ItemClickListener = clickListener;
 		}
 
@@ -31,16 +33,6 @@ namespace Hotel.Droid.Adapters
 
 		public BreakfastRequestCategoryItemsAdapter(IntPtr javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
 		{
-		}
-
-		public void SetModel(List<BreakfastMenuItemFlatModel> models)
-		{
-			this.BreakfastCategoryItemsModels = models;
-		}
-
-		public void SetModelVersion(string version)
-		{
-			this.ModelVersion = version;
 		}
 
 		public List<BreakfastMenuItemFlatModel> GetModel()
@@ -64,14 +56,35 @@ namespace Hotel.Droid.Adapters
 				{
 					itemHolder.ImageViewOne.Tag = modelOneItem.Id.ToString();
 					itemHolder.CategoryItemTitleTextViewOne.Text = modelOneItem.Title;
-					SetImageOne(itemHolder, modelOneItem.Image, modelOneItem.Id);
+
+					if (modelOneItem.IsAvailable)
+					{
+						itemHolder.CategoryItemTitleTextViewOne.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.CategoryItemTitleTextViewOne.Context, Resource.Color.colorPrimaryDark)));
+					}
+					else
+					{
+						itemHolder.CategoryItemTitleTextViewOne.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.CategoryItemTitleTextViewOne.Context, Resource.Color.colorPrimaryLight)));
+					}
+
+
+					SetImageOne(itemHolder, modelOneItem.Image, modelOneItem.Id,modelOneItem.IsAvailable);
 				}
 
 				if (modelTwoItem != null)
 				{
 					itemHolder.ImageViewTwo.Tag = modelTwoItem.Id.ToString();
 					itemHolder.CategoryItemTitleTextViewTwo.Text = modelTwoItem.Title;
-					SetImageTwo(itemHolder, modelTwoItem.Image, modelTwoItem.Id);
+					
+					if (modelTwoItem.IsAvailable)
+					{
+						itemHolder.CategoryItemTitleTextViewTwo.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.CategoryItemTitleTextViewTwo.Context, Resource.Color.colorPrimaryDark)));
+					}
+					else
+					{
+						itemHolder.CategoryItemTitleTextViewTwo.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.CategoryItemTitleTextViewTwo.Context, Resource.Color.colorPrimaryLight)));
+					}
+					
+					SetImageTwo(itemHolder, modelTwoItem.Image, modelTwoItem.Id,modelTwoItem.IsAvailable);
 				}
 
 				itemHolder.SetClickListener(this.ItemClickListener);
@@ -79,12 +92,13 @@ namespace Hotel.Droid.Adapters
 			}
 		}
 
-		private void SetImageOne(BreakfastRequestCategoryItemsViewHolder itemHolder, string imageName, string id)
+		private void SetImageOne(BreakfastRequestCategoryItemsViewHolder itemHolder, string imageName, string id,bool isAvailable)
 		{
 			Task.Run(async () =>
 			{
 				try
 				{
+					//TODO: Get Black/White image if item not availiable
 					var drawableOne = await ImageService.Instance
 						 .LoadUrl(Urls.GetBreakfastImageUrl(imageName))
 						 .Retry(3)
@@ -102,12 +116,13 @@ namespace Hotel.Droid.Adapters
 			});
 		}
 
-		private void SetImageTwo(BreakfastRequestCategoryItemsViewHolder itemHolder, string imageName, string title)
+		private void SetImageTwo(BreakfastRequestCategoryItemsViewHolder itemHolder, string imageName, string title,bool isAvailable)
 		{
 			Task.Run(async () =>
 			{
 				try
 				{
+					//TODO: Get Black/White image if item not availiable
 					var drawableTwo = await ImageService.Instance
 						 .LoadUrl(Urls.GetBreakfastImageUrl(imageName))
 						 .Retry(3)
@@ -148,9 +163,15 @@ namespace Hotel.Droid.Adapters
 			return Resource.Layout.holder_breakfast_request_category_items;
 		}
 
-		public string GetModelVersion()
+		public void SetModel(List<BreakfastMenuItemFlatModel> models, string menuVersion)
 		{
-			return this.ModelVersion;
+			this.BreakfastCategoryItemsModels = models;
+			this.MenuVersion = menuVersion;
+		}
+
+		public string GetMenuVersion()
+		{
+			return this.MenuVersion;
 		}
 	}
 }

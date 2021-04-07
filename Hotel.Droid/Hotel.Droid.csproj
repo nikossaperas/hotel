@@ -141,9 +141,12 @@
     <Compile Include="Fragments\AccountFragment.cs" />
     <Compile Include="Fragments\BreakfastRequestItemBottomSheetDialogFragment.cs" />
     <Compile Include="Fragments\ServicesFragment.cs" />
+    <Compile Include="Helpers\GetBreakfastMenuTask.cs" />
     <Compile Include="Interfaces\IAccount.cs" />
+    <Compile Include="Interfaces\IBreakfastMenuVersionListener.cs" />
     <Compile Include="Interfaces\IBreakfastRequestBasket.cs" />
     <Compile Include="Interfaces\IGooglePlayInstallReferrerService.cs" />
+    <Compile Include="Listeners\BreakfastMenuVersionListener.cs" />
     <Compile Include="Services\BreakfastRequestBasket.cs" />
     <Compile Include="Services\FirebaseClient.cs" />
     <Compile Include="Fragments\AbstractFragment.cs" />

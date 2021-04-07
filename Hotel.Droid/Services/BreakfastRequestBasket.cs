@@ -42,19 +42,6 @@ namespace Hotel.Droid.Services
             return this.BreakfastMenu;
 		}
 
-        public void UpdateBasketItemsFromLatestMenu()
-        {
-            foreach (BreakfastMenuItemFlatModel basketItem in this.Basket.Values)
-            {
-                BreakfastMenuItemFlatModel latestBreakfastMenuItem = this.BreakfastMenu.FirstOrDefault(menuItem => menuItem.Id == basketItem.Id);
-                basketItem.IsAvailable = latestBreakfastMenuItem != null && latestBreakfastMenuItem.IsAvailable;
-                if (latestBreakfastMenuItem != null)
-                {
-                    basketItem.Price = latestBreakfastMenuItem.Price;
-                }
-            }
-        }
-
         public int GetBasketCount()
         {
             return this.Basket.Values.Sum(basketItem => basketItem.Quantity);

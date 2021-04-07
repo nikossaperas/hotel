@@ -42,30 +42,26 @@ namespace Hotel.Droid.Helpers
 			return snackBar;
 		}
 
-		public static void ShowSnackBar(Activity activity, string message, int duration,View view = null)
+		public static void ShowSnackBar(Activity activity, string message, int duration, View view = null)
 		{
 			View parentView = view ?? (activity as AbstractActivity)?.ParentView;
 
 			//check if current Activity is visible
 			if (IsActivityVisible(activity) && parentView != null)
 			{
-				Snackbar snackBar = Snackbar.Make(
-					parentView,
-					message,
-					duration);
-
+				Snackbar snackBar = Snackbar.Make(parentView, message, duration);
 				snackBar.Show();
 			}
 		}
-		
+
 		public static bool IsActivityVisible(Activity activity)
-		{	
+		{
 			if (activity == null || activity.IsFinishing || activity.IsDestroyed)
 				return false;
 
 			AbstractActivity currentActivity = HotelApplication.Instance.GetCurrentActivity();
 
-			return activity.GetType() == currentActivity.GetType() && ReferenceEquals(activity,currentActivity);
+			return activity.GetType() == currentActivity.GetType() && ReferenceEquals(activity, currentActivity);
 		}
 
 		public static AlertDialog GetAlert(Context context, string title, string message)

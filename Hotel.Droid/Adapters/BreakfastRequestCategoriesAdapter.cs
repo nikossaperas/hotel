@@ -11,13 +11,13 @@ namespace Hotel.Droid.Adapters
 	public class BreakfastRequestCategoriesAdapter : RecyclerView.Adapter
 	{
 		private List<BreakfastMenuItemFlatModel> BreakfastCategoriesModels;
-		private string ModelVersion;
+		private string MenuVersion;
 		private View.IOnClickListener ItemClickListener { get; set; }
 
 		public BreakfastRequestCategoriesAdapter(List<BreakfastMenuItemFlatModel> models, string modelVersion, View.IOnClickListener clickListener)
 		{
 			this.BreakfastCategoriesModels = models;
-			this.ModelVersion = modelVersion;
+			this.MenuVersion = modelVersion;
 			this.ItemClickListener = clickListener;
 		}
 
@@ -29,14 +29,10 @@ namespace Hotel.Droid.Adapters
 		{
 		}
 
-		public void SetModel(List<BreakfastMenuItemFlatModel> models)
+		public void SetModel(List<BreakfastMenuItemFlatModel> models,string version)
 		{
 			this.BreakfastCategoriesModels = models;
-		}
-
-		public void SetModelVersion(string version)
-		{
-			this.ModelVersion = version;
+			this.MenuVersion = version;
 		}
 
 		public List<BreakfastMenuItemFlatModel> GetModel()
@@ -44,9 +40,9 @@ namespace Hotel.Droid.Adapters
 			return this.BreakfastCategoriesModels;
 		}
 
-		public string GetModelVersion()
+		public string GetMemuVersion()
 		{
-			return this.ModelVersion;
+			return this.MenuVersion;
 		}
 
 		public override int ItemCount => BreakfastCategoriesModels.Count;

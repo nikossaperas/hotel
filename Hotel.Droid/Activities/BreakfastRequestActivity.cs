@@ -3,10 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Android.OS;
 using Android.Views;
-using Newtonsoft.Json;
 using Android.Widget;
-using System.Net.Http;
-using System.Threading.Tasks;
 using Firebase.Database;
 using Android.Content;
 using System.Reactive.Linq;
@@ -14,7 +11,6 @@ using System.Reactive.Concurrency;
 using System.Threading;
 using Android.App;
 using Android.Content.PM;
-using Android.Views.InputMethods;
 using AndroidX.ConstraintLayout.Widget;
 using AndroidX.RecyclerView.Widget;
 using Framework.Models;
@@ -23,13 +19,14 @@ using Google.Android.Material.Snackbar;
 using Hotel.Droid.Adapters;
 using Hotel.Droid.Helpers;
 using Framework.Common;
-using Framework.Helpers;
 using Hotel.Droid.Services;
+using Hotel.Droid.Interfaces;
+using Hotel.Droid.Listeners;
 
 namespace Hotel.Droid.Activities
 {
 	[Activity(WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
-	public class BreakfastRequestActivity : AbstractActivity
+	public class BreakfastRequestActivity : AbstractActivity, IBreakfastMenuVersionListener
 	{
 		private RecyclerView breakfastRequestCategoriesRecycler;
 		private TextView txtMessage;
@@ -166,7 +163,7 @@ namespace Hotel.Droid.Activities
 			if (firebaseBreakfastVersionQuery == null)
 				firebaseBreakfastVersionQuery = ServicesProvider.FirebaseClient.Instance.GetReference("BreakfastMenu/Version");
 
-			firebaseBreakfastVersionChildEventListener = new FirebaseBreakfastMenuVersionEventListener(this);
+			firebaseBreakfastVersionChildEventListener = new BreakfastMenuVersionListener(this);
 			firebaseBreakfastVersionQuery.AddValueEventListener(firebaseBreakfastVersionChildEventListener);
 		}
 
@@ -180,7 +177,7 @@ namespace Hotel.Droid.Activities
 				fetchBreakfastMenu = true;
 			}
 			//There is an adapter but with not the current version
-			else if ((this.breakfastRequestCategoriesRecycler.GetAdapter() as BreakfastRequestCategoriesAdapter)?.GetModelVersion() != version)
+			else if ((this.breakfastRequestCategoriesRecycler.GetAdapter() as BreakfastRequestCategoriesAdapter)?.GetMemuVersion() != version)
 			{
 				fetchBreakfastMenu = true;
 			}
@@ -213,7 +210,7 @@ namespace Hotel.Droid.Activities
 				//Hide the loader
 				this.progressBar.Visibility = ViewStates.Gone;
 
-				if ((this.breakfastRequestCategoriesRecycler.GetAdapter() as BreakfastRequestCategoriesAdapter)?.GetModelVersion() == "InitNoVersion")
+				if ((this.breakfastRequestCategoriesRecycler.GetAdapter() as BreakfastRequestCategoriesAdapter)?.GetMemuVersion() == "InitNoVersion")
 				{
 					//Show the massage
 					this.txtMessage.Text = message;
@@ -229,8 +226,7 @@ namespace Hotel.Droid.Activities
 		public void ApplyModel(BreakfastMenu menu)
 		{
 			ServicesProvider.BreakfastRequestBasket.SetMenuModel(menu.ToBreakfastMenuItemFlatModels(), menu.Version);
-			ServicesProvider.BreakfastRequestBasket.UpdateBasketItemsFromLatestMenu();
-
+			
 			List<BreakfastMenuItemFlatModel> menuFlatModel = new List<BreakfastMenuItemFlatModel>();
 			menuFlatModel.AddRange(menu.ToBreakfastMenuItemFlatModels().Where(modelItem => modelItem.IsCategory).Select(i => i.GetCopy()));
 
@@ -240,16 +236,10 @@ namespace Hotel.Droid.Activities
 			}
 			else
 			{
-				//The current Menu version has changed
-				if (existingAdapter.GetModelVersion() != menu.Version)
+				//The current Menu has changed
+				if (existingAdapter.GetMemuVersion() != menu.Version)
 				{
-					if (existingAdapter.GetModelVersion() != "InitNoVersion")
-					{
-						UIHelper.ShowSnackBar(this, GetString(Resource.String.BreakfastRequestMenuUpdated), Snackbar.LengthShort);
-					}
-
-					existingAdapter.SetModel(menuFlatModel);
-					existingAdapter.SetModelVersion(menu.Version);
+					existingAdapter.SetModel(menuFlatModel,menu.Version);					
 					existingAdapter.NotifyDataSetChanged();
 				}
 			}
@@ -323,93 +313,6 @@ namespace Hotel.Droid.Activities
 					activity.StartActivity(mealRequestItemDetailsActivity);
 				}
 			}
-		}
-
-		private class FirebaseBreakfastMenuVersionEventListener : Java.Lang.Object, IValueEventListener
-		{
-			private WeakReference<BreakfastRequestActivity> weakFragment;
-
-			public FirebaseBreakfastMenuVersionEventListener(BreakfastRequestActivity activity)
-			{
-				this.weakFragment = new WeakReference<BreakfastRequestActivity>(activity);
-			}
-
-			public void OnCancelled(DatabaseError error)
-			{
-
-			}
-
-			public void OnDataChange(DataSnapshot snapshot)
-			{
-				this.weakFragment.TryGetTarget(out BreakfastRequestActivity activity);
-				if (activity != null && snapshot?.Value != null)
-				{
-					string version = string.Empty;
-					foreach (DataSnapshot childSnapshot in snapshot.Children.ToEnumerable())
-					{
-						version = childSnapshot.Value.ToString();
-					}
-					activity.HandleBreakfastMenuVersion(version);
-				}
-			}
-		}
-
-		private class GetBreakfastMenuTask : AsyncTask
-		{
-			private WeakReference<BreakfastRequestActivity> weakActivity;
-			private BreakfastMenu breakfastMenuModel;
-			private string message;
-
-			public GetBreakfastMenuTask(BreakfastRequestActivity activity)
-			{
-				this.weakActivity = new WeakReference<BreakfastRequestActivity>(activity);
-			}
-
-			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
-			{
-				HotelHttpClient httpClient = null;
-				try
-				{
-					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-
-					Func<Task> GetMealMenuModel = async () =>
-					{
-						HttpResponseMessage resultsresponse = await httpClient.GetAsync(Urls.GetBreakfastMenuUrl());
-						this.breakfastMenuModel = JsonConvert.DeserializeObject<BreakfastMenu>(resultsresponse.Content.ReadAsStringAsync().Result);
-					};
-
-					GetMealMenuModel().Wait();
-				}
-				catch (Exception ex)
-				{
-					this.weakActivity.TryGetTarget(out BreakfastRequestActivity activity);
-					if (activity != null)
-					{
-						//No internet connection
-						if (ex.InnerException is Java.Net.UnknownHostException)
-						{
-							this.message = activity.GetString(Resource.String.no_internet_error);
-						}
-						//Any other error
-						else
-						{
-							this.message = activity.GetString(Resource.String.general_error);
-						}
-					}
-				}
-				finally
-				{
-					httpClient?.Dispose();
-				}
-
-				return null;
-			}
-
-			protected override void OnPostExecute(Java.Lang.Object result)
-			{
-				this.weakActivity.TryGetTarget(out BreakfastRequestActivity activity);
-				activity?.HandleBreakfstMenuModel(this.breakfastMenuModel, this.message);
-			}
-		}
+		}		
 	}
 }
