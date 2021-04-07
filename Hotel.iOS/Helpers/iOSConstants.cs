@@ -79,5 +79,8 @@
 
         public static string BreakfastRequestGettingMenu = "Getting today's breakfast menu";
         public static string BreakfastRequestMenuUpdated = "Breakfast menu has just been updated!";
+
+        public static string AddToMyBreakfast = "ADD TO MY BREAKFAST";
+        public static string RemoveFromMyBreakfast = "REMOVE FROM MY BREAKFAST";
     }
 }

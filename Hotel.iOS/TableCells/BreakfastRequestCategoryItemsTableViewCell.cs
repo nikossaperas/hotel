@@ -142,6 +142,9 @@ namespace Hotel.iOS
             this.FirstImageView.Image = null;
             this.SecondImageView.Image = null;
 
+            //ImageService.Instance.CancelWorkForView(this.FirstImageView);
+            //ImageService.Instance.CancelWorkForView(this.SecondImageView);
+
             this.ClickListener = null;
             base.DisposeSubscriptions();
         }

@@ -323,10 +323,107 @@
                                 </prototypes>
                             </tableView>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="UdI-vr-J4h" userLabel="Batotm Sheet Dialog View">
-                                <rect key="frame" x="0.0" y="778" width="375" height="0.0"/>
+                                <rect key="frame" x="0.0" y="369" width="375" height="409"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="r0W-qi-GPQ" userLabel="Close Button">
+                                        <rect key="frame" x="309" y="22" width="44" height="44"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="44" id="80Z-5e-WID"/>
+                                            <constraint firstAttribute="height" constant="44" id="w5i-3X-gGP"/>
+                                        </constraints>
+                                        <state key="normal" image="Close"/>
+                                    </button>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="gXc-Oh-Dk2" userLabel="Item Image View">
+                                        <rect key="frame" x="143.66666666666666" y="88" width="88" height="88"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="88" id="QrP-Eb-IKf"/>
+                                            <constraint firstAttribute="height" constant="88" id="yg1-gL-NqE"/>
+                                        </constraints>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="3hU-Na-572" userLabel="Item Title Label">
+                                        <rect key="frame" x="167" y="198" width="41.333333333333343" height="44"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="44" id="tKP-YD-KdN"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="whS-yR-WSH" userLabel="Bottom Sheet Top Horizontal View">
+                                        <rect key="frame" x="0.0" y="253" width="375" height="1"/>
+                                        <color key="backgroundColor" red="0.74509803919999995" green="0.80000000000000004" blue="0.85882352939999995" alpha="1" colorSpace="calibratedRGB"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="1" id="ssG-DR-nHN"/>
+                                        </constraints>
+                                    </view>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="1hx-h0-wTd" userLabel="Remove Button">
+                                        <rect key="frame" x="11" y="265" width="44" height="44"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="44" id="9RE-td-afT"/>
+                                            <constraint firstAttribute="width" constant="44" id="SKF-w8-VlE"/>
+                                        </constraints>
+                                        <state key="normal" image="Minus"/>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="3hs-wc-Uch" userLabel="Add Button">
+                                        <rect key="frame" x="320" y="265" width="44" height="44"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="44" id="2tf-5j-GpH"/>
+                                            <constraint firstAttribute="height" constant="44" id="9rK-Iz-BCp"/>
+                                        </constraints>
+                                        <state key="normal" image="Plus"/>
+                                    </button>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="qK2-fT-2TZ" userLabel="Quantity Label">
+                                        <rect key="frame" x="167" y="265" width="41.333333333333343" height="44"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="44" id="AEB-n5-jMD"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="iWk-f8-Giu" userLabel="Bottom Sheet Bottom Horizontal View">
+                                        <rect key="frame" x="0.0" y="320" width="375" height="1"/>
+                                        <color key="backgroundColor" red="0.74509803919999995" green="0.80000000000000004" blue="0.85882352939999995" alpha="1" colorSpace="calibratedRGB"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="1" id="dFI-ao-C73"/>
+                                        </constraints>
+                                    </view>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="EYX-kt-1cV" userLabel="Add To Breakfast Button">
+                                        <rect key="frame" x="22" y="343" width="331" height="44"/>
+                                        <color key="backgroundColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="44" id="UXH-Do-OCd"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                        <state key="normal" title="ADD TO MY BREAKFAST">
+                                            <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        </state>
+                                    </button>
+                                </subviews>
                                 <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" id="waD-eM-hEU"/>
+                                    <constraint firstItem="1hx-h0-wTd" firstAttribute="leading" secondItem="UdI-vr-J4h" secondAttribute="leading" constant="11" id="3Kt-si-PM8"/>
+                                    <constraint firstItem="whS-yR-WSH" firstAttribute="width" secondItem="UdI-vr-J4h" secondAttribute="width" id="4vs-Uo-lOD"/>
+                                    <constraint firstItem="EYX-kt-1cV" firstAttribute="top" secondItem="iWk-f8-Giu" secondAttribute="bottom" constant="22" id="6Sh-Se-Bnb"/>
+                                    <constraint firstItem="EYX-kt-1cV" firstAttribute="leading" secondItem="UdI-vr-J4h" secondAttribute="leading" constant="22" id="6rU-lX-hY6"/>
+                                    <constraint firstItem="whS-yR-WSH" firstAttribute="centerX" secondItem="UdI-vr-J4h" secondAttribute="centerX" id="7g0-Kf-cU5"/>
+                                    <constraint firstAttribute="trailing" secondItem="EYX-kt-1cV" secondAttribute="trailing" constant="22" id="AZG-53-HFM"/>
+                                    <constraint firstItem="whS-yR-WSH" firstAttribute="bottom" secondItem="3hs-wc-Uch" secondAttribute="top" constant="-11" id="ODy-4m-He0"/>
+                                    <constraint firstItem="3hs-wc-Uch" firstAttribute="trailing" secondItem="UdI-vr-J4h" secondAttribute="trailing" constant="-11" id="Rff-Pg-cCB"/>
+                                    <constraint firstItem="r0W-qi-GPQ" firstAttribute="top" secondItem="UdI-vr-J4h" secondAttribute="top" constant="22" id="S15-IV-qMf"/>
+                                    <constraint firstAttribute="trailing" secondItem="r0W-qi-GPQ" secondAttribute="trailing" constant="22" id="Z5z-DZ-QQh"/>
+                                    <constraint firstItem="gXc-Oh-Dk2" firstAttribute="centerX" secondItem="UdI-vr-J4h" secondAttribute="centerX" id="bVA-b2-zS6"/>
+                                    <constraint firstItem="qK2-fT-2TZ" firstAttribute="centerY" secondItem="3hs-wc-Uch" secondAttribute="centerY" id="dg9-Jh-8mm"/>
+                                    <constraint firstItem="1hx-h0-wTd" firstAttribute="top" secondItem="whS-yR-WSH" secondAttribute="bottom" constant="11" id="etb-fC-Wiq"/>
+                                    <constraint firstItem="3hU-Na-572" firstAttribute="top" secondItem="gXc-Oh-Dk2" secondAttribute="bottom" constant="22" id="h1u-6m-And"/>
+                                    <constraint firstItem="qK2-fT-2TZ" firstAttribute="centerX" secondItem="UdI-vr-J4h" secondAttribute="centerX" id="mqv-M3-saC"/>
+                                    <constraint firstItem="gXc-Oh-Dk2" firstAttribute="top" secondItem="r0W-qi-GPQ" secondAttribute="bottom" constant="22" id="mwu-m9-XoK"/>
+                                    <constraint firstItem="whS-yR-WSH" firstAttribute="top" secondItem="3hU-Na-572" secondAttribute="bottom" constant="11" id="s2q-Cg-uk0"/>
+                                    <constraint firstItem="iWk-f8-Giu" firstAttribute="width" secondItem="UdI-vr-J4h" secondAttribute="width" id="tSf-Qa-4JC"/>
+                                    <constraint firstItem="iWk-f8-Giu" firstAttribute="centerX" secondItem="UdI-vr-J4h" secondAttribute="centerX" id="thu-iY-Rtm"/>
+                                    <constraint firstItem="iWk-f8-Giu" firstAttribute="top" secondItem="qK2-fT-2TZ" secondAttribute="bottom" constant="11" id="uUA-BJ-RaR"/>
+                                    <constraint firstAttribute="height" constant="409" id="waD-eM-hEU"/>
+                                    <constraint firstItem="3hU-Na-572" firstAttribute="centerX" secondItem="UdI-vr-J4h" secondAttribute="centerX" id="xgF-ML-Mww"/>
                                 </constraints>
                             </view>
                         </subviews>
@@ -342,8 +439,15 @@
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="AddButton" destination="3hs-wc-Uch" id="Onu-T6-qyp"/>
+                        <outlet property="AddToBreakfastButton" destination="EYX-kt-1cV" id="zqw-dp-sxF"/>
                         <outlet property="BreakfastRequestBottomSheetDialogViewHeightConstraint" destination="waD-eM-hEU" id="3Q2-Sy-JRs"/>
                         <outlet property="BreakfastRequestCategoryItemsUITableView" destination="eP5-Sf-V3Z" id="QFA-oc-Njo"/>
+                        <outlet property="CloseButton" destination="r0W-qi-GPQ" id="9XJ-Pj-Iu3"/>
+                        <outlet property="ItemImageView" destination="gXc-Oh-Dk2" id="frt-1m-w8K"/>
+                        <outlet property="ItemTitleLabel" destination="3hU-Na-572" id="hSk-t2-Yol"/>
+                        <outlet property="QuantityLabel" destination="qK2-fT-2TZ" id="zc7-xa-VyU"/>
+                        <outlet property="RemoveButton" destination="1hx-h0-wTd" id="EuQ-H5-typ"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="kjW-Cs-Lhe" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -5354,6 +5458,7 @@
         <image name="BreakfastInBed" width="410" height="410"/>
         <image name="Calendar" width="32" height="32"/>
         <image name="ChargeTheRoom" width="640" height="640"/>
+        <image name="Close" width="410" height="410"/>
         <image name="Coctail" width="410" height="410"/>
         <image name="Contact" width="410" height="410"/>
         <image name="CreditCard" width="410" height="410"/>

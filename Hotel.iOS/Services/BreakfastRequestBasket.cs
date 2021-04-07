@@ -11,14 +11,13 @@ namespace Hotel.iOS.Services
    {
         void SetMenuModel(List<BreakfastMenuItemFlatModel> menu, string version);
         int GetBasketCount();
-        void AddItemToBasket(BreakfastMenuItemFlatModel model);
+        void SetItemToBasket(BreakfastMenuItemFlatModel model);
         void RemoveItemFromBasket(string modelId);
         void ClearBasket();        
         List<BreakfastMenuItemFlatModel> GetBasketItems();
         void BasketChanged();
         IObservable<bool> GetObservable();
-        void UpdateBasketItemsFromLatestMenu();
-        int GetBasketUniqueCount();
+        void UpdateBasketItemsFromLatestMenu();       
         bool IsValidMenu(string version);
         List<BreakfastMenuItemFlatModel> GetBreakfastMenu();
         string GetBreakfastMenuVersion();
@@ -75,12 +74,7 @@ namespace Hotel.iOS.Services
         public int GetBasketCount()
         {
             return this.Basket.Values.Where(basketItem => basketItem.IsAvailable).Sum(basketItem => basketItem.Quantity);
-        }
-
-        public int GetBasketUniqueCount()
-        {
-            return this.Basket.Values.Where(basketItem => basketItem.IsAvailable).Select(i => i.Id).Distinct().Count();
-        }        
+        }              
 
         public List<BreakfastMenuItemFlatModel> GetBasketItems()
         {
@@ -97,20 +91,18 @@ namespace Hotel.iOS.Services
             return this.basketObservable;
         }
 
-        public void AddItemToBasket(BreakfastMenuItemFlatModel model)
+        public void SetItemToBasket(BreakfastMenuItemFlatModel model)
         {
             if (this.Basket.ContainsKey(model.Id))
             {
-                this.Basket[model.Id].Quantity += model.Quantity;
-                if (!string.IsNullOrEmpty(model.Notes))
-                {
-                    this.Basket[model.Id].Notes += "#" + model.Notes;
-                }
+                this.Basket[model.Id].Quantity = model.Quantity;               
             }
             else
             {
                 this.Basket.Add(model.Id, model);
             }
+
+            BasketChanged();
         }
 
         public void RemoveItemFromBasket(string modelId)
@@ -119,6 +111,8 @@ namespace Hotel.iOS.Services
             {
                 this.Basket.Remove(modelId);
             }
+
+            BasketChanged();
         }
 
         public void ClearBasket()

@@ -976,6 +976,8 @@
     <ImageAsset Include="Assets.xcassets\ColdCuts.imageset\Contents.json">
       <Visible>false</Visible>
     </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Close.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\Close.imageset\Close.pdf" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -1131,6 +1133,7 @@
     <Folder Include="Assets.xcassets\Spreads.imageset\" />
     <Folder Include="Assets.xcassets\Sweets.imageset\" />
     <Folder Include="Assets.xcassets\ColdCuts.imageset\" />
+    <Folder Include="Assets.xcassets\Close.imageset\" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup />

@@ -7,12 +7,25 @@ using UIKit;
 using System.Collections.Generic;
 using Hotel.iOS.Interfaces;
 using Microsoft.AppCenter.Crashes;
+using System.Reactive.Linq;
+using Framework.Common;
+using System.Reactive.Concurrency;
+using System.Threading;
+using FFImageLoading;
+using Framework.Helpers;
+using Xamarin.Essentials;
 
 namespace Hotel.iOS
 {
-	public partial class BreakfastRequestCategoryItemsViewController : AbstractViewController
-	{
+    public partial class BreakfastRequestCategoryItemsViewController : AbstractViewController
+    {
         public string CategoryId { get; set; }
+        private string ItemId { get; set; }
+        private IDisposable CloseButtonClickObesrvable { get; set; }
+        private IDisposable RemoveButtonClickObservable {get;set;}
+        private IDisposable AddButtonClickObservable { get; set; }
+        private IDisposable AddToMyBreakfastClickObservable { get; set; }
+        private IDisposable BasketSubscription { get; set; }
 
         public BreakfastRequestCategoryItemsViewController (IntPtr handle) : base (handle)
 		{
@@ -27,7 +40,13 @@ namespace Hotel.iOS
 
         private void Initialize()
         {
-
+            this.AddToBreakfastButton.Layer.CornerRadius = 4;
+            
+            //Make the item image round
+            this.ItemImageView.Layer.CornerRadius = this.ItemImageView.Frame.Size.Height / 2;
+            this.ItemImageView.Layer.MasksToBounds = false;
+            this.ItemImageView.ClipsToBounds = true;
+            this.ItemImageView.ContentMode = UIViewContentMode.ScaleAspectFill;            
         }
 
         public override void ViewWillAppear(bool animated)
@@ -52,6 +71,10 @@ namespace Hotel.iOS
                 return;
 
             this.BreakfastRequestCategoryItemsUITableView.Source = new BreakfastCategoryItemsTableViewSource(ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().Where(i=>i.CategoryId == category.Id).Select(i=>i.GetCopy()).ToList());
+
+            HideBottomSheetDialogView();
+
+            UpdateBasketView();
         }
 
         public override void ViewDidDisappear(bool animated)
@@ -62,7 +85,118 @@ namespace Hotel.iOS
 
         public override void BindSubscriptions()
         {
+            ////Create Basket subscription
+            this.BasketSubscription?.Dispose();
+            this.BasketSubscription = ServicesProvider.BreakfastRequestBasket.GetObservable().
+             SubscribeOn(TaskPoolScheduler.Default)
+            .ObserveOn(SynchronizationContext.Current)
+            .Subscribe(onNext:
+                 (obj) =>
+                 {
+                     MainThread.BeginInvokeOnMainThread(() =>
+                     {
+                         UpdateBasketView();
+                     });
+                 });
+
+            //Bind Bottom Sheet Dialog Subscriptions
+
+            this.CloseButtonClickObesrvable = CloseButtonClickObesrvable ?? Observable.FromEventPattern(
+                    handler => this.CloseButton.TouchUpInside += handler,
+                    handler => this.CloseButton.TouchUpInside -= handler)
+                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+                .SelectMany(x => x.Take(1))
+                .SubscribeOn(TaskPoolScheduler.Default)
+                .ObserveOn(SynchronizationContext.Current)
+                .Subscribe(onNext:(obj)=> {
+                    HideBottomSheetDialogView();
+                });
+
+            this.RemoveButtonClickObservable = RemoveButtonClickObservable ?? Observable.FromEventPattern(
+                   handler => this.RemoveButton.TouchUpInside += handler,
+                   handler => this.RemoveButton.TouchUpInside -= handler)
+               .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsNormalDuration)))
+               .SelectMany(x => x.Take(1))
+               .SubscribeOn(TaskPoolScheduler.Default)
+               .ObserveOn(SynchronizationContext.Current)
+               .Subscribe(onNext: (obj) => {
+
+                   //Remove Button Logic
+                   int currentCount = int.Parse(this.QuantityLabel.Text);
+                   int newCount = currentCount - 1;
+                   if (newCount < 0)
+                   { }
+                   else if (newCount == 0)
+                   {
+                       this.QuantityLabel.Text = newCount.ToString();
+                       this.AddToBreakfastButton.SetTitle(iOSConstants.RemoveFromMyBreakfast,UIControlState.Normal);
+                   }
+                   else
+                   {
+                       this.QuantityLabel.Text = (--currentCount).ToString();
+                   }
+               });
+
+            this.AddButtonClickObservable = AddButtonClickObservable ?? Observable.FromEventPattern(
+                  handler => this.AddButton.TouchUpInside += handler,
+                  handler => this.AddButton.TouchUpInside -= handler)
+              .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsNormalDuration)))
+              .SelectMany(x => x.Take(1))
+              .SubscribeOn(TaskPoolScheduler.Default)
+              .ObserveOn(SynchronizationContext.Current)
+              .Subscribe(onNext: (obj) => {
+
+                  //Add Button Logic
+                  int currentCount = int.Parse(this.QuantityLabel.Text);
+                  this.AddToBreakfastButton.SetTitle(iOSConstants.AddToMyBreakfast,UIControlState.Normal);
+                  this.QuantityLabel.Text = (++currentCount).ToString();
+              });
+
+            this.AddToMyBreakfastClickObservable = AddToMyBreakfastClickObservable ?? Observable.FromEventPattern(
+                 handler => this.AddToBreakfastButton.TouchUpInside += handler,
+                 handler => this.AddToBreakfastButton.TouchUpInside -= handler)
+             .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsNormalDuration)))
+             .SelectMany(x => x.Take(1))
+             .SubscribeOn(TaskPoolScheduler.Default)
+             .ObserveOn(SynchronizationContext.Current)
+             .Subscribe(onNext: (obj) => {
+
+                 int newItemQuantity = int.Parse(this.QuantityLabel.Text);
+
+                 if (newItemQuantity == 0)
+                 {
+                     ServicesProvider.BreakfastRequestBasket.RemoveItemFromBasket(this.ItemId);
+                 }
+                 else
+                 {
+                     BreakfastMenuItemFlatModel item = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == this.ItemId)?.GetCopy();
+                     item.Quantity = newItemQuantity;
+                     ServicesProvider.BreakfastRequestBasket.SetItemToBasket(item);
+                 }
+
+                 HideBottomSheetDialogView();
+
+             });
+
+
             base.BindSubscriptions();
+        }
+
+        private void UpdateBasketView()
+        {
+            //TODO: Update Basket Round Button Item count
+            int breakfastItemCount = ServicesProvider.BreakfastRequestBasket.GetBasketCount();
+            if (breakfastItemCount == 0)
+            {
+                //Hide the basket
+                //this.BasketConstraintLayout.Visibility = ViewStates.Invisible;
+            }
+            else
+            {
+                //Set the bakset items count			
+                //this.BasketConstraintLayout.Visibility = ViewStates.Visible;
+                //this.BasketCountBadge.Text = breakfastItemCount.ToString();
+            }
         }
 
         public override void DisposeSubscriptions()
@@ -80,7 +214,25 @@ namespace Hotel.iOS
                 {
                     Crashes.TrackError(ex);
                 }
-            }            
+            }
+
+            this.BasketSubscription?.Dispose();
+            this.BasketSubscription = null;
+
+            //Dispose Bottom Sheet Dialog Subscriptions
+            this.CloseButtonClickObesrvable?.Dispose();
+            this.CloseButtonClickObesrvable = null;
+
+            this.AddButtonClickObservable?.Dispose();
+            this.AddButtonClickObservable = null;
+
+            this.RemoveButtonClickObservable?.Dispose();
+            this.RemoveButtonClickObservable = null;
+
+            this.AddToMyBreakfastClickObservable?.Dispose();
+            this.AddToMyBreakfastClickObservable = null;
+
+            HideBottomSheetDialogView();
 
             base.DisposeSubscriptions();
         }
@@ -101,20 +253,50 @@ namespace Hotel.iOS
         public void CategoryItemClicked(string itemId)
         {
             //Show the botom shit dialog fragment
+            this.ItemId = itemId;
             ShowBottomSheetDialogView();
+        }
+
+        private void SetImage(string imageName)
+        {
+            ImageService.Instance.LoadUrl(Urls.GetBreakfastImageUrl(imageName))                
+                .Retry(Constants.ImageRetryAttempts)
+                .FadeAnimation(true)
+                .Into(this.ItemImageView);
         }
 
         private void ShowBottomSheetDialogView()
         {
+            BreakfastMenuItemFlatModel item = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == this.ItemId);
+
+            if (item == null)
+                return;
+
+            //Set the title
+            this.ItemTitleLabel.Text = item.Title;
+
+            //Set the image
+            SetImage(item.Image);
+
+            //Set the count
+            int itemCount = ServicesProvider.BreakfastRequestBasket.GetBasketItems().FirstOrDefault(i => i.Id == this.ItemId)?.Quantity ?? 0;
+            this.QuantityLabel.Text = itemCount == 0 ? "1" : itemCount.ToString();
+
+            //Show the dialog
             UIView.Animate(0.3, () => {
 
-                BreakfastRequestBottomSheetDialogViewHeightConstraint.Constant = 400;
+                BreakfastRequestBottomSheetDialogViewHeightConstraint.Constant = 409;
                 this.View.LayoutIfNeeded();
             });
         }
 
         private void HideBottomSheetDialogView()
         {
+            this.ItemId = null;
+            this.ItemImageView.Image = null;
+
+            //ImageService.Instance.CancelWorkForView(this.ItemImageView);
+
             UIView.Animate(0.3, () => {
 
                 BreakfastRequestBottomSheetDialogViewHeightConstraint.Constant = 0;
