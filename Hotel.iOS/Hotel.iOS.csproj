@@ -976,8 +976,12 @@
     <ImageAsset Include="Assets.xcassets\ColdCuts.imageset\Contents.json">
       <Visible>false</Visible>
     </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Close.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Close.imageset\Close.pdf" />
+    <ImageAsset Include="Assets.xcassets\Close.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Close.imageset\Close.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
