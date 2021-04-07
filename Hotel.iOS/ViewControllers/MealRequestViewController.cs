@@ -2,7 +2,6 @@
 using Foundation;
 using Hotel.iOS.CustomViews;
 using Hotel.iOS.Helpers;
-using Hotel.iOS.Models;
 using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
 using System;

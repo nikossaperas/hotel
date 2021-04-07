@@ -44,14 +44,14 @@ namespace Hotel.iOS
             this.AddToBreakfastButton.Layer.CornerRadius = 4;
             
             //Make the item image round
-            this.ItemImageView.Layer.CornerRadius = this.ItemImageView.Frame.Size.Height / 2;
+            this.ItemImageView.Layer.CornerRadius = this.ItemImageView.Frame.Size.Height/2;
             this.ItemImageView.Layer.MasksToBounds = false;
             this.ItemImageView.ClipsToBounds = true;
             this.ItemImageView.ContentMode = UIViewContentMode.ScaleAspectFill;
 
-
             //Set the Basket Button
             this.BasketButton.ImageEdgeInsets = new UIEdgeInsets(11, 11, 11, 11);
+            this.BasketButton.Layer.CornerRadius = this.BasketButton.Frame.Size.Height/2; ;
 
             this.BasketItemsCountBadgeUILabel = new UILabel()
             {
@@ -207,8 +207,7 @@ namespace Hotel.iOS
         }
 
         private void UpdateBasketView()
-        {
-            //TODO: Update Basket Round Button Item count
+        {            
             int breakfastItemCount = ServicesProvider.BreakfastRequestBasket.GetBasketCount();
             if (breakfastItemCount == 0)
             {
