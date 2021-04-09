@@ -24,11 +24,7 @@ namespace Hotel.Droid.Listeners
 				this.weakActivity.TryGetTarget(out IBreakfastActivity activity);
 				if (activity != null && snapshot?.Value != null)
 				{
-					string version = string.Empty;
-					foreach (DataSnapshot childSnapshot in snapshot.Children.ToEnumerable())
-					{
-						version = childSnapshot.Value.ToString();
-					}
+					string version = snapshot?.Value?.ToString();
 					activity.HandleBreakfastMenuVersion(version);
 				}
 			}

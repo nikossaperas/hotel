@@ -102,8 +102,7 @@ namespace Hotel.Droid.Adapters
 				{
 					var drawableOne = await ImageService.Instance
 						 .LoadUrl(Urls.GetBreakfastImageUrl(imageName))
-						 .Retry(3)
-						 .FadeAnimation(true)
+						 .Retry(3)						 
 						 .AsBitmapDrawableAsync();
 
 					Bitmap blackAndWhiteBitmap = null;
@@ -140,8 +139,7 @@ namespace Hotel.Droid.Adapters
 				{					
 					var drawableTwo = await ImageService.Instance
 						 .LoadUrl(Urls.GetBreakfastImageUrl(imageName))
-						 .Retry(3)
-						 .FadeAnimation(true)
+						 .Retry(3)						
 						 .AsBitmapDrawableAsync();
 
 					Bitmap blackAndWhiteBitmap = null;

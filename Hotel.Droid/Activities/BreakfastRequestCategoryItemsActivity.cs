@@ -24,7 +24,6 @@ using Firebase.Database;
 using Hotel.Droid.Interfaces;
 using Hotel.Droid.Listeners;
 using Google.Android.Material.Snackbar;
-using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.Droid.Activities
 {
@@ -214,8 +213,19 @@ namespace Hotel.Droid.Activities
 
 		public void CategoryItemClick(string itemId)
 		{
-			this.BreakfastRequestItemBottomSheetDialogFragment = new BreakfastRequestItemBottomSheetDialogFragment(itemId);
-			this.BreakfastRequestItemBottomSheetDialogFragment.Show(this.SupportFragmentManager, itemId);
+			BreakfastMenuItemFlatModel item = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == itemId);
+
+			if (item.IsAvailable)
+			{
+
+				this.BreakfastRequestItemBottomSheetDialogFragment = new BreakfastRequestItemBottomSheetDialogFragment(itemId);
+				this.BreakfastRequestItemBottomSheetDialogFragment.Show(this.SupportFragmentManager, itemId);
+			}
+			else
+			{
+				
+				 UIHelper.ShowSnackBar(this, this.GetString(Resource.String.CategoryItemNotAvailiable), Snackbar.LengthLong,this.ParentView);
+			}
 		}
 
 		public void HandleBreakfastMenuVersion(string newVersion)
@@ -225,7 +235,7 @@ namespace Hotel.Droid.Activities
 
 			string currentVersion = (this.BreakfastRequestCategoryItemsRecycler?.GetAdapter() as BreakfastRequestCategoryItemsAdapter)?.GetMenuVersion();
 
-			if (currentVersion != newVersion)
+			if (!string.IsNullOrEmpty(newVersion) && currentVersion != newVersion)
 			{
 				//Make an Async call to get the model from the server
 				this.GetMenuTask = new GetBreakfastMenuTask(this);
@@ -260,7 +270,7 @@ namespace Hotel.Droid.Activities
 				{
 					UIHelper.ShowSnackBar(this, GetString(Resource.String.BreakfastRequestMenuUpdated), Snackbar.LengthShort);
 				}
-			}			
+			}
 		}
 
 		private class CategoryItemClickListener : Java.Lang.Object, View.IOnClickListener

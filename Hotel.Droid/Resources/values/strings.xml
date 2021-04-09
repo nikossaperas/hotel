@@ -410,4 +410,5 @@
   <string name="BreakfastRequestMenuUpdated">Breakfast menu has just been updated!</string>
   <string name="AddToMyBreakfast">ADD TO MY BREAKFAST</string>
   <string name="RemoveFromMyBreakfast">REMOVE FROM MY BREAKFAST</string>
+  <string name="CategoryItemNotAvailiable">This menu item is not available at the moment</string>
 </resources>
