@@ -12,6 +12,7 @@ using Microsoft.AppCenter.Crashes;
 using Android.Graphics;
 using AndroidX.Core.Content;
 using Xamarin.Essentials;
+using Hotel.Droid.Helpers;
 
 namespace Hotel.Droid.Adapters
 {
@@ -99,18 +100,28 @@ namespace Hotel.Droid.Adapters
 			{
 				try
 				{
-					//TODO: Get Black/White image if item not availiable
 					var drawableOne = await ImageService.Instance
 						 .LoadUrl(Urls.GetBreakfastImageUrl(imageName))
 						 .Retry(3)
 						 .FadeAnimation(true)
 						 .AsBitmapDrawableAsync();
 
-					if (drawableOne != null && itemHolder?.ImageViewOne?.Tag?.ToString() == id)
+					Bitmap blackAndWhiteBitmap = null;
+					if (!isAvailable)
+						blackAndWhiteBitmap = UIHelper.CovertBitmapToGrayscale(drawableOne.Bitmap);
+
+					if (itemHolder?.ImageViewOne?.Tag?.ToString() == id)
 					{
 						MainThread.BeginInvokeOnMainThread(() =>
 						{
-							itemHolder.ImageViewOne.SetImageDrawable(drawableOne);
+							if (isAvailable)
+							{
+								itemHolder.ImageViewOne.SetImageDrawable(drawableOne);
+							}
+							else
+							{
+								itemHolder.ImageViewOne.SetImageBitmap(blackAndWhiteBitmap);
+							}
 						});
 					}
 				}
@@ -126,19 +137,29 @@ namespace Hotel.Droid.Adapters
 			Task.Run(async () =>
 			{
 				try
-				{
-					//TODO: Get Black/White image if item not availiable
+				{					
 					var drawableTwo = await ImageService.Instance
 						 .LoadUrl(Urls.GetBreakfastImageUrl(imageName))
 						 .Retry(3)
 						 .FadeAnimation(true)
 						 .AsBitmapDrawableAsync();
 
-					if (drawableTwo != null && itemHolder?.ImageViewTwo?.Tag?.ToString() == title)
+					Bitmap blackAndWhiteBitmap = null;
+					if (!isAvailable)
+						blackAndWhiteBitmap = UIHelper.CovertBitmapToGrayscale(drawableTwo.Bitmap);
+
+					if (itemHolder?.ImageViewTwo?.Tag?.ToString() == title)
 					{
 						MainThread.BeginInvokeOnMainThread(() =>
 						{
-							itemHolder.ImageViewTwo.SetImageDrawable(drawableTwo);
+							if (isAvailable)
+							{
+								itemHolder.ImageViewTwo.SetImageDrawable(drawableTwo);
+							}
+							else
+							{
+								itemHolder.ImageViewOne.SetImageBitmap(blackAndWhiteBitmap);
+							}
 						});
 					}
 				}

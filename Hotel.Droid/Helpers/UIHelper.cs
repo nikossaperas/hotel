@@ -10,6 +10,7 @@ using Google.Android.Material.Snackbar;
 using Hotel.Droid.Activities;
 using Framework.Common;
 using Hotel.Droid.Listeners;
+using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.Droid.Helpers
 {
@@ -175,6 +176,29 @@ namespace Hotel.Droid.Helpers
 		public static Color GetDarkTransparentColor()
 		{
 			return Color.ParseColor("#95beccdb");
+		}
+
+		public static Bitmap CovertBitmapToGrayscale(Bitmap srcImage)
+		{
+			try
+			{
+				Bitmap bmpGrayscale = Bitmap.CreateBitmap(srcImage.Width, srcImage.Height, Bitmap.Config.Argb8888);
+
+				Canvas canvas = new Canvas(bmpGrayscale);
+				Paint paint = new Paint();
+
+				ColorMatrix cm = new ColorMatrix();
+				cm.SetSaturation(0);
+				paint.SetColorFilter(new ColorMatrixColorFilter(cm));
+				canvas.DrawBitmap(srcImage, 0, 0, paint);
+
+				return bmpGrayscale;
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+				return null;
+			}
 		}
 	}
 }

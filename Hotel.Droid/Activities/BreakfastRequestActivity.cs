@@ -221,11 +221,7 @@ namespace Hotel.Droid.Activities
 					//Show the massage
 					this.txtMessage.Text = message;
 					this.txtMessage.Visibility = ViewStates.Visible;
-				}
-				else
-				{
-					UIHelper.ShowSnackBar(this, message, Snackbar.LengthShort);
-				}
+				}				
 			}
 		}
 
