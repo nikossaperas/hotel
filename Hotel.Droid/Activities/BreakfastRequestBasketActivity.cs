@@ -1,18 +1,44 @@
-﻿using Android.App;
-using Android.Content;
-using Android.OS;
-using Android.Runtime;
+﻿using Android.OS;
 using Android.Views;
 using Android.Widget;
+using AndroidX.RecyclerView.Widget;
+using Framework.Models;
+using Google.Android.Material.Snackbar;
+using Hotel.Droid.Helpers;
+using Hotel.Droid.Interfaces;
+using Hotel.Droid.Services;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
+using System.Reactive.Concurrency;
+using System.Reactive.Linq;
+using System.Threading;
+using Framework.Common;
+using Java.Util.Concurrent.Atomic;
+using Hotel.Droid.Adapters;
+using Xamarin.Essentials;
+using Firebase.Database;
+using System.Threading.Tasks;
+using Microsoft.AppCenter.Crashes;
+using Framework.Helpers;
+using Android.App;
+using Android.Content.PM;
 
 namespace Hotel.Droid.Activities
 {
-	public class BreakfastRequestBasketActivity : AbstractActivity
+	[Activity(WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
+	public class BreakfastRequestBasketActivity : AbstractActivity, IBreakfastActivity
 	{
+		private IDisposable ClickObservable { get; set; }
+		private RecyclerView BreakfastItemsRecycler { get; set; }
+		private ProgressBar BreakfastSubmitProgressBar { get; set; }
+		private BreakfastRequest BreakfastRequest { get; set; }
+		private Button BreakfastSubmitButton { get; set; }
+		private GetBreakfastMenuTask GetMenuTask { get; set; }
+		private AtomicBoolean SubmitBreakfastInProgress { get; set; }
+		private IDisposable BasketSubscription { get; set; }
+		private DatabaseReference FirebaseStatusDatabaseReference { get; set; }
+		private IValueEventListener FirebaseStatusChangeEventListener { get; set; }
+
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
 			base.OnCreate(savedInstanceState);
@@ -35,25 +61,98 @@ namespace Hotel.Droid.Activities
 
 		public void Init()
 		{
+			if (ServicesProvider.BreakfastRequestBasket.GetBasketItems().Count == 0)
+			{
+				Finish();
+			}
+
 			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
 			if (titleBarTextView != null)
 				titleBarTextView.Text = GetString(Resource.String.BreakfastRequest);
 
+			this.SubmitBreakfastInProgress = new AtomicBoolean(false);
+
+			this.ParentView = this.FindViewById<RelativeLayout>(Resource.Id.breakfast_request_basket_relative_layout);
+
+			this.BreakfastItemsRecycler = this.FindViewById<RecyclerView>(Resource.Id.breakfast_request_basket_recyclerView);
+			this.BreakfastSubmitButton = this.FindViewById<Button>(Resource.Id.breakfast_request_basket_submit_breakfast_request_button);
+			this.BreakfastSubmitProgressBar = this.FindViewById<ProgressBar>(Resource.Id.breakfast_request_basket_submit_request_progress);
+
+			if (this.BreakfastItemsRecycler == null || this.BreakfastSubmitButton == null || this.BreakfastSubmitProgressBar == null)
+			{
+				return;
+			}
+
+			if (this.BreakfastItemsRecycler.GetLayoutManager() == null)
+				this.BreakfastItemsRecycler.SetLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.Vertical, false));
+
+			this.BreakfastItemsRecycler.SaveEnabled = true;
+			this.BreakfastItemsRecycler.NestedScrollingEnabled = false;
+
 			BindSubscriptions();
+			InitFlow();
+		}
+
+		private void InitFlow()
+		{
+			//Make an Async call to get the model from the server
+			this.GetMenuTask = new GetBreakfastMenuTask(this);
+			this.GetMenuTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
 		private void BindSubscriptions()
 		{
+			this.BasketSubscription?.Dispose();
+			this.BasketSubscription = ServicesProvider.BreakfastRequestBasket.GetObservable().
+			 SubscribeOn(TaskPoolScheduler.Default)
+			.ObserveOn(SynchronizationContext.Current)
+			.Subscribe(onNext:
+				 (obj) =>
+				 {
+					 MainThread.BeginInvokeOnMainThread(() =>
+					 {
+						 UpdateBasketView();
+					 });
+				 });
 
+			this.ClickObservable?.Dispose();
+			this.ClickObservable = Observable.FromEventPattern(
+					handler => this.BreakfastSubmitButton.Click += handler,
+					handler => this.BreakfastSubmitButton.Click -= handler)
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe(onNext: (obj) =>
+				{
+					SubmitMealRequest();
+				});
+		}
+
+		private void UpdateBasketView()
+		{
+			this.BreakfastItemsRecycler?.GetAdapter()?.NotifyDataSetChanged();
 		}
 
 		public void DisposeSubscriptions()
 		{
+			this.GetMenuTask?.Cancel(true);
+			this.GetMenuTask = null;
+			this.ClickObservable?.Dispose();
+			this.ClickObservable = null;
 
+			(this.BreakfastItemsRecycler?.GetAdapter())?.Dispose();
+			this.BreakfastItemsRecycler?.SetAdapter(null);
+
+			this.BasketSubscription?.Dispose();
+			this.BasketSubscription = null;
+
+			DisposeFirebaseSubscriptions();
 		}
 
 		protected override void OnStop()
 		{
+			CancelCurrentBreakfastRequest();
 			DisposeSubscriptions();
 			base.OnStop();
 		}
@@ -77,5 +176,83 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
+		public void HandleBreakfastMenuVersion(string version)
+		{
+
+		}
+
+		public void HandleBreakfstMenuModel(BreakfastMenu menu, string message)
+		{
+			if (menu != null && string.IsNullOrEmpty(message))
+			{
+				ServicesProvider.BreakfastRequestBasket.SetMenuModel(menu.ToBreakfastMenuItemFlatModels(), menu.Version);
+
+				ServicesProvider.BreakfastRequestBasket.UpdateBasketItemsFromLatestMenu();
+
+				this.BreakfastItemsRecycler.SetAdapter(new BreakfastRequestBasketAdapter(ServicesProvider.BreakfastRequestBasket.GetBasketItems()));	
+				this.BreakfastItemsRecycler?.GetAdapter()?.NotifyDataSetChanged();
+			}
+			else
+			{
+				UIHelper.ShowSnackBar(this, message, Snackbar.LengthIndefinite);
+			}
+		}
+
+		private void SubmitMealRequest()
+		{
+			if (this.SubmitBreakfastInProgress.GetAndSet(true))
+			{
+				return;
+			}
+
+			//TODO: Make a web request on the server - get the SnapshotId from Firebase and start listening!
+		}
+
+		private void CancelCurrentBreakfastRequest()
+		{
+			if (this.BreakfastRequest?.Status != Enums.BasicServiceRequestsStatus.Received)
+				return;
+
+			//Update the status of the service request to canceled
+			if (!string.IsNullOrEmpty(this.BreakfastRequest?.Key))
+			{
+				UpdateServiceStatus(this.BreakfastRequest.Key, Enums.BasicServiceRequestsStatus.UserCanceled);
+			}
+		}
+
+		private void UpdateServiceStatus(string serviceKey, Enums.BasicServiceRequestsStatus newStatus)
+		{
+			try
+			{
+				Task.Run(async () =>
+				{
+					using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler()))
+					{
+						string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+						httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+
+						string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+						httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
+
+						string url = Urls.GetBreakfastRequestStatusUpdateUrl(serviceKey, ((int)newStatus).ToString());
+
+						await httpClient.GetAsync(url);
+					}
+				});
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+			}
+		}
+
+		public void DisposeFirebaseSubscriptions()
+		{
+			if (FirebaseStatusChangeEventListener != null)
+			{
+				FirebaseStatusDatabaseReference?.RemoveEventListener(FirebaseStatusChangeEventListener);
+			}
+			FirebaseStatusChangeEventListener = null;
+		}
 	}
 }

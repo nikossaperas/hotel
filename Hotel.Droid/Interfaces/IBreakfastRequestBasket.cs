@@ -17,5 +17,6 @@ namespace Hotel.Droid.Interfaces
 		bool IsValidMenu(string version);
 		List<BreakfastMenuItemFlatModel> GetBreakfastMenu();
 		string GetBreakfastMenuVersion();
+		void UpdateBasketItemsFromLatestMenu();
 	}
 }

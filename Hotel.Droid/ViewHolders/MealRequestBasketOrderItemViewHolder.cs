@@ -43,7 +43,7 @@ namespace Hotel.Droid.ViewHolders
 
 		}
 
-		public void CreateSubscriptions()
+		public void BindSubscriptions()
 		{
 			clickObservable?.Dispose();
 			clickObservable = Observable.FromEventPattern(

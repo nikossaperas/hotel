@@ -1,7 +1,7 @@
 <RelativeLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/breakfast_request_basket_relative_content"
+    android:id="@+id/breakfast_request_basket_relative_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
@@ -38,7 +38,7 @@
                 android:singleLine="true"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/breakfast_request_basket_top_horizontal_view"/>
+                app:layout_constraintTop_toTopOf="parent"/>
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/breakfast_request_basket_recyclerView"
@@ -56,7 +56,7 @@
                 android:background="@color/colorPrimaryLight"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/breakfast_request_basket_total_textview"/>
+                app:layout_constraintTop_toBottomOf="@+id/breakfast_request_basket_recyclerView"/>
 
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
@@ -69,7 +69,7 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/breakfast_request_basket_bottom_line_view">
 
-                <com.google.android.material.textfield.TextInputEditText
+             <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/breakfast_request_basket_notes_edit_text"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

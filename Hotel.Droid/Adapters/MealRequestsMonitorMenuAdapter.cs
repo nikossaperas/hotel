@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using Android.Runtime;
 using Android.Views;
 using AndroidX.RecyclerView.Widget;
 using Framework.Models;
@@ -16,6 +18,15 @@ namespace Hotel.Droid.Adapters
 		public MealRequestsMonitorMenuAdapter(List<MealMenuItemFlatModel> models)
 		{
 			this.MealRequestsModels = models;
+		}
+
+		public MealRequestsMonitorMenuAdapter()
+		{
+
+		}
+		public MealRequestsMonitorMenuAdapter(IntPtr javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
+		{
+
 		}
 
 		public List<MealMenuItemFlatModel> GetModel()

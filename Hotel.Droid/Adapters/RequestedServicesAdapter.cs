@@ -187,10 +187,9 @@ namespace Hotel.Droid.Adapters
 					}
 				case BreakfastRequest breakfastInBedRequest:
 					{
-						itemHolder.TextViewTitle.Text = "Breakfast In Bed Request";
+						itemHolder.TextViewTitle.Text = "Breakfast Request";
 						itemHolder.TextViewStatus.Text = "Status: " + breakfastInBedRequest.Status.GetDisplayText();
-						itemHolder.TextViewRequestedOn.Text = "Requested on: " + DroidUtils.GetDateFromUnixTimeMilliseconds(breakfastInBedRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
-						itemHolder.TextViewData.Text = breakfastInBedRequest.ActionData;
+						itemHolder.TextViewRequestedOn.Text = "Requested on: " + DroidUtils.GetDateFromUnixTimeMilliseconds(breakfastInBedRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");						
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
 						itemHolder.TextViewTotal.Text = string.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.breakfastinbedrequest);

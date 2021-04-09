@@ -31,10 +31,12 @@ namespace Hotel.Droid.Adapters
 
 		public BreakfastRequestCategoryItemsAdapter()
 		{
+
 		}
 
 		public BreakfastRequestCategoryItemsAdapter(IntPtr javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
 		{
+
 		}
 
 		public List<BreakfastMenuItemFlatModel> GetModel()

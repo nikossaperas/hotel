@@ -103,5 +103,14 @@ namespace Hotel.Droid.Services
 		{
 			return this.MenuVersion;
 		}
+
+        public void UpdateBasketItemsFromLatestMenu()
+        {
+            foreach (BreakfastMenuItemFlatModel basketItem in this.Basket.Values)
+            {
+                BreakfastMenuItemFlatModel latestMealMenuItem = this.BreakfastMenu.FirstOrDefault(menuItem => menuItem.Id == basketItem.Id);
+                basketItem.IsAvailable = latestMealMenuItem != null && latestMealMenuItem.IsAvailable;               
+            }
+        }
 	}
 }

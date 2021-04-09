@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using Android.Runtime;
 using Android.Views;
 using AndroidX.RecyclerView.Widget;
 using Framework.Common;
@@ -22,6 +24,15 @@ namespace Hotel.Droid.Adapters
 			this.BasicServiceRequestMonitorItemClickListener = modelItemClickListener;
 			this.isInDetailsMode = inDetailsMode;
 			this.serviceName = serviceName;
+		}
+
+		public BasicServiceRequestsMonitorItemsAdapter()
+		{
+
+		}
+
+		public BasicServiceRequestsMonitorItemsAdapter(IntPtr javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
+		{
 		}
 
 		public List<BasicServiceRequest> GetModel()

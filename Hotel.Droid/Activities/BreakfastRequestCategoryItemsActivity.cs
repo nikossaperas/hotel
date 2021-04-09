@@ -104,7 +104,7 @@ namespace Hotel.Droid.Activities
 						   UIHelper.GetTransparentColor(),  UIHelper.GetTransparentColor()
 				});
 
-			UpdateBasketView();
+			UpdateBasketButton();
 
 			BindSubscriptions();
 		}
@@ -129,7 +129,7 @@ namespace Hotel.Droid.Activities
 				 {
 					 MainThread.BeginInvokeOnMainThread(() =>
 					 {
-						 UpdateBasketView();
+						 UpdateBasketButton();
 					 });
 				 });
 
@@ -159,7 +159,7 @@ namespace Hotel.Droid.Activities
 			this.FirebaseBreakfastVersionQuery.AddValueEventListener(this.FirebaseBreakfastVersionChildEventListener);
 		}
 
-		public void UpdateBasketView()
+		public void UpdateBasketButton()
 		{
 			int breakfastItemCount = ServicesProvider.BreakfastRequestBasket.GetBasketCount();
 			if (breakfastItemCount == 0)

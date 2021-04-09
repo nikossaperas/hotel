@@ -110,6 +110,7 @@
     <Compile Include="Activities\WeatherNotificationActivity.cs" />
     <Compile Include="Adapters\AmenitiesAdapter.cs" />
     <Compile Include="Adapters\BasicServiceRequestsMonitorItemsAdapter.cs" />
+    <Compile Include="Adapters\BreakfastRequestBasketAdapter.cs" />
     <Compile Include="Adapters\BreakfastRequestCategoriesAdapter.cs" />
     <Compile Include="Adapters\BreakfastRequestCategoryItemsAdapter.cs" />
     <Compile Include="Adapters\CarouselAdapter.cs" />
@@ -210,6 +211,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ViewHolders\AmenitiesViewHolder.cs" />
     <Compile Include="ViewHolders\BasicServiceRequestsMonitorItemViewHolder.cs" />
+    <Compile Include="ViewHolders\BreakfastRequestBasketOrderItemViewHolder.cs" />
     <Compile Include="ViewHolders\BreakfastRequestCategoryItemsViewHolder.cs" />
     <Compile Include="ViewHolders\BreakfastRequestCategoryViewHolder.cs" />
     <Compile Include="ViewHolders\CarouselViewHolder.cs" />
@@ -1309,6 +1311,11 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\layout\activity_breakfast_request_basket.xml">
+      <SubType>Designer</SubType>
+    </AndroidResource>
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\holder_breakfast_request_order_item.xml">
       <SubType>Designer</SubType>
     </AndroidResource>
   </ItemGroup>

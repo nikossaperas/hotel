@@ -24,6 +24,11 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/UpdateStatus/MealRequest/{updateItemKey}/{newStatus}/{partnerInstallationId??"NaN"}";
 		}
 
+		public static string GetBreakfastRequestStatusUpdateUrl(string updateItemKey,string newStatus,string partnerInstallationId = null)
+		{
+			return $"https://{Constants.ApplicationDomain}/UpdateStatus/BreakfastRequest/{updateItemKey}/{newStatus}/{partnerInstallationId??"NaN"}";
+		}
+
 		public static string GetChargeTheRoomUrl(string serviceType,string requestKey)
 		{
 			return $"https://{Constants.ApplicationDomain}/ChargeTheRoom/{requestKey}/{serviceType}";

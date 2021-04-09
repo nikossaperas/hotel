@@ -1,5 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Android.Graphics;
+using Android.Runtime;
 using Android.Views;
 using AndroidX.Core.Content;
 using AndroidX.RecyclerView.Widget;
@@ -17,6 +19,15 @@ namespace Hotel.Droid.Adapters
 		{
 			this.orderItemModels = orderItemModels;
 			this.viewMode = viewMode;
+		}
+
+		public MealRequestBasketAdapter()
+        {
+        }
+
+		public MealRequestBasketAdapter(IntPtr javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
+		{
+
 		}
 
 		public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
@@ -57,7 +68,7 @@ namespace Hotel.Droid.Adapters
 					itemHolder.TextViewOrderItemPrice.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.TextViewOrderItemPrice.Context, Resource.Color.colorPrimaryLight)));
 				}
 
-				itemHolder.CreateSubscriptions();
+				itemHolder.BindSubscriptions();
 			}
 		}
 

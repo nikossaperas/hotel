@@ -15,7 +15,6 @@ using AndroidX.ConstraintLayout.Widget;
 using AndroidX.RecyclerView.Widget;
 using Framework.Models;
 using Google.Android.Material.FloatingActionButton;
-using Google.Android.Material.Snackbar;
 using Hotel.Droid.Adapters;
 using Hotel.Droid.Helpers;
 using Framework.Common;
