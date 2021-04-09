@@ -2,7 +2,7 @@
 
 namespace Hotel.Droid.Interfaces
 {
-	public interface IBreakfastMenuVersionListener
+	public interface IBreakfastActivity
 	{
 		void HandleBreakfastMenuVersion(string version);
 		void HandleBreakfstMenuModel(BreakfastMenu menu, string message);

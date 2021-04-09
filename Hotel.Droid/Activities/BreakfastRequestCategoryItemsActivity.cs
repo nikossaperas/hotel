@@ -28,7 +28,7 @@ using Google.Android.Material.Snackbar;
 namespace Hotel.Droid.Activities
 {
 	[Activity(WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
-	public class BreakfastRequestCategoryItemsActivity : AbstractActivity, IBreakfastMenuVersionListener
+	public class BreakfastRequestCategoryItemsActivity : AbstractActivity, IBreakfastActivity
 	{
 		private RecyclerView BreakfastRequestCategoryItemsRecycler { get; set; }
 		private BreakfastRequestItemBottomSheetDialogFragment BreakfastRequestItemBottomSheetDialogFragment { get; set; }
@@ -219,8 +219,11 @@ namespace Hotel.Droid.Activities
 
 		public void HandleBreakfastMenuVersion(string newVersion)
 		{
-			string currentVersion = (this.BreakfastRequestCategoryItemsRecycler.GetAdapter() as BreakfastRequestCategoryItemsAdapter)?.GetMenuVersion();
-			
+			if (!UIHelper.IsActivityVisible(this))
+				return;
+
+			string currentVersion = (this.BreakfastRequestCategoryItemsRecycler?.GetAdapter() as BreakfastRequestCategoryItemsAdapter)?.GetMenuVersion();
+
 			if (currentVersion != newVersion)
 			{
 				//Make an Async call to get the model from the server
@@ -231,21 +234,32 @@ namespace Hotel.Droid.Activities
 
 		public void HandleBreakfstMenuModel(BreakfastMenu menu, string message)
 		{
+			if (!UIHelper.IsActivityVisible(this))
+				return;
+
+			if (menu == null)
+				return;
+
 			ServicesProvider.BreakfastRequestBasket.SetMenuModel(menu.ToBreakfastMenuItemFlatModels(), menu.Version);
-			
+
 			List<BreakfastMenuItemFlatModel> categoryItems = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu()?
 				.Where(i => i.IsCategory == false && i.CategoryId == this.CategoryId)?
 				.Select(i => i.GetCopy())?.ToList();
 
-			BreakfastRequestCategoryItemsAdapter currentAdapter = (this.BreakfastRequestCategoryItemsRecycler.GetAdapter() as BreakfastRequestCategoryItemsAdapter);
-			
-			if(currentAdapter==null)
+			BreakfastRequestCategoryItemsAdapter currentAdapter = (this.BreakfastRequestCategoryItemsRecycler?.GetAdapter() as BreakfastRequestCategoryItemsAdapter);
+
+			if (currentAdapter == null)
 				return;
 
-			currentAdapter.SetModel(categoryItems,menu.Version);
+			string currentMenuVersion = currentAdapter.GetMenuVersion();
+
+			currentAdapter.SetModel(categoryItems, menu.Version);
 			this.BreakfastRequestCategoryItemsRecycler.GetAdapter().NotifyDataSetChanged();
 
-			UIHelper.ShowSnackBar(this, GetString(Resource.String.BreakfastRequestMenuUpdated), Snackbar.LengthShort);
+			if (currentMenuVersion != menu.Version)
+			{
+				UIHelper.ShowSnackBar(this, GetString(Resource.String.BreakfastRequestMenuUpdated), Snackbar.LengthShort);
+			}
 		}
 
 		private class CategoryItemClickListener : Java.Lang.Object, View.IOnClickListener

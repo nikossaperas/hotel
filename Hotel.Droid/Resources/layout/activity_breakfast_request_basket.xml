@@ -1,0 +1,116 @@
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/breakfast_request_basket_relative_content"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="@color/colorBackground"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:id="@+id/breakfast_request_basket_scroll_view"
+        android:layout_above ="@+id/breakfast_request_basket_submit_breakfast_request_button"
+        android:background="@color/colorBackground"
+        android:layout_alignParentTop = "true"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="vertical"
+        android:fillViewport="true">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/breakfast_request_basket_constraint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/colorBackground">
+
+            <TextView
+                android:id="@+id/breakfast_request_basket_order_textview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Your Breakfast"
+                android:layout_marginTop="5dp"
+                android:textAlignment="center"
+                android:gravity="center_horizontal"
+                android:textColor="@color/colorPrimaryDark"
+                android:fontFamily="@font/laila"
+                android:textStyle="bold"
+                android:singleLine="true"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/breakfast_request_basket_top_horizontal_view"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/breakfast_request_basket_recyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/breakfast_request_basket_order_textview"/>
+
+            <View
+                android:id="@+id/breakfast_request_basket_bottom_line_view"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="15dp"
+                android:background="@color/colorPrimaryLight"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/breakfast_request_basket_total_textview"/>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:theme="@style/TextInputLayoutAppearance"
+                android:layout_marginTop="15dp"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/breakfast_request_basket_bottom_line_view">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/breakfast_request_basket_notes_edit_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Add notes for your breakfast here" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </ScrollView>
+
+    <Button
+        android:id="@+id/breakfast_request_basket_submit_breakfast_request_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginRight="32dp"
+        android:layout_marginLeft="32dp"
+        android:padding="15dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="6dp"
+        android:layout_gravity="bottom"
+        android:layout_alignParentBottom="true"
+        android:background="@drawable/button_ripple"
+        android:textColor="@android:color/white"
+        android:textStyle="bold"
+        android:text="Send breakfast Request">
+    </Button>
+
+    <ProgressBar
+        android:id="@+id/breakfast_request_basket_submit_request_progress"
+        style="?android:attr/progressBarStyleSmall"
+        android:theme="@style/AppTheme.WhiteAccent"
+        android:layout_width="45dp"
+        android:layout_height="45dp"
+        android:padding="5dp"
+        android:visibility="gone"
+        android:elevation="10dp"
+        app:elevation="10dp"
+        android:layout_alignBottom="@+id/breakfast_request_basket_submit_breakfast_request_button"
+        android:layout_alignEnd="@+id/breakfast_request_basket_submit_breakfast_request_button"
+        android:layout_alignStart="@+id/breakfast_request_basket_submit_breakfast_request_button"
+        android:layout_alignTop="@+id/breakfast_request_basket_submit_breakfast_request_button"/>
+
+</RelativeLayout>

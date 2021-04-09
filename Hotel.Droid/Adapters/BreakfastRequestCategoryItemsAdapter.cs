@@ -11,6 +11,7 @@ using Hotel.Droid.ViewHolders;
 using Microsoft.AppCenter.Crashes;
 using Android.Graphics;
 using AndroidX.Core.Content;
+using Xamarin.Essentials;
 
 namespace Hotel.Droid.Adapters
 {
@@ -40,7 +41,7 @@ namespace Hotel.Droid.Adapters
 			return this.BreakfastCategoryItemsModels;
 		}
 
-		public override int ItemCount => (int)Math.Ceiling((decimal)BreakfastCategoryItemsModels.Count / 2);
+		public override int ItemCount => BreakfastCategoryItemsModels == null ? 0 : (int)Math.Ceiling((decimal)BreakfastCategoryItemsModels.Count / 2);
 
 		public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
 		{
@@ -67,14 +68,14 @@ namespace Hotel.Droid.Adapters
 					}
 
 
-					SetImageOne(itemHolder, modelOneItem.Image, modelOneItem.Id,modelOneItem.IsAvailable);
+					SetImageOne(itemHolder, modelOneItem.Image, modelOneItem.Id, modelOneItem.IsAvailable);
 				}
 
 				if (modelTwoItem != null)
 				{
 					itemHolder.ImageViewTwo.Tag = modelTwoItem.Id.ToString();
 					itemHolder.CategoryItemTitleTextViewTwo.Text = modelTwoItem.Title;
-					
+
 					if (modelTwoItem.IsAvailable)
 					{
 						itemHolder.CategoryItemTitleTextViewTwo.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.CategoryItemTitleTextViewTwo.Context, Resource.Color.colorPrimaryDark)));
@@ -83,8 +84,8 @@ namespace Hotel.Droid.Adapters
 					{
 						itemHolder.CategoryItemTitleTextViewTwo.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.CategoryItemTitleTextViewTwo.Context, Resource.Color.colorPrimaryLight)));
 					}
-					
-					SetImageTwo(itemHolder, modelTwoItem.Image, modelTwoItem.Id,modelTwoItem.IsAvailable);
+
+					SetImageTwo(itemHolder, modelTwoItem.Image, modelTwoItem.Id, modelTwoItem.IsAvailable);
 				}
 
 				itemHolder.SetClickListener(this.ItemClickListener);
@@ -92,7 +93,7 @@ namespace Hotel.Droid.Adapters
 			}
 		}
 
-		private void SetImageOne(BreakfastRequestCategoryItemsViewHolder itemHolder, string imageName, string id,bool isAvailable)
+		private void SetImageOne(BreakfastRequestCategoryItemsViewHolder itemHolder, string imageName, string id, bool isAvailable)
 		{
 			Task.Run(async () =>
 			{
@@ -106,8 +107,12 @@ namespace Hotel.Droid.Adapters
 						 .AsBitmapDrawableAsync();
 
 					if (drawableOne != null && itemHolder?.ImageViewOne?.Tag?.ToString() == id)
-						itemHolder.ImageViewOne.SetImageDrawable(drawableOne);
-
+					{
+						MainThread.BeginInvokeOnMainThread(() =>
+						{
+							itemHolder.ImageViewOne.SetImageDrawable(drawableOne);
+						});
+					}
 				}
 				catch (Exception ex)
 				{
@@ -116,7 +121,7 @@ namespace Hotel.Droid.Adapters
 			});
 		}
 
-		private void SetImageTwo(BreakfastRequestCategoryItemsViewHolder itemHolder, string imageName, string title,bool isAvailable)
+		private void SetImageTwo(BreakfastRequestCategoryItemsViewHolder itemHolder, string imageName, string title, bool isAvailable)
 		{
 			Task.Run(async () =>
 			{
@@ -130,8 +135,12 @@ namespace Hotel.Droid.Adapters
 						 .AsBitmapDrawableAsync();
 
 					if (drawableTwo != null && itemHolder?.ImageViewTwo?.Tag?.ToString() == title)
-						itemHolder.ImageViewTwo.SetImageDrawable(drawableTwo);
-
+					{
+						MainThread.BeginInvokeOnMainThread(() =>
+						{
+							itemHolder.ImageViewTwo.SetImageDrawable(drawableTwo);
+						});
+					}
 				}
 				catch (Exception ex)
 				{

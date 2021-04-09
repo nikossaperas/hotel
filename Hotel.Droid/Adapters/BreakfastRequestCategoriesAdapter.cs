@@ -29,7 +29,7 @@ namespace Hotel.Droid.Adapters
 		{
 		}
 
-		public void SetModel(List<BreakfastMenuItemFlatModel> models,string version)
+		public void SetModel(List<BreakfastMenuItemFlatModel> models, string version)
 		{
 			this.BreakfastCategoriesModels = models;
 			this.MenuVersion = version;
@@ -45,7 +45,7 @@ namespace Hotel.Droid.Adapters
 			return this.MenuVersion;
 		}
 
-		public override int ItemCount => BreakfastCategoriesModels.Count;
+		public override int ItemCount => BreakfastCategoriesModels == null ? 0 : BreakfastCategoriesModels.Count;
 
 		public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
 		{
@@ -55,7 +55,7 @@ namespace Hotel.Droid.Adapters
 				itemHolder.CategoryTitleTextView.Text = modelItem.Title;
 				itemHolder.ConstraintItemWrapper.Tag = modelItem.Id;
 
-				switch (modelItem.Title.Replace(" ","").Trim())
+				switch (modelItem.Title.Replace(" ", "").Trim())
 				{
 					case nameof(BreakfastMenuCategory.Beverages):
 						{

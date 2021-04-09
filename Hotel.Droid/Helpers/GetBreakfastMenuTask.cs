@@ -12,13 +12,13 @@ namespace Hotel.Droid.Helpers
 {
 	public class GetBreakfastMenuTask : AsyncTask
 		{
-			private WeakReference<IBreakfastMenuVersionListener> weakActivity;
+			private WeakReference<IBreakfastActivity> weakActivity;
 			private BreakfastMenu breakfastMenuModel;
 			private string message;
 
-			public GetBreakfastMenuTask(IBreakfastMenuVersionListener activity)
+			public GetBreakfastMenuTask(IBreakfastActivity activity)
 			{
-				this.weakActivity = new WeakReference<IBreakfastMenuVersionListener>(activity);
+				this.weakActivity = new WeakReference<IBreakfastActivity>(activity);
 			}
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
@@ -38,7 +38,7 @@ namespace Hotel.Droid.Helpers
 				}
 				catch (Exception ex)
 				{
-					this.weakActivity.TryGetTarget(out IBreakfastMenuVersionListener activity);
+					this.weakActivity.TryGetTarget(out IBreakfastActivity activity);
 					if (activity != null)
 					{
 						//No internet connection
@@ -63,7 +63,7 @@ namespace Hotel.Droid.Helpers
 
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
-				this.weakActivity.TryGetTarget(out IBreakfastMenuVersionListener activity);
+				this.weakActivity.TryGetTarget(out IBreakfastActivity activity);
 				activity?.HandleBreakfstMenuModel(this.breakfastMenuModel, this.message);
 			}
 		}

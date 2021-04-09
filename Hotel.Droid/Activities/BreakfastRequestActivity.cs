@@ -26,7 +26,7 @@ using Hotel.Droid.Listeners;
 namespace Hotel.Droid.Activities
 {
 	[Activity(WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
-	public class BreakfastRequestActivity : AbstractActivity, IBreakfastMenuVersionListener
+	public class BreakfastRequestActivity : AbstractActivity, IBreakfastActivity
 	{
 		private RecyclerView breakfastRequestCategoriesRecycler;
 		private TextView txtMessage;
@@ -169,6 +169,9 @@ namespace Hotel.Droid.Activities
 
 		public void HandleBreakfastMenuVersion(string version)
 		{
+			if (!UIHelper.IsActivityVisible(this))
+				return;
+
 			bool fetchBreakfastMenu = false;
 
 			//There is no adapter
@@ -197,6 +200,9 @@ namespace Hotel.Droid.Activities
 
 		public void HandleBreakfstMenuModel(BreakfastMenu menu, string message)
 		{
+			if (!UIHelper.IsActivityVisible(this))
+				return;
+
 			if (menu != null && string.IsNullOrEmpty(message))
 			{
 				ApplyModel(menu);
@@ -285,12 +291,6 @@ namespace Hotel.Droid.Activities
 			{
 				return base.OnOptionsItemSelected(item);
 			}
-		}
-
-		public BreakfastMenuItemFlatModel GetBreakfastMenuItemModelCopy(string id)
-		{
-			BreakfastMenuItemFlatModel originalModel = (this.breakfastRequestCategoriesRecycler.GetAdapter() as BreakfastRequestCategoriesAdapter)?.GetModel().FirstOrDefault(model => model.Id == id);
-			return originalModel?.GetCopy();
 		}
 
 		private class BreakfastRequestCategoryClickListener : Java.Lang.Object, View.IOnClickListener

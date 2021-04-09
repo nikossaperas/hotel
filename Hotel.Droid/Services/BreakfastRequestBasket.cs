@@ -16,7 +16,10 @@ namespace Hotel.Droid.Services
 
         private Dictionary<string, BreakfastMenuItemFlatModel> Basket { get; set; }
 
+        private string FistItemMenuVersion{get;set;}
+
         private Subject<bool> basketSubject;
+        
         private IObservable<bool> basketObservable;
 
         public BreakfastRequestBasket()
@@ -70,8 +73,13 @@ namespace Hotel.Droid.Services
             }
             else
             {
+				if (this.GetBasketCount() == 0)
+				{
+                    this.FistItemMenuVersion = string.Copy(this.MenuVersion);
+				}
+
                 this.Basket.Add(model.Id, model);
-            }
+            }            
 
             BasketChanged();
         }
@@ -88,6 +96,7 @@ namespace Hotel.Droid.Services
         public void ClearBasket()
         {
             this.Basket.Clear();
+            this.FistItemMenuVersion = null;
         }
 
 		public string GetBreakfastMenuVersion()
