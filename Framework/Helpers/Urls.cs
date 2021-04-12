@@ -153,5 +153,10 @@ namespace Framework.Helpers
 		{
 			return "Endpoint=sb://rthotel.servicebus.windows.net/;SharedAccessKeyName=DefaultListenSharedAccessSignature;SharedAccessKey=2ZveGFaCSyo19jdnssibr5h4ox/reVFJ3Cy6FDmsQyo=";
 		}		
+
+		public static string GetPostBreakfastRequestUrl()
+		{
+			return $"https://{Constants.ApplicationDomain}/SubmitBreakfastRequest";
+		}
 	}
 }
