@@ -28,6 +28,8 @@ using Newtonsoft.Json;
 using System.Net.Http;
 using System.Text;
 using System.Reactive.Subjects;
+using Hotel.Droid.CustomViews;
+using Android.Content;
 
 namespace Hotel.Droid.Activities
 {
@@ -44,12 +46,13 @@ namespace Hotel.Droid.Activities
 		private AtomicBoolean SubmitBreakfastInProgress { get; set; }
 		private ProgressBar BreakfastMenuProgressBar { get; set; }
 		private IDisposable BasketSubscription { get; set; }
-		private DatabaseReference FirebaseStatusDatabaseReference { get; set; }
-		private IValueEventListener FirebaseStatusChangeEventListener { get; set; }
+		private DatabaseReference FirebaseBreakfastRequestStatusDatabaseReference { get; set; }
+		private IValueEventListener FirebaseBreakfastRequestStatusChangeEventListener { get; set; }
 		private Subject<BreakfastRequest> BreakfastRequestSubject { get; set; }
-		private IObservable<BasicServiceRequest> ServiceRequestObservable {get;set; }
-		private IDisposable ServiceRequestSubscription{get;set; }
-
+		private IObservable<BreakfastRequest> BreakfastRequestObservable { get; set; }
+		private IDisposable BreakfastRequestSubscription { get; set; }
+		private CustomAlertDialog BreakfastRequestDialog;
+		private int BreakfastRequestNoPartnerResponseElapsedTime = default(int);
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
 			base.OnCreate(savedInstanceState);
@@ -233,7 +236,7 @@ namespace Hotel.Droid.Activities
 
 				this.BreakfastRequest = BreakfastRequestModelFactory.NewBreakfastRequest(appCenterInstallId, reservationCode, roomNumber, userIdentifier, notes, ServicesProvider.BreakfastRequestBasket.GetBasketItems());
 
-				string BreakfastRequestKey = null;
+				string breakfastRequestKey = null;
 				bool isRealTime = false;
 
 				try
@@ -247,7 +250,7 @@ namespace Hotel.Droid.Activities
 						StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
 
 						HttpResponseMessage breakfastRequestResultsResponse = await httpClient.PostAsync(Urls.GetPostBreakfastRequestUrl(), content);
-						BreakfastRequestKey = breakfastRequestResultsResponse.Content.ReadAsStringAsync().Result;
+						breakfastRequestKey = breakfastRequestResultsResponse.Content.ReadAsStringAsync().Result;
 
 						HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetIsRealTimeServiceUrl(Enums.RoomServices.Breakfast.ToString()));
 						isRealTime = bool.Parse(await resultsResponse.Content.ReadAsStringAsync());
@@ -258,7 +261,7 @@ namespace Hotel.Droid.Activities
 					Crashes.TrackError(ex);
 				}
 
-				HandleServiceRequestResponse(isRealTime, BreakfastRequestKey);
+				HandleServiceRequestResponse(isRealTime, breakfastRequestKey);
 			});
 		}
 
@@ -270,9 +273,9 @@ namespace Hotel.Droid.Activities
 				{
 					this.BreakfastSubmitProgressBar.Visibility = ViewStates.Gone;
 					UIHelper.ShowSnackBar(this, this.GetString(Resource.String.general_error_message), Snackbar.LengthShort);
+					this.BreakfastRequestNoPartnerResponseElapsedTime = default(int);
+					this.SubmitBreakfastInProgress.Set(false);
 				});
-
-				return;
 			}
 			else
 			{
@@ -281,32 +284,183 @@ namespace Hotel.Droid.Activities
 
 				if (isRealTime)
 				{
-					CreateServiceRequestSubscription(breakfastRequestKey);
+					MainThread.BeginInvokeOnMainThread(() =>
+					{
+						CreateServiceRequestSubscription();
+					});
 
 					//Subscribe to Firebase to listen for updates on the Service Request
 					//Any update comes push it to the local subject!
-					if (this.FirebaseStatusChangeEventListener != null)
-						this.FirebaseStatusDatabaseReference?.RemoveEventListener(this.FirebaseStatusChangeEventListener);
+					if (this.FirebaseBreakfastRequestStatusChangeEventListener != null)
+						this.FirebaseBreakfastRequestStatusDatabaseReference?.RemoveEventListener(this.FirebaseBreakfastRequestStatusChangeEventListener);
 
-					this.FirebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.RoomServices.Breakfast)).Child(breakfastRequestKey).Child("Status");
+					this.FirebaseBreakfastRequestStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.RoomServices.Breakfast)).Child(breakfastRequestKey).Child("Status");
 
-					this.FirebaseStatusChangeEventListener = new FirebaseBreakfastRequestStatusChangeListener(this, breakfastRequestKey);
-					this.FirebaseStatusDatabaseReference.AddValueEventListener(this.FirebaseStatusChangeEventListener);
+					this.FirebaseBreakfastRequestStatusChangeEventListener = new FirebaseBreakfastRequestStatusChangeListener(this, breakfastRequestKey);
+					this.FirebaseBreakfastRequestStatusDatabaseReference.AddValueEventListener(this.FirebaseBreakfastRequestStatusChangeEventListener);
 				}
 				else
 				{
-					//TODO!!
+					//TODO
 				}
 			}
 		}
 
-		private void CreateServiceRequestSubscription(string key)
+		private void CreateServiceRequestSubscription()
 		{
 			DisposeServiceRequestSubscriptions();
 
 			this.BreakfastRequestSubject = new Subject<BreakfastRequest>();
 
-			//TODO:!!
+			Func<Exception, IObservable<BreakfastRequest>> timeoutExceptionHandler = (ex) =>
+			{
+				if (ex is TimeoutException)
+				{
+					this.BreakfastRequestNoPartnerResponseElapsedTime += 15;
+					int minutes = (TimeSpan.FromSeconds(this.BreakfastRequestNoPartnerResponseElapsedTime)).Minutes;
+
+					bool keepWaiting = minutes < 3;
+
+					MainThread.BeginInvokeOnMainThread(() =>
+					{
+						string minutesString = string.Empty;
+
+						if (minutes >= 1)
+						{
+							minutesString = minutes.ToString();
+							if (this.BreakfastRequestNoPartnerResponseElapsedTime % 60 == 30)
+							{
+								minutesString += ".5";
+							}
+							else if ((this.BreakfastRequestNoPartnerResponseElapsedTime - 15) > 0 && (this.BreakfastRequestNoPartnerResponseElapsedTime - 15) % 60 == 30)
+							{
+								minutesString += ".5";
+							}
+						}
+
+						if (keepWaiting)
+						{
+							string replacementMessage = !string.IsNullOrEmpty(minutesString) ? $"{minutesString} minute(s)" : $"{this.BreakfastRequestNoPartnerResponseElapsedTime} seconds";
+
+							string message = "\n{0} " + GetString(Resource.String.BasicServiceRequestCancelOption);
+
+							if (this.BreakfastRequestDialog == null)
+							{
+								this.BreakfastRequestDialog = new CustomAlertDialog(this, string.Format(message, "15 seconds"), cancelAnimation: false);
+								this.BreakfastRequestDialog.SetButton((int)DialogButtonType.Negative, GetString(Resource.String.Keep), new BreakfastRequestAlertDialogListener(this, Enums.BasicServiceRequestsStatus.Keep));
+								this.BreakfastRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.Discard), new BreakfastRequestAlertDialogListener(this, Enums.BasicServiceRequestsStatus.UserCanceled));
+								this.BreakfastRequestDialog.SetCancelable(false);
+								this.BreakfastRequestDialog.Show();
+							}
+							else
+							{
+								if (this.BreakfastRequestDialog.IsShowing)
+								{
+									this.BreakfastRequestDialog.SetMessageAndAnimation(string.Format(message, replacementMessage), cancelAnimation: false);
+								}
+								else
+								{
+									this.BreakfastRequestDialog.SetMessageAndAnimation(string.Format(message, "15 seconds"), cancelAnimation: false);
+									this.BreakfastRequestDialog.Show();
+								}
+							}
+						}
+						//After 3 minutes do not let the user wait any more - promt cancel dialog
+						else
+						{
+							if (this.BreakfastRequestDialog == null)
+							{
+								this.BreakfastRequestDialog = new CustomAlertDialog(this, string.Empty, cancelAnimation: true);
+								this.BreakfastRequestDialog.SetButton((int)DialogButtonType.Negative, GetString(Resource.String.Keep), new BreakfastRequestAlertDialogListener(this, Enums.BasicServiceRequestsStatus.Keep));
+								this.BreakfastRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.Discard), new BreakfastRequestAlertDialogListener(this, Enums.BasicServiceRequestsStatus.UserCanceled));
+								this.BreakfastRequestDialog.SetCancelable(false);
+							}
+
+							this.BreakfastRequestDialog.SetMessageAndResetAnimation(GetString(Resource.String.BasicServiceStuffNotAvailable));
+
+							this.BreakfastRequestDialog.Show();
+						}
+					});
+
+					if (keepWaiting)
+					{
+						return this.BreakfastRequestObservable;
+					}
+					else
+					{
+						DisposeFirebaseSubscriptions();
+						DisposeServiceRequestSubscriptions();
+
+						return Observable.Empty<BreakfastRequest>();
+					}
+				}
+				else
+				{
+					DisposeFirebaseSubscriptions();
+					DisposeServiceRequestSubscriptions();
+
+					return Observable.Empty<BreakfastRequest>();
+				}
+			};
+
+			this.BreakfastRequestObservable = this.BreakfastRequestSubject.AsObservable()
+				.Timeout(TimeSpan.FromSeconds(15))
+				.Catch(timeoutExceptionHandler);
+
+			this.BreakfastRequestSubscription = this.BreakfastRequestObservable.
+				ObserveOn(SynchronizationContext.Current)
+				.Subscribe(onNext: (response) =>
+				{
+					//Hide any timeout pop ups 
+					if (this.BreakfastRequestDialog == null)
+					{
+						this.BreakfastRequestDialog = new CustomAlertDialog(this, string.Empty, cancelAnimation: true);
+					}
+
+					if (response.Status == Enums.BasicServiceRequestsStatus.Accepted)
+					{
+						DisposeFirebaseSubscriptions();
+						DisposeServiceRequestSubscriptions();
+
+						this.BreakfastRequestDialog.SetMessageAndAnimation("Hotel stuff accepted your request!", cancelAnimation: true);
+						Button negativeButton = this.BreakfastRequestDialog.GetButton((int)DialogButtonType.Negative);
+						if (negativeButton != null)
+							negativeButton.Visibility = ViewStates.Gone;
+
+						Button positiveButton = this.BreakfastRequestDialog.GetButton((int)DialogButtonType.Positive);
+						this.BreakfastRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), new BreakfastRequestAlertDialogListener(this, Enums.BasicServiceRequestsStatus.Accepted));
+						if (positiveButton != null)
+							positiveButton.Text = GetString(Resource.String.OK);
+
+						this.BreakfastRequestDialog.SetAnimationAndPlay("requested_service_accepted.json");
+
+						this.BreakfastRequestDialog.Show();
+					}
+					else if (response.Status == Enums.BasicServiceRequestsStatus.Received)
+					{
+
+					}
+					else if (response.Status == Enums.BasicServiceRequestsStatus.Declined)
+					{
+						DisposeFirebaseSubscriptions();
+						DisposeServiceRequestSubscriptions();
+
+						this.BreakfastRequestDialog.SetMessageAndAnimation("Hotel stuff declined your request", cancelAnimation: true);
+
+						Button negativeButton = this.BreakfastRequestDialog.GetButton((int)DialogButtonType.Negative);
+						if (negativeButton != null)
+							negativeButton.Visibility = ViewStates.Gone;
+
+						Button positiveButton = this.BreakfastRequestDialog.GetButton((int)DialogButtonType.Positive);
+						this.BreakfastRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), new BreakfastRequestAlertDialogListener(this, Enums.BasicServiceRequestsStatus.Declined));
+						if (positiveButton != null)
+							positiveButton.Text = GetString(Resource.String.OK);
+
+						this.BreakfastRequestDialog.SetAnimationAndPlay("requested_service_declined.json");
+
+						this.BreakfastRequestDialog.Show();
+					}
+				});
 		}
 
 		public void HandleServiceRequestStatusChange(string status, string key)
@@ -322,13 +476,27 @@ namespace Hotel.Droid.Activities
 			else
 			{
 				this.BreakfastSubmitProgressBar.Visibility = ViewStates.Gone;
-				this.BreakfastRequestSubject.OnNext(serviceModel);
+				this.BreakfastRequestSubject?.OnNext(serviceModel);
 			}
+		}
+
+		public void HandleBreakfastRequestDialogSelection(Enums.BasicServiceRequestsStatus action)
+		{
+			//Pressed Ok! when the stuff accepted the request
+			if (action == Enums.BasicServiceRequestsStatus.Accepted)
+			{
+				ServicesProvider.BreakfastRequestBasket.ClearBasket();
+				this.Finish();
+			}
+			//TODO:Rest cases here!
+
+			this.BreakfastRequestDialog?.Dismiss();
+			this.BreakfastRequestDialog = null;
 		}
 
 		private void CancelCurrentBreakfastRequest()
 		{
-			if (this.BreakfastRequest?.Status != Enums.BasicServiceRequestsStatus.Received)
+			if (string.IsNullOrEmpty(this.BreakfastRequest.Key) ||  this.BreakfastRequest?.Status != Enums.BasicServiceRequestsStatus.Received)
 				return;
 
 			//Update the status of the service request to canceled
@@ -369,18 +537,18 @@ namespace Hotel.Droid.Activities
 			this.BreakfastRequestSubject?.Dispose();
 			this.BreakfastRequestSubject = null;
 
-			this.ServiceRequestObservable = null;
+			this.BreakfastRequestObservable = null;
 
-			this.ServiceRequestSubscription?.Dispose();
-			this.ServiceRequestSubscription = null;
+			this.BreakfastRequestSubscription?.Dispose();
+			this.BreakfastRequestSubscription = null;
 		}
 
 		public void DisposeFirebaseSubscriptions()
 		{
-			if (FirebaseStatusChangeEventListener != null)
-				FirebaseStatusDatabaseReference?.RemoveEventListener(FirebaseStatusChangeEventListener);
+			if (FirebaseBreakfastRequestStatusChangeEventListener != null)
+				FirebaseBreakfastRequestStatusDatabaseReference?.RemoveEventListener(FirebaseBreakfastRequestStatusChangeEventListener);
 
-			FirebaseStatusChangeEventListener = null;
+			FirebaseBreakfastRequestStatusChangeEventListener = null;
 		}
 
 		public void DisposeSubscriptions()
@@ -420,6 +588,24 @@ namespace Hotel.Droid.Activities
 			{
 				this.weakActivity.TryGetTarget(out BreakfastRequestBasketActivity activity);
 				activity?.HandleServiceRequestStatusChange(snapshot.Value.ToString(), this.key);
+			}
+		}
+
+		private class BreakfastRequestAlertDialogListener : Java.Lang.Object, IDialogInterfaceOnClickListener
+		{
+			private WeakReference<BreakfastRequestBasketActivity> weakActivity;
+			private Enums.BasicServiceRequestsStatus action;
+
+			public BreakfastRequestAlertDialogListener(BreakfastRequestBasketActivity activity, Enums.BasicServiceRequestsStatus action)
+			{
+				this.weakActivity = new WeakReference<BreakfastRequestBasketActivity>(activity);
+				this.action = action;
+			}
+
+			public void OnClick(IDialogInterface dialog, int which)
+			{
+				this.weakActivity.TryGetTarget(out BreakfastRequestBasketActivity activity);
+				activity?.HandleBreakfastRequestDialogSelection(this.action);
 			}
 		}
 	}

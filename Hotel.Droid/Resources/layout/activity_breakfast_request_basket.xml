@@ -129,10 +129,10 @@
             android:visibility="gone"
             android:elevation="10dp"
             app:elevation="10dp"
-            android:layout_alignBottom="@+id/breakfast_request_basket_submit_breakfast_request_button"
-            android:layout_alignEnd="@+id/breakfast_request_basket_submit_breakfast_request_button"
-            android:layout_alignStart="@+id/breakfast_request_basket_submit_breakfast_request_button"
-            android:layout_alignTop="@+id/breakfast_request_basket_submit_breakfast_request_button"/>
+            app:layout_constraintStart_toStartOf="@+id/breakfast_request_basket_submit_breakfast_request_button"
+            app:layout_constraintEnd_toEndOf="@+id/breakfast_request_basket_submit_breakfast_request_button"
+            app:layout_constraintTop_toTopOf="@+id/breakfast_request_basket_submit_breakfast_request_button"
+            app:layout_constraintBottom_toBottomOf="@+id/breakfast_request_basket_submit_breakfast_request_button"/>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

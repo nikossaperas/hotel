@@ -21,11 +21,10 @@ using Hotel.Droid.Services;
 using Java.Util;
 using Microsoft.AppCenter.Crashes;
 using Xamarin.Essentials;
-using Object = Java.Lang.Object;
-using Observable = System.Reactive.Linq.Observable;
 using AndroidX.Core.App;
 using Hotel.Droid.Listeners;
-using Firebase.Auth;
+using Object = Java.Lang.Object;
+using Observable = System.Reactive.Linq.Observable;
 
 namespace Hotel.Droid.Activities
 {
@@ -41,17 +40,17 @@ namespace Hotel.Droid.Activities
 		public Button ServiceSubmitButton { get; set; }
 		public ProgressBar ServiceProgressBar { get; set; }
 		public Subject<BasicServiceRequest> ServiceRequestSubject { get; set; }
+		private IDisposable BasicServiceRequestClickObservable { get; set; }
+		private BasicServiceRequest BasicServiceRequestModel { get; set; }
+		private IObservable<BasicServiceRequest> BasicServiceRequestObservable { get; set; }
+		private IDisposable BasicServiceRequestSubscription { get; set; }
+		private CustomAlertDialog BasicServiceRequestDialog { get; set; }
+		
+		private FirebaseBasicServiceRequestsPostTask FirebaseBasicServiceRequestPostTask{ get; set; }
+		private DatabaseReference FirebaseBasicServiceRequestStatusDatabaseReference{ get; set; }
+		private IValueEventListener FirebaseBasicServiceRequestStatusChangeEventListener{ get; set; }
 
-		private IDisposable serviceRequestClickObservable;
-		private BasicServiceRequest serviceRequestModel;
-		private IObservable<BasicServiceRequest> serviceRequestObservable;
-		private IDisposable serviceRequestSubscription;
-		private int serviceRequestNoPartnerResponseElapsedTime = default(int);
-		private CustomAlertDialog serviceRequestDialog;
-
-		private FirebaseServiceRequestsPostTask firebaseServiceRequestTask;
-		private DatabaseReference firebaseStatusDatabaseReference;
-		private IValueEventListener firebaseStatusChangeEventListener;
+		private int basicServiceRequestNoPartnerResponseElapsedTime = default(int);
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -71,7 +70,7 @@ namespace Hotel.Droid.Activities
 
 			this.ServiceProgressBar.Visibility = ViewStates.Gone;
 
-			this.serviceRequestClickObservable = serviceRequestClickObservable ?? Observable.FromEventPattern(
+			this.BasicServiceRequestClickObservable = BasicServiceRequestClickObservable ?? Observable.FromEventPattern(
 					handler => this.ServiceSubmitButton.Click += handler,
 					handler => this.ServiceSubmitButton.Click -= handler)
 				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
@@ -147,10 +146,10 @@ namespace Hotel.Droid.Activities
 			string email = (await SecureStorage.GetAsync("Email")).ToString();
 			string userIdentifier = Utils.GetUserIdentifier(roomNumber, email);
 
-			this.serviceRequestModel = BasicServiceRequestModelsFactory.NewServiceRequest(appCenterInstallId, reservationCode, int.Parse(roomNumber), userIdentifier, actionData);
+			this.BasicServiceRequestModel = BasicServiceRequestModelsFactory.NewServiceRequest(appCenterInstallId, reservationCode, int.Parse(roomNumber), userIdentifier, actionData);
 
-			this.firebaseServiceRequestTask = new FirebaseServiceRequestsPostTask(this, this.serviceRequestModel, this.ServiceRequestCollectionName, this.ServiceType);
-			this.firebaseServiceRequestTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+			this.FirebaseBasicServiceRequestPostTask = new FirebaseBasicServiceRequestsPostTask(this, this.BasicServiceRequestModel, this.ServiceRequestCollectionName, this.ServiceType);
+			this.FirebaseBasicServiceRequestPostTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
 		public void HandleServiceRequestResponse(bool isRealTime, string key)
@@ -179,16 +178,16 @@ namespace Hotel.Droid.Activities
 
 				//Subscribe to Firebase to listen for updates on the Service Request
 				//Any update comes push it to the local subject!
-				if (firebaseStatusChangeEventListener != null)
+				if (FirebaseBasicServiceRequestStatusChangeEventListener != null)
 				{
-					firebaseStatusDatabaseReference?.RemoveEventListener(firebaseStatusChangeEventListener);
+					FirebaseBasicServiceRequestStatusDatabaseReference?.RemoveEventListener(FirebaseBasicServiceRequestStatusChangeEventListener);
 				}
 
-				firebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReference(this.ServiceRequestCollectionName).Child(key).Child("Status");
+				FirebaseBasicServiceRequestStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReference(this.ServiceRequestCollectionName).Child(key).Child("Status");
 
-				firebaseStatusChangeEventListener = new FirebaseServiceRequestStatusChangeListener(this, key);
+				FirebaseBasicServiceRequestStatusChangeEventListener = new FirebaseBasicServiceRequestStatusChangeListener(this, key);
 
-				firebaseStatusDatabaseReference.AddValueEventListener(firebaseStatusChangeEventListener);
+				FirebaseBasicServiceRequestStatusDatabaseReference.AddValueEventListener(FirebaseBasicServiceRequestStatusChangeEventListener);
 			}
 			else
 			{
@@ -268,14 +267,14 @@ namespace Hotel.Droid.Activities
 			DisposeServiceRequestSubscriptions();
 
 			this.ServiceRequestSubject = new Subject<BasicServiceRequest>();
-			this.serviceRequestModel.Key = key;
+			this.BasicServiceRequestModel.Key = key;
 
 			Func<Exception, IObservable<BasicServiceRequest>> timeoutExceptionHandler = (ex) =>
 			{
 				if (ex is TimeoutException)
 				{
-					this.serviceRequestNoPartnerResponseElapsedTime += 15;
-					int minutes = (TimeSpan.FromSeconds(this.serviceRequestNoPartnerResponseElapsedTime)).Minutes;
+					this.basicServiceRequestNoPartnerResponseElapsedTime += 15;
+					int minutes = (TimeSpan.FromSeconds(this.basicServiceRequestNoPartnerResponseElapsedTime)).Minutes;
 
 					bool keepWaiting = minutes < 3;
 
@@ -286,11 +285,11 @@ namespace Hotel.Droid.Activities
 						if (minutes >= 1)
 						{
 							minutesString = minutes.ToString();
-							if (this.serviceRequestNoPartnerResponseElapsedTime % 60 == 30)
+							if (this.basicServiceRequestNoPartnerResponseElapsedTime % 60 == 30)
 							{
 								minutesString += ".5";
 							}
-							else if ((this.serviceRequestNoPartnerResponseElapsedTime - 15) > 0 && (this.serviceRequestNoPartnerResponseElapsedTime - 15) % 60 == 30)
+							else if ((this.basicServiceRequestNoPartnerResponseElapsedTime - 15) > 0 && (this.basicServiceRequestNoPartnerResponseElapsedTime - 15) % 60 == 30)
 							{
 								minutesString += ".5";
 							}
@@ -298,51 +297,51 @@ namespace Hotel.Droid.Activities
 
 						if (keepWaiting)
 						{
-							string replacementMessage = !string.IsNullOrEmpty(minutesString) ? $"{minutesString} minute(s)" : $"{this.serviceRequestNoPartnerResponseElapsedTime} seconds";
+							string replacementMessage = !string.IsNullOrEmpty(minutesString) ? $"{minutesString} minute(s)" : $"{this.basicServiceRequestNoPartnerResponseElapsedTime} seconds";
 
 							string message = "\n{0} " + GetString(Resource.String.BasicServiceRequestCancelOption);
 
-							if (this.serviceRequestDialog == null)
+							if (this.BasicServiceRequestDialog == null)
 							{
-								this.serviceRequestDialog = new CustomAlertDialog(this, string.Format(message, "15 seconds"), cancelAnimation: false);
-								this.serviceRequestDialog.SetButton((int)DialogButtonType.Negative, GetString(Resource.String.Keep), new ServiceAlertDialogListener(this, Enums.BasicServiceRequestsStatus.Keep));
-								this.serviceRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.Discard), new ServiceAlertDialogListener(this, Enums.BasicServiceRequestsStatus.UserCanceled));
-								this.serviceRequestDialog.SetCancelable(false);
-								this.serviceRequestDialog.Show();
+								this.BasicServiceRequestDialog = new CustomAlertDialog(this, string.Format(message, "15 seconds"), cancelAnimation: false);
+								this.BasicServiceRequestDialog.SetButton((int)DialogButtonType.Negative, GetString(Resource.String.Keep), new BasicServiceRequestAlertDialogListener(this, Enums.BasicServiceRequestsStatus.Keep));
+								this.BasicServiceRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.Discard), new BasicServiceRequestAlertDialogListener(this, Enums.BasicServiceRequestsStatus.UserCanceled));
+								this.BasicServiceRequestDialog.SetCancelable(false);
+								this.BasicServiceRequestDialog.Show();
 							}
 							else
 							{
-								if (this.serviceRequestDialog.IsShowing)
+								if (this.BasicServiceRequestDialog.IsShowing)
 								{
-									this.serviceRequestDialog.SetMessageAndAnimation(string.Format(message, replacementMessage), cancelAnimation: false);
+									this.BasicServiceRequestDialog.SetMessageAndAnimation(string.Format(message, replacementMessage), cancelAnimation: false);
 								}
 								else
 								{
-									this.serviceRequestDialog.SetMessageAndAnimation(string.Format(message, "15 seconds"), cancelAnimation: false);
-									this.serviceRequestDialog.Show();
+									this.BasicServiceRequestDialog.SetMessageAndAnimation(string.Format(message, "15 seconds"), cancelAnimation: false);
+									this.BasicServiceRequestDialog.Show();
 								}
 							}
 						}
 						//After 3 minutes do not let the user wait any more - promt cancel dialog
 						else
 						{
-							if (this.serviceRequestDialog == null)
+							if (this.BasicServiceRequestDialog == null)
 							{
-								this.serviceRequestDialog = new CustomAlertDialog(this, string.Empty, cancelAnimation: true);
-								this.serviceRequestDialog.SetButton((int)DialogButtonType.Negative, GetString(Resource.String.Keep), new ServiceAlertDialogListener(this, Enums.BasicServiceRequestsStatus.Keep));
-								this.serviceRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.Discard), new ServiceAlertDialogListener(this, Enums.BasicServiceRequestsStatus.UserCanceled));
-								this.serviceRequestDialog.SetCancelable(false);
+								this.BasicServiceRequestDialog = new CustomAlertDialog(this, string.Empty, cancelAnimation: true);
+								this.BasicServiceRequestDialog.SetButton((int)DialogButtonType.Negative, GetString(Resource.String.Keep), new BasicServiceRequestAlertDialogListener(this, Enums.BasicServiceRequestsStatus.Keep));
+								this.BasicServiceRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.Discard), new BasicServiceRequestAlertDialogListener(this, Enums.BasicServiceRequestsStatus.UserCanceled));
+								this.BasicServiceRequestDialog.SetCancelable(false);
 							}
 
-							this.serviceRequestDialog.SetMessageAndResetAnimation(GetString(Resource.String.BasicServiceStuffNotAvailable));
+							this.BasicServiceRequestDialog.SetMessageAndResetAnimation(GetString(Resource.String.BasicServiceStuffNotAvailable));
 
-							this.serviceRequestDialog.Show();
+							this.BasicServiceRequestDialog.Show();
 						}
 					});
 
 					if (keepWaiting)
 					{
-						return this.serviceRequestObservable;
+						return this.BasicServiceRequestObservable;
 					}
 					else
 					{
@@ -361,18 +360,18 @@ namespace Hotel.Droid.Activities
 				}
 			};
 
-			this.serviceRequestObservable = this.ServiceRequestSubject.AsObservable()
+			this.BasicServiceRequestObservable = this.ServiceRequestSubject.AsObservable()
 				.Timeout(TimeSpan.FromSeconds(15))
 				.Catch(timeoutExceptionHandler);
 
-			this.serviceRequestSubscription = this.serviceRequestObservable.
+			this.BasicServiceRequestSubscription = this.BasicServiceRequestObservable.
 				ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (response) =>
 				{
 					//Hide any timeout pop ups 
-					if (this.serviceRequestDialog == null)
+					if (this.BasicServiceRequestDialog == null)
 					{
-						this.serviceRequestDialog = new CustomAlertDialog(this, string.Empty, cancelAnimation: true);
+						this.BasicServiceRequestDialog = new CustomAlertDialog(this, string.Empty, cancelAnimation: true);
 					}
 
 					if (response.Status == Enums.BasicServiceRequestsStatus.Accepted)
@@ -380,17 +379,17 @@ namespace Hotel.Droid.Activities
 						DisposeFirebaseSubscriptions();
 						DisposeServiceRequestSubscriptions();
 
-						this.serviceRequestDialog.SetMessageAndAnimation("Hotel stuff accepted your request!", cancelAnimation: true);
-						Button negativeButton = this.serviceRequestDialog.GetButton((int)DialogButtonType.Negative);
+						this.BasicServiceRequestDialog.SetMessageAndAnimation("Hotel stuff accepted your request!", cancelAnimation: true);
+						Button negativeButton = this.BasicServiceRequestDialog.GetButton((int)DialogButtonType.Negative);
 						if (negativeButton != null)
 							negativeButton.Visibility = ViewStates.Gone;
 
-						Button positiveButton = this.serviceRequestDialog.GetButton((int)DialogButtonType.Positive);
-						this.serviceRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), new ServiceAlertDialogListener(this, Enums.BasicServiceRequestsStatus.Accepted));
+						Button positiveButton = this.BasicServiceRequestDialog.GetButton((int)DialogButtonType.Positive);
+						this.BasicServiceRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), new BasicServiceRequestAlertDialogListener(this, Enums.BasicServiceRequestsStatus.Accepted));
 						if (positiveButton != null)
 							positiveButton.Text = GetString(Resource.String.OK);
 
-						this.serviceRequestDialog.Show();
+						this.BasicServiceRequestDialog.Show();
 					}
 					else if (response.Status == Enums.BasicServiceRequestsStatus.Received)
 					{
@@ -401,18 +400,18 @@ namespace Hotel.Droid.Activities
 						DisposeFirebaseSubscriptions();
 						DisposeServiceRequestSubscriptions();
 
-						this.serviceRequestDialog.SetMessageAndAnimation("Hotel stuff declined your request", cancelAnimation: true);
+						this.BasicServiceRequestDialog.SetMessageAndAnimation("Hotel stuff declined your request", cancelAnimation: true);
 
-						Button negativeButton = this.serviceRequestDialog.GetButton((int)DialogButtonType.Negative);
+						Button negativeButton = this.BasicServiceRequestDialog.GetButton((int)DialogButtonType.Negative);
 						if (negativeButton != null)
 							negativeButton.Visibility = ViewStates.Gone;
 
-						Button positiveButton = this.serviceRequestDialog.GetButton((int)DialogButtonType.Positive);
-						this.serviceRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), new ServiceAlertDialogListener(this, Enums.BasicServiceRequestsStatus.Declined));
+						Button positiveButton = this.BasicServiceRequestDialog.GetButton((int)DialogButtonType.Positive);
+						this.BasicServiceRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), new BasicServiceRequestAlertDialogListener(this, Enums.BasicServiceRequestsStatus.Declined));
 						if (positiveButton != null)
 							positiveButton.Text = GetString(Resource.String.OK);
 
-						this.serviceRequestDialog.Show();
+						this.BasicServiceRequestDialog.Show();
 					}
 				});
 		}
@@ -429,13 +428,13 @@ namespace Hotel.Droid.Activities
 
 		private void DisposeSubscriptions()
 		{
-			this.serviceRequestClickObservable?.Dispose();
-			this.serviceRequestClickObservable = null;
+			this.BasicServiceRequestClickObservable?.Dispose();
+			this.BasicServiceRequestClickObservable = null;
 
-			this.firebaseServiceRequestTask?.Cancel(true);
-			this.firebaseServiceRequestTask = null;
+			this.FirebaseBasicServiceRequestPostTask?.Cancel(true);
+			this.FirebaseBasicServiceRequestPostTask = null;
 
-			this.serviceRequestDialog?.Dismiss();
+			this.BasicServiceRequestDialog?.Dismiss();
 
 			DisposeServiceRequestSubscriptions();
 			DisposeFirebaseSubscriptions();
@@ -443,24 +442,24 @@ namespace Hotel.Droid.Activities
 
 		private void DisposeServiceRequestSubscriptions()
 		{
-			this.firebaseServiceRequestTask?.Cancel(true);
-			this.firebaseServiceRequestTask = null;
+			this.FirebaseBasicServiceRequestPostTask?.Cancel(true);
+			this.FirebaseBasicServiceRequestPostTask = null;
 
 			this.ServiceRequestSubject?.Dispose();
 			this.ServiceRequestSubject = null;
 
-			this.serviceRequestObservable = null;
+			this.BasicServiceRequestObservable = null;
 
-			this.serviceRequestSubscription?.Dispose();
-			this.serviceRequestSubscription = null;
+			this.BasicServiceRequestSubscription?.Dispose();
+			this.BasicServiceRequestSubscription = null;
 		}
 
 		public void DisposeFirebaseSubscriptions()
 		{
-			if (firebaseStatusChangeEventListener != null)
-				firebaseStatusDatabaseReference?.RemoveEventListener(firebaseStatusChangeEventListener);
+			if (FirebaseBasicServiceRequestStatusChangeEventListener != null)
+				FirebaseBasicServiceRequestStatusDatabaseReference?.RemoveEventListener(FirebaseBasicServiceRequestStatusChangeEventListener);
 
-			firebaseStatusChangeEventListener = null;
+			FirebaseBasicServiceRequestStatusChangeEventListener = null;
 		}
 
 		protected override void OnStop()
@@ -493,16 +492,16 @@ namespace Hotel.Droid.Activities
 		{
 			BasicServiceRequest serviceModel = BasicServiceRequestModelsFactory.FromStatusAndKey(status, key);
 
-			this.serviceRequestModel.Status = serviceModel.Status;
+			this.BasicServiceRequestModel.Status = serviceModel.Status;
 
-			if (this.serviceRequestModel.Status == Enums.BasicServiceRequestsStatus.Received || this.serviceRequestModel.Status == Enums.BasicServiceRequestsStatus.SystemCanceled)
+			if (this.BasicServiceRequestModel.Status == Enums.BasicServiceRequestsStatus.Received || this.BasicServiceRequestModel.Status == Enums.BasicServiceRequestsStatus.SystemCanceled)
 			{
 
 			}
 			else
 			{
 				this.ServiceProgressBar.Visibility = ViewStates.Gone;
-				this.ServiceRequestSubject.OnNext(serviceRequestModel);
+				this.ServiceRequestSubject?.OnNext(BasicServiceRequestModel);
 			}
 		}
 
@@ -519,11 +518,11 @@ namespace Hotel.Droid.Activities
 				DisposeFirebaseSubscriptions();
 
 				//Update the status of the service request to Keep
-				if (!string.IsNullOrEmpty(this.serviceRequestModel.Key))
+				if (!string.IsNullOrEmpty(this.BasicServiceRequestModel.Key))
 				{
 					Task.Run(async () =>
 					{
-						bool success = await UpdateServiceStatusAsync(this.serviceRequestModel.Key, this.ServiceRequestCollectionName, Enums.BasicServiceRequestsStatus.Keep);
+						bool success = await UpdateServiceStatusAsync(this.BasicServiceRequestModel.Key, this.ServiceRequestCollectionName, Enums.BasicServiceRequestsStatus.Keep);
 						if (success)
 						{
 							MainThread.BeginInvokeOnMainThread(() =>
@@ -535,7 +534,7 @@ namespace Hotel.Droid.Activities
 					});
 				}
 
-				this.serviceRequestNoPartnerResponseElapsedTime = default(int);
+				this.basicServiceRequestNoPartnerResponseElapsedTime = default(int);
 
 				DisposeServiceRequestSubscriptions();
 
@@ -547,12 +546,12 @@ namespace Hotel.Droid.Activities
 				DisposeFirebaseSubscriptions();
 
 				//Update the status of the service request to canceled
-				if (!string.IsNullOrEmpty(this.serviceRequestModel.Key))
+				if (!string.IsNullOrEmpty(this.BasicServiceRequestModel.Key))
 				{
-					UpdateServiceStatus(this.serviceRequestModel.Key, this.ServiceRequestCollectionName, Enums.BasicServiceRequestsStatus.UserCanceled);
+					UpdateServiceStatus(this.BasicServiceRequestModel.Key, this.ServiceRequestCollectionName, Enums.BasicServiceRequestsStatus.UserCanceled);
 				}
 
-				this.serviceRequestNoPartnerResponseElapsedTime = default(int);
+				this.basicServiceRequestNoPartnerResponseElapsedTime = default(int);
 
 				DisposeServiceRequestSubscriptions();
 
@@ -563,19 +562,20 @@ namespace Hotel.Droid.Activities
 				//The stuff denied the request
 			}
 
-			this.serviceRequestDialog?.Dismiss();
-			this.serviceRequestDialog = null;
+			this.BasicServiceRequestDialog?.Dismiss();
+			this.BasicServiceRequestDialog = null;
 		}
 
 		private void CancelCurrentServiceRequest()
 		{
-			if (this.serviceRequestModel?.Status != Enums.BasicServiceRequestsStatus.Received)
+			//TODO: Bug when the status is set to Keep from the start?!!
+			if (this.BasicServiceRequestModel?.Status != Enums.BasicServiceRequestsStatus.Received)
 				return;
 
 			//Update the status of the service request to canceled
-			if (!string.IsNullOrEmpty(this.serviceRequestModel?.Key))
+			if (!string.IsNullOrEmpty(this.BasicServiceRequestModel?.Key))
 			{
-				UpdateServiceStatus(this.serviceRequestModel.Key, this.ServiceRequestCollectionName, Enums.BasicServiceRequestsStatus.UserCanceled);
+				UpdateServiceStatus(this.BasicServiceRequestModel.Key, this.ServiceRequestCollectionName, Enums.BasicServiceRequestsStatus.UserCanceled);
 			}
 		}
 
@@ -631,7 +631,7 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
-		private class FirebaseServiceRequestsPostTask : AsyncTask
+		private class FirebaseBasicServiceRequestsPostTask : AsyncTask
 		{
 			private WeakReference<BasicServicesActivity> weekActivity;
 			private BasicServiceRequest serviceRequestModel;
@@ -640,7 +640,7 @@ namespace Hotel.Droid.Activities
 			private string serviceRequestType;
 			private bool isRealTime;
 
-			public FirebaseServiceRequestsPostTask(BasicServicesActivity activity, BasicServiceRequest model, string serviceCollectionName, string serviceType)
+			public FirebaseBasicServiceRequestsPostTask(BasicServicesActivity activity, BasicServiceRequest model, string serviceCollectionName, string serviceType)
 			{
 				this.weekActivity = new WeakReference<BasicServicesActivity>(activity);
 				this.serviceRequestModel = model;
@@ -697,12 +697,12 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
-		private class FirebaseServiceRequestStatusChangeListener : Java.Lang.Object, IValueEventListener
+		private class FirebaseBasicServiceRequestStatusChangeListener : Java.Lang.Object, IValueEventListener
 		{
 			private WeakReference<BasicServicesActivity> weakActivity;
 			private string key;
 
-			public FirebaseServiceRequestStatusChangeListener(BasicServicesActivity activity, string key)
+			public FirebaseBasicServiceRequestStatusChangeListener(BasicServicesActivity activity, string key)
 			{
 				this.weakActivity = new WeakReference<BasicServicesActivity>(activity);
 				this.key = key;
@@ -720,12 +720,12 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
-		private class ServiceAlertDialogListener : Java.Lang.Object, IDialogInterfaceOnClickListener
+		private class BasicServiceRequestAlertDialogListener : Java.Lang.Object, IDialogInterfaceOnClickListener
 		{
 			private WeakReference<BasicServicesActivity> weakActivity;
 			private Enums.BasicServiceRequestsStatus action;
 
-			public ServiceAlertDialogListener(BasicServicesActivity activity, Enums.BasicServiceRequestsStatus action)
+			public BasicServiceRequestAlertDialogListener(BasicServicesActivity activity, Enums.BasicServiceRequestsStatus action)
 			{
 				this.weakActivity = new WeakReference<BasicServicesActivity>(activity);
 				this.action = action;
