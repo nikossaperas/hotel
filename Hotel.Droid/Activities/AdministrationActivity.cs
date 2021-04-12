@@ -353,7 +353,7 @@ namespace Hotel.Droid.Activities
 				.SelectMany(x => x.Take(1))
 				.Select(x => Observable.FromAsync(async () =>
 				{
-					await GoToBasicServiceRequestMonitorActivity(Enums.RoomServices.BreakfastInBed.ToString());
+					await GoToBasicServiceRequestMonitorActivity(Enums.RoomServices.Breakfast.ToString());
 				}))
 				.Concat()
 				.SubscribeOn(TaskPoolScheduler.Default)

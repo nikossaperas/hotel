@@ -98,7 +98,7 @@ namespace Hotel.Droid.Adapters
 						itemHolder.ViewImage.SetImageResource(Resource.Drawable.amenitiesrequest);
 						break;
 					}
-				case nameof(Enums.RoomServices.BreakfastInBed):
+				case nameof(Enums.RoomServices.Breakfast):
 					{
 						itemHolder.ViewImage.SetImageResource(Resource.Drawable.breakfastinbedrequest);
 						break;

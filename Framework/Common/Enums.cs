@@ -153,7 +153,7 @@ namespace Framework.Common
 		public enum RoomServices
 		{
 			DoNotDisturb,
-			BreakfastInBed,
+			Breakfast,
 			WineConctailRequest,
 			ACOnDemand,
 			Amenities,

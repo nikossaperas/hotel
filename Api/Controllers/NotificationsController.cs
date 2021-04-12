@@ -126,6 +126,11 @@ namespace Api.Controllers
 							await this.PartnerService.SendServiceRequestNotification<BaggageRequest>(key);
 							break;
 						}
+					case nameof(BreakfastRequest):
+						{
+							await this.PartnerService.SendServiceRequestNotification<BreakfastRequest>(key);
+							break;
+						}
 					default:
 						{
 							throw new InvalidOperationException();

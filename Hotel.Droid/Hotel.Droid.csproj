@@ -137,6 +137,7 @@
     <Compile Include="CustomViews\ParallaxViewPager.cs" />
     <Compile Include="CustomViews\TouchableWrapper.cs" />
     <Compile Include="Factories\BasicServiceRequestModelsFactory.cs" />
+    <Compile Include="Factories\BreakfastRequestModelFactory.cs" />
     <Compile Include="Factories\MealRequestModelsFactory.cs" />
     <Compile Include="Factories\TransferRequestModelsFactory.cs" />
     <Compile Include="Fragments\AccountFragment.cs" />

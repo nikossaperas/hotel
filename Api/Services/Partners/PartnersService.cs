@@ -132,6 +132,10 @@ namespace Api.Services.Partners
 					{
 						message = Localizer["New_Meal_Request_Message"];
 					}
+					else if (typeof(T) == typeof(BreakfastRequest))
+					{
+						message = Localizer["New_Breakfast_Request_Message"];
+					}
 					else
 					{
 						message = "You have a new service request!";

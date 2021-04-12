@@ -825,6 +825,9 @@ In the neighbourhood, there is 'Mykonos Vioma - Organic Vineyard' and 'Mykonos H
     <value>&lt;p&gt;The villa is on two levels. Level 1 has a kitchen, a large sitting area, a bathroom, a very big outside verandah and a small garden. The sitting area sofa can be transformed into bed. Level 2 has two en-suite bedrooms with a balcony. 
 Bedding and towels are provided. There is an excellently equipped large kitchen / sitting area with a wood burning oven (which can also be used as a b-b-q). SmartTV which connects to Netflix (you connect with your own account) and can be used as internet browser. WiFi is available as well. A waching machine is on Level 1. A sunny verandah, perfect for breakfast, morning coffee and cocktails can also provide you the best memories. &lt;/p&gt;</value>
   </data>
+  <data name="New_Breakfast_Request_Message" xml:space="preserve">
+    <value>You have a new breakfast request!</value>
+  </data>
   <data name="New_Meal_Request_Message" xml:space="preserve">
     <value>You have a new meal request!</value>
   </data>

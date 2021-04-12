@@ -37,7 +37,6 @@ namespace Hotel.Droid.Activities
 		public virtual string ServiceTitleText { get; set; }
 		public virtual string GetActionData() { return null; }
 		public virtual void InitializeServiceControls() { }
-
 		public TextView ServiceTitleTextView { get; set; }
 		public Button ServiceSubmitButton { get; set; }
 		public ProgressBar ServiceProgressBar { get; set; }
@@ -154,7 +153,7 @@ namespace Hotel.Droid.Activities
 			this.firebaseServiceRequestTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
-		public void HandleFirebaseServiceRequestResponse(bool isRealTime, string key)
+		public void HandleServiceRequestResponse(bool isRealTime, string key)
 		{
 			if (!UIHelper.IsActivityVisible(this))
 				return;
@@ -170,7 +169,7 @@ namespace Hotel.Droid.Activities
 				return;
 			}
 
-			//Send Notification to Service Request Partner
+			//Send Notification Partner
 			var notificationTask = new PostBasicServiceRequestNotificationTask(Utils.GetServiceType(this.ServiceRequestCollectionName), key);
 			notificationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 
@@ -694,7 +693,7 @@ namespace Hotel.Droid.Activities
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
 				this.weekActivity.TryGetTarget(out BasicServicesActivity activity);
-				activity?.HandleFirebaseServiceRequestResponse(this.isRealTime, this.newServiceRequestKey);
+				activity?.HandleServiceRequestResponse(this.isRealTime, this.newServiceRequestKey);
 			}
 		}
 

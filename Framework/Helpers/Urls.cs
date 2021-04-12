@@ -74,6 +74,12 @@ namespace Framework.Helpers
 	        return $"https://{Constants.ApplicationDomain}/Notifications/SendBasicServiceRequestToPartners/{serviceType}/{key}";
 		}
 
+		public static string  GetSendBreakfastServiceRequestNotificationToPartnerUrl(string serviceType,string key)
+        {
+	        return $"https://{Constants.ApplicationDomain}/Notifications/SendBreakfastServiceRequestToPartners/{serviceType}/{key}";
+		}
+
+
 		public static string GetMapsRoutePointsUrl(string lat1,string lon1,string lat2,string lon2)
 		{
 			return  "https://maps.googleapis.com/maps/api/directions/json?origin=" + lat1 + "," + lon1 + "&destination=" + lat2 + "," + lon2 + "&sensor=false&units=metric" + "&key=AIzaSyC-2eHkzTsaLlv8NN5GAOJKon375onGJg8";

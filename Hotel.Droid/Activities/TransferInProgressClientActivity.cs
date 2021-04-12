@@ -687,7 +687,7 @@ namespace Hotel.Droid.Activities
 
 		public void HandleTransferRequestInProgressStatusChange(string status, string key)
 		{
-			TransferRequest transferRequestModel = TransferRequestModelsFactory.FromFirebaseObject(status, key);
+			TransferRequest transferRequestModel = TransferRequestModelsFactory.FromStatusAndKey(status, key);
 
 			string message = null;
 

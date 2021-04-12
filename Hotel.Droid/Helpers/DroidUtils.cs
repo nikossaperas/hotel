@@ -117,7 +117,7 @@ namespace Hotel.Droid.Helpers
 					{
 						return "Amenities Requests Monitor";
 					}
-				case RoomServices.BreakfastInBed:
+				case RoomServices.Breakfast:
 					{
 						return "Breakfast In Bed Requests Monitor";
 					}

@@ -68,7 +68,7 @@ namespace Api.Controllers
 		[HttpPost]
 		[Route("SubmitBreakfastRequest")]
 		[Authorize(new[] { Enums.Role.MobileClient })]
-		public async Task<IActionResult> SubmitBreakfastRequest(BreakfastRequest breakfastRequest)
+		public async Task<IActionResult> SubmitBreakfastRequest([FromBody] BreakfastRequest breakfastRequest)
 		{
 			try
 			{
