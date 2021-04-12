@@ -16,6 +16,7 @@ using Framework.Models;
 using Microsoft.AspNetCore.Hosting;
 using System.Threading;
 using Api.Helpers.Concurrency;
+using Newtonsoft.Json;
 
 namespace Api.Services.Breakfast
 {
@@ -241,9 +242,10 @@ namespace Api.Services.Breakfast
 			{
 				//Wait until any update operation on the menu completes
 				MenuUpdateOperation.WaitOne();
+							
+				string jsonString = JsonConvert.SerializeObject(breakfastRequest);
 
-				//TODO: POST BreakFastRequestToFirebase
-				await Task.CompletedTask;
+				string reuestKey = await this.FirebaseRestClientService.CreateCollectionItem<BreakfastRequest>(Utils.GetFirebaseCollectionPath<BreakfastRequest>(), jsonString);
 
 				//What happens if after the post on firebase the menu is been updated?
 				//Soultion: Before returning the result check that the menu is not currently been updated
@@ -253,7 +255,7 @@ namespace Api.Services.Breakfast
 				//	await SubmitBreakfastRequest(breakfastRequest);
 				//}					
 
-				return "NewBreakfastRequestKey";
+				return reuestKey;
 			}
 			catch (Exception ex)
 			{

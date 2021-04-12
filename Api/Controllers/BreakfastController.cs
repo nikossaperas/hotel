@@ -67,7 +67,7 @@ namespace Api.Controllers
 
 		[HttpPost]
 		[Route("SubmitBreakfastRequest")]
-		[Authorize(new[] { Enums.Role.Chef, Enums.Role.PartnersAdministrator })]
+		[Authorize(new[] { Enums.Role.MobileClient })]
 		public async Task<IActionResult> SubmitBreakfastRequest(BreakfastRequest breakfastRequest)
 		{
 			try
