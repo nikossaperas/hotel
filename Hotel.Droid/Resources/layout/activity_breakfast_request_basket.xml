@@ -62,6 +62,21 @@
 
     </ScrollView>
 
+    <ProgressBar
+            android:id="@+id/breakfast_request_basket_menu_progress"
+            style="?android:attr/progressBarStyleSmall"
+            android:theme="@style/AppTheme.DarkAccent"
+            android:visibility="gone"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:layout_marginTop="44dp"
+            android:padding="5dp"           
+            android:elevation="10dp"
+            app:elevation="10dp"
+            android:layout_centerHorizontal="true"
+            android:layout_alignParentTop="true"
+            android:layout_above="@+id/breakfast_request_constraint_layout"/>
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/breakfast_request_constraint_layout"
         android:layout_width="match_parent"

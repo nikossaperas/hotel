@@ -22,8 +22,6 @@ using Microsoft.AppCenter.Crashes;
 using Framework.Helpers;
 using Android.App;
 using Android.Content.PM;
-using Android.Views.InputMethods;
-using Android.Content;
 
 namespace Hotel.Droid.Activities
 {
@@ -37,6 +35,7 @@ namespace Hotel.Droid.Activities
 		private Button BreakfastSubmitButton { get; set; }
 		private GetBreakfastMenuTask GetMenuTask { get; set; }
 		private AtomicBoolean SubmitBreakfastInProgress { get; set; }
+		private ProgressBar BreakfastMenuProgressBar { get; set; }
 		private IDisposable BasketSubscription { get; set; }
 		private DatabaseReference FirebaseStatusDatabaseReference { get; set; }
 		private IValueEventListener FirebaseStatusChangeEventListener { get; set; }
@@ -79,6 +78,7 @@ namespace Hotel.Droid.Activities
 			this.BreakfastItemsRecycler = this.FindViewById<RecyclerView>(Resource.Id.breakfast_request_basket_recyclerView);
 			this.BreakfastSubmitButton = this.FindViewById<Button>(Resource.Id.breakfast_request_basket_submit_breakfast_request_button);
 			this.BreakfastSubmitProgressBar = this.FindViewById<ProgressBar>(Resource.Id.breakfast_request_basket_submit_request_progress);
+			this.BreakfastMenuProgressBar = this.FindViewById<ProgressBar>(Resource.Id.breakfast_request_basket_menu_progress);
 
 			if (this.BreakfastItemsRecycler == null || this.BreakfastSubmitButton == null || this.BreakfastSubmitProgressBar == null)
 			{
@@ -97,6 +97,8 @@ namespace Hotel.Droid.Activities
 
 		private void InitFlow()
 		{
+			this.BreakfastMenuProgressBar.Visibility = ViewStates.Visible;
+
 			//Make an Async call to get the model from the server
 			this.GetMenuTask = new GetBreakfastMenuTask(this);
 			this.GetMenuTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
@@ -133,12 +135,12 @@ namespace Hotel.Droid.Activities
 
 		private void UpdateBasketView()
 		{
-			if(ServicesProvider.BreakfastRequestBasket.GetBasketCount()==0)
-			{ 
+			if (ServicesProvider.BreakfastRequestBasket.GetBasketCount() == 0)
+			{
 				this.Finish();
-			    return; 
-			}	
-			
+				return;
+			}
+
 			(this.BreakfastItemsRecycler.GetAdapter() as BreakfastRequestBasketAdapter)?.SetModel(ServicesProvider.BreakfastRequestBasket.GetBasketItems().Select(i => i.GetCopy()).ToList());
 			this.BreakfastItemsRecycler?.GetAdapter()?.NotifyDataSetChanged();
 		}
@@ -192,6 +194,11 @@ namespace Hotel.Droid.Activities
 
 		public void HandleBreakfstMenuModel(BreakfastMenu menu, string message)
 		{
+			if (!UIHelper.IsActivityVisible(this))
+				return;
+
+			this.BreakfastMenuProgressBar.Visibility = ViewStates.Gone;
+
 			if (menu != null && string.IsNullOrEmpty(message))
 			{
 				ServicesProvider.BreakfastRequestBasket.SetMenuModel(menu.ToBreakfastMenuItemFlatModels(), menu.Version);
@@ -258,9 +265,8 @@ namespace Hotel.Droid.Activities
 		public void DisposeFirebaseSubscriptions()
 		{
 			if (FirebaseStatusChangeEventListener != null)
-			{
 				FirebaseStatusDatabaseReference?.RemoveEventListener(FirebaseStatusChangeEventListener);
-			}
+
 			FirebaseStatusChangeEventListener = null;
 		}
 	}
