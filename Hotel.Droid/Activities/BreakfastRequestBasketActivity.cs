@@ -279,10 +279,6 @@ namespace Hotel.Droid.Activities
 				this.BreakfastRequest.Key = breakfastRequestKey;
 				this.BreakfastRequest.Status = isRealTime ? Enums.BasicServiceRequestsStatus.Received : Enums.BasicServiceRequestsStatus.Keep;
 
-				//Send Notification Partner
-				var notificationTask = new PostBreakfastServiceRequestNotificationTask(nameof(BreakfastRequest), breakfastRequestKey);
-				notificationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
-
 				if (isRealTime)
 				{
 					CreateServiceRequestSubscription(breakfastRequestKey);
@@ -402,46 +398,6 @@ namespace Hotel.Droid.Activities
 
 			DisposeFirebaseSubscriptions();
 			DisposeServiceRequestSubscriptions();
-		}
-
-		private class PostBreakfastServiceRequestNotificationTask : AsyncTask
-		{
-			private string key;
-			private string serviceType;
-
-			public PostBreakfastServiceRequestNotificationTask(string serviceType, string key)
-			{
-				this.key = key;
-				this.serviceType = serviceType;
-			}
-
-			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
-			{
-				HotelHttpClient httpClient = null;
-				try
-				{
-					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-
-					Func<Task> SendNotification = async () =>
-					{
-						string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
-						httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
-
-						await httpClient.GetAsync(Urls.GetSendBreakfastServiceRequestNotificationToPartnerUrl(this.serviceType, this.key));
-					};
-
-					SendNotification().Wait();
-				}
-				catch (Exception ex)
-				{
-					Crashes.TrackError(ex);
-				}
-				finally
-				{
-					httpClient?.Dispose();
-				}
-				return null;
-			}
 		}
 
 		private class FirebaseBreakfastRequestStatusChangeListener : Java.Lang.Object, IValueEventListener
