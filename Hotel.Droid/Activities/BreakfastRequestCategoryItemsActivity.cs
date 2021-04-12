@@ -24,6 +24,7 @@ using Firebase.Database;
 using Hotel.Droid.Interfaces;
 using Hotel.Droid.Listeners;
 using Google.Android.Material.Snackbar;
+using Android.Views.InputMethods;
 
 namespace Hotel.Droid.Activities
 {
@@ -107,6 +108,10 @@ namespace Hotel.Droid.Activities
 			UpdateBasketButton();
 
 			BindSubscriptions();
+
+			//Hide the keyboard
+			InputMethodManager imm = (InputMethodManager)(this).GetSystemService(Context.InputMethodService);
+			imm?.HideSoftInputFromWindow(this.ParentView.WindowToken, HideSoftInputFlags.None);
 		}
 
 		protected override void OnSaveInstanceState(Bundle outState)

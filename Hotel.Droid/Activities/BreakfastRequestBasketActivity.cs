@@ -22,6 +22,8 @@ using Microsoft.AppCenter.Crashes;
 using Framework.Helpers;
 using Android.App;
 using Android.Content.PM;
+using Android.Views.InputMethods;
+using Android.Content;
 
 namespace Hotel.Droid.Activities
 {
@@ -131,6 +133,13 @@ namespace Hotel.Droid.Activities
 
 		private void UpdateBasketView()
 		{
+			if(ServicesProvider.BreakfastRequestBasket.GetBasketCount()==0)
+			{ 
+				this.Finish();
+			    return; 
+			}	
+			
+			(this.BreakfastItemsRecycler.GetAdapter() as BreakfastRequestBasketAdapter)?.SetModel(ServicesProvider.BreakfastRequestBasket.GetBasketItems().Select(i => i.GetCopy()).ToList());
 			this.BreakfastItemsRecycler?.GetAdapter()?.NotifyDataSetChanged();
 		}
 
@@ -189,7 +198,7 @@ namespace Hotel.Droid.Activities
 
 				ServicesProvider.BreakfastRequestBasket.UpdateBasketItemsFromLatestMenu();
 
-				this.BreakfastItemsRecycler.SetAdapter(new BreakfastRequestBasketAdapter(ServicesProvider.BreakfastRequestBasket.GetBasketItems()));	
+				this.BreakfastItemsRecycler.SetAdapter(new BreakfastRequestBasketAdapter(ServicesProvider.BreakfastRequestBasket.GetBasketItems()));
 				this.BreakfastItemsRecycler?.GetAdapter()?.NotifyDataSetChanged();
 			}
 			else

@@ -10,6 +10,7 @@ using System.Reactive.Linq;
 using System.Threading;
 using Framework.Common;
 using AndroidX.ConstraintLayout.Widget;
+using AndroidX.AppCompat.Widget;
 
 namespace Hotel.Droid.ViewHolders
 {
@@ -19,6 +20,8 @@ namespace Hotel.Droid.ViewHolders
 		public TextView TextViewOrderItemTitle { get; private set; }
 		public TextView TextViewOrderItemQuantity { get; private set; }
 		public TextView TextViewRemoveItem { get; private set; }
+		public AppCompatImageView ImageViewItem{get;private set;}
+
 		public ConstraintLayout ConstraintItemWrapper { get; private set; }
 
 		public BreakfastRequestBasketOrderItemViewHolder(View itemView) : base(itemView)
@@ -27,7 +30,10 @@ namespace Hotel.Droid.ViewHolders
 			TextViewOrderItemQuantity = itemView.FindViewById<TextView>(Resource.Id.holder_breakfast_request_order_item_quantity_textview);
 			TextViewRemoveItem = itemView.FindViewById<TextView>(Resource.Id.holder_breakfast_request_order_item_remove_item_textview);
 			ConstraintItemWrapper = itemView.FindViewById<ConstraintLayout>(Resource.Id.holder_breakfast_request_order_item_constraint);
+			ImageViewItem = itemView.FindViewById<AppCompatImageView>(Resource.Id.holder_breakfast_request_order_item_imageview);
 		}
+
+
 
 		public BreakfastRequestBasketOrderItemViewHolder(IntPtr javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
 		{

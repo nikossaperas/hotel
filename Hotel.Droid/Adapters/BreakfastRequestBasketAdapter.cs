@@ -3,10 +3,15 @@ using Android.Runtime;
 using Android.Views;
 using AndroidX.Core.Content;
 using AndroidX.RecyclerView.Widget;
+using FFImageLoading;
+using Framework.Helpers;
 using Framework.Models;
 using Hotel.Droid.ViewHolders;
+using Microsoft.AppCenter.Crashes;
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
+using Xamarin.Essentials;
 
 namespace Hotel.Droid.Adapters
 {
@@ -27,6 +32,11 @@ namespace Hotel.Droid.Adapters
 		{
 		}
 
+		public void SetModel(List<BreakfastMenuItemFlatModel> orderItemModels)
+		{
+			this.orderItemModels = orderItemModels;
+		}
+
 		public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
 		{
 			BreakfastMenuItemFlatModel modelItem = this.orderItemModels[position];
@@ -36,7 +46,8 @@ namespace Hotel.Droid.Adapters
 				itemHolder.TextViewOrderItemQuantity.Text = $"{modelItem.Quantity} x  ";
 				itemHolder.TextViewOrderItemTitle.Text = modelItem.Title;				
 				itemHolder.ConstraintItemWrapper.Tag = modelItem.Id;
-				itemHolder.TextViewRemoveItem.Tag = modelItem.Id;
+				itemHolder.TextViewRemoveItem.Tag = modelItem.Id.ToString();
+				itemHolder.ImageViewItem.Tag = modelItem.Id.ToString();
 
 				if (modelItem.IsAvailable)
 				{
@@ -49,8 +60,36 @@ namespace Hotel.Droid.Adapters
 				    itemHolder.TextViewRemoveItem.Text = "Remove (Unavailable)";
 				}
 
+				SetImage(itemHolder,modelItem.Image,modelItem.Id);
+
 				itemHolder.BindSubscriptions();
 			}
+		}
+
+		private void SetImage(BreakfastRequestBasketOrderItemViewHolder itemHolder, string imageName, string id)
+		{
+			Task.Run(async () =>
+			{
+				try
+				{
+					var drawable = await ImageService.Instance
+						 .LoadUrl(Urls.GetBreakfastImageUrl(imageName))
+						 .Retry(3)						 
+						 .AsBitmapDrawableAsync();
+
+					if (itemHolder?.ImageViewItem?.Tag?.ToString() == id)
+					{
+						MainThread.BeginInvokeOnMainThread(() =>
+						{	
+						   itemHolder.ImageViewItem.SetImageDrawable(drawable);							
+						});
+					}
+				}
+				catch (Exception ex)
+				{
+					Crashes.TrackError(ex);
+				}
+			});
 		}
 
 		public override void OnViewRecycled(Java.Lang.Object holder)

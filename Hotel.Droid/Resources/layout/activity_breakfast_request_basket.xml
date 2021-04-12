@@ -10,13 +10,13 @@
 
     <ScrollView
         android:id="@+id/breakfast_request_basket_scroll_view"
-        android:layout_above ="@+id/breakfast_request_basket_submit_breakfast_request_button"
         android:background="@color/colorBackground"
         android:layout_alignParentTop = "true"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:scrollbars="vertical"
-        android:fillViewport="true">
+        android:fillViewport="true"
+        android:layout_above="@+id/breakfast_request_constraint_layout">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/breakfast_request_basket_constraint"
@@ -58,59 +58,67 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/breakfast_request_basket_recyclerView"/>
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:theme="@style/TextInputLayoutAppearance"
-                android:layout_marginTop="15dp"
-                android:layout_marginLeft="10dp"
-                android:layout_marginRight="10dp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/breakfast_request_basket_bottom_line_view">
-
-             <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/breakfast_request_basket_notes_edit_text"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Add notes for your breakfast here" />
-
-            </com.google.android.material.textfield.TextInputLayout>
-
         </androidx.constraintlayout.widget.ConstraintLayout>
 
     </ScrollView>
 
-    <Button
-        android:id="@+id/breakfast_request_basket_submit_breakfast_request_button"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/breakfast_request_constraint_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginRight="32dp"
-        android:layout_marginLeft="32dp"
-        android:padding="15dp"
-        android:layout_marginTop="6dp"
-        android:layout_marginBottom="6dp"
         android:layout_gravity="bottom"
         android:layout_alignParentBottom="true"
-        android:background="@drawable/button_ripple"
-        android:textColor="@android:color/white"
-        android:textStyle="bold"
-        android:text="Send breakfast Request">
-    </Button>
+        android:layout_marginTop="6dp" 
+        android:layout_marginBottom="6dp"
+        android:background="@color/colorBackground">
 
-    <ProgressBar
-        android:id="@+id/breakfast_request_basket_submit_request_progress"
-        style="?android:attr/progressBarStyleSmall"
-        android:theme="@style/AppTheme.WhiteAccent"
-        android:layout_width="45dp"
-        android:layout_height="45dp"
-        android:padding="5dp"
-        android:visibility="gone"
-        android:elevation="10dp"
-        app:elevation="10dp"
-        android:layout_alignBottom="@+id/breakfast_request_basket_submit_breakfast_request_button"
-        android:layout_alignEnd="@+id/breakfast_request_basket_submit_breakfast_request_button"
-        android:layout_alignStart="@+id/breakfast_request_basket_submit_breakfast_request_button"
-        android:layout_alignTop="@+id/breakfast_request_basket_submit_breakfast_request_button"/>
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/breakfast_request_textinput_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:theme="@style/TextInputLayoutAppearance"            
+            android:layout_marginLeft="10dp"
+            android:layout_marginRight="10dp"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/breakfast_request_basket_notes_edit_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Add notes for your breakfast here" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <Button
+            android:id="@+id/breakfast_request_basket_submit_breakfast_request_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="32dp"
+            android:layout_marginLeft="32dp"
+            android:padding="15dp"
+            android:layout_marginTop="32dp"      
+            android:background="@drawable/button_ripple"
+            android:textColor="@android:color/white"
+            android:textStyle="bold"
+            android:text="Send breakfast Request"
+            app:layout_constraintTop_toBottomOf="@+id/breakfast_request_textinput_layout">
+        </Button>
+
+        <ProgressBar
+            android:id="@+id/breakfast_request_basket_submit_request_progress"
+            style="?android:attr/progressBarStyleSmall"
+            android:theme="@style/AppTheme.WhiteAccent"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:padding="5dp"
+            android:visibility="gone"
+            android:elevation="10dp"
+            app:elevation="10dp"
+            android:layout_alignBottom="@+id/breakfast_request_basket_submit_breakfast_request_button"
+            android:layout_alignEnd="@+id/breakfast_request_basket_submit_breakfast_request_button"
+            android:layout_alignStart="@+id/breakfast_request_basket_submit_breakfast_request_button"
+            android:layout_alignTop="@+id/breakfast_request_basket_submit_breakfast_request_button"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </RelativeLayout>
