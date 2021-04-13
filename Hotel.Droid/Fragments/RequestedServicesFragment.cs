@@ -76,7 +76,9 @@ namespace Hotel.Droid.Fragments
 			if(this.titleTextView==null || this.progressBarLoading==null || this.requestedServicesRecycler==null)
 				return;
 			
-			(requestedServicesRecycler.GetAdapter() as RequestedServicesAdapter)?.SetModel(new List<IRequestModel>());
+			if(requestedServicesRecycler.GetAdapter() == null)
+				requestedServicesRecycler.SetAdapter(new RequestedServicesAdapter(new List<IRequestModel>()));
+			
 			requestedServicesRecycler.GetAdapter()?.NotifyDataSetChanged();
 
 			SetPage();
@@ -244,6 +246,9 @@ namespace Hotel.Droid.Fragments
 
 			queriesListenersTypeDictionary?.Clear();
 			requestedServicesByTypeDictionary?.Clear();
+
+			this.requestedServicesRecycler?.GetAdapter()?.Dispose();
+			this.requestedServicesRecycler?.SetAdapter(null);
 		}
 
 		public override void OnStop()

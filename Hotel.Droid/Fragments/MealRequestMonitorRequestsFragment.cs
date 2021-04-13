@@ -409,6 +409,7 @@ namespace Hotel.Droid.Fragments
 			this.mealRequestMonitorDialog?.Dismiss();
 			this.mealRequestMonitorDialog = null;
 
+			this.mealRequestsItemsRecycler?.GetAdapter()?.Dispose();
 			this.mealRequestsItemsRecycler?.SetLayoutManager(null);
 			this.mealRequestsItemsRecycler?.SetAdapter(null);
 
