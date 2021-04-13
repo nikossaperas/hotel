@@ -10,7 +10,6 @@ using Android.OS;
 using Android.Views;
 using Firebase.Database;
 using Plugin.SimpleAudioPlayer;
-using Observable = System.Reactive.Linq.Observable;
 using System.IO;
 using Microsoft.AppCenter.Crashes;
 using AndroidX.ConstraintLayout.Widget;
@@ -22,6 +21,7 @@ using Hotel.Droid.Services;
 using Android.Content.PM;
 using Android.Widget;
 using Xamarin.Essentials;
+using Observable = System.Reactive.Linq.Observable;
 
 namespace Hotel.Droid.Activities
 {

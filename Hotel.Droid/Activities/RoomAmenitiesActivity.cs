@@ -80,7 +80,8 @@ namespace Hotel.Droid.Activities
 		}
 		private void DisposeSubscriptions()
 		{
-
+			this.amenitiesRecyclerView?.GetAdapter()?.Dispose();
+			this.amenitiesRecyclerView?.SetAdapter(null);
 		}
 
 		protected override void OnSaveInstanceState(Bundle outState)

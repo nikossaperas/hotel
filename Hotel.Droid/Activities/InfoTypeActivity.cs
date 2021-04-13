@@ -148,7 +148,10 @@ namespace Hotel.Droid.Activities
 		{
 			this.getInfosByTypeTask?.Cancel(true);
 			this.InfosItemsRecycler?.SetLayoutManager(null);
+
+			this.InfosItemsRecycler?.GetAdapter()?.Dispose();
 			this.InfosItemsRecycler?.SetAdapter(null);
+			
 			this.InfosItemsRecycler?.ClearOnScrollListeners();
 		}
 

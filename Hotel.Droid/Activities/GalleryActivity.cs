@@ -136,6 +136,8 @@ namespace Hotel.Droid.Activities
 		protected override void OnStop()
 		{
 			this.GalleryRecycler?.ClearOnScrollListeners();
+			
+			this.GalleryRecycler?.GetAdapter()?.Dispose();
 			this.GalleryRecycler?.SetLayoutManager(null);
 			this.GalleryRecycler?.SetAdapter(null);
 			base.OnStop();

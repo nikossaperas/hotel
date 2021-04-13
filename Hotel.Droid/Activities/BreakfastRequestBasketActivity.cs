@@ -748,7 +748,7 @@ namespace Hotel.Droid.Activities
 			this.ClickObservable?.Dispose();
 			this.ClickObservable = null;
 
-			(this.BreakfastItemsRecycler?.GetAdapter())?.Dispose();
+			this.BreakfastItemsRecycler?.GetAdapter()?.Dispose();
 			this.BreakfastItemsRecycler?.SetAdapter(null);
 
 			this.BasketSubscription?.Dispose();

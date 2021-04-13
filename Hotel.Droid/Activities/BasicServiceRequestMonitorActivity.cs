@@ -183,6 +183,7 @@ namespace Hotel.Droid.Activities
 			this.basicServiceRequestMonitorDialog?.Dismiss();
 			this.basicServiceRequestMonitorDialog = null;
 
+			this.basicServiceRequestsItemsRecycler?.GetAdapter()?.Dispose();
 			this.basicServiceRequestsItemsRecycler?.SetLayoutManager(null);
 			this.basicServiceRequestsItemsRecycler?.SetAdapter(null);
 

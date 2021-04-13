@@ -165,6 +165,8 @@ namespace Hotel.Droid.Activities
 			this.clickObservable?.Dispose();
 			this.basketSubscription?.Dispose();
 			this.orderItemsRecycler?.SetLayoutManager(null);
+
+			this.orderItemsRecycler?.GetAdapter()?.Dispose();
 			this.orderItemsRecycler?.SetAdapter(null);
 
 			this.firebaseMealRequestTask?.Cancel(true);

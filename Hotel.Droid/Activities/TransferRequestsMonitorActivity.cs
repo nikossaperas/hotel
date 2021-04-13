@@ -346,16 +346,15 @@ namespace Hotel.Droid.Activities
 		private void DisposeSubscriptions()
 		{
 			if (firebaseTransferRequestsChildEventListener != null)
-			{
 				firebaseTransferRequestsQuery?.RemoveEventListener(firebaseTransferRequestsChildEventListener);
-			}
-
+			
 			firebaseTransferRequestsChildEventListener = null;
 
 			if (firebaseCountTransferRequestsEventListener != null)
-			{
 				firebaseTransferRequestsQuery?.RemoveEventListener(firebaseCountTransferRequestsEventListener);
-			}
+			
+			this.transferRequestsItemsRecycler?.GetAdapter()?.Dispose();
+			this.transferRequestsItemsRecycler?.SetAdapter(null);
 
 			firebaseCountTransferRequestsEventListener = null;
 
