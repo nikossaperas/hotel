@@ -24,6 +24,7 @@ namespace Hotel.Droid.Adapters
 		{
 
 		}
+
 		public MealRequestsMonitorMenuAdapter(IntPtr javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
 		{
 
@@ -59,7 +60,7 @@ namespace Hotel.Droid.Adapters
 			this.MealRequestsModels.RemoveAt(position);
 		}
 
-		public override int ItemCount => this.MealRequestsModels.Count;
+		public override int ItemCount => this.MealRequestsModels == null ? 0 : this.MealRequestsModels.Count;
 
 		public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
 		{

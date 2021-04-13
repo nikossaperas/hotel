@@ -22,8 +22,8 @@ namespace Hotel.Droid.Adapters
 		}
 
 		public MealRequestBasketAdapter()
-        {
-        }
+		{
+		}
 
 		public MealRequestBasketAdapter(IntPtr javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
 		{
@@ -89,6 +89,6 @@ namespace Hotel.Droid.Adapters
 			return Resource.Layout.holder_meal_request_order_item;
 		}
 
-		public override int ItemCount => orderItemModels.Count;
+		public override int ItemCount => this.orderItemModels == null ? 0 : this.orderItemModels.Count;
 	}
 }

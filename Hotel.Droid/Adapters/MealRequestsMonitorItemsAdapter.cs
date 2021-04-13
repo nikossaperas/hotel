@@ -57,7 +57,7 @@ namespace Hotel.Droid.Adapters
 			this.mealRequestsModels.RemoveAt(position);
 		}
 
-		public override int ItemCount => this.mealRequestsModels.Count;
+		public override int ItemCount => this.mealRequestsModels == null ? 0 : this.mealRequestsModels.Count;
 
 		public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
 		{

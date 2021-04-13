@@ -26,8 +26,8 @@ namespace Hotel.Droid.Adapters
 		}
 
 		public BreakfastRequestBasketAdapter()
-        {
-        }
+		{
+		}
 
 		public BreakfastRequestBasketAdapter(IntPtr javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
 		{
@@ -45,23 +45,23 @@ namespace Hotel.Droid.Adapters
 			if (holder is BreakfastRequestBasketOrderItemViewHolder itemHolder)
 			{
 				itemHolder.TextViewOrderItemQuantity.Text = $"{modelItem.Quantity} x  ";
-				itemHolder.TextViewOrderItemTitle.Text = modelItem.Title;				
+				itemHolder.TextViewOrderItemTitle.Text = modelItem.Title;
 				itemHolder.ConstraintItemWrapper.Tag = modelItem.Id;
 				itemHolder.TextViewRemoveItem.Tag = modelItem.Id.ToString();
 				itemHolder.ImageViewItem.Tag = modelItem.Id.ToString();
 
 				if (modelItem.IsAvailable)
 				{
-					itemHolder.TextViewOrderItemTitle.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.TextViewOrderItemTitle.Context, Resource.Color.colorPrimaryDark)));					
-				    itemHolder.TextViewRemoveItem.Text = "Remove";
+					itemHolder.TextViewOrderItemTitle.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.TextViewOrderItemTitle.Context, Resource.Color.colorPrimaryDark)));
+					itemHolder.TextViewRemoveItem.Text = "Remove";
 				}
 				else
 				{
-					itemHolder.TextViewOrderItemTitle.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.TextViewOrderItemTitle.Context, Resource.Color.colorPrimaryLight)));					
-				    itemHolder.TextViewRemoveItem.Text = "Remove (Unavailable)";
+					itemHolder.TextViewOrderItemTitle.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.TextViewOrderItemTitle.Context, Resource.Color.colorPrimaryLight)));
+					itemHolder.TextViewRemoveItem.Text = "Remove (Unavailable)";
 				}
 
-				SetImage(itemHolder,modelItem.Image,modelItem.Id);
+				SetImage(itemHolder, modelItem.Image, modelItem.Id);
 
 				itemHolder.BindSubscriptions();
 			}
@@ -74,15 +74,15 @@ namespace Hotel.Droid.Adapters
 				try
 				{
 					var drawable = await ImageService.Instance
-						 .LoadUrl(Urls.GetBreakfastImageUrl(imageName,DroidUtils.GetPixelsFromDP(itemHolder.ImageViewItem.Context,44),DroidUtils.GetPixelsFromDP(itemHolder.ImageViewItem.Context,44)))
-						 .Retry(3)						 
+						 .LoadUrl(Urls.GetBreakfastImageUrl(imageName, DroidUtils.GetPixelsFromDP(itemHolder.ImageViewItem.Context, 44), DroidUtils.GetPixelsFromDP(itemHolder.ImageViewItem.Context, 44)))
+						 .Retry(3)
 						 .AsBitmapDrawableAsync();
 
 					if (itemHolder?.ImageViewItem?.Tag?.ToString() == id)
 					{
 						MainThread.BeginInvokeOnMainThread(() =>
-						{	
-						   itemHolder.ImageViewItem.SetImageDrawable(drawable);							
+						{
+							itemHolder.ImageViewItem.SetImageDrawable(drawable);
 						});
 					}
 				}
@@ -110,6 +110,6 @@ namespace Hotel.Droid.Adapters
 			return Resource.Layout.holder_breakfast_request_order_item;
 		}
 
-		public override int ItemCount => orderItemModels.Count;
+		public override int ItemCount => this.orderItemModels == null ? 0 : this.orderItemModels.Count;
 	}
 }

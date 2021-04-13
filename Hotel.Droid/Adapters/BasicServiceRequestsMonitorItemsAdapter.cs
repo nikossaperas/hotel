@@ -61,7 +61,7 @@ namespace Hotel.Droid.Adapters
 			this.BasicServiceRequestModels.RemoveAt(position);
 		}
 
-		public override int ItemCount => this.BasicServiceRequestModels.Count;
+		public override int ItemCount => this.BasicServiceRequestModels == null ? 0 : this.BasicServiceRequestModels.Count;
 
 		public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
 		{
@@ -162,7 +162,7 @@ namespace Hotel.Droid.Adapters
 				itemHolder.ProgressBarForButtonA.Visibility = ViewStates.Invisible;
 				itemHolder.ProgressBarForButtonB.Visibility = ViewStates.Invisible;
 				itemHolder.ProgressBarForButtonC.Visibility = ViewStates.Invisible;
-				
+
 				if (modelItem.Status == Enums.BasicServiceRequestsStatus.Received || modelItem.Status == Enums.BasicServiceRequestsStatus.Keep)
 				{
 					itemHolder.ButtonA.Visibility = ViewStates.Visible;

@@ -47,7 +47,7 @@ namespace Hotel.Droid.Adapters
 			return this.MenuVersion;
 		}
 
-		public override int ItemCount => BreakfastCategoriesModels == null ? 0 : BreakfastCategoriesModels.Count;
+		public override int ItemCount => this.BreakfastCategoriesModels == null ? 0 : this.BreakfastCategoriesModels.Count;
 
 		public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
 		{
