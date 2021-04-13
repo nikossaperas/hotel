@@ -66,7 +66,7 @@ namespace Hotel.Droid.Activities
 		{
 			this.CategoryId = this.Intent?.GetStringExtra("CategoryId");
 
-			if (string.IsNullOrEmpty(this.CategoryId))
+			if (string.IsNullOrEmpty(this.CategoryId) || ServicesProvider.BreakfastRequestBasket.IsBreakfastRequestCompleted)
 				Finish();
 
 			this.ParentView = this.FindViewById<ConstraintLayout>(Resource.Id.activity_breakfast_request_category_items_constraint_layout);

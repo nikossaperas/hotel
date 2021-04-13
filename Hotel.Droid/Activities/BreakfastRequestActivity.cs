@@ -61,6 +61,9 @@ namespace Hotel.Droid.Activities
 
 		public void Init()
 		{
+			if (ServicesProvider.BreakfastRequestBasket.IsBreakfastRequestCompleted)
+				Finish();
+
 			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
 			if (titleBarTextView != null)
 				titleBarTextView.Text = GetString(Resource.String.BreakfastRequest);
@@ -220,14 +223,14 @@ namespace Hotel.Droid.Activities
 					//Show the massage
 					this.txtMessage.Text = message;
 					this.txtMessage.Visibility = ViewStates.Visible;
-				}				
+				}
 			}
 		}
 
 		public void ApplyModel(BreakfastMenu menu)
 		{
 			ServicesProvider.BreakfastRequestBasket.SetMenuModel(menu.ToBreakfastMenuItemFlatModels(), menu.Version);
-			
+
 			List<BreakfastMenuItemFlatModel> menuFlatModel = new List<BreakfastMenuItemFlatModel>();
 			menuFlatModel.AddRange(menu.ToBreakfastMenuItemFlatModels().Where(modelItem => modelItem.IsCategory).Select(i => i.GetCopy()));
 
@@ -240,7 +243,7 @@ namespace Hotel.Droid.Activities
 				//The current Menu has changed
 				if (existingAdapter.GetMemuVersion() != menu.Version)
 				{
-					existingAdapter.SetModel(menuFlatModel,menu.Version);					
+					existingAdapter.SetModel(menuFlatModel, menu.Version);
 					existingAdapter.NotifyDataSetChanged();
 				}
 			}
@@ -308,6 +311,6 @@ namespace Hotel.Droid.Activities
 					activity.StartActivity(mealRequestItemDetailsActivity);
 				}
 			}
-		}		
+		}
 	}
 }

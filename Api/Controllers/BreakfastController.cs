@@ -72,9 +72,9 @@ namespace Api.Controllers
 		{
 			try
 			{
-				string newRequestKey = await this.BreakfastMenuService.SubmitBreakfastRequest(breakfastRequest);
+				SubmitBreakfastRequestResult submitBreakfastRequestResult = await this.BreakfastMenuService.SubmitBreakfastRequest(breakfastRequest);
 
-				return Ok(newRequestKey);
+				return Ok(submitBreakfastRequestResult);
 			}
 			catch (Exception)
 			{

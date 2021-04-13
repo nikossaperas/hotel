@@ -567,8 +567,7 @@ namespace Hotel.Droid.Activities
 		}
 
 		private void CancelCurrentServiceRequest()
-		{
-			//TODO: Bug when the status is set to Keep from the start?!!
+		{	
 			if (this.BasicServiceRequestModel?.Status != Enums.BasicServiceRequestsStatus.Received)
 				return;
 

@@ -236,7 +236,7 @@ namespace Api.Services.Breakfast
 			}
 		}
 
-		public async Task<string> SubmitBreakfastRequest(BreakfastRequest breakfastRequest)
+		public async Task<SubmitBreakfastRequestResult> SubmitBreakfastRequest(BreakfastRequest breakfastRequest)
 		{
 			try
 			{
@@ -245,7 +245,10 @@ namespace Api.Services.Breakfast
 							
 				string jsonString = JsonConvert.SerializeObject(breakfastRequest);
 
+				//TODO: Check that every item in the request is available!   
+
 				string reuestKey = await this.FirebaseRestClientService.CreateCollectionItem<BreakfastRequest>(Utils.GetFirebaseCollectionPath<BreakfastRequest>(), jsonString);
+
 
 				//What happens if after the post on firebase the menu is been updated?
 				//Soultion: Before returning the result check that the menu is not currently been updated
@@ -255,7 +258,7 @@ namespace Api.Services.Breakfast
 				//	await SubmitBreakfastRequest(breakfastRequest);
 				//}					
 
-				return reuestKey;
+				return new SubmitBreakfastRequestResult{ Key = reuestKey, MenuChanged = false };
 			}
 			catch (Exception ex)
 			{

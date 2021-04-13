@@ -9,108 +9,108 @@ using System.Reactive.Subjects;
 namespace Hotel.Droid.Services
 {
 	public class BreakfastRequestBasket : IBreakfastRequestBasket
-    {
-        private List<BreakfastMenuItemFlatModel> BreakfastMenu { get; set; }
+	{
+		private List<BreakfastMenuItemFlatModel> BreakfastMenu { get; set; }
 
-        private string MenuVersion { get; set; }
+		private string MenuVersion { get; set; }
 
-        private Dictionary<string, BreakfastMenuItemFlatModel> Basket { get; set; }
+		private Dictionary<string, BreakfastMenuItemFlatModel> Basket { get; set; }
 
-        private string FistItemMenuVersion{get;set;}
+		private Subject<bool> basketSubject;
 
-        private Subject<bool> basketSubject;
-        
-        private IObservable<bool> basketObservable;
+		private IObservable<bool> basketObservable;
 
-        public BreakfastRequestBasket()
-        {
-            this.Basket = new Dictionary<string, BreakfastMenuItemFlatModel>();
-            this.basketSubject = new Subject<bool>();
-            this.basketObservable = this.basketSubject.AsObservable();
-        }
+		public bool IsBreakfastRequestCompleted { get; set; }
 
-        public void SetMenuModel(List<BreakfastMenuItemFlatModel> menu, string version)
-        {
-            this.BreakfastMenu = menu;
-            this.MenuVersion = version;
-        }
-
-        public bool IsValidMenu(string version)
+		public BreakfastRequestBasket()
 		{
-			return this.BreakfastMenu!=null && this.MenuVersion == version;
+			this.Basket = new Dictionary<string, BreakfastMenuItemFlatModel>();
+			this.basketSubject = new Subject<bool>();
+			this.basketObservable = this.basketSubject.AsObservable();
 		}
 
-        public List<BreakfastMenuItemFlatModel> GetBreakfastMenu()
+		public void SetMenuModel(List<BreakfastMenuItemFlatModel> menu, string version)
 		{
-            return this.BreakfastMenu;
+			this.BreakfastMenu = menu;
+			this.MenuVersion = version;
 		}
 
-        public int GetBasketCount()
-        {
-            return this.Basket.Values.Sum(basketItem => basketItem.Quantity);
-        }
+		public bool IsValidMenu(string version)
+		{
+			return this.BreakfastMenu != null && this.MenuVersion == version;
+		}
 
-        public List<BreakfastMenuItemFlatModel> GetBasketItems()
-        {
-            return this.Basket.Values.ToList();
-        }
+		public List<BreakfastMenuItemFlatModel> GetBreakfastMenu()
+		{
+			return this.BreakfastMenu;
+		}
 
-        public void BasketChanged()
-        {
-            this.basketSubject.OnNext(true);
-        }
+		public int GetBasketCount()
+		{
+			return this.Basket.Values.Sum(basketItem => basketItem.Quantity);
+		}
 
-        public IObservable<bool> GetObservable()
-        {
-            return this.basketObservable;
-        }
+		public List<BreakfastMenuItemFlatModel> GetBasketItems()
+		{
+			return this.Basket.Values.ToList();
+		}
 
-        public void SetItemToBasket(BreakfastMenuItemFlatModel model)
-        {
-            if (this.Basket.ContainsKey(model.Id))
-            {
-                this.Basket[model.Id].Quantity = model.Quantity;               
-            }
-            else
-            {
-				if (this.GetBasketCount() == 0)
-				{
-                    this.FistItemMenuVersion = string.Copy(this.MenuVersion);
-				}
+		public void BasketChanged()
+		{
+			this.basketSubject.OnNext(true);
+		}
 
-                this.Basket.Add(model.Id, model);
-            }            
+		public IObservable<bool> GetObservable()
+		{
+			return this.basketObservable;
+		}
 
-            BasketChanged();
-        }
+		public void SetItemToBasket(BreakfastMenuItemFlatModel model)
+		{
+			if (this.Basket.ContainsKey(model.Id))
+			{
+				this.Basket[model.Id].Quantity = model.Quantity;
+			}
+			else
+			{
+				this.Basket.Add(model.Id, model);
+			}
 
-        public void RemoveItemFromBasket(string modelId)
-        {
-            if (this.Basket.ContainsKey(modelId))
-            {
-                this.Basket.Remove(modelId);
-                 BasketChanged();
-            }
-        }
+			BasketChanged();
+		}
 
-        public void ClearBasket()
-        {
-            this.Basket.Clear();
-            this.FistItemMenuVersion = null;
-        }
+		public void RemoveItemFromBasket(string modelId)
+		{
+			if (this.Basket.ContainsKey(modelId))
+			{
+				this.Basket.Remove(modelId);
+				BasketChanged();
+			}
+		}
+
+		public void ClearBasket()
+		{
+			this.Basket.Clear();
+			this.IsBreakfastRequestCompleted = false;
+		}
+
+		public void CompleteBreakfastRequest()
+		{
+			this.IsBreakfastRequestCompleted = true;
+		}
 
 		public string GetBreakfastMenuVersion()
 		{
 			return this.MenuVersion;
 		}
 
-        public void UpdateBasketItemsFromLatestMenu()
-        {
-            foreach (BreakfastMenuItemFlatModel basketItem in this.Basket.Values)
-            {
-                BreakfastMenuItemFlatModel latestMealMenuItem = this.BreakfastMenu.FirstOrDefault(menuItem => menuItem.Id == basketItem.Id);
-                basketItem.IsAvailable = latestMealMenuItem != null && latestMealMenuItem.IsAvailable;               
-            }
-        }
+		public void UpdateBasketItemsFromLatestMenu()
+		{
+			foreach (BreakfastMenuItemFlatModel basketItem in this.Basket.Values)
+			{
+				BreakfastMenuItemFlatModel latestMealMenuItem = this.BreakfastMenu.FirstOrDefault(menuItem => menuItem.Id == basketItem.Id);
+				basketItem.IsAvailable = latestMealMenuItem != null && latestMealMenuItem.IsAvailable;
+			}
+		}
 	}
 }

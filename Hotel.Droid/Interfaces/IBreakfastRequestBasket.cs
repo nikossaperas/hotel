@@ -13,10 +13,12 @@ namespace Hotel.Droid.Interfaces
 		void ClearBasket();
 		List<BreakfastMenuItemFlatModel> GetBasketItems();
 		void BasketChanged();
-		IObservable<bool> GetObservable();		
+		IObservable<bool> GetObservable();
 		bool IsValidMenu(string version);
 		List<BreakfastMenuItemFlatModel> GetBreakfastMenu();
 		string GetBreakfastMenuVersion();
 		void UpdateBasketItemsFromLatestMenu();
+		void CompleteBreakfastRequest();
+		bool IsBreakfastRequestCompleted { get; set; }
 	}
 }

@@ -9,6 +9,6 @@ namespace Api.Interfaces
 		Task Update(Framework.Models.BreakfastMenu model);
 		Framework.Models.BreakfastMenu GetBreakfastMenu();
 		Task AddBreakfastMenuItem(Framework.Models.BreakfastMenuItemModel mealMenuItem);
-		Task<string> SubmitBreakfastRequest(BreakfastRequest breakfastRequest);
+		Task<SubmitBreakfastRequestResult> SubmitBreakfastRequest(BreakfastRequest breakfastRequest);
 	}
 }

@@ -30,6 +30,8 @@ using System.Text;
 using System.Reactive.Subjects;
 using Hotel.Droid.CustomViews;
 using Android.Content;
+using AndroidX.Core.App;
+using Hotel.Droid.Listeners;
 
 namespace Hotel.Droid.Activities
 {
@@ -110,8 +112,8 @@ namespace Hotel.Droid.Activities
 		}
 
 		private void InitFlow()
-		{
-			this.BreakfastMenuProgressBar.Visibility = ViewStates.Visible;
+		{	
+			BreakfastGetMenuStartLoading();
 
 			//Make an Async call to get the model from the server
 			this.GetMenuTask = new GetBreakfastMenuTask(this);
@@ -143,7 +145,7 @@ namespace Hotel.Droid.Activities
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (obj) =>
 				{
-					SubmitMealRequest();
+					SubmitBreakfastRequest();
 				});
 		}
 
@@ -195,7 +197,7 @@ namespace Hotel.Droid.Activities
 			if (!UIHelper.IsActivityVisible(this))
 				return;
 
-			this.BreakfastMenuProgressBar.Visibility = ViewStates.Gone;
+			BreakfastGetMenuStopLoading();
 
 			if (menu != null && string.IsNullOrEmpty(message))
 			{
@@ -212,7 +214,7 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
-		private void SubmitMealRequest()
+		private void SubmitBreakfastRequest()
 		{
 			if (this.SubmitBreakfastInProgress.GetAndSet(true))
 			{
@@ -220,8 +222,8 @@ namespace Hotel.Droid.Activities
 			}
 
 			MainThread.BeginInvokeOnMainThread(() =>
-			{
-				this.BreakfastSubmitProgressBar.Visibility = ViewStates.Visible;
+			{	
+				BreakfastSubmitRequestButtonStartLoading();
 			});
 
 			string notes = this.NotesEditText.Text;
@@ -237,8 +239,9 @@ namespace Hotel.Droid.Activities
 				this.BreakfastRequest = BreakfastRequestModelFactory.NewBreakfastRequest(appCenterInstallId, reservationCode, roomNumber, userIdentifier, notes, ServicesProvider.BreakfastRequestBasket.GetBasketItems());
 
 				string breakfastRequestKey = null;
+				bool refreshMenu = false;
 				bool isRealTime = false;
-
+				bool successResult = false;
 				try
 				{
 					using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler()))
@@ -250,10 +253,21 @@ namespace Hotel.Droid.Activities
 						StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
 
 						HttpResponseMessage breakfastRequestResultsResponse = await httpClient.PostAsync(Urls.GetPostBreakfastRequestUrl(), content);
-						breakfastRequestKey = breakfastRequestResultsResponse.Content.ReadAsStringAsync().Result;
 
-						HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetIsRealTimeServiceUrl(Enums.RoomServices.Breakfast.ToString()));
-						isRealTime = bool.Parse(await resultsResponse.Content.ReadAsStringAsync());
+						if (breakfastRequestResultsResponse.IsSuccessStatusCode)
+						{
+							string breakfastRequestResultJsonString = breakfastRequestResultsResponse.Content.ReadAsStringAsync().Result;
+							SubmitBreakfastRequestResult submitBreakfastRequestResult = (JsonConvert.DeserializeObject<SubmitBreakfastRequestResult>(breakfastRequestResultJsonString));
+							breakfastRequestKey = submitBreakfastRequestResult?.Key;
+							refreshMenu = submitBreakfastRequestResult?.MenuChanged ?? false;
+							successResult = true;
+						}
+
+						HttpResponseMessage isRealTimeResultResponse = await httpClient.GetAsync(Urls.GetIsRealTimeServiceUrl(Enums.RoomServices.Breakfast.ToString()));
+						if (isRealTimeResultResponse.IsSuccessStatusCode)
+						{
+							isRealTime = bool.Parse(await isRealTimeResultResponse.Content.ReadAsStringAsync());
+						}
 					}
 				}
 				catch (Exception ex)
@@ -261,48 +275,149 @@ namespace Hotel.Droid.Activities
 					Crashes.TrackError(ex);
 				}
 
-				HandleServiceRequestResponse(isRealTime, breakfastRequestKey);
+				HandleServiceRequestResponse(successResult, isRealTime, breakfastRequestKey, refreshMenu);
 			});
 		}
 
-		private void HandleServiceRequestResponse(bool isRealTime, string breakfastRequestKey)
+		private void HandleServiceRequestResponse(bool isSuccess, bool isRealTime, string breakfastRequestKey, bool refreshMenu)
 		{
-			if (string.IsNullOrEmpty(breakfastRequestKey))
+			if (!isSuccess || string.IsNullOrEmpty(breakfastRequestKey))
 			{
 				MainThread.BeginInvokeOnMainThread(() =>
-				{
-					this.BreakfastSubmitProgressBar.Visibility = ViewStates.Gone;
-					UIHelper.ShowSnackBar(this, this.GetString(Resource.String.general_error_message), Snackbar.LengthShort);
-					this.BreakfastRequestNoPartnerResponseElapsedTime = default(int);
-					this.SubmitBreakfastInProgress.Set(false);
-				});
+								{
+									BreakfastSubmitRequestButtonStopLoading();
+									UIHelper.ShowSnackBar(this, this.GetString(Resource.String.general_error_message), Snackbar.LengthShort);
+									this.BreakfastRequestNoPartnerResponseElapsedTime = default(int);
+									this.SubmitBreakfastInProgress.Set(false);
+								});
 			}
 			else
 			{
-				this.BreakfastRequest.Key = breakfastRequestKey;
-				this.BreakfastRequest.Status = isRealTime ? Enums.BasicServiceRequestsStatus.Received : Enums.BasicServiceRequestsStatus.Keep;
-
-				if (isRealTime)
+				if (!string.IsNullOrEmpty(breakfastRequestKey))
 				{
-					MainThread.BeginInvokeOnMainThread(() =>
+					this.BreakfastRequest.Key = breakfastRequestKey;
+					this.BreakfastRequest.Status = isRealTime ? Enums.BasicServiceRequestsStatus.Received : Enums.BasicServiceRequestsStatus.Keep;
+
+					if (isRealTime)
 					{
-						CreateServiceRequestSubscription();
-					});
+						MainThread.BeginInvokeOnMainThread(() =>
+						{
+							CreateServiceRequestSubscription();
+						});
 
-					//Subscribe to Firebase to listen for updates on the Service Request
-					//Any update comes push it to the local subject!
-					if (this.FirebaseBreakfastRequestStatusChangeEventListener != null)
-						this.FirebaseBreakfastRequestStatusDatabaseReference?.RemoveEventListener(this.FirebaseBreakfastRequestStatusChangeEventListener);
+						//Subscribe to Firebase to listen for updates on the Service Request
+						//Any update comes push it to the local subject!
+						if (this.FirebaseBreakfastRequestStatusChangeEventListener != null)
+							this.FirebaseBreakfastRequestStatusDatabaseReference?.RemoveEventListener(this.FirebaseBreakfastRequestStatusChangeEventListener);
 
-					this.FirebaseBreakfastRequestStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.RoomServices.Breakfast)).Child(breakfastRequestKey).Child("Status");
+						this.FirebaseBreakfastRequestStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.RoomServices.Breakfast)).Child(breakfastRequestKey).Child("Status");
 
-					this.FirebaseBreakfastRequestStatusChangeEventListener = new FirebaseBreakfastRequestStatusChangeListener(this, breakfastRequestKey);
-					this.FirebaseBreakfastRequestStatusDatabaseReference.AddValueEventListener(this.FirebaseBreakfastRequestStatusChangeEventListener);
+						this.FirebaseBreakfastRequestStatusChangeEventListener = new FirebaseBreakfastRequestStatusChangeListener(this, breakfastRequestKey);
+						this.FirebaseBreakfastRequestStatusDatabaseReference.AddValueEventListener(this.FirebaseBreakfastRequestStatusChangeEventListener);
+					}
+					else
+					{
+						string message = $"{this.GetString(Resource.String.general_thank_you_message)} \n{Constants.HotelName} {this.GetString(Resource.String.WillBeNotifiedForYourKeepRequest)}";
+
+						bool arePushNotificationsEnabled = NotificationManagerCompat.From(this).AreNotificationsEnabled();
+						if (arePushNotificationsEnabled)
+						{
+							MainThread.BeginInvokeOnMainThread(() =>
+							{
+								BreakfastSubmitRequestButtonStopLoading();
+								UIHelper.ShowAlert(this, message);
+							});
+						}
+						else
+						{
+							message += "\n\n" + string.Format(this.GetString(Resource.String.EnablePushNotifications), Constants.HotelName);
+
+							MainThread.BeginInvokeOnMainThread(() =>
+							{
+								BreakfastSubmitRequestButtonStopLoading();
+								Android.App.AlertDialog alertDialog = UIHelper.GetAlert(this, Constants.HotelName, message);
+
+								AlertDialogListener alertDialogListener = new AlertDialogListener(alertDialog);
+								alertDialogListener.SetAfterDismissAction(() =>
+								{
+									//navigate to the notification setting page to remind the user to check the option
+									GoToNotificationSettings(HotelApplication.Context);
+								});
+
+								alertDialog?.SetButton((int)DialogButtonType.Positive, "OK", alertDialogListener);
+								alertDialog?.Show();
+							});
+						}
+					}
 				}
 				else
 				{
-					//TODO
+					if (refreshMenu)
+					{
+						InitFlow();
+
+						BreakfastSubmitRequestButtonStopLoading();
+
+						UIHelper.ShowSnackBar(this, this.GetString(Resource.String.BreakfastSubmitReviewBasket), Snackbar.LengthShort);
+					}
 				}
+			}
+		}
+
+		private void BreakfastSubmitRequestButtonStopLoading()
+		{
+			this.BreakfastSubmitProgressBar.Visibility = ViewStates.Gone;
+		}
+
+		private void BreakfastSubmitRequestButtonStartLoading()
+		{
+			this.BreakfastSubmitProgressBar.Visibility = ViewStates.Visible;
+		}
+
+		private void BreakfastGetMenuStopLoading()
+		{
+			this.BreakfastMenuProgressBar.Visibility = ViewStates.Gone;
+		}
+
+		private void BreakfastGetMenuStartLoading()
+		{
+			this.BreakfastMenuProgressBar.Visibility = ViewStates.Visible;
+		}
+
+		public void GoToNotificationSettings(Context context)
+		{
+			String packageName = context.PackageName;
+
+			try
+			{
+				Intent intent = new Intent();
+				if (Build.VERSION.SdkInt > BuildVersionCodes.O)
+				{
+					intent.SetAction(Android.Provider.Settings.ActionAppNotificationSettings);
+					intent.PutExtra(Android.Provider.Settings.ExtraAppPackage, packageName);
+					intent.AddFlags(ActivityFlags.NewTask);
+				}
+				else if (Build.VERSION.SdkInt == BuildVersionCodes.O)
+				{
+					intent.SetAction(Android.Provider.Settings.ActionAppNotificationSettings);
+					intent.PutExtra("android.provider.extra.APP_PACKAGE", packageName);
+				}
+				else if (Build.VERSION.SdkInt >= BuildVersionCodes.Lollipop)
+				{
+					intent.SetAction("android.settings.APP_NOTIFICATION_SETTINGS");
+					intent.PutExtra("app_package", packageName);
+					intent.PutExtra("app_uid", context.ApplicationInfo.Uid);
+				}
+				else
+				{
+					return;
+				}
+
+				StartActivity(intent);
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
 			}
 		}
 
@@ -474,8 +589,8 @@ namespace Hotel.Droid.Activities
 
 			}
 			else
-			{
-				this.BreakfastSubmitProgressBar.Visibility = ViewStates.Gone;
+			{	
+				BreakfastSubmitRequestButtonStopLoading();
 				this.BreakfastRequestSubject?.OnNext(serviceModel);
 			}
 		}
@@ -486,17 +601,92 @@ namespace Hotel.Droid.Activities
 			if (action == Enums.BasicServiceRequestsStatus.Accepted)
 			{
 				ServicesProvider.BreakfastRequestBasket.ClearBasket();
+				ServicesProvider.BreakfastRequestBasket.CompleteBreakfastRequest();
 				this.Finish();
 			}
-			//TODO:Rest cases here!
+			else if (action == Enums.BasicServiceRequestsStatus.Keep)
+			{
+				//Pressed Cancel - do not wait any more and set the Status of the request to Keep
+				DisposeFirebaseSubscriptions();
+
+				//Update the status of the service request to Keep
+				if (!string.IsNullOrEmpty(this.BreakfastRequest.Key))
+				{
+					Task.Run(async () =>
+					{
+						bool success = await UpdateServiceStatusAsync(this.BreakfastRequest.Key, Utils.GetCollectionName(Enums.RoomServices.Breakfast), Enums.BasicServiceRequestsStatus.Keep);
+						if (success)
+						{
+							MainThread.BeginInvokeOnMainThread(() =>
+							{
+								//Show Snack Bar
+								UIHelper.ShowSnackBar(this, $"{Constants.HotelName} {this.GetString(Resource.String.WillBeNotifiedForYourKeepRequest)}", Snackbar.LengthLong, this.ParentView);
+							});
+						}
+					});
+				}
+
+				this.BreakfastRequestNoPartnerResponseElapsedTime = default(int);
+
+				DisposeServiceRequestSubscriptions();
+
+				BreakfastSubmitRequestButtonStopLoading();
+			}
+			else if (action == Enums.BasicServiceRequestsStatus.UserCanceled)
+			{
+				//Pressed Cancel - do not wait any more and cancel the request
+				DisposeFirebaseSubscriptions();
+
+				//Update the status of the service request to canceled
+				if (!string.IsNullOrEmpty(this.BreakfastRequest.Key))
+				{
+					UpdateServiceStatus(Utils.GetCollectionName(Enums.RoomServices.Breakfast), Enums.BasicServiceRequestsStatus.UserCanceled);
+				}
+
+				this.BreakfastRequestNoPartnerResponseElapsedTime = default(int);
+
+				DisposeServiceRequestSubscriptions();
+
+				BreakfastSubmitRequestButtonStopLoading();
+			}
+			else if (action == Enums.BasicServiceRequestsStatus.Declined)
+			{
+				//The stuff denied the request
+			}
 
 			this.BreakfastRequestDialog?.Dismiss();
 			this.BreakfastRequestDialog = null;
 		}
 
+		private async Task<bool> UpdateServiceStatusAsync(string serviceKey, string serviceName, Enums.BasicServiceRequestsStatus newStatus)
+		{
+			try
+			{
+				using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler()))
+				{
+					string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+					httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+
+					string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+					httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
+
+					string url = Urls.GetBreakfastRequestStatusUpdateUrl(Utils.GetServiceType(serviceName), serviceKey, ((int)newStatus).ToString());
+
+					HttpResponseMessage response = await httpClient.GetAsync(url);
+
+					return response.IsSuccessStatusCode;
+				}
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+				return false;
+			}
+		}
+
 		private void CancelCurrentBreakfastRequest()
 		{
-			if (string.IsNullOrEmpty(this.BreakfastRequest.Key) ||  this.BreakfastRequest?.Status != Enums.BasicServiceRequestsStatus.Received)
+			if (string.IsNullOrEmpty(this.BreakfastRequest?.Key) || this.BreakfastRequest?.Status != Enums.BasicServiceRequestsStatus.Received)
 				return;
 
 			//Update the status of the service request to canceled
