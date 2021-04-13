@@ -17,6 +17,7 @@ using Microsoft.AspNetCore.Hosting;
 using System.Threading;
 using Api.Helpers.Concurrency;
 using Newtonsoft.Json;
+using System.Collections.Generic;
 
 namespace Api.Services.Breakfast
 {
@@ -55,7 +56,7 @@ namespace Api.Services.Breakfast
 			using IDisposable access = await this.ThreadSafetyGuard.Admit(new BreakfastMenuUpdate());
 			{
 				try
-				{					
+				{
 					//Close the gate so that any thread calling WaitOne need to wait
 					MenuUpdateOperation.Reset();
 
@@ -91,7 +92,7 @@ namespace Api.Services.Breakfast
 			using IDisposable access = await this.ThreadSafetyGuard.Admit(new BreakfastMenuUpdate());
 			{
 				try
-				{					
+				{
 					//Close the gate so that any thread calling WaitOne need to wait
 					MenuUpdateOperation.Reset();
 
@@ -242,23 +243,30 @@ namespace Api.Services.Breakfast
 			{
 				//Wait until any update operation on the menu completes
 				MenuUpdateOperation.WaitOne();
-							
+
 				string jsonString = JsonConvert.SerializeObject(breakfastRequest);
 
-				//TODO: Check that every item in the request is available!   
+				//Check that every item in the request is available
+				string breakfastVersion = this.BreakfastMenuCache.Get().Version;
+				List<BreakfastMenuItemFlatModel> latestBreakfastMenuItems = this.BreakfastMenuCache.Get().ToBreakfastMenuItemFlatModels();
 
-				string reuestKey = await this.FirebaseRestClientService.CreateCollectionItem<BreakfastRequest>(Utils.GetFirebaseCollectionPath<BreakfastRequest>(), jsonString);
+				bool alItemsAreAvailable = latestBreakfastMenuItems.Where(i => breakfastRequest.BasketItems.Select(r => r.Value.Id).Contains(i.Id)).All(i => i.IsAvailable);
+				if (alItemsAreAvailable)
+				{
+					string reuestKey = await this.FirebaseRestClientService.CreateCollectionItem<BreakfastRequest>(Utils.GetFirebaseCollectionPath<BreakfastRequest>(), jsonString);
 
+					//Check the version if after the post on firebase the menu has been updated
+					if(breakfastVersion != this.BreakfastMenuCache.Get().Version)
+					{
+						return new SubmitBreakfastRequestResult { Key = null, MenuChanged = true };
+					}
 
-				//What happens if after the post on firebase the menu is been updated?
-				//Soultion: Before returning the result check that the menu is not currently been updated
-				//if (this.ThreadSafetyGuard.IsLocked(BreakfastMenuUpdate.BreakfastMenuUpdateLockId))
-				//{
-					//Remove the previous Breakfast Request and reSubmit
-				//	await SubmitBreakfastRequest(breakfastRequest);
-				//}					
-
-				return new SubmitBreakfastRequestResult{ Key = reuestKey, MenuChanged = false };
+					return new SubmitBreakfastRequestResult { Key = reuestKey, MenuChanged = false };
+				}
+				else
+				{	
+					return new SubmitBreakfastRequestResult { Key = null, MenuChanged = true };
+				}
 			}
 			catch (Exception ex)
 			{
@@ -269,7 +277,7 @@ namespace Api.Services.Breakfast
 
 		public async Task Start()
 		{
-			Framework.Models.BreakfastMenu mealMenu = await GetBreakfastMenuFromDataBase();
+			BreakfastMenu mealMenu = await GetBreakfastMenuFromDataBase();
 
 			if (mealMenu != null)
 				this.BreakfastMenuCache.Set(mealMenu);
