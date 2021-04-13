@@ -6,6 +6,7 @@ using AndroidX.RecyclerView.Widget;
 using FFImageLoading;
 using Framework.Helpers;
 using Framework.Models;
+using Hotel.Droid.Helpers;
 using Hotel.Droid.ViewHolders;
 using Microsoft.AppCenter.Crashes;
 using System;
@@ -73,7 +74,7 @@ namespace Hotel.Droid.Adapters
 				try
 				{
 					var drawable = await ImageService.Instance
-						 .LoadUrl(Urls.GetBreakfastImageUrl(imageName))
+						 .LoadUrl(Urls.GetBreakfastImageUrl(imageName,DroidUtils.GetPixelsFromDP(itemHolder.ImageViewItem.Context,44),DroidUtils.GetPixelsFromDP(itemHolder.ImageViewItem.Context,44)))
 						 .Retry(3)						 
 						 .AsBitmapDrawableAsync();
 

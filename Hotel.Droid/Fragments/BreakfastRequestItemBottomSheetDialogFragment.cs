@@ -15,6 +15,7 @@ using FFImageLoading;
 using Microsoft.AppCenter.Crashes;
 using Framework.Helpers;
 using Framework.Models;
+using Hotel.Droid.Helpers;
 
 namespace Hotel.Droid.Fragments
 {
@@ -87,7 +88,7 @@ namespace Hotel.Droid.Fragments
 				try
 				{
 					await ImageService.Instance
-						.LoadUrl(Urls.GetBreakfastImageUrl(imageName))
+						.LoadUrl(Urls.GetBreakfastImageUrl(imageName,DroidUtils.GetPixelsFromDP(this.ItemImageView.Context,44),DroidUtils.GetPixelsFromDP(this.ItemImageView.Context,44)))
 						.Retry(3)
 						.FadeAnimation(true)
 						.IntoAsync(this.ItemImageView);

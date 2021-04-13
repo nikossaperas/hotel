@@ -54,7 +54,7 @@ namespace Hotel.Droid.Adapters
 				int itemTwoIndex = itemOneIndex + 1;
 
 				BreakfastMenuItemFlatModel modelOneItem = itemOneIndex <= this.BreakfastCategoryItemsModels.Count - 1 ? this.BreakfastCategoryItemsModels[itemOneIndex] : null;
-				BreakfastMenuItemFlatModel modelTwoItem = itemOneIndex <= this.BreakfastCategoryItemsModels.Count - 1 ? this.BreakfastCategoryItemsModels[itemTwoIndex] : null;
+				BreakfastMenuItemFlatModel modelTwoItem = itemTwoIndex <= this.BreakfastCategoryItemsModels.Count - 1 ? this.BreakfastCategoryItemsModels[itemTwoIndex] : null;
 
 				if (modelOneItem != null)
 				{
@@ -103,7 +103,7 @@ namespace Hotel.Droid.Adapters
 				try
 				{
 					var drawableOne = await ImageService.Instance
-						 .LoadUrl(Urls.GetBreakfastImageUrl(imageName))
+						 .LoadUrl(Urls.GetBreakfastImageUrl(imageName,DroidUtils.GetPixelsFromDP(itemHolder.ImageViewOne.Context,44),DroidUtils.GetPixelsFromDP(itemHolder.ImageViewOne.Context,44)))
 						 .Retry(3)						 
 						 .AsBitmapDrawableAsync();
 
