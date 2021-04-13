@@ -140,7 +140,7 @@ namespace Hotel.Droid.Adapters
 				try
 				{					
 					var drawableTwo = await ImageService.Instance
-						 .LoadUrl(Urls.GetBreakfastImageUrl(imageName))
+						 .LoadUrl(Urls.GetBreakfastImageUrl(imageName,DroidUtils.GetPixelsFromDP(itemHolder.ImageViewOne.Context,44),DroidUtils.GetPixelsFromDP(itemHolder.ImageViewOne.Context,44)))
 						 .Retry(3)						
 						 .AsBitmapDrawableAsync();
 
