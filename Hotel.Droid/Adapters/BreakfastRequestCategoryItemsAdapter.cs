@@ -133,14 +133,14 @@ namespace Hotel.Droid.Adapters
 			});
 		}
 
-		private void SetImageTwo(BreakfastRequestCategoryItemsViewHolder itemHolder, string imageName, string title, bool isAvailable)
+		private void SetImageTwo(BreakfastRequestCategoryItemsViewHolder itemHolder, string imageName, string id, bool isAvailable)
 		{
 			Task.Run(async () =>
 			{
 				try
 				{					
 					var drawableTwo = await ImageService.Instance
-						 .LoadUrl(Urls.GetBreakfastImageUrl(imageName,DroidUtils.GetPixelsFromDP(itemHolder.ImageViewOne.Context,44),DroidUtils.GetPixelsFromDP(itemHolder.ImageViewOne.Context,44)))
+						 .LoadUrl(Urls.GetBreakfastImageUrl(imageName,DroidUtils.GetPixelsFromDP(itemHolder.ImageViewTwo.Context,44),DroidUtils.GetPixelsFromDP(itemHolder.ImageViewTwo.Context,44)))
 						 .Retry(3)						
 						 .AsBitmapDrawableAsync();
 
@@ -148,7 +148,7 @@ namespace Hotel.Droid.Adapters
 					if (!isAvailable)
 						blackAndWhiteBitmap = UIHelper.CovertBitmapToGrayscale(drawableTwo.Bitmap);
 
-					if (itemHolder?.ImageViewTwo?.Tag?.ToString() == title)
+					if (itemHolder?.ImageViewTwo?.Tag?.ToString() == id)
 					{
 						MainThread.BeginInvokeOnMainThread(() =>
 						{
@@ -158,7 +158,7 @@ namespace Hotel.Droid.Adapters
 							}
 							else
 							{
-								itemHolder.ImageViewOne.SetImageBitmap(blackAndWhiteBitmap);
+								itemHolder.ImageViewTwo.SetImageBitmap(blackAndWhiteBitmap);
 							}
 						});
 					}
