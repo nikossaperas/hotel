@@ -344,7 +344,7 @@
       <DependentUpon>TransferRequestDetailsViewController.cs</DependentUpon>
     </Compile>
     <Compile Include="Services\DependencyFactory.cs" />
-    <Compile Include="Interfaces\Interfaces.cs" />
+    <Compile Include="Interfaces\IStaticDataHolder.cs" />
     <Compile Include="Factories\BasicServiceRequestModelsFactory.cs" />
     <Compile Include="Factories\TransferRequestModelsFactory.cs" />
     <Compile Include="Factories\MealRequestModelsFactory.cs" />
@@ -388,6 +388,14 @@
     </Compile>
     <Compile Include="Interfaces\IAccount.cs" />
     <Compile Include="Services\Account.cs" />
+    <Compile Include="Helpers\MapPinDelegate.cs" />
+    <Compile Include="Interfaces\IDisposableViewController.cs" />
+    <Compile Include="Interfaces\IAccountViewController.cs" />
+    <Compile Include="Interfaces\IDisposableTableCell.cs" />
+    <Compile Include="Interfaces\IAlertProvider.cs" />
+    <Compile Include="Interfaces\IOnClickListener.cs" />
+    <Compile Include="Interfaces\IOnDismissedListener.cs" />
+    <Compile Include="Interfaces\IFirebaseClient.cs" />
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">
