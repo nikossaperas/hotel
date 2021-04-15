@@ -55,7 +55,7 @@ namespace Hotel.iOS
         private IObservable<TransferRequest> TransferRequestObservable { get; set; }
         private IDisposable TransferRequestSubscription { get; set; }
         private LOTAnimationView MapLoadingAnimation { get; set; }
-        private IDisposable BackClickObservable { get; set; }       
+        private IDisposable BackClickObservable { get; set; }
         private TTGSnackbar MessageSnackBar { get; set; }
 
         public bool RequestedLocationPermissions { get; set; }
@@ -112,7 +112,7 @@ namespace Hotel.iOS
         private void InitializeTransferRequestFlow()
         {
             ClearMap();
-                        
+
             this.TransferRequestCheckBoxesUITableView.Hidden = true;
 
             InitializeMap(new Location { Latitude = Framework.Common.Constants.HotelLatitude, Longitude = Framework.Common.Constants.HotelLongitude });
@@ -149,12 +149,12 @@ namespace Hotel.iOS
                             return;
 
                         if (ServicesProvider.FirebaseClient.User == null)
-                        {                            
+                        {
                             ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
                         }
                         else
                         {
-                            _ = Task.Run(() => { CheckForInProgressTransferRequests(); });  
+                            _ = Task.Run(() => { CheckForInProgressTransferRequests(); });
                             DisableProgressBar();
                             EnableButton();
                         }
@@ -164,7 +164,7 @@ namespace Hotel.iOS
                         _ = Task.Run(() => { CheckForInProgressTransferRequests(); });
                         DisableProgressBar();
                         EnableButton();
-                    }                    
+                    }
                 });
             });
         }
@@ -179,7 +179,7 @@ namespace Hotel.iOS
         {
             CancelTransferServiceRequest();
             DisposeSubscriptions();
-            base.ViewWillDisappear(animated);            
+            base.ViewWillDisappear(animated);
         }
 
         public override void BindSubscriptions()
@@ -220,7 +220,7 @@ namespace Hotel.iOS
             this.BackClickObservable?.Dispose();
             this.BackClickObservable = null;
 
-            ServicesProvider.AlertProvider.Dismiss();            
+            ServicesProvider.AlertProvider.Dismiss();
 
             this.TransferRequestDialog?.DismissViewController(false, null);
             this.MessageSnackBar?.Dismiss();
@@ -244,7 +244,8 @@ namespace Hotel.iOS
 
         private void UpdateTransferRequestStatus(Enums.TransferRequestStatus newStatus)
         {
-            ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler((token, error) => {
+            ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler((token, error) =>
+            {
 
                 Task.Run(async () =>
                 {
@@ -522,14 +523,14 @@ namespace Hotel.iOS
             {
                 _ = Task.Run(async () =>
                 {
-                    if (!(await Common.ValidReservation()))
+                    if (!await ServicesProvider.Account.ValidReservation())
                     {
                         InvokeOnMainThread(() =>
                         {
                             ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseVerifyYourReservationFirst);
                         });
                     }
-                    else if ((await Common.HasReservationExpired()))
+                    else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
                     {
                         InvokeOnMainThread(() =>
                         {
@@ -943,7 +944,7 @@ namespace Hotel.iOS
                 headers.Add("ServerAPIToken", serverAPIToken);
                 headers.Add("FirebaseUserToken", firebaseUserToken);
 
-                await iOSUtils.GetJson(Urls.GetSendTransferRequestNotificationToPartnerUrl(key), CancellationToken.None, headers);                
+                await iOSUtils.GetJson(Urls.GetSendTransferRequestNotificationToPartnerUrl(key), CancellationToken.None, headers);
             }
             catch (Exception ex)
             {
@@ -968,9 +969,9 @@ namespace Hotel.iOS
                         BottomMargin = UIHelpers.GetSnackBarBottomMargin()
                     };
                     this.MessageSnackBar.Show();
-                });                           
-            }            
-        }       
+                });
+            }
+        }
 
         private void HandleFirebaseTransferResponse()
         {

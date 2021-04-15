@@ -87,7 +87,7 @@ namespace Hotel.iOS
                 Task.Run(async () =>
                 {
 
-                    bool validReservation = await Common.ValidReservation();
+                    bool validReservation = await ServicesProvider.Account.ValidReservation();
 
                     if (validReservation)
                         return;

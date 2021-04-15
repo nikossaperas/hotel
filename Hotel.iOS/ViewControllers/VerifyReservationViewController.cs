@@ -88,8 +88,9 @@ namespace Hotel.iOS
 
             Task.Run(async () =>
             {
-
-                if (await Common.ValidReservation())
+                bool validReservation = await ServicesProvider.Account.ValidReservation();
+                bool isCurrentDateBeforeCheckOutDate = await ServicesProvider.Account.IsCurrentDateBeforeCheckOutDate();
+                if (validReservation && isCurrentDateBeforeCheckOutDate)
                 {
                     InvokeOnMainThread(async () =>
                     {
@@ -199,7 +200,7 @@ namespace Hotel.iOS
                .SelectMany(x => x.Take(1))
                .Select(x => Observable.FromAsync(async () =>
                {
-                   await Common.LogOut();
+                   await ServicesProvider.Account.Logout();
 
                    MainThread.BeginInvokeOnMainThread(() =>
                    {

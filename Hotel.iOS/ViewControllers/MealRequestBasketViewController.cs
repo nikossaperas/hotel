@@ -141,7 +141,7 @@ namespace Hotel.iOS
         {
             MealRequestButtonLoading();
 
-            if (!(await Common.ValidReservation()))
+            if (!await ServicesProvider.Account.ValidReservation())
             {
                 InvokeOnMainThread(() =>
                 {
@@ -149,7 +149,7 @@ namespace Hotel.iOS
                     ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseVerifyYourReservationFirst);
                 });
             }
-            else if ((await Common.HasReservationExpired()))
+            else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
             {
                 InvokeOnMainThread(() =>
                 {

@@ -119,12 +119,12 @@ namespace Hotel.iOS.ViewControllers
             ServiceRequestButtonStartLoading();
             
 
-            if (!(await Common.ValidReservation()))
+            if (!await ServicesProvider.Account.ValidReservation())
             {
                 ServiceRequestButtonStopLoading();
                 ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseVerifyYourReservationFirst);                
             }
-            else if (await Common.HasReservationExpired())
+            else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
             {                
                 ServiceRequestButtonStopLoading();
                 ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PassedServicesDates);               
