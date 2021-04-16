@@ -204,7 +204,7 @@
                         <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="3SK-J7-pxy" userLabel="Breakfast Request Basket Table View">
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="1" sectionFooterHeight="1" translatesAutoresizingMaskIntoConstraints="NO" id="3SK-J7-pxy" userLabel="Breakfast Request Basket Table View">
                                 <rect key="frame" x="0.0" y="55" width="375" height="536"/>
                                 <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="calibratedRGB"/>
                                 <prototypes>
@@ -215,19 +215,59 @@
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="44"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="RiD-iD-v0K">
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="RiD-iD-v0K" userLabel="Item Image View">
                                                     <rect key="frame" x="11" y="0.0" width="44" height="44"/>
                                                     <constraints>
                                                         <constraint firstAttribute="width" constant="44" id="rSE-3A-NUA"/>
                                                         <constraint firstAttribute="height" constant="44" id="uH7-HU-kiB"/>
                                                     </constraints>
                                                 </imageView>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="20X-NR-4UX" userLabel="Item Quantity Label">
+                                                    <rect key="frame" x="66" y="0.0" width="44.333333333333343" height="44"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="44" id="PLu-gy-c7P"/>
+                                                    </constraints>
+                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                                    <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="aFS-1a-O3G" userLabel="Item Title Label">
+                                                    <rect key="frame" x="121.33333333333331" y="0.0" width="42" height="44"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="44" id="56a-wW-4Be"/>
+                                                    </constraints>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="a5x-IM-AW8" userLabel="Remove Item Button">
+                                                    <rect key="frame" x="298" y="0.0" width="55" height="44"/>
+                                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="44" id="eKA-Mw-R3L"/>
+                                                    </constraints>
+                                                    <state key="normal" title="Remove">
+                                                        <color key="titleColor" red="0.59999999999999998" green="0.0" blue="0.0" alpha="1" colorSpace="calibratedRGB"/>
+                                                    </state>
+                                                </button>
                                             </subviews>
                                             <constraints>
+                                                <constraint firstAttribute="trailing" secondItem="a5x-IM-AW8" secondAttribute="trailing" constant="22" id="AEX-JW-UaV"/>
+                                                <constraint firstItem="aFS-1a-O3G" firstAttribute="leading" secondItem="20X-NR-4UX" secondAttribute="trailing" constant="11" id="FCW-2H-JgI"/>
+                                                <constraint firstItem="aFS-1a-O3G" firstAttribute="centerY" secondItem="Zm6-LL-SDV" secondAttribute="centerY" id="LNg-8l-azb"/>
                                                 <constraint firstItem="RiD-iD-v0K" firstAttribute="centerY" secondItem="Zm6-LL-SDV" secondAttribute="centerY" id="ULf-nY-UC9"/>
+                                                <constraint firstItem="20X-NR-4UX" firstAttribute="centerY" secondItem="Zm6-LL-SDV" secondAttribute="centerY" id="Ui1-6S-0oS"/>
                                                 <constraint firstItem="RiD-iD-v0K" firstAttribute="leading" secondItem="Zm6-LL-SDV" secondAttribute="leading" constant="11" id="cCY-kK-OC6"/>
+                                                <constraint firstItem="20X-NR-4UX" firstAttribute="leading" secondItem="RiD-iD-v0K" secondAttribute="trailing" constant="11" id="uz7-5U-0Uj"/>
+                                                <constraint firstItem="a5x-IM-AW8" firstAttribute="centerY" secondItem="Zm6-LL-SDV" secondAttribute="centerY" id="yEy-FN-4rK"/>
                                             </constraints>
                                         </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="ItemImageView" destination="RiD-iD-v0K" id="lIV-Xy-kcB"/>
+                                            <outlet property="ItemQuantityLabel" destination="20X-NR-4UX" id="2Db-ZC-m4Z"/>
+                                            <outlet property="ItemRemoveButton" destination="a5x-IM-AW8" id="qa8-cQ-42n"/>
+                                            <outlet property="ItemTitleLabel" destination="aFS-1a-O3G" id="Jea-IE-Ut1"/>
+                                        </connections>
                                     </tableViewCell>
                                 </prototypes>
                             </tableView>
@@ -287,6 +327,7 @@
                     <connections>
                         <outlet property="BreakfastRequestBasketTableView" destination="3SK-J7-pxy" id="fzp-c6-XoM"/>
                         <outlet property="NotesTextField" destination="fzs-H6-W5m" id="e5n-RK-sFe"/>
+                        <outlet property="SubmitBreakfastRequestActivityIndicator" destination="1Z1-RH-Cwe" id="Tdc-iO-shZ"/>
                         <outlet property="SubmitBreakfastRequestButton" destination="RNp-XP-nzf" id="VrI-PZ-TJ6"/>
                     </connections>
                 </viewController>

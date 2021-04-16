@@ -19,6 +19,9 @@ namespace Hotel.iOS
 		UIKit.UITextField NotesTextField { get; set; }
 
 		[Outlet]
+		UIKit.UIActivityIndicatorView SubmitBreakfastRequestActivityIndicator { get; set; }
+
+		[Outlet]
 		UIKit.UIButton SubmitBreakfastRequestButton { get; set; }
 		
 		void ReleaseDesignerOutlets ()
@@ -36,6 +39,11 @@ namespace Hotel.iOS
 			if (SubmitBreakfastRequestButton != null) {
 				SubmitBreakfastRequestButton.Dispose ();
 				SubmitBreakfastRequestButton = null;
+			}
+
+			if (SubmitBreakfastRequestActivityIndicator != null) {
+				SubmitBreakfastRequestActivityIndicator.Dispose ();
+				SubmitBreakfastRequestActivityIndicator = null;
 			}
 		}
 	}
