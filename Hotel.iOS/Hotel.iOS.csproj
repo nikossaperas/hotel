@@ -400,6 +400,10 @@
     <Compile Include="ViewControllers\BreakfastRequestBasketViewController.designer.cs">
       <DependentUpon>BreakfastRequestBasketViewController.cs</DependentUpon>
     </Compile>
+    <Compile Include="TableCells\BreakfastRequestBasketItemTableViewCell.cs" />
+    <Compile Include="TableCells\BreakfastRequestBasketItemTableViewCell.designer.cs">
+      <DependentUpon>BreakfastRequestBasketItemTableViewCell.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">
