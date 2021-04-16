@@ -192,16 +192,7 @@ namespace Hotel.iOS
                     //Show the massage
                     this.BreakfastRequestMessageLabel.Text = message;
                     this.BreakfastRequestMessageLabel.Hidden = false;
-                }
-                else
-                {
-                    this.MessageSnackBar = new TTGSnackbar(message)
-                    {
-                        Duration = TimeSpan.FromSeconds(4),
-                        BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                    };
-                    this.MessageSnackBar.Show();
-                }
+                }               
             }
         }
 
@@ -215,23 +206,13 @@ namespace Hotel.iOS
 
             if (!(this.BreakfastCategoriesUITableView.Source is BreakfastCategoriesTableViewSource existingSource))
             {
-                this.BreakfastCategoriesUITableView.Source = new BreakfastCategoriesTableViewSource(this, menuFlatModel, string.Copy(menu.Version));                
+                this.BreakfastCategoriesUITableView.Source = new BreakfastCategoriesTableViewSource(this, menuFlatModel, menu.Version);                
             }
             else
             {
                 //The current Menu version has changed
                 if (existingSource.GetModelVersion() != menu.Version)
                 {
-                    if (existingSource.GetModelVersion() != "InitNoVersion")
-                    {
-                        this.MessageSnackBar = new TTGSnackbar("Breakfast Menu has just been updated!")
-                        {
-                            Duration = TimeSpan.FromSeconds(4),
-                            BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                        };
-                        this.MessageSnackBar.Show();
-                    }
-
                     existingSource.SetModel(menuFlatModel);
                     existingSource.SetModelVersion(menu.Version);
                     this.BreakfastCategoriesUITableView.ReloadData();

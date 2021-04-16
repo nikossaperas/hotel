@@ -63,11 +63,7 @@ namespace Hotel.iOS.Services
             foreach (var basketItem in this.Basket.Values)
             {
                 var latestBreakfastMenuItem = this.BreakfastMenu.FirstOrDefault(menuItem => menuItem.Id == basketItem.Id);
-                basketItem.IsAvailable = latestBreakfastMenuItem != null && latestBreakfastMenuItem.IsAvailable;
-                if (latestBreakfastMenuItem != null)
-                {
-                    basketItem.Price = latestBreakfastMenuItem.Price;
-                }
+                basketItem.IsAvailable = latestBreakfastMenuItem != null && latestBreakfastMenuItem.IsAvailable;               
             }
         }
 

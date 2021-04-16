@@ -297,5 +297,10 @@ namespace Hotel.Droid.Activities
 				}
 			}
 		}
+
+		protected override void Dispose(bool disposing)
+		{
+			base.Dispose(disposing);
+		}
 	}
 }

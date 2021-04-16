@@ -14,6 +14,10 @@ using System.Threading;
 using FFImageLoading;
 using Framework.Helpers;
 using Xamarin.Essentials;
+using Firebase.Database;
+using System.Threading.Tasks;
+using Newtonsoft.Json;
+using TTGSnackBar;
 
 namespace Hotel.iOS
 {
@@ -21,6 +25,8 @@ namespace Hotel.iOS
     {
         public string CategoryId { get; set; }
         private string ItemId { get; set; }
+        private DatabaseReference FirebaseBreakfastMenuVersionReference;
+        private nuint? FirebaseBreakfastMenuVersionReferenceObserver;
         private IDisposable CloseButtonClickObesrvable { get; set; }
         private IDisposable RemoveButtonClickObservable {get;set;}
         private IDisposable AddButtonClickObservable { get; set; }
@@ -28,6 +34,8 @@ namespace Hotel.iOS
         private IDisposable BasketSubscription { get; set; }
         private UILabel BasketItemsCountBadgeUILabel { get; set; }
         private IDisposable GoToBasketClickObservable { get; set; }
+        private CancellationTokenSource GetMenuCTS { get; set; }
+        private TTGSnackbar MessageSnackBar { get; set; }
 
         public BreakfastRequestCategoryItemsViewController (IntPtr handle) : base (handle)
 		{
@@ -95,11 +103,90 @@ namespace Hotel.iOS
             if (category == null)
                 return;
 
-            this.BreakfastRequestCategoryItemsUITableView.Source = new BreakfastCategoryItemsTableViewSource(ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().Where(i=>i.CategoryId == category.Id).Select(i=>i.GetCopy()).ToList());
+            this.BreakfastRequestCategoryItemsUITableView.Source = new BreakfastCategoryItemsTableViewSource(ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().Where(i=>i.CategoryId == category.Id).Select(i=>i.GetCopy()).ToList(), ServicesProvider.BreakfastRequestBasket.GetBreakfastMenuVersion());
 
             HideBottomSheetDialogView();
 
             UpdateBasketView();
+
+            CreateBreakfastMenuVersionSubscriptions();
+        }
+
+        private void CreateBreakfastMenuVersionSubscriptions()
+        {
+            if (this.FirebaseBreakfastMenuVersionReferenceObserver != null)
+                this.FirebaseBreakfastMenuVersionReference?.RemoveObserver((nuint)FirebaseBreakfastMenuVersionReferenceObserver);
+
+            this.FirebaseBreakfastMenuVersionReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Utils.GetBreakfastMenuVersionUrl());
+
+            this.FirebaseBreakfastMenuVersionReferenceObserver = this.FirebaseBreakfastMenuVersionReference.ObserveEvent(DataEventType.Value, snapshot =>
+            {
+                string latestMenuVersion = snapshot.GetValue()?.ToString();
+                HandleBreakfastMenuVersion(latestMenuVersion);
+            });
+        }
+
+        public void HandleBreakfastMenuVersion(string newVersion)
+        {
+            string currentVersion = (this.BreakfastRequestCategoryItemsUITableView?.Source as BreakfastCategoryItemsTableViewSource)?.GetMenuVersion();
+
+            if (!string.IsNullOrEmpty(newVersion) && currentVersion != newVersion)
+            {
+                //Make an Async call to get the model from the server
+                Task.Run(async () =>
+                {
+                    this.GetMenuCTS = new CancellationTokenSource();
+                    string jsonResult = await iOSUtils.GetJson(Urls.GetBreakfastMenuUrl(), this.GetMenuCTS.Token, null);
+                    if (!string.IsNullOrEmpty(jsonResult))
+                    {
+                        BreakfastMenu breakfastMenuModel = JsonConvert.DeserializeObject<BreakfastMenu>(jsonResult);
+                        InvokeOnMainThread(() => {
+                            HandleBreakfstMenuModel(breakfastMenuModel, null);
+                        });
+                    }
+                    else
+                    {
+                        InvokeOnMainThread(() => {
+                            HandleBreakfstMenuModel(null, iOSConstants.GeneralErrorMessage);
+                        });
+                    }
+                });
+            }
+        }
+
+        private void HandleBreakfstMenuModel(BreakfastMenu menu,string message)
+        {
+            if (menu != null && string.IsNullOrEmpty(message))
+            {
+                ServicesProvider.BreakfastRequestBasket.SetMenuModel(menu.ToBreakfastMenuItemFlatModels(), menu.Version);
+                ServicesProvider.BreakfastRequestBasket.UpdateBasketItemsFromLatestMenu();
+
+                List<BreakfastMenuItemFlatModel> categoryItems = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu()?
+                    .Where(i => i.IsCategory == false && i.CategoryId == this.CategoryId)?
+                    .Select(i => i.GetCopy())?.ToList();
+
+                BreakfastCategoryItemsTableViewSource existingSource = this.BreakfastRequestCategoryItemsUITableView?.Source as BreakfastCategoryItemsTableViewSource;
+
+                if (existingSource == null)
+                    return;
+
+                string currentMenuVersion = existingSource.GetMenuVersion();
+
+                if (currentMenuVersion != menu.Version)
+                {
+                    existingSource.SetModel(categoryItems);
+                    existingSource.SetModelVersion(menu.Version);
+                    this.BreakfastRequestCategoryItemsUITableView?.ReloadData();
+
+                    //Show Snackbar!
+                    this.MessageSnackBar = new TTGSnackbar("Breakfast Menu has just been updated!")
+                    {
+                        Duration = TimeSpan.FromSeconds(4),
+                        BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                    };
+                    this.MessageSnackBar.Show();
+                }
+            }
         }
 
         public override void ViewDidDisappear(bool animated)
@@ -263,9 +350,21 @@ namespace Hotel.iOS
                 }
             }
 
+            this.MessageSnackBar?.Dismiss();
+            this.MessageSnackBar = null;
+
+            //Menu Version Change Listener Subscription
+            if (this.FirebaseBreakfastMenuVersionReferenceObserver != null)
+                this.FirebaseBreakfastMenuVersionReference?.RemoveObserver((nuint)FirebaseBreakfastMenuVersionReferenceObserver);
+
+            this.FirebaseBreakfastMenuVersionReferenceObserver = null;
+            this.FirebaseBreakfastMenuVersionReference = null;
+
+            //Dispose Basket Subscription
             this.BasketSubscription?.Dispose();
             this.BasketSubscription = null;
 
+            //Dispose GoToBasket Subscription
             this.GoToBasketClickObservable?.Dispose();
             this.GoToBasketClickObservable = null;
 
@@ -363,9 +462,27 @@ namespace Hotel.iOS
         {
             private List<BreakfastMenuItemFlatModel> BreakfastCategoryItemsModels { get; set; }
 
-            public BreakfastCategoryItemsTableViewSource(List<BreakfastMenuItemFlatModel> categoryItems)
+            private string MenuVersion { get; set; }
+
+            public BreakfastCategoryItemsTableViewSource(List<BreakfastMenuItemFlatModel> categoryItems,string menuVersion)
             {
                 this.BreakfastCategoryItemsModels = categoryItems;
+                this.MenuVersion = menuVersion;
+            }
+
+            public void SetModel(List<BreakfastMenuItemFlatModel> menuCategoryItems)
+            {
+                this.BreakfastCategoryItemsModels = menuCategoryItems;
+            }
+
+            public void SetModelVersion(string latestversion)
+            {
+                this.MenuVersion = latestversion;
+            }
+
+            public string GetMenuVersion()
+            {
+                return this.MenuVersion;
             }
 
             public override UITableViewCell GetCell(UITableView tableView, NSIndexPath indexPath)
