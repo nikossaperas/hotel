@@ -1,7 +1,4 @@
 ﻿using System;
-using System.Reactive.Concurrency;
-using System.Reactive.Linq;
-using System.Threading;
 using Framework.Common;
 using Hotel.iOS.Helpers;
 using UIKit;
@@ -10,9 +7,6 @@ namespace Hotel.iOS
 {
     public partial class ContactViewController : AbstractViewController
     {
-        private IDisposable _phoneClickObservable;
-        private IDisposable _mailClickObservable;
-
         public ContactViewController(IntPtr handle) : base(handle)
         {
 
@@ -53,52 +47,46 @@ namespace Hotel.iOS
             BindSubscriptions();
         }
 
-        public override void ViewDidDisappear(bool animated)
+        public override void ViewWillDisappear(bool animated)
         {
-            base.ViewDidDisappear(animated);
+            base.ViewWillDisappear(animated);
             DisposeSubscriptions();
         }
 
         public override void DisposeSubscriptions()
         {
-            this._phoneClickObservable?.Dispose();
-            this._phoneClickObservable = null;
+            this.PhoneUIButton.TouchUpInside -= PhoneUIButton_TouchUpInside;
+            this.MailUIButton.TouchUpInside -= MailUIButton_TouchUpInside;
 
-            this._mailClickObservable?.Dispose();
-            this._mailClickObservable = null;
+            this.PhoneUIButton?.Dispose();
+            this.MailUIButton?.Dispose();
+
+            this.View.DisposeEx();
 
             base.DisposeSubscriptions();
         }
 
         public override void BindSubscriptions()
         {
-            this._phoneClickObservable = this._phoneClickObservable ?? Observable.FromEventPattern(
-              handler => this.PhoneUIButton.TouchUpInside += handler,
-              handler => this.PhoneUIButton.TouchUpInside -= handler)
-          .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-          .SelectMany(x => x.Take(1))
-          .SubscribeOn(TaskPoolScheduler.Default)
-          .ObserveOn(SynchronizationContext.Current)
-          .Subscribe(onNext: (obj) =>
-          {
-              UIApplication.SharedApplication.OpenUrl(Foundation.NSUrl.FromString("telprompt://6942487224"));
-          });
-
-
-            this._mailClickObservable = this._mailClickObservable ?? Observable.FromEventPattern(
-             handler => this.MailUIButton.TouchUpInside += handler,
-             handler => this.MailUIButton.TouchUpInside -= handler)
-         .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-         .SelectMany(x => x.Take(1))
-         .SubscribeOn(TaskPoolScheduler.Default)
-         .ObserveOn(SynchronizationContext.Current)
-         .Subscribe(onNext: (obj) =>
-         {
-             UIApplication.SharedApplication.OpenUrl(Foundation.NSUrl.FromString("mailto:"+Constants.MailTo));
-         });
-
+            this.PhoneUIButton.TouchUpInside += PhoneUIButton_TouchUpInside;
+            this.MailUIButton.TouchUpInside += MailUIButton_TouchUpInside;
 
             base.BindSubscriptions();
+        }
+
+        private void MailUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+            UIApplication.SharedApplication.OpenUrl(Foundation.NSUrl.FromString("mailto:" + Constants.MailTo));
+        }
+
+        private void PhoneUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+            UIApplication.SharedApplication.OpenUrl(Foundation.NSUrl.FromString("telprompt://6942487224"));
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            base.Dispose(disposing);
         }
     }
 }

@@ -137,6 +137,10 @@ namespace Hotel.iOS
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: obj =>
 				{
+					//TODO:Remove this!
+					//GC.Collect(GC.MaxGeneration, GCCollectionMode.Forced);
+					//return;
+
 					var tag = (obj.Sender as UIButton)?.Tag;
 
 					if(tag==null)
