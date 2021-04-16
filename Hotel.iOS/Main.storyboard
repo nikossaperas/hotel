@@ -192,6 +192,79 @@
             </objects>
             <point key="canvasLocation" x="-2030" y="1034"/>
         </scene>
+        <!--Breakfast Request Basket View Controller-->
+        <scene sceneID="3lP-2N-cpQ">
+            <objects>
+                <viewController storyboardIdentifier="BreakfastRequestBasketViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="gPF-mL-i11" customClass="BreakfastRequestBasketViewController" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="opZ-h6-qxr"/>
+                        <viewControllerLayoutGuide type="bottom" id="IxS-dv-SLD"/>
+                    </layoutGuides>
+                    <view key="view" contentMode="scaleToFill" id="p0z-dW-bIB">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="3SK-J7-pxy" userLabel="Breakfast Request Basket Table View">
+                                <rect key="frame" x="0.0" y="55" width="375" height="536"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            </tableView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Breakfast Notes:" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Gpp-0t-SgD" userLabel="Notes Label">
+                                <rect key="frame" x="22" y="602" width="331" height="44"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="44" id="T2K-q2-nP5"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="fzs-H6-W5m" userLabel="Notes Text Field">
+                                <rect key="frame" x="22" y="646" width="331" height="44"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="44" id="DiY-wF-dBe"/>
+                                </constraints>
+                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits"/>
+                            </textField>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="RNp-XP-nzf" userLabel="Submit Breakfast Request Button">
+                                <rect key="frame" x="22" y="712" width="331" height="44"/>
+                                <color key="backgroundColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="44" id="hn9-2F-309"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                <state key="normal" title="SEND BREAKFAST REQUEST">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </state>
+                            </button>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="Gpp-0t-SgD" firstAttribute="leading" secondItem="p0z-dW-bIB" secondAttribute="leading" constant="22" id="1o8-CZ-d7D"/>
+                            <constraint firstAttribute="trailing" secondItem="Gpp-0t-SgD" secondAttribute="trailing" constant="22" id="4RJ-7m-jgP"/>
+                            <constraint firstItem="3SK-J7-pxy" firstAttribute="top" secondItem="opZ-h6-qxr" secondAttribute="bottom" constant="11" id="5i8-zL-zE2"/>
+                            <constraint firstItem="3SK-J7-pxy" firstAttribute="centerX" secondItem="p0z-dW-bIB" secondAttribute="centerX" id="Bei-lf-3Lx"/>
+                            <constraint firstAttribute="trailing" secondItem="fzs-H6-W5m" secondAttribute="trailing" constant="22" id="IiW-Gp-PQs"/>
+                            <constraint firstItem="fzs-H6-W5m" firstAttribute="top" secondItem="Gpp-0t-SgD" secondAttribute="bottom" id="M4Q-c7-Ouh"/>
+                            <constraint firstItem="3SK-J7-pxy" firstAttribute="width" secondItem="p0z-dW-bIB" secondAttribute="width" id="QEn-xs-vCB"/>
+                            <constraint firstItem="RNp-XP-nzf" firstAttribute="leading" secondItem="p0z-dW-bIB" secondAttribute="leading" constant="22" id="cWA-c0-30U"/>
+                            <constraint firstItem="IxS-dv-SLD" firstAttribute="top" secondItem="RNp-XP-nzf" secondAttribute="bottom" constant="22" id="iZV-xt-Kt4"/>
+                            <constraint firstItem="3SK-J7-pxy" firstAttribute="bottom" secondItem="Gpp-0t-SgD" secondAttribute="top" constant="-11" id="r5D-zJ-f4y"/>
+                            <constraint firstItem="fzs-H6-W5m" firstAttribute="leading" secondItem="p0z-dW-bIB" secondAttribute="leading" constant="22" id="vpB-yN-umK"/>
+                            <constraint firstItem="RNp-XP-nzf" firstAttribute="top" secondItem="fzs-H6-W5m" secondAttribute="bottom" constant="22" id="xx8-3j-cW7"/>
+                            <constraint firstAttribute="trailing" secondItem="RNp-XP-nzf" secondAttribute="trailing" constant="22" id="zYE-hf-Iki"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="BreakfastRequestBasketTableView" destination="3SK-J7-pxy" id="fzp-c6-XoM"/>
+                        <outlet property="NotesTextField" destination="fzs-H6-W5m" id="e5n-RK-sFe"/>
+                        <outlet property="SubmitBreakfastRequestButton" destination="RNp-XP-nzf" id="VrI-PZ-TJ6"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="gum-uX-461" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-295" y="3001"/>
+        </scene>
         <!--Breakfast Request Category Items View Controller-->
         <scene sceneID="Y3H-gi-fRB">
             <objects>
@@ -421,7 +494,7 @@
                                     <constraint firstItem="EYX-kt-1cV" firstAttribute="top" secondItem="iWk-f8-Giu" secondAttribute="bottom" constant="22" id="6Sh-Se-Bnb"/>
                                     <constraint firstItem="EYX-kt-1cV" firstAttribute="leading" secondItem="UdI-vr-J4h" secondAttribute="leading" constant="22" id="6rU-lX-hY6"/>
                                     <constraint firstItem="whS-yR-WSH" firstAttribute="centerX" secondItem="UdI-vr-J4h" secondAttribute="centerX" id="7g0-Kf-cU5"/>
-                                    <constraint firstAttribute="trailing" secondItem="EYX-kt-1cV" secondAttribute="trailing" constant="22" id="AZG-53-HFM"/>
+                                    <constraint firstItem="EYX-kt-1cV" firstAttribute="trailing" secondItem="UdI-vr-J4h" secondAttribute="trailing" constant="-22" id="AZG-53-HFM"/>
                                     <constraint firstItem="whS-yR-WSH" firstAttribute="bottom" secondItem="3hs-wc-Uch" secondAttribute="top" constant="-11" id="ODy-4m-He0"/>
                                     <constraint firstItem="3hs-wc-Uch" firstAttribute="trailing" secondItem="UdI-vr-J4h" secondAttribute="trailing" constant="-11" id="Rff-Pg-cCB"/>
                                     <constraint firstItem="r0W-qi-GPQ" firstAttribute="top" secondItem="UdI-vr-J4h" secondAttribute="top" constant="22" id="S15-IV-qMf"/>

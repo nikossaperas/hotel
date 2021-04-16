@@ -396,6 +396,10 @@
     <Compile Include="Interfaces\IOnClickListener.cs" />
     <Compile Include="Interfaces\IOnDismissedListener.cs" />
     <Compile Include="Interfaces\IFirebaseClient.cs" />
+    <Compile Include="ViewControllers\BreakfastRequestBasketViewController.cs" />
+    <Compile Include="ViewControllers\BreakfastRequestBasketViewController.designer.cs">
+      <DependentUpon>BreakfastRequestBasketViewController.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">
