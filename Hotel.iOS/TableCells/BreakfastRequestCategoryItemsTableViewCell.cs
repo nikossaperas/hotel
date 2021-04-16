@@ -1,7 +1,7 @@
 using System;
 using System.Threading.Tasks;
 using FFImageLoading;
-using FFImageLoading.Transformations;
+//using FFImageLoading.Transformations;
 using Framework.Helpers;
 using Framework.Models;
 using Hotel.iOS.Helpers;
@@ -61,7 +61,7 @@ namespace Hotel.iOS
 
                     if (!isAvailable)
                     {
-                        getImageTask.Transform(new GrayscaleTransformation());
+                        //getImageTask.Transform(new GrayscaleTransformation());
                     }
 
                     UIImage uiImageOne = await getImageTask.AsUIImageAsync();
@@ -94,7 +94,7 @@ namespace Hotel.iOS
 
                     if (!isAvailable)
                     {
-                        getImageTask.Transform(new GrayscaleTransformation());
+                        //getImageTask.Transform(new GrayscaleTransformation());
                     }
 
                     UIImage uiImageTwo = await getImageTask.AsUIImageAsync();

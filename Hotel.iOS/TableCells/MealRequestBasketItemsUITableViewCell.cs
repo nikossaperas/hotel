@@ -33,7 +33,7 @@ namespace Hotel.iOS
                     (obj) =>
                     {
 
-                        var basketItemIndex = this.MealRequestBasketItemRemoveButton.Tag;
+                        var basketItemIndex = this.MealRequestBasketItemRemoveButton.Tag;//TODO: Cast obj to UIView??
                         var basketItem = ServicesProvider.MealRequestBasket.GetBasketItems().ElementAtOrDefault((int)basketItemIndex);
                         if (basketItem != null)
                         {

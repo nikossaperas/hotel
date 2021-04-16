@@ -1,11 +1,29 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reactive.Concurrency;
+using System.Reactive.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 using Foundation;
+using Framework.Helpers;
+using Framework.Models;
+using Hotel.iOS.Helpers;
+using Hotel.iOS.Interfaces;
+using Microsoft.AppCenter.Crashes;
+using Newtonsoft.Json;
+using TTGSnackBar;
 using UIKit;
+using Xamarin.Essentials;
 
 namespace Hotel.iOS
 {
 	public partial class BreakfastRequestBasketViewController : AbstractViewController
 	{
+		private CancellationTokenSource GetMenuCTS { get; set; }
+		private TTGSnackbar MessageSnackBar { get; set; }
+		private IDisposable BasketSubscription { get; set; }
+
 		public BreakfastRequestBasketViewController (IntPtr handle) : base (handle)
 		{
 
@@ -37,17 +55,96 @@ namespace Hotel.iOS
 
 		private void InitFlow()
 		{
+			//Make an async call to get the breakfast menu model from the server
+			Task.Run(async () => {
 
+				this.GetMenuCTS = new CancellationTokenSource();
+				string jsonResult = await iOSUtils.GetJson(Urls.GetBreakfastMenuUrl(), this.GetMenuCTS.Token, null);
+				if (!string.IsNullOrEmpty(jsonResult))
+				{
+					BreakfastMenu breakfastMenuModel = JsonConvert.DeserializeObject<BreakfastMenu>(jsonResult);
+					InvokeOnMainThread(() => {
+						HandleBreakfstMenuModel(breakfastMenuModel, null);
+					});
+				}
+				else
+				{
+					InvokeOnMainThread(() => {
+						HandleBreakfstMenuModel(null, iOSConstants.GeneralErrorMessage);
+					});
+				}
+			});
+		}
+
+		public void HandleBreakfstMenuModel(BreakfastMenu menu, string message)
+        {
+			if (menu != null && string.IsNullOrEmpty(message))
+			{
+				ServicesProvider.BreakfastRequestBasket.SetMenuModel(menu.ToBreakfastMenuItemFlatModels(), menu.Version);
+				ServicesProvider.BreakfastRequestBasket.UpdateBasketItemsFromLatestMenu();
+
+				this.BreakfastRequestBasketTableView.Source = new BreakfastRequestBasketTableViewSource();				
+			}
+			else
+			{
+				//Show Snackbar!
+				this.MessageSnackBar = new TTGSnackbar(message)
+				{
+					Duration = TimeSpan.MaxValue,
+					BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+				};
+				this.MessageSnackBar.Show();
+			}
 		}
 
 		public override void BindSubscriptions()
 		{
+			this.BasketSubscription?.Dispose();
+			this.BasketSubscription = ServicesProvider.BreakfastRequestBasket.GetObservable().
+			 SubscribeOn(TaskPoolScheduler.Default)
+			.ObserveOn(SynchronizationContext.Current)
+			.Subscribe(onNext:
+				 (obj) =>
+				 {
+					 MainThread.BeginInvokeOnMainThread(() =>
+					 {
+						 UpdateBasketView();
+					 });
+				 });
+		}
 
+		private void UpdateBasketView()
+        {
+			if (ServicesProvider.BreakfastRequestBasket.GetBasketCount() == 0)
+			{
+				(UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);				
+				return;
+			}
+
+			this.BreakfastRequestBasketTableView?.ReloadData();
 		}
 
 		public override void DisposeSubscriptions()
 		{
+			//Dispose all click subscriptions on all cells!
+			var totalRows = this.BreakfastRequestBasketTableView.NumberOfRowsInSection(0);
+			for (int i = 0; i < totalRows; i++)
+			{
+				try
+				{
+					IDisposableTableCell disposableTableCell = this.BreakfastRequestBasketTableView.CellAt(NSIndexPath.FromRowSection(i, 0)) as IDisposableTableCell;
+					disposableTableCell?.DisposeSubscriptions();
+				}
+				catch (Exception ex)
+				{
+					Crashes.TrackError(ex);
+				}
+			}
 
+			this.MessageSnackBar?.Dismiss();
+			this.MessageSnackBar = null;
+
+			base.DisposeSubscriptions();
 		}
 
 		public override void Activated()
@@ -60,6 +157,7 @@ namespace Hotel.iOS
 		public override void DeActivated()
 		{
 			DisposeSubscriptions();
+			CancelBreakfastServiceRequestOnBackground();
 			base.DeActivated();
 		}
 
@@ -67,5 +165,44 @@ namespace Hotel.iOS
 		{
 			base.Dispose(disposing);
 		}
-	}
+
+		private void CancelBreakfastServiceRequestOnBackground()
+        {
+			//TODO!!
+        }
+
+		private class BreakfastRequestBasketTableViewSource : UITableViewSource
+		{
+			public BreakfastRequestBasketTableViewSource()
+			{
+
+			}
+
+            public override UITableViewCell GetCell(UITableView tableView, NSIndexPath indexPath)
+            {
+				var tableCell = tableView.DequeueReusableCell("BreakfastRequestBasketItemTableViewCell");
+
+				tableCell.SelectionStyle = UITableViewCellSelectionStyle.None;
+
+				if (tableCell is BreakfastRequestBasketItemTableViewCell breakfastRequestBasketItemTableViewCell)
+				{
+					breakfastRequestBasketItemTableViewCell.MakeLayout();
+					breakfastRequestBasketItemTableViewCell.UpdateContent(ServicesProvider.BreakfastRequestBasket.GetBasketItems().ElementAtOrDefault(indexPath.Row));					
+					breakfastRequestBasketItemTableViewCell.BindSubscriptions();
+				}
+
+				return tableCell;
+			}
+
+            public override nint RowsInSection(UITableView tableview, nint section)
+            {
+				return ServicesProvider.BreakfastRequestBasket.GetBasketCount();
+            }
+
+			public override nint NumberOfSections(UITableView tableView)
+			{
+				return 1;
+			}
+		}       
+    }
 }
