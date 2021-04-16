@@ -11,6 +11,9 @@ using System.Threading;
 using Framework.Helpers;
 using Newtonsoft.Json;
 using TTGSnackBar;
+using System.Reactive.Linq;
+using System.Reactive.Concurrency;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -20,6 +23,8 @@ namespace Hotel.iOS
         private nuint? FirebaseBreakfastMenuVersionReferenceObserver;
         private CancellationTokenSource GetMenuCTS;
         private TTGSnackbar MessageSnackBar { get; set; }
+        private UILabel BasketItemsCountBadgeUILabel { get; set; }
+        private IDisposable GoToBasketClickObservable { get; set; }
 
         public BreakfastRequestViewController(IntPtr handle) : base(handle)
         {
@@ -34,7 +39,23 @@ namespace Hotel.iOS
 
         private void Initialize()
         {
+            this.BreakfastRequestBasketButton.ImageEdgeInsets = new UIEdgeInsets(11, 11, 11, 11);
+            this.BreakfastRequestBasketButton.Layer.CornerRadius = this.BreakfastRequestBasketButton.Frame.Size.Height/2;
 
+            this.BasketItemsCountBadgeUILabel = new UILabel()
+            {
+                Frame = new CoreGraphics.CGRect(44, 0, 22, 22)
+            };
+
+            this.BasketItemsCountBadgeUILabel.BackgroundColor = UIColor.Red;
+            this.BasketItemsCountBadgeUILabel.Layer.MasksToBounds = true;
+            this.BasketItemsCountBadgeUILabel.Layer.CornerRadius = 11;
+
+            this.BasketItemsCountBadgeUILabel.TextAlignment = UITextAlignment.Center;
+            this.BasketItemsCountBadgeUILabel.TextColor = UIColor.White;
+
+            this.BreakfastRequestBasketButton.AddSubview(this.BasketItemsCountBadgeUILabel);
+            this.BreakfastRequestBasketButton.BringSubviewToFront(this.BasketItemsCountBadgeUILabel);
         }
 
         public override void ViewWillAppear(bool animated)
@@ -76,7 +97,16 @@ namespace Hotel.iOS
                 this.BreakfastRequestMessageLabel.Hidden = false;
             }
 
-            //TODO:Show/Hide the Basket button
+            //Show/Hide the Basket button
+            if (ServicesProvider.BreakfastRequestBasket.GetBasketCount() == 0)
+            {
+                this.BreakfastRequestBasketButton.Hidden = true;
+            }
+            else
+            {                
+                this.BreakfastRequestBasketButton.Hidden = false;
+                this.BasketItemsCountBadgeUILabel.Text = ServicesProvider.BreakfastRequestBasket.GetBasketCount().ToString();
+            }
 
             CreateBreakfastMenuVersionSubscriptions();
         }
@@ -238,6 +268,27 @@ namespace Hotel.iOS
 
         public override void BindSubscriptions()
         {
+            this.GoToBasketClickObservable = this.GoToBasketClickObservable ?? Observable.FromEventPattern(
+                   handler => this.BreakfastRequestBasketButton.TouchUpInside += handler,
+                   handler => this.BreakfastRequestBasketButton.TouchUpInside -= handler)
+               .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration / 2)))
+               .SelectMany(x => x.Take(1))
+               .SubscribeOn(TaskPoolScheduler.Default)
+               .ObserveOn(SynchronizationContext.Current)
+               .Subscribe(onNext:
+                   (obj) => {
+
+                        //Goto BreakfastRequestBasketiewController
+                        var currentNavigationController = UIHelpers.GetCurrentNavigationController();
+                       if (currentNavigationController.Title == iOSEnums.NavigationControllers.ServicesUINavigationController.ToString())
+                       {
+                           var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.BreakfastRequestBasketViewController.ToString());
+
+                           (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
+                       }
+
+                   });
+
             base.BindSubscriptions();
         }
 
@@ -254,6 +305,9 @@ namespace Hotel.iOS
 
             this.MessageSnackBar?.Dismiss();
             this.MessageSnackBar = null;
+
+            this.GoToBasketClickObservable?.Dispose();
+            this.GoToBasketClickObservable = null;
 
             base.DisposeSubscriptions();
         }

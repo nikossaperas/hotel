@@ -19,6 +19,9 @@ namespace Hotel.iOS
 		UIKit.UIActivityIndicatorView BreakfastRequestActivityIndicator { get; set; }
 
 		[Outlet]
+		UIKit.UIButton BreakfastRequestBasketButton { get; set; }
+
+		[Outlet]
 		UIKit.UILabel BreakfastRequestMessageLabel { get; set; }
 		
 		void ReleaseDesignerOutlets ()
@@ -28,14 +31,19 @@ namespace Hotel.iOS
 				BreakfastCategoriesUITableView = null;
 			}
 
+			if (BreakfastRequestActivityIndicator != null) {
+				BreakfastRequestActivityIndicator.Dispose ();
+				BreakfastRequestActivityIndicator = null;
+			}
+
 			if (BreakfastRequestMessageLabel != null) {
 				BreakfastRequestMessageLabel.Dispose ();
 				BreakfastRequestMessageLabel = null;
 			}
 
-			if (BreakfastRequestActivityIndicator != null) {
-				BreakfastRequestActivityIndicator.Dispose ();
-				BreakfastRequestActivityIndicator = null;
+			if (BreakfastRequestBasketButton != null) {
+				BreakfastRequestBasketButton.Dispose ();
+				BreakfastRequestBasketButton = null;
 			}
 		}
 	}

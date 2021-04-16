@@ -27,6 +27,7 @@ namespace Hotel.iOS
         private IDisposable AddToMyBreakfastClickObservable { get; set; }
         private IDisposable BasketSubscription { get; set; }
         private UILabel BasketItemsCountBadgeUILabel { get; set; }
+        private IDisposable GoToBasketClickObservable { get; set; }
 
         public BreakfastRequestCategoryItemsViewController (IntPtr handle) : base (handle)
 		{
@@ -51,7 +52,7 @@ namespace Hotel.iOS
 
             //Set the Basket Button
             this.BasketButton.ImageEdgeInsets = new UIEdgeInsets(11, 11, 11, 11);
-            this.BasketButton.Layer.CornerRadius = this.BasketButton.Frame.Size.Height/2; ;
+            this.BasketButton.Layer.CornerRadius = this.BasketButton.Frame.Size.Height/2;
 
             this.BasketItemsCountBadgeUILabel = new UILabel()
             {
@@ -109,7 +110,7 @@ namespace Hotel.iOS
 
         public override void BindSubscriptions()
         {
-            ////Create Basket subscription
+            //Create Basket subscription
             this.BasketSubscription?.Dispose();
             this.BasketSubscription = ServicesProvider.BreakfastRequestBasket.GetObservable().
              SubscribeOn(TaskPoolScheduler.Default)
@@ -123,8 +124,29 @@ namespace Hotel.iOS
                      });
                  });
 
-            //Bind Bottom Sheet Dialog Subscriptions
+            //GoToBasketClick Observable
+            this.GoToBasketClickObservable = this.GoToBasketClickObservable ?? Observable.FromEventPattern(
+                   handler => this.BasketButton.TouchUpInside += handler,
+                   handler => this.BasketButton.TouchUpInside -= handler)
+               .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration / 2)))
+               .SelectMany(x => x.Take(1))
+               .SubscribeOn(TaskPoolScheduler.Default)
+               .ObserveOn(SynchronizationContext.Current)
+               .Subscribe(onNext:
+                   (obj) => {
 
+                       //Goto BreakfastRequestBasketiewController
+                       var currentNavigationController = UIHelpers.GetCurrentNavigationController();
+                       if (currentNavigationController.Title == iOSEnums.NavigationControllers.ServicesUINavigationController.ToString())
+                       {
+                           var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.BreakfastRequestBasketViewController.ToString());
+
+                           (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
+                       }
+
+                   });
+
+            //Bind Bottom Sheet Dialog Subscriptions
             this.CloseButtonClickObesrvable = CloseButtonClickObesrvable ?? Observable.FromEventPattern(
                     handler => this.CloseButton.TouchUpInside += handler,
                     handler => this.CloseButton.TouchUpInside -= handler)
@@ -243,6 +265,9 @@ namespace Hotel.iOS
 
             this.BasketSubscription?.Dispose();
             this.BasketSubscription = null;
+
+            this.GoToBasketClickObservable?.Dispose();
+            this.GoToBasketClickObservable = null;
 
             //Dispose Bottom Sheet Dialog Subscriptions
             this.CloseButtonClickObesrvable?.Dispose();
