@@ -179,7 +179,7 @@ namespace Hotel.iOS
                     this.BreakfastRequestCategoryItemsUITableView?.ReloadData();
 
                     //Show Snackbar!
-                    this.MessageSnackBar = new TTGSnackbar("Breakfast Menu has just been updated!")
+                    this.MessageSnackBar = new TTGSnackbar(iOSConstants.BreakfastRequestMenuUpdated)
                     {
                         Duration = TimeSpan.FromSeconds(4),
                         BottomMargin = UIHelpers.GetSnackBarBottomMargin()
@@ -401,9 +401,26 @@ namespace Hotel.iOS
 
         public void CategoryItemClicked(string itemId)
         {
-            //Show the botom shit dialog fragment
-            this.ItemId = itemId;
-            ShowBottomSheetDialogView();
+            BreakfastMenuItemFlatModel item = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == itemId);
+            if (item == null)
+                return;
+
+            if (item.IsAvailable)
+            {
+                //Show the botom shit dialog fragment
+                this.ItemId = itemId;
+                ShowBottomSheetDialogView();
+            }
+            else
+            {
+                //Show Snackbar!
+                this.MessageSnackBar = new TTGSnackbar(iOSConstants.CategoryItemNotAvailiable)
+                {
+                    Duration = TimeSpan.FromSeconds(4),
+                    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                };
+                this.MessageSnackBar.Show();
+            }            
         }
 
         private void SetImage(string imageName)

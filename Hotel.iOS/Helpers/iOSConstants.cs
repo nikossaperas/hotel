@@ -82,5 +82,6 @@
 
         public static string AddToMyBreakfast = "ADD TO MY BREAKFAST";
         public static string RemoveFromMyBreakfast = "REMOVE FROM MY BREAKFAST";
+        public static string CategoryItemNotAvailiable = "This menu item is not available at the moment";
     }
 }

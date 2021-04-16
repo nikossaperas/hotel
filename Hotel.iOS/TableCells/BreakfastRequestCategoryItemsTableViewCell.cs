@@ -1,9 +1,10 @@
 using System;
 using System.Threading.Tasks;
 using FFImageLoading;
-using Foundation;
+using FFImageLoading.Transformations;
 using Framework.Helpers;
 using Framework.Models;
+using Hotel.iOS.Helpers;
 using Hotel.iOS.Interfaces;
 using Microsoft.AppCenter.Crashes;
 using UIKit;
@@ -27,10 +28,10 @@ namespace Hotel.iOS
         public void MakeLayout()
         {
             //Making the Buttons round
-            this.FirstImageView.Layer.CornerRadius = this.FirstImageView.Frame.Size.Height/2;
+            this.FirstImageView.Layer.CornerRadius = this.FirstImageView.Frame.Size.Height / 2;
             this.FirstImageView.Layer.MasksToBounds = false;
             this.FirstImageView.ClipsToBounds = true;
-            this.SecondImageView.Layer.CornerRadius = this.SecondImageView.Frame.Size.Height/2;
+            this.SecondImageView.Layer.CornerRadius = this.SecondImageView.Frame.Size.Height / 2;
             this.SecondImageView.Layer.MasksToBounds = false;
             this.SecondImageView.ClipsToBounds = true;
         }
@@ -39,32 +40,40 @@ namespace Hotel.iOS
         {
             this.FirstItemId = firstCategoryItem.Id;
             this.FirstLabel.Text = firstCategoryItem.Title;
-            SetImageOne(firstCategoryItem.Image, firstCategoryItem.Id);
+            this.FirstLabel.TextColor = firstCategoryItem.IsAvailable ? UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(27f, 49f, 71f)) : UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(190f, 204f, 219f));
+            SetImageOne(firstCategoryItem.Image, firstCategoryItem.Id, firstCategoryItem.IsAvailable);
 
             this.SecondItemId = secondCategoryItem.Id;
             this.SecondLabel.Text = secondCategoryItem.Title;
-            SetImageTwo(secondCategoryItem.Image, secondCategoryItem.Id);
+            this.SecondLabel.TextColor = secondCategoryItem.IsAvailable ? UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(27f, 49f, 71f)) : UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(190f, 204f, 219f)); ;
+            SetImageTwo(secondCategoryItem.Image, secondCategoryItem.Id, secondCategoryItem.IsAvailable);
         }
 
-        private void SetImageOne(string imageName, string id)
+        private void SetImageOne(string imageName, string id, bool isAvailable)
         {
             Task.Run(async () =>
             {
                 try
-                {                    
-                    UIImage uiImageOne = await ImageService.Instance
-                         .LoadUrl(Urls.GetBreakfastImageUrl(imageName))
-                         .Retry(3)
-                         .AsUIImageAsync();
-                    
-                    if (this.FirstItemId == id)
-                    {                        
-                        MainThread.BeginInvokeOnMainThread(() =>
-                        {
-                            this.FirstImageView.Image = uiImageOne;
-                            this.FirstImageView.ContentMode = UIViewContentMode.ScaleAspectFill;
-                        });
+                {
+                    FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
+                     .LoadUrl(Urls.GetBreakfastImageUrl(imageName))
+                     .Retry(3);
+
+                    if (!isAvailable)
+                    {
+                        getImageTask.Transform(new GrayscaleTransformation());
                     }
+
+                    UIImage uiImageOne = await getImageTask.AsUIImageAsync();
+
+                    if (this.FirstItemId != id)
+                        return;
+
+                    MainThread.BeginInvokeOnMainThread(() =>
+                          {
+                              this.FirstImageView.Image = uiImageOne;
+                              this.FirstImageView.ContentMode = UIViewContentMode.ScaleAspectFill;
+                          });
                 }
                 catch (Exception ex)
                 {
@@ -73,25 +82,31 @@ namespace Hotel.iOS
             });
         }
 
-        private void SetImageTwo(string imageName, string id)
+        private void SetImageTwo(string imageName, string id, bool isAvailable)
         {
             Task.Run(async () =>
             {
                 try
                 {
-                    UIImage uiImageTwo = await ImageService.Instance
+                    FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
                          .LoadUrl(Urls.GetBreakfastImageUrl(imageName))
-                         .Retry(3)
-                        .AsUIImageAsync();
+                         .Retry(3);
 
-                    if (this.SecondItemId == id)
-                    {                        
-                        MainThread.BeginInvokeOnMainThread(() =>
-                        {                            
-                            this.SecondImageView.Image = uiImageTwo;
-                            this.SecondImageView.ContentMode = UIViewContentMode.ScaleAspectFill;
-                        });
+                    if (!isAvailable)
+                    {
+                        getImageTask.Transform(new GrayscaleTransformation());
                     }
+
+                    UIImage uiImageTwo = await getImageTask.AsUIImageAsync();
+
+                    if (this.SecondItemId != id)
+                        return;
+
+                    MainThread.BeginInvokeOnMainThread(() =>
+                    {
+                        this.SecondImageView.Image = uiImageTwo;
+                        this.SecondImageView.ContentMode = UIViewContentMode.ScaleAspectFill;
+                    });
                 }
                 catch (Exception ex)
                 {
@@ -107,25 +122,17 @@ namespace Hotel.iOS
 
         public override void BindSubscriptions()
         {
-            MainThread.BeginInvokeOnMainThread(()=> {
-
-                this.FirstStackView.UserInteractionEnabled = true;
-
-                this.FirstItemGestureRecognizer = new UITapGestureRecognizer(() =>
-                {
-                    this.ClickListener?.OnClick(this.FirstItemId);
-                });
-
-                this.FirstStackView.AddGestureRecognizer(this.FirstItemGestureRecognizer);
-
+            this.FirstItemGestureRecognizer = new UITapGestureRecognizer(() =>
+            {
+                this.ClickListener?.OnClick(this.FirstItemId);
             });
+            this.FirstStackView.AddGestureRecognizer(this.FirstItemGestureRecognizer);
 
-            
+
             this.SecondItemGestureRecognizer = new UITapGestureRecognizer(() =>
             {
                 this.ClickListener?.OnClick(this.SecondItemId);
             });
-
             this.SecondStackView.AddGestureRecognizer(this.SecondItemGestureRecognizer);
 
             base.BindSubscriptions();
@@ -133,8 +140,8 @@ namespace Hotel.iOS
 
         public override void DisposeSubscriptions()
         {
-            if(this.FirstItemGestureRecognizer!=null)
-               this.FirstStackView?.RemoveGestureRecognizer(this.FirstItemGestureRecognizer);
+            if (this.FirstItemGestureRecognizer != null)
+                this.FirstStackView?.RemoveGestureRecognizer(this.FirstItemGestureRecognizer);
 
             if (this.SecondItemGestureRecognizer != null)
                 this.SecondStackView?.RemoveGestureRecognizer(this.SecondItemGestureRecognizer);
