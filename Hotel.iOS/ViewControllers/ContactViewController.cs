@@ -15,7 +15,7 @@ namespace Hotel.iOS
         public override void ViewDidLoad()
         {
             base.ViewDidLoad();
-            Initialize();
+            Initialize();            
         }
 
         private void Initialize()
@@ -85,7 +85,7 @@ namespace Hotel.iOS
         }
 
         protected override void Dispose(bool disposing)
-        {
+        {            
             base.Dispose(disposing);
         }
     }

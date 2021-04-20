@@ -139,6 +139,8 @@ namespace Hotel.iOS
 				{
 					//TODO:Remove this!
 					//GC.Collect(GC.MaxGeneration, GCCollectionMode.Forced);
+					//GC.WaitForPendingFinalizers();
+					//GC.Collect(GC.MaxGeneration, GCCollectionMode.Forced);
 					//return;
 
 					var tag = (obj.Sender as UIButton)?.Tag;
