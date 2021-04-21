@@ -2,7 +2,6 @@
 using Framework.Common;
 using Framework.Helpers;
 using Hotel.iOS.Helpers;
-using Microsoft.AppCenter.Analytics;
 using UIKit;
 
 namespace Hotel.iOS
@@ -114,8 +113,7 @@ namespace Hotel.iOS
         }
 
         protected override void Dispose(bool disposing)
-        {
-            //Analytics.TrackEvent("--> ContactViewController Disposed!");
+        {            
             base.Dispose(disposing);
         }
     }
