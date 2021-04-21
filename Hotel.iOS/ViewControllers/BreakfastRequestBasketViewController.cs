@@ -9,6 +9,7 @@ using Framework.Helpers;
 using Framework.Models;
 using Hotel.iOS.Helpers;
 using Hotel.iOS.Interfaces;
+using Microsoft.AppCenter.Analytics;
 using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
 using TTGSnackBar;
@@ -25,7 +26,6 @@ namespace Hotel.iOS
 
 		public BreakfastRequestBasketViewController (IntPtr handle) : base (handle)
 		{
-
 
 		}
 
@@ -50,6 +50,12 @@ namespace Hotel.iOS
 
 			BindSubscriptions();
 			InitFlow();
+		}
+
+		public override void ViewWillDisappear(bool animated)
+		{
+			base.ViewWillDisappear(animated);
+			DisposeSubscriptions();
 		}
 
 		private void InitFlow()
@@ -140,8 +146,17 @@ namespace Hotel.iOS
 				}
 			}
 
+			this.BasketSubscription?.Dispose();
+			this.BasketSubscription = null;
+
 			this.MessageSnackBar?.Dismiss();
+			this.MessageSnackBar?.Dispose();
 			this.MessageSnackBar = null;
+
+			this.GetMenuCTS?.Dispose();
+			this.GetMenuCTS = null;
+
+			this.View.DisposeEx();
 
 			base.DisposeSubscriptions();
 		}
@@ -162,13 +177,14 @@ namespace Hotel.iOS
 
 		protected override void Dispose(bool disposing)
 		{
+			//Analytics.TrackEvent("Disposing:" + nameof(BreakfastRequestBasketViewController));
 			base.Dispose(disposing);
 		}
 
 		private void CancelBreakfastServiceRequestOnBackground()
         {
 			//TODO!!
-        }
+        }		
 
 		private class BreakfastRequestBasketTableViewSource : UITableViewSource
 		{
