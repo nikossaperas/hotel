@@ -60,6 +60,11 @@ namespace Hotel.iOS
 
 		private void InitFlow()
 		{
+			this.BreakfastRequestBasketTableViewLoadingActivityIndicator.Hidden = false;
+			this.BreakfastRequestBasketTableViewLoadingActivityIndicator.StartAnimating();
+
+			this.SubmitBreakfastRequestActivityIndicator.Hidden = true;
+
 			//Make an async call to get the breakfast menu model from the server
 			Task.Run(async () => {
 
@@ -83,19 +88,23 @@ namespace Hotel.iOS
 
 		public void HandleBreakfstMenuModel(BreakfastMenu menu, string message)
         {
-			if (menu != null && string.IsNullOrEmpty(message))
+			this.BreakfastRequestBasketTableViewLoadingActivityIndicator.StopAnimating();
+			this.BreakfastRequestBasketTableViewLoadingActivityIndicator.Hidden = true;
+
+			if (menu != null)
 			{
 				ServicesProvider.BreakfastRequestBasket.SetMenuModel(menu.ToBreakfastMenuItemFlatModels(), menu.Version);
 				ServicesProvider.BreakfastRequestBasket.UpdateBasketItemsFromLatestMenu();
 
-				this.BreakfastRequestBasketTableView.Source = new BreakfastRequestBasketTableViewSource();				
+				this.BreakfastRequestBasketTableView.Source = new BreakfastRequestBasketTableViewSource();
+				this.BreakfastRequestBasketTableView.ReloadData();				
 			}
 			else
 			{
 				//Show Snackbar!
-				this.MessageSnackBar = new TTGSnackbar(message)
+				this.MessageSnackBar = new TTGSnackbar(string.IsNullOrEmpty(message)?iOSConstants.GeneralErrorMessage:message)
 				{
-					Duration = TimeSpan.MaxValue,
+					Duration = TimeSpan.FromSeconds(4),
 					BottomMargin = UIHelpers.GetSnackBarBottomMargin()
 				};
 				this.MessageSnackBar.Show();
@@ -139,6 +148,7 @@ namespace Hotel.iOS
 				{
 					IDisposableTableCell disposableTableCell = this.BreakfastRequestBasketTableView.CellAt(NSIndexPath.FromRowSection(i, 0)) as IDisposableTableCell;
 					disposableTableCell?.DisposeSubscriptions();
+					disposableTableCell?.DisposeCell();
 				}
 				catch (Exception ex)
 				{
@@ -150,7 +160,7 @@ namespace Hotel.iOS
 			this.BasketSubscription = null;
 
 			this.MessageSnackBar?.Dismiss();
-			this.MessageSnackBar?.Dispose();
+			//this.MessageSnackBar?.Dispose();
 			this.MessageSnackBar = null;
 
 			this.GetMenuCTS?.Dispose();
@@ -177,7 +187,7 @@ namespace Hotel.iOS
 
 		protected override void Dispose(bool disposing)
 		{
-			//Analytics.TrackEvent("Disposing:" + nameof(BreakfastRequestBasketViewController));
+			Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(BreakfastRequestBasketViewController));
 			base.Dispose(disposing);
 		}
 
@@ -208,6 +218,14 @@ namespace Hotel.iOS
 
 				return tableCell;
 			}
+
+            public override void CellDisplayingEnded(UITableView tableView, UITableViewCell cell, NSIndexPath indexPath)
+            {
+				if (cell is BreakfastRequestBasketItemTableViewCell breakfastRequestBasketItemTableViewCell)
+                {
+					breakfastRequestBasketItemTableViewCell?.DisposeSubscriptions();
+				}				
+            }
 
             public override nint RowsInSection(UITableView tableview, nint section)
             {

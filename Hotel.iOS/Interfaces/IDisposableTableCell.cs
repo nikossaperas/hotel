@@ -2,6 +2,7 @@
 {
 	public interface IDisposableTableCell
 	{
+		void DisposeCell();
 		void DisposeSubscriptions();
 		void BindSubscriptions();
 	}

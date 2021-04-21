@@ -200,6 +200,7 @@ namespace Hotel.iOS
            .ObserveOn(SynchronizationContext.Current)
            .Subscribe(onNext: (obj) =>
            {
+               ServicesProvider.BreakfastRequestBasket.ClearBasket();
                GoToViewController(iOSEnums.Controllers.BreakfastRequestViewController);
            });
 

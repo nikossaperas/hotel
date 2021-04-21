@@ -16,6 +16,9 @@ namespace Hotel.iOS
 		UIKit.UITableView BreakfastRequestBasketTableView { get; set; }
 
 		[Outlet]
+		UIKit.UIActivityIndicatorView BreakfastRequestBasketTableViewLoadingActivityIndicator { get; set; }
+
+		[Outlet]
 		UIKit.UITextField NotesTextField { get; set; }
 
 		[Outlet]
@@ -36,14 +39,19 @@ namespace Hotel.iOS
 				NotesTextField = null;
 			}
 
+			if (SubmitBreakfastRequestActivityIndicator != null) {
+				SubmitBreakfastRequestActivityIndicator.Dispose ();
+				SubmitBreakfastRequestActivityIndicator = null;
+			}
+
 			if (SubmitBreakfastRequestButton != null) {
 				SubmitBreakfastRequestButton.Dispose ();
 				SubmitBreakfastRequestButton = null;
 			}
 
-			if (SubmitBreakfastRequestActivityIndicator != null) {
-				SubmitBreakfastRequestActivityIndicator.Dispose ();
-				SubmitBreakfastRequestActivityIndicator = null;
+			if (BreakfastRequestBasketTableViewLoadingActivityIndicator != null) {
+				BreakfastRequestBasketTableViewLoadingActivityIndicator.Dispose ();
+				BreakfastRequestBasketTableViewLoadingActivityIndicator = null;
 			}
 		}
 	}

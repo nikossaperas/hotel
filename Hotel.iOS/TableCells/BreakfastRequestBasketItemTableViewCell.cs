@@ -1,12 +1,8 @@
 using System;
 using System.Linq;
-using System.Reactive.Concurrency;
 using System.Reactive.Linq;
-using System.Threading;
 using System.Threading.Tasks;
 using FFImageLoading;
-//using FFImageLoading.Transformations;
-using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
 using Hotel.iOS.Helpers;
@@ -19,7 +15,7 @@ namespace Hotel.iOS
     public partial class BreakfastRequestBasketItemTableViewCell : AbstractTableViewCell
     {
         private string ItemId { get; set; }
-        private IDisposable RemoveItemClickObservable { get; set; }
+        private ClickRegulator RemoveButtonClickRegulator { get; set; }
 
         public BreakfastRequestBasketItemTableViewCell(IntPtr handle) : base(handle)
         {
@@ -57,6 +53,7 @@ namespace Hotel.iOS
 
                     if (!isAvailable)
                     {
+                        //TODO:Make the image GrayScale
                         //getImageTask.Transform(new GrayscaleTransformation());
                     }
 
@@ -80,28 +77,55 @@ namespace Hotel.iOS
 
         public override void BindSubscriptions()
         {
-            this.RemoveItemClickObservable = RemoveItemClickObservable ?? Observable.FromEventPattern(
-               handler => this.ItemRemoveButton.TouchUpInside += handler,
-               handler => this.ItemRemoveButton.TouchUpInside -= handler)
-           .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsNormalDuration)))
-           .SelectMany(x => x.Take(1))
-           .SubscribeOn(TaskPoolScheduler.Default)
-           .ObserveOn(SynchronizationContext.Current)
-           .Subscribe(onNext: (obj) =>
-           {
-               int? index = (int?)(obj.Sender as UIButton)?.Tag;
+            this.RemoveButtonClickRegulator = new ClickRegulator();
 
-               if (index != null && ServicesProvider.BreakfastRequestBasket.GetBasketItems().ElementAtOrDefault((int)index) is BreakfastMenuItemFlatModel itemToRemove)
-               {
-                   ServicesProvider.BreakfastRequestBasket.RemoveItemFromBasket(itemToRemove.Id);
-               }
-           });
+            this.ItemRemoveButton.TouchUpInside += ItemRemoveButton_TouchUpInside; 
+        }
+
+        private void ItemRemoveButton_TouchUpInside(object sender, EventArgs e)
+        {
+            try
+            {
+                if (this.RemoveButtonClickRegulator.GetAndSet(nameof(ItemRemoveButton_TouchUpInside)))
+                    return;
+
+                int? index = (int?)(sender as UIButton)?.Tag;
+
+                if (index != null && ServicesProvider.BreakfastRequestBasket.GetBasketItems().ElementAtOrDefault((int)index) is BreakfastMenuItemFlatModel itemToRemove)
+                {
+                    ServicesProvider.BreakfastRequestBasket.RemoveItemFromBasket(itemToRemove.Id);
+                }
+            }
+            catch(Exception ex)
+            {
+                Crashes.TrackError(ex);
+            }
+            finally
+            {
+                this.RemoveButtonClickRegulator?.Reset(nameof(ItemRemoveButton_TouchUpInside));
+            }           
         }
 
         public override void DisposeSubscriptions()
         {
-            this.RemoveItemClickObservable?.Dispose();
-            this.RemoveItemClickObservable = null;
-        }       
+            this.ItemRemoveButton.TouchUpInside -= ItemRemoveButton_TouchUpInside;          
+        }
+
+        public override void DisposeCell()
+        {
+            this.ItemRemoveButton?.Dispose();
+            this.ItemRemoveButton = null;
+
+            this.ItemImageView?.Dispose();
+            this.ItemImageView = null;
+
+            this.ItemQuantityLabel?.Dispose();
+            this.ItemQuantityLabel = null;
+
+            this.ItemTitleLabel?.Dispose();
+            this.ItemTitleLabel = null;
+
+            base.DisposeCell();
+        }
     }
 }

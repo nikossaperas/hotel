@@ -1,7 +1,6 @@
 using System;
 using System.Threading.Tasks;
 using FFImageLoading;
-//using FFImageLoading.Transformations;
 using Framework.Helpers;
 using Framework.Models;
 using Hotel.iOS.Helpers;
@@ -51,12 +50,14 @@ namespace Hotel.iOS
 
         private void SetImageOne(string imageName, string id, bool isAvailable)
         {
+            int imagePixelsSize = UIHelpers.GetPixelsFromPoints((int)this.FirstImageView.Frame.Size.Width);
+                
             Task.Run(async () =>
             {
                 try
                 {
                     FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
-                     .LoadUrl(Urls.GetBreakfastImageUrl(imageName))
+                     .LoadUrl(Urls.GetBreakfastImageUrl(imageName, imagePixelsSize, imagePixelsSize))
                      .Retry(3);
 
                     if (!isAvailable)
@@ -84,12 +85,14 @@ namespace Hotel.iOS
 
         private void SetImageTwo(string imageName, string id, bool isAvailable)
         {
+            int imagePixelsSize = UIHelpers.GetPixelsFromPoints((int)this.SecondImageView.Frame.Size.Width);
+
             Task.Run(async () =>
             {
                 try
                 {
                     FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
-                         .LoadUrl(Urls.GetBreakfastImageUrl(imageName))
+                         .LoadUrl(Urls.GetBreakfastImageUrl(imageName, imagePixelsSize, imagePixelsSize))
                          .Retry(3);
 
                     if (!isAvailable)

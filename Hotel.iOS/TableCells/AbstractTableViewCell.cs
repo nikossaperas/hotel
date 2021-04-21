@@ -24,5 +24,10 @@ namespace Hotel.iOS
         {
 	        
         }
+
+        public virtual void DisposeCell()
+        {
+
+        }
 	}
 }

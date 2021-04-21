@@ -24,6 +24,16 @@ namespace Hotel.iOS.Helpers
             return Framework.Helpers.Urls.GetMealImageUrl(imageName, widthInPixels, heightInPixels);            
         }
 
+        public static int GetPointsFromPixels(int pixels)
+        {
+            return (int)Math.Ceiling(pixels/UIScreen.MainScreen.Scale);
+        }
+
+        public static int GetPixelsFromPoints(int points)
+        {
+            return (int)Math.Ceiling(points * UIScreen.MainScreen.Scale);
+        }
+
         public static string GetThingsToDoItemsImage(string imageName)
         {
             string finalImageName = imageName;
