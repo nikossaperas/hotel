@@ -1,12 +1,17 @@
 ﻿using System;
 using Framework.Common;
+using Framework.Helpers;
 using Hotel.iOS.Helpers;
+using Microsoft.AppCenter.Analytics;
 using UIKit;
 
 namespace Hotel.iOS
 {
     public partial class ContactViewController : AbstractViewController
     {
+        private ClickRegulator PhoneUIButtonClickRegulator;
+        private ClickRegulator MailUIButtonClickRegulator;
+
         public ContactViewController(IntPtr handle) : base(handle)
         {
 
@@ -55,6 +60,9 @@ namespace Hotel.iOS
 
         public override void DisposeSubscriptions()
         {
+            this.PhoneUIButtonClickRegulator?.Dispose();
+            this.MailUIButtonClickRegulator?.Dispose();
+
             this.PhoneUIButton.TouchUpInside -= PhoneUIButton_TouchUpInside;
             this.MailUIButton.TouchUpInside -= MailUIButton_TouchUpInside;
 
@@ -68,6 +76,9 @@ namespace Hotel.iOS
 
         public override void BindSubscriptions()
         {
+            this.PhoneUIButtonClickRegulator = new ClickRegulator();
+            this.MailUIButtonClickRegulator = new ClickRegulator();
+
             this.PhoneUIButton.TouchUpInside += PhoneUIButton_TouchUpInside;
             this.MailUIButton.TouchUpInside += MailUIButton_TouchUpInside;
 
@@ -76,16 +87,35 @@ namespace Hotel.iOS
 
         private void MailUIButton_TouchUpInside(object sender, EventArgs e)
         {
-            UIApplication.SharedApplication.OpenUrl(Foundation.NSUrl.FromString("mailto:" + Constants.MailTo));
+            if (MailUIButtonClickRegulator.GetAndSet(nameof(MailUIButton_TouchUpInside))) return;
+
+            try
+            {
+                UIApplication.SharedApplication.OpenUrl(Foundation.NSUrl.FromString("mailto:" + Constants.MailTo));
+            }
+            finally
+            {
+                MailUIButtonClickRegulator.Reset(nameof(MailUIButton_TouchUpInside));
+            }
         }
 
         private void PhoneUIButton_TouchUpInside(object sender, EventArgs e)
         {
-            UIApplication.SharedApplication.OpenUrl(Foundation.NSUrl.FromString("telprompt://6942487224"));
+            if (PhoneUIButtonClickRegulator.GetAndSet(nameof(PhoneUIButton_TouchUpInside))) return;
+
+            try
+            {
+                UIApplication.SharedApplication.OpenUrl(Foundation.NSUrl.FromString("telprompt://6942487224"));
+            }
+            finally
+            {
+                PhoneUIButtonClickRegulator.Reset(nameof(PhoneUIButton_TouchUpInside));
+            }            
         }
 
         protected override void Dispose(bool disposing)
-        {            
+        {
+            //Analytics.TrackEvent("--> ContactViewController Disposed!");
             base.Dispose(disposing);
         }
     }
