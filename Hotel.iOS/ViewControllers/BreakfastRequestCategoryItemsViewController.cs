@@ -416,7 +416,7 @@ namespace Hotel.iOS
                 //Show Snackbar!
                 this.MessageSnackBar = new TTGSnackbar(iOSConstants.CategoryItemNotAvailiable)
                 {
-                    Duration = TimeSpan.FromSeconds(4),
+                    Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds/2),
                     BottomMargin = UIHelpers.GetSnackBarBottomMargin()
                 };
                 this.MessageSnackBar.Show();

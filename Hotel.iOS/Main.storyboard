@@ -240,8 +240,8 @@
                                                     <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
-                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="a5x-IM-AW8" userLabel="Remove Item Button">
-                                                    <rect key="frame" x="298" y="22" width="55" height="44"/>
+                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="right" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="a5x-IM-AW8" userLabel="Remove Item Button">
+                                                    <rect key="frame" x="273.33333333333331" y="22" width="79.666666666666686" height="44"/>
                                                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="44" id="eKA-Mw-R3L"/>
@@ -253,12 +253,13 @@
                                             </subviews>
                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                             <constraints>
-                                                <constraint firstAttribute="trailing" secondItem="a5x-IM-AW8" secondAttribute="trailing" constant="22" id="AEX-JW-UaV"/>
+                                                <constraint firstItem="a5x-IM-AW8" firstAttribute="trailing" secondItem="Zm6-LL-SDV" secondAttribute="trailing" constant="-22" id="AEX-JW-UaV"/>
                                                 <constraint firstItem="aFS-1a-O3G" firstAttribute="leading" secondItem="20X-NR-4UX" secondAttribute="trailing" constant="11" id="FCW-2H-JgI"/>
                                                 <constraint firstItem="aFS-1a-O3G" firstAttribute="centerY" secondItem="Zm6-LL-SDV" secondAttribute="centerY" id="LNg-8l-azb"/>
                                                 <constraint firstItem="RiD-iD-v0K" firstAttribute="centerY" secondItem="Zm6-LL-SDV" secondAttribute="centerY" id="ULf-nY-UC9"/>
                                                 <constraint firstItem="20X-NR-4UX" firstAttribute="centerY" secondItem="Zm6-LL-SDV" secondAttribute="centerY" id="Ui1-6S-0oS"/>
                                                 <constraint firstItem="RiD-iD-v0K" firstAttribute="leading" secondItem="Zm6-LL-SDV" secondAttribute="leading" constant="11" id="cCY-kK-OC6"/>
+                                                <constraint firstItem="a5x-IM-AW8" firstAttribute="leading" relation="lessThanOrEqual" secondItem="aFS-1a-O3G" secondAttribute="trailing" constant="88" id="q9W-yT-vIM"/>
                                                 <constraint firstItem="20X-NR-4UX" firstAttribute="leading" secondItem="RiD-iD-v0K" secondAttribute="trailing" constant="11" id="uz7-5U-0Uj"/>
                                                 <constraint firstItem="a5x-IM-AW8" firstAttribute="centerY" secondItem="Zm6-LL-SDV" secondAttribute="centerY" id="yEy-FN-4rK"/>
                                             </constraints>

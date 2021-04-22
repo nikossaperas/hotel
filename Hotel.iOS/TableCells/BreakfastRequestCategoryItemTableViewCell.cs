@@ -19,7 +19,7 @@ namespace Hotel.iOS
         {
             this.BreakfastMenuCategoryItem = categoryItem;
 
-            this.BreakfastRequestCategoryItemCardLabel.Text = this.BreakfastMenuCategoryItem.Title;
+            this.BreakfastRequestCategoryItemCardLabel.Text = $" {this.BreakfastMenuCategoryItem.Title}  ";
                         
             BreakfastRequestCategoryItemCardImageView.Image = UIImage.FromBundle(this.BreakfastMenuCategoryItem.Title.Replace(" ", "").Trim());
         }
