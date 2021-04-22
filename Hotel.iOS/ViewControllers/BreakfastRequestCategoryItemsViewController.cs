@@ -423,14 +423,6 @@ namespace Hotel.iOS
             }            
         }
 
-        private void SetImage(string imageName)
-        {
-            ImageService.Instance.LoadUrl(Urls.GetBreakfastImageUrl(imageName))                
-                .Retry(Constants.ImageRetryAttempts)
-                .FadeAnimation(true)
-                .Into(this.ItemImageView);
-        }
-
         private void ShowBottomSheetDialogView()
         {
             BreakfastMenuItemFlatModel item = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == this.ItemId);
@@ -442,7 +434,10 @@ namespace Hotel.iOS
             this.ItemTitleLabel.Text = item.Title;
 
             //Set the image
-            SetImage(item.Image);
+            ImageService.Instance.LoadUrl(Urls.GetBreakfastImageUrl(item.Image, UIHelpers.GetPixelsFromPoints((int)this.ItemImageView.Frame.Size.Width), UIHelpers.GetPixelsFromPoints((int)this.ItemImageView.Frame.Size.Width)))
+               .Retry(Constants.ImageRetryAttempts)
+               .FadeAnimation(true)
+               .Into(this.ItemImageView);
 
             //Set the count
             int itemCount = ServicesProvider.BreakfastRequestBasket.GetBasketItems().FirstOrDefault(i => i.Id == this.ItemId)?.Quantity ?? 0;
@@ -452,7 +447,6 @@ namespace Hotel.iOS
             this.BottomSheetBackgroundView.Hidden = false;
 
             UIView.Animate(0.3, () => {
-
                 BreakfastRequestBottomSheetDialogViewHeightConstraint.Constant = 409;
                 this.View.LayoutIfNeeded();
             });

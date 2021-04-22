@@ -64,6 +64,9 @@ namespace Hotel.iOS
 
                     MainThread.BeginInvokeOnMainThread(() =>
                     {
+                        if (this.ItemImageView == null)
+                            return;
+
                         this.ItemImageView.Image = uiImageOne;
                         this.ItemImageView.ContentMode = UIViewContentMode.ScaleAspectFill;
                     });
