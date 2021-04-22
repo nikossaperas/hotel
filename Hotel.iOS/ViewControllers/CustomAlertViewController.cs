@@ -189,6 +189,15 @@ namespace Hotel.iOS
             this.ClickListener = listener;
         }
 
+        public void SetAnimationAndPlay(string lottieFileName)
+        {
+            this.AnimationView.Stop();
+            this.AnimationView.SetAnimationNamed(lottieFileName);
+            this.AnimationView.AnimationProgress = 0f;
+            this.AnimationView.AnimationSpeed = 2;
+            this.AnimationView.Play();            
+        }
+
         public void SetNegativeButtonText(string buttonText)
         {
             if (string.IsNullOrEmpty(buttonText))

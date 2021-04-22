@@ -419,13 +419,14 @@ namespace Hotel.iOS
 						if (this.BreakfastRequestDialog != null && UIHelpers.IsViewConstrollerVisible(this.BreakfastRequestDialog))
 						{
 							this.BreakfastRequestDialog.SetMessagePositiveButtonTextAnimationAndListener(message, "OK", true, new BreakfastRequestAlertDialogClickListener(this, response.Status));
+							this.BreakfastRequestDialog.SetAnimationAndPlay("requested_service_accepted");
 							this.BreakfastRequestDialog.SetNegativeButtonText(null);
 						}
 						else
 						{
 							this.BreakfastRequestDialog?.DismissViewController(false, null);
 							this.BreakfastRequestDialog = CustomAlertViewController.Create();
-							this.BreakfastRequestDialog.Show(message, "OK!", string.Empty, "transfer_request_loading", new BreakfastRequestAlertDialogClickListener(this, response.Status), true);
+							this.BreakfastRequestDialog.Show(message, "OK!", string.Empty, "requested_service_accepted", new BreakfastRequestAlertDialogClickListener(this, response.Status), true);
 						}
 					}
 					else if (response.Status == Enums.BasicServiceRequestsStatus.Received)
@@ -446,13 +447,14 @@ namespace Hotel.iOS
 						if (this.BreakfastRequestDialog != null && UIHelpers.IsViewConstrollerVisible(this.BreakfastRequestDialog))
 						{
 							this.BreakfastRequestDialog.SetMessagePositiveButtonTextAnimationAndListener(message, "OK", true, new BreakfastRequestAlertDialogClickListener(this, response.Status));
+							this.BreakfastRequestDialog.SetAnimationAndPlay("requested_service_declined");
 							this.BreakfastRequestDialog.SetNegativeButtonText(null);
 						}
 						else
 						{
 							this.BreakfastRequestDialog?.DismissViewController(false, null);
 							this.BreakfastRequestDialog = CustomAlertViewController.Create();
-							this.BreakfastRequestDialog.Show(message, "OK", string.Empty, "transfer_request_loading", new BreakfastRequestAlertDialogClickListener(this, response.Status), true);
+							this.BreakfastRequestDialog.Show(message, "OK", string.Empty, "requested_service_declined", new BreakfastRequestAlertDialogClickListener(this, response.Status), true);
 						}
 					}
 				});
