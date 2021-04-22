@@ -2,6 +2,7 @@
 using Framework.Common;
 using Framework.Helpers;
 using Hotel.iOS.Helpers;
+using Microsoft.AppCenter.Analytics;
 using UIKit;
 
 namespace Hotel.iOS
@@ -55,6 +56,7 @@ namespace Hotel.iOS
         {
             base.ViewWillDisappear(animated);
             DisposeSubscriptions();
+            this.View.DisposeEx();
         }
 
         public override void DisposeSubscriptions()
@@ -64,11 +66,6 @@ namespace Hotel.iOS
 
             this.PhoneUIButton.TouchUpInside -= PhoneUIButton_TouchUpInside;
             this.MailUIButton.TouchUpInside -= MailUIButton_TouchUpInside;
-
-            this.PhoneUIButton?.Dispose();
-            this.MailUIButton?.Dispose();
-
-            this.View.DisposeEx();
 
             base.DisposeSubscriptions();
         }
@@ -113,7 +110,8 @@ namespace Hotel.iOS
         }
 
         protected override void Dispose(bool disposing)
-        {            
+        {
+            Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(ContactViewController));
             base.Dispose(disposing);
         }
     }

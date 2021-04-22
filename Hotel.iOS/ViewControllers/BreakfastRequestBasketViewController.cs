@@ -1,10 +1,12 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Foundation;
+using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
 using Hotel.iOS.Helpers;
@@ -19,12 +21,14 @@ using Xamarin.Essentials;
 
 namespace Hotel.iOS
 {
-	public partial class BreakfastRequestBasketViewController : AbstractViewController,INotesViewCotroller
+	public partial class BreakfastRequestBasketViewController : AbstractViewController, INotesViewCotroller
 	{
 		private CancellationTokenSource GetMenuCTS { get; set; }
 		private TTGSnackbar MessageSnackBar { get; set; }
 		private IDisposable BasketSubscription { get; set; }
+		private BreakfastRequest BreakfastRequest { get; set; }
 		private NotesViewController NotesViewController { get; set; }
+		private ClickRegulator SubmitButtonRequlator {get;set;}
 
 		public BreakfastRequestBasketViewController (IntPtr handle) : base (handle)
 		{
@@ -39,8 +43,7 @@ namespace Hotel.iOS
 
 		private void Initialize()
 		{
-
-
+			this.SubmitBreakfastRequestButton.Layer.CornerRadius = 4;
 		}
 
 		public override void ViewWillAppear(bool animated)
@@ -58,6 +61,7 @@ namespace Hotel.iOS
 		{
 			base.ViewWillDisappear(animated);
 			DisposeSubscriptions();
+			this.View.DisposeEx();
 		}
 
 		private void InitFlow()
@@ -129,7 +133,29 @@ namespace Hotel.iOS
 				 });
 
 			this.NotesTextField.ShouldBeginEditing += NotesTextFieldBeginEditing;
+
+			this.SubmitButtonRequlator = new ClickRegulator();
+			this.SubmitBreakfastRequestButton.TouchUpInside += SubmitBreakfastRequestButton_TouchUpInside;
 		}
+
+        private void SubmitBreakfastRequestButton_TouchUpInside(object sender, EventArgs e)
+        {
+			if (this.SubmitButtonRequlator.GetAndSet(nameof(SubmitBreakfastRequestButton_TouchUpInside)))
+				return;
+
+            try
+            {
+
+            }
+			catch(Exception ex)
+            {
+				Crashes.TrackError(ex);
+            }
+            finally
+            {
+				this.SubmitButtonRequlator?.Reset(nameof(SubmitBreakfastRequestButton_TouchUpInside));
+            }            
+        }
 
 		private void UpdateBasketView()
         {
@@ -151,8 +177,7 @@ namespace Hotel.iOS
 				try
 				{
 					IDisposableTableCell disposableTableCell = this.BreakfastRequestBasketTableView.CellAt(NSIndexPath.FromRowSection(i, 0)) as IDisposableTableCell;
-					disposableTableCell?.DisposeSubscriptions();
-					disposableTableCell?.DisposeCell();
+					disposableTableCell?.DisposeSubscriptions();					
 				}
 				catch (Exception ex)
 				{
@@ -172,8 +197,9 @@ namespace Hotel.iOS
 			this.GetMenuCTS = null;
 
 			this.NotesTextField.ShouldBeginEditing -= NotesTextFieldBeginEditing;
+			this.SubmitBreakfastRequestButton.TouchUpInside -= SubmitBreakfastRequestButton_TouchUpInside;
 
-			this.View.DisposeEx();
+			this.SubmitButtonRequlator = null;
 
 			base.DisposeSubscriptions();
 		}
@@ -198,10 +224,80 @@ namespace Hotel.iOS
 			base.Dispose(disposing);
 		}
 
+		private void ExpirationHandler()
+		{
+			Analytics.TrackEvent("Canceling Meal Service Request on background expired");
+		}
+
+		private void CancelBreakfastServiceRequest()
+		{
+			if (this.BreakfastRequest?.Key != null && this.BreakfastRequest.Status == Enums.BasicServiceRequestsStatus.Received)
+			{
+				UpdateBreakfastServiceRequest(Enums.BasicServiceRequestsStatus.UserCanceled);
+			}
+		}
+
+		private void UpdateBreakfastServiceRequest(Enums.BasicServiceRequestsStatus newStatus)
+		{
+			try
+			{
+				ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler((token, error) => {
+
+					Task.Run(async () =>
+					{
+						var firebaseUserToken = token;
+						var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+
+						var headers = new Dictionary<string, string>();
+						headers.Add("ServerAPIToken", serverAPIToken);
+						headers.Add("FirebaseUserToken", firebaseUserToken);
+
+						string updateMealRequestStatusURL = Urls.GetMealRequestStatusUpdateUrl(this.BreakfastRequest.Key, ((int)newStatus).ToString(), "NaN");
+
+						await iOSUtils.GetJson(updateMealRequestStatusURL, CancellationToken.None, headers);
+					});
+				}));
+
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+			}
+		}
+
 		private void CancelBreakfastServiceRequestOnBackground()
-        {
-			//TODO!!
-        }
+		{
+			try
+			{
+				Task.Run(async () =>
+				{
+					if (this.BreakfastRequest == null)
+						return;
+
+					var iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelBreakfastServiceRequest", ExpirationHandler);
+
+					string firebaseUserToken = string.Empty;
+					ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler((token, error) => { firebaseUserToken = token; }));
+
+					var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+
+					var headers = new Dictionary<string, string>();
+					headers.Add("ServerAPIToken", serverAPIToken);
+					headers.Add("FirebaseUserToken", firebaseUserToken);
+
+					string updateBreakfastRequestStatusURL = Urls.GetBreakfastRequestStatusUpdateUrl(this.BreakfastRequest.Key, ((int)Enums.BasicServiceRequestsStatus.UserCanceled).ToString(), "NaN");
+
+					await iOSUtils.GetJson(updateBreakfastRequestStatusURL, CancellationToken.None, headers);
+
+
+					UIApplication.SharedApplication.EndBackgroundTask(iOSTaskId);
+				});
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+			}
+		}
 
 		public void SetNotesText(string text)
 		{

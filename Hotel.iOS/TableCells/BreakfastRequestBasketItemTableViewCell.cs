@@ -9,10 +9,11 @@ using Hotel.iOS.Helpers;
 using Microsoft.AppCenter.Crashes;
 using UIKit;
 using Xamarin.Essentials;
+using static Hotel.iOS.Helpers.NativeDisposer;
 
 namespace Hotel.iOS
 {
-    public partial class BreakfastRequestBasketItemTableViewCell : AbstractTableViewCell
+    public partial class BreakfastRequestBasketItemTableViewCell : AbstractTableViewCell, ISpecialDisposable
     {
         private string ItemId { get; set; }
         private ClickRegulator RemoveButtonClickRegulator { get; set; }
@@ -129,6 +130,11 @@ namespace Hotel.iOS
             this.ItemTitleLabel = null;
 
             base.DisposeCell();
+        }
+
+        public void SpecialDispose()
+        {
+            DisposeCell();
         }
     }
 }
