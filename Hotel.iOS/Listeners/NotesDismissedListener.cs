@@ -14,7 +14,7 @@ namespace Hotel.iOS.Listeners
 
         public void OnDismissed()
         {
-            this.WeakNotesViewController.TryGetTarget(out INotesViewCotroller notesViewController);
+            this.WeakNotesViewController.TryGetTarget(out INotesViewCotroller notesViewController);            
             notesViewController?.NotesControllerDismissed();
         }
     }

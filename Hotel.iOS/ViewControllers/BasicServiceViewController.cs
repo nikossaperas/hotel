@@ -652,9 +652,12 @@ namespace Hotel.iOS.ViewControllers
                         {
                             InvokeOnMainThread(() =>
                             {
+                                if (!UIHelpers.IsViewConstrollerVisible(this))
+                                    return;
+
                                 new TTGSnackbar($"{Constants.HotelName} will notify you about your request.")
                                 {
-                                    Duration = TimeSpan.FromSeconds(4),
+                                    Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds),
                                     BottomMargin = UIHelpers.GetSnackBarBottomMargin()
                                 }.Show();
                             });

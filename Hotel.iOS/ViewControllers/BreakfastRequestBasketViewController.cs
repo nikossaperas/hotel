@@ -32,11 +32,13 @@ namespace Hotel.iOS
 		private BreakfastRequest BreakfastRequest { get; set; }
 		private NotesViewController NotesViewController { get; set; }
 		private ClickRegulator SubmitButtonRequlator {get;set;}
-		private int BreakfastRequestNoPartnerResponseElapsedTime = default(int);
+		private int BreakfastRequestNoPartnerResponseEllapsedTime = default(int);
+
+		private CustomAlertViewController BreakfastRequestDialog { get; set; }
 
 		private DatabaseReference FirebaseStatusDatabaseReference { get; set; }
 		public Subject<BreakfastRequest> ServiceRequestSubject { get; set; }
-		private IObservable<BasicServiceRequest> ServiceRequestObservable { get; set; }
+		private IObservable<BreakfastRequest> ServiceRequestObservable { get; set; }
 		private IDisposable ServiceRequestSubscription { get; set; }
 
 		public BreakfastRequestBasketViewController (IntPtr handle) : base (handle)
@@ -221,7 +223,7 @@ namespace Hotel.iOS
 			if (!isSuccess || string.IsNullOrEmpty(breakfastRequestKey))
 			{
 				BreakfastRequestButtonStopLoading();
-				this.BreakfastRequestNoPartnerResponseElapsedTime = default(int);
+				this.BreakfastRequestNoPartnerResponseEllapsedTime = default(int);
 				this.SubmitButtonRequlator?.Reset(nameof(SubmitBreakfastRequestButton_TouchUpInside));
 
 				this.MessageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
@@ -304,8 +306,223 @@ namespace Hotel.iOS
 
 		private void CreateServiceRequestSubscription()
         {
-			//TODO:Move on from here!
-        }
+			DisposeServiceRequestSubscriptions();
+
+			this.ServiceRequestSubject = new Subject<BreakfastRequest>();
+
+			Func<Exception, IObservable<BreakfastRequest>> myExceptionHandler = (ex) =>
+			{
+				if (ex is TimeoutException)
+				{
+					this.BreakfastRequestNoPartnerResponseEllapsedTime += 15;
+					
+					var minutes = (TimeSpan.FromSeconds(this.BreakfastRequestNoPartnerResponseEllapsedTime)).Minutes;
+					var keepwaiting = minutes < 3;
+
+					InvokeOnMainThread(() =>
+					{
+						var minutesString = string.Empty;
+
+						if (minutes >= 1)
+						{
+							minutesString = minutes.ToString();
+							if (this.BreakfastRequestNoPartnerResponseEllapsedTime % 60 == 30)
+							{
+								minutesString += ".5";
+							}
+							else if ((this.BreakfastRequestNoPartnerResponseEllapsedTime - 15) > 0 && (this.BreakfastRequestNoPartnerResponseEllapsedTime - 15) % 60 == 30)
+							{
+								minutesString += ".5";
+							}
+						}
+
+						if (keepwaiting)
+						{
+							var replacementmessage = !string.IsNullOrEmpty(minutesString) ? $"{minutesString} minute(s)" : $"{this.BreakfastRequestNoPartnerResponseEllapsedTime} seconds";
+
+							var message = "{0} passed and the hotel staff is not responding. \n We can keep your keep your request and notify you upon response or discard it.";
+
+							if (this.BreakfastRequestDialog != null && UIHelpers.IsViewConstrollerVisible(this.BreakfastRequestDialog))
+							{
+								this.BreakfastRequestDialog.SetMessageAndAnimation(String.Format(message, replacementmessage), cancelAnimation: false);
+							}
+							else
+							{
+								this.BreakfastRequestDialog?.DismissViewController(false, null);
+								this.BreakfastRequestDialog = CustomAlertViewController.Create();
+								this.BreakfastRequestDialog.Show(String.Format(message, "15 seconds"),
+																"DISCARD", "KEEP", "transfer_request_loading",
+																new BreakfastRequestAlertDialogClickListener(this, null), false);
+							}
+						}
+						//After 3 minutes do not let the user wait any more - promt cancel dialog
+						else
+						{
+							var message = "Seems that the hotel staff is not available at the moment. \n We can keep your keep your request and notify you upon response or discard it.";
+
+							if (this.BreakfastRequestDialog != null && UIHelpers.IsViewConstrollerVisible(this.BreakfastRequestDialog))
+							{
+								this.BreakfastRequestDialog.SetMessageAndAnimation(message, cancelAnimation: true);
+							}
+							else
+							{
+								this.BreakfastRequestDialog?.DismissViewController(false, null);
+								this.BreakfastRequestDialog = CustomAlertViewController.Create();
+								this.BreakfastRequestDialog.Show(message,
+																"DISCARD", "KEEP", "transfer_request_loading",
+																new BreakfastRequestAlertDialogClickListener(this, null), false);
+							}
+						}
+
+					});
+
+					if (keepwaiting)
+					{
+						return this.ServiceRequestObservable;
+					}
+					else
+					{
+						DisposeFirebaseSubscriptions();
+						DisposeServiceRequestSubscriptions();
+
+						return Observable.Empty<BreakfastRequest>();
+					}
+				}
+				else
+				{
+					DisposeFirebaseSubscriptions();
+					DisposeServiceRequestSubscriptions();
+
+					return Observable.Empty<BreakfastRequest>();
+				}
+			};
+
+			this.ServiceRequestObservable = this.ServiceRequestSubject.AsObservable()
+			.Timeout(TimeSpan.FromSeconds(15))
+			.Catch(myExceptionHandler);
+
+			InvokeOnMainThread(() =>
+			{
+				this.ServiceRequestSubscription = this.ServiceRequestObservable.SubscribeOn(TaskPoolScheduler.Default).ObserveOn(SynchronizationContext.Current)
+				.Subscribe(onNext: (response) =>
+				{
+					//Hide any timeout pop ups 
+					this.BreakfastRequestDialog = this.BreakfastRequestDialog ?? CustomAlertViewController.Create();
+
+					if (response.Status == Enums.BasicServiceRequestsStatus.Accepted)
+					{
+						DisposeFirebaseSubscriptions();
+						DisposeServiceRequestSubscriptions();
+
+						var message = "Hotel stuff Accepted your request!";
+
+						if (this.BreakfastRequestDialog != null && UIHelpers.IsViewConstrollerVisible(this.BreakfastRequestDialog))
+						{
+							this.BreakfastRequestDialog.SetMessagePositiveButtonTextAnimationAndListener(message, "OK", true, new BreakfastRequestAlertDialogClickListener(this, response.Status));
+							this.BreakfastRequestDialog.SetNegativeButtonText(null);
+						}
+						else
+						{
+							this.BreakfastRequestDialog?.DismissViewController(false, null);
+							this.BreakfastRequestDialog = CustomAlertViewController.Create();
+							this.BreakfastRequestDialog.Show(message, "OK!", string.Empty, "transfer_request_loading", new BreakfastRequestAlertDialogClickListener(this, response.Status), true);
+						}
+					}
+					else if (response.Status == Enums.BasicServiceRequestsStatus.Received)
+					{
+
+					}
+					else if (response.Status == Enums.BasicServiceRequestsStatus.SystemCanceled)
+					{
+
+					}
+					else if (response.Status == Enums.BasicServiceRequestsStatus.Declined)
+					{
+						DisposeFirebaseSubscriptions();
+						DisposeServiceRequestSubscriptions();
+
+						var message = "Hotel stuff Declined your request";
+
+						if (this.BreakfastRequestDialog != null && UIHelpers.IsViewConstrollerVisible(this.BreakfastRequestDialog))
+						{
+							this.BreakfastRequestDialog.SetMessagePositiveButtonTextAnimationAndListener(message, "OK", true, new BreakfastRequestAlertDialogClickListener(this, response.Status));
+							this.BreakfastRequestDialog.SetNegativeButtonText(null);
+						}
+						else
+						{
+							this.BreakfastRequestDialog?.DismissViewController(false, null);
+							this.BreakfastRequestDialog = CustomAlertViewController.Create();
+							this.BreakfastRequestDialog.Show(message, "OK", string.Empty, "transfer_request_loading", new BreakfastRequestAlertDialogClickListener(this, response.Status), true);
+						}
+					}
+				});
+			});
+
+		}
+
+		public void HandleServiceRequestDialogSelection(Enums.BasicServiceRequestsStatus action)
+		{
+			switch (action)
+			{
+				case Enums.BasicServiceRequestsStatus.Accepted:
+					{						
+						break;
+					}
+				case Enums.BasicServiceRequestsStatus.UserCanceled:
+
+					//Pressed Cancel - do not wait any more and cancel the request
+					DisposeFirebaseSubscriptions();
+
+					//Update the status of the service request to canceled
+					UpdateBreakfastServiceRequestStatus(Enums.BasicServiceRequestsStatus.UserCanceled);
+
+					this.BreakfastRequestNoPartnerResponseEllapsedTime = default(int);
+
+					DisposeServiceRequestSubscriptions();
+
+					BreakfastRequestButtonStopLoading();
+
+					break;
+				case Enums.BasicServiceRequestsStatus.Keep:
+
+					//Pressed Keep
+					DisposeFirebaseSubscriptions();
+
+					//Update the status of the service request to Keep
+					Task.Run(async () =>
+					{
+						bool result = await UpdateBreakfastServiceRequestStatusAsync(Enums.BasicServiceRequestsStatus.Keep);
+						if (result)
+						{
+							InvokeOnMainThread(() =>
+							{
+								if (!UIHelpers.IsViewConstrollerVisible(this))
+									return;
+
+								new TTGSnackbar($"{Constants.HotelName} will notify you about your request.")
+								{
+									Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds),
+									BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+								}.Show();
+							});
+						}
+					});
+
+					this.BreakfastRequestNoPartnerResponseEllapsedTime = default(int);
+
+					DisposeServiceRequestSubscriptions();
+
+					BreakfastRequestButtonStopLoading();
+
+					break;
+				case Enums.BasicServiceRequestsStatus.Declined:
+					//The stuff denied the request
+					break;
+			}
+
+			this.BreakfastRequestDialog?.DismissViewController(false, null);
+			this.BreakfastRequestDialog = null;
+		}
 
 		private void UpdateBasketView()
         {
@@ -350,6 +567,14 @@ namespace Hotel.iOS
 			this.SubmitBreakfastRequestButton.TouchUpInside -= SubmitBreakfastRequestButton_TouchUpInside;
 
 			this.SubmitButtonRequlator = null;
+
+			//TODO: existing NotesViewController?? Should it be disposed?
+			this.NotesViewController = null;
+
+			this.BreakfastRequestDialog?.DismissViewController(false, null);
+			this.BreakfastRequestDialog = null;
+
+			BreakfastRequestButtonStopLoading();
 
 			DisposeFirebaseSubscriptions();
 
@@ -404,11 +629,11 @@ namespace Hotel.iOS
 		{
 			if (this.BreakfastRequest?.Key != null && this.BreakfastRequest.Status == Enums.BasicServiceRequestsStatus.Received)
 			{
-				UpdateBreakfastServiceRequest(Enums.BasicServiceRequestsStatus.UserCanceled);
+				UpdateBreakfastServiceRequestStatus(Enums.BasicServiceRequestsStatus.UserCanceled);
 			}
 		}
 
-		private void UpdateBreakfastServiceRequest(Enums.BasicServiceRequestsStatus newStatus)
+		private void UpdateBreakfastServiceRequestStatus(Enums.BasicServiceRequestsStatus newStatus)
 		{
 			try
 			{
@@ -423,7 +648,7 @@ namespace Hotel.iOS
 						headers.Add("ServerAPIToken", serverAPIToken);
 						headers.Add("FirebaseUserToken", firebaseUserToken);
 
-						string updateMealRequestStatusURL = Urls.GetMealRequestStatusUpdateUrl(this.BreakfastRequest.Key, ((int)newStatus).ToString(), "NaN");
+						string updateMealRequestStatusURL = Urls.GetBreakfastRequestStatusUpdateUrl(this.BreakfastRequest.Key, ((int)newStatus).ToString(), "NaN");
 
 						await iOSUtils.GetJson(updateMealRequestStatusURL, CancellationToken.None, headers);
 					});
@@ -433,6 +658,30 @@ namespace Hotel.iOS
 			catch (Exception ex)
 			{
 				Crashes.TrackError(ex);
+			}
+		}
+
+		private async Task<bool> UpdateBreakfastServiceRequestStatusAsync(Enums.BasicServiceRequestsStatus newStatus)
+		{
+			try
+			{
+				string updateBasicServiceStatusURL = Urls.GetBreakfastRequestStatusUpdateUrl(this.BreakfastRequest.Key, ((int)newStatus).ToString(), "NaN");
+
+				string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+				string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+
+				var headers = new Dictionary<string, string>();
+				headers.Add("ServerAPIToken", serverAPIToken);
+				headers.Add("FirebaseUserToken", firebaseUserToken);
+
+				bool response = await Helpers.iOSUtils.GetAsync(updateBasicServiceStatusURL, CancellationToken.None, headers);
+
+				return response;
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+				return false;
 			}
 		}
 
@@ -529,6 +778,40 @@ namespace Hotel.iOS
 			{
 				return 1;
 			}
-		}       
-    }
+		}
+
+		private class BreakfastRequestAlertDialogClickListener : IOnClickListener
+		{
+			private WeakReference<BreakfastRequestBasketViewController> WeakServiceRequestBasketViewController;
+			private Enums.BasicServiceRequestsStatus? Action;
+
+			public BreakfastRequestAlertDialogClickListener(BreakfastRequestBasketViewController serviceRequestBasketViewController, Enums.BasicServiceRequestsStatus? action)
+			{
+				this.WeakServiceRequestBasketViewController = new WeakReference<BreakfastRequestBasketViewController>(serviceRequestBasketViewController);
+				this.Action = action;
+			}
+
+			public void OnClick(object input)
+			{
+				this.WeakServiceRequestBasketViewController.TryGetTarget(out BreakfastRequestBasketViewController serviceRequestBasketViewController);
+
+				if (this.Action != null)
+				{
+					serviceRequestBasketViewController?.HandleServiceRequestDialogSelection((Enums.BasicServiceRequestsStatus)this.Action);
+				}
+				else
+				{
+					string stringAction = input.ToString();
+					if (stringAction == "DISCARD")
+					{
+						serviceRequestBasketViewController?.HandleServiceRequestDialogSelection(Enums.BasicServiceRequestsStatus.UserCanceled);
+					}
+					else if (stringAction == "KEEP")
+					{
+						serviceRequestBasketViewController?.HandleServiceRequestDialogSelection(Enums.BasicServiceRequestsStatus.Keep);
+					}
+				}
+			}
+		}
+	}
 }
