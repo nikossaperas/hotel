@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Foundation;
@@ -140,7 +141,6 @@ namespace Hotel.iOS.Helpers
             }
             catch (Exception ex)
             {
-
                 Crashes.TrackError(ex);
             }
             return new Tuple<bool, string>(false, null);
@@ -166,7 +166,7 @@ namespace Hotel.iOS.Helpers
 
                     cancellationToken.ThrowIfCancellationRequested();
 
-                    using (var response = await client.PostAsync(url, new StringContent(jsonString), cancellationToken))
+                    using (var response = await client.PostAsync(url, new StringContent(jsonString, Encoding.UTF8, "application/json"), cancellationToken))
                     {
                         jsonStringResult = await response.Content.ReadAsStringAsync().WithCancellation(cancellationToken);
                     }

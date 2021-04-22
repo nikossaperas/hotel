@@ -18,6 +18,9 @@ using Newtonsoft.Json;
 using TTGSnackBar;
 using UIKit;
 using Xamarin.Essentials;
+using Hotel.iOS.Factories;
+using Firebase.Database;
+using System.Reactive.Subjects;
 
 namespace Hotel.iOS
 {
@@ -29,6 +32,12 @@ namespace Hotel.iOS
 		private BreakfastRequest BreakfastRequest { get; set; }
 		private NotesViewController NotesViewController { get; set; }
 		private ClickRegulator SubmitButtonRequlator {get;set;}
+		private int BreakfastRequestNoPartnerResponseElapsedTime = default(int);
+
+		private DatabaseReference FirebaseStatusDatabaseReference { get; set; }
+		public Subject<BreakfastRequest> ServiceRequestSubject { get; set; }
+		private IObservable<BasicServiceRequest> ServiceRequestObservable { get; set; }
+		private IDisposable ServiceRequestSubscription { get; set; }
 
 		public BreakfastRequestBasketViewController (IntPtr handle) : base (handle)
 		{
@@ -110,7 +119,7 @@ namespace Hotel.iOS
 				//Show Snackbar!
 				this.MessageSnackBar = new TTGSnackbar(string.IsNullOrEmpty(message)?iOSConstants.GeneralErrorMessage:message)
 				{
-					Duration = TimeSpan.FromSeconds(4),
+					Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds),
 					BottomMargin = UIHelpers.GetSnackBarBottomMargin()
 				};
 				this.MessageSnackBar.Show();
@@ -145,16 +154,157 @@ namespace Hotel.iOS
 
             try
             {
+				BreakfastRequestButtonStartLoading();
 
-            }
+				string notes = this.NotesTextField.Text;
+
+				_ = Task.Run(async () => {
+					await RequestBreakfast(notes);
+				});				
+			}
+			catch(Exception ex)
+            {
+				BreakfastRequestButtonStopLoading();
+				Crashes.TrackError(ex);
+            }                       
+        }
+
+		private async Task RequestBreakfast(string notes)
+        {
+            try
+            {
+				//Post the Breakfast Menu request
+				string appCenterInstallId = (UIApplication.SharedApplication.Delegate as AppDelegate)?.InstallationId;
+				string reservationCode = (await SecureStorage.GetAsync("ReservationCode")).ToString();
+				string roomNumber = (await SecureStorage.GetAsync("RoomNumber")).ToString();
+				string email = (await SecureStorage.GetAsync("Email")).ToString();
+				string userIdentifier = Utils.GetUserIdentifier(roomNumber, email);
+
+				this.BreakfastRequest = BreakfastRequestModelFactory.NewBreakfastRequest(appCenterInstallId, reservationCode, roomNumber, userIdentifier, notes, ServicesProvider.BreakfastRequestBasket.GetBasketItems());
+
+				string breakfastRequestKey = null;
+				bool refreshMenu = false;
+				bool isRealTime = false;
+				bool successResult = false;
+
+				string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+				Dictionary<string, string> headers = new Dictionary<string, string>();
+				headers.Add("ServerAPIToken", serverAPIToken);
+
+				string breakfastRequestResultJsonString = await iOSUtils.PostJson(Urls.GetPostBreakfastRequestUrl(), JsonConvert.SerializeObject(this.BreakfastRequest), CancellationToken.None, headers);
+				SubmitBreakfastRequestResult submitBreakfastRequestResult = (JsonConvert.DeserializeObject<SubmitBreakfastRequestResult>(breakfastRequestResultJsonString));
+				breakfastRequestKey = submitBreakfastRequestResult?.Key;
+				refreshMenu = submitBreakfastRequestResult?.MenuChanged ?? false;
+				successResult = true;
+
+				Tuple<bool, string> isRealTimeResult = await iOSUtils.GetJsonAsync(Urls.GetIsRealTimeServiceUrl(Enums.RoomServices.Breakfast.ToString()),CancellationToken.None, headers);
+				bool requestSuccess = isRealTimeResult.Item1;
+				string jsonStringResult = isRealTimeResult.Item2;
+
+				if (requestSuccess && jsonStringResult != null)
+				{
+					isRealTime = bool.Parse(jsonStringResult);
+
+					BeginInvokeOnMainThread(() => {
+						HandleServiceRequestResponse(successResult, isRealTime, breakfastRequestKey, refreshMenu);
+					});
+				}
+			}
 			catch(Exception ex)
             {
 				Crashes.TrackError(ex);
-            }
-            finally
-            {
+            }			
+		}
+
+		private void HandleServiceRequestResponse(bool isSuccess, bool isRealTime, string breakfastRequestKey, bool refreshMenu)
+		{
+			if (!isSuccess || string.IsNullOrEmpty(breakfastRequestKey))
+			{
+				BreakfastRequestButtonStopLoading();
+				this.BreakfastRequestNoPartnerResponseElapsedTime = default(int);
 				this.SubmitButtonRequlator?.Reset(nameof(SubmitBreakfastRequestButton_TouchUpInside));
-            }            
+
+				this.MessageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
+				{
+					Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds),
+					BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+				};
+				this.MessageSnackBar.Show();
+			}
+			else
+			{
+				if (!string.IsNullOrEmpty(breakfastRequestKey))
+				{
+					this.BreakfastRequest.Key = breakfastRequestKey;
+					this.BreakfastRequest.Status = isRealTime ? Enums.BasicServiceRequestsStatus.Received : Enums.BasicServiceRequestsStatus.Keep;
+
+					CreateServiceRequestSubscription();
+
+					//Subscribe to Firebase to listen for updates on the Service Request
+					this.FirebaseStatusDatabaseReference?.RemoveAllObservers();
+
+					this.FirebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Utils.GetServiceRequestUrl<BreakfastRequest>()).GetChild(this.BreakfastRequest.Key).GetChild("Status");
+
+					this.FirebaseStatusDatabaseReference.ObserveEvent(DataEventType.Value, snapshot =>
+					{
+                        BreakfastRequest breakfastRequest = BreakfastRequestModelFactory.FromStatusAndKey((snapshot.GetValue()).ToString(), this.BreakfastRequest.Key);
+
+						this.BreakfastRequest.Status = breakfastRequest.Status;
+
+						if (BreakfastRequest.Status == Enums.BasicServiceRequestsStatus.Received)
+						{
+
+						}
+						else if (BreakfastRequest.Status == Enums.BasicServiceRequestsStatus.SystemCanceled)
+						{
+
+						}
+						else
+						{
+							InvokeOnMainThread(() =>
+							{
+								BreakfastRequestButtonStopLoading();
+							});
+
+							this.ServiceRequestSubject?.OnNext(this.BreakfastRequest);
+						}
+					});
+
+				}
+				else
+				{
+					if (refreshMenu)
+					{
+						BreakfastRequestButtonStopLoading();
+
+						InitFlow();
+
+						this.MessageSnackBar = new TTGSnackbar(iOSConstants.BreakfastSubmitReviewBasket)
+						{
+							Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds),
+							BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+						};
+						this.MessageSnackBar.Show();
+					}
+				}
+			}
+		}
+
+		private void BreakfastRequestButtonStopLoading()
+        {
+			this.SubmitBreakfastRequestActivityIndicator.Hidden = true;
+			this.SubmitBreakfastRequestActivityIndicator.StopAnimating();
+		}
+
+		private void BreakfastRequestButtonStartLoading()
+		{
+			this.SubmitBreakfastRequestActivityIndicator.Hidden = false;
+			this.SubmitBreakfastRequestActivityIndicator.StartAnimating();
+		}
+
+		private void CreateServiceRequestSubscription()
+        {
+			//TODO:Move on from here!
         }
 
 		private void UpdateBasketView()
@@ -201,7 +351,28 @@ namespace Hotel.iOS
 
 			this.SubmitButtonRequlator = null;
 
+			DisposeFirebaseSubscriptions();
+
+			DisposeServiceRequestSubscriptions();
+
 			base.DisposeSubscriptions();
+		}
+
+		public void DisposeServiceRequestSubscriptions()
+		{
+			this.ServiceRequestSubject?.Dispose();
+			this.ServiceRequestSubject = null;
+
+			this.ServiceRequestObservable = null;
+
+			this.ServiceRequestSubscription?.Dispose();
+			this.ServiceRequestSubscription = null;
+		}
+
+		public void DisposeFirebaseSubscriptions()
+		{
+			this.FirebaseStatusDatabaseReference?.RemoveAllObservers();
+			this.FirebaseStatusDatabaseReference = null;
 		}
 
 		public override void Activated()
