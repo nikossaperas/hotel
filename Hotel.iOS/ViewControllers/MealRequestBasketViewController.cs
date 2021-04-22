@@ -20,10 +20,11 @@ using Framework.Models;
 using Hotel.iOS.Factories;
 using Framework.Helpers;
 using Microsoft.AppCenter.Analytics;
+using Hotel.iOS.Listeners;
 
 namespace Hotel.iOS
 {
-    public partial class MealRequestBasketViewController : AbstractViewController
+    public partial class MealRequestBasketViewController : AbstractViewController, INotesViewCotroller
     {
         private IDisposable BasketSubscription;
         private NotesViewController NotesViewController;
@@ -695,14 +696,26 @@ namespace Hotel.iOS
             Analytics.TrackEvent("Canceling Meal Service Request on background expired");
         }
 
-        private void SetNotesText(string text)
+        public void SetNotesText(string text)
         {
             this.MealRequestBasketNotesUITextField.Text = text;
         }
 
-        private void NotesControllerDismissed()
+        public void NotesControllerDismissed()
         {
             this.NotesViewController = null;
+        }
+
+        public void SetHaveOnRoom(string segementedControlIndex)
+        {
+            if (segementedControlIndex == "0")
+            {
+                this.HaveMealOnRoom = false;
+            }
+            else
+            {
+                this.HaveMealOnRoom = true;
+            }
         }
 
         private class MealRequestBasketItemsTableViewSource : UITableViewSource
@@ -819,18 +832,6 @@ namespace Hotel.iOS
             }
         }
 
-        public void SetHaveOnRoom(string segementedControlIndex)
-        {
-            if (segementedControlIndex == "0")
-            {
-                this.HaveMealOnRoom = false;
-            }
-            else
-            {
-                this.HaveMealOnRoom = true;
-            }
-        }
-
         private class MealAlertDialogClickListener : IOnClickListener
         {
             private WeakReference<MealRequestBasketViewController> WeakMealRequestBasketViewController;
@@ -865,41 +866,6 @@ namespace Hotel.iOS
                 {
                     mealRequestBaksetViewController?.SetHaveOnRoom(input.ToString());
                 }
-            }
-        }
-
-        private class NotesOKClickListener : IOnClickListener
-        {
-            private WeakReference<MealRequestBasketViewController> WeakMealRequestBasketViewController;
-
-            public NotesOKClickListener(MealRequestBasketViewController mealRequestBasketViewController)
-            {
-                this.WeakMealRequestBasketViewController = new WeakReference<MealRequestBasketViewController>(mealRequestBasketViewController);
-            }
-
-            public void OnClick(object input)
-            {
-                this.WeakMealRequestBasketViewController.TryGetTarget(out MealRequestBasketViewController mealRequestBaksetViewController);
-                if (mealRequestBaksetViewController != null && input != null)
-                {
-                    mealRequestBaksetViewController?.SetNotesText(input.ToString());
-                }
-            }
-        }
-
-        private class NotesDismissedListener : IOnDismissedListener
-        {
-            private WeakReference<MealRequestBasketViewController> WeakMealRequestBasketViewController;
-
-            public NotesDismissedListener(MealRequestBasketViewController mealRequestBasketViewController)
-            {
-                this.WeakMealRequestBasketViewController = new WeakReference<MealRequestBasketViewController>(mealRequestBasketViewController);
-            }
-
-            public void OnDismissed()
-            {
-                this.WeakMealRequestBasketViewController.TryGetTarget(out MealRequestBasketViewController mealRequestBasketItemViewController);
-                mealRequestBasketItemViewController?.NotesControllerDismissed();                
             }
         }
     }

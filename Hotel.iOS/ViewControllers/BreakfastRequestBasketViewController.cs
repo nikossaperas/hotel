@@ -9,6 +9,7 @@ using Framework.Helpers;
 using Framework.Models;
 using Hotel.iOS.Helpers;
 using Hotel.iOS.Interfaces;
+using Hotel.iOS.Listeners;
 using Microsoft.AppCenter.Analytics;
 using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
@@ -18,11 +19,12 @@ using Xamarin.Essentials;
 
 namespace Hotel.iOS
 {
-	public partial class BreakfastRequestBasketViewController : AbstractViewController
+	public partial class BreakfastRequestBasketViewController : AbstractViewController,INotesViewCotroller
 	{
 		private CancellationTokenSource GetMenuCTS { get; set; }
 		private TTGSnackbar MessageSnackBar { get; set; }
 		private IDisposable BasketSubscription { get; set; }
+		private NotesViewController NotesViewController { get; set; }
 
 		public BreakfastRequestBasketViewController (IntPtr handle) : base (handle)
 		{
@@ -125,6 +127,8 @@ namespace Hotel.iOS
 						 UpdateBasketView();
 					 });
 				 });
+
+			this.NotesTextField.ShouldBeginEditing += NotesTextFieldBeginEditing;
 		}
 
 		private void UpdateBasketView()
@@ -160,11 +164,14 @@ namespace Hotel.iOS
 			this.BasketSubscription = null;
 
 			this.MessageSnackBar?.Dismiss();
+			//TODO: Comment the line below on all ViewControllers, when applied
 			//this.MessageSnackBar?.Dispose();
 			this.MessageSnackBar = null;
 
 			this.GetMenuCTS?.Dispose();
 			this.GetMenuCTS = null;
+
+			this.NotesTextField.ShouldBeginEditing -= NotesTextFieldBeginEditing;
 
 			this.View.DisposeEx();
 
@@ -194,7 +201,26 @@ namespace Hotel.iOS
 		private void CancelBreakfastServiceRequestOnBackground()
         {
 			//TODO!!
-        }		
+        }
+
+		public void SetNotesText(string text)
+		{
+			this.NotesTextField.Text = text;
+		}
+
+		public void NotesControllerDismissed()
+		{
+			this.NotesViewController = null;
+		}
+
+		private bool NotesTextFieldBeginEditing(object obj)
+		{
+			this.NotesViewController = NotesViewController.Create();
+			this.NotesViewController.SetListener(new NotesOKClickListener(this), new NotesDismissedListener(this));
+			this.NotesViewController.Show(this.NotesTextField.Text);
+
+			return false;
+		}
 
 		private class BreakfastRequestBasketTableViewSource : UITableViewSource
 		{
