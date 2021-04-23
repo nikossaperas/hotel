@@ -18,6 +18,7 @@ using Firebase.Database;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 using TTGSnackBar;
+using Microsoft.AppCenter.Analytics;
 
 namespace Hotel.iOS
 {
@@ -25,8 +26,8 @@ namespace Hotel.iOS
     {
         public string CategoryId { get; set; }
         private string ItemId { get; set; }
-        private DatabaseReference FirebaseBreakfastMenuVersionReference;
-        private nuint? FirebaseBreakfastMenuVersionReferenceObserver;
+        private DatabaseReference FirebaseBreakfastMenuVersionReference { get; set; }
+        private nuint? FirebaseBreakfastMenuVersionReferenceObserver { get; set; }
         private IDisposable CloseButtonClickObesrvable { get; set; }
         private IDisposable RemoveButtonClickObservable {get;set;}
         private IDisposable AddButtonClickObservable { get; set; }
@@ -549,6 +550,7 @@ namespace Hotel.iOS
 
         protected override void Dispose(bool disposing)
         {
+            Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(BreakfastRequestCategoryItemsViewController));
             base.Dispose(disposing);
         }
     }
