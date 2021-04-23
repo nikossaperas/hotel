@@ -27,16 +27,10 @@ namespace Hotel.iOS
         public string CategoryId { get; set; }
         private string ItemId { get; set; }
         private DatabaseReference FirebaseBreakfastMenuVersionReference { get; set; }
-        private nuint? FirebaseBreakfastMenuVersionReferenceObserver { get; set; }
-        private IDisposable CloseButtonClickObesrvable { get; set; }
-        private IDisposable RemoveButtonClickObservable {get;set;}
-        private IDisposable AddButtonClickObservable { get; set; }
-        private IDisposable AddToMyBreakfastClickObservable { get; set; }
+        private nuint? FirebaseBreakfastMenuVersionReferenceObserver { get; set; }  
         private IDisposable BasketSubscription { get; set; }
-        private UILabel BasketItemsCountBadgeUILabel { get; set; }
-        private IDisposable GoToBasketClickObservable { get; set; }
-        private CancellationTokenSource GetMenuCTS { get; set; }
-        private TTGSnackbar MessageSnackBar { get; set; }
+        private UILabel BasketItemsCountBadgeUILabel { get; set; }        
+        private CancellationTokenSource GetMenuCTS { get; set; }        
 
         public BreakfastRequestCategoryItemsViewController (IntPtr handle) : base (handle)
 		{
@@ -63,20 +57,6 @@ namespace Hotel.iOS
             this.BasketButton.ImageEdgeInsets = new UIEdgeInsets(11, 11, 11, 11);
             this.BasketButton.Layer.CornerRadius = this.BasketButton.Frame.Size.Height/2;
 
-            this.BasketItemsCountBadgeUILabel = new UILabel()
-            {
-                Frame = new CoreGraphics.CGRect(44, 0, 22, 22)
-            };
-            this.BasketItemsCountBadgeUILabel.BackgroundColor = UIColor.Red;
-            this.BasketItemsCountBadgeUILabel.Layer.MasksToBounds = true;
-            this.BasketItemsCountBadgeUILabel.Layer.CornerRadius = 11;
-
-            this.BasketItemsCountBadgeUILabel.TextAlignment = UITextAlignment.Center;
-            this.BasketItemsCountBadgeUILabel.TextColor = UIColor.White;
-
-            this.BasketButton.AddSubview(this.BasketItemsCountBadgeUILabel);
-            this.BasketButton.BringSubviewToFront(this.BasketItemsCountBadgeUILabel);
-
             //Set Corner Radious on the dialog sheet
             this.BottomSheetDialogView.ClipsToBounds = true;
             this.BottomSheetDialogView.Layer.CornerRadius = 4;
@@ -98,8 +78,32 @@ namespace Hotel.iOS
             InitFlow();
         }
 
+        public override void ViewWillDisappear(bool animated)
+        {
+            base.ViewWillDisappear(animated);
+            DisposeSubscriptions();
+
+            if(this.IsMovingFromParentViewController)
+              this.View.DisposeEx();
+        }
+
         private void InitFlow()
         {
+            //Set the Basket Count Label
+            this.BasketItemsCountBadgeUILabel = new UILabel()
+            {
+                Frame = new CoreGraphics.CGRect(44, 0, 22, 22)
+            };
+            this.BasketItemsCountBadgeUILabel.BackgroundColor = UIColor.Red;
+            this.BasketItemsCountBadgeUILabel.Layer.MasksToBounds = true;
+            this.BasketItemsCountBadgeUILabel.Layer.CornerRadius = 11;
+
+            this.BasketItemsCountBadgeUILabel.TextAlignment = UITextAlignment.Center;
+            this.BasketItemsCountBadgeUILabel.TextColor = UIColor.White;
+
+            this.BasketButton.AddSubview(this.BasketItemsCountBadgeUILabel);
+            this.BasketButton.BringSubviewToFront(this.BasketItemsCountBadgeUILabel);
+
             BreakfastMenuItemFlatModel category = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == this.CategoryId && i.IsCategory);
             
             if (category == null || ServicesProvider.BreakfastRequestBasket.IsBreakfastRequestCompleted)
@@ -184,20 +188,14 @@ namespace Hotel.iOS
                     this.BreakfastRequestCategoryItemsUITableView?.ReloadData();
 
                     //Show Snackbar!
-                    this.MessageSnackBar = new TTGSnackbar(iOSConstants.BreakfastRequestMenuUpdated)
+                    TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.BreakfastRequestMenuUpdated)
                     {
-                        Duration = TimeSpan.FromSeconds(4),
+                        Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds),
                         BottomMargin = UIHelpers.GetSnackBarBottomMargin()
                     };
-                    this.MessageSnackBar.Show();
+                    messageSnackBar.Show();
                 }
             }
-        }
-
-        public override void ViewDidDisappear(bool animated)
-        {
-            base.ViewDidDisappear(animated);
-            DisposeSubscriptions();
         }
 
         public override void BindSubscriptions()
@@ -216,108 +214,77 @@ namespace Hotel.iOS
                      });
                  });
 
-            //GoToBasketClick Observable
-            this.GoToBasketClickObservable = this.GoToBasketClickObservable ?? Observable.FromEventPattern(
-                   handler => this.BasketButton.TouchUpInside += handler,
-                   handler => this.BasketButton.TouchUpInside -= handler)
-               .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration / 2)))
-               .SelectMany(x => x.Take(1))
-               .SubscribeOn(TaskPoolScheduler.Default)
-               .ObserveOn(SynchronizationContext.Current)
-               .Subscribe(onNext:
-                   (obj) => {
+            //GoToBasketClick            
+            this.BasketButton.TouchUpInside += BasketButton_TouchUpInside;
 
-                       //Goto BreakfastRequestBasketiewController
-                       var currentNavigationController = UIHelpers.GetCurrentNavigationController();
-                       if (currentNavigationController.Title == iOSEnums.NavigationControllers.ServicesUINavigationController.ToString())
-                       {
-                           var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.BreakfastRequestBasketViewController.ToString());
-
-                           (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
-                       }
-
-                   });
-
-            //Bind Bottom Sheet Dialog Subscriptions
-            this.CloseButtonClickObesrvable = CloseButtonClickObesrvable ?? Observable.FromEventPattern(
-                    handler => this.CloseButton.TouchUpInside += handler,
-                    handler => this.CloseButton.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-                .SelectMany(x => x.Take(1))
-                .SubscribeOn(TaskPoolScheduler.Default)
-                .ObserveOn(SynchronizationContext.Current)
-                .Subscribe(onNext:(obj)=> {
-                    HideBottomSheetDialogView();
-                });
-
-            this.RemoveButtonClickObservable = RemoveButtonClickObservable ?? Observable.FromEventPattern(
-                   handler => this.RemoveButton.TouchUpInside += handler,
-                   handler => this.RemoveButton.TouchUpInside -= handler)
-               .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsNormalDuration)))
-               .SelectMany(x => x.Take(1))
-               .SubscribeOn(TaskPoolScheduler.Default)
-               .ObserveOn(SynchronizationContext.Current)
-               .Subscribe(onNext: (obj) => {
-
-                   //Remove Button Logic
-                   int currentCount = int.Parse(this.QuantityLabel.Text);
-                   int newCount = currentCount - 1;
-                   if (newCount < 0)
-                   { }
-                   else if (newCount == 0)
-                   {
-                       this.QuantityLabel.Text = newCount.ToString();
-                       this.AddToBreakfastButton.SetTitle(iOSConstants.RemoveFromMyBreakfast,UIControlState.Normal);
-                   }
-                   else
-                   {
-                       this.QuantityLabel.Text = (--currentCount).ToString();
-                   }
-               });
-
-            this.AddButtonClickObservable = AddButtonClickObservable ?? Observable.FromEventPattern(
-                  handler => this.AddButton.TouchUpInside += handler,
-                  handler => this.AddButton.TouchUpInside -= handler)
-              .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsNormalDuration)))
-              .SelectMany(x => x.Take(1))
-              .SubscribeOn(TaskPoolScheduler.Default)
-              .ObserveOn(SynchronizationContext.Current)
-              .Subscribe(onNext: (obj) => {
-
-                  //Add Button Logic
-                  int currentCount = int.Parse(this.QuantityLabel.Text);
-                  this.AddToBreakfastButton.SetTitle(iOSConstants.AddToMyBreakfast,UIControlState.Normal);
-                  this.QuantityLabel.Text = (++currentCount).ToString();
-              });
-
-            this.AddToMyBreakfastClickObservable = AddToMyBreakfastClickObservable ?? Observable.FromEventPattern(
-                 handler => this.AddToBreakfastButton.TouchUpInside += handler,
-                 handler => this.AddToBreakfastButton.TouchUpInside -= handler)
-             .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsNormalDuration)))
-             .SelectMany(x => x.Take(1))
-             .SubscribeOn(TaskPoolScheduler.Default)
-             .ObserveOn(SynchronizationContext.Current)
-             .Subscribe(onNext: (obj) => {
-
-                 int newItemQuantity = int.Parse(this.QuantityLabel.Text);
-
-                 if (newItemQuantity == 0)
-                 {
-                     ServicesProvider.BreakfastRequestBasket.RemoveItemFromBasket(this.ItemId);
-                 }
-                 else
-                 {
-                     BreakfastMenuItemFlatModel item = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == this.ItemId)?.GetCopy();
-                     item.Quantity = newItemQuantity;
-                     ServicesProvider.BreakfastRequestBasket.SetItemToBasket(item);
-                 }
-
-                 HideBottomSheetDialogView();
-
-             });
-
+            //Bind Bottom Sheet Dialog Subscriptions           
+            this.CloseButton.TouchUpInside += CloseButton_TouchUpInside;
+            this.RemoveButton.TouchUpInside += RemoveButton_TouchUpInside;
+            this.AddButton.TouchUpInside += AddButton_TouchUpInside;
+            this.AddToBreakfastButton.TouchUpInside += AddToBreakfastButton_TouchUpInside; 
 
             base.BindSubscriptions();
+        }
+
+        private void BasketButton_TouchUpInside(object sender, EventArgs e)
+        {
+            //Goto BreakfastRequestBasketiewController
+            var currentNavigationController = UIHelpers.GetCurrentNavigationController();
+            if (currentNavigationController.Title == iOSEnums.NavigationControllers.ServicesUINavigationController.ToString())
+            {
+                var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.BreakfastRequestBasketViewController.ToString());
+
+                (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
+            }
+        }
+
+        private void CloseButton_TouchUpInside(object sender, EventArgs e)
+        {
+            HideBottomSheetDialogView();
+        }
+
+        private void RemoveButton_TouchUpInside(object sender, EventArgs e)
+        {
+            //Remove Button Logic
+            int currentCount = int.Parse(this.QuantityLabel.Text);
+            int newCount = currentCount - 1;
+            if (newCount < 0)
+            { }
+            else if (newCount == 0)
+            {
+                this.QuantityLabel.Text = newCount.ToString();
+                this.AddToBreakfastButton.SetTitle(iOSConstants.RemoveFromMyBreakfast, UIControlState.Normal);
+            }
+            else
+            {
+                this.QuantityLabel.Text = (--currentCount).ToString();
+            }
+        }
+
+        private void AddButton_TouchUpInside(object sender, EventArgs e)
+        {
+            //Add Button Logic
+            int currentCount = int.Parse(this.QuantityLabel.Text);
+            this.AddToBreakfastButton.SetTitle(iOSConstants.AddToMyBreakfast, UIControlState.Normal);
+            this.QuantityLabel.Text = (++currentCount).ToString();
+        }
+
+        private void AddToBreakfastButton_TouchUpInside(object sender, EventArgs e)
+        {
+            int newItemQuantity = int.Parse(this.QuantityLabel.Text);
+
+            if (newItemQuantity == 0)
+            {
+                ServicesProvider.BreakfastRequestBasket.RemoveItemFromBasket(this.ItemId);
+            }
+            else
+            {
+                BreakfastMenuItemFlatModel item = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == this.ItemId)?.GetCopy();
+                item.Quantity = newItemQuantity;
+                ServicesProvider.BreakfastRequestBasket.SetItemToBasket(item);
+            }
+
+            HideBottomSheetDialogView();
         }
 
         private void UpdateBasketView()
@@ -355,8 +322,15 @@ namespace Hotel.iOS
                 }
             }
 
-            this.MessageSnackBar?.Dismiss();
-            this.MessageSnackBar = null;
+            this.BasketButton.TouchUpInside -= BasketButton_TouchUpInside;
+            this.CloseButton.TouchUpInside -= CloseButton_TouchUpInside;
+            this.RemoveButton.TouchUpInside -= RemoveButton_TouchUpInside;
+            this.AddButton.TouchUpInside -= AddButton_TouchUpInside;
+            this.AddToBreakfastButton.TouchUpInside -= AddToBreakfastButton_TouchUpInside;
+
+            //Cancel Get Menu 
+            this.GetMenuCTS?.Cancel(true);
+            this.GetMenuCTS = null;
 
             //Menu Version Change Listener Subscription
             if (this.FirebaseBreakfastMenuVersionReferenceObserver != null)
@@ -369,22 +343,9 @@ namespace Hotel.iOS
             this.BasketSubscription?.Dispose();
             this.BasketSubscription = null;
 
-            //Dispose GoToBasket Subscription
-            this.GoToBasketClickObservable?.Dispose();
-            this.GoToBasketClickObservable = null;
-
-            //Dispose Bottom Sheet Dialog Subscriptions
-            this.CloseButtonClickObesrvable?.Dispose();
-            this.CloseButtonClickObesrvable = null;
-
-            this.AddButtonClickObservable?.Dispose();
-            this.AddButtonClickObservable = null;
-
-            this.RemoveButtonClickObservable?.Dispose();
-            this.RemoveButtonClickObservable = null;
-
-            this.AddToMyBreakfastClickObservable?.Dispose();
-            this.AddToMyBreakfastClickObservable = null;
+            this.BasketItemsCountBadgeUILabel?.RemoveFromSuperview();
+            this.BasketItemsCountBadgeUILabel?.Dispose();
+            this.BasketItemsCountBadgeUILabel = null;
 
             HideBottomSheetDialogView();
 
@@ -419,12 +380,12 @@ namespace Hotel.iOS
             else
             {
                 //Show Snackbar!
-                this.MessageSnackBar = new TTGSnackbar(iOSConstants.CategoryItemNotAvailiable)
+                TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.CategoryItemNotAvailiable)
                 {
                     Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds/2),
                     BottomMargin = UIHelpers.GetSnackBarBottomMargin()
                 };
-                this.MessageSnackBar.Show();
+                messageSnackBar.Show();
             }            
         }
 
@@ -550,7 +511,7 @@ namespace Hotel.iOS
 
         protected override void Dispose(bool disposing)
         {
-            Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(BreakfastRequestCategoryItemsViewController));
+            //Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(BreakfastRequestCategoryItemsViewController));
             base.Dispose(disposing);
         }
     }

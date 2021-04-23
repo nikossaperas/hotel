@@ -9,10 +9,11 @@ using Hotel.iOS.Interfaces;
 using Microsoft.AppCenter.Crashes;
 using UIKit;
 using Xamarin.Essentials;
+using static Hotel.iOS.Helpers.NativeDisposer;
 
 namespace Hotel.iOS
 {
-    public partial class BreakfastRequestCategoryItemsTableViewCell : AbstractTableViewCell
+    public partial class BreakfastRequestCategoryItemsTableViewCell : AbstractTableViewCell, ISpecialDisposable
     {
         private UITapGestureRecognizer FirstItemGestureRecognizer { get; set; }
         private UITapGestureRecognizer SecondItemGestureRecognizer { get; set; }
@@ -160,6 +161,27 @@ namespace Hotel.iOS
 
             this.ClickListener = null;
             base.DisposeSubscriptions();
+        }
+
+        public void SpecialDispose()
+        {
+            FirstLabel?.Dispose();
+            FirstLabel = null;
+
+            FirstImageView?.Dispose();
+            FirstImageView = null;
+
+            FirstStackView?.Dispose();
+            FirstStackView = null;
+
+            SecondLabel?.Dispose();
+            SecondLabel = null;
+
+            SecondImageView?.Dispose();
+            SecondImageView = null;
+
+            SecondStackView.Dispose();
+            SecondStackView = null;
         }
     }
 }
