@@ -593,8 +593,8 @@ namespace Hotel.iOS
 			this.BasketSubscription = null;
 
 			this.MessageSnackBar?.Dismiss();
-			//TODO: Comment the line below on all ViewControllers, when applied
-			this.MessageSnackBar?.Dispose();
+			//Strange Bug appeared - when the Snackbar was visible and the line below existed
+            this.MessageSnackBar?.Dispose();
 			this.MessageSnackBar = null;
 
 			this.GetMenuCTS?.Dispose();
