@@ -150,7 +150,11 @@ namespace Hotel.iOS.Helpers
         }
 
         public static bool IsViewConstrollerVisible(UIViewController viewController)
-        {            
+        {
+            //TODO:Use the Reference Equals method as well but be very careful because it is used with the DialogViewController! 
+            //UIViewController currentViewController = GetCurrentViewController();
+            //ReferenceEquals(currentViewController, viewController) &&
+
            return viewController.IsViewLoaded && (viewController.View.Window != null);
         }
 

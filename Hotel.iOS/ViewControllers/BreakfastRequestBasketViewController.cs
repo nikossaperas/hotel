@@ -214,6 +214,10 @@ namespace Hotel.iOS
 					isRealTime = bool.Parse(jsonStringResult);
 
 					BeginInvokeOnMainThread(() => {
+
+						if (!UIHelpers.IsViewConstrollerVisible(this))
+							return;
+
 						HandleServiceRequestResponse(successResult, isRealTime, breakfastRequestKey, refreshMenu);
 					});
 				}
@@ -508,6 +512,8 @@ namespace Hotel.iOS
 
 					BreakfastRequestButtonStopLoading();
 
+					this.SubmitButtonRequlator.Reset(nameof(SubmitBreakfastRequestButton_TouchUpInside));
+
 					break;
 				case Enums.BasicServiceRequestsStatus.Keep:
 
@@ -543,6 +549,9 @@ namespace Hotel.iOS
 					break;
 				case Enums.BasicServiceRequestsStatus.Declined:
 					//The stuff denied the request
+					BreakfastRequestButtonStopLoading();
+
+					this.SubmitButtonRequlator.Reset(nameof(SubmitBreakfastRequestButton_TouchUpInside));
 					break;
 			}
 
@@ -563,6 +572,8 @@ namespace Hotel.iOS
 
 		public override void DisposeSubscriptions()
 		{
+			//this.BreakfastRequest = null;
+
 			//Dispose all click subscriptions on all cells!
 			var totalRows = this.BreakfastRequestBasketTableView.NumberOfRowsInSection(0);
 			for (int i = 0; i < totalRows; i++)
@@ -583,7 +594,7 @@ namespace Hotel.iOS
 
 			this.MessageSnackBar?.Dismiss();
 			//TODO: Comment the line below on all ViewControllers, when applied
-			//this.MessageSnackBar?.Dispose();
+			this.MessageSnackBar?.Dispose();
 			this.MessageSnackBar = null;
 
 			this.GetMenuCTS?.Dispose();
@@ -611,13 +622,13 @@ namespace Hotel.iOS
 
 		public void DisposeServiceRequestSubscriptions()
 		{
-			this.ServiceRequestSubject?.Dispose();
-			this.ServiceRequestSubject = null;
-
-			this.ServiceRequestObservable = null;
-
 			this.ServiceRequestSubscription?.Dispose();
 			this.ServiceRequestSubscription = null;
+						
+			this.ServiceRequestSubject?.Dispose();
+			this.ServiceRequestSubject = null;
+						
+			this.ServiceRequestObservable = null;			
 		}
 
 		public void DisposeFirebaseSubscriptions()
