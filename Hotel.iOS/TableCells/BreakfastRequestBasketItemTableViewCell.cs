@@ -37,6 +37,17 @@ namespace Hotel.iOS
             this.ItemQuantityLabel.Text = $"{item.Quantity} x";
             this.ItemTitleLabel.Text = item.Title;
 
+            if(!item.IsAvailable)
+            {
+                this.ItemTitleLabel.TextColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(190f, 204f, 219f));
+                this.ItemRemoveButton.SetTitle("Remove (Unavailable)", UIControlState.Normal);
+            }
+            else
+            {
+                this.ItemTitleLabel.TextColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(27f, 49f, 71f));
+                this.ItemRemoveButton.SetTitle("Remove", UIControlState.Normal);
+            }
+
             this.ItemRemoveButton.Tag = ServicesProvider.BreakfastRequestBasket.GetBasketItems().IndexOf(item);
 
             SetImage(item.Image, item.Id, item.IsAvailable);
@@ -54,8 +65,7 @@ namespace Hotel.iOS
 
                     if (!isAvailable)
                     {
-                        //TODO:Make the image GrayScale
-                        //getImageTask.Transform(new GrayscaleTransformation());
+                        //TODO:Make the image GrayScale                        
                     }
 
                     UIImage uiImageOne = await getImageTask.AsUIImageAsync();

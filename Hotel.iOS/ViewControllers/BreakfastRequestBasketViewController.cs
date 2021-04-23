@@ -77,10 +77,15 @@ namespace Hotel.iOS
 
 		private void InitFlow()
 		{
-			this.BreakfastRequestBasketTableViewLoadingActivityIndicator.Hidden = false;
-			this.BreakfastRequestBasketTableViewLoadingActivityIndicator.StartAnimating();
+			if (ServicesProvider.BreakfastRequestBasket.GetBasketCount() == 0)
+			{
+				(UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
+				return;
+			}
 
-			this.SubmitBreakfastRequestActivityIndicator.Hidden = true;
+			BreakfastRequestTableViewStartLoading();
+
+			BreakfastRequestButtonStopLoading();
 
 			//Make an async call to get the breakfast menu model from the server
 			Task.Run(async () => {
@@ -105,8 +110,7 @@ namespace Hotel.iOS
 
 		public void HandleBreakfstMenuModel(BreakfastMenu menu, string message)
         {
-			this.BreakfastRequestBasketTableViewLoadingActivityIndicator.StopAnimating();
-			this.BreakfastRequestBasketTableViewLoadingActivityIndicator.Hidden = true;
+			BreakfastRequestTableViewStopLoading();
 
 			if (menu != null)
 			{
@@ -118,6 +122,8 @@ namespace Hotel.iOS
 			}
 			else
 			{
+				this.SubmitButtonRequlator.GetAndSet(nameof(SubmitBreakfastRequestButton_TouchUpInside));
+
 				//Show Snackbar!
 				this.MessageSnackBar = new TTGSnackbar(string.IsNullOrEmpty(message)?iOSConstants.GeneralErrorMessage:message)
 				{
@@ -304,6 +310,18 @@ namespace Hotel.iOS
 			this.SubmitBreakfastRequestActivityIndicator.StartAnimating();
 		}
 
+		private void BreakfastRequestTableViewStartLoading()
+        {
+			this.BreakfastRequestBasketTableViewLoadingActivityIndicator.Hidden = false;
+			this.BreakfastRequestBasketTableViewLoadingActivityIndicator.StartAnimating();
+		}
+
+		private void BreakfastRequestTableViewStopLoading()
+		{
+			this.BreakfastRequestBasketTableViewLoadingActivityIndicator.Hidden = true;
+			this.BreakfastRequestBasketTableViewLoadingActivityIndicator.StopAnimating();
+		}
+
 		private void CreateServiceRequestSubscription()
         {
 			DisposeServiceRequestSubscriptions();
@@ -413,6 +431,9 @@ namespace Hotel.iOS
 					{
 						DisposeFirebaseSubscriptions();
 						DisposeServiceRequestSubscriptions();
+
+						ServicesProvider.BreakfastRequestBasket.ClearBasket();
+						ServicesProvider.BreakfastRequestBasket.CompleteBreakfastRequest();
 
 						var message = "Hotel stuff Accepted your request!";
 
@@ -755,9 +776,13 @@ namespace Hotel.iOS
 
 				if (tableCell is BreakfastRequestBasketItemTableViewCell breakfastRequestBasketItemTableViewCell)
 				{
-					breakfastRequestBasketItemTableViewCell.MakeLayout();
-					breakfastRequestBasketItemTableViewCell.UpdateContent(ServicesProvider.BreakfastRequestBasket.GetBasketItems().ElementAtOrDefault(indexPath.Row));					
-					breakfastRequestBasketItemTableViewCell.BindSubscriptions();
+					BreakfastMenuItemFlatModel basketItem = ServicesProvider.BreakfastRequestBasket.GetBasketItems().ElementAtOrDefault(indexPath.Row)?.GetCopy();
+					if (basketItem != null)
+                    {
+						breakfastRequestBasketItemTableViewCell.MakeLayout();
+						breakfastRequestBasketItemTableViewCell.UpdateContent(basketItem);
+						breakfastRequestBasketItemTableViewCell.BindSubscriptions();
+					}						
 				}
 
 				return tableCell;

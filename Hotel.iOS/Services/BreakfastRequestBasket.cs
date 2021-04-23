@@ -21,6 +21,8 @@ namespace Hotel.iOS.Services
         bool IsValidMenu(string version);
         List<BreakfastMenuItemFlatModel> GetBreakfastMenu();
         string GetBreakfastMenuVersion();
+        void CompleteBreakfastRequest();
+        bool IsBreakfastRequestCompleted { get; set; }
     }
 
     public class BreakfastRequestBasket : IBreakfastRequestBasket
@@ -34,6 +36,8 @@ namespace Hotel.iOS.Services
         private Subject<bool> basketSubject;
 
         private IObservable<bool> basketObservable;
+
+        public bool IsBreakfastRequestCompleted { get; set; }
 
         public BreakfastRequestBasket()
         {
@@ -114,6 +118,12 @@ namespace Hotel.iOS.Services
         public void ClearBasket()
         {
             this.Basket.Clear();
+            this.IsBreakfastRequestCompleted = false;
+        }
+
+        public void CompleteBreakfastRequest()
+        {
+            this.IsBreakfastRequestCompleted = true;
         }
 
         public string GetBreakfastMenuVersion()

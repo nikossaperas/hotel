@@ -100,8 +100,12 @@ namespace Hotel.iOS
         private void InitFlow()
         {
             BreakfastMenuItemFlatModel category = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == this.CategoryId && i.IsCategory);
-            if (category == null)
+            
+            if (category == null || ServicesProvider.BreakfastRequestBasket.IsBreakfastRequestCompleted)
+            {               
+                (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
                 return;
+            }
 
             this.BreakfastRequestCategoryItemsUITableView.Source = new BreakfastCategoryItemsTableViewSource(ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().Where(i=>i.CategoryId == category.Id).Select(i=>i.GetCopy()).ToList(), ServicesProvider.BreakfastRequestBasket.GetBreakfastMenuVersion());
 

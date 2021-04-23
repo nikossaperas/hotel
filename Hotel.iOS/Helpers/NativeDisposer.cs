@@ -19,15 +19,14 @@ namespace Hotel.iOS.Helpers
 
                 if (enableLogging)
                 {
-                    viewDescription = view.Description;
+                    //viewDescription = view.Description;
                     //SystemLog.Debug("Destroying " + viewDescription);
                 }
 
                 var disposeView = true;
                 var disconnectFromSuperView = true;
                 var disposeSubviews = true;
-                var removeGestureRecognizers = false; // WARNING: enable at your own risk, may causes crashes
-                var removeConstraints = true;
+                var removeGestureRecognizers = false; // WARNING: enable at your own risk, may causes crashes                
                 var removeLayerAnimations = true;
                 var associatedViewsToDispose = new List<UIView>();
                 var otherDisposables = new List<IDisposable>();
@@ -186,7 +185,7 @@ namespace Hotel.iOS.Helpers
                 }
 
             }
-            catch (Exception error)
+            catch (Exception)
             {
                 //SystemLog.Exception(error);
             }
