@@ -51,12 +51,15 @@ namespace Hotel.iOS
 
         private void SetImageOne(string imageName, string id, bool isAvailable)
         {
+            int widthPixelsSize = UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageWidth());
+            int heightPixelsSize = UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageHeight());
+
             Task.Run(async () =>
             {
                 try
                 {
                     FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
-                     .LoadUrl(Urls.GetBreakfastImageUrl(imageName, UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageWidth()), UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageHeight())))
+                     .LoadUrl(Urls.GetBreakfastImageUrl(imageName, widthPixelsSize, heightPixelsSize))
                      .Retry(Constants.ImageRetryAttempts);
 
                     if (!isAvailable)
@@ -84,12 +87,15 @@ namespace Hotel.iOS
 
         private void SetImageTwo(string imageName, string id, bool isAvailable)
         {
+            int widthPixelsSize = UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageWidth());
+            int heightPixelsSize = UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageHeight());
+
             Task.Run(async () =>
             {
                 try
                 {
                     FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
-                         .LoadUrl(Urls.GetBreakfastImageUrl(imageName, UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageWidth()), UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageHeight())))
+                         .LoadUrl(Urls.GetBreakfastImageUrl(imageName, widthPixelsSize, heightPixelsSize))
                          .Retry(Constants.ImageRetryAttempts);
 
                     if (!isAvailable)

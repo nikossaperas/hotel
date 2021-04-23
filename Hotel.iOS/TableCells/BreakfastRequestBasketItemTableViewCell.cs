@@ -3,6 +3,7 @@ using System.Linq;
 using System.Reactive.Linq;
 using System.Threading.Tasks;
 using FFImageLoading;
+using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
 using Hotel.iOS.Helpers;
@@ -55,13 +56,16 @@ namespace Hotel.iOS
 
         private void SetImage(string imageName, string id, bool isAvailable)
         {
+            int widthPixelsSize = UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageWidth());
+            int heightPixelsSize = UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageHeight());
+
             Task.Run(async () =>
             {
                 try
                 {
                     FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
-                     .LoadUrl(Urls.GetBreakfastImageUrl(imageName, UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageWidth()), UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageHeight())))
-                     .Retry(3);
+                     .LoadUrl(Urls.GetBreakfastImageUrl(imageName, widthPixelsSize, heightPixelsSize))
+                     .Retry(Constants.ImageRetryAttempts);
 
                     if (!isAvailable)
                     {
