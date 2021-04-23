@@ -26,16 +26,13 @@ namespace Hotel.iOS
 {
 	public partial class BreakfastRequestBasketViewController : AbstractViewController, INotesViewCotroller
 	{
-		private CancellationTokenSource GetMenuCTS { get; set; }
-		private TTGSnackbar MessageSnackBar { get; set; }
+		private CancellationTokenSource GetMenuCTS { get; set; }		
 		private IDisposable BasketSubscription { get; set; }
 		private BreakfastRequest BreakfastRequest { get; set; }
 		private NotesViewController NotesViewController { get; set; }
 		private ClickRegulator SubmitButtonRequlator {get;set;}
 		private int BreakfastRequestNoPartnerResponseEllapsedTime = default(int);
-
 		private CustomAlertViewController BreakfastRequestDialog { get; set; }
-
 		private DatabaseReference FirebaseStatusDatabaseReference { get; set; }
 		public Subject<BreakfastRequest> ServiceRequestSubject { get; set; }
 		private IObservable<BreakfastRequest> ServiceRequestObservable { get; set; }
@@ -124,13 +121,13 @@ namespace Hotel.iOS
 			{
 				this.SubmitButtonRequlator.GetAndSet(nameof(SubmitBreakfastRequestButton_TouchUpInside));
 
-				//Show Snackbar!
-				this.MessageSnackBar = new TTGSnackbar(string.IsNullOrEmpty(message)?iOSConstants.GeneralErrorMessage:message)
+                //Show Snackbar!
+                TTGSnackbar messageSnackBar = new TTGSnackbar(string.IsNullOrEmpty(message)?iOSConstants.GeneralErrorMessage:message)
 				{
 					Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds),
 					BottomMargin = UIHelpers.GetSnackBarBottomMargin()
 				};
-				this.MessageSnackBar.Show();
+				messageSnackBar.Show();
 			}
 		}
 
@@ -236,12 +233,12 @@ namespace Hotel.iOS
 				this.BreakfastRequestNoPartnerResponseEllapsedTime = default(int);
 				this.SubmitButtonRequlator?.Reset(nameof(SubmitBreakfastRequestButton_TouchUpInside));
 
-				this.MessageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
+                TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
 				{
 					Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds),
 					BottomMargin = UIHelpers.GetSnackBarBottomMargin()
 				};
-				this.MessageSnackBar.Show();
+				messageSnackBar.Show();
 			}
 			else
 			{
@@ -291,12 +288,12 @@ namespace Hotel.iOS
 
 						InitFlow();
 
-						this.MessageSnackBar = new TTGSnackbar(iOSConstants.BreakfastSubmitReviewBasket)
+						TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.BreakfastSubmitReviewBasket)
 						{
 							Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds),
 							BottomMargin = UIHelpers.GetSnackBarBottomMargin()
 						};
-						this.MessageSnackBar.Show();
+						messageSnackBar.Show();
 					}
 				}
 			}
@@ -572,7 +569,7 @@ namespace Hotel.iOS
 
 		public override void DisposeSubscriptions()
 		{
-			//this.BreakfastRequest = null;
+			this.BreakfastRequest = null;
 
 			//Dispose all click subscriptions on all cells!
 			var totalRows = this.BreakfastRequestBasketTableView.NumberOfRowsInSection(0);
@@ -590,12 +587,7 @@ namespace Hotel.iOS
 			}
 
 			this.BasketSubscription?.Dispose();
-			this.BasketSubscription = null;
-
-			this.MessageSnackBar?.Dismiss();
-			//Strange Bug appeared - when the Snackbar was visible and the line below existed
-            this.MessageSnackBar?.Dispose();
-			this.MessageSnackBar = null;
+			this.BasketSubscription = null;			
 
 			this.GetMenuCTS?.Dispose();
 			this.GetMenuCTS = null;
