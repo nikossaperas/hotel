@@ -448,6 +448,7 @@ namespace Hotel.iOS
 							this.BreakfastRequestDialog?.DismissViewController(false, null);
 							this.BreakfastRequestDialog = CustomAlertViewController.Create();
 							this.BreakfastRequestDialog.Show(message, "OK!", string.Empty, "requested_service_accepted", new BreakfastRequestAlertDialogClickListener(this, response.Status), true);
+							this.BreakfastRequestDialog.SetAnimationAndPlay("requested_service_accepted");
 						}
 					}
 					else if (response.Status == Enums.BasicServiceRequestsStatus.Received)
@@ -476,6 +477,7 @@ namespace Hotel.iOS
 							this.BreakfastRequestDialog?.DismissViewController(false, null);
 							this.BreakfastRequestDialog = CustomAlertViewController.Create();
 							this.BreakfastRequestDialog.Show(message, "OK", string.Empty, "requested_service_declined", new BreakfastRequestAlertDialogClickListener(this, response.Status), true);
+							this.BreakfastRequestDialog.SetAnimationAndPlay("requested_service_declined");
 						}
 					}
 				});

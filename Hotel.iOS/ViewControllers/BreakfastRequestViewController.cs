@@ -66,11 +66,17 @@ namespace Hotel.iOS
             this.NavigationController.NavigationBar.Hidden = false;
            
             BindSubscriptions();
-            InitBreakfastRequestFlow();
+            InitFlow();
         }
 
-        private void InitBreakfastRequestFlow()
+        private void InitFlow()
         {
+            if (ServicesProvider.BreakfastRequestBasket.IsBreakfastRequestCompleted)
+            {
+                (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
+                return;
+            }
+
             //Check the Breakfast Basket if there is a menu withinit
             //if yes create a source from this menu
             List<BreakfastMenuItemFlatModel> basketBreakfastMenu = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu();
@@ -296,7 +302,7 @@ namespace Hotel.iOS
         public override void Activated()
         {
             BindSubscriptions();
-            InitBreakfastRequestFlow();
+            InitFlow();
 
             base.Activated();
         }

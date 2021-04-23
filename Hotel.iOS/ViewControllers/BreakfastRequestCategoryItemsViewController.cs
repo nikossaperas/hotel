@@ -438,7 +438,7 @@ namespace Hotel.iOS
             this.ItemTitleLabel.Text = item.Title;
 
             //Set the image
-            ImageService.Instance.LoadUrl(Urls.GetBreakfastImageUrl(item.Image, UIHelpers.GetPixelsFromPoints((int)this.ItemImageView.Frame.Size.Width), UIHelpers.GetPixelsFromPoints((int)this.ItemImageView.Frame.Size.Width)))
+            ImageService.Instance.LoadUrl(Urls.GetBreakfastImageUrl(item.Image, UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageWidth()), UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageHeight())))
                .Retry(Constants.ImageRetryAttempts)
                .FadeAnimation(true)
                .Into(this.ItemImageView);
