@@ -48,7 +48,7 @@ namespace Hotel.iOS
                 this.ItemRemoveButton.SetTitle("Remove", UIControlState.Normal);
             }
 
-            this.ItemRemoveButton.Tag = ServicesProvider.BreakfastRequestBasket.GetBasketItems().IndexOf(item);
+            this.ItemRemoveButton.Tag = ServicesProvider.BreakfastRequestBasket.GetBasketItems().FindIndex(i => i.Id == item.Id);
 
             SetImage(item.Image, item.Id, item.IsAvailable);
         }
@@ -60,7 +60,7 @@ namespace Hotel.iOS
                 try
                 {
                     FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
-                     .LoadUrl(Urls.GetBreakfastImageUrl(imageName))
+                     .LoadUrl(Urls.GetBreakfastImageUrl(imageName, UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageWidth()), UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageHeight())))
                      .Retry(3);
 
                     if (!isAvailable)

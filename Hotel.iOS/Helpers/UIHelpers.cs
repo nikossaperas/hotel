@@ -59,6 +59,16 @@ namespace Hotel.iOS.Helpers
             return (float)(2.0 / 3.0) * width;
         }
 
+        public static int GetBreakfastImageWidth()
+        {
+            return 88;
+        }
+
+        public static int GetBreakfastImageHeight()
+        {
+            return 88;
+        }
+
         public static float GetScreenWidth()
         {
             var appDelegate = UIApplication.SharedApplication.Delegate as AppDelegate;

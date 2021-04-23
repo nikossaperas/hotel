@@ -488,7 +488,8 @@ namespace Hotel.iOS
 			switch (action)
 			{
 				case Enums.BasicServiceRequestsStatus.Accepted:
-					{						
+					{
+						InitFlow();
 						break;
 					}
 				case Enums.BasicServiceRequestsStatus.UserCanceled:
