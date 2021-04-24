@@ -572,17 +572,20 @@ namespace Hotel.iOS
 			this.BreakfastRequest = null;
 
 			//Dispose all click subscriptions on all cells!
-			var totalRows = this.BreakfastRequestBasketTableView.NumberOfRowsInSection(0);
-			for (int i = 0; i < totalRows; i++)
-			{
-				try
+			for(int s=0;s<this.BreakfastRequestBasketTableView.NumberOfSections(); s++)
+            {
+				var totalRows = this.BreakfastRequestBasketTableView.NumberOfRowsInSection(s);
+				for (int i = 0; i < totalRows; i++)
 				{
-					IDisposableTableCell disposableTableCell = this.BreakfastRequestBasketTableView.CellAt(NSIndexPath.FromRowSection(i, 0)) as IDisposableTableCell;
-					disposableTableCell?.DisposeSubscriptions();					
-				}
-				catch (Exception ex)
-				{
-					Crashes.TrackError(ex);
+					try
+					{
+						IDisposableTableCell disposableTableCell = this.BreakfastRequestBasketTableView.CellAt(NSIndexPath.FromRowSection(i, 0)) as IDisposableTableCell;
+						disposableTableCell?.DisposeSubscriptions();
+					}
+					catch (Exception ex)
+					{
+						Crashes.TrackError(ex);
+					}
 				}
 			}
 
@@ -672,19 +675,21 @@ namespace Hotel.iOS
 
 					Task.Run(async () =>
 					{
-						var firebaseUserToken = token;
-						var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+						if (this.BreakfastRequest?.Key != null && this.BreakfastRequest.Status == Enums.BasicServiceRequestsStatus.Received)
+						{
+							var firebaseUserToken = token;
+							var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
 
-						var headers = new Dictionary<string, string>();
-						headers.Add("ServerAPIToken", serverAPIToken);
-						headers.Add("FirebaseUserToken", firebaseUserToken);
+							var headers = new Dictionary<string, string>();
+							headers.Add("ServerAPIToken", serverAPIToken);
+							headers.Add("FirebaseUserToken", firebaseUserToken);
 
-						string updateMealRequestStatusURL = Urls.GetBreakfastRequestStatusUpdateUrl(this.BreakfastRequest.Key, ((int)newStatus).ToString(), "NaN");
+							string updateMealRequestStatusURL = Urls.GetBreakfastRequestStatusUpdateUrl(this.BreakfastRequest.Key, ((int)newStatus).ToString(), "NaN");
 
-						await iOSUtils.GetJson(updateMealRequestStatusURL, CancellationToken.None, headers);
+							await iOSUtils.GetJson(updateMealRequestStatusURL, CancellationToken.None, headers);
+						}						
 					});
 				}));
-
 			}
 			catch (Exception ex)
 			{

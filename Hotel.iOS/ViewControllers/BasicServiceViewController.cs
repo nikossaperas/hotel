@@ -529,37 +529,37 @@ namespace Hotel.iOS.ViewControllers
 
         private void CancelCurrentServiceRequest()
         {
-            if (this.BasicServiceRequest?.Key == null || this.BasicServiceRequest.Status != Enums.BasicServiceRequestsStatus.Received)
-                return;
-
-            UpdateBasicServiceRequestStatus(Enums.BasicServiceRequestsStatus.UserCanceled);
+            if (this.BasicServiceRequest?.Key != null && this.BasicServiceRequest.Status == Enums.BasicServiceRequestsStatus.Received)
+            {
+                UpdateBasicServiceRequestStatus(Enums.BasicServiceRequestsStatus.UserCanceled);
+            }            
         }
 
         private void CancelBasicServiceRequestOnBackground()
         {
             try
             {
-                if (this.BasicServiceRequest?.Key == null || this.BasicServiceRequest.Status != Enums.BasicServiceRequestsStatus.Received)
-                    return;
-
                 Task.Run(async () =>
                 {
-                    var iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelMealServiceRequest", ExpirationHandler);
+                    if (this.BasicServiceRequest?.Key != null && this.BasicServiceRequest.Status == Enums.BasicServiceRequestsStatus.Received)
+                    {
+                        var iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelMealServiceRequest", ExpirationHandler);
 
-                    string firebaseUserToken = string.Empty;
-                    ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler((token, error) => { firebaseUserToken = token; }));
+                        string firebaseUserToken = string.Empty;
+                        ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler((token, error) => { firebaseUserToken = token; }));
 
-                    var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+                        var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
 
-                    var headers = new Dictionary<string, string>();
-                    headers.Add("ServerAPIToken", serverAPIToken);
-                    headers.Add("FirebaseUserToken", firebaseUserToken);
+                        var headers = new Dictionary<string, string>();
+                        headers.Add("ServerAPIToken", serverAPIToken);
+                        headers.Add("FirebaseUserToken", firebaseUserToken);
 
-                    string updateMealRequestStatusURL = Urls.GetBasicServiceStatusUpdateUrl(Utils.GetServiceType(this.ServiceRequestCollectionName), this.BasicServiceRequest.Key, ((int)Enums.BasicServiceRequestsStatus.UserCanceled).ToString(), "NaN");
+                        string updateMealRequestStatusURL = Urls.GetBasicServiceStatusUpdateUrl(Utils.GetServiceType(this.ServiceRequestCollectionName), this.BasicServiceRequest.Key, ((int)Enums.BasicServiceRequestsStatus.UserCanceled).ToString(), "NaN");
 
-                    await iOSUtils.GetJson(updateMealRequestStatusURL, CancellationToken.None, headers);
+                        await iOSUtils.GetJson(updateMealRequestStatusURL, CancellationToken.None, headers);
 
-                    UIApplication.SharedApplication.EndBackgroundTask(iOSTaskId);
+                        UIApplication.SharedApplication.EndBackgroundTask(iOSTaskId);
+                    }                   
                 });
             }
             catch (Exception ex)
