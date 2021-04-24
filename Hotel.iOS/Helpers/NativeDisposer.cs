@@ -214,7 +214,7 @@ namespace Hotel.iOS.Helpers
                 return true;
 
             if (view.Handle == IntPtr.Zero)
-                return true; ;
+                return true;
 
             return false;
         }
