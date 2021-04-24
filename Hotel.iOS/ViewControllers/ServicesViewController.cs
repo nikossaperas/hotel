@@ -3,38 +3,25 @@ using Hotel.iOS.Helpers;
 using Microsoft.AppCenter.Crashes;
 using System;
 using System.Linq;
-using System.Reactive.Concurrency;
-using System.Reactive.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using UIKit;
 using Xamarin.Essentials;
 using Framework.Common;
+using Framework.Helpers;
 
 namespace Hotel.iOS
 {
     public partial class ServicesViewController : AbstractViewController
     {
-        private IDisposable _goToTransferRequestClickObservable;
-        private IDisposable _goToMealRequestClickObservable;
-        private IDisposable _goToDoNotDisturbClickObservable;
-        private IDisposable _goToEarlyCheckInClickObservable;
-        private IDisposable _goToLateCheckOutClickObservable;
-                
-        private IDisposable _goToAmenitiesRequestClickObservable;
-        private IDisposable _goToBreakfastRequestClickObservable;
-        private IDisposable _goToCoctailInBedClickObservable;
-        private IDisposable _goToACOnDemandClickObservable;
-        private IDisposable _goToSunbedRequestClickObservable;
-        private IDisposable _goToHotelShopClickObservable;
-        private IDisposable _goToBaggageRequestClickObservable;
-
         private bool _requestedLocationPermissions;
         private CancellationTokenSource _servicesCts;
         private CLLocationManager _CCLocationManager;
+        private ClickRegulator ClickButtonRequlator { get; set; }
 
         public ServicesViewController(IntPtr handle) : base(handle)
         {
+
         }
 
         public override void ViewDidLoad()
@@ -91,179 +78,15 @@ namespace Hotel.iOS
 
         public override void BindSubscriptions()
         {
-            this._goToTransferRequestClickObservable = this._goToTransferRequestClickObservable ?? Observable.FromEventPattern(
-                   handler => this.TransferRequestUIButton.TouchUpInside += handler,
-                   handler => this.TransferRequestUIButton.TouchUpInside -= handler)
-               .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-               .SelectMany(x => x.Take(1))
-               .Select(x => Observable.FromAsync(async () =>
-               {
-                   //Once a user has granted (or denied) permissions by responding to the original permission request dialog,
-                   //the only way that the permissions can be changed is by the user themselves using the device settings app.
-                   await CheckLocationPermissions();
-               }))
-               .Concat()
-               .SubscribeOn(TaskPoolScheduler.Default)
-               .ObserveOn(SynchronizationContext.Current)
-               .Subscribe();
-
-            this._goToMealRequestClickObservable = this._goToMealRequestClickObservable ?? Observable.FromEventPattern(
-                   handler => this.MealRequestUIButton.TouchUpInside += handler,
-                   handler => this.MealRequestUIButton.TouchUpInside -= handler)
-               .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-               .SelectMany(x => x.Take(1))
-               .SubscribeOn(TaskPoolScheduler.Default)
-               .ObserveOn(SynchronizationContext.Current)
-               .Subscribe(onNext: (obj) =>
-               {
-                   ServicesProvider.MealRequestBasket.ClearBasket();
-                   GoToViewController(iOSEnums.Controllers.MealRequestViewController);
-               });
-
-
-            this._goToDoNotDisturbClickObservable = this._goToDoNotDisturbClickObservable ?? Observable.FromEventPattern(
-                 handler => this.DoNotDisturbUIButton.TouchUpInside += handler,
-                 handler => this.DoNotDisturbUIButton.TouchUpInside -= handler)
-             .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-             .SelectMany(x => x.Take(1))
-             .SubscribeOn(TaskPoolScheduler.Default)
-             .ObserveOn(SynchronizationContext.Current)
-             .Subscribe(onNext: (obj) =>
-             {
-                 GoToViewController(iOSEnums.Controllers.DoNotDisturbViewController);
-             });
-
-            this._goToAmenitiesRequestClickObservable = this._goToAmenitiesRequestClickObservable ?? Observable.FromEventPattern(
-                handler => this.AmenitiesRequestUIButton.TouchUpInside += handler,
-                handler => this.AmenitiesRequestUIButton.TouchUpInside -= handler)
-            .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-            .SelectMany(x => x.Take(1))
-            .SubscribeOn(TaskPoolScheduler.Default)
-            .ObserveOn(SynchronizationContext.Current)
-            .Subscribe(onNext: (obj) =>
-            {
-                GoToViewController(iOSEnums.Controllers.AmenitiesRequestViewController);
-            });
-
-            this._goToEarlyCheckInClickObservable = this._goToEarlyCheckInClickObservable ?? Observable.FromEventPattern(
-               handler => this.EarlyCheckInUIButton.TouchUpInside += handler,
-               handler => this.EarlyCheckInUIButton.TouchUpInside -= handler)
-           .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-           .SelectMany(x => x.Take(1))
-           .SubscribeOn(TaskPoolScheduler.Default)
-           .ObserveOn(SynchronizationContext.Current)
-           .Subscribe(onNext: (obj) =>
-           {
-
-               if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
-                   return;
-
-               var servicesUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(c => c.Title == iOSEnums.NavigationControllers.ServicesUINavigationController.ToString());
-               var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.EarlyCheckInLateCheckOutViewController.ToString());
-               if (targetViewController is EarlyCheckInLateCheckOutViewController earlyCheckInLateCheckOutViewController)
-               {
-                   earlyCheckInLateCheckOutViewController.SelectedService = Enums.HotelServices.EarlyCheckIn;
-                   (servicesUiNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
-               }
-           });
-
-
-            this._goToLateCheckOutClickObservable = this._goToLateCheckOutClickObservable ?? Observable.FromEventPattern(
-               handler => this.LateCheckOutUIButton.TouchUpInside += handler,
-               handler => this.LateCheckOutUIButton.TouchUpInside -= handler)
-           .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-           .SelectMany(x => x.Take(1))
-           .SubscribeOn(TaskPoolScheduler.Default)
-           .ObserveOn(SynchronizationContext.Current)
-           .Subscribe(onNext: (obj) =>
-           {
-
-               if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
-                   return;
-
-               var servicesUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(c => c.Title == iOSEnums.NavigationControllers.ServicesUINavigationController.ToString());
-               var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.EarlyCheckInLateCheckOutViewController.ToString());
-               if (targetViewController is EarlyCheckInLateCheckOutViewController earlyCheckInLateCheckOutViewController)
-               {
-                   earlyCheckInLateCheckOutViewController.SelectedService = Enums.HotelServices.LateCheckOut;
-                   (servicesUiNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
-               }
-           });
-
-
-            this._goToBreakfastRequestClickObservable = this._goToBreakfastRequestClickObservable ?? Observable.FromEventPattern(
-               handler => this.BreakfastInBedUIButton.TouchUpInside += handler,
-               handler => this.BreakfastInBedUIButton.TouchUpInside -= handler)
-           .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-           .SelectMany(x => x.Take(1))
-           .SubscribeOn(TaskPoolScheduler.Default)
-           .ObserveOn(SynchronizationContext.Current)
-           .Subscribe(onNext: (obj) =>
-           {
-               ServicesProvider.BreakfastRequestBasket.ClearBasket();
-               GoToViewController(iOSEnums.Controllers.BreakfastRequestViewController);
-           });
-
-            this._goToCoctailInBedClickObservable = this._goToCoctailInBedClickObservable ?? Observable.FromEventPattern(
-              handler => this.CoctailUIButton.TouchUpInside += handler,
-              handler => this.CoctailUIButton.TouchUpInside -= handler)
-          .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-          .SelectMany(x => x.Take(1))
-          .SubscribeOn(TaskPoolScheduler.Default)
-          .ObserveOn(SynchronizationContext.Current)
-          .Subscribe(onNext: (obj) =>
-          {
-              //GoToViewController(iOSEnums.Controllers.BreakfastInBedViewController);
-          });
-
-            this._goToACOnDemandClickObservable = this._goToACOnDemandClickObservable ?? Observable.FromEventPattern(
-            handler => this.ACOnDemandUIButton.TouchUpInside += handler,
-            handler => this.ACOnDemandUIButton.TouchUpInside -= handler)
-        .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-        .SelectMany(x => x.Take(1))
-        .SubscribeOn(TaskPoolScheduler.Default)
-        .ObserveOn(SynchronizationContext.Current)
-        .Subscribe(onNext: (obj) =>
-        {
-            //GoToViewController(iOSEnums.Controllers.BreakfastInBedViewController);
-        });
-
-
-        this._goToSunbedRequestClickObservable = this._goToSunbedRequestClickObservable ?? Observable.FromEventPattern(
-              handler => this.SunbedRequestUIButton.TouchUpInside += handler,
-              handler => this.SunbedRequestUIButton.TouchUpInside -= handler)
-           .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-           .SelectMany(x => x.Take(1))
-           .SubscribeOn(TaskPoolScheduler.Default)
-           .ObserveOn(SynchronizationContext.Current)
-           .Subscribe(onNext: (obj) =>
-           {
-               //GoToViewController(iOSEnums.Controllers.BreakfastInBedViewController);
-         });
-
-            this._goToHotelShopClickObservable = this._goToHotelShopClickObservable ?? Observable.FromEventPattern(
-                          handler => this.HotelShopUIBotton.TouchUpInside += handler,
-                          handler => this.HotelShopUIBotton.TouchUpInside -= handler)
-                       .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-                       .SelectMany(x => x.Take(1))
-                       .SubscribeOn(TaskPoolScheduler.Default)
-                       .ObserveOn(SynchronizationContext.Current)
-                       .Subscribe(onNext: (obj) =>
-                       {
-                           //GoToViewController(iOSEnums.Controllers.BreakfastInBedViewController);
-                       });
-
-            this._goToBaggageRequestClickObservable = this._goToBaggageRequestClickObservable ?? Observable.FromEventPattern(
-                          handler => this.BaggageRequestUIButton.TouchUpInside += handler,
-                          handler => this.BaggageRequestUIButton.TouchUpInside -= handler)
-                       .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-                       .SelectMany(x => x.Take(1))
-                       .SubscribeOn(TaskPoolScheduler.Default)
-                       .ObserveOn(SynchronizationContext.Current)
-                       .Subscribe(onNext: (obj) =>
-                       {
-                           GoToViewController(iOSEnums.Controllers.BaggageRequestViewController);
-                       });
+            this.ClickButtonRequlator = new ClickRegulator();
+            this.TransferRequestUIButton.TouchUpInside += TransferRequestUIButton_TouchUpInside;
+            this.MealRequestUIButton.TouchUpInside += MealRequestUIButton_TouchUpInside;
+            this.DoNotDisturbUIButton.TouchUpInside += DoNotDisturbUIButton_TouchUpInside;
+            this.AmenitiesRequestUIButton.TouchUpInside += AmenitiesRequestUIButton_TouchUpInside;
+            this.EarlyCheckInUIButton.TouchUpInside += EarlyCheckInUIButton_TouchUpInside;
+            this.LateCheckOutUIButton.TouchUpInside += LateCheckOutUIButton_TouchUpInside;
+            this.BreakfastInBedUIButton.TouchUpInside += BreakfastInBedUIButton_TouchUpInside;
+            this.BaggageRequestUIButton.TouchUpInside += BaggageRequestUIButton_TouchUpInside;
 
             if (_CCLocationManager == null)
             {
@@ -274,35 +97,106 @@ namespace Hotel.iOS
             base.BindSubscriptions();
         }
 
+        private void MealRequestUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+            if (this.ClickButtonRequlator.GetAndSet(nameof(ServicesViewController)))
+                return;
+
+            ServicesProvider.MealRequestBasket.ClearBasket();
+            GoToViewController(iOSEnums.Controllers.MealRequestViewController);
+        }
+
+        private void DoNotDisturbUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+            if (this.ClickButtonRequlator.GetAndSet(nameof(ServicesViewController)))
+                return;
+
+            GoToViewController(iOSEnums.Controllers.DoNotDisturbViewController);
+        }
+
+        private void AmenitiesRequestUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+            if (this.ClickButtonRequlator.GetAndSet(nameof(ServicesViewController)))
+                return;
+
+            GoToViewController(iOSEnums.Controllers.AmenitiesRequestViewController);
+        }
+
+        private void EarlyCheckInUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+            if (this.ClickButtonRequlator.GetAndSet(nameof(ServicesViewController)))
+                return;
+
+            if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
+                return;
+
+            var servicesUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(c => c.Title == iOSEnums.NavigationControllers.ServicesUINavigationController.ToString());
+            var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.EarlyCheckInLateCheckOutViewController.ToString());
+            if (targetViewController is EarlyCheckInLateCheckOutViewController earlyCheckInLateCheckOutViewController)
+            {
+                earlyCheckInLateCheckOutViewController.SelectedService = Enums.HotelServices.EarlyCheckIn;
+                (servicesUiNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
+            }
+        }
+
+        private void LateCheckOutUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+            if (this.ClickButtonRequlator.GetAndSet(nameof(ServicesViewController)))
+                return;
+
+            if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
+                return;
+
+            var servicesUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(c => c.Title == iOSEnums.NavigationControllers.ServicesUINavigationController.ToString());
+            var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.EarlyCheckInLateCheckOutViewController.ToString());
+            if (targetViewController is EarlyCheckInLateCheckOutViewController earlyCheckInLateCheckOutViewController)
+            {
+                earlyCheckInLateCheckOutViewController.SelectedService = Enums.HotelServices.LateCheckOut;
+                (servicesUiNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
+            }
+        }
+
+        private void BreakfastInBedUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+            if (this.ClickButtonRequlator.GetAndSet(nameof(ServicesViewController)))
+                return;
+
+            ServicesProvider.BreakfastRequestBasket.ClearBasket();
+            GoToViewController(iOSEnums.Controllers.BreakfastRequestViewController);
+        }
+
+        private void BaggageRequestUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+            if (this.ClickButtonRequlator.GetAndSet(nameof(ServicesViewController)))
+                return;
+
+            GoToViewController(iOSEnums.Controllers.BaggageRequestViewController);
+        }
+
+        private async void TransferRequestUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+            if (this.ClickButtonRequlator.GetAndSet(nameof(ServicesViewController)))
+                return;
+
+            //Once a user has granted (or denied) permissions by responding to the original permission request dialog,
+            //the only way that the permissions can be changed is by the user themselves using the device settings app.
+            await CheckLocationPermissions();
+        }
+
         public override void DisposeSubscriptions()
         {
-            this._goToMealRequestClickObservable?.Dispose();
-            this._goToMealRequestClickObservable = null;
-            this._goToTransferRequestClickObservable?.Dispose();
-            this._goToTransferRequestClickObservable = null;
-            this._goToDoNotDisturbClickObservable?.Dispose();
-            this._goToDoNotDisturbClickObservable = null;
-            this._goToAmenitiesRequestClickObservable?.Dispose();
-            this._goToAmenitiesRequestClickObservable = null;
-            this._goToEarlyCheckInClickObservable?.Dispose();
-            this._goToEarlyCheckInClickObservable = null;
-            this._goToLateCheckOutClickObservable?.Dispose();
-            this._goToLateCheckOutClickObservable = null;
+            this.TransferRequestUIButton.TouchUpInside -= TransferRequestUIButton_TouchUpInside;
+            this.BaggageRequestUIButton.TouchUpInside -= BaggageRequestUIButton_TouchUpInside;
+            this.BreakfastInBedUIButton.TouchUpInside -= BreakfastInBedUIButton_TouchUpInside;
+            this.LateCheckOutUIButton.TouchUpInside -= LateCheckOutUIButton_TouchUpInside;
+            this.EarlyCheckInUIButton.TouchUpInside -= EarlyCheckInUIButton_TouchUpInside;
+            this.AmenitiesRequestUIButton.TouchUpInside -= AmenitiesRequestUIButton_TouchUpInside;
+            this.DoNotDisturbUIButton.TouchUpInside -= DoNotDisturbUIButton_TouchUpInside;
+            this.MealRequestUIButton.TouchUpInside -= MealRequestUIButton_TouchUpInside;
 
-            this._goToBreakfastRequestClickObservable?.Dispose();
-            this._goToBreakfastRequestClickObservable = null;
-            this._goToCoctailInBedClickObservable?.Dispose();
-            this._goToCoctailInBedClickObservable = null;
-            this._goToACOnDemandClickObservable?.Dispose();
-            this._goToACOnDemandClickObservable = null;
-            this._goToSunbedRequestClickObservable?.Dispose();
-            this._goToSunbedRequestClickObservable = null;
-            this._goToHotelShopClickObservable?.Dispose();
-            this._goToHotelShopClickObservable = null;
-            this._goToBaggageRequestClickObservable?.Dispose();
-            this._goToBaggageRequestClickObservable = null;
-
-            this._servicesCts?.Cancel();
+            this.ClickButtonRequlator?.Dispose();
+            this.ClickButtonRequlator = null;
+            this._servicesCts?.Cancel(true);
             this._servicesCts?.Dispose();
             this._servicesCts = null;
 
