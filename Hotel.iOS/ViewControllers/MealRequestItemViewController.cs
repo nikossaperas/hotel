@@ -6,6 +6,7 @@ using Hotel.iOS.Interfaces;
 using Framework.Common;
 using Framework.Models;
 using Microsoft.AppCenter.Analytics;
+using Framework.Helpers;
 
 namespace Hotel.iOS
 {
@@ -13,6 +14,7 @@ namespace Hotel.iOS
     {
         public MealMenuItemFlatModel MealMenuItemModel { get; set; }    
         private NotesViewController NotesViewController;
+        private ClickRegulator AddToBasketButtonRequlator { get; set; }
         private int Quantity;         
 
         public MealRequestItemViewController(IntPtr handle) : base(handle)
@@ -74,6 +76,7 @@ namespace Hotel.iOS
 
         public override void BindSubscriptions()
         {
+            this.AddToBasketButtonRequlator = new ClickRegulator();
             this.RemoveQuantityUIButton.TouchUpInside += RemoveQuantityUIButton_TouchUpInside;
             this.AddQuantityUIButton.TouchUpInside += AddQuantityUIButton_TouchUpInside;
             this.MealMenuItemAddToBasketUIButton.TouchUpInside += MealMenuItemAddToBasketUIButton_TouchUpInside;
@@ -94,6 +97,9 @@ namespace Hotel.iOS
 
         private void MealMenuItemAddToBasketUIButton_TouchUpInside(object sender, EventArgs e)
         {
+            if (this.AddToBasketButtonRequlator.GetAndSet(nameof(MealMenuItemAddToBasketUIButton_TouchUpInside)))
+                return;
+
             AddToBasket();
             DismissViewController();
         }
@@ -113,6 +119,14 @@ namespace Hotel.iOS
             this.MealMenuItemAddToBasketUIButton.TouchUpInside -= MealMenuItemAddToBasketUIButton_TouchUpInside;
             this.MealMenuItemNotesUITextFiled.ShouldBeginEditing -= NotesTextFieldBeginEditing;
             this.RemoveQuantityUIButton.TouchUpInside -= RemoveQuantityUIButton_TouchUpInside;
+
+            this.AddToBasketButtonRequlator?.Dispose();
+            this.AddToBasketButtonRequlator = null;
+
+            if (this.NotesViewController != null)
+                this.NotesViewController.DismissViewController(false, null);                
+
+            this.NotesViewController = null;
 
             base.DisposeSubscriptions();
         }

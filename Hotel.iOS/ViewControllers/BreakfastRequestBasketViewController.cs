@@ -66,10 +66,10 @@ namespace Hotel.iOS
 		}
 
 		public override void ViewWillDisappear(bool animated)
-		{
-			base.ViewWillDisappear(animated);
+		{			
 			DisposeSubscriptions();
 			this.View.DisposeEx();
+			base.ViewWillDisappear(animated);
 		}
 
 		private void InitFlow()
@@ -597,7 +597,9 @@ namespace Hotel.iOS
 
 			this.SubmitButtonRequlator = null;
 
-			//TODO: existing NotesViewController?? Should it be disposed?
+			if (this.NotesViewController != null)
+				this.NotesViewController.DismissViewController(false, null);
+
 			this.NotesViewController = null;
 
 			this.BreakfastRequestDialog?.DismissViewController(false, null);
