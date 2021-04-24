@@ -145,7 +145,7 @@ namespace Hotel.iOS
                     {
                         await Task.Run(async () => { await ServicesProvider.FirebaseClient.Authorize(); });
 
-                        if (!UIHelpers.IsViewConstrollerVisible(this))
+                        if (!UIHelpers.IsViewControllerVisible(this))
                             return;
 
                         if (ServicesProvider.FirebaseClient.User == null)
@@ -548,7 +548,7 @@ namespace Hotel.iOS
                         {
                             await ServicesProvider.FirebaseClient.Authorize();
 
-                            if (!UIHelpers.IsViewConstrollerVisible(this))
+                            if (!UIHelpers.IsViewControllerVisible(this))
                                 return;
 
                             if (ServicesProvider.FirebaseClient.User == null)
@@ -1040,7 +1040,7 @@ namespace Hotel.iOS
 
                             var message = "{0} passed and no driver responding. You can wait a little longer or cancel you request.";
 
-                            if (this.TransferRequestDialog != null && UIHelpers.IsViewConstrollerVisible(this.TransferRequestDialog))
+                            if (this.TransferRequestDialog != null && UIHelpers.IsViewControllerVisible(this.TransferRequestDialog))
                             {
                                 this.TransferRequestDialog.SetMessageAndAnimation(String.Format(message, replacementmessage), cancelAnimation: false);
                             }
@@ -1058,7 +1058,7 @@ namespace Hotel.iOS
                         {
                             var message = "Seems that no driver is available at this time.Please try again later.";
 
-                            if (this.TransferRequestDialog != null && UIHelpers.IsViewConstrollerVisible(this.TransferRequestDialog))
+                            if (this.TransferRequestDialog != null && UIHelpers.IsViewControllerVisible(this.TransferRequestDialog))
                             {
                                 this.TransferRequestDialog.SetMessageAndAnimation(message, cancelAnimation: true);
                                 this.TransferRequestDialog.SetPositiveButtonText("OK");
@@ -1115,7 +1115,7 @@ namespace Hotel.iOS
 
                         var message = "Driver Accepted your request!";
 
-                        if (this.TransferRequestDialog != null && UIHelpers.IsViewConstrollerVisible(this.TransferRequestDialog))
+                        if (this.TransferRequestDialog != null && UIHelpers.IsViewControllerVisible(this.TransferRequestDialog))
                         {
                             this.TransferRequestDialog.SetMessagePositiveButtonTextAnimationAndListener(message, "OK", true, new TransferAlertDialogClickListener(this, response.Status));
                         }
@@ -1137,7 +1137,7 @@ namespace Hotel.iOS
 
                         var message = "Driver Declined your request";
 
-                        if (this.TransferRequestDialog != null && UIHelpers.IsViewConstrollerVisible(this.TransferRequestDialog))
+                        if (this.TransferRequestDialog != null && UIHelpers.IsViewControllerVisible(this.TransferRequestDialog))
                         {
                             this.TransferRequestDialog.SetMessagePositiveButtonTextAnimationAndListener(message, "OK", true, new TransferAlertDialogClickListener(this, response.Status));
                         }

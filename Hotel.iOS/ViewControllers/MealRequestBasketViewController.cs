@@ -170,7 +170,7 @@ namespace Hotel.iOS
                 {
                     await ServicesProvider.FirebaseClient.Authorize();
 
-                    if (!UIHelpers.IsViewConstrollerVisible(this))
+                    if (!UIHelpers.IsViewControllerVisible(this))
                     {
                         MealRequestButtonStopLoading();
                         return;
@@ -371,7 +371,7 @@ namespace Hotel.iOS
 
                             var message = "{0} passed and the restaurant staff is not responding. You can wait a little longer or cancel you request.";
 
-                            if (this.MealRequestDialog != null && UIHelpers.IsViewConstrollerVisible(this.MealRequestDialog))
+                            if (this.MealRequestDialog != null && UIHelpers.IsViewControllerVisible(this.MealRequestDialog))
                             {
                                 this.MealRequestDialog.SetMessageAndAnimation(String.Format(message, replacementmessage), cancelAnimation: false);
                             }
@@ -389,7 +389,7 @@ namespace Hotel.iOS
                         {
                             var message = "Seems that the restaurant staff is not available at this time.Please try again later.";
 
-                            if (this.MealRequestDialog != null && UIHelpers.IsViewConstrollerVisible(this.MealRequestDialog))
+                            if (this.MealRequestDialog != null && UIHelpers.IsViewControllerVisible(this.MealRequestDialog))
                             {
                                 this.MealRequestDialog.SetMessageAndAnimation(message, cancelAnimation: true);
                                 this.MealRequestDialog.SetPositiveButtonText("OK");
@@ -446,7 +446,7 @@ namespace Hotel.iOS
 
                         var message = "Restaurant stuff Accepted your request!";
 
-                        if (this.MealRequestDialog != null && UIHelpers.IsViewConstrollerVisible(this.MealRequestDialog))
+                        if (this.MealRequestDialog != null && UIHelpers.IsViewControllerVisible(this.MealRequestDialog))
                         {
                             this.MealRequestDialog.SetMessagePositiveButtonTextAnimationAndListener(message, "OK", true, new MealAlertDialogClickListener(this, response.Status));
                         }
@@ -468,7 +468,7 @@ namespace Hotel.iOS
 
                         var message = "Restaurant stuff Declined your request";
 
-                        if (this.MealRequestDialog != null && UIHelpers.IsViewConstrollerVisible(this.MealRequestDialog))
+                        if (this.MealRequestDialog != null && UIHelpers.IsViewControllerVisible(this.MealRequestDialog))
                         {
                             this.MealRequestDialog.SetMessagePositiveButtonTextAnimationAndListener(message, "OK", true, new MealAlertDialogClickListener(this, response.Status));
                         }

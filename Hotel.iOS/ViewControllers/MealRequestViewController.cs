@@ -139,7 +139,7 @@ namespace Hotel.iOS
                         {
                             InvokeOnMainThread(() =>
                             {                                
-                                if (!UIHelpers.IsViewConstrollerVisible(this))
+                                if (!UIHelpers.IsViewControllerVisible(this))
                                     return;
 
                                 if (this.MenuVersion == "InitNoVersion" || this.MenuVersion == this.MealMenuModel.Version)

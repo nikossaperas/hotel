@@ -212,7 +212,7 @@ namespace Hotel.iOS
 
 					BeginInvokeOnMainThread(() => {
 
-						if (!UIHelpers.IsViewConstrollerVisible(this))
+						if (!UIHelpers.IsViewControllerVisible(this))
 							return;
 
 						HandleServiceRequestResponse(successResult, isRealTime, breakfastRequestKey, refreshMenu);
@@ -361,7 +361,7 @@ namespace Hotel.iOS
 
 							var message = "{0} passed and the hotel staff is not responding. \n We can keep your keep your request and notify you upon response or discard it.";
 
-							if (this.BreakfastRequestDialog != null && UIHelpers.IsViewConstrollerVisible(this.BreakfastRequestDialog))
+							if (this.BreakfastRequestDialog != null && UIHelpers.IsViewControllerVisible(this.BreakfastRequestDialog))
 							{
 								this.BreakfastRequestDialog.SetMessageAndAnimation(String.Format(message, replacementmessage), cancelAnimation: false);
 							}
@@ -379,7 +379,7 @@ namespace Hotel.iOS
 						{
 							var message = "Seems that the hotel staff is not available at the moment. \n We can keep your keep your request and notify you upon response or discard it.";
 
-							if (this.BreakfastRequestDialog != null && UIHelpers.IsViewConstrollerVisible(this.BreakfastRequestDialog))
+							if (this.BreakfastRequestDialog != null && UIHelpers.IsViewControllerVisible(this.BreakfastRequestDialog))
 							{
 								this.BreakfastRequestDialog.SetMessageAndAnimation(message, cancelAnimation: true);
 							}
@@ -438,7 +438,7 @@ namespace Hotel.iOS
 
 						var message = "Hotel stuff Accepted your request!";
 
-						if (this.BreakfastRequestDialog != null && UIHelpers.IsViewConstrollerVisible(this.BreakfastRequestDialog))
+						if (this.BreakfastRequestDialog != null && UIHelpers.IsViewControllerVisible(this.BreakfastRequestDialog))
 						{
 							this.BreakfastRequestDialog.SetMessagePositiveButtonTextAnimationAndListener(message, "OK", true, new BreakfastRequestAlertDialogClickListener(this, response.Status));
 							this.BreakfastRequestDialog.SetAnimationAndPlay("requested_service_accepted");
@@ -467,7 +467,7 @@ namespace Hotel.iOS
 
 						var message = "Hotel stuff Declined your request";
 
-						if (this.BreakfastRequestDialog != null && UIHelpers.IsViewConstrollerVisible(this.BreakfastRequestDialog))
+						if (this.BreakfastRequestDialog != null && UIHelpers.IsViewControllerVisible(this.BreakfastRequestDialog))
 						{
 							this.BreakfastRequestDialog.SetMessagePositiveButtonTextAnimationAndListener(message, "OK", true, new BreakfastRequestAlertDialogClickListener(this, response.Status));
 							this.BreakfastRequestDialog.SetAnimationAndPlay("requested_service_declined");
@@ -525,7 +525,7 @@ namespace Hotel.iOS
 						{
 							InvokeOnMainThread(() =>
 							{
-								if (!UIHelpers.IsViewConstrollerVisible(this))
+								if (!UIHelpers.IsViewControllerVisible(this))
 									return;
 
 								new TTGSnackbar($"{Constants.HotelName} will notify you about your request.")
