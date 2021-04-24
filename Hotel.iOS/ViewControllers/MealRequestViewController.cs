@@ -50,6 +50,19 @@ namespace Hotel.iOS
             InitFlow();
         }
 
+        public override void ViewWillDisappear(bool animated)
+        {
+            UIBarButtonItem backButton = new UIBarButtonItem("Menu", UIBarButtonItemStyle.Bordered, null, null);
+            this.NavigationItem.BackBarButtonItem = backButton;
+
+            DisposeSubscriptions();
+
+            if (this.IsMovingFromParentViewController)
+                this.View.DisposeEx();
+
+            base.ViewWillDisappear(animated);
+        }
+
         private void Initialize()
         {
             this.ActivityIndicatorContraint.Constant = (-UIHelpers.GetStandardImageHeight() / 2);
@@ -157,11 +170,11 @@ namespace Hotel.iOS
                     }
                     else
                     {
-                        if (this.GetMenuCTS != null && this.GetMenuCTS.IsCancellationRequested)
-                            return;
-
                         InvokeOnMainThread(() =>
                         {
+                            if (!UIHelpers.IsViewControllerVisible(this))
+                                return;
+
                             if (this.MenuVersion == "InitNoVersion")
                             {
                                 this.MealRequestUIActivityIndicator.StopAnimating();
@@ -173,19 +186,6 @@ namespace Hotel.iOS
                 });
 
             });
-        }
-
-        public override void ViewWillDisappear(bool animated)
-        {
-            UIBarButtonItem backButton = new UIBarButtonItem("Menu", UIBarButtonItemStyle.Bordered, null, null);
-            this.NavigationItem.BackBarButtonItem = backButton;
-
-            DisposeSubscriptions();
-
-            if (this.IsMovingFromParentViewController)
-                this.View.DisposeEx();
-
-            base.ViewWillDisappear(animated);
         }
 
         public override void BindSubscriptions()
@@ -234,8 +234,6 @@ namespace Hotel.iOS
 
         public override void DisposeSubscriptions()
         {
-            this.MealMenuModel = null;
-
             if (this.FirebaseMealMenuVersionReferenceObserver != null)
                 this.FirebaseMealMenuVersionReference?.RemoveObserver((nuint)FirebaseMealMenuVersionReferenceObserver);
 
@@ -245,7 +243,7 @@ namespace Hotel.iOS
             this.MealRequestBasketButton.TouchUpInside -= MealRequestBasketButton_TouchUpInside;
 
             this.GetMenuCTS?.Cancel();
-            //this.GetMenuCTS = null;            
+            this.GetMenuCTS = null;            
 
             this.BasketItemsCountBadgeUILabel?.RemoveFromSuperview();
             this.BasketItemsCountBadgeUILabel?.Dispose();

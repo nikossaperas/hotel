@@ -111,7 +111,7 @@ namespace Hotel.iOS
 
         protected override void Dispose(bool disposing)
         {
-            Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(ContactViewController));
+            //Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(ContactViewController));
             base.Dispose(disposing);
         }
     }

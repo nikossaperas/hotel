@@ -164,12 +164,20 @@ namespace Hotel.iOS
                     {
                         BreakfastMenu breakfastMenuModel = JsonConvert.DeserializeObject<BreakfastMenu>(jsonResult);
                         InvokeOnMainThread(() => {
+
+                            if (!UIHelpers.IsViewControllerVisible(this))
+                                return;
+
                             HandleBreakfstMenuModel(breakfastMenuModel, null);
                         });                        
                     }
                     else
                     {
                         InvokeOnMainThread(() => {
+
+                            if (!UIHelpers.IsViewControllerVisible(this))
+                                return;
+
                             HandleBreakfstMenuModel(null, iOSConstants.GeneralErrorMessage);
                         });                        
                     }
