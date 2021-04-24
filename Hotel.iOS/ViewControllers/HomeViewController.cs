@@ -1,44 +1,40 @@
 ﻿using System;
 using System.Drawing;
 using System.Linq;
-using System.Reactive.Concurrency;
 using System.Reactive.Linq;
-using System.Threading;
 using Foundation;
 using Hotel.iOS.CustomViews;
 using Hotel.iOS.Helpers;
 using Hotel.iOS.Models;
 using UIKit;
 using Hotel.iOS.Interfaces;
-using Framework.Common;
+using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.iOS
 {
     public partial class HomeViewController : AbstractViewController
     {
-        private IDisposable _goToContactClickObservable;
-
         public HomeViewController(IntPtr handle) : base(handle)
         {
         }
 
         public override void ViewDidLoad()
         {
-            base.ViewDidLoad();
             Initialize();
+            base.ViewDidLoad();            
         }
 
         public override void ViewWillAppear(bool animated)
         {
-            base.ViewWillAppear(animated);
-            this.NavigationController.NavigationBar.Hidden = true; 
+            this.NavigationController.NavigationBar.Hidden = true;
             BindSubscriptions();
+            base.ViewWillAppear(animated);            
         }
 
-        public override void ViewDidDisappear(bool animated)
+        public override void ViewWillDisappear(bool animated)
         {
-            base.ViewDidDisappear(animated);
             DisposeSubscriptions();
+            base.ViewWillDisappear(animated);            
         }
 
         public override void Activated()
@@ -55,16 +51,25 @@ namespace Hotel.iOS
 
         public override void DisposeSubscriptions()
         {
-            this._goToContactClickObservable?.Dispose();
-            this._goToContactClickObservable = null;
-
-            this.HomeViewTableView.VisibleCells.ToList().ForEach(cell =>
+            //Dispose all click subscriptions on all cells!
+            for(int s=0;s < this.HomeViewTableView.NumberOfSections(); s++)
             {
-                if (cell is IDisposableTableCell tableCell)
+                var totalRows = this.HomeViewTableView.NumberOfRowsInSection(s);
+                for (int i = 0; i < totalRows; i++)
                 {
-                    tableCell.DisposeSubscriptions();
+                    try
+                    {
+                        IDisposableTableCell disposableTableCell = this.HomeViewTableView.CellAt(NSIndexPath.FromRowSection(i, 0)) as IDisposableTableCell;
+                        disposableTableCell?.DisposeSubscriptions();
+                    }
+                    catch (Exception ex)
+                    {
+                        Crashes.TrackError(ex);
+                    }
                 }
-            });
+            }
+
+            this.ContactButton.TouchUpInside -= ContactButton_TouchUpInside;
 
             base.DisposeSubscriptions();
         }
@@ -79,28 +84,21 @@ namespace Hotel.iOS
                 }
             });
 
-
-            this._goToContactClickObservable = this._goToContactClickObservable ?? Observable.FromEventPattern(
-                 handler => this.ContactButton.TouchUpInside += handler,
-                 handler => this.ContactButton.TouchUpInside -= handler)
-             .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-             .SelectMany(x => x.Take(1))
-             .SubscribeOn(TaskPoolScheduler.Default)
-             .ObserveOn(SynchronizationContext.Current)
-             .Subscribe(onNext: (obj) =>
-             {
-                 if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
-                     return;
-
-                 var homeUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == iOSEnums.NavigationControllers.HomeUINavigationController.ToString());
-                 var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.ContactViewController.ToString());
-
-                 (homeUiNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
-
-             });
-
+            this.ContactButton.TouchUpInside += ContactButton_TouchUpInside;
 
             base.BindSubscriptions();
+        }
+
+        private void ContactButton_TouchUpInside(object sender, EventArgs e)
+        {
+            if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
+                return;
+
+            var homeUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == iOSEnums.NavigationControllers.HomeUINavigationController.ToString());
+            var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.ContactViewController.ToString());
+
+            (homeUiNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
+
         }
 
         public override void ViewDidAppear(bool animated)
@@ -118,8 +116,7 @@ namespace Hotel.iOS
 
         private void Initialize()
         {
-
-            //This was added so that the table view slips down the status bar
+            //Make the table view slip down the status bar
             float statusBarHeight = (float)UIApplication.SharedApplication.StatusBarFrame.Height;
             this.StatusBarHeightConstraint.Constant = -statusBarHeight;
 
@@ -140,17 +137,17 @@ namespace Hotel.iOS
 
             public override void WillDisplay(UITableView tableView, UITableViewCell cell, NSIndexPath indexPath)
             {
-                if (cell is IDisposableTableCell bindableCell)
+                if (cell is IDisposableTableCell disposableCell)
                 {
-                    bindableCell.BindSubscriptions();
+                    disposableCell.BindSubscriptions();
                 }
             }
 
             public override void CellDisplayingEnded(UITableView tableView, UITableViewCell cell, NSIndexPath indexPath)
             {
-                if (cell is IDisposableTableCell bindableCell)
+                if (cell is IDisposableTableCell disposableCell)
                 {
-                    bindableCell.DisposeSubscriptions();
+                    disposableCell.DisposeSubscriptions();
                 }
             }
 
@@ -175,8 +172,8 @@ namespace Hotel.iOS
                         break;
                     case (int)HomeTableViewRows.MapTableViewCell:
                         {
-                            var mapTableViewCell = tableView.DequeueReusableCell(HomeTableViewRows.MapTableViewCell.ToString()) as MapTableViewCell;
-                            mapTableViewCell.InitializeMap();
+                            MapTableViewCell mapTableViewCell = tableView.DequeueReusableCell(HomeTableViewRows.MapTableViewCell.ToString()) as MapTableViewCell;
+                            mapTableViewCell?.InitializeMap();
                             tableCell = mapTableViewCell;
                             break;
                         }

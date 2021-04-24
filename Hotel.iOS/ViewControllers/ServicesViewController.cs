@@ -99,7 +99,7 @@ namespace Hotel.iOS
 
         private void MealRequestUIButton_TouchUpInside(object sender, EventArgs e)
         {
-            if (this.ClickButtonRequlator.GetAndSet(nameof(ServicesViewController)))
+            if (this.ClickButtonRequlator.GetAndSet(nameof(ServicesViewController),preventOtherClicks:true))
                 return;
 
             ServicesProvider.MealRequestBasket.ClearBasket();
@@ -108,7 +108,7 @@ namespace Hotel.iOS
 
         private void DoNotDisturbUIButton_TouchUpInside(object sender, EventArgs e)
         {
-            if (this.ClickButtonRequlator.GetAndSet(nameof(ServicesViewController)))
+            if (this.ClickButtonRequlator.GetAndSet(nameof(ServicesViewController), preventOtherClicks: true))
                 return;
 
             GoToViewController(iOSEnums.Controllers.DoNotDisturbViewController);
@@ -116,7 +116,7 @@ namespace Hotel.iOS
 
         private void AmenitiesRequestUIButton_TouchUpInside(object sender, EventArgs e)
         {
-            if (this.ClickButtonRequlator.GetAndSet(nameof(ServicesViewController)))
+            if (this.ClickButtonRequlator.GetAndSet(nameof(ServicesViewController), preventOtherClicks: true))
                 return;
 
             GoToViewController(iOSEnums.Controllers.AmenitiesRequestViewController);
@@ -124,7 +124,7 @@ namespace Hotel.iOS
 
         private void EarlyCheckInUIButton_TouchUpInside(object sender, EventArgs e)
         {
-            if (this.ClickButtonRequlator.GetAndSet(nameof(ServicesViewController)))
+            if (this.ClickButtonRequlator.GetAndSet(nameof(ServicesViewController), preventOtherClicks: true))
                 return;
 
             if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
@@ -141,7 +141,7 @@ namespace Hotel.iOS
 
         private void LateCheckOutUIButton_TouchUpInside(object sender, EventArgs e)
         {
-            if (this.ClickButtonRequlator.GetAndSet(nameof(ServicesViewController)))
+            if (this.ClickButtonRequlator.GetAndSet(nameof(ServicesViewController), preventOtherClicks: true))
                 return;
 
             if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
@@ -158,7 +158,7 @@ namespace Hotel.iOS
 
         private void BreakfastInBedUIButton_TouchUpInside(object sender, EventArgs e)
         {
-            if (this.ClickButtonRequlator.GetAndSet(nameof(ServicesViewController)))
+            if (this.ClickButtonRequlator.GetAndSet(nameof(ServicesViewController), preventOtherClicks: true))
                 return;
 
             ServicesProvider.BreakfastRequestBasket.ClearBasket();
@@ -167,7 +167,7 @@ namespace Hotel.iOS
 
         private void BaggageRequestUIButton_TouchUpInside(object sender, EventArgs e)
         {
-            if (this.ClickButtonRequlator.GetAndSet(nameof(ServicesViewController)))
+            if (this.ClickButtonRequlator.GetAndSet(nameof(ServicesViewController), preventOtherClicks: true))
                 return;
 
             GoToViewController(iOSEnums.Controllers.BaggageRequestViewController);
@@ -175,7 +175,7 @@ namespace Hotel.iOS
 
         private async void TransferRequestUIButton_TouchUpInside(object sender, EventArgs e)
         {
-            if (this.ClickButtonRequlator.GetAndSet(nameof(ServicesViewController)))
+            if (this.ClickButtonRequlator.GetAndSet(nameof(ServicesViewController), preventOtherClicks: true))
                 return;
 
             //Once a user has granted (or denied) permissions by responding to the original permission request dialog,
