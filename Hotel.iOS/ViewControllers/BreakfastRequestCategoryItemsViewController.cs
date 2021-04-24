@@ -90,14 +90,10 @@ namespace Hotel.iOS
         private void InitFlow()
         {
             //Set the Basket Count Label
-            this.BasketItemsCountBadgeUILabel = new UILabel()
-            {
-                Frame = new CoreGraphics.CGRect(44, 0, 22, 22)
-            };
+            this.BasketItemsCountBadgeUILabel = new UILabel(){Frame = new CoreGraphics.CGRect(44, 0, 22, 22)};
             this.BasketItemsCountBadgeUILabel.BackgroundColor = UIColor.Red;
             this.BasketItemsCountBadgeUILabel.Layer.MasksToBounds = true;
             this.BasketItemsCountBadgeUILabel.Layer.CornerRadius = 11;
-
             this.BasketItemsCountBadgeUILabel.TextAlignment = UITextAlignment.Center;
             this.BasketItemsCountBadgeUILabel.TextColor = UIColor.White;
 

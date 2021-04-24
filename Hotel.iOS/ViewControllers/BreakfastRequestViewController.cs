@@ -10,10 +10,10 @@ using UIKit;
 using System.Threading;
 using Framework.Helpers;
 using Newtonsoft.Json;
-using TTGSnackBar;
 using System.Reactive.Linq;
-using System.Reactive.Concurrency;
-using Framework.Common;
+using Hotel.iOS.Interfaces;
+using Microsoft.AppCenter.Crashes;
+using Microsoft.AppCenter.Analytics;
 
 namespace Hotel.iOS
 {
@@ -22,10 +22,8 @@ namespace Hotel.iOS
         private DatabaseReference FirebaseBreakfastMenuVersionReference;
         private nuint? FirebaseBreakfastMenuVersionReferenceObserver;
         private CancellationTokenSource GetMenuCTS;
-        private TTGSnackbar MessageSnackBar { get; set; }
         private UILabel BasketItemsCountBadgeUILabel { get; set; }
-        private IDisposable GoToBasketClickObservable { get; set; }
-
+        
         public BreakfastRequestViewController(IntPtr handle) : base(handle)
         {
 
@@ -41,21 +39,6 @@ namespace Hotel.iOS
         {
             this.BreakfastRequestBasketButton.ImageEdgeInsets = new UIEdgeInsets(11, 11, 11, 11);
             this.BreakfastRequestBasketButton.Layer.CornerRadius = this.BreakfastRequestBasketButton.Frame.Size.Height/2;
-
-            this.BasketItemsCountBadgeUILabel = new UILabel()
-            {
-                Frame = new CoreGraphics.CGRect(44, 0, 22, 22)
-            };
-
-            this.BasketItemsCountBadgeUILabel.BackgroundColor = UIColor.Red;
-            this.BasketItemsCountBadgeUILabel.Layer.MasksToBounds = true;
-            this.BasketItemsCountBadgeUILabel.Layer.CornerRadius = 11;
-
-            this.BasketItemsCountBadgeUILabel.TextAlignment = UITextAlignment.Center;
-            this.BasketItemsCountBadgeUILabel.TextColor = UIColor.White;
-
-            this.BreakfastRequestBasketButton.AddSubview(this.BasketItemsCountBadgeUILabel);
-            this.BreakfastRequestBasketButton.BringSubviewToFront(this.BasketItemsCountBadgeUILabel);
         }
 
         public override void ViewWillAppear(bool animated)
@@ -69,8 +52,28 @@ namespace Hotel.iOS
             InitFlow();
         }
 
+        public override void ViewWillDisappear(bool animated)
+        {
+            base.ViewWillDisappear(animated);
+            DisposeSubscriptions();
+
+            if (this.IsMovingFromParentViewController)
+                this.View.DisposeEx();
+        }
+
         private void InitFlow()
         {
+            //Set the Basket Count Label
+            this.BasketItemsCountBadgeUILabel = new UILabel(){Frame = new CoreGraphics.CGRect(44, 0, 22, 22)};
+            this.BasketItemsCountBadgeUILabel.BackgroundColor = UIColor.Red;
+            this.BasketItemsCountBadgeUILabel.Layer.MasksToBounds = true;
+            this.BasketItemsCountBadgeUILabel.Layer.CornerRadius = 11;
+            this.BasketItemsCountBadgeUILabel.TextAlignment = UITextAlignment.Center;
+            this.BasketItemsCountBadgeUILabel.TextColor = UIColor.White;
+
+            this.BreakfastRequestBasketButton.AddSubview(this.BasketItemsCountBadgeUILabel);
+            this.BreakfastRequestBasketButton.BringSubviewToFront(this.BasketItemsCountBadgeUILabel);
+
             if (ServicesProvider.BreakfastRequestBasket.IsBreakfastRequestCompleted)
             {
                 (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
@@ -229,8 +232,8 @@ namespace Hotel.iOS
         public void HandleCategorySelected(int categoryIndex)
         {
             //Goto BreakfastRequestCategoryItemsViewController
-            var currentNavigationController = UIHelpers.GetCurrentNavigationController();
-            var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.BreakfastRequestCategoryItemsViewController.ToString());
+            UIViewController currentNavigationController = UIHelpers.GetCurrentNavigationController();
+            UIViewController targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.BreakfastRequestCategoryItemsViewController.ToString());
 
             if (!(targetViewController is BreakfastRequestCategoryItemsViewController breakfastRequestCategoryItemsViewController))
                     return;
@@ -247,40 +250,41 @@ namespace Hotel.iOS
             (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
         }
 
-        public override void ViewDidDisappear(bool animated)
-        {
-            base.ViewDidDisappear(animated);
-            DisposeSubscriptions();
-        }
-
         public override void BindSubscriptions()
         {
-            this.GoToBasketClickObservable = this.GoToBasketClickObservable ?? Observable.FromEventPattern(
-                   handler => this.BreakfastRequestBasketButton.TouchUpInside += handler,
-                   handler => this.BreakfastRequestBasketButton.TouchUpInside -= handler)
-               .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration / 2)))
-               .SelectMany(x => x.Take(1))
-               .SubscribeOn(TaskPoolScheduler.Default)
-               .ObserveOn(SynchronizationContext.Current)
-               .Subscribe(onNext:
-                   (obj) => {
-
-                        //Goto BreakfastRequestBasketiewController
-                        var currentNavigationController = UIHelpers.GetCurrentNavigationController();
-                       if (currentNavigationController.Title == iOSEnums.NavigationControllers.ServicesUINavigationController.ToString())
-                       {
-                           var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.BreakfastRequestBasketViewController.ToString());
-
-                           (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
-                       }
-
-                   });
-
+            this.BreakfastRequestBasketButton.TouchUpInside += BreakfastRequestBasketButton_TouchUpInside;
             base.BindSubscriptions();
+        }
+
+        private void BreakfastRequestBasketButton_TouchUpInside(object sender, EventArgs e)
+        {
+            //Goto BreakfastRequestBasketiewController
+            var currentNavigationController = UIHelpers.GetCurrentNavigationController();
+            if (currentNavigationController.Title == iOSEnums.NavigationControllers.ServicesUINavigationController.ToString())
+            {
+                UIViewController targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.BreakfastRequestBasketViewController.ToString());
+
+                (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
+            }
         }
 
         public override void DisposeSubscriptions()
         {
+            //Dispose all click subscriptions on all cells!
+            var totalRows = this.BreakfastCategoriesUITableView.NumberOfRowsInSection(0);
+            for (int i = 0; i < totalRows; i++)
+            {
+                try
+                {
+                    IDisposableTableCell disposableTableCell = this.BreakfastCategoriesUITableView.CellAt(NSIndexPath.FromRowSection(i, 0)) as IDisposableTableCell;
+                    disposableTableCell?.DisposeSubscriptions();
+                }
+                catch (Exception ex)
+                {
+                    Crashes.TrackError(ex);
+                }
+            }
+
             this.GetMenuCTS?.Cancel();
             this.GetMenuCTS = null;
 
@@ -290,11 +294,11 @@ namespace Hotel.iOS
             this.FirebaseBreakfastMenuVersionReferenceObserver = null;
             this.FirebaseBreakfastMenuVersionReference = null;
 
-            this.MessageSnackBar?.Dismiss();
-            this.MessageSnackBar = null;
+            this.BreakfastRequestBasketButton.TouchUpInside -= BreakfastRequestBasketButton_TouchUpInside;
 
-            this.GoToBasketClickObservable?.Dispose();
-            this.GoToBasketClickObservable = null;
+            this.BasketItemsCountBadgeUILabel?.RemoveFromSuperview();
+            this.BasketItemsCountBadgeUILabel?.Dispose();
+            this.BasketItemsCountBadgeUILabel = null;
 
             base.DisposeSubscriptions();
         }
@@ -380,6 +384,12 @@ namespace Hotel.iOS
 
                 tableView.DeselectRow(indexPath, false);
             }
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            //Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(BreakfastRequestViewController));
+            base.Dispose(disposing);
         }
     }
 }

@@ -2,25 +2,26 @@ using System;
 using CoreGraphics;
 using Framework.Models;
 using UIKit;
+using static Hotel.iOS.Helpers.NativeDisposer;
 
 namespace Hotel.iOS
 {
-	public partial class BreakfastRequestCategoryItemTableViewCell : UITableViewCell
+    public partial class BreakfastRequestCategoryItemTableViewCell : AbstractTableViewCell, ISpecialDisposable
     {
-		private bool CardViewMade { get; set; }       
+        private bool CardViewMade { get; set; }
         private BreakfastMenuItemFlatModel BreakfastMenuCategoryItem;
 
-        public BreakfastRequestCategoryItemTableViewCell (IntPtr handle) : base (handle)
-		{
+        public BreakfastRequestCategoryItemTableViewCell(IntPtr handle) : base(handle)
+        {
 
-		}
+        }
 
         public void UpdateContent(BreakfastMenuItemFlatModel categoryItem)
         {
             this.BreakfastMenuCategoryItem = categoryItem;
 
             this.BreakfastRequestCategoryItemCardLabel.Text = $" {this.BreakfastMenuCategoryItem.Title}  ";
-                        
+
             BreakfastRequestCategoryItemCardImageView.Image = UIImage.FromBundle(this.BreakfastMenuCategoryItem.Title.Replace(" ", "").Trim());
         }
 
@@ -40,11 +41,30 @@ namespace Hotel.iOS
 
             BreakfastRequestCategoryItemCardWrapper.Layer.CornerRadius = 4.0f;
             BreakfastRequestCategoryItemCardWrapper.Layer.MasksToBounds = true;
-                        
+
             this.BreakfastRequestCategoryItemCardImageView.ContentMode = UIViewContentMode.ScaleAspectFill;
 
             this.CardViewMade = true;
         }
 
+        public override void DisposeSubscriptions()
+        {
+            this.BreakfastMenuCategoryItem = null;
+        }
+
+        public void SpecialDispose()
+        {
+            BreakfastRequestCategoryItemCardView?.Dispose();
+            BreakfastRequestCategoryItemCardView = null;
+
+            BreakfastRequestCategoryItemCardWrapper?.Dispose();
+            BreakfastRequestCategoryItemCardWrapper = null;
+
+            BreakfastRequestCategoryItemCardImageView?.Dispose();
+            BreakfastRequestCategoryItemCardImageView = null;
+
+            BreakfastRequestCategoryItemCardLabel?.Dispose();
+            BreakfastRequestCategoryItemCardLabel = null;
+        }
     }
 }

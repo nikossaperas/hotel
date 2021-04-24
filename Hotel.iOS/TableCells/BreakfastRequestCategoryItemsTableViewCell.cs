@@ -180,7 +180,7 @@ namespace Hotel.iOS
             SecondImageView?.Dispose();
             SecondImageView = null;
 
-            SecondStackView.Dispose();
+            SecondStackView?.Dispose();
             SecondStackView = null;
         }
     }
