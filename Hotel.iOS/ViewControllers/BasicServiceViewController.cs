@@ -756,7 +756,7 @@ namespace Hotel.iOS.ViewControllers
 
         protected override void Dispose(bool disposing)
         {
-            Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(BasicServiceViewController));
+            //Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(BasicServiceViewController));
             base.Dispose(disposing);
         }
 
