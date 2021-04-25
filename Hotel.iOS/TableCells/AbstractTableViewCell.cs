@@ -23,11 +23,6 @@ namespace Hotel.iOS
 		public virtual void DisposeSubscriptions()
         {
 	        
-        }
-
-        public virtual void DisposeCell()
-        {
-
-        }
+        }       
 	}
 }

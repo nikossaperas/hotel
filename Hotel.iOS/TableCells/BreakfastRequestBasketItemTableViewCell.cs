@@ -129,7 +129,7 @@ namespace Hotel.iOS
             this.ItemRemoveButton.TouchUpInside -= ItemRemoveButton_TouchUpInside;          
         }
 
-        public override void DisposeCell()
+        public void SpecialDispose()
         {
             this.ItemRemoveButton?.Dispose();
             this.ItemRemoveButton = null;
@@ -142,13 +142,6 @@ namespace Hotel.iOS
 
             this.ItemTitleLabel?.Dispose();
             this.ItemTitleLabel = null;
-
-            base.DisposeCell();
-        }
-
-        public void SpecialDispose()
-        {
-            DisposeCell();
         }
     }
 }
