@@ -14,6 +14,7 @@ using Hotel.Droid.Helpers;
 using Framework.Helpers;
 using Hotel.Droid.Services;
 using Microsoft.AppCenter.Crashes;
+using Framework.Common;
 
 namespace Hotel.Droid.Activities
 {
@@ -147,15 +148,24 @@ namespace Hotel.Droid.Activities
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
+				this.housesModelJson = ServicesProvider.Cache.Get(Enums.CacheItem.RoomsModel.ToString());
+				if (!string.IsNullOrEmpty(this.housesModelJson))
+				{
+					return null;
+				}					
+
 				HotelHttpClient httpClient = null;
 				try
 				{
 					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-					
+
 					Func<Task> GetModels = async () =>
 					{
 						HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetLiteralsUrl());
 						this.housesModelJson = resultsResponse.Content.ReadAsStringAsync().Result;
+
+						if (!string.IsNullOrEmpty(this.housesModelJson))
+							ServicesProvider.Cache.Set(Enums.CacheItem.RoomsModel.ToString(), this.housesModelJson, DroidUtils.GetTimespanUntilStaticContentExpiration());
 					};
 
 					GetModels().Wait();

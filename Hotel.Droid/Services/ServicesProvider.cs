@@ -17,5 +17,7 @@ namespace Hotel.Droid.Services
         public static IAccount Account => DependencyFactory.Resolve<IAccount>();
 
         public static IGooglePlayInstallReferrerService GooglePlayInstallReferrerService => DependencyFactory.Resolve<IGooglePlayInstallReferrerService>();
+
+        public static ICache Cache => DependencyFactory.Resolve<ICache>();
     }
 }

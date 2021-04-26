@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 
 namespace Framework.Common
 {
@@ -24,5 +25,6 @@ namespace Framework.Common
 		public static int ImageRetryAttempts = 3;
 		public static int GetLocationTimeoutMinutes = 3;
 		public static int AlertShowDurationSeconds = 4;
+		public static TimeSpan StaticContentExpirationTime = new TimeSpan(10,0,0); 
 	}
 }

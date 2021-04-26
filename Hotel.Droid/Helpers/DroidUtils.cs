@@ -233,5 +233,13 @@ namespace Hotel.Droid.Helpers
 				.ToDictionary(pair => Uri.UnescapeDataString(pair[0]),
 					pair => Uri.UnescapeDataString(pair[1]));
 		}
+
+		public static TimeSpan GetTimespanUntilStaticContentExpiration()
+		{
+			DateTime currentDateTime = GetCurrentLocalDateTime();
+			DateTime nextExpirationDateTime = currentDateTime.AddDays(1).Date.Add(Constants.StaticContentExpirationTime);
+			TimeSpan remainingTimeSpan = TimeSpan.FromTicks((nextExpirationDateTime - currentDateTime).Ticks);
+			return remainingTimeSpan;
+		}
 	}
 }

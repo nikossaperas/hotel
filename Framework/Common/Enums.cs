@@ -125,7 +125,6 @@ namespace Framework.Common
             CreditCard
 		}
 
-
 		public enum ThingsToDo
 		{
 			Rizes,
@@ -189,6 +188,13 @@ namespace Framework.Common
 			PickUp = 0,
 			Destination = 1,
 			RequestTransfer = 2
+		}
+
+		public enum CacheItem
+		{
+			RoomsModel,
+			Events,
+			InformationItems
 		}
 	}
 }
