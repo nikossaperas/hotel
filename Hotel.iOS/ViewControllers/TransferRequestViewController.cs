@@ -24,8 +24,8 @@ using Framework.Common;
 using Framework.Models;
 using Hotel.iOS.Factories;
 using Framework.Helpers;
-using Microsoft.AppCenter.Analytics;
 using TTGSnackBar;
+using Microsoft.AppCenter.Analytics;
 
 namespace Hotel.iOS
 {
