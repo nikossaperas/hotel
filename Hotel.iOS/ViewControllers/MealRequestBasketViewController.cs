@@ -900,7 +900,7 @@ namespace Hotel.iOS
 
         protected override void Dispose(bool disposing)
         {
-            Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(MealRequestBasketViewController));
+            //Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(MealRequestBasketViewController));
             base.Dispose(disposing);
         }
     }

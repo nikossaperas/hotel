@@ -54,9 +54,7 @@ namespace Hotel.iOS
         private Subject<TransferRequest> TransferRequestSubject { get; set; }
         private IObservable<TransferRequest> TransferRequestObservable { get; set; }
         private IDisposable TransferRequestSubscription { get; set; }
-        private LOTAnimationView MapLoadingAnimation { get; set; }
-        private IDisposable BackClickObservable { get; set; }
-        private TTGSnackbar MessageSnackBar { get; set; }
+        private LOTAnimationView MapLoadingAnimation { get; set; }           
 
         public bool RequestedLocationPermissions { get; set; }
 
@@ -107,6 +105,17 @@ namespace Hotel.iOS
             }
 
             BindSubscriptions();
+        }
+
+        public override void ViewWillDisappear(bool animated)
+        {
+            CancelTransferServiceRequest();
+            DisposeSubscriptions();
+
+            if (this.IsMovingFromParentViewController)
+                this.View.DisposeEx();
+
+            base.ViewWillDisappear(animated);
         }
 
         private void InitializeTransferRequestFlow()
@@ -175,61 +184,40 @@ namespace Hotel.iOS
             MapView?.RemoveOverlays();
         }
 
-        public override void ViewWillDisappear(bool animated)
-        {
-            CancelTransferServiceRequest();
-            DisposeSubscriptions();
-            base.ViewWillDisappear(animated);
-        }
-
         public override void BindSubscriptions()
         {
-            this.BackClickObservable = Observable.FromEventPattern(
-                    handler => this.BackButton.TouchUpInside += handler,
-                    handler => this.BackButton.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Framework.Common.Constants.ThrottleMillisecondsSecondsDuration)))
-                .SelectMany(x => x.Take(1))
-                .Select(x => Observable.FromAsync(async () =>
-                {
-                    await BackButtonClick();
-                }))
-                .Concat()
-                .SubscribeOn(TaskPoolScheduler.Default)
-                .ObserveOn(SynchronizationContext.Current)
-                .Subscribe();
-
+            this.BackButton.TouchUpInside += BackButton_TouchUpInside;
             base.BindSubscriptions();
+        }
+
+        private async void BackButton_TouchUpInside(object sender, EventArgs e)
+        {
+            await BackButtonClick();
         }
 
         public override void DisposeSubscriptions()
         {
             this.MapView?.Dispose();
 
-            this.GetCurrentLocationCts?.Cancel();
-            this.GetCurrentLocationCts?.Dispose();
+            this.GetCurrentLocationCts?.Cancel(true);
             this.GetCurrentLocationCts = null;
 
-            this.GetRouteCts?.Cancel();
-            this.GetRouteCts?.Dispose();
+            this.GetRouteCts?.Cancel(true);
             this.GetRouteCts = null;
 
-            this.GetAddressCts?.Cancel();
-            this.GetAddressCts?.Dispose();
+            this.GetAddressCts?.Cancel(true);
             this.GetAddressCts = null;
 
-            this.BackClickObservable?.Dispose();
-            this.BackClickObservable = null;
+            this.BackButton.TouchUpInside -= BackButton_TouchUpInside;
 
             ServicesProvider.AlertProvider.Dismiss();
 
             this.TransferRequestDialog?.DismissViewController(false, null);
-            this.MessageSnackBar?.Dismiss();
+            this.TransferRequestDialog = null;
 
             DisposeFirebaseSubscriptions();
 
             DisposeTransferRequestSubscriptions();
-
-            CancelTransferRequestOnBackground();
 
             base.DisposeSubscriptions();
         }
@@ -270,7 +258,7 @@ namespace Hotel.iOS
             {
                 Task.Run(async () =>
                 {
-                    var iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelMealServiceRequest", ExpirationHandler);
+                    var iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelTransferRequest", ExpirationHandler);
 
                     string firebaseUserToken = string.Empty;
                     ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler((token, error) => { firebaseUserToken = token; }));
@@ -283,8 +271,7 @@ namespace Hotel.iOS
 
                     string updateMealRequestStatusURL = Urls.GetTransferRequestStatusUpdateUrl(this.TransferRequest.Key, ((int)Enums.TransferRequestStatus.UserCanceled).ToString(), "NaN");
 
-                    await Helpers.iOSUtils.GetJson(updateMealRequestStatusURL, CancellationToken.None, headers);
-
+                    await iOSUtils.GetJson(updateMealRequestStatusURL, CancellationToken.None, headers);
 
                     UIApplication.SharedApplication.EndBackgroundTask(iOSTaskId);
                 });
@@ -337,8 +324,8 @@ namespace Hotel.iOS
 
         public override void DeActivated()
         {
-            CancelTransferRequestOnBackground();
             DisposeSubscriptions();
+            CancelTransferRequestOnBackground();
             base.DeActivated();
         }
 
@@ -962,13 +949,12 @@ namespace Hotel.iOS
             {
                 InvokeOnMainThread(() =>
                 {
-                    this.MessageSnackBar?.Dismiss();
-                    this.MessageSnackBar = new TTGSnackbar(iOSConstants.TransferRequestInProgressFound)
+                    TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.TransferRequestInProgressFound)
                     {
                         Duration = TimeSpan.FromSeconds(8),
                         BottomMargin = UIHelpers.GetSnackBarBottomMargin()
                     };
-                    this.MessageSnackBar.Show();
+                    messageSnackBar.Show();
                 });
             }
         }
@@ -2100,6 +2086,12 @@ namespace Hotel.iOS
                     }
                 }
             }
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            //Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(TransferRequestViewController));
+            base.Dispose(disposing);
         }
     }
 }
