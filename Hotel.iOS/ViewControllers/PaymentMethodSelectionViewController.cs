@@ -83,10 +83,14 @@ namespace Hotel.iOS
             BindSubscriptions();
         }
 
-        public override void ViewDidDisappear(bool animated)
+        public override void ViewWillDisappear(bool animated)
         {
-            base.ViewDidDisappear(animated);
             DisposeSubscriptions();
+
+            if (this.IsMovingFromParentViewController)
+                this.View.DisposeEx();
+
+            base.ViewWillDisappear(animated);            
         }
 
         public override void DisposeSubscriptions()
