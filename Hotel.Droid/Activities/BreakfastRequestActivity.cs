@@ -236,7 +236,7 @@ namespace Hotel.Droid.Activities
 
 			if (!(this.breakfastRequestCategoriesRecycler.GetAdapter() is BreakfastRequestCategoriesAdapter existingAdapter))
 			{
-				this.breakfastRequestCategoriesRecycler.SetAdapter(new BreakfastRequestCategoriesAdapter(menuFlatModel, string.Copy(menu.Version), new BreakfastRequestCategoryClickListener(this)));
+				this.breakfastRequestCategoriesRecycler.SetAdapter(new BreakfastRequestCategoriesAdapter(menuFlatModel, menu.Version, new BreakfastRequestCategoryClickListener(this)));
 			}
 			else
 			{
