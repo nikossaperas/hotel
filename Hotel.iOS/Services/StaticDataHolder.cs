@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using Hotel.iOS.Interfaces;
 
-namespace Hotel.iOS.Helpers
+namespace Hotel.iOS.Services
 {
     public class StaticDataHolder : IStaticDataHolder
     {

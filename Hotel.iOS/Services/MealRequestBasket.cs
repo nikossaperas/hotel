@@ -5,24 +5,10 @@ using System.Linq;
 using System.Reactive.Linq;
 using System.Reactive.Subjects;
 using Framework.Models;
+using Hotel.iOS.Interfaces;
 
-namespace Hotel.iOS.Helpers
+namespace Hotel.iOS.Services
 {
-    public interface IMealRequestBasket
-    {
-        void SetMenuModel(List<MealMenuItemFlatModel> menu, string version);
-        int GetBasketCount();
-        void AddItemToBasket(MealMenuItemFlatModel model);
-        void RemoveItemFromBasket(string modelId);
-        void ClearBasket();
-        string GetBasketTotal();
-        List<MealMenuItemFlatModel> GetBasketItems();
-        void BasketChanged();
-        IObservable<bool> GetObservable();
-        void UpdateBasketItemsFromLatestMenu();
-        int GetBasketUniqueCount();
-    }
-
     public class MealRequestBasket : IMealRequestBasket
     {
         private List<MealMenuItemFlatModel> MealMenu { get; set; }

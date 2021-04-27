@@ -16,6 +16,7 @@ using TTGSnackBar;
 using UIKit;
 using Xamarin.Essentials;
 using Microsoft.AppCenter.Analytics;
+using Hotel.iOS.Services;
 
 namespace Hotel.iOS
 {

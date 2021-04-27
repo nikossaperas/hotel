@@ -6,10 +6,8 @@ using Microsoft.AppCenter.Crashes;
 using Xamarin.Essentials;
 using Hotel.iOS.Interfaces;
 
-namespace Hotel.iOS.Helpers
+namespace Hotel.iOS.Services
 {
-    
-
     public class FirebaseClient : IFirebaseClient
     {
         public User User { get; set; }
@@ -21,7 +19,7 @@ namespace Hotel.iOS.Helpers
         public FirebaseClient()
         {
             Firebase.Core.App.Configure();
-            
+
             this.Instance = Database.DefaultInstance;
             this.AuthInstance = Auth.DefaultInstance;
 
@@ -37,41 +35,41 @@ namespace Hotel.iOS.Helpers
             {
                 var useremail = await SecureStorage.GetAsync("FirebaseUserEmail");
                 var userpassword = await SecureStorage.GetAsync("FirebaseUserPassword");
-                
-                if (useremail!=null && userpassword!=null)
+
+                if (useremail != null && userpassword != null)
                 {
                     var authResult = await this.AuthInstance.SignInWithPasswordAsync(useremail.ToString(), userpassword.ToString());
                     this.User = authResult?.User;
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 Crashes.TrackError(ex);
-            }           
+            }
         }
 
         public void Unauthorize()
         {
-           
+
             this.User = null;
         }
 
         public async Task<string> GetIdToken()
         {
-	        try
-	        {
-		        if (this.User == null)
-		        {
-			        await Authorize();
-		        }
-		        var tokenResult = await this.User?.GetIdTokenAsync(true);
-		        return tokenResult;
+            try
+            {
+                if (this.User == null)
+                {
+                    await Authorize();
+                }
+                var tokenResult = await this.User?.GetIdTokenAsync(true);
+                return tokenResult;
             }
-	        catch (Exception ex)
-	        {
+            catch (Exception ex)
+            {
                 Crashes.TrackError(ex);
                 return null;
-	        }
+            }
         }
-    } 
+    }
 }

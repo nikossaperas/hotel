@@ -16,6 +16,7 @@ using Newtonsoft.Json;
 using TTGSnackBar;
 using UIKit;
 using Microsoft.AppCenter.Analytics;
+using Hotel.iOS.Services;
 
 namespace Hotel.iOS
 {

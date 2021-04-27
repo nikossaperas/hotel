@@ -7,6 +7,7 @@ using Framework.Common;
 using Framework.Models;
 using Microsoft.AppCenter.Analytics;
 using Framework.Helpers;
+using Hotel.iOS.Services;
 
 namespace Hotel.iOS
 {

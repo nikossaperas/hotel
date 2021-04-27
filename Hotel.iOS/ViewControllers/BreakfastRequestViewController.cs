@@ -14,6 +14,7 @@ using System.Reactive.Linq;
 using Hotel.iOS.Interfaces;
 using Microsoft.AppCenter.Crashes;
 using Microsoft.AppCenter.Analytics;
+using Hotel.iOS.Services;
 
 namespace Hotel.iOS
 {

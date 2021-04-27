@@ -1,4 +1,5 @@
 ﻿using Hotel.iOS.Helpers;
+using Hotel.iOS.Services;
 using System;
 using static Hotel.iOS.Helpers.NativeDisposer;
 

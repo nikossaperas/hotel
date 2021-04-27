@@ -6,6 +6,7 @@ using System.Reactive.Linq;
 using UIKit;
 using Framework.Models;
 using static Hotel.iOS.Helpers.NativeDisposer;
+using Hotel.iOS.Services;
 
 namespace Hotel.iOS
 {

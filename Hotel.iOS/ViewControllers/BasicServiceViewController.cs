@@ -19,6 +19,7 @@ using TTGSnackBar;
 using Foundation;
 using Microsoft.AppCenter.Analytics;
 using static Hotel.iOS.Helpers.NativeDisposer;
+using Hotel.iOS.Services;
 
 namespace Hotel.iOS.ViewControllers
 {

@@ -10,6 +10,7 @@ using Xamarin.Essentials;
 using Microsoft.AppCenter.Crashes;
 using Microsoft.AppCenter;
 using Microsoft.AppCenter.Analytics;
+using Hotel.iOS.Services;
 
 namespace Hotel.iOS
 {
@@ -116,9 +117,7 @@ namespace Hotel.iOS
 
                         _ = Task.Run(async () =>
                         {
-                            await ServicesProvider.FirebaseClient.Authorize();
-                            ServicesProvider.ServicesClient.StartServices();
-
+                            await ServicesProvider.FirebaseClient.Authorize();  
                             await Clipboard.SetTextAsync(string.Empty);
                         });
                     }

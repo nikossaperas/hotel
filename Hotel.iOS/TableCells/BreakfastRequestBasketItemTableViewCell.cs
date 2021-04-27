@@ -7,6 +7,7 @@ using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
 using Hotel.iOS.Helpers;
+using Hotel.iOS.Services;
 using Microsoft.AppCenter.Crashes;
 using UIKit;
 using Xamarin.Essentials;

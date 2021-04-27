@@ -16,8 +16,7 @@ namespace Hotel.iOS.Services
 
                 builder.Register(c=> new StaticDataHolder()).As<IStaticDataHolder>().SingleInstance();
                 builder.Register(c=> new FirebaseClient()).As<IFirebaseClient>().SingleInstance();
-                builder.Register(c=> new AlertProvider()).As<IAlertProvider>().SingleInstance();
-                builder.Register(c=> new ServicesClient()).As<IServicesClient>().SingleInstance();
+                builder.Register(c=> new AlertProvider()).As<IAlertProvider>().SingleInstance();              
                 builder.Register(c=> new MealRequestBasket()).As<IMealRequestBasket>().SingleInstance();
                 builder.Register(c => new BreakfastRequestBasket()).As<IBreakfastRequestBasket>().SingleInstance();
                 builder.Register(c => new Account()).As<IAccount>().SingleInstance();

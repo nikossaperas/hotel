@@ -21,6 +21,7 @@ using Xamarin.Essentials;
 using Hotel.iOS.Factories;
 using Firebase.Database;
 using System.Reactive.Subjects;
+using Hotel.iOS.Services;
 
 namespace Hotel.iOS
 {

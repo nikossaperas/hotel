@@ -13,6 +13,7 @@ using Framework.Common;
 using Framework.Models;
 using Framework.Interfaces;
 using Hotel.iOS.Factories;
+using Hotel.iOS.Services;
 
 namespace Hotel.iOS
 {

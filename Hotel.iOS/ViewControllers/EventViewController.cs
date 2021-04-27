@@ -10,6 +10,7 @@ using System.Linq;
 using UIKit;
 using Framework.Common;
 using Framework.Helpers;
+using Hotel.iOS.Services;
 
 namespace Hotel.iOS
 {

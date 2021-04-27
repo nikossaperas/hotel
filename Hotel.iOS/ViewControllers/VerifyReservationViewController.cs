@@ -16,6 +16,7 @@ using CoreGraphics;
 using Hotel.iOS.Interfaces;
 using Framework.Common;
 using Framework.Helpers;
+using Hotel.iOS.Services;
 
 namespace Hotel.iOS
 {
@@ -367,8 +368,7 @@ namespace Hotel.iOS
 
                         _ = Task.Run(async () =>
                         {
-                            await ServicesProvider.FirebaseClient.Authorize();
-                            ServicesProvider.ServicesClient.StartServices();
+                            await ServicesProvider.FirebaseClient.Authorize();                           
                         });
 
                         success = true;
@@ -388,8 +388,7 @@ namespace Hotel.iOS
 
                         _ = Task.Run(() =>
                         {
-                            ServicesProvider.FirebaseClient.Unauthorize();
-                            ServicesProvider.ServicesClient.StopServices();
+                            ServicesProvider.FirebaseClient.Unauthorize();                            
                         });
                     }
                 }

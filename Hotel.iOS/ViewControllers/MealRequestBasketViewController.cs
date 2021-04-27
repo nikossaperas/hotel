@@ -21,6 +21,7 @@ using Hotel.iOS.Factories;
 using Framework.Helpers;
 using Hotel.iOS.Listeners;
 using Microsoft.AppCenter.Analytics;
+using Hotel.iOS.Services;
 
 namespace Hotel.iOS
 {

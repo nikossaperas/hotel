@@ -9,6 +9,7 @@ using UIKit;
 using Xamarin.Essentials;
 using Framework.Common;
 using Framework.Helpers;
+using Hotel.iOS.Services;
 
 namespace Hotel.iOS
 {

@@ -9,6 +9,7 @@ using Hotel.iOS.Models;
 using Microsoft.AppCenter.Crashes;
 using UIKit;
 using Framework.Helpers;
+using Hotel.iOS.Services;
 
 namespace Hotel.iOS
 {

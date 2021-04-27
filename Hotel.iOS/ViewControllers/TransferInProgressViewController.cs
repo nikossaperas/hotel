@@ -24,6 +24,7 @@ using Framework.Models;
 using Hotel.iOS.Factories;
 using System.Collections.Generic;
 using Framework.Helpers;
+using Hotel.iOS.Services;
 
 namespace Hotel.iOS
 {
