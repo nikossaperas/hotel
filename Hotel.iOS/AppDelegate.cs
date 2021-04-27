@@ -321,9 +321,7 @@ namespace Hotel.iOS
             if (topViewController is IDisposableViewController topAbstractViewController)
             {
                 topAbstractViewController.Activated();
-            }
-
-            ServicesProvider.ServicesClient.StartServices();
+            }            
         }
 
         private void DeActivated()
@@ -333,9 +331,7 @@ namespace Hotel.iOS
             if (topViewController is IDisposableViewController topAbstractViewController)
             {
                 topAbstractViewController.DeActivated();
-            }
-
-            ServicesProvider.ServicesClient.StopServices();
+            }            
 
             ServicesProvider.AlertProvider?.Dismiss();
         }
