@@ -10,6 +10,7 @@ using Microsoft.AppCenter.Crashes;
 using UIKit;
 using Framework.Helpers;
 using Hotel.iOS.Services;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -40,7 +41,7 @@ namespace Hotel.iOS
             //}
 
             BindSubscriptions();
-            InitEventsFlow();
+            InitFlow();
         }
 
         public override void ViewDidDisappear(bool animated)
@@ -49,7 +50,7 @@ namespace Hotel.iOS
             DisposeSubscriptions();
         }
 
-        private void InitEventsFlow()
+        private void InitFlow()
         {
             if (this.Events != null && this.Events.Any())
             {               
@@ -61,15 +62,33 @@ namespace Hotel.iOS
             
             Task.Run(async () =>
             {
+                string eventsJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.Events.ToString());
+                if (!string.IsNullOrEmpty(eventsJsonString))
+                {
+                    this.Events = Newtonsoft.Json.JsonConvert.DeserializeObject<List<Notification>>(eventsJsonString);
+
+                    InvokeOnMainThread(() =>
+                    {
+                        EventsUIActivityIndicator.Hidden = true;
+                        EventsUIActivityIndicator.StopAnimating();
+                        HandleModel();
+                    });
+
+                    return;
+                }
+
                 this.GetEventsCTS = new CancellationTokenSource();
-                var jsonResult = await iOSUtils.GetJson(Urls.GetEventsUrl(), this.GetEventsCTS.Token, null);
+                eventsJsonString = await iOSUtils.GetJson(Urls.GetEventsUrl(), this.GetEventsCTS.Token, null);
 
                 try
                 {
-                    if (string.IsNullOrWhiteSpace(jsonResult))
+                    if (string.IsNullOrEmpty(eventsJsonString))
                         return;
 
-                    this.Events = Newtonsoft.Json.JsonConvert.DeserializeObject<List<Notification>>(jsonResult);
+                    if (!string.IsNullOrEmpty(eventsJsonString))
+                        ServicesProvider.Cache.Set(Enums.CacheItem.Events.ToString(), eventsJsonString, iOSUtils.GetTimespanUntilStaticContentExpiration());
+
+                    this.Events = Newtonsoft.Json.JsonConvert.DeserializeObject<List<Notification>>(eventsJsonString);
 
                     InvokeOnMainThread(() =>
                     {
@@ -129,8 +148,7 @@ namespace Hotel.iOS
 
         public override void DisposeSubscriptions()
         {            
-            this.GetEventsCTS?.Cancel();
-            this.GetEventsCTS?.Dispose();
+            this.GetEventsCTS?.Cancel(true);
             this.GetEventsCTS = null;           
 
             base.DisposeSubscriptions();
@@ -139,7 +157,7 @@ namespace Hotel.iOS
         public override void Activated()
         {
             BindSubscriptions();
-            InitEventsFlow();
+            InitFlow();
 
             base.Activated();
         }

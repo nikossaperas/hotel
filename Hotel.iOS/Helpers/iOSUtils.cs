@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Foundation;
+using Framework.Common;
 using Microsoft.AppCenter.Crashes;
 using Xamarin.Essentials;
 
@@ -283,6 +284,14 @@ namespace Hotel.iOS.Helpers
                 .ToDictionary(pair => Uri.UnescapeDataString(pair[0]),
                 pair => Uri.UnescapeDataString(pair[1]));
         }
+
+        public static TimeSpan GetTimespanUntilStaticContentExpiration()
+        {
+            DateTime currentDateTime = GetCurrentLocalDateTime();
+            DateTime nextExpirationDateTime = currentDateTime.AddDays(1).Date.Add(Constants.StaticContentExpirationTime);
+            TimeSpan remainingTimeSpan = TimeSpan.FromTicks((nextExpirationDateTime - currentDateTime).Ticks);
+            return remainingTimeSpan;
+        }
     }
 
     public static class PolylineDecoder
@@ -336,7 +345,7 @@ namespace Hotel.iOS.Helpers
                 Crashes.TrackError(ex);
             }
             return poly;
-        }
+        }       
     }
 
     public static class NSDateExtensions
@@ -356,5 +365,5 @@ namespace Hotel.iOS.Helpers
             var date = NSDate.FromTimeIntervalSinceReferenceDate((utcDateTime - reference).TotalSeconds);
             return date;
         }
-    }
+    }   
 }

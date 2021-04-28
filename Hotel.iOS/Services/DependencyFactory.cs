@@ -20,6 +20,7 @@ namespace Hotel.iOS.Services
                 builder.Register(c=> new MealRequestBasket()).As<IMealRequestBasket>().SingleInstance();
                 builder.Register(c => new BreakfastRequestBasket()).As<IBreakfastRequestBasket>().SingleInstance();
                 builder.Register(c => new Account()).As<IAccount>().SingleInstance();
+                builder.Register(c => new FileCache()).As<ICache>().SingleInstance();
 
                 _container = builder.Build();
             }            

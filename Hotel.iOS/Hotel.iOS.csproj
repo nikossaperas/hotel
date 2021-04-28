@@ -407,6 +407,8 @@
     <Compile Include="Services\StaticDataHolder.cs" />
     <Compile Include="Services\FirebaseClient.cs" />
     <Compile Include="Services\ServicesProvider.cs" />
+    <Compile Include="Services\FileCache.cs" />
+    <Compile Include="Interfaces\ICache.cs" />
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">
@@ -1019,7 +1021,7 @@
     </PackageReference>
     <PackageReference Include="Xamarin.Essentials" Version="1.6.1" />
     <PackageReference Include="Newtonsoft.Json">
-      <Version>13.0.1</Version>
+      <Version>12.0.3</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.FFImageLoading">
       <Version>2.4.11.982</Version>
