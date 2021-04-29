@@ -41,17 +41,25 @@ namespace Hotel.iOS
         {
             base.ViewWillAppear(animated);
             BindSubscriptions();
+            InitFlow();
         }
 
-        public override void ViewDidDisappear(bool animated)
+        public override void ViewWillDisappear(bool animated)
         {
-            base.ViewDidDisappear(animated);
             DisposeSubscriptions();
+            base.ViewWillDisappear(animated);            
         }
 
         private void Initialize()
         {
+          
+        }
+
+        private void InitFlow()
+        {
             this.RequestedServiceItemsUILabel.Hidden = true;
+
+            this.RequestedServicesUITableView.Hidden = true;
             this.RequestedServicesUITableView.Source = null;
             this.RequestedServicesUITableView.ReloadData();
 
@@ -209,7 +217,6 @@ namespace Hotel.iOS
 
                 RequestedServicesByTypeDictionary.TryAdd(typeof(T), requestedServicesForType);
 
-
                 QueriesTypeDictionary.TryGetValue(typeof(T), out var query);
                 if (query != null)
                 {
@@ -335,6 +342,7 @@ namespace Hotel.iOS
         public void Activated()
         {
             BindSubscriptions();
+            InitFlow();           
         }
 
         public void DeActivated()
@@ -344,7 +352,7 @@ namespace Hotel.iOS
 
         public void BindSubscriptions()
         {
-
+            
         }
 
         public void DisposeSubscriptions()
@@ -363,7 +371,7 @@ namespace Hotel.iOS
             }
 
             QueriesTypeDictionary?.Clear();
-            RequestedServicesByTypeDictionary?.Clear();
+            RequestedServicesByTypeDictionary?.Clear();            
         }
 
         public void HandleEventSelected(int itemIndex,int buttonSelectionIndex)
@@ -406,7 +414,6 @@ namespace Hotel.iOS
 
             (accountUiNavigationController as UINavigationController)?.PushViewController(transferInProgressViewController, true);
         }
-
 
         public void DetailsControllerDismissed()
         {
