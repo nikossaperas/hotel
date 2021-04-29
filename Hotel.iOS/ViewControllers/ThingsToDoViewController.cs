@@ -7,6 +7,8 @@ using System.Reactive.Linq;
 using Hotel.iOS.Interfaces;
 using Framework.Common;
 using Microsoft.AppCenter.Analytics;
+using FFImageLoading;
+using System.Threading.Tasks;
 
 namespace Hotel.iOS
 {
@@ -35,6 +37,19 @@ namespace Hotel.iOS
             BindSubscriptions();
         }
 
+        public override void ViewWillDisappear(bool animated)
+        {
+            DisposeSubscriptions();
+
+            if (this.IsMovingFromParentViewController)
+            {
+                this.ThingsToDoItemsViewControllers?.Clear();
+                this.View.DisposeEx();
+            }
+
+            base.ViewWillDisappear(animated);
+        }
+
         private void Initialize()
         {
             this.PageViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController("PageViewController") as UIPageViewController;
@@ -48,7 +63,29 @@ namespace Hotel.iOS
             AddChildViewController(this.PageViewController);
             View.AddSubview(this.PageViewController.View);
             this.PageViewController.DidMoveToParentViewController(this);
+        }
 
+        public override void Activated()
+        {
+            BindSubscriptions();
+        }
+
+        public override void DeActivated()
+        {
+            DisposeSubscriptions();
+        }
+
+        public override void BindSubscriptions()
+        {
+            CreateMoveNextUIButton();
+            this.MoveNextUIButton.TouchUpInside += MoveNextUIButton_TouchUpInside;
+            this.PageViewController.DidFinishAnimating += PageViewController_DidFinishAnimating;
+
+            base.BindSubscriptions();
+        }
+
+        private void CreateMoveNextUIButton()
+        {
             this.MoveNextUIButton = new UIButton()
             {
                 Frame = new CoreGraphics.CGRect(0, 0, 44, 44)
@@ -70,37 +107,6 @@ namespace Hotel.iOS
             NSLayoutConstraint.Create(this.MoveNextUIButton, NSLayoutAttribute.Bottom, NSLayoutRelation.Equal, this.BottomLayoutGuide, NSLayoutAttribute.Top, 1f, -11).Active = true;
 
             View.BringSubviewToFront(this.MoveNextUIButton);
-        }
-
-        public override void Activated()
-        {
-            BindSubscriptions();
-        }
-
-        public override void DeActivated()
-        {
-            DisposeSubscriptions();
-        }
-
-        public override void ViewWillDisappear(bool animated)
-        {
-            DisposeSubscriptions();
-
-            if (this.IsMovingFromParentViewController)
-            {
-                this.ThingsToDoItemsViewControllers?.Clear();
-                this.View.DisposeEx();
-            }                
-
-            base.ViewWillDisappear(animated);
-        }
-
-        public override void BindSubscriptions()
-        {  
-            this.MoveNextUIButton.TouchUpInside += MoveNextUIButton_TouchUpInside;
-            this.PageViewController.DidFinishAnimating += PageViewController_DidFinishAnimating;
-
-            base.BindSubscriptions();
         }
 
         private void MoveNextUIButton_TouchUpInside(object sender, EventArgs e)
@@ -164,11 +170,11 @@ namespace Hotel.iOS
 
         public override void DisposeSubscriptions()
         {
-            this.MoveNextUIButton?.RemoveFromSuperview();
-            this.MoveNextUIButton?.Dispose();
-
             this.MoveNextUIButton.TouchUpInside -= MoveNextUIButton_TouchUpInside;
             this.PageViewController.DidFinishAnimating -= PageViewController_DidFinishAnimating;
+
+            this.MoveNextUIButton?.RemoveFromSuperview();
+            this.MoveNextUIButton?.Dispose();
 
             base.DisposeSubscriptions();
         }

@@ -290,6 +290,14 @@ namespace Hotel.iOS
             // Called when the application is about to terminate. Save data, if needed. See also DidEnterBackground.
         }
 
+        public override void ReceiveMemoryWarning(UIApplication application)
+        {
+            _ = Task.Run(async () => {
+                await ImageService.Instance.InvalidateCacheAsync(FFImageLoading.Cache.CacheType.Memory);
+            });
+            base.ReceiveMemoryWarning(application);
+        }
+
         private void SetUpAppCenter()
         {
             InvokeOnMainThread(() =>
