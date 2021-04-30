@@ -67,9 +67,13 @@ namespace Hotel.iOS
 		}
 
 		public override void ViewWillDisappear(bool animated)
-		{			
+		{
+			CancelBreakfastServiceRequest();
 			DisposeSubscriptions();
-			this.View.DisposeEx();
+
+			if (this.IsMovingFromParentViewController)
+				this.View.DisposeEx();
+
 			base.ViewWillDisappear(animated);
 		}
 
