@@ -342,23 +342,7 @@ namespace Hotel.iOS
             }            
 
             ServicesProvider.AlertProvider?.Dismiss();
-        }
-
-        public void ShowMessageForInProgressTransferRequest()
-        {
-            InvokeOnMainThread(() =>
-            {
-                var topViewController = UIHelpers.FindTopViewController(UIHelpers.FindPresentedViewController());
-                if (topViewController is TransferRequestViewController)
-                {
-                    //do nothing if current view controller is TransferRequestViewController
-                }
-                else
-                {
-                    ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.YouHaveATransferRequestInProgress);
-                }
-            });
-        }
+        }       
     }
 }
 

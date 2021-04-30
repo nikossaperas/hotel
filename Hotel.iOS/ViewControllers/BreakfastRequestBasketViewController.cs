@@ -649,12 +649,6 @@ namespace Hotel.iOS
 			base.DeActivated();
 		}
 
-		protected override void Dispose(bool disposing)
-		{
-			//Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(BreakfastRequestBasketViewController));
-			base.Dispose(disposing);
-		}
-
 		private void ExpirationHandler()
 		{
 			Analytics.TrackEvent("Canceling Meal Service Request on background expired");
@@ -853,6 +847,12 @@ namespace Hotel.iOS
 					}
 				}
 			}
+		}
+
+		protected override void Dispose(bool disposing)
+		{
+			//Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(BreakfastRequestBasketViewController));
+			base.Dispose(disposing);
 		}
 	}
 }

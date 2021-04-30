@@ -11,6 +11,7 @@ using UIKit;
 using Framework.Helpers;
 using Hotel.iOS.Services;
 using Framework.Common;
+using Microsoft.AppCenter.Analytics;
 
 namespace Hotel.iOS
 {
@@ -44,44 +45,43 @@ namespace Hotel.iOS
             InitFlow();
         }
 
-        public override void ViewDidDisappear(bool animated)
+        public override void ViewWillDisappear(bool animated)
         {
-            base.ViewDidDisappear(animated);
             DisposeSubscriptions();
+
+            if (this.IsMovingFromParentViewController)
+                this.View.DisposeEx();
+
+            base.ViewWillDisappear(animated);
         }
 
         private void InitFlow()
         {
-            if (this.Events != null && this.Events.Any())
-            {               
-                return;
-            }                
-
             EventsUIActivityIndicator.Hidden = false;
             EventsUIActivityIndicator.StartAnimating();
-            
+
             Task.Run(async () =>
             {
-                string eventsJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.Events.ToString());
-                if (!string.IsNullOrEmpty(eventsJsonString))
-                {
-                    this.Events = Newtonsoft.Json.JsonConvert.DeserializeObject<List<Notification>>(eventsJsonString);
-
-                    InvokeOnMainThread(() =>
-                    {
-                        EventsUIActivityIndicator.Hidden = true;
-                        EventsUIActivityIndicator.StopAnimating();
-                        HandleModel();
-                    });
-
-                    return;
-                }
-
-                this.GetEventsCTS = new CancellationTokenSource();
-                eventsJsonString = await iOSUtils.GetJson(Urls.GetEventsUrl(), this.GetEventsCTS.Token, null);
-
                 try
                 {
+                    string eventsJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.Events.ToString());
+                    if (!string.IsNullOrEmpty(eventsJsonString))
+                    {
+                        this.Events = Newtonsoft.Json.JsonConvert.DeserializeObject<List<Notification>>(eventsJsonString);
+
+                        InvokeOnMainThread(() =>
+                        {
+                            EventsUIActivityIndicator.Hidden = true;
+                            EventsUIActivityIndicator.StopAnimating();
+                            HandleModel();
+                        });
+
+                        return;
+                    }
+
+                    this.GetEventsCTS = new CancellationTokenSource();
+                    eventsJsonString = await iOSUtils.GetJson(Urls.GetEventsUrl(), this.GetEventsCTS.Token, null);
+
                     if (string.IsNullOrEmpty(eventsJsonString))
                         return;
 
@@ -92,11 +92,11 @@ namespace Hotel.iOS
 
                     InvokeOnMainThread(() =>
                     {
-                            EventsUIActivityIndicator.Hidden = true;
-                            EventsUIActivityIndicator.StopAnimating();
-                            HandleModel();
+                        EventsUIActivityIndicator.Hidden = true;
+                        EventsUIActivityIndicator.StopAnimating();
+                        HandleModel();
                     });
-                }                
+                }
                 catch (Exception ex)
                 {
                     Crashes.TrackError(ex);
@@ -147,9 +147,9 @@ namespace Hotel.iOS
         }
 
         public override void DisposeSubscriptions()
-        {            
+        {
             this.GetEventsCTS?.Cancel(true);
-            this.GetEventsCTS = null;           
+            this.GetEventsCTS = null;
 
             base.DisposeSubscriptions();
         }
@@ -190,8 +190,8 @@ namespace Hotel.iOS
 
             public override UITableViewCell GetCell(UITableView tableView, NSIndexPath indexPath)
             {
-                this.WeakEventsViewController.TryGetTarget(out EventsViewController transferRequestViewController);
-                var events = transferRequestViewController?.Events;
+                this.WeakEventsViewController.TryGetTarget(out EventsViewController eventsViewController);
+                List<Notification> events = eventsViewController?.Events;
                 var tableCell = tableView.DequeueReusableCell("EventUITableViewCell");
                 var eventItem = events?.ElementAtOrDefault(indexPath.Row);
                 if (tableCell is EventUITableViewCell eventUITableViewCell && eventItem != null)
@@ -217,6 +217,12 @@ namespace Hotel.iOS
 
                 tableView.DeselectRow(indexPath, false);
             }
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            //Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(EventsViewController));
+            base.Dispose(disposing);
         }
     }
 }

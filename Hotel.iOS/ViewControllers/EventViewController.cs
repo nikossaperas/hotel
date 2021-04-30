@@ -11,131 +11,177 @@ using UIKit;
 using Framework.Common;
 using Framework.Helpers;
 using Hotel.iOS.Services;
+using Microsoft.AppCenter.Analytics;
 
 namespace Hotel.iOS
 {
-	public partial class EventViewController : AbstractViewController
-	{
-		public Notification Event { get; set; }
-		public string EventId { get; set; }
-		private CancellationTokenSource GetEventsCTS { get; set; }
-		public List<Notification> Events { get; set; }
+    public partial class EventViewController : AbstractViewController
+    {
+        public Notification Event { get; set; }
+        public string EventId { get; set; }
+        private CancellationTokenSource GetEventsCTS { get; set; }
+        public List<Notification> Events { get; set; }
 
-		public EventViewController(IntPtr handle) : base(handle)
-		{
+        public EventViewController(IntPtr handle) : base(handle)
+        {
 
-		}
+        }
 
-		public override void ViewDidLoad()
-		{
-			base.ViewDidLoad();
-			Initialize();
-		}
+        public override void ViewDidLoad()
+        {
+            base.ViewDidLoad();
+            Initialize();
+        }
 
-		private void Initialize()
-		{
-			if(EventId!=null)
+        public override void ViewWillAppear(bool animated)
+        {
+            base.ViewWillAppear(animated);
+
+            this.Title = "Event";
+            this.NavigationController.NavigationBar.Hidden = false;
+            if (this.NavigationController.NavigationBar.TopItem != null)
             {
-				Task.Run(async () =>
-				{
-					this.GetEventsCTS = new CancellationTokenSource();
-					var jsonResult = await Helpers.iOSUtils.GetJson(Urls.GetEventsUrl(), this.GetEventsCTS.Token, null);
+                var backBatButtonTitle = !string.IsNullOrEmpty(this.EventId) ? "Back" : "Events";
 
-					try
-					{
-						if (string.IsNullOrWhiteSpace(jsonResult))
-							return;
+                UIBarButtonItem backButton = new UIBarButtonItem(backBatButtonTitle, UIBarButtonItemStyle.Bordered, null, null);
+                backButton.SetTitleTextAttributes(new UITextAttributes { TextColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(27, 49, 71)) }, UIControlState.Normal);
+                backButton.TintColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(27, 49, 71));
 
-						this.Events = Newtonsoft.Json.JsonConvert.DeserializeObject<List<Notification>>(jsonResult);
+                this.NavigationController.NavigationBar.TopItem.BackBarButtonItem = backButton;
+            }
 
-						InvokeOnMainThread(() =>
-						{
-							this.Event = this.Events.FirstOrDefault(e=>e.Id.ToString() == this.EventId);
+            BindSubscriptions();
+            InitFlow();
+        }
+
+        public override void ViewWillDisappear(bool animated)
+        {
+            DisposeSubscriptions();
+
+            if (this.IsMovingFromParentViewController)
+                this.View.DisposeEx();
+
+            base.ViewWillDisappear(animated);
+        }
+
+        private void Initialize()
+        {
+
+        }
+
+        private void InitFlow()
+        {
+            if (this.EventId != null)
+            {
+                Task.Run(async () =>
+                {
+                    try
+                    {
+                        //Get events from Cache if not in there make the web request
+                        string eventsJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.Events.ToString());
+                        if (!string.IsNullOrEmpty(eventsJsonString))
+                        {
+                            this.Events = Newtonsoft.Json.JsonConvert.DeserializeObject<List<Notification>>(eventsJsonString);
+                            this.Event = this.Events.FirstOrDefault(e => e.Id == int.Parse(this.EventId));
 
                             if (this.Event != null)
                             {
-								SetContent();
+                                SetContent();
+                                return;
                             }
-							else
-                            {
-								(UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
-							}
-						});
-					}
-					catch (Exception ex)
-					{
-						Crashes.TrackError(ex);
+                        }
 
-						InvokeOnMainThread(() =>
-						{							
-							ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
-						});
-					}
-				});
-			}
+                        this.GetEventsCTS = new CancellationTokenSource();
+                        eventsJsonString  = await iOSUtils.GetJson(Urls.GetEventsUrl(), this.GetEventsCTS.Token, null);
+
+                        if (string.IsNullOrWhiteSpace(eventsJsonString))
+                        { return; }
+                        else
+                        {
+                            ServicesProvider.Cache.Set(Enums.CacheItem.Events.ToString(), eventsJsonString, iOSUtils.GetTimespanUntilStaticContentExpiration());
+                        }
+
+                        this.Events = Newtonsoft.Json.JsonConvert.DeserializeObject<List<Notification>>(eventsJsonString);
+                        this.Event = this.Events.FirstOrDefault(e => e.Id.ToString() == this.EventId);
+
+                        InvokeOnMainThread(() =>
+                        {
+                            if (!UIHelpers.IsViewControllerVisible(this))
+                                return;
+
+                            if (this.Event != null)
+                            {
+                                SetContent();
+                            }
+                            else
+                            {
+                                (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
+                            }
+                        });
+                    }
+                    catch (Exception ex)
+                    {
+                        Crashes.TrackError(ex);
+
+                        InvokeOnMainThread(() =>
+                        {
+                            if (!UIHelpers.IsViewControllerVisible(this))
+                                return;
+
+                            ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
+                        });
+                    }
+                });
+            }
             else
             {
-				SetContent();
-			}		
-		}
+                SetContent();
+            }
+        }
 
-		private void SetContent()
+        private void SetContent()
         {
-			this.EventDescriptionUILabel.Text = Event.Text;
+            if (this.Event == null)
+                return;
 
-			ImageService.Instance.LoadUrl(Urls.GetEventsImageUrl(Event.ImageName))
-				.LoadingPlaceholder("Loading", FFImageLoading.Work.ImageSource.ApplicationBundle)
-				.Retry(Constants.ImageRetryAttempts)
-				.FadeAnimation(true)
-				.Into(this.EventUIImageView);
-		}
+            this.EventDescriptionUILabel.Text = Event.Text;
 
-		public override void ViewWillAppear(bool animated)
-		{
-			base.ViewWillAppear(animated);
+            ImageService.Instance.LoadUrl(Urls.GetEventsImageUrl(Event.ImageName))
+                .LoadingPlaceholder("Loading", FFImageLoading.Work.ImageSource.ApplicationBundle)
+                .Retry(Constants.ImageRetryAttempts)
+                .FadeAnimation(true)
+                .Into(this.EventUIImageView);
+        }
 
-			this.Title = "Event";
-			this.NavigationController.NavigationBar.Hidden = false;
-			if (this.NavigationController.NavigationBar.TopItem != null)
-			{
-				var backBatButtonTitle = !string.IsNullOrEmpty(this.EventId) ? "Back" : "Events";
+        public override void Activated()
+        {
+            BindSubscriptions();
+            InitFlow();
+            base.Activated();
+        }
 
-				UIBarButtonItem backButton = new UIBarButtonItem(backBatButtonTitle, UIBarButtonItemStyle.Bordered, null, null);
-				backButton.SetTitleTextAttributes(new UITextAttributes { TextColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(27, 49, 71)) }, UIControlState.Normal);
-				backButton.TintColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(27, 49, 71));
+        public override void DeActivated()
+        {
+            DisposeSubscriptions();
+            base.DeActivated();
+        }
 
-				this.NavigationController.NavigationBar.TopItem.BackBarButtonItem = backButton;				
-			}
+        public override void BindSubscriptions()
+        {
+            base.BindSubscriptions();
+        }
 
-			BindSubscriptions();
-		}
+        public override void DisposeSubscriptions()
+        {
+            this.GetEventsCTS?.Cancel(true);
+            this.GetEventsCTS = null;
+            base.DisposeSubscriptions();
+        }
 
-		public override void Activated()
-		{
-			BindSubscriptions();
-			base.Activated();
-		}
-
-		public override void DeActivated()
-		{
-			DisposeSubscriptions();
-			base.DeActivated();
-		}
-
-		public override void ViewDidDisappear(bool animated)
-		{
-			base.ViewDidDisappear(animated);
-			DisposeSubscriptions();
-		}
-
-		public override void BindSubscriptions()
-		{
-			base.BindSubscriptions();
-		}
-
-		public override void DisposeSubscriptions()
-		{
-			base.DisposeSubscriptions();
-		}
-	}
+        protected override void Dispose(bool disposing)
+        {
+            //Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(EventViewController));            
+            base.Dispose(disposing);
+        }
+    }
 }
