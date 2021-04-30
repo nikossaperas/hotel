@@ -12,6 +12,7 @@ using Framework.Helpers;
 using Hotel.iOS.Interfaces;
 using Hotel.iOS.Services;
 using Framework.Common;
+using Microsoft.AppCenter.Analytics;
 
 namespace Hotel.iOS
 {
@@ -43,9 +44,13 @@ namespace Hotel.iOS
             InitFlow();
         }
 
-        public override void ViewDidDisappear(bool animated)
+        public override void ViewWillDisappear(bool animated)
         {
-            base.ViewDidDisappear(animated);
+            base.ViewWillDisappear(animated);
+
+            if (this.IsMovingFromParentViewController)
+                this.View.DisposeEx();
+
             DisposeSubscriptions();
         }
 
@@ -56,6 +61,11 @@ namespace Hotel.iOS
 
         private void InitFlow()
         {
+            if (this.InfoItemUITableView?.Source != null)
+            {
+                return;
+            }                
+
             InformationItemsUIActivityIndicator.Hidden = false;
             InformationItemsUIActivityIndicator.StartAnimating();
 
@@ -117,6 +127,7 @@ namespace Hotel.iOS
 
         public override void BindSubscriptions()
         {
+
             base.BindSubscriptions();
         }
 
@@ -124,12 +135,32 @@ namespace Hotel.iOS
         {
             GetInformationItemsCTS?.Cancel(true);            
             GetInformationItemsCTS = null;
+
+            //Dispose all click subscriptions on all cells!
+            for (int s = 0; s < this.InfoItemUITableView.NumberOfSections(); s++)
+            {
+                var totalRows = this.InfoItemUITableView.NumberOfRowsInSection(s);
+                for (int i = 0; i < totalRows; i++)
+                {
+                    try
+                    {
+                        IDisposableTableCell disposableTableCell = this.InfoItemUITableView.CellAt(NSIndexPath.FromRowSection(i, 0)) as IDisposableTableCell;
+                        disposableTableCell?.DisposeSubscriptions();
+                    }
+                    catch (Exception ex)
+                    {
+                        Crashes.TrackError(ex);
+                    }
+                }
+            }
+
             base.DisposeSubscriptions();
         }
 
         public override void Activated()
         {
             BindSubscriptions();
+            InitFlow();
             base.Activated();
         }
 
@@ -189,6 +220,12 @@ namespace Hotel.iOS
             {
 
             }
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            //Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(InformationItemsViewController));
+            base.Dispose(disposing);
         }
     }
 }
