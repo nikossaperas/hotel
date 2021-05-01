@@ -241,11 +241,11 @@ namespace Hotel.iOS
 
             if (typeof(T) == typeof(TransferRequest))
             {
-                serviceRequestModels.AddRange(TransferRequestModelsFactory.FromSnapshots(snapShot));
+                serviceRequestModels.AddRange(TransferRequestModelsFactory.FromFirebaseObjects(snapShot));
             }
             else if (typeof(T) == typeof(MealRequest))
             {
-                serviceRequestModels.AddRange(MealRequestModelsFactory.FromSnapshots(snapShot));
+                serviceRequestModels.AddRange(MealRequestModelsFactory.FromFirebaseObjects(snapShot));
             }
             else if (typeof(T) == typeof(SunbedRequest))
             {
@@ -278,15 +278,7 @@ namespace Hotel.iOS
                 List<LateCheckOutRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new LateCheckOutRequest(r)).ToList();
 
                 serviceRequestModels.AddRange(typedBasicServiceRequests);
-            }
-            else if (typeof(T) == typeof(BaggageRequest))
-            {
-                var basicServiceRequests = BasicServiceRequestModelsFactory.FromFirebaseObjects(snapShot);
-
-                List<BaggageRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new BaggageRequest(r)).ToList();
-
-                serviceRequestModels.AddRange(typedBasicServiceRequests);
-            }
+            }          
             else if (typeof(T) == typeof(BaggageRequest))
             {
                 var basicServiceRequests = BasicServiceRequestModelsFactory.FromFirebaseObjects(snapShot);
@@ -313,11 +305,7 @@ namespace Hotel.iOS
             }
             else if (typeof(T) == typeof(BreakfastRequest))
             {
-                var basicServiceRequests = BasicServiceRequestModelsFactory.FromFirebaseObjects(snapShot);
-
-                List<BreakfastRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new BreakfastRequest(r)).ToList();
-
-                serviceRequestModels.AddRange(typedBasicServiceRequests);
+                serviceRequestModels.AddRange(BreakfastRequestModelFactory.FromFirebaseObjects(snapShot));
             }
             else if (typeof(T) == typeof(DoNotDisturbRequest))
             {
@@ -374,7 +362,7 @@ namespace Hotel.iOS
             RequestedServicesByTypeDictionary?.Clear();            
         }
 
-        public void HandleEventSelected(int itemIndex,int buttonSelectionIndex)
+        public void HandleRequestSelected(int itemIndex,int buttonSelectionIndex)
         {
             var selectedItem = this.RequestedServices?.ElementAtOrDefault(itemIndex);
             if (selectedItem is MealRequest mealRequestSelectedItem)
@@ -395,6 +383,10 @@ namespace Hotel.iOS
                 {
                     GoToTransferInProgressViewController(transferRequestSelectedItem.Key);
                 }
+            }
+            else if (selectedItem is BreakfastRequest breakfastRequestSelectedItem)
+            {
+                //TODO:Implement the BreakfastRequestDetailsViewController
             }
         }
 
@@ -479,7 +471,7 @@ namespace Hotel.iOS
             public override void RowSelected(UITableView tableView, NSIndexPath indexPath)
             {
                 this.WeakRequestedSevicesViewController.TryGetTarget(out RequestedSevicesViewController requestedSevicesViewController);
-                requestedSevicesViewController?.HandleEventSelected(indexPath.Row,(int)tableView.Tag);
+                requestedSevicesViewController?.HandleRequestSelected(indexPath.Row,(int)tableView.Tag);
 
                 tableView.DeselectRow(indexPath, false);
             }

@@ -914,7 +914,7 @@ namespace Hotel.iOS
                 string transferRequestInProgressKey = string.Empty;
                 if (snapshot != null && snapshot.HasChildren)
                 {
-                    var transferRequest = TransferRequestModelsFactory.FromSnapshot(snapshot);
+                    var transferRequest = TransferRequestModelsFactory.FromFirebaseObject(snapshot);
                     transferRequestInProgressKey = transferRequest.InProgressKey;
                 }
                 HandleCheckForInProgressTransferRequests(transferRequestInProgressKey);

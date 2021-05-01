@@ -232,7 +232,7 @@ namespace Hotel.iOS
                         this.RequestedServiceItemTotalLabel.Hidden = false;
                         this.RequestedServiceItemTotalLabel.Hidden = true;
                         this.RequestedServiceItemInProgressButton.Hidden = true;
-                        this.RequestedServiceItemTypeTitleUILabel.Text = "Breakfast In Bed Request";
+                        this.RequestedServiceItemTypeTitleUILabel.Text = "Breakfast Request";
                         this.RequestedServiceItemStatusUILabel.Text = "Status: " + breakfastInBedRequest.Status.GetDisplayText();
                         this.RequestedServiceItemRequestedOnUILAbel.Text = "Requested on: " + Helpers.iOSUtils.GetDateFromUnixTimeMilliseconds(breakfastInBedRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");                        
                         

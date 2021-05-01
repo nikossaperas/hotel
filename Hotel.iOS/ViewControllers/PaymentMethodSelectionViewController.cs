@@ -308,7 +308,7 @@ namespace Hotel.iOS
                         {
                             if (snapshot != null && snapshot.HasChildren)
                             {
-                                TransferRequest transferRequest = TransferRequestModelsFactory.FromSnapshot(snapshot);
+                                TransferRequest transferRequest = TransferRequestModelsFactory.FromFirebaseObject(snapshot);
                                 HandleTransferRequestItemResponse(transferRequest);
                             }
                         });
@@ -325,7 +325,7 @@ namespace Hotel.iOS
                         {
                             if (snapshot != null && snapshot.HasChildren)
                             {
-                                MealRequest mealRequest = MealRequestModelsFactory.FromSnapshot(snapshot);
+                                MealRequest mealRequest = MealRequestModelsFactory.FromFirebaseObject(snapshot);
                                 HandleMealRequestItemResponse(mealRequest);
                             }
                         });

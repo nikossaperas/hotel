@@ -1,22 +1,18 @@
 ﻿using Foundation;
 using System;
-using System.Reactive.Concurrency;
 using System.Reactive.Linq;
-using System.Threading;
 using UIKit;
 using Hotel.iOS.Helpers;
 using System.Linq;
 using System.Collections.Generic;
 using Hotel.iOS.Interfaces;
-using Framework.Common;
 using Framework.Models;
 using Hotel.iOS.Factories;
 
 namespace Hotel.iOS
 {
     public partial class MealRequestDetailsViewController : UIViewController, IDisposableViewController
-    {        
-        private IDisposable CloseClickObservable { get; set; }
+    {  
         private MealRequest MealRequest { get; set; }
         private IOnDismissedListener DismissedListener { get; set; }
 
@@ -74,17 +70,12 @@ namespace Hotel.iOS
 
         private void BindSubscriptions()
         {
-            this.CloseClickObservable = this.CloseClickObservable ?? Observable.FromEventPattern(
-                  handler => this.CloseUIButton.TouchUpInside += handler,
-                  handler => this.CloseUIButton.TouchUpInside -= handler)
-              .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-              .SelectMany(x => x.Take(1))
-              .SubscribeOn(TaskPoolScheduler.Default)
-              .ObserveOn(SynchronizationContext.Current)
-              .Subscribe(onNext: (obj) =>
-              {                  
-                  this.DismissViewController(true, null);
-              });
+            this.CloseUIButton.TouchUpInside += CloseUIButton_TouchUpInside;
+        }
+
+        private void CloseUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+            this.DismissViewController(true, null);
         }
 
         public void DeActivated()
@@ -94,8 +85,8 @@ namespace Hotel.iOS
 
         private void DisposeSubscriptions()
         {
-            this.CloseClickObservable?.Dispose();
-            this.CloseClickObservable = null;
+            this.CloseUIButton.TouchUpInside -= CloseUIButton_TouchUpInside;
+
             this.MealRequest = null;
             this.MealRequestDetailsBasketItemsUITableView.Source = null;
         }

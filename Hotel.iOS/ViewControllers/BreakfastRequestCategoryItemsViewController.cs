@@ -110,6 +110,7 @@ namespace Hotel.iOS
             }
 
             this.BreakfastRequestCategoryItemsUITableView.Source = new BreakfastCategoryItemsTableViewSource(ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().Where(i=>i.CategoryId == category.Id).Select(i=>i.GetCopy()).ToList(), ServicesProvider.BreakfastRequestBasket.GetBreakfastMenuVersion());
+            this.BreakfastRequestCategoryItemsUITableView.ReloadData();
 
             HideBottomSheetDialogView();
 
@@ -364,26 +365,37 @@ namespace Hotel.iOS
 
         public void CategoryItemClicked(string itemId)
         {
-            BreakfastMenuItemFlatModel item = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == itemId);
-            if (item == null)
-                return;
+            MainThread.BeginInvokeOnMainThread(async () => {
 
-            if (item.IsAvailable)
-            {
-                //Show the botom shit dialog fragment
-                this.ItemId = itemId;
-                ShowBottomSheetDialogView();
-            }
-            else
-            {
-                //Show Snackbar!
-                TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.CategoryItemNotAvailiable)
+                if (!await ServicesProvider.Account.ValidReservation())
                 {
-                    Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds/2),
-                    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                };
-                messageSnackBar.Show();
-            }            
+                    ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseVerifyYourReservationFirst);
+                }
+                else
+                {
+
+                    BreakfastMenuItemFlatModel item = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == itemId);
+                    if (item == null)
+                        return;
+
+                    if (item.IsAvailable)
+                    {
+                        //Show the botom shit dialog fragment
+                        this.ItemId = itemId;
+                        ShowBottomSheetDialogView();
+                    }
+                    else
+                    {
+                        //Show Snackbar!
+                        TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.CategoryItemNotAvailiable)
+                        {
+                            Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds / 2),
+                            BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                        };
+                        messageSnackBar.Show();
+                    }
+                }
+            });
         }
 
         private void ShowBottomSheetDialogView()
@@ -461,25 +473,35 @@ namespace Hotel.iOS
 
             public override UITableViewCell GetCell(UITableView tableView, NSIndexPath indexPath)
             {
-                var tableCell = tableView.DequeueReusableCell("BreakfastRequestCategoryItemsTableViewCell");
-
-                tableCell.SelectionStyle = UITableViewCellSelectionStyle.None;
-
-                int itemOneIndex = indexPath.Row * 2;
-                int itemTwoIndex = itemOneIndex + 1;
-
-                BreakfastMenuItemFlatModel modelOneItem = itemOneIndex <= this.BreakfastCategoryItemsModels.Count - 1 ? this.BreakfastCategoryItemsModels[itemOneIndex] : null;
-                BreakfastMenuItemFlatModel modelTwoItem = itemOneIndex <= this.BreakfastCategoryItemsModels.Count - 1 ? this.BreakfastCategoryItemsModels[itemTwoIndex] : null;
-
-                if (tableCell is BreakfastRequestCategoryItemsTableViewCell breakfastRequestCategoryItemsTableViewCell)
+                //Request Item Cell
+                if (indexPath.Row < GetRowsCount())
                 {
-                    breakfastRequestCategoryItemsTableViewCell.MakeLayout();
-                    breakfastRequestCategoryItemsTableViewCell.UpdateContent(modelOneItem,modelTwoItem);
-                    breakfastRequestCategoryItemsTableViewCell.SetClickListener(new CategoryItemClickListener());
-                    breakfastRequestCategoryItemsTableViewCell.BindSubscriptions();
-                }
+                    var tableCell = tableView.DequeueReusableCell("BreakfastRequestCategoryItemsTableViewCell");
 
-                return tableCell;
+                    tableCell.SelectionStyle = UITableViewCellSelectionStyle.None;
+
+                    int itemOneIndex = indexPath.Row * 2;
+                    int itemTwoIndex = itemOneIndex + 1;
+
+                    BreakfastMenuItemFlatModel modelOneItem = itemOneIndex <= this.BreakfastCategoryItemsModels.Count - 1 ? this.BreakfastCategoryItemsModels[itemOneIndex] : null;
+                    BreakfastMenuItemFlatModel modelTwoItem = itemOneIndex <= this.BreakfastCategoryItemsModels.Count - 1 ? this.BreakfastCategoryItemsModels[itemTwoIndex] : null;
+
+                    if (tableCell is BreakfastRequestCategoryItemsTableViewCell breakfastRequestCategoryItemsTableViewCell)
+                    {
+                        breakfastRequestCategoryItemsTableViewCell.MakeLayout();
+                        breakfastRequestCategoryItemsTableViewCell.UpdateContent(modelOneItem, modelTwoItem);
+                        breakfastRequestCategoryItemsTableViewCell.SetClickListener(new CategoryItemClickListener());
+                        breakfastRequestCategoryItemsTableViewCell.BindSubscriptions();
+                    }
+
+                    return tableCell;
+                }
+                else
+                {
+                    //Footer Cell
+                    var tableCell = tableView.DequeueReusableCell("BreakfastRequestCategoryItemsFooterTableViewCell");
+                    return tableCell;
+                }
             }
 
             public override nint NumberOfSections(UITableView tableView)
@@ -489,7 +511,14 @@ namespace Hotel.iOS
 
             public override nint RowsInSection(UITableView tableview, nint section)
             {
-                return (int)Math.Ceiling((decimal)this.BreakfastCategoryItemsModels.Count / 2);
+                int footerCell = 1;
+
+                return GetRowsCount() + footerCell;
+            }
+
+            private int GetRowsCount()
+            {
+                return ((int)Math.Ceiling((decimal)this.BreakfastCategoryItemsModels.Count / 2));
             }
         }
 

@@ -147,8 +147,7 @@ namespace Hotel.iOS
                 InvokeOnMainThread(() =>
                 {
                     this.SubmitMealRequestClickRegulator?.Reset(nameof(MealRequestBasketUIButton_TouchUpInside));
-                    MealRequestButtonStopLoading();
-                    ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseVerifyYourReservationFirst);
+                    MealRequestButtonStopLoading();                   
                 });
             }
             else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())

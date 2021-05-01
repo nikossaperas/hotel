@@ -409,6 +409,13 @@
     <Compile Include="Services\ServicesProvider.cs" />
     <Compile Include="Services\FileCache.cs" />
     <Compile Include="Interfaces\ICache.cs" />
+    <BundleResource Include="Resources\thank_you.json" />
+    <BundleResource Include="Resources\welcome.json" />
+    <BundleResource Include="Resources\bus.json" />
+    <Compile Include="TableCells\BreakfastRequestCategoryItemsFooterTableViewCell.cs" />
+    <Compile Include="TableCells\BreakfastRequestCategoryItemsFooterTableViewCell.designer.cs">
+      <DependentUpon>BreakfastRequestCategoryItemsFooterTableViewCell.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">

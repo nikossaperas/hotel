@@ -351,7 +351,7 @@ namespace Hotel.iOS
 					}
 					else
 					{
-						HandleTransferRequestItemResponse(TransferRequestModelsFactory.FromSnapshot(snapshot));
+						HandleTransferRequestItemResponse(TransferRequestModelsFactory.FromFirebaseObject(snapshot));
 					}
 				});
 			}
@@ -370,7 +370,7 @@ namespace Hotel.iOS
 					}
 					else
 					{
-						HandleMealRequestItemResponse(MealRequestModelsFactory.FromSnapshot(snapshot));
+						HandleMealRequestItemResponse(MealRequestModelsFactory.FromFirebaseObject(snapshot));
 					}
 				});
 			}
