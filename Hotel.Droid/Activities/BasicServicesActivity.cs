@@ -25,6 +25,7 @@ using AndroidX.Core.App;
 using Hotel.Droid.Listeners;
 using Object = Java.Lang.Object;
 using Observable = System.Reactive.Linq.Observable;
+using Newtonsoft.Json;
 
 namespace Hotel.Droid.Activities
 {
@@ -45,10 +46,9 @@ namespace Hotel.Droid.Activities
 		private IObservable<BasicServiceRequest> BasicServiceRequestObservable { get; set; }
 		private IDisposable BasicServiceRequestSubscription { get; set; }
 		private CustomAlertDialog BasicServiceRequestDialog { get; set; }
-		
-		private FirebaseBasicServiceRequestsPostTask FirebaseBasicServiceRequestPostTask{ get; set; }
-		private DatabaseReference FirebaseBasicServiceRequestStatusDatabaseReference{ get; set; }
-		private IValueEventListener FirebaseBasicServiceRequestStatusChangeEventListener{ get; set; }
+		private FirebaseBasicServiceRequestsPostTask FirebaseBasicServiceRequestPostTask { get; set; }
+		private DatabaseReference FirebaseBasicServiceRequestStatusDatabaseReference { get; set; }
+		private IValueEventListener FirebaseBasicServiceRequestStatusChangeEventListener { get; set; }
 
 		private int basicServiceRequestNoPartnerResponseElapsedTime = default(int);
 
@@ -567,7 +567,7 @@ namespace Hotel.Droid.Activities
 		}
 
 		private void CancelCurrentServiceRequest()
-		{	
+		{
 			if (this.BasicServiceRequestModel?.Status != Enums.BasicServiceRequestsStatus.Received)
 				return;
 
@@ -651,20 +651,35 @@ namespace Hotel.Droid.Activities
 			{
 				HotelHttpClient httpClient = null;
 				try
-				{
-					//Check if the Service mode is real time 
-					Func<Task> GetisRealTime = async () =>
+				{					
+					//Check the Cache first for the Hotelconfiguration object - if not exists make the web request and store it
+					string hotelConfigurationJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
+					if (string.IsNullOrEmpty(hotelConfigurationJsonString))
 					{
-						httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+						Func<Task> GetHotelConfiguration = async () =>
+						{
+							httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 
-						string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
-						httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+							string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+							httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
 
-						HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetIsRealTimeServiceUrl(this.serviceRequestType));
-						this.isRealTime = bool.Parse(await resultsResponse.Content.ReadAsStringAsync());
-					};
+							HttpResponseMessage isRealTimeResultResponse = await httpClient.GetAsync(Urls.GetHotelConfiguration());
+							if (isRealTimeResultResponse.IsSuccessStatusCode)
+							{
+								hotelConfigurationJsonString = await isRealTimeResultResponse.Content.ReadAsStringAsync();
+								ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(), hotelConfigurationJsonString, TimeSpan.MaxValue);
+							}
+						};
 
-					GetisRealTime().Wait();
+						GetHotelConfiguration().Wait();
+					}
+
+					if (!string.IsNullOrEmpty(hotelConfigurationJsonString))
+					{
+						HotelConfiguration servicesConfiguration = JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationJsonString);
+						servicesConfiguration.ServicesConfiguration.TryGetValue(this.serviceRequestType, out bool isRelaTimeValue);
+						this.isRealTime = isRelaTimeValue;
+					}
 
 					this.serviceRequestModel.Status = this.isRealTime ? Enums.BasicServiceRequestsStatus.Received : Enums.BasicServiceRequestsStatus.Keep;
 

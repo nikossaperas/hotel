@@ -25,6 +25,7 @@ using Hotel.Droid.Interfaces;
 using Hotel.Droid.Listeners;
 using Google.Android.Material.Snackbar;
 using Android.Views.InputMethods;
+using System.Threading.Tasks;
 
 namespace Hotel.Droid.Activities
 {
@@ -42,6 +43,8 @@ namespace Hotel.Droid.Activities
 		private IValueEventListener FirebaseBreakfastVersionChildEventListener { get; set; }
 		private Query FirebaseBreakfastVersionQuery { get; set; }
 		private GetBreakfastMenuTask GetMenuTask { get; set; }
+		private AlertDialog dialog;
+
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
 			base.OnCreate(savedInstanceState);
@@ -222,14 +225,93 @@ namespace Hotel.Droid.Activities
 
 			if (item.IsAvailable)
 			{
-
-				this.BreakfastRequestItemBottomSheetDialogFragment = new BreakfastRequestItemBottomSheetDialogFragment(itemId);
-				this.BreakfastRequestItemBottomSheetDialogFragment.Show(this.SupportFragmentManager, itemId);
+				MainThread.BeginInvokeOnMainThread(async () =>
+				{
+					if (await IsVerifiedUser())
+					{
+						this.BreakfastRequestItemBottomSheetDialogFragment = new BreakfastRequestItemBottomSheetDialogFragment(itemId);
+						this.BreakfastRequestItemBottomSheetDialogFragment.Show(this.SupportFragmentManager, itemId);
+					}
+				});
 			}
 			else
 			{
-				
-				 UIHelper.ShowSnackBar(this, this.GetString(Resource.String.CategoryItemNotAvailiable), Snackbar.LengthLong,this.ParentView);
+				UIHelper.ShowSnackBar(this, this.GetString(Resource.String.CategoryItemNotAvailiable), Snackbar.LengthLong, this.ParentView);
+			}
+		}
+
+		private async Task<bool> IsVerifiedUser()
+		{
+			if (!(await ServicesProvider.Account.ValidReservation()))
+			{
+				if (this.dialog != null && this.dialog.IsShowing) { }
+				else
+				{
+					this.dialog?.Dismiss();
+					this.dialog = UIHelper.GetAlert(this, Constants.HotelName, GetString(Resource.String.NotLoggedInText));
+					this.dialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
+					this.dialog.SetCancelable(false);
+					if (UIHelper.IsActivityVisible(this))
+						this.dialog.Show();
+				}
+				return false;
+			}
+			else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
+			{
+				if (this.dialog != null && this.dialog.IsShowing) { }
+				else
+				{
+					this.dialog?.Dismiss();
+					this.dialog = UIHelper.GetAlert(this, Constants.HotelName, GetString(Resource.String.ExpiredReservation));
+					this.dialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
+					this.dialog.SetCancelable(false);
+					if (UIHelper.IsActivityVisible(this))
+						this.dialog.Show();
+				}
+				return false;
+			}
+			else
+			{
+				bool result = false;
+				if (ServicesProvider.FirebaseClient.User == null)
+				{
+					await Task.Run(action: async () =>
+					{
+						await ServicesProvider.FirebaseClient.Authorize();
+
+						if (!UIHelper.IsActivityVisible(this))
+							return;
+
+						MainThread.BeginInvokeOnMainThread(() =>
+						{
+							if (ServicesProvider.FirebaseClient.User == null)
+							{
+								if (this.dialog != null && this.dialog.IsShowing) { }
+								else
+								{
+									this.dialog?.Dismiss();
+									this.dialog = UIHelper.GetAlert(this, "Breakfast Request", GetString(Resource.String.general_error));
+									this.dialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
+									this.dialog.SetCancelable(false);
+									if (UIHelper.IsActivityVisible(this))
+										this.dialog.Show();
+								}
+
+								result = false;
+							}
+							else
+							{
+								result = true;
+							}
+						});
+					});
+				}
+				else
+				{
+					result = true;
+				}
+
+				return result;
 			}
 		}
 

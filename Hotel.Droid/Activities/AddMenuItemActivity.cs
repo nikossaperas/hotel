@@ -225,7 +225,6 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
-
 		protected override void OnActivityResult(int requestCode, Result resultCode, Intent data)
 		{
 			if (requestCode == REQUEST_IMAGE_CAPTURE && resultCode == Result.Ok)

@@ -258,6 +258,7 @@ namespace Hotel.Droid.Fragments
 					if (validReservation && isCurrentDateBeforeCheckOutDate)
 					{
 						string roomNumber = await SecureStorage.GetAsync("RoomNumber");
+						string checkoutDate = await SecureStorage.GetAsync("CheckoutDate");
 
 						MainThread.BeginInvokeOnMainThread(() =>
 						{
@@ -266,7 +267,7 @@ namespace Hotel.Droid.Fragments
 
 							logOutButton.Visibility = ViewStates.Visible;
 
-							explanatoryTextView.Text = String.Format(this.Activity.GetString(Resource.String.verify_reservation_already_verified), roomNumber);
+							explanatoryTextView.Text = String.Format(this.Activity.GetString(Resource.String.verify_reservation_already_verified), roomNumber,checkoutDate);
 							verifyReservationCardView.Visibility = ViewStates.Gone;
 							partnerCardView.Visibility = ViewStates.Gone;
 

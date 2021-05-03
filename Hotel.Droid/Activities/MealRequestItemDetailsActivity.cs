@@ -221,10 +221,7 @@ namespace Hotel.Droid.Activities
 		{
 			if (!(await ServicesProvider.Account.ValidReservation()))
 			{
-				if (this.dialog != null && this.dialog.IsShowing)
-				{
-
-				}
+				if (this.dialog != null && this.dialog.IsShowing){}
 				else
 				{
 					this.dialog?.Dismiss();
@@ -238,10 +235,7 @@ namespace Hotel.Droid.Activities
 			}
 			else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
 			{
-				if (this.dialog != null && this.dialog.IsShowing)
-				{
-
-				}
+				if (this.dialog != null && this.dialog.IsShowing){}
 				else
 				{
 					this.dialog?.Dismiss();
@@ -262,20 +256,14 @@ namespace Hotel.Droid.Activities
 					{
 						await ServicesProvider.FirebaseClient.Authorize();
 
-						if (this.Application is HotelApplication hotelApplication &&
-							(hotelApplication.IsAppInBackground || !(hotelApplication.GetCurrentActivity() is MealRequestItemDetailsActivity)))
-						{
+						if (!UIHelper.IsActivityVisible(this))
 							return;
-						}
 
 						MainThread.BeginInvokeOnMainThread(() =>
 						{
 							if (ServicesProvider.FirebaseClient.User == null)
 							{
-								if (this.dialog != null && this.dialog.IsShowing)
-								{
-
-								}
+								if (this.dialog != null && this.dialog.IsShowing){}
 								else
 								{
 									this.dialog?.Dismiss();
