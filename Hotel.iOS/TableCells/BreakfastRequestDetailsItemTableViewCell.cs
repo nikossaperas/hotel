@@ -13,7 +13,7 @@ namespace Hotel.iOS
 		public void UpdateContent(BreakfastMenuItemFlatModel item)
 		{
 			this.BreakfastRequestDetailsItemQuantityUILabel.Text = $"{item.Quantity} x";
-			this.BreakfastRequestDetailsItemTitleUILabel.Text = item.Title;
+			this.BreakfastRequestDetailsItemTitleUILabel.Text = item.Title;		
 		}
 	}
 }

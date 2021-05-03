@@ -709,7 +709,7 @@ namespace Hotel.iOS
 				headers.Add("ServerAPIToken", serverAPIToken);
 				headers.Add("FirebaseUserToken", firebaseUserToken);
 
-				bool response = await Helpers.iOSUtils.GetAsync(updateBasicServiceStatusURL, CancellationToken.None, headers);
+				bool response = await iOSUtils.GetAsync(updateBasicServiceStatusURL, CancellationToken.None, headers);
 
 				return response;
 			}

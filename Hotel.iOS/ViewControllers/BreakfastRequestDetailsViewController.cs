@@ -169,7 +169,7 @@ namespace Hotel.iOS
                     {
                         footerUITableViewCell.UpdateContent(this.BreakfastRequest.Notes);
                     }
-                }
+                }               
 
                 return tableCell;
             }

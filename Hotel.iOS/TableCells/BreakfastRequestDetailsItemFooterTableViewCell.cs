@@ -11,7 +11,7 @@ namespace Hotel.iOS
 
 		public void UpdateContent(string notes)
         {
-			this.BreakfastRequestDetailsNotesUILabel.Text = notes;
+			this.BreakfastRequestDetailsNotesUILabel.Text = notes + "\n";
         }
 	}
 }
