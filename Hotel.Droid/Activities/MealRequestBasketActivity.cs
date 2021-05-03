@@ -14,7 +14,6 @@ using Android.OS;
 using Android.Views;
 using Android.Widget;
 using AndroidX.RecyclerView.Widget;
-using FFImageLoading.Helpers;
 using Firebase.Database;
 using Framework.Common;
 using Framework.Models;

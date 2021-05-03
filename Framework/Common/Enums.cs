@@ -194,7 +194,8 @@ namespace Framework.Common
 		{
 			RoomsModel,
 			Events,
-			InformationItems
+			InformationItems,
+			HotelConfiguration
 		}
 	}
 }

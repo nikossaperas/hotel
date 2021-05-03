@@ -112,7 +112,7 @@ namespace Hotel.Droid.Activities
 		}
 
 		private void InitFlow()
-		{	
+		{
 			BreakfastGetMenuStartLoading();
 
 			//Make an Async call to get the model from the server
@@ -222,7 +222,7 @@ namespace Hotel.Droid.Activities
 			}
 
 			MainThread.BeginInvokeOnMainThread(() =>
-			{	
+			{
 				BreakfastSubmitRequestButtonStartLoading();
 			});
 
@@ -263,10 +263,23 @@ namespace Hotel.Droid.Activities
 							successResult = true;
 						}
 
-						HttpResponseMessage isRealTimeResultResponse = await httpClient.GetAsync(Urls.GetIsRealTimeServiceUrl(Enums.RoomServices.Breakfast.ToString()));
-						if (isRealTimeResultResponse.IsSuccessStatusCode)
+						//Check the Cache first for the Hotelconfiguration object - if not exists make the web request and store it
+						string hotelConfigurationJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
+						if (string.IsNullOrEmpty(hotelConfigurationJsonString))
 						{
-							isRealTime = bool.Parse(await isRealTimeResultResponse.Content.ReadAsStringAsync());
+							HttpResponseMessage isRealTimeResultResponse = await httpClient.GetAsync(Urls.GetHotelConfiguration());
+							if (isRealTimeResultResponse.IsSuccessStatusCode)
+							{
+								hotelConfigurationJsonString = await isRealTimeResultResponse.Content.ReadAsStringAsync();
+								ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(),hotelConfigurationJsonString,TimeSpan.MaxValue);
+							}
+						}
+
+						if (!string.IsNullOrEmpty(hotelConfigurationJsonString))
+						{
+							HotelConfiguration servicesConfiguration = JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationJsonString);
+							servicesConfiguration.ServicesConfiguration.TryGetValue(Enums.RoomServices.Breakfast.ToString(),out bool isRelaTimeValue);
+						    isRealTime = isRelaTimeValue;
 						}
 					}
 				}
@@ -589,7 +602,7 @@ namespace Hotel.Droid.Activities
 
 			}
 			else
-			{	
+			{
 				BreakfastSubmitRequestButtonStopLoading();
 				this.BreakfastRequestSubject?.OnNext(serviceModel);
 			}
