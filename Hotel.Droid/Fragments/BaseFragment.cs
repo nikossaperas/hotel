@@ -196,9 +196,11 @@ namespace Hotel.Droid.Fragments
 
 		public void DisposeSubscriptions()
 		{
-			generalDescriptionMoreClickObservable?.Dispose();
-			amenitiesDescriptionMoreClickObservable?.Dispose();
+			this.generalDescriptionMoreClickObservable?.Dispose();
+			this.amenitiesDescriptionMoreClickObservable?.Dispose();
 
+			this.carouselRecycler?.GetAdapter()?.Dispose();
+			this.carouselRecycler?.SetAdapter(null);
 			this.carouselRecycler?.ClearOnScrollListeners();
 
 			this.previousImageView?.SetOnClickListener(null);

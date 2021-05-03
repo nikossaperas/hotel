@@ -56,6 +56,6 @@ namespace Hotel.Droid.Activities
 			Snackbar snackBar = Snackbar.Make(FindViewById(Android.Resource.Id.Content), Resource.String.InternetAccessReestablished, Snackbar.LengthShort);
 			snackBar.View.SetBackgroundColor(Android.Graphics.Color.DarkGreen);
 			snackBar.Show();
-		}
+		}		
 	}
 }

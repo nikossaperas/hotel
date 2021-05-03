@@ -6,6 +6,7 @@ using UIKit;
 using Hotel.iOS.Helpers;
 using Hotel.iOS.Interfaces;
 using Framework.Models;
+using Hotel.iOS.Services;
 
 namespace Hotel.iOS
 {

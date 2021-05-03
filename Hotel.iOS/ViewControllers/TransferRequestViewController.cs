@@ -24,8 +24,9 @@ using Framework.Common;
 using Framework.Models;
 using Hotel.iOS.Factories;
 using Framework.Helpers;
-using Microsoft.AppCenter.Analytics;
 using TTGSnackBar;
+using Microsoft.AppCenter.Analytics;
+using Hotel.iOS.Services;
 
 namespace Hotel.iOS
 {
@@ -54,9 +55,7 @@ namespace Hotel.iOS
         private Subject<TransferRequest> TransferRequestSubject { get; set; }
         private IObservable<TransferRequest> TransferRequestObservable { get; set; }
         private IDisposable TransferRequestSubscription { get; set; }
-        private LOTAnimationView MapLoadingAnimation { get; set; }
-        private IDisposable BackClickObservable { get; set; }       
-        private TTGSnackbar MessageSnackBar { get; set; }
+        private LOTAnimationView MapLoadingAnimation { get; set; }           
 
         public bool RequestedLocationPermissions { get; set; }
 
@@ -109,10 +108,21 @@ namespace Hotel.iOS
             BindSubscriptions();
         }
 
+        public override void ViewWillDisappear(bool animated)
+        {
+            CancelTransferServiceRequest();
+            DisposeSubscriptions();
+
+            if (this.IsMovingFromParentViewController)
+                this.View.DisposeEx();
+
+            base.ViewWillDisappear(animated);
+        }
+
         private void InitializeTransferRequestFlow()
         {
             ClearMap();
-                        
+
             this.TransferRequestCheckBoxesUITableView.Hidden = true;
 
             InitializeMap(new Location { Latitude = Framework.Common.Constants.HotelLatitude, Longitude = Framework.Common.Constants.HotelLongitude });
@@ -145,16 +155,16 @@ namespace Hotel.iOS
                     {
                         await Task.Run(async () => { await ServicesProvider.FirebaseClient.Authorize(); });
 
-                        if (!UIHelpers.IsViewConstrollerVisible(this))
+                        if (!UIHelpers.IsViewControllerVisible(this))
                             return;
 
                         if (ServicesProvider.FirebaseClient.User == null)
-                        {                            
+                        {
                             ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
                         }
                         else
                         {
-                            _ = Task.Run(() => { CheckForInProgressTransferRequests(); });  
+                            _ = Task.Run(() => { CheckForInProgressTransferRequests(); });
                             DisableProgressBar();
                             EnableButton();
                         }
@@ -164,7 +174,7 @@ namespace Hotel.iOS
                         _ = Task.Run(() => { CheckForInProgressTransferRequests(); });
                         DisableProgressBar();
                         EnableButton();
-                    }                    
+                    }
                 });
             });
         }
@@ -175,61 +185,40 @@ namespace Hotel.iOS
             MapView?.RemoveOverlays();
         }
 
-        public override void ViewWillDisappear(bool animated)
-        {
-            CancelTransferServiceRequest();
-            DisposeSubscriptions();
-            base.ViewWillDisappear(animated);            
-        }
-
         public override void BindSubscriptions()
         {
-            this.BackClickObservable = Observable.FromEventPattern(
-                    handler => this.BackButton.TouchUpInside += handler,
-                    handler => this.BackButton.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Framework.Common.Constants.ThrottleMillisecondsSecondsDuration)))
-                .SelectMany(x => x.Take(1))
-                .Select(x => Observable.FromAsync(async () =>
-                {
-                    await BackButtonClick();
-                }))
-                .Concat()
-                .SubscribeOn(TaskPoolScheduler.Default)
-                .ObserveOn(SynchronizationContext.Current)
-                .Subscribe();
-
+            this.BackButton.TouchUpInside += BackButton_TouchUpInside;
             base.BindSubscriptions();
+        }
+
+        private async void BackButton_TouchUpInside(object sender, EventArgs e)
+        {
+            await BackButtonClick();
         }
 
         public override void DisposeSubscriptions()
         {
             this.MapView?.Dispose();
 
-            this.GetCurrentLocationCts?.Cancel();
-            this.GetCurrentLocationCts?.Dispose();
+            this.GetCurrentLocationCts?.Cancel(true);
             this.GetCurrentLocationCts = null;
 
-            this.GetRouteCts?.Cancel();
-            this.GetRouteCts?.Dispose();
+            this.GetRouteCts?.Cancel(true);
             this.GetRouteCts = null;
 
-            this.GetAddressCts?.Cancel();
-            this.GetAddressCts?.Dispose();
+            this.GetAddressCts?.Cancel(true);
             this.GetAddressCts = null;
 
-            this.BackClickObservable?.Dispose();
-            this.BackClickObservable = null;
+            this.BackButton.TouchUpInside -= BackButton_TouchUpInside;
 
-            ServicesProvider.AlertProvider.Dismiss();            
+            ServicesProvider.AlertProvider.Dismiss();
 
             this.TransferRequestDialog?.DismissViewController(false, null);
-            this.MessageSnackBar?.Dismiss();
+            this.TransferRequestDialog = null;
 
             DisposeFirebaseSubscriptions();
 
             DisposeTransferRequestSubscriptions();
-
-            CancelTransferRequestOnBackground();
 
             base.DisposeSubscriptions();
         }
@@ -244,7 +233,8 @@ namespace Hotel.iOS
 
         private void UpdateTransferRequestStatus(Enums.TransferRequestStatus newStatus)
         {
-            ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler((token, error) => {
+            ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler((token, error) =>
+            {
 
                 Task.Run(async () =>
                 {
@@ -269,7 +259,7 @@ namespace Hotel.iOS
             {
                 Task.Run(async () =>
                 {
-                    var iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelMealServiceRequest", ExpirationHandler);
+                    var iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelTransferRequest", ExpirationHandler);
 
                     string firebaseUserToken = string.Empty;
                     ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler((token, error) => { firebaseUserToken = token; }));
@@ -282,8 +272,7 @@ namespace Hotel.iOS
 
                     string updateMealRequestStatusURL = Urls.GetTransferRequestStatusUpdateUrl(this.TransferRequest.Key, ((int)Enums.TransferRequestStatus.UserCanceled).ToString(), "NaN");
 
-                    await Helpers.iOSUtils.GetJson(updateMealRequestStatusURL, CancellationToken.None, headers);
-
+                    await iOSUtils.GetJson(updateMealRequestStatusURL, CancellationToken.None, headers);
 
                     UIApplication.SharedApplication.EndBackgroundTask(iOSTaskId);
                 });
@@ -336,8 +325,8 @@ namespace Hotel.iOS
 
         public override void DeActivated()
         {
-            CancelTransferRequestOnBackground();
             DisposeSubscriptions();
+            CancelTransferRequestOnBackground();
             base.DeActivated();
         }
 
@@ -522,14 +511,14 @@ namespace Hotel.iOS
             {
                 _ = Task.Run(async () =>
                 {
-                    if (!(await Common.ValidReservation()))
+                    if (!await ServicesProvider.Account.ValidReservation())
                     {
                         InvokeOnMainThread(() =>
                         {
                             ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseVerifyYourReservationFirst);
                         });
                     }
-                    else if ((await Common.HasReservationExpired()))
+                    else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
                     {
                         InvokeOnMainThread(() =>
                         {
@@ -547,7 +536,7 @@ namespace Hotel.iOS
                         {
                             await ServicesProvider.FirebaseClient.Authorize();
 
-                            if (!UIHelpers.IsViewConstrollerVisible(this))
+                            if (!UIHelpers.IsViewControllerVisible(this))
                                 return;
 
                             if (ServicesProvider.FirebaseClient.User == null)
@@ -925,7 +914,7 @@ namespace Hotel.iOS
                 string transferRequestInProgressKey = string.Empty;
                 if (snapshot != null && snapshot.HasChildren)
                 {
-                    var transferRequest = TransferRequestModelsFactory.FromSnapshot(snapshot);
+                    var transferRequest = TransferRequestModelsFactory.FromFirebaseObject(snapshot);
                     transferRequestInProgressKey = transferRequest.InProgressKey;
                 }
                 HandleCheckForInProgressTransferRequests(transferRequestInProgressKey);
@@ -943,7 +932,7 @@ namespace Hotel.iOS
                 headers.Add("ServerAPIToken", serverAPIToken);
                 headers.Add("FirebaseUserToken", firebaseUserToken);
 
-                await iOSUtils.GetJson(Urls.GetSendTransferRequestNotificationToPartnerUrl(key), CancellationToken.None, headers);                
+                await iOSUtils.GetJson(Urls.GetSendTransferRequestNotificationToPartnerUrl(key), CancellationToken.None, headers);
             }
             catch (Exception ex)
             {
@@ -961,16 +950,15 @@ namespace Hotel.iOS
             {
                 InvokeOnMainThread(() =>
                 {
-                    this.MessageSnackBar?.Dismiss();
-                    this.MessageSnackBar = new TTGSnackbar(iOSConstants.TransferRequestInProgressFound)
+                    TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.TransferRequestInProgressFound)
                     {
                         Duration = TimeSpan.FromSeconds(8),
                         BottomMargin = UIHelpers.GetSnackBarBottomMargin()
                     };
-                    this.MessageSnackBar.Show();
-                });                           
-            }            
-        }       
+                    messageSnackBar.Show();
+                });
+            }
+        }
 
         private void HandleFirebaseTransferResponse()
         {
@@ -1039,7 +1027,7 @@ namespace Hotel.iOS
 
                             var message = "{0} passed and no driver responding. You can wait a little longer or cancel you request.";
 
-                            if (this.TransferRequestDialog != null && UIHelpers.IsViewConstrollerVisible(this.TransferRequestDialog))
+                            if (this.TransferRequestDialog != null && UIHelpers.IsViewControllerVisible(this.TransferRequestDialog))
                             {
                                 this.TransferRequestDialog.SetMessageAndAnimation(String.Format(message, replacementmessage), cancelAnimation: false);
                             }
@@ -1057,7 +1045,7 @@ namespace Hotel.iOS
                         {
                             var message = "Seems that no driver is available at this time.Please try again later.";
 
-                            if (this.TransferRequestDialog != null && UIHelpers.IsViewConstrollerVisible(this.TransferRequestDialog))
+                            if (this.TransferRequestDialog != null && UIHelpers.IsViewControllerVisible(this.TransferRequestDialog))
                             {
                                 this.TransferRequestDialog.SetMessageAndAnimation(message, cancelAnimation: true);
                                 this.TransferRequestDialog.SetPositiveButtonText("OK");
@@ -1114,7 +1102,7 @@ namespace Hotel.iOS
 
                         var message = "Driver Accepted your request!";
 
-                        if (this.TransferRequestDialog != null && UIHelpers.IsViewConstrollerVisible(this.TransferRequestDialog))
+                        if (this.TransferRequestDialog != null && UIHelpers.IsViewControllerVisible(this.TransferRequestDialog))
                         {
                             this.TransferRequestDialog.SetMessagePositiveButtonTextAnimationAndListener(message, "OK", true, new TransferAlertDialogClickListener(this, response.Status));
                         }
@@ -1136,7 +1124,7 @@ namespace Hotel.iOS
 
                         var message = "Driver Declined your request";
 
-                        if (this.TransferRequestDialog != null && UIHelpers.IsViewConstrollerVisible(this.TransferRequestDialog))
+                        if (this.TransferRequestDialog != null && UIHelpers.IsViewControllerVisible(this.TransferRequestDialog))
                         {
                             this.TransferRequestDialog.SetMessagePositiveButtonTextAnimationAndListener(message, "OK", true, new TransferAlertDialogClickListener(this, response.Status));
                         }
@@ -2099,6 +2087,12 @@ namespace Hotel.iOS
                     }
                 }
             }
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            //Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(TransferRequestViewController));
+            base.Dispose(disposing);
         }
     }
 }

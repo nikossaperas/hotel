@@ -7,6 +7,7 @@ using Framework.Common;
 using Framework.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Options;
 
 
@@ -73,7 +74,7 @@ namespace Api.Controllers
 		[Route("GetQRCode")]
 		[HttpPost]
 		[Authorize(Enums.Role.PartnersAdministrator)]
-		[RequireHttps] 
+		[RequireHttps]
 		public async Task<IActionResult> GetQRCode([FromBody] CreateReservationRequest model)
 		{
 			try

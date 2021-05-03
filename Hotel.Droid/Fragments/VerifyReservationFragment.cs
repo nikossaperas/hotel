@@ -254,8 +254,8 @@ namespace Hotel.Droid.Fragments
 				else
 				{
 					bool validReservation = await ServicesProvider.Account.ValidReservation();
-					bool hasReservationExpired = await ServicesProvider.Account.HasReservationExpired();
-					if (validReservation && !hasReservationExpired)
+					bool isCurrentDateBeforeCheckOutDate = await ServicesProvider.Account.IsCurrentDateBeforeCheckOutDate();
+					if (validReservation && isCurrentDateBeforeCheckOutDate)
 					{
 						string roomNumber = await SecureStorage.GetAsync("RoomNumber");
 

@@ -150,8 +150,6 @@ namespace Hotel.Droid.Fragments
 			}
 		}
 
-
-
 		public override void OnResume()
 		{
 			Init();

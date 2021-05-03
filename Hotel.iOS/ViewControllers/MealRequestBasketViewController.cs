@@ -19,18 +19,19 @@ using Framework.Common;
 using Framework.Models;
 using Hotel.iOS.Factories;
 using Framework.Helpers;
+using Hotel.iOS.Listeners;
 using Microsoft.AppCenter.Analytics;
+using Hotel.iOS.Services;
 
 namespace Hotel.iOS
 {
-    public partial class MealRequestBasketViewController : AbstractViewController
+    public partial class MealRequestBasketViewController : AbstractViewController, INotesViewCotroller
     {
         private IDisposable BasketSubscription;
         private NotesViewController NotesViewController;
-        private IDisposable SubmitMealRequestClickObservable;
+        private ClickRegulator SubmitMealRequestClickRegulator;
         private CancellationTokenSource GetMenuCTS;
         private MealMenu MealMenuModel;
-        private TTGSnackbar MessageSnackBar;
         private MealRequest MealRequest;
         private bool HaveMealOnRoom;
 
@@ -64,6 +65,17 @@ namespace Hotel.iOS
             MealRequestButtonStopLoading();
             UpdateBasketView();           
             BindSubscriptions();
+        }
+
+        public override void ViewWillDisappear(bool animated)
+        {
+            CancelMealServiceRequest();
+            DisposeSubscriptions();
+
+            if (this.IsMovingFromParentViewController)
+                this.View.DisposeEx();
+
+            base.ViewWillDisappear(animated);
         }
 
         private void Initialize()
@@ -100,13 +112,6 @@ namespace Hotel.iOS
             this.MealRequestBasketItemsUITableView.ReloadData();
         }
 
-        public override void ViewWillDisappear(bool animated)
-        {
-            CancelMealServiceRequest();
-            DisposeSubscriptions();
-            base.ViewWillDisappear(animated);
-        }                       
-
         public override void BindSubscriptions()
         {
             this.BasketSubscription = this.BasketSubscription ?? ServicesProvider.MealRequestBasket.GetObservable()
@@ -117,42 +122,39 @@ namespace Hotel.iOS
                     UpdateBasketView();
                 });
 
-            this.SubmitMealRequestClickObservable = SubmitMealRequestClickObservable ?? Observable.FromEventPattern(
-                    handler => this.MealRequestBasketUIButton.TouchUpInside += handler,
-                    handler => this.MealRequestBasketUIButton.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-                .SelectMany(x => x.Take(1))
-                .Select(x => Observable.FromAsync(async () =>
-                {
-                    await SubmitMealRequestButtonClick();
-                }))
-                .Concat()
-                .SubscribeOn(TaskPoolScheduler.Default)
-                .ObserveOn(SynchronizationContext.Current)
-                .Subscribe();
+            this.SubmitMealRequestClickRegulator = new ClickRegulator();
 
-
+            this.MealRequestBasketUIButton.TouchUpInside += MealRequestBasketUIButton_TouchUpInside;
             this.MealRequestBasketNotesUITextField.ShouldBeginEditing += NotesTextFieldBeginEditing;
 
             base.BindSubscriptions();
         }
 
+        private async void MealRequestBasketUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+            if (this.SubmitMealRequestClickRegulator.GetAndSet(nameof(MealRequestBasketUIButton_TouchUpInside)))
+                return;
+
+            await SubmitMealRequestButtonClick();
+        }
+
         private async Task SubmitMealRequestButtonClick()
         {
-            MealRequestButtonLoading();
+            MealRequestButtonStartLoading();
 
-            if (!(await Common.ValidReservation()))
+            if (!await ServicesProvider.Account.ValidReservation())
             {
                 InvokeOnMainThread(() =>
                 {
-                    MealRequestButtonStopLoading();
-                    ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseVerifyYourReservationFirst);
+                    this.SubmitMealRequestClickRegulator?.Reset(nameof(MealRequestBasketUIButton_TouchUpInside));
+                    MealRequestButtonStopLoading();                   
                 });
             }
-            else if ((await Common.HasReservationExpired()))
+            else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
             {
                 InvokeOnMainThread(() =>
                 {
+                    this.SubmitMealRequestClickRegulator?.Reset(nameof(MealRequestBasketUIButton_TouchUpInside));
                     MealRequestButtonStopLoading();
                     ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PassedServicesDates);
                 });
@@ -161,24 +163,23 @@ namespace Hotel.iOS
             {
                 if (!await ValidOrder())
                 {
+                    this.SubmitMealRequestClickRegulator?.Reset(nameof(MealRequestBasketUIButton_TouchUpInside));
                     MealRequestButtonStopLoading();
                     return;
                 }                    
 
                 if (ServicesProvider.FirebaseClient.User == null)
                 {
-                    await ServicesProvider.FirebaseClient.Authorize();
+                    await Task.Run(() => { ServicesProvider.FirebaseClient.Authorize(); });
 
-                    if (!UIHelpers.IsViewConstrollerVisible(this))
-                    {
-                        MealRequestButtonStopLoading();
-                        return;
-                    }                        
-
+                    if (!UIHelpers.IsViewControllerVisible(this))
+                       return;
+                    
                     if (ServicesProvider.FirebaseClient.User == null)
                     {
                         InvokeOnMainThread(() =>
                         {
+                            this.SubmitMealRequestClickRegulator?.Reset(nameof(MealRequestBasketUIButton_TouchUpInside));
                             MealRequestButtonStopLoading();
                             ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
                         });
@@ -236,13 +237,12 @@ namespace Hotel.iOS
                 {
                     InvokeOnMainThread(() =>
                     {
-                        this.MessageSnackBar?.Dismiss();
-                        this.MessageSnackBar = new TTGSnackbar("Some items in your order are not available")
+                        TTGSnackbar messageSnackBar = new TTGSnackbar("Some items in your order are not available")
                         {
                             Duration = TimeSpan.FromSeconds(4),
                             BottomMargin = UIHelpers.GetSnackBarBottomMargin()
                         };
-                        this.MessageSnackBar.Show();
+                        messageSnackBar.Show();
                     });
 
                     return false;
@@ -250,7 +250,7 @@ namespace Hotel.iOS
             }
         }
 
-        private void MealRequestButtonLoading()
+        private void MealRequestButtonStartLoading()
         {
             this.MealRequestBasketUIButton.Enabled = false;
 
@@ -299,6 +299,8 @@ namespace Hotel.iOS
             catch (Exception ex)
             {
                 Crashes.TrackError(ex);
+
+                this.SubmitMealRequestClickRegulator?.Reset(nameof(MealRequestBasketUIButton_TouchUpInside));
                 MealRequestButtonStopLoading();
                 ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
             }
@@ -311,11 +313,11 @@ namespace Hotel.iOS
                 await SendNotificationToMealRequestPartner(this.MealRequest.Key);
             });
 
-            CreateMealRequestSubscription(this.MealRequest.Key);
+            CreateMealRequestSubscription();
 
             this.FirebaseStatusDatabaseReference?.RemoveAllObservers();
 
-            this.FirebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<MealRequest>()).GetChild(this.MealRequest.Key).GetChild("Status");
+            this.FirebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Utils.GetServiceRequestUrl<MealRequest>()).GetChild(this.MealRequest.Key).GetChild("Status");
 
             this.FirebaseStatusDatabaseReference.ObserveEvent(DataEventType.Value, snapshot =>
             {
@@ -333,7 +335,7 @@ namespace Hotel.iOS
             });
         }
 
-        private void CreateMealRequestSubscription(string key)
+        private void CreateMealRequestSubscription()
         {
             DisposeMealRequestSubscriptions();
 
@@ -370,7 +372,7 @@ namespace Hotel.iOS
 
                             var message = "{0} passed and the restaurant staff is not responding. You can wait a little longer or cancel you request.";
 
-                            if (this.MealRequestDialog != null && UIHelpers.IsViewConstrollerVisible(this.MealRequestDialog))
+                            if (this.MealRequestDialog != null && UIHelpers.IsViewControllerVisible(this.MealRequestDialog))
                             {
                                 this.MealRequestDialog.SetMessageAndAnimation(String.Format(message, replacementmessage), cancelAnimation: false);
                             }
@@ -388,7 +390,7 @@ namespace Hotel.iOS
                         {
                             var message = "Seems that the restaurant staff is not available at this time.Please try again later.";
 
-                            if (this.MealRequestDialog != null && UIHelpers.IsViewConstrollerVisible(this.MealRequestDialog))
+                            if (this.MealRequestDialog != null && UIHelpers.IsViewControllerVisible(this.MealRequestDialog))
                             {
                                 this.MealRequestDialog.SetMessageAndAnimation(message, cancelAnimation: true);
                                 this.MealRequestDialog.SetPositiveButtonText("OK");
@@ -445,15 +447,18 @@ namespace Hotel.iOS
 
                         var message = "Restaurant stuff Accepted your request!";
 
-                        if (this.MealRequestDialog != null && UIHelpers.IsViewConstrollerVisible(this.MealRequestDialog))
+                        if (this.MealRequestDialog != null && UIHelpers.IsViewControllerVisible(this.MealRequestDialog))
                         {
-                            this.MealRequestDialog.SetMessagePositiveButtonTextAnimationAndListener(message, "OK", true, new MealAlertDialogClickListener(this, response.Status));
+                            this.MealRequestDialog.SetMessagePositiveButtonTextAnimationAndListener(message, "OK", true, new MealAlertDialogClickListener(this, response.Status));                           
+                            this.MealRequestDialog.SetAnimationAndPlay("requested_service_accepted");
+                            this.MealRequestDialog.SetNegativeButtonText(null);
                         }
                         else
                         {
                             this.MealRequestDialog?.DismissViewController(false, null);
                             this.MealRequestDialog = CustomAlertViewController.Create();
                             this.MealRequestDialog.Show(message, "OK!", string.Empty, "transfer_request_loading", new MealAlertDialogClickListener(this, response.Status), true);
+                            this.MealRequestDialog.SetAnimationAndPlay("requested_service_accepted");
                         }
                     }
                     else if (response.Status == Enums.MealRequestStatus.Received)
@@ -467,15 +472,18 @@ namespace Hotel.iOS
 
                         var message = "Restaurant stuff Declined your request";
 
-                        if (this.MealRequestDialog != null && UIHelpers.IsViewConstrollerVisible(this.MealRequestDialog))
+                        if (this.MealRequestDialog != null && UIHelpers.IsViewControllerVisible(this.MealRequestDialog))
                         {
-                            this.MealRequestDialog.SetMessagePositiveButtonTextAnimationAndListener(message, "OK", true, new MealAlertDialogClickListener(this, response.Status));
+                            this.MealRequestDialog.SetMessagePositiveButtonTextAnimationAndListener(message, "OK", true, new MealAlertDialogClickListener(this, response.Status));                            
+                            this.MealRequestDialog.SetAnimationAndPlay("requested_service_declined");
+                            this.MealRequestDialog.SetNegativeButtonText(null);
                         }
                         else
                         {
                             this.MealRequestDialog?.DismissViewController(false, null);
                             this.MealRequestDialog = CustomAlertViewController.Create();
                             this.MealRequestDialog.Show(message, "OK", string.Empty, "transfer_request_loading", new MealAlertDialogClickListener(this, response.Status), true);
+                            this.MealRequestDialog.SetAnimationAndPlay("requested_service_declined");
                         }
                     }
                 });
@@ -513,6 +521,8 @@ namespace Hotel.iOS
                     break;
                 case Enums.MealRequestStatus.UserCanceled:
 
+                    this.SubmitMealRequestClickRegulator?.Reset(nameof(MealRequestBasketUIButton_TouchUpInside));
+
                     //Pressed Cancel - do not wait any more and cancel the request
                     DisposeFirebaseSubscriptions();
 
@@ -528,6 +538,7 @@ namespace Hotel.iOS
                     break;
                 case Enums.MealRequestStatus.Declined:
                     //The stuff denied the request
+                    this.SubmitMealRequestClickRegulator?.Reset(nameof(MealRequestBasketUIButton_TouchUpInside));
                     break;
             }
 
@@ -565,16 +576,35 @@ namespace Hotel.iOS
 
         public override void DisposeSubscriptions()
         {
+            //Dispose all click subscriptions on all cells!
+            for (int s = 0; s < this.MealRequestBasketItemsUITableView.NumberOfSections(); s++)
+            {
+                var totalRows = this.MealRequestBasketItemsUITableView.NumberOfRowsInSection(s);
+                for (int i = 0; i < totalRows; i++)
+                {
+                    try
+                    {
+                        IDisposableTableCell disposableTableCell = this.MealRequestBasketItemsUITableView.CellAt(NSIndexPath.FromRowSection(i, s)) as IDisposableTableCell;
+                        disposableTableCell?.DisposeSubscriptions();
+                    }
+                    catch (Exception ex)
+                    {
+                        Crashes.TrackError(ex);
+                    }
+                }
+            }
+
             this.BasketSubscription?.Dispose();
             this.BasketSubscription = null;
 
+            this.MealRequestBasketUIButton.TouchUpInside -= MealRequestBasketUIButton_TouchUpInside;
             this.MealRequestBasketNotesUITextField.ShouldBeginEditing -= NotesTextFieldBeginEditing;
+
+            this.SubmitMealRequestClickRegulator?.Dispose();
+            this.SubmitMealRequestClickRegulator = null;
 
             this.GetMenuCTS?.Cancel();
             this.GetMenuCTS = null;
-
-            this.MessageSnackBar?.Dismiss();
-            this.MessageSnackBar = null;
 
             this.MealRequestDialog?.DismissViewController(false, null);
 
@@ -619,7 +649,7 @@ namespace Hotel.iOS
 
         private void CancelMealServiceRequest()
         {
-            if (this.MealRequest != null && this.MealRequest.Key != null && this.MealRequest.Status == Enums.MealRequestStatus.Received)
+            if (this.MealRequest?.Key != null && this.MealRequest.Status == Enums.MealRequestStatus.Received)
             {
                UpdateMealServiceRequest(Enums.MealRequestStatus.UserCanceled);
             }
@@ -662,26 +692,26 @@ namespace Hotel.iOS
             {
                 Task.Run(async () =>
                 {
-                    if (this.MealRequest == null)
-                        return;
+                    if (this.MealRequest?.Key != null && this.MealRequest.Status == Enums.MealRequestStatus.Received)
+                    {
+                        var iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelMealServiceRequest", ExpirationHandler);
 
-                    var iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelMealServiceRequest", ExpirationHandler);
+                        string firebaseUserToken = string.Empty;
+                        ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler((token, error) => { firebaseUserToken = token; }));
 
-                    string firebaseUserToken=string.Empty;
-                    ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler((token, error) => {firebaseUserToken = token; }));
+                        var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
 
-                    var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+                        var headers = new Dictionary<string, string>();
+                        headers.Add("ServerAPIToken", serverAPIToken);
+                        headers.Add("FirebaseUserToken", firebaseUserToken);
 
-                    var headers = new Dictionary<string, string>();
-                    headers.Add("ServerAPIToken", serverAPIToken);
-                    headers.Add("FirebaseUserToken", firebaseUserToken);
+                        string updateMealRequestStatusURL = Urls.GetMealRequestStatusUpdateUrl(this.MealRequest.Key, ((int)Enums.MealRequestStatus.UserCanceled).ToString(), "NaN");
 
-                    string updateMealRequestStatusURL = Urls.GetMealRequestStatusUpdateUrl(this.MealRequest.Key, ((int)Enums.MealRequestStatus.UserCanceled).ToString(), "NaN");
-
-                    await Helpers.iOSUtils.GetJson(updateMealRequestStatusURL, CancellationToken.None, headers);
+                        await Helpers.iOSUtils.GetJson(updateMealRequestStatusURL, CancellationToken.None, headers);
 
 
-                    UIApplication.SharedApplication.EndBackgroundTask(iOSTaskId);
+                        UIApplication.SharedApplication.EndBackgroundTask(iOSTaskId);
+                    }                   
                 });
             }
             catch(Exception ex)
@@ -695,14 +725,26 @@ namespace Hotel.iOS
             Analytics.TrackEvent("Canceling Meal Service Request on background expired");
         }
 
-        private void SetNotesText(string text)
+        public void SetNotesText(string text)
         {
             this.MealRequestBasketNotesUITextField.Text = text;
         }
 
-        private void NotesControllerDismissed()
+        public void NotesControllerDismissed()
         {
             this.NotesViewController = null;
+        }
+
+        public void SetHaveOnRoom(string segementedControlIndex)
+        {
+            if (segementedControlIndex == "0")
+            {
+                this.HaveMealOnRoom = false;
+            }
+            else
+            {
+                this.HaveMealOnRoom = true;
+            }
         }
 
         private class MealRequestBasketItemsTableViewSource : UITableViewSource
@@ -819,18 +861,6 @@ namespace Hotel.iOS
             }
         }
 
-        public void SetHaveOnRoom(string segementedControlIndex)
-        {
-            if (segementedControlIndex == "0")
-            {
-                this.HaveMealOnRoom = false;
-            }
-            else
-            {
-                this.HaveMealOnRoom = true;
-            }
-        }
-
         private class MealAlertDialogClickListener : IOnClickListener
         {
             private WeakReference<MealRequestBasketViewController> WeakMealRequestBasketViewController;
@@ -868,39 +898,10 @@ namespace Hotel.iOS
             }
         }
 
-        private class NotesOKClickListener : IOnClickListener
+        protected override void Dispose(bool disposing)
         {
-            private WeakReference<MealRequestBasketViewController> WeakMealRequestBasketViewController;
-
-            public NotesOKClickListener(MealRequestBasketViewController mealRequestBasketViewController)
-            {
-                this.WeakMealRequestBasketViewController = new WeakReference<MealRequestBasketViewController>(mealRequestBasketViewController);
-            }
-
-            public void OnClick(object input)
-            {
-                this.WeakMealRequestBasketViewController.TryGetTarget(out MealRequestBasketViewController mealRequestBaksetViewController);
-                if (mealRequestBaksetViewController != null && input != null)
-                {
-                    mealRequestBaksetViewController?.SetNotesText(input.ToString());
-                }
-            }
-        }
-
-        private class NotesDismissedListener : IOnDismissedListener
-        {
-            private WeakReference<MealRequestBasketViewController> WeakMealRequestBasketViewController;
-
-            public NotesDismissedListener(MealRequestBasketViewController mealRequestBasketViewController)
-            {
-                this.WeakMealRequestBasketViewController = new WeakReference<MealRequestBasketViewController>(mealRequestBasketViewController);
-            }
-
-            public void OnDismissed()
-            {
-                this.WeakMealRequestBasketViewController.TryGetTarget(out MealRequestBasketViewController mealRequestBasketItemViewController);
-                mealRequestBasketItemViewController?.NotesControllerDismissed();                
-            }
+            //Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(MealRequestBasketViewController));
+            base.Dispose(disposing);
         }
     }
 }

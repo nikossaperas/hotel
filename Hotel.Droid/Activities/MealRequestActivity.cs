@@ -28,7 +28,6 @@ using Hotel.Droid.Helpers;
 using Framework.Common;
 using Framework.Helpers;
 using Hotel.Droid.Services;
-using Java.Interop;
 using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.Droid.Activities
@@ -421,11 +420,13 @@ namespace Hotel.Droid.Activities
 		public void DisposeSubscriptions()
 		{
 			if (firebaseMealVersionChildEventListener != null)
-			{
 				firebaseMealVersionQuery?.RemoveEventListener(firebaseMealVersionChildEventListener);
-			}
+
 			firebaseMealVersionChildEventListener = null;
 			firebaseMealVersionQuery = null;
+
+			this.mealRequestItemsRecycler?.GetAdapter()?.Dispose();
+			this.mealRequestItemsRecycler?.SetAdapter(null);
 
 			this.tabLayout?.ClearOnTabSelectedListeners();
 			this.mealRequestItemsRecycler?.ClearOnScrollListeners();
@@ -568,7 +569,7 @@ namespace Hotel.Droid.Activities
 				try
 				{
 					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-					
+
 					Func<Task> GetMealMenuModel = async () =>
 					{
 						HttpResponseMessage resultsresponse = await httpClient.GetAsync(Urls.GetMealMenuUrl());

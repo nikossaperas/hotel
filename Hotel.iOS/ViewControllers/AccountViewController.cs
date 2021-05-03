@@ -4,17 +4,16 @@ using System.Linq;
 using System.Collections.Generic;
 using Hotel.iOS.Helpers;
 using System.Reactive.Linq;
-using System.Reactive.Concurrency;
-using System.Threading;
 using Hotel.iOS.Interfaces;
 
 namespace Hotel.iOS
 {
     public partial class AccountViewController : AbstractViewController
     {
-        private IDisposable _selectControllerClickObservable;
         private UIPageViewController PageViewController;
         private int CurrentControllerIndex;
+        private IAccountViewController VerifyReservationViewController;
+        private IAccountViewController RequestedSevicesViewController;
 
         public AccountViewController(IntPtr handle) : base(handle)
         {
@@ -33,6 +32,12 @@ namespace Hotel.iOS
             this.NavigationController.NavigationBar.Hidden = true;
 
             BindSubscriptions();
+        }
+
+        public override void ViewWillDisappear(bool animated)
+        {
+            DisposeSubscriptions();
+            base.ViewWillDisappear(animated);
         }
 
         public override void Activated()
@@ -61,58 +66,46 @@ namespace Hotel.iOS
             }
         }
 
-        public override void ViewDidDisappear(bool animated)
-        {
-            base.ViewDidDisappear(animated);
-            DisposeSubscriptions();
-        }
-
         public override void BindSubscriptions()
         {
-            this._selectControllerClickObservable = this._selectControllerClickObservable ?? Observable.FromEventPattern(
-                  handler => this.ReservationUISegmentedControl.ValueChanged += handler,
-                  handler => this.ReservationUISegmentedControl.ValueChanged -= handler)
-              .SubscribeOn(TaskPoolScheduler.Default)
-              .ObserveOn(SynchronizationContext.Current)
-              .Subscribe(onNext: (obj) =>
-              {
-                  int newIndex = this.CurrentControllerIndex;
-
-                  if (this.CurrentControllerIndex == (int)iOSEnums.Account.VerifyReservation)
-                  {
-                      newIndex = (int)iOSEnums.Account.RequestedServices;
-                  }                      
-                  else if(this.CurrentControllerIndex == (int)iOSEnums.Account.RequestedServices)
-                  {
-                      newIndex = (int)iOSEnums.Account.VerifyReservation;
-                  }                                  
-
-                  if (this.CurrentControllerIndex == (int)iOSEnums.Account.VerifyReservation)
-                  {
-                      var next = ViewControllerAtIndex((int)iOSEnums.Account.RequestedServices);
-                      //show Requested Services
-                      this.PageViewController.SetViewControllers(new UIViewController[] { next }, UIPageViewControllerNavigationDirection.Forward, true, null);
-                      this.CurrentControllerIndex = (int)iOSEnums.Account.RequestedServices;
-                  }
-                  else if (this.CurrentControllerIndex == (int)iOSEnums.Account.RequestedServices)
-                  {
-                      var previous = ViewControllerAtIndex((int)iOSEnums.Account.VerifyReservation);
-                      //show Verify Reservation
-                      this.PageViewController.SetViewControllers(new UIViewController[] { previous }, UIPageViewControllerNavigationDirection.Reverse, true, null);
-                      this.CurrentControllerIndex = (int)iOSEnums.Account.VerifyReservation;
-                  }
-              });
-
+            this.ReservationUISegmentedControl.ValueChanged += ReservationUISegmentedControl_ValueChanged;
             this.PageViewController.DidFinishAnimating += PageViewController_DidFinishAnimating;
 
             base.BindSubscriptions();
         }
 
+        private void ReservationUISegmentedControl_ValueChanged(object sender, EventArgs e)
+        {
+            int newIndex = this.CurrentControllerIndex;
+
+            if (this.CurrentControllerIndex == (int)iOSEnums.Account.VerifyReservation)
+            {
+                newIndex = (int)iOSEnums.Account.RequestedServices;
+            }
+            else if (this.CurrentControllerIndex == (int)iOSEnums.Account.RequestedServices)
+            {
+                newIndex = (int)iOSEnums.Account.VerifyReservation;
+            }
+
+            if (this.CurrentControllerIndex == (int)iOSEnums.Account.VerifyReservation)
+            {
+                var next = ViewControllerAtIndex((int)iOSEnums.Account.RequestedServices);
+                //show Requested Services
+                this.PageViewController.SetViewControllers(new UIViewController[] { next }, UIPageViewControllerNavigationDirection.Forward, true, null);
+                this.CurrentControllerIndex = (int)iOSEnums.Account.RequestedServices;
+            }
+            else if (this.CurrentControllerIndex == (int)iOSEnums.Account.RequestedServices)
+            {
+                var previous = ViewControllerAtIndex((int)iOSEnums.Account.VerifyReservation);
+                //show Verify Reservation
+                this.PageViewController.SetViewControllers(new UIViewController[] { previous }, UIPageViewControllerNavigationDirection.Reverse, true, null);
+                this.CurrentControllerIndex = (int)iOSEnums.Account.VerifyReservation;
+            }
+        }
+
         public override void DisposeSubscriptions()
         {
-            _selectControllerClickObservable?.Dispose();
-            _selectControllerClickObservable = null;
-
+            this.ReservationUISegmentedControl.ValueChanged -= ReservationUISegmentedControl_ValueChanged;
             this.PageViewController.DidFinishAnimating -= PageViewController_DidFinishAnimating;
 
             base.DisposeSubscriptions();
@@ -180,15 +173,22 @@ namespace Hotel.iOS
         {
             if (index == (int)iOSEnums.Account.VerifyReservation)
             {
-                var accountViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.VerifyReservationViewController.ToString()) as IAccountViewController;
-                accountViewController.AccountItem = Enum.GetValues(typeof(iOSEnums.Account)).Cast<iOSEnums.Account>().ToList().ElementAt(index);
-                return accountViewController as UIViewController;
+                if (this.VerifyReservationViewController == null)
+                {
+                    this.VerifyReservationViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.VerifyReservationViewController.ToString()) as IAccountViewController;
+                }
+                this.VerifyReservationViewController.AccountItem = Enum.GetValues(typeof(iOSEnums.Account)).Cast<iOSEnums.Account>().ToList().ElementAt(index);
+                return this.VerifyReservationViewController as UIViewController;
             }
             else
             {
-                var requestedServicesViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.RequestedSevicesViewController.ToString()) as IAccountViewController;
-                requestedServicesViewController.AccountItem = Enum.GetValues(typeof(iOSEnums.Account)).Cast<iOSEnums.Account>().ToList().ElementAt(index);
-                return requestedServicesViewController as UIViewController;
+                if (this.RequestedSevicesViewController == null)
+                {
+                    this.RequestedSevicesViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.RequestedSevicesViewController.ToString()) as IAccountViewController;
+                }
+
+                this.RequestedSevicesViewController.AccountItem = Enum.GetValues(typeof(iOSEnums.Account)).Cast<iOSEnums.Account>().ToList().ElementAt(index);
+                return this.RequestedSevicesViewController as UIViewController;
             }
         }
 

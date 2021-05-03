@@ -6,6 +6,7 @@ using Foundation;
 using Framework.Common;
 using Hotel.iOS.Helpers;
 using MapKit;
+using Microsoft.AppCenter.Analytics;
 using UIKit;
 
 namespace Hotel.iOS
@@ -32,12 +33,13 @@ namespace Hotel.iOS
             this.NavigationController.NavigationBar.Hidden = true;
            
             BindSubscriptions();
+            InitFlow();
         }
 
-        public override void ViewDidDisappear(bool animated)
+        public override void ViewWillDisappear(bool animated)
         {
-            base.ViewDidDisappear(animated);
             DisposeSubscriptions();
+            base.ViewWillDisappear(animated);            
         }
 
         public override void BindSubscriptions()
@@ -48,12 +50,14 @@ namespace Hotel.iOS
         public override void DisposeSubscriptions()
         {
             this._mapView?.Dispose();
+            this._mapView = null;
             base.DisposeSubscriptions();
         }
 
         public override void Activated()
         {
             BindSubscriptions();
+            InitFlow();
             base.Activated();
         }
 
@@ -64,6 +68,11 @@ namespace Hotel.iOS
         }
 
         private void Initialize()
+        {
+
+        }
+
+        private void InitFlow()
         {
             _mapView = new MKMapView(UIScreen.MainScreen.Bounds)
             {
@@ -284,13 +293,6 @@ namespace Hotel.iOS
             View = _mapView;
         }
 
-        protected override void Dispose(bool disposing)
-        {
-            this._mapView?.Dispose();
-            this._mapView = null;
-            base.Dispose(disposing);
-        }
-
         private class MapViewDelegate : MKMapViewDelegate
         {
             private string ThingToDoMarkerId = "ThingToDoMarkerAnnotation";
@@ -322,6 +324,12 @@ namespace Hotel.iOS
 
                 return pinView;
             }
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            //Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(MapViewController));
+            base.Dispose(disposing);
         }
     }   
 }

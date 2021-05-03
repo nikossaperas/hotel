@@ -39,14 +39,17 @@
 			InformationViewController,
 			InformationItemsViewController,
 			DoNotDisturbViewController,
-			BreakfastInBedViewController,
+			BreakfastRequestViewController,
+			BreakfastRequestCategoryItemsViewController,
+			BreakfastRequestBasketViewController,
 			AmenitiesRequestViewController,
 			EarlyCheckInLateCheckOutViewController,
 			WhetherNotificationUIViewController,
 			BaggageRequestViewController,
 			MealRequestDetailsViewController,
 			TransferRequestDetailsViewController,
-			ServiceRequestNotificationViewController
+			ServiceRequestNotificationViewController,
+			BreakfastRequestDetailsViewController
 		}
 
 		public enum TabItems

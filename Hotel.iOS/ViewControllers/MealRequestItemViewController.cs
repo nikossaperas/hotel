@@ -1,24 +1,21 @@
 ﻿using System;
-using System.Reactive.Concurrency;
-using System.Reactive.Linq;
-using System.Threading;
 using FFImageLoading;
 using Hotel.iOS.Helpers;
 using UIKit;
 using Hotel.iOS.Interfaces;
 using Framework.Common;
 using Framework.Models;
+using Microsoft.AppCenter.Analytics;
+using Framework.Helpers;
+using Hotel.iOS.Services;
 
 namespace Hotel.iOS
 {
     public partial class MealRequestItemViewController : AbstractViewController
     {
-        public MealMenuItemFlatModel MealMenuItemModel { get; set; }
-        private IDisposable NotesClickObservable;
-        private IDisposable AddToBasketObservable;
-        private IDisposable RemoveQuantityObservable;
-        private IDisposable AddQuantityObservable;
+        public MealMenuItemFlatModel MealMenuItemModel { get; set; }    
         private NotesViewController NotesViewController;
+        private ClickRegulator AddToBasketButtonRequlator { get; set; }
         private int Quantity;         
 
         public MealRequestItemViewController(IntPtr handle) : base(handle)
@@ -69,47 +66,43 @@ namespace Hotel.iOS
             this.MenuItemTotalUILabel.Text = $"Total: {UIHelpers.GetDecimalStringFormatted(MealMenuItemModel.Price)} €";                     
         }
 
-        public override void ViewDidDisappear(bool animated)
+        public override void ViewWillDisappear(bool animated)
         {
-            base.ViewDidDisappear(animated);
+            base.ViewWillDisappear(animated);
             DisposeSubscriptions();
+
+            if (this.IsMovingFromParentViewController)
+                this.View.DisposeEx();
         }
 
         public override void BindSubscriptions()
         {
-            this.RemoveQuantityObservable = this.RemoveQuantityObservable ?? Observable.FromEventPattern(
-                    handler => this.RemoveQuantityUIButton.TouchUpInside += handler,
-                    handler => this.RemoveQuantityUIButton.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration / 2)))
-                .SelectMany(x => x.Take(1))
-                .SubscribeOn(TaskPoolScheduler.Default)
-                .ObserveOn(SynchronizationContext.Current)
-                .Subscribe(onNext:
-                    (obj) => { RemoveQuantity(); });
-
-            this.AddQuantityObservable = this.AddQuantityObservable ?? Observable.FromEventPattern(
-                    handler => this.AddQuantityUIButton.TouchUpInside += handler,
-                    handler => this.AddQuantityUIButton.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration / 2)))
-                .SelectMany(x => x.Take(1))
-                .SubscribeOn(TaskPoolScheduler.Default)
-                .ObserveOn(SynchronizationContext.Current)
-                .Subscribe(onNext:
-                    (obj) => { AddQuantity(); });
-
-            this.AddToBasketObservable = this.AddToBasketObservable ?? Observable.FromEventPattern(
-                   handler => this.MealMenuItemAddToBasketUIButton.TouchUpInside += handler,
-                   handler => this.MealMenuItemAddToBasketUIButton.TouchUpInside -= handler)
-               .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-               .SelectMany(x => x.Take(1))
-               .SubscribeOn(TaskPoolScheduler.Default)
-               .ObserveOn(SynchronizationContext.Current)
-               .Subscribe(onNext:
-                   (obj) => { AddToBasket(); DismissViewController(); });
-
+            this.AddToBasketButtonRequlator = new ClickRegulator();
+            this.RemoveQuantityUIButton.TouchUpInside += RemoveQuantityUIButton_TouchUpInside;
+            this.AddQuantityUIButton.TouchUpInside += AddQuantityUIButton_TouchUpInside;
+            this.MealMenuItemAddToBasketUIButton.TouchUpInside += MealMenuItemAddToBasketUIButton_TouchUpInside;
             this.MealMenuItemNotesUITextFiled.ShouldBeginEditing += NotesTextFieldBeginEditing;        
 
             base.BindSubscriptions();
+        }
+
+        private void RemoveQuantityUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+            RemoveQuantity();
+        }
+
+        private void AddQuantityUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+            AddQuantity();
+        }
+
+        private void MealMenuItemAddToBasketUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+            if (this.AddToBasketButtonRequlator.GetAndSet(nameof(MealMenuItemAddToBasketUIButton_TouchUpInside)))
+                return;
+
+            AddToBasket();
+            DismissViewController();
         }
 
         private bool NotesTextFieldBeginEditing(object obj)
@@ -123,19 +116,18 @@ namespace Hotel.iOS
 
         public override void DisposeSubscriptions()
         {
-            this.RemoveQuantityObservable?.Dispose();
-            this.RemoveQuantityObservable = null;
-
-            this.AddQuantityObservable?.Dispose();
-            this.AddQuantityObservable = null;
-
-            this.AddToBasketObservable?.Dispose();
-            this.AddToBasketObservable = null;
-
-            this.NotesClickObservable?.Dispose();
-            this.NotesClickObservable = null;
-
+            this.AddQuantityUIButton.TouchUpInside -= AddQuantityUIButton_TouchUpInside;
+            this.MealMenuItemAddToBasketUIButton.TouchUpInside -= MealMenuItemAddToBasketUIButton_TouchUpInside;
             this.MealMenuItemNotesUITextFiled.ShouldBeginEditing -= NotesTextFieldBeginEditing;
+            this.RemoveQuantityUIButton.TouchUpInside -= RemoveQuantityUIButton_TouchUpInside;
+
+            this.AddToBasketButtonRequlator?.Dispose();
+            this.AddToBasketButtonRequlator = null;
+
+            if (this.NotesViewController != null)
+                this.NotesViewController.DismissViewController(false, null);                
+
+            this.NotesViewController = null;
 
             base.DisposeSubscriptions();
         }
@@ -249,6 +241,12 @@ namespace Hotel.iOS
                     mealRequestItemViewController?.ItemNotesControllerDismissed();
                 }
             }
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            //Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(MealRequestItemViewController));
+            base.Dispose(disposing);
         }
     }
 }

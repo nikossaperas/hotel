@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Reactive.Concurrency;
-using System.Reactive.Linq;
-using System.Threading;
-using Framework.Common;
 using Hotel.iOS.Helpers;
 using UIKit;
 
@@ -10,10 +6,6 @@ namespace Hotel.iOS
 {
 	public partial class InformationViewController : AbstractViewController
 	{
-		private IDisposable _TransportationClickObservable;
-		private IDisposable _SouvenirsClickObservable;
-		private IDisposable _MouseumsClickObservable;
-		private IDisposable _RestaurantsClickObservable;
 		private iOSEnums.InfoOptions? _SelectedOption;
 
 		public InformationViewController(IntPtr handle) : base(handle)
@@ -110,61 +102,91 @@ namespace Hotel.iOS
 		}
 
 		public override void BindSubscriptions()
-		{	
+		{
+			//TEST methods invocation for calling Garbage Collector! 
+			//GC.Collect(GC.MaxGeneration, GCCollectionMode.Forced);
+			//GC.WaitForPendingFinalizers();
+			//GC.Collect(GC.MaxGeneration, GCCollectionMode.Forced);
+			 
 			this.MuseumsUIButton.Tag = (int)iOSEnums.InfoOptions.Museums;
-			_MouseumsClickObservable = GetButtonClickObservable(this.MuseumsUIButton);
-            			
+            this.MuseumsUIButton.TouchUpInside += MuseumsUIButton_TouchUpInside;
+
 			RestaurantsUIButton.Tag = (int)iOSEnums.InfoOptions.Restaurants;
-			_RestaurantsClickObservable = GetButtonClickObservable(this.RestaurantsUIButton);
+			this.RestaurantsUIButton.TouchUpInside += RestaurantsUIButton_TouchUpInside;
             			
 			this.SouvenirsUIButton.Tag = (int)iOSEnums.InfoOptions.Souvenirs;
-			_SouvenirsClickObservable = GetButtonClickObservable(this.SouvenirsUIButton);
-            			
+            this.SouvenirsUIButton.TouchUpInside += SouvenirsUIButton_TouchUpInside;
+			            			
 			this.TransportationUIButton.Tag = (int)iOSEnums.InfoOptions.Transportation;
-			_TransportationClickObservable = GetButtonClickObservable(this.TransportationUIButton);
-
+            this.TransportationUIButton.TouchUpInside += TransportationUIButton_TouchUpInside;
+			
 			base.BindSubscriptions();
 		}
 
-		private IDisposable GetButtonClickObservable(UIButton button)
-		{
-			return Observable.FromEventPattern(
-					handler => button.TouchUpInside += handler,
-					handler => button.TouchUpInside -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: obj =>
-				{
-					var tag = (obj.Sender as UIButton)?.Tag;
+        private void TransportationUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+			nint? tag = (sender as UIButton)?.Tag;
 
-					if(tag==null)
-						return;
+			if (tag == null)
+				return;
 
-					//Goto InformationItemsViewController
-					var currentNavigationController = UIHelpers.GetCurrentNavigationController();
-					if (currentNavigationController.Title == iOSEnums.NavigationControllers.MykonosUINavigationController.ToString())
-					{
-						var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.InformationItemsViewController.ToString());
-						
-						if (!(targetViewController is InformationItemsViewController informationItemsViewController))
-						   return;
+			GoToInformationItemsViewController((nint)tag);
+		}
 
-                        this._SelectedOption = (iOSEnums.InfoOptions)(int)tag;
-						informationItemsViewController.Option = (iOSEnums.InfoOptions)this._SelectedOption;
+        private void SouvenirsUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+			nint? tag = (sender as UIButton)?.Tag;
 
-						(currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
-					}
-				});
+			if (tag == null)
+				return;
+
+			GoToInformationItemsViewController((nint)tag);
+		}
+
+        private void RestaurantsUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+			nint? tag = (sender as UIButton)?.Tag;
+
+			if (tag == null)
+				return;
+
+			GoToInformationItemsViewController((nint)tag);
+		}
+
+        private void MuseumsUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+            nint? tag = (sender as UIButton)?.Tag;
+
+			if (tag == null)
+				return;
+
+			GoToInformationItemsViewController((nint)tag);
+		}
+
+		private void GoToInformationItemsViewController(nint tag)
+        {
+			//Goto InformationItemsViewController
+			var currentNavigationController = UIHelpers.GetCurrentNavigationController();
+			if (currentNavigationController.Title == iOSEnums.NavigationControllers.MykonosUINavigationController.ToString())
+			{
+				var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.InformationItemsViewController.ToString());
+
+				if (!(targetViewController is InformationItemsViewController informationItemsViewController))
+					return;
+
+				this._SelectedOption = (iOSEnums.InfoOptions)(int)tag;
+				informationItemsViewController.Option = (iOSEnums.InfoOptions)this._SelectedOption;
+
+				(currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
+			}
 		}
 
 		public override void DisposeSubscriptions()
 		{
-			_TransportationClickObservable?.Dispose();
-			_SouvenirsClickObservable?.Dispose();
-			_MouseumsClickObservable?.Dispose();
-			_RestaurantsClickObservable?.Dispose();
+			this.MuseumsUIButton.TouchUpInside -= MuseumsUIButton_TouchUpInside;
+			this.RestaurantsUIButton.TouchUpInside -= RestaurantsUIButton_TouchUpInside;
+			this.SouvenirsUIButton.TouchUpInside -= SouvenirsUIButton_TouchUpInside;
+			this.TransportationUIButton.TouchUpInside -= TransportationUIButton_TouchUpInside;
 
 			base.DisposeSubscriptions();
 		}

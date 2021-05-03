@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using Android.Runtime;
 using Android.Views;
 using AndroidX.RecyclerView.Widget;
 using Framework.Common;
@@ -20,6 +22,14 @@ namespace Hotel.Droid.Adapters
 			this.mealRequestsModels = models;
 			this.mealRequestMonitorItemClickListener = modelItemClickListener;
 			this.isInDetailsMode = inDetailsMode;
+		}
+
+		public MealRequestsMonitorItemsAdapter()
+		{
+
+		}
+		public MealRequestsMonitorItemsAdapter(IntPtr javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
+		{
 		}
 
 		public List<MealRequest> GetModel()
@@ -47,7 +57,7 @@ namespace Hotel.Droid.Adapters
 			this.mealRequestsModels.RemoveAt(position);
 		}
 
-		public override int ItemCount => this.mealRequestsModels.Count;
+		public override int ItemCount => this.mealRequestsModels == null ? 0 : this.mealRequestsModels.Count;
 
 		public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
 		{

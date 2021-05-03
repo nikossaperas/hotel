@@ -50,7 +50,7 @@ namespace Hotel.Droid.Fragments
 			if (googleMap == null)
 			{
 				GoogleMapOptions options = new GoogleMapOptions()
-					.InvokeMapType(GoogleMap.MapTypeSatellite)
+					.InvokeMapType(GoogleMap.MapTypeNormal)
 					.InvokeZoomControlsEnabled(true);
 
 				SupportMapFragment mapFrag = SupportMapFragment.NewInstance(options);

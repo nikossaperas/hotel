@@ -10,6 +10,9 @@ using UIKit;
 using Framework.Models;
 using Framework.Helpers;
 using Hotel.iOS.Interfaces;
+using Hotel.iOS.Services;
+using Framework.Common;
+using Microsoft.AppCenter.Analytics;
 
 namespace Hotel.iOS
 {
@@ -19,32 +22,36 @@ namespace Hotel.iOS
 
         private CancellationTokenSource GetInformationItemsCTS { get; set; }
 
-        public InformationItemsViewController (IntPtr handle) : base (handle)
+        public InformationItemsViewController(IntPtr handle) : base(handle)
         {
 
         }
 
         public override void ViewDidLoad()
         {
-	        base.ViewDidLoad();
-	        Initialize();
+            base.ViewDidLoad();
+            Initialize();
         }
 
         public override void ViewWillAppear(bool animated)
         {
-	        base.ViewWillAppear(animated);
+            base.ViewWillAppear(animated);
 
-	        this.NavigationController.NavigationBar.Hidden = false;
-			this.Title = Option.ToString();
+            this.NavigationController.NavigationBar.Hidden = false;
+            this.Title = Option.ToString();
 
-	        BindSubscriptions();
-	        InitializeInformationItemsFlow();
-        }		
+            BindSubscriptions();
+            InitFlow();
+        }
 
-		public override void ViewDidDisappear(bool animated)
+        public override void ViewWillDisappear(bool animated)
         {
-	        base.ViewDidDisappear(animated);
-	        DisposeSubscriptions();
+            base.ViewWillDisappear(animated);
+
+            if (this.IsMovingFromParentViewController)
+                this.View.DisposeEx();
+
+            DisposeSubscriptions();
         }
 
         private void Initialize()
@@ -52,135 +59,173 @@ namespace Hotel.iOS
 
         }
 
-        private void InitializeInformationItemsFlow()
+        private void InitFlow()
         {
-	        Task.Run(async () =>
-	        {
-				InvokeOnMainThread(() =>
-				{
-					InformationItemsUIActivityIndicator.Hidden = false;
-					InformationItemsUIActivityIndicator.StartAnimating();
-				});
+            if (this.InfoItemUITableView?.Source != null)
+            {
+                return;
+            }                
 
-				this.GetInformationItemsCTS = new CancellationTokenSource();
-		        var jsonResult = await iOSUtils.GetJson(Urls.GetInfosUrl(this.Option.ToString()), this.GetInformationItemsCTS.Token, null);
+            InformationItemsUIActivityIndicator.Hidden = false;
+            InformationItemsUIActivityIndicator.StartAnimating();
 
-		        try
-		        {
-					var infoItems = Newtonsoft.Json.JsonConvert.DeserializeObject<List<InformationItem>>(jsonResult);
-			        if (infoItems.Any())
-			        {
-				        InvokeOnMainThread(() =>
-				        {
-					        HandleModel(infoItems);
-							InformationItemsUIActivityIndicator.Hidden = true;
-							InformationItemsUIActivityIndicator.StopAnimating();
-						});
-			        }
-                    else
+            Task.Run(async () =>
+            {
+                try
+                {
+                    string informationItemsJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.InformationItems.ToString() + this.Option.ToString());
+                    List<InformationItem> infoItems = null;
+                    if (!string.IsNullOrEmpty(informationItemsJsonString))
                     {
-						InvokeOnMainThread(() =>
-						{
-							InformationItemsUIActivityIndicator.Hidden = true;
-							InformationItemsUIActivityIndicator.StopAnimating();
-						});
-					}
-		        }
-		        catch (Exception ex)
-		        {
-			        Crashes.TrackError(ex);
+                        infoItems = Newtonsoft.Json.JsonConvert.DeserializeObject<List<InformationItem>>(informationItemsJsonString);
+                        InvokeOnMainThread(() =>
+                        {
+                            HandleModel(infoItems);
+                            InformationItemsUIActivityIndicator.Hidden = true;
+                            InformationItemsUIActivityIndicator.StopAnimating();
+                        });
+                        return;
+                    }
 
-			        InvokeOnMainThread(() =>
-			        {
-						InformationItemsUIActivityIndicator.Hidden = true;
-						InformationItemsUIActivityIndicator.StopAnimating();
-						ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
-			        });
-		        }
-	        });
+                    this.GetInformationItemsCTS = new CancellationTokenSource();
+                    informationItemsJsonString = await iOSUtils.GetJson(Urls.GetInfosUrl(this.Option.ToString()), this.GetInformationItemsCTS.Token, null);
+
+                    if (!string.IsNullOrEmpty(informationItemsJsonString))
+                    {
+                        ServicesProvider.Cache.Set(Enums.CacheItem.InformationItems.ToString() + this.Option.ToString(), informationItemsJsonString, iOSUtils.GetTimespanUntilStaticContentExpiration());
+                        infoItems = Newtonsoft.Json.JsonConvert.DeserializeObject<List<InformationItem>>(informationItemsJsonString);
+                    }
+                      
+                    InvokeOnMainThread(() =>
+                    {
+                        if (infoItems !=null && infoItems.Any())
+                            HandleModel(infoItems);
+
+                        InformationItemsUIActivityIndicator.Hidden = true;
+                        InformationItemsUIActivityIndicator.StopAnimating();
+                    });
+                }
+                catch (Exception ex)
+                {
+                    Crashes.TrackError(ex);
+
+                    InvokeOnMainThread(() =>
+                    {
+                        InformationItemsUIActivityIndicator.Hidden = true;
+                        InformationItemsUIActivityIndicator.StopAnimating();
+                        ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
+                    });
+                }
+            });
         }
 
         public void HandleModel(List<InformationItem> infoItems)
-        {			
-			this.InfoItemUITableView.Source = new InfoItemsTableViewSource(infoItems);
-			this.InfoItemUITableView.ReloadData();
-		}
+        {
+            this.InfoItemUITableView.Source = new InfoItemsTableViewSource(infoItems);
+            this.InfoItemUITableView.ReloadData();
+        }
 
         public override void BindSubscriptions()
         {
-	        base.BindSubscriptions();
+
+            base.BindSubscriptions();
         }
 
         public override void DisposeSubscriptions()
         {
-	        GetInformationItemsCTS?.Cancel();
-		    GetInformationItemsCTS?.Dispose();
-	        GetInformationItemsCTS = null;
+            GetInformationItemsCTS?.Cancel(true);            
+            GetInformationItemsCTS = null;
+
+            //Dispose all click subscriptions on all cells!
+            for (int s = 0; s < this.InfoItemUITableView.NumberOfSections(); s++)
+            {
+                var totalRows = this.InfoItemUITableView.NumberOfRowsInSection(s);
+                for (int i = 0; i < totalRows; i++)
+                {
+                    try
+                    {
+                        IDisposableTableCell disposableTableCell = this.InfoItemUITableView.CellAt(NSIndexPath.FromRowSection(i, 0)) as IDisposableTableCell;
+                        disposableTableCell?.DisposeSubscriptions();
+                    }
+                    catch (Exception ex)
+                    {
+                        Crashes.TrackError(ex);
+                    }
+                }
+            }
+
             base.DisposeSubscriptions();
         }
 
         public override void Activated()
         {
-	        BindSubscriptions();
-	        base.Activated();
+            BindSubscriptions();
+            InitFlow();
+            base.Activated();
         }
 
         public override void DeActivated()
         {
-	        DisposeSubscriptions();
-	        base.DeActivated();
-        }		
+            DisposeSubscriptions();
+            base.DeActivated();
+        }
 
-		private class InfoItemsTableViewSource : UITableViewSource
+        private class InfoItemsTableViewSource : UITableViewSource
         {
-	        private List<InformationItem> InfoItems { get; set; }
+            private List<InformationItem> InfoItems { get; set; }
 
-			public InfoItemsTableViewSource(List<InformationItem> infoItems)
-			{
-				this.InfoItems = infoItems;
-			}
+            public InfoItemsTableViewSource(List<InformationItem> infoItems)
+            {
+                this.InfoItems = infoItems;
+            }
 
-			public override void WillDisplay(UITableView tableView, UITableViewCell cell, NSIndexPath indexPath)
-			{
-				if (cell is IDisposableTableCell bindableCell)
-				{
-					bindableCell.BindSubscriptions();
-				}
-			}
+            public override void WillDisplay(UITableView tableView, UITableViewCell cell, NSIndexPath indexPath)
+            {
+                if (cell is IDisposableTableCell bindableCell)
+                {
+                    bindableCell.BindSubscriptions();
+                }
+            }
 
-			public override void CellDisplayingEnded(UITableView tableView, UITableViewCell cell, NSIndexPath indexPath)
-			{
-				if (cell is IDisposableTableCell bindableCell)
-				{
-					bindableCell.DisposeSubscriptions();
-				}
-			}
+            public override void CellDisplayingEnded(UITableView tableView, UITableViewCell cell, NSIndexPath indexPath)
+            {
+                if (cell is IDisposableTableCell bindableCell)
+                {
+                    bindableCell.DisposeSubscriptions();
+                }
+            }
 
-			public override UITableViewCell GetCell(UITableView tableView, NSIndexPath indexPath)
-	        {
-		        var tableCell = tableView.DequeueReusableCell("InfoItemUITableViewCell");
-		        var infoItem = InfoItems?.ElementAtOrDefault(indexPath.Row);
-                				
-				if (tableCell is InfoItemUITableViewCell infoItemUITableViewCell && infoItem != null)
-				{
+            public override UITableViewCell GetCell(UITableView tableView, NSIndexPath indexPath)
+            {
+                var tableCell = tableView.DequeueReusableCell("InfoItemUITableViewCell");
+                var infoItem = InfoItems?.ElementAtOrDefault(indexPath.Row);
 
-					infoItemUITableViewCell.MakeCardView();
-				   infoItemUITableViewCell.UpdateContent(infoItem);
-				}
+                if (tableCell is InfoItemUITableViewCell infoItemUITableViewCell && infoItem != null)
+                {
 
-				tableCell.Tag = indexPath.Row;
-		        return tableCell;
-	        }
+                    infoItemUITableViewCell.MakeCardView();
+                    infoItemUITableViewCell.UpdateContent(infoItem);
+                }
 
-	        public override nint RowsInSection(UITableView tableview, nint section)
-	        {
-		        return InfoItems?.Count ?? 0;
-	        }
+                tableCell.Tag = indexPath.Row;
+                return tableCell;
+            }
 
-	        public override void RowSelected(UITableView tableView, NSIndexPath indexPath)
-	        {
-		        
-	        }
+            public override nint RowsInSection(UITableView tableview, nint section)
+            {
+                return InfoItems?.Count ?? 0;
+            }
+
+            public override void RowSelected(UITableView tableView, NSIndexPath indexPath)
+            {
+
+            }
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            //Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(InformationItemsViewController));
+            base.Dispose(disposing);
         }
     }
 }

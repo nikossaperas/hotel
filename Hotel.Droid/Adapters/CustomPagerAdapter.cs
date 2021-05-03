@@ -5,17 +5,18 @@ using AndroidX.Fragment.App;
 
 namespace Hotel.Droid.Adapters
 {
-	public class CustomPagerAdapter : FragmentStatePagerAdapter
+
+	public class CustomPagerAdapter : FragmentStatePagerAdapter //https://stackoverflow.com/questions/51131172/fragmentstatepageradapter-is-deprecated-from-api-27
 	{
 		private List<Fragment> fragments;
 		private Dictionary<int, Fragment> registeredFragments;
-		public CustomPagerAdapter(FragmentManager fragmentManager, List<Fragment> fragments) : base(fragmentManager,BehaviorResumeOnlyCurrentFragment)
+		public CustomPagerAdapter(FragmentManager fragmentManager, List<Fragment> fragments) : base(fragmentManager, BehaviorResumeOnlyCurrentFragment)
 		{
 			this.fragments = fragments;
 			this.registeredFragments = new Dictionary<int, Fragment>();
 		}
 
-		public override int Count => this.fragments.Count;
+		public override int Count => this.fragments == null ? 0 : this.fragments.Count;
 
 		public override Fragment GetItem(int position)
 		{

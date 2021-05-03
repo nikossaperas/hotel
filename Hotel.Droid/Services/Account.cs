@@ -49,7 +49,7 @@ namespace Hotel.Droid.Services
 			await SecureStorage.SetAsync("PartnerToken", string.Empty);
 		}
 
-		public async Task<bool> HasReservationExpired()
+		public async Task<bool> IsCurrentDateOutsizeReservationDates()
 		{
 			string checkoutDateString = await SecureStorage.GetAsync("CheckoutDate");
 			string checkinDateString = await SecureStorage.GetAsync("CheckinDate");
@@ -70,9 +70,27 @@ namespace Hotel.Droid.Services
 				requestOnPastDate = greeceTime < checkinDate.Date.AddHours(12);//Checkin is suppose to happen at 12 noon
 			}
 
-			bool deniedRequest = requestOnPastDate || requestOnFutureDate;
+			bool  isCurrentDateOutsizeReservationDates = requestOnPastDate || requestOnFutureDate;
 
-			return deniedRequest;
+			return isCurrentDateOutsizeReservationDates;
+		}
+
+		public async Task<bool> IsCurrentDateBeforeCheckOutDate()
+		{
+			string checkoutDateString = await SecureStorage.GetAsync("CheckoutDate");
+			if(string.IsNullOrEmpty(checkoutDateString))
+				return false;
+
+			bool isCurrentDateBeforeCheckOutDate = false;
+
+			if (DateTime.TryParseExact(checkoutDateString, "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime checkoutDate))
+			{
+				DateTime greeceTime = DroidUtils.GetCurrentLocalDateTime();
+				isCurrentDateBeforeCheckOutDate = greeceTime < checkoutDate.Date.AddHours(12);//Checkout is suppose to happen at 12 noon
+			}
+
+			return isCurrentDateBeforeCheckOutDate;
+
 		}
 	}
 }

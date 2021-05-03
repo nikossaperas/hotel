@@ -7,7 +7,6 @@ using Stripe;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -20,6 +19,8 @@ using Framework.Models;
 using Framework.Interfaces;
 using Hotel.iOS.Factories;
 using Framework.Helpers;
+using Microsoft.AppCenter.Analytics;
+using Hotel.iOS.Services;
 
 namespace Hotel.iOS
 {
@@ -40,9 +41,7 @@ namespace Hotel.iOS
 
 		private IDisposable clickObservable;
 		private AtomicBoolean PaymentInProgress { get; set; }
-		private CustomWebViewController WebViewController { get; set; }
-
-        private TTGSnackbar MessageSnackBar { get; set; }
+		private CustomWebViewController WebViewController { get; set; }        
 
 		public PaymentViewController(IntPtr handle) : base(handle)
 		{
@@ -69,31 +68,34 @@ namespace Hotel.iOS
 			BindSubscriptions();
 		}
 
+		public override void ViewWillDisappear(bool animated)
+		{
+			DisposeSubscriptions();
+
+			if (this.IsMovingFromParentViewController)
+				this.View.DisposeEx();
+
+			base.ViewWillDisappear(animated);			
+		}
+
 		public override void BindSubscriptions()
 		{
 			PaymentInProgress = PaymentInProgress ?? new AtomicBoolean(false);
 
-			clickObservable?.Dispose();
-			clickObservable = Observable.FromEventPattern(
-					handler => this.PayUIButton.TouchUpInside += handler,
-					handler => this.PayUIButton.TouchUpInside -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.Select(x => Observable.FromAsync(async () => { await SubmitPayment(); }))
-				.Concat()
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe();
-
-
-			CardNumberUITextFiled.EditingChanged += CardNumberUITextFiled_EditingChanged;
-			CardExpirationMonthYearUITextField.EditingChanged += CardExpirationMonthYearUITextField_EditingChanged;
-			CardCVVUITextFiled.EditingChanged += CardCVVUITextFiled_EditingChanged;
+            this.PayUIButton.TouchUpInside += PayUIButton_TouchUpInside;
+			this.CardNumberUITextFiled.EditingChanged += CardNumberUITextFiled_EditingChanged;
+			this.CardExpirationMonthYearUITextField.EditingChanged += CardExpirationMonthYearUITextField_EditingChanged;
+			this.CardCVVUITextFiled.EditingChanged += CardCVVUITextFiled_EditingChanged;
 
 			base.BindSubscriptions();
 		}
 
-		private void CardCVVUITextFiled_EditingChanged(object sender, EventArgs e)
+        private async void PayUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+			await SubmitPayment();
+		}
+
+        private void CardCVVUITextFiled_EditingChanged(object sender, EventArgs e)
 		{
 			CardCVVUITextFiled.Text = FormatCVV(CardCVVUITextFiled.Text);
 
@@ -227,6 +229,8 @@ namespace Hotel.iOS
 
 		public override void DisposeSubscriptions()
 		{
+			PaymentUIActivityIndicatorView?.StopAnimating();
+
 			this.FirebaseGetRequestsQuery?.RemoveAllObservers();
 			this.FirebaseGetRequestsQuery = null;
 
@@ -240,22 +244,12 @@ namespace Hotel.iOS
 			clickObservable?.Dispose();
 			clickObservable = null;
 
+			this.PayUIButton.TouchUpInside -= PayUIButton_TouchUpInside;			
 			CardNumberUITextFiled.EditingChanged -= CardNumberUITextFiled_EditingChanged;
 			CardExpirationMonthYearUITextField.EditingChanged -= CardExpirationMonthYearUITextField_EditingChanged;
 			CardCVVUITextFiled.EditingChanged -= CardCVVUITextFiled_EditingChanged;
 
-			PaymentUIActivityIndicatorView.StopAnimating();
-
-			this.MessageSnackBar?.Dismiss();
-			this.MessageSnackBar = null;
-
 			base.DisposeSubscriptions();
-		}
-
-		public override void ViewDidDisappear(bool animated)
-		{
-			base.ViewDidDisappear(animated);
-			DisposeSubscriptions();
 		}
 
 		public override void Activated()
@@ -357,7 +351,7 @@ namespace Hotel.iOS
 					}
 					else
 					{
-						HandleTransferRequestItemResponse(TransferRequestModelsFactory.FromSnapshot(snapshot));
+						HandleTransferRequestItemResponse(TransferRequestModelsFactory.FromFirebaseObject(snapshot));
 					}
 				});
 			}
@@ -376,7 +370,7 @@ namespace Hotel.iOS
 					}
 					else
 					{
-						HandleMealRequestItemResponse(MealRequestModelsFactory.FromSnapshot(snapshot));
+						HandleMealRequestItemResponse(MealRequestModelsFactory.FromFirebaseObject(snapshot));
 					}
 				});
 			}
@@ -437,13 +431,12 @@ namespace Hotel.iOS
 					this.WebViewController = CustomWebViewController.Create();
 					this.WebViewController?.Show(redirectTo);
 
-					this.MessageSnackBar?.Dismiss();
-					this.MessageSnackBar = new TTGSnackbar(iOSConstants.ThreeDSecureinProgress)
+					TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.ThreeDSecureinProgress)
 					{
 						Duration = TimeSpan.FromSeconds(8),
 						BottomMargin = UIHelpers.GetSnackBarBottomMargin()
 					};
-					this.MessageSnackBar.Show();
+					messageSnackBar.Show();
 				}
 				else
 				{
@@ -455,13 +448,12 @@ namespace Hotel.iOS
 			}
 			else if (currentStatus == Enums.MealRequestStatus.Paid)
 			{
-				this.MessageSnackBar?.Dismiss();
-				this.MessageSnackBar = new TTGSnackbar("The Restaurant's stuff will prepare your order!")
+				TTGSnackbar messageSnackBar = new TTGSnackbar("The Restaurant's stuff will prepare your order!")
 				{
 					Duration = TimeSpan.FromSeconds(8),
 					BottomMargin = UIHelpers.GetSnackBarBottomMargin()
 				};
-				this.MessageSnackBar.Show();
+				messageSnackBar.Show();
 			}
 			else
 			{
@@ -528,13 +520,12 @@ namespace Hotel.iOS
 					this.WebViewController = CustomWebViewController.Create();
 					this.WebViewController?.Show(redirectTo);
 
-					this.MessageSnackBar?.Dismiss();
-					this.MessageSnackBar = new TTGSnackbar(iOSConstants.ThreeDSecureinProgress)
+					TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.ThreeDSecureinProgress)
 					{
 						Duration = TimeSpan.FromSeconds(8),
 						BottomMargin = UIHelpers.GetSnackBarBottomMargin()
 					};
-					this.MessageSnackBar.Show();
+					messageSnackBar.Show();
 				}
 				else
 				{
@@ -855,6 +846,12 @@ namespace Hotel.iOS
 				this.WeakPaymentViewController.TryGetTarget(out PaymentViewController paymentViewController);
 				paymentViewController?.HandleMessageDialogSelection(this.PaymentFailed);
 			}
+		}
+
+		protected override void Dispose(bool disposing)
+		{
+			//Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(PaymentViewController));			
+			base.Dispose(disposing);
 		}
 	}
 }
