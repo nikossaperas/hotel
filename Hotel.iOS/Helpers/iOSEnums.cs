@@ -48,7 +48,8 @@
 			BaggageRequestViewController,
 			MealRequestDetailsViewController,
 			TransferRequestDetailsViewController,
-			ServiceRequestNotificationViewController
+			ServiceRequestNotificationViewController,
+			BreakfastRequestDetailsViewController
 		}
 
 		public enum TabItems

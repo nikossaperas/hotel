@@ -25,6 +25,7 @@ namespace Hotel.iOS
         private List<IRequestModel> RequestedServices;
         private MealRequestDetailsViewController MealRequestDetailsViewController;
         private TransferRequestDetailsViewController TransferRequestDetailsViewController;
+        private BreakfastRequestDetailsViewController BreakfastRequestDetailsViewController;
 
         public RequestedSevicesViewController(IntPtr handle) : base(handle)
         {
@@ -386,7 +387,9 @@ namespace Hotel.iOS
             }
             else if (selectedItem is BreakfastRequest breakfastRequestSelectedItem)
             {
-                //TODO:Implement the BreakfastRequestDetailsViewController
+                this.BreakfastRequestDetailsViewController = BreakfastRequestDetailsViewController.Create();
+                this.BreakfastRequestDetailsViewController.Set(breakfastRequestSelectedItem, new DetailsDismissedListener(this));
+                this.BreakfastRequestDetailsViewController.Show();
             }
         }
 
@@ -411,6 +414,7 @@ namespace Hotel.iOS
         {
             this.MealRequestDetailsViewController = null;
             this.TransferRequestDetailsViewController = null;
+            this.BreakfastRequestDetailsViewController = null;
         }
 
         public void SelectRow(int rowIndex,int buttonSelectionIndex)
