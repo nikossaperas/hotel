@@ -63,15 +63,15 @@ namespace Hotel.iOS
                      .LoadUrl(Urls.GetBreakfastImageUrl(imageName, widthPixelsSize, heightPixelsSize))
                      .Retry(Constants.ImageRetryAttempts);
 
-                    if (!isAvailable)
-                    {
-                        //getImageTask.Transform(new GrayscaleTransformation());
-                    }
+                   
 
                     UIImage uiImageOne = await getImageTask.AsUIImageAsync();
 
                     if (this.FirstItemId != id)
                         return;
+
+                    if (!isAvailable)
+                        uiImageOne = uiImageOne.Grayscale();
 
                     MainThread.BeginInvokeOnMainThread(() =>
                           {

@@ -28,7 +28,7 @@ namespace Hotel.iOS
         public void MakeLayout()
         {
             //Make the Button round
-            this.ItemImageView.Layer.CornerRadius = this.ItemImageView.Frame.Size.Height/2;
+            this.ItemImageView.Layer.CornerRadius = this.ItemImageView.Frame.Size.Height / 2;
             this.ItemImageView.Layer.MasksToBounds = false;
             this.ItemImageView.ClipsToBounds = true;
         }
@@ -39,7 +39,7 @@ namespace Hotel.iOS
             this.ItemQuantityLabel.Text = $"{item.Quantity} x";
             this.ItemTitleLabel.Text = item.Title;
 
-            if(!item.IsAvailable)
+            if (!item.IsAvailable)
             {
                 this.ItemTitleLabel.TextColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(190f, 204f, 219f));
                 this.ItemRemoveButton.SetTitle("Remove (Unavailable)", UIControlState.Normal);
@@ -68,15 +68,13 @@ namespace Hotel.iOS
                      .LoadUrl(Urls.GetBreakfastImageUrl(imageName, widthPixelsSize, heightPixelsSize))
                      .Retry(Constants.ImageRetryAttempts);
 
-                    if (!isAvailable)
-                    {
-                        //TODO:Make the image GrayScale                        
-                    }
-
                     UIImage uiImageOne = await getImageTask.AsUIImageAsync();
 
                     if (this.ItemId != id)
                         return;
+
+                    if (!isAvailable)
+                        uiImageOne = uiImageOne.Grayscale();
 
                     MainThread.BeginInvokeOnMainThread(() =>
                     {
@@ -98,7 +96,7 @@ namespace Hotel.iOS
         {
             this.RemoveButtonClickRegulator = new ClickRegulator();
 
-            this.ItemRemoveButton.TouchUpInside += ItemRemoveButton_TouchUpInside; 
+            this.ItemRemoveButton.TouchUpInside += ItemRemoveButton_TouchUpInside;
         }
 
         private void ItemRemoveButton_TouchUpInside(object sender, EventArgs e)
@@ -115,19 +113,19 @@ namespace Hotel.iOS
                     ServicesProvider.BreakfastRequestBasket.RemoveItemFromBasket(itemToRemove.Id);
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 Crashes.TrackError(ex);
             }
             finally
             {
                 this.RemoveButtonClickRegulator?.Reset(nameof(ItemRemoveButton_TouchUpInside));
-            }           
+            }
         }
 
         public override void DisposeSubscriptions()
         {
-            this.ItemRemoveButton.TouchUpInside -= ItemRemoveButton_TouchUpInside;          
+            this.ItemRemoveButton.TouchUpInside -= ItemRemoveButton_TouchUpInside;
         }
 
         public void SpecialDispose()
