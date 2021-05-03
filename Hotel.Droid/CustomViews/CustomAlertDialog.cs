@@ -21,7 +21,7 @@ namespace Hotel.Droid.CustomViews
 			this.SetMessage(message);
 			this.SetOnDismissListener(new CustomAlertDialogDismissListener());
 			this.SetOnShowListener(new CustomAlertDialogShowListener());
-			
+
 			if (this.titleView?.FindViewById(Resource.Id.custom_alert_loading_animation) is LottieAnimationView loadingAnimation)
 			{
 				if (cancelAnimation)
@@ -37,6 +37,20 @@ namespace Hotel.Droid.CustomViews
 					loadingAnimation.Visibility = ViewStates.Visible;
 					loadingAnimation.PlayAnimation();
 				}
+			}
+		}
+
+		public void SetAnimationAndPlay(string lottieFileName)
+		{
+			if (this.titleView?.FindViewById(Resource.Id.custom_alert_loading_animation) is LottieAnimationView loadingAnimation)
+			{
+				loadingAnimation.SetAnimation(lottieFileName);
+				loadingAnimation.Progress = 0f;
+				loadingAnimation.Speed = 2;
+				loadingAnimation.RepeatCount = LottieDrawable.Infinite;
+				loadingAnimation.Visibility = ViewStates.Visible;
+				loadingAnimation.RepeatCount = 1;
+				loadingAnimation.PlayAnimation();
 			}
 		}
 
@@ -124,10 +138,10 @@ namespace Hotel.Droid.CustomViews
 				{
 					Button negativeButton = alertDialog.GetButton((int)DialogButtonType.Negative);
 					Button positiveButton = alertDialog.GetButton((int)DialogButtonType.Positive);
-					
-					var marginsInDP = DroidUtils.GetPixelsFromDP(alertDialog.Context, 4); 
-					if (negativeButton != null && alertDialog.Context.Resources!=null && negativeButton.LayoutParameters is LinearLayout.LayoutParams negativeButtonLayoutParams)
-					{	
+
+					var marginsInDP = DroidUtils.GetPixelsFromDP(alertDialog.Context, 4);
+					if (negativeButton != null && alertDialog.Context.Resources != null && negativeButton.LayoutParameters is LinearLayout.LayoutParams negativeButtonLayoutParams)
+					{
 						//Adding margin to the buttons
 						negativeButtonLayoutParams?.SetMargins(marginsInDP, marginsInDP, marginsInDP, marginsInDP);
 						negativeButton.LayoutParameters = negativeButtonLayoutParams;
@@ -136,12 +150,12 @@ namespace Hotel.Droid.CustomViews
 						negativeButton.SetBackgroundColor(Color.ParseColor(alertDialog.Context.GetString(Resource.Color.colorPrimaryDark)));
 					}
 
-					if (positiveButton != null && alertDialog.Context.Resources!=null && positiveButton.LayoutParameters is LinearLayout.LayoutParams positiveButtonLayoutParams)
+					if (positiveButton != null && alertDialog.Context.Resources != null && positiveButton.LayoutParameters is LinearLayout.LayoutParams positiveButtonLayoutParams)
 					{
 						//Adding margin to the buttons
 						positiveButtonLayoutParams?.SetMargins(marginsInDP, marginsInDP, marginsInDP, marginsInDP);
 						positiveButton.LayoutParameters = positiveButtonLayoutParams;
-						
+
 						positiveButton.SetTextColor(Color.White);
 						positiveButton.SetBackgroundColor(Color.ParseColor(alertDialog.Context.GetString(Resource.Color.colorPrimaryDark)));
 					}

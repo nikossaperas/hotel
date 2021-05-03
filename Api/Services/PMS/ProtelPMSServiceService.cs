@@ -34,7 +34,7 @@ namespace Api.Services.PMS
 		{
 			try
 			{
-				ProtelPMSClient proxy = new ProtelPMSClient(ProtelApiSyncServicePortTypeClient.EndpointConfiguration.ProtelApiSyncServiceHttpsSoap12Endpoint, this.ApiConfiguration.Settings.PmsSettings.ProtelSettings.AuthorizationToken, GetReservationsSOAPAction);
+				ProtelPMSClient proxy = new ProtelPMSClient(ProtelApiSyncServicePortTypeClient.EndpointConfiguration.ProtelApiSyncServiceHttpsSoap12Endpoint, this.ApiConfiguration.Settings.ProtelSettings.AuthorizationToken, GetReservationsSOAPAction);
 
 				OTA_ReadRQReadRequestsHotelReadRequestSelectionCriteria selectionCreCriteria = new OTA_ReadRQReadRequestsHotelReadRequestSelectionCriteria();
 
@@ -58,7 +58,7 @@ namespace Api.Services.PMS
 							RequestorID = new SourceTypeRequestorID
 							{
 								Type = "10",
-								Instance = this.ApiConfiguration.Settings.PmsSettings.ProtelSettings
+								Instance = this.ApiConfiguration.Settings.ProtelSettings
 									.HotelId,
 								ID_Context = "R.T. Mechanics"
 							}

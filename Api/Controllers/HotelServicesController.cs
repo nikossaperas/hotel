@@ -64,6 +64,28 @@ namespace Api.Controllers
 			}
 		}
 
+
+		[Route("UpdateStatus/BreakfastRequest/{requestKey}/{newStatus}/{partnerInstallationId}")]
+		[HttpGet]
+		[RequireHttps]
+		[Authorize(Enums.Role.MobileClient)]
+		public async Task<IActionResult> UpdateBreakfastRequestStatus(string requestKey, int newStatus, string partnerInstallationId)
+		{
+			try
+			{
+				bool result = await this.HotelServices.UpdateServiceRequestStatus(nameof(BreakfastRequest), requestKey, newStatus, partnerInstallationId, Request.Headers["FirebaseUserToken"]);
+				return result ? (IActionResult)Ok() : Problem();
+			}
+			catch (UnauthorizedAccessException)
+			{
+				return StatusCode(StatusCodes.Status401Unauthorized);
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+
 		[Route("UpdateStatus/TransferRequest/{requestKey}/{newStatus}/{partnerInstallationId}")]
 		[HttpGet]
 		[RequireHttps]

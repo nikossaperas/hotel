@@ -25,13 +25,12 @@ using Hotel.Droid.Helpers;
 using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
 using Xamarin.Essentials;
-using Encoding = System.Text.Encoding;
-using Observable = System.Reactive.Linq.Observable;
 using Framework.Common;
 using Framework.Helpers;
+using Encoding = System.Text.Encoding;
+using Observable = System.Reactive.Linq.Observable;
 using Exception = System.Exception;
 using Stream = System.IO.Stream;
-using Uri = Android.Net.Uri;
 
 namespace Hotel.Droid.Activities
 {

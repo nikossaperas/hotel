@@ -131,7 +131,7 @@ namespace Hotel.Droid.Activities
 
 			if (firebaseBasicServiceRequestsQuery == null)
 			{
-				//TODO: Set the Query based on the Mode
+				//TODO: Set the Query based on the Mode - On Details Mode you get everything on non details mode you get items with specific statuses
 				firebaseBasicServiceRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(this.serviceName)).OrderByChild("RequestTime");
 			}
 
@@ -183,6 +183,7 @@ namespace Hotel.Droid.Activities
 			this.basicServiceRequestMonitorDialog?.Dismiss();
 			this.basicServiceRequestMonitorDialog = null;
 
+			this.basicServiceRequestsItemsRecycler?.GetAdapter()?.Dispose();
 			this.basicServiceRequestsItemsRecycler?.SetLayoutManager(null);
 			this.basicServiceRequestsItemsRecycler?.SetAdapter(null);
 

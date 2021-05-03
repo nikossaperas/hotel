@@ -1,0 +1,306 @@
+﻿using Android.App;
+using Android.Content.PM;
+using Android.OS;
+using Android.Views;
+using AndroidX.RecyclerView.Widget;
+using Hotel.Droid.Services;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Framework.Models;
+using Hotel.Droid.Adapters;
+using Android.Widget;
+using Hotel.Droid.Fragments;
+using System.Reactive.Concurrency;
+using System.Threading;
+using System.Reactive.Linq;
+using AndroidX.ConstraintLayout.Widget;
+using Google.Android.Material.FloatingActionButton;
+using Hotel.Droid.Helpers;
+using Framework.Common;
+using Android.Content;
+using Xamarin.Essentials;
+using Firebase.Database;
+using Hotel.Droid.Interfaces;
+using Hotel.Droid.Listeners;
+using Google.Android.Material.Snackbar;
+using Android.Views.InputMethods;
+
+namespace Hotel.Droid.Activities
+{
+	[Activity(WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
+	public class BreakfastRequestCategoryItemsActivity : AbstractActivity, IBreakfastActivity
+	{
+		private RecyclerView BreakfastRequestCategoryItemsRecycler { get; set; }
+		private BreakfastRequestItemBottomSheetDialogFragment BreakfastRequestItemBottomSheetDialogFragment { get; set; }
+		private ConstraintLayout BasketConstraintLayout { get; set; }
+		private TextView BasketCountBadge { get; set; }
+		private FloatingActionButton GoToBasketButton { get; set; }
+		private string CategoryId { get; set; }
+		private IDisposable BasketSubscription { get; set; }
+		private IDisposable ClickBasketObservable { get; set; }
+		private IValueEventListener FirebaseBreakfastVersionChildEventListener { get; set; }
+		private Query FirebaseBreakfastVersionQuery { get; set; }
+		private GetBreakfastMenuTask GetMenuTask { get; set; }
+		protected override void OnCreate(Bundle savedInstanceState)
+		{
+			base.OnCreate(savedInstanceState);
+
+			SetContentView(Resource.Layout.activity_breakfast_request_category_items);
+
+			if (this.SupportActionBar == null)
+				return;
+
+			this.SupportActionBar.SetDisplayHomeAsUpEnabled(true);
+			this.SupportActionBar.SetDisplayShowHomeEnabled(true);
+
+			this.SupportActionBar.SetDisplayShowCustomEnabled(true);
+			this.SupportActionBar.SetDisplayShowTitleEnabled(false);
+
+			View titleBarView = LayoutInflater.From(this)?.Inflate(Resource.Layout.activity_title_bar, null);
+			if (titleBarView != null)
+				this.SupportActionBar.CustomView = titleBarView;
+		}
+
+		public void Init()
+		{
+			this.CategoryId = this.Intent?.GetStringExtra("CategoryId");
+
+			if (string.IsNullOrEmpty(this.CategoryId) || ServicesProvider.BreakfastRequestBasket.IsBreakfastRequestCompleted)
+				Finish();
+
+			this.ParentView = this.FindViewById<ConstraintLayout>(Resource.Id.activity_breakfast_request_category_items_constraint_layout);
+
+			string categoryTitle = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu()?.FirstOrDefault(i => i.IsCategory && i.Id == this.CategoryId)?.Title;
+			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
+			if (titleBarTextView != null)
+				titleBarTextView.Text = categoryTitle;
+
+			this.BreakfastRequestCategoryItemsRecycler = this.FindViewById<RecyclerView>(Resource.Id.activity_breakfast_request_category_items_recyclerView);
+			this.BasketConstraintLayout = this.FindViewById<ConstraintLayout>(Resource.Id.activity_breakfast_request_category_items_fab_constraint);
+			this.BasketCountBadge = this.FindViewById<TextView>(Resource.Id.activity_breakfast_request_category_items_fab_badge);
+			this.GoToBasketButton = this.FindViewById<FloatingActionButton>(Resource.Id.activity_breakfast_request_category_items_go_to_basket_fab);
+
+			if (this.BreakfastRequestCategoryItemsRecycler == null || this.BasketConstraintLayout == null || this.BasketCountBadge == null || this.GoToBasketButton == null)
+				return;
+
+			List<BreakfastMenuItemFlatModel> categoryItems = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu()?
+				.Where(i => i.IsCategory == false && i.CategoryId == this.CategoryId)?
+				.Select(i => i.GetCopy())?.ToList();
+
+			if (this.BreakfastRequestCategoryItemsRecycler.GetLayoutManager() == null)
+				this.BreakfastRequestCategoryItemsRecycler.SetLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.Vertical, false));
+
+			this.BreakfastRequestCategoryItemsRecycler.SaveEnabled = true;
+
+			if (this.BreakfastRequestCategoryItemsRecycler.GetAdapter() == null)
+			{
+				this.BreakfastRequestCategoryItemsRecycler.SetAdapter(new BreakfastRequestCategoryItemsAdapter(categoryItems, ServicesProvider.BreakfastRequestBasket.GetBreakfastMenuVersion(), new CategoryItemClickListener(this)));
+			}
+
+			this.GoToBasketButton.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(),
+				new int[]
+				{
+						   UIHelper.GetTransparentColor(),  UIHelper.GetTransparentColor(),
+						   UIHelper.GetTransparentColor(),  UIHelper.GetTransparentColor()
+				});
+
+			UpdateBasketButton();
+
+			BindSubscriptions();
+
+			//Hide the keyboard
+			InputMethodManager imm = (InputMethodManager)(this).GetSystemService(Context.InputMethodService);
+			imm?.HideSoftInputFromWindow(this.ParentView.WindowToken, HideSoftInputFlags.None);
+		}
+
+		protected override void OnSaveInstanceState(Bundle outState)
+		{
+			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
+			existingExtras.PutString("CategoryId", this.CategoryId);
+			this.Intent?.PutExtras(existingExtras);
+			base.OnSaveInstanceState(outState);
+		}
+
+		private void BindSubscriptions()
+		{
+			////Create Basket subscription
+			this.BasketSubscription?.Dispose();
+			this.BasketSubscription = ServicesProvider.BreakfastRequestBasket.GetObservable().
+			 SubscribeOn(TaskPoolScheduler.Default)
+			.ObserveOn(SynchronizationContext.Current)
+			.Subscribe(onNext:
+				 (obj) =>
+				 {
+					 MainThread.BeginInvokeOnMainThread(() =>
+					 {
+						 UpdateBasketButton();
+					 });
+				 });
+
+			//Create Basket button click subscription
+			this.ClickBasketObservable?.Dispose();
+			this.ClickBasketObservable = Observable.FromEventPattern(
+					handler => this.GoToBasketButton.Click += handler,
+					handler => this.GoToBasketButton.Click -= handler)
+				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
+				.SelectMany(x => x.Take(1))
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe(onNext: (obj) =>
+				{
+					Intent mealRequestItemDetailsActivity = new Intent(this, typeof(BreakfastRequestBasketActivity));
+					this.StartActivity(mealRequestItemDetailsActivity);
+				});
+
+			//Create Breakfast Menu Firebase Listener
+			if (this.FirebaseBreakfastVersionChildEventListener != null)
+				this.FirebaseBreakfastVersionQuery?.RemoveEventListener(this.FirebaseBreakfastVersionChildEventListener);
+
+			if (this.FirebaseBreakfastVersionQuery == null)
+				this.FirebaseBreakfastVersionQuery = ServicesProvider.FirebaseClient.Instance.GetReference("BreakfastMenu/Version");
+
+			this.FirebaseBreakfastVersionChildEventListener = new BreakfastMenuVersionListener(this);
+			this.FirebaseBreakfastVersionQuery.AddValueEventListener(this.FirebaseBreakfastVersionChildEventListener);
+		}
+
+		public void UpdateBasketButton()
+		{
+			int breakfastItemCount = ServicesProvider.BreakfastRequestBasket.GetBasketCount();
+			if (breakfastItemCount == 0)
+			{
+				//Hide the basket
+				this.BasketConstraintLayout.Visibility = ViewStates.Invisible;
+			}
+			else
+			{
+				//Set the bakset items count			
+				this.BasketConstraintLayout.Visibility = ViewStates.Visible;
+				this.BasketCountBadge.Text = breakfastItemCount.ToString();
+			}
+		}
+
+		public void DisposeSubscriptions()
+		{
+			this.GetMenuTask?.Cancel(true);
+			this.GetMenuTask = null;
+			this.BreakfastRequestCategoryItemsRecycler?.GetAdapter()?.Dispose();
+			this.BreakfastRequestCategoryItemsRecycler?.SetAdapter(null);
+			this.BasketSubscription?.Dispose();
+			this.ClickBasketObservable?.Dispose();
+			this.BreakfastRequestItemBottomSheetDialogFragment?.Dismiss();
+		}
+
+		protected override void OnStop()
+		{
+			DisposeSubscriptions();
+			base.OnStop();
+		}
+
+		protected override void OnResume()
+		{
+			Init();
+			base.OnResume();
+		}
+
+		public override bool OnOptionsItemSelected(IMenuItem item)
+		{
+			if (item.ItemId == Android.Resource.Id.Home)
+			{
+				OnBackPressed();
+				return true;
+			}
+			else
+			{
+				return base.OnOptionsItemSelected(item);
+			}
+		}
+
+		public void CategoryItemClick(string itemId)
+		{
+			BreakfastMenuItemFlatModel item = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == itemId);
+
+			if (item.IsAvailable)
+			{
+
+				this.BreakfastRequestItemBottomSheetDialogFragment = new BreakfastRequestItemBottomSheetDialogFragment(itemId);
+				this.BreakfastRequestItemBottomSheetDialogFragment.Show(this.SupportFragmentManager, itemId);
+			}
+			else
+			{
+				
+				 UIHelper.ShowSnackBar(this, this.GetString(Resource.String.CategoryItemNotAvailiable), Snackbar.LengthLong,this.ParentView);
+			}
+		}
+
+		public void HandleBreakfastMenuVersion(string newVersion)
+		{
+			if (!UIHelper.IsActivityVisible(this))
+				return;
+
+			string currentVersion = (this.BreakfastRequestCategoryItemsRecycler?.GetAdapter() as BreakfastRequestCategoryItemsAdapter)?.GetMenuVersion();
+
+			if (!string.IsNullOrEmpty(newVersion) && currentVersion != newVersion)
+			{
+				//Make an Async call to get the model from the server
+				this.GetMenuTask = new GetBreakfastMenuTask(this);
+				this.GetMenuTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+			}
+		}
+
+		public void HandleBreakfstMenuModel(BreakfastMenu menu, string message)
+		{
+			if (!UIHelper.IsActivityVisible(this))
+				return;
+
+			if (menu != null && string.IsNullOrEmpty(message))
+			{
+				ServicesProvider.BreakfastRequestBasket.SetMenuModel(menu.ToBreakfastMenuItemFlatModels(), menu.Version);
+
+				List<BreakfastMenuItemFlatModel> categoryItems = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu()?
+					.Where(i => i.IsCategory == false && i.CategoryId == this.CategoryId)?
+					.Select(i => i.GetCopy())?.ToList();
+
+				BreakfastRequestCategoryItemsAdapter currentAdapter = (this.BreakfastRequestCategoryItemsRecycler?.GetAdapter() as BreakfastRequestCategoryItemsAdapter);
+
+				if (currentAdapter == null)
+					return;
+
+				string currentMenuVersion = currentAdapter.GetMenuVersion();
+
+				currentAdapter.SetModel(categoryItems, menu.Version);
+				this.BreakfastRequestCategoryItemsRecycler.GetAdapter().NotifyDataSetChanged();
+
+				if (currentMenuVersion != menu.Version)
+				{
+					UIHelper.ShowSnackBar(this, GetString(Resource.String.BreakfastRequestMenuUpdated), Snackbar.LengthShort);
+				}
+			}
+		}
+
+		private class CategoryItemClickListener : Java.Lang.Object, View.IOnClickListener
+		{
+			private WeakReference<BreakfastRequestCategoryItemsActivity> BreakfastRequestCategoryItemsWeakActivity;
+
+			public CategoryItemClickListener(BreakfastRequestCategoryItemsActivity breakfastRequestCategoryItemsActivity)
+			{
+				this.BreakfastRequestCategoryItemsWeakActivity = new WeakReference<BreakfastRequestCategoryItemsActivity>(breakfastRequestCategoryItemsActivity);
+			}
+
+			public void OnClick(View v)
+			{
+				BreakfastRequestCategoryItemsActivity breakfastRequestCategoryItemsActivity;
+				if (this.BreakfastRequestCategoryItemsWeakActivity.TryGetTarget(out breakfastRequestCategoryItemsActivity))
+				{
+					string categoryItemId = v.Tag.ToString();
+					breakfastRequestCategoryItemsActivity.CategoryItemClick(categoryItemId);
+				}
+			}
+		}
+
+		protected override void Dispose(bool disposing)
+		{
+			base.Dispose(disposing);
+		}
+	}
+}

@@ -66,7 +66,7 @@ namespace Hotel.iOS
         {
             this.TransferRequestDetailsPickUpLocationUILabel.Text = $"From: {this.TransferRequest.PickUpAddress}";
             this.TransferRequestDetailsDestinationLocationUILabel.Text = $"To: {this.TransferRequest.DestinationAddress}";
-            this.TransferRequestDetailsRequestTimeUILabel.Text = $"Requested On: {Hotel.iOS.Helpers.iOSUtils.GetDateFromUnixTimeMilliseconds(this.TransferRequest.RequestTime).ToString("dd/MM/yyyy HH:mm")}";
+            this.TransferRequestDetailsRequestTimeUILabel.Text = $"Requested On: {iOSUtils.GetDateFromUnixTimeMilliseconds(this.TransferRequest.RequestTime).ToString("dd/MM/yyyy HH:mm")}";
             this.TransferRequestDetailsStatusUILabel.Text = $"Status: {this.TransferRequest.Status.GetDisplayText()}";
             this.TransferRequestDetailsCostUILabel.Text = $"Total {this.TransferRequest.Total} €";
         }
@@ -88,8 +88,6 @@ namespace Hotel.iOS
 
             var mapviewWidth = parentViewWidth;
             var mapviewHeight = parentViewHeight - closeButtonWrapperViewHeight - labelsStackViewHeight;
-
-            MapViewHeightConstraint.Constant = mapviewHeight;
 
             MapView = existingMapView ?? new MKMapView(new CGRect(0, 0, mapviewWidth-44, mapviewHeight));
 

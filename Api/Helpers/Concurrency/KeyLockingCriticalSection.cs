@@ -19,6 +19,7 @@ namespace Api.Helpers.Concurrency
 	public class KeyLockingCriticalSection<TKey>
 	{
 		private IKeySemaphoreMap<TKey> _SemaphoreMap;
+		private int _WaitingThreads = 0;
 
 		public KeyLockingCriticalSection()
 		{
@@ -46,10 +47,20 @@ namespace Api.Helpers.Concurrency
 				while (true)
 				{
 					SemaphoreSlim activeSync = container._SemaphoreMap.GetOrAdd(key, currentSync);
-					if (ReferenceEquals(currentSync, activeSync))
+					if (ReferenceEquals(currentSync, activeSync))//(The currentSync that was added is the same as the activeSync returned - the key was not present, no need to wait)
 						break;
-					else
-						await activeSync.WaitAsync();
+					else//The key was present - need to wait
+					{
+						try
+						{
+							Interlocked.Increment(ref _WaitingThreads);
+							await activeSync.WaitAsync();
+						}
+						finally
+						{
+							Interlocked.Decrement(ref _WaitingThreads);
+						}
+					}
 				}
 				key = default(TKey);
 			}
@@ -65,8 +76,9 @@ namespace Api.Helpers.Concurrency
 			return false;
 		}
 
-		private void ExitContext(
-		  KeyLockingCriticalSection<TKey>.CriticalSectionContext context)
+		public int WaitingThreds => this._WaitingThreads;
+		
+		private void ExitContext( KeyLockingCriticalSection<TKey>.CriticalSectionContext context)
 		{
 			SemaphoreSlim semaphoreSlim = (SemaphoreSlim)null;
 			foreach (TKey key in context.Keys)

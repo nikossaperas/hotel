@@ -1,17 +1,16 @@
 ﻿using System;
-using System.Reactive.Concurrency;
-using System.Reactive.Linq;
-using System.Threading;
 using Framework.Common;
+using Framework.Helpers;
 using Hotel.iOS.Helpers;
+using Microsoft.AppCenter.Analytics;
 using UIKit;
 
 namespace Hotel.iOS
 {
     public partial class ContactViewController : AbstractViewController
     {
-        private IDisposable _phoneClickObservable;
-        private IDisposable _mailClickObservable;
+        private ClickRegulator PhoneUIButtonClickRegulator;
+        private ClickRegulator MailUIButtonClickRegulator;
 
         public ContactViewController(IntPtr handle) : base(handle)
         {
@@ -21,7 +20,7 @@ namespace Hotel.iOS
         public override void ViewDidLoad()
         {
             base.ViewDidLoad();
-            Initialize();
+            Initialize();            
         }
 
         private void Initialize()
@@ -53,52 +52,67 @@ namespace Hotel.iOS
             BindSubscriptions();
         }
 
-        public override void ViewDidDisappear(bool animated)
+        public override void ViewWillDisappear(bool animated)
         {
-            base.ViewDidDisappear(animated);
+            base.ViewWillDisappear(animated);
             DisposeSubscriptions();
+            this.View.DisposeEx();
         }
 
         public override void DisposeSubscriptions()
         {
-            this._phoneClickObservable?.Dispose();
-            this._phoneClickObservable = null;
+            this.PhoneUIButtonClickRegulator?.Dispose();
+            this.MailUIButtonClickRegulator?.Dispose();
 
-            this._mailClickObservable?.Dispose();
-            this._mailClickObservable = null;
+            this.PhoneUIButton.TouchUpInside -= PhoneUIButton_TouchUpInside;
+            this.MailUIButton.TouchUpInside -= MailUIButton_TouchUpInside;
 
             base.DisposeSubscriptions();
         }
 
         public override void BindSubscriptions()
         {
-            this._phoneClickObservable = this._phoneClickObservable ?? Observable.FromEventPattern(
-              handler => this.PhoneUIButton.TouchUpInside += handler,
-              handler => this.PhoneUIButton.TouchUpInside -= handler)
-          .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-          .SelectMany(x => x.Take(1))
-          .SubscribeOn(TaskPoolScheduler.Default)
-          .ObserveOn(SynchronizationContext.Current)
-          .Subscribe(onNext: (obj) =>
-          {
-              UIApplication.SharedApplication.OpenUrl(Foundation.NSUrl.FromString("telprompt://6942487224"));
-          });
+            this.PhoneUIButtonClickRegulator = new ClickRegulator();
+            this.MailUIButtonClickRegulator = new ClickRegulator();
 
-
-            this._mailClickObservable = this._mailClickObservable ?? Observable.FromEventPattern(
-             handler => this.MailUIButton.TouchUpInside += handler,
-             handler => this.MailUIButton.TouchUpInside -= handler)
-         .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-         .SelectMany(x => x.Take(1))
-         .SubscribeOn(TaskPoolScheduler.Default)
-         .ObserveOn(SynchronizationContext.Current)
-         .Subscribe(onNext: (obj) =>
-         {
-             UIApplication.SharedApplication.OpenUrl(Foundation.NSUrl.FromString("mailto:"+Constants.MailTo));
-         });
-
+            this.PhoneUIButton.TouchUpInside += PhoneUIButton_TouchUpInside;
+            this.MailUIButton.TouchUpInside += MailUIButton_TouchUpInside;
 
             base.BindSubscriptions();
+        }
+
+        private void MailUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+            if (MailUIButtonClickRegulator.GetAndSet(nameof(MailUIButton_TouchUpInside))) return;
+
+            try
+            {
+                UIApplication.SharedApplication.OpenUrl(Foundation.NSUrl.FromString("mailto:" + Constants.MailTo));
+            }
+            finally
+            {
+                MailUIButtonClickRegulator.Reset(nameof(MailUIButton_TouchUpInside));
+            }
+        }
+
+        private void PhoneUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+            if (PhoneUIButtonClickRegulator.GetAndSet(nameof(PhoneUIButton_TouchUpInside))) return;
+
+            try
+            {
+                UIApplication.SharedApplication.OpenUrl(Foundation.NSUrl.FromString("telprompt://6942487224"));
+            }
+            finally
+            {
+                PhoneUIButtonClickRegulator.Reset(nameof(PhoneUIButton_TouchUpInside));
+            }            
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            //Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(ContactViewController));
+            base.Dispose(disposing);
         }
     }
 }

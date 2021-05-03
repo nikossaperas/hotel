@@ -102,10 +102,9 @@ namespace Hotel.Droid.Activities
 						bool successfullyChargedTheRoom = await ChargeTheRoom(this.RequestType, this.RequestKey);
 
 						if (successfullyChargedTheRoom)
-						{
-							//TODO:The two below should be false i think
-							this.CreditCardButton.Enabled = true;
-							this.ChargeTheRoomButton.Enabled = true;
+						{	
+							this.CreditCardButton.Enabled = false;
+							this.ChargeTheRoomButton.Enabled = false;
 							this.ChargeTheRoomProgressBar.Visibility = ViewStates.Gone;
 
 							string message = null;

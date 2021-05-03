@@ -4,14 +4,14 @@ namespace Framework.Helpers
 {
 	public static class Urls
 	{
-		public static string GetBasicServiceStatusUpdateUrl(string serviceType,string updateItemKey,string newStatus,string partnerInstallationId = null)
+		public static string GetBasicServiceStatusUpdateUrl(string serviceType, string updateItemKey, string newStatus, string partnerInstallationId = null)
 		{
-			return $"https://{Constants.ApplicationDomain}/UpdateStatus/BasicService/{serviceType}/{updateItemKey}/{newStatus}/{partnerInstallationId??"NaN"}";
+			return $"https://{Constants.ApplicationDomain}/UpdateStatus/BasicService/{serviceType}/{updateItemKey}/{newStatus}/{partnerInstallationId ?? "NaN"}";
 		}
 
-		public static string GetTransferRequestStatusUpdateUrl(string updateItemKey,string newStatus,string partnerInstallationId = null)
-		{	
-			return $"https://{Constants.ApplicationDomain}/UpdateStatus/TransferRequest/{updateItemKey}/{newStatus}/{partnerInstallationId??"NaN"}";
+		public static string GetTransferRequestStatusUpdateUrl(string updateItemKey, string newStatus, string partnerInstallationId = null)
+		{
+			return $"https://{Constants.ApplicationDomain}/UpdateStatus/TransferRequest/{updateItemKey}/{newStatus}/{partnerInstallationId ?? "NaN"}";
 		}
 
 		public static string GetIsRealTimeServiceUrl(string serviceName)
@@ -19,12 +19,17 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/HotelServicesConfiguration/IsServiceRealTime/{serviceName}";
 		}
 
-		public static string GetMealRequestStatusUpdateUrl(string updateItemKey,string newStatus,string partnerInstallationId = null)
+		public static string GetMealRequestStatusUpdateUrl(string updateItemKey, string newStatus, string partnerInstallationId = null)
 		{
-			return $"https://{Constants.ApplicationDomain}/UpdateStatus/MealRequest/{updateItemKey}/{newStatus}/{partnerInstallationId??"NaN"}";
+			return $"https://{Constants.ApplicationDomain}/UpdateStatus/MealRequest/{updateItemKey}/{newStatus}/{partnerInstallationId ?? "NaN"}";
 		}
 
-		public static string GetChargeTheRoomUrl(string serviceType,string requestKey)
+		public static string GetBreakfastRequestStatusUpdateUrl(string updateItemKey, string newStatus, string partnerInstallationId = null)
+		{
+			return $"https://{Constants.ApplicationDomain}/UpdateStatus/BreakfastRequest/{updateItemKey}/{newStatus}/{partnerInstallationId ?? "NaN"}";
+		}
+
+		public static string GetChargeTheRoomUrl(string serviceType, string requestKey)
 		{
 			return $"https://{Constants.ApplicationDomain}/ChargeTheRoom/{requestKey}/{serviceType}";
 		}
@@ -64,14 +69,14 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/Notifications/SendTransferRequestNotificationToPartners/{key}";
 		}
 
-		public static string GetSendBasicServiceRequestNotificationToPartnerUrl(string serviceType,string key)
-        {
-	        return $"https://{Constants.ApplicationDomain}/Notifications/SendBasicServiceRequestToPartners/{serviceType}/{key}";
+		public static string GetSendBasicServiceRequestNotificationToPartnerUrl(string serviceType, string key)
+		{
+			return $"https://{Constants.ApplicationDomain}/Notifications/SendBasicServiceRequestToPartners/{serviceType}/{key}";
 		}
 
-		public static string GetMapsRoutePointsUrl(string lat1,string lon1,string lat2,string lon2)
+		public static string GetMapsRoutePointsUrl(string lat1, string lon1, string lat2, string lon2)
 		{
-			return  "https://maps.googleapis.com/maps/api/directions/json?origin=" + lat1 + "," + lon1 + "&destination=" + lat2 + "," + lon2 + "&sensor=false&units=metric" + "&key=AIzaSyC-2eHkzTsaLlv8NN5GAOJKon375onGJg8";
+			return "https://maps.googleapis.com/maps/api/directions/json?origin=" + lat1 + "," + lon1 + "&destination=" + lat2 + "," + lon2 + "&sensor=false&units=metric" + "&key=AIzaSyC-2eHkzTsaLlv8NN5GAOJKon375onGJg8";
 		}
 
 		public static string GetHouseImageUrl(string imageName, int quality, int width, int height)
@@ -94,6 +99,11 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/GetMealMenu";
 		}
 
+		public static string GetBreakfastMenuUrl()
+		{
+			return $"https://{Constants.ApplicationDomain}/GetBreakfastMenu";
+		}
+
 		public static string GetPostMealMenuUrl()
 		{
 			return $"https://{Constants.ApplicationDomain}/PostMealMenu";
@@ -114,7 +124,7 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/VerifyPartner/{partnerCode}/{installationId}";
 		}
 
-		public static string GetVerifyReservationUrl(string reservationId,string installationId)
+		public static string GetVerifyReservationUrl(string reservationId, string installationId)
 		{
 			return $"https://{Constants.ApplicationDomain}/Reservations/VerifyReservation/{reservationId}/{installationId}";
 		}
@@ -123,7 +133,17 @@ namespace Framework.Helpers
 		{
 			return $"https://{Constants.ApplicationDomain}/EventsImages/{imageName}";
 		}
-		
+
+		public static string GetBreakfastImageUrl(string imageName)
+		{
+			return $"https://{Constants.ApplicationDomain}/BreakfastImages/{imageName}";
+		}
+
+		public static string GetBreakfastImageUrl(string imageName, int width, int height)
+		{
+			return $"https://{Constants.ApplicationDomain}/BreakfastImages/{imageName}/{width}/{height}";
+		}
+
 		public static string GetMealImageUrl(string imageName, int width, int height)
 		{
 			return $"https://{Constants.ApplicationDomain}/MealImages/{imageName}/{width}/{height}";
@@ -137,6 +157,11 @@ namespace Framework.Helpers
 		public static string GetAzureNotificationHubUrl()
 		{
 			return "Endpoint=sb://rthotel.servicebus.windows.net/;SharedAccessKeyName=DefaultListenSharedAccessSignature;SharedAccessKey=2ZveGFaCSyo19jdnssibr5h4ox/reVFJ3Cy6FDmsQyo=";
-		}		
+		}
+
+		public static string GetPostBreakfastRequestUrl()
+		{
+			return $"https://{Constants.ApplicationDomain}/SubmitBreakfastRequest";
+		}
 	}
 }

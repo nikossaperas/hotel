@@ -290,6 +290,14 @@ namespace Hotel.iOS
             // Called when the application is about to terminate. Save data, if needed. See also DidEnterBackground.
         }
 
+        public override void ReceiveMemoryWarning(UIApplication application)
+        {
+            _ = Task.Run(async () => {
+                await ImageService.Instance.InvalidateCacheAsync(FFImageLoading.Cache.CacheType.Memory);
+            });
+            base.ReceiveMemoryWarning(application);
+        }
+
         private void SetUpAppCenter()
         {
             InvokeOnMainThread(() =>
@@ -321,9 +329,7 @@ namespace Hotel.iOS
             if (topViewController is IDisposableViewController topAbstractViewController)
             {
                 topAbstractViewController.Activated();
-            }
-
-            ServicesProvider.ServicesClient.StartServices();
+            }            
         }
 
         private void DeActivated()
@@ -333,28 +339,10 @@ namespace Hotel.iOS
             if (topViewController is IDisposableViewController topAbstractViewController)
             {
                 topAbstractViewController.DeActivated();
-            }
-
-            ServicesProvider.ServicesClient.StopServices();
+            }            
 
             ServicesProvider.AlertProvider?.Dismiss();
-        }
-
-        public void ShowMessageForInProgressTransferRequest()
-        {
-            InvokeOnMainThread(() =>
-            {
-                var topViewController = UIHelpers.FindTopViewController(UIHelpers.FindPresentedViewController());
-                if (topViewController is TransferRequestViewController)
-                {
-                    //do nothing if current view controller is TransferRequestViewController
-                }
-                else
-                {
-                    ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.YouHaveATransferRequestInProgress);
-                }
-            });
-        }
+        }       
     }
 }
 

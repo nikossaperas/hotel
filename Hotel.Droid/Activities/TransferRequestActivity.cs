@@ -855,7 +855,7 @@ namespace Hotel.Droid.Activities
 					this.transferRequestDialog.SetCancelable(true);
 					this.transferRequestDialog.Show();
 				}
-				else if (await ServicesProvider.Account.HasReservationExpired())
+				else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
 				{
 					this.transferRequestDialog?.Dismiss();
 					this.transferRequestDialog = new CustomAlertDialog(this, GetString(Resource.String.ExpiredReservation), cancelAnimation: true);
@@ -1065,7 +1065,7 @@ namespace Hotel.Droid.Activities
 
 		private void HandleTransferRequestStatusChange(string status, string key)
 		{
-			TransferRequest transferRequestModel = TransferRequestModelsFactory.FromFirebaseObject(status, key);
+			TransferRequest transferRequestModel = TransferRequestModelsFactory.FromStatusAndKey(status, key);
 
 			this.transferRequest.Status = transferRequestModel.Status;
 

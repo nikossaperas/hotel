@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Globalization;
 using CoreGraphics;
+using CoreImage;
 using Foundation;
+using Microsoft.AppCenter.Crashes;
 using UIKit;
 
 namespace Hotel.iOS.Helpers
@@ -22,6 +24,16 @@ namespace Hotel.iOS.Helpers
             var heightInPixels = (int)Math.Ceiling((float)(2.0 / 3.0) * widthInPixels);
             
             return Framework.Helpers.Urls.GetMealImageUrl(imageName, widthInPixels, heightInPixels);            
+        }
+
+        public static int GetPointsFromPixels(int pixels)
+        {
+            return (int)Math.Ceiling(pixels/UIScreen.MainScreen.Scale);
+        }
+
+        public static int GetPixelsFromPoints(int points)
+        {
+            return (int)Math.Ceiling(points * UIScreen.MainScreen.Scale);
         }
 
         public static string GetThingsToDoItemsImage(string imageName)
@@ -47,6 +59,16 @@ namespace Hotel.iOS.Helpers
         {
             var width = GetStandardImageWidth();
             return (float)(2.0 / 3.0) * width;
+        }
+
+        public static int GetBreakfastImageWidth()
+        {
+            return 88;
+        }
+
+        public static int GetBreakfastImageHeight()
+        {
+            return 88;
         }
 
         public static float GetScreenWidth()
@@ -129,8 +151,12 @@ namespace Hotel.iOS.Helpers
             return attributedString;
         }
 
-        public static bool IsViewConstrollerVisible(UIViewController viewController)
-        {            
+        public static bool IsViewControllerVisible(UIViewController viewController)
+        {
+            //TODO:Use the Reference Equals method as well but be very careful because it is used with the DialogViewController! 
+            //UIViewController currentViewController = GetCurrentViewController();
+            //ReferenceEquals(currentViewController, viewController) &&
+
            return viewController.IsViewLoaded && (viewController.View.Window != null);
         }
 
@@ -272,6 +298,41 @@ namespace Hotel.iOS.Helpers
                     NSLayoutConstraint.ActivateConstraints(new[] { bottomConstraint, leftConstraint, topConstraint, widthConstraint });
                     break;
             }
+        }
+
+
+        public static UIImage Grayscale(this UIImage image)
+        {
+            try
+            {
+                nfloat fWidth = image.Size.Width;
+                nfloat fHeight = image.Size.Height;
+                CGRect imageRect = new CGRect(0, 0, image.Size.Width, image.Size.Height);
+                using (var colorSpace = CGColorSpace.CreateDeviceGray())
+                using (var context = new CGBitmapContext(IntPtr.Zero, (int)imageRect.Width, (int)imageRect.Height, 8, 0, colorSpace, CGImageAlphaInfo.None))
+                {
+                    if (image.Orientation == UIImageOrientation.Up)
+                    {   // correct orientation
+                        context.DrawImage(imageRect, image.CGImage);
+                    }
+                    else
+                    {   // need to rotate image so that rectangle overlays match
+                        UIGraphics.BeginImageContextWithOptions(image.Size, false, 0);
+                        image.Draw(new CGRect(0, 0, (double)fWidth, (double)fHeight));
+                        var img = UIGraphics.GetImageFromCurrentImageContext();
+                        UIGraphics.EndImageContext();
+                        context.DrawImage(new CGRect(0, 0, (double)fWidth, (double)fHeight), img.CGImage);
+                    }
+
+                    using (var imageRef = context.ToImage())
+                        return new UIImage(imageRef);
+                }
+            }
+            catch(Exception ex)
+            {
+                Crashes.TrackError(ex);
+                return null;
+            }           
         }
 
         public enum BorderSide

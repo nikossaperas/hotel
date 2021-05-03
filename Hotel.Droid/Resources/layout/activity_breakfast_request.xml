@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+  android:id="@+id/activity_breakfast_request_constraint_layout"
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  xmlns:tools="http://schemas.android.com/tools"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:background="@color/colorBackground">
+     
+    <androidx.recyclerview.widget.RecyclerView
+    android:id="@+id/breakfast_request_categories_recyclerView"		        
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content" 
+    android:clipToPadding="false"
+    android:paddingBottom="72dp"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toTopOf="parent"/>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/breakfast_request_fab_constraint"        
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:elevation="5dp"       
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="1dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+          <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/breakfast_request_go_to_basket_fab"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            app:fabCustomSize="56dp"
+            app:fabSize="normal"    
+            app:maxImageSize="24dp"
+            app:elevation="0dp"
+            app:pressedTranslationZ="0dp"            
+            app:srcCompat="@drawable/meal_request_fab"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
+
+          <TextView
+            android:id="@+id/breakfast_request_fab_badge"
+            style="@style/AppTheme.Text.Small"            
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:gravity="center"
+            app:elevation="6dp"
+            android:singleLine="true"
+            android:textColor="@color/colorPrimaryDark"   
+            android:background="@drawable/background_badge"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <ProgressBar
+    android:id="@+id/breakfast_request_progressbar_loading"
+    style="?android:attr/progressBarStyleSmall"
+    android:theme="@style/AppTheme.DarkAccent"
+    android:layout_marginTop="10dp"
+    android:layout_width="40dp"
+    android:layout_height="40dp"
+    android:layout_gravity="center_horizontal"
+    android:visibility="gone"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toTopOf="parent"
+    app:layout_constraintBottom_toBottomOf="parent"/>
+		                
+    <TextView
+    android:id="@+id/breakfast_request_txt_message"
+    style="@style/AppTheme.Text"
+    android:layout_marginTop="10dp"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:textColor="@color/colorPrimaryDark"
+    android:gravity="center"
+    android:visibility="gone"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@+id/breakfast_request_progressbar_loading"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -13,6 +13,7 @@ using Framework.Common;
 using Framework.Models;
 using Framework.Interfaces;
 using Hotel.iOS.Factories;
+using Hotel.iOS.Services;
 
 namespace Hotel.iOS
 {
@@ -24,6 +25,7 @@ namespace Hotel.iOS
         private List<IRequestModel> RequestedServices;
         private MealRequestDetailsViewController MealRequestDetailsViewController;
         private TransferRequestDetailsViewController TransferRequestDetailsViewController;
+        private BreakfastRequestDetailsViewController BreakfastRequestDetailsViewController;
 
         public RequestedSevicesViewController(IntPtr handle) : base(handle)
         {
@@ -40,17 +42,25 @@ namespace Hotel.iOS
         {
             base.ViewWillAppear(animated);
             BindSubscriptions();
+            InitFlow();
         }
 
-        public override void ViewDidDisappear(bool animated)
+        public override void ViewWillDisappear(bool animated)
         {
-            base.ViewDidDisappear(animated);
             DisposeSubscriptions();
+            base.ViewWillDisappear(animated);            
         }
 
         private void Initialize()
         {
+          
+        }
+
+        private void InitFlow()
+        {
             this.RequestedServiceItemsUILabel.Hidden = true;
+
+            this.RequestedServicesUITableView.Hidden = true;
             this.RequestedServicesUITableView.Source = null;
             this.RequestedServicesUITableView.ReloadData();
 
@@ -75,7 +85,7 @@ namespace Hotel.iOS
 
             Task.Run(async () =>
             {
-                var validReservation = await Common.ValidReservation();
+                var validReservation = await ServicesProvider.Account.ValidReservation();
                 if (!validReservation)
                 {
                     MainThread.BeginInvokeOnMainThread(() =>
@@ -129,7 +139,7 @@ namespace Hotel.iOS
                         //Room Services  
                         CheckForRequestedServices<ACOnDemandRequest>(reservationCode);
                         CheckForRequestedServices<WineCoctailRequest>(reservationCode);
-                        CheckForRequestedServices<BreakfastInBedRequest>(reservationCode);
+                        CheckForRequestedServices<BreakfastRequest>(reservationCode);
                         CheckForRequestedServices<DoNotDisturbRequest>(reservationCode);
                         CheckForRequestedServices<MealRequest>(reservationCode);
                         CheckForRequestedServices<AmenitiesRequest>(reservationCode);
@@ -208,7 +218,6 @@ namespace Hotel.iOS
 
                 RequestedServicesByTypeDictionary.TryAdd(typeof(T), requestedServicesForType);
 
-
                 QueriesTypeDictionary.TryGetValue(typeof(T), out var query);
                 if (query != null)
                 {
@@ -233,11 +242,11 @@ namespace Hotel.iOS
 
             if (typeof(T) == typeof(TransferRequest))
             {
-                serviceRequestModels.AddRange(TransferRequestModelsFactory.FromSnapshots(snapShot));
+                serviceRequestModels.AddRange(TransferRequestModelsFactory.FromFirebaseObjects(snapShot));
             }
             else if (typeof(T) == typeof(MealRequest))
             {
-                serviceRequestModels.AddRange(MealRequestModelsFactory.FromSnapshots(snapShot));
+                serviceRequestModels.AddRange(MealRequestModelsFactory.FromFirebaseObjects(snapShot));
             }
             else if (typeof(T) == typeof(SunbedRequest))
             {
@@ -270,15 +279,7 @@ namespace Hotel.iOS
                 List<LateCheckOutRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new LateCheckOutRequest(r)).ToList();
 
                 serviceRequestModels.AddRange(typedBasicServiceRequests);
-            }
-            else if (typeof(T) == typeof(BaggageRequest))
-            {
-                var basicServiceRequests = BasicServiceRequestModelsFactory.FromFirebaseObjects(snapShot);
-
-                List<BaggageRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new BaggageRequest(r)).ToList();
-
-                serviceRequestModels.AddRange(typedBasicServiceRequests);
-            }
+            }          
             else if (typeof(T) == typeof(BaggageRequest))
             {
                 var basicServiceRequests = BasicServiceRequestModelsFactory.FromFirebaseObjects(snapShot);
@@ -303,13 +304,9 @@ namespace Hotel.iOS
 
                 serviceRequestModels.AddRange(typedBasicServiceRequests);
             }
-            else if (typeof(T) == typeof(BreakfastInBedRequest))
+            else if (typeof(T) == typeof(BreakfastRequest))
             {
-                var basicServiceRequests = BasicServiceRequestModelsFactory.FromFirebaseObjects(snapShot);
-
-                List<BreakfastInBedRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new BreakfastInBedRequest(r)).ToList();
-
-                serviceRequestModels.AddRange(typedBasicServiceRequests);
+                serviceRequestModels.AddRange(BreakfastRequestModelFactory.FromFirebaseObjects(snapShot));
             }
             else if (typeof(T) == typeof(DoNotDisturbRequest))
             {
@@ -334,6 +331,7 @@ namespace Hotel.iOS
         public void Activated()
         {
             BindSubscriptions();
+            InitFlow();           
         }
 
         public void DeActivated()
@@ -343,7 +341,7 @@ namespace Hotel.iOS
 
         public void BindSubscriptions()
         {
-
+            
         }
 
         public void DisposeSubscriptions()
@@ -362,10 +360,10 @@ namespace Hotel.iOS
             }
 
             QueriesTypeDictionary?.Clear();
-            RequestedServicesByTypeDictionary?.Clear();
+            RequestedServicesByTypeDictionary?.Clear();            
         }
 
-        public void HandleEventSelected(int itemIndex,int buttonSelectionIndex)
+        public void HandleRequestSelected(int itemIndex,int buttonSelectionIndex)
         {
             var selectedItem = this.RequestedServices?.ElementAtOrDefault(itemIndex);
             if (selectedItem is MealRequest mealRequestSelectedItem)
@@ -387,6 +385,12 @@ namespace Hotel.iOS
                     GoToTransferInProgressViewController(transferRequestSelectedItem.Key);
                 }
             }
+            else if (selectedItem is BreakfastRequest breakfastRequestSelectedItem)
+            {
+                this.BreakfastRequestDetailsViewController = BreakfastRequestDetailsViewController.Create();
+                this.BreakfastRequestDetailsViewController.Set(breakfastRequestSelectedItem, new DetailsDismissedListener(this));
+                this.BreakfastRequestDetailsViewController.Show();
+            }
         }
 
         private void GoToTransferInProgressViewController(string requestKey)
@@ -406,11 +410,11 @@ namespace Hotel.iOS
             (accountUiNavigationController as UINavigationController)?.PushViewController(transferInProgressViewController, true);
         }
 
-
         public void DetailsControllerDismissed()
         {
             this.MealRequestDetailsViewController = null;
             this.TransferRequestDetailsViewController = null;
+            this.BreakfastRequestDetailsViewController = null;
         }
 
         public void SelectRow(int rowIndex,int buttonSelectionIndex)
@@ -471,7 +475,7 @@ namespace Hotel.iOS
             public override void RowSelected(UITableView tableView, NSIndexPath indexPath)
             {
                 this.WeakRequestedSevicesViewController.TryGetTarget(out RequestedSevicesViewController requestedSevicesViewController);
-                requestedSevicesViewController?.HandleEventSelected(indexPath.Row,(int)tableView.Tag);
+                requestedSevicesViewController?.HandleRequestSelected(indexPath.Row,(int)tableView.Tag);
 
                 tableView.DeselectRow(indexPath, false);
             }

@@ -23,13 +23,13 @@ namespace Hotel.Droid.ViewHolders
 
         private IDisposable clickObservable;
 
-        public MealRequestItemViewHolder(View itemView,View.IOnClickListener clickListener) : base(itemView)
+        public MealRequestItemViewHolder(View itemView) : base(itemView)
         {
             TextViewMealItemTitle = itemView.FindViewById<TextView>(Resource.Id.meal_request_item_title_textview);
             TextViewMealItemShortDescription = itemView.FindViewById<TextView>(Resource.Id.meal_request_item_short_description_textview);
             TextViewMealItemPrice = itemView.FindViewById<TextView>(Resource.Id.meal_request_item_price_textview);
             ConstraintItemWrapper = itemView.FindViewById<ConstraintLayout>(Resource.Id.meal_request_item_constraint);
-            this.ItemClickListener = clickListener;
+          
         }
 
         public MealRequestItemViewHolder(IntPtr javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
@@ -37,7 +37,12 @@ namespace Hotel.Droid.ViewHolders
 
         }
 
-        public void CreateSubscriptions()
+        public void SetClickListener(View.IOnClickListener clickListener)
+		{
+              this.ItemClickListener = this.ItemClickListener ?? clickListener;
+		}
+
+        public void BindSubscriptions()
         {
             clickObservable?.Dispose();
             clickObservable = Observable.FromEventPattern(
@@ -56,6 +61,7 @@ namespace Hotel.Droid.ViewHolders
         public void DisposeSubscriptions()
         {
             clickObservable?.Dispose();
+            this.ItemClickListener = null;
         }
     }
 }

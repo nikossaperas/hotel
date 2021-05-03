@@ -405,4 +405,11 @@
   <string name="WillBeNotifiedForYourKeepRequest">will notify you about your request.</string>
   <string name="PaymentMethod">Payment Method</string>
   <string name="EnablePushNotifications">Please Enable notifications for {0} application to be notified for the response of your request.</string>
+  <string name="BreakfastRequest">Breakfast Request</string>
+  <string name="BreakfastRequestGettingMenu">Getting today\'s breakfast menu</string>
+  <string name="BreakfastRequestMenuUpdated">Breakfast menu has just been updated!</string>
+  <string name="AddToMyBreakfast">ADD TO MY BREAKFAST</string>
+  <string name="RemoveFromMyBreakfast">REMOVE FROM MY BREAKFAST</string>
+  <string name="CategoryItemNotAvailiable">This menu item is not available at the moment</string>
+  <string name="BreakfastSubmitReviewBasket">The breakfast menu has been updated - please review your basket</string>
 </resources>

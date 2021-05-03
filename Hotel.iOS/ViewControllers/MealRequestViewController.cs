@@ -1,23 +1,22 @@
-﻿using Firebase.Database;
-using Foundation;
-using Hotel.iOS.CustomViews;
-using Hotel.iOS.Helpers;
-using Hotel.iOS.Models;
-using Microsoft.AppCenter.Crashes;
-using Newtonsoft.Json;
-using System;
+﻿using System;
 using System.Drawing;
 using System.Linq;
-using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Firebase.Database;
+using Foundation;
+using Framework.Helpers;
+using Framework.Models;
+using Hotel.iOS.CustomViews;
+using Hotel.iOS.Helpers;
+using Hotel.iOS.Interfaces;
+using Microsoft.AppCenter.Crashes;
+using Newtonsoft.Json;
 using TTGSnackBar;
 using UIKit;
-using Hotel.iOS.Interfaces;
-using Framework.Common;
-using Framework.Models;
-using Framework.Helpers;
+using Microsoft.AppCenter.Analytics;
+using Hotel.iOS.Services;
 
 namespace Hotel.iOS
 {
@@ -27,14 +26,12 @@ namespace Hotel.iOS
         private DatabaseReference FirebaseMealMenuVersionReference;
         private nuint? FirebaseMealMenuVersionReferenceObserver;
         private MealMenu MealMenuModel;
-        private TTGSnackbar MessageSnackBar { get; set; }
         private CancellationTokenSource GetMenuCTS;
         private UILabel BasketItemsCountBadgeUILabel { get; set; }
-        private IDisposable GoToBasketClickObservable { get; set; }
 
         public MealRequestViewController(IntPtr handle) : base(handle)
         {
-            
+
         }
 
         public override void ViewDidLoad()
@@ -51,186 +48,166 @@ namespace Hotel.iOS
             this.Title = "Meal Request";
 
             BindSubscriptions();
-            InitMealRequestFlow();
+            InitFlow();
+        }
+
+        public override void ViewWillDisappear(bool animated)
+        {
+            UIBarButtonItem backButton = new UIBarButtonItem("Menu", UIBarButtonItemStyle.Bordered, null, null);
+            this.NavigationItem.BackBarButtonItem = backButton;
+
+            DisposeSubscriptions();
+
+            if (this.IsMovingFromParentViewController)
+                this.View.DisposeEx();
+
+            base.ViewWillDisappear(animated);
         }
 
         private void Initialize()
         {
-            this.ActivityIndicatorContraint.Constant = (-UIHelpers.GetStandardImageHeight()/2);
-         
-            this.MealRequestBasketButton.ImageEdgeInsets = new UIEdgeInsets(11,11,11,11);
+            this.ActivityIndicatorContraint.Constant = (-UIHelpers.GetStandardImageHeight() / 2);
 
-            this.BasketItemsCountBadgeUILabel = new UILabel()
-            {
-                Frame = new CoreGraphics.CGRect(44, 0, 22, 22)
-            };
+            this.MealRequestBasketButton.ImageEdgeInsets = new UIEdgeInsets(11, 11, 11, 11);
+
+            this.MenuVersion = "InitNoVersion";
+
+            var parallaxHeader = new ParallaxHeader(UIImage.FromBundle("MealRequestMenu"), new RectangleF(0, 0, UIHelpers.GetStandardImageWidth(), UIHelpers.GetStandardImageHeight()));
+            parallaxHeader.Initialize();
+            this.MealMenuUITableView.TableHeaderView = parallaxHeader;
+        }
+
+        private void InitFlow()
+        {
+            //Set the Basket Count Label
+            this.BasketItemsCountBadgeUILabel = new UILabel() { Frame = new CoreGraphics.CGRect(44, 0, 22, 22) };
             this.BasketItemsCountBadgeUILabel.BackgroundColor = UIColor.Red;
             this.BasketItemsCountBadgeUILabel.Layer.MasksToBounds = true;
-            this.BasketItemsCountBadgeUILabel.Layer.CornerRadius = 11;            
-           
+            this.BasketItemsCountBadgeUILabel.Layer.CornerRadius = 11;
             this.BasketItemsCountBadgeUILabel.TextAlignment = UITextAlignment.Center;
             this.BasketItemsCountBadgeUILabel.TextColor = UIColor.White;
 
             this.MealRequestBasketButton.AddSubview(this.BasketItemsCountBadgeUILabel);
             this.MealRequestBasketButton.BringSubviewToFront(this.BasketItemsCountBadgeUILabel);
-            
-            this.MenuVersion = "InitNoVersion";
 
-            var parallaxHeader = new ParallaxHeader(UIImage.FromBundle("MealRequestMenu"), new RectangleF(0, 0, UIHelpers.GetStandardImageWidth(), UIHelpers.GetStandardImageHeight()));
-            parallaxHeader.Initialize();
-            this.MealMenuUITableView.TableHeaderView = parallaxHeader;           
-        }
-
-        private void InitMealRequestFlow()
-        {
-            try
+            var basketCount = ServicesProvider.MealRequestBasket.GetBasketCount();
+            if (basketCount == 0)
             {
-                var basketCount = ServicesProvider.MealRequestBasket.GetBasketCount();
-                if(basketCount == 0)
+                this.MealRequestBasketButton.Hidden = true;
+            }
+            else
+            {
+                this.MealRequestBasketButton.Hidden = false;
+                this.BasketItemsCountBadgeUILabel.Text = basketCount.ToString();
+            }
+
+            if (this.MealMenuUITableView.TableHeaderView == null)
+            {
+                var parallaxHeader = new ParallaxHeader(UIImage.FromBundle("MealRequestMenu"), new RectangleF(0, 0, UIHelpers.GetStandardImageWidth(), UIHelpers.GetStandardImageHeight()));
+                parallaxHeader.Initialize();
+                this.MealMenuUITableView.TableHeaderView = parallaxHeader;
+            }
+
+            if (this.MenuVersion == "InitNoVersion")
+            {
+                this.MealRequestUIActivityIndicator.Hidden = false;
+                this.MealRequestUIActivityIndicator.StartAnimating();
+                this.MealRequestUILabel.Hidden = false;
+            }
+
+            if (this.FirebaseMealMenuVersionReferenceObserver != null)
+                this.FirebaseMealMenuVersionReference?.RemoveObserver((nuint)FirebaseMealMenuVersionReferenceObserver);
+
+            this.FirebaseMealMenuVersionReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetMealMenuVersionUrl());
+
+            this.FirebaseMealMenuVersionReferenceObserver = this.FirebaseMealMenuVersionReference.ObserveEvent(DataEventType.Value, snapshot =>
+            {
+                var latestMenuVersion = snapshot.GetValue().ToString();
+                if (this.MenuVersion == latestMenuVersion)
+                    return;
+
+                Task.Run(async () =>
                 {
-                    this.MealRequestBasketButton.Hidden = true;
-                }
-                else
-                {
-                    this.MealRequestBasketButton.Hidden = false;
-                    this.BasketItemsCountBadgeUILabel.Text = basketCount.ToString();
-                }
+                    this.GetMenuCTS = new CancellationTokenSource();
+                    var jsonResult = await iOSUtils.GetJson(Urls.GetMealMenuUrl(), this.GetMenuCTS.Token, null);
 
-
-                if (this.MealMenuUITableView.TableHeaderView == null)
-                {
-                    var parallaxHeader = new ParallaxHeader(UIImage.FromBundle("MealRequestMenu"), new RectangleF(0, 0, UIHelpers.GetStandardImageWidth(), UIHelpers.GetStandardImageHeight()));
-                    parallaxHeader.Initialize();
-                    this.MealMenuUITableView.TableHeaderView = parallaxHeader;
-                }
-
-                if (this.MenuVersion == "InitNoVersion")
-                {
-                    this.MealRequestUIActivityIndicator.Hidden = false;
-                    this.MealRequestUIActivityIndicator.StartAnimating();
-                    this.MealRequestUILabel.Hidden = false;
-                }
-
-                if (this.FirebaseMealMenuVersionReference != null && this.FirebaseMealMenuVersionReferenceObserver != null)
-                {
-                    this.FirebaseMealMenuVersionReference.RemoveObserver((nuint)FirebaseMealMenuVersionReferenceObserver);
-                }
-
-                this.FirebaseMealMenuVersionReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetMealMenuVersionUrl());
-
-                this.FirebaseMealMenuVersionReferenceObserver = this.FirebaseMealMenuVersionReference.ObserveEvent(DataEventType.Value, snapshot =>
-                {
-                    var latestMenuVersion = snapshot.GetValue().ToString();
-                    if (this.MenuVersion == latestMenuVersion)
-                        return;
-
-                    Task.Run(async () =>
+                    try
                     {
-                        this.GetMenuCTS = new CancellationTokenSource();
-                        var jsonResult = await Helpers.iOSUtils.GetJson(Urls.GetMealMenuUrl(), this.GetMenuCTS.Token, null);
+                        this.MealMenuModel = JsonConvert.DeserializeObject<MealMenu>(jsonResult);
+                    }
+                    catch (Exception ex)
+                    {
+                        Crashes.TrackError(ex);
+                    }
 
-                        try
+                    if (this.MealMenuModel != null)
+                    {
+                        InvokeOnMainThread(() =>
                         {
-                            this.MealMenuModel = JsonConvert.DeserializeObject<MealMenu>(jsonResult);
-                        }
-                        catch (Exception ex)
-                        {
-                            Crashes.TrackError(ex);
-                        }
+                            if (!UIHelpers.IsViewControllerVisible(this))
+                                return;
 
-                        if (this.MealMenuModel != null)
-                        {
-                            InvokeOnMainThread(() =>
-                            {                                
-                                if (!UIHelpers.IsViewConstrollerVisible(this))
-                                    return;
-
-                                if (this.MenuVersion == "InitNoVersion" || this.MenuVersion == this.MealMenuModel.Version)
-                                {
-                                  this.MealRequestUIActivityIndicator.StopAnimating();
-                                  this.MealRequestUILabel.Hidden = true;
-                                }  
-                                else
-                                {
-                                    this.MessageSnackBar = new TTGSnackbar("Meal Menu has just been updated!")
-                                    {
-                                        Duration = TimeSpan.FromSeconds(4),
-                                        BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                                    };
-                                    this.MessageSnackBar.Show();
-                                }
-
-                                this.MenuVersion = this.MealMenuModel.Version;
-
-                                this.MealMenuUITableView.Source = new MealMenuTableViewSource(this);
-                                this.MealMenuUITableView.ReloadData();
-
-                            });
-                        }
-                        else
-                        {
-                            InvokeOnMainThread(() =>
+                            if (this.MenuVersion == "InitNoVersion" || this.MenuVersion == this.MealMenuModel.Version)
                             {
-                                if (this.MenuVersion == "InitNoVersion")
+                                this.MealRequestUIActivityIndicator.StopAnimating();
+                                this.MealRequestUILabel.Hidden = true;
+                            }
+                            else
+                            {
+                                TTGSnackbar messageSnackBar = new TTGSnackbar("Meal Menu has just been updated!")
                                 {
-                                    this.MealRequestUIActivityIndicator.StopAnimating();
-                                    this.MealRequestUILabel.Hidden = true;
-                                    ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
-                                }
-                            });
-                        }
-                    });
-                    
+                                    Duration = TimeSpan.FromSeconds(4),
+                                    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                                };
+                                messageSnackBar.Show();
+                            }
+
+                            this.MenuVersion = this.MealMenuModel.Version;
+
+                            this.MealMenuUITableView.Source = new MealMenuTableViewSource(this);
+                            this.MealMenuUITableView.ReloadData();
+
+                        });
+                    }
+                    else
+                    {
+                        InvokeOnMainThread(() =>
+                        {
+                            if (!UIHelpers.IsViewControllerVisible(this))
+                                return;
+
+                            if (this.MenuVersion == "InitNoVersion")
+                            {
+                                this.MealRequestUIActivityIndicator.StopAnimating();
+                                this.MealRequestUILabel.Hidden = true;
+                                ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
+                            }
+                        });
+                    }
                 });
-            }
-            catch (Exception ex)
-            {
-                Crashes.TrackError(ex);
-            }
-        }
 
-        public override void ViewWillDisappear(bool animated)
-        {
-
-            UIBarButtonItem backButton = new UIBarButtonItem("Menu", UIBarButtonItemStyle.Bordered, null, null);
-            this.NavigationItem.BackBarButtonItem = backButton;
-
-            base.ViewWillDisappear(animated);
-        }
-
-        public override void ViewDidDisappear(bool animated)
-        {
-            base.ViewDidDisappear(animated);
-            DisposeSubscriptions();
+            });
         }
 
         public override void BindSubscriptions()
         {
-            this.GoToBasketClickObservable = this.GoToBasketClickObservable ?? Observable.FromEventPattern(
-                    handler => this.MealRequestBasketButton.TouchUpInside += handler,
-                    handler => this.MealRequestBasketButton.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration / 2)))
-                .SelectMany(x => x.Take(1))
-                .SubscribeOn(TaskPoolScheduler.Default)
-                .ObserveOn(SynchronizationContext.Current)
-                .Subscribe(onNext:
-                    (obj) => {
-
-                        //Goto MealRequestBasketiewController
-                        var currentNavigationController = UIHelpers.GetCurrentNavigationController();
-                        if (currentNavigationController.Title == iOSEnums.NavigationControllers.ServicesUINavigationController.ToString())
-                        {
-                            var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.MealRequestBasketViewController.ToString());
-                                                                                   
-                            (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
-                        }
-
-                    });
-
+            this.MealRequestBasketButton.TouchUpInside += MealRequestBasketButton_TouchUpInside;
             base.BindSubscriptions();
         }
 
-        public void HandleMealItemSelected(int section,int itemIndex)
+        private void MealRequestBasketButton_TouchUpInside(object sender, EventArgs e)
+        {
+            //Goto MealRequestBasketiewController
+            var currentNavigationController = UIHelpers.GetCurrentNavigationController();
+            if (currentNavigationController.Title == iOSEnums.NavigationControllers.ServicesUINavigationController.ToString())
+            {
+                var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.MealRequestBasketViewController.ToString());
+
+                (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
+            }
+        }
+
+        public void HandleMealItemSelected(int section, int itemIndex)
         {
             var selectedItem = this.MealMenuModel.MenuCategories.ElementAtOrDefault(section)?.CategoryItems.ElementAtOrDefault(itemIndex);
             if (selectedItem != null)
@@ -258,14 +235,20 @@ namespace Hotel.iOS
 
         public override void DisposeSubscriptions()
         {
-            this.GoToBasketClickObservable?.Dispose();
-            this.GoToBasketClickObservable = null;
+            if (this.FirebaseMealMenuVersionReferenceObserver != null)
+                this.FirebaseMealMenuVersionReference?.RemoveObserver((nuint)FirebaseMealMenuVersionReferenceObserver);
+
+            this.FirebaseMealMenuVersionReferenceObserver = null;
+            this.FirebaseMealMenuVersionReference = null;
+
+            this.MealRequestBasketButton.TouchUpInside -= MealRequestBasketButton_TouchUpInside;
 
             this.GetMenuCTS?.Cancel();
-            this.GetMenuCTS = null;
+            this.GetMenuCTS = null;            
 
-            this.MessageSnackBar?.Dismiss();
-            this.MessageSnackBar = null;
+            this.BasketItemsCountBadgeUILabel?.RemoveFromSuperview();
+            this.BasketItemsCountBadgeUILabel?.Dispose();
+            this.BasketItemsCountBadgeUILabel = null;
 
             base.DisposeSubscriptions();
         }
@@ -273,7 +256,7 @@ namespace Hotel.iOS
         public override void Activated()
         {
             BindSubscriptions();
-            InitMealRequestFlow();
+            InitFlow();
             base.Activated();
         }
 
@@ -286,11 +269,11 @@ namespace Hotel.iOS
         private class MealMenuTableViewSource : UITableViewSource
         {
             private float originalTableHeaderHeight = UIHelpers.GetStandardImageHeight();
-          
+
             private WeakReference<MealRequestViewController> WeakMealRequestViewController;
 
             public MealMenuTableViewSource(MealRequestViewController mealRequestViewController)
-            { 
+            {
                 this.WeakMealRequestViewController = new WeakReference<MealRequestViewController>(mealRequestViewController);
             }
 
@@ -370,7 +353,7 @@ namespace Hotel.iOS
 
                 if (tableHeaderImageView == null)
                     return;
-               
+
                 float scrollOffset = (float)scrollView.ContentOffset.Y;
                 var headerImageFrame = tableHeaderImageView.Frame;
 
@@ -391,10 +374,16 @@ namespace Hotel.iOS
             public override void RowSelected(UITableView tableView, NSIndexPath indexPath)
             {
                 this.WeakMealRequestViewController.TryGetTarget(out MealRequestViewController mealRequestViewController);
-                mealRequestViewController?.HandleMealItemSelected(indexPath.Section,indexPath.Row);
+                mealRequestViewController?.HandleMealItemSelected(indexPath.Section, indexPath.Row);
 
                 tableView.DeselectRow(indexPath, false);
             }
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            //Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(MealRequestViewController));
+            base.Dispose(disposing);
         }
     }
 }

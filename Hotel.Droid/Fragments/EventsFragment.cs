@@ -11,6 +11,8 @@ using Hotel.Droid.Helpers;
 using Framework.Helpers;
 using Framework.Models;
 using Hotel.Droid.Listeners;
+using Hotel.Droid.Services;
+using Framework.Common;
 
 namespace Hotel.Droid.Fragments
 {
@@ -146,12 +148,23 @@ namespace Hotel.Droid.Fragments
 				HotelHttpClient httpClient = null;
 				try
 				{
+					string eventsJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.Events.ToString());
+					if (!string.IsNullOrEmpty(eventsJsonString))
+					{
+						this.Notifications = Newtonsoft.Json.JsonConvert.DeserializeObject<List<EventItem>>(eventsJsonString);
+						return null;
+					}
+
 					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-					
 					Func<Task> GetModels = async () =>
 					{
 						HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetEventsUrl());
-						this.Notifications = Newtonsoft.Json.JsonConvert.DeserializeObject<List<EventItem>>(resultsResponse.Content.ReadAsStringAsync().Result);
+						string eventsJsonString = resultsResponse.Content.ReadAsStringAsync().Result;
+						
+						if (!string.IsNullOrEmpty(eventsJsonString))
+							ServicesProvider.Cache.Set(Enums.CacheItem.Events.ToString(), eventsJsonString, DroidUtils.GetTimespanUntilStaticContentExpiration());
+
+						this.Notifications = Newtonsoft.Json.JsonConvert.DeserializeObject<List<EventItem>>(eventsJsonString);
 					};
 
 					GetModels().Wait();

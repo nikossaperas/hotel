@@ -190,6 +190,23 @@ namespace Api.Services.HotelServices
 
 								break;
 							}
+						case nameof(BreakfastRequest):
+							{
+								collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<BreakfastRequest>(requestKey);
+								currentModel = await this.FirebaseRestClientService.GetCollectionItem<BreakfastRequest>(collectionItemUrlPath);
+								currentStatus = (int)((BreakfastRequest)currentModel).Status;
+								installationId = ((BreakfastRequest)currentModel).InstallationId;
+								this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {((BreakfastRequest)currentModel).Status} - new status {(Enums.BasicServiceRequestsStatus)newStatus}");
+
+								if (!ShouldUpdateBreakfastRequestStatus(newStatus, currentStatus))
+								{
+									return false;
+								}
+
+								jsonPatch = GetJsonPatchForStatusUpdate(installationId, newStatus, partnerInstallationId);
+
+								break;
+							}
 						case nameof(TransferRequest):
 							{
 								collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(requestKey);
@@ -448,6 +465,58 @@ namespace Api.Services.HotelServices
 				{
 					return false;
 				}
+			}
+
+			return false;
+		}
+
+		private bool ShouldUpdateBreakfastRequestStatus(int newStatus, int currentStatus)
+        {
+			//From Received or Keep to Accepted 
+			if (newStatus == (int)Enums.BasicServiceRequestsStatus.Accepted)
+			{
+				if (currentStatus == (int)Enums.BasicServiceRequestsStatus.Received || currentStatus == (int)Enums.BasicServiceRequestsStatus.Keep)
+				{
+					//Do the update
+					return true;
+				}
+				else
+				{
+					return false;
+				}
+			}
+			//From Received or Keep to Declined
+			else if (newStatus == (int)Enums.BasicServiceRequestsStatus.Declined)
+			{
+				if (currentStatus == (int)Enums.BasicServiceRequestsStatus.Received || currentStatus == (int)Enums.BasicServiceRequestsStatus.Keep)
+				{
+					//Do the update
+					return true;
+				}
+				else
+				{
+					return false;
+				}
+			}
+			//From Received or Keep to User Canceled
+			else if (newStatus == (int)Enums.BasicServiceRequestsStatus.UserCanceled)
+			{				
+				//From Received to User Canceled
+				if (currentStatus == (int)Enums.BasicServiceRequestsStatus.Received || currentStatus == (int)Enums.BasicServiceRequestsStatus.Keep)
+				{
+					//Do the update
+					return true;
+				}
+				else
+				{
+					return false;
+				}
+			}
+			//From Any Status to SystemCanceled
+			else if (newStatus == (int)Enums.BasicServiceRequestsStatus.SystemCanceled)
+			{
+				//Do the update
+				return true;
 			}
 
 			return false;

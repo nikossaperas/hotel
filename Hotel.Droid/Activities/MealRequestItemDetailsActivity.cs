@@ -236,7 +236,7 @@ namespace Hotel.Droid.Activities
 				}
 				return false;
 			}
-			else if (await ServicesProvider.Account.HasReservationExpired())
+			else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
 			{
 				if (this.dialog != null && this.dialog.IsShowing)
 				{

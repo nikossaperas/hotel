@@ -212,8 +212,11 @@ namespace Hotel.Droid.Fragments
 		{
 			this.getMealMenuTask?.Cancel(true);
 			this.submitMenuMenuTask?.Cancel(true);
+
+			this.mealMenuItemsRecycler?.GetAdapter()?.Dispose();
 			this.mealMenuItemsRecycler?.SetLayoutManager(null);
 			this.mealMenuItemsRecycler?.SetAdapter(null);
+
 			clickCancelObservable?.Dispose();
 			clickSubmitObservable?.Dispose();
 			clickAddObservable?.Dispose();

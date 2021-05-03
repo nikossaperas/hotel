@@ -21,7 +21,7 @@ namespace Hotel.Droid.Adapters
 		private InfoTypeActivity.InfoItemClickListener infoItemClickListener;
 		private InfoTypeActivity.InfoItemShareClickListener infoItemShareClickListener;
 
-		public override int ItemCount => this.infos.Count;
+		public override int ItemCount => this.infos == null ? 0 : this.infos.Count;
 
 		public InfoItemsAdapter(List<InformationItem> infos)
 		{

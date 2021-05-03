@@ -117,7 +117,7 @@ namespace Hotel.Droid.Helpers
 					{
 						return "Amenities Requests Monitor";
 					}
-				case RoomServices.BreakfastInBed:
+				case RoomServices.Breakfast:
 					{
 						return "Breakfast In Bed Requests Monitor";
 					}
@@ -232,6 +232,14 @@ namespace Hotel.Droid.Helpers
 				.Where(items => items.Count() == 2)
 				.ToDictionary(pair => Uri.UnescapeDataString(pair[0]),
 					pair => Uri.UnescapeDataString(pair[1]));
+		}
+
+		public static TimeSpan GetTimespanUntilStaticContentExpiration()
+		{
+			DateTime currentDateTime = GetCurrentLocalDateTime();
+			DateTime nextExpirationDateTime = currentDateTime.AddDays(1).Date.Add(Constants.StaticContentExpirationTime);
+			TimeSpan remainingTimeSpan = TimeSpan.FromTicks((nextExpirationDateTime - currentDateTime).Ticks);
+			return remainingTimeSpan;
 		}
 	}
 }
