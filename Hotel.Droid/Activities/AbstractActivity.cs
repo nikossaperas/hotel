@@ -1,8 +1,11 @@
 ﻿using Android.App;
+using Android.Content;
 using Android.Runtime;
 using Android.Views;
 using AndroidX.AppCompat.App;
+using FFImageLoading;
 using Google.Android.Material.Snackbar;
+using System.Threading.Tasks;
 
 namespace Hotel.Droid.Activities
 {
@@ -57,5 +60,20 @@ namespace Hotel.Droid.Activities
 			snackBar.View.SetBackgroundColor(Android.Graphics.Color.DarkGreen);
 			snackBar.Show();
 		}		
+
+		public override void OnTrimMemory([GeneratedEnum] TrimMemory level)
+		{
+			switch (level)
+			{
+				case TrimMemory.Moderate:
+				case TrimMemory.RunningLow:
+				case TrimMemory.RunningCritical:
+					{
+						Task.Run(async () => { await ImageService.Instance.InvalidateCacheAsync(FFImageLoading.Cache.CacheType.Memory); });
+						break;
+					}
+			}
+			base.OnTrimMemory(level);
+		}
 	}
 }

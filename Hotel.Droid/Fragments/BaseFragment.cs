@@ -43,7 +43,7 @@ namespace Hotel.Droid.Fragments
 
 		public void Init()
 		{
-			HouseModel = (this.Activity as MainActivity)?.HousesModel?.FirstOrDefault(h => h.Name == GetPage().ToString()) ?? new House();
+			HouseModel =  new House();//(this.Activity as MainActivity)?.HousesModel?.FirstOrDefault(h => h.Name == GetPage().ToString()) ?? new House();
 
 			if (HouseModel.Images == null)
 			{

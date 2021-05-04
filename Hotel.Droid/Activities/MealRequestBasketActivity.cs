@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
 using System.Reactive.Concurrency;
@@ -36,7 +35,6 @@ namespace Hotel.Droid.Activities
 	[Activity(WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class MealRequestBasketActivity : AbstractActivity
 	{
-		private IDisposable clickObservable;
 		private IDisposable basketSubscription;
 		private RecyclerView orderItemsRecycler;
 		private TextView orderTotalTextView;
@@ -44,9 +42,9 @@ namespace Hotel.Droid.Activities
 		private MealRequest MealRequest;
 		private RadioButton HaveOnRoomRadioButton;
 		private Button orderSubmitButton;
+		private ClickRegulator orderSubmitClickRegulator;
 
 		private FirebaseMealRequestsPostTask firebaseMealRequestTask;
-
 		private DatabaseReference FirebaseStatusDatabaseReference;
 		private IValueEventListener FirebaseStatusChangeEventListener;
 
@@ -117,31 +115,9 @@ namespace Hotel.Droid.Activities
 
 			this.orderSubmitProgressBar.Visibility = ViewStates.Gone;
 
-			clickObservable?.Dispose();
-			clickObservable = Observable.FromEventPattern(
-					handler => this.orderSubmitButton.Click += handler,
-					handler => this.orderSubmitButton.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext:
-					(obj) =>
-					{
-						SubmitMealOrder();
-					});
-
-			this.basketSubscription?.Dispose();
-			this.basketSubscription = ServicesProvider.MealRequestBasket.GetObservable().
-				 SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext:
-					 (obj) =>
-					 {
-						 UpdateBasketView();
-					 });
-
 			this.MealRequest = null;
+
+			BindSubscriptions();
 		}
 
 		private void UpdateBasketView()
@@ -159,9 +135,38 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
+		private void BindSubscriptions()
+		{
+			this.orderSubmitClickRegulator = new ClickRegulator();
+
+			this.orderSubmitButton.Click += OrderSubmitButton_Click;
+
+			this.basketSubscription?.Dispose();
+			this.basketSubscription = ServicesProvider.MealRequestBasket.GetObservable().
+				 SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.Subscribe(onNext:
+					 (obj) =>
+					 {
+						 UpdateBasketView();
+					 });
+		}
+
+		private void OrderSubmitButton_Click(object sender, EventArgs e)
+		{
+			if(this.orderSubmitClickRegulator.GetAndSet(nameof(OrderSubmitButton_Click)))
+				return;
+
+			SubmitMealOrder();
+		}
+
 		private void DisposeSubscriptions()
 		{
-			this.clickObservable?.Dispose();
+			this.orderSubmitClickRegulator?.Dispose();
+			this.orderSubmitClickRegulator = null;
+
+			this.orderSubmitButton.Click -= OrderSubmitButton_Click;
+
 			this.basketSubscription?.Dispose();
 			this.orderItemsRecycler?.SetLayoutManager(null);
 
@@ -221,12 +226,17 @@ namespace Hotel.Droid.Activities
 				}
 				else
 				{
+					this.orderSubmitClickRegulator.Reset(nameof(OrderSubmitButton_Click));
+
+					DisposeSubscriptions();
 					Init();
 					UIHelper.ShowSnackBar(this, GetString(Resource.String.MealRequestItemsNotAvailable), Snackbar.LengthLong);
 				}
 			}
 			else
 			{
+				this.orderSubmitClickRegulator.Reset(nameof(OrderSubmitButton_Click));
+
 				this.orderSubmitProgressBar.Visibility = ViewStates.Gone;
 				UIHelper.ShowSnackBar(this, GetString(Resource.String.general_error_message), Snackbar.LengthLong);
 			}
@@ -234,9 +244,7 @@ namespace Hotel.Droid.Activities
 
 		private void RequestMeal()
 		{
-			string appCenterInstallId = HotelApplication.Instance.InstallationId;
-
-			this.MealRequest = MealRequestModelsFactory.NewMealRequest(appCenterInstallId,
+			this.MealRequest = MealRequestModelsFactory.NewMealRequest(HotelApplication.Instance.InstallationId,
 																	   this.MealRequestNotes.Text,
 																	   this.HaveOnRoomRadioButton.Checked,
 																	   ServicesProvider.MealRequestBasket.GetBasketItems(),
@@ -254,14 +262,16 @@ namespace Hotel.Droid.Activities
 			}
 			else
 			{
+				this.orderSubmitClickRegulator.Reset(nameof(OrderSubmitButton_Click));
 				UIHelper.ShowSnackBar(this, GetString(Resource.String.general_error), Snackbar.LengthShort);
+				return;
 			}
 
 			//Send Notification to Meal Request Partner
 			PostMealRequestNotificationTask notificationTask = new PostMealRequestNotificationTask(key);
 			notificationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 
-			CreateMealRequestSubscription(key);
+			CreateMealRequestSubscription();
 
 			//Subscribe to Firebase to listen for updates on the Meal Request
 			//Any update comes push it to the local subject!
@@ -274,13 +284,12 @@ namespace Hotel.Droid.Activities
 			FirebaseStatusDatabaseReference.AddValueEventListener(FirebaseStatusChangeEventListener);
 		}
 
-		private void CreateMealRequestSubscription(string key)
+		private void CreateMealRequestSubscription()
 		{
 			DisposeMealRequestSubscriptions();
 
 			this.MealRequestSubject = new Subject<MealRequest>();
-			this.MealRequest.Key = key;
-
+			
 			Func<Exception, IObservable<MealRequest>> timeoutExceptionHandler = (ex) =>
 			{
 				if (ex is TimeoutException)
@@ -457,7 +466,10 @@ namespace Hotel.Droid.Activities
 			else if (action == Enums.MealRequestStatus.Declined)
 			{
 				//The stuff denied the request
+				this.orderSubmitProgressBar.Visibility = ViewStates.Gone;
 			}
+
+			this.orderSubmitClickRegulator.Reset(nameof(OrderSubmitButton_Click));
 
 			this.MealRequestDialog?.Dismiss();
 			this.MealRequestDialog = null;
@@ -568,7 +580,7 @@ namespace Hotel.Droid.Activities
 				try
 				{
 					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-					
+
 					Func<Task> GetMealMenuModel = async () =>
 					{
 						HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetMealMenuUrl());
@@ -672,9 +684,9 @@ namespace Hotel.Droid.Activities
 
 					Func<Task> GetReservationCode = async () =>
 					{
-						reservationCode = await Xamarin.Essentials.SecureStorage.GetAsync("ReservationCode");
-						email = await Xamarin.Essentials.SecureStorage.GetAsync("Email");
-						roomNumber = await Xamarin.Essentials.SecureStorage.GetAsync("RoomNumber");
+						reservationCode = await SecureStorage.GetAsync("ReservationCode");
+						email = await SecureStorage.GetAsync("Email");
+						roomNumber = await SecureStorage.GetAsync("RoomNumber");
 					};
 
 					GetReservationCode().Wait();
