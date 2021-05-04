@@ -485,6 +485,19 @@ namespace Api.Services.HotelServices
 					return false;
 				}
 			}
+			//From Received to Keep
+			else if (newStatus == (int)Enums.BasicServiceRequestsStatus.Keep)
+			{
+				if (currentStatus == (int)Enums.BasicServiceRequestsStatus.Received)
+				{
+					//Do the update
+					return true;
+				}
+				else
+				{
+					return false;
+				}
+			}
 			//From Received or Keep to Declined
 			else if (newStatus == (int)Enums.BasicServiceRequestsStatus.Declined)
 			{

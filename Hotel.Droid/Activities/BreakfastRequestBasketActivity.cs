@@ -297,12 +297,12 @@ namespace Hotel.Droid.Activities
 			if (!isSuccess || string.IsNullOrEmpty(breakfastRequestKey))
 			{
 				MainThread.BeginInvokeOnMainThread(() =>
-								{
-									BreakfastSubmitRequestButtonStopLoading();
-									UIHelper.ShowSnackBar(this, this.GetString(Resource.String.general_error_message), Snackbar.LengthShort);
-									this.BreakfastRequestNoPartnerResponseElapsedTime = default(int);
-									this.SubmitBreakfastInProgress.Set(false);
-								});
+				{
+						BreakfastSubmitRequestButtonStopLoading();
+						UIHelper.ShowSnackBar(this, this.GetString(Resource.String.general_error_message), Snackbar.LengthShort);
+						this.BreakfastRequestNoPartnerResponseElapsedTime = default(int);
+						this.SubmitBreakfastInProgress.Set(false);
+				});
 			}
 			else
 			{
@@ -767,8 +767,8 @@ namespace Hotel.Droid.Activities
 			this.BasketSubscription?.Dispose();
 			this.BasketSubscription = null;
 
-			DisposeFirebaseSubscriptions();
 			DisposeServiceRequestSubscriptions();
+			DisposeFirebaseSubscriptions();
 		}
 
 		private class FirebaseBreakfastRequestStatusChangeListener : Java.Lang.Object, IValueEventListener
