@@ -77,7 +77,9 @@ namespace Api.Services.HotelServices
 					servicesConfigurationDictionary.Add(serviveName, await IsRealTimeService(serviveName));
 				}
 
-				this.HotelConfigurationCache.Set(new HotelConfiguration { ServicesConfiguration = servicesConfigurationDictionary });
+				hotelConfiguration = new HotelConfiguration { ServicesConfiguration = servicesConfigurationDictionary };
+
+				this.HotelConfigurationCache.Set(hotelConfiguration);
 			}
 
 			return hotelConfiguration;
