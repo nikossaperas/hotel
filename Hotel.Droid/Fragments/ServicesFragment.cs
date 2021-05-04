@@ -1,7 +1,4 @@
 ﻿using System;
-using System.Reactive.Concurrency;
-using System.Reactive.Linq;
-using System.Threading;
 using Android.Content;
 using Android.OS;
 using Android.Views;
@@ -11,53 +8,31 @@ using AndroidX.CardView.Widget;
 using Hotel.Droid.Activities;
 using Framework.Common;
 using Hotel.Droid.Services;
+using Framework.Helpers;
 
 namespace Hotel.Droid.Fragments
 {
-	public class ServicesFragment: AbstractFragment
+	public class ServicesFragment : AbstractFragment
 	{
 		//Room Services
 		private CardView RoomServicesCardView;
-
-		private IDisposable doNotDisturbClickObservable;
 		private AppCompatImageView doNotDisturbImageView;
-
-		private IDisposable breakfastInBedClickObservable;
 		private AppCompatImageView breakfastInBedImageView;
-
-		private IDisposable wineClickObservable;
 		private AppCompatImageView wineImageView;
-
-		private IDisposable acOnDemandClickObservable;
 		private AppCompatImageView acOnDemandImageView;
-
-		private IDisposable amenitiesClickObservable;
 		private AppCompatImageView amenitiesImageView;
-
-		private IDisposable mealRequestClickObservable;
 		private AppCompatImageView mealRequestImageView;
 
 		//Hotel Services
 		private CardView HotelServicesCardView;
-
-		private IDisposable sunbedClickObservable;
 		private AppCompatImageView sunbedImageView;
-
-		private IDisposable hotelShopClickObservable;
 		private AppCompatImageView hotelShopImageView;
-
-		private IDisposable earlyCheckInClickObservable;
 		private AppCompatImageView earlyCheckInImageView;
-
-		private IDisposable lateCheckOutClickObservable;
 		private AppCompatImageView lateCheckOutImageView;
-
-		private IDisposable baggageClickObservable;
 		private AppCompatImageView baggageImageView;
-
-		private IDisposable transferRequestClickObservable;
 		private AppCompatImageView transferRequestImageView;
 
+		private ClickRegulator serviceClickRegulator;
 
 		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
 		{
@@ -67,7 +42,7 @@ namespace Hotel.Droid.Fragments
 		public override void OnViewCreated(View view, Bundle savedInstanceState)
 		{
 			base.OnViewCreated(view, savedInstanceState);
-			
+
 			this.RoomServicesCardView = this.View.FindViewById<CardView>(Resource.Id.fragment_room_services_cardview);
 			this.RoomServicesCardView?.SetBackgroundResource(Resource.Drawable.card_view_border);
 
@@ -78,7 +53,6 @@ namespace Hotel.Droid.Fragments
 		public void Init()
 		{
 			//Room Services
-
 			this.doNotDisturbImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_room_services_do_not_disturb_request_ImageView);
 			this.mealRequestImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_room_services_meal_request_ImageView);
 			this.breakfastInBedImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_room_services_breakfast_in_bed_request_ImageView);
@@ -86,108 +60,7 @@ namespace Hotel.Droid.Fragments
 			this.acOnDemandImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_room_services_ac_on_demand_request_ImageView);
 			this.amenitiesImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_room_services_amenities_request_ImageView);
 
-			if (this.doNotDisturbImageView == null || this.mealRequestImageView == null ||
-			    this.breakfastInBedImageView == null ||
-			    this.wineImageView == null || this.acOnDemandImageView == null || this.amenitiesImageView == null)
-				return;
-
-			doNotDisturbClickObservable = doNotDisturbClickObservable ?? Observable.FromEventPattern(
-					handler => doNotDisturbImageView.Click += handler,
-					handler => doNotDisturbImageView.Click -= handler)
-				.Window(() =>
-					Observable.Interval(
-						TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					Intent doNotDisturbActivityIntent = new Intent(Application.Context, typeof(DoNotDisturbActivity));
-					this.StartActivity(doNotDisturbActivityIntent);
-				});
-
-			breakfastInBedClickObservable = breakfastInBedClickObservable ?? Observable.FromEventPattern(
-					handler => breakfastInBedImageView.Click += handler,
-					handler => breakfastInBedImageView.Click -= handler)
-				.Window(() =>
-					Observable.Interval(
-						TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					ServicesProvider.BreakfastRequestBasket.ClearBasket();
-
-					Intent breakfastRequestActivityIntent = new Intent(Application.Context, typeof(BreakfastRequestActivity));
-					this.StartActivity(breakfastRequestActivityIntent);
-				});
-
-			wineClickObservable = wineClickObservable ?? Observable.FromEventPattern(
-					handler => wineImageView.Click += handler,
-					handler => wineImageView.Click -= handler)
-				.Window(() =>
-					Observable.Interval(
-						TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(ServiceNotImplementedActivity));
-					this.StartActivity(breakfastInBedActivityIntent);
-				});
-
-			acOnDemandClickObservable = acOnDemandClickObservable ?? Observable.FromEventPattern(
-					handler => acOnDemandImageView.Click += handler,
-					handler => acOnDemandImageView.Click -= handler)
-				.Window(() =>
-					Observable.Interval(
-						TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(ServiceNotImplementedActivity));
-					this.StartActivity(breakfastInBedActivityIntent);
-				});
-
-			amenitiesClickObservable = amenitiesClickObservable ?? Observable.FromEventPattern(
-					handler => amenitiesImageView.Click += handler,
-					handler => amenitiesImageView.Click -= handler)
-				.Window(() =>
-					Observable.Interval(
-						TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					Intent amenitiesActivityIntent = new Intent(Application.Context, typeof(AmenitiesActivity));
-					this.StartActivity(amenitiesActivityIntent);
-				});
-
-
-			mealRequestClickObservable = mealRequestClickObservable ?? Observable.FromEventPattern(
-					handler => mealRequestImageView.Click += handler,
-					handler => mealRequestImageView.Click -= handler)
-				.Window(() =>
-					Observable.Interval(
-						TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					ServicesProvider.MealRequestBasket.ClearBasket();
-
-					Intent mealRequestActivityIntent = new Intent(Application.Context, typeof(MealRequestActivity));
-					this.StartActivity(mealRequestActivityIntent);
-				});
-
 			//Hotel Services
-
 			this.sunbedImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_hotel_services_sunbed_request_ImageView);
 			this.hotelShopImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_hotel_services_hotel_shop_request_ImageView);
 			this.earlyCheckInImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_hotel_services_early_check_in_requestImageView);
@@ -195,104 +68,150 @@ namespace Hotel.Droid.Fragments
 			this.baggageImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_hotel_services_baggage_request_ImageView);
 			this.transferRequestImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_hotel_services_transfer_request_ImageView);
 
-			sunbedClickObservable = sunbedClickObservable ?? Observable.FromEventPattern(
-					handler => sunbedImageView.Click += handler,
-					handler => sunbedImageView.Click -= handler)
-				.Window(() =>
-					Observable.Interval(
-						TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(ServiceNotImplementedActivity));
-					this.StartActivity(breakfastInBedActivityIntent);
-				});
+			if (this.doNotDisturbImageView == null || this.mealRequestImageView == null ||
+				this.breakfastInBedImageView == null ||
+				this.wineImageView == null || this.acOnDemandImageView == null || this.amenitiesImageView == null)
+				return;
 
+			if (this.sunbedImageView == null || this.hotelShopImageView == null ||
+				this.earlyCheckInImageView == null || this.lateCheckOutImageView == null ||
+				this.baggageImageView == null || this.transferRequestImageView == null)
+				return;
 
-			hotelShopClickObservable = hotelShopClickObservable ?? Observable.FromEventPattern(
-					handler => hotelShopImageView.Click += handler,
-					handler => hotelShopImageView.Click -= handler)
-				.Window(() =>
-					Observable.Interval(
-						TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(ServiceNotImplementedActivity));
-					this.StartActivity(breakfastInBedActivityIntent);
-				});
+			BindSubscriptions();
+		}
 
+		private void BindSubscriptions()
+		{
+			this.serviceClickRegulator = new ClickRegulator();
 
-			earlyCheckInClickObservable = earlyCheckInClickObservable ?? Observable.FromEventPattern(
-				handler => earlyCheckInImageView.Click += handler,
-				handler => earlyCheckInImageView.Click -= handler)
-			.Window(() =>
-				Observable.Interval(
-					TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-			.SelectMany(x => x.Take(1))
-			.SubscribeOn(TaskPoolScheduler.Default)
-			.ObserveOn(SynchronizationContext.Current)
-			.Subscribe(onNext: (obj) =>
-			{
-				Intent earlyCheckInActivityIntent = new Intent(Application.Context, typeof(EarlyCheckInLateCheckOutActivity));
-				earlyCheckInActivityIntent.PutExtra("SelectedService", Enums.HotelServices.EarlyCheckIn.ToString());
-				this.StartActivity(earlyCheckInActivityIntent);
+			//Room Services
+			doNotDisturbImageView.Click += DoNotDisturbImageView_Click;
+			breakfastInBedImageView.Click += BreakfastInBedImageView_Click;
+			wineImageView.Click += WineImageView_Click;
+			acOnDemandImageView.Click += AcOnDemandImageView_Click;
+			amenitiesImageView.Click += AmenitiesImageView_Click;
+			mealRequestImageView.Click += MealRequestImageView_Click;
 
-			});
+			//Hotel Services
+			sunbedImageView.Click += SunbedImageView_Click;
+			hotelShopImageView.Click += HotelShopImageView_Click;
+			earlyCheckInImageView.Click += EarlyCheckInImageView_Click;
+			lateCheckOutImageView.Click += LateCheckOutImageView_Click;
+			baggageImageView.Click += BaggageImageView_Click;
+			transferRequestImageView.Click += TransferRequestImageView_Click;
+		}
 
+		private void DoNotDisturbImageView_Click(object sender, EventArgs e)
+		{
+			if (this.serviceClickRegulator.GetAndSet(nameof(ServicesFragment), preventOtherClicks: true))
+				return;
 
-			lateCheckOutClickObservable = lateCheckOutClickObservable ?? Observable.FromEventPattern(
-				handler => lateCheckOutImageView.Click += handler,
-				handler => lateCheckOutImageView.Click -= handler)
-			.Window(() =>
-				Observable.Interval(
-					TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-			.SelectMany(x => x.Take(1))
-			.SubscribeOn(TaskPoolScheduler.Default)
-			.ObserveOn(SynchronizationContext.Current)
-			.Subscribe(onNext: (obj) =>
-			{
-				Intent lateCehckOutActivityIntent = new Intent(Application.Context, typeof(EarlyCheckInLateCheckOutActivity));
-				lateCehckOutActivityIntent.PutExtra("SelectedService", Enums.HotelServices.LateCheckOut.ToString());
-				this.StartActivity(lateCehckOutActivityIntent);
-			});
+			Intent doNotDisturbActivityIntent = new Intent(Application.Context, typeof(DoNotDisturbActivity));
+			this.StartActivity(doNotDisturbActivityIntent);
+		}
 
+		private void BreakfastInBedImageView_Click(object sender, EventArgs e)
+		{
+			if (this.serviceClickRegulator.GetAndSet(nameof(ServicesFragment), preventOtherClicks: true))
+				return;
 
-			baggageClickObservable = baggageClickObservable ?? Observable.FromEventPattern(
-				handler => baggageImageView.Click += handler,
-				handler => baggageImageView.Click -= handler)
-			.Window(() =>
-				Observable.Interval(
-					TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-			.SelectMany(x => x.Take(1))
-			.SubscribeOn(TaskPoolScheduler.Default)
-			.ObserveOn(SynchronizationContext.Current)
-			.Subscribe(onNext: (obj) =>
-			{
-				Intent baggageActivityIntent = new Intent(Application.Context, typeof(BaggageRequestActivity));
-				this.StartActivity(baggageActivityIntent);
-			});
+			ServicesProvider.BreakfastRequestBasket.ClearBasket();
+			Intent breakfastRequestActivityIntent = new Intent(Application.Context, typeof(BreakfastRequestActivity));
+			this.StartActivity(breakfastRequestActivityIntent);
+		}
 
+		private void WineImageView_Click(object sender, EventArgs e)
+		{
+			if (this.serviceClickRegulator.GetAndSet(nameof(ServicesFragment), preventOtherClicks: true))
+				return;
 
-			transferRequestClickObservable = transferRequestClickObservable ?? Observable.FromEventPattern(
-					handler => transferRequestImageView.Click += handler,
-					handler => transferRequestImageView.Click -= handler)
-				.Window(() =>
-					Observable.Interval(
-						TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					Intent transferRequestActivityIntent = new Intent(Application.Context, typeof(TransferRequestActivity));
-					this.StartActivity(transferRequestActivityIntent);
-				});
+			Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(ServiceNotImplementedActivity));
+			this.StartActivity(breakfastInBedActivityIntent);
+		}
 
+		private void AcOnDemandImageView_Click(object sender, EventArgs e)
+		{
+			if (this.serviceClickRegulator.GetAndSet(nameof(ServicesFragment), preventOtherClicks: true))
+				return;
+
+			Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(ServiceNotImplementedActivity));
+			this.StartActivity(breakfastInBedActivityIntent);
+		}
+
+		private void AmenitiesImageView_Click(object sender, EventArgs e)
+		{
+			if (this.serviceClickRegulator.GetAndSet(nameof(ServicesFragment), preventOtherClicks: true))
+				return;
+
+			Intent amenitiesActivityIntent = new Intent(Application.Context, typeof(AmenitiesActivity));
+			this.StartActivity(amenitiesActivityIntent);
+		}
+
+		private void MealRequestImageView_Click(object sender, EventArgs e)
+		{
+			if (this.serviceClickRegulator.GetAndSet(nameof(ServicesFragment), preventOtherClicks: true))
+				return;
+
+			ServicesProvider.MealRequestBasket.ClearBasket();
+			Intent mealRequestActivityIntent = new Intent(Application.Context, typeof(MealRequestActivity));
+			this.StartActivity(mealRequestActivityIntent);
+		}
+
+		private void SunbedImageView_Click(object sender, EventArgs e)
+		{
+			if (this.serviceClickRegulator.GetAndSet(nameof(ServicesFragment), preventOtherClicks: true))
+				return;
+
+			Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(ServiceNotImplementedActivity));
+			this.StartActivity(breakfastInBedActivityIntent);
+		}
+
+		private void HotelShopImageView_Click(object sender, EventArgs e)
+		{
+			if (this.serviceClickRegulator.GetAndSet(nameof(ServicesFragment), preventOtherClicks: true))
+				return;
+
+			Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(ServiceNotImplementedActivity));
+			this.StartActivity(breakfastInBedActivityIntent);
+		}
+
+		private void EarlyCheckInImageView_Click(object sender, EventArgs e)
+		{
+			if (this.serviceClickRegulator.GetAndSet(nameof(ServicesFragment), preventOtherClicks: true))
+				return;
+
+			Intent earlyCheckInActivityIntent = new Intent(Application.Context, typeof(EarlyCheckInLateCheckOutActivity));
+			earlyCheckInActivityIntent.PutExtra("SelectedService", Enums.HotelServices.EarlyCheckIn.ToString());
+			this.StartActivity(earlyCheckInActivityIntent);
+		}
+
+		private void LateCheckOutImageView_Click(object sender, EventArgs e)
+		{
+			if (this.serviceClickRegulator.GetAndSet(nameof(ServicesFragment), preventOtherClicks: true))
+				return;
+
+			Intent lateCehckOutActivityIntent = new Intent(Application.Context, typeof(EarlyCheckInLateCheckOutActivity));
+			lateCehckOutActivityIntent.PutExtra("SelectedService", Enums.HotelServices.LateCheckOut.ToString());
+			this.StartActivity(lateCehckOutActivityIntent);
+		}
+
+		private void BaggageImageView_Click(object sender, EventArgs e)
+		{
+			if (this.serviceClickRegulator.GetAndSet(nameof(ServicesFragment), preventOtherClicks: true))
+				return;
+
+			Intent baggageActivityIntent = new Intent(Application.Context, typeof(BaggageRequestActivity));
+			this.StartActivity(baggageActivityIntent);
+		}
+
+		private void TransferRequestImageView_Click(object sender, EventArgs e)
+		{
+			if (this.serviceClickRegulator.GetAndSet(nameof(ServicesFragment), preventOtherClicks: true))
+				return;
+
+			Intent transferRequestActivityIntent = new Intent(Application.Context, typeof(TransferRequestActivity));
+			this.StartActivity(transferRequestActivityIntent);
 		}
 
 		public override void OnResume()
@@ -309,44 +228,24 @@ namespace Hotel.Droid.Fragments
 
 		public void DisposeSubscriptions()
 		{
+			this.serviceClickRegulator?.Dispose();
+			this.serviceClickRegulator = null;
+
 			//Room Services
-			mealRequestClickObservable?.Dispose();
-			mealRequestClickObservable = null;
+			doNotDisturbImageView.Click -= DoNotDisturbImageView_Click;
+			breakfastInBedImageView.Click -= BreakfastInBedImageView_Click;
+			wineImageView.Click -= WineImageView_Click;
+			acOnDemandImageView.Click -= AcOnDemandImageView_Click;
+			amenitiesImageView.Click -= AmenitiesImageView_Click;
+			mealRequestImageView.Click -= MealRequestImageView_Click;
 
-			doNotDisturbClickObservable?.Dispose();
-			doNotDisturbClickObservable = null;
-
-			breakfastInBedClickObservable?.Dispose();
-			breakfastInBedClickObservable = null;
-
-			wineClickObservable?.Dispose();
-			wineClickObservable = null;
-
-			acOnDemandClickObservable?.Dispose();
-			acOnDemandClickObservable = null;
-
-			amenitiesClickObservable?.Dispose();
-			amenitiesClickObservable = null;
-
-
-			//Hotel Services
-			sunbedClickObservable?.Dispose();
-			sunbedClickObservable = null;
-
-			hotelShopClickObservable?.Dispose();
-			hotelShopClickObservable = null;
-
-			earlyCheckInClickObservable?.Dispose();
-			earlyCheckInClickObservable = null;
-
-			lateCheckOutClickObservable?.Dispose();
-			lateCheckOutClickObservable = null;
-
-			baggageClickObservable?.Dispose();
-			baggageClickObservable = null;
-
-			transferRequestClickObservable?.Dispose();
-			transferRequestClickObservable = null;
+			//Hotel Services			
+			sunbedImageView.Click -= SunbedImageView_Click;
+			hotelShopImageView.Click -= HotelShopImageView_Click;
+			earlyCheckInImageView.Click -= EarlyCheckInImageView_Click;
+			lateCheckOutImageView.Click -= LateCheckOutImageView_Click;
+			baggageImageView.Click -= BaggageImageView_Click;
+			transferRequestImageView.Click -= TransferRequestImageView_Click;
 		}
 	}
 }
