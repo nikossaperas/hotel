@@ -39,9 +39,9 @@ namespace Hotel.Droid.Activities
 		public virtual void InitializeServiceControls() { }
 		public TextView ServiceTitleTextView { get; set; }
 		public Button ServiceSubmitButton { get; set; }
+		private ClickRegulator ServiceSubmitClickRegulator {get;set;}
 		public ProgressBar ServiceProgressBar { get; set; }
-		public Subject<BasicServiceRequest> ServiceRequestSubject { get; set; }
-		private IDisposable BasicServiceRequestClickObservable { get; set; }
+		private Subject<BasicServiceRequest> ServiceRequestSubject { get; set; }		
 		private BasicServiceRequest BasicServiceRequestModel { get; set; }
 		private IObservable<BasicServiceRequest> BasicServiceRequestObservable { get; set; }
 		private IDisposable BasicServiceRequestSubscription { get; set; }
@@ -67,29 +67,12 @@ namespace Hotel.Droid.Activities
 		private void Init()
 		{
 			this.ResetControls();
-
 			this.ServiceProgressBar.Visibility = ViewStates.Gone;
-
-			this.BasicServiceRequestClickObservable = BasicServiceRequestClickObservable ?? Observable.FromEventPattern(
-					handler => this.ServiceSubmitButton.Click += handler,
-					handler => this.ServiceSubmitButton.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.Select(x => Observable.FromAsync(async () =>
-				{
-					await SubmitServiceRequest();
-				}))
-				.Concat()
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe();
+			BindSubscriptions();
 		}
 
 		public async Task SubmitServiceRequest()
 		{
-			if (this.ServiceProgressBar.Visibility == ViewStates.Visible)
-				return;
-
 			string actionData = this.GetActionData();
 			if (string.IsNullOrEmpty(actionData))
 				return;
@@ -99,11 +82,13 @@ namespace Hotel.Droid.Activities
 			if (!(await ServicesProvider.Account.ValidReservation()))
 			{
 				ServiceRequestButtonStopLoading();
+				this.ServiceSubmitClickRegulator.Reset(nameof(ServiceSubmitButton_Click));
 				UIHelper.ShowAlert(this, GetString(Resource.String.NotLoggedInText));
 			}
 			else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
 			{
 				ServiceRequestButtonStopLoading();
+				this.ServiceSubmitClickRegulator.Reset(nameof(ServiceSubmitButton_Click));
 				UIHelper.ShowAlert(this, GetString(Resource.String.ExpiredReservation));
 			}
 			else
@@ -118,6 +103,7 @@ namespace Hotel.Droid.Activities
 					if (ServicesProvider.FirebaseClient.User == null)
 					{
 						ServiceRequestButtonStopLoading();
+						this.ServiceSubmitClickRegulator.Reset(nameof(ServiceSubmitButton_Click));
 						UIHelper.ShowAlert(this, GetString(Resource.String.general_error));
 					}
 					else
@@ -162,11 +148,14 @@ namespace Hotel.Droid.Activities
 				MainThread.BeginInvokeOnMainThread(() =>
 				{
 					ServiceRequestButtonStopLoading();
+					this.ServiceSubmitClickRegulator.Reset(nameof(ServiceSubmitButton_Click));
 					UIHelper.ShowAlert(this, this.GetString(Resource.String.general_error));
 				});
 
 				return;
 			}
+
+			this.BasicServiceRequestModel.Key = key;
 
 			//Send Notification Partner
 			var notificationTask = new PostBasicServiceRequestNotificationTask(Utils.GetServiceType(this.ServiceRequestCollectionName), key);
@@ -174,20 +163,16 @@ namespace Hotel.Droid.Activities
 
 			if (isRealTime)
 			{
-				CreateServiceRequestSubscription(key);
+				CreateServiceRequestSubscription();
 
 				//Subscribe to Firebase to listen for updates on the Service Request
 				//Any update comes push it to the local subject!
 				if (FirebaseBasicServiceRequestStatusChangeEventListener != null)
-				{
 					FirebaseBasicServiceRequestStatusDatabaseReference?.RemoveEventListener(FirebaseBasicServiceRequestStatusChangeEventListener);
-				}
-
-				FirebaseBasicServiceRequestStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReference(this.ServiceRequestCollectionName).Child(key).Child("Status");
-
-				FirebaseBasicServiceRequestStatusChangeEventListener = new FirebaseBasicServiceRequestStatusChangeListener(this, key);
-
-				FirebaseBasicServiceRequestStatusDatabaseReference.AddValueEventListener(FirebaseBasicServiceRequestStatusChangeEventListener);
+				
+				this.FirebaseBasicServiceRequestStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReference(this.ServiceRequestCollectionName).Child(key).Child("Status");
+				this.FirebaseBasicServiceRequestStatusChangeEventListener = new FirebaseBasicServiceRequestStatusChangeListener(this, key);
+				this.FirebaseBasicServiceRequestStatusDatabaseReference.AddValueEventListener(FirebaseBasicServiceRequestStatusChangeEventListener);
 			}
 			else
 			{
@@ -199,6 +184,7 @@ namespace Hotel.Droid.Activities
 					MainThread.BeginInvokeOnMainThread(() =>
 					{
 						ServiceRequestButtonStopLoading();
+						this.ServiceSubmitClickRegulator.Reset(nameof(ServiceSubmitButton_Click));
 						UIHelper.ShowAlert(this, message);
 					});
 				}
@@ -209,6 +195,7 @@ namespace Hotel.Droid.Activities
 					MainThread.BeginInvokeOnMainThread(() =>
 					{
 						ServiceRequestButtonStopLoading();
+						this.ServiceSubmitClickRegulator.Reset(nameof(ServiceSubmitButton_Click));
 						Android.App.AlertDialog alertDialog = UIHelper.GetAlert(this, Constants.HotelName, message);
 
 						AlertDialogListener alertDialogListener = new AlertDialogListener(alertDialog);
@@ -262,13 +249,12 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
-		private void CreateServiceRequestSubscription(string key)
+		private void CreateServiceRequestSubscription()
 		{
 			DisposeServiceRequestSubscriptions();
 
 			this.ServiceRequestSubject = new Subject<BasicServiceRequest>();
-			this.BasicServiceRequestModel.Key = key;
-
+			
 			Func<Exception, IObservable<BasicServiceRequest>> timeoutExceptionHandler = (ex) =>
 			{
 				if (ex is TimeoutException)
@@ -426,10 +412,26 @@ namespace Hotel.Droid.Activities
 			this.ServiceProgressBar.Visibility = ViewStates.Visible;
 		}
 
+		private void BindSubscriptions()
+		{
+			this.ServiceSubmitClickRegulator = new ClickRegulator();
+			this.ServiceSubmitButton.Click += ServiceSubmitButton_Click;
+		}
+
+		private async void ServiceSubmitButton_Click(object sender, EventArgs e)
+		{
+			if(this.ServiceSubmitClickRegulator.GetAndSet(nameof(ServiceSubmitButton_Click)))
+				return;
+
+			await SubmitServiceRequest();
+		}
+
 		private void DisposeSubscriptions()
 		{
-			this.BasicServiceRequestClickObservable?.Dispose();
-			this.BasicServiceRequestClickObservable = null;
+			this.ServiceSubmitClickRegulator?.Dispose();
+			this.ServiceSubmitClickRegulator = null;
+
+			this.ServiceSubmitButton.Click -= ServiceSubmitButton_Click;
 
 			this.FirebaseBasicServiceRequestPostTask?.Cancel(true);
 			this.FirebaseBasicServiceRequestPostTask = null;
@@ -525,6 +527,9 @@ namespace Hotel.Droid.Activities
 						bool success = await UpdateServiceStatusAsync(this.BasicServiceRequestModel.Key, this.ServiceRequestCollectionName, Enums.BasicServiceRequestsStatus.Keep);
 						if (success)
 						{
+							if(!UIHelper.IsActivityVisible(this))
+								return;
+
 							MainThread.BeginInvokeOnMainThread(() =>
 							{
 								//Show Snack Bar
@@ -560,7 +565,10 @@ namespace Hotel.Droid.Activities
 			else if (action == Enums.BasicServiceRequestsStatus.Declined)
 			{
 				//The stuff denied the request
+				this.ServiceProgressBar.Visibility = ViewStates.Gone;
 			}
+
+			this.ServiceSubmitClickRegulator.Reset(nameof(ServiceSubmitButton_Click));
 
 			this.BasicServiceRequestDialog?.Dismiss();
 			this.BasicServiceRequestDialog = null;
