@@ -268,6 +268,16 @@ namespace Api.Services.Information
 		{
 			List<InformationItem> informationItems = new List<InformationItem>();
 
+			var bus = new InformationItem
+			{
+				Title = "Public Bus",
+				Text = "",
+				MoreUrl = "https://mykonosbus.com/bus-timetables/#1555957001095-b4b0a91c-695a",
+				Type = "Transportation",
+				ImageName = "info_bus"
+			};
+			informationItems.Add(bus);
+
 			var iMove = new InformationItem
 			{
 				Title = "Sixt",
