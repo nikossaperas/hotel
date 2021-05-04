@@ -1,7 +1,4 @@
 ﻿using System;
-using System.Reactive.Concurrency;
-using System.Reactive.Linq;
-using System.Threading;
 using Android.App;
 using Android.Content.PM;
 using Android.OS;
@@ -28,9 +25,6 @@ namespace Hotel.Droid.Activities
 	public class MealRequestItemDetailsActivity : AbstractActivity
 	{
 		private MealMenuItemFlatModel mealMenuItemModel;
-		private IDisposable clickObservable;
-		private IDisposable removeQuantityObservable;
-		private IDisposable addQuantityObservable;
 		private AppCompatImageView itemDetailsImageView;
 		private TextView subTotalTextView;
 		private TextView totalTextView;
@@ -39,10 +33,11 @@ namespace Hotel.Droid.Activities
 		private TextView notAvailableTextView;
 		private AppCompatImageView removeQuantityButton;
 		private AppCompatImageView addQuantityButton;
-		private Button basketButton;
 		private TextInputEditText notesEditText;
 		private int quantity;
 		private AlertDialog dialog;
+		private Button addToBasketButton;
+		private ClickRegulator addToBasketClickRegulator;
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -80,18 +75,34 @@ namespace Hotel.Droid.Activities
 				return;
 
 			this.itemDetailsImageView = FindViewById<AppCompatImageView>(Resource.Id.meal_request_item_details_image_view_main);
+			this.titleTextView = FindViewById<TextView>(Resource.Id.meal_request_item_details_title_text_view);
+			this.descriptionTextView = FindViewById<TextView>(Resource.Id.meal_request_item_details_description_text_view);
+			this.subTotalTextView = FindViewById<TextView>(Resource.Id.meal_request_item_details_sub_total_text_view);
+			this.totalTextView = FindViewById<TextView>(Resource.Id.meal_request_item_details_total_text_view);
+			this.notesEditText = FindViewById<TextInputEditText>(Resource.Id.meal_request_item_details_notes_edit_text);
+			this.notAvailableTextView = FindViewById<TextView>(Resource.Id.meal_request_item_details_not_available_text_view);
+			this.removeQuantityButton = FindViewById<AppCompatImageView>(Resource.Id.meal_request_item_details_image_view_remove);
+			this.addQuantityButton = FindViewById<AppCompatImageView>(Resource.Id.meal_request_item_details_image_view_add);
+			this.addToBasketButton = FindViewById<Button>(Resource.Id.meal_request_item_details_add_to_basket_button);
+
+			if (this.titleTextView == null || this.descriptionTextView == null ||
+				this.subTotalTextView == null || this.totalTextView == null ||
+				this.notesEditText == null || this.notAvailableTextView == null ||
+				this.removeQuantityButton == null || this.addQuantityButton == null ||
+				this.addToBasketButton == null || this.itemDetailsImageView == null)
+				return;
 
 			int dimensionWidth = (new DisplayMetrics()).WidthPixels;
 			int dimensionHeight = DroidUtils.GetPixelsFromDP(this, 200);
 
-			_ = Task.Run(async () =>
+			Task.Run(async () =>
 			{
 				try
 				{
 					await ImageService.Instance
 						.LoadUrl(Urls.GetMealImageUrl(this.mealMenuItemModel.Image, dimensionWidth, dimensionHeight))
 						.Success(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.MealRequest.ToString(), this.mealMenuItemModel.Image); })
-						.Retry(3)
+						.Retry(Constants.ImageRetryAttempts)
 						.CacheKey(this.mealMenuItemModel.Image)
 						.FadeAnimation(true)
 						.IntoAsync(this.itemDetailsImageView);
@@ -101,23 +112,6 @@ namespace Hotel.Droid.Activities
 					Crashes.TrackError(ex);
 				}
 			});
-
-			this.titleTextView = FindViewById<TextView>(Resource.Id.meal_request_item_details_title_text_view);
-			this.descriptionTextView = FindViewById<TextView>(Resource.Id.meal_request_item_details_description_text_view);
-			this.subTotalTextView = FindViewById<TextView>(Resource.Id.meal_request_item_details_sub_total_text_view);
-			this.totalTextView = FindViewById<TextView>(Resource.Id.meal_request_item_details_total_text_view);
-			this.notesEditText = FindViewById<TextInputEditText>(Resource.Id.meal_request_item_details_notes_edit_text);
-			this.notAvailableTextView = FindViewById<TextView>(Resource.Id.meal_request_item_details_not_available_text_view);
-			this.removeQuantityButton = FindViewById<AppCompatImageView>(Resource.Id.meal_request_item_details_image_view_remove);
-			this.addQuantityButton = FindViewById<AppCompatImageView>(Resource.Id.meal_request_item_details_image_view_add);
-			this.basketButton = FindViewById<Button>(Resource.Id.meal_request_item_details_add_to_basket_button);
-
-			if (this.titleTextView == null || this.descriptionTextView == null ||
-				this.subTotalTextView == null || this.totalTextView == null ||
-				this.notesEditText == null || this.notAvailableTextView == null ||
-				this.removeQuantityButton == null || this.addQuantityButton == null ||
-				this.basketButton == null)
-				return;
 
 			this.titleTextView.Text = this.mealMenuItemModel.Title;
 			this.descriptionTextView.Text = this.mealMenuItemModel.LongDescription;
@@ -130,57 +124,49 @@ namespace Hotel.Droid.Activities
 			if (this.mealMenuItemModel.IsAvailable)
 			{
 				this.notAvailableTextView.Visibility = ViewStates.Gone;
-
-				removeQuantityObservable?.Dispose();
-				removeQuantityObservable = Observable.FromEventPattern(
-						handler => removeQuantityButton.Click += handler,
-						handler => removeQuantityButton.Click -= handler)
-					.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-					.SelectMany(x => x.Take(1))
-					.SubscribeOn(TaskPoolScheduler.Default)
-					.ObserveOn(SynchronizationContext.Current)
-					.Subscribe(onNext:
-						(obj) => { RemoveQuantity(); });
-
-				addQuantityObservable?.Dispose();
-				addQuantityObservable = Observable.FromEventPattern(
-						handler => addQuantityButton.Click += handler,
-						handler => addQuantityButton.Click -= handler)
-					.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-					.SelectMany(x => x.Take(1))
-					.SubscribeOn(TaskPoolScheduler.Default)
-					.ObserveOn(SynchronizationContext.Current)
-					.Subscribe(onNext:
-						(obj) => { AddQuantity(); });
-
-				clickObservable?.Dispose();
-				clickObservable = Observable.FromEventPattern(
-						handler => basketButton.Click += handler,
-						handler => basketButton.Click -= handler)
-					.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-					.SelectMany(x => x.Take(1))
-					.Select(x => Observable.FromAsync(async () =>
-					 {
-						 if (await IsVerifiedUser())
-						 {
-							 AddToBasket();
-							 Finish();
-						 }
-					 }))
-					.Concat()
-					.SubscribeOn(TaskPoolScheduler.Default)
-					.ObserveOn(SynchronizationContext.Current)
-					.Subscribe();
 			}
 			else
 			{
 				this.notAvailableTextView.Visibility = ViewStates.Visible;
-				this.basketButton.Enabled = false;
+				this.addToBasketButton.Enabled = false;
 			}
 
 			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
 			if (titleBarTextView != null)
 				titleBarTextView.Text = GetString(Resource.String.MealMenu);
+
+			BindSubscriptions();
+		}
+
+		private void RemoveQuantityButton_Click(object sender, EventArgs e)
+		{
+			if (!this.mealMenuItemModel.IsAvailable)
+				return;
+
+			RemoveQuantity();
+		}
+
+		private void AddQuantityButton_Click(object sender, EventArgs e)
+		{
+			if (!this.mealMenuItemModel.IsAvailable)
+				return;
+
+			AddQuantity();
+		}
+
+		private async void AddToBasketButton_Click(object sender, EventArgs e)
+		{
+			if (this.addToBasketClickRegulator.GetAndSet(nameof(AddToBasketButton_Click)))
+				return;
+
+			if (!this.mealMenuItemModel.IsAvailable)
+				return;
+
+			if (await IsVerifiedUser())
+			{
+				AddToBasket();
+				Finish();
+			}
 		}
 
 		private void RemoveQuantity()
@@ -221,7 +207,7 @@ namespace Hotel.Droid.Activities
 		{
 			if (!(await ServicesProvider.Account.ValidReservation()))
 			{
-				if (this.dialog != null && this.dialog.IsShowing){}
+				if (this.dialog != null && this.dialog.IsShowing) { }
 				else
 				{
 					this.dialog?.Dismiss();
@@ -235,7 +221,7 @@ namespace Hotel.Droid.Activities
 			}
 			else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
 			{
-				if (this.dialog != null && this.dialog.IsShowing){}
+				if (this.dialog != null && this.dialog.IsShowing) { }
 				else
 				{
 					this.dialog?.Dismiss();
@@ -263,7 +249,7 @@ namespace Hotel.Droid.Activities
 						{
 							if (ServicesProvider.FirebaseClient.User == null)
 							{
-								if (this.dialog != null && this.dialog.IsShowing){}
+								if (this.dialog != null && this.dialog.IsShowing) { }
 								else
 								{
 									this.dialog?.Dismiss();
@@ -310,18 +296,23 @@ namespace Hotel.Droid.Activities
 
 		private void DisposeSubscriptions()
 		{
-			clickObservable?.Dispose();
-			removeQuantityObservable?.Dispose();
-			addQuantityObservable?.Dispose();
+			removeQuantityButton.Click -= RemoveQuantityButton_Click;
+			addToBasketButton.Click -= AddToBasketButton_Click;
+			addQuantityButton.Click -= AddQuantityButton_Click;
+
+			this.addToBasketClickRegulator?.Dispose();
+			this.addToBasketClickRegulator = null;
+
 			this.itemDetailsImageView?.SetImageDrawable(null);
-			try
-			{
-				ImageService.Instance.CancelWorkForView(this.itemDetailsImageView);
-			}
-			catch (Exception ex)
-			{
-				Crashes.TrackError(ex);
-			}
+		}
+
+		private void BindSubscriptions()
+		{
+			removeQuantityButton.Click += RemoveQuantityButton_Click;
+			addQuantityButton.Click += AddQuantityButton_Click;
+			addToBasketButton.Click += AddToBasketButton_Click;
+
+			this.addToBasketClickRegulator = new ClickRegulator();
 		}
 
 		protected override void OnStop()
