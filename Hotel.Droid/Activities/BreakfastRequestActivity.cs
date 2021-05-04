@@ -7,8 +7,6 @@ using Android.Widget;
 using Firebase.Database;
 using Android.Content;
 using System.Reactive.Linq;
-using System.Reactive.Concurrency;
-using System.Threading;
 using Android.App;
 using Android.Content.PM;
 using AndroidX.ConstraintLayout.Widget;
@@ -17,10 +15,10 @@ using Framework.Models;
 using Google.Android.Material.FloatingActionButton;
 using Hotel.Droid.Adapters;
 using Hotel.Droid.Helpers;
-using Framework.Common;
 using Hotel.Droid.Services;
 using Hotel.Droid.Interfaces;
 using Hotel.Droid.Listeners;
+using Framework.Helpers;
 
 namespace Hotel.Droid.Activities
 {
@@ -32,8 +30,8 @@ namespace Hotel.Droid.Activities
 		private ProgressBar progressBar;
 		private Query firebaseBreakfastVersionQuery;
 		private IValueEventListener firebaseBreakfastVersionChildEventListener;
-		private IDisposable clickBasketObservable;
 		private FloatingActionButton goToBasketButton;
+		private ClickRegulator goToBasketClickRegulator;
 		private GetBreakfastMenuTask getMenuTask;
 		private ConstraintLayout goToBasketButtonWrapper;
 		private TextView goToBasketBadgeTextView;
@@ -145,19 +143,8 @@ namespace Hotel.Droid.Activities
 
 		private void BindSubscriptions()
 		{
-			this.clickBasketObservable?.Dispose();
-			this.clickBasketObservable = Observable.FromEventPattern(
-					handler => this.goToBasketButton.Click += handler,
-					handler => this.goToBasketButton.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					Intent breakfastRequestItemDetailsActivity = new Intent(this, typeof(BreakfastRequestBasketActivity));
-					this.StartActivity(breakfastRequestItemDetailsActivity);
-				});
+			this.goToBasketClickRegulator = new ClickRegulator();
+			this.goToBasketButton.Click += GoToBasketButton_Click;
 
 			if (firebaseBreakfastVersionChildEventListener != null)
 				firebaseBreakfastVersionQuery?.RemoveEventListener(firebaseBreakfastVersionChildEventListener);
@@ -167,6 +154,15 @@ namespace Hotel.Droid.Activities
 
 			firebaseBreakfastVersionChildEventListener = new BreakfastMenuVersionListener(this);
 			firebaseBreakfastVersionQuery.AddValueEventListener(firebaseBreakfastVersionChildEventListener);
+		}
+
+		private void GoToBasketButton_Click(object sender, EventArgs e)
+		{
+			if(this.goToBasketClickRegulator.GetAndSet(nameof(GoToBasketButton_Click)))
+				return;
+
+			Intent breakfastRequestItemDetailsActivity = new Intent(this, typeof(BreakfastRequestBasketActivity));
+			this.StartActivity(breakfastRequestItemDetailsActivity);
 		}
 
 		public void HandleBreakfastMenuVersion(string version)
@@ -252,13 +248,15 @@ namespace Hotel.Droid.Activities
 		public void DisposeSubscriptions()
 		{
 			if (firebaseBreakfastVersionChildEventListener != null)
-			{
 				firebaseBreakfastVersionQuery?.RemoveEventListener(firebaseBreakfastVersionChildEventListener);
-			}
+			
 			firebaseBreakfastVersionChildEventListener = null;
 			firebaseBreakfastVersionQuery = null;
 
-			this.clickBasketObservable?.Dispose();
+			this.goToBasketClickRegulator?.Dispose();
+			this.goToBasketClickRegulator = null;
+			this.goToBasketButton.Click -= GoToBasketButton_Click;
+
 			this.breakfastRequestCategoriesRecycler?.GetAdapter()?.Dispose();
 			this.breakfastRequestCategoriesRecycler?.SetAdapter(null);
 

@@ -26,6 +26,7 @@ using Hotel.Droid.Listeners;
 using Google.Android.Material.Snackbar;
 using Android.Views.InputMethods;
 using System.Threading.Tasks;
+using Framework.Helpers;
 
 namespace Hotel.Droid.Activities
 {
@@ -37,9 +38,9 @@ namespace Hotel.Droid.Activities
 		private ConstraintLayout BasketConstraintLayout { get; set; }
 		private TextView BasketCountBadge { get; set; }
 		private FloatingActionButton GoToBasketButton { get; set; }
+		private ClickRegulator GoToBasketClickRegulator { get; set; }
 		private string CategoryId { get; set; }
 		private IDisposable BasketSubscription { get; set; }
-		private IDisposable ClickBasketObservable { get; set; }
 		private IValueEventListener FirebaseBreakfastVersionChildEventListener { get; set; }
 		private Query FirebaseBreakfastVersionQuery { get; set; }
 		private GetBreakfastMenuTask GetMenuTask { get; set; }
@@ -108,13 +109,12 @@ namespace Hotel.Droid.Activities
 						   UIHelper.GetTransparentColor(),  UIHelper.GetTransparentColor()
 				});
 
-			UpdateBasketButton();
-
-			BindSubscriptions();
-
 			//Hide the keyboard
 			InputMethodManager imm = (InputMethodManager)(this).GetSystemService(Context.InputMethodService);
 			imm?.HideSoftInputFromWindow(this.ParentView.WindowToken, HideSoftInputFlags.None);
+
+			UpdateBasketButton();
+			BindSubscriptions();
 		}
 
 		protected override void OnSaveInstanceState(Bundle outState)
@@ -127,7 +127,10 @@ namespace Hotel.Droid.Activities
 
 		private void BindSubscriptions()
 		{
-			////Create Basket subscription
+			this.GoToBasketClickRegulator = new ClickRegulator();
+			this.GoToBasketButton.Click += GoToBasketButton_Click;
+
+			//Create Basket subscription
 			this.BasketSubscription?.Dispose();
 			this.BasketSubscription = ServicesProvider.BreakfastRequestBasket.GetObservable().
 			 SubscribeOn(TaskPoolScheduler.Default)
@@ -141,21 +144,6 @@ namespace Hotel.Droid.Activities
 					 });
 				 });
 
-			//Create Basket button click subscription
-			this.ClickBasketObservable?.Dispose();
-			this.ClickBasketObservable = Observable.FromEventPattern(
-					handler => this.GoToBasketButton.Click += handler,
-					handler => this.GoToBasketButton.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					Intent mealRequestItemDetailsActivity = new Intent(this, typeof(BreakfastRequestBasketActivity));
-					this.StartActivity(mealRequestItemDetailsActivity);
-				});
-
 			//Create Breakfast Menu Firebase Listener
 			if (this.FirebaseBreakfastVersionChildEventListener != null)
 				this.FirebaseBreakfastVersionQuery?.RemoveEventListener(this.FirebaseBreakfastVersionChildEventListener);
@@ -165,6 +153,15 @@ namespace Hotel.Droid.Activities
 
 			this.FirebaseBreakfastVersionChildEventListener = new BreakfastMenuVersionListener(this);
 			this.FirebaseBreakfastVersionQuery.AddValueEventListener(this.FirebaseBreakfastVersionChildEventListener);
+		}
+
+		private void GoToBasketButton_Click(object sender, EventArgs e)
+		{
+			if(this.GoToBasketClickRegulator.GetAndSet(nameof(GoToBasketButton_Click)))
+				return;
+
+			Intent mealRequestItemDetailsActivity = new Intent(this, typeof(BreakfastRequestBasketActivity));
+			this.StartActivity(mealRequestItemDetailsActivity);
 		}
 
 		public void UpdateBasketButton()
@@ -185,12 +182,17 @@ namespace Hotel.Droid.Activities
 
 		public void DisposeSubscriptions()
 		{
+			this.GoToBasketClickRegulator?.Dispose();
+			this.GoToBasketClickRegulator = null;
+
+			this.GoToBasketButton.Click -= GoToBasketButton_Click;
+
 			this.GetMenuTask?.Cancel(true);
 			this.GetMenuTask = null;
 			this.BreakfastRequestCategoryItemsRecycler?.GetAdapter()?.Dispose();
 			this.BreakfastRequestCategoryItemsRecycler?.SetAdapter(null);
 			this.BasketSubscription?.Dispose();
-			this.ClickBasketObservable?.Dispose();
+
 			this.BreakfastRequestItemBottomSheetDialogFragment?.Dismiss();
 		}
 
@@ -239,7 +241,6 @@ namespace Hotel.Droid.Activities
 				UIHelper.ShowSnackBar(this, this.GetString(Resource.String.CategoryItemNotAvailiable), Snackbar.LengthLong, this.ParentView);
 			}
 		}
-
 		private async Task<bool> IsVerifiedUser()
 		{
 			if (!(await ServicesProvider.Account.ValidReservation()))
@@ -314,7 +315,6 @@ namespace Hotel.Droid.Activities
 				return result;
 			}
 		}
-
 		public void HandleBreakfastMenuVersion(string newVersion)
 		{
 			if (!UIHelper.IsActivityVisible(this))
@@ -329,7 +329,6 @@ namespace Hotel.Droid.Activities
 				this.GetMenuTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 			}
 		}
-
 		public void HandleBreakfstMenuModel(BreakfastMenu menu, string message)
 		{
 			if (!UIHelper.IsActivityVisible(this))
