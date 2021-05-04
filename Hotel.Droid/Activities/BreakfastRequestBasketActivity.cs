@@ -13,7 +13,6 @@ using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using System.Threading;
 using Framework.Common;
-using Java.Util.Concurrent.Atomic;
 using Hotel.Droid.Adapters;
 using Xamarin.Essentials;
 using Firebase.Database;
@@ -38,14 +37,13 @@ namespace Hotel.Droid.Activities
 	[Activity(WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class BreakfastRequestBasketActivity : AbstractActivity, IBreakfastActivity
 	{
-		private IDisposable ClickObservable { get; set; }
 		private RecyclerView BreakfastItemsRecycler { get; set; }
 		private ProgressBar BreakfastSubmitProgressBar { get; set; }
 		private TextInputEditText NotesEditText { get; set; }
 		private BreakfastRequest BreakfastRequest { get; set; }
 		private Button BreakfastSubmitButton { get; set; }
 		private GetBreakfastMenuTask GetMenuTask { get; set; }
-		private AtomicBoolean SubmitBreakfastInProgress { get; set; }
+		private ClickRegulator SubmitBreakfastRequestClickRegulator { get; set; }
 		private ProgressBar BreakfastMenuProgressBar { get; set; }
 		private IDisposable BasketSubscription { get; set; }
 		private DatabaseReference FirebaseBreakfastRequestStatusDatabaseReference { get; set; }
@@ -86,8 +84,6 @@ namespace Hotel.Droid.Activities
 			if (titleBarTextView != null)
 				titleBarTextView.Text = GetString(Resource.String.BreakfastRequest);
 
-			this.SubmitBreakfastInProgress = new AtomicBoolean(false);
-
 			this.ParentView = this.FindViewById<RelativeLayout>(Resource.Id.breakfast_request_basket_relative_layout);
 
 			this.BreakfastItemsRecycler = this.FindViewById<RecyclerView>(Resource.Id.breakfast_request_basket_recyclerView);
@@ -122,6 +118,9 @@ namespace Hotel.Droid.Activities
 
 		private void BindSubscriptions()
 		{
+			this.SubmitBreakfastRequestClickRegulator = new ClickRegulator();
+			this.BreakfastSubmitButton.Click += BreakfastSubmitButton_Click;
+
 			this.BasketSubscription?.Dispose();
 			this.BasketSubscription = ServicesProvider.BreakfastRequestBasket.GetObservable().
 			 SubscribeOn(TaskPoolScheduler.Default)
@@ -134,19 +133,14 @@ namespace Hotel.Droid.Activities
 						 UpdateBasketView();
 					 });
 				 });
+		}
 
-			this.ClickObservable?.Dispose();
-			this.ClickObservable = Observable.FromEventPattern(
-					handler => this.BreakfastSubmitButton.Click += handler,
-					handler => this.BreakfastSubmitButton.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					SubmitBreakfastRequest();
-				});
+		private void BreakfastSubmitButton_Click(object sender, EventArgs e)
+		{
+			if (this.SubmitBreakfastRequestClickRegulator.GetAndSet(nameof(BreakfastSubmitButton_Click)))
+				return;
+
+			SubmitBreakfastRequest();
 		}
 
 		private void UpdateBasketView()
@@ -216,11 +210,6 @@ namespace Hotel.Droid.Activities
 
 		private void SubmitBreakfastRequest()
 		{
-			if (this.SubmitBreakfastInProgress.GetAndSet(true))
-			{
-				return;
-			}
-
 			MainThread.BeginInvokeOnMainThread(() =>
 			{
 				BreakfastSubmitRequestButtonStartLoading();
@@ -271,15 +260,15 @@ namespace Hotel.Droid.Activities
 							if (isRealTimeResultResponse.IsSuccessStatusCode)
 							{
 								hotelConfigurationJsonString = await isRealTimeResultResponse.Content.ReadAsStringAsync();
-								ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(),hotelConfigurationJsonString,TimeSpan.MaxValue);
+								ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(), hotelConfigurationJsonString, TimeSpan.MaxValue);
 							}
 						}
 
 						if (!string.IsNullOrEmpty(hotelConfigurationJsonString))
 						{
 							HotelConfiguration servicesConfiguration = JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationJsonString);
-							servicesConfiguration.ServicesConfiguration.TryGetValue(Enums.RoomServices.Breakfast.ToString(),out bool isRelaTimeValue);
-						    isRealTime = isRelaTimeValue;
+							servicesConfiguration.ServicesConfiguration.TryGetValue(Enums.RoomServices.Breakfast.ToString(), out bool isRelaTimeValue);
+							isRealTime = isRelaTimeValue;
 						}
 					}
 				}
@@ -298,10 +287,10 @@ namespace Hotel.Droid.Activities
 			{
 				MainThread.BeginInvokeOnMainThread(() =>
 				{
-						BreakfastSubmitRequestButtonStopLoading();
-						UIHelper.ShowSnackBar(this, this.GetString(Resource.String.general_error_message), Snackbar.LengthShort);
-						this.BreakfastRequestNoPartnerResponseElapsedTime = default(int);
-						this.SubmitBreakfastInProgress.Set(false);
+					BreakfastSubmitRequestButtonStopLoading();
+					UIHelper.ShowSnackBar(this, this.GetString(Resource.String.general_error_message), Snackbar.LengthShort);
+					this.BreakfastRequestNoPartnerResponseElapsedTime = default(int);
+					this.SubmitBreakfastRequestClickRegulator.Reset(nameof(BreakfastSubmitButton_Click));
 				});
 			}
 			else
@@ -348,7 +337,7 @@ namespace Hotel.Droid.Activities
 							MainThread.BeginInvokeOnMainThread(() =>
 							{
 								BreakfastSubmitRequestButtonStopLoading();
-								Android.App.AlertDialog alertDialog = UIHelper.GetAlert(this, Constants.HotelName, message);
+								AlertDialog alertDialog = UIHelper.GetAlert(this, Constants.HotelName, message);
 
 								AlertDialogListener alertDialogListener = new AlertDialogListener(alertDialog);
 								alertDialogListener.SetAfterDismissAction(() =>
@@ -367,9 +356,11 @@ namespace Hotel.Droid.Activities
 				{
 					if (refreshMenu)
 					{
-						InitFlow();
+						DisposeSubscriptions();
+						Init();
 
 						BreakfastSubmitRequestButtonStopLoading();
+						this.SubmitBreakfastRequestClickRegulator.Reset(nameof(BreakfastSubmitButton_Click));
 
 						UIHelper.ShowSnackBar(this, this.GetString(Resource.String.BreakfastSubmitReviewBasket), Snackbar.LengthShort);
 					}
@@ -596,6 +587,7 @@ namespace Hotel.Droid.Activities
 			BreakfastRequest serviceModel = BreakfastRequestModelFactory.FromStatusAndKey(status, key);
 
 			this.BreakfastRequest.Status = serviceModel.Status;
+			this.BreakfastRequest.Key = serviceModel.Key;
 
 			if (this.BreakfastRequest.Status == Enums.BasicServiceRequestsStatus.Received || this.BreakfastRequest.Status == Enums.BasicServiceRequestsStatus.SystemCanceled)
 			{
@@ -630,6 +622,9 @@ namespace Hotel.Droid.Activities
 						bool success = await UpdateServiceStatusAsync(this.BreakfastRequest.Key, Utils.GetCollectionName(Enums.RoomServices.Breakfast), Enums.BasicServiceRequestsStatus.Keep);
 						if (success)
 						{
+							if (!UIHelper.IsActivityVisible(this))
+								return;
+
 							MainThread.BeginInvokeOnMainThread(() =>
 							{
 								//Show Snack Bar
@@ -665,7 +660,10 @@ namespace Hotel.Droid.Activities
 			else if (action == Enums.BasicServiceRequestsStatus.Declined)
 			{
 				//The stuff denied the request
+				BreakfastSubmitRequestButtonStopLoading();
 			}
+
+			this.SubmitBreakfastRequestClickRegulator.Reset(nameof(BreakfastSubmitButton_Click));
 
 			this.BreakfastRequestDialog?.Dismiss();
 			this.BreakfastRequestDialog = null;
@@ -756,10 +754,10 @@ namespace Hotel.Droid.Activities
 
 		public void DisposeSubscriptions()
 		{
+			this.BreakfastSubmitButton.Click -= BreakfastSubmitButton_Click;
+
 			this.GetMenuTask?.Cancel(true);
 			this.GetMenuTask = null;
-			this.ClickObservable?.Dispose();
-			this.ClickObservable = null;
 
 			this.BreakfastItemsRecycler?.GetAdapter()?.Dispose();
 			this.BreakfastItemsRecycler?.SetAdapter(null);
