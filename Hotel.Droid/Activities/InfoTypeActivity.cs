@@ -91,26 +91,12 @@ namespace Hotel.Droid.Activities
 			this.InfosItemsRecycler.ClearOnScrollListeners();
 			this.InfosItemsRecycler.AddOnScrollListener(new InfosItemsScrollListener());
 
-			InfoItemsAdapter infoItemsAdapter = this.InfosItemsRecycler.GetAdapter() as InfoItemsAdapter;
-			if (infoItemsAdapter == null)
-			{
-				this.progressBar.Visibility = ViewStates.Visible;
-				this.InfosItemsRecycler.Visibility = ViewStates.Gone;
-				this.txtMessage.Visibility = ViewStates.Gone;
-
-				this.getInfosByTypeTask = new GetInfosByTypeTask(this, this.infoOptionType);
-				this.getInfosByTypeTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
-			}
-			else
-			{
-				this.progressBar.Visibility = ViewStates.Gone;
-				this.InfosItemsRecycler.Visibility = ViewStates.Visible;
-				this.txtMessage.Visibility = ViewStates.Gone;
-			}
-
 			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
 			if (titleBarTextView != null)
 				titleBarTextView.TextFormatted = UIHelper.GetSpannableWithFontForString(this, infoOptionType);
+		
+			BindSubscriptions();
+			InitFlow();
 		}
 
 		public void HandleModel(List<InformationItem> infos, string message)
@@ -144,6 +130,31 @@ namespace Hotel.Droid.Activities
 			existingExtras.PutString("InfoOption", infoOptionType);
 			this.Intent?.PutExtras(existingExtras);
 			base.OnSaveInstanceState(outState);
+		}
+
+		private void InitFlow()
+		{
+			InfoItemsAdapter infoItemsAdapter = this.InfosItemsRecycler.GetAdapter() as InfoItemsAdapter;
+			if (infoItemsAdapter == null)
+			{
+				this.progressBar.Visibility = ViewStates.Visible;
+				this.InfosItemsRecycler.Visibility = ViewStates.Gone;
+				this.txtMessage.Visibility = ViewStates.Gone;
+
+				this.getInfosByTypeTask = new GetInfosByTypeTask(this, this.infoOptionType);
+				this.getInfosByTypeTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+			}
+			else
+			{
+				this.progressBar.Visibility = ViewStates.Gone;
+				this.InfosItemsRecycler.Visibility = ViewStates.Visible;
+				this.txtMessage.Visibility = ViewStates.Gone;
+			}
+		}
+
+		private void BindSubscriptions()
+		{
+
 		}
 
 		private void DisposeSubscriptions()
