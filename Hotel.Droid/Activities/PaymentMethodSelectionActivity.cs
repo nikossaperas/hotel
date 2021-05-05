@@ -5,9 +5,7 @@ using Android.Widget;
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
-using System.Reactive.Concurrency;
 using System.Reactive.Linq;
-using System.Threading;
 using System.Threading.Tasks;
 using Android.Content;
 using Framework.Common;
@@ -29,8 +27,6 @@ namespace Hotel.Droid.Activities
 	[Activity(WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class PaymentMethodSelectionActivity : AbstractActivity
 	{
-		private IDisposable ChargeTheRoomClickObservable { get; set; }
-		private IDisposable CreditCardClickObservable { get; set; }
 		private Button ChargeTheRoomButton { get; set; }
 		private Button CreditCardButton { get; set; }
 		private ProgressBar ChargeTheRoomProgressBar { get; set; }
@@ -38,8 +34,8 @@ namespace Hotel.Droid.Activities
 		private string RequestType { get; set; }
 		private Query firebaseGetItemQuery;
 		private IValueEventListener firebaseGetItemEventListener;
-		private Snackbar messageSnackBar;
 		private bool scheduled;
+
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
 			base.OnCreate(savedInstanceState);
@@ -87,87 +83,76 @@ namespace Hotel.Droid.Activities
 			this.ChargeTheRoomButton.Enabled = false;
 			this.ChargeTheRoomProgressBar.Visibility = ViewStates.Gone;
 
-			this.ChargeTheRoomClickObservable?.Dispose();
-			this.ChargeTheRoomClickObservable = Observable.FromEventPattern(
-					handler => this.ChargeTheRoomButton.Click += handler,
-					handler => this.ChargeTheRoomButton.Click -= handler)
-					.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-					.SelectMany(x => x.Take(1))
-					.Select(x => Observable.FromAsync(async () =>
-					{
-						this.CreditCardButton.Enabled = false;
-						this.ChargeTheRoomButton.Enabled = false;
-						this.ChargeTheRoomProgressBar.Visibility = ViewStates.Visible;
-
-						bool successfullyChargedTheRoom = await ChargeTheRoom(this.RequestType, this.RequestKey);
-
-						if (successfullyChargedTheRoom)
-						{	
-							this.CreditCardButton.Enabled = false;
-							this.ChargeTheRoomButton.Enabled = false;
-							this.ChargeTheRoomProgressBar.Visibility = ViewStates.Gone;
-
-							string message = null;
-
-							if (this.RequestType == Enums.PaymentType.TransferRequest)
-							{
-								message = this.scheduled ? GetString(Resource.String.TransferRequestClientWillBeNotified) : GetString(Resource.String.TransferRequestDriverWillStart);
-							}
-							else if (this.RequestType == Enums.PaymentType.MealRequest)
-							{
-								message = GetString(Resource.String.MealRequestPayed);
-							}
-
-							if (!string.IsNullOrEmpty(message))
-							{
-								this.messageSnackBar = UIHelper.GetSnackBar(this.ParentView, message, Snackbar.LengthIndefinite);
-								this.messageSnackBar.SetAction(GetString(Resource.String.OK), new MessageDialogListener(this, paymentFailed: false));
-								this.messageSnackBar.SetActionTextColor(Color.White);
-								this.messageSnackBar.Show();
-							}
-						}
-						else
-						{
-							this.CreditCardButton.Enabled = true;
-							this.ChargeTheRoomButton.Enabled = true;
-							this.ChargeTheRoomProgressBar.Visibility = ViewStates.Gone;
-							this.messageSnackBar = UIHelper.GetSnackBar(this.ParentView, GetString(Resource.String.general_error), Snackbar.LengthShort);
-							this.messageSnackBar.Show();
-						}
-					}))
-					.Concat()
-					.SubscribeOn(TaskPoolScheduler.Default)
-					.ObserveOn(SynchronizationContext.Current)
-					.Subscribe();
-
-			this.CreditCardClickObservable?.Dispose();
-			this.CreditCardClickObservable = Observable.FromEventPattern(
-					handler => this.CreditCardButton.Click += handler,
-					handler => this.CreditCardButton.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					this.CreditCardButton.Enabled = false;
-					this.ChargeTheRoomButton.Enabled = false;
-					this.ChargeTheRoomProgressBar.Visibility = ViewStates.Gone;
-
-					//GoToStripePaymentActivity
-					Intent paymentActivityIntent = new Intent(Application.Context, typeof(StripePaymentActivity));
-					paymentActivityIntent.PutExtra("RequestKey", this.RequestKey);
-					paymentActivityIntent.PutExtra("RequestType", this.RequestType);
-
-					StartActivity(paymentActivityIntent);
-
-					Finish();
-				});
-
-			InitPaymentMethodSelectionFlow();
+			BindSubscriptions();
+			InitFlow();
 		}
 
-		private void InitPaymentMethodSelectionFlow()
+		private void BindSubscriptions()
+		{
+			this.ChargeTheRoomButton.Click += ChargeTheRoomButton_Click;
+			this.CreditCardButton.Click += CreditCardButton_Click;
+		}
+
+		private async void ChargeTheRoomButton_Click(object sender, EventArgs e)
+		{
+			this.CreditCardButton.Enabled = false;
+			this.ChargeTheRoomButton.Enabled = false;
+			this.ChargeTheRoomProgressBar.Visibility = ViewStates.Visible;
+
+			bool successfullyChargedTheRoom = await ChargeTheRoom(this.RequestType, this.RequestKey);
+
+			if (successfullyChargedTheRoom)
+			{
+				this.CreditCardButton.Enabled = false;
+				this.ChargeTheRoomButton.Enabled = false;
+				this.ChargeTheRoomProgressBar.Visibility = ViewStates.Gone;
+
+				string message = null;
+
+				if (this.RequestType == Enums.PaymentType.TransferRequest)
+				{
+					message = this.scheduled ? GetString(Resource.String.TransferRequestClientWillBeNotified) : GetString(Resource.String.TransferRequestDriverWillStart);
+				}
+				else if (this.RequestType == Enums.PaymentType.MealRequest)
+				{
+					message = GetString(Resource.String.MealRequestPayed);
+				}
+
+				if (!string.IsNullOrEmpty(message))
+				{
+					Snackbar messageSnackBar = UIHelper.GetSnackBar(this.ParentView, message, Snackbar.LengthIndefinite);
+					messageSnackBar.SetAction(GetString(Resource.String.OK), new MessageDialogListener(this, paymentFailed: false));
+					messageSnackBar.SetActionTextColor(Color.White);
+					messageSnackBar.Show();
+				}
+			}
+			else
+			{
+				this.CreditCardButton.Enabled = true;
+				this.ChargeTheRoomButton.Enabled = true;
+				this.ChargeTheRoomProgressBar.Visibility = ViewStates.Gone;
+				Snackbar messageSnackBar = UIHelper.GetSnackBar(this.ParentView, GetString(Resource.String.general_error), Snackbar.LengthShort);
+				messageSnackBar.Show();
+			}
+		}
+
+		private void CreditCardButton_Click(object sender, EventArgs e)
+		{
+			this.CreditCardButton.Enabled = false;
+			this.ChargeTheRoomButton.Enabled = false;
+			this.ChargeTheRoomProgressBar.Visibility = ViewStates.Gone;
+
+			//GoToStripePaymentActivity
+			Intent paymentActivityIntent = new Intent(Application.Context, typeof(StripePaymentActivity));
+			paymentActivityIntent.PutExtra("RequestKey", this.RequestKey);
+			paymentActivityIntent.PutExtra("RequestType", this.RequestType);
+
+			StartActivity(paymentActivityIntent);
+
+			Finish();
+		}
+
+		private void InitFlow()
 		{
 			GetRequestFromFirebase();
 		}
@@ -214,10 +199,10 @@ namespace Hotel.Droid.Activities
 				this.ChargeTheRoomButton.Enabled = false;
 				this.ChargeTheRoomProgressBar.Visibility = ViewStates.Gone;
 
-				this.messageSnackBar = UIHelper.GetSnackBar(this.ParentView, "Request Charged", Snackbar.LengthIndefinite);
-				this.messageSnackBar.SetAction(GetString(Resource.String.OK), new MessageDialogListener(this, paymentFailed: false));
-				this.messageSnackBar.SetActionTextColor(Color.White);
-				this.messageSnackBar.Show();
+				Snackbar messageSnackBar = UIHelper.GetSnackBar(this.ParentView, "Request Charged", Snackbar.LengthIndefinite);
+				messageSnackBar.SetAction(GetString(Resource.String.OK), new MessageDialogListener(this, paymentFailed: false));
+				messageSnackBar.SetActionTextColor(Color.White);
+				messageSnackBar.Show();
 			}
 			else
 			{
@@ -235,9 +220,9 @@ namespace Hotel.Droid.Activities
 				this.ChargeTheRoomButton.Enabled = false;
 				this.ChargeTheRoomProgressBar.Visibility = ViewStates.Gone;
 
-				this.messageSnackBar = UIHelper.GetSnackBar(this.ParentView, "Request Charged", Snackbar.LengthLong);
-				this.messageSnackBar.SetActionTextColor(Color.White);
-				this.messageSnackBar.Show();
+				Snackbar messageSnackBar = UIHelper.GetSnackBar(this.ParentView, "Request Charged", Snackbar.LengthLong);
+				messageSnackBar.SetActionTextColor(Color.White);
+				messageSnackBar.Show();
 			}
 			else
 			{
@@ -315,8 +300,8 @@ namespace Hotel.Droid.Activities
 
 		public void DisposeSubscriptions()
 		{
-			this.ChargeTheRoomClickObservable?.Dispose();
-			this.CreditCardClickObservable?.Dispose();
+			this.CreditCardButton.Click -= CreditCardButton_Click;
+			this.ChargeTheRoomButton.Click -= ChargeTheRoomButton_Click;
 		}
 
 		protected override void OnStop()
