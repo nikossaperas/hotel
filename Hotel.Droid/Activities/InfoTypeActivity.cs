@@ -27,7 +27,6 @@ namespace Hotel.Droid.Activities
 		private RecyclerView InfosItemsRecycler;
 		private TextView txtMessage;
 		private ProgressBar progressBar;
-		private MarginItemDecoration itemDecoration;
 
 		private string infoOptionType;
 
@@ -78,23 +77,23 @@ namespace Hotel.Droid.Activities
 			if (this.InfosItemsRecycler == null || this.progressBar == null || this.txtMessage == null)
 				return;
 
-			this.InfosItemsRecycler.SetLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.Vertical, false));
+			if (this.InfosItemsRecycler.GetLayoutManager() == null)
+				this.InfosItemsRecycler.SetLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.Vertical, false));
 
-			if (this.itemDecoration != null)
-				this.InfosItemsRecycler.RemoveItemDecoration(this.itemDecoration);
+			if (this.InfosItemsRecycler.ItemDecorationCount == 0)
+			{
+				int recyclerItemSpace = (int)(Resources?.GetDimension(Resource.Dimension.recycler_items_space) ?? default(int));
+				var itemDecoration = new MarginItemDecoration(recyclerItemSpace);
+				this.InfosItemsRecycler.AddItemDecoration(itemDecoration);
+			}
 
-			int recyclerItemSpace = (int)(Resources?.GetDimension(Resource.Dimension.recycler_items_space) ?? default(int));
-			this.itemDecoration = new MarginItemDecoration(recyclerItemSpace);
-			this.InfosItemsRecycler.AddItemDecoration(itemDecoration);
-
-			this.InfosItemsRecycler.AddItemDecoration(this.itemDecoration);
 			this.InfosItemsRecycler.ClearOnScrollListeners();
 			this.InfosItemsRecycler.AddOnScrollListener(new InfosItemsScrollListener());
 
 			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
 			if (titleBarTextView != null)
 				titleBarTextView.TextFormatted = UIHelper.GetSpannableWithFontForString(this, infoOptionType);
-		
+
 			BindSubscriptions();
 			InitFlow();
 		}
@@ -160,11 +159,10 @@ namespace Hotel.Droid.Activities
 		private void DisposeSubscriptions()
 		{
 			this.getInfosByTypeTask?.Cancel(true);
-			this.InfosItemsRecycler?.SetLayoutManager(null);
 
 			this.InfosItemsRecycler?.GetAdapter()?.Dispose();
 			this.InfosItemsRecycler?.SetAdapter(null);
-			
+
 			this.InfosItemsRecycler?.ClearOnScrollListeners();
 		}
 
@@ -192,7 +190,7 @@ namespace Hotel.Droid.Activities
 				HotelHttpClient httpClient = null;
 				try
 				{
-					string infoItemsJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.InformationItems.ToString()+InfoOptionType);
+					string infoItemsJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.InformationItems.ToString() + InfoOptionType);
 					if (!string.IsNullOrEmpty(infoItemsJsonString))
 					{
 						this.Infos = Newtonsoft.Json.JsonConvert.DeserializeObject<List<InformationItem>>(infoItemsJsonString);
@@ -200,14 +198,14 @@ namespace Hotel.Droid.Activities
 					}
 
 					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-					
+
 					Func<Task> GetModels = async () =>
 					{
 						HttpResponseMessage resultsresponse = await httpClient.GetAsync(Urls.GetInfosUrl(this.InfoOptionType));
-						string InfosJsonString  = resultsresponse.Content.ReadAsStringAsync().Result;
+						string InfosJsonString = resultsresponse.Content.ReadAsStringAsync().Result;
 
 						if (!string.IsNullOrEmpty(InfosJsonString))
-							ServicesProvider.Cache.Set(Enums.CacheItem.InformationItems.ToString()+InfoOptionType, InfosJsonString, DroidUtils.GetTimespanUntilStaticContentExpiration());
+							ServicesProvider.Cache.Set(Enums.CacheItem.InformationItems.ToString() + InfoOptionType, InfosJsonString, DroidUtils.GetTimespanUntilStaticContentExpiration());
 
 						this.Infos = Newtonsoft.Json.JsonConvert.DeserializeObject<List<InformationItem>>(InfosJsonString);
 					};
