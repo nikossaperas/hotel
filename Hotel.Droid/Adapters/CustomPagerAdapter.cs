@@ -2,10 +2,10 @@
 using System.Linq;
 using Android.Views;
 using AndroidX.Fragment.App;
+using Hotel.Droid.Fragments;
 
 namespace Hotel.Droid.Adapters
 {
-
 	public class CustomPagerAdapter : FragmentStatePagerAdapter //https://stackoverflow.com/questions/51131172/fragmentstatepageradapter-is-deprecated-from-api-27
 	{
 		private List<Fragment> fragments;
@@ -43,6 +43,14 @@ namespace Hotel.Droid.Adapters
 				return this.registeredFragments[position];
 			}
 			return null;
+		}
+
+		public void DisposeSubscriptions()
+		{
+			this.fragments.ForEach(f=>(f as ThingsToDoItemFragment)?.DisposeSubscriptions());
+			
+			this.fragments.Clear();
+			this.registeredFragments.Clear();			
 		}
 	}
 }

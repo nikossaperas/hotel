@@ -20,7 +20,7 @@ namespace Hotel.Droid.ViewHolders
 		public TextView Title { get; set; }
 		
 		private EventsItemClickListener EventsItemClickListener;
-		private IDisposable clickObservable;
+	
 
 		public NotificationViewHolder(View itemView) : base(itemView)
 		{
@@ -39,22 +39,18 @@ namespace Hotel.Droid.ViewHolders
 
 		public void BindSubscriptions()
 		{
-            this.clickObservable?.Dispose();
-            this.clickObservable = Observable.FromEventPattern(
-				handler => base.ItemView.Click += handler,
-				handler => base.ItemView.Click -= handler)
-                        .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-                        .SelectMany(x => x.Take(1))
-                        .SubscribeOn(TaskPoolScheduler.Default)
-                        .ObserveOn(SynchronizationContext.Current)
-				        .Subscribe(onNext: (obj) => {
-					        this.EventsItemClickListener?.OnClick(obj.Sender as View);
-				        });
+			base.ItemView.Click += ItemView_Click;
+		}
+
+		private void ItemView_Click(object sender, EventArgs e)
+		{
+			this.EventsItemClickListener?.OnClick(sender as View);
 		}
 
 		public void DisposeSubscriptions()
 		{
-			this.clickObservable?.Dispose();
+			base.ItemView.Click -= ItemView_Click;
+
 			this.EventsItemClickListener = null;
             try
             {

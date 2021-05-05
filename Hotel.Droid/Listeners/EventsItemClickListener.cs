@@ -34,14 +34,14 @@ namespace Hotel.Droid.Listeners
 				.ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (obj) =>
 				{
-					weakFragmentActivity.TryGetTarget(out Activity mainActivity);
-					if (mainActivity != null)
+					weakFragmentActivity.TryGetTarget(out Activity activity);
+					if (activity != null)
 					{
 						string notificationId = obj as string;
 						Intent notificationActivityIntent = new Intent(Application.Context, typeof(EventActivity));
 						notificationActivityIntent.PutExtra("NotificationId", notificationId);
 						notificationActivityIntent.PutExtra("Event", true);
-						mainActivity.StartActivity(notificationActivityIntent);
+						activity.StartActivity(notificationActivityIntent);
 					}
 				});
 		}
@@ -60,7 +60,7 @@ namespace Hotel.Droid.Listeners
 				EventItem eventItem = eventsAdapter?.GetModel()?.ElementAtOrDefault(itemPosition);
 				if (eventItem != null)
 				{
-					this.clickSubject.OnNext(eventItem.Id.ToString());
+					this.clickSubject?.OnNext(eventItem.Id.ToString());
 				}
 			}
 		}

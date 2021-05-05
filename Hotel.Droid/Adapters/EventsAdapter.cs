@@ -23,7 +23,6 @@ namespace Hotel.Droid.Adapters
 		public EventsAdapter(List<EventItem> notifications)
 		{
 			this.Notifications = notifications;
-
 		}
 
 		public EventsAdapter()
@@ -56,7 +55,6 @@ namespace Hotel.Droid.Adapters
 		{
 			EventItem eventItem = this.Notifications[position];
 
-
 			if (holder is NotificationViewHolder notificationHolder)
 			{
 				notificationHolder.SetNotificationItemClickListener(this.EventsItemClickListener);
@@ -69,7 +67,7 @@ namespace Hotel.Droid.Adapters
 						await ImageService.Instance
 							.LoadUrl(Urls.GetEventsImageUrl(eventItem.ImageName))
 							.Success(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.Norifiacation.ToString(), eventItem.ImageName); })
-							.Retry(3)
+							.Retry(Constants.ImageRetryAttempts)
 							.CacheKey(eventItem.ImageName)
 							.FadeAnimation(true)
 							.IntoAsync(notificationHolder.Image);
@@ -96,12 +94,7 @@ namespace Hotel.Droid.Adapters
 
 		public override void OnViewRecycled(Java.Lang.Object holder)
 		{
-			if (holder is NotificationViewHolder notificationHolder)
-			{
-				notificationHolder.Image.SetImageDrawable(null);
-				notificationHolder.DisposeSubscriptions();
-			}
-
+			(holder as NotificationViewHolder)?.DisposeSubscriptions();
 			base.OnViewRecycled(holder);
 		}
 

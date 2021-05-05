@@ -38,7 +38,10 @@ namespace Hotel.Droid.Fragments
 			if (this.notificationsRecycler == null || this.progressBar == null || this.txtMessage == null)
 				return;
 
-			this.notificationsRecycler.SetLayoutManager(new LinearLayoutManager(this.Activity, LinearLayoutManager.Vertical, false));
+			if (this.notificationsRecycler.GetLayoutManager() == null)
+				this.notificationsRecycler.SetLayoutManager(new LinearLayoutManager(this.Activity, LinearLayoutManager.Vertical, false));
+
+			this.notificationsRecycler.SaveEnabled = true;
 			this.notificationsRecycler.ClearOnScrollListeners();
 			this.notificationsRecycler.AddOnScrollListener(new EventsRecyclerScrollListener());
 
@@ -52,6 +55,12 @@ namespace Hotel.Droid.Fragments
 			this.notificationsRecycler.Visibility = ViewStates.Gone;
 			this.txtMessage.Visibility = ViewStates.Gone;
 
+			BindSubscriptions();
+			InitFlow();
+		}
+
+		private void InitFlow()
+		{
 			this.getNotificationsTask = new GetEventsTask(this);
 			this.getNotificationsTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
@@ -87,10 +96,21 @@ namespace Hotel.Droid.Fragments
 			}
 		}
 
-		public void DisposeSubscriptions()
+
+		private void BindSubscriptions()
 		{
+
+		}
+
+		private void DisposeSubscriptions()
+		{
+			this.getNotificationsTask?.Cancel(true);
+			this.getNotificationsTask = null;
+
 			this.notificationsRecycler?.ClearOnScrollListeners();
 			this.notificationsRecycler?.SetLayoutManager(null);
+			
+			this.notificationsRecycler?.GetAdapter()?.Dispose();
 			this.notificationsRecycler?.SetAdapter(null);
 		}
 
@@ -160,7 +180,7 @@ namespace Hotel.Droid.Fragments
 					{
 						HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetEventsUrl());
 						string eventsJsonString = resultsResponse.Content.ReadAsStringAsync().Result;
-						
+
 						if (!string.IsNullOrEmpty(eventsJsonString))
 							ServicesProvider.Cache.Set(Enums.CacheItem.Events.ToString(), eventsJsonString, DroidUtils.GetTimespanUntilStaticContentExpiration());
 
