@@ -241,5 +241,13 @@ namespace Hotel.Droid.Helpers
 			TimeSpan remainingTimeSpan = TimeSpan.FromTicks((nextExpirationDateTime - currentDateTime).Ticks);
 			return remainingTimeSpan;
 		}
+
+		public static SpannableString GetNoUnderlinedLinkFromString(string htmlUrl)
+		{
+			ISpanned UrlText = DroidUtils.FromHtml(htmlUrl);
+			SpannableString spannableText = new SpannableString(UrlText);
+			spannableText.SetSpan(new URLSpanNoUnderline(UrlText.ToString()), 0, UrlText.ToString().Length, 0);
+			return spannableText;
+		}
 	}
 }

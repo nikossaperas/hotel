@@ -8,6 +8,7 @@ using Hotel.Droid.Adapters;
 using Hotel.Droid.CustomViews;
 using Hotel.Droid.Helpers;
 using Framework.Common;
+using System;
 
 namespace Hotel.Droid.Fragments
 {
@@ -32,22 +33,19 @@ namespace Hotel.Droid.Fragments
 
 			List<Fragment> fragments = new List<Fragment>
 			{
-						ThingsToDoItemFragment.GetNewInstance(Enums.ThingsToDo.Rizes.ToString()),
-						ThingsToDoItemFragment.GetNewInstance(Enums.ThingsToDo.Vioma.ToString()),
-						ThingsToDoItemFragment.GetNewInstance(Enums.ThingsToDo.HorseLand.ToString()),
-						ThingsToDoItemFragment.GetNewInstance(Enums.ThingsToDo.AroundMykonos.ToString())
+				ThingsToDoItemFragment.GetNewInstance(Enums.ThingsToDo.Rizes.ToString()),
+				ThingsToDoItemFragment.GetNewInstance(Enums.ThingsToDo.Vioma.ToString()),
+				ThingsToDoItemFragment.GetNewInstance(Enums.ThingsToDo.HorseLand.ToString()),
+				ThingsToDoItemFragment.GetNewInstance(Enums.ThingsToDo.AroundMykonos.ToString())
 			};
 
 			this.fab.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor() });
 			this.fab.SetOnClickListener(new NextPageClickListener(this.viewPager, fragments.Count));
+			this.viewPager.Adapter = new CustomPagerAdapter(this.ChildFragmentManager, fragments);
 
-			if (this.viewPager.Adapter == null)
-			{
-				this.viewPager.Adapter = new CustomPagerAdapter(this.ChildFragmentManager, fragments);
-				this.ThingsToDoPageListener = new ThingsToDoPageChangeListener(this.viewPager.Adapter as CustomPagerAdapter, this.fab, fragments.Count);
-				this.viewPager.ClearOnPageChangeListeners();
-				this.viewPager.AddOnPageChangeListener(this.ThingsToDoPageListener);
-			}
+			this.ThingsToDoPageListener = new ThingsToDoPageChangeListener(this.viewPager.Adapter as CustomPagerAdapter, this.fab, fragments.Count);
+			this.viewPager.ClearOnPageChangeListeners();
+			this.viewPager.AddOnPageChangeListener(this.ThingsToDoPageListener);
 		}
 
 		public override void OnResume()
@@ -61,9 +59,9 @@ namespace Hotel.Droid.Fragments
 			this.fab?.SetOnClickListener(null);
 
 			if (this.ThingsToDoPageListener != null)
-			{
 				this.viewPager?.RemoveOnPageChangeListener(this.ThingsToDoPageListener);
-			}
+
+			(this.viewPager?.Adapter as CustomPagerAdapter)?.DisposeSubscriptions();
 
 			this.ThingsToDoPageListener = null;
 		}

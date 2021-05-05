@@ -111,7 +111,7 @@ namespace Hotel.Droid.Fragments
 					await ImageService.Instance
 						.LoadUrl(Urls.GetThingsToDoImageUrl(imageName))
 						.Success(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.ThingsToDo.ToString(), imageName); })
-						.Retry(3)
+						.Retry(Constants.ImageRetryAttempts)
 						.CacheKey(imageName)
 						.FadeAnimation(true)
 						.IntoAsync(this.imageView);
@@ -186,7 +186,7 @@ namespace Hotel.Droid.Fragments
 						this.titleTextViewFour.Text = this.GetString(Resource.String.Rizes_Title_Four);
 						this.descriptionTextViewFour.Text = this.GetString(Resource.String.Rizes_Description_Four);
 
-						SpannableString spannableText = GetNoUnderlinedLinkFromString(this.GetString(Resource.String.Rizes_More_Four));
+						SpannableString spannableText = DroidUtils.GetNoUnderlinedLinkFromString(this.GetString(Resource.String.Rizes_More_Four));
 						this.moreTextViewFour.TextFormatted = spannableText;
 						this.moreTextViewFour.MovementMethod = LinkMovementMethod.Instance;
 						this.moreTextViewFour.SetLinkTextColor(Android.Graphics.Color.White);
@@ -217,7 +217,7 @@ namespace Hotel.Droid.Fragments
 						this.titleTextViewTwo.Text = this.GetString(Resource.String.Vioma_Title_Two);
 						this.descriptionTextViewTwo.Text = this.GetString(Resource.String.Vioma_Description_Two);
 
-						SpannableString spannableText = GetNoUnderlinedLinkFromString(this.GetString(Resource.String.Vioma_More_Two));
+						SpannableString spannableText = DroidUtils.GetNoUnderlinedLinkFromString(this.GetString(Resource.String.Vioma_More_Two));
 						this.moreTextViewTwo.TextFormatted = spannableText;
 						this.moreTextViewTwo.MovementMethod = LinkMovementMethod.Instance;
 						this.moreTextViewTwo.SetLinkTextColor(Android.Graphics.Color.White);
@@ -257,7 +257,7 @@ namespace Hotel.Droid.Fragments
 						this.titleTextViewThree.Text = this.GetString(Resource.String.HorseLand_Title_Three);
 						this.descriptionTextViewThree.Text = this.GetString(Resource.String.HorseLand_Description_Three);
 
-						SpannableString spannableText = GetNoUnderlinedLinkFromString(this.GetString(Resource.String.HorseLand_More_Three));
+						SpannableString spannableText = DroidUtils.GetNoUnderlinedLinkFromString(this.GetString(Resource.String.HorseLand_More_Three));
 						this.moreTextViewThree.TextFormatted = spannableText;
 						this.moreTextViewThree.MovementMethod = LinkMovementMethod.Instance;
 						this.moreTextViewThree.SetLinkTextColor(Android.Graphics.Color.White);
@@ -285,7 +285,7 @@ namespace Hotel.Droid.Fragments
 					{
 						this.titleTextViewOne.Text = this.GetString(Resource.String.AroundMykonos_Title_One);
 						this.descriptionTextViewOne.Text = this.GetString(Resource.String.AroundMykonos_Description_One);
-						SpannableString spannableText = GetNoUnderlinedLinkFromString(this.GetString(Resource.String.AroundMykonos_More_One));
+						SpannableString spannableText = DroidUtils.GetNoUnderlinedLinkFromString(this.GetString(Resource.String.AroundMykonos_More_One));
 						this.moreTextViewOne.TextFormatted = spannableText;
 						this.moreTextViewOne.MovementMethod = LinkMovementMethod.Instance;
 						this.moreTextViewOne.SetLinkTextColor(Android.Graphics.Color.White);
@@ -293,7 +293,7 @@ namespace Hotel.Droid.Fragments
 
 						this.titleTextViewTwo.Text = this.GetString(Resource.String.AroundMykonos_Title_Two);
 						this.descriptionTextViewTwo.Text = this.GetString(Resource.String.AroundMykonos_Description_Two);
-						SpannableString spannableText2 = GetNoUnderlinedLinkFromString(this.GetString(Resource.String.AroundMykonos_More_Two));
+						SpannableString spannableText2 = DroidUtils.GetNoUnderlinedLinkFromString(this.GetString(Resource.String.AroundMykonos_More_Two));
 						this.moreTextViewTwo.TextFormatted = spannableText2;
 						this.moreTextViewTwo.MovementMethod = LinkMovementMethod.Instance;
 						this.moreTextViewTwo.SetLinkTextColor(Android.Graphics.Color.White);
@@ -301,7 +301,7 @@ namespace Hotel.Droid.Fragments
 
 						this.titleTextViewThree.Text = this.GetString(Resource.String.AroundMykonos_Title_Three);
 						this.descriptionTextViewThree.Text = this.GetString(Resource.String.AroundMykonos_Description_Three);
-						SpannableString spannableText3 = GetNoUnderlinedLinkFromString(this.GetString(Resource.String.AroundMykonos_More_Three));
+						SpannableString spannableText3 = DroidUtils.GetNoUnderlinedLinkFromString(this.GetString(Resource.String.AroundMykonos_More_Three));
 						this.moreTextViewThree.TextFormatted = spannableText3;
 						this.moreTextViewThree.MovementMethod = LinkMovementMethod.Instance;
 						this.moreTextViewThree.SetLinkTextColor(Android.Graphics.Color.White);
@@ -310,7 +310,7 @@ namespace Hotel.Droid.Fragments
 
 						this.titleTextViewFour.Text = this.GetString(Resource.String.AroundMykonos_Title_Four);
 						this.descriptionTextViewFour.Text = this.GetString(Resource.String.AroundMykonos_Description_Four);
-						SpannableString spannableText4 = GetNoUnderlinedLinkFromString(this.GetString(Resource.String.AroundMykonos_More_Four));
+						SpannableString spannableText4 = DroidUtils.GetNoUnderlinedLinkFromString(this.GetString(Resource.String.AroundMykonos_More_Four));
 						this.moreTextViewFour.TextFormatted = spannableText4;
 						this.moreTextViewFour.MovementMethod = LinkMovementMethod.Instance;
 						this.moreTextViewFour.SetLinkTextColor(Android.Graphics.Color.White);
@@ -318,7 +318,7 @@ namespace Hotel.Droid.Fragments
 
 						this.titleTextViewFive.Text = this.GetString(Resource.String.AroundMykonos_Title_Five);
 						this.descriptionTextViewFive.Text = this.GetString(Resource.String.AroundMykonos_Description_Five);
-						SpannableString spannableText5 = GetNoUnderlinedLinkFromString(this.GetString(Resource.String.AroundMykonos_More_Five));
+						SpannableString spannableText5 = DroidUtils.GetNoUnderlinedLinkFromString(this.GetString(Resource.String.AroundMykonos_More_Five));
 						this.moreTextViewFive.TextFormatted = spannableText5;
 						this.moreTextViewFive.MovementMethod = LinkMovementMethod.Instance;
 						this.moreTextViewFive.SetLinkTextColor(Android.Graphics.Color.White);
@@ -327,7 +327,7 @@ namespace Hotel.Droid.Fragments
 
 						this.titleTextViewSix.Text = this.GetString(Resource.String.AroundMykonos_Title_Six);
 						this.descriptionTextViewSix.Text = this.GetString(Resource.String.AroundMykonos_Description_Six);
-						SpannableString spannableText6 = GetNoUnderlinedLinkFromString(this.GetString(Resource.String.AroundMykonos_More_Six));
+						SpannableString spannableText6 = DroidUtils.GetNoUnderlinedLinkFromString(this.GetString(Resource.String.AroundMykonos_More_Six));
 						this.moreTextViewSix.TextFormatted = spannableText6;
 						this.moreTextViewSix.MovementMethod = LinkMovementMethod.Instance;
 						this.moreTextViewSix.SetLinkTextColor(Android.Graphics.Color.White);
@@ -335,7 +335,7 @@ namespace Hotel.Droid.Fragments
 
 						this.titleTextViewSeven.Text = this.GetString(Resource.String.AroundMykonos_Title_Seven);
 						this.descriptionTextViewSeven.Text = this.GetString(Resource.String.AroundMykonos_Description_Seven);
-						SpannableString spannableText7 = GetNoUnderlinedLinkFromString(this.GetString(Resource.String.AroundMykonos_More_Seven));
+						SpannableString spannableText7 = DroidUtils.GetNoUnderlinedLinkFromString(this.GetString(Resource.String.AroundMykonos_More_Seven));
 						this.moreTextViewSeven.TextFormatted = spannableText7;
 						this.moreTextViewSeven.MovementMethod = LinkMovementMethod.Instance;
 						this.moreTextViewSeven.SetLinkTextColor(Android.Graphics.Color.White);
@@ -355,14 +355,6 @@ namespace Hotel.Droid.Fragments
 			return view;
 		}
 
-		private SpannableString GetNoUnderlinedLinkFromString(string htmlUrl)
-		{
-			ISpanned UrlText = DroidUtils.FromHtml(htmlUrl);
-			SpannableString spannableText = new SpannableString(UrlText);
-			spannableText.SetSpan(new URLSpanNoUnderline(UrlText.ToString()), 0, UrlText.ToString().Length, 0);
-			return spannableText;
-		}
-
 		private class ParallaxScrollViewListener : IParallaxScrollViewListener
 		{
 			public void OnScrollChanged(ParallaxScrollView scrollView, int x, int y, int oldx, int oldy)
@@ -370,6 +362,12 @@ namespace Hotel.Droid.Fragments
 				View view = scrollView.FindViewById<View>(Resource.Id.mainitem_imageView);
 				view.TranslationY = (scrollView.ScrollY / 2);
 			}
+		}
+
+		public void DisposeSubscriptions()
+		{
+			if (this.ScrollView != null)
+				this.ScrollView.SetScrollViewListener(null);
 		}
 	}
 }
