@@ -31,6 +31,7 @@ namespace Hotel.Droid.ViewHolders
 
 		public void BindSubscriptions()
 		{
+			this.ConstraintItemWrapper.Click -= ConstraintItemWrapper_Click;
 			this.ConstraintItemWrapper.Click += ConstraintItemWrapper_Click;
 		}
 

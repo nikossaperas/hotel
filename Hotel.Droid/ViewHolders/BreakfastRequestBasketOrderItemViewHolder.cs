@@ -33,6 +33,7 @@ namespace Hotel.Droid.ViewHolders
 
 		public void BindSubscriptions()
 		{
+			TextViewRemoveItem.Click -= TextViewRemoveItem_Click;
 			TextViewRemoveItem.Click += TextViewRemoveItem_Click;
 		}
 

@@ -36,6 +36,9 @@ namespace Hotel.Droid.ViewHolders
 
 		public void BindSubscriptions()
 		{
+			this.ImageViewOne.Click -= ImageViewOne_Click;
+			this.ImageViewTwo.Click -= ImageViewTwo_Click;
+
 			this.ImageViewOne.Click += ImageViewOne_Click;
 			this.ImageViewTwo.Click += ImageViewTwo_Click;
 		}

@@ -27,6 +27,7 @@ using Framework.Common;
 using Framework.Helpers;
 using Hotel.Droid.Services;
 using Microsoft.AppCenter.Crashes;
+using Hotel.Droid.Interfaces;
 
 namespace Hotel.Droid.Activities
 {
@@ -88,19 +89,20 @@ namespace Hotel.Droid.Activities
 				return;
 
 			this.tabLayout.ClearOnTabSelectedListeners();
-			
+
 			if (this.mealRequestItemsRecycler.GetLayoutManager() == null)
-			{
 				this.mealRequestItemsRecycler.SetLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.Vertical, false));
-			}
+
 			this.mealRequestItemsRecycler.SaveEnabled = true;
 
 			this.mealRequestItemsRecycler.ClearOnScrollListeners();
 			this.mealRequestItemsRecycler.AddOnScrollListener(new MealRequestScrollListener(this));
-			
+
 			if (this.mealRequestItemsRecycler.GetAdapter() == null)
 			{
-				this.mealRequestItemsRecycler.SetAdapter(new MealRequestItemsAdapter(new List<MealMenuItemFlatModel>() { new MealMenuItemFlatModel() }, "InitNoVersion", new MealRequestItemClickListener(this)));
+				this.mealRequestItemsRecycler.SetAdapter(new MealRequestItemsAdapter(new List<MealMenuItemFlatModel>() { new MealMenuItemFlatModel() }, "InitNoVersion"));
+				(this.mealRequestItemsRecycler.GetAdapter() as MealRequestItemsAdapter).SetItemClickListener(new MealRequestItemClickListener(this));
+
 				this.tabLayout.TranslationY = -DroidUtils.GetTabLayoutDefaultHeightPixels(this);
 				this.mealRequestItemsRecycler.SmoothScrollToPosition(0);
 				this.mealRequestItemsRecycler.Tag = string.Empty;
@@ -146,7 +148,7 @@ namespace Hotel.Droid.Activities
 			//Hide the keyboard
 			InputMethodManager imm = (InputMethodManager)(this).GetSystemService(Context.InputMethodService);
 			imm?.HideSoftInputFromWindow(this.ParentView.WindowToken, HideSoftInputFlags.None);
-		
+
 			BindSubscriptions();
 			InitFlow();
 		}
@@ -171,7 +173,7 @@ namespace Hotel.Droid.Activities
 
 		private void GoToBasketButton_Click(object sender, EventArgs e)
 		{
-			if(this.goToBasketClickgulator.GetAndSet(nameof(GoToBasketButton_Click)))
+			if (this.goToBasketClickgulator.GetAndSet(nameof(GoToBasketButton_Click)))
 				return;
 
 			Intent mealRequestItemDetailsActivity = new Intent(this, typeof(MealRequestBasketActivity));
@@ -290,7 +292,8 @@ namespace Hotel.Droid.Activities
 
 			if (!(this.mealRequestItemsRecycler.GetAdapter() is MealRequestItemsAdapter existingAdapter))
 			{
-				this.mealRequestItemsRecycler.SetAdapter(new MealRequestItemsAdapter(menuFlatModel, menu.Version, new MealRequestItemClickListener(this)));
+				this.mealRequestItemsRecycler.SetAdapter(new MealRequestItemsAdapter(menuFlatModel, menu.Version));
+				(this.mealRequestItemsRecycler.GetAdapter() as MealRequestItemsAdapter).SetItemClickListener(new MealRequestItemClickListener(this));
 
 				tabLayout.RemoveAllTabs();
 			}
@@ -413,9 +416,6 @@ namespace Hotel.Droid.Activities
 			firebaseMealVersionChildEventListener = null;
 			firebaseMealVersionQuery = null;
 
-			this.mealRequestItemsRecycler?.GetAdapter()?.Dispose();
-			this.mealRequestItemsRecycler?.SetAdapter(null);
-
 			this.tabLayout?.ClearOnTabSelectedListeners();
 			this.mealRequestItemsRecycler?.ClearOnScrollListeners();
 
@@ -444,6 +444,15 @@ namespace Hotel.Droid.Activities
 		{
 			Init();
 			base.OnResume();
+		}
+
+		protected override void OnDestroy()
+		{
+			(this.mealRequestItemsRecycler?.GetAdapter() as IHotelAdapter)?.Destroy();
+			this.mealRequestItemsRecycler?.GetAdapter()?.Dispose();
+			this.mealRequestItemsRecycler?.SetAdapter(null);
+
+			base.OnDestroy();
 		}
 
 		protected override void OnSaveInstanceState(Bundle outState)

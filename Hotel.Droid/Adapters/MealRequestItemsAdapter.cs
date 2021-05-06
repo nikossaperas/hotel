@@ -6,20 +6,21 @@ using Android.Views;
 using AndroidX.Core.Content;
 using AndroidX.RecyclerView.Widget;
 using Framework.Models;
+using Hotel.Droid.Interfaces;
 using Hotel.Droid.ViewHolders;
 
 namespace Hotel.Droid.Adapters
 {
-	public class MealRequestItemsAdapter : RecyclerView.Adapter
+	public class MealRequestItemsAdapter : RecyclerView.Adapter, IHotelAdapter
 	{
 		private List<MealMenuItemFlatModel> MealItemModels;
 		private string ModelVersion;
 		private View.IOnClickListener ItemClickListener { get; set; }
-		public MealRequestItemsAdapter(List<MealMenuItemFlatModel> models, string modelVersion, View.IOnClickListener clickListener)
+
+		public MealRequestItemsAdapter(List<MealMenuItemFlatModel> models, string modelVersion)
 		{
 			this.MealItemModels = models;
-			this.ModelVersion = modelVersion;
-			this.ItemClickListener = clickListener;
+			this.ModelVersion = modelVersion;			
 		}
 
 		public MealRequestItemsAdapter()
@@ -28,6 +29,11 @@ namespace Hotel.Droid.Adapters
 
 		public MealRequestItemsAdapter(IntPtr javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
 		{
+		}
+
+		public void SetItemClickListener(View.IOnClickListener clickListener)
+		{
+			this.ItemClickListener = clickListener;
 		}
 
 		public void SetModel(List<MealMenuItemFlatModel> models)
@@ -72,7 +78,7 @@ namespace Hotel.Droid.Adapters
 					itemHolder.TextViewMealItemShortDescription.Text = modelItem.ShortDescription;
 					itemHolder.TextViewMealItemPrice.Text = modelItem.Price + " €";
 					itemHolder.ConstraintItemWrapper.Tag = modelItem.Id;
-					itemHolder.SetClickListener(this.ItemClickListener);
+					itemHolder.SetItemClickListener(this.ItemClickListener);
 					itemHolder.BindSubscriptions();
 
 					if (modelItem.IsAvailable)
@@ -119,13 +125,7 @@ namespace Hotel.Droid.Adapters
 		{
 			(holder as BreakfastRequestCategoryViewHolder)?.DisposeSubscriptions();
 			base.OnViewRecycled(holder);
-		}
-
-		protected override void Dispose(bool disposing)
-		{
-			this.ItemClickListener = null;
-			base.Dispose(disposing);
-		}
+		}		
 
 		public override int GetItemViewType(int position)
 		{
@@ -138,6 +138,13 @@ namespace Hotel.Droid.Adapters
 				MealMenuItemFlatModel modelItem = this.MealItemModels[position];
 				return modelItem.IsCategory ? Resource.Layout.holder_meal_request_category_item : Resource.Layout.holder_meal_request_item;
 			}
+		}
+
+		public void Destroy()
+		{
+			this.ItemClickListener = null;
+			this.MealItemModels = null;
+			this.ModelVersion = null;
 		}
 	}
 }

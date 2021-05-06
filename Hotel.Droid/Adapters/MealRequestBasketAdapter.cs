@@ -6,11 +6,12 @@ using Android.Views;
 using AndroidX.Core.Content;
 using AndroidX.RecyclerView.Widget;
 using Framework.Models;
+using Hotel.Droid.Interfaces;
 using Hotel.Droid.ViewHolders;
 
 namespace Hotel.Droid.Adapters
 {
-	public class MealRequestBasketAdapter : RecyclerView.Adapter
+	public class MealRequestBasketAdapter : RecyclerView.Adapter, IHotelAdapter
 	{
 		private List<MealMenuItemFlatModel> orderItemModels;
 		private bool viewMode;
@@ -90,5 +91,10 @@ namespace Hotel.Droid.Adapters
 		}
 
 		public override int ItemCount => this.orderItemModels == null ? 0 : this.orderItemModels.Count;
+
+		public void Destroy()
+		{
+			this.orderItemModels = null;
+		}
 	}
 }

@@ -29,6 +29,7 @@ using Framework.Helpers;
 using Hotel.Droid.Services;
 using Xamarin.Essentials;
 using Object = Java.Lang.Object;
+using Hotel.Droid.Interfaces;
 
 namespace Hotel.Droid.Activities
 {
@@ -170,9 +171,6 @@ namespace Hotel.Droid.Activities
 			this.basketSubscription?.Dispose();
 			this.orderItemsRecycler?.SetLayoutManager(null);
 
-			this.orderItemsRecycler?.GetAdapter()?.Dispose();
-			this.orderItemsRecycler?.SetAdapter(null);
-
 			this.firebaseMealRequestTask?.Cancel(true);
 			this.firebaseMealRequestTask = null;
 
@@ -181,6 +179,15 @@ namespace Hotel.Droid.Activities
 
 			DisposeMealRequestSubscriptions();
 			DisposeFirebaseSubscriptions();
+		}
+
+		protected override void OnDestroy()
+		{
+			(this.orderItemsRecycler?.GetAdapter() as IHotelAdapter)?.Destroy();
+			this.orderItemsRecycler?.GetAdapter()?.Dispose();
+			this.orderItemsRecycler?.SetAdapter(null);
+
+			base.OnDestroy();
 		}
 
 		public void DisposeMealRequestSubscriptions()
