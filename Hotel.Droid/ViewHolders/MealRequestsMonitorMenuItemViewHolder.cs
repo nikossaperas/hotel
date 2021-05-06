@@ -1,13 +1,9 @@
 ﻿using System;
-using System.Reactive.Concurrency;
-using System.Reactive.Linq;
-using System.Threading;
 using Android.Runtime;
 using Android.Views;
 using Android.Widget;
 using AndroidX.AppCompat.Widget;
 using AndroidX.RecyclerView.Widget;
-using Framework.Common;
 using Hotel.Droid.Listeners;
 
 namespace Hotel.Droid.ViewHolders
@@ -19,13 +15,8 @@ namespace Hotel.Droid.ViewHolders
 		public TextView TextViewMealItemShortDescription { get; }
 		public TextView TextViewMealItemLongDescription { get; }
 		public TextView TextViewMealItemPrice { get; }
-
 		public CheckBox RadioButtonIsAvailable { get; }
-
 		public AppCompatImageView DeleteItemImageView { get; }
-
-		private IDisposable clickObservable;
-		
 		private RadioButtonCheckChangedListener IsAvailableCheckChangedListener { get; set; }
 
 		public MealRequestsMonitorMenuItemViewHolder(View itemView) : base(itemView)
@@ -50,26 +41,22 @@ namespace Hotel.Droid.ViewHolders
 
 		public void BindSubscriptions()
 		{
-			clickObservable?.Dispose();
-			clickObservable = Observable.FromEventPattern(
-					handler => DeleteItemImageView.Click += handler,
-					handler => DeleteItemImageView.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					this.ItemClickListener?.OnClick(obj.Sender as View, this.ItemView);
-				});
+			DeleteItemImageView.Click -= DeleteItemImageView_Click;
+			DeleteItemImageView.Click += DeleteItemImageView_Click;
 
 			this.IsAvailableCheckChangedListener = new RadioButtonCheckChangedListener(this.ItemClickListener, this.RadioButtonIsAvailable, this.ItemView);
 			RadioButtonIsAvailable.SetOnCheckedChangeListener(this.IsAvailableCheckChangedListener);
 		}
 
+		private void DeleteItemImageView_Click(object sender, EventArgs e)
+		{
+			this.ItemClickListener?.OnClick(sender as View, this.ItemView);
+		}
+
 		public void DisposeSubscriptions()
 		{
-			clickObservable?.Dispose();
+			DeleteItemImageView.Click -= DeleteItemImageView_Click;
+
 			this.IsAvailableCheckChangedListener.DisposeSubscriptions();
 			RadioButtonIsAvailable?.SetOnCheckedChangeListener(null);
 			this.ItemClickListener = null;
@@ -90,7 +77,7 @@ namespace Hotel.Droid.ViewHolders
 
 			public void OnCheckedChanged(CompoundButton buttonView, bool isChecked)
 			{
-				this.ItemClickListener.OnClick(this.SenderView, this.ItemView);
+				this.ItemClickListener?.OnClick(this.SenderView, this.ItemView);
 			}
 
 			public void DisposeSubscriptions()

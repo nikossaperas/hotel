@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Reactive.Concurrency;
-using System.Reactive.Linq;
-using Framework.Common;
-using System.Threading;
 using Android.Widget;
 using FFImageLoading;
 using Microsoft.AppCenter.Crashes;

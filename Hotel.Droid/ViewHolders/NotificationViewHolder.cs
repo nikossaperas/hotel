@@ -1,7 +1,4 @@
 ﻿using System;
-using System.Reactive.Concurrency;
-using System.Reactive.Linq;
-using System.Threading;
 using Android.Runtime;
 using Android.Views;
 using Android.Widget;
@@ -9,7 +6,6 @@ using AndroidX.AppCompat.Widget;
 using AndroidX.RecyclerView.Widget;
 using FFImageLoading;
 using Microsoft.AppCenter.Crashes;
-using Framework.Common;
 using Hotel.Droid.Listeners;
 
 namespace Hotel.Droid.ViewHolders
@@ -39,6 +35,7 @@ namespace Hotel.Droid.ViewHolders
 
 		public void BindSubscriptions()
 		{
+			base.ItemView.Click -= ItemView_Click;
 			base.ItemView.Click += ItemView_Click;
 		}
 
@@ -50,8 +47,8 @@ namespace Hotel.Droid.ViewHolders
 		public void DisposeSubscriptions()
 		{
 			base.ItemView.Click -= ItemView_Click;
-
 			this.EventsItemClickListener = null;
+
             try
             {
                 ImageService.Instance.CancelWorkForView(this.Image);
