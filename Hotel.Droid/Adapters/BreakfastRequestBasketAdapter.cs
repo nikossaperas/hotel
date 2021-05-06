@@ -7,6 +7,7 @@ using FFImageLoading;
 using Framework.Helpers;
 using Framework.Models;
 using Hotel.Droid.Helpers;
+using Hotel.Droid.Interfaces;
 using Hotel.Droid.ViewHolders;
 using Microsoft.AppCenter.Crashes;
 using System;
@@ -16,7 +17,7 @@ using Xamarin.Essentials;
 
 namespace Hotel.Droid.Adapters
 {
-	public class BreakfastRequestBasketAdapter : RecyclerView.Adapter
+	public class BreakfastRequestBasketAdapter : RecyclerView.Adapter, IHotelAdapter
 	{
 		private List<BreakfastMenuItemFlatModel> orderItemModels;
 
@@ -111,5 +112,10 @@ namespace Hotel.Droid.Adapters
 		}
 
 		public override int ItemCount => this.orderItemModels == null ? 0 : this.orderItemModels.Count;
+
+		public void Destroy()
+		{
+			this.orderItemModels = null;
+		}
 	}
 }

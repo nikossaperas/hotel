@@ -149,6 +149,7 @@
     <Compile Include="Interfaces\IBreakfastRequestBasket.cs" />
     <Compile Include="Interfaces\ICache.cs" />
     <Compile Include="Interfaces\IGooglePlayInstallReferrerService.cs" />
+    <Compile Include="Interfaces\IHotelAdapter.cs" />
     <Compile Include="Listeners\BreakfastMenuVersionListener.cs" />
     <Compile Include="Services\BreakfastRequestBasket.cs" />
     <Compile Include="Services\FileCache.cs" />

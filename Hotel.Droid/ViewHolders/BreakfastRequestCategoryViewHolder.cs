@@ -2,10 +2,6 @@
 using AndroidX.ConstraintLayout.Widget;
 using AndroidX.RecyclerView.Widget;
 using System;
-using System.Reactive.Concurrency;
-using System.Reactive.Linq;
-using Framework.Common;
-using System.Threading;
 using Android.Widget;
 using AndroidX.AppCompat.Widget;
 using FFImageLoading;
@@ -19,8 +15,7 @@ namespace Hotel.Droid.ViewHolders
 		public AppCompatImageView Image { get; private set; }
 		public TextView CategoryTitleTextView { get; private set; }
 		private View.IOnClickListener ItemClickListener { get; set; }
-		private IDisposable clickObservable;
-
+	
 		public BreakfastRequestCategoryViewHolder(View itemView, View.IOnClickListener clickListener) : base(itemView)
 		{
 			this.ConstraintItemWrapper = itemView.FindViewById<ConstraintLayout>(Resource.Id.breakfast_request_category_wrapper_constraintlayout);
@@ -29,30 +24,25 @@ namespace Hotel.Droid.ViewHolders
 			this.ItemClickListener = clickListener;
 		}
 
-		public void SetClickListener(View.IOnClickListener clickListener)
+		public void SetItemClickListener(View.IOnClickListener clickListener)
 		{
 			this.ItemClickListener = this.ItemClickListener ?? clickListener;
 		}
 
 		public void BindSubscriptions()
 		{
-			clickObservable?.Dispose();
-			clickObservable = Observable.FromEventPattern(
-					handler => this.ConstraintItemWrapper.Click += handler,
-					handler => this.ConstraintItemWrapper.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					this.ItemClickListener?.OnClick(obj.Sender as View);
-				});
+			this.ConstraintItemWrapper.Click += ConstraintItemWrapper_Click;
+		}
+
+		private void ConstraintItemWrapper_Click(object sender, EventArgs e)
+		{
+			this.ItemClickListener?.OnClick(sender as View);
 		}
 
 		public void DisposeSubscriptions()
 		{
-			this.clickObservable?.Dispose();
+			this.ConstraintItemWrapper.Click -= ConstraintItemWrapper_Click;
+
 			this.ItemClickListener = null;
 
 			if (this.ConstraintItemWrapper != null)

@@ -168,6 +168,15 @@ namespace Hotel.Droid.Activities
 			base.OnResume();
 		}
 
+		protected override void OnDestroy()
+		{
+			(this.BreakfastItemsRecycler?.GetAdapter() as IHotelAdapter)?.Destroy();
+			this.BreakfastItemsRecycler?.GetAdapter()?.Dispose();
+			this.BreakfastItemsRecycler?.SetAdapter(null);
+			base.OnDestroy();
+		}
+
+
 		public override bool OnOptionsItemSelected(IMenuItem item)
 		{
 			if (item.ItemId == Android.Resource.Id.Home)
@@ -758,9 +767,6 @@ namespace Hotel.Droid.Activities
 
 			this.GetMenuTask?.Cancel(true);
 			this.GetMenuTask = null;
-
-			this.BreakfastItemsRecycler?.GetAdapter()?.Dispose();
-			this.BreakfastItemsRecycler?.SetAdapter(null);
 
 			this.BasketSubscription?.Dispose();
 			this.BasketSubscription = null;

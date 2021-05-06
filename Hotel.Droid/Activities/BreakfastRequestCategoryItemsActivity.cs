@@ -99,7 +99,13 @@ namespace Hotel.Droid.Activities
 
 			if (this.BreakfastRequestCategoryItemsRecycler.GetAdapter() == null)
 			{
-				this.BreakfastRequestCategoryItemsRecycler.SetAdapter(new BreakfastRequestCategoryItemsAdapter(categoryItems, ServicesProvider.BreakfastRequestBasket.GetBreakfastMenuVersion(), new CategoryItemClickListener(this)));
+				this.BreakfastRequestCategoryItemsRecycler.SetAdapter(new BreakfastRequestCategoryItemsAdapter(categoryItems, ServicesProvider.BreakfastRequestBasket.GetBreakfastMenuVersion()));
+				(this.BreakfastRequestCategoryItemsRecycler.GetAdapter() as BreakfastRequestCategoryItemsAdapter).SetItemClickListener(new CategoryItemClickListener(this));
+			}
+			else
+			{
+				(this.BreakfastRequestCategoryItemsRecycler.GetAdapter() as BreakfastRequestCategoryItemsAdapter).SetModel(categoryItems,ServicesProvider.BreakfastRequestBasket.GetBreakfastMenuVersion());
+				(this.BreakfastRequestCategoryItemsRecycler.GetAdapter() as BreakfastRequestCategoryItemsAdapter).SetItemClickListener(new CategoryItemClickListener(this));
 			}
 
 			this.GoToBasketButton.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(),
@@ -189,8 +195,7 @@ namespace Hotel.Droid.Activities
 
 			this.GetMenuTask?.Cancel(true);
 			this.GetMenuTask = null;
-			this.BreakfastRequestCategoryItemsRecycler?.GetAdapter()?.Dispose();
-			this.BreakfastRequestCategoryItemsRecycler?.SetAdapter(null);
+
 			this.BasketSubscription?.Dispose();
 
 			this.BreakfastRequestItemBottomSheetDialogFragment?.Dismiss();
@@ -206,6 +211,15 @@ namespace Hotel.Droid.Activities
 		{
 			Init();
 			base.OnResume();
+		}
+
+		protected override void OnDestroy()
+		{
+			(this.BreakfastRequestCategoryItemsRecycler?.GetAdapter() as IHotelAdapter)?.Destroy();
+			this.BreakfastRequestCategoryItemsRecycler?.GetAdapter()?.Dispose();
+			this.BreakfastRequestCategoryItemsRecycler?.SetAdapter(null);
+
+			base.OnDestroy();
 		}
 
 		public override bool OnOptionsItemSelected(IMenuItem item)
@@ -241,6 +255,7 @@ namespace Hotel.Droid.Activities
 				UIHelper.ShowSnackBar(this, this.GetString(Resource.String.CategoryItemNotAvailiable), Snackbar.LengthLong, this.ParentView);
 			}
 		}
+		
 		private async Task<bool> IsVerifiedUser()
 		{
 			if (!(await ServicesProvider.Account.ValidReservation()))
@@ -315,6 +330,7 @@ namespace Hotel.Droid.Activities
 				return result;
 			}
 		}
+		
 		public void HandleBreakfastMenuVersion(string newVersion)
 		{
 			if (!UIHelper.IsActivityVisible(this))
@@ -329,6 +345,7 @@ namespace Hotel.Droid.Activities
 				this.GetMenuTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 			}
 		}
+		
 		public void HandleBreakfstMenuModel(BreakfastMenu menu, string message)
 		{
 			if (!UIHelper.IsActivityVisible(this))
