@@ -84,6 +84,7 @@
     <Compile Include="Activities\BreakfastRequestActivity.cs" />
     <Compile Include="Activities\BreakfastRequestBasketActivity.cs" />
     <Compile Include="Activities\BreakfastRequestCategoryItemsActivity.cs" />
+    <Compile Include="Activities\BreakfastRequestsMonitorActivity.cs" />
     <Compile Include="Activities\ServiceNotImplementedActivity.cs" />
     <Compile Include="Activities\ContactActivity.cs" />
     <Compile Include="Activities\DoNotDisturbActivity.cs" />

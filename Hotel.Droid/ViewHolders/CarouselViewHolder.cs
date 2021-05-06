@@ -8,8 +8,7 @@ using Hotel.Droid.Listeners;
 namespace Hotel.Droid.ViewHolders
 {
 	public class CarouselViewHolder : CommonViewHolder
-    {
-		private IDisposable itemViewClickSubscription;
+    {	
 		private CarouselItemClickListener CarouselItemClickListener;
 		
 		public CarouselViewHolder(View itemView) : base(itemView)

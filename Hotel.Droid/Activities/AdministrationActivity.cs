@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Linq;
-using System.Reactive.Concurrency;
 using System.Reactive.Linq;
-using System.Threading;
 using System.Threading.Tasks;
 using Android.App;
 using Android.Content;
@@ -21,7 +19,6 @@ using Hotel.Droid.Services;
 using Android.Content.PM;
 using Android.Widget;
 using Xamarin.Essentials;
-using Observable = System.Reactive.Linq.Observable;
 
 namespace Hotel.Droid.Activities
 {
@@ -29,23 +26,13 @@ namespace Hotel.Droid.Activities
 
 	public class AdministrationActivity : AbstractActivity
 	{
-		private IDisposable transferRequestClickObservable;
-		private IDisposable baggageRequestClickObservable;
-		private IDisposable mealRequestClickObservable;
-		private IDisposable doNotDisturbClickObservable;
-
-		private IDisposable breakfastInBedClickObservable;
-		private IDisposable acOnDemandClickObservable;
-		private IDisposable extraAmenitiesClickObservable;
-		private IDisposable lateCheckOutClickObservable;
-		private IDisposable earlyCheckInClickObservable;
+		private ClickRegulator buttonsClickRregulator;
 
 		private ConstraintLayout transferRequestConstraint;
 		private ConstraintLayout baggageRequestConstraint;
 		private ConstraintLayout mealRequestsConstraint;
+		private ConstraintLayout breakfastRequestConstraint;
 		private ConstraintLayout doNotDisturbConstraint;
-
-		private ConstraintLayout breakfastInBedConstraint;
 		private ConstraintLayout acOnDemandConstraint;
 		private ConstraintLayout extraAmenitiesConstraint;
 		private ConstraintLayout lateCheckOutConstraint;
@@ -68,6 +55,11 @@ namespace Hotel.Droid.Activities
 		private Query firebaseMealReceivedRequestsQuery;
 		private IChildEventListener firebaseMealRequestsChildEventListener;
 		private Query firebaseMealRequestsQuery;
+		//Breakfast Requests
+		private IValueEventListener firebaseBreakfastReceivedRequestsChildEventListener;
+		private Query firebaseBreakfastReceivedRequestsQuery;
+		private IChildEventListener firebaseBreakfastRequestsChildEventListener;
+		private Query firebaseBreakfastRequestsQuery;
 		//EarlyCheckIn
 		private IValueEventListener FirebaseEarlyCheckInReceivedRequestsChildEventListener;
 		private Query FirebaseEarlyCheckInReceivedRequestsQuery;
@@ -137,14 +129,18 @@ namespace Hotel.Droid.Activities
 
 		public void DisposeSubscriptions()
 		{
-			this.transferRequestClickObservable?.Dispose();
-			this.baggageRequestClickObservable?.Dispose();
-			this.mealRequestClickObservable?.Dispose();
-			this.breakfastInBedClickObservable?.Dispose();
-			this.acOnDemandClickObservable?.Dispose();
-			this.extraAmenitiesClickObservable?.Dispose();
-			this.lateCheckOutClickObservable?.Dispose();
-			this.earlyCheckInClickObservable?.Dispose();
+			this.buttonsClickRregulator?.Dispose();
+			this.buttonsClickRregulator = null;
+
+			this.transferRequestConstraint.Click -= TransferRequestConstraint_Click;
+			this.baggageRequestConstraint.Click -= BaggageRequestConstraint_Click;
+			this.mealRequestsConstraint.Click -= MealRequestsConstraint_Click;
+			this.breakfastRequestConstraint.Click -= BreakfastRequestsConstraint_Click;
+			this.doNotDisturbConstraint.Click -= DoNotDisturbConstraint_Click;
+			this.acOnDemandConstraint.Click -= AcOnDemandConstraint_Click;
+			this.extraAmenitiesConstraint.Click -= ExtraAmenitiesConstraint_Click;
+			this.lateCheckOutConstraint.Click -= LateCheckOutConstraint_Click;
+			this.earlyCheckInConstraint.Click -= EarlyCheckInConstraint_Click;
 
 			//DoNotDisturb
 			if (firebaseDoNotDisturbRequestsChildEventListener != null)
@@ -184,6 +180,19 @@ namespace Hotel.Droid.Activities
 
 			firebaseMealRequestsChildEventListener = null;
 			firebaseMealRequestsQuery = null;
+
+			//BreakfastRequests
+			if (firebaseBreakfastRequestsChildEventListener != null)
+				firebaseBreakfastRequestsQuery?.RemoveEventListener(firebaseBreakfastRequestsChildEventListener);
+
+			firebaseBreakfastRequestsChildEventListener = null;
+			firebaseBreakfastRequestsQuery = null;
+
+			if (firebaseBreakfastRequestsChildEventListener != null)
+				firebaseBreakfastRequestsQuery?.RemoveEventListener(firebaseBreakfastRequestsChildEventListener);
+
+			firebaseBreakfastRequestsChildEventListener = null;
+			firebaseBreakfastRequestsQuery = null;
 
 			//EarlyCheckIn
 			if (FirebaseEarlyCheckInRequestsChildEventListener != null)
@@ -265,6 +274,13 @@ namespace Hotel.Droid.Activities
 				Crashes.TrackError(ex);
 			}
 
+			BindSubscriptions();
+		}
+
+		private void BindSubscriptions()
+		{
+			this.buttonsClickRregulator = new ClickRegulator();
+
 			Task.Run(async () =>
 			{
 				string role = await SecureStorage.GetAsync("Role");
@@ -282,6 +298,7 @@ namespace Hotel.Droid.Activities
 						{
 							MainThread.BeginInvokeOnMainThread(() =>
 							{
+								SetBreakfastRequests();
 								SetMealRequests();
 							});
 							break;
@@ -292,6 +309,7 @@ namespace Hotel.Droid.Activities
 							{
 								SetBasicServiceRequests();
 								SetTransferRequests();
+								SetBreakfastRequests();
 								SetMealRequests();
 							});
 							break;
@@ -308,131 +326,27 @@ namespace Hotel.Droid.Activities
 		{
 			//Baggage Requests
 			this.baggageRequestConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_BaggageRequest_request_constraint);
-
-			this.baggageRequestClickObservable?.Dispose();
-			this.baggageRequestClickObservable = Observable.FromEventPattern(
-					handler => baggageRequestConstraint.Click += handler,
-					handler => baggageRequestConstraint.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.Select(x => Observable.FromAsync(async () =>
-				{
-					await GoToBasicServiceRequestMonitorActivity(Enums.HotelServices.Baggage.ToString());
-				}))
-				.Concat()
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe();
+			baggageRequestConstraint.Click += BaggageRequestConstraint_Click;
 
 			//Do not Disturb
 			this.doNotDisturbConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_DoNotDisturb_request_constraint);
-
-			this.doNotDisturbClickObservable?.Dispose();
-			this.doNotDisturbClickObservable = Observable.FromEventPattern(
-					handler => this.doNotDisturbConstraint.Click += handler,
-					handler => this.doNotDisturbConstraint.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.Select(x => Observable.FromAsync(async () =>
-				{
-					await GoToBasicServiceRequestMonitorActivity(Enums.RoomServices.DoNotDisturb.ToString());
-				}))
-				.Concat()
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe();
-
-			//Breakfast in Bed
-			this.breakfastInBedConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_BreakfastInBed_request_constraint);
-
-			this.breakfastInBedClickObservable?.Dispose();
-			this.breakfastInBedClickObservable = Observable.FromEventPattern(
-					handler => this.breakfastInBedConstraint.Click += handler,
-					handler => this.breakfastInBedConstraint.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.Select(x => Observable.FromAsync(async () =>
-				{
-					await GoToBasicServiceRequestMonitorActivity(Enums.RoomServices.Breakfast.ToString());
-				}))
-				.Concat()
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe();
+			this.doNotDisturbConstraint.Click += DoNotDisturbConstraint_Click;
 
 			//AC on Demand Request
 			this.acOnDemandConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_ACOnDemand_request_constraint);
-
-			this.acOnDemandClickObservable?.Dispose();
-			this.acOnDemandClickObservable = Observable.FromEventPattern(
-					handler => this.acOnDemandConstraint.Click += handler,
-					handler => this.acOnDemandConstraint.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.Select(x => Observable.FromAsync(async () =>
-				{
-					await GoToBasicServiceRequestMonitorActivity(Enums.RoomServices.ACOnDemand.ToString());
-				}))
-				.Concat()
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe();
+			this.acOnDemandConstraint.Click += AcOnDemandConstraint_Click;
 
 			//Extra Amenities Requests
 			this.extraAmenitiesConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_ExtraAmenities_request_constraint);
-
-			this.extraAmenitiesClickObservable?.Dispose();
-			this.extraAmenitiesClickObservable = Observable.FromEventPattern(
-					handler => this.extraAmenitiesConstraint.Click += handler,
-					handler => this.extraAmenitiesConstraint.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.Select(x => Observable.FromAsync(async () =>
-				{
-					await GoToBasicServiceRequestMonitorActivity(Enums.RoomServices.Amenities.ToString());
-				}))
-				.Concat()
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe();
+			this.extraAmenitiesConstraint.Click += ExtraAmenitiesConstraint_Click;
 
 			//Late Check Out Requests
 			this.lateCheckOutConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_LateCheckout_request_constraint);
-
-			this.lateCheckOutClickObservable?.Dispose();
-			this.lateCheckOutClickObservable = Observable.FromEventPattern(
-					handler => this.lateCheckOutConstraint.Click += handler,
-					handler => this.lateCheckOutConstraint.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.Select(x => Observable.FromAsync(async () =>
-				{
-					await GoToBasicServiceRequestMonitorActivity(Enums.HotelServices.LateCheckOut.ToString());
-				}))
-				.Concat()
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe();
+			this.lateCheckOutConstraint.Click += LateCheckOutConstraint_Click;
 
 			//Early Check in Requests
 			this.earlyCheckInConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_EarlyCheckin_request_constraint);
-
-			this.earlyCheckInClickObservable?.Dispose();
-			this.earlyCheckInClickObservable = Observable.FromEventPattern(
-					handler => this.earlyCheckInConstraint.Click += handler,
-					handler => this.earlyCheckInConstraint.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.Select(x => Observable.FromAsync(async () =>
-				{
-					await GoToBasicServiceRequestMonitorActivity(Enums.HotelServices.EarlyCheckIn.ToString());
-				}))
-				.Concat()
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe();
-
-
+			this.earlyCheckInConstraint.Click += EarlyCheckInConstraint_Click;
 
 			//DoNotDisturb
 			GetDoNotDisturbReceivedRequests();
@@ -455,54 +369,106 @@ namespace Hotel.Droid.Activities
 			InitBaggageRequestsListeners();
 		}
 
+		private async void EarlyCheckInConstraint_Click(object sender, EventArgs e)
+		{
+			await GoToBasicServiceRequestMonitorActivity(Enums.HotelServices.EarlyCheckIn.ToString());
+		}
+
+		private async void LateCheckOutConstraint_Click(object sender, EventArgs e)
+		{
+			if (this.buttonsClickRregulator.GetAndSet(nameof(AdministrationActivity)))
+				return;
+
+			await GoToBasicServiceRequestMonitorActivity(Enums.HotelServices.LateCheckOut.ToString());
+		}
+
+		private async void ExtraAmenitiesConstraint_Click(object sender, EventArgs e)
+		{
+			if (this.buttonsClickRregulator.GetAndSet(nameof(AdministrationActivity)))
+				return;
+
+			await GoToBasicServiceRequestMonitorActivity(Enums.RoomServices.Amenities.ToString());
+		}
+
+		private async void AcOnDemandConstraint_Click(object sender, EventArgs e)
+		{
+			if (this.buttonsClickRregulator.GetAndSet(nameof(AdministrationActivity)))
+				return;
+
+			await GoToBasicServiceRequestMonitorActivity(Enums.RoomServices.ACOnDemand.ToString());
+		}
+
+		private async void DoNotDisturbConstraint_Click(object sender, EventArgs e)
+		{
+			if (this.buttonsClickRregulator.GetAndSet(nameof(AdministrationActivity)))
+				return;
+
+			await GoToBasicServiceRequestMonitorActivity(Enums.RoomServices.DoNotDisturb.ToString());
+		}
+
+		private async void BaggageRequestConstraint_Click(object sender, EventArgs e)
+		{
+			if (this.buttonsClickRregulator.GetAndSet(nameof(AdministrationActivity)))
+				return;
+
+			await GoToBasicServiceRequestMonitorActivity(Enums.HotelServices.Baggage.ToString());
+		}
+
 		private void SetTransferRequests()
 		{
 			//Transfer Requests
 			this.transferRequestConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_transfer_request_constraint);
-
-			this.transferRequestClickObservable?.Dispose();
-			this.transferRequestClickObservable = Observable.FromEventPattern(
-					handler => transferRequestConstraint.Click += handler,
-					handler => transferRequestConstraint.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.Select(x => Observable.FromAsync(async () =>
-				{
-					await GotToTransferRequestsMonitorActivity();
-				}))
-				.Concat()
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe();
+			transferRequestConstraint.Click += TransferRequestConstraint_Click;
 
 			//Transfer Requests
 			GetTransferReceivedRequests();
 			InitTransferRequestListeners();
 		}
 
+		private async void TransferRequestConstraint_Click(object sender, EventArgs e)
+		{
+			if (this.buttonsClickRregulator.GetAndSet(nameof(AdministrationActivity)))
+				return;
+
+			await GotToTransferRequestsMonitorActivity();
+		}
+
 		private void SetMealRequests()
 		{
 			//MeaL Requests
 			this.mealRequestsConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_meal_request_constraint);
-
-			this.mealRequestClickObservable?.Dispose();
-			this.mealRequestClickObservable = Observable.FromEventPattern(
-					handler => mealRequestsConstraint.Click += handler,
-					handler => mealRequestsConstraint.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.Select(x => Observable.FromAsync(async () =>
-				{
-					await GoToMealRequestMonitorActivity();
-				}))
-				.Concat()
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe();
+			mealRequestsConstraint.Click += MealRequestsConstraint_Click;
 
 			//Meal Requests
 			GetMealReceivedRequests();
 			InitMealRequestListeners();
+		}
+
+		private async void MealRequestsConstraint_Click(object sender, EventArgs e)
+		{
+			if (this.buttonsClickRregulator.GetAndSet(nameof(AdministrationActivity)))
+				return;
+
+			await GoToMealRequestMonitorActivity();
+		}
+
+		private void SetBreakfastRequests()
+		{
+			//Breakfast Requests
+			this.breakfastRequestConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_BreakfastInBed_request_constraint);
+			this.breakfastRequestConstraint.Click += BreakfastRequestsConstraint_Click;
+
+			//Breakfast Requests
+			GetBreakfastReceivedRequests();
+			InitBreakfastRequestListeners();
+		}
+
+		private async void BreakfastRequestsConstraint_Click(object sender, EventArgs e)
+		{
+			if (this.buttonsClickRregulator.GetAndSet(nameof(AdministrationActivity)))
+				return;
+
+			await GotToBreakfastRequestsMonitorActivity();
 		}
 
 		#region DoNotDisturb
@@ -587,6 +553,37 @@ namespace Hotel.Droid.Activities
 
 			firebaseMealRequestsQuery.AddChildEventListener(firebaseMealRequestsChildEventListener);
 		}
+		#endregion
+
+		#region BreakfastRequests
+
+		private void GetBreakfastReceivedRequests()
+		{
+			//Get all Requests that have status as received
+			if (firebaseBreakfastReceivedRequestsChildEventListener != null)
+				firebaseBreakfastReceivedRequestsQuery?.RemoveEventListener(firebaseBreakfastReceivedRequestsChildEventListener);
+
+			if (firebaseBreakfastReceivedRequestsQuery == null)
+				firebaseBreakfastReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.RoomServices.Breakfast)).OrderByChild("Status").StartAt((int)Enums.BasicServiceRequestsStatus.Received).EndAt((int)Enums.BasicServiceRequestsStatus.Keep);
+
+			firebaseBreakfastReceivedRequestsChildEventListener = new FirebaseBasicServiceReceivedRequestEventListener(this, Utils.GetCollectionName(Enums.RoomServices.Breakfast));
+			firebaseBreakfastReceivedRequestsQuery.AddListenerForSingleValueEvent(firebaseBreakfastReceivedRequestsChildEventListener);
+		}
+
+		private void InitBreakfastRequestListeners()
+		{
+			//Listen for all changes in the Requests
+			if (firebaseBreakfastRequestsChildEventListener != null)
+				firebaseBreakfastRequestsQuery?.RemoveEventListener(firebaseBreakfastRequestsChildEventListener);
+
+			if (firebaseBreakfastRequestsQuery == null)
+				firebaseBreakfastRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.RoomServices.Breakfast)).OrderByChild("Status");
+
+			firebaseBreakfastRequestsChildEventListener = new FirebaseRequestChildEventListener(this, Utils.GetCollectionName(Enums.RoomServices.Breakfast));
+
+			firebaseBreakfastRequestsQuery.AddChildEventListener(firebaseBreakfastRequestsChildEventListener);
+		}
+
 		#endregion
 
 		#region EarlyCheckIn
@@ -937,6 +934,23 @@ namespace Hotel.Droid.Activities
 			{
 				Intent mealRequestsMonitorActivityIntent = new Intent(Application.Context, typeof(MealRequestsMonitorActivity));
 				StartActivity(mealRequestsMonitorActivityIntent);
+			}
+			else
+			{
+				UIHelper.ShowSnackBar(this, GetString(Resource.String.UnauthorizedOnMonitor), Snackbar.LengthLong, this.ParentView);
+			}
+		}
+
+		private async Task GotToBreakfastRequestsMonitorActivity()
+		{
+			await AuthFireBaseIfRequired();
+
+			string role = await SecureStorage.GetAsync("Role");
+
+			if (role == Enums.Role.Chef.ToString() || role == Enums.Role.PartnersAdministrator.ToString())
+			{
+				Intent breakfastRequestsMonitorActivityIntent = new Intent(Application.Context, typeof(BreakfastRequestsMonitorActivity));
+				StartActivity(breakfastRequestsMonitorActivityIntent);
 			}
 			else
 			{
