@@ -38,5 +38,17 @@ namespace Hotel.Droid.Factories
 
 			return breakfastRequest;
 		}
+	
+		public static BreakfastMenuItemFlatModel BreakfastRequestBasketItemToBreakfastItemFlatModel(BreakfastRequestBasketItem basketItem)
+		{
+			BreakfastMenuItemFlatModel mealMenuItemFlatModel = new BreakfastMenuItemFlatModel
+			{
+				Id = basketItem.Id,				
+				Quantity = basketItem.Quantity,
+				Title = basketItem.Title
+			};
+			return mealMenuItemFlatModel;
+		}
+		
 	}
 }

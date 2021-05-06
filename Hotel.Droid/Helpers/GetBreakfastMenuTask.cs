@@ -1,8 +1,10 @@
 ﻿using Android.App;
 using Android.OS;
+using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
 using Hotel.Droid.Interfaces;
+using Hotel.Droid.Services;
 using Newtonsoft.Json;
 using System;
 using System.Net.Http;
@@ -31,7 +33,12 @@ namespace Hotel.Droid.Helpers
 					Func<Task> GetMealMenuModel = async () =>
 					{
 						HttpResponseMessage resultsresponse = await httpClient.GetAsync(Urls.GetBreakfastMenuUrl());
-						this.breakfastMenuModel = JsonConvert.DeserializeObject<BreakfastMenu>(resultsresponse.Content.ReadAsStringAsync().Result);
+
+						string menuJsonString = resultsresponse.Content.ReadAsStringAsync().Result;
+
+						ServicesProvider.Cache.Set(Enums.CacheItem.BreakfastMenu.ToString(),menuJsonString,TimeSpan.MaxValue);
+
+						this.breakfastMenuModel = JsonConvert.DeserializeObject<BreakfastMenu>(menuJsonString);
 					};
 
 					GetMealMenuModel().Wait();

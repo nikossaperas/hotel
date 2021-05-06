@@ -193,6 +193,7 @@ namespace Framework.Common
 		public enum CacheItem
 		{
 			RoomsModel,
+			BreakfastMenu,
 			Events,
 			InformationItems,
 			HotelConfiguration

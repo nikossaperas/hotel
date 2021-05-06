@@ -4,6 +4,7 @@ using Android.Views;
 using Android.Widget;
 using AndroidX.AppCompat.Widget;
 using AndroidX.CardView.Widget;
+using AndroidX.ConstraintLayout.Widget;
 using AndroidX.RecyclerView.Widget;
 using Hotel.Droid.Listeners;
 
@@ -17,6 +18,7 @@ namespace Hotel.Droid.ViewHolders
 		public TextView TextViewData { get; private set; }
 		public TextView TextViewTotal { get; set; }
 		public AppCompatImageView ImageView { get; private set; }
+		public ConstraintLayout CliclkableConstraint { get; private set; }
 		public Button ButtonInProgress { get; private set; }
 
 		private RequestedServiceItemClickListener RequestedServiceItemClickListener { get; set; }
@@ -24,6 +26,7 @@ namespace Hotel.Droid.ViewHolders
 		public RequestedServicesViewHolder(View itemView) : base(itemView)
 		{
 			ImageView = itemView.FindViewById<AppCompatImageView>(Resource.Id.requested_service_item_image);
+			CliclkableConstraint = itemView.FindViewById<ConstraintLayout>(Resource.Id.requested_service_clickable_constraint);
 			TextViewStatus = itemView.FindViewById<TextView>(Resource.Id.requested_service_item_status_textview);
 			TextViewTotal = itemView.FindViewById<TextView>(Resource.Id.requested_service_item_total_textview);
 			TextViewTitle = itemView.FindViewById<TextView>(Resource.Id.requested_service_item_title_textview);
@@ -58,6 +61,14 @@ namespace Hotel.Droid.ViewHolders
 
 			this.ButtonInProgress.Click -= ButtonInProgress_Click;
 			this.ButtonInProgress.Click += ButtonInProgress_Click;
+
+			this.CliclkableConstraint.Click -= CliclkableConstraint_Click;
+			this.CliclkableConstraint.Click += CliclkableConstraint_Click;
+		}
+
+		private void CliclkableConstraint_Click(object sender, EventArgs e)
+		{
+			this.RequestedServiceItemClickListener?.OnClick(sender as View, base.ItemView);
 		}
 
 		private void ButtonInProgress_Click(object sender, EventArgs e)

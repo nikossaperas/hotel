@@ -127,7 +127,8 @@
     <Compile Include="Adapters\TransferRequestPagerAdapter.cs" />
     <Compile Include="Adapters\TransferRequestsMonitorItemsAdapter.cs" />
     <Compile Include="CustomViews\BasicServiceDialogFragment.cs" />
-    <Compile Include="CustomViews\BasketDialogFragment.cs" />
+    <Compile Include="CustomViews\BreakfastRequestDetailsDialogFragment.cs" />
+    <Compile Include="CustomViews\MealRequestDetailsDialogFragment.cs" />
     <Compile Include="CustomViews\CustomAlertDialog.cs" />
     <Compile Include="CustomViews\CustomMapFragment.cs" />
     <Compile Include="CustomViews\FixedSpeedScroller.cs" />
@@ -482,7 +483,7 @@
     <AndroidResource Include="Resources\layout\alert_dialog_basic_service.xml" />
   </ItemGroup>
   <ItemGroup>
-    <AndroidResource Include="Resources\layout\alert_dialog_basket.xml" />
+    <AndroidResource Include="Resources\layout\alert_dialog_meal_request_basket.xml" />
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\layout\alert_dialog_map.xml" />
@@ -1325,6 +1326,9 @@
     <AndroidResource Include="Resources\layout\holder_breakfast_request_order_item.xml">
       <SubType>Designer</SubType>
     </AndroidResource>
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\alert_dialog_breakfast_request_basket.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.

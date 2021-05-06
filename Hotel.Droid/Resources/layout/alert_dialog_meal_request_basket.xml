@@ -1,7 +1,7 @@
 <ScrollView
   xmlns:android="http://schemas.android.com/apk/res/android"
   xmlns:app="http://schemas.android.com/apk/res-auto" 
-  android:id="@+id/alert_dialog_basket_scroll_view"
+  android:id="@+id/alert_dialog_meal_request_basket_scroll_view"
   android:background="@color/colorBackground"
   android:layout_alignParentTop = "true"
   android:layout_width="match_parent"
@@ -14,7 +14,7 @@
     android:layout_height="wrap_content">
 
     <TextView
-        android:id="@+id/alert_dialog_basket_meal_location_textview"
+        android:id="@+id/alert_dialog_meal_request_basket_meal_location_textview"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="The meal will be delivered at"
@@ -30,7 +30,7 @@
         app:layout_constraintTop_toTopOf="parent"/>
 
     <RadioGroup
-        android:id="@+id/alert_dialog_basket_radio_group"
+        android:id="@+id/alert_dialog_meal_request_basket_radio_group"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
@@ -42,23 +42,23 @@
         android:gravity="center_horizontal"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/alert_dialog_basket_meal_location_textview">
+        app:layout_constraintTop_toBottomOf="@+id/alert_dialog_meal_request_basket_meal_location_textview">
 
         <RadioButton
-            android:id="@+id/alert_dialog_basket_restaurant_checkbox"
+            android:id="@+id/alert_dialog_meal_request_basket_restaurant_checkbox"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="The Restaurant"/>
 
         <RadioButton
-            android:id="@+id/alert_dialog_basket_dummy_checkbox"
+            android:id="@+id/alert_dialog_meal_request_basket_dummy_checkbox"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:visibility="invisible"
             android:text=""/>
 
         <RadioButton
-            android:id="@+id/alert_dialog_basket_room_checkbox"
+            android:id="@+id/alert_dialog_meal_request_basket_room_checkbox"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="The Room"/>
@@ -66,15 +66,15 @@
     </RadioGroup>
 
     <View
-        android:id="@+id/alert_dialog_basket_top_horizontal_view"
+        android:id="@+id/alert_dialog_meal_request_basket_top_horizontal_view"
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_marginTop="5dp"
-        app:layout_constraintTop_toBottomOf="@+id/alert_dialog_basket_radio_group"
+        app:layout_constraintTop_toBottomOf="@+id/alert_dialog_meal_request_basket_radio_group"
         android:background="@color/colorPrimaryLight"/>
 
     <TextView
-        android:id="@+id/alert_dialog_basket_order_textview"
+        android:id="@+id/alert_dialog_meal_request_basket_order_textview"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Order Details"
@@ -87,18 +87,18 @@
         android:singleLine="true"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/alert_dialog_basket_top_horizontal_view"/>
+        app:layout_constraintTop_toBottomOf="@+id/alert_dialog_meal_request_basket_top_horizontal_view"/>
 
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/alert_dialog_basket_recyclerView"
+        android:id="@+id/alert_dialog_meal_request_basket_recyclerView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/alert_dialog_basket_order_textview"/>
+        app:layout_constraintTop_toBottomOf="@+id/alert_dialog_meal_request_basket_order_textview"/>
 
     <TextView
-        android:id="@+id/alert_dialog_basket_total_textview"
+        android:id="@+id/alert_dialog_meal_request_basket_total_textview"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="15dp"
@@ -108,20 +108,20 @@
         android:textStyle="bold"
         android:singleLine="true"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/alert_dialog_basket_recyclerView"/>
+        app:layout_constraintTop_toBottomOf="@+id/alert_dialog_meal_request_basket_recyclerView"/>
 
     <View
-        android:id="@+id/alert_dialog_basket_bottom_line_view"
+        android:id="@+id/alert_dialog_meal_request_basket_bottom_line_view"
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_marginTop="15dp"
         android:background="@color/colorPrimaryLight"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/alert_dialog_basket_total_textview"/>
+        app:layout_constraintTop_toBottomOf="@+id/alert_dialog_meal_request_basket_total_textview"/>
 
     <TextView
-        android:id="@+id/alert_dialog_basket_notes_text_view"
+        android:id="@+id/alert_dialog_meal_request_basket_notes_text_view"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="15dp"
@@ -131,7 +131,7 @@
         android:textStyle="bold"
         android:singleLine="true"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/alert_dialog_basket_bottom_line_view"/>
+        app:layout_constraintTop_toBottomOf="@+id/alert_dialog_meal_request_basket_bottom_line_view"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
 
