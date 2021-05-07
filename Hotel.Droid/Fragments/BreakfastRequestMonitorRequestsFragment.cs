@@ -326,11 +326,11 @@ namespace Hotel.Droid.Fragments
 
 		public void HandleButtonBClick(string key, Enums.BasicServiceRequestsStatus currentStatus)
 		{
-			Enums.MealRequestStatus? newStatus = null;
+			Enums.BasicServiceRequestsStatus? newStatus = null;
 			if (currentStatus == Enums.BasicServiceRequestsStatus.Received || currentStatus == Enums.BasicServiceRequestsStatus.Keep)
 			{
 				//Accept Clicked
-				newStatus = Enums.MealRequestStatus.Accepted;
+				newStatus = Enums.BasicServiceRequestsStatus.Accepted;
 			}
 			
 			if (newStatus != null)
