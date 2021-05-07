@@ -114,6 +114,8 @@
     <Compile Include="Adapters\BreakfastRequestBasketAdapter.cs" />
     <Compile Include="Adapters\BreakfastRequestCategoriesAdapter.cs" />
     <Compile Include="Adapters\BreakfastRequestCategoryItemsAdapter.cs" />
+    <Compile Include="Adapters\BreakfastRequestsMonitorItemsAdapter.cs" />
+    <Compile Include="Adapters\BreakfastRequestsMonitorMenuAdapter.cs" />
     <Compile Include="Adapters\CarouselAdapter.cs" />
     <Compile Include="Adapters\GalleryAdapter.cs" />
     <Compile Include="Adapters\InfoItemsAdapter.cs" />
@@ -144,15 +146,19 @@
     <Compile Include="Factories\TransferRequestModelsFactory.cs" />
     <Compile Include="Fragments\AccountFragment.cs" />
     <Compile Include="Fragments\BreakfastRequestItemBottomSheetDialogFragment.cs" />
+    <Compile Include="Fragments\BreakfastRequestMonitorMenuFragment.cs" />
+    <Compile Include="Fragments\BreakfastRequestMonitorRequestsFragment.cs" />
     <Compile Include="Fragments\ServicesFragment.cs" />
     <Compile Include="Helpers\GetBreakfastMenuTask.cs" />
     <Compile Include="Interfaces\IAccount.cs" />
-    <Compile Include="Interfaces\IBreakfastActivity.cs" />
+    <Compile Include="Interfaces\IBreakfastHandler.cs" />
     <Compile Include="Interfaces\IBreakfastRequestBasket.cs" />
     <Compile Include="Interfaces\ICache.cs" />
     <Compile Include="Interfaces\IGooglePlayInstallReferrerService.cs" />
     <Compile Include="Interfaces\IHotelAdapter.cs" />
     <Compile Include="Listeners\BreakfastMenuVersionListener.cs" />
+    <Compile Include="Listeners\BreakfastRequestMonitorItemClickListener.cs" />
+    <Compile Include="Listeners\BreakfastRequestMonitorMenuItemClickListener.cs" />
     <Compile Include="Services\BreakfastRequestBasket.cs" />
     <Compile Include="Services\FileCache.cs" />
     <Compile Include="Services\FirebaseClient.cs" />
@@ -220,6 +226,9 @@
     <Compile Include="ViewHolders\BreakfastRequestBasketOrderItemViewHolder.cs" />
     <Compile Include="ViewHolders\BreakfastRequestCategoryItemsViewHolder.cs" />
     <Compile Include="ViewHolders\BreakfastRequestCategoryViewHolder.cs" />
+    <Compile Include="ViewHolders\BreakfastRequestsMonitorItemViewHolder.cs" />
+    <Compile Include="ViewHolders\BreakfastRequestsMonitorMenuCategoryItemViewHolder.cs" />
+    <Compile Include="ViewHolders\BreakfastRequestsMonitorMenuItemViewHolder.cs" />
     <Compile Include="ViewHolders\CarouselViewHolder.cs" />
     <Compile Include="ViewHolders\CommonViewHolder.cs" />
     <Compile Include="ViewHolders\GalleryViewHolder.cs" />
@@ -1330,6 +1339,24 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\layout\alert_dialog_breakfast_request_basket.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\activity_breakfast_requests_monitor.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\fragment_breakfast_requests_monitor_menu.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\holder_breakfast_request_monitor_menu_category_item.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\holder_breakfast_request_monitor_menu_item.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\holder_breakfast_request_monitor_item.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\fragment_breakfast_requests_monitor_requests.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.

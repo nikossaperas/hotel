@@ -4,7 +4,6 @@ using Android.Views;
 using Android.Widget;
 using AndroidX.AppCompat.Widget;
 using AndroidX.RecyclerView.Widget;
-using Framework.Common;
 using Hotel.Droid.Listeners;
 
 namespace Hotel.Droid.ViewHolders

@@ -31,7 +31,7 @@ using Framework.Helpers;
 namespace Hotel.Droid.Activities
 {
 	[Activity(WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
-	public class BreakfastRequestCategoryItemsActivity : AbstractActivity, IBreakfastActivity
+	public class BreakfastRequestCategoryItemsActivity : AbstractActivity, IBreakfastHandler
 	{
 		private RecyclerView BreakfastRequestCategoryItemsRecycler { get; set; }
 		private BreakfastRequestItemBottomSheetDialogFragment BreakfastRequestItemBottomSheetDialogFragment { get; set; }
@@ -346,7 +346,7 @@ namespace Hotel.Droid.Activities
 			}
 		}
 		
-		public void HandleBreakfstMenuModel(BreakfastMenu menu, string message)
+		public void HandleBreakfastMenuModel(BreakfastMenu menu, string message)
 		{
 			if (!UIHelper.IsActivityVisible(this))
 				return;

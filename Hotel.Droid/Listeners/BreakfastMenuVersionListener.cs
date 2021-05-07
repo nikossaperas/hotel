@@ -7,11 +7,11 @@ namespace Hotel.Droid.Listeners
 {
 	public class BreakfastMenuVersionListener : Java.Lang.Object, IValueEventListener
 		{
-			private WeakReference<IBreakfastActivity> weakActivity;
+			private WeakReference<IBreakfastHandler> weakActivity;
 
-			public BreakfastMenuVersionListener(IBreakfastActivity activity)
+			public BreakfastMenuVersionListener(IBreakfastHandler activity)
 			{
-				this.weakActivity = new WeakReference<IBreakfastActivity>(activity);
+				this.weakActivity = new WeakReference<IBreakfastHandler>(activity);
 			}
 
 			public void OnCancelled(DatabaseError error)
@@ -21,7 +21,7 @@ namespace Hotel.Droid.Listeners
 
 			public void OnDataChange(DataSnapshot snapshot)
 			{
-				this.weakActivity.TryGetTarget(out IBreakfastActivity activity);
+				this.weakActivity.TryGetTarget(out IBreakfastHandler activity);
 				if (activity != null && snapshot?.Value != null)
 				{
 					string version = snapshot?.Value?.ToString();

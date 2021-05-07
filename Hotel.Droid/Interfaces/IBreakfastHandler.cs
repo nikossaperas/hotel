@@ -2,9 +2,9 @@
 
 namespace Hotel.Droid.Interfaces
 {
-	public interface IBreakfastActivity
+	public interface IBreakfastHandler
 	{
 		void HandleBreakfastMenuVersion(string version);
-		void HandleBreakfstMenuModel(BreakfastMenu menu, string message);
+		void HandleBreakfastMenuModel(BreakfastMenu menu, string message);
 	}
 }

@@ -35,7 +35,7 @@ using Hotel.Droid.Listeners;
 namespace Hotel.Droid.Activities
 {
 	[Activity(WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
-	public class BreakfastRequestBasketActivity : AbstractActivity, IBreakfastActivity
+	public class BreakfastRequestBasketActivity : AbstractActivity, IBreakfastHandler
 	{
 		private RecyclerView BreakfastItemsRecycler { get; set; }
 		private ProgressBar BreakfastSubmitProgressBar { get; set; }
@@ -195,7 +195,7 @@ namespace Hotel.Droid.Activities
 
 		}
 
-		public void HandleBreakfstMenuModel(BreakfastMenu menu, string message)
+		public void HandleBreakfastMenuModel(BreakfastMenu menu, string message)
 		{
 			if (!UIHelper.IsActivityVisible(this))
 				return;

@@ -272,6 +272,9 @@
   <string name="MealRequestsMonitor">
     Meal Requests Monitor
   </string>
+    <string name="BreakfastRequestsMonitor">
+    Breakfast Requests Monitor
+  </string>
   <string name="Event">
     Event
   </string>
