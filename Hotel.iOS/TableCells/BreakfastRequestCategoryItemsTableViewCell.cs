@@ -59,11 +59,12 @@ namespace Hotel.iOS
             {
                 try
                 {
+                    if(string.IsNullOrEmpty(imageName))
+                        return;
+
                     FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
                      .LoadUrl(Urls.GetBreakfastImageUrl(imageName, widthPixelsSize, heightPixelsSize))
                      .Retry(Constants.ImageRetryAttempts);
-
-                   
 
                     UIImage uiImageOne = await getImageTask.AsUIImageAsync();
 
@@ -95,16 +96,17 @@ namespace Hotel.iOS
             {
                 try
                 {
+                    if(string.IsNullOrEmpty(imageName))
+                        return;
+
                     FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
                          .LoadUrl(Urls.GetBreakfastImageUrl(imageName, widthPixelsSize, heightPixelsSize))
                          .Retry(Constants.ImageRetryAttempts);
 
-                    if (!isAvailable)
-                    {
-                        //getImageTask.Transform(new GrayscaleTransformation());
-                    }
+                     UIImage uiImageTwo = await getImageTask.AsUIImageAsync();
 
-                    UIImage uiImageTwo = await getImageTask.AsUIImageAsync();
+                    if (!isAvailable)
+                        uiImageTwo = uiImageTwo.Grayscale();
 
                     if (this.SecondItemId != id)
                         return;
