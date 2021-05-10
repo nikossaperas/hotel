@@ -20,6 +20,7 @@ using Foundation;
 using Microsoft.AppCenter.Analytics;
 using static Hotel.iOS.Helpers.NativeDisposer;
 using Hotel.iOS.Services;
+using Newtonsoft.Json;
 
 namespace Hotel.iOS.ViewControllers
 {
@@ -50,6 +51,8 @@ namespace Hotel.iOS.ViewControllers
         private IObservable<BasicServiceRequest> ServiceRequestObservable { get; set; }
         private IDisposable ServiceRequestSubscription { get; set; }
 
+        private bool Completed;
+
         public BasicServiceViewController(IntPtr handle) : base(handle)
         {
 
@@ -78,6 +81,7 @@ namespace Hotel.iOS.ViewControllers
             base.ViewWillAppear(animated);
             this.NavigationController.NavigationBar.Hidden = false;
             BindSubscriptions();
+            InitFlow();
         }
 
         public override void ViewWillDisappear(bool animated)
@@ -96,6 +100,16 @@ namespace Hotel.iOS.ViewControllers
             this.SubmitButtonRequlator = new ClickRegulator();
             this.ServiceSubmitUIButton.TouchUpInside += ServiceSubmitUIButton_TouchUpInside;
             base.BindSubscriptions();
+        }
+
+        private void InitFlow()
+        {
+            if(this.Completed)
+            {
+                (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
+                this.Completed = false;
+                return;
+            }            
         }
 
         private async void ServiceSubmitUIButton_TouchUpInside(object sender, EventArgs e)
@@ -177,71 +191,40 @@ namespace Hotel.iOS.ViewControllers
                 Dictionary<string, string> headers = new Dictionary<string, string>();
                 headers.Add("ServerAPIToken", serverAPIToken);
 
-                Tuple<bool, string> result = await iOSUtils.GetJsonAsync(Urls.GetIsRealTimeServiceUrl(this.ServiceType), CancellationToken.None, headers);
-
-                bool requestSuccess = result.Item1;
-                string jsonStringResult = result.Item2;
-
-                if (requestSuccess && jsonStringResult != null)
+                //Check the Cache first for the Hotelconfiguration object - if not exists make the web request and store it
+                string hotelConfigurationJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
+                if (string.IsNullOrEmpty(hotelConfigurationJsonString))
                 {
-                    bool isRealTime = bool.Parse(jsonStringResult);
+                    Tuple<bool, string> isRealTimeResult = await iOSUtils.GetJsonAsync(Urls.GetHotelConfiguration(), CancellationToken.None, headers);
 
-                    this.BasicServiceRequest.Status = isRealTime ? Enums.BasicServiceRequestsStatus.Received : Enums.BasicServiceRequestsStatus.Keep;
+                    bool requestSuccess = isRealTimeResult.Item1;
+                    hotelConfigurationJsonString = isRealTimeResult.Item2;
 
-                    DatabaseReference databaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Utils.GetServiceRequestUrl(this.ServiceRequestCollectionName));
-
-                    DatabaseReference childReference = databaseReference.GetChildByAutoId();
-
-                    childReference.SetValue(BasicServiceRequestModelsFactory.ToMutableDictionary(this.BasicServiceRequest));
-
-                    this.BasicServiceRequest.Key = childReference.Key;
-
-                    if (string.IsNullOrEmpty(this.BasicServiceRequest.Key))
+                    if (requestSuccess)
                     {
-                        InvokeOnMainThread(() =>
-                        {
-                            if (!UIHelpers.IsViewControllerVisible(this))
-                                return;
-
-                            this.SubmitButtonRequlator?.Reset(nameof(ServiceSubmitUIButton_TouchUpInside));
-                            ServiceRequestButtonStopLoading();
-                            ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
-                        });
-
-                        return;
-                    }
-
-                    if (isRealTime)
-                    {
-                        HandleFirebaseServiceRequestResponse();
-                    }
-                    else
-                    {
-                        InvokeOnMainThread(() =>
-                        {
-                            if (!UIHelpers.IsViewControllerVisible(this))
-                                return;
-
-                            ServiceRequestButtonStopLoading();
-
-                            string message = $"{iOSConstants.GeneralThankYouMessage} \n {Constants.HotelName} {iOSConstants.YouWillBeNotifiedForYourUpcomingRequest}";
-
-                            UIUserNotificationType settings = UIApplication.SharedApplication.CurrentUserNotificationSettings.Types;
-                            bool pushNotificationsEnabled = settings != UIUserNotificationType.None;
-
-                            if (pushNotificationsEnabled)
-                            {
-                                ServicesProvider.AlertProvider.Show(message);
-                            }
-                            else
-                            {
-                                message += $"\n\n " + string.Format(iOSConstants.EnablePushNotifications, Constants.HotelName);
-                                ServicesProvider.AlertProvider.Show(message, new OpenApplicationSettingsClickListener());
-                            }
-                        });
+                        ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(), hotelConfigurationJsonString, TimeSpan.MaxValue);
                     }
                 }
-                else
+
+                bool isRealTime = false;
+                if (!string.IsNullOrEmpty(hotelConfigurationJsonString))
+                {
+                    HotelConfiguration servicesConfiguration = JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationJsonString);
+                    servicesConfiguration.ServicesConfiguration.TryGetValue(Enums.RoomServices.Breakfast.ToString(), out bool isRelaTimeValue);
+                    isRealTime = isRelaTimeValue;
+                }
+
+                this.BasicServiceRequest.Status = isRealTime ? Enums.BasicServiceRequestsStatus.Received : Enums.BasicServiceRequestsStatus.Keep;
+
+                DatabaseReference databaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Utils.GetServiceRequestUrl(this.ServiceRequestCollectionName));
+
+                DatabaseReference childReference = databaseReference.GetChildByAutoId();
+
+                childReference.SetValue(BasicServiceRequestModelsFactory.ToMutableDictionary(this.BasicServiceRequest));
+
+                this.BasicServiceRequest.Key = childReference.Key;
+
+                if (string.IsNullOrEmpty(this.BasicServiceRequest.Key))
                 {
                     InvokeOnMainThread(() =>
                     {
@@ -252,7 +235,41 @@ namespace Hotel.iOS.ViewControllers
                         ServiceRequestButtonStopLoading();
                         ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
                     });
+
+                    return;
                 }
+
+                if (isRealTime)
+                {
+                    HandleFirebaseServiceRequestResponse();
+                }
+                else
+                {
+                    InvokeOnMainThread(() =>
+                    {
+                        if (!UIHelpers.IsViewControllerVisible(this))
+                            return;
+
+                        ServiceRequestButtonStopLoading();
+
+                        string message = $"{iOSConstants.GeneralThankYouMessage} \n {Constants.HotelName} {iOSConstants.YouWillBeNotifiedForYourUpcomingRequest}";
+
+                        UIUserNotificationType settings = UIApplication.SharedApplication.CurrentUserNotificationSettings.Types;
+                        bool pushNotificationsEnabled = settings != UIUserNotificationType.None;
+
+                        if (pushNotificationsEnabled)
+                        {
+                            ServicesProvider.AlertProvider.Show(message);
+                        }
+                        else
+                        {
+                            message += $"\n\n " + string.Format(iOSConstants.EnablePushNotifications, Constants.HotelName);
+                            ServicesProvider.AlertProvider.Show(message, new OpenApplicationSettingsClickListener());
+                        }
+                    });
+                }
+
+
             }
             catch (Exception ex)
             {
@@ -518,6 +535,7 @@ namespace Hotel.iOS.ViewControllers
         public override void Activated()
         {
             BindSubscriptions();
+            InitFlow();
             base.Activated();
         }
 
@@ -533,7 +551,7 @@ namespace Hotel.iOS.ViewControllers
             if (this.BasicServiceRequest?.Key != null && this.BasicServiceRequest.Status == Enums.BasicServiceRequestsStatus.Received)
             {
                 UpdateBasicServiceRequestStatus(Enums.BasicServiceRequestsStatus.UserCanceled);
-            }            
+            }
         }
 
         private void CancelBasicServiceRequestOnBackground()
@@ -544,7 +562,7 @@ namespace Hotel.iOS.ViewControllers
                 {
                     if (this.BasicServiceRequest?.Key != null && this.BasicServiceRequest.Status == Enums.BasicServiceRequestsStatus.Received)
                     {
-                        var iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelMealServiceRequest", ExpirationHandler);
+                        var iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelBasicServiceRequest", ExpirationHandler);
 
                         string firebaseUserToken = string.Empty;
                         ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler((token, error) => { firebaseUserToken = token; }));
@@ -560,7 +578,40 @@ namespace Hotel.iOS.ViewControllers
                         await iOSUtils.GetJson(updateMealRequestStatusURL, CancellationToken.None, headers);
 
                         UIApplication.SharedApplication.EndBackgroundTask(iOSTaskId);
-                    }                   
+                    }
+                });
+            }
+            catch (Exception ex)
+            {
+                Crashes.TrackError(ex);
+            }
+        }
+
+        private void UpdateBasicServiceRequestOnBackground(Enums.BasicServiceRequestsStatus status)
+        {
+            try
+            {
+                Task.Run(async () =>
+                {
+                    if (this.BasicServiceRequest?.Key != null)
+                    {
+                        var iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelBasicServiceRequest", ExpirationHandler);
+
+                        string firebaseUserToken = string.Empty;
+                        ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler((token, error) => { firebaseUserToken = token; }));
+
+                        var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+
+                        var headers = new Dictionary<string, string>();
+                        headers.Add("ServerAPIToken", serverAPIToken);
+                        headers.Add("FirebaseUserToken", firebaseUserToken);
+
+                        string updateMealRequestStatusURL = Urls.GetBasicServiceStatusUpdateUrl(Utils.GetServiceType(this.ServiceRequestCollectionName), this.BasicServiceRequest.Key, ((int)status).ToString(), "NaN");
+
+                        await iOSUtils.GetJson(updateMealRequestStatusURL, CancellationToken.None, headers);
+
+                        UIApplication.SharedApplication.EndBackgroundTask(iOSTaskId);
+                    }
                 });
             }
             catch (Exception ex)
@@ -590,7 +641,6 @@ namespace Hotel.iOS.ViewControllers
         {
             ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler((token, error) =>
             {
-
                 Task.Run(async () =>
                 {
                     var firebaseUserToken = token;
@@ -602,7 +652,7 @@ namespace Hotel.iOS.ViewControllers
 
                     string updateBasicServiceStatusURL = Urls.GetBasicServiceStatusUpdateUrl(Utils.GetServiceType(this.ServiceRequestCollectionName), this.BasicServiceRequest.Key, ((int)newStatus).ToString(), "NaN");
 
-                    await Helpers.iOSUtils.GetJson(updateBasicServiceStatusURL, CancellationToken.None, headers);
+                    await iOSUtils.GetJson(updateBasicServiceStatusURL, CancellationToken.None, headers);
                 });
 
             }));
@@ -638,7 +688,8 @@ namespace Hotel.iOS.ViewControllers
             {
                 case Enums.BasicServiceRequestsStatus.Accepted:
                     {
-                        this.ResetServiceViewController();
+                        this.Completed = true;
+                        InitFlow();
                         break;
                     }
 
@@ -648,13 +699,14 @@ namespace Hotel.iOS.ViewControllers
                     DisposeFirebaseSubscriptions();
 
                     //Update the status of the service request to canceled
-                    UpdateBasicServiceRequestStatus(Enums.BasicServiceRequestsStatus.UserCanceled);
-
-                    this.ServiceRequestNoPartnerResponseEllapsedTime = default(int);
-
+                    UpdateBasicServiceRequestOnBackground(Enums.BasicServiceRequestsStatus.UserCanceled);
+                    
                     DisposeServiceRequestSubscriptions();
 
                     ServiceRequestButtonStopLoading();
+
+                    this.Completed = true;
+                    InitFlow();
 
                     break;
                 case Enums.BasicServiceRequestsStatus.Keep:
@@ -662,10 +714,11 @@ namespace Hotel.iOS.ViewControllers
                     //Pressed Keep
                     DisposeFirebaseSubscriptions();
 
+                    ServiceRequestButtonStartLoading();
+
                     //Update the status of the service request to Keep
                     Task.Run(async () =>
                     {
-
                         bool result = await UpdateBasicServiceRequestStatusAsync(Enums.BasicServiceRequestsStatus.Keep);
                         if (result)
                         {
@@ -674,11 +727,32 @@ namespace Hotel.iOS.ViewControllers
                                 if (!UIHelpers.IsViewControllerVisible(this))
                                     return;
 
-                                new TTGSnackbar($"{Constants.HotelName} will notify you about your request.")
+                                ServiceRequestButtonStopLoading();
+
+                                TTGSnackbar messageSnackbar = new TTGSnackbar($"{Constants.HotelName} will notify you about your request.")
                                 {
-                                    Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds),
+                                    Duration = TimeSpan.MaxValue,
                                     BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                                }.Show();
+                                };
+
+                                messageSnackbar.ActionText = "OK";
+                                messageSnackbar.ActionTextColor = UIColor.White;
+                                messageSnackbar.ActionBlock = (snackBar) => {
+                                    this.Completed = true;
+                                    snackBar.Dismiss();
+                                    InitFlow();
+                                };
+                                messageSnackbar.Show();
+
+                            });
+                        }
+                        else
+                        {
+                            this.SubmitButtonRequlator.Reset(nameof(ServiceSubmitUIButton_TouchUpInside));
+
+                            InvokeOnMainThread(() =>
+                            {
+                                ServiceRequestButtonStopLoading();
                             });
                         }
                     });
@@ -687,12 +761,18 @@ namespace Hotel.iOS.ViewControllers
 
                     DisposeServiceRequestSubscriptions();
 
-                    ServiceRequestButtonStopLoading();
-
                     break;
                 case Enums.BasicServiceRequestsStatus.Declined:
-                    //The stuff denied the request
-                    break;
+                    {
+                        //The stuff denied the request
+                        this.SubmitButtonRequlator.Reset(nameof(ServiceSubmitUIButton_TouchUpInside));
+                       
+                        InvokeOnMainThread(() =>
+                        {
+                            ServiceRequestButtonStopLoading();
+                        });
+                        break;
+                    }                    
             }
 
             this.ServiceRequestDialog?.DismissViewController(false, null);

@@ -18,8 +18,8 @@ using Firebase.Database;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 using TTGSnackBar;
-using Microsoft.AppCenter.Analytics;
 using Hotel.iOS.Services;
+using Microsoft.AppCenter.Analytics;
 
 namespace Hotel.iOS
 {
@@ -373,7 +373,6 @@ namespace Hotel.iOS
                 }
                 else
                 {
-
                     BreakfastMenuItemFlatModel item = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == itemId);
                     if (item == null)
                         return;
