@@ -26,6 +26,7 @@ using Hotel.Droid.Listeners;
 using Object = Java.Lang.Object;
 using Observable = System.Reactive.Linq.Observable;
 using Newtonsoft.Json;
+using Android.Graphics;
 
 namespace Hotel.Droid.Activities
 {
@@ -41,6 +42,7 @@ namespace Hotel.Droid.Activities
 		public Button ServiceSubmitButton { get; set; }
 		private ClickRegulator ServiceSubmitClickRegulator {get;set;}
 		public ProgressBar ServiceProgressBar { get; set; }
+	    private Snackbar MessageSnackBar { get; set; }
 		private Subject<BasicServiceRequest> ServiceRequestSubject { get; set; }		
 		private BasicServiceRequest BasicServiceRequestModel { get; set; }
 		private IObservable<BasicServiceRequest> BasicServiceRequestObservable { get; set; }
@@ -513,6 +515,7 @@ namespace Hotel.Droid.Activities
 			if (action == Enums.BasicServiceRequestsStatus.Accepted)
 			{
 				this.ResetControls();
+				this.Finish();
 			}
 			else if (action == Enums.BasicServiceRequestsStatus.Keep)
 			{
@@ -520,55 +523,66 @@ namespace Hotel.Droid.Activities
 				DisposeFirebaseSubscriptions();
 
 				//Update the status of the service request to Keep
-				if (!string.IsNullOrEmpty(this.BasicServiceRequestModel.Key))
-				{
-					Task.Run(async () =>
+				Task.Run(async () =>
 					{
-						bool success = await UpdateServiceStatusAsync(this.BasicServiceRequestModel.Key, this.ServiceRequestCollectionName, Enums.BasicServiceRequestsStatus.Keep);
+						bool success = await UpdateServiceStatusAsync(this.BasicServiceRequestModel?.Key, this.ServiceRequestCollectionName, Enums.BasicServiceRequestsStatus.Keep);
 						if (success)
-						{
-							if(!UIHelper.IsActivityVisible(this))
-								return;
-
+						{							
 							MainThread.BeginInvokeOnMainThread(() =>
 							{
+								if(!UIHelper.IsActivityVisible(this))
+								return;
+
+								this.ServiceProgressBar.Visibility = ViewStates.Gone;
+
 								//Show Snack Bar
-								UIHelper.ShowSnackBar(this, $"{Constants.HotelName} {this.GetString(Resource.String.WillBeNotifiedForYourKeepRequest)}", Snackbar.LengthLong, this.ParentView);
+								string message = $"{Constants.HotelName} {this.GetString(Resource.String.WillBeNotifiedForYourKeepRequest)}";
+								this.MessageSnackBar = UIHelper.GetSnackBar(this.ParentView, message, Snackbar.LengthIndefinite);
+								this.MessageSnackBar.SetAction(GetString(Resource.String.OK), new MessageDialogListener(this));
+								this.MessageSnackBar.SetActionTextColor(Color.White);
+								this.MessageSnackBar.Show();
+
+							});
+						}
+						else
+						{
+							MainThread.BeginInvokeOnMainThread(() =>
+							{ 
+								if(!UIHelper.IsActivityVisible(this))
+								return;
+
+								this.ServiceSubmitClickRegulator.Reset(nameof(ServiceSubmitButton_Click));
+
+								this.ServiceProgressBar.Visibility = ViewStates.Gone;
 							});
 						}
 					});
-				}
 
 				this.basicServiceRequestNoPartnerResponseElapsedTime = default(int);
-
 				DisposeServiceRequestSubscriptions();
-
-				this.ServiceProgressBar.Visibility = ViewStates.Gone;
 			}
 			else if (action == Enums.BasicServiceRequestsStatus.UserCanceled)
 			{
 				//Pressed Cancel - do not wait any more and cancel the request
 				DisposeFirebaseSubscriptions();
 
-				//Update the status of the service request to canceled
-				if (!string.IsNullOrEmpty(this.BasicServiceRequestModel.Key))
-				{
-					UpdateServiceStatus(this.BasicServiceRequestModel.Key, this.ServiceRequestCollectionName, Enums.BasicServiceRequestsStatus.UserCanceled);
-				}
-
+				//Update the status of the service request to canceled				
+				UpdateServiceStatus(this.BasicServiceRequestModel?.Key, this.ServiceRequestCollectionName, Enums.BasicServiceRequestsStatus.UserCanceled);
+				
 				this.basicServiceRequestNoPartnerResponseElapsedTime = default(int);
 
 				DisposeServiceRequestSubscriptions();
 
 				this.ServiceProgressBar.Visibility = ViewStates.Gone;
+
+				this.ServiceSubmitClickRegulator.Reset(nameof(ServiceSubmitButton_Click));
 			}
 			else if (action == Enums.BasicServiceRequestsStatus.Declined)
 			{
 				//The stuff denied the request
+				this.ServiceSubmitClickRegulator.Reset(nameof(ServiceSubmitButton_Click));
 				this.ServiceProgressBar.Visibility = ViewStates.Gone;
 			}
-
-			this.ServiceSubmitClickRegulator.Reset(nameof(ServiceSubmitButton_Click));
 
 			this.BasicServiceRequestDialog?.Dismiss();
 			this.BasicServiceRequestDialog = null;
@@ -636,6 +650,14 @@ namespace Hotel.Droid.Activities
 			{
 				Crashes.TrackError(ex);
 			}
+		}
+
+	    public void HandleMessageDialogSelection()
+		{
+			this.MessageSnackBar?.Dismiss();
+			this.MessageSnackBar = null;
+
+			this.Finish();
 		}
 
 		private class FirebaseBasicServiceRequestsPostTask : AsyncTask
@@ -797,6 +819,22 @@ namespace Hotel.Droid.Activities
 					httpClient?.Dispose();
 				}
 				return null;
+			}
+		}
+
+		private class MessageDialogListener : Java.Lang.Object, View.IOnClickListener
+		{
+			private WeakReference<BasicServicesActivity> weakActivity;
+
+			public MessageDialogListener(BasicServicesActivity activity)
+			{
+				this.weakActivity = new WeakReference<BasicServicesActivity>(activity);
+			}
+
+			public void OnClick(View v)
+			{
+				this.weakActivity.TryGetTarget(out BasicServicesActivity activity);
+				activity?.HandleMessageDialogSelection();
 			}
 		}
 	}
