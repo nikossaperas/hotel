@@ -74,9 +74,7 @@ namespace Hotel.Droid.Adapters
 						breakfastItemHolder.BindSubscriptions();
 
 						breakfastItemHolder.TextViewBreakfastItemTitle.TextFormatted = UIHelper.GetBoldPartString("Title: ", modelItem.Title);
-						breakfastItemHolder.TextViewBreakfastItemShortDescription.TextFormatted = UIHelper.GetBoldPartString("ShortDescription: ", modelItem.ShortDescription);
-						breakfastItemHolder.TextViewBreakfastItemLongDescription.TextFormatted = UIHelper.GetBoldPartString("LongDescription: ", modelItem.LongDescription);
-						breakfastItemHolder.TextViewBreakfastItemPrice.TextFormatted = UIHelper.GetBoldPartString("Price: ", modelItem.Price + " €");
+						breakfastItemHolder.TextViewBreakfastItemShortDescription.TextFormatted = UIHelper.GetBoldPartString("ShortDescription: ", modelItem.ShortDescription);											
 						breakfastItemHolder.RadioButtonIsAvailable.Checked = modelItem.IsAvailable;
 						break;
 					}

@@ -742,6 +742,11 @@ namespace Hotel.Droid.Activities
 							GetTransferReceivedRequests();
 							break;
 						}
+					case nameof(Enums.RoomServices.Breakfast):
+						{
+							GetBreakfastReceivedRequests();
+							break;
+						}
 				}
 
 				if (simpleAudioPlayer != null && !simpleAudioPlayer.IsPlaying)
@@ -788,6 +793,11 @@ namespace Hotel.Droid.Activities
 						GetTransferReceivedRequests();
 						break;
 					}
+				case nameof(Enums.RoomServices.Breakfast):
+					{
+						GetBreakfastReceivedRequests();
+						break;
+					}
 			}
 		}
 
@@ -828,6 +838,11 @@ namespace Hotel.Droid.Activities
 				case nameof(Enums.HotelServices.Transfer):
 					{
 						GetTransferReceivedRequests();
+						break;
+					}
+				case nameof(Enums.RoomServices.Breakfast):
+					{
+						GetBreakfastReceivedRequests();
 						break;
 					}
 			}
@@ -884,6 +899,13 @@ namespace Hotel.Droid.Activities
 						View transferRequestBadge = this.FindViewById<View>(Resource.Id.fragment_administration_transfer_request_badge);
 						if (transferRequestBadge != null)
 							transferRequestBadge.Visibility = count == 0 ? ViewStates.Gone : ViewStates.Visible;
+						break;
+					}
+					case nameof(Enums.RoomServices.Breakfast):
+					{
+						View breakfastRequestBadge = this.FindViewById<View>(Resource.Id.fragment_administration_BreakfastInBed_request_badge);
+						if (breakfastRequestBadge != null)
+							breakfastRequestBadge.Visibility = count == 0 ? ViewStates.Gone : ViewStates.Visible;
 						break;
 					}
 			}

@@ -77,7 +77,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Activities\AbstractActivity.cs" />
-    <Compile Include="Activities\AddMenuItemActivity.cs" />
+    <Compile Include="Activities\AddBreakfastMenuItemActivity.cs" />
+    <Compile Include="Activities\AddMealMenuItemActivity.cs" />
     <Compile Include="Activities\AmenitiesActivity.cs" />
     <Compile Include="Activities\BaggageRequestActivity.cs" />
     <Compile Include="Activities\BasicServiceRequestMonitorActivity.cs" />
@@ -406,7 +407,7 @@
     <AndroidResource Include="Resources\values\dimens.xml" />
   </ItemGroup>
   <ItemGroup>
-    <AndroidResource Include="Resources\layout\activity_add_menu_item.xml" />
+    <AndroidResource Include="Resources\layout\activity_add_meal_menu_item.xml" />
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\layout\activity_amenities_request.xml" />
@@ -1357,6 +1358,9 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\layout\fragment_breakfast_requests_monitor_requests.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\activity_add_breakfast_menu_item.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.

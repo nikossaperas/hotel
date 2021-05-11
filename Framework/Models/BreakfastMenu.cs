@@ -25,8 +25,6 @@ namespace Framework.Models
                     BreakfastMenuItemFlatModel.CategoryId = BreakfastMenuItemModel.CategoryId;
                     BreakfastMenuItemFlatModel.Id = BreakfastMenuItemModel.Id;
                     BreakfastMenuItemFlatModel.Image = BreakfastMenuItemModel.Image;
-                    BreakfastMenuItemFlatModel.LongDescription = BreakfastMenuItemModel.LongDescription;
-                    BreakfastMenuItemFlatModel.Price = BreakfastMenuItemModel.Price;
                     BreakfastMenuItemFlatModel.ShortDescription = BreakfastMenuItemModel.ShortDescription;
                     BreakfastMenuItemFlatModel.Title = BreakfastMenuItemModel.Title;
                     BreakfastMenuItemFlatModel.IsAvailable = BreakfastMenuItemModel.IsAvailable;
@@ -59,12 +57,10 @@ namespace Framework.Models
                     categoryItems.Add(new BreakfastMenuItemModel
                     {
                         Id = BreakfastMenuFlatItemModel.Id,
-                        IsAvailable = BreakfastMenuFlatItemModel.IsAvailable,
-                        Price = BreakfastMenuFlatItemModel.Price,
+                        IsAvailable = BreakfastMenuFlatItemModel.IsAvailable,                       
                         Title = BreakfastMenuFlatItemModel.Title,
                         CategoryId = BreakfastMenuFlatItemModel.CategoryId,
-                        ShortDescription = BreakfastMenuFlatItemModel.ShortDescription,
-                        LongDescription = BreakfastMenuFlatItemModel.LongDescription,
+                        ShortDescription = BreakfastMenuFlatItemModel.ShortDescription,                      
                         Order = BreakfastMenuFlatItemModel.Order,
                         Category = BreakfastMenuFlatItemModel.Category,
                         Image = BreakfastMenuFlatItemModel.Image
@@ -107,11 +103,7 @@ namespace Framework.Models
 
         public string ShortDescription { get; set; }
 
-        public string LongDescription { get; set; }
-
         public string Image { get; set; }
-
-        public string Price { get; set; }
 
         public string CategoryId { get; set; }
 
@@ -156,10 +148,8 @@ namespace Framework.Models
                 CategoryOrder = this.CategoryOrder,
                 Category = this.Category,
                 Id = this.Id,
-                Image = this.Image,
-                LongDescription = this.LongDescription,
-                Order = this.Order,
-                Price = this.Price,
+                Image = this.Image,               
+                Order = this.Order,                
                 ShortDescription = this.ShortDescription,
                 Title = this.Title,
                 CategoryId = this.CategoryId,

@@ -136,7 +136,7 @@ namespace Hotel.Droid.Fragments
 
 		private void Add()
 		{
-			Intent addMenuItemIntent = new Intent(this.Context, typeof(AddMenuItemActivity));
+			Intent addMenuItemIntent = new Intent(this.Context, typeof(AddBreakfastMenuItemActivity));
 			this.Activity.StartActivity(addMenuItemIntent);
 		}
 
