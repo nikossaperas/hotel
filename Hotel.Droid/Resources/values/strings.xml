@@ -3,7 +3,7 @@
   <string name="navigation_drawer_open">Open navigation drawer</string>
   <string name="navigation_drawer_close">Close navigation drawer</string>
   <string name="action_settings">Settings</string>
-  <string name="no_gps_message">Please enable your GPS and submit again</string>
+  <string name="no_gps_message">Please enable your GPS</string>
   <string name="no_gps_permission_message">Please enable location permission to help us verify your identity</string>
   <string name="general_thank_you_message">Thank you!</string>
   <string name="general_error_message">An error occurred</string>

@@ -60,9 +60,24 @@ namespace Hotel.Droid.Helpers
 			if (activity == null || activity.IsFinishing || activity.IsDestroyed)
 				return false;
 
-			AbstractActivity currentActivity = HotelApplication.Instance.GetCurrentActivity();
+			//Current activity is null when this method is called from OnResume event
+			AbstractActivity currentActivity = HotelApplication.Instance?.GetCurrentActivity();
 
-			return activity.GetType() == currentActivity.GetType() && ReferenceEquals(activity, currentActivity);
+			if (currentActivity != null)
+			{
+				if (activity.GetType() != currentActivity.GetType() || !ReferenceEquals(activity, currentActivity))
+					return false;
+			}
+
+			if (activity is AndroidX.AppCompat.App.AppCompatActivity appCompatActivity)
+			{
+				if (appCompatActivity.Lifecycle.CurrentState.IsAtLeast(AndroidX.Lifecycle.Lifecycle.State.Started))
+				{
+					return true;
+				}
+			}
+
+			return false;
 		}
 
 		public static AlertDialog GetAlert(Context context, string title, string message)
