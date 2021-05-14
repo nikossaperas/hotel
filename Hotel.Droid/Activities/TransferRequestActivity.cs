@@ -71,7 +71,7 @@ namespace Hotel.Droid.Activities
 		private AppCompatImageView backToPickUpLocation;
 		private LottieAnimationView mapCenterAnimationView;
 		private HorizontalScrollView horizontalScrollView;
-		
+
 		private ViewPager viewPager;
 		private Subject<Location> currentLocationSubject;
 		private IObservable<Location> currentLocationObservable;
@@ -1278,12 +1278,12 @@ namespace Hotel.Droid.Activities
 
 		private void CancelCurrentTransferRequest()
 		{
-			if (this.transferRequest?.Status != Enums.TransferRequestStatus.Received)
+			if (string.IsNullOrEmpty(this.transferRequest?.Key))
 				return;
 
-			//Update the status of the service request to canceled
-			if (!string.IsNullOrEmpty(this.transferRequest?.Key))
+			if (this.transferRequest?.Status == Enums.TransferRequestStatus.Received)
 			{
+				//Update the status of the service request to canceled
 				UpdateServiceStatus(this.transferRequest.Key, Enums.TransferRequestStatus.UserCanceled);
 			}
 		}
@@ -1502,7 +1502,7 @@ namespace Hotel.Droid.Activities
 						string lon2 = this.destinationLocation.Longitude.ToString(CultureInfo.InvariantCulture);
 
 						httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-						
+
 						HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetMapsRoutePointsUrl(lat1, lon1, lat2, lon2));
 
 						string responseString = await resultsResponse.Content.ReadAsStringAsync();

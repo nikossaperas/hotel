@@ -40,10 +40,10 @@ namespace Hotel.Droid.Activities
 		public virtual void InitializeServiceControls() { }
 		public TextView ServiceTitleTextView { get; set; }
 		public Button ServiceSubmitButton { get; set; }
-		private ClickRegulator ServiceSubmitClickRegulator {get;set;}
+		private ClickRegulator ServiceSubmitClickRegulator { get; set; }
 		public ProgressBar ServiceProgressBar { get; set; }
-	    private Snackbar MessageSnackBar { get; set; }
-		private Subject<BasicServiceRequest> ServiceRequestSubject { get; set; }		
+		private Snackbar MessageSnackBar { get; set; }
+		private Subject<BasicServiceRequest> ServiceRequestSubject { get; set; }
 		private BasicServiceRequest BasicServiceRequestModel { get; set; }
 		private IObservable<BasicServiceRequest> BasicServiceRequestObservable { get; set; }
 		private IDisposable BasicServiceRequestSubscription { get; set; }
@@ -171,7 +171,7 @@ namespace Hotel.Droid.Activities
 				//Any update comes push it to the local subject!
 				if (FirebaseBasicServiceRequestStatusChangeEventListener != null)
 					FirebaseBasicServiceRequestStatusDatabaseReference?.RemoveEventListener(FirebaseBasicServiceRequestStatusChangeEventListener);
-				
+
 				this.FirebaseBasicServiceRequestStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReference(this.ServiceRequestCollectionName).Child(key).Child("Status");
 				this.FirebaseBasicServiceRequestStatusChangeEventListener = new FirebaseBasicServiceRequestStatusChangeListener(this, key);
 				this.FirebaseBasicServiceRequestStatusDatabaseReference.AddValueEventListener(FirebaseBasicServiceRequestStatusChangeEventListener);
@@ -256,7 +256,7 @@ namespace Hotel.Droid.Activities
 			DisposeServiceRequestSubscriptions();
 
 			this.ServiceRequestSubject = new Subject<BasicServiceRequest>();
-			
+
 			Func<Exception, IObservable<BasicServiceRequest>> timeoutExceptionHandler = (ex) =>
 			{
 				if (ex is TimeoutException)
@@ -422,7 +422,7 @@ namespace Hotel.Droid.Activities
 
 		private async void ServiceSubmitButton_Click(object sender, EventArgs e)
 		{
-			if(this.ServiceSubmitClickRegulator.GetAndSet(nameof(ServiceSubmitButton_Click)))
+			if (this.ServiceSubmitClickRegulator.GetAndSet(nameof(ServiceSubmitButton_Click)))
 				return;
 
 			await SubmitServiceRequest();
@@ -527,11 +527,11 @@ namespace Hotel.Droid.Activities
 					{
 						bool success = await UpdateServiceStatusAsync(this.BasicServiceRequestModel?.Key, this.ServiceRequestCollectionName, Enums.BasicServiceRequestsStatus.Keep);
 						if (success)
-						{							
+						{
 							MainThread.BeginInvokeOnMainThread(() =>
 							{
-								if(!UIHelper.IsActivityVisible(this))
-								return;
+								if (!UIHelper.IsActivityVisible(this))
+									return;
 
 								this.ServiceProgressBar.Visibility = ViewStates.Gone;
 
@@ -547,9 +547,9 @@ namespace Hotel.Droid.Activities
 						else
 						{
 							MainThread.BeginInvokeOnMainThread(() =>
-							{ 
-								if(!UIHelper.IsActivityVisible(this))
-								return;
+							{
+								if (!UIHelper.IsActivityVisible(this))
+									return;
 
 								this.ServiceSubmitClickRegulator.Reset(nameof(ServiceSubmitButton_Click));
 
@@ -568,7 +568,7 @@ namespace Hotel.Droid.Activities
 
 				//Update the status of the service request to canceled				
 				UpdateServiceStatus(this.BasicServiceRequestModel?.Key, this.ServiceRequestCollectionName, Enums.BasicServiceRequestsStatus.UserCanceled);
-				
+
 				this.basicServiceRequestNoPartnerResponseElapsedTime = default(int);
 
 				DisposeServiceRequestSubscriptions();
@@ -590,12 +590,22 @@ namespace Hotel.Droid.Activities
 
 		private void CancelCurrentServiceRequest()
 		{
-			if (this.BasicServiceRequestModel?.Status != Enums.BasicServiceRequestsStatus.Received)
+			if (string.IsNullOrEmpty(this.BasicServiceRequestModel?.Key))
 				return;
 
+			string hotelConfigurationJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
+			if (string.IsNullOrEmpty(hotelConfigurationJsonString))
+				return;
+
+			HotelConfiguration servicesConfiguration = JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationJsonString);
+			servicesConfiguration.ServicesConfiguration.TryGetValue(Enums.RoomServices.Breakfast.ToString(), out bool isRelaTimeValue);
+			bool isRealTime = isRelaTimeValue;
+
+			Enums.BasicServiceRequestsStatus cancellableStatus = isRealTime ? Enums.BasicServiceRequestsStatus.Received : Enums.BasicServiceRequestsStatus.Keep;
+			
 			//Update the status of the service request to canceled
-			if (!string.IsNullOrEmpty(this.BasicServiceRequestModel?.Key))
-			{
+			if (this.BasicServiceRequestModel.Status == cancellableStatus)
+			{ 
 				UpdateServiceStatus(this.BasicServiceRequestModel.Key, this.ServiceRequestCollectionName, Enums.BasicServiceRequestsStatus.UserCanceled);
 			}
 		}
@@ -652,7 +662,7 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
-	    public void HandleMessageDialogSelection()
+		public void HandleMessageDialogSelection()
 		{
 			this.MessageSnackBar?.Dismiss();
 			this.MessageSnackBar = null;
@@ -681,7 +691,7 @@ namespace Hotel.Droid.Activities
 			{
 				HotelHttpClient httpClient = null;
 				try
-				{					
+				{
 					//Check the Cache first for the Hotelconfiguration object - if not exists make the web request and store it
 					string hotelConfigurationJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
 					if (string.IsNullOrEmpty(hotelConfigurationJsonString))

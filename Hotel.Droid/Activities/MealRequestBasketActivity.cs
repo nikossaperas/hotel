@@ -534,12 +534,12 @@ namespace Hotel.Droid.Activities
 
 		private void CancelCurrentMealRequest()
 		{
-			if (this.MealRequest?.Status != Enums.MealRequestStatus.Received)
-				return;
+			if (string.IsNullOrEmpty(this.MealRequest?.Key))
+			 return;
 
-			//Update the status of the service request to canceled
-			if (!string.IsNullOrEmpty(this.MealRequest?.Key))
+			if (this.MealRequest.Status == Enums.MealRequestStatus.Received)
 			{
+				//Update the status of the service request to canceled			
 				UpdateServiceStatus(this.MealRequest.Key, Enums.MealRequestStatus.UserCanceled);
 			}
 		}

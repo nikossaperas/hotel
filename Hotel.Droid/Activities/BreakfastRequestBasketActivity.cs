@@ -723,12 +723,22 @@ namespace Hotel.Droid.Activities
 
 		private void CancelCurrentBreakfastRequest()
 		{
-			if (string.IsNullOrEmpty(this.BreakfastRequest?.Key) || this.BreakfastRequest?.Status != Enums.BasicServiceRequestsStatus.Received)
+			if (string.IsNullOrEmpty(this.BreakfastRequest?.Key))
 				return;
 
-			//Update the status of the service request to canceled
-			if (!string.IsNullOrEmpty(this.BreakfastRequest?.Key))
+			string hotelConfigurationJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
+			if (string.IsNullOrEmpty(hotelConfigurationJsonString))
+				return;
+
+			HotelConfiguration servicesConfiguration = JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationJsonString);
+			servicesConfiguration.ServicesConfiguration.TryGetValue(Enums.RoomServices.Breakfast.ToString(), out bool isRelaTimeValue);
+			bool isRealTime = isRelaTimeValue;
+
+			Enums.BasicServiceRequestsStatus cancellableStatus = isRealTime?Enums.BasicServiceRequestsStatus.Received:Enums.BasicServiceRequestsStatus.Keep;
+
+			if (this.BreakfastRequest.Status == cancellableStatus)
 			{
+				//Update the status of the service request to canceled
 				UpdateServiceStatus(this.BreakfastRequest.Key, Enums.BasicServiceRequestsStatus.UserCanceled);
 			}
 		}
