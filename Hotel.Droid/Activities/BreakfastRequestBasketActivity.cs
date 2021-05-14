@@ -53,8 +53,13 @@ namespace Hotel.Droid.Activities
 		private Subject<BreakfastRequest> BreakfastRequestSubject { get; set; }
 		private IObservable<BreakfastRequest> BreakfastRequestObservable { get; set; }
 		private IDisposable BreakfastRequestSubscription { get; set; }
+
 		private CustomAlertDialog BreakfastRequestDialog;
+
 		private int BreakfastRequestNoPartnerResponseElapsedTime = default(int);
+		private IValueEventListener FirebaseBreakfastVersionChildEventListener { get; set; }
+		private Query FirebaseBreakfastVersionQuery { get; set; }
+
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
 			base.OnCreate(savedInstanceState);
@@ -107,15 +112,9 @@ namespace Hotel.Droid.Activities
 		private void InitFlow()
 		{
 			if (ServicesProvider.BreakfastRequestBasket.GetBasketItems().Count == 0 || ServicesProvider.BreakfastRequestBasket.IsBreakfastRequestCompleted)
-			{
 				this.Finish();
-			}
 
 			BreakfastGetMenuStartLoading();
-
-			//Make an Async call to get the model from the server
-			this.GetMenuTask = new GetBreakfastMenuTask(this);
-			this.GetMenuTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
 		private void BindSubscriptions()
@@ -135,6 +134,16 @@ namespace Hotel.Droid.Activities
 						 UpdateBasketView();
 					 });
 				 });
+
+			//Create Breakfast Menu Firebase Listener
+			if (this.FirebaseBreakfastVersionChildEventListener != null)
+				this.FirebaseBreakfastVersionQuery?.RemoveEventListener(this.FirebaseBreakfastVersionChildEventListener);
+
+			if (this.FirebaseBreakfastVersionQuery == null)
+				this.FirebaseBreakfastVersionQuery = ServicesProvider.FirebaseClient.Instance.GetReference("BreakfastMenu/Version");
+
+			this.FirebaseBreakfastVersionChildEventListener = new BreakfastMenuVersionListener(this);
+			this.FirebaseBreakfastVersionQuery.AddValueEventListener(this.FirebaseBreakfastVersionChildEventListener);
 		}
 
 		private void BreakfastSubmitButton_Click(object sender, EventArgs e)
@@ -193,7 +202,9 @@ namespace Hotel.Droid.Activities
 
 		public void HandleBreakfastMenuVersion(string version)
 		{
-
+			//Make an Async call to get the model from the server
+			this.GetMenuTask = new GetBreakfastMenuTask(this);
+			this.GetMenuTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
 		public void HandleBreakfastMenuModel(BreakfastMenu menu, string message)
@@ -734,7 +745,7 @@ namespace Hotel.Droid.Activities
 			servicesConfiguration.ServicesConfiguration.TryGetValue(Enums.RoomServices.Breakfast.ToString(), out bool isRelaTimeValue);
 			bool isRealTime = isRelaTimeValue;
 
-			Enums.BasicServiceRequestsStatus cancellableStatus = isRealTime?Enums.BasicServiceRequestsStatus.Received:Enums.BasicServiceRequestsStatus.Keep;
+			Enums.BasicServiceRequestsStatus cancellableStatus = isRealTime ? Enums.BasicServiceRequestsStatus.Received : Enums.BasicServiceRequestsStatus.Keep;
 
 			if (this.BreakfastRequest.Status == cancellableStatus)
 			{
@@ -793,6 +804,12 @@ namespace Hotel.Droid.Activities
 
 		public void DisposeSubscriptions()
 		{
+			if (FirebaseBreakfastVersionChildEventListener != null)
+				FirebaseBreakfastVersionQuery?.RemoveEventListener(FirebaseBreakfastVersionChildEventListener);
+
+			FirebaseBreakfastVersionChildEventListener = null;
+			FirebaseBreakfastVersionQuery = null;
+
 			this.BreakfastSubmitButton.Click -= BreakfastSubmitButton_Click;
 
 			this.GetMenuTask?.Cancel(true);
@@ -803,6 +820,11 @@ namespace Hotel.Droid.Activities
 
 			this.MessageSnackBar?.Dismiss();
 			this.MessageSnackBar = null;
+
+			//Destroy the adapter so that is forcely recreatd
+			(this.BreakfastItemsRecycler?.GetAdapter() as IHotelAdapter)?.Destroy();
+			this.BreakfastItemsRecycler?.GetAdapter()?.Dispose();
+			this.BreakfastItemsRecycler?.SetAdapter(null);
 
 			DisposeServiceRequestSubscriptions();
 			DisposeFirebaseSubscriptions();
