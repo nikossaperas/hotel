@@ -7,7 +7,6 @@ using Framework.Models;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -265,8 +264,44 @@ namespace Api.Services.Reservations
 				Email = reservation.EMail,
 				RoomNumber = reservation.RoomNumber
 			};
-			
+
 			return authorizationModel;
+		}
+
+		public async Task<IEnumerable<Reservation>> GetReservationsForCheckInDate(DateTime checkInDate)
+		{
+			IEnumerable<Reservation> reservations = new List<Reservation>();
+
+			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			{
+				await connection.OpenAsync();
+
+				string sqlStatement =
+					@"Select * from Reservations
+					WHERE CheckInDate = @CheckInDate;";
+
+				reservations = await connection.QueryAsync<Reservation>(sqlStatement, param: new { @CheckInDate = checkInDate });
+			}
+
+			return reservations;
+		}
+
+		public async Task<IEnumerable<Reservation>> GetReservationsForCheckOutDate(DateTime checkOutDate)
+		{
+			IEnumerable<Reservation> reservations = new List<Reservation>();
+
+			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			{
+				await connection.OpenAsync();
+
+				string sqlStatement =
+					@"Select * from Reservations
+					WHERE CheckOutDate = @CheckOutDate;";
+
+				reservations = await connection.QueryAsync<Reservation>(sqlStatement, param: new { @CheckOutDate = checkOutDate });
+			}
+
+			return reservations;
 		}
 	}
 }
