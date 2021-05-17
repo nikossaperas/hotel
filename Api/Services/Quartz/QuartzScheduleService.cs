@@ -59,6 +59,16 @@ namespace Api.Services.Quartz
 						await RemoveWeatherNotificationsScheduleFromQuartz();
 					}
 
+					//Welcome Notifications
+					if (this.ApiConfiguration.Settings.ApiSettings.WelcomeNotificationsTime.Enabled)
+					{
+						await AddWelcomeNotificationsScheduleToQuartz();
+					}
+					else
+					{
+						await RemoveWelcomeNotificationsScheduleFromQuartz();
+					}
+
 					//Create PMS Reservations
 					if (this.ApiConfiguration.Settings.PmsSettings.CreatePMSReservationsEnabled)
 					{
@@ -68,7 +78,7 @@ namespace Api.Services.Quartz
 					{
 						await RemoveCreatePMSReservationsScheduleFromQuartz();
 					}
-					
+
 					//await AddBasicServicesCleanUpScheduleToQuartz();
 				});
 			}
@@ -87,6 +97,16 @@ namespace Api.Services.Quartz
 		public async Task RemoveWeatherNotificationsScheduleFromQuartz()
 		{
 			TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.WeatherNotificationsTriggerId, ScheduleConstants.WeatherNotificationsGroupName);
+
+			if (await Scheduler.CheckExists(jobTriggerKey))
+			{
+				await Scheduler.UnscheduleJob(jobTriggerKey);
+			}
+		}
+
+		public async Task RemoveWelcomeNotificationsScheduleFromQuartz()
+		{
+			TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.WelcomeNotificationsTriggerId, ScheduleConstants.WelcomeNotificationsGroupName);
 
 			if (await Scheduler.CheckExists(jobTriggerKey))
 			{
@@ -157,6 +177,35 @@ namespace Api.Services.Quartz
 			await Scheduler.ScheduleJob(weatherNotificationsJob, jobTrigger);
 
 			this.Logger.LogInformation("Added Weather Job to quartz..");
+
+			await Task.CompletedTask;
+		}
+
+		public async Task AddWelcomeNotificationsScheduleToQuartz()
+		{
+			await RemoveWelcomeNotificationsScheduleFromQuartz();
+
+			int hour = this.ApiConfiguration.Settings.ApiSettings.WelcomeNotificationsTime.Hour;
+			int minutes = this.ApiConfiguration.Settings.ApiSettings.WelcomeNotificationsTime.Minutes;
+
+			DateTime greeceStartDateTime = Utils.GetCurrentLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
+			DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
+
+			IJobDetail welcomeNotificationsJob = JobBuilder.Create<WelcomeNotificationsJob>()
+				.WithIdentity(ScheduleConstants.WelcomeNotificationsJobName + "_" + ScheduleConstants.WelcomeNotificationsTriggerId, ScheduleConstants.WelcomeNotificationsGroupName)
+				.UsingJobData("StartTime", startDateTime.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture))
+				.StoreDurably(false)
+				.RequestRecovery(true)
+				.Build();
+
+			ITrigger jobTrigger = TriggerBuilder.Create()
+				.WithIdentity(ScheduleConstants.WelcomeNotificationsTriggerId, ScheduleConstants.WelcomeNotificationsGroupName)
+				.WithSchedule(CronScheduleBuilder.DailyAtHourAndMinute(startDateTime.Hour, startDateTime.Minute))
+				.Build();
+
+			await Scheduler.ScheduleJob(welcomeNotificationsJob, jobTrigger);
+
+			this.Logger.LogInformation("Added Welcome Job to quartz..");
 
 			await Task.CompletedTask;
 		}
@@ -234,7 +283,10 @@ namespace Api.Services.Quartz
 			if (this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsTime.Enabled)
 				await AddWeatherNotificationsScheduleToQuartz();
 
-			if(this.ApiConfiguration.Settings.PmsSettings.CreatePMSReservationsEnabled)
+			if (this.ApiConfiguration.Settings.ApiSettings.WelcomeNotificationsTime.Enabled)
+				await AddWelcomeNotificationsScheduleToQuartz();
+
+			if (this.ApiConfiguration.Settings.PmsSettings.CreatePMSReservationsEnabled)
 				await AddCreatePMSReservationsScheduleToQuartz();
 			//await AddBasicServicesCleanUpScheduleToQuartz();
 
@@ -258,7 +310,7 @@ namespace Api.Services.Quartz
 					 if (this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsTime.Enabled)
 						 await AddWeatherNotificationsScheduleToQuartz();
 
-					 if(this.ApiConfiguration.Settings.PmsSettings.CreatePMSReservationsEnabled)
+					 if (this.ApiConfiguration.Settings.PmsSettings.CreatePMSReservationsEnabled)
 						 await AddCreatePMSReservationsScheduleToQuartz();
 
 					 //await AddBasicServicesCleanUpScheduleToQuartz();
@@ -277,6 +329,10 @@ namespace Api.Services.Quartz
 			public const string WeatherNotificationsTriggerId = "WeatherNotificationsTriggerId";
 			public const string WeatherNotificationsGroupName = "WeatherNotificationsGroupName";
 			public const string WeatherNotificationsJobName = "WeatherNotificationsJobName";
+
+			public const string WelcomeNotificationsTriggerId = "WelcomeNotificationsTriggerId";
+			public const string WelcomeNotificationsGroupName = "WelcomeNotificationsGroupName";
+			public const string WelcomeNotificationsJobName = "WelcomeNotificationsJobName";
 
 			public const string BasicServiceRequestsCleanUpTriggerId = "BasicServiceRequestsCleanUpTriggerId";
 			public const string BasicServiceRequestsCleanUpGroupName = "BasicServiceRequestsCleanUpGroupName";

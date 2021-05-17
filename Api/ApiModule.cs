@@ -28,6 +28,7 @@ using Framework.Models.Stripe;
 using Api.Helpers.Concurrency;
 using Api.Services.Breakfast;
 using Api.Services.ViewRender;
+using Api.Services.Welcome;
 
 namespace Api
 {
@@ -54,6 +55,7 @@ namespace Api
 			builder.RegisterType<EventsService>().As<IEventsService>().InstancePerDependency();
 			builder.RegisterType<AzureNotificationsService>().As<IAzureNotificationsService>().InstancePerDependency();
 			builder.RegisterType<WeatherService>().As<IWeatherService>().InstancePerDependency();
+			builder.RegisterType<WelcomeService>().As<IWelcomeService>().InstancePerDependency();
 			builder.RegisterType<PollyService>().As<IPollyService>().InstancePerDependency();
 			builder.RegisterType<HttpRequestService>().As<IHttpRequestService>().InstancePerDependency();
 			builder.RegisterType<FirebaseRestClientService>().As<IFirebaseRestClientService>().InstancePerDependency();
