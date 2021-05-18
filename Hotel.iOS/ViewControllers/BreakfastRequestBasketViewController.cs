@@ -38,6 +38,8 @@ namespace Hotel.iOS
         public Subject<BreakfastRequest> ServiceRequestSubject { get; set; }
         private IObservable<BreakfastRequest> ServiceRequestObservable { get; set; }
         private IDisposable ServiceRequestSubscription { get; set; }
+        private DatabaseReference FirebaseBreakfastMenuVersionReference { get; set; }
+        private nuint? FirebaseBreakfastMenuVersionReferenceObserver { get; set; }
 
         public BreakfastRequestBasketViewController(IntPtr handle) : base(handle)
         {
@@ -89,15 +91,36 @@ namespace Hotel.iOS
 
             BreakfastRequestButtonStopLoading();
 
+            CreateBreakfastMenuVersionSubscriptions();           
+        }
+
+        private void CreateBreakfastMenuVersionSubscriptions()
+        {
+            if (this.FirebaseBreakfastMenuVersionReferenceObserver != null)
+                this.FirebaseBreakfastMenuVersionReference?.RemoveObserver((nuint)FirebaseBreakfastMenuVersionReferenceObserver);
+
+            this.FirebaseBreakfastMenuVersionReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Utils.GetBreakfastMenuVersionUrl());
+
+            this.FirebaseBreakfastMenuVersionReferenceObserver = this.FirebaseBreakfastMenuVersionReference.ObserveEvent(DataEventType.Value, snapshot =>
+            {
+                string latestMenuVersion = snapshot.GetValue()?.ToString();
+                HandleBreakfastMenuVersion(latestMenuVersion);
+            });
+        }
+
+        public void HandleBreakfastMenuVersion(string newVersion)
+        {
             //Make an async call to get the breakfast menu model from the server
             Task.Run(async () =>
             {
-
                 this.GetMenuCTS = new CancellationTokenSource();
-                string jsonResult = await iOSUtils.GetJson(Urls.GetBreakfastMenuUrl(), this.GetMenuCTS.Token, null);
-                if (!string.IsNullOrEmpty(jsonResult))
+                string menuJsonString = await iOSUtils.GetJson(Urls.GetBreakfastMenuUrl(), this.GetMenuCTS.Token, null);
+                if (!string.IsNullOrEmpty(menuJsonString))
                 {
-                    BreakfastMenu breakfastMenuModel = JsonConvert.DeserializeObject<BreakfastMenu>(jsonResult);
+                    ServicesProvider.Cache.Set(Enums.CacheItem.BreakfastMenu.ToString(), menuJsonString, TimeSpan.MaxValue);
+
+                    BreakfastMenu breakfastMenuModel = JsonConvert.DeserializeObject<BreakfastMenu>(menuJsonString);
+
                     InvokeOnMainThread(() =>
                     {
                         HandleBreakfstMenuModel(breakfastMenuModel, null);
@@ -266,7 +289,7 @@ namespace Hotel.iOS
             }
             else
             {
-                if (!string.IsNullOrEmpty(breakfastRequestKey))
+                if (this.BreakfastRequest!=null && !string.IsNullOrEmpty(breakfastRequestKey))
                 {
                     this.BreakfastRequest.Key = breakfastRequestKey;
                     this.BreakfastRequest.Status = isRealTime ? Enums.BasicServiceRequestsStatus.Received : Enums.BasicServiceRequestsStatus.Keep;
@@ -641,6 +664,13 @@ namespace Hotel.iOS
             this.NotesTextField.ShouldBeginEditing -= NotesTextFieldBeginEditing;
             this.SubmitBreakfastRequestButton.TouchUpInside -= SubmitBreakfastRequestButton_TouchUpInside;
 
+            //Menu Version Change Listener Subscription
+            if (this.FirebaseBreakfastMenuVersionReferenceObserver != null)
+                this.FirebaseBreakfastMenuVersionReference?.RemoveObserver((nuint)FirebaseBreakfastMenuVersionReferenceObserver);
+
+            this.FirebaseBreakfastMenuVersionReferenceObserver = null;
+            this.FirebaseBreakfastMenuVersionReference = null;
+
             this.SubmitButtonRequlator = null;
 
             if (this.NotesViewController != null)
@@ -686,8 +716,8 @@ namespace Hotel.iOS
 
         public override void DeActivated()
         {
-            DisposeSubscriptions();
             CancelBreakfastServiceRequestOnBackground();
+            DisposeSubscriptions();            
             base.DeActivated();
         }
 
@@ -698,13 +728,30 @@ namespace Hotel.iOS
 
         private void CancelBreakfastServiceRequest()
         {
-            if (this.BreakfastRequest?.Key != null && this.BreakfastRequest.Status == Enums.BasicServiceRequestsStatus.Received)
+            if (this.BreakfastRequest?.Key == null)
+                return;
+
+            string hotelConfigurationJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
+            if (string.IsNullOrEmpty(hotelConfigurationJsonString))
+                return;
+
+            HotelConfiguration servicesConfiguration = JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationJsonString);
+            servicesConfiguration.ServicesConfiguration.TryGetValue(Enums.RoomServices.Breakfast.ToString(), out bool isRealTimeValue);
+            bool isRealTime = isRealTimeValue;
+
+            //Non Real Time Requests are not canceled
+            if (!isRealTime)
+                return;
+
+            Enums.BasicServiceRequestsStatus cancellableStatus = Enums.BasicServiceRequestsStatus.Received;
+
+            if (this.BreakfastRequest.Status == cancellableStatus)
             {
-                UpdateBreakfastServiceRequestStatus(Enums.BasicServiceRequestsStatus.UserCanceled);
+                UpdateBreakfastServiceRequestStatus(Enums.BasicServiceRequestsStatus.UserCanceled, this.BreakfastRequest?.Key);
             }
         }
 
-        private void UpdateBreakfastServiceRequestStatus(Enums.BasicServiceRequestsStatus newStatus)
+        private void UpdateBreakfastServiceRequestStatus(Enums.BasicServiceRequestsStatus newStatus,string key = null)
         {
             try
             {
@@ -713,7 +760,9 @@ namespace Hotel.iOS
 
                     Task.Run(async () =>
                     {
-                        if (this.BreakfastRequest?.Key != null && this.BreakfastRequest.Status == Enums.BasicServiceRequestsStatus.Received)
+                        string updateStatusForKey = !string.IsNullOrEmpty(key) ? key : this.BreakfastRequest?.Key;
+
+                        if (updateStatusForKey != null)
                         {
                             var firebaseUserToken = token;
                             var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
@@ -722,7 +771,7 @@ namespace Hotel.iOS
                             headers.Add("ServerAPIToken", serverAPIToken);
                             headers.Add("FirebaseUserToken", firebaseUserToken);
 
-                            string updateMealRequestStatusURL = Urls.GetBreakfastRequestStatusUpdateUrl(this.BreakfastRequest.Key, ((int)newStatus).ToString(), "NaN");
+                            string updateMealRequestStatusURL = Urls.GetBreakfastRequestStatusUpdateUrl(updateStatusForKey, ((int)newStatus).ToString(), "NaN");
 
                             await iOSUtils.GetJson(updateMealRequestStatusURL, CancellationToken.None, headers);
                         }
@@ -763,28 +812,47 @@ namespace Hotel.iOS
         {
             try
             {
+                if (this.BreakfastRequest?.Key == null)
+                    return;
+
+                //Keep the key in a local variable because DisposeSubscriptions will kill the BreakfastRequest object
+                string key = this.BreakfastRequest?.Key;
+
                 Task.Run(async () =>
                 {
-                    if (this.BreakfastRequest == null)
+                    string hotelConfigurationJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
+                    if (string.IsNullOrEmpty(hotelConfigurationJsonString))
                         return;
 
-                    var iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelBreakfastServiceRequest", ExpirationHandler);
+                    HotelConfiguration servicesConfiguration = JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationJsonString);
+                    servicesConfiguration.ServicesConfiguration.TryGetValue(Enums.RoomServices.Breakfast.ToString(), out bool isRealTimeValue);
+                    bool isRealTime = isRealTimeValue;
 
-                    string firebaseUserToken = string.Empty;
-                    ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler((token, error) => { firebaseUserToken = token; }));
+                    //Non Real Time Requests are not canceled
+                    if (!isRealTime)
+                        return;
 
-                    var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+                    Enums.BasicServiceRequestsStatus cancellableStatus = Enums.BasicServiceRequestsStatus.Received;
 
-                    var headers = new Dictionary<string, string>();
-                    headers.Add("ServerAPIToken", serverAPIToken);
-                    headers.Add("FirebaseUserToken", firebaseUserToken);
+                    if (this.BreakfastRequest.Status == cancellableStatus)
+                    {
+                        var iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelBreakfastServiceRequest", ExpirationHandler);
 
-                    string updateBreakfastRequestStatusURL = Urls.GetBreakfastRequestStatusUpdateUrl(this.BreakfastRequest.Key, ((int)Enums.BasicServiceRequestsStatus.UserCanceled).ToString(), "NaN");
+                        string firebaseUserToken = string.Empty;
+                        ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler((token, error) => { firebaseUserToken = token; }));
 
-                    await iOSUtils.GetJson(updateBreakfastRequestStatusURL, CancellationToken.None, headers);
+                        var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
 
+                        var headers = new Dictionary<string, string>();
+                        headers.Add("ServerAPIToken", serverAPIToken);
+                        headers.Add("FirebaseUserToken", firebaseUserToken);
 
-                    UIApplication.SharedApplication.EndBackgroundTask(iOSTaskId);
+                        string updateBreakfastRequestStatusURL = Urls.GetBreakfastRequestStatusUpdateUrl(key, ((int)Enums.BasicServiceRequestsStatus.UserCanceled).ToString(), "NaN");
+
+                        await iOSUtils.GetJson(updateBreakfastRequestStatusURL, CancellationToken.None, headers);
+
+                        UIApplication.SharedApplication.EndBackgroundTask(iOSTaskId);
+                    }                    
                 });
             }
             catch (Exception ex)

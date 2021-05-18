@@ -598,7 +598,8 @@ namespace Hotel.Droid.Activities
 				return;
 
 			HotelConfiguration servicesConfiguration = JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationJsonString);
-			servicesConfiguration.ServicesConfiguration.TryGetValue(Enums.RoomServices.Breakfast.ToString(), out bool isRelaTimeValue);
+			
+			servicesConfiguration.ServicesConfiguration.TryGetValue(this.ServiceType, out bool isRelaTimeValue);
 			bool isRealTime = isRelaTimeValue;
 
 			Enums.BasicServiceRequestsStatus cancellableStatus = isRealTime ? Enums.BasicServiceRequestsStatus.Received : Enums.BasicServiceRequestsStatus.Keep;

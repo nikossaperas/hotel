@@ -36,6 +36,7 @@ namespace Hotel.iOS
             set;
         }
 
+
         public override bool FinishedLaunching(UIApplication application, NSDictionary launchOptions)
         {
             // Override point for customization after application launch.
@@ -65,9 +66,24 @@ namespace Hotel.iOS
 
             SetUpNotifications();
 
+            SetUpGlobalExceptionHandling();
+
             CheckLaunchComesFromNotification(launchOptions);
 
             return true;
+        }         
+
+        private void SetUpGlobalExceptionHandling()
+        {
+            AppDomain.CurrentDomain.UnhandledException += CurrentDomain_UnhandledException;            
+        }
+
+        private void CurrentDomain_UnhandledException(object sender, UnhandledExceptionEventArgs e)
+        {
+            if(e.ExceptionObject is Exception ex)
+            {
+                Crashes.TrackError(new Exception("Global Exception",ex));
+            }
         }
 
         private void CheckLaunchComesFromNotification(NSDictionary launchOptions)

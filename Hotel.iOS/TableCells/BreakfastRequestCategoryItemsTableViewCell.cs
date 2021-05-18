@@ -59,11 +59,12 @@ namespace Hotel.iOS
             {
                 try
                 {
-                    if(string.IsNullOrEmpty(imageName))
+                    if (string.IsNullOrEmpty(imageName))
                         return;
 
                     FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
                      .LoadUrl(Urls.GetBreakfastImageUrl(imageName, widthPixelsSize, heightPixelsSize))
+                     .DownSample(widthPixelsSize, heightPixelsSize)
                      .Retry(Constants.ImageRetryAttempts);
 
                     UIImage uiImageOne = await getImageTask.AsUIImageAsync();
@@ -75,10 +76,13 @@ namespace Hotel.iOS
                         uiImageOne = uiImageOne.Grayscale();
 
                     MainThread.BeginInvokeOnMainThread(() =>
-                          {
-                              this.FirstImageView.Image = uiImageOne;
-                              this.FirstImageView.ContentMode = UIViewContentMode.ScaleAspectFill;
-                          });
+                    {
+                        if (!this.FirstImageView.IsDisposedOrNull())
+                        {
+                            this.FirstImageView.Image = uiImageOne;
+                            this.FirstImageView.ContentMode = UIViewContentMode.ScaleAspectFill;
+                        }
+                    });
                 }
                 catch (Exception ex)
                 {
@@ -96,14 +100,15 @@ namespace Hotel.iOS
             {
                 try
                 {
-                    if(string.IsNullOrEmpty(imageName))
+                    if (string.IsNullOrEmpty(imageName))
                         return;
 
                     FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
                          .LoadUrl(Urls.GetBreakfastImageUrl(imageName, widthPixelsSize, heightPixelsSize))
+                         .DownSample(widthPixelsSize, heightPixelsSize)
                          .Retry(Constants.ImageRetryAttempts);
 
-                     UIImage uiImageTwo = await getImageTask.AsUIImageAsync();
+                    UIImage uiImageTwo = await getImageTask.AsUIImageAsync();
 
                     if (!isAvailable)
                         uiImageTwo = uiImageTwo.Grayscale();
@@ -113,8 +118,11 @@ namespace Hotel.iOS
 
                     MainThread.BeginInvokeOnMainThread(() =>
                     {
-                        this.SecondImageView.Image = uiImageTwo;
-                        this.SecondImageView.ContentMode = UIViewContentMode.ScaleAspectFill;
+                        if (!this.SecondImageView.IsDisposedOrNull())
+                        {
+                            this.SecondImageView.Image = uiImageTwo;
+                            this.SecondImageView.ContentMode = UIViewContentMode.ScaleAspectFill;
+                        }
                     });
                 }
                 catch (Exception ex)
