@@ -44,7 +44,7 @@ namespace Api.Services.Welcome
 				{
 					//Sending notification to specific instalationId(tag)!
 					this.Logger.LogInformation($"Sending Welcome notification on {Utils.GetCurrentLocalDateTime():dd/MM/yyyy HH:mm} to tag: {tag}");
-					await this.AzureNotificationsService.SendWelcomeNotification("Welcome", tag);
+					await this.AzureNotificationsService.SendWelcomeNotification($"Welcome to {Constants.HotelName}!", tag);
 				}
 			}
 			catch (Exception ex)
