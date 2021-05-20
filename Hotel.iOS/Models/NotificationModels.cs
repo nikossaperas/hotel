@@ -4,6 +4,7 @@
     {
         public string Message { get; set; }
         public string Id { get; set; }
+        public bool ApplicationIsRunning { get; set; }
     }
 
     public class EventNotification: NotificationBase
@@ -27,6 +28,20 @@
         public string Data { get; set; }
 
         public ServiceRequestNotification()
+        {
+        }
+    }
+
+    public class WelcomeNotification: NotificationBase
+    {
+        public WelcomeNotification()
+        {
+        }
+    }
+
+    public class GoodbyeNotification : NotificationBase
+    {
+        public GoodbyeNotification()
         {
         }
     }

@@ -63,11 +63,8 @@ namespace Hotel.iOS
 				animationName = "requested_service_declined";
 
 			if(string.IsNullOrEmpty(animationName))
-            {
-				(UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
-				return;
-			}
-
+               return;
+			
 			this.AnimationView = LOTAnimationView.AnimationNamed(animationName);
 			this.AnimationView.ContentMode = UIViewContentMode.ScaleAspectFill;
 			this.AnimationView.LoopAnimation = false;

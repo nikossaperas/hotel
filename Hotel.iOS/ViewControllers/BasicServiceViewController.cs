@@ -210,7 +210,7 @@ namespace Hotel.iOS.ViewControllers
                 if (!string.IsNullOrEmpty(hotelConfigurationJsonString))
                 {
                     HotelConfiguration servicesConfiguration = JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationJsonString);
-                    servicesConfiguration.ServicesConfiguration.TryGetValue(Enums.RoomServices.Breakfast.ToString(), out bool isRelaTimeValue);
+                    servicesConfiguration.ServicesConfiguration.TryGetValue(this.ServiceType, out bool isRelaTimeValue);
                     isRealTime = isRelaTimeValue;
                 }
 
@@ -548,7 +548,23 @@ namespace Hotel.iOS.ViewControllers
 
         private void CancelCurrentServiceRequest()
         {
-            if (this.BasicServiceRequest?.Key != null && this.BasicServiceRequest.Status == Enums.BasicServiceRequestsStatus.Received)
+            if (this.BasicServiceRequest?.Key == null)
+                return;
+
+            string hotelConfigurationJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
+            if (string.IsNullOrEmpty(hotelConfigurationJsonString))
+                return;
+
+            HotelConfiguration servicesConfiguration = JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationJsonString);
+            servicesConfiguration.ServicesConfiguration.TryGetValue(this.ServiceType, out bool isRealTimeValue);
+            bool isRealTime = isRealTimeValue;
+
+            //Non Real Time Requests are not canceled
+            if (!isRealTime)
+                return;
+            Enums.BasicServiceRequestsStatus cancellableStatus = Enums.BasicServiceRequestsStatus.Received;
+
+            if (this.BasicServiceRequest.Status == cancellableStatus)
             {
                 UpdateBasicServiceRequestStatus(Enums.BasicServiceRequestsStatus.UserCanceled);
             }
@@ -560,7 +576,24 @@ namespace Hotel.iOS.ViewControllers
             {
                 Task.Run(async () =>
                 {
-                    if (this.BasicServiceRequest?.Key != null && this.BasicServiceRequest.Status == Enums.BasicServiceRequestsStatus.Received)
+                    if (this.BasicServiceRequest?.Key == null)
+                        return;
+
+                    string hotelConfigurationJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
+                    if (string.IsNullOrEmpty(hotelConfigurationJsonString))
+                        return;
+
+                    HotelConfiguration servicesConfiguration = JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationJsonString);
+                    servicesConfiguration.ServicesConfiguration.TryGetValue(this.ServiceType, out bool isRealTimeValue);
+                    bool isRealTime = isRealTimeValue;
+
+                    //Non Real Time Requests are not canceled
+                    if (!isRealTime)
+                        return;
+
+                    Enums.BasicServiceRequestsStatus cancellableStatus = Enums.BasicServiceRequestsStatus.Received;
+
+                    if (this.BasicServiceRequest.Status == cancellableStatus)
                     {
                         var iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelBasicServiceRequest", ExpirationHandler);
 

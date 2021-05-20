@@ -143,10 +143,12 @@ namespace Hotel.iOS
                 Task.Run(async () =>
                 {
                     this.GetMenuCTS = new CancellationTokenSource();
-                    string jsonResult = await iOSUtils.GetJson(Urls.GetBreakfastMenuUrl(), this.GetMenuCTS.Token, null);
-                    if (!string.IsNullOrEmpty(jsonResult))
+                    string menuJsonString = await iOSUtils.GetJson(Urls.GetBreakfastMenuUrl(), this.GetMenuCTS.Token, null);
+                    if (!string.IsNullOrEmpty(menuJsonString))
                     {
-                        BreakfastMenu breakfastMenuModel = JsonConvert.DeserializeObject<BreakfastMenu>(jsonResult);
+                        ServicesProvider.Cache.Set(Enums.CacheItem.BreakfastMenu.ToString(), menuJsonString, TimeSpan.MaxValue);
+
+                        BreakfastMenu breakfastMenuModel = JsonConvert.DeserializeObject<BreakfastMenu>(menuJsonString);
                         InvokeOnMainThread(() => {
                             HandleBreakfstMenuModel(breakfastMenuModel, null);
                         });

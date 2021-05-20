@@ -108,7 +108,7 @@ namespace Framework.Common
 			Weather = -99,
 			RequestedServiceStatusUpdate = -1,
 			Welcome = -2,
-			//Goodbye = -3,
+			Goodbye = -3,
 			//Evaluation = -4,
 		}
 

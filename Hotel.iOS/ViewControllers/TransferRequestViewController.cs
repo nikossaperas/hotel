@@ -78,7 +78,7 @@ namespace Hotel.iOS
 
             if (CheckLocationPermissions(CLLocationManager.Status))
             {
-                InitializeTransferRequestFlow();
+                InitFlow();
             }
             else
             {
@@ -95,7 +95,7 @@ namespace Hotel.iOS
                     if (status == PermissionStatus.Granted)
                     {
                         this.View.Hidden = false;
-                        InitializeTransferRequestFlow();
+                        InitFlow();
                     }
                     else
                     {
@@ -119,7 +119,7 @@ namespace Hotel.iOS
             base.ViewWillDisappear(animated);
         }
 
-        private void InitializeTransferRequestFlow()
+        private void InitFlow()
         {
             ClearMap();
 
@@ -145,7 +145,7 @@ namespace Hotel.iOS
 
                 InvokeOnMainThread(async () =>
                 {
-                    DisableButton();
+                    //DisableButton();
 
                     InitializeMap(this.PickUpLocation);
 
@@ -316,7 +316,7 @@ namespace Hotel.iOS
                 return;
             }
 
-            InitializeTransferRequestFlow();
+            InitFlow();
 
             BindSubscriptions();
 
@@ -336,7 +336,7 @@ namespace Hotel.iOS
             {
                 var pickUpRect = this.TransferRequestUICollectionView.GetLayoutAttributesForItem(NSIndexPath.FromItemSection((int)Enums.TransferRequestMode.PickUp, 0)).Frame;
                 this.TransferRequestUICollectionView.ScrollRectToVisible(pickUpRect, false);
-                InitializeTransferRequestFlow();
+                InitFlow();
             }
             await Task.CompletedTask;
         }
