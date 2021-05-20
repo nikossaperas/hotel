@@ -5768,10 +5768,10 @@
                         </subviews>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="w7W-Hf-59e" firstAttribute="top" secondItem="78285" secondAttribute="bottom" id="2S5-m4-myu"/>
+                            <constraint firstItem="78286" firstAttribute="top" relation="greaterThanOrEqual" secondItem="nZg-7t-LU7" secondAttribute="bottom" id="6PM-Qh-0oe"/>
                             <constraint firstItem="w7W-Hf-59e" firstAttribute="centerX" secondItem="78289" secondAttribute="centerX" id="9fx-LS-Rkn"/>
                             <constraint firstItem="nZg-7t-LU7" firstAttribute="top" secondItem="w7W-Hf-59e" secondAttribute="bottom" constant="44" id="G2x-6V-Qrj"/>
-                            <constraint firstItem="78286" firstAttribute="top" relation="greaterThanOrEqual" secondItem="nZg-7t-LU7" secondAttribute="bottom" id="JJR-yC-oAx"/>
+                            <constraint firstItem="w7W-Hf-59e" firstAttribute="top" secondItem="78285" secondAttribute="bottom" id="NF3-pS-a0L"/>
                             <constraint firstItem="w7W-Hf-59e" firstAttribute="width" secondItem="78289" secondAttribute="width" multiplier="0.8" id="O1y-Kp-eSX"/>
                             <constraint firstItem="w7W-Hf-59e" firstAttribute="height" secondItem="78289" secondAttribute="height" multiplier="0.5" id="b3C-88-rNc"/>
                             <constraint firstItem="nZg-7t-LU7" firstAttribute="width" secondItem="78289" secondAttribute="width" multiplier="0.8" id="qKh-H4-clY"/>
@@ -5786,6 +5786,50 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="78290" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="-1945" y="2822"/>
+        </scene>
+        <!--Basic Notification View Controller-->
+        <scene sceneID="e2j-Nb-MUe">
+            <objects>
+                <viewController storyboardIdentifier="BasicNotificationViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="Ywe-mv-Tkk" customClass="BasicNotificationViewController" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="nww-nP-nOf"/>
+                        <viewControllerLayoutGuide type="bottom" id="exa-0d-CYU"/>
+                    </layoutGuides>
+                    <view key="view" contentMode="scaleToFill" id="b8f-76-EQw">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="8nz-bi-LwU" userLabel="WrapperView">
+                                <rect key="frame" x="37.666666666666657" y="44" width="300" height="406"/>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </view>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bkc-0W-8au" userLabel="Basic Notification UILabel">
+                                <rect key="frame" x="37.666666666666657" y="494" width="300" height="20"/>
+                                <fontDescription key="fontDescription" name="Laila-Medium" family="Laila Medium" pointSize="17"/>
+                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="bkc-0W-8au" firstAttribute="width" secondItem="b8f-76-EQw" secondAttribute="width" multiplier="0.8" id="Gbc-Le-Ym5"/>
+                            <constraint firstItem="bkc-0W-8au" firstAttribute="top" secondItem="8nz-bi-LwU" secondAttribute="bottom" constant="44" id="Sbi-8D-k1W"/>
+                            <constraint firstItem="8nz-bi-LwU" firstAttribute="centerX" secondItem="b8f-76-EQw" secondAttribute="centerX" id="TNt-ZC-rLX"/>
+                            <constraint firstItem="8nz-bi-LwU" firstAttribute="width" secondItem="b8f-76-EQw" secondAttribute="width" multiplier="0.8" id="aXG-MN-Z5R"/>
+                            <constraint firstItem="8nz-bi-LwU" firstAttribute="top" secondItem="nww-nP-nOf" secondAttribute="bottom" id="c6d-gs-znD"/>
+                            <constraint firstItem="exa-0d-CYU" firstAttribute="top" relation="greaterThanOrEqual" secondItem="bkc-0W-8au" secondAttribute="bottom" id="gTy-KM-3jp"/>
+                            <constraint firstItem="bkc-0W-8au" firstAttribute="centerX" secondItem="b8f-76-EQw" secondAttribute="centerX" id="t7D-2X-JM6"/>
+                            <constraint firstItem="8nz-bi-LwU" firstAttribute="height" secondItem="b8f-76-EQw" secondAttribute="height" multiplier="0.5" id="zJo-RJ-Adz"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="BasicNotificationUILabel" destination="bkc-0W-8au" id="9aU-Fu-70e"/>
+                        <outlet property="BasicNotificationWrapperView" destination="8nz-bi-LwU" id="x3i-WZ-yvK"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="cvF-By-b5U" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-1499" y="2962"/>
         </scene>
     </scenes>
     <resources>

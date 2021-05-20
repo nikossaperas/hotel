@@ -427,6 +427,10 @@
     <Compile Include="ViewControllers\BreakfastRequestDetailsViewController.designer.cs">
       <DependentUpon>BreakfastRequestDetailsViewController.cs</DependentUpon>
     </Compile>
+    <Compile Include="ViewControllers\BasicNotificationViewController.cs" />
+    <Compile Include="ViewControllers\BasicNotificationViewController.designer.cs">
+      <DependentUpon>BasicNotificationViewController.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">

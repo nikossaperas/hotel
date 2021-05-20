@@ -97,7 +97,7 @@ namespace Hotel.iOS
 
                 if (null != options && options.ContainsKey(new NSString("aps")))
                 {
-                    notification = ParseNotification(options);                   
+                    notification = ParseNotification(options,appIsRunning:false);                   
                 }
 
                 if (notification!=null)
@@ -107,7 +107,7 @@ namespace Hotel.iOS
             }
         }
 
-        private NotificationBase ParseNotification(NSDictionary options)
+        private NotificationBase ParseNotification(NSDictionary options,bool appIsRunning)
         {
             string message = string.Empty;
             string eventId = string.Empty;
@@ -145,7 +145,17 @@ namespace Hotel.iOS
                 {
                     notification = new ServiceRequestNotification { Message = message, Data = data, Id = eventId };
                 }
+                else if (id == (int)Enums.NotificationType.Welcome)
+                {
+                    notification = new WelcomeNotification { Message = iOSConstants.WelcomeNotificationText };
+                }
+                else if (id == (int)Enums.NotificationType.Goodbye)
+                {
+                    notification = new GoodbyeNotification { Message = iOSConstants.GoodbyeNotificationText };
+                }
             }
+
+            notification.ApplicationIsRunning = appIsRunning;
 
             return notification;
         }
@@ -220,12 +230,13 @@ namespace Hotel.iOS
             // Check to see if the dictionary has the aps key.  This is the notification payload you would have sent
             if (null != options && options.ContainsKey(new NSString("aps")))
             {
-                var notification = ParseNotification(options);
-                              
                 //If this came from the ReceivedRemoteNotification while the app was running,
                 // we of course need to manually process things like the sound, badge, and alert.
-                if (!fromFinishedLaunching)
+                bool appIsRunning = !fromFinishedLaunching;   
+                if (appIsRunning)
                 {
+                    var notification = ParseNotification(options, appIsRunning: true);
+
                     //Manually show an alert
                     if (notification!=null)
                     {
@@ -234,7 +245,7 @@ namespace Hotel.iOS
                         {
                             currentAbstractViewController.PresentNotification(notification);
                         }
-                        else
+                        else if(!string.IsNullOrEmpty(notification.Message))
                         {
                             var notificationSnackBar = new TTGSnackbar(notification.Message)
                             {
