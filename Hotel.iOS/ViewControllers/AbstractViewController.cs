@@ -167,7 +167,11 @@ namespace Hotel.iOS
                     if (!(targetViewController is EventViewController eventViewController))
                         return;
 
-                    eventViewController.EventId = notification.Id;
+                    var eventNotificationObject = notification as EventNotification;
+                    if (eventNotificationObject == null)
+                        return;
+
+                    eventViewController.EventId = eventNotificationObject.Id;
                     (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
                 }                   
             }
@@ -300,9 +304,9 @@ namespace Hotel.iOS
                         if (!(targetViewController is BasicNotificationViewController basicNotificationViewController))
                             return;
 
-                        var requestedServiceNotificationObject = notification as ServiceRequestNotification;
+                        var welcomeNotificationObject = notification as WelcomeNotification;
 
-                        if (requestedServiceNotificationObject == null)
+                        if (welcomeNotificationObject == null)
                             return;
 
                         basicNotificationViewController.NotiifcationType = Enums.NotificationType.Welcome;
@@ -326,9 +330,9 @@ namespace Hotel.iOS
                     if (!(targetViewController is BasicNotificationViewController basicNotificationViewController))
                         return;
 
-                    var requestedServiceNotificationObject = notification as ServiceRequestNotification;
+                    var welcomeNotificationObject = notification as WelcomeNotification;
 
-                    if (requestedServiceNotificationObject == null)
+                    if (welcomeNotificationObject == null)
                         return;
 
                     basicNotificationViewController.NotiifcationType = Enums.NotificationType.Welcome;
@@ -350,9 +354,9 @@ namespace Hotel.iOS
                         if (!(targetViewController is BasicNotificationViewController basicNotificationViewController))
                             return;
 
-                        var requestedServiceNotificationObject = notification as ServiceRequestNotification;
+                        var goodbyeNotificationObject = notification as GoodbyeNotification;
 
-                        if (requestedServiceNotificationObject == null)
+                        if (goodbyeNotificationObject == null)
                             return;
 
                         basicNotificationViewController.NotiifcationType = Enums.NotificationType.Goodbye;
@@ -374,9 +378,9 @@ namespace Hotel.iOS
                     if (!(targetViewController is BasicNotificationViewController basicNotificationViewController))
                         return;
 
-                    var requestedServiceNotificationObject = notification as ServiceRequestNotification;
+                    var goodbyeNotificationObject = notification as GoodbyeNotification;
 
-                    if (requestedServiceNotificationObject == null)
+                    if (goodbyeNotificationObject == null)
                         return;
 
                     basicNotificationViewController.NotiifcationType = Enums.NotificationType.Goodbye;

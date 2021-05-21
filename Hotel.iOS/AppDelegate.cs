@@ -147,11 +147,11 @@ namespace Hotel.iOS
                 }
                 else if (id == (int)Enums.NotificationType.Welcome)
                 {
-                    notification = new WelcomeNotification { Message = iOSConstants.WelcomeNotificationText };
+                    notification = new WelcomeNotification { Message = iOSConstants.WelcomeNotificationText, Id = eventId };
                 }
                 else if (id == (int)Enums.NotificationType.Goodbye)
                 {
-                    notification = new GoodbyeNotification { Message = iOSConstants.GoodbyeNotificationText };
+                    notification = new GoodbyeNotification { Message = iOSConstants.GoodbyeNotificationText, Id = eventId };
                 }
             }
 
