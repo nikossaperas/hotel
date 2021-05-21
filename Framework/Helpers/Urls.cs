@@ -179,7 +179,7 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/SubmitBreakfastRequest";
 		}
 
-		public static string GetGifImageUrl(string imageName, int quality, int width, int height)
+		public static string GetGifImageUrl(string imageName, int width, int height)
 		{
 			return $"https://{Constants.ApplicationDomain}/GifImages/{imageName}/{width}/{height}";
 		}
