@@ -76,6 +76,7 @@
     <Folder Include="Images\Information\" />
     <Folder Include="Images\Events\" />
     <Folder Include="Images\Breakfast\" />
+    <Folder Include="Images\Gifs\" />
     <Folder Include="Images\ThingsToDo\" />
     <Folder Include="Images\Notifications\" />
     <Folder Include="RequestsArchives\DoNotDisturbRequest\" />
