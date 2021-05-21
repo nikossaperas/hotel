@@ -33,8 +33,8 @@ namespace Hotel.iOS
 				return;
 			
 			this.AnimationView = LOTAnimationView.AnimationNamed(animationName);
-			this.AnimationView.ContentMode = UIViewContentMode.ScaleAspectFill;
-			this.AnimationView.LoopAnimation = false;
+			this.AnimationView.ContentMode = UIViewContentMode.ScaleAspectFit;
+			this.AnimationView.LoopAnimation = true;
 			//this.AnimationView.RepeatCount = 2;
 			this.AnimationView.AnimationSpeed = 1;
 
