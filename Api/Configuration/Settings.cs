@@ -18,8 +18,7 @@ namespace Api.Configuration
 
 		public FirebaseSettings FirebaseSettings { get; set; }
 
-		public ProtelSettings ProtelSettings { get; set; }
-		public MockPMSSettings MockPMSSettings { get; set; }
+		public ProtelSettings ProtelSettings { get; set; }	
 
 		public PMSSettings PmsSettings { get; set; }
 
@@ -32,8 +31,7 @@ namespace Api.Configuration
 			this.NotificationResources = new NotificationResources();
 			this.FirebaseSettings = new FirebaseSettings();
 			this.SendGridSettings = new SendGridSettings();
-			this.PmsSettings = new PMSSettings();
-			this.MockPMSSettings = new MockPMSSettings();
+			this.PmsSettings = new PMSSettings();		
 			this.ProtelSettings = new ProtelSettings();
 		}
 	}
@@ -136,13 +134,5 @@ namespace Api.Configuration
 		public string AuthorizationToken { get; set; }
 
 		public string HotelId { get; set; }
-	}
-
-	public class MockPMSSettings
-	{
-		public string CheckInDate { get; set; }
-		public string CheckOutDate { get; set; }
-		public string RoomNumber { get; set; }
-		public string Email { get; set; }
-	}
+	}	
 }

@@ -62,8 +62,7 @@ namespace Api
 			builder.RegisterType<MailerService>().As<IMailerService>().InstancePerDependency();
 			builder.RegisterType<NotificationsService>().As<INotificationsService>().InstancePerDependency();
 			builder.RegisterType<HotelServicesConfiguration>().As<IHotelServicesConfiguration>().InstancePerDependency();
-			//builder.RegisterType<ProtelPMSServiceService>().As<IPMSService>().InstancePerDependency();
-			builder.RegisterType<MockPMSService>().As<IPMSService>().InstancePerDependency();
+			builder.RegisterType<ProtelPMSServiceService>().As<IPMSService>().InstancePerDependency();			
 		
 			builder.RegisterType<BookService>().As<IBookService>().InstancePerLifetimeScope();
 			builder.RegisterType<ImageService>().As<IImageService>().InstancePerLifetimeScope();
