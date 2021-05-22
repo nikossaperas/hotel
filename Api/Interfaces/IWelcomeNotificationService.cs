@@ -2,7 +2,7 @@
 
 namespace Api.Interfaces
 {
-	public interface IWelcomeService
+	public interface IWelcomeNotificationService
 	{
 		Task SendWelcomeNotificationTowNewCustomers();
 	}

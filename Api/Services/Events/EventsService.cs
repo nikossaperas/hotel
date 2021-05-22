@@ -19,10 +19,10 @@ namespace Api.Services.Events
 		private IAzureNotificationsService AzureNotificationsService { get; set; }
 		private ILogger<AzureNotificationsService> Logger { get; set; }
 		private IFileService FileService { get; set; }
-		private INotificationsService NotificationsService { get; set; }
+		private INotificationsPersistenceService NotificationsService { get; set; }
 		private ApiConfiguration ApiConfiguration { get; set; }
 
-		public EventsService(IAzureNotificationsService azureNotificationsService, INotificationsService notificationsService, IFileService fileService, IOptionsSnapshot<ApiConfiguration> applicationConfiguration, ILogger<AzureNotificationsService> logger)
+		public EventsService(IAzureNotificationsService azureNotificationsService, INotificationsPersistenceService notificationsService, IFileService fileService, IOptionsSnapshot<ApiConfiguration> applicationConfiguration, ILogger<AzureNotificationsService> logger)
 		{
 			this.ApiConfiguration = applicationConfiguration.Value;
 			this.AzureNotificationsService = azureNotificationsService;

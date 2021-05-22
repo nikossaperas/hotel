@@ -18,7 +18,7 @@ namespace Api.Configuration
 
 		public FirebaseSettings FirebaseSettings { get; set; }
 
-		public ProtelSettings ProtelSettings { get; set; }	
+		public ProtelSettings ProtelSettings { get; set; }
 
 		public PMSSettings PmsSettings { get; set; }
 
@@ -31,7 +31,7 @@ namespace Api.Configuration
 			this.NotificationResources = new NotificationResources();
 			this.FirebaseSettings = new FirebaseSettings();
 			this.SendGridSettings = new SendGridSettings();
-			this.PmsSettings = new PMSSettings();		
+			this.PmsSettings = new PMSSettings();
 			this.ProtelSettings = new ProtelSettings();
 		}
 	}
@@ -79,11 +79,13 @@ namespace Api.Configuration
 			this.EventsNotificationsTime = new EventsNotificationsTime();
 			this.WeatherNotificationsTime = new WeatherNotificationsTime();
 			this.WelcomeNotificationsTime = new WelcomeNotificationsTime();
+			this.GoodbyeNotificationsTime = new GoodbyeNotificationsTime();
 		}
 
 		public EventsNotificationsTime EventsNotificationsTime { get; set; }
 		public WeatherNotificationsTime WeatherNotificationsTime { get; set; }
 		public WelcomeNotificationsTime WelcomeNotificationsTime { get; set; }
+		public GoodbyeNotificationsTime GoodbyeNotificationsTime { get; set; }
 		public string BeachBarConnectionString { get; set; }
 		public int PollyRetryCount { get; set; }
 		public string ServerApiToken { get; set; }
@@ -105,6 +107,13 @@ namespace Api.Configuration
 	}
 
 	public class WeatherNotificationsTime
+	{
+		public bool Enabled { get; set; }
+		public int Hour { get; set; }
+		public int Minutes { get; set; }
+	}
+
+	public class GoodbyeNotificationsTime
 	{
 		public bool Enabled { get; set; }
 		public int Hour { get; set; }
@@ -134,5 +143,5 @@ namespace Api.Configuration
 		public string AuthorizationToken { get; set; }
 
 		public string HotelId { get; set; }
-	}	
+	}
 }

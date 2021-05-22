@@ -9,16 +9,16 @@ using System.Linq;
 using System.Threading.Tasks;
 using Framework.Common;
 
-namespace Api.Services.Welcome
+namespace Api.Services.Notifications
 {
-	public class WelcomeService : IWelcomeService
+	public class WelcomeNotificationService : IWelcomeNotificationService
 	{
-		private ILogger<WelcomeService> Logger { get; set; }
+		private ILogger<WelcomeNotificationService> Logger { get; set; }
 		private ApiConfiguration ApiConfiguration { get; set; }
 		private IAzureNotificationsService AzureNotificationsService { get; set; }
-		private INotificationsService NotificationsService { get; set; }
+		private INotificationsPersistenceService NotificationsService { get; set; }
 		private IReservationService ReservationsService { get; set; }
-		public WelcomeService(IAzureNotificationsService azureNotificationsService, IReservationService reservationsService, INotificationsService notificationsService, IOptionsSnapshot<ApiConfiguration> applicationConfiguration, ILogger<WelcomeService> logger)
+		public WelcomeNotificationService(IAzureNotificationsService azureNotificationsService, IReservationService reservationsService, INotificationsPersistenceService notificationsService, IOptionsSnapshot<ApiConfiguration> applicationConfiguration, ILogger<WelcomeNotificationService> logger)
 		{
 			ApiConfiguration = applicationConfiguration.Value;
 			Logger = logger;
