@@ -22,7 +22,7 @@ namespace Api.Controllers
 		//http://localhost:65195/HouseImages/Landscape_Anthos_1/100/1200/800
 		[Route("HouseImages/{imageName}/{quality}/{width}/{height}")]
 		[HttpGet]
-		[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
+		//[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
 		public IActionResult GetHouseImage(string imageName, int quality, int width, int height)
 		{
 			try
@@ -41,7 +41,7 @@ namespace Api.Controllers
 		//http://localhost:65195/HouseImages/Landscape_Anthos_1
 		[Route("HouseImages/{imageName}")]
 		[HttpGet]
-		[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
+		//[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
 		public IActionResult GetHouseImage(string imageName)
 		{
 			try
@@ -60,7 +60,7 @@ namespace Api.Controllers
 		//http://localhost:65195/HouseImages/Landscape_Anthos_1/100/1200/800
 		[Route("MealImages/{imageName}/{width}/{height}")]
 		[HttpGet]
-		[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
+		//[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
 		public IActionResult GetMealImage(string imageName, int width, int height)
 		{
 			try
@@ -79,7 +79,7 @@ namespace Api.Controllers
 		//http://localhost:65195/EventsImages/blabla
 		[Route("EventsImages/{imageName}")]
 		[HttpGet]
-		[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
+		//[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
 		public IActionResult GetEventsImage(string imageName)
 		{
 			try
@@ -97,7 +97,7 @@ namespace Api.Controllers
 				
 		[Route("BreakfastImages/{imageName}")]
 		[HttpGet]
-		[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
+		//[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
 		public IActionResult GetBreakfastImage(string imageName)
 		{
 			try
@@ -115,7 +115,7 @@ namespace Api.Controllers
 
 		[Route("BreakfastImages/{imageName}/{width}/{height}")]
 		[HttpGet]
-		[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
+		//[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
 		public IActionResult GetBreakfastImage(string imageName,int width,int height)
 		{
 			try
@@ -133,7 +133,7 @@ namespace Api.Controllers
 
 		[Route("InfoItemsImages/{imageName}")]
 		[HttpGet]
-		[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
+		//[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
 		public IActionResult GetInfoItemImage(string imageName)
 		{
 			try
@@ -151,7 +151,7 @@ namespace Api.Controllers
 
 		[Route("ThingsToDoItemsImages/{imageName}")]
 		[HttpGet]
-		[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
+		//[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
 		public IActionResult GetThingsToDoItemImage(string imageName)
 		{
 			try
@@ -169,7 +169,7 @@ namespace Api.Controllers
 
 		[Route("GifImages/{imageName}/{width}/{height}")]
 		[HttpGet]
-		[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
+		//[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
 		public IActionResult GetGifImage(string imageName,int width,int height)
 		{
 			try
