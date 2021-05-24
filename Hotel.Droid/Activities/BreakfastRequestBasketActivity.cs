@@ -168,7 +168,7 @@ namespace Hotel.Droid.Activities
 
 		protected override void OnStop()
 		{
-			CancelCurrentBreakfastRequest();
+			CancelBreakfastServiceRequest();
 			DisposeSubscriptions();
 			base.OnStop();
 		}
@@ -732,7 +732,7 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
-		private void CancelCurrentBreakfastRequest()
+		private void CancelBreakfastServiceRequest()
 		{
 			if (string.IsNullOrEmpty(this.BreakfastRequest?.Key))
 				return;
@@ -745,7 +745,11 @@ namespace Hotel.Droid.Activities
 			servicesConfiguration.ServicesConfiguration.TryGetValue(Enums.RoomServices.Breakfast.ToString(), out bool isRelaTimeValue);
 			bool isRealTime = isRelaTimeValue;
 
-			Enums.BasicServiceRequestsStatus cancellableStatus = isRealTime ? Enums.BasicServiceRequestsStatus.Received : Enums.BasicServiceRequestsStatus.Keep;
+			 //Non Real Time Requests are not canceled
+            if (!isRealTime)
+                return;
+
+            Enums.BasicServiceRequestsStatus cancellableStatus = Enums.BasicServiceRequestsStatus.Received;
 
 			if (this.BreakfastRequest.Status == cancellableStatus)
 			{
