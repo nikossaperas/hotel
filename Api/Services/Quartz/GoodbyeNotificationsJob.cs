@@ -26,7 +26,7 @@ namespace Api.Services.Quartz
 			try
 			{
 				IGoodbyeNotificationService goodbyeNotificationService = this.ChildLifeTimeScope.Resolve<IGoodbyeNotificationService>();
-				await goodbyeNotificationService.SendGoodbyeNotificationTowNewCustomers();
+				await goodbyeNotificationService.SendGoodbyeNotificationToLeavingCustomers();
 			}
 			catch (Exception ex)
 			{

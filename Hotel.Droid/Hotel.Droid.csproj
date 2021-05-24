@@ -81,6 +81,7 @@
     <Compile Include="Activities\AddMealMenuItemActivity.cs" />
     <Compile Include="Activities\AmenitiesActivity.cs" />
     <Compile Include="Activities\BaggageRequestActivity.cs" />
+    <Compile Include="Activities\BasicNotificationActivity.cs" />
     <Compile Include="Activities\BasicServiceRequestMonitorActivity.cs" />
     <Compile Include="Activities\BreakfastRequestActivity.cs" />
     <Compile Include="Activities\BreakfastRequestBasketActivity.cs" />
@@ -252,6 +253,8 @@
     <GoogleServicesJson Include="google-services.json" />
     <AndroidAsset Include="Assets\requested_service_declined.json" />
     <AndroidAsset Include="Assets\requested_service_accepted.json" />
+    <AndroidAsset Include="Assets\goodbye_notification.json" />
+    <AndroidAsset Include="Assets\welcome_notification.json" />
     <None Include="KeystoreFiles\RealTimeHotel.keyInfo" />
     <None Include="KeystoreFiles\RealTimeHotel.keystore" />
     <ProguardConfiguration Include="proguard.cfg" />
@@ -1361,6 +1364,11 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\layout\activity_add_breakfast_menu_item.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\activity_basic_notification.xml">
+      <SubType>Designer</SubType>
+    </AndroidResource>
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.

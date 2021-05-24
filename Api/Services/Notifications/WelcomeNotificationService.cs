@@ -27,7 +27,7 @@ namespace Api.Services.Notifications
 			ReservationsService = reservationsService;
 		}
 
-		public async Task SendWelcomeNotificationTowNewCustomers()
+		public async Task SendWelcomeNotificationToNewCustomers()
 		{
 			try
 			{

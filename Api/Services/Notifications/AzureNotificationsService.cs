@@ -203,6 +203,67 @@ namespace Api.Services.Notifications
 			return iosOutcome && androidOutcome;
 		}
 
+		public async Task<bool> SendGoodbyeNotification(string message,string tag)
+		{
+				bool iosOutcome = false;
+			bool androidOutcome = false;
+
+			// iOS
+			try
+			{
+
+				string alert = "{\"aps\":{" +
+				               "\"content-available\":1," +
+				               "\"eventId\":" + (int)NotificationType.Goodbye + "," +
+				               "\"data\":\"" + string.Empty + "\"," +
+				               "\"alert\":\"" + message + "\"}}";
+
+				//Welcome Notifications with the same apns-collapse-id will be collapse into the latest notification - Not working!
+				Dictionary<string, string> apnsHeaders = new Dictionary<string, string> { { "apns-collapse-id", "-99" } };
+
+				AppleNotification notification = new AppleNotification(alert, apnsHeaders);
+
+				NotificationOutcome iosResult = await this.Hub.SendNotificationAsync(notification, tag);
+
+				if (iosResult != null)
+				{
+					if (!(iosResult.State == NotificationOutcomeState.Abandoned ||
+					      iosResult.State == NotificationOutcomeState.Unknown))
+					{
+						iosOutcome = true;
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+			}
+
+			//Android
+			try
+			{
+				string androidNotification = "{\"data\":{" +
+				                             "\"eventId\":" + (int)NotificationType.Goodbye + "," +
+				                             "\"data\":\"" + string.Empty + "\"," +
+				                             "\"alert\":\"" + message + "\"}}";
+				NotificationOutcome androidResult = await this.Hub.SendFcmNativeNotificationAsync(androidNotification, tag);
+				if (androidResult != null)
+				{
+					if (!(androidResult.State == NotificationOutcomeState.Abandoned ||
+					      androidResult.State == NotificationOutcomeState.Unknown))
+					{
+						androidOutcome = true;
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+			}
+
+			return iosOutcome && androidOutcome;
+		}
+
 		public async Task<bool> SendNewServiceRequestNotification(string message,string tag) 
 		{
 			bool androidOutcome = false;

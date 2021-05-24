@@ -55,6 +55,7 @@ namespace Api
 			builder.RegisterType<AzureNotificationsService>().As<IAzureNotificationsService>().InstancePerDependency();
 			builder.RegisterType<WeatherService>().As<IWeatherService>().InstancePerDependency();
 			builder.RegisterType<WelcomeNotificationService>().As<IWelcomeNotificationService>().InstancePerDependency();
+			builder.RegisterType<GoodbyeNotificationService>().As<IGoodbyeNotificationService>().InstancePerDependency();
 			builder.RegisterType<PollyService>().As<IPollyService>().InstancePerDependency();
 			builder.RegisterType<HttpRequestService>().As<IHttpRequestService>().InstancePerDependency();
 			builder.RegisterType<FirebaseRestClientService>().As<IFirebaseRestClientService>().InstancePerDependency();

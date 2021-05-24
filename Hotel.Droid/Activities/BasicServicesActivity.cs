@@ -602,7 +602,10 @@ namespace Hotel.Droid.Activities
 			servicesConfiguration.ServicesConfiguration.TryGetValue(this.ServiceType, out bool isRelaTimeValue);
 			bool isRealTime = isRelaTimeValue;
 
-			Enums.BasicServiceRequestsStatus cancellableStatus = isRealTime ? Enums.BasicServiceRequestsStatus.Received : Enums.BasicServiceRequestsStatus.Keep;
+			 //Non Real Time Requests are not canceled
+            if (!isRealTime)
+                return;
+            Enums.BasicServiceRequestsStatus cancellableStatus = Enums.BasicServiceRequestsStatus.Received;
 			
 			//Update the status of the service request to canceled
 			if (this.BasicServiceRequestModel.Status == cancellableStatus)
