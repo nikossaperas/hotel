@@ -66,7 +66,7 @@ namespace Hotel.Droid.Activities
 
 		private void InitFlow()
 		{
-			string notificationType = this.Intent?.GetStringExtra("NotificationType");
+			string notificationType = this.Intent?.GetStringExtra("NotificationId");
 			if (string.IsNullOrEmpty(notificationType))
 				Finish();
 
@@ -134,7 +134,7 @@ namespace Hotel.Droid.Activities
 		protected override void OnSaveInstanceState(Bundle outState)
 		{
 			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
-			existingExtras.PutString("NotificationType", this.NotificationType.ToString());
+			existingExtras.PutString("NotificationId", this.NotificationType.ToString());
 			this.Intent?.PutExtras(existingExtras);
 			base.OnSaveInstanceState(outState);
 		}

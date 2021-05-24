@@ -207,6 +207,14 @@ namespace Hotel.Droid.Services
 			{
 				notificationActivityType = typeof(ServiceRequestNotificationActivity);
 			}
+			else if(eventNotificationId == (int)Enums.NotificationType.Welcome)
+			{
+				notificationActivityType = typeof(BasicNotificationActivity);
+			}
+			else if(eventNotificationId == (int)Enums.NotificationType.Goodbye)
+			{
+				notificationActivityType = typeof(BasicNotificationActivity);
+			}
 
 			return notificationActivityType;
 		}
