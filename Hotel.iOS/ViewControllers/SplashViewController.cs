@@ -10,6 +10,8 @@ using Xamarin.Essentials;
 using Microsoft.AppCenter.Crashes;
 using Microsoft.AppCenter;
 using Microsoft.AppCenter.Analytics;
+using Hotel.iOS.Services;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -47,16 +49,30 @@ namespace Hotel.iOS
 
             StartUpLabel.Hidden = true;
 
-            this._getHouseModelsCts?.Cancel();
-            this._getHouseModelsCts?.Dispose();
             this._getHouseModelsCts = new CancellationTokenSource();
 
             Task.Run(async () =>
             {
-                var jsonResult = await iOSUtils.GetJson(Urls.GetLiteralsUrl(), this._getHouseModelsCts.Token, minutesTimeout: 2);
-                if (!string.IsNullOrEmpty(jsonResult))
+                string roomsJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.RoomsModel.ToString());
+                if(!string.IsNullOrEmpty(roomsJsonString))
                 {
-                    ServicesProvider.StaticDataHolder.AddStaticObject(iOSEnums.StaticObjectsKeys.HouseModels.ToString(), Newtonsoft.Json.JsonConvert.DeserializeObject<List<House>>(jsonResult));
+                    ServicesProvider.StaticDataHolder.AddStaticObject(iOSEnums.StaticObjectsKeys.HouseModels.ToString(), Newtonsoft.Json.JsonConvert.DeserializeObject<List<House>>(roomsJsonString));
+                    
+                    InvokeOnMainThread(() =>
+                    {
+                        StartUpActivityIndicator.StopAnimating();
+                        StartUpActivityIndicator.Hidden = true;
+                        GoToMainController();
+                    });
+
+                    return;
+                }
+
+                roomsJsonString = await iOSUtils.GetJson(Urls.GetLiteralsUrl(), this._getHouseModelsCts.Token, minutesTimeout: 2);
+                if (!string.IsNullOrEmpty(roomsJsonString))
+                {
+                    ServicesProvider.Cache.Set(Enums.CacheItem.RoomsModel.ToString(), roomsJsonString, iOSUtils.GetTimespanUntilStaticContentExpiration());
+                    ServicesProvider.StaticDataHolder.AddStaticObject(iOSEnums.StaticObjectsKeys.HouseModels.ToString(), Newtonsoft.Json.JsonConvert.DeserializeObject<List<House>>(roomsJsonString));
 
                     InvokeOnMainThread(() =>
                     {
@@ -87,7 +103,7 @@ namespace Hotel.iOS
                 Task.Run(async () =>
                 {
 
-                    bool validReservation = await Common.ValidReservation();
+                    bool validReservation = await ServicesProvider.Account.ValidReservation();
 
                     if (validReservation)
                         return;
@@ -116,9 +132,7 @@ namespace Hotel.iOS
 
                         _ = Task.Run(async () =>
                         {
-                            await ServicesProvider.FirebaseClient.Authorize();
-                            ServicesProvider.ServicesClient.StartServices();
-
+                            await ServicesProvider.FirebaseClient.Authorize();  
                             await Clipboard.SetTextAsync(string.Empty);
                         });
                     }
@@ -132,7 +146,8 @@ namespace Hotel.iOS
 
         public override void DisposeSubscriptions()
         {
-            this._getHouseModelsCts?.Cancel();
+            this._getHouseModelsCts?.Cancel(true);
+            this._getHouseModelsCts = null;
         }
 
         private void GoToMainController()

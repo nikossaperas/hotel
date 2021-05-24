@@ -11,7 +11,7 @@ namespace Hotel.Droid.Factories
 {
 	public static class TransferRequestModelsFactory
 	{
-		public static TransferRequest FromFirebaseObject(string status, string key)
+		public static TransferRequest FromStatusAndKey(string status, string key)
 		{
 			TransferRequest model = new TransferRequest
 			{

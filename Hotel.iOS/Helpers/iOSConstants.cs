@@ -10,7 +10,7 @@
         public static string InvalidPaymentErrorMessage = "Invalid payment input details";
         public static string UnableToGetCurrentLocation = "Unable to get current location";
         public static string PleaseVerifyYourReservationFirst = "Please verify your reservation first";
-        public static string VerifiedReservation = "You have verified your reservation for room number {0}.You can now use our services";
+        public static string VerifiedReservation = "You have verified your reservation for room number {0}.You can use our services until {1}.";
         public static string VerifiedReservationRequired = "If you have made a reservation please fill in your reservation code,or scan the QR code provided to you.This is a required process if you want to use our services.";
         public static string TransferRequestInProgressFound = "You can view your in progress trasnfer requests on your services";
         public static string PleaseTryAgain = "Please try again";
@@ -76,5 +76,17 @@
 
         public static string AroundMykonos7TitleHtml = "Tickets";
         public static string AroundMykonos7Html = @"There are many travel agencies you can choose from. Imperial Hotel proposes:";
-	}
+
+        public static string BreakfastRequestGettingMenu = "Getting today's breakfast menu";
+        public static string BreakfastRequestMenuUpdated = "Breakfast menu has just been updated!";
+
+        public static string AddToMyBreakfast = "ADD TO MY BREAKFAST";
+        public static string RemoveFromMyBreakfast = "REMOVE FROM MY BREAKFAST";
+        public static string CategoryItemNotAvailiable = "This menu item is not available at the moment";
+        public static string BreakfastSubmitReviewBasket = "The breakfast menu has been updated - please review your basket";
+
+        public static string WelcomeNotificationText = "Welocme to {0}!\nWe will to do our best to make your stay as enjoyable as possible!";
+        public static string GoodbyeNotificationText = "We honestly hope you enjoyed your stay in {0}.\nThank you very much!";
+
+    }
 }

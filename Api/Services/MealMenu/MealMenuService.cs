@@ -14,7 +14,6 @@ using Dapper;
 using Framework.Helpers;
 using Framework.Models;
 using Microsoft.AspNetCore.Hosting;
-using ProtelService;
 
 namespace Api.Services.MealMenu
 {
@@ -61,7 +60,7 @@ namespace Api.Services.MealMenu
 			}
 		}
 
-		public async Task AddMealMenuItem(Framework.Models.MealMenuItemModel newMenuItem)
+		public async Task AddMealMenuItem(MealMenuItemModel newMenuItem)
 		{
 			try
 			{

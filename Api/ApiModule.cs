@@ -26,6 +26,8 @@ using Framework.Models;
 using Framework.Models.Administration.ReceptionResponse;
 using Framework.Models.Stripe;
 using Api.Helpers.Concurrency;
+using Api.Services.Breakfast;
+using Api.Services.ViewRender;
 
 namespace Api
 {
@@ -36,6 +38,8 @@ namespace Api
 			builder.RegisterType<QuartzScheduleService>().As<IQuartzScheduleService>().SingleInstance();
 			builder.RegisterType<FileService>().As<IFileService>().SingleInstance();
 			builder.RegisterType<MealMenuCache>().As<IInMemoryCache<MealMenu>>().SingleInstance();
+			builder.RegisterType<BreakfastMenuCache>().As<IInMemoryCache<BreakfastMenu>>().SingleInstance();
+			builder.RegisterType<HotelConfigurationCache>().As<IInMemoryCache<HotelConfiguration>>().SingleInstance();
 			builder.RegisterType<InformationItemsCache>().As<IInMemoryCache<List<InformationItem>>>().SingleInstance();
 			builder.RegisterType<FirebaseAuthService>().As<IFirebaseAuthService>().SingleInstance();
 			builder.RegisterType<KeyGenerator>().As<IKeyGenerator>().SingleInstance();
@@ -44,18 +48,21 @@ namespace Api
 			builder.RegisterType<StripeCache>().As<IInMemoryCache<PaymentRequest>>().SingleInstance();
 			builder.RegisterType<AggregateCriticalSection<string,ServiceRequestUpdate>>().As<IAggregateCriticalSection<string,ServiceRequestUpdate>>().SingleInstance();
 			builder.RegisterType<ThreadSafetyGuard<string, ServiceRequestUpdate>>().As<IThreadSafetyGuard<string, ServiceRequestUpdate>>().SingleInstance();
+			builder.RegisterType<AggregateCriticalSection<string,BreakfastMenuUpdate>>().As<IAggregateCriticalSection<string,BreakfastMenuUpdate>>().SingleInstance();
+			builder.RegisterType<ThreadSafetyGuard<string, BreakfastMenuUpdate>>().As<IThreadSafetyGuard<string, BreakfastMenuUpdate>>().SingleInstance();
 
 			builder.RegisterType<EventsService>().As<IEventsService>().InstancePerDependency();
 			builder.RegisterType<AzureNotificationsService>().As<IAzureNotificationsService>().InstancePerDependency();
 			builder.RegisterType<WeatherService>().As<IWeatherService>().InstancePerDependency();
+			builder.RegisterType<WelcomeNotificationService>().As<IWelcomeNotificationService>().InstancePerDependency();
 			builder.RegisterType<PollyService>().As<IPollyService>().InstancePerDependency();
 			builder.RegisterType<HttpRequestService>().As<IHttpRequestService>().InstancePerDependency();
 			builder.RegisterType<FirebaseRestClientService>().As<IFirebaseRestClientService>().InstancePerDependency();
 			builder.RegisterType<MailerService>().As<IMailerService>().InstancePerDependency();
-			builder.RegisterType<NotificationsService>().As<INotificationsService>().InstancePerDependency();
+			builder.RegisterType<NotificationsPersistenceService>().As<INotificationsPersistenceService>().InstancePerDependency();
 			builder.RegisterType<HotelServicesConfiguration>().As<IHotelServicesConfiguration>().InstancePerDependency();
-			builder.RegisterType<ProtelPMSServiceService>().As<IPMSService>().InstancePerDependency();
-
+			builder.RegisterType<ProtelPMSServiceService>().As<IPMSService>().InstancePerDependency();			
+		
 			builder.RegisterType<BookService>().As<IBookService>().InstancePerLifetimeScope();
 			builder.RegisterType<ImageService>().As<IImageService>().InstancePerLifetimeScope();
 			builder.RegisterType<ReservationService>().As<IReservationService>().InstancePerLifetimeScope();
@@ -63,8 +70,10 @@ namespace Api
 			builder.RegisterType<InformationService>().As<IInformationService>().InstancePerLifetimeScope();
 			builder.RegisterType<StripeService>().As<IStripeService>().InstancePerLifetimeScope();
 			builder.RegisterType<MealMenuService>().As<IMealMenuService>().InstancePerLifetimeScope();
+			builder.RegisterType<BreakfastService>().As<IBreakfastService>().InstancePerLifetimeScope();
 			builder.RegisterType<HotelServices>().As<IHotelServices>().InstancePerLifetimeScope();
 			builder.RegisterType<IdentityService>().As<IIdentityService>().InstancePerLifetimeScope();
+			builder.RegisterType<ViewRenderService>().As<IViewRenderService>().InstancePerLifetimeScope();
 		}
 	}
 }

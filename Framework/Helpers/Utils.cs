@@ -50,6 +50,11 @@ namespace Framework.Helpers
 			return $"https://{Constants.FirebaseApplicationName}/MealMenu/Version";
 		}
 
+		public static string GetBreakfastMenuVersionUrl()
+		{
+			return $"https://{Constants.FirebaseApplicationName}/BreakfastMenu/Version";
+		}
+
 		public static string GetServiceRequestUrl(string serviceRequest)
 		{
 		    return $"https://{Constants.FirebaseApplicationName}/"+ serviceRequest;
@@ -89,6 +94,11 @@ namespace Framework.Helpers
 		public static string GetFirebaseMealMenuVersionCollectionPath()
 		{
 			return $"https://{Constants.FirebaseApplicationName}/MealMenu.json?access_token=";
+		}
+
+		public static string GetFirebaseBreakfastMenuVersionCollectionPath()
+		{
+			return $"https://{Constants.FirebaseApplicationName}/BreakfastMenu.json?access_token=";
 		}
 
 		public static string GetFirebaseCollectionName<T>() where T : IRequestModel

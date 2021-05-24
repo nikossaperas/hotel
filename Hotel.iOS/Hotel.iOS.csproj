@@ -53,9 +53,8 @@
     <ConsolePause>false</ConsolePause>
     <MtouchArch>ARM64</MtouchArch>
     <CodesignEntitlements>Entitlements.plist</CodesignEntitlements>
-    <CodesignKey>iPhone Developer: Stamatina Kontou (SB7QRMRYK3)</CodesignKey>
+    <CodesignKey>Apple Development: Stamatina Kontou (SB7QRMRYK3)</CodesignKey>
     <MtouchDebug>true</MtouchDebug>
-    <CodesignProvision>Hotel Provisioning Development Profile</CodesignProvision>
     <MtouchLink>SdkOnly</MtouchLink>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|iPhone' ">
@@ -81,8 +80,6 @@
     <Compile Include="Helpers\Common.cs" />
     <Compile Include="Helpers\iOSConstants.cs" />
     <Compile Include="Helpers\iOSEnums.cs" />
-    <Compile Include="Helpers\FirebaseTransferInProgressService.cs" />
-    <Compile Include="Helpers\ServicesClient.cs" />
     <Compile Include="Main.cs" />
     <Compile Include="AppDelegate.cs" />
     <None Include="Info.plist" />
@@ -117,7 +114,6 @@
     <Compile Include="ViewControllers\MykonosPopoverMenuViewController.designer.cs">
       <DependentUpon>MykonosPopoverMenuViewController.cs</DependentUpon>
     </Compile>
-    <Compile Include="Helpers\StaticDataHolder.cs" />
     <Compile Include="ViewControllers\HomeViewController.cs" />
     <Compile Include="ViewControllers\HomeViewController.designer.cs">
       <DependentUpon>HomeViewController.cs</DependentUpon>
@@ -126,8 +122,6 @@
     <Compile Include="ViewControllers\AmenitiesViewController.designer.cs">
       <DependentUpon>AmenitiesViewController.cs</DependentUpon>
     </Compile>
-    <Compile Include="Helpers\ServicesProvider.cs" />
-    <Compile Include="Helpers\FirebaseClient.cs" />
     <Compile Include="Helpers\AlertProvider.cs" />
     <BundleResource Include="Resources\Fonts\Laila_Bold.ttf" />
     <BundleResource Include="Resources\Fonts\Laila_Light.ttf" />
@@ -274,7 +268,6 @@
     <Compile Include="ViewControllers\MealRequestItemViewController.designer.cs">
       <DependentUpon>MealRequestItemViewController.cs</DependentUpon>
     </Compile>
-    <Compile Include="Helpers\MealRequestBasket.cs" />
     <Compile Include="ViewControllers\MealRequestBasketViewController.cs" />
     <Compile Include="ViewControllers\MealRequestBasketViewController.designer.cs">
       <DependentUpon>MealRequestBasketViewController.cs</DependentUpon>
@@ -295,10 +288,6 @@
     <Compile Include="ViewControllers\NotesViewController.cs" />
     <Compile Include="ViewControllers\NotesViewController.designer.cs">
       <DependentUpon>NotesViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\BreakfastInBedViewController.cs" />
-    <Compile Include="ViewControllers\BreakfastInBedViewController.designer.cs">
-      <DependentUpon>BreakfastInBedViewController.cs</DependentUpon>
     </Compile>
     <Compile Include="ViewControllers\DoNotDisturbViewController.cs" />
     <Compile Include="ViewControllers\DoNotDisturbViewController.designer.cs">
@@ -348,7 +337,7 @@
       <DependentUpon>TransferRequestDetailsViewController.cs</DependentUpon>
     </Compile>
     <Compile Include="Services\DependencyFactory.cs" />
-    <Compile Include="Interfaces\Interfaces.cs" />
+    <Compile Include="Interfaces\IStaticDataHolder.cs" />
     <Compile Include="Factories\BasicServiceRequestModelsFactory.cs" />
     <Compile Include="Factories\TransferRequestModelsFactory.cs" />
     <Compile Include="Factories\MealRequestModelsFactory.cs" />
@@ -372,6 +361,76 @@
     </Compile>
     <BundleResource Include="Resources\requested_service_accepted.json" />
     <BundleResource Include="Resources\requested_service_declined.json" />
+    <Compile Include="ViewControllers\BreakfastRequestViewController.cs" />
+    <Compile Include="ViewControllers\BreakfastRequestViewController.designer.cs">
+      <DependentUpon>BreakfastRequestViewController.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TableCells\BreakfastRequestCategoryItemTableViewCell.cs" />
+    <Compile Include="TableCells\BreakfastRequestCategoryItemTableViewCell.designer.cs">
+      <DependentUpon>BreakfastRequestCategoryItemTableViewCell.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Services\BreakfastRequestBasket.cs" />
+    <BundleResource Include="Resources\.DS_Store" />
+    <Compile Include="ViewControllers\BreakfastRequestCategoryItemsViewController.cs" />
+    <Compile Include="ViewControllers\BreakfastRequestCategoryItemsViewController.designer.cs">
+      <DependentUpon>BreakfastRequestCategoryItemsViewController.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TableCells\BreakfastRequestCategoryItemsTableViewCell.cs" />
+    <Compile Include="TableCells\BreakfastRequestCategoryItemsTableViewCell.designer.cs">
+      <DependentUpon>BreakfastRequestCategoryItemsTableViewCell.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Interfaces\IAccount.cs" />
+    <Compile Include="Services\Account.cs" />
+    <Compile Include="Helpers\MapPinDelegate.cs" />
+    <Compile Include="Interfaces\IDisposableViewController.cs" />
+    <Compile Include="Interfaces\IAccountViewController.cs" />
+    <Compile Include="Interfaces\IDisposableTableCell.cs" />
+    <Compile Include="Interfaces\IAlertProvider.cs" />
+    <Compile Include="Interfaces\IOnClickListener.cs" />
+    <Compile Include="Interfaces\IOnDismissedListener.cs" />
+    <Compile Include="Interfaces\IFirebaseClient.cs" />
+    <Compile Include="ViewControllers\BreakfastRequestBasketViewController.cs" />
+    <Compile Include="ViewControllers\BreakfastRequestBasketViewController.designer.cs">
+      <DependentUpon>BreakfastRequestBasketViewController.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TableCells\BreakfastRequestBasketItemTableViewCell.cs" />
+    <Compile Include="TableCells\BreakfastRequestBasketItemTableViewCell.designer.cs">
+      <DependentUpon>BreakfastRequestBasketItemTableViewCell.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\NativeDisposer.cs" />
+    <Compile Include="Interfaces\INotesViewCotroller.cs" />
+    <Compile Include="Listeners\NotesOKClickListener.cs" />
+    <Compile Include="Listeners\NotesDismissedListener.cs" />
+    <Compile Include="Factories\BreakfastRequestModelFactory.cs" />
+    <Compile Include="Interfaces\IMealRequestBasket.cs" />
+    <Compile Include="Services\MealRequestBasket.cs" />
+    <Compile Include="Services\StaticDataHolder.cs" />
+    <Compile Include="Services\FirebaseClient.cs" />
+    <Compile Include="Services\ServicesProvider.cs" />
+    <Compile Include="Services\FileCache.cs" />
+    <Compile Include="Interfaces\ICache.cs" />
+    <BundleResource Include="Resources\welcome_notification.json" />
+    <Compile Include="TableCells\BreakfastRequestCategoryItemsFooterTableViewCell.cs" />
+    <Compile Include="TableCells\BreakfastRequestCategoryItemsFooterTableViewCell.designer.cs">
+      <DependentUpon>BreakfastRequestCategoryItemsFooterTableViewCell.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TableCells\BreakfastRequestDetailsItemFooterTableViewCell.cs" />
+    <Compile Include="TableCells\BreakfastRequestDetailsItemFooterTableViewCell.designer.cs">
+      <DependentUpon>BreakfastRequestDetailsItemFooterTableViewCell.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TableCells\BreakfastRequestDetailsItemTableViewCell.cs" />
+    <Compile Include="TableCells\BreakfastRequestDetailsItemTableViewCell.designer.cs">
+      <DependentUpon>BreakfastRequestDetailsItemTableViewCell.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewControllers\BreakfastRequestDetailsViewController.cs" />
+    <Compile Include="ViewControllers\BreakfastRequestDetailsViewController.designer.cs">
+      <DependentUpon>BreakfastRequestDetailsViewController.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewControllers\BasicNotificationViewController.cs" />
+    <Compile Include="ViewControllers\BasicNotificationViewController.designer.cs">
+      <DependentUpon>BasicNotificationViewController.cs</DependentUpon>
+    </Compile>
+    <BundleResource Include="Resources\goodbye_notification.json" />
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">
@@ -842,6 +901,132 @@
     <ImageAsset Include="Assets.xcassets\Share.imageset\Share-1.pdf">
       <Visible>false</Visible>
     </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Beverages.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Dairy.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Eggs.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Fruits.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Pastries.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Savory.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Serials.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Spreads.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Sweets.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Beverages.imageset\Beverages.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Beverages.imageset\Beverages%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Beverages.imageset\Beverages%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Dairy.imageset\Dairy.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Dairy.imageset\Dairy%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Dairy.imageset\Dairy%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Eggs.imageset\Eggs.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Eggs.imageset\Eggs%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Eggs.imageset\Eggs%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Fruits.imageset\Fruits.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Fruits.imageset\Fruits%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Fruits.imageset\Fruits%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Pastries.imageset\Pastries.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Pastries.imageset\Pastries%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Pastries.imageset\Pastries%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Savory.imageset\Savory.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Savory.imageset\Savory%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Savory.imageset\Savory%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Serials.imageset\Serials.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Serials.imageset\Serials%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Serials.imageset\Serials%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Spreads.imageset\Spreads.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Spreads.imageset\Spreads%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Spreads.imageset\Spreads%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Sweets.imageset\Sweets.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Sweets.imageset\Sweets%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Sweets.imageset\Sweets%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\ColdCuts.imageset\Cold_Cuts.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\ColdCuts.imageset\Cold_Cuts%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\ColdCuts.imageset\Cold_Cuts%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\ColdCuts.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Close.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Close.imageset\Close.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -870,7 +1055,7 @@
       <Version>6.6.0</Version>
     </PackageReference>
     <PackageReference Include="Stripe.net">
-      <Version>39.34.0</Version>
+      <Version>39.45.0</Version>
     </PackageReference>
     <PackageReference Include="System.Reactive">
       <Version>5.0.0</Version>
@@ -885,10 +1070,10 @@
       <Version>1.3.5</Version>
     </PackageReference>
     <PackageReference Include="Microsoft.AppCenter.Analytics">
-      <Version>4.1.0</Version>
+      <Version>4.2.0</Version>
     </PackageReference>
     <PackageReference Include="Microsoft.AppCenter.Crashes">
-      <Version>4.1.0</Version>
+      <Version>4.2.0</Version>
     </PackageReference>
     <PackageReference Include="ZXing.Net.Mobile">
       <Version>2.4.1</Version>
@@ -906,10 +1091,13 @@
       <Version>2.80.2</Version>
     </PackageReference>
     <PackageReference Include="Autofac">
-      <Version>6.1.0</Version>
+      <Version>6.2.0</Version>
     </PackageReference>
     <PackageReference Include="FluentValidation">
-      <Version>9.5.0</Version>
+      <Version>10.1.0</Version>
+    </PackageReference>
+    <PackageReference Include="MonkeyCache.FileStore">
+      <Version>1.5.2</Version>
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
@@ -987,6 +1175,18 @@
     <Folder Include="Assets.xcassets\ChargeTheRoom.imageset\" />
     <Folder Include="Assets.xcassets\CreditCard.imageset\" />
     <Folder Include="Assets.xcassets\Share.imageset\" />
+    <Folder Include="Assets.xcassets\Beverages.imageset\" />
+    <Folder Include="Assets.xcassets\Dairy.imageset\" />
+    <Folder Include="Assets.xcassets\Eggs.imageset\" />
+    <Folder Include="Assets.xcassets\Fruits.imageset\" />
+    <Folder Include="Assets.xcassets\Pastries.imageset\" />
+    <Folder Include="Assets.xcassets\Savory.imageset\" />
+    <Folder Include="Assets.xcassets\Serials.imageset\" />
+    <Folder Include="Assets.xcassets\Spreads.imageset\" />
+    <Folder Include="Assets.xcassets\Sweets.imageset\" />
+    <Folder Include="Assets.xcassets\ColdCuts.imageset\" />
+    <Folder Include="Assets.xcassets\Close.imageset\" />
+    <Folder Include="Listeners\" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup />

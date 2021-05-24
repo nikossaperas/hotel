@@ -9,6 +9,8 @@ namespace Api.Helpers.Concurrency
 		Task<IDisposable> EnterAsync(params TKey[] ids);
 
 		bool IsLocked(TKey key);
+
+		int WaitingThreads{get;}
 	}
 
 	public class AggregateCriticalSection<TKey, TAggregateRootEntity> : IAggregateCriticalSection<TKey, TAggregateRootEntity> where TAggregateRootEntity : IThreadSafeRequest
@@ -33,6 +35,11 @@ namespace Api.Helpers.Concurrency
 		public bool IsLocked(TKey key)
 		{
 			return _lock.IsLocked(key);
+		}
+
+		public int WaitingThreads
+		{
+			get{ return _lock.WaitingThreds; }
 		}
 	}
 }

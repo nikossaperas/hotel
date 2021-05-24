@@ -40,7 +40,6 @@ namespace Hotel.Droid.Fragments
 		private RecyclerView requestedServicesRecycler;
 		private ConcurrentDictionary<Type, List<IRequestModel>> requestedServicesByTypeDictionary;
 		private ConcurrentDictionary<Type, Tuple<Query, IValueEventListener>> queriesListenersTypeDictionary;
-		private MarginItemDecoration itemDecoration;
 		private DialogFragment requestedServiceDetailsDialog;
 		private string transferRequestModelKey;
 
@@ -73,16 +72,24 @@ namespace Hotel.Droid.Fragments
 			this.progressBarLoading = this.View.FindViewById<ProgressBar>(Resource.Id.fragment_requested_services_progressbar_loading);
 			this.requestedServicesRecycler = this.View.FindViewById<RecyclerView>(Resource.Id.fragment_requested_services_recyclerView);
 
-			if(this.titleTextView==null || this.progressBarLoading==null || this.requestedServicesRecycler==null)
+			if (this.titleTextView == null || this.progressBarLoading == null || this.requestedServicesRecycler == null)
 				return;
-			
-			(requestedServicesRecycler.GetAdapter() as RequestedServicesAdapter)?.SetModel(new List<IRequestModel>());
-			requestedServicesRecycler.GetAdapter()?.NotifyDataSetChanged();
 
-			SetPage();
+			if (requestedServicesRecycler.GetAdapter() == null)
+				requestedServicesRecycler.SetAdapter(new RequestedServicesAdapter(new List<IRequestModel>()));
+
+			requestedServicesRecycler.GetAdapter().NotifyDataSetChanged();
+
+			BindSubscriptions();
+			InitFlow();
 		}
 
-		public void SetPage()
+		private void BindSubscriptions()
+		{
+
+		}
+
+		public void InitFlow()
 		{
 			Task.Run(async () =>
 			{
@@ -90,7 +97,7 @@ namespace Hotel.Droid.Fragments
 				MainThread.BeginInvokeOnMainThread(() =>
 				{
 					if (!this.IsAdded) return;
-					
+
 					if (!verifiedReservation)
 					{
 						titleTextView.Visibility = ViewStates.Visible;
@@ -122,7 +129,7 @@ namespace Hotel.Droid.Fragments
 					////Room Services
 					CheckForRequestedServices<ACOnDemandRequest>(reservationCode);
 					CheckForRequestedServices<WineCoctailRequest>(reservationCode);
-					CheckForRequestedServices<BreakfastInBedRequest>(reservationCode);
+					CheckForRequestedServices<BreakfastRequest>(reservationCode);
 					CheckForRequestedServices<DoNotDisturbRequest>(reservationCode);
 					CheckForRequestedServices<MealRequest>(reservationCode);
 					CheckForRequestedServices<AmenitiesRequest>(reservationCode);
@@ -143,7 +150,7 @@ namespace Hotel.Droid.Fragments
 
 			queriesListenersTypeDictionary.TryRemove(type, out _);
 
-			if (requestedServicesByTypeDictionary.Keys.Count == System.Enum.GetNames(typeof(Enums.RoomServices)).Length + System.Enum.GetNames(typeof(Enums.HotelServices)).Length)
+			if (requestedServicesByTypeDictionary.Keys.Count == Enum.GetNames(typeof(Enums.RoomServices)).Length + Enum.GetNames(typeof(Enums.HotelServices)).Length)
 			{
 				ICollection<Type> keys = requestedServicesByTypeDictionary.Keys;
 
@@ -169,22 +176,22 @@ namespace Hotel.Droid.Fragments
 					requestedServicesRecycler.Visibility = ViewStates.Visible;
 
 					requestedServicesRecycler.SetLayoutManager(new LinearLayoutManager(this.Activity, LinearLayoutManager.Vertical, false));
-					if (itemDecoration != null)
-						requestedServicesRecycler.RemoveItemDecoration(this.itemDecoration);
-
-					itemDecoration = new MarginItemDecoration((int)Resources.GetDimension(Resource.Dimension.recycler_items_space));
-					requestedServicesRecycler.AddItemDecoration(itemDecoration);
+					if (requestedServicesRecycler.ItemDecorationCount == 0)
+					{
+						MarginItemDecoration itemDecoration = new MarginItemDecoration((int)Resources.GetDimension(Resource.Dimension.recycler_items_space));
+						requestedServicesRecycler.AddItemDecoration(itemDecoration);
+					}
 
 					if (requestedServicesRecycler.GetAdapter() is RequestedServicesAdapter requestedServicesAdapter)
 					{
 						requestedServicesAdapter.SetModel(allRequestedServices);
-						requestedServicesAdapter.SetRequestedServiceItemItemClickListener(new RequestedServiceItemClickListener(requestedServicesRecycler, this));
+						requestedServicesAdapter.SetItemClickListener(new RequestedServiceItemClickListener(requestedServicesRecycler, this));
 						requestedServicesAdapter.NotifyDataSetChanged();
 					}
 					else
 					{
 						RequestedServicesAdapter newAdapter = new RequestedServicesAdapter(allRequestedServices);
-						newAdapter.SetRequestedServiceItemItemClickListener(new RequestedServiceItemClickListener(requestedServicesRecycler, this));
+						newAdapter.SetItemClickListener(new RequestedServiceItemClickListener(requestedServicesRecycler, this));
 						this.requestedServicesRecycler.SetAdapter(newAdapter);
 						this.requestedServicesRecycler.GetAdapter().NotifyDataSetChanged();
 					}
@@ -242,8 +249,13 @@ namespace Hotel.Droid.Fragments
 					queriesListenersTuple.Item1?.RemoveEventListener(queriesListenersTuple.Item2);
 			}
 
+			this.requestedServiceDetailsDialog?.Dismiss();
+
 			queriesListenersTypeDictionary?.Clear();
 			requestedServicesByTypeDictionary?.Clear();
+
+			this.requestedServicesRecycler?.GetAdapter()?.Dispose();
+			this.requestedServicesRecycler?.SetAdapter(null);
 		}
 
 		public override void OnStop()
@@ -252,7 +264,7 @@ namespace Hotel.Droid.Fragments
 			base.OnStop();
 		}
 
-		public void HandleButtonClick(View senderView,string keyItemClicked)
+		public void HandleButtonClick(View senderView, string keyItemClicked)
 		{
 			RequestedServicesAdapter mealRequestsMonitorAdapter = this.requestedServicesRecycler.GetAdapter() as RequestedServicesAdapter;
 			IRequestModel modelItem = mealRequestsMonitorAdapter?.GetModel()?.FirstOrDefault(m => m.Key == keyItemClicked);
@@ -261,14 +273,20 @@ namespace Hotel.Droid.Fragments
 				if (modelItem is MealRequest mealRequestModel)
 				{
 					this.requestedServiceDetailsDialog?.Dismiss();
-					this.requestedServiceDetailsDialog = new BasketDialogFragment(mealRequestModel);
-					this.requestedServiceDetailsDialog.Show(this.Activity.SupportFragmentManager, "basket_dialog");
+					this.requestedServiceDetailsDialog = new MealRequestDetailsDialogFragment(mealRequestModel);
+					this.requestedServiceDetailsDialog.Show(this.Activity.SupportFragmentManager, "meal_request_basket_dialog");
+				}
+				else if (modelItem is BreakfastRequest breakfastRequestModel)
+				{
+					this.requestedServiceDetailsDialog?.Dismiss();
+					this.requestedServiceDetailsDialog = new BreakfastRequestDetailsDialogFragment(breakfastRequestModel);
+					this.requestedServiceDetailsDialog.Show(this.Activity.SupportFragmentManager, "breakfast_request_basket_dialog");
 				}
 				else if (modelItem is TransferRequest transferRequestModel)
 				{
 					this.transferRequestModelKey = transferRequestModel.Key;
 
-					if (senderView.Id == Resource.Id.requested_service_item_image)
+					if (senderView.Id == Resource.Id.requested_service_item_image || senderView.Id  == Resource.Id.requested_service_clickable_constraint)
 					{
 						this.requestedServiceDetailsDialog?.Dismiss();
 						this.requestedServiceDetailsDialog = new MapDialogFragment(transferRequestModel);
@@ -278,13 +296,13 @@ namespace Hotel.Droid.Fragments
 					{
 						if (CheckGPSPermission())
 						{
-							GoToTransferInProgressActivity(this.transferRequestModelKey,Enums.PaymentType.TransferRequest);
+							GoToTransferInProgressActivity(this.transferRequestModelKey, Enums.PaymentType.TransferRequest);
 						}
 					}
 				}
 			}
 		}
-		
+
 		public bool CheckGPSPermission()
 		{
 			if (this.Activity.CheckSelfPermission(Manifest.Permission.AccessFineLocation) != Permission.Granted)
@@ -302,7 +320,7 @@ namespace Hotel.Droid.Fragments
 			{
 				if (grantResults.Any() && grantResults[0] == Permission.Granted)
 				{
-					GoToTransferInProgressActivity(this.transferRequestModelKey,Enums.PaymentType.TransferRequest);
+					GoToTransferInProgressActivity(this.transferRequestModelKey, Enums.PaymentType.TransferRequest);
 				}
 				else
 				{
@@ -310,8 +328,8 @@ namespace Hotel.Droid.Fragments
 				}
 			}
 		}
-		
-		private void GoToTransferInProgressActivity(string requestKey,string requestType)
+
+		private void GoToTransferInProgressActivity(string requestKey, string requestType)
 		{
 			//Navigate to the TransferRequestInProgress for the client
 			Intent transferInProgressActivityIntent = new Intent(this.Context, typeof(TransferInProgressClientActivity));
@@ -354,7 +372,7 @@ namespace Hotel.Droid.Fragments
 								{
 									IRequestModel newModel = Activator.CreateInstance(type) as IRequestModel;
 
-									if(newModel==null)
+									if (newModel == null)
 										throw new InvalidOperationException("Invalid model");
 
 									foreach (PropertyInfo property in objectProperties)

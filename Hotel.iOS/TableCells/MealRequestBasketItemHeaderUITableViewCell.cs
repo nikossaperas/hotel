@@ -1,13 +1,14 @@
 ﻿using System;
 using Hotel.iOS.Interfaces;
+using static Hotel.iOS.Helpers.NativeDisposer;
 
 namespace Hotel.iOS
 {
-    public partial class MealRequestBasketItemHeaderUITableViewCell : AbstractTableViewCell
+    public partial class MealRequestBasketItemHeaderUITableViewCell : AbstractTableViewCell, ISpecialDisposable
     {
         private IOnClickListener ClickListener;
 
-        public MealRequestBasketItemHeaderUITableViewCell (IntPtr handle) : base (handle)
+        public MealRequestBasketItemHeaderUITableViewCell(IntPtr handle) : base(handle)
         {
         }
 
@@ -16,7 +17,7 @@ namespace Hotel.iOS
             this.ClickListener = clickListener;
         }
 
-        public void UpdateContent(bool viewmode = false,bool haveOnRestaurant = false)
+        public void UpdateContent(bool viewmode = false, bool haveOnRestaurant = false)
         {
             if (viewmode)
             {
@@ -29,7 +30,7 @@ namespace Hotel.iOS
             }
         }
 
-        public void SegmentedControlValueChanged(object obj1,object obj2)
+        public void SegmentedControlValueChanged(object obj1, object obj2)
         {
             this.ClickListener?.OnClick((int)this.MealRequestBasketUISegmentedControl.SelectedSegment);
         }
@@ -41,10 +42,16 @@ namespace Hotel.iOS
         }
 
         public override void DisposeSubscriptions()
-		{
+        {
             this.MealRequestBasketUISegmentedControl.ValueChanged -= SegmentedControlValueChanged;
             this.ClickListener = null;
             base.DisposeSubscriptions();
-		}		
-	}
+        }
+
+        public void SpecialDispose()
+        {
+            MealRequestBasketUISegmentedControl?.Dispose();
+            MealRequestBasketUISegmentedControl = null;
+        }
+    }
 }

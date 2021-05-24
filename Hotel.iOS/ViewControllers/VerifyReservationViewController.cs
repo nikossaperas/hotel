@@ -1,8 +1,5 @@
 using System;
-using System.Linq;
 using System.Net;
-using System.Reactive.Concurrency;
-using System.Reactive.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Foundation;
@@ -14,18 +11,15 @@ using Xamarin.Essentials;
 using ZXing.Mobile;
 using CoreGraphics;
 using Hotel.iOS.Interfaces;
-using Framework.Common;
 using Framework.Helpers;
+using Hotel.iOS.Services;
 
 namespace Hotel.iOS
 {
     public partial class VerifyReservationViewController : UIViewController, IAccountViewController
     {
-        private IDisposable _submitReservationClickObservable;
-        private IDisposable _qrCodeScanClickObservable;
-        private IDisposable _logOutClickObservable;
-        private CancellationTokenSource _submitReservationCts;
-        private Task _submitReservationTask;
+        private CancellationTokenSource SubmitReservationCts { get; set; }
+        private ClickRegulator SubmitReservationClickRegulrator { get; set; }
 
         //Keyboard Required properties
         //http://www.gooorack.com/2013/08/28/xamarin-moving-the-view-on-keyboard-show/
@@ -57,10 +51,11 @@ namespace Hotel.iOS
             BindSubscriptions();
         }
 
-        public override void ViewDidDisappear(bool animated)
+        public override void ViewWillDisappear(bool animated)
         {
-            base.ViewDidDisappear(animated);
-            DisposeSubscriptions();
+            DisposeSubscriptions();  
+
+            base.ViewWillDisappear(animated);
         }
 
         private void Initialize()
@@ -88,28 +83,23 @@ namespace Hotel.iOS
 
             Task.Run(async () =>
             {
+                bool validReservation = await ServicesProvider.Account.ValidReservation();
+                bool isCurrentDateBeforeCheckOutDate = await ServicesProvider.Account.IsCurrentDateBeforeCheckOutDate();
+                string roomNumber = await SecureStorage.GetAsync("RoomNumber");
+                string checkOutDate = await SecureStorage.GetAsync("CheckoutDate");
 
-                if (await Common.ValidReservation())
+                bool validReservationWithinDates = validReservation && isCurrentDateBeforeCheckOutDate;
+
+                InvokeOnMainThread(() =>
                 {
-                    InvokeOnMainThread(async () =>
-                    {
-                        string roomNumber = await SecureStorage.GetAsync("RoomNumber");
-                        AccountUILabel.Text = string.Format(iOSConstants.VerifiedReservation, roomNumber);
-                        AccountUILabel.Hidden = false;
-                        AccountElementsUIView.Hidden = true;
-                        LogOutUIButton.Hidden = false;
-                    });
-                }
-                else
-                {
-                    InvokeOnMainThread(() =>
-                    {
-                        AccountUILabel.Text = iOSConstants.VerifiedReservationRequired;
-                        AccountUILabel.Hidden = false;
-                        AccountElementsUIView.Hidden = false;
-                        LogOutUIButton.Hidden = true;
-                    });
-                }
+                    AccountUILabel.Text = validReservationWithinDates?
+                    string.Format(iOSConstants.VerifiedReservation, roomNumber, checkOutDate)
+                    : iOSConstants.VerifiedReservationRequired;
+
+                    AccountUILabel.Hidden = false;
+                    AccountElementsUIView.Hidden = validReservationWithinDates;
+                    LogOutUIButton.Hidden = !validReservationWithinDates;
+                });
             });
         }
 
@@ -125,99 +115,73 @@ namespace Hotel.iOS
 
         public void BindSubscriptions()
         {
-            this._submitReservationClickObservable = this._submitReservationClickObservable ?? Observable.FromEventPattern(
-                    handler => this.VerifyReservationUIButton.TouchUpInside += handler,
-                    handler => this.VerifyReservationUIButton.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-                .SelectMany(x => x.Take(1))
-                .Select(x => Observable.FromAsync(async () =>
-                {
-                    this.ReservationFormUIActivityIndicator.Hidden = false;
-                    this.ReservationFormUIActivityIndicator.StartAnimating();
-                    await SubmitReservationForm(VerifyReservationTextField.Text.Trim());
-                }))
-                .Concat()
-                .SubscribeOn(TaskPoolScheduler.Default)
-                .ObserveOn(SynchronizationContext.Current)
-                .Subscribe();
-
-            this._qrCodeScanClickObservable = this._qrCodeScanClickObservable ?? Observable.FromEventPattern(
-                   handler => this.QRCodeUIButton.TouchUpInside += handler,
-                   handler => this.QRCodeUIButton.TouchUpInside -= handler)
-               .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-               .SelectMany(x => x.Take(1))
-               .Select(x => Observable.FromAsync(async () =>
-               {
-
-                   try
-                   {
-                       var scanner = new MobileBarcodeScanner();
-                       //Tell our scanner to use the default overlay
-                       scanner.UseCustomOverlay = false;
-
-                       //We can customize the top and bottom text of the default overlay
-                       scanner.TopText = "Hold the camera up to the barcode\nAbout 6 inches away";
-                       scanner.BottomText = "Wait for the barcode to automatically scan!";
-
-                       var result = await scanner.Scan();
-
-                       if (!string.IsNullOrEmpty(result?.Text))
-                       {
-                           string reservationCode = null;
-                           iOSUtils.GetQueryStringDictionaryFromURL(result.Text)?.TryGetValue("uniqueId", out reservationCode);
-
-                           if (!string.IsNullOrEmpty(reservationCode))
-                           {
-                               this.ReservationFormUIActivityIndicator.Hidden = false;
-                               this.ReservationFormUIActivityIndicator.StartAnimating();
-                               await SubmitReservationForm(reservationCode);
-                           }
-                           else
-                           {
-                               InvokeOnMainThread(() =>
-                               {
-                                   ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseTryAgain);
-                               });
-                           }
-                       }
-                   }
-                   catch (Exception ex)
-                   {
-                       Crashes.TrackError(ex);
-                   }
-
-               }))
-               .Concat()
-               .SubscribeOn(TaskPoolScheduler.Default)
-               .ObserveOn(SynchronizationContext.Current)
-               .Subscribe();
-
-            this._logOutClickObservable = this._logOutClickObservable ?? Observable.FromEventPattern(
-                   handler => this.LogOutUIButton.TouchUpInside += handler,
-                   handler => this.LogOutUIButton.TouchUpInside -= handler)
-               .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-               .SelectMany(x => x.Take(1))
-               .Select(x => Observable.FromAsync(async () =>
-               {
-                   await Common.LogOut();
-
-                   MainThread.BeginInvokeOnMainThread(() =>
-                   {
-
-                       AccountUILabel.Text = iOSConstants.VerifiedReservationRequired;
-                       AccountUILabel.Hidden = false;
-                       AccountElementsUIView.Hidden = false;
-                       LogOutUIButton.Hidden = true;
-
-                   });
-
-               }))
-               .Concat()
-               .SubscribeOn(TaskPoolScheduler.Default)
-               .ObserveOn(SynchronizationContext.Current)
-               .Subscribe();
-
+            this.SubmitReservationClickRegulrator = new ClickRegulator();
+            this.VerifyReservationUIButton.TouchUpInside += VerifyReservationUIButton_TouchUpInside;
+            this.QRCodeUIButton.TouchUpInside += QRCodeUIButton_TouchUpInside;
+            this.LogOutUIButton.TouchUpInside += LogOutUIButton_TouchUpInside;
             this.VerifyReservationTextField.ShouldChangeCharacters += CheckTexfieldMaxLength;
+        }
+
+        private void VerifyReservationUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+            this.ReservationFormUIActivityIndicator.Hidden = false;
+            this.ReservationFormUIActivityIndicator.StartAnimating();
+            SubmitReservationForm(VerifyReservationTextField.Text.Trim());
+        }
+
+        private async void QRCodeUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+            try
+            {
+                var scanner = new MobileBarcodeScanner();
+                //Tell our scanner to use the default overlay
+                scanner.UseCustomOverlay = false;
+
+                //We can customize the top and bottom text of the default overlay
+                scanner.TopText = "Hold the camera up to the barcode\nAbout 6 inches away";
+                scanner.BottomText = "Wait for the barcode to automatically scan!";
+
+                var result = await scanner.Scan();
+
+                if (!string.IsNullOrEmpty(result?.Text))
+                {
+                    string reservationCode = null;
+                    iOSUtils.GetQueryStringDictionaryFromURL(result.Text)?.TryGetValue("uniqueId", out reservationCode);
+
+                    if (!string.IsNullOrEmpty(reservationCode))
+                    {
+                        this.ReservationFormUIActivityIndicator.Hidden = false;
+                        this.ReservationFormUIActivityIndicator.StartAnimating();
+                        SubmitReservationForm(reservationCode);
+                    }
+                    else
+                    {
+                        InvokeOnMainThread(() =>
+                        {
+                            ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseTryAgain);
+                        });
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Crashes.TrackError(ex);
+            }
+        }
+
+        private async void LogOutUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+            await ServicesProvider.Account.Logout();
+
+            MainThread.BeginInvokeOnMainThread(() =>
+            {
+
+                AccountUILabel.Text = iOSConstants.VerifiedReservationRequired;
+                AccountUILabel.Hidden = false;
+                AccountElementsUIView.Hidden = false;
+                LogOutUIButton.Hidden = true;
+
+            });
         }
 
         //https://stackoverflow.com/questions/17240655/uitextfield-max-length-in-c-sharp-with-xamarin-ios
@@ -249,21 +213,15 @@ namespace Hotel.iOS
 
         public void DisposeSubscriptions()
         {
-            this._submitReservationCts?.Cancel();
-            this._submitReservationCts?.Dispose();
-            this._submitReservationCts = null;
+            this.SubmitReservationCts?.Cancel(true);
+            this.SubmitReservationCts = null;
 
-            this._submitReservationClickObservable?.Dispose();
-            this._submitReservationClickObservable = null;
+            this.SubmitReservationClickRegulrator?.Dispose();
+            this.SubmitReservationClickRegulrator = null;
 
-            this._qrCodeScanClickObservable?.Dispose();
-            this._qrCodeScanClickObservable = null;
-
-            this._logOutClickObservable?.Dispose();
-            this._logOutClickObservable = null;
-
-            this._submitReservationTask = null;
-
+            this.VerifyReservationUIButton.TouchUpInside -= VerifyReservationUIButton_TouchUpInside;
+            this.QRCodeUIButton.TouchUpInside -= QRCodeUIButton_TouchUpInside;
+            this.LogOutUIButton.TouchUpInside -= LogOutUIButton_TouchUpInside;
             this.VerifyReservationTextField.ShouldChangeCharacters -= CheckTexfieldMaxLength;
 
             //Keyboard Notifications
@@ -278,8 +236,11 @@ namespace Hotel.iOS
             this.KeyboardDownObserver = null;
         }
 
-        private void HandleVerifyReservationResult(bool success, string message, string reservationCode = null)
+        private void HandleVerifyReservationResult(bool success, string message,string roomNumber,string checkinDate,string checkoutDate, string reservationCode = null)
         {
+            if (!UIHelpers.IsViewControllerVisible(this))
+                return;
+
             this.ReservationFormUIActivityIndicator.Hidden = true;
             this.ReservationFormUIActivityIndicator.StopAnimating();
 
@@ -293,59 +254,47 @@ namespace Hotel.iOS
                 this.VerifyReservationTextField.ResignFirstResponder();
 
                 if (success)
-                {
-                    MainThread.BeginInvokeOnMainThread(async () =>
-                    {
-
-                        string roomNumber = await SecureStorage.GetAsync("RoomNumber");
-                        AccountUILabel.Text = string.Format(iOSConstants.VerifiedReservation, roomNumber);
-                        AccountUILabel.Hidden = false;
-                        AccountElementsUIView.Hidden = true;
-                        LogOutUIButton.Hidden = false;
-
-                    });
-
-                    ServicesProvider.AlertProvider.ShowAndAutoDismiss("Thank you!");
+                {                   
+                   AccountUILabel.Text = string.Format(iOSConstants.VerifiedReservation, roomNumber,checkoutDate);
+                   ServicesProvider.AlertProvider.ShowAndAutoDismiss("Thank you!");
+                   AccountUILabel.Hidden = false;
+                   AccountElementsUIView.Hidden = true;
+                   LogOutUIButton.Hidden = false;
                 }
                 else
                 {
-                    MainThread.BeginInvokeOnMainThread(() =>
-                    {
-
-                        AccountUILabel.Text = iOSConstants.VerifiedReservationRequired;
-                        AccountUILabel.Hidden = false;
-                        AccountElementsUIView.Hidden = false;
-                        LogOutUIButton.Hidden = true;
-
-                    });
-
-                    ServicesProvider.AlertProvider.ShowAndAutoDismiss("An error occured please try again.");
-                }
+                   AccountUILabel.Text = iOSConstants.VerifiedReservationRequired;
+                   ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
+                   AccountUILabel.Hidden = false;
+                   AccountElementsUIView.Hidden = false;
+                   LogOutUIButton.Hidden = true;
+                }               
             }
         }
 
-        private Task SubmitReservationForm(string reservationCode)
+        private void SubmitReservationForm(string reservationCode)
         {
             if (string.IsNullOrEmpty(reservationCode))
-                return Task.CompletedTask;
+                return;
 
-            this._submitReservationCts?.Cancel();
-            this._submitReservationCts = new CancellationTokenSource();
-
-            if (this._submitReservationTask != null && this._submitReservationTask.Status.Equals(TaskStatus.Running))
-            {
-                return Task.CompletedTask;
-            }
-
+            if (this.SubmitReservationClickRegulrator.GetAndSet(nameof(VerifyReservationUIButton_TouchUpInside)))
+                return;
+            
             string message = default;
             bool success = default;
+            string roomNumber = default;
+            string checkinDate = default;
+            string checkoutDate = default;
 
-            this._submitReservationTask = Task.Run(async () =>
+            Task.Run(async () =>
             {
                 try
                 {
-                    var installationId = (await AppCenter.GetInstallIdAsync()).ToString();
-                    var result = await iOSUtils.GetJsonAsync(Urls.GetVerifyReservationUrl(reservationCode, installationId), this._submitReservationCts.Token);
+                    this.SubmitReservationCts?.Cancel();
+                    this.SubmitReservationCts = new CancellationTokenSource();
+
+                    string installationId = (await AppCenter.GetInstallIdAsync()).ToString();
+                    Tuple<bool, string> result = await iOSUtils.GetJsonAsync(Urls.GetVerifyReservationUrl(reservationCode, installationId), this.SubmitReservationCts.Token);
 
                     bool requestSuccess = result.Item1;
                     string jsonStringResult = result.Item2;
@@ -364,10 +313,13 @@ namespace Hotel.iOS
                         await SecureStorage.SetAsync("Email", authorizationModel.Email);
                         await SecureStorage.SetAsync("RoomNumber", authorizationModel.RoomNumber);
 
+                        roomNumber = authorizationModel.RoomNumber;
+                        checkinDate = authorizationModel.CheckinDate;
+                        checkoutDate = authorizationModel.CheckoutDate;
+
                         _ = Task.Run(async () =>
                         {
                             await ServicesProvider.FirebaseClient.Authorize();
-                            ServicesProvider.ServicesClient.StartServices();
                         });
 
                         success = true;
@@ -388,36 +340,33 @@ namespace Hotel.iOS
                         _ = Task.Run(() =>
                         {
                             ServicesProvider.FirebaseClient.Unauthorize();
-                            ServicesProvider.ServicesClient.StopServices();
                         });
                     }
                 }
                 catch (Exception ex) when (ex is OperationCanceledException ||
                                            ex is WebException exception && exception.Status == WebExceptionStatus.RequestCanceled)
                 {
-
-                    InvokeOnMainThread(() =>
-                    {
-                        this.ReservationFormUIActivityIndicator.Hidden = true;
-                        this.ReservationFormUIActivityIndicator.StopAnimating();
-                    });
-                    return;
+                    success = false;                   
                 }
                 catch (Exception ex)
                 {
                     Crashes.TrackError(ex);
                     success = false;
-                    message = "An error occured.Please try again later";
+                    message = iOSConstants.GeneralErrorMessage + ".Please try again later";
+                }
+                finally
+                {
+                    this.SubmitReservationClickRegulrator.Reset(nameof(VerifyReservationUIButton_TouchUpInside));
                 }
 
                 InvokeOnMainThread(() =>
                 {
-                    this.HandleVerifyReservationResult(success, message, reservationCode);
+                    this.HandleVerifyReservationResult(success, message,roomNumber,checkinDate,checkoutDate, reservationCode);
                 });
 
             });
 
-            return Task.CompletedTask;
+            return;
         }
 
         #region Keyboard Up/Down Methods       
@@ -493,6 +442,6 @@ namespace Hotel.iOS
             View.Frame = frame;
             UIView.CommitAnimations();
         }
-        #endregion
+        #endregion      
     }
 }

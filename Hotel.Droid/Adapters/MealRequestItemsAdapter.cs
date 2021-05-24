@@ -6,137 +6,145 @@ using Android.Views;
 using AndroidX.Core.Content;
 using AndroidX.RecyclerView.Widget;
 using Framework.Models;
+using Hotel.Droid.Interfaces;
 using Hotel.Droid.ViewHolders;
 
 namespace Hotel.Droid.Adapters
 {
-    public class MealRequestItemsAdapter : RecyclerView.Adapter
-    {
-        private List<MealMenuItemFlatModel> MealItemModels;
-        private string ModelVersion;
-        private View.IOnClickListener ItemClickListener { get; set; }
-        public MealRequestItemsAdapter(List<MealMenuItemFlatModel> models, string modelVersion, View.IOnClickListener clickListener)
-        {
-            this.MealItemModels = models;
-            this.ModelVersion = modelVersion;
-            this.ItemClickListener = clickListener;
-        }
+	public class MealRequestItemsAdapter : RecyclerView.Adapter, IHotelAdapter
+	{
+		private List<MealMenuItemFlatModel> MealItemModels;
+		private string ModelVersion;
+		private View.IOnClickListener ItemClickListener { get; set; }
 
-        public MealRequestItemsAdapter()
-        {
-        }
+		public MealRequestItemsAdapter(List<MealMenuItemFlatModel> models, string modelVersion)
+		{
+			this.MealItemModels = models;
+			this.ModelVersion = modelVersion;			
+		}
 
-        public MealRequestItemsAdapter(IntPtr javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
-        {
-        }
+		public MealRequestItemsAdapter()
+		{
+		}
 
-        public void SetModel(List<MealMenuItemFlatModel> models)
-        {
-            this.MealItemModels = models;
-        }
+		public MealRequestItemsAdapter(IntPtr javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
+		{
+		}
 
-        public void SetModelVersion(string version)
-        {
-            this.ModelVersion = version;
-        }
+		public void SetItemClickListener(View.IOnClickListener clickListener)
+		{
+			this.ItemClickListener = clickListener;
+		}
 
-        public List<MealMenuItemFlatModel> GetModel()
-        {
-            return this.MealItemModels;
-        }
+		public void SetModel(List<MealMenuItemFlatModel> models)
+		{
+			this.MealItemModels = models;
+		}
 
-        public string GetModelVersion()
-        {
-            return this.ModelVersion;
-        }
+		public void SetModelVersion(string version)
+		{
+			this.ModelVersion = version;
+		}
 
-        public override int ItemCount => MealItemModels.Count;
+		public List<MealMenuItemFlatModel> GetModel()
+		{
+			return this.MealItemModels;
+		}
 
-        public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
-        {
-            if (position == 0)
-            {
+		public string GetModelVersion()
+		{
+			return this.ModelVersion;
+		}
 
-            }
-            else
-            {
-                MealMenuItemFlatModel modelItem = this.MealItemModels[position];
+		public override int ItemCount => this.MealItemModels == null ? 0 : this.MealItemModels.Count;
 
-                if (modelItem.IsCategory && holder is MealRequestCategoryItemViewHolder categoryItemHolder)
-                {
-                    categoryItemHolder.TextViewCategoryTitle.Text = modelItem.Title;
-                }
-                else if (holder is MealRequestItemViewHolder itemHolder)
-                {
-                    itemHolder.TextViewMealItemTitle.Text = modelItem.Title;
-                    itemHolder.TextViewMealItemShortDescription.Text = modelItem.ShortDescription;
-                    itemHolder.TextViewMealItemPrice.Text = modelItem.Price + " €";
-                    itemHolder.ConstraintItemWrapper.Tag = modelItem.Id;
-                    itemHolder.CreateSubscriptions();
+		public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
+		{
+			if (position == 0)
+			{
 
-                    if (modelItem.IsAvailable)
-                    {
-                        itemHolder.TextViewMealItemTitle.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.TextViewMealItemTitle.Context, Resource.Color.colorPrimaryDark)));
-                        itemHolder.TextViewMealItemPrice.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.TextViewMealItemPrice.Context, Resource.Color.colorPrimaryDark)));
-                    }
-                    else
-                    {
-                        itemHolder.TextViewMealItemTitle.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.TextViewMealItemTitle.Context, Resource.Color.colorPrimaryLight)));
-                        itemHolder.TextViewMealItemPrice.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.TextViewMealItemPrice.Context, Resource.Color.colorPrimaryLight)));
-                    }
-                }
-            }
-        }
+			}
+			else
+			{
+				MealMenuItemFlatModel modelItem = this.MealItemModels[position];
 
-        public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int viewType)
-        {
-            switch (viewType)
-            {
-                case Resource.Layout.holder_meal_request_header_item:
-                    {
-                        View headerView = LayoutInflater.From(parent.Context)?.Inflate(viewType, parent, false);
-                        return new MealRequestHeaderViewHolder(headerView);
-                    }
-                case Resource.Layout.holder_meal_request_category_item:
-                    {
-                        View itemView = LayoutInflater.From(parent.Context)?.Inflate(viewType, parent, false);
-                        return new MealRequestCategoryItemViewHolder(itemView);
-                    }
-                case Resource.Layout.holder_meal_request_item:
-                    {
-                        View itemView = LayoutInflater.From(parent.Context)?.Inflate(viewType, parent, false);
-                        return new MealRequestItemViewHolder(itemView, this.ItemClickListener);
-                    }
-                default:
-                    {
-                        return null;
-                    }
-            }
-        }
+				if (modelItem.IsCategory && holder is MealRequestCategoryItemViewHolder categoryItemHolder)
+				{
+					categoryItemHolder.TextViewCategoryTitle.Text = modelItem.Title;
+				}
+				else if (holder is MealRequestItemViewHolder itemHolder)
+				{
+					itemHolder.TextViewMealItemTitle.Text = modelItem.Title;
+					itemHolder.TextViewMealItemShortDescription.Text = modelItem.ShortDescription;
+					itemHolder.TextViewMealItemPrice.Text = modelItem.Price + " €";
+					itemHolder.ConstraintItemWrapper.Tag = modelItem.Id;
+					itemHolder.SetItemClickListener(this.ItemClickListener);
+					itemHolder.BindSubscriptions();
 
-        public override void OnViewRecycled(Java.Lang.Object holder)
-        {
-            (holder as MealRequestItemViewHolder)?.DisposeSubscriptions();
-            base.OnViewRecycled(holder);
-        }
+					if (modelItem.IsAvailable)
+					{
+						itemHolder.TextViewMealItemTitle.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.TextViewMealItemTitle.Context, Resource.Color.colorPrimaryDark)));
+						itemHolder.TextViewMealItemPrice.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.TextViewMealItemPrice.Context, Resource.Color.colorPrimaryDark)));
+					}
+					else
+					{
+						itemHolder.TextViewMealItemTitle.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.TextViewMealItemTitle.Context, Resource.Color.colorPrimaryLight)));
+						itemHolder.TextViewMealItemPrice.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.TextViewMealItemPrice.Context, Resource.Color.colorPrimaryLight)));
+					}
+				}
+			}
+		}
 
-        protected override void Dispose(bool disposing)
-        {
-            this.ItemClickListener = null;
-            base.Dispose(disposing);
-        }
+		public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int viewType)
+		{
+			switch (viewType)
+			{
+				case Resource.Layout.holder_meal_request_header_item:
+					{
+						View headerView = LayoutInflater.From(parent.Context)?.Inflate(viewType, parent, false);
+						return new MealRequestHeaderViewHolder(headerView);
+					}
+				case Resource.Layout.holder_meal_request_category_item:
+					{
+						View itemView = LayoutInflater.From(parent.Context)?.Inflate(viewType, parent, false);
+						return new MealRequestCategoryItemViewHolder(itemView);
+					}
+				case Resource.Layout.holder_meal_request_item:
+					{
+						View itemView = LayoutInflater.From(parent.Context)?.Inflate(viewType, parent, false);
+						return new MealRequestItemViewHolder(itemView);
+					}
+				default:
+					{
+						return null;
+					}
+			}
+		}
 
-        public override int GetItemViewType(int position)
-        {
-            if (position == 0)
-            {
-                return Resource.Layout.holder_meal_request_header_item;
-            }
-            else
-            {
-                MealMenuItemFlatModel modelItem = this.MealItemModels[position];
-                return modelItem.IsCategory ? Resource.Layout.holder_meal_request_category_item : Resource.Layout.holder_meal_request_item;
-            }
-        }
-    }
+		public override void OnViewRecycled(Java.Lang.Object holder)
+		{
+			(holder as BreakfastRequestCategoryViewHolder)?.DisposeSubscriptions();
+			base.OnViewRecycled(holder);
+		}		
+
+		public override int GetItemViewType(int position)
+		{
+			if (position == 0)
+			{
+				return Resource.Layout.holder_meal_request_header_item;
+			}
+			else
+			{
+				MealMenuItemFlatModel modelItem = this.MealItemModels[position];
+				return modelItem.IsCategory ? Resource.Layout.holder_meal_request_category_item : Resource.Layout.holder_meal_request_item;
+			}
+		}
+
+		public void Destroy()
+		{
+			this.ItemClickListener = null;
+			this.MealItemModels = null;
+			this.ModelVersion = null;
+		}
+	}
 }

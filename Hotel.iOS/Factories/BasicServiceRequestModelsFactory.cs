@@ -133,5 +133,5 @@ namespace Hotel.iOS.Factories
             return basicServiceRequestModels;
         }
 
-    }
+    }    
 }

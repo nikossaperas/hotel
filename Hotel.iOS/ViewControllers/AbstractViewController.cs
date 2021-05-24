@@ -126,39 +126,93 @@ namespace Hotel.iOS
             bool eventNotification = notification is EventNotification;
             bool weatherNotification = notification is WeatherNotification;
             bool requestedServiceNotification = notification is ServiceRequestNotification;
+            bool welcomeNotification = notification is WelcomeNotification;
+            bool goodbyeNotification = notification is GoodbyeNotification;
 
             if (eventNotification)
             {
-                _notificationAlertController.AddAction(UIAlertAction.Create("Details", UIAlertActionStyle.Default, alert => {
+                if (notification.ApplicationIsRunning)
+                {
+                    _notificationAlertController.AddAction(UIAlertAction.Create("Details", UIAlertActionStyle.Default, alert => {
 
-                    _notificationAlertController?.DismissViewController(false, null);
-                    _notificationAlertController = null;
+                        _notificationAlertController?.DismissViewController(false, null);
+                        _notificationAlertController = null;
 
+                        var currentNavigationController = UIHelpers.GetCurrentNavigationController();
+                        var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.EventViewController.ToString());
+
+                        if (!(targetViewController is EventViewController eventViewController))
+                            return;
+
+                        var eventNotificationObject = notification as EventNotification;
+                        if (eventNotificationObject == null)
+                            return;
+
+                        eventViewController.EventId = eventNotificationObject.Id;
+
+                        (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
+
+                    }));
+
+                    _notificationAlertController.AddAction(UIAlertAction.Create("Cancel", UIAlertActionStyle.Default, alert => {
+                        _notificationAlertController?.DismissViewController(true, null);
+                        _notificationAlertController = null;
+                    }));
+                }
+                else
+                {
                     var currentNavigationController = UIHelpers.GetCurrentNavigationController();
-
                     var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.EventViewController.ToString());
 
                     if (!(targetViewController is EventViewController eventViewController))
                         return;
 
-                    eventViewController.EventId = notification.Id;
+                    var eventNotificationObject = notification as EventNotification;
+                    if (eventNotificationObject == null)
+                        return;
 
+                    eventViewController.EventId = eventNotificationObject.Id;
                     (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
-
-                }));
-
-                _notificationAlertController.AddAction(UIAlertAction.Create("Cancel", UIAlertActionStyle.Default, alert => {
-                    _notificationAlertController?.DismissViewController(true, null);
-                    _notificationAlertController = null;
-                }));
+                }                   
             }
             else if (weatherNotification)
             {
-                _notificationAlertController.AddAction(UIAlertAction.Create("Details", UIAlertActionStyle.Default, alert => {
+                if (notification.ApplicationIsRunning)
+                {
+                    _notificationAlertController.AddAction(UIAlertAction.Create("Details", UIAlertActionStyle.Default, alert => {
 
-                    _notificationAlertController?.DismissViewController(false, null);
-                    _notificationAlertController = null;
+                        _notificationAlertController?.DismissViewController(false, null);
+                        _notificationAlertController = null;
 
+                        var currentNavigationController = UIHelpers.GetCurrentNavigationController();
+
+                        var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.WhetherNotificationUIViewController.ToString());
+
+                        if (!(targetViewController is WhetherNotificationUIViewController weatherNotificationViewController))
+                            return;
+
+                        var weatherNotificationObject = notification as WeatherNotification;
+
+                        if (weatherNotificationObject == null)
+                            return;
+
+                        weatherNotificationViewController.NotificationMessage = weatherNotificationObject.Message;
+                        weatherNotificationViewController.NotificationId = weatherNotificationObject.Id;
+                        weatherNotificationViewController.NotificationData = weatherNotificationObject.Data;
+
+                        (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
+
+                    }));
+
+                    _notificationAlertController.AddAction(UIAlertAction.Create("OK", UIAlertActionStyle.Default, alert => {
+                        _notificationAlertController?.DismissViewController(true, null);
+                        _notificationAlertController = null;
+                    }));
+
+                    PresentViewController(_notificationAlertController, true, null);
+                }
+                else
+                {
                     var currentNavigationController = UIHelpers.GetCurrentNavigationController();
 
                     var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.WhetherNotificationUIViewController.ToString());
@@ -176,24 +230,47 @@ namespace Hotel.iOS
                     weatherNotificationViewController.NotificationData = weatherNotificationObject.Data;
 
                     (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
-
-                }));
-
-                _notificationAlertController.AddAction(UIAlertAction.Create("OK", UIAlertActionStyle.Default, alert => {
-                    _notificationAlertController?.DismissViewController(true, null);
-                    _notificationAlertController = null;
-                }));
-
+                }
             }           
             else if (requestedServiceNotification)
             {
-                _notificationAlertController.AddAction(UIAlertAction.Create("Details", UIAlertActionStyle.Default, alert => {
+                if (notification.ApplicationIsRunning)
+                {
+                    _notificationAlertController.AddAction(UIAlertAction.Create("Details", UIAlertActionStyle.Default, alert => {
 
-                    _notificationAlertController?.DismissViewController(false, null);
-                    _notificationAlertController = null;
+                        _notificationAlertController?.DismissViewController(false, null);
+                        _notificationAlertController = null;
 
+                        var currentNavigationController = UIHelpers.GetCurrentNavigationController();
+
+                        var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.ServiceRequestNotificationViewController.ToString());
+
+                        if (!(targetViewController is ServiceRequestNotificationViewController serviceRequestNotificationViewController))
+                            return;
+
+                        var requestedServiceNotificationObject = notification as ServiceRequestNotification;
+
+                        if (requestedServiceNotificationObject == null)
+                            return;
+
+                        serviceRequestNotificationViewController.NotificationMessage = requestedServiceNotificationObject.Message;
+                        serviceRequestNotificationViewController.NotificationId = requestedServiceNotificationObject.Id;
+                        serviceRequestNotificationViewController.NotificationData = requestedServiceNotificationObject.Data;
+
+                        (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
+
+                    }));
+
+                    _notificationAlertController.AddAction(UIAlertAction.Create("OK", UIAlertActionStyle.Default, alert => {
+                        _notificationAlertController?.DismissViewController(true, null);
+                        _notificationAlertController = null;
+                    }));
+
+                    PresentViewController(_notificationAlertController, true, null);
+                }
+                else
+                {
                     var currentNavigationController = UIHelpers.GetCurrentNavigationController();
-
                     var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.ServiceRequestNotificationViewController.ToString());
 
                     if (!(targetViewController is ServiceRequestNotificationViewController serviceRequestNotificationViewController))
@@ -209,16 +286,107 @@ namespace Hotel.iOS
                     serviceRequestNotificationViewController.NotificationData = requestedServiceNotificationObject.Data;
 
                     (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
-
-                }));
-
-                _notificationAlertController.AddAction(UIAlertAction.Create("OK", UIAlertActionStyle.Default, alert => {
-                    _notificationAlertController?.DismissViewController(true, null);
-                    _notificationAlertController = null;
-                }));
+                }
             }
+            else if (welcomeNotification)
+            {
+                if (notification.ApplicationIsRunning)
+                {
+                    _notificationAlertController.AddAction(UIAlertAction.Create("Details", UIAlertActionStyle.Default, alert => {
 
-            PresentViewController(_notificationAlertController, true, null);
+                        _notificationAlertController?.DismissViewController(false, null);
+                        _notificationAlertController = null;
+
+                        var currentNavigationController = UIHelpers.GetCurrentNavigationController();
+
+                        var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.BasicNotificationViewController.ToString());
+
+                        if (!(targetViewController is BasicNotificationViewController basicNotificationViewController))
+                            return;
+
+                        var welcomeNotificationObject = notification as WelcomeNotification;
+
+                        if (welcomeNotificationObject == null)
+                            return;
+
+                        basicNotificationViewController.NotiifcationType = Enums.NotificationType.Welcome;
+
+                        (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
+
+                    }));
+
+                    _notificationAlertController.AddAction(UIAlertAction.Create("OK", UIAlertActionStyle.Default, alert => {
+                        _notificationAlertController?.DismissViewController(true, null);
+                        _notificationAlertController = null;
+                    }));
+
+                    PresentViewController(_notificationAlertController, true, null);
+                }
+                else
+                {
+                    var currentNavigationController = UIHelpers.GetCurrentNavigationController();
+                    var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.BasicNotificationViewController.ToString());
+
+                    if (!(targetViewController is BasicNotificationViewController basicNotificationViewController))
+                        return;
+
+                    var welcomeNotificationObject = notification as WelcomeNotification;
+
+                    if (welcomeNotificationObject == null)
+                        return;
+
+                    basicNotificationViewController.NotiifcationType = Enums.NotificationType.Welcome;
+                    (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
+                }
+            }
+            else if (goodbyeNotification)
+            {
+                if (notification.ApplicationIsRunning)
+                {
+                    _notificationAlertController.AddAction(UIAlertAction.Create("Details", UIAlertActionStyle.Default, alert => {
+
+                        _notificationAlertController?.DismissViewController(false, null);
+                        _notificationAlertController = null;
+
+                        var currentNavigationController = UIHelpers.GetCurrentNavigationController();
+                        var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.BasicNotificationViewController.ToString());
+
+                        if (!(targetViewController is BasicNotificationViewController basicNotificationViewController))
+                            return;
+
+                        var goodbyeNotificationObject = notification as GoodbyeNotification;
+
+                        if (goodbyeNotificationObject == null)
+                            return;
+
+                        basicNotificationViewController.NotiifcationType = Enums.NotificationType.Goodbye;
+                        (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
+
+                    }));
+
+                    _notificationAlertController.AddAction(UIAlertAction.Create("OK", UIAlertActionStyle.Default, alert => {
+                        _notificationAlertController?.DismissViewController(true, null);
+                        _notificationAlertController = null;
+                    }));
+
+                    PresentViewController(_notificationAlertController, true, null);
+                }
+                else
+                {
+                    var currentNavigationController = UIHelpers.GetCurrentNavigationController();
+                    var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.BasicNotificationViewController.ToString());
+                    if (!(targetViewController is BasicNotificationViewController basicNotificationViewController))
+                        return;
+
+                    var goodbyeNotificationObject = notification as GoodbyeNotification;
+
+                    if (goodbyeNotificationObject == null)
+                        return;
+
+                    basicNotificationViewController.NotiifcationType = Enums.NotificationType.Goodbye;
+                    (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
+                }
+            }                    
         }
     }
 }

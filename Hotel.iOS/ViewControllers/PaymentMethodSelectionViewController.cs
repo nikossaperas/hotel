@@ -9,25 +9,23 @@ using Microsoft.AppCenter.Crashes;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using TTGSnackBar;
 using UIKit;
 using Xamarin.Essentials;
+using Microsoft.AppCenter.Analytics;
+using Hotel.iOS.Services;
 
 namespace Hotel.iOS
 {
     public partial class PaymentMethodSelectionViewController : AbstractViewController
     {
         public string RequestKey;
-        public string RequestType;
-        private IDisposable _chargeTheRoomClickObservable;
-        private IDisposable _creditCardClickObservable;
+        public string RequestType;      
         private DatabaseQuery _firebaseGetItemQuery;
-        private bool _scheduled;
-        private TTGSnackbar MessageSnackbar;
+        private bool _scheduled;        
 
         public PaymentMethodSelectionViewController(IntPtr handle) : base(handle)
         {
@@ -66,6 +64,10 @@ namespace Hotel.iOS
         public override void DeActivated()
         {
             DisposeSubscriptions();
+
+            if (this.IsMovingFromParentViewController)
+                this.View.DisposeEx();
+
             base.DeActivated();
         }
 
@@ -82,62 +84,48 @@ namespace Hotel.iOS
             BindSubscriptions();
         }
 
-        public override void ViewDidDisappear(bool animated)
+        public override void ViewWillDisappear(bool animated)
         {
-            base.ViewDidDisappear(animated);
             DisposeSubscriptions();
+
+            if (this.IsMovingFromParentViewController)
+                this.View.DisposeEx();
+
+            base.ViewWillDisappear(animated);            
         }
 
         public override void DisposeSubscriptions()
         {
-            this._chargeTheRoomClickObservable?.Dispose();
-            this._chargeTheRoomClickObservable = null;
-
-            this._creditCardClickObservable?.Dispose();
-            this._creditCardClickObservable = null;
-
+            this.CreditCardButton.TouchUpInside -= CreditCardButton_TouchUpInside;
+            this.ChargeTheRoomButton.TouchUpInside -= ChargeTheRoomButton_TouchUpInside;
+            
             _firebaseGetItemQuery?.RemoveAllObservers();
             _firebaseGetItemQuery = null;
-
-            this.MessageSnackbar?.Dismiss();
-            this.MessageSnackbar = null;
 
             base.DisposeSubscriptions();
         }
 
         public override void BindSubscriptions()
         {
-            this._chargeTheRoomClickObservable = this._chargeTheRoomClickObservable ?? Observable.FromEventPattern(
-               handler => this.ChargeTheRoomButton.TouchUpInside += handler,
-               handler => this.ChargeTheRoomButton.TouchUpInside -= handler)
-           .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-           .SelectMany(x => x.Take(1))
-           .SubscribeOn(TaskPoolScheduler.Default)
-           .ObserveOn(SynchronizationContext.Current)
-           .Subscribe(onNext: (obj) =>
-           {
-               DisableChargeTheRoomButton();
-               DisableCreditCardButton();
-               this.ChargeTheRoomActivityIndicator.StartAnimating();
+            this.ChargeTheRoomButton.TouchUpInside += ChargeTheRoomButton_TouchUpInside;
+            this.CreditCardButton.TouchUpInside += CreditCardButton_TouchUpInside;
+        }
 
-               Task.Run(() =>
-               {
-                   ChargeTheRoomRequest();                   
-               });
-           });
+        private void ChargeTheRoomButton_TouchUpInside(object sender, EventArgs e)
+        {
+            DisableChargeTheRoomButton();
+            DisableCreditCardButton();
+            this.ChargeTheRoomActivityIndicator.StartAnimating();
 
+            Task.Run(() =>
+            {
+                ChargeTheRoomRequest();
+            });
+        }
 
-            this._creditCardClickObservable = this._creditCardClickObservable ?? Observable.FromEventPattern(
-               handler => this.CreditCardButton.TouchUpInside += handler,
-               handler => this.CreditCardButton.TouchUpInside -= handler)
-           .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-           .SelectMany(x => x.Take(1))
-           .SubscribeOn(TaskPoolScheduler.Default)
-           .ObserveOn(SynchronizationContext.Current)
-           .Subscribe(onNext: (obj) =>
-           {
-               GoToPaymentViewController();
-           });
+        private void CreditCardButton_TouchUpInside(object sender, EventArgs e)
+        {
+            GoToPaymentViewController();
         }
 
         private void GoToTransferInProgressViewController()
@@ -221,15 +209,15 @@ namespace Hotel.iOS
                     DisableChargeTheRoomButton();
                     DisableCreditCardButton();
                     this.ChargeTheRoomActivityIndicator.StopAnimating();
-                                        
-                    this.MessageSnackbar = new TTGSnackbar(message)
+
+                    TTGSnackbar messageSnackbar = new TTGSnackbar(message)
                     {
                         Duration = TimeSpan.FromDays(360),//Timeout.InfiniteTimeSpan not working
                         BottomMargin = UIHelpers.GetSnackBarBottomMargin()
                     };
-                    this.MessageSnackbar.ActionText = "OK";
-                    this.MessageSnackbar.ActionTextColor = UIColor.White;
-                    this.MessageSnackbar.ActionBlock = (snackBar) =>
+                    messageSnackbar.ActionText = "OK";
+                    messageSnackbar.ActionTextColor = UIColor.White;
+                    messageSnackbar.ActionBlock = (snackBar) =>
                     {
                         if (this.RequestType == Enums.PaymentType.MealRequest)
                         {
@@ -251,7 +239,7 @@ namespace Hotel.iOS
                         }
                     };
 
-                    this.MessageSnackbar.Show();
+                    messageSnackbar.Show();
                 });
             }
             else
@@ -262,13 +250,14 @@ namespace Hotel.iOS
                     EnableCreditCardButton();
                     this.ChargeTheRoomActivityIndicator.StopAnimating();
 
-                    this.MessageSnackbar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
+                    TTGSnackbar messageSnackbar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
                     {
                         Duration = TimeSpan.FromSeconds(4),
                         BottomMargin = UIHelpers.GetSnackBarBottomMargin()
                     };
-                    this.MessageSnackbar.ActionTextColor = UIColor.White;
-                    this.MessageSnackbar.Show();
+
+                    messageSnackbar.ActionTextColor = UIColor.White;
+                    messageSnackbar.Show();
                 });
             }
         }
@@ -309,7 +298,7 @@ namespace Hotel.iOS
             {
                 case nameof(TransferRequest):
                     {
-                        string databaseUrl = Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>();
+                        string databaseUrl = Utils.GetServiceRequestUrl<TransferRequest>();
 
                         this._firebaseGetItemQuery = this._firebaseGetItemQuery ??
                              ServicesProvider.FirebaseClient.Instance
@@ -319,16 +308,15 @@ namespace Hotel.iOS
                         {
                             if (snapshot != null && snapshot.HasChildren)
                             {
-                                TransferRequest transferRequest = TransferRequestModelsFactory.FromSnapshot(snapshot);
+                                TransferRequest transferRequest = TransferRequestModelsFactory.FromFirebaseObject(snapshot);
                                 HandleTransferRequestItemResponse(transferRequest);
                             }
-
                         });
                         break;
                     }
                 case nameof(MealRequest):
                     {
-                        string databaseUrl = Framework.Helpers.Utils.GetServiceRequestUrl<MealRequest>();
+                        string databaseUrl = Utils.GetServiceRequestUrl<MealRequest>();
                         this._firebaseGetItemQuery = this._firebaseGetItemQuery ??
                              ServicesProvider.FirebaseClient.Instance
                              .GetReferenceFromUrl(databaseUrl).GetQueryOrderedByKey().GetQueryEqualToValue(new NSString(this.RequestKey)).GetQueryLimitedToFirst(1);
@@ -337,7 +325,7 @@ namespace Hotel.iOS
                         {
                             if (snapshot != null && snapshot.HasChildren)
                             {
-                                MealRequest mealRequest = MealRequestModelsFactory.FromSnapshot(snapshot);
+                                MealRequest mealRequest = MealRequestModelsFactory.FromFirebaseObject(snapshot);
                                 HandleMealRequestItemResponse(mealRequest);
                             }
                         });
@@ -363,16 +351,16 @@ namespace Hotel.iOS
 
                 InvokeOnMainThread(() =>
                 {
-                    this.MessageSnackbar = new TTGSnackbar("Request Charged")
+                    TTGSnackbar messageSnackbar = new TTGSnackbar("Request Charged")
                     {
                         Duration = TimeSpan.FromDays(360),//Timeout.InfiniteTimeSpan,
                         BottomMargin = UIHelpers.GetSnackBarBottomMargin()
                     };
-                    this.MessageSnackbar.ActionText = "OK";
-                    this.MessageSnackbar.ActionTextColor = UIColor.White;
-                    this.MessageSnackbar.ActionBlock = (t) => { t.Dismiss(); };
+                    messageSnackbar.ActionText = "OK";
+                    messageSnackbar.ActionTextColor = UIColor.White;
+                    messageSnackbar.ActionBlock = (snackBar) => { snackBar.Dismiss(); };
 
-                    this.MessageSnackbar.Show();
+                    messageSnackbar.Show();
                 });
             }
             else
@@ -393,16 +381,16 @@ namespace Hotel.iOS
 
                 InvokeOnMainThread(() =>
                 {
-                    this.MessageSnackbar = new TTGSnackbar("Request Charged")
+                    TTGSnackbar messageSnackbar = new TTGSnackbar("Request Charged")
                     {
                         Duration = TimeSpan.FromDays(360),//Timeout.InfiniteTimeSpan not working
                         BottomMargin = UIHelpers.GetSnackBarBottomMargin()
                     };
-                    this.MessageSnackbar.ActionText = "OK";
-                    this.MessageSnackbar.ActionTextColor = UIColor.White;
-                    this.MessageSnackbar.ActionBlock = (t) => { t.Dismiss(); };
+                    messageSnackbar.ActionText = "OK";
+                    messageSnackbar.ActionTextColor = UIColor.White;
+                    messageSnackbar.ActionBlock = (snackBar) => { snackBar.Dismiss(); };
 
-                    this.MessageSnackbar.Show();
+                    messageSnackbar.Show();
                 });
             }
             else
@@ -435,6 +423,12 @@ namespace Hotel.iOS
         {
             this.CreditCardButton.Enabled = true;
             this.CreditCardButton.Alpha = (nfloat)1.0;
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            //Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(PaymentMethodSelectionViewController));            
+            base.Dispose(disposing);
         }
     }
 }

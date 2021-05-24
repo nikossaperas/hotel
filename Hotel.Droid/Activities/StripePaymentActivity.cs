@@ -11,9 +11,7 @@ using Android.Widget;
 using Firebase.Database;
 using Xamarin.Essentials;
 using System.Linq;
-using System.Reactive.Concurrency;
 using System.Reactive.Linq;
-using System.Threading;
 using Android.Graphics;
 using Android.Text;
 using Android.Views.InputMethods;
@@ -22,10 +20,8 @@ using AndroidX.AppCompat.Widget;
 using Microsoft.AppCenter.Crashes;
 using Stripe;
 using Java.Lang;
-using Java.Util.Concurrent.Atomic;
 using Microsoft.AppCenter;
 using Exception = System.Exception;
-using Observable = System.Reactive.Linq.Observable;
 using AndroidX.CardView.Widget;
 using Framework.Common;
 using Google.Android.Material.Snackbar;
@@ -42,7 +38,6 @@ namespace Hotel.Droid.Activities
 	{
 		private DatabaseReference firebaseStatusDatabaseReference;
 		private IValueEventListener firebaseStatusChangeEventListener;
-		private IDisposable clickObservable;
 		private string requestKey;
 		private string requestType;
 		private AppCompatEditText creditCardEditText;
@@ -61,7 +56,7 @@ namespace Hotel.Droid.Activities
 		private IValueEventListener firebaseGetItemEventListener;
 		private GetFromStorageTask getFromStorageTask;
 		private WebView secureWebView;
-		private AtomicBoolean paymentInProgress;
+		private ClickRegulator submitPaymentClickRegulator;
 		private bool paymentCompleted = false;
 		private string total;
 		private bool scheduled;
@@ -145,9 +140,6 @@ namespace Hotel.Droid.Activities
 				this.totalTextView == null || this.creditCardExpirationEditText == null || this.submitProgress == null)
 				return;
 
-
-			this.paymentInProgress = new AtomicBoolean(false);
-
 			if (this.secureWebView.Settings == null)
 			{
 				Crashes.TrackError(new InvalidOperationException(nameof(StripePaymentActivity) + "SecureWebViewSettings null"));
@@ -189,29 +181,32 @@ namespace Hotel.Droid.Activities
 
 			this.submitPaymentButton = FindViewById<Button>(Resource.Id.stripe_payment_submit_payment_button);
 
-			clickObservable?.Dispose();
-			clickObservable = Observable.FromEventPattern(
-					handler => this.submitPaymentButton.Click += handler,
-					handler => this.submitPaymentButton.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.Select(x => Observable.FromAsync(async () => { await SubmitPayment(); }))
-				.Concat()
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe();
+			BindSubscriptions();
+			InitFlow();
+		}
 
+		private void BindSubscriptions()
+		{
+			this.submitPaymentClickRegulator = new ClickRegulator();
+			this.submitPaymentButton.Click += SubmitPaymentButton_Click;
+		}
+
+		private void InitFlow()
+		{
 			this.getFromStorageTask = new GetFromStorageTask(this, Constants.PaymentKeys);
 			this.getFromStorageTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
+		private async void SubmitPaymentButton_Click(object sender, EventArgs e)
+		{
+			if(this.submitPaymentClickRegulator.GetAndSet(nameof(SubmitPaymentButton_Click)))
+				return;
+
+			 await SubmitPayment();
+		}
+
 		private async Task SubmitPayment()
 		{
-			if (this.paymentInProgress.GetAndSet(true))
-			{
-				return;
-			}
-
 			this.creditCardMessageTextView.Visibility = ViewStates.Gone;
 
 			string validationMessage = ValidatePaymentForm();
@@ -240,7 +235,7 @@ namespace Hotel.Droid.Activities
 				this.submitProgress.Visibility = ViewStates.Gone;
 				this.creditCardMessageTextView.Visibility = ViewStates.Visible;
 				this.creditCardMessageTextView.Text = this.GetString(Resource.String.general_error);
-				this.paymentInProgress.Set(false);
+				this.submitPaymentClickRegulator.Reset(nameof(SubmitPaymentButton_Click));
 			}
 			else
 			{
@@ -248,7 +243,7 @@ namespace Hotel.Droid.Activities
 				if (!submitPaymentSuccess)
 				{
 					this.submitProgress.Visibility = ViewStates.Gone;
-					this.paymentInProgress.Set(false);
+					this.submitPaymentClickRegulator.Reset(nameof(SubmitPaymentButton_Click));
 
 					this.messageSnackBar = UIHelper.GetSnackBar(this.ParentView, this.GetString(Resource.String.general_error), Snackbar.LengthIndefinite);
 					this.messageSnackBar.SetAction(GetString(Resource.String.OK), new MessageDialogListener(this, paymentFailed: true));
@@ -434,7 +429,7 @@ namespace Hotel.Droid.Activities
 					this.messageSnackBar.SetActionTextColor(Color.White);
 					this.messageSnackBar.Show();
 
-					this.paymentInProgress.Set(false);
+					this.submitPaymentClickRegulator.Reset(nameof(SubmitPaymentButton_Click));
 				}
 			}
 			else if (currentStatus == Enums.TransferRequestStatus.Paid)
@@ -506,7 +501,7 @@ namespace Hotel.Droid.Activities
 					this.messageSnackBar.SetActionTextColor(Color.White);
 					this.messageSnackBar.Show();
 
-					this.paymentInProgress.Set(false);
+					this.submitPaymentClickRegulator.Reset(nameof(SubmitPaymentButton_Click));
 				}
 			}
 			else
@@ -550,7 +545,7 @@ namespace Hotel.Droid.Activities
 				this.messageSnackBar.SetActionTextColor(Color.White);
 				this.messageSnackBar.Show();
 
-				this.paymentInProgress.Set(false);
+				this.submitPaymentClickRegulator.Reset(nameof(SubmitPaymentButton_Click));
 
 			}
 			else if (status == (int)Enums.TransferRequestStatus.PaymentActionRequired)
@@ -569,7 +564,7 @@ namespace Hotel.Droid.Activities
 				this.messageSnackBar.SetActionTextColor(Color.White);
 				this.messageSnackBar.Show();
 
-				this.paymentInProgress.Set(false);
+				this.submitPaymentClickRegulator.Reset(nameof(SubmitPaymentButton_Click));
 			}
 		}
 
@@ -618,7 +613,7 @@ namespace Hotel.Droid.Activities
 				this.messageSnackBar.SetActionTextColor(Color.White);
 				this.messageSnackBar.Show();
 
-				this.paymentInProgress.Set(false);
+				this.submitPaymentClickRegulator.Reset(nameof(SubmitPaymentButton_Click));
 
 			}
 			else if (status == (int)Enums.MealRequestStatus.PaymentActionRequired)
@@ -632,7 +627,7 @@ namespace Hotel.Droid.Activities
 				this.messageSnackBar.SetActionTextColor(Color.White);
 				this.messageSnackBar.Show();
 
-				this.paymentInProgress.Set(false);
+				this.submitPaymentClickRegulator.Reset(nameof(SubmitPaymentButton_Click));
 			}
 		}
 
@@ -644,6 +639,11 @@ namespace Hotel.Droid.Activities
 
 		private void DisposeSubscriptions()
 		{
+			this.submitPaymentClickRegulator?.Dispose();
+			this.submitPaymentClickRegulator = null;
+
+			this.submitPaymentButton.Click -= SubmitPaymentButton_Click;
+
 			if (firebaseStatusChangeEventListener != null)
 				firebaseStatusDatabaseReference?.RemoveEventListener(firebaseStatusChangeEventListener);
 
@@ -658,9 +658,7 @@ namespace Hotel.Droid.Activities
 			this.messageSnackBar = null;
 
 			this.getFromStorageTask?.Cancel(true);
-			this.getFromStorageTask = null;
-
-			clickObservable?.Dispose();
+			this.getFromStorageTask = null;			
 		}
 
 		protected override void OnResume()

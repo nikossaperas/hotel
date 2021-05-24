@@ -3,6 +3,7 @@ using CoreLocation;
 using Framework.Common;
 using Hotel.iOS.Helpers;
 using MapKit;
+using Microsoft.AppCenter.Analytics;
 using UIKit;
 
 namespace Hotel.iOS
@@ -33,11 +34,12 @@ namespace Hotel.iOS
             }
 
             BindSubscriptions();
+            InitFlow();
         }
 
-        public override void ViewDidDisappear(bool animated)
+        public override void ViewWillDisappear(bool animated)
         {
-	        base.ViewDidDisappear(animated);
+	        base.ViewWillDisappear(animated);
 	        DisposeSubscriptions();
         }
 
@@ -49,13 +51,16 @@ namespace Hotel.iOS
         public override void DisposeSubscriptions()
         {
 	        this._mapView?.Dispose();
-	        base.DisposeSubscriptions();
+            this._mapView = null;
+            base.DisposeSubscriptions();
         }
 
         public override void Activated()
         {  
 	        BindSubscriptions();
-	        base.Activated();
+            InitFlow();
+
+            base.Activated();
         }
 
         public override void DeActivated()
@@ -65,6 +70,11 @@ namespace Hotel.iOS
         }
 
         private void Initialize()
+        {
+
+        }
+
+        private void InitFlow()
         {
 	        _mapView = new MKMapView(UIScreen.MainScreen.Bounds)
 	        {
@@ -85,9 +95,8 @@ namespace Hotel.iOS
 
         protected override void Dispose(bool disposing)
         {
-			this._mapView?.Dispose();
-	        this._mapView = null;
-	        base.Dispose(disposing);
+            //Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(FullMapViewController));
+            base.Dispose(disposing);
         }
     }
 }

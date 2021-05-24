@@ -27,7 +27,7 @@ namespace Api.Services.Mailer
 			{
 				using (ILifetimeScope childLifeTimeScope = this.LifetimeScope.BeginLifetimeScope())
 				{
-					string mailJsonToSend = "{\"personalizations\": [{\"to\": [{\"email\": \"" + to + "\"}],\"subject\": \"" + subject + "\"}],\"from\": {\"email\": \"" + from + "\"},\"content\": [{\"type\": \"text/plain\",\"value\": \"" + body + "\"}]}";
+					string mailJsonToSend = "{\"personalizations\": [{\"to\": [{\"email\": \"" + to + "\"}],\"subject\": \"" + subject + "\"}],\"from\": {\"email\": \"" + from + "\"},\"content\": [{\"type\": \"text/html\",\"value\": \"" + body + "\"}]}";
 
 					IHttpRequestService httpRequestService = childLifeTimeScope.Resolve<IHttpRequestService>();
 

@@ -1,25 +1,24 @@
 ﻿using System;
-using System.Reactive.Concurrency;
-using System.Reactive.Linq;
-using System.Threading;
 using Android.App;
 using Android.Content;
 using Android.OS;
 using Android.Views;
 using Android.Widget;
 using AndroidX.ConstraintLayout.Widget;
+using Framework.Helpers;
 using Hotel.Droid.Activities;
 using Hotel.Droid.Helpers;
-using Framework.Common;
 
 namespace Hotel.Droid.Fragments
 {
 	public class InfoFragment : AbstractFragment
 	{
-		private IDisposable restaurantsClickObservable;
-		private IDisposable museumsClickObservable;
-		private IDisposable souvenirsClickObservable;
-		private IDisposable transportationClickObservable;
+		private ConstraintLayout restaurantsConstraint;
+		private ConstraintLayout museumsConstraint;
+		private ConstraintLayout souvenirsConstraint;
+		private ConstraintLayout transportationConstraint;
+		private TextView infoExplanatoryText;
+		private ClickRegulator clickRegulator;
 
 		enum InfoOptions
 		{
@@ -37,73 +36,52 @@ namespace Hotel.Droid.Fragments
 		public void Init()
 		{
 
-			TextView infoExplanatoryText = this.View.FindViewById<TextView>(Resource.Id.fragment_info_explanatory_textview);
-			ConstraintLayout restaurantsConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_restaurants_constraint);
-			ConstraintLayout museumsConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_museums_constraint);
-			ConstraintLayout souvenirsConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_souvenirsandlocalproducts_constraint);
-			ConstraintLayout transportationConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_transportation_constraint);
+			this.infoExplanatoryText = this.View.FindViewById<TextView>(Resource.Id.fragment_info_explanatory_textview);
+			this.restaurantsConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_restaurants_constraint);
+			this.museumsConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_museums_constraint);
+			this.souvenirsConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_souvenirsandlocalproducts_constraint);
+			this.transportationConstraint = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_info_transportation_constraint);
 
 			if (infoExplanatoryText == null || restaurantsConstraint == null ||
-			    museumsConstraint == null || souvenirsConstraint == null || 
-			    transportationConstraint == null)
+				museumsConstraint == null || souvenirsConstraint == null ||
+				transportationConstraint == null)
 				return;
-			
+
 			infoExplanatoryText.TextFormatted = DroidUtils.FromHtml(GetString(Resource.String.Information));
 
-			restaurantsClickObservable?.Dispose();
-			restaurantsClickObservable = Observable.FromEventPattern(
-					handler => restaurantsConstraint.Click += handler,
-					handler => restaurantsConstraint.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					GotToInfoActivity(InfoOptions.Restaurants);
-				});
+			BindSubscriptions();
+		}
 
+		private void RestaurantsConstraint_Click(object sender, EventArgs e)
+		{
+			if(this.clickRegulator.GetAndSet(nameof(InfoFragment),preventOtherClicks:true))
+				return;
 
-			museumsClickObservable?.Dispose();
-			museumsClickObservable = Observable.FromEventPattern(
-					handler => museumsConstraint.Click += handler,
-					handler => museumsConstraint.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					GotToInfoActivity(InfoOptions.Museums);
-				});
+			GotToInfoActivity(InfoOptions.Restaurants);
+		}
 
+		private void MuseumsConstraint_Click(object sender, EventArgs e)
+		{
+			if(this.clickRegulator.GetAndSet(nameof(InfoFragment),preventOtherClicks:true))
+				return;
 
-			souvenirsClickObservable?.Dispose();
-			souvenirsClickObservable = Observable.FromEventPattern(
-					handler => souvenirsConstraint.Click += handler,
-					handler => souvenirsConstraint.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					GotToInfoActivity(InfoOptions.Souvenirs);
-				});
+			GotToInfoActivity(InfoOptions.Museums);
+		}
 
+		private void SouvenirsConstraint_Click(object sender, EventArgs e)
+		{
+			if(this.clickRegulator.GetAndSet(nameof(InfoFragment),preventOtherClicks:true))
+				return;
 
-			transportationClickObservable?.Dispose();
-			transportationClickObservable = Observable.FromEventPattern(
-					handler => transportationConstraint.Click += handler,
-					handler => transportationConstraint.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					GotToInfoActivity(InfoOptions.Transportation);
-				});
+			GotToInfoActivity(InfoOptions.Souvenirs);
+		}
+
+		private void TransportationConstraint_Click(object sender, EventArgs e)
+		{
+			if(this.clickRegulator.GetAndSet(nameof(InfoFragment),preventOtherClicks:true))
+				return;
+
+			GotToInfoActivity(InfoOptions.Transportation);
 		}
 
 		private void GotToInfoActivity(InfoOptions selection)
@@ -113,12 +91,25 @@ namespace Hotel.Droid.Fragments
 			this.Activity.StartActivity(infoActivityIntent);
 		}
 
+		private void BindSubscriptions()
+		{
+			this.clickRegulator = new ClickRegulator();
+
+			restaurantsConstraint.Click += RestaurantsConstraint_Click;
+			museumsConstraint.Click += MuseumsConstraint_Click;
+			souvenirsConstraint.Click += SouvenirsConstraint_Click;
+			transportationConstraint.Click += TransportationConstraint_Click;
+		}
+
 		public void DisposeSubscriptions()
 		{
-			restaurantsClickObservable?.Dispose();
-			museumsClickObservable?.Dispose();
-			souvenirsClickObservable?.Dispose();
-			transportationClickObservable?.Dispose();
+			this.clickRegulator?.Dispose();
+			this.clickRegulator = null;
+
+			restaurantsConstraint.Click -= RestaurantsConstraint_Click;
+			museumsConstraint.Click -= MuseumsConstraint_Click;
+			souvenirsConstraint.Click -= SouvenirsConstraint_Click;
+			transportationConstraint.Click -= TransportationConstraint_Click;
 		}
 
 		public override void OnResume()

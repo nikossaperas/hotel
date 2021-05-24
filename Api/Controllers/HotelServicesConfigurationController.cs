@@ -41,5 +41,27 @@ namespace Api.Controllers
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
+
+		[Route("GetConfiguration")]
+		[HttpGet]
+		[RequireHttps]
+		[Authorize(Enums.Role.MobileClient)]
+		public async Task<IActionResult> GetConfiguration()
+		{
+			try
+			{
+				Framework.Models.HotelConfiguration result = await this.HotelServicesConfiguration.GetConfiguration();
+				return Ok(result);
+			}
+			catch (UnauthorizedAccessException)
+			{
+				return StatusCode(StatusCodes.Status401Unauthorized);
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+
 	}
 }

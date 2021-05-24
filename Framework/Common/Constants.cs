@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 
 namespace Framework.Common
 {
@@ -12,6 +13,7 @@ namespace Framework.Common
 		public static string ApplicationMailerFrom = "services@realtimemechanics.com";
 		public static string FirebaseApplicationName = "real-time-hotel.firebaseio.com";
 		public static int ThrottleMillisecondsSecondsDuration = 1500;
+		public static int ThrottleMillisecondsSecondsNormalDuration = 500;
 		public static int ThrottleMillisecondsSecondsCurrentLocationDuration = 1000;
 		public static double HotelLatitude = 37.459209;
 		public static double HotelLongitude = 25.400639;
@@ -23,5 +25,6 @@ namespace Framework.Common
 		public static int ImageRetryAttempts = 3;
 		public static int GetLocationTimeoutMinutes = 3;
 		public static int AlertShowDurationSeconds = 4;
+		public static TimeSpan StaticContentExpirationTime = new TimeSpan(10,0,0); 
 	}
 }

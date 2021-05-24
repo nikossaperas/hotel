@@ -42,6 +42,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Remove="Images\General\RTM_Logo_White.svg" />
     <None Remove="Images\QRCodes\QRCodeTemplate.svg" />
     <None Remove="Images\ServiceIcons\ic_menu_ac_on_demand.svg" />
     <None Remove="Images\ServiceIcons\ic_menu_amenities.svg" />
@@ -64,6 +65,7 @@
     <None Remove="ViewsAssets\Styles\font-awesome.min.css" />
     <None Remove="ViewsAssets\Styles\jquery-ui.css" />
     <None Remove="ViewsAssets\Styles\login.css" />
+    <None Remove="ViewsAssets\Styles\newreservation.css" />
     <None Remove="ViewsAssets\Styles\platformselector.css" />
     <None Remove="ViewsAssets\Styles\servicesmonitor.css" />
   </ItemGroup>
@@ -73,7 +75,8 @@
     <Folder Include="Images\Meal\" />
     <Folder Include="Images\Information\" />
     <Folder Include="Images\Events\" />
-    <Folder Include="Images\General\" />
+    <Folder Include="Images\Breakfast\" />
+    <Folder Include="Images\Gifs\" />
     <Folder Include="Images\ThingsToDo\" />
     <Folder Include="Images\Notifications\" />
     <Folder Include="RequestsArchives\DoNotDisturbRequest\" />

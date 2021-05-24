@@ -17,7 +17,7 @@ namespace Hotel.Droid.Adapters
 		private TransferRequestMonitorItemClickListener transferRequestMonitorItemClickListener;
 		private bool isInDetailsMode;
 
-		public override int ItemCount => this.transferRequestsModels.Count;
+		public override int ItemCount => this.transferRequestsModels == null ? 0 : this.transferRequestsModels.Count;
 
 		public TransferRequestsMonitorItemsAdapter(List<TransferRequest> models, TransferRequestMonitorItemClickListener modelItemClickListener, bool inDetailsMode)
 		{

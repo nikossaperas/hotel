@@ -1,0 +1,153 @@
+using System;
+using Airbnb.Lottie;
+using Framework.Common;
+using Hotel.iOS.Helpers;
+using UIKit;
+using static Framework.Common.Enums;
+
+namespace Hotel.iOS
+{
+	public partial class BasicNotificationViewController : AbstractViewController
+	{
+		public NotificationType NotiifcationType { get; set; }
+		private LOTAnimationView AnimationView { get; set; }
+
+		public BasicNotificationViewController (IntPtr handle) : base (handle)
+		{
+
+		}
+
+		public override void ViewDidLoad()
+		{
+			UpdateView();
+
+			base.ViewDidLoad();
+		}
+
+		private void UpdateView()
+		{
+			this.BasicNotificationUILabel.Text = GetLabelText();
+
+			string animationName = GetAnimation();
+			if (string.IsNullOrEmpty(animationName))
+				return;
+			
+			this.AnimationView = LOTAnimationView.AnimationNamed(animationName);
+			this.AnimationView.ContentMode = UIViewContentMode.ScaleAspectFit;
+			this.AnimationView.LoopAnimation = false;
+			//this.AnimationView.RepeatCount = 2;
+			this.AnimationView.AnimationSpeed = 1;
+
+			this.BasicNotificationWrapperView.AddSubview(this.AnimationView);
+
+			this.AnimationView.TranslatesAutoresizingMaskIntoConstraints = false;
+			NSLayoutConstraint.Create(this.AnimationView, NSLayoutAttribute.Width, NSLayoutRelation.Equal, this.BasicNotificationWrapperView, NSLayoutAttribute.Width, 1f, 0).Active = true;
+			NSLayoutConstraint.Create(this.AnimationView, NSLayoutAttribute.Height, NSLayoutRelation.Equal, this.BasicNotificationWrapperView, NSLayoutAttribute.Width, 1f, 0).Active = true;
+			NSLayoutConstraint.Create(this.AnimationView, NSLayoutAttribute.CenterX, NSLayoutRelation.Equal, this.BasicNotificationWrapperView, NSLayoutAttribute.CenterX, 1f, 0).Active = true;
+			NSLayoutConstraint.Create(this.AnimationView, NSLayoutAttribute.CenterY, NSLayoutRelation.Equal, this.BasicNotificationWrapperView, NSLayoutAttribute.CenterY, 1f, 0).Active = true;
+
+
+			if (!this.AnimationView.IsAnimationPlaying)
+			{
+				this.AnimationView.AnimationProgress = 0;
+				this.AnimationView.Play();
+			}
+		}
+
+		private string GetLabelText()
+        {
+			switch (this.NotiifcationType)
+			{
+				case NotificationType.Welcome:
+					{
+						return string.Format(iOSConstants.WelcomeNotificationText, Constants.HotelName);
+					}
+				case NotificationType.Goodbye:
+					{
+						return string.Format(iOSConstants.GoodbyeNotificationText, Constants.HotelName);
+					}
+			}
+
+			return string.Empty;
+		}
+
+		private string GetAnimation()
+        {
+			switch (this.NotiifcationType)
+			{
+				case NotificationType.Welcome:
+					{
+						return "welcome_notification";						
+					}
+				case NotificationType.Goodbye:
+					{
+						return "goodbye_notification";						
+					}
+			}
+
+			return string.Empty;
+		}
+
+		private string GetTitle()
+        {
+			switch (this.NotiifcationType)
+			{
+				case NotificationType.Welcome:
+					{
+						return "Welcome!";
+					}
+				case NotificationType.Goodbye:
+					{
+						return "Goodbye!";						
+					}
+			}
+			return string.Empty;
+		}
+
+		public override void ViewWillAppear(bool animated)
+		{
+			this.Title = GetTitle();
+			this.NavigationController.NavigationBar.Hidden = false;
+			if (this.NavigationController.NavigationBar.TopItem != null)
+			{
+				this.NavigationController.NavigationBar.TopItem.Title = "Back";
+			}
+
+			BindSubscriptions();
+
+			base.ViewWillAppear(animated);
+		}
+
+		public override void Activated()
+		{
+			UpdateView();
+			BindSubscriptions();
+			base.Activated();
+		}
+
+		public override void DeActivated()
+		{
+			DisposeSubscriptions();
+			base.DeActivated();
+		}
+
+		public override void ViewDidDisappear(bool animated)
+		{
+			base.ViewDidDisappear(animated);
+			DisposeSubscriptions();
+		}
+
+		public override void BindSubscriptions()
+		{
+			base.BindSubscriptions();
+		}
+
+		public override void DisposeSubscriptions()
+		{
+			this.AnimationView?.Stop();
+			this.AnimationView?.RemoveFromSuperview();
+			this.AnimationView = null;
+			base.DisposeSubscriptions();
+		}
+	}
+}

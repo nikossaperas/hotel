@@ -6,10 +6,9 @@ using System;
 using UIKit;
 using Framework.Models;
 using Framework.Helpers;
-using System.Reactive.Linq;
-using System.Threading;
-using System.Reactive.Concurrency;
 using Xamarin.Essentials;
+using System.Threading.Tasks;
+using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.iOS
 {
@@ -17,7 +16,7 @@ namespace Hotel.iOS
     {
         private bool CardViewMade { get; set; }
         private InformationItem InfoItem { get; set; }
-        private IDisposable ShareClickObservable;
+        private string ItemId { get; set; }
 
         public InfoItemUITableViewCell(IntPtr handle) : base(handle)
         {
@@ -49,46 +48,66 @@ namespace Hotel.iOS
 
         public override void BindSubscriptions()
         {
-            this.ShareClickObservable = this.ShareClickObservable ?? Observable.FromEventPattern(
-                    handler => this.ShareUIButton.TouchUpInside += handler,
-                    handler => this.ShareUIButton.TouchUpInside -= handler)
-               .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-               .SelectMany(x => x.Take(1))
-               .Select(x => Observable.FromAsync(async () =>
-               {
-                   await Share.RequestAsync(new ShareTextRequest
-                   {
-                       Uri = this.InfoItem.MoreUrl,
-                       Title = this.InfoItem.Title
-                   });
-               }))
-               .Concat()
-               .SubscribeOn(TaskPoolScheduler.Default)
-               .ObserveOn(SynchronizationContext.Current)
-               .Subscribe();
-
+            this.ShareUIButton.TouchUpInside += ShareUIButton_TouchUpInside;
             base.BindSubscriptions();
+        }
+
+        private async void ShareUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+            await Share.RequestAsync(new ShareTextRequest
+            {
+                Uri = this.InfoItem.MoreUrl,
+                Title = this.InfoItem.Title
+            });
         }
 
         public void UpdateContent(InformationItem infoItem)
         {
             this.InfoItem = infoItem;
+            this.ItemId = infoItem.Id.ToString();
 
             this.InfoItemTitleUILabel.Text = this.InfoItem.Title;
             this.InfoItemContentUILabel.Text = this.InfoItem.Text;
             this.MoreLinkUITextView.AttributedText = UIHelpers.GetHTMLHyperLinkAttributedText("More", this.InfoItem.MoreUrl);
 
-            ImageService.Instance.LoadUrl(Urls.GetInfoItemImageUrl(this.InfoItem.ImageName))
-                 .LoadingPlaceholder("Loading", FFImageLoading.Work.ImageSource.ApplicationBundle)
-                 .Retry(Constants.ImageRetryAttempts)
-                 .FadeAnimation(true)
-                 .Into(this.InfoItemUIImageView);
+            SetImage(this.InfoItem.ImageName,this.InfoItem.Id.ToString());
+        }
+
+        private void SetImage(string imageName,string id)
+        {
+            Task.Run(async () => {
+
+                try
+                {
+                    FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
+                   .LoadUrl(Urls.GetInfoItemImageUrl(imageName))
+                   .Retry(Constants.ImageRetryAttempts);
+
+                    UIImage uiImage = await getImageTask.AsUIImageAsync();
+
+                    if (this.ItemId != id)
+                        return;
+
+                    MainThread.BeginInvokeOnMainThread(() =>
+                    {
+                        if (this.InfoItemUIImageView == null)
+                            return;
+
+                        this.InfoItemUIImageView.Image = uiImage;
+                        
+                    });
+                }
+                catch (Exception ex)
+                {
+                    Crashes.TrackError(ex);
+                }
+            });
         }
 
         public override void DisposeSubscriptions()
         {
             this.InfoItem = null;
-            this.ShareClickObservable?.Dispose();
+            this.ShareUIButton.TouchUpInside -= ShareUIButton_TouchUpInside;
             base.DisposeSubscriptions();
         }
     }

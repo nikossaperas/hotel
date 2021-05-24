@@ -30,8 +30,7 @@ namespace Hotel.Droid.Adapters
 		{
 		}
 
-
-		public override int ItemCount => amenities.Count();
+		public override int ItemCount => amenities == null ? 0 : this.amenities.Count();
 
 		public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
 		{

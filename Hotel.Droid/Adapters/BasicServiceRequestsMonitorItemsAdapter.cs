@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using Android.Runtime;
 using Android.Views;
 using AndroidX.RecyclerView.Widget;
 using Framework.Common;
@@ -22,6 +24,15 @@ namespace Hotel.Droid.Adapters
 			this.BasicServiceRequestMonitorItemClickListener = modelItemClickListener;
 			this.isInDetailsMode = inDetailsMode;
 			this.serviceName = serviceName;
+		}
+
+		public BasicServiceRequestsMonitorItemsAdapter()
+		{
+
+		}
+
+		public BasicServiceRequestsMonitorItemsAdapter(IntPtr javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
+		{
 		}
 
 		public List<BasicServiceRequest> GetModel()
@@ -50,7 +61,7 @@ namespace Hotel.Droid.Adapters
 			this.BasicServiceRequestModels.RemoveAt(position);
 		}
 
-		public override int ItemCount => this.BasicServiceRequestModels.Count;
+		public override int ItemCount => this.BasicServiceRequestModels == null ? 0 : this.BasicServiceRequestModels.Count;
 
 		public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
 		{
@@ -87,7 +98,7 @@ namespace Hotel.Droid.Adapters
 						itemHolder.ViewImage.SetImageResource(Resource.Drawable.amenitiesrequest);
 						break;
 					}
-				case nameof(Enums.RoomServices.BreakfastInBed):
+				case nameof(Enums.RoomServices.Breakfast):
 					{
 						itemHolder.ViewImage.SetImageResource(Resource.Drawable.breakfastinbedrequest);
 						break;
@@ -151,7 +162,7 @@ namespace Hotel.Droid.Adapters
 				itemHolder.ProgressBarForButtonA.Visibility = ViewStates.Invisible;
 				itemHolder.ProgressBarForButtonB.Visibility = ViewStates.Invisible;
 				itemHolder.ProgressBarForButtonC.Visibility = ViewStates.Invisible;
-				
+
 				if (modelItem.Status == Enums.BasicServiceRequestsStatus.Received || modelItem.Status == Enums.BasicServiceRequestsStatus.Keep)
 				{
 					itemHolder.ButtonA.Visibility = ViewStates.Visible;

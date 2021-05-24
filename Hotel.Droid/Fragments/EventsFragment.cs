@@ -11,6 +11,8 @@ using Hotel.Droid.Helpers;
 using Framework.Helpers;
 using Framework.Models;
 using Hotel.Droid.Listeners;
+using Hotel.Droid.Services;
+using Framework.Common;
 
 namespace Hotel.Droid.Fragments
 {
@@ -36,7 +38,10 @@ namespace Hotel.Droid.Fragments
 			if (this.notificationsRecycler == null || this.progressBar == null || this.txtMessage == null)
 				return;
 
-			this.notificationsRecycler.SetLayoutManager(new LinearLayoutManager(this.Activity, LinearLayoutManager.Vertical, false));
+			if (this.notificationsRecycler.GetLayoutManager() == null)
+				this.notificationsRecycler.SetLayoutManager(new LinearLayoutManager(this.Activity, LinearLayoutManager.Vertical, false));
+
+			this.notificationsRecycler.SaveEnabled = true;
 			this.notificationsRecycler.ClearOnScrollListeners();
 			this.notificationsRecycler.AddOnScrollListener(new EventsRecyclerScrollListener());
 
@@ -50,6 +55,12 @@ namespace Hotel.Droid.Fragments
 			this.notificationsRecycler.Visibility = ViewStates.Gone;
 			this.txtMessage.Visibility = ViewStates.Gone;
 
+			BindSubscriptions();
+			InitFlow();
+		}
+
+		private void InitFlow()
+		{
 			this.getNotificationsTask = new GetEventsTask(this);
 			this.getNotificationsTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
@@ -85,10 +96,21 @@ namespace Hotel.Droid.Fragments
 			}
 		}
 
-		public void DisposeSubscriptions()
+
+		private void BindSubscriptions()
 		{
+
+		}
+
+		private void DisposeSubscriptions()
+		{
+			this.getNotificationsTask?.Cancel(true);
+			this.getNotificationsTask = null;
+
 			this.notificationsRecycler?.ClearOnScrollListeners();
 			this.notificationsRecycler?.SetLayoutManager(null);
+			
+			this.notificationsRecycler?.GetAdapter()?.Dispose();
 			this.notificationsRecycler?.SetAdapter(null);
 		}
 
@@ -146,12 +168,23 @@ namespace Hotel.Droid.Fragments
 				HotelHttpClient httpClient = null;
 				try
 				{
+					string eventsJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.Events.ToString());
+					if (!string.IsNullOrEmpty(eventsJsonString))
+					{
+						this.Notifications = Newtonsoft.Json.JsonConvert.DeserializeObject<List<EventItem>>(eventsJsonString);
+						return null;
+					}
+
 					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-					
 					Func<Task> GetModels = async () =>
 					{
 						HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetEventsUrl());
-						this.Notifications = Newtonsoft.Json.JsonConvert.DeserializeObject<List<EventItem>>(resultsResponse.Content.ReadAsStringAsync().Result);
+						string eventsJsonString = resultsResponse.Content.ReadAsStringAsync().Result;
+
+						if (!string.IsNullOrEmpty(eventsJsonString))
+							ServicesProvider.Cache.Set(Enums.CacheItem.Events.ToString(), eventsJsonString, DroidUtils.GetTimespanUntilStaticContentExpiration());
+
+						this.Notifications = Newtonsoft.Json.JsonConvert.DeserializeObject<List<EventItem>>(eventsJsonString);
 					};
 
 					GetModels().Wait();

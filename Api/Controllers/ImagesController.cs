@@ -22,7 +22,7 @@ namespace Api.Controllers
 		//http://localhost:65195/HouseImages/Landscape_Anthos_1/100/1200/800
 		[Route("HouseImages/{imageName}/{quality}/{width}/{height}")]
 		[HttpGet]
-		[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
+		//[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
 		public IActionResult GetHouseImage(string imageName, int quality, int width, int height)
 		{
 			try
@@ -41,7 +41,7 @@ namespace Api.Controllers
 		//http://localhost:65195/HouseImages/Landscape_Anthos_1
 		[Route("HouseImages/{imageName}")]
 		[HttpGet]
-		[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
+		//[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
 		public IActionResult GetHouseImage(string imageName)
 		{
 			try
@@ -60,7 +60,7 @@ namespace Api.Controllers
 		//http://localhost:65195/HouseImages/Landscape_Anthos_1/100/1200/800
 		[Route("MealImages/{imageName}/{width}/{height}")]
 		[HttpGet]
-		[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
+		//[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
 		public IActionResult GetMealImage(string imageName, int width, int height)
 		{
 			try
@@ -79,7 +79,7 @@ namespace Api.Controllers
 		//http://localhost:65195/EventsImages/blabla
 		[Route("EventsImages/{imageName}")]
 		[HttpGet]
-		[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
+		//[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
 		public IActionResult GetEventsImage(string imageName)
 		{
 			try
@@ -94,11 +94,46 @@ namespace Api.Controllers
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
+				
+		[Route("BreakfastImages/{imageName}")]
+		[HttpGet]
+		//[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
+		public IActionResult GetBreakfastImage(string imageName)
+		{
+			try
+			{
+				string contentRootPath = WebHostEnvironment.ContentRootPath;
+				string imagePath = Path.Combine(contentRootPath, "Images", "Breakfast", imageName);
+				byte[] result = this.ImageService.GetImage(imagePath + ".jpg");
+				return File(result, "image/jpeg");
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
 
+		[Route("BreakfastImages/{imageName}/{width}/{height}")]
+		[HttpGet]
+		//[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
+		public IActionResult GetBreakfastImage(string imageName,int width,int height)
+		{
+			try
+			{
+				string contentRootPath = WebHostEnvironment.ContentRootPath;
+				string imagePath = Path.Combine(contentRootPath, "Images", "Breakfast", imageName);
+				byte[] result = this.ImageService.GetImage(imagePath + ".jpg",width,height);
+				return File(result, "image/jpeg");
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
 
 		[Route("InfoItemsImages/{imageName}")]
 		[HttpGet]
-		[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
+		//[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
 		public IActionResult GetInfoItemImage(string imageName)
 		{
 			try
@@ -116,7 +151,7 @@ namespace Api.Controllers
 
 		[Route("ThingsToDoItemsImages/{imageName}")]
 		[HttpGet]
-		[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
+		//[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
 		public IActionResult GetThingsToDoItemImage(string imageName)
 		{
 			try
@@ -127,6 +162,24 @@ namespace Api.Controllers
 				return File(result, "image/jpeg");
 			}
 			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+
+		[Route("GifImages/{imageName}/{width}/{height}")]
+		[HttpGet]
+		//[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
+		public IActionResult GetGifImage(string imageName,int width,int height)
+		{
+			try
+			{
+				string contentRootPath = WebHostEnvironment.ContentRootPath;
+				string imagePath = Path.Combine(contentRootPath, "Images", "Gifs", imageName);
+				byte[] result = this.ImageService.GetImage(imagePath + ".gif",width,height);
+				return File(result, "image/gif");
+			}
+			catch(Exception)
 			{
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}

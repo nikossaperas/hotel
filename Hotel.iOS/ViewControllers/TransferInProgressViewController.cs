@@ -24,6 +24,7 @@ using Framework.Models;
 using Hotel.iOS.Factories;
 using System.Collections.Generic;
 using Framework.Helpers;
+using Hotel.iOS.Services;
 
 namespace Hotel.iOS
 {
@@ -359,7 +360,7 @@ namespace Hotel.iOS
 							else
 							{
 								this.TransferRequestInProgressDialog.SetMessageAndAnimation(message);
-								if (!UIHelpers.IsViewConstrollerVisible(this.TransferRequestInProgressDialog))
+								if (!UIHelpers.IsViewControllerVisible(this.TransferRequestInProgressDialog))
 								{
 									this.TransferRequestInProgressDialog.Show(message, "Yes", "No","transfer_request_loading", new TransferInProgressClientAlertDialogListener(this, Enums.TransferRequestStatus.UserCanceled));
 								}
@@ -529,7 +530,7 @@ namespace Hotel.iOS
 					else
 					{
 						this.TransferRequestInProgressDialog.SetMessagePositiveButtonTextAnimationAndListener(message,"OK",cancelAnimation:true, new TransferInProgressClientAlertDialogListener(this, transferRequestModel.Status));
-						if (!UIHelpers.IsViewConstrollerVisible(this.TransferRequestInProgressDialog))
+						if (!UIHelpers.IsViewControllerVisible(this.TransferRequestInProgressDialog))
 						{
 							this.TransferRequestInProgressDialog.Show(message, "OK",string.Empty, "transfer_request_loading", new TransferInProgressClientAlertDialogListener(this, transferRequestModel.Status),cancelAnimation:true);
 						}
@@ -666,7 +667,7 @@ namespace Hotel.iOS
 
 			this.FirebaseGetRequestsQuery.ObserveSingleEvent(DataEventType.Value, (snapshot) =>
 			{
-				var transferRequest = snapshot != null ? TransferRequestModelsFactory.FromSnapshot(snapshot) : null;
+				var transferRequest = snapshot != null ? TransferRequestModelsFactory.FromFirebaseObject(snapshot) : null;
 
 				if (transferRequest?.Status == Enums.TransferRequestStatus.Paid || transferRequest?.Status == Enums.TransferRequestStatus.InProgress)
 				{

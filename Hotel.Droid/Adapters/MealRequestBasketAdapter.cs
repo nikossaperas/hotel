@@ -1,14 +1,17 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Android.Graphics;
+using Android.Runtime;
 using Android.Views;
 using AndroidX.Core.Content;
 using AndroidX.RecyclerView.Widget;
 using Framework.Models;
+using Hotel.Droid.Interfaces;
 using Hotel.Droid.ViewHolders;
 
 namespace Hotel.Droid.Adapters
 {
-	public class MealRequestBasketAdapter : RecyclerView.Adapter
+	public class MealRequestBasketAdapter : RecyclerView.Adapter, IHotelAdapter
 	{
 		private List<MealMenuItemFlatModel> orderItemModels;
 		private bool viewMode;
@@ -17,6 +20,15 @@ namespace Hotel.Droid.Adapters
 		{
 			this.orderItemModels = orderItemModels;
 			this.viewMode = viewMode;
+		}
+
+		public MealRequestBasketAdapter()
+		{
+		}
+
+		public MealRequestBasketAdapter(IntPtr javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
+		{
+
 		}
 
 		public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
@@ -57,7 +69,7 @@ namespace Hotel.Droid.Adapters
 					itemHolder.TextViewOrderItemPrice.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.TextViewOrderItemPrice.Context, Resource.Color.colorPrimaryLight)));
 				}
 
-				itemHolder.CreateSubscriptions();
+				itemHolder.BindSubscriptions();
 			}
 		}
 
@@ -78,6 +90,11 @@ namespace Hotel.Droid.Adapters
 			return Resource.Layout.holder_meal_request_order_item;
 		}
 
-		public override int ItemCount => orderItemModels.Count;
+		public override int ItemCount => this.orderItemModels == null ? 0 : this.orderItemModels.Count;
+
+		public void Destroy()
+		{
+			this.orderItemModels = null;
+		}
 	}
 }

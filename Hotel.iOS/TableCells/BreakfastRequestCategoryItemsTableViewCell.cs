@@ -1,0 +1,197 @@
+using System;
+using System.Threading.Tasks;
+using FFImageLoading;
+using Framework.Common;
+using Framework.Helpers;
+using Framework.Models;
+using Hotel.iOS.Helpers;
+using Hotel.iOS.Interfaces;
+using Microsoft.AppCenter.Crashes;
+using UIKit;
+using Xamarin.Essentials;
+using static Hotel.iOS.Helpers.NativeDisposer;
+
+namespace Hotel.iOS
+{
+    public partial class BreakfastRequestCategoryItemsTableViewCell : AbstractTableViewCell, ISpecialDisposable
+    {
+        private UITapGestureRecognizer FirstItemGestureRecognizer { get; set; }
+        private UITapGestureRecognizer SecondItemGestureRecognizer { get; set; }
+        private IOnClickListener ClickListener { get; set; }
+        private string FirstItemId { get; set; }
+        private string SecondItemId { get; set; }
+
+        public BreakfastRequestCategoryItemsTableViewCell(IntPtr handle) : base(handle)
+        {
+
+        }
+
+        public void MakeLayout()
+        {
+            //Making the Buttons round
+            this.FirstImageView.Layer.CornerRadius = this.FirstImageView.Frame.Size.Height / 2;
+            this.FirstImageView.Layer.MasksToBounds = false;
+            this.FirstImageView.ClipsToBounds = true;
+            this.SecondImageView.Layer.CornerRadius = this.SecondImageView.Frame.Size.Height / 2;
+            this.SecondImageView.Layer.MasksToBounds = false;
+            this.SecondImageView.ClipsToBounds = true;
+        }
+
+        public void UpdateContent(BreakfastMenuItemFlatModel firstCategoryItem, BreakfastMenuItemFlatModel secondCategoryItem)
+        {
+            this.FirstItemId = firstCategoryItem.Id;
+            this.FirstLabel.Text = firstCategoryItem.Title;
+            this.FirstLabel.TextColor = firstCategoryItem.IsAvailable ? UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(27f, 49f, 71f)) : UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(190f, 204f, 219f));
+            SetImageOne(firstCategoryItem.Image, firstCategoryItem.Id, firstCategoryItem.IsAvailable);
+
+            this.SecondItemId = secondCategoryItem.Id;
+            this.SecondLabel.Text = secondCategoryItem.Title;
+            this.SecondLabel.TextColor = secondCategoryItem.IsAvailable ? UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(27f, 49f, 71f)) : UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(190f, 204f, 219f)); ;
+            SetImageTwo(secondCategoryItem.Image, secondCategoryItem.Id, secondCategoryItem.IsAvailable);
+        }
+
+        private void SetImageOne(string imageName, string id, bool isAvailable)
+        {
+            int widthPixelsSize = UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageWidth());
+            int heightPixelsSize = UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageHeight());
+
+            Task.Run(async () =>
+            {
+                try
+                {
+                    if (string.IsNullOrEmpty(imageName))
+                        return;
+
+                    FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
+                     .LoadUrl(Urls.GetBreakfastImageUrl(imageName, widthPixelsSize, heightPixelsSize))
+                     .DownSample(widthPixelsSize, heightPixelsSize)
+                     .Retry(Constants.ImageRetryAttempts);
+
+                    UIImage uiImageOne = await getImageTask.AsUIImageAsync();
+
+                    if (this.FirstItemId != id)
+                        return;
+
+                    if (!isAvailable)
+                        uiImageOne = uiImageOne.Grayscale();
+
+                    MainThread.BeginInvokeOnMainThread(() =>
+                    {
+                        if (!this.FirstImageView.IsDisposedOrNull())
+                        {
+                            this.FirstImageView.Image = uiImageOne;
+                            this.FirstImageView.ContentMode = UIViewContentMode.ScaleAspectFill;
+                        }
+                    });
+                }
+                catch (Exception ex)
+                {
+                    Crashes.TrackError(ex);
+                }
+            });
+        }
+
+        private void SetImageTwo(string imageName, string id, bool isAvailable)
+        {
+            int widthPixelsSize = UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageWidth());
+            int heightPixelsSize = UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageHeight());
+
+            Task.Run(async () =>
+            {
+                try
+                {
+                    if (string.IsNullOrEmpty(imageName))
+                        return;
+
+                    FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
+                         .LoadUrl(Urls.GetBreakfastImageUrl(imageName, widthPixelsSize, heightPixelsSize))
+                         .DownSample(widthPixelsSize, heightPixelsSize)
+                         .Retry(Constants.ImageRetryAttempts);
+
+                    UIImage uiImageTwo = await getImageTask.AsUIImageAsync();
+
+                    if (!isAvailable)
+                        uiImageTwo = uiImageTwo.Grayscale();
+
+                    if (this.SecondItemId != id)
+                        return;
+
+                    MainThread.BeginInvokeOnMainThread(() =>
+                    {
+                        if (!this.SecondImageView.IsDisposedOrNull())
+                        {
+                            this.SecondImageView.Image = uiImageTwo;
+                            this.SecondImageView.ContentMode = UIViewContentMode.ScaleAspectFill;
+                        }
+                    });
+                }
+                catch (Exception ex)
+                {
+                    Crashes.TrackError(ex);
+                }
+            });
+        }
+
+        public void SetClickListener(IOnClickListener clickListener)
+        {
+            this.ClickListener = this.ClickListener ?? clickListener;
+        }
+
+        public override void BindSubscriptions()
+        {
+            this.FirstItemGestureRecognizer = new UITapGestureRecognizer(() =>
+            {
+                this.ClickListener?.OnClick(this.FirstItemId);
+            });
+            this.FirstStackView.AddGestureRecognizer(this.FirstItemGestureRecognizer);
+
+
+            this.SecondItemGestureRecognizer = new UITapGestureRecognizer(() =>
+            {
+                this.ClickListener?.OnClick(this.SecondItemId);
+            });
+            this.SecondStackView.AddGestureRecognizer(this.SecondItemGestureRecognizer);
+
+            base.BindSubscriptions();
+        }
+
+        public override void DisposeSubscriptions()
+        {
+            if (this.FirstItemGestureRecognizer != null)
+                this.FirstStackView?.RemoveGestureRecognizer(this.FirstItemGestureRecognizer);
+
+            if (this.SecondItemGestureRecognizer != null)
+                this.SecondStackView?.RemoveGestureRecognizer(this.SecondItemGestureRecognizer);
+
+            this.FirstImageView.Image = null;
+            this.SecondImageView.Image = null;
+
+            //ImageService.Instance.CancelWorkForView(this.FirstImageView);
+            //ImageService.Instance.CancelWorkForView(this.SecondImageView);
+
+            this.ClickListener = null;
+            base.DisposeSubscriptions();
+        }
+
+        public void SpecialDispose()
+        {
+            FirstLabel?.Dispose();
+            FirstLabel = null;
+
+            FirstImageView?.Dispose();
+            FirstImageView = null;
+
+            FirstStackView?.Dispose();
+            FirstStackView = null;
+
+            SecondLabel?.Dispose();
+            SecondLabel = null;
+
+            SecondImageView?.Dispose();
+            SecondImageView = null;
+
+            SecondStackView?.Dispose();
+            SecondStackView = null;
+        }
+    }
+}

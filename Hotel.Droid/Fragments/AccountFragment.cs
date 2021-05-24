@@ -132,7 +132,7 @@ namespace Hotel.Droid.Fragments
 		{
 			//Get the Requested Services Fragment and update!
 			if((this.viewPager.Adapter as CustomPagerAdapter)?.GetRegisteredFragment((int)AccountPages.RequestedServices) is RequestedServicesFragment requestedServicesFragment)
-				requestedServicesFragment.SetPage();
+				requestedServicesFragment.InitFlow();
 		}
 
 		private void HandlePagerScroll()
@@ -149,8 +149,6 @@ namespace Hotel.Droid.Fragments
 				this.verifyReservationButton.Selected = false;
 			}
 		}
-
-
 
 		public override void OnResume()
 		{

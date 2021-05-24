@@ -106,9 +106,9 @@ namespace Framework.Common
 			RequestedService = 0,
 			Event = 1,
 			Weather = -99,
-			RequestedServiceStatusUpdate = -1
-			//Welcome = -2,
-			//Goodbye = -3,
+			RequestedServiceStatusUpdate = -1,
+			Welcome = -2,
+			Goodbye = -3,
 			//Evaluation = -4,
 		}
 
@@ -124,7 +124,6 @@ namespace Framework.Common
 			ChargeTheRoom,
             CreditCard
 		}
-
 
 		public enum ThingsToDo
 		{
@@ -153,7 +152,7 @@ namespace Framework.Common
 		public enum RoomServices
 		{
 			DoNotDisturb,
-			BreakfastInBed,
+			Breakfast,
 			WineConctailRequest,
 			ACOnDemand,
 			Amenities,
@@ -189,6 +188,15 @@ namespace Framework.Common
 			PickUp = 0,
 			Destination = 1,
 			RequestTransfer = 2
+		}
+
+		public enum CacheItem
+		{
+			RoomsModel,
+			BreakfastMenu,
+			Events,
+			InformationItems,
+			HotelConfiguration
 		}
 	}
 }

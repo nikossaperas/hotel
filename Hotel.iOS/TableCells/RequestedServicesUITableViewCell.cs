@@ -224,7 +224,7 @@ namespace Hotel.iOS
                        
                         break;
                     }
-                case BreakfastInBedRequest breakfastInBedRequest:
+                case BreakfastRequest breakfastInBedRequest:
                     {
                         this.RequestedServiceItemButton.SetImage(UIImage.FromBundle("BreakfastInBed"), forState: UIControlState.Normal);
                         this.RequestedServiceItemButton.TintColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB((float)27.0, (float)49.0, (float)71.0));
@@ -232,10 +232,9 @@ namespace Hotel.iOS
                         this.RequestedServiceItemTotalLabel.Hidden = false;
                         this.RequestedServiceItemTotalLabel.Hidden = true;
                         this.RequestedServiceItemInProgressButton.Hidden = true;
-                        this.RequestedServiceItemTypeTitleUILabel.Text = "Breakfast In Bed Request";
+                        this.RequestedServiceItemTypeTitleUILabel.Text = "Breakfast Request";
                         this.RequestedServiceItemStatusUILabel.Text = "Status: " + breakfastInBedRequest.Status.GetDisplayText();
-                        this.RequestedServiceItemRequestedOnUILAbel.Text = "Requested on: " + Helpers.iOSUtils.GetDateFromUnixTimeMilliseconds(breakfastInBedRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
-                        this.RequestedServiceItemDataUILabel.Text = breakfastInBedRequest.ActionData;
+                        this.RequestedServiceItemRequestedOnUILAbel.Text = "Requested on: " + Helpers.iOSUtils.GetDateFromUnixTimeMilliseconds(breakfastInBedRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");                        
                         
                         break;
                     }

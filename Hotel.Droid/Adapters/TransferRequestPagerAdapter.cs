@@ -167,6 +167,7 @@ namespace Hotel.Droid.Adapters
 					}
 			}
 		}
+		
 		public void EnableButton(int mode)
 		{
 			switch (mode)
@@ -229,6 +230,7 @@ namespace Hotel.Droid.Adapters
 					}
 			}
 		}
+
 		public void EnableProgressBar(int mode)
 		{
 			switch (mode)

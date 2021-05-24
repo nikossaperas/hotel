@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/breakfast_request_category_items_constraintlayout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/colorBackground">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/breakfast_request_category_items_guideline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.5"/>
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/breakfast_request_category_item_one_cardview"
+        android:layout_width="132dp"
+        android:layout_height="132dp"
+        app:cardElevation="0dp"
+        app:cardCornerRadius="66dp"
+        app:cardBackgroundColor="@color/colorBackground"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/breakfast_request_category_items_guideline">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/breakfast_request_category_item_one_imageview"
+            android:layout_width="132dp"
+            android:layout_height="132dp"
+            android:scaleType="centerCrop"/>
+
+    </androidx.cardview.widget.CardView>
+
+    <TextView
+        android:id="@+id/breakfast_request_category_item_one_textview"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="0dp"
+        style="@style/AppTheme.Text"
+        android:textAlignment="center"
+        android:gravity="center_horizontal"
+        android:textColor="@color/colorPrimaryDark"
+        android:fontFamily="@font/laila"
+        app:layout_constraintTop_toBottomOf="@+id/breakfast_request_category_item_one_cardview"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/breakfast_request_category_items_guideline"/>
+
+
+      <androidx.cardview.widget.CardView
+        android:id="@+id/breakfast_request_category_item_two_cardview"
+        android:layout_width="132dp"
+        android:layout_height="132dp"
+        app:cardElevation="0dp"
+        app:cardCornerRadius="66dp"
+        app:cardBackgroundColor="@color/colorBackground"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/breakfast_request_category_items_guideline"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/breakfast_request_category_item_two_imageview"
+            android:layout_width="132dp"
+            android:layout_height="132dp"
+            android:scaleType="centerCrop"/>
+
+    </androidx.cardview.widget.CardView>
+
+    <TextView
+        android:id="@+id/breakfast_request_category_item_two_textview"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="0dp"
+        style="@style/AppTheme.Text"
+        android:textAlignment="center"
+        android:gravity="center_horizontal"
+        android:textColor="@color/colorPrimaryDark"
+        android:fontFamily="@font/laila"
+        app:layout_constraintTop_toBottomOf="@+id/breakfast_request_category_item_two_cardview"
+        app:layout_constraintStart_toEndOf="@+id/breakfast_request_category_items_guideline"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

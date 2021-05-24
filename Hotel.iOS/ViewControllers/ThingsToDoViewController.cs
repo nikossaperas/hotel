@@ -4,18 +4,19 @@ using UIKit;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reactive.Linq;
-using System.Reactive.Concurrency;
-using System.Threading;
 using Hotel.iOS.Interfaces;
 using Framework.Common;
+using Microsoft.AppCenter.Analytics;
+using FFImageLoading;
+using System.Threading.Tasks;
 
 namespace Hotel.iOS
 {
     public partial class ThingsToDoViewController : AbstractViewController, IDisposableViewController
-    {
-        private IDisposable _moveToNextViewControllerClickObservable;       
+    {    
         private UIButton MoveNextUIButton;
         private UIPageViewController PageViewController;
+        private Dictionary<int,UIViewController> ThingsToDoItemsViewControllers { get; set; }
 
         public ThingsToDoViewController(IntPtr handle) : base(handle)
         {
@@ -36,6 +37,19 @@ namespace Hotel.iOS
             BindSubscriptions();
         }
 
+        public override void ViewWillDisappear(bool animated)
+        {
+            DisposeSubscriptions();
+
+            if (this.IsMovingFromParentViewController)
+            {
+                this.ThingsToDoItemsViewControllers?.Clear();
+                this.View.DisposeEx();
+            }
+
+            base.ViewWillDisappear(animated);
+        }
+
         private void Initialize()
         {
             this.PageViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController("PageViewController") as UIPageViewController;
@@ -49,7 +63,29 @@ namespace Hotel.iOS
             AddChildViewController(this.PageViewController);
             View.AddSubview(this.PageViewController.View);
             this.PageViewController.DidMoveToParentViewController(this);
+        }
 
+        public override void Activated()
+        {
+            BindSubscriptions();
+        }
+
+        public override void DeActivated()
+        {
+            DisposeSubscriptions();
+        }
+
+        public override void BindSubscriptions()
+        {
+            CreateMoveNextUIButton();
+            this.MoveNextUIButton.TouchUpInside += MoveNextUIButton_TouchUpInside;
+            this.PageViewController.DidFinishAnimating += PageViewController_DidFinishAnimating;
+
+            base.BindSubscriptions();
+        }
+
+        private void CreateMoveNextUIButton()
+        {
             this.MoveNextUIButton = new UIButton()
             {
                 Frame = new CoreGraphics.CGRect(0, 0, 44, 44)
@@ -73,39 +109,9 @@ namespace Hotel.iOS
             View.BringSubviewToFront(this.MoveNextUIButton);
         }
 
-        public override void Activated()
+        private void MoveNextUIButton_TouchUpInside(object sender, EventArgs e)
         {
-            BindSubscriptions();
-        }
-
-        public override void DeActivated()
-        {
-            DisposeSubscriptions();
-        }
-
-        public override void ViewDidDisappear(bool animated)
-        {
-            base.ViewDidDisappear(animated);
-            DisposeSubscriptions();
-        }
-
-        public override void BindSubscriptions()
-        {            
-            this._moveToNextViewControllerClickObservable = Observable.FromEventPattern(
-                    handler => this.MoveNextUIButton.TouchUpInside += handler,
-                    handler => this.MoveNextUIButton.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-                .SelectMany(x => x.Take(1))
-                .SubscribeOn(TaskPoolScheduler.Default)
-                .ObserveOn(SynchronizationContext.Current)
-                .Subscribe(onNext: (obj) =>
-                {
-                    MoveToNextViewController();
-                });
-
-            this.PageViewController.DidFinishAnimating += PageViewController_DidFinishAnimating;
-
-            base.BindSubscriptions();
+            MoveToNextViewController();
         }
 
         private void PageViewController_DidFinishAnimating(object sender, UIPageViewFinishedAnimationEventArgs e)
@@ -164,19 +170,34 @@ namespace Hotel.iOS
 
         public override void DisposeSubscriptions()
         {
-            _moveToNextViewControllerClickObservable?.Dispose();
-            _moveToNextViewControllerClickObservable = null;
-
+            this.MoveNextUIButton.TouchUpInside -= MoveNextUIButton_TouchUpInside;
             this.PageViewController.DidFinishAnimating -= PageViewController_DidFinishAnimating;
+
+            this.MoveNextUIButton?.RemoveFromSuperview();
+            this.MoveNextUIButton?.Dispose();
 
             base.DisposeSubscriptions();
         }
 
         public UIViewController ViewControllerAtIndex(int index)
         {
-            var thingsToDoItemViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController("ThingsToDoItemViewController") as ThingsToDoItemViewController;
-            thingsToDoItemViewController.ThingsToDoItem = Enum.GetValues(typeof(Enums.ThingsToDo)).Cast<Enums.ThingsToDo>().ToList().ElementAt(index);
-            return thingsToDoItemViewController;
+            if (this.ThingsToDoItemsViewControllers == null)
+                this.ThingsToDoItemsViewControllers = new Dictionary<int, UIViewController>();
+
+            UIViewController viewControllerForIndex;
+            if(this.ThingsToDoItemsViewControllers.TryGetValue(index,out viewControllerForIndex))
+            {
+                return viewControllerForIndex;
+            }
+            else
+            {
+                var thingsToDoItemViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController("ThingsToDoItemViewController") as ThingsToDoItemViewController;
+                thingsToDoItemViewController.ThingsToDoItem = Enum.GetValues(typeof(Enums.ThingsToDo)).Cast<Enums.ThingsToDo>().ToList().ElementAt(index);
+
+                this.ThingsToDoItemsViewControllers.TryAdd(index,thingsToDoItemViewController);
+
+                return thingsToDoItemViewController;
+            }
         }
 
         private class PageViewControllerDataSource : UIPageViewControllerDataSource
@@ -228,6 +249,12 @@ namespace Hotel.iOS
                     return null;
                 }
             }
-        }       
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            //Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(ThingsToDoViewController));
+            base.Dispose(disposing);
+        }
     }
 }

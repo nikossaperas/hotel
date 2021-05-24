@@ -3,7 +3,6 @@ using Hotel.iOS.CustomViews;
 using Hotel.iOS.Helpers;
 using System;
 using System.Drawing;
-using System.Linq;
 using UIKit;
 using Hotel.iOS.Interfaces;
 using Framework.Common;
@@ -81,7 +80,6 @@ namespace Hotel.iOS
 
                return GetCellCount(this.ThingsToDoItem);
             }
-
 
             private int GetCellCount(Enums.ThingsToDo thingsToDoItem)
             {

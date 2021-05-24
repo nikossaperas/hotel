@@ -7,6 +7,7 @@ namespace Api.Interfaces
 	{
 		Task<bool> SendEventNotification(string message, string id, string tag);
 		Task<bool> SendWeatherNotification(string message, string data, string tag);
+		Task<bool> SendWelcomeNotification(string message,string tag);
 		Task<bool> SendNewServiceRequestNotification(string message,string tag);
 		Task<bool> SendStatusUpdateServiceRequestNotification(string message, string data, string tag);
 	}

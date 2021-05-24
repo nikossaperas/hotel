@@ -3,14 +3,14 @@
   <string name="navigation_drawer_open">Open navigation drawer</string>
   <string name="navigation_drawer_close">Close navigation drawer</string>
   <string name="action_settings">Settings</string>
-  <string name="no_gps_message">Please enable your GPS and submit again</string>
+  <string name="no_gps_message">Please enable your GPS</string>
   <string name="no_gps_permission_message">Please enable location permission to help us verify your identity</string>
   <string name="general_thank_you_message">Thank you!</string>
   <string name="general_error_message">An error occurred</string>
   <string name="verify_reservation_form_hint">Reservation code</string>
   <string name="verify_reservation_form_error">Reservation code is required</string>
   <string name="verify_reservation_explenatorytext">If you have made a reservation please fill in your reservation code, or scan the QR code provided to you.\nThis is a required process if you want to use our services.</string>
-  <string name="verify_reservation_already_verified">You have verified your reservation for room number {0}.You can now use our services.</string>
+  <string name="verify_reservation_already_verified">You have verified your reservation for room number {0}.You can now use our services until {1}.</string>
   <string name="verify_partners_explenatorytext">Dear partner, use the buttons below to navigate to the administration menu</string>
   <string name="no_internet_error">No network connection</string>
   <string name="general_error">A error occurred please try again later</string>
@@ -272,6 +272,9 @@
   <string name="MealRequestsMonitor">
     Meal Requests Monitor
   </string>
+    <string name="BreakfastRequestsMonitor">
+    Breakfast Requests Monitor
+  </string>
   <string name="Event">
     Event
   </string>
@@ -405,4 +408,11 @@
   <string name="WillBeNotifiedForYourKeepRequest">will notify you about your request.</string>
   <string name="PaymentMethod">Payment Method</string>
   <string name="EnablePushNotifications">Please Enable notifications for {0} application to be notified for the response of your request.</string>
+  <string name="BreakfastRequest">Breakfast Request</string>
+  <string name="BreakfastRequestGettingMenu">Getting today\'s breakfast menu</string>
+  <string name="BreakfastRequestMenuUpdated">Breakfast menu has just been updated!</string>
+  <string name="AddToMyBreakfast">ADD TO MY BREAKFAST</string>
+  <string name="RemoveFromMyBreakfast">REMOVE FROM MY BREAKFAST</string>
+  <string name="CategoryItemNotAvailiable">This menu item is not available at the moment</string>
+  <string name="BreakfastSubmitReviewBasket">The breakfast menu has been updated - please review your basket</string>
 </resources>

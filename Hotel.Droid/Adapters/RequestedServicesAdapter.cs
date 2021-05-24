@@ -32,12 +32,12 @@ namespace Hotel.Droid.Adapters
 		{
 		}
 
-		public void SetRequestedServiceItemItemClickListener(RequestedServiceItemClickListener clickListener)
+		public void SetItemClickListener(RequestedServiceItemClickListener clickListener)
 		{
 			this.requestedServiceItemClickListener = clickListener;
 		}
 
-		public override int ItemCount => this.requestedServices.Count;
+		public override int ItemCount => this.requestedServices == null ? 0 : this.requestedServices.Count;
 
 		public void SetModel(List<IRequestModel> services)
 		{
@@ -185,12 +185,11 @@ namespace Hotel.Droid.Adapters
 						itemHolder.ButtonInProgress.Visibility = ViewStates.Gone;
 						break;
 					}
-				case BreakfastInBedRequest breakfastInBedRequest:
+				case BreakfastRequest breakfastInBedRequest:
 					{
-						itemHolder.TextViewTitle.Text = "Breakfast In Bed Request";
+						itemHolder.TextViewTitle.Text = "Breakfast Request";
 						itemHolder.TextViewStatus.Text = "Status: " + breakfastInBedRequest.Status.GetDisplayText();
 						itemHolder.TextViewRequestedOn.Text = "Requested on: " + DroidUtils.GetDateFromUnixTimeMilliseconds(breakfastInBedRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
-						itemHolder.TextViewData.Text = breakfastInBedRequest.ActionData;
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
 						itemHolder.TextViewTotal.Text = string.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.breakfastinbedrequest);

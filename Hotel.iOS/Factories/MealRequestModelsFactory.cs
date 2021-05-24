@@ -81,9 +81,9 @@ namespace Hotel.iOS.Factories
 			return haspMapModel;
 		}
 
-		public static MealRequest FromSnapshot(DataSnapshot snapShot)
+		public static MealRequest FromFirebaseObject(DataSnapshot snapShot)
 		{
-			//Multiple Transfer Requests snapshot (parsing the first one only)
+			//Multiple Meal Requests snapshot (parsing the first one only)
 			if (snapShot.Key == "MealRequests")
 			{
 				var childrenDictionary = snapShot.ValueInExportFormat as NSDictionary;
@@ -178,7 +178,7 @@ namespace Hotel.iOS.Factories
 
 				return mealRequestModel;
 			}
-			//Single Transfer Request snapshot
+			//Single Meal Request snapshot
 			else
 			{
 				var childrenDictionary = snapShot.ValueInExportFormat as NSDictionary;
@@ -237,7 +237,7 @@ namespace Hotel.iOS.Factories
 			}
 		}
 
-		public static List<MealRequest> FromSnapshots(DataSnapshot snapShot)
+		public static List<MealRequest> FromFirebaseObjects(DataSnapshot snapShot)
 		{
 			List<MealRequest> mealRequestModels = new List<MealRequest>();
 
