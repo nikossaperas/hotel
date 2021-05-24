@@ -15,6 +15,7 @@ using Framework.Helpers;
 using Framework.Models;
 using Hotel.Droid.Adapters;
 using Hotel.Droid.Helpers;
+using Hotel.Droid.Interfaces;
 using Hotel.Droid.Services;
 using Xamarin.Essentials;
 
@@ -86,6 +87,8 @@ namespace Hotel.Droid.Activities
 				var itemDecoration = new MarginItemDecoration(recyclerItemSpace);
 				this.InfosItemsRecycler.AddItemDecoration(itemDecoration);
 			}
+
+			this.InfosItemsRecycler.SaveEnabled = true;
 
 			this.InfosItemsRecycler.ClearOnScrollListeners();
 			this.InfosItemsRecycler.AddOnScrollListener(new InfosItemsScrollListener());
@@ -159,9 +162,7 @@ namespace Hotel.Droid.Activities
 		private void DisposeSubscriptions()
 		{
 			this.getInfosByTypeTask?.Cancel(true);
-
-			this.InfosItemsRecycler?.GetAdapter()?.Dispose();
-			this.InfosItemsRecycler?.SetAdapter(null);
+			this.getInfosByTypeTask = null;
 
 			this.InfosItemsRecycler?.ClearOnScrollListeners();
 		}
@@ -170,6 +171,14 @@ namespace Hotel.Droid.Activities
 		{
 			DisposeSubscriptions();
 			base.OnStop();
+		}
+
+		protected override void OnDestroy()
+		{
+			(this.InfosItemsRecycler?.GetAdapter() as IHotelAdapter)?.Destroy();
+			this.InfosItemsRecycler?.GetAdapter()?.Dispose();
+			this.InfosItemsRecycler?.SetAdapter(null);
+			base.OnDestroy();
 		}
 
 		private class GetInfosByTypeTask : AsyncTask

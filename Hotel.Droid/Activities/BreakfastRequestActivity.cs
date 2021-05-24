@@ -23,7 +23,7 @@ using Framework.Helpers;
 namespace Hotel.Droid.Activities
 {
 	[Activity(WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
-	public class BreakfastRequestActivity : AbstractActivity, IBreakfastActivity
+	public class BreakfastRequestActivity : AbstractActivity, IBreakfastHandler
 	{
 		private RecyclerView breakfastRequestCategoriesRecycler;
 		private TextView txtMessage;
@@ -35,7 +35,6 @@ namespace Hotel.Droid.Activities
 		private GetBreakfastMenuTask getMenuTask;
 		private ConstraintLayout goToBasketButtonWrapper;
 		private TextView goToBasketBadgeTextView;
-		private MarginItemDecoration itemDecoration;
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -80,27 +79,36 @@ namespace Hotel.Droid.Activities
 				this.goToBasketBadgeTextView == null)
 				return;
 
-			if (this.itemDecoration != null)
-				this.breakfastRequestCategoriesRecycler.RemoveItemDecoration(this.itemDecoration);
-
-			this.itemDecoration = new MarginItemDecoration((int)Resources.GetDimension(Resource.Dimension.recycler_items_space));
-			this.breakfastRequestCategoriesRecycler.AddItemDecoration(itemDecoration);
+			if (this.breakfastRequestCategoriesRecycler.ItemDecorationCount == 0)
+			{
+				MarginItemDecoration itemDecoration = new MarginItemDecoration((int)Resources.GetDimension(Resource.Dimension.recycler_items_space));
+				this.breakfastRequestCategoriesRecycler.AddItemDecoration(itemDecoration);
+			}
 
 			if (this.breakfastRequestCategoriesRecycler.GetLayoutManager() == null)
-			{
 				this.breakfastRequestCategoriesRecycler.SetLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.Vertical, false));
-			}
+
 			this.breakfastRequestCategoriesRecycler.SaveEnabled = true;
 
 			//Check the Breakfast Basket if there is a menu withinit
-			//if yes create an adapter from this menu
 			List<BreakfastMenuItemFlatModel> basketBreakfastMenu = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu();
 			if (basketBreakfastMenu != null)
 			{
 				List<BreakfastMenuItemFlatModel> clonedBreakfastMenuCategories = basketBreakfastMenu.Where(i => i.IsCategory).Select(i => i.GetCopy()).ToList();
 
-				this.breakfastRequestCategoriesRecycler.SetAdapter(new BreakfastRequestCategoriesAdapter(clonedBreakfastMenuCategories, ServicesProvider.BreakfastRequestBasket.GetBreakfastMenuVersion(), new BreakfastRequestCategoryClickListener(this)));
-				this.breakfastRequestCategoriesRecycler.SmoothScrollToPosition(0);
+				if (this.breakfastRequestCategoriesRecycler.GetAdapter() == null)
+				{
+					this.breakfastRequestCategoriesRecycler.SetAdapter(new BreakfastRequestCategoriesAdapter(clonedBreakfastMenuCategories, ServicesProvider.BreakfastRequestBasket.GetBreakfastMenuVersion()));
+					(this.breakfastRequestCategoriesRecycler.GetAdapter() as BreakfastRequestCategoriesAdapter)?.SetItemClickListener(new BreakfastRequestCategoryClickListener(this));
+					this.breakfastRequestCategoriesRecycler.SmoothScrollToPosition(0);
+				}
+				else
+				{
+					(this.breakfastRequestCategoriesRecycler.GetAdapter() as BreakfastRequestCategoriesAdapter)?.SetModel(clonedBreakfastMenuCategories, ServicesProvider.BreakfastRequestBasket.GetBreakfastMenuVersion());
+					(this.breakfastRequestCategoriesRecycler.GetAdapter() as BreakfastRequestCategoriesAdapter)?.SetItemClickListener(new BreakfastRequestCategoryClickListener(this));
+					this.breakfastRequestCategoriesRecycler.GetAdapter().NotifyDataSetChanged();
+				}
+
 				this.breakfastRequestCategoriesRecycler.Tag = string.Empty;
 
 				//Hide the loader
@@ -108,9 +116,11 @@ namespace Hotel.Droid.Activities
 				//Hide the message                        
 				this.txtMessage.Visibility = ViewStates.Gone;
 			}
-			else if (basketBreakfastMenu == null || this.breakfastRequestCategoriesRecycler.GetAdapter() == null)
+			else
 			{
-				this.breakfastRequestCategoriesRecycler.SetAdapter(new BreakfastRequestCategoriesAdapter(new List<BreakfastMenuItemFlatModel>() { }, "InitNoVersion", new BreakfastRequestCategoryClickListener(this)));
+				this.breakfastRequestCategoriesRecycler.SetAdapter(new BreakfastRequestCategoriesAdapter(new List<BreakfastMenuItemFlatModel>() { }, "InitNoVersion"));
+				(this.breakfastRequestCategoriesRecycler.GetAdapter() as BreakfastRequestCategoriesAdapter)?.SetItemClickListener(new BreakfastRequestCategoryClickListener(this));
+
 				this.breakfastRequestCategoriesRecycler.SmoothScrollToPosition(0);
 				this.breakfastRequestCategoriesRecycler.Tag = string.Empty;
 
@@ -158,7 +168,7 @@ namespace Hotel.Droid.Activities
 
 		private void GoToBasketButton_Click(object sender, EventArgs e)
 		{
-			if(this.goToBasketClickRegulator.GetAndSet(nameof(GoToBasketButton_Click)))
+			if (this.goToBasketClickRegulator.GetAndSet(nameof(GoToBasketButton_Click)))
 				return;
 
 			Intent breakfastRequestItemDetailsActivity = new Intent(this, typeof(BreakfastRequestBasketActivity));
@@ -196,7 +206,7 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
-		public void HandleBreakfstMenuModel(BreakfastMenu menu, string message)
+		public void HandleBreakfastMenuModel(BreakfastMenu menu, string message)
 		{
 			if (!UIHelper.IsActivityVisible(this))
 				return;
@@ -232,7 +242,8 @@ namespace Hotel.Droid.Activities
 
 			if (!(this.breakfastRequestCategoriesRecycler.GetAdapter() is BreakfastRequestCategoriesAdapter existingAdapter))
 			{
-				this.breakfastRequestCategoriesRecycler.SetAdapter(new BreakfastRequestCategoriesAdapter(menuFlatModel, menu.Version, new BreakfastRequestCategoryClickListener(this)));
+				this.breakfastRequestCategoriesRecycler.SetAdapter(new BreakfastRequestCategoriesAdapter(menuFlatModel, menu.Version));
+				(this.breakfastRequestCategoriesRecycler.GetAdapter() as BreakfastRequestCategoriesAdapter).SetItemClickListener(new BreakfastRequestCategoryClickListener(this));
 			}
 			else
 			{
@@ -249,16 +260,13 @@ namespace Hotel.Droid.Activities
 		{
 			if (firebaseBreakfastVersionChildEventListener != null)
 				firebaseBreakfastVersionQuery?.RemoveEventListener(firebaseBreakfastVersionChildEventListener);
-			
+
 			firebaseBreakfastVersionChildEventListener = null;
 			firebaseBreakfastVersionQuery = null;
 
 			this.goToBasketClickRegulator?.Dispose();
 			this.goToBasketClickRegulator = null;
 			this.goToBasketButton.Click -= GoToBasketButton_Click;
-
-			this.breakfastRequestCategoriesRecycler?.GetAdapter()?.Dispose();
-			this.breakfastRequestCategoriesRecycler?.SetAdapter(null);
 
 			this.getMenuTask?.Cancel(true);
 			this.getMenuTask = null;
@@ -268,6 +276,15 @@ namespace Hotel.Droid.Activities
 		{
 			DisposeSubscriptions();
 			base.OnStop();
+		}
+
+		protected override void OnDestroy()
+		{
+			(this.breakfastRequestCategoriesRecycler?.GetAdapter() as IHotelAdapter)?.Destroy();
+			this.breakfastRequestCategoriesRecycler?.GetAdapter()?.Dispose();
+			this.breakfastRequestCategoriesRecycler.SetAdapter(null);
+
+			base.OnDestroy();
 		}
 
 		protected override void OnResume()

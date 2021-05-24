@@ -9,7 +9,7 @@ using Hotel.Droid.Fragments;
 
 namespace Hotel.Droid.Listeners
 {
-		public class MealRequestMonitorItemClickListener
+	public class MealRequestMonitorItemClickListener
 	{
 		private WeakReference<RecyclerView> mealRequestMonitorRecycler;
 		private WeakReference<MealRequestMonitorRequestsFragment> mealRequestMonitorFragment;

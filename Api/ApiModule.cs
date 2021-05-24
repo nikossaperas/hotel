@@ -54,14 +54,14 @@ namespace Api
 			builder.RegisterType<EventsService>().As<IEventsService>().InstancePerDependency();
 			builder.RegisterType<AzureNotificationsService>().As<IAzureNotificationsService>().InstancePerDependency();
 			builder.RegisterType<WeatherService>().As<IWeatherService>().InstancePerDependency();
+			builder.RegisterType<WelcomeNotificationService>().As<IWelcomeNotificationService>().InstancePerDependency();
 			builder.RegisterType<PollyService>().As<IPollyService>().InstancePerDependency();
 			builder.RegisterType<HttpRequestService>().As<IHttpRequestService>().InstancePerDependency();
 			builder.RegisterType<FirebaseRestClientService>().As<IFirebaseRestClientService>().InstancePerDependency();
 			builder.RegisterType<MailerService>().As<IMailerService>().InstancePerDependency();
-			builder.RegisterType<NotificationsService>().As<INotificationsService>().InstancePerDependency();
+			builder.RegisterType<NotificationsPersistenceService>().As<INotificationsPersistenceService>().InstancePerDependency();
 			builder.RegisterType<HotelServicesConfiguration>().As<IHotelServicesConfiguration>().InstancePerDependency();
-			//builder.RegisterType<ProtelPMSServiceService>().As<IPMSService>().InstancePerDependency();
-			builder.RegisterType<MockPMSService>().As<IPMSService>().InstancePerDependency();
+			builder.RegisterType<ProtelPMSServiceService>().As<IPMSService>().InstancePerDependency();			
 		
 			builder.RegisterType<BookService>().As<IBookService>().InstancePerLifetimeScope();
 			builder.RegisterType<ImageService>().As<IImageService>().InstancePerLifetimeScope();

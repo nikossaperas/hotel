@@ -13,20 +13,20 @@ using Android.Graphics;
 using AndroidX.Core.Content;
 using Xamarin.Essentials;
 using Hotel.Droid.Helpers;
+using Hotel.Droid.Interfaces;
 
 namespace Hotel.Droid.Adapters
 {
-	public class BreakfastRequestCategoryItemsAdapter : RecyclerView.Adapter
+	public class BreakfastRequestCategoryItemsAdapter : RecyclerView.Adapter, IHotelAdapter
 	{
 		private List<BreakfastMenuItemFlatModel> BreakfastCategoryItemsModels;
 		private string MenuVersion;
 		private View.IOnClickListener ItemClickListener { get; set; }
 
-		public BreakfastRequestCategoryItemsAdapter(List<BreakfastMenuItemFlatModel> models, string menuVersion, View.IOnClickListener clickListener)
+		public BreakfastRequestCategoryItemsAdapter(List<BreakfastMenuItemFlatModel> models, string menuVersion)
 		{
 			this.BreakfastCategoryItemsModels = models;
-			this.MenuVersion = menuVersion;
-			this.ItemClickListener = clickListener;
+			this.MenuVersion = menuVersion;			
 		}
 
 		public BreakfastRequestCategoryItemsAdapter()
@@ -91,7 +91,7 @@ namespace Hotel.Droid.Adapters
 					SetImageTwo(itemHolder, modelTwoItem.Image, modelTwoItem.Id, modelTwoItem.IsAvailable);
 				}
 
-				itemHolder.SetClickListener(this.ItemClickListener);
+				itemHolder.SetItemClickListener(this.ItemClickListener);
 				itemHolder.BindSubscriptions();
 			}
 		}
@@ -199,9 +199,19 @@ namespace Hotel.Droid.Adapters
 			this.MenuVersion = menuVersion;
 		}
 
+		public void SetItemClickListener(View.IOnClickListener clickListener)
+		{
+			this.ItemClickListener = clickListener;
+		}
+
 		public string GetMenuVersion()
 		{
 			return this.MenuVersion;
+		}
+
+		public void Destroy()
+		{
+			this.ItemClickListener = null;
 		}
 	}
 }

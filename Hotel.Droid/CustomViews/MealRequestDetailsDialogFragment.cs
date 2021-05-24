@@ -10,7 +10,7 @@ using Hotel.Droid.Factories;
 
 namespace Hotel.Droid.CustomViews
 {
-	public class BasketDialogFragment : DialogFragment
+	public class MealRequestDetailsDialogFragment : DialogFragment
 	{
 		private MealRequest mealRequest;
 		private RecyclerView orderItemsRecycler;
@@ -19,25 +19,25 @@ namespace Hotel.Droid.CustomViews
 		private RadioButton haveOnRestaurantRadioButton;
 		private TextView mealRequestNotes;
 
-		public BasketDialogFragment(MealRequest model)
+		public MealRequestDetailsDialogFragment(MealRequest model)
 		{
 			this.mealRequest = model;
 		}
 
 		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
 		{
-			View view = inflater.Inflate(Resource.Layout.alert_dialog_basket, container, false);
+			View view = inflater.Inflate(Resource.Layout.alert_dialog_meal_request_basket, container, false);
 
 			return view;
 		}
 
 		private void Init()
 		{
-			this.orderItemsRecycler = this.View.FindViewById<RecyclerView>(Resource.Id.alert_dialog_basket_recyclerView);
-			this.orderTotalTextView = this.View.FindViewById<TextView>(Resource.Id.alert_dialog_basket_total_textview);
-			this.mealRequestNotes = this.View.FindViewById<TextView>(Resource.Id.alert_dialog_basket_notes_text_view);
-			this.haveOnRoomRadioButton = this.View.FindViewById<RadioButton>(Resource.Id.alert_dialog_basket_room_checkbox);
-			this.haveOnRestaurantRadioButton = this.View.FindViewById<RadioButton>(Resource.Id.alert_dialog_basket_restaurant_checkbox);
+			this.orderItemsRecycler = this.View.FindViewById<RecyclerView>(Resource.Id.alert_dialog_meal_request_basket_recyclerView);
+			this.orderTotalTextView = this.View.FindViewById<TextView>(Resource.Id.alert_dialog_meal_request_basket_total_textview);
+			this.mealRequestNotes = this.View.FindViewById<TextView>(Resource.Id.alert_dialog_meal_request_basket_notes_text_view);
+			this.haveOnRoomRadioButton = this.View.FindViewById<RadioButton>(Resource.Id.alert_dialog_meal_request_basket_room_checkbox);
+			this.haveOnRestaurantRadioButton = this.View.FindViewById<RadioButton>(Resource.Id.alert_dialog_meal_request_basket_restaurant_checkbox);
 
 			if (this.orderItemsRecycler == null || this.orderTotalTextView == null ||
 				this.mealRequestNotes == null || this.haveOnRoomRadioButton == null ||

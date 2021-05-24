@@ -9,13 +9,14 @@ using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
 using Hotel.Droid.Activities;
+using Hotel.Droid.Interfaces;
 using Hotel.Droid.Services;
 using Hotel.Droid.ViewHolders;
 using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.Droid.Adapters
 {
-	public class InfoItemsAdapter : RecyclerView.Adapter
+	public class InfoItemsAdapter : RecyclerView.Adapter, IHotelAdapter
 	{
 		private List<InformationItem> infos;
 		private InfoTypeActivity.InfoItemClickListener infoItemClickListener;
@@ -100,12 +101,11 @@ namespace Hotel.Droid.Adapters
 			base.OnViewRecycled(holder);
 		}
 
-		protected override void Dispose(bool disposing)
+		public void Destroy()
 		{
 			this.infos = null;
 			this.infoItemClickListener = null;
 			this.infoItemShareClickListener = null;
-			base.Dispose(disposing);
 		}
 	}
 }

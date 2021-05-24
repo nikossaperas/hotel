@@ -292,6 +292,9 @@ namespace Hotel.iOS
 
                 childReference.SetValue(MealRequestModelsFactory.ToMutableDictionary(this.MealRequest));
 
+                if (!UIHelpers.IsViewControllerVisible(this))
+                    return;
+
                 this.MealRequest.Key = childReference.Key;
 
                 HandleFirebaseMealRequestResponse();

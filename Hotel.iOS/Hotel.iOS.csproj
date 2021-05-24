@@ -409,8 +409,7 @@
     <Compile Include="Services\ServicesProvider.cs" />
     <Compile Include="Services\FileCache.cs" />
     <Compile Include="Interfaces\ICache.cs" />
-    <BundleResource Include="Resources\thank_you.json" />
-    <BundleResource Include="Resources\welcome.json" />
+    <BundleResource Include="Resources\welcome_notification.json" />
     <Compile Include="TableCells\BreakfastRequestCategoryItemsFooterTableViewCell.cs" />
     <Compile Include="TableCells\BreakfastRequestCategoryItemsFooterTableViewCell.designer.cs">
       <DependentUpon>BreakfastRequestCategoryItemsFooterTableViewCell.cs</DependentUpon>
@@ -427,6 +426,11 @@
     <Compile Include="ViewControllers\BreakfastRequestDetailsViewController.designer.cs">
       <DependentUpon>BreakfastRequestDetailsViewController.cs</DependentUpon>
     </Compile>
+    <Compile Include="ViewControllers\BasicNotificationViewController.cs" />
+    <Compile Include="ViewControllers\BasicNotificationViewController.designer.cs">
+      <DependentUpon>BasicNotificationViewController.cs</DependentUpon>
+    </Compile>
+    <BundleResource Include="Resources\goodbye_notification.json" />
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">

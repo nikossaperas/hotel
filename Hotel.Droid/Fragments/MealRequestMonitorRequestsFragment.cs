@@ -383,7 +383,7 @@ namespace Hotel.Droid.Fragments
 			if (modelItem != null)
 			{
 				this.mealRequestMonitorDialog?.Dismiss();
-				this.mealRequestMonitorDialog = new BasketDialogFragment(modelItem);
+				this.mealRequestMonitorDialog = new MealRequestDetailsDialogFragment(modelItem);
 				this.mealRequestMonitorDialog.Show(this.Activity.SupportFragmentManager, "basket_dialog");
 			}
 		}

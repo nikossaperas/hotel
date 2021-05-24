@@ -4,7 +4,7 @@ using Framework.Common;
 
 namespace Api.Interfaces
 {
-	public interface INotificationsService
+	public interface INotificationsPersistenceService
 	{
 		Task SaveNotification(DateTime sentDate,Enums.NotificationType type);
 

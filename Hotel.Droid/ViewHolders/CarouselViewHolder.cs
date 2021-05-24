@@ -1,19 +1,14 @@
 ﻿using System;
-using System.Reactive.Concurrency;
-using System.Reactive.Linq;
-using System.Threading;
 using Android.Runtime;
 using Android.Views;
 using FFImageLoading;
 using Microsoft.AppCenter.Crashes;
-using Framework.Common;
 using Hotel.Droid.Listeners;
 
 namespace Hotel.Droid.ViewHolders
 {
 	public class CarouselViewHolder : CommonViewHolder
-    {
-		private IDisposable itemViewClickSubscription;
+    {	
 		private CarouselItemClickListener CarouselItemClickListener;
 		
 		public CarouselViewHolder(View itemView) : base(itemView)
@@ -23,16 +18,13 @@ namespace Hotel.Droid.ViewHolders
 
 		public void BindSubscriptions()
 		{
-			this.itemViewClickSubscription = Observable.FromEventPattern(
-					handler => base.ItemView.Click += handler,
-					handler => base.ItemView.Click -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-                .SelectMany(x => x.Take(1))
-                .SubscribeOn(TaskPoolScheduler.Default)
-                .ObserveOn(SynchronizationContext.Current)
-                .Subscribe(onNext: (obj) => {
-					this.CarouselItemClickListener.OnClick(obj.Sender as View);
-				});
+			base.ItemView.Click -= ItemView_Click;
+			base.ItemView.Click += ItemView_Click;
+		}
+
+		private void ItemView_Click(object sender, EventArgs e)
+		{
+			this.CarouselItemClickListener.OnClick(sender as View);
 		}
 
 		public void SetCarouselItemClickListener(CarouselItemClickListener clickListener)
@@ -51,7 +43,8 @@ namespace Hotel.Droid.ViewHolders
 
 		public void DisposeSubscriptions()
 		{	
-			this.itemViewClickSubscription?.Dispose();
+			base.ItemView.Click -= ItemView_Click;
+
 			this.CarouselItemClickListener = null;
             try
             {

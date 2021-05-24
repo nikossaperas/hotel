@@ -1,27 +1,15 @@
 ﻿using System;
-using System.Reactive.Concurrency;
-using System.Reactive.Linq;
-using System.Threading;
 using Android.Runtime;
 using Android.Views;
 using Android.Widget;
 using AndroidX.AppCompat.Widget;
 using AndroidX.RecyclerView.Widget;
 using Hotel.Droid.Activities;
-using Framework.Common;
 
 namespace Hotel.Droid.ViewHolders
 {
 	public class BasicServiceRequestsMonitorItemViewHolder : RecyclerView.ViewHolder
 	{
-		private IDisposable ButtonViewClickObservable;
-
-		private IDisposable ButtonAClickObservable;
-
-		private IDisposable ButtonBClickObservable;
-
-		private IDisposable ButtonCClickObservable;
-
 		public TextView TextViewReservationId { get; private set; }
 		public TextView TextViewActionData { get; private set; }
 		public TextView TextViewRequestTime { get; private set; }
@@ -63,58 +51,47 @@ namespace Hotel.Droid.ViewHolders
 
 		public void DisposeSubscriptions()
 		{
-			this.ButtonViewClickObservable?.Dispose();
-			this.ButtonAClickObservable?.Dispose();
-			this.ButtonBClickObservable?.Dispose();
-			this.ButtonCClickObservable?.Dispose();
+			this.ButtonA.Click -= ButtonA_Click;
+			this.ButtonB.Click -= ButtonB_Click;
+			this.ButtonC.Click -= ButtonC_Click;
+			this.ViewImage.Click -= ViewImage_Click;
+			
 			this.basicServiceRequestMonitorItemClickListener = null;
 		}
 
 		public void BindSubscriptions()
 		{
-			this.ButtonViewClickObservable = Observable.FromEventPattern(
-					handler => this.ViewImage.Click += handler,
-					handler => this.ViewImage.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) => {
-					//this.mealRequestMonitorItemClickListener?.OnClick(obj.Sender as View, base.ItemView);
-				});
+			this.ViewImage.Click -= ViewImage_Click;
+			this.ViewImage.Click += ViewImage_Click;
 
-			this.ButtonAClickObservable = Observable.FromEventPattern(
-					handler => this.ButtonA.Click += handler,
-					handler => this.ButtonA.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) => {
-					this.basicServiceRequestMonitorItemClickListener?.OnClick(obj.Sender as View, base.ItemView);
-				});
+			this.ButtonA.Click -= ButtonA_Click;
+			this.ButtonA.Click += ButtonA_Click;
 
-			this.ButtonBClickObservable = Observable.FromEventPattern(
-					handler => this.ButtonB.Click += handler,
-					handler => this.ButtonB.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) => {
-					this.basicServiceRequestMonitorItemClickListener?.OnClick(obj.Sender as View, base.ItemView);
-				});
+			this.ButtonB.Click -= ButtonB_Click;
+			this.ButtonB.Click += ButtonB_Click;
+		
+			this.ButtonC.Click -= ButtonC_Click;
+			this.ButtonC.Click += ButtonC_Click;
+		}
 
-			this.ButtonCClickObservable = Observable.FromEventPattern(
-					handler => this.ButtonC.Click += handler,
-					handler => this.ButtonC.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) => {
-					this.basicServiceRequestMonitorItemClickListener?.OnClick(obj.Sender as View, base.ItemView);
-				});
+		private void ButtonC_Click(object sender, EventArgs e)
+		{
+			this.basicServiceRequestMonitorItemClickListener?.OnClick(sender as View, base.ItemView);
+		}
+
+		private void ButtonB_Click(object sender, EventArgs e)
+		{
+			this.basicServiceRequestMonitorItemClickListener?.OnClick(sender as View, base.ItemView);
+		}
+
+		private void ButtonA_Click(object sender, EventArgs e)
+		{
+			this.basicServiceRequestMonitorItemClickListener?.OnClick(sender as View, base.ItemView);
+		}
+
+		private void ViewImage_Click(object sender, EventArgs e)
+		{
+			
 		}
 	}
 }

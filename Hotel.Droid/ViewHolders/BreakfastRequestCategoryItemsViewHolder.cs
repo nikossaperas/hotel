@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Reactive.Concurrency;
-using System.Reactive.Linq;
-using Framework.Common;
-using System.Threading;
 using Android.Widget;
 using FFImageLoading;
 using Microsoft.AppCenter.Crashes;
@@ -19,9 +15,7 @@ namespace Hotel.Droid.ViewHolders
 		public TextView CategoryItemTitleTextViewOne { get; private set; }
 		public TextView CategoryItemTitleTextViewTwo { get; private set; }
 		private View.IOnClickListener ItemClickListener { get; set; }
-		private IDisposable ItemOneClickObservable { get; set; }
-		private IDisposable ItemTwoClickObservable { get; set; }
-
+		
 		public BreakfastRequestCategoryItemsViewHolder(View itemView, View.IOnClickListener clickListener) : base(itemView)
 		{
 			this.ImageViewOne = itemView.FindViewById<AppCompatImageView>(Resource.Id.breakfast_request_category_item_one_imageview);
@@ -31,44 +25,34 @@ namespace Hotel.Droid.ViewHolders
 			this.ItemClickListener = clickListener;
 		}
 
-		public void SetClickListener(View.IOnClickListener clickListener)
+		public void SetItemClickListener(View.IOnClickListener clickListener)
 		{
 			this.ItemClickListener = this.ItemClickListener ?? clickListener;
 		}
 
 		public void BindSubscriptions()
 		{
-			ItemOneClickObservable?.Dispose();
-			ItemOneClickObservable = Observable.FromEventPattern(
-					handler => this.ImageViewOne.Click += handler,
-					handler => this.ImageViewOne.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					this.ItemClickListener?.OnClick(obj.Sender as View);
-				});
+			this.ImageViewOne.Click -= ImageViewOne_Click;
+			this.ImageViewTwo.Click -= ImageViewTwo_Click;
 
-			ItemTwoClickObservable?.Dispose();
-			ItemTwoClickObservable = Observable.FromEventPattern(
-					handler => this.ImageViewTwo.Click += handler,
-					handler => this.ImageViewTwo.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					this.ItemClickListener?.OnClick(obj.Sender as View);
-				});
+			this.ImageViewOne.Click += ImageViewOne_Click;
+			this.ImageViewTwo.Click += ImageViewTwo_Click;
+		}
+
+		private void ImageViewTwo_Click(object sender, EventArgs e)
+		{
+			this.ItemClickListener?.OnClick(sender as View);
+		}
+
+		private void ImageViewOne_Click(object sender, EventArgs e)
+		{
+			this.ItemClickListener?.OnClick(sender as View);
 		}
 
 		public void DisposeSubscriptions()
 		{
-			ItemOneClickObservable?.Dispose();
-			ItemTwoClickObservable?.Dispose();
+			this.ImageViewOne.Click -= ImageViewOne_Click;
+			this.ImageViewTwo.Click -= ImageViewTwo_Click;
 
 			this.ItemClickListener = null;
 			

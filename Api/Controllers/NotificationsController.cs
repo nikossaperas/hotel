@@ -28,27 +28,6 @@ namespace Api.Controllers
 			this.ApiConfiguration = applicationConfiguration.Value;
 		}
 
-		[Route("SendWeatherNotification/{serverApiToken}")]
-		[HttpGet]
-		public async Task<IActionResult> SendWeatherNotification(string serverApiToken)
-		{
-			try
-			{
-				this.Logger.LogInformation("Weather Notification Controller triggered..");
-
-				await this.WeatherService.NotifyForTodaysWeather();
-				return Ok();
-			}
-			catch (UnauthorizedAccessException)
-			{
-				return StatusCode(StatusCodes.Status401Unauthorized);
-			}
-			catch (Exception)
-			{
-				return StatusCode(StatusCodes.Status500InternalServerError);
-			}
-		}
-
 		[Route("SendTransferRequestNotificationToPartners/{key}")]
 		[HttpGet]
 		[RequireHttps]

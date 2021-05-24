@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Net;
 using Android.OS;
 using Android.Views;
 using Newtonsoft.Json;
@@ -135,7 +134,7 @@ namespace Hotel.Droid.Fragments
 
 		private void Add()
 		{
-			Intent addMenuItemIntent = new Intent(this.Context, typeof(AddMenuItemActivity));
+			Intent addMenuItemIntent = new Intent(this.Context, typeof(AddMealMenuItemActivity));
 			this.Activity.StartActivity(addMenuItemIntent);
 		}
 

@@ -21,6 +21,12 @@
 		MealRequestsMenuPage = 1
 	}
 
+	public enum BreakfastRequestsMonitorPages
+	{
+		BreakfastRequestsPage = 0,
+		BreakfastRequestsMenuPage = 1
+	}
+
 	public enum AccountPages
 	{
 		VerifyReservation = 0,

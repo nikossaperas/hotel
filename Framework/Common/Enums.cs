@@ -106,9 +106,9 @@ namespace Framework.Common
 			RequestedService = 0,
 			Event = 1,
 			Weather = -99,
-			RequestedServiceStatusUpdate = -1
-			//Welcome = -2,
-			//Goodbye = -3,
+			RequestedServiceStatusUpdate = -1,
+			Welcome = -2,
+			Goodbye = -3,
 			//Evaluation = -4,
 		}
 
@@ -193,6 +193,7 @@ namespace Framework.Common
 		public enum CacheItem
 		{
 			RoomsModel,
+			BreakfastMenu,
 			Events,
 			InformationItems,
 			HotelConfiguration

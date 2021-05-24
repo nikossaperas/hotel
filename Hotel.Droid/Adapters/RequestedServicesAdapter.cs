@@ -32,7 +32,7 @@ namespace Hotel.Droid.Adapters
 		{
 		}
 
-		public void SetRequestedServiceItemItemClickListener(RequestedServiceItemClickListener clickListener)
+		public void SetItemClickListener(RequestedServiceItemClickListener clickListener)
 		{
 			this.requestedServiceItemClickListener = clickListener;
 		}

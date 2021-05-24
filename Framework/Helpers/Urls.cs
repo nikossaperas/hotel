@@ -114,6 +114,16 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/PostMealMenu";
 		}
 
+		public static string GetPostBreakfastMenuUrl()
+		{
+			return $"https://{Constants.ApplicationDomain}/PostBreakfastMenu";
+		}
+
+		public static string GetPostBreakfastMenuItemUrl()
+		{
+			return $"https://{Constants.ApplicationDomain}/PostBreakfastMenuItem";
+		}
+
 		public static string GetPostMealMenuItemUrl()
 		{
 			return $"https://{Constants.ApplicationDomain}/AddMealMenuItem";
@@ -167,6 +177,11 @@ namespace Framework.Helpers
 		public static string GetPostBreakfastRequestUrl()
 		{
 			return $"https://{Constants.ApplicationDomain}/SubmitBreakfastRequest";
+		}
+
+		public static string GetGifImageUrl(string imageName, int width, int height)
+		{
+			return $"https://{Constants.ApplicationDomain}/GifImages/{imageName}/{width}/{height}";
 		}
 	}
 }

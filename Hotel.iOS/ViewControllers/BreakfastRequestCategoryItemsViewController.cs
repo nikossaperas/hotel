@@ -18,8 +18,8 @@ using Firebase.Database;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 using TTGSnackBar;
-using Microsoft.AppCenter.Analytics;
 using Hotel.iOS.Services;
+using Microsoft.AppCenter.Analytics;
 
 namespace Hotel.iOS
 {
@@ -143,10 +143,12 @@ namespace Hotel.iOS
                 Task.Run(async () =>
                 {
                     this.GetMenuCTS = new CancellationTokenSource();
-                    string jsonResult = await iOSUtils.GetJson(Urls.GetBreakfastMenuUrl(), this.GetMenuCTS.Token, null);
-                    if (!string.IsNullOrEmpty(jsonResult))
+                    string menuJsonString = await iOSUtils.GetJson(Urls.GetBreakfastMenuUrl(), this.GetMenuCTS.Token, null);
+                    if (!string.IsNullOrEmpty(menuJsonString))
                     {
-                        BreakfastMenu breakfastMenuModel = JsonConvert.DeserializeObject<BreakfastMenu>(jsonResult);
+                        ServicesProvider.Cache.Set(Enums.CacheItem.BreakfastMenu.ToString(), menuJsonString, TimeSpan.MaxValue);
+
+                        BreakfastMenu breakfastMenuModel = JsonConvert.DeserializeObject<BreakfastMenu>(menuJsonString);
                         InvokeOnMainThread(() => {
                             HandleBreakfstMenuModel(breakfastMenuModel, null);
                         });
@@ -373,7 +375,6 @@ namespace Hotel.iOS
                 }
                 else
                 {
-
                     BreakfastMenuItemFlatModel item = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == itemId);
                     if (item == null)
                         return;

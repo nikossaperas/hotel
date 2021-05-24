@@ -10,12 +10,12 @@ using Microsoft.Extensions.Options;
 
 namespace Api.Services.Notifications
 {
-	public class NotificationsService : INotificationsService
+	public class NotificationsPersistenceService : INotificationsPersistenceService
 	{
 		private ApiConfiguration ApiConfiguration { get; set; }
-		private ILogger<NotificationsService> Logger { get; set; }
+		private ILogger<NotificationsPersistenceService> Logger { get; set; }
 
-		public NotificationsService(IOptionsSnapshot<ApiConfiguration> apiConfiguration, ILogger<NotificationsService> logger)
+		public NotificationsPersistenceService(IOptionsSnapshot<ApiConfiguration> apiConfiguration, ILogger<NotificationsPersistenceService> logger)
 		{
 			this.ApiConfiguration = apiConfiguration.Value;
 			this.Logger = logger;

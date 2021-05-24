@@ -21,9 +21,9 @@ namespace Api.Services.Weather
 
 		private IAzureNotificationsService AzureNotificationsService { get; set; }
 
-		private INotificationsService NotificationsService { get; set; }
+		private INotificationsPersistenceService NotificationsService { get; set; }
 
-		public WeatherService(IAzureNotificationsService azureNotificationsService, INotificationsService notificationsService, IOptionsSnapshot<ApiConfiguration> applicationConfiguration, ILogger<WeatherService> logger)
+		public WeatherService(IAzureNotificationsService azureNotificationsService, INotificationsPersistenceService notificationsService, IOptionsSnapshot<ApiConfiguration> applicationConfiguration, ILogger<WeatherService> logger)
 		{
 			ApiConfiguration = applicationConfiguration.Value;
 			Logger = logger;

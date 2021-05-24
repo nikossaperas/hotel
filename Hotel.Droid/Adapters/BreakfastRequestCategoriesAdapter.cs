@@ -4,21 +4,21 @@ using Android.Runtime;
 using Android.Views;
 using AndroidX.RecyclerView.Widget;
 using Framework.Models;
+using Hotel.Droid.Interfaces;
 using Hotel.Droid.ViewHolders;
 
 namespace Hotel.Droid.Adapters
 {
-	public class BreakfastRequestCategoriesAdapter : RecyclerView.Adapter
+	public class BreakfastRequestCategoriesAdapter : RecyclerView.Adapter,IHotelAdapter
 	{
 		private List<BreakfastMenuItemFlatModel> BreakfastCategoriesModels;
 		private string MenuVersion;
 		private View.IOnClickListener ItemClickListener { get; set; }
 
-		public BreakfastRequestCategoriesAdapter(List<BreakfastMenuItemFlatModel> models, string modelVersion, View.IOnClickListener clickListener)
+		public BreakfastRequestCategoriesAdapter(List<BreakfastMenuItemFlatModel> models, string modelVersion)
 		{
 			this.BreakfastCategoriesModels = models;
-			this.MenuVersion = modelVersion;
-			this.ItemClickListener = clickListener;
+			this.MenuVersion = modelVersion;			
 		}
 
 		public BreakfastRequestCategoriesAdapter()
@@ -35,6 +35,11 @@ namespace Hotel.Droid.Adapters
 		{
 			this.BreakfastCategoriesModels = models;
 			this.MenuVersion = version;
+		}
+
+		public void SetItemClickListener(View.IOnClickListener clickListener)
+		{
+			this.ItemClickListener = clickListener;
 		}
 
 		public List<BreakfastMenuItemFlatModel> GetModel()
@@ -111,7 +116,7 @@ namespace Hotel.Droid.Adapters
 						}
 				}
 
-				itemHolder.SetClickListener(this.ItemClickListener);
+				itemHolder.SetItemClickListener(this.ItemClickListener);
 				itemHolder.BindSubscriptions();
 			}
 		}
@@ -127,16 +132,17 @@ namespace Hotel.Droid.Adapters
 			(holder as BreakfastRequestCategoryViewHolder)?.DisposeSubscriptions();
 			base.OnViewRecycled(holder);
 		}
-
-		protected override void Dispose(bool disposing)
-		{
-			this.ItemClickListener = null;
-			base.Dispose(disposing);
-		}
-
+		
 		public override int GetItemViewType(int position)
 		{
 			return Resource.Layout.holder_breakfast_request_category;
+		}
+
+		public void Destroy()
+		{
+			this.ItemClickListener = null;
+			this.BreakfastCategoriesModels = null;
+			this.MenuVersion = null;
 		}
 	}
 }

@@ -84,5 +84,9 @@
         public static string RemoveFromMyBreakfast = "REMOVE FROM MY BREAKFAST";
         public static string CategoryItemNotAvailiable = "This menu item is not available at the moment";
         public static string BreakfastSubmitReviewBasket = "The breakfast menu has been updated - please review your basket";
+
+        public static string WelcomeNotificationText = "Welocme to {0}!\nWe will to do our best to make your stay as enjoyable as possible!";
+        public static string GoodbyeNotificationText = "We honestly hope you enjoyed your stay in {0}.\nThank you very much!";
+
     }
 }
