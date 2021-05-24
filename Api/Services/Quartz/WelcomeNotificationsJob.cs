@@ -25,7 +25,7 @@ namespace Api.Services.Quartz
 			try
 			{
 				IWelcomeNotificationService welcomeNotificationService = this.ChildLifeTimeScope.Resolve<IWelcomeNotificationService>();
-				await welcomeNotificationService.SendWelcomeNotificationTowNewCustomers();
+				await welcomeNotificationService.SendWelcomeNotificationToNewCustomers();
 			}
 			catch (Exception ex)
 			{
