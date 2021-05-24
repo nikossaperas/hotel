@@ -28,7 +28,7 @@ namespace Api.Services.Notifications
 			ReservationsService = reservationsService;
 		}
 
-		public async Task SendGoodbyeNotificationTowNewCustomers()
+		public async Task SendGoodbyeNotificationToLeavingCustomers()
 		{
 			try
 			{
@@ -45,7 +45,7 @@ namespace Api.Services.Notifications
 				{
 					//Sending notification to specific instalationId(tag)!
 					this.Logger.LogInformation($"Sending Goodbye notification on {Utils.GetCurrentLocalDateTime():dd/MM/yyyy HH:mm} to tag: {tag}");
-					await this.AzureNotificationsService.SendWelcomeNotification($"Thank you for staying with us!", tag);
+					await this.AzureNotificationsService.SendGoodbyeNotification($"Thank you for staying with us!", tag);
 				}
 			}
 			catch (Exception ex)

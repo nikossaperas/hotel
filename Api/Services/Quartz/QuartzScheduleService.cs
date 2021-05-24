@@ -69,6 +69,16 @@ namespace Api.Services.Quartz
 						await RemoveWelcomeNotificationsScheduleFromQuartz();
 					}
 
+					//Goodbye Notifications
+					if (this.ApiConfiguration.Settings.ApiSettings.GoodbyeNotificationsTime.Enabled)
+					{
+						await AddGoodbyeNotificationsScheduleToQuartz();
+					}
+					else
+					{
+						await RemoveGoodbyeNotificationsScheduleFromQuartz();
+					}
+
 					//Create PMS Reservations
 					if (this.ApiConfiguration.Settings.PmsSettings.CreatePMSReservationsEnabled)
 					{
@@ -107,6 +117,16 @@ namespace Api.Services.Quartz
 		public async Task RemoveWelcomeNotificationsScheduleFromQuartz()
 		{
 			TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.WelcomeNotificationsTriggerId, ScheduleConstants.WelcomeNotificationsGroupName);
+
+			if (await Scheduler.CheckExists(jobTriggerKey))
+			{
+				await Scheduler.UnscheduleJob(jobTriggerKey);
+			}
+		}
+
+		public async Task RemoveGoodbyeNotificationsScheduleFromQuartz()
+		{
+			TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.GoodbyeNotificationsTriggerId, ScheduleConstants.GoodbyeNotificationsGroupName);
 
 			if (await Scheduler.CheckExists(jobTriggerKey))
 			{
@@ -210,6 +230,35 @@ namespace Api.Services.Quartz
 			await Task.CompletedTask;
 		}
 
+		public async Task AddGoodbyeNotificationsScheduleToQuartz()
+		{
+			await RemoveGoodbyeNotificationsScheduleFromQuartz();
+
+			int hour = this.ApiConfiguration.Settings.ApiSettings.GoodbyeNotificationsTime.Hour;
+			int minutes = this.ApiConfiguration.Settings.ApiSettings.GoodbyeNotificationsTime.Minutes;
+
+			DateTime greeceStartDateTime = Utils.GetCurrentLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
+			DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
+
+			IJobDetail goodbyeNotificationsJob = JobBuilder.Create<GoodbyeNotificationsJob>()
+				.WithIdentity(ScheduleConstants.GoodbyeNotificationsJobName + "_" + ScheduleConstants.GoodbyeNotificationsTriggerId, ScheduleConstants.GoodbyeNotificationsGroupName)
+				.UsingJobData("StartTime", startDateTime.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture))
+				.StoreDurably(false)
+				.RequestRecovery(true)
+				.Build();
+
+			ITrigger jobTrigger = TriggerBuilder.Create()
+				.WithIdentity(ScheduleConstants.GoodbyeNotificationsTriggerId, ScheduleConstants.GoodbyeNotificationsGroupName)
+				.WithSchedule(CronScheduleBuilder.DailyAtHourAndMinute(startDateTime.Hour, startDateTime.Minute))
+				.Build();
+
+			await Scheduler.ScheduleJob(goodbyeNotificationsJob, jobTrigger);
+
+			this.Logger.LogInformation("Added Goodbye Job to quartz..");
+
+			await Task.CompletedTask;
+		}
+
 		public async Task AddCreatePMSReservationsScheduleToQuartz()
 		{
 			await RemoveCreatePMSReservationsScheduleFromQuartz();
@@ -283,11 +332,14 @@ namespace Api.Services.Quartz
 			if (this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsTime.Enabled)
 				await AddWeatherNotificationsScheduleToQuartz();
 
+			if (this.ApiConfiguration.Settings.PmsSettings.CreatePMSReservationsEnabled)
+				await AddCreatePMSReservationsScheduleToQuartz();
+
 			if (this.ApiConfiguration.Settings.ApiSettings.WelcomeNotificationsTime.Enabled)
 				await AddWelcomeNotificationsScheduleToQuartz();
 
-			if (this.ApiConfiguration.Settings.PmsSettings.CreatePMSReservationsEnabled)
-				await AddCreatePMSReservationsScheduleToQuartz();
+			if (this.ApiConfiguration.Settings.ApiSettings.GoodbyeNotificationsTime.Enabled)
+				await AddGoodbyeNotificationsScheduleToQuartz();
 			//await AddBasicServicesCleanUpScheduleToQuartz();
 
 			await Scheduler.Start();
@@ -313,6 +365,12 @@ namespace Api.Services.Quartz
 					 if (this.ApiConfiguration.Settings.PmsSettings.CreatePMSReservationsEnabled)
 						 await AddCreatePMSReservationsScheduleToQuartz();
 
+					 if (this.ApiConfiguration.Settings.ApiSettings.WelcomeNotificationsTime.Enabled)
+						 await AddWelcomeNotificationsScheduleToQuartz();
+
+					 if (this.ApiConfiguration.Settings.ApiSettings.GoodbyeNotificationsTime.Enabled)
+						 await AddGoodbyeNotificationsScheduleToQuartz();
+
 					 //await AddBasicServicesCleanUpScheduleToQuartz();
 				 });
 			}
@@ -330,10 +388,6 @@ namespace Api.Services.Quartz
 			public const string WeatherNotificationsGroupName = "WeatherNotificationsGroupName";
 			public const string WeatherNotificationsJobName = "WeatherNotificationsJobName";
 
-			public const string WelcomeNotificationsTriggerId = "WelcomeNotificationsTriggerId";
-			public const string WelcomeNotificationsGroupName = "WelcomeNotificationsGroupName";
-			public const string WelcomeNotificationsJobName = "WelcomeNotificationsJobName";
-
 			public const string BasicServiceRequestsCleanUpTriggerId = "BasicServiceRequestsCleanUpTriggerId";
 			public const string BasicServiceRequestsCleanUpGroupName = "BasicServiceRequestsCleanUpGroupName";
 			public const string BasicServiceRequestsCleanUpJobName = "BasicServiceRequestsCleanUpJobName";
@@ -341,6 +395,14 @@ namespace Api.Services.Quartz
 			public const string CreatePMSReservationsTriggerId = "CreatePMSReservationsTriggerId";
 			public const string CreatePMSReservationsGroupName = "CreatePMSReservationsGroupName";
 			public const string CreatePMSReservationsJobName = "CreatePMSReservationsJobName";
+
+			public const string WelcomeNotificationsTriggerId = "WelcomeNotificationsTriggerId";
+			public const string WelcomeNotificationsGroupName = "WelcomeNotificationsGroupName";
+			public const string WelcomeNotificationsJobName = "WelcomeNotificationsJobName";
+
+			public const string GoodbyeNotificationsTriggerId = "GoodbyeNotificationsTriggerId";
+			public const string GoodbyeNotificationsGroupName = "GoodbyeNotificationsGroupName";
+			public const string GoodbyeNotificationsJobName = "GoodbyeNotificationsJobName";
 		}
 	}
 

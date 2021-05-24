@@ -4,6 +4,6 @@ namespace Api.Interfaces
 {
 	public interface IGoodbyeNotificationService
 	{
-		Task SendGoodbyeNotificationTowNewCustomers();
+		Task SendGoodbyeNotificationToLeavingCustomers();
 	}
 }
