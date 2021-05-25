@@ -369,8 +369,7 @@
     <Compile Include="TableCells\BreakfastRequestCategoryItemTableViewCell.designer.cs">
       <DependentUpon>BreakfastRequestCategoryItemTableViewCell.cs</DependentUpon>
     </Compile>
-    <Compile Include="Services\BreakfastRequestBasket.cs" />
-    <BundleResource Include="Resources\.DS_Store" />
+    <Compile Include="Services\BreakfastRequestBasket.cs" />    
     <Compile Include="ViewControllers\BreakfastRequestCategoryItemsViewController.cs" />
     <Compile Include="ViewControllers\BreakfastRequestCategoryItemsViewController.designer.cs">
       <DependentUpon>BreakfastRequestCategoryItemsViewController.cs</DependentUpon>
