@@ -163,7 +163,9 @@ namespace Api.Services.Reservations
 
 		private async Task UpdateReservationWithInstallationId(string reservationCode, string installationId)
 		{
-			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			try
+			{
+				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
 			{
 				await connection.ExecuteAsync("Update Reservations " +
 						"SET InstallationId = @InstallationId " +
@@ -174,6 +176,11 @@ namespace Api.Services.Reservations
 							@ReservationCode = reservationCode
 						});
 			}
+			}
+			catch(Exception ex)
+			{
+				this.Logger.LogError(ex,ex.Message);
+			}			
 		}
 
 		public async Task<Reservation> GetReservation(string reservationCode)
@@ -264,6 +271,8 @@ namespace Api.Services.Reservations
 				Email = reservation.EMail,
 				RoomNumber = reservation.RoomNumber
 			};
+
+			this.Logger.LogInformation($"Verified Reservation for reservation Code:{reservationCode}");
 
 			return authorizationModel;
 		}
