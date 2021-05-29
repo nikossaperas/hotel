@@ -78,6 +78,8 @@ namespace Api.Services.Notifications
 				this.Logger.LogError(ex, ex.Message);
 			}
 
+			this.Logger.LogInformation($"{nameof(SendNewServiceRequestNotification)} on tag {tag} Android:{androidOutcome} ");
+			this.Logger.LogInformation($"{nameof(SendNewServiceRequestNotification)} on tag {tag} iOS:{iosOutcome} ");
 			return iosOutcome && androidOutcome;
 		}
 
@@ -138,6 +140,9 @@ namespace Api.Services.Notifications
 			{
 				this.Logger.LogError(ex, ex.Message);
 			}
+
+			this.Logger.LogInformation($"{nameof(SendNewServiceRequestNotification)} on tag {tag} Android:{androidOutcome} ");
+			this.Logger.LogInformation($"{nameof(SendNewServiceRequestNotification)} on tag {tag} iOS:{iosOutcome} ");
 
 			return iosOutcome && androidOutcome;
 		}
@@ -200,6 +205,9 @@ namespace Api.Services.Notifications
 				this.Logger.LogError(ex, ex.Message);
 			}
 
+			this.Logger.LogInformation($"{nameof(SendNewServiceRequestNotification)} on tag {tag} Android:{androidOutcome} ");
+			this.Logger.LogInformation($"{nameof(SendNewServiceRequestNotification)} on tag {tag} iOS:{iosOutcome} ");
+
 			return iosOutcome && androidOutcome;
 		}
 
@@ -261,6 +269,9 @@ namespace Api.Services.Notifications
 				this.Logger.LogError(ex, ex.Message);
 			}
 
+			this.Logger.LogInformation($"{nameof(SendNewServiceRequestNotification)} on tag {tag} Android:{androidOutcome} ");
+			this.Logger.LogInformation($"{nameof(SendNewServiceRequestNotification)} on tag {tag} iOS:{iosOutcome} ");
+
 			return iosOutcome && androidOutcome;
 		}
 
@@ -290,6 +301,9 @@ namespace Api.Services.Notifications
 			{
 				this.Logger.LogError(ex, ex.Message);
 			}
+
+			this.Logger.LogInformation($"{nameof(SendNewServiceRequestNotification)} on tag {tag} Android:{androidOutcome} ");
+			this.Logger.LogInformation($"{nameof(SendNewServiceRequestNotification)} on tag {tag} iOS:{iosOutcome} ");
 
 			return androidOutcome;
 		}
@@ -351,6 +365,9 @@ namespace Api.Services.Notifications
 			{
 				this.Logger.LogError(ex, ex.Message);
 			}
+
+			this.Logger.LogInformation($"{nameof(SendNewServiceRequestNotification)} on tag {tag} Android:{androidOutcome} ");
+			this.Logger.LogInformation($"{nameof(SendNewServiceRequestNotification)} on tag {tag} iOS:{iosOutcome} ");
 
 			return iosOutcome && androidOutcome;
 		}
