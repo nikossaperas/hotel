@@ -57,7 +57,7 @@ namespace Api.Services.HotelServices
 
 								currentModel = await this.FirebaseRestClientService.GetCollectionItem<AmenitiesRequest>(collectionItemUrlPath);
 
-								this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {currentModel.Status} - new status {newStatus}");
+								this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {currentModel.Status} - new status {(Enums.BasicServiceRequestsStatus)newStatus}");
 
 								break;
 							}
@@ -67,7 +67,7 @@ namespace Api.Services.HotelServices
 
 								currentModel = await this.FirebaseRestClientService.GetCollectionItem<DoNotDisturbRequest>(collectionItemUrlPath);
 
-								this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {currentModel.Status} - new status {newStatus}");
+								this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {currentModel.Status} - new status {(Enums.BasicServiceRequestsStatus)newStatus}");
 
 								break;
 							}
@@ -77,7 +77,7 @@ namespace Api.Services.HotelServices
 
 								currentModel = await this.FirebaseRestClientService.GetCollectionItem<EarlyCheckInRequest>(collectionItemUrlPath);
 
-								this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {currentModel.Status} - new status {newStatus}");
+								this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {currentModel.Status} - new status {(Enums.BasicServiceRequestsStatus)newStatus}");
 
 								break;
 							}
@@ -87,7 +87,7 @@ namespace Api.Services.HotelServices
 
 								currentModel = await this.FirebaseRestClientService.GetCollectionItem<LateCheckOutRequest>(collectionItemUrlPath);
 
-								this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {currentModel.Status} - new status {newStatus}");
+								this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {currentModel.Status} - new status {(Enums.BasicServiceRequestsStatus)newStatus}");
 
 								break;
 							}
@@ -97,7 +97,7 @@ namespace Api.Services.HotelServices
 
 								currentModel = await this.FirebaseRestClientService.GetCollectionItem<BaggageRequest>(collectionItemUrlPath);
 
-								this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {currentModel.Status} - new status {newStatus}");
+								this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {currentModel.Status} - new status {(Enums.BasicServiceRequestsStatus)newStatus}");
 
 								break;
 							}
@@ -137,12 +137,14 @@ namespace Api.Services.HotelServices
 
 							string tag = currentModel.InstallationId;
 
+							this.Logger.LogInformation($"Sending Hotel Services Notification to tag {tag} with data {data} and message {message}");
+
 							await this.AzureNotificationsService.SendStatusUpdateServiceRequestNotification(message, data, tag);
 
 						});
 					}
 
-					this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {currentModel.Status} - new status {newStatus} - Success: {result} ");
+					this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {currentModel.Status} - new status {(Enums.BasicServiceRequestsStatus)newStatus} - Success: {result} ");
 				}
 			}
 			catch (Exception ex)
