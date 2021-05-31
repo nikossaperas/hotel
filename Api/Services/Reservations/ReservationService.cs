@@ -161,26 +161,28 @@ namespace Api.Services.Reservations
 			}
 		}
 
-		private async Task UpdateReservationWithInstallationId(string reservationCode, string installationId)
+		private async Task StoreInstallationIdForReservation(string reservationCode, string installationId)
 		{
 			try
 			{
 				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
-			{
-				await connection.ExecuteAsync("Update Reservations " +
-						"SET InstallationId = @InstallationId " +
-						"WHERE ReservationCode = @ReservationCode",
+				{
+					ClientInstallation clientInstallation = await connection.QueryFirstOrDefaultAsync<ClientInstallation>("select top 1 * from ClientsInstallationIds where ReservationCode=@ReservationCode AND InstallationId=@InstallationId", new { @ReservationCode = reservationCode, @InstallationId = installationId });
+					if (clientInstallation == null)
+					{
+						await connection.ExecuteAsync("Insert Into ClientsInstallationIds (ReservationCode, InstallationId) values (@ReservationCode,@InstallationId)",
 						new
 						{
-							@InstallationId = installationId,
-							@ReservationCode = reservationCode
+							@ReservationCode = reservationCode,
+							@InstallationId = installationId
 						});
+					}
+				}
 			}
-			}
-			catch(Exception ex)
+			catch (Exception ex)
 			{
-				this.Logger.LogError(ex,ex.Message);
-			}			
+				this.Logger.LogError(ex, ex.Message);
+			}
 		}
 
 		public async Task<Reservation> GetReservation(string reservationCode)
@@ -258,7 +260,7 @@ namespace Api.Services.Reservations
 				throw new UnauthorizedAccessException();
 			}
 
-			await UpdateReservationWithInstallationId(reservationCode, installationId);
+			await StoreInstallationIdForReservation(reservationCode, installationId);
 
 			Authorization authorizationModel = new Authorization
 			{
@@ -311,6 +313,24 @@ namespace Api.Services.Reservations
 			}
 
 			return reservations;
+		}
+
+		public async Task<IEnumerable<ClientInstallation>> GetInstallationsForReservationCode(string reservationCode)
+		{
+			IEnumerable<ClientInstallation> clientInstallations = new List<ClientInstallation>();
+
+			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			{
+				await connection.OpenAsync();
+
+				string sqlStatement =
+					@"Select * from ClientsInstallationIds
+					WHERE ReservationCode = @ReservationCode;";
+
+				clientInstallations = await connection.QueryAsync<ClientInstallation>(sqlStatement, param: new { @ReservationCode = reservationCode });
+			}
+
+			return clientInstallations;
 		}
 	}
 }

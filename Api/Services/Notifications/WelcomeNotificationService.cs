@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Framework.Common;
+using Framework.Models;
 
 namespace Api.Services.Notifications
 {
@@ -38,13 +39,19 @@ namespace Api.Services.Notifications
 				await this.NotificationsService.SaveNotification(Utils.GetCurrentLocalDateTime().Date, Enums.NotificationType.Welcome);
 
 				//Get all Reservations that checkin Today!
-				IList<Framework.Models.Reservation> todaysCheckIns = (await ReservationsService.GetReservationsForCheckInDate(Utils.GetCurrentLocalDateTime().Date)).ToList();
+				IList<Reservation> todaysCheckIns = (await ReservationsService.GetReservationsForCheckInDate(Utils.GetCurrentLocalDateTime().Date)).ToList();
 
-				foreach (string tag in todaysCheckIns.Select(ci => ci.InstallationId).Where(intallationId => !string.IsNullOrEmpty(intallationId)))
+				foreach (string reservationCode in todaysCheckIns.Select(ci => ci.ReservationCode))
 				{
-					//Sending notification to specific instalationId(tag)!
-					this.Logger.LogInformation($"Sending Welcome notification on {Utils.GetCurrentLocalDateTime():dd/MM/yyyy HH:mm} to tag: {tag}");
-					await this.AzureNotificationsService.SendWelcomeNotification($"Welcome to {Constants.HotelName}!", tag);
+					//InstallationIds for every ReservationCode
+					IList<ClientInstallation> clientInstallations = (await ReservationsService.GetInstallationsForReservationCode(reservationCode)).ToList();
+
+					foreach (string tag in clientInstallations.Select(ci => ci.InstallationId))
+					{
+						//Sending notification to specific instalationId(tag)!
+						this.Logger.LogInformation($"Sending Welcome notification on {Utils.GetCurrentLocalDateTime():dd/MM/yyyy HH:mm} to tag: {tag}");
+						await this.AzureNotificationsService.SendWelcomeNotification($"Welcome to {Constants.HotelName}!", tag);
+					}
 				}
 			}
 			catch (Exception ex)
