@@ -154,8 +154,8 @@ namespace Api.Services.Reservations
 
 				string sqlStatement =
 					@"INSERT INTO Reservations 
-					(ReservationCode,Email,RoomNumber,CheckInDate,CheckOutDate,InstallationId)
-					VALUES (@ReservationCode,@Email,@RoomNumber,@CheckInDate,@CheckOutDate,@InstallationId);";
+					(ReservationCode,Email,RoomNumber,CheckInDate,CheckOutDate)
+					VALUES (@ReservationCode,@Email,@RoomNumber,@CheckInDate,@CheckOutDate);";
 
 				await connection.ExecuteAsync(sqlStatement, reservation);
 			}
