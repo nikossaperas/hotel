@@ -30,8 +30,8 @@ namespace Api.Controllers
 		/// <param name="installationId"></param>
 		/// <returns></returns>
 		[Route("VerifyReservation/{reservationCode}/{installationId}")]
-		//[HttpGet]
-		//[RequireHttps]
+		[HttpGet]
+		[RequireHttps]
 		public async Task<IActionResult> VerifyReservationCode(string reservationCode, string installationId)
 		{
 			try
