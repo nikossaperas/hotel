@@ -16,20 +16,21 @@ namespace Framework.Models
 			int flatOrder = 0;
 			foreach (BreakfastMenuCategoryModel category in this.MenuCategories.OrderBy(c => c.Order))
 			{
-				flatModels.Add(new BreakfastMenuItemFlatModel { Title = category.Name, IsCategory = true, CategoryOrder = category.Order, Id = category.Id, Order = flatOrder });
+				flatModels.Add(new BreakfastMenuItemFlatModel { Title = category.Name, IsCategory = true, CategoryVersion = category.Version, CategoryOrder = category.Order, Id = category.Id, Order = flatOrder });
 				flatOrder++;
 				foreach (BreakfastMenuItemModel BreakfastMenuItemModel in category.CategoryItems.OrderBy(i => i.Order))
 				{
 					BreakfastMenuItemFlatModel BreakfastMenuItemFlatModel = new BreakfastMenuItemFlatModel();
 					BreakfastMenuItemFlatModel.Category = BreakfastMenuItemModel.Category;
 					BreakfastMenuItemFlatModel.CategoryId = BreakfastMenuItemModel.CategoryId;
+					BreakfastMenuItemFlatModel.CategoryVersion = category.Version;
 					BreakfastMenuItemFlatModel.Id = BreakfastMenuItemModel.Id;
 					BreakfastMenuItemFlatModel.Image = BreakfastMenuItemModel.Image;
 					BreakfastMenuItemFlatModel.ShortDescription = BreakfastMenuItemModel.ShortDescription;
 					BreakfastMenuItemFlatModel.Title = BreakfastMenuItemModel.Title;
 					BreakfastMenuItemFlatModel.IsAvailable = BreakfastMenuItemModel.IsAvailable;
 					BreakfastMenuItemFlatModel.IsCategory = false;
-					BreakfastMenuItemFlatModel.Order = flatOrder;
+					BreakfastMenuItemFlatModel.Order = flatOrder;					
 					flatModels.Add(BreakfastMenuItemFlatModel);
 					flatOrder++;
 				}
@@ -140,6 +141,8 @@ namespace Framework.Models
 		public int Quantity { get; set; }
 
 		public string Notes { get; set; }
+
+		public string CategoryVersion { get; set; }
 
 		public BreakfastMenuItemFlatModel GetCopy()
 		{
