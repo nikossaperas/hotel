@@ -75,7 +75,7 @@ namespace Api.Services.Breakfast
 
 					_ = Task.Run(async () =>
 					{	
-						await UpdateMenuCategoryVersionsToFirebase(oldBreakfastMenu:this.BreakfastMenuCache.Get(),newBreakfastMenu:newBreakfastMenu);						
+						await UpdateMenuVersionToFirebase(newBreakfastMenu);				
 					});
 
 					this.BreakfastMenuCache.Set(newBreakfastMenu);
@@ -224,21 +224,6 @@ namespace Api.Services.Breakfast
 				}
 
 				category.Version = nextVersion;
-			}
-		}
-
-		private async Task UpdateMenuCategoryVersionsToFirebase(BreakfastMenu oldBreakfastMenu, BreakfastMenu newBreakfastMenu)
-		{
-			foreach (BreakfastMenuCategoryModel category in newBreakfastMenu.MenuCategories)
-			{
-				BreakfastMenuCategoryModel oldCategory = oldBreakfastMenu.MenuCategories.FirstOrDefault(c => c.Id == category.Id);
-				string currentVersion = oldCategory?.Version;
-				if (!string.IsNullOrEmpty(currentVersion) && currentVersion != category.Version)
-				{
-					//Update Category Version on Firebase					
-					string jsonPatch = "{" + $"\"Version\":{category.Version}" + "}";
-					await this.FirebaseRestClientService.UpdateCollectionItem(Utils.GetFirebaseBreakfastMenuCategoriesVersionCollectionPath(category.Id), jsonPatch);
-				}
 			}
 		}
 
