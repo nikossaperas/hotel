@@ -64,7 +64,10 @@ namespace Api.Services.Breakfast
 					BreakfastMenu existingMenu = this.BreakfastMenuCache.Get();
 
 					if (existingMenu == null)
+					{
 						await Start();
+						existingMenu = this.BreakfastMenuCache.Get();
+					}
 
 					int existingVersion = int.Parse(existingMenu.Version);
 					newBreakfastMenu.Version = (++existingVersion).ToString();
@@ -244,7 +247,9 @@ namespace Api.Services.Breakfast
 
 		private async Task<BreakfastMenu> GetBreakfastMenuFromDataBase()
 		{
-			BreakfastMenu breakfastMenu;
+			try
+			{
+				BreakfastMenu breakfastMenu;
 
 			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
 			{
@@ -259,6 +264,12 @@ namespace Api.Services.Breakfast
 			}
 
 			return breakfastMenu;
+			}
+			catch(Exception ex)
+			{
+				this.Logger.LogError(ex,ex.Message);
+				throw;
+			}
 		}
 
 		public BreakfastMenu GetBreakfastMenu()
