@@ -18,6 +18,7 @@ using System.Threading;
 using Api.Helpers.Concurrency;
 using Newtonsoft.Json;
 using System.Collections.Generic;
+using System.Globalization;
 
 namespace Api.Services.Breakfast
 {
@@ -68,11 +69,13 @@ namespace Api.Services.Breakfast
 					int existingVersion = int.Parse(existingMenu.Version);
 					newBreakfastMenu.Version = (++existingVersion).ToString();
 
+					SetMenuCategoriesVersions(oldBreakfastMenu: this.BreakfastMenuCache.Get(), newBreakfastMenu: newBreakfastMenu);
+
 					await UpdateBreakfastMenuToDatabase(newBreakfastMenu);
 
 					_ = Task.Run(async () =>
-					{
-						await UpdateMenuVersionToFirebase(newBreakfastMenu);
+					{	
+						await UpdateMenuCategoryVersionsToFirebase(oldBreakfastMenu:this.BreakfastMenuCache.Get(),newBreakfastMenu:newBreakfastMenu);						
 					});
 
 					this.BreakfastMenuCache.Set(newBreakfastMenu);
@@ -194,6 +197,51 @@ namespace Api.Services.Breakfast
 			await this.FirebaseRestClientService.UpdateCollectionItem(Utils.GetFirebaseBreakfastMenuVersionCollectionPath(), jsonPatch);
 		}
 
+		private void SetMenuCategoriesVersions(BreakfastMenu oldBreakfastMenu, BreakfastMenu newBreakfastMenu)
+		{
+			foreach (BreakfastMenuCategoryModel category in newBreakfastMenu.MenuCategories)
+			{
+				BreakfastMenuCategoryModel oldCategory = oldBreakfastMenu.MenuCategories.FirstOrDefault(c => c.Id == category.Id);
+
+				string currentVersion = oldCategory?.Version;
+				string nextVersion;
+				if (string.IsNullOrEmpty(currentVersion))
+				{
+					nextVersion = "1";
+				}
+				else
+				{
+					string oldCategoryJsonString = JsonConvert.SerializeObject(oldCategory.CategoryItems, new JsonSerializerSettings { Culture = CultureInfo.InvariantCulture });
+					string newCategoryJsonString = JsonConvert.SerializeObject(category.CategoryItems, new JsonSerializerSettings { Culture = CultureInfo.InvariantCulture });
+					if (oldCategoryJsonString != newCategoryJsonString)
+					{
+						nextVersion = (int.Parse(currentVersion) + 1).ToString();
+					}
+					else
+					{
+						nextVersion = currentVersion;
+					}
+				}
+
+				category.Version = nextVersion;
+			}
+		}
+
+		private async Task UpdateMenuCategoryVersionsToFirebase(BreakfastMenu oldBreakfastMenu, BreakfastMenu newBreakfastMenu)
+		{
+			foreach (BreakfastMenuCategoryModel category in newBreakfastMenu.MenuCategories)
+			{
+				BreakfastMenuCategoryModel oldCategory = oldBreakfastMenu.MenuCategories.FirstOrDefault(c => c.Id == category.Id);
+				string currentVersion = oldCategory?.Version;
+				if (!string.IsNullOrEmpty(currentVersion) && currentVersion != category.Version)
+				{
+					//Update Category Version on Firebase					
+					string jsonPatch = "{" + $"\"Version\":{category.Version}" + "}";
+					await this.FirebaseRestClientService.UpdateCollectionItem(Utils.GetFirebaseBreakfastMenuCategoriesVersionCollectionPath(category.Id), jsonPatch);
+				}
+			}
+		}
+
 		private async Task UpdateBreakfastMenuToDatabase(BreakfastMenu model)
 		{
 			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
@@ -204,7 +252,7 @@ namespace Api.Services.Breakfast
 						new
 						{
 							@DataType = "BreakfastMenu",
-							@Value = Newtonsoft.Json.JsonConvert.SerializeObject(model)
+							@Value = JsonConvert.SerializeObject(model)
 						});
 			}
 		}
