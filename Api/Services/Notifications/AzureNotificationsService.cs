@@ -78,6 +78,8 @@ namespace Api.Services.Notifications
 				this.Logger.LogError(ex, ex.Message);
 			}
 
+			this.Logger.LogInformation($"{nameof(SendEventNotification)} on tag {tag} Android:{androidOutcome} ");
+			this.Logger.LogInformation($"{nameof(SendEventNotification)} on tag {tag} iOS:{iosOutcome} ");
 			return iosOutcome && androidOutcome;
 		}
 
@@ -138,6 +140,9 @@ namespace Api.Services.Notifications
 			{
 				this.Logger.LogError(ex, ex.Message);
 			}
+
+			this.Logger.LogInformation($"{nameof(SendWeatherNotification)} on tag {tag} Android:{androidOutcome} ");
+			this.Logger.LogInformation($"{nameof(SendWeatherNotification)} on tag {tag} iOS:{iosOutcome} ");
 
 			return iosOutcome && androidOutcome;
 		}
@@ -200,6 +205,9 @@ namespace Api.Services.Notifications
 				this.Logger.LogError(ex, ex.Message);
 			}
 
+			this.Logger.LogInformation($"{nameof(SendWelcomeNotification)} on tag {tag} Android:{androidOutcome} ");
+			this.Logger.LogInformation($"{nameof(SendWelcomeNotification)} on tag {tag} iOS:{iosOutcome} ");
+
 			return iosOutcome && androidOutcome;
 		}
 
@@ -261,6 +269,9 @@ namespace Api.Services.Notifications
 				this.Logger.LogError(ex, ex.Message);
 			}
 
+			this.Logger.LogInformation($"{nameof(SendGoodbyeNotification)} on tag {tag} Android:{androidOutcome} ");
+			this.Logger.LogInformation($"{nameof(SendGoodbyeNotification)} on tag {tag} iOS:{iosOutcome} ");
+
 			return iosOutcome && androidOutcome;
 		}
 
@@ -290,6 +301,8 @@ namespace Api.Services.Notifications
 			{
 				this.Logger.LogError(ex, ex.Message);
 			}
+
+			this.Logger.LogInformation($"{nameof(SendNewServiceRequestNotification)} on tag {tag} Android:{androidOutcome} ");			
 
 			return androidOutcome;
 		}
@@ -351,6 +364,9 @@ namespace Api.Services.Notifications
 			{
 				this.Logger.LogError(ex, ex.Message);
 			}
+
+			this.Logger.LogInformation($"{nameof(SendStatusUpdateServiceRequestNotification)} on tag {tag} Android:{androidOutcome} ");
+			this.Logger.LogInformation($"{nameof(SendStatusUpdateServiceRequestNotification)} on tag {tag} iOS:{iosOutcome} ");
 
 			return iosOutcome && androidOutcome;
 		}
