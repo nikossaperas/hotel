@@ -159,7 +159,8 @@ namespace Framework.Models
 				CategoryId = this.CategoryId,
 				Quantity = this.Quantity,
 				Notes = this.Notes,
-				IsAvailable = this.IsAvailable
+				IsAvailable = this.IsAvailable,
+				CategoryVersion = this.CategoryVersion
 			};
 
 			return modelCopy;
