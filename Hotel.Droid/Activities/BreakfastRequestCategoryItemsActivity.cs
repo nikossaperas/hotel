@@ -366,23 +366,27 @@ namespace Hotel.Droid.Activities
 			{
 				ServicesProvider.BreakfastRequestBasket.SetMenuModel(menu.ToBreakfastMenuItemFlatModels(), menu.Version);
 
-				List<BreakfastMenuItemFlatModel> categoryItems = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu()?
-					.Where(i => i.IsCategory == false && i.CategoryId == this.CategoryId)?
-					.Select(i => i.GetCopy())?.ToList();
-
 				BreakfastRequestCategoryItemsAdapter currentAdapter = (this.BreakfastRequestCategoryItemsRecycler?.GetAdapter() as BreakfastRequestCategoryItemsAdapter);
 
 				if (currentAdapter == null)
 					return;
 
-				string currentMenuVersion = currentAdapter.GetMenuVersion();
+				string newCategoryVersion = menu.MenuCategories.FirstOrDefault(c=>c.Id == this.CategoryId)?.Version;
+				string currentCategoryVersion = currentAdapter.GetCategoryVersion();
 
-				currentAdapter.SetModel(categoryItems, menu.Version);
+				if(string.IsNullOrEmpty(newCategoryVersion) || string.IsNullOrEmpty(currentCategoryVersion))
+					return;
 
-				this.BreakfastRequestCategoryItemsRecycler.GetAdapter().NotifyDataSetChanged();
-
-				if (currentMenuVersion != menu.Version)
+				if (currentCategoryVersion != newCategoryVersion)
 				{
+					List<BreakfastMenuItemFlatModel> categoryItems = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu()?
+					.Where(i => i.IsCategory == false && i.CategoryId == this.CategoryId)?
+					.Select(i => i.GetCopy())?.ToList();
+
+					currentAdapter.SetModel(categoryItems, menu.Version);
+
+					this.BreakfastRequestCategoryItemsRecycler.GetAdapter().NotifyDataSetChanged();
+
 					UIHelper.ShowSnackBar(this, GetString(Resource.String.BreakfastRequestMenuUpdated), Snackbar.LengthShort);
 				}
 			}
