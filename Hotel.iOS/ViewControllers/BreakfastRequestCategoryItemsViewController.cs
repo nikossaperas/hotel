@@ -179,9 +179,13 @@ namespace Hotel.iOS
                 if (existingSource == null)
                     return;
 
-                string currentMenuVersion = existingSource.GetMenuVersion();
+                string newCategoryVersion = menu.MenuCategories.FirstOrDefault(c => c.Id == this.CategoryId)?.Version;
+                string currentCategoryVersion = existingSource.GetCategoryVersion();
 
-                if (currentMenuVersion != menu.Version)
+                if (string.IsNullOrEmpty(newCategoryVersion) || string.IsNullOrEmpty(currentCategoryVersion))
+                    return;
+
+                if (currentCategoryVersion != newCategoryVersion)
                 {
                     existingSource.SetModel(categoryItems);
                     existingSource.SetModelVersion(menu.Version);
@@ -470,6 +474,11 @@ namespace Hotel.iOS
             public string GetMenuVersion()
             {
                 return this.MenuVersion;
+            }
+
+            public string GetCategoryVersion()
+            {
+                return this.BreakfastCategoryItemsModels.FirstOrDefault()?.CategoryVersion ?? string.Empty;
             }
 
             public override UITableViewCell GetCell(UITableView tableView, NSIndexPath indexPath)
