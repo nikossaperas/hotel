@@ -154,25 +154,34 @@ namespace Api.Services.Reservations
 
 				string sqlStatement =
 					@"INSERT INTO Reservations 
-					(ReservationCode,Email,RoomNumber,CheckInDate,CheckOutDate,InstallationId)
-					VALUES (@ReservationCode,@Email,@RoomNumber,@CheckInDate,@CheckOutDate,@InstallationId);";
+					(ReservationCode,Email,RoomNumber,CheckInDate,CheckOutDate)
+					VALUES (@ReservationCode,@Email,@RoomNumber,@CheckInDate,@CheckOutDate);";
 
 				await connection.ExecuteAsync(sqlStatement, reservation);
 			}
 		}
 
-		private async Task UpdateReservationWithInstallationId(string reservationCode, string installationId)
+		private async Task StoreInstallationIdForReservation(string reservationCode, string installationId)
 		{
-			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			try
 			{
-				await connection.ExecuteAsync("Update Reservations " +
-						"SET InstallationId = @InstallationId " +
-						"WHERE ReservationCode = @ReservationCode",
+				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				{
+					ClientInstallation clientInstallation = await connection.QueryFirstOrDefaultAsync<ClientInstallation>("select top 1 * from ClientsInstallationIds where ReservationCode=@ReservationCode AND InstallationId=@InstallationId", new { @ReservationCode = reservationCode, @InstallationId = installationId });
+					if (clientInstallation == null)
+					{
+						await connection.ExecuteAsync("Insert Into ClientsInstallationIds (ReservationCode, InstallationId) values (@ReservationCode,@InstallationId)",
 						new
 						{
-							@InstallationId = installationId,
-							@ReservationCode = reservationCode
+							@ReservationCode = reservationCode,
+							@InstallationId = installationId
 						});
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
 			}
 		}
 
@@ -251,7 +260,7 @@ namespace Api.Services.Reservations
 				throw new UnauthorizedAccessException();
 			}
 
-			await UpdateReservationWithInstallationId(reservationCode, installationId);
+			await StoreInstallationIdForReservation(reservationCode, installationId);
 
 			Authorization authorizationModel = new Authorization
 			{
@@ -264,6 +273,8 @@ namespace Api.Services.Reservations
 				Email = reservation.EMail,
 				RoomNumber = reservation.RoomNumber
 			};
+
+			this.Logger.LogInformation($"Verified Reservation for reservation Code:{reservationCode}");
 
 			return authorizationModel;
 		}
@@ -302,6 +313,24 @@ namespace Api.Services.Reservations
 			}
 
 			return reservations;
+		}
+
+		public async Task<IEnumerable<ClientInstallation>> GetInstallationsForReservationCode(string reservationCode)
+		{
+			IEnumerable<ClientInstallation> clientInstallations = new List<ClientInstallation>();
+
+			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			{
+				await connection.OpenAsync();
+
+				string sqlStatement =
+					@"Select * from ClientsInstallationIds
+					WHERE ReservationCode = @ReservationCode;";
+
+				clientInstallations = await connection.QueryAsync<ClientInstallation>(sqlStatement, param: new { @ReservationCode = reservationCode });
+			}
+
+			return clientInstallations;
 		}
 	}
 }

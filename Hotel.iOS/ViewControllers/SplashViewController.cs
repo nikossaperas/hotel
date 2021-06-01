@@ -102,12 +102,6 @@ namespace Hotel.iOS
             {
                 Task.Run(async () =>
                 {
-
-                    bool validReservation = await ServicesProvider.Account.ValidReservation();
-
-                    if (validReservation)
-                        return;
-
                     string reservationCode = Clipboard.HasText ? await Clipboard.GetTextAsync() : string.Empty;
 
                     if (string.IsNullOrEmpty(reservationCode))
@@ -132,8 +126,23 @@ namespace Hotel.iOS
 
                         _ = Task.Run(async () =>
                         {
-                            await ServicesProvider.FirebaseClient.Authorize();  
-                            await Clipboard.SetTextAsync(string.Empty);
+                            try
+                            {
+                                await ServicesProvider.FirebaseClient.Authorize();
+                            }
+                            catch(Exception ex)
+                            {
+                                Crashes.TrackError(ex);                                
+                            }
+
+                            try
+                            {
+                                await Clipboard.SetTextAsync(string.Empty);
+                            }
+                            catch(Exception ex)
+                            {
+                                Crashes.TrackError(ex);
+                            }
                         });
                     }
                 });

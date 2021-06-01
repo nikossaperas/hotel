@@ -101,6 +101,11 @@ namespace Framework.Helpers
 			return $"https://{Constants.FirebaseApplicationName}/BreakfastMenu.json?access_token=";
 		}
 
+		public static string GetFirebaseBreakfastMenuCategoriesVersionCollectionPath(string categoryId)
+		{
+			return $"https://{Constants.FirebaseApplicationName}/BreakfastMenuCategories/{categoryId}.json?access_token=";
+		}
+
 		public static string GetFirebaseCollectionName<T>() where T : IRequestModel
 		{
 			return typeof(T).Name.Replace("Model", "").Trim() + "s";

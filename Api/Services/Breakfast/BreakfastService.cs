@@ -18,270 +18,318 @@ using System.Threading;
 using Api.Helpers.Concurrency;
 using Newtonsoft.Json;
 using System.Collections.Generic;
+using System.Globalization;
 
 namespace Api.Services.Breakfast
 {
-    public class BreakfastService : IBreakfastService
-    {
-        private BreakfastMenuCache BreakfastMenuCache { get; set; }
-        private ILogger<BreakfastService> Logger { get; set; }
-        private IFirebaseRestClientService FirebaseRestClientService { get; set; }
-        private IKeyGenerator KeyGenerator { get; set; }
-        private IWebHostEnvironment WebHostEnvironment { get; set; }
-        private ApiConfiguration ApiConfiguration { get; set; }
-        private IThreadSafetyGuard<string, BreakfastMenuUpdate> ThreadSafetyGuard { get; set; }
-        //http://www.albahari.com/threading/part2.aspx#_ManualResetEvent
-        private static ManualResetEvent MenuUpdateOperation { get; set; }
+	public class BreakfastService : IBreakfastService
+	{
+		private BreakfastMenuCache BreakfastMenuCache { get; set; }
+		private ILogger<BreakfastService> Logger { get; set; }
+		private IFirebaseRestClientService FirebaseRestClientService { get; set; }
+		private IKeyGenerator KeyGenerator { get; set; }
+		private IWebHostEnvironment WebHostEnvironment { get; set; }
+		private ApiConfiguration ApiConfiguration { get; set; }
+		private IThreadSafetyGuard<string, BreakfastMenuUpdate> ThreadSafetyGuard { get; set; }
+		//http://www.albahari.com/threading/part2.aspx#_ManualResetEvent
+		private static ManualResetEvent MenuUpdateOperation { get; set; }
 
-        static BreakfastService()
-        {
-            MenuUpdateOperation = new ManualResetEvent(true);
-            //Open the gate
-            MenuUpdateOperation.Set();
-        }
+		static BreakfastService()
+		{
+			MenuUpdateOperation = new ManualResetEvent(true);
+			//Open the gate
+			MenuUpdateOperation.Set();
+		}
 
-        public BreakfastService(IWebHostEnvironment webHostEnvironment, IKeyGenerator keyGenerator, IInMemoryCache<BreakfastMenu> breakfastMenuCache, IThreadSafetyGuard<string, BreakfastMenuUpdate> threadSafetyGuard, ILogger<BreakfastService> logger, IOptionsSnapshot<ApiConfiguration> apiConfiguration, IFirebaseRestClientService firebaseRestClientService)
-        {
-            this.ApiConfiguration = apiConfiguration.Value;
-            this.FirebaseRestClientService = firebaseRestClientService;
-            this.BreakfastMenuCache = (BreakfastMenuCache)breakfastMenuCache;
-            this.ThreadSafetyGuard = threadSafetyGuard;
-            this.WebHostEnvironment = webHostEnvironment;
-            this.Logger = logger;
-            this.KeyGenerator = keyGenerator;
-        }
+		public BreakfastService(IWebHostEnvironment webHostEnvironment, IKeyGenerator keyGenerator, IInMemoryCache<BreakfastMenu> breakfastMenuCache, IThreadSafetyGuard<string, BreakfastMenuUpdate> threadSafetyGuard, ILogger<BreakfastService> logger, IOptionsSnapshot<ApiConfiguration> apiConfiguration, IFirebaseRestClientService firebaseRestClientService)
+		{
+			this.ApiConfiguration = apiConfiguration.Value;
+			this.FirebaseRestClientService = firebaseRestClientService;
+			this.BreakfastMenuCache = (BreakfastMenuCache)breakfastMenuCache;
+			this.ThreadSafetyGuard = threadSafetyGuard;
+			this.WebHostEnvironment = webHostEnvironment;
+			this.Logger = logger;
+			this.KeyGenerator = keyGenerator;
+		}
 
-        public async Task Update(BreakfastMenu newBreakfastMenu)
-        {
-            using IDisposable access = await this.ThreadSafetyGuard.Admit(new BreakfastMenuUpdate());
-            {
-                try
-                {
-                    //Close the gate so that any thread calling WaitOne need to wait
-                    MenuUpdateOperation.Reset();
+		public async Task Update(BreakfastMenu newBreakfastMenu)
+		{
+			using IDisposable access = await this.ThreadSafetyGuard.Admit(new BreakfastMenuUpdate());
+			{
+				try
+				{
+					//Close the gate so that any thread calling WaitOne need to wait
+					MenuUpdateOperation.Reset();
 
-                    BreakfastMenu existingMenu = this.BreakfastMenuCache.Get();
-                    int existingVersion = int.Parse(existingMenu.Version);
-                    newBreakfastMenu.Version = (++existingVersion).ToString();
+					BreakfastMenu existingMenu = this.BreakfastMenuCache.Get();
 
-                    await UpdateBreakfastMenuToDatabase(newBreakfastMenu);
+					if (existingMenu == null)
+					{
+						await Start();
+						existingMenu = this.BreakfastMenuCache.Get();
+					}
 
-                    _ = Task.Run(async () =>
-                    {
-                        await UpdateMenuVersionToFirebase(newBreakfastMenu);
-                    });
+					int existingVersion = int.Parse(existingMenu.Version);
+					newBreakfastMenu.Version = (++existingVersion).ToString();
 
-                    this.BreakfastMenuCache.Set(newBreakfastMenu);
-                }
-                catch (Exception ex)
-                {
-                    this.Logger.LogError(ex, ex.Message);
-                    throw;
-                }
-                finally
-                {
-                    //Re Open the gate if no more Breakfast Updates are waiting
-                    if (!(this.ThreadSafetyGuard.WaitingThreads >= 1))
-                        MenuUpdateOperation.Set();
-                }
-            }
-        }
+					SetMenuCategoriesVersions(oldBreakfastMenu: this.BreakfastMenuCache.Get(), newBreakfastMenu: newBreakfastMenu);
 
-        public async Task AddBreakfastMenuItem(BreakfastMenuItemModel newMenuItem)
-        {
-            using IDisposable access = await this.ThreadSafetyGuard.Admit(new BreakfastMenuUpdate());
-            {
-                try
-                {
-                    //Close the gate so that any thread calling WaitOne need to wait
-                    MenuUpdateOperation.Reset();
+					await UpdateBreakfastMenuToDatabase(newBreakfastMenu);
 
-                    BreakfastMenu existingMenu = this.BreakfastMenuCache.Get();
-                    int existingVersion = int.Parse(existingMenu.Version);
-                    BreakfastMenuCategoryModel existingMenuCategory = existingMenu.MenuCategories.FirstOrDefault(category => category.Id == newMenuItem.CategoryId);
+					_ = Task.Run(async () =>
+					{	
+						await UpdateMenuVersionToFirebase(newBreakfastMenu);				
+					});
 
-                    if (existingMenuCategory == null)
-                        throw new InvalidOperationException();
+					this.BreakfastMenuCache.Set(newBreakfastMenu);
+				}
+				catch (Exception ex)
+				{
+					this.Logger.LogError(ex, ex.Message);
+					throw;
+				}
+				finally
+				{
+					//Re Open the gate if no more Breakfast Updates are waiting
+					if (!(this.ThreadSafetyGuard.WaitingThreads >= 1))
+						MenuUpdateOperation.Set();
+				}
+			}
+		}
 
-                    string filename = this.KeyGenerator.GetUniqueId();
-                    newMenuItem.Image = filename;
+		public async Task AddBreakfastMenuItem(BreakfastMenuItemModel newMenuItem)
+		{
+			using IDisposable access = await this.ThreadSafetyGuard.Admit(new BreakfastMenuUpdate());
+			{
+				try
+				{
+					//Close the gate so that any thread calling WaitOne need to wait
+					MenuUpdateOperation.Reset();
 
-                    existingMenuCategory.CategoryItems.Add(newMenuItem);
-                    existingMenu.Version = (++existingVersion).ToString();
+					BreakfastMenu existingMenu = this.BreakfastMenuCache.Get();
+					int existingVersion = int.Parse(existingMenu.Version);
+					BreakfastMenuCategoryModel existingMenuCategory = existingMenu.MenuCategories.FirstOrDefault(category => category.Id == newMenuItem.CategoryId);
 
-                    BreakfastMenu newMenu = existingMenu;
+					if (existingMenuCategory == null)
+						throw new InvalidOperationException();
 
-                    await SaveImageToDisk(filename, newMenuItem.PhotoEncodedString);
+					string filename = this.KeyGenerator.GetUniqueId();
+					newMenuItem.Image = filename;
 
-                    newMenuItem.PhotoEncodedString = string.Empty;
+					existingMenuCategory.CategoryItems.Add(newMenuItem);
+					existingMenu.Version = (++existingVersion).ToString();
 
-                    await UpdateBreakfastMenuToDatabase(newMenu);
+					BreakfastMenu newMenu = existingMenu;
 
-                    this.BreakfastMenuCache.Set(newMenu);
+					await SaveImageToDisk(filename, newMenuItem.PhotoEncodedString);
 
-                    _ = Task.Run(async () =>
-                    {
-                        await UpdateMenuVersionToFirebase(newMenu);
-                    });
-                }
-                catch (Exception ex)
-                {
-                    this.Logger.LogError(ex, ex.Message);
-                    throw;
-                }
-                finally
-                {
-                    //Re Open the gate if no more Breakfast Updates are waiting
-                    if (!(this.ThreadSafetyGuard.WaitingThreads >= 1))
-                        MenuUpdateOperation.Set();
-                }
-            }
-        }
+					newMenuItem.PhotoEncodedString = string.Empty;
 
-        private async Task SaveImageToDisk(string filename, string photoEncodedString)
-        {
-            if (string.IsNullOrWhiteSpace(photoEncodedString))
-                return;
+					await UpdateBreakfastMenuToDatabase(newMenu);
 
-            byte[] data = Convert.FromBase64String(photoEncodedString);
+					this.BreakfastMenuCache.Set(newMenu);
 
-            Image bitmap;
-            using (MemoryStream inStream = new MemoryStream(data))
-            {
-                bitmap = Image.FromStream(inStream);
-            }
+					_ = Task.Run(async () =>
+					{
+						await UpdateMenuVersionToFirebase(newMenu);
+					});
+				}
+				catch (Exception ex)
+				{
+					this.Logger.LogError(ex, ex.Message);
+					throw;
+				}
+				finally
+				{
+					//Re Open the gate if no more Breakfast Updates are waiting
+					if (!(this.ThreadSafetyGuard.WaitingThreads >= 1))
+						MenuUpdateOperation.Set();
+				}
+			}
+		}
 
-            try
-            {
-                string contentRootPath = this.WebHostEnvironment.ContentRootPath;
-                string imagePath = contentRootPath + $"\\Images\\Breakfast\\{filename}.jpg";
+		private async Task SaveImageToDisk(string filename, string photoEncodedString)
+		{
+			if (string.IsNullOrWhiteSpace(photoEncodedString))
+				return;
 
-                using (MemoryStream memory = new MemoryStream())
-                {
-                    Bitmap copy = new Bitmap(bitmap);
-                    copy.Save(memory, ImageFormat.Jpeg);
+			byte[] data = Convert.FromBase64String(photoEncodedString);
 
-                    memory.Position = 0;
-                    byte[] image = new byte[memory.Length + 1];
-                    memory.Read(image, 0, image.Length);
+			Image bitmap;
+			using (MemoryStream inStream = new MemoryStream(data))
+			{
+				bitmap = Image.FromStream(inStream);
+			}
 
-                    using (FileStream fs = new FileStream(imagePath, FileMode.Create, FileAccess.ReadWrite))
-                    {
-                        await fs.WriteAsync(image, 0, image.Length);
-                    }
+			try
+			{
+				string contentRootPath = this.WebHostEnvironment.ContentRootPath;
+				string imagePath = contentRootPath + $"\\Images\\Breakfast\\{filename}.jpg";
 
-                    copy.Dispose();
-                }
-            }
-            catch (Exception ex)
-            {
-                this.Logger.LogError(ex, ex.Message);
-            }
-            finally
-            {
-                bitmap.Dispose();
-            }
-        }
+				using (MemoryStream memory = new MemoryStream())
+				{
+					Bitmap copy = new Bitmap(bitmap);
+					copy.Save(memory, ImageFormat.Jpeg);
 
-        private async Task UpdateMenuVersionToFirebase(BreakfastMenu newBreakfastMenu)
-        {
-            string jsonPatch = "{" + $"\"Version\":{newBreakfastMenu.Version}" + "}";
+					memory.Position = 0;
+					byte[] image = new byte[memory.Length + 1];
+					memory.Read(image, 0, image.Length);
 
-            await this.FirebaseRestClientService.UpdateCollectionItem(Utils.GetFirebaseBreakfastMenuVersionCollectionPath(), jsonPatch);
-        }
+					using (FileStream fs = new FileStream(imagePath, FileMode.Create, FileAccess.ReadWrite))
+					{
+						await fs.WriteAsync(image, 0, image.Length);
+					}
 
-        private async Task UpdateBreakfastMenuToDatabase(BreakfastMenu model)
-        {
-            using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
-            {
-                await connection.ExecuteAsync("Update Data " +
-                        "SET Value = @Value" +
-                        " WHERE DataType = @DataType",
-                        new
-                        {
-                            @DataType = "BreakfastMenu",
-                            @Value = Newtonsoft.Json.JsonConvert.SerializeObject(model)
-                        });
-            }
-        }
+					copy.Dispose();
+				}
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+			}
+			finally
+			{
+				bitmap.Dispose();
+			}
+		}
 
-        private async Task<BreakfastMenu> GetBreakfastMenuFromDataBase()
-        {
-            BreakfastMenu breakfastMenu;
+		private async Task UpdateMenuVersionToFirebase(BreakfastMenu newBreakfastMenu)
+		{
+			string jsonPatch = "{" + $"\"Version\":{newBreakfastMenu.Version}" + "}";
 
-            using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
-            {
-                await connection.OpenAsync();
+			await this.FirebaseRestClientService.UpdateCollectionItem(Utils.GetFirebaseBreakfastMenuVersionCollectionPath(), jsonPatch);
+		}
 
-                string sqlStatement =
-                    @"Select Value from Data 
+		private void SetMenuCategoriesVersions(BreakfastMenu oldBreakfastMenu, BreakfastMenu newBreakfastMenu)
+		{
+			foreach (BreakfastMenuCategoryModel category in newBreakfastMenu.MenuCategories)
+			{
+				BreakfastMenuCategoryModel oldCategory = oldBreakfastMenu.MenuCategories.FirstOrDefault(c => c.Id == category.Id);
+
+				string currentVersion = oldCategory?.Version;
+				string nextVersion;
+				if (string.IsNullOrEmpty(currentVersion))
+				{
+					nextVersion = "1";
+				}
+				else
+				{
+					string oldCategoryJsonString = JsonConvert.SerializeObject(oldCategory.CategoryItems, new JsonSerializerSettings { Culture = CultureInfo.InvariantCulture });
+					string newCategoryJsonString = JsonConvert.SerializeObject(category.CategoryItems, new JsonSerializerSettings { Culture = CultureInfo.InvariantCulture });
+					if (oldCategoryJsonString != newCategoryJsonString)
+					{
+						nextVersion = (int.Parse(currentVersion) + 1).ToString();
+					}
+					else
+					{
+						nextVersion = currentVersion;
+					}
+				}
+
+				category.Version = nextVersion;
+			}
+		}
+
+		private async Task UpdateBreakfastMenuToDatabase(BreakfastMenu model)
+		{
+			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			{
+				await connection.ExecuteAsync("Update Data " +
+						"SET Value = @Value" +
+						" WHERE DataType = @DataType",
+						new
+						{
+							@DataType = "BreakfastMenu",
+							@Value = JsonConvert.SerializeObject(model)
+						});
+			}
+		}
+
+		private async Task<BreakfastMenu> GetBreakfastMenuFromDataBase()
+		{
+			try
+			{
+				BreakfastMenu breakfastMenu;
+
+			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			{
+				await connection.OpenAsync();
+
+				string sqlStatement =
+					@"Select Value from Data 
 					WHERE DataType = 'BreakfastMenu';";
 
-                string mealMenuJson = await connection.QueryFirstOrDefaultAsync<string>(sqlStatement);
-                breakfastMenu = Newtonsoft.Json.JsonConvert.DeserializeObject<Framework.Models.BreakfastMenu>(mealMenuJson);
-            }
+				string mealMenuJson = await connection.QueryFirstOrDefaultAsync<string>(sqlStatement);
+				breakfastMenu = Newtonsoft.Json.JsonConvert.DeserializeObject<Framework.Models.BreakfastMenu>(mealMenuJson);
+			}
 
-            return breakfastMenu;
-        }
+			return breakfastMenu;
+			}
+			catch(Exception ex)
+			{
+				this.Logger.LogError(ex,ex.Message);
+				throw;
+			}
+		}
 
-        public BreakfastMenu GetBreakfastMenu()
-        {
-            try
-            {
-                return this.BreakfastMenuCache.Get();
-            }
-            catch (Exception ex)
-            {
-                this.Logger.LogError(ex, ex.Message);
-                throw;
-            }
-        }
+		public BreakfastMenu GetBreakfastMenu()
+		{
+			try
+			{
+				return this.BreakfastMenuCache.Get();
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+				throw;
+			}
+		}
 
-        public async Task<SubmitBreakfastRequestResult> SubmitBreakfastRequest(BreakfastRequest breakfastRequest)
-        {
-            try
-            {
-                //Wait until any update operation on the menu completes
-                MenuUpdateOperation.WaitOne();
+		public async Task<SubmitBreakfastRequestResult> SubmitBreakfastRequest(BreakfastRequest breakfastRequest)
+		{
+			try
+			{
+				//Wait until any update operation on the menu completes
+				MenuUpdateOperation.WaitOne();
 
-                string jsonString = JsonConvert.SerializeObject(breakfastRequest);
+				string jsonString = JsonConvert.SerializeObject(breakfastRequest);
 
-                //Check that every item in the request is available
-                string breakfastVersion = this.BreakfastMenuCache.Get().Version;
-                List<BreakfastMenuItemFlatModel> latestBreakfastMenuItems = this.BreakfastMenuCache.Get().ToBreakfastMenuItemFlatModels();
+				//Check that every item in the request is available
+				string breakfastVersion = this.BreakfastMenuCache.Get().Version;
+				List<BreakfastMenuItemFlatModel> latestBreakfastMenuItems = this.BreakfastMenuCache.Get().ToBreakfastMenuItemFlatModels();
 
-                bool allItemsAreAvailable = breakfastRequest.BasketItems.Select(basketItem => basketItem.Value.Id).All(id => latestBreakfastMenuItems.FirstOrDefault(s => s.Id == id)?.IsAvailable ?? false);
+				bool allItemsAreAvailable = breakfastRequest.BasketItems.Select(basketItem => basketItem.Value.Id).All(id => latestBreakfastMenuItems.FirstOrDefault(s => s.Id == id)?.IsAvailable ?? false);
 
-                if (allItemsAreAvailable)
-                {
-                    string reuestKey = await this.FirebaseRestClientService.CreateCollectionItem<BreakfastRequest>(Utils.GetFirebaseCollectionPath<BreakfastRequest>(), jsonString);
+				if (allItemsAreAvailable)
+				{
+					string reuestKey = await this.FirebaseRestClientService.CreateCollectionItem<BreakfastRequest>(Utils.GetFirebaseCollectionPath<BreakfastRequest>(), jsonString);
 
-                    //Check the version if after the post on firebase the menu has been updated
-                    if (breakfastVersion != this.BreakfastMenuCache.Get().Version)
-                    {
-                        return new SubmitBreakfastRequestResult { Key = null, MenuChanged = true };
-                    }
+					//Check the version if after the post on firebase the menu has been updated
+					if (breakfastVersion != this.BreakfastMenuCache.Get().Version)
+					{
+						return new SubmitBreakfastRequestResult { Key = null, MenuChanged = true };
+					}
 
-                    return new SubmitBreakfastRequestResult { Key = reuestKey, MenuChanged = false };
-                }
-                else
-                {
-                    return new SubmitBreakfastRequestResult { Key = null, MenuChanged = true };
-                }
-            }
-            catch (Exception ex)
-            {
-                this.Logger.LogError(ex, ex.Message);
-                throw;
-            }
-        }
+					return new SubmitBreakfastRequestResult { Key = reuestKey, MenuChanged = false };
+				}
+				else
+				{
+					return new SubmitBreakfastRequestResult { Key = null, MenuChanged = true };
+				}
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+				throw;
+			}
+		}
 
-        public async Task Start()
-        {
-            BreakfastMenu mealMenu = await GetBreakfastMenuFromDataBase();
+		public async Task Start()
+		{
+			BreakfastMenu mealMenu = await GetBreakfastMenuFromDataBase();
 
-            if (mealMenu != null)
-                this.BreakfastMenuCache.Set(mealMenu);
-        }
-    }
+			if (mealMenu != null)
+				this.BreakfastMenuCache.Set(mealMenu);
+		}
+	}
 }

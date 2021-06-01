@@ -6,16 +6,21 @@ using System;
 using System.Threading.Tasks;
 using Api.Filters;
 using Framework.Common;
+using System.Diagnostics;
+using Microsoft.Extensions.Logging;
+using Framework.Helpers;
 
 namespace Api.Controllers
 {
 	public class BreakfastController : ControllerBase
 	{
 		private IBreakfastService BreakfastMenuService { get; set; }
+		private ILogger<BreakfastController> Logger { get; set; }
 
-		public BreakfastController(IBreakfastService breakfastMenuService)
+		public BreakfastController(IBreakfastService breakfastMenuService, ILogger<BreakfastController> logger)
 		{
 			this.BreakfastMenuService = breakfastMenuService;
+			this.Logger = logger;
 		}
 
 		[Route("GetBreakfastMenu")]
@@ -72,7 +77,16 @@ namespace Api.Controllers
 		{
 			try
 			{
+				this.Logger.LogInformation($"{nameof(SubmitBreakfastRequest)} on {Utils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")}" );
+
+				var submitBreakfastRequestStopWatch = new Stopwatch();
+				submitBreakfastRequestStopWatch.Start();
+
 				SubmitBreakfastRequestResult submitBreakfastRequestResult = await this.BreakfastMenuService.SubmitBreakfastRequest(breakfastRequest);
+				
+				submitBreakfastRequestStopWatch.Stop();
+
+				this.Logger.LogInformation($"{nameof(SubmitBreakfastRequest)} took {submitBreakfastRequestStopWatch.Elapsed}");
 
 				return Ok(submitBreakfastRequestResult);
 			}

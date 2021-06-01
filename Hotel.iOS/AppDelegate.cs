@@ -91,6 +91,8 @@ namespace Hotel.iOS
             //Results to true when app launches from a notification
             if (launchOptions != null && (launchOptions[UIApplication.LaunchOptionsRemoteNotificationKey] != null))
             {
+                Analytics.TrackEvent("Notification came and the app was closed");
+
                 NotificationBase notification = null;
 
                 NSDictionary options = launchOptions[UIApplication.LaunchOptionsRemoteNotificationKey] as NSDictionary;

@@ -5,8 +5,6 @@ namespace Framework.Models
 	public class Reservation: CreateReservationRequest
 	{
 		public string ReservationCode { get; set; }
-
-		public string InstallationId { get; set; }
 	}
 
 	public class CreateReservationRequest
