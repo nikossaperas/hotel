@@ -49,8 +49,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/breakfast_request_category_items_guideline"/>
 
-
-      <androidx.cardview.widget.CardView
+    <androidx.cardview.widget.CardView
         android:id="@+id/breakfast_request_category_item_two_cardview"
         android:layout_width="132dp"
         android:layout_height="132dp"

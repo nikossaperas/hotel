@@ -13,6 +13,7 @@ namespace Api.Interfaces
 		Task<IEnumerable<Reservation>>GetReservationsForCheckInDate(DateTime checkInDate);		
 		Task<IEnumerable<Reservation>> GetReservationsForCheckOutDate(DateTime checkOutDate);
 		Task<Dictionary<string, bool>> CreateReservations(List<Reservation> reservations);
+		Task<IEnumerable<ClientInstallation>> GetInstallationsForReservationCode(string reservationCode);
 		Task CreatePMSReservations();
 	}
 }

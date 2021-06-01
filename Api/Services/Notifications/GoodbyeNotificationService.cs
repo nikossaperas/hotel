@@ -2,6 +2,7 @@
 using Api.Interfaces;
 using Framework.Common;
 using Framework.Helpers;
+using Framework.Models;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using System;
@@ -39,13 +40,19 @@ namespace Api.Services.Notifications
 				await this.NotificationsService.SaveNotification(Utils.GetCurrentLocalDateTime().Date, Enums.NotificationType.Goodbye);
 
 				//Get all Reservations that checkout Today!
-				IList<Framework.Models.Reservation> todaysCheckOuts = (await ReservationsService.GetReservationsForCheckOutDate(Utils.GetCurrentLocalDateTime().Date)).ToList();
+				IList<Reservation> todaysCheckOuts = (await ReservationsService.GetReservationsForCheckOutDate(Utils.GetCurrentLocalDateTime().Date)).ToList();
 
-				foreach (string tag in todaysCheckOuts.Select(ci => ci.InstallationId).Where(intallationId => !string.IsNullOrEmpty(intallationId)))
+				foreach (string reservationCode in todaysCheckOuts.Select(ci => ci.ReservationCode))
 				{
-					//Sending notification to specific instalationId(tag)!
-					this.Logger.LogInformation($"Sending Goodbye notification on {Utils.GetCurrentLocalDateTime():dd/MM/yyyy HH:mm} to tag: {tag}");
-					await this.AzureNotificationsService.SendGoodbyeNotification($"Thank you for staying with us!", tag);
+					//InstallationIds for every ReservationCode
+					IList<ClientInstallation> clientInstallations = (await ReservationsService.GetInstallationsForReservationCode(reservationCode)).ToList();
+
+					foreach (string tag in clientInstallations.Select(ci => ci.InstallationId))
+					{
+						//Sending notification to specific instalationId(tag)!
+						this.Logger.LogInformation($"Sending Goodbye notification on {Utils.GetCurrentLocalDateTime():dd/MM/yyyy HH:mm} to tag: {tag}");
+						await this.AzureNotificationsService.SendGoodbyeNotification($"Thank you for staying with us!", tag);
+					}
 				}
 			}
 			catch (Exception ex)

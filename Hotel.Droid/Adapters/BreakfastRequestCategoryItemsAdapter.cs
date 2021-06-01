@@ -14,6 +14,8 @@ using AndroidX.Core.Content;
 using Xamarin.Essentials;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.Interfaces;
+using Framework.Common;
+using System.Linq;
 
 namespace Hotel.Droid.Adapters
 {
@@ -26,7 +28,7 @@ namespace Hotel.Droid.Adapters
 		public BreakfastRequestCategoryItemsAdapter(List<BreakfastMenuItemFlatModel> models, string menuVersion)
 		{
 			this.BreakfastCategoryItemsModels = models;
-			this.MenuVersion = menuVersion;			
+			this.MenuVersion = menuVersion;
 		}
 
 		public BreakfastRequestCategoryItemsAdapter()
@@ -102,9 +104,13 @@ namespace Hotel.Droid.Adapters
 			{
 				try
 				{
+					var imagePixelsWidth = DroidUtils.GetPixelsFromDP(itemHolder.ImageViewOne.Context, 132);
+					var imagePixelsHeight = imagePixelsWidth;
+
 					var drawableOne = await ImageService.Instance
-						 .LoadUrl(Urls.GetBreakfastImageUrl(imageName,DroidUtils.GetPixelsFromDP(itemHolder.ImageViewOne.Context,44),DroidUtils.GetPixelsFromDP(itemHolder.ImageViewOne.Context,44)))
-						 .Retry(3)						 
+						 .LoadUrl(Urls.GetBreakfastImageUrl(imageName, imagePixelsWidth, imagePixelsHeight))
+						 .DownSample(imagePixelsWidth, imagePixelsHeight)
+						 .Retry(Constants.ImageRetryAttempts)
 						 .AsBitmapDrawableAsync();
 
 					Bitmap blackAndWhiteBitmap = null;
@@ -138,10 +144,14 @@ namespace Hotel.Droid.Adapters
 			Task.Run(async () =>
 			{
 				try
-				{					
+				{
+					var imagePixelsWidth = DroidUtils.GetPixelsFromDP(itemHolder.ImageViewOne.Context, 132);
+					var imagePixelsHeight = imagePixelsWidth;
+
 					var drawableTwo = await ImageService.Instance
-						 .LoadUrl(Urls.GetBreakfastImageUrl(imageName,DroidUtils.GetPixelsFromDP(itemHolder.ImageViewTwo.Context,44),DroidUtils.GetPixelsFromDP(itemHolder.ImageViewTwo.Context,44)))
-						 .Retry(3)						
+						 .LoadUrl(Urls.GetBreakfastImageUrl(imageName, imagePixelsWidth, imagePixelsHeight))
+						 .DownSample(imagePixelsWidth, imagePixelsHeight)
+						 .Retry(Constants.ImageRetryAttempts)
 						 .AsBitmapDrawableAsync();
 
 					Bitmap blackAndWhiteBitmap = null;
@@ -207,6 +217,11 @@ namespace Hotel.Droid.Adapters
 		public string GetMenuVersion()
 		{
 			return this.MenuVersion;
+		}
+
+		public string GetCategoryVersion()
+		{
+			return this.BreakfastCategoryItemsModels.FirstOrDefault()?.CategoryVersion ?? string.Empty;
 		}
 
 		public void Destroy()

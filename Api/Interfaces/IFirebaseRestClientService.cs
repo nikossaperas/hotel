@@ -11,6 +11,6 @@ namespace Api.Interfaces
 		Task ClearBasicServiceRequests<T>() where T : IRequestModel;
 		Task<T> GetCollectionItem<T>(string collectionPath) where T : IRequestModel;
 		Task<List<T>> GetCollectionItems<T>(string collectionPath) where T : IRequestModel;
-		Task<string> CreateCollectionItem<T>(string collectionPath, string jsonString) where T : IRequestModel;
+		Task<string> CreateCollectionItem<T>(string collectionPath, string jsonString) where T : IRequestModel;		
 	}
 }
