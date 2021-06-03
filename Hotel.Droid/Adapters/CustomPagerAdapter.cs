@@ -6,7 +6,8 @@ using Hotel.Droid.Fragments;
 
 namespace Hotel.Droid.Adapters
 {
-	public class CustomPagerAdapter : FragmentStatePagerAdapter //https://stackoverflow.com/questions/51131172/fragmentstatepageradapter-is-deprecated-from-api-27
+	//Since AndroidX FragmentStatePager Adapter is depricated - use ViewPager2 with Fragment instead https://stackoverflow.com/questions/51131172/fragmentstatepageradapter-is-deprecated-from-api-27 
+	public class CustomPagerAdapter : FragmentStatePagerAdapter 
 	{
 		private List<Fragment> fragments;
 		private Dictionary<int, Fragment> registeredFragments;

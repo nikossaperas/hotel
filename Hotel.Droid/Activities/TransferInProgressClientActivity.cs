@@ -29,6 +29,8 @@ using Framework.Helpers;
 using Hotel.Droid.Listeners;
 using Hotel.Droid.Services;
 using Microsoft.AppCenter.Crashes;
+using System.Threading.Tasks;
+
 
 namespace Hotel.Droid.Activities
 {
@@ -131,6 +133,11 @@ namespace Hotel.Droid.Activities
 				}
 				else
 				{
+					Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(async () =>
+					{
+						await CheckGPSPermission();
+					});
+
 					GetTransferRequest();
 				}
 			}
@@ -234,23 +241,19 @@ namespace Hotel.Droid.Activities
 			if (firebaseTransferRequestEventListener != null)
 				firebaseCheckForTransferRequestQuery?.RemoveEventListener(firebaseTransferRequestEventListener);
 
-			if (this.currentRequestKey != null)
-			{
-				if (firebaseCheckForTransferRequestQuery == null)
-				{
-					firebaseCheckForTransferRequestQuery =
-								ServicesProvider.FirebaseClient.Instance
-								.GetReference(Utils.GetCollectionName(Enums.HotelServices.Transfer))
-								.Child(this.currentRequestKey);
-				}
-
-				firebaseTransferRequestEventListener = new FirebaseTransferRequestEventListener(this);
-				firebaseCheckForTransferRequestQuery.AddListenerForSingleValueEvent(firebaseTransferRequestEventListener);
-			}
-			else
-			{
+			if (this.currentRequestKey == null)
 				Finish();
+
+			if (firebaseCheckForTransferRequestQuery == null)
+			{
+				firebaseCheckForTransferRequestQuery =
+							ServicesProvider.FirebaseClient.Instance
+							.GetReference(Utils.GetCollectionName(Enums.HotelServices.Transfer))
+							.Child(this.currentRequestKey);
 			}
+
+			firebaseTransferRequestEventListener = new FirebaseTransferRequestEventListener(this);
+			firebaseCheckForTransferRequestQuery.AddListenerForSingleValueEvent(firebaseTransferRequestEventListener);
 		}
 
 		private void InitTransferInProgressFlow()
@@ -290,6 +293,20 @@ namespace Hotel.Droid.Activities
 			};
 
 			this.heartBeatObservable = this.heartBeatSubject.AsObservable().Timeout(TimeSpan.FromSeconds(29)).Catch(heartBeatExceptionHandler);
+		}
+
+		private async Task CheckGPSPermission()
+		{
+			Xamarin.Essentials.PermissionStatus locationAlways = await Xamarin.Essentials.Permissions.CheckStatusAsync<Xamarin.Essentials.Permissions.LocationAlways>();
+			Xamarin.Essentials.PermissionStatus locationWhenInUse = await Xamarin.Essentials.Permissions.CheckStatusAsync<Xamarin.Essentials.Permissions.LocationWhenInUse>();
+			if (!(locationAlways == Xamarin.Essentials.PermissionStatus.Granted || locationWhenInUse == Xamarin.Essentials.PermissionStatus.Granted))
+			{
+				Xamarin.Essentials.PermissionStatus status = await Xamarin.Essentials.Permissions.RequestAsync<Xamarin.Essentials.Permissions.LocationWhenInUse>();
+				if (status != Xamarin.Essentials.PermissionStatus.Granted)
+				{
+					UIHelper.ShowSnackBar(this, GetString(Resource.String.no_gps_permission_message), Snackbar.LengthLong);
+				}
+			}
 		}
 
 		private void RequestTransferRequestStatusUpdates()
@@ -534,7 +551,7 @@ namespace Hotel.Droid.Activities
 			{
 				this.fusedLocationProviderClient = LocationServices.GetFusedLocationProviderClient(this);
 				this.fusedLocationProviderListener = new FusedLocationListener(this);
-				this.fusedLocationProviderClient.RequestLocationUpdates(new LocationRequest(), this.fusedLocationProviderListener, null);
+				this.fusedLocationProviderClient.RequestLocationUpdates(LocationRequest.Create(), this.fusedLocationProviderListener, null);
 			}
 		}
 
@@ -553,7 +570,7 @@ namespace Hotel.Droid.Activities
 			this.clientLatestLocation = new TransferRequestInProgressLocationModel { LatestUpdate = DroidUtils.GetCurrentLocalDateTime(), LatestLocation = latestLocation };
 
 			AddMarkerOnMap(Enums.TransferInProgressMode.Client, new LatLng(location.Latitude, location.Longitude));
-			
+
 			FirebaseTransferRequestInProgressUpdateLocationPostTask updateClientLocationTask = new FirebaseTransferRequestInProgressUpdateLocationPostTask(this.currentInProgressKey, clientLatestLocationString, Enums.TransferInProgressMode.Client);
 			updateClientLocationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
@@ -638,7 +655,7 @@ namespace Hotel.Droid.Activities
 
 			GetTransferRequest();
 		}
-		
+
 		public void HandleTransferRequest(TransferRequest model)
 		{
 			if (model.Status == Enums.TransferRequestStatus.Paid || model.Status == Enums.TransferRequestStatus.InProgress)
