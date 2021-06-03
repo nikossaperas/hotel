@@ -134,6 +134,11 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/InfoItemsImages/{imageName}";
 		}
 
+		public static string GetInfoItemImageUrl(string imageName,int width,int height)
+		{
+			return $"https://{Constants.ApplicationDomain}/InfoItemsImages/{imageName}/{width}/{height}";
+		}
+
 		public static string GetVerifyPartnerUrl(string partnerCode, string installationId)
 		{
 			return $"https://{Constants.ApplicationDomain}/VerifyPartner/{partnerCode}/{installationId}";
