@@ -286,7 +286,7 @@ namespace Hotel.Droid.Fragments
 				{
 					this.transferRequestModelKey = transferRequestModel.Key;
 
-					if (senderView.Id == Resource.Id.requested_service_item_image || senderView.Id  == Resource.Id.requested_service_clickable_constraint)
+					if (senderView.Id == Resource.Id.requested_service_item_image || senderView.Id == Resource.Id.requested_service_clickable_constraint)
 					{
 						this.requestedServiceDetailsDialog?.Dismiss();
 						this.requestedServiceDetailsDialog = new MapDialogFragment(transferRequestModel);
@@ -294,37 +294,8 @@ namespace Hotel.Droid.Fragments
 					}
 					else if (senderView.Id == Resource.Id.requested_service_item_inprogress_button)
 					{
-						if (CheckGPSPermission())
-						{
-							GoToTransferInProgressActivity(this.transferRequestModelKey, Enums.PaymentType.TransferRequest);
-						}
+						GoToTransferInProgressActivity(this.transferRequestModelKey, Enums.PaymentType.TransferRequest);
 					}
-				}
-			}
-		}
-
-		public bool CheckGPSPermission()
-		{
-			if (this.Activity.CheckSelfPermission(Manifest.Permission.AccessFineLocation) != Permission.Granted)
-			{
-				this.RequestPermissions(new[] { Manifest.Permission.AccessFineLocation }, Resources.GetInteger(Resource.Integer.MY_PERMISSIONS_REQUEST_ACCESS_LOCATION));
-				return false;
-			}
-			return true;
-		}
-
-		public override void OnRequestPermissionsResult(int requestCode, string[] permissions, [GeneratedEnum] Permission[] grantResults)
-		{
-			base.OnRequestPermissionsResult(requestCode, permissions, grantResults);
-			if (requestCode == Resources.GetInteger(Resource.Integer.MY_PERMISSIONS_REQUEST_ACCESS_LOCATION))
-			{
-				if (grantResults.Any() && grantResults[0] == Permission.Granted)
-				{
-					GoToTransferInProgressActivity(this.transferRequestModelKey, Enums.PaymentType.TransferRequest);
-				}
-				else
-				{
-					UIHelper.ShowSnackBar(this.Activity, GetString(Resource.String.no_gps_permission_message), Snackbar.LengthLong);
 				}
 			}
 		}
