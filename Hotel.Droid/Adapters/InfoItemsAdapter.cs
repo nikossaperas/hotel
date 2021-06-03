@@ -64,12 +64,9 @@ namespace Hotel.Droid.Adapters
 				{
 					try
 					{	
-						var imagePixelsWidth = DroidUtils.GetPixelsFromDP(infoItemHolder.Image.Context, 280);
-					    var imagePixelsHeight = imagePixelsWidth;
-
 						await ImageService.Instance
-							.LoadUrl(Urls.GetInfoItemImageUrl(infoItem.ImageName, imagePixelsWidth, imagePixelsHeight))
-							.DownSample(imagePixelsWidth, imagePixelsHeight)
+							.LoadUrl(Urls.GetInfoItemImageUrl(infoItem.ImageName))
+							.DownSample(0, DroidUtils.GetPixelsFromDP(infoItemHolder.Image.Context, 280))
 							.Success(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.Info.ToString(), infoItem.ImageName); })
 							.Retry(Constants.ImageRetryAttempts)
 							.CacheKey(infoItem.ImageName)
