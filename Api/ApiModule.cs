@@ -28,6 +28,7 @@ using Framework.Models.Stripe;
 using Api.Helpers.Concurrency;
 using Api.Services.Breakfast;
 using Api.Services.ViewRender;
+using Api.Services.Sunbed;
 
 namespace Api
 {
@@ -46,10 +47,12 @@ namespace Api
 			builder.RegisterType<CustomJobFactory>().As<ICustomJobFactory>().SingleInstance();
 			builder.RegisterType<LogInCache>().As<IInMemoryCache<ReceptionLogInResponse>>().SingleInstance();
 			builder.RegisterType<StripeCache>().As<IInMemoryCache<PaymentRequest>>().SingleInstance();
-			builder.RegisterType<AggregateCriticalSection<string,ServiceRequestUpdate>>().As<IAggregateCriticalSection<string,ServiceRequestUpdate>>().SingleInstance();
+			builder.RegisterType<AggregateCriticalSection<string,ServiceRequestUpdate>>().As<IAggregateCriticalSection<string,ServiceRequestUpdate>>().SingleInstance();			
 			builder.RegisterType<ThreadSafetyGuard<string, ServiceRequestUpdate>>().As<IThreadSafetyGuard<string, ServiceRequestUpdate>>().SingleInstance();
 			builder.RegisterType<AggregateCriticalSection<string,BreakfastMenuUpdate>>().As<IAggregateCriticalSection<string,BreakfastMenuUpdate>>().SingleInstance();
 			builder.RegisterType<ThreadSafetyGuard<string, BreakfastMenuUpdate>>().As<IThreadSafetyGuard<string, BreakfastMenuUpdate>>().SingleInstance();
+			builder.RegisterType<AggregateCriticalSection<string,SunbedRequest>>().As<IAggregateCriticalSection<string,SunbedRequest>>().SingleInstance();
+			builder.RegisterType<ThreadSafetyGuard<string, SunbedRequest>>().As<IThreadSafetyGuard<string, SunbedRequest>>().SingleInstance();
 
 			builder.RegisterType<EventsService>().As<IEventsService>().InstancePerDependency();
 			builder.RegisterType<AzureNotificationsService>().As<IAzureNotificationsService>().InstancePerDependency();
@@ -75,6 +78,7 @@ namespace Api
 			builder.RegisterType<HotelServices>().As<IHotelServices>().InstancePerLifetimeScope();
 			builder.RegisterType<IdentityService>().As<IIdentityService>().InstancePerLifetimeScope();
 			builder.RegisterType<ViewRenderService>().As<IViewRenderService>().InstancePerLifetimeScope();
+			builder.RegisterType<SunbedService>().As<ISunbedService>().InstancePerLifetimeScope();
 		}
 	}
 }
