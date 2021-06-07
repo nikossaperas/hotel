@@ -36,11 +36,6 @@ namespace Hotel.iOS
             CardViewContentUIView.Layer.CornerRadius = 20.0f;
             CardViewContentUIView.Layer.MasksToBounds = true;
 
-            //Vertiacally align text View's inner "More" text
-            //var deadSpace = MoreLinkUITextView.Bounds.Size.Height - MoreLinkUITextView.ContentSize.Height;
-            //var inset = (float)Math.Max(0, deadSpace / 2.0);
-            //MoreLinkUITextView.ContentInset = new UIEdgeInsets(inset, MoreLinkUITextView.ContentInset.Left, inset, MoreLinkUITextView.ContentInset.Right);
-
             this.InfoItemUIImageView.ContentMode = UIViewContentMode.ScaleAspectFill;
 
             this.CardViewMade = true;
@@ -75,12 +70,16 @@ namespace Hotel.iOS
 
         private void SetImage(string imageName,string id)
         {
+            int heightinPixels = UIHelpers.GetPixelsFromPoints((int)this.InfoItemUIImageView.Frame.Size.Height);
+
             Task.Run(async () => {
 
                 try
                 {
+
                     FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
                    .LoadUrl(Urls.GetInfoItemImageUrl(imageName))
+                   .DownSample(0, heightinPixels)
                    .Retry(Constants.ImageRetryAttempts);
 
                     UIImage uiImage = await getImageTask.AsUIImageAsync();

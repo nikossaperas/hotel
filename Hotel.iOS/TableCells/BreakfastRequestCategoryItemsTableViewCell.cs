@@ -51,8 +51,7 @@ namespace Hotel.iOS
         }
 
         private void SetImageOne(string imageName, string id, bool isAvailable)
-        {
-            int widthPixelsSize = UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageWidth());
+        {            
             int heightPixelsSize = UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageHeight());
 
             Task.Run(async () =>
@@ -63,8 +62,8 @@ namespace Hotel.iOS
                         return;
 
                     FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
-                     .LoadUrl(Urls.GetBreakfastImageUrl(imageName, widthPixelsSize, heightPixelsSize))
-                     .DownSample(widthPixelsSize, heightPixelsSize)
+                     .LoadUrl(Urls.GetBreakfastImageUrl(imageName, 0, heightPixelsSize))
+                     .DownSample(0, heightPixelsSize)
                      .Retry(Constants.ImageRetryAttempts);
 
                     UIImage uiImageOne = await getImageTask.AsUIImageAsync();
