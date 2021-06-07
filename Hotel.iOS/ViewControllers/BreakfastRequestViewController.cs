@@ -361,19 +361,28 @@ namespace Hotel.iOS
 
             public override UITableViewCell GetCell(UITableView tableView, NSIndexPath indexPath)
             {
-                var tableCell = tableView.DequeueReusableCell("BreakfastRequestCategoryItemTableViewCell");
-
-                tableCell.SelectionStyle = UITableViewCellSelectionStyle.None;
-
-                BreakfastMenuItemFlatModel categoryItem = this.MenuCategories?.ElementAtOrDefault(indexPath.Row);
-                if (tableCell is BreakfastRequestCategoryItemTableViewCell breakfastRequestCategoryItemTableViewCell && categoryItem != null)
+                if (indexPath.Row < GetRowsCount())
                 {
-                    breakfastRequestCategoryItemTableViewCell.MakeCardView();
-                    breakfastRequestCategoryItemTableViewCell.UpdateContent(categoryItem);
-                }
+                    var tableCell = tableView.DequeueReusableCell("BreakfastRequestCategoryItemTableViewCell");
 
-                tableCell.Tag = indexPath.Row;
-                return tableCell;
+                    tableCell.SelectionStyle = UITableViewCellSelectionStyle.None;
+
+                    BreakfastMenuItemFlatModel categoryItem = this.MenuCategories?.ElementAtOrDefault(indexPath.Row);
+                    if (tableCell is BreakfastRequestCategoryItemTableViewCell breakfastRequestCategoryItemTableViewCell && categoryItem != null)
+                    {
+                        breakfastRequestCategoryItemTableViewCell.MakeCardView();
+                        breakfastRequestCategoryItemTableViewCell.UpdateContent(categoryItem);
+                    }
+
+                    tableCell.Tag = indexPath.Row;
+                    return tableCell;
+                }
+                else
+                {
+                    //Footer Cell
+                    var tableCell = tableView.DequeueReusableCell("BreakfastRequestCategoryItemFooterTableViewCell");
+                    return tableCell;
+                }               
             }
 
             public override nint NumberOfSections(UITableView tableView)
@@ -383,7 +392,9 @@ namespace Hotel.iOS
 
             public override nint RowsInSection(UITableView tableview, nint section)
             {
-                return this.MenuCategories?.Count ?? 0;
+                int footerCell = 1;
+
+                return GetRowsCount() + footerCell;
             }
 
             public override void RowSelected(UITableView tableView, NSIndexPath indexPath)
@@ -392,6 +403,11 @@ namespace Hotel.iOS
                 breakfastRequestViewController?.HandleCategorySelected(indexPath.Row);
 
                 tableView.DeselectRow(indexPath, false);
+            }
+
+            private int GetRowsCount()
+            {
+                return this.MenuCategories?.Count ?? 0;
             }
         }
 

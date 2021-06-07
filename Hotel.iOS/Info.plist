@@ -64,5 +64,13 @@
 	<array>
 		<string>remote-notification</string>
 	</array>
+	<key>Fonts provided by the application</key>
+	<array>
+		<string>Laila_Bold.ttf</string>
+		<string>Laila_Light.ttf</string>
+		<string>Laila_Medium.ttf</string>
+		<string>Laila_Regular.ttf</string>
+		<string>Laila_SemiBold.ttf</string>
+	</array>
 </dict>
 </plist>

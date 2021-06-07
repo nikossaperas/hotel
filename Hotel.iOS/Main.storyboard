@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="17701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES" initialViewController="228">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES" initialViewController="228">
     <device id="retina5_9" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17703"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="collection view cell content view" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -209,7 +209,7 @@
                                 <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="calibratedRGB"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="BreakfastRequestBasketItemTableViewCell" id="M9Q-m9-Ue7" userLabel="Breakfast Request Item Table View Cell" customClass="BreakfastRequestBasketItemTableViewCell">
-                                        <rect key="frame" x="0.0" y="28" width="375" height="88"/>
+                                        <rect key="frame" x="0.0" y="24.333333969116211" width="375" height="88"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="M9Q-m9-Ue7" id="Zm6-LL-SDV">
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="88"/>
@@ -383,7 +383,7 @@
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="BreakfastRequestDetailsItemTableViewCell" rowHeight="22" id="mEd-qq-b0d" userLabel="BreakfastRequestDetailsItemTableViewCell" customClass="BreakfastRequestDetailsItemTableViewCell">
-                                        <rect key="frame" x="0.0" y="28" width="331" height="22"/>
+                                        <rect key="frame" x="0.0" y="24.333333969116211" width="331" height="22"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="mEd-qq-b0d" id="Czg-06-XHM">
                                             <rect key="frame" x="0.0" y="0.0" width="331" height="22"/>
@@ -422,7 +422,7 @@
                                         </connections>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="BreakfastRequestDetailsItemFooterTableViewCell" id="NA9-JP-Zhg" userLabel="BreakfastRequestDetailsItemFooterTableViewCell" customClass="BreakfastRequestDetailsItemFooterTableViewCell">
-                                        <rect key="frame" x="0.0" y="50" width="331" height="84"/>
+                                        <rect key="frame" x="0.0" y="46.333333969116211" width="331" height="84"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="NA9-JP-Zhg" id="ilT-R2-c6a">
                                             <rect key="frame" x="0.0" y="0.0" width="331" height="84"/>
@@ -503,7 +503,7 @@
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="BreakfastRequestCategoryItemsTableViewCell" id="wkI-Oc-xNY" customClass="BreakfastRequestCategoryItemsTableViewCell">
-                                        <rect key="frame" x="0.0" y="28" width="375" height="110"/>
+                                        <rect key="frame" x="0.0" y="24.333333969116211" width="375" height="110"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="wkI-Oc-xNY" id="qF5-t4-ywy">
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="110"/>
@@ -615,7 +615,7 @@
                                         </connections>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="BreakfastRequestCategoryItemsFooterTableViewCell" rowHeight="66" id="Ai1-tg-mtr" userLabel="BreakfastRequestCategoryItemsFooterTableViewCell" customClass="BreakfastRequestCategoryItemsFooterTableViewCell">
-                                        <rect key="frame" x="0.0" y="138" width="375" height="66"/>
+                                        <rect key="frame" x="0.0" y="134.33333396911621" width="375" height="66"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Ai1-tg-mtr" id="KLf-qq-K12">
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="66"/>
@@ -949,7 +949,7 @@
                                 <color key="sectionIndexBackgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="HomeMenuTableViewCell" id="ACT-nn-qnW" userLabel="HomeMenuTableViewCell" customClass="HomeMenuTableViewCell">
-                                        <rect key="frame" x="0.0" y="28" width="375" height="104"/>
+                                        <rect key="frame" x="0.0" y="24.333333969116211" width="375" height="104"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="ACT-nn-qnW" id="S1l-df-Cil">
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="104"/>
@@ -983,7 +983,7 @@
                                                     </userDefinedRuntimeAttributes>
                                                 </segmentedControl>
                                             </subviews>
-                                            <color key="backgroundColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                             <constraints>
                                                 <constraint firstItem="75477" firstAttribute="top" secondItem="S1l-df-Cil" secondAttribute="top" id="0Tf-2W-Kcp"/>
                                                 <constraint firstItem="eSW-5j-nVr" firstAttribute="bottom" secondItem="S1l-df-Cil" secondAttribute="bottom" constant="-10" id="32e-U1-SG1"/>
@@ -999,7 +999,7 @@
                                         </connections>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="WelcomeTitleTableViewCell" rowHeight="44" id="KAB-FX-aq6" customClass="AbstractTableViewCell">
-                                        <rect key="frame" x="0.0" y="132" width="375" height="44"/>
+                                        <rect key="frame" x="0.0" y="128.33333396911621" width="375" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="KAB-FX-aq6" id="mg0-gI-RNd">
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="44"/>
@@ -1016,7 +1016,7 @@
                                                     </constraints>
                                                     <edgeInsets key="layoutMargins" top="0.0" left="0.0" bottom="0.0" right="0.0"/>
                                                     <fontDescription key="fontDescription" name="Laila-SemiBold" family="Laila SemiBold" pointSize="17"/>
-                                                    <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                             </subviews>
@@ -1036,7 +1036,7 @@
                                         <edgeInsets key="layoutMargins" top="0.0" left="0.0" bottom="0.0" right="0.0"/>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="WelcomeTextTableViewCell" id="tFN-gV-oBb">
-                                        <rect key="frame" x="0.0" y="176" width="375" height="237.66667175292969"/>
+                                        <rect key="frame" x="0.0" y="172.33333396911621" width="375" height="237.66667175292969"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="tFN-gV-oBb" id="8DH-sh-b9e">
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="237.66667175292969"/>
@@ -1051,7 +1051,7 @@
                                                     <edgeInsets key="layoutMargins" top="0.0" left="0.0" bottom="0.0" right="0.0"/>
                                                     <string key="text">Whether you are planning to visit Mykonos for summer vacation or business, Imperial Hotel can provide you with an ideal residence. It 's located in a quiet area at Ano Mera(the only village in Mykonos), just 15 minutes from town and few minutes drive from the island's most beautiful beaches. The house was build in 2016 and is composed from a superior villa and two houses.There is free parking area inside the premises while the property includes a farmyard with the family's orchard and olive trees.</string>
                                                     <fontDescription key="fontDescription" name="Laila-Medium" family="Laila Medium" pointSize="17"/>
-                                                    <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                             </subviews>
@@ -1069,7 +1069,7 @@
                                         <edgeInsets key="layoutMargins" top="0.0" left="8" bottom="0.0" right="8"/>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="FloralTableViewCell" rowHeight="80" id="IXl-lQ-dDx">
-                                        <rect key="frame" x="0.0" y="413.66667175292969" width="375" height="80"/>
+                                        <rect key="frame" x="0.0" y="410.0000057220459" width="375" height="80"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="IXl-lQ-dDx" id="ncS-aC-qoC">
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="80"/>
@@ -1084,17 +1084,18 @@
                                                     </constraints>
                                                 </imageView>
                                             </subviews>
+                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                             <constraints>
                                                 <constraint firstItem="k0j-q2-rcF" firstAttribute="centerX" secondItem="ncS-aC-qoC" secondAttribute="centerX" id="Yx1-0i-JFx"/>
                                                 <constraint firstItem="k0j-q2-rcF" firstAttribute="top" secondItem="ncS-aC-qoC" secondAttribute="top" id="eGa-3L-xrC"/>
                                                 <constraint firstItem="k0j-q2-rcF" firstAttribute="centerY" secondItem="ncS-aC-qoC" secondAttribute="centerY" id="rtu-gL-saH"/>
                                             </constraints>
                                         </tableViewCellContentView>
-                                        <color key="backgroundColor" red="0.105882352941176" green="0.19215686274509799" blue="0.27843137254902001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <edgeInsets key="layoutMargins" top="11" left="8" bottom="11" right="8"/>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="MapTableViewCell" id="oXZ-2d-NqV" userLabel="MapTableViewCell" customClass="MapTableViewCell">
-                                        <rect key="frame" x="0.0" y="493.66667175292969" width="375" height="44"/>
+                                        <rect key="frame" x="0.0" y="490.0000057220459" width="375" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="oXZ-2d-NqV" id="BRj-86-2I7">
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="44"/>
@@ -1132,6 +1133,7 @@
                                                     </constraints>
                                                 </view>
                                             </subviews>
+                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                             <constraints>
                                                 <constraint firstItem="fog-UH-pln" firstAttribute="top" secondItem="BRj-86-2I7" secondAttribute="top" id="3M6-TC-UsA"/>
                                                 <constraint firstItem="fog-UH-pln" firstAttribute="centerX" secondItem="BRj-86-2I7" secondAttribute="centerX" id="XQz-pG-3Cn"/>
@@ -1151,7 +1153,7 @@
                                         </connections>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="DirectionsTitleTableViewCell" rowHeight="44" id="eBR-kV-OUf" userLabel="DirectionsTiteViewCell" customClass="AbstractTableViewCell">
-                                        <rect key="frame" x="0.0" y="537.66667175292969" width="375" height="44"/>
+                                        <rect key="frame" x="0.0" y="534.0000057220459" width="375" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="eBR-kV-OUf" id="Qy6-cC-FXz">
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="44"/>
@@ -1159,7 +1161,7 @@
                                             <subviews>
                                                 <label userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Directions" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ykv-gK-5UF">
                                                     <rect key="frame" x="0.0" y="0.0" width="375" height="44"/>
-                                                    <color key="backgroundColor" red="0.105882352941176" green="0.19215686274509799" blue="0.27843137254902001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                     <accessibility key="accessibilityConfiguration">
                                                         <accessibilityTraits key="traits" staticText="YES" notEnabled="YES"/>
                                                     </accessibility>
@@ -1168,7 +1170,7 @@
                                                     </constraints>
                                                     <edgeInsets key="layoutMargins" top="0.0" left="0.0" bottom="0.0" right="0.0"/>
                                                     <fontDescription key="fontDescription" name="Laila-SemiBold" family="Laila SemiBold" pointSize="17"/>
-                                                    <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                             </subviews>
@@ -1186,7 +1188,7 @@
                                         <accessibility key="accessibilityConfiguration" identifier="DirectionsViewCell"/>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="DirectionsTextTableViewCell" id="OP6-kF-Voa" userLabel="DirectionsTextViewCell">
-                                        <rect key="frame" x="0.0" y="581.66667175292969" width="375" height="147.66667175292969"/>
+                                        <rect key="frame" x="0.0" y="578.0000057220459" width="375" height="147.66667175292969"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" clipsSubviews="YES" multipleTouchEnabled="YES" userInteractionEnabled="NO" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="OP6-kF-Voa" id="XXa-dC-mrz">
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="147.66667175292969"/>
@@ -1202,11 +1204,12 @@
                                                         <constraint firstAttribute="height" relation="greaterThanOrEqual" id="PdR-T5-whJ"/>
                                                     </constraints>
                                                     <string key="text">Imperial Hotel is located in Ano Mera region. On the way to Fokos beach, after the last crossroad it's the first house on your left!</string>
-                                                    <fontDescription key="fontDescription" name="Laila-Light" family="Laila Light" pointSize="17"/>
-                                                    <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <fontDescription key="fontDescription" name="Laila-Medium" family="Laila Medium" pointSize="17"/>
+                                                    <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                             </subviews>
+                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                             <accessibility key="accessibilityConfiguration">
                                                 <accessibilityTraits key="traits" notEnabled="YES"/>
                                             </accessibility>
@@ -1238,7 +1241,7 @@
                                 </userDefinedRuntimeAttributes>
                             </button>
                         </subviews>
-                        <color key="backgroundColor" red="0.105882354080677" green="0.19215686619281799" blue="0.278431385755539" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="calibratedRGB"/>
                         <constraints>
                             <constraint firstItem="uyH-AM-fHt" firstAttribute="centerX" secondItem="16108" secondAttribute="centerX" id="8GP-8q-WdC"/>
                             <constraint firstItem="7CL-F7-05F" firstAttribute="width" secondItem="16108" secondAttribute="width" id="CPO-fw-ITK"/>
@@ -2266,7 +2269,7 @@
                                 </constraints>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="CheckBoxUITableViewCell" id="eT7-3M-9B5" userLabel="Check Box Table View Cell" customClass="CheckBoxUITableViewCell">
-                                        <rect key="frame" x="0.0" y="28" width="187.66666666666666" height="33"/>
+                                        <rect key="frame" x="0.0" y="24.333333969116211" width="187.66666666666666" height="33"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="eT7-3M-9B5" id="kGB-sr-K4U">
                                             <rect key="frame" x="0.0" y="0.0" width="187.66666666666666" height="33"/>
@@ -2362,7 +2365,7 @@
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="CarouselUITableViewCell" id="25836" userLabel="Carousel Table View Cell" customClass="CarouselUITableViewCell">
-                                        <rect key="frame" x="0.0" y="28" width="375" height="250"/>
+                                        <rect key="frame" x="0.0" y="24.333333969116211" width="375" height="250"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="25836" id="25837">
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="250"/>
@@ -2427,7 +2430,7 @@
                                         </connections>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="default" indentationWidth="10" reuseIdentifier="HouseDescriptionUITableViewCell" id="D2K-59-2wp" userLabel="House Description Table View Cell" customClass="HouseDescriptionUITableViewCell">
-                                        <rect key="frame" x="0.0" y="278" width="375" height="110.33333587646484"/>
+                                        <rect key="frame" x="0.0" y="274.33333396911621" width="375" height="110.33333587646484"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="D2K-59-2wp" id="W6T-06-38r">
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="110.33333587646484"/>
@@ -2460,7 +2463,7 @@
                                         </connections>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="FloralUITableViewCell" rowHeight="80" id="4W9-bf-pDD" userLabel="Floral Table View Cell" customClass="FloralUITableViewCell">
-                                        <rect key="frame" x="0.0" y="388.33333587646484" width="375" height="80"/>
+                                        <rect key="frame" x="0.0" y="384.66666984558105" width="375" height="80"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="4W9-bf-pDD" id="KsV-Oj-y60">
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="80"/>
@@ -2486,7 +2489,7 @@
                                         <edgeInsets key="layoutMargins" top="0.0" left="0.0" bottom="0.0" right="0.0"/>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="AmentiesUITableViewCell" id="nYX-kM-eUM" userLabel="Amenitites Table View Cell" customClass="AmenitiesUITableViewCell">
-                                        <rect key="frame" x="0.0" y="468.33333587646484" width="375" height="64.333335876464844"/>
+                                        <rect key="frame" x="0.0" y="464.66666984558105" width="375" height="64.333335876464844"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="nYX-kM-eUM" id="MBp-Fq-6u8">
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="64.333335876464844"/>
@@ -2556,7 +2559,7 @@
                                         </connections>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="SleepingArrangementsTitle" id="Waa-pB-MnO" userLabel="Sleeping Arrangements Title Table View Cell">
-                                        <rect key="frame" x="0.0" y="532.66667175292969" width="375" height="42"/>
+                                        <rect key="frame" x="0.0" y="529.0000057220459" width="375" height="42"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Waa-pB-MnO" id="lRL-Vj-7l4">
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="42"/>
@@ -2584,7 +2587,7 @@
                                         <accessibility key="accessibilityConfiguration" identifier="SleepingArrangementsTitle"/>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="SleepingArrangementsTableViewCell" id="BI4-iJ-1MJ" userLabel="SleepingArrangementsTableViewCell" customClass="SleepingArrangementsTableViewCell">
-                                        <rect key="frame" x="0.0" y="574.66667175292969" width="375" height="88"/>
+                                        <rect key="frame" x="0.0" y="571.0000057220459" width="375" height="88"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="BI4-iJ-1MJ" id="E5v-wJ-2y4">
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="88"/>
@@ -2750,7 +2753,7 @@
                                 <color key="sectionIndexBackgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="EventUITableViewCell" rowHeight="88" id="pfc-lP-Zri" userLabel="Event Table View Cell" customClass="EventUITableViewCell">
-                                        <rect key="frame" x="0.0" y="28" width="375" height="88"/>
+                                        <rect key="frame" x="0.0" y="24.333333969116211" width="375" height="88"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="pfc-lP-Zri" id="GMZ-PS-1Vl">
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="88"/>
@@ -3075,7 +3078,7 @@
                                 <color key="sectionIndexBackgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="InfoItemUITableViewCell" id="c5L-H3-OSk" customClass="InfoItemUITableViewCell">
-                                        <rect key="frame" x="0.0" y="28" width="375" height="345.33334350585938"/>
+                                        <rect key="frame" x="0.0" y="24.333333969116211" width="375" height="345.33334350585938"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="c5L-H3-OSk" id="P0u-mV-Mku">
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="345.33334350585938"/>
@@ -3241,7 +3244,7 @@
                                 <color key="backgroundColor" red="0.99995630979537997" green="0.99902325868606601" blue="0.96872073411941495" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="ThingsToDoItemUITableViewCell" id="nXw-Em-U6c" customClass="ThingsToDoItemUITableViewCell">
-                                        <rect key="frame" x="0.0" y="28" width="375" height="105"/>
+                                        <rect key="frame" x="0.0" y="24.333333969116211" width="375" height="105"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="nXw-Em-U6c" id="4JZ-SH-bUo">
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="105"/>
@@ -3301,7 +3304,7 @@
                                         </connections>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="ThingsToDoItemSimpleUITableViewCell" id="qWX-S0-YfU" userLabel="ThingsToDoItemSimpleUITableViewCell" customClass="ThingsToDoItemSimpleUITableViewCell">
-                                        <rect key="frame" x="0.0" y="133" width="375" height="72"/>
+                                        <rect key="frame" x="0.0" y="129.33333396911621" width="375" height="72"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="qWX-S0-YfU" id="Fdw-Rl-i5h">
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="72"/>
@@ -3410,7 +3413,7 @@
                                 <color key="backgroundColor" red="0.99995630979537997" green="0.99902325868606601" blue="0.96872073411941495" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="SectionHeaderUITableViewCell" id="f1G-d5-B0b" userLabel="Section Header Table View Cell" customClass="SectionHeaderUITableViewCell">
-                                        <rect key="frame" x="0.0" y="28" width="375" height="92"/>
+                                        <rect key="frame" x="0.0" y="24.333333969116211" width="375" height="92"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="f1G-d5-B0b" id="DP6-HJ-Np3">
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="92"/>
@@ -3462,7 +3465,7 @@
                                         </connections>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="MenuItemUITableViewCell" id="V5H-fH-klA" userLabel="Menu Item Table View Cell" customClass="MenuItemUITableViewCell">
-                                        <rect key="frame" x="0.0" y="120" width="375" height="66"/>
+                                        <rect key="frame" x="0.0" y="116.33333396911621" width="375" height="66"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="V5H-fH-klA" id="Ogi-gz-cp7">
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="66"/>
@@ -3775,7 +3778,7 @@
                                 </constraints>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="0.0" reuseIdentifier="MealRequestBasketItemsUITableViewCell" id="1fc-19-q7E" customClass="MealRequestBasketItemsUITableViewCell">
-                                        <rect key="frame" x="0.0" y="28" width="375" height="99"/>
+                                        <rect key="frame" x="0.0" y="24.333333969116211" width="375" height="99"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="1fc-19-q7E" id="CES-sX-Tfr">
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="99"/>
@@ -3852,7 +3855,7 @@
                                         </connections>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="MealRequestBasketItemHeaderUITableViewCell" id="lMM-ma-4qb" userLabel="MealRequestBasketItemsHeaderUITableViewCell" customClass="MealRequestBasketItemHeaderUITableViewCell">
-                                        <rect key="frame" x="0.0" y="127" width="375" height="44"/>
+                                        <rect key="frame" x="0.0" y="123.33333396911621" width="375" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="lMM-ma-4qb" id="vhb-PR-kgp">
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="44"/>
@@ -3917,7 +3920,7 @@
                                         </connections>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="MealRequestBasketItemFooterUITableViewCell" id="gkm-7X-Zvu" userLabel="MealRequestBasketItemFooterUITableViewCell" customClass="MealRequestBasketItemFooterUITableViewCell">
-                                        <rect key="frame" x="0.0" y="171" width="375" height="44"/>
+                                        <rect key="frame" x="0.0" y="167.33333396911621" width="375" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="gkm-7X-Zvu" id="PCm-Br-hJi">
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="44"/>
@@ -4222,7 +4225,7 @@
                                 <color key="separatorColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="AmenitiesAvailiableUITableViewCell" id="NeB-Vf-ifR" userLabel="AmentiesRequest Table View Cell" customClass="AmenitiesAvailiableUITableViewCell">
-                                        <rect key="frame" x="0.0" y="28" width="281" height="43.666667938232422"/>
+                                        <rect key="frame" x="0.0" y="24.333333969116211" width="281" height="43.666667938232422"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="NeB-Vf-ifR" id="BZu-sg-RQv">
                                             <rect key="frame" x="0.0" y="0.0" width="281" height="43.666667938232422"/>
@@ -4499,7 +4502,7 @@
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="BreakfastRequestCategoryItemTableViewCell" id="44H-2p-U1L" customClass="BreakfastRequestCategoryItemTableViewCell">
-                                        <rect key="frame" x="0.0" y="28" width="343" height="209"/>
+                                        <rect key="frame" x="0.0" y="24.333333969116211" width="343" height="209"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="44H-2p-U1L" id="dRC-0F-Ywf">
                                             <rect key="frame" x="0.0" y="0.0" width="343" height="209"/>
@@ -4563,6 +4566,14 @@
                                             <outlet property="BreakfastRequestCategoryItemCardView" destination="EH9-MQ-IxL" id="xaH-JW-6Bb"/>
                                             <outlet property="BreakfastRequestCategoryItemCardWrapper" destination="gQC-60-LPk" id="twk-0R-xci"/>
                                         </connections>
+                                    </tableViewCell>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="BreakfastRequestCategoryItemFooterTableViewCell" rowHeight="66" id="kTi-PC-zuG" customClass="BreakfastRequestCategoryItemFooterTableViewCell">
+                                        <rect key="frame" x="0.0" y="233.33333396911621" width="343" height="66"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="kTi-PC-zuG" id="Kya-lq-Znq">
+                                            <rect key="frame" x="0.0" y="0.0" width="343" height="66"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                        </tableViewCellContentView>
                                     </tableViewCell>
                                 </prototypes>
                             </tableView>
@@ -4852,7 +4863,7 @@
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="RequestedServicesUITableViewCell" id="BvH-yy-Z2m" userLabel="RequestedServicesUITableViewCell" customClass="RequestedServicesUITableViewCell">
-                                        <rect key="frame" x="0.0" y="28" width="375" height="154"/>
+                                        <rect key="frame" x="0.0" y="24.333333969116211" width="375" height="154"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="BvH-yy-Z2m" id="VkD-o6-VEY">
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="154"/>
@@ -5265,7 +5276,7 @@
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="0.0" reuseIdentifier="MealRequestBasketItemsUITableViewCell" id="S9u-ee-iUl" customClass="MealRequestBasketItemsUITableViewCell">
-                                        <rect key="frame" x="0.0" y="28" width="331" height="99"/>
+                                        <rect key="frame" x="0.0" y="24.333333969116211" width="331" height="99"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="S9u-ee-iUl" id="DeH-J9-MxM">
                                             <rect key="frame" x="0.0" y="0.0" width="331" height="99"/>
@@ -5343,7 +5354,7 @@
                                         </connections>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="MealRequestBasketItemHeaderUITableViewCell" id="RoQ-G0-oa9" userLabel="MealRequestBasketItemsHeaderUITableViewCell" customClass="MealRequestBasketItemHeaderUITableViewCell">
-                                        <rect key="frame" x="0.0" y="127" width="331" height="44"/>
+                                        <rect key="frame" x="0.0" y="123.33333396911621" width="331" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="RoQ-G0-oa9" id="ebB-Ei-for">
                                             <rect key="frame" x="0.0" y="0.0" width="331" height="44"/>
@@ -5409,7 +5420,7 @@
                                         </connections>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="MealRequestBasketItemFooterUITableViewCell" id="GXc-Ub-T3n" userLabel="MealRequestBasketItemFooterUITableViewCell" customClass="MealRequestBasketItemFooterUITableViewCell">
-                                        <rect key="frame" x="0.0" y="171" width="331" height="44"/>
+                                        <rect key="frame" x="0.0" y="167.33333396911621" width="331" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="GXc-Ub-T3n" id="8o1-8d-f04">
                                             <rect key="frame" x="0.0" y="0.0" width="331" height="44"/>
@@ -5848,7 +5859,7 @@
         <image name="DoNotDisturb" width="410" height="410"/>
         <image name="EarlyCheckIn" width="410" height="410"/>
         <image name="Email" width="410" height="410"/>
-        <image name="Floral" width="384" height="144"/>
+        <image name="Floral" width="512" height="192"/>
         <image name="FloralL" width="280" height="280"/>
         <image name="FloralR" width="280" height="280"/>
         <image name="HotelShop" width="410" height="410"/>
