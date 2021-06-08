@@ -1,5 +1,6 @@
 ﻿using Api.Helpers.Concurrency;
 using Api.Interfaces;
+using Framework.Helpers;
 using Framework.Models;
 using Microsoft.Extensions.Logging;
 using System;
@@ -14,10 +15,12 @@ namespace Api.Services.Sunbed
 		private IThreadSafetyGuard<string, SunbedRequest> ThreadSafetyGuard { get; set; }
 		private ILogger<SunbedService> Logger { get; set; }
 		private IFirebaseAuthService FirebaseAuthService { get; set; }
-		public SunbedService(IThreadSafetyGuard<string, SunbedRequest> threadSafetyGuard,IFirebaseAuthService firebaseAuthService, ILogger<SunbedService> logger)
+		private IFirebaseRestClientService FirebaseRestClientService { get; set; }
+		public SunbedService(IThreadSafetyGuard<string, SunbedRequest> threadSafetyGuard,IFirebaseAuthService firebaseAuthService, IFirebaseRestClientService firebaseRestClientService, ILogger<SunbedService> logger)
 		{
 			this.ThreadSafetyGuard = threadSafetyGuard;
 			this.FirebaseAuthService = firebaseAuthService;
+			this.FirebaseRestClientService = firebaseRestClientService;
 			this.Logger = logger;
 		}
 
@@ -33,10 +36,12 @@ namespace Api.Services.Sunbed
 			try
 			{
 				using IDisposable access = await this.ThreadSafetyGuard.Admit(sundebRequest);
-				{ 
-					
-
-
+				{
+					//Check if for that date there is an existing reservation for that sunbed number/time interval
+					//string collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<SunbedRequest>(requestKey);
+					//https://firebase.google.com/docs/database/rest/retrieve-data
+					//https://firebase.google.com/docs/reference/rest/database
+					//await this.FirebaseRestClientService.GetCollectionItem<SunbedRequest>(collectionItemUrlPath);
 				}
 			}
 			catch(Exception ex)
