@@ -31,11 +31,11 @@ namespace Api.Services.Quartz
 					
 				List<Task> tasks = new List<Task>
 				{
-					firebaseClientService.ClearBasicServiceRequests<DoNotDisturbRequest>(),
-					firebaseClientService.ClearBasicServiceRequests<AmenitiesRequest>(),
-					firebaseClientService.ClearBasicServiceRequests<EarlyCheckInRequest>(),
-					firebaseClientService.ClearBasicServiceRequests<LateCheckOutRequest>(),
-					firebaseClientService.ClearBasicServiceRequests<MealRequest>(),
+					firebaseClientService.ClearServiceRequests<DoNotDisturbRequest>(),
+					firebaseClientService.ClearServiceRequests<AmenitiesRequest>(),
+					firebaseClientService.ClearServiceRequests<EarlyCheckInRequest>(),
+					firebaseClientService.ClearServiceRequests<LateCheckOutRequest>(),
+					firebaseClientService.ClearServiceRequests<MealRequest>(),
 				};
 
 				await Task.WhenAll(tasks);

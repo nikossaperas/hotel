@@ -3,6 +3,7 @@ using Api.Interfaces;
 using Framework.Helpers;
 using Framework.Models;
 using Microsoft.Extensions.Logging;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -38,10 +39,15 @@ namespace Api.Services.Sunbed
 				using IDisposable access = await this.ThreadSafetyGuard.Admit(sundebRequest);
 				{
 					//Check if for that date there is an existing reservation for that sunbed number/time interval
-					//string collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<SunbedRequest>(requestKey);
-					//https://firebase.google.com/docs/database/rest/retrieve-data
-					//https://firebase.google.com/docs/reference/rest/database
-					//await this.FirebaseRestClientService.GetCollectionItem<SunbedRequest>(collectionItemUrlPath);
+					string collectionItemUrlPath = Utils.GetFirebaseCollectionItemWithFilterPath<SunbedRequest>(nameof(SunbedRequest.Day),sundebRequest.Day);
+					List<SunbedRequest> specificDaySunbedRequests = await this.FirebaseRestClientService.GetCollectionItems<SunbedRequest>(collectionItemUrlPath);
+					SunbedRequest existingSunbedRequestForUserInput = specificDaySunbedRequests.FirstOrDefault(request => request.SunbedRequestTimeInterval == sundebRequest.SunbedRequestTimeInterval && request.SunbedNumber == sundebRequest.SunbedNumber);
+					if (existingSunbedRequestForUserInput != null)
+						result = false;
+					
+					string jsonString = JsonConvert.SerializeObject(sundebRequest);
+					await this.FirebaseRestClientService.CreateCollectionItem<SunbedRequest>(Utils.GetFirebaseCollectionPath<SunbedRequest>(), jsonString);
+					result = true;
 				}
 			}
 			catch(Exception ex)

@@ -43,7 +43,7 @@ namespace Api.Services.Firebase
 			this.RequestsArchiveTemplatePath = contentRootPath + "\\RequestsArchives\\{0}\\{1}.txt";
 		}
 
-		public async Task ClearBasicServiceRequests<T>() where T : IRequestModel
+		public async Task ClearServiceRequests<T>() where T : IRequestModel
 		{
 			try
 			{
@@ -55,7 +55,7 @@ namespace Api.Services.Firebase
 
 				if (entriesDictionary == null || !entriesDictionary.Any())
 				{
-					this.Logger.LogInformation($"{nameof(ClearBasicServiceRequests)} for {typeof(T).Name} had no requests");
+					this.Logger.LogInformation($"{nameof(ClearServiceRequests)} for {typeof(T).Name} had no requests");
 					return;
 				}
 
@@ -67,7 +67,7 @@ namespace Api.Services.Firebase
 
 				List<T> entries = entriesDictionary.Select(x => x.Value).ToList();
 
-				//Remove all basic service requests that made two days before
+				//Remove all service requests that made two days before
 				List<T> entriesForRemoval = entries.Where(m => (Utils.GetCurrentLocalDateTime() - Utils.GetDateFromUnixTimeMilliseconds(m.RequestTime)).TotalHours >= 48).ToList();
 
 				if (entriesForRemoval.Any())
@@ -190,7 +190,7 @@ namespace Api.Services.Firebase
 					jsonValue: jsonString,
 					accessToken: accessToken);
 
-				string key = (JsonConvert.DeserializeObject<FirebasePostResponseObject>(keyObject)).name;
+				string key = JsonConvert.DeserializeObject<FirebasePostResponseObject>(keyObject).name;
 
 				return key;
 			}
