@@ -1,6 +1,7 @@
 ﻿using Api.Filters;
 using Api.Interfaces;
 using Framework.Common;
+using Framework.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
@@ -8,16 +9,16 @@ using System;
 using System.Threading.Tasks;
 
 namespace Api.Controllers
-{
+{	
 	[Route("[controller]")]
 	public class HotelServicesConfigurationController : ControllerBase
 	{
-		private IHotelServicesConfiguration HotelServicesConfiguration { get; set; }
+		private IHotelServicesConfigurationService HotelServicesConfigurationService { get; set; }
 		private ILogger<HotelServicesController> Logger { get; set; }
 
-		public HotelServicesConfigurationController(IHotelServicesConfiguration hotelServicesConfiguration, ILogger<HotelServicesController> logger)
+		public HotelServicesConfigurationController(IHotelServicesConfigurationService hotelServicesConfigurationService, ILogger<HotelServicesController> logger)
 		{
-			this.HotelServicesConfiguration = hotelServicesConfiguration;
+			this.HotelServicesConfigurationService = hotelServicesConfigurationService;
 			this.Logger = logger;
 		}
 
@@ -29,7 +30,7 @@ namespace Api.Controllers
 		{
 			try
 			{
-				bool result = await this.HotelServicesConfiguration.IsRealTimeService(serviceName);
+				bool result = await this.HotelServicesConfigurationService.IsRealTimeService(serviceName);
 				return Ok(result);
 			}
 			catch (UnauthorizedAccessException)
@@ -50,7 +51,7 @@ namespace Api.Controllers
 		{
 			try
 			{
-				Framework.Models.HotelConfiguration result = await this.HotelServicesConfiguration.GetConfiguration();
+				HotelConfiguration result = await this.HotelServicesConfigurationService.GetConfiguration();
 				return Ok(result);
 			}
 			catch (UnauthorizedAccessException)
@@ -63,5 +64,20 @@ namespace Api.Controllers
 			}
 		}
 
+		//TODO: Remove the method above and use the one below after removing V2
+		[HttpGet, Route("GetConfigurationV2")]
+		[RequireHttps]
+		public async Task<IActionResult> GetConfigurationV2()
+		{
+			try
+			{
+				HotelConfiguration hotelconfiguration = await this.HotelServicesConfigurationService.GetConfigurationV2();				
+				return Ok(hotelconfiguration);
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
 	}
 }
