@@ -224,6 +224,7 @@ namespace Hotel.Droid.Activities
 				catch (Exception ex)
 				{
 					Crashes.TrackError(ex);
+					UIHelper.ShowSnackBar(this, this.GetString(Resource.String.general_error), Snackbar.LengthShort);
 				}
 			}
 			base.OnActivityResult(requestCode, resultCode, data);
@@ -235,9 +236,9 @@ namespace Hotel.Droid.Activities
 			//ImageService.Instance.LoadFile(this.currentPhotoPath)
 			//	.DownSample(width: this.PhotoImageView.Width)
 			//	.FadeAnimation(true)
-			//	.Into(this.PhotoImageView);
-
+			//	.Into(this.PhotoImageView);			
 			Bitmap image = BitmapFactory.DecodeFile(this.currentPhotoPath);
+
 			this.photoImageView.SetImageBitmap(image);
 
 			BroadcastNewImageCreation();
@@ -534,9 +535,8 @@ namespace Hotel.Droid.Activities
 						StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
 
 						HttpResponseMessage resultsResponse = await httpClient.PostAsync(Urls.GetPostBreakfastMenuItemUrl(), content); ;
-						string response = resultsResponse.Content.ReadAsStringAsync().Result;
-
-						if (string.Equals(response, "true", StringComparison.OrdinalIgnoreCase))
+					    
+						if (resultsResponse.IsSuccessStatusCode)
 						{
 							this.success = true;
 						}
