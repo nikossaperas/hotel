@@ -241,9 +241,7 @@ namespace Hotel.Droid.Activities
 
 			this.photoImageView.SetImageBitmap(image);
 
-			BroadcastNewImageCreation();
-
-			this.AddBreakfastMenuItemClickRegulator.Reset(nameof(AddBreakfastMenuItemActivity));
+			BroadcastNewImageCreation();		
 		}
 
 		private Java.IO.File CreateImageFile()
@@ -299,7 +297,7 @@ namespace Hotel.Droid.Activities
 			}
 			finally
 			{
-				this.AddBreakfastMenuItemClickRegulator.Reset(nameof(AddBreakfastMenuItemActivity));
+				this.AddBreakfastMenuItemClickRegulator?.Reset(nameof(AddBreakfastMenuItemActivity));
 			}
 		}
 

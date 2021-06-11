@@ -106,32 +106,39 @@ namespace Api.Services.Breakfast
 					//Close the gate so that any thread calling WaitOne need to wait
 					MenuUpdateOperation.Reset();
 
+					string filename = this.KeyGenerator.GetUniqueId();
+					newMenuItem.Image = filename;
+					await SaveImageToDisk(filename, newMenuItem.PhotoEncodedString);
+
 					BreakfastMenu existingMenu = this.BreakfastMenuCache.Get();
+					if (existingMenu == null)
+					{
+						await Start();
+						existingMenu = this.BreakfastMenuCache.Get();
+					}
+
 					int existingVersion = int.Parse(existingMenu.Version);
+					
 					BreakfastMenuCategoryModel existingMenuCategory = existingMenu.MenuCategories.FirstOrDefault(category => category.Id == newMenuItem.CategoryId);
 
 					if (existingMenuCategory == null)
 						throw new InvalidOperationException();
 
-					string filename = this.KeyGenerator.GetUniqueId();
-					newMenuItem.Image = filename;
+					int existingCategoryVersion = int.Parse(existingMenuCategory.Version);
 
 					existingMenuCategory.CategoryItems.Add(newMenuItem);
+					existingMenuCategory.Version = (++existingCategoryVersion).ToString();
 					existingMenu.Version = (++existingVersion).ToString();
-
-					BreakfastMenu newMenu = existingMenu;
-
-					await SaveImageToDisk(filename, newMenuItem.PhotoEncodedString);
-
+					
 					newMenuItem.PhotoEncodedString = string.Empty;
 
-					await UpdateBreakfastMenuToDatabase(newMenu);
+					await UpdateBreakfastMenuToDatabase(existingMenu);
 
-					this.BreakfastMenuCache.Set(newMenu);
+					this.BreakfastMenuCache.Set(existingMenu);
 
 					_ = Task.Run(async () =>
 					{
-						await UpdateMenuVersionToFirebase(newMenu);
+						await UpdateMenuVersionToFirebase(existingMenu);
 					});
 				}
 				catch (Exception ex)
