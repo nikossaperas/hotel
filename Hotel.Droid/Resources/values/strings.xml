@@ -415,6 +415,7 @@
   <string name="RemoveFromMyBreakfast">REMOVE FROM MY BREAKFAST</string>
   <string name="CategoryItemNotAvailiable">This menu item is not available at the moment</string>
   <string name="BreakfastSubmitReviewBasket">The breakfast menu has been updated - please review your basket</string>
+  <string name="BreakfastItemsUnavailable">Some items in your basket are unavailable</string>
   <string name="WelcomeNotificationText">Welcome to {0}!\nWe will to do our best to make your stay as enjoyable as possible!</string>
   <string name="GoodbyeNotificationText">We honestly hope you enjoyed your stay in {0}.\nThank you very much!</string>
 </resources>
