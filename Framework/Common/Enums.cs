@@ -198,5 +198,13 @@ namespace Framework.Common
 			InformationItems,
 			HotelConfiguration
 		}
+
+		public enum SunbedRequestTimeInterval
+		{
+			First,//9-11
+			Second,//12-14
+			Third,//16-18
+			Fourth//19-21
+		}
 	}
 }
