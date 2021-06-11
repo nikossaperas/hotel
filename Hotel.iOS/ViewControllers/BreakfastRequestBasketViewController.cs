@@ -83,7 +83,10 @@ namespace Hotel.iOS
         {
             if (ServicesProvider.BreakfastRequestBasket.GetBasketCount() == 0 || ServicesProvider.BreakfastRequestBasket.IsBreakfastRequestCompleted)
             {
-                (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
+                var currentViewController = UIHelpers.GetCurrentViewController();
+                if(currentViewController is BreakfastRequestBasketViewController)
+                    (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
+
                 return;
             }
 
@@ -121,14 +124,14 @@ namespace Hotel.iOS
 
                     BreakfastMenu breakfastMenuModel = JsonConvert.DeserializeObject<BreakfastMenu>(menuJsonString);
 
-                    InvokeOnMainThread(() =>
+                    MainThread.BeginInvokeOnMainThread(() =>
                     {
                         HandleBreakfstMenuModel(breakfastMenuModel, null);
                     });
                 }
                 else
                 {
-                    InvokeOnMainThread(() =>
+                    MainThread.BeginInvokeOnMainThread(() =>
                     {
                         HandleBreakfstMenuModel(null, iOSConstants.GeneralErrorMessage);
                     });
@@ -147,13 +150,13 @@ namespace Hotel.iOS
 
                 this.BreakfastRequestBasketTableView.Source = new BreakfastRequestBasketTableViewSource();
                 this.BreakfastRequestBasketTableView.ReloadData();
+
+                this.SubmitButtonRequlator.Reset(nameof(SubmitBreakfastRequestButton_TouchUpInside));
             }
             else
             {
-                this.SubmitButtonRequlator.GetAndSet(nameof(SubmitBreakfastRequestButton_TouchUpInside));
-
                 //Show Snackbar!
-                TTGSnackbar messageSnackBar = new TTGSnackbar(string.IsNullOrEmpty(message) ? iOSConstants.GeneralErrorMessage : message)
+                TTGSnackbar messageSnackBar = new TTGSnackbar(!string.IsNullOrEmpty(message) ? message : iOSConstants.GeneralErrorMessage)
                 {
                     Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds),
                     BottomMargin = UIHelpers.GetSnackBarBottomMargin()
@@ -180,6 +183,7 @@ namespace Hotel.iOS
             this.NotesTextField.ShouldBeginEditing += NotesTextFieldBeginEditing;
 
             this.SubmitButtonRequlator = new ClickRegulator();
+            this.SubmitButtonRequlator.GetAndSet(nameof(SubmitBreakfastRequestButton_TouchUpInside));
             this.SubmitBreakfastRequestButton.TouchUpInside += SubmitBreakfastRequestButton_TouchUpInside;
         }
 
@@ -196,7 +200,30 @@ namespace Hotel.iOS
 
                 _ = Task.Run(async () =>
                 {
-                    await RequestBreakfast(notes);
+                    //Check that all items are available
+                    var breakfastBasketItems = ServicesProvider.BreakfastRequestBasket.GetBasketItems();
+                    if (breakfastBasketItems.All(i => i.IsAvailable))
+                    {
+                        await RequestBreakfast(notes);
+                    }
+                    else
+                    {
+                         MainThread.BeginInvokeOnMainThread(()=> {
+
+                             BreakfastRequestButtonStopLoading();
+
+                             TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.BreakfastItemsUnavailable)
+                             {
+                                 Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds),
+                                 BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                             };
+                             messageSnackBar.Show();
+                            
+                         });
+
+                        this.BreakfastRequestNoPartnerResponseEllapsedTime = default(int);
+                        this.SubmitButtonRequlator.Reset(nameof(SubmitBreakfastRequestButton_TouchUpInside));
+                    }                    
                 });
             }
             catch (Exception ex)
