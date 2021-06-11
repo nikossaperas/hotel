@@ -37,8 +37,11 @@ namespace Framework.Helpers
 
         public void Reset(string name)
         {
-            ClickStatus[name].Set(false);
-            PreventOtherClicks.Set(false);
+			if (ClickStatus.ContainsKey(name))
+			{
+                ClickStatus[name].Set(false);
+                PreventOtherClicks.Set(false);
+			}            
         }
 
         public void Dispose()
