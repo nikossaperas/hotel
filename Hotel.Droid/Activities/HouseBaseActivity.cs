@@ -12,16 +12,15 @@ using System.Threading;
 using System.Reactive.Concurrency;
 using AndroidX.AppCompat.Widget;
 using AndroidX.RecyclerView.Widget;
-using Hotel.Droid.Activities;
 using Hotel.Droid.Helpers;
 using Framework.Common;
 using Framework.Models;
 using Hotel.Droid.Adapters;
 using Hotel.Droid.Listeners;
 
-namespace Hotel.Droid.Fragments
+namespace Hotel.Droid.Activities
 {
-	public abstract class BaseFragment : AbstractFragment
+	public abstract class HouseBaseActivity : AbstractActivity
 	{
 		private RecyclerView carouselRecycler;
 		private IDisposable generalDescriptionMoreClickObservable;
@@ -36,9 +35,28 @@ namespace Hotel.Droid.Fragments
 
 		public abstract DroidPages GetPage();
 
-		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
+		protected override void OnCreate(Bundle savedInstanceState)
 		{
-			return inflater.Inflate(GetLayoutResourceId(), container, false);
+			base.OnCreate(savedInstanceState);
+			SetContentView(GetLayoutResourceId());
+
+			if (this.SupportActionBar == null)
+				return;
+
+			this.SupportActionBar.SetDisplayHomeAsUpEnabled(true);
+			this.SupportActionBar.SetDisplayShowHomeEnabled(true);
+
+			this.SupportActionBar.SetDisplayShowCustomEnabled(true);
+			this.SupportActionBar.SetDisplayShowTitleEnabled(false);
+
+			View titleBarView = LayoutInflater.From(this)?.Inflate(Resource.Layout.activity_title_bar, null);
+			TextView titleBarTextView = titleBarView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
+
+			if (titleBarView == null || titleBarTextView == null)
+				return;
+
+			titleBarTextView.TextFormatted = UIHelper.GetSpannableWithFontForString(this, Constants.HotelName);
+			this.SupportActionBar.CustomView = titleBarView;
 		}
 
 		public void Init()
@@ -61,21 +79,21 @@ namespace Hotel.Droid.Fragments
 			}
 
 			//Set the Carousel
-			this.carouselRecycler = this.View.FindViewById<RecyclerView>(Resource.Id.main_carousel_recyclerView);
-			this.previousImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.carousel_imageView_previous);
-			this.nextImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.carousel_imageView_next);
-			this.generalDescriptionTextView = this.View.FindViewById<TextView>(Resource.Id.general_description_textview);
-			this.generalDescriptionMoreTextView = this.View.FindViewById<TextView>(Resource.Id.general_description_more_textview);
+			this.carouselRecycler = this.FindViewById<RecyclerView>(Resource.Id.main_carousel_recyclerView);
+			this.previousImageView = this.FindViewById<AppCompatImageView>(Resource.Id.carousel_imageView_previous);
+			this.nextImageView = this.FindViewById<AppCompatImageView>(Resource.Id.carousel_imageView_next);
+			this.generalDescriptionTextView = this.FindViewById<TextView>(Resource.Id.general_description_textview);
+			this.generalDescriptionMoreTextView = this.FindViewById<TextView>(Resource.Id.general_description_more_textview);
 
 			if (this.carouselRecycler == null || this.previousImageView == null ||
 				this.nextImageView == null || this.generalDescriptionTextView == null ||
 				this.generalDescriptionMoreTextView == null)
 				return;
 
-			this.carouselRecycler.SetLayoutManager(new CenterZoomLayoutManager(this.Activity, LinearLayoutManager.Horizontal, false));
+			this.carouselRecycler.SetLayoutManager(new CenterZoomLayoutManager(this,LinearLayoutManager.Horizontal, false));
 			this.carouselRecycler.GetRecycledViewPool().SetMaxRecycledViews(Resource.Layout.holder_carousel, this.HouseModel.Images.Count);
 
-			this.carouselRecycler.SetAdapter(new CarouselAdapter(HouseModel.Images, new CarouselItemClickListener(carouselRecycler, this.Activity, JsonConvert.SerializeObject(this.HouseModel))));
+			this.carouselRecycler.SetAdapter(new CarouselAdapter(HouseModel.Images, new CarouselItemClickListener(carouselRecycler, this, JsonConvert.SerializeObject(this.HouseModel))));
 
 			this.carouselRecycler.ClearOnScrollListeners();
 			this.carouselRecycler.AddOnScrollListener(new CarouselScrollListener());
@@ -87,7 +105,7 @@ namespace Hotel.Droid.Fragments
 
 			if (carouselRecycler.GetAdapter() == null)
 			{
-				carouselRecycler.SetAdapter(new CarouselAdapter(HouseModel.Images, new CarouselItemClickListener(carouselRecycler, this.Activity, JsonConvert.SerializeObject(this.HouseModel))));
+				carouselRecycler.SetAdapter(new CarouselAdapter(HouseModel.Images, new CarouselItemClickListener(carouselRecycler, this, JsonConvert.SerializeObject(this.HouseModel))));
 				this.carouselRecycler.GetAdapter().NotifyDataSetChanged();
 			}
 
@@ -118,7 +136,7 @@ namespace Hotel.Droid.Fragments
 					{
 						Intent generalActivityIntent = new Intent(Application.Context, typeof(GeneralDescriptionActivity));
 						generalActivityIntent.PutExtra("houseModel", JsonConvert.SerializeObject(HouseModel));
-						this.Activity.StartActivity(generalActivityIntent);
+						this.StartActivity(generalActivityIntent);
 					});
 			}
 
@@ -131,7 +149,7 @@ namespace Hotel.Droid.Fragments
 			IEnumerable<Section> column1Amenities = amenitiesOnDisplay.Take(column1Count);
 			IEnumerable<Section> column2Amenities = amenitiesOnDisplay.Skip(column1Count).Take(column2Count);
 
-			TextView amenitiesColumn1TextView = this.View.FindViewById<TextView>(Resource.Id.amentities_column1_textview);
+			TextView amenitiesColumn1TextView = this.FindViewById<TextView>(Resource.Id.amentities_column1_textview);
 			if (amenitiesColumn1TextView != null)
 			{
 				string amenityTemplate = " &#8226; {0}";
@@ -148,7 +166,7 @@ namespace Hotel.Droid.Fragments
 				amenitiesColumn1TextView.TextFormatted = DroidUtils.FromHtml(string.Join("<br/>", displayTexts.ToArray()));
 			}
 
-			TextView amenitiesColumn2TextView = this.View.FindViewById<TextView>(Resource.Id.amentities_column2_textview);
+			TextView amenitiesColumn2TextView = this.FindViewById<TextView>(Resource.Id.amentities_column2_textview);
 			if (amenitiesColumn2TextView != null)
 			{
 				string amenityTemplate = " &#8226; {0}";
@@ -165,7 +183,7 @@ namespace Hotel.Droid.Fragments
 				amenitiesColumn2TextView.TextFormatted = DroidUtils.FromHtml(string.Join("<br/>", displayTexts.ToArray()));
 			}
 
-			TextView amenitiesMoreTextView = this.View.FindViewById<TextView>(Resource.Id.amentities_more_textview);
+			TextView amenitiesMoreTextView = this.FindViewById<TextView>(Resource.Id.amentities_more_textview);
 			if (amenitiesMoreTextView != null)
 			{
 				amenitiesDescriptionMoreClickObservable?.Dispose();
@@ -181,15 +199,15 @@ namespace Hotel.Droid.Fragments
 					{
 						Intent generalActivityIntent = new Intent(Application.Context, typeof(RoomAmenitiesActivity));
 						generalActivityIntent.PutExtra("houseModel", JsonConvert.SerializeObject(this.HouseModel));
-						this.Activity.StartActivity(generalActivityIntent);
+						this.StartActivity(generalActivityIntent);
 					});
 			}
 
 			//Set the Sleeping Arrangements
-			RecyclerView sleepingRecyclerView = this.View.FindViewById<RecyclerView>(Resource.Id.sleeping_arrangements_recyclerView);
+			RecyclerView sleepingRecyclerView = this.FindViewById<RecyclerView>(Resource.Id.sleeping_arrangements_recyclerView);
 			if (sleepingRecyclerView != null)
 			{
-				sleepingRecyclerView.SetLayoutManager(new LinearLayoutManager(this.Activity, LinearLayoutManager.Vertical, false));
+				sleepingRecyclerView.SetLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.Vertical, false));
 				sleepingRecyclerView.SetAdapter(new SleepingArrangementsAdapter(JsonConvert.SerializeObject(this.HouseModel)));
 			}
 		}
@@ -207,13 +225,13 @@ namespace Hotel.Droid.Fragments
 			this.nextImageView?.SetOnClickListener(null);
 		}
 
-		public override void OnResume()
+		protected override void OnResume()
 		{
 			Init();
 			base.OnResume();
 		}
 
-		public override void OnStop()
+		protected override void OnStop()
 		{
 			DisposeSubscriptions();
 			base.OnStop();

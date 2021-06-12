@@ -1,8 +1,8 @@
 ﻿using Hotel.Droid.Helpers;
 
-namespace Hotel.Droid.Fragments
+namespace Hotel.Droid.Activities
 {
-    public class FaethonFragment : BaseFragment
+    public class FaethonActivity : HouseBaseActivity
     {
         public override int GetLayoutResourceId()
         {
