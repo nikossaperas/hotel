@@ -153,12 +153,12 @@ namespace Hotel.Droid.Activities
 
 			//Check that all items are available
 			var breakfastBasketItems = ServicesProvider.BreakfastRequestBasket.GetBasketItems();
-			if(breakfastBasketItems.All(i=>i.IsAvailable))
+			if (breakfastBasketItems.All(i => i.IsAvailable))
 			{
 				SubmitBreakfastRequest();
 			}
 			else
-			{				
+			{
 				UIHelper.ShowSnackBar(this, this.GetString(Resource.String.BreakfastItemsUnavailable), Snackbar.LengthShort);
 				this.BreakfastRequestNoPartnerResponseElapsedTime = default(int);
 				this.SubmitButtonRegulator.Reset(nameof(BreakfastSubmitButton_Click));
@@ -236,7 +236,7 @@ namespace Hotel.Droid.Activities
 			}
 			else
 			{
-				this.MessageSnackBar = UIHelper.GetSnackBar(this.ParentView, !string.IsNullOrEmpty(message)?message:this.GetString(Resource.String.general_error), Snackbar.LengthIndefinite);
+				this.MessageSnackBar = UIHelper.GetSnackBar(this.ParentView, !string.IsNullOrEmpty(message) ? message : this.GetString(Resource.String.general_error), Snackbar.LengthIndefinite);
 				this.MessageSnackBar.Show();
 			}
 		}
@@ -655,6 +655,9 @@ namespace Hotel.Droid.Activities
 					bool success = await UpdateServiceStatusAsync(this.BreakfastRequest?.Key, Enums.BasicServiceRequestsStatus.Keep);
 					if (success)
 					{
+						if (this.BreakfastRequest != null)
+							this.BreakfastRequest.Status = Enums.BasicServiceRequestsStatus.Keep;
+
 						MainThread.BeginInvokeOnMainThread(() =>
 						{
 							if (!UIHelper.IsActivityVisible(this))
@@ -756,11 +759,11 @@ namespace Hotel.Droid.Activities
 			servicesConfiguration.ServicesConfiguration.TryGetValue(Enums.RoomServices.Breakfast.ToString(), out bool isRelaTimeValue);
 			bool isRealTime = isRelaTimeValue;
 
-			 //Non Real Time Requests are not canceled
-            if (!isRealTime)
-                return;
+			//Non Real Time Requests are not canceled
+			if (!isRealTime)
+				return;
 
-            Enums.BasicServiceRequestsStatus cancellableStatus = Enums.BasicServiceRequestsStatus.Received;
+			Enums.BasicServiceRequestsStatus cancellableStatus = Enums.BasicServiceRequestsStatus.Received;
 
 			if (this.BreakfastRequest.Status == cancellableStatus)
 			{
