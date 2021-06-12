@@ -17,7 +17,7 @@ namespace Framework.Common
 		{
 			[DisplayText(Value = "Received")]
 			Received = 0,//Received the request
-			[DisplayText(Value = "Keep")]
+			[DisplayText(Value = "Pending")]
 			Keep = 1,//Keep by client
 			[DisplayText(Value = "Uncompleted (Canceled)")]
    			UserCanceled = 2,//Canceled by client
