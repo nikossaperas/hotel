@@ -102,6 +102,12 @@ namespace Hotel.Droid.Activities
 			if (this.BreakfastItemsRecycler.GetLayoutManager() == null)
 				this.BreakfastItemsRecycler.SetLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.Vertical, false));
 
+			if (this.BreakfastItemsRecycler.ItemDecorationCount == 0)
+			{
+				MarginItemDecoration itemDecoration = new MarginItemDecoration((int)Resources.GetDimension(Resource.Dimension.recycler_items_space));
+				this.BreakfastItemsRecycler.AddItemDecoration(itemDecoration);
+			}
+
 			this.BreakfastItemsRecycler.SaveEnabled = true;
 			this.BreakfastItemsRecycler.NestedScrollingEnabled = false;
 
