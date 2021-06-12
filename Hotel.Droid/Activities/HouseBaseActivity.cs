@@ -61,6 +61,7 @@ namespace Hotel.Droid.Activities
 
 		public void Init()
 		{
+			//TODO: Get the Houses Model from the Barrel! After getting everything on Splash Screen!
 			HouseModel =  new House();//(this.Activity as MainActivity)?.HousesModel?.FirstOrDefault(h => h.Name == GetPage().ToString()) ?? new House();
 
 			if (HouseModel.Images == null)
@@ -235,6 +236,19 @@ namespace Hotel.Droid.Activities
 		{
 			DisposeSubscriptions();
 			base.OnStop();
+		}
+
+		public override bool OnOptionsItemSelected(IMenuItem item)
+		{
+			if (item.ItemId == Android.Resource.Id.Home)
+			{
+				OnBackPressed();
+				return true;
+			}
+			else
+			{
+				return base.OnOptionsItemSelected(item);
+			}
 		}
 
 		private class CarouselPreviousNextClickListener : Java.Lang.Object, View.IOnClickListener
