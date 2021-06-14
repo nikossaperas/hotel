@@ -109,14 +109,9 @@ namespace Api.Services.HotelServices
 				.GetFiles(Path.Combine(WebHostEnvironment.ContentRootPath, "Images", "Hotel"))
 				.Select(f => Path.GetFileNameWithoutExtension(f)).ToList();
 
-			//Main
-			var mainPage = new House();
-			mainPage.Name = "Main";
-			mainPage.Images = allImages.Where(i=>i.Contains("Main")).ToList();
-
 			//Anthos
 			var AnthosHouse = new House();
-			AnthosHouse.Name = "Anthos";
+			AnthosHouse.Name = Enums.RoomTypes.Anthos.ToString();
 			AnthosHouse.GeneralDescription = Localizer["Anthos_House_General_Description"];
 			AnthosHouse.Ammentities = Newtonsoft.Json.JsonConvert.DeserializeObject<Ammentities>(Localizer["Anthos_House_Amentities_Json"]);
 			AnthosHouse.GettingAround = Localizer["Anthos_House_Getting_Around"];
@@ -129,7 +124,7 @@ namespace Api.Services.HotelServices
 
 			//Helios
 			var HeliosHouse = new House();
-			HeliosHouse.Name = "Helios";
+			HeliosHouse.Name = Enums.RoomTypes.Helios.ToString();
 			HeliosHouse.GeneralDescription = Localizer["Helios_House_General_Description"];
 			HeliosHouse.Ammentities = Newtonsoft.Json.JsonConvert.DeserializeObject<Ammentities>(Localizer["Helios_House_Amentities_Json"]);
 			HeliosHouse.GettingAround = Localizer["Helios_House_Getting_Around"];
@@ -142,7 +137,7 @@ namespace Api.Services.HotelServices
 
 			//Faethon
 			var FaethonHouse = new House();
-			FaethonHouse.Name = "Faethon";
+			FaethonHouse.Name = Enums.RoomTypes.Faethon.ToString();
 			FaethonHouse.GeneralDescription = Localizer["Faethon_House_General_Description"];
 			FaethonHouse.Ammentities = Newtonsoft.Json.JsonConvert.DeserializeObject<Ammentities>(Localizer["Helios_House_Amentities_Json"]);
 			FaethonHouse.GettingAround = Localizer["Faethon_House_Getting_Around"];
@@ -152,8 +147,7 @@ namespace Api.Services.HotelServices
 			FaethonHouse.SleepigArrangments = Newtonsoft.Json.JsonConvert.DeserializeObject<Ammentities>(Localizer["Faethon_House_Sleeping_Arrangements_Json"]);
 			FaethonHouse.TheSpace = Localizer["Faethon_House_The_Space"];
 			FaethonHouse.Images = allImages.Where(i => i.Contains("Faethon")).OrderBy(i => int.Parse(i.Split(new char[] { '_' }, StringSplitOptions.RemoveEmptyEntries).Last())).ToList();
-					   
-			houses.Add(mainPage);
+			
 			houses.Add(AnthosHouse);
 			houses.Add(HeliosHouse);
 			houses.Add(FaethonHouse);

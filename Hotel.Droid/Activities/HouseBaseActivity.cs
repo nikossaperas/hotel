@@ -17,6 +17,7 @@ using Framework.Common;
 using Framework.Models;
 using Hotel.Droid.Adapters;
 using Hotel.Droid.Listeners;
+using Hotel.Droid.Services;
 
 namespace Hotel.Droid.Activities
 {
@@ -33,7 +34,7 @@ namespace Hotel.Droid.Activities
 
 		public abstract int GetLayoutResourceId();
 
-		public abstract DroidPages GetPage();
+		public abstract Enums.RoomTypes GetPage();
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -61,8 +62,17 @@ namespace Hotel.Droid.Activities
 
 		public void Init()
 		{
-			//TODO: Get the Houses Model from the Barrel! After getting everything on Splash Screen!
-			HouseModel =  new House();//(this.Activity as MainActivity)?.HousesModel?.FirstOrDefault(h => h.Name == GetPage().ToString()) ?? new House();
+			string hotelConfigurationModelJson = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
+			
+			if(string.IsNullOrEmpty(hotelConfigurationModelJson))
+				Finish();
+
+			HotelConfiguration hotelConfiguration = JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationModelJson); 
+
+			HouseModel = hotelConfiguration.RoomTypesConfiguration.FirstOrDefault(house=>house.Name == GetPage().ToString());
+
+			if(HouseModel==null)
+				Finish();
 
 			if (HouseModel.Images == null)
 			{

@@ -36,7 +36,7 @@
 				app:layout_constraintStart_toEndOf="@+id/sleeping_arrangements_imageView" 			
 	            app:srcCompat="@drawable/splashhotellogo" />  
 	
-		   <Barrier
+		   <androidx.constraintlayout.widget.Barrier
 					android:id="@+id/sleeping_arrangements_images_barrier"
 					android:layout_width="wrap_content"
 					android:layout_height="wrap_content"

@@ -1,7 +1,7 @@
 ﻿using Android.App;
 using Android.Content.PM;
 using Android.Views;
-using Hotel.Droid.Helpers;
+using Framework.Common;
 
 namespace Hotel.Droid.Activities
 {
@@ -13,9 +13,9 @@ namespace Hotel.Droid.Activities
             return Resource.Layout.fragment_faethon;
         }
 
-        public override DroidPages GetPage()
+        public override Enums.RoomTypes GetPage()
         {
-            return DroidPages.Faethon;
+            return Enums.RoomTypes.Faethon;
         }
 	}
 }

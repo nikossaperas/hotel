@@ -13,7 +13,7 @@
 		Events = 8,
 		ThingsToMap = 9,
 		Info = 10
-	}
+	}	
 
 	public enum MealRequestsMonitorPages
 	{
