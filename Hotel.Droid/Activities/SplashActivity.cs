@@ -9,7 +9,6 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using Android.Util;
 using Android.Views;
-using Framework.Models;
 using Hotel.Droid.Helpers;
 using Framework.Helpers;
 using Hotel.Droid.Services;
@@ -21,11 +20,10 @@ namespace Hotel.Droid.Activities
 	[Activity(MainLauncher = true, Theme = "@style/MyTheme.Splash", NoHistory = true, ScreenOrientation = ScreenOrientation.Portrait)]
 	public class SplashActivity : AbstractActivity
 	{
-		private GetHousesModelsTask getHousesModelsTask;
+		private GetHotelConfigurationTask getHousesModelsTask;
 		private TextView txtMessage;
 		private ProgressBar progressBar;
-		private string housesModelJson;
-
+		
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
 			base.OnCreate(savedInstanceState);
@@ -73,7 +71,7 @@ namespace Hotel.Droid.Activities
 			this.progressBar = FindViewById<ProgressBar>(Resource.Id.splash_progressbar_loading);
 			this.txtMessage = FindViewById<TextView>(Resource.Id.splash_txt_message);
 
-			this.getHousesModelsTask = new GetHousesModelsTask(this);
+			this.getHousesModelsTask = new GetHotelConfigurationTask(this);
 			this.getHousesModelsTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
@@ -82,9 +80,7 @@ namespace Hotel.Droid.Activities
 			if (!string.IsNullOrEmpty(jsonModel))
 			{
 				try
-				{
-					this.housesModelJson = jsonModel;
-					Newtonsoft.Json.JsonConvert.DeserializeObject<List<House>>(this.housesModelJson);
+				{					
 					GoToMainActivity();
 				}
 				catch (Exception ex)
@@ -94,7 +90,7 @@ namespace Hotel.Droid.Activities
 					this.txtMessage.Text = GetString(Resource.String.general_error_message);
 
 					Crashes.TrackError(ex, new Dictionary<string, string>
-					{ { "Houses Model Json Parse Error", "Json parser error" } });
+					{ { "Hotel Confgiuration Json Parse Error", "Json parser error" } });
 				}
 			}
 			else if (!string.IsNullOrEmpty(message))
@@ -113,8 +109,7 @@ namespace Hotel.Droid.Activities
 
 		public void GoToMainActivity()
 		{
-			Intent mainActivityIntent = new Intent(Application.Context, typeof(MainActivity));
-			mainActivityIntent.PutExtra("housesModel", this.housesModelJson);
+			Intent mainActivityIntent = new Intent(Application.Context, typeof(MainActivity));			
 			StartActivity(mainActivityIntent);
 			Finish();
 		}
@@ -135,21 +130,21 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
-		private class GetHousesModelsTask : AsyncTask
+		private class GetHotelConfigurationTask : AsyncTask
 		{
 			private WeakReference<SplashActivity> weakSplashActivity;
-			private string housesModelJson;
+			private string hotelConfigurationModelJson;
 			private string message;
 
-			public GetHousesModelsTask(SplashActivity activity)
+			public GetHotelConfigurationTask(SplashActivity activity)
 			{
 				this.weakSplashActivity = new WeakReference<SplashActivity>(activity);
 			}
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
-				this.housesModelJson = ServicesProvider.Cache.Get(Enums.CacheItem.RoomsModel.ToString());
-				if (!string.IsNullOrEmpty(this.housesModelJson))
+				this.hotelConfigurationModelJson = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
+				if (!string.IsNullOrEmpty(this.hotelConfigurationModelJson))
 				{
 					return null;
 				}					
@@ -159,16 +154,16 @@ namespace Hotel.Droid.Activities
 				{
 					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 
-					Func<Task> GetModels = async () =>
+					Func<Task> GetHotelConfiguration = async () =>
 					{
-						HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetLiteralsUrl());
-						this.housesModelJson = resultsResponse.Content.ReadAsStringAsync().Result;
+						HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetHotelConfigurationV2());
+						this.hotelConfigurationModelJson = resultsResponse.Content.ReadAsStringAsync().Result;
 
-						if (!string.IsNullOrEmpty(this.housesModelJson))
-							ServicesProvider.Cache.Set(Enums.CacheItem.RoomsModel.ToString(), this.housesModelJson, DroidUtils.GetTimespanUntilStaticContentExpiration());
+						if (!string.IsNullOrEmpty(this.hotelConfigurationModelJson))
+							ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(), this.hotelConfigurationModelJson, TimeSpan.MaxValue);
 					};
 
-					GetModels().Wait();
+					GetHotelConfiguration().Wait();
 				}
 				catch (Exception ex)
 				{
@@ -208,7 +203,7 @@ namespace Hotel.Droid.Activities
 			private void ExecutionCompleted()
 			{
 				this.weakSplashActivity.TryGetTarget(out SplashActivity activity);
-				activity?.HandleModel(this.housesModelJson, this.message);
+				activity?.HandleModel(this.hotelConfigurationModelJson, this.message);
 			}
 		}
 	}

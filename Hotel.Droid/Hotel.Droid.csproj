@@ -166,10 +166,10 @@
     <Compile Include="Services\FirebaseClient.cs" />
     <Compile Include="Fragments\AbstractFragment.cs" />
     <Compile Include="Activities\AdministrationActivity.cs" />
-    <Compile Include="Fragments\AnthosFragment.cs" />
-    <Compile Include="Fragments\BaseFragment.cs" />
-    <Compile Include="Fragments\FaethonFragment.cs" />
-    <Compile Include="Fragments\HeliosFragment.cs" />
+    <Compile Include="Activities\AnthosActivity.cs" />
+    <Compile Include="Activities\HouseBaseActivity.cs" />
+    <Compile Include="Activities\FaethonActivity.cs" />
+    <Compile Include="Activities\HeliosActivity.cs" />
     <Compile Include="Fragments\HomeFragment.cs" />
     <Compile Include="Fragments\InfoFragment.cs" />
     <Compile Include="Activities\MealRequestActivity.cs" />
@@ -1369,6 +1369,9 @@
     <AndroidResource Include="Resources\layout\activity_basic_notification.xml">
       <SubType>Designer</SubType>
     </AndroidResource>
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\drawable\button_border_background_top_bottom.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
