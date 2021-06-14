@@ -5,6 +5,7 @@ namespace Framework.Models
 	public class HotelConfiguration
 	{
 		public Dictionary<string, bool> ServicesConfiguration { get; set; }
+		public List<House> RoomTypesConfiguration {get;set;}
 		public SunbedsConfiguration SunbedsConfiguration { get; set; }
 	}
 }
