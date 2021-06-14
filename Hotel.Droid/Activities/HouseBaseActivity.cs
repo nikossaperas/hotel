@@ -24,6 +24,7 @@ namespace Hotel.Droid.Activities
 	public abstract class HouseBaseActivity : AbstractActivity
 	{
 		private RecyclerView carouselRecycler;
+		//TODO: Remove these Observables!!
 		private IDisposable generalDescriptionMoreClickObservable;
 		private IDisposable amenitiesDescriptionMoreClickObservable;
 		private AppCompatImageView previousImageView;
