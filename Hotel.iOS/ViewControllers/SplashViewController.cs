@@ -53,10 +53,10 @@ namespace Hotel.iOS
 
             Task.Run(async () =>
             {
-                string roomsJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.RoomsModel.ToString());
-                if(!string.IsNullOrEmpty(roomsJsonString))
+                string hotelConfigurationJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
+                if(!string.IsNullOrEmpty(hotelConfigurationJsonString))
                 {
-                    ServicesProvider.StaticDataHolder.AddStaticObject(iOSEnums.StaticObjectsKeys.HouseModels.ToString(), Newtonsoft.Json.JsonConvert.DeserializeObject<List<House>>(roomsJsonString));
+                    //ServicesProvider.StaticDataHolder.AddStaticObject(iOSEnums.StaticObjectsKeys.HouseModels.ToString(), Newtonsoft.Json.JsonConvert.DeserializeObject<List<House>>(roomsJsonString));
                     
                     InvokeOnMainThread(() =>
                     {
@@ -68,12 +68,11 @@ namespace Hotel.iOS
                     return;
                 }
 
-                roomsJsonString = await iOSUtils.GetJson(Urls.GetLiteralsUrl(), this._getHouseModelsCts.Token, minutesTimeout: 2);
-                if (!string.IsNullOrEmpty(roomsJsonString))
+                hotelConfigurationJsonString = await iOSUtils.GetJson(Urls.GetHotelConfigurationV2(), this._getHouseModelsCts.Token, minutesTimeout: 2);
+                if (!string.IsNullOrEmpty(hotelConfigurationJsonString))
                 {
-                    ServicesProvider.Cache.Set(Enums.CacheItem.RoomsModel.ToString(), roomsJsonString, iOSUtils.GetTimespanUntilStaticContentExpiration());
-                    ServicesProvider.StaticDataHolder.AddStaticObject(iOSEnums.StaticObjectsKeys.HouseModels.ToString(), Newtonsoft.Json.JsonConvert.DeserializeObject<List<House>>(roomsJsonString));
-
+                    ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(), hotelConfigurationJsonString, TimeSpan.MaxValue);
+                    
                     InvokeOnMainThread(() =>
                     {
                         StartUpActivityIndicator.StopAnimating();

@@ -7,6 +7,8 @@ using Hotel.iOS.Helpers;
 using Hotel.iOS.Interfaces;
 using Framework.Models;
 using Hotel.iOS.Services;
+using Framework.Common;
+using Newtonsoft.Json;
 
 namespace Hotel.iOS
 {
@@ -27,17 +29,21 @@ namespace Hotel.iOS
 
         private void Initialize()
         {
-            var houseModels = ServicesProvider.StaticDataHolder.GetStaticObject(iOSEnums.StaticObjectsKeys.HouseModels.ToString()) as List<House>;
-            var houseModel = houseModels?.FirstOrDefault(model => model.Name == this.House.ToString());
+            string hotelConfigurationModelJson = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
+
+            if (string.IsNullOrEmpty(hotelConfigurationModelJson))
+                (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
+
+            HotelConfiguration hotelConfiguration = JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationModelJson);
+
+            House houseModel = hotelConfiguration.RoomTypesConfiguration.FirstOrDefault(house => house.Name == this.House.ToString());
 
             if (houseModel == null)
-                return;                       
-
-            Enum.TryParse(houseModel.Name, out iOSEnums.Houses house);
-            this.Title = UIHelpers.GetHouseTitle(house);
-                        
+                (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
+                       
+            this.Title = Constants.HotelName;
+            
             this.HouseUITableView.Source = new HouseTableViewSource(houseModel);
-
             this.HouseUITableView.AllowsSelection = false;
         }
 
@@ -58,10 +64,8 @@ namespace Hotel.iOS
             base.ViewWillAppear(animated);
             this.NavigationController.NavigationBar.Hidden = false;
             if (this.NavigationController.NavigationBar.TopItem != null)
-            {
-                this.NavigationController.NavigationBar.TopItem.Title = "Home";
-            }
-
+              this.NavigationController.NavigationBar.TopItem.Title = "Home";
+            
             BindSubscriptions();
         }
 
