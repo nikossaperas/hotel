@@ -380,7 +380,7 @@ namespace Hotel.iOS
 
         private void InitializeMap(Location location)
         {
-            var existingMapView = this.MapViewWrapper.Subviews.FirstOrDefault(v => v is MKMapView) as MKMapView;
+            var existingMapView = this.MapViewWrapper?.Subviews?.FirstOrDefault(v => v is MKMapView) as MKMapView;
 
             if (existingMapView != null)
             {
