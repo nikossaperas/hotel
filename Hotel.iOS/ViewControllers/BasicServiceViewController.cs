@@ -755,6 +755,9 @@ namespace Hotel.iOS.ViewControllers
                         bool result = await UpdateBasicServiceRequestStatusAsync(Enums.BasicServiceRequestsStatus.Keep);
                         if (result)
                         {
+                            if(this.BasicServiceRequest!=null)
+                                this.BasicServiceRequest.Status = Enums.BasicServiceRequestsStatus.Keep;
+
                             InvokeOnMainThread(() =>
                             {
                                 if (!UIHelpers.IsViewControllerVisible(this))

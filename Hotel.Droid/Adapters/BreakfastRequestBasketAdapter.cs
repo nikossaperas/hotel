@@ -103,8 +103,13 @@ namespace Hotel.Droid.Adapters
 			{
 				try
 				{
+					//Use the same dimensions as in the category items - on the imageView the ScaleType is centerInside.
+					var imagePixelsWidth = DroidUtils.GetPixelsFromDP(itemHolder.ImageViewItem.Context, 132);
+					var imagePixelsHeight = imagePixelsWidth;
+
 					FFImageLoading.Drawables.SelfDisposingBitmapDrawable drawable = await ImageService.Instance
-						 .LoadUrl(Urls.GetBreakfastImageUrl(imageName, DroidUtils.GetPixelsFromDP(itemHolder.ImageViewItem.Context, 44), DroidUtils.GetPixelsFromDP(itemHolder.ImageViewItem.Context, 44)))
+						 .LoadUrl(Urls.GetBreakfastImageUrl(imageName, imagePixelsWidth, imagePixelsHeight))
+						 .DownSample(imagePixelsWidth, imagePixelsHeight)
 						 .Retry(Constants.ImageRetryAttempts)
 						 .AsBitmapDrawableAsync();
 

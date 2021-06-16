@@ -17,14 +17,14 @@ namespace Framework.Common
 		{
 			[DisplayText(Value = "Received")]
 			Received = 0,//Received the request
-			[DisplayText(Value = "Keep")]
+			[DisplayText(Value = "Pending")]
 			Keep = 1,//Keep by client
 			[DisplayText(Value = "Uncompleted (Canceled)")]
-   			UserCanceled = 2,//Canceled by client
-            [DisplayText(Value = "System Canceled")]
-            SystemCanceled = 3,//Canceled by the system(hotel stuff or reconciliation process)
-            [DisplayText(Value = "Declined")] 
-            Declined = 4,//Declined by stuff
+			UserCanceled = 2,//Canceled by client
+			[DisplayText(Value = "System Canceled")]
+			SystemCanceled = 3,//Canceled by the system(hotel stuff or reconciliation process)
+			[DisplayText(Value = "Declined")]
+			Declined = 4,//Declined by stuff
 			[DisplayText(Value = "Accepted")]
 			Accepted = 5,//Accepted by stuff 
 		}
@@ -112,6 +112,13 @@ namespace Framework.Common
 			//Evaluation = -4,
 		}
 
+		public enum RoomTypes
+		{
+			Helios = 0,
+			Anthos = 1,
+			Faethon = 2
+		}
+
 		public static class PaymentType
 		{
 			public const string TransferRequest = nameof(TransferRequest);
@@ -122,7 +129,7 @@ namespace Framework.Common
 		public enum PaymentMethods
 		{
 			ChargeTheRoom,
-            CreditCard
+			CreditCard
 		}
 
 		public enum ThingsToDo
@@ -197,6 +204,14 @@ namespace Framework.Common
 			Events,
 			InformationItems,
 			HotelConfiguration
+		}
+
+		public enum SunbedRequestTimeInterval
+		{
+			First,//9-11
+			Second,//12-14
+			Third,//16-18
+			Fourth//19-21
 		}
 	}
 }

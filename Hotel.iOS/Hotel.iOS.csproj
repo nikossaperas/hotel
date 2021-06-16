@@ -123,11 +123,21 @@
       <DependentUpon>AmenitiesViewController.cs</DependentUpon>
     </Compile>
     <Compile Include="Helpers\AlertProvider.cs" />
-    <BundleResource Include="Resources\Fonts\Laila_Bold.ttf" />
-    <BundleResource Include="Resources\Fonts\Laila_Light.ttf" />
-    <BundleResource Include="Resources\Fonts\Laila_Medium.ttf" />
-    <BundleResource Include="Resources\Fonts\Laila_Regular.ttf" />
-    <BundleResource Include="Resources\Fonts\Laila_SemiBold.ttf" />
+    <BundleResource Include="Resources\Fonts\Laila_Bold.ttf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </BundleResource>
+    <BundleResource Include="Resources\Fonts\Laila_Light.ttf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </BundleResource>
+    <BundleResource Include="Resources\Fonts\Laila_Medium.ttf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </BundleResource>
+    <BundleResource Include="Resources\Fonts\Laila_Regular.ttf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </BundleResource>
+    <BundleResource Include="Resources\Fonts\Laila_SemiBold.ttf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </BundleResource>
     <Compile Include="TableCells\MapTableViewCell.cs" />
     <Compile Include="TableCells\MapTableViewCell.designer.cs">
       <DependentUpon>MapTableViewCell.cs</DependentUpon>
@@ -430,6 +440,10 @@
       <DependentUpon>BasicNotificationViewController.cs</DependentUpon>
     </Compile>
     <BundleResource Include="Resources\goodbye_notification.json" />
+    <Compile Include="TableCells\BreakfastRequestCategoryItemFooterTableViewCell.cs" />
+    <Compile Include="TableCells\BreakfastRequestCategoryItemFooterTableViewCell.designer.cs">
+      <DependentUpon>BreakfastRequestCategoryItemFooterTableViewCell.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">

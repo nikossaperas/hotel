@@ -542,9 +542,8 @@ namespace Hotel.Droid.Activities
 						StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
 
 						HttpResponseMessage resultsResponse = await httpClient.PostAsync(Urls.GetPostMealMenuItemUrl(), content); ;
-						string response = resultsResponse.Content.ReadAsStringAsync().Result;
-
-						if (string.Equals(response, "true", StringComparison.OrdinalIgnoreCase))
+						
+						if (resultsResponse.IsSuccessStatusCode)
 						{
 							this.success = true;
 						}

@@ -73,7 +73,7 @@ namespace Hotel.iOS.Services
 
         public int GetBasketCount()
         {
-            return this.Basket.Values.Where(basketItem => basketItem.IsAvailable).Sum(basketItem => basketItem.Quantity);
+            return this.Basket.Values.Sum(basketItem => basketItem.Quantity);
         }              
 
         public List<BreakfastMenuItemFlatModel> GetBasketItems()

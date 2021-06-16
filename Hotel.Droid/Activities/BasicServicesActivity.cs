@@ -528,6 +528,9 @@ namespace Hotel.Droid.Activities
 						bool success = await UpdateServiceStatusAsync(this.BasicServiceRequestModel?.Key, this.ServiceRequestCollectionName, Enums.BasicServiceRequestsStatus.Keep);
 						if (success)
 						{
+							if(this.BasicServiceRequestModel!=null)
+								this.BasicServiceRequestModel.Status = Enums.BasicServiceRequestsStatus.Keep;
+
 							MainThread.BeginInvokeOnMainThread(() =>
 							{
 								if (!UIHelper.IsActivityVisible(this))

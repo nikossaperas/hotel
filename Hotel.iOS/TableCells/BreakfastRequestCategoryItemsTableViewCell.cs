@@ -39,20 +39,39 @@ namespace Hotel.iOS
 
         public void UpdateContent(BreakfastMenuItemFlatModel firstCategoryItem, BreakfastMenuItemFlatModel secondCategoryItem)
         {
-            this.FirstItemId = firstCategoryItem.Id;
-            this.FirstLabel.Text = firstCategoryItem.Title;
-            this.FirstLabel.TextColor = firstCategoryItem.IsAvailable ? UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(27f, 49f, 71f)) : UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(190f, 204f, 219f));
-            SetImageOne(firstCategoryItem.Image, firstCategoryItem.Id, firstCategoryItem.IsAvailable);
+            if (firstCategoryItem != null)
+            {
+                this.FirstItemId = firstCategoryItem.Id;
+                this.FirstLabel.Text = firstCategoryItem.Title;
+                this.FirstLabel.TextColor = firstCategoryItem.IsAvailable ? UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(27f, 49f, 71f)) : UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(190f, 204f, 219f));
+                this.FirstImageView.Image = null;
+                SetImageOne(firstCategoryItem.Image, firstCategoryItem.Id, firstCategoryItem.IsAvailable);
+            }
+            else
+            {
+                this.FirstItemId = null;
+                this.FirstLabel.Text = string.Empty;
+                this.FirstImageView.Image = null;
+            }
 
-            this.SecondItemId = secondCategoryItem.Id;
-            this.SecondLabel.Text = secondCategoryItem.Title;
-            this.SecondLabel.TextColor = secondCategoryItem.IsAvailable ? UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(27f, 49f, 71f)) : UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(190f, 204f, 219f)); ;
-            SetImageTwo(secondCategoryItem.Image, secondCategoryItem.Id, secondCategoryItem.IsAvailable);
+            if (secondCategoryItem!=null)
+            {
+                this.SecondItemId = secondCategoryItem.Id;
+                this.SecondLabel.Text = secondCategoryItem.Title;
+                this.SecondLabel.TextColor = secondCategoryItem.IsAvailable ? UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(27f, 49f, 71f)) : UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(190f, 204f, 219f)); ;
+                this.SecondImageView.Image = null;
+                SetImageTwo(secondCategoryItem.Image, secondCategoryItem.Id, secondCategoryItem.IsAvailable);
+            }
+            else
+            {
+                this.SecondItemId = null;
+                this.SecondLabel.Text = string.Empty;
+                this.SecondImageView.Image = null;
+            }
         }
 
         private void SetImageOne(string imageName, string id, bool isAvailable)
-        {
-            int widthPixelsSize = UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageWidth());
+        {            
             int heightPixelsSize = UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageHeight());
 
             Task.Run(async () =>
@@ -63,8 +82,8 @@ namespace Hotel.iOS
                         return;
 
                     FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
-                     .LoadUrl(Urls.GetBreakfastImageUrl(imageName, widthPixelsSize, heightPixelsSize))
-                     .DownSample(widthPixelsSize, heightPixelsSize)
+                     .LoadUrl(Urls.GetBreakfastImageUrl(imageName, 0, heightPixelsSize))
+                     .DownSample(0, heightPixelsSize)
                      .Retry(Constants.ImageRetryAttempts);
 
                     UIImage uiImageOne = await getImageTask.AsUIImageAsync();
@@ -92,8 +111,7 @@ namespace Hotel.iOS
         }
 
         private void SetImageTwo(string imageName, string id, bool isAvailable)
-        {
-            int widthPixelsSize = UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageWidth());
+        {            
             int heightPixelsSize = UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageHeight());
 
             Task.Run(async () =>
@@ -104,8 +122,8 @@ namespace Hotel.iOS
                         return;
 
                     FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
-                         .LoadUrl(Urls.GetBreakfastImageUrl(imageName, widthPixelsSize, heightPixelsSize))
-                         .DownSample(widthPixelsSize, heightPixelsSize)
+                         .LoadUrl(Urls.GetBreakfastImageUrl(imageName, 0, heightPixelsSize))
+                         .DownSample(0, heightPixelsSize)
                          .Retry(Constants.ImageRetryAttempts);
 
                     UIImage uiImageTwo = await getImageTask.AsUIImageAsync();

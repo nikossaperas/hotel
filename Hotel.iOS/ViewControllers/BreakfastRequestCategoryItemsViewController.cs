@@ -414,8 +414,11 @@ namespace Hotel.iOS
             this.ItemTitleLabel.Text = item.Title;
 
             //Set the image
-            ImageService.Instance.LoadUrl(Urls.GetBreakfastImageUrl(item.Image, UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageWidth()), UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageHeight())))
-               .Retry(Constants.ImageRetryAttempts)
+            int heightPixelsSize = UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageHeight());
+
+            ImageService.Instance
+               .LoadUrl(Urls.GetBreakfastImageUrl(item.Image, 0, heightPixelsSize)).Retry(Constants.ImageRetryAttempts).Retry(Constants.ImageRetryAttempts)
+               .DownSample(0, heightPixelsSize)
                .FadeAnimation(true)
                .Into(this.ItemImageView);
 
@@ -494,7 +497,7 @@ namespace Hotel.iOS
                     int itemTwoIndex = itemOneIndex + 1;
 
                     BreakfastMenuItemFlatModel modelOneItem = itemOneIndex <= this.BreakfastCategoryItemsModels.Count - 1 ? this.BreakfastCategoryItemsModels[itemOneIndex] : null;
-                    BreakfastMenuItemFlatModel modelTwoItem = itemOneIndex <= this.BreakfastCategoryItemsModels.Count - 1 ? this.BreakfastCategoryItemsModels[itemTwoIndex] : null;
+                    BreakfastMenuItemFlatModel modelTwoItem = itemTwoIndex <= this.BreakfastCategoryItemsModels.Count - 1 ? this.BreakfastCategoryItemsModels[itemTwoIndex] : null;
 
                     if (tableCell is BreakfastRequestCategoryItemsTableViewCell breakfastRequestCategoryItemsTableViewCell)
                     {

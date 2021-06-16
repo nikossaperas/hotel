@@ -1,0 +1,21 @@
+﻿using Android.App;
+using Android.Content.PM;
+using Android.Views;
+using Framework.Common;
+
+namespace Hotel.Droid.Activities
+{
+    [Activity(WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
+    public class HeliosActivity : HouseBaseActivity
+    {
+        public override int GetLayoutResourceId()
+        {
+            return Resource.Layout.fragment_helios;
+        }
+
+        public override Enums.RoomTypes GetPage()
+        {
+            return Enums.RoomTypes.Helios;
+        }
+	}
+}
