@@ -9,6 +9,7 @@ using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
 using Hotel.Droid.Activities;
+using Hotel.Droid.Helpers;
 using Hotel.Droid.Interfaces;
 using Hotel.Droid.Services;
 using Hotel.Droid.ViewHolders;
@@ -62,11 +63,12 @@ namespace Hotel.Droid.Adapters
 				Task.Run(async () =>
 				{
 					try
-					{
+					{	
 						await ImageService.Instance
 							.LoadUrl(Urls.GetInfoItemImageUrl(infoItem.ImageName))
+							.DownSample(0, DroidUtils.GetPixelsFromDP(infoItemHolder.Image.Context, 280))
 							.Success(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.Info.ToString(), infoItem.ImageName); })
-							.Retry(3)
+							.Retry(Constants.ImageRetryAttempts)
 							.CacheKey(infoItem.ImageName)
 							.FadeAnimation(true)
 							.IntoAsync(infoItemHolder.Image);

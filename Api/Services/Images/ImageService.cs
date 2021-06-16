@@ -8,7 +8,7 @@ using System;
 
 namespace Api.Services.Images
 {
-	public class ImageService:IImageService
+	public class ImageService : IImageService
 	{
 		private ILogger<ImageService> Logger { get; set; }
 
@@ -17,7 +17,7 @@ namespace Api.Services.Images
 			this.Logger = logger;
 		}
 
-		public byte[] GetImage(string imagePath,int? width=null,int? height=null)
+		public byte[] GetImage(string imagePath, int? width = null, int? height = null)
 		{
 			try
 			{
@@ -30,9 +30,19 @@ namespace Api.Services.Images
 					IImageFormat format;
 					using (Image image = Image.Load(inStream, out format))
 					{
-						using (Image copy = image.Clone(x => x.Resize(new Size { Width = (int)width, Height = (int)height }).BackgroundColor(Color.FromRgb(27, 49, 71))))
+						if ((int)width > (int)height)
 						{
-							copy.Save(outStream, format);
+							using (Image copy = image.Clone(x => x.Resize(new Size { Width = (int)width, Height = 0 }).BackgroundColor(Color.FromRgb(27, 49, 71))))
+							{
+								copy.Save(outStream, format);
+							}
+						}
+						else
+						{
+							using (Image copy = image.Clone(x => x.Resize(new Size { Width = 0, Height = (int)height }).BackgroundColor(Color.FromRgb(27, 49, 71))))
+							{
+								copy.Save(outStream, format);
+							}
 						}
 					}
 				}
@@ -51,9 +61,9 @@ namespace Api.Services.Images
 				inStream.Dispose();
 				return outStream.ToArray();
 			}
-			catch(Exception ex)
+			catch (Exception ex)
 			{
-				this.Logger.LogError(ex,ex.Message);
+				this.Logger.LogError(ex, ex.Message);
 				throw;
 			}
 		}

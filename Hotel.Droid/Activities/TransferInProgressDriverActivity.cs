@@ -622,7 +622,7 @@ namespace Hotel.Droid.Activities
 			{
 				this.fusedLocationProviderClient = LocationServices.GetFusedLocationProviderClient(this);
 				this.fusedLocationProviderListener = new FusedLocationListener(this);
-				this.fusedLocationProviderClient.RequestLocationUpdates(new LocationRequest(), this.fusedLocationProviderListener, null);
+				this.fusedLocationProviderClient.RequestLocationUpdates(LocationRequest.Create(), this.fusedLocationProviderListener, null);
 			}
 		}
 

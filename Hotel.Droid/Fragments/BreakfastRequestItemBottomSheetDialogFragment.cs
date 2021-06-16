@@ -87,9 +87,13 @@ namespace Hotel.Droid.Fragments
 			{
 				try
 				{
+					var imagePixelsWidth = DroidUtils.GetPixelsFromDP(this.ItemImageView.Context, 132);
+					var imagePixelsHeight = imagePixelsWidth;
+
 					await ImageService.Instance
-						.LoadUrl(Urls.GetBreakfastImageUrl(imageName,DroidUtils.GetPixelsFromDP(this.ItemImageView.Context,44),DroidUtils.GetPixelsFromDP(this.ItemImageView.Context,44)))
-						.Retry(3)
+						.LoadUrl(Urls.GetBreakfastImageUrl(imageName, imagePixelsWidth, imagePixelsHeight))
+						.DownSample(imagePixelsWidth, imagePixelsHeight)
+						.Retry(Constants.ImageRetryAttempts)
 						.FadeAnimation(true)
 						.IntoAsync(this.ItemImageView);
 				}

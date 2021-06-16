@@ -24,6 +24,11 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/HotelServicesConfiguration/GetConfiguration";
 		}
 
+		public static string GetHotelConfigurationV2()
+		{
+			return $"https://{Constants.ApplicationDomain}/HotelServicesConfiguration/GetConfigurationV2";
+		}
+
 		public static string GetMealRequestStatusUpdateUrl(string updateItemKey, string newStatus, string partnerInstallationId = null)
 		{
 			return $"https://{Constants.ApplicationDomain}/UpdateStatus/MealRequest/{updateItemKey}/{newStatus}/{partnerInstallationId ?? "NaN"}";
@@ -121,7 +126,7 @@ namespace Framework.Helpers
 
 		public static string GetPostBreakfastMenuItemUrl()
 		{
-			return $"https://{Constants.ApplicationDomain}/PostBreakfastMenuItem";
+			return $"https://{Constants.ApplicationDomain}/AddBreakfastMenuItem";
 		}
 
 		public static string GetPostMealMenuItemUrl()
@@ -132,6 +137,11 @@ namespace Framework.Helpers
 		public static string GetInfoItemImageUrl(string imageName)
 		{
 			return $"https://{Constants.ApplicationDomain}/InfoItemsImages/{imageName}";
+		}
+
+		public static string GetInfoItemImageUrl(string imageName,int width,int height)
+		{
+			return $"https://{Constants.ApplicationDomain}/InfoItemsImages/{imageName}/{width}/{height}";
 		}
 
 		public static string GetVerifyPartnerUrl(string partnerCode, string installationId)

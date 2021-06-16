@@ -17,7 +17,7 @@ using Hotel.Droid.Helpers;
 using Xamarin.Essentials;
 using Framework.Common;
 using Hotel.Droid.Activities;
-
+using Framework.Helpers;
 
 namespace Hotel.Droid.Fragments
 {
@@ -31,9 +31,10 @@ namespace Hotel.Droid.Fragments
 		private AppCompatImageView fullMapImageView;
 		private AppCompatImageView gotoMapImageView;
 		private FloatingActionButton gotoContactFab;
-		private IDisposable fullMapImageViewClickObservable;
-		private IDisposable goToMapsImageViewClickObservable;
-		private IDisposable goToContactClickObservable;
+		private ClickRegulator HomeClickRegulator;
+		private Button goToRoomTypeOneButton;
+		private Button goToRoomTypeTwoButton;
+		private Button goToRoomTypeThreeButton;
 
 		public HomeFragment()
 		{
@@ -65,11 +66,15 @@ namespace Hotel.Droid.Fragments
 			this.fullMapImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.main_single_item_full_map_imageView);
 			this.gotoMapImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.main_single_item_goto_map_imageView);
 			this.gotoContactFab = this.View.FindViewById<FloatingActionButton>(Resource.Id.fragment_home_go_to_contact_fab);
+			this.goToRoomTypeOneButton = this.View.FindViewById<Button>(Resource.Id.fragment_home_room_types_one_button);
+			this.goToRoomTypeTwoButton = this.View.FindViewById<Button>(Resource.Id.fragment_home_room_types_two_button);
+			this.goToRoomTypeThreeButton = this.View.FindViewById<Button>(Resource.Id.fragment_home_room_types_three_button);
 
 			if (this.image == null || this.scrollView == null ||
 				this.welcomeTextView == null || this.directionsTextView == null ||
 				this.fullMapImageView == null || this.gotoMapImageView == null ||
-				this.gotoContactFab == null)
+				this.gotoContactFab == null || this.goToRoomTypeOneButton == null ||
+				this.goToRoomTypeTwoButton == null || this.goToRoomTypeThreeButton == null)
 				return;
 
 			this.image.SetImageResource(Resource.Drawable.Welcome);
@@ -77,55 +82,79 @@ namespace Hotel.Droid.Fragments
 			welcomeTextView.TextFormatted = DroidUtils.FromHtml(GetString(Resource.String.WelcomeText));
 			directionsTextView.TextFormatted = DroidUtils.FromHtml(GetString(Resource.String.Directions));
 
-			this.fullMapImageViewClickObservable?.Dispose();
-			this.fullMapImageViewClickObservable = Observable.FromEventPattern(
-					handler => fullMapImageView.Click += handler,
-					handler => fullMapImageView.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					Intent fullMapActivityIntent = new Intent(Application.Context, typeof(FullMapActivity));
-					this.Activity.StartActivity(fullMapActivityIntent);
-				});
-
-			this.goToMapsImageViewClickObservable?.Dispose();
-			this.goToMapsImageViewClickObservable = Observable.FromEventPattern(
-					handler => gotoMapImageView.Click += handler,
-					handler => gotoMapImageView.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.Select(x => Observable.FromAsync(async () =>
-				{
-					await Map.OpenAsync(latitude: Constants.HotelLatitude, longitude: Constants.HotelLongitude, options: new MapLaunchOptions { Name = Constants.HotelName, NavigationMode = NavigationMode.Driving });
-				}))
-				.Concat()
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe();
-
-			this.goToContactClickObservable?.Dispose();
-			this.goToContactClickObservable = Observable.FromEventPattern(
-					handler => gotoContactFab.Click += handler,
-					handler => gotoContactFab.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					Intent contactActivityIntent = new Intent(Application.Context, typeof(ContactActivity));
-					this.Activity.StartActivity(contactActivityIntent);
-				});
-
 			gotoContactFab.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(),
 				new int[]
 				{
 						   UIHelper.GetDarkTransparentColor(),  UIHelper.GetDarkTransparentColor(),
 						   UIHelper.GetDarkTransparentColor(),  UIHelper.GetDarkTransparentColor()
 				});
+
+			BindSubscriptions();
+		}
+
+		private void BindSubscriptions()
+		{
+			this.HomeClickRegulator = new ClickRegulator();
+
+			this.gotoMapImageView.Click += GotoMapImageView_Click;
+			this.fullMapImageView.Click += FullMapImageView_Click;
+			this.gotoContactFab.Click += GotoContactFab_Click;
+			this.goToRoomTypeOneButton.Click += GoToRoomTypeOneButton_Click;
+			this.goToRoomTypeTwoButton.Click += GoToRoomTypeTwoButton_Click;
+			this.goToRoomTypeThreeButton.Click += GoToRoomTypeThreeButton_Click;
+		}
+
+		private void GoToRoomTypeThreeButton_Click(object sender, EventArgs e)
+		{
+			if (this.HomeClickRegulator.GetAndSet(nameof(HomeFragment), true))
+				return;
+
+			Intent fullMapActivityIntent = new Intent(Application.Context, typeof(HeliosActivity));
+			this.Activity.StartActivity(fullMapActivityIntent);
+		}
+
+		private void GoToRoomTypeTwoButton_Click(object sender, EventArgs e)
+		{
+			if (this.HomeClickRegulator.GetAndSet(nameof(HomeFragment), true))
+				return;
+
+			Intent fullMapActivityIntent = new Intent(Application.Context, typeof(AnthosActivity));
+			this.Activity.StartActivity(fullMapActivityIntent);
+		}
+
+		private void GoToRoomTypeOneButton_Click(object sender, EventArgs e)
+		{
+			if (this.HomeClickRegulator.GetAndSet(nameof(HomeFragment), true))
+				return;
+
+			Intent fullMapActivityIntent = new Intent(Application.Context, typeof(FaethonActivity));
+			this.Activity.StartActivity(fullMapActivityIntent);
+		}
+
+		private void GotoContactFab_Click(object sender, EventArgs e)
+		{
+			if (this.HomeClickRegulator.GetAndSet(nameof(HomeFragment), true))
+				return;
+
+			Intent contactActivityIntent = new Intent(Application.Context, typeof(ContactActivity));
+			this.Activity.StartActivity(contactActivityIntent);
+		}
+
+		private void FullMapImageView_Click(object sender, EventArgs e)
+		{
+			if (this.HomeClickRegulator.GetAndSet(nameof(HomeFragment), true))
+				return;
+
+			Intent fullMapActivityIntent = new Intent(Application.Context, typeof(FullMapActivity));
+			this.Activity.StartActivity(fullMapActivityIntent);
+		}
+
+		private async void GotoMapImageView_Click(object sender, EventArgs e)
+		{
+			if (this.HomeClickRegulator.GetAndSet(nameof(HomeFragment), true))
+				return;
+
+			await Map.OpenAsync(latitude: Constants.HotelLatitude, longitude: Constants.HotelLongitude, options: new MapLaunchOptions { Name = Constants.HotelName, NavigationMode = NavigationMode.Driving });
 		}
 
 		public void OnMapReady(GoogleMap map)
@@ -157,9 +186,15 @@ namespace Hotel.Droid.Fragments
 
 		private void DisposeSubscriptions()
 		{
-			this.fullMapImageViewClickObservable?.Dispose();
-			this.goToMapsImageViewClickObservable?.Dispose();
-			this.goToContactClickObservable?.Dispose();
+			this.HomeClickRegulator?.Dispose();
+			this.HomeClickRegulator = null;
+
+			this.gotoMapImageView.Click -= GotoMapImageView_Click;
+			this.fullMapImageView.Click -= FullMapImageView_Click;
+			this.gotoContactFab.Click -= GotoContactFab_Click;
+			this.goToRoomTypeOneButton.Click -= GoToRoomTypeOneButton_Click;
+			this.goToRoomTypeTwoButton.Click -= GoToRoomTypeTwoButton_Click;
+			this.goToRoomTypeThreeButton.Click -= GoToRoomTypeThreeButton_Click;
 		}
 
 		public override void OnStop()

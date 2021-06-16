@@ -49,18 +49,20 @@ namespace Hotel.iOS
 
             DependencyFactory.Initialize();
 
-            ImageService.Instance.Initialize(new Configuration
+            //FFImageLoading
+            HttpClient httpClient = new HttpClient(new NSUrlSessionHandler());
+            httpClient.Timeout = TimeSpan.FromMinutes(10);
+            
+            Configuration config = new Configuration
             {
-                HttpClient = new HttpClient(new NSUrlSessionHandler()
-                {
-                    //NSUrlSessionHandler enables compression by default - so the line below from FFImageLoading documentation is not required
-                    //AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate,
-                })
-                ,
-                ExecuteCallbacksOnUIThread = true
-                ,
-                ClearMemoryCacheOnOutOfMemory = true
-            });
+                HttpHeadersTimeout = 300,
+                HttpReadTimeout = 300,
+                DiskCacheDuration = TimeSpan.FromDays(360d),
+                TryToReadDiskCacheDurationFromHttpHeaders = false,
+                HttpClient = httpClient,ExecuteCallbacksOnUIThread = true,ClearMemoryCacheOnOutOfMemory = true
+            };
+
+            ImageService.Instance.Initialize(config);
 
             SetUpGeolocation();
 
