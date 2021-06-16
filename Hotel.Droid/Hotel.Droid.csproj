@@ -107,6 +107,7 @@
     <Compile Include="Activities\SettingsActivity.cs" />
     <Compile Include="Activities\SplashActivity.cs" />
     <Compile Include="Activities\StripePaymentActivity.cs" />
+    <Compile Include="Activities\SunbedRequestActivity.cs" />
     <Compile Include="Activities\TransferInProgressClientActivity.cs" />
     <Compile Include="Activities\TransferInProgressDriverActivity.cs" />
     <Compile Include="Activities\TransferRequestsMonitorActivity.cs" />
@@ -1372,6 +1373,11 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\drawable\button_border_background_top_bottom.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\activity_sunbed_request.xml">
+      <SubType>Designer</SubType>
+    </AndroidResource>
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
