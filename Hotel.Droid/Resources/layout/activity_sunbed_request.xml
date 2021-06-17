@@ -1,25 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout
-  android:id="@+id/activity_sunbed_request_constraint_layout"
-  xmlns:android="http://schemas.android.com/apk/res/android"
-  xmlns:app="http://schemas.android.com/apk/res-auto"
-  xmlns:tools="http://schemas.android.com/tools"
-  android:layout_width="match_parent"
-  android:layout_height="match_parent"
-  android:background="@color/colorBackground">
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/activity_sunbed_request_constraint_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBackground">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/activity_sunbed_request_pool_wraper_constraint_layout"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_margin="8dp"
+        android:background="@drawable/pool_ground"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintDimensionRatio="H,3:2">
 
+        <!--Left-->
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/activity_sunbed_request_sunbeds_left_linear_layout"           
+            android:id="@+id/activity_sunbed_request_sunbeds_left_linear_layout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:padding="11dp"
@@ -28,27 +30,30 @@
             app:layout_constraintBottom_toBottomOf="parent">
 
             <androidx.appcompat.widget.AppCompatImageView
-				android:id="@+id/activity_sunbed_request_sunbed_left_B"
-				android:layout_width="44dp"
-				android:layout_height="44dp"
-                app:srcCompat="@drawable/left_sunbed"            
+                android:id="@+id/activity_sunbed_request_sunbed_left_B"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                app:srcCompat="@drawable/left_sunbed"
+                android:foreground="@drawable/custom_ripple_circle"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"/> 
+                app:layout_constraintEnd_toEndOf="parent"/>
 
-             <androidx.appcompat.widget.AppCompatImageView
-				android:id="@+id/activity_sunbed_request_sunbed_left_A"
-				android:layout_width="44dp"
-				android:layout_height="44dp"               
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/activity_sunbed_request_sunbed_left_A"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
                 android:layout_marginTop="22dp"
                 app:srcCompat="@drawable/left_sunbed"
+                android:foreground="@drawable/custom_ripple_circle"
                 app:layout_constraintTop_toBottomOf="@+id/activity_sunbed_request_sunbed_left_B"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"/> 
+                app:layout_constraintEnd_toEndOf="parent"/>
 
-       </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
+        <!--Top-->
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/activity_sunbed_request_sunbeds_top_linear_layout"           
+            android:id="@+id/activity_sunbed_request_sunbeds_top_linear_layout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:padding="11dp"
@@ -57,34 +62,35 @@
             app:layout_constraintEnd_toEndOf="parent">
 
             <androidx.appcompat.widget.AppCompatImageView
-				android:id="@+id/activity_sunbed_request_sunbed_left_C"
-				android:layout_width="44dp"
-				android:layout_height="44dp"
-                app:srcCompat="@drawable/top_sunbed"               
-                app:layout_constraintStart_toStartOf="parent"/> 
+                android:id="@+id/activity_sunbed_request_sunbed_left_C"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                app:srcCompat="@drawable/top_sunbed"
+                app:layout_constraintStart_toStartOf="parent"/>
 
-             <androidx.appcompat.widget.AppCompatImageView
-				android:id="@+id/activity_sunbed_request_sunbed_left_D"
-				android:layout_width="44dp"
-				android:layout_height="44dp"
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/activity_sunbed_request_sunbed_left_D"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
                 android:layout_marginLeft="22dp"
                 app:srcCompat="@drawable/top_sunbed"
                 app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/activity_sunbed_request_sunbed_left_C"/> 
+                app:layout_constraintStart_toEndOf="@+id/activity_sunbed_request_sunbed_left_C"/>
 
-             <androidx.appcompat.widget.AppCompatImageView
-				android:id="@+id/activity_sunbed_request_sunbed_left_E"
-				android:layout_width="44dp"
-				android:layout_height="44dp"
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/activity_sunbed_request_sunbed_left_E"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
                 android:layout_marginLeft="22dp"
                 app:srcCompat="@drawable/top_sunbed"
                 app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/activity_sunbed_request_sunbed_left_D"/> 
+                app:layout_constraintStart_toEndOf="@+id/activity_sunbed_request_sunbed_left_D"/>
 
-       </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
+        <!--Right-->
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/activity_sunbed_request_sunbeds_right_linear_layout"           
+            android:id="@+id/activity_sunbed_request_sunbeds_right_linear_layout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:padding="11dp"
@@ -93,27 +99,28 @@
             app:layout_constraintBottom_toBottomOf="parent">
 
             <androidx.appcompat.widget.AppCompatImageView
-				android:id="@+id/activity_sunbed_request_sunbed_left_F"
-				android:layout_width="44dp"
-				android:layout_height="44dp"
-                app:srcCompat="@drawable/right_sunbed"               
+                android:id="@+id/activity_sunbed_request_sunbed_left_F"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                app:srcCompat="@drawable/right_sunbed"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"/> 
+                app:layout_constraintEnd_toEndOf="parent"/>
 
-             <androidx.appcompat.widget.AppCompatImageView
-				android:id="@+id/activity_sunbed_request_sunbed_left_G"
-				android:layout_width="44dp"
-				android:layout_height="44dp"
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/activity_sunbed_request_sunbed_left_G"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
                 android:layout_marginTop="22dp"
-                 app:srcCompat="@drawable/right_sunbed"   
+                app:srcCompat="@drawable/right_sunbed"
                 app:layout_constraintTop_toBottomOf="@+id/activity_sunbed_request_sunbed_left_F"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"/> 
+                app:layout_constraintEnd_toEndOf="parent"/>
 
-       </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
+        <!--Bottom-->
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/activity_sunbed_request_sunbeds_Bottom_linear_layout"           
+            android:id="@+id/activity_sunbed_request_sunbeds_Bottom_linear_layout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:padding="11dp"
@@ -122,41 +129,76 @@
             app:layout_constraintEnd_toEndOf="parent">
 
             <androidx.appcompat.widget.AppCompatImageView
-				android:id="@+id/activity_sunbed_request_sunbed_left_J"
-				android:layout_width="44dp"
-				android:layout_height="44dp"
-                app:srcCompat="@drawable/bottom_sunbed"               
-                app:layout_constraintStart_toStartOf="parent"/> 
+                android:id="@+id/activity_sunbed_request_sunbed_left_J"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                app:srcCompat="@drawable/bottom_sunbed"
+                app:layout_constraintStart_toStartOf="parent"/>
 
-             <androidx.appcompat.widget.AppCompatImageView
-				android:id="@+id/activity_sunbed_request_sunbed_left_I"
-				android:layout_width="44dp"
-				android:layout_height="44dp"
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/activity_sunbed_request_sunbed_left_I"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
                 android:layout_marginLeft="22dp"
-                 app:srcCompat="@drawable/bottom_sunbed"     
+                app:srcCompat="@drawable/bottom_sunbed"
                 app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/activity_sunbed_request_sunbed_left_J"/> 
+                app:layout_constraintStart_toEndOf="@+id/activity_sunbed_request_sunbed_left_J"/>
 
-             <androidx.appcompat.widget.AppCompatImageView
-				android:id="@+id/activity_sunbed_request_sunbed_left_H"
-				android:layout_width="44dp"
-				android:layout_height="44dp"
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/activity_sunbed_request_sunbed_left_H"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
                 android:layout_marginLeft="22dp"
-                 app:srcCompat="@drawable/bottom_sunbed"     
+                app:srcCompat="@drawable/bottom_sunbed"
                 app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/activity_sunbed_request_sunbed_left_I"/> 
+                app:layout_constraintStart_toEndOf="@+id/activity_sunbed_request_sunbed_left_I"/>
 
-       </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
         <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/activity_sunbed_request_pool_wraper_constraint_layout"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:background="@android:color/holo_blue_dark"
-        app:layout_constraintEnd_toStartOf="@+id/activity_sunbed_request_sunbeds_right_linear_layout"
-        app:layout_constraintStart_toEndOf="@+id/activity_sunbed_request_sunbeds_left_linear_layout"
-        app:layout_constraintTop_toBottomOf="@+id/activity_sunbed_request_sunbeds_top_linear_layout"
-        app:layout_constraintBottom_toTopOf="@+id/activity_sunbed_request_sunbeds_Bottom_linear_layout">
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:padding="11dp"
+            android:background="@drawable/rounded_rectangle_no_radious"
+            app:layout_constraintEnd_toStartOf="@+id/activity_sunbed_request_sunbeds_right_linear_layout"
+            app:layout_constraintStart_toEndOf="@+id/activity_sunbed_request_sunbeds_left_linear_layout"
+            app:layout_constraintTop_toBottomOf="@+id/activity_sunbed_request_sunbeds_top_linear_layout"
+            app:layout_constraintBottom_toTopOf="@+id/activity_sunbed_request_sunbeds_Bottom_linear_layout">
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@drawable/rounded_rectangle_no_radious"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent">
+
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:padding="1dp"
+                android:background="@drawable/rounded_rectangle_no_radious"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent">
+                    
+                    <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/activity_sunbed_request_water"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"                
+                    android:background="@drawable/PoolBackgroundFinal"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
