@@ -98,7 +98,7 @@ namespace Api.Services.Sunbed
 					//Check if for that date there is an existing reservation for that sunbed number/time interval
 					string collectionItemUrlPath = Utils.GetFirebaseCollectionItemWithFilterPath<SunbedRequest>(nameof(SunbedRequest.Day), sundebRequest.Day);
 					List<SunbedRequest> specificDaySunbedRequests = await this.FirebaseRestClientService.GetCollectionItems<SunbedRequest>(collectionItemUrlPath);
-					SunbedRequest existingSunbedRequestForUserInput = specificDaySunbedRequests.FirstOrDefault(request => request.SunbedRequestTimeInterval == sundebRequest.SunbedRequestTimeInterval && request.SunbedNumber == sundebRequest.SunbedNumber);
+					SunbedRequest existingSunbedRequestForUserInput = specificDaySunbedRequests.FirstOrDefault(request => request.TimeInterval == sundebRequest.TimeInterval && request.SunbedNumber == sundebRequest.SunbedNumber);
 					if (existingSunbedRequestForUserInput != null)
 						result = false;
 

@@ -8478,11 +8478,11 @@ namespace Hotel.Droid
 			// aapt resource value: 0x7F0701F7
 			public const int pick_up_location_a = 2131165687;
 			
-			// aapt resource value: 0x7F0701F9
-			public const int PoolBackgroundFinal = 2131165689;
-			
 			// aapt resource value: 0x7F0701F8
-			public const int pool_ground = 2131165688;
+			public const int PoolBackgroundFinal = 2131165688;
+			
+			// aapt resource value: 0x7F0701F9
+			public const int PoolDeck = 2131165689;
 			
 			// aapt resource value: 0x7F0701FA
 			public const int prev_fab = 2131165690;
@@ -8518,61 +8518,64 @@ namespace Hotel.Droid
 			public const int rounded_rectangle = 2131165700;
 			
 			// aapt resource value: 0x7F070205
-			public const int rounded_rectangle_no_radious = 2131165701;
+			public const int rounded_rectangle_light = 2131165701;
 			
 			// aapt resource value: 0x7F070206
-			public const int Savory = 2131165702;
+			public const int rounded_rectangle_no_radious = 2131165702;
 			
 			// aapt resource value: 0x7F070207
-			public const int Serials = 2131165703;
+			public const int Savory = 2131165703;
 			
 			// aapt resource value: 0x7F070208
-			public const int share = 2131165704;
+			public const int Serials = 2131165704;
 			
 			// aapt resource value: 0x7F070209
-			public const int side_nav_bar = 2131165705;
+			public const int share = 2131165705;
 			
 			// aapt resource value: 0x7F07020A
-			public const int singlebed = 2131165706;
+			public const int side_nav_bar = 2131165706;
 			
 			// aapt resource value: 0x7F07020B
-			public const int Souvenirs = 2131165707;
-			
-			// aapt resource value: 0x7F07020D
-			public const int splashhotellogo = 2131165709;
+			public const int singlebed = 2131165707;
 			
 			// aapt resource value: 0x7F07020C
-			public const int splash_screen = 2131165708;
+			public const int Souvenirs = 2131165708;
 			
 			// aapt resource value: 0x7F07020E
-			public const int Spreads = 2131165710;
+			public const int splashhotellogo = 2131165710;
+			
+			// aapt resource value: 0x7F07020D
+			public const int splash_screen = 2131165709;
 			
 			// aapt resource value: 0x7F07020F
-			public const int sunbedrequest = 2131165711;
+			public const int Spreads = 2131165711;
 			
 			// aapt resource value: 0x7F070210
-			public const int Sweets = 2131165712;
+			public const int sunbedrequest = 2131165712;
 			
 			// aapt resource value: 0x7F070211
-			public const int taxi_inprogress = 2131165713;
+			public const int Sweets = 2131165713;
 			
 			// aapt resource value: 0x7F070212
-			public const int test_custom_background = 2131165714;
+			public const int taxi_inprogress = 2131165714;
 			
 			// aapt resource value: 0x7F070213
-			public const int tooltip_frame_dark = 2131165715;
+			public const int test_custom_background = 2131165715;
 			
 			// aapt resource value: 0x7F070214
-			public const int tooltip_frame_light = 2131165716;
+			public const int tooltip_frame_dark = 2131165716;
 			
 			// aapt resource value: 0x7F070215
-			public const int top_sunbed = 2131165717;
+			public const int tooltip_frame_light = 2131165717;
 			
 			// aapt resource value: 0x7F070216
-			public const int Transportation = 2131165718;
+			public const int top_sunbed = 2131165718;
 			
 			// aapt resource value: 0x7F070217
-			public const int Welcome = 2131165719;
+			public const int Transportation = 2131165719;
+			
+			// aapt resource value: 0x7F070218
+			public const int Welcome = 2131165720;
 			
 			static Drawable()
 			{

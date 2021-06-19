@@ -153,7 +153,7 @@ namespace Framework.Common
 			EarlyCheckIn,
 			LateCheckOut,
 			Baggage,
-			Transfer
+			Transfer			
 		}
 
 		public enum RoomServices
@@ -208,10 +208,14 @@ namespace Framework.Common
 
 		public enum SunbedRequestTimeInterval
 		{
-			First,//9-11
-			Second,//12-14
-			Third,//16-18
-			Fourth//19-21
+			[DisplayText(Value = "9am-11am")]
+			First,
+			[DisplayText(Value = "12am-14am")]
+			Second,
+			[DisplayText(Value = "16am-18am")]
+			Third,
+			[DisplayText(Value = "19am-21am")]
+			Fourth
 		}
 	}
 }

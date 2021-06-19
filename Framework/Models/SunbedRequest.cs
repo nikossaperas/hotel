@@ -9,7 +9,7 @@ namespace Framework.Models
 	public class SunbedRequest : BasicServiceRequest, IThreadSafeRequest, IAggregateRootEntity
 	{
 		public string SunbedNumber { get; set; }
-		public SunbedRequestTimeInterval SunbedRequestTimeInterval { get; set; }
+		public SunbedRequestTimeInterval TimeInterval { get; set; }
 		public string Day { get; set; }
 
 		public SunbedRequest()

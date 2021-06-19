@@ -189,6 +189,11 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/SubmitBreakfastRequest";
 		}
 
+		public static string GetPostSunbedRequestUrl()
+		{
+			return $"https://{Constants.ApplicationDomain}/SubmitSumbedRequest";
+		}
+
 		public static string GetGifImageUrl(string imageName, int width, int height)
 		{
 			return $"https://{Constants.ApplicationDomain}/GifImages/{imageName}/{width}/{height}";

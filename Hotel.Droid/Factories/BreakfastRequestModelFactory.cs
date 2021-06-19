@@ -19,16 +19,6 @@ namespace Hotel.Droid.Factories
 			return breakfastRequest;
 		}
 
-		public static BreakfastRequest FromFirebaseObject(string status, string key)
-		{
-			BreakfastRequest newBreakfastRequestModel = new BreakfastRequest
-			{
-				Key = key,
-				Status = (Enums.BasicServiceRequestsStatus)int.Parse(status)
-			};
-			return newBreakfastRequestModel;
-		}
-
 		public static BreakfastRequest FromSnapshot(DataSnapshot snapshot)
 		{
 			long requestTime = long.Parse(snapshot.Child("RequestTime").Value.ToString());

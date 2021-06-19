@@ -146,6 +146,7 @@
     <Compile Include="Factories\BasicServiceRequestModelsFactory.cs" />
     <Compile Include="Factories\BreakfastRequestModelFactory.cs" />
     <Compile Include="Factories\MealRequestModelsFactory.cs" />
+    <Compile Include="Factories\SunbedRequestModelFactory.cs" />
     <Compile Include="Factories\TransferRequestModelsFactory.cs" />
     <Compile Include="Fragments\AccountFragment.cs" />
     <Compile Include="Fragments\BreakfastRequestItemBottomSheetDialogFragment.cs" />
@@ -162,6 +163,7 @@
     <Compile Include="Listeners\BreakfastMenuVersionListener.cs" />
     <Compile Include="Listeners\BreakfastRequestMonitorItemClickListener.cs" />
     <Compile Include="Listeners\BreakfastRequestMonitorMenuItemClickListener.cs" />
+    <Compile Include="Listeners\SunbedRequestClickListener.cs" />
     <Compile Include="Services\BreakfastRequestBasket.cs" />
     <Compile Include="Services\FileCache.cs" />
     <Compile Include="Services\FirebaseClient.cs" />
@@ -1392,10 +1394,13 @@
     <AndroidResource Include="Resources\drawable\top_sunbed.xml" />
   </ItemGroup>
   <ItemGroup>
-    <AndroidResource Include="Resources\drawable\pool_ground.xml" />
+    <AndroidResource Include="Resources\drawable\PoolBackgroundFinal.jpg" />
   </ItemGroup>
   <ItemGroup>
-    <AndroidResource Include="Resources\drawable\PoolBackgroundFinal.jpg" />
+    <AndroidResource Include="Resources\drawable\PoolDeck.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\drawable\rounded_rectangle_light.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.

@@ -1,7 +1,6 @@
 ﻿using Firebase.Database;
 using Hotel.Droid.Interfaces;
 using System;
-using System.Linq;
 
 namespace Hotel.Droid.Listeners
 {
