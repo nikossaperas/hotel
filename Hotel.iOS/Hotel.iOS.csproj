@@ -444,6 +444,10 @@
     <Compile Include="TableCells\BreakfastRequestCategoryItemFooterTableViewCell.designer.cs">
       <DependentUpon>BreakfastRequestCategoryItemFooterTableViewCell.cs</DependentUpon>
     </Compile>
+    <Compile Include="ViewControllers\SunbedRequestViewController.cs" />
+    <Compile Include="ViewControllers\SunbedRequestViewController.designer.cs">
+      <DependentUpon>SunbedRequestViewController.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">
@@ -1040,6 +1044,20 @@
     <ImageAsset Include="Assets.xcassets\Close.imageset\Close.pdf">
       <Visible>false</Visible>
     </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\PoolDeck.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\PoolDeck.imageset\PoolDeck.pdf" />
+    <ImageAsset Include="Assets.xcassets\LeftSunbed.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\LeftSunbed.imageset\left_sunbed.pdf" />
+    <ImageAsset Include="Assets.xcassets\RightSunbed.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\RightSunbed.imageset\right_sunbed.pdf" />
+    <ImageAsset Include="Assets.xcassets\TopSunbed.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\TopSunbed.imageset\top_sunbed.pdf" />
+    <ImageAsset Include="Assets.xcassets\BottomSunbed.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\BottomSunbed.imageset\bottom_sunbed.pdf" />
+    <ImageAsset Include="Assets.xcassets\PoolWater.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\PoolWater.imageset\PoolWater.jpg" />
+    <ImageAsset Include="Assets.xcassets\PoolWater.imageset\PoolWater%402x.jpg" />
+    <ImageAsset Include="Assets.xcassets\PoolWater.imageset\PoolWater%403x.jpg" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -1200,6 +1218,12 @@
     <Folder Include="Assets.xcassets\ColdCuts.imageset\" />
     <Folder Include="Assets.xcassets\Close.imageset\" />
     <Folder Include="Listeners\" />
+    <Folder Include="Assets.xcassets\PoolDeck.imageset\" />
+    <Folder Include="Assets.xcassets\LeftSunbed.imageset\" />
+    <Folder Include="Assets.xcassets\RightSunbed.imageset\" />
+    <Folder Include="Assets.xcassets\TopSunbed.imageset\" />
+    <Folder Include="Assets.xcassets\BottomSunbed.imageset\" />
+    <Folder Include="Assets.xcassets\PoolWater.imageset\" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup />

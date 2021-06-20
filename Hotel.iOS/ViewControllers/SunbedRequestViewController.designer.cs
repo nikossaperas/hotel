@@ -1,0 +1,114 @@
+// WARNING
+//
+// This file has been generated automatically by Visual Studio to store outlets and
+// actions made in the UI designer. If it is removed, they will be lost.
+// Manual changes to this file may not be handled correctly.
+//
+using Foundation;
+using System.CodeDom.Compiler;
+
+namespace Hotel.iOS
+{
+	[Register ("SunbedRequestViewController")]
+	partial class SunbedRequestViewController
+	{
+		[Outlet]
+		UIKit.UIView PoolInnerUIView { get; set; }
+
+		[Outlet]
+		UIKit.UIView PoolOuterUIView { get; set; }
+
+		[Outlet]
+		UIKit.UIButton SunbedAButton { get; set; }
+
+		[Outlet]
+		UIKit.UIButton SunbedBButton { get; set; }
+
+		[Outlet]
+		UIKit.UIButton SunbedCButton { get; set; }
+
+		[Outlet]
+		UIKit.UIButton SunbedDButton { get; set; }
+
+		[Outlet]
+		UIKit.UIButton SunbedEButton { get; set; }
+
+		[Outlet]
+		UIKit.UIButton SunbedFButton { get; set; }
+
+		[Outlet]
+		UIKit.UIButton SunbedGButton { get; set; }
+
+		[Outlet]
+		UIKit.UIButton SunbedHButton { get; set; }
+
+		[Outlet]
+		UIKit.UIButton SunbedIButton { get; set; }
+
+		[Outlet]
+		UIKit.UIButton SunbedJButton { get; set; }
+		
+		void ReleaseDesignerOutlets ()
+		{
+			if (SunbedBButton != null) {
+				SunbedBButton.Dispose ();
+				SunbedBButton = null;
+			}
+
+			if (SunbedAButton != null) {
+				SunbedAButton.Dispose ();
+				SunbedAButton = null;
+			}
+
+			if (SunbedFButton != null) {
+				SunbedFButton.Dispose ();
+				SunbedFButton = null;
+			}
+
+			if (SunbedGButton != null) {
+				SunbedGButton.Dispose ();
+				SunbedGButton = null;
+			}
+
+			if (SunbedCButton != null) {
+				SunbedCButton.Dispose ();
+				SunbedCButton = null;
+			}
+
+			if (SunbedDButton != null) {
+				SunbedDButton.Dispose ();
+				SunbedDButton = null;
+			}
+
+			if (SunbedEButton != null) {
+				SunbedEButton.Dispose ();
+				SunbedEButton = null;
+			}
+
+			if (SunbedJButton != null) {
+				SunbedJButton.Dispose ();
+				SunbedJButton = null;
+			}
+
+			if (SunbedIButton != null) {
+				SunbedIButton.Dispose ();
+				SunbedIButton = null;
+			}
+
+			if (SunbedHButton != null) {
+				SunbedHButton.Dispose ();
+				SunbedHButton = null;
+			}
+
+			if (PoolOuterUIView != null) {
+				PoolOuterUIView.Dispose ();
+				PoolOuterUIView = null;
+			}
+
+			if (PoolInnerUIView != null) {
+				PoolInnerUIView.Dispose ();
+				PoolInnerUIView = null;
+			}
+		}
+	}
+}
