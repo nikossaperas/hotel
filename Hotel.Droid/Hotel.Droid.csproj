@@ -130,6 +130,7 @@
     <Compile Include="Adapters\EventsAdapter.cs" />
     <Compile Include="Adapters\RequestedServicesAdapter.cs" />
     <Compile Include="Adapters\SleepingArrangementsAdapter.cs" />
+    <Compile Include="Adapters\SunbedRequestsAdapter.cs" />
     <Compile Include="Adapters\TransferRequestPagerAdapter.cs" />
     <Compile Include="Adapters\TransferRequestsMonitorItemsAdapter.cs" />
     <Compile Include="CustomViews\BasicServiceDialogFragment.cs" />

@@ -26,6 +26,7 @@ namespace Api.Controllers
 		[HttpPost]
 		[Route("SubmitSunbedRequest")]
 		[Authorize(new[] { Enums.Role.MobileClient })]
+		[RequireHttps]
 		public async Task<IActionResult> SubmitSunbedRequest([FromBody] SunbedRequest sunbedRequest)
 		{
 			try

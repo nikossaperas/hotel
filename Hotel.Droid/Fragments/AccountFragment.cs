@@ -17,6 +17,7 @@ namespace Hotel.Droid.Fragments
 {
 	public class AccountFragment : AbstractFragment
 	{
+		//TODO: Remove this Observables!!
 		private IDisposable verifyReservationClickObservable;
 		private IDisposable requestedServicesClickObservable;
 		private Button verifyReservationButton;

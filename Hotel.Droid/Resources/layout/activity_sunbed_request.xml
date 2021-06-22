@@ -185,30 +185,137 @@
 
 
                 <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:padding="1dp"
-                android:background="@drawable/rounded_rectangle_no_radious"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent">
-                    
-                    <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/activity_sunbed_request_water"
                     android:layout_width="0dp"
-                    android:layout_height="0dp"                
-                    android:background="@drawable/PoolBackgroundFinal"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent"
+                    android:layout_height="0dp"
+                    android:padding="1dp"
+                    android:background="@drawable/rounded_rectangle_no_radious"
+                    app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"/>
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/activity_sunbed_request_water"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:background="@drawable/PoolBackgroundFinal"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"/>
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/activity_sunbed_request_wraper_constraint_layout"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_margin="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/activity_sunbed_request_pool_wraper_constraint_layout"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:id="@+id/activity_sunbed_request_date_selection_linear_layout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:padding="5dp">
+
+            <Button
+                android:id="@+id/activity_sunbed_request_date_selection_today_button"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:autoSizeTextType="uniform"
+                android:autoSizeMinTextSize="8sp"
+                android:autoSizeMaxTextSize="14sp"
+                android:autoSizeStepGranularity="2sp"
+                android:textAllCaps="false"
+                android:padding="10dp"
+                android:background="@drawable/button_border_background_left"
+                android:textColor="@drawable/button_text_color"
+                android:text="Today"/>
+
+            <Button
+                android:id="@+id/activity_sunbed_request_date_selection_tomorrow_button"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:autoSizeTextType="uniform"
+                android:autoSizeMinTextSize="8sp"
+                android:autoSizeMaxTextSize="14sp"
+                android:autoSizeStepGranularity="2sp"
+                android:textAllCaps="false"
+                android:padding="10dp"
+                android:background="@drawable/button_border_background_right"
+                android:textColor="@drawable/button_text_color"
+                android:text="Tomorrow"/>
+
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/activity_sunbed_request_times_recyclerView"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/activity_sunbed_request_date_selection_linear_layout"
+            app:layout_constraintBottom_toTopOf="@+id/activity_sunbed_request_submit_sunbed_request_button"/>
+
+        <ProgressBar
+            android:id="@+id/activity_sunbed_request_requests_progress"
+            style="?android:attr/progressBarStyleSmall"
+            android:theme="@style/AppTheme.WhiteAccent"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:padding="5dp"
+            android:visibility="gone"
+            android:elevation="10dp"
+            app:elevation="10dp"
+            app:layout_constraintStart_toStartOf="@+id/activity_sunbed_request_times_recyclerView"
+            app:layout_constraintEnd_toEndOf="@+id/activity_sunbed_request_times_recyclerView"
+            app:layout_constraintTop_toTopOf="@+id/activity_sunbed_request_times_recyclerView"
+            app:layout_constraintBottom_toBottomOf="@+id/activity_sunbed_request_times_recyclerView"/>
+
+        <Button
+            android:id="@+id/activity_sunbed_request_submit_sunbed_request_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="32dp"
+            android:layout_marginLeft="32dp"
+            android:padding="15dp"
+            android:layout_marginTop="32dp"
+            android:background="@drawable/button_ripple"
+            android:textColor="@android:color/white"
+            android:textStyle="bold"
+            android:text="Send Sunbed Request"
+            app:layout_constraintTop_toBottomOf="@+id/activity_sunbed_request_times_recyclerView"
+            app:layout_constraintBottom_toBottomOf="parent">
+        </Button>
+
+        <ProgressBar
+            android:id="@+id/activity_sunbed_request_submit_request_progress"
+            style="?android:attr/progressBarStyleSmall"
+            android:theme="@style/AppTheme.WhiteAccent"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:padding="5dp"
+            android:visibility="gone"
+            android:elevation="10dp"
+            app:elevation="10dp"
+            app:layout_constraintStart_toStartOf="@+id/activity_sunbed_request_submit_sunbed_request_button"
+            app:layout_constraintEnd_toEndOf="@+id/activity_sunbed_request_submit_sunbed_request_button"
+            app:layout_constraintTop_toTopOf="@+id/activity_sunbed_request_submit_sunbed_request_button"
+            app:layout_constraintBottom_toBottomOf="@+id/activity_sunbed_request_submit_sunbed_request_button"/>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
