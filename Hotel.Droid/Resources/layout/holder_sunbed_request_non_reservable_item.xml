@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="48dp"
+    android:orientation="horizontal"
+    android:gravity="center"
+    android:background="@color/colorBackground">
+
+    <TextView
+            android:id="@+id/holder_sunbed_request_non_reservbable_item_sunbedNumber_textview"
+            android:layout_width="36dp"
+            android:layout_height="36dp"           
+            android:textColor="@color/colorPrimaryLight"
+            android:background="@drawable/background_cyrcle"
+            android:textAlignment="center"
+            android:gravity="center"
+            android:textSize="14sp"            
+            android:textStyle="bold"
+            android:fontFamily="@font/laila"            
+            android:lines="1"
+            android:singleLine="true"/>
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:textColor="@color/colorPrimaryLight"
+        android:textAlignment="center"
+        android:gravity="center"
+        android:textSize="14sp"
+        android:text="Non Reservable"
+        android:fontFamily="@font/laila"
+        android:lines="1"
+        android:singleLine="true"/>
+
+
+</LinearLayout>
+

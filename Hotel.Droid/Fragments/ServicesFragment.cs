@@ -163,6 +163,7 @@ namespace Hotel.Droid.Fragments
 			if (this.serviceClickRegulator.GetAndSet(nameof(ServicesFragment), preventOtherClicks: true))
 				return;
 
+			ServicesProvider.SunbedRequestBasket.ClearBasket();
 			Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(SunbedRequestActivity));
 			this.StartActivity(breakfastInBedActivityIntent);
 		}

@@ -45,6 +45,12 @@ namespace Framework.Helpers
 			return TimeZoneInfo.FindSystemTimeZoneById("GTB Standard Time");
 		}
 
+		public static string GetSunbedNumber(int index)
+		{
+			string[] sunbedNumbers = new string[]{ "A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"};
+			return sunbedNumbers[index];
+		}
+
 		public static string GetMealMenuVersionUrl()
 		{
 			return $"https://{Constants.FirebaseApplicationName}/MealMenu/Version";

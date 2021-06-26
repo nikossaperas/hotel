@@ -209,13 +209,21 @@ namespace Framework.Common
 		public enum SunbedRequestTimeInterval
 		{
 			[DisplayText(Value = "9am-11am")]
-			First,
+			Zero,
 			[DisplayText(Value = "12am-14am")]
-			Second,
+			One,
 			[DisplayText(Value = "16am-18am")]
-			Third,
+			Two,
 			[DisplayText(Value = "19am-21am")]
-			Fourth
+			Three
+		}
+
+		public enum SunbedReservationStatus
+		{
+			ReservedFromCurrentRoom,
+			Reservable,
+			NotReservable,
+			Selected
 		}
 	}
 }

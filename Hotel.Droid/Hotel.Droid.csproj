@@ -161,6 +161,7 @@
     <Compile Include="Interfaces\ICache.cs" />
     <Compile Include="Interfaces\IGooglePlayInstallReferrerService.cs" />
     <Compile Include="Interfaces\IHotelAdapter.cs" />
+    <Compile Include="Interfaces\ISunbedRequestBasket.cs" />
     <Compile Include="Listeners\BreakfastMenuVersionListener.cs" />
     <Compile Include="Listeners\BreakfastRequestMonitorItemClickListener.cs" />
     <Compile Include="Listeners\BreakfastRequestMonitorMenuItemClickListener.cs" />
@@ -227,6 +228,7 @@
     <Compile Include="Listeners\TransferRequestListeners.cs" />
     <Compile Include="Resources\Resource.designer.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\SunbedRequestBasket.cs" />
     <Compile Include="ViewHolders\AmenitiesViewHolder.cs" />
     <Compile Include="ViewHolders\BasicServiceRequestsMonitorItemViewHolder.cs" />
     <Compile Include="ViewHolders\BreakfastRequestBasketOrderItemViewHolder.cs" />
@@ -249,6 +251,9 @@
     <Compile Include="ViewHolders\NotificationViewHolder.cs" />
     <Compile Include="ViewHolders\RequestedServicesViewHolder.cs" />
     <Compile Include="ViewHolders\SleepingArrangementsViewHolder.cs" />
+    <Compile Include="ViewHolders\SunbedRequestNonReservableItemViewHolder.cs" />
+    <Compile Include="ViewHolders\SunbedRequestReservableItemViewHolder.cs" />
+    <Compile Include="ViewHolders\SunbedRequestTimeIntervalItemViewHolder.cs" />
     <Compile Include="ViewHolders\TransferRequestsMonitorItemViewHolder.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -1402,6 +1407,27 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\drawable\rounded_rectangle_light.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\holder_sunbed_request_non_reservable_item.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\holder_sunbed_request_reservable_item.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\drawable\reserved.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\drawable\reserve.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\drawable\selected.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\drawable\background_cyrcle.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\drawable\background_cyrcle_small.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
