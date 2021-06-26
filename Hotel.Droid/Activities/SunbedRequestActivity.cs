@@ -35,6 +35,8 @@ namespace Hotel.Droid.Activities
 	public class SunbedRequestActivity : AbstractActivity
 	{
 		private Query FirebaseSunbedRequestsQuery { get; set; }
+		private Query FirebaseSunbedRequestsListenerQuery { get; set; }
+		private IChildEventListener FirebaseSunbedRequestsChildEventListener { get; set; }
 		private ClickRegulator SubmitSunbedRequestClickRegulator { get; set; }
 		private AlertDialog dialog;
 		private CustomAlertDialog SunbedRequestDialog { get; set; }
@@ -134,7 +136,11 @@ namespace Hotel.Droid.Activities
 
 		private void BindSubscriptions()
 		{
-			this.SubmitSunbedRequestClickRegulator = new ClickRegulator();
+			if (this.SubmitSunbedRequestClickRegulator == null)
+				this.SubmitSunbedRequestClickRegulator = new ClickRegulator();
+
+			this.TodayTimeButton.Click -= TodayTimeButton_Click;
+			this.TomorrowTimeButton.Click -= TomorrowTimeButton_Click;
 
 			this.TodayTimeButton.Click += TodayTimeButton_Click;
 			this.TomorrowTimeButton.Click += TomorrowTimeButton_Click;
@@ -152,14 +158,11 @@ namespace Hotel.Droid.Activities
 						return;
 				}
 
+				//TODO: This could be run on a background thread right - that is remove the MainThread.BeginInvoke..?
 				MainThread.BeginInvokeOnMainThread(() =>
 				{
 					if (ServicesProvider.FirebaseClient.User == null)
-					{
-						this.MessageTextView.Text = GetString(Resource.String.general_error);
-						this.MessageTextView.Visibility = ViewStates.Visible;
 						return;
-					}
 
 					//Create SunbedRequests Firebase Listener
 					if (this.RequestsListener != null)
@@ -240,7 +243,19 @@ namespace Hotel.Droid.Activities
 		public void DisposeSubscriptions()
 		{
 			if (this.RequestsListener != null)
+			{
 				this.FirebaseSunbedRequestsQuery?.RemoveEventListener(this.RequestsListener);
+				this.RequestsListener = null;
+				this.FirebaseSunbedRequestsQuery = null;
+			}
+
+
+			if (this.FirebaseSunbedRequestsChildEventListener != null)
+			{
+				this.FirebaseSunbedRequestsListenerQuery.RemoveEventListener(this.FirebaseSunbedRequestsChildEventListener);
+				this.FirebaseSunbedRequestsChildEventListener = null;
+				this.FirebaseSunbedRequestsListenerQuery = null;
+			}
 
 			this.ExistingSunbedRequests = null;
 
@@ -265,7 +280,32 @@ namespace Hotel.Droid.Activities
 
 			DisplaySunbedRequests();
 
+			CreateSunbedRequestsListener();
+
 			this.SunbedRequestsRecycler.Visibility = ViewStates.Visible;
+		}
+
+		public void HandleSunbedRequestsChanged()
+		{
+			BindSubscriptions();
+		}
+
+		private void CreateSunbedRequestsListener()
+		{
+			if (this.FirebaseSunbedRequestsChildEventListener == null && this.FirebaseSunbedRequestsListenerQuery == null)
+			{				
+				this.FirebaseSunbedRequestsListenerQuery?.RemoveEventListener(this.FirebaseSunbedRequestsChildEventListener);
+
+				if (this.FirebaseSunbedRequestsListenerQuery == null)
+				{
+					string todayUnixTime = DroidUtils.GetCurrentDateUnixTimeMilliseconds().ToString();
+					string tommorrowUnixTime = DroidUtils.GetTommorowDateUnixTimeMilliseconds().ToString();
+					this.FirebaseSunbedRequestsListenerQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.HotelServices.Sunbed)).OrderByChild("Date").StartAt(todayUnixTime).EndAt(tommorrowUnixTime);
+				}
+
+				this.FirebaseSunbedRequestsChildEventListener = new FirebaseSumbedRequestsChildEventListener(this);
+				this.FirebaseSunbedRequestsListenerQuery.AddChildEventListener(this.FirebaseSunbedRequestsChildEventListener);
+			}
 		}
 
 		private void DisplaySunbedRequests()
@@ -566,6 +606,44 @@ namespace Hotel.Droid.Activities
 					//TODO:
 					//Handle the Snapshots if no entries found return a new emtpy list
 				}
+			}
+		}
+
+		private class FirebaseSumbedRequestsChildEventListener : Java.Lang.Object, IChildEventListener
+		{
+			private WeakReference<SunbedRequestActivity> weakActivity;
+
+			public FirebaseSumbedRequestsChildEventListener(SunbedRequestActivity activity)
+			{
+				this.weakActivity = new WeakReference<SunbedRequestActivity>(activity);
+			}
+
+			public void OnCancelled(DatabaseError error)
+			{
+
+			}
+
+			public void OnChildAdded(DataSnapshot snapshot, string previousChildName)
+			{
+				if (this.weakActivity.TryGetTarget(out SunbedRequestActivity sunbedRequestActivity))
+					sunbedRequestActivity.HandleSunbedRequestsChanged();
+			}
+
+			public void OnChildChanged(DataSnapshot snapshot, string previousChildName)
+			{
+				if (this.weakActivity.TryGetTarget(out SunbedRequestActivity sunbedRequestActivity))
+					sunbedRequestActivity.HandleSunbedRequestsChanged();
+			}
+
+			public void OnChildMoved(DataSnapshot snapshot, string previousChildName)
+			{
+
+			}
+
+			public void OnChildRemoved(DataSnapshot snapshot)
+			{
+				if (this.weakActivity.TryGetTarget(out SunbedRequestActivity sunbedRequestActivity))
+					sunbedRequestActivity.HandleSunbedRequestsChanged();
 			}
 		}
 	}
