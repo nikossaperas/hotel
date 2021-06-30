@@ -1,16 +1,8 @@
-﻿using Android.App;
-using Android.Content;
-using Android.OS;
-using Android.Runtime;
-using Android.Views;
-using Android.Widget;
+﻿using Firebase.Database;
 using Framework.Common;
 using Framework.Models;
 using Hotel.Droid.Helpers;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 
 namespace Hotel.Droid.Factories
 {
@@ -25,7 +17,27 @@ namespace Hotel.Droid.Factories
 			return breakfastRequest;
 		}
 
-		public static SunbedRequest NewSunbedRequest(string appcenterInstallationId, string reservationCode, int roomNumber, string userIdentifier, string sunbedNumber,Enums.SunbedRequestTimeInterval timeInterval,string day)
+		public static SunbedRequest FromSnapshot(DataSnapshot snapshot)
+		{
+			string status = snapshot.Child("Status").Value.ToString();
+			string day = snapshot.Child("Day").Value.ToString();
+			string requestTime = snapshot.Child("RequestTime").Value.ToString();
+			string roomNumber = snapshot.Child("RoomNumber").Value.ToString();
+			string sunbedNumber = snapshot.Child("SunbedNumber").Value.ToString();
+
+			SunbedRequest breakfastRequest = new SunbedRequest();
+			breakfastRequest.Key = snapshot.Key;
+			breakfastRequest.Status = (Enums.BasicServiceRequestsStatus)int.Parse(status);
+			breakfastRequest.Day = day;
+			breakfastRequest.RequestTime = long.Parse(requestTime);
+			breakfastRequest.RoomNumber = int.Parse(roomNumber);
+			breakfastRequest.Status = (Enums.BasicServiceRequestsStatus)int.Parse(status);
+			breakfastRequest.SunbedNumber = sunbedNumber;
+
+			return breakfastRequest;
+		}
+
+		public static SunbedRequest NewSunbedRequest(string appcenterInstallationId, string reservationCode, int roomNumber, string userIdentifier, string sunbedNumber, Enums.SunbedRequestTimeInterval timeInterval, string day)
 		{
 			SunbedRequest sunbedRequest = new SunbedRequest();
 
@@ -37,8 +49,8 @@ namespace Hotel.Droid.Factories
 			sunbedRequest.InstallationId = appcenterInstallationId;
 			sunbedRequest.ReservationCode = reservationCode;
 			sunbedRequest.RoomNumber = roomNumber;
-			sunbedRequest.UserIdentifier = userIdentifier;			
-			sunbedRequest.RequestTime = DroidUtils.GetCurrentUnixTimeInMilliseconds();		
+			sunbedRequest.UserIdentifier = userIdentifier;
+			sunbedRequest.RequestTime = DroidUtils.GetCurrentUnixTimeInMilliseconds();
 
 			return sunbedRequest;
 		}

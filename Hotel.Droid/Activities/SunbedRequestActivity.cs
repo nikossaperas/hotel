@@ -225,14 +225,14 @@ namespace Hotel.Droid.Activities
 				return;
 			}
 
-			if(this.TodayTimeButton.Selected)
+			if (this.TodayTimeButton.Selected)
 				return;
 
 			this.TodayTimeButton.Selected = true;
 			this.TomorrowTimeButton.Selected = false;
 
 			ServicesProvider.SunbedRequestBasket.SetTomorrowSelected(false);
-			
+
 			DisplaySunbedRequests();
 
 			this.SubmitSunbedRequestClickRegulator.Reset(nameof(SunbedRequestActivity));
@@ -253,7 +253,7 @@ namespace Hotel.Droid.Activities
 				return;
 			}
 
-			if(this.TomorrowTimeButton.Selected)
+			if (this.TomorrowTimeButton.Selected)
 				return;
 
 			this.TomorrowTimeButton.Selected = true;
@@ -265,12 +265,11 @@ namespace Hotel.Droid.Activities
 
 			this.SubmitSunbedRequestClickRegulator.Reset(nameof(SunbedRequestActivity));
 		}
-				
 
 		private void InitFlow()
 		{
 			MainThread.BeginInvokeOnMainThread(async () =>
-			{	
+			{
 				this.TodayTimeButton.Selected = true;
 				this.TomorrowTimeButton.Selected = false;
 
@@ -506,7 +505,7 @@ namespace Hotel.Droid.Activities
 				List<SunbedRequest> sunbedRequests = new List<SunbedRequest>();
 				foreach (SunbedRequest sunbedRequest in ServicesProvider.SunbedRequestBasket.GetSunbedRequests())
 				{
-					sunbedRequests.Add(SunbedRequestModelFactory.NewSunbedRequest(appCenterInstallId, reservationCode, int.Parse(roomNumber), userIdentifier,sunbedRequest.SunbedNumber,sunbedRequest.TimeInterval,sunbedRequest.Day));
+					sunbedRequests.Add(SunbedRequestModelFactory.NewSunbedRequest(appCenterInstallId, reservationCode, int.Parse(roomNumber), userIdentifier, sunbedRequest.SunbedNumber, sunbedRequest.TimeInterval, sunbedRequest.Day));
 				}
 
 				try
@@ -518,7 +517,7 @@ namespace Hotel.Droid.Activities
 						httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
 
 						string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
-					    httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
+						httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
 
 						string jsonContent = JsonConvert.SerializeObject(sunbedRequests.ToArray());
 						StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
@@ -538,7 +537,7 @@ namespace Hotel.Droid.Activities
 						{
 							this.SunbedRequestsSubmitProgressBar.Visibility = ViewStates.Gone;
 
-							this.SunbedRequestDialog = new CustomAlertDialog(this,sunbedRequests.Select(sr=>sr.SunbedNumber).Distinct().Count()>1? $"You reserved the sunbeds {string.Join(',',sunbedRequests.Select(sr=>sr.SunbedNumber).Distinct())}.": $"You reserved the sunbed {sunbedRequests.Select(sr=>sr.SunbedNumber).FirstOrDefault()}.", cancelAnimation: false);
+							this.SunbedRequestDialog = new CustomAlertDialog(this, sunbedRequests.Select(sr => sr.SunbedNumber).Distinct().Count() > 1 ? $"You reserved the sunbeds {string.Join(',', sunbedRequests.Select(sr => sr.SunbedNumber).Distinct())}." : $"You reserved the sunbed {sunbedRequests.Select(sr => sr.SunbedNumber).FirstOrDefault()}.", cancelAnimation: false);
 							this.SunbedRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), new SunbedRequestAlertDialogListener(this));
 							this.SunbedRequestDialog.SetCancelable(false);
 							this.SunbedRequestDialog.SetAnimationAndPlay("requested_service_accepted.json");
@@ -686,8 +685,13 @@ namespace Hotel.Droid.Activities
 				}
 				else
 				{
-					//TODO:
-					//Handle the Snapshots if no entries found return a new emtpy list
+					List<SunbedRequest> existingSunbedRequests = new List<SunbedRequest>();
+					foreach (DataSnapshot childSnapshot in snapshot.Children.ToEnumerable())
+					{
+						SunbedRequest model = SunbedRequestModelFactory.FromSnapshot(childSnapshot);
+						existingSunbedRequests.Add(model);
+					}
+					activity.HandleExistingSunbedRequests(existingSunbedRequests);
 				}
 			}
 		}

@@ -1,6 +1,7 @@
 ﻿using Framework.Common;
 using Framework.Interfaces;
 using Framework.Models.Attributes;
+using Newtonsoft.Json;
 
 namespace Framework.Models
 {
@@ -29,6 +30,7 @@ namespace Framework.Models
 			this.UserIdentifier = model.UserIdentifier;
 		}
 
+		[JsonIgnore]
 		public string LockId => this.Day;
 
 		public SunbedRequest Clone()
