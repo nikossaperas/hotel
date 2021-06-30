@@ -24,17 +24,19 @@ namespace Hotel.Droid.Factories
 			string requestTime = snapshot.Child("RequestTime").Value.ToString();
 			string roomNumber = snapshot.Child("RoomNumber").Value.ToString();
 			string sunbedNumber = snapshot.Child("SunbedNumber").Value.ToString();
+			int timeInterval = int.Parse(snapshot.Child("TimeInterval").Value.ToString());
 
-			SunbedRequest breakfastRequest = new SunbedRequest();
-			breakfastRequest.Key = snapshot.Key;
-			breakfastRequest.Status = (Enums.BasicServiceRequestsStatus)int.Parse(status);
-			breakfastRequest.Day = day;
-			breakfastRequest.RequestTime = long.Parse(requestTime);
-			breakfastRequest.RoomNumber = int.Parse(roomNumber);
-			breakfastRequest.Status = (Enums.BasicServiceRequestsStatus)int.Parse(status);
-			breakfastRequest.SunbedNumber = sunbedNumber;
+			SunbedRequest sunbedRequest = new SunbedRequest();
+			sunbedRequest.Key = snapshot.Key;
+			sunbedRequest.Status = (Enums.BasicServiceRequestsStatus)int.Parse(status);
+			sunbedRequest.Day = day;
+			sunbedRequest.RequestTime = long.Parse(requestTime);
+			sunbedRequest.RoomNumber = int.Parse(roomNumber);
+			sunbedRequest.Status = (Enums.BasicServiceRequestsStatus)int.Parse(status);
+			sunbedRequest.SunbedNumber = sunbedNumber;
+			sunbedRequest.TimeInterval = (Enums.SunbedRequestTimeInterval)timeInterval;
 
-			return breakfastRequest;
+			return sunbedRequest;
 		}
 
 		public static SunbedRequest NewSunbedRequest(string appcenterInstallationId, string reservationCode, int roomNumber, string userIdentifier, string sunbedNumber, Enums.SunbedRequestTimeInterval timeInterval, string day)

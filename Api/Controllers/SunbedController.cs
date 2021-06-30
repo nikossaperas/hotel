@@ -33,17 +33,7 @@ namespace Api.Controllers
 		{
 			try
 			{
-				this.Logger.LogInformation($"{nameof(SubmitSunbedRequest)} on {Utils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")}");
-
-				var submitSunbedRequestStopWatch = new Stopwatch();
-				submitSunbedRequestStopWatch.Start();
-
-				bool submitSunbedRequestResult = await this.SunbedService.SubmitSunbedRequest(sunbedRequest, Request.Headers["FirebaseUserToken"]);
-
-				submitSunbedRequestStopWatch.Stop();
-
-				this.Logger.LogInformation($"{nameof(SubmitSunbedRequest)} took {submitSunbedRequestStopWatch.Elapsed}");
-
+				SubmitSunbedRequestResult submitSunbedRequestResult = await this.SunbedService.SubmitSunbedRequest(sunbedRequest, Request.Headers["FirebaseUserToken"]);
 				return Ok(submitSunbedRequestResult);
 			}
 			catch (Exception)
@@ -60,17 +50,17 @@ namespace Api.Controllers
 		{
 			try
 			{
-				List<bool> results = new List<bool>();
+				List<SubmitSunbedRequestResult> results = new List<SubmitSunbedRequestResult>();
 				foreach (var sunbedRequest in sunbedRequests)
 				{
-					bool submitSunbedRequestResult = await this.SunbedService.SubmitSunbedRequest(sunbedRequest, Request.Headers["FirebaseUserToken"]);
+					SubmitSunbedRequestResult submitSunbedRequestResult = await this.SunbedService.SubmitSunbedRequest(sunbedRequest, Request.Headers["FirebaseUserToken"]);
 					results.Add(submitSunbedRequestResult);
 				}
 
-				if (results.Any(r => r == false))
-					return Problem();
+				if (results.Any(r => r.Success == false))
+					return new JsonResult(new SubmitSunbedRequestResult { Success = false, Message = results.FirstOrDefault(r => r.Success == false).Message }) { StatusCode = StatusCodes.Status500InternalServerError };
 
-				return Ok();
+				return Ok(new SubmitSunbedRequestResult { Success = true });
 			}
 			catch (Exception)
 			{
