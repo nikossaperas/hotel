@@ -165,7 +165,6 @@
     <Compile Include="Listeners\BreakfastMenuVersionListener.cs" />
     <Compile Include="Listeners\BreakfastRequestMonitorItemClickListener.cs" />
     <Compile Include="Listeners\BreakfastRequestMonitorMenuItemClickListener.cs" />
-    <Compile Include="Listeners\SunbedRequestClickListener.cs" />
     <Compile Include="Services\BreakfastRequestBasket.cs" />
     <Compile Include="Services\FileCache.cs" />
     <Compile Include="Services\FirebaseClient.cs" />

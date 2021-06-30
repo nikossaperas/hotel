@@ -199,12 +199,12 @@ namespace Hotel.Droid.Helpers
 			return new DateTimeOffset(GetCurrentLocalDateTime()).ToUnixTimeMilliseconds();
 		}
 
-		public static long GetCurrentDateUnixTimeMilliseconds()
+		public static long GetTodayUnixTimeMilliseconds()
 		{
 			return new DateTimeOffset(GetCurrentLocalDateTime().Date).ToUnixTimeMilliseconds();
 		}
 
-		public static long GetTommorowDateUnixTimeMilliseconds()
+		public static long GetTomorrowUnixTimeMilliseconds()
 		{
 			return new DateTimeOffset(GetCurrentLocalDateTime().Date.AddDays(1)).ToUnixTimeMilliseconds();
 		}

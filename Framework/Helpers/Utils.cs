@@ -28,7 +28,7 @@ namespace Framework.Helpers
 
 			return greeceTime;
 		}
-		
+
 		public static DateTime GetDateFromUnixTimeMilliseconds(long requestTimeinUnixMilliseconds)
 		{
 			DateTime unlocalizedDateTime = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddMilliseconds(requestTimeinUnixMilliseconds);
@@ -39,7 +39,7 @@ namespace Framework.Helpers
 
 			return localizedDateTime;
 		}
-		
+
 		public static TimeZoneInfo GetGreeceTimeZoneInfo()
 		{
 			return TimeZoneInfo.FindSystemTimeZoneById("GTB Standard Time");
@@ -47,7 +47,7 @@ namespace Framework.Helpers
 
 		public static string GetSunbedNumber(int index)
 		{
-			string[] sunbedNumbers = new string[]{ "A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"};
+			string[] sunbedNumbers = new string[] { "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z" };
 			return sunbedNumbers[index];
 		}
 
@@ -63,7 +63,7 @@ namespace Framework.Helpers
 
 		public static string GetServiceRequestUrl(string serviceRequest)
 		{
-		    return $"https://{Constants.FirebaseApplicationName}/"+ serviceRequest;
+			return $"https://{Constants.FirebaseApplicationName}/" + serviceRequest;
 		}
 
 		public static string GetServiceRequestUrl<T>() where T : IRequestModel
@@ -85,7 +85,7 @@ namespace Framework.Helpers
 			return $"https://{Constants.FirebaseApplicationName}/{collectionName}/{requestKey}.json?access_token=";
 		}
 
-		public static string GetFirebaseCollectionItemWithFilterPath<T>(string filterProperty,string filterValue) where T : IRequestModel
+		public static string GetFirebaseCollectionItemWithFilterPath<T>(string filterProperty, string filterValue) where T : IRequestModel
 		{
 			string collectionName = ToPlural(typeof(T).Name);
 
@@ -132,9 +132,9 @@ namespace Framework.Helpers
 		}
 
 		public static string GetServiceType(string serviceName)
-        {
+		{
 			return serviceName.TrimEnd('s');
-        }
+		}
 
 		public static string GetCollectionName(Enums.HotelServices hotelService)
 		{
@@ -149,8 +149,8 @@ namespace Framework.Helpers
 		public static string GetServiceNameFromCollectionName(string collectionName)
 		{
 			return collectionName.Replace("Requests", "");
-		} 
-		
+		}
+
 		public static string MoneyToString(string money)
 		{
 			return (decimal.Parse(money, new NumberFormatInfo() { NumberDecimalSeparator = ".", NumberDecimalDigits = 2 })).ToString("N", CultureInfo.InvariantCulture);
@@ -163,7 +163,7 @@ namespace Framework.Helpers
 
 		public static decimal MoneyStringToDecimal(string money)
 		{
-			return (decimal.Parse(money, new NumberFormatInfo() {NumberDecimalSeparator = ".", NumberDecimalDigits = 2}));
+			return (decimal.Parse(money, new NumberFormatInfo() { NumberDecimalSeparator = ".", NumberDecimalDigits = 2 }));
 		}
 
 		public static Enums.PaymentNetwork? GetPaymentNetwork(string creditCardNumber)
@@ -191,7 +191,7 @@ namespace Framework.Helpers
 			}
 		}
 
-		public static async Task<bool> Get(string url,Dictionary<string, string> headers = null, int minutesTimeout = 5)
+		public static async Task<bool> Get(string url, Dictionary<string, string> headers = null, int minutesTimeout = 5)
 		{
 			try
 			{
@@ -234,11 +234,13 @@ namespace Framework.Helpers
 
 		public static bool IsValidEmail(string email)
 		{
-			try {
+			try
+			{
 				var addr = new System.Net.Mail.MailAddress(email);
 				return addr.Address == email;
 			}
-			catch {
+			catch
+			{
 				return false;
 			}
 		}
@@ -260,15 +262,32 @@ namespace Framework.Helpers
 
 	public static class EnumExtension
 	{
-		public static string GetDisplayText(this Enum value)
+		public static string GetDisplayText(this Enum @enum)
 		{
-			Type type = value.GetType();
-			FieldInfo fieldInfo = type.GetField(value.ToString());
+			Type type = @enum.GetType();
+			FieldInfo fieldInfo = type.GetField(@enum.ToString());
 			EnumAttribute[] atts = (EnumAttribute[])fieldInfo.GetCustomAttributes(typeof(EnumAttribute), false);
-			return atts.Length > 0 ? (atts[0] as DisplayText)?.Value : value.ToString();
+
+			var mathingAttribute = atts.Length > 0 ? atts.FirstOrDefault(a => (a as DisplayText) != null) as DisplayText : null;
+			if (mathingAttribute != null)
+			{
+				return mathingAttribute.Value;
+			}
+			else
+			{
+				return @enum.ToString();
+			}
+		}
+
+		public static EnumAttribute GetAttribute<T>(this Enum @enum) where T : EnumAttribute
+		{
+			Type type = @enum.GetType();
+			FieldInfo fieldInfo = type.GetField(@enum.ToString());
+			EnumAttribute[] atts = (EnumAttribute[])fieldInfo.GetCustomAttributes(typeof(EnumAttribute), false);
+
+			var mathingAttribute = atts.Length > 0 ? atts.FirstOrDefault(a => a.GetType() == typeof(T)) : null;
+			return mathingAttribute;
 		}
 	}
-
 	#endregion
-
 }

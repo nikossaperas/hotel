@@ -113,6 +113,6 @@ namespace Api.Services.Sunbed
 			}
 
 			return result;
-		}
+		}		
 	}
 }

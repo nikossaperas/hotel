@@ -16,6 +16,7 @@ using Xamarin.Essentials;
 using AndroidX.Core.Content;
 using Android.Graphics;
 using Android.Widget;
+using Hotel.Droid.Helpers;
 
 namespace Hotel.Droid.Adapters
 {
@@ -23,11 +24,11 @@ namespace Hotel.Droid.Adapters
 	{
 		private List<SunbedRequest> ExistingSunbedRequests;
 		private SunbedsConfiguration SunbedsConfiguration;
-
+		
 		public SunbedRequestsAdapter(List<SunbedRequest> existingSunbedRequests)
 		{
 			this.ExistingSunbedRequests = existingSunbedRequests;
-
+			
 			string hotelConfigurationModelJson = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
 
 			if (string.IsNullOrEmpty(hotelConfigurationModelJson))
@@ -68,7 +69,7 @@ namespace Hotel.Droid.Adapters
 				string sunbedNumber = Utils.GetSunbedNumber(position);
 				//Sunbed Number
 				sunbedRequestReservableItemViewHolder.SunbedNumberTextView.Text = sunbedNumber;
-				ColorizeSunbedNumber(sunbedRequestReservableItemViewHolder.SunbedNumberTextView, sunbedNumber,true);
+				ColorizeSunbedNumber(sunbedRequestReservableItemViewHolder.SunbedNumberTextView, sunbedNumber, true);
 
 				// hotelConfiguration.SunbedsConfiguration.SunbedRequestTimeIntervals.Count
 				IEnumerable<SunbedRequest> existingSunbedRequestsForSunbedNumber = this.ExistingSunbedRequests.Where(sr => sr.SunbedNumber == sunbedNumber);
@@ -94,8 +95,21 @@ namespace Hotel.Droid.Adapters
 				}
 				else
 				{
-					sunbedRequestReservableItemViewHolder.ImageViewZero.Tag = Enums.SunbedReservationStatus.Reservable.ToString();
-					sunbedRequestReservableItemViewHolder.ImageViewZero.SetImageResource(Resource.Drawable.reserve); //sunbedNotReserved
+					//check that the time has not passed
+					TimeSpan currentTime = DroidUtils.GetCurrentLocalDateTime().TimeOfDay;
+					TimeSpan sundebEndingTime = new TimeSpan((Enums.SunbedRequestTimeInterval.Zero.GetAttribute<Enums.TimeIntervalMetaData>() as Enums.TimeIntervalMetaData).EndingTime, 0, 0);
+					bool todaySelected = !ServicesProvider.SunbedRequestBasket.GetTomorrowSelected();
+
+					if (todaySelected && currentTime > sundebEndingTime)
+					{
+						sunbedRequestReservableItemViewHolder.ImageViewZero.Tag = null;
+						sunbedRequestReservableItemViewHolder.ImageViewZero.SetImageDrawable(null);
+					}
+					else
+					{
+						sunbedRequestReservableItemViewHolder.ImageViewZero.Tag = Enums.SunbedReservationStatus.Reservable.ToString();
+						sunbedRequestReservableItemViewHolder.ImageViewZero.SetImageResource(Resource.Drawable.reserve); //sunbedNotReserved
+					}
 				}
 
 				//One Timeinterval Image View
@@ -116,8 +130,20 @@ namespace Hotel.Droid.Adapters
 				}
 				else
 				{
-					sunbedRequestReservableItemViewHolder.ImageViewOne.Tag = Enums.SunbedReservationStatus.Reservable.ToString();
-					sunbedRequestReservableItemViewHolder.ImageViewOne.SetImageResource(Resource.Drawable.reserve); //sunbedNotReserved
+					//check that the time has not passed
+					TimeSpan currentTime = DroidUtils.GetCurrentLocalDateTime().TimeOfDay;
+					TimeSpan sundebEndingTime = new TimeSpan((Enums.SunbedRequestTimeInterval.One.GetAttribute<Enums.TimeIntervalMetaData>() as Enums.TimeIntervalMetaData).EndingTime, 0, 0);
+					bool todaySelected = !ServicesProvider.SunbedRequestBasket.GetTomorrowSelected();
+					if (todaySelected && currentTime > sundebEndingTime)
+					{
+						sunbedRequestReservableItemViewHolder.ImageViewOne.Tag = null;
+						sunbedRequestReservableItemViewHolder.ImageViewOne.SetImageDrawable(null);
+					}
+					else
+					{
+						sunbedRequestReservableItemViewHolder.ImageViewOne.Tag = Enums.SunbedReservationStatus.Reservable.ToString();
+						sunbedRequestReservableItemViewHolder.ImageViewOne.SetImageResource(Resource.Drawable.reserve); //sunbedNotReserved
+					}
 				}
 
 				//Two Timeinterval Image View
@@ -138,8 +164,21 @@ namespace Hotel.Droid.Adapters
 				}
 				else
 				{
-					sunbedRequestReservableItemViewHolder.ImageViewTwo.Tag = Enums.SunbedReservationStatus.Reservable.ToString();
-					sunbedRequestReservableItemViewHolder.ImageViewTwo.SetImageResource(Resource.Drawable.reserve); //sunbedNotReserved
+
+					//check that the time has not passed
+					TimeSpan currentTime = DroidUtils.GetCurrentLocalDateTime().TimeOfDay;
+					TimeSpan sundebEndingTime = new TimeSpan((Enums.SunbedRequestTimeInterval.Two.GetAttribute<Enums.TimeIntervalMetaData>() as Enums.TimeIntervalMetaData).EndingTime, 0, 0);
+					bool todaySelected = !ServicesProvider.SunbedRequestBasket.GetTomorrowSelected();
+					if (todaySelected && currentTime > sundebEndingTime)
+					{
+						sunbedRequestReservableItemViewHolder.ImageViewTwo.Tag = null;
+						sunbedRequestReservableItemViewHolder.ImageViewTwo.SetImageDrawable(null);
+					}
+					else
+					{
+						sunbedRequestReservableItemViewHolder.ImageViewTwo.Tag = Enums.SunbedReservationStatus.Reservable.ToString();
+						sunbedRequestReservableItemViewHolder.ImageViewTwo.SetImageResource(Resource.Drawable.reserve); //sunbedNotReserved
+					}
 				}
 
 				//Three Timeinterval Image View
@@ -160,8 +199,19 @@ namespace Hotel.Droid.Adapters
 				}
 				else
 				{
-					sunbedRequestReservableItemViewHolder.ImageViewThree.Tag = Enums.SunbedReservationStatus.Reservable.ToString();
-					sunbedRequestReservableItemViewHolder.ImageViewThree.SetImageResource(Resource.Drawable.reserve); //sunbedNotReserved
+					TimeSpan currentTime = DroidUtils.GetCurrentLocalDateTime().TimeOfDay;
+					TimeSpan sundebEndingTime = new TimeSpan((Enums.SunbedRequestTimeInterval.Three.GetAttribute<Enums.TimeIntervalMetaData>() as Enums.TimeIntervalMetaData).EndingTime, 0, 0);
+					bool todaySelected = !ServicesProvider.SunbedRequestBasket.GetTomorrowSelected();
+					if (todaySelected && currentTime > sundebEndingTime)
+					{
+						sunbedRequestReservableItemViewHolder.ImageViewThree.Tag = null;
+						sunbedRequestReservableItemViewHolder.ImageViewThree.SetImageDrawable(null);
+					}
+					else
+					{
+						sunbedRequestReservableItemViewHolder.ImageViewThree.Tag = Enums.SunbedReservationStatus.Reservable.ToString();
+						sunbedRequestReservableItemViewHolder.ImageViewThree.SetImageResource(Resource.Drawable.reserve); //sunbedNotReserved
+					}
 				}
 
 				sunbedRequestReservableItemViewHolder.BindSubscriptions();
@@ -171,7 +221,7 @@ namespace Hotel.Droid.Adapters
 				string sunbedNumber = Utils.GetSunbedNumber(position);
 
 				sunbedRequestNonReservableItemViewHolder.SunbedNumberTextView.Text = sunbedNumber;
-				ColorizeSunbedNumber(sunbedRequestNonReservableItemViewHolder.SunbedNumberTextView,sunbedNumber,false);
+				ColorizeSunbedNumber(sunbedRequestNonReservableItemViewHolder.SunbedNumberTextView, sunbedNumber, false);
 			}
 		}
 

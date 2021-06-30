@@ -6,7 +6,7 @@ namespace Hotel.Droid.Interfaces
 	{
 		Task<bool> ValidReservation();
 		Task Logout();
-		Task<bool> IsCurrentDateOutsizeReservationDates();
+		Task<bool> IsCurrentDateOutsideReservationDates();
 		Task<bool> IsCurrentDateBeforeCheckOutDate();		
 	}
 }

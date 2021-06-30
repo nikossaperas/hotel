@@ -9,15 +9,15 @@ using Framework.Models;
 
 namespace Hotel.Droid.ViewHolders
 {
-	public class SunbedRequestReservableItemViewHolder: RecyclerView.ViewHolder
+	public class SunbedRequestReservableItemViewHolder : RecyclerView.ViewHolder
 	{
-		public TextView SunbedNumberTextView {get;private set;}
+		public TextView SunbedNumberTextView { get; private set; }
 		public AppCompatImageView ImageViewZero { get; private set; }
 		public AppCompatImageView ImageViewOne { get; private set; }
 		public AppCompatImageView ImageViewTwo { get; private set; }
 		public AppCompatImageView ImageViewThree { get; private set; }
-				
-		public SunbedRequestReservableItemViewHolder(View itemView): base(itemView)
+
+		public SunbedRequestReservableItemViewHolder(View itemView) : base(itemView)
 		{
 			this.SunbedNumberTextView = itemView.FindViewById<TextView>(Resource.Id.sunbed_request_sunbedNumber_textview);
 			this.ImageViewZero = itemView.FindViewById<AppCompatImageView>(Resource.Id.sunbed_request_item_imageview_Zero);
@@ -41,55 +41,78 @@ namespace Hotel.Droid.ViewHolders
 
 		private void ImageViewZero_Click(object sender, System.EventArgs e)
 		{
+			AppCompatImageView senderImageView = (AppCompatImageView)sender;
+
+			if (string.IsNullOrEmpty(senderImageView.Tag.ToString()))
+				return;
+
+			Enum.TryParse(senderImageView.Tag.ToString(), out Enums.SunbedReservationStatus sunbedStatus);
 			string sunbedNumber = this.SunbedNumberTextView.Text;
-			AppCompatImageView senderImageView = (AppCompatImageView)sender;			
-			Enum.TryParse(senderImageView.Tag.ToString(),out Enums.SunbedReservationStatus sunbedStatus);			
-			ImageView_Click(senderImageView,sunbedStatus,sunbedNumber,Enums.SunbedRequestTimeInterval.Zero);
+			ImageView_Click(senderImageView, sunbedStatus, sunbedNumber, Enums.SunbedRequestTimeInterval.Zero);
 		}
 
 		private void ImageViewOne_Click(object sender, System.EventArgs e)
 		{
+			AppCompatImageView senderImageView = (AppCompatImageView)sender;
+
+			if (string.IsNullOrEmpty(senderImageView.Tag.ToString()))
+				return;
+
+
+			Enum.TryParse(senderImageView.Tag.ToString(), out Enums.SunbedReservationStatus sunbedStatus);
 			string sunbedNumber = this.SunbedNumberTextView.Text;
-			AppCompatImageView senderImageView = (AppCompatImageView)sender;			
-			Enum.TryParse(senderImageView.Tag.ToString(),out Enums.SunbedReservationStatus sunbedStatus);			
-			ImageView_Click(senderImageView,sunbedStatus,sunbedNumber,Enums.SunbedRequestTimeInterval.One);
+			ImageView_Click(senderImageView, sunbedStatus, sunbedNumber, Enums.SunbedRequestTimeInterval.One);
 		}
 
 		private void ImageViewTwo_Click(object sender, System.EventArgs e)
 		{
+			AppCompatImageView senderImageView = (AppCompatImageView)sender;
+
+			if (string.IsNullOrEmpty(senderImageView.Tag.ToString()))
+				return;
+
+			Enum.TryParse(senderImageView.Tag.ToString(), out Enums.SunbedReservationStatus sunbedStatus);
 			string sunbedNumber = this.SunbedNumberTextView.Text;
-			AppCompatImageView senderImageView = (AppCompatImageView)sender;			
-			Enum.TryParse(senderImageView.Tag.ToString(),out Enums.SunbedReservationStatus sunbedStatus);			
-			ImageView_Click(senderImageView,sunbedStatus,sunbedNumber,Enums.SunbedRequestTimeInterval.Two);
+			ImageView_Click(senderImageView, sunbedStatus, sunbedNumber, Enums.SunbedRequestTimeInterval.Two);
 		}
 
 		private void ImageViewThree_Click(object sender, System.EventArgs e)
 		{
+			AppCompatImageView senderImageView = (AppCompatImageView)sender;
+
+			if (string.IsNullOrEmpty(senderImageView.Tag.ToString()))
+				return;
+
+			Enum.TryParse(senderImageView.Tag.ToString(), out Enums.SunbedReservationStatus sunbedStatus);
 			string sunbedNumber = this.SunbedNumberTextView.Text;
-			AppCompatImageView senderImageView = (AppCompatImageView)sender;			
-			Enum.TryParse(senderImageView.Tag.ToString(),out Enums.SunbedReservationStatus sunbedStatus);			
-			ImageView_Click(senderImageView,sunbedStatus,sunbedNumber,Enums.SunbedRequestTimeInterval.Three);
+			ImageView_Click(senderImageView, sunbedStatus, sunbedNumber, Enums.SunbedRequestTimeInterval.Three);
 		}
 
-		private void ImageView_Click(AppCompatImageView senderImageView, Enums.SunbedReservationStatus sunbedStatus,string sunbedNumber,Enums.SunbedRequestTimeInterval timeInterval)
+		private void ImageView_Click(AppCompatImageView senderImageView, Enums.SunbedReservationStatus sunbedStatus, string sunbedNumber, Enums.SunbedRequestTimeInterval timeInterval)
 		{
 			//If the current statu is Reserve make the reservation
 			if (sunbedStatus == Enums.SunbedReservationStatus.Reservable)
 			{
-				senderImageView.Tag = Enums.SunbedReservationStatus.Selected.ToString();
-				senderImageView.SetImageResource(Resource.Drawable.selected);
+				if (!ServicesProvider.SunbedRequestBasket.SunbedsResrvationsLimitReached())
+				{
+					senderImageView.Tag = Enums.SunbedReservationStatus.Selected.ToString();
+					senderImageView.SetImageResource(Resource.Drawable.selected);
 				
-				//Add it to the SundebRequests Basket
-				ServicesProvider.SunbedRequestBasket.AddSunbedRequest(new SunbedRequest{ SunbedNumber = sunbedNumber,TimeInterval = timeInterval });
-
+					//Add it to the SundebRequests Basket
+				    ServicesProvider.SunbedRequestBasket.AddSunbedRequest(new SunbedRequest { SunbedNumber = sunbedNumber, TimeInterval = timeInterval });
+				}
+				else
+				{
+					ServicesProvider.SunbedRequestBasket.AddSunbedRequest(null);
+				}
 			}
-			else if(sunbedStatus == Enums.SunbedReservationStatus.Selected)
+			else if (sunbedStatus == Enums.SunbedReservationStatus.Selected)
 			{
 				senderImageView.Tag = Enums.SunbedReservationStatus.Reservable.ToString();
 				senderImageView.SetImageResource(Resource.Drawable.reserve);
 
 				//Remove it from the Sunbed Requests Basket
-				ServicesProvider.SunbedRequestBasket.RemoveSunbedRequest(new SunbedRequest{ SunbedNumber = sunbedNumber,TimeInterval = timeInterval });
+				ServicesProvider.SunbedRequestBasket.RemoveSunbedRequest(new SunbedRequest { SunbedNumber = sunbedNumber, TimeInterval = timeInterval });
 			}
 		}
 
