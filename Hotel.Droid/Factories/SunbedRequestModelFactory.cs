@@ -19,6 +19,7 @@ namespace Hotel.Droid.Factories
 
 		public static SunbedRequest FromSnapshot(DataSnapshot snapshot)
 		{
+			string id = snapshot.Child("Id").Value.ToString();
 			string status = snapshot.Child("Status").Value.ToString();
 			string day = snapshot.Child("Day").Value.ToString();
 			string requestTime = snapshot.Child("RequestTime").Value.ToString();
@@ -27,6 +28,7 @@ namespace Hotel.Droid.Factories
 			int timeInterval = int.Parse(snapshot.Child("TimeInterval").Value.ToString());
 
 			SunbedRequest sunbedRequest = new SunbedRequest();
+			sunbedRequest.Id = id; 
 			sunbedRequest.Key = snapshot.Key;
 			sunbedRequest.Status = (Enums.BasicServiceRequestsStatus)int.Parse(status);
 			sunbedRequest.Day = day;

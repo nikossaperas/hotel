@@ -86,6 +86,10 @@ namespace Hotel.Droid.Activities
 
 		public void Init()
 		{
+			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
+			if (titleBarTextView != null)
+				titleBarTextView.Text = GetString(Resource.String.SunbedRequest);
+
 			this.ParentView = this.FindViewById<ConstraintLayout>(Resource.Id.activity_sunbed_request_constraint_layout);
 			this.SunbedRequestsProgressBar = this.FindViewById<ProgressBar>(Resource.Id.activity_sunbed_request_requests_progress);
 			this.SunbedRequestSubmitButton = this.FindViewById<Button>(Resource.Id.activity_sunbed_request_submit_sunbed_request_button);
@@ -120,7 +124,6 @@ namespace Hotel.Droid.Activities
 				this.SunbedTextViewI == null || this.SunbedTextViewJ == null)
 				return;
 
-
 			this.SunbedTextViewA.Tag = "A";
 			this.SunbedTextViewB.Tag = "B";
 			this.SunbedTextViewC.Tag = "C";
@@ -145,16 +148,13 @@ namespace Hotel.Droid.Activities
 
 		private void BindSubscriptions()
 		{
-			if (this.SubmitSunbedRequestClickRegulator == null)
-				this.SubmitSunbedRequestClickRegulator = new ClickRegulator();
+			this.dialog = null;
 
-			this.TodayTimeButton.Click -= TodayTimeButton_Click;
-			this.TomorrowTimeButton.Click -= TomorrowTimeButton_Click;
+			this.SubmitSunbedRequestClickRegulator = new ClickRegulator();
 
 			this.TodayTimeButton.Click += TodayTimeButton_Click;
 			this.TomorrowTimeButton.Click += TomorrowTimeButton_Click;
 
-			this.SunbedRequestSubmitButton.Click -= SunbedRequestSubmitButton_Click;
 			this.SunbedRequestSubmitButton.Click += SunbedRequestSubmitButton_Click;
 
 			this.SunbedRequestsSubscription?.Dispose();
@@ -180,28 +180,25 @@ namespace Hotel.Droid.Activities
 						return;
 				}
 
-
 				ServicesProvider.SunbedRequestBasket.SetTomorrowSelected(false);
-				//TODO: This could be run on a background thread right - that is remove the MainThread.BeginInvoke..?
-				MainThread.BeginInvokeOnMainThread(() =>
+
+				if (ServicesProvider.FirebaseClient.User == null)
+					return;
+
+				//Create SunbedRequests Firebase Listener
+				if (this.RequestsListener != null)
+					this.FirebaseSunbedRequestsQuery?.RemoveEventListener(this.RequestsListener);
+
+				if (this.FirebaseSunbedRequestsQuery == null)
 				{
-					if (ServicesProvider.FirebaseClient.User == null)
-						return;
+					string todayUnixTime = DroidUtils.GetTodayUnixTimeMilliseconds().ToString();
+					string tommorrowUnixTime = DroidUtils.GetTomorrowUnixTimeMilliseconds().ToString();
+					this.FirebaseSunbedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.HotelServices.Sunbed)).OrderByChild("Day").StartAt(todayUnixTime).EndAt(tommorrowUnixTime);
+				}
 
-					//Create SunbedRequests Firebase Listener
-					if (this.RequestsListener != null)
-						this.FirebaseSunbedRequestsQuery?.RemoveEventListener(this.RequestsListener);
+				this.RequestsListener = new SunbedRequestsListener(this);
+				this.FirebaseSunbedRequestsQuery.AddListenerForSingleValueEvent(this.RequestsListener);
 
-					if (this.FirebaseSunbedRequestsQuery == null)
-					{
-						string todayUnixTime = DroidUtils.GetTodayUnixTimeMilliseconds().ToString();
-						string tommorrowUnixTime = DroidUtils.GetTomorrowUnixTimeMilliseconds().ToString();
-						this.FirebaseSunbedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.HotelServices.Sunbed)).OrderByChild("Day").StartAt(todayUnixTime).EndAt(tommorrowUnixTime);
-					}
-
-					this.RequestsListener = new SunbedRequestsListener(this);
-					this.FirebaseSunbedRequestsQuery.AddListenerForSingleValueEvent(this.RequestsListener);
-				});
 			});
 		}
 
@@ -310,7 +307,6 @@ namespace Hotel.Droid.Activities
 				this.FirebaseSunbedRequestsQuery = null;
 			}
 
-
 			if (this.FirebaseSunbedRequestsChildEventListener != null)
 			{
 				this.FirebaseSunbedRequestsListenerQuery.RemoveEventListener(this.FirebaseSunbedRequestsChildEventListener);
@@ -333,7 +329,6 @@ namespace Hotel.Droid.Activities
 			this.MessageSnackBar = null;
 
 			this.dialog?.Dismiss();
-			this.dialog = null;
 
 			this.SunbedRequestDialog?.Dismiss();
 			this.SunbedRequestDialog = null;
@@ -352,9 +347,38 @@ namespace Hotel.Droid.Activities
 			this.SunbedRequestsRecycler.Visibility = ViewStates.Visible;
 		}
 
-		public void HandleSunbedRequestsChanged()
+		public void HandleSunbedRequestAdded(SunbedRequest sunbedRequest)
 		{
-			BindSubscriptions();
+			if (this.ExistingSunbedRequests.Any(r => r.Id == sunbedRequest.Id))
+				return;
+
+			this.ExistingSunbedRequests.Add(sunbedRequest);
+			(this.SunbedRequestsRecycler.GetAdapter() as SunbedRequestsAdapter)?.SetModel(this.ExistingSunbedRequests);
+			this.SunbedRequestsRecycler.GetAdapter()?.NotifyDataSetChanged();
+
+		}
+
+		public void HandleSunbedRequestUpdated(SunbedRequest sunbedRequest)
+		{
+			SunbedRequest itemtoRemove = this.ExistingSunbedRequests.FirstOrDefault(r => r.Id == sunbedRequest.Id);
+			if (itemtoRemove == null)
+				return;
+
+			this.ExistingSunbedRequests.Remove(itemtoRemove);
+			this.ExistingSunbedRequests.Add(sunbedRequest);
+			(this.SunbedRequestsRecycler.GetAdapter() as SunbedRequestsAdapter)?.SetModel(this.ExistingSunbedRequests);
+			this.SunbedRequestsRecycler.GetAdapter()?.NotifyDataSetChanged();
+		}
+
+		public void HandleSunbedRequestRemoved(SunbedRequest sunbedRequest)
+		{
+			SunbedRequest itemtoRemove = this.ExistingSunbedRequests.FirstOrDefault(r => r.Id == sunbedRequest.Id);
+			if (itemtoRemove == null)
+				return;
+
+			this.ExistingSunbedRequests.Remove(itemtoRemove);
+			(this.SunbedRequestsRecycler.GetAdapter() as SunbedRequestsAdapter)?.SetModel(this.ExistingSunbedRequests);
+			this.SunbedRequestsRecycler.GetAdapter()?.NotifyDataSetChanged();
 		}
 
 		private void CreateSunbedRequestsListener()
@@ -567,7 +591,8 @@ namespace Hotel.Droid.Activities
 
 		public void HandleBreakfastRequestDialogSelection()
 		{
-			this.Finish();
+			this.dialog?.Dismiss();
+			this.dialog = null;
 		}
 
 		private async Task<bool> IsVerifiedUser()
@@ -712,15 +737,20 @@ namespace Hotel.Droid.Activities
 
 			public void OnChildAdded(DataSnapshot snapshot, string previousChildName)
 			{
-				//TODO:Improve this and since the snapshot contains the updated node, update the existing sunbed requests! Do not call BindSubscriptions again!
-				if (this.weakActivity.TryGetTarget(out SunbedRequestActivity sunbedRequestActivity))
-					sunbedRequestActivity.HandleSunbedRequestsChanged();
+				if (this.weakActivity.TryGetTarget(out SunbedRequestActivity sunbedRequestActivity) && snapshot != null)
+				{
+					SunbedRequest newSunbedRequest = SunbedRequestModelFactory.FromSnapshot(snapshot);
+					sunbedRequestActivity.HandleSunbedRequestAdded(newSunbedRequest);
+				}
 			}
 
 			public void OnChildChanged(DataSnapshot snapshot, string previousChildName)
 			{
 				if (this.weakActivity.TryGetTarget(out SunbedRequestActivity sunbedRequestActivity))
-					sunbedRequestActivity.HandleSunbedRequestsChanged();
+				{
+					SunbedRequest updatedSunbedRequest = SunbedRequestModelFactory.FromSnapshot(snapshot);
+					sunbedRequestActivity.HandleSunbedRequestUpdated(updatedSunbedRequest);
+				}
 			}
 
 			public void OnChildMoved(DataSnapshot snapshot, string previousChildName)
@@ -731,7 +761,10 @@ namespace Hotel.Droid.Activities
 			public void OnChildRemoved(DataSnapshot snapshot)
 			{
 				if (this.weakActivity.TryGetTarget(out SunbedRequestActivity sunbedRequestActivity))
-					sunbedRequestActivity.HandleSunbedRequestsChanged();
+				{
+					SunbedRequest removedSunbedRequest = SunbedRequestModelFactory.FromSnapshot(snapshot);
+					sunbedRequestActivity.HandleSunbedRequestRemoved(removedSunbedRequest);
+				}
 			}
 		}
 	}

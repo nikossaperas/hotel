@@ -48,6 +48,11 @@ namespace Hotel.Droid.Adapters
 
 		}
 
+		public void SetModel(List<SunbedRequest> existingSunbedRequests)
+		{
+		   this.ExistingSunbedRequests = existingSunbedRequests;			
+		}
+
 		public override int ItemCount
 		{
 			get

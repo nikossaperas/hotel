@@ -12,7 +12,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Dapper;
-using static Framework.Common.Enums;
+using Framework.Common;
 
 namespace Api.Services.Sunbed
 {
@@ -49,7 +49,7 @@ namespace Api.Services.Sunbed
 				return new SunbedsConfiguration
 				{
 					Sunbeds = sunbeds,
-					SunbedRequestTimeIntervals = Enum.GetValues(typeof(SunbedRequestTimeInterval)).Cast<SunbedRequestTimeInterval>().ToDictionary(t => (int)t, t => t.ToString())
+					SunbedRequestTimeIntervals = Enum.GetValues(typeof(Enums.SunbedRequestTimeInterval)).Cast<Enums.SunbedRequestTimeInterval>().ToDictionary(t => (int)t, t => t.ToString())
 				};
 			}
 			catch (Exception ex)
@@ -82,7 +82,7 @@ namespace Api.Services.Sunbed
 			}
 		}
 
-		public async Task<SubmitSunbedRequestResult> SubmitSunbedRequest(SunbedRequest sundebRequest, string userFirebaseToken)
+		public async Task<SubmitSunbedRequestResult> SubmitSunbedRequests(SunbedRequest[] sundebRequests, string userFirebaseToken)
 		{
 			bool firebaseAuthorized = await this.FirebaseAuthService.VerifyFirebaseAuthToken(userFirebaseToken);
 
@@ -93,28 +93,57 @@ namespace Api.Services.Sunbed
 
 			try
 			{
-				//TODO:Check that there are no more of MaxSunbedReservation Requests already 
-
-				using IDisposable access = await this.ThreadSafetyGuard.Admit(sundebRequest);
+				//Locking on the day
+				using IDisposable access = await this.ThreadSafetyGuard.Admit(sundebRequests.FirstOrDefault());
 				{
-					//Check if for that date there is an existing reservation for that sunbed number/time interval
-					string collectionItemUrlPath = Utils.GetFirebaseCollectionItemWithFilterPath<SunbedRequest>(nameof(SunbedRequest.Day), sundebRequest.Day);
-					List<SunbedRequest> specificDaySunbedRequests = await this.FirebaseRestClientService.GetCollectionItems<SunbedRequest>(collectionItemUrlPath);
-					SunbedRequest existingSunbedRequestForUserInput = specificDaySunbedRequests.FirstOrDefault(request => request.TimeInterval == sundebRequest.TimeInterval && request.SunbedNumber == sundebRequest.SunbedNumber);
-					if (existingSunbedRequestForUserInput != null)
-						result.Success = false;
+					string collectionItemUrlPath = Utils.GetFirebaseCollectionItemWithFilterPath<SunbedRequest>(nameof(SunbedRequest.Day), sundebRequests.FirstOrDefault().Day);
 
-					string jsonString = JsonConvert.SerializeObject(sundebRequest);
-					await this.FirebaseRestClientService.CreateCollectionItem<SunbedRequest>(Utils.GetFirebaseCollectionPath<SunbedRequest>(), jsonString);
-					result.Success = true;
+					List<SunbedRequest> specificDaySunbedRequests = await this.FirebaseRestClientService.GetCollectionItems<SunbedRequest>(collectionItemUrlPath);
+					List<SunbedRequest> existingSunbedRequestsByUser = specificDaySunbedRequests.Where(r => r.RoomNumber == sundebRequests.FirstOrDefault().RoomNumber).ToList();
+
+					if (existingSunbedRequestsByUser.Count > Constants.MaxSunbedReservationsPerDay)
+					{
+						result.Success = false;
+						result.Message = $"Maximum sunbed reservations per day is {Constants.MaxSunbedReservationsPerDay}.";
+						return result;
+					}
+					else
+					{
+						//Check if for that date there is an existing reservation for that sunbed number/time interval
+						foreach (var sundebRequest in sundebRequests)
+						{
+							SunbedRequest existingSunbedRequestForUserInput = specificDaySunbedRequests.FirstOrDefault(request => request.TimeInterval == sundebRequest.TimeInterval && request.SunbedNumber == sundebRequest.SunbedNumber);
+							if (existingSunbedRequestForUserInput != null)
+							{
+								result.Success = false;
+								result.Message = $"Reservation already exists for Sunbed {existingSunbedRequestForUserInput.SunbedNumber}";
+								break;
+							}
+						}
+
+						if (!string.IsNullOrEmpty(result.Message))
+						{
+							return result;
+						}
+						else
+						{
+							foreach (var sundebRequest in sundebRequests)
+							{
+								string jsonString = JsonConvert.SerializeObject(sundebRequest);
+								await this.FirebaseRestClientService.CreateCollectionItem<SunbedRequest>(Utils.GetFirebaseCollectionPath<SunbedRequest>(), jsonString);								
+							}
+							result.Success = true;
+						}
+					}
 				}
+
 			}
 			catch (Exception ex)
 			{
 				this.Logger.LogError(ex, ex.Message);
 			}
 
-			return new SubmitSunbedRequestResult { Success = true };
+			return result;
 		}
 	}
 }

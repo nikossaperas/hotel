@@ -50,6 +50,7 @@ namespace Framework.Models
 				TimeInterval = this.TimeInterval,
 				UserIdentifier = this.UserIdentifier
 			};
-		}
+		}		
 	}
+	
 }

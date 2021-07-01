@@ -1,45 +1,21 @@
 ﻿using Api.Interfaces;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Logging;
 using Api.Filters;
 using Framework.Common;
 using Framework.Models;
-using Framework.Helpers;
-using System.Diagnostics;
 using System;
 using Microsoft.AspNetCore.Http;
 using System.Threading.Tasks;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace Api.Controllers
 {
 	public class SunbedController : ControllerBase
 	{
-		private ISunbedService SunbedService { get; set; }
-		private ILogger<SunbedController> Logger { get; set; }
+		private ISunbedService SunbedService { get; set; }		
 
-		public SunbedController(ISunbedService sunbedService, ILogger<SunbedController> logger)
+		public SunbedController(ISunbedService sunbedService)
 		{
-			this.SunbedService = sunbedService;
-			this.Logger = logger;
-		}
-
-		[HttpPost]
-		[Route("SubmitSunbedRequest")]
-		[Authorize(new[] { Enums.Role.MobileClient })]
-		[RequireHttps]
-		public async Task<IActionResult> SubmitSunbedRequest([FromBody] SunbedRequest sunbedRequest)
-		{
-			try
-			{
-				SubmitSunbedRequestResult submitSunbedRequestResult = await this.SunbedService.SubmitSunbedRequest(sunbedRequest, Request.Headers["FirebaseUserToken"]);
-				return Ok(submitSunbedRequestResult);
-			}
-			catch (Exception)
-			{
-				return StatusCode(StatusCodes.Status500InternalServerError);
-			}
+			this.SunbedService = sunbedService;			
 		}
 
 		[HttpPost]
@@ -50,17 +26,12 @@ namespace Api.Controllers
 		{
 			try
 			{
-				List<SubmitSunbedRequestResult> results = new List<SubmitSunbedRequestResult>();
-				foreach (var sunbedRequest in sunbedRequests)
-				{
-					SubmitSunbedRequestResult submitSunbedRequestResult = await this.SunbedService.SubmitSunbedRequest(sunbedRequest, Request.Headers["FirebaseUserToken"]);
-					results.Add(submitSunbedRequestResult);
-				}
+				SubmitSunbedRequestResult submitSunbedRequestResult = await this.SunbedService.SubmitSunbedRequests(sunbedRequests, Request.Headers["FirebaseUserToken"]);
 
-				if (results.Any(r => r.Success == false))
-					return new JsonResult(new SubmitSunbedRequestResult { Success = false, Message = results.FirstOrDefault(r => r.Success == false).Message }) { StatusCode = StatusCodes.Status500InternalServerError };
+				if (submitSunbedRequestResult.Success == false)
+					return new JsonResult(submitSunbedRequestResult) { StatusCode = StatusCodes.Status500InternalServerError };
 
-				return Ok(new SubmitSunbedRequestResult { Success = true });
+				return Ok(submitSunbedRequestResult);
 			}
 			catch (Exception)
 			{
