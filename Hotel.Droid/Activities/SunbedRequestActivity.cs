@@ -63,6 +63,17 @@ namespace Hotel.Droid.Activities
 		private TextView SunbedTextViewH { get; set; }
 		private TextView SunbedTextViewI { get; set; }
 		private TextView SunbedTextViewJ { get; set; }
+		private ImageView SunbedImageViewA { get; set; }
+		private ImageView SunbedImageViewB { get; set; }
+		private ImageView SunbedImageViewC { get; set; }
+		private ImageView SunbedImageViewD { get; set; }
+		private ImageView SunbedImageViewE { get; set; }
+		private ImageView SunbedImageViewF { get; set; }
+		private ImageView SunbedImageViewG { get; set; }
+		private ImageView SunbedImageViewH { get; set; }
+		private ImageView SunbedImageViewI { get; set; }
+		private ImageView SunbedImageViewJ { get; set; }
+
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -112,6 +123,18 @@ namespace Hotel.Droid.Activities
 			this.SunbedTextViewI = this.FindViewById<TextView>(Resource.Id.activity_sunbed_request_sunbed_I_txtView);
 			this.SunbedTextViewJ = this.FindViewById<TextView>(Resource.Id.activity_sunbed_request_sunbed_J_txtView);
 
+			this.SunbedImageViewA = this.FindViewById<ImageView>(Resource.Id.activity_sunbed_request_sunbed_left_A);
+			this.SunbedImageViewB = this.FindViewById<ImageView>(Resource.Id.activity_sunbed_request_sunbed_left_B);
+			this.SunbedImageViewC = this.FindViewById<ImageView>(Resource.Id.activity_sunbed_request_sunbed_left_C);
+			this.SunbedImageViewD = this.FindViewById<ImageView>(Resource.Id.activity_sunbed_request_sunbed_left_D);
+			this.SunbedImageViewE = this.FindViewById<ImageView>(Resource.Id.activity_sunbed_request_sunbed_left_E);
+			this.SunbedImageViewF = this.FindViewById<ImageView>(Resource.Id.activity_sunbed_request_sunbed_left_F);
+			this.SunbedImageViewG = this.FindViewById<ImageView>(Resource.Id.activity_sunbed_request_sunbed_left_G);
+			this.SunbedImageViewH = this.FindViewById<ImageView>(Resource.Id.activity_sunbed_request_sunbed_left_H);
+			this.SunbedImageViewI = this.FindViewById<ImageView>(Resource.Id.activity_sunbed_request_sunbed_left_I);
+			this.SunbedImageViewJ = this.FindViewById<ImageView>(Resource.Id.activity_sunbed_request_sunbed_left_J);
+
+
 			if (this.ParentView == null || this.SunbedRequestsProgressBar == null ||
 				this.SunbedRequestsRecycler == null || this.TodayTimeButton == null ||
 				this.TomorrowTimeButton == null || this.MessageTextView == null ||
@@ -121,7 +144,12 @@ namespace Hotel.Droid.Activities
 				this.SunbedTextViewC == null || this.SunbedTextViewD == null ||
 				this.SunbedTextViewE == null || this.SunbedTextViewF == null ||
 				this.SunbedTextViewG == null || this.SunbedTextViewH == null ||
-				this.SunbedTextViewI == null || this.SunbedTextViewJ == null)
+				this.SunbedTextViewI == null || this.SunbedTextViewJ == null ||
+				this.SunbedImageViewA == null || this.SunbedImageViewB == null ||
+				this.SunbedImageViewC == null || this.SunbedImageViewD == null ||
+				this.SunbedImageViewE == null || this.SunbedImageViewF == null ||
+				this.SunbedImageViewG == null || this.SunbedImageViewH == null ||
+				this.SunbedImageViewI == null || this.SunbedImageViewJ == null)
 				return;
 
 			this.SunbedTextViewA.Tag = "A";
@@ -151,6 +179,17 @@ namespace Hotel.Droid.Activities
 			this.dialog = null;
 
 			this.SubmitSunbedRequestClickRegulator = new ClickRegulator();
+
+			this.SunbedImageViewA.Click += SunbedImageViewA_Click;
+			this.SunbedImageViewB.Click += SunbedImageViewB_Click;
+			this.SunbedImageViewC.Click += SunbedImageViewC_Click;
+			this.SunbedImageViewD.Click += SunbedImageViewD_Click;
+			this.SunbedImageViewE.Click += SunbedImageViewE_Click;
+			this.SunbedImageViewF.Click += SunbedImageViewF_Click;
+			this.SunbedImageViewG.Click += SunbedImageViewG_Click;
+			this.SunbedImageViewH.Click += SunbedImageViewH_Click;
+			this.SunbedImageViewI.Click += SunbedImageViewI_Click;
+			this.SunbedImageViewJ.Click += SunbedImageViewJ_Click;
 
 			this.TodayTimeButton.Click += TodayTimeButton_Click;
 			this.TomorrowTimeButton.Click += TomorrowTimeButton_Click;
@@ -200,6 +239,62 @@ namespace Hotel.Droid.Activities
 				this.FirebaseSunbedRequestsQuery.AddListenerForSingleValueEvent(this.RequestsListener);
 
 			});
+		}
+
+		private void SunbedImageViewA_Click(object sender, EventArgs e)
+		{
+			SunbedClick("A");
+		}
+
+		private void SunbedImageViewB_Click(object sender, EventArgs e)
+		{
+			SunbedClick("B");
+		}
+
+		private void SunbedImageViewC_Click(object sender, EventArgs e)
+		{
+			SunbedClick("C");
+		}
+
+		private void SunbedImageViewD_Click(object sender, EventArgs e)
+		{
+			SunbedClick("D");
+		}
+
+		private void SunbedImageViewE_Click(object sender, EventArgs e)
+		{
+			SunbedClick("E");
+		}
+
+		private void SunbedImageViewF_Click(object sender, EventArgs e)
+		{
+			SunbedClick("F");
+		}
+
+		private void SunbedImageViewG_Click(object sender, EventArgs e)
+		{
+			SunbedClick("G");
+		}
+
+		private void SunbedImageViewH_Click(object sender, EventArgs e)
+		{
+			SunbedClick("H");
+		}
+
+		private void SunbedImageViewI_Click(object sender, EventArgs e)
+		{
+			SunbedClick("I");
+		}
+
+		private void SunbedImageViewJ_Click(object sender, EventArgs e)
+		{
+			SunbedClick("J");
+		}
+
+		private void SunbedClick(string sunbedNumber)
+		{
+			int sunbedPosition = Utils.GetSunbexIndex(sunbedNumber);
+			this.SunbedRequestsRecycler.SmoothScrollToPosition(sunbedPosition);
 		}
 
 		private async void SunbedRequestSubmitButton_Click(object sender, EventArgs e)
@@ -324,6 +419,17 @@ namespace Hotel.Droid.Activities
 			this.TodayTimeButton.Click -= TodayTimeButton_Click;
 			this.TomorrowTimeButton.Click -= TomorrowTimeButton_Click;
 			this.SunbedRequestSubmitButton.Click -= SunbedRequestSubmitButton_Click;
+
+			this.SunbedImageViewA.Click -= SunbedImageViewA_Click;
+			this.SunbedImageViewB.Click -= SunbedImageViewB_Click;
+			this.SunbedImageViewC.Click -= SunbedImageViewC_Click;
+			this.SunbedImageViewD.Click -= SunbedImageViewD_Click;
+			this.SunbedImageViewE.Click -= SunbedImageViewE_Click;
+			this.SunbedImageViewF.Click -= SunbedImageViewF_Click;
+			this.SunbedImageViewG.Click -= SunbedImageViewG_Click;
+			this.SunbedImageViewH.Click -= SunbedImageViewH_Click;
+			this.SunbedImageViewI.Click -= SunbedImageViewI_Click;
+			this.SunbedImageViewJ.Click -= SunbedImageViewJ_Click;
 
 			this.MessageSnackBar?.Dismiss();
 			this.MessageSnackBar = null;
@@ -561,7 +667,8 @@ namespace Hotel.Droid.Activities
 						{
 							this.SunbedRequestsSubmitProgressBar.Visibility = ViewStates.Gone;
 
-							this.SunbedRequestDialog = new CustomAlertDialog(this, sunbedRequests.Select(sr => sr.SunbedNumber).Distinct().Count() > 1 ? $"You reserved the sunbeds {string.Join(',', sunbedRequests.Select(sr => sr.SunbedNumber).Distinct())}." : $"You reserved sunbed {sunbedRequests.Select(sr => sr.SunbedNumber).FirstOrDefault()}.", cancelAnimation: false);
+							this.SunbedRequestDialog = new CustomAlertDialog(this, sunbedRequests.Select(sr => sr.SunbedNumber).Distinct().Count() > 1 ? $"You reserved sunbeds {string.Join(',', sunbedRequests.Select(sr => sr.SunbedNumber).Distinct())}." : $"You reserved sunbed {sunbedRequests.Select(sr => sr.SunbedNumber).FirstOrDefault()}.", cancelAnimation: false);
+							this.SunbedRequestDialog.SetTextAlignCenter();
 							this.SunbedRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), new SunbedRequestAlertDialogListener(this));
 							this.SunbedRequestDialog.SetCancelable(false);
 							this.SunbedRequestDialog.SetAnimationAndPlay("requested_service_accepted.json");

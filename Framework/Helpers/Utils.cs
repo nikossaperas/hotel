@@ -15,6 +15,7 @@ namespace Framework.Helpers
 	public static class Utils
 	{
 		public static string DateFormatString = "dd/MM/yyyy";
+		public static string[] SunbedNumbers = new string[] { "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z" }; 
 
 		public static string GetPlatformSelectorPath(string reservationId)
 		{
@@ -46,9 +47,13 @@ namespace Framework.Helpers
 		}
 
 		public static string GetSunbedNumber(int index)
-		{
-			string[] sunbedNumbers = new string[] { "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z" };
-			return sunbedNumbers[index];
+		{	
+			return SunbedNumbers[index];
+		}
+
+		public static int GetSunbexIndex(string sunbedNumber)
+		{	
+			return SunbedNumbers.ToList().IndexOf(sunbedNumber);
 		}
 
 		public static string GetMealMenuVersionUrl()
