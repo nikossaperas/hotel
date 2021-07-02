@@ -7,6 +7,7 @@ using Android.Views;
 using Android.Widget;
 using Com.Airbnb.Lottie;
 using Hotel.Droid.Helpers;
+using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.Droid.CustomViews
 {
@@ -37,6 +38,22 @@ namespace Hotel.Droid.CustomViews
 					loadingAnimation.Visibility = ViewStates.Visible;
 					loadingAnimation.PlayAnimation();
 				}
+			}
+		}
+
+		public void SetTextAlignCenter()
+		{
+			try
+			{
+				TextView messageText = (TextView)this.FindViewById(Android.Resource.Id.Message);
+				if (messageText != null)
+				{					   	
+					messageText.Gravity = GravityFlags.Center;
+				}
+			}
+			catch(Exception ex)
+			{
+				Crashes.TrackError(ex);
 			}
 		}
 

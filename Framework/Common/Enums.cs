@@ -208,10 +208,32 @@ namespace Framework.Common
 
 		public enum SunbedRequestTimeInterval
 		{
-			First,//9-11
-			Second,//12-14
-			Third,//16-18
-			Fourth//19-21
+			[DisplayText(Value = "9am-11am")]
+			[TimeIntervalMetaData(StartingTime = 9, EndingTime = 11)]
+			Zero,
+			[DisplayText(Value = "12am-14am")]
+			[TimeIntervalMetaData(StartingTime = 12, EndingTime = 14)]
+			One,
+			[DisplayText(Value = "16am-18am")]
+			[TimeIntervalMetaData(StartingTime = 16, EndingTime = 18)]
+			Two,
+			[DisplayText(Value = "19am-21am")]
+			[TimeIntervalMetaData(StartingTime = 19, EndingTime = 21)]
+			Three
+		}
+
+		public class TimeIntervalMetaData : EnumAttribute
+		{
+			public int StartingTime { get; set; }
+			public int EndingTime { get; set; }
+		}
+
+		public enum SunbedReservationStatus
+		{
+			ReservedFromCurrentRoom,
+			Reservable,
+			NotReservable,
+			Selected
 		}
 	}
 }

@@ -855,7 +855,7 @@ namespace Hotel.Droid.Activities
 					this.transferRequestDialog.SetCancelable(true);
 					this.transferRequestDialog.Show();
 				}
-				else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
+				else if (await ServicesProvider.Account.IsCurrentDateOutsideReservationDates())
 				{
 					this.transferRequestDialog?.Dismiss();
 					this.transferRequestDialog = new CustomAlertDialog(this, GetString(Resource.String.ExpiredReservation), cancelAnimation: true);

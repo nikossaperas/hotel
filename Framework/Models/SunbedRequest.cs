@@ -1,7 +1,7 @@
 ﻿using Framework.Common;
 using Framework.Interfaces;
 using Framework.Models.Attributes;
-using static Framework.Common.Enums;
+using Newtonsoft.Json;
 
 namespace Framework.Models
 {
@@ -9,7 +9,7 @@ namespace Framework.Models
 	public class SunbedRequest : BasicServiceRequest, IThreadSafeRequest, IAggregateRootEntity
 	{
 		public string SunbedNumber { get; set; }
-		public SunbedRequestTimeInterval SunbedRequestTimeInterval { get; set; }
+		public Enums.SunbedRequestTimeInterval TimeInterval { get; set; }
 		public string Day { get; set; }
 
 		public SunbedRequest()
@@ -30,6 +30,27 @@ namespace Framework.Models
 			this.UserIdentifier = model.UserIdentifier;
 		}
 
+		[JsonIgnore]
 		public string LockId => this.Day;
+
+		public SunbedRequest Clone()
+		{
+			return new SunbedRequest
+			{
+				ActionData = this.ActionData,
+				Day = this.Day,
+				Id = this.Id,
+				InstallationId = this.InstallationId,
+				Key = this.Key,
+				RequestTime = this.RequestTime,
+				ReservationCode = this.ReservationCode,
+				RoomNumber = this.RoomNumber,
+				Status = this.Status,
+				SunbedNumber = this.SunbedNumber,
+				TimeInterval = this.TimeInterval,
+				UserIdentifier = this.UserIdentifier
+			};
+		}		
 	}
+	
 }

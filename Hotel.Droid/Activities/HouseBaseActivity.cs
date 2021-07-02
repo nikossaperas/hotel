@@ -8,8 +8,6 @@ using Android.App;
 using Newtonsoft.Json;
 using Android.Widget;
 using System.Reactive.Linq;
-using System.Threading;
-using System.Reactive.Concurrency;
 using AndroidX.AppCompat.Widget;
 using AndroidX.RecyclerView.Widget;
 using Hotel.Droid.Helpers;
@@ -23,14 +21,12 @@ namespace Hotel.Droid.Activities
 {
 	public abstract class HouseBaseActivity : AbstractActivity
 	{
-		private RecyclerView carouselRecycler;
-		//TODO: Remove these Observables!!
-		private IDisposable generalDescriptionMoreClickObservable;
-		private IDisposable amenitiesDescriptionMoreClickObservable;
+		private RecyclerView carouselRecycler;	
 		private AppCompatImageView previousImageView;
 		private AppCompatImageView nextImageView;
 		private TextView generalDescriptionTextView;
-		private TextView generalDescriptionMoreTextView;
+		private TextView generalDescriptionMoreTextView;	
+		private TextView amenitiesMoreTextView;
 		internal House HouseModel;
 
 		public abstract int GetLayoutResourceId();
@@ -64,15 +60,15 @@ namespace Hotel.Droid.Activities
 		public void Init()
 		{
 			string hotelConfigurationModelJson = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
-			
-			if(string.IsNullOrEmpty(hotelConfigurationModelJson))
+
+			if (string.IsNullOrEmpty(hotelConfigurationModelJson))
 				Finish();
 
-			HotelConfiguration hotelConfiguration = JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationModelJson); 
+			HotelConfiguration hotelConfiguration = JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationModelJson);
 
-			HouseModel = hotelConfiguration.RoomTypesConfiguration.FirstOrDefault(house=>house.Name == GetPage().ToString());
+			HouseModel = hotelConfiguration.RoomTypesConfiguration.FirstOrDefault(house => house.Name == GetPage().ToString());
 
-			if(HouseModel==null)
+			if (HouseModel == null)
 				Finish();
 
 			if (HouseModel.Images == null)
@@ -102,7 +98,9 @@ namespace Hotel.Droid.Activities
 				this.generalDescriptionMoreTextView == null)
 				return;
 
-			this.carouselRecycler.SetLayoutManager(new CenterZoomLayoutManager(this,LinearLayoutManager.Horizontal, false));
+			if (this.carouselRecycler.GetLayoutManager() == null)
+				this.carouselRecycler.SetLayoutManager(new CenterZoomLayoutManager(this, LinearLayoutManager.Horizontal, false));
+
 			this.carouselRecycler.GetRecycledViewPool().SetMaxRecycledViews(Resource.Layout.holder_carousel, this.HouseModel.Images.Count);
 
 			this.carouselRecycler.SetAdapter(new CarouselAdapter(HouseModel.Images, new CarouselItemClickListener(carouselRecycler, this, JsonConvert.SerializeObject(this.HouseModel))));
@@ -123,34 +121,15 @@ namespace Hotel.Droid.Activities
 
 			this.carouselRecycler.GetLayoutManager().SmoothScrollToPosition(carouselRecycler, new RecyclerView.State(), 0);
 
-
 			this.previousImageView.SetOnClickListener(new CarouselPreviousNextClickListener(carouselRecycler));
 			this.nextImageView.SetOnClickListener(new CarouselPreviousNextClickListener(carouselRecycler));
 
 			//Set the General Description Text
 			if (generalDescriptionTextView != null)
-			{
 				generalDescriptionTextView.TextFormatted = DroidUtils.FromHtml(HouseModel.GeneralDescription);
-			}
 
 			if (generalDescriptionMoreTextView != null)
-			{
-				generalDescriptionMoreClickObservable?.Dispose();
-
-				generalDescriptionMoreClickObservable = Observable.FromEventPattern(
-						handler => generalDescriptionMoreTextView.Click += handler,
-						handler => generalDescriptionMoreTextView.Click -= handler)
-					.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-					.SelectMany(x => x.Take(1))
-					.SubscribeOn(TaskPoolScheduler.Default)
-					.ObserveOn(SynchronizationContext.Current)
-					.Subscribe(onNext: (obj) =>
-					{
-						Intent generalActivityIntent = new Intent(Application.Context, typeof(GeneralDescriptionActivity));
-						generalActivityIntent.PutExtra("houseModel", JsonConvert.SerializeObject(HouseModel));
-						this.StartActivity(generalActivityIntent);
-					});
-			}
+				generalDescriptionMoreTextView.Click += GeneralDescriptionMoreTextView_Click;
 
 			//Set the Amenities
 			IEnumerable<Section> amenitiesOnDisplay = HouseModel.Ammentities.Groups.SelectMany(g => g.Sections.Where(s => s.OnDisplay)).ToList();
@@ -195,25 +174,9 @@ namespace Hotel.Droid.Activities
 				amenitiesColumn2TextView.TextFormatted = DroidUtils.FromHtml(string.Join("<br/>", displayTexts.ToArray()));
 			}
 
-			TextView amenitiesMoreTextView = this.FindViewById<TextView>(Resource.Id.amentities_more_textview);
-			if (amenitiesMoreTextView != null)
-			{
-				amenitiesDescriptionMoreClickObservable?.Dispose();
-
-				amenitiesDescriptionMoreClickObservable = Observable.FromEventPattern(
-						handler => amenitiesMoreTextView.Click += handler,
-						handler => amenitiesMoreTextView.Click -= handler)
-					.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-					.SelectMany(x => x.Take(1))
-					.SubscribeOn(TaskPoolScheduler.Default)
-					.ObserveOn(SynchronizationContext.Current)
-					.Subscribe(onNext: (obj) =>
-					{
-						Intent generalActivityIntent = new Intent(Application.Context, typeof(RoomAmenitiesActivity));
-						generalActivityIntent.PutExtra("houseModel", JsonConvert.SerializeObject(this.HouseModel));
-						this.StartActivity(generalActivityIntent);
-					});
-			}
+			this.amenitiesMoreTextView = this.FindViewById<TextView>(Resource.Id.amentities_more_textview);
+			if (this.amenitiesMoreTextView != null)
+				this.amenitiesMoreTextView.Click += AmenitiesMoreTextView_Click;
 
 			//Set the Sleeping Arrangements
 			RecyclerView sleepingRecyclerView = this.FindViewById<RecyclerView>(Resource.Id.sleeping_arrangements_recyclerView);
@@ -224,10 +187,24 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
+		private void AmenitiesMoreTextView_Click(object sender, EventArgs e)
+		{
+			Intent generalActivityIntent = new Intent(Application.Context, typeof(RoomAmenitiesActivity));
+			generalActivityIntent.PutExtra("houseModel", JsonConvert.SerializeObject(this.HouseModel));
+			this.StartActivity(generalActivityIntent);
+		}
+
+		private void GeneralDescriptionMoreTextView_Click(object sender, EventArgs e)
+		{
+			Intent generalActivityIntent = new Intent(Application.Context, typeof(GeneralDescriptionActivity));
+			generalActivityIntent.PutExtra("houseModel", JsonConvert.SerializeObject(HouseModel));
+			this.StartActivity(generalActivityIntent);
+		}
+
 		public void DisposeSubscriptions()
 		{
-			this.generalDescriptionMoreClickObservable?.Dispose();
-			this.amenitiesDescriptionMoreClickObservable?.Dispose();
+			this.generalDescriptionMoreTextView.Click -= GeneralDescriptionMoreTextView_Click;
+			this.amenitiesMoreTextView.Click -= AmenitiesMoreTextView_Click;
 
 			this.carouselRecycler?.GetAdapter()?.Dispose();
 			this.carouselRecycler?.SetAdapter(null);
@@ -283,15 +260,15 @@ namespace Hotel.Droid.Activities
 					switch (v.Id)
 					{
 						case Resource.Id.carousel_imageView_next:
-						{
-							newPosition = currentPosition + 1;
-							break;
-						}
+							{
+								newPosition = currentPosition + 1;
+								break;
+							}
 						case Resource.Id.carousel_imageView_previous:
-						{
-							newPosition = currentPosition - 1;
-							break;
-						}
+							{
+								newPosition = currentPosition - 1;
+								break;
+							}
 					}
 
 					if (newPosition >= 0 && newPosition < recycler.GetAdapter().ItemCount)

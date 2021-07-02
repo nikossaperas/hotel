@@ -8,7 +8,6 @@ using Hotel.Droid.Adapters;
 using Hotel.Droid.CustomViews;
 using Hotel.Droid.Helpers;
 using Framework.Common;
-using System;
 
 namespace Hotel.Droid.Fragments
 {

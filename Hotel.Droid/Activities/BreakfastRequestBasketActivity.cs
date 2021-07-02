@@ -828,6 +828,9 @@ namespace Hotel.Droid.Activities
 
 		public void DisposeSubscriptions()
 		{
+			this.SubmitButtonRegulator?.Dispose();
+			this.SubmitButtonRegulator = null;
+
 			if (FirebaseBreakfastVersionChildEventListener != null)
 				FirebaseBreakfastVersionQuery?.RemoveEventListener(FirebaseBreakfastVersionChildEventListener);
 
@@ -844,6 +847,10 @@ namespace Hotel.Droid.Activities
 
 			this.MessageSnackBar?.Dismiss();
 			this.MessageSnackBar = null;
+
+			//TODO:This should be called right??
+			//this.BreakfastRequestDialog?.Dismiss();
+			//this.BreakfastRequestDialog = null;
 
 			//Destroy the adapter so that is forcely recreatd
 			(this.BreakfastItemsRecycler?.GetAdapter() as IHotelAdapter)?.Destroy();

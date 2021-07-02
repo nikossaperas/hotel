@@ -5,7 +5,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
-using Android;
 using Android.Content;
 using Android.OS;
 using Android.Runtime;
@@ -27,8 +26,6 @@ using Framework.Helpers;
 using Framework.Interfaces;
 using Framework.Models;
 using Hotel.Droid.Activities;
-using Android.Content.PM;
-using Google.Android.Material.Snackbar;
 using Object = Java.Lang.Object;
 
 namespace Hotel.Droid.Fragments
@@ -403,7 +400,10 @@ namespace Hotel.Droid.Fragments
 											}
 										}
 
-										property.SetValue(newModel, propertyValueTyped, null);
+										MethodInfo setMethod = property.GetSetMethod();
+										if (setMethod != null)
+											property.SetValue(newModel, propertyValueTyped, null);
+
 									}
 
 									newModel.Key = childSnapshot.Key;
