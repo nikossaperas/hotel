@@ -76,6 +76,17 @@ namespace Hotel.iOS
             InitFlow();
         }
 
+
+        public override void BindSubscriptions()
+        {
+
+        }
+
+        public override void DisposeSubscriptions()
+        {
+
+        }
+
         private void InitFlow()
         {
 
