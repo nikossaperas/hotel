@@ -43,7 +43,7 @@ namespace Hotel.Droid.ViewHolders
 		{
 			AppCompatImageView senderImageView = (AppCompatImageView)sender;
 
-			if (string.IsNullOrEmpty(senderImageView.Tag.ToString()))
+			if (string.IsNullOrEmpty(senderImageView.Tag?.ToString()))
 				return;
 
 			Enum.TryParse(senderImageView.Tag.ToString(), out Enums.SunbedReservationStatus sunbedStatus);
@@ -80,7 +80,7 @@ namespace Hotel.Droid.ViewHolders
 		{
 			AppCompatImageView senderImageView = (AppCompatImageView)sender;
 
-			if (string.IsNullOrEmpty(senderImageView.Tag.ToString()))
+			if (string.IsNullOrEmpty(senderImageView.Tag?.ToString()))
 				return;
 
 			Enum.TryParse(senderImageView.Tag.ToString(), out Enums.SunbedReservationStatus sunbedStatus);
