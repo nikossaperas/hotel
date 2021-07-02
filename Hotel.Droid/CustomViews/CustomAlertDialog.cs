@@ -46,8 +46,10 @@ namespace Hotel.Droid.CustomViews
 			try
 			{
 				TextView messageText = (TextView)this.FindViewById(Android.Resource.Id.Message);
-				if(messageText!=null)
+				if (messageText != null)
+				{					   	
 					messageText.Gravity = GravityFlags.Center;
+				}
 			}
 			catch(Exception ex)
 			{

@@ -128,7 +128,7 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewTitle.Text = "Sunbed Request";
 						itemHolder.TextViewStatus.Text = "Status: " + sunbedRequest.Status.GetDisplayText();
 						itemHolder.TextViewRequestedOn.Text = "Requested on: " + DroidUtils.GetDateFromUnixTimeMilliseconds(sunbedRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
-						itemHolder.TextViewData.Text = sunbedRequest.ActionData;
+						itemHolder.TextViewData.Text = $"Sunbed Number:{sunbedRequest.SunbedNumber} for {sunbedRequest.TimeInterval.GetDisplayText()}";
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
 						itemHolder.TextViewTotal.Text = string.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.sunbedrequest);

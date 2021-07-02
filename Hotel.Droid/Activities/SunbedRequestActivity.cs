@@ -668,11 +668,11 @@ namespace Hotel.Droid.Activities
 							this.SunbedRequestsSubmitProgressBar.Visibility = ViewStates.Gone;
 
 							this.SunbedRequestDialog = new CustomAlertDialog(this, sunbedRequests.Select(sr => sr.SunbedNumber).Distinct().Count() > 1 ? $"You reserved sunbeds {string.Join(',', sunbedRequests.Select(sr => sr.SunbedNumber).Distinct())}." : $"You reserved sunbed {sunbedRequests.Select(sr => sr.SunbedNumber).FirstOrDefault()}.", cancelAnimation: false);
-							this.SunbedRequestDialog.SetTextAlignCenter();
 							this.SunbedRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), new SunbedRequestAlertDialogListener(this));
 							this.SunbedRequestDialog.SetCancelable(false);
 							this.SunbedRequestDialog.SetAnimationAndPlay("requested_service_accepted.json");
 							this.SunbedRequestDialog.Show();
+							this.SunbedRequestDialog.SetTextAlignCenter();
 						});
 					}
 					else
@@ -691,13 +691,17 @@ namespace Hotel.Droid.Activities
 				{
 					Crashes.TrackError(ex);
 				}
-
-				this.SubmitSunbedRequestClickRegulator.Reset(nameof(SubmitSunbedRequest));
+				finally
+				{
+					this.SubmitSunbedRequestClickRegulator.Reset(nameof(SubmitSunbedRequest));
+				}
 			});
 		}
 
 		public void HandleBreakfastRequestDialogSelection()
 		{
+			ServicesProvider.SunbedRequestBasket.ClearBasket();
+			this.SubmitSunbedRequestClickRegulator.Reset(nameof(SunbedRequestActivity));
 			this.dialog?.Dismiss();
 			this.dialog = null;
 		}

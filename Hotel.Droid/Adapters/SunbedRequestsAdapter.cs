@@ -24,11 +24,11 @@ namespace Hotel.Droid.Adapters
 	{
 		private List<SunbedRequest> ExistingSunbedRequests;
 		private SunbedsConfiguration SunbedsConfiguration;
-		
+
 		public SunbedRequestsAdapter(List<SunbedRequest> existingSunbedRequests)
 		{
 			this.ExistingSunbedRequests = existingSunbedRequests;
-			
+
 			string hotelConfigurationModelJson = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
 
 			if (string.IsNullOrEmpty(hotelConfigurationModelJson))
@@ -50,7 +50,7 @@ namespace Hotel.Droid.Adapters
 
 		public void SetModel(List<SunbedRequest> existingSunbedRequests)
 		{
-		   this.ExistingSunbedRequests = existingSunbedRequests;			
+			this.ExistingSunbedRequests = existingSunbedRequests;
 		}
 
 		public override int ItemCount
@@ -112,8 +112,18 @@ namespace Hotel.Droid.Adapters
 					}
 					else
 					{
-						sunbedRequestReservableItemViewHolder.ImageViewZero.Tag = Enums.SunbedReservationStatus.Reservable.ToString();
-						sunbedRequestReservableItemViewHolder.ImageViewZero.SetImageResource(Resource.Drawable.reserve); //sunbedNotReserved
+						//Check If it is already present on basket 
+						var existsInBasket = ServicesProvider.SunbedRequestBasket.GetSunbedRequests().FirstOrDefault(r => r.SunbedNumber == sunbedNumber && r.TimeInterval == Enums.SunbedRequestTimeInterval.Zero);
+						if (existsInBasket != null)
+						{
+							sunbedRequestReservableItemViewHolder.ImageViewZero.Tag = Enums.SunbedReservationStatus.Selected.ToString();
+							sunbedRequestReservableItemViewHolder.ImageViewZero.SetImageResource(Resource.Drawable.selected); //sunbedSelected
+						}
+						else
+						{
+							sunbedRequestReservableItemViewHolder.ImageViewZero.Tag = Enums.SunbedReservationStatus.Reservable.ToString();
+							sunbedRequestReservableItemViewHolder.ImageViewZero.SetImageResource(Resource.Drawable.reserve); //sunbedNotReserved
+						}
 					}
 				}
 
@@ -146,8 +156,18 @@ namespace Hotel.Droid.Adapters
 					}
 					else
 					{
-						sunbedRequestReservableItemViewHolder.ImageViewOne.Tag = Enums.SunbedReservationStatus.Reservable.ToString();
-						sunbedRequestReservableItemViewHolder.ImageViewOne.SetImageResource(Resource.Drawable.reserve); //sunbedNotReserved
+						//Check If it is already present on basket 
+						var existsInBasket = ServicesProvider.SunbedRequestBasket.GetSunbedRequests().FirstOrDefault(r => r.SunbedNumber == sunbedNumber && r.TimeInterval == Enums.SunbedRequestTimeInterval.One);
+						if (existsInBasket != null)
+						{
+							sunbedRequestReservableItemViewHolder.ImageViewOne.Tag = Enums.SunbedReservationStatus.Selected.ToString();
+							sunbedRequestReservableItemViewHolder.ImageViewOne.SetImageResource(Resource.Drawable.selected); //sunbedSelected
+						}
+						else
+						{
+							sunbedRequestReservableItemViewHolder.ImageViewOne.Tag = Enums.SunbedReservationStatus.Reservable.ToString();
+							sunbedRequestReservableItemViewHolder.ImageViewOne.SetImageResource(Resource.Drawable.reserve); //sunbedNotReserved
+						}
 					}
 				}
 
@@ -181,8 +201,18 @@ namespace Hotel.Droid.Adapters
 					}
 					else
 					{
-						sunbedRequestReservableItemViewHolder.ImageViewTwo.Tag = Enums.SunbedReservationStatus.Reservable.ToString();
-						sunbedRequestReservableItemViewHolder.ImageViewTwo.SetImageResource(Resource.Drawable.reserve); //sunbedNotReserved
+						//Check If it is already present on basket 
+						var existsInBasket = ServicesProvider.SunbedRequestBasket.GetSunbedRequests().FirstOrDefault(r => r.SunbedNumber == sunbedNumber && r.TimeInterval == Enums.SunbedRequestTimeInterval.Two);
+						if (existsInBasket != null)
+						{
+							sunbedRequestReservableItemViewHolder.ImageViewTwo.Tag = Enums.SunbedReservationStatus.Selected.ToString();
+							sunbedRequestReservableItemViewHolder.ImageViewTwo.SetImageResource(Resource.Drawable.selected); //sunbedSelected
+						}
+						else
+						{
+							sunbedRequestReservableItemViewHolder.ImageViewTwo.Tag = Enums.SunbedReservationStatus.Reservable.ToString();
+							sunbedRequestReservableItemViewHolder.ImageViewTwo.SetImageResource(Resource.Drawable.reserve); //sunbedNotReserved
+						}
 					}
 				}
 
@@ -214,8 +244,18 @@ namespace Hotel.Droid.Adapters
 					}
 					else
 					{
-						sunbedRequestReservableItemViewHolder.ImageViewThree.Tag = Enums.SunbedReservationStatus.Reservable.ToString();
-						sunbedRequestReservableItemViewHolder.ImageViewThree.SetImageResource(Resource.Drawable.reserve); //sunbedNotReserved
+						//Check If it is already present on basket 
+						var existsInBasket = ServicesProvider.SunbedRequestBasket.GetSunbedRequests().FirstOrDefault(r => r.SunbedNumber == sunbedNumber && r.TimeInterval == Enums.SunbedRequestTimeInterval.Three);
+						if (existsInBasket != null)
+						{
+							sunbedRequestReservableItemViewHolder.ImageViewThree.Tag = Enums.SunbedReservationStatus.Selected.ToString();
+							sunbedRequestReservableItemViewHolder.ImageViewThree.SetImageResource(Resource.Drawable.selected); //sunbedSelected
+						}
+						else
+						{
+							sunbedRequestReservableItemViewHolder.ImageViewThree.Tag = Enums.SunbedReservationStatus.Reservable.ToString();
+							sunbedRequestReservableItemViewHolder.ImageViewThree.SetImageResource(Resource.Drawable.reserve); //sunbedNotReserved
+						}
 					}
 				}
 
