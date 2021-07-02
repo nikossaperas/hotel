@@ -31,7 +31,7 @@
         android:textAlignment="center"
         android:gravity="center"
         android:textSize="14sp"
-        android:text="Non Reservable"
+        android:text="No Reservation Required"
         android:fontFamily="@font/laila"
         android:lines="1"
         android:singleLine="true"/>

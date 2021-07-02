@@ -3,12 +3,12 @@ using Android.Content;
 using Android.OS;
 using Android.Views;
 using Android.App;
-using AndroidX.AppCompat.Widget;
 using AndroidX.CardView.Widget;
 using Hotel.Droid.Activities;
 using Framework.Common;
 using Hotel.Droid.Services;
 using Framework.Helpers;
+using AndroidX.ConstraintLayout.Widget;
 
 namespace Hotel.Droid.Fragments
 {
@@ -16,21 +16,21 @@ namespace Hotel.Droid.Fragments
 	{
 		//Room Services
 		private CardView RoomServicesCardView;
-		private AppCompatImageView doNotDisturbImageView;
-		private AppCompatImageView breakfastInBedImageView;
-		private AppCompatImageView wineImageView;
-		private AppCompatImageView acOnDemandImageView;
-		private AppCompatImageView amenitiesImageView;
-		private AppCompatImageView mealRequestImageView;
+		private ConstraintLayout doNotDisturbRequestConstaintLayout;
+		private ConstraintLayout breakfastRequesteConstaintLayout;
+		private ConstraintLayout wineRequesteConstaintLayout;
+		private ConstraintLayout acOnDemandRequestConstraintLayout;
+		private ConstraintLayout mealRequestConstraintLayout;
+		private ConstraintLayout amenitiesRequestConstraintLayout;		
 
 		//Hotel Services
 		private CardView HotelServicesCardView;
-		private AppCompatImageView sunbedImageView;
-		private AppCompatImageView hotelShopImageView;
-		private AppCompatImageView earlyCheckInImageView;
-		private AppCompatImageView lateCheckOutImageView;
-		private AppCompatImageView baggageImageView;
-		private AppCompatImageView transferRequestImageView;
+		private ConstraintLayout sunbedRequestConstraintLayout;
+		private ConstraintLayout hotelShopRequestConstraintLayout;
+		private ConstraintLayout earlyCheckRequestInConstraintLayout;
+		private ConstraintLayout lateCheckOutRequestConstraintLayout;
+		private ConstraintLayout baggageRequestConstraintLayout;
+		private ConstraintLayout transferRequestConstraintLayout;
 
 		private ClickRegulator serviceClickRegulator;
 
@@ -53,29 +53,29 @@ namespace Hotel.Droid.Fragments
 		public void Init()
 		{
 			//Room Services
-			this.doNotDisturbImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_room_services_do_not_disturb_request_ImageView);
-			this.mealRequestImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_room_services_meal_request_ImageView);
-			this.breakfastInBedImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_room_services_breakfast_in_bed_request_ImageView);
-			this.wineImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_room_services_wine_request_ImageView);
-			this.acOnDemandImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_room_services_ac_on_demand_request_ImageView);
-			this.amenitiesImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_room_services_amenities_request_ImageView);
+			this.doNotDisturbRequestConstaintLayout = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_room_services_do_not_disturb_request_constraint_layout);
+			this.breakfastRequesteConstaintLayout = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_room_services_breakfast_request_constraint_layout);
+			this.wineRequesteConstaintLayout = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_room_services_wine_request_constraint_layout);
+			this.acOnDemandRequestConstraintLayout = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_room_services_ac_on_demand_request_constraint_layout);
+			this.mealRequestConstraintLayout = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_room_services_meal_request_constraint_layout);			
+			this.amenitiesRequestConstraintLayout = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_room_services_amenities_request_constraint_layout);
 
 			//Hotel Services
-			this.sunbedImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_hotel_services_sunbed_request_ImageView);
-			this.hotelShopImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_hotel_services_hotel_shop_request_ImageView);
-			this.earlyCheckInImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_hotel_services_early_check_in_requestImageView);
-			this.lateCheckOutImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_hotel_services_late_check_out_request_ImageView);
-			this.baggageImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_hotel_services_baggage_request_ImageView);
-			this.transferRequestImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.fragment_hotel_services_transfer_request_ImageView);
+			this.sunbedRequestConstraintLayout = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_room_services_sunbed_request_constraint_layout);
+			this.hotelShopRequestConstraintLayout = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_room_services_hotel_shop_request_constraint_layout);			
+			this.earlyCheckRequestInConstraintLayout = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_room_services_early_check_in_request_constraint_layout);
+			this.lateCheckOutRequestConstraintLayout = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_room_services_hotel_late_check_out_request_constraint_layout);
+			this.baggageRequestConstraintLayout = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_room_services_baggage_request_constraint_layout);
+			this.transferRequestConstraintLayout = this.View.FindViewById<ConstraintLayout>(Resource.Id.fragment_room_services_hotel_transfer_request_constraint_layout);
 
-			if (this.doNotDisturbImageView == null || this.mealRequestImageView == null ||
-				this.breakfastInBedImageView == null ||
-				this.wineImageView == null || this.acOnDemandImageView == null || this.amenitiesImageView == null)
+			if (this.doNotDisturbRequestConstaintLayout == null || this.mealRequestConstraintLayout == null ||
+				this.breakfastRequesteConstaintLayout == null ||
+				this.wineRequesteConstaintLayout == null || this.acOnDemandRequestConstraintLayout == null || this.amenitiesRequestConstraintLayout == null)
 				return;
 
-			if (this.sunbedImageView == null || this.hotelShopImageView == null ||
-				this.earlyCheckInImageView == null || this.lateCheckOutImageView == null ||
-				this.baggageImageView == null || this.transferRequestImageView == null)
+			if (this.sunbedRequestConstraintLayout == null || this.hotelShopRequestConstraintLayout == null ||
+				this.earlyCheckRequestInConstraintLayout == null || this.lateCheckOutRequestConstraintLayout == null ||
+				this.baggageRequestConstraintLayout == null || this.transferRequestConstraintLayout == null)
 				return;
 
 			BindSubscriptions();
@@ -86,23 +86,23 @@ namespace Hotel.Droid.Fragments
 			this.serviceClickRegulator = new ClickRegulator();
 
 			//Room Services
-			doNotDisturbImageView.Click += DoNotDisturbImageView_Click;
-			breakfastInBedImageView.Click += BreakfastInBedImageView_Click;
-			wineImageView.Click += WineImageView_Click;
-			acOnDemandImageView.Click += AcOnDemandImageView_Click;
-			amenitiesImageView.Click += AmenitiesImageView_Click;
-			mealRequestImageView.Click += MealRequestImageView_Click;
+			doNotDisturbRequestConstaintLayout.Click += DoNotDisturbRequest_Click;
+			breakfastRequesteConstaintLayout.Click += BreakfastInBedRequest_Click;
+			wineRequesteConstaintLayout.Click += WineRequest_Click;
+			acOnDemandRequestConstraintLayout.Click += AcOnDemandRequest_Click;
+			amenitiesRequestConstraintLayout.Click += AmenitiesRequest_Click;
+			mealRequestConstraintLayout.Click += MealRequest_Click;
 
 			//Hotel Services
-			sunbedImageView.Click += SunbedImageView_Click;
-			hotelShopImageView.Click += HotelShopImageView_Click;
-			earlyCheckInImageView.Click += EarlyCheckInImageView_Click;
-			lateCheckOutImageView.Click += LateCheckOutImageView_Click;
-			baggageImageView.Click += BaggageImageView_Click;
-			transferRequestImageView.Click += TransferRequestImageView_Click;
+			sunbedRequestConstraintLayout.Click += SunbedRequest_Click;
+			hotelShopRequestConstraintLayout.Click += HotelShopRequest_Click;
+			earlyCheckRequestInConstraintLayout.Click += EarlyCheckInRequest_Click;
+			lateCheckOutRequestConstraintLayout.Click += LateCheckOutRequest_Click;
+			baggageRequestConstraintLayout.Click += BaggageRequest_Click;
+			transferRequestConstraintLayout.Click += TransferRequest_Click;
 		}
 
-		private void DoNotDisturbImageView_Click(object sender, EventArgs e)
+		private void DoNotDisturbRequest_Click(object sender, EventArgs e)
 		{
 			if (this.serviceClickRegulator.GetAndSet(nameof(ServicesFragment), preventOtherClicks: true))
 				return;
@@ -111,7 +111,7 @@ namespace Hotel.Droid.Fragments
 			this.StartActivity(doNotDisturbActivityIntent);
 		}
 
-		private void BreakfastInBedImageView_Click(object sender, EventArgs e)
+		private void BreakfastInBedRequest_Click(object sender, EventArgs e)
 		{
 			if (this.serviceClickRegulator.GetAndSet(nameof(ServicesFragment), preventOtherClicks: true))
 				return;
@@ -121,7 +121,7 @@ namespace Hotel.Droid.Fragments
 			this.StartActivity(breakfastRequestActivityIntent);
 		}
 
-		private void WineImageView_Click(object sender, EventArgs e)
+		private void WineRequest_Click(object sender, EventArgs e)
 		{
 			if (this.serviceClickRegulator.GetAndSet(nameof(ServicesFragment), preventOtherClicks: true))
 				return;
@@ -130,7 +130,7 @@ namespace Hotel.Droid.Fragments
 			this.StartActivity(breakfastInBedActivityIntent);
 		}
 
-		private void AcOnDemandImageView_Click(object sender, EventArgs e)
+		private void AcOnDemandRequest_Click(object sender, EventArgs e)
 		{
 			if (this.serviceClickRegulator.GetAndSet(nameof(ServicesFragment), preventOtherClicks: true))
 				return;
@@ -139,7 +139,7 @@ namespace Hotel.Droid.Fragments
 			this.StartActivity(breakfastInBedActivityIntent);
 		}
 
-		private void AmenitiesImageView_Click(object sender, EventArgs e)
+		private void AmenitiesRequest_Click(object sender, EventArgs e)
 		{
 			if (this.serviceClickRegulator.GetAndSet(nameof(ServicesFragment), preventOtherClicks: true))
 				return;
@@ -148,7 +148,7 @@ namespace Hotel.Droid.Fragments
 			this.StartActivity(amenitiesActivityIntent);
 		}
 
-		private void MealRequestImageView_Click(object sender, EventArgs e)
+		private void MealRequest_Click(object sender, EventArgs e)
 		{
 			if (this.serviceClickRegulator.GetAndSet(nameof(ServicesFragment), preventOtherClicks: true))
 				return;
@@ -158,7 +158,7 @@ namespace Hotel.Droid.Fragments
 			this.StartActivity(mealRequestActivityIntent);
 		}
 
-		private void SunbedImageView_Click(object sender, EventArgs e)
+		private void SunbedRequest_Click(object sender, EventArgs e)
 		{
 			if (this.serviceClickRegulator.GetAndSet(nameof(ServicesFragment), preventOtherClicks: true))
 				return;
@@ -168,7 +168,7 @@ namespace Hotel.Droid.Fragments
 			this.StartActivity(breakfastInBedActivityIntent);
 		}
 
-		private void HotelShopImageView_Click(object sender, EventArgs e)
+		private void HotelShopRequest_Click(object sender, EventArgs e)
 		{
 			if (this.serviceClickRegulator.GetAndSet(nameof(ServicesFragment), preventOtherClicks: true))
 				return;
@@ -177,7 +177,7 @@ namespace Hotel.Droid.Fragments
 			this.StartActivity(breakfastInBedActivityIntent);
 		}
 
-		private void EarlyCheckInImageView_Click(object sender, EventArgs e)
+		private void EarlyCheckInRequest_Click(object sender, EventArgs e)
 		{
 			if (this.serviceClickRegulator.GetAndSet(nameof(ServicesFragment), preventOtherClicks: true))
 				return;
@@ -187,7 +187,7 @@ namespace Hotel.Droid.Fragments
 			this.StartActivity(earlyCheckInActivityIntent);
 		}
 
-		private void LateCheckOutImageView_Click(object sender, EventArgs e)
+		private void LateCheckOutRequest_Click(object sender, EventArgs e)
 		{
 			if (this.serviceClickRegulator.GetAndSet(nameof(ServicesFragment), preventOtherClicks: true))
 				return;
@@ -197,7 +197,7 @@ namespace Hotel.Droid.Fragments
 			this.StartActivity(lateCehckOutActivityIntent);
 		}
 
-		private void BaggageImageView_Click(object sender, EventArgs e)
+		private void BaggageRequest_Click(object sender, EventArgs e)
 		{
 			if (this.serviceClickRegulator.GetAndSet(nameof(ServicesFragment), preventOtherClicks: true))
 				return;
@@ -206,7 +206,7 @@ namespace Hotel.Droid.Fragments
 			this.StartActivity(baggageActivityIntent);
 		}
 
-		private void TransferRequestImageView_Click(object sender, EventArgs e)
+		private void TransferRequest_Click(object sender, EventArgs e)
 		{
 			if (this.serviceClickRegulator.GetAndSet(nameof(ServicesFragment), preventOtherClicks: true))
 				return;
@@ -233,20 +233,20 @@ namespace Hotel.Droid.Fragments
 			this.serviceClickRegulator = null;
 
 			//Room Services
-			doNotDisturbImageView.Click -= DoNotDisturbImageView_Click;
-			breakfastInBedImageView.Click -= BreakfastInBedImageView_Click;
-			wineImageView.Click -= WineImageView_Click;
-			acOnDemandImageView.Click -= AcOnDemandImageView_Click;
-			amenitiesImageView.Click -= AmenitiesImageView_Click;
-			mealRequestImageView.Click -= MealRequestImageView_Click;
+			doNotDisturbRequestConstaintLayout.Click -= DoNotDisturbRequest_Click;
+			breakfastRequesteConstaintLayout.Click -= BreakfastInBedRequest_Click;
+			wineRequesteConstaintLayout.Click -= WineRequest_Click;
+			acOnDemandRequestConstraintLayout.Click -= AcOnDemandRequest_Click;
+			amenitiesRequestConstraintLayout.Click -= AmenitiesRequest_Click;
+			mealRequestConstraintLayout.Click -= MealRequest_Click;
 
 			//Hotel Services			
-			sunbedImageView.Click -= SunbedImageView_Click;
-			hotelShopImageView.Click -= HotelShopImageView_Click;
-			earlyCheckInImageView.Click -= EarlyCheckInImageView_Click;
-			lateCheckOutImageView.Click -= LateCheckOutImageView_Click;
-			baggageImageView.Click -= BaggageImageView_Click;
-			transferRequestImageView.Click -= TransferRequestImageView_Click;
+			sunbedRequestConstraintLayout.Click -= SunbedRequest_Click;
+			hotelShopRequestConstraintLayout.Click -= HotelShopRequest_Click;
+			earlyCheckRequestInConstraintLayout.Click -= EarlyCheckInRequest_Click;
+			lateCheckOutRequestConstraintLayout.Click -= LateCheckOutRequest_Click;
+			baggageRequestConstraintLayout.Click -= BaggageRequest_Click;
+			transferRequestConstraintLayout.Click -= TransferRequest_Click;
 		}
 	}
 }
