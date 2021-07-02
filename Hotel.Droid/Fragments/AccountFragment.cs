@@ -3,12 +3,8 @@ using System.Collections.Generic;
 using Android.OS;
 using Android.Views;
 using Android.Widget;
-using System.Reactive.Concurrency;
-using System.Reactive.Linq;
-using System.Threading;
 using AndroidX.Fragment.App;
 using AndroidX.ViewPager.Widget;
-using Framework.Common;
 using Hotel.Droid.Adapters;
 using Hotel.Droid.CustomViews;
 using Hotel.Droid.Helpers;
@@ -17,9 +13,6 @@ namespace Hotel.Droid.Fragments
 {
 	public class AccountFragment : AbstractFragment
 	{
-		//TODO: Remove this Observables!!
-		private IDisposable verifyReservationClickObservable;
-		private IDisposable requestedServicesClickObservable;
 		private Button verifyReservationButton;
 		private Button requestedServicesButton;
 		private ParallaxViewPager viewPager;
@@ -39,41 +32,9 @@ namespace Hotel.Droid.Fragments
 			if (this.verifyReservationButton == null || this.requestedServicesButton == null || this.viewPager == null)
 				return;
 
-			verifyReservationClickObservable?.Dispose();
-			verifyReservationClickObservable = Observable.FromEventPattern(
-					handler => verifyReservationButton.Click += handler,
-					handler => verifyReservationButton.Click -= handler)
-				.Window(() =>
-					Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext:
-					(obj) =>
-					{
-						this.verifyReservationButton.Selected = true;
-						this.requestedServicesButton.Selected = false;
-						SelectPageButtonClick();
-					});
+			verifyReservationButton.Click += VerifyReservationButton_Click;
 
-
-			requestedServicesClickObservable?.Dispose();
-			requestedServicesClickObservable = Observable.FromEventPattern(
-					handler => requestedServicesButton.Click += handler,
-					handler => requestedServicesButton.Click -= handler)
-				.Window(() =>
-					Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext:
-					(obj) =>
-					{
-						this.verifyReservationButton.Selected = false;
-						this.requestedServicesButton.Selected = true;
-						SelectPageButtonClick();
-					});
-
+			requestedServicesButton.Click += RequestedServicesButton_Click;
 
 			bool isRequestedServicesSelected = this.Activity.Intent?.GetBooleanExtra("accountIsRequestedServicesSelected", false) ?? false;
 
@@ -81,13 +42,11 @@ namespace Hotel.Droid.Fragments
 			{
 				this.requestedServicesButton.Selected = true;
 				this.verifyReservationButton.Selected = false;
-
 			}
 			else
 			{
 				this.requestedServicesButton.Selected = false;
 				this.verifyReservationButton.Selected = true;
-
 			}
 
 			if (this.viewPager.Adapter == null)
@@ -105,15 +64,28 @@ namespace Hotel.Droid.Fragments
 			}
 		}
 
+		private void RequestedServicesButton_Click(object sender, EventArgs e)
+		{
+			this.verifyReservationButton.Selected = false;
+			this.requestedServicesButton.Selected = true;
+			SelectPageButtonClick();
+		}
+
+		private void VerifyReservationButton_Click(object sender, EventArgs e)
+		{
+			this.verifyReservationButton.Selected = true;
+			this.requestedServicesButton.Selected = false;
+			SelectPageButtonClick();
+		}
+
 		public void DisposeSubscriptions()
 		{
 			if (this.ChildFragmentManager.BackStackEntryCount > 0)
 				this.ChildFragmentManager.PopBackStack();
 
-			verifyReservationClickObservable?.Dispose();
-			requestedServicesClickObservable?.Dispose();
+			verifyReservationButton.Click -= VerifyReservationButton_Click;
+			requestedServicesButton.Click -= RequestedServicesButton_Click;
 		}
-
 
 		private void SelectPageButtonClick()
 		{
@@ -132,7 +104,7 @@ namespace Hotel.Droid.Fragments
 		public void RefreshRequestedServices()
 		{
 			//Get the Requested Services Fragment and update!
-			if((this.viewPager.Adapter as CustomPagerAdapter)?.GetRegisteredFragment((int)AccountPages.RequestedServices) is RequestedServicesFragment requestedServicesFragment)
+			if ((this.viewPager.Adapter as CustomPagerAdapter)?.GetRegisteredFragment((int)AccountPages.RequestedServices) is RequestedServicesFragment requestedServicesFragment)
 				requestedServicesFragment.InitFlow();
 		}
 

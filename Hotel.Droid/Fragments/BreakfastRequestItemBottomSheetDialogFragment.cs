@@ -5,9 +5,7 @@ using AndroidX.AppCompat.Widget;
 using Google.Android.Material.BottomSheet;
 using System;
 using System.Linq;
-using System.Reactive.Concurrency;
 using System.Reactive.Linq;
-using System.Threading;
 using Framework.Common;
 using Hotel.Droid.Services;
 using System.Threading.Tasks;
@@ -28,10 +26,6 @@ namespace Hotel.Droid.Fragments
 		private TextView ItemCountTextView { get; set; }
 		private TextView ItemTitleTextView { get; set; }
 		private Button AddToBasketButton { get; set; }
-		private IDisposable CloseClickObservable { get; set; }
-		private IDisposable AddClickObservable { get; set; }
-		private IDisposable RemoveClickObservable { get; set; }
-		private IDisposable AddtoBasketClickObservable { get; set; }
 
 		private string ItemId { get; set; }
 
@@ -107,97 +101,71 @@ namespace Hotel.Droid.Fragments
 		private void BindSubscriptions()
 		{
 			//Close Button
-			this.CloseClickObservable?.Dispose();
-			this.CloseClickObservable = Observable.FromEventPattern(
-					handler => this.CloseButton.Click += handler,
-					handler => this.CloseButton.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					this.Dismiss();
-				});
-
-			//Add Button
-			this.AddClickObservable?.Dispose();
-			this.AddClickObservable = Observable.FromEventPattern(
-					handler => this.AddImageView.Click += handler,
-					handler => this.AddImageView.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsNormalDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					int currentCount = int.Parse(this.ItemCountTextView.Text);
-					this.AddToBasketButton.Text = this.GetString(Resource.String.AddToMyBreakfast);
-					this.ItemCountTextView.Text = (++currentCount).ToString();
-				});
-
+			this.CloseButton.Click += CloseButton_Click;
+			//Add Button			
+			this.AddImageView.Click += AddImageView_Click;
 			//Remove Button
-			this.RemoveClickObservable?.Dispose();
-			this.RemoveClickObservable = Observable.FromEventPattern(
-					handler => this.RemoveImageView.Click += handler,
-					handler => this.RemoveImageView.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsNormalDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					int currentCount = int.Parse(this.ItemCountTextView.Text);
-					int newCount = currentCount - 1;
-					if (newCount < 0)
-					{ }
-					else if (newCount == 0)
-					{
-						this.ItemCountTextView.Text = newCount.ToString();
-						this.AddToBasketButton.Text = this.GetString(Resource.String.RemoveFromMyBreakfast);
-					}
-					else
-					{
-						this.ItemCountTextView.Text = (--currentCount).ToString();
-					}
-				});
-
+			this.RemoveImageView.Click += RemoveImageView_Click;
 			//Add to Bsasket Button
-			this.AddtoBasketClickObservable?.Dispose();
-			this.AddtoBasketClickObservable = Observable.FromEventPattern(
-					handler => this.AddToBasketButton.Click += handler,
-					handler => this.AddToBasketButton.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					int newItemQuantity = int.Parse(this.ItemCountTextView.Text);
+			this.AddToBasketButton.Click += AddToBasketButton_Click;
+		}
 
-					if (newItemQuantity == 0)
-					{
-						ServicesProvider.BreakfastRequestBasket.RemoveItemFromBasket(this.ItemId);
-					}
-					else
-					{
-						BreakfastMenuItemFlatModel item = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == this.ItemId)?.GetCopy();
-						item.Quantity = newItemQuantity;
-						ServicesProvider.BreakfastRequestBasket.SetItemToBasket(item);
-					}
+		private void AddToBasketButton_Click(object sender, EventArgs e)
+		{
+			int newItemQuantity = int.Parse(this.ItemCountTextView.Text);
 
-					this.Dismiss();
-				});
+			if (newItemQuantity == 0)
+			{
+				ServicesProvider.BreakfastRequestBasket.RemoveItemFromBasket(this.ItemId);
+			}
+			else
+			{
+				BreakfastMenuItemFlatModel item = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == this.ItemId)?.GetCopy();
+				item.Quantity = newItemQuantity;
+				ServicesProvider.BreakfastRequestBasket.SetItemToBasket(item);
+			}
+
+			this.Dismiss();
+		}
+
+		private void RemoveImageView_Click(object sender, EventArgs e)
+		{
+			int currentCount = int.Parse(this.ItemCountTextView.Text);
+			int newCount = currentCount - 1;
+			if (newCount < 0)
+			{ }
+			else if (newCount == 0)
+			{
+				this.ItemCountTextView.Text = newCount.ToString();
+				this.AddToBasketButton.Text = this.GetString(Resource.String.RemoveFromMyBreakfast);
+			}
+			else
+			{
+				this.ItemCountTextView.Text = (--currentCount).ToString();
+			}
+		}
+
+		private void AddImageView_Click(object sender, EventArgs e)
+		{
+			int currentCount = int.Parse(this.ItemCountTextView.Text);
+			this.AddToBasketButton.Text = this.GetString(Resource.String.AddToMyBreakfast);
+			this.ItemCountTextView.Text = (++currentCount).ToString();
+		}
+
+		private void CloseButton_Click(object sender, EventArgs e)
+		{
+			this.Dismiss();
 		}
 
 		private void DisposeSubscriptions()
 		{
 			ImageService.Instance.CancelWorkForView(this.ItemImageView);
 			this.ItemImageView.SetImageDrawable(null);
-			this.CloseClickObservable?.Dispose();
-			this.AddClickObservable?.Dispose();
-			this.RemoveClickObservable?.Dispose();
-			this.AddtoBasketClickObservable?.Dispose();
+
+			this.CloseButton.Click -= CloseButton_Click;
+			this.AddImageView.Click -= AddImageView_Click;
+			this.RemoveImageView.Click -= RemoveImageView_Click;
+			this.AddToBasketButton.Click -= AddToBasketButton_Click;
 		}
 
 		public override void OnResume()
