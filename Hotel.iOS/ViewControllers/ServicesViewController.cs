@@ -88,6 +88,7 @@ namespace Hotel.iOS
             this.LateCheckOutUIButton.TouchUpInside += LateCheckOutUIButton_TouchUpInside;
             this.BreakfastInBedUIButton.TouchUpInside += BreakfastInBedUIButton_TouchUpInside;
             this.BaggageRequestUIButton.TouchUpInside += BaggageRequestUIButton_TouchUpInside;
+            this.SunbedRequestUIButton.TouchUpInside += SunbedRequestUIButton_TouchUpInside;
 
             if (_CCLocationManager == null)
             {
@@ -96,6 +97,14 @@ namespace Hotel.iOS
             }
 
             base.BindSubscriptions();
+        }
+
+        private void SunbedRequestUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+            if (this.ClickButtonRequlator.GetAndSet(nameof(ServicesViewController), preventOtherClicks: true))
+                return;
+
+            GoToViewController(iOSEnums.Controllers.SunbedRequestViewController);
         }
 
         private void MealRequestUIButton_TouchUpInside(object sender, EventArgs e)
@@ -194,6 +203,7 @@ namespace Hotel.iOS
             this.AmenitiesRequestUIButton.TouchUpInside -= AmenitiesRequestUIButton_TouchUpInside;
             this.DoNotDisturbUIButton.TouchUpInside -= DoNotDisturbUIButton_TouchUpInside;
             this.MealRequestUIButton.TouchUpInside -= MealRequestUIButton_TouchUpInside;
+            this.SunbedRequestUIButton.TouchUpInside -= SunbedRequestUIButton_TouchUpInside;
 
             this.ClickButtonRequlator?.Dispose();
             this.ClickButtonRequlator = null;

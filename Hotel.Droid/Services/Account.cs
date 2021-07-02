@@ -49,7 +49,7 @@ namespace Hotel.Droid.Services
 			await SecureStorage.SetAsync("PartnerToken", string.Empty);
 		}
 
-		public async Task<bool> IsCurrentDateOutsizeReservationDates()
+		public async Task<bool> IsCurrentDateOutsideReservationDates()
 		{
 			string checkoutDateString = await SecureStorage.GetAsync("CheckoutDate");
 			string checkinDateString = await SecureStorage.GetAsync("CheckinDate");

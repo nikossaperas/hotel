@@ -280,7 +280,7 @@ namespace Hotel.Droid.Activities
 				}
 				return false;
 			}
-			else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
+			else if (await ServicesProvider.Account.IsCurrentDateOutsideReservationDates())
 			{
 				if (this.dialog != null && this.dialog.IsShowing) { }
 				else

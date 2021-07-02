@@ -29,15 +29,12 @@ namespace Hotel.Droid.Listeners
 
 			if (recycler != null && activity != null)
 			{
-				int itemPosition = recycler.GetChildLayoutPosition(v);
-
-				Intent carouselActivityIntent = new Intent(Application.Context, typeof(GalleryActivity));
-				carouselActivityIntent.PutExtra("houseModel", this.houseJsonModel);
-				carouselActivityIntent.PutExtra("galleryPosition", itemPosition);
-				activity.StartActivityForResult(carouselActivityIntent, (int)RequestCodes.GalleryActivity);
+				//int itemPosition = recycler.GetChildLayoutPosition(v);
+				//Intent carouselActivityIntent = new Intent(Application.Context, typeof(GalleryActivity));
+				//carouselActivityIntent.PutExtra("houseModel", this.houseJsonModel);
+				//carouselActivityIntent.PutExtra("galleryPosition", itemPosition);
+				//activity.StartActivityForResult(carouselActivityIntent, (int)RequestCodes.GalleryActivity);
 			}
-		}
-
-		
+		}		
 	}
 }

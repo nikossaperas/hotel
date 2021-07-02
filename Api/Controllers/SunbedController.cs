@@ -1,45 +1,35 @@
 ﻿using Api.Interfaces;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Logging;
 using Api.Filters;
 using Framework.Common;
 using Framework.Models;
-using Framework.Helpers;
-using System.Diagnostics;
 using System;
 using Microsoft.AspNetCore.Http;
 using System.Threading.Tasks;
 
 namespace Api.Controllers
 {
-	public class SunbedController: ControllerBase
+	public class SunbedController : ControllerBase
 	{
-		private ISunbedService SunbedService { get; set; }
-		private ILogger<SunbedController> Logger { get; set; }
+		private ISunbedService SunbedService { get; set; }		
 
-		public SunbedController(ISunbedService sunbedService,ILogger<SunbedController> logger)
+		public SunbedController(ISunbedService sunbedService)
 		{
-			this.SunbedService = sunbedService;
-			this.Logger = logger;
+			this.SunbedService = sunbedService;			
 		}
 
 		[HttpPost]
-		[Route("SubmitSunbedRequest")]
+		[Route("SubmitSunbedRequests")]
 		[Authorize(new[] { Enums.Role.MobileClient })]
-		public async Task<IActionResult> SubmitSunbedRequest([FromBody] SunbedRequest sunbedRequest)
+		[RequireHttps]
+		public async Task<IActionResult> SubmitSunbedRequest([FromBody] SunbedRequest[] sunbedRequests)
 		{
 			try
 			{
-				this.Logger.LogInformation($"{nameof(SubmitSunbedRequest)} on {Utils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")}" );
+				SubmitSunbedRequestResult submitSunbedRequestResult = await this.SunbedService.SubmitSunbedRequests(sunbedRequests, Request.Headers["FirebaseUserToken"]);
 
-				var submitSunbedRequestStopWatch = new Stopwatch();
-				submitSunbedRequestStopWatch.Start();
-
-				bool submitSunbedRequestResult = await this.SunbedService.SubmitSunbedRequest(sunbedRequest,Request.Headers["FirebaseUserToken"]);
-				
-				submitSunbedRequestStopWatch.Stop();
-
-				this.Logger.LogInformation($"{nameof(SubmitSunbedRequest)} took {submitSunbedRequestStopWatch.Elapsed}");
+				if (submitSunbedRequestResult.Success == false)
+					return new JsonResult(submitSunbedRequestResult) { StatusCode = StatusCodes.Status500InternalServerError };
 
 				return Ok(submitSunbedRequestResult);
 			}

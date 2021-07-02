@@ -1,7 +1,4 @@
 ﻿using System;
-using System.Reactive.Concurrency;
-using System.Reactive.Linq;
-using System.Threading;
 using Android.App;
 using Android.Content;
 using Android.Gms.Maps;

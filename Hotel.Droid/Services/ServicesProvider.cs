@@ -12,6 +12,8 @@ namespace Hotel.Droid.Services
 
         public static IBreakfastRequestBasket BreakfastRequestBasket => DependencyFactory.Resolve<IBreakfastRequestBasket>();
 
+        public static ISunbedRequestBasket SunbedRequestBasket => DependencyFactory.Resolve<ISunbedRequestBasket>();
+
         public static IImagesKeysHolder ImageKeysHolder => DependencyFactory.Resolve<IImagesKeysHolder>();
 
         public static IAccount Account => DependencyFactory.Resolve<IAccount>();

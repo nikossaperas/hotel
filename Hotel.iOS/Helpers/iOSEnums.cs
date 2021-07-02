@@ -30,6 +30,7 @@
 			EventsViewController,
 			TransferRequestViewController,
 			MealRequestViewController,
+			SunbedRequestViewController,
 			MealRequestItemViewController,
 			MealRequestBasketViewController,
 			CustomAlertViewController,

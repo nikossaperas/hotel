@@ -199,6 +199,16 @@ namespace Hotel.Droid.Helpers
 			return new DateTimeOffset(GetCurrentLocalDateTime()).ToUnixTimeMilliseconds();
 		}
 
+		public static long GetTodayUnixTimeMilliseconds()
+		{
+			return new DateTimeOffset(GetCurrentLocalDateTime().Date).ToUnixTimeMilliseconds();
+		}
+
+		public static long GetTomorrowUnixTimeMilliseconds()
+		{
+			return new DateTimeOffset(GetCurrentLocalDateTime().Date.AddDays(1)).ToUnixTimeMilliseconds();
+		}
+
 		public static string GetDateStringFromUnixTimeMilliseconds(long requestTimeinUnixMilliseconds)
 		{
 			return GetDateFromUnixTimeMilliseconds(requestTimeinUnixMilliseconds).ToString("dd/MM/yyyy HH:mm:ss");

@@ -533,7 +533,7 @@ namespace Hotel.Droid.Fragments
 						foreach (DataSnapshot childSnapshot in snapshot.Children.ToEnumerable())
 						{
 							string status = childSnapshot.Child("Status").Value.ToString();
-							BreakfastRequest model = BreakfastRequestModelFactory.FromFirebaseObject(status, childSnapshot.Key);
+							BreakfastRequest model = BreakfastRequestModelFactory.FromStatusAndKey(status, childSnapshot.Key);
 							breakfastRequestModels.Add(model);
 						}
 					}

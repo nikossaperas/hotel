@@ -8,9 +8,7 @@ using Android.Widget;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.Reactive.Linq;
-using System.Reactive.Concurrency;
 using System.Text;
-using System.Threading;
 using Android.Content;
 using AndroidX.RecyclerView.Widget;
 using Framework.Models;
@@ -20,7 +18,6 @@ using Hotel.Droid.Activities;
 using Hotel.Droid.Adapters;
 using Hotel.Droid.Helpers;
 using Xamarin.Essentials;
-using Framework.Common;
 using Framework.Helpers;
 using Hotel.Droid.Listeners;
 
@@ -28,9 +25,6 @@ namespace Hotel.Droid.Fragments
 {
 	public class MealRequestMonitorMenuFragment : AbstractFragment
 	{
-		private IDisposable clickSubmitObservable;
-		private IDisposable clickCancelObservable;
-		private IDisposable clickAddObservable;
 		private RecyclerView mealMenuItemsRecycler;
 		private GetMealMenuTask getMealMenuTask;
 		private SubmitMealMenuTask submitMenuMenuTask;
@@ -87,49 +81,32 @@ namespace Hotel.Droid.Fragments
 			this.SubmitProgressBar.Visibility = ViewStates.Gone;
 
 			//Hide the textView
-
 			this.txtMessage.Visibility = ViewStates.Gone;
 
-			clickSubmitObservable?.Dispose();
-			clickSubmitObservable = Observable.FromEventPattern(
-					handler => this.submitButton.Click += handler,
-					handler => this.submitButton.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext:
-					(obj) =>
-					{
-						SubmitUpdatedMenu();
-					});
-
-
-			clickCancelObservable?.Dispose();
-			clickCancelObservable = Observable.FromEventPattern(
-					handler => this.cancelButton.Click += handler,
-					handler => this.cancelButton.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) => { Cancel(); });
-
+			this.submitButton.Click += SubmitButton_Click;
+			this.cancelButton.Click += CancelButton_Click;
+			this.addFab.Click += AddFab_Click;
 
 			this.addFab.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor() });
-			clickAddObservable?.Dispose();
-			clickAddObservable = Observable.FromEventPattern(
-					handler => this.addFab.Click += handler,
-					handler => this.addFab.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) => { Add(); });
-
+			
 			//Make an Async call to get the model from the server
 			this.getMealMenuTask = new GetMealMenuTask(this);
 			this.getMealMenuTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+		}
+
+		private void AddFab_Click(object sender, EventArgs e)
+		{
+			Add();
+		}
+
+		private void CancelButton_Click(object sender, EventArgs e)
+		{
+			 Cancel();
+		}
+
+		private void SubmitButton_Click(object sender, EventArgs e)
+		{
+			SubmitUpdatedMenu();
 		}
 
 		private void Add()
@@ -216,9 +193,9 @@ namespace Hotel.Droid.Fragments
 			this.mealMenuItemsRecycler?.SetLayoutManager(null);
 			this.mealMenuItemsRecycler?.SetAdapter(null);
 
-			clickCancelObservable?.Dispose();
-			clickSubmitObservable?.Dispose();
-			clickAddObservable?.Dispose();
+			this.submitButton.Click -= SubmitButton_Click;
+			this.cancelButton.Click -= CancelButton_Click;
+			this.addFab.Click -= AddFab_Click;
 		}
 
 		public void HandlePostMealMenuModel(bool success, string message)
