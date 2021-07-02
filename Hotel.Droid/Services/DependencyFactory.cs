@@ -18,6 +18,7 @@ namespace Hotel.Droid.Services
 				builder.Register(c => new AndroidServicesClient()).As<IAndroidServicesClient>().SingleInstance();
 				builder.Register(c => new FirebaseClient(context)).As<IFirebaseClient>().SingleInstance();
 				builder.Register(c => new MealRequestBasket()).As<IMealRequestBasket>().SingleInstance();
+				builder.Register(c=> new SunbedRequestBasket()).As<ISunbedRequestBasket>().SingleInstance();
 				builder.Register(c => new BreakfastRequestBasket()).As<IBreakfastRequestBasket>().SingleInstance();
 				builder.Register(c => new Account()).As<IAccount>().SingleInstance();
 				builder.Register(c => new GooglePlayInstallReferrerService(context)).As<IGooglePlayInstallReferrerService>().SingleInstance();

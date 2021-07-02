@@ -199,7 +199,7 @@ namespace Api.Services.Firebase
 				this.Logger.LogError(ex, ex.Message);
 				throw;
 			}
-		}		
+		}
 
 		public async Task<bool> EmptyCollection(string collectionUrlPath)
 		{

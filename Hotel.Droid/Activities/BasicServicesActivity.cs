@@ -87,7 +87,7 @@ namespace Hotel.Droid.Activities
 				this.ServiceSubmitClickRegulator.Reset(nameof(ServiceSubmitButton_Click));
 				UIHelper.ShowAlert(this, GetString(Resource.String.NotLoggedInText));
 			}
-			else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
+			else if (await ServicesProvider.Account.IsCurrentDateOutsideReservationDates())
 			{
 				ServiceRequestButtonStopLoading();
 				this.ServiceSubmitClickRegulator.Reset(nameof(ServiceSubmitButton_Click));

@@ -11,6 +11,7 @@ using Hotel.Droid.Activities;
 using Framework.Common;
 using Hotel.Droid.Listeners;
 using Microsoft.AppCenter.Crashes;
+using System.Collections.Generic;
 
 namespace Hotel.Droid.Helpers
 {
@@ -214,6 +215,29 @@ namespace Hotel.Droid.Helpers
 				Crashes.TrackError(ex);
 				return null;
 			}
+		}
+
+		public static List<View> GetAllChildren(View v)
+		{
+
+			if (!(v is ViewGroup))
+			{
+				List<View> viewArrayList = new List<View>();
+				viewArrayList.Add(v);
+				return viewArrayList;
+			}
+
+			List<View> result = new List<View>();
+
+			ViewGroup viewGroup = (ViewGroup)v;
+			for (int i = 0; i < viewGroup.ChildCount; i++)
+			{
+				View child = viewGroup.GetChildAt(i);
+
+				//Do not add any parents, just add child elements
+				result.AddRange(GetAllChildren(child));
+			}
+			return result;
 		}
 	}
 }

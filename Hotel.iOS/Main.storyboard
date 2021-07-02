@@ -5754,6 +5754,254 @@
             </objects>
             <point key="canvasLocation" x="2029" y="2582"/>
         </scene>
+        <!--Sunbed Request View Controller-->
+        <scene sceneID="XFL-Lh-hb8">
+            <objects>
+                <viewController storyboardIdentifier="SunbedRequestViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="akN-R8-USL" customClass="SunbedRequestViewController" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="YKK-x7-s6a"/>
+                        <viewControllerLayoutGuide type="bottom" id="XgF-I7-dFR"/>
+                    </layoutGuides>
+                    <view key="view" contentMode="scaleToFill" id="GIf-TW-0ll">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="0eK-5c-eX3" userLabel="Pool Wrapper View">
+                                <rect key="frame" x="8.6666666666666572" y="52.666666666666671" width="357.66666666666674" height="238.33333333333331"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="PoolDeck" translatesAutoresizingMaskIntoConstraints="NO" id="yyU-32-hFL" userLabel="Pool Deck Image View">
+                                        <rect key="frame" x="0.0" y="0.0" width="357.66666666666669" height="238.33333333333334"/>
+                                    </imageView>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="szh-Zm-P7I" userLabel="Left Sunbeds View">
+                                        <rect key="frame" x="0.0" y="49" width="70" height="140"/>
+                                        <subviews>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="cGB-mU-sRJ" userLabel="SunbedB Button">
+                                                <rect key="frame" x="11" y="11" width="48" height="48"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="48" id="3CM-AC-ZRE"/>
+                                                    <constraint firstAttribute="width" constant="48" id="d0Z-ad-q3R"/>
+                                                </constraints>
+                                                <state key="normal" image="LeftSunbed"/>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="HDp-IL-gAr" userLabel="SunbedA Button">
+                                                <rect key="frame" x="11" y="80.999999999999986" width="48" height="48.000000000000014"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="48" id="KpL-Ol-CvO"/>
+                                                    <constraint firstAttribute="width" constant="48" id="Mkq-dk-kvC"/>
+                                                </constraints>
+                                                <state key="normal" image="LeftSunbed"/>
+                                            </button>
+                                        </subviews>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="70" id="6yM-t7-iMo"/>
+                                            <constraint firstItem="cGB-mU-sRJ" firstAttribute="top" secondItem="szh-Zm-P7I" secondAttribute="top" constant="11" id="AQN-eA-DGr"/>
+                                            <constraint firstAttribute="height" constant="140" id="Cie-Vw-Xrx"/>
+                                            <constraint firstItem="cGB-mU-sRJ" firstAttribute="leading" secondItem="szh-Zm-P7I" secondAttribute="leading" constant="11" id="JX4-pf-TDh"/>
+                                            <constraint firstItem="HDp-IL-gAr" firstAttribute="leading" secondItem="szh-Zm-P7I" secondAttribute="leading" constant="11" id="PBm-uj-rbk"/>
+                                            <constraint firstAttribute="bottom" secondItem="HDp-IL-gAr" secondAttribute="bottom" constant="11" id="UDv-JO-i9Z"/>
+                                            <constraint firstAttribute="trailing" secondItem="HDp-IL-gAr" secondAttribute="trailing" constant="11" id="ad3-2a-4Gk"/>
+                                            <constraint firstAttribute="trailing" secondItem="cGB-mU-sRJ" secondAttribute="trailing" constant="11" id="nQ1-AL-u1Y"/>
+                                            <constraint firstItem="HDp-IL-gAr" firstAttribute="top" secondItem="cGB-mU-sRJ" secondAttribute="bottom" constant="22" id="qAE-xc-E9b"/>
+                                        </constraints>
+                                    </view>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="UEo-tp-bM6" userLabel="Right Sunbeds View">
+                                        <rect key="frame" x="287.66666666666663" y="49" width="70" height="140"/>
+                                        <subviews>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="fiu-1g-4E6" userLabel="SunbedF Button">
+                                                <rect key="frame" x="11" y="11" width="48" height="48"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="48" id="cPx-kU-F3f"/>
+                                                    <constraint firstAttribute="height" constant="48" id="nRR-rt-Czc"/>
+                                                </constraints>
+                                                <state key="normal" image="RightSunbed"/>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wR1-G5-yjj" userLabel="SunbedG Button">
+                                                <rect key="frame" x="11" y="80.999999999999986" width="48" height="48.000000000000014"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="48" id="g7r-MF-djb"/>
+                                                    <constraint firstAttribute="width" constant="48" id="zps-54-c98"/>
+                                                </constraints>
+                                                <state key="normal" image="RightSunbed"/>
+                                            </button>
+                                        </subviews>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="70" id="0I9-tE-gOE"/>
+                                            <constraint firstAttribute="trailing" secondItem="wR1-G5-yjj" secondAttribute="trailing" constant="11" id="4W2-0q-oEq"/>
+                                            <constraint firstItem="fiu-1g-4E6" firstAttribute="leading" secondItem="UEo-tp-bM6" secondAttribute="leading" constant="11" id="Fpi-uj-Kxo"/>
+                                            <constraint firstAttribute="trailing" secondItem="fiu-1g-4E6" secondAttribute="trailing" constant="11" id="Ovh-53-Xne"/>
+                                            <constraint firstItem="wR1-G5-yjj" firstAttribute="leading" secondItem="UEo-tp-bM6" secondAttribute="leading" constant="11" id="ZU5-b5-cKf"/>
+                                            <constraint firstAttribute="height" constant="140" id="ZXn-5q-uhg"/>
+                                            <constraint firstAttribute="bottom" secondItem="wR1-G5-yjj" secondAttribute="bottom" constant="11" id="hLD-ey-eRq"/>
+                                            <constraint firstItem="wR1-G5-yjj" firstAttribute="top" secondItem="fiu-1g-4E6" secondAttribute="bottom" constant="22" id="y1x-PZ-SA4"/>
+                                            <constraint firstItem="fiu-1g-4E6" firstAttribute="top" secondItem="UEo-tp-bM6" secondAttribute="top" constant="11" id="zhR-DJ-lup"/>
+                                        </constraints>
+                                    </view>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="9IM-R1-Ydu" userLabel="Top Sunbeds View">
+                                        <rect key="frame" x="74" y="0.0" width="210" height="70"/>
+                                        <subviews>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="X9E-ld-ng3" userLabel="SunbedC Button">
+                                                <rect key="frame" x="11" y="11" width="48" height="48"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="48" id="6Zy-fm-9f3"/>
+                                                    <constraint firstAttribute="width" constant="48" id="CMA-EO-aPn"/>
+                                                </constraints>
+                                                <state key="normal" image="TopSunbed"/>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="v0S-9Z-TbT" userLabel="SunbedD Button">
+                                                <rect key="frame" x="80.999999999999986" y="11" width="48.000000000000014" height="48"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="48" id="Jbj-EL-1nj"/>
+                                                    <constraint firstAttribute="height" constant="48" id="VlP-aU-Ga8"/>
+                                                </constraints>
+                                                <state key="normal" image="TopSunbed"/>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="cVY-Kb-zl1" userLabel="SunbedE Button">
+                                                <rect key="frame" x="151" y="11" width="48" height="48"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="48" id="MPY-7K-klW"/>
+                                                    <constraint firstAttribute="width" constant="48" id="luG-TS-CLi"/>
+                                                </constraints>
+                                                <state key="normal" image="TopSunbed"/>
+                                            </button>
+                                        </subviews>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstItem="cVY-Kb-zl1" firstAttribute="leading" secondItem="v0S-9Z-TbT" secondAttribute="trailing" constant="22" id="19W-Hl-zi7"/>
+                                            <constraint firstAttribute="trailing" secondItem="cVY-Kb-zl1" secondAttribute="trailing" constant="11" id="8Iz-Z6-aPN"/>
+                                            <constraint firstItem="v0S-9Z-TbT" firstAttribute="top" secondItem="9IM-R1-Ydu" secondAttribute="top" constant="11" id="AWc-Zy-72M"/>
+                                            <constraint firstAttribute="bottom" secondItem="v0S-9Z-TbT" secondAttribute="bottom" constant="11" id="Meh-fg-ePQ"/>
+                                            <constraint firstItem="X9E-ld-ng3" firstAttribute="top" secondItem="9IM-R1-Ydu" secondAttribute="top" constant="11" id="ZBT-gz-Fhe"/>
+                                            <constraint firstAttribute="bottom" secondItem="cVY-Kb-zl1" secondAttribute="bottom" constant="11" id="bMC-3I-EuN"/>
+                                            <constraint firstItem="v0S-9Z-TbT" firstAttribute="leading" secondItem="X9E-ld-ng3" secondAttribute="trailing" constant="22" id="cRt-JA-g3w"/>
+                                            <constraint firstAttribute="bottom" secondItem="X9E-ld-ng3" secondAttribute="bottom" constant="11" id="hZA-2L-gHV"/>
+                                            <constraint firstAttribute="width" constant="210" id="huz-pZ-fKZ"/>
+                                            <constraint firstItem="cVY-Kb-zl1" firstAttribute="top" secondItem="9IM-R1-Ydu" secondAttribute="top" constant="11" id="pLs-Kx-ynd"/>
+                                            <constraint firstItem="X9E-ld-ng3" firstAttribute="leading" secondItem="9IM-R1-Ydu" secondAttribute="leading" constant="11" id="t2t-QE-2yL"/>
+                                            <constraint firstAttribute="height" constant="70" id="vuc-yI-WfF"/>
+                                        </constraints>
+                                    </view>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="H6l-I0-B0i" userLabel="Bottom Sunbeds View">
+                                        <rect key="frame" x="74" y="168.33333333333334" width="210" height="70"/>
+                                        <subviews>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="mmI-5e-Kwa" userLabel="SunbedJ Button">
+                                                <rect key="frame" x="11" y="11" width="48" height="48"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="48" id="k5H-0C-CJU"/>
+                                                    <constraint firstAttribute="width" constant="48" id="mLC-oa-fmk"/>
+                                                </constraints>
+                                                <state key="normal" image="BottomSunbed"/>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Uef-aR-ssY" userLabel="SunbedI Button">
+                                                <rect key="frame" x="80.999999999999986" y="11" width="48.000000000000014" height="48"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="48" id="GAD-w8-MtA"/>
+                                                    <constraint firstAttribute="width" constant="48" id="Ryc-TT-DpW"/>
+                                                </constraints>
+                                                <state key="normal" image="BottomSunbed"/>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="FRe-qM-q6W" userLabel="SunbedH Button">
+                                                <rect key="frame" x="151" y="11" width="48" height="48"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="48" id="Kpm-BJ-FZU"/>
+                                                    <constraint firstAttribute="height" constant="48" id="dJN-EA-u87"/>
+                                                </constraints>
+                                                <state key="normal" image="BottomSunbed"/>
+                                            </button>
+                                        </subviews>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstItem="FRe-qM-q6W" firstAttribute="leading" secondItem="Uef-aR-ssY" secondAttribute="trailing" constant="22" id="93Q-JT-5Ga"/>
+                                            <constraint firstAttribute="bottom" secondItem="mmI-5e-Kwa" secondAttribute="bottom" constant="11" id="Dpo-mk-H9P"/>
+                                            <constraint firstAttribute="trailing" secondItem="FRe-qM-q6W" secondAttribute="trailing" constant="11" id="JiS-BX-tkA"/>
+                                            <constraint firstAttribute="bottom" secondItem="FRe-qM-q6W" secondAttribute="bottom" constant="11" id="O33-On-Qsv"/>
+                                            <constraint firstItem="FRe-qM-q6W" firstAttribute="top" secondItem="H6l-I0-B0i" secondAttribute="top" constant="11" id="Ovr-dV-E40"/>
+                                            <constraint firstItem="mmI-5e-Kwa" firstAttribute="top" secondItem="H6l-I0-B0i" secondAttribute="top" constant="11" id="ZZM-Mf-Ch3"/>
+                                            <constraint firstItem="mmI-5e-Kwa" firstAttribute="leading" secondItem="H6l-I0-B0i" secondAttribute="leading" constant="11" id="b2w-ha-l2x"/>
+                                            <constraint firstAttribute="height" constant="70" id="bUU-6N-0Ls"/>
+                                            <constraint firstAttribute="width" constant="210" id="c80-8a-Dyy"/>
+                                            <constraint firstItem="Uef-aR-ssY" firstAttribute="leading" secondItem="mmI-5e-Kwa" secondAttribute="trailing" constant="22" id="lnx-EO-meH"/>
+                                            <constraint firstItem="Uef-aR-ssY" firstAttribute="top" secondItem="H6l-I0-B0i" secondAttribute="top" constant="11" id="myW-m2-JY8"/>
+                                            <constraint firstAttribute="bottom" secondItem="Uef-aR-ssY" secondAttribute="bottom" constant="11" id="tK9-gi-OLi"/>
+                                        </constraints>
+                                    </view>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Rae-CI-kE6" userLabel="Pool Outer View">
+                                        <rect key="frame" x="69.999999999999986" y="70" width="217.66666666666663" height="98.333333333333314"/>
+                                        <subviews>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="9uN-r4-IOp" userLabel="Pool Inner View">
+                                                <rect key="frame" x="11" y="10.999999999999986" width="195.66666666666666" height="76.333333333333329"/>
+                                                <subviews>
+                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="PoolWater" translatesAutoresizingMaskIntoConstraints="NO" id="s88-St-1tg" userLabel="Pool Water Image View">
+                                                        <rect key="frame" x="0.0" y="0.0" width="195.66666666666666" height="76.333333333333329"/>
+                                                    </imageView>
+                                                </subviews>
+                                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="bottom" secondItem="s88-St-1tg" secondAttribute="bottom" id="0lw-Go-b2i"/>
+                                                    <constraint firstAttribute="trailing" secondItem="s88-St-1tg" secondAttribute="trailing" id="El5-ia-pc3"/>
+                                                    <constraint firstItem="s88-St-1tg" firstAttribute="top" secondItem="9uN-r4-IOp" secondAttribute="top" id="g1D-Md-nom"/>
+                                                    <constraint firstItem="s88-St-1tg" firstAttribute="leading" secondItem="9uN-r4-IOp" secondAttribute="leading" id="xN7-W9-V0S"/>
+                                                </constraints>
+                                            </view>
+                                        </subviews>
+                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="bottom" secondItem="9uN-r4-IOp" secondAttribute="bottom" constant="11" id="43t-Yw-HIX"/>
+                                            <constraint firstItem="9uN-r4-IOp" firstAttribute="top" secondItem="Rae-CI-kE6" secondAttribute="top" constant="11" id="Tnh-Jm-04Y"/>
+                                            <constraint firstAttribute="trailing" secondItem="9uN-r4-IOp" secondAttribute="trailing" constant="11" id="Zw8-D0-xRh"/>
+                                            <constraint firstItem="9uN-r4-IOp" firstAttribute="leading" secondItem="Rae-CI-kE6" secondAttribute="leading" constant="11" id="xET-qR-vGj"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstItem="yyU-32-hFL" firstAttribute="width" secondItem="0eK-5c-eX3" secondAttribute="width" id="3vY-9K-q9w"/>
+                                    <constraint firstAttribute="width" secondItem="0eK-5c-eX3" secondAttribute="height" multiplier="3:2" id="CnC-hu-mu1"/>
+                                    <constraint firstItem="szh-Zm-P7I" firstAttribute="leading" secondItem="0eK-5c-eX3" secondAttribute="leading" id="HdA-s8-pU5"/>
+                                    <constraint firstItem="9IM-R1-Ydu" firstAttribute="centerX" secondItem="0eK-5c-eX3" secondAttribute="centerX" id="Qlq-ry-eoL"/>
+                                    <constraint firstItem="yyU-32-hFL" firstAttribute="height" secondItem="0eK-5c-eX3" secondAttribute="height" id="Vuh-nT-CNU"/>
+                                    <constraint firstItem="UEo-tp-bM6" firstAttribute="trailing" secondItem="0eK-5c-eX3" secondAttribute="trailing" id="YTW-nJ-2UR"/>
+                                    <constraint firstAttribute="bottom" secondItem="H6l-I0-B0i" secondAttribute="bottom" id="Yk5-IT-ouZ"/>
+                                    <constraint firstItem="UEo-tp-bM6" firstAttribute="centerY" secondItem="0eK-5c-eX3" secondAttribute="centerY" id="aJu-Rc-Uoy"/>
+                                    <constraint firstItem="Rae-CI-kE6" firstAttribute="leading" secondItem="szh-Zm-P7I" secondAttribute="trailing" id="bcH-qa-PVC"/>
+                                    <constraint firstItem="Rae-CI-kE6" firstAttribute="top" secondItem="9IM-R1-Ydu" secondAttribute="bottom" id="lcO-w9-PQP"/>
+                                    <constraint firstItem="9IM-R1-Ydu" firstAttribute="top" secondItem="0eK-5c-eX3" secondAttribute="top" id="lzA-fa-ElR"/>
+                                    <constraint firstItem="szh-Zm-P7I" firstAttribute="centerY" secondItem="0eK-5c-eX3" secondAttribute="centerY" id="mDK-GD-14g"/>
+                                    <constraint firstItem="yyU-32-hFL" firstAttribute="centerX" secondItem="0eK-5c-eX3" secondAttribute="centerX" id="rM7-Ip-dET"/>
+                                    <constraint firstItem="H6l-I0-B0i" firstAttribute="centerX" secondItem="0eK-5c-eX3" secondAttribute="centerX" id="tsI-VK-OYL"/>
+                                    <constraint firstItem="yyU-32-hFL" firstAttribute="centerY" secondItem="0eK-5c-eX3" secondAttribute="centerY" id="yEo-lU-BA1"/>
+                                    <constraint firstItem="Rae-CI-kE6" firstAttribute="bottom" secondItem="H6l-I0-B0i" secondAttribute="top" id="yO5-IG-yNX"/>
+                                    <constraint firstItem="Rae-CI-kE6" firstAttribute="trailing" secondItem="UEo-tp-bM6" secondAttribute="leading" id="yzG-Im-ADa"/>
+                                </constraints>
+                            </view>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="0eK-5c-eX3" firstAttribute="width" secondItem="GIf-TW-0ll" secondAttribute="width" constant="-17.5" id="3JP-wk-xbz"/>
+                            <constraint firstItem="0eK-5c-eX3" firstAttribute="top" secondItem="YKK-x7-s6a" secondAttribute="bottom" constant="8.5" id="WXR-4T-sKj"/>
+                            <constraint firstItem="0eK-5c-eX3" firstAttribute="centerX" secondItem="GIf-TW-0ll" secondAttribute="centerX" id="eqS-Au-Hgo"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="PoolInnerUIView" destination="9uN-r4-IOp" id="Fs4-nj-O98"/>
+                        <outlet property="PoolOuterUIView" destination="Rae-CI-kE6" id="0Ez-oi-GRb"/>
+                        <outlet property="SunbedAButton" destination="HDp-IL-gAr" id="s0P-2h-NaU"/>
+                        <outlet property="SunbedBButton" destination="cGB-mU-sRJ" id="cET-gb-vND"/>
+                        <outlet property="SunbedCButton" destination="X9E-ld-ng3" id="T3f-k4-PeP"/>
+                        <outlet property="SunbedDButton" destination="v0S-9Z-TbT" id="NXe-v3-vZC"/>
+                        <outlet property="SunbedEButton" destination="cVY-Kb-zl1" id="9gh-a3-F5r"/>
+                        <outlet property="SunbedFButton" destination="fiu-1g-4E6" id="Yfp-WU-e5e"/>
+                        <outlet property="SunbedGButton" destination="wR1-G5-yjj" id="YqJ-Ik-NKw"/>
+                        <outlet property="SunbedHButton" destination="FRe-qM-q6W" id="RiK-vw-oTj"/>
+                        <outlet property="SunbedIButton" destination="Uef-aR-ssY" id="vq2-6h-Bjt"/>
+                        <outlet property="SunbedJButton" destination="mmI-5e-Kwa" id="64l-lT-0Ns"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="myC-fM-kDB" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2604" y="3587"/>
+        </scene>
         <!--Service Request Notification View Controller-->
         <scene sceneID="78287">
             <objects>
@@ -5849,6 +6097,7 @@
         <image name="Amenities" width="410" height="410"/>
         <image name="Back" width="308" height="308"/>
         <image name="Baggage" width="410" height="410"/>
+        <image name="BottomSunbed" width="184" height="184"/>
         <image name="BreakfastInBed" width="410" height="410"/>
         <image name="Calendar" width="32" height="32"/>
         <image name="ChargeTheRoom" width="640" height="640"/>
@@ -5868,6 +6117,7 @@
         <image name="Island" width="25" height="25"/>
         <image name="LateCheckOut" width="410" height="410"/>
         <image name="LeftArrow" width="193" height="193"/>
+        <image name="LeftSunbed" width="184" height="184"/>
         <image name="Logout" width="410" height="410"/>
         <image name="Map" width="32" height="32"/>
         <image name="MealRequest" width="410" height="410"/>
@@ -5876,9 +6126,12 @@
         <image name="Navigation" width="410" height="410"/>
         <image name="Phone" width="372" height="372"/>
         <image name="Plus" width="512" height="512"/>
+        <image name="PoolDeck" width="360" height="240"/>
+        <image name="PoolWater" width="75" height="50"/>
         <image name="QRCode" width="410" height="410"/>
         <image name="Restaurants" width="556.66668701171875" height="359"/>
         <image name="RightArrow" width="193" height="193"/>
+        <image name="RightSunbed" width="184" height="184"/>
         <image name="Search" width="410" height="410"/>
         <image name="Services" width="25" height="25"/>
         <image name="Share" width="410" height="410"/>
@@ -5886,6 +6139,7 @@
         <image name="SplashLogo" width="410" height="410"/>
         <image name="Sunbed" width="410" height="410"/>
         <image name="ThingsToDo" width="32" height="32"/>
+        <image name="TopSunbed" width="184" height="184"/>
         <image name="TransferRequest" width="410" height="410"/>
         <image name="Transportation" width="556.66668701171875" height="371.33334350585938"/>
         <systemColor name="systemBackgroundColor">

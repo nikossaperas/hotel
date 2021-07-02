@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Net.Http;
-using System.Reactive.Concurrency;
 using System.Threading.Tasks;
 using Android.Content;
 using Android.OS;
@@ -9,7 +8,6 @@ using Android.Views;
 using Android.Widget;
 using System.Reactive.Linq;
 using Xamarin.Essentials;
-using System.Threading;
 using Android.Views.InputMethods;
 using AndroidX.AppCompat.Widget;
 using AndroidX.CardView.Widget;
@@ -20,12 +18,10 @@ using Google.Android.Material.Snackbar;
 using Hotel.Droid.Helpers;
 using Microsoft.AppCenter.Crashes;
 using ZXing.Mobile;
-using Framework.Common;
 using Framework.Helpers;
 using Hotel.Droid.Activities;
 using Hotel.Droid.Services;
 using ZXing;
-using Exception = System.Exception;
 
 namespace Hotel.Droid.Fragments
 {
@@ -35,10 +31,7 @@ namespace Hotel.Droid.Fragments
 		private VerifyPartnerTask verifyPartnerTask;
 		private AppCompatEditText reservationCodeEditText;
 		private ProgressBar submitProgress;
-		private IDisposable submitClickObservable;
-		private IDisposable logOutClickObservable;
-		private IDisposable qrCodeClickObservable;
-		private IDisposable administrationClickObservable;
+		private ClickRegulator VerifyResevationClickRegulator;
 		private Button submitButton;
 		private Button administrationButton;
 		private ImageButton qrCodeButton;
@@ -71,6 +64,8 @@ namespace Hotel.Droid.Fragments
 				this.logOutButton == null | this.verifyReservationScrollView == null || this.administrationButton == null)
 				return;
 
+			this.VerifyResevationClickRegulator = new ClickRegulator();
+
 			logOutButton.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(),
 			new int[]
 			{
@@ -78,133 +73,106 @@ namespace Hotel.Droid.Fragments
 						   UIHelper.GetDarkTransparentColor(),  UIHelper.GetDarkTransparentColor()
 			});
 
-			submitClickObservable?.Dispose();
-			submitClickObservable = Observable.FromEventPattern(
-					handler => submitButton.Click += handler,
-					handler => submitButton.Click -= handler)
-				.Window(() =>
-					Observable.Interval(
-						TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					if (IsFormValid())
-					{
-						//Verify the Reservation
-						this.submitProgress.Visibility = ViewStates.Visible;
+			submitButton.Click -= SubmitButton_Click;
+			logOutButton.Click -= LogOutButton_Click;
+			qrCodeButton.Click -= QrCodeButton_Click;
+			administrationButton.Click -= AdministrationButton_Click;
 
-						bool checkForPartner = Utils.IsValidEmail(this.reservationCodeEditText.Text.Trim());
-
-						if (checkForPartner)
-						{
-							this.verifyPartnerTask = new VerifyPartnerTask(this, this.reservationCodeEditText.Text.Trim(), HotelApplication.Instance.InstallationId);
-							this.verifyPartnerTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
-						}
-						else
-						{
-							this.verifyReservationTask = new VerifyReservationTask(this, this.reservationCodeEditText.Text.Trim(), HotelApplication.Instance.InstallationId);
-							this.verifyReservationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
-						}
-					}
-				});
-
-			logOutClickObservable?.Dispose();
-			logOutClickObservable = Observable.FromEventPattern(
-				handler => logOutButton.Click += handler,
-				handler => logOutButton.Click -= handler)
-			.Window(() =>
-				Observable.Interval(
-					TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-			.SelectMany(x => x.Take(1))
-			.Select(x => Observable.FromAsync(async () =>
-			{
-				await ServicesProvider.Account.Logout();
-
-				SetPage();
-
-			}))
-			.Concat()
-			.SubscribeOn(TaskPoolScheduler.Default)
-			.ObserveOn(SynchronizationContext.Current)
-			.Subscribe();
-
-			qrCodeClickObservable?.Dispose();
-			qrCodeClickObservable = Observable.FromEventPattern(
-						handler => qrCodeButton.Click += handler,
-						handler => qrCodeButton.Click -= handler)
-					.Window(() =>
-						Observable.Interval(
-							TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-
-					.SelectMany(x => x.Take(1))
-					.Select(x => Observable.FromAsync(async () =>
-					{
-						PermissionStatus status = await Permissions.CheckStatusAsync<Permissions.Camera>();
-
-						if (status != PermissionStatus.Granted)
-						{
-							status = await Permissions.RequestAsync<Permissions.Camera>();
-						}
-
-						if (status != PermissionStatus.Granted)
-							return;
-
-						MobileBarcodeScanner scanner = new MobileBarcodeScanner();
-						//Tell our scanner to use the default overlay
-						scanner.UseCustomOverlay = false;
-
-						//We can customize the top and bottom text of the default overlay
-						scanner.TopText = "Hold the camera up to the barcode\nAbout 6 inches away";
-						scanner.BottomText = "Wait for the barcode to automatically scan!";
-
-						Result result = await scanner.Scan();
-
-						if (result != null)
-						{
-							string reservationCode = null;
-							DroidUtils.GetQueryStringDictionaryFromURL(result.Text)?.TryGetValue("uniqueId", out reservationCode);
-							if (!string.IsNullOrEmpty(reservationCode?.Trim()))
-							{
-								this.submitProgress.Visibility = ViewStates.Visible;
-								//Verify the Reservation
-								this.verifyReservationTask = new VerifyReservationTask(this, reservationCode.Trim(), HotelApplication.Instance.InstallationId);
-								this.verifyReservationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
-							}
-							else
-							{
-								UIHelper.ShowSnackBar(this.Activity, "Please try again", Snackbar.LengthShort);
-							}
-						}
-					}))
-					.Concat()
-					.SubscribeOn(TaskPoolScheduler.Default)
-					.ObserveOn(SynchronizationContext.Current)
-					.Subscribe();
-
-
-			administrationClickObservable?.Dispose();
-			administrationClickObservable = Observable.FromEventPattern(
-					handler => administrationButton.Click += handler,
-					handler => administrationButton.Click -= handler)
-				.Window(() =>
-					Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext:
-					(obj) =>
-					{
-						Intent administrationActivityIntent = new Intent(this.Context, typeof(AdministrationActivity));
-						this.StartActivity(administrationActivityIntent);
-					});
+			submitButton.Click += SubmitButton_Click;
+			logOutButton.Click += LogOutButton_Click;
+			qrCodeButton.Click += QrCodeButton_Click;
+			administrationButton.Click += AdministrationButton_Click;
 
 			SetPage();
 		}
 
+		private void AdministrationButton_Click(object sender, EventArgs e)
+		{
+			Intent administrationActivityIntent = new Intent(this.Context, typeof(AdministrationActivity));
+			this.StartActivity(administrationActivityIntent);
+		}
+
+		private async void QrCodeButton_Click(object sender, EventArgs e)
+		{
+			PermissionStatus status = await Permissions.CheckStatusAsync<Permissions.Camera>();
+
+			if (status != PermissionStatus.Granted)
+			{
+				status = await Permissions.RequestAsync<Permissions.Camera>();
+			}
+
+			if (status != PermissionStatus.Granted)
+				return;
+
+			MobileBarcodeScanner scanner = new MobileBarcodeScanner();
+			//Tell our scanner to use the default overlay
+			scanner.UseCustomOverlay = false;
+
+			//We can customize the top and bottom text of the default overlay
+			scanner.TopText = "Hold the camera up to the barcode\nAbout 6 inches away";
+			scanner.BottomText = "Wait for the barcode to automatically scan!";
+
+			Result result = await scanner.Scan();
+
+			if (result != null)
+			{
+				string reservationCode = null;
+				DroidUtils.GetQueryStringDictionaryFromURL(result.Text)?.TryGetValue("uniqueId", out reservationCode);
+				if (!string.IsNullOrEmpty(reservationCode?.Trim()))
+				{
+					this.submitProgress.Visibility = ViewStates.Visible;
+					//Verify the Reservation
+					this.verifyReservationTask = new VerifyReservationTask(this, reservationCode.Trim(), HotelApplication.Instance.InstallationId);
+					this.verifyReservationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+				}
+				else
+				{
+					UIHelper.ShowSnackBar(this.Activity, "Please try again", Snackbar.LengthShort);
+				}
+			}
+		}
+
+		private async void LogOutButton_Click(object sender, EventArgs e)
+		{
+			if (this.VerifyResevationClickRegulator.GetAndSet(nameof(VerifyReservationFragment)))
+				return;
+
+			await ServicesProvider.Account.Logout();
+
+			this.VerifyResevationClickRegulator.Reset(nameof(VerifyReservationFragment));
+
+			SetPage();
+		}
+
+		private void SubmitButton_Click(object sender, EventArgs e)
+		{
+			if (this.VerifyResevationClickRegulator.GetAndSet(nameof(VerifyReservationFragment)))
+				return;
+
+			if (IsFormValid())
+			{
+				//Verify the Reservation
+				this.submitProgress.Visibility = ViewStates.Visible;
+
+				bool checkForPartner = Utils.IsValidEmail(this.reservationCodeEditText.Text.Trim());
+
+				if (checkForPartner)
+				{
+					this.verifyPartnerTask = new VerifyPartnerTask(this, this.reservationCodeEditText.Text.Trim(), HotelApplication.Instance.InstallationId);
+					this.verifyPartnerTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+				}
+				else
+				{
+					this.verifyReservationTask = new VerifyReservationTask(this, this.reservationCodeEditText.Text.Trim(), HotelApplication.Instance.InstallationId);
+					this.verifyReservationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+				}
+			}
+		}
+
 		public void HandleVerifyReservationResult(bool validReservationCode, string message)
 		{
+			this.VerifyResevationClickRegulator.Reset(nameof(VerifyReservationFragment));
+
 			submitProgress.Visibility = ViewStates.Gone;
 
 			if (!string.IsNullOrEmpty(message))
@@ -267,7 +235,7 @@ namespace Hotel.Droid.Fragments
 
 							logOutButton.Visibility = ViewStates.Visible;
 
-							explanatoryTextView.Text = String.Format(this.Activity.GetString(Resource.String.verify_reservation_already_verified), roomNumber,checkoutDate);
+							explanatoryTextView.Text = String.Format(this.Activity.GetString(Resource.String.verify_reservation_already_verified), roomNumber, checkoutDate);
 							verifyReservationCardView.Visibility = ViewStates.Gone;
 							partnerCardView.Visibility = ViewStates.Gone;
 
@@ -295,6 +263,8 @@ namespace Hotel.Droid.Fragments
 
 		public void HandlePartnerSubmitResult(bool validPartnerCode, string message)
 		{
+			this.VerifyResevationClickRegulator.Reset(nameof(VerifyReservationFragment));
+
 			submitProgress.Visibility = ViewStates.Gone;
 
 			if (!string.IsNullOrEmpty(message))
@@ -339,10 +309,10 @@ namespace Hotel.Droid.Fragments
 
 		public void DisposeSubscriptions()
 		{
-			submitClickObservable?.Dispose();
-			qrCodeClickObservable?.Dispose();
-			logOutClickObservable?.Dispose();
-			administrationClickObservable?.Dispose();
+			submitButton.Click -= SubmitButton_Click;
+			logOutButton.Click -= LogOutButton_Click;
+			qrCodeButton.Click -= QrCodeButton_Click;
+			administrationButton.Click -= AdministrationButton_Click;
 
 			verifyReservationTask?.Cancel(true);
 			verifyReservationTask = null;
@@ -379,8 +349,8 @@ namespace Hotel.Droid.Fragments
 							return;
 
 						httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-						
-						HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetVerifyReservationUrl(this.reservationCode, this.installationId));;
+
+						HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetVerifyReservationUrl(this.reservationCode, this.installationId)); ;
 						string jsonResponse = await resultsResponse.Content.ReadAsStringAsync();
 						if (!string.IsNullOrEmpty(jsonResponse))
 						{
@@ -474,8 +444,8 @@ namespace Hotel.Droid.Fragments
 							return;
 
 						httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-						
-						HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetVerifyPartnerUrl(this.partnerCode, this.installationId));;
+
+						HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetVerifyPartnerUrl(this.partnerCode, this.installationId)); ;
 
 						string jsonResponse = await resultsResponse.Content.ReadAsStringAsync();
 						if (!string.IsNullOrEmpty(jsonResponse))
