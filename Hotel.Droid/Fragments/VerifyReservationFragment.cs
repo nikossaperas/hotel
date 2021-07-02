@@ -73,6 +73,11 @@ namespace Hotel.Droid.Fragments
 						   UIHelper.GetDarkTransparentColor(),  UIHelper.GetDarkTransparentColor()
 			});
 
+			submitButton.Click -= SubmitButton_Click;
+			logOutButton.Click -= LogOutButton_Click;
+			qrCodeButton.Click -= QrCodeButton_Click;
+			administrationButton.Click -= AdministrationButton_Click;
+
 			submitButton.Click += SubmitButton_Click;
 			logOutButton.Click += LogOutButton_Click;
 			qrCodeButton.Click += QrCodeButton_Click;
