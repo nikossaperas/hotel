@@ -6117,34 +6117,34 @@
                                 <color key="tintColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
                             </segmentedControl>
                             <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="su1-3K-bbl" userLabel="Time Intervals Stack View">
-                                <rect key="frame" x="44" y="357" width="309" height="33"/>
+                                <rect key="frame" x="44" y="357" width="320" height="33"/>
                                 <subviews>
                                     <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" scrollEnabled="NO" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" text="9-11a.m" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="z20-j6-2AJ" userLabel="Text View One">
-                                        <rect key="frame" x="0.0" y="0.0" width="77.333333333333329" height="33"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="80" height="33"/>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
-                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <fontDescription key="fontDescription" name="Laila-SemiBold" family="Laila SemiBold" pointSize="14"/>
                                         <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
                                     </textView>
                                     <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="12-14p.m" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="FhF-wt-hCW" userLabel="Text View Two">
-                                        <rect key="frame" x="77.333333333333343" y="0.0" width="77.333333333333343" height="33"/>
+                                        <rect key="frame" x="80" y="0.0" width="80" height="33"/>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
-                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <fontDescription key="fontDescription" name="Laila-SemiBold" family="Laila SemiBold" pointSize="14"/>
                                         <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
                                     </textView>
                                     <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" bounces="NO" scrollEnabled="NO" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" text="16-18p.m" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="PPv-6L-p8s" userLabel="Text View Three">
-                                        <rect key="frame" x="154.66666666666666" y="0.0" width="77" height="33"/>
+                                        <rect key="frame" x="160" y="0.0" width="80" height="33"/>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
-                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <fontDescription key="fontDescription" name="Laila-SemiBold" family="Laila SemiBold" pointSize="14"/>
                                         <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
                                     </textView>
                                     <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" bounces="NO" scrollEnabled="NO" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" text="19-21p.m" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="KV6-O8-84J" userLabel="Text View Four">
-                                        <rect key="frame" x="231.66666666666671" y="0.0" width="77.333333333333343" height="33"/>
+                                        <rect key="frame" x="240" y="0.0" width="80" height="33"/>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
-                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <fontDescription key="fontDescription" name="Laila-SemiBold" family="Laila SemiBold" pointSize="14"/>
                                         <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
                                     </textView>
                                 </subviews>
@@ -6161,10 +6161,80 @@
                                     <constraint firstItem="PPv-6L-p8s" firstAttribute="centerY" secondItem="su1-3K-bbl" secondAttribute="centerY" id="suc-IT-sEd"/>
                                 </constraints>
                             </stackView>
-                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="187-SA-pZP">
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="187-SA-pZP" userLabel="Sunbed Requests Table View">
                                 <rect key="frame" x="0.0" y="401" width="375" height="300"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="SunbedRequestsTableViewCell" rowHeight="43.666667938232422" id="h2N-8U-xYk" customClass="SunbedRequestsTableViewCell">
+                                        <rect key="frame" x="0.0" y="24.333333969116211" width="375" height="43.666667938232422"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="h2N-8U-xYk" id="ZpK-H3-1Q6">
+                                            <rect key="frame" x="0.0" y="0.0" width="375" height="43.666667938232422"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="A" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="IR1-PE-EIj" userLabel="Sunbed Number Text View">
+                                                    <rect key="frame" x="0.0" y="0.0" width="44" height="43.666666666666664"/>
+                                                    <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="44" id="F33-f8-OYR"/>
+                                                        <constraint firstAttribute="width" constant="44" id="FlC-3q-YAu"/>
+                                                    </constraints>
+                                                    <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="22"/>
+                                                    <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                                </textView>
+                                                <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="9mX-Ct-xgc">
+                                                    <rect key="frame" x="44" y="0.0" width="320" height="43.666666666666664"/>
+                                                    <subviews>
+                                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="07V-Km-Rai" userLabel="Button Zero">
+                                                            <rect key="frame" x="0.0" y="0.0" width="80" height="43.666666666666664"/>
+                                                            <state key="normal" title="B"/>
+                                                        </button>
+                                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="l1h-FW-fS7" userLabel="Button One">
+                                                            <rect key="frame" x="80" y="0.0" width="80" height="43.666666666666664"/>
+                                                            <state key="normal" title="B"/>
+                                                        </button>
+                                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rUC-ET-dg4" userLabel="Button Three">
+                                                            <rect key="frame" x="160" y="0.0" width="80" height="43.666666666666664"/>
+                                                            <state key="normal" title="B"/>
+                                                        </button>
+                                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ITO-sM-dLe" userLabel="Button Four">
+                                                            <rect key="frame" x="240" y="0.0" width="80" height="43.666666666666664"/>
+                                                            <state key="normal" title="B"/>
+                                                        </button>
+                                                    </subviews>
+                                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <constraints>
+                                                        <constraint firstItem="ITO-sM-dLe" firstAttribute="height" secondItem="9mX-Ct-xgc" secondAttribute="height" id="Ako-e3-lwD"/>
+                                                        <constraint firstAttribute="height" constant="44" id="am4-Ul-GQl"/>
+                                                        <constraint firstItem="l1h-FW-fS7" firstAttribute="height" secondItem="9mX-Ct-xgc" secondAttribute="height" id="oHX-Lr-VLa"/>
+                                                        <constraint firstItem="07V-Km-Rai" firstAttribute="height" secondItem="9mX-Ct-xgc" secondAttribute="height" id="pjF-Ul-AjE"/>
+                                                        <constraint firstItem="rUC-ET-dg4" firstAttribute="height" secondItem="9mX-Ct-xgc" secondAttribute="height" id="v4o-Sa-yLR"/>
+                                                    </constraints>
+                                                </stackView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="IR1-PE-EIj" firstAttribute="height" secondItem="ZpK-H3-1Q6" secondAttribute="height" id="Iaq-Uz-FOq"/>
+                                                <constraint firstItem="9mX-Ct-xgc" firstAttribute="height" secondItem="ZpK-H3-1Q6" secondAttribute="height" id="MH0-mR-T8i"/>
+                                                <constraint firstItem="IR1-PE-EIj" firstAttribute="leading" secondItem="ZpK-H3-1Q6" secondAttribute="leading" id="Yn5-VA-N6p"/>
+                                                <constraint firstItem="IR1-PE-EIj" firstAttribute="centerY" secondItem="ZpK-H3-1Q6" secondAttribute="centerY" id="ZWI-fB-7ur"/>
+                                                <constraint firstItem="9mX-Ct-xgc" firstAttribute="trailing" secondItem="ZpK-H3-1Q6" secondAttribute="trailing" constant="-11" id="djg-9t-Qm9"/>
+                                                <constraint firstItem="9mX-Ct-xgc" firstAttribute="centerY" secondItem="ZpK-H3-1Q6" secondAttribute="centerY" id="htB-2v-ISJ"/>
+                                                <constraint firstItem="9mX-Ct-xgc" firstAttribute="leading" secondItem="IR1-PE-EIj" secondAttribute="trailing" id="vYA-IV-j0c"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="SunbedNumberTextView" destination="IR1-PE-EIj" id="N03-oc-aUF"/>
+                                            <outlet property="TimeIntervalButtonOne" destination="l1h-FW-fS7" id="NKR-4q-a9e"/>
+                                            <outlet property="TimeIntervalButtonZero" destination="07V-Km-Rai" id="Ipr-Ub-s4x"/>
+                                        </connections>
+                                    </tableViewCell>
+                                </prototypes>
                             </tableView>
+                            <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" style="whiteLarge" translatesAutoresizingMaskIntoConstraints="NO" id="BEm-An-Eum" userLabel="Sunbed Requests Medium Activity Indicator">
+                                <rect key="frame" x="169" y="532.33333333333337" width="37" height="37"/>
+                                <color key="color" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                            </activityIndicatorView>
                             <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="2LZ-kS-ALE" userLabel="Message Text View">
                                 <rect key="frame" x="22" y="529" width="331" height="44"/>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -6194,12 +6264,13 @@
                         <constraints>
                             <constraint firstItem="XgF-I7-dFR" firstAttribute="top" secondItem="WgR-Ih-nhG" secondAttribute="bottom" constant="22" id="0Ul-Bl-ti4"/>
                             <constraint firstItem="Zlo-iG-gOo" firstAttribute="centerX" secondItem="WgR-Ih-nhG" secondAttribute="centerX" id="1hJ-Pt-Vfe"/>
-                            <constraint firstItem="su1-3K-bbl" firstAttribute="trailing" secondItem="GIf-TW-0ll" secondAttribute="trailing" constant="-22" id="2II-O7-Tt7"/>
+                            <constraint firstItem="su1-3K-bbl" firstAttribute="trailing" secondItem="GIf-TW-0ll" secondAttribute="trailing" constant="-11" id="2II-O7-Tt7"/>
                             <constraint firstItem="0eK-5c-eX3" firstAttribute="width" secondItem="GIf-TW-0ll" secondAttribute="width" constant="-17.5" id="3JP-wk-xbz"/>
                             <constraint firstItem="187-SA-pZP" firstAttribute="leading" secondItem="GIf-TW-0ll" secondAttribute="leading" id="3QG-Y8-gte"/>
                             <constraint firstAttribute="trailing" secondItem="2LZ-kS-ALE" secondAttribute="trailing" constant="22" id="6PL-QM-em5"/>
                             <constraint firstItem="WgR-Ih-nhG" firstAttribute="centerX" secondItem="GIf-TW-0ll" secondAttribute="centerX" id="BBQ-pS-DZn"/>
                             <constraint firstItem="su1-3K-bbl" firstAttribute="top" secondItem="oYr-vN-VU6" secondAttribute="bottom" constant="11" id="Hp3-fn-kTr"/>
+                            <constraint firstItem="BEm-An-Eum" firstAttribute="centerY" secondItem="187-SA-pZP" secondAttribute="centerY" id="IlH-ZK-SRy"/>
                             <constraint firstItem="oYr-vN-VU6" firstAttribute="top" secondItem="0eK-5c-eX3" secondAttribute="bottom" constant="11" id="KZx-bM-5Wy"/>
                             <constraint firstItem="187-SA-pZP" firstAttribute="top" secondItem="su1-3K-bbl" secondAttribute="bottom" constant="11" id="LOg-8H-sne"/>
                             <constraint firstItem="2LZ-kS-ALE" firstAttribute="centerY" secondItem="187-SA-pZP" secondAttribute="centerY" id="MP1-MQ-ICu"/>
@@ -6208,6 +6279,7 @@
                             <constraint firstItem="WgR-Ih-nhG" firstAttribute="trailing" secondItem="GIf-TW-0ll" secondAttribute="trailing" constant="-22" id="Yhx-59-Wt2"/>
                             <constraint firstItem="oYr-vN-VU6" firstAttribute="centerX" secondItem="GIf-TW-0ll" secondAttribute="centerX" id="Yku-oa-nWx"/>
                             <constraint firstItem="187-SA-pZP" firstAttribute="bottom" secondItem="WgR-Ih-nhG" secondAttribute="top" constant="-11" id="aMO-3o-sum"/>
+                            <constraint firstItem="BEm-An-Eum" firstAttribute="centerX" secondItem="187-SA-pZP" secondAttribute="centerX" id="b81-cI-Lte"/>
                             <constraint firstItem="WgR-Ih-nhG" firstAttribute="leading" secondItem="GIf-TW-0ll" secondAttribute="leading" constant="22" id="eag-7j-dKT"/>
                             <constraint firstItem="Zlo-iG-gOo" firstAttribute="centerY" secondItem="WgR-Ih-nhG" secondAttribute="centerY" id="ekA-nx-MN1"/>
                             <constraint firstItem="su1-3K-bbl" firstAttribute="leading" secondItem="GIf-TW-0ll" secondAttribute="leading" constant="44" id="epV-VM-Rmc"/>
@@ -6229,6 +6301,11 @@
                         <outlet property="SunbedHButton" destination="FRe-qM-q6W" id="RiK-vw-oTj"/>
                         <outlet property="SunbedIButton" destination="Uef-aR-ssY" id="vq2-6h-Bjt"/>
                         <outlet property="SunbedJButton" destination="mmI-5e-Kwa" id="64l-lT-0Ns"/>
+                        <outlet property="SunbedRequestSubmitActivityIndicator" destination="Zlo-iG-gOo" id="Ipg-p0-CE6"/>
+                        <outlet property="SunbedRequestSubmitButton" destination="WgR-Ih-nhG" id="Ozj-eQ-rhz"/>
+                        <outlet property="SunbedRequestsActivityIndicator" destination="BEm-An-Eum" id="fAY-oT-Chc"/>
+                        <outlet property="SunbedRequestsMessageTextView" destination="2LZ-kS-ALE" id="SvT-tO-JCV"/>
+                        <outlet property="SunbedRequestsTableView" destination="187-SA-pZP" id="5rc-2m-D5j"/>
                         <outlet property="SunbedTextViewA" destination="sFM-Jm-89I" id="EPP-yC-O8R"/>
                         <outlet property="SunbedTextViewB" destination="8tO-1h-kxk" id="mqT-2j-idC"/>
                         <outlet property="SunbedTextViewC" destination="JAZ-no-TRS" id="oeU-25-6L8"/>
@@ -6239,6 +6316,7 @@
                         <outlet property="SunbedTextViewH" destination="d0c-Uq-wXX" id="3wA-NU-6r8"/>
                         <outlet property="SunbedTextViewI" destination="LnI-x3-gtp" id="etk-CB-zYA"/>
                         <outlet property="SunbedTextViewJ" destination="63o-J0-y5k" id="H2b-fA-0ub"/>
+                        <outlet property="TimeIntervalSegmentedControl" destination="oYr-vN-VU6" id="bhN-7g-iin"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="myC-fM-kDB" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>

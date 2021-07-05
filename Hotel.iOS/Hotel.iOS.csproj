@@ -448,6 +448,10 @@
     <Compile Include="ViewControllers\SunbedRequestViewController.designer.cs">
       <DependentUpon>SunbedRequestViewController.cs</DependentUpon>
     </Compile>
+    <Compile Include="TableCells\SunbedRequestsTableViewCell.cs" />
+    <Compile Include="TableCells\SunbedRequestsTableViewCell.designer.cs">
+      <DependentUpon>SunbedRequestsTableViewCell.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">

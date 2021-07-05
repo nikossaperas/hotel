@@ -49,6 +49,21 @@ namespace Hotel.iOS
 		UIKit.UIButton SunbedJButton { get; set; }
 
 		[Outlet]
+		UIKit.UIActivityIndicatorView SunbedRequestsActivityIndicator { get; set; }
+
+		[Outlet]
+		UIKit.UITextView SunbedRequestsMessageTextView { get; set; }
+
+		[Outlet]
+		UIKit.UITableView SunbedRequestsTableView { get; set; }
+
+		[Outlet]
+		UIKit.UIActivityIndicatorView SunbedRequestSubmitActivityIndicator { get; set; }
+
+		[Outlet]
+		UIKit.UIButton SunbedRequestSubmitButton { get; set; }
+
+		[Outlet]
 		UIKit.UITextView SunbedTextViewA { get; set; }
 
 		[Outlet]
@@ -77,6 +92,9 @@ namespace Hotel.iOS
 
 		[Outlet]
 		UIKit.UITextView SunbedTextViewJ { get; set; }
+
+		[Outlet]
+		UIKit.UISegmentedControl TimeIntervalSegmentedControl { get; set; }
 		
 		void ReleaseDesignerOutlets ()
 		{
@@ -188,6 +206,36 @@ namespace Hotel.iOS
 			if (SunbedTextViewJ != null) {
 				SunbedTextViewJ.Dispose ();
 				SunbedTextViewJ = null;
+			}
+
+			if (TimeIntervalSegmentedControl != null) {
+				TimeIntervalSegmentedControl.Dispose ();
+				TimeIntervalSegmentedControl = null;
+			}
+
+			if (SunbedRequestsTableView != null) {
+				SunbedRequestsTableView.Dispose ();
+				SunbedRequestsTableView = null;
+			}
+
+			if (SunbedRequestsActivityIndicator != null) {
+				SunbedRequestsActivityIndicator.Dispose ();
+				SunbedRequestsActivityIndicator = null;
+			}
+
+			if (SunbedRequestsMessageTextView != null) {
+				SunbedRequestsMessageTextView.Dispose ();
+				SunbedRequestsMessageTextView = null;
+			}
+
+			if (SunbedRequestSubmitButton != null) {
+				SunbedRequestSubmitButton.Dispose ();
+				SunbedRequestSubmitButton = null;
+			}
+
+			if (SunbedRequestSubmitActivityIndicator != null) {
+				SunbedRequestSubmitActivityIndicator.Dispose ();
+				SunbedRequestSubmitActivityIndicator = null;
 			}
 		}
 	}
