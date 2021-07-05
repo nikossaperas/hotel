@@ -5783,6 +5783,17 @@
                                                 </constraints>
                                                 <state key="normal" image="LeftSunbed"/>
                                             </button>
+                                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="B" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="8tO-1h-kxk" userLabel="Sunbed Text View B">
+                                                <rect key="frame" x="51" y="26.999999999999986" width="16" height="16"/>
+                                                <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="16" id="ODj-eO-uX6"/>
+                                                    <constraint firstAttribute="height" constant="16" id="ve1-go-wMZ"/>
+                                                </constraints>
+                                                <color key="textColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="calibratedRGB"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                            </textView>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="HDp-IL-gAr" userLabel="SunbedA Button">
                                                 <rect key="frame" x="11" y="80.999999999999986" width="48" height="48.000000000000014"/>
                                                 <constraints>
@@ -5805,8 +5816,10 @@
                                         </subviews>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <constraints>
+                                            <constraint firstItem="8tO-1h-kxk" firstAttribute="centerY" secondItem="cGB-mU-sRJ" secondAttribute="centerY" id="0no-kg-y86"/>
                                             <constraint firstAttribute="width" constant="70" id="6yM-t7-iMo"/>
                                             <constraint firstItem="cGB-mU-sRJ" firstAttribute="top" secondItem="szh-Zm-P7I" secondAttribute="top" constant="11" id="AQN-eA-DGr"/>
+                                            <constraint firstItem="8tO-1h-kxk" firstAttribute="centerX" secondItem="cGB-mU-sRJ" secondAttribute="trailing" id="C03-GB-MRb"/>
                                             <constraint firstAttribute="height" constant="140" id="Cie-Vw-Xrx"/>
                                             <constraint firstItem="sFM-Jm-89I" firstAttribute="centerY" secondItem="HDp-IL-gAr" secondAttribute="centerY" id="DYa-9M-bof"/>
                                             <constraint firstItem="cGB-mU-sRJ" firstAttribute="leading" secondItem="szh-Zm-P7I" secondAttribute="leading" constant="11" id="JX4-pf-TDh"/>
@@ -5829,6 +5842,17 @@
                                                 </constraints>
                                                 <state key="normal" image="RightSunbed"/>
                                             </button>
+                                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="F" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Xev-22-dj9" userLabel="Sunbed Text View F">
+                                                <rect key="frame" x="3" y="26.999999999999986" width="16" height="16"/>
+                                                <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="16" id="HQj-CF-LzL"/>
+                                                    <constraint firstAttribute="height" constant="16" id="OUw-JE-gbn"/>
+                                                </constraints>
+                                                <color key="textColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="calibratedRGB"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                            </textView>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wR1-G5-yjj" userLabel="SunbedG Button">
                                                 <rect key="frame" x="11" y="80.999999999999986" width="48" height="48.000000000000014"/>
                                                 <constraints>
@@ -5837,16 +5861,31 @@
                                                 </constraints>
                                                 <state key="normal" image="RightSunbed"/>
                                             </button>
+                                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="G" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Cu3-oc-VPZ" userLabel="Sunbed Text View G">
+                                                <rect key="frame" x="3" y="96.999999999999986" width="16" height="16"/>
+                                                <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="16" id="0vy-4S-5YB"/>
+                                                    <constraint firstAttribute="width" constant="16" id="DwM-8d-QRt"/>
+                                                </constraints>
+                                                <color key="textColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="calibratedRGB"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                            </textView>
                                         </subviews>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <constraints>
                                             <constraint firstAttribute="width" constant="70" id="0I9-tE-gOE"/>
-                                            <constraint firstAttribute="trailing" secondItem="wR1-G5-yjj" secondAttribute="trailing" constant="11" id="4W2-0q-oEq"/>
+                                            <constraint firstItem="wR1-G5-yjj" firstAttribute="trailing" secondItem="UEo-tp-bM6" secondAttribute="trailing" constant="-11" id="4W2-0q-oEq"/>
                                             <constraint firstItem="fiu-1g-4E6" firstAttribute="leading" secondItem="UEo-tp-bM6" secondAttribute="leading" constant="11" id="Fpi-uj-Kxo"/>
-                                            <constraint firstAttribute="trailing" secondItem="fiu-1g-4E6" secondAttribute="trailing" constant="11" id="Ovh-53-Xne"/>
+                                            <constraint firstItem="fiu-1g-4E6" firstAttribute="trailing" secondItem="UEo-tp-bM6" secondAttribute="trailing" constant="-11" id="Ovh-53-Xne"/>
+                                            <constraint firstItem="Xev-22-dj9" firstAttribute="centerY" secondItem="fiu-1g-4E6" secondAttribute="centerY" id="Trn-Zu-lcn"/>
                                             <constraint firstItem="wR1-G5-yjj" firstAttribute="leading" secondItem="UEo-tp-bM6" secondAttribute="leading" constant="11" id="ZU5-b5-cKf"/>
                                             <constraint firstAttribute="height" constant="140" id="ZXn-5q-uhg"/>
+                                            <constraint firstItem="Cu3-oc-VPZ" firstAttribute="centerY" secondItem="wR1-G5-yjj" secondAttribute="centerY" id="bNs-ds-GPk"/>
                                             <constraint firstAttribute="bottom" secondItem="wR1-G5-yjj" secondAttribute="bottom" constant="11" id="hLD-ey-eRq"/>
+                                            <constraint firstItem="Cu3-oc-VPZ" firstAttribute="centerX" secondItem="wR1-G5-yjj" secondAttribute="leading" id="p4V-dW-YHf"/>
+                                            <constraint firstItem="Xev-22-dj9" firstAttribute="centerX" secondItem="fiu-1g-4E6" secondAttribute="leading" id="vus-Bl-RJF"/>
                                             <constraint firstItem="wR1-G5-yjj" firstAttribute="top" secondItem="fiu-1g-4E6" secondAttribute="bottom" constant="22" id="y1x-PZ-SA4"/>
                                             <constraint firstItem="fiu-1g-4E6" firstAttribute="top" secondItem="UEo-tp-bM6" secondAttribute="top" constant="11" id="zhR-DJ-lup"/>
                                         </constraints>
@@ -5862,6 +5901,17 @@
                                                 </constraints>
                                                 <state key="normal" image="TopSunbed"/>
                                             </button>
+                                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="C" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="JAZ-no-TRS" userLabel="Sunbed Text View C">
+                                                <rect key="frame" x="27" y="51.000000000000007" width="16" height="15.999999999999993"/>
+                                                <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="16" id="akw-fn-cLM"/>
+                                                    <constraint firstAttribute="height" constant="16" id="xcv-EZ-FPc"/>
+                                                </constraints>
+                                                <color key="textColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="calibratedRGB"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                            </textView>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="v0S-9Z-TbT" userLabel="SunbedD Button">
                                                 <rect key="frame" x="80.999999999999986" y="11" width="48.000000000000014" height="48"/>
                                                 <constraints>
@@ -5870,6 +5920,17 @@
                                                 </constraints>
                                                 <state key="normal" image="TopSunbed"/>
                                             </button>
+                                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="D" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="3Ad-H8-0iS" userLabel="Sunbed Text View D">
+                                                <rect key="frame" x="96.999999999999986" y="51.000000000000007" width="16" height="15.999999999999993"/>
+                                                <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="16" id="BNk-s4-w8b"/>
+                                                    <constraint firstAttribute="width" constant="16" id="iRJ-ic-RCX"/>
+                                                </constraints>
+                                                <color key="textColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="calibratedRGB"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                            </textView>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="cVY-Kb-zl1" userLabel="SunbedE Button">
                                                 <rect key="frame" x="151" y="11" width="48" height="48"/>
                                                 <constraints>
@@ -5878,21 +5939,38 @@
                                                 </constraints>
                                                 <state key="normal" image="TopSunbed"/>
                                             </button>
+                                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="E" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="pnu-Ge-htF" userLabel="Sunbed Text View E">
+                                                <rect key="frame" x="167" y="51.000000000000007" width="16" height="15.999999999999993"/>
+                                                <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="16" id="AQK-qs-ej3"/>
+                                                    <constraint firstAttribute="width" constant="16" id="VwF-0u-egp"/>
+                                                </constraints>
+                                                <color key="textColor" red="0.74509803919999995" green="0.80000000000000004" blue="0.85882352939999995" alpha="1" colorSpace="calibratedRGB"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                            </textView>
                                         </subviews>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <constraints>
                                             <constraint firstItem="cVY-Kb-zl1" firstAttribute="leading" secondItem="v0S-9Z-TbT" secondAttribute="trailing" constant="22" id="19W-Hl-zi7"/>
-                                            <constraint firstAttribute="trailing" secondItem="cVY-Kb-zl1" secondAttribute="trailing" constant="11" id="8Iz-Z6-aPN"/>
+                                            <constraint firstItem="cVY-Kb-zl1" firstAttribute="trailing" secondItem="9IM-R1-Ydu" secondAttribute="trailing" constant="-11" id="8Iz-Z6-aPN"/>
                                             <constraint firstItem="v0S-9Z-TbT" firstAttribute="top" secondItem="9IM-R1-Ydu" secondAttribute="top" constant="11" id="AWc-Zy-72M"/>
-                                            <constraint firstAttribute="bottom" secondItem="v0S-9Z-TbT" secondAttribute="bottom" constant="11" id="Meh-fg-ePQ"/>
+                                            <constraint firstItem="3Ad-H8-0iS" firstAttribute="centerX" secondItem="v0S-9Z-TbT" secondAttribute="centerX" id="Fgw-pQ-nGQ"/>
+                                            <constraint firstItem="JAZ-no-TRS" firstAttribute="centerY" secondItem="X9E-ld-ng3" secondAttribute="bottom" id="GLs-pW-BKF"/>
+                                            <constraint firstItem="pnu-Ge-htF" firstAttribute="centerY" secondItem="cVY-Kb-zl1" secondAttribute="bottom" id="MCg-9S-BTD"/>
+                                            <constraint firstItem="v0S-9Z-TbT" firstAttribute="bottom" secondItem="9IM-R1-Ydu" secondAttribute="bottom" constant="-11" id="Meh-fg-ePQ"/>
                                             <constraint firstItem="X9E-ld-ng3" firstAttribute="top" secondItem="9IM-R1-Ydu" secondAttribute="top" constant="11" id="ZBT-gz-Fhe"/>
-                                            <constraint firstAttribute="bottom" secondItem="cVY-Kb-zl1" secondAttribute="bottom" constant="11" id="bMC-3I-EuN"/>
+                                            <constraint firstItem="cVY-Kb-zl1" firstAttribute="bottom" secondItem="9IM-R1-Ydu" secondAttribute="bottom" constant="-11" id="bMC-3I-EuN"/>
                                             <constraint firstItem="v0S-9Z-TbT" firstAttribute="leading" secondItem="X9E-ld-ng3" secondAttribute="trailing" constant="22" id="cRt-JA-g3w"/>
-                                            <constraint firstAttribute="bottom" secondItem="X9E-ld-ng3" secondAttribute="bottom" constant="11" id="hZA-2L-gHV"/>
+                                            <constraint firstItem="JAZ-no-TRS" firstAttribute="centerX" secondItem="X9E-ld-ng3" secondAttribute="centerX" id="dyC-rs-tzt"/>
+                                            <constraint firstItem="pnu-Ge-htF" firstAttribute="centerX" secondItem="cVY-Kb-zl1" secondAttribute="centerX" id="fG5-b4-Oq9"/>
+                                            <constraint firstItem="X9E-ld-ng3" firstAttribute="bottom" secondItem="9IM-R1-Ydu" secondAttribute="bottom" constant="-11" id="hZA-2L-gHV"/>
                                             <constraint firstAttribute="width" constant="210" id="huz-pZ-fKZ"/>
                                             <constraint firstItem="cVY-Kb-zl1" firstAttribute="top" secondItem="9IM-R1-Ydu" secondAttribute="top" constant="11" id="pLs-Kx-ynd"/>
                                             <constraint firstItem="X9E-ld-ng3" firstAttribute="leading" secondItem="9IM-R1-Ydu" secondAttribute="leading" constant="11" id="t2t-QE-2yL"/>
                                             <constraint firstAttribute="height" constant="70" id="vuc-yI-WfF"/>
+                                            <constraint firstItem="3Ad-H8-0iS" firstAttribute="centerY" secondItem="v0S-9Z-TbT" secondAttribute="bottom" id="yFo-9b-mG7"/>
                                         </constraints>
                                     </view>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="H6l-I0-B0i" userLabel="Bottom Sunbeds View">
@@ -5906,6 +5984,17 @@
                                                 </constraints>
                                                 <state key="normal" image="BottomSunbed"/>
                                             </button>
+                                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="J" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="63o-J0-y5k" userLabel="Sunbed Text View J">
+                                                <rect key="frame" x="27" y="3" width="16" height="16"/>
+                                                <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="16" id="bfx-SN-l8v"/>
+                                                    <constraint firstAttribute="width" constant="16" id="zUJ-0N-lnz"/>
+                                                </constraints>
+                                                <color key="textColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="calibratedRGB"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                            </textView>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Uef-aR-ssY" userLabel="SunbedI Button">
                                                 <rect key="frame" x="80.999999999999986" y="11" width="48.000000000000014" height="48"/>
                                                 <constraints>
@@ -5914,6 +6003,17 @@
                                                 </constraints>
                                                 <state key="normal" image="BottomSunbed"/>
                                             </button>
+                                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="I" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="LnI-x3-gtp" userLabel="Sunbed Text View I">
+                                                <rect key="frame" x="96.999999999999986" y="3" width="16" height="16"/>
+                                                <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="16" id="OlM-uk-B2V"/>
+                                                    <constraint firstAttribute="height" constant="16" id="bnY-7m-vuE"/>
+                                                </constraints>
+                                                <color key="textColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="calibratedRGB"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                            </textView>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="FRe-qM-q6W" userLabel="SunbedH Button">
                                                 <rect key="frame" x="151" y="11" width="48" height="48"/>
                                                 <constraints>
@@ -5922,21 +6022,38 @@
                                                 </constraints>
                                                 <state key="normal" image="BottomSunbed"/>
                                             </button>
+                                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="H" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="d0c-Uq-wXX" userLabel="Sunbed Text View H">
+                                                <rect key="frame" x="167" y="3" width="16" height="16"/>
+                                                <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="16" id="IWM-5z-rQb"/>
+                                                    <constraint firstAttribute="height" constant="16" id="ejt-fF-g9t"/>
+                                                </constraints>
+                                                <color key="textColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="calibratedRGB"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                            </textView>
                                         </subviews>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <constraints>
                                             <constraint firstItem="FRe-qM-q6W" firstAttribute="leading" secondItem="Uef-aR-ssY" secondAttribute="trailing" constant="22" id="93Q-JT-5Ga"/>
                                             <constraint firstAttribute="bottom" secondItem="mmI-5e-Kwa" secondAttribute="bottom" constant="11" id="Dpo-mk-H9P"/>
+                                            <constraint firstItem="LnI-x3-gtp" firstAttribute="centerY" secondItem="Uef-aR-ssY" secondAttribute="top" id="I06-aM-fkf"/>
                                             <constraint firstAttribute="trailing" secondItem="FRe-qM-q6W" secondAttribute="trailing" constant="11" id="JiS-BX-tkA"/>
                                             <constraint firstAttribute="bottom" secondItem="FRe-qM-q6W" secondAttribute="bottom" constant="11" id="O33-On-Qsv"/>
                                             <constraint firstItem="FRe-qM-q6W" firstAttribute="top" secondItem="H6l-I0-B0i" secondAttribute="top" constant="11" id="Ovr-dV-E40"/>
+                                            <constraint firstItem="63o-J0-y5k" firstAttribute="centerX" secondItem="mmI-5e-Kwa" secondAttribute="centerX" id="W7V-t1-v8S"/>
                                             <constraint firstItem="mmI-5e-Kwa" firstAttribute="top" secondItem="H6l-I0-B0i" secondAttribute="top" constant="11" id="ZZM-Mf-Ch3"/>
                                             <constraint firstItem="mmI-5e-Kwa" firstAttribute="leading" secondItem="H6l-I0-B0i" secondAttribute="leading" constant="11" id="b2w-ha-l2x"/>
                                             <constraint firstAttribute="height" constant="70" id="bUU-6N-0Ls"/>
+                                            <constraint firstItem="d0c-Uq-wXX" firstAttribute="centerY" secondItem="FRe-qM-q6W" secondAttribute="top" id="bnb-5m-es0"/>
                                             <constraint firstAttribute="width" constant="210" id="c80-8a-Dyy"/>
+                                            <constraint firstItem="LnI-x3-gtp" firstAttribute="centerX" secondItem="Uef-aR-ssY" secondAttribute="centerX" id="f9s-6F-SFY"/>
+                                            <constraint firstItem="63o-J0-y5k" firstAttribute="centerY" secondItem="mmI-5e-Kwa" secondAttribute="top" id="kq0-ZM-z4s"/>
                                             <constraint firstItem="Uef-aR-ssY" firstAttribute="leading" secondItem="mmI-5e-Kwa" secondAttribute="trailing" constant="22" id="lnx-EO-meH"/>
                                             <constraint firstItem="Uef-aR-ssY" firstAttribute="top" secondItem="H6l-I0-B0i" secondAttribute="top" constant="11" id="myW-m2-JY8"/>
                                             <constraint firstAttribute="bottom" secondItem="Uef-aR-ssY" secondAttribute="bottom" constant="11" id="tK9-gi-OLi"/>
+                                            <constraint firstItem="d0c-Uq-wXX" firstAttribute="centerX" secondItem="FRe-qM-q6W" secondAttribute="centerX" id="ybE-kf-lbP"/>
                                         </constraints>
                                     </view>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Rae-CI-kE6" userLabel="Pool Outer View">
@@ -6010,6 +6127,15 @@
                         <outlet property="SunbedIButton" destination="Uef-aR-ssY" id="vq2-6h-Bjt"/>
                         <outlet property="SunbedJButton" destination="mmI-5e-Kwa" id="64l-lT-0Ns"/>
                         <outlet property="SunbedTextViewA" destination="sFM-Jm-89I" id="EPP-yC-O8R"/>
+                        <outlet property="SunbedTextViewB" destination="8tO-1h-kxk" id="mqT-2j-idC"/>
+                        <outlet property="SunbedTextViewC" destination="JAZ-no-TRS" id="oeU-25-6L8"/>
+                        <outlet property="SunbedTextViewD" destination="3Ad-H8-0iS" id="BX4-dZ-01W"/>
+                        <outlet property="SunbedTextViewE" destination="pnu-Ge-htF" id="UDj-49-iKl"/>
+                        <outlet property="SunbedTextViewF" destination="Xev-22-dj9" id="OfL-oH-u0Q"/>
+                        <outlet property="SunbedTextViewG" destination="Cu3-oc-VPZ" id="urf-ag-4aC"/>
+                        <outlet property="SunbedTextViewH" destination="d0c-Uq-wXX" id="3wA-NU-6r8"/>
+                        <outlet property="SunbedTextViewI" destination="LnI-x3-gtp" id="etk-CB-zYA"/>
+                        <outlet property="SunbedTextViewJ" destination="63o-J0-y5k" id="H2b-fA-0ub"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="myC-fM-kDB" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>

@@ -50,6 +50,33 @@ namespace Hotel.iOS
 
 		[Outlet]
 		UIKit.UITextView SunbedTextViewA { get; set; }
+
+		[Outlet]
+		UIKit.UITextView SunbedTextViewB { get; set; }
+
+		[Outlet]
+		UIKit.UITextView SunbedTextViewC { get; set; }
+
+		[Outlet]
+		UIKit.UITextView SunbedTextViewD { get; set; }
+
+		[Outlet]
+		UIKit.UITextView SunbedTextViewE { get; set; }
+
+		[Outlet]
+		UIKit.UITextView SunbedTextViewF { get; set; }
+
+		[Outlet]
+		UIKit.UITextView SunbedTextViewG { get; set; }
+
+		[Outlet]
+		UIKit.UITextView SunbedTextViewH { get; set; }
+
+		[Outlet]
+		UIKit.UITextView SunbedTextViewI { get; set; }
+
+		[Outlet]
+		UIKit.UITextView SunbedTextViewJ { get; set; }
 		
 		void ReleaseDesignerOutlets ()
 		{
@@ -116,6 +143,51 @@ namespace Hotel.iOS
 			if (SunbedTextViewA != null) {
 				SunbedTextViewA.Dispose ();
 				SunbedTextViewA = null;
+			}
+
+			if (SunbedTextViewB != null) {
+				SunbedTextViewB.Dispose ();
+				SunbedTextViewB = null;
+			}
+
+			if (SunbedTextViewC != null) {
+				SunbedTextViewC.Dispose ();
+				SunbedTextViewC = null;
+			}
+
+			if (SunbedTextViewD != null) {
+				SunbedTextViewD.Dispose ();
+				SunbedTextViewD = null;
+			}
+
+			if (SunbedTextViewE != null) {
+				SunbedTextViewE.Dispose ();
+				SunbedTextViewE = null;
+			}
+
+			if (SunbedTextViewF != null) {
+				SunbedTextViewF.Dispose ();
+				SunbedTextViewF = null;
+			}
+
+			if (SunbedTextViewG != null) {
+				SunbedTextViewG.Dispose ();
+				SunbedTextViewG = null;
+			}
+
+			if (SunbedTextViewH != null) {
+				SunbedTextViewH.Dispose ();
+				SunbedTextViewH = null;
+			}
+
+			if (SunbedTextViewI != null) {
+				SunbedTextViewI.Dispose ();
+				SunbedTextViewI = null;
+			}
+
+			if (SunbedTextViewJ != null) {
+				SunbedTextViewJ.Dispose ();
+				SunbedTextViewJ = null;
 			}
 		}
 	}

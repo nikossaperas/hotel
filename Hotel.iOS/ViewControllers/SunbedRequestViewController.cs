@@ -72,6 +72,57 @@ namespace Hotel.iOS
             this.SunbedTextViewA.Layer.CornerRadius = 8;
             this.SunbedTextViewA.Layer.MasksToBounds = true;
 
+            this.SunbedTextViewB.TextContainerInset = UIEdgeInsets.Zero;
+            this.SunbedTextViewB.TextContainer.LineFragmentPadding = 0;
+            this.SunbedTextViewB.Layer.CornerRadius = 8;
+            this.SunbedTextViewB.Layer.MasksToBounds = true;
+
+            
+            this.SunbedTextViewC.TextContainerInset = UIEdgeInsets.Zero;
+            this.SunbedTextViewC.TextContainer.LineFragmentPadding = 0;
+            this.SunbedTextViewC.Layer.CornerRadius = 8;
+            this.SunbedTextViewC.Layer.MasksToBounds = true;
+           
+            this.SunbedTextViewD.TextContainerInset = UIEdgeInsets.Zero;
+            this.SunbedTextViewD.TextContainer.LineFragmentPadding = 0;
+            this.SunbedTextViewD.Layer.CornerRadius = 8;
+            this.SunbedTextViewD.Layer.MasksToBounds = true;
+
+           
+            this.SunbedTextViewE.TextContainerInset = UIEdgeInsets.Zero;
+            this.SunbedTextViewE.TextContainer.LineFragmentPadding = 0;
+            this.SunbedTextViewE.Layer.CornerRadius = 8;
+            this.SunbedTextViewE.Layer.MasksToBounds = true;
+
+           
+            this.SunbedTextViewF.TextContainerInset = UIEdgeInsets.Zero;
+            this.SunbedTextViewF.TextContainer.LineFragmentPadding = 0;
+            this.SunbedTextViewF.Layer.CornerRadius = 8;
+            this.SunbedTextViewF.Layer.MasksToBounds = true;
+
+            
+            this.SunbedTextViewG.TextContainerInset = UIEdgeInsets.Zero;
+            this.SunbedTextViewG.TextContainer.LineFragmentPadding = 0;
+            this.SunbedTextViewG.Layer.CornerRadius = 8;
+            this.SunbedTextViewG.Layer.MasksToBounds = true;
+
+           
+            this.SunbedTextViewH.TextContainerInset = UIEdgeInsets.Zero;
+            this.SunbedTextViewH.TextContainer.LineFragmentPadding = 0;
+            this.SunbedTextViewH.Layer.CornerRadius = 8;
+            this.SunbedTextViewH.Layer.MasksToBounds = true;
+
+          
+            this.SunbedTextViewI.TextContainerInset = UIEdgeInsets.Zero;
+            this.SunbedTextViewI.TextContainer.LineFragmentPadding = 0;
+            this.SunbedTextViewI.Layer.CornerRadius = 8;
+            this.SunbedTextViewI.Layer.MasksToBounds = true;
+
+            
+            this.SunbedTextViewJ.TextContainerInset = UIEdgeInsets.Zero;
+            this.SunbedTextViewJ.TextContainer.LineFragmentPadding = 0;
+            this.SunbedTextViewJ.Layer.CornerRadius = 8;
+            this.SunbedTextViewJ.Layer.MasksToBounds = true;
         }
 
         public override void ViewWillAppear(bool animated)
@@ -84,7 +135,6 @@ namespace Hotel.iOS
             BindSubscriptions();
             InitFlow();
         }
-
 
         public override void BindSubscriptions()
         {
