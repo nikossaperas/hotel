@@ -5791,18 +5791,31 @@
                                                 </constraints>
                                                 <state key="normal" image="LeftSunbed"/>
                                             </button>
+                                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="A" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="sFM-Jm-89I" userLabel="Sunbed Text View A">
+                                                <rect key="frame" x="51" y="96.999999999999986" width="16" height="16"/>
+                                                <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="16" id="hGs-um-zvd"/>
+                                                    <constraint firstAttribute="width" constant="16" id="tux-3k-Fh4"/>
+                                                </constraints>
+                                                <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                            </textView>
                                         </subviews>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <constraints>
                                             <constraint firstAttribute="width" constant="70" id="6yM-t7-iMo"/>
                                             <constraint firstItem="cGB-mU-sRJ" firstAttribute="top" secondItem="szh-Zm-P7I" secondAttribute="top" constant="11" id="AQN-eA-DGr"/>
                                             <constraint firstAttribute="height" constant="140" id="Cie-Vw-Xrx"/>
+                                            <constraint firstItem="sFM-Jm-89I" firstAttribute="centerY" secondItem="HDp-IL-gAr" secondAttribute="centerY" id="DYa-9M-bof"/>
                                             <constraint firstItem="cGB-mU-sRJ" firstAttribute="leading" secondItem="szh-Zm-P7I" secondAttribute="leading" constant="11" id="JX4-pf-TDh"/>
                                             <constraint firstItem="HDp-IL-gAr" firstAttribute="leading" secondItem="szh-Zm-P7I" secondAttribute="leading" constant="11" id="PBm-uj-rbk"/>
                                             <constraint firstAttribute="bottom" secondItem="HDp-IL-gAr" secondAttribute="bottom" constant="11" id="UDv-JO-i9Z"/>
                                             <constraint firstAttribute="trailing" secondItem="HDp-IL-gAr" secondAttribute="trailing" constant="11" id="ad3-2a-4Gk"/>
                                             <constraint firstAttribute="trailing" secondItem="cGB-mU-sRJ" secondAttribute="trailing" constant="11" id="nQ1-AL-u1Y"/>
                                             <constraint firstItem="HDp-IL-gAr" firstAttribute="top" secondItem="cGB-mU-sRJ" secondAttribute="bottom" constant="22" id="qAE-xc-E9b"/>
+                                            <constraint firstItem="sFM-Jm-89I" firstAttribute="centerX" secondItem="HDp-IL-gAr" secondAttribute="trailing" id="wX9-8K-DM0"/>
                                         </constraints>
                                     </view>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="UEo-tp-bM6" userLabel="Right Sunbeds View">
@@ -5996,6 +6009,7 @@
                         <outlet property="SunbedHButton" destination="FRe-qM-q6W" id="RiK-vw-oTj"/>
                         <outlet property="SunbedIButton" destination="Uef-aR-ssY" id="vq2-6h-Bjt"/>
                         <outlet property="SunbedJButton" destination="mmI-5e-Kwa" id="64l-lT-0Ns"/>
+                        <outlet property="SunbedTextViewA" destination="sFM-Jm-89I" id="EPP-yC-O8R"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="myC-fM-kDB" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -6126,7 +6140,7 @@
         <image name="Navigation" width="410" height="410"/>
         <image name="Phone" width="372" height="372"/>
         <image name="Plus" width="512" height="512"/>
-        <image name="PoolDeck" width="360" height="240"/>
+        <image name="PoolDeck" width="320" height="213"/>
         <image name="PoolWater" width="75" height="50"/>
         <image name="QRCode" width="410" height="410"/>
         <image name="Restaurants" width="556.66668701171875" height="359"/>

@@ -1,5 +1,6 @@
 using System;
 using Hotel.iOS.Helpers;
+using UIKit;
 
 namespace Hotel.iOS
 {
@@ -63,6 +64,14 @@ namespace Hotel.iOS
             this.SunbedJButton.Layer.CornerRadius = 4;
             this.SunbedJButton.Layer.BorderColor = UIHelpers.GetCGColorFromRGB(27f, 49f, 71f);
             this.SunbedJButton.Layer.BorderWidth = 0.5f;
+
+
+            //Remove pading from textviews and cyrcle background
+            this.SunbedTextViewA.TextContainerInset = UIEdgeInsets.Zero;
+            this.SunbedTextViewA.TextContainer.LineFragmentPadding = 0;
+            this.SunbedTextViewA.Layer.CornerRadius = 8;
+            this.SunbedTextViewA.Layer.MasksToBounds = true;
+
         }
 
         public override void ViewWillAppear(bool animated)

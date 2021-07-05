@@ -47,12 +47,20 @@ namespace Hotel.iOS
 
 		[Outlet]
 		UIKit.UIButton SunbedJButton { get; set; }
+
+		[Outlet]
+		UIKit.UITextView SunbedTextViewA { get; set; }
 		
 		void ReleaseDesignerOutlets ()
 		{
-			if (SunbedBButton != null) {
-				SunbedBButton.Dispose ();
-				SunbedBButton = null;
+			if (PoolInnerUIView != null) {
+				PoolInnerUIView.Dispose ();
+				PoolInnerUIView = null;
+			}
+
+			if (PoolOuterUIView != null) {
+				PoolOuterUIView.Dispose ();
+				PoolOuterUIView = null;
 			}
 
 			if (SunbedAButton != null) {
@@ -60,14 +68,9 @@ namespace Hotel.iOS
 				SunbedAButton = null;
 			}
 
-			if (SunbedFButton != null) {
-				SunbedFButton.Dispose ();
-				SunbedFButton = null;
-			}
-
-			if (SunbedGButton != null) {
-				SunbedGButton.Dispose ();
-				SunbedGButton = null;
+			if (SunbedBButton != null) {
+				SunbedBButton.Dispose ();
+				SunbedBButton = null;
 			}
 
 			if (SunbedCButton != null) {
@@ -85,14 +88,14 @@ namespace Hotel.iOS
 				SunbedEButton = null;
 			}
 
-			if (SunbedJButton != null) {
-				SunbedJButton.Dispose ();
-				SunbedJButton = null;
+			if (SunbedFButton != null) {
+				SunbedFButton.Dispose ();
+				SunbedFButton = null;
 			}
 
-			if (SunbedIButton != null) {
-				SunbedIButton.Dispose ();
-				SunbedIButton = null;
+			if (SunbedGButton != null) {
+				SunbedGButton.Dispose ();
+				SunbedGButton = null;
 			}
 
 			if (SunbedHButton != null) {
@@ -100,14 +103,19 @@ namespace Hotel.iOS
 				SunbedHButton = null;
 			}
 
-			if (PoolOuterUIView != null) {
-				PoolOuterUIView.Dispose ();
-				PoolOuterUIView = null;
+			if (SunbedIButton != null) {
+				SunbedIButton.Dispose ();
+				SunbedIButton = null;
 			}
 
-			if (PoolInnerUIView != null) {
-				PoolInnerUIView.Dispose ();
-				PoolInnerUIView = null;
+			if (SunbedJButton != null) {
+				SunbedJButton.Dispose ();
+				SunbedJButton = null;
+			}
+
+			if (SunbedTextViewA != null) {
+				SunbedTextViewA.Dispose ();
+				SunbedTextViewA = null;
 			}
 		}
 	}
