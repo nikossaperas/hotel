@@ -6229,6 +6229,32 @@
                                             <outlet property="TimeIntervalButtonZero" destination="07V-Km-Rai" id="Ipr-Ub-s4x"/>
                                         </connections>
                                     </tableViewCell>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="SunbedRequestsNonReservableTableViewCell" rowHeight="43.666667938232422" id="JJn-Pl-gso" userLabel="SunbedRequestsNonReservableTableViewCell" customClass="SunbedRequestsNonReservableTableViewCell">
+                                        <rect key="frame" x="0.0" y="68.000001907348633" width="375" height="43.666667938232422"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="JJn-Pl-gso" id="Dop-gR-7rK">
+                                            <rect key="frame" x="0.0" y="0.0" width="375" height="43.666667938232422"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="No Reservation Required" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="khv-KY-xHw" userLabel="No Reservation Required Text View">
+                                                    <rect key="frame" x="0.0" y="0.0" width="375" height="43.666666666666664"/>
+                                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                    <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                                </textView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="khv-KY-xHw" firstAttribute="width" secondItem="Dop-gR-7rK" secondAttribute="width" id="Dpw-B5-G8b"/>
+                                                <constraint firstItem="khv-KY-xHw" firstAttribute="centerX" secondItem="Dop-gR-7rK" secondAttribute="centerX" id="hVW-1b-Eo9"/>
+                                                <constraint firstItem="khv-KY-xHw" firstAttribute="height" secondItem="Dop-gR-7rK" secondAttribute="height" id="tCV-Ls-NBu"/>
+                                                <constraint firstItem="khv-KY-xHw" firstAttribute="centerY" secondItem="Dop-gR-7rK" secondAttribute="centerY" id="vmF-ov-wy2"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="NoReservationRequiredTextView" destination="khv-KY-xHw" id="aIQ-Y7-blO"/>
+                                        </connections>
+                                    </tableViewCell>
                                 </prototypes>
                             </tableView>
                             <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" style="whiteLarge" translatesAutoresizingMaskIntoConstraints="NO" id="BEm-An-Eum" userLabel="Sunbed Requests Medium Activity Indicator">

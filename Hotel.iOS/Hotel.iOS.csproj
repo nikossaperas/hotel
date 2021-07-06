@@ -452,6 +452,13 @@
     <Compile Include="TableCells\SunbedRequestsTableViewCell.designer.cs">
       <DependentUpon>SunbedRequestsTableViewCell.cs</DependentUpon>
     </Compile>
+    <Compile Include="Services\SunbedRequestBasket.cs" />
+    <Compile Include="Interfaces\ISunbedRequestBasket.cs" />
+    <Compile Include="Factories\SunbedRequestModelsFactory.cs" />
+    <Compile Include="TableCells\SunbedRequestsNonReservableTableViewCell.cs" />
+    <Compile Include="TableCells\SunbedRequestsNonReservableTableViewCell.designer.cs">
+      <DependentUpon>SunbedRequestsNonReservableTableViewCell.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">
@@ -1090,6 +1097,12 @@
     <ImageAsset Include="Assets.xcassets\PoolWater.imageset\PoolWater%403x.jpg">
       <Visible>false</Visible>
     </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Reserved.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\Reserved.imageset\reserved.pdf" />
+    <ImageAsset Include="Assets.xcassets\Selected.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\Selected.imageset\selected.pdf" />
+    <ImageAsset Include="Assets.xcassets\Select.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\Select.imageset\select.pdf" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -1256,6 +1269,9 @@
     <Folder Include="Assets.xcassets\TopSunbed.imageset\" />
     <Folder Include="Assets.xcassets\BottomSunbed.imageset\" />
     <Folder Include="Assets.xcassets\PoolWater.imageset\" />
+    <Folder Include="Assets.xcassets\Reserved.imageset\" />
+    <Folder Include="Assets.xcassets\Selected.imageset\" />
+    <Folder Include="Assets.xcassets\Select.imageset\" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup />

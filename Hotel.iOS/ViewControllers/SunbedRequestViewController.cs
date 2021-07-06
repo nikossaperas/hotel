@@ -1,24 +1,47 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Firebase.Database;
+using Foundation;
+using Framework.Common;
+using Framework.Helpers;
+using Framework.Models;
+using Hotel.iOS.Factories;
 using Hotel.iOS.Helpers;
+using Hotel.iOS.Services;
+using Newtonsoft.Json;
+using TTGSnackBar;
 using UIKit;
+using Xamarin.Essentials;
 
 namespace Hotel.iOS
 {
-	public partial class SunbedRequestViewController : AbstractViewController
-	{
-		public SunbedRequestViewController (IntPtr handle) : base (handle)
-		{
+    public partial class SunbedRequestViewController : AbstractViewController
+    {
+        private int CurrentTodayTomorrowIndex;
+        private ClickRegulator SubmitSunbedRequestClickRegulator { get; set; }
+        private List<SunbedRequest> ExistingSunbedRequests { get; set; }
+        private IDisposable SunbedRequestsSubscription { get; set; }
+        private DatabaseQuery FirebaseGetSunbedRequestsQuery { get; set; }
+        private DatabaseQuery FirebaseSunbedRequestsQuery { get; set; }
+        private nuint? FirebaseSunbedRequestsReferenceChildAddedObserver { get; set; }
+        private nuint? FirebaseSunbedRequestsReferenceChildRemovedObserver { get; set; }
+        private nuint? FirebaseSunbedRequestsReferenceChildUpdatedObserver { get; set; }
 
-		}
+        public SunbedRequestViewController(IntPtr handle) : base(handle)
+        {
 
-		public override void ViewDidLoad()
-		{
-			base.ViewDidLoad();
-			Initialize();
-		}
+        }
+
+        public override void ViewDidLoad()
+        {
+            base.ViewDidLoad();
+            Initialize();
+        }
 
         private void Initialize()
-        {            
+        {
             this.PoolOuterUIView.Layer.BorderColor = UIHelpers.GetCGColorFromRGB(27f, 49f, 71f);
             this.PoolOuterUIView.Layer.BorderWidth = 1f;
 
@@ -71,65 +94,73 @@ namespace Hotel.iOS
             this.SunbedTextViewA.TextContainer.LineFragmentPadding = 0;
             this.SunbedTextViewA.Layer.CornerRadius = 8;
             this.SunbedTextViewA.Layer.MasksToBounds = true;
+            this.SunbedTextViewA.Tag = 0;
 
             this.SunbedTextViewB.TextContainerInset = UIEdgeInsets.Zero;
             this.SunbedTextViewB.TextContainer.LineFragmentPadding = 0;
             this.SunbedTextViewB.Layer.CornerRadius = 8;
             this.SunbedTextViewB.Layer.MasksToBounds = true;
+            this.SunbedTextViewB.Tag = 1;
 
-            
             this.SunbedTextViewC.TextContainerInset = UIEdgeInsets.Zero;
             this.SunbedTextViewC.TextContainer.LineFragmentPadding = 0;
             this.SunbedTextViewC.Layer.CornerRadius = 8;
             this.SunbedTextViewC.Layer.MasksToBounds = true;
-           
+            this.SunbedTextViewC.Tag = 2;
+
             this.SunbedTextViewD.TextContainerInset = UIEdgeInsets.Zero;
             this.SunbedTextViewD.TextContainer.LineFragmentPadding = 0;
             this.SunbedTextViewD.Layer.CornerRadius = 8;
             this.SunbedTextViewD.Layer.MasksToBounds = true;
+            this.SunbedTextViewD.Tag = 3;
 
-           
             this.SunbedTextViewE.TextContainerInset = UIEdgeInsets.Zero;
             this.SunbedTextViewE.TextContainer.LineFragmentPadding = 0;
             this.SunbedTextViewE.Layer.CornerRadius = 8;
             this.SunbedTextViewE.Layer.MasksToBounds = true;
+            this.SunbedTextViewE.Tag = 4;
 
-           
             this.SunbedTextViewF.TextContainerInset = UIEdgeInsets.Zero;
             this.SunbedTextViewF.TextContainer.LineFragmentPadding = 0;
             this.SunbedTextViewF.Layer.CornerRadius = 8;
             this.SunbedTextViewF.Layer.MasksToBounds = true;
+            this.SunbedTextViewF.Tag = 5;
 
-            
             this.SunbedTextViewG.TextContainerInset = UIEdgeInsets.Zero;
             this.SunbedTextViewG.TextContainer.LineFragmentPadding = 0;
             this.SunbedTextViewG.Layer.CornerRadius = 8;
             this.SunbedTextViewG.Layer.MasksToBounds = true;
+            this.SunbedTextViewG.Tag = 6;
 
-           
             this.SunbedTextViewH.TextContainerInset = UIEdgeInsets.Zero;
             this.SunbedTextViewH.TextContainer.LineFragmentPadding = 0;
             this.SunbedTextViewH.Layer.CornerRadius = 8;
             this.SunbedTextViewH.Layer.MasksToBounds = true;
+            this.SunbedTextViewH.Tag = 7;
 
-          
             this.SunbedTextViewI.TextContainerInset = UIEdgeInsets.Zero;
             this.SunbedTextViewI.TextContainer.LineFragmentPadding = 0;
             this.SunbedTextViewI.Layer.CornerRadius = 8;
             this.SunbedTextViewI.Layer.MasksToBounds = true;
+            this.SunbedTextViewI.Tag = 8;
 
-            
             this.SunbedTextViewJ.TextContainerInset = UIEdgeInsets.Zero;
             this.SunbedTextViewJ.TextContainer.LineFragmentPadding = 0;
             this.SunbedTextViewJ.Layer.CornerRadius = 8;
             this.SunbedTextViewJ.Layer.MasksToBounds = true;
+            this.SunbedTextViewJ.Tag = 9;
+
+            this.CurrentTodayTomorrowIndex = (int)iOSEnums.SunbedRequests.Today;
+            this.SunbedRequestsMessageTextView.Hidden = true;
+            this.SunbedRequestsActivityIndicator.Hidden = true;
+            this.SunbedRequestSubmitActivityIndicator.Hidden = true;
         }
 
         public override void ViewWillAppear(bool animated)
         {
             base.ViewWillAppear(animated);
 
-            this.Title = "Subed Request";
+            this.Title = "Sunbed Request";
             this.NavigationController.NavigationBar.Hidden = false;
 
             BindSubscriptions();
@@ -138,17 +169,353 @@ namespace Hotel.iOS
 
         public override void BindSubscriptions()
         {
+            this.SubmitSunbedRequestClickRegulator = new ClickRegulator();
 
+            this.SunbedAButton.TouchUpInside += SunbedAButton_TouchUpInside;
+            this.SunbedBButton.TouchUpInside += SunbedBButton_TouchUpInside;
+            this.SunbedCButton.TouchUpInside += SunbedCButton_TouchUpInside;
+            this.SunbedDButton.TouchUpInside += SunbedDButton_TouchUpInside;
+            this.SunbedEButton.TouchUpInside += SunbedEButton_TouchUpInside;
+            this.SunbedFButton.TouchUpInside += SunbedFButton_TouchUpInside;
+            this.SunbedGButton.TouchUpInside += SunbedGButton_TouchUpInside;
+            this.SunbedHButton.TouchUpInside += SunbedHButton_TouchUpInside;
+            this.SunbedIButton.TouchUpInside += SunbedIButton_TouchUpInside;
+            this.SunbedJButton.TouchUpInside += SunbedJButton_TouchUpInside;
+
+            this.TimeIntervalSegmentedControl.ValueChanged += TimeIntervalSegmentedControl_ValueChanged;
+
+            this.SunbedRequestsSubscription?.Dispose();
+            this.SunbedRequestsSubscription = ServicesProvider.SunbedRequestBasket.Notifications.Subscribe(onNext: (obj) =>
+            {
+                if (obj == null)
+                {
+                    //Show Snackbar!
+                    TTGSnackbar messageSnackBar = new TTGSnackbar($"Maximum daily sunbed reservations is {Constants.MaxSunbedReservationsPerDay}.")
+                    {
+                        Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds),
+                        BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                    };
+                    messageSnackBar.Show();                                  
+                }
+            });
+
+            _ = Task.Run(async () =>
+            {
+                if (!await ServicesProvider.Account.ValidReservation() || await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
+                    return;
+
+                if (ServicesProvider.FirebaseClient.User == null)
+                {
+                    await ServicesProvider.FirebaseClient.Authorize();
+
+                    if (!UIHelpers.IsViewControllerVisible(this))
+                        return;
+                }
+
+                ServicesProvider.SunbedRequestBasket.SetTomorrowSelected(false);
+
+                if (ServicesProvider.FirebaseClient.User == null)
+                    return;
+
+                //Create SunbedRequests Firebase Listener
+                FirebaseGetSunbedRequestsQuery?.RemoveAllObservers();
+
+                if(this.FirebaseGetSunbedRequestsQuery == null)
+                {
+                    string todayUnixTime = iOSUtils.GetTodayUnixTimeMilliseconds().ToString();
+                    string tommorrowUnixTime = iOSUtils.GetTomorrowUnixTimeMilliseconds().ToString();
+                    this.FirebaseGetSunbedRequestsQuery = ServicesProvider.FirebaseClient.Instance
+                    .GetReferenceFromUrl(Utils.GetServiceRequestUrl<SunbedRequest>()).GetQueryOrderedByChild("Day").GetQueryStartingAtValue(new NSString(todayUnixTime)).GetQueryEndingAtValue(new NSString(tommorrowUnixTime));
+                }
+
+                this.FirebaseGetSunbedRequestsQuery.ObserveSingleEvent(DataEventType.Value, (snapshot) =>
+                {
+                    if (snapshot == null)
+                    {
+                        MainThread.BeginInvokeOnMainThread(() =>
+                        {
+                            HandleExistingSunbedRequests(new List<SunbedRequest>());
+                        });                       
+                    }
+                    else
+                    {
+                        List<SunbedRequest> existingSunbedRequests = SunbedRequestModelsFactory.FromFirebaseObjects(snapshot);
+
+                        MainThread.BeginInvokeOnMainThread(() =>
+                        {
+                            HandleExistingSunbedRequests(existingSunbedRequests);
+                        });                           
+                    }
+                });
+            });
+        }
+
+        private void HandleExistingSunbedRequests(List<SunbedRequest> existingSunbedRequests)
+        {
+            this.ExistingSunbedRequests = existingSunbedRequests;
+
+            this.SunbedRequestsTableView.Hidden = false;
+            this.SunbedRequestsActivityIndicator.Hidden = true;
+
+            DisplaySunbedRequests();
+            CreateSunbedRequestsListener();
+        }
+
+        private void TimeIntervalSegmentedControl_ValueChanged(object sender, EventArgs e)
+        {
+            int selecedIndex = (int)(sender as UISegmentedControl)?.SelectedSegment;
+
+            if (this.CurrentTodayTomorrowIndex == selecedIndex)
+                return;
+
+            if (this.SubmitSunbedRequestClickRegulator.GetAndSet(nameof(SunbedRequestViewController), preventOtherClicks: true))
+                return;
+
+            
+            if (this.ExistingSunbedRequests == null)
+            {
+                this.SubmitSunbedRequestClickRegulator.Reset(nameof(SunbedRequestViewController));
+                return;
+            }            
+
+            ServicesProvider.SunbedRequestBasket.SetTomorrowSelected(selecedIndex == (int)iOSEnums.SunbedRequests.Tomorrow);
+            DisplaySunbedRequests();
+            this.SubmitSunbedRequestClickRegulator.Reset(nameof(SunbedRequestViewController));
+        }
+
+        private void DisplaySunbedRequests()
+        {
+            if (this.CurrentTodayTomorrowIndex == (int)iOSEnums.SunbedRequests.Today)
+            {
+                List<SunbedRequest> existingSundebRequestsForToday = this.ExistingSunbedRequests.Where(request => request.Day == iOSUtils.GetTodayUnixTimeMilliseconds().ToString()).Select(r => r.Clone()).ToList();
+
+                ColorizeSunbedNumbers(existingSundebRequestsForToday);
+
+                this.SunbedRequestsTableView.Source = new SunbedRequestBasketTableViewSource(existingSundebRequestsForToday);
+                this.SunbedRequestsTableView.ReloadData();
+            }
+            else if (this.CurrentTodayTomorrowIndex == (int)iOSEnums.SunbedRequests.Tomorrow)
+            {
+                List<SunbedRequest> existingSundebRequestsForTomorrow = this.ExistingSunbedRequests.Where(request => request.Day == iOSUtils.GetTomorrowUnixTimeMilliseconds().ToString()).Select(r => r.Clone()).ToList();
+
+                ColorizeSunbedNumbers(existingSundebRequestsForTomorrow);
+
+                this.SunbedRequestsTableView.Source = new SunbedRequestBasketTableViewSource(existingSundebRequestsForTomorrow);
+                this.SunbedRequestsTableView.ReloadData();
+            }
+        }
+
+        private void CreateSunbedRequestsListener()
+        {
+            if (this.FirebaseSunbedRequestsReferenceChildAddedObserver != null)
+                this.FirebaseSunbedRequestsQuery?.RemoveObserver((nuint)this.FirebaseSunbedRequestsReferenceChildAddedObserver);
+
+            if (this.FirebaseSunbedRequestsReferenceChildUpdatedObserver != null)
+                this.FirebaseSunbedRequestsQuery?.RemoveObserver((nuint)this.FirebaseSunbedRequestsReferenceChildUpdatedObserver);
+
+            if (this.FirebaseSunbedRequestsReferenceChildRemovedObserver != null)
+                this.FirebaseSunbedRequestsQuery?.RemoveObserver((nuint)this.FirebaseSunbedRequestsReferenceChildRemovedObserver);
+
+            if (this.FirebaseSunbedRequestsQuery == null)
+            {
+                string todayUnixTime = iOSUtils.GetTodayUnixTimeMilliseconds().ToString();
+                string tommorrowUnixTime = iOSUtils.GetTomorrowUnixTimeMilliseconds().ToString();
+
+                this.FirebaseSunbedRequestsQuery = ServicesProvider.FirebaseClient.Instance
+                    .GetReferenceFromUrl(Utils.GetServiceRequestUrl<SunbedRequest>()).GetQueryOrderedByChild("Day").GetQueryStartingAtValue(new NSString(todayUnixTime)).GetQueryEndingAtValue(new NSString(tommorrowUnixTime));
+            }
+
+            this.FirebaseSunbedRequestsReferenceChildAddedObserver = this.FirebaseSunbedRequestsQuery?.ObserveEvent(DataEventType.ChildAdded, snapshot=>
+            {
+                SunbedRequest newSunbedRequest = SunbedRequestModelsFactory.FromSnapshot(snapshot);
+                HandleSunbedRequestAdded(newSunbedRequest);
+            });
+
+            this.FirebaseSunbedRequestsReferenceChildAddedObserver = this.FirebaseSunbedRequestsQuery?.ObserveEvent(DataEventType.ChildChanged, snapshot =>
+            {
+                SunbedRequest updatedSunbedRequest = SunbedRequestModelsFactory.FromSnapshot(snapshot);
+                HandleSunbedRequestUpdated(updatedSunbedRequest);
+            });
+
+            this.FirebaseSunbedRequestsReferenceChildAddedObserver = this.FirebaseSunbedRequestsQuery?.ObserveEvent(DataEventType.ChildRemoved, snapshot =>
+            {
+                SunbedRequest removedSunbedRequest = SunbedRequestModelsFactory.FromSnapshot(snapshot);
+                HandleSunbedRequestRemoved(removedSunbedRequest);
+            });
+        }
+
+        private void HandleSunbedRequestAdded(SunbedRequest sunbedRequest)
+        {
+            if (this.ExistingSunbedRequests.Any(r => r.Id == sunbedRequest.Id))
+                return;
+
+            this.ExistingSunbedRequests.Add(sunbedRequest);
+
+            List<SunbedRequest> updateExistingSundebRequests;
+            if (this.CurrentTodayTomorrowIndex == (int)iOSEnums.SunbedRequests.Today)
+                updateExistingSundebRequests = this.ExistingSunbedRequests.Where(request => request.Day == iOSUtils.GetTodayUnixTimeMilliseconds().ToString()).Select(r => r.Clone()).ToList();
+            else
+                updateExistingSundebRequests = this.ExistingSunbedRequests.Where(request => request.Day == iOSUtils.GetTomorrowUnixTimeMilliseconds().ToString()).Select(r => r.Clone()).ToList();
+
+            (this.SunbedRequestsTableView.Source as SunbedRequestBasketTableViewSource)?.SetModel(updateExistingSundebRequests);
+            ColorizeSunbedNumbers(this.ExistingSunbedRequests);
+            this.SunbedRequestsTableView.ReloadData();
+        }
+
+        private void HandleSunbedRequestUpdated(SunbedRequest sunbedRequest)
+        {
+            SunbedRequest itemtoRemove = this.ExistingSunbedRequests.FirstOrDefault(r => r.Id == sunbedRequest.Id);
+            if (itemtoRemove == null)
+                return;
+
+            this.ExistingSunbedRequests.Remove(itemtoRemove);
+            this.ExistingSunbedRequests.Add(sunbedRequest);
+
+            List<SunbedRequest> updateExistingSundebRequests;
+            if (this.CurrentTodayTomorrowIndex == (int)iOSEnums.SunbedRequests.Today)
+                updateExistingSundebRequests = this.ExistingSunbedRequests.Where(request => request.Day == iOSUtils.GetTodayUnixTimeMilliseconds().ToString()).Select(r => r.Clone()).ToList();
+            else
+                updateExistingSundebRequests = this.ExistingSunbedRequests.Where(request => request.Day == iOSUtils.GetTomorrowUnixTimeMilliseconds().ToString()).Select(r => r.Clone()).ToList();
+
+            (this.SunbedRequestsTableView.Source as SunbedRequestBasketTableViewSource)?.SetModel(updateExistingSundebRequests);
+            ColorizeSunbedNumbers(this.ExistingSunbedRequests);
+            this.SunbedRequestsTableView.ReloadData();
+        }
+
+        private void HandleSunbedRequestRemoved(SunbedRequest sunbedRequest)
+        {
+            SunbedRequest itemtoRemove = this.ExistingSunbedRequests.FirstOrDefault(r => r.Id == sunbedRequest.Id);
+            if (itemtoRemove == null)
+                return;
+
+            this.ExistingSunbedRequests.Remove(itemtoRemove);
+
+            List<SunbedRequest> updateExistingSundebRequests;
+            if (this.CurrentTodayTomorrowIndex == (int)iOSEnums.SunbedRequests.Today)
+                updateExistingSundebRequests = this.ExistingSunbedRequests.Where(request => request.Day == iOSUtils.GetTodayUnixTimeMilliseconds().ToString()).Select(r => r.Clone()).ToList();
+            else
+                updateExistingSundebRequests = this.ExistingSunbedRequests.Where(request => request.Day == iOSUtils.GetTomorrowUnixTimeMilliseconds().ToString()).Select(r => r.Clone()).ToList();
+
+            (this.SunbedRequestsTableView.Source as SunbedRequestBasketTableViewSource)?.SetModel(updateExistingSundebRequests);
+            ColorizeSunbedNumbers(this.ExistingSunbedRequests);
+            this.SunbedRequestsTableView.ReloadData();
+        }
+
+        private void ColorizeSunbedNumbers(List<SunbedRequest> existingSundebRequests)
+        {
+            string hotelConfigurationModelJson = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
+            if (string.IsNullOrEmpty(hotelConfigurationModelJson))
+                return;
+
+            HotelConfiguration hotelConfiguration = JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationModelJson);
+            List<UITextView> allSunbedTextViews = new List<UITextView> { this.SunbedTextViewA, this.SunbedTextViewB, this.SunbedTextViewC, this.SunbedTextViewD, this.SunbedTextViewE, this.SunbedTextViewF, this.SunbedTextViewG, this.SunbedTextViewH, this.SunbedTextViewI, this.SunbedTextViewJ };
+
+            for (int sunbedIndex = 0; sunbedIndex < hotelConfiguration.SunbedsConfiguration.Sunbeds.Count; sunbedIndex++)
+            {
+                string sunbedNumber = Utils.GetSunbedNumber(sunbedIndex);
+                UITextView sunbedTextView = allSunbedTextViews.FirstOrDefault(stv => stv.Tag != null && stv.Tag.ToString() == sunbedNumber) as UITextView;
+                SunbedConfiguration sunbedConfiguration = hotelConfiguration.SunbedsConfiguration.Sunbeds.FirstOrDefault(s => s.Number == sunbedNumber);
+
+                if (sunbedTextView != null && sunbedConfiguration != null)
+                {
+                    //Non Reservable
+                    if (!sunbedConfiguration.IsReservable)
+                    {
+                        sunbedTextView.TextColor = new UIColor(UIHelpers.GetPrimaryLightColor());
+                    }
+                    else
+                    {
+                        //Reservable but reservations exists for this sunded 
+                        long day = this.CurrentTodayTomorrowIndex == (int)iOSEnums.SunbedRequests.Today ? iOSUtils.GetTodayUnixTimeMilliseconds() : iOSUtils.GetTomorrowUnixTimeMilliseconds();
+                        IEnumerable<SunbedRequest> existingSunbedRequestsForSunbed = existingSundebRequests.Where(sr => sr.SunbedNumber == sunbedNumber && sr.Day == day.ToString());
+                        if (existingSunbedRequestsForSunbed.Any())
+                        {
+                            //No TimeIntervals available
+                            int timeIntervalsCount = hotelConfiguration.SunbedsConfiguration.SunbedRequestTimeIntervals.Count;
+                            if (existingSunbedRequestsForSunbed.Count() == timeIntervalsCount)
+                            {
+                                sunbedTextView.TextColor = new UIColor(UIHelpers.GetPrimaryRedColor());
+                            }
+                            //Time intervals available
+                            else
+                            {
+                                sunbedTextView.TextColor = new UIColor(UIHelpers.GetPrimaryDarkColor());
+                            }
+                        }
+                        //Reservable and no reservations exists for this sunded 
+                        else
+                        {
+                            sunbedTextView.TextColor = new UIColor(UIHelpers.GetPrimaryDarkColor());
+                        }
+                    }
+                }
+            }
+
+            allSunbedTextViews.Clear();
         }
 
         public override void DisposeSubscriptions()
         {
+            this.SubmitSunbedRequestClickRegulator?.Dispose();
+            this.SubmitSunbedRequestClickRegulator = null;
 
+            this.SunbedAButton.TouchUpInside -= SunbedAButton_TouchUpInside;
+            this.SunbedBButton.TouchUpInside -= SunbedBButton_TouchUpInside;
+            this.SunbedCButton.TouchUpInside -= SunbedCButton_TouchUpInside;
+            this.SunbedDButton.TouchUpInside -= SunbedDButton_TouchUpInside;
+            this.SunbedEButton.TouchUpInside -= SunbedEButton_TouchUpInside;
+            this.SunbedFButton.TouchUpInside -= SunbedFButton_TouchUpInside;
+            this.SunbedGButton.TouchUpInside -= SunbedGButton_TouchUpInside;
+            this.SunbedHButton.TouchUpInside -= SunbedHButton_TouchUpInside;
+            this.SunbedIButton.TouchUpInside -= SunbedIButton_TouchUpInside;
+            this.SunbedJButton.TouchUpInside -= SunbedJButton_TouchUpInside;
+
+            this.TimeIntervalSegmentedControl.ValueChanged -= TimeIntervalSegmentedControl_ValueChanged;
+
+            this.SunbedRequestsSubscription?.Dispose();
+
+            this.FirebaseGetSunbedRequestsQuery?.RemoveAllObservers();
+            this.FirebaseGetSunbedRequestsQuery = null;
+
+
+            this.FirebaseSunbedRequestsQuery?.RemoveAllObservers();
+
+            this.FirebaseSunbedRequestsReferenceChildAddedObserver = null;
+            this.FirebaseSunbedRequestsReferenceChildUpdatedObserver = null;
+            this.FirebaseSunbedRequestsReferenceChildRemovedObserver = null;  
         }
 
         private void InitFlow()
         {
+            Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(async () => {
 
+                if (!await ServicesProvider.Account.ValidReservation())
+                {
+                    this.SunbedRequestsMessageTextView.Text = iOSConstants.PleaseVerifyYourReservationFirst;
+                    this.SunbedRequestsMessageTextView.Hidden = false;
+
+                    this.SunbedRequestsTableView.Hidden = true;
+                    this.SunbedRequestsActivityIndicator.Hidden = true;
+
+                }
+                else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
+                {
+                    this.SunbedRequestsMessageTextView.Text = iOSConstants.ExpiredReservation;
+                    this.SunbedRequestsMessageTextView.Hidden = false;
+
+                    this.SunbedRequestsTableView.Hidden = true;
+                    this.SunbedRequestsActivityIndicator.Hidden = true;
+                }
+                else
+                {
+                    this.SunbedRequestsMessageTextView.Hidden = true;
+                    this.SunbedRequestsTableView.Hidden = true;
+                    this.SunbedRequestsActivityIndicator.Hidden = false;
+
+                    this.CurrentTodayTomorrowIndex = (int)iOSEnums.SunbedRequests.Today;
+                    this.TimeIntervalSegmentedControl.SelectedSegment = (int)iOSEnums.SunbedRequests.Today;
+                }
+            });
         }
 
         public override void ViewWillDisappear(bool animated)
@@ -172,6 +539,132 @@ namespace Hotel.iOS
         {
             DisposeSubscriptions();
             base.DeActivated();
+        }
+
+        private void SunbedAButton_TouchUpInside(object sender, EventArgs e)
+        {
+            SunbedButtonClicked("A");
+        }
+
+        private void SunbedBButton_TouchUpInside(object sender, EventArgs e)
+        {
+            SunbedButtonClicked("B");
+        }
+
+        private void SunbedCButton_TouchUpInside(object sender, EventArgs e)
+        {
+            SunbedButtonClicked("C");
+        }
+
+        private void SunbedDButton_TouchUpInside(object sender, EventArgs e)
+        {
+            SunbedButtonClicked("D");
+        }
+
+        private void SunbedEButton_TouchUpInside(object sender, EventArgs e)
+        {
+            SunbedButtonClicked("E");
+        }
+
+        private void SunbedFButton_TouchUpInside(object sender, EventArgs e)
+        {
+            SunbedButtonClicked("F");
+        }
+
+        private void SunbedGButton_TouchUpInside(object sender, EventArgs e)
+        {
+            SunbedButtonClicked("G");
+        }
+
+        private void SunbedHButton_TouchUpInside(object sender, EventArgs e)
+        {
+            SunbedButtonClicked("H");
+        }
+
+        private void SunbedIButton_TouchUpInside(object sender, EventArgs e)
+        {
+            SunbedButtonClicked("I");
+        }
+
+        private void SunbedJButton_TouchUpInside(object sender, EventArgs e)
+        {
+            SunbedButtonClicked("J");
+        }
+
+        private void SunbedButtonClicked(string sunbedNumber)
+        {
+            //TODO: Smoothh scroll to position!
+        }             
+
+        private class SunbedRequestBasketTableViewSource : UITableViewSource
+        {
+            private List<SunbedRequest> ExistingSunbedRequests;
+            private SunbedsConfiguration SunbedsConfiguration;
+
+            public SunbedRequestBasketTableViewSource(List<SunbedRequest> existingSunbedRequests)
+            {
+                this.ExistingSunbedRequests = existingSunbedRequests;
+
+                string hotelConfigurationModelJson = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
+
+                if (string.IsNullOrEmpty(hotelConfigurationModelJson))
+                    return;
+
+                HotelConfiguration hotelConfiguration = JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationModelJson);
+                this.SunbedsConfiguration = hotelConfiguration.SunbedsConfiguration;
+            }
+
+            public void SetModel(List<SunbedRequest> existingSunbedRequests)
+            {
+                this.ExistingSunbedRequests = existingSunbedRequests;
+            }
+
+            public override UITableViewCell GetCell(UITableView tableView, NSIndexPath indexPath)
+            {
+                UITableViewCell tableCell = null;
+
+                string sunbedNumber = Utils.GetSunbedNumber(indexPath.Row);
+                               
+                SunbedConfiguration currentSunbedConfiguration = this.SunbedsConfiguration.Sunbeds.FirstOrDefault(s => s.Number == sunbedNumber);
+                if (currentSunbedConfiguration.IsReservable)
+                {
+                    tableCell = tableView.DequeueReusableCell("SunbedRequestsTableViewCell");
+                    tableCell.SelectionStyle = UITableViewCellSelectionStyle.None;
+
+                    if (tableCell is SunbedRequestsTableViewCell sunbedRequestsTableViewCell)
+                    {
+                        sunbedRequestsTableViewCell.MakeLayout();
+
+                        //Populate tha Icons on the TimeIntervals..
+
+                        sunbedRequestsTableViewCell.BindSubscriptions();
+                    }
+                }
+                else
+                {
+                    tableCell = tableView.DequeueReusableCell("SunbedRequestsNonReservableTableViewCell");
+                }              
+
+                return tableCell;
+            }           
+
+            public override void CellDisplayingEnded(UITableView tableView, UITableViewCell cell, NSIndexPath indexPath)
+            {
+                if (cell is SunbedRequestsTableViewCell sunbedRequestItemTableViewCell)
+                {
+                    sunbedRequestItemTableViewCell?.DisposeSubscriptions();
+                }
+            }
+
+            public override nint RowsInSection(UITableView tableview, nint section)
+            {
+                return this.SunbedsConfiguration.Sunbeds.Count;
+            }
+
+            public override nint NumberOfSections(UITableView tableView)
+            {
+                return 1;
+            }
         }
     }
 }
