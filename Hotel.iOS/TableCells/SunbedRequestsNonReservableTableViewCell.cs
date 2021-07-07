@@ -1,4 +1,5 @@
 using System;
+using Hotel.iOS.Helpers;
 using UIKit;
 using static Hotel.iOS.Helpers.NativeDisposer;
 
@@ -15,8 +16,10 @@ namespace Hotel.iOS
         {
             this.SunbedNumberTextView.TextContainerInset = UIEdgeInsets.Zero;
             this.SunbedNumberTextView.TextContainer.LineFragmentPadding = 0;
-            this.SunbedNumberTextView.Layer.CornerRadius = 22;
+            this.SunbedNumberTextView.Layer.CornerRadius = 18;
             this.SunbedNumberTextView.Layer.MasksToBounds = true;
+
+            this.SunbedNumberTextView.BackgroundColor = new UIColor(UIHelpers.GetCyrcleBackgroundColor());
         }
 
         public UITextView GetSunbedNumberTextView()

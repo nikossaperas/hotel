@@ -5785,7 +5785,6 @@
                                             </button>
                                             <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="B" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="8tO-1h-kxk" userLabel="Sunbed Text View B">
                                                 <rect key="frame" x="51" y="26.999999999999986" width="16" height="16"/>
-                                                <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" constant="16" id="ODj-eO-uX6"/>
                                                     <constraint firstAttribute="height" constant="16" id="ve1-go-wMZ"/>
@@ -5804,7 +5803,6 @@
                                             </button>
                                             <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="A" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="sFM-Jm-89I" userLabel="Sunbed Text View A">
                                                 <rect key="frame" x="51" y="96.999999999999986" width="16" height="16"/>
-                                                <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 <constraints>
                                                     <constraint firstAttribute="height" constant="16" id="hGs-um-zvd"/>
                                                     <constraint firstAttribute="width" constant="16" id="tux-3k-Fh4"/>
@@ -5844,7 +5842,6 @@
                                             </button>
                                             <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="F" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Xev-22-dj9" userLabel="Sunbed Text View F">
                                                 <rect key="frame" x="3" y="26.999999999999986" width="16" height="16"/>
-                                                <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" constant="16" id="HQj-CF-LzL"/>
                                                     <constraint firstAttribute="height" constant="16" id="OUw-JE-gbn"/>
@@ -5863,7 +5860,6 @@
                                             </button>
                                             <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="G" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Cu3-oc-VPZ" userLabel="Sunbed Text View G">
                                                 <rect key="frame" x="3" y="96.999999999999986" width="16" height="16"/>
-                                                <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 <constraints>
                                                     <constraint firstAttribute="height" constant="16" id="0vy-4S-5YB"/>
                                                     <constraint firstAttribute="width" constant="16" id="DwM-8d-QRt"/>
@@ -5903,7 +5899,6 @@
                                             </button>
                                             <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="C" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="JAZ-no-TRS" userLabel="Sunbed Text View C">
                                                 <rect key="frame" x="27" y="51.000000000000007" width="16" height="15.999999999999993"/>
-                                                <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" constant="16" id="akw-fn-cLM"/>
                                                     <constraint firstAttribute="height" constant="16" id="xcv-EZ-FPc"/>
@@ -5922,7 +5917,6 @@
                                             </button>
                                             <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="D" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="3Ad-H8-0iS" userLabel="Sunbed Text View D">
                                                 <rect key="frame" x="96.999999999999986" y="51.000000000000007" width="16" height="15.999999999999993"/>
-                                                <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 <constraints>
                                                     <constraint firstAttribute="height" constant="16" id="BNk-s4-w8b"/>
                                                     <constraint firstAttribute="width" constant="16" id="iRJ-ic-RCX"/>
@@ -5941,7 +5935,6 @@
                                             </button>
                                             <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="E" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="pnu-Ge-htF" userLabel="Sunbed Text View E">
                                                 <rect key="frame" x="167" y="51.000000000000007" width="16" height="15.999999999999993"/>
-                                                <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 <constraints>
                                                     <constraint firstAttribute="height" constant="16" id="AQK-qs-ej3"/>
                                                     <constraint firstAttribute="width" constant="16" id="VwF-0u-egp"/>
@@ -5986,7 +5979,6 @@
                                             </button>
                                             <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="J" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="63o-J0-y5k" userLabel="Sunbed Text View J">
                                                 <rect key="frame" x="27" y="3" width="16" height="16"/>
-                                                <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 <constraints>
                                                     <constraint firstAttribute="height" constant="16" id="bfx-SN-l8v"/>
                                                     <constraint firstAttribute="width" constant="16" id="zUJ-0N-lnz"/>
@@ -6005,7 +5997,6 @@
                                             </button>
                                             <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="I" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="LnI-x3-gtp" userLabel="Sunbed Text View I">
                                                 <rect key="frame" x="96.999999999999986" y="3" width="16" height="16"/>
-                                                <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" constant="16" id="OlM-uk-B2V"/>
                                                     <constraint firstAttribute="height" constant="16" id="bnY-7m-vuE"/>
@@ -6024,7 +6015,6 @@
                                             </button>
                                             <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="H" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="d0c-Uq-wXX" userLabel="Sunbed Text View H">
                                                 <rect key="frame" x="167" y="3" width="16" height="16"/>
-                                                <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" constant="16" id="IWM-5z-rQb"/>
                                                     <constraint firstAttribute="height" constant="16" id="ejt-fF-g9t"/>
@@ -6119,28 +6109,28 @@
                             <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="su1-3K-bbl" userLabel="Time Intervals Stack View">
                                 <rect key="frame" x="44" y="357" width="320" height="33"/>
                                 <subviews>
-                                    <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" bounces="NO" scrollEnabled="NO" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" text="9-11a.m" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="z20-j6-2AJ" userLabel="Text View One">
+                                    <textView clipsSubviews="YES" multipleTouchEnabled="YES" userInteractionEnabled="NO" contentMode="scaleToFill" bounces="NO" scrollEnabled="NO" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" text="9-11a.m" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="z20-j6-2AJ" userLabel="Text View One">
                                         <rect key="frame" x="0.0" y="0.0" width="80" height="33"/>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
                                         <fontDescription key="fontDescription" name="Laila-SemiBold" family="Laila SemiBold" pointSize="14"/>
                                         <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
                                     </textView>
-                                    <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" bounces="NO" scrollEnabled="NO" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" text="12-14p.m" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="FhF-wt-hCW" userLabel="Text View Two">
+                                    <textView clipsSubviews="YES" multipleTouchEnabled="YES" userInteractionEnabled="NO" contentMode="scaleToFill" bounces="NO" scrollEnabled="NO" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" text="12-14p.m" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="FhF-wt-hCW" userLabel="Text View Two">
                                         <rect key="frame" x="80" y="0.0" width="80" height="33"/>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
                                         <fontDescription key="fontDescription" name="Laila-SemiBold" family="Laila SemiBold" pointSize="14"/>
                                         <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
                                     </textView>
-                                    <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" bounces="NO" scrollEnabled="NO" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" text="16-18p.m" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="PPv-6L-p8s" userLabel="Text View Three">
+                                    <textView clipsSubviews="YES" multipleTouchEnabled="YES" userInteractionEnabled="NO" contentMode="scaleToFill" bounces="NO" scrollEnabled="NO" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" text="16-18p.m" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="PPv-6L-p8s" userLabel="Text View Three">
                                         <rect key="frame" x="160" y="0.0" width="80" height="33"/>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
                                         <fontDescription key="fontDescription" name="Laila-SemiBold" family="Laila SemiBold" pointSize="14"/>
                                         <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
                                     </textView>
-                                    <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" bounces="NO" scrollEnabled="NO" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" text="19-21p.m" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="KV6-O8-84J" userLabel="Text View Four">
+                                    <textView clipsSubviews="YES" multipleTouchEnabled="YES" userInteractionEnabled="NO" contentMode="scaleToFill" bounces="NO" scrollEnabled="NO" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" text="19-21p.m" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="KV6-O8-84J" userLabel="Text View Four">
                                         <rect key="frame" x="240" y="0.0" width="80" height="33"/>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
@@ -6172,35 +6162,30 @@
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="43.666667938232422"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="A" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="IR1-PE-EIj" userLabel="Sunbed Number Text View">
+                                                <textView clipsSubviews="YES" multipleTouchEnabled="YES" userInteractionEnabled="NO" contentMode="scaleToFill" bounces="NO" scrollEnabled="NO" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" text="A" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="IR1-PE-EIj" userLabel="Sunbed Number Text View">
                                                     <rect key="frame" x="4" y="4" width="36" height="36"/>
-                                                    <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="36" id="F33-f8-OYR"/>
                                                         <constraint firstAttribute="width" constant="36" id="FlC-3q-YAu"/>
                                                     </constraints>
-                                                    <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                                    <fontDescription key="fontDescription" type="system" pointSize="18"/>
+                                                    <color key="textColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="23"/>
                                                     <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
                                                 </textView>
                                                 <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="9mX-Ct-xgc">
                                                     <rect key="frame" x="44" y="0.0" width="320" height="43.666666666666664"/>
                                                     <subviews>
-                                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="07V-Km-Rai" userLabel="Button Zero">
+                                                        <button opaque="NO" contentMode="scaleAspectFit" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="07V-Km-Rai" userLabel="Button Zero">
                                                             <rect key="frame" x="0.0" y="0.0" width="80" height="43.666666666666664"/>
-                                                            <state key="normal" title="B"/>
                                                         </button>
                                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="l1h-FW-fS7" userLabel="Button One">
                                                             <rect key="frame" x="80" y="0.0" width="80" height="43.666666666666664"/>
-                                                            <state key="normal" title="B"/>
                                                         </button>
-                                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rUC-ET-dg4" userLabel="Button Two">
+                                                        <button opaque="NO" contentMode="center" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rUC-ET-dg4" userLabel="Button Two">
                                                             <rect key="frame" x="160" y="0.0" width="80" height="43.666666666666664"/>
-                                                            <state key="normal" title="B"/>
                                                         </button>
-                                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ITO-sM-dLe" userLabel="Button Three">
+                                                        <button opaque="NO" contentMode="scaleAspectFit" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ITO-sM-dLe" userLabel="Button Three">
                                                             <rect key="frame" x="240" y="0.0" width="80" height="43.666666666666664"/>
-                                                            <state key="normal" title="B"/>
                                                         </button>
                                                     </subviews>
                                                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -6237,18 +6222,17 @@
                                             <rect key="frame" x="0.0" y="0.0" width="375" height="43.666667938232422"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="f4Z-BS-cYS" userLabel="Sunbed Number Text View">
+                                                <textView clipsSubviews="YES" multipleTouchEnabled="YES" userInteractionEnabled="NO" contentMode="scaleToFill" bounces="NO" scrollEnabled="NO" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="f4Z-BS-cYS" userLabel="Sunbed Number Text View">
                                                     <rect key="frame" x="4" y="4" width="36" height="36"/>
-                                                    <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                     <constraints>
                                                         <constraint firstAttribute="width" constant="36" id="93W-X4-eXy"/>
                                                         <constraint firstAttribute="height" constant="36" id="T1v-0k-noZ"/>
                                                     </constraints>
                                                     <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                                    <fontDescription key="fontDescription" type="system" pointSize="18"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="23"/>
                                                     <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
                                                 </textView>
-                                                <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="No Reservation Required" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="khv-KY-xHw" userLabel="No Reservation Required Text View">
+                                                <textView clipsSubviews="YES" multipleTouchEnabled="YES" userInteractionEnabled="NO" contentMode="scaleToFill" bounces="NO" scrollEnabled="NO" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" text="No Reservation Required" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="khv-KY-xHw" userLabel="No Reservation Required Text View">
                                                     <rect key="frame" x="44" y="4" width="331" height="36"/>
                                                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                     <constraints>

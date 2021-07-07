@@ -1,6 +1,7 @@
 using System;
 using Framework.Common;
 using Framework.Models;
+using Hotel.iOS.Helpers;
 using Hotel.iOS.Services;
 using UIKit;
 using static Hotel.iOS.Helpers.NativeDisposer;
@@ -18,8 +19,10 @@ namespace Hotel.iOS
         {
             this.SunbedNumberTextView.TextContainerInset = UIEdgeInsets.Zero;
             this.SunbedNumberTextView.TextContainer.LineFragmentPadding = 0;
-            this.SunbedNumberTextView.Layer.CornerRadius = 22;
+            this.SunbedNumberTextView.Layer.CornerRadius = 18;
             this.SunbedNumberTextView.Layer.MasksToBounds = true;
+
+            this.SunbedNumberTextView.BackgroundColor = new UIColor(UIHelpers.GetCyrcleBackgroundColor());
         }       
 
         public UITextView GetSunbedNumberTextView()
@@ -117,8 +120,8 @@ namespace Hotel.iOS
                 if (!ServicesProvider.SunbedRequestBasket.SunbedsResrvationsLimitReached())
                 {
                     senderButton.Tag = (int)Enums.SunbedReservationStatus.Selected;
-                    senderButton.SetImage(UIImage.FromBundle("Selected"),UIControlState.Normal);
-
+                    senderButton.SetImage(UIImage.FromBundle("Select"),UIControlState.Normal);                    
+                    senderButton.TintColor = new UIColor(UIHelpers.GetPrimaryDarkColor());
                     //Add it to the SundebRequests Basket
                     ServicesProvider.SunbedRequestBasket.AddSunbedRequest(new SunbedRequest { SunbedNumber = sunbedNumber, TimeInterval = timeInterval });
                 }
@@ -130,7 +133,8 @@ namespace Hotel.iOS
             else if (sunbedStatus == Enums.SunbedReservationStatus.Selected)
             {
                 senderButton.Tag = (int)Enums.SunbedReservationStatus.Reservable;
-                senderButton.SetImage(UIImage.FromBundle("Reserve"),UIControlState.Normal);
+                senderButton.SetImage(UIImage.FromBundle("Select"),UIControlState.Normal);
+                senderButton.TintColor = new UIColor(UIHelpers.GetPrimaryLightColor());
 
                 //Remove it from the Sunbed Requests Basket
                 ServicesProvider.SunbedRequestBasket.RemoveSunbedRequest(new SunbedRequest { SunbedNumber = sunbedNumber, TimeInterval = timeInterval });

@@ -1097,12 +1097,14 @@
     <ImageAsset Include="Assets.xcassets\PoolWater.imageset\PoolWater%403x.jpg">
       <Visible>false</Visible>
     </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Reserved.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Reserved.imageset\reserved.pdf" />
-    <ImageAsset Include="Assets.xcassets\Selected.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Selected.imageset\selected.pdf" />
     <ImageAsset Include="Assets.xcassets\Select.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Select.imageset\select.pdf" />
+    <ImageAsset Include="Assets.xcassets\Select.imageset\select.jpg" />
+    <ImageAsset Include="Assets.xcassets\Select.imageset\select%402x.jpg" />
+    <ImageAsset Include="Assets.xcassets\Select.imageset\select%403x.jpg" />
+    <ImageAsset Include="Assets.xcassets\Reserved.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\Reserved.imageset\reserved.jpg" />
+    <ImageAsset Include="Assets.xcassets\Reserved.imageset\reserved%402x.jpg" />
+    <ImageAsset Include="Assets.xcassets\Reserved.imageset\reserved%403x.jpg" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -1272,6 +1274,8 @@
     <Folder Include="Assets.xcassets\Reserved.imageset\" />
     <Folder Include="Assets.xcassets\Selected.imageset\" />
     <Folder Include="Assets.xcassets\Select.imageset\" />
+    <Folder Include="Assets.xcassets\Select.imageset\" />
+    <Folder Include="Assets.xcassets\Reserved.imageset\" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup />

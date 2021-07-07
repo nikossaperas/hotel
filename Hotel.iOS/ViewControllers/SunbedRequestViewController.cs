@@ -98,30 +98,35 @@ namespace Hotel.iOS
             this.SunbedTextViewA.TextContainer.LineFragmentPadding = 0;
             this.SunbedTextViewA.Layer.CornerRadius = 8;
             this.SunbedTextViewA.Layer.MasksToBounds = true;
+            this.SunbedTextViewA.BackgroundColor = new UIColor(UIHelpers.GetCyrcleBackgroundColor());
             this.SunbedTextViewA.Tag = 0;
 
             this.SunbedTextViewB.TextContainerInset = UIEdgeInsets.Zero;
             this.SunbedTextViewB.TextContainer.LineFragmentPadding = 0;
             this.SunbedTextViewB.Layer.CornerRadius = 8;
             this.SunbedTextViewB.Layer.MasksToBounds = true;
+            this.SunbedTextViewB.BackgroundColor = new UIColor(UIHelpers.GetCyrcleBackgroundColor());
             this.SunbedTextViewB.Tag = 1;
 
             this.SunbedTextViewC.TextContainerInset = UIEdgeInsets.Zero;
             this.SunbedTextViewC.TextContainer.LineFragmentPadding = 0;
             this.SunbedTextViewC.Layer.CornerRadius = 8;
             this.SunbedTextViewC.Layer.MasksToBounds = true;
+            this.SunbedTextViewC.BackgroundColor = new UIColor(UIHelpers.GetCyrcleBackgroundColor());
             this.SunbedTextViewC.Tag = 2;
 
             this.SunbedTextViewD.TextContainerInset = UIEdgeInsets.Zero;
             this.SunbedTextViewD.TextContainer.LineFragmentPadding = 0;
             this.SunbedTextViewD.Layer.CornerRadius = 8;
             this.SunbedTextViewD.Layer.MasksToBounds = true;
+            this.SunbedTextViewD.BackgroundColor = new UIColor(UIHelpers.GetCyrcleBackgroundColor());
             this.SunbedTextViewD.Tag = 3;
 
             this.SunbedTextViewE.TextContainerInset = UIEdgeInsets.Zero;
             this.SunbedTextViewE.TextContainer.LineFragmentPadding = 0;
             this.SunbedTextViewE.Layer.CornerRadius = 8;
             this.SunbedTextViewE.Layer.MasksToBounds = true;
+            this.SunbedTextViewE.BackgroundColor = new UIColor(UIHelpers.GetCyrcleBackgroundColor());
             this.SunbedTextViewE.Tag = 4;
 
             this.SunbedTextViewF.TextContainerInset = UIEdgeInsets.Zero;
@@ -134,12 +139,14 @@ namespace Hotel.iOS
             this.SunbedTextViewG.TextContainer.LineFragmentPadding = 0;
             this.SunbedTextViewG.Layer.CornerRadius = 8;
             this.SunbedTextViewG.Layer.MasksToBounds = true;
+            this.SunbedTextViewG.BackgroundColor = new UIColor(UIHelpers.GetCyrcleBackgroundColor());
             this.SunbedTextViewG.Tag = 6;
 
             this.SunbedTextViewH.TextContainerInset = UIEdgeInsets.Zero;
             this.SunbedTextViewH.TextContainer.LineFragmentPadding = 0;
             this.SunbedTextViewH.Layer.CornerRadius = 8;
             this.SunbedTextViewH.Layer.MasksToBounds = true;
+            this.SunbedTextViewH.BackgroundColor = new UIColor(UIHelpers.GetCyrcleBackgroundColor());
             this.SunbedTextViewH.Tag = 7;
 
             this.SunbedTextViewI.TextContainerInset = UIEdgeInsets.Zero;
@@ -152,7 +159,10 @@ namespace Hotel.iOS
             this.SunbedTextViewJ.TextContainer.LineFragmentPadding = 0;
             this.SunbedTextViewJ.Layer.CornerRadius = 8;
             this.SunbedTextViewJ.Layer.MasksToBounds = true;
+            this.SunbedTextViewJ.BackgroundColor = new UIColor(UIHelpers.GetCyrcleBackgroundColor());
             this.SunbedTextViewJ.Tag = 9;
+
+            this.SunbedRequestsTableView.SeparatorStyle = UITableViewCellSeparatorStyle.None;
 
             this.CurrentTodayTomorrowIndex = (int)iOSEnums.SunbedRequests.Today;
             this.SunbedRequestsMessageTextView.Hidden = true;
@@ -834,11 +844,13 @@ namespace Hotel.iOS
                             {
                                 sunbedRequestsTableViewCell.GetTimeIntervalZeroButton().Tag = (int)Enums.SunbedReservationStatus.ReservedFromCurrentRoom;
                                 sunbedRequestsTableViewCell.GetTimeIntervalZeroButton().SetImage(UIImage.FromBundle("Account"), UIControlState.Normal); //sunbedReserved by Current Room
+                                sunbedRequestsTableViewCell.GetTimeIntervalZeroButton().TintColor = new UIColor(UIHelpers.GetPrimaryDarkColor());
                             }
                             else
                             {
                                 sunbedRequestsTableViewCell.GetTimeIntervalZeroButton().Tag = (int)Enums.SunbedReservationStatus.NotReservable;
                                 sunbedRequestsTableViewCell.GetTimeIntervalZeroButton().SetImage(UIImage.FromBundle("Reserved"), UIControlState.Normal); //sunbedReserved by Other Room
+                                sunbedRequestsTableViewCell.GetTimeIntervalZeroButton().TintColor = new UIColor(UIHelpers.GetPrimaryDarkColor());
                             }
                         }
                         else
@@ -860,12 +872,14 @@ namespace Hotel.iOS
                                 if (existsInBasket != null)
                                 {
                                     sunbedRequestsTableViewCell.GetTimeIntervalZeroButton().Tag = (int)Enums.SunbedReservationStatus.Selected;
-                                    sunbedRequestsTableViewCell.GetTimeIntervalZeroButton().SetImage(UIImage.FromBundle("Selected"), UIControlState.Normal);//sunbedSelected
+                                    sunbedRequestsTableViewCell.GetTimeIntervalZeroButton().SetImage(UIImage.FromBundle("Select"), UIControlState.Normal);//sunbedSelected
+                                    sunbedRequestsTableViewCell.GetTimeIntervalZeroButton().TintColor = new UIColor(UIHelpers.GetPrimaryDarkColor());
                                 }
                                 else
                                 {
                                     sunbedRequestsTableViewCell.GetTimeIntervalZeroButton().Tag = (int)Enums.SunbedReservationStatus.Reservable;
                                     sunbedRequestsTableViewCell.GetTimeIntervalZeroButton().SetImage(UIImage.FromBundle("Select"), UIControlState.Normal);//sunbedNotReserved
+                                    sunbedRequestsTableViewCell.GetTimeIntervalZeroButton().TintColor = new UIColor(UIHelpers.GetPrimaryLightColor());
                                 }
                             }
                         }
@@ -879,11 +893,13 @@ namespace Hotel.iOS
                             {
                                 sunbedRequestsTableViewCell.GetTimeIntervalOneButton().Tag = (int)Enums.SunbedReservationStatus.ReservedFromCurrentRoom;
                                 sunbedRequestsTableViewCell.GetTimeIntervalOneButton().SetImage(UIImage.FromBundle("Account"), UIControlState.Normal); //sunbedReserved by Current Room
+                                sunbedRequestsTableViewCell.GetTimeIntervalOneButton().TintColor = new UIColor(UIHelpers.GetPrimaryDarkColor());
                             }
                             else
                             {
                                 sunbedRequestsTableViewCell.GetTimeIntervalOneButton().Tag = (int)Enums.SunbedReservationStatus.NotReservable;
                                 sunbedRequestsTableViewCell.GetTimeIntervalOneButton().SetImage(UIImage.FromBundle("Reserved"), UIControlState.Normal); //sunbedReserved by Other Room
+                                sunbedRequestsTableViewCell.GetTimeIntervalOneButton().TintColor = new UIColor(UIHelpers.GetPrimaryDarkColor());
                             }
                         }
                         else
@@ -905,12 +921,14 @@ namespace Hotel.iOS
                                 if (existsInBasket != null)
                                 {
                                     sunbedRequestsTableViewCell.GetTimeIntervalOneButton().Tag = (int)Enums.SunbedReservationStatus.Selected;
-                                    sunbedRequestsTableViewCell.GetTimeIntervalOneButton().SetImage(UIImage.FromBundle("Selected"), UIControlState.Normal);//sunbedSelected
+                                    sunbedRequestsTableViewCell.GetTimeIntervalOneButton().SetImage(UIImage.FromBundle("Select"), UIControlState.Normal);//sunbedSelected
+                                    sunbedRequestsTableViewCell.GetTimeIntervalOneButton().TintColor = new UIColor(UIHelpers.GetPrimaryDarkColor());
                                 }
                                 else
                                 {
                                     sunbedRequestsTableViewCell.GetTimeIntervalOneButton().Tag = (int)Enums.SunbedReservationStatus.Reservable;
                                     sunbedRequestsTableViewCell.GetTimeIntervalOneButton().SetImage(UIImage.FromBundle("Select"), UIControlState.Normal);//sunbedNotReserved
+                                    sunbedRequestsTableViewCell.GetTimeIntervalOneButton().TintColor = new UIColor(UIHelpers.GetPrimaryLightColor());
                                 }
                             }
                         }
@@ -924,11 +942,13 @@ namespace Hotel.iOS
                             {
                                 sunbedRequestsTableViewCell.GetTimeIntervalTwoButton().Tag = (int)Enums.SunbedReservationStatus.ReservedFromCurrentRoom;
                                 sunbedRequestsTableViewCell.GetTimeIntervalTwoButton().SetImage(UIImage.FromBundle("Account"), UIControlState.Normal); //sunbedReserved by Current Room
+                                sunbedRequestsTableViewCell.GetTimeIntervalTwoButton().TintColor = new UIColor(UIHelpers.GetPrimaryDarkColor());
                             }
                             else
                             {
                                 sunbedRequestsTableViewCell.GetTimeIntervalTwoButton().Tag = (int)Enums.SunbedReservationStatus.NotReservable;
                                 sunbedRequestsTableViewCell.GetTimeIntervalTwoButton().SetImage(UIImage.FromBundle("Reserved"), UIControlState.Normal); //sunbedReserved by Other Room
+                                sunbedRequestsTableViewCell.GetTimeIntervalTwoButton().TintColor = new UIColor(UIHelpers.GetPrimaryDarkColor());
                             }
                         }
                         else
@@ -950,12 +970,14 @@ namespace Hotel.iOS
                                 if (existsInBasket != null)
                                 {
                                     sunbedRequestsTableViewCell.GetTimeIntervalTwoButton().Tag = (int)Enums.SunbedReservationStatus.Selected;
-                                    sunbedRequestsTableViewCell.GetTimeIntervalTwoButton().SetImage(UIImage.FromBundle("Selected"), UIControlState.Normal);//sunbedSelected
+                                    sunbedRequestsTableViewCell.GetTimeIntervalTwoButton().SetImage(UIImage.FromBundle("Select"), UIControlState.Normal);//sunbedSelected
+                                    sunbedRequestsTableViewCell.GetTimeIntervalTwoButton().TintColor = new UIColor(UIHelpers.GetPrimaryDarkColor());
                                 }
                                 else
                                 {
                                     sunbedRequestsTableViewCell.GetTimeIntervalTwoButton().Tag = (int)Enums.SunbedReservationStatus.Reservable;
                                     sunbedRequestsTableViewCell.GetTimeIntervalTwoButton().SetImage(UIImage.FromBundle("Select"), UIControlState.Normal);//sunbedNotReserved
+                                    sunbedRequestsTableViewCell.GetTimeIntervalTwoButton().TintColor = new UIColor(UIHelpers.GetPrimaryLightColor());
                                 }
                             }
                         }
@@ -969,11 +991,13 @@ namespace Hotel.iOS
                             {
                                 sunbedRequestsTableViewCell.GetTimeIntervalThreeButton().Tag = (int)Enums.SunbedReservationStatus.ReservedFromCurrentRoom;
                                 sunbedRequestsTableViewCell.GetTimeIntervalThreeButton().SetImage(UIImage.FromBundle("Account"), UIControlState.Normal); //sunbedReserved by Current Room
+                                sunbedRequestsTableViewCell.GetTimeIntervalThreeButton().TintColor = new UIColor(UIHelpers.GetPrimaryDarkColor());
                             }
                             else
                             {
                                 sunbedRequestsTableViewCell.GetTimeIntervalThreeButton().Tag = (int)Enums.SunbedReservationStatus.NotReservable;
                                 sunbedRequestsTableViewCell.GetTimeIntervalThreeButton().SetImage(UIImage.FromBundle("Reserved"), UIControlState.Normal); //sunbedReserved by Other Room
+                                sunbedRequestsTableViewCell.GetTimeIntervalThreeButton().TintColor = new UIColor(UIHelpers.GetPrimaryDarkColor());
                             }
                         }
                         else
@@ -995,12 +1019,14 @@ namespace Hotel.iOS
                                 if (existsInBasket != null)
                                 {
                                     sunbedRequestsTableViewCell.GetTimeIntervalThreeButton().Tag = (int)Enums.SunbedReservationStatus.Selected;
-                                    sunbedRequestsTableViewCell.GetTimeIntervalThreeButton().SetImage(UIImage.FromBundle("Selected"), UIControlState.Normal);//sunbedSelected
+                                    sunbedRequestsTableViewCell.GetTimeIntervalThreeButton().SetImage(UIImage.FromBundle("Select"), UIControlState.Normal);//sunbedSelected
+                                    sunbedRequestsTableViewCell.GetTimeIntervalThreeButton().TintColor = new UIColor(UIHelpers.GetPrimaryDarkColor());
                                 }
                                 else
                                 {
                                     sunbedRequestsTableViewCell.GetTimeIntervalThreeButton().Tag = (int)Enums.SunbedReservationStatus.Reservable;
                                     sunbedRequestsTableViewCell.GetTimeIntervalThreeButton().SetImage(UIImage.FromBundle("Select"), UIControlState.Normal);//sunbedNotReserved
+                                    sunbedRequestsTableViewCell.GetTimeIntervalThreeButton().TintColor = new UIColor(UIHelpers.GetPrimaryLightColor());
                                 }
                             }
                         }
