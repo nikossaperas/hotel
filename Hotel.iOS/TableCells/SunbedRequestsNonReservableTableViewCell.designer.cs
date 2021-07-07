@@ -14,12 +14,20 @@ namespace Hotel.iOS
 	{
 		[Outlet]
 		UIKit.UITextView NoReservationRequiredTextView { get; set; }
+
+		[Outlet]
+		UIKit.UITextView SunbedNumberTextView { get; set; }
 		
 		void ReleaseDesignerOutlets ()
 		{
 			if (NoReservationRequiredTextView != null) {
 				NoReservationRequiredTextView.Dispose ();
 				NoReservationRequiredTextView = null;
+			}
+
+			if (SunbedNumberTextView != null) {
+				SunbedNumberTextView.Dispose ();
+				SunbedNumberTextView = null;
 			}
 		}
 	}

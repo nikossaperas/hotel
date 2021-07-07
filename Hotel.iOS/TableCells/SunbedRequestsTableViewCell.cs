@@ -1,8 +1,5 @@
 using System;
-
-using Foundation;
 using Framework.Common;
-using Framework.Helpers;
 using Framework.Models;
 using Hotel.iOS.Services;
 using UIKit;
@@ -11,9 +8,7 @@ using static Hotel.iOS.Helpers.NativeDisposer;
 namespace Hotel.iOS
 {
 	public partial class SunbedRequestsTableViewCell : AbstractTableViewCell, ISpecialDisposable
-	{
-
-
+    {
 		public SunbedRequestsTableViewCell (IntPtr handle) : base (handle)
 		{
 
@@ -25,24 +20,82 @@ namespace Hotel.iOS
             this.SunbedNumberTextView.TextContainer.LineFragmentPadding = 0;
             this.SunbedNumberTextView.Layer.CornerRadius = 22;
             this.SunbedNumberTextView.Layer.MasksToBounds = true;
+        }       
+
+        public UITextView GetSunbedNumberTextView()
+        {
+            return this.SunbedNumberTextView;
         }
 
-        public void UpdateContent(string sunbedNumber, Enums.SunbedReservationStatus reservationStatus)
+        public UIButton GetTimeIntervalZeroButton()
         {
-            
+            return this.TimeIntervalButtonZero;
+        }
 
-            this.SunbedNumberTextView.Text = sunbedNumber;
+        public UIButton GetTimeIntervalOneButton()
+        {
+            return this.TimeIntervalButtonOne;
+        }
 
-            this.TimeIntervalButtonZero.Tag = (int)reservationStatus;
-            this.TimeIntervalButtonOne.Tag = (int)reservationStatus;
-            this.TimeIntervalButtonTwo.Tag = (int)reservationStatus;
-            this.TimeIntervalButtonThree.Tag = (int)reservationStatus;
+        public UIButton GetTimeIntervalTwoButton()
+        {
+            return this.TimeIntervalButtonTwo;
+        }
+
+        public UIButton GetTimeIntervalThreeButton()
+        {
+            return this.TimeIntervalButtonThree;
         }
 
         public override void BindSubscriptions()
         {
+            this.TimeIntervalButtonZero.TouchUpInside -= TimeIntervalButtonZero_TouchUpInside;
+            this.TimeIntervalButtonZero.TouchUpInside += TimeIntervalButtonZero_TouchUpInside;
+
             this.TimeIntervalButtonOne.TouchUpInside -= TimeIntervalButtonOne_TouchUpInside;
             this.TimeIntervalButtonOne.TouchUpInside += TimeIntervalButtonOne_TouchUpInside;
+
+            this.TimeIntervalButtonTwo.TouchUpInside -= TimeIntervalButtonTwo_TouchUpInside;
+            this.TimeIntervalButtonTwo.TouchUpInside += TimeIntervalButtonTwo_TouchUpInside;
+
+            this.TimeIntervalButtonThree.TouchUpInside -= TimeIntervalButtonThree_TouchUpInside;
+            this.TimeIntervalButtonThree.TouchUpInside += TimeIntervalButtonThree_TouchUpInside;           
+        }
+
+        private void TimeIntervalButtonThree_TouchUpInside(object sender, EventArgs e)
+        {
+            UIButton senderButton = sender as UIButton;
+
+            if (senderButton?.Tag == null)
+                return;
+
+            Enum.TryParse(senderButton.Tag.ToString(), out Enums.SunbedReservationStatus sunbedStatus);
+            string sunbedNumber = this.SunbedNumberTextView.Text;
+            ImageView_Click(senderButton, sunbedStatus, sunbedNumber, Enums.SunbedRequestTimeInterval.Three);
+        }
+
+        private void TimeIntervalButtonZero_TouchUpInside(object sender, EventArgs e)
+        {
+            UIButton senderButton = sender as UIButton;
+
+            if (senderButton?.Tag == null)
+                return;
+
+            Enum.TryParse(senderButton.Tag.ToString(), out Enums.SunbedReservationStatus sunbedStatus);
+            string sunbedNumber = this.SunbedNumberTextView.Text;
+            ImageView_Click(senderButton, sunbedStatus, sunbedNumber, Enums.SunbedRequestTimeInterval.Zero);
+        }
+
+        private void TimeIntervalButtonTwo_TouchUpInside(object sender, EventArgs e)
+        {
+            UIButton senderButton = sender as UIButton;
+
+            if (senderButton?.Tag == null)
+                return;
+
+            Enum.TryParse(senderButton.Tag.ToString(), out Enums.SunbedReservationStatus sunbedStatus);
+            string sunbedNumber = this.SunbedNumberTextView.Text;
+            ImageView_Click(senderButton, sunbedStatus, sunbedNumber, Enums.SunbedRequestTimeInterval.One);
         }
 
         private void TimeIntervalButtonOne_TouchUpInside(object sender, EventArgs e)
@@ -56,7 +109,6 @@ namespace Hotel.iOS
             string sunbedNumber = this.SunbedNumberTextView.Text;
             ImageView_Click(senderButton, sunbedStatus, sunbedNumber, Enums.SunbedRequestTimeInterval.Zero);
         }
-
 
         private void ImageView_Click(UIButton senderButton, Enums.SunbedReservationStatus sunbedStatus, string sunbedNumber, Enums.SunbedRequestTimeInterval timeInterval)
         {            
@@ -85,10 +137,12 @@ namespace Hotel.iOS
             }
         }
 
-
         public override void DisposeSubscriptions()
-        {
+        {            
+            this.TimeIntervalButtonZero.TouchUpInside -= TimeIntervalButtonZero_TouchUpInside;
             this.TimeIntervalButtonOne.TouchUpInside -= TimeIntervalButtonOne_TouchUpInside;
+            this.TimeIntervalButtonTwo.TouchUpInside -= TimeIntervalButtonTwo_TouchUpInside;
+            this.TimeIntervalButtonThree.TouchUpInside -= TimeIntervalButtonThree_TouchUpInside;
         }
 
         public void SpecialDispose()

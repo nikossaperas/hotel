@@ -34,14 +34,14 @@ namespace Hotel.iOS
 				SunbedNumberTextView = null;
 			}
 
-			if (TimeIntervalButtonZero != null) {
-				TimeIntervalButtonZero.Dispose ();
-				TimeIntervalButtonZero = null;
-			}
-
 			if (TimeIntervalButtonOne != null) {
 				TimeIntervalButtonOne.Dispose ();
 				TimeIntervalButtonOne = null;
+			}
+
+			if (TimeIntervalButtonZero != null) {
+				TimeIntervalButtonZero.Dispose ();
+				TimeIntervalButtonZero = null;
 			}
 
 			if (TimeIntervalButtonTwo != null) {

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using Firebase.Database;
 using Foundation;
@@ -9,7 +10,9 @@ using Framework.Helpers;
 using Framework.Models;
 using Hotel.iOS.Factories;
 using Hotel.iOS.Helpers;
+using Hotel.iOS.Interfaces;
 using Hotel.iOS.Services;
+using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
 using TTGSnackBar;
 using UIKit;
@@ -28,6 +31,7 @@ namespace Hotel.iOS
         private nuint? FirebaseSunbedRequestsReferenceChildAddedObserver { get; set; }
         private nuint? FirebaseSunbedRequestsReferenceChildRemovedObserver { get; set; }
         private nuint? FirebaseSunbedRequestsReferenceChildUpdatedObserver { get; set; }
+        private CustomAlertViewController ServiceRequestDialog { get; set; }
 
         public SunbedRequestViewController(IntPtr handle) : base(handle)
         {
@@ -89,7 +93,7 @@ namespace Hotel.iOS
             this.SunbedJButton.Layer.BorderWidth = 0.5f;
 
 
-            //Remove pading from textviews and cyrcle background
+            //Remove pading from textviews and add cyrcle background
             this.SunbedTextViewA.TextContainerInset = UIEdgeInsets.Zero;
             this.SunbedTextViewA.TextContainer.LineFragmentPadding = 0;
             this.SunbedTextViewA.Layer.CornerRadius = 8;
@@ -184,6 +188,8 @@ namespace Hotel.iOS
 
             this.TimeIntervalSegmentedControl.ValueChanged += TimeIntervalSegmentedControl_ValueChanged;
 
+            this.SunbedRequestSubmitButton.TouchUpInside += SunbedRequestSubmitButton_TouchUpInside;
+
             this.SunbedRequestsSubscription?.Dispose();
             this.SunbedRequestsSubscription = ServicesProvider.SunbedRequestBasket.Notifications.Subscribe(onNext: (obj) =>
             {
@@ -208,8 +214,10 @@ namespace Hotel.iOS
                 {
                     await ServicesProvider.FirebaseClient.Authorize();
 
-                    if (!UIHelpers.IsViewControllerVisible(this))
-                        return;
+                    MainThread.BeginInvokeOnMainThread(() => {
+                        if (!UIHelpers.IsViewControllerVisible(this))
+                            return;
+                    });                   
                 }
 
                 ServicesProvider.SunbedRequestBasket.SetTomorrowSelected(false);
@@ -248,6 +256,11 @@ namespace Hotel.iOS
                     }
                 });
             });
+        }
+
+        private async void SunbedRequestSubmitButton_TouchUpInside(object sender, EventArgs e)
+        {
+            await SubmitSunbedRequest();
         }
 
         private void HandleExistingSunbedRequests(List<SunbedRequest> existingSunbedRequests)
@@ -472,22 +485,25 @@ namespace Hotel.iOS
 
             this.TimeIntervalSegmentedControl.ValueChanged -= TimeIntervalSegmentedControl_ValueChanged;
 
+            this.SunbedRequestSubmitButton.TouchUpInside -= SunbedRequestSubmitButton_TouchUpInside;
+
             this.SunbedRequestsSubscription?.Dispose();
 
             this.FirebaseGetSunbedRequestsQuery?.RemoveAllObservers();
             this.FirebaseGetSunbedRequestsQuery = null;
 
-
             this.FirebaseSunbedRequestsQuery?.RemoveAllObservers();
 
             this.FirebaseSunbedRequestsReferenceChildAddedObserver = null;
             this.FirebaseSunbedRequestsReferenceChildUpdatedObserver = null;
-            this.FirebaseSunbedRequestsReferenceChildRemovedObserver = null;  
+            this.FirebaseSunbedRequestsReferenceChildRemovedObserver = null;
+
+            this.ServiceRequestDialog?.DismissViewController(false, null);
         }
 
         private void InitFlow()
         {
-            Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(async () => {
+            MainThread.BeginInvokeOnMainThread(async () => {
 
                 if (!await ServicesProvider.Account.ValidReservation())
                 {
@@ -511,6 +527,7 @@ namespace Hotel.iOS
                     this.SunbedRequestsMessageTextView.Hidden = true;
                     this.SunbedRequestsTableView.Hidden = true;
                     this.SunbedRequestsActivityIndicator.Hidden = false;
+                    this.SunbedRequestsActivityIndicator.StartAnimating();
 
                     this.CurrentTodayTomorrowIndex = (int)iOSEnums.SunbedRequests.Today;
                     this.TimeIntervalSegmentedControl.SelectedSegment = (int)iOSEnums.SunbedRequests.Today;
@@ -591,10 +608,176 @@ namespace Hotel.iOS
             SunbedButtonClicked("J");
         }
 
-        private void SunbedButtonClicked(string sunbedNumber)
+        private async Task<bool> IsVerifiedUser()
         {
-            //TODO: Smoothh scroll to position!
+            if (!await ServicesProvider.Account.ValidReservation())
+            {
+                ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseVerifyYourReservationFirst);
+                return false;
+            }
+            else if(await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
+            {
+                ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.ExpiredReservation);
+                return false;
+            }
+            else
+            {
+                bool result = false;
+                if (ServicesProvider.FirebaseClient.User == null)
+                {
+                    await Task.Run(action: async () =>
+                    {
+                        await ServicesProvider.FirebaseClient.Authorize();
+
+                        if (!UIHelpers.IsViewControllerVisible(this))
+                            return;
+
+                        MainThread.BeginInvokeOnMainThread(() =>
+                        {
+                            if (ServicesProvider.FirebaseClient.User == null)
+                            {
+                                ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
+                                result = false;
+                            }
+                            else
+                            {
+                                result = true;
+                            }
+                        });
+                    });
+                }
+                else
+                {
+                    result = true;
+                }
+
+                return result;
+            }
+        }
+
+        public void HandleServiceRequestDialogSelection()
+        {
+            this.ServiceRequestDialog?.DismissViewController(false, null);
+        }
+
+        private void SunbedButtonClicked(string sunbedNumber)
+        {           
+            int rowPosition = Utils.GetSunbexIndex(sunbedNumber);
+            this.SunbedRequestsTableView.ScrollToRow(NSIndexPath.FromRowSection(rowPosition,0),UITableViewScrollPosition.Top,true);
         }             
+
+        private async Task SubmitSunbedRequest()
+        {
+            bool isVerifiedUser = await IsVerifiedUser();
+            if (!isVerifiedUser)
+                return;
+
+            if (ServicesProvider.SunbedRequestBasket.GetSunbedRequestsCount() == 0)
+                return;
+
+            if (this.SubmitSunbedRequestClickRegulator.GetAndSet(nameof(SunbedRequestViewController), preventOtherClicks: true))
+                return;
+
+            this.SunbedRequestSubmitActivityIndicator.Hidden = false;
+            this.SunbedRequestSubmitActivityIndicator.StartAnimating();
+
+            _ = Task.Run(async () =>
+            {
+                string appCenterInstallId = (UIApplication.SharedApplication.Delegate as AppDelegate)?.InstallationId;
+                string reservationCode = (await SecureStorage.GetAsync("ReservationCode")).ToString();
+                string roomNumber = (await SecureStorage.GetAsync("RoomNumber")).ToString();
+                string email = (await SecureStorage.GetAsync("Email")).ToString();
+                string userIdentifier = Utils.GetUserIdentifier(roomNumber, email);
+
+                List<SunbedRequest> sunbedRequests = new List<SunbedRequest>();
+                foreach (SunbedRequest sunbedRequest in ServicesProvider.SunbedRequestBasket.GetSunbedRequests())
+                {
+                    sunbedRequests.Add(SunbedRequestModelsFactory.NewSunbedRequest(appCenterInstallId, reservationCode, int.Parse(roomNumber), userIdentifier, sunbedRequest.SunbedNumber, sunbedRequest.TimeInterval, sunbedRequest.Day));
+                }
+
+                try
+                {
+                    SubmitSunbedRequestResult submitSunbedRequestResult = null;
+
+                    Dictionary<string, string> headers = new Dictionary<string, string>();
+                    string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+                    headers.Add("ServerAPIToken", serverAPIToken);
+
+                    string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+                    headers.Add("FirebaseUserToken", firebaseUserToken);
+
+                    string breakfastRequestResultJsonString = await iOSUtils.PostJson(Urls.GetPostSunbedRequestsUrl(), JsonConvert.SerializeObject(sunbedRequests.ToArray()), CancellationToken.None, headers);
+
+                    if (!string.IsNullOrEmpty(breakfastRequestResultJsonString))
+                    {                       
+                       submitSunbedRequestResult = JsonConvert.DeserializeObject<SubmitSunbedRequestResult>(breakfastRequestResultJsonString);
+                    }
+
+                    if (submitSunbedRequestResult != null && submitSunbedRequestResult.Success)
+                    {
+                        MainThread.BeginInvokeOnMainThread(() =>
+                        {
+                            this.SunbedRequestSubmitActivityIndicator.Hidden = true;
+                            this.SunbedRequestSubmitActivityIndicator.StopAnimating();
+                                                       
+                            this.ServiceRequestDialog = this.ServiceRequestDialog ?? CustomAlertViewController.Create();
+
+                            string message = sunbedRequests.Select(sr => sr.SunbedNumber).Distinct().Count() > 1 ? $"You reserved sunbeds {string.Join(',', sunbedRequests.Select(sr => sr.SunbedNumber).Distinct())}." : $"You reserved sunbed {sunbedRequests.Select(sr => sr.SunbedNumber).FirstOrDefault()}.";
+
+                            if (this.ServiceRequestDialog != null && UIHelpers.IsViewControllerVisible(this.ServiceRequestDialog))
+                            {
+                                this.ServiceRequestDialog.SetMessagePositiveButtonTextAnimationAndListener(message, "OK", true, new ServiceAlertDialogClickListener(this));
+                                this.ServiceRequestDialog.SetAnimationAndPlay("requested_service_accepted");
+                                this.ServiceRequestDialog.SetNegativeButtonText(null);                                
+                            }
+                            else
+                            {
+                                this.ServiceRequestDialog?.DismissViewController(false, null);
+                                this.ServiceRequestDialog = CustomAlertViewController.Create();
+                                this.ServiceRequestDialog.Show(message, "OK", string.Empty, "requested_service_accepted", new ServiceAlertDialogClickListener(this), true);
+                                this.ServiceRequestDialog.SetAnimationAndPlay("requested_service_accepted");
+                            }                           
+                        });
+                    }
+                    else
+                    {
+                        MainThread.BeginInvokeOnMainThread(() =>
+                        {
+                            this.SunbedRequestSubmitActivityIndicator.Hidden = true;
+                            this.SunbedRequestSubmitActivityIndicator.StopAnimating();
+                            //Show Snack Bar
+                            ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
+                        });
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Crashes.TrackError(ex);
+                }
+                finally
+                {
+                    this.SubmitSunbedRequestClickRegulator.Reset(nameof(SubmitSunbedRequest));
+                }
+            });
+
+        }
+
+        private class ServiceAlertDialogClickListener : IOnClickListener
+        {
+            private WeakReference<SunbedRequestViewController> WeakSunbedRequestViewController;
+            public ServiceAlertDialogClickListener(SunbedRequestViewController sunbedRequestViewController)
+            {
+                this.WeakSunbedRequestViewController = new WeakReference<SunbedRequestViewController>(sunbedRequestViewController);
+            }
+
+            public void OnClick(object input = null)
+            {
+               if(this.WeakSunbedRequestViewController.TryGetTarget(out SunbedRequestViewController sunbedRequestViewController))
+               {
+                    sunbedRequestViewController?.HandleServiceRequestDialogSelection();
+                }
+            }
+        }
 
         private class SunbedRequestBasketTableViewSource : UITableViewSource
         {
@@ -634,8 +817,193 @@ namespace Hotel.iOS
                     if (tableCell is SunbedRequestsTableViewCell sunbedRequestsTableViewCell)
                     {
                         sunbedRequestsTableViewCell.MakeLayout();
+                        sunbedRequestsTableViewCell.GetSunbedNumberTextView().Text = sunbedNumber;
+                        ColorizeSunbedNumber(sunbedRequestsTableViewCell.GetSunbedNumberTextView(), sunbedNumber, true);
+                                                
+                        IEnumerable<SunbedRequest> existingSunbedRequestsForSunbedNumber = this.ExistingSunbedRequests.Where(sr => sr.SunbedNumber == sunbedNumber);
 
-                        //Populate tha Icons on the TimeIntervals..
+                        //Time Interval Image View based on existing Sunbed Reservations 
+                        string currentRoomNumber = Task.Run(async () => await SecureStorage.GetAsync("RoomNumber")).GetAwaiter().GetResult();
+
+                        //Zero Timeinterval Image View
+                        SunbedRequest existingSunbedRequestForZeroTimeInterval = existingSunbedRequestsForSunbedNumber.FirstOrDefault(sr => sr.TimeInterval == Enums.SunbedRequestTimeInterval.Zero);
+                        if (existingSunbedRequestForZeroTimeInterval != null)
+                        {
+                            //Check if the reservation RoomNumber is the current roomNumber					
+                            if (!string.IsNullOrEmpty(currentRoomNumber) && existingSunbedRequestForZeroTimeInterval.RoomNumber == int.Parse(currentRoomNumber))
+                            {
+                                sunbedRequestsTableViewCell.GetTimeIntervalZeroButton().Tag = (int)Enums.SunbedReservationStatus.ReservedFromCurrentRoom;
+                                sunbedRequestsTableViewCell.GetTimeIntervalZeroButton().SetImage(UIImage.FromBundle("Account"), UIControlState.Normal); //sunbedReserved by Current Room
+                            }
+                            else
+                            {
+                                sunbedRequestsTableViewCell.GetTimeIntervalZeroButton().Tag = (int)Enums.SunbedReservationStatus.NotReservable;
+                                sunbedRequestsTableViewCell.GetTimeIntervalZeroButton().SetImage(UIImage.FromBundle("Reserved"), UIControlState.Normal); //sunbedReserved by Other Room
+                            }
+                        }
+                        else
+                        {
+                            //check that the time has not passed
+                            TimeSpan currentTime = iOSUtils.GetCurrentLocalDateTime().TimeOfDay;
+                            TimeSpan sundebEndingTime = new TimeSpan((Enums.SunbedRequestTimeInterval.Zero.GetAttribute<Enums.TimeIntervalMetaData>() as Enums.TimeIntervalMetaData).EndingTime, 0, 0);
+                            bool todaySelected = !ServicesProvider.SunbedRequestBasket.GetTomorrowSelected();
+
+                            if (todaySelected && currentTime > sundebEndingTime)
+                            {
+                                sunbedRequestsTableViewCell.GetTimeIntervalZeroButton().Tag = (int)Enums.SunbedReservationStatus.PassedTime;
+                                sunbedRequestsTableViewCell.GetTimeIntervalZeroButton().SetImage(null,UIControlState.Normal);
+                            }
+                            else
+                            {
+                                //Check If it is already present on basket 
+                                var existsInBasket = ServicesProvider.SunbedRequestBasket.GetSunbedRequests().FirstOrDefault(r => r.SunbedNumber == sunbedNumber && r.TimeInterval == Enums.SunbedRequestTimeInterval.Zero);
+                                if (existsInBasket != null)
+                                {
+                                    sunbedRequestsTableViewCell.GetTimeIntervalZeroButton().Tag = (int)Enums.SunbedReservationStatus.Selected;
+                                    sunbedRequestsTableViewCell.GetTimeIntervalZeroButton().SetImage(UIImage.FromBundle("Selected"), UIControlState.Normal);//sunbedSelected
+                                }
+                                else
+                                {
+                                    sunbedRequestsTableViewCell.GetTimeIntervalZeroButton().Tag = (int)Enums.SunbedReservationStatus.Reservable;
+                                    sunbedRequestsTableViewCell.GetTimeIntervalZeroButton().SetImage(UIImage.FromBundle("Select"), UIControlState.Normal);//sunbedNotReserved
+                                }
+                            }
+                        }
+
+                        //One Timeinterval Image View
+                        SunbedRequest existingSunbedRequestForOneTimeInterval = existingSunbedRequestsForSunbedNumber.FirstOrDefault(sr => sr.TimeInterval == Enums.SunbedRequestTimeInterval.One);
+                        if (existingSunbedRequestForOneTimeInterval != null)
+                        {
+                            //Check if the reservation RoomNumber is the current roomNumber					
+                            if (!string.IsNullOrEmpty(currentRoomNumber) && existingSunbedRequestForOneTimeInterval.RoomNumber == int.Parse(currentRoomNumber))
+                            {
+                                sunbedRequestsTableViewCell.GetTimeIntervalOneButton().Tag = (int)Enums.SunbedReservationStatus.ReservedFromCurrentRoom;
+                                sunbedRequestsTableViewCell.GetTimeIntervalOneButton().SetImage(UIImage.FromBundle("Account"), UIControlState.Normal); //sunbedReserved by Current Room
+                            }
+                            else
+                            {
+                                sunbedRequestsTableViewCell.GetTimeIntervalOneButton().Tag = (int)Enums.SunbedReservationStatus.NotReservable;
+                                sunbedRequestsTableViewCell.GetTimeIntervalOneButton().SetImage(UIImage.FromBundle("Reserved"), UIControlState.Normal); //sunbedReserved by Other Room
+                            }
+                        }
+                        else
+                        {
+                            //check that the time has not passed
+                            TimeSpan currentTime = iOSUtils.GetCurrentLocalDateTime().TimeOfDay;
+                            TimeSpan sundebEndingTime = new TimeSpan((Enums.SunbedRequestTimeInterval.One.GetAttribute<Enums.TimeIntervalMetaData>() as Enums.TimeIntervalMetaData).EndingTime, 0, 0);
+                            bool todaySelected = !ServicesProvider.SunbedRequestBasket.GetTomorrowSelected();
+
+                            if (todaySelected && currentTime > sundebEndingTime)
+                            {
+                                sunbedRequestsTableViewCell.GetTimeIntervalOneButton().Tag = (int)Enums.SunbedReservationStatus.PassedTime;
+                                sunbedRequestsTableViewCell.GetTimeIntervalOneButton().SetImage(null, UIControlState.Normal);
+                            }
+                            else
+                            {
+                                //Check If it is already present on basket 
+                                var existsInBasket = ServicesProvider.SunbedRequestBasket.GetSunbedRequests().FirstOrDefault(r => r.SunbedNumber == sunbedNumber && r.TimeInterval == Enums.SunbedRequestTimeInterval.One);
+                                if (existsInBasket != null)
+                                {
+                                    sunbedRequestsTableViewCell.GetTimeIntervalOneButton().Tag = (int)Enums.SunbedReservationStatus.Selected;
+                                    sunbedRequestsTableViewCell.GetTimeIntervalOneButton().SetImage(UIImage.FromBundle("Selected"), UIControlState.Normal);//sunbedSelected
+                                }
+                                else
+                                {
+                                    sunbedRequestsTableViewCell.GetTimeIntervalOneButton().Tag = (int)Enums.SunbedReservationStatus.Reservable;
+                                    sunbedRequestsTableViewCell.GetTimeIntervalOneButton().SetImage(UIImage.FromBundle("Select"), UIControlState.Normal);//sunbedNotReserved
+                                }
+                            }
+                        }
+
+                        //Two Timeinterval Image View
+                        SunbedRequest existingSunbedRequestForTwoTimeInterval = existingSunbedRequestsForSunbedNumber.FirstOrDefault(sr => sr.TimeInterval == Enums.SunbedRequestTimeInterval.Two);
+                        if (existingSunbedRequestForTwoTimeInterval != null)
+                        {
+                            //Check if the reservation RoomNumber is the current roomNumber					
+                            if (!string.IsNullOrEmpty(currentRoomNumber) && existingSunbedRequestForOneTimeInterval.RoomNumber == int.Parse(currentRoomNumber))
+                            {
+                                sunbedRequestsTableViewCell.GetTimeIntervalTwoButton().Tag = (int)Enums.SunbedReservationStatus.ReservedFromCurrentRoom;
+                                sunbedRequestsTableViewCell.GetTimeIntervalTwoButton().SetImage(UIImage.FromBundle("Account"), UIControlState.Normal); //sunbedReserved by Current Room
+                            }
+                            else
+                            {
+                                sunbedRequestsTableViewCell.GetTimeIntervalTwoButton().Tag = (int)Enums.SunbedReservationStatus.NotReservable;
+                                sunbedRequestsTableViewCell.GetTimeIntervalTwoButton().SetImage(UIImage.FromBundle("Reserved"), UIControlState.Normal); //sunbedReserved by Other Room
+                            }
+                        }
+                        else
+                        {
+                            //check that the time has not passed
+                            TimeSpan currentTime = iOSUtils.GetCurrentLocalDateTime().TimeOfDay;
+                            TimeSpan sundebEndingTime = new TimeSpan((Enums.SunbedRequestTimeInterval.Two.GetAttribute<Enums.TimeIntervalMetaData>() as Enums.TimeIntervalMetaData).EndingTime, 0, 0);
+                            bool todaySelected = !ServicesProvider.SunbedRequestBasket.GetTomorrowSelected();
+
+                            if (todaySelected && currentTime > sundebEndingTime)
+                            {
+                                sunbedRequestsTableViewCell.GetTimeIntervalTwoButton().Tag = (int)Enums.SunbedReservationStatus.PassedTime;
+                                sunbedRequestsTableViewCell.GetTimeIntervalTwoButton().SetImage(null, UIControlState.Normal);
+                            }
+                            else
+                            {
+                                //Check If it is already present on basket 
+                                var existsInBasket = ServicesProvider.SunbedRequestBasket.GetSunbedRequests().FirstOrDefault(r => r.SunbedNumber == sunbedNumber && r.TimeInterval == Enums.SunbedRequestTimeInterval.Two);
+                                if (existsInBasket != null)
+                                {
+                                    sunbedRequestsTableViewCell.GetTimeIntervalTwoButton().Tag = (int)Enums.SunbedReservationStatus.Selected;
+                                    sunbedRequestsTableViewCell.GetTimeIntervalTwoButton().SetImage(UIImage.FromBundle("Selected"), UIControlState.Normal);//sunbedSelected
+                                }
+                                else
+                                {
+                                    sunbedRequestsTableViewCell.GetTimeIntervalTwoButton().Tag = (int)Enums.SunbedReservationStatus.Reservable;
+                                    sunbedRequestsTableViewCell.GetTimeIntervalTwoButton().SetImage(UIImage.FromBundle("Select"), UIControlState.Normal);//sunbedNotReserved
+                                }
+                            }
+                        }
+
+                        //Three Timeinterval Image View
+                        SunbedRequest existingSunbedRequestForThreeTimeInterval = existingSunbedRequestsForSunbedNumber.FirstOrDefault(sr => sr.TimeInterval == Enums.SunbedRequestTimeInterval.Three);
+                        if (existingSunbedRequestForThreeTimeInterval != null)
+                        {
+                            //Check if the reservation RoomNumber is the current roomNumber					
+                            if (!string.IsNullOrEmpty(currentRoomNumber) && existingSunbedRequestForOneTimeInterval.RoomNumber == int.Parse(currentRoomNumber))
+                            {
+                                sunbedRequestsTableViewCell.GetTimeIntervalThreeButton().Tag = (int)Enums.SunbedReservationStatus.ReservedFromCurrentRoom;
+                                sunbedRequestsTableViewCell.GetTimeIntervalThreeButton().SetImage(UIImage.FromBundle("Account"), UIControlState.Normal); //sunbedReserved by Current Room
+                            }
+                            else
+                            {
+                                sunbedRequestsTableViewCell.GetTimeIntervalThreeButton().Tag = (int)Enums.SunbedReservationStatus.NotReservable;
+                                sunbedRequestsTableViewCell.GetTimeIntervalThreeButton().SetImage(UIImage.FromBundle("Reserved"), UIControlState.Normal); //sunbedReserved by Other Room
+                            }
+                        }
+                        else
+                        {
+                            //check that the time has not passed
+                            TimeSpan currentTime = iOSUtils.GetCurrentLocalDateTime().TimeOfDay;
+                            TimeSpan sundebEndingTime = new TimeSpan((Enums.SunbedRequestTimeInterval.Three.GetAttribute<Enums.TimeIntervalMetaData>() as Enums.TimeIntervalMetaData).EndingTime, 0, 0);
+                            bool todaySelected = !ServicesProvider.SunbedRequestBasket.GetTomorrowSelected();
+
+                            if (todaySelected && currentTime > sundebEndingTime)
+                            {
+                                sunbedRequestsTableViewCell.GetTimeIntervalThreeButton().Tag = (int)Enums.SunbedReservationStatus.PassedTime;
+                                sunbedRequestsTableViewCell.GetTimeIntervalThreeButton().SetImage(null, UIControlState.Normal);
+                            }
+                            else
+                            {
+                                //Check If it is already present on basket 
+                                var existsInBasket = ServicesProvider.SunbedRequestBasket.GetSunbedRequests().FirstOrDefault(r => r.SunbedNumber == sunbedNumber && r.TimeInterval == Enums.SunbedRequestTimeInterval.Three);
+                                if (existsInBasket != null)
+                                {
+                                    sunbedRequestsTableViewCell.GetTimeIntervalThreeButton().Tag = (int)Enums.SunbedReservationStatus.Selected;
+                                    sunbedRequestsTableViewCell.GetTimeIntervalThreeButton().SetImage(UIImage.FromBundle("Selected"), UIControlState.Normal);//sunbedSelected
+                                }
+                                else
+                                {
+                                    sunbedRequestsTableViewCell.GetTimeIntervalThreeButton().Tag = (int)Enums.SunbedReservationStatus.Reservable;
+                                    sunbedRequestsTableViewCell.GetTimeIntervalThreeButton().SetImage(UIImage.FromBundle("Select"), UIControlState.Normal);//sunbedNotReserved
+                                }
+                            }
+                        }
 
                         sunbedRequestsTableViewCell.BindSubscriptions();
                     }
@@ -643,10 +1011,50 @@ namespace Hotel.iOS
                 else
                 {
                     tableCell = tableView.DequeueReusableCell("SunbedRequestsNonReservableTableViewCell");
+
+                    if(tableCell is SunbedRequestsNonReservableTableViewCell sunbedRequestsNonReservableTableViewCell)
+                    {
+                        sunbedRequestsNonReservableTableViewCell.MakeLayout();
+                        sunbedRequestsNonReservableTableViewCell.GetSunbedNumberTextView().Text = sunbedNumber;
+                        ColorizeSunbedNumber(sunbedRequestsNonReservableTableViewCell.GetSunbedNumberTextView(),sunbedNumber,false);
+                    }
+
                 }              
 
                 return tableCell;
-            }           
+            }
+
+            private void ColorizeSunbedNumber(UITextView sunbedTextView, string sunbedNumber, bool reservable)
+            {
+                if (reservable)
+                {
+                    //Reservable but reservations exists for this sunded 
+                    IEnumerable<SunbedRequest> existingSunbedRequestsForSunded = this.ExistingSunbedRequests.Where(sr => sr.SunbedNumber == sunbedNumber);
+                    if (existingSunbedRequestsForSunded.Any())
+                    {
+                        //No TimeIntervals available
+                        int timeIntervalsCount = Enum.GetNames(typeof(Enums.SunbedRequestTimeInterval)).Length;
+                        if (existingSunbedRequestsForSunded.Count() == timeIntervalsCount)
+                        {
+                            sunbedTextView.TextColor = new UIColor(UIHelpers.GetPrimaryRedColor());
+                        }
+                        //Time intervals available
+                        else
+                        {
+                            sunbedTextView.TextColor = new UIColor(UIHelpers.GetPrimaryDarkColor());                            
+                        }
+                    }
+                    //Reservable and no reservations exists for this sunded 
+                    else
+                    {
+                        sunbedTextView.TextColor = new UIColor(UIHelpers.GetPrimaryDarkColor());
+                    }
+                }
+                else
+                {
+                    sunbedTextView.TextColor = new UIColor(UIHelpers.GetPrimaryLightColor());
+                }
+            }
 
             public override void CellDisplayingEnded(UITableView tableView, UITableViewCell cell, NSIndexPath indexPath)
             {

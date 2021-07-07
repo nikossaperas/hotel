@@ -5,6 +5,7 @@ using Firebase.Database;
 using Foundation;
 using Framework.Common;
 using Framework.Models;
+using Hotel.iOS.Helpers;
 
 namespace Hotel.iOS.Factories
 {
@@ -18,6 +19,24 @@ namespace Hotel.iOS.Factories
 
             return sunbedRequest;
         }
+
+		public static SunbedRequest NewSunbedRequest(string appcenterInstallationId, string reservationCode, int roomNumber, string userIdentifier, string sunbedNumber, Enums.SunbedRequestTimeInterval timeInterval, string day)
+		{
+			SunbedRequest sunbedRequest = new SunbedRequest();
+
+			sunbedRequest.SunbedNumber = sunbedNumber;
+			sunbedRequest.Day = day;
+			sunbedRequest.TimeInterval = timeInterval;
+
+			sunbedRequest.Id = Guid.NewGuid().ToString();
+			sunbedRequest.InstallationId = appcenterInstallationId;
+			sunbedRequest.ReservationCode = reservationCode;
+			sunbedRequest.RoomNumber = roomNumber;
+			sunbedRequest.UserIdentifier = userIdentifier;
+			sunbedRequest.RequestTime = iOSUtils.GetCurrentUnixTimeInMilliseconds();
+
+			return sunbedRequest;
+		}
 
 		public static SunbedRequest FromSnapshot(DataSnapshot snapShot)
 		{
