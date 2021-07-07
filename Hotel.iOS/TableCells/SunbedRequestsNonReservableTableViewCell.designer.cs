@@ -13,21 +13,21 @@ namespace Hotel.iOS
 	partial class SunbedRequestsNonReservableTableViewCell
 	{
 		[Outlet]
-		UIKit.UITextView NoReservationRequiredTextView { get; set; }
+		UIKit.UILabel NoReservationRequiredLabel { get; set; }
 
 		[Outlet]
-		UIKit.UITextView SunbedNumberTextView { get; set; }
+		UIKit.UILabel SunbedNumberLabel { get; set; }
 		
 		void ReleaseDesignerOutlets ()
 		{
-			if (NoReservationRequiredTextView != null) {
-				NoReservationRequiredTextView.Dispose ();
-				NoReservationRequiredTextView = null;
+			if (SunbedNumberLabel != null) {
+				SunbedNumberLabel.Dispose ();
+				SunbedNumberLabel = null;
 			}
 
-			if (SunbedNumberTextView != null) {
-				SunbedNumberTextView.Dispose ();
-				SunbedNumberTextView = null;
+			if (NoReservationRequiredLabel != null) {
+				NoReservationRequiredLabel.Dispose ();
+				NoReservationRequiredLabel = null;
 			}
 		}
 	}

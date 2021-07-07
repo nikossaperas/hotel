@@ -13,7 +13,7 @@ namespace Hotel.iOS
 	partial class SunbedRequestsTableViewCell
 	{
 		[Outlet]
-		UIKit.UITextView SunbedNumberTextView { get; set; }
+		UIKit.UILabel SunbedNumberLabel { get; set; }
 
 		[Outlet]
 		UIKit.UIButton TimeIntervalButtonOne { get; set; }
@@ -29,19 +29,14 @@ namespace Hotel.iOS
 		
 		void ReleaseDesignerOutlets ()
 		{
-			if (SunbedNumberTextView != null) {
-				SunbedNumberTextView.Dispose ();
-				SunbedNumberTextView = null;
-			}
-
 			if (TimeIntervalButtonOne != null) {
 				TimeIntervalButtonOne.Dispose ();
 				TimeIntervalButtonOne = null;
 			}
 
-			if (TimeIntervalButtonZero != null) {
-				TimeIntervalButtonZero.Dispose ();
-				TimeIntervalButtonZero = null;
+			if (TimeIntervalButtonThree != null) {
+				TimeIntervalButtonThree.Dispose ();
+				TimeIntervalButtonThree = null;
 			}
 
 			if (TimeIntervalButtonTwo != null) {
@@ -49,9 +44,14 @@ namespace Hotel.iOS
 				TimeIntervalButtonTwo = null;
 			}
 
-			if (TimeIntervalButtonThree != null) {
-				TimeIntervalButtonThree.Dispose ();
-				TimeIntervalButtonThree = null;
+			if (TimeIntervalButtonZero != null) {
+				TimeIntervalButtonZero.Dispose ();
+				TimeIntervalButtonZero = null;
+			}
+
+			if (SunbedNumberLabel != null) {
+				SunbedNumberLabel.Dispose ();
+				SunbedNumberLabel = null;
 			}
 		}
 	}

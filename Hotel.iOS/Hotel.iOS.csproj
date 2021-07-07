@@ -1098,13 +1098,21 @@
       <Visible>false</Visible>
     </ImageAsset>
     <ImageAsset Include="Assets.xcassets\Select.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Select.imageset\select.jpg" />
-    <ImageAsset Include="Assets.xcassets\Select.imageset\select%402x.jpg" />
-    <ImageAsset Include="Assets.xcassets\Select.imageset\select%403x.jpg" />
     <ImageAsset Include="Assets.xcassets\Reserved.imageset\Contents.json" />
     <ImageAsset Include="Assets.xcassets\Reserved.imageset\reserved.jpg" />
     <ImageAsset Include="Assets.xcassets\Reserved.imageset\reserved%402x.jpg" />
     <ImageAsset Include="Assets.xcassets\Reserved.imageset\reserved%403x.jpg" />
+    <ImageAsset Include="Assets.xcassets\Selected.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\Selected.imageset\selected.jpg" />
+    <ImageAsset Include="Assets.xcassets\Selected.imageset\selected%402x.jpg" />
+    <ImageAsset Include="Assets.xcassets\Selected.imageset\selected%403x.jpg" />
+    <ImageAsset Include="Assets.xcassets\Select.imageset\select.jpg" />
+    <ImageAsset Include="Assets.xcassets\Select.imageset\select%402x.jpg" />
+    <ImageAsset Include="Assets.xcassets\Select.imageset\select%403x.jpg" />
+    <ImageAsset Include="Assets.xcassets\ReservedByAccount.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\ReservedByAccount.imageset\reservedbyaccount.jpg" />
+    <ImageAsset Include="Assets.xcassets\ReservedByAccount.imageset\reservedbyaccount%402x.jpg" />
+    <ImageAsset Include="Assets.xcassets\ReservedByAccount.imageset\reservedbyaccount%403x.jpg" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -1276,6 +1284,8 @@
     <Folder Include="Assets.xcassets\Select.imageset\" />
     <Folder Include="Assets.xcassets\Select.imageset\" />
     <Folder Include="Assets.xcassets\Reserved.imageset\" />
+    <Folder Include="Assets.xcassets\Selected.imageset\" />
+    <Folder Include="Assets.xcassets\ReservedByAccount.imageset\" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup />

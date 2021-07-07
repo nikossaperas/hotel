@@ -16,18 +16,27 @@ namespace Hotel.iOS
 		}
 
         public void MakeLayout()
-        {
-            this.SunbedNumberTextView.TextContainerInset = UIEdgeInsets.Zero;
-            this.SunbedNumberTextView.TextContainer.LineFragmentPadding = 0;
-            this.SunbedNumberTextView.Layer.CornerRadius = 18;
-            this.SunbedNumberTextView.Layer.MasksToBounds = true;
+        {           
+            this.SunbedNumberLabel.Layer.CornerRadius = 18;
+            this.SunbedNumberLabel.Layer.MasksToBounds = true;
+            this.SunbedNumberLabel.BackgroundColor = new UIColor(UIHelpers.GetCyrcleBackgroundColor());
 
-            this.SunbedNumberTextView.BackgroundColor = new UIColor(UIHelpers.GetCyrcleBackgroundColor());
+            this.TimeIntervalButtonZero.ImageView.ContentMode = UIViewContentMode.ScaleAspectFit;
+            this.TimeIntervalButtonZero.ImageEdgeInsets = new UIEdgeInsets(8, 8, 8, 8);
+
+            this.TimeIntervalButtonOne.ImageView.ContentMode = UIViewContentMode.ScaleAspectFit;
+            this.TimeIntervalButtonOne.ImageEdgeInsets = new UIEdgeInsets(8, 8, 8, 8);
+
+            this.TimeIntervalButtonTwo.ImageView.ContentMode = UIViewContentMode.ScaleAspectFit;
+            this.TimeIntervalButtonTwo.ImageEdgeInsets = new UIEdgeInsets(8, 8, 8, 8);
+
+            this.TimeIntervalButtonThree.ImageView.ContentMode = UIViewContentMode.ScaleAspectFit;
+            this.TimeIntervalButtonThree.ImageEdgeInsets = new UIEdgeInsets(8, 8, 8, 8);
         }       
 
-        public UITextView GetSunbedNumberTextView()
+        public UILabel GetSunbedNumberLabel()
         {
-            return this.SunbedNumberTextView;
+            return this.SunbedNumberLabel;
         }
 
         public UIButton GetTimeIntervalZeroButton()
@@ -73,7 +82,7 @@ namespace Hotel.iOS
                 return;
 
             Enum.TryParse(senderButton.Tag.ToString(), out Enums.SunbedReservationStatus sunbedStatus);
-            string sunbedNumber = this.SunbedNumberTextView.Text;
+            string sunbedNumber = this.SunbedNumberLabel.Text;
             ImageView_Click(senderButton, sunbedStatus, sunbedNumber, Enums.SunbedRequestTimeInterval.Three);
         }
 
@@ -85,7 +94,7 @@ namespace Hotel.iOS
                 return;
 
             Enum.TryParse(senderButton.Tag.ToString(), out Enums.SunbedReservationStatus sunbedStatus);
-            string sunbedNumber = this.SunbedNumberTextView.Text;
+            string sunbedNumber = this.SunbedNumberLabel.Text;
             ImageView_Click(senderButton, sunbedStatus, sunbedNumber, Enums.SunbedRequestTimeInterval.Zero);
         }
 
@@ -97,7 +106,7 @@ namespace Hotel.iOS
                 return;
 
             Enum.TryParse(senderButton.Tag.ToString(), out Enums.SunbedReservationStatus sunbedStatus);
-            string sunbedNumber = this.SunbedNumberTextView.Text;
+            string sunbedNumber = this.SunbedNumberLabel.Text;
             ImageView_Click(senderButton, sunbedStatus, sunbedNumber, Enums.SunbedRequestTimeInterval.One);
         }
 
@@ -109,7 +118,7 @@ namespace Hotel.iOS
                 return;
 
             Enum.TryParse(senderButton.Tag.ToString(), out Enums.SunbedReservationStatus sunbedStatus);
-            string sunbedNumber = this.SunbedNumberTextView.Text;
+            string sunbedNumber = this.SunbedNumberLabel.Text;
             ImageView_Click(senderButton, sunbedStatus, sunbedNumber, Enums.SunbedRequestTimeInterval.Zero);
         }
 
@@ -120,8 +129,8 @@ namespace Hotel.iOS
                 if (!ServicesProvider.SunbedRequestBasket.SunbedsResrvationsLimitReached())
                 {
                     senderButton.Tag = (int)Enums.SunbedReservationStatus.Selected;
-                    senderButton.SetImage(UIImage.FromBundle("Select"),UIControlState.Normal);                    
-                    senderButton.TintColor = new UIColor(UIHelpers.GetPrimaryDarkColor());
+                    senderButton.SetImage(UIImage.FromBundle("Selected"),UIControlState.Normal);                   
+                    
                     //Add it to the SundebRequests Basket
                     ServicesProvider.SunbedRequestBasket.AddSunbedRequest(new SunbedRequest { SunbedNumber = sunbedNumber, TimeInterval = timeInterval });
                 }
@@ -151,6 +160,9 @@ namespace Hotel.iOS
 
         public void SpecialDispose()
         {
+            this.SunbedNumberLabel?.Dispose();
+            this.SunbedNumberLabel = null;
+
             this.TimeIntervalButtonZero?.Dispose();
             this.TimeIntervalButtonZero = null;
 

@@ -13,27 +13,24 @@ namespace Hotel.iOS
 		}
 
         public void MakeLayout()
-        {
-            this.SunbedNumberTextView.TextContainerInset = UIEdgeInsets.Zero;
-            this.SunbedNumberTextView.TextContainer.LineFragmentPadding = 0;
-            this.SunbedNumberTextView.Layer.CornerRadius = 18;
-            this.SunbedNumberTextView.Layer.MasksToBounds = true;
-
-            this.SunbedNumberTextView.BackgroundColor = new UIColor(UIHelpers.GetCyrcleBackgroundColor());
+        {            
+            this.SunbedNumberLabel.Layer.CornerRadius = 18;
+            this.SunbedNumberLabel.Layer.MasksToBounds = true;
+            this.SunbedNumberLabel.BackgroundColor = new UIColor(UIHelpers.GetCyrcleBackgroundColor());
         }
 
-        public UITextView GetSunbedNumberTextView()
+        public UILabel GetSunbedNumberLabel()
         {
-            return this.SunbedNumberTextView;
+            return this.SunbedNumberLabel;
         }
 
         public void SpecialDispose()
         {
-            this.SunbedNumberTextView?.Dispose();
-            this.SunbedNumberTextView = null;
+            this.SunbedNumberLabel?.Dispose();
+            this.SunbedNumberLabel = null;
 
-            this.NoReservationRequiredTextView?.Dispose();
-            NoReservationRequiredTextView = null;
+            this.NoReservationRequiredLabel?.Dispose();
+            NoReservationRequiredLabel = null;
         }
     }
 }
