@@ -402,6 +402,7 @@ namespace Hotel.Droid.Activities
 				this.FirebaseSunbedRequestsQuery = null;
 			}
 
+			//TODO: Write this in a better manner!
 			if (this.FirebaseSunbedRequestsChildEventListener != null)
 			{
 				this.FirebaseSunbedRequestsListenerQuery.RemoveEventListener(this.FirebaseSunbedRequestsChildEventListener);
@@ -513,6 +514,7 @@ namespace Hotel.Droid.Activities
 
 		private void CreateSunbedRequestsListener()
 		{
+			//TODO: Write this in a better manner! - do not check if the query is null, use ? instead
 			if (this.FirebaseSunbedRequestsChildEventListener == null && this.FirebaseSunbedRequestsListenerQuery == null)
 			{
 				this.FirebaseSunbedRequestsListenerQuery?.RemoveEventListener(this.FirebaseSunbedRequestsChildEventListener);

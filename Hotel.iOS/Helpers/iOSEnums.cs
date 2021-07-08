@@ -94,6 +94,12 @@
         {
 			VerifyReservation,
 			RequestedServices
-        }	
+        }
+
+		public enum SunbedRequests
+        {
+			Today,
+			Tomorrow
+        }
 	}	
 }

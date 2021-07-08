@@ -233,7 +233,8 @@ namespace Framework.Common
 			ReservedFromCurrentRoom,
 			Reservable,
 			NotReservable,
-			Selected
+			Selected,
+			PassedTime
 		}
 	}
 }
