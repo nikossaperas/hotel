@@ -19,6 +19,7 @@ namespace Hotel.iOS.Services
                 builder.Register(c=> new AlertProvider()).As<IAlertProvider>().SingleInstance();              
                 builder.Register(c=> new MealRequestBasket()).As<IMealRequestBasket>().SingleInstance();
                 builder.Register(c => new BreakfastRequestBasket()).As<IBreakfastRequestBasket>().SingleInstance();
+                builder.Register(c => new SunbedRequestBasket()).As<ISunbedRequestBasket>().SingleInstance();
                 builder.Register(c => new Account()).As<IAccount>().SingleInstance();
                 builder.Register(c => new FileCache()).As<ICache>().SingleInstance();
 

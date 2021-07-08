@@ -292,6 +292,16 @@ namespace Hotel.iOS.Helpers
             TimeSpan remainingTimeSpan = TimeSpan.FromTicks((nextExpirationDateTime - currentDateTime).Ticks);
             return remainingTimeSpan;
         }
+
+        public static long GetTodayUnixTimeMilliseconds()
+        {
+            return new DateTimeOffset(GetCurrentLocalDateTime().Date).ToUnixTimeMilliseconds();
+        }
+
+        public static long GetTomorrowUnixTimeMilliseconds()
+        {
+            return new DateTimeOffset(GetCurrentLocalDateTime().Date.AddDays(1)).ToUnixTimeMilliseconds();
+        }
     }
 
     public static class PolylineDecoder

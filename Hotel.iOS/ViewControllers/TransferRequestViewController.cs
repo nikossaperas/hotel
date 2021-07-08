@@ -522,7 +522,7 @@ namespace Hotel.iOS
                     {
                         InvokeOnMainThread(() =>
                         {
-                            ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PassedServicesDates);
+                            ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.ExpiredReservation);
                         });
                     }
                     else
