@@ -72,19 +72,7 @@ namespace Hotel.iOS
 
             this.TimeIntervalButtonThree.TouchUpInside -= TimeIntervalButtonThree_TouchUpInside;
             this.TimeIntervalButtonThree.TouchUpInside += TimeIntervalButtonThree_TouchUpInside;           
-        }
-
-        private void TimeIntervalButtonThree_TouchUpInside(object sender, EventArgs e)
-        {
-            UIButton senderButton = sender as UIButton;
-
-            if (senderButton?.Tag == null)
-                return;
-
-            Enum.TryParse(senderButton.Tag.ToString(), out Enums.SunbedReservationStatus sunbedStatus);
-            string sunbedNumber = this.SunbedNumberLabel.Text;
-            ImageView_Click(senderButton, sunbedStatus, sunbedNumber, Enums.SunbedRequestTimeInterval.Three);
-        }
+        }       
 
         private void TimeIntervalButtonZero_TouchUpInside(object sender, EventArgs e)
         {
@@ -98,7 +86,7 @@ namespace Hotel.iOS
             ImageView_Click(senderButton, sunbedStatus, sunbedNumber, Enums.SunbedRequestTimeInterval.Zero);
         }
 
-        private void TimeIntervalButtonTwo_TouchUpInside(object sender, EventArgs e)
+        private void TimeIntervalButtonOne_TouchUpInside(object sender, EventArgs e)
         {
             UIButton senderButton = sender as UIButton;
 
@@ -110,7 +98,7 @@ namespace Hotel.iOS
             ImageView_Click(senderButton, sunbedStatus, sunbedNumber, Enums.SunbedRequestTimeInterval.One);
         }
 
-        private void TimeIntervalButtonOne_TouchUpInside(object sender, EventArgs e)
+        private void TimeIntervalButtonTwo_TouchUpInside(object sender, EventArgs e)
         {
             UIButton senderButton = sender as UIButton;
 
@@ -119,7 +107,19 @@ namespace Hotel.iOS
 
             Enum.TryParse(senderButton.Tag.ToString(), out Enums.SunbedReservationStatus sunbedStatus);
             string sunbedNumber = this.SunbedNumberLabel.Text;
-            ImageView_Click(senderButton, sunbedStatus, sunbedNumber, Enums.SunbedRequestTimeInterval.Zero);
+            ImageView_Click(senderButton, sunbedStatus, sunbedNumber, Enums.SunbedRequestTimeInterval.Two);
+        }
+
+        private void TimeIntervalButtonThree_TouchUpInside(object sender, EventArgs e)
+        {
+            UIButton senderButton = sender as UIButton;
+
+            if (senderButton?.Tag == null)
+                return;
+
+            Enum.TryParse(senderButton.Tag.ToString(), out Enums.SunbedReservationStatus sunbedStatus);
+            string sunbedNumber = this.SunbedNumberLabel.Text;
+            ImageView_Click(senderButton, sunbedStatus, sunbedNumber, Enums.SunbedRequestTimeInterval.Three);
         }
 
         private void ImageView_Click(UIButton senderButton, Enums.SunbedReservationStatus sunbedStatus, string sunbedNumber, Enums.SunbedRequestTimeInterval timeInterval)

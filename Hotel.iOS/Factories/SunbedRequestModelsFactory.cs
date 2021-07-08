@@ -71,7 +71,7 @@ namespace Hotel.iOS.Factories
 			SunbedRequestModel.UserIdentifier = childrenDictionary.ContainsKey(new NSString("UserIdentifier")) ? childrenDictionary["UserIdentifier"].ToString() : null;
 
 			SunbedRequestModel.Day = childrenDictionary.ContainsKey(new NSString("Day")) ? childrenDictionary["Day"].ToString() : null;
-			SunbedRequestModel.SunbedNumber = childrenDictionary.ContainsKey(new NSString("SunbedNumber")) ? childrenDictionary["Day"].ToString() : null;
+			SunbedRequestModel.SunbedNumber = childrenDictionary.ContainsKey(new NSString("SunbedNumber")) ? childrenDictionary["SunbedNumber"].ToString() : null;
 
 			if (childrenDictionary.ContainsKey(new NSString("TimeInterval")) && int.TryParse(childrenDictionary["TimeInterval"]?.ToString(), out int timeInterval))
 				SunbedRequestModel.TimeInterval = (Enums.SunbedRequestTimeInterval)timeInterval;						

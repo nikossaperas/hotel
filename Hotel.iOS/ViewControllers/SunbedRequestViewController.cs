@@ -277,7 +277,7 @@ namespace Hotel.iOS
 
         private void HandleExistingSunbedRequests(List<SunbedRequest> existingSunbedRequests)
         {
-            this.ExistingSunbedRequests = existingSunbedRequests;
+            this.ExistingSunbedRequests = existingSunbedRequests ?? new List<SunbedRequest>();
 
             this.SunbedRequestsTableView.Hidden = false;
             this.SunbedRequestsActivityIndicator.Hidden = true;
@@ -293,25 +293,30 @@ namespace Hotel.iOS
             if (this.CurrentTodayTomorrowIndex == selecedIndex)
                 return;
 
-            if (this.SubmitSunbedRequestClickRegulator.GetAndSet(nameof(SunbedRequestViewController), preventOtherClicks: true))
-                return;
+            this.CurrentTodayTomorrowIndex = selecedIndex;
 
-            
-            if (this.ExistingSunbedRequests == null)
-            {
-                this.SubmitSunbedRequestClickRegulator.Reset(nameof(SunbedRequestViewController));
-                return;
-            }            
+            if (this.SubmitSunbedRequestClickRegulator.GetAndSet(nameof(SunbedRequestViewController), preventOtherClicks: true))
+                return;                                 
 
             ServicesProvider.SunbedRequestBasket.SetTomorrowSelected(selecedIndex == (int)iOSEnums.SunbedRequests.Tomorrow);
             DisplaySunbedRequests();
             this.SubmitSunbedRequestClickRegulator.Reset(nameof(SunbedRequestViewController));
         }
 
+        private void ResetTimeIntervalSegmentedControlIfRequired()
+        {
+            if(this.CurrentTodayTomorrowIndex != (int)this.TimeIntervalSegmentedControl.SelectedSegment)
+            {
+                this.TimeIntervalSegmentedControl.SelectedSegment = this.CurrentTodayTomorrowIndex;
+            }           
+        }
+
         private void DisplaySunbedRequests()
         {
             if (this.CurrentTodayTomorrowIndex == (int)iOSEnums.SunbedRequests.Today)
             {
+
+
                 List<SunbedRequest> existingSundebRequestsForToday = this.ExistingSunbedRequests.Where(request => request.Day == iOSUtils.GetTodayUnixTimeMilliseconds().ToString()).Select(r => r.Clone()).ToList();
 
                 ColorizeSunbedNumbers(existingSundebRequestsForToday);
@@ -383,8 +388,10 @@ namespace Hotel.iOS
                 updateExistingSundebRequests = this.ExistingSunbedRequests.Where(request => request.Day == iOSUtils.GetTomorrowUnixTimeMilliseconds().ToString()).Select(r => r.Clone()).ToList();
 
             (this.SunbedRequestsTableView.Source as SunbedRequestBasketTableViewSource)?.SetModel(updateExistingSundebRequests);
+
+           
             ColorizeSunbedNumbers(this.ExistingSunbedRequests);
-            this.SunbedRequestsTableView.ReloadData();
+            this.SunbedRequestsTableView.ReloadData();                       
         }
 
         private void HandleSunbedRequestUpdated(SunbedRequest sunbedRequest)
@@ -720,9 +727,6 @@ namespace Hotel.iOS
 
                     string breakfastRequestResultJsonString = await iOSUtils.PostJson(Urls.GetPostSunbedRequestsUrl(), JsonConvert.SerializeObject(sunbedRequests.ToArray()), CancellationToken.None, headers);
 
-                    if (!UIHelpers.IsViewControllerVisible(this))
-                        return;
-
                     if (!string.IsNullOrEmpty(breakfastRequestResultJsonString))
                     {                       
                        submitSunbedRequestResult = JsonConvert.DeserializeObject<SubmitSunbedRequestResult>(breakfastRequestResultJsonString);
@@ -732,6 +736,9 @@ namespace Hotel.iOS
                     {
                         MainThread.BeginInvokeOnMainThread(() =>
                         {
+                            if (!UIHelpers.IsViewControllerVisible(this))
+                               return;
+
                             this.SunbedRequestSubmitActivityIndicator.Hidden = true;
                             this.SunbedRequestSubmitActivityIndicator.StopAnimating();
                                                        
@@ -751,17 +758,17 @@ namespace Hotel.iOS
                                 this.ServiceRequestDialog = CustomAlertViewController.Create();
                                 this.ServiceRequestDialog.Show(message, "OK", string.Empty, "requested_service_accepted", new ServiceAlertDialogClickListener(this), true);
                                 this.ServiceRequestDialog.SetAnimationAndPlay("requested_service_accepted");
-                            }                           
+                            }
+                            ResetTimeIntervalSegmentedControlIfRequired();
                         });
                     }
                     else
                     {
                         MainThread.BeginInvokeOnMainThread(() =>
-                        {
-                            this.SunbedRequestSubmitActivityIndicator.Hidden = true;
-                            this.SunbedRequestSubmitActivityIndicator.StopAnimating();
+                        {                           
                             //Show Snack Bar
                             ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
+                            ResetTimeIntervalSegmentedControlIfRequired();
                         });
                     }
                 }
@@ -771,7 +778,13 @@ namespace Hotel.iOS
                 }
                 finally
                 {
-                    this.SubmitSunbedRequestClickRegulator.Reset(nameof(SubmitSunbedRequest));
+                    MainThread.BeginInvokeOnMainThread(() =>
+                    {
+                        this.SunbedRequestSubmitActivityIndicator.Hidden = true;
+                        this.SunbedRequestSubmitActivityIndicator.StopAnimating();                       
+                    });
+
+                    this.SubmitSunbedRequestClickRegulator.Reset(nameof(SunbedRequestViewController));
                 }
             });
 
