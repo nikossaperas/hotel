@@ -1097,22 +1097,54 @@
     <ImageAsset Include="Assets.xcassets\PoolWater.imageset\PoolWater%403x.jpg">
       <Visible>false</Visible>
     </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Select.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Reserved.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Reserved.imageset\reserved.jpg" />
-    <ImageAsset Include="Assets.xcassets\Reserved.imageset\reserved%402x.jpg" />
-    <ImageAsset Include="Assets.xcassets\Reserved.imageset\reserved%403x.jpg" />
-    <ImageAsset Include="Assets.xcassets\Selected.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Selected.imageset\selected.jpg" />
-    <ImageAsset Include="Assets.xcassets\Selected.imageset\selected%402x.jpg" />
-    <ImageAsset Include="Assets.xcassets\Selected.imageset\selected%403x.jpg" />
-    <ImageAsset Include="Assets.xcassets\Select.imageset\select.jpg" />
-    <ImageAsset Include="Assets.xcassets\Select.imageset\select%402x.jpg" />
-    <ImageAsset Include="Assets.xcassets\Select.imageset\select%403x.jpg" />
-    <ImageAsset Include="Assets.xcassets\ReservedByAccount.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\ReservedByAccount.imageset\reservedbyaccount.jpg" />
-    <ImageAsset Include="Assets.xcassets\ReservedByAccount.imageset\reservedbyaccount%402x.jpg" />
-    <ImageAsset Include="Assets.xcassets\ReservedByAccount.imageset\reservedbyaccount%403x.jpg" />
+    <ImageAsset Include="Assets.xcassets\Select.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Reserved.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Reserved.imageset\reserved.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Reserved.imageset\reserved%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Reserved.imageset\reserved%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Selected.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Selected.imageset\selected.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Selected.imageset\selected%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Selected.imageset\selected%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Select.imageset\select.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Select.imageset\select%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Select.imageset\select%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\ReservedByAccount.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\ReservedByAccount.imageset\reservedbyaccount.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\ReservedByAccount.imageset\reservedbyaccount%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\ReservedByAccount.imageset\reservedbyaccount%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
