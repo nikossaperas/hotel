@@ -88,6 +88,7 @@
     <Compile Include="Activities\BreakfastRequestBasketActivity.cs" />
     <Compile Include="Activities\BreakfastRequestCategoryItemsActivity.cs" />
     <Compile Include="Activities\BreakfastRequestsMonitorActivity.cs" />
+    <Compile Include="Activities\HotelShopActivity.cs" />
     <Compile Include="Activities\ServiceNotImplementedActivity.cs" />
     <Compile Include="Activities\ContactActivity.cs" />
     <Compile Include="Activities\DoNotDisturbActivity.cs" />
@@ -122,6 +123,7 @@
     <Compile Include="Adapters\BreakfastRequestsMonitorMenuAdapter.cs" />
     <Compile Include="Adapters\CarouselAdapter.cs" />
     <Compile Include="Adapters\GalleryAdapter.cs" />
+    <Compile Include="Adapters\HotelShopProductAdapter.cs" />
     <Compile Include="Adapters\InfoItemsAdapter.cs" />
     <Compile Include="Adapters\CustomPagerAdapter.cs" />
     <Compile Include="Adapters\MealRequestBasketAdapter.cs" />
@@ -240,6 +242,7 @@
     <Compile Include="ViewHolders\CarouselViewHolder.cs" />
     <Compile Include="ViewHolders\CommonViewHolder.cs" />
     <Compile Include="ViewHolders\GalleryViewHolder.cs" />
+    <Compile Include="ViewHolders\HotelShopProductViewHolder.cs" />
     <Compile Include="ViewHolders\InfoItemViewHolder.cs" />
     <Compile Include="ViewHolders\MealRequestBasketOrderItemViewHolder.cs" />
     <Compile Include="ViewHolders\MealRequestCategoryItemViewHolder.cs" />
@@ -1431,6 +1434,23 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\layout\activity_service_not_implemented.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\activity_hotel_shop.xml">
+      <SubType>Designer</SubType>
+    </AndroidResource>
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\drawable\rounded_rectangle_dark_and_light.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\drawable\rounded_rectangle_dark_and_light_no_border.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\drawable\rounded_rectangle_dark.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\holder_hotel_shop_products.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.

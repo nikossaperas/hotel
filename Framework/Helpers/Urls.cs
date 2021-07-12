@@ -114,6 +114,11 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/GetBreakfastMenu";
 		}
 
+		public static string GetHotelShopProductsUrl()
+		{
+			return $"https://{Constants.ApplicationDomain}/GetHotelShopProducts";
+		}
+
 		public static string GetPostMealMenuUrl()
 		{
 			return $"https://{Constants.ApplicationDomain}/PostMealMenu";
