@@ -156,7 +156,7 @@ namespace Hotel.iOS
                 {
                     this.SubmitMealRequestClickRegulator?.Reset(nameof(MealRequestBasketUIButton_TouchUpInside));
                     MealRequestButtonStopLoading();
-                    ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PassedServicesDates);
+                    ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.ExpiredReservation);
                 });
             }
             else

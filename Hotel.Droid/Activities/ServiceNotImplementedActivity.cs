@@ -12,7 +12,7 @@ namespace Hotel.Droid.Activities
 		{
 			base.OnCreate(savedInstanceState);
 
-			SetContentView(Resource.Layout.activity_breakfast_in_bed);
+			SetContentView(Resource.Layout.activity_service_not_implemented);
 
 			if (this.SupportActionBar == null) return;
 

@@ -23,7 +23,7 @@
         public static string NoTransferRequestInProgressFound = "No in progress transfer request Found!";
         public static string DisabledLocationPermissions = "You have disabled location permissions for Imperial Hotel - Please enable location permissions from deveice settings";
         public static string TransferRequest = "Transfer Request";
-        public static string PassedServicesDates = "Services are provided between check in and check out dates.";
+        public static string ExpiredReservation = "Services are provided between check in and check out dates.";
         public static string ThreeDSecureinProgress = "3D Secure in progress..";
         public static string MealRequestPaymentSuccess = "The Restaurnat's stuff will prepare your order!";
         public static string ZeroRequestedServices = "No services requested.";

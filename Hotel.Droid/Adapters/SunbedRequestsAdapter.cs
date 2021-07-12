@@ -57,6 +57,7 @@ namespace Hotel.Droid.Adapters
 		{
 			get
 			{
+				//TODO:Use the SunbedConfiguration from the Constructor instead
 				string hotelConfigurationModelJson = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
 				if (string.IsNullOrEmpty(hotelConfigurationModelJson))
 					return 0;

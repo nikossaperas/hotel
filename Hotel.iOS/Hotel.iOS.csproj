@@ -448,6 +448,17 @@
     <Compile Include="ViewControllers\SunbedRequestViewController.designer.cs">
       <DependentUpon>SunbedRequestViewController.cs</DependentUpon>
     </Compile>
+    <Compile Include="TableCells\SunbedRequestsTableViewCell.cs" />
+    <Compile Include="TableCells\SunbedRequestsTableViewCell.designer.cs">
+      <DependentUpon>SunbedRequestsTableViewCell.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Services\SunbedRequestBasket.cs" />
+    <Compile Include="Interfaces\ISunbedRequestBasket.cs" />
+    <Compile Include="Factories\SunbedRequestModelsFactory.cs" />
+    <Compile Include="TableCells\SunbedRequestsNonReservableTableViewCell.cs" />
+    <Compile Include="TableCells\SunbedRequestsNonReservableTableViewCell.designer.cs">
+      <DependentUpon>SunbedRequestsNonReservableTableViewCell.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">
@@ -1086,6 +1097,54 @@
     <ImageAsset Include="Assets.xcassets\PoolWater.imageset\PoolWater%403x.jpg">
       <Visible>false</Visible>
     </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Select.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Reserved.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Reserved.imageset\reserved.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Reserved.imageset\reserved%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Reserved.imageset\reserved%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Selected.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Selected.imageset\selected.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Selected.imageset\selected%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Selected.imageset\selected%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Select.imageset\select.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Select.imageset\select%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Select.imageset\select%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\ReservedByAccount.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\ReservedByAccount.imageset\reservedbyaccount.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\ReservedByAccount.imageset\reservedbyaccount%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\ReservedByAccount.imageset\reservedbyaccount%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -1252,6 +1311,13 @@
     <Folder Include="Assets.xcassets\TopSunbed.imageset\" />
     <Folder Include="Assets.xcassets\BottomSunbed.imageset\" />
     <Folder Include="Assets.xcassets\PoolWater.imageset\" />
+    <Folder Include="Assets.xcassets\Reserved.imageset\" />
+    <Folder Include="Assets.xcassets\Selected.imageset\" />
+    <Folder Include="Assets.xcassets\Select.imageset\" />
+    <Folder Include="Assets.xcassets\Select.imageset\" />
+    <Folder Include="Assets.xcassets\Reserved.imageset\" />
+    <Folder Include="Assets.xcassets\Selected.imageset\" />
+    <Folder Include="Assets.xcassets\ReservedByAccount.imageset\" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup />

@@ -209,6 +209,26 @@ namespace Hotel.iOS.Helpers
             return new CGColor(red/255f, green/255f, blue/255f);
         }
 
+        public static CGColor GetCyrcleBackgroundColor()
+        {
+            return GetCGColorFromRGB(139, 153, 168);//8B99A8
+        }
+
+        public static CGColor GetPrimaryDarkColor()
+        {
+            return GetCGColorFromRGB(27, 49, 71);
+        }
+
+        public static CGColor GetPrimaryLightColor()
+        {
+            return GetCGColorFromRGB(190, 204, 219);
+        }
+
+        public static CGColor GetPrimaryRedColor()
+        {
+            return GetCGColorFromRGB(153, 0, 0);
+        }
+
         public static int GetBasketHeaderCellHeight()
         {            
             return 122;

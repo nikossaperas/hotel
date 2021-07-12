@@ -138,7 +138,7 @@ namespace Hotel.iOS.ViewControllers
             {
                 this.SubmitButtonRequlator?.Reset(nameof(ServiceSubmitUIButton_TouchUpInside));
                 ServiceRequestButtonStopLoading();
-                ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PassedServicesDates);
+                ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.ExpiredReservation);
             }
             else
             {
