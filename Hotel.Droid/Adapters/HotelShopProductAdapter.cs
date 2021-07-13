@@ -110,7 +110,7 @@ namespace Hotel.Droid.Adapters
 					var imagePixelsHeight = imagePixelsWidth;
 
 					var drawableOne = await ImageService.Instance
-						 .LoadUrl(Urls.GetBreakfastImageUrl(imageName, imagePixelsWidth, imagePixelsHeight))
+						 .LoadUrl(Urls.GetHotelShopProductImageUrl(imageName, imagePixelsWidth, imagePixelsHeight))
 						 .DownSample(imagePixelsWidth, imagePixelsHeight)
 						 .Retry(Constants.ImageRetryAttempts)
 						 .AsBitmapDrawableAsync();
@@ -151,7 +151,7 @@ namespace Hotel.Droid.Adapters
 					var imagePixelsHeight = imagePixelsWidth;
 
 					var drawableTwo = await ImageService.Instance
-						 .LoadUrl(Urls.GetBreakfastImageUrl(imageName, imagePixelsWidth, imagePixelsHeight))
+						 .LoadUrl(Urls.GetHotelShopProductImageUrl(imageName, imagePixelsWidth, imagePixelsHeight))
 						 .DownSample(imagePixelsWidth, imagePixelsHeight)
 						 .Retry(Constants.ImageRetryAttempts)
 						 .AsBitmapDrawableAsync();
