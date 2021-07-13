@@ -1,5 +1,6 @@
 ﻿using Android.App;
 using Android.Content.PM;
+using Android.Graphics;
 using Android.OS;
 using Android.Views;
 using Android.Widget;
@@ -16,6 +17,7 @@ using Hotel.Droid.Services;
 using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
@@ -30,7 +32,7 @@ namespace Hotel.Droid.Activities
 		private Button CategoryButtonOne { get; set; }
 		private Button CategoryButtonTwo { get; set; }
 		private Button CategoryButtonThree { get; set; }
-		private int SelectedCategoryIndex { get; set; }
+		private int? SelectedCategoryIndex { get; set; }
 		private TextView SelectedCategoryTextView { get; set; }
 		private RecyclerView ProductsRecycler { get; set; }
 		private ProgressBar ProductsProgressBar { get; set; }
@@ -57,6 +59,12 @@ namespace Hotel.Droid.Activities
 
 		public void Init()
 		{
+			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
+			if (titleBarTextView != null)
+				titleBarTextView.Text = GetString(Resource.String.HotelShop);
+
+			this.ParentView = this.FindViewById<ConstraintLayout>(Resource.Id.activity_hotel_shop_constraint_layout);
+
 			this.ProductsRecycler = this.FindViewById<RecyclerView>(Resource.Id.activity_hotel_shop_products_recyclerView);
 			this.ProductsProgressBar = this.FindViewById<ProgressBar>(Resource.Id.activity_hotel_shop_products_progress);
 			this.CategoryButtonZero = this.FindViewById<Button>(Resource.Id.activity_hotel_shop_button_zero);
@@ -64,13 +72,16 @@ namespace Hotel.Droid.Activities
 			this.CategoryButtonTwo = this.FindViewById<Button>(Resource.Id.activity_hotel_shop_button_two);
 			this.CategoryButtonThree = this.FindViewById<Button>(Resource.Id.activity_hotel_shop_button_three);
 			this.SelectedCategoryTextView = this.FindViewById<TextView>(Resource.Id.activity_hotel_shop_category_txtView);
-			this.ParentView = this.FindViewById<ConstraintLayout>(Resource.Id.activity_hotel_shop_constraint_layout);
 
 			if (this.ProductsRecycler == null || this.ProductsProgressBar == null
 				|| this.CategoryButtonZero == null || this.CategoryButtonOne == null ||
 				this.CategoryButtonTwo == null || this.CategoryButtonThree == null ||
 				this.SelectedCategoryTextView == null || this.ParentView == null)
 				return;
+
+
+			if (this.ProductsRecycler.GetLayoutManager() == null)
+				this.ProductsRecycler.SetLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.Vertical, false));
 
 			this.ProductsRecycler.SaveEnabled = true;
 
@@ -88,17 +99,18 @@ namespace Hotel.Droid.Activities
 
 		private void CategoryButtonZero_Click(object sender, EventArgs e)
 		{
-			if (this.SelectedCategoryIndex == 0)
+			if (this.SelectedCategoryIndex == null || this.SelectedCategoryIndex == 0)
 				return;
 
 			ResetSelectedCategoryButton();
 			this.SelectedCategoryIndex = 0;
 			SetSelectedCategoryButton(0);
+			ShowCategoryProducts();
 		}
 
 		private void CategoryButtonOne_Click(object sender, EventArgs e)
 		{
-			if (this.SelectedCategoryIndex == 1)
+			if (this.SelectedCategoryIndex == null || this.SelectedCategoryIndex == 1)
 				return;
 
 			ResetSelectedCategoryButton();
@@ -109,7 +121,7 @@ namespace Hotel.Droid.Activities
 
 		private void CategoryButtonTwo_Click(object sender, EventArgs e)
 		{
-			if (this.SelectedCategoryIndex == 2)
+			if (this.SelectedCategoryIndex == null || this.SelectedCategoryIndex == 2)
 				return;
 
 			ResetSelectedCategoryButton();
@@ -120,7 +132,7 @@ namespace Hotel.Droid.Activities
 
 		private void CategoryButtonThree_Click(object sender, EventArgs e)
 		{
-			if (this.SelectedCategoryIndex == 3)
+			if (this.SelectedCategoryIndex == null || this.SelectedCategoryIndex == 3)
 				return;
 
 			ResetSelectedCategoryButton();
@@ -131,29 +143,32 @@ namespace Hotel.Droid.Activities
 
 		private void ResetSelectedCategoryButton()
 		{
+			if (this.SelectedCategoryIndex == null)
+				return;
+
 			switch (this.SelectedCategoryIndex)
 			{
 				case 0:
 					{
-						this.CategoryButtonZero.SetTypeface(this.CategoryButtonZero.Typeface, Android.Graphics.TypefaceStyle.Normal);
-						this.CategoryButtonZero.SetBackgroundResource(Resource.Drawable.rounded_rectangle_dark_and_light_no_border);
+						this.CategoryButtonZero.SetTextAppearance(Resource.Style.HotelShopProductCategoryUnSelected);
+						this.CategoryButtonZero.SetBackgroundResource(Resource.Drawable.rounded_rectangle_dark_and_light_no_border);						
 						break;
 					}
 				case 1:
 					{
-						this.CategoryButtonOne.SetTypeface(this.CategoryButtonZero.Typeface, Android.Graphics.TypefaceStyle.Normal);
+						this.CategoryButtonOne.SetTextAppearance(Resource.Style.HotelShopProductCategoryUnSelected);
 						this.CategoryButtonOne.SetBackgroundResource(Resource.Drawable.rounded_rectangle_dark_and_light_no_border);
 						break;
 					}
 				case 2:
 					{
-						this.CategoryButtonTwo.SetTypeface(this.CategoryButtonZero.Typeface, Android.Graphics.TypefaceStyle.Normal);
+						this.CategoryButtonTwo.SetTextAppearance(Resource.Style.HotelShopProductCategoryUnSelected);
 						this.CategoryButtonTwo.SetBackgroundResource(Resource.Drawable.rounded_rectangle_dark_and_light_no_border);
 						break;
 					}
 				case 3:
-					{
-						this.CategoryButtonThree.SetTypeface(this.CategoryButtonZero.Typeface, Android.Graphics.TypefaceStyle.Normal);
+					{					
+						this.CategoryButtonThree.SetTextAppearance(Resource.Style.HotelShopProductCategoryUnSelected);
 						this.CategoryButtonThree.SetBackgroundResource(Resource.Drawable.rounded_rectangle_dark_and_light_no_border);
 						break;
 					}
@@ -166,29 +181,32 @@ namespace Hotel.Droid.Activities
 
 		private void SetSelectedCategoryButton(int selectedIndex)
 		{
+			if (this.SelectedCategoryIndex == null)
+				return;
+
 			switch (selectedIndex)
 			{
 				case 0:
-					{
-						this.CategoryButtonZero.SetTypeface(this.CategoryButtonZero.Typeface, Android.Graphics.TypefaceStyle.Bold);
+					{						
+						this.CategoryButtonZero.SetTextAppearance(Resource.Style.HotelShopProductCategorySelected);
 						this.CategoryButtonZero.SetBackgroundResource(Resource.Drawable.rounded_rectangle_dark_and_light);
 						break;
 					}
 				case 1:
 					{
-						this.CategoryButtonOne.SetTypeface(this.CategoryButtonZero.Typeface, Android.Graphics.TypefaceStyle.Bold);
+						this.CategoryButtonOne.SetTextAppearance(Resource.Style.HotelShopProductCategorySelected);
 						this.CategoryButtonOne.SetBackgroundResource(Resource.Drawable.rounded_rectangle_dark_and_light);
 						break;
 					}
 				case 2:
 					{
-						this.CategoryButtonTwo.SetTypeface(this.CategoryButtonZero.Typeface, Android.Graphics.TypefaceStyle.Bold);
+						this.CategoryButtonTwo.SetTextAppearance(Resource.Style.HotelShopProductCategorySelected);
 						this.CategoryButtonTwo.SetBackgroundResource(Resource.Drawable.rounded_rectangle_dark_and_light);
 						break;
 					}
 				case 3:
 					{
-						this.CategoryButtonThree.SetTypeface(this.CategoryButtonZero.Typeface, Android.Graphics.TypefaceStyle.Bold);
+						this.CategoryButtonThree.SetTextAppearance(Resource.Style.HotelShopProductCategorySelected);
 						this.CategoryButtonThree.SetBackgroundResource(Resource.Drawable.rounded_rectangle_dark_and_light);
 						break;
 					}
@@ -204,8 +222,16 @@ namespace Hotel.Droid.Activities
 			this.ProductsRecycler.Visibility = ViewStates.Visible;
 			this.ProductsProgressBar.Visibility = ViewStates.Gone;
 
+			//Clear the existing showing Products
+			if (this.ProductsRecycler.GetAdapter() == null)
+				this.ProductsRecycler.SetAdapter(new HotelShopProductAdapter(new HotelShopProducts() { ProductCategories = new List<HotelShopProductCategory>() }));
+			else
+				(this.ProductsRecycler.GetAdapter() as HotelShopProductAdapter)?.SetModel(new HotelShopProducts() { ProductCategories = new List<HotelShopProductCategory>() });
+
+			this.ProductsRecycler.GetAdapter().NotifyDataSetChanged();
+
 			var categoryProductsJson = ServicesProvider.Cache.Get(Enums.CacheItem.HotelShopProducts.ToString());
-			if (string.IsNullOrEmpty(categoryProductsJson))
+			if (string.IsNullOrEmpty(categoryProductsJson) || this.SelectedCategoryIndex == null)
 			{
 				var snackbar = UIHelper.GetSnackBar(this.ParentView, this.GetString(Resource.String.general_error), Snackbar.LengthShort);
 				snackbar.Show();
@@ -220,17 +246,13 @@ namespace Hotel.Droid.Activities
 
 			this.SelectedCategoryTextView.Text = selectedCategory.CategoryName;
 
-			if (this.ProductsRecycler.GetAdapter() == null)
-				this.ProductsRecycler.SetAdapter(new HotelShopProductAdapter(hotelShopCategoryProducts.Clone()));
-
-			(this.ProductsRecycler.GetAdapter() as HotelShopProductAdapter)?.SetSelectedCategoryIndex(this.SelectedCategoryIndex);
+			(this.ProductsRecycler.GetAdapter() as HotelShopProductAdapter)?.SetModel(hotelShopCategoryProducts.Clone());
+			(this.ProductsRecycler.GetAdapter() as HotelShopProductAdapter)?.SetSelectedCategoryIndex((int)this.SelectedCategoryIndex);
 			this.ProductsRecycler.GetAdapter().NotifyDataSetChanged();
 		}
 
 		private void InitFlow()
 		{
-			this.SelectedCategoryIndex = default;
-
 			var hotelShopProductCategoriesJson = ServicesProvider.Cache.Get(Enums.CacheItem.HotelShopProducts.ToString());
 			if (string.IsNullOrEmpty(hotelShopProductCategoriesJson))
 			{
@@ -248,10 +270,17 @@ namespace Hotel.Droid.Activities
 
 						string hotelShopProductsJsonString = resultsresponse.Content.ReadAsStringAsync().Result;
 
-						ServicesProvider.Cache.Set(Enums.CacheItem.HotelShopProducts.ToString(), hotelShopProductsJsonString, TimeSpan.MaxValue);
+						if (!string.IsNullOrEmpty(hotelShopProductsJsonString))
+						{
+							ServicesProvider.Cache.Set(Enums.CacheItem.HotelShopProducts.ToString(), hotelShopProductsJsonString, TimeSpan.MaxValue);
+							this.SelectedCategoryIndex = 0;
+						}
+						else
+							this.SelectedCategoryIndex = null;
 					}
 					catch (Exception ex)
 					{
+						this.SelectedCategoryIndex = null;
 						Crashes.TrackError(ex);
 					}
 					finally
@@ -261,12 +290,13 @@ namespace Hotel.Droid.Activities
 
 					MainThread.BeginInvokeOnMainThread(() =>
 					{
-							ShowCategoryProducts();
+						ShowCategoryProducts();
 					});
 				});
 			}
 			else
 			{
+				this.SelectedCategoryIndex = 0;
 				ShowCategoryProducts();
 			}
 		}

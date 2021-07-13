@@ -25,8 +25,7 @@
         <!-- Gifts&Souvenirs Cigarettes&Cigars -->
         <Button
                           android:id="@+id/activity_hotel_shop_button_zero"
-                          android:drawableLeft="@drawable/cocktailrequest"
-                          android:drawableTint="@color/colorPrimaryDark"
+                          android:drawableLeft="@drawable/GiftsSouvenirs"                          
                           android:background="@drawable/rounded_rectangle_dark_and_light"
                           android:textColor="@color/colorPrimaryDark"
                           android:text="Gifts &amp; Souvenirs"
@@ -48,8 +47,7 @@
         <!-- Pharmaceutical Products -->
         <Button
                           android:id="@+id/activity_hotel_shop_button_one"
-                          android:drawableLeft="@drawable/cocktailrequest"
-                          android:drawableTint="@color/colorPrimaryDark"
+                          android:drawableLeft="@drawable/PharmaceuticalProducts"                         
                           android:background="@drawable/rounded_rectangle_dark_and_light_no_border"
                           android:textColor="@color/colorPrimaryDark"
                           android:text="Pharmaceutical Products"
@@ -71,8 +69,7 @@
         <!-- Cigarettes Cigars -->
         <Button
                           android:id="@+id/activity_hotel_shop_button_two"
-                          android:drawableLeft="@drawable/cocktailrequest"
-                          android:drawableTint="@color/colorPrimaryDark"
+                          android:drawableLeft="@drawable/CigarettesCigars"                          
                           android:background="@drawable/rounded_rectangle_dark_and_light_no_border"
                           android:textColor="@color/colorPrimaryDark"
                           android:text="Cigarettes &amp; Cigars"
@@ -93,8 +90,7 @@
         <!-- Personal Hygiene -->
         <Button
                           android:id="@+id/activity_hotel_shop_button_three"
-                          android:drawableLeft="@drawable/cocktailrequest"
-                          android:drawableTint="@color/colorPrimaryDark"
+                          android:drawableLeft="@drawable/PersonalHygiene"                          
                           android:background="@drawable/rounded_rectangle_dark_and_light_no_border"
                           android:textColor="@color/colorPrimaryDark"
                           android:text="Personal Hygiene"
@@ -118,12 +114,12 @@
     <TextView
                 android:id="@+id/activity_hotel_shop_category_txtView"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content" 
+                android:layout_height="48dp"
                 android:layout_marginTop="12dp"
                 android:layout_marginLeft="24dp"
                 android:layout_marginRight="24dp"
-                android:background="@drawable/rounded_rectangle_dark"               
-                android:textColor="@android:color/white"               
+                android:background="@drawable/rounded_rectangle_light"               
+                android:textColor="?android:attr/colorPrimaryDark"               
                 android:textAlignment="center"
                 android:text="Gifts &amp; Souvenirs"
                 android:gravity="center"
@@ -140,6 +136,7 @@
                 android:id="@+id/activity_hotel_shop_products_recyclerView"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
+                android:layout_marginTop="12dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/activity_hotel_shop_category_txtView"

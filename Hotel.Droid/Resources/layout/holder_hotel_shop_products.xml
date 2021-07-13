@@ -23,7 +23,7 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="@+id/holder_hotel_shop_products_guideline"
-        android:scaleType="centerCrop"/>
+        android:scaleType="centerInside"/>
 
     <TextView
         android:id="@+id/holder_hotel_shop_product_one_txtView"
@@ -33,12 +33,32 @@
         android:textColor="@color/colorPrimaryDark"
         android:textAlignment="center"
         android:gravity="center"
+        android:autoSizeTextType="uniform"
+        android:autoSizeMinTextSize="8sp"
+        android:autoSizeMaxTextSize="14sp"
+        android:autoSizeStepGranularity="2sp"
+        android:textStyle="bold"
+        android:fontFamily="@font/laila"
+        android:maxLines="1"
+        android:singleLine="false"
+        app:layout_constraintTop_toBottomOf="@+id/holder_hotel_shop_product_one_imageview"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/holder_hotel_shop_products_guideline"/>
+
+      <TextView
+        android:id="@+id/holder_hotel_shop_product_one_price_txtView"
+        android:layout_width="144dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:textColor="@color/colorPrimaryDark"
+        android:textAlignment="center"
+        android:gravity="center"
         android:textSize="14sp"
         android:textStyle="bold"
         android:fontFamily="@font/laila"
         android:lines="1"
         android:singleLine="true"
-        app:layout_constraintTop_toBottomOf="@+id/holder_hotel_shop_product_one_imageview"
+        app:layout_constraintTop_toBottomOf="@+id/holder_hotel_shop_product_one_txtView"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="@+id/holder_hotel_shop_products_guideline"
         app:layout_constraintBottom_toBottomOf="parent"/>
@@ -50,7 +70,7 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="@+id/holder_hotel_shop_products_guideline"
         app:layout_constraintEnd_toEndOf="parent"
-        android:scaleType="centerCrop"/>
+        android:scaleType="centerInside"/>
 
     <TextView
         android:id="@+id/holder_hotel_shop_product_two_txtView"
@@ -60,12 +80,32 @@
         android:textColor="@color/colorPrimaryDark"
         android:textAlignment="center"
         android:gravity="center"
+        android:autoSizeTextType="uniform"
+        android:autoSizeMinTextSize="8sp"
+        android:autoSizeMaxTextSize="14sp"
+        android:autoSizeStepGranularity="2sp"
+        android:textStyle="bold"
+        android:fontFamily="@font/laila"
+        android:maxLines="1"
+        android:singleLine="false"
+        app:layout_constraintTop_toBottomOf="@+id/holder_hotel_shop_product_two_imageview"
+        app:layout_constraintStart_toStartOf="@+id/holder_hotel_shop_products_guideline"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+     <TextView
+        android:id="@+id/holder_hotel_shop_product_two_price_txtView"
+        android:layout_width="144dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:textColor="@color/colorPrimaryDark"
+        android:textAlignment="center"
+        android:gravity="center"
         android:textSize="14sp"
         android:textStyle="bold"
         android:fontFamily="@font/laila"
         android:lines="1"
         android:singleLine="true"
-        app:layout_constraintTop_toBottomOf="@+id/holder_hotel_shop_product_two_imageview"
+        app:layout_constraintTop_toBottomOf="@+id/holder_hotel_shop_product_two_txtView"
         app:layout_constraintStart_toStartOf="@+id/holder_hotel_shop_products_guideline"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"/>

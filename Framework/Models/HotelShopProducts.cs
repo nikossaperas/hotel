@@ -36,6 +36,7 @@ namespace Framework.Models
 			hotelShopProductClone.Price = this.Price;
 			hotelShopProductClone.Image = this.Image;
 			hotelShopProductClone.CategoryId = this.CategoryId;
+			hotelShopProductClone.IsAvailable = this.IsAvailable;
 
 			return hotelShopProductClone;
 		}

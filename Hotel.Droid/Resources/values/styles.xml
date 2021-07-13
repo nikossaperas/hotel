@@ -105,5 +105,19 @@
     <item name="android:colorControlHighlight">@color/colorPrimaryDark</item>
     <item name="android:colorForeground">@color/colorPrimaryDark</item>
   </style>
+  
+   <style name="HotelShopProductCategorySelected">
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/laila</item>
+        <item name="android:textColor">@color/colorPrimaryDark</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+    
+    <style name="HotelShopProductCategoryUnSelected">
+        <item name="android:textStyle">normal</item>
+        <item name="android:fontFamily">@font/laila</item>
+        <item name="android:textColor">@color/colorPrimaryDark</item>
+        <item name="android:textSize">12sp</item>
+    </style>
 
 </resources>

@@ -1,23 +1,18 @@
 ﻿using Api.Interfaces;
-using Framework.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System;
-using System.Threading.Tasks;
-using Api.Filters;
-using Framework.Common;
-using System.Diagnostics;
 using Microsoft.Extensions.Logging;
-using Framework.Helpers;
+using System.Threading.Tasks;
 
 namespace Api.Controllers
 {
-	public class HotelShopController: ControllerBase
+	public class HotelShopController : ControllerBase
 	{
 		private ILogger<HotelShopController> Logger { get; set; }
-		private IHotelShopService HotelShopService {get;set;}
+		private IHotelShopService HotelShopService { get; set; }
 
-		public HotelShopController(ILogger<HotelShopController> logger,IHotelShopService hotelShopService)
+		public HotelShopController(ILogger<HotelShopController> logger, IHotelShopService hotelShopService)
 		{
 			this.Logger = logger;
 			this.HotelShopService = hotelShopService;

@@ -42,6 +42,11 @@ namespace Hotel.Droid.Adapters
 
 		}
 
+		public void SetModel(HotelShopProducts hotelShopProducts)
+		{
+			this.HotelShopProducts = hotelShopProducts;
+		}
+
 		public void SetSelectedCategoryIndex(int selectedCategoryIndex)
 		{
 			this.SelectedCategoryIndex = selectedCategoryIndex;
@@ -66,35 +71,53 @@ namespace Hotel.Droid.Adapters
 				if (modelOneItem != null)
 				{
 					itemHolder.ImageViewOne.Tag = modelOneItem.Id.ToString();
-					itemHolder.TextViewOne.Text = $"{modelOneItem.Title}\n{modelOneItem.Price} €";
+					itemHolder.TitleTextViewOne.Text = modelOneItem.Title;
+					itemHolder.PriceTextViewOne.Text = $"{modelOneItem.Price} €";
 
 					if (modelOneItem.IsAvailable)
 					{
-						itemHolder.TextViewOne.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.TextViewOne.Context, Resource.Color.colorPrimaryDark)));
+						itemHolder.TitleTextViewOne.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.TitleTextViewOne.Context, Resource.Color.colorPrimaryDark)));
 					}
 					else
 					{
-						itemHolder.TextViewOne.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.TextViewOne.Context, Resource.Color.colorPrimaryLight)));
+						itemHolder.TitleTextViewOne.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.TitleTextViewOne.Context, Resource.Color.colorPrimaryLight)));
 					}
 
+					itemHolder.ImageViewOne.SetImageDrawable(null);
 					SetImageOne(itemHolder, modelOneItem.Image, modelOneItem.Id, modelOneItem.IsAvailable);
+				}
+				else
+				{
+					itemHolder.ImageViewOne.Tag = null;
+					itemHolder.TitleTextViewOne.Text = string.Empty;
+					itemHolder.ImageViewOne.SetImageDrawable(null);
+					itemHolder.PriceTextViewOne.Text = string.Empty;
 				}
 
 				if (modelTwoItem != null)
 				{
 					itemHolder.ImageViewTwo.Tag = modelTwoItem.Id.ToString();
-					itemHolder.TextViewTwo.Text = $"{modelTwoItem.Title}\n{modelTwoItem.Price} €";
+					itemHolder.TitleTextViewTwo.Text = modelTwoItem.Title;
+					itemHolder.PriceTextViewTwo.Text = $"{modelTwoItem.Price} €";
 
 					if (modelTwoItem.IsAvailable)
 					{
-						itemHolder.TextViewTwo.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.TextViewTwo.Context, Resource.Color.colorPrimaryDark)));
+						itemHolder.TitleTextViewTwo.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.TitleTextViewTwo.Context, Resource.Color.colorPrimaryDark)));
 					}
 					else
 					{
-						itemHolder.TextViewTwo.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.TextViewTwo.Context, Resource.Color.colorPrimaryLight)));
+						itemHolder.TitleTextViewTwo.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.TitleTextViewTwo.Context, Resource.Color.colorPrimaryLight)));
 					}
 
+					itemHolder.ImageViewTwo.SetImageDrawable(null);
 					SetImageTwo(itemHolder, modelTwoItem.Image, modelTwoItem.Id, modelTwoItem.IsAvailable);
+				}
+				else
+				{
+					itemHolder.ImageViewTwo.Tag = null;
+					itemHolder.TitleTextViewTwo.Text = string.Empty;
+					itemHolder.ImageViewTwo.SetImageDrawable(null);
+					itemHolder.PriceTextViewTwo.Text = string.Empty;
 				}
 
 			}
@@ -194,7 +217,11 @@ namespace Hotel.Droid.Adapters
 			{
 				int? productsCount = this.HotelShopProducts.ProductCategories.FirstOrDefault(c => c.Index == this.SelectedCategoryIndex)?.Products?.Count();
 				if (productsCount != null)
-					return (int)Math.Ceiling((decimal)(productsCount / 2));
+				{
+					var result = productsCount<=1?(int)productsCount:(int)Math.Ceiling((decimal)(productsCount / 2));
+					return result;
+				}
+
 				else
 					return 0;
 			}

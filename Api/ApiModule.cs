@@ -41,6 +41,7 @@ namespace Api
 			builder.RegisterType<FileService>().As<IFileService>().SingleInstance();
 			builder.RegisterType<MealMenuCache>().As<IInMemoryCache<MealMenu>>().SingleInstance();
 			builder.RegisterType<BreakfastMenuCache>().As<IInMemoryCache<BreakfastMenu>>().SingleInstance();
+			builder.RegisterType<HotelShopProductsCache>().As<IInMemoryCache<HotelShopProducts>>().SingleInstance();			
 			builder.RegisterType<HotelConfigurationCache>().As<IInMemoryCache<HotelConfiguration>>().SingleInstance();
 			builder.RegisterType<InformationItemsCache>().As<IInMemoryCache<List<InformationItem>>>().SingleInstance();
 			builder.RegisterType<FirebaseAuthService>().As<IFirebaseAuthService>().SingleInstance();

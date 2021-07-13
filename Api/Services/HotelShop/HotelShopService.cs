@@ -1,5 +1,6 @@
 ﻿using Api.Configuration;
 using Api.Interfaces;
+using Api.Services.InMemoryCache;
 using Dapper;
 using Framework.Models;
 using Microsoft.Extensions.Logging;
@@ -14,15 +15,30 @@ namespace Api.Services.HotelShop
 	public class HotelShopService : IHotelShopService
 	{
 		private ILogger<HotelShopService> Logger { get; set; }
+		private HotelShopProductsCache HotelShopProductsCache { get; set; }
 		private ApiConfiguration ApiConfiguration { get; set; }
 
-		public HotelShopService(ILogger<HotelShopService> logger, IOptionsSnapshot<ApiConfiguration> apiConfiguration)
+		public HotelShopService(ILogger<HotelShopService> logger,IInMemoryCache<HotelShopProducts> hotelShopProductsCache, IOptionsSnapshot<ApiConfiguration> apiConfiguration)
 		{
 			this.Logger = logger;
 			this.ApiConfiguration = apiConfiguration.Value;
+			this.HotelShopProductsCache = (HotelShopProductsCache)hotelShopProductsCache;
 		}
 
-		public async Task<HotelShopProducts> GetHotelShopProducts()
+		public  HotelShopProducts GetHotelShopProducts()
+		{
+			try
+			{
+				return this.HotelShopProductsCache.Get();
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+				throw;
+			}
+		}
+
+		private async Task<HotelShopProducts> GetHotelShopProductsFromDatabase()
 		{
 			try
 			{
@@ -47,6 +63,14 @@ namespace Api.Services.HotelShop
 				this.Logger.LogError(ex, ex.Message);
 				throw;
 			}
+		}
+
+		public async Task Start()
+		{
+			HotelShopProducts hotelShopProducts = await GetHotelShopProductsFromDatabase();
+
+			if (hotelShopProducts != null)
+				this.HotelShopProductsCache.Set(hotelShopProducts);
 		}
 	}
 }
