@@ -164,7 +164,7 @@ namespace Api
 
 					//Initialize HoteShop Service
 					IHotelShopService hotelShopService = this.AutofacContainer.Resolve<IHotelShopService>();
-					hotelShopService.Start();
+					await hotelShopService.Start();
 
 					//Initialize Identity Service
 					IIdentityService identityService = this.AutofacContainer.Resolve<IIdentityService>();

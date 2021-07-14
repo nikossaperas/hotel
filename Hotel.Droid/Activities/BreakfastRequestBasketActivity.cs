@@ -295,10 +295,10 @@ namespace Hotel.Droid.Activities
 						string hotelConfigurationJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
 						if (string.IsNullOrEmpty(hotelConfigurationJsonString))
 						{
-							HttpResponseMessage isRealTimeResultResponse = await httpClient.GetAsync(Urls.GetHotelConfiguration());
-							if (isRealTimeResultResponse.IsSuccessStatusCode)
+							HttpResponseMessage hotelConfigurationResultResponse = await httpClient.GetAsync(Urls.GetHotelConfiguration());
+							if (hotelConfigurationResultResponse.IsSuccessStatusCode)
 							{
-								hotelConfigurationJsonString = await isRealTimeResultResponse.Content.ReadAsStringAsync();
+								hotelConfigurationJsonString = await hotelConfigurationResultResponse.Content.ReadAsStringAsync();
 								ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(), hotelConfigurationJsonString, TimeSpan.MaxValue);
 							}
 						}

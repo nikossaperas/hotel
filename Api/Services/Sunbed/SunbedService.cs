@@ -48,6 +48,7 @@ namespace Api.Services.Sunbed
 
 				return new SunbedsConfiguration
 				{
+					MaxSunbedReservationsPerDay = 3,
 					Sunbeds = sunbeds,
 					SunbedRequestTimeIntervals = Enum.GetValues(typeof(Enums.SunbedRequestTimeInterval)).Cast<Enums.SunbedRequestTimeInterval>().ToDictionary(t => (int)t, t => t.ToString())
 				};

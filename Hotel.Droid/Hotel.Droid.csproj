@@ -164,6 +164,7 @@
     <Compile Include="Interfaces\ICache.cs" />
     <Compile Include="Interfaces\IGooglePlayInstallReferrerService.cs" />
     <Compile Include="Interfaces\IHotelAdapter.cs" />
+    <Compile Include="Interfaces\IHotelShopBasket.cs" />
     <Compile Include="Interfaces\ISunbedRequestBasket.cs" />
     <Compile Include="Listeners\BreakfastMenuVersionListener.cs" />
     <Compile Include="Listeners\BreakfastRequestMonitorItemClickListener.cs" />
@@ -203,6 +204,7 @@
     <Compile Include="Helpers\HotelWebViewClient.cs" />
     <Compile Include="Services\GooglePlayInstallReferrerService.cs" />
     <Compile Include="Services\HotelFirebaseMessagingService.cs" />
+    <Compile Include="Services\HotelShopBasket.cs" />
     <Compile Include="Services\ImagesKeysHolder.cs" />
     <Compile Include="Helpers\MarginItemDecoration.cs" />
     <Compile Include="Services\MealRequestBasket.cs" />

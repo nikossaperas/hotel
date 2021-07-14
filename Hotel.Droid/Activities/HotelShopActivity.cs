@@ -1,6 +1,5 @@
 ﻿using Android.App;
 using Android.Content.PM;
-using Android.Graphics;
 using Android.OS;
 using Android.Views;
 using Android.Widget;
@@ -36,6 +35,10 @@ namespace Hotel.Droid.Activities
 		private TextView SelectedCategoryTextView { get; set; }
 		private RecyclerView ProductsRecycler { get; set; }
 		private ProgressBar ProductsProgressBar { get; set; }
+		private HotelShopConfiguration HotelShopConfiguration { get; set; }
+		private ConstraintLayout HotelShopBasketConstraintLayout { get; set; }
+		private TextView HotelShopBasketBadge { get; set; }
+		private IDisposable HotelShopBasketSubscription { get; set; }
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -72,13 +75,15 @@ namespace Hotel.Droid.Activities
 			this.CategoryButtonTwo = this.FindViewById<Button>(Resource.Id.activity_hotel_shop_button_two);
 			this.CategoryButtonThree = this.FindViewById<Button>(Resource.Id.activity_hotel_shop_button_three);
 			this.SelectedCategoryTextView = this.FindViewById<TextView>(Resource.Id.activity_hotel_shop_category_txtView);
+			this.HotelShopBasketConstraintLayout = this.FindViewById<ConstraintLayout>(Resource.Id.activity_hotel_shop_fab_constraint);
+			this.HotelShopBasketBadge = this.FindViewById<TextView>(Resource.Id.activity_hotel_shop_fab_badge);
 
 			if (this.ProductsRecycler == null || this.ProductsProgressBar == null
 				|| this.CategoryButtonZero == null || this.CategoryButtonOne == null ||
 				this.CategoryButtonTwo == null || this.CategoryButtonThree == null ||
-				this.SelectedCategoryTextView == null || this.ParentView == null)
+				this.SelectedCategoryTextView == null || this.ParentView == null ||
+				this.HotelShopBasketConstraintLayout == null || this.HotelShopBasketBadge == null)
 				return;
-
 
 			if (this.ProductsRecycler.GetLayoutManager() == null)
 				this.ProductsRecycler.SetLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.Vertical, false));
@@ -95,6 +100,18 @@ namespace Hotel.Droid.Activities
 			this.CategoryButtonOne.Click += CategoryButtonOne_Click;
 			this.CategoryButtonTwo.Click += CategoryButtonTwo_Click;
 			this.CategoryButtonThree.Click += CategoryButtonThree_Click;
+
+			this.HotelShopBasketSubscription?.Dispose();
+			this.HotelShopBasketSubscription = ServicesProvider.SunbedRequestBasket.Notifications.Subscribe(onNext: (obj) =>
+			{
+				if (this.HotelShopConfiguration == null)
+					return;
+
+				if (!this.HotelShopConfiguration.HotelShopEnabled)
+					return;
+
+				//Show the pop up!
+			});
 		}
 
 		private void CategoryButtonZero_Click(object sender, EventArgs e)
@@ -151,7 +168,7 @@ namespace Hotel.Droid.Activities
 				case 0:
 					{
 						this.CategoryButtonZero.SetTextAppearance(Resource.Style.HotelShopProductCategoryUnSelected);
-						this.CategoryButtonZero.SetBackgroundResource(Resource.Drawable.rounded_rectangle_dark_and_light_no_border);						
+						this.CategoryButtonZero.SetBackgroundResource(Resource.Drawable.rounded_rectangle_dark_and_light_no_border);
 						break;
 					}
 				case 1:
@@ -167,7 +184,7 @@ namespace Hotel.Droid.Activities
 						break;
 					}
 				case 3:
-					{					
+					{
 						this.CategoryButtonThree.SetTextAppearance(Resource.Style.HotelShopProductCategoryUnSelected);
 						this.CategoryButtonThree.SetBackgroundResource(Resource.Drawable.rounded_rectangle_dark_and_light_no_border);
 						break;
@@ -187,7 +204,7 @@ namespace Hotel.Droid.Activities
 			switch (selectedIndex)
 			{
 				case 0:
-					{						
+					{
 						this.CategoryButtonZero.SetTextAppearance(Resource.Style.HotelShopProductCategorySelected);
 						this.CategoryButtonZero.SetBackgroundResource(Resource.Drawable.rounded_rectangle_dark_and_light);
 						break;
@@ -224,7 +241,7 @@ namespace Hotel.Droid.Activities
 
 			//Clear the existing showing Products
 			if (this.ProductsRecycler.GetAdapter() == null)
-				this.ProductsRecycler.SetAdapter(new HotelShopProductAdapter(new HotelShopProducts() { ProductCategories = new List<HotelShopProductCategory>() }));
+				this.ProductsRecycler.SetAdapter(new HotelShopProductAdapter(new HotelShopProducts() { ProductCategories = new List<HotelShopProductCategory>() }, this.HotelShopConfiguration?.HotelShopEnabled ?? false));
 			else
 				(this.ProductsRecycler.GetAdapter() as HotelShopProductAdapter)?.SetModel(new HotelShopProducts() { ProductCategories = new List<HotelShopProductCategory>() });
 
@@ -253,6 +270,24 @@ namespace Hotel.Droid.Activities
 
 		private void InitFlow()
 		{
+			//Check the Cache first for the Hotelconfiguration object - if not exists show error and return
+			string hotelConfigurationJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
+			if (string.IsNullOrEmpty(hotelConfigurationJsonString))
+			{
+				MainThread.BeginInvokeOnMainThread(() =>
+				{
+					var snackbar = UIHelper.GetSnackBar(this.ParentView, this.GetString(Resource.String.general_error), Snackbar.LengthShort);
+					snackbar.Show();
+				});
+				return;
+			}
+			else
+			{
+				this.HotelShopConfiguration = (JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationJsonString)).HotelShopConfiguration.Clone();
+			}
+
+			this.HotelShopBasketConstraintLayout.Visibility = this.HotelShopConfiguration.HotelShopEnabled?ViewStates.Visible:ViewStates.Gone;
+
 			var hotelShopProductCategoriesJson = ServicesProvider.Cache.Get(Enums.CacheItem.HotelShopProducts.ToString());
 			if (string.IsNullOrEmpty(hotelShopProductCategoriesJson))
 			{
@@ -307,6 +342,8 @@ namespace Hotel.Droid.Activities
 			this.CategoryButtonOne.Click -= CategoryButtonOne_Click;
 			this.CategoryButtonTwo.Click -= CategoryButtonTwo_Click;
 			this.CategoryButtonThree.Click -= CategoryButtonThree_Click;
+
+			this.HotelShopBasketSubscription?.Dispose();
 		}
 
 		protected override void OnStop()

@@ -23,13 +23,14 @@ namespace Hotel.Droid.Adapters
 		private HotelShopProducts HotelShopProducts { get; set; }
 		private HotelShopProduct[] CategoryProducts { get; set; }
 		private int SelectedCategoryIndex { get; set; }
+		private bool HotelShopEnabled { get; set; }
 
-		public HotelShopProductAdapter(HotelShopProducts hotelShopProducts)
+		public HotelShopProductAdapter(HotelShopProducts hotelShopProducts, bool hotelShopEnabled)
 		{
 			this.HotelShopProducts = hotelShopProducts;
 			this.SelectedCategoryIndex = default;
+			this.HotelShopEnabled = hotelShopEnabled;
 			SetCategoryProducts();
-
 		}
 
 		public HotelShopProductAdapter()
@@ -73,6 +74,7 @@ namespace Hotel.Droid.Adapters
 					itemHolder.ImageViewOne.Tag = modelOneItem.Id.ToString();
 					itemHolder.TitleTextViewOne.Text = modelOneItem.Title;
 					itemHolder.PriceTextViewOne.Text = $"{modelOneItem.Price} €";
+					itemHolder.AddToBasketImageViewOne.Visibility = this.HotelShopEnabled ? ViewStates.Visible : ViewStates.Gone;
 
 					if (modelOneItem.IsAvailable)
 					{
@@ -92,6 +94,7 @@ namespace Hotel.Droid.Adapters
 					itemHolder.TitleTextViewOne.Text = string.Empty;
 					itemHolder.ImageViewOne.SetImageDrawable(null);
 					itemHolder.PriceTextViewOne.Text = string.Empty;
+					itemHolder.AddToBasketImageViewOne.Visibility = ViewStates.Gone;
 				}
 
 				if (modelTwoItem != null)
@@ -99,6 +102,7 @@ namespace Hotel.Droid.Adapters
 					itemHolder.ImageViewTwo.Tag = modelTwoItem.Id.ToString();
 					itemHolder.TitleTextViewTwo.Text = modelTwoItem.Title;
 					itemHolder.PriceTextViewTwo.Text = $"{modelTwoItem.Price} €";
+					itemHolder.AddToBasketImageViewTwo.Visibility = this.HotelShopEnabled ? ViewStates.Visible : ViewStates.Gone;
 
 					if (modelTwoItem.IsAvailable)
 					{
@@ -118,8 +122,8 @@ namespace Hotel.Droid.Adapters
 					itemHolder.TitleTextViewTwo.Text = string.Empty;
 					itemHolder.ImageViewTwo.SetImageDrawable(null);
 					itemHolder.PriceTextViewTwo.Text = string.Empty;
+					itemHolder.AddToBasketImageViewTwo.Visibility = ViewStates.Gone;
 				}
-
 			}
 		}
 
@@ -218,7 +222,7 @@ namespace Hotel.Droid.Adapters
 				int? productsCount = this.HotelShopProducts.ProductCategories.FirstOrDefault(c => c.Index == this.SelectedCategoryIndex)?.Products?.Count();
 				if (productsCount != null)
 				{
-					var result = productsCount<=1?(int)productsCount:(int)Math.Ceiling((decimal)(productsCount / 2));
+					var result = productsCount <= 1 ? (int)productsCount : (int)Math.Ceiling((decimal)(productsCount / 2));
 					return result;
 				}
 
