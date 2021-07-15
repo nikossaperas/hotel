@@ -11,8 +11,6 @@ using Framework.Models;
 using Hotel.Droid.Adapters;
 using Android.Widget;
 using Hotel.Droid.Fragments;
-using System.Reactive.Concurrency;
-using System.Threading;
 using System.Reactive.Linq;
 using AndroidX.ConstraintLayout.Widget;
 using Google.Android.Material.FloatingActionButton;
@@ -101,7 +99,7 @@ namespace Hotel.Droid.Activities
 			{
 				this.BreakfastRequestCategoryItemsRecycler.SetAdapter(new BreakfastRequestCategoryItemsAdapter(categoryItems, ServicesProvider.BreakfastRequestBasket.GetBreakfastMenuVersion()));
 				(this.BreakfastRequestCategoryItemsRecycler.GetAdapter() as BreakfastRequestCategoryItemsAdapter).SetItemClickListener(new CategoryItemClickListener(this));
-			    this.BreakfastRequestCategoryItemsRecycler.SmoothScrollToPosition(0);
+				this.BreakfastRequestCategoryItemsRecycler.SmoothScrollToPosition(0);
 			}
 			else
 			{
@@ -140,17 +138,14 @@ namespace Hotel.Droid.Activities
 
 			//Create Basket subscription
 			this.BasketSubscription?.Dispose();
-			this.BasketSubscription = ServicesProvider.BreakfastRequestBasket.GetObservable().
-			 SubscribeOn(TaskPoolScheduler.Default)
-			.ObserveOn(SynchronizationContext.Current)
-			.Subscribe(onNext:
-				 (obj) =>
-				 {
-					 MainThread.BeginInvokeOnMainThread(() =>
-					 {
-						 UpdateBasketButton();
-					 });
-				 });
+
+			this.BasketSubscription = ServicesProvider.BreakfastRequestBasket.Notifications.Subscribe(onNext: (obj) =>
+			{
+				MainThread.BeginInvokeOnMainThread(() =>
+				{
+					   UpdateBasketButton();
+				});
+			});
 
 			//Create Breakfast Menu Firebase Listener
 			if (this.FirebaseBreakfastVersionChildEventListener != null)
@@ -371,10 +366,10 @@ namespace Hotel.Droid.Activities
 				if (currentAdapter == null)
 					return;
 
-				string newCategoryVersion = menu.MenuCategories.FirstOrDefault(c=>c.Id == this.CategoryId)?.Version;
+				string newCategoryVersion = menu.MenuCategories.FirstOrDefault(c => c.Id == this.CategoryId)?.Version;
 				string currentCategoryVersion = currentAdapter.GetCategoryVersion();
 
-				if(string.IsNullOrEmpty(newCategoryVersion) || string.IsNullOrEmpty(currentCategoryVersion))
+				if (string.IsNullOrEmpty(newCategoryVersion) || string.IsNullOrEmpty(currentCategoryVersion))
 					return;
 
 				if (currentCategoryVersion != newCategoryVersion)

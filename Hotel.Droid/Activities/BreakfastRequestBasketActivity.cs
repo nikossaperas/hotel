@@ -129,17 +129,13 @@ namespace Hotel.Droid.Activities
 			this.BreakfastSubmitButton.Click += BreakfastSubmitButton_Click;
 
 			this.BasketSubscription?.Dispose();
-			this.BasketSubscription = ServicesProvider.BreakfastRequestBasket.GetObservable().
-			 SubscribeOn(TaskPoolScheduler.Default)
-			.ObserveOn(SynchronizationContext.Current)
-			.Subscribe(onNext:
-				 (obj) =>
+			this.BasketSubscription = ServicesProvider.BreakfastRequestBasket.Notifications.Subscribe(onNext: (obj) =>
+			{
+				MainThread.BeginInvokeOnMainThread(() =>
 				 {
-					 MainThread.BeginInvokeOnMainThread(() =>
-					 {
-						 UpdateBasketView();
-					 });
+					 UpdateBasketView();
 				 });
+			});
 
 			//Create Breakfast Menu Firebase Listener
 			if (this.FirebaseBreakfastVersionChildEventListener != null)

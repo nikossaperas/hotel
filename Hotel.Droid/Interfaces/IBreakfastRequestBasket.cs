@@ -9,11 +9,11 @@ namespace Hotel.Droid.Interfaces
 		void SetMenuModel(List<BreakfastMenuItemFlatModel> menu, string version);
 		int GetBasketCount();
 		void SetItemToBasket(BreakfastMenuItemFlatModel model);
+		IObservable<bool> Notifications { get; }
 		void RemoveItemFromBasket(string modelId);
 		void ClearBasket();
 		List<BreakfastMenuItemFlatModel> GetBasketItems();
-		void BasketChanged();
-		IObservable<bool> GetObservable();
+		void BasketChanged();	
 		bool IsValidMenu(string version);
 		List<BreakfastMenuItemFlatModel> GetBreakfastMenu();
 		string GetBreakfastMenuVersion();
