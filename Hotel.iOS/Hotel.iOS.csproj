@@ -459,6 +459,14 @@
     <Compile Include="TableCells\SunbedRequestsNonReservableTableViewCell.designer.cs">
       <DependentUpon>SunbedRequestsNonReservableTableViewCell.cs</DependentUpon>
     </Compile>
+    <Compile Include="ViewControllers\HotelShopViewController.cs" />
+    <Compile Include="ViewControllers\HotelShopViewController.designer.cs">
+      <DependentUpon>HotelShopViewController.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TableCells\HotelShopProductsTableViewCell.cs" />
+    <Compile Include="TableCells\HotelShopProductsTableViewCell.designer.cs">
+      <DependentUpon>HotelShopProductsTableViewCell.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">

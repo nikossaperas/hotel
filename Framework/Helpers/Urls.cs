@@ -24,6 +24,7 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/HotelServicesConfiguration/GetConfiguration";
 		}
 
+		//TODO:Remove the method bellow!
 		public static string GetHotelConfigurationV2()
 		{
 			return $"https://{Constants.ApplicationDomain}/HotelServicesConfiguration/GetConfigurationV2";

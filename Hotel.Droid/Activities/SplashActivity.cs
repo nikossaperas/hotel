@@ -156,6 +156,7 @@ namespace Hotel.Droid.Activities
 
 					Func<Task> GetHotelConfiguration = async () =>
 					{
+						//TODO:Remove the V2 below!
 						HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetHotelConfigurationV2());
 						this.hotelConfigurationModelJson = resultsResponse.Content.ReadAsStringAsync().Result;
 

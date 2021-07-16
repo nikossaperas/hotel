@@ -102,6 +102,7 @@ namespace Hotel.Droid.Activities
 			this.CategoryButtonThree.Click += CategoryButtonThree_Click;
 
 			this.HotelShopBasketSubscription?.Dispose();
+			//TODO:BUG! Replace SunbedRequestBasket from the line below!
 			this.HotelShopBasketSubscription = ServicesProvider.SunbedRequestBasket.Notifications.Subscribe(onNext: (obj) =>
 			{
 				if (this.HotelShopConfiguration == null)
@@ -236,6 +237,8 @@ namespace Hotel.Droid.Activities
 
 		private void ShowCategoryProducts()
 		{
+			//TODO: Check that the activity is still visible!!! - if not return!
+
 			this.ProductsRecycler.Visibility = ViewStates.Visible;
 			this.ProductsProgressBar.Visibility = ViewStates.Gone;
 
