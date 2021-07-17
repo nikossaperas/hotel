@@ -38,12 +38,9 @@ namespace Hotel.iOS
 		private void Initialize()
 		{
 			SetButton(this.HotelShopZeroButton,imageName: "GiftsSouvenirs");
-
-			this.HotelShopOneButton.Layer.CornerRadius = 4;	
-			this.HotelShopTwoButton.Layer.CornerRadius = 4;
-			this.HotelShopThreeButton.Layer.CornerRadius = 4;
-
-
+			SetButton(this.HotelShopOneButton, imageName: "PharmaceuticalProducts");
+			SetButton(this.HotelShopTwoButton, imageName: "CigarettesCigars");
+			SetButton(this.HotelShopThreeButton, imageName: "PersonalHygiene");
 
 			this.HotelShopTitleLabel.Layer.CornerRadius = 4;
 
@@ -65,9 +62,9 @@ namespace Hotel.iOS
 			button.TitleEdgeInsets = new UIEdgeInsets(titleMargin, titleMargin + leftImageWidth, titleMargin, titleMargin);
 
 			var newImageView = new UIImageView(new CoreGraphics.CGRect(button.TitleLabel.Frame.X - leftImageWidth + imageMargin, button.TitleLabel.Frame.Y, leftImageWidth - imageMargin, leftImageHeight - imageMargin));
-			var image = UIImage.FromBundle(imageName).ImageWithRenderingMode(UIImageRenderingMode.AlwaysOriginal);
+            UIImage image = UIImage.FromBundle(imageName).ImageWithRenderingMode(UIImageRenderingMode.AlwaysOriginal);
 
-			newImageView.Image = image;
+			newImageView.Image = image;			
 			newImageView.Center = new CoreGraphics.CGPoint(button.TitleLabel.Center.X - leftImageWidth + imageMargin, button.Center.Y);
 			newImageView.ContentMode = UIViewContentMode.ScaleAspectFit;
 
@@ -84,25 +81,25 @@ namespace Hotel.iOS
             {
 				case 0:
 					{
-						this.HotelShopZeroButton.Font = UIFont.FromName("Laila Medium",17);
+						this.HotelShopZeroButton.Font = UIFont.FromName("Laila Medium",16);
 						this.HotelShopZeroButton.Layer.BorderWidth = 0;						
 						break;
 					}
 				case 1:
 					{
-						this.HotelShopOneButton.Font = UIFont.FromName("Laila Medium", 17);
+						this.HotelShopOneButton.Font = UIFont.FromName("Laila Medium", 16);
 						this.HotelShopOneButton.Layer.BorderWidth = 0;
 						break;
 					}
 				case 2:
 					{
-						this.HotelShopTwoButton.Font = UIFont.FromName("Laila Medium", 17);
+						this.HotelShopTwoButton.Font = UIFont.FromName("Laila Medium", 16);
 						this.HotelShopTwoButton.Layer.BorderWidth = 0;
 						break;
 					}
 				case 3:
 					{
-						this.HotelShopThreeButton.Font = UIFont.FromName("Laila Medium", 17);
+						this.HotelShopThreeButton.Font = UIFont.FromName("Laila Medium", 16);
 						this.HotelShopThreeButton.Layer.BorderWidth = 0;
 						break;
 					}
@@ -115,16 +112,16 @@ namespace Hotel.iOS
 
 		private void ResetAllCategoryButtons()
         {
-			this.HotelShopZeroButton.Font = UIFont.FromName("Laila Medium",17);
+			this.HotelShopZeroButton.Font = UIFont.FromName("Laila Medium",16);
 			this.HotelShopZeroButton.Layer.BorderWidth = 0;						
 
-			this.HotelShopOneButton.Font = UIFont.FromName("Laila Medium", 17);
+			this.HotelShopOneButton.Font = UIFont.FromName("Laila Medium", 16);
 			this.HotelShopOneButton.Layer.BorderWidth = 0;
 					
-			this.HotelShopTwoButton.Font = UIFont.FromName("Laila Medium", 17);
+			this.HotelShopTwoButton.Font = UIFont.FromName("Laila Medium", 16);
 			this.HotelShopTwoButton.Layer.BorderWidth = 0;
 					
-			this.HotelShopThreeButton.Font = UIFont.FromName("Laila Medium", 17);
+			this.HotelShopThreeButton.Font = UIFont.FromName("Laila Medium", 16);
 			this.HotelShopThreeButton.Layer.BorderWidth = 0;
         }
 
@@ -137,25 +134,25 @@ namespace Hotel.iOS
             {
 				case 0:
                     {
-						this.HotelShopZeroButton.Font = UIFont.FromName("Laila SemiBold", 17);
+						this.HotelShopZeroButton.Font = UIFont.FromName("Laila SemiBold", 16);
 						this.HotelShopZeroButton.Layer.BorderWidth = 1;
 						break;
                     }
 				case 1:
 					{
-						this.HotelShopOneButton.Font = UIFont.FromName("Laila SemiBold", 17);
+						this.HotelShopOneButton.Font = UIFont.FromName("Laila SemiBold", 16);
 						this.HotelShopOneButton.Layer.BorderWidth = 1;
 						break;
 					}
 				case 2:
 					{
-						this.HotelShopTwoButton.Font = UIFont.FromName("Laila SemiBold", 17);
+						this.HotelShopTwoButton.Font = UIFont.FromName("Laila SemiBold", 16);
 						this.HotelShopTwoButton.Layer.BorderWidth = 1;
 						break;
 					}
 				case 3:
 					{
-						this.HotelShopThreeButton.Font = UIFont.FromName("Laila SemiBold", 17);
+						this.HotelShopThreeButton.Font = UIFont.FromName("Laila SemiBold", 16);
 						this.HotelShopThreeButton.Layer.BorderWidth = 1;
 						break;
 					}

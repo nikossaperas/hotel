@@ -1155,6 +1155,12 @@
     </ImageAsset>
     <ImageAsset Include="Assets.xcassets\GiftsSouvenirs.imageset\Contents.json" />
     <ImageAsset Include="Assets.xcassets\GiftsSouvenirs.imageset\GiftsSouvenirs.pdf" />
+    <ImageAsset Include="Assets.xcassets\PersonalHygiene.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\PersonalHygiene.imageset\PersonalHygiene.pdf" />
+    <ImageAsset Include="Assets.xcassets\CigarettesCigars.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\CigarettesCigars.imageset\CigarettesCigars.pdf" />
+    <ImageAsset Include="Assets.xcassets\PharmaceuticalProducts.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\PharmaceuticalProducts.imageset\PharmaceuticalProducts.pdf" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -1329,6 +1335,9 @@
     <Folder Include="Assets.xcassets\Selected.imageset\" />
     <Folder Include="Assets.xcassets\ReservedByAccount.imageset\" />
     <Folder Include="Assets.xcassets\GiftsSouvenirs.imageset\" />
+    <Folder Include="Assets.xcassets\PersonalHygiene.imageset\" />
+    <Folder Include="Assets.xcassets\CigarettesCigars.imageset\" />
+    <Folder Include="Assets.xcassets\PharmaceuticalProducts.imageset\" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup />
