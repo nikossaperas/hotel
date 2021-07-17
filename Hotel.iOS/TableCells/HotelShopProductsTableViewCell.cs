@@ -22,6 +22,15 @@ namespace Hotel.iOS
 
 		}
 
+        public void MakeLayout()
+        {
+            this.HotelShopProductOneTitleLabel.Font = UIFont.FromName("Laila SemiBold", 17);
+            this.HotelShopProductOnePriceLabel.Font = UIFont.FromName("Laila SemiBold", 17);
+
+            this.HotelShopProductTwoTitleLabel.Font = UIFont.FromName("Laila SemiBold", 17);
+            this.HotelShopProductTwoPriceLabel.Font = UIFont.FromName("Laila SemiBold", 17);
+        }
+
         public void UpdateContent(HotelShopProduct firstProduct,HotelShopProduct secondProduct)
         {
             if(firstProduct != null)

@@ -37,15 +37,42 @@ namespace Hotel.iOS
 
 		private void Initialize()
 		{
-			this.HotelShopZeroButton.Layer.CornerRadius = 4;
-			this.HotelShopOneButton.Layer.CornerRadius = 4;
+			SetButton(this.HotelShopZeroButton,imageName: "GiftsSouvenirs");
+
+			this.HotelShopOneButton.Layer.CornerRadius = 4;	
 			this.HotelShopTwoButton.Layer.CornerRadius = 4;
 			this.HotelShopThreeButton.Layer.CornerRadius = 4;
+
+
+
 			this.HotelShopTitleLabel.Layer.CornerRadius = 4;
 
 			this.HotelShopTitleLabel.Font = UIFont.FromName("Laila SemiBold", 17);
 
 			this.HotelShopProductsTableView.AllowsSelection = false;
+		}
+
+		private void SetButton(UIButton button,string imageName)
+        {
+			button.Layer.CornerRadius = 4;
+
+			var leftImageHeight = button.Frame.Size.Height;
+			var leftImageWidth = leftImageHeight;
+			var imageMargin = 6;
+			var titleMargin = 0;
+
+			button.ImageView.Frame = new CoreGraphics.CGRect(0, 0, 0, 0);
+			button.TitleEdgeInsets = new UIEdgeInsets(titleMargin, titleMargin + leftImageWidth, titleMargin, titleMargin);
+
+			var newImageView = new UIImageView(new CoreGraphics.CGRect(button.TitleLabel.Frame.X - leftImageWidth + imageMargin, button.TitleLabel.Frame.Y, leftImageWidth - imageMargin, leftImageHeight - imageMargin));
+			var image = UIImage.FromBundle(imageName).ImageWithRenderingMode(UIImageRenderingMode.AlwaysOriginal);
+
+			newImageView.Image = image;
+			newImageView.Center = new CoreGraphics.CGPoint(button.TitleLabel.Center.X - leftImageWidth + imageMargin, button.Center.Y);
+			newImageView.ContentMode = UIViewContentMode.ScaleAspectFit;
+
+			button.AddSubview(newImageView);
+			button.SendSubviewToBack(newImageView);			
 		}
 
 		private void ResetSelectedCategoryButton()
@@ -111,25 +138,25 @@ namespace Hotel.iOS
 				case 0:
                     {
 						this.HotelShopZeroButton.Font = UIFont.FromName("Laila SemiBold", 17);
-						this.HotelShopZeroButton.Layer.BorderWidth = 2;
+						this.HotelShopZeroButton.Layer.BorderWidth = 1;
 						break;
                     }
 				case 1:
 					{
 						this.HotelShopOneButton.Font = UIFont.FromName("Laila SemiBold", 17);
-						this.HotelShopOneButton.Layer.BorderWidth = 2;
+						this.HotelShopOneButton.Layer.BorderWidth = 1;
 						break;
 					}
 				case 2:
 					{
 						this.HotelShopTwoButton.Font = UIFont.FromName("Laila SemiBold", 17);
-						this.HotelShopTwoButton.Layer.BorderWidth = 2;
+						this.HotelShopTwoButton.Layer.BorderWidth = 1;
 						break;
 					}
 				case 3:
 					{
 						this.HotelShopThreeButton.Font = UIFont.FromName("Laila SemiBold", 17);
-						this.HotelShopThreeButton.Layer.BorderWidth = 2;
+						this.HotelShopThreeButton.Layer.BorderWidth = 1;
 						break;
 					}
 				default:
@@ -176,6 +203,9 @@ namespace Hotel.iOS
 		private void InitFlow()
 		{
 			ResetAllCategoryButtons();
+
+			this.HotelShopZeroButton.Font = UIFont.FromName("Laila SemiBold", 17);
+			this.HotelShopZeroButton.Layer.BorderWidth = 1;
 
 			//Check the Cache first for the Hotelconfiguration object - if not exists show error and return
 			string hotelConfigurationJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
@@ -416,6 +446,7 @@ namespace Hotel.iOS
 					var modelOneItem = itemOneIndex <= this.CategoryProducts.Count() - 1 ? this.CategoryProducts[itemOneIndex] : null;
 					var modelTwoItem = itemTwoIndex <= this.CategoryProducts.Count() - 1 ? this.CategoryProducts[itemTwoIndex] : null;
 
+					hotelShopProductsTableViewCell.MakeLayout();
 					hotelShopProductsTableViewCell.UpdateContent(modelOneItem, modelTwoItem);					
 				}
 

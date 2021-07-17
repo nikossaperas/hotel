@@ -1153,6 +1153,8 @@
     <ImageAsset Include="Assets.xcassets\ReservedByAccount.imageset\reservedbyaccount%403x.jpg">
       <Visible>false</Visible>
     </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\GiftsSouvenirs.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\GiftsSouvenirs.imageset\GiftsSouvenirs.pdf" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -1326,6 +1328,7 @@
     <Folder Include="Assets.xcassets\Reserved.imageset\" />
     <Folder Include="Assets.xcassets\Selected.imageset\" />
     <Folder Include="Assets.xcassets\ReservedByAccount.imageset\" />
+    <Folder Include="Assets.xcassets\GiftsSouvenirs.imageset\" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup />
