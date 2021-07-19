@@ -61,20 +61,6 @@ namespace Api.Services.HotelServices
 			}
 		}
 
-		public async Task<HotelConfiguration> GetConfiguration()
-		{
-			HotelConfiguration hotelConfiguration = this.HotelConfigurationCache.Get();
-
-			if (hotelConfiguration != null)
-				return hotelConfiguration;
-
-			Dictionary<string, bool> servicesConfigurationDictionary = await GetServicesConfiguration();
-			hotelConfiguration = new HotelConfiguration { ServicesConfiguration = servicesConfigurationDictionary };
-			this.HotelConfigurationCache.Set(hotelConfiguration);
-
-			return hotelConfiguration;
-		}
-
 		private async Task<Dictionary<string, bool>> GetServicesConfiguration()
 		{
 			Dictionary<string, bool> servicesConfigurationDictionary = new Dictionary<string, bool>();
@@ -155,7 +141,12 @@ namespace Api.Services.HotelServices
 			return houses;
 		}
 
-		public async Task<HotelConfiguration> GetConfigurationV2()
+		private HotelShopConfiguration GetHotelShopConfiguration()
+		{
+			return new HotelShopConfiguration{  HotelShopEnabled = false  };
+		}
+
+		public async Task<HotelConfiguration> GetConfiguration()
 		{
 			HotelConfiguration hotelConfiguration = this.HotelConfigurationCache.Get();
 
@@ -165,13 +156,15 @@ namespace Api.Services.HotelServices
 			var servicesConfiguration = await GetServicesConfiguration();
 			var roomtypesConfiguration = GetRoomTypesConfiguration();
 			var sundebServicesConfgiuration = await this.SunbedService.GetSunbedsConfiguration();
-			
+			var hotelShopConfiguration = GetHotelShopConfiguration();
+
 			HotelConfiguration hotelconfiguration =
 				new HotelConfiguration
 				{
 					RoomTypesConfiguration = roomtypesConfiguration,
 					ServicesConfiguration = servicesConfiguration,
-					SunbedsConfiguration = sundebServicesConfgiuration
+					SunbedsConfiguration = sundebServicesConfgiuration,
+					HotelShopConfiguration = hotelShopConfiguration
 				};
 
 			this.HotelConfigurationCache.Set(hotelConfiguration);

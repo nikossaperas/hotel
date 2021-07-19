@@ -14,7 +14,7 @@ namespace Hotel.Droid.Interfaces
         string GetBasketTotal();
         List<MealMenuItemFlatModel> GetBasketItems();
         void BasketChanged();
-        IObservable<bool> GetObservable();
+        IObservable<bool> Notifications { get; }
         void UpdateBasketItemsFromLatestMenu();
     }
 }

@@ -77,8 +77,8 @@ namespace Api.Services.Breakfast
 					await UpdateBreakfastMenuToDatabase(newBreakfastMenu);
 
 					_ = Task.Run(async () =>
-					{	
-						await UpdateMenuVersionToFirebase(newBreakfastMenu);				
+					{
+						await UpdateMenuVersionToFirebase(newBreakfastMenu);
 					});
 
 					this.BreakfastMenuCache.Set(newBreakfastMenu);
@@ -118,7 +118,7 @@ namespace Api.Services.Breakfast
 					}
 
 					int existingVersion = int.Parse(existingMenu.Version);
-					
+
 					BreakfastMenuCategoryModel existingMenuCategory = existingMenu.MenuCategories.FirstOrDefault(category => category.Id == newMenuItem.CategoryId);
 
 					if (existingMenuCategory == null)
@@ -129,7 +129,7 @@ namespace Api.Services.Breakfast
 					existingMenuCategory.CategoryItems.Add(newMenuItem);
 					existingMenuCategory.Version = (++existingCategoryVersion).ToString();
 					existingMenu.Version = (++existingVersion).ToString();
-					
+
 					newMenuItem.PhotoEncodedString = string.Empty;
 
 					await UpdateBreakfastMenuToDatabase(existingMenu);
@@ -258,23 +258,23 @@ namespace Api.Services.Breakfast
 			{
 				BreakfastMenu breakfastMenu;
 
-			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
-			{
-				await connection.OpenAsync();
+				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				{
+					await connection.OpenAsync();
 
-				string sqlStatement =
-					@"Select Value from Data 
+					string sqlStatement =
+						@"Select Value from Data 
 					WHERE DataType = 'BreakfastMenu';";
 
-				string mealMenuJson = await connection.QueryFirstOrDefaultAsync<string>(sqlStatement);
-				breakfastMenu = Newtonsoft.Json.JsonConvert.DeserializeObject<Framework.Models.BreakfastMenu>(mealMenuJson);
-			}
+					string mealMenuJson = await connection.QueryFirstOrDefaultAsync<string>(sqlStatement);
+					breakfastMenu = JsonConvert.DeserializeObject<BreakfastMenu>(mealMenuJson);
+				}
 
-			return breakfastMenu;
+				return breakfastMenu;
 			}
-			catch(Exception ex)
+			catch (Exception ex)
 			{
-				this.Logger.LogError(ex,ex.Message);
+				this.Logger.LogError(ex, ex.Message);
 				throw;
 			}
 		}

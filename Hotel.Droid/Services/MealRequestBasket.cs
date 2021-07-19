@@ -4,8 +4,10 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using System.Reactive.Subjects;
+using System.Threading;
 
 namespace Hotel.Droid.Services
 {
@@ -17,14 +19,17 @@ namespace Hotel.Droid.Services
 
         private Dictionary<string, MealMenuItemFlatModel> Basket { get; set; }
 
-        private Subject<bool> basketSubject;
-        private IObservable<bool> basketObservable;
+        private Subject<bool> NotificationsSubject;
+        public IObservable<bool> Notifications { get; }
 
         public MealRequestBasket()
         {
             this.Basket = new Dictionary<string, MealMenuItemFlatModel>();
-            this.basketSubject = new Subject<bool>();
-            this.basketObservable = this.basketSubject.AsObservable();
+            this.NotificationsSubject = new Subject<bool>();
+            	this.Notifications = NotificationsSubject
+				.SubscribeOn(TaskPoolScheduler.Default)
+				.ObserveOn(SynchronizationContext.Current)
+				.AsObservable();
         }
 
         public void SetMenuModel(List<MealMenuItemFlatModel> menu, string version)
@@ -69,13 +74,8 @@ namespace Hotel.Droid.Services
 
         public void BasketChanged()
         {
-            this.basketSubject.OnNext(true);
-        }
-
-        public IObservable<bool> GetObservable()
-        {
-            return this.basketObservable;
-        }
+            this.NotificationsSubject.OnNext(true);
+        }       
 
         public void AddItemToBasket(MealMenuItemFlatModel model)
         {

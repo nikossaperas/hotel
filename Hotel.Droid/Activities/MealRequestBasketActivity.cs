@@ -143,14 +143,10 @@ namespace Hotel.Droid.Activities
 			this.orderSubmitButton.Click += OrderSubmitButton_Click;
 
 			this.basketSubscription?.Dispose();
-			this.basketSubscription = ServicesProvider.MealRequestBasket.GetObservable().
-				 SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext:
-					 (obj) =>
-					 {
-						 UpdateBasketView();
-					 });
+			this.basketSubscription = ServicesProvider.MealRequestBasket.Notifications.Subscribe(onNext: (obj) =>
+			{
+				  UpdateBasketView();
+			});
 		}
 
 		private void OrderSubmitButton_Click(object sender, EventArgs e)

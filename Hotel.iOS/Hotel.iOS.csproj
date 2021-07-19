@@ -80,6 +80,7 @@
     <Compile Include="Helpers\Common.cs" />
     <Compile Include="Helpers\iOSConstants.cs" />
     <Compile Include="Helpers\iOSEnums.cs" />
+    <Compile Include="Interfaces\IHotelShopBasket.cs" />
     <Compile Include="Main.cs" />
     <Compile Include="AppDelegate.cs" />
     <None Include="Info.plist" />
@@ -93,6 +94,7 @@
     <Compile Include="MainController.designer.cs">
       <DependentUpon>MainController.cs</DependentUpon>
     </Compile>
+    <Compile Include="Services\HotelShopBasket.cs" />
     <Compile Include="ViewControllers\SplashViewController.cs" />
     <Compile Include="ViewControllers\SplashViewController.designer.cs">
       <DependentUpon>SplashViewController.cs</DependentUpon>
@@ -458,6 +460,14 @@
     <Compile Include="TableCells\SunbedRequestsNonReservableTableViewCell.cs" />
     <Compile Include="TableCells\SunbedRequestsNonReservableTableViewCell.designer.cs">
       <DependentUpon>SunbedRequestsNonReservableTableViewCell.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewControllers\HotelShopViewController.cs" />
+    <Compile Include="ViewControllers\HotelShopViewController.designer.cs">
+      <DependentUpon>HotelShopViewController.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TableCells\HotelShopProductsTableViewCell.cs" />
+    <Compile Include="TableCells\HotelShopProductsTableViewCell.designer.cs">
+      <DependentUpon>HotelShopProductsTableViewCell.cs</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
@@ -1145,6 +1155,30 @@
     <ImageAsset Include="Assets.xcassets\ReservedByAccount.imageset\reservedbyaccount%403x.jpg">
       <Visible>false</Visible>
     </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\GiftsSouvenirs.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\GiftsSouvenirs.imageset\GiftsSouvenirs.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\PersonalHygiene.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\PersonalHygiene.imageset\PersonalHygiene.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\CigarettesCigars.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\CigarettesCigars.imageset\CigarettesCigars.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\PharmaceuticalProducts.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\PharmaceuticalProducts.imageset\PharmaceuticalProducts.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -1222,102 +1256,75 @@
     <Content Include="Entitlements.plist" />
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="Assets.xcassets\AirCondition.imageset\" />
+    <Folder Include="Assets.xcassets\Amenities.imageset\" />
     <Folder Include="Assets.xcassets\Back.imageset\" />
+    <Folder Include="Assets.xcassets\Baggage.imageset\" />
+    <Folder Include="Assets.xcassets\Beverages.imageset\" />
+    <Folder Include="Assets.xcassets\BottomSunbed.imageset\" />
+    <Folder Include="Assets.xcassets\BreakfastInBed.imageset\" />
     <Folder Include="Assets.xcassets\Calendar.imageset\" />
+    <Folder Include="Assets.xcassets\ChargeTheRoom.imageset\" />
+    <Folder Include="Assets.xcassets\Close.imageset\" />
+    <Folder Include="Assets.xcassets\Coctail.imageset\" />
+    <Folder Include="Assets.xcassets\ColdCuts.imageset\" />
+    <Folder Include="Assets.xcassets\Contact.imageset\" />
+    <Folder Include="Assets.xcassets\CreditCard.imageset\" />
     <Folder Include="Assets.xcassets\CreditCardCVV.imageset\" />
     <Folder Include="Assets.xcassets\CreditCardExpirationDate.imageset\" />
     <Folder Include="Assets.xcassets\CreditCardFront.imageset\" />
+    <Folder Include="Assets.xcassets\Dairy.imageset\" />
     <Folder Include="Assets.xcassets\Destination.imageset\" />
+    <Folder Include="Assets.xcassets\DoNotDisturb.imageset\" />
     <Folder Include="Assets.xcassets\DoubleBed.imageset\" />
+    <Folder Include="Assets.xcassets\EarlyCheckIn.imageset\" />
+    <Folder Include="Assets.xcassets\Eggs.imageset\" />
+    <Folder Include="Assets.xcassets\Email.imageset\" />
+    <Folder Include="Assets.xcassets\FloralL.imageset\" />
+    <Folder Include="Assets.xcassets\FloralR.imageset\" />
+    <Folder Include="Assets.xcassets\Fruits.imageset\" />
+    <Folder Include="Assets.xcassets\HotelShop.imageset\" />
     <Folder Include="Assets.xcassets\Info.imageset\" />
+    <Folder Include="Assets.xcassets\LateCheckOut.imageset\" />
     <Folder Include="Assets.xcassets\LeftArrow.imageset\" />
+    <Folder Include="Assets.xcassets\LeftSunbed.imageset\" />
     <Folder Include="Assets.xcassets\Loading.imageset\" />
+    <Folder Include="Assets.xcassets\Logout.imageset\" />
     <Folder Include="Assets.xcassets\Map.imageset\" />
     <Folder Include="Assets.xcassets\Mattress.imageset\" />
     <Folder Include="Assets.xcassets\MealRequest.imageset\" />
+    <Folder Include="Assets.xcassets\MealRequestMenu.imageset\" />
+    <Folder Include="Assets.xcassets\Minus.imageset\" />
     <Folder Include="Assets.xcassets\Museums.imageset\" />
     <Folder Include="Assets.xcassets\MyDoubleBed.imageset\" />
     <Folder Include="Assets.xcassets\MyNewDoubleBed.imageset\" />
+    <Folder Include="Assets.xcassets\Pastries.imageset\" />
+    <Folder Include="Assets.xcassets\Phone.imageset\" />
     <Folder Include="Assets.xcassets\PickUp.imageset\" />
+    <Folder Include="Assets.xcassets\Plus.imageset\" />
+    <Folder Include="Assets.xcassets\PoolDeck.imageset\" />
+    <Folder Include="Assets.xcassets\PoolWater.imageset\" />
+    <Folder Include="Assets.xcassets\QRCode.imageset\" />
+    <Folder Include="Assets.xcassets\Reserved.imageset\" />
+    <Folder Include="Assets.xcassets\ReservedByAccount.imageset\" />
     <Folder Include="Assets.xcassets\Restaurants.imageset\" />
     <Folder Include="Assets.xcassets\RightArrow.imageset\" />
+    <Folder Include="Assets.xcassets\RightSunbed.imageset\" />
+    <Folder Include="Assets.xcassets\Savory.imageset\" />
+    <Folder Include="Assets.xcassets\Select.imageset\" />
+    <Folder Include="Assets.xcassets\Selected.imageset\" />
+    <Folder Include="Assets.xcassets\Serials.imageset\" />
+    <Folder Include="Assets.xcassets\Share.imageset\" />
     <Folder Include="Assets.xcassets\SingleBed.imageset\" />
     <Folder Include="Assets.xcassets\Souvenirs.imageset\" />
+    <Folder Include="Assets.xcassets\Spreads.imageset\" />
+    <Folder Include="Assets.xcassets\Sunbed.imageset\" />
+    <Folder Include="Assets.xcassets\Sweets.imageset\" />
     <Folder Include="Assets.xcassets\ThingsToDo.imageset\" />
+    <Folder Include="Assets.xcassets\TopSunbed.imageset\" />
     <Folder Include="Assets.xcassets\TransferRequest.imageset\" />
     <Folder Include="Assets.xcassets\Transportation.imageset\" />
-    <Folder Include="Assets.xcassets\ThingsToDo.imageset\" />
-    <Folder Include="Assets.xcassets\QRCode.imageset\" />
-    <Folder Include="Assets.xcassets\FloralR.imageset\" />
-    <Folder Include="Assets.xcassets\FloralL.imageset\" />
-    <Folder Include="Assets.xcassets\MealRequest.imageset\" />
-    <Folder Include="Assets.xcassets\MealRequestMenu.imageset\" />
-    <Folder Include="Assets.xcassets\Plus.imageset\" />
-    <Folder Include="Assets.xcassets\Minus.imageset\" />
-    <Folder Include="Assets.xcassets\DoNotDisturb.imageset\" />
-    <Folder Include="Assets.xcassets\BreakfastInBed.imageset\" />
-    <Folder Include="Assets.xcassets\Coctail.imageset\" />
-    <Folder Include="Assets.xcassets\AirCondition.imageset\" />
-    <Folder Include="Assets.xcassets\Amenities.imageset\" />
-    <Folder Include="Assets.xcassets\Baggage.imageset\" />
-    <Folder Include="Assets.xcassets\EarlyCheckIn.imageset\" />
-    <Folder Include="Assets.xcassets\LateCheckOut.imageset\" />
-    <Folder Include="Assets.xcassets\HotelShop.imageset\" />
-    <Folder Include="Assets.xcassets\Sunbed.imageset\" />
-    <Folder Include="Assets.xcassets\Contact.imageset\" />
-    <Folder Include="Assets.xcassets\Email.imageset\" />
-    <Folder Include="Assets.xcassets\Phone.imageset\" />
-    <Folder Include="Assets.xcassets\Logout.imageset\" />
-    <Folder Include="Services\" />
-    <Folder Include="Interfaces\" />
     <Folder Include="Assets.xcassets\Welcome.imageset\" />
-    <Folder Include="Assets.xcassets\MealRequestMenu.imageset\" />
-    <Folder Include="Assets.xcassets\Museums.imageset\" />
-    <Folder Include="Assets.xcassets\Restaurants.imageset\" />
-    <Folder Include="Assets.xcassets\Souvenirs.imageset\" />
-    <Folder Include="Assets.xcassets\Transportation.imageset\" />
-    <Folder Include="Assets.xcassets\Welcome.imageset\" />
-    <Folder Include="Assets.xcassets\Welcome.imageset\" />
-    <Folder Include="Assets.xcassets\Souvenirs.imageset\" />
-    <Folder Include="Assets.xcassets\MealRequestMenu.imageset\" />
-    <Folder Include="Assets.xcassets\Museums.imageset\" />
-    <Folder Include="Assets.xcassets\Restaurants.imageset\" />
-    <Folder Include="Assets.xcassets\Transportation.imageset\" />
-    <Folder Include="Assets.xcassets\Welcome.imageset\" />
-    <Folder Include="Assets.xcassets\Transportation.imageset\" />
-    <Folder Include="Assets.xcassets\Souvenirs.imageset\" />
-    <Folder Include="Assets.xcassets\Restaurants.imageset\" />
-    <Folder Include="Assets.xcassets\Museums.imageset\" />
-    <Folder Include="Assets.xcassets\MealRequestMenu.imageset\" />
-    <Folder Include="Factories\" />
-    <Folder Include="Assets.xcassets\ChargeTheRoom.imageset\" />
-    <Folder Include="Assets.xcassets\CreditCard.imageset\" />
-    <Folder Include="Assets.xcassets\Share.imageset\" />
-    <Folder Include="Assets.xcassets\Beverages.imageset\" />
-    <Folder Include="Assets.xcassets\Dairy.imageset\" />
-    <Folder Include="Assets.xcassets\Eggs.imageset\" />
-    <Folder Include="Assets.xcassets\Fruits.imageset\" />
-    <Folder Include="Assets.xcassets\Pastries.imageset\" />
-    <Folder Include="Assets.xcassets\Savory.imageset\" />
-    <Folder Include="Assets.xcassets\Serials.imageset\" />
-    <Folder Include="Assets.xcassets\Spreads.imageset\" />
-    <Folder Include="Assets.xcassets\Sweets.imageset\" />
-    <Folder Include="Assets.xcassets\ColdCuts.imageset\" />
-    <Folder Include="Assets.xcassets\Close.imageset\" />
-    <Folder Include="Listeners\" />
-    <Folder Include="Assets.xcassets\PoolDeck.imageset\" />
-    <Folder Include="Assets.xcassets\LeftSunbed.imageset\" />
-    <Folder Include="Assets.xcassets\RightSunbed.imageset\" />
-    <Folder Include="Assets.xcassets\TopSunbed.imageset\" />
-    <Folder Include="Assets.xcassets\BottomSunbed.imageset\" />
-    <Folder Include="Assets.xcassets\PoolWater.imageset\" />
-    <Folder Include="Assets.xcassets\Reserved.imageset\" />
-    <Folder Include="Assets.xcassets\Selected.imageset\" />
-    <Folder Include="Assets.xcassets\Select.imageset\" />
-    <Folder Include="Assets.xcassets\Select.imageset\" />
-    <Folder Include="Assets.xcassets\Reserved.imageset\" />
-    <Folder Include="Assets.xcassets\Selected.imageset\" />
-    <Folder Include="Assets.xcassets\ReservedByAccount.imageset\" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup />
