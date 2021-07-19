@@ -43,6 +43,8 @@ namespace Hotel.iOS
 			SetButton(this.HotelShopThreeButton, imageName: "PersonalHygiene");
 
 			this.HotelShopTitleLabel.Layer.CornerRadius = 4;
+			this.HotelShopTitleLabel.ClipsToBounds = true;
+
 			this.HotelShopTitleLabel.Font = UIFont.FromName("Laila SemiBold", 17);
 
 			this.HotelShopProductsTableView.AllowsSelection = false;
@@ -60,11 +62,11 @@ namespace Hotel.iOS
 			button.ImageView.Frame = new CoreGraphics.CGRect(0, 0, 0, 0);			
 			button.TitleEdgeInsets = new UIEdgeInsets(titleMargin, titleMargin + leftImageWidth, titleMargin, titleMargin);
 			
-			var newImageView = new UIImageView(new CoreGraphics.CGRect(button.TitleLabel.Frame.X - leftImageWidth + imageMargin, button.TitleLabel.Frame.Y, leftImageWidth - imageMargin, leftImageHeight - imageMargin));
+			var newImageView = new UIImageView(new CoreGraphics.CGRect(0, button.TitleLabel.Frame.Y, leftImageWidth - imageMargin, leftImageHeight - imageMargin));
             UIImage image = UIImage.FromBundle(imageName).ImageWithRenderingMode(UIImageRenderingMode.AlwaysOriginal);
 
 			newImageView.Image = image;			
-			newImageView.Center = new CoreGraphics.CGPoint(button.TitleLabel.Center.X - leftImageWidth + imageMargin, button.Center.Y);
+			newImageView.Center = new CoreGraphics.CGPoint((0 + leftImageWidth)/2, button.Center.Y);
 			newImageView.ContentMode = UIViewContentMode.ScaleAspectFit;
 
 			button.AddSubview(newImageView);
