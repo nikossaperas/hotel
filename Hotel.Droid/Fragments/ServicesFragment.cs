@@ -172,8 +172,10 @@ namespace Hotel.Droid.Fragments
 		{
 			if (this.serviceClickRegulator.GetAndSet(nameof(ServicesFragment), preventOtherClicks: true))
 				return;
+						
+			ServicesProvider.Cache.Clear(Enums.CacheItem.HotelShopProducts.ToString());
 
-			Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(ServiceNotImplementedActivity));
+			Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(HotelShopActivity));
 			this.StartActivity(breakfastInBedActivityIntent);
 		}
 

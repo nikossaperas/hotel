@@ -72,8 +72,14 @@ namespace Hotel.Droid.Adapters
 						itemHolder.CategoryItemTitleTextViewOne.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.CategoryItemTitleTextViewOne.Context, Resource.Color.colorPrimaryLight)));
 					}
 
-
+					itemHolder.ImageViewOne.SetImageDrawable(null);
 					SetImageOne(itemHolder, modelOneItem.Image, modelOneItem.Id, modelOneItem.IsAvailable);
+				}
+				else
+				{
+					itemHolder.ImageViewOne.Tag = null;
+					itemHolder.CategoryItemTitleTextViewOne.Text = string.Empty;
+					itemHolder.ImageViewOne.SetImageDrawable(null);
 				}
 
 				if (modelTwoItem != null)
@@ -90,7 +96,14 @@ namespace Hotel.Droid.Adapters
 						itemHolder.CategoryItemTitleTextViewTwo.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.CategoryItemTitleTextViewTwo.Context, Resource.Color.colorPrimaryLight)));
 					}
 
+					itemHolder.ImageViewTwo.SetImageDrawable(null);
 					SetImageTwo(itemHolder, modelTwoItem.Image, modelTwoItem.Id, modelTwoItem.IsAvailable);
+				}
+				else
+				{
+					itemHolder.ImageViewTwo.Tag = null;
+					itemHolder.CategoryItemTitleTextViewTwo.Text = string.Empty;
+					itemHolder.ImageViewTwo.SetImageDrawable(null);
 				}
 
 				itemHolder.SetItemClickListener(this.ItemClickListener);

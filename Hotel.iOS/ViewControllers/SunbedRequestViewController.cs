@@ -488,6 +488,24 @@ namespace Hotel.iOS
 
         public override void DisposeSubscriptions()
         {
+            //Dispose all click subscriptions on all cells!
+            for (int s = 0; s < this.SunbedRequestsTableView.NumberOfSections(); s++)
+            {
+                var totalRows = this.SunbedRequestsTableView.NumberOfRowsInSection(s);
+                for (int i = 0; i < totalRows; i++)
+                {
+                    try
+                    {
+                        IDisposableTableCell disposableTableCell = this.SunbedRequestsTableView.CellAt(NSIndexPath.FromRowSection(i, s)) as IDisposableTableCell;
+                        disposableTableCell?.DisposeSubscriptions();
+                    }
+                    catch (Exception ex)
+                    {
+                        Crashes.TrackError(ex);
+                    }
+                }
+            }
+
             this.SubmitSunbedRequestClickRegulator?.Dispose();
             this.SubmitSunbedRequestClickRegulator = null;
 
@@ -518,6 +536,8 @@ namespace Hotel.iOS
             this.FirebaseSunbedRequestsReferenceChildRemovedObserver = null;
 
             this.ServiceRequestDialog?.DismissViewController(false, null);
+
+            base.DisposeSubscriptions();
         }
 
         private void InitFlow()

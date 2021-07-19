@@ -29,6 +29,7 @@ using Api.Helpers.Concurrency;
 using Api.Services.Breakfast;
 using Api.Services.ViewRender;
 using Api.Services.Sunbed;
+using Api.Services.HotelShop;
 
 namespace Api
 {
@@ -40,7 +41,8 @@ namespace Api
 			builder.RegisterType<FileService>().As<IFileService>().SingleInstance();
 			builder.RegisterType<MealMenuCache>().As<IInMemoryCache<MealMenu>>().SingleInstance();
 			builder.RegisterType<BreakfastMenuCache>().As<IInMemoryCache<BreakfastMenu>>().SingleInstance();
-			builder.RegisterType<HotelConfigurationCache>().As<IInMemoryCache<Framework.Models.HotelConfiguration>>().SingleInstance();
+			builder.RegisterType<HotelShopProductsCache>().As<IInMemoryCache<HotelShopProducts>>().SingleInstance();			
+			builder.RegisterType<HotelConfigurationCache>().As<IInMemoryCache<HotelConfiguration>>().SingleInstance();
 			builder.RegisterType<InformationItemsCache>().As<IInMemoryCache<List<InformationItem>>>().SingleInstance();
 			builder.RegisterType<FirebaseAuthService>().As<IFirebaseAuthService>().SingleInstance();
 			builder.RegisterType<KeyGenerator>().As<IKeyGenerator>().SingleInstance();
@@ -79,6 +81,7 @@ namespace Api
 			builder.RegisterType<IdentityService>().As<IIdentityService>().InstancePerLifetimeScope();
 			builder.RegisterType<ViewRenderService>().As<IViewRenderService>().InstancePerLifetimeScope();
 			builder.RegisterType<SunbedService>().As<ISunbedService>().InstancePerLifetimeScope();
+			builder.RegisterType<HotelShopService>().As<IHotelShopService>().InstancePerLifetimeScope();
 		}
 	}
 }

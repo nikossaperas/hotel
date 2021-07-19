@@ -419,4 +419,5 @@
   <string name="WelcomeNotificationText">Welcome to {0}!\nWe will to do our best to make your stay as enjoyable as possible!</string>
   <string name="GoodbyeNotificationText">We honestly hope you enjoyed your stay in {0}.\nThank you very much!</string>
   <string name="SunbedRequest">Sunbed Request</string>
+  <string name="HotelShop">Hotel Shop</string>
 </resources>

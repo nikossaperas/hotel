@@ -11,6 +11,7 @@ namespace Framework.Models
 
 	public class SunbedsConfiguration
 	{
+		public int MaxSunbedReservationsPerDay {get;set;}
 		public List<SunbedConfiguration> Sunbeds{get;set;}
 		public Dictionary<int,string> SunbedRequestTimeIntervals {get;set;}
 	}

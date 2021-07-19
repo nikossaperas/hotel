@@ -118,7 +118,7 @@ namespace Api.Services.PMS
 										EMail = reservationEmail
 									};
 
-									//TODO:Generate the NewReservationId from the KeyGeneratorService, replace the last chars from the reservationId variable and then add dashes to create the final reseravtion code
+									//Generate the NewReservationId from the KeyGeneratorService, replace the last chars from the reservationId variable and then add dashes to create the final reseravtion code
 									//newReservation.ReservationCode = 
 
 									reservationRequests.Add(newReservation);

@@ -129,17 +129,13 @@ namespace Hotel.Droid.Activities
 			this.BreakfastSubmitButton.Click += BreakfastSubmitButton_Click;
 
 			this.BasketSubscription?.Dispose();
-			this.BasketSubscription = ServicesProvider.BreakfastRequestBasket.GetObservable().
-			 SubscribeOn(TaskPoolScheduler.Default)
-			.ObserveOn(SynchronizationContext.Current)
-			.Subscribe(onNext:
-				 (obj) =>
+			this.BasketSubscription = ServicesProvider.BreakfastRequestBasket.Notifications.Subscribe(onNext: (obj) =>
+			{
+				MainThread.BeginInvokeOnMainThread(() =>
 				 {
-					 MainThread.BeginInvokeOnMainThread(() =>
-					 {
-						 UpdateBasketView();
-					 });
+					 UpdateBasketView();
 				 });
+			});
 
 			//Create Breakfast Menu Firebase Listener
 			if (this.FirebaseBreakfastVersionChildEventListener != null)
@@ -295,10 +291,10 @@ namespace Hotel.Droid.Activities
 						string hotelConfigurationJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
 						if (string.IsNullOrEmpty(hotelConfigurationJsonString))
 						{
-							HttpResponseMessage isRealTimeResultResponse = await httpClient.GetAsync(Urls.GetHotelConfiguration());
-							if (isRealTimeResultResponse.IsSuccessStatusCode)
+							HttpResponseMessage hotelConfigurationResultResponse = await httpClient.GetAsync(Urls.GetHotelConfiguration());
+							if (hotelConfigurationResultResponse.IsSuccessStatusCode)
 							{
-								hotelConfigurationJsonString = await isRealTimeResultResponse.Content.ReadAsStringAsync();
+								hotelConfigurationJsonString = await hotelConfigurationResultResponse.Content.ReadAsStringAsync();
 								ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(), hotelConfigurationJsonString, TimeSpan.MaxValue);
 							}
 						}

@@ -250,11 +250,7 @@ namespace Hotel.iOS
             }
             else if (typeof(T) == typeof(SunbedRequest))
             {
-                var basicServiceRequests = BasicServiceRequestModelsFactory.FromFirebaseObjects(snapShot);
-
-                List<SunbedRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new SunbedRequest(r)).ToList();
-
-                serviceRequestModels.AddRange(typedBasicServiceRequests);
+                serviceRequestModels.AddRange(SunbedRequestModelsFactory.FromFirebaseObjects(snapShot));
             }
             else if (typeof(T) == typeof(HotelShopRequest))
             {

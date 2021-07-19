@@ -1,6 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using Hotel.Droid.Interfaces;
-using Microsoft.AppCenter.Analytics;
 using Microsoft.AppCenter.Crashes;
 using MonkeyCache.FileStore;
 using Xamarin.Essentials;
@@ -41,6 +42,31 @@ namespace Hotel.Droid.Services
 			{
 				Crashes.TrackError(ex);
 			}
+		}
+
+		public void Clear(string key)
+		{
+			try
+			{
+				IEnumerable<string> keys = GetAllKeys();
+
+				if (keys.Contains(key))
+					Barrel.Current.Empty(key);				
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+			}
+		}
+
+		private IEnumerable<string> GetAllKeys()
+		{
+			var keys = new List<string>();
+			keys.AddRange(Barrel.Current.GetKeys(MonkeyCache.CacheState.Active));
+			keys.AddRange(Barrel.Current.GetKeys(MonkeyCache.CacheState.Expired));
+			keys.AddRange(Barrel.Current.GetKeys(MonkeyCache.CacheState.None));
+
+			return keys.Distinct();
 		}
 	}
 }

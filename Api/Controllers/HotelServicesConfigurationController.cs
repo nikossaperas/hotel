@@ -43,35 +43,15 @@ namespace Api.Controllers
 			}
 		}
 
-		[Route("GetConfiguration")]
-		[HttpGet]
+		//TODO: Remove the method above and use the one below after removing V2
+		[HttpGet,Route("GetConfiguration")]
+		[HttpGet, Route("GetConfigurationV2")]
 		[RequireHttps]
-		[Authorize(Enums.Role.MobileClient)]
 		public async Task<IActionResult> GetConfiguration()
 		{
 			try
 			{
-				HotelConfiguration result = await this.HotelServicesConfigurationService.GetConfiguration();
-				return Ok(result);
-			}
-			catch (UnauthorizedAccessException)
-			{
-				return StatusCode(StatusCodes.Status401Unauthorized);
-			}
-			catch (Exception)
-			{
-				return StatusCode(StatusCodes.Status500InternalServerError);
-			}
-		}
-
-		//TODO: Remove the method above and use the one below after removing V2
-		[HttpGet, Route("GetConfigurationV2")]
-		[RequireHttps]
-		public async Task<IActionResult> GetConfigurationV2()
-		{
-			try
-			{
-				HotelConfiguration hotelconfiguration = await this.HotelServicesConfigurationService.GetConfigurationV2();				
+				HotelConfiguration hotelconfiguration = await this.HotelServicesConfigurationService.GetConfiguration();				
 				return Ok(hotelconfiguration);
 			}
 			catch (Exception)

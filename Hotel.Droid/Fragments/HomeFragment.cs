@@ -86,6 +86,10 @@ namespace Hotel.Droid.Fragments
 						   UIHelper.GetDarkTransparentColor(),  UIHelper.GetDarkTransparentColor()
 				});
 
+			this.goToRoomTypeOneButton.Selected = false;
+			this.goToRoomTypeTwoButton.Selected = false;
+			this.goToRoomTypeThreeButton.Selected = false;
+
 			BindSubscriptions();
 		}
 
@@ -100,13 +104,17 @@ namespace Hotel.Droid.Fragments
 			this.goToRoomTypeTwoButton.Click += GoToRoomTypeTwoButton_Click;
 			this.goToRoomTypeThreeButton.Click += GoToRoomTypeThreeButton_Click;
 		}
-
-		private void GoToRoomTypeThreeButton_Click(object sender, EventArgs e)
+		
+		private void GoToRoomTypeOneButton_Click(object sender, EventArgs e)
 		{
 			if (this.HomeClickRegulator.GetAndSet(nameof(HomeFragment), true))
 				return;
 
-			Intent fullMapActivityIntent = new Intent(Application.Context, typeof(HeliosActivity));
+			this.goToRoomTypeOneButton.Selected = true;
+			this.goToRoomTypeTwoButton.Selected = false;
+			this.goToRoomTypeThreeButton.Selected = false;
+
+			Intent fullMapActivityIntent = new Intent(Application.Context, typeof(FaethonActivity));
 			this.Activity.StartActivity(fullMapActivityIntent);
 		}
 
@@ -115,16 +123,24 @@ namespace Hotel.Droid.Fragments
 			if (this.HomeClickRegulator.GetAndSet(nameof(HomeFragment), true))
 				return;
 
+			this.goToRoomTypeOneButton.Selected = false;
+			this.goToRoomTypeTwoButton.Selected = true;
+			this.goToRoomTypeThreeButton.Selected = false;
+
 			Intent fullMapActivityIntent = new Intent(Application.Context, typeof(AnthosActivity));
 			this.Activity.StartActivity(fullMapActivityIntent);
 		}
 
-		private void GoToRoomTypeOneButton_Click(object sender, EventArgs e)
+		private void GoToRoomTypeThreeButton_Click(object sender, EventArgs e)
 		{
 			if (this.HomeClickRegulator.GetAndSet(nameof(HomeFragment), true))
 				return;
 
-			Intent fullMapActivityIntent = new Intent(Application.Context, typeof(FaethonActivity));
+			this.goToRoomTypeOneButton.Selected = false;
+			this.goToRoomTypeTwoButton.Selected = false;
+			this.goToRoomTypeThreeButton.Selected = true;
+
+			Intent fullMapActivityIntent = new Intent(Application.Context, typeof(HeliosActivity));
 			this.Activity.StartActivity(fullMapActivityIntent);
 		}
 
