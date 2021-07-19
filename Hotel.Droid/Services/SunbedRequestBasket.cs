@@ -9,6 +9,7 @@ using System.Reactive.Subjects;
 using System.Threading;
 using Framework.Common;
 using Hotel.Droid.Helpers;
+using Newtonsoft.Json;
 
 namespace Hotel.Droid.Services
 {
@@ -18,6 +19,8 @@ namespace Hotel.Droid.Services
 		private bool TomorowSelected {get; set; }
 		private Subject<SunbedRequest> NotificationsSubject { get; set; }
 		public IObservable<SunbedRequest> Notifications { get; }
+		private SunbedsConfiguration SunbedsConfiguration {get;set; }
+		
 		public SunbedRequestBasket()
 		{
 			this.Basket = new List<SunbedRequest>();
@@ -27,6 +30,14 @@ namespace Hotel.Droid.Services
 				.SubscribeOn(TaskPoolScheduler.Default)
 				.ObserveOn(SynchronizationContext.Current)
 				.AsObservable();
+
+		    string hotelConfigurationModelJson = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
+
+			if (string.IsNullOrEmpty(hotelConfigurationModelJson))
+				return;
+
+			HotelConfiguration hotelConfiguration = JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationModelJson);
+			this.SunbedsConfiguration = hotelConfiguration.SunbedsConfiguration;
 		}
 
 		public void AddSunbedRequest(SunbedRequest sunbedRequest)
@@ -49,7 +60,7 @@ namespace Hotel.Droid.Services
 
 		public bool SunbedsResrvationsLimitReached()
 		{
-			return this.Basket.Count == Constants.MaxSunbedReservationsPerDay;
+			return this.Basket.Count == this.SunbedsConfiguration.MaxSunbedReservationsPerDay;
 		}
 
 		public List<SunbedRequest> GetSunbedRequests()

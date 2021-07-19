@@ -270,9 +270,8 @@ namespace Hotel.iOS
             this.HotelShopTwoButton.TouchUpInside += HotelShopTwoButton_TouchUpInside;
             this.HotelShopThreeButton.TouchUpInside += HotelShopThreeButton_TouchUpInside;
 
-			this.HotelShopBasketSubscription?.Dispose();
-			//TODO:BUG! Replace SunbedRequestBasket from the line below!
-			this.HotelShopBasketSubscription = ServicesProvider.SunbedRequestBasket.Notifications.Subscribe(onNext: (obj) =>
+			this.HotelShopBasketSubscription?.Dispose();			 
+			this.HotelShopBasketSubscription = ServicesProvider.HotelShopBasket.Notifications.Subscribe(onNext: (obj) =>
 			{
 				if (this.HotelShopConfiguration == null)
 					return;

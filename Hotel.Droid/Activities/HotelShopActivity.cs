@@ -102,8 +102,7 @@ namespace Hotel.Droid.Activities
 			this.CategoryButtonThree.Click += CategoryButtonThree_Click;
 
 			this.HotelShopBasketSubscription?.Dispose();
-			//TODO:BUG! Replace SunbedRequestBasket from the line below!
-			this.HotelShopBasketSubscription = ServicesProvider.SunbedRequestBasket.Notifications.Subscribe(onNext: (obj) =>
+			this.HotelShopBasketSubscription = ServicesProvider.HotelShopBasket.Notifications.Subscribe(onNext: (obj) =>
 			{
 				if (this.HotelShopConfiguration == null)
 					return;
@@ -237,8 +236,6 @@ namespace Hotel.Droid.Activities
 
 		private void ShowCategoryProducts()
 		{
-			//TODO: Check that the activity is still visible!!! - if not return!
-
 			this.ProductsRecycler.Visibility = ViewStates.Visible;
 			this.ProductsProgressBar.Visibility = ViewStates.Gone;
 
@@ -289,7 +286,7 @@ namespace Hotel.Droid.Activities
 				this.HotelShopConfiguration = (JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationJsonString)).HotelShopConfiguration.Clone();
 			}
 
-			this.HotelShopBasketConstraintLayout.Visibility = this.HotelShopConfiguration.HotelShopEnabled?ViewStates.Visible:ViewStates.Gone;
+			this.HotelShopBasketConstraintLayout.Visibility = this.HotelShopConfiguration.HotelShopEnabled ? ViewStates.Visible : ViewStates.Gone;
 
 			var hotelShopProductCategoriesJson = ServicesProvider.Cache.Get(Enums.CacheItem.HotelShopProducts.ToString());
 			if (string.IsNullOrEmpty(hotelShopProductCategoriesJson))
@@ -328,7 +325,11 @@ namespace Hotel.Droid.Activities
 
 					MainThread.BeginInvokeOnMainThread(() =>
 					{
+						if (!UIHelper.IsActivityVisible(this))
+							return;
+
 						ShowCategoryProducts();
+
 					});
 				});
 			}
