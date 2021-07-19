@@ -43,7 +43,6 @@ namespace Hotel.iOS
 			SetButton(this.HotelShopThreeButton, imageName: "PersonalHygiene");
 
 			this.HotelShopTitleLabel.Layer.CornerRadius = 4;
-
 			this.HotelShopTitleLabel.Font = UIFont.FromName("Laila SemiBold", 17);
 
 			this.HotelShopProductsTableView.AllowsSelection = false;
@@ -58,9 +57,9 @@ namespace Hotel.iOS
 			var imageMargin = 6;
 			var titleMargin = 0;
 
-			button.ImageView.Frame = new CoreGraphics.CGRect(0, 0, 0, 0);
+			button.ImageView.Frame = new CoreGraphics.CGRect(0, 0, 0, 0);			
 			button.TitleEdgeInsets = new UIEdgeInsets(titleMargin, titleMargin + leftImageWidth, titleMargin, titleMargin);
-
+			
 			var newImageView = new UIImageView(new CoreGraphics.CGRect(button.TitleLabel.Frame.X - leftImageWidth + imageMargin, button.TitleLabel.Frame.Y, leftImageWidth - imageMargin, leftImageHeight - imageMargin));
             UIImage image = UIImage.FromBundle(imageName).ImageWithRenderingMode(UIImageRenderingMode.AlwaysOriginal);
 
@@ -248,6 +247,9 @@ namespace Hotel.iOS
 
 					MainThread.BeginInvokeOnMainThread(() =>
 					{
+						if (!UIHelpers.IsViewControllerVisible(this))
+							return;
+
 						ShowCategoryProducts();
 					});
 				});
@@ -326,9 +328,6 @@ namespace Hotel.iOS
 
 		private void ShowCategoryProducts()
         {
-			if (!UIHelpers.IsViewControllerVisible(this))
-				return;
-
 			this.HotelShopProductsTableView.Hidden = false;
 			this.HotelShopLoadingActivityIndicator.Hidden = true;
 			this.HotelShopLoadingActivityIndicator.StopAnimating();
