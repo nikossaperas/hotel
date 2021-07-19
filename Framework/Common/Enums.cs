@@ -203,7 +203,8 @@ namespace Framework.Common
 			BreakfastMenu,
 			Events,
 			InformationItems,
-			HotelConfiguration
+			HotelConfiguration,
+			HotelShopProducts
 		}
 
 		public enum SunbedRequestTimeInterval

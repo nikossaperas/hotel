@@ -73,6 +73,7 @@ namespace Hotel.Droid.Activities
 		private ImageView SunbedImageViewH { get; set; }
 		private ImageView SunbedImageViewI { get; set; }
 		private ImageView SunbedImageViewJ { get; set; }
+		private HotelConfiguration HotelConfiguration { get; set; }
 
 
 		protected override void OnCreate(Bundle savedInstanceState)
@@ -201,7 +202,10 @@ namespace Hotel.Droid.Activities
 			{
 				if (obj == null)
 				{
-					this.MessageSnackBar = UIHelper.GetSnackBar(this.ParentView, $"Maximum daily sunbed reservations is {Constants.MaxSunbedReservationsPerDay}.", Snackbar.LengthShort);
+					if (this.HotelConfiguration == null)
+						return;
+
+					this.MessageSnackBar = UIHelper.GetSnackBar(this.ParentView, $"Maximum daily sunbed reservations is {this.HotelConfiguration.SunbedsConfiguration.MaxSunbedReservationsPerDay}.", Snackbar.LengthShort);
 					this.MessageSnackBar.Show();
 				}
 			});
@@ -402,13 +406,11 @@ namespace Hotel.Droid.Activities
 				this.FirebaseSunbedRequestsQuery = null;
 			}
 
-			//TODO: Write this in a better manner!
 			if (this.FirebaseSunbedRequestsChildEventListener != null)
-			{
-				this.FirebaseSunbedRequestsListenerQuery.RemoveEventListener(this.FirebaseSunbedRequestsChildEventListener);
-				this.FirebaseSunbedRequestsChildEventListener = null;
-				this.FirebaseSunbedRequestsListenerQuery = null;
-			}
+				this.FirebaseSunbedRequestsListenerQuery?.RemoveEventListener(this.FirebaseSunbedRequestsChildEventListener);
+
+			this.FirebaseSunbedRequestsChildEventListener = null;
+			this.FirebaseSunbedRequestsListenerQuery = null;
 
 			this.SunbedRequestsSubscription?.Dispose();
 
@@ -463,9 +465,9 @@ namespace Hotel.Droid.Activities
 
 			List<SunbedRequest> updateExistingSundebRequests;
 			if (this.TodayTimeButton.Selected)
-			  updateExistingSundebRequests = this.ExistingSunbedRequests.Where(request => request.Day == DroidUtils.GetTodayUnixTimeMilliseconds().ToString()).Select(r => r.Clone()).ToList();
+				updateExistingSundebRequests = this.ExistingSunbedRequests.Where(request => request.Day == DroidUtils.GetTodayUnixTimeMilliseconds().ToString()).Select(r => r.Clone()).ToList();
 			else
-              updateExistingSundebRequests = this.ExistingSunbedRequests.Where(request => request.Day == DroidUtils.GetTomorrowUnixTimeMilliseconds().ToString()).Select(r => r.Clone()).ToList();
+				updateExistingSundebRequests = this.ExistingSunbedRequests.Where(request => request.Day == DroidUtils.GetTomorrowUnixTimeMilliseconds().ToString()).Select(r => r.Clone()).ToList();
 
 			(this.SunbedRequestsRecycler.GetAdapter() as SunbedRequestsAdapter)?.SetModel(updateExistingSundebRequests);
 			ColorizeSunbedNumbers(this.ExistingSunbedRequests);
@@ -484,9 +486,9 @@ namespace Hotel.Droid.Activities
 
 			List<SunbedRequest> updateExistingSundebRequests;
 			if (this.TodayTimeButton.Selected)
-			  updateExistingSundebRequests = this.ExistingSunbedRequests.Where(request => request.Day == DroidUtils.GetTodayUnixTimeMilliseconds().ToString()).Select(r => r.Clone()).ToList();
+				updateExistingSundebRequests = this.ExistingSunbedRequests.Where(request => request.Day == DroidUtils.GetTodayUnixTimeMilliseconds().ToString()).Select(r => r.Clone()).ToList();
 			else
-              updateExistingSundebRequests = this.ExistingSunbedRequests.Where(request => request.Day == DroidUtils.GetTomorrowUnixTimeMilliseconds().ToString()).Select(r => r.Clone()).ToList();
+				updateExistingSundebRequests = this.ExistingSunbedRequests.Where(request => request.Day == DroidUtils.GetTomorrowUnixTimeMilliseconds().ToString()).Select(r => r.Clone()).ToList();
 
 			(this.SunbedRequestsRecycler.GetAdapter() as SunbedRequestsAdapter)?.SetModel(updateExistingSundebRequests);
 			ColorizeSunbedNumbers(this.ExistingSunbedRequests);
@@ -500,35 +502,32 @@ namespace Hotel.Droid.Activities
 				return;
 
 			this.ExistingSunbedRequests.Remove(itemtoRemove);
-			
+
 			List<SunbedRequest> updateExistingSundebRequests;
 			if (this.TodayTimeButton.Selected)
-			  updateExistingSundebRequests = this.ExistingSunbedRequests.Where(request => request.Day == DroidUtils.GetTodayUnixTimeMilliseconds().ToString()).Select(r => r.Clone()).ToList();
+				updateExistingSundebRequests = this.ExistingSunbedRequests.Where(request => request.Day == DroidUtils.GetTodayUnixTimeMilliseconds().ToString()).Select(r => r.Clone()).ToList();
 			else
-              updateExistingSundebRequests = this.ExistingSunbedRequests.Where(request => request.Day == DroidUtils.GetTomorrowUnixTimeMilliseconds().ToString()).Select(r => r.Clone()).ToList();
-			
+				updateExistingSundebRequests = this.ExistingSunbedRequests.Where(request => request.Day == DroidUtils.GetTomorrowUnixTimeMilliseconds().ToString()).Select(r => r.Clone()).ToList();
+
 			(this.SunbedRequestsRecycler.GetAdapter() as SunbedRequestsAdapter)?.SetModel(updateExistingSundebRequests);
 			ColorizeSunbedNumbers(this.ExistingSunbedRequests);
 			this.SunbedRequestsRecycler.GetAdapter()?.NotifyDataSetChanged();
 		}
 
 		private void CreateSunbedRequestsListener()
-		{
-			//TODO: Write this in a better manner! - do not check if the query is null, use ? instead
-			if (this.FirebaseSunbedRequestsChildEventListener == null && this.FirebaseSunbedRequestsListenerQuery == null)
+		{			
+			if (this.FirebaseSunbedRequestsChildEventListener != null)
+			  this.FirebaseSunbedRequestsListenerQuery?.RemoveEventListener(this.FirebaseSunbedRequestsChildEventListener);
+						
+			if (this.FirebaseSunbedRequestsListenerQuery == null)
 			{
-				this.FirebaseSunbedRequestsListenerQuery?.RemoveEventListener(this.FirebaseSunbedRequestsChildEventListener);
-
-				if (this.FirebaseSunbedRequestsListenerQuery == null)
-				{
-					string todayUnixTime = DroidUtils.GetTodayUnixTimeMilliseconds().ToString();
-					string tommorrowUnixTime = DroidUtils.GetTomorrowUnixTimeMilliseconds().ToString();
-					this.FirebaseSunbedRequestsListenerQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.HotelServices.Sunbed)).OrderByChild("Day").StartAt(todayUnixTime).EndAt(tommorrowUnixTime);
-				}
-
-				this.FirebaseSunbedRequestsChildEventListener = new FirebaseSumbedRequestsChildEventListener(this);
-				this.FirebaseSunbedRequestsListenerQuery.AddChildEventListener(this.FirebaseSunbedRequestsChildEventListener);
+				string todayUnixTime = DroidUtils.GetTodayUnixTimeMilliseconds().ToString();
+				string tommorrowUnixTime = DroidUtils.GetTomorrowUnixTimeMilliseconds().ToString();
+				this.FirebaseSunbedRequestsListenerQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.HotelServices.Sunbed)).OrderByChild("Day").StartAt(todayUnixTime).EndAt(tommorrowUnixTime);
 			}
+
+			this.FirebaseSunbedRequestsChildEventListener = new FirebaseSumbedRequestsChildEventListener(this);
+			this.FirebaseSunbedRequestsListenerQuery.AddChildEventListener(this.FirebaseSunbedRequestsChildEventListener);
 		}
 
 		private void DisplaySunbedRequests()
@@ -555,18 +554,23 @@ namespace Hotel.Droid.Activities
 
 		private void ColorizeSunbedNumbers(List<SunbedRequest> existingSundebRequests)
 		{
-			string hotelConfigurationModelJson = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
-			if (string.IsNullOrEmpty(hotelConfigurationModelJson))
-				return;
+			if (this.HotelConfiguration == null)
+			{
+				string hotelConfigurationModelJson = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
+				if (string.IsNullOrEmpty(hotelConfigurationModelJson))
+					return;
 
-			HotelConfiguration hotelConfiguration = JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationModelJson);
+				this.HotelConfiguration = JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationModelJson);
+				if (this.HotelConfiguration == null)
+					return;
+			}
 
 			List<View> allSunbedTextViews = UIHelper.GetAllChildren(this.SunbedsContraintLayout);
-			for (int sunbedIndex = 0; sunbedIndex < hotelConfiguration.SunbedsConfiguration.Sunbeds.Count; sunbedIndex++)
+			for (int sunbedIndex = 0; sunbedIndex < this.HotelConfiguration.SunbedsConfiguration.Sunbeds.Count; sunbedIndex++)
 			{
 				string sunbedNumber = Utils.GetSunbedNumber(sunbedIndex);
 				TextView sunbedTextView = allSunbedTextViews.FirstOrDefault(stv => stv.Tag != null && stv.Tag.ToString() == sunbedNumber) as TextView;
-				SunbedConfiguration sunbedConfiguration = hotelConfiguration.SunbedsConfiguration.Sunbeds.FirstOrDefault(s => s.Number == sunbedNumber);
+				SunbedConfiguration sunbedConfiguration = this.HotelConfiguration.SunbedsConfiguration.Sunbeds.FirstOrDefault(s => s.Number == sunbedNumber);
 				if (sunbedTextView != null && sunbedConfiguration != null)
 				{
 					//Non Reservable
@@ -577,12 +581,12 @@ namespace Hotel.Droid.Activities
 					else
 					{
 						//Reservable but reservations exists for this sunded 
-						long day = TodayTimeButton.Selected?DroidUtils.GetTodayUnixTimeMilliseconds():DroidUtils.GetTomorrowUnixTimeMilliseconds();						
+						long day = TodayTimeButton.Selected ? DroidUtils.GetTodayUnixTimeMilliseconds() : DroidUtils.GetTomorrowUnixTimeMilliseconds();
 						IEnumerable<SunbedRequest> existingSunbedRequestsForSunded = existingSundebRequests.Where(sr => sr.SunbedNumber == sunbedNumber && sr.Day == day.ToString());
 						if (existingSunbedRequestsForSunded.Any())
 						{
 							//No TimeIntervals available
-							int timeIntervalsCount = hotelConfiguration.SunbedsConfiguration.SunbedRequestTimeIntervals.Count;
+							int timeIntervalsCount = HotelConfiguration.SunbedsConfiguration.SunbedRequestTimeIntervals.Count;
 							if (existingSunbedRequestsForSunded.Count() == timeIntervalsCount)
 							{
 								sunbedTextView.SetTextColor(new Color(ContextCompat.GetColor(this, Resource.Color.colorRed)));
