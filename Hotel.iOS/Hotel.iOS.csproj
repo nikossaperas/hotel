@@ -1153,14 +1153,30 @@
     <ImageAsset Include="Assets.xcassets\ReservedByAccount.imageset\reservedbyaccount%403x.jpg">
       <Visible>false</Visible>
     </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\GiftsSouvenirs.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\GiftsSouvenirs.imageset\GiftsSouvenirs.pdf" />
-    <ImageAsset Include="Assets.xcassets\PersonalHygiene.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\PersonalHygiene.imageset\PersonalHygiene.pdf" />
-    <ImageAsset Include="Assets.xcassets\CigarettesCigars.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\CigarettesCigars.imageset\CigarettesCigars.pdf" />
-    <ImageAsset Include="Assets.xcassets\PharmaceuticalProducts.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\PharmaceuticalProducts.imageset\PharmaceuticalProducts.pdf" />
+    <ImageAsset Include="Assets.xcassets\GiftsSouvenirs.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\GiftsSouvenirs.imageset\GiftsSouvenirs.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\PersonalHygiene.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\PersonalHygiene.imageset\PersonalHygiene.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\CigarettesCigars.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\CigarettesCigars.imageset\CigarettesCigars.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\PharmaceuticalProducts.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\PharmaceuticalProducts.imageset\PharmaceuticalProducts.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
