@@ -220,9 +220,8 @@ namespace Hotel.iOS
 
         public override void ReceivedRemoteNotification(UIApplication application, NSDictionary userInfo)
         {
-            //Raised when notification comes and the app is open
-            //TODO: Remove this!
-            Analytics.TrackEvent("Notification came and the app was open");
+            //Raised when notification comes and the app is open            
+            //Analytics.TrackEvent("Notification came and the app was open");
             ProcessNotification(userInfo, false);
         }
 

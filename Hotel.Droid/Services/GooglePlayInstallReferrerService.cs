@@ -50,8 +50,7 @@ namespace Hotel.Droid.Services
 				ReferrerDetails response = ReferrerClient?.InstallReferrer;
 				string referrerUrl = response?.InstallReferrer;
 
-				//TODO:remove this!
-				Analytics.TrackEvent("VerifyReservationFromInstallReferrerParameter GetReferrerAndApply...Referrer Url:" + referrerUrl);
+				//Analytics.TrackEvent("VerifyReservationFromInstallReferrerParameter GetReferrerAndApply...Referrer Url:" + referrerUrl);
 
 				return referrerUrl;
 			}

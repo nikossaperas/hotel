@@ -131,6 +131,24 @@ namespace Api.Controllers
 			}
 		}
 
+		[Route("HotelShopProductImages/{imageName}/{width}/{height}")]
+		[HttpGet]
+		//[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
+		public IActionResult GetHotelShopProductImage(string imageName,int width,int height)
+		{
+			try
+			{
+				string contentRootPath = WebHostEnvironment.ContentRootPath;
+				string imagePath = Path.Combine(contentRootPath, "Images", "HotelShop", imageName);
+				byte[] result = this.ImageService.GetImage(imagePath + ".jpg",width,height);
+				return File(result, "image/jpeg");
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+
 		[Route("InfoItemsImages/{imageName}")]
 		[HttpGet]
 		//[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]

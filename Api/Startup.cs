@@ -162,6 +162,10 @@ namespace Api
 					IBreakfastService breakfastMenuService = this.AutofacContainer.Resolve<IBreakfastService>();
 					await breakfastMenuService.Start();
 
+					//Initialize HoteShop Service
+					IHotelShopService hotelShopService = this.AutofacContainer.Resolve<IHotelShopService>();
+					await hotelShopService.Start();
+
 					//Initialize Identity Service
 					IIdentityService identityService = this.AutofacContainer.Resolve<IIdentityService>();
 					await identityService.Init();

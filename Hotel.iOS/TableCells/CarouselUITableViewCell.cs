@@ -199,7 +199,7 @@ namespace Hotel.iOS
 
             public override void PerformAction(UICollectionView collectionView, Selector action, NSIndexPath indexPath, NSObject sender)
             {
-                //TODO: Open GalleryViewController!
+                //Open GalleryViewController!
                 var selectedIndex = indexPath.Item;
             }
 

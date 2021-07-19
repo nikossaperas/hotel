@@ -71,6 +71,11 @@ namespace Hotel.iOS.Helpers
             return 88;
         }
 
+        public static int GetHotelShopProductImageHeight()
+        {
+            return 132;
+        }
+
         public static float GetScreenWidth()
         {
             var appDelegate = UIApplication.SharedApplication.Delegate as AppDelegate;
