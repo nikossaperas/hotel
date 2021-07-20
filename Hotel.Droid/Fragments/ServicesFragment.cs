@@ -126,7 +126,7 @@ namespace Hotel.Droid.Fragments
 			if (this.serviceClickRegulator.GetAndSet(nameof(ServicesFragment), preventOtherClicks: true))
 				return;
 
-			Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(ServiceNotImplementedActivity));
+			Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(WineRequestActivity));
 			this.StartActivity(breakfastInBedActivityIntent);
 		}
 

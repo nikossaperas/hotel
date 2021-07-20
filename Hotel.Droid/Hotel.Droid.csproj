@@ -114,6 +114,7 @@
     <Compile Include="Activities\TransferInProgressDriverActivity.cs" />
     <Compile Include="Activities\TransferRequestsMonitorActivity.cs" />
     <Compile Include="Activities\WeatherNotificationActivity.cs" />
+    <Compile Include="Activities\WineRequestActivity.cs" />
     <Compile Include="Adapters\AmenitiesAdapter.cs" />
     <Compile Include="Adapters\BasicServiceRequestsMonitorItemsAdapter.cs" />
     <Compile Include="Adapters\BreakfastRequestBasketAdapter.cs" />
@@ -1474,6 +1475,15 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\drawable\add_to_hotel_shop_basket.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\drawable\Barman.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\activity_wine_request.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\drawable\speech_bubble_answer.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
