@@ -32,6 +32,7 @@
 			MealRequestViewController,
 			SunbedRequestViewController,
 			HotelShopViewController,
+			WineRequestViewController,
 			MealRequestItemViewController,
 			MealRequestBasketViewController,
 			CustomAlertViewController,

@@ -469,6 +469,10 @@
     <Compile Include="TableCells\HotelShopProductsTableViewCell.designer.cs">
       <DependentUpon>HotelShopProductsTableViewCell.cs</DependentUpon>
     </Compile>
+    <Compile Include="ViewControllers\WineRequestViewController.cs" />
+    <Compile Include="ViewControllers\WineRequestViewController.designer.cs">
+      <DependentUpon>WineRequestViewController.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">
@@ -1179,6 +1183,10 @@
     <ImageAsset Include="Assets.xcassets\PharmaceuticalProducts.imageset\PharmaceuticalProducts.pdf">
       <Visible>false</Visible>
     </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Barman.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\Barman.imageset\Barman.jpg" />
+    <ImageAsset Include="Assets.xcassets\Barman.imageset\Barman%402x.jpg" />
+    <ImageAsset Include="Assets.xcassets\Barman.imageset\Barman%403x.jpg" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -1325,6 +1333,7 @@
     <Folder Include="Assets.xcassets\TransferRequest.imageset\" />
     <Folder Include="Assets.xcassets\Transportation.imageset\" />
     <Folder Include="Assets.xcassets\Welcome.imageset\" />
+    <Folder Include="Assets.xcassets\Barman.imageset\" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup />
