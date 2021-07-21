@@ -1183,10 +1183,18 @@
     <ImageAsset Include="Assets.xcassets\PharmaceuticalProducts.imageset\PharmaceuticalProducts.pdf">
       <Visible>false</Visible>
     </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Barman.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Barman.imageset\Barman.jpg" />
-    <ImageAsset Include="Assets.xcassets\Barman.imageset\Barman%402x.jpg" />
-    <ImageAsset Include="Assets.xcassets\Barman.imageset\Barman%403x.jpg" />
+    <ImageAsset Include="Assets.xcassets\Barman.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Barman.imageset\Barman.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Barman.imageset\Barman%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Barman.imageset\Barman%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
