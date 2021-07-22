@@ -24,7 +24,8 @@ function LogoImageFixOnSafari()
             $("#center_logo_image").remove();
 			
 			var myclone = $("#center_logo_template_image").clone();
-		    myclone.attr('style',"width:70px!important height:70px!important");
+			//TODO: Change the width-height below and the position to absolute
+		    myclone.attr('style',"width:0px!important; height:0px!important");
 		    myclone.attr('id',"center_logo_image");		
 			
 			myclone.appendTo($parent);
