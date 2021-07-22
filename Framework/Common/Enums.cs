@@ -204,7 +204,7 @@ namespace Framework.Common
 			Events,
 			InformationItems,
 			HotelConfiguration,
-			HotelShopProducts
+			HotelShopProducts			
 		}
 
 		public enum SunbedRequestTimeInterval

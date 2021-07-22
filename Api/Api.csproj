@@ -56,6 +56,7 @@
     <None Remove="Images\ServiceIcons\ic_menu_wine.svg" />
     <None Remove="ViewsAssets\Scripts\common.js" />
     <None Remove="ViewsAssets\Scripts\firebase.setup.js" />
+    <None Remove="ViewsAssets\Scripts\home.js" />
     <None Remove="ViewsAssets\Scripts\jquery-ui.js" />
     <None Remove="ViewsAssets\Scripts\js.cookie.min.js" />
     <None Remove="ViewsAssets\Scripts\login.js" />

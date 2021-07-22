@@ -64,4 +64,21 @@ namespace Framework.Models
 			return barProductCategoryClone;
 		}
 	}
+
+	public class BarBasketProduct : BarProduct
+	{
+		public BarBasketProduct(BarProduct barProduct)
+		{
+			this.Id = barProduct.Id;
+			this.Title = barProduct.Title;
+			this.Price = barProduct.Price;
+			this.Image = barProduct.Image;
+			this.CategoryId = barProduct.CategoryId;
+			this.IsAvailable = barProduct.IsAvailable;
+
+			this.Quantity = 1;
+		}
+
+		public int Quantity { get; set; }
+	}
 }

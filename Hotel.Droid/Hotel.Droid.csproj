@@ -167,6 +167,7 @@
     <Compile Include="Interfaces\IHotelAdapter.cs" />
     <Compile Include="Interfaces\IHotelShopBasket.cs" />
     <Compile Include="Interfaces\ISunbedRequestBasket.cs" />
+    <Compile Include="Interfaces\IWineRequestBasket.cs" />
     <Compile Include="Listeners\BreakfastMenuVersionListener.cs" />
     <Compile Include="Listeners\BreakfastRequestMonitorItemClickListener.cs" />
     <Compile Include="Listeners\BreakfastRequestMonitorMenuItemClickListener.cs" />
@@ -234,6 +235,7 @@
     <Compile Include="Resources\Resource.designer.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Services\SunbedRequestBasket.cs" />
+    <Compile Include="Services\WineRequestBasket.cs" />
     <Compile Include="ViewHolders\AmenitiesViewHolder.cs" />
     <Compile Include="ViewHolders\BasicServiceRequestsMonitorItemViewHolder.cs" />
     <Compile Include="ViewHolders\BreakfastRequestBasketOrderItemViewHolder.cs" />

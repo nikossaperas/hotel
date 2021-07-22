@@ -11,12 +11,12 @@ using System.Threading.Tasks;
 namespace Api.Controllers
 {	
 	[Route("[controller]")]
-	public class HotelServicesConfigurationController : ControllerBase
+	public class HotelConfigurationController : ControllerBase
 	{
 		private IHotelServicesConfigurationService HotelServicesConfigurationService { get; set; }
 		private ILogger<HotelServicesController> Logger { get; set; }
 
-		public HotelServicesConfigurationController(IHotelServicesConfigurationService hotelServicesConfigurationService, ILogger<HotelServicesController> logger)
+		public HotelConfigurationController(IHotelServicesConfigurationService hotelServicesConfigurationService, ILogger<HotelServicesController> logger)
 		{
 			this.HotelServicesConfigurationService = hotelServicesConfigurationService;
 			this.Logger = logger;

@@ -126,6 +126,7 @@ namespace Hotel.Droid.Fragments
 			if (this.serviceClickRegulator.GetAndSet(nameof(ServicesFragment), preventOtherClicks: true))
 				return;
 
+			ServicesProvider.WineRequestBasket.ClearBasket();
 			Intent breakfastInBedActivityIntent = new Intent(Application.Context, typeof(WineRequestActivity));
 			this.StartActivity(breakfastInBedActivityIntent);
 		}

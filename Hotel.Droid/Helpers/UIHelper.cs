@@ -194,6 +194,16 @@ namespace Hotel.Droid.Helpers
 			return Color.ParseColor("#95beccdb");
 		}
 
+		public static Color GetPrimaryDarkColor()
+		{
+            return Color.ParseColor("#1B3147");
+		}
+
+		public static Color GetRedColor()
+		{
+            return Color.ParseColor("#990000");
+		}
+
 		public static Bitmap CovertBitmapToGrayscale(Bitmap srcImage)
 		{
 			try

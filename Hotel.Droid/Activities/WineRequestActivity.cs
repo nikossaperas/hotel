@@ -19,6 +19,13 @@ using Hotel.Droid.Services;
 using Hotel.Droid.Interfaces;
 using Hotel.Droid.Listeners;
 using Framework.Helpers;
+using Newtonsoft.Json;
+using Framework.Common;
+using Xamarin.Essentials;
+using Google.Android.Material.Snackbar;
+using System.Threading.Tasks;
+using System.Net.Http;
+using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.Droid.Activities
 {
@@ -26,6 +33,12 @@ namespace Hotel.Droid.Activities
 	public class WineRequestActivity : AbstractActivity
 	{
 		private RecyclerView WinesRecycler { get; set; }
+		private Button CategoryButtonZero { get; set; }
+		private Button CategoryButtonOne { get; set; }
+		private Button CategoryButtonTwo { get; set; }
+		private Button CategoryButtonThree { get; set; }
+		private int? SelectedCategoryIndex { get; set; }
+		private HotelBarConfiguration HotelBarConfiguration { get; set; }
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -48,11 +61,26 @@ namespace Hotel.Droid.Activities
 		}
 
 		public void Init()
-		{ 
+		{
+			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
+			if (titleBarTextView != null)
+				titleBarTextView.Text = GetString(Resource.String.WineRequest);
+
+			this.CategoryButtonZero = this.FindViewById<Button>(Resource.Id.activity_wine_request_category_button_zero);
+			this.CategoryButtonOne = this.FindViewById<Button>(Resource.Id.activity_wine_request_category_button_one);
+			this.CategoryButtonTwo = this.FindViewById<Button>(Resource.Id.activity_wine_request_category_button_two);
+			this.CategoryButtonThree = this.FindViewById<Button>(Resource.Id.activity_wine_request_category_button_three);
 			this.WinesRecycler = this.FindViewById<RecyclerView>(Resource.Id.activity_wine_request_wines_recyclerView);
 
-			if(this.WinesRecycler==null)
+			if (this.CategoryButtonZero == null || this.CategoryButtonOne == null ||
+				this.CategoryButtonTwo == null || this.CategoryButtonThree == null ||
+				this.WinesRecycler == null)
 				return;
+
+			if (this.WinesRecycler.GetLayoutManager() == null)
+				this.WinesRecycler.SetLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.Horizontal, false));
+
+			this.WinesRecycler.SaveEnabled = true;
 
 			BindSubscriptions();
 			InitFlow();
@@ -60,17 +88,254 @@ namespace Hotel.Droid.Activities
 
 		private void BindSubscriptions()
 		{
+			this.CategoryButtonZero.Click += CategoryButtonZero_Click;
+			this.CategoryButtonOne.Click += CategoryButtonOne_Click;
+			this.CategoryButtonTwo.Click += CategoryButtonTwo_Click;
+			this.CategoryButtonThree.Click += CategoryButtonThree_Click;
+
+
+		}
+
+		private void CategoryButtonZero_Click(object sender, EventArgs e)
+		{
+			if (this.SelectedCategoryIndex == null || this.SelectedCategoryIndex == 0)
+				return;
+
+			ResetSelectedCategoryButton();
+			this.SelectedCategoryIndex = 0;
+			SetSelectedCategoryButton(0);
+			ShowCategoryProducts();
+		}
+
+		private void CategoryButtonOne_Click(object sender, EventArgs e)
+		{
+			if (this.SelectedCategoryIndex == null || this.SelectedCategoryIndex == 1)
+				return;
+
+			ResetSelectedCategoryButton();
+			this.SelectedCategoryIndex = 1;
+			SetSelectedCategoryButton(1);
+			ShowCategoryProducts();
+		}
+
+		private void CategoryButtonTwo_Click(object sender, EventArgs e)
+		{
+			if (this.SelectedCategoryIndex == null || this.SelectedCategoryIndex == 2)
+				return;
+
+			ResetSelectedCategoryButton();
+			this.SelectedCategoryIndex = 2;
+			SetSelectedCategoryButton(2);
+			ShowCategoryProducts();
+		}
+
+		private void CategoryButtonThree_Click(object sender, EventArgs e)
+		{
+			if (this.SelectedCategoryIndex == null || this.SelectedCategoryIndex == 3)
+				return;
+
+			ResetSelectedCategoryButton();
+			this.SelectedCategoryIndex = 3;
+			SetSelectedCategoryButton(3);
+			ShowCategoryProducts();
+		}
+
+		private void ResetSelectedCategoryButton()
+		{
+			if (this.SelectedCategoryIndex == null)
+				return;
+
+			var unselectedBackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(),
+						new int[]
+						{
+							 UIHelper.GetPrimaryDarkColor(),  UIHelper.GetPrimaryDarkColor(),
+							 UIHelper.GetPrimaryDarkColor(),  UIHelper.GetPrimaryDarkColor()
+						});
+
+			switch (this.SelectedCategoryIndex)
+			{
+				case 0:
+					{
+						this.CategoryButtonZero.BackgroundTintList = unselectedBackgroundTintList;
+						break;
+					}
+				case 1:
+					{
+						this.CategoryButtonOne.BackgroundTintList = unselectedBackgroundTintList;
+						break;
+					}
+				case 2:
+					{
+						this.CategoryButtonTwo.BackgroundTintList = unselectedBackgroundTintList;
+						break;
+					}
+				case 3:
+					{
+						this.CategoryButtonThree.BackgroundTintList = unselectedBackgroundTintList;
+						break;
+					}
+				default:
+					{
+						break;
+					}
+			}
+
+		}
+
+		private void SetSelectedCategoryButton(int selectedIndex)
+		{
+			if (this.SelectedCategoryIndex == null)
+				return;
+
+			var selectedBackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(),
+						new int[]
+						{
+							 UIHelper.GetRedColor(),  UIHelper.GetRedColor(),
+							 UIHelper.GetRedColor(),  UIHelper.GetRedColor()
+						});
+
+			switch (selectedIndex)
+			{
+				case 0:
+					{
+						this.CategoryButtonZero.BackgroundTintList = selectedBackgroundTintList;
+						break;
+					}
+				case 1:
+					{
+						this.CategoryButtonOne.BackgroundTintList = selectedBackgroundTintList;
+						break;
+					}
+				case 2:
+					{
+						this.CategoryButtonTwo.BackgroundTintList = selectedBackgroundTintList;
+						break;
+					}
+				case 3:
+					{
+						this.CategoryButtonThree.BackgroundTintList = selectedBackgroundTintList;
+						break;
+					}
+				default:
+					{
+						break;
+					}
+			}
+		}
+
+		private void ShowCategoryProducts()
+		{
 
 		}
 
 		private void InitFlow()
-		{ 
-		  	
+		{
+			//Check the Cache first for the Hotelconfiguration object - if not exists show error and return
+			string hotelConfigurationJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
+			if (string.IsNullOrEmpty(hotelConfigurationJsonString))
+			{
+				MainThread.BeginInvokeOnMainThread(() =>
+				{
+					var snackbar = UIHelper.GetSnackBar(this.ParentView, this.GetString(Resource.String.general_error), Snackbar.LengthShort);
+					snackbar.Show();
+				});
+				return;
+			}
+			else
+			{
+				this.HotelBarConfiguration = (JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationJsonString)).HotelBarConfiguration.Clone();
+			}
+
+			var currentLocalTime = DroidUtils.GetCurrentLocalDateTime();
+			var barOpeningTime = currentLocalTime.Date.AddHours(this.HotelBarConfiguration.BarOpeningHour).AddMinutes(this.HotelBarConfiguration.BarOpeningMinutes);
+			var barClosingTime = currentLocalTime.Date.AddHours(this.HotelBarConfiguration.BarClosingHour).AddMinutes(this.HotelBarConfiguration.BarClosingMinutes);
+
+			if (!(currentLocalTime >= barOpeningTime && currentLocalTime < barClosingTime))
+			{
+				ShowBarmanDialog($"Hello! \n The Bar is open from {this.HotelBarConfiguration.BarOpeningHour}:{this.HotelBarConfiguration.BarOpeningMinutes} until {this.HotelBarConfiguration.BarClosingHour}:{this.HotelBarConfiguration.BarClosingMinutes}.");
+				//this.BarBasketConstraintLayout.Visibility = false
+				return;
+			}
+
+			var barProductsMenu = ServicesProvider.WineRequestBasket.GetMenuModel();
+			if (barProductsMenu == null)
+			{
+				this.WinesRecycler.Visibility = ViewStates.Gone;
+				ShowBarmanDialog("Welcome! \n Just a second, I am getting you our menu!");
+
+				_ = Task.Run(async () =>
+				{
+					HotelHttpClient httpClient = null;
+					try
+					{
+						httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+
+						HttpResponseMessage resultsresponse = await httpClient.GetAsync(Urls.GetBarProductsUrl());
+
+						string barProductsJsonString = resultsresponse.Content.ReadAsStringAsync().Result;
+
+						if (!string.IsNullOrEmpty(barProductsJsonString))
+						{
+							ServicesProvider.WineRequestBasket.SetMenuModel(JsonConvert.DeserializeObject<BarProducts>(barProductsJsonString));
+							this.SelectedCategoryIndex = default(int);
+						}
+						else
+							this.SelectedCategoryIndex = null;
+					}
+					catch (Exception ex)
+					{
+						this.SelectedCategoryIndex = null;
+						Crashes.TrackError(ex);
+					}
+					finally
+					{
+						httpClient?.Dispose();
+					}
+
+					MainThread.BeginInvokeOnMainThread(() =>
+					{
+						if (!UIHelper.IsActivityVisible(this))
+							return;
+
+						//this.BarBasketConstraintLayout.Visibility = ServicesProvider.WineRequestBasket.GetBasketCount() > 0;
+						ShowCategoryProducts();
+					});
+				});
+				
+			}
+			else
+			{
+				this.SelectedCategoryIndex = this.Intent?.GetIntExtra("SelectedCategoryIndex", default(int)) ?? default(int);
+				ShowCategoryProducts();
+				//this.BarBasketConstraintLayout.Visibility = ServicesProvider.WineRequestBasket.GetBasketCount() > 0;
+			}
+		}
+
+		private void ShowBarmanDialog(string message)
+		{
+			//TODO:
 		}
 
 		public void DisposeSubscriptions()
-		{ 
+		{
+			this.CategoryButtonZero.Click -= CategoryButtonZero_Click;
+			this.CategoryButtonOne.Click -= CategoryButtonOne_Click;
+			this.CategoryButtonTwo.Click -= CategoryButtonTwo_Click;
+			this.CategoryButtonThree.Click -= CategoryButtonThree_Click;
+
+
+
+		}
+
+		protected override void OnSaveInstanceState(Bundle outState)
+		{
+			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
 			
+			if(this.SelectedCategoryIndex!=null)
+			  existingExtras.PutInt("SelectedCategoryIndex",(int)this.SelectedCategoryIndex);
+			
+			this.Intent?.PutExtras(existingExtras);
+			base.OnSaveInstanceState(outState);
 		}
 
 		protected override void OnStop()
