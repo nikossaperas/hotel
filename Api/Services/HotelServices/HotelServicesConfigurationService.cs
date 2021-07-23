@@ -27,7 +27,7 @@ namespace Api.Services.HotelServices
 		private IStringLocalizer<HotelController> Localizer { get; set; }
 		private IWebHostEnvironment WebHostEnvironment { get; set; }
 
-		public HotelServicesConfigurationService(IStringLocalizer<HotelController> localizer, IWebHostEnvironment webHostEnvironment, IOptionsSnapshot<ApiConfiguration> apiConfiguration, ISunbedService sunbedService, IInMemoryCache<HotelConfiguration> hotelConfigurationCache, ILogger<HotelServicesConfigurationService> logger)
+		public HotelServicesConfigurationService(IStringLocalizer<HotelController> localizer, IWebHostEnvironment webHostEnvironment, IOptionsSnapshot<ApiConfiguration> apiConfiguration, ISunbedService sunbedService, IInMemoryCache<Framework.Models.HotelConfiguration> hotelConfigurationCache, ILogger<HotelServicesConfigurationService> logger)
 		{
 			this.ApiConfiguration = apiConfiguration.Value;
 			this.SunbedService = sunbedService;
@@ -151,9 +151,9 @@ namespace Api.Services.HotelServices
 			return new HotelBarConfiguration { BarOpeningHour = 21, BarOpeningMinutes = 00, BarClosingHour = 01, BarClosingMinutes = 00 };
 		}
 
-		public async Task<HotelConfiguration> GetConfiguration()
+		public async Task<Framework.Models.HotelConfiguration> GetConfiguration()
 		{
-			HotelConfiguration hotelConfiguration = this.HotelConfigurationCache.Get();
+			Framework.Models.HotelConfiguration hotelConfiguration = this.HotelConfigurationCache.Get();
 
 			if (hotelConfiguration != null)
 				return hotelConfiguration;
@@ -164,8 +164,8 @@ namespace Api.Services.HotelServices
 			var hotelShopConfiguration = GetHotelShopConfiguration();
 			var hotelBarConfiguration = GetHotelBarConfiguration();
 
-			HotelConfiguration hotelconfiguration =
-				new HotelConfiguration
+			Framework.Models.HotelConfiguration hotelconfiguration =
+				new Framework.Models.HotelConfiguration
 				{
 					RoomTypesConfiguration = roomtypesConfiguration,
 					ServicesConfiguration = servicesConfiguration,
