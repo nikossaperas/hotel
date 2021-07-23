@@ -38,6 +38,20 @@
             android:orientation="horizontal"
             app:layout_constraintGuide_percent="0.24" />
 
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/activity_wine_request_barman_speech_bubble_horizontal_guideline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.32" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/activity_wine_request_center_vertical_speech_bubble_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.54" />
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/activity_wine_request_wines_recyclerView"
             android:layout_width="match_parent"
@@ -47,14 +61,39 @@
             app:layout_constraintTop_toBottomOf="@+id/activity_wine_request_top_horizontal_guideline"
             app:layout_constraintBottom_toTopOf="@+id/activity_wine_request_bottom_horizontal_guideline"/>
 
-        <!--<View
-               android:layout_width="match_parent"
-               android:layout_height="0.1dp"
-               android:background="@color/colorRed"
-               app:layout_constraintTop_toBottomOf="@+id/activity_wine_top_horizontal_guideline"
-               app:layout_constraintEnd_toEndOf="parent"
-               app:layout_constraintStart_toStartOf="parent"/>-->
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/activity_wine_request_barman_speech_bubble_imageview"
+            app:srcCompat="@drawable/barman_speech_bubble"
+            android:layout_width="92dp"
+            android:layout_height="92dp"
+            android:scaleType="fitCenter"
+            app:layout_constraintStart_toStartOf="@+id/activity_wine_request_center_vertical_speech_bubble_guideline"
+            app:layout_constraintBottom_toTopOf="@+id/activity_wine_request_barman_speech_bubble_horizontal_guideline"/>
 
+        <TextView
+            android:id="@+id/activity_wine_request_barman_speech_bubble_textview"
+            android:layout_width="92dp"
+            android:layout_height="92dp"
+            android:paddingTop="4dp"
+            android:paddingLeft="4dp"
+            android:paddingRight="4dp"
+            android:paddingBottom="20dp"
+            android:textColor="@android:color/white"
+            android:textAlignment="center"
+            android:gravity="top"           
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="5sp"
+            android:autoSizeMaxTextSize="16sp"
+            android:autoSizeStepGranularity="1sp"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:fontFamily="@font/laila"
+            android:singleLine="false"
+            app:layout_constraintStart_toStartOf="@+id/activity_wine_request_barman_speech_bubble_imageview"
+            app:layout_constraintEnd_toEndOf="@+id/activity_wine_request_barman_speech_bubble_imageview"
+            app:layout_constraintTop_toTopOf="@+id/activity_wine_request_barman_speech_bubble_imageview"
+            app:layout_constraintBottom_toBottomOf="@+id/activity_wine_request_barman_speech_bubble_imageview"/>
+         
         <View
             android:layout_width="match_parent"
             android:layout_height="0.1dp"
@@ -75,10 +114,10 @@
         android:fillViewport="true"
         app:layout_constraintTop_toBottomOf="@+id/activity_wine_request_wines_wrapper_constraint_layout"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"      
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="parent">
 
-          <androidx.constraintlayout.widget.ConstraintLayout           
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
@@ -96,97 +135,95 @@
                 android:orientation="horizontal"
                 app:layout_constraintGuide_percent="0.5"/>
 
-            <Button		
-                  android:id="@+id/activity_wine_request_category_button_zero"
-                  android:layout_width="72dp"
-                  android:layout_height="72dp"
-                  android:text="Whites"
-                  android:textAllCaps="false"
-                  android:paddingBottom="18dp"
-                  android:paddingLeft="5dp"
-                  android:paddingRight="5dp"
-                  android:textColor="@color/colorPrimaryDark"
-                  android:backgroundTint="@color/colorPrimaryDark" 
-                  android:background="@drawable/speech_bubble_answer"
-                  style="?android:attr/borderlessButtonStyle"
-                  android:scaleType="fitCenter"
-                  app:layout_constraintTop_toTopOf="parent"
-                  app:layout_constraintBottom_toTopOf="@+id/activity_wine_request_categories_horizontal_guideline"
-                  app:layout_constraintStart_toStartOf="parent"
-                  app:layout_constraintEnd_toStartOf="@+id/activity_wine_request_categories_vertical_guideline">
-            </Button>
-
-             <Button		
-                  android:id="@+id/activity_wine_request_category_button_one"
-                  android:layout_width="72dp"
-                  android:layout_height="72dp"
-                  android:text="Champagnes"
-                  android:autoSizeTextType="uniform"
-                  android:autoSizeMinTextSize="5sp"
-                  android:autoSizeMaxTextSize="14sp"
-                  android:autoSizeStepGranularity="2sp"
-                  android:textAllCaps="false"
-                  android:paddingLeft="5dp"
-                  android:paddingRight="5dp"
-                  android:paddingBottom="18dp"
-                  android:textColor="@color/colorPrimaryDark"
-                  android:background="@drawable/speech_bubble_answer"
-                  style="?android:attr/borderlessButtonStyle"
-                  app:layout_constraintTop_toBottomOf="@+id/activity_wine_request_categories_horizontal_guideline"
-                  app:layout_constraintBottom_toBottomOf="parent"
-                  app:layout_constraintStart_toStartOf="parent"
-                  app:layout_constraintEnd_toEndOf="@+id/activity_wine_request_categories_vertical_guideline">
-            </Button>
-
-            <Button		
-                  android:id="@+id/activity_wine_request_category_button_two"
-                  android:layout_width="72dp"
-                  android:layout_height="72dp"                
-                  android:text="Reds"
-                  android:textAllCaps="false"
-                  android:paddingLeft="5dp"
-                  android:paddingRight="5dp"
-                  android:paddingBottom="18dp"
+            <Button
+                android:id="@+id/activity_wine_request_category_button_zero"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:text="Whites"
+                android:textAllCaps="false"
+                android:paddingBottom="18dp"
+                android:paddingLeft="5dp"
+                android:paddingRight="5dp"
                 android:textColor="@color/colorPrimaryDark"
-                  android:background="@drawable/speech_bubble_answer"
-                  style="?android:attr/borderlessButtonStyle"  
-                  app:layout_constraintTop_toTopOf="parent"
-                  app:layout_constraintBottom_toTopOf="@+id/activity_wine_request_categories_horizontal_guideline"
-                  app:layout_constraintStart_toEndOf="@+id/activity_wine_request_categories_vertical_guideline"
-                  app:layout_constraintEnd_toEndOf="parent">
+                android:backgroundTint="@color/colorPrimaryDark"
+                android:background="@drawable/speech_bubble_answer"
+                style="?android:attr/borderlessButtonStyle"
+                android:scaleType="fitCenter"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toTopOf="@+id/activity_wine_request_categories_horizontal_guideline"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/activity_wine_request_categories_vertical_guideline">
             </Button>
 
-           
-
-            <Button		
-                  android:id="@+id/activity_wine_request_category_button_three"
-                  android:layout_width="72dp"
-                  android:layout_height="72dp"
-                  android:text="Cocktails"
-                  android:textAllCaps="false"
-                  android:paddingLeft="5dp"
-                  android:paddingRight="5dp"
-                  android:paddingBottom="18dp"
-                  android:textColor="@color/colorPrimaryDark"
-                  android:background="@drawable/speech_bubble_answer"
-                  style="?android:attr/borderlessButtonStyle"
-                  android:scaleType="fitCenter"
-                  app:layout_constraintTop_toBottomOf="@+id/activity_wine_request_categories_horizontal_guideline"
-                  app:layout_constraintBottom_toBottomOf="parent"
-                  app:layout_constraintStart_toStartOf="@+id/activity_wine_request_categories_vertical_guideline"
-                  app:layout_constraintEnd_toEndOf="parent">
+            <Button
+                android:id="@+id/activity_wine_request_category_button_one"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:text="Champagnes"
+                android:autoSizeTextType="uniform"
+                android:autoSizeMinTextSize="5sp"
+                android:autoSizeMaxTextSize="14sp"
+                android:autoSizeStepGranularity="2sp"
+                android:textAllCaps="false"
+                android:paddingLeft="5dp"
+                android:paddingRight="5dp"
+                android:paddingBottom="18dp"
+                android:textColor="@color/colorPrimaryDark"
+                android:background="@drawable/speech_bubble_answer"
+                style="?android:attr/borderlessButtonStyle"
+                app:layout_constraintTop_toBottomOf="@+id/activity_wine_request_categories_horizontal_guideline"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="@+id/activity_wine_request_categories_vertical_guideline">
             </Button>
 
-          </androidx.constraintlayout.widget.ConstraintLayout>
+            <Button
+                android:id="@+id/activity_wine_request_category_button_two"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:text="Reds"
+                android:textAllCaps="false"
+                android:paddingLeft="5dp"
+                android:paddingRight="5dp"
+                android:paddingBottom="18dp"
+                android:textColor="@color/colorPrimaryDark"
+                android:background="@drawable/speech_bubble_answer"
+                style="?android:attr/borderlessButtonStyle"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toTopOf="@+id/activity_wine_request_categories_horizontal_guideline"
+                app:layout_constraintStart_toEndOf="@+id/activity_wine_request_categories_vertical_guideline"
+                app:layout_constraintEnd_toEndOf="parent">
+            </Button>
 
-    </ScrollView>   
+            <Button
+                android:id="@+id/activity_wine_request_category_button_three"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:text="Cocktails"
+                android:textAllCaps="false"
+                android:paddingLeft="5dp"
+                android:paddingRight="5dp"
+                android:paddingBottom="18dp"
+                android:textColor="@color/colorPrimaryDark"
+                android:background="@drawable/speech_bubble_answer"
+                style="?android:attr/borderlessButtonStyle"
+                android:scaleType="fitCenter"
+                app:layout_constraintTop_toBottomOf="@+id/activity_wine_request_categories_horizontal_guideline"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="@+id/activity_wine_request_categories_vertical_guideline"
+                app:layout_constraintEnd_toEndOf="parent">
+            </Button>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </ScrollView>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/activity_wine_request_fab_constraint"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:visibility="gone"
-        app:elevation="5dp"     
+        app:elevation="5dp"
         android:paddingLeft="16dp"
         android:paddingRight="16dp"
         android:paddingTop="16dp"
@@ -216,7 +253,7 @@
             android:layout_width="16dp"
             android:layout_height="16dp"
             android:gravity="center"
-            app:elevation="6dp"          
+            app:elevation="6dp"
             android:singleLine="true"
             android:textColor="@color/colorPrimaryDark"
             android:background="@drawable/background_badge"
