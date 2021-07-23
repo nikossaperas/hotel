@@ -116,6 +116,7 @@
     <Compile Include="Activities\WeatherNotificationActivity.cs" />
     <Compile Include="Activities\WineRequestActivity.cs" />
     <Compile Include="Adapters\AmenitiesAdapter.cs" />
+    <Compile Include="Adapters\BarProductsAdapter.cs" />
     <Compile Include="Adapters\BasicServiceRequestsMonitorItemsAdapter.cs" />
     <Compile Include="Adapters\BreakfastRequestBasketAdapter.cs" />
     <Compile Include="Adapters\BreakfastRequestCategoriesAdapter.cs" />
@@ -237,6 +238,7 @@
     <Compile Include="Services\SunbedRequestBasket.cs" />
     <Compile Include="Services\WineRequestBasket.cs" />
     <Compile Include="ViewHolders\AmenitiesViewHolder.cs" />
+    <Compile Include="ViewHolders\BarProductViewHolder.cs" />
     <Compile Include="ViewHolders\BasicServiceRequestsMonitorItemViewHolder.cs" />
     <Compile Include="ViewHolders\BreakfastRequestBasketOrderItemViewHolder.cs" />
     <Compile Include="ViewHolders\BreakfastRequestCategoryItemsViewHolder.cs" />
@@ -1486,6 +1488,9 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\drawable\speech_bubble_answer.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\holder_wine_request_products.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.

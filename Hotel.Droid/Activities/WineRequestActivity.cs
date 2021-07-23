@@ -37,6 +37,8 @@ namespace Hotel.Droid.Activities
 		private Button CategoryButtonOne { get; set; }
 		private Button CategoryButtonTwo { get; set; }
 		private Button CategoryButtonThree { get; set; }
+		private ConstraintLayout BarBasketConstraintLayout { get; set; }
+
 		private int? SelectedCategoryIndex { get; set; }
 		private HotelBarConfiguration HotelBarConfiguration { get; set; }
 
@@ -66,15 +68,17 @@ namespace Hotel.Droid.Activities
 			if (titleBarTextView != null)
 				titleBarTextView.Text = GetString(Resource.String.WineRequest);
 
+			this.ParentView = this.FindViewById<ConstraintLayout>(Resource.Id.activity_wine_request_constraint_layout);
 			this.CategoryButtonZero = this.FindViewById<Button>(Resource.Id.activity_wine_request_category_button_zero);
 			this.CategoryButtonOne = this.FindViewById<Button>(Resource.Id.activity_wine_request_category_button_one);
 			this.CategoryButtonTwo = this.FindViewById<Button>(Resource.Id.activity_wine_request_category_button_two);
 			this.CategoryButtonThree = this.FindViewById<Button>(Resource.Id.activity_wine_request_category_button_three);
 			this.WinesRecycler = this.FindViewById<RecyclerView>(Resource.Id.activity_wine_request_wines_recyclerView);
+			this.BarBasketConstraintLayout = this.FindViewById<ConstraintLayout>(Resource.Id.activity_wine_request_fab_constraint);
 
-			if (this.CategoryButtonZero == null || this.CategoryButtonOne == null ||
-				this.CategoryButtonTwo == null || this.CategoryButtonThree == null ||
-				this.WinesRecycler == null)
+			if (this.ParentView == null || this.CategoryButtonZero == null ||
+				this.CategoryButtonOne == null || this.CategoryButtonTwo == null ||
+				this.CategoryButtonThree == null || this.WinesRecycler == null || this.BarBasketConstraintLayout == null)
 				return;
 
 			if (this.WinesRecycler.GetLayoutManager() == null)
@@ -157,21 +161,25 @@ namespace Hotel.Droid.Activities
 				case 0:
 					{
 						this.CategoryButtonZero.BackgroundTintList = unselectedBackgroundTintList;
+						this.CategoryButtonZero.SetTextColor(unselectedBackgroundTintList);
 						break;
 					}
 				case 1:
 					{
 						this.CategoryButtonOne.BackgroundTintList = unselectedBackgroundTintList;
+						this.CategoryButtonOne.SetTextColor(unselectedBackgroundTintList);
 						break;
 					}
 				case 2:
 					{
 						this.CategoryButtonTwo.BackgroundTintList = unselectedBackgroundTintList;
+						this.CategoryButtonTwo.SetTextColor(unselectedBackgroundTintList);
 						break;
 					}
 				case 3:
 					{
 						this.CategoryButtonThree.BackgroundTintList = unselectedBackgroundTintList;
+						this.CategoryButtonThree.SetTextColor(unselectedBackgroundTintList);
 						break;
 					}
 				default:
@@ -179,7 +187,6 @@ namespace Hotel.Droid.Activities
 						break;
 					}
 			}
-
 		}
 
 		private void SetSelectedCategoryButton(int selectedIndex)
@@ -190,8 +197,8 @@ namespace Hotel.Droid.Activities
 			var selectedBackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(),
 						new int[]
 						{
-							 UIHelper.GetRedColor(),  UIHelper.GetRedColor(),
-							 UIHelper.GetRedColor(),  UIHelper.GetRedColor()
+							 UIHelper.GetWhiteColor(),  UIHelper.GetWhiteColor(),
+							 UIHelper.GetWhiteColor(),  UIHelper.GetWhiteColor()
 						});
 
 			switch (selectedIndex)
@@ -199,21 +206,25 @@ namespace Hotel.Droid.Activities
 				case 0:
 					{
 						this.CategoryButtonZero.BackgroundTintList = selectedBackgroundTintList;
+						this.CategoryButtonZero.SetTextColor(selectedBackgroundTintList);
 						break;
 					}
 				case 1:
 					{
 						this.CategoryButtonOne.BackgroundTintList = selectedBackgroundTintList;
+						this.CategoryButtonOne.SetTextColor(selectedBackgroundTintList);
 						break;
 					}
 				case 2:
 					{
 						this.CategoryButtonTwo.BackgroundTintList = selectedBackgroundTintList;
+						this.CategoryButtonTwo.SetTextColor(selectedBackgroundTintList);
 						break;
 					}
 				case 3:
 					{
 						this.CategoryButtonThree.BackgroundTintList = selectedBackgroundTintList;
+						this.CategoryButtonThree.SetTextColor(selectedBackgroundTintList);
 						break;
 					}
 				default:
@@ -225,7 +236,28 @@ namespace Hotel.Droid.Activities
 
 		private void ShowCategoryProducts()
 		{
+			this.WinesRecycler.Visibility = ViewStates.Visible;
+			HideBarManDialog();
 
+			//Clear the existing showing Products
+			if (this.WinesRecycler.GetAdapter() == null)
+				this.WinesRecycler.SetAdapter(new BarProductsAdapter(new BarProducts() { ProductCategories = new List<BarProductCategory>() }));
+			else
+				(this.WinesRecycler.GetAdapter() as BarProductsAdapter)?.SetModel(new BarProducts() { ProductCategories = new List<BarProductCategory>() });
+
+			this.WinesRecycler.GetAdapter().NotifyDataSetChanged();
+
+			BarProducts barProducts = ServicesProvider.WineRequestBasket.GetMenuModel();
+			if (barProducts == null || this.SelectedCategoryIndex == null)
+			{
+				var snackbar = UIHelper.GetSnackBar(this.ParentView, this.GetString(Resource.String.general_error), Snackbar.LengthShort);
+				snackbar.Show();
+				return;
+			}
+
+			(this.WinesRecycler.GetAdapter() as BarProductsAdapter)?.SetModel(barProducts.Clone());
+			(this.WinesRecycler.GetAdapter() as BarProductsAdapter)?.SetSelectedCategoryIndex((int)this.SelectedCategoryIndex);
+			this.WinesRecycler.GetAdapter().NotifyDataSetChanged();
 		}
 
 		private void InitFlow()
@@ -250,18 +282,19 @@ namespace Hotel.Droid.Activities
 			var barOpeningTime = currentLocalTime.Date.AddHours(this.HotelBarConfiguration.BarOpeningHour).AddMinutes(this.HotelBarConfiguration.BarOpeningMinutes);
 			var barClosingTime = currentLocalTime.Date.AddHours(this.HotelBarConfiguration.BarClosingHour).AddMinutes(this.HotelBarConfiguration.BarClosingMinutes);
 
-			if (!(currentLocalTime >= barOpeningTime && currentLocalTime < barClosingTime))
-			{
-				ShowBarmanDialog($"Hello! \n The Bar is open from {this.HotelBarConfiguration.BarOpeningHour}:{this.HotelBarConfiguration.BarOpeningMinutes} until {this.HotelBarConfiguration.BarClosingHour}:{this.HotelBarConfiguration.BarClosingMinutes}.");
-				//this.BarBasketConstraintLayout.Visibility = false
-				return;
-			}
+			//TODO:Remove this!
+			//if (!(currentLocalTime >= barOpeningTime && currentLocalTime < barClosingTime))
+			//{
+			//	ShowBarmanDialog($"Hello! \n The Bar is open from {this.HotelBarConfiguration.BarOpeningHour}:{this.HotelBarConfiguration.BarOpeningMinutes} until {this.HotelBarConfiguration.BarClosingHour}:{this.HotelBarConfiguration.BarClosingMinutes}.");
+			//	this.BarBasketConstraintLayout.Visibility = ViewStates.Gone;
+			//	return;
+			//}
 
 			var barProductsMenu = ServicesProvider.WineRequestBasket.GetMenuModel();
 			if (barProductsMenu == null)
 			{
 				this.WinesRecycler.Visibility = ViewStates.Gone;
-				ShowBarmanDialog("Welcome! \n Just a second, I am getting you our menu!");
+				ShowBarmanDialog("Welcome! \n Just a second, I am getting you our wine list!");
 
 				_ = Task.Run(async () =>
 				{
@@ -297,23 +330,36 @@ namespace Hotel.Droid.Activities
 						if (!UIHelper.IsActivityVisible(this))
 							return;
 
-						//this.BarBasketConstraintLayout.Visibility = ServicesProvider.WineRequestBasket.GetBasketCount() > 0;
+						this.BarBasketConstraintLayout.Visibility = ServicesProvider.WineRequestBasket.GetBasketCount() > 0 ? ViewStates.Visible : ViewStates.Gone;
+						
 						ShowCategoryProducts();
+						
+						if (this.SelectedCategoryIndex != null)
+							SetSelectedCategoryButton((int)this.SelectedCategoryIndex);
 					});
 				});
-				
 			}
 			else
 			{
 				this.SelectedCategoryIndex = this.Intent?.GetIntExtra("SelectedCategoryIndex", default(int)) ?? default(int);
+				
 				ShowCategoryProducts();
-				//this.BarBasketConstraintLayout.Visibility = ServicesProvider.WineRequestBasket.GetBasketCount() > 0;
+				
+				if (this.SelectedCategoryIndex != null)
+					SetSelectedCategoryButton((int)this.SelectedCategoryIndex);
+
+				this.BarBasketConstraintLayout.Visibility = ServicesProvider.WineRequestBasket.GetBasketCount() > 0 ? ViewStates.Visible : ViewStates.Invisible;
 			}
 		}
 
 		private void ShowBarmanDialog(string message)
 		{
 			//TODO:
+		}
+
+		private void HideBarManDialog()
+		{
+
 		}
 
 		public void DisposeSubscriptions()
@@ -330,10 +376,10 @@ namespace Hotel.Droid.Activities
 		protected override void OnSaveInstanceState(Bundle outState)
 		{
 			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
-			
-			if(this.SelectedCategoryIndex!=null)
-			  existingExtras.PutInt("SelectedCategoryIndex",(int)this.SelectedCategoryIndex);
-			
+
+			if (this.SelectedCategoryIndex != null)
+				existingExtras.PutInt("SelectedCategoryIndex", (int)this.SelectedCategoryIndex);
+
 			this.Intent?.PutExtras(existingExtras);
 			base.OnSaveInstanceState(outState);
 		}

@@ -204,6 +204,11 @@ namespace Hotel.Droid.Helpers
             return Color.ParseColor("#990000");
 		}
 
+		public static Color GetWhiteColor()
+		{
+            return Color.ParseColor("#FFFFFF");
+		}
+
 		public static Bitmap CovertBitmapToGrayscale(Bitmap srcImage)
 		{
 			try
