@@ -474,6 +474,11 @@
       <DependentUpon>WineRequestViewController.cs</DependentUpon>
     </Compile>
     <BundleResource Include="Resources\.DS_Store" />
+    <InterfaceDefinition Include="CustomViews\BarProductsCell.xib" />
+    <Compile Include="CustomViews\BarProductsCell.cs" />
+     <Compile Include="CustomViews\BarProductsCell.designer.cs">
+      <DependentUpon>BarProductsCell.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">
