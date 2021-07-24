@@ -473,6 +473,7 @@
     <Compile Include="ViewControllers\WineRequestViewController.designer.cs">
       <DependentUpon>WineRequestViewController.cs</DependentUpon>
     </Compile>
+    <BundleResource Include="Resources\.DS_Store" />
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">
@@ -1195,6 +1196,11 @@
     <ImageAsset Include="Assets.xcassets\Barman.imageset\Barman%403x.jpg">
       <Visible>false</Visible>
     </ImageAsset>
+    <ImageAsset Include="Resources\Assets.xcassets\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\SpeechBubbleAnswer.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\SpeechBubbleAnswer.imageset\speech_bubble_answer.png" />
+    <ImageAsset Include="Assets.xcassets\SpeechBubbleAnswer.imageset\speech_bubble_answer%402x.png" />
+    <ImageAsset Include="Assets.xcassets\SpeechBubbleAnswer.imageset\speech_bubble_answer%403x.png" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -1342,6 +1348,8 @@
     <Folder Include="Assets.xcassets\Transportation.imageset\" />
     <Folder Include="Assets.xcassets\Welcome.imageset\" />
     <Folder Include="Assets.xcassets\Barman.imageset\" />
+    <Folder Include="Assets.xcassets\SpeechBubbleAnswer.imageset\" />
+    <Folder Include="Assets.xcassets\SpeechBubbleAnswer.imageset\" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup />

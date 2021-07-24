@@ -5996,13 +5996,13 @@
                                     <constraint firstAttribute="width" secondItem="npw-7l-bvQ" secondAttribute="height" multiplier="1:1" id="xAd-hb-0pC"/>
                                 </constraints>
                             </imageView>
-                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="QOO-Bl-wtu">
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="QOO-Bl-wtu">
                                 <rect key="frame" x="0.0" y="73.333333333333314" width="390" height="144"/>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="144" id="rf9-GQ-9Yp"/>
                                 </constraints>
-                                <collectionViewFlowLayout key="collectionViewLayout" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="GlT-Kn-wlX">
+                                <collectionViewFlowLayout key="collectionViewLayout" scrollDirection="horizontal" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="GlT-Kn-wlX">
                                     <size key="itemSize" width="128" height="128"/>
                                     <size key="headerReferenceSize" width="0.0" height="0.0"/>
                                     <size key="footerReferenceSize" width="0.0" height="0.0"/>
@@ -6010,7 +6010,7 @@
                                 </collectionViewFlowLayout>
                                 <cells>
                                     <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="WinesCollectionViewCell" id="xUY-Zg-J9n">
-                                        <rect key="frame" x="0.0" y="0.0" width="128" height="128"/>
+                                        <rect key="frame" x="0.0" y="8" width="128" height="128"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                         <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="62H-CQ-ZZ5">
                                             <rect key="frame" x="0.0" y="0.0" width="128" height="128"/>
@@ -6028,7 +6028,70 @@
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Ahj-V4-QHb" userLabel="Categories Wrapper View">
                                 <rect key="frame" x="0.0" y="390" width="390" height="420"/>
-                                <color key="backgroundColor" red="1" green="1" blue="0.16634778911564627" alpha="1" colorSpace="calibratedRGB"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="1qg-rX-MZu" userLabel="Wine Categories Zero Button">
+                                        <rect key="frame" x="53.666666666666657" y="61" width="88" height="88"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="88" id="jFa-dj-ASm"/>
+                                            <constraint firstAttribute="width" constant="88" id="oOo-ZJ-72p"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                        <color key="tintColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                        <inset key="titleEdgeInsets" minX="5" minY="0.0" maxX="5" maxY="10"/>
+                                        <state key="normal" title="Whites" backgroundImage="SpeechBubbleAnswer">
+                                            <color key="titleColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                        </state>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="characterWrap" translatesAutoresizingMaskIntoConstraints="NO" id="LJO-kA-C89" userLabel="Wine Categories One Button">
+                                        <rect key="frame" x="53.666666666666657" y="218.66666666666663" width="88" height="88"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="88" id="dDi-9j-8sb"/>
+                                            <constraint firstAttribute="height" constant="88" id="dRZ-F3-O2U"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                        <color key="tintColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                        <inset key="titleEdgeInsets" minX="5" minY="0.0" maxX="5" maxY="10"/>
+                                        <state key="normal" title="Champagnes" backgroundImage="SpeechBubbleAnswer">
+                                            <color key="titleColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                        </state>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="characterWrap" translatesAutoresizingMaskIntoConstraints="NO" id="Hw6-7L-TWs" userLabel="Wine Categories Two Button">
+                                        <rect key="frame" x="248.66666666666663" y="61" width="88" height="88"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="88" id="yPU-eU-JtA"/>
+                                            <constraint firstAttribute="width" constant="88" id="ycB-WG-G8P"/>
+                                        </constraints>
+                                        <color key="tintColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                        <inset key="titleEdgeInsets" minX="5" minY="0.0" maxX="5" maxY="10"/>
+                                        <state key="normal" title="Reds" backgroundImage="SpeechBubbleAnswer">
+                                            <color key="titleColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                        </state>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="characterWrap" translatesAutoresizingMaskIntoConstraints="NO" id="Bht-yJ-XVg" userLabel="Wine Categories Three Button">
+                                        <rect key="frame" x="248.66666666666663" y="218.66666666666663" width="88" height="88"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="88" id="Bcd-Hq-oI8"/>
+                                            <constraint firstAttribute="height" constant="88" id="SA5-5x-cN2"/>
+                                        </constraints>
+                                        <color key="tintColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                        <inset key="titleEdgeInsets" minX="5" minY="0.0" maxX="5" maxY="10"/>
+                                        <state key="normal" title="Cocktails" backgroundImage="SpeechBubbleAnswer">
+                                            <color key="titleColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                        </state>
+                                    </button>
+                                </subviews>
+                                <color key="backgroundColor" red="0.59999999999999998" green="0.58039215686274503" blue="0.50196078431372548" alpha="1" colorSpace="calibratedRGB"/>
+                                <constraints>
+                                    <constraint firstItem="Bht-yJ-XVg" firstAttribute="centerY" secondItem="Ahj-V4-QHb" secondAttribute="centerY" multiplier="1.25" id="DMn-x9-70X"/>
+                                    <constraint firstItem="Hw6-7L-TWs" firstAttribute="centerY" secondItem="Ahj-V4-QHb" secondAttribute="centerY" multiplier="0.5" id="RIw-cB-2PD"/>
+                                    <constraint firstItem="LJO-kA-C89" firstAttribute="centerY" secondItem="Ahj-V4-QHb" secondAttribute="centerY" multiplier="1.25" id="SH1-ia-kFE"/>
+                                    <constraint firstItem="Bht-yJ-XVg" firstAttribute="centerX" secondItem="Ahj-V4-QHb" secondAttribute="centerX" multiplier="1.5" id="aLv-R9-XjN"/>
+                                    <constraint firstItem="Hw6-7L-TWs" firstAttribute="centerX" secondItem="Ahj-V4-QHb" secondAttribute="centerX" multiplier="1.5" id="aNE-WT-HKA"/>
+                                    <constraint firstItem="LJO-kA-C89" firstAttribute="centerX" secondItem="Ahj-V4-QHb" secondAttribute="centerX" multiplier="0.5" id="c7G-Ku-Wdf"/>
+                                    <constraint firstItem="1qg-rX-MZu" firstAttribute="centerX" secondItem="Ahj-V4-QHb" secondAttribute="centerX" multiplier="0.5" id="r7U-ZM-ude"/>
+                                    <constraint firstItem="1qg-rX-MZu" firstAttribute="centerY" secondItem="Ahj-V4-QHb" secondAttribute="centerY" multiplier="0.5" id="vCc-sW-5CG"/>
+                                </constraints>
                             </view>
                         </subviews>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -6788,6 +6851,7 @@
         <image name="Services" width="25" height="25"/>
         <image name="Share" width="410" height="410"/>
         <image name="Souvenirs" width="556.66668701171875" height="372.66665649414062"/>
+        <image name="SpeechBubbleAnswer" width="119.33333587646484" height="119.33333587646484"/>
         <image name="SplashLogo" width="410" height="410"/>
         <image name="Sunbed" width="410" height="410"/>
         <image name="ThingsToDo" width="32" height="32"/>
