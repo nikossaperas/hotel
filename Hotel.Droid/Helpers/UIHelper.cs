@@ -232,6 +232,11 @@ namespace Hotel.Droid.Helpers
 			}
 		}
 
+		public static int GetFadeOutAnimationDuration()
+		{
+			return 3000;
+		}
+
 		public static List<View> GetAllChildren(View v)
 		{
 

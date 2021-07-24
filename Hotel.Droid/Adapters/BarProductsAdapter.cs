@@ -14,6 +14,7 @@ using Android.Graphics;
 using Hotel.Droid.Helpers;
 using FFImageLoading;
 using Microsoft.AppCenter.Crashes;
+using AndroidX.Core.Content;
 
 namespace Hotel.Droid.Adapters
 {
@@ -69,7 +70,7 @@ namespace Hotel.Droid.Adapters
 				if (modelOneItem != null)
 				{
 					itemHolder.ImageViewOne.Tag = modelOneItem.Id.ToString();
-					itemHolder.ImageViewOne.SetImageDrawable(null);
+					itemHolder.ImageViewOne.SetImageDrawable(ContextCompat.GetDrawable(itemHolder.ImageViewOne.Context,Resource.Drawable.wine_image_loading));
 					SetImageOne(itemHolder, modelOneItem.Image, modelOneItem.Id, modelOneItem.IsAvailable);
 				}
 				else
@@ -81,7 +82,7 @@ namespace Hotel.Droid.Adapters
 				if (modelTwoItem != null)
 				{
 					itemHolder.ImageViewTwo.Tag = modelTwoItem.Id.ToString();
-					itemHolder.ImageViewTwo.SetImageDrawable(null);
+					itemHolder.ImageViewTwo.SetImageDrawable(ContextCompat.GetDrawable(itemHolder.ImageViewTwo.Context,Resource.Drawable.wine_image_loading));
 					SetImageTwo(itemHolder, modelTwoItem.Image, modelTwoItem.Id, modelTwoItem.IsAvailable);
 				}
 				else

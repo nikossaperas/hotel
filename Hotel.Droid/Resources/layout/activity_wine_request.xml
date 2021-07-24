@@ -61,39 +61,31 @@
             app:layout_constraintTop_toBottomOf="@+id/activity_wine_request_top_horizontal_guideline"
             app:layout_constraintBottom_toTopOf="@+id/activity_wine_request_bottom_horizontal_guideline"/>
 
-        <androidx.appcompat.widget.AppCompatImageView
-            android:id="@+id/activity_wine_request_barman_speech_bubble_imageview"
-            app:srcCompat="@drawable/barman_speech_bubble"
-            android:layout_width="92dp"
-            android:layout_height="92dp"
-            android:scaleType="fitCenter"
-            app:layout_constraintStart_toStartOf="@+id/activity_wine_request_center_vertical_speech_bubble_guideline"
-            app:layout_constraintBottom_toTopOf="@+id/activity_wine_request_barman_speech_bubble_horizontal_guideline"/>
+            <TextView
+                android:id="@+id/activity_wine_request_barman_speech_bubble_textview"
+                android:layout_width="92dp"
+                android:layout_height="92dp"
+                android:visibility="gone"
+                android:alpha="0"
+                android:paddingTop="4dp"
+                android:paddingLeft="4dp"
+                android:paddingRight="4dp"
+                android:paddingBottom="28dp"
+                android:background="@drawable/barman_speech_bubble"                         
+                android:textColor="@android:color/white"
+                android:textAlignment="center"
+                android:gravity="top"                
+                android:autoSizeTextType="uniform"
+                android:autoSizeMinTextSize="5sp"
+                android:autoSizeMaxTextSize="16sp"
+                android:autoSizeStepGranularity="1sp"
+                android:textAllCaps="false"
+                android:textSize="16sp"
+                android:fontFamily="@font/laila"
+                android:singleLine="false"
+                app:layout_constraintStart_toStartOf="@+id/activity_wine_request_center_vertical_speech_bubble_guideline"
+               app:layout_constraintBottom_toTopOf="@+id/activity_wine_request_barman_speech_bubble_horizontal_guideline"/>
 
-        <TextView
-            android:id="@+id/activity_wine_request_barman_speech_bubble_textview"
-            android:layout_width="92dp"
-            android:layout_height="92dp"
-            android:paddingTop="4dp"
-            android:paddingLeft="4dp"
-            android:paddingRight="4dp"
-            android:paddingBottom="20dp"
-            android:textColor="@android:color/white"
-            android:textAlignment="center"
-            android:gravity="top"           
-            android:autoSizeTextType="uniform"
-            android:autoSizeMinTextSize="5sp"
-            android:autoSizeMaxTextSize="16sp"
-            android:autoSizeStepGranularity="1sp"
-            android:textAllCaps="false"
-            android:textSize="16sp"
-            android:fontFamily="@font/laila"
-            android:singleLine="false"
-            app:layout_constraintStart_toStartOf="@+id/activity_wine_request_barman_speech_bubble_imageview"
-            app:layout_constraintEnd_toEndOf="@+id/activity_wine_request_barman_speech_bubble_imageview"
-            app:layout_constraintTop_toTopOf="@+id/activity_wine_request_barman_speech_bubble_imageview"
-            app:layout_constraintBottom_toBottomOf="@+id/activity_wine_request_barman_speech_bubble_imageview"/>
-         
         <View
             android:layout_width="match_parent"
             android:layout_height="0.1dp"
