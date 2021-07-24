@@ -20,8 +20,6 @@ using Google.Android.Material.Snackbar;
 using System.Threading.Tasks;
 using System.Net.Http;
 using Microsoft.AppCenter.Crashes;
-using AndroidX.AppCompat.Widget;
-using Android.Views.Animations;
 
 namespace Hotel.Droid.Activities
 {
@@ -32,9 +30,10 @@ namespace Hotel.Droid.Activities
 		private Button CategoryButtonZero { get; set; }
 		private Button CategoryButtonOne { get; set; }
 		private Button CategoryButtonTwo { get; set; }
-		private Button CategoryButtonThree { get; set; }		 
+		private Button CategoryButtonThree { get; set; }
 		private TextView BarmanSpeechBubbleTextView { get; set; }
 		private ConstraintLayout BarBasketConstraintLayout { get; set; }
+		private TextView BasketCountBadge { get; set; }
 		private int? SelectedCategoryIndex { get; set; }
 		private HotelBarConfiguration HotelBarConfiguration { get; set; }
 
@@ -72,11 +71,12 @@ namespace Hotel.Droid.Activities
 			this.CategoryButtonThree = this.FindViewById<Button>(Resource.Id.activity_wine_request_category_button_three);
 			this.WinesRecycler = this.FindViewById<RecyclerView>(Resource.Id.activity_wine_request_wines_recyclerView);
 			this.BarBasketConstraintLayout = this.FindViewById<ConstraintLayout>(Resource.Id.activity_wine_request_fab_constraint);
+			this.BasketCountBadge = this.FindViewById<TextView>(Resource.Id.activity_wine_request_fab_badge);
 
 			if (this.ParentView == null || this.CategoryButtonZero == null ||
 				this.CategoryButtonOne == null || this.CategoryButtonTwo == null ||
 				this.CategoryButtonThree == null || this.WinesRecycler == null || this.BarBasketConstraintLayout == null ||
-				this.BarmanSpeechBubbleTextView == null)
+				this.BarmanSpeechBubbleTextView == null || this.BasketCountBadge == null)
 				return;
 
 			if (this.WinesRecycler.GetLayoutManager() == null)
@@ -235,7 +235,7 @@ namespace Hotel.Droid.Activities
 		private void ShowCategoryProducts()
 		{
 			this.WinesRecycler.Visibility = ViewStates.Visible;
-			HideBarManDialog(animate:true);
+			HideBarManDialog(animate: true);
 
 			//Clear the existing showing Products
 			if (this.WinesRecycler.GetAdapter() == null)
@@ -278,16 +278,15 @@ namespace Hotel.Droid.Activities
 
 			var currentLocalTime = DroidUtils.GetCurrentLocalDateTime();
 			var barOpeningTime = currentLocalTime.Date.AddHours(this.HotelBarConfiguration.BarOpeningHour).AddMinutes(this.HotelBarConfiguration.BarOpeningMinutes);
-			var barClosingTime = currentLocalTime.Date.AddHours(this.HotelBarConfiguration.BarClosingHour).AddMinutes(this.HotelBarConfiguration.BarClosingMinutes);
+			var barClosingTime = currentLocalTime.Date.AddDays(1).AddHours(this.HotelBarConfiguration.BarClosingHour).AddMinutes(this.HotelBarConfiguration.BarClosingMinutes);
 
-			//TODO:Remove this!
-			//if (!(currentLocalTime >= barOpeningTime && currentLocalTime < barClosingTime))
-			//{
-			//	ShowBarmanDialog($"Hello!\nThe Bar opens at {this.HotelBarConfiguration.BarOpeningHour.ToString("00")}:{this.HotelBarConfiguration.BarOpeningMinutes.ToString("00")}.");
-			//	this.BarBasketConstraintLayout.Visibility = ViewStates.Gone;
-			//	this.SelectedCategoryIndex = null;
-			//	return;
-			//}
+			if (!(currentLocalTime >= barOpeningTime && currentLocalTime < barClosingTime))
+			{
+				ShowBarmanDialog($"Hello! The Bar is open from {this.HotelBarConfiguration.BarOpeningHour.ToString("00")}:{this.HotelBarConfiguration.BarOpeningMinutes.ToString("00")} unntil {this.HotelBarConfiguration.BarClosingHour.ToString("00")}:{this.HotelBarConfiguration.BarClosingMinutes.ToString("00")}.");				 
+				this.SelectedCategoryIndex = null;
+				ShowBasket();
+				return;
+			}
 
 			var barProductsMenu = ServicesProvider.WineRequestBasket.GetMenuModel();
 			if (barProductsMenu == null)
@@ -329,12 +328,13 @@ namespace Hotel.Droid.Activities
 						if (!UIHelper.IsActivityVisible(this))
 							return;
 
-						this.BarBasketConstraintLayout.Visibility = ServicesProvider.WineRequestBasket.GetBasketCount() > 0 ? ViewStates.Visible : ViewStates.Gone;
-
 						ShowCategoryProducts();
 
 						if (this.SelectedCategoryIndex != null)
 							SetSelectedCategoryButton((int)this.SelectedCategoryIndex);
+
+						ShowBasket();
+
 					});
 				});
 			}
@@ -347,7 +347,21 @@ namespace Hotel.Droid.Activities
 				if (this.SelectedCategoryIndex != null)
 					SetSelectedCategoryButton((int)this.SelectedCategoryIndex);
 
-				this.BarBasketConstraintLayout.Visibility = ServicesProvider.WineRequestBasket.GetBasketCount() > 0 ? ViewStates.Visible : ViewStates.Invisible;
+				ShowBasket();
+			}
+		}
+
+		private void ShowBasket()
+		{
+			if (ServicesProvider.WineRequestBasket.GetBasketCount() > 0 && this.SelectedCategoryIndex != null)
+			{
+				this.BarBasketConstraintLayout.Visibility = ViewStates.Visible;
+				this.BasketCountBadge.Text = ServicesProvider.WineRequestBasket.GetBasketCount().ToString();
+			}
+			else
+			{
+				this.BarBasketConstraintLayout.Visibility = ViewStates.Gone;
+				this.BasketCountBadge.Text = null;
 			}
 		}
 
@@ -412,7 +426,7 @@ namespace Hotel.Droid.Activities
 			Init();
 			base.OnResume();
 		}
-		
+
 		public override bool OnOptionsItemSelected(IMenuItem item)
 		{
 			if (item.ItemId == Android.Resource.Id.Home)
@@ -441,7 +455,7 @@ namespace Hotel.Droid.Activities
 				{
 					MainThread.BeginInvokeOnMainThread(() =>
 					{
-						wineRequestActivity.HideBarManDialog(animate:false);
+						wineRequestActivity.HideBarManDialog(animate: false);
 					});
 				}
 			}

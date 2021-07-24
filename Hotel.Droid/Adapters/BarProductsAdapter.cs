@@ -15,10 +15,11 @@ using Hotel.Droid.Helpers;
 using FFImageLoading;
 using Microsoft.AppCenter.Crashes;
 using AndroidX.Core.Content;
+using Hotel.Droid.Services;
 
 namespace Hotel.Droid.Adapters
 {
-	public class BarProductsAdapter: RecyclerView.Adapter, IHotelAdapter
+	public class BarProductsAdapter : RecyclerView.Adapter, IHotelAdapter
 	{
 		private BarProducts BarProducts { get; set; }
 		private BarProduct[] CategoryProducts { get; set; }
@@ -70,7 +71,12 @@ namespace Hotel.Droid.Adapters
 				if (modelOneItem != null)
 				{
 					itemHolder.ImageViewOne.Tag = modelOneItem.Id.ToString();
-					itemHolder.ImageViewOne.SetImageDrawable(ContextCompat.GetDrawable(itemHolder.ImageViewOne.Context,Resource.Drawable.wine_image_loading));
+
+					if (!ServicesProvider.ImageKeysHolder.IsImageInCache(modelOneItem.Image, Enums.ImageType.BarProduct.ToString()))
+						itemHolder.ImageViewOne.SetImageDrawable(ContextCompat.GetDrawable(itemHolder.ImageViewOne.Context, Resource.Drawable.wine_image_loading));
+					else
+						itemHolder.ImageViewOne.SetImageDrawable(null);
+
 					SetImageOne(itemHolder, modelOneItem.Image, modelOneItem.Id, modelOneItem.IsAvailable);
 				}
 				else
@@ -82,13 +88,18 @@ namespace Hotel.Droid.Adapters
 				if (modelTwoItem != null)
 				{
 					itemHolder.ImageViewTwo.Tag = modelTwoItem.Id.ToString();
-					itemHolder.ImageViewTwo.SetImageDrawable(ContextCompat.GetDrawable(itemHolder.ImageViewTwo.Context,Resource.Drawable.wine_image_loading));
+
+					if (!ServicesProvider.ImageKeysHolder.IsImageInCache(modelOneItem.Image, Enums.ImageType.BarProduct.ToString()))
+						itemHolder.ImageViewTwo.SetImageDrawable(ContextCompat.GetDrawable(itemHolder.ImageViewTwo.Context, Resource.Drawable.wine_image_loading));
+					else
+						itemHolder.ImageViewTwo.SetImageDrawable(null);
+
 					SetImageTwo(itemHolder, modelTwoItem.Image, modelTwoItem.Id, modelTwoItem.IsAvailable);
 				}
 				else
 				{
-					itemHolder.ImageViewTwo.Tag = null;					 
-					itemHolder.ImageViewTwo.SetImageDrawable(null);					 
+					itemHolder.ImageViewTwo.Tag = null;
+					itemHolder.ImageViewTwo.SetImageDrawable(null);
 				}
 			}
 		}
@@ -107,6 +118,9 @@ namespace Hotel.Droid.Adapters
 						 .DownSample(imagePixelsWidth, imagePixelsHeight)
 						 .Retry(Constants.ImageRetryAttempts)
 						 .AsBitmapDrawableAsync();
+
+					if (drawableOne != null)
+						ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.BarProduct.ToString(), imageName);
 
 					Bitmap blackAndWhiteBitmap = null;
 					if (!isAvailable)
@@ -148,6 +162,9 @@ namespace Hotel.Droid.Adapters
 						 .DownSample(imagePixelsWidth, imagePixelsHeight)
 						 .Retry(Constants.ImageRetryAttempts)
 						 .AsBitmapDrawableAsync();
+
+					if (drawableTwo != null)
+						ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.BarProduct.ToString(), imageName);
 
 					Bitmap blackAndWhiteBitmap = null;
 					if (!isAvailable)
@@ -203,7 +220,7 @@ namespace Hotel.Droid.Adapters
 
 		public void Destroy()
 		{
-			 
+
 		}
 	}
 }

@@ -179,7 +179,8 @@ namespace Framework.Common
 			Info,
 			Norifiacation,
 			MealRequest,
-			ThingsToDo
+			ThingsToDo,
+			BarProduct
 		}
 
 		public enum AmenitiesRequest
