@@ -26,7 +26,8 @@ namespace Hotel.iOS
 
 			var additionalHeight = (navigationBarHeight+statusBarHeight)*0.44; //(1-0.56 = 0.44)
 
-			this.BarLineLayoutConstraint.Constant = (float)additionalHeight;
+			this.BarLineBottomLayoutConstraint.Constant = (float)additionalHeight;
+			this.BarLineTopLayoutConstraint.Constant = (float)additionalHeight;
 		}
 
 		public override void ViewWillAppear(bool animated)

@@ -13,21 +13,29 @@ namespace Hotel.iOS
 	partial class WineRequestViewController
 	{
 		[Outlet]
-		UIKit.NSLayoutConstraint BarLineLayoutConstraint { get; set; }
+		UIKit.NSLayoutConstraint BarLineBottomLayoutConstraint { get; set; }
+
+		[Outlet]
+		UIKit.NSLayoutConstraint BarLineTopLayoutConstraint { get; set; }
 
 		[Outlet]
 		UIKit.NSLayoutConstraint BarmanTopLayoutConstraint { get; set; }
 		
 		void ReleaseDesignerOutlets ()
 		{
-			if (BarLineLayoutConstraint != null) {
-				BarLineLayoutConstraint.Dispose ();
-				BarLineLayoutConstraint = null;
+			if (BarLineBottomLayoutConstraint != null) {
+				BarLineBottomLayoutConstraint.Dispose ();
+				BarLineBottomLayoutConstraint = null;
 			}
 
 			if (BarmanTopLayoutConstraint != null) {
 				BarmanTopLayoutConstraint.Dispose ();
 				BarmanTopLayoutConstraint = null;
+			}
+
+			if (BarLineTopLayoutConstraint != null) {
+				BarLineTopLayoutConstraint.Dispose ();
+				BarLineTopLayoutConstraint = null;
 			}
 		}
 	}

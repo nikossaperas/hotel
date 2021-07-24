@@ -5997,29 +5997,24 @@
                                 </constraints>
                             </imageView>
                             <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="QOO-Bl-wtu">
-                                <rect key="frame" x="0.0" y="73.333333333333314" width="390" height="144"/>
+                                <rect key="frame" x="0.0" y="93.666666666666657" width="390" height="123.66666666666666"/>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="144" id="rf9-GQ-9Yp"/>
-                                </constraints>
                                 <collectionViewFlowLayout key="collectionViewLayout" scrollDirection="horizontal" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="GlT-Kn-wlX">
                                     <size key="itemSize" width="128" height="128"/>
                                     <size key="headerReferenceSize" width="0.0" height="0.0"/>
                                     <size key="footerReferenceSize" width="0.0" height="0.0"/>
                                     <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
                                 </collectionViewFlowLayout>
-                                <cells>
-                                    <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="WinesCollectionViewCell" id="xUY-Zg-J9n">
-                                        <rect key="frame" x="0.0" y="8" width="128" height="128"/>
-                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                        <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="62H-CQ-ZZ5">
-                                            <rect key="frame" x="0.0" y="0.0" width="128" height="128"/>
-                                            <autoresizingMask key="autoresizingMask"/>
-                                        </collectionViewCellContentView>
-                                    </collectionViewCell>
-                                </cells>
+                                <cells/>
                             </collectionView>
-                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="YB4-cG-y4I" userLabel="Bar Line View">
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="JLj-sr-iZi" userLabel="Bar Top Line View">
+                                <rect key="frame" x="0.0" y="92.666666666666671" width="390" height="1"/>
+                                <color key="backgroundColor" systemColor="systemGreenColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="1" id="pVS-Vs-XaL"/>
+                                </constraints>
+                            </view>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="YB4-cG-y4I" userLabel="Bar Bottom Line View">
                                 <rect key="frame" x="0.0" y="217.33333333333334" width="390" height="1"/>
                                 <color key="backgroundColor" red="0.59999999999999998" green="0.0" blue="0.0" alpha="1" colorSpace="calibratedRGB"/>
                                 <constraints>
@@ -6101,18 +6096,24 @@
                             <constraint firstItem="Ahj-V4-QHb" firstAttribute="centerX" secondItem="qAa-Rl-frI" secondAttribute="centerX" id="3Fb-Gk-pfo"/>
                             <constraint firstItem="Ahj-V4-QHb" firstAttribute="top" secondItem="npw-7l-bvQ" secondAttribute="bottom" id="9FU-7J-Tik"/>
                             <constraint firstItem="npw-7l-bvQ" firstAttribute="width" secondItem="qAa-Rl-frI" secondAttribute="width" id="9KF-yX-xbo"/>
+                            <constraint firstItem="JLj-sr-iZi" firstAttribute="centerX" secondItem="qAa-Rl-frI" secondAttribute="centerX" id="9hl-05-M5X"/>
                             <constraint firstItem="npw-7l-bvQ" firstAttribute="centerX" secondItem="qAa-Rl-frI" secondAttribute="centerX" id="DGy-kf-C2w"/>
                             <constraint firstItem="YB4-cG-y4I" firstAttribute="bottom" secondItem="npw-7l-bvQ" secondAttribute="bottom" multiplier="0.56" id="EQu-I5-l1N"/>
                             <constraint firstItem="QOO-Bl-wtu" firstAttribute="width" secondItem="qAa-Rl-frI" secondAttribute="width" id="Fia-eB-EOM"/>
                             <constraint firstItem="ebM-Ir-ktC" firstAttribute="top" secondItem="Ahj-V4-QHb" secondAttribute="bottom" id="H51-mq-ZSB"/>
                             <constraint firstItem="QOO-Bl-wtu" firstAttribute="centerX" secondItem="qAa-Rl-frI" secondAttribute="centerX" id="L0X-mH-DKW"/>
                             <constraint firstItem="QOO-Bl-wtu" firstAttribute="bottom" secondItem="YB4-cG-y4I" secondAttribute="top" id="MXM-ea-5U6"/>
+                            <constraint firstItem="JLj-sr-iZi" firstAttribute="bottom" secondItem="npw-7l-bvQ" secondAttribute="bottom" multiplier="0.24" id="QKC-mc-iC6"/>
+                            <constraint firstItem="JLj-sr-iZi" firstAttribute="width" secondItem="qAa-Rl-frI" secondAttribute="width" id="Rst-wa-cMK"/>
                             <constraint firstItem="Ahj-V4-QHb" firstAttribute="width" secondItem="qAa-Rl-frI" secondAttribute="width" id="Xr0-HR-Daf"/>
+                            <constraint firstItem="QOO-Bl-wtu" firstAttribute="top" secondItem="JLj-sr-iZi" secondAttribute="bottom" id="jVa-xl-qKW"/>
                             <constraint firstItem="YB4-cG-y4I" firstAttribute="centerX" secondItem="qAa-Rl-frI" secondAttribute="centerX" id="kRN-4V-MO1"/>
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="BarLineBottomLayoutConstraint" destination="EQu-I5-l1N" id="ec3-ah-gAw"/>
                         <outlet property="BarLineLayoutConstraint" destination="EQu-I5-l1N" id="bdt-7n-UFT"/>
+                        <outlet property="BarLineTopLayoutConstraint" destination="QKC-mc-iC6" id="WkH-V3-ryz"/>
                         <outlet property="BarmanTopLayoutConstraint" destination="0en-Xp-gv5" id="aSR-JU-QTc"/>
                     </connections>
                 </viewController>
