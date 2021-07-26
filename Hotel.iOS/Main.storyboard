@@ -6115,6 +6115,11 @@
                         <outlet property="BarLineLayoutConstraint" destination="EQu-I5-l1N" id="bdt-7n-UFT"/>
                         <outlet property="BarLineTopLayoutConstraint" destination="QKC-mc-iC6" id="WkH-V3-ryz"/>
                         <outlet property="BarmanTopLayoutConstraint" destination="0en-Xp-gv5" id="aSR-JU-QTc"/>
+                        <outlet property="CategoryButtonOne" destination="LJO-kA-C89" id="krb-75-byA"/>
+                        <outlet property="CategoryButtonThree" destination="Bht-yJ-XVg" id="2AG-KD-94E"/>
+                        <outlet property="CategoryButtonTwo" destination="Hw6-7L-TWs" id="35X-zn-XOO"/>
+                        <outlet property="CategoryButtonZero" destination="1qg-rX-MZu" id="zyw-Qc-cha"/>
+                        <outlet property="WinesCollectionView" destination="QOO-Bl-wtu" id="0au-Y9-G9k"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="ya5-Hq-c5b" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>

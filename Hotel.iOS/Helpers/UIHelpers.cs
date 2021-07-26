@@ -234,6 +234,11 @@ namespace Hotel.iOS.Helpers
             return GetCGColorFromRGB(153, 0, 0);
         }
 
+        public static CGColor GetWhiteColor()
+        {
+            return GetCGColorFromRGB(255,255,255);
+        }
+
         public static int GetBasketHeaderCellHeight()
         {            
             return 122;
