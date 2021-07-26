@@ -46,10 +46,11 @@ namespace Hotel.iOS
 			float statusBarHeight = (float)UIApplication.SharedApplication.StatusBarFrame.Height;
 			this.BarmanTopLayoutConstraint.Constant = navigationBarHeight + statusBarHeight;
 
-			var additionalHeight = (navigationBarHeight+statusBarHeight)*0.44; //(1-0.56 = 0.44)
+			var additionalHeightBottom = (navigationBarHeight+statusBarHeight)*0.44; //(1-0.56 = 0.44)
+			this.BarLineBottomLayoutConstraint.Constant = (float)additionalHeightBottom;
 
-			this.BarLineBottomLayoutConstraint.Constant = (float)additionalHeight;
-			this.BarLineTopLayoutConstraint.Constant = (float)additionalHeight;
+			var additionalHeightTop = (navigationBarHeight + statusBarHeight) * 0.76; //(1-0.24 = 0.76)
+			this.BarLineTopLayoutConstraint.Constant = (float)additionalHeightTop;
 
 			//Set the Basket Button
 			this.BasketButton.ImageEdgeInsets = new UIEdgeInsets(11, 11, 11, 11);
