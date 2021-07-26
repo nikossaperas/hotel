@@ -1338,7 +1338,7 @@
                                                                 </constraints>
                                                             </view>
                                                             <view contentMode="scaleToFill" id="7bF-IU-AXk" userLabel="Breakfast In Bed View">
-                                                                <rect key="frame" x="203" y="0.0" width="203" height="80"/>
+                                                                <rect key="frame" x="184" y="0.0" width="184" height="80"/>
                                                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                                 <subviews>
                                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="yXd-Km-PHM" userLabel="BreakFastInBed Button Label Wrapper View">
@@ -1390,7 +1390,7 @@
                                                         <rect key="frame" x="0.0" y="91" width="368" height="80"/>
                                                         <subviews>
                                                             <view contentMode="scaleToFill" id="YLB-Wc-Ozl" userLabel="WineCoctail Request View">
-                                                                <rect key="frame" x="0.0" y="0.0" width="203" height="80"/>
+                                                                <rect key="frame" x="0.0" y="0.0" width="184" height="80"/>
                                                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                                 <subviews>
                                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="S5m-yl-XlD" userLabel="WineCoctail Request Button Label Wrapper View">
@@ -1433,7 +1433,7 @@
                                                                 </constraints>
                                                             </view>
                                                             <view contentMode="scaleToFill" id="NcU-8c-1ky" userLabel="AirCondition Request View">
-                                                                <rect key="frame" x="203" y="0.0" width="203" height="80"/>
+                                                                <rect key="frame" x="184" y="0.0" width="184" height="80"/>
                                                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                                 <subviews>
                                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="P3B-7P-b7V" userLabel="AirCondition Request Button Label Wrapper View">
@@ -1484,7 +1484,7 @@
                                                         <rect key="frame" x="0.0" y="171" width="368" height="80"/>
                                                         <subviews>
                                                             <view contentMode="scaleToFill" id="I1n-Y8-s3r" userLabel="Extra Amenities Request View">
-                                                                <rect key="frame" x="0.0" y="0.0" width="203" height="80"/>
+                                                                <rect key="frame" x="0.0" y="0.0" width="184" height="80"/>
                                                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                                 <subviews>
                                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="QV5-gf-rQa" userLabel="Extra Amenities Request Button Label Wrapper View">
@@ -1527,7 +1527,7 @@
                                                                 </constraints>
                                                             </view>
                                                             <view contentMode="scaleToFill" id="3Pf-BN-PMa" userLabel="Meal Request Wrapper View">
-                                                                <rect key="frame" x="203" y="0.0" width="203" height="80"/>
+                                                                <rect key="frame" x="184" y="0.0" width="184" height="80"/>
                                                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                                 <subviews>
                                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="l5q-s2-Juz" userLabel="Meal Request Button Label Wrapper View">
@@ -1651,7 +1651,7 @@
                                                                 </constraints>
                                                             </view>
                                                             <view contentMode="scaleToFill" id="Wgz-wK-6cv" userLabel="HotelShop View">
-                                                                <rect key="frame" x="203" y="0.0" width="203" height="80"/>
+                                                                <rect key="frame" x="184" y="0.0" width="184" height="80"/>
                                                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                                 <subviews>
                                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="pk9-lx-KNl" userLabel="HotelShop Button Label Wrapper View">
@@ -1703,7 +1703,7 @@
                                                         <rect key="frame" x="0.0" y="91" width="368" height="80"/>
                                                         <subviews>
                                                             <view contentMode="scaleToFill" id="zrJ-a1-9el" userLabel="Early Check In Request View">
-                                                                <rect key="frame" x="0.0" y="0.0" width="203" height="80"/>
+                                                                <rect key="frame" x="0.0" y="0.0" width="184" height="80"/>
                                                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                                 <subviews>
                                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="F7w-oP-Dwl" userLabel="Early Check In Request Button Label Wrapper View">
@@ -1746,7 +1746,7 @@
                                                                 </constraints>
                                                             </view>
                                                             <view contentMode="scaleToFill" id="EbE-Ex-qZP" userLabel="Early Check Out Request View">
-                                                                <rect key="frame" x="203" y="0.0" width="203" height="80"/>
+                                                                <rect key="frame" x="184" y="0.0" width="184" height="80"/>
                                                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                                 <subviews>
                                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="VZ0-0H-Gku" userLabel="Early Check Out Button Label Wrapper View">
@@ -1797,7 +1797,7 @@
                                                         <rect key="frame" x="0.0" y="171" width="368" height="80"/>
                                                         <subviews>
                                                             <view contentMode="scaleToFill" id="c78-GR-1V0" userLabel="Baggage Request View">
-                                                                <rect key="frame" x="0.0" y="0.0" width="203" height="80"/>
+                                                                <rect key="frame" x="0.0" y="0.0" width="184" height="80"/>
                                                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                                 <subviews>
                                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ImC-a8-z7X" userLabel="Baggage Request Button Label Wrapper View">
@@ -1840,7 +1840,7 @@
                                                                 </constraints>
                                                             </view>
                                                             <view contentMode="scaleToFill" id="V9h-wH-JFQ" userLabel="Transfer Request View">
-                                                                <rect key="frame" x="203" y="0.0" width="203" height="80"/>
+                                                                <rect key="frame" x="184" y="0.0" width="184" height="80"/>
                                                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                                 <subviews>
                                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="OIq-QB-IRz" userLabel="Transfer Request Button Label Wrapper View">
@@ -3923,7 +3923,7 @@
                                         <rect key="frame" x="0.0" y="167.33333396911621" width="390" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="gkm-7X-Zvu" id="PCm-Br-hJi">
-                                            <rect key="frame" x="0.0" y="0.0" width="428" height="44"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="390" height="44"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ZUc-Tz-lEB" userLabel="Total Label">
@@ -5996,7 +5996,7 @@
                                     <constraint firstAttribute="width" secondItem="npw-7l-bvQ" secondAttribute="height" multiplier="1:1" id="xAd-hb-0pC"/>
                                 </constraints>
                             </imageView>
-                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="QOO-Bl-wtu" userLabel="Wines Collection View">
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="QOO-Bl-wtu" userLabel="Wines Collection View">
                                 <rect key="frame" x="0.0" y="93.666666666666657" width="390" height="123.66666666666666"/>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <collectionViewFlowLayout key="collectionViewLayout" scrollDirection="horizontal" minimumLineSpacing="10" minimumInteritemSpacing="10" id="GlT-Kn-wlX">

@@ -449,6 +449,7 @@ namespace Hotel.iOS
 					if (string.IsNullOrEmpty(this.ImageOneName))
 						return;
 
+					//TODO: Make this call async and check the image tag before applying the image
 					ImageService.Instance.LoadUrl(Urls.GetBarProductImageUrl(this.ImageOneName, UIHelpers.GetPixelsFromPoints((int)this.BarProductsCell.ImageViewOne.Frame.Size.Width), UIHelpers.GetPixelsFromPoints((int)this.BarProductsCell.ImageViewOne.Frame.Size.Height)))
 						.LoadingPlaceholder("Loading", FFImageLoading.Work.ImageSource.ApplicationBundle).Retry(Framework.Common.Constants.ImageRetryAttempts)
 						.FadeAnimation(true)
@@ -469,6 +470,7 @@ namespace Hotel.iOS
 					if (string.IsNullOrEmpty(this.ImageTwoName))
 						return;
 
+					//TODO: Make this call async and check the image tag before applying the image
 					ImageService.Instance.LoadUrl(Urls.GetBarProductImageUrl(this.ImageTwoName, UIHelpers.GetPixelsFromPoints((int)this.BarProductsCell.ImageViewTwo.Frame.Size.Width), UIHelpers.GetPixelsFromPoints((int)this.BarProductsCell.ImageViewTwo.Frame.Size.Height)))
 						.LoadingPlaceholder("Loading", FFImageLoading.Work.ImageSource.ApplicationBundle).Retry(Framework.Common.Constants.ImageRetryAttempts)
 						.FadeAnimation(true)
