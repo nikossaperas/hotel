@@ -14,47 +14,47 @@
             <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="h8R-7b-apd" userLabel="Product Two Image View">
-                    <rect key="frame" x="131.5" y="89.5" width="358" height="717"/>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="g20-op-eBc" userLabel="First Guidline View">
+                    <rect key="frame" x="78.5" y="0.0" width="0.0" height="896"/>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     <constraints>
-                        <constraint firstAttribute="width" secondItem="h8R-7b-apd" secondAttribute="height" multiplier="1:2" id="r61-5A-WV0"/>
+                        <constraint firstAttribute="width" id="6va-B6-D2E"/>
                     </constraints>
-                </imageView>
+                </view>
                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="CK0-vf-7dm" userLabel="Product One Image View">
-                    <rect key="frame" x="-75.5" y="89.5" width="358" height="717"/>
+                    <rect key="frame" x="-100.5" y="179" width="358.5" height="717"/>
                     <constraints>
                         <constraint firstAttribute="width" secondItem="CK0-vf-7dm" secondAttribute="height" multiplier="1:2" id="nxZ-N6-4I7"/>
                     </constraints>
                 </imageView>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="HsE-sI-PV1" userLabel="First Vertial GuideLine View">
-                    <rect key="frame" x="103.5" y="0.0" width="0.0" height="896"/>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="d19-Da-dFV" userLabel="Second Guidline View">
+                    <rect key="frame" x="331" y="0.0" width="0.0" height="896"/>
                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     <constraints>
-                        <constraint firstAttribute="width" id="Gg9-ev-J7c"/>
+                        <constraint firstAttribute="width" id="eZP-ux-HhL"/>
                     </constraints>
                 </view>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="7TY-KJ-MXz" userLabel="Second Vertival GuideLine View">
-                    <rect key="frame" x="310.5" y="0.0" width="0.0" height="896"/>
-                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="h8R-7b-apd" userLabel="Product Two Image View">
+                    <rect key="frame" x="152" y="179" width="358.5" height="717"/>
                     <constraints>
-                        <constraint firstAttribute="width" id="Qld-Sy-tEe"/>
+                        <constraint firstAttribute="width" secondItem="h8R-7b-apd" secondAttribute="height" multiplier="1:2" id="r61-5A-WV0"/>
                     </constraints>
-                </view>
+                </imageView>
             </subviews>
             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <constraints>
-                <constraint firstItem="CK0-vf-7dm" firstAttribute="centerY" secondItem="iN0-l3-epB" secondAttribute="centerY" id="7zT-i2-zyQ"/>
-                <constraint firstItem="7TY-KJ-MXz" firstAttribute="centerY" secondItem="iN0-l3-epB" secondAttribute="centerY" id="PuC-5I-25R"/>
-                <constraint firstItem="HsE-sI-PV1" firstAttribute="centerY" secondItem="iN0-l3-epB" secondAttribute="centerY" id="TFe-8J-c2A"/>
-                <constraint firstItem="h8R-7b-apd" firstAttribute="centerY" secondItem="iN0-l3-epB" secondAttribute="centerY" id="Wx0-HS-GOo"/>
-                <constraint firstItem="CK0-vf-7dm" firstAttribute="centerX" secondItem="HsE-sI-PV1" secondAttribute="centerX" id="YvD-M9-N8P"/>
-                <constraint firstItem="7TY-KJ-MXz" firstAttribute="centerX" secondItem="iN0-l3-epB" secondAttribute="centerX" multiplier="1.5" id="a48-G4-U51"/>
+                <constraint firstItem="g20-op-eBc" firstAttribute="trailing" secondItem="iN0-l3-epB" secondAttribute="trailing" multiplier="0.19" id="1hK-ke-Y5V"/>
+                <constraint firstItem="g20-op-eBc" firstAttribute="centerY" secondItem="iN0-l3-epB" secondAttribute="centerY" id="25o-Vc-wnr"/>
+                <constraint firstItem="CK0-vf-7dm" firstAttribute="bottom" secondItem="iN0-l3-epB" secondAttribute="bottom" id="Dwi-jF-J2g"/>
+                <constraint firstItem="h8R-7b-apd" firstAttribute="bottom" secondItem="iN0-l3-epB" secondAttribute="bottom" id="G3y-JZ-KBa"/>
+                <constraint firstItem="d19-Da-dFV" firstAttribute="centerY" secondItem="iN0-l3-epB" secondAttribute="centerY" id="Lre-3O-NHh"/>
                 <constraint firstItem="CK0-vf-7dm" firstAttribute="height" secondItem="iN0-l3-epB" secondAttribute="height" multiplier="0.8" id="ahx-8q-0zX"/>
+                <constraint firstItem="g20-op-eBc" firstAttribute="height" secondItem="iN0-l3-epB" secondAttribute="height" id="fMz-Pd-fYA"/>
                 <constraint firstItem="h8R-7b-apd" firstAttribute="height" secondItem="iN0-l3-epB" secondAttribute="height" multiplier="0.8" id="fvP-fm-5cV"/>
-                <constraint firstItem="h8R-7b-apd" firstAttribute="centerX" secondItem="7TY-KJ-MXz" secondAttribute="centerX" id="msa-14-Njm"/>
-                <constraint firstItem="HsE-sI-PV1" firstAttribute="height" secondItem="iN0-l3-epB" secondAttribute="height" id="pDd-5R-EWT"/>
-                <constraint firstItem="7TY-KJ-MXz" firstAttribute="height" secondItem="iN0-l3-epB" secondAttribute="height" id="ym8-EZ-HxE"/>
-                <constraint firstItem="HsE-sI-PV1" firstAttribute="centerX" secondItem="iN0-l3-epB" secondAttribute="centerX" multiplier="0.5" id="z0J-UN-csw"/>
+                <constraint firstItem="d19-Da-dFV" firstAttribute="height" secondItem="iN0-l3-epB" secondAttribute="height" id="fyY-yp-V1L"/>
+                <constraint firstItem="CK0-vf-7dm" firstAttribute="centerX" secondItem="g20-op-eBc" secondAttribute="centerX" id="mry-xz-Uy6"/>
+                <constraint firstItem="h8R-7b-apd" firstAttribute="centerX" secondItem="d19-Da-dFV" secondAttribute="centerX" id="ukb-tF-JMU"/>
+                <constraint firstItem="d19-Da-dFV" firstAttribute="trailing" secondItem="iN0-l3-epB" secondAttribute="trailing" multiplier="0.8" id="xMd-Ui-btN"/>
             </constraints>
             <connections>
                 <outlet property="ProductOneImageView" destination="h8R-7b-apd" id="Y6G-xU-qb9"/>
