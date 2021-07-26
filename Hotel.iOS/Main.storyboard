@@ -5996,7 +5996,7 @@
                                     <constraint firstAttribute="width" secondItem="npw-7l-bvQ" secondAttribute="height" multiplier="1:1" id="xAd-hb-0pC"/>
                                 </constraints>
                             </imageView>
-                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="QOO-Bl-wtu" userLabel="Wines Collection View">
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="QOO-Bl-wtu" userLabel="Wines Collection View">
                                 <rect key="frame" x="0.0" y="93.666666666666657" width="390" height="123.66666666666666"/>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <collectionViewFlowLayout key="collectionViewLayout" scrollDirection="horizontal" minimumLineSpacing="10" minimumInteritemSpacing="10" id="GlT-Kn-wlX">
@@ -6088,6 +6088,16 @@
                                     <constraint firstItem="1qg-rX-MZu" firstAttribute="centerY" secondItem="Ahj-V4-QHb" secondAttribute="centerY" multiplier="0.5" id="vCc-sW-5CG"/>
                                 </constraints>
                             </view>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="bXW-tP-wRs" userLabel="Basket Button">
+                                <rect key="frame" x="162" y="733" width="66" height="66"/>
+                                <color key="backgroundColor" red="0.74509803919999995" green="0.80000000000000004" blue="0.85882352939999995" alpha="1" colorSpace="calibratedRGB"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="66" id="7WW-gV-2bi"/>
+                                    <constraint firstAttribute="width" constant="66" id="IYK-zi-t5J"/>
+                                </constraints>
+                                <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <state key="normal" title="Button" image="MealRequest"/>
+                            </button>
                         </subviews>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
@@ -6106,15 +6116,17 @@
                             <constraint firstItem="JLj-sr-iZi" firstAttribute="bottom" secondItem="npw-7l-bvQ" secondAttribute="bottom" multiplier="0.24" id="QKC-mc-iC6"/>
                             <constraint firstItem="JLj-sr-iZi" firstAttribute="width" secondItem="qAa-Rl-frI" secondAttribute="width" id="Rst-wa-cMK"/>
                             <constraint firstItem="Ahj-V4-QHb" firstAttribute="width" secondItem="qAa-Rl-frI" secondAttribute="width" id="Xr0-HR-Daf"/>
+                            <constraint firstItem="bXW-tP-wRs" firstAttribute="bottom" secondItem="ebM-Ir-ktC" secondAttribute="top" constant="-11" id="fCE-ml-Po5"/>
                             <constraint firstItem="QOO-Bl-wtu" firstAttribute="top" secondItem="JLj-sr-iZi" secondAttribute="bottom" id="jVa-xl-qKW"/>
                             <constraint firstItem="YB4-cG-y4I" firstAttribute="centerX" secondItem="qAa-Rl-frI" secondAttribute="centerX" id="kRN-4V-MO1"/>
+                            <constraint firstItem="bXW-tP-wRs" firstAttribute="centerX" secondItem="qAa-Rl-frI" secondAttribute="centerX" id="o4N-AW-Ri0"/>
                         </constraints>
                     </view>
                     <connections>
                         <outlet property="BarLineBottomLayoutConstraint" destination="EQu-I5-l1N" id="ec3-ah-gAw"/>
-                        <outlet property="BarLineLayoutConstraint" destination="EQu-I5-l1N" id="bdt-7n-UFT"/>
                         <outlet property="BarLineTopLayoutConstraint" destination="QKC-mc-iC6" id="WkH-V3-ryz"/>
                         <outlet property="BarmanTopLayoutConstraint" destination="0en-Xp-gv5" id="aSR-JU-QTc"/>
+                        <outlet property="BasketButton" destination="bXW-tP-wRs" id="wNa-T1-Zei"/>
                         <outlet property="CategoryButtonOne" destination="LJO-kA-C89" id="krb-75-byA"/>
                         <outlet property="CategoryButtonThree" destination="Bht-yJ-XVg" id="2AG-KD-94E"/>
                         <outlet property="CategoryButtonTwo" destination="Hw6-7L-TWs" id="35X-zn-XOO"/>

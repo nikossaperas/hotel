@@ -7,6 +7,9 @@ namespace Hotel.iOS.CustomViews
 {
     public partial class BarProductsCell : UIView
     {
+        public UIImageView ImageViewOne => this.ProductOneImageView;
+        public UIImageView ImageViewTwo => this.ProductTwoImageView;
+
         public BarProductsCell(IntPtr handle) : base(handle)
         {
 

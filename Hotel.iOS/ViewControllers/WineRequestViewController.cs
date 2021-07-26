@@ -1,15 +1,23 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using CoreGraphics;
+using Foundation;
 using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
+using Hotel.iOS.CustomViews;
 using Hotel.iOS.Helpers;
 using Hotel.iOS.Services;
 using Newtonsoft.Json;
 using TTGSnackBar;
 using UIKit;
 using Xamarin.Essentials;
+using ObjCRuntime;
+using FFImageLoading;
+using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.iOS
 {
@@ -18,6 +26,7 @@ namespace Hotel.iOS
 		private CancellationTokenSource GetBarProductsCTS { get; set; }
 		private int? SelectedCategoryIndex { get; set; }
 		private HotelBarConfiguration HotelBarConfiguration { get; set; }
+		private UILabel BasketItemsCountBadgeUILabel { get; set; }
 
 
 		public WineRequestViewController (IntPtr handle) : base (handle)
@@ -41,6 +50,20 @@ namespace Hotel.iOS
 
 			this.BarLineBottomLayoutConstraint.Constant = (float)additionalHeight;
 			this.BarLineTopLayoutConstraint.Constant = (float)additionalHeight;
+
+			//Set the Basket Button
+			this.BasketButton.ImageEdgeInsets = new UIEdgeInsets(11, 11, 11, 11);
+			this.BasketButton.Layer.CornerRadius = this.BasketButton.Frame.Size.Height / 2;
+
+			//Collection View
+			this.WinesCollectionView.RegisterClassForCell(typeof(BarProductsCollectionViewCell), new NSString("BarProductsCellId"));
+			this.WinesCollectionView.CollectionViewLayout = new WinesCollectionViewLayout(this.WinesCollectionView);
+			this.WinesCollectionView.CollectionViewLayout.RegisterClassForDecorationView(typeof(WinesCollectionDecorationView), new NSString("WinesCollectionDecorationView"));
+			this.WinesCollectionView.Delegate = new WinesCollectionViewDelegate();
+			this.WinesCollectionView.PagingEnabled = true;
+			this.WinesCollectionView.ClipsToBounds = true;
+			this.WinesCollectionView.ScrollEnabled = true;
+
 		}
 
 		public override void ViewWillAppear(bool animated)
@@ -79,6 +102,17 @@ namespace Hotel.iOS
 
 		private void InitFlow()
 		{
+			//Set the Basket Count Label
+			this.BasketItemsCountBadgeUILabel = new UILabel() { Frame = new CoreGraphics.CGRect(44, 0, 22, 22) };
+			this.BasketItemsCountBadgeUILabel.BackgroundColor = UIColor.Red;
+			this.BasketItemsCountBadgeUILabel.Layer.MasksToBounds = true;
+			this.BasketItemsCountBadgeUILabel.Layer.CornerRadius = 11;
+			this.BasketItemsCountBadgeUILabel.TextAlignment = UITextAlignment.Center;
+			this.BasketItemsCountBadgeUILabel.TextColor = UIColor.White;
+
+			this.BasketButton.AddSubview(this.BasketItemsCountBadgeUILabel);
+			this.BasketButton.BringSubviewToFront(this.BasketItemsCountBadgeUILabel);
+
 			//Check the Cache first for the Hotelconfiguration object - if not exists show error and return
 			string hotelConfigurationJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
 			if (string.IsNullOrEmpty(hotelConfigurationJsonString))
@@ -88,7 +122,7 @@ namespace Hotel.iOS
 					//Show Snackbar!
 					TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
 					{
-						Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds),
+						Duration = TimeSpan.FromSeconds(Framework.Common.Constants.AlertShowDurationSeconds),
 						BottomMargin = UIHelpers.GetSnackBarBottomMargin()
 					};
 					messageSnackBar.Show();
@@ -104,13 +138,14 @@ namespace Hotel.iOS
 			var barOpeningTime = currentLocalTime.Date.AddHours(this.HotelBarConfiguration.BarOpeningHour).AddMinutes(this.HotelBarConfiguration.BarOpeningMinutes);
 			var barClosingTime = currentLocalTime.Date.AddDays(1).AddHours(this.HotelBarConfiguration.BarClosingHour).AddMinutes(this.HotelBarConfiguration.BarClosingMinutes);
 
-			if (!(currentLocalTime >= barOpeningTime && currentLocalTime < barClosingTime))
-			{
-				ShowBarmanDialog($"Hello! The Bar is open from {this.HotelBarConfiguration.BarOpeningHour.ToString("00")}:{this.HotelBarConfiguration.BarOpeningMinutes.ToString("00")} unntil {this.HotelBarConfiguration.BarClosingHour.ToString("00")}:{this.HotelBarConfiguration.BarClosingMinutes.ToString("00")}.");
-				this.SelectedCategoryIndex = null;
-				ShowBasket();
-				return;
-			}
+			//TODO: revert this!
+			//if (!(currentLocalTime >= barOpeningTime && currentLocalTime < barClosingTime))
+			//{
+			//	ShowBarmanDialog($"Hello! The Bar is open from {this.HotelBarConfiguration.BarOpeningHour.ToString("00")}:{this.HotelBarConfiguration.BarOpeningMinutes.ToString("00")} unntil {this.HotelBarConfiguration.BarClosingHour.ToString("00")}:{this.HotelBarConfiguration.BarClosingMinutes.ToString("00")}.");
+			//	this.SelectedCategoryIndex = null;
+			//	ShowBasket();
+			//	return;
+			//}
 
 			var barProductsMenu = ServicesProvider.WineRequestBasket.GetMenuModel();
 			if (barProductsMenu == null)
@@ -161,8 +196,17 @@ namespace Hotel.iOS
 
 		private void ShowBasket()
         {
-
-        }
+			if (ServicesProvider.WineRequestBasket.GetBasketCount() > 0 && this.SelectedCategoryIndex != null)
+			{
+				this.BasketButton.Hidden = false;
+				this.BasketItemsCountBadgeUILabel.Text = ServicesProvider.WineRequestBasket.GetBasketCount().ToString();
+			}
+			else
+			{
+				this.BasketButton.Hidden = true;
+			    this.BasketItemsCountBadgeUILabel.Text = null;
+			}
+		}
 
 		private void ShowBarmanDialog(string message)
         {
@@ -228,8 +272,33 @@ namespace Hotel.iOS
 
 		private void ShowCategoryProducts()
         {
+			this.WinesCollectionView.Hidden = false;
+			HideBarManDialog(animate: true);
 
-        }
+			if (this.WinesCollectionView.DataSource == null)
+				this.WinesCollectionView.DataSource = new BarproductsViewDataSource(new BarProducts() { ProductCategories = new List<BarProductCategory>() });
+			else
+				(this.WinesCollectionView.DataSource as BarproductsViewDataSource)?.SetModel(new BarProducts() { ProductCategories = new List<BarProductCategory>() });
+
+			this.WinesCollectionView.ReloadData();
+
+			BarProducts barProducts = ServicesProvider.WineRequestBasket.GetMenuModel();
+			if (barProducts == null || this.SelectedCategoryIndex == null)
+			{
+				//Show Snackbar!
+				TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
+				{
+					Duration = TimeSpan.FromSeconds(Framework.Common.Constants.AlertShowDurationSeconds),
+					BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+				};
+				messageSnackBar.Show();
+				return;
+			}
+
+			(this.WinesCollectionView.DataSource as BarproductsViewDataSource)?.SetModel(barProducts.Clone());
+			(this.WinesCollectionView.DataSource as BarproductsViewDataSource)?.SetSelectedCategoryIndex((int)this.SelectedCategoryIndex);
+			this.WinesCollectionView.ReloadData();
+		}
 
 		private void SetSelectedCategoryButton(int selectedIndex)
 		{
@@ -323,5 +392,204 @@ namespace Hotel.iOS
 			//Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(WineRequestViewController));
 			base.Dispose(disposing);
 		}
+
+		#region CellctionView
+		public class BarProductsCollectionViewCell: UICollectionViewCell
+		{
+			BarProductsCell BarProductsCell;
+
+			[Export("initWithFrame:")]
+			public BarProductsCollectionViewCell(CGRect frame) : base(frame)
+			{
+				ContentView.Layer.BorderColor = UIColor.Clear.CGColor;
+				ContentView.Layer.BorderWidth = 0.0f;
+				ContentView.BackgroundColor = UIColor.Clear;
+
+				this.BarProductsCell = BarProductsCell.Create();
+				this.BarProductsCell.Frame = ContentView.Frame;
+				this.BarProductsCell.Center = ContentView.Center;
+				ContentView.AddSubview(this.BarProductsCell);
+			}
+
+			private string _imageOneName;
+			public string ImageOneName
+			{
+				set
+				{
+					if (value != _imageOneName)
+					{
+						_imageOneName = value;
+						SetImageViewOne();
+					}
+				}
+				get => _imageOneName;
+			}
+
+			private string _imageTwoName;
+			public string ImageTwoName
+			{
+				set
+				{
+					if (value != _imageTwoName)
+					{
+						_imageTwoName = value;
+						SetImageViewTwo();
+					}
+				}
+				get => _imageTwoName;
+			}
+
+			private void SetImageViewOne()
+			{
+				try
+				{
+					this.BarProductsCell.ImageViewOne.Image = null;
+
+					if (string.IsNullOrEmpty(this.ImageOneName))
+						return;
+
+					ImageService.Instance.LoadUrl(Urls.GetBarProductImageUrl(this.ImageOneName, UIHelpers.GetPixelsFromPoints((int)this.BarProductsCell.ImageViewOne.Frame.Size.Width), UIHelpers.GetPixelsFromPoints((int)this.BarProductsCell.ImageViewOne.Frame.Size.Height)))
+						.LoadingPlaceholder("Loading", FFImageLoading.Work.ImageSource.ApplicationBundle).Retry(Framework.Common.Constants.ImageRetryAttempts)
+						.FadeAnimation(true)
+						.Into(this.BarProductsCell.ImageViewOne);
+				}
+				catch (Exception ex)
+				{
+					Crashes.TrackError(ex);
+				}
+			}
+
+			private void SetImageViewTwo()
+			{
+				try
+				{
+					this.BarProductsCell.ImageViewTwo.Image = null;
+
+					if (string.IsNullOrEmpty(this.ImageTwoName))
+						return;
+
+					ImageService.Instance.LoadUrl(Urls.GetBarProductImageUrl(this.ImageTwoName, UIHelpers.GetPixelsFromPoints((int)this.BarProductsCell.ImageViewTwo.Frame.Size.Width), UIHelpers.GetPixelsFromPoints((int)this.BarProductsCell.ImageViewTwo.Frame.Size.Height)))
+						.LoadingPlaceholder("Loading", FFImageLoading.Work.ImageSource.ApplicationBundle).Retry(Framework.Common.Constants.ImageRetryAttempts)
+						.FadeAnimation(true)
+						.Into(this.BarProductsCell.ImageViewTwo);
+				}
+				catch (Exception ex)
+				{
+					Crashes.TrackError(ex);
+				}
+			}
+
+		}
+
+		public class BarproductsViewDataSource : UICollectionViewDataSource
+        {
+			static NSString BarProductsCellId = new NSString("BarProductsCellId");
+			private BarProducts BarProducts { get; set; }
+			private BarProduct[] CategoryProducts { get; set; }
+			private int SelectedCategoryIndex { get; set; }
+
+			public BarproductsViewDataSource(BarProducts barProducts)
+			{
+				this.BarProducts = barProducts;				 
+			}
+
+			public void SetModel(BarProducts barProducts)
+            {
+				this.BarProducts = barProducts;
+			}
+
+			public void SetSelectedCategoryIndex(int selectedCategoryIndex)
+            {
+				this.SelectedCategoryIndex = selectedCategoryIndex;
+				SetCategoryProducts();
+			}
+
+			private void SetCategoryProducts()
+			{
+				this.CategoryProducts = this.BarProducts.ProductCategories.FirstOrDefault(c => c.Index == this.SelectedCategoryIndex)?.Products?.ToArray() ?? Array.Empty<BarProduct>();
+			}
+
+			public override nint NumberOfSections(UICollectionView collectionView)
+			{
+				return 1;
+			}
+
+			public override nint GetItemsCount(UICollectionView collectionView, nint section)
+			{
+				int? productsCount = this.BarProducts.ProductCategories.FirstOrDefault(c => c.Index == this.SelectedCategoryIndex)?.Products?.Count();
+				if (productsCount != null)
+				{
+					var result = productsCount <= 1 ? (int)productsCount : (int)Math.Ceiling((decimal)(productsCount / 2));
+					return result;
+				}
+				else
+					return 0;
+			}
+
+			public override UICollectionViewCell GetCell(UICollectionView collectionView, NSIndexPath indexPath)
+            {
+				var barProductCllectionViewCell = (BarProductsCollectionViewCell)collectionView.DequeueReusableCell(BarProductsCellId, indexPath);
+
+				int itemOneIndex = indexPath.Row * 2;
+				int itemTwoIndex = itemOneIndex + 1;
+
+				var modelOneItem = itemOneIndex <= this.CategoryProducts.Count() - 1 ? this.CategoryProducts[itemOneIndex] : null;
+				var modelTwoItem = itemTwoIndex <= this.CategoryProducts.Count() - 1 ? this.CategoryProducts[itemTwoIndex] : null;
+
+				barProductCllectionViewCell.ImageOneName = modelOneItem?.Image;
+				barProductCllectionViewCell.ImageTwoName = modelTwoItem?.Image;
+
+				return barProductCllectionViewCell;
+			}
+		}
+
+		public class WinesCollectionViewLayout : UICollectionViewFlowLayout
+		{
+			public WinesCollectionViewLayout(UICollectionView collectionView)
+			{
+				//TODO: Fix this!
+				//ItemSize = new CGSize(collectionView.Frame.Size.Width, 153);// collectionView.Frame.Size.Height);
+				ScrollDirection = UICollectionViewScrollDirection.Horizontal;
+				MinimumLineSpacing = 0.0f;
+			}
+		}
+
+		private class WinesCollectionDecorationView : UICollectionReusableView
+		{
+			[Export("initWithFrame:")]
+			public WinesCollectionDecorationView(CGRect frame) : base(frame)
+			{
+				BackgroundColor = UIColor.Clear;
+			}
+		}
+
+		private class WinesCollectionViewDelegate : UICollectionViewDelegateFlowLayout
+		{
+			public WinesCollectionViewDelegate()
+			{
+				
+			}
+
+			public override bool ShouldHighlightItem(UICollectionView collectionView, NSIndexPath indexPath)
+			{
+				return false;
+			}
+
+			public override bool CanPerformAction(UICollectionView collectionView, Selector action, NSIndexPath indexPath, NSObject sender)
+			{
+				return true;
+			}
+
+			public override void PerformAction(UICollectionView collectionView, Selector action, NSIndexPath indexPath, NSObject sender)
+			{
+
+			}
+
+			public override CGSize GetSizeForItem(UICollectionView collectionView, UICollectionViewLayout layout, NSIndexPath indexPath)
+			{
+				return new CGSize(collectionView.Frame.Size.Width, collectionView.Frame.Size.Height);
+			}			
+		}
+		#endregion
 	}
 }

@@ -22,6 +22,9 @@ namespace Hotel.iOS
 		UIKit.NSLayoutConstraint BarmanTopLayoutConstraint { get; set; }
 
 		[Outlet]
+		UIKit.UIButton BasketButton { get; set; }
+
+		[Outlet]
 		UIKit.UIButton CategoryButtonOne { get; set; }
 
 		[Outlet]
@@ -76,6 +79,11 @@ namespace Hotel.iOS
 			if (WinesCollectionView != null) {
 				WinesCollectionView.Dispose ();
 				WinesCollectionView = null;
+			}
+
+			if (BasketButton != null) {
+				BasketButton.Dispose ();
+				BasketButton = null;
 			}
 		}
 	}
