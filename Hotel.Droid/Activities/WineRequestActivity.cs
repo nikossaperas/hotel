@@ -93,9 +93,7 @@ namespace Hotel.Droid.Activities
 			this.CategoryButtonZero.Click += CategoryButtonZero_Click;
 			this.CategoryButtonOne.Click += CategoryButtonOne_Click;
 			this.CategoryButtonTwo.Click += CategoryButtonTwo_Click;
-			this.CategoryButtonThree.Click += CategoryButtonThree_Click;
-
-
+			this.CategoryButtonThree.Click += CategoryButtonThree_Click; 
 		}
 
 		private void CategoryButtonZero_Click(object sender, EventArgs e)
@@ -390,10 +388,7 @@ namespace Hotel.Droid.Activities
 			this.CategoryButtonZero.Click -= CategoryButtonZero_Click;
 			this.CategoryButtonOne.Click -= CategoryButtonOne_Click;
 			this.CategoryButtonTwo.Click -= CategoryButtonTwo_Click;
-			this.CategoryButtonThree.Click -= CategoryButtonThree_Click;
-
-
-
+			this.CategoryButtonThree.Click -= CategoryButtonThree_Click; 
 		}
 
 		protected override void OnSaveInstanceState(Bundle outState)

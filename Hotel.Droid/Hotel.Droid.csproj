@@ -115,6 +115,8 @@
     <Compile Include="Activities\TransferRequestsMonitorActivity.cs" />
     <Compile Include="Activities\WeatherNotificationActivity.cs" />
     <Compile Include="Activities\WineRequestActivity.cs" />
+    <Compile Include="Activities\WineRequestBasketActivity.cs" />
+    <Compile Include="Activities\WineRequestItemDetailsActivity.cs" />
     <Compile Include="Adapters\AmenitiesAdapter.cs" />
     <Compile Include="Adapters\BarProductsAdapter.cs" />
     <Compile Include="Adapters\BasicServiceRequestsMonitorItemsAdapter.cs" />
@@ -1497,6 +1499,16 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\drawable\wine_image_loading.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\activity_wine_request_item_details.xml">
+      <SubType>Designer</SubType>
+    </AndroidResource>
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\activity_wine_request_basket.xml">
+      <SubType>Designer</SubType>
+    </AndroidResource>
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.

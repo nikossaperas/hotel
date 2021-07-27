@@ -101,6 +101,8 @@ namespace Hotel.Droid.Adapters
 					itemHolder.ImageViewTwo.Tag = null;
 					itemHolder.ImageViewTwo.SetImageDrawable(null);
 				}
+
+				itemHolder.BindSubscriptions();
 			}
 		}
 
@@ -196,6 +198,12 @@ namespace Hotel.Droid.Adapters
 		{
 			View itemView = LayoutInflater.From(parent.Context)?.Inflate(viewType, parent, false);
 			return new BarProductViewHolder(itemView);
+		}
+
+		public override void OnViewRecycled(Java.Lang.Object holder)
+		{
+			(holder as BarProductViewHolder)?.DisposeSubscriptions();
+			base.OnViewRecycled(holder);
 		}
 
 		public override int ItemCount
