@@ -20,6 +20,8 @@ using Google.Android.Material.Snackbar;
 using System.Threading.Tasks;
 using System.Net.Http;
 using Microsoft.AppCenter.Crashes;
+using Google.Android.Material.FloatingActionButton;
+using Android.Content;
 
 namespace Hotel.Droid.Activities
 {
@@ -36,6 +38,7 @@ namespace Hotel.Droid.Activities
 		private TextView BasketCountBadge { get; set; }
 		private int? SelectedCategoryIndex { get; set; }
 		private HotelBarConfiguration HotelBarConfiguration { get; set; }
+		private FloatingActionButton GoToBasketButton {get;set;}
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -72,11 +75,12 @@ namespace Hotel.Droid.Activities
 			this.WinesRecycler = this.FindViewById<RecyclerView>(Resource.Id.activity_wine_request_wines_recyclerView);
 			this.BarBasketConstraintLayout = this.FindViewById<ConstraintLayout>(Resource.Id.activity_wine_request_fab_constraint);
 			this.BasketCountBadge = this.FindViewById<TextView>(Resource.Id.activity_wine_request_fab_badge);
+			this.GoToBasketButton = this.FindViewById<FloatingActionButton>(Resource.Id.activity_wine_request_go_to_basket_fab);
 
 			if (this.ParentView == null || this.CategoryButtonZero == null ||
 				this.CategoryButtonOne == null || this.CategoryButtonTwo == null ||
 				this.CategoryButtonThree == null || this.WinesRecycler == null || this.BarBasketConstraintLayout == null ||
-				this.BarmanSpeechBubbleTextView == null || this.BasketCountBadge == null)
+				this.BarmanSpeechBubbleTextView == null || this.BasketCountBadge == null || this.GoToBasketButton == null)
 				return;
 
 			if (this.WinesRecycler.GetLayoutManager() == null)
@@ -93,7 +97,14 @@ namespace Hotel.Droid.Activities
 			this.CategoryButtonZero.Click += CategoryButtonZero_Click;
 			this.CategoryButtonOne.Click += CategoryButtonOne_Click;
 			this.CategoryButtonTwo.Click += CategoryButtonTwo_Click;
-			this.CategoryButtonThree.Click += CategoryButtonThree_Click; 
+			this.CategoryButtonThree.Click += CategoryButtonThree_Click;
+			this.GoToBasketButton.Click += GoToBasketButton_Click;
+		}
+
+		private void GoToBasketButton_Click(object sender, EventArgs e)
+		{
+			Intent wineRequestBasketActivity = new Intent(this, typeof(WineRequestBasketActivity));
+			this.StartActivity(wineRequestBasketActivity);
 		}
 
 		private void CategoryButtonZero_Click(object sender, EventArgs e)
@@ -280,7 +291,7 @@ namespace Hotel.Droid.Activities
 
 			if (!(currentLocalTime >= barOpeningTime && currentLocalTime < barClosingTime))
 			{
-				ShowBarmanDialog($"Hello! The Bar is open from {this.HotelBarConfiguration.BarOpeningHour.ToString("00")}:{this.HotelBarConfiguration.BarOpeningMinutes.ToString("00")} unntil {this.HotelBarConfiguration.BarClosingHour.ToString("00")}:{this.HotelBarConfiguration.BarClosingMinutes.ToString("00")}.");				 
+				ShowBarmanDialog($"Hello! The Bar is open from {this.HotelBarConfiguration.BarOpeningHour.ToString("00")}:{this.HotelBarConfiguration.BarOpeningMinutes.ToString("00")} unntil {this.HotelBarConfiguration.BarClosingHour.ToString("00")}:{this.HotelBarConfiguration.BarClosingMinutes.ToString("00")}.");
 				this.SelectedCategoryIndex = null;
 				ShowBasket();
 				return;
@@ -389,6 +400,7 @@ namespace Hotel.Droid.Activities
 			this.CategoryButtonOne.Click -= CategoryButtonOne_Click;
 			this.CategoryButtonTwo.Click -= CategoryButtonTwo_Click;
 			this.CategoryButtonThree.Click -= CategoryButtonThree_Click; 
+			this.GoToBasketButton.Click -= GoToBasketButton_Click;
 		}
 
 		protected override void OnSaveInstanceState(Bundle outState)
