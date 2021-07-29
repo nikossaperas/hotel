@@ -447,6 +447,12 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
+		public void ShowItemNotAvailableSnackbar()
+		{
+			var snackbar = UIHelper.GetSnackBar(this.ParentView, this.GetString(Resource.String.CategoryItemNotAvailiable), Snackbar.LengthShort);
+			snackbar.Show();			 
+		}
+
 		private class BarmanBubbleChatHideAnimationEnded : Java.Lang.Object, Java.Lang.IRunnable
 		{
 			private WeakReference<WineRequestActivity> WeakWineRequestActivity;
