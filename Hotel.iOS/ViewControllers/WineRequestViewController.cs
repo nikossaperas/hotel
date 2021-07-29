@@ -438,7 +438,7 @@ namespace Hotel.iOS
 
 
 					if (!ServicesProvider.ImageKeysHolder.IsImageInCache($"{imageOneName}_{imagePixelsWidth}_{imagePixelsHeight}", Enums.ImageType.BarProduct.ToString()))
-						this.BarProductsCell.ImageViewTwo.Image = UIImage.FromBundle("WineImageLoading");
+						this.BarProductsCell.ImageViewOne.Image = UIImage.FromBundle("WineImageLoading");
 
 					Task.Run(async () =>
 					{
@@ -519,6 +519,31 @@ namespace Hotel.iOS
 					Crashes.TrackError(ex);
 				}
 			}
+
+			public void BindSubscriptions()
+            {
+				//var cellItemGestureRecognizer = new UITapGestureRecognizer(() =>
+				//{
+					 
+				//});
+
+				//this.BarProductsCell.AddGestureRecognizer(cellItemGestureRecognizer);
+				//this.BarProductsCell.ImageViewOne.UserInteractionEnabled = true;
+				//this.BarProductsCell.ImageViewTwo.UserInteractionEnabled = true;
+
+				//var firsttemGestureRecognizer = new UITapGestureRecognizer(() =>
+				//{
+				//	var sds = "ImageViewOneClicked";
+				//});
+
+				//this.BarProductsCell.ImageViewOne.AddGestureRecognizer(firsttemGestureRecognizer);
+
+				//var secondIemGestureRecognizer = new UITapGestureRecognizer(() =>
+				//{
+				//	var sds = "ImageViewTwoClicked";
+				//});
+				//this.BarProductsCell.ImageViewTwo.AddGestureRecognizer(secondIemGestureRecognizer);
+			}
 		}
 
 		public class BarproductsViewDataSource : UICollectionViewDataSource
@@ -579,7 +604,9 @@ namespace Hotel.iOS
 
 				barProductCllectionViewCell.SetImageViewOne(modelOneItem?.Id, modelOneItem?.Image);
 				barProductCllectionViewCell.SetImageViewTwo(modelTwoItem?.Id, modelTwoItem?.Image);
-				 
+
+				barProductCllectionViewCell.BindSubscriptions();
+
 				return barProductCllectionViewCell;
 			}
 		}
