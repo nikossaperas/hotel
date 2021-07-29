@@ -46,11 +46,17 @@ namespace Hotel.iOS
 			float statusBarHeight = (float)UIApplication.SharedApplication.StatusBarFrame.Height;
 			this.BarmanTopLayoutConstraint.Constant = navigationBarHeight + statusBarHeight;
 
-			var additionalHeightBottom = (navigationBarHeight+statusBarHeight)*0.44; //(1-0.56 = 0.44)
-			this.BarLineBottomLayoutConstraint.Constant = (float)additionalHeightBottom;
+			var barLineBottomAdditionalHeight = (navigationBarHeight+statusBarHeight)*0.44; //(1-0.56 = 0.44)
+			this.BarLineBottomLayoutConstraint.Constant = (float)barLineBottomAdditionalHeight;
 
-			var additionalHeightTop = (navigationBarHeight + statusBarHeight) * 0.76; //(1-0.24 = 0.76)
-			this.BarLineTopLayoutConstraint.Constant = (float)additionalHeightTop;
+			var barLineTopAdditionalHeight = (navigationBarHeight + statusBarHeight) * 0.76; //(1-0.24 = 0.76)
+			this.BarLineTopLayoutConstraint.Constant = (float)barLineTopAdditionalHeight;
+
+			var barmanChatBubbleAdditionalHeight = (navigationBarHeight + statusBarHeight) * 0.84; //(1-0.16 = 0.84)
+			this.BarmanChatBubbleBottomLayoutConstraint.Constant = (float)barmanChatBubbleAdditionalHeight;
+
+			//Barman speech bubble
+			//this.BarmanChatBubbleLabel.BackgroundColor = new UIColor(patternImage:new UIImage(filename:"BarmanSpeechBubble"));
 
 			//Set the Basket Button
 			this.BasketButton.ImageEdgeInsets = new UIEdgeInsets(11, 11, 11, 11);
@@ -211,12 +217,13 @@ namespace Hotel.iOS
 
 		private void ShowBarmanDialog(string message)
         {
-
+			this.BarmanChatBubbleLabel.Text = message;
+			this.BarmanChatBubbleLabel.Hidden = false;
         }
 
 		public void HideBarManDialog(bool animate = false)
         {
-
+			this.BarmanChatBubbleLabel.Hidden = true;
         }
 
 		public override void BindSubscriptions()
@@ -412,48 +419,51 @@ namespace Hotel.iOS
 				ContentView.AddSubview(this.BarProductsCell);
 			}
 
-			private string _imageOneName;
-			public string ImageOneName
-			{
-				set
-				{
-					if (value != _imageOneName)
-					{
-						_imageOneName = value;
-						SetImageViewOne();
-					}
-				}
-				get => _imageOneName;
-			}
+			private string BarProductOneId;
+			private string BarProductTwoId;			  
 
-			private string _imageTwoName;
-			public string ImageTwoName
-			{
-				set
-				{
-					if (value != _imageTwoName)
-					{
-						_imageTwoName = value;
-						SetImageViewTwo();
-					}
-				}
-				get => _imageTwoName;
-			}
-
-			private void SetImageViewOne()
+			public void SetImageViewOne(string barProducOneId,string imageOneName)
 			{
 				try
 				{
+					this.BarProductOneId = barProducOneId;
+
 					this.BarProductsCell.ImageViewOne.Image = null;
 
-					if (string.IsNullOrEmpty(this.ImageOneName))
+					if (string.IsNullOrEmpty(imageOneName))
 						return;
 
-					//TODO: Make this call async and check the image tag before applying the image
-					ImageService.Instance.LoadUrl(Urls.GetBarProductImageUrl(this.ImageOneName, UIHelpers.GetPixelsFromPoints((int)this.BarProductsCell.ImageViewOne.Frame.Size.Width), UIHelpers.GetPixelsFromPoints((int)this.BarProductsCell.ImageViewOne.Frame.Size.Height)))
-						.LoadingPlaceholder("Loading", FFImageLoading.Work.ImageSource.ApplicationBundle).Retry(Framework.Common.Constants.ImageRetryAttempts)
-						.FadeAnimation(true)
-						.Into(this.BarProductsCell.ImageViewOne);
+					var imagePixelsWidth = UIHelpers.GetPixelsFromPoints((int)this.BarProductsCell.ImageViewOne.Frame.Size.Width);
+					var imagePixelsHeight = UIHelpers.GetPixelsFromPoints((int)this.BarProductsCell.ImageViewOne.Frame.Size.Height);
+
+
+					if (!ServicesProvider.ImageKeysHolder.IsImageInCache($"{imageOneName}_{imagePixelsWidth}_{imagePixelsHeight}", Enums.ImageType.BarProduct.ToString()))
+						this.BarProductsCell.ImageViewTwo.Image = UIImage.FromBundle("WineImageLoading");
+
+					Task.Run(async () =>
+					{
+						UIImage uiImageOne = await ImageService.Instance
+						 .LoadUrl(Urls.GetBarProductImageUrl(imageOneName, imagePixelsWidth, imagePixelsHeight))
+						 .DownSample(imagePixelsWidth, imagePixelsHeight)
+						 .Retry(Framework.Common.Constants.ImageRetryAttempts)
+						 .AsUIImageAsync();
+
+						if (uiImageOne.CGImage != null)
+							ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.BarProduct.ToString(), $"{imageOneName}_{imagePixelsWidth}_{imagePixelsHeight}");
+
+						if (this.BarProductOneId != barProducOneId)
+							return;
+
+						MainThread.BeginInvokeOnMainThread(() => {
+
+							if (this.BarProductsCell?.ImageViewOne == null)
+								return;
+
+							this.BarProductsCell.ImageViewOne.Image = uiImageOne;
+							this.BarProductsCell.ImageViewOne.ContentMode = UIViewContentMode.ScaleAspectFit;
+						});
+
+					}); 				
 				}
 				catch (Exception ex)
 				{
@@ -461,27 +471,54 @@ namespace Hotel.iOS
 				}
 			}
 
-			private void SetImageViewTwo()
+			public void SetImageViewTwo(string barProducTwoId, string imageTwoName)
 			{
 				try
 				{
+					this.BarProductTwoId = barProducTwoId;
+
 					this.BarProductsCell.ImageViewTwo.Image = null;
 
-					if (string.IsNullOrEmpty(this.ImageTwoName))
+					if (string.IsNullOrEmpty(imageTwoName))
 						return;
 
-					//TODO: Make this call async and check the image tag before applying the image
-					ImageService.Instance.LoadUrl(Urls.GetBarProductImageUrl(this.ImageTwoName, UIHelpers.GetPixelsFromPoints((int)this.BarProductsCell.ImageViewTwo.Frame.Size.Width), UIHelpers.GetPixelsFromPoints((int)this.BarProductsCell.ImageViewTwo.Frame.Size.Height)))
-						.LoadingPlaceholder("Loading", FFImageLoading.Work.ImageSource.ApplicationBundle).Retry(Framework.Common.Constants.ImageRetryAttempts)
-						.FadeAnimation(true)
-						.Into(this.BarProductsCell.ImageViewTwo);
+					var imagePixelsWidth = UIHelpers.GetPixelsFromPoints((int)this.BarProductsCell.ImageViewTwo.Frame.Size.Width);
+					var imagePixelsHeight = UIHelpers.GetPixelsFromPoints((int)this.BarProductsCell.ImageViewTwo.Frame.Size.Height);
+
+					if (!ServicesProvider.ImageKeysHolder.IsImageInCache($"{imageTwoName}_{imagePixelsWidth}_{imagePixelsHeight}", Enums.ImageType.BarProduct.ToString()))
+						this.BarProductsCell.ImageViewTwo.Image = UIImage.FromBundle("WineImageLoading");
+
+					Task.Run(async ()=> {
+
+						UIImage uiImageTwo = await ImageService.Instance
+						 .LoadUrl(Urls.GetBarProductImageUrl(imageTwoName, imagePixelsWidth, imagePixelsHeight))
+						 .DownSample(imagePixelsWidth, imagePixelsHeight)
+						 .Retry(Framework.Common.Constants.ImageRetryAttempts)                         
+						 .AsUIImageAsync();
+
+						if (uiImageTwo.CGImage != null)
+							ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.BarProduct.ToString(), $"{imageTwoName}_{imagePixelsWidth}_{imagePixelsHeight}");
+
+						if (this.BarProductTwoId != barProducTwoId)
+							return;
+
+						MainThread.BeginInvokeOnMainThread(()=> {
+
+							if (this.BarProductsCell?.ImageViewTwo == null)
+								return;
+
+							this.BarProductsCell.ImageViewTwo.Image = uiImageTwo;
+							this.BarProductsCell.ImageViewTwo.ContentMode = UIViewContentMode.ScaleAspectFit;
+
+						});
+
+					});			
 				}
 				catch (Exception ex)
 				{
 					Crashes.TrackError(ex);
 				}
 			}
-
 		}
 
 		public class BarproductsViewDataSource : UICollectionViewDataSource
@@ -536,12 +573,13 @@ namespace Hotel.iOS
 				int itemOneIndex = indexPath.Row * 2;
 				int itemTwoIndex = itemOneIndex + 1;
 
-				var modelOneItem = itemOneIndex <= this.CategoryProducts.Count() - 1 ? this.CategoryProducts[itemOneIndex] : null;
-				var modelTwoItem = itemTwoIndex <= this.CategoryProducts.Count() - 1 ? this.CategoryProducts[itemTwoIndex] : null;
+                BarProduct modelOneItem = itemOneIndex <= this.CategoryProducts.Count() - 1 ? this.CategoryProducts[itemOneIndex] : null;
+                BarProduct modelTwoItem = itemTwoIndex <= this.CategoryProducts.Count() - 1 ? this.CategoryProducts[itemTwoIndex] : null;
 
-				barProductCllectionViewCell.ImageOneName = modelOneItem?.Image;
-				barProductCllectionViewCell.ImageTwoName = modelTwoItem?.Image;
 
+				barProductCllectionViewCell.SetImageViewOne(modelOneItem?.Id, modelOneItem?.Image);
+				barProductCllectionViewCell.SetImageViewTwo(modelTwoItem?.Id, modelTwoItem?.Image);
+				 
 				return barProductCllectionViewCell;
 			}
 		}

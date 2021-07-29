@@ -481,6 +481,8 @@
     </Compile>
     <Compile Include="Services\WineRequestBasket.cs" />
     <Compile Include="Interfaces\IWineRequestBasket.cs" />
+    <Compile Include="Services\ImagesKeysHolder.cs" />
+    <Compile Include="Interfaces\IImagesKeysHolder.cs" />
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">
@@ -1218,6 +1220,14 @@
     <ImageAsset Include="Assets.xcassets\SpeechBubbleAnswer.imageset\speech_bubble_answer%403x.png">
       <Visible>false</Visible>
     </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\WineImageLoading.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\WineImageLoading.imageset\WineImageLoading.png" />
+    <ImageAsset Include="Assets.xcassets\WineImageLoading.imageset\WineImageLoading%402x.png" />
+    <ImageAsset Include="Assets.xcassets\WineImageLoading.imageset\WineImageLoading%403x.png" />
+    <ImageAsset Include="Assets.xcassets\BarmanSpeechBubble.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\BarmanSpeechBubble.imageset\BarmanSpeechBubble.png" />
+    <ImageAsset Include="Assets.xcassets\BarmanSpeechBubble.imageset\BarmanSpeechBubble%402x.png" />
+    <ImageAsset Include="Assets.xcassets\BarmanSpeechBubble.imageset\BarmanSpeechBubble%403x.png" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -1367,6 +1377,8 @@
     <Folder Include="Assets.xcassets\Barman.imageset\" />
     <Folder Include="Assets.xcassets\SpeechBubbleAnswer.imageset\" />
     <Folder Include="Assets.xcassets\SpeechBubbleAnswer.imageset\" />
+    <Folder Include="Assets.xcassets\WineImageLoading.imageset\" />
+    <Folder Include="Assets.xcassets\BarmanSpeechBubble.imageset\" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup />
