@@ -5996,7 +5996,7 @@
                                     <constraint firstAttribute="width" secondItem="npw-7l-bvQ" secondAttribute="height" multiplier="1:1" id="xAd-hb-0pC"/>
                                 </constraints>
                             </imageView>
-                            <view hidden="YES" userInteractionEnabled="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ChH-vR-oVA" userLabel="Barman Chat Bubble View">
+                            <view hidden="YES" userInteractionEnabled="NO" alpha="0.0" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ChH-vR-oVA" userLabel="Barman Chat Bubble View">
                                 <rect key="frame" x="210.66666666666666" y="45.666666666666657" width="83.999999999999972" height="84"/>
                                 <subviews>
                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="BarmanSpeechBubble" translatesAutoresizingMaskIntoConstraints="NO" id="ZA8-wS-ENu" userLabel="Barman Chat Bubble Image View">

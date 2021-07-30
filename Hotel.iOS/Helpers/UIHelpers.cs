@@ -277,6 +277,11 @@ namespace Hotel.iOS.Helpers
             return 22 + GetStandardPadding();
         }
 
+        public static int GetFadeOutAnimationDuration()
+        {
+            return 3;
+        }
+
         //public static NSAttributedString GetNSAttributedString(string text)
         //{
         //    var totalHeight = GetHeightForLabel(text);
