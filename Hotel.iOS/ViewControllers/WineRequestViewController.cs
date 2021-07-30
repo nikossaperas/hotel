@@ -18,6 +18,7 @@ using Xamarin.Essentials;
 using ObjCRuntime;
 using FFImageLoading;
 using Microsoft.AppCenter.Crashes;
+using static Hotel.iOS.Helpers.NativeDisposer;
 
 namespace Hotel.iOS
 {
@@ -424,10 +425,13 @@ namespace Hotel.iOS
             },onFinished);
         }
 
-        #region CellctionView
-        public class BarProductsCollectionViewCell : UICollectionViewCell
+        #region CollectionView
+        public class BarProductsCollectionViewCell : UICollectionViewCell,ISpecialDisposable
         {
-            BarProductsCell BarProductsCell;
+            private BarProductsCell BarProductsCell;
+            private UITapGestureRecognizer CellItemGestureRecognizer;
+            private UITapGestureRecognizer FirstItemGestureRecognizer;
+            private UITapGestureRecognizer SecondItemGestureRecognizer;
 
             [Export("initWithFrame:")]
             public BarProductsCollectionViewCell(CGRect frame) : base(frame)
@@ -548,27 +552,38 @@ namespace Hotel.iOS
 
             public void BindSubscriptions()
             {
-                //var cellItemGestureRecognizer = new UITapGestureRecognizer(() =>
-                //{
+                if (this.CellItemGestureRecognizer != null)
+                    return;
 
-                //});
+                this.CellItemGestureRecognizer = new UITapGestureRecognizer(() =>{});
 
-                //this.BarProductsCell.AddGestureRecognizer(cellItemGestureRecognizer);
-                //this.BarProductsCell.ImageViewOne.UserInteractionEnabled = true;
-                //this.BarProductsCell.ImageViewTwo.UserInteractionEnabled = true;
+                this.BarProductsCell.AddGestureRecognizer(this.CellItemGestureRecognizer);
+                this.BarProductsCell.ImageViewOne.UserInteractionEnabled = true;
+                this.BarProductsCell.ImageViewTwo.UserInteractionEnabled = true;
 
-                //var firsttemGestureRecognizer = new UITapGestureRecognizer(() =>
-                //{
-                //	var sds = "ImageViewOneClicked";
-                //});
+                this.FirstItemGestureRecognizer = new UITapGestureRecognizer(() =>
+                {
+                	var sds = "ImageViewOneClicked";
+                });
+                this.BarProductsCell.ImageViewOne.AddGestureRecognizer(this.FirstItemGestureRecognizer);
 
-                //this.BarProductsCell.ImageViewOne.AddGestureRecognizer(firsttemGestureRecognizer);
+                this.SecondItemGestureRecognizer = new UITapGestureRecognizer(() =>
+                {
+                	var sds = "ImageViewTwoClicked";
+                });
+                this.BarProductsCell.ImageViewTwo.AddGestureRecognizer(this.SecondItemGestureRecognizer);
+            }
 
-                //var secondIemGestureRecognizer = new UITapGestureRecognizer(() =>
-                //{
-                //	var sds = "ImageViewTwoClicked";
-                //});
-                //this.BarProductsCell.ImageViewTwo.AddGestureRecognizer(secondIemGestureRecognizer);
+            public void SpecialDispose()
+            {
+                if (this.FirstItemGestureRecognizer != null)
+                    this.BarProductsCell?.ImageViewOne?.RemoveGestureRecognizer(this.FirstItemGestureRecognizer);
+
+                if (this.SecondItemGestureRecognizer != null)
+                    this.BarProductsCell?.ImageViewTwo?.RemoveGestureRecognizer(this.SecondItemGestureRecognizer);
+
+                if (this.CellItemGestureRecognizer != null)
+                    this.BarProductsCell?.RemoveGestureRecognizer(this.CellItemGestureRecognizer);               
             }
         }
 
