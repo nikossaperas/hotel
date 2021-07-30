@@ -44,9 +44,10 @@ namespace Hotel.iOS
         {
 			var navigationBarHeight = this.NavigationController.NavigationBar.Frame.Size.Height;
 			float statusBarHeight = (float)UIApplication.SharedApplication.StatusBarFrame.Height;
+
 			this.BarmanTopLayoutConstraint.Constant = navigationBarHeight + statusBarHeight;
 
-			var barLineBottomAdditionalHeight = (navigationBarHeight+statusBarHeight)*0.44; //(1-0.56 = 0.44)
+			var barLineBottomAdditionalHeight = (navigationBarHeight+statusBarHeight) * 0.44; //(1-0.56 = 0.44)
 			this.BarLineBottomLayoutConstraint.Constant = (float)barLineBottomAdditionalHeight;
 
 			var barLineTopAdditionalHeight = (navigationBarHeight + statusBarHeight) * 0.76; //(1-0.24 = 0.76)
@@ -54,9 +55,6 @@ namespace Hotel.iOS
 
 			var barmanChatBubbleAdditionalHeight = (navigationBarHeight + statusBarHeight) * 0.84; //(1-0.16 = 0.84)
 			this.BarmanChatBubbleBottomLayoutConstraint.Constant = (float)barmanChatBubbleAdditionalHeight;
-
-			//Barman speech bubble
-			//this.BarmanChatBubbleLabel.BackgroundColor = new UIColor(patternImage:new UIImage(filename:"BarmanSpeechBubble"));
 
 			//Set the Basket Button
 			this.BasketButton.ImageEdgeInsets = new UIEdgeInsets(11, 11, 11, 11);
@@ -218,13 +216,14 @@ namespace Hotel.iOS
 		private void ShowBarmanDialog(string message)
         {
 			this.BarmanChatBubbleLabel.Text = message;
-			this.BarmanChatBubbleLabel.Hidden = false;
+			this.BarmanChatBubbleView.Hidden = false;	
         }
 
 		public void HideBarManDialog(bool animate = false)
         {
-			this.BarmanChatBubbleLabel.Hidden = true;
-        }
+			//TODO:Revert this!
+			//this.BarmanChatBubbleView.Hidden = true;
+		}
 
 		public override void BindSubscriptions()
 		{

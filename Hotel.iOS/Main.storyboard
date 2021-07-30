@@ -5996,17 +5996,35 @@
                                     <constraint firstAttribute="width" secondItem="npw-7l-bvQ" secondAttribute="height" multiplier="1:1" id="xAd-hb-0pC"/>
                                 </constraints>
                             </imageView>
-                            <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumFontSize="8" translatesAutoresizingMaskIntoConstraints="NO" id="OiP-i2-AhM" userLabel="Barman Chat Bubble Label">
+                            <view hidden="YES" userInteractionEnabled="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ChH-vR-oVA" userLabel="Barman Chat Bubble View">
                                 <rect key="frame" x="210.66666666666666" y="45.666666666666657" width="83.999999999999972" height="84"/>
-                                <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="BarmanSpeechBubble" translatesAutoresizingMaskIntoConstraints="NO" id="ZA8-wS-ENu" userLabel="Barman Chat Bubble Image View">
+                                        <rect key="frame" x="0.0" y="0.0" width="84" height="84"/>
+                                        <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="clip" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.25" translatesAutoresizingMaskIntoConstraints="NO" id="OiP-i2-AhM" userLabel="Barman Chat Bubble Label">
+                                        <rect key="frame" x="4" y="4" width="76" height="60"/>
+                                        <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="17"/>
+                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>
-                                    <constraint firstAttribute="width" constant="84" id="nPE-nV-4ZP"/>
-                                    <constraint firstAttribute="height" constant="84" id="zoZ-Zn-JIN"/>
+                                    <constraint firstAttribute="width" constant="84" id="3su-S4-eVm"/>
+                                    <constraint firstItem="OiP-i2-AhM" firstAttribute="trailing" secondItem="ChH-vR-oVA" secondAttribute="trailing" constant="-4" id="49a-qy-8qC"/>
+                                    <constraint firstItem="ZA8-wS-ENu" firstAttribute="centerY" secondItem="ChH-vR-oVA" secondAttribute="centerY" id="BSj-eE-lpJ"/>
+                                    <constraint firstItem="ZA8-wS-ENu" firstAttribute="width" secondItem="ChH-vR-oVA" secondAttribute="width" id="D6S-Sj-ybq"/>
+                                    <constraint firstAttribute="height" constant="84" id="Jqt-uY-t34"/>
+                                    <constraint firstItem="OiP-i2-AhM" firstAttribute="bottom" secondItem="ChH-vR-oVA" secondAttribute="bottom" constant="-20" id="XZj-cm-iGV"/>
+                                    <constraint firstItem="OiP-i2-AhM" firstAttribute="top" secondItem="ChH-vR-oVA" secondAttribute="top" constant="4" id="cIp-fd-Mw9"/>
+                                    <constraint firstItem="ZA8-wS-ENu" firstAttribute="height" secondItem="ChH-vR-oVA" secondAttribute="height" id="lWK-C6-VlV"/>
+                                    <constraint firstItem="ZA8-wS-ENu" firstAttribute="centerX" secondItem="ChH-vR-oVA" secondAttribute="centerX" id="ohd-AB-pJ4"/>
+                                    <constraint firstItem="OiP-i2-AhM" firstAttribute="leading" secondItem="ChH-vR-oVA" secondAttribute="leading" constant="4" id="osO-9T-RpR"/>
                                 </constraints>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                <nil key="highlightedColor"/>
-                            </label>
+                            </view>
                             <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="QOO-Bl-wtu" userLabel="Wines Collection View">
                                 <rect key="frame" x="0.0" y="93.666666666666657" width="390" height="123.66666666666666"/>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -6035,7 +6053,7 @@
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Ahj-V4-QHb" userLabel="Categories Wrapper View">
                                 <rect key="frame" x="0.0" y="390" width="390" height="420"/>
                                 <subviews>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="1qg-rX-MZu" userLabel="Wine Categories Zero Button">
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="characterWrap" translatesAutoresizingMaskIntoConstraints="NO" id="1qg-rX-MZu" userLabel="Wine Categories Zero Button">
                                         <rect key="frame" x="53.666666666666657" y="61" width="88" height="88"/>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <constraints>
@@ -6118,6 +6136,7 @@
                             <constraint firstItem="Ahj-V4-QHb" firstAttribute="top" secondItem="npw-7l-bvQ" secondAttribute="bottom" id="9FU-7J-Tik"/>
                             <constraint firstItem="npw-7l-bvQ" firstAttribute="width" secondItem="qAa-Rl-frI" secondAttribute="width" id="9KF-yX-xbo"/>
                             <constraint firstItem="JLj-sr-iZi" firstAttribute="centerX" secondItem="qAa-Rl-frI" secondAttribute="centerX" id="9hl-05-M5X"/>
+                            <constraint firstItem="ChH-vR-oVA" firstAttribute="leading" secondItem="qAa-Rl-frI" secondAttribute="trailing" multiplier="0.54" id="AQk-P4-e2X"/>
                             <constraint firstItem="npw-7l-bvQ" firstAttribute="centerX" secondItem="qAa-Rl-frI" secondAttribute="centerX" id="DGy-kf-C2w"/>
                             <constraint firstItem="YB4-cG-y4I" firstAttribute="bottom" secondItem="npw-7l-bvQ" secondAttribute="bottom" multiplier="0.56" id="EQu-I5-l1N"/>
                             <constraint firstItem="QOO-Bl-wtu" firstAttribute="width" secondItem="qAa-Rl-frI" secondAttribute="width" id="Fia-eB-EOM"/>
@@ -6126,9 +6145,8 @@
                             <constraint firstItem="QOO-Bl-wtu" firstAttribute="bottom" secondItem="YB4-cG-y4I" secondAttribute="top" id="MXM-ea-5U6"/>
                             <constraint firstItem="JLj-sr-iZi" firstAttribute="bottom" secondItem="npw-7l-bvQ" secondAttribute="bottom" multiplier="0.24" id="QKC-mc-iC6"/>
                             <constraint firstItem="JLj-sr-iZi" firstAttribute="width" secondItem="qAa-Rl-frI" secondAttribute="width" id="Rst-wa-cMK"/>
-                            <constraint firstItem="OiP-i2-AhM" firstAttribute="leading" secondItem="qAa-Rl-frI" secondAttribute="trailing" multiplier="0.54" id="UEM-h1-MOy"/>
                             <constraint firstItem="Ahj-V4-QHb" firstAttribute="width" secondItem="qAa-Rl-frI" secondAttribute="width" id="Xr0-HR-Daf"/>
-                            <constraint firstItem="OiP-i2-AhM" firstAttribute="bottom" secondItem="ebM-Ir-ktC" secondAttribute="top" multiplier="0.16" id="cxA-ed-Qn0"/>
+                            <constraint firstItem="ChH-vR-oVA" firstAttribute="bottom" secondItem="ebM-Ir-ktC" secondAttribute="top" multiplier="0.16" id="e7u-jO-kd5"/>
                             <constraint firstItem="bXW-tP-wRs" firstAttribute="bottom" secondItem="ebM-Ir-ktC" secondAttribute="top" constant="-11" id="fCE-ml-Po5"/>
                             <constraint firstItem="QOO-Bl-wtu" firstAttribute="top" secondItem="JLj-sr-iZi" secondAttribute="bottom" id="jVa-xl-qKW"/>
                             <constraint firstItem="YB4-cG-y4I" firstAttribute="centerX" secondItem="qAa-Rl-frI" secondAttribute="centerX" id="kRN-4V-MO1"/>
@@ -6138,8 +6156,9 @@
                     <connections>
                         <outlet property="BarLineBottomLayoutConstraint" destination="EQu-I5-l1N" id="ec3-ah-gAw"/>
                         <outlet property="BarLineTopLayoutConstraint" destination="QKC-mc-iC6" id="WkH-V3-ryz"/>
-                        <outlet property="BarmanChatBubbleBottomLayoutConstraint" destination="cxA-ed-Qn0" id="EtQ-Vr-vyI"/>
+                        <outlet property="BarmanChatBubbleBottomLayoutConstraint" destination="e7u-jO-kd5" id="KqM-18-Otm"/>
                         <outlet property="BarmanChatBubbleLabel" destination="OiP-i2-AhM" id="o6r-6m-M1F"/>
+                        <outlet property="BarmanChatBubbleView" destination="ChH-vR-oVA" id="AkK-cY-7kD"/>
                         <outlet property="BarmanTopLayoutConstraint" destination="0en-Xp-gv5" id="aSR-JU-QTc"/>
                         <outlet property="BasketButton" destination="bXW-tP-wRs" id="wNa-T1-Zei"/>
                         <outlet property="CategoryButtonOne" destination="LJO-kA-C89" id="krb-75-byA"/>
@@ -6845,6 +6864,7 @@
         <image name="Back" width="308" height="308"/>
         <image name="Baggage" width="410" height="410"/>
         <image name="Barman" width="310" height="310"/>
+        <image name="BarmanSpeechBubble" width="160" height="160"/>
         <image name="BottomSunbed" width="184" height="184"/>
         <image name="BreakfastInBed" width="410" height="410"/>
         <image name="Calendar" width="32" height="32"/>
