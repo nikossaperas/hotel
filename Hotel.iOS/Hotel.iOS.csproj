@@ -1228,14 +1228,30 @@
     <ImageAsset Include="Assets.xcassets\SpeechBubbleAnswer.imageset\speech_bubble_answer%403x.png">
       <Visible>false</Visible>
     </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\WineImageLoading.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\WineImageLoading.imageset\WineImageLoading.png" />
-    <ImageAsset Include="Assets.xcassets\WineImageLoading.imageset\WineImageLoading%402x.png" />
-    <ImageAsset Include="Assets.xcassets\WineImageLoading.imageset\WineImageLoading%403x.png" />
-    <ImageAsset Include="Assets.xcassets\BarmanSpeechBubble.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\BarmanSpeechBubble.imageset\BarmanSpeechBubble.png" />
-    <ImageAsset Include="Assets.xcassets\BarmanSpeechBubble.imageset\BarmanSpeechBubble%402x.png" />
-    <ImageAsset Include="Assets.xcassets\BarmanSpeechBubble.imageset\BarmanSpeechBubble%403x.png" />
+    <ImageAsset Include="Assets.xcassets\WineImageLoading.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\WineImageLoading.imageset\WineImageLoading.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\WineImageLoading.imageset\WineImageLoading%402x.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\WineImageLoading.imageset\WineImageLoading%403x.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\BarmanSpeechBubble.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\BarmanSpeechBubble.imageset\BarmanSpeechBubble.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\BarmanSpeechBubble.imageset\BarmanSpeechBubble%402x.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\BarmanSpeechBubble.imageset\BarmanSpeechBubble%403x.png">
+      <Visible>false</Visible>
+    </ImageAsset>
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
