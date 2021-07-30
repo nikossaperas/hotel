@@ -5,10 +5,9 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/activity_wine_request_item_details_constraint_layout"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:padding="8dp"
+    android:layout_height="match_parent"  
     android:background="@color/colorBackground">
-
+     
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/activity_wine_request_item_details_vertical_guideline_one"
         android:layout_width="wrap_content"
@@ -41,7 +40,8 @@
         android:id="@+id/activity_wine_request_item_details_imageview"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:srcCompat="@drawable/wine_image_loading"
+        android:layout_margin="8dp"       
+        app:srcCompat="@drawable/wine_image_loading"        
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/activity_wine_request_item_details_vertical_guideline_one"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -52,6 +52,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:orientation="vertical"
+        android:layout_margin="8dp"
         app:layout_constraintStart_toEndOf="@+id/activity_wine_request_item_details_center_vertical_guideline_two"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
@@ -75,7 +76,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textColor="@color/colorPrimary"
-            android:textSize="14sp"
+            android:textSize="12sp"
             android:textAlignment="center"
             android:gravity="center"
             tools:text="Description Description Description Description Description Description"
@@ -87,7 +88,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textColor="@color/colorPrimary"
-            android:textSize="18sp"
+            android:textSize="14sp"
             android:textStyle="bold"
             android:textAlignment="center"
             android:gravity="center"
