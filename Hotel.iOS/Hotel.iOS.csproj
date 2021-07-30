@@ -483,6 +483,14 @@
     <Compile Include="Interfaces\IWineRequestBasket.cs" />
     <Compile Include="Services\ImagesKeysHolder.cs" />
     <Compile Include="Interfaces\IImagesKeysHolder.cs" />
+    <Compile Include="ViewControllers\WineRequestBasketViewController.cs" />
+    <Compile Include="ViewControllers\WineRequestBasketViewController.designer.cs">
+      <DependentUpon>WineRequestBasketViewController.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewControllers\WineRequestItemDetailsViewController.cs" />
+    <Compile Include="ViewControllers\WineRequestItemDetailsViewController.designer.cs">
+      <DependentUpon>WineRequestItemDetailsViewController.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">

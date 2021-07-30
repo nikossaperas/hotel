@@ -410,6 +410,17 @@ namespace Hotel.iOS
             this.GetBarProductsCTS = null;
         }
 
+        public void ShowItemNotAvailableSnackbar()
+        {
+            //Show Snackbar!
+            TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.CategoryItemNotAvailiable)
+            {
+                Duration = TimeSpan.FromSeconds(Framework.Common.Constants.AlertShowDurationSeconds),
+                BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+            };
+            messageSnackBar.Show();
+        }
+
         protected override void Dispose(bool disposing)
         {
             //Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(WineRequestViewController));
@@ -449,7 +460,7 @@ namespace Hotel.iOS
             private string BarProductOneId;
             private string BarProductTwoId;
 
-            public void SetImageViewOne(string barProducOneId, string imageOneName)
+            public void SetImageViewOne(string barProducOneId, string imageOneName,bool isAvailable)
             {
                 try
                 {
@@ -481,6 +492,9 @@ namespace Hotel.iOS
                         if (this.BarProductOneId != barProducOneId)
                             return;
 
+                        if (!isAvailable)
+                            uiImageOne = uiImageOne.Grayscale();
+
                         MainThread.BeginInvokeOnMainThread(() =>
                         {
 
@@ -499,7 +513,7 @@ namespace Hotel.iOS
                 }
             }
 
-            public void SetImageViewTwo(string barProducTwoId, string imageTwoName)
+            public void SetImageViewTwo(string barProducTwoId, string imageTwoName,bool isAvailable)
             {
                 try
                 {
@@ -530,6 +544,9 @@ namespace Hotel.iOS
 
                         if (this.BarProductTwoId != barProducTwoId)
                             return;
+
+                        if (!isAvailable)
+                            uiImageTwo = uiImageTwo.Grayscale();
 
                         MainThread.BeginInvokeOnMainThread(() =>
                         {
@@ -563,15 +580,49 @@ namespace Hotel.iOS
 
                 this.FirstItemGestureRecognizer = new UITapGestureRecognizer(() =>
                 {
-                	var sds = "ImageViewOneClicked";
+                    var productOne = ServicesProvider.WineRequestBasket.GetMenuModel()?.ProductCategories?.SelectMany(c => c.Products)?.FirstOrDefault(p => p.Id == this.BarProductOneId);
+                    if (productOne == null)
+                        return;
+
+                    if (productOne.IsAvailable)
+                        GoToWineRequestItemDetailsViewController(this.BarProductOneId);
+                    else
+                    {
+                        var wineRequestViewController = UIHelpers.GetCurrentViewController() as WineRequestViewController;
+                        wineRequestViewController?.ShowItemNotAvailableSnackbar();
+                    }
                 });
                 this.BarProductsCell.ImageViewOne.AddGestureRecognizer(this.FirstItemGestureRecognizer);
 
                 this.SecondItemGestureRecognizer = new UITapGestureRecognizer(() =>
                 {
-                	var sds = "ImageViewTwoClicked";
+                    var productTwo = ServicesProvider.WineRequestBasket.GetMenuModel()?.ProductCategories?.SelectMany(c => c.Products)?.FirstOrDefault(p => p.Id == this.BarProductTwoId);
+                    if (productTwo == null)
+                        return;
+
+                    if (productTwo.IsAvailable)
+                        GoToWineRequestItemDetailsViewController(this.BarProductTwoId);
+                    else
+                    {
+                        var wineRequestViewController = UIHelpers.GetCurrentViewController() as WineRequestViewController;
+                        wineRequestViewController?.ShowItemNotAvailableSnackbar();
+                    }
                 });
                 this.BarProductsCell.ImageViewTwo.AddGestureRecognizer(this.SecondItemGestureRecognizer);
+            }
+
+            private void GoToWineRequestItemDetailsViewController(string productId)
+            {
+                //Goto WineRequestItemDetailsViewController
+                UIViewController currentNavigationController = UIHelpers.GetCurrentNavigationController();
+                UIViewController targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.WineRequestItemDetailsViewController.ToString());
+
+                if (!(targetViewController is WineRequestItemDetailsViewController wineRequestItemDetailsViewController))
+                    return;
+
+                wineRequestItemDetailsViewController.ProductId = productId;
+
+                (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
             }
 
             public void SpecialDispose()
@@ -643,8 +694,8 @@ namespace Hotel.iOS
                 BarProduct modelTwoItem = itemTwoIndex <= this.CategoryProducts.Count() - 1 ? this.CategoryProducts[itemTwoIndex] : null;
 
 
-                barProductCllectionViewCell.SetImageViewOne(modelOneItem?.Id, modelOneItem?.Image);
-                barProductCllectionViewCell.SetImageViewTwo(modelTwoItem?.Id, modelTwoItem?.Image);
+                barProductCllectionViewCell.SetImageViewOne(modelOneItem?.Id, modelOneItem?.Image,modelOneItem?.IsAvailable?? false);
+                barProductCllectionViewCell.SetImageViewTwo(modelTwoItem?.Id, modelTwoItem?.Image,modelTwoItem?.IsAvailable?? false);
 
                 barProductCllectionViewCell.BindSubscriptions();
 
