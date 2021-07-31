@@ -9225,7 +9225,7 @@ namespace Hotel.Droid
 			public const int activity_wine_request_item_details_imageview = 2131296452;
 			
 			// aapt resource value: 0x7F0900B9
-			public const int activity_wine_request_item_details_OK_fab = 2131296441;
+			public const int activity_wine_request_item_details_OK_button = 2131296441;
 			
 			// aapt resource value: 0x7F0900C5
 			public const int activity_wine_request_item_details_price_textview = 2131296453;

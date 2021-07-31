@@ -12,6 +12,7 @@ using Framework.Common;
 using Hotel.Droid.Listeners;
 using Microsoft.AppCenter.Crashes;
 using System.Collections.Generic;
+using Android.Content.Res;
 
 namespace Hotel.Droid.Helpers
 {
@@ -258,6 +259,6 @@ namespace Hotel.Droid.Helpers
 				result.AddRange(GetAllChildren(child));
 			}
 			return result;
-		}
+		}		 
 	}
 }

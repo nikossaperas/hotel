@@ -8,5 +8,8 @@ namespace Hotel.Droid.Interfaces
 		public void SetMenuModel(BarProducts barProductsMenu);
 		public int GetBasketCount();
 		public void ClearBasket();
+		void AddItemToBasket(BarBasketProduct model);
+		void RemoveItemFromBasket(string modelId);
+		int GetBasketItemQuantity(string modelId);
 	}
 }

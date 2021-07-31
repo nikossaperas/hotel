@@ -1,32 +1,40 @@
 ﻿using System;
-using System.Collections.Generic;
 using Android.OS;
 using Android.Views;
 using Android.Widget;
 using Android.App;
 using Android.Content.PM;
-using AndroidX.ConstraintLayout.Widget;
-using AndroidX.RecyclerView.Widget;
 using Framework.Models;
-using Hotel.Droid.Adapters;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.Services;
-using Hotel.Droid.Interfaces;
 using Framework.Helpers;
-using Newtonsoft.Json;
 using Framework.Common;
 using Xamarin.Essentials;
-using Google.Android.Material.Snackbar;
 using System.Threading.Tasks;
-using System.Net.Http;
-using Microsoft.AppCenter.Crashes;
+using AndroidX.AppCompat.Widget;
+using Google.Android.Material.FloatingActionButton;
+using System.Linq;
+using AndroidX.Core.Content;
+using FFImageLoading;
+using Android.Content;
 
 namespace Hotel.Droid.Activities
 {
 	[Activity(WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class WineRequestItemDetailsActivity : AbstractActivity
 	{
-		private string BarProductId;
+		private string ProductId;
+		private BarProduct BarProduct { get; set; }
+		private AppCompatImageView ProductImageView { get; set; }
+		private TextView ProductTitleTextView { get; set; }
+		private TextView ProductDescriptionTextView { get; set; }
+		private TextView ProductPriceTextView { get; set; }
+		private AppCompatImageView AddQuantityImageView { get; set; }
+		private AppCompatImageView RemoveQuantityImageView { get; set; }
+		private TextView QuantityTextView { get; set; }
+		private Button OKButton { get; set; }
+		private FloatingActionButton BasketButton { get; set; }
+		private TextView BasketBadgeTextView { get; set; }
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -54,27 +62,125 @@ namespace Hotel.Droid.Activities
 			if (titleBarTextView != null)
 				titleBarTextView.Text = GetString(Resource.String.WineRequest);
 
-			this.BarProductId = this.Intent?.GetStringExtra("BarProductId");
-			if (string.IsNullOrEmpty(this.BarProductId))
+			this.ProductImageView = this.FindViewById<AppCompatImageView>(Resource.Id.activity_wine_request_item_details_imageview);
+			this.ProductTitleTextView = this.FindViewById<TextView>(Resource.Id.activity_wine_request_item_details_title_textview);
+			this.ProductDescriptionTextView = this.FindViewById<TextView>(Resource.Id.activity_wine_request_item_details_description_textview);
+			this.ProductPriceTextView = this.FindViewById<TextView>(Resource.Id.activity_wine_request_item_details_price_textview);
+			this.AddQuantityImageView = this.FindViewById<AppCompatImageView>(Resource.Id.activity_wine_request_item_details_add_image_view);
+			this.QuantityTextView = this.FindViewById<TextView>(Resource.Id.activity_wine_request_item_details_quantity_textview);
+			this.RemoveQuantityImageView = this.FindViewById<AppCompatImageView>(Resource.Id.activity_wine_request_item_details_remove_image_view);
+			this.OKButton = this.FindViewById<Button>(Resource.Id.activity_wine_request_item_details_OK_button);
+			this.BasketButton = this.FindViewById<FloatingActionButton>(Resource.Id.activity_wine_request_item_details_go_to_basket_fab);
+			this.BasketBadgeTextView = this.FindViewById<TextView>(Resource.Id.activity_wine_request_item_details_fab_badge);
+
+			if (this.ProductImageView == null || this.ProductTitleTextView == null ||
+			   this.ProductDescriptionTextView == null || this.ProductPriceTextView == null ||
+			   this.AddQuantityImageView == null || this.QuantityTextView == null ||
+			   this.RemoveQuantityImageView == null || this.OKButton == null || this.BasketButton == null || this.BasketBadgeTextView == null)
+				return;
+
+			this.ProductId = this.Intent?.GetStringExtra("BarProductId");
+			if (string.IsNullOrEmpty(this.ProductId))
 				Finish();
-			
+
 			BindSubscriptions();
 			InitFlow();
 		}
 
 		private void BindSubscriptions()
 		{
+			this.AddQuantityImageView.Click += AddQuantityImageView_Click;
+			this.RemoveQuantityImageView.Click += RemoveQuantityImageView_Click;
+			this.OKButton.Click += OKButton_Click;
+			this.BasketButton.Click += BasketButton_Click;
+		}
 
+		private void BasketButton_Click(object sender, EventArgs e)
+		{
+			Intent wineRequestBasketActivity = new Intent(this, typeof(WineRequestBasketActivity));
+			this.StartActivity(wineRequestBasketActivity);
+		}
+
+		private void OKButton_Click(object sender, EventArgs e)
+		{
+			var barBasketProduct = new BarBasketProduct(this.BarProduct);
+			barBasketProduct.Quantity = int.Parse(this.QuantityTextView.Text);
+			ServicesProvider.WineRequestBasket.AddItemToBasket(barBasketProduct);
+			Finish();
+		}
+
+		private void RemoveQuantityImageView_Click(object sender, EventArgs e)
+		{
+			var newQuantity = int.Parse(this.QuantityTextView.Text) - 1;
+			if (newQuantity <= 0)
+				Finish();
+			else
+				this.QuantityTextView.Text = newQuantity.ToString();
+		}
+
+		private void AddQuantityImageView_Click(object sender, EventArgs e)
+		{
+			var newQuantity = int.Parse(this.QuantityTextView.Text) + 1;
+			this.QuantityTextView.Text = newQuantity.ToString();
 		}
 
 		private void InitFlow()
 		{
+			this.BarProduct = ServicesProvider.WineRequestBasket.GetMenuModel()?.ProductCategories?.SelectMany(c => c.Products)?.FirstOrDefault(p => p.Id == this.ProductId);
 
+			if (this.BarProduct == null)
+				Finish();
+
+			var basketItems = ServicesProvider.WineRequestBasket.GetBasketCount();
+			if (basketItems == default)
+				this.BasketButton.Visibility = ViewStates.Gone;
+			else
+			{
+				this.BasketButton.Visibility = ViewStates.Visible;
+				this.BasketBadgeTextView.Text = basketItems.ToString();
+			}
+
+			this.ProductTitleTextView.Text = this.BarProduct.Title;
+			this.ProductDescriptionTextView.Text = string.Empty;
+			this.ProductPriceTextView.Text = $"{this.BarProduct.Price} €";
+
+			int itemQuantity = ServicesProvider.WineRequestBasket.GetBasketItemQuantity(this.ProductId);
+			this.QuantityTextView.Text = itemQuantity == default ? "1" : itemQuantity.ToString();
+
+			var imagePixelsWidth = (int)(Resources.DisplayMetrics.WidthPixels * 0.4);
+			var imagePixelsHeight = 0;
+
+			if (!ServicesProvider.ImageKeysHolder.IsImageInCache($"{this.BarProduct.Image}_{imagePixelsWidth}_{imagePixelsHeight}", Enums.ImageType.BarProduct.ToString()))
+				this.ProductImageView.SetImageDrawable(ContextCompat.GetDrawable(this.ProductImageView.Context, Resource.Drawable.wine_image_loading));
+
+			Task.Run(async () =>
+			{
+				var drawable = await ImageService.Instance
+					 .LoadUrl(Urls.GetBarProductImageUrl(this.BarProduct.Image, imagePixelsWidth, imagePixelsHeight))
+					 .DownSample(width:imagePixelsWidth)
+					 .Retry(Constants.ImageRetryAttempts)
+					 .AsBitmapDrawableAsync();
+
+				if (drawable != null)
+					ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.BarProduct.ToString(), this.BarProduct.Image);
+
+				MainThread.BeginInvokeOnMainThread(() =>
+				{
+					if (!UIHelper.IsActivityVisible(this))
+						return;
+
+					this.ProductImageView.SetImageDrawable(drawable);
+				});
+
+			});
 		}
 
 		public void DisposeSubscriptions()
 		{
-
+			this.AddQuantityImageView.Click -= AddQuantityImageView_Click;
+			this.RemoveQuantityImageView.Click -= RemoveQuantityImageView_Click;
+			this.OKButton.Click -= OKButton_Click;
+			this.BasketButton.Click -= BasketButton_Click;
 		}
 
 		protected override void OnStop()
@@ -92,7 +198,7 @@ namespace Hotel.Droid.Activities
 		protected override void OnSaveInstanceState(Bundle outState)
 		{
 			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
-			existingExtras.PutString("BarProductId", this.BarProductId);		 
+			existingExtras.PutString("BarProductId", this.ProductId);
 			this.Intent?.PutExtras(existingExtras);
 			base.OnSaveInstanceState(outState);
 		}
