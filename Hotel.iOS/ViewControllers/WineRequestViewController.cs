@@ -109,15 +109,27 @@ namespace Hotel.iOS
         private void InitFlow()
         {
             //Set the Basket Count Label
-            this.BasketItemsCountBadgeUILabel = new UILabel() { Frame = new CoreGraphics.CGRect(44, 0, 22, 22) };
-            this.BasketItemsCountBadgeUILabel.BackgroundColor = UIColor.Red;
-            this.BasketItemsCountBadgeUILabel.Layer.MasksToBounds = true;
-            this.BasketItemsCountBadgeUILabel.Layer.CornerRadius = 11;
-            this.BasketItemsCountBadgeUILabel.TextAlignment = UITextAlignment.Center;
-            this.BasketItemsCountBadgeUILabel.TextColor = UIColor.White;
+            if (this.BasketItemsCountBadgeUILabel == null)
+            {
+                this.BasketItemsCountBadgeUILabel = new UILabel() { Frame = new CoreGraphics.CGRect(44, 0, 22, 22) };
+                this.BasketItemsCountBadgeUILabel.BackgroundColor = UIColor.Red;
+                this.BasketItemsCountBadgeUILabel.Layer.MasksToBounds = true;
+                this.BasketItemsCountBadgeUILabel.Layer.CornerRadius = 11;
+                this.BasketItemsCountBadgeUILabel.TextAlignment = UITextAlignment.Center;
+                this.BasketItemsCountBadgeUILabel.TextColor = UIColor.White;
 
-            this.BasketButton.AddSubview(this.BasketItemsCountBadgeUILabel);
-            this.BasketButton.BringSubviewToFront(this.BasketItemsCountBadgeUILabel);
+                this.BasketButton.AddSubview(this.BasketItemsCountBadgeUILabel);
+                this.BasketButton.BringSubviewToFront(this.BasketItemsCountBadgeUILabel);
+            }
+            
+            var basketItems = ServicesProvider.WineRequestBasket.GetBasketCount();
+            if (basketItems == default)
+                this.BasketButton.Hidden = true;
+            else
+            {
+                this.BasketButton.Hidden = false;
+                this.BasketItemsCountBadgeUILabel.Text = basketItems.ToString();
+            }
 
             //Check the Cache first for the Hotelconfiguration object - if not exists show error and return
             string hotelConfigurationJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
@@ -243,10 +255,19 @@ namespace Hotel.iOS
 
         public override void BindSubscriptions()
         {
-            this.CategoryButtonZero.TouchUpInside += CategoryButtonZero_TouchUpInside; ;
+            this.CategoryButtonZero.TouchUpInside += CategoryButtonZero_TouchUpInside;
             this.CategoryButtonOne.TouchUpInside += CategoryButtonOne_TouchUpInside;
-            this.CategoryButtonTwo.TouchUpInside += CategoryButtonTwo_TouchUpInside; ;
-            this.CategoryButtonThree.TouchUpInside += CategoryButtonThree_TouchUpInside; ;
+            this.CategoryButtonTwo.TouchUpInside += CategoryButtonTwo_TouchUpInside;
+            this.CategoryButtonThree.TouchUpInside += CategoryButtonThree_TouchUpInside;
+            this.BasketButton.TouchUpInside += BasketButton_TouchUpInside;
+        }
+
+        private void BasketButton_TouchUpInside(object sender, EventArgs e)
+        {
+            //Goto WineRequestBasketViewController
+            var currentNavigationController = UIHelpers.GetCurrentNavigationController();
+            var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.WineRequestBasketViewController.ToString());
+            (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
         }
 
         private void CategoryButtonZero_TouchUpInside(object sender, EventArgs e)
@@ -405,6 +426,7 @@ namespace Hotel.iOS
             this.CategoryButtonOne.TouchUpInside -= CategoryButtonOne_TouchUpInside;
             this.CategoryButtonTwo.TouchUpInside -= CategoryButtonTwo_TouchUpInside;
             this.CategoryButtonThree.TouchUpInside -= CategoryButtonThree_TouchUpInside;
+            this.BasketButton.TouchUpInside -= BasketButton_TouchUpInside;
 
             this.GetBarProductsCTS?.Dispose();
             this.GetBarProductsCTS = null;
@@ -421,12 +443,6 @@ namespace Hotel.iOS
             messageSnackBar.Show();
         }
 
-        protected override void Dispose(bool disposing)
-        {
-            //Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(WineRequestViewController));
-            base.Dispose(disposing);
-        }
-
         private void FadeOut(UIView view, double duration, Action onFinished)
         {
             view.Alpha = (nfloat)1.0f;
@@ -434,6 +450,12 @@ namespace Hotel.iOS
             {
                 view.Alpha = (nfloat)0.0f;
             },onFinished);
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            //Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(WineRequestViewController));
+            base.Dispose(disposing);
         }
 
         #region CollectionView

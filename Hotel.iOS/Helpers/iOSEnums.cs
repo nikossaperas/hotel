@@ -34,6 +34,7 @@
 			HotelShopViewController,
 			WineRequestViewController,
 			WineRequestItemDetailsViewController,
+			WineRequestBasketViewController,
 			MealRequestItemViewController,
 			MealRequestBasketViewController,
 			CustomAlertViewController,

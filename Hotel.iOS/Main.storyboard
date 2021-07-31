@@ -5994,7 +5994,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="FGx-ea-ZNQ" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="107" y="4019"/>
+            <point key="canvasLocation" x="-35" y="4537"/>
         </scene>
         <!--Wine Request Item Details View Controller-->
         <scene sceneID="UDg-CH-KLg">
@@ -6007,8 +6007,131 @@
                     <view key="view" contentMode="scaleToFill" id="qmE-bZ-6pr">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="WineImageLoading" translatesAutoresizingMaskIntoConstraints="NO" id="5p7-y0-LwV" userLabel="Product Image View">
+                                <rect key="frame" x="8" y="52" width="156" height="750"/>
+                            </imageView>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ON4-iZ-rvq" userLabel="Product Details View">
+                                <rect key="frame" x="195" y="44" width="187" height="361"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Product Tile Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="9" translatesAutoresizingMaskIntoConstraints="NO" id="17k-UO-Hll" userLabel="Product Title Label">
+                                        <rect key="frame" x="0.0" y="128" width="187" height="20"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <fontDescription key="fontDescription" name="Laila-SemiBold" family="Laila SemiBold" pointSize="17"/>
+                                        <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Product Description Label Description Label Description Label Description Label " textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumFontSize="7" translatesAutoresizingMaskIntoConstraints="NO" id="uot-E9-wc4" userLabel="Product Description Label">
+                                        <rect key="frame" x="0.0" y="156" width="187" height="49"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <fontDescription key="fontDescription" name="Laila-Medium" family="Laila Medium" pointSize="14"/>
+                                        <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Product Price Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="pt8-Me-Srn" userLabel="Product Price Label">
+                                        <rect key="frame" x="0.0" y="213" width="187" height="20"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <fontDescription key="fontDescription" name="Laila-SemiBold" family="Laila SemiBold" pointSize="17"/>
+                                        <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstItem="uot-E9-wc4" firstAttribute="centerY" secondItem="ON4-iZ-rvq" secondAttribute="centerY" id="Boc-UH-pJn"/>
+                                    <constraint firstItem="17k-UO-Hll" firstAttribute="width" secondItem="ON4-iZ-rvq" secondAttribute="width" id="Cfy-eV-dGg"/>
+                                    <constraint firstItem="pt8-Me-Srn" firstAttribute="top" secondItem="uot-E9-wc4" secondAttribute="bottom" constant="8" id="Fog-Ze-lp2"/>
+                                    <constraint firstItem="uot-E9-wc4" firstAttribute="width" secondItem="ON4-iZ-rvq" secondAttribute="width" id="HqR-fx-D50"/>
+                                    <constraint firstItem="uot-E9-wc4" firstAttribute="centerX" secondItem="ON4-iZ-rvq" secondAttribute="centerX" id="RoS-6L-IxA"/>
+                                    <constraint firstItem="pt8-Me-Srn" firstAttribute="width" secondItem="ON4-iZ-rvq" secondAttribute="width" id="Sks-U4-ocq"/>
+                                    <constraint firstItem="17k-UO-Hll" firstAttribute="centerX" secondItem="ON4-iZ-rvq" secondAttribute="centerX" id="cRj-4u-jFU"/>
+                                    <constraint firstItem="pt8-Me-Srn" firstAttribute="centerX" secondItem="ON4-iZ-rvq" secondAttribute="centerX" id="qSf-8H-j8Z"/>
+                                    <constraint firstItem="uot-E9-wc4" firstAttribute="top" secondItem="17k-UO-Hll" secondAttribute="bottom" constant="8" id="tVf-9P-7yp"/>
+                                </constraints>
+                            </view>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="jME-NH-jYh" userLabel="Add Quantity Button">
+                                <rect key="frame" x="221.66666666666666" y="559" width="43.999999999999972" height="44"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="44" id="0TD-1e-8nE"/>
+                                    <constraint firstAttribute="height" constant="44" id="PGm-5k-SXP"/>
+                                </constraints>
+                                <state key="normal" image="Plus"/>
+                            </button>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="1" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="11" translatesAutoresizingMaskIntoConstraints="NO" id="3NT-Yy-qTh" userLabel="Quantity Label">
+                                <rect key="frame" x="221.66666666666666" y="611" width="43.999999999999972" height="44"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="44" id="tUT-Ps-jkG"/>
+                                    <constraint firstAttribute="height" constant="44" id="te7-jc-Hf7"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="22"/>
+                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="dTy-UW-0RH" userLabel="Remove Quantity Button">
+                                <rect key="frame" x="221.66666666666666" y="663" width="43.999999999999972" height="44"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="44" id="3KS-Wu-rgG"/>
+                                    <constraint firstAttribute="height" constant="44" id="qJE-Qb-3oj"/>
+                                </constraints>
+                                <state key="normal" image="Minus"/>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ham-tr-Vfu" userLabel="OK Button">
+                                <rect key="frame" x="309.66666666666669" y="611" width="44" height="44"/>
+                                <color key="backgroundColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="44" id="79w-3R-3lr"/>
+                                    <constraint firstAttribute="height" constant="44" id="Wgs-cZ-L9V"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                <state key="normal" title="OK">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </state>
+                            </button>
+                            <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Vpw-Ql-tIn" userLabel="Basket Button">
+                                <rect key="frame" x="162" y="733" width="66" height="66"/>
+                                <color key="backgroundColor" red="0.74509803919999995" green="0.80000000000000004" blue="0.85882352939999995" alpha="1" colorSpace="calibratedRGB"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="66" id="Qha-cE-1Gr"/>
+                                    <constraint firstAttribute="height" constant="66" id="vm9-sM-dqi"/>
+                                </constraints>
+                                <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <state key="normal" image="MealRequest"/>
+                            </button>
+                        </subviews>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="Vpw-Ql-tIn" firstAttribute="centerX" secondItem="qmE-bZ-6pr" secondAttribute="centerX" id="1Mv-Ae-DkU"/>
+                            <constraint firstItem="ham-tr-Vfu" firstAttribute="centerY" secondItem="3NT-Yy-qTh" secondAttribute="centerY" id="1R8-Xw-GlB"/>
+                            <constraint firstItem="5p7-y0-LwV" firstAttribute="width" secondItem="qmE-bZ-6pr" secondAttribute="width" multiplier="0.4" id="37w-2R-9dI"/>
+                            <constraint firstItem="5p7-y0-LwV" firstAttribute="leading" secondItem="qmE-bZ-6pr" secondAttribute="leading" constant="8" id="38e-e3-PE8"/>
+                            <constraint firstItem="ON4-iZ-rvq" firstAttribute="bottom" secondItem="93t-40-cum" secondAttribute="top" multiplier="0.5" id="8Fs-sZ-bef"/>
+                            <constraint firstItem="jME-NH-jYh" firstAttribute="centerX" secondItem="qmE-bZ-6pr" secondAttribute="centerX" multiplier="1.25" id="CFh-Ne-abs"/>
+                            <constraint firstItem="93t-40-cum" firstAttribute="top" secondItem="5p7-y0-LwV" secondAttribute="bottom" constant="8" id="Gt3-1u-AVg"/>
+                            <constraint firstItem="ON4-iZ-rvq" firstAttribute="leading" secondItem="qmE-bZ-6pr" secondAttribute="trailing" multiplier="0.5" id="HiT-9d-F23"/>
+                            <constraint firstItem="3NT-Yy-qTh" firstAttribute="centerX" secondItem="qmE-bZ-6pr" secondAttribute="centerX" multiplier="1.25" id="IPO-T4-Nwe"/>
+                            <constraint firstItem="Vpw-Ql-tIn" firstAttribute="bottom" secondItem="93t-40-cum" secondAttribute="top" constant="-11" id="ItO-Uj-RmB"/>
+                            <constraint firstItem="jME-NH-jYh" firstAttribute="bottom" secondItem="3NT-Yy-qTh" secondAttribute="top" constant="-8" id="ItP-OB-jHU"/>
+                            <constraint firstItem="3NT-Yy-qTh" firstAttribute="centerY" secondItem="qmE-bZ-6pr" secondAttribute="centerY" multiplier="1.5" id="KrY-cd-Cng"/>
+                            <constraint firstItem="dTy-UW-0RH" firstAttribute="top" secondItem="3NT-Yy-qTh" secondAttribute="bottom" constant="8" id="Myw-fE-eCT"/>
+                            <constraint firstItem="ON4-iZ-rvq" firstAttribute="trailing" secondItem="qmE-bZ-6pr" secondAttribute="trailing" constant="-8" id="OG0-6G-bcd"/>
+                            <constraint firstItem="ON4-iZ-rvq" firstAttribute="top" secondItem="nqT-U4-kbq" secondAttribute="bottom" id="PUW-DO-DhO"/>
+                            <constraint firstItem="5p7-y0-LwV" firstAttribute="top" secondItem="nqT-U4-kbq" secondAttribute="bottom" constant="8" id="Pw9-TJ-9AW"/>
+                            <constraint firstItem="dTy-UW-0RH" firstAttribute="centerX" secondItem="qmE-bZ-6pr" secondAttribute="centerX" multiplier="1.25" id="WS4-8s-C0y"/>
+                            <constraint firstItem="ham-tr-Vfu" firstAttribute="centerX" secondItem="qmE-bZ-6pr" secondAttribute="centerX" multiplier="1.7" id="ivp-Ln-xjA"/>
+                        </constraints>
                     </view>
+                    <connections>
+                        <outlet property="AddQuantityButton" destination="jME-NH-jYh" id="yhq-ZM-21l"/>
+                        <outlet property="BasketButton" destination="Vpw-Ql-tIn" id="t2p-K6-R9o"/>
+                        <outlet property="OKButton" destination="ham-tr-Vfu" id="EVr-G9-cUF"/>
+                        <outlet property="ProductDescriptionLabel" destination="uot-E9-wc4" id="zw5-uD-OmQ"/>
+                        <outlet property="ProductImageView" destination="5p7-y0-LwV" id="jvi-1m-rjo"/>
+                        <outlet property="ProductPriceLabel" destination="pt8-Me-Srn" id="rtH-F3-zcm"/>
+                        <outlet property="ProductTitleLabel" destination="17k-UO-Hll" id="FXe-Eo-LNb"/>
+                        <outlet property="QuantityLabel" destination="3NT-Yy-qTh" id="IIG-O8-HbL"/>
+                        <outlet property="RemoveQuantityButton" destination="dTy-UW-0RH" id="sSw-5y-2Az"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="0hO-Me-hrc" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -6947,6 +7070,7 @@
         <image name="TopSunbed" width="184" height="184"/>
         <image name="TransferRequest" width="410" height="410"/>
         <image name="Transportation" width="556.66668701171875" height="371.33334350585938"/>
+        <image name="WineImageLoading" width="150" height="300"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

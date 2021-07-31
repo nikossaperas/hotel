@@ -8,5 +8,8 @@ namespace Hotel.iOS.Interfaces
 		void SetMenuModel(BarProducts barProductsMenu);
 		int GetBasketCount();
 		void ClearBasket();
+		void AddItemToBasket(BarBasketProduct model);
+		void RemoveItemFromBasket(string modelId);
+		int GetBasketItemQuantity(string modelId);
 	}
 }
