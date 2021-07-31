@@ -6008,7 +6008,7 @@
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="WineImageLoading" translatesAutoresizingMaskIntoConstraints="NO" id="5p7-y0-LwV" userLabel="Product Image View">
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="5p7-y0-LwV" userLabel="Product Image View">
                                 <rect key="frame" x="8" y="52" width="156" height="750"/>
                             </imageView>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ON4-iZ-rvq" userLabel="Product Details View">
@@ -7070,7 +7070,6 @@
         <image name="TopSunbed" width="184" height="184"/>
         <image name="TransferRequest" width="410" height="410"/>
         <image name="Transportation" width="556.66668701171875" height="371.33334350585938"/>
-        <image name="WineImageLoading" width="150" height="300"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

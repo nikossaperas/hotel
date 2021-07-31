@@ -1,9 +1,14 @@
 using System;
 using System.Linq;
+using System.Threading.Tasks;
+using FFImageLoading;
+using Framework.Common;
+using Framework.Helpers;
 using Framework.Models;
 using Hotel.iOS.Helpers;
 using Hotel.iOS.Services;
 using UIKit;
+using Xamarin.Essentials;
 using static Hotel.iOS.Helpers.NativeDisposer;
 
 namespace Hotel.iOS
@@ -103,6 +108,32 @@ namespace Hotel.iOS
 
             int itemQuantity = ServicesProvider.WineRequestBasket.GetBasketItemQuantity(this.ProductId);
             this.QuantityLabel.Text = itemQuantity == default ? "1": itemQuantity.ToString();
+
+            var imagePixelsWidth = UIHelpers.GetPixelsFromPoints((int)this.ProductImageView.Frame.Size.Width);
+            var imagePixelsHeight = UIHelpers.GetPixelsFromPoints((int)this.ProductImageView.Frame.Size.Height);
+
+            if (!ServicesProvider.ImageKeysHolder.IsImageInCache($"{this.BarProduct.Image}_{imagePixelsWidth}_{imagePixelsHeight}", Enums.ImageType.BarProduct.ToString()))
+                this.ProductImageView.Image = UIImage.FromBundle("WineImageLoading");
+
+            Task.Run(async ()=> {
+
+                UIImage uiImage = await ImageService.Instance
+                         .LoadUrl(Urls.GetBarProductImageUrl(this.BarProduct.Image, imagePixelsWidth, imagePixelsHeight))
+                         .DownSample(imagePixelsWidth, imagePixelsHeight)
+                         .Retry(Constants.ImageRetryAttempts)
+                         .AsUIImageAsync();
+
+                if (uiImage.CGImage!=null)
+                    ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.BarProduct.ToString(), $"{this.BarProduct.Image}_{imagePixelsWidth}_{imagePixelsHeight}");
+
+                MainThread.BeginInvokeOnMainThread(() =>
+                {
+                    if (this.ProductImageView.IsDisposedOrNull())
+                        return;
+
+                    this.ProductImageView.Image = uiImage;                     
+                });
+            });
         }
 
         public override void BindSubscriptions()
@@ -119,6 +150,7 @@ namespace Hotel.iOS
             var barBasketProduct = new BarBasketProduct(this.BarProduct);
             barBasketProduct.Quantity = int.Parse(this.QuantityLabel.Text);
             ServicesProvider.WineRequestBasket.AddItemToBasket(barBasketProduct);
+            (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
         }
 
         private void BasketButton_TouchUpInside(object sender, EventArgs e)
