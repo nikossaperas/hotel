@@ -38,7 +38,7 @@ namespace Hotel.Droid.Activities
 		private TextView BasketCountBadge { get; set; }
 		private int? SelectedCategoryIndex { get; set; }
 		private HotelBarConfiguration HotelBarConfiguration { get; set; }
-		private FloatingActionButton GoToBasketButton {get;set;}
+		private FloatingActionButton GoToBasketButton { get; set; }
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -87,6 +87,13 @@ namespace Hotel.Droid.Activities
 				this.WinesRecycler.SetLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.Horizontal, false));
 
 			this.WinesRecycler.SaveEnabled = true;
+
+			this.GoToBasketButton.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(),
+			new int[]
+			{
+				UIHelper.GetTransparentColor(),  UIHelper.GetTransparentColor(),
+				UIHelper.GetTransparentColor(),  UIHelper.GetTransparentColor()
+			});
 
 			BindSubscriptions();
 			InitFlow();
@@ -399,7 +406,7 @@ namespace Hotel.Droid.Activities
 			this.CategoryButtonZero.Click -= CategoryButtonZero_Click;
 			this.CategoryButtonOne.Click -= CategoryButtonOne_Click;
 			this.CategoryButtonTwo.Click -= CategoryButtonTwo_Click;
-			this.CategoryButtonThree.Click -= CategoryButtonThree_Click; 
+			this.CategoryButtonThree.Click -= CategoryButtonThree_Click;
 			this.GoToBasketButton.Click -= GoToBasketButton_Click;
 		}
 
@@ -450,7 +457,7 @@ namespace Hotel.Droid.Activities
 		public void ShowItemNotAvailableSnackbar()
 		{
 			var snackbar = UIHelper.GetSnackBar(this.ParentView, this.GetString(Resource.String.CategoryItemNotAvailiable), Snackbar.LengthShort);
-			snackbar.Show();			 
+			snackbar.Show();
 		}
 
 		private class BarmanBubbleChatHideAnimationEnded : Java.Lang.Object, Java.Lang.IRunnable

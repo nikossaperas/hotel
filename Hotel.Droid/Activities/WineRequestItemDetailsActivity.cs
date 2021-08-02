@@ -17,6 +17,7 @@ using System.Linq;
 using AndroidX.Core.Content;
 using FFImageLoading;
 using Android.Content;
+using AndroidX.ConstraintLayout.Widget;
 
 namespace Hotel.Droid.Activities
 {
@@ -33,8 +34,9 @@ namespace Hotel.Droid.Activities
 		private AppCompatImageView RemoveQuantityImageView { get; set; }
 		private TextView QuantityTextView { get; set; }
 		private Button OKButton { get; set; }
+		private ConstraintLayout BarBasketConstraintLayout {get;set;}
 		private FloatingActionButton BasketButton { get; set; }
-		private TextView BasketBadgeTextView { get; set; }
+		private TextView BasketCountBadge { get; set; }
 		private AlertDialog dialog;
 
 		protected override void OnCreate(Bundle savedInstanceState)
@@ -72,12 +74,13 @@ namespace Hotel.Droid.Activities
 			this.RemoveQuantityImageView = this.FindViewById<AppCompatImageView>(Resource.Id.activity_wine_request_item_details_remove_image_view);
 			this.OKButton = this.FindViewById<Button>(Resource.Id.activity_wine_request_item_details_OK_button);
 			this.BasketButton = this.FindViewById<FloatingActionButton>(Resource.Id.activity_wine_request_item_details_go_to_basket_fab);
-			this.BasketBadgeTextView = this.FindViewById<TextView>(Resource.Id.activity_wine_request_item_details_fab_badge);
+			this.BasketCountBadge = this.FindViewById<TextView>(Resource.Id.activity_wine_request_item_details_fab_badge);
+			this.BarBasketConstraintLayout = this.FindViewById<ConstraintLayout>(Resource.Id.activity_wine_request_item_details_fab_constraint);
 
 			if (this.ProductImageView == null || this.ProductTitleTextView == null ||
 			   this.ProductDescriptionTextView == null || this.ProductPriceTextView == null ||
 			   this.AddQuantityImageView == null || this.QuantityTextView == null ||
-			   this.RemoveQuantityImageView == null || this.OKButton == null || this.BasketButton == null || this.BasketBadgeTextView == null)
+			   this.RemoveQuantityImageView == null || this.OKButton == null || this.BasketButton == null || this.BasketCountBadge == null)
 				return;
 
 			this.ProductId = this.Intent?.GetStringExtra("BarProductId");
@@ -223,7 +226,7 @@ namespace Hotel.Droid.Activities
 			else
 			{
 				this.BasketButton.Visibility = ViewStates.Visible;
-				this.BasketBadgeTextView.Text = basketItems.ToString();
+				this.BasketCountBadge.Text = basketItems.ToString();
 			}
 
 			this.ProductTitleTextView.Text = this.BarProduct.Title;
@@ -259,6 +262,22 @@ namespace Hotel.Droid.Activities
 				});
 
 			});
+			
+			ShowBasket();
+		}
+
+		private void ShowBasket()
+		{
+			if (ServicesProvider.WineRequestBasket.GetBasketCount() > 0)
+			{
+				this.BarBasketConstraintLayout.Visibility = ViewStates.Visible;
+				this.BasketCountBadge.Text = ServicesProvider.WineRequestBasket.GetBasketCount().ToString();
+			}
+			else
+			{
+				this.BarBasketConstraintLayout.Visibility = ViewStates.Gone;
+				this.BasketCountBadge.Text = null;
+			}
 		}
 
 		public void DisposeSubscriptions()
