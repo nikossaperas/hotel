@@ -35,6 +35,7 @@ namespace Hotel.Droid.Activities
 		private Button OKButton { get; set; }
 		private FloatingActionButton BasketButton { get; set; }
 		private TextView BasketBadgeTextView { get; set; }
+		private AlertDialog dialog;
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -83,6 +84,13 @@ namespace Hotel.Droid.Activities
 			if (string.IsNullOrEmpty(this.ProductId))
 				Finish();
 
+			this.BasketButton.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(),
+			new int[]
+			{
+				UIHelper.GetTransparentColor(),  UIHelper.GetTransparentColor(),
+				UIHelper.GetTransparentColor(),  UIHelper.GetTransparentColor()
+			});
+
 			BindSubscriptions();
 			InitFlow();
 		}
@@ -101,12 +109,90 @@ namespace Hotel.Droid.Activities
 			this.StartActivity(wineRequestBasketActivity);
 		}
 
-		private void OKButton_Click(object sender, EventArgs e)
+		private async void OKButton_Click(object sender, EventArgs e)
 		{
-			var barBasketProduct = new BarBasketProduct(this.BarProduct);
-			barBasketProduct.Quantity = int.Parse(this.QuantityTextView.Text);
-			ServicesProvider.WineRequestBasket.AddItemToBasket(barBasketProduct);
-			Finish();
+			if (await IsVerifiedUser())
+			{
+				var barBasketProduct = new BarBasketProduct(this.BarProduct);
+				barBasketProduct.Quantity = int.Parse(this.QuantityTextView.Text);
+				ServicesProvider.WineRequestBasket.AddItemToBasket(barBasketProduct);
+				Finish();
+			}
+		}
+
+		private async Task<bool> IsVerifiedUser()
+		{
+			if (!(await ServicesProvider.Account.ValidReservation()))
+			{
+				if (this.dialog != null && this.dialog.IsShowing) { }
+				else
+				{
+					this.dialog?.Dismiss();
+					this.dialog = UIHelper.GetAlert(this, Constants.HotelName, GetString(Resource.String.NotLoggedInText));
+					this.dialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
+					this.dialog.SetCancelable(false);
+					if (UIHelper.IsActivityVisible(this))
+						this.dialog.Show();
+				}
+				return false;
+			}
+			else if (await ServicesProvider.Account.IsCurrentDateOutsideReservationDates())
+			{
+				if (this.dialog != null && this.dialog.IsShowing) { }
+				else
+				{
+					this.dialog?.Dismiss();
+					this.dialog = UIHelper.GetAlert(this, Constants.HotelName, GetString(Resource.String.ExpiredReservation));
+					this.dialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
+					this.dialog.SetCancelable(false);
+					if (UIHelper.IsActivityVisible(this))
+						this.dialog.Show();
+				}
+				return false;
+			}
+			else
+			{
+				bool result = false;
+				if (ServicesProvider.FirebaseClient.User == null)
+				{
+					await Task.Run(action: async () =>
+					{
+						await ServicesProvider.FirebaseClient.Authorize();
+
+						if (!UIHelper.IsActivityVisible(this))
+							return;
+
+						MainThread.BeginInvokeOnMainThread(() =>
+						{
+							if (ServicesProvider.FirebaseClient.User == null)
+							{
+								if (this.dialog != null && this.dialog.IsShowing) { }
+								else
+								{
+									this.dialog?.Dismiss();
+									this.dialog = UIHelper.GetAlert(this, "Breakfast Request", GetString(Resource.String.general_error));
+									this.dialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
+									this.dialog.SetCancelable(false);
+									if (UIHelper.IsActivityVisible(this))
+										this.dialog.Show();
+								}
+
+								result = false;
+							}
+							else
+							{
+								result = true;
+							}
+						});
+					});
+				}
+				else
+				{
+					result = true;
+				}
+
+				return result;
+			}
 		}
 
 		private void RemoveQuantityImageView_Click(object sender, EventArgs e)
@@ -157,7 +243,7 @@ namespace Hotel.Droid.Activities
 			{
 				var drawable = await ImageService.Instance
 					 .LoadUrl(Urls.GetBarProductImageUrl(this.BarProduct.Image, imagePixelsWidth, imagePixelsHeight))
-					 .DownSample(width:imagePixelsWidth)
+					 .DownSample(width: imagePixelsWidth)
 					 .Retry(Constants.ImageRetryAttempts)
 					 .AsBitmapDrawableAsync();
 
