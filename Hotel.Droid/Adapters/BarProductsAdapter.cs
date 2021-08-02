@@ -72,7 +72,10 @@ namespace Hotel.Droid.Adapters
 				{
 					itemHolder.ImageViewOne.Tag = modelOneItem.Id.ToString();
 
-					if (!ServicesProvider.ImageKeysHolder.IsImageInCache(modelOneItem.Image, Enums.ImageType.BarProduct.ToString()))
+					var imagePixelsWidth = DroidUtils.GetPixelsFromDP(itemHolder.ImageViewOne.Context, 72);
+					var imagePixelsHeight = DroidUtils.GetPixelsFromDP(itemHolder.ImageViewOne.Context, 144);
+
+					if (!ServicesProvider.ImageKeysHolder.IsImageInCache($"{modelOneItem.Image}_{imagePixelsWidth}_{imagePixelsHeight}", Enums.ImageType.BarProduct.ToString()))
 						itemHolder.ImageViewOne.SetImageDrawable(ContextCompat.GetDrawable(itemHolder.ImageViewOne.Context, Resource.Drawable.wine_image_loading));
 					else
 						itemHolder.ImageViewOne.SetImageDrawable(null);
@@ -89,7 +92,10 @@ namespace Hotel.Droid.Adapters
 				{
 					itemHolder.ImageViewTwo.Tag = modelTwoItem.Id.ToString();
 
-					if (!ServicesProvider.ImageKeysHolder.IsImageInCache(modelOneItem.Image, Enums.ImageType.BarProduct.ToString()))
+					var imagePixelsWidth = DroidUtils.GetPixelsFromDP(itemHolder.ImageViewOne.Context, 72);
+					var imagePixelsHeight = DroidUtils.GetPixelsFromDP(itemHolder.ImageViewOne.Context, 144);
+
+					if (!ServicesProvider.ImageKeysHolder.IsImageInCache($"{modelTwoItem.Image}_{imagePixelsWidth}_{imagePixelsHeight}", Enums.ImageType.BarProduct.ToString()))
 						itemHolder.ImageViewTwo.SetImageDrawable(ContextCompat.GetDrawable(itemHolder.ImageViewTwo.Context, Resource.Drawable.wine_image_loading));
 					else
 						itemHolder.ImageViewTwo.SetImageDrawable(null);
@@ -122,7 +128,7 @@ namespace Hotel.Droid.Adapters
 						 .AsBitmapDrawableAsync();
 
 					if (drawableOne != null)
-						ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.BarProduct.ToString(), imageName);
+						ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.BarProduct.ToString(), $"{imageName}_{imagePixelsWidth}_{imagePixelsHeight}");
 
 					Bitmap blackAndWhiteBitmap = null;
 					if (!isAvailable)
@@ -166,7 +172,7 @@ namespace Hotel.Droid.Adapters
 						 .AsBitmapDrawableAsync();
 
 					if (drawableTwo != null)
-						ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.BarProduct.ToString(), imageName);
+						ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.BarProduct.ToString(), $"{imageName}_{imagePixelsWidth}_{imagePixelsHeight}");
 
 					Bitmap blackAndWhiteBitmap = null;
 					if (!isAvailable)

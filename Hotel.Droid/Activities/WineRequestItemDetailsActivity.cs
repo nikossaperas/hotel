@@ -34,7 +34,7 @@ namespace Hotel.Droid.Activities
 		private AppCompatImageView RemoveQuantityImageView { get; set; }
 		private TextView QuantityTextView { get; set; }
 		private Button OKButton { get; set; }
-		private ConstraintLayout BarBasketConstraintLayout {get;set;}
+		private ConstraintLayout BarBasketConstraintLayout { get; set; }
 		private FloatingActionButton BasketButton { get; set; }
 		private TextView BasketCountBadge { get; set; }
 		private AlertDialog dialog;
@@ -241,6 +241,8 @@ namespace Hotel.Droid.Activities
 
 			if (!ServicesProvider.ImageKeysHolder.IsImageInCache($"{this.BarProduct.Image}_{imagePixelsWidth}_{imagePixelsHeight}", Enums.ImageType.BarProduct.ToString()))
 				this.ProductImageView.SetImageDrawable(ContextCompat.GetDrawable(this.ProductImageView.Context, Resource.Drawable.wine_image_loading));
+			else
+				this.ProductImageView.SetImageDrawable(null);
 
 			Task.Run(async () =>
 			{
@@ -251,7 +253,7 @@ namespace Hotel.Droid.Activities
 					 .AsBitmapDrawableAsync();
 
 				if (drawable != null)
-					ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.BarProduct.ToString(), this.BarProduct.Image);
+					ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.BarProduct.ToString(), $"{this.BarProduct.Image}_{imagePixelsWidth}_{imagePixelsHeight}");
 
 				MainThread.BeginInvokeOnMainThread(() =>
 				{
@@ -262,7 +264,7 @@ namespace Hotel.Droid.Activities
 				});
 
 			});
-			
+
 			ShowBasket();
 		}
 

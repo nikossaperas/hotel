@@ -59,7 +59,7 @@ namespace Hotel.Droid.Services
 			}
 		}
 
-		private IEnumerable<string> GetAllKeys()
+		public IEnumerable<string> GetAllKeys()
 		{
 			var keys = new List<string>();
 			keys.AddRange(Barrel.Current.GetKeys(MonkeyCache.CacheState.Active));

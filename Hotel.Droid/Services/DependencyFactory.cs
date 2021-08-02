@@ -14,7 +14,6 @@ namespace Hotel.Droid.Services
 			{
 				var builder = new ContainerBuilder();
 
-				builder.Register(c => new ImagesKeysHolder()).As<IImagesKeysHolder>().SingleInstance();
 				builder.Register(c => new AndroidServicesClient()).As<IAndroidServicesClient>().SingleInstance();
 				builder.Register(c => new FirebaseClient(context)).As<IFirebaseClient>().SingleInstance();
 				builder.Register(c => new MealRequestBasket()).As<IMealRequestBasket>().SingleInstance();
@@ -25,7 +24,8 @@ namespace Hotel.Droid.Services
 				builder.Register(c => new Account()).As<IAccount>().SingleInstance();
 				builder.Register(c => new GooglePlayInstallReferrerService(context)).As<IGooglePlayInstallReferrerService>().SingleInstance();
 				builder.Register(c => new FileCache()).As<ICache>().SingleInstance();
-
+				builder.Register(c => new ImagesKeysHolder()).As<IImagesKeysHolder>().SingleInstance();
+				
 				_container = builder.Build();
 			}
 		}
