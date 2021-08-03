@@ -26,6 +26,11 @@ namespace Hotel.Droid.Activities
 	[Activity(WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class WineRequestBasketActivity : AbstractActivity
 	{
+		private TextView TotalTextView {get;set;}
+		private Button SendBarRequestButton {get;set;}
+		private ProgressBar SendBarRequestProgressBar {get;set;}  
+		private RecyclerView BarRequestRecyclerView {get;set;}
+
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
 			base.OnCreate(savedInstanceState);
@@ -46,11 +51,16 @@ namespace Hotel.Droid.Activities
 				this.SupportActionBar.CustomView = titleBarView;
 		}
 
-			public void Init()
+		public void Init()
 		{
 			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
 			if (titleBarTextView != null)
 				titleBarTextView.Text = GetString(Resource.String.WineRequest);
+
+			//activity_wine_request_basket_submit_bar_request_button
+			//activity_wine_request_basket_submit_request_progress
+			//activity_wine_request_basket_recyclerView
+			//activity_wine_request_basket_total_textview
 
 			BindSubscriptions();
 			InitFlow();
