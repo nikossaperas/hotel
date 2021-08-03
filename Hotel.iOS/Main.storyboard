@@ -5989,8 +5989,152 @@
                     <view key="view" contentMode="scaleToFill" id="cdr-Kw-SPT">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your Order" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zvL-Aj-2Zh" userLabel="Title Label">
+                                <rect key="frame" x="0.0" y="44" width="390" height="21"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="3ks-hy-H9W" userLabel="Horizontal Line View">
+                                <rect key="frame" x="0.0" y="65" width="390" height="1"/>
+                                <color key="backgroundColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="1" id="EjC-Gz-oTX"/>
+                                </constraints>
+                            </view>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="46" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="TVS-1B-5qi" userLabel="Order Items Table View">
+                                <rect key="frame" x="0.0" y="77" width="390" height="635"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <color key="separatorColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="WineRequestBasketOrderItemTableViewCell" id="xq7-vv-3MU" userLabel="Order Item Table View Cell" customClass="WineRequestBasketOrderItemTableViewCell">
+                                        <rect key="frame" x="0.0" y="24.333333969116211" width="390" height="46"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="xq7-vv-3MU" id="7wW-78-C3Q">
+                                            <rect key="frame" x="0.0" y="0.0" width="390" height="46"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Zbk-r9-0A5" userLabel="Order Item Image View">
+                                                    <rect key="frame" x="11" y="1" width="44" height="44"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="44" id="6If-Kr-mma"/>
+                                                        <constraint firstAttribute="width" constant="44" id="bhB-Mh-rCC"/>
+                                                    </constraints>
+                                                </imageView>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="1x" textAlignment="center" lineBreakMode="wordWrap" baselineAdjustment="alignBaselines" minimumFontSize="7" translatesAutoresizingMaskIntoConstraints="NO" id="GqB-m0-TO5" userLabel="Order Item Quantity Label">
+                                                    <rect key="frame" x="66" y="1" width="44" height="44"/>
+                                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" constant="44" id="IUf-ax-B55"/>
+                                                        <constraint firstAttribute="height" constant="44" id="seN-BZ-vDx"/>
+                                                    </constraints>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Title Label" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="UC3-8L-60b" userLabel="Order Item Title Label">
+                                                    <rect key="frame" x="110" y="1" width="179" height="44"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="44" id="0HU-hV-7jf"/>
+                                                    </constraints>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="11 E" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="7" translatesAutoresizingMaskIntoConstraints="NO" id="fUK-TP-lK8" userLabel="Order Item Price Label">
+                                                    <rect key="frame" x="289" y="1" width="44" height="44"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="44" id="1H1-UT-NsG"/>
+                                                        <constraint firstAttribute="width" constant="44" id="IfA-0j-7cs"/>
+                                                    </constraints>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="fpe-p1-Jsj" userLabel="Remove Item Button">
+                                                    <rect key="frame" x="339" y="3" width="40" height="40"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="40" id="Mua-Kk-Zhg"/>
+                                                        <constraint firstAttribute="width" constant="40" id="kNa-nt-AM1"/>
+                                                    </constraints>
+                                                    <state key="normal" image="Minus"/>
+                                                </button>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="fUK-TP-lK8" firstAttribute="centerY" secondItem="7wW-78-C3Q" secondAttribute="centerY" id="0LM-Sr-U6h"/>
+                                                <constraint firstItem="fUK-TP-lK8" firstAttribute="trailing" secondItem="fpe-p1-Jsj" secondAttribute="leading" constant="-6" id="1Fl-Qq-6FV"/>
+                                                <constraint firstItem="GqB-m0-TO5" firstAttribute="leading" secondItem="Zbk-r9-0A5" secondAttribute="trailing" constant="11" id="8PD-p6-3MJ"/>
+                                                <constraint firstItem="Zbk-r9-0A5" firstAttribute="leading" secondItem="7wW-78-C3Q" secondAttribute="leading" constant="11" id="IT7-Kd-GwH"/>
+                                                <constraint firstItem="Zbk-r9-0A5" firstAttribute="centerY" secondItem="7wW-78-C3Q" secondAttribute="centerY" id="Og4-m4-nwg"/>
+                                                <constraint firstItem="UC3-8L-60b" firstAttribute="centerY" secondItem="7wW-78-C3Q" secondAttribute="centerY" id="RFI-ee-bhh"/>
+                                                <constraint firstItem="UC3-8L-60b" firstAttribute="trailing" secondItem="fUK-TP-lK8" secondAttribute="leading" id="Zqa-4o-EXz"/>
+                                                <constraint firstItem="fpe-p1-Jsj" firstAttribute="trailing" secondItem="7wW-78-C3Q" secondAttribute="trailing" constant="-11" id="eZW-Bi-TAS"/>
+                                                <constraint firstItem="GqB-m0-TO5" firstAttribute="centerY" secondItem="7wW-78-C3Q" secondAttribute="centerY" id="uGk-vu-NfL"/>
+                                                <constraint firstItem="fpe-p1-Jsj" firstAttribute="centerY" secondItem="7wW-78-C3Q" secondAttribute="centerY" id="uJk-uC-F3P"/>
+                                                <constraint firstItem="UC3-8L-60b" firstAttribute="leading" secondItem="GqB-m0-TO5" secondAttribute="trailing" id="uTt-DX-I8I"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="OrderItemImageView" destination="Zbk-r9-0A5" id="Vwd-NJ-Mbb"/>
+                                            <outlet property="OrderItemPriceLabel" destination="fUK-TP-lK8" id="jq6-Wj-pLj"/>
+                                            <outlet property="OrderItemQuantityLabel" destination="GqB-m0-TO5" id="i34-5P-luW"/>
+                                            <outlet property="OrderItemRemoveButton" destination="fpe-p1-Jsj" id="tov-JF-qSu"/>
+                                            <outlet property="OrderItemTitleLabel" destination="UC3-8L-60b" id="DsI-kG-Ze2"/>
+                                        </connections>
+                                    </tableViewCell>
+                                </prototypes>
+                            </tableView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Total" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="s2D-Ca-05m" userLabel="Total Label">
+                                <rect key="frame" x="0.0" y="723" width="390" height="21"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="7WR-Uo-uMF" userLabel="Send Order Button">
+                                <rect key="frame" x="22" y="755" width="346" height="44"/>
+                                <color key="backgroundColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="44" id="yf7-Uw-T1l"/>
+                                </constraints>
+                                <state key="normal" title="SEND BAR ORDER">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </state>
+                            </button>
+                            <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" style="whiteLarge" translatesAutoresizingMaskIntoConstraints="NO" id="fQY-Sh-Uay" userLabel="Send Order Activity Indicator">
+                                <rect key="frame" x="176.66666666666666" y="758.66666666666663" width="37" height="37"/>
+                                <color key="color" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </activityIndicatorView>
+                        </subviews>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="s2D-Ca-05m" firstAttribute="centerX" secondItem="cdr-Kw-SPT" secondAttribute="centerX" id="2Sn-q7-Mm3"/>
+                            <constraint firstItem="TVS-1B-5qi" firstAttribute="bottom" secondItem="s2D-Ca-05m" secondAttribute="top" constant="-11" id="4gs-n0-K0W"/>
+                            <constraint firstItem="zvL-Aj-2Zh" firstAttribute="width" secondItem="cdr-Kw-SPT" secondAttribute="width" id="7fd-39-HWA"/>
+                            <constraint firstItem="3ks-hy-H9W" firstAttribute="top" secondItem="zvL-Aj-2Zh" secondAttribute="bottom" id="8Y5-Tv-WQh"/>
+                            <constraint firstItem="s2D-Ca-05m" firstAttribute="width" secondItem="cdr-Kw-SPT" secondAttribute="width" id="B9m-VZ-J5L"/>
+                            <constraint firstItem="3ks-hy-H9W" firstAttribute="centerX" secondItem="cdr-Kw-SPT" secondAttribute="centerX" id="DBG-ss-nUq"/>
+                            <constraint firstItem="fQY-Sh-Uay" firstAttribute="centerX" secondItem="7WR-Uo-uMF" secondAttribute="centerX" id="DU9-fT-6R0"/>
+                            <constraint firstItem="TVS-1B-5qi" firstAttribute="width" secondItem="cdr-Kw-SPT" secondAttribute="width" id="NO2-fr-BeO"/>
+                            <constraint firstItem="7WR-Uo-uMF" firstAttribute="centerX" secondItem="cdr-Kw-SPT" secondAttribute="centerX" id="X4L-G1-JM6"/>
+                            <constraint firstItem="7WR-Uo-uMF" firstAttribute="trailing" secondItem="cdr-Kw-SPT" secondAttribute="trailing" constant="-22" id="bd3-ZP-PXg"/>
+                            <constraint firstItem="zvL-Aj-2Zh" firstAttribute="centerX" secondItem="cdr-Kw-SPT" secondAttribute="centerX" id="jJk-6r-J0t"/>
+                            <constraint firstItem="7WR-Uo-uMF" firstAttribute="leading" secondItem="cdr-Kw-SPT" secondAttribute="leading" constant="22" id="jZI-EC-rtc"/>
+                            <constraint firstItem="TVS-1B-5qi" firstAttribute="centerX" secondItem="cdr-Kw-SPT" secondAttribute="centerX" id="sAF-T0-LiN"/>
+                            <constraint firstItem="7WR-Uo-uMF" firstAttribute="top" secondItem="s2D-Ca-05m" secondAttribute="bottom" constant="11" id="sRt-bu-kXr"/>
+                            <constraint firstItem="zvL-Aj-2Zh" firstAttribute="top" secondItem="wfc-bK-FBB" secondAttribute="bottom" id="tie-Jg-otv"/>
+                            <constraint firstItem="3ks-hy-H9W" firstAttribute="width" secondItem="cdr-Kw-SPT" secondAttribute="width" id="u3Y-Eh-VX3"/>
+                            <constraint firstItem="fQY-Sh-Uay" firstAttribute="centerY" secondItem="7WR-Uo-uMF" secondAttribute="centerY" id="uMJ-m0-oty"/>
+                            <constraint firstItem="TVS-1B-5qi" firstAttribute="top" secondItem="3ks-hy-H9W" secondAttribute="bottom" constant="11" id="xH3-yX-jSD"/>
+                            <constraint firstItem="7WR-Uo-uMF" firstAttribute="bottom" secondItem="C03-Ws-lJx" secondAttribute="top" constant="-11" id="yQg-6e-gZc"/>
+                        </constraints>
                     </view>
+                    <connections>
+                        <outlet property="OrderItemsTableView" destination="TVS-1B-5qi" id="2sa-pW-mG4"/>
+                        <outlet property="OrderTotalLabel" destination="s2D-Ca-05m" id="XqO-4z-nJA"/>
+                        <outlet property="SendOrderActivityIndicator" destination="fQY-Sh-Uay" id="lSj-ZM-so1"/>
+                        <outlet property="SendOrderButton" destination="7WR-Uo-uMF" id="tn2-UE-vAt"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="FGx-ea-ZNQ" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -6015,7 +6159,7 @@
                                 <rect key="frame" x="195" y="44" width="187" height="361"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Product Tile Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="9" translatesAutoresizingMaskIntoConstraints="NO" id="17k-UO-Hll" userLabel="Product Title Label">
-                                        <rect key="frame" x="0.0" y="144.33333333333331" width="187" height="20"/>
+                                        <rect key="frame" x="0.0" y="144.33333333333334" width="187" height="20"/>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <fontDescription key="fontDescription" name="Laila-SemiBold" family="Laila SemiBold" pointSize="17"/>
                                         <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>

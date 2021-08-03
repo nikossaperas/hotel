@@ -12,9 +12,39 @@ namespace Hotel.iOS
 	[Register ("WineRequestBasketViewController")]
 	partial class WineRequestBasketViewController
 	{
+		[Outlet]
+		UIKit.UITableView OrderItemsTableView { get; set; }
+
+		[Outlet]
+		UIKit.UILabel OrderTotalLabel { get; set; }
+
+		[Outlet]
+		UIKit.UIActivityIndicatorView SendOrderActivityIndicator { get; set; }
+
+		[Outlet]
+		UIKit.UIButton SendOrderButton { get; set; }
 		
 		void ReleaseDesignerOutlets ()
 		{
+			if (OrderItemsTableView != null) {
+				OrderItemsTableView.Dispose ();
+				OrderItemsTableView = null;
+			}
+
+			if (OrderTotalLabel != null) {
+				OrderTotalLabel.Dispose ();
+				OrderTotalLabel = null;
+			}
+
+			if (SendOrderButton != null) {
+				SendOrderButton.Dispose ();
+				SendOrderButton = null;
+			}
+
+			if (SendOrderActivityIndicator != null) {
+				SendOrderActivityIndicator.Dispose ();
+				SendOrderActivityIndicator = null;
+			}
 		}
 	}
 }

@@ -35,7 +35,6 @@ namespace Hotel.iOS
             //Set the Basket Button
             this.BasketButton.ImageEdgeInsets = new UIEdgeInsets(11, 11, 11, 11);
             this.BasketButton.Layer.CornerRadius = this.BasketButton.Frame.Size.Height / 2;
-
         }
 
         public override void ViewWillAppear(bool animated)
@@ -79,20 +78,18 @@ namespace Hotel.iOS
             if (this.BarProduct == null)
                 (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
 
-            //Set the Basket Count Label
-            if (this.BasketItemsCountBadgeUILabel == null)
-            {
-                this.BasketItemsCountBadgeUILabel = new UILabel() { Frame = new CoreGraphics.CGRect(44, 0, 22, 22) };
-                this.BasketItemsCountBadgeUILabel.BackgroundColor = UIColor.Red;
-                this.BasketItemsCountBadgeUILabel.Layer.MasksToBounds = true;
-                this.BasketItemsCountBadgeUILabel.Layer.CornerRadius = 11;
-                this.BasketItemsCountBadgeUILabel.TextAlignment = UITextAlignment.Center;
-                this.BasketItemsCountBadgeUILabel.TextColor = UIColor.White;
+            //Set the Basket Count Label            
+            this.BasketItemsCountBadgeUILabel = new UILabel() { Frame = new CoreGraphics.CGRect(44, 0, 22, 22) };
+            this.BasketItemsCountBadgeUILabel.BackgroundColor = UIColor.Red;
+            this.BasketItemsCountBadgeUILabel.Layer.MasksToBounds = true;
+            this.BasketItemsCountBadgeUILabel.Layer.CornerRadius = 11;
+            this.BasketItemsCountBadgeUILabel.TextAlignment = UITextAlignment.Center;
+            this.BasketItemsCountBadgeUILabel.TextColor = UIColor.White;
 
-                this.BasketButton.AddSubview(this.BasketItemsCountBadgeUILabel);
-                this.BasketButton.BringSubviewToFront(this.BasketItemsCountBadgeUILabel);
-            }
-                        
+            this.BasketButton.AddSubview(this.BasketItemsCountBadgeUILabel);
+            this.BasketButton.BringSubviewToFront(this.BasketItemsCountBadgeUILabel);
+
+
             var basketItems = ServicesProvider.WineRequestBasket.GetBasketCount();
             if (basketItems == default)
                 this.BasketButton.Hidden = true;
@@ -100,22 +97,25 @@ namespace Hotel.iOS
             {
                 this.BasketButton.Hidden = false;
                 this.BasketItemsCountBadgeUILabel.Text = basketItems.ToString();
-            }            
+            }
 
             this.ProductTitleLabel.Text = this.BarProduct.Title;
             this.ProductDescriptionLabel.Text = string.Empty;
             this.ProductPriceLabel.Text = $"{this.BarProduct.Price} €";
 
             int itemQuantity = ServicesProvider.WineRequestBasket.GetBasketItemQuantity(this.ProductId);
-            this.QuantityLabel.Text = itemQuantity == default ? "1": itemQuantity.ToString();
+            this.QuantityLabel.Text = itemQuantity == default ? "1" : itemQuantity.ToString();
 
             var imagePixelsWidth = UIHelpers.GetPixelsFromPoints((int)this.ProductImageView.Frame.Size.Width);
             var imagePixelsHeight = UIHelpers.GetPixelsFromPoints((int)this.ProductImageView.Frame.Size.Height);
 
             if (!ServicesProvider.ImageKeysHolder.IsImageInCache($"{this.BarProduct.Image}_{imagePixelsWidth}_{imagePixelsHeight}", Enums.ImageType.BarProduct.ToString()))
                 this.ProductImageView.Image = UIImage.FromBundle("WineImageLoading");
+            else
+                this.ProductImageView.Image = null;
 
-            Task.Run(async ()=> {
+            Task.Run(async () =>
+            {
 
                 UIImage uiImage = await ImageService.Instance
                          .LoadUrl(Urls.GetBarProductImageUrl(this.BarProduct.Image, imagePixelsWidth, imagePixelsHeight))
@@ -123,7 +123,7 @@ namespace Hotel.iOS
                          .Retry(Constants.ImageRetryAttempts)
                          .AsUIImageAsync();
 
-                if (uiImage.CGImage!=null)
+                if (uiImage.CGImage != null)
                     ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.BarProduct.ToString(), $"{this.BarProduct.Image}_{imagePixelsWidth}_{imagePixelsHeight}");
 
                 MainThread.BeginInvokeOnMainThread(() =>
@@ -131,7 +131,7 @@ namespace Hotel.iOS
                     if (this.ProductImageView.IsDisposedOrNull())
                         return;
 
-                    this.ProductImageView.Image = uiImage;                     
+                    this.ProductImageView.Image = uiImage;
                 });
             });
         }
@@ -142,36 +142,44 @@ namespace Hotel.iOS
             this.RemoveQuantityButton.TouchUpInside += RemoveQuantityButton_TouchUpInside;
             this.OKButton.TouchUpInside += OKButton_TouchUpInside;
             this.BasketButton.TouchUpInside += BasketButton_TouchUpInside;
+
+            base.BindSubscriptions();
         }
 
-        private void OKButton_TouchUpInside(object sender, EventArgs e)
+        private async void OKButton_TouchUpInside(object sender, EventArgs e)
         {
-
-            var barBasketProduct = new BarBasketProduct(this.BarProduct);
-            barBasketProduct.Quantity = int.Parse(this.QuantityLabel.Text);
-            ServicesProvider.WineRequestBasket.AddItemToBasket(barBasketProduct);
-            (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
+            if (!await ServicesProvider.Account.ValidReservation())
+            {
+                ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseVerifyYourReservationFirst);
+            }
+            else
+            {
+                var barBasketProduct = new BarBasketProduct(this.BarProduct);
+                barBasketProduct.Quantity = int.Parse(this.QuantityLabel.Text);
+                ServicesProvider.WineRequestBasket.AddItemToBasket(barBasketProduct);
+                (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
+            }
         }
 
         private void BasketButton_TouchUpInside(object sender, EventArgs e)
         {
             //Goto WineRequestBasketViewController
-            var currentNavigationController = UIHelpers.GetCurrentNavigationController();            
+            var currentNavigationController = UIHelpers.GetCurrentNavigationController();
             var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.WineRequestBasketViewController.ToString());
-            (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);            
+            (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
         }
 
         private void RemoveQuantityButton_TouchUpInside(object sender, EventArgs e)
         {
             var newQuantity = int.Parse(this.QuantityLabel.Text) - 1;
-            if(newQuantity<=0)
+            if (newQuantity <= 0)
                 (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
             else
                 this.QuantityLabel.Text = newQuantity.ToString();
         }
 
         private void AddQuantityButton_TouchUpInside(object sender, EventArgs e)
-        {             
+        {
             var newQuantity = int.Parse(this.QuantityLabel.Text) + 1;
             this.QuantityLabel.Text = newQuantity.ToString();
         }
@@ -182,6 +190,12 @@ namespace Hotel.iOS
             this.RemoveQuantityButton.TouchUpInside -= RemoveQuantityButton_TouchUpInside;
             this.OKButton.TouchUpInside -= OKButton_TouchUpInside;
             this.BasketButton.TouchUpInside -= BasketButton_TouchUpInside;
+
+            this.BasketItemsCountBadgeUILabel?.RemoveFromSuperview();
+            this.BasketItemsCountBadgeUILabel?.Dispose();
+            this.BasketItemsCountBadgeUILabel = null;
+
+            base.DisposeSubscriptions();
         }
 
         protected override void Dispose(bool disposing)

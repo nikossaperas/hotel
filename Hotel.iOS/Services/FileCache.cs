@@ -3,6 +3,8 @@ using Microsoft.AppCenter.Crashes;
 using MonkeyCache.FileStore;
 using Xamarin.Essentials;
 using Hotel.iOS.Interfaces;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace Hotel.iOS.Services
 {
@@ -40,6 +42,30 @@ namespace Hotel.iOS.Services
 			{
 				Crashes.TrackError(ex);
 			}
+		}
+		public void Clear(string key)
+		{
+			try
+			{
+				IEnumerable<string> keys = GetAllKeys();
+
+				if (keys.Contains(key))
+					Barrel.Current.Empty(key);
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+			}
+		}
+
+		public IEnumerable<string> GetAllKeys()
+		{
+			var keys = new List<string>();
+			keys.AddRange(Barrel.Current.GetKeys(MonkeyCache.CacheState.Active));
+			keys.AddRange(Barrel.Current.GetKeys(MonkeyCache.CacheState.Expired));
+			keys.AddRange(Barrel.Current.GetKeys(MonkeyCache.CacheState.None));
+
+			return keys.Distinct();
 		}
 	}
 }

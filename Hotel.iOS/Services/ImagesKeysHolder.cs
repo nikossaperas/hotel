@@ -1,54 +1,52 @@
-﻿using Hotel.iOS.Interfaces;
-using System.Collections.Concurrent;
+﻿using Hotel.iOS.Interfaces; 
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Hotel.iOS.Services
 {
     public class ImagesKeysHolder : IImagesKeysHolder
     {
-        private ConcurrentDictionary<string, List<string>> ImagesTypeDictionary;
-
         public ImagesKeysHolder()
         {
-            this.ImagesTypeDictionary = new ConcurrentDictionary<string, List<string>>();
+             
         }
 
-        public void AddImageInCache(string type, string imageCacheKey)
-        {
-            if (this.ImagesTypeDictionary.ContainsKey(type))
-            {
-                this.ImagesTypeDictionary.TryGetValue(type, out List<string> imageForKey);
-                imageForKey?.Add(imageCacheKey);
-            }
-            else
-            {
-                this.ImagesTypeDictionary.TryAdd(type, new List<string>() { imageCacheKey });
-            }
-        }
+		public void AddImageInCache(string type, string image)
+		{
+			var key = GetImageCacheKey(type, image);
+			if (string.IsNullOrEmpty(ServicesProvider.Cache.Get(key)))
+			{
+				ServicesProvider.Cache.Set(key, true.ToString(), System.TimeSpan.MaxValue);
+			}
+		}
 
-        public List<string> GetImagesForType(string type)
-        {
-            List<string> imagesForType = new List<string>();
-            if (this.ImagesTypeDictionary.ContainsKey(type))
-            {
-                this.ImagesTypeDictionary.TryGetValue(type, out imagesForType);
-            }
-            return imagesForType;
-        }
+		public List<string> GetImagesForType(string type)
+		{
+			var imagesForType = ServicesProvider.Cache.GetAllKeys().Where(k => k.StartsWith($"Image_{type}")).Select(k => k.Replace($"Image_{type}", string.Empty)).ToList();
+			return imagesForType;
+		}
 
-        public bool IsImageInCache(string name, string type)
-        {
-            if (this.ImagesTypeDictionary.ContainsKey(type))
-            {
-                this.ImagesTypeDictionary.TryGetValue(type, out List<string> imagesForType);
-                return imagesForType?.Contains(name) ?? false;
-            }
-            return false;
-        }
+		public bool IsImageInCache(string image, string type)
+		{
+			var key = GetImageCacheKey(type, image);
+			string valueForKey = ServicesProvider.Cache.Get(key);
 
-        public void RemoveType(string type)
-        {
-            this.ImagesTypeDictionary.TryRemove(type, out List<string> _);
-        }
-    }
+			return !string.IsNullOrEmpty(valueForKey);
+		}
+
+		public void RemoveType(string type)
+		{
+			var keysToRemove = ServicesProvider.Cache.GetAllKeys().Where(k => k.StartsWith($"Image_{type}")).Select(k => k).ToList();
+
+			keysToRemove.ForEach(k =>
+			{
+				ServicesProvider.Cache.Clear(k);
+			});
+		}
+
+		public string GetImageCacheKey(string type, string key)
+		{
+			return $"Image_{type}_{key}";
+		}
+	}
 }
