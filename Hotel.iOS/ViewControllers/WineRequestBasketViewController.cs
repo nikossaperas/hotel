@@ -68,6 +68,10 @@ namespace Hotel.iOS
 
 		private void InitFlow()
         {
+			var basketCount = ServicesProvider.WineRequestBasket.GetBasketCount();
+			if(basketCount==0)
+				(UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
+
 
         }
 

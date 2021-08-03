@@ -1,4 +1,5 @@
 ﻿ using Framework.Models;
+using System;
 
 namespace Hotel.iOS.Interfaces
 {
@@ -11,5 +12,7 @@ namespace Hotel.iOS.Interfaces
 		void AddItemToBasket(BarBasketProduct model);
 		void RemoveItemFromBasket(string modelId);
 		int GetBasketItemQuantity(string modelId);
+		decimal GetBasketTotal();
+		IObservable<bool> Notifications { get; }
 	}
 }

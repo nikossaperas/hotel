@@ -296,13 +296,13 @@ namespace Hotel.Droid.Activities
 			var barOpeningTime = currentLocalTime.Date.AddHours(this.HotelBarConfiguration.BarOpeningHour).AddMinutes(this.HotelBarConfiguration.BarOpeningMinutes);
 			var barClosingTime = currentLocalTime.Date.AddDays(1).AddHours(this.HotelBarConfiguration.BarClosingHour).AddMinutes(this.HotelBarConfiguration.BarClosingMinutes);
 
-			if (!(currentLocalTime >= barOpeningTime && currentLocalTime < barClosingTime))
-			{
-				ShowBarmanDialog($"Hello! The Bar is open from {this.HotelBarConfiguration.BarOpeningHour.ToString("00")}:{this.HotelBarConfiguration.BarOpeningMinutes.ToString("00")} unntil {this.HotelBarConfiguration.BarClosingHour.ToString("00")}:{this.HotelBarConfiguration.BarClosingMinutes.ToString("00")}.");
-				this.SelectedCategoryIndex = null;
-				ShowBasket();
-				return;
-			}
+			//if (!(currentLocalTime >= barOpeningTime && currentLocalTime < barClosingTime))
+			//{
+			//	ShowBarmanDialog($"Hello! The Bar is open from {this.HotelBarConfiguration.BarOpeningHour.ToString("00")}:{this.HotelBarConfiguration.BarOpeningMinutes.ToString("00")} unntil {this.HotelBarConfiguration.BarClosingHour.ToString("00")}:{this.HotelBarConfiguration.BarClosingMinutes.ToString("00")}.");
+			//	this.SelectedCategoryIndex = null;
+			//	ShowBasket();
+			//	return;
+			//}
 
 			var barProductsMenu = ServicesProvider.WineRequestBasket.GetMenuModel();
 			if (barProductsMenu == null)

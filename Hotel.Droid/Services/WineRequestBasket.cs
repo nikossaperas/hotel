@@ -1,4 +1,5 @@
-﻿using Framework.Models;
+﻿using Framework.Helpers;
+using Framework.Models;
 using Hotel.Droid.Interfaces;
 using System;
 using System.Collections.Generic;
@@ -51,7 +52,7 @@ namespace Hotel.Droid.Services
 			this.BarProductsMenu = null;
 		}
 
-			public void AddItemToBasket(BarBasketProduct model)
+		public void AddItemToBasket(BarBasketProduct model)
         {
 			if (this.Basket.ContainsKey(model.Id))
 			{
@@ -61,6 +62,8 @@ namespace Hotel.Droid.Services
 			{
 				this.Basket.Add(model.Id, model);
 			}
+
+			BasketChanged();
 		}
 
 		public void RemoveItemFromBasket(string modelId)
@@ -71,6 +74,8 @@ namespace Hotel.Droid.Services
 				   this.Basket.Remove(modelId);
 				else
 					this.Basket[modelId].Quantity = this.Basket[modelId].Quantity - 1;
+
+				BasketChanged();
 			}
 		}
 
@@ -81,6 +86,30 @@ namespace Hotel.Droid.Services
 				return this.Basket[modelId].Quantity;			
 			}
 			return default;
+		}
+
+		public decimal GetBasketTotal()
+		{
+			decimal total = default(decimal);
+
+			foreach (string basketItemKey in this.Basket.Keys)
+			{
+				BarBasketProduct basketItem = this.Basket[basketItemKey];
+				var itemtotal = basketItem.Quantity * Utils.MoneyStringToDecimal(basketItem.Price);
+				total = total + itemtotal;
+			}
+
+			return total;
+		}
+
+		private void BasketChanged()
+		{
+			this.NotificationsSubject.OnNext(true);
+		}	
+
+		public List<BarBasketProduct> GetBasketItems()
+		{
+			return this.Basket.Values.ToList();
 		}
 	}
 }

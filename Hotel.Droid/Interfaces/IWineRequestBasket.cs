@@ -1,4 +1,6 @@
 ﻿using Framework.Models;
+using System;
+using System.Collections.Generic;
 
 namespace Hotel.Droid.Interfaces
 {
@@ -11,5 +13,8 @@ namespace Hotel.Droid.Interfaces
 		void AddItemToBasket(BarBasketProduct model);
 		void RemoveItemFromBasket(string modelId);
 		int GetBasketItemQuantity(string modelId);
+		decimal GetBasketTotal();
+		IObservable<bool> Notifications { get; }
+		List<BarBasketProduct> GetBasketItems();
 	}
 }

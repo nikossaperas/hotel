@@ -5,6 +5,7 @@ using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using System.Reactive.Subjects;
 using System.Threading;
+using Framework.Helpers;
 using Framework.Models;
 using Hotel.iOS.Interfaces;
 
@@ -61,6 +62,8 @@ namespace Hotel.iOS.Services
 			{
 				this.Basket.Add(model.Id, model);
 			}
+
+			BasketChanged();
 		}
 
 		public void RemoveItemFromBasket(string modelId)
@@ -71,6 +74,8 @@ namespace Hotel.iOS.Services
 				   this.Basket.Remove(modelId);
 				else
 					this.Basket[modelId].Quantity = this.Basket[modelId].Quantity - 1;
+			
+				BasketChanged();
 			}
 		}
 
@@ -81,6 +86,23 @@ namespace Hotel.iOS.Services
 				return this.Basket[modelId].Quantity;			
 			}
 			return default;
+		}
+		private void BasketChanged()
+		{
+			this.NotificationsSubject.OnNext(true);
+		}	
+		public decimal GetBasketTotal()
+		{
+			decimal total = default(decimal);
+
+			foreach (string basketItemKey in this.Basket.Keys)
+			{
+				BarBasketProduct basketItem = this.Basket[basketItemKey];
+				var itemtotal = basketItem.Quantity * Utils.MoneyStringToDecimal(basketItem.Price);
+				total = total + itemtotal;
+			}
+
+			return total;
 		}
 	}
 }

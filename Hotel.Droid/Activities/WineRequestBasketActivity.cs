@@ -20,16 +20,19 @@ using Google.Android.Material.Snackbar;
 using System.Threading.Tasks;
 using System.Net.Http;
 using Microsoft.AppCenter.Crashes;
+using System.Linq;
 
 namespace Hotel.Droid.Activities
 {
 	[Activity(WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class WineRequestBasketActivity : AbstractActivity
 	{
-		private TextView TotalTextView {get;set;}
-		private Button SendBarRequestButton {get;set;}
-		private ProgressBar SendBarRequestProgressBar {get;set;}  
-		private RecyclerView BarRequestRecyclerView {get;set;}
+		private TextView OrderTotalTextView { get; set; }
+		private Button SendBarRequestButton { get; set; }
+		private ProgressBar SendBarRequestProgressBar { get; set; }
+		private RecyclerView BarRequestRecycler { get; set; }
+
+		private IDisposable basketSubscription;
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -57,10 +60,20 @@ namespace Hotel.Droid.Activities
 			if (titleBarTextView != null)
 				titleBarTextView.Text = GetString(Resource.String.WineRequest);
 
-			//activity_wine_request_basket_submit_bar_request_button
-			//activity_wine_request_basket_submit_request_progress
-			//activity_wine_request_basket_recyclerView
-			//activity_wine_request_basket_total_textview
+			this.OrderTotalTextView = this.FindViewById<TextView>(Resource.Id.activity_wine_request_basket_total_textview);
+			this.SendBarRequestButton = this.FindViewById<Button>(Resource.Id.activity_wine_request_basket_submit_bar_request_button);
+			this.SendBarRequestProgressBar = this.FindViewById<ProgressBar>(Resource.Id.activity_wine_request_basket_submit_request_progress);
+			this.BarRequestRecycler = this.FindViewById<RecyclerView>(Resource.Id.activity_wine_request_basket_recyclerView);
+
+			if (this.OrderTotalTextView == null || this.SendBarRequestButton == null ||
+				this.SendBarRequestProgressBar == null || this.BarRequestRecycler == null)
+				return;
+
+			if (this.BarRequestRecycler.GetLayoutManager() == null)
+				this.BarRequestRecycler.SetLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.Vertical, false));
+
+			this.BarRequestRecycler.SaveEnabled = true;
+			this.BarRequestRecycler.NestedScrollingEnabled = false;
 
 			BindSubscriptions();
 			InitFlow();
@@ -68,17 +81,51 @@ namespace Hotel.Droid.Activities
 
 		private void BindSubscriptions()
 		{
+			this.SendBarRequestButton.Click += SendBarRequestButton_Click;
+
+			this.basketSubscription?.Dispose();
+			this.basketSubscription = ServicesProvider.WineRequestBasket.Notifications.Subscribe(onNext: (obj) =>
+			{
+				UpdateBasketView();
+			});
+		}
+
+		private void UpdateBasketView()
+		{
+			if (ServicesProvider.WineRequestBasket.GetBasketCount() == 0)
+			{
+				Finish();
+			}
+			else
+			{
+				this.BarRequestRecycler.SetAdapter(new WineRequestBasketAdapter(ServicesProvider.WineRequestBasket.GetBasketItems().Select(b=>b.Clone()).ToList()));
+				this.BarRequestRecycler.GetAdapter().NotifyDataSetChanged();
+
+				this.OrderTotalTextView.Text = $"Total {Utils.MoneyDecimalToString(ServicesProvider.WineRequestBasket.GetBasketTotal())} €";
+			}
+		}
+
+		private void SendBarRequestButton_Click(object sender, EventArgs e)
+		{
 
 		}
 
 		private void InitFlow()
 		{
+			var basketCount = ServicesProvider.WineRequestBasket.GetBasketCount();
+			if (basketCount == 0)
+				Finish();
 
+			this.BarRequestRecycler.SetAdapter(new WineRequestBasketAdapter(ServicesProvider.WineRequestBasket.GetBasketItems().Select(b=>b.Clone()).ToList()));
+			this.BarRequestRecycler.GetAdapter().NotifyDataSetChanged();
+			 
+			this.OrderTotalTextView.Text = $"Total {Utils.MoneyDecimalToString(ServicesProvider.WineRequestBasket.GetBasketTotal())} €";
 		}
 
 		public void DisposeSubscriptions()
 		{
-
+			this.SendBarRequestButton.Click -= SendBarRequestButton_Click;
+			this.basketSubscription?.Dispose();
 		}
 
 		protected override void OnStop()
@@ -91,6 +138,15 @@ namespace Hotel.Droid.Activities
 		{
 			Init();
 			base.OnResume();
+		}
+
+		protected override void OnDestroy()
+		{
+			(this.BarRequestRecycler?.GetAdapter() as IHotelAdapter)?.Destroy();
+			this.BarRequestRecycler?.GetAdapter()?.Dispose();
+			this.BarRequestRecycler?.SetAdapter(null);
+
+			base.OnDestroy();
 		}
 
 		public override bool OnOptionsItemSelected(IMenuItem item)

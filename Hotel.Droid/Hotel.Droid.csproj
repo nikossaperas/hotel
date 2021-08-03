@@ -140,6 +140,7 @@
     <Compile Include="Adapters\SunbedRequestsAdapter.cs" />
     <Compile Include="Adapters\TransferRequestPagerAdapter.cs" />
     <Compile Include="Adapters\TransferRequestsMonitorItemsAdapter.cs" />
+    <Compile Include="Adapters\WineRequestBasketAdapter.cs" />
     <Compile Include="CustomViews\BasicServiceDialogFragment.cs" />
     <Compile Include="CustomViews\BreakfastRequestDetailsDialogFragment.cs" />
     <Compile Include="CustomViews\MealRequestDetailsDialogFragment.cs" />
@@ -267,6 +268,7 @@
     <Compile Include="ViewHolders\SunbedRequestReservableItemViewHolder.cs" />
     <Compile Include="ViewHolders\SunbedRequestTimeIntervalItemViewHolder.cs" />
     <Compile Include="ViewHolders\TransferRequestsMonitorItemViewHolder.cs" />
+    <Compile Include="ViewHolders\WineRequestBasketOrderItemViewHolder.cs" />
   </ItemGroup>
   <ItemGroup>
     <AndroidAsset Include="Assets\map_loading.json" />
@@ -1509,6 +1511,9 @@
     <AndroidResource Include="Resources\layout\activity_wine_request_basket.xml">
       <SubType>Designer</SubType>
     </AndroidResource>
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\holder_wine_request_order_item.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.

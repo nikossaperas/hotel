@@ -80,5 +80,13 @@ namespace Framework.Models
 		}
 
 		public int Quantity { get; set; }
+
+		public new BarBasketProduct Clone()
+		{
+			BarProduct barProduct = (this as BarProduct).Clone();
+			BarBasketProduct clonedObject = new BarBasketProduct(barProduct);
+			clonedObject.Quantity = this.Quantity;
+			return clonedObject;
+		}
 	}
 }
