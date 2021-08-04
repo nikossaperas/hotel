@@ -64,6 +64,34 @@ namespace Framework.Common
 			Unknown = -1
 		}
 
+		public enum WineRequestStatus
+		{
+			[DisplayText(Value = "Received")]
+			Received = 0,//Received the request
+			[DisplayText(Value = "Accepted (Unfulfilled Payment)")]
+			Accepted = 1,//Accepted by chef to fulfill the request
+			[DisplayText(Value = "Declined")]
+			Declined = 2,//Declined by chef
+			[DisplayText(Value = "Paid")]
+			Paid = (int)PaymentStatus.Paid, //Paid by client
+			[DisplayText(Value = "Uncompleted (Payment Failed)")]
+			PaymentFailed = (int)PaymentStatus.PaymentFailed, //Payment Failed
+			[DisplayText(Value = "Uncompleted (Payment Incomplete)")]
+			PaymentActionRequired = (int)PaymentStatus.PaymentActionRequired,//Need to Redirect for the payment
+			[DisplayText(Value = "Pending")]
+			Pending = 5,//Chef saw the payment and set request as Pending 
+			[DisplayText(Value = "Uncompleted (Canceled)")]
+			UserCanceled = 6,//Canceled by client
+			[DisplayText(Value = "Canceled")]
+			DriverCanceled = 7,//The chef for any reason canceled the request
+			[DisplayText(Value = "Auto Canceled")]
+			SystemCanceled = 8, // The System Reconciliation Process determined that it should be canceled
+			[DisplayText(Value = "Completed")]
+			Completed = 9,//Done - The chef prepared the order
+			[DisplayText(Value = "System Error")]
+			Unknown = -1
+		}
+
 		public enum BaggageRequestStatus
 		{
 			Received = 0,
@@ -124,6 +152,8 @@ namespace Framework.Common
 			public const string TransferRequest = nameof(TransferRequest);
 
 			public const string MealRequest = nameof(MealRequest);
+
+			public const string WineRequest = nameof(WineRequest);
 		}
 
 		public enum PaymentMethods
@@ -160,7 +190,7 @@ namespace Framework.Common
 		{
 			DoNotDisturb,
 			Breakfast,
-			WineConctailRequest,
+			Wine,
 			ACOnDemand,
 			Amenities,
 			Meal

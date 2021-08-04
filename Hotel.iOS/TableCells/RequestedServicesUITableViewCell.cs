@@ -209,7 +209,7 @@ namespace Hotel.iOS
                         
                         break;
                     }
-                case WineCoctailRequest wineCoctailRequest:
+                case WineRequest wineCoctailRequest:
                     {
                         this.RequestedServiceItemButton.SetImage(UIImage.FromBundle("Coctail"), forState: UIControlState.Normal);
                         this.RequestedServiceItemButton.TintColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB((float)27.0, (float)49.0, (float)71.0));

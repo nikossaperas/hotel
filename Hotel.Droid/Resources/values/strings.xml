@@ -272,7 +272,7 @@
   <string name="MealRequestsMonitor">
     Meal Requests Monitor
   </string>
-    <string name="BreakfastRequestsMonitor">
+  <string name="BreakfastRequestsMonitor">
     Breakfast Requests Monitor
   </string>
   <string name="Event">
@@ -420,5 +420,6 @@
   <string name="GoodbyeNotificationText">We honestly hope you enjoyed your stay in {0}.\nThank you very much!</string>
   <string name="SunbedRequest">Sunbed Request</string>
   <string name="HotelShop">Hotel Shop</string>
-    <string name="WineRequest">Wine Request</string>
+  <string name="WineRequest">Wine Request</string>
+  <string name="WineRequestItemsNotAvailable">Some items in your order are not available</string>
 </resources>

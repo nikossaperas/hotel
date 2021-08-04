@@ -834,6 +834,9 @@ Bedding and towels are provided. There is an excellently equipped large kitchen 
   <data name="New_Transfer_Request_Message" xml:space="preserve">
     <value>You have a new transfer request!</value>
   </data>
+  <data name="New_Wine_Request_Message" xml:space="preserve">
+    <value>You have a new wine request!</value>
+  </data>
   <data name="NotificationExpired" xml:space="preserve">
     <value>The notification has expired</value>
   </data>

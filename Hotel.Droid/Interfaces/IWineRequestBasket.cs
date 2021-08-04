@@ -16,5 +16,6 @@ namespace Hotel.Droid.Interfaces
 		decimal GetBasketTotal();
 		IObservable<bool> Notifications { get; }
 		List<BarBasketProduct> GetBasketItems();
+		void UpdateBasketItemsFromLatestMenu();
 	}
 }

@@ -408,6 +408,19 @@ namespace Api.Services.HotelServices
 			}
 		}
 
+		public async Task<bool> DeleteCollection<T>() where T: IRequestModel
+		{
+			try
+			{
+				return await this.FirebaseRestClientService.DeleteCollection<T>();
+			}
+			catch(Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+				return false;
+			}
+		}
+
 		private bool ShouldUpdateMealRequestStatus(int newStatus, int currentStatus)
 		{
 			//From Received to Accepted 
@@ -773,5 +786,6 @@ namespace Api.Services.HotelServices
 
 			return jsonUpdatePart;
 		}
+		
 	}
 }

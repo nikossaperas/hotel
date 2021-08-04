@@ -71,7 +71,7 @@ namespace Api.Services.HotelServices
 				Enums.RoomServices.ACOnDemand.ToString(),
 				Enums.RoomServices.DoNotDisturb.ToString(),
 				Enums.RoomServices.Meal.ToString(),
-				Enums.RoomServices.WineConctailRequest.ToString(),
+				Enums.RoomServices.Wine.ToString(),
 				Enums.HotelServices.Baggage.ToString(),
 				Enums.HotelServices.EarlyCheckIn.ToString(),
 				Enums.HotelServices.HotelShop.ToString(),

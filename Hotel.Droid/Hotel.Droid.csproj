@@ -157,6 +157,7 @@
     <Compile Include="Factories\MealRequestModelsFactory.cs" />
     <Compile Include="Factories\SunbedRequestModelFactory.cs" />
     <Compile Include="Factories\TransferRequestModelsFactory.cs" />
+    <Compile Include="Factories\WineRequestModelsFactory.cs" />
     <Compile Include="Fragments\AccountFragment.cs" />
     <Compile Include="Fragments\BreakfastRequestItemBottomSheetDialogFragment.cs" />
     <Compile Include="Fragments\BreakfastRequestMonitorMenuFragment.cs" />

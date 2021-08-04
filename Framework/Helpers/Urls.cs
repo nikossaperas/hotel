@@ -34,6 +34,11 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/UpdateStatus/MealRequest/{updateItemKey}/{newStatus}/{partnerInstallationId ?? "NaN"}";
 		}
 
+		public static string GetWineRequestStatusUpdateUrl(string updateItemKey, string newStatus, string partnerInstallationId = null)
+		{
+			return $"https://{Constants.ApplicationDomain}/UpdateStatus/WineRequest/{updateItemKey}/{newStatus}/{partnerInstallationId ?? "NaN"}";
+		}
+
 		public static string GetBreakfastRequestStatusUpdateUrl(string updateItemKey, string newStatus, string partnerInstallationId = null)
 		{
 			return $"https://{Constants.ApplicationDomain}/UpdateStatus/BreakfastRequest/{updateItemKey}/{newStatus}/{partnerInstallationId ?? "NaN"}";
@@ -52,6 +57,11 @@ namespace Framework.Helpers
 		public static string GetSendMealRequestNotificationToPartnerUrl(string key)
 		{
 			return $"https://{Constants.ApplicationDomain}/Notifications/SendMealRequestNotificationToPartners/{key}";
+		}
+
+		public static string GetSendWineRequestNotificationToPartnerUrl(string key)
+		{
+			return $"https://{Constants.ApplicationDomain}/Notifications/SendWineRequestNotificationToPartners/{key}";
 		}
 
 		public static string GetLiteralsUrl()
