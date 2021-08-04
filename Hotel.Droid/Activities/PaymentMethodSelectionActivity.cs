@@ -117,6 +117,11 @@ namespace Hotel.Droid.Activities
 				{
 					message = GetString(Resource.String.MealRequestPayed);
 				}
+				else if (this.RequestType == Enums.PaymentType.WineRequest)
+				{
+					message = GetString(Resource.String.WineRequestPayed);
+					ServicesProvider.WineRequestBasket.CompleteWineRequest();
+				}
 
 				if (!string.IsNullOrEmpty(message))
 				{
@@ -170,7 +175,13 @@ namespace Hotel.Droid.Activities
 					ServicesProvider.MealRequestBasket.ClearBasket();
 					Finish();
 				}
-				else
+				else if(this.RequestType == Enums.PaymentType.WineRequest)
+				{
+					ServicesProvider.WineRequestBasket.ClearBasket();
+					ServicesProvider.WineRequestBasket.CompleteWineRequest();
+					Finish();
+				}
+				else if(this.RequestType == Enums.PaymentType.TransferRequest)
 				{
 					GoToTransferInProgressActivity();
 				}
@@ -232,6 +243,26 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
+		public void HandleWineRequestItemResponse(WineRequest wineRequest)
+		{
+			if (wineRequest.Status == Enums.WineRequestStatus.Paid)
+			{
+				this.CreditCardButton.Enabled = false;
+				this.ChargeTheRoomButton.Enabled = false;
+				this.ChargeTheRoomProgressBar.Visibility = ViewStates.Gone;
+
+				Snackbar messageSnackBar = UIHelper.GetSnackBar(this.ParentView, "Request Charged", Snackbar.LengthLong);
+				messageSnackBar.SetActionTextColor(Color.White);
+				messageSnackBar.Show();
+			}
+			else
+			{
+				this.CreditCardButton.Enabled = true;
+				this.ChargeTheRoomButton.Enabled = true;
+				this.ChargeTheRoomProgressBar.Visibility = ViewStates.Gone;
+			}
+		}
+
 		private void GetRequestFromFirebase()
 		{
 			if (firebaseGetItemEventListener != null)
@@ -246,6 +277,7 @@ namespace Hotel.Droid.Activities
 					.Child(this.RequestKey);
 			}
 
+			firebaseGetItemEventListener = null;
 			if (this.RequestType == Enums.PaymentType.TransferRequest)
 			{
 				firebaseGetItemEventListener = new FirebaseTransferRequestGetItemEventListener(this);
@@ -254,8 +286,13 @@ namespace Hotel.Droid.Activities
 			{
 				firebaseGetItemEventListener = new FirebaseMealRequestGetItemEventListener(this);
 			}
+			else if (this.RequestType == Enums.PaymentType.WineRequest)
+			{
+				firebaseGetItemEventListener = new FirebaseWineRequestGetItemEventListener(this);
+			}
 
-			firebaseGetItemQuery.AddListenerForSingleValueEvent(firebaseGetItemEventListener);
+			if (firebaseGetItemEventListener != null)
+				firebaseGetItemQuery.AddListenerForSingleValueEvent(firebaseGetItemEventListener);
 		}
 
 		private async Task<bool> ChargeTheRoom(string serviceType, string serviceKey)
@@ -354,8 +391,8 @@ namespace Hotel.Droid.Activities
 
 			public void OnDataChange(DataSnapshot snapshot)
 			{
-				this.paymentActivity.TryGetTarget(out PaymentMethodSelectionActivity stripePaymentActivity);
-				if (stripePaymentActivity != null)
+				this.paymentActivity.TryGetTarget(out PaymentMethodSelectionActivity activity);
+				if (activity != null)
 				{
 					TransferRequest transferRequest = null;
 					if (snapshot?.Value != null)
@@ -363,7 +400,7 @@ namespace Hotel.Droid.Activities
 						transferRequest = TransferRequestModelsFactory.FromSnapshot(snapshot);
 					}
 
-					stripePaymentActivity.HandleTransferRequestItemResponse(transferRequest);
+					activity.HandleTransferRequestItemResponse(transferRequest);
 				}
 			}
 		}
@@ -384,8 +421,8 @@ namespace Hotel.Droid.Activities
 
 			public void OnDataChange(DataSnapshot snapshot)
 			{
-				this.paymentActivity.TryGetTarget(out PaymentMethodSelectionActivity stripePaymentActivity);
-				if (stripePaymentActivity != null)
+				this.paymentActivity.TryGetTarget(out PaymentMethodSelectionActivity activity);
+				if (activity != null)
 				{
 					MealRequest mealRequest = null;
 					if (snapshot?.Value != null)
@@ -399,7 +436,43 @@ namespace Hotel.Droid.Activities
 						mealRequest.Payment3DSecureRedirectUrl = payment3DSecureRedirectUrl;
 					}
 
-					stripePaymentActivity.HandleMealRequestItemResponse(mealRequest);
+					activity.HandleMealRequestItemResponse(mealRequest);
+				}
+			}
+		}
+
+		private class FirebaseWineRequestGetItemEventListener : Java.Lang.Object, IValueEventListener
+		{
+			private WeakReference<PaymentMethodSelectionActivity> paymentActivity;
+
+			public FirebaseWineRequestGetItemEventListener(PaymentMethodSelectionActivity activity)
+			{
+				this.paymentActivity = new WeakReference<PaymentMethodSelectionActivity>(activity);
+			}
+
+			public void OnCancelled(DatabaseError error)
+			{
+
+			}
+
+			public void OnDataChange(DataSnapshot snapshot)
+			{
+				this.paymentActivity.TryGetTarget(out PaymentMethodSelectionActivity activity);
+				if (activity != null)
+				{
+					WineRequest wineRequest = null;
+					if (snapshot?.Value != null)
+					{
+						string status = snapshot.Child("Status").Value.ToString();
+						string total = snapshot.Child("Total").Value.ToString();
+						string payment3DSecureRedirectUrl = string.Empty;
+
+						wineRequest = WineRequestModelsFactory.FromFirebaseObject(status, snapshot.Key);
+						wineRequest.Total = total;
+						wineRequest.Payment3DSecureRedirectUrl = payment3DSecureRedirectUrl;
+					}
+
+					activity.HandleWineRequestItemResponse(wineRequest);
 				}
 			}
 		}

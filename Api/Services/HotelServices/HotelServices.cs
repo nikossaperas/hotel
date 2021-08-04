@@ -281,6 +281,14 @@ namespace Api.Services.HotelServices
 							newStatus = (int)Enums.MealRequestStatus.Paid;
 							break;
 						}
+					case nameof(WineRequest):
+						{
+							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<WineRequest>(requestKey);
+							WineRequest currentModel = await this.FirebaseRestClientService.GetCollectionItem<WineRequest>(collectionItemUrlPath);
+							installationId = currentModel.InstallationId;
+							newStatus = (int)Enums.MealRequestStatus.Paid;
+							break;
+						}
 					case nameof(TransferRequest):
 						{
 							collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(requestKey);

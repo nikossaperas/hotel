@@ -18,7 +18,7 @@ namespace Hotel.Droid.Services
 		private Dictionary<string, BarBasketProduct> Basket { get; set; }
 
 		private Subject<bool> NotificationsSubject;
-
+		public bool IsWineRequestCompleted { get; set; }
 		public IObservable<bool> Notifications { get; }
 
 		public WineRequestBasket()
@@ -50,6 +50,7 @@ namespace Hotel.Droid.Services
 		{
 			this.Basket.Clear();
 			this.BarProductsMenu = null;
+			this.IsWineRequestCompleted = false;
 		}
 
 		public void AddItemToBasket(BarBasketProduct model)
@@ -98,8 +99,8 @@ namespace Hotel.Droid.Services
 				if (basketItem.IsAvailable)
 				{
 					var itemtotal = basketItem.Quantity * Utils.MoneyStringToDecimal(basketItem.Price);
-				    total = total + itemtotal;
-				}				
+					total = total + itemtotal;
+				}
 			}
 
 			return total;
@@ -126,6 +127,11 @@ namespace Hotel.Droid.Services
 		public List<BarBasketProduct> GetBasketItems()
 		{
 			return this.Basket.Values.ToList();
+		}
+
+		public void CompleteWineRequest()
+		{
+			this.IsWineRequestCompleted = true;
 		}
 	}
 }

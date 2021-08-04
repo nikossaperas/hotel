@@ -276,6 +276,9 @@ namespace Hotel.Droid.Activities
 
 		private void InitFlow()
 		{
+			if(ServicesProvider.WineRequestBasket.IsWineRequestCompleted)
+				Finish();
+
 			//Check the Cache first for the Hotelconfiguration object - if not exists show error and return
 			string hotelConfigurationJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
 			if (string.IsNullOrEmpty(hotelConfigurationJsonString))

@@ -162,22 +162,21 @@ namespace Hotel.Droid.Activities
 					{
 						await ServicesProvider.FirebaseClient.Authorize();
 
-						if (!UIHelper.IsActivityVisible(this))
-							return;
-
 						MainThread.BeginInvokeOnMainThread(() =>
 						{
+							if (!UIHelper.IsActivityVisible(this))
+								return;
+
 							if (ServicesProvider.FirebaseClient.User == null)
 							{
 								if (this.dialog != null && this.dialog.IsShowing) { }
 								else
 								{
 									this.dialog?.Dismiss();
-									this.dialog = UIHelper.GetAlert(this, "Breakfast Request", GetString(Resource.String.general_error));
+									this.dialog = UIHelper.GetAlert(this, "Wine Request", GetString(Resource.String.general_error));
 									this.dialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
-									this.dialog.SetCancelable(false);
-									if (UIHelper.IsActivityVisible(this))
-										this.dialog.Show();
+									this.dialog.SetCancelable(false);									
+									this.dialog.Show();
 								}
 
 								result = false;
@@ -215,6 +214,9 @@ namespace Hotel.Droid.Activities
 
 		private void InitFlow()
 		{
+			if (ServicesProvider.WineRequestBasket.IsWineRequestCompleted)
+				Finish();
+
 			this.BarProduct = ServicesProvider.WineRequestBasket.GetMenuModel()?.ProductCategories?.SelectMany(c => c.Products)?.FirstOrDefault(p => p.Id == this.ProductId);
 
 			if (this.BarProduct == null)

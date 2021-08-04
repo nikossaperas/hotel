@@ -422,4 +422,5 @@
   <string name="HotelShop">Hotel Shop</string>
   <string name="WineRequest">Wine Request</string>
   <string name="WineRequestItemsNotAvailable">Some items in your order are not available</string>
+  <string name="WineRequestPayed"> Thank you! Stuff will get your order to your room.</string>
 </resources>

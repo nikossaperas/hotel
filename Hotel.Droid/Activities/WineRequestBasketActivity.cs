@@ -147,6 +147,9 @@ namespace Hotel.Droid.Activities
 
 		private void InitFlow()
 		{
+			if(ServicesProvider.WineRequestBasket.IsWineRequestCompleted)
+				Finish();
+
 			var basketCount = ServicesProvider.WineRequestBasket.GetBasketCount();
 			if (basketCount == 0)
 				Finish();
@@ -180,7 +183,15 @@ namespace Hotel.Droid.Activities
 		public void DisposeWineRequestSubscriptions()
 		{
 			this.FirebaseWineRequestTask?.Cancel(true);
-			this.FirebaseWineRequestTask = null; 			
+			this.FirebaseWineRequestTask = null; 	
+			
+			this.WineRequestSubject?.Dispose();
+			this.WineRequestSubject = null;
+
+			this.WineRequestObservable = null;
+
+			this.WineRequestSubscription?.Dispose();
+			this.WineRequestSubscription = null;
 		}
 
 		public void DisposeFirebaseSubscriptions()
@@ -194,7 +205,7 @@ namespace Hotel.Droid.Activities
 
 		protected override void OnStop()
 		{
-			CancelCurrentMealRequest();
+			CancelCurrentWineRequest();
 			DisposeSubscriptions();
 			base.OnStop();
 		}
@@ -362,7 +373,7 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
-		private void CancelCurrentMealRequest()
+		private void CancelCurrentWineRequest()
 		{
 			if (string.IsNullOrEmpty(this.WineRequest?.Key))
 			 return;
