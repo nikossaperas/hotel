@@ -1,0 +1,66 @@
+﻿ 
+<ScrollView
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto" 
+  android:id="@+id/alert_dialog_wine_request_basket_scroll_view"
+  android:background="@color/colorBackground"
+  android:layout_alignParentTop = "true"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:scrollbars="vertical"
+  android:fillViewport="true">
+
+  <androidx.constraintlayout.widget.ConstraintLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <TextView
+        android:id="@+id/alert_dialog_wine_request_basket_order_textview"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="wine Details"
+        android:layout_marginTop="5dp"
+        android:textAlignment="center"
+        android:gravity="center_horizontal"
+        android:textColor="@color/colorPrimaryDark"
+        android:fontFamily="@font/laila"
+        android:textStyle="bold"
+        android:singleLine="true"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/alert_dialog_wine_request_basket_recyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/alert_dialog_wine_request_basket_order_textview"/>
+
+    <View
+        android:id="@+id/alert_dialog_wine_request_basket_bottom_line_view"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="15dp"
+        android:background="@color/colorPrimaryLight"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/alert_dialog_wine_request_basket_recyclerView"/>
+
+    <TextView
+        android:id="@+id/alert_dialog_wine_request_basket_notes_text_view"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="15dp"
+        android:layout_marginRight="20dp"
+        android:textColor="@color/colorPrimaryDark"
+        android:fontFamily="@font/laila"
+        android:textStyle="bold"
+        android:singleLine="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/alert_dialog_wine_request_basket_bottom_line_view"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+</ScrollView>

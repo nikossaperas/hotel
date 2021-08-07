@@ -275,6 +275,9 @@
   <string name="BreakfastRequestsMonitor">
     Breakfast Requests Monitor
   </string>
+   <string name="WineRequestsMonitor">
+    Wine Requests Monitor
+  </string>
   <string name="Event">
     Event
   </string>
@@ -411,6 +414,7 @@
   <string name="BreakfastRequest">Breakfast Request</string>
   <string name="BreakfastRequestGettingMenu">Getting today\'s breakfast menu</string>
   <string name="BreakfastRequestMenuUpdated">Breakfast menu has just been updated!</string>
+  <string name="WineRequestMenuUpdated">Wine menu has just been updated!</string>
   <string name="AddToMyBreakfast">ADD TO MY BREAKFAST</string>
   <string name="RemoveFromMyBreakfast">REMOVE FROM MY BREAKFAST</string>
   <string name="CategoryItemNotAvailiable">This menu item is not available at the moment</string>
@@ -423,4 +427,7 @@
   <string name="WineRequest">Wine Request</string>
   <string name="WineRequestItemsNotAvailable">Some items in your order are not available</string>
   <string name="WineRequestPayed"> Thank you! Stuff will get your order to your room.</string>
+  <string name="WineRequestStuffNotAvailable">
+    Seems that the bar staff is not available at this time.Please try again later.
+  </string>
 </resources>

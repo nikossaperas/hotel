@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace Framework.Models
@@ -15,6 +16,43 @@ namespace Framework.Models
 			barProductsClone.ProductCategories.AddRange(this.ProductCategories.Select(c => c.Clone()));
 
 			return barProductsClone;
+		}
+
+		public WineMenu ToWineMenu()
+		{
+			WineMenu wineMenu = new WineMenu();
+
+			wineMenu.MenuCategories = new List<WineMenuCategoryModel>();
+
+			foreach (BarProductCategory barProductCategory in this.ProductCategories)
+			{
+				WineMenuCategoryModel newcategory = new WineMenuCategoryModel
+				{
+					Id = barProductCategory.Id,
+					Name = barProductCategory.CategoryName,
+					Order = barProductCategory.Index
+				};
+
+				newcategory.CategoryItems = new List<WineMenuItemModel>();
+
+				foreach (var barProduct in barProductCategory.Products)
+				{
+					newcategory.CategoryItems.Add(new WineMenuItemModel
+					{
+						Id = barProduct.Id,
+						Image = barProduct.Image,
+						IsAvailable = barProduct.IsAvailable,
+						Title = barProduct.Title,
+						CategoryId = barProduct.CategoryId,
+						Price = barProduct.Price,
+						Category = (WineMenuCategory)Enum.Parse(typeof(WineMenuCategory), barProductCategory.CategoryName)
+					});
+				}
+
+				wineMenu.MenuCategories.Add(newcategory);
+			}
+
+			return wineMenu;
 		}
 	}
 
@@ -48,9 +86,9 @@ namespace Framework.Models
 		public string Id { get; set; }
 
 		public int Index { get; set; }
-	
-		public List<BarProduct> Products { get; set; }	
-		
+
+		public List<BarProduct> Products { get; set; }
+
 		public BarProductCategory Clone()
 		{
 			BarProductCategory barProductCategoryClone = new BarProductCategory();
@@ -67,6 +105,11 @@ namespace Framework.Models
 
 	public class BarBasketProduct : BarProduct
 	{
+		public BarBasketProduct()
+		{
+
+		}
+
 		public BarBasketProduct(BarProduct barProduct)
 		{
 			this.Id = barProduct.Id;

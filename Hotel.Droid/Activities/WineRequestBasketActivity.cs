@@ -451,7 +451,7 @@ namespace Hotel.Droid.Activities
 								this.WineRequestDialog = new CustomAlertDialog(this, string.Empty, cancelAnimation: true);
 							}
 
-							this.WineRequestDialog.SetMessageAndResetAnimation(GetString(Resource.String.MealRequestStuffNotAvailable));
+							this.WineRequestDialog.SetMessageAndResetAnimation(GetString(Resource.String.WineRequestStuffNotAvailable));
 
 							Button positiveButton = this.WineRequestDialog.GetButton((int)DialogButtonType.Positive);
 							this.WineRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), new WineAlertDialogListener(this, Enums.WineRequestStatus.UserCanceled));

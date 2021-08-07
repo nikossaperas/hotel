@@ -199,7 +199,7 @@ namespace Hotel.Droid.Fragments
 								updatedItem.Status == Enums.MealRequestStatus.Pending ||
 								updatedItem.Status == Enums.MealRequestStatus.Unknown ||
 								updatedItem.Status == Enums.MealRequestStatus.UserCanceled ||
-								updatedItem.Status == Enums.MealRequestStatus.DriverCanceled)
+								updatedItem.Status == Enums.MealRequestStatus.PartnerCanceled)
 							{
 								mealRequestsMonitorAdapter.RemoveModelItem(oldItemIndex);
 								mealRequestsMonitorAdapter.NotifyItemRemoved(oldItemIndex);

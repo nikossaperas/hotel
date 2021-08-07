@@ -78,6 +78,5 @@ namespace Hotel.Droid.Factories
 			};
 			return mealMenuItemFlatModel;
 		}
-
 	}
 }

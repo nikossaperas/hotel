@@ -209,6 +209,23 @@ namespace Api.Services.HotelServices
 
 								break;
 							}
+						case nameof(WineRequest):
+							{
+								collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<WineRequest>(requestKey);
+								currentModel = await this.FirebaseRestClientService.GetCollectionItem<WineRequest>(collectionItemUrlPath);
+								currentStatus = (int)((WineRequest)currentModel).Status;
+								installationId = ((WineRequest)currentModel).InstallationId;
+								this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {((WineRequest)currentModel).Status} - new status {(Enums.WineRequestStatus)newStatus}");
+
+								if (!ShouldUpdateBreakfastRequestStatus(newStatus, currentStatus))
+								{
+									return false;
+								}
+
+								jsonPatch = GetJsonPatchForStatusUpdate(installationId, newStatus, partnerInstallationId);
+
+								break;
+							}
 						case nameof(TransferRequest):
 							{
 								collectionItemUrlPath = Utils.GetFirebaseCollectionItemPath<TransferRequest>(requestKey);
@@ -416,13 +433,13 @@ namespace Api.Services.HotelServices
 			}
 		}
 
-		public async Task<bool> DeleteCollection<T>() where T: IRequestModel
+		public async Task<bool> DeleteCollection<T>() where T : IRequestModel
 		{
 			try
 			{
 				return await this.FirebaseRestClientService.DeleteCollection<T>();
 			}
-			catch(Exception ex)
+			catch (Exception ex)
 			{
 				this.Logger.LogError(ex, ex.Message);
 				return false;
@@ -494,7 +511,7 @@ namespace Api.Services.HotelServices
 		}
 
 		private bool ShouldUpdateBreakfastRequestStatus(int newStatus, int currentStatus)
-        {
+		{
 			//From Received or Keep to Accepted 
 			if (newStatus == (int)Enums.BasicServiceRequestsStatus.Accepted)
 			{
@@ -536,7 +553,7 @@ namespace Api.Services.HotelServices
 			}
 			//From Received or Keep to User Canceled
 			else if (newStatus == (int)Enums.BasicServiceRequestsStatus.UserCanceled)
-			{				
+			{
 				//From Received to User Canceled
 				if (currentStatus == (int)Enums.BasicServiceRequestsStatus.Received || currentStatus == (int)Enums.BasicServiceRequestsStatus.Keep)
 				{
@@ -794,6 +811,6 @@ namespace Api.Services.HotelServices
 
 			return jsonUpdatePart;
 		}
-		
+
 	}
 }

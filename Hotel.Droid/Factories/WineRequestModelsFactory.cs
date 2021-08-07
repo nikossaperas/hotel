@@ -1,4 +1,5 @@
-﻿using Framework.Common;
+﻿using Firebase.Database;
+using Framework.Common;
 using Framework.Models;
 using Hotel.Droid.Helpers;
 using Java.Util;
@@ -74,6 +75,54 @@ namespace Hotel.Droid.Factories
 				Status = (Enums.WineRequestStatus)int.Parse(status)
 			};
 			return newWineRequestModel;
+		}
+
+		public static BarBasketProduct WineRequestBasketItemToBarBasketProduct(WineRequestBasketItem item)
+		{
+			return new BarBasketProduct
+			{
+				 Id = item.Id,
+				 Price = item.Price,
+				 Quantity = item.Quantity,
+				 Title = item.Title				
+			};
+		}
+
+		public static WineRequest FromSnapshot(DataSnapshot snapshot)
+		{
+			long requestTime = long.Parse(snapshot.Child("RequestTime").Value.ToString());
+			string status = int.Parse(snapshot.Child("Status").Value.ToString()).ToString();
+			string id = snapshot.Child("Id").Value.ToString();
+			string installationId = snapshot.Child("InstallationId").Value.ToString();			
+			string userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
+			string roomNumber = snapshot.Child("RoomNumber").Value.ToString();
+			string reservationCode = snapshot.Child("ReservationCode").Value.ToString();
+			string total = snapshot.Child("Total").Value.ToString();
+
+			WineRequest breakfastRequestModel = new WineRequest
+			{
+				RequestTime = requestTime,
+				Status = (Enums.WineRequestStatus)int.Parse(status),
+				Id = id,
+				InstallationId = installationId,				
+				UserIdentifier = userIdentifier,
+				RoomNumber = int.Parse(roomNumber),
+				ReservationCode = reservationCode,
+				Total = total
+			};
+
+			breakfastRequestModel.Key = snapshot.Key;
+
+			return breakfastRequestModel;
+		}
+
+		public static WineRequest FromStatusAndKey(string status, string key)
+		{
+			WineRequest wineRequest = new WineRequest();
+			wineRequest.Key = key;
+			wineRequest.Status = (Enums.WineRequestStatus)int.Parse(status);
+
+			return wineRequest;
 		}
 	}
 }

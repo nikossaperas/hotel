@@ -117,6 +117,7 @@
     <Compile Include="Activities\WineRequestActivity.cs" />
     <Compile Include="Activities\WineRequestBasketActivity.cs" />
     <Compile Include="Activities\WineRequestItemDetailsActivity.cs" />
+    <Compile Include="Activities\WineRequestsMonitorActivity.cs" />
     <Compile Include="Adapters\AmenitiesAdapter.cs" />
     <Compile Include="Adapters\BarProductsAdapter.cs" />
     <Compile Include="Adapters\BasicServiceRequestsMonitorItemsAdapter.cs" />
@@ -141,6 +142,8 @@
     <Compile Include="Adapters\TransferRequestPagerAdapter.cs" />
     <Compile Include="Adapters\TransferRequestsMonitorItemsAdapter.cs" />
     <Compile Include="Adapters\WineRequestBasketAdapter.cs" />
+    <Compile Include="Adapters\WineRequestsMonitorItemsAdapter.cs" />
+    <Compile Include="Adapters\WineRequestsMonitorMenuAdapter.cs" />
     <Compile Include="CustomViews\BasicServiceDialogFragment.cs" />
     <Compile Include="CustomViews\BreakfastRequestDetailsDialogFragment.cs" />
     <Compile Include="CustomViews\MealRequestDetailsDialogFragment.cs" />
@@ -152,6 +155,7 @@
     <Compile Include="CustomViews\ParallaxScrollView.cs" />
     <Compile Include="CustomViews\ParallaxViewPager.cs" />
     <Compile Include="CustomViews\TouchableWrapper.cs" />
+    <Compile Include="CustomViews\WineRequestDetailsDialogFragment.cs" />
     <Compile Include="Factories\BasicServiceRequestModelsFactory.cs" />
     <Compile Include="Factories\BreakfastRequestModelFactory.cs" />
     <Compile Include="Factories\MealRequestModelsFactory.cs" />
@@ -163,6 +167,8 @@
     <Compile Include="Fragments\BreakfastRequestMonitorMenuFragment.cs" />
     <Compile Include="Fragments\BreakfastRequestMonitorRequestsFragment.cs" />
     <Compile Include="Fragments\ServicesFragment.cs" />
+    <Compile Include="Fragments\WineRequestMonitorMenuFragment.cs" />
+    <Compile Include="Fragments\WineRequestMonitorRequestsFragment.cs" />
     <Compile Include="Helpers\GetBreakfastMenuTask.cs" />
     <Compile Include="Interfaces\IAccount.cs" />
     <Compile Include="Interfaces\IBreakfastHandler.cs" />
@@ -176,6 +182,8 @@
     <Compile Include="Listeners\BreakfastMenuVersionListener.cs" />
     <Compile Include="Listeners\BreakfastRequestMonitorItemClickListener.cs" />
     <Compile Include="Listeners\BreakfastRequestMonitorMenuItemClickListener.cs" />
+    <Compile Include="Listeners\WineRequestMonitorItemClickListener.cs" />
+    <Compile Include="Listeners\WineRequestMonitorMenuItemClickListener.cs" />
     <Compile Include="Services\BreakfastRequestBasket.cs" />
     <Compile Include="Services\FileCache.cs" />
     <Compile Include="Services\FirebaseClient.cs" />
@@ -270,6 +278,9 @@
     <Compile Include="ViewHolders\SunbedRequestTimeIntervalItemViewHolder.cs" />
     <Compile Include="ViewHolders\TransferRequestsMonitorItemViewHolder.cs" />
     <Compile Include="ViewHolders\WineRequestBasketOrderItemViewHolder.cs" />
+    <Compile Include="ViewHolders\WineRequestsMonitorItemViewHolder.cs" />
+    <Compile Include="ViewHolders\WineRequestsMonitorMenuCategoryItemViewHolder.cs" />
+    <Compile Include="ViewHolders\WineRequestsMonitorMenuItemViewHolder.cs" />
   </ItemGroup>
   <ItemGroup>
     <AndroidAsset Include="Assets\map_loading.json" />
@@ -1515,6 +1526,27 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\layout\holder_wine_request_order_item.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\activity_wine_requests_monitor.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\fragment_wine_requests_monitor_requests.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\fragment_wine_requests_monitor_menu.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\holder_wine_request_monitor_item.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\alert_dialog_wine_request_basket.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\holder_wine_request_monitor_menu_category_item.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\holder_wine_request_monitor_menu_item.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.

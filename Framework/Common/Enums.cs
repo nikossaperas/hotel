@@ -55,7 +55,7 @@ namespace Framework.Common
 			[DisplayText(Value = "Uncompleted (Canceled)")]
 			UserCanceled = 6,//Canceled by client
 			[DisplayText(Value = "Canceled")]
-			DriverCanceled = 7,//The chef for any reason canceled the request
+			PartnerCanceled = 7,//The chef for any reason canceled the request
 			[DisplayText(Value = "Auto Canceled")]
 			SystemCanceled = 8, // The System Reconciliation Process determined that it should be canceled
 			[DisplayText(Value = "Completed")]
@@ -83,11 +83,11 @@ namespace Framework.Common
 			[DisplayText(Value = "Uncompleted (Canceled)")]
 			UserCanceled = 6,//Canceled by client
 			[DisplayText(Value = "Canceled")]
-			DriverCanceled = 7,//The chef for any reason canceled the request
+			PartnerCanceled = 7,//The bar personel for any reason canceled the request
 			[DisplayText(Value = "Auto Canceled")]
 			SystemCanceled = 8, // The System Reconciliation Process determined that it should be canceled
 			[DisplayText(Value = "Completed")]
-			Completed = 9,//Done - The chef prepared the order
+			Completed = 9,//Done - The bar personel prepared the order
 			[DisplayText(Value = "System Error")]
 			Unknown = -1
 		}
