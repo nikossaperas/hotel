@@ -23,6 +23,10 @@ namespace Hotel.iOS.Services
 			{
 				if (!Barrel.Current.IsExpired(key))
 					json = Barrel.Current.Get<string>(key);
+
+				//Barrel returning null string hotfix
+				if (json == "null")
+					json = string.Empty;
 			}
 			catch (Exception ex)
 			{

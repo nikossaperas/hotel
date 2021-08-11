@@ -44,11 +44,6 @@ namespace Hotel.Droid.Activities
 			ShowPage(Resource.Id.nav_home);
 		}
 
-		private void BottomNavigation_NavigationItemSelected(object sender, BottomNavigationView.NavigationItemSelectedEventArgs e)
-		{
-			ShowPage(e.Item.ItemId);
-		}
-
 		private void InitFlow()
 		{
 			
@@ -232,12 +227,17 @@ namespace Hotel.Droid.Activities
 
 		private void BindSubscriptions()
 		{
-			this.BottomNavigation.NavigationItemSelected += BottomNavigation_NavigationItemSelected;
+			this.BottomNavigation.ItemSelected += BottomNavigation_ItemSelected;
+		}
+
+		private void BottomNavigation_ItemSelected(object sender, Google.Android.Material.Navigation.NavigationBarView.ItemSelectedEventArgs e)
+		{
+			ShowPage(e.Item.ItemId);
 		}
 
 		private void DisposeSubscriptions()
 		{
-			this.BottomNavigation.NavigationItemSelected -= BottomNavigation_NavigationItemSelected;
+			this.BottomNavigation.ItemSelected -= BottomNavigation_ItemSelected;
 		}
 
 		protected override void OnStop()
