@@ -12,6 +12,8 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Xamarin.Essentials;
 using Framework.Common;
+using AndroidX.Core.Content;
+using Android.Graphics;
 
 namespace Hotel.Droid.Adapters
 {
@@ -47,17 +49,20 @@ namespace Hotel.Droid.Adapters
 			{
 				itemHolder.QuantityTextView.Text = $"{modelItem.Quantity} x  ";
 				itemHolder.TitleTextView.Text = modelItem.Title;
-				itemHolder.PriceTextView.Text = Utils.MoneyDecimalToString(modelItem.Quantity * Utils.MoneyStringToDecimal(modelItem.Price));
+				itemHolder.PriceTextView.Text = $"{Utils.MoneyDecimalToString(modelItem.Quantity * Utils.MoneyStringToDecimal(modelItem.Price))} €";
 				itemHolder.ConstraintItemWrapper.Tag = modelItem.Id;
 				itemHolder.RemoveItemButton.Tag = modelItem.Id.ToString();
 				itemHolder.ItemImageView.Tag = modelItem.Id.ToString();
 
 				if (this.viewMode)
-				{
-					SetImage(itemHolder, modelItem.Image, modelItem.Id);
+				{					 
+					itemHolder.RemoveItemButton.Visibility = ViewStates.Gone;
+					string imageName = modelItem.Title.Replace(" ", "");
+					SetImage(itemHolder, imageName, modelItem.Id);
 				}
 				else
 				{
+					itemHolder.RemoveItemButton.Visibility = ViewStates.Visible;					 
 					SetImage(itemHolder, modelItem.Image, modelItem.Id);
 					itemHolder.BindSubscriptions();
 				}

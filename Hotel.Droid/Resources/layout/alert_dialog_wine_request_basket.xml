@@ -1,5 +1,4 @@
-﻿ 
-<ScrollView
+﻿<ScrollView
   xmlns:android="http://schemas.android.com/apk/res/android"
   xmlns:app="http://schemas.android.com/apk/res-auto" 
   android:id="@+id/alert_dialog_wine_request_basket_scroll_view"
@@ -18,7 +17,7 @@
         android:id="@+id/alert_dialog_wine_request_basket_order_textview"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="wine Details"
+        android:text="Wine Request Details"
         android:layout_marginTop="5dp"
         android:textAlignment="center"
         android:gravity="center_horizontal"

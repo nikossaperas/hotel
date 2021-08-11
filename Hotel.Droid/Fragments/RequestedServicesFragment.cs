@@ -279,6 +279,12 @@ namespace Hotel.Droid.Fragments
 					this.requestedServiceDetailsDialog = new BreakfastRequestDetailsDialogFragment(breakfastRequestModel);
 					this.requestedServiceDetailsDialog.Show(this.Activity.SupportFragmentManager, "breakfast_request_basket_dialog");
 				}
+				else if(modelItem is WineRequest wineRequestModel)
+				{
+					this.requestedServiceDetailsDialog?.Dismiss();
+					this.requestedServiceDetailsDialog = new WineRequestDetailsDialogFragment(wineRequestModel);
+					this.requestedServiceDetailsDialog.Show(this.Activity.SupportFragmentManager, "wine_request_basket_dialog");
+				}
 				else if (modelItem is TransferRequest transferRequestModel)
 				{
 					this.transferRequestModelKey = transferRequestModel.Key;
