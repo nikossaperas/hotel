@@ -79,6 +79,8 @@ namespace Hotel.iOS
             if (basketCount == 0)
                 (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
 
+            this.SendOrderActivityIndicator.Hidden = true;
+
             this.OrderItemsTableView.Source = new WineRequestBasketItemsTableViewSource();
             this.OrderItemsTableView.ReloadData();
 

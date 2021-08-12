@@ -109,8 +109,8 @@ namespace Hotel.iOS
             int itemQuantity = ServicesProvider.WineRequestBasket.GetBasketItemQuantity(this.ProductId);
             this.QuantityLabel.Text = itemQuantity == default ? "1" : itemQuantity.ToString();
 
-            var imagePixelsWidth = UIHelpers.GetPixelsFromPoints((int)this.ProductImageView.Frame.Size.Width);
-            var imagePixelsHeight = UIHelpers.GetPixelsFromPoints((int)this.ProductImageView.Frame.Size.Height);
+            var imagePixelsWidth = (int)(UIHelpers.GetPixelsFromPoints((int)UIHelpers.GetScreenWidth()) * 0.4);
+            var imagePixelsHeight = 0;
 
             if (!ServicesProvider.ImageKeysHolder.IsImageInCache($"{this.BarProduct.Image}_{imagePixelsWidth}_{imagePixelsHeight}", Enums.ImageType.BarProduct.ToString()))
                 this.ProductImageView.Image = UIImage.FromBundle("WineImageLoading");

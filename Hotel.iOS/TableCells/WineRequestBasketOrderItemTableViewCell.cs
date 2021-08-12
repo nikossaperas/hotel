@@ -51,7 +51,7 @@ namespace Hotel.iOS
 
         private void SetImage(string image)
         {
-            //Use the same dimensions as in the item details activity - on the imageView the ScaleType is centerInside.
+            //Use the same dimensions as in the item details activity - on the imageView the ScaleType is Aspectfit.
             var imagePixelsWidth = (int)(UIHelpers.GetPixelsFromPoints((int)UIHelpers.GetScreenWidth()) * 0.4);
             var imagePixelsHeight = 0;
 
