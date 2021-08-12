@@ -34,6 +34,7 @@ namespace Hotel.iOS
         private void Initialize()
         {
             this.OrderItemsTableView.AllowsSelection = false;
+            this.SendOrderButton.Layer.CornerRadius = 4;
         }
 
         public override void ViewWillAppear(bool animated)

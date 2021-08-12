@@ -44,7 +44,7 @@ namespace Hotel.iOS
 
             this.OrderItemRemoveButton.Hidden = viewMode;
 
-            this.OrderItemRemoveButton.Tag = ServicesProvider.BreakfastRequestBasket.GetBasketItems().FindIndex(i => i.Id == barBasketProduct.Id);
+            this.OrderItemRemoveButton.Tag = ServicesProvider.WineRequestBasket.GetBasketItems().FindIndex(i => i.Id == barBasketProduct.Id);
 
             SetImage(barBasketProduct.Image);
         }
