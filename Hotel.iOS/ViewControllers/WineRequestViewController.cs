@@ -107,6 +107,9 @@ namespace Hotel.iOS
 
         private void InitFlow()
         {
+            if (ServicesProvider.WineRequestBasket.IsWineRequestCompleted)
+                (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
+
             //Set the Basket Count Label
             this.BasketItemsCountBadgeUILabel = new UILabel() { Frame = new CoreGraphics.CGRect(44, 0, 22, 22) };
             this.BasketItemsCountBadgeUILabel.BackgroundColor = UIColor.Red;

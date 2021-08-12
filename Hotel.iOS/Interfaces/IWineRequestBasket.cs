@@ -1,5 +1,6 @@
-﻿ using Framework.Models;
+﻿using Framework.Models;
 using System;
+using System.Collections.Generic;
 
 namespace Hotel.iOS.Interfaces
 {
@@ -14,5 +15,8 @@ namespace Hotel.iOS.Interfaces
 		int GetBasketItemQuantity(string modelId);
 		decimal GetBasketTotal();
 		IObservable<bool> Notifications { get; }
+		bool IsWineRequestCompleted { get; set; }
+		List<BarBasketProduct> GetBasketItems();
+		void CompleteWineRequest(); 
 	}
 }

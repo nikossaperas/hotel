@@ -19,6 +19,8 @@ namespace Hotel.iOS.Services
 
 		private Subject<bool> NotificationsSubject;
 
+		public bool IsWineRequestCompleted { get; set; }
+
 		public IObservable<bool> Notifications { get; }
 
 		public WineRequestBasket()
@@ -50,6 +52,7 @@ namespace Hotel.iOS.Services
 		{
 			this.Basket.Clear();
 			this.BarProductsMenu = null;
+			this.IsWineRequestCompleted = false;
 		}
 
 		public void AddItemToBasket(BarBasketProduct model)
@@ -87,10 +90,12 @@ namespace Hotel.iOS.Services
 			}
 			return default;
 		}
+
 		private void BasketChanged()
 		{
 			this.NotificationsSubject.OnNext(true);
 		}	
+
 		public decimal GetBasketTotal()
 		{
 			decimal total = default(decimal);
@@ -103,6 +108,16 @@ namespace Hotel.iOS.Services
 			}
 
 			return total;
+		}
+
+		public List<BarBasketProduct> GetBasketItems()
+		{
+			return this.Basket.Values.ToList();
+		}
+
+		public void CompleteWineRequest()
+		{
+			this.IsWineRequestCompleted = true;
 		}
 	}
 }

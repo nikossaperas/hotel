@@ -73,6 +73,9 @@ namespace Hotel.iOS
 
         private void InitFlow()
         {
+            if (ServicesProvider.WineRequestBasket.IsWineRequestCompleted)
+                (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
+
             this.BarProduct = ServicesProvider.WineRequestBasket.GetMenuModel()?.ProductCategories?.SelectMany(c => c.Products)?.FirstOrDefault(p => p.Id == this.ProductId);
 
             if (this.BarProduct == null)
