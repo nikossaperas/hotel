@@ -22,6 +22,9 @@ namespace Hotel.iOS
 		UIKit.NSLayoutConstraint BarmanChatBubbleBottomLayoutConstraint { get; set; }
 
 		[Outlet]
+		UIKit.UIImageView BarmanChatBubbleImageView { get; set; }
+
+		[Outlet]
 		UIKit.UILabel BarmanChatBubbleLabel { get; set; }
 
 		[Outlet]
@@ -65,14 +68,14 @@ namespace Hotel.iOS
 				BarmanChatBubbleBottomLayoutConstraint = null;
 			}
 
-			if (BarmanChatBubbleView != null) {
-				BarmanChatBubbleView.Dispose ();
-				BarmanChatBubbleView = null;
-			}
-
 			if (BarmanChatBubbleLabel != null) {
 				BarmanChatBubbleLabel.Dispose ();
 				BarmanChatBubbleLabel = null;
+			}
+
+			if (BarmanChatBubbleView != null) {
+				BarmanChatBubbleView.Dispose ();
+				BarmanChatBubbleView = null;
 			}
 
 			if (BarmanTopLayoutConstraint != null) {
@@ -108,6 +111,11 @@ namespace Hotel.iOS
 			if (WinesCollectionView != null) {
 				WinesCollectionView.Dispose ();
 				WinesCollectionView = null;
+			}
+
+			if (BarmanChatBubbleImageView != null) {
+				BarmanChatBubbleImageView.Dispose ();
+				BarmanChatBubbleImageView = null;
 			}
 		}
 	}

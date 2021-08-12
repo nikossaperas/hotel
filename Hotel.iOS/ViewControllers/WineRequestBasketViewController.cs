@@ -1,7 +1,6 @@
 using System;
 using System.Linq;
 using System.Threading.Tasks;
-using FFImageLoading;
 using Foundation;
 using Framework.Common;
 using Framework.Helpers;
@@ -19,6 +18,7 @@ namespace Hotel.iOS
     {
         private ClickRegulator OrderSubmitClickRegulator;
         private IDisposable BasketSubscription;
+        private WineRequest WineRequest;
 
         public WineRequestBasketViewController(IntPtr handle) : base(handle)
         {
@@ -122,19 +122,16 @@ namespace Hotel.iOS
 
         private void SubmitWineOrder()
         {
+            this.SendOrderActivityIndicator.Hidden = false;
+            this.SendOrderActivityIndicator.StartAnimating();
 
+            //Get the Wine Menu
         }
 
         public override void DisposeSubscriptions()
         {
             this.SendOrderButton.TouchUpInside -= SendOrderButton_TouchUpInside;
             base.DisposeSubscriptions();
-        }
-
-        protected override void Dispose(bool disposing)
-        {
-            //Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(WineRequestBasketViewController));
-            base.Dispose(disposing);
         }
 
         private class WineRequestBasketItemsTableViewSource : UITableViewSource
@@ -163,7 +160,7 @@ namespace Hotel.iOS
             public override UITableViewCell GetCell(UITableView tableView, NSIndexPath indexPath)
             { 
                 UITableViewCell tableCell = tableView.DequeueReusableCell("WineRequestBasketOrderItemTableViewCell");
-                var item = ServicesProvider.WineRequestBasket.GetBasketItems().ElementAtOrDefault(indexPath.Row - 1);
+                var item = ServicesProvider.WineRequestBasket.GetBasketItems().ElementAtOrDefault(indexPath.Row);
 
                 if (tableCell is WineRequestBasketOrderItemTableViewCell wineItemUITableViewCell && item != null)
                 {
@@ -185,6 +182,12 @@ namespace Hotel.iOS
                  
                 return basketCount;
             }            
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            //Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(WineRequestBasketViewController));
+            base.Dispose(disposing);
         }
     }
 }

@@ -6022,7 +6022,7 @@
                                                         <constraint firstAttribute="width" constant="44" id="bhB-Mh-rCC"/>
                                                     </constraints>
                                                 </imageView>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="1x" textAlignment="center" lineBreakMode="wordWrap" baselineAdjustment="alignBaselines" minimumFontSize="7" translatesAutoresizingMaskIntoConstraints="NO" id="GqB-m0-TO5" userLabel="Order Item Quantity Label">
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="wordWrap" baselineAdjustment="alignBaselines" minimumFontSize="7" translatesAutoresizingMaskIntoConstraints="NO" id="GqB-m0-TO5" userLabel="Order Item Quantity Label">
                                                     <rect key="frame" x="66" y="1" width="44" height="44"/>
                                                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                     <constraints>
@@ -6033,7 +6033,7 @@
                                                     <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Title Label" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="UC3-8L-60b" userLabel="Order Item Title Label">
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="UC3-8L-60b" userLabel="Order Item Title Label">
                                                     <rect key="frame" x="110" y="1" width="179" height="44"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="44" id="0HU-hV-7jf"/>
@@ -6042,7 +6042,7 @@
                                                     <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="11 E" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="7" translatesAutoresizingMaskIntoConstraints="NO" id="fUK-TP-lK8" userLabel="Order Item Price Label">
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="7" translatesAutoresizingMaskIntoConstraints="NO" id="fUK-TP-lK8" userLabel="Order Item Price Label">
                                                     <rect key="frame" x="289" y="1" width="44" height="44"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="44" id="1H1-UT-NsG"/>
@@ -6101,7 +6101,7 @@
                                     <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 </state>
                             </button>
-                            <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" style="whiteLarge" translatesAutoresizingMaskIntoConstraints="NO" id="fQY-Sh-Uay" userLabel="Send Order Activity Indicator">
+                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" style="whiteLarge" translatesAutoresizingMaskIntoConstraints="NO" id="fQY-Sh-Uay" userLabel="Send Order Activity Indicator">
                                 <rect key="frame" x="176.66666666666666" y="758.66666666666663" width="37" height="37"/>
                                 <color key="color" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             </activityIndicatorView>
@@ -6358,12 +6358,12 @@
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Ahj-V4-QHb" userLabel="Categories Wrapper View">
                                 <rect key="frame" x="0.0" y="390" width="390" height="420"/>
                                 <subviews>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="characterWrap" translatesAutoresizingMaskIntoConstraints="NO" id="1qg-rX-MZu" userLabel="Wine Categories Zero Button">
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="1qg-rX-MZu" userLabel="Wine Categories Zero Button">
                                         <rect key="frame" x="53.666666666666657" y="61" width="88" height="88"/>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <constraints>
-                                            <constraint firstAttribute="height" constant="88" id="jFa-dj-ASm"/>
-                                            <constraint firstAttribute="width" constant="88" id="oOo-ZJ-72p"/>
+                                            <constraint firstAttribute="width" secondItem="1qg-rX-MZu" secondAttribute="height" multiplier="1:1" id="0On-tX-lsC"/>
+                                            <constraint firstAttribute="height" relation="lessThanOrEqual" constant="88" id="jFa-dj-ASm"/>
                                         </constraints>
                                         <fontDescription key="fontDescription" type="system" pointSize="16"/>
                                         <color key="tintColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
@@ -6372,11 +6372,10 @@
                                             <color key="titleColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
                                         </state>
                                     </button>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="characterWrap" translatesAutoresizingMaskIntoConstraints="NO" id="LJO-kA-C89" userLabel="Wine Categories One Button">
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="LJO-kA-C89" userLabel="Wine Categories One Button">
                                         <rect key="frame" x="53.666666666666657" y="218.66666666666663" width="88" height="88"/>
                                         <constraints>
-                                            <constraint firstAttribute="width" constant="88" id="dDi-9j-8sb"/>
-                                            <constraint firstAttribute="height" constant="88" id="dRZ-F3-O2U"/>
+                                            <constraint firstAttribute="width" secondItem="LJO-kA-C89" secondAttribute="height" multiplier="1:1" id="Vjl-fc-ocQ"/>
                                         </constraints>
                                         <fontDescription key="fontDescription" type="system" pointSize="16"/>
                                         <color key="tintColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
@@ -6385,11 +6384,11 @@
                                             <color key="titleColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
                                         </state>
                                     </button>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="characterWrap" translatesAutoresizingMaskIntoConstraints="NO" id="Hw6-7L-TWs" userLabel="Wine Categories Two Button">
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Hw6-7L-TWs" userLabel="Wine Categories Two Button">
                                         <rect key="frame" x="248.66666666666663" y="61" width="88" height="88"/>
                                         <constraints>
-                                            <constraint firstAttribute="height" constant="88" id="yPU-eU-JtA"/>
-                                            <constraint firstAttribute="width" constant="88" id="ycB-WG-G8P"/>
+                                            <constraint firstAttribute="width" secondItem="Hw6-7L-TWs" secondAttribute="height" multiplier="1:1" id="gb8-ut-uy1"/>
+                                            <constraint firstAttribute="height" relation="lessThanOrEqual" constant="88" id="yPU-eU-JtA"/>
                                         </constraints>
                                         <color key="tintColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
                                         <inset key="titleEdgeInsets" minX="5" minY="0.0" maxX="5" maxY="10"/>
@@ -6397,11 +6396,10 @@
                                             <color key="titleColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
                                         </state>
                                     </button>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="characterWrap" translatesAutoresizingMaskIntoConstraints="NO" id="Bht-yJ-XVg" userLabel="Wine Categories Three Button">
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bht-yJ-XVg" userLabel="Wine Categories Three Button">
                                         <rect key="frame" x="248.66666666666663" y="218.66666666666663" width="88" height="88"/>
                                         <constraints>
-                                            <constraint firstAttribute="width" constant="88" id="Bcd-Hq-oI8"/>
-                                            <constraint firstAttribute="height" constant="88" id="SA5-5x-cN2"/>
+                                            <constraint firstAttribute="width" secondItem="Bht-yJ-XVg" secondAttribute="height" multiplier="1:1" id="rKe-cn-0Sv"/>
                                         </constraints>
                                         <color key="tintColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
                                         <inset key="titleEdgeInsets" minX="5" minY="0.0" maxX="5" maxY="10"/>
@@ -6412,13 +6410,21 @@
                                 </subviews>
                                 <color key="backgroundColor" red="0.59999999999999998" green="0.58039215686274503" blue="0.50196078431372548" alpha="1" colorSpace="calibratedRGB"/>
                                 <constraints>
+                                    <constraint firstItem="LJO-kA-C89" firstAttribute="top" relation="greaterThanOrEqual" secondItem="1qg-rX-MZu" secondAttribute="bottom" constant="2" id="6cO-Me-D1M"/>
                                     <constraint firstItem="Bht-yJ-XVg" firstAttribute="centerY" secondItem="Ahj-V4-QHb" secondAttribute="centerY" multiplier="1.25" id="DMn-x9-70X"/>
+                                    <constraint firstItem="1qg-rX-MZu" firstAttribute="top" relation="greaterThanOrEqual" secondItem="Ahj-V4-QHb" secondAttribute="top" constant="2" id="Qvk-O2-zIl"/>
                                     <constraint firstItem="Hw6-7L-TWs" firstAttribute="centerY" secondItem="Ahj-V4-QHb" secondAttribute="centerY" multiplier="0.5" id="RIw-cB-2PD"/>
                                     <constraint firstItem="LJO-kA-C89" firstAttribute="centerY" secondItem="Ahj-V4-QHb" secondAttribute="centerY" multiplier="1.25" id="SH1-ia-kFE"/>
+                                    <constraint firstItem="Bht-yJ-XVg" firstAttribute="top" relation="greaterThanOrEqual" secondItem="Hw6-7L-TWs" secondAttribute="bottom" constant="2" id="Xd9-GB-lCo"/>
+                                    <constraint firstItem="Bht-yJ-XVg" firstAttribute="height" secondItem="Hw6-7L-TWs" secondAttribute="height" id="Y6l-FO-HcM"/>
                                     <constraint firstItem="Bht-yJ-XVg" firstAttribute="centerX" secondItem="Ahj-V4-QHb" secondAttribute="centerX" multiplier="1.5" id="aLv-R9-XjN"/>
                                     <constraint firstItem="Hw6-7L-TWs" firstAttribute="centerX" secondItem="Ahj-V4-QHb" secondAttribute="centerX" multiplier="1.5" id="aNE-WT-HKA"/>
                                     <constraint firstItem="LJO-kA-C89" firstAttribute="centerX" secondItem="Ahj-V4-QHb" secondAttribute="centerX" multiplier="0.5" id="c7G-Ku-Wdf"/>
+                                    <constraint firstItem="LJO-kA-C89" firstAttribute="bottom" relation="lessThanOrEqual" secondItem="Ahj-V4-QHb" secondAttribute="bottom" constant="2" id="gW6-RC-Rkg"/>
+                                    <constraint firstItem="LJO-kA-C89" firstAttribute="height" secondItem="1qg-rX-MZu" secondAttribute="height" id="pBj-Nv-q1r"/>
+                                    <constraint firstItem="Bht-yJ-XVg" firstAttribute="bottom" relation="lessThanOrEqual" secondItem="Ahj-V4-QHb" secondAttribute="bottom" constant="2" id="r1I-pE-t4l"/>
                                     <constraint firstItem="1qg-rX-MZu" firstAttribute="centerX" secondItem="Ahj-V4-QHb" secondAttribute="centerX" multiplier="0.5" id="r7U-ZM-ude"/>
+                                    <constraint firstItem="Hw6-7L-TWs" firstAttribute="top" relation="greaterThanOrEqual" secondItem="Ahj-V4-QHb" secondAttribute="top" constant="2" id="tke-Al-dXK"/>
                                     <constraint firstItem="1qg-rX-MZu" firstAttribute="centerY" secondItem="Ahj-V4-QHb" secondAttribute="centerY" multiplier="0.5" id="vCc-sW-5CG"/>
                                 </constraints>
                             </view>
@@ -6462,6 +6468,7 @@
                         <outlet property="BarLineBottomLayoutConstraint" destination="EQu-I5-l1N" id="ec3-ah-gAw"/>
                         <outlet property="BarLineTopLayoutConstraint" destination="QKC-mc-iC6" id="WkH-V3-ryz"/>
                         <outlet property="BarmanChatBubbleBottomLayoutConstraint" destination="e7u-jO-kd5" id="KqM-18-Otm"/>
+                        <outlet property="BarmanChatBubbleImageView" destination="ZA8-wS-ENu" id="kuo-qg-rdZ"/>
                         <outlet property="BarmanChatBubbleLabel" destination="OiP-i2-AhM" id="o6r-6m-M1F"/>
                         <outlet property="BarmanChatBubbleView" destination="ChH-vR-oVA" id="AkK-cY-7kD"/>
                         <outlet property="BarmanTopLayoutConstraint" destination="0en-Xp-gv5" id="aSR-JU-QTc"/>

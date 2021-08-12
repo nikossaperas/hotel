@@ -57,6 +57,8 @@ namespace Hotel.iOS
             var barmanChatBubbleAdditionalHeight = (navigationBarHeight + statusBarHeight) * 0.84; //(1-0.16 = 0.84)
             this.BarmanChatBubbleBottomLayoutConstraint.Constant = (float)barmanChatBubbleAdditionalHeight;
 
+            this.BarmanChatBubbleImageView.TintColor = UIColor.FromCGColor(UIHelpers.GetWhiteColor());
+
             //Set the Basket Button
             this.BasketButton.ImageEdgeInsets = new UIEdgeInsets(11, 11, 11, 11);
             this.BasketButton.Layer.CornerRadius = this.BasketButton.Frame.Size.Height / 2;

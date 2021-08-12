@@ -155,6 +155,10 @@ namespace Hotel.iOS
             {
                 ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseVerifyYourReservationFirst);
             }
+            else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
+            {
+                ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.ExpiredReservation);
+            }
             else
             {
                 var barBasketProduct = new BarBasketProduct(this.BarProduct);
