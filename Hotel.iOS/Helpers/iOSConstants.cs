@@ -88,5 +88,6 @@
         public static string WelcomeNotificationText = "Welocme to {0}!\nWe will to do our best to make your stay as enjoyable as possible!";
         public static string GoodbyeNotificationText = "We honestly hope you enjoyed your stay in {0}.\nThank you very much!";
         public static string BreakfastItemsUnavailable = "Some items in your basket are unavailable";
+        public static string WineRequestItemsNotAvailable = "Some items in your order are not available";
     }
 }

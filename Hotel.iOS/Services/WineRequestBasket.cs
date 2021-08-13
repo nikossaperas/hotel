@@ -119,5 +119,18 @@ namespace Hotel.iOS.Services
 		{
 			this.IsWineRequestCompleted = true;
 		}
+
+		public void UpdateBasketItemsFromLatestMenu()
+		{
+			foreach (BarBasketProduct basketItem in this.Basket.Values)
+			{
+				BarProduct latestBarProductItem = this.BarProductsMenu.ProductCategories.SelectMany(c => c.Products).FirstOrDefault(menuItem => menuItem.Id == basketItem.Id);
+				basketItem.IsAvailable = latestBarProductItem != null && latestBarProductItem.IsAvailable;
+				if (latestBarProductItem != null)
+				{
+					basketItem.Price = latestBarProductItem.Price;
+				}
+			}
+		}
 	}
 }

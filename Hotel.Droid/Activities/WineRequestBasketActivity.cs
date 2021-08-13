@@ -250,6 +250,9 @@ namespace Hotel.Droid.Activities
 
 		public void HandleWineOrderSubmitWithLatestBarProductsMenu(BarProducts latestMenu,string message)
 		{
+			//TODO: Check that Activity is still visible!
+			//Check Firebase client!!
+
 			if (latestMenu != null && message == null)
 			{
 				ServicesProvider.WineRequestBasket.SetMenuModel(latestMenu);

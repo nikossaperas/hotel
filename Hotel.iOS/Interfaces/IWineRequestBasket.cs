@@ -17,6 +17,7 @@ namespace Hotel.iOS.Interfaces
 		IObservable<bool> Notifications { get; }
 		bool IsWineRequestCompleted { get; set; }
 		List<BarBasketProduct> GetBasketItems();
-		void CompleteWineRequest(); 
+		void CompleteWineRequest();
+		void UpdateBasketItemsFromLatestMenu();
 	}
 }
