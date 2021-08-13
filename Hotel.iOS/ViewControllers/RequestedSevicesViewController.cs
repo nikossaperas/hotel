@@ -293,10 +293,8 @@ namespace Hotel.iOS
                 serviceRequestModels.AddRange(typedBasicServiceRequests);
             }
             else if (typeof(T) == typeof(WineRequest))
-            {
-                //var basicServiceRequests = BasicServiceRequestModelsFactory.FromFirebaseObjects(snapShot);
-                //List<WineRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new WineRequest(r)).ToList();
-                //serviceRequestModels.AddRange(typedBasicServiceRequests);
+            { 
+                serviceRequestModels.AddRange(WineRequestModelsFactory.FromFirebaseObjects(snapShot));
             }
             else if (typeof(T) == typeof(BreakfastRequest))
             {

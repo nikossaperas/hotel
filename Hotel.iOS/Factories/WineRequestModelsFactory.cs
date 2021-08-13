@@ -222,6 +222,107 @@ namespace Hotel.iOS.Factories
 				return wineRequestModel;
 			}
 		}
+
+		public static List<WineRequest> FromFirebaseObjects(DataSnapshot snapShot)
+		{
+			List<WineRequest> wineRequestModels = new List<WineRequest>();
+
+			//Multiple Wine Requests snapshot
+			if (snapShot.Key == "WineRequests")
+			{
+				var childrenDictionary = snapShot.ValueInExportFormat as NSDictionary;
+
+				if (childrenDictionary == null || childrenDictionary.Keys.FirstOrDefault() == null)
+					return null;
+
+				Func<NSDictionary, string, string> GetStringValue = (NSDictionary dictionary, string propoertyName) =>
+				{
+					NSObject keyObject = dictionary.Keys.FirstOrDefault(k => k.ToString() == propoertyName);
+					if (keyObject == null)
+						return null;
+
+					NSObject nsStringObject = null;
+					dictionary.TryGetValue(keyObject, out nsStringObject);
+
+					return nsStringObject?.ToString();
+				};
+
+				Func<NSDictionary, string, bool> GetBoolValue = (NSDictionary dictionary, string propoertyName) =>
+				{
+					NSObject keyObject = dictionary.Keys.FirstOrDefault(k => k.ToString() == propoertyName);
+					if (keyObject == null)
+						return false;
+
+					NSObject nsIntObject = null;
+					dictionary.TryGetValue(keyObject, out nsIntObject);
+
+					return nsIntObject == null ? false : ((NSNumber)nsIntObject).BoolValue;
+				};
+
+				Func<NSDictionary, string, NSDictionary> GetNSDictionaryValue = (NSDictionary dictionary, string propoertyName) =>
+				{
+					NSObject keyObject = dictionary.Keys.FirstOrDefault(k => k.ToString() == propoertyName);
+					if (keyObject == null)
+						return null;
+
+					NSObject nsObject = null;
+					dictionary.TryGetValue(keyObject, out nsObject);
+
+					return nsObject == null ? null : ((NSDictionary)nsObject);
+				};
+
+				WineRequest wineRequestModel = null;
+
+				foreach (var key in childrenDictionary.Keys)
+				{
+					childrenDictionary.TryGetValue(key, out NSObject childObject);
+					if (childObject is NSDictionary childDictionary)
+					{
+						wineRequestModel = new WineRequest();
+
+						wineRequestModel.Key = childrenDictionary.Keys.First().ToString();
+						wineRequestModel.Id = GetStringValue(childDictionary, "Id");
+						wineRequestModel.InstallationId = GetStringValue(childDictionary, "InstallationId");						 
+						wineRequestModel.Payment3DSecureRedirectUrl = GetStringValue(childDictionary, "Payment3DSecureRedirectUrl");
+						wineRequestModel.ReservationCode = GetStringValue(childDictionary, "ReservationCode");
+						wineRequestModel.PaymentMethod = GetStringValue(childDictionary, "PaymentMethod");
+
+						if (int.TryParse(GetStringValue(childDictionary, "Status"), out int status))
+							wineRequestModel.Status = (Enums.WineRequestStatus)status;
+
+						if (int.TryParse(GetStringValue(childDictionary, "RoomNumber"), out int roomNumber))
+							wineRequestModel.RoomNumber = roomNumber;
+
+						if (long.TryParse(GetStringValue(childDictionary, "RequestTime"), out long requestTime))
+							wineRequestModel.RequestTime = requestTime;
+
+						wineRequestModel.Total = GetStringValue(childDictionary, "Total");
+
+						wineRequestModel.Payment3DSecureRedirectUrl = GetStringValue(childDictionary, "Payment3DSecureRedirectUrl");
+						wineRequestModel.UserIdentifier = GetStringValue(childDictionary, "UserIdentifier");
+
+						var basketItemsNSDictionary = GetNSDictionaryValue(childDictionary, "BasketItems");
+
+						var basketItems = new Dictionary<string, WineRequestBasketItem>();
+
+						for (int i = 0; i < basketItemsNSDictionary.Count(); i++)
+						{
+							var nsDictionaryItem = basketItemsNSDictionary.ElementAt(i);
+							basketItems.Add(nsDictionaryItem.Key.ToString(), WineRequestBasketItemModelsFactory.FromFirebaseObject(nsDictionaryItem.Value));
+						}
+
+						wineRequestModel.BasketItems = basketItems;
+					}
+
+					if (wineRequestModel != null)
+					{
+						wineRequestModels.Add(wineRequestModel);
+					}
+				}
+			}
+
+			return wineRequestModels;
+		}
 	}
 
 	public static class WineRequestBasketItemModelsFactory
