@@ -20,5 +20,7 @@ namespace Api.Interfaces
 
 		Task<IRequestModel> GetLatestAcceptedBaggageRequest(string roomNumber);
 		Task<bool> ChargeTheRoom(string requestKey, string requestType, string userFirebaseToken);
+
+		Task<bool> DeleteCollection<T>() where T: IRequestModel;
 	}
 }

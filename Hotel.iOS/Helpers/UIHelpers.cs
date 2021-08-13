@@ -234,6 +234,11 @@ namespace Hotel.iOS.Helpers
             return GetCGColorFromRGB(153, 0, 0);
         }
 
+        public static CGColor GetWhiteColor()
+        {
+            return GetCGColorFromRGB(255,255,255);
+        }
+
         public static int GetBasketHeaderCellHeight()
         {            
             return 122;
@@ -270,6 +275,11 @@ namespace Hotel.iOS.Helpers
             //var height = rect.Height;
 
             return 22 + GetStandardPadding();
+        }
+
+        public static int GetFadeOutAnimationDuration()
+        {
+            return 3;
         }
 
         //public static NSAttributedString GetNSAttributedString(string text)

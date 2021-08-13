@@ -37,6 +37,7 @@ namespace Hotel.Droid.Activities
 		private ConstraintLayout extraAmenitiesConstraint;
 		private ConstraintLayout lateCheckOutConstraint;
 		private ConstraintLayout earlyCheckInConstraint;
+		private ConstraintLayout wineRequestConstraint;
 
 		private ISimpleAudioPlayer simpleAudioPlayer;
 
@@ -60,6 +61,11 @@ namespace Hotel.Droid.Activities
 		private Query firebaseBreakfastReceivedRequestsQuery;
 		private IChildEventListener firebaseBreakfastRequestsChildEventListener;
 		private Query firebaseBreakfastRequestsQuery;
+		//Wine Requests
+		private IValueEventListener firebaseWineReceivedRequestsChildEventListener;
+		private Query firebaseWineReceivedRequestsQuery;
+		private IChildEventListener firebaseWineRequestsChildEventListener;
+		private Query firebaseWineRequestsQuery;
 		//EarlyCheckIn
 		private IValueEventListener FirebaseEarlyCheckInReceivedRequestsChildEventListener;
 		private Query FirebaseEarlyCheckInReceivedRequestsQuery;
@@ -194,6 +200,19 @@ namespace Hotel.Droid.Activities
 			firebaseBreakfastRequestsChildEventListener = null;
 			firebaseBreakfastRequestsQuery = null;
 
+			//WineRequests
+			if (firebaseWineRequestsChildEventListener != null)
+				firebaseWineRequestsQuery?.RemoveEventListener(firebaseWineRequestsChildEventListener);
+
+			firebaseWineRequestsChildEventListener = null;
+			firebaseWineRequestsQuery = null;
+
+			if (firebaseWineRequestsChildEventListener != null)
+				firebaseWineRequestsQuery?.RemoveEventListener(firebaseWineRequestsChildEventListener);
+
+			firebaseWineRequestsChildEventListener = null;
+			firebaseWineRequestsQuery = null;
+
 			//EarlyCheckIn
 			if (FirebaseEarlyCheckInRequestsChildEventListener != null)
 				FirebaseEarlyCheckInRequestsQuery?.RemoveEventListener(FirebaseEarlyCheckInRequestsChildEventListener);
@@ -299,6 +318,7 @@ namespace Hotel.Droid.Activities
 							MainThread.BeginInvokeOnMainThread(() =>
 							{
 								SetBreakfastRequests();
+								SetWineRequests();
 								SetMealRequests();
 							});
 							break;
@@ -310,6 +330,7 @@ namespace Hotel.Droid.Activities
 								SetBasicServiceRequests();
 								SetTransferRequests();
 								SetBreakfastRequests();
+								SetWineRequests();
 								SetMealRequests();
 							});
 							break;
@@ -463,6 +484,25 @@ namespace Hotel.Droid.Activities
 			InitBreakfastRequestListeners();
 		}
 
+		private void SetWineRequests()
+		{
+			//Wine Requests
+			this.wineRequestConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.fragment_administration_Wine_request_constraint);
+			this.wineRequestConstraint.Click += WineRequestConstraint_Click;
+
+			//Wine Requests
+			GetWineReceivedRequests();
+			InitWineRequestListeners();
+		}
+
+		private async void WineRequestConstraint_Click(object sender, EventArgs e)
+		{
+			if (this.buttonsClickRregulator.GetAndSet(nameof(AdministrationActivity)))
+				return;
+
+			await GotToWineRequestsMonitorActivity();
+		}
+
 		private async void BreakfastRequestsConstraint_Click(object sender, EventArgs e)
 		{
 			if (this.buttonsClickRregulator.GetAndSet(nameof(AdministrationActivity)))
@@ -582,6 +622,37 @@ namespace Hotel.Droid.Activities
 			firebaseBreakfastRequestsChildEventListener = new FirebaseRequestChildEventListener(this, Utils.GetCollectionName(Enums.RoomServices.Breakfast));
 
 			firebaseBreakfastRequestsQuery.AddChildEventListener(firebaseBreakfastRequestsChildEventListener);
+		}
+
+		#endregion
+
+		#region WineRequests
+
+		private void GetWineReceivedRequests()
+		{
+			//Get all Requests that have status as received
+			if (firebaseWineReceivedRequestsChildEventListener != null)
+				firebaseWineReceivedRequestsQuery?.RemoveEventListener(firebaseWineReceivedRequestsChildEventListener);
+
+			if (firebaseWineReceivedRequestsQuery == null)
+				firebaseWineReceivedRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.RoomServices.Wine)).OrderByChild("Status").EqualTo((int)Enums.WineRequestStatus.Received);
+
+			firebaseWineReceivedRequestsChildEventListener = new FirebaseBasicServiceReceivedRequestEventListener(this, Utils.GetCollectionName(Enums.RoomServices.Wine));
+			firebaseWineReceivedRequestsQuery.AddListenerForSingleValueEvent(firebaseWineReceivedRequestsChildEventListener);
+		}
+
+		private void InitWineRequestListeners()
+		{
+			//Listen for all changes in the Requests
+			if (firebaseWineRequestsChildEventListener != null)
+				firebaseWineRequestsQuery?.RemoveEventListener(firebaseWineRequestsChildEventListener);
+
+			if (firebaseWineRequestsQuery == null)
+				firebaseWineRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.RoomServices.Wine)).OrderByChild("Status");
+
+			firebaseWineRequestsChildEventListener = new FirebaseRequestChildEventListener(this, Utils.GetCollectionName(Enums.RoomServices.Wine));
+
+			firebaseWineRequestsQuery.AddChildEventListener(firebaseWineRequestsChildEventListener);
 		}
 
 		#endregion
@@ -747,6 +818,11 @@ namespace Hotel.Droid.Activities
 							GetBreakfastReceivedRequests();
 							break;
 						}
+					case nameof(Enums.RoomServices.Wine):
+						{
+							GetWineReceivedRequests();
+							break;
+						}
 				}
 
 				if (simpleAudioPlayer != null && !simpleAudioPlayer.IsPlaying)
@@ -798,6 +874,11 @@ namespace Hotel.Droid.Activities
 						GetBreakfastReceivedRequests();
 						break;
 					}
+				case nameof(Enums.RoomServices.Wine):
+					{
+						GetWineReceivedRequests();
+						break;
+					}
 			}
 		}
 
@@ -843,6 +924,11 @@ namespace Hotel.Droid.Activities
 				case nameof(Enums.RoomServices.Breakfast):
 					{
 						GetBreakfastReceivedRequests();
+						break;
+					}
+				case nameof(Enums.RoomServices.Wine):
+					{
+						GetWineReceivedRequests();
 						break;
 					}
 			}
@@ -901,11 +987,18 @@ namespace Hotel.Droid.Activities
 							transferRequestBadge.Visibility = count == 0 ? ViewStates.Gone : ViewStates.Visible;
 						break;
 					}
-					case nameof(Enums.RoomServices.Breakfast):
+				case nameof(Enums.RoomServices.Breakfast):
 					{
 						View breakfastRequestBadge = this.FindViewById<View>(Resource.Id.fragment_administration_BreakfastInBed_request_badge);
 						if (breakfastRequestBadge != null)
 							breakfastRequestBadge.Visibility = count == 0 ? ViewStates.Gone : ViewStates.Visible;
+						break;
+					}
+					case nameof(Enums.RoomServices.Wine):
+					{
+						View wineRequestBadge = this.FindViewById<View>(Resource.Id.fragment_administration_Wine_request_badge);
+						if (wineRequestBadge != null)
+							wineRequestBadge.Visibility = count == 0 ? ViewStates.Gone : ViewStates.Visible;
 						break;
 					}
 			}
@@ -973,6 +1066,23 @@ namespace Hotel.Droid.Activities
 			{
 				Intent breakfastRequestsMonitorActivityIntent = new Intent(Application.Context, typeof(BreakfastRequestsMonitorActivity));
 				StartActivity(breakfastRequestsMonitorActivityIntent);
+			}
+			else
+			{
+				UIHelper.ShowSnackBar(this, GetString(Resource.String.UnauthorizedOnMonitor), Snackbar.LengthLong, this.ParentView);
+			}
+		}
+
+		private async Task GotToWineRequestsMonitorActivity()
+		{
+			await AuthFireBaseIfRequired();
+
+			string role = await SecureStorage.GetAsync("Role");
+
+			if (role == Enums.Role.Chef.ToString() || role == Enums.Role.PartnersAdministrator.ToString())
+			{
+				Intent wineRequestsMonitorActivityIntent = new Intent(Application.Context, typeof(WineRequestsMonitorActivity));
+				StartActivity(wineRequestsMonitorActivityIntent);
 			}
 			else
 			{

@@ -200,6 +200,10 @@ namespace Hotel.iOS
                 {
                     message = iOSConstants.MealRequestPaymentSuccess;
                 }
+                else if (this.RequestType == Enums.PaymentType.WineRequest)
+                {
+                    message = iOSConstants.WineRequestPaymentSuccess;
+                }
 
                 if (string.IsNullOrEmpty(message))
                     return;
@@ -223,6 +227,13 @@ namespace Hotel.iOS
                         {
                             snackBar.Dismiss();
                             ServicesProvider.MealRequestBasket.ClearBasket();
+                            (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
+                        }
+                        else if (this.RequestType == Enums.PaymentType.WineRequest)
+                        {
+                            snackBar.Dismiss();
+                            ServicesProvider.WineRequestBasket.ClearBasket();
+                            ServicesProvider.WineRequestBasket.CompleteWineRequest();
                             (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
                         }
                         else if (this.RequestType == Enums.PaymentType.TransferRequest)
@@ -332,6 +343,24 @@ namespace Hotel.iOS
 
                         break;
                     }
+                case nameof(WineRequest):
+                    {
+                        string databaseUrl = Utils.GetServiceRequestUrl<WineRequest>();
+                        this._firebaseGetItemQuery = this._firebaseGetItemQuery ??
+                             ServicesProvider.FirebaseClient.Instance
+                             .GetReferenceFromUrl(databaseUrl).GetQueryOrderedByKey().GetQueryEqualToValue(new NSString(this.RequestKey)).GetQueryLimitedToFirst(1);
+
+                        this._firebaseGetItemQuery.ObserveSingleEvent(DataEventType.Value, (snapshot) =>
+                        {
+                            if (snapshot != null && snapshot.HasChildren)
+                            {
+                                WineRequest wineRequest = WineRequestModelsFactory.FromFirebaseObject(snapshot);
+                                HandleWineRequestItemResponse(wineRequest);
+                            }
+                        });
+
+                        break;
+                    }
                 default:
                     {
                         break;
@@ -374,6 +403,36 @@ namespace Hotel.iOS
         private void HandleMealRequestItemResponse(MealRequest mealRequest)
         {
             if (mealRequest.Status == Enums.MealRequestStatus.Paid)
+            {
+                this.CreditCardButton.Enabled = false;
+                this.ChargeTheRoomButton.Enabled = false;
+                this.ChargeTheRoomActivityIndicator.StopAnimating();
+
+                InvokeOnMainThread(() =>
+                {
+                    TTGSnackbar messageSnackbar = new TTGSnackbar("Request Charged")
+                    {
+                        Duration = TimeSpan.FromDays(360),//Timeout.InfiniteTimeSpan not working
+                        BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                    };
+                    messageSnackbar.ActionText = "OK";
+                    messageSnackbar.ActionTextColor = UIColor.White;
+                    messageSnackbar.ActionBlock = (snackBar) => { snackBar.Dismiss(); };
+
+                    messageSnackbar.Show();
+                });
+            }
+            else
+            {
+                this.CreditCardButton.Enabled = true;
+                this.ChargeTheRoomButton.Enabled = true;
+                this.ChargeTheRoomActivityIndicator.StopAnimating();
+            }
+        }
+
+        private void HandleWineRequestItemResponse(WineRequest wineRequest)
+        {
+            if (wineRequest.Status == Enums.WineRequestStatus.Paid)
             {
                 this.CreditCardButton.Enabled = false;
                 this.ChargeTheRoomButton.Enabled = false;

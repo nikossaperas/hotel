@@ -60,7 +60,10 @@ namespace Api.Services.InMemoryCache
 
 		public HotelShopProducts Get(string key)
 		{
-			throw new NotImplementedException();
+			if (HotelShopProductsKey == key)
+				return Get();
+
+			return null;
 		}
 
 		public void Set(string key, HotelShopProducts cachedObject)

@@ -270,7 +270,7 @@ namespace Hotel.Droid.Activities
 				return;
 			}
 
-			//Send Notification to Meal Request Partner
+			//Send Notification for the Meal Request to Partner
 			PostMealRequestNotificationTask notificationTask = new PostMealRequestNotificationTask(key);
 			notificationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 

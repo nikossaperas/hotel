@@ -2,8 +2,10 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using System.Reactive.Subjects;
+using System.Threading;
 using Framework.Models;
 using Hotel.iOS.Interfaces;
 
@@ -17,15 +19,18 @@ namespace Hotel.iOS.Services
 
         private Dictionary<string, MealMenuItemFlatModel> Basket { get; set; }
 
-        private Subject<bool> basketSubject;
+        private Subject<bool> NotificationsSubject;
 
-        private IObservable<bool> basketObservable;
+        public IObservable<bool> Notifications { get; }
 
         public MealRequestBasket()
         {
             this.Basket = new Dictionary<string, MealMenuItemFlatModel>();
-            this.basketSubject = new Subject<bool>();
-            this.basketObservable = this.basketSubject.AsObservable();
+            this.NotificationsSubject = new Subject<bool>();
+            this.Notifications = this.NotificationsSubject
+                .SubscribeOn(TaskPoolScheduler.Default)
+                .ObserveOn(SynchronizationContext.Current)
+                .AsObservable();
         }
 
         public void SetMenuModel(List<MealMenuItemFlatModel> menu, string version)
@@ -75,13 +80,8 @@ namespace Hotel.iOS.Services
 
         public void BasketChanged()
         {
-            this.basketSubject.OnNext(true);
-        }
-
-        public IObservable<bool> GetObservable()
-        {
-            return this.basketObservable;
-        }
+            this.NotificationsSubject.OnNext(true);
+        }        
 
         public void AddItemToBasket(MealMenuItemFlatModel model)
         {

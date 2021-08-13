@@ -13,7 +13,7 @@
 		Events = 8,
 		ThingsToMap = 9,
 		Info = 10
-	}	
+	}
 
 	public enum MealRequestsMonitorPages
 	{
@@ -25,6 +25,12 @@
 	{
 		BreakfastRequestsPage = 0,
 		BreakfastRequestsMenuPage = 1
+	}
+
+	public enum WineRequestsMonitorPages
+	{
+		WineRequestsPage = 0,
+		WineRequestsMenuPage = 1
 	}
 
 	public enum AccountPages

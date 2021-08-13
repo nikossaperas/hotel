@@ -125,7 +125,7 @@ namespace Hotel.Droid.Fragments
 
 					////Room Services
 					CheckForRequestedServices<ACOnDemandRequest>(reservationCode);
-					CheckForRequestedServices<WineCoctailRequest>(reservationCode);
+					CheckForRequestedServices<WineRequest>(reservationCode);
 					CheckForRequestedServices<BreakfastRequest>(reservationCode);
 					CheckForRequestedServices<DoNotDisturbRequest>(reservationCode);
 					CheckForRequestedServices<MealRequest>(reservationCode);
@@ -278,6 +278,12 @@ namespace Hotel.Droid.Fragments
 					this.requestedServiceDetailsDialog?.Dismiss();
 					this.requestedServiceDetailsDialog = new BreakfastRequestDetailsDialogFragment(breakfastRequestModel);
 					this.requestedServiceDetailsDialog.Show(this.Activity.SupportFragmentManager, "breakfast_request_basket_dialog");
+				}
+				else if(modelItem is WineRequest wineRequestModel)
+				{
+					this.requestedServiceDetailsDialog?.Dismiss();
+					this.requestedServiceDetailsDialog = new WineRequestDetailsDialogFragment(wineRequestModel);
+					this.requestedServiceDetailsDialog.Show(this.Activity.SupportFragmentManager, "wine_request_basket_dialog");
 				}
 				else if (modelItem is TransferRequest transferRequestModel)
 				{

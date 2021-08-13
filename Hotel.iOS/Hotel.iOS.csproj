@@ -469,6 +469,33 @@
     <Compile Include="TableCells\HotelShopProductsTableViewCell.designer.cs">
       <DependentUpon>HotelShopProductsTableViewCell.cs</DependentUpon>
     </Compile>
+    <Compile Include="ViewControllers\WineRequestViewController.cs" />
+    <Compile Include="ViewControllers\WineRequestViewController.designer.cs">
+      <DependentUpon>WineRequestViewController.cs</DependentUpon>
+    </Compile>
+    <BundleResource Include="Resources\.DS_Store" />
+    <InterfaceDefinition Include="CustomViews\BarProductsCell.xib" />
+    <Compile Include="CustomViews\BarProductsCell.cs" />
+    <Compile Include="CustomViews\BarProductsCell.designer.cs">
+      <DependentUpon>BarProductsCell.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Services\WineRequestBasket.cs" />
+    <Compile Include="Interfaces\IWineRequestBasket.cs" />
+    <Compile Include="Services\ImagesKeysHolder.cs" />
+    <Compile Include="Interfaces\IImagesKeysHolder.cs" />
+    <Compile Include="ViewControllers\WineRequestBasketViewController.cs" />
+    <Compile Include="ViewControllers\WineRequestBasketViewController.designer.cs">
+      <DependentUpon>WineRequestBasketViewController.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewControllers\WineRequestItemDetailsViewController.cs" />
+    <Compile Include="ViewControllers\WineRequestItemDetailsViewController.designer.cs">
+      <DependentUpon>WineRequestItemDetailsViewController.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TableCells\WineRequestBasketOrderItemTableViewCell.cs" />
+    <Compile Include="TableCells\WineRequestBasketOrderItemTableViewCell.designer.cs">
+      <DependentUpon>WineRequestBasketOrderItemTableViewCell.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Factories\WineRequestModelsFactory.cs" />
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">
@@ -1179,6 +1206,57 @@
     <ImageAsset Include="Assets.xcassets\PharmaceuticalProducts.imageset\PharmaceuticalProducts.pdf">
       <Visible>false</Visible>
     </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Barman.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Barman.imageset\Barman.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Barman.imageset\Barman%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Barman.imageset\Barman%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Resources\Assets.xcassets\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\SpeechBubbleAnswer.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\SpeechBubbleAnswer.imageset\speech_bubble_answer.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\SpeechBubbleAnswer.imageset\speech_bubble_answer%402x.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\SpeechBubbleAnswer.imageset\speech_bubble_answer%403x.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\WineImageLoading.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\WineImageLoading.imageset\WineImageLoading.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\WineImageLoading.imageset\WineImageLoading%402x.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\WineImageLoading.imageset\WineImageLoading%403x.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\BarmanSpeechBubble.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\BarmanSpeechBubble.imageset\BarmanSpeechBubble.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\BarmanSpeechBubble.imageset\BarmanSpeechBubble%402x.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\BarmanSpeechBubble.imageset\BarmanSpeechBubble%403x.png">
+      <Visible>false</Visible>
+    </ImageAsset>
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -1325,6 +1403,11 @@
     <Folder Include="Assets.xcassets\TransferRequest.imageset\" />
     <Folder Include="Assets.xcassets\Transportation.imageset\" />
     <Folder Include="Assets.xcassets\Welcome.imageset\" />
+    <Folder Include="Assets.xcassets\Barman.imageset\" />
+    <Folder Include="Assets.xcassets\SpeechBubbleAnswer.imageset\" />
+    <Folder Include="Assets.xcassets\SpeechBubbleAnswer.imageset\" />
+    <Folder Include="Assets.xcassets\WineImageLoading.imageset\" />
+    <Folder Include="Assets.xcassets\BarmanSpeechBubble.imageset\" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup />

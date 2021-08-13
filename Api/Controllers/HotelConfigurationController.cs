@@ -1,7 +1,6 @@
 ﻿using Api.Filters;
 using Api.Interfaces;
 using Framework.Common;
-using Framework.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
@@ -9,14 +8,14 @@ using System;
 using System.Threading.Tasks;
 
 namespace Api.Controllers
-{	
+{
 	[Route("[controller]")]
-	public class HotelServicesConfigurationController : ControllerBase
+	public class HotelConfigurationController: ControllerBase
 	{
 		private IHotelServicesConfigurationService HotelServicesConfigurationService { get; set; }
 		private ILogger<HotelServicesController> Logger { get; set; }
 
-		public HotelServicesConfigurationController(IHotelServicesConfigurationService hotelServicesConfigurationService, ILogger<HotelServicesController> logger)
+		public HotelConfigurationController(IHotelServicesConfigurationService hotelServicesConfigurationService, ILogger<HotelServicesController> logger)
 		{
 			this.HotelServicesConfigurationService = hotelServicesConfigurationService;
 			this.Logger = logger;
@@ -42,16 +41,14 @@ namespace Api.Controllers
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
-
-		//TODO: Remove the method above and use the one below after removing V2
-		[HttpGet,Route("GetConfiguration")]
-		[HttpGet, Route("GetConfigurationV2")]
+		 
+		[HttpGet,Route("GetConfiguration")]		 
 		[RequireHttps]
 		public async Task<IActionResult> GetConfiguration()
 		{
 			try
 			{
-				HotelConfiguration hotelconfiguration = await this.HotelServicesConfigurationService.GetConfiguration();				
+				Framework.Models.HotelConfiguration hotelconfiguration = await this.HotelServicesConfigurationService.GetConfiguration();				
 				return Ok(hotelconfiguration);
 			}
 			catch (Exception)

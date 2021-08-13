@@ -138,7 +138,7 @@ namespace Api.Services.Firebase
 			try
 			{
 				string accessToken = await this.Credential.GetAccessTokenForRequestAsync();
-							
+
 				string resultItem = await this.HttpRequestService.GetAsync(collectionPath, accessToken);
 
 				return JsonConvert.DeserializeObject<T>(resultItem);
@@ -216,6 +216,21 @@ namespace Api.Services.Firebase
 			catch (Exception ex)
 			{
 				this.Logger.LogError(ex, ex.Message);
+				return false;
+			}
+		}
+
+		public async Task<bool> DeleteCollection<T>() where T : IRequestModel
+		{
+			try
+			{
+				string accessToken = await this.Credential.GetAccessTokenForRequestAsync();
+				await this.HttpRequestService.DeleteAsync(Utils.GetFirebaseCollectionPath<T>(), accessToken);
+				return true;
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, $"Unable to delete { typeof(T).Name} Collection");
 				return false;
 			}
 		}

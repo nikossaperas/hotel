@@ -23,6 +23,9 @@ namespace Hotel.Droid.Services
 			{
 				if (!Barrel.Current.IsExpired(key))
 					json = Barrel.Current.Get<string>(key);
+				//Barrel returning null string hotfix
+				if (json == "null")
+					json = string.Empty;
 			}
 			catch (Exception ex)
 			{
@@ -51,7 +54,7 @@ namespace Hotel.Droid.Services
 				IEnumerable<string> keys = GetAllKeys();
 
 				if (keys.Contains(key))
-					Barrel.Current.Empty(key);				
+					Barrel.Current.Empty(key);
 			}
 			catch (Exception ex)
 			{
@@ -59,7 +62,7 @@ namespace Hotel.Droid.Services
 			}
 		}
 
-		private IEnumerable<string> GetAllKeys()
+		public IEnumerable<string> GetAllKeys()
 		{
 			var keys = new List<string>();
 			keys.AddRange(Barrel.Current.GetKeys(MonkeyCache.CacheState.Active));
