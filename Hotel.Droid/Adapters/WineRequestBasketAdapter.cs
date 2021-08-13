@@ -12,8 +12,6 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Xamarin.Essentials;
 using Framework.Common;
-using AndroidX.Core.Content;
-using Android.Graphics;
 
 namespace Hotel.Droid.Adapters
 {
