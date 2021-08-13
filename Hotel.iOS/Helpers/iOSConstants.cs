@@ -26,6 +26,7 @@
         public static string ExpiredReservation = "Services are provided between check in and check out dates.";
         public static string ThreeDSecureinProgress = "3D Secure in progress..";
         public static string MealRequestPaymentSuccess = "The Restaurnat's stuff will prepare your order!";
+        public static string WineRequestPaymentSuccess = "Thank you! Stuff will get your order to your room.";
         public static string ZeroRequestedServices = "No services requested.";
         public static string EnablePushNotifications = "Please Enable notifications for {0} application to be notified for the response of your request.";
 

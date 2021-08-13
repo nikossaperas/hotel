@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Firebase.Database;
 using Foundation;
 using Framework.Common;
 using Framework.Models;
@@ -45,7 +46,6 @@ namespace Hotel.iOS.Factories
 			return newMealRequestModel;
 		}
 
-
 		public static NSMutableDictionary ToMutableDictionary(WineRequest model)
 		{
 			NSMutableDictionary haspMapModel = new NSMutableDictionary();
@@ -73,6 +73,155 @@ namespace Hotel.iOS.Factories
 			return haspMapModel;
 		}
 
+		public static WineRequest FromFirebaseObject(DataSnapshot snapShot)
+		{
+			//Multiple Meal Requests snapshot (parsing the first one only)
+			if (snapShot.Key == "WineRequests")
+			{
+				var childrenDictionary = snapShot.ValueInExportFormat as NSDictionary;
+
+				if (childrenDictionary == null || childrenDictionary.Keys.FirstOrDefault() == null)
+					return null;
+
+				Func<NSDictionary, string, string> GetStringValue = (NSDictionary dictionary, string propoertyName) =>
+				{
+					NSObject keyObject = dictionary.Keys.FirstOrDefault(k => k.ToString() == propoertyName);
+					if (keyObject == null)
+						return null;
+
+					NSObject nsStringObject = null;
+					dictionary.TryGetValue(keyObject, out nsStringObject);
+
+					return nsStringObject?.ToString();
+
+				};
+
+				Func<NSDictionary, string, bool> GetBoolValue = (NSDictionary dictionary, string propoertyName) =>
+				{
+					NSObject keyObject = dictionary.Keys.FirstOrDefault(k => k.ToString() == propoertyName);
+					if (keyObject == null)
+						return false;
+
+					NSObject nsIntObject = null;
+					dictionary.TryGetValue(keyObject, out nsIntObject);
+
+					return nsIntObject == null ? false : ((NSNumber)nsIntObject).BoolValue;
+
+				};
+
+				Func<NSDictionary, string, NSDictionary> GetNSDictionaryValue = (NSDictionary dictionary, string propoertyName) =>
+				{
+					NSObject keyObject = dictionary.Keys.FirstOrDefault(k => k.ToString() == propoertyName);
+					if (keyObject == null)
+						return null;
+
+					NSObject nsObject = null;
+					dictionary.TryGetValue(keyObject, out nsObject);
+
+					return nsObject == null ? null : ((NSDictionary)nsObject);
+
+				};
+
+				var wineRequestModel = new WineRequest();
+
+				childrenDictionary.TryGetValue(childrenDictionary.Keys.First(), out NSObject childObject);
+				if (childObject is NSDictionary childDictionary)
+				{
+					wineRequestModel.Key = childrenDictionary.Keys.First().ToString();
+					wineRequestModel.Id = GetStringValue(childDictionary, "Id");
+					wineRequestModel.InstallationId = GetStringValue(childDictionary, "InstallationId");					
+					wineRequestModel.Payment3DSecureRedirectUrl = GetStringValue(childDictionary, "Payment3DSecureRedirectUrl");
+					wineRequestModel.ReservationCode = GetStringValue(childDictionary, "ReservationCode");
+					wineRequestModel.PaymentMethod = GetStringValue(childDictionary, "PaymentMethod");
+
+					if (int.TryParse(GetStringValue(childDictionary, "Status"), out int status))
+						wineRequestModel.Status = (Enums.WineRequestStatus)status;
+
+					if (int.TryParse(GetStringValue(childDictionary, "RoomNumber"), out int roomNumber))
+						wineRequestModel.RoomNumber = roomNumber;
+
+					if (long.TryParse(GetStringValue(childDictionary, "RequestTime"), out long requestTime))
+						wineRequestModel.RequestTime = requestTime;
+
+					wineRequestModel.Total = GetStringValue(childDictionary, "Total");
+
+					wineRequestModel.Payment3DSecureRedirectUrl = GetStringValue(childDictionary, "Payment3DSecureRedirectUrl");
+					wineRequestModel.UserIdentifier = GetStringValue(childDictionary, "UserIdentifier");
+
+					var basketItemsNSDictionary = GetNSDictionaryValue(childDictionary, "BasketItems");
+
+					var basketItems = new Dictionary<string, WineRequestBasketItem>();
+
+					for (int i = 0; i < basketItemsNSDictionary.Count(); i++)
+					{
+						var nsDictionaryItem = basketItemsNSDictionary.ElementAt(i);
+						basketItems.Add(nsDictionaryItem.Key.ToString(), WineRequestBasketItemModelsFactory.FromFirebaseObject(nsDictionaryItem.Value));
+					}
+
+					wineRequestModel.BasketItems = basketItems;
+				}
+				else
+				{
+					return null;
+				}
+
+				return wineRequestModel;
+			}
+			//Single Wine Request snapshot
+			else
+			{
+				var childrenDictionary = snapShot.ValueInExportFormat as NSDictionary;
+
+				if (childrenDictionary == null)
+					return null;
+
+				var wineRequestModel = new WineRequest();
+
+				wineRequestModel.Key = snapShot.Key;
+				wineRequestModel.Id = childrenDictionary.ContainsKey(new NSString("Id")) ? childrenDictionary["Id"].ToString() : null;
+
+				wineRequestModel.Payment3DSecureRedirectUrl = childrenDictionary.ContainsKey(new NSString("Payment3DSecureRedirectUrl")) ? childrenDictionary["Payment3DSecureRedirectUrl"].ToString() : null;
+				wineRequestModel.InstallationId = childrenDictionary.ContainsKey(new NSString("InstallationId")) ? childrenDictionary["InstallationId"].ToString() : null;
+				wineRequestModel.ReservationCode = childrenDictionary.ContainsKey(new NSString("ReservationCode")) ? childrenDictionary["ReservationCode"].ToString() : null;
+				wineRequestModel.PaymentMethod = childrenDictionary.ContainsKey(new NSString("PaymentMethod")) ? childrenDictionary["PaymentMethod"].ToString() : null;
+
+				if (childrenDictionary.ContainsKey(new NSString("RequestTime")) && long.TryParse(childrenDictionary["RequestTime"]?.ToString(), out long requestTime))
+				{
+					wineRequestModel.RequestTime = requestTime;
+				}
+
+				if (childrenDictionary.ContainsKey(new NSString("RoomNumber")) && int.TryParse(childrenDictionary["RoomNumber"]?.ToString(), out int roomNumber))
+				{
+					wineRequestModel.RoomNumber = roomNumber;
+				}
+
+				if (childrenDictionary.ContainsKey(new NSString("Status")) && int.TryParse(childrenDictionary["Status"]?.ToString(), out int status))
+				{
+					wineRequestModel.Status = (Enums.WineRequestStatus)status;
+				}
+
+				wineRequestModel.Total = childrenDictionary.ContainsKey(new NSString("Total")) ? childrenDictionary["Total"].ToString() : null;
+				wineRequestModel.UserIdentifier = childrenDictionary.ContainsKey(new NSString("UserIdentifier")) ? childrenDictionary["UserIdentifier"].ToString() : null;
+
+
+				var basketItems = new Dictionary<string, WineRequestBasketItem>();
+
+				if (childrenDictionary.ContainsKey(new NSString("BasketItems")))
+				{
+					var basketItemsNSDictionary = (NSDictionary)childrenDictionary["BasketItems"];
+
+					for (int i = 0; i < basketItemsNSDictionary.Count(); i++)
+					{
+						var nsDictionaryItem = basketItemsNSDictionary.ElementAt(i);
+						basketItems.Add(nsDictionaryItem.Key.ToString(), WineRequestBasketItemModelsFactory.FromFirebaseObject(nsDictionaryItem.Value));
+					}
+				}
+
+				wineRequestModel.BasketItems = basketItems;
+
+				return wineRequestModel;
+			}
+		}
 	}
 
 	public static class WineRequestBasketItemModelsFactory
@@ -87,6 +236,45 @@ namespace Hotel.iOS.Factories
 			haspMapModel.Add((NSString)"Quantity", (NSNumber)(int)basketItem.Quantity);
 
 			return haspMapModel;
+		}
+
+		public static WineRequestBasketItem FromFirebaseObject(NSObject nsObject)
+		{
+			var result = new WineRequestBasketItem();
+
+			NSDictionary objectDictionary = (NSDictionary)nsObject;
+
+			Func<NSDictionary, string, string> GetStringValue = (NSDictionary dictionary, string propoertyName) =>
+			{
+				NSObject keyObject = dictionary.Keys.FirstOrDefault(k => k.ToString() == propoertyName);
+				if (keyObject == null)
+					return null;
+
+				NSObject nsStringObject = null;
+				dictionary.TryGetValue(keyObject, out nsStringObject);
+
+				return nsStringObject?.ToString();
+			};
+
+			Func<NSDictionary, string, int> GetIntValue = (NSDictionary dictionary, string propoertyName) =>
+			{
+				NSObject keyObject = dictionary.Keys.FirstOrDefault(k => k.ToString() == propoertyName);
+				if (keyObject == null)
+					return default(int);
+
+				NSObject nsIntObject = null;
+				dictionary.TryGetValue(keyObject, out nsIntObject);
+
+				return nsIntObject == null ? default(int) : (int)((NSNumber)nsIntObject);
+
+			};
+
+			result.Id = GetStringValue(objectDictionary, "Id");
+			result.Title = GetStringValue(objectDictionary, "Title");
+			result.Price = GetStringValue(objectDictionary, "Price");
+			result.Quantity = GetIntValue(objectDictionary, "Quantity");			
+
+			return result;
 		}
 	}
 }

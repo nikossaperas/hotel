@@ -105,7 +105,8 @@ namespace Hotel.iOS
         {
             if (this.ClickButtonRequlator.GetAndSet(nameof(ServicesViewController), preventOtherClicks: true))
                 return;
-                        
+
+            ServicesProvider.WineRequestBasket.ClearBasket();
             GoToViewController(iOSEnums.Controllers.WineRequestViewController);
         }
 
