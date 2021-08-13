@@ -41,10 +41,10 @@ namespace Hotel.Droid.Activities
 		private IDisposable BasketSubscription;
 		private ClickRegulator OrderSubmitClickRegulator;
 		private WineRequest WineRequest;
-		private FirebaseWineRequestsPostTask FirebaseWineRequestTask{get;set; }
+		private FirebaseWineRequestsPostTask FirebaseWineRequestTask { get; set; }
 
 		private DatabaseReference FirebaseStatusDatabaseReference;
-	    private IValueEventListener FirebaseStatusChangeEventListener;
+		private IValueEventListener FirebaseStatusChangeEventListener;
 
 		private Subject<WineRequest> WineRequestSubject;
 		private IObservable<WineRequest> WineRequestObservable;
@@ -122,7 +122,7 @@ namespace Hotel.Droid.Activities
 			}
 			else
 			{
-				this.WineRequestRecycler.SetAdapter(new WineRequestBasketAdapter(ServicesProvider.WineRequestBasket.GetBasketItems().Select(b=>b.Clone()).ToList()));
+				this.WineRequestRecycler.SetAdapter(new WineRequestBasketAdapter(ServicesProvider.WineRequestBasket.GetBasketItems().Select(b => b.Clone()).ToList()));
 				this.WineRequestRecycler.GetAdapter().NotifyDataSetChanged();
 
 				this.OrderTotalTextView.Text = $"Total {Utils.MoneyDecimalToString(ServicesProvider.WineRequestBasket.GetBasketTotal())} €";
@@ -131,7 +131,7 @@ namespace Hotel.Droid.Activities
 
 		private void OrderSubmitButton_Click(object sender, EventArgs e)
 		{
-			if(this.OrderSubmitClickRegulator.GetAndSet(nameof(OrderSubmitButton_Click)))
+			if (this.OrderSubmitClickRegulator.GetAndSet(nameof(OrderSubmitButton_Click)))
 				return;
 
 			SubmitWineOrder();
@@ -147,16 +147,16 @@ namespace Hotel.Droid.Activities
 
 		private void InitFlow()
 		{
-			if(ServicesProvider.WineRequestBasket.IsWineRequestCompleted)
+			if (ServicesProvider.WineRequestBasket.IsWineRequestCompleted)
 				Finish();
 
 			var basketCount = ServicesProvider.WineRequestBasket.GetBasketCount();
 			if (basketCount == 0)
 				Finish();
 
-			this.WineRequestRecycler.SetAdapter(new WineRequestBasketAdapter(ServicesProvider.WineRequestBasket.GetBasketItems().Select(b=>b.Clone()).ToList()));
+			this.WineRequestRecycler.SetAdapter(new WineRequestBasketAdapter(ServicesProvider.WineRequestBasket.GetBasketItems().Select(b => b.Clone()).ToList()));
 			this.WineRequestRecycler.GetAdapter().NotifyDataSetChanged();
-			 
+
 			this.OrderTotalTextView.Text = $"Total {Utils.MoneyDecimalToString(ServicesProvider.WineRequestBasket.GetBasketTotal())} €";
 		}
 
@@ -166,7 +166,7 @@ namespace Hotel.Droid.Activities
 			this.OrderSubmitClickRegulator = null;
 
 			this.SendBarRequestButton.Click -= OrderSubmitButton_Click;
-			
+
 			this.BasketSubscription?.Dispose();
 			this.WineRequestRecycler?.SetLayoutManager(null);
 
@@ -183,8 +183,8 @@ namespace Hotel.Droid.Activities
 		public void DisposeWineRequestSubscriptions()
 		{
 			this.FirebaseWineRequestTask?.Cancel(true);
-			this.FirebaseWineRequestTask = null; 	
-			
+			this.FirebaseWineRequestTask = null;
+
 			this.WineRequestSubject?.Dispose();
 			this.WineRequestSubject = null;
 
@@ -248,11 +248,11 @@ namespace Hotel.Droid.Activities
 			this.FirebaseWineRequestTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
-		public void HandleWineOrderSubmitWithLatestBarProductsMenu(BarProducts latestMenu,string message)
+		public void HandleWineOrderSubmitWithLatestBarProductsMenu(BarProducts latestMenu, string message)
 		{
-			//TODO: Check that Activity is still visible!
-			//Check Firebase client!!
-
+			if (!UIHelper.IsActivityVisible(this))
+				return;
+			
 			if (latestMenu != null && message == null)
 			{
 				ServicesProvider.WineRequestBasket.SetMenuModel(latestMenu);
@@ -379,7 +379,7 @@ namespace Hotel.Droid.Activities
 		private void CancelCurrentWineRequest()
 		{
 			if (string.IsNullOrEmpty(this.WineRequest?.Key))
-			 return;
+				return;
 
 			if (this.WineRequest.Status == Enums.WineRequestStatus.Received)
 			{
@@ -393,7 +393,7 @@ namespace Hotel.Droid.Activities
 			DisposeWineRequestSubscriptions();
 
 			this.WineRequestSubject = new Subject<WineRequest>();
-			
+
 			Func<Exception, IObservable<WineRequest>> timeoutExceptionHandler = (ex) =>
 			{
 				if (ex is TimeoutException)
@@ -631,7 +631,7 @@ namespace Hotel.Droid.Activities
 					Func<Task> SendNotification = async () =>
 					{
 						string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
-						httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);						 
+						httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
 						await httpClient.GetAsync(Urls.GetSendWineRequestNotificationToPartnerUrl(this.key));
 					};
 
