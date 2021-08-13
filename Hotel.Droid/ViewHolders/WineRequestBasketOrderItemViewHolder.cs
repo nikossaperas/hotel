@@ -11,7 +11,7 @@ namespace Hotel.Droid.ViewHolders
 {
 	public class WineRequestBasketOrderItemViewHolder : RecyclerView.ViewHolder
 	{
-		public ConstraintLayout ConstraintItemWrapper { get; private set; }
+		public LinearLayout ConstraintItemWrapper { get; private set; }
 		public ImageButton RemoveItemButton { get; set; }
 		public AppCompatImageView ItemImageView { get; set; }
 		public TextView QuantityTextView { get; set; }
@@ -20,7 +20,7 @@ namespace Hotel.Droid.ViewHolders
 
 		public WineRequestBasketOrderItemViewHolder(View itemView) : base(itemView)
 		{
-			this.ConstraintItemWrapper = itemView.FindViewById<ConstraintLayout>(Resource.Id.holder_wine_request_order_item_constraint);
+			this.ConstraintItemWrapper = itemView.FindViewById<LinearLayout>(Resource.Id.holder_wine_request_order_item_linear_layout);
 			this.ItemImageView = itemView.FindViewById<AppCompatImageView>(Resource.Id.holder_wine_request_order_item_imageview);
 			this.QuantityTextView = itemView.FindViewById<TextView>(Resource.Id.holder_wine_request_order_item_quantity_textview);
 			this.TitleTextView = itemView.FindViewById<TextView>(Resource.Id.holder_wine_request_order_item_title_textview);
