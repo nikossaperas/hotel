@@ -180,6 +180,7 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewRequestedOn.Text = "Requested on: " + DroidUtils.GetDateFromUnixTimeMilliseconds(wineRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");						
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
 						itemHolder.TextViewTotal.Text = string.Empty;
+						itemHolder.TextViewData.Text = string.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.cocktailrequest);
 						itemHolder.ButtonInProgress.Visibility = ViewStates.Gone;
 						break;
@@ -191,6 +192,7 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewRequestedOn.Text = "Requested on: " + DroidUtils.GetDateFromUnixTimeMilliseconds(breakfastInBedRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
 						itemHolder.TextViewTotal.Text = string.Empty;
+						itemHolder.TextViewData.Text = string.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.breakfastinbedrequest);
 						itemHolder.ButtonInProgress.Visibility = ViewStates.Gone;
 						break;

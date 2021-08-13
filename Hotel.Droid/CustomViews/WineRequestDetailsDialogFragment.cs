@@ -14,8 +14,7 @@ namespace Hotel.Droid.CustomViews
 	public class WineRequestDetailsDialogFragment : DialogFragment
 	{
 		private WineRequest WineRequest;
-		private RecyclerView orderItemsRecycler;
-		private TextView WineRequestNotes;
+		private RecyclerView orderItemsRecycler;		 
 
 		public WineRequestDetailsDialogFragment(WineRequest model)
 		{
@@ -32,17 +31,15 @@ namespace Hotel.Droid.CustomViews
 		private void Init()
 		{
 			this.orderItemsRecycler = this.View.FindViewById<RecyclerView>(Resource.Id.alert_dialog_wine_request_basket_recyclerView);
-			this.WineRequestNotes = this.View.FindViewById<TextView>(Resource.Id.alert_dialog_wine_request_basket_notes_text_view);
+			 
 
-			if (this.orderItemsRecycler == null || this.WineRequestNotes == null)
+			if (this.orderItemsRecycler == null)
 				return;
 
 			this.orderItemsRecycler.SetLayoutManager(new LinearLayoutManager(this.Context, LinearLayoutManager.Vertical, false));
 			this.orderItemsRecycler.NestedScrollingEnabled = false;
 			this.orderItemsRecycler.SetAdapter(new WineRequestBasketAdapter(this.WineRequest.BasketItems.Values.Select(item => { return WineRequestModelsFactory.WineRequestBasketItemToBarBasketProduct(item); }).ToList(), viewMode: true));
-			this.orderItemsRecycler.GetAdapter().NotifyDataSetChanged();
-
-			this.WineRequestNotes.Text = string.Empty;
+			this.orderItemsRecycler.GetAdapter().NotifyDataSetChanged(); 
 		}
 
 		public void DisposeSubscriptions()
