@@ -21,26 +21,30 @@ namespace Hotel.iOS.Factories
 			return newWineRequestModel;
 		}
 
-		public static WineRequest NewWineRequest(string appcenterInstallationId, List<BarBasketProduct> basketItems, string total)
+		public static WineRequest NewWineRequest(string appcenterInstallationId, string reservationCode, string userIdentifier, string roomNumber, List<BarBasketProduct> basketItems, string total)
 		{
-			WineRequest newMealRequestModel = new WineRequest
+			var newMealRequestModel = new WineRequest
 			{
 				Id = Guid.NewGuid().ToString(),
 				InstallationId = appcenterInstallationId,
-				RequestTime = iOSUtils.GetCurrentUnixTimeInMilliseconds(),
+				ReservationCode = reservationCode,
+				RequestTime = iOSUtils.GetCurrentUnixTimeInMilliseconds(),				 
+				UserIdentifier = userIdentifier,				 
+				Payment3DSecureRedirectUrl = string.Empty,
 				BasketItems = basketItems.Select((val, index) => new { Index = index, Value = val }).ToDictionary(x => "BasketItem_" + x.Index, item => new WineRequestBasketItem
 				{
 					Id = item.Value.Id,
 					Title = item.Value.Title,
 					Quantity = item.Value.Quantity,
-					Price = item.Value.Price
+					Price = item.Value.Price,					 
 				}),
 				Total = total,
-				Payment3DSecureRedirectUrl = string.Empty,
 				PaymentMethod = string.Empty,
+				RoomNumber = int.Parse(roomNumber)
 			};
 			return newMealRequestModel;
 		}
+
 
 		public static NSMutableDictionary ToMutableDictionary(WineRequest model)
 		{

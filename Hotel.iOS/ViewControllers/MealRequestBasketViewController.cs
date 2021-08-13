@@ -170,7 +170,7 @@ namespace Hotel.iOS
 
                 if (ServicesProvider.FirebaseClient.User == null)
                 {
-                    await Task.Run(() => { ServicesProvider.FirebaseClient.Authorize(); });
+                    await Task.Run(async () => {await ServicesProvider.FirebaseClient.Authorize();});
 
                     if (!UIHelpers.IsViewControllerVisible(this))
                        return;
