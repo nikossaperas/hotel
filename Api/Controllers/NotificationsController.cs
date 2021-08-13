@@ -70,6 +70,27 @@ namespace Api.Controllers
 			}
 		}
 
+		[Route("SendWineRequestNotificationToPartners/{key}")]
+		[HttpGet]
+		[RequireHttps]
+		[Authorize(Enums.Role.MobileClient)]
+		public async Task<IActionResult> SendWineRequestNotificationToPartners(string key)
+		{
+			try
+			{
+				await this.PartnerService.SendServiceRequestNotification<WineRequest>(key);
+				return Ok();
+			}
+			catch (UnauthorizedAccessException)
+			{
+				return StatusCode(StatusCodes.Status401Unauthorized);
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+
 		[Route("SendBasicServiceRequestToPartners/{serviceType}/{key}")]
 		[HttpGet]
 		[RequireHttps]

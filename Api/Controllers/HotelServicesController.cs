@@ -64,6 +64,26 @@ namespace Api.Controllers
 			}
 		}
 
+		[Route("UpdateStatus/WineRequest/{requestKey}/{newStatus}/{partnerInstallationId}")]
+		[HttpGet]
+		[RequireHttps]
+		[Authorize(Enums.Role.MobileClient)]
+		public async Task<IActionResult> UpdateWineRequestStatus(string requestKey, int newStatus, string partnerInstallationId)
+		{
+			try
+			{
+				bool result = await this.HotelServices.UpdateServiceRequestStatus(nameof(WineRequest), requestKey, newStatus, partnerInstallationId, Request.Headers["FirebaseUserToken"]);
+				return result ? (IActionResult)Ok() : Problem();
+			}
+			catch (UnauthorizedAccessException)
+			{
+				return StatusCode(StatusCodes.Status401Unauthorized);
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
 
 		[Route("UpdateStatus/BreakfastRequest/{requestKey}/{newStatus}/{partnerInstallationId}")]
 		[HttpGet]
@@ -179,6 +199,26 @@ namespace Api.Controllers
 		{
 			this.Logger.LogInformation(error.Message);
 			return Ok();
+		}
+
+		[HttpGet]
+		[Route("DeleteCollection")]
+		[RequireHttps]
+		[Authorize(Enums.Role.Administrator)]
+		public async Task<IActionResult> DeleteCollection()
+		{
+			try
+			{
+				var result = await this.HotelServices.DeleteCollection<WineRequest>();
+				if (result)
+					return Ok();
+				else
+					return Problem();
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
 		}
 	}
 }

@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System;
 using Microsoft.Extensions.Logging;
-using System.Threading.Tasks;
 
 namespace Api.Controllers
 {
@@ -20,7 +19,7 @@ namespace Api.Controllers
 
 		[Route("GetHotelShopProducts")]
 		[HttpGet]
-		public IActionResult Get()
+		public IActionResult GetHotelShopProducts()
 		{
 			try
 			{

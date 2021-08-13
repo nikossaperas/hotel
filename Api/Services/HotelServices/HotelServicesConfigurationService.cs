@@ -27,7 +27,7 @@ namespace Api.Services.HotelServices
 		private IStringLocalizer<HotelController> Localizer { get; set; }
 		private IWebHostEnvironment WebHostEnvironment { get; set; }
 
-		public HotelServicesConfigurationService(IStringLocalizer<HotelController> localizer,IWebHostEnvironment webHostEnvironment,IOptionsSnapshot<ApiConfiguration> apiConfiguration, ISunbedService sunbedService, IInMemoryCache<HotelConfiguration> hotelConfigurationCache, ILogger<HotelServicesConfigurationService> logger)
+		public HotelServicesConfigurationService(IStringLocalizer<HotelController> localizer, IWebHostEnvironment webHostEnvironment, IOptionsSnapshot<ApiConfiguration> apiConfiguration, ISunbedService sunbedService, IInMemoryCache<Framework.Models.HotelConfiguration> hotelConfigurationCache, ILogger<HotelServicesConfigurationService> logger)
 		{
 			this.ApiConfiguration = apiConfiguration.Value;
 			this.SunbedService = sunbedService;
@@ -71,7 +71,7 @@ namespace Api.Services.HotelServices
 				Enums.RoomServices.ACOnDemand.ToString(),
 				Enums.RoomServices.DoNotDisturb.ToString(),
 				Enums.RoomServices.Meal.ToString(),
-				Enums.RoomServices.WineConctailRequest.ToString(),
+				Enums.RoomServices.Wine.ToString(),
 				Enums.HotelServices.Baggage.ToString(),
 				Enums.HotelServices.EarlyCheckIn.ToString(),
 				Enums.HotelServices.HotelShop.ToString(),
@@ -106,7 +106,7 @@ namespace Api.Services.HotelServices
 			AnthosHouse.Neighborhood = Localizer["Anthos_House_Neighborhood"];
 			AnthosHouse.SleepigArrangments = Newtonsoft.Json.JsonConvert.DeserializeObject<Ammentities>(Localizer["Anthos_House_Sleeping_Arrangements_Json"]);
 			AnthosHouse.TheSpace = Localizer["Anthos_House_The_Space"];
-			AnthosHouse.Images = allImages.Where(i => i.Contains("Anthos")).OrderBy(i =>int.Parse(i.Split(new char[] { '_' }, StringSplitOptions.RemoveEmptyEntries).Last())).ToList();
+			AnthosHouse.Images = allImages.Where(i => i.Contains("Anthos")).OrderBy(i => int.Parse(i.Split(new char[] { '_' }, StringSplitOptions.RemoveEmptyEntries).Last())).ToList();
 
 			//Helios
 			var HeliosHouse = new House();
@@ -133,7 +133,7 @@ namespace Api.Services.HotelServices
 			FaethonHouse.SleepigArrangments = Newtonsoft.Json.JsonConvert.DeserializeObject<Ammentities>(Localizer["Faethon_House_Sleeping_Arrangements_Json"]);
 			FaethonHouse.TheSpace = Localizer["Faethon_House_The_Space"];
 			FaethonHouse.Images = allImages.Where(i => i.Contains("Faethon")).OrderBy(i => int.Parse(i.Split(new char[] { '_' }, StringSplitOptions.RemoveEmptyEntries).Last())).ToList();
-			
+
 			houses.Add(AnthosHouse);
 			houses.Add(HeliosHouse);
 			houses.Add(FaethonHouse);
@@ -143,12 +143,17 @@ namespace Api.Services.HotelServices
 
 		private HotelShopConfiguration GetHotelShopConfiguration()
 		{
-			return new HotelShopConfiguration{  HotelShopEnabled = false  };
+			return new HotelShopConfiguration { HotelShopEnabled = false };
 		}
 
-		public async Task<HotelConfiguration> GetConfiguration()
+		private HotelBarConfiguration GetHotelBarConfiguration()
 		{
-			HotelConfiguration hotelConfiguration = this.HotelConfigurationCache.Get();
+			return new HotelBarConfiguration { BarOpeningHour = 21, BarOpeningMinutes = 00, BarClosingHour = 01, BarClosingMinutes = 00 };
+		}
+
+		public async Task<Framework.Models.HotelConfiguration> GetConfiguration()
+		{
+			Framework.Models.HotelConfiguration hotelConfiguration = this.HotelConfigurationCache.Get();
 
 			if (hotelConfiguration != null)
 				return hotelConfiguration;
@@ -157,14 +162,16 @@ namespace Api.Services.HotelServices
 			var roomtypesConfiguration = GetRoomTypesConfiguration();
 			var sundebServicesConfgiuration = await this.SunbedService.GetSunbedsConfiguration();
 			var hotelShopConfiguration = GetHotelShopConfiguration();
+			var hotelBarConfiguration = GetHotelBarConfiguration();
 
-			HotelConfiguration hotelconfiguration =
-				new HotelConfiguration
+			Framework.Models.HotelConfiguration hotelconfiguration =
+				new Framework.Models.HotelConfiguration
 				{
 					RoomTypesConfiguration = roomtypesConfiguration,
 					ServicesConfiguration = servicesConfiguration,
 					SunbedsConfiguration = sundebServicesConfgiuration,
-					HotelShopConfiguration = hotelShopConfiguration
+					HotelShopConfiguration = hotelShopConfiguration,
+					HotelBarConfiguration = hotelBarConfiguration
 				};
 
 			this.HotelConfigurationCache.Set(hotelConfiguration);

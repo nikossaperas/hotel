@@ -24,9 +24,19 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/HotelServicesConfiguration/GetConfiguration";
 		}
 
+		public static string GetHotelConfigurationUrl()
+		{
+			return $"https://{Constants.ApplicationDomain}/HotelConfiguration/GetConfiguration";
+		}
+
 		public static string GetMealRequestStatusUpdateUrl(string updateItemKey, string newStatus, string partnerInstallationId = null)
 		{
 			return $"https://{Constants.ApplicationDomain}/UpdateStatus/MealRequest/{updateItemKey}/{newStatus}/{partnerInstallationId ?? "NaN"}";
+		}
+
+		public static string GetWineRequestStatusUpdateUrl(string updateItemKey, string newStatus, string partnerInstallationId = null)
+		{
+			return $"https://{Constants.ApplicationDomain}/UpdateStatus/WineRequest/{updateItemKey}/{newStatus}/{partnerInstallationId ?? "NaN"}";
 		}
 
 		public static string GetBreakfastRequestStatusUpdateUrl(string updateItemKey, string newStatus, string partnerInstallationId = null)
@@ -47,6 +57,11 @@ namespace Framework.Helpers
 		public static string GetSendMealRequestNotificationToPartnerUrl(string key)
 		{
 			return $"https://{Constants.ApplicationDomain}/Notifications/SendMealRequestNotificationToPartners/{key}";
+		}
+
+		public static string GetSendWineRequestNotificationToPartnerUrl(string key)
+		{
+			return $"https://{Constants.ApplicationDomain}/Notifications/SendWineRequestNotificationToPartners/{key}";
 		}
 
 		public static string GetLiteralsUrl()
@@ -114,6 +129,11 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/GetHotelShopProducts";
 		}
 
+		public static string GetBarProductsUrl()
+		{
+			return $"https://{Constants.ApplicationDomain}/GetBarProducts";
+		}
+
 		public static string GetPostMealMenuUrl()
 		{
 			return $"https://{Constants.ApplicationDomain}/PostMealMenu";
@@ -122,6 +142,11 @@ namespace Framework.Helpers
 		public static string GetPostBreakfastMenuUrl()
 		{
 			return $"https://{Constants.ApplicationDomain}/PostBreakfastMenu";
+		}
+
+		public static string GetPostWineMenuUrl()
+		{
+			return $"https://{Constants.ApplicationDomain}/PostWineMenu";
 		}
 
 		public static string GetPostBreakfastMenuItemUrl()
@@ -172,6 +197,11 @@ namespace Framework.Helpers
 		public static string GetHotelShopProductImageUrl(string imageName, int width, int height)
 		{
 			return $"https://{Constants.ApplicationDomain}/HotelShopProductImages/{imageName}/{width}/{height}";
+		}
+
+		public static string GetBarProductImageUrl(string imageName, int width, int height)
+		{
+			return $"https://{Constants.ApplicationDomain}/BarProductImages/{imageName}/{width}/{height}";
 		}
 
 		public static string GetMealImageUrl(string imageName, int width, int height)

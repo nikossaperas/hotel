@@ -1,0 +1,11 @@
+﻿using Framework.Models;
+using System.Threading.Tasks;
+
+namespace Api.Interfaces
+{
+	public interface IBarService
+	{
+	   public BarProducts	GetBarProducts();
+	   public Task Start();
+	}
+}

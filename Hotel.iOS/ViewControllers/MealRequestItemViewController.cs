@@ -8,245 +8,271 @@ using Framework.Models;
 using Microsoft.AppCenter.Analytics;
 using Framework.Helpers;
 using Hotel.iOS.Services;
+using System.Threading.Tasks;
 
 namespace Hotel.iOS
 {
-    public partial class MealRequestItemViewController : AbstractViewController
-    {
-        public MealMenuItemFlatModel MealMenuItemModel { get; set; }    
-        private NotesViewController NotesViewController;
-        private ClickRegulator AddToBasketButtonRequlator { get; set; }
-        private int Quantity;         
+	public partial class MealRequestItemViewController : AbstractViewController
+	{
+		public MealMenuItemFlatModel MealMenuItemModel { get; set; }
+		private NotesViewController NotesViewController;
+		private ClickRegulator AddToBasketButtonRequlator { get; set; }
+		private int Quantity;
 
-        public MealRequestItemViewController(IntPtr handle) : base(handle)
-        {
+		public MealRequestItemViewController(IntPtr handle) : base(handle)
+		{
 
-        }
+		}
 
-        public override void ViewDidLoad()
-        {
-            base.ViewDidLoad();
-            Initialize();
-        }
+		public override void ViewDidLoad()
+		{
+			base.ViewDidLoad();
+			Initialize();
+		}
 
-        public override void ViewWillAppear(bool animated)
-        {
-            base.ViewWillAppear(animated);
+		public override void ViewWillAppear(bool animated)
+		{
+			base.ViewWillAppear(animated);
 
-            this.NavigationController.NavigationBar.Hidden = false;
+			this.NavigationController.NavigationBar.Hidden = false;
 
-            this.MealMenuItemAddToBasketUIButton.Enabled = this.MealMenuItemModel.IsAvailable;
-            this.RemoveQuantityUIButton.Enabled = this.MealMenuItemModel.IsAvailable;
-            this.AddQuantityUIButton.Enabled = this.MealMenuItemModel.IsAvailable;
+			this.MealMenuItemAddToBasketUIButton.Enabled = this.MealMenuItemModel.IsAvailable;
+			this.RemoveQuantityUIButton.Enabled = this.MealMenuItemModel.IsAvailable;
+			this.AddQuantityUIButton.Enabled = this.MealMenuItemModel.IsAvailable;
 
-            this.MealMenuItemAddToBasketUIButton.BackgroundColor = !this.MealMenuItemModel.IsAvailable
-                ? new UIColor(UIHelpers.GetCGColorFromRGB(190f, 204f, 219f))
-                : new UIColor(UIHelpers.GetCGColorFromRGB(27f, 49f, 71f));
+			this.MealMenuItemAddToBasketUIButton.BackgroundColor = !this.MealMenuItemModel.IsAvailable
+				? new UIColor(UIHelpers.GetCGColorFromRGB(190f, 204f, 219f))
+				: new UIColor(UIHelpers.GetCGColorFromRGB(27f, 49f, 71f));
 
-            BindSubscriptions();
-        }
+			BindSubscriptions();
+		}
 
-        private void Initialize()
-        {
-            this.Title = MealMenuItemModel.Title;
+		private void Initialize()
+		{
+			this.Title = MealMenuItemModel.Title;
 
-            this.Quantity = 1;
+			this.Quantity = 1;
 
-            ImageService.Instance.LoadUrl(UIHelpers.GetMealImageUrl(MealMenuItemModel.Image))   
-                .LoadingPlaceholder("Loading", FFImageLoading.Work.ImageSource.ApplicationBundle)
-                .Retry(Constants.ImageRetryAttempts)
-                .DownSampleInDip(width: (int)Math.Ceiling(UIHelpers.GetStandardImageWidth()))
-                .FadeAnimation(true)
-                .Into(this.MenuItemUIImageView);
+			ImageService.Instance.LoadUrl(UIHelpers.GetMealImageUrl(MealMenuItemModel.Image))
+				.LoadingPlaceholder("Loading", FFImageLoading.Work.ImageSource.ApplicationBundle)
+				.Retry(Constants.ImageRetryAttempts)
+				.DownSampleInDip(width: (int)Math.Ceiling(UIHelpers.GetStandardImageWidth()))
+				.FadeAnimation(true)
+				.Into(this.MenuItemUIImageView);
 
-            this.MenuItemTitleUILabel.Text = MealMenuItemModel.Title;
-            this.MenuItemDescriptionUILabel.AdjustsFontForContentSizeCategory = true;
-            this.MenuItemDescriptionUILabel.Text = MealMenuItemModel.LongDescription;
-            this.MenuItemSubtotalUILabel.Text = $"1 x {UIHelpers.GetDecimalStringFormatted(MealMenuItemModel.Price)} €";
-            this.MenuItemTotalUILabel.Text = $"Total: {UIHelpers.GetDecimalStringFormatted(MealMenuItemModel.Price)} €";                     
-        }
+			this.MenuItemTitleUILabel.Text = MealMenuItemModel.Title;
+			this.MenuItemDescriptionUILabel.AdjustsFontForContentSizeCategory = true;
+			this.MenuItemDescriptionUILabel.Text = MealMenuItemModel.LongDescription;
+			this.MenuItemSubtotalUILabel.Text = $"1 x {UIHelpers.GetDecimalStringFormatted(MealMenuItemModel.Price)} €";
+			this.MenuItemTotalUILabel.Text = $"Total: {UIHelpers.GetDecimalStringFormatted(MealMenuItemModel.Price)} €";
+		}
 
-        public override void ViewWillDisappear(bool animated)
-        {
-            base.ViewWillDisappear(animated);
-            DisposeSubscriptions();
+		public override void ViewWillDisappear(bool animated)
+		{
+			base.ViewWillDisappear(animated);
+			DisposeSubscriptions();
 
-            if (this.IsMovingFromParentViewController)
-                this.View.DisposeEx();
-        }
+			if (this.IsMovingFromParentViewController)
+				this.View.DisposeEx();
+		}
 
-        public override void BindSubscriptions()
-        {
-            this.AddToBasketButtonRequlator = new ClickRegulator();
-            this.RemoveQuantityUIButton.TouchUpInside += RemoveQuantityUIButton_TouchUpInside;
-            this.AddQuantityUIButton.TouchUpInside += AddQuantityUIButton_TouchUpInside;
-            this.MealMenuItemAddToBasketUIButton.TouchUpInside += MealMenuItemAddToBasketUIButton_TouchUpInside;
-            this.MealMenuItemNotesUITextFiled.ShouldBeginEditing += NotesTextFieldBeginEditing;        
+		public override void BindSubscriptions()
+		{
+			this.AddToBasketButtonRequlator = new ClickRegulator();
+			this.RemoveQuantityUIButton.TouchUpInside += RemoveQuantityUIButton_TouchUpInside;
+			this.AddQuantityUIButton.TouchUpInside += AddQuantityUIButton_TouchUpInside;
+			this.MealMenuItemAddToBasketUIButton.TouchUpInside += MealMenuItemAddToBasketUIButton_TouchUpInside;
+			this.MealMenuItemNotesUITextFiled.ShouldBeginEditing += NotesTextFieldBeginEditing;
 
-            base.BindSubscriptions();
-        }
+			base.BindSubscriptions();
+		}
 
-        private void RemoveQuantityUIButton_TouchUpInside(object sender, EventArgs e)
-        {
-            RemoveQuantity();
-        }
+		private void RemoveQuantityUIButton_TouchUpInside(object sender, EventArgs e)
+		{
+			RemoveQuantity();
+		}
 
-        private void AddQuantityUIButton_TouchUpInside(object sender, EventArgs e)
-        {
-            AddQuantity();
-        }
+		private void AddQuantityUIButton_TouchUpInside(object sender, EventArgs e)
+		{
+			AddQuantity();
+		}
 
-        private void MealMenuItemAddToBasketUIButton_TouchUpInside(object sender, EventArgs e)
-        {
-            if (this.AddToBasketButtonRequlator.GetAndSet(nameof(MealMenuItemAddToBasketUIButton_TouchUpInside)))
-                return;
+		private async void MealMenuItemAddToBasketUIButton_TouchUpInside(object sender, EventArgs e)
+		{
+			if (this.AddToBasketButtonRequlator.GetAndSet(nameof(MealMenuItemAddToBasketUIButton_TouchUpInside)))
+				return;
 
-            AddToBasket();
-            DismissViewController();
-        }
+			if (!await ServicesProvider.Account.ValidReservation())
+			{
+				ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseVerifyYourReservationFirst);
+			}
+			else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
+			{
+				ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.ExpiredReservation);
+			}
+			else
+			{
+				if (ServicesProvider.FirebaseClient.User == null)
+				{
+					await Task.Run(async () => { await ServicesProvider.FirebaseClient.Authorize(); });
 
-        private bool NotesTextFieldBeginEditing(object obj)
-        {
-            this.NotesViewController = NotesViewController.Create();
-            this.NotesViewController.SetListener(new ItemNotesOKClickListener(this),new ItemNotesDismissedListener(this));
-            this.NotesViewController.Show(this.MealMenuItemNotesUITextFiled.Text);
+					if (!UIHelpers.IsViewControllerVisible(this))
+						return;
 
-            return false;
-        }
+					if (ServicesProvider.FirebaseClient.User == null)
+					{
+						ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
+						return;
+					}					 
+				}
 
-        public override void DisposeSubscriptions()
-        {
-            this.AddQuantityUIButton.TouchUpInside -= AddQuantityUIButton_TouchUpInside;
-            this.MealMenuItemAddToBasketUIButton.TouchUpInside -= MealMenuItemAddToBasketUIButton_TouchUpInside;
-            this.MealMenuItemNotesUITextFiled.ShouldBeginEditing -= NotesTextFieldBeginEditing;
-            this.RemoveQuantityUIButton.TouchUpInside -= RemoveQuantityUIButton_TouchUpInside;
+				AddToBasket();
+				DismissViewController();
+			}
+		}
 
-            this.AddToBasketButtonRequlator?.Dispose();
-            this.AddToBasketButtonRequlator = null;
+		private bool NotesTextFieldBeginEditing(object obj)
+		{
+			this.NotesViewController = NotesViewController.Create();
+			this.NotesViewController.SetListener(new ItemNotesOKClickListener(this), new ItemNotesDismissedListener(this));
+			this.NotesViewController.Show(this.MealMenuItemNotesUITextFiled.Text);
 
-            if (this.NotesViewController != null)
-                this.NotesViewController.DismissViewController(false, null);                
+			return false;
+		}
 
-            this.NotesViewController = null;
+		public override void DisposeSubscriptions()
+		{
+			this.AddQuantityUIButton.TouchUpInside -= AddQuantityUIButton_TouchUpInside;
+			this.MealMenuItemAddToBasketUIButton.TouchUpInside -= MealMenuItemAddToBasketUIButton_TouchUpInside;
+			this.MealMenuItemNotesUITextFiled.ShouldBeginEditing -= NotesTextFieldBeginEditing;
+			this.RemoveQuantityUIButton.TouchUpInside -= RemoveQuantityUIButton_TouchUpInside;
 
-            base.DisposeSubscriptions();
-        }
+			this.AddToBasketButtonRequlator?.Dispose();
+			this.AddToBasketButtonRequlator = null;
 
-        public override void Activated()
-        {
-            BindSubscriptions();
+			if (this.NotesViewController != null)
+				this.NotesViewController.DismissViewController(false, null);
 
-            this.NotesViewController?.Activated();
+			this.NotesViewController = null;
 
-            base.Activated();
-        }
+			base.DisposeSubscriptions();
+		}
 
-        public override void DeActivated()
-        {
-            DisposeSubscriptions();
+		public override void Activated()
+		{
+			BindSubscriptions();
 
-            this.NotesViewController?.DeActivated();
+			this.NotesViewController?.Activated();
 
-            base.DeActivated();
-        }
+			base.Activated();
+		}
 
-        private void RemoveQuantity()
-        {
-            this.Quantity--;
+		public override void DeActivated()
+		{
+			DisposeSubscriptions();
 
-            if (this.Quantity <= 1)
-            {
-                DismissViewController();
-            }
-            else
-            {
-                this.MealMenuItemModel.Quantity = this.Quantity;
-                EvaluateTotals();
-            }
-        }
+			this.NotesViewController?.DeActivated();
 
-        private void AddQuantity()
-        {
-            if (this.Quantity >= 20)
-                return;
+			base.DeActivated();
+		}
 
-            this.Quantity++;
-            this.MealMenuItemModel.Quantity = this.Quantity;
-            EvaluateTotals();
-        }
+		private void RemoveQuantity()
+		{
+			this.Quantity--;
 
-        private void AddToBasket()
-        {
-            var notes = this.MealMenuItemNotesUITextFiled.Text.Replace("#", "");
+			if (this.Quantity <= 1)
+			{
+				DismissViewController();
+			}
+			else
+			{
+				this.MealMenuItemModel.Quantity = this.Quantity;
+				EvaluateTotals();
+			}
+		}
 
-            this.MealMenuItemModel.Notes = string.IsNullOrEmpty(notes) ? string.Empty : $"{this.Quantity}-{notes}";
-            this.MealMenuItemModel.Quantity = this.Quantity;
-            ServicesProvider.MealRequestBasket.AddItemToBasket(this.MealMenuItemModel.GetCopy());
-        }
+		private void AddQuantity()
+		{
+			if (this.Quantity >= 20)
+				return;
 
-        private void EvaluateTotals()
-        {
-            this.MenuItemSubtotalUILabel.Text = $"{this.Quantity} x {UIHelpers.GetDecimalStringFormatted(this.MealMenuItemModel.Price)} €";
-            this.MenuItemTotalUILabel.Text = $"Total: {UIHelpers.GetDecimalStringFormatted((this.Quantity * decimal.Parse(this.MealMenuItemModel.Price)).ToString())} €";
-        }
+			this.Quantity++;
+			this.MealMenuItemModel.Quantity = this.Quantity;
+			EvaluateTotals();
+		}
 
-        private void DismissViewController()
-        {
-            (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
-        }
+		private void AddToBasket()
+		{
+			var notes = this.MealMenuItemNotesUITextFiled.Text.Replace("#", "");
 
-        private void SetItemNotesText(string text)
-        {
-            this.MealMenuItemNotesUITextFiled.Text = text;
-        }
+			this.MealMenuItemModel.Notes = string.IsNullOrEmpty(notes) ? string.Empty : $"{this.Quantity}-{notes}";
+			this.MealMenuItemModel.Quantity = this.Quantity;
+			ServicesProvider.MealRequestBasket.AddItemToBasket(this.MealMenuItemModel.GetCopy());
+		}
 
-        private void ItemNotesControllerDismissed()
-        {
-            this.NotesViewController = null;
-        }
+		private void EvaluateTotals()
+		{
+			this.MenuItemSubtotalUILabel.Text = $"{this.Quantity} x {UIHelpers.GetDecimalStringFormatted(this.MealMenuItemModel.Price)} €";
+			this.MenuItemTotalUILabel.Text = $"Total: {UIHelpers.GetDecimalStringFormatted((this.Quantity * decimal.Parse(this.MealMenuItemModel.Price)).ToString())} €";
+		}
 
-        private class ItemNotesOKClickListener :IOnClickListener
-        {
-            private WeakReference<MealRequestItemViewController> WeakMealRequestItemViewController;
+		private void DismissViewController()
+		{
+			(UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
+		}
 
-            public ItemNotesOKClickListener(MealRequestItemViewController mealRequestItemViewController)
-            {
-                this.WeakMealRequestItemViewController = new WeakReference<MealRequestItemViewController>(mealRequestItemViewController);
-            }
+		private void SetItemNotesText(string text)
+		{
+			this.MealMenuItemNotesUITextFiled.Text = text;
+		}
 
-            public void OnClick(object input)
-            {
-                this.WeakMealRequestItemViewController.TryGetTarget(out MealRequestItemViewController mealRequestItemViewController);
-                if (mealRequestItemViewController != null && input!=null)
-                {
-                    mealRequestItemViewController?.SetItemNotesText(input.ToString());
-                }
-            }
-        }
+		private void ItemNotesControllerDismissed()
+		{
+			this.NotesViewController = null;
+		}
 
-        private class ItemNotesDismissedListener:IOnDismissedListener
-        {
-            private WeakReference<MealRequestItemViewController> WeakMealRequestItemViewController;
+		private class ItemNotesOKClickListener : IOnClickListener
+		{
+			private WeakReference<MealRequestItemViewController> WeakMealRequestItemViewController;
 
-            public ItemNotesDismissedListener(MealRequestItemViewController mealRequestItemViewController)
-            {
-                this.WeakMealRequestItemViewController = new WeakReference<MealRequestItemViewController>(mealRequestItemViewController);
-            }
+			public ItemNotesOKClickListener(MealRequestItemViewController mealRequestItemViewController)
+			{
+				this.WeakMealRequestItemViewController = new WeakReference<MealRequestItemViewController>(mealRequestItemViewController);
+			}
 
-            public void OnDismissed()
-            {
-                this.WeakMealRequestItemViewController.TryGetTarget(out MealRequestItemViewController mealRequestItemViewController);
-                if (mealRequestItemViewController != null)
-                {
-                    mealRequestItemViewController?.ItemNotesControllerDismissed();
-                }
-            }
-        }
+			public void OnClick(object input)
+			{
+				this.WeakMealRequestItemViewController.TryGetTarget(out MealRequestItemViewController mealRequestItemViewController);
+				if (mealRequestItemViewController != null && input != null)
+				{
+					mealRequestItemViewController?.SetItemNotesText(input.ToString());
+				}
+			}
+		}
 
-        protected override void Dispose(bool disposing)
-        {
-            //Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(MealRequestItemViewController));
-            base.Dispose(disposing);
-        }
-    }
+		private class ItemNotesDismissedListener : IOnDismissedListener
+		{
+			private WeakReference<MealRequestItemViewController> WeakMealRequestItemViewController;
+
+			public ItemNotesDismissedListener(MealRequestItemViewController mealRequestItemViewController)
+			{
+				this.WeakMealRequestItemViewController = new WeakReference<MealRequestItemViewController>(mealRequestItemViewController);
+			}
+
+			public void OnDismissed()
+			{
+				this.WeakMealRequestItemViewController.TryGetTarget(out MealRequestItemViewController mealRequestItemViewController);
+				if (mealRequestItemViewController != null)
+				{
+					mealRequestItemViewController?.ItemNotesControllerDismissed();
+				}
+			}
+		}
+
+		protected override void Dispose(bool disposing)
+		{
+			//Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(MealRequestItemViewController));
+			base.Dispose(disposing);
+		}
+	}
 }

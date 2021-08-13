@@ -776,11 +776,11 @@ namespace Hotel.Droid.Activities
 					{
 						await ServicesProvider.FirebaseClient.Authorize();
 
-						if (!UIHelper.IsActivityVisible(this))
-							return;
-
 						MainThread.BeginInvokeOnMainThread(() =>
 						{
+							if (!UIHelper.IsActivityVisible(this))
+							return;
+
 							if (ServicesProvider.FirebaseClient.User == null)
 							{
 								if (this.dialog != null && this.dialog.IsShowing) { }

@@ -212,9 +212,9 @@
 
         <!-- Second Row!-->
 
-        <!-- Cocktail Button-->
+        <!-- Wine-Cocktail Button-->
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/fragment_administration_Coctail_request_constraint"
+            android:id="@+id/fragment_administration_Wine_request_constraint"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="5dp"
@@ -223,7 +223,7 @@
             app:layout_constraintTop_toBottomOf="@+id/fragment_administration_DoNotDisturb_request_constraint">
 
             <androidx.cardview.widget.CardView
-                android:id="@+id/fragment_administration_Coctail_request_cardview"
+                android:id="@+id/fragment_administration_Wine_request_cardview"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_margin="0dp"
@@ -241,14 +241,13 @@
                     android:orientation="vertical"
                     android:gravity="center_horizontal">
 
-                    <androidx.constraintlayout.widget.ConstraintLayout
-                    android:id="@+id/fragment_administration_Coctail_request_constraint"        
+                    <androidx.constraintlayout.widget.ConstraintLayout                        
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     app:elevation="5dp">   
 
                     <androidx.appcompat.widget.AppCompatImageView
-                      android:id="@+id/fragment_administration_Coctail_request_imageView"
+                      android:id="@+id/fragment_administration_Wine_request_imageView"
                       android:src="@drawable/cocktailrequest"
                       android:layout_width="88dp"
                       android:layout_height="88dp"
@@ -267,7 +266,7 @@
                       app:layout_constraintBottom_toBottomOf="parent"/>
 
                     <View
-                      android:id="@+id/fragment_administration_Coctail_request_badge"                                        
+                      android:id="@+id/fragment_administration_Wine_request_badge"                                        
                       android:layout_width="16dp"
                       android:layout_height="16dp"                              
                       android:visibility="gone"
@@ -281,10 +280,10 @@
                   </androidx.constraintlayout.widget.ConstraintLayout>
                     
                   <TextView
-                        android:id="@+id/fragment_administration_Coctail_request_textview"
+                        android:id="@+id/fragment_administration_Wine_request_textview"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Wine/Cocktail Requests"
+                        android:text="Wine-Cocktail Requests"
                         android:layout_margin="0dp"
                         android:textAlignment="center"
                         android:gravity="center_horizontal"
@@ -392,7 +391,7 @@
             android:layout_marginTop="5dp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="@+id/fragment_administration_middle_vertical_guideline"
-            app:layout_constraintTop_toBottomOf="@+id/fragment_administration_Coctail_request_constraint">
+            app:layout_constraintTop_toBottomOf="@+id/fragment_administration_Wine_request_constraint">
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/fragment_administration_ExtraAmenities_request_cardview"

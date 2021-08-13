@@ -127,7 +127,7 @@ namespace Api
 
 			this.AutofacContainer = app.ApplicationServices.GetAutofacRoot();
 
-			//Setup Quartz on App Start
+			//Start Services on App Start
 			appLifeTime.ApplicationStarted.Register(async () =>
 			{
 				logger.LogInformation("Application Started..");
@@ -166,6 +166,10 @@ namespace Api
 					IHotelShopService hotelShopService = this.AutofacContainer.Resolve<IHotelShopService>();
 					await hotelShopService.Start();
 
+					//Initialize Bar Service
+					IBarService barService = this.AutofacContainer.Resolve<IBarService>();
+					await barService.Start();
+
 					//Initialize Identity Service
 					IIdentityService identityService = this.AutofacContainer.Resolve<IIdentityService>();
 					await identityService.Init();
@@ -176,7 +180,7 @@ namespace Api
 				}
 			});
 
-			//Shutting down Quartz on App Stop
+			//Stop Services on App Stop
 			appLifeTime.ApplicationStopping.Register(() =>
 			{
 				IQuartzScheduleService quartzScheduleManager = this.AutofacContainer.Resolve<IQuartzScheduleService>();
