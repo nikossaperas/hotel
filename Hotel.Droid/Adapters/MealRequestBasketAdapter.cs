@@ -43,10 +43,7 @@ namespace Hotel.Droid.Adapters
 				itemHolder.ConstraintItemWrapper.Tag = modelItem.Id;
 				itemHolder.TextViewRemoveItem.Tag = modelItem.Id;
 
-				if (this.viewMode)
-				{
-					itemHolder.TextViewRemoveItem.Visibility = ViewStates.Gone;
-				}
+				itemHolder.TextViewRemoveItem.Visibility = this.viewMode ? ViewStates.Gone : ViewStates.Visible;
 
 				if (string.IsNullOrEmpty(modelItem.Notes))
 				{
@@ -58,7 +55,7 @@ namespace Hotel.Droid.Adapters
 					itemHolder.TextViewOrderItemNotes.Text = modelItem.Quantity == 1 ? modelItem.Notes.Substring(modelItem.Notes.IndexOf('-') + 1) : modelItem.Notes.Replace(",", "\n");
 				}
 
-				if (modelItem.IsAvailable)
+				if (modelItem.IsAvailable || this.viewMode)
 				{
 					itemHolder.TextViewOrderItemTitle.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.TextViewOrderItemTitle.Context, Resource.Color.colorPrimaryDark)));
 					itemHolder.TextViewOrderItemPrice.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.TextViewOrderItemPrice.Context, Resource.Color.colorPrimaryDark)));

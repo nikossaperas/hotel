@@ -11274,10 +11274,10 @@ namespace Hotel.Droid
 			public const int holder_breakfast_request_order_item_cardview = 2131296997;
 			
 			// aapt resource value: 0x7F0902E6
-			public const int holder_breakfast_request_order_item_constraint = 2131296998;
+			public const int holder_breakfast_request_order_item_imageview = 2131296998;
 			
 			// aapt resource value: 0x7F0902E7
-			public const int holder_breakfast_request_order_item_imageview = 2131296999;
+			public const int holder_breakfast_request_order_item_linear_layout = 2131296999;
 			
 			// aapt resource value: 0x7F0902E8
 			public const int holder_breakfast_request_order_item_quantity_textview = 2131297000;
@@ -11919,7 +11919,7 @@ namespace Hotel.Droid
 			public const int meal_request_monitor_menu_txt_message = 2131297206;
 			
 			// aapt resource value: 0x7F0903B7
-			public const int meal_request_order_item_constraint = 2131297207;
+			public const int meal_request_order_item_linear_layout = 2131297207;
 			
 			// aapt resource value: 0x7F0903B8
 			public const int meal_request_order_item_notes_textview = 2131297208;
