@@ -217,7 +217,7 @@ namespace Api.Services.HotelServices
 								installationId = ((WineRequest)currentModel).InstallationId;
 								this.Logger.LogInformation($"Update Status Request for {hotelServiceType} with key {requestKey} - current status {((WineRequest)currentModel).Status} - new status {(Enums.WineRequestStatus)newStatus}");
 
-								if (!ShouldUpdateBreakfastRequestStatus(newStatus, currentStatus))
+								if (!ShouldUpdateWineRequestStatus(newStatus, currentStatus))
 								{
 									return false;
 								}
@@ -497,6 +497,70 @@ namespace Api.Services.HotelServices
 			{
 				//From Paid to Completed
 				if (currentStatus == (int)Enums.MealRequestStatus.Paid)
+				{
+					//Do the update
+					return true;
+				}
+				else
+				{
+					return false;
+				}
+			}
+
+			return false;
+		}
+
+		private bool ShouldUpdateWineRequestStatus(int newStatus, int currentStatus)
+		{
+				//From Received to Accepted 
+			if (newStatus == (int)Enums.WineRequestStatus.Accepted)
+			{
+				if (currentStatus == (int)Enums.WineRequestStatus.Received)
+				{
+					//Do the update
+					return true;
+				}
+				else
+				{
+					return false;
+				}
+			}
+			//From Received to Declined
+			else if (newStatus == (int)Enums.WineRequestStatus.Declined)
+			{
+				if (currentStatus == (int)Enums.WineRequestStatus.Received)
+				{
+					//Do the update
+					return true;
+				}
+				else
+				{
+					return false;
+				}
+			}
+			else if (newStatus == (int)Enums.WineRequestStatus.UserCanceled)
+			{
+				//From Paid to UserCanceled
+				if (currentStatus == (int)Enums.WineRequestStatus.Paid)
+				{
+					//Do the update
+					return true;
+				}
+				//From Received to User Canceled
+				else if (currentStatus == (int)Enums.WineRequestStatus.Received)
+				{
+					//Do the update
+					return true;
+				}
+				else
+				{
+					return false;
+				}
+			}
+			else if (newStatus == (int)Enums.WineRequestStatus.Completed)
+			{
+				//From Paid to Completed
+				if (currentStatus == (int)Enums.WineRequestStatus.Paid)
 				{
 					//Do the update
 					return true;
