@@ -326,7 +326,7 @@ namespace Hotel.Droid.Activities
 				//Pressed Cancel - do not wait any more and cancel the request
 				DisposeFirebaseSubscriptions();
 
-				//Update the status of the meal request to canceled
+				//Update the status of the wine request to canceled
 				if (!string.IsNullOrEmpty(this.WineRequest?.Key))
 				{
 					UpdateServiceStatus(this.WineRequest.Key, Enums.WineRequestStatus.UserCanceled);
