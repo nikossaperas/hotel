@@ -12,6 +12,9 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Xamarin.Essentials;
 using Framework.Common;
+using Android.Graphics;
+using Hotel.Droid.Helpers;
+using AndroidX.Core.Content;
 
 namespace Hotel.Droid.Adapters
 {
@@ -56,18 +59,29 @@ namespace Hotel.Droid.Adapters
 				{					 
 					itemHolder.RemoveItemButton.Visibility = ViewStates.Gone;
 					string imageName = modelItem.Title.Replace(" ", "");
-					SetImage(itemHolder, imageName, modelItem.Id);
+					SetImage(itemHolder, imageName, modelItem.Id,true);
 				}
 				else
 				{
 					itemHolder.RemoveItemButton.Visibility = ViewStates.Visible;					 
-					SetImage(itemHolder, modelItem.Image, modelItem.Id);
+					SetImage(itemHolder, modelItem.Image, modelItem.Id,modelItem.IsAvailable);
 					itemHolder.BindSubscriptions();
+				}
+
+				if (modelItem.IsAvailable || this.viewMode)
+				{
+					itemHolder.TitleTextView.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.TitleTextView.Context, Resource.Color.colorPrimaryDark)));
+					itemHolder.TitleTextView.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.TitleTextView.Context, Resource.Color.colorPrimaryDark)));
+				}
+				else
+				{
+					itemHolder.TitleTextView.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.TitleTextView.Context, Resource.Color.colorPrimaryLight)));
+					itemHolder.TitleTextView.SetTextColor(new Color(ContextCompat.GetColor(itemHolder.TitleTextView.Context, Resource.Color.colorPrimaryLight)));
 				}
 			}
 		}
 
-		private void SetImage(WineRequestBasketOrderItemViewHolder itemHolder, string imageName, string id)
+		private void SetImage(WineRequestBasketOrderItemViewHolder itemHolder, string imageName, string id,bool isAvailable)
 		{
 			var currentActivity = HotelApplication.Instance?.GetCurrentActivity();
 			if (currentActivity == null)
@@ -87,11 +101,22 @@ namespace Hotel.Droid.Adapters
 						 .Retry(Constants.ImageRetryAttempts)
 						 .AsBitmapDrawableAsync();
 
+					Bitmap blackAndWhiteBitmap = null;
+					if (!isAvailable)
+						blackAndWhiteBitmap = UIHelper.CovertBitmapToGrayscale(drawable.Bitmap);
+
 					if (itemHolder?.ItemImageView?.Tag?.ToString() == id)
 					{
 						MainThread.BeginInvokeOnMainThread(() =>
 						{
-							itemHolder.ItemImageView.SetImageDrawable(drawable);
+							if (isAvailable)
+							{
+								itemHolder.ItemImageView.SetImageDrawable(drawable);
+							}
+							else
+							{
+								itemHolder.ItemImageView.SetImageBitmap(blackAndWhiteBitmap);
+							}
 						});
 					}
 				}
