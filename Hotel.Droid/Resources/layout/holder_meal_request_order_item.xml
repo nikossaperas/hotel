@@ -30,7 +30,7 @@
             android:id="@+id/meal_request_order_item_title_textview"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_weight="2"
+            android:layout_weight="1"
             android:textColor="@color/colorPrimary"
             android:paddingLeft="4dp"
             android:gravity="center"
@@ -50,11 +50,6 @@
             android:fontFamily="@font/laila"
             android:layout_marginLeft="4dp"
             android:singleLine="true"/>
-
-        <View
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"/>
 
         <TextView
             android:id="@+id/meal_request_order_item_remove_item_textview"
