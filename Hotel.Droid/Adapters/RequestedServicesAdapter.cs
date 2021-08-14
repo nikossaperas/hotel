@@ -173,14 +173,14 @@ namespace Hotel.Droid.Adapters
 						itemHolder.ButtonInProgress.Visibility = ViewStates.Gone;
 						break;
 					}
-				case WineCoctailRequest wineCocktailRequest:
+				case WineRequest wineRequest:
 					{
-						itemHolder.TextViewTitle.Text = "Wine-Cocktail Request";
-						itemHolder.TextViewStatus.Text = "Status: " + wineCocktailRequest.Status.GetDisplayText();
-						itemHolder.TextViewRequestedOn.Text = "Requested on: " + DroidUtils.GetDateFromUnixTimeMilliseconds(wineCocktailRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
-						itemHolder.TextViewData.Text = wineCocktailRequest.ActionData;
+						itemHolder.TextViewTitle.Text = "Wine Request";
+						itemHolder.TextViewStatus.Text = "Status: " + wineRequest.Status.GetDisplayText();
+						itemHolder.TextViewRequestedOn.Text = "Requested on: " + DroidUtils.GetDateFromUnixTimeMilliseconds(wineRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");						
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
 						itemHolder.TextViewTotal.Text = string.Empty;
+						itemHolder.TextViewData.Text = string.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.cocktailrequest);
 						itemHolder.ButtonInProgress.Visibility = ViewStates.Gone;
 						break;
@@ -192,6 +192,7 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewRequestedOn.Text = "Requested on: " + DroidUtils.GetDateFromUnixTimeMilliseconds(breakfastInBedRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
 						itemHolder.TextViewTotal.Text = string.Empty;
+						itemHolder.TextViewData.Text = string.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.breakfastinbedrequest);
 						itemHolder.ButtonInProgress.Visibility = ViewStates.Gone;
 						break;

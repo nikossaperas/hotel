@@ -13,7 +13,7 @@
   <string name="verify_reservation_already_verified">You have verified your reservation for room number {0}.You can now use our services until {1}.</string>
   <string name="verify_partners_explenatorytext">Dear partner, use the buttons below to navigate to the administration menu</string>
   <string name="no_internet_error">No network connection</string>
-  <string name="general_error">A error occurred please try again later</string>
+  <string name="general_error">An error occurred please try again later</string>
   <string name="more">More</string>
   <string name="settings">Settings</string>
   <string name="about">About</string>
@@ -272,8 +272,11 @@
   <string name="MealRequestsMonitor">
     Meal Requests Monitor
   </string>
-    <string name="BreakfastRequestsMonitor">
+  <string name="BreakfastRequestsMonitor">
     Breakfast Requests Monitor
+  </string>
+   <string name="WineRequestsMonitor">
+    Wine Requests Monitor
   </string>
   <string name="Event">
     Event
@@ -411,6 +414,7 @@
   <string name="BreakfastRequest">Breakfast Request</string>
   <string name="BreakfastRequestGettingMenu">Getting today\'s breakfast menu</string>
   <string name="BreakfastRequestMenuUpdated">Breakfast menu has just been updated!</string>
+  <string name="WineRequestMenuUpdated">Wine menu has just been updated!</string>
   <string name="AddToMyBreakfast">ADD TO MY BREAKFAST</string>
   <string name="RemoveFromMyBreakfast">REMOVE FROM MY BREAKFAST</string>
   <string name="CategoryItemNotAvailiable">This menu item is not available at the moment</string>
@@ -420,4 +424,10 @@
   <string name="GoodbyeNotificationText">We honestly hope you enjoyed your stay in {0}.\nThank you very much!</string>
   <string name="SunbedRequest">Sunbed Request</string>
   <string name="HotelShop">Hotel Shop</string>
+  <string name="WineRequest">Wine Request</string>
+  <string name="WineRequestItemsNotAvailable">Some items in your order are not available</string>
+  <string name="WineRequestPayed"> Thank you! Stuff will get your order to your room.</string>
+  <string name="WineRequestStuffNotAvailable">
+    Seems that the bar staff is not available at this time.Please try again later.
+  </string>
 </resources>

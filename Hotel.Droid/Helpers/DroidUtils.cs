@@ -125,7 +125,7 @@ namespace Hotel.Droid.Helpers
 					{
 						return "Meal Requests Monitor";
 					}
-				case RoomServices.WineConctailRequest:
+				case RoomServices.Wine:
 					{
 						return "Wine/Coctail Requests Monitor";
 					}

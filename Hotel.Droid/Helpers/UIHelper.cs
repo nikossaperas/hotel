@@ -12,6 +12,7 @@ using Framework.Common;
 using Hotel.Droid.Listeners;
 using Microsoft.AppCenter.Crashes;
 using System.Collections.Generic;
+using Android.Content.Res;
 
 namespace Hotel.Droid.Helpers
 {
@@ -58,27 +59,34 @@ namespace Hotel.Droid.Helpers
 
 		public static bool IsActivityVisible(Activity activity)
 		{
-			if (activity == null || activity.IsFinishing || activity.IsDestroyed)
-				return false;
-
-			//Current activity is null when this method is called from OnResume event
-			AbstractActivity currentActivity = HotelApplication.Instance?.GetCurrentActivity();
-
-			if (currentActivity != null)
+			try
 			{
-				if (activity.GetType() != currentActivity.GetType() || !ReferenceEquals(activity, currentActivity))
+				if (activity == null || activity.IsFinishing || activity.IsDestroyed)
 					return false;
-			}
 
-			if (activity is AndroidX.AppCompat.App.AppCompatActivity appCompatActivity)
-			{
-				if (appCompatActivity.Lifecycle.CurrentState.IsAtLeast(AndroidX.Lifecycle.Lifecycle.State.Started))
+				//Current activity is null when this method is called from OnResume event
+				AbstractActivity currentActivity = HotelApplication.Instance?.GetCurrentActivity();
+
+				if (currentActivity != null)
 				{
-					return true;
+					if (activity.GetType() != currentActivity.GetType() || !ReferenceEquals(activity, currentActivity))
+						return false;
 				}
-			}
 
-			return false;
+				if (activity is AndroidX.AppCompat.App.AppCompatActivity appCompatActivity)
+				{
+					if (appCompatActivity.Lifecycle.CurrentState.IsAtLeast(AndroidX.Lifecycle.Lifecycle.State.Started))
+					{
+						return true;
+					}
+				}
+
+				return false;
+			}
+			catch (ObjectDisposedException)
+			{
+				return false;
+			}
 		}
 
 		public static AlertDialog GetAlert(Context context, string title, string message)
@@ -194,6 +202,21 @@ namespace Hotel.Droid.Helpers
 			return Color.ParseColor("#95beccdb");
 		}
 
+		public static Color GetPrimaryDarkColor()
+		{
+			return Color.ParseColor("#1B3147");
+		}
+
+		public static Color GetRedColor()
+		{
+			return Color.ParseColor("#990000");
+		}
+
+		public static Color GetWhiteColor()
+		{
+			return Color.ParseColor("#FFFFFF");
+		}
+
 		public static Bitmap CovertBitmapToGrayscale(Bitmap srcImage)
 		{
 			try
@@ -215,6 +238,11 @@ namespace Hotel.Droid.Helpers
 				Crashes.TrackError(ex);
 				return null;
 			}
+		}
+
+		public static int GetFadeOutAnimationDuration()
+		{
+			return 3000;
 		}
 
 		public static List<View> GetAllChildren(View v)

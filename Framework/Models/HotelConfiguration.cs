@@ -8,5 +8,6 @@ namespace Framework.Models
 		public List<House> RoomTypesConfiguration { get; set; }
 		public SunbedsConfiguration SunbedsConfiguration { get; set; }
 		public HotelShopConfiguration HotelShopConfiguration { get; set; }
+		public HotelBarConfiguration HotelBarConfiguration { get; set; }
 	}
 }

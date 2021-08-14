@@ -148,6 +148,23 @@ namespace Api.Controllers
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
+				 
+		[Route("BarProductImages/{imageName}/{width}/{height}")]
+		[HttpGet]
+		public IActionResult GetBarProductImage(string imageName,int width,int height)
+		{
+			try
+			{
+				string contentRootPath = WebHostEnvironment.ContentRootPath;
+				string imagePath = Path.Combine(contentRootPath, "Images", "Bar", imageName);
+				byte[] result = this.ImageService.GetImageWithoutBackground(imagePath + ".png",width,height);
+				return File(result, "image/png");
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
 
 		[Route("InfoItemsImages/{imageName}")]
 		[HttpGet]
@@ -184,8 +201,6 @@ namespace Api.Controllers
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
-
-
 
 		[Route("ThingsToDoItemsImages/{imageName}")]
 		[HttpGet]

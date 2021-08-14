@@ -15,14 +15,14 @@ namespace Hotel.Droid.ViewHolders
 		public TextView TextViewOrderItemQuantity { get; private set; }
 		public TextView TextViewRemoveItem { get; private set; }
 		public AppCompatImageView ImageViewItem { get; private set; }
-		public ConstraintLayout ConstraintItemWrapper { get; private set; }
+		public LinearLayout ConstraintItemWrapper { get; private set; }
 
 		public BreakfastRequestBasketOrderItemViewHolder(View itemView) : base(itemView)
 		{
 			TextViewOrderItemTitle = itemView.FindViewById<TextView>(Resource.Id.holder_breakfast_request_order_item_title_textview);
 			TextViewOrderItemQuantity = itemView.FindViewById<TextView>(Resource.Id.holder_breakfast_request_order_item_quantity_textview);
 			TextViewRemoveItem = itemView.FindViewById<TextView>(Resource.Id.holder_breakfast_request_order_item_remove_item_textview);
-			ConstraintItemWrapper = itemView.FindViewById<ConstraintLayout>(Resource.Id.holder_breakfast_request_order_item_constraint);
+			ConstraintItemWrapper = itemView.FindViewById<LinearLayout>(Resource.Id.holder_breakfast_request_order_item_linear_layout);
 			ImageViewItem = itemView.FindViewById<AppCompatImageView>(Resource.Id.holder_breakfast_request_order_item_imageview);
 		}
 

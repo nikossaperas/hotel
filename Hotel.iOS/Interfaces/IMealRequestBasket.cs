@@ -14,7 +14,7 @@ namespace Hotel.iOS.Interfaces
         string GetBasketTotal();
         List<MealMenuItemFlatModel> GetBasketItems();
         void BasketChanged();
-        IObservable<bool> GetObservable();
+        IObservable<bool> Notifications { get; }
         void UpdateBasketItemsFromLatestMenu();
         int GetBasketUniqueCount();
     }
