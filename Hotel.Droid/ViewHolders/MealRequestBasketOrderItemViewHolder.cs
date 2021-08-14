@@ -2,7 +2,6 @@
 using Android.Runtime;
 using Android.Views;
 using Android.Widget;
-using AndroidX.ConstraintLayout.Widget;
 using AndroidX.RecyclerView.Widget;
 using Hotel.Droid.Services;
 
@@ -19,7 +18,7 @@ namespace Hotel.Droid.ViewHolders
 
 		public TextView TextViewRemoveItem { get; private set; }
 
-		public ConstraintLayout ConstraintItemWrapper { get; private set; }
+		public LinearLayout ConstraintItemWrapper { get; private set; }
 
 		public MealRequestBasketOrderItemViewHolder(View itemView) : base(itemView)
 		{
@@ -27,7 +26,7 @@ namespace Hotel.Droid.ViewHolders
 			TextViewOrderItemQuantity = itemView.FindViewById<TextView>(Resource.Id.meal_request_order_item_quantity_textview);
 			TextViewOrderItemNotes = itemView.FindViewById<TextView>(Resource.Id.meal_request_order_item_notes_textview);
 			TextViewOrderItemPrice = itemView.FindViewById<TextView>(Resource.Id.meal_request_order_item_price_textview);
-			ConstraintItemWrapper = itemView.FindViewById<ConstraintLayout>(Resource.Id.meal_request_order_item_constraint);
+			ConstraintItemWrapper = itemView.FindViewById<LinearLayout>(Resource.Id.meal_request_order_item_linear_layout);
 			TextViewRemoveItem = itemView.FindViewById<TextView>(Resource.Id.meal_request_order_item_remove_item_textview);
 		}
 
