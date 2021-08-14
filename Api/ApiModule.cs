@@ -57,6 +57,7 @@ namespace Api
 			builder.RegisterType<ThreadSafetyGuard<string, BreakfastMenuUpdate>>().As<IThreadSafetyGuard<string, BreakfastMenuUpdate>>().SingleInstance();
 			builder.RegisterType<AggregateCriticalSection<string,SunbedRequest>>().As<IAggregateCriticalSection<string,SunbedRequest>>().SingleInstance();
 			builder.RegisterType<ThreadSafetyGuard<string, SunbedRequest>>().As<IThreadSafetyGuard<string, SunbedRequest>>().SingleInstance();
+			builder.RegisterType<ImageService>().As<IImageService>().SingleInstance();
 
 			builder.RegisterType<EventsService>().As<IEventsService>().InstancePerDependency();
 			builder.RegisterType<AzureNotificationsService>().As<IAzureNotificationsService>().InstancePerDependency();
@@ -71,8 +72,7 @@ namespace Api
 			builder.RegisterType<Services.HotelServices.HotelServicesConfigurationService>().As<IHotelServicesConfigurationService>().InstancePerDependency();
 			builder.RegisterType<ProtelPMSServiceService>().As<IPMSService>().InstancePerDependency();			
 		
-			builder.RegisterType<BookService>().As<IBookService>().InstancePerLifetimeScope();
-			builder.RegisterType<ImageService>().As<IImageService>().InstancePerLifetimeScope();
+			builder.RegisterType<BookService>().As<IBookService>().InstancePerLifetimeScope();			
 			builder.RegisterType<ReservationService>().As<IReservationService>().InstancePerLifetimeScope();
 			builder.RegisterType<PartnersService>().As<IPartnersService>().InstancePerLifetimeScope();
 			builder.RegisterType<InformationService>().As<IInformationService>().InstancePerLifetimeScope();

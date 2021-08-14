@@ -5,6 +5,7 @@ using SixLabors.ImageSharp.Formats;
 using SixLabors.ImageSharp.Processing;
 using Microsoft.Extensions.Logging;
 using System;
+using SixLabors.ImageSharp.Memory;
 
 namespace Api.Services.Images
 {
@@ -15,6 +16,9 @@ namespace Api.Services.Images
 		public ImageService(ILogger<ImageService> logger)
 		{
 			this.Logger = logger;
+			//https://docs.sixlabors.com/articles/imagesharp/memorymanagement.html
+			//TODO: comment the line below and check memory consumption and performance again
+			SixLabors.ImageSharp.Configuration.Default.MemoryAllocator = ArrayPoolMemoryAllocator.CreateWithModeratePooling();
 		}
 
 		public byte[] GetImage(string imagePath, int? width = null, int? height = null)
@@ -22,7 +26,7 @@ namespace Api.Services.Images
 			try
 			{
 				byte[] photoBytes = File.ReadAllBytes(imagePath);
-				MemoryStream inStream = new MemoryStream(photoBytes);
+				MemoryStream inStream = new MemoryStream(photoBytes, 0, photoBytes.Length, true, true);
 				MemoryStream outStream = new MemoryStream();
 
 				if (width != null && height != null)
@@ -32,17 +36,13 @@ namespace Api.Services.Images
 					{
 						if ((int)width > (int)height)
 						{
-							using (Image copy = image.Clone(x => x.Resize(new Size { Width = (int)width, Height = 0 }).BackgroundColor(Color.FromRgb(27, 49, 71))))
-							{
-								copy.Save(outStream, format);
-							}
+							image.Mutate(x => x.Resize(new Size { Width = (int)width, Height = 0 }).BackgroundColor(Color.FromRgb(27, 49, 71)));
+							image.Save(outStream, format);
 						}
 						else
 						{
-							using (Image copy = image.Clone(x => x.Resize(new Size { Width = 0, Height = (int)height }).BackgroundColor(Color.FromRgb(27, 49, 71))))
-							{
-								copy.Save(outStream, format);
-							}
+							image.Mutate(x => x.Resize(new Size { Width = 0, Height = (int)height }).BackgroundColor(Color.FromRgb(27, 49, 71)));
+							image.Save(outStream, format);
 						}
 					}
 				}
@@ -51,20 +51,31 @@ namespace Api.Services.Images
 					IImageFormat format;
 					using (Image image = Image.Load(inStream, out format))
 					{
-						using (Image copy = image.Clone(x => x.BackgroundColor(Color.FromRgb(27, 49, 71))))
-						{
-							copy.Save(outStream, format);
-						}
+						image.Mutate(x => x.BackgroundColor(Color.FromRgb(27, 49, 71)));
+						image.Save(outStream, format);
 					}
 				}
 
+				Array.Clear(photoBytes, 0, photoBytes.Length);
+
+				ClearMemoryStream(inStream);
 				inStream.Dispose();
-				return outStream.ToArray();
+
+				byte[] result = outStream.ToArray();
+
+				ClearMemoryStream(outStream);
+				outStream.Dispose();
+
+				return result;
 			}
 			catch (Exception ex)
 			{
 				this.Logger.LogError(ex, ex.Message);
 				throw;
+			}
+			finally
+			{
+				GC.Collect();
 			}
 		}
 
@@ -73,7 +84,7 @@ namespace Api.Services.Images
 			try
 			{
 				byte[] photoBytes = File.ReadAllBytes(imagePath);
-				MemoryStream inStream = new MemoryStream(photoBytes);
+				MemoryStream inStream = new MemoryStream(photoBytes, 0, photoBytes.Length, true, true);
 				MemoryStream outStream = new MemoryStream();
 
 				if (width != null && height != null)
@@ -83,17 +94,13 @@ namespace Api.Services.Images
 					{
 						if ((int)width > (int)height)
 						{
-							using (Image copy = image.Clone(x => x.Resize(new Size { Width = (int)width, Height = 0 })))
-							{
-								copy.Save(outStream, format);
-							}
+							image.Mutate(x => x.Resize(new Size { Width = (int)width, Height = 0 }));
+							image.Save(outStream, format);
 						}
 						else
 						{
-							using (Image copy = image.Clone(x => x.Resize(new Size { Width = 0, Height = (int)height })))
-							{
-								copy.Save(outStream, format);
-							}
+							image.Mutate(x => x.Resize(new Size { Width = 0, Height = (int)height }));
+							image.Save(outStream, format);
 						}
 					}
 				}
@@ -101,21 +108,46 @@ namespace Api.Services.Images
 				{
 					IImageFormat format;
 					using (Image image = Image.Load(inStream, out format))
-					{
-						using (Image copy = image.Clone(x => x.BackgroundColor(Color.FromRgb(27, 49, 71))))
-						{
-							copy.Save(outStream, format);
-						}
+					{						
+						image.Save(outStream, format);
 					}
 				}
 
+				Array.Clear(photoBytes, 0, photoBytes.Length);
+
+				ClearMemoryStream(inStream);
 				inStream.Dispose();
-				return outStream.ToArray();
+
+				byte[] result = outStream.ToArray();
+
+				ClearMemoryStream(outStream);
+				outStream.Dispose();
+
+				return result;
 			}
 			catch (Exception ex)
 			{
 				this.Logger.LogError(ex, ex.Message);
 				throw;
+			}
+			finally
+			{
+				GC.Collect();
+			}
+		}
+
+		private void ClearMemoryStream(MemoryStream ms)
+		{
+			try
+			{
+				var buffer = ms.GetBuffer();
+				Array.Clear(buffer, 0, buffer.Length);
+				ms.Position = 0;
+				ms.SetLength(0);
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex.Message);
 			}
 		}
 	}
