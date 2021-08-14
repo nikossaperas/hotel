@@ -41,7 +41,7 @@
         android:id="@+id/holder_breakfast_request_order_item_title_textview"
         android:layout_width="0dp"
         android:layout_height="match_parent"    
-        android:layout_weight="2"
+        android:layout_weight="1"
         android:textSize="16sp"
         android:gravity="center"
         android:textColor="@color/colorPrimary"
@@ -49,11 +49,6 @@
         android:textAlignment="viewStart"
         android:fontFamily="@font/laila"
         android:singleLine="true"/>
-
-    <View
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_weight="1"/>
 
     <TextView
         android:id="@+id/holder_breakfast_request_order_item_remove_item_textview"
