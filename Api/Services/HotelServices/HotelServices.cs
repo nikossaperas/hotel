@@ -114,7 +114,7 @@ namespace Api.Services.HotelServices
 
 					result = await this.FirebaseRestClientService.UpdateCollectionItem(collectionItemUrlPath, jsonPatch);
 
-					if (result && ShouldSendNotificationForServiceRequest(newStatus, (int)currentModel.Status))
+					if (result && ShouldSendNotificationForBasicServiceRequest(newStatus, (int)currentModel.Status))
 					{
 						_ = Task.Run(async () =>
 						{
@@ -258,11 +258,52 @@ namespace Api.Services.HotelServices
 								this.Logger.LogInformation($"Update Status Result for {hotelServiceType} with key {requestKey} - current status {(Enums.MealRequestStatus)currentStatus} - new status {(Enums.MealRequestStatus)newStatus} - Success: {result} ");
 								break;
 							}
+							case nameof(BreakfastRequest):
+							{
+								this.Logger.LogInformation($"Update Status Result for {hotelServiceType} with key {requestKey} - current status {(Enums.BasicServiceRequestsStatus)currentStatus} - new status {(Enums.BasicServiceRequestsStatus)newStatus} - Success: {result} ");
+								break;
+							}
+						case nameof(WineRequest):
+							{
+								this.Logger.LogInformation($"Update Status Result for {hotelServiceType} with key {requestKey} - current status {(Enums.WineRequestStatus)currentStatus} - new status {(Enums.WineRequestStatus)newStatus} - Success: {result} ");
+								break;
+							}
 						case nameof(TransferRequest):
 							{
 								this.Logger.LogInformation($"Updated Status Result for {hotelServiceType} with key {requestKey} - current status {(Enums.TransferRequestStatus)currentStatus} - new status {(Enums.TransferRequestStatus)newStatus} - Success: {result} ");
 								break;
 							}
+					}
+
+					//Send notification only for Breakfast Request 
+					if (result && hotelServiceType == nameof(BreakfastRequest) && ShouldSendNotificationForBreakfastServiceRequest(newStatus, currentStatus))
+					{
+						_ = Task.Run(async () =>
+						{
+							string message;
+							if (newStatus == (int)Enums.BasicServiceRequestsStatus.Accepted)
+							{
+								message = this.Localizer["ServiceRequestAcceptedNotificationMessage"];
+							}
+							else if (newStatus == (int)Enums.BasicServiceRequestsStatus.Declined)
+							{
+								message = this.Localizer["ServiceRequestDeclinedNotificationMessage"];
+							}
+							else
+							{
+								return;
+							}
+
+							string statusString = newStatus == (int)Enums.BasicServiceRequestsStatus.Accepted ? Enums.BasicServiceRequestsStatus.Accepted.ToString() : Enums.BasicServiceRequestsStatus.Declined.ToString();
+							string data = $"{requestKey}${hotelServiceType}${statusString}";
+
+							string tag = installationId;
+
+							this.Logger.LogInformation($"Sending Hotel Services Notification to tag {tag} with data {data} and message {message}");
+
+							await this.AzureNotificationsService.SendStatusUpdateServiceRequestNotification(message, data, tag);
+
+						});
 					}
 				}
 			}
@@ -512,7 +553,7 @@ namespace Api.Services.HotelServices
 
 		private bool ShouldUpdateWineRequestStatus(int newStatus, int currentStatus)
 		{
-				//From Received to Accepted 
+			//From Received to Accepted 
 			if (newStatus == (int)Enums.WineRequestStatus.Accepted)
 			{
 				if (currentStatus == (int)Enums.WineRequestStatus.Received)
@@ -813,7 +854,7 @@ namespace Api.Services.HotelServices
 			return false;
 		}
 
-		private bool ShouldSendNotificationForServiceRequest(int newStatus, int currentStatus)
+		private bool ShouldSendNotificationForBasicServiceRequest(int newStatus, int currentStatus)
 		{
 			//From Received or Keep to Accepted 
 			if (newStatus == (int)Enums.BasicServiceRequestsStatus.Accepted)
@@ -829,6 +870,40 @@ namespace Api.Services.HotelServices
 				}
 			}
 			//From Received or Keep to Declined
+			else if (newStatus == (int)Enums.BasicServiceRequestsStatus.Declined)
+			{
+				if (currentStatus == (int)Enums.BasicServiceRequestsStatus.Keep)
+				{
+					//Send Notification
+					return true;
+				}
+				else
+				{
+					return false;
+				}
+			}
+			else
+			{
+				return false;
+			}
+		}
+
+	 private bool ShouldSendNotificationForBreakfastServiceRequest(int newStatus, int currentStatus)
+		{
+			//From Keep to Accepted 
+			if (newStatus == (int)Enums.BasicServiceRequestsStatus.Accepted)
+			{
+				if (currentStatus == (int)Enums.BasicServiceRequestsStatus.Keep)
+				{
+					//Send Notification
+					return true;
+				}
+				else
+				{
+					return false;
+				}
+			}
+			//From Keep to Declined
 			else if (newStatus == (int)Enums.BasicServiceRequestsStatus.Declined)
 			{
 				if (currentStatus == (int)Enums.BasicServiceRequestsStatus.Keep)

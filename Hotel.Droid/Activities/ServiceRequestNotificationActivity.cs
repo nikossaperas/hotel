@@ -77,7 +77,7 @@ namespace Hotel.Droid.Activities
 			this.animationView.Speed = 1;
 			if (this.requestedServiceStatusString == Enums.BasicServiceRequestsStatus.Accepted.ToString())
 				this.animationView.SetAnimation("requested_service_accepted.json");
-			else if(this.requestedServiceStatusString == Enums.BasicServiceRequestsStatus.Declined.ToString())
+			else if (this.requestedServiceStatusString == Enums.BasicServiceRequestsStatus.Declined.ToString())
 				this.animationView.SetAnimation("requested_service_declined.json");
 			this.animationView.PlayAnimation();
 		}
@@ -108,6 +108,10 @@ namespace Hotel.Droid.Activities
 				case nameof(BaggageRequest):
 					{
 						return "baggage request";
+					}
+				case nameof(BreakfastRequest):
+					{
+						return "breakfast request";
 					}
 				default:
 					{
