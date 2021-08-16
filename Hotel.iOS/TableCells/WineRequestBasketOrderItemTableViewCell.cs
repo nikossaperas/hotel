@@ -15,7 +15,8 @@ namespace Hotel.iOS
 {
 	public partial class WineRequestBasketOrderItemTableViewCell : AbstractTableViewCell, ISpecialDisposable
 	{
-		public WineRequestBasketOrderItemTableViewCell (IntPtr handle) : base (handle)
+        private string OrderItemId { get; set; }
+        public WineRequestBasketOrderItemTableViewCell (IntPtr handle) : base (handle)
 		{
 
 		}
@@ -38,6 +39,7 @@ namespace Hotel.iOS
 
         public void UpdateContent(BarBasketProduct barBasketProduct, bool viewMode = false)
         {
+            this.OrderItemId = barBasketProduct.Id;
             this.OrderItemQuantityLabel.Text = $"{barBasketProduct.Quantity} x";
             this.OrderItemPriceLabel.Text = $"{barBasketProduct.Price} €";
             this.OrderItemTitleLabel.Text = barBasketProduct.Title;
@@ -46,10 +48,15 @@ namespace Hotel.iOS
 
             this.OrderItemRemoveButton.Tag = ServicesProvider.WineRequestBasket.GetBasketItems().FindIndex(i => i.Id == barBasketProduct.Id);
 
-            SetImage(barBasketProduct.Image);
+            if(barBasketProduct.IsAvailable)
+                this.OrderItemTitleLabel.TextColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(190f, 204f, 219f));
+            else
+                this.OrderItemTitleLabel.TextColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(27f, 49f, 71f));
+
+            SetImage(barBasketProduct.Image, barBasketProduct.Id,barBasketProduct.IsAvailable);
         }
 
-        private void SetImage(string image)
+        private void SetImage(string image, string id,bool isAvailable)
         {
             //Use the same dimensions as in the item details activity - on the imageView the ScaleType is Aspectfit.
             var imagePixelsWidth = (int)(UIHelpers.GetPixelsFromPoints((int)UIHelpers.GetScreenWidth()) * 0.4);
@@ -70,6 +77,12 @@ namespace Hotel.iOS
 
                 if (uiImage.CGImage != null)
                     ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.BarProduct.ToString(), $"{image}_{imagePixelsWidth}_{imagePixelsHeight}");
+
+                if (!isAvailable)
+                    uiImage = uiImage.Grayscale();
+
+                if (this.OrderItemId != id)
+                    return;
 
                 MainThread.BeginInvokeOnMainThread(() =>
                 {
