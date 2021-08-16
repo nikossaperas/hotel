@@ -344,6 +344,132 @@
             </objects>
             <point key="canvasLocation" x="-295" y="3001"/>
         </scene>
+        <!--Wine Request Details View Controller-->
+        <scene sceneID="OnN-yE-6QW">
+            <objects>
+                <viewController storyboardIdentifier="WineRequestDetailsViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="z7I-x6-lAe" userLabel="Wine Request Details View Controller" customClass="WineRequestDetailsViewController" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="gGl-U0-vIa"/>
+                        <viewControllerLayoutGuide type="bottom" id="sOl-ES-Ual"/>
+                    </layoutGuides>
+                    <view key="view" contentMode="scaleToFill" id="z0A-66-xL2">
+                        <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="S8d-7f-RYg" userLabel="ButtonWrapperView">
+                                <rect key="frame" x="22" y="88" width="346" height="44"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="acw-6W-2it" userLabel="Wine Request Details CloseUI Button">
+                                        <rect key="frame" x="269" y="0.0" width="66" height="44"/>
+                                        <color key="backgroundColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="44" id="3yq-pk-MaQ"/>
+                                            <constraint firstAttribute="width" constant="66" id="8ID-Iy-LCd"/>
+                                        </constraints>
+                                        <state key="normal" title="Close">
+                                            <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        </state>
+                                    </button>
+                                </subviews>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstItem="acw-6W-2it" firstAttribute="trailing" secondItem="S8d-7f-RYg" secondAttribute="trailing" constant="-11" id="Jn0-Wc-yxS"/>
+                                    <constraint firstAttribute="height" constant="44" id="NuE-L1-c1g"/>
+                                    <constraint firstItem="acw-6W-2it" firstAttribute="centerY" secondItem="S8d-7f-RYg" secondAttribute="centerY" id="z9a-hJ-7fR"/>
+                                </constraints>
+                            </view>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="52" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="Zxm-Nb-txV" userLabel="Wine Request Details Table View">
+                                <rect key="frame" x="22" y="132" width="346" height="634"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="WineRequestDetailsItemTableViewCell" rowHeight="43.666667938232422" id="5Sz-hM-ggf" userLabel="WineRequestDetailsItemTableViewCell" customClass="WineRequestDetailsItemTableViewCell">
+                                        <rect key="frame" x="0.0" y="24.333333969116211" width="346" height="43.666667938232422"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="5Sz-hM-ggf" id="frG-a8-jcH">
+                                            <rect key="frame" x="0.0" y="0.0" width="346" height="43.666667938232422"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="brF-Jp-3Jh" userLabel="Item Image View">
+                                                    <rect key="frame" x="0.0" y="-0.33333333333333215" width="44" height="44.333333333333329"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="44" id="4q4-lf-yLL"/>
+                                                        <constraint firstAttribute="width" constant="44" id="9gM-yR-b38"/>
+                                                    </constraints>
+                                                </imageView>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="NVd-Ou-Ivz" userLabel="Item Quantity Label">
+                                                    <rect key="frame" x="44" y="-0.33333333333333215" width="44" height="44.333333333333329"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="44" id="Ilu-PE-weH"/>
+                                                        <constraint firstAttribute="width" constant="44" id="ahN-y8-ciN"/>
+                                                    </constraints>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="IMl-7d-kNY" userLabel="Item Title Label">
+                                                    <rect key="frame" x="88" y="-0.33333333333333215" width="170" height="44.333333333333329"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="44" id="CzQ-6V-GAm"/>
+                                                    </constraints>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="9" translatesAutoresizingMaskIntoConstraints="NO" id="NYv-ul-KtR" userLabel="Item Price Label">
+                                                    <rect key="frame" x="258" y="-0.33333333333333215" width="88" height="44.333333333333329"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="44" id="CfI-YG-esP"/>
+                                                        <constraint firstAttribute="width" constant="88" id="hZP-yv-8Zf"/>
+                                                    </constraints>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="NVd-Ou-Ivz" firstAttribute="centerY" secondItem="frG-a8-jcH" secondAttribute="centerY" id="5kA-G9-58S"/>
+                                                <constraint firstItem="IMl-7d-kNY" firstAttribute="trailing" secondItem="NYv-ul-KtR" secondAttribute="leading" id="8Ey-1a-bMk"/>
+                                                <constraint firstItem="NVd-Ou-Ivz" firstAttribute="leading" secondItem="brF-Jp-3Jh" secondAttribute="trailing" id="AcW-BY-X2Q"/>
+                                                <constraint firstItem="NYv-ul-KtR" firstAttribute="trailing" secondItem="frG-a8-jcH" secondAttribute="trailing" id="FRt-04-AH6"/>
+                                                <constraint firstItem="IMl-7d-kNY" firstAttribute="leading" secondItem="NVd-Ou-Ivz" secondAttribute="trailing" id="Q3E-GL-shJ"/>
+                                                <constraint firstItem="brF-Jp-3Jh" firstAttribute="centerY" secondItem="frG-a8-jcH" secondAttribute="centerY" id="Yu2-sP-hbx"/>
+                                                <constraint firstItem="NYv-ul-KtR" firstAttribute="centerY" secondItem="frG-a8-jcH" secondAttribute="centerY" id="cGT-jB-6mT"/>
+                                                <constraint firstItem="IMl-7d-kNY" firstAttribute="centerY" secondItem="frG-a8-jcH" secondAttribute="centerY" id="kru-Em-gkr"/>
+                                                <constraint firstItem="brF-Jp-3Jh" firstAttribute="leading" secondItem="frG-a8-jcH" secondAttribute="leading" id="qH6-Qm-dxz"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="ItemImageView" destination="brF-Jp-3Jh" id="8ez-Hr-ozS"/>
+                                            <outlet property="ItemPriceLabel" destination="NYv-ul-KtR" id="n55-uN-mlI"/>
+                                            <outlet property="ItemQuantityLabel" destination="NVd-Ou-Ivz" id="ywW-AU-RXi"/>
+                                            <outlet property="ItemTitleLabel" destination="IMl-7d-kNY" id="E72-gW-s51"/>
+                                        </connections>
+                                    </tableViewCell>
+                                </prototypes>
+                            </tableView>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="S8d-7f-RYg" firstAttribute="trailing" secondItem="z0A-66-xL2" secondAttribute="trailing" constant="-22" id="3pn-k3-xg6"/>
+                            <constraint firstItem="Zxm-Nb-txV" firstAttribute="trailing" secondItem="z0A-66-xL2" secondAttribute="trailing" constant="-22" id="8kT-nh-0nW"/>
+                            <constraint firstItem="Zxm-Nb-txV" firstAttribute="bottom" secondItem="sOl-ES-Ual" secondAttribute="top" constant="-44" id="CSM-wy-SYm"/>
+                            <constraint firstItem="Zxm-Nb-txV" firstAttribute="leading" secondItem="z0A-66-xL2" secondAttribute="leading" constant="22" id="SJK-rq-yBL"/>
+                            <constraint firstItem="S8d-7f-RYg" firstAttribute="leading" secondItem="z0A-66-xL2" secondAttribute="leading" constant="22" id="dqv-H2-whC"/>
+                            <constraint firstItem="Zxm-Nb-txV" firstAttribute="top" secondItem="S8d-7f-RYg" secondAttribute="bottom" id="nHn-on-Icp"/>
+                            <constraint firstItem="S8d-7f-RYg" firstAttribute="top" secondItem="gGl-U0-vIa" secondAttribute="bottom" constant="44" id="nzU-Qb-U3e"/>
+                            <constraint firstItem="Zxm-Nb-txV" firstAttribute="centerX" secondItem="z0A-66-xL2" secondAttribute="centerX" id="qdY-zL-nqd"/>
+                            <constraint firstItem="S8d-7f-RYg" firstAttribute="centerX" secondItem="z0A-66-xL2" secondAttribute="centerX" id="yKV-tT-glC"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="WineRequestDetailsCloseUIButton" destination="acw-6W-2it" id="r5N-cp-dkp"/>
+                        <outlet property="WineRequestDetailsTableView" destination="Zxm-Nb-txV" id="Ynn-YP-cFa"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Xrn-XJ-n9G" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-1566" y="3705"/>
+        </scene>
         <!--Breakfast Request Details View Controller-->
         <scene sceneID="vqs-8f-FrV">
             <objects>
