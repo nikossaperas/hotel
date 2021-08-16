@@ -7,28 +7,28 @@ using UIKit;
 
 namespace Hotel.iOS
 {
-    public partial class ServiceRequestNotificationViewController : AbstractViewController
-    {
-        public string NotificationMessage { get; set; }
-        public string NotificationData { get; set; }
-        public string NotificationId { get; set; }
+	public partial class ServiceRequestNotificationViewController : AbstractViewController
+	{
+		public string NotificationMessage { get; set; }
+		public string NotificationData { get; set; }
+		public string NotificationId { get; set; }
 
-        private string requestedServiceKey;
-        private string requestedServiceType;
-        private string requestedServiceStatusString;
+		private string requestedServiceKey;
+		private string requestedServiceType;
+		private string requestedServiceStatusString;
 
 		private LOTAnimationView AnimationView { get; set; }
 
-		public ServiceRequestNotificationViewController (IntPtr handle) : base (handle)
-        {
-        }
+		public ServiceRequestNotificationViewController(IntPtr handle) : base(handle)
+		{
+		}
 
-        public override void ViewDidLoad()
-        {
+		public override void ViewDidLoad()
+		{
 			UpdateView();
-			
-			base.ViewDidLoad();            
-        }
+
+			base.ViewDidLoad();
+		}
 
 		private void UpdateView()
 		{
@@ -37,10 +37,10 @@ namespace Hotel.iOS
 				string[] dataItems = this.NotificationData.Split("$", StringSplitOptions.RemoveEmptyEntries);
 
 				if (dataItems.Length < 3)
-                {
+				{
 					(UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
 					return;
-				}					
+				}
 
 				this.requestedServiceKey = dataItems[0];
 				this.requestedServiceType = dataItems[1];
@@ -62,15 +62,15 @@ namespace Hotel.iOS
 			else if (this.requestedServiceStatusString.ToLower() == Enums.BasicServiceRequestsStatus.Declined.ToString().ToLower())
 				animationName = "requested_service_declined";
 
-			if(string.IsNullOrEmpty(animationName))
-               return;
-			
+			if (string.IsNullOrEmpty(animationName))
+				return;
+
 			this.AnimationView = LOTAnimationView.AnimationNamed(animationName);
 			this.AnimationView.ContentMode = UIViewContentMode.ScaleAspectFill;
 			this.AnimationView.LoopAnimation = false;
 			//this.AnimationView.RepeatCount = 2;
 			this.AnimationView.AnimationSpeed = 1;
-						
+
 			this.ServiceRequestNotificationImageUIView.AddSubview(this.AnimationView);
 
 			this.AnimationView.TranslatesAutoresizingMaskIntoConstraints = false;
@@ -78,8 +78,8 @@ namespace Hotel.iOS
 			NSLayoutConstraint.Create(this.AnimationView, NSLayoutAttribute.Height, NSLayoutRelation.Equal, this.ServiceRequestNotificationImageUIView, NSLayoutAttribute.Width, 1f, 0).Active = true;
 			NSLayoutConstraint.Create(this.AnimationView, NSLayoutAttribute.CenterX, NSLayoutRelation.Equal, this.ServiceRequestNotificationImageUIView, NSLayoutAttribute.CenterX, 1f, 0).Active = true;
 			NSLayoutConstraint.Create(this.AnimationView, NSLayoutAttribute.CenterY, NSLayoutRelation.Equal, this.ServiceRequestNotificationImageUIView, NSLayoutAttribute.CenterY, 1f, 0).Active = true;
-					
-			
+
+
 			if (!this.AnimationView.IsAnimationPlaying)
 			{
 				this.AnimationView.AnimationProgress = 0;
@@ -114,6 +114,10 @@ namespace Hotel.iOS
 					{
 						return "baggage request";
 					}
+				case nameof(BreakfastRequest):
+					{
+						return "breakfast request";
+					}
 				default:
 					{
 						return null;
@@ -138,7 +142,7 @@ namespace Hotel.iOS
 		public override void Activated()
 		{
 			UpdateView();
-			BindSubscriptions();					
+			BindSubscriptions();
 			base.Activated();
 		}
 
