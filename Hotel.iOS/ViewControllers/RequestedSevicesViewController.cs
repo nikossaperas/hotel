@@ -26,6 +26,7 @@ namespace Hotel.iOS
         private MealRequestDetailsViewController MealRequestDetailsViewController;
         private TransferRequestDetailsViewController TransferRequestDetailsViewController;
         private BreakfastRequestDetailsViewController BreakfastRequestDetailsViewController;
+        private WineRequestDetailsViewController WineRequestDetailsViewController;
 
         public RequestedSevicesViewController(IntPtr handle) : base(handle)
         {
@@ -383,6 +384,12 @@ namespace Hotel.iOS
                 this.BreakfastRequestDetailsViewController.Set(breakfastRequestSelectedItem, new DetailsDismissedListener(this));
                 this.BreakfastRequestDetailsViewController.Show();
             }
+            else if(selectedItem is WineRequest wineRequestSelectedItem)
+            {
+                this.WineRequestDetailsViewController = WineRequestDetailsViewController.Create();
+                this.WineRequestDetailsViewController.Set(wineRequestSelectedItem, new DetailsDismissedListener(this));
+                this.WineRequestDetailsViewController.Show();
+            }
         }
 
         private void GoToTransferInProgressViewController(string requestKey)
@@ -407,6 +414,7 @@ namespace Hotel.iOS
             this.MealRequestDetailsViewController = null;
             this.TransferRequestDetailsViewController = null;
             this.BreakfastRequestDetailsViewController = null;
+            this.WineRequestDetailsViewController = null;
         }
 
         public void SelectRow(int rowIndex,int buttonSelectionIndex)

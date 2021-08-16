@@ -377,5 +377,17 @@ namespace Hotel.iOS.Factories
 
 			return result;
 		}
+
+		public static BarBasketProduct FromWineRequestBasketItemModel(WineRequestBasketItem model)
+        {
+			return new BarBasketProduct
+			{
+				 Id = model.Id,
+				 Price = model.Price,
+				 Title = model.Title,
+				 Image = model.Title.Replace(" ",""),
+				 Quantity = model.Quantity
+			};
+        }
 	}
 }

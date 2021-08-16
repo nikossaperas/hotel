@@ -55,6 +55,7 @@
 			TransferRequestDetailsViewController,
 			ServiceRequestNotificationViewController,
 			BreakfastRequestDetailsViewController,
+			WineRequestDetailsViewController,
 			BasicNotificationViewController
 		}
 
