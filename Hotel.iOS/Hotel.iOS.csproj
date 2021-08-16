@@ -496,6 +496,14 @@
       <DependentUpon>WineRequestBasketOrderItemTableViewCell.cs</DependentUpon>
     </Compile>
     <Compile Include="Factories\WineRequestModelsFactory.cs" />
+    <Compile Include="TableCells\WineRequestDetailsItemTableViewCell.cs" />
+    <Compile Include="TableCells\WineRequestDetailsItemTableViewCell.designer.cs">
+      <DependentUpon>WineRequestDetailsItemTableViewCell.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewControllers\WineRequestDetailsViewController.cs" />
+    <Compile Include="ViewControllers\WineRequestDetailsViewController.designer.cs">
+      <DependentUpon>WineRequestDetailsViewController.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">
