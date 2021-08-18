@@ -1253,10 +1253,18 @@
     <ImageAsset Include="Assets.xcassets\BarmanSpeechBubble.imageset\BarmanSpeechBubble%403x.png">
       <Visible>false</Visible>
     </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Cereals.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Cereals.imageset\Cereals.jpg" />
-    <ImageAsset Include="Assets.xcassets\Cereals.imageset\Cereals%402x.jpg" />
-    <ImageAsset Include="Assets.xcassets\Cereals.imageset\Cereals%403x.jpg" />
+    <ImageAsset Include="Assets.xcassets\Cereals.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Cereals.imageset\Cereals.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Cereals.imageset\Cereals%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Cereals.imageset\Cereals%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
