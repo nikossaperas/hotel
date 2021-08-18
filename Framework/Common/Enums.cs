@@ -215,7 +215,7 @@ namespace Framework.Common
 
 		public enum AmenitiesRequest
 		{
-			Sleepers,
+			Slippers,
 			Towels,
 			ToiletPapper,
 			ExtraPillow

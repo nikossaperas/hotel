@@ -130,7 +130,7 @@ namespace Framework.Models
 		ColdCuts,
 		Eggs,
 		Spreads,
-		Serials
+		Cereals
 	}
 
 	public class BreakfastMenuItemFlatModel : BreakfastMenuItemModel

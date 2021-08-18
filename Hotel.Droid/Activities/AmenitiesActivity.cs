@@ -79,7 +79,7 @@ namespace Hotel.Droid.Activities
 			List<string> actionData = new List<string>();
 
 			if (this.sleepersCheckBox.Checked)
-				actionData.Add(Enums.AmenitiesRequest.Sleepers.ToString());
+				actionData.Add(Enums.AmenitiesRequest.Slippers.ToString());
 			if (this.towelsCheckBox.Checked)
 				actionData.Add(Enums.AmenitiesRequest.Towels.ToString());
 			if (this.toiletPaperCheckBox.Checked)

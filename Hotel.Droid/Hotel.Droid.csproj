@@ -1154,7 +1154,7 @@
     <AndroidResource Include="Resources\drawable\Savory.jpg" />
   </ItemGroup>
   <ItemGroup>
-    <AndroidResource Include="Resources\drawable\Serials.jpg" />
+    <AndroidResource Include="Resources\drawable\Cereals.jpg" />
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\drawable\Spreads.jpg" />

@@ -85,11 +85,11 @@ namespace Hotel.iOS
                 UITableViewCell tableCell = null;
                 switch (indexPath.Row)
                 {
-                    case (int)Enums.AmenitiesRequest.Sleepers:
+                    case (int)Enums.AmenitiesRequest.Slippers:
                         {
                             tableCell = tableView.DequeueReusableCell("AmenitiesAvailiableUITableViewCell");
                             tableCell.SelectionStyle = UITableViewCellSelectionStyle.None;
-                            tableCell.Tag = (int)Enums.AmenitiesRequest.Sleepers;
+                            tableCell.Tag = (int)Enums.AmenitiesRequest.Slippers;
 
                             if (tableCell is AmenitiesAvailiableUITableViewCell amenitiesAvailiableUITableViewCell)
                                 amenitiesAvailiableUITableViewCell.CheckBoxLabel.Text = "Sleepers";

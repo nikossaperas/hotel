@@ -99,9 +99,9 @@ namespace Hotel.Droid.Adapters
 							itemHolder.Image.SetImageResource(Resource.Drawable.Savory);
 							break;
 						}
-					case nameof(BreakfastMenuCategory.Serials):
+					case nameof(BreakfastMenuCategory.Cereals):
 						{
-							itemHolder.Image.SetImageResource(Resource.Drawable.Serials);
+							itemHolder.Image.SetImageResource(Resource.Drawable.Cereals);
 							break;
 						}
 					case nameof(BreakfastMenuCategory.Spreads):
