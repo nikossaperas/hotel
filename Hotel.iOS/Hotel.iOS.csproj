@@ -992,9 +992,6 @@
     <ImageAsset Include="Assets.xcassets\Savory.imageset\Contents.json">
       <Visible>false</Visible>
     </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Serials.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
     <ImageAsset Include="Assets.xcassets\Spreads.imageset\Contents.json">
       <Visible>false</Visible>
     </ImageAsset>
@@ -1053,15 +1050,6 @@
       <Visible>false</Visible>
     </ImageAsset>
     <ImageAsset Include="Assets.xcassets\Savory.imageset\Savory%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Serials.imageset\Serials.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Serials.imageset\Serials%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Serials.imageset\Serials%403x.jpg">
       <Visible>false</Visible>
     </ImageAsset>
     <ImageAsset Include="Assets.xcassets\Spreads.imageset\Spreads.jpg">
@@ -1265,6 +1253,18 @@
     <ImageAsset Include="Assets.xcassets\BarmanSpeechBubble.imageset\BarmanSpeechBubble%403x.png">
       <Visible>false</Visible>
     </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Cereals.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Cereals.imageset\Cereals.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Cereals.imageset\Cereals%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Cereals.imageset\Cereals%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -1416,6 +1416,7 @@
     <Folder Include="Assets.xcassets\SpeechBubbleAnswer.imageset\" />
     <Folder Include="Assets.xcassets\WineImageLoading.imageset\" />
     <Folder Include="Assets.xcassets\BarmanSpeechBubble.imageset\" />
+    <Folder Include="Assets.xcassets\Cereals.imageset\" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup />
