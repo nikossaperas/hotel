@@ -92,7 +92,7 @@ namespace Hotel.iOS
                             tableCell.Tag = (int)Enums.AmenitiesRequest.Slippers;
 
                             if (tableCell is AmenitiesAvailiableUITableViewCell amenitiesAvailiableUITableViewCell)
-                                amenitiesAvailiableUITableViewCell.CheckBoxLabel.Text = "Sleepers";
+                                amenitiesAvailiableUITableViewCell.CheckBoxLabel.Text = "Slippers";
 
                             break;
                         }
