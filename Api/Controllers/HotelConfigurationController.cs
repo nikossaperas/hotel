@@ -13,14 +13,15 @@ namespace Api.Controllers
 	public class HotelConfigurationController: ControllerBase
 	{
 		private IHotelServicesConfigurationService HotelServicesConfigurationService { get; set; }
-		private ILogger<HotelServicesController> Logger { get; set; }
+		private ILogger<HotelConfigurationController> Logger { get; set; }
 
-		public HotelConfigurationController(IHotelServicesConfigurationService hotelServicesConfigurationService, ILogger<HotelServicesController> logger)
+		public HotelConfigurationController(IHotelServicesConfigurationService hotelServicesConfigurationService, ILogger<HotelConfigurationController> logger)
 		{
 			this.HotelServicesConfigurationService = hotelServicesConfigurationService;
 			this.Logger = logger;
 		}
 
+		[Route("/HotelServicesConfiguration/IsServiceRealTime/{serviceName}")]
 		[Route("IsServiceRealTime/{serviceName}")]
 		[HttpGet]
 		[RequireHttps]
@@ -40,8 +41,9 @@ namespace Api.Controllers
 			{
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
-		}
-		 
+		}		  
+
+		[HttpGet,Route("/HotelServicesConfiguration/GetConfiguration")]	
 		[HttpGet,Route("GetConfiguration")]		 
 		[RequireHttps]
 		public async Task<IActionResult> GetConfiguration()

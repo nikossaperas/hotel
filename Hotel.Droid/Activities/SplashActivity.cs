@@ -142,13 +142,7 @@ namespace Hotel.Droid.Activities
 			}
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
-			{
-				this.hotelConfigurationModelJson = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
-				if (!string.IsNullOrEmpty(this.hotelConfigurationModelJson))
-				{
-					return null;
-				}					
-
+			{	
 				HotelHttpClient httpClient = null;
 				try
 				{

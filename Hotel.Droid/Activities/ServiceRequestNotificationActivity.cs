@@ -115,7 +115,7 @@ namespace Hotel.Droid.Activities
 					}
 				default:
 					{
-						return null;
+						return "request";
 					}
 			}
 		}

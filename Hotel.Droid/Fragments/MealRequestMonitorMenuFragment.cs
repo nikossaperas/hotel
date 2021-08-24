@@ -83,8 +83,14 @@ namespace Hotel.Droid.Fragments
 			//Hide the textView
 			this.txtMessage.Visibility = ViewStates.Gone;
 
+
+			this.submitButton.Click -= SubmitButton_Click;
 			this.submitButton.Click += SubmitButton_Click;
+			
+			this.cancelButton.Click -= CancelButton_Click;			
 			this.cancelButton.Click += CancelButton_Click;
+			
+			this.addFab.Click -= AddFab_Click;
 			this.addFab.Click += AddFab_Click;
 
 			this.addFab.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor() });

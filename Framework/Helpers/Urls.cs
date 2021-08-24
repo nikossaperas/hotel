@@ -14,21 +14,11 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/UpdateStatus/TransferRequest/{updateItemKey}/{newStatus}/{partnerInstallationId ?? "NaN"}";
 		}
 
-		public static string GetIsRealTimeServiceUrl(string serviceName)
-		{
-			return $"https://{Constants.ApplicationDomain}/HotelServicesConfiguration/IsServiceRealTime/{serviceName}";
-		}
-
 		public static string GetHotelConfiguration()
-		{
-			return $"https://{Constants.ApplicationDomain}/HotelServicesConfiguration/GetConfiguration";
-		}
-
-		public static string GetHotelConfigurationUrl()
 		{
 			return $"https://{Constants.ApplicationDomain}/HotelConfiguration/GetConfiguration";
 		}
-
+		
 		public static string GetMealRequestStatusUpdateUrl(string updateItemKey, string newStatus, string partnerInstallationId = null)
 		{
 			return $"https://{Constants.ApplicationDomain}/UpdateStatus/MealRequest/{updateItemKey}/{newStatus}/{partnerInstallationId ?? "NaN"}";
@@ -62,11 +52,6 @@ namespace Framework.Helpers
 		public static string GetSendWineRequestNotificationToPartnerUrl(string key)
 		{
 			return $"https://{Constants.ApplicationDomain}/Notifications/SendWineRequestNotificationToPartners/{key}";
-		}
-
-		public static string GetLiteralsUrl()
-		{
-			return $"https://{Constants.ApplicationDomain}/literals";
 		}
 
 		public static string GetSubmitPaymentUrl(string requestKey, string requestType, string installationId, string paymentId)
@@ -163,12 +148,6 @@ namespace Framework.Helpers
 		{
 			return $"https://{Constants.ApplicationDomain}/InfoItemsImages/{imageName}";
 		}
-
-		public static string GetInfoItemImageUrl(string imageName,int width,int height)
-		{
-			return $"https://{Constants.ApplicationDomain}/InfoItemsImages/{imageName}/{width}/{height}";
-		}
-
 		public static string GetVerifyPartnerUrl(string partnerCode, string installationId)
 		{
 			return $"https://{Constants.ApplicationDomain}/VerifyPartner/{partnerCode}/{installationId}";
@@ -182,11 +161,6 @@ namespace Framework.Helpers
 		public static string GetEventsImageUrl(string imageName)
 		{
 			return $"https://{Constants.ApplicationDomain}/EventsImages/{imageName}";
-		}
-
-		public static string GetBreakfastImageUrl(string imageName)
-		{
-			return $"https://{Constants.ApplicationDomain}/BreakfastImages/{imageName}";
 		}
 
 		public static string GetBreakfastImageUrl(string imageName, int width, int height)
@@ -227,11 +201,6 @@ namespace Framework.Helpers
 		public static string GetPostSunbedRequestsUrl()
 		{
 			return $"https://{Constants.ApplicationDomain}/SubmitSunbedRequests";
-		}
-
-		public static string GetGifImageUrl(string imageName, int width, int height)
-		{
-			return $"https://{Constants.ApplicationDomain}/GifImages/{imageName}/{width}/{height}";
-		}
+		}	
 	}
 }
