@@ -4325,7 +4325,7 @@
                             </label>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="LsT-My-sfG">
                                 <rect key="frame" x="0.0" y="221" width="390" height="589"/>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="calibratedRGB"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="HotelShopProductsTableViewCell" rowHeight="235" id="6cW-Jd-DAi" customClass="HotelShopProductsTableViewCell">
                                         <rect key="frame" x="0.0" y="24.333333969116211" width="390" height="235"/>
@@ -4350,12 +4350,14 @@
                                                             </constraints>
                                                         </imageView>
                                                     </subviews>
+                                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="132" id="CZp-Oh-gUT"/>
                                                     </constraints>
                                                 </stackView>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="8" translatesAutoresizingMaskIntoConstraints="NO" id="MTp-Aa-tvE" userLabel="Product One Title Label">
                                                     <rect key="frame" x="2.6666666666666714" y="140.66666666666666" width="189.66666666666663" height="44"/>
+                                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="44" id="yAw-bX-LMU"/>
                                                     </constraints>
@@ -4365,6 +4367,7 @@
                                                 </label>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="IFh-zL-cPf" userLabel="Product One Price Label">
                                                     <rect key="frame" x="2.6666666666666714" y="185.66666666666666" width="189.66666666666663" height="44"/>
+                                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="44" id="B8p-dX-dMc"/>
                                                     </constraints>
@@ -4374,6 +4377,7 @@
                                                 </label>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="8" translatesAutoresizingMaskIntoConstraints="NO" id="VEL-Aa-F2O" userLabel="Product Two Title Label">
                                                     <rect key="frame" x="197.66666666666669" y="140.66666666666666" width="189.66666666666669" height="44"/>
+                                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="44" id="tWg-CB-Ieg"/>
                                                     </constraints>
@@ -4383,6 +4387,7 @@
                                                 </label>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8z4-Fh-jg8" userLabel="Product Two Price Label">
                                                     <rect key="frame" x="197.66666666666669" y="185.66666666666666" width="189.66666666666669" height="44"/>
+                                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="44" id="olD-9L-wUP"/>
                                                     </constraints>
@@ -4391,6 +4396,7 @@
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                             </subviews>
+                                            <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="calibratedRGB"/>
                                             <constraints>
                                                 <constraint firstItem="MTp-Aa-tvE" firstAttribute="width" secondItem="r2E-Yw-jvS" secondAttribute="width" multiplier="0.5" id="6gq-fv-whj"/>
                                                 <constraint firstItem="IFh-zL-cPf" firstAttribute="bottom" secondItem="sYc-HB-5XT" secondAttribute="bottom" constant="-5.5" id="A89-bC-IMY"/>
@@ -4410,6 +4416,7 @@
                                                 <constraint firstItem="8z4-Fh-jg8" firstAttribute="centerX" secondItem="r2E-Yw-jvS" secondAttribute="centerX" multiplier="1.5" id="yVu-mf-bPH"/>
                                             </constraints>
                                         </tableViewCellContentView>
+                                        <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="calibratedRGB"/>
                                         <connections>
                                             <outlet property="HotelShopProductOneImageView" destination="Kbc-WE-HXo" id="XmV-oq-Ff7"/>
                                             <outlet property="HotelShopProductOnePriceLabel" destination="IFh-zL-cPf" id="Lxe-nL-oDL"/>
