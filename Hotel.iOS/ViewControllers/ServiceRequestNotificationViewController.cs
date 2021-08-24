@@ -120,7 +120,7 @@ namespace Hotel.iOS
 					}
 				default:
 					{
-						return null;
+						return "request";
 					}
 			}
 		}

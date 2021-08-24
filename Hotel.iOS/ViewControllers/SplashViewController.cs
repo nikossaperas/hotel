@@ -53,22 +53,7 @@ namespace Hotel.iOS
 
             Task.Run(async () =>
             {
-                string hotelConfigurationJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
-                if(!string.IsNullOrEmpty(hotelConfigurationJsonString))
-                {
-                    //ServicesProvider.StaticDataHolder.AddStaticObject(iOSEnums.StaticObjectsKeys.HouseModels.ToString(), Newtonsoft.Json.JsonConvert.DeserializeObject<List<House>>(roomsJsonString));
-                    
-                    InvokeOnMainThread(() =>
-                    {
-                        StartUpActivityIndicator.StopAnimating();
-                        StartUpActivityIndicator.Hidden = true;
-                        GoToMainController();
-                    });
-
-                    return;
-                }
-
-                hotelConfigurationJsonString = await iOSUtils.GetJson(Urls.GetHotelConfiguration(), this._getHouseModelsCts.Token, minutesTimeout: 2);
+                string hotelConfigurationJsonString = await iOSUtils.GetJson(Urls.GetHotelConfiguration(), this._getHouseModelsCts.Token, minutesTimeout: 2);
                 if (!string.IsNullOrEmpty(hotelConfigurationJsonString))
                 {
                     ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(), hotelConfigurationJsonString, TimeSpan.MaxValue);

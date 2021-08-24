@@ -173,6 +173,7 @@ namespace Api.Services.HotelServices
 					int currentStatus;
 					string installationId;
 					string jsonPatch;
+				
 					switch (hotelServiceType)
 					{
 						case nameof(MealRequest):
@@ -188,6 +189,7 @@ namespace Api.Services.HotelServices
 									return false;
 								}
 
+								this.Logger.LogInformation($"Updating Status Request for {hotelServiceType} with key {requestKey} - current status {((MealRequest)currentModel).Status} - new status {(Enums.MealRequestStatus)newStatus}");
 								jsonPatch = GetJsonPatchForStatusUpdate(installationId, newStatus, partnerInstallationId);
 
 								break;
@@ -204,7 +206,8 @@ namespace Api.Services.HotelServices
 								{
 									return false;
 								}
-
+								
+								this.Logger.LogInformation($"Updating Status Request for {hotelServiceType} with key {requestKey} - current status {((BreakfastRequest)currentModel).Status} - new status {(Enums.BasicServiceRequestsStatus)newStatus}");
 								jsonPatch = GetJsonPatchForStatusUpdate(installationId, newStatus, partnerInstallationId);
 
 								break;
@@ -222,6 +225,7 @@ namespace Api.Services.HotelServices
 									return false;
 								}
 
+								this.Logger.LogInformation($"Updating Status Request for {hotelServiceType} with key {requestKey} - current status {((WineRequest)currentModel).Status} - new status {(Enums.WineRequestStatus)newStatus}");
 								jsonPatch = GetJsonPatchForStatusUpdate(installationId, newStatus, partnerInstallationId);
 
 								break;
@@ -239,6 +243,7 @@ namespace Api.Services.HotelServices
 									return false;
 								}
 
+								this.Logger.LogInformation($"Updating Status Request for {hotelServiceType} with key {requestKey} - current status {((TransferRequest)currentModel).Status} - new status {(Enums.TransferRequestStatus)newStatus}");
 								jsonPatch = GetJsonPatchForStatusUpdate(installationId, newStatus, partnerInstallationId);
 
 								break;
@@ -255,17 +260,17 @@ namespace Api.Services.HotelServices
 					{
 						case nameof(MealRequest):
 							{
-								this.Logger.LogInformation($"Update Status Result for {hotelServiceType} with key {requestKey} - current status {(Enums.MealRequestStatus)currentStatus} - new status {(Enums.MealRequestStatus)newStatus} - Success: {result} ");
+								this.Logger.LogInformation($"Updated Status Result for {hotelServiceType} with key {requestKey} - current status {(Enums.MealRequestStatus)currentStatus} - new status {(Enums.MealRequestStatus)newStatus} - Success: {result} ");
 								break;
 							}
 							case nameof(BreakfastRequest):
 							{
-								this.Logger.LogInformation($"Update Status Result for {hotelServiceType} with key {requestKey} - current status {(Enums.BasicServiceRequestsStatus)currentStatus} - new status {(Enums.BasicServiceRequestsStatus)newStatus} - Success: {result} ");
+								this.Logger.LogInformation($"Updated Status Result for {hotelServiceType} with key {requestKey} - current status {(Enums.BasicServiceRequestsStatus)currentStatus} - new status {(Enums.BasicServiceRequestsStatus)newStatus} - Success: {result} ");
 								break;
 							}
 						case nameof(WineRequest):
 							{
-								this.Logger.LogInformation($"Update Status Result for {hotelServiceType} with key {requestKey} - current status {(Enums.WineRequestStatus)currentStatus} - new status {(Enums.WineRequestStatus)newStatus} - Success: {result} ");
+								this.Logger.LogInformation($"Updated Status Result for {hotelServiceType} with key {requestKey} - current status {(Enums.WineRequestStatus)currentStatus} - new status {(Enums.WineRequestStatus)newStatus} - Success: {result} ");
 								break;
 							}
 						case nameof(TransferRequest):
