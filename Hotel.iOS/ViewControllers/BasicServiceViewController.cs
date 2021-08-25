@@ -209,8 +209,8 @@ namespace Hotel.iOS.ViewControllers
 				bool isRealTime = false;
 				if (!string.IsNullOrEmpty(hotelConfigurationJsonString))
 				{
-					HotelConfiguration servicesConfiguration = JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationJsonString);
-					servicesConfiguration.ServicesConfiguration.TryGetValue(this.ServiceType, out bool isRelaTimeValue);
+					HotelConfiguration hotelConfiguration = JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationJsonString);
+					hotelConfiguration.ServicesConfiguration.TryGetValue(this.ServiceType, out bool isRelaTimeValue);
 					isRealTime = isRelaTimeValue;
 				}
 
@@ -242,7 +242,7 @@ namespace Hotel.iOS.ViewControllers
 				//Send Notification Partner
 				_ = Task.Run(async () =>
 				{
-				   await SendNotificationBasicServiceRequestPartner(Utils.GetServiceRequestUrl(this.ServiceRequestCollectionName), this.BasicServiceRequest.Key);
+				   await SendNotificationBasicServiceRequestPartner(Utils.GetServiceType(this.ServiceRequestCollectionName), this.BasicServiceRequest.Key);
 			    });
 
 				if (isRealTime)
@@ -330,11 +330,9 @@ namespace Hotel.iOS.ViewControllers
 			try
 			{
 				var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
-				var firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
 
 				var headers = new Dictionary<string, string>();
-				headers.Add("ServerAPIToken", serverAPIToken);
-				headers.Add("FirebaseUserToken", firebaseUserToken);
+				headers.Add("ServerAPIToken", serverAPIToken);				
 
 				await iOSUtils.GetJson(Urls.GetSendBasicServiceRequestNotificationToPartnerUrl(serviceType, key), CancellationToken.None, headers);
 			}

@@ -217,13 +217,22 @@ namespace Hotel.iOS
 
         private void ShowBasket()
         {
+            if (!UIHelpers.IsViewControllerVisible(this))
+                return;
+
             if (ServicesProvider.WineRequestBasket.GetBasketCount() > 0 && this.SelectedCategoryIndex != null)
             {
+                if (this.BasketButton.IsDisposedOrNull() || this.BasketItemsCountBadgeUILabel.IsDisposedOrNull())
+                    return;
+
                 this.BasketButton.Hidden = false;
                 this.BasketItemsCountBadgeUILabel.Text = ServicesProvider.WineRequestBasket.GetBasketCount().ToString();
             }
             else
             {
+                if (this.BasketButton.IsDisposedOrNull() || this.BasketItemsCountBadgeUILabel.IsDisposedOrNull())
+                    return;
+
                 this.BasketButton.Hidden = true;
                 this.BasketItemsCountBadgeUILabel.Text = null;
             }
