@@ -56,7 +56,7 @@ namespace Hotel.iOS
                 string hotelConfigurationJsonString = await iOSUtils.GetJson(Urls.GetHotelConfiguration(), this._getHouseModelsCts.Token, minutesTimeout: 2);
                 if (!string.IsNullOrEmpty(hotelConfigurationJsonString))
                 {
-                    ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(), hotelConfigurationJsonString, TimeSpan.MaxValue);
+                    ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(), hotelConfigurationJsonString, TimeSpan.FromDays(365));
                     
                     InvokeOnMainThread(() =>
                     {

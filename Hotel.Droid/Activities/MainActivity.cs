@@ -44,16 +44,16 @@ namespace Hotel.Droid.Activities
 			ShowPage(Resource.Id.nav_home);
 		}
 
-		private void InitFlow()
-		{
-			
-		}
-
 		private void Init()
 		{
 			this.ParentView = FindViewById<View>(Resource.Id.fragment_container);
 			BindSubscriptions();
 			InitFlow();			
+		}
+
+		private void InitFlow()
+		{
+			
 		}
 
 		public bool IsPlayServicesAvailable()
