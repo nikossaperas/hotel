@@ -154,7 +154,7 @@ namespace Hotel.Droid.Activities
 						this.hotelConfigurationModelJson = resultsResponse.Content.ReadAsStringAsync().Result;
 
 						if (!string.IsNullOrEmpty(this.hotelConfigurationModelJson))
-							ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(), this.hotelConfigurationModelJson, TimeSpan.MaxValue);
+							ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(), this.hotelConfigurationModelJson, TimeSpan.FromDays(365));
 					};
 
 					GetHotelConfiguration().Wait();
