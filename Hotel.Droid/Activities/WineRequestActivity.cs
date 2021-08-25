@@ -372,6 +372,9 @@ namespace Hotel.Droid.Activities
 
 		private void ShowBasket()
 		{
+			if (!UIHelper.IsActivityVisible(this))
+				return;
+
 			if (ServicesProvider.WineRequestBasket.GetBasketCount() > 0 && this.SelectedCategoryIndex != null)
 			{
 				this.BarBasketConstraintLayout.Visibility = ViewStates.Visible;
