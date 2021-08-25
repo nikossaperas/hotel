@@ -24,6 +24,7 @@ namespace Hotel.iOS.Services
                 builder.Register(c => new SunbedRequestBasket()).As<ISunbedRequestBasket>().SingleInstance();
                 builder.Register(c => new Account()).As<IAccount>().SingleInstance();
                 builder.Register(c => new FileCache()).As<ICache>().SingleInstance();
+                builder.RegisterDecorator(typeof(InMemoryCache), typeof(ICache));
                 builder.Register(c => new ImagesKeysHolder()).As<IImagesKeysHolder>().SingleInstance();
 
                 _container = builder.Build();

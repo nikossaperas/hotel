@@ -600,9 +600,9 @@ namespace Hotel.Droid.Activities
 			if (string.IsNullOrEmpty(hotelConfigurationJsonString))
 				return;
 
-			HotelConfiguration servicesConfiguration = JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationJsonString);
+			HotelConfiguration hotelConfiguration = JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationJsonString);
 			
-			servicesConfiguration.ServicesConfiguration.TryGetValue(this.ServiceType, out bool isRelaTimeValue);
+			hotelConfiguration.ServicesConfiguration.TryGetValue(this.ServiceType, out bool isRelaTimeValue);
 			bool isRealTime = isRelaTimeValue;
 
 			 //Non Real Time Requests are not canceled

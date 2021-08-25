@@ -29,7 +29,7 @@ using Stream = System.IO.Stream;
 
 namespace Hotel.Droid.Activities
 {
-	[Activity(ParentActivity = typeof(MainActivity), WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
+	[Activity(ParentActivity = typeof(BreakfastRequestsMonitorActivity), WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 
 	public class AddBreakfastMenuItemActivity : AbstractActivity
 	{

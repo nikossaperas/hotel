@@ -142,13 +142,7 @@ namespace Hotel.Droid.Activities
 			}
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
-			{
-				this.hotelConfigurationModelJson = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
-				if (!string.IsNullOrEmpty(this.hotelConfigurationModelJson))
-				{
-					return null;
-				}					
-
+			{	
 				HotelHttpClient httpClient = null;
 				try
 				{
@@ -160,7 +154,7 @@ namespace Hotel.Droid.Activities
 						this.hotelConfigurationModelJson = resultsResponse.Content.ReadAsStringAsync().Result;
 
 						if (!string.IsNullOrEmpty(this.hotelConfigurationModelJson))
-							ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(), this.hotelConfigurationModelJson, TimeSpan.MaxValue);
+							ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(), this.hotelConfigurationModelJson, TimeSpan.FromDays(365));
 					};
 
 					GetHotelConfiguration().Wait();
