@@ -154,27 +154,17 @@ namespace Hotel.iOS
                     if (ServicesProvider.FirebaseClient.User == null)
                     {
                         await Task.Run(async () => { await ServicesProvider.FirebaseClient.Authorize(); });
-
-                        if (!UIHelpers.IsViewControllerVisible(this))
-                            return;
-
-                        if (ServicesProvider.FirebaseClient.User == null)
-                        {
-                            ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
-                        }
-                        else
-                        {
-                            _ = Task.Run(() => { CheckForInProgressTransferRequests(); });
-                            DisableProgressBar();
-                            EnableButton();
-                        }
                     }
-                    else
-                    {
+
+                    if (!UIHelpers.IsViewControllerVisible(this))
+                        return;
+
+                    if (ServicesProvider.FirebaseClient.User != null)
                         _ = Task.Run(() => { CheckForInProgressTransferRequests(); });
-                        DisableProgressBar();
-                        EnableButton();
-                    }
+
+                    DisableProgressBar();
+                    EnableButton();
+                    
                 });
             });
         }
