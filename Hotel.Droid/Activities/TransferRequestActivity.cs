@@ -212,14 +212,7 @@ namespace Hotel.Droid.Activities
 
 				SetPickUpLocationUI(true);
 
-				if (ServicesProvider.FirebaseClient.Instance == null)
-				{
-					UIHelper.ShowSnackBar(this, GetString(Resource.String.general_error_message), Snackbar.LengthLong);
-				}
-				else
-				{
-					InitTransferRequestFlow();
-				}
+				InitFlow();				
 			}
 
 			//Hide the keyboard
@@ -975,11 +968,11 @@ namespace Hotel.Droid.Activities
 			}
 			else
 			{
-				InitTransferRequestFlow();
+				InitFlow();
 			}
 		}
 
-		private void InitTransferRequestFlow()
+		private void InitFlow()
 		{
 			if (InitializeLocationManager() && CheckGPSPermission())
 			{
