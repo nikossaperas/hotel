@@ -90,7 +90,7 @@ namespace Hotel.iOS
 
                 bool validReservationWithinDates = validReservation && isCurrentDateBeforeCheckOutDate;
 
-                InvokeOnMainThread(() =>
+                Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                 {
                     AccountUILabel.Text = validReservationWithinDates?
                     string.Format(iOSConstants.VerifiedReservation, roomNumber, checkOutDate)
@@ -156,7 +156,7 @@ namespace Hotel.iOS
                     }
                     else
                     {
-                        InvokeOnMainThread(() =>
+                        Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                         {
                             ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseTryAgain);
                         });
@@ -359,7 +359,7 @@ namespace Hotel.iOS
                     this.SubmitReservationClickRegulrator.Reset(nameof(VerifyReservationUIButton_TouchUpInside));
                 }
 
-                InvokeOnMainThread(() =>
+                Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                 {
                     this.HandleVerifyReservationResult(success, message,roomNumber,checkinDate,checkoutDate, reservationCode);
                 });

@@ -156,7 +156,7 @@ namespace Hotel.iOS
             Task.Run(async () =>
             {
                 var currentFirebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
-                InvokeOnMainThread(() =>
+                Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                 {
                     //goto PaymentViewController
                     if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
@@ -208,7 +208,7 @@ namespace Hotel.iOS
                 if (string.IsNullOrEmpty(message))
                     return;
 
-                InvokeOnMainThread(() =>
+                Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                 {
                     DisableChargeTheRoomButton();
                     DisableCreditCardButton();
@@ -255,7 +255,7 @@ namespace Hotel.iOS
             }
             else
             {
-                InvokeOnMainThread(() =>
+                Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                 {
                     EnableChargeTheRoomButton();
                     EnableCreditCardButton();
@@ -378,7 +378,7 @@ namespace Hotel.iOS
                 this.ChargeTheRoomButton.Enabled = false;
                 this.ChargeTheRoomActivityIndicator.StopAnimating();
 
-                InvokeOnMainThread(() =>
+                Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                 {
                     TTGSnackbar messageSnackbar = new TTGSnackbar("Request Charged")
                     {
@@ -408,7 +408,7 @@ namespace Hotel.iOS
                 this.ChargeTheRoomButton.Enabled = false;
                 this.ChargeTheRoomActivityIndicator.StopAnimating();
 
-                InvokeOnMainThread(() =>
+                Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                 {
                     TTGSnackbar messageSnackbar = new TTGSnackbar("Request Charged")
                     {
@@ -438,7 +438,7 @@ namespace Hotel.iOS
                 this.ChargeTheRoomButton.Enabled = false;
                 this.ChargeTheRoomActivityIndicator.StopAnimating();
 
-                InvokeOnMainThread(() =>
+                Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                 {
                     TTGSnackbar messageSnackbar = new TTGSnackbar("Request Charged")
                     {
