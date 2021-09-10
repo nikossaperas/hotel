@@ -71,7 +71,7 @@ namespace Api.Services.MealMenu
 				if (existingMenuCategory == null)
 					throw new InvalidOperationException();
 
-				string filename = this.KeyGenerator.GetUniqueId();
+				string filename = Utils.GetImageFileNameFromTitle(newMenuItem.Title);				
 				newMenuItem.Image = filename;
 
 				existingMenuCategory.CategoryItems.Add(newMenuItem);
