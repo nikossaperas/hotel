@@ -18,6 +18,7 @@ namespace Hotel.iOS.Services
 		private bool TomorowSelected { get; set; }
 		private Subject<SunbedRequest> NotificationsSubject { get; set; }
 		public IObservable<SunbedRequest> Notifications { get; }
+
 		public SunbedRequestBasket()
 		{
 			this.Basket = new List<SunbedRequest>();

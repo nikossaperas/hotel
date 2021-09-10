@@ -208,9 +208,7 @@ namespace Hotel.iOS
 		{
 			//Create Basket subscription
 			this.BasketSubscription?.Dispose();
-			this.BasketSubscription = ServicesProvider.BreakfastRequestBasket.GetObservable().
-			 SubscribeOn(TaskPoolScheduler.Default)
-			.ObserveOn(SynchronizationContext.Current)
+			this.BasketSubscription = ServicesProvider.BreakfastRequestBasket.Notifications
 			.Subscribe(onNext:
 				 (obj) =>
 				 {

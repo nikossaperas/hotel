@@ -168,9 +168,7 @@ namespace Hotel.iOS
         public override void BindSubscriptions()
         {
             this.BasketSubscription?.Dispose();
-            this.BasketSubscription = ServicesProvider.BreakfastRequestBasket.GetObservable().
-             SubscribeOn(TaskPoolScheduler.Default)
-            .ObserveOn(SynchronizationContext.Current)
+            this.BasketSubscription = ServicesProvider.BreakfastRequestBasket.Notifications
             .Subscribe(onNext:
                  (obj) =>
                  {
