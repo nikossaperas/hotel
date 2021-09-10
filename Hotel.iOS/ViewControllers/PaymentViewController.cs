@@ -199,7 +199,7 @@ namespace Hotel.iOS
 
 					if (string.IsNullOrWhiteSpace(stripePaymentId))
 					{
-						InvokeOnMainThread(() =>
+						Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
 						{
 							ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
 							HideLoader();
@@ -212,7 +212,7 @@ namespace Hotel.iOS
 						var submitPaymentSuccess = await SubmitPayment(stripePaymentId);
 						if (!submitPaymentSuccess)
 						{
-							InvokeOnMainThread(() =>
+							Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
 							{
 								ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
 								HideLoader();

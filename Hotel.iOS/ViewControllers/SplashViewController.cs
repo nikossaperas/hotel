@@ -56,8 +56,8 @@ namespace Hotel.iOS
                 if (!string.IsNullOrEmpty(hotelConfigurationJsonString))
                 {
                     ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(), hotelConfigurationJsonString, TimeSpan.FromDays(365));
-                    
-                    InvokeOnMainThread(() =>
+
+                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                     {
                         StartUpActivityIndicator.StopAnimating();
                         StartUpActivityIndicator.Hidden = true;
@@ -68,7 +68,7 @@ namespace Hotel.iOS
                 {
                     bool cancelationRequested = this._getHouseModelsCts?.IsCancellationRequested ?? false;
 
-                    InvokeOnMainThread(() =>
+                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                     {
                         StartUpActivityIndicator.StopAnimating();
                         StartUpActivityIndicator.Hidden = true;

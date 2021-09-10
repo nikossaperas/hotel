@@ -173,7 +173,7 @@ namespace Hotel.iOS
                                                                         (granted, error) =>
                                                                         {
                                                                             if (granted)
-                                                                                InvokeOnMainThread(UIApplication.SharedApplication.RegisterForRemoteNotifications);
+                                                                                Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(UIApplication.SharedApplication.RegisterForRemoteNotifications);
                                                                         });
             }
             else if (UIDevice.CurrentDevice.CheckSystemVersion(8, 0))
@@ -333,7 +333,7 @@ namespace Hotel.iOS
 
         private void SetUpAppCenter()
         {
-            InvokeOnMainThread(() =>
+            Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
             {
                 AppCenter.Start("5f255914-8c24-4302-b67a-84d0d9d62669", new[] { typeof(Crashes), typeof(Analytics) });
             });

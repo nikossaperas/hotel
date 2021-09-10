@@ -164,7 +164,7 @@ namespace Hotel.iOS
                     if (!string.IsNullOrEmpty(jsonResult))
                     {
                         BreakfastMenu breakfastMenuModel = JsonConvert.DeserializeObject<BreakfastMenu>(jsonResult);
-                        InvokeOnMainThread(() => {
+                        Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() => {
 
                             if (!UIHelpers.IsViewControllerVisible(this))
                                 return;
@@ -174,7 +174,7 @@ namespace Hotel.iOS
                     }
                     else
                     {
-                        InvokeOnMainThread(() => {
+                        Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() => {
 
                             if (!UIHelpers.IsViewControllerVisible(this))
                                 return;

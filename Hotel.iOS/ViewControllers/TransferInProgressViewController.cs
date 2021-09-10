@@ -161,7 +161,7 @@ namespace Hotel.iOS
 				Location currentLocation = await GetCurrentLocation();
 				if (currentLocation != null)
 				{
-					InvokeOnMainThread(() =>
+					Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
 					{
 						InitializeMap(currentLocation);
 					});
@@ -347,7 +347,7 @@ namespace Hotel.iOS
 					//if the driver's location has not updated or is null after one minutes show message - options "keep waiting the driver.." - cancel!
 					if (this.DriverLatestLocation == null || ((iOSUtils.GetCurrentLocalDateTime() - this.DriverLatestLocation.LatestUpdate).TotalMinutes >= 1))
 					{
-						InvokeOnMainThread(() =>
+						Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
 						{
 							TransferRequestNoDriverResponseEllapsedTime += 1;
 

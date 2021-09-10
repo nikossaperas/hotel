@@ -344,7 +344,7 @@ namespace Hotel.iOS
                         }
                         else
                         {
-                            InvokeOnMainThread(() =>
+                            Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                             {
                                 BreakfastRequestButtonStopLoading();
                             });
@@ -412,7 +412,7 @@ namespace Hotel.iOS
                     var minutes = (TimeSpan.FromSeconds(this.BreakfastRequestNoPartnerResponseEllapsedTime)).Minutes;
                     var keepwaiting = minutes < 3;
 
-                    InvokeOnMainThread(() =>
+                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                     {
                         var minutesString = string.Empty;
 
@@ -494,7 +494,7 @@ namespace Hotel.iOS
             .Timeout(TimeSpan.FromSeconds(15))
             .Catch(myExceptionHandler);
 
-            InvokeOnMainThread(() =>
+            Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
             {
                 this.ServiceRequestSubscription = this.ServiceRequestObservable.SubscribeOn(TaskPoolScheduler.Default).ObserveOn(SynchronizationContext.Current)
                 .Subscribe(onNext: (response) =>
@@ -603,7 +603,7 @@ namespace Hotel.iOS
                             if(this.BreakfastRequest!=null)
                                 this.BreakfastRequest.Status = Enums.BasicServiceRequestsStatus.Keep;
 
-                            InvokeOnMainThread(() =>
+                            Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                             {
                                 if (!UIHelpers.IsViewControllerVisible(this))
                                     return;
@@ -629,7 +629,7 @@ namespace Hotel.iOS
                         {
                             this.SubmitButtonRequlator?.Reset(nameof(SubmitBreakfastRequestButton_TouchUpInside));
 
-                            InvokeOnMainThread(() =>
+                            Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                             {
                                 BreakfastRequestButtonStopLoading();                                                            
                             });                            

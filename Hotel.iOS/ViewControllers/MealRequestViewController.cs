@@ -142,7 +142,7 @@ namespace Hotel.iOS
 
                     if (this.MealMenuModel != null)
                     {
-                        InvokeOnMainThread(() =>
+                        Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                         {
                             if (!UIHelpers.IsViewControllerVisible(this))
                                 return;
@@ -171,7 +171,7 @@ namespace Hotel.iOS
                     }
                     else
                     {
-                        InvokeOnMainThread(() =>
+                        Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                         {
                             if (!UIHelpers.IsViewControllerVisible(this))
                                 return;
