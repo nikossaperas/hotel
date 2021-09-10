@@ -3,10 +3,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
-using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using System.Text.RegularExpressions;
-using System.Threading;
 using System.Threading.Tasks;
 using Android.App;
 using Android.Content;
@@ -25,10 +23,8 @@ using Hotel.Droid.Helpers;
 using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
 using Xamarin.Essentials;
-using Framework.Common;
 using Framework.Helpers;
 using Encoding = System.Text.Encoding;
-using Observable = System.Reactive.Linq.Observable;
 using Exception = System.Exception;
 using Stream = System.IO.Stream;
 
@@ -38,9 +34,6 @@ namespace Hotel.Droid.Activities
 
 	public class AddMealMenuItemActivity : AbstractActivity
 	{
-		private IDisposable clickSubmitObservable;
-		private IDisposable clickTakePhotoObservable;
-		private IDisposable clickSelectFileObservable;
 		private Button submitButton;
 		private ProgressBar submitProgressBar;
 		private SubmitMealMenuItemTask submitMenuMenuTask;
@@ -121,54 +114,14 @@ namespace Hotel.Droid.Activities
 			if (titleBarTextView != null)
 				titleBarTextView.Text = "Add Meal Menu Item";
 
-			clickSubmitObservable?.Dispose();
-			clickSubmitObservable = Observable.FromEventPattern(
-					handler => this.submitButton.Click += handler,
-					handler => this.submitButton.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext:
-					(obj) =>
-					{
-						SubmitNewMenuItem();
-					});
+			this.submitButton.Click -= SubmitButton_Click;
+			this.submitButton.Click += SubmitButton_Click;
 
-			clickTakePhotoObservable?.Dispose();
-			clickTakePhotoObservable = Observable.FromEventPattern(
-					handler => this.takePhotoButton.Click += handler,
-					handler => this.takePhotoButton.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.Select(x => Observable.FromAsync(async () =>
-				{
-					this.selectedFileResult = null;
-					await TakePhoto();
+			this.takePhotoButton.Click -= TakePhotoButton_Click;
+			this.takePhotoButton.Click += TakePhotoButton_Click;
 
-				}))
-				.Concat()
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe();
-
-			clickSelectFileObservable?.Dispose();
-			clickSelectFileObservable = Observable.FromEventPattern(
-					handler => this.selectFileButton.Click += handler,
-					handler => this.selectFileButton.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.Select(x => Observable.FromAsync(async () =>
-				{
-					this.currentPhotoPath = null;
-					await PickImage();
-
-				}))
-				.Concat()
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe();
-
+			this.selectFileButton.Click -= SelectFileButton_Click;
+			this.selectFileButton.Click += SelectFileButton_Click;
 
 			if (this.categoriesSpinner.Adapter == null)
 				this.categoriesSpinner.Adapter = new ArrayAdapter(this, Android.Resource.Layout.SimpleSpinnerDropDownItem, new List<string> { "Categories" });
@@ -179,6 +132,23 @@ namespace Hotel.Droid.Activities
 				this.getMenuTask = new GetMealMenuTask(this);
 				this.getMenuTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 			}
+		}
+
+		private async void SelectFileButton_Click(object sender, EventArgs e)
+		{
+			this.currentPhotoPath = null;
+			await PickImage();
+		}
+
+		private async void TakePhotoButton_Click(object sender, EventArgs e)
+		{
+			this.selectedFileResult = null;
+			await TakePhoto();
+		}
+
+		private void SubmitButton_Click(object sender, EventArgs e)
+		{
+			SubmitNewMenuItem();
 		}
 
 		private async Task TakePhoto()
@@ -433,9 +403,9 @@ namespace Hotel.Droid.Activities
 
 		private void DisposeSubscriptions()
 		{
-			clickSubmitObservable?.Dispose();
-			clickTakePhotoObservable?.Dispose();
-			clickSelectFileObservable?.Dispose();
+			this.submitButton.Click -= SubmitButton_Click;
+			this.takePhotoButton.Click -= TakePhotoButton_Click;
+			this.selectFileButton.Click -= SelectFileButton_Click;
 
 			this.photoImageView?.SetImageBitmap(null);
 
@@ -542,7 +512,7 @@ namespace Hotel.Droid.Activities
 						StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
 
 						HttpResponseMessage resultsResponse = await httpClient.PostAsync(Urls.GetPostMealMenuItemUrl(), content); ;
-						
+
 						if (resultsResponse.IsSuccessStatusCode)
 						{
 							this.success = true;
@@ -676,7 +646,7 @@ namespace Hotel.Droid.Activities
 				try
 				{
 					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-					
+
 					Func<Task> GetMealMenuModel = async () =>
 					{
 						HttpResponseMessage resultsresponse = await httpClient.GetAsync(Urls.GetMealMenuUrl());

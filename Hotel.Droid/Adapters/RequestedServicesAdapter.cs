@@ -92,7 +92,7 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewTitle.Text = "Late Check Out Request";
 						itemHolder.TextViewStatus.Text = "Status: " + lateCheckOutRequest.Status.GetDisplayText();
 						itemHolder.TextViewRequestedOn.Text = "Requested on: " + DroidUtils.GetDateFromUnixTimeMilliseconds(lateCheckOutRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
-						itemHolder.TextViewData.Text = lateCheckOutRequest.ActionData;
+						itemHolder.TextViewData.Text = "At: " + lateCheckOutRequest.ActionData;
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
 						itemHolder.TextViewTotal.Text = string.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.latecheckout);
@@ -104,7 +104,7 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewTitle.Text = "Early Check In Request";
 						itemHolder.TextViewStatus.Text = "Status: " + earlyCheckInRequest.Status.GetDisplayText();
 						itemHolder.TextViewRequestedOn.Text = "Requested on: " + DroidUtils.GetDateFromUnixTimeMilliseconds(earlyCheckInRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
-						itemHolder.TextViewData.Text = earlyCheckInRequest.ActionData;
+						itemHolder.TextViewData.Text = "At: " + earlyCheckInRequest.ActionData;
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
 						itemHolder.TextViewTotal.Text = string.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.earlycheckin);
@@ -154,7 +154,7 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewTitle.Text = "Amenities Request";
 						itemHolder.TextViewStatus.Text = "Status: " + amenitiesRequest.Status.GetDisplayText();
 						itemHolder.TextViewRequestedOn.Text = "Requested on: " + DroidUtils.GetDateFromUnixTimeMilliseconds(amenitiesRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
-						itemHolder.TextViewData.Text = amenitiesRequest.ActionData;
+						itemHolder.TextViewData.Text = "Items: " + amenitiesRequest.ActionData;
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
 						itemHolder.TextViewTotal.Text = string.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.amenitiesrequest);
@@ -202,7 +202,7 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewTitle.Text = "Do Not Disturb Request";
 						itemHolder.TextViewStatus.Text = "Status: " + doNotDisturbRequest.Status.GetDisplayText();
 						itemHolder.TextViewRequestedOn.Text = "Requested on: " + DroidUtils.GetDateFromUnixTimeMilliseconds(doNotDisturbRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
-						itemHolder.TextViewData.Text = doNotDisturbRequest.ActionData;
+						itemHolder.TextViewData.Text = "Until: " + doNotDisturbRequest.ActionData;
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
 						itemHolder.TextViewTotal.Text = string.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.donotdisturbrequest);

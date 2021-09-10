@@ -9,6 +9,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Framework.Common;
 using System.Reflection;
+using System.IO;
 
 namespace Framework.Helpers
 {
@@ -248,6 +249,13 @@ namespace Framework.Helpers
 			{
 				return false;
 			}
+		}
+
+		public static string GetImageFileNameFromTitle(string title)
+		{
+			//Remove all spaces then all invalid chars
+			 var filename = title.Replace(" ","");			
+			 return string.Concat(filename.Split(Path.GetInvalidFileNameChars()));
 		}
 	}
 

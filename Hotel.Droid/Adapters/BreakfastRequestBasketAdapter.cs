@@ -73,7 +73,7 @@ namespace Hotel.Droid.Adapters
 					}
 					else
 					{
-						imageName = modelItem.Title.Replace(" ", "");
+						imageName = Utils.GetImageFileNameFromTitle(modelItem.Title);
 					}
 
 					SetImage(itemHolder, imageName, modelItem.Id);
