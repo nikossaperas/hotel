@@ -72,7 +72,7 @@ namespace Hotel.iOS
                     {
                         events = Newtonsoft.Json.JsonConvert.DeserializeObject<List<Notification>>(eventsJsonString);
 
-                        InvokeOnMainThread(() =>
+                        Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                         {
                             EventsUIActivityIndicator.Hidden = true;
                             EventsUIActivityIndicator.StopAnimating();
@@ -93,7 +93,7 @@ namespace Hotel.iOS
 
                     events = Newtonsoft.Json.JsonConvert.DeserializeObject<List<Notification>>(eventsJsonString);
 
-                    InvokeOnMainThread(() =>
+                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                     {
                         EventsUIActivityIndicator.Hidden = true;
                         EventsUIActivityIndicator.StopAnimating();
@@ -104,7 +104,7 @@ namespace Hotel.iOS
                 {
                     Crashes.TrackError(ex);
 
-                    InvokeOnMainThread(() =>
+                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                     {
                         EventsUIActivityIndicator.Hidden = true;
                         EventsUIActivityIndicator.StopAnimating();

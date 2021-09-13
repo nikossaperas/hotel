@@ -4,6 +4,7 @@ using System.Linq;
 using Firebase.Database;
 using Foundation;
 using Framework.Common;
+using Framework.Helpers;
 using Framework.Models;
 using Hotel.iOS.Helpers;
 
@@ -385,7 +386,7 @@ namespace Hotel.iOS.Factories
 				 Id = model.Id,
 				 Price = model.Price,
 				 Title = model.Title,
-				 Image = model.Title.Replace(" ",""),
+				 Image = Utils.GetImageFileNameFromTitle(model.Title),
 				 Quantity = model.Quantity
 			};
         }

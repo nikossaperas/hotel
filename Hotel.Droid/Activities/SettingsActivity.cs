@@ -1,22 +1,18 @@
 ﻿using System;
-using System.Reactive.Linq;
 using Android.App;
 using Android.Content.PM;
 using Android.OS;
 using Android.Views;
 using Android.Widget;
-using Xamarin.Essentials;
-using System.Threading;
-using System.Reactive.Concurrency;
-using AndroidX.ConstraintLayout.Widget;
-using Framework.Common;
+using Xamarin.Essentials; 
+using AndroidX.ConstraintLayout.Widget; 
 
 namespace Hotel.Droid.Activities
 {
 	[Activity(ParentActivity = typeof(MainActivity), WindowSoftInputMode = SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class SettingsActivity : AbstractActivity
 	{
-		private IDisposable settingsMoreClickObservable;
+		 
 		private ConstraintLayout moreSettingsConstraintLayout;
 		private TextView versionTextView;
 
@@ -68,23 +64,18 @@ namespace Hotel.Droid.Activities
 
 			this.versionTextView.Text = $"Version {AppInfo.VersionString}";
 
-			this.settingsMoreClickObservable?.Dispose();
-			this.settingsMoreClickObservable = Observable.FromEventPattern(
-					handler => this.moreSettingsConstraintLayout.Click += handler,
-					handler => this.moreSettingsConstraintLayout.Click -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					AppInfo.ShowSettingsUI();
-				});
+			this.moreSettingsConstraintLayout.Click -= MoreSettingsConstraintLayout_Click;
+			this.moreSettingsConstraintLayout.Click += MoreSettingsConstraintLayout_Click;
+		}
+
+		private void MoreSettingsConstraintLayout_Click(object sender, EventArgs e)
+		{
+			AppInfo.ShowSettingsUI();
 		}
 
 		private void DisposeSubscriptions()
 		{
-			this.settingsMoreClickObservable?.Dispose();
+			this.moreSettingsConstraintLayout.Click -= MoreSettingsConstraintLayout_Click;
 		}
 
 		protected override void OnStop()

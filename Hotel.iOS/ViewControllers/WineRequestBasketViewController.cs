@@ -388,7 +388,7 @@ namespace Hotel.iOS
 					Task.Run(async () =>
 					{
 						var currentFirebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
-						InvokeOnMainThread(() =>
+						Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
 						{
 							//goto PaymentMethodSelectionViewController
 							if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
@@ -449,7 +449,7 @@ namespace Hotel.iOS
 					var minutes = (TimeSpan.FromSeconds(this.WineRequestNoPartnerResponseEllapsedTime)).Minutes;
 					var keepwaiting = minutes < 3;
 
-					InvokeOnMainThread(() =>
+					Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
 					{
 						var minutesString = string.Empty;
 
@@ -532,7 +532,7 @@ namespace Hotel.iOS
 			.Timeout(TimeSpan.FromSeconds(15))
 			.Catch(myExceptionHandler);
 
-			InvokeOnMainThread(() =>
+			Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
 			{
 				this.WineRequestSubscription = this.WineRequestObservable.SubscribeOn(TaskPoolScheduler.Default).ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (response) =>

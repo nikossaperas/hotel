@@ -143,7 +143,7 @@ namespace Hotel.iOS
 
                 this.PickUpAddress = await GetAddress(this.PickUpLocation);
 
-                InvokeOnMainThread(async () =>
+                Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(async () =>
                 {
                     //DisableButton();
 
@@ -503,14 +503,14 @@ namespace Hotel.iOS
                 {
                     if (!await ServicesProvider.Account.ValidReservation())
                     {
-                        InvokeOnMainThread(() =>
+                        Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                         {
                             ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseVerifyYourReservationFirst);
                         });
                     }
                     else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
                     {
-                        InvokeOnMainThread(() =>
+                        Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                         {
                             ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.ExpiredReservation);
                         });
@@ -531,14 +531,14 @@ namespace Hotel.iOS
 
                             if (ServicesProvider.FirebaseClient.User == null)
                             {
-                                InvokeOnMainThread(() =>
+                                Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                                 {
                                     ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
                                 });
                             }
                             else
                             {
-                                InvokeOnMainThread(() =>
+                                Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                                 {
                                     DisableButton();
                                     EnableProgressBar();
@@ -548,7 +548,7 @@ namespace Hotel.iOS
                         }
                         else
                         {
-                            InvokeOnMainThread(() =>
+                            Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                             {
                                 DisableButton();
                                 EnableProgressBar();
@@ -792,7 +792,7 @@ namespace Hotel.iOS
             Task.Run(async () =>
             {
                 List<Location> route = await GetRoute();
-                InvokeOnMainThread(() =>
+                Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                 {
                     if (route != null && this.CurrentMode == Enums.TransferRequestMode.RequestTransfer)
                     {
@@ -938,7 +938,7 @@ namespace Hotel.iOS
         {
             if (!string.IsNullOrWhiteSpace(transferRequestInProgressKey))
             {
-                InvokeOnMainThread(() =>
+                Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                 {
                     TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.TransferRequestInProgressFound)
                     {
@@ -994,7 +994,7 @@ namespace Hotel.iOS
                     var minutes = (TimeSpan.FromSeconds(this.TransferRequestNoDriverResponseEllapsedTime)).Minutes;
                     var keepwaiting = minutes < 3;
 
-                    InvokeOnMainThread(() =>
+                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                     {
                         var minutesString = string.Empty;
 
@@ -1077,7 +1077,7 @@ namespace Hotel.iOS
             .Timeout(TimeSpan.FromSeconds(15))
             .Catch(myExceptionHandler);
 
-            InvokeOnMainThread(() =>
+            Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
             {
                 this.TransferRequestSubscription = this.TransferRequestObservable.SubscribeOn(TaskPoolScheduler.Default).ObserveOn(SynchronizationContext.Current)
                 .Subscribe(onNext: (response) =>
@@ -1215,7 +1215,7 @@ namespace Hotel.iOS
             Task.Run(async () =>
             {
                 var centerAddress = await GetAddress(centerLocation);
-                InvokeOnMainThread(() =>
+                Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                 {
                     HandleLocationAndAddress(centerAddress, centerLocation);
                 });
@@ -1330,7 +1330,7 @@ namespace Hotel.iOS
                             {
                                 this.PickUpLocation = await GetCurrentLocation();
                                 this.PickUpAddress = await GetAddress(this.PickUpLocation);
-                                InvokeOnMainThread(() =>
+                                Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                                 {
                                     if (this.PickUpLocation != null)
                                     {
@@ -1446,7 +1446,7 @@ namespace Hotel.iOS
                     Task.Run(async () =>
                     {
                         var currentFirebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
-                        InvokeOnMainThread(() =>
+                        Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                         {
                             //goto PaymentMethodSelectionViewController
                             if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))

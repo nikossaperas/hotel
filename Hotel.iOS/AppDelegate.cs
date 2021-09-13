@@ -52,14 +52,16 @@ namespace Hotel.iOS
             //FFImageLoading
             HttpClient httpClient = new HttpClient(new NSUrlSessionHandler());
             httpClient.Timeout = TimeSpan.FromMinutes(10);
-            
+
             Configuration config = new Configuration
             {
                 HttpHeadersTimeout = 300,
                 HttpReadTimeout = 300,
                 DiskCacheDuration = TimeSpan.FromDays(360d),
                 TryToReadDiskCacheDurationFromHttpHeaders = false,
-                HttpClient = httpClient,ExecuteCallbacksOnUIThread = true,ClearMemoryCacheOnOutOfMemory = true
+                HttpClient = httpClient,
+                ExecuteCallbacksOnUIThread = true,
+                ClearMemoryCacheOnOutOfMemory = true
             };
 
             ImageService.Instance.Initialize(config);
@@ -73,18 +75,18 @@ namespace Hotel.iOS
             CheckLaunchComesFromNotification(launchOptions);
 
             return true;
-        }         
+        }
 
         private void SetUpGlobalExceptionHandling()
         {
-            AppDomain.CurrentDomain.UnhandledException += CurrentDomain_UnhandledException;            
+            AppDomain.CurrentDomain.UnhandledException += CurrentDomain_UnhandledException;
         }
 
         private void CurrentDomain_UnhandledException(object sender, UnhandledExceptionEventArgs e)
         {
-            if(e.ExceptionObject is Exception ex)
+            if (e.ExceptionObject is Exception ex)
             {
-                Crashes.TrackError(new Exception("Global Exception",ex));
+                Crashes.TrackError(new Exception("Global Exception", ex));
             }
         }
 
@@ -101,17 +103,17 @@ namespace Hotel.iOS
 
                 if (null != options && options.ContainsKey(new NSString("aps")))
                 {
-                    notification = ParseNotification(options,appIsRunning:false);                   
+                    notification = ParseNotification(options, appIsRunning: false);
                 }
 
-                if (notification!=null)
+                if (notification != null)
                 {
                     ServicesProvider.StaticDataHolder.AddStaticObject("Notification", notification);
                 }
             }
         }
 
-        private NotificationBase ParseNotification(NSDictionary options,bool appIsRunning)
+        private NotificationBase ParseNotification(NSDictionary options, bool appIsRunning)
         {
             string message = string.Empty;
             string eventId = string.Empty;
@@ -134,7 +136,7 @@ namespace Hotel.iOS
 
             NotificationBase notification = null;
 
-            if(int.TryParse(eventId, out int id) && id != (int)Enums.NotificationType.RequestedService)
+            if (int.TryParse(eventId, out int id) && id != (int)Enums.NotificationType.RequestedService)
             {
                 //Other than zero(positive is for events - negative is for other notifications(Welcome/Goodbye/Weather)
                 if (id > 0)
@@ -159,8 +161,8 @@ namespace Hotel.iOS
                 }
             }
 
-            if(notification != null)
-              notification.ApplicationIsRunning = appIsRunning;
+            if (notification != null)
+                notification.ApplicationIsRunning = appIsRunning;
 
             return notification;
         }
@@ -173,7 +175,7 @@ namespace Hotel.iOS
                                                                         (granted, error) =>
                                                                         {
                                                                             if (granted)
-                                                                                InvokeOnMainThread(UIApplication.SharedApplication.RegisterForRemoteNotifications);
+                                                                                Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(UIApplication.SharedApplication.RegisterForRemoteNotifications);
                                                                         });
             }
             else if (UIDevice.CurrentDevice.CheckSystemVersion(8, 0))
@@ -204,7 +206,7 @@ namespace Hotel.iOS
                 {
                     if (error != null)
                     {
-                        Crashes.TrackError(new Exception($"Error calling Unregister: {error}"));                        
+                        Crashes.TrackError(new Exception($"Error calling Unregister: {error}"));
                         return;
                     }
 
@@ -215,13 +217,13 @@ namespace Hotel.iOS
             catch (Exception ex)
             {
                 Crashes.TrackError(ex);
-            }                    	
+            }
         }
 
         public override void ReceivedRemoteNotification(UIApplication application, NSDictionary userInfo)
         {
             //Raised when notification comes and the app is open            
-            //Analytics.TrackEvent("Notification came and the app was open");
+            Analytics.TrackEvent("Notification came and the app was open");
             ProcessNotification(userInfo, false);
         }
 
@@ -238,20 +240,20 @@ namespace Hotel.iOS
             {
                 //If this came from the ReceivedRemoteNotification while the app was running,
                 // we of course need to manually process things like the sound, badge, and alert.
-                bool appIsRunning = !fromFinishedLaunching;   
+                bool appIsRunning = !fromFinishedLaunching;
                 if (appIsRunning)
                 {
                     var notification = ParseNotification(options, appIsRunning: true);
 
                     //Manually show an alert
-                    if (notification!=null)
+                    if (notification != null)
                     {
                         var currentViewController = UIHelpers.GetCurrentViewController();
                         if (currentViewController is AbstractViewController currentAbstractViewController)
                         {
                             currentAbstractViewController.PresentNotification(notification);
                         }
-                        else if(!string.IsNullOrEmpty(notification.Message))
+                        else if (!string.IsNullOrEmpty(notification.Message))
                         {
                             var notificationSnackBar = new TTGSnackbar(notification.Message)
                             {
@@ -259,16 +261,26 @@ namespace Hotel.iOS
                                 MessageTextColor = UIColor.Black,
                                 MessageTextAlign = UITextAlignment.Center,
                                 Duration = TimeSpan.FromSeconds(5),
-                                AnimationType = TTGSnackbarAnimationType.FadeInFadeOut
+                                AnimationType = TTGSnackbarAnimationType.FadeInFadeOut,
+                                BottomMargin = UIHelpers.GetSnackBarBottomMargin()
                             };
-                            var snackbarheight = notificationSnackBar.Frame.Height;
-                            var bottomMargin = UIHelpers.GetScreenHeight() - snackbarheight - 33;
-                            notificationSnackBar.BottomMargin = (float)bottomMargin;
 
                             notificationSnackBar.Show();
                         }
+                        else
+                        {
+                            Analytics.TrackEvent($"ProcessNotification - Current Contrller is not Abstract View controller and Notification Message is null or empty");
+                        }
+                    }
+                    else
+                    {
+                        Analytics.TrackEvent($"ProcessNotification - Notification is null!");
                     }
                 }
+            }
+            else
+            {
+                Analytics.TrackEvent("ProcessNotification - aps Key is null");
             }
         }
 
@@ -325,7 +337,8 @@ namespace Hotel.iOS
 
         public override void ReceiveMemoryWarning(UIApplication application)
         {
-            _ = Task.Run(async () => {
+            _ = Task.Run(async () =>
+            {
                 await ImageService.Instance.InvalidateCacheAsync(FFImageLoading.Cache.CacheType.Memory);
             });
             base.ReceiveMemoryWarning(application);
@@ -333,7 +346,7 @@ namespace Hotel.iOS
 
         private void SetUpAppCenter()
         {
-            InvokeOnMainThread(() =>
+            Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
             {
                 AppCenter.Start("5f255914-8c24-4302-b67a-84d0d9d62669", new[] { typeof(Crashes), typeof(Analytics) });
             });
@@ -362,7 +375,7 @@ namespace Hotel.iOS
             if (topViewController is IDisposableViewController topAbstractViewController)
             {
                 topAbstractViewController.Activated();
-            }            
+            }
         }
 
         private void DeActivated()
@@ -372,10 +385,10 @@ namespace Hotel.iOS
             if (topViewController is IDisposableViewController topAbstractViewController)
             {
                 topAbstractViewController.DeActivated();
-            }            
+            }
 
             ServicesProvider.AlertProvider?.Dismiss();
-        }       
+        }
     }
 }
 

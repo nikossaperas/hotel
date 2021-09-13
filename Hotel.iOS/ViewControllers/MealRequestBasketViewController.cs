@@ -142,7 +142,7 @@ namespace Hotel.iOS
 
 			if (!await ServicesProvider.Account.ValidReservation())
 			{
-				InvokeOnMainThread(() =>
+				Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
 				{
 					this.SubmitMealRequestClickRegulator?.Reset(nameof(MealRequestBasketUIButton_TouchUpInside));
 					MealRequestButtonStopLoading();
@@ -151,7 +151,7 @@ namespace Hotel.iOS
 			}
 			else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
 			{
-				InvokeOnMainThread(() =>
+				Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
 				{
 					this.SubmitMealRequestClickRegulator?.Reset(nameof(MealRequestBasketUIButton_TouchUpInside));
 					MealRequestButtonStopLoading();
@@ -167,7 +167,7 @@ namespace Hotel.iOS
 					return;
 				}
 
-				InvokeOnMainThread(async () =>
+				Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(async () =>
 				{
 					await RequestMeal();
 				});
@@ -190,7 +190,7 @@ namespace Hotel.iOS
 
 			if (this.MealMenuModel == null)
 			{
-				InvokeOnMainThread(() =>
+				Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
 				{
 					ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
 				});
@@ -207,7 +207,7 @@ namespace Hotel.iOS
 				}
 				else
 				{
-					InvokeOnMainThread(() =>
+					Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
 					{
 						TTGSnackbar messageSnackBar = new TTGSnackbar("Some items in your order are not available")
 						{
@@ -324,7 +324,7 @@ namespace Hotel.iOS
 					var minutes = (TimeSpan.FromSeconds(this.MealRequestNoPartnerResponseEllapsedTime)).Minutes;
 					var keepwaiting = minutes < 3;
 
-					InvokeOnMainThread(() =>
+					Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
 					{
 						var minutesString = string.Empty;
 
@@ -407,7 +407,7 @@ namespace Hotel.iOS
 			.Timeout(TimeSpan.FromSeconds(15))
 			.Catch(myExceptionHandler);
 
-			InvokeOnMainThread(() =>
+			Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
 			{
 				this.MealRequestSubscription = this.MealRequestObservable.SubscribeOn(TaskPoolScheduler.Default).ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (response) =>
@@ -474,7 +474,7 @@ namespace Hotel.iOS
 					Task.Run(async () =>
 					{
 						var currentFirebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
-						InvokeOnMainThread(() =>
+						Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
 						{
 							//goto PaymentMethodSelectionViewController
 							if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))

@@ -58,7 +58,7 @@ namespace Hotel.Droid.Adapters
 				if (this.viewMode)
 				{					 
 					itemHolder.RemoveItemButton.Visibility = ViewStates.Gone;
-					string imageName = modelItem.Title.Replace(" ", "");
+					string imageName = Utils.GetImageFileNameFromTitle(modelItem.Title);
 					SetImage(itemHolder, imageName, modelItem.Id,true);
 				}
 				else

@@ -1,5 +1,6 @@
 using System;
 using CoreGraphics;
+using Framework.Helpers;
 using Framework.Models;
 using UIKit;
 using static Hotel.iOS.Helpers.NativeDisposer;
@@ -22,7 +23,7 @@ namespace Hotel.iOS
 
             this.BreakfastRequestCategoryItemCardLabel.Text = $" {this.BreakfastMenuCategoryItem.Title}  ";
 
-            BreakfastRequestCategoryItemCardImageView.Image = UIImage.FromBundle(this.BreakfastMenuCategoryItem.Title.Replace(" ", "").Trim());
+            BreakfastRequestCategoryItemCardImageView.Image = UIImage.FromBundle(Utils.GetImageFileNameFromTitle(this.BreakfastMenuCategoryItem.Title));
         }
 
         public void MakeCardView()

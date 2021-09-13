@@ -106,7 +106,7 @@ namespace Api.Services.Breakfast
 					//Close the gate so that any thread calling WaitOne need to wait
 					MenuUpdateOperation.Reset();
 
-					string filename = this.KeyGenerator.GetUniqueId();
+					string filename = Utils.GetImageFileNameFromTitle(newMenuItem.Title);
 					newMenuItem.Image = filename;
 					await SaveImageToDisk(filename, newMenuItem.PhotoEncodedString);
 
