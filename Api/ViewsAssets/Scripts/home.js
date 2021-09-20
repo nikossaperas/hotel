@@ -6,6 +6,23 @@
 	catch (er) {
 
 	}	
+
+	//Smart Hotel Vimeo Video triger
+	 $('.smarthotelvimeo').magnificPopup({
+          items: [
+            {
+              src: 'https://vimeo.com/608344676',
+              type: 'iframe' // this overrides default type
+            }],
+            gallery: {
+              enabled: false
+            },
+          type: 'image'
+     });
+
+	//Start video
+	$('.smarthotelvimeo').click();
+
 });
 
 function LogoImageFixOnSafari() 
