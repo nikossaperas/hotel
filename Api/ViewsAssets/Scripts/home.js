@@ -8,10 +8,10 @@
 	}	
 
 	//Smart Hotel Vimeo Video triger
-	 $('.smarthotelvimeo').magnificPopup({
+	 $('.vimeovideo').magnificPopup({
           items: [
             {
-              src: 'https://vimeo.com/608344676',
+              src: $('.vimeovideo').attr('href'),
               type: 'iframe' // this overrides default type
             }],
             gallery: {

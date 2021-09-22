@@ -8,13 +8,16 @@ namespace Api.Controllers
 		[HttpGet]
 		public IActionResult Home()
 		{
-			string host = this.Request.Host.Host;
-            if(host == "www.smart-hotel.gr")
-				return View("SmartHotelHome");
-
 			return View();
 		}
 		
+		[HttpGet]
+		[Route("smarthotel")]
+		public ActionResult HomeSmartHotel()
+		{
+			return View("SmartHotelHome");
+		}
+
 		[HttpGet]
 		[Route("privacy_policy")]
 		public ActionResult PrivacyPolicy()
