@@ -69,7 +69,7 @@ function ShowPlatformSelectionMessage() {
 function StartRedirectCounter() {
 
 	$(".platformredirectcounter").show();
-	$(".platformredirectcountertext").text('5')
+	$(".platformredirectcountertext").text('5');
 
 	window.RedirectCounter = setInterval(RedirectCounter, 1000);	
 }
