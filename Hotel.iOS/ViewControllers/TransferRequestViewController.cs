@@ -604,8 +604,11 @@ namespace Hotel.iOS
 
             this.CurrentMode = Enums.TransferRequestMode.PickUp;
 
-            var pickUpRect = this.TransferRequestUICollectionView.GetLayoutAttributesForItem(NSIndexPath.FromItemSection((int)Enums.TransferRequestMode.PickUp, 0)).Frame;
-            this.TransferRequestUICollectionView.ScrollRectToVisible(pickUpRect, false);
+            CGRect? pickUpRect = this.TransferRequestUICollectionView.GetLayoutAttributesForItem(NSIndexPath.FromItemSection((int)Enums.TransferRequestMode.PickUp, 0))?.Frame;
+            if(pickUpRect != null)
+                this.TransferRequestUICollectionView.ScrollRectToVisible((CGRect)pickUpRect, false);
+            else
+                this.TransferRequestUICollectionView.ScrollToItem(NSIndexPath.FromItemSection((int)Enums.TransferRequestMode.PickUp, 0),UICollectionViewScrollPosition.CenteredHorizontally,false);
 
             //Show the CheckBoxes
             this.TransferRequestCheckBoxesUITableView.Hidden = false;

@@ -3,6 +3,7 @@
 	SetVisibilityBasedOnMobile();
 	SetAndroidPlayStoreUrl();
 	SetiOSAppStoreUrl();
+
 });
 
 function GetMobileOperatingSystem() {
@@ -46,14 +47,54 @@ function SetVisibilityBasedOnMobile() {
 	if (platform === "Android") {
 		$(".onAndroid").show();
 		$(".oniOS").hide();
+		StartRedirectCounter();
 	}
 	else if (platform === "iOS") {
 		$(".onAndroid").hide();
 		$(".oniOS").show();
+		StartRedirectCounter();
 	} else {
 		$(".onAndroid").hide();
 		$(".oniOS").hide();
 		$(".onAndroid_oniOS").show();
+		ShowPlatformSelectionMessage();
+	}
+}
+
+function ShowPlatformSelectionMessage() {
+
+	$(".platformredirectmessage").show();
+}
+
+function StartRedirectCounter() {
+
+	$(".platformredirectcounter").show();
+	$(".platformredirectcountertext").text('5');
+
+	window.RedirectCounter = setInterval(RedirectCounter, 1000);	
+}
+
+function RedirectCounter() {
+
+	var currerntCount = $(".platformredirectcountertext").text();
+	var nextConut = parseInt(currerntCount, 10) - 1;
+	if (nextConut > 0) {
+		$(".platformredirectcountertext").text(nextConut);
+	}
+	else if(nextConut == 0) {
+
+		$(".platformredirectcountertext").text(nextConut);
+
+		window.clearInterval(window.RedirectCounter);
+
+		var platform = GetMobileOperatingSystem();
+		
+		if (platform === "Android") {
+			$(".onAndroidHref")[0].click();
+		}
+		else if (platform === "iOS") {
+			$(".oniOSHref")[0].click();
+		}
 	}
 }
 
