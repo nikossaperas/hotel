@@ -666,7 +666,7 @@ namespace Hotel.Droid.Activities
 				List<SunbedRequest> sunbedRequests = new List<SunbedRequest>();
 				foreach (SunbedRequest sunbedRequest in ServicesProvider.SunbedRequestBasket.GetSunbedRequests())
 				{
-					sunbedRequests.Add(SunbedRequestModelFactory.NewSunbedRequest(appCenterInstallId, reservationCode, int.Parse(roomNumber), userIdentifier, sunbedRequest.SunbedNumber, sunbedRequest.TimeInterval, sunbedRequest.Day));
+					sunbedRequests.Add(SunbedRequestModelFactory.NewSunbedRequest(appCenterInstallId, reservationCode, roomNumber, userIdentifier, sunbedRequest.SunbedNumber, sunbedRequest.TimeInterval, sunbedRequest.Day));
 				}
 
 				try

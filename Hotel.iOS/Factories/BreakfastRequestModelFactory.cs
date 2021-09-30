@@ -20,7 +20,7 @@ namespace Hotel.iOS.Factories
             return breakfastRequest;
         }
 
-        public static BreakfastRequest NewBreakfastRequest(string appcenterInstallationId, string reservationCode, int roomNumber, string userIdentifier, string notes, List<BreakfastMenuItemFlatModel> basketItems)
+        public static BreakfastRequest NewBreakfastRequest(string appcenterInstallationId, string reservationCode, string roomNumber, string userIdentifier, string notes, List<BreakfastMenuItemFlatModel> basketItems)
         {
             BreakfastRequest breakfastRequest = new BreakfastRequest();
 
@@ -100,13 +100,10 @@ namespace Hotel.iOS.Factories
 					BreakfastRequestModel.InstallationId = GetStringValue(childDictionary, "InstallationId");
 					BreakfastRequestModel.Notes = GetStringValue(childDictionary, "Notes");				
 					BreakfastRequestModel.ReservationCode = GetStringValue(childDictionary, "ReservationCode");
-					
+					BreakfastRequestModel.RoomNumber = GetStringValue(childDictionary, "RoomNumber");
 
 					if (int.TryParse(GetStringValue(childDictionary, "Status"), out int status))
 						BreakfastRequestModel.Status = (Enums.BasicServiceRequestsStatus)status;
-
-					if (int.TryParse(GetStringValue(childDictionary, "RoomNumber"), out int roomNumber))
-						BreakfastRequestModel.RoomNumber = roomNumber;
 
 					if (long.TryParse(GetStringValue(childDictionary, "RequestTime"), out long requestTime))
 						BreakfastRequestModel.RequestTime = requestTime;
@@ -148,15 +145,11 @@ namespace Hotel.iOS.Factories
 				BreakfastRequestModel.Notes = childrenDictionary.ContainsKey(new NSString("Notes")) ? childrenDictionary["Notes"].ToString() : null;
 				BreakfastRequestModel.InstallationId = childrenDictionary.ContainsKey(new NSString("InstallationId")) ? childrenDictionary["InstallationId"].ToString() : null;
 				BreakfastRequestModel.ReservationCode = childrenDictionary.ContainsKey(new NSString("ReservationCode")) ? childrenDictionary["ReservationCode"].ToString() : null;
-				
+				BreakfastRequestModel.RoomNumber = childrenDictionary.ContainsKey(new NSString("RoomNumber")) ? childrenDictionary["RoomNumber"]?.ToString() : null;
+
 				if (childrenDictionary.ContainsKey(new NSString("RequestTime")) && long.TryParse(childrenDictionary["RequestTime"]?.ToString(), out long requestTime))
 				{
 					BreakfastRequestModel.RequestTime = requestTime;
-				}
-
-				if (childrenDictionary.ContainsKey(new NSString("RoomNumber")) && int.TryParse(childrenDictionary["RoomNumber"]?.ToString(), out int roomNumber))
-				{
-					BreakfastRequestModel.RoomNumber = roomNumber;
 				}
 
 				if (childrenDictionary.ContainsKey(new NSString("Status")) && int.TryParse(childrenDictionary["Status"]?.ToString(), out int status))
@@ -247,17 +240,14 @@ namespace Hotel.iOS.Factories
 						breakfastRequestModel.Id = GetStringValue(childDictionary, "Id");
 						breakfastRequestModel.InstallationId = GetStringValue(childDictionary, "InstallationId");					
 						breakfastRequestModel.Notes = GetStringValue(childDictionary, "Notes");						
-						breakfastRequestModel.ReservationCode = GetStringValue(childDictionary, "ReservationCode");						
+						breakfastRequestModel.ReservationCode = GetStringValue(childDictionary, "ReservationCode");
+						breakfastRequestModel.RoomNumber = GetStringValue(childDictionary, "RoomNumber");
 
 						if (int.TryParse(GetStringValue(childDictionary, "Status"), out int status))
 							breakfastRequestModel.Status = (Enums.BasicServiceRequestsStatus)status;
 
-						if (int.TryParse(GetStringValue(childDictionary, "RoomNumber"), out int roomNumber))
-							breakfastRequestModel.RoomNumber = roomNumber;
-
 						if (long.TryParse(GetStringValue(childDictionary, "RequestTime"), out long requestTime))
 							breakfastRequestModel.RequestTime = requestTime;
-
 
 						breakfastRequestModel.UserIdentifier = GetStringValue(childDictionary, "UserIdentifier");
 

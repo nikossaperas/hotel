@@ -106,7 +106,7 @@ namespace Hotel.Droid.Factories
 				Id = id,
 				InstallationId = installationId,				
 				UserIdentifier = userIdentifier,
-				RoomNumber = int.Parse(roomNumber),
+				RoomNumber = roomNumber,
 				ReservationCode = reservationCode,
 				Total = total
 			};

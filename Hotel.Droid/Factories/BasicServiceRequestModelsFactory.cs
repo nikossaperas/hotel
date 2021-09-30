@@ -24,7 +24,7 @@ namespace Hotel.Droid.Factories
 			return haspMapModel;
 		}
 
-		public static BasicServiceRequest NewServiceRequest(string appcenterInstallationId, string reservationCode, int roomNumber, string userIdentifier, string actionData)
+		public static BasicServiceRequest NewServiceRequest(string appcenterInstallationId, string reservationCode, string roomNumber, string userIdentifier, string actionData)
 		{
 			BasicServiceRequest serviceRequest = new BasicServiceRequest
 			{

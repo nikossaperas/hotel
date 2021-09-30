@@ -260,7 +260,7 @@ namespace Hotel.Droid.Activities
 				string email = (await SecureStorage.GetAsync("Email")).ToString();
 				string userIdentifier = Utils.GetUserIdentifier(roomNumber, email);
 
-				this.BreakfastRequest = BreakfastRequestModelFactory.NewBreakfastRequest(appCenterInstallId, reservationCode, int.Parse(roomNumber), userIdentifier, notes, ServicesProvider.BreakfastRequestBasket.GetBasketItems());
+				this.BreakfastRequest = BreakfastRequestModelFactory.NewBreakfastRequest(appCenterInstallId, reservationCode, roomNumber, userIdentifier, notes, ServicesProvider.BreakfastRequestBasket.GetBasketItems());
 
 				string breakfastRequestKey = null;
 				bool refreshMenu = false;

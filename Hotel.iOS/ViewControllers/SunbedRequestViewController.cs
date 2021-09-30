@@ -731,7 +731,7 @@ namespace Hotel.iOS
 				List<SunbedRequest> sunbedRequests = new List<SunbedRequest>();
 				foreach (SunbedRequest sunbedRequest in ServicesProvider.SunbedRequestBasket.GetSunbedRequests())
 				{
-					sunbedRequests.Add(SunbedRequestModelsFactory.NewSunbedRequest(appCenterInstallId, reservationCode, int.Parse(roomNumber), userIdentifier, sunbedRequest.SunbedNumber, sunbedRequest.TimeInterval, sunbedRequest.Day));
+					sunbedRequests.Add(SunbedRequestModelsFactory.NewSunbedRequest(appCenterInstallId, reservationCode, roomNumber, userIdentifier, sunbedRequest.SunbedNumber, sunbedRequest.TimeInterval, sunbedRequest.Day));
 				}
 
 				try
@@ -878,7 +878,7 @@ namespace Hotel.iOS
 						if (existingSunbedRequestForZeroTimeInterval != null)
 						{
 							//Check if the reservation RoomNumber is the current roomNumber					
-							if (!string.IsNullOrEmpty(currentRoomNumber) && existingSunbedRequestForZeroTimeInterval.RoomNumber == int.Parse(currentRoomNumber))
+							if (!string.IsNullOrEmpty(currentRoomNumber) && existingSunbedRequestForZeroTimeInterval.RoomNumber == currentRoomNumber)
 							{
 								sunbedRequestsTableViewCell.GetTimeIntervalZeroButton().Tag = (int)Enums.SunbedReservationStatus.ReservedFromCurrentRoom;
 								sunbedRequestsTableViewCell.GetTimeIntervalZeroButton().SetImage(UIImage.FromBundle("ReservedByAccount"), UIControlState.Normal); //sunbedReserved by Current Room                               
@@ -923,7 +923,7 @@ namespace Hotel.iOS
 						if (existingSunbedRequestForOneTimeInterval != null)
 						{
 							//Check if the reservation RoomNumber is the current roomNumber					
-							if (!string.IsNullOrEmpty(currentRoomNumber) && existingSunbedRequestForOneTimeInterval.RoomNumber == int.Parse(currentRoomNumber))
+							if (!string.IsNullOrEmpty(currentRoomNumber) && existingSunbedRequestForOneTimeInterval.RoomNumber == currentRoomNumber)
 							{
 								sunbedRequestsTableViewCell.GetTimeIntervalOneButton().Tag = (int)Enums.SunbedReservationStatus.ReservedFromCurrentRoom;
 								sunbedRequestsTableViewCell.GetTimeIntervalOneButton().SetImage(UIImage.FromBundle("ReservedByAccount"), UIControlState.Normal); //sunbedReserved by Current Room                               
@@ -968,7 +968,7 @@ namespace Hotel.iOS
 						if (existingSunbedRequestForTwoTimeInterval != null)
 						{
 							//Check if the reservation RoomNumber is the current roomNumber					
-							if (!string.IsNullOrEmpty(currentRoomNumber) && existingSunbedRequestForTwoTimeInterval.RoomNumber == int.Parse(currentRoomNumber))
+							if (!string.IsNullOrEmpty(currentRoomNumber) && existingSunbedRequestForTwoTimeInterval.RoomNumber == currentRoomNumber)
 							{
 								sunbedRequestsTableViewCell.GetTimeIntervalTwoButton().Tag = (int)Enums.SunbedReservationStatus.ReservedFromCurrentRoom;
 								sunbedRequestsTableViewCell.GetTimeIntervalTwoButton().SetImage(UIImage.FromBundle("ReservedByAccount"), UIControlState.Normal); //sunbedReserved by Current Room
@@ -1013,7 +1013,7 @@ namespace Hotel.iOS
 						if (existingSunbedRequestForThreeTimeInterval != null)
 						{
 							//Check if the reservation RoomNumber is the current roomNumber					
-							if (!string.IsNullOrEmpty(currentRoomNumber) && existingSunbedRequestForThreeTimeInterval.RoomNumber == int.Parse(currentRoomNumber))
+							if (!string.IsNullOrEmpty(currentRoomNumber) && existingSunbedRequestForThreeTimeInterval.RoomNumber == currentRoomNumber)
 							{
 								sunbedRequestsTableViewCell.GetTimeIntervalThreeButton().Tag = (int)Enums.SunbedReservationStatus.ReservedFromCurrentRoom;
 								sunbedRequestsTableViewCell.GetTimeIntervalThreeButton().SetImage(UIImage.FromBundle("ReservedByAccount"), UIControlState.Normal); //sunbedReserved by Current Room                           

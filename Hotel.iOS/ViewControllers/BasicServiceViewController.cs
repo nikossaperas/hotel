@@ -184,7 +184,7 @@ namespace Hotel.iOS.ViewControllers
 				var email = (await SecureStorage.GetAsync("Email")).ToString();
 				var userIdentifier = Common.GetUserIdentifier(roomNumber, email);
 
-				this.BasicServiceRequest = BasicServiceRequestModelsFactory.NewServiceRequest(appCenterInstallId, reservationCode, int.Parse(roomNumber), userIdentifier, actionData);
+				this.BasicServiceRequest = BasicServiceRequestModelsFactory.NewServiceRequest(appCenterInstallId, reservationCode, roomNumber, userIdentifier, actionData);
 
 				//Get RealTime mode 
 				string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");

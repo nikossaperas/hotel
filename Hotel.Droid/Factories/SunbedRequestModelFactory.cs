@@ -33,7 +33,7 @@ namespace Hotel.Droid.Factories
 			sunbedRequest.Status = (Enums.BasicServiceRequestsStatus)int.Parse(status);
 			sunbedRequest.Day = day;
 			sunbedRequest.RequestTime = long.Parse(requestTime);
-			sunbedRequest.RoomNumber = int.Parse(roomNumber);
+			sunbedRequest.RoomNumber = roomNumber;
 			sunbedRequest.Status = (Enums.BasicServiceRequestsStatus)int.Parse(status);
 			sunbedRequest.SunbedNumber = sunbedNumber;
 			sunbedRequest.TimeInterval = (Enums.SunbedRequestTimeInterval)timeInterval;
@@ -41,7 +41,7 @@ namespace Hotel.Droid.Factories
 			return sunbedRequest;
 		}
 
-		public static SunbedRequest NewSunbedRequest(string appcenterInstallationId, string reservationCode, int roomNumber, string userIdentifier, string sunbedNumber, Enums.SunbedRequestTimeInterval timeInterval, string day)
+		public static SunbedRequest NewSunbedRequest(string appcenterInstallationId, string reservationCode, string roomNumber, string userIdentifier, string sunbedNumber, Enums.SunbedRequestTimeInterval timeInterval, string day)
 		{
 			SunbedRequest sunbedRequest = new SunbedRequest();
 

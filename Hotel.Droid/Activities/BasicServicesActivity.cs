@@ -134,7 +134,7 @@ namespace Hotel.Droid.Activities
 			string email = (await SecureStorage.GetAsync("Email")).ToString();
 			string userIdentifier = Utils.GetUserIdentifier(roomNumber, email);
 
-			this.BasicServiceRequestModel = BasicServiceRequestModelsFactory.NewServiceRequest(appCenterInstallId, reservationCode, int.Parse(roomNumber), userIdentifier, actionData);
+			this.BasicServiceRequestModel = BasicServiceRequestModelsFactory.NewServiceRequest(appCenterInstallId, reservationCode, roomNumber, userIdentifier, actionData);
 
 			this.FirebaseBasicServiceRequestPostTask = new FirebaseBasicServiceRequestsPostTask(this, this.BasicServiceRequestModel, this.ServiceRequestCollectionName, this.ServiceType);
 			this.FirebaseBasicServiceRequestPostTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);

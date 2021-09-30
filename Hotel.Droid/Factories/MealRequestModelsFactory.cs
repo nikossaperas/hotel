@@ -63,7 +63,7 @@ namespace Hotel.Droid.Factories
 				Payment3DSecureRedirectUrl = payment3DSecureRedirectUrl,
 				PaymentMethod = paymentMethod,
 				Total = total,
-				RoomNumber = int.Parse(roomNumber),
+				RoomNumber = roomNumber,
 				ReservationCode = reservationCode
 			};
 

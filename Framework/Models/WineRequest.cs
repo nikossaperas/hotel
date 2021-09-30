@@ -20,7 +20,7 @@ namespace Framework.Models
 		public Dictionary<string, WineRequestBasketItem> BasketItems { get; set; }
 		public Enums.WineRequestStatus Status { get; set; }		
 		public string Total { get; set; }
-		public int RoomNumber { get; set; }
+		public string RoomNumber { get; set; }
 		public string ReservationCode { get; set; }
 		public string UserIdentifier { get; set; }
 		public string Payment3DSecureRedirectUrl { get; set; } = "";

@@ -38,7 +38,7 @@ namespace Hotel.Droid.Factories
 				InstallationId = installationId,
 				Notes = notes,
 				UserIdentifier = userIdentifier,
-				RoomNumber = int.Parse(roomNumber),
+				RoomNumber = roomNumber,
 				ReservationCode = reservationCode
 			};
 
@@ -47,7 +47,7 @@ namespace Hotel.Droid.Factories
 			return breakfastRequestModel;
 		}
 
-		public static BreakfastRequest NewBreakfastRequest(string appcenterInstallationId, string reservationCode, int roomNumber, string userIdentifier, string notes, List<BreakfastMenuItemFlatModel> basketItems)
+		public static BreakfastRequest NewBreakfastRequest(string appcenterInstallationId, string reservationCode, string roomNumber, string userIdentifier, string notes, List<BreakfastMenuItemFlatModel> basketItems)
 		{
 			BreakfastRequest breakfastRequest = new BreakfastRequest();
 

@@ -20,7 +20,7 @@ namespace Hotel.iOS.Factories
             return sunbedRequest;
         }
 
-		public static SunbedRequest NewSunbedRequest(string appcenterInstallationId, string reservationCode, int roomNumber, string userIdentifier, string sunbedNumber, Enums.SunbedRequestTimeInterval timeInterval, string day)
+		public static SunbedRequest NewSunbedRequest(string appcenterInstallationId, string reservationCode, string roomNumber, string userIdentifier, string sunbedNumber, Enums.SunbedRequestTimeInterval timeInterval, string day)
 		{
 			SunbedRequest sunbedRequest = new SunbedRequest();
 
@@ -52,15 +52,11 @@ namespace Hotel.iOS.Factories
 						
 			SunbedRequestModel.InstallationId = childrenDictionary.ContainsKey(new NSString("InstallationId")) ? childrenDictionary["InstallationId"].ToString() : null;
 			SunbedRequestModel.ReservationCode = childrenDictionary.ContainsKey(new NSString("ReservationCode")) ? childrenDictionary["ReservationCode"].ToString() : null;
+			SunbedRequestModel.RoomNumber = childrenDictionary.ContainsKey(new NSString("RoomNumber")) ? childrenDictionary["RoomNumber"]?.ToString() : null;
 
 			if (childrenDictionary.ContainsKey(new NSString("RequestTime")) && long.TryParse(childrenDictionary["RequestTime"]?.ToString(), out long requestTime))
 			{
 				SunbedRequestModel.RequestTime = requestTime;
-			}
-
-			if (childrenDictionary.ContainsKey(new NSString("RoomNumber")) && int.TryParse(childrenDictionary["RoomNumber"]?.ToString(), out int roomNumber))
-			{
-				SunbedRequestModel.RoomNumber = roomNumber;
 			}
 
 			if (childrenDictionary.ContainsKey(new NSString("Status")) && int.TryParse(childrenDictionary["Status"]?.ToString(), out int status))
@@ -139,12 +135,10 @@ namespace Hotel.iOS.Factories
 						sunbedRequestModel.Id = GetStringValue(childDictionary, "Id");
 						sunbedRequestModel.InstallationId = GetStringValue(childDictionary, "InstallationId");						
 						sunbedRequestModel.ReservationCode = GetStringValue(childDictionary, "ReservationCode");
+						sunbedRequestModel.RoomNumber = GetStringValue(childDictionary, "RoomNumber");
 
 						if (int.TryParse(GetStringValue(childDictionary, "Status"), out int status))
 							sunbedRequestModel.Status = (Enums.BasicServiceRequestsStatus)status;
-
-						if (int.TryParse(GetStringValue(childDictionary, "RoomNumber"), out int roomNumber))
-							sunbedRequestModel.RoomNumber = roomNumber;
 
 						if (long.TryParse(GetStringValue(childDictionary, "RequestTime"), out long requestTime))
 							sunbedRequestModel.RequestTime = requestTime;

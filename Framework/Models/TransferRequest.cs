@@ -51,7 +51,7 @@ namespace Framework.Models
 
 		public string UserIdentifier { get; set; }
 
-		public int RoomNumber { get; set; }
+		public string RoomNumber { get; set; }
 
 		public string Payment3DSecureRedirectUrl { get; set; } = "";
 	}
