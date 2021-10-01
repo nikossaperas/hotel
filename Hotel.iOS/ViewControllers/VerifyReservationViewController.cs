@@ -309,8 +309,7 @@ namespace Hotel.iOS
                         await SecureStorage.SetAsync("StripePublicToken", authorizationModel.StripePublicToken);
                         await SecureStorage.SetAsync("ReservationCode", reservationCode);
                         await SecureStorage.SetAsync("CheckinDate", authorizationModel.CheckinDate);
-                        await SecureStorage.SetAsync("CheckoutDate", authorizationModel.CheckoutDate);
-                        await SecureStorage.SetAsync("Email", authorizationModel.Email);
+                        await SecureStorage.SetAsync("CheckoutDate", authorizationModel.CheckoutDate);                       
                         await SecureStorage.SetAsync("RoomNumber", authorizationModel.RoomNumber);
 
                         roomNumber = authorizationModel.RoomNumber;
@@ -333,8 +332,7 @@ namespace Hotel.iOS
                         await SecureStorage.SetAsync("FirebaseUserPassword", string.Empty);
                         await SecureStorage.SetAsync("ReservationCode", string.Empty);
                         await SecureStorage.SetAsync("CheckinDate", string.Empty);
-                        await SecureStorage.SetAsync("CheckoutDate", string.Empty);
-                        await SecureStorage.SetAsync("Email", string.Empty);
+                        await SecureStorage.SetAsync("CheckoutDate", string.Empty);                       
                         await SecureStorage.SetAsync("RoomNumber", string.Empty);
 
                         _ = Task.Run(() =>

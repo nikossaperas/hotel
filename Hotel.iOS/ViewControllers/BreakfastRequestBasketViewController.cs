@@ -239,10 +239,8 @@ namespace Hotel.iOS
                 string appCenterInstallId = (UIApplication.SharedApplication.Delegate as AppDelegate)?.InstallationId;
                 string reservationCode = (await SecureStorage.GetAsync("ReservationCode")).ToString();
                 string roomNumber = (await SecureStorage.GetAsync("RoomNumber")).ToString();
-                string email = (await SecureStorage.GetAsync("Email")).ToString();
-                string userIdentifier = Utils.GetUserIdentifier(roomNumber, email);
-
-                this.BreakfastRequest = BreakfastRequestModelFactory.NewBreakfastRequest(appCenterInstallId, reservationCode, roomNumber, userIdentifier, notes, ServicesProvider.BreakfastRequestBasket.GetBasketItems());
+             
+                this.BreakfastRequest = BreakfastRequestModelFactory.NewBreakfastRequest(appCenterInstallId, reservationCode, roomNumber, notes, ServicesProvider.BreakfastRequestBasket.GetBasketItems());
 
                 string breakfastRequestKey = null;
                 bool refreshMenu = false;

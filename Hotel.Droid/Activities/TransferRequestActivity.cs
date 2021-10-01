@@ -1561,12 +1561,6 @@ namespace Hotel.Droid.Activities
 					haspmapModel.Put("RoomNumber", roomNumber);
 					haspmapModel.Put("ReservationCode", reservationCode);
 
-					string userIdentifier = !string.IsNullOrEmpty(roomNumber)
-						? $"Room Number:{roomNumber} {(string.IsNullOrEmpty(email) ? "" : $" ({email})")}"
-						: $"Email: {email}";
-
-					haspmapModel.Put("UserIdentifier", userIdentifier);
-
 					databaseReference.SetValue(haspmapModel);
 					this.newTransferRequestKey = databaseReference.Key;
 

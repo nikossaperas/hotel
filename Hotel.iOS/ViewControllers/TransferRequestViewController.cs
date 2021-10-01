@@ -868,10 +868,8 @@ namespace Hotel.iOS
 				var appCenterInstallId = (UIApplication.SharedApplication.Delegate as AppDelegate)?.InstallationId;
 				var reservationCode = (await SecureStorage.GetAsync("ReservationCode")).ToString();
 				var roomNumber = (await SecureStorage.GetAsync("RoomNumber")).ToString();
-				var email = (await SecureStorage.GetAsync("Email")).ToString();
-				var userIdentifier = Common.GetUserIdentifier(roomNumber, email);
-
-				this.TransferRequest = TransferRequestModelsFactory.NewTransferRequest(this.TransferRequestCost, userIdentifier, appCenterInstallId, reservationCode, this.PickUpLocation, this.DestinationLocation, this.PickUpAddress, this.DestinationAddress, null);
+				
+				this.TransferRequest = TransferRequestModelsFactory.NewTransferRequest(this.TransferRequestCost, appCenterInstallId, reservationCode, this.PickUpLocation, this.DestinationLocation, this.PickUpAddress, this.DestinationAddress, null);
 
 				try
 				{

@@ -361,8 +361,7 @@ namespace Hotel.Droid.Fragments
 							await SecureStorage.SetAsync("StripePublicToken", this.authorizationModel.StripePublicToken);
 							await SecureStorage.SetAsync("CheckinDate", this.authorizationModel.CheckinDate);
 							await SecureStorage.SetAsync("CheckoutDate", this.authorizationModel.CheckoutDate);
-							await SecureStorage.SetAsync("ReservationCode", this.reservationCode);
-							await SecureStorage.SetAsync("Email", this.authorizationModel.Email);
+							await SecureStorage.SetAsync("ReservationCode", this.reservationCode);						
 							await SecureStorage.SetAsync("RoomNumber", this.authorizationModel.RoomNumber);
 
 							await ServicesProvider.FirebaseClient.Authorize();

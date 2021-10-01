@@ -22,7 +22,7 @@ namespace Hotel.iOS.Factories
 			return newMealRequestModel;
 		}
 
-		public static MealRequest NewMealRequest(string appcenterInstallationId, string reservationCode, string userIdentifier, string notes, bool haveOnRoom,string roomNumber,List<MealMenuItemFlatModel> basketItems, string total)
+		public static MealRequest NewMealRequest(string appcenterInstallationId, string reservationCode, string notes, bool haveOnRoom,string roomNumber,List<MealMenuItemFlatModel> basketItems, string total)
 		{
 			var newMealRequestModel = new MealRequest
 			{
@@ -31,8 +31,7 @@ namespace Hotel.iOS.Factories
 				ReservationCode = reservationCode,
 				RequestTime = iOSUtils.GetCurrentUnixTimeInMilliseconds(),
 				HaveOnRoom = haveOnRoom,
-				HaveOnRestaurant = !haveOnRoom,
-				UserIdentifier = userIdentifier,
+				HaveOnRestaurant = !haveOnRoom,			
 				Notes = notes,
 				Payment3DSecureRedirectUrl = string.Empty,
 				BasketItems = basketItems.Select((val, index) => new { Index = index, Value = val }).ToDictionary(x => "BasketItem_" + x.Index, item => new MealRequestBasketItem
@@ -63,8 +62,7 @@ namespace Hotel.iOS.Factories
 			haspMapModel.Add((NSString)"Notes", (NSString)model.Notes);
 			haspMapModel.Add((NSString)"ReservationCode", (NSString)model.ReservationCode);
 			haspMapModel.Add((NSString)"InstallationId_Status", (NSString)$"{model.InstallationId}_{((int)model.Status).ToString()}");
-			haspMapModel.Add((NSString)"Payment3DSecureRedirectUrl", (NSString)model.Payment3DSecureRedirectUrl);
-			haspMapModel.Add((NSString)"UserIdentifier", (NSString)model.UserIdentifier);
+			haspMapModel.Add((NSString)"Payment3DSecureRedirectUrl", (NSString)model.Payment3DSecureRedirectUrl);			
 			haspMapModel.Add((NSString)"RoomNumber", (NSString)model.RoomNumber);
 			haspMapModel.Add((NSString)"PaymentMethod", (NSString)model.PaymentMethod);
 
@@ -155,8 +153,7 @@ namespace Hotel.iOS.Factories
 					mealRequestModel.Total = GetStringValue(childDictionary, "Total");
 
 					mealRequestModel.Payment3DSecureRedirectUrl = GetStringValue(childDictionary, "Payment3DSecureRedirectUrl");
-					mealRequestModel.UserIdentifier = GetStringValue(childDictionary, "UserIdentifier");
-
+				
 					var basketItemsNSDictionary = GetNSDictionaryValue(childDictionary, "BasketItems");
 
 					var basketItems = new Dictionary<string, MealRequestBasketItem>();
@@ -209,8 +206,7 @@ namespace Hotel.iOS.Factories
 				}
 
 				mealRequestModel.Total = childrenDictionary.ContainsKey(new NSString("Total")) ? childrenDictionary["Total"].ToString() : null;
-				mealRequestModel.UserIdentifier = childrenDictionary.ContainsKey(new NSString("UserIdentifier")) ? childrenDictionary["UserIdentifier"].ToString() : null;
-
+				
 				var basketItems = new Dictionary<string, MealRequestBasketItem>();
 
 				if (childrenDictionary.ContainsKey(new NSString("BasketItems")))
@@ -307,8 +303,7 @@ namespace Hotel.iOS.Factories
 						mealRequestModel.Total = GetStringValue(childDictionary, "Total");
 
 						mealRequestModel.Payment3DSecureRedirectUrl = GetStringValue(childDictionary, "Payment3DSecureRedirectUrl");
-						mealRequestModel.UserIdentifier = GetStringValue(childDictionary, "UserIdentifier");
-
+					
 						var basketItemsNSDictionary = GetNSDictionaryValue(childDictionary, "BasketItems");
 
 						var basketItems = new Dictionary<string, MealRequestBasketItem>();

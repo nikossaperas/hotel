@@ -20,15 +20,14 @@ namespace Hotel.iOS.Factories
             return breakfastRequest;
         }
 
-        public static BreakfastRequest NewBreakfastRequest(string appcenterInstallationId, string reservationCode, string roomNumber, string userIdentifier, string notes, List<BreakfastMenuItemFlatModel> basketItems)
+        public static BreakfastRequest NewBreakfastRequest(string appcenterInstallationId, string reservationCode, string roomNumber, string notes, List<BreakfastMenuItemFlatModel> basketItems)
         {
             BreakfastRequest breakfastRequest = new BreakfastRequest();
 
             breakfastRequest.Id = Guid.NewGuid().ToString();
             breakfastRequest.InstallationId = appcenterInstallationId;
             breakfastRequest.ReservationCode = reservationCode;
-            breakfastRequest.RoomNumber = roomNumber;
-            breakfastRequest.UserIdentifier = userIdentifier;
+            breakfastRequest.RoomNumber = roomNumber;            
             breakfastRequest.BasketItems = basketItems.Select((val, index) => new { Index = index, Value = val }).ToDictionary(x => "BasketItem_" + x.Index, item => new BreakfastRequestBasketItem
             {
                 Id = item.Value.Id,
@@ -107,9 +106,7 @@ namespace Hotel.iOS.Factories
 
 					if (long.TryParse(GetStringValue(childDictionary, "RequestTime"), out long requestTime))
 						BreakfastRequestModel.RequestTime = requestTime;
-										
-					BreakfastRequestModel.UserIdentifier = GetStringValue(childDictionary, "UserIdentifier");
-
+					
 					var basketItemsNSDictionary = GetNSDictionaryValue(childDictionary, "BasketItems");
 
 					var basketItems = new Dictionary<string, BreakfastRequestBasketItem>();
@@ -156,9 +153,6 @@ namespace Hotel.iOS.Factories
 				{
 					BreakfastRequestModel.Status = (Enums.BasicServiceRequestsStatus)status;
 				}
-
-				BreakfastRequestModel.UserIdentifier = childrenDictionary.ContainsKey(new NSString("UserIdentifier")) ? childrenDictionary["UserIdentifier"].ToString() : null;
-
 
 				var basketItems = new Dictionary<string, BreakfastRequestBasketItem>();
 
@@ -248,8 +242,6 @@ namespace Hotel.iOS.Factories
 
 						if (long.TryParse(GetStringValue(childDictionary, "RequestTime"), out long requestTime))
 							breakfastRequestModel.RequestTime = requestTime;
-
-						breakfastRequestModel.UserIdentifier = GetStringValue(childDictionary, "UserIdentifier");
 
 						var basketItemsNSDictionary = GetNSDictionaryValue(childDictionary, "BasketItems");
 

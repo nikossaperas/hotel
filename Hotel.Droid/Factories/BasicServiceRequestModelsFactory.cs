@@ -16,15 +16,14 @@ namespace Hotel.Droid.Factories
 			haspMapModel.Put("RequestTime", model.RequestTime);
 			haspMapModel.Put("Status", (int)model.Status);
 			haspMapModel.Put("ActionData", model.ActionData);
-			haspMapModel.Put("InstallationId_Status", $"{model.InstallationId}_{((int)model.Status)}");
-			haspMapModel.Put("UserIdentifier", model.UserIdentifier);
+			haspMapModel.Put("InstallationId_Status", $"{model.InstallationId}_{((int)model.Status)}");			
 			haspMapModel.Put("ReservationCode", model.ReservationCode);
 			haspMapModel.Put("RoomNumber", model.RoomNumber);
 
 			return haspMapModel;
 		}
 
-		public static BasicServiceRequest NewServiceRequest(string appcenterInstallationId, string reservationCode, string roomNumber, string userIdentifier, string actionData)
+		public static BasicServiceRequest NewServiceRequest(string appcenterInstallationId, string reservationCode, string roomNumber, string actionData)
 		{
 			BasicServiceRequest serviceRequest = new BasicServiceRequest
 			{
@@ -32,8 +31,7 @@ namespace Hotel.Droid.Factories
 				InstallationId = appcenterInstallationId,
 				ReservationCode = reservationCode,
 				RequestTime = DroidUtils.GetCurrentUnixTimeInMilliseconds(),
-				RoomNumber = roomNumber,
-				UserIdentifier = userIdentifier,
+				RoomNumber = roomNumber,				
 				ActionData = actionData
 			};
 

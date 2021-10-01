@@ -20,7 +20,7 @@ namespace Hotel.iOS.Factories
             return sunbedRequest;
         }
 
-		public static SunbedRequest NewSunbedRequest(string appcenterInstallationId, string reservationCode, string roomNumber, string userIdentifier, string sunbedNumber, Enums.SunbedRequestTimeInterval timeInterval, string day)
+		public static SunbedRequest NewSunbedRequest(string appcenterInstallationId, string reservationCode, string roomNumber, string sunbedNumber, Enums.SunbedRequestTimeInterval timeInterval, string day)
 		{
 			SunbedRequest sunbedRequest = new SunbedRequest();
 
@@ -31,8 +31,7 @@ namespace Hotel.iOS.Factories
 			sunbedRequest.Id = Guid.NewGuid().ToString();
 			sunbedRequest.InstallationId = appcenterInstallationId;
 			sunbedRequest.ReservationCode = reservationCode;
-			sunbedRequest.RoomNumber = roomNumber;
-			sunbedRequest.UserIdentifier = userIdentifier;
+			sunbedRequest.RoomNumber = roomNumber;			
 			sunbedRequest.RequestTime = iOSUtils.GetCurrentUnixTimeInMilliseconds();
 
 			return sunbedRequest;
@@ -63,8 +62,6 @@ namespace Hotel.iOS.Factories
 			{
 				SunbedRequestModel.Status = (Enums.BasicServiceRequestsStatus)status;
 			}
-
-			SunbedRequestModel.UserIdentifier = childrenDictionary.ContainsKey(new NSString("UserIdentifier")) ? childrenDictionary["UserIdentifier"].ToString() : null;
 
 			SunbedRequestModel.Day = childrenDictionary.ContainsKey(new NSString("Day")) ? childrenDictionary["Day"].ToString() : null;
 			SunbedRequestModel.SunbedNumber = childrenDictionary.ContainsKey(new NSString("SunbedNumber")) ? childrenDictionary["SunbedNumber"].ToString() : null;
@@ -147,9 +144,7 @@ namespace Hotel.iOS.Factories
 						sunbedRequestModel.SunbedNumber = GetStringValue(childDictionary, "SunbedNumber");
 
 						if (int.TryParse(GetStringValue(childDictionary, "TimeInterval"), out int timeInterval))
-							sunbedRequestModel.TimeInterval = (Enums.SunbedRequestTimeInterval)timeInterval;
-
-						sunbedRequestModel.UserIdentifier = GetStringValue(childDictionary, "UserIdentifier");
+							sunbedRequestModel.TimeInterval = (Enums.SunbedRequestTimeInterval)timeInterval;						
 					}
 
 					if (sunbedRequestModel != null)

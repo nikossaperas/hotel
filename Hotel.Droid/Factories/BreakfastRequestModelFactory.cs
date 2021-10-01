@@ -25,8 +25,7 @@ namespace Hotel.Droid.Factories
 			string status = int.Parse(snapshot.Child("Status").Value.ToString()).ToString();
 			string id = snapshot.Child("Id").Value.ToString();
 			string installationId = snapshot.Child("InstallationId").Value.ToString();
-			string notes = snapshot.Child("Notes").Value.ToString();
-			string userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
+			string notes = snapshot.Child("Notes").Value.ToString();			
 			string roomNumber = snapshot.Child("RoomNumber").Value.ToString();
 			string reservationCode = snapshot.Child("ReservationCode").Value.ToString();
 
@@ -36,8 +35,7 @@ namespace Hotel.Droid.Factories
 				Status = (Enums.BasicServiceRequestsStatus)int.Parse(status),
 				Id = id,
 				InstallationId = installationId,
-				Notes = notes,
-				UserIdentifier = userIdentifier,
+				Notes = notes,				
 				RoomNumber = roomNumber,
 				ReservationCode = reservationCode
 			};
@@ -47,15 +45,14 @@ namespace Hotel.Droid.Factories
 			return breakfastRequestModel;
 		}
 
-		public static BreakfastRequest NewBreakfastRequest(string appcenterInstallationId, string reservationCode, string roomNumber, string userIdentifier, string notes, List<BreakfastMenuItemFlatModel> basketItems)
+		public static BreakfastRequest NewBreakfastRequest(string appcenterInstallationId, string reservationCode, string roomNumber, string notes, List<BreakfastMenuItemFlatModel> basketItems)
 		{
 			BreakfastRequest breakfastRequest = new BreakfastRequest();
 
 			breakfastRequest.Id = Guid.NewGuid().ToString();
 			breakfastRequest.InstallationId = appcenterInstallationId;
 			breakfastRequest.ReservationCode = reservationCode;
-			breakfastRequest.RoomNumber = roomNumber;
-			breakfastRequest.UserIdentifier = userIdentifier;
+			breakfastRequest.RoomNumber = roomNumber;			
 			breakfastRequest.BasketItems = basketItems.Select((val, index) => new { Index = index, Value = val }).ToDictionary(x => "BasketItem_" + x.Index, item => new BreakfastRequestBasketItem
 			{
 				Id = item.Value.Id,

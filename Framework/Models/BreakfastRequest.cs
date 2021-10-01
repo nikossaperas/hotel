@@ -16,8 +16,7 @@ namespace Framework.Models
 		public Enums.BasicServiceRequestsStatus Status { get; set; }
 		public string Notes { get; set; }
 		public string RoomNumber { get; set; }
-		public string ReservationCode { get; set; }
-		public string UserIdentifier { get; set; }
+		public string ReservationCode { get; set; }	
 
 		public BreakfastRequest()
 		{

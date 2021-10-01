@@ -18,8 +18,6 @@
 
 		public string CheckoutDate { get; set; }
 
-		public string Email { get; set; }
-
 		public string RoomNumber { get; set; }
 	}
 }

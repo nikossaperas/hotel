@@ -12,8 +12,7 @@ namespace Framework.Models
 
 		public string Key { get; set; }
 		public long RequestTime { get; set; }
-		public Enums.BasicServiceRequestsStatus Status { get; set; }
-		public string UserIdentifier { get; set; }
+		public Enums.BasicServiceRequestsStatus Status { get; set; }		
 		public string Id { get; set; }
 		public string InstallationId { get; set; }
 		public string ReservationCode { get; set; }

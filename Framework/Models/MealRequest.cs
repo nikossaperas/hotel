@@ -24,8 +24,7 @@ namespace Framework.Models
 		public string Notes { get; set; }
 		public string Total { get; set; }
 		public string RoomNumber { get; set; }
-		public string ReservationCode { get; set; }
-		public string UserIdentifier { get; set; }
+		public string ReservationCode { get; set; }		
 		public string Payment3DSecureRedirectUrl { get; set; } = "";
 		public string PaymentMethod { get;set; }
 

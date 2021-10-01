@@ -12,7 +12,7 @@ namespace Hotel.iOS.Factories
 {
     public static class TransferRequestModelsFactory
     {
-		public static TransferRequest NewTransferRequest(string total, string userIdentifier, string appcenterIntstalltionId, string reservationCode, Location pickup, Location destination, string pickUpAddress, string destinationAddrress, DateTime? scheduleTime = null)
+		public static TransferRequest NewTransferRequest(string total, string appcenterIntstalltionId, string reservationCode, Location pickup, Location destination, string pickUpAddress, string destinationAddrress, DateTime? scheduleTime = null)
 		{
 			var newTransferRequestModel = new TransferRequest
 			{
@@ -29,8 +29,7 @@ namespace Hotel.iOS.Factories
 				Total = total,
 				PickUpAddress = pickUpAddress,
 				DestinationAddress = destinationAddrress,
-				Status = (int)Enums.TransferRequestStatus.Received,
-				UserIdentifier = userIdentifier,
+				Status = (int)Enums.TransferRequestStatus.Received,				
 				InProgressKey = string.Empty,
 				PaymentMethod = string.Empty
 			};
@@ -57,8 +56,7 @@ namespace Hotel.iOS.Factories
 			haspMapModel.Add((NSString)"PickUpAddress", (NSString)model.PickUpAddress);
 			haspMapModel.Add((NSString)"DestinationAddress", (NSString)model.DestinationAddress);
 			haspMapModel.Add((NSString)"InstallationId_Status", (NSString)$"{model.InstallationId}_{((int)model.Status).ToString()}");
-			haspMapModel.Add((NSString)"Payment3DSecureRedirectUrl", (NSString)model.Payment3DSecureRedirectUrl);
-			haspMapModel.Add((NSString)"UserIdentifier", (NSString)model.UserIdentifier);
+			haspMapModel.Add((NSString)"Payment3DSecureRedirectUrl", (NSString)model.Payment3DSecureRedirectUrl);			
 			haspMapModel.Add((NSString)"PaymentMethod", (NSString)model.PaymentMethod);
 			haspMapModel.Add((NSString)"InProgressKey", (NSString)model.InProgressKey);
 
@@ -126,8 +124,7 @@ namespace Hotel.iOS.Factories
 					transferRequestModel.PartnerInstallationId = GetStringValue(childDictionary, "PartnerInstallationId");
 					transferRequestModel.PickUpAddress = GetStringValue(childDictionary, "PickUpAddress");
 					transferRequestModel.DestinationAddress = GetStringValue(childDictionary, "DestinationAddress");
-					transferRequestModel.Payment3DSecureRedirectUrl = GetStringValue(childDictionary, "Payment3DSecureRedirectUrl");
-					transferRequestModel.UserIdentifier = GetStringValue(childDictionary, "UserIdentifier");
+					transferRequestModel.Payment3DSecureRedirectUrl = GetStringValue(childDictionary, "Payment3DSecureRedirectUrl");					
 				}
 				else
 				{
@@ -173,8 +170,7 @@ namespace Hotel.iOS.Factories
 				transferRequestModel.PartnerInstallationId = childrenDictionary.ContainsKey(new NSString("PartnerInstallationId")) ? childrenDictionary["PartnerInstallationId"].ToString() : null;
 				transferRequestModel.PickUpAddress = childrenDictionary.ContainsKey(new NSString("PickUpAddress")) ? childrenDictionary["PickUpAddress"].ToString() : null;
 				transferRequestModel.DestinationAddress = childrenDictionary.ContainsKey(new NSString("DestinationAddress")) ? childrenDictionary["DestinationAddress"].ToString() : null;
-				transferRequestModel.Payment3DSecureRedirectUrl = childrenDictionary.ContainsKey(new NSString("Payment3DSecureRedirectUrl")) ? childrenDictionary["Payment3DSecureRedirectUrl"].ToString() : null;
-				transferRequestModel.UserIdentifier = childrenDictionary.ContainsKey(new NSString("UserIdentifier")) ? childrenDictionary["UserIdentifier"].ToString() : null;
+				transferRequestModel.Payment3DSecureRedirectUrl = childrenDictionary.ContainsKey(new NSString("Payment3DSecureRedirectUrl")) ? childrenDictionary["Payment3DSecureRedirectUrl"].ToString() : null;			
 				return transferRequestModel;
 			}
 		}
@@ -237,8 +233,7 @@ namespace Hotel.iOS.Factories
 						transferRequestModel.PartnerInstallationId = GetStringValue(childDictionary, "PartnerInstallationId");
 						transferRequestModel.PickUpAddress = GetStringValue(childDictionary, "PickUpAddress");
 						transferRequestModel.DestinationAddress = GetStringValue(childDictionary, "DestinationAddress");
-						transferRequestModel.Payment3DSecureRedirectUrl = GetStringValue(childDictionary, "Payment3DSecureRedirectUrl");
-						transferRequestModel.UserIdentifier = GetStringValue(childDictionary, "UserIdentifier");
+						transferRequestModel.Payment3DSecureRedirectUrl = GetStringValue(childDictionary, "Payment3DSecureRedirectUrl");						
 					}
 
 					if (transferRequestModel != null)

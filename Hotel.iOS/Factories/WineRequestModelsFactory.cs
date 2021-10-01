@@ -23,15 +23,14 @@ namespace Hotel.iOS.Factories
 			return newWineRequestModel;
 		}
 
-		public static WineRequest NewWineRequest(string appcenterInstallationId, string reservationCode, string userIdentifier, string roomNumber, List<BarBasketProduct> basketItems, string total)
+		public static WineRequest NewWineRequest(string appcenterInstallationId, string reservationCode, string roomNumber, List<BarBasketProduct> basketItems, string total)
 		{
 			var newMealRequestModel = new WineRequest
 			{
 				Id = Guid.NewGuid().ToString(),
 				InstallationId = appcenterInstallationId,
 				ReservationCode = reservationCode,
-				RequestTime = iOSUtils.GetCurrentUnixTimeInMilliseconds(),				 
-				UserIdentifier = userIdentifier,				 
+				RequestTime = iOSUtils.GetCurrentUnixTimeInMilliseconds(),
 				Payment3DSecureRedirectUrl = string.Empty,
 				BasketItems = basketItems.Select((val, index) => new { Index = index, Value = val }).ToDictionary(x => "BasketItem_" + x.Index, item => new WineRequestBasketItem
 				{
@@ -57,8 +56,7 @@ namespace Hotel.iOS.Factories
 			haspMapModel.Add((NSString)"Total", (NSString)model.Total);			
 			haspMapModel.Add((NSString)"ReservationCode", (NSString)model.ReservationCode);
 			haspMapModel.Add((NSString)"InstallationId_Status", (NSString)$"{model.InstallationId}_{((int)model.Status).ToString()}");
-			haspMapModel.Add((NSString)"Payment3DSecureRedirectUrl", (NSString)model.Payment3DSecureRedirectUrl);
-			haspMapModel.Add((NSString)"UserIdentifier", (NSString)model.UserIdentifier);
+			haspMapModel.Add((NSString)"Payment3DSecureRedirectUrl", (NSString)model.Payment3DSecureRedirectUrl);			
 			haspMapModel.Add((NSString)"RoomNumber", (NSString)model.RoomNumber);
 			haspMapModel.Add((NSString)"PaymentMethod", (NSString)model.PaymentMethod);
 
@@ -144,8 +142,7 @@ namespace Hotel.iOS.Factories
 
 					wineRequestModel.Total = GetStringValue(childDictionary, "Total");
 
-					wineRequestModel.Payment3DSecureRedirectUrl = GetStringValue(childDictionary, "Payment3DSecureRedirectUrl");
-					wineRequestModel.UserIdentifier = GetStringValue(childDictionary, "UserIdentifier");
+					wineRequestModel.Payment3DSecureRedirectUrl = GetStringValue(childDictionary, "Payment3DSecureRedirectUrl");				
 
 					var basketItemsNSDictionary = GetNSDictionaryValue(childDictionary, "BasketItems");
 
@@ -196,9 +193,7 @@ namespace Hotel.iOS.Factories
 				}
 
 				wineRequestModel.Total = childrenDictionary.ContainsKey(new NSString("Total")) ? childrenDictionary["Total"].ToString() : null;
-				wineRequestModel.UserIdentifier = childrenDictionary.ContainsKey(new NSString("UserIdentifier")) ? childrenDictionary["UserIdentifier"].ToString() : null;
-
-
+				
 				var basketItems = new Dictionary<string, WineRequestBasketItem>();
 
 				if (childrenDictionary.ContainsKey(new NSString("BasketItems")))
@@ -292,8 +287,7 @@ namespace Hotel.iOS.Factories
 						wineRequestModel.Total = GetStringValue(childDictionary, "Total");
 
 						wineRequestModel.Payment3DSecureRedirectUrl = GetStringValue(childDictionary, "Payment3DSecureRedirectUrl");
-						wineRequestModel.UserIdentifier = GetStringValue(childDictionary, "UserIdentifier");
-
+					
 						var basketItemsNSDictionary = GetNSDictionaryValue(childDictionary, "BasketItems");
 
 						var basketItems = new Dictionary<string, WineRequestBasketItem>();
