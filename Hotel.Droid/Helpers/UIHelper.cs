@@ -157,19 +157,6 @@ namespace Hotel.Droid.Helpers
 			}
 		}
 
-		public static string GetUserIdentifierDisplayText(string userIdentifierText)
-		{
-			int index = userIdentifierText.IndexOf("(", StringComparison.OrdinalIgnoreCase);
-			if (index > 0)
-			{
-				return userIdentifierText.Substring(0, index).Trim();
-			}
-			else
-			{
-				return userIdentifierText;
-			}
-		}
-
 		public static SpannableStringBuilder GetBoldPartString(string title, string baseText)
 		{
 			SpannableStringBuilder spannable = new SpannableStringBuilder(title + baseText);

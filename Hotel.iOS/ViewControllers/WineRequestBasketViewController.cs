@@ -280,10 +280,8 @@ namespace Hotel.iOS
 
 			var reservationCode = (await SecureStorage.GetAsync("ReservationCode")).ToString();
 			var roomNumber = (await SecureStorage.GetAsync("RoomNumber")).ToString();
-			var email = (await SecureStorage.GetAsync("Email")).ToString();
-			var userIdentifier = Common.GetUserIdentifier(roomNumber, email);
-
-			this.WineRequest = WineRequestModelsFactory.NewWineRequest(appCenterInstallId, reservationCode, userIdentifier, roomNumber,
+			
+			this.WineRequest = WineRequestModelsFactory.NewWineRequest(appCenterInstallId, reservationCode, roomNumber,
 																	   ServicesProvider.WineRequestBasket.GetBasketItems(),
 																	   Utils.MoneyDecimalToString(ServicesProvider.WineRequestBasket.GetBasketTotal()));
 			await MakeWineRequest();

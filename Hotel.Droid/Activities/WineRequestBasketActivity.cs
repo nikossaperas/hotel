@@ -683,14 +683,8 @@ namespace Hotel.Droid.Activities
 
 					GetReservationCode().Wait();
 
-					haspMapModel.Put("RoomNumber", int.Parse(roomNumber));
+					haspMapModel.Put("RoomNumber", roomNumber);
 					haspMapModel.Put("ReservationCode", reservationCode);
-
-					string userIdentifier = !string.IsNullOrEmpty(roomNumber)
-						? $"Room Number:{roomNumber} {(string.IsNullOrEmpty(email) ? "" : $" ({email})")}"
-						: $"Email: {email}";
-
-					haspMapModel.Put("UserIdentifier", userIdentifier);
 
 					databaseReference.SetValue(haspMapModel);
 
