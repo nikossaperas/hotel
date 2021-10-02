@@ -29,6 +29,10 @@ using Framework.Helpers;
 using Hotel.Droid.Listeners;
 using Hotel.Droid.Services;
 using Microsoft.AppCenter.Crashes;
+using System.Threading.Tasks;
+using Android;
+using Android.Runtime;
+using System.Linq;
 
 namespace Hotel.Droid.Activities
 {
@@ -74,7 +78,7 @@ namespace Hotel.Droid.Activities
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
 			base.OnCreate(savedInstanceState);
-			
+
 			SetContentView(Resource.Layout.activity_transfer_in_progress_driver);
 
 			if (this.SupportActionBar == null)
@@ -132,8 +136,8 @@ namespace Hotel.Droid.Activities
 					mapFragment?.GetMapAsync(this);
 				}
 				else
-				{
-					CheckForTransferRequest();
+				{ 
+					GetTransferRequest();
 				}
 			}
 		}
@@ -144,15 +148,16 @@ namespace Hotel.Droid.Activities
 
 			mMap = googleMap;
 
-			CheckForTransferRequest();
+			GetTransferRequest();
 		}
 
-		private void CheckForTransferRequest()
+		private void GetTransferRequest()
 		{
 			if (firebaseInProgressTransferRequestsEventListener != null)
-			{
 				firebaseCheckForInProgressTransferRequestsQuery?.RemoveEventListener(firebaseInProgressTransferRequestsEventListener);
-			}
+
+			if (this.currentRequestKey == null)
+				Finish();
 
 			if (firebaseCheckForInProgressTransferRequestsQuery == null)
 			{
@@ -205,13 +210,39 @@ namespace Hotel.Droid.Activities
 		}
 
 		private void InitTransferInProgressFlow()
-		{
-			if (InitializeLocationManager())
+		{ 
+			if (InitializeLocationManager() && CheckGPSPermission())
 			{
 				RequestLocationUpdates();
 				RequestClientLocationUpdates();
 				RequestTransferRequestStatusUpdates();
 				CreateHeartBeat();
+			}
+		}		 
+
+		public bool CheckGPSPermission()
+		{
+			if (this.CheckSelfPermission(Manifest.Permission.AccessFineLocation) != Permission.Granted)
+			{
+				this.RequestPermissions(new[] { Manifest.Permission.AccessFineLocation }, Resources.GetInteger(Resource.Integer.MY_PERMISSIONS_REQUEST_ACCESS_LOCATION));
+				return false;
+			}
+			return true;
+		}
+
+		public override void OnRequestPermissionsResult(int requestCode, string[] permissions, [GeneratedEnum] Permission[] grantResults)
+		{
+			base.OnRequestPermissionsResult(requestCode, permissions, grantResults);
+			if (requestCode == Resources.GetInteger(Resource.Integer.MY_PERMISSIONS_REQUEST_ACCESS_LOCATION))
+			{
+				if (grantResults.Any() && grantResults[0] == Permission.Granted)
+				{
+					InitTransferInProgressFlow();
+				}
+				else
+				{
+					UIHelper.ShowSnackBar(this, GetString(Resource.String.no_gps_permission_message), Snackbar.LengthLong);
+				}
 			}
 		}
 
@@ -226,7 +257,7 @@ namespace Hotel.Droid.Activities
 					if (this.driverLatestLocation != null)
 					{
 						string driverLatestLocationString = $"{this.driverLatestLocation.LatestLocation.Latitude}-{this.driverLatestLocation.LatestLocation.Longitude}";
-						
+
 						FirebaseTransferRequestInProgressUpdateLocationPostTask updateClientLocationTask = new FirebaseTransferRequestInProgressUpdateLocationPostTask(this.currentInProgressKey, driverLatestLocationString, Enums.TransferInProgressMode.Driver);
 						updateClientLocationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 					}
@@ -467,7 +498,7 @@ namespace Hotel.Droid.Activities
 
 			this.driverLatestLocation = new TransferRequestInProgressLocationModel { LatestUpdate = DroidUtils.GetCurrentLocalDateTime(), LatestLocation = latestLocation };
 
-			AddMarkerOnMap(Enums.TransferInProgressMode.Driver, new LatLng( location.Latitude, location.Longitude));
+			AddMarkerOnMap(Enums.TransferInProgressMode.Driver, new LatLng(location.Latitude, location.Longitude));
 
 			FirebaseTransferRequestInProgressUpdateLocationPostTask updateClientLocationTask = new FirebaseTransferRequestInProgressUpdateLocationPostTask(this.currentInProgressKey, driverLatestLocationString, Enums.TransferInProgressMode.Driver);
 			updateClientLocationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
