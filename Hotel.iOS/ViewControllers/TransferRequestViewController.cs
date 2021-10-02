@@ -870,6 +870,7 @@ namespace Hotel.iOS
 				var roomNumber = (await SecureStorage.GetAsync("RoomNumber")).ToString();
 				
 				this.TransferRequest = TransferRequestModelsFactory.NewTransferRequest(this.TransferRequestCost, appCenterInstallId, reservationCode, this.PickUpLocation, this.DestinationLocation, this.PickUpAddress, this.DestinationAddress, null);
+				this.TransferRequest.RoomNumber = roomNumber;
 
 				try
 				{

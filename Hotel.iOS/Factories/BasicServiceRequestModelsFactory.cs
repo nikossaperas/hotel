@@ -47,6 +47,7 @@ namespace Hotel.iOS.Factories
             haspMapModel.Add((NSString)"ReservationCode", (NSString)model.ReservationCode);
             haspMapModel.Add((NSString)"InstallationId_Status", (NSString)$"{model.InstallationId}_{((int)model.Status).ToString()}");        
             haspMapModel.Add((NSString)"ActionData", (NSString)model.ActionData);
+            haspMapModel.Add((NSString)"RoomNumber", (NSString)model.RoomNumber);
 
             return haspMapModel;
         }

@@ -59,6 +59,7 @@ namespace Hotel.iOS.Factories
 			haspMapModel.Add((NSString)"Payment3DSecureRedirectUrl", (NSString)model.Payment3DSecureRedirectUrl);			
 			haspMapModel.Add((NSString)"PaymentMethod", (NSString)model.PaymentMethod);
 			haspMapModel.Add((NSString)"InProgressKey", (NSString)model.InProgressKey);
+			haspMapModel.Add((NSString)"RoomNumber", (NSString)model.RoomNumber);
 
 			return haspMapModel;
 		}
