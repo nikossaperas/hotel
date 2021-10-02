@@ -103,8 +103,7 @@ namespace Hotel.iOS
                         await SecureStorage.SetAsync("StripePublicToken", authorizationModel.StripePublicToken);
                         await SecureStorage.SetAsync("ReservationCode", reservationCode);
                         await SecureStorage.SetAsync("CheckinDate", authorizationModel.CheckinDate);
-                        await SecureStorage.SetAsync("CheckoutDate", authorizationModel.CheckoutDate);
-                        await SecureStorage.SetAsync("Email", authorizationModel.Email);
+                        await SecureStorage.SetAsync("CheckoutDate", authorizationModel.CheckoutDate);                        
                         await SecureStorage.SetAsync("RoomNumber", authorizationModel.RoomNumber);
 
                         _ = Task.Run(async () =>

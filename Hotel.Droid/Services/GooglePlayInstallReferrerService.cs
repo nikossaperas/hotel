@@ -152,8 +152,7 @@ namespace Hotel.Droid.Services
 									await SecureStorage.SetAsync("StripePublicToken", authorizationModel.StripePublicToken);
 									await SecureStorage.SetAsync("CheckinDate", authorizationModel.CheckinDate);
 									await SecureStorage.SetAsync("CheckoutDate", authorizationModel.CheckoutDate);
-									await SecureStorage.SetAsync("ReservationCode", reservationCode);
-									await SecureStorage.SetAsync("Email", authorizationModel.Email);
+									await SecureStorage.SetAsync("ReservationCode", reservationCode);									
 									await SecureStorage.SetAsync("RoomNumber", authorizationModel.RoomNumber);
 
 									await ServicesProvider.FirebaseClient.Authorize();

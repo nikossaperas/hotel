@@ -589,8 +589,7 @@ namespace Api.Services.HotelServices
 				//From Paid to UserCanceled
 				if (currentStatus == (int)Enums.WineRequestStatus.Paid)
 				{
-					//Do the update
-					return true;
+					return false;
 				}
 				//From Received to User Canceled
 				else if (currentStatus == (int)Enums.WineRequestStatus.Received)
@@ -769,8 +768,7 @@ namespace Api.Services.HotelServices
 				//From Paid to UserCanceled
 				else if (currentStatus == (int)Enums.TransferRequestStatus.Paid)
 				{
-					//Do the update
-					return true;
+					return false;
 				}
 				else
 				{
@@ -893,7 +891,7 @@ namespace Api.Services.HotelServices
 			}
 		}
 
-	 private bool ShouldSendNotificationForBreakfastServiceRequest(int newStatus, int currentStatus)
+	    private bool ShouldSendNotificationForBreakfastServiceRequest(int newStatus, int currentStatus)
 		{
 			//From Keep to Accepted 
 			if (newStatus == (int)Enums.BasicServiceRequestsStatus.Accepted)

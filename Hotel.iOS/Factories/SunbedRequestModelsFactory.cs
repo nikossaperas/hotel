@@ -20,7 +20,7 @@ namespace Hotel.iOS.Factories
             return sunbedRequest;
         }
 
-		public static SunbedRequest NewSunbedRequest(string appcenterInstallationId, string reservationCode, int roomNumber, string userIdentifier, string sunbedNumber, Enums.SunbedRequestTimeInterval timeInterval, string day)
+		public static SunbedRequest NewSunbedRequest(string appcenterInstallationId, string reservationCode, string roomNumber, string sunbedNumber, Enums.SunbedRequestTimeInterval timeInterval, string day)
 		{
 			SunbedRequest sunbedRequest = new SunbedRequest();
 
@@ -31,8 +31,7 @@ namespace Hotel.iOS.Factories
 			sunbedRequest.Id = Guid.NewGuid().ToString();
 			sunbedRequest.InstallationId = appcenterInstallationId;
 			sunbedRequest.ReservationCode = reservationCode;
-			sunbedRequest.RoomNumber = roomNumber;
-			sunbedRequest.UserIdentifier = userIdentifier;
+			sunbedRequest.RoomNumber = roomNumber;			
 			sunbedRequest.RequestTime = iOSUtils.GetCurrentUnixTimeInMilliseconds();
 
 			return sunbedRequest;
@@ -52,23 +51,17 @@ namespace Hotel.iOS.Factories
 						
 			SunbedRequestModel.InstallationId = childrenDictionary.ContainsKey(new NSString("InstallationId")) ? childrenDictionary["InstallationId"].ToString() : null;
 			SunbedRequestModel.ReservationCode = childrenDictionary.ContainsKey(new NSString("ReservationCode")) ? childrenDictionary["ReservationCode"].ToString() : null;
+			SunbedRequestModel.RoomNumber = childrenDictionary.ContainsKey(new NSString("RoomNumber")) ? childrenDictionary["RoomNumber"]?.ToString() : null;
 
 			if (childrenDictionary.ContainsKey(new NSString("RequestTime")) && long.TryParse(childrenDictionary["RequestTime"]?.ToString(), out long requestTime))
 			{
 				SunbedRequestModel.RequestTime = requestTime;
 			}
 
-			if (childrenDictionary.ContainsKey(new NSString("RoomNumber")) && int.TryParse(childrenDictionary["RoomNumber"]?.ToString(), out int roomNumber))
-			{
-				SunbedRequestModel.RoomNumber = roomNumber;
-			}
-
 			if (childrenDictionary.ContainsKey(new NSString("Status")) && int.TryParse(childrenDictionary["Status"]?.ToString(), out int status))
 			{
 				SunbedRequestModel.Status = (Enums.BasicServiceRequestsStatus)status;
 			}
-
-			SunbedRequestModel.UserIdentifier = childrenDictionary.ContainsKey(new NSString("UserIdentifier")) ? childrenDictionary["UserIdentifier"].ToString() : null;
 
 			SunbedRequestModel.Day = childrenDictionary.ContainsKey(new NSString("Day")) ? childrenDictionary["Day"].ToString() : null;
 			SunbedRequestModel.SunbedNumber = childrenDictionary.ContainsKey(new NSString("SunbedNumber")) ? childrenDictionary["SunbedNumber"].ToString() : null;
@@ -139,12 +132,10 @@ namespace Hotel.iOS.Factories
 						sunbedRequestModel.Id = GetStringValue(childDictionary, "Id");
 						sunbedRequestModel.InstallationId = GetStringValue(childDictionary, "InstallationId");						
 						sunbedRequestModel.ReservationCode = GetStringValue(childDictionary, "ReservationCode");
+						sunbedRequestModel.RoomNumber = GetStringValue(childDictionary, "RoomNumber");
 
 						if (int.TryParse(GetStringValue(childDictionary, "Status"), out int status))
 							sunbedRequestModel.Status = (Enums.BasicServiceRequestsStatus)status;
-
-						if (int.TryParse(GetStringValue(childDictionary, "RoomNumber"), out int roomNumber))
-							sunbedRequestModel.RoomNumber = roomNumber;
 
 						if (long.TryParse(GetStringValue(childDictionary, "RequestTime"), out long requestTime))
 							sunbedRequestModel.RequestTime = requestTime;
@@ -153,9 +144,7 @@ namespace Hotel.iOS.Factories
 						sunbedRequestModel.SunbedNumber = GetStringValue(childDictionary, "SunbedNumber");
 
 						if (int.TryParse(GetStringValue(childDictionary, "TimeInterval"), out int timeInterval))
-							sunbedRequestModel.TimeInterval = (Enums.SunbedRequestTimeInterval)timeInterval;
-
-						sunbedRequestModel.UserIdentifier = GetStringValue(childDictionary, "UserIdentifier");
+							sunbedRequestModel.TimeInterval = (Enums.SunbedRequestTimeInterval)timeInterval;						
 					}
 
 					if (sunbedRequestModel != null)
