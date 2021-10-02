@@ -522,7 +522,7 @@ namespace Hotel.Droid.Activities
 					basicServiceRequest.RequestTime = requestTime;
 					basicServiceRequest.ReservationCode = reservationCode;
 					basicServiceRequest.ActionData = actionData;
-					basicServiceRequest.RoomNumber  = Utils.GetUserIdentifier(roomNumber);
+					basicServiceRequest.RoomNumber  = roomNumber;
 
 					basicServiceRequestMonitorActivity.HandleBasicServiceRequestAdded(basicServiceRequest);
 				}
@@ -549,8 +549,7 @@ namespace Hotel.Droid.Activities
 					basicServiceRequest.RequestTime = requestTime;
 					basicServiceRequest.ReservationCode = reservationCode;
 					basicServiceRequest.ActionData = actionData;
-					basicServiceRequest.RoomNumber = Utils.GetUserIdentifier(roomNumber);
-
+					basicServiceRequest.RoomNumber = roomNumber;
 
 					basicServiceRequestMonitorActivity.HandleBasicServiceRequestChanged(basicServiceRequest);
 				}
