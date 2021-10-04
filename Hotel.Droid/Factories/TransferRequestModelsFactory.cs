@@ -37,8 +37,7 @@ namespace Hotel.Droid.Factories
 			string pickupAddress = snapshot.Child("PickUpAddress").Value.ToString();
 			string destinationAddress = snapshot.Child("DestinationAddress").Value.ToString();
 			string total = snapshot.Child("Total").Value.ToString();
-			string payment3DSecureRedirectUrl = snapshot.Child("Payment3DSecureRedirectUrl").Value.ToString();
-			string userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
+			string payment3DSecureRedirectUrl = snapshot.Child("Payment3DSecureRedirectUrl").Value.ToString();			
 			string inProgressKey = snapshot.Child("InProgressKey").Value.ToString();
 			string paymentMethod = snapshot.Child("PaymentMethod").Value.ToString();
 			
@@ -58,8 +57,7 @@ namespace Hotel.Droid.Factories
 				DestinationAddress = destinationAddress,
 				Total = total,
 				Status = (Enums.TransferRequestStatus)int.Parse(status),
-				Payment3DSecureRedirectUrl = payment3DSecureRedirectUrl,
-				UserIdentifier = userIdentifier,
+				Payment3DSecureRedirectUrl = payment3DSecureRedirectUrl,			
 				InProgressKey = inProgressKey,
 				PaymentMethod = paymentMethod
 			};
@@ -86,8 +84,7 @@ namespace Hotel.Droid.Factories
 				PickUpAddress = pickUpAddress,
 				DestinationAddress = destinationAddress,
 				Status = (int)Enums.TransferRequestStatus.Received,
-				Payment3DSecureRedirectUrl = string.Empty,
-				UserIdentifier = string.Empty,
+				Payment3DSecureRedirectUrl = string.Empty,				
 				InProgressKey = string.Empty,
 				PaymentMethod = string.Empty
 			};
@@ -112,8 +109,7 @@ namespace Hotel.Droid.Factories
 			haspMapModel.Put("PickUpAddress", model.PickUpAddress);
 			haspMapModel.Put("DestinationAddress", model.DestinationAddress);
 			haspMapModel.Put("InstallationId_Status", $"{model.InstallationId}_{((int) model.Status).ToString()}");
-			haspMapModel.Put("Payment3DSecureRedirectUrl", model.Payment3DSecureRedirectUrl);
-			haspMapModel.Put("UserIdentifier", model.UserIdentifier);
+			haspMapModel.Put("Payment3DSecureRedirectUrl", model.Payment3DSecureRedirectUrl);			
 			haspMapModel.Put("RoomNumber", model.RoomNumber);
 			haspMapModel.Put("InProgressKey", model.InProgressKey);
 			haspMapModel.Put("PaymentMethod", model.PaymentMethod);

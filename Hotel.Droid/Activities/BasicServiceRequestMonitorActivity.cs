@@ -511,7 +511,7 @@ namespace Hotel.Droid.Activities
 					string id = snapshot.Child("Id").Value.ToString();
 					string installationId = snapshot.Child("InstallationId").Value.ToString();
 					string actionData = snapshot.Child("ActionData").Value.ToString();
-					string userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
+					string roomNumber = snapshot.Child("RoomNumber").Value.ToString();
 					string reservationCode = snapshot.Child("ReservationCode").Value.ToString();
 
 					BasicServiceRequest basicServiceRequest = BasicServiceRequest.Factory.FromFirebaseObject(status, snapshot.Key);
@@ -522,7 +522,7 @@ namespace Hotel.Droid.Activities
 					basicServiceRequest.RequestTime = requestTime;
 					basicServiceRequest.ReservationCode = reservationCode;
 					basicServiceRequest.ActionData = actionData;
-					basicServiceRequest.UserIdentifier = userIdentifier;
+					basicServiceRequest.RoomNumber  = roomNumber;
 
 					basicServiceRequestMonitorActivity.HandleBasicServiceRequestAdded(basicServiceRequest);
 				}
@@ -538,7 +538,7 @@ namespace Hotel.Droid.Activities
 					string id = snapshot.Child("Id").Value.ToString();
 					string installationId = snapshot.Child("InstallationId").Value.ToString();
 					string actionData = snapshot.Child("ActionData").Value.ToString();
-					string userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
+					string roomNumber = snapshot.Child("RoomNumber").Value.ToString();
 					string reservationCode = snapshot.Child("ReservationCode").Value.ToString();
 
 					BasicServiceRequest basicServiceRequest = BasicServiceRequest.Factory.FromFirebaseObject(status, snapshot.Key);
@@ -549,8 +549,7 @@ namespace Hotel.Droid.Activities
 					basicServiceRequest.RequestTime = requestTime;
 					basicServiceRequest.ReservationCode = reservationCode;
 					basicServiceRequest.ActionData = actionData;
-					basicServiceRequest.UserIdentifier = userIdentifier;
-
+					basicServiceRequest.RoomNumber = roomNumber;
 
 					basicServiceRequestMonitorActivity.HandleBasicServiceRequestChanged(basicServiceRequest);
 				}

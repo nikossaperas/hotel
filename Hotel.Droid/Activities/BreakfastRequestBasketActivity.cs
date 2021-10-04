@@ -256,11 +256,9 @@ namespace Hotel.Droid.Activities
 			{
 				string appCenterInstallId = HotelApplication.Instance.InstallationId;
 				string reservationCode = (await SecureStorage.GetAsync("ReservationCode")).ToString();
-				string roomNumber = (await SecureStorage.GetAsync("RoomNumber")).ToString();
-				string email = (await SecureStorage.GetAsync("Email")).ToString();
-				string userIdentifier = Utils.GetUserIdentifier(roomNumber, email);
-
-				this.BreakfastRequest = BreakfastRequestModelFactory.NewBreakfastRequest(appCenterInstallId, reservationCode, int.Parse(roomNumber), userIdentifier, notes, ServicesProvider.BreakfastRequestBasket.GetBasketItems());
+				string roomNumber = (await SecureStorage.GetAsync("RoomNumber")).ToString();				
+				
+				this.BreakfastRequest = BreakfastRequestModelFactory.NewBreakfastRequest(appCenterInstallId, reservationCode, roomNumber, notes, ServicesProvider.BreakfastRequestBasket.GetBasketItems());
 
 				string breakfastRequestKey = null;
 				bool refreshMenu = false;

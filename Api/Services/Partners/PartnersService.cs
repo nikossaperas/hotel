@@ -58,8 +58,7 @@ namespace Api.Services.Partners
 					PartnerToken = this.ApiConfiguration.Settings.ApiSettings.PartnerToken,
 					FirebaseUserEmail = this.ApiConfiguration.Settings.FirebaseSettings.AuthEmail,
 					FirebaseUserPassword = this.ApiConfiguration.Settings.FirebaseSettings.AuthPassword,
-					Role = ((Enums.Role)partner.Role).ToString(),
-					Email = partner.Email
+					Role = ((Enums.Role)partner.Role).ToString()					
 				};
 
 				List<string> validPartnerRoles = new List<string>

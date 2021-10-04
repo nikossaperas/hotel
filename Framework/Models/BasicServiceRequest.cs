@@ -12,13 +12,12 @@ namespace Framework.Models
 
 		public string Key { get; set; }
 		public long RequestTime { get; set; }
-		public Enums.BasicServiceRequestsStatus Status { get; set; }
-		public string UserIdentifier { get; set; }
+		public Enums.BasicServiceRequestsStatus Status { get; set; }		
 		public string Id { get; set; }
 		public string InstallationId { get; set; }
 		public string ReservationCode { get; set; }
 		public string ActionData { get; set; }
-		public int RoomNumber { get; set; }
+		public string RoomNumber { get; set; }
 		public static class Factory
 		{
 			public static BasicServiceRequest FromFirebaseObject(string status, string key)

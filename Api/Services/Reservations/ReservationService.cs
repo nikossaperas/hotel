@@ -269,8 +269,7 @@ namespace Api.Services.Reservations
 				FirebaseUserPassword = this.ApiConfiguration.Settings.FirebaseSettings.AuthPassword,
 				StripePublicToken = this.ApiConfiguration.Settings.StripeSettings.StripePublicToken,
 				CheckinDate = reservation.CheckInDate.ToString(Utils.DateFormatString),
-				CheckoutDate = reservation.CheckOutDate.ToString(Utils.DateFormatString),
-				Email = reservation.EMail,
+				CheckoutDate = reservation.CheckOutDate.ToString(Utils.DateFormatString),				
 				RoomNumber = reservation.RoomNumber
 			};
 

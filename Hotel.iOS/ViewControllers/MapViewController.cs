@@ -144,10 +144,10 @@ namespace Hotel.iOS
 	            Coordinate = new CLLocationCoordinate2D(37.445988, 25.329259)
             });
 
-            //Ma抏reio
+            //Maereio
             annotations.Add(new MKPointAnnotation()
             {
-	            Title = "Ma抏reio",
+	            Title = "Maereio",
 	            Coordinate = new CLLocationCoordinate2D(37.445940, 25.328646)
             });
 
@@ -223,10 +223,10 @@ namespace Hotel.iOS
 	            Coordinate = new CLLocationCoordinate2D(37.445245, 25.328406)
             });
 
-            //Lena抯 House Museum
+            //Lena's House Museum
             annotations.Add(new MKPointAnnotation()
             {
-	            Title = "Lena抯 House Museum",
+	            Title = "Lena's House Museum",
 	            Coordinate = new CLLocationCoordinate2D(37.445320, 25.328513)
             });
 

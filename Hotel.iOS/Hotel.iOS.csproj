@@ -77,7 +77,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Helpers\AtomicBoolean.cs" />
-    <Compile Include="Helpers\Common.cs" />
     <Compile Include="Helpers\iOSConstants.cs" />
     <Compile Include="Helpers\iOSEnums.cs" />
     <Compile Include="Interfaces\IHotelShopBasket.cs" />
@@ -1351,10 +1350,13 @@
     <Folder Include="Assets.xcassets\Amenities.imageset\" />
     <Folder Include="Assets.xcassets\Back.imageset\" />
     <Folder Include="Assets.xcassets\Baggage.imageset\" />
+    <Folder Include="Assets.xcassets\Barman.imageset\" />
+    <Folder Include="Assets.xcassets\BarmanSpeechBubble.imageset\" />
     <Folder Include="Assets.xcassets\Beverages.imageset\" />
     <Folder Include="Assets.xcassets\BottomSunbed.imageset\" />
     <Folder Include="Assets.xcassets\BreakfastInBed.imageset\" />
     <Folder Include="Assets.xcassets\Calendar.imageset\" />
+    <Folder Include="Assets.xcassets\Cereals.imageset\" />
     <Folder Include="Assets.xcassets\ChargeTheRoom.imageset\" />
     <Folder Include="Assets.xcassets\Close.imageset\" />
     <Folder Include="Assets.xcassets\Coctail.imageset\" />
@@ -1408,6 +1410,7 @@
     <Folder Include="Assets.xcassets\Share.imageset\" />
     <Folder Include="Assets.xcassets\SingleBed.imageset\" />
     <Folder Include="Assets.xcassets\Souvenirs.imageset\" />
+    <Folder Include="Assets.xcassets\SpeechBubbleAnswer.imageset\" />
     <Folder Include="Assets.xcassets\Spreads.imageset\" />
     <Folder Include="Assets.xcassets\Sunbed.imageset\" />
     <Folder Include="Assets.xcassets\Sweets.imageset\" />
@@ -1416,12 +1419,7 @@
     <Folder Include="Assets.xcassets\TransferRequest.imageset\" />
     <Folder Include="Assets.xcassets\Transportation.imageset\" />
     <Folder Include="Assets.xcassets\Welcome.imageset\" />
-    <Folder Include="Assets.xcassets\Barman.imageset\" />
-    <Folder Include="Assets.xcassets\SpeechBubbleAnswer.imageset\" />
-    <Folder Include="Assets.xcassets\SpeechBubbleAnswer.imageset\" />
     <Folder Include="Assets.xcassets\WineImageLoading.imageset\" />
-    <Folder Include="Assets.xcassets\BarmanSpeechBubble.imageset\" />
-    <Folder Include="Assets.xcassets\Cereals.imageset\" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup />
