@@ -220,7 +220,16 @@ namespace Hotel.iOS
             }
         }
 
-        public override void ReceivedRemoteNotification(UIApplication application, NSDictionary userInfo)
+        //public override void ReceivedRemoteNotification(UIApplication application, NSDictionary userInfo)
+        //{
+        //Raised when notification comes and the app is open            
+        //Analytics.TrackEvent("Notification came and the app was open");
+        //ProcessNotification(userInfo, false);
+        //}
+
+        //https://github.com/MicrosoftDocs/azure-docs/issues/58976
+        [Export("application:didReceiveRemoteNotification:fetchCompletionHandler:")]
+        public override void DidReceiveRemoteNotification(UIApplication application, NSDictionary userInfo, Action<UIBackgroundFetchResult> completionHandler)
         {
             //Raised when notification comes and the app is open            
             Analytics.TrackEvent("Notification came and the app was open");
