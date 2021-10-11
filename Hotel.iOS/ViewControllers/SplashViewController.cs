@@ -32,6 +32,7 @@ namespace Hotel.iOS
         {
             VerifyReservationFromInstallReferrer();
             BindSubscriptions();
+            InitFlow();
             base.Activated();
         }
 
@@ -42,6 +43,11 @@ namespace Hotel.iOS
         }
 
         public override void BindSubscriptions()
+        {
+            
+        }
+
+        private void InitFlow()
         {
             StartUpActivityIndicator.Hidden = false;
             StartUpActivityIndicator.StartAnimating();
@@ -57,7 +63,7 @@ namespace Hotel.iOS
                 {
                     ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(), hotelConfigurationJsonString, TimeSpan.FromDays(365));
 
-                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                    MainThread.BeginInvokeOnMainThread(() =>
                     {
                         StartUpActivityIndicator.StopAnimating();
                         StartUpActivityIndicator.Hidden = true;
@@ -68,7 +74,7 @@ namespace Hotel.iOS
                 {
                     bool cancelationRequested = this._getHouseModelsCts?.IsCancellationRequested ?? false;
 
-                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                    MainThread.BeginInvokeOnMainThread(() =>
                     {
                         StartUpActivityIndicator.StopAnimating();
                         StartUpActivityIndicator.Hidden = true;
@@ -137,12 +143,13 @@ namespace Hotel.iOS
 
         public override void DisposeSubscriptions()
         {
-            this._getHouseModelsCts?.Cancel(true);
-            this._getHouseModelsCts = null;
+            this._getHouseModelsCts?.Cancel(true);            
         }
 
         private void GoToMainController()
         {
+            this._getHouseModelsCts = null;
+
             MainController mainController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.MainController.ToString()) as MainController;
             if (UIApplication.SharedApplication.Delegate is AppDelegate appDelegate)
                 appDelegate.Window.RootViewController = mainController;
