@@ -9,5 +9,6 @@ namespace Framework.Models
 		public SunbedsConfiguration SunbedsConfiguration { get; set; }
 		public HotelShopConfiguration HotelShopConfiguration { get; set; }
 		public HotelBarConfiguration HotelBarConfiguration { get; set; }
+		public PaymentConfiguration PaymentConfiguration { get; set; }
 	}
 }
