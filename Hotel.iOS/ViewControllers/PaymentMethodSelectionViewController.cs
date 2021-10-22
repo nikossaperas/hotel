@@ -17,15 +17,19 @@ using UIKit;
 using Xamarin.Essentials;
 using Microsoft.AppCenter.Analytics;
 using Hotel.iOS.Services;
+using Newtonsoft.Json;
+using Plugin.Fingerprint;
+using Plugin.Fingerprint.Abstractions;
 
 namespace Hotel.iOS
 {
     public partial class PaymentMethodSelectionViewController : AbstractViewController
     {
         public string RequestKey;
-        public string RequestType;      
+        public string RequestType;        
         private DatabaseQuery _firebaseGetItemQuery;
-        private bool _scheduled;        
+        private bool _scheduled;
+        private CancellationTokenSource BiometricsCancellationToken { get; set; }
 
         public PaymentMethodSelectionViewController(IntPtr handle) : base(handle)
         {
@@ -102,6 +106,8 @@ namespace Hotel.iOS
             _firebaseGetItemQuery?.RemoveAllObservers();
             _firebaseGetItemQuery = null;
 
+            this.BiometricsCancellationToken?.Cancel();
+            
             base.DisposeSubscriptions();
         }
 
@@ -111,21 +117,83 @@ namespace Hotel.iOS
             this.CreditCardButton.TouchUpInside += CreditCardButton_TouchUpInside;
         }
 
-        private void ChargeTheRoomButton_TouchUpInside(object sender, EventArgs e)
+        private async void ChargeTheRoomButton_TouchUpInside(object sender, EventArgs e)
         {
+            if (await ShouldUseBiometrics())
+            {
+                var biometricsAuthenticationSuccess = await CheckBiometrics();
+                if (!biometricsAuthenticationSuccess)
+                {
+                    TTGSnackbar messageSnackBar = new TTGSnackbar("Biometrics Authentication Failed")
+                    {
+                        Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds),
+                        BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                    };
+                    messageSnackBar.Show();
+
+                    return;
+                }
+            }
+
             DisableChargeTheRoomButton();
             DisableCreditCardButton();
             this.ChargeTheRoomActivityIndicator.StartAnimating();
 
-            Task.Run(() =>
+            _ = Task.Run(() =>
             {
                 ChargeTheRoomRequest();
             });
         }
 
-        private void CreditCardButton_TouchUpInside(object sender, EventArgs e)
+        private async void CreditCardButton_TouchUpInside(object sender, EventArgs e)
         {
+            if (await ShouldUseBiometrics())
+            {
+                var biometricsAuthenticationSuccess = await CheckBiometrics();
+                if (!biometricsAuthenticationSuccess)
+                {
+                    TTGSnackbar messageSnackBar = new TTGSnackbar("Biometrics Authentication Failed")
+                    {
+                        Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds),
+                        BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                    };
+                    messageSnackBar.Show();
+                    return;
+                }
+            }
+
             GoToPaymentViewController();
+        }
+
+        private async Task<bool> ShouldUseBiometrics()
+        {
+            bool areBiometricsAvailable = await CrossFingerprint.Current.IsAvailableAsync();
+
+            if (!areBiometricsAvailable)
+                return false;
+
+            string hotelConfigurationJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
+            if (string.IsNullOrEmpty(hotelConfigurationJsonString))
+                return true;//biometrics are avaialable and a configuration issue occured
+
+            HotelConfiguration hotelConfiguration = JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationJsonString);
+
+            bool shouldUseBiometricsFromConfiguration = hotelConfiguration.PaymentConfiguration.UseBiometrics;
+
+            if (!shouldUseBiometricsFromConfiguration)
+                return false;
+
+            return true;
+        }
+
+        private async Task<bool> CheckBiometrics()
+        {
+            this.BiometricsCancellationToken = new CancellationTokenSource();
+
+            var authenticationRequest = new AuthenticationRequestConfiguration("Please use biometrics to prove your identity", "This is required for any charge.");
+            var authenticationResult = await CrossFingerprint.Current.AuthenticateAsync(authenticationRequest, this.BiometricsCancellationToken.Token);
+
+            return authenticationResult.Authenticated;
         }
 
         private void GoToTransferInProgressViewController()
@@ -156,7 +224,7 @@ namespace Hotel.iOS
             Task.Run(async () =>
             {
                 var currentFirebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
-                Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                MainThread.BeginInvokeOnMainThread(() =>
                 {
                     //goto PaymentViewController
                     if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
