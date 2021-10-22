@@ -72,5 +72,7 @@
 		<string>Laila_Regular.ttf</string>
 		<string>Laila_SemiBold.ttf</string>
 	</array>
+	<key>NSFaceIDUsageDescription</key>
+	<string>The app needs to access your biometrics: In order to verify that any applied charges are reliably approved.</string>
 </dict>
 </plist>
