@@ -151,9 +151,14 @@ namespace Api.Services.HotelServices
 			return new HotelBarConfiguration { BarOpeningHour = 21, BarOpeningMinutes = 00, BarClosingHour = 01, BarClosingMinutes = 00 };
 		}
 
-		public async Task<Framework.Models.HotelConfiguration> GetConfiguration()
+		private PaymentConfiguration GetPaymentConfiguration()
 		{
-			Framework.Models.HotelConfiguration hotelConfiguration = this.HotelConfigurationCache.Get();
+			return new PaymentConfiguration{ UseBiometrics = true };
+		}
+
+		public async Task<HotelConfiguration> GetConfiguration()
+		{
+			HotelConfiguration hotelConfiguration = this.HotelConfigurationCache.Get();
 
 			if (hotelConfiguration != null)
 				return hotelConfiguration;
@@ -163,15 +168,17 @@ namespace Api.Services.HotelServices
 			var sundebServicesConfgiuration = await this.SunbedService.GetSunbedsConfiguration();
 			var hotelShopConfiguration = GetHotelShopConfiguration();
 			var hotelBarConfiguration = GetHotelBarConfiguration();
+			var paymentConfiguration = GetPaymentConfiguration();
 
-			Framework.Models.HotelConfiguration hotelconfiguration =
-				new Framework.Models.HotelConfiguration
+			HotelConfiguration hotelconfiguration =
+				new HotelConfiguration
 				{
 					RoomTypesConfiguration = roomtypesConfiguration,
 					ServicesConfiguration = servicesConfiguration,
 					SunbedsConfiguration = sundebServicesConfgiuration,
 					HotelShopConfiguration = hotelShopConfiguration,
-					HotelBarConfiguration = hotelBarConfiguration
+					HotelBarConfiguration = hotelBarConfiguration,
+					PaymentConfiguration = paymentConfiguration
 				};
 
 			this.HotelConfigurationCache.Set(hotelConfiguration);
