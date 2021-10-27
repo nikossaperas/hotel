@@ -505,17 +505,17 @@
     </Compile>
     <Compile Include="Services\InMemoryCache.cs" />
     <Compile Include="Interfaces\IBreakfastRequestBasket.cs" />
-    <Compile Include="CustomViews\Extensions.Shared.cs" />
-    <Compile Include="CustomViews\ImageConstructionSettings.Shared.cs" />
-    <Compile Include="CustomViews\InkPresenter.cs" />
-    <Compile Include="CustomViews\InkPresenter.Shared.cs" />
-    <Compile Include="CustomViews\InkStroke.Shared.cs" />
-    <Compile Include="CustomViews\PathSmoothing.Shared.cs" />
-    <Compile Include="CustomViews\SignatureImageFormat.Shared.cs" />
-    <Compile Include="CustomViews\SignaturePadCanvasView.cs" />
-    <Compile Include="CustomViews\SignaturePadCanvasView.Shared.cs" />
-    <Compile Include="CustomViews\SignaturePadView.cs" />
-    <Compile Include="CustomViews\SignaturePadView.Shared.cs" />
+    <Compile Include="CustomViews\SignaturePad\SignatureImageFormat.Shared.cs" />
+    <Compile Include="CustomViews\SignaturePad\SignaturePadCanvasView.cs" />
+    <Compile Include="CustomViews\SignaturePad\SignaturePadCanvasView.Shared.cs" />
+    <Compile Include="CustomViews\SignaturePad\SignaturePadView.cs" />
+    <Compile Include="CustomViews\SignaturePad\SignaturePadView.Shared.cs" />
+    <Compile Include="CustomViews\SignaturePad\InkPresenter.cs" />
+    <Compile Include="CustomViews\SignaturePad\InkPresenter.Shared.cs" />
+    <Compile Include="CustomViews\SignaturePad\InkStroke.Shared.cs" />
+    <Compile Include="CustomViews\SignaturePad\Extensions.Shared.cs" />
+    <Compile Include="CustomViews\SignaturePad\ImageConstructionSettings.Shared.cs" />
+    <Compile Include="CustomViews\SignaturePad\PathSmoothing.Shared.cs" />
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">
