@@ -169,6 +169,12 @@ namespace Hotel.Droid.Fragments
 			}
 		}
 
+		private void GoToECheckInActivity()
+		{
+			Intent echeckInActivityIntent = new Intent(Android.App.Application.Context, typeof(ECheckIn));
+			this.Activity.StartActivity(echeckInActivityIntent);
+		}
+
 		public void HandleVerifyReservationResult(bool validReservationCode, string message)
 		{
 			this.VerifyResevationClickRegulator.Reset(nameof(VerifyReservationFragment));

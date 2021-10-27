@@ -88,6 +88,7 @@
     <Compile Include="Activities\BreakfastRequestBasketActivity.cs" />
     <Compile Include="Activities\BreakfastRequestCategoryItemsActivity.cs" />
     <Compile Include="Activities\BreakfastRequestsMonitorActivity.cs" />
+    <Compile Include="Activities\ECheckIn.cs" />
     <Compile Include="Activities\HotelShopActivity.cs" />
     <Compile Include="Activities\ServiceNotImplementedActivity.cs" />
     <Compile Include="Activities\ContactActivity.cs" />
@@ -154,6 +155,17 @@
     <Compile Include="CustomViews\MapDialogFragment.cs" />
     <Compile Include="CustomViews\ParallaxScrollView.cs" />
     <Compile Include="CustomViews\ParallaxViewPager.cs" />
+    <Compile Include="CustomViews\SignaturePad\Extensions.cs" />
+    <Compile Include="CustomViews\SignaturePad\ImageConstructionSettings.cs" />
+    <Compile Include="CustomViews\SignaturePad\InkPresenter.cs" />
+    <Compile Include="CustomViews\SignaturePad\InkPresenter.Shared.cs" />
+    <Compile Include="CustomViews\SignaturePad\InkStroke.Shared.cs" />
+    <Compile Include="CustomViews\SignaturePad\PathSmoothing.cs" />
+    <Compile Include="CustomViews\SignaturePad\SignatureImageFormat.cs" />
+    <Compile Include="CustomViews\SignaturePad\SignaturePadCanvasView.cs" />
+    <Compile Include="CustomViews\SignaturePad\SignaturePadCanvasView.Shared.cs" />
+    <Compile Include="CustomViews\SignaturePad\SignaturePadView.cs" />
+    <Compile Include="CustomViews\SignaturePad\SignaturePadView.Shared.cs" />
     <Compile Include="CustomViews\TouchableWrapper.cs" />
     <Compile Include="CustomViews\WineRequestDetailsDialogFragment.cs" />
     <Compile Include="Factories\BasicServiceRequestModelsFactory.cs" />
@@ -1557,6 +1569,21 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\layout\holder_wine_request_monitor_menu_item.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\signature_pad_layout.axml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\drawable\signature_pad_background.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\values\attrs.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\values\signature_pad_defaults.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\activity_echeckin.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
