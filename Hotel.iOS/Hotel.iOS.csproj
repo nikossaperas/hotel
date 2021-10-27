@@ -505,6 +505,17 @@
     </Compile>
     <Compile Include="Services\InMemoryCache.cs" />
     <Compile Include="Interfaces\IBreakfastRequestBasket.cs" />
+    <Compile Include="CustomViews\Extensions.Shared.cs" />
+    <Compile Include="CustomViews\ImageConstructionSettings.Shared.cs" />
+    <Compile Include="CustomViews\InkPresenter.cs" />
+    <Compile Include="CustomViews\InkPresenter.Shared.cs" />
+    <Compile Include="CustomViews\InkStroke.Shared.cs" />
+    <Compile Include="CustomViews\PathSmoothing.Shared.cs" />
+    <Compile Include="CustomViews\SignatureImageFormat.Shared.cs" />
+    <Compile Include="CustomViews\SignaturePadCanvasView.cs" />
+    <Compile Include="CustomViews\SignaturePadCanvasView.Shared.cs" />
+    <Compile Include="CustomViews\SignaturePadView.cs" />
+    <Compile Include="CustomViews\SignaturePadView.Shared.cs" />
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">
@@ -1423,6 +1434,7 @@
     <Folder Include="Assets.xcassets\Transportation.imageset\" />
     <Folder Include="Assets.xcassets\Welcome.imageset\" />
     <Folder Include="Assets.xcassets\WineImageLoading.imageset\" />
+    <Folder Include="CustomViews\SignaturePad\" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup />
