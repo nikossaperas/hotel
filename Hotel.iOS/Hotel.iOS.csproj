@@ -516,6 +516,10 @@
     <Compile Include="CustomViews\SignaturePad\Extensions.Shared.cs" />
     <Compile Include="CustomViews\SignaturePad\ImageConstructionSettings.Shared.cs" />
     <Compile Include="CustomViews\SignaturePad\PathSmoothing.Shared.cs" />
+    <Compile Include="ViewControllers\ECheckInSignViewController.cs" />
+    <Compile Include="ViewControllers\ECheckInSignViewController.designer.cs">
+      <DependentUpon>ECheckInSignViewController.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">

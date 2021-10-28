@@ -90,7 +90,7 @@ namespace Hotel.iOS
 
                 bool validReservationWithinDates = validReservation && isCurrentDateBeforeCheckOutDate;
 
-                Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                MainThread.BeginInvokeOnMainThread(() =>
                 {
                     AccountUILabel.Text = validReservationWithinDates?
                     string.Format(iOSConstants.VerifiedReservation, roomNumber, checkOutDate)
@@ -99,6 +99,8 @@ namespace Hotel.iOS
                     AccountUILabel.Hidden = false;
                     AccountElementsUIView.Hidden = validReservationWithinDates;
                     LogOutUIButton.Hidden = !validReservationWithinDates;
+                    ECheckInButton.Hidden = !validReservationWithinDates;
+
                 });
             });
         }
@@ -120,6 +122,19 @@ namespace Hotel.iOS
             this.QRCodeUIButton.TouchUpInside += QRCodeUIButton_TouchUpInside;
             this.LogOutUIButton.TouchUpInside += LogOutUIButton_TouchUpInside;
             this.VerifyReservationTextField.ShouldChangeCharacters += CheckTexfieldMaxLength;
+            this.ECheckInButton.TouchUpInside += ECheckInButton_TouchUpInside;
+        }
+
+        private void ECheckInButton_TouchUpInside(object sender, EventArgs e)
+        {
+            //Goto ECheckInTermsViewController            
+            var currentNavigationController = UIHelpers.GetCurrentNavigationController();
+            if (currentNavigationController.Title == iOSEnums.NavigationControllers.AccountUINavigationController.ToString())
+            {
+                var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.ECheckInSignViewController.ToString());
+
+                (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
+            }
         }
 
         private void VerifyReservationUIButton_TouchUpInside(object sender, EventArgs e)
@@ -223,6 +238,7 @@ namespace Hotel.iOS
             this.QRCodeUIButton.TouchUpInside -= QRCodeUIButton_TouchUpInside;
             this.LogOutUIButton.TouchUpInside -= LogOutUIButton_TouchUpInside;
             this.VerifyReservationTextField.ShouldChangeCharacters -= CheckTexfieldMaxLength;
+            this.ECheckInButton.TouchUpInside -= ECheckInButton_TouchUpInside;
 
             //Keyboard Notifications
             // Keyboard popup
@@ -260,6 +276,7 @@ namespace Hotel.iOS
                    AccountUILabel.Hidden = false;
                    AccountElementsUIView.Hidden = true;
                    LogOutUIButton.Hidden = false;
+                   ECheckInButton.Hidden = false;
                 }
                 else
                 {
@@ -268,6 +285,7 @@ namespace Hotel.iOS
                    AccountUILabel.Hidden = false;
                    AccountElementsUIView.Hidden = false;
                    LogOutUIButton.Hidden = true;
+                   ECheckInButton.Hidden = true;
                 }               
             }
         }
