@@ -2,12 +2,16 @@ using System;
 using Hotel.iOS.Helpers;
 using UIKit;
 using CoreGraphics;
+using Microsoft.AppCenter.Crashes;
+using System.IO;
+using Hotel.iOS.CustomViews.SignaturePad;
+using Foundation;
 
 namespace Hotel.iOS
 {
 	public partial class ECheckInSignViewController : AbstractViewController
 	{
-		private CGPoint[] points;
+		//private CGPoint[] points;
 
 		public ECheckInSignViewController (IntPtr handle) : base (handle)
 		{
@@ -71,9 +75,39 @@ namespace Hotel.iOS
 			base.BindSubscriptions();
 		}
 
-        private void SignatureOKButton_TouchUpInside(object sender, EventArgs e)
+        private async void SignatureOKButton_TouchUpInside(object sender, EventArgs e)
         {
-            
+            try
+            {
+				//https://stackoverflow.com/questions/17112314/converting-uiimage-to-byte-array
+				//Using JPeg to keep the orientation
+				Stream signatureImageStream = await this.ECheckInSignaturePadView.GetImageStreamAsync(SignatureImageFormat.Jpeg, UIColor.Black, UIColor.White, 1f);
+
+			    //TODO:Store the bute array somewhere in memory
+			    byte[] byteArrayImage = null;
+                using (MemoryStream ms = new MemoryStream())
+			    {
+				  await signatureImageStream.CopyToAsync(ms);
+				  byteArrayImage = ms.ToArray();
+                }
+
+				//TODO: Then create the UI image to show it.
+				//This is the way to get the UIImage from the stream and show it
+				//using (var data = NSData.FromStream(signatureImageStream))
+				UIImage image;
+				using (var data = NSData.FromArray(byteArrayImage))
+				{
+					image = UIImage.LoadFromData(data);
+				}
+
+				this.ECheckInSignaturePadView.Clear();
+				
+				(UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
+			}
+			catch(Exception ex)
+            {
+				Crashes.TrackError(ex);
+            }
         }
 
         public override void DisposeSubscriptions()
