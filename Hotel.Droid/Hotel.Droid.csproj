@@ -88,7 +88,10 @@
     <Compile Include="Activities\BreakfastRequestBasketActivity.cs" />
     <Compile Include="Activities\BreakfastRequestCategoryItemsActivity.cs" />
     <Compile Include="Activities\BreakfastRequestsMonitorActivity.cs" />
-    <Compile Include="Activities\ECheckIn.cs" />
+    <Compile Include="Activities\ECheckInSignActivity.cs" />
+    <Compile Include="Activities\ECheckInIdentificationDocumentActivity.cs" />
+    <Compile Include="Activities\ECheckInSubmitActivity.cs" />
+    <Compile Include="Activities\ECheckInTermsActivity.cs" />
     <Compile Include="Activities\HotelShopActivity.cs" />
     <Compile Include="Activities\ServiceNotImplementedActivity.cs" />
     <Compile Include="Activities\ContactActivity.cs" />
@@ -1583,7 +1586,13 @@
     <AndroidResource Include="Resources\values\signature_pad_defaults.xml" />
   </ItemGroup>
   <ItemGroup>
-    <AndroidResource Include="Resources\layout\activity_echeckin.xml" />
+    <AndroidResource Include="Resources\layout\activity_echeckin_sign.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\activity_echeckin_identification_document.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\drawable\Identity.jpg" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.

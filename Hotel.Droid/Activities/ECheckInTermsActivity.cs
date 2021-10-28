@@ -13,14 +13,12 @@ using Hotel.Droid.CustomViews;
 namespace Hotel.Droid.Activities
 {
 	[Activity(WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
-	public class ECheckIn : AbstractActivity
-	{
-		private SignaturePadView SignaturepadView;
-
+	public class ECheckInTermsActivity:AbstractActivity
+	{ 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
 			base.OnCreate(savedInstanceState);
-			SetContentView(Resource.Layout.activity_echeckin);
+			SetContentView(Resource.Layout.activity_echeckin_identification_document);
 
 			if (this.SupportActionBar == null)
 				return;
@@ -42,21 +40,15 @@ namespace Hotel.Droid.Activities
 		}
 
 		public void Init()
-		{
-			this.SignaturepadView = this.FindViewById<SignaturePadView>(Resource.Id.activity_echckin_SignaturepadView);
-			this.SignaturepadView.SignatureLineColor = Android.Graphics.Color.Black;
-			this.SignaturepadView.CaptionTextColor = Android.Graphics.Color.Red;
-
-			if(this.SignaturepadView==null)
-				return;
-
+		{ 
 			BindSubscriptions();
 		}
 
 		private void BindSubscriptions()
 		{
-		 
-		}		
+			 
+		} 
+
 		protected override void OnResume()
 		{
 			Init();

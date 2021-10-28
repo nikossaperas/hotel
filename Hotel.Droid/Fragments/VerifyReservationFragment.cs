@@ -40,6 +40,7 @@ namespace Hotel.Droid.Fragments
 		private CardView partnerCardView;
 		private FloatingActionButton logOutButton;
 		private ScrollView verifyReservationScrollView;
+		private Button eCheckInButton;
 
 		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
 		{
@@ -58,10 +59,11 @@ namespace Hotel.Droid.Fragments
 			this.logOutButton = this.View.FindViewById<FloatingActionButton>(Resource.Id.fragment_verify_reservation_log_out_fab);
 			this.verifyReservationScrollView = this.View.FindViewById<ScrollView>(Resource.Id.scrollview_fragment_verify_reservation);
 			this.administrationButton = this.View.FindViewById<Button>(Resource.Id.btn_partner_administration);
+			this.eCheckInButton = this.View.FindViewById<Button>(Resource.Id.btn_echeckin_submit);
 
 			if (this.reservationCodeEditText == null || this.submitProgress == null || this.submitButton == null ||
 				this.qrCodeButton == null || this.explanatoryTextView == null || this.verifyReservationCardView == null ||
-				this.logOutButton == null | this.verifyReservationScrollView == null || this.administrationButton == null)
+				this.logOutButton == null | this.verifyReservationScrollView == null || this.administrationButton == null || this.eCheckInButton == null)
 				return;
 
 			this.VerifyResevationClickRegulator = new ClickRegulator();
@@ -77,13 +79,21 @@ namespace Hotel.Droid.Fragments
 			logOutButton.Click -= LogOutButton_Click;
 			qrCodeButton.Click -= QrCodeButton_Click;
 			administrationButton.Click -= AdministrationButton_Click;
+			eCheckInButton.Click -= ECheckInButton_Click;
 
 			submitButton.Click += SubmitButton_Click;
 			logOutButton.Click += LogOutButton_Click;
 			qrCodeButton.Click += QrCodeButton_Click;
 			administrationButton.Click += AdministrationButton_Click;
+			eCheckInButton.Click += ECheckInButton_Click;
 
 			SetPage();
+		}
+
+		private void ECheckInButton_Click(object sender, EventArgs e)
+		{	 		 
+			Intent echeckInTermsActivityIntent = new Intent(Android.App.Application.Context, typeof(ECheckInTermsActivity));
+			this.Activity.StartActivity(echeckInTermsActivityIntent);
 		}
 
 		private void AdministrationButton_Click(object sender, EventArgs e)
@@ -169,12 +179,6 @@ namespace Hotel.Droid.Fragments
 			}
 		}
 
-		private void GoToECheckInActivity()
-		{
-			Intent echeckInActivityIntent = new Intent(Android.App.Application.Context, typeof(ECheckIn));
-			this.Activity.StartActivity(echeckInActivityIntent);
-		}
-
 		public void HandleVerifyReservationResult(bool validReservationCode, string message)
 		{
 			this.VerifyResevationClickRegulator.Reset(nameof(VerifyReservationFragment));
@@ -222,7 +226,7 @@ namespace Hotel.Droid.Fragments
 						verifyReservationCardView.Visibility = ViewStates.Gone;
 						partnerCardView.Visibility = ViewStates.Visible;
 						explanatoryTextView.Text = this.Activity.GetString(Resource.String.verify_partners_explenatorytext);
-
+						eCheckInButton.Visibility = ViewStates.Gone;
 					});
 				}
 				else
@@ -244,7 +248,7 @@ namespace Hotel.Droid.Fragments
 							explanatoryTextView.Text = String.Format(this.Activity.GetString(Resource.String.verify_reservation_already_verified), roomNumber, checkoutDate);
 							verifyReservationCardView.Visibility = ViewStates.Gone;
 							partnerCardView.Visibility = ViewStates.Gone;
-
+							eCheckInButton.Visibility = ViewStates.Visible;
 						});
 					}
 					else
@@ -258,7 +262,7 @@ namespace Hotel.Droid.Fragments
 							explanatoryTextView.Text = this.Activity.GetString(Resource.String.verify_reservation_explenatorytext);
 							verifyReservationCardView.Visibility = ViewStates.Visible;
 							partnerCardView.Visibility = ViewStates.Gone;
-
+							eCheckInButton.Visibility = ViewStates.Gone;
 						});
 					}
 
@@ -319,6 +323,7 @@ namespace Hotel.Droid.Fragments
 			logOutButton.Click -= LogOutButton_Click;
 			qrCodeButton.Click -= QrCodeButton_Click;
 			administrationButton.Click -= AdministrationButton_Click;
+			eCheckInButton.Click -= ECheckInButton_Click;
 
 			verifyReservationTask?.Cancel(true);
 			verifyReservationTask = null;
