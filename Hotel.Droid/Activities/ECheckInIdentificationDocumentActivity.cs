@@ -70,7 +70,7 @@ namespace Hotel.Droid.Activities
 		{
 			if (!MediaPicker.IsCaptureSupported)
 			{
-				//Show alert
+				//Show alert //Message: Photo Capture not supported
 				return;
 			}
 

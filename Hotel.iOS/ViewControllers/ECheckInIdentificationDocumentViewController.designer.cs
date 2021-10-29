@@ -12,9 +12,31 @@ namespace Hotel.iOS
 	[Register ("ECheckInIdentificationDocumentViewController")]
 	partial class ECheckInIdentificationDocumentViewController
 	{
+		[Outlet]
+		UIKit.UIButton CaptureButton { get; set; }
+
+		[Outlet]
+		UIKit.UIButton CaptureOKButton { get; set; }
+
+		[Outlet]
+		UIKit.UIImageView IdentityImageView { get; set; }
 		
 		void ReleaseDesignerOutlets ()
 		{
+			if (CaptureButton != null) {
+				CaptureButton.Dispose ();
+				CaptureButton = null;
+			}
+
+			if (CaptureOKButton != null) {
+				CaptureOKButton.Dispose ();
+				CaptureOKButton = null;
+			}
+
+			if (IdentityImageView != null) {
+				IdentityImageView.Dispose ();
+				IdentityImageView = null;
+			}
 		}
 	}
 }

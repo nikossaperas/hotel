@@ -171,7 +171,7 @@ namespace Hotel.iOS
                     }
                     else
                     {
-                        Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                        MainThread.BeginInvokeOnMainThread(() =>
                         {
                             ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseTryAgain);
                         });

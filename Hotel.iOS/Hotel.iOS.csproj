@@ -1293,6 +1293,10 @@
     <ImageAsset Include="Assets.xcassets\Cereals.imageset\Cereals%403x.jpg">
       <Visible>false</Visible>
     </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Identity.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\Identity.imageset\Identity.jpg" />
+    <ImageAsset Include="Assets.xcassets\Identity.imageset\Identity%402x.jpg" />
+    <ImageAsset Include="Assets.xcassets\Identity.imageset\Identity%403x.jpg" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -1451,6 +1455,7 @@
     <Folder Include="Assets.xcassets\Welcome.imageset\" />
     <Folder Include="Assets.xcassets\WineImageLoading.imageset\" />
     <Folder Include="CustomViews\SignaturePad\" />
+    <Folder Include="Assets.xcassets\Identity.imageset\" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup />

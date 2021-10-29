@@ -59,7 +59,8 @@
 			BasicNotificationViewController,
 			ECheckInSignViewController,
 			ECheckInTermsViewController,
-			ECheckInIdentificationDocumentViewController
+			ECheckInIdentificationDocumentViewController,
+			ECheckInSubmitViewController
 		}
 
 		public enum TabItems

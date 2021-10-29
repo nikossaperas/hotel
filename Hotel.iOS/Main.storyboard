@@ -2264,12 +2264,104 @@
                     <view key="view" contentMode="scaleToFill" id="HLk-kl-qiK">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Step 2" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="CB7-b8-XQO" userLabel="Title Label">
+                                <rect key="frame" x="22" y="55" width="346" height="44"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="44" id="gPX-sQ-j32"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="L4C-hx-NmH" userLabel="Explenatory Text Label">
+                                <rect key="frame" x="22" y="121" width="346" height="122"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" id="EYY-hP-2pG"/>
+                                </constraints>
+                                <string key="text">Capture an identification document, namely a national identification card, a passport or a driving licence. The photo captured will be sent to hotel administrators via email. It will not be used in any other way and will not be stored.</string>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ifV-Uz-WKr" userLabel="Dummy View">
+                                <rect key="frame" x="0.0" y="243" width="390" height="501"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            </view>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Identity" translatesAutoresizingMaskIntoConstraints="NO" id="IJi-RB-8zs" userLabel="Identity Image View">
+                                <rect key="frame" x="22" y="378.33333333333331" width="346" height="230.66666666666669"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" secondItem="IJi-RB-8zs" secondAttribute="height" multiplier="3:2" id="gvn-Qe-Pk8"/>
+                                </constraints>
+                            </imageView>
+                            <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="22" translatesAutoresizingMaskIntoConstraints="NO" id="bDK-kl-uWS">
+                                <rect key="frame" x="22" y="744" width="346" height="44"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="dZP-jE-xJG" userLabel="Capture Button">
+                                        <rect key="frame" x="0.0" y="0.0" width="162" height="44"/>
+                                        <color key="backgroundColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="44" id="QD8-Fw-rqx"/>
+                                        </constraints>
+                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                        <state key="normal" title="Capture">
+                                            <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        </state>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                <integer key="value" value="4"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AT2-5E-7B2" userLabel="OK Button">
+                                        <rect key="frame" x="184" y="0.0" width="162" height="44"/>
+                                        <color key="backgroundColor" red="0.74509803919999995" green="0.80000000000000004" blue="0.85882352939999995" alpha="1" colorSpace="calibratedRGB"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="44" id="q7t-zX-uBT"/>
+                                        </constraints>
+                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                        <state key="normal" title="OK">
+                                            <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        </state>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                <integer key="value" value="4"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                        </subviews>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="ifV-Uz-WKr" firstAttribute="trailing" secondItem="HLk-kl-qiK" secondAttribute="trailing" id="600-B4-pbF"/>
+                            <constraint firstItem="L4C-hx-NmH" firstAttribute="leading" secondItem="HLk-kl-qiK" secondAttribute="leading" constant="22" id="8R8-J3-rBn"/>
+                            <constraint firstItem="L4C-hx-NmH" firstAttribute="top" secondItem="CB7-b8-XQO" secondAttribute="bottom" constant="22" id="ATS-xi-QYF"/>
+                            <constraint firstItem="IJi-RB-8zs" firstAttribute="leading" secondItem="HLk-kl-qiK" secondAttribute="leading" constant="22" id="AmH-lA-ElZ"/>
+                            <constraint firstItem="IJi-RB-8zs" firstAttribute="centerX" secondItem="HLk-kl-qiK" secondAttribute="centerX" id="EGG-FN-JzD"/>
+                            <constraint firstItem="oWI-0k-vcD" firstAttribute="top" secondItem="bDK-kl-uWS" secondAttribute="bottom" constant="22" id="ISy-G5-DeE"/>
+                            <constraint firstItem="L4C-hx-NmH" firstAttribute="trailing" secondItem="HLk-kl-qiK" secondAttribute="trailing" constant="-22" id="Mog-g4-Sqb"/>
+                            <constraint firstItem="IJi-RB-8zs" firstAttribute="centerY" secondItem="ifV-Uz-WKr" secondAttribute="centerY" id="R4M-HG-SP3"/>
+                            <constraint firstItem="CB7-b8-XQO" firstAttribute="top" secondItem="deA-fy-XmB" secondAttribute="bottom" constant="11" id="Utj-f2-qgq"/>
+                            <constraint firstItem="ifV-Uz-WKr" firstAttribute="bottom" secondItem="bDK-kl-uWS" secondAttribute="top" id="YgX-l2-PfS"/>
+                            <constraint firstItem="ifV-Uz-WKr" firstAttribute="leading" secondItem="HLk-kl-qiK" secondAttribute="leading" id="pnr-r5-6KR"/>
+                            <constraint firstItem="bDK-kl-uWS" firstAttribute="trailing" secondItem="HLk-kl-qiK" secondAttribute="trailing" constant="-22" id="qqz-X9-ET3"/>
+                            <constraint firstItem="CB7-b8-XQO" firstAttribute="trailing" secondItem="HLk-kl-qiK" secondAttribute="trailing" constant="-22" id="sZE-bJ-6gK"/>
+                            <constraint firstItem="IJi-RB-8zs" firstAttribute="trailing" secondItem="HLk-kl-qiK" secondAttribute="trailing" constant="-22" id="wpe-9t-YqW"/>
+                            <constraint firstItem="ifV-Uz-WKr" firstAttribute="top" secondItem="L4C-hx-NmH" secondAttribute="bottom" id="yY0-On-p9h"/>
+                            <constraint firstItem="CB7-b8-XQO" firstAttribute="leading" secondItem="HLk-kl-qiK" secondAttribute="leading" constant="22" id="znV-YT-nkD"/>
+                            <constraint firstItem="bDK-kl-uWS" firstAttribute="leading" secondItem="HLk-kl-qiK" secondAttribute="leading" constant="22" id="zx1-3d-71W"/>
+                        </constraints>
                     </view>
+                    <connections>
+                        <outlet property="CaptureButton" destination="dZP-jE-xJG" id="aIr-3P-gDU"/>
+                        <outlet property="CaptureOKButton" destination="AT2-5E-7B2" id="zMY-xF-sUl"/>
+                        <outlet property="IdentityImageView" destination="IJi-RB-8zs" id="BxM-gL-v7q"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="fTw-09-6I6" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-5608" y="-624"/>
+            <point key="canvasLocation" x="-5382" y="-643"/>
         </scene>
         <!--ECheckInTerms View Controller-->
         <scene sceneID="46I-B0-02D">
@@ -2304,7 +2396,7 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" editable="NO" textAlignment="justified" selectable="NO" translatesAutoresizingMaskIntoConstraints="NO" id="71S-az-rdr" userLabel="Terms Text View">
-                                <rect key="frame" x="22" y="244.66666666666666" width="346" height="433.33333333333337"/>
+                                <rect key="frame" x="22" y="244.66666666666666" width="346" height="411.33333333333337"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <string key="text">Lorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Nam liber te conscient to factor tum poen legum odioque civiuda. Lorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Nam liber te conscient to factor tum poen legum odioque civiuda. Lorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Nam liber te conscient to factor tum poen legum odioque civiuda. </string>
                                 <color key="textColor" systemColor="labelColor"/>
@@ -2312,10 +2404,10 @@
                                 <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
                             </textView>
                             <imageView hidden="YES" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="NKG-nY-ueR" userLabel="Signature Image View">
-                                <rect key="frame" x="181" y="689" width="176" height="44"/>
+                                <rect key="frame" x="181" y="667" width="176" height="66"/>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="44" id="2iH-4p-vHG"/>
+                                    <constraint firstAttribute="height" constant="66" id="2iH-4p-vHG"/>
                                     <constraint firstAttribute="width" constant="176" id="T7q-R7-ln1"/>
                                 </constraints>
                             </imageView>
@@ -2385,7 +2477,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="48M-mV-oQk" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-4863" y="-641"/>
+            <point key="canvasLocation" x="-4666" y="-643"/>
         </scene>
         <!--ECheckInSign View Controller-->
         <scene sceneID="06s-AS-d90">
@@ -7554,6 +7646,7 @@
         <image name="FloralR" width="280" height="280"/>
         <image name="HotelShop" width="410" height="410"/>
         <image name="House" width="25" height="25"/>
+        <image name="Identity" width="160" height="96.333335876464844"/>
         <image name="Info" width="32" height="32"/>
         <image name="Island" width="25" height="25"/>
         <image name="LateCheckOut" width="410" height="410"/>

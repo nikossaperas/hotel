@@ -1,9 +1,6 @@
 using System;
 using Hotel.iOS.Helpers;
-using UIKit;
-using Microsoft.AppCenter.Crashes;
-using System.IO;
-using Hotel.iOS.CustomViews.SignaturePad;
+using UIKit; 
 using Foundation;
 using Hotel.iOS.Services;
 
@@ -72,9 +69,7 @@ namespace Hotel.iOS
 
 				
 				this.SignatureImageView.Hidden = false;
-				//Set the image				
-				//This is the way to get the UIImage from the stream and show it
-				//using (var data = NSData.FromStream(signatureImageStream))
+				
 				UIImage image;
 				using (var data = NSData.FromArray(signatureByteArray))
 				{
