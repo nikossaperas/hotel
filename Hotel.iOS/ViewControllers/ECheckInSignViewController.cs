@@ -1,11 +1,11 @@
 using System;
 using Hotel.iOS.Helpers;
 using UIKit;
-using CoreGraphics;
 using Microsoft.AppCenter.Crashes;
 using System.IO;
 using Hotel.iOS.CustomViews.SignaturePad;
 using Foundation;
+using Hotel.iOS.Services;
 
 namespace Hotel.iOS
 {
@@ -82,8 +82,7 @@ namespace Hotel.iOS
 				//https://stackoverflow.com/questions/17112314/converting-uiimage-to-byte-array
 				//Using JPeg to keep the orientation
 				Stream signatureImageStream = await this.ECheckInSignaturePadView.GetImageStreamAsync(SignatureImageFormat.Jpeg, UIColor.Black, UIColor.White, 1f);
-
-			    //TODO:Store the bute array somewhere in memory
+							    
 			    byte[] byteArrayImage = null;
                 using (MemoryStream ms = new MemoryStream())
 			    {
@@ -91,14 +90,7 @@ namespace Hotel.iOS
 				  byteArrayImage = ms.ToArray();
                 }
 
-				//TODO: Then create the UI image to show it.
-				//This is the way to get the UIImage from the stream and show it
-				//using (var data = NSData.FromStream(signatureImageStream))
-				UIImage image;
-				using (var data = NSData.FromArray(byteArrayImage))
-				{
-					image = UIImage.LoadFromData(data);
-				}
+				ServicesProvider.StaticDataHolder.AddStaticObject("ECheckInSignature",byteArrayImage);
 
 				this.ECheckInSignaturePadView.Clear();
 				
@@ -113,6 +105,20 @@ namespace Hotel.iOS
         public override void DisposeSubscriptions()
         {
 			this.SignatureOKButton.TouchUpInside -= SignatureOKButton_TouchUpInside;
+		}
+
+		public override void Activated()
+		{
+			BindSubscriptions();
+			InitFlow();
+
+			base.Activated();
+		}
+
+		public override void DeActivated()
+		{
+			DisposeSubscriptions();
+			base.DeActivated();
 		}
 
 		protected override void Dispose(bool disposing)

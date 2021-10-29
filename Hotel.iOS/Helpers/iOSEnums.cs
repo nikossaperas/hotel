@@ -58,6 +58,8 @@
 			WineRequestDetailsViewController,
 			BasicNotificationViewController,
 			ECheckInSignViewController,
+			ECheckInTermsViewController,
+			ECheckInIdentificationDocumentViewController
 		}
 
 		public enum TabItems

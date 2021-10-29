@@ -520,6 +520,18 @@
     <Compile Include="ViewControllers\ECheckInSignViewController.designer.cs">
       <DependentUpon>ECheckInSignViewController.cs</DependentUpon>
     </Compile>
+    <Compile Include="ViewControllers\ECheckInTermsViewController.cs" />
+    <Compile Include="ViewControllers\ECheckInTermsViewController.designer.cs">
+      <DependentUpon>ECheckInTermsViewController.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewControllers\ECheckInIdentificationDocumentViewController.cs" />
+    <Compile Include="ViewControllers\ECheckInIdentificationDocumentViewController.designer.cs">
+      <DependentUpon>ECheckInIdentificationDocumentViewController.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewControllers\ECheckInSubmitViewController.cs" />
+    <Compile Include="ViewControllers\ECheckInSubmitViewController.designer.cs">
+      <DependentUpon>ECheckInSubmitViewController.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">

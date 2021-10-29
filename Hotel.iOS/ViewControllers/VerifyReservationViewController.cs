@@ -131,7 +131,7 @@ namespace Hotel.iOS
             var currentNavigationController = UIHelpers.GetCurrentNavigationController();
             if (currentNavigationController.Title == iOSEnums.NavigationControllers.AccountUINavigationController.ToString())
             {
-                var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.ECheckInSignViewController.ToString());
+                var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.ECheckInTermsViewController.ToString());
 
                 (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
             }
