@@ -87,7 +87,7 @@ namespace Hotel.Droid.Fragments
 			administrationButton.Click += AdministrationButton_Click;
 			eCheckInButton.Click += ECheckInButton_Click;
 
-			SetPage();
+			InitFlow();
 		}
 
 		private void ECheckInButton_Click(object sender, EventArgs e)
@@ -151,7 +151,7 @@ namespace Hotel.Droid.Fragments
 
 			this.VerifyResevationClickRegulator.Reset(nameof(VerifyReservationFragment));
 
-			SetPage();
+			InitFlow();
 		}
 
 		private void SubmitButton_Click(object sender, EventArgs e)
@@ -205,11 +205,11 @@ namespace Hotel.Droid.Fragments
 					UIHelper.ShowAlert(this.Activity, this.Activity.GetString(Resource.String.general_thank_you_message));
 				}
 
-				SetPage();
+				InitFlow();
 			}
 		}
 
-		private void SetPage()
+		private void InitFlow()
 		{
 			Task.Run(async () =>
 			{
@@ -294,7 +294,7 @@ namespace Hotel.Droid.Fragments
 				imm?.HideSoftInputFromWindow(base.View.WindowToken, Android.Views.InputMethods.HideSoftInputFlags.None);
 			}
 
-			SetPage();
+			InitFlow();
 		}
 
 		public override void OnStop()

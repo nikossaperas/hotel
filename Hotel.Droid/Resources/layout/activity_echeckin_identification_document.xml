@@ -75,7 +75,7 @@
         android:background="@color/colorPrimaryLight"
         android:textColor="@color/colorPrimary"
         android:text="OK"
-        app:layout_constraintTop_TopOf="@+id/activity_echeckIn_identification_document_btn_capture"
+        app:layout_constraintTop_toTopOf="@+id/activity_echeckIn_identification_document_btn_capture"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/activity_echeckIn_identification_document_btn_capture"
         app:layout_constraintBottom_toBottomOf="@+id/activity_echeckIn_identification_document_btn_capture">

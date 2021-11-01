@@ -14,6 +14,7 @@ namespace Hotel.Droid.Services
 			{
 				var builder = new ContainerBuilder();
 
+				builder.Register(c=> new StaticDataHolder()).As<IStaticDataHolder>().SingleInstance();
 				builder.Register(c => new AndroidServicesClient()).As<IAndroidServicesClient>().SingleInstance();
 				builder.Register(c => new FirebaseClient(context)).As<IFirebaseClient>().SingleInstance();
 				builder.Register(c => new MealRequestBasket()).As<IMealRequestBasket>().SingleInstance();

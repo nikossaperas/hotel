@@ -53,7 +53,7 @@ namespace Hotel.Droid.Activities
 		{
 			this.ParentView = this.FindViewById<ConstraintLayout>(Resource.Id.activity_echeckIn_identification_document_constraint_layout);
 			this.captureButton = this.FindViewById<Button>(Resource.Id.activity_echeckIn_identification_document_btn_capture);
-			this.identityPhotoImageView = this.FindViewById<AppCompatImageView>(Resource.Id.activity_echeckIn_identification_document_btn_ok);
+			this.identityPhotoImageView = this.FindViewById<AppCompatImageView>(Resource.Id.activity_echeckIn_identification_document_photo);
 
 			if (this.ParentView == null || this.captureButton == null || this.identityPhotoImageView == null)
 				return;
@@ -115,8 +115,9 @@ namespace Hotel.Droid.Activities
 							await stream.CopyToAsync(ms);
 							byteArrayImage = ms.ToArray();
 						}
-						//Store the byte array in a cache(not good idea - store it in memmory not in fileCache- In MemoryCache decorates..) until the user goes to the next activity 
-						//ServicesProvider.Cache.
+
+						ServicesProvider.StaticDataHolder.AddStaticObject("ECheckInIdentificationDocument", byteArrayImage);
+
 						bitmap = await BitmapFactory.DecodeByteArrayAsync(byteArrayImage, 0, byteArrayImage.Length);
 					});
 
@@ -150,6 +151,12 @@ namespace Hotel.Droid.Activities
 		{
 			DisposeSubscriptions();
 			base.OnStop();
+		}
+
+		protected override void OnDestroy()
+		{
+			ServicesProvider.StaticDataHolder.RemoveStaticObject("ECheckInIdentificationDocument");
+			base.OnDestroy();
 		}
 
 		public override bool OnOptionsItemSelected(IMenuItem item)

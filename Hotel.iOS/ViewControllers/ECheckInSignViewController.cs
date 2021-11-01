@@ -13,7 +13,7 @@ namespace Hotel.iOS
 	{
 		//private CGPoint[] points;
 
-		public ECheckInSignViewController (IntPtr handle) : base (handle)
+		public ECheckInSignViewController(IntPtr handle) : base(handle)
 		{
 
 		}
@@ -35,6 +35,7 @@ namespace Hotel.iOS
 			this.ECheckInSignaturePadView.Layer.BorderColor = UIColor.FromRGBA(184, 134, 11, 255).CGColor;
 			this.ECheckInSignaturePadView.Layer.BorderWidth = 1f;
 
+			//TODO: Remove these Listeners on Dispose!
 			this.ECheckInSignaturePadView.StrokeCompleted += (sender, e) => UpdateControls();
 			this.ECheckInSignaturePadView.Cleared += (sender, e) => UpdateControls();
 		}
@@ -65,45 +66,46 @@ namespace Hotel.iOS
 		}
 
 		private void InitFlow()
-        {
+		{
 
-        }
+		}
 
 		public override void BindSubscriptions()
-        {
-            this.SignatureOKButton.TouchUpInside += SignatureOKButton_TouchUpInside;
+		{
+			this.SignatureOKButton.TouchUpInside += SignatureOKButton_TouchUpInside;
 			base.BindSubscriptions();
 		}
 
-        private async void SignatureOKButton_TouchUpInside(object sender, EventArgs e)
-        {
-            try
-            {
+		private async void SignatureOKButton_TouchUpInside(object sender, EventArgs e)
+		{
+			try
+			{
 				//https://stackoverflow.com/questions/17112314/converting-uiimage-to-byte-array
 				//Using JPeg to keep the orientation
+				//Maybe use 2f for the stroke width
 				Stream signatureImageStream = await this.ECheckInSignaturePadView.GetImageStreamAsync(SignatureImageFormat.Jpeg, UIColor.Black, UIColor.White, 1f);
-							    
-			    byte[] byteArrayImage = null;
-                using (MemoryStream ms = new MemoryStream())
-			    {
-				  await signatureImageStream.CopyToAsync(ms);
-				  byteArrayImage = ms.ToArray();
-                }
 
-				ServicesProvider.StaticDataHolder.AddStaticObject("ECheckInSignature",byteArrayImage);
+				byte[] byteArrayImage = null;
+				using (MemoryStream ms = new MemoryStream())
+				{
+					await signatureImageStream.CopyToAsync(ms);
+					byteArrayImage = ms.ToArray();
+				}
+
+				ServicesProvider.StaticDataHolder.AddStaticObject("ECheckInSignature", byteArrayImage);
 
 				this.ECheckInSignaturePadView.Clear();
-				
+
 				(UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
 			}
-			catch(Exception ex)
-            {
+			catch (Exception ex)
+			{
 				Crashes.TrackError(ex);
-            }
-        }
+			}
+		}
 
-        public override void DisposeSubscriptions()
-        {
+		public override void DisposeSubscriptions()
+		{
 			this.SignatureOKButton.TouchUpInside -= SignatureOKButton_TouchUpInside;
 		}
 

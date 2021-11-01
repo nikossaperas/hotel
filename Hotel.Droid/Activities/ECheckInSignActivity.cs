@@ -1,21 +1,23 @@
 ﻿using System;
-using Android.Content;
 using Android.OS;
 using Android.Views;
 using Android.App;
 using Android.Content.PM;
 using Android.Widget;
-using AndroidX.ConstraintLayout.Widget;
 using Hotel.Droid.Helpers;
 using Framework.Common;
 using Hotel.Droid.CustomViews;
+using System.IO;
+using Hotel.Droid.Services;
+using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.Droid.Activities
 {
 	[Activity(WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class ECheckInSignActivity : AbstractActivity
 	{
-		private SignaturePadView SignaturepadView;
+		private SignaturePadView ECheckInSignaturePadView;
+		private Button SignatureOKButton;
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -43,20 +45,67 @@ namespace Hotel.Droid.Activities
 
 		public void Init()
 		{
-			this.SignaturepadView = this.FindViewById<SignaturePadView>(Resource.Id.activity_echckin_SignaturepadView);
-			this.SignaturepadView.SignatureLineColor = Android.Graphics.Color.Black;
-			this.SignaturepadView.CaptionTextColor = Android.Graphics.Color.Red;
+			this.ECheckInSignaturePadView = this.FindViewById<SignaturePadView>(Resource.Id.activity_echckin_SignaturepadView);
+			this.SignatureOKButton = this.FindViewById<Button>(Resource.Id.activity_echeckin_sign_ok_button);
 
-			if(this.SignaturepadView==null)
+			if (this.ECheckInSignaturePadView == null || this.SignatureOKButton == null)
 				return;
+
+			this.ECheckInSignaturePadView.SignatureLineColor = Android.Graphics.Color.Black;
+			this.ECheckInSignaturePadView.CaptionTextColor = Android.Graphics.Color.Red;
 
 			BindSubscriptions();
 		}
 
 		private void BindSubscriptions()
 		{
-		 
-		}		
+			this.SignatureOKButton.Click += SignOKButton_Click;
+			this.ECheckInSignaturePadView.StrokeCompleted += ECheckInSignaturePadView_StrokeCompleted;
+			this.ECheckInSignaturePadView.Cleared += ECheckInSignaturePadView_Cleared;
+		}
+
+		private void ECheckInSignaturePadView_Cleared(object sender, EventArgs e)
+		{
+			 UpdateControls();
+		}
+
+		private void ECheckInSignaturePadView_StrokeCompleted(object sender, EventArgs e)
+		{
+			 UpdateControls();
+		}
+
+		private void UpdateControls()
+		{
+			this.SignatureOKButton.Enabled = !this.ECheckInSignaturePadView.IsBlank;
+		}
+
+		private async void SignOKButton_Click(object sender, EventArgs e)
+		{
+			try
+			{
+				//https://stackoverflow.com/questions/17112314/converting-uiimage-to-byte-array
+				//Using JPeg to keep the orientation
+				Stream signatureImageStream = await this.ECheckInSignaturePadView.GetImageStreamAsync(SignatureImageFormat.Jpeg, new ImageConstructionSettings { StrokeWidth = 2f, StrokeColor = Android.Graphics.Color.Black, BackgroundColor = Android.Graphics.Color.White });
+
+				byte[] byteArrayImage = null;
+				using (MemoryStream ms = new MemoryStream())
+				{
+					await signatureImageStream.CopyToAsync(ms);
+					byteArrayImage = ms.ToArray();
+				}
+
+				ServicesProvider.StaticDataHolder.AddStaticObject("ECheckInSignature", byteArrayImage);
+
+				this.ECheckInSignaturePadView.Clear();
+
+				Finish();
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+			}
+		}
+
 		protected override void OnResume()
 		{
 			Init();
@@ -65,7 +114,8 @@ namespace Hotel.Droid.Activities
 
 		public void DisposeSubscriptions()
 		{
-			 
+			this.SignatureOKButton.Click -= SignOKButton_Click;
+			this.ECheckInSignaturePadView.StrokeCompleted -= ECheckInSignaturePadView_StrokeCompleted;
 		}
 
 		protected override void OnStop()
