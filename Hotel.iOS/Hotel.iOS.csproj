@@ -1293,10 +1293,18 @@
     <ImageAsset Include="Assets.xcassets\Cereals.imageset\Cereals%403x.jpg">
       <Visible>false</Visible>
     </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Identity.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Identity.imageset\Identity.jpg" />
-    <ImageAsset Include="Assets.xcassets\Identity.imageset\Identity%402x.jpg" />
-    <ImageAsset Include="Assets.xcassets\Identity.imageset\Identity%403x.jpg" />
+    <ImageAsset Include="Assets.xcassets\Identity.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Identity.imageset\Identity.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Identity.imageset\Identity%402x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Identity.imageset\Identity%403x.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
