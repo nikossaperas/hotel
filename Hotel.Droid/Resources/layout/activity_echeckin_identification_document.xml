@@ -49,6 +49,7 @@
         android:layout_margin="6dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/activity_echeckIn_identification_document_explenatory_text"
         app:layout_constraintBottom_toTopOf="@+id/activity_echeckIn_identification_document_btn_capture"/>
 
     <Button

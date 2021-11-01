@@ -10,6 +10,7 @@ using Hotel.Droid.CustomViews;
 using System.IO;
 using Hotel.Droid.Services;
 using Microsoft.AppCenter.Crashes;
+using AndroidX.CardView.Widget;
 
 namespace Hotel.Droid.Activities
 {
@@ -18,6 +19,7 @@ namespace Hotel.Droid.Activities
 	{
 		private SignaturePadView ECheckInSignaturePadView;
 		private Button SignatureOKButton;
+		private CardView SignatureCardView;
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -47,12 +49,15 @@ namespace Hotel.Droid.Activities
 		{
 			this.ECheckInSignaturePadView = this.FindViewById<SignaturePadView>(Resource.Id.activity_echckin_SignaturepadView);
 			this.SignatureOKButton = this.FindViewById<Button>(Resource.Id.activity_echeckin_sign_ok_button);
+			this.SignatureCardView = this.FindViewById<CardView>(Resource.Id.activity_echeckin_signature_cardview);
 
-			if (this.ECheckInSignaturePadView == null || this.SignatureOKButton == null)
+			if (this.ECheckInSignaturePadView == null || this.SignatureOKButton == null || this.SignatureCardView == null)
 				return;
 
 			this.ECheckInSignaturePadView.SignatureLineColor = Android.Graphics.Color.Black;
 			this.ECheckInSignaturePadView.CaptionTextColor = Android.Graphics.Color.Red;
+
+			this.SignatureCardView?.SetBackgroundResource(Resource.Drawable.card_view_border);
 
 			BindSubscriptions();
 		}
@@ -66,12 +71,12 @@ namespace Hotel.Droid.Activities
 
 		private void ECheckInSignaturePadView_Cleared(object sender, EventArgs e)
 		{
-			 UpdateControls();
+			UpdateControls();
 		}
 
 		private void ECheckInSignaturePadView_StrokeCompleted(object sender, EventArgs e)
 		{
-			 UpdateControls();
+			UpdateControls();
 		}
 
 		private void UpdateControls()
