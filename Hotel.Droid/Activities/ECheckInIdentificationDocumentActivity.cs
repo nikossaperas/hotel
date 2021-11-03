@@ -1,21 +1,20 @@
-﻿using Android.OS;
+﻿using System;
+using Android.OS;
 using Android.Views;
 using Android.App;
 using Android.Content.PM;
 using Android.Widget;
 using Hotel.Droid.Helpers;
-using Framework.Common;
 using Xamarin.Essentials;
 using System.Threading.Tasks;
 using Android.Graphics;
-using Exception = System.Exception;
-using Stream = System.IO.Stream;
 using Microsoft.AppCenter.Crashes;
 using System.IO;
 using AndroidX.AppCompat.Widget;
-using System;
 using Hotel.Droid.Services;
 using AndroidX.ConstraintLayout.Widget;
+using Google.Android.Material.Snackbar;
+using Android.Content;
 
 namespace Hotel.Droid.Activities
 {
@@ -23,6 +22,7 @@ namespace Hotel.Droid.Activities
 	public class ECheckInIdentificationDocumentActivity : AbstractActivity
 	{
 		private Button captureButton;
+		private Button okButton;
 		private AppCompatImageView identityPhotoImageView;
 
 		protected override void OnCreate(Bundle savedInstanceState)
@@ -44,7 +44,7 @@ namespace Hotel.Droid.Activities
 
 			if (titleBarView == null || titleBarTextView == null)
 				return;
-						
+
 			this.SupportActionBar.CustomView = titleBarView;
 		}
 
@@ -56,24 +56,61 @@ namespace Hotel.Droid.Activities
 
 			this.ParentView = this.FindViewById<ConstraintLayout>(Resource.Id.activity_echeckIn_identification_document_constraint_layout);
 			this.captureButton = this.FindViewById<Button>(Resource.Id.activity_echeckIn_identification_document_btn_capture);
+			this.okButton = this.FindViewById<Button>(Resource.Id.activity_echeckIn_identification_document_btn_ok);
 			this.identityPhotoImageView = this.FindViewById<AppCompatImageView>(Resource.Id.activity_echeckIn_identification_document_photo);
 
-			if (this.ParentView == null || this.captureButton == null || this.identityPhotoImageView == null)
+			if (this.ParentView == null || this.captureButton == null ||
+				this.identityPhotoImageView == null || this.okButton == null)
 				return;
 
 			BindSubscriptions();
+			InitFlow();
+		}
+
+		private void InitFlow()
+		{
+			byte[] identificationDocumentByteArray = ServicesProvider.StaticDataHolder.GetStaticObject("ECheckInIdentificationDocument") as byte[];
+
+			if (identificationDocumentByteArray == null)
+				this.okButton.Enabled = false;
+			else
+			{
+				Task.Run(async () =>
+				{
+					Bitmap bitmap = await BitmapFactory.DecodeByteArrayAsync(identificationDocumentByteArray, 0, identificationDocumentByteArray.Length);
+
+					MainThread.BeginInvokeOnMainThread(() =>
+					{
+						this.okButton.Enabled = true;
+						this.identityPhotoImageView.SetImageBitmap(bitmap);
+					});
+				});
+			}
 		}
 
 		private void BindSubscriptions()
 		{
 			this.captureButton.Click += CaptureButton_Click;
+			this.okButton.Click += OkButton_Click;
+		}
+
+		private void OkButton_Click(object sender, EventArgs e)
+		{
+			byte[] identificationDocument = ServicesProvider.StaticDataHolder.GetStaticObject("ECheckInIdentificationDocument") as byte[];
+
+			if (identificationDocument == null)
+				return;
+
+			//GoToECheckInSubmit Activity			 
+			Intent eCheckInSubmitActivity = new Intent(Android.App.Application.Context, typeof(ECheckInSubmitActivity));
+			this.StartActivity(eCheckInSubmitActivity);
 		}
 
 		private async void CaptureButton_Click(object sender, System.EventArgs e)
 		{
 			if (!MediaPicker.IsCaptureSupported)
 			{
-				//Show alert //Message: Photo Capture not supported
+				UIHelper.ShowSnackBar(this, "Photo Capture not supported", Snackbar.LengthShort);
 				return;
 			}
 
@@ -86,20 +123,11 @@ namespace Hotel.Droid.Activities
 			if (cameraStatus != PermissionStatus.Granted)
 				return;
 
-			//Is this required? - think yes!
-			//PermissionStatus storageStatus = await Permissions.CheckStatusAsync<Permissions.StorageWrite>();
-
-			//if (storageStatus != PermissionStatus.Granted)
-			//{
-			//	storageStatus = await Permissions.RequestAsync<Permissions.StorageWrite>();
-			//}
-
-			//if (storageStatus != PermissionStatus.Granted)
-			//	return;
-
 			FileResult fileResult = await MediaPicker.CapturePhotoAsync(new MediaPickerOptions { Title = "Take a photo of your Identification Document" });
 
 			await SetIdentityImage(fileResult);
+
+			this.okButton.Enabled = true;
 		}
 
 		private async Task SetIdentityImage(FileResult fileResult)
@@ -148,6 +176,7 @@ namespace Hotel.Droid.Activities
 		public void DisposeSubscriptions()
 		{
 			this.captureButton.Click -= CaptureButton_Click;
+			this.okButton.Click -= OkButton_Click;
 		}
 
 		protected override void OnStop()
@@ -175,5 +204,4 @@ namespace Hotel.Droid.Activities
 			}
 		}
 	}
-
 }

@@ -159,6 +159,7 @@ namespace Hotel.Droid.CustomViews
 				(int)(dirtyRect.Bottom + 0.5f)))
 			{
 				//This method is deprecated and it was replaced by the code below by R.T Mechanics
+				//https://stackoverflow.com/questions/52647158/updating-only-a-portion-of-view-without-using-invalidaterect
 				//Invalidate (rect);				
 				try
 				{

@@ -6,16 +6,12 @@ using Android.App;
 using Android.Content.PM;
 using Android.Widget;
 using AndroidX.ConstraintLayout.Widget;
-using Hotel.Droid.Helpers;
-using Framework.Common;
-using Hotel.Droid.CustomViews;
 using AndroidX.AppCompat.Widget;
 using Hotel.Droid.Services;
 using Android.Graphics;
 using System.Threading.Tasks;
 using Xamarin.Essentials;
 using Android.Text.Method;
-using Android.Graphics.Drawables;
 
 namespace Hotel.Droid.Activities
 {
