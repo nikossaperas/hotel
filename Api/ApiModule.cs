@@ -31,6 +31,7 @@ using Api.Services.ViewRender;
 using Api.Services.Sunbed;
 using Api.Services.HotelShop;
 using Api.Services.Bar;
+using Api.Services.ECheckIn;
 
 namespace Api
 {
@@ -84,7 +85,8 @@ namespace Api
 			builder.RegisterType<ViewRenderService>().As<IViewRenderService>().InstancePerLifetimeScope();
 			builder.RegisterType<SunbedService>().As<ISunbedService>().InstancePerLifetimeScope();
 			builder.RegisterType<HotelShopService>().As<IHotelShopService>().InstancePerLifetimeScope();
-			builder.RegisterType<BarService>().As<IBarService>().InstancePerLifetimeScope();			
+			builder.RegisterType<BarService>().As<IBarService>().InstancePerLifetimeScope();
+			builder.RegisterType<ECheckInService>().As<IECheckInService>().InstancePerLifetimeScope();
 		}
 	}
 }

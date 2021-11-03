@@ -1,0 +1,59 @@
+﻿using Api.Interfaces;
+using Framework.Models;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc; 
+using Microsoft.Extensions.Logging;
+using System;
+using System.Threading.Tasks;
+using Api.Filters;
+using Framework.Common;
+using System.IO;
+
+namespace Api.Controllers
+{
+	public class ECheckInController : ControllerBase
+	{
+		private ILogger<ECheckInController> Logger { get; set; }
+		private IECheckInService ECheckInService {get;set;}
+
+		public ECheckInController(ILogger<ECheckInController> logger, IECheckInService eCheckInService)
+		{
+			this.Logger = logger;
+			this.ECheckInService = eCheckInService;
+		}
+
+		[Route("StoreECheckInData")]
+		[HttpPost]
+		[Authorize(new[] { Enums.Role.MobileClient })]
+		[RequireHttps]
+		public IActionResult StoreECheckInData([FromBody] ECheckInModel eCheckInModel)
+		{
+			try
+			{
+				this.ECheckInService.StoreECheckInData(eCheckInModel);
+				return Ok();
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+		
+		[Route("GetECheckInData/{reservationCode}")]
+		[HttpGet]		 
+		[RequireHttps]
+		//[Authorize(Enums.Role.Administrator)]
+		public async Task<IActionResult> GetECheckInData(string reservationCode)
+		{
+			try
+			{
+				byte[] eChekciInFiles = await this.ECheckInService.GetECheckInFiles(reservationCode);
+				return File(new MemoryStream(eChekciInFiles),"application/octet-stream", reservationCode);
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+	}
+}

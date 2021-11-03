@@ -93,6 +93,7 @@ namespace Api.Configuration
 		public string PartnerToken { get; set; }
 		public string AdministratorEmail { get; set; }
 		public string AdministratorPassword { get; set; }
+		public string ECheckInPassword { get; set; }
 		public int LoginTimeoutInMinutes { get; set; }
 		public string PollyMaxRetryDurationInSeconds { get; set; }
 		public int PollyRetryDurationInMinutes { get; set; }

@@ -28,6 +28,7 @@ namespace Hotel.Droid.Activities
 		{
 			base.OnCreate(savedInstanceState);
 
+			//TODO: Move this to AbstractActivity
 			Xamarin.Essentials.Platform.Init(this, savedInstanceState);
 
 			SetContentView(Resource.Layout.activity_splash);
