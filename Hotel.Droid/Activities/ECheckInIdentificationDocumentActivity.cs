@@ -44,13 +44,16 @@ namespace Hotel.Droid.Activities
 
 			if (titleBarView == null || titleBarTextView == null)
 				return;
-
-			titleBarTextView.TextFormatted = UIHelper.GetSpannableWithFontForString(this, Constants.HotelName);
+						
 			this.SupportActionBar.CustomView = titleBarView;
 		}
 
 		public void Init()
 		{
+			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
+			if (titleBarTextView != null)
+				titleBarTextView.Text = "Identification Document";
+
 			this.ParentView = this.FindViewById<ConstraintLayout>(Resource.Id.activity_echeckIn_identification_document_constraint_layout);
 			this.captureButton = this.FindViewById<Button>(Resource.Id.activity_echeckIn_identification_document_btn_capture);
 			this.identityPhotoImageView = this.FindViewById<AppCompatImageView>(Resource.Id.activity_echeckIn_identification_document_photo);

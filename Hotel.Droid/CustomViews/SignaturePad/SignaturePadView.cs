@@ -111,7 +111,7 @@ namespace Hotel.Droid.CustomViews
 
 		public TextView ClearLabel { get; private set; }
 
-		[Obsolete ("Set the background instead.")]
+		//[Obsolete ("Set the background instead.")]
 		public ImageView BackgroundImageView { get; private set; }
 
 		public Color StrokeColor

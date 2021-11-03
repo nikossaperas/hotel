@@ -15,6 +15,7 @@ using Android.Graphics;
 using System.Threading.Tasks;
 using Xamarin.Essentials;
 using Android.Text.Method;
+using Android.Graphics.Drawables;
 
 namespace Hotel.Droid.Activities
 {
@@ -45,13 +46,16 @@ namespace Hotel.Droid.Activities
 
 			if (titleBarView == null || titleBarTextView == null)
 				return;
-
-			titleBarTextView.TextFormatted = UIHelper.GetSpannableWithFontForString(this, Constants.HotelName);
+						
 			this.SupportActionBar.CustomView = titleBarView;
 		}
 
 		public void Init()
 		{
+			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
+			if (titleBarTextView != null)
+				titleBarTextView.Text = "Terms of Service";
+
 			this.ParentView = this.FindViewById<ConstraintLayout>(Resource.Id.activity_echeckin_terms_constraint_layout);
 			this.goToStep2Button = this.FindViewById<Button>(Resource.Id.activity_echeckin_terms_gotosteptwo_button);
 			this.signButton = this.FindViewById<Button>(Resource.Id.activity_echeckin_terms_sign_button);
@@ -72,21 +76,22 @@ namespace Hotel.Droid.Activities
 		{
 			var signatureByteArray = ServicesProvider.StaticDataHolder.GetStaticObject("ECheckInSignature") as byte[];
 			if (signatureByteArray == null)
-			{
-				this.signButton.SetBackgroundColor(Color.ParseColor(this.GetString(Resource.Color.colorPrimaryDark)));
+			{	 
+				this.signButton.SetBackgroundResource(Resource.Drawable.button_ripple);
 				this.signButton.Text = "Sign";
 				this.signButton.Enabled = true;
 
-				this.goToStep2Button.SetBackgroundColor(Color.ParseColor(this.GetString(Resource.Color.colorPrimaryLight)));
+				this.goToStep2Button.SetBackgroundResource(Resource.Drawable.button_ripple);
 				this.goToStep2Button.Enabled = false;
 
 				this.signratureImageview.Visibility = ViewStates.Invisible;
 			}
 			else
-			{
-				this.signButton.SetBackgroundColor(Color.ParseColor(this.GetString(Resource.Color.colorGreen)));
+			{	 
 				this.signButton.Text = "Signed";
 				this.signButton.Enabled = false;
+
+				this.signButton.SetBackgroundResource(Resource.Drawable.button_green);
 
 				this.signratureImageview.Visibility = ViewStates.Visible;
 
@@ -96,9 +101,11 @@ namespace Hotel.Droid.Activities
 
 					MainThread.BeginInvokeOnMainThread(() =>
 					{
-						this.signratureImageview.SetImageBitmap(bitmap);
-						this.goToStep2Button.SetBackgroundColor(Color.ParseColor(this.GetString(Resource.Color.colorPrimaryDark)));
+						this.signratureImageview.SetImageBitmap(bitmap);						 
+						
 						this.goToStep2Button.Enabled = true;
+						this.goToStep2Button.SetBackgroundResource(Resource.Drawable.button_ripple);
+						
 					});
 				});
 			}

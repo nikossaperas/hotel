@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="signature_pad_clear_label_text">clear</string>
-  <string name="signature_pad_prompt_text">▶</string>
+  <string name="signature_pad_prompt_text"></string>
   <string name="signature_pad_caption_text">sign above the line</string>
   <color name="signature_pad_light_color">#FFFFFF</color>
   <color name="signature_pad_dark_color">#000000</color>

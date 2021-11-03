@@ -40,13 +40,16 @@ namespace Hotel.Droid.Activities
 
 			if (titleBarView == null || titleBarTextView == null)
 				return;
-
-			titleBarTextView.TextFormatted = UIHelper.GetSpannableWithFontForString(this, Constants.HotelName);
+						
 			this.SupportActionBar.CustomView = titleBarView;
 		}
 
 		public void Init()
 		{
+			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
+			if (titleBarTextView != null)
+				titleBarTextView.Text = "Terms of Service";
+
 			this.ECheckInSignaturePadView = this.FindViewById<SignaturePadView>(Resource.Id.activity_echckin_SignaturepadView);
 			this.SignatureOKButton = this.FindViewById<Button>(Resource.Id.activity_echeckin_sign_ok_button);
 			this.SignatureCardView = this.FindViewById<CardView>(Resource.Id.activity_echeckin_signature_cardview);
