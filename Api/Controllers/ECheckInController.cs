@@ -42,13 +42,13 @@ namespace Api.Controllers
 		[Route("GetECheckInData/{reservationCode}")]
 		[HttpGet]		 
 		[RequireHttps]
-		//[Authorize(Enums.Role.Administrator)]
+		[Authorize(Enums.Role.Administrator)]
 		public async Task<IActionResult> GetECheckInData(string reservationCode)
 		{
 			try
 			{
 				byte[] eChekciInFiles = await this.ECheckInService.GetECheckInFiles(reservationCode);
-				return File(new MemoryStream(eChekciInFiles),"application/octet-stream", reservationCode);
+				return File(new MemoryStream(eChekciInFiles),"application/octet-stream", $"{reservationCode}.zip");
 			}
 			catch (Exception)
 			{
