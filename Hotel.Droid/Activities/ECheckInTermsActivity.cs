@@ -50,6 +50,10 @@ namespace Hotel.Droid.Activities
 
 		public void Init()
 		{
+			bool isECheckInComplted = ServicesProvider.ECheckInService.IsECheckinServiceCompleted();
+			if (isECheckInComplted)
+				Finish();
+
 			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
 			if (titleBarTextView != null)
 				titleBarTextView.Text = "Terms of Service";
@@ -73,7 +77,7 @@ namespace Hotel.Droid.Activities
 
 		private void InitFlow()
 		{
-			var signatureByteArray = ServicesProvider.StaticDataHolder.GetStaticObject("ECheckInSignature") as byte[];
+			byte[] signatureByteArray = ServicesProvider.StaticDataHolder.GetStaticObject("ECheckInSignature") as byte[];
 			if (signatureByteArray == null)
 			{	 
 				this.signButton.SetBackgroundResource(Resource.Drawable.button_ripple);
@@ -152,7 +156,7 @@ namespace Hotel.Droid.Activities
 
 		protected override void OnDestroy()
 		{	
-			ServicesProvider.StaticDataHolder.AddStaticObject("ECheckInSignature",null);
+			ServicesProvider.StaticDataHolder.RemoveStaticObject("ECheckInSignature");
 			base.OnDestroy();
 		}
 

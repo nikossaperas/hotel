@@ -50,6 +50,10 @@ namespace Hotel.Droid.Activities
 
 		public void Init()
 		{
+			bool isECheckInComplted = ServicesProvider.ECheckInService.IsECheckinServiceCompleted();
+			if (isECheckInComplted)
+				Finish();
+
 			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
 			if (titleBarTextView != null)
 				titleBarTextView.Text = "Identification Document";

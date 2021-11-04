@@ -189,6 +189,7 @@
     <Compile Include="Interfaces\IBreakfastHandler.cs" />
     <Compile Include="Interfaces\IBreakfastRequestBasket.cs" />
     <Compile Include="Interfaces\ICache.cs" />
+    <Compile Include="Interfaces\IECheckInService.cs" />
     <Compile Include="Interfaces\IGooglePlayInstallReferrerService.cs" />
     <Compile Include="Interfaces\IHotelAdapter.cs" />
     <Compile Include="Interfaces\IHotelShopBasket.cs" />
@@ -201,6 +202,7 @@
     <Compile Include="Listeners\WineRequestMonitorItemClickListener.cs" />
     <Compile Include="Listeners\WineRequestMonitorMenuItemClickListener.cs" />
     <Compile Include="Services\BreakfastRequestBasket.cs" />
+    <Compile Include="Services\ECheckInService.cs" />
     <Compile Include="Services\FileCache.cs" />
     <Compile Include="Services\FirebaseClient.cs" />
     <Compile Include="Fragments\AbstractFragment.cs" />

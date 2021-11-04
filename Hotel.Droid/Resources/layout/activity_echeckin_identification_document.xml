@@ -51,7 +51,7 @@
         android:src="@drawable/Identity"
         android:scaleType="fitCenter"
         android:adjustViewBounds="true"
-        android:layout_margin="6dp"
+        android:layout_margin="24dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/activity_echeckIn_identification_document_explenatory_text"

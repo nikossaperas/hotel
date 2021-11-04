@@ -91,7 +91,11 @@ namespace Hotel.Droid.Fragments
 		}
 
 		private void ECheckInButton_Click(object sender, EventArgs e)
-		{	 		 
+		{
+			bool isECheckInCompleted = ServicesProvider.ECheckInService.IsECheckinServiceCompleted();
+			if (isECheckInCompleted)
+				return;
+
 			Intent echeckInTermsActivityIntent = new Intent(Android.App.Application.Context, typeof(ECheckInTermsActivity));
 			this.Activity.StartActivity(echeckInTermsActivityIntent);
 		}
@@ -211,6 +215,18 @@ namespace Hotel.Droid.Fragments
 
 		private void InitFlow()
 		{
+			bool isECheckInCompleted = ServicesProvider.ECheckInService.IsECheckinServiceCompleted();
+			if (!isECheckInCompleted)
+			{
+				this.eCheckInButton.Text = "E-CHECKIN";
+				this.eCheckInButton.SetBackgroundResource(Resource.Drawable.button_ripple);
+			}
+			else
+			{
+				this.eCheckInButton.Text = "E-CHECKEDIN";
+				this.eCheckInButton.SetBackgroundResource(Resource.Drawable.button_green);
+			}
+
 			Task.Run(async () =>
 			{
 				string isPartner = await SecureStorage.GetAsync("isPartner");
@@ -372,7 +388,7 @@ namespace Hotel.Droid.Fragments
 							await SecureStorage.SetAsync("StripePublicToken", this.authorizationModel.StripePublicToken);
 							await SecureStorage.SetAsync("CheckinDate", this.authorizationModel.CheckinDate);
 							await SecureStorage.SetAsync("CheckoutDate", this.authorizationModel.CheckoutDate);
-							await SecureStorage.SetAsync("ReservationCode", this.reservationCode);						
+							await SecureStorage.SetAsync("ReservationCode", this.reservationCode);
 							await SecureStorage.SetAsync("RoomNumber", this.authorizationModel.RoomNumber);
 
 							await ServicesProvider.FirebaseClient.Authorize();

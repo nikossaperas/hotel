@@ -5,6 +5,7 @@ namespace Hotel.Droid.Services
     public static class ServicesProvider
     {
         public static IStaticDataHolder StaticDataHolder => DependencyFactory.Resolve<IStaticDataHolder>();
+
         public static IFirebaseClient FirebaseClient => DependencyFactory.Resolve<IFirebaseClient>();
 
         public static IAndroidServicesClient AndroidServicesClient => DependencyFactory.Resolve<IAndroidServicesClient>();
@@ -26,5 +27,7 @@ namespace Hotel.Droid.Services
         public static IGooglePlayInstallReferrerService GooglePlayInstallReferrerService => DependencyFactory.Resolve<IGooglePlayInstallReferrerService>();
 
         public static ICache Cache => DependencyFactory.Resolve<ICache>();
+
+         public static IECheckInService ECheckInService => DependencyFactory.Resolve<IECheckInService>();
     }
 }
