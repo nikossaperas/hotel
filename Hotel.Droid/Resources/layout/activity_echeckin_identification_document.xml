@@ -33,7 +33,7 @@
         android:layout_marginTop="24dp"
         android:layout_marginLeft="6dp"
         android:layout_marginRight="6dp"
-        android:text="Capture an identification document, namely a national identification card, a passport or a driving licence. The photo captured will be sent to hotel administrators via email. It will not be used in any other way and will not be stored."
+        android:text="Capture an identification document, namely a national identification card, a passport or a driving licence. The photo captured will not be used in any other way other than veryfing your reservation."
         android:textAlignment="center"
         android:gravity="center_horizontal"
         android:textColor="@color/colorPrimaryDark"

@@ -12,6 +12,7 @@ using Android.Graphics;
 using System.Threading.Tasks;
 using Xamarin.Essentials;
 using Android.Text.Method;
+using Hotel.Droid.Helpers;
 
 namespace Hotel.Droid.Activities
 {
@@ -22,6 +23,7 @@ namespace Hotel.Droid.Activities
 		private Button signButton;
 		private AppCompatImageView signratureImageview;
 		private TextView termsTextView;
+		
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -42,7 +44,7 @@ namespace Hotel.Droid.Activities
 
 			if (titleBarView == null || titleBarTextView == null)
 				return;
-						
+			
 			this.SupportActionBar.CustomView = titleBarView;
 		}
 
@@ -62,6 +64,7 @@ namespace Hotel.Droid.Activities
 				this.ParentView ==null || this.signratureImageview == null || this.termsTextView == null)
 				return;
 
+			this.termsTextView.TextFormatted = DroidUtils.FromHtml(GetString(Resource.String.HotelTermsOfSerice));
 			this.termsTextView.MovementMethod = new ScrollingMovementMethod();
 
 			BindSubscriptions();
