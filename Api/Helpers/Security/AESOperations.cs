@@ -1,6 +1,5 @@
 ﻿using System.IO;
 using System.Security.Cryptography;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace Api.Helpers.Security
@@ -8,13 +7,17 @@ namespace Api.Helpers.Security
 	public class AESOperations
 	{
 		//https://docs.microsoft.com/en-us/dotnet/standard/security/encrypting-data?redirectedfrom=MSDN
-		public static void EncyptedTextAndStoreToFile(string pass, string imagePath, string text)
+		public static byte[] EncyptedTextAndStoreToFile(string imagePath, string text)
 		{
+			byte[] encryptionKey = null;
+
 			using (FileStream fileStream = new FileStream(imagePath, FileMode.OpenOrCreate))
 			{
 				using (Aes aes = Aes.Create())
 				{
-					byte[] key = Encoding.UTF8.GetBytes(pass);
+					byte[] key = aes.Key;
+
+					encryptionKey = key;
 
 					aes.Key = key;
 
@@ -31,9 +34,11 @@ namespace Api.Helpers.Security
 					}
 				}
 			}
+
+			return encryptionKey;
 		}
 
-		public static async Task<string> DecryptTextFromFile(string pass, string imagePath)
+		public static async Task<string> DecryptTextFromFile(byte[] encryptionKey, string imagePath)
 		{
 			string decryptedText = null;
 
@@ -53,7 +58,7 @@ namespace Api.Helpers.Security
 						numBytesToRead -= n;
 					}
 
-					byte[] key = Encoding.UTF8.GetBytes(pass);
+					byte[] key = encryptionKey;
 
 					using (CryptoStream cryptoStream = new CryptoStream(fileStream, aes.CreateDecryptor(key, iv), CryptoStreamMode.Read))
 					{

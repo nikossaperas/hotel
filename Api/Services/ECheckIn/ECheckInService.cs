@@ -8,7 +8,6 @@ using Microsoft.Extensions.Options;
 using System;
 using System.IO;
 using System.Threading.Tasks;
-using System.IO.Compression;
 using System.Collections.Generic;
 using ICSharpCode.SharpZipLib.Zip;
 
@@ -19,12 +18,14 @@ namespace Api.Services.ECheckIn
 		private ILogger<ECheckInService> Logger { get; set; }
 		private ApiConfiguration ApiConfiguration { get; set; }
 		private IWebHostEnvironment WebHostEnvironment { get; set; }
+		private IReservationService ReservationService { get; set; }
 
-		public ECheckInService(ILogger<ECheckInService> logger, IOptionsSnapshot<ApiConfiguration> apiConfiguration, IWebHostEnvironment webHostEnvironment)
+		public ECheckInService(ILogger<ECheckInService> logger, IReservationService reservationService, IOptionsSnapshot<ApiConfiguration> apiConfiguration, IWebHostEnvironment webHostEnvironment)
 		{
 			this.Logger = logger;
 			this.ApiConfiguration = apiConfiguration.Value;
 			this.WebHostEnvironment = webHostEnvironment;
+			this.ReservationService = reservationService;
 		}
 
 		public void StoreECheckInData(ECheckInModel eCheckInModel)
@@ -33,25 +34,28 @@ namespace Api.Services.ECheckIn
 
 			try
 			{
-				//Terms Of Service
-				string termsOfServiceImagePath = contentRootPath + $"\\Images\\ECheckIn\\TermsOfService\\{eCheckInModel.ReservationCode}.txt";
-				if (File.Exists(termsOfServiceImagePath))
-					File.Delete(termsOfServiceImagePath);
-
-				AESOperations.EncyptedTextAndStoreToFile(this.ApiConfiguration.Settings.ApiSettings.ECheckInPassword, termsOfServiceImagePath, eCheckInModel.TermsOfServicePhotoEncodedString);
-
 				//Identification Document
 				string identificationDocumentImagePath = contentRootPath + $"\\Images\\ECheckIn\\IdentificationDocument\\{eCheckInModel.ReservationCode}.txt";
 				if (File.Exists(identificationDocumentImagePath))
 					File.Delete(identificationDocumentImagePath);
 
-				AESOperations.EncyptedTextAndStoreToFile(this.ApiConfiguration.Settings.ApiSettings.ECheckInPassword, identificationDocumentImagePath, eCheckInModel.IdentificationDocumentPhotoEncodedString);
+				byte[] identificationDocumentKey = AESOperations.EncyptedTextAndStoreToFile(identificationDocumentImagePath, eCheckInModel.IdentificationDocumentPhotoEncodedString);
+
+				//Terms Of Service
+				string termsOfServiceImagePath = contentRootPath + $"\\Images\\ECheckIn\\TermsOfService\\{eCheckInModel.ReservationCode}.txt";
+				if (File.Exists(termsOfServiceImagePath))
+					File.Delete(termsOfServiceImagePath);
+
+				byte[] termsOdServiceDocumentKey = AESOperations.EncyptedTextAndStoreToFile(termsOfServiceImagePath, eCheckInModel.TermsOfServicePhotoEncodedString);
+
+				this.ReservationService.StoreECheckInKeyForReservation(eCheckInModel.ReservationCode,identificationDocumentKey,termsOdServiceDocumentKey);
 			}
 			catch (Exception ex)
 			{
 				this.Logger.LogError(ex, ex.Message);
 			}
 		}
+
 		private async Task<byte[]> GetIdenticationDocumentFile(string reservationCode)
 		{
 			string contentRootPath = this.WebHostEnvironment.ContentRootPath;
@@ -62,7 +66,9 @@ namespace Api.Services.ECheckIn
 				if (!File.Exists(identificationDocumentImagePath))
 					return null;
 
-				var decodedString = await AESOperations.DecryptTextFromFile(this.ApiConfiguration.Settings.ApiSettings.ECheckInPassword, identificationDocumentImagePath);
+				byte[] encryptionKey = await this.ReservationService.GetIdentificationDocumentEncryptionKey(reservationCode);
+
+				var decodedString = await AESOperations.DecryptTextFromFile(encryptionKey, identificationDocumentImagePath);
 				byte[] imageBytes = Convert.FromBase64String(decodedString);
 				return imageBytes;
 			}
@@ -83,7 +89,9 @@ namespace Api.Services.ECheckIn
 				if (!File.Exists(identificationDocumentImagePath))
 					return null;
 
-				var decodedString = await AESOperations.DecryptTextFromFile(this.ApiConfiguration.Settings.ApiSettings.ECheckInPassword, identificationDocumentImagePath);
+				byte[] encryptionKey = await this.ReservationService.GetTermsOfServiceEncryptionKey(reservationCode);
+
+				var decodedString = await AESOperations.DecryptTextFromFile(encryptionKey, identificationDocumentImagePath);
 				byte[] imageBytes = Convert.FromBase64String(decodedString);
 				return imageBytes;
 			}

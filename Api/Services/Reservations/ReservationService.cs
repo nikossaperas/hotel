@@ -185,6 +185,27 @@ namespace Api.Services.Reservations
 			}
 		}
 
+		public async Task StoreECheckInKeyForReservation(string reservationCode, byte[] eCheckInIdentificationDocumentKey,byte[] eCheckInTermsOfServiceDocumentKey)
+		{
+			try
+			{
+				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				{
+					await connection.ExecuteAsync("Insert Into ClientsECheckInKeys (ReservationCode, ECheckInIdentificationDocumentKey, ECheckInTermsOfServiceDocumentKey) values (@ReservationCode,@ECheckInIdentificationDocumentKey,@ECheckInTermsOfServiceDocumentKey)",
+					new
+					{
+							@ReservationCode = reservationCode,
+							@ECheckInIdentificationDocumentKey = eCheckInIdentificationDocumentKey,
+							@ECheckInTermsOfServiceDocumentKey = eCheckInTermsOfServiceDocumentKey
+					});
+				}
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+			}
+		}
+
 		public async Task<Reservation> GetReservation(string reservationCode)
 		{
 			Reservation reservation = null;
@@ -269,7 +290,7 @@ namespace Api.Services.Reservations
 				FirebaseUserPassword = this.ApiConfiguration.Settings.FirebaseSettings.AuthPassword,
 				StripePublicToken = this.ApiConfiguration.Settings.StripeSettings.StripePublicToken,
 				CheckinDate = reservation.CheckInDate.ToString(Utils.DateFormatString),
-				CheckoutDate = reservation.CheckOutDate.ToString(Utils.DateFormatString),				
+				CheckoutDate = reservation.CheckOutDate.ToString(Utils.DateFormatString),
 				RoomNumber = reservation.RoomNumber
 			};
 
@@ -330,6 +351,42 @@ namespace Api.Services.Reservations
 			}
 
 			return clientInstallations;
+		}
+
+		public async Task<byte[]> GetIdentificationDocumentEncryptionKey(string reservationCode)
+		{
+			byte[] identificationDocumentEncryptionKey;
+
+			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			{
+				await connection.OpenAsync();
+
+				string sqlStatement =
+					@"Select ECheckInIdentificationDocumentKey from ClientsECheckInKeys
+					WHERE ReservationCode = @ReservationCode;";
+
+				identificationDocumentEncryptionKey = await connection.QueryFirstOrDefaultAsync<byte[]>(sqlStatement, param: new { @ReservationCode = reservationCode });
+			}
+
+			return identificationDocumentEncryptionKey;
+		}
+
+		public async Task<byte[]> GetTermsOfServiceEncryptionKey(string reservationCode)
+		{
+			byte[] termsOfServiceEncryptionKey;
+
+			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			{
+				await connection.OpenAsync();
+
+				string sqlStatement =
+					@"Select ECheckInTermsOfServiceDocumentKey from ClientsECheckInKeys
+					WHERE ReservationCode = @ReservationCode;";
+
+				termsOfServiceEncryptionKey = await connection.QueryFirstOrDefaultAsync<byte[]>(sqlStatement, param: new { @ReservationCode = reservationCode });
+			}
+
+			return termsOfServiceEncryptionKey;
 		}
 	}
 }

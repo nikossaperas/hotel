@@ -10,10 +10,13 @@ namespace Api.Interfaces
 		Task<CreateReservationResponse> GetReservationCode(CreateReservationRequest reservationRequest);
 		Task<Authorization> VerifyReservationCode(string reservationCode, string installationId);
 		Task<Reservation> GetReservation(string reservationCode);
-		Task<IEnumerable<Reservation>>GetReservationsForCheckInDate(DateTime checkInDate);		
+		Task<IEnumerable<Reservation>> GetReservationsForCheckInDate(DateTime checkInDate);
 		Task<IEnumerable<Reservation>> GetReservationsForCheckOutDate(DateTime checkOutDate);
 		Task<Dictionary<string, bool>> CreateReservations(List<Reservation> reservations);
 		Task<IEnumerable<ClientInstallation>> GetInstallationsForReservationCode(string reservationCode);
+		Task StoreECheckInKeyForReservation(string reservationCode, byte[] eCheckInIdentificationDocumentKey, byte[] eCheckInTermsOfServiceDocumentKey);
+		Task<byte[]> GetIdentificationDocumentEncryptionKey(string reservationCode);
+		Task<byte[]> GetTermsOfServiceEncryptionKey(string reservationCode);
 		Task CreatePMSReservations();
 	}
 }
