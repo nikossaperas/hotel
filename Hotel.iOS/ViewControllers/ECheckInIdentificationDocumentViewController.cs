@@ -32,7 +32,7 @@ namespace Hotel.iOS
         {
             base.ViewWillAppear(animated);
 
-            this.Title = "E-Cehck In";
+            this.Title = "Identification Document";
             this.NavigationController.NavigationBar.Hidden = false;
 
             BindSubscriptions();
@@ -57,7 +57,7 @@ namespace Hotel.iOS
             if(identificationDocumentByteArray == null)
             {
                 this.CaptureButton.BackgroundColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(27f, 49f, 71f));
-                this.CaptureButton.SetTitle("Capture", UIControlState.Normal);
+                this.CaptureButton.SetTitle("CAPTURE", UIControlState.Normal);
                 this.CaptureButton.Enabled = true;
 
                 this.CaptureOKButton.BackgroundColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(190f, 204f, 219f));
@@ -68,7 +68,7 @@ namespace Hotel.iOS
             else
             {
                 this.CaptureButton.BackgroundColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(0f, 128f, 0f));
-                this.CaptureButton.SetTitle("Captured", UIControlState.Normal);
+                this.CaptureButton.SetTitle("CAPTURED", UIControlState.Normal);
                 this.CaptureButton.Enabled = false;
 
                 UIImage image;
@@ -133,7 +133,7 @@ namespace Hotel.iOS
                         MainThread.BeginInvokeOnMainThread(()=> {
                             
                             this.CaptureButton.BackgroundColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(0f, 128f, 0f));
-                            this.CaptureButton.SetTitle("Captured", UIControlState.Normal);
+                            this.CaptureButton.SetTitle("CAPTURED", UIControlState.Normal);
                             this.CaptureButton.Enabled = false;
 
                             this.CaptureOKButton.BackgroundColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(27f, 49f, 71f));
@@ -177,6 +177,8 @@ namespace Hotel.iOS
             this.CaptureButton.TouchUpInside -= CaptureButton_TouchUpInside;
             this.CaptureOKButton.TouchUpInside -= CaptureOKButton_TouchUpInside;
             this.IdentityImageView.Image = null;
+
+            base.DisposeSubscriptions();
         }
 
         public override void Activated()
