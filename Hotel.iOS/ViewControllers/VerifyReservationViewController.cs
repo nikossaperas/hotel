@@ -90,6 +90,8 @@ namespace Hotel.iOS
 
                 bool validReservationWithinDates = validReservation && isCurrentDateBeforeCheckOutDate;
 
+                bool isECheckInCompleted = ServicesProvider.ECheckInService.IsECheckinServiceCompleted();
+                
                 MainThread.BeginInvokeOnMainThread(() =>
                 {
                     AccountUILabel.Text = validReservationWithinDates?
@@ -101,6 +103,16 @@ namespace Hotel.iOS
                     LogOutUIButton.Hidden = !validReservationWithinDates;
                     ECheckInButton.Hidden = !validReservationWithinDates;
 
+                    if (!isECheckInCompleted)
+                    {
+                        ECheckInButton.SetTitle("E-CHECKIN", UIControlState.Normal);
+                        this.ECheckInButton.BackgroundColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB((float)27.0, (float)49.0, (float)71.0));
+                    }
+                    else
+                    {
+                        ECheckInButton.SetTitle("E-CHECKEDIN", UIControlState.Normal);
+                        this.ECheckInButton.BackgroundColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB((float)0.0, (float)128.0, (float)0.0));
+                    }
                 });
             });
         }

@@ -532,6 +532,8 @@
     <Compile Include="ViewControllers\ECheckInSubmitViewController.designer.cs">
       <DependentUpon>ECheckInSubmitViewController.cs</DependentUpon>
     </Compile>
+    <Compile Include="Interfaces\IECheckInService.cs" />
+    <Compile Include="Services\ECheckInService.cs" />
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">

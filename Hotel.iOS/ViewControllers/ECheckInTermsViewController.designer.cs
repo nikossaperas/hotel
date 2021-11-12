@@ -20,6 +20,9 @@ namespace Hotel.iOS
 
 		[Outlet]
 		UIKit.UIButton SignButton { get; set; }
+
+		[Outlet]
+		UIKit.UITextView TermsTextView { get; set; }
 		
 		void ReleaseDesignerOutlets ()
 		{
@@ -28,14 +31,19 @@ namespace Hotel.iOS
 				GoToStepTwoButton = null;
 			}
 
+			if (SignatureImageView != null) {
+				SignatureImageView.Dispose ();
+				SignatureImageView = null;
+			}
+
 			if (SignButton != null) {
 				SignButton.Dispose ();
 				SignButton = null;
 			}
 
-			if (SignatureImageView != null) {
-				SignatureImageView.Dispose ();
-				SignatureImageView = null;
+			if (TermsTextView != null) {
+				TermsTextView.Dispose ();
+				TermsTextView = null;
 			}
 		}
 	}

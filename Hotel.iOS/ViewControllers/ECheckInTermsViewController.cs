@@ -21,14 +21,14 @@ namespace Hotel.iOS
 
 		private void Initialize()
         {
-
-        }
+			this.TermsTextView.AttributedText = UIHelpers.GetHTMLAttributedTextWithSystemFont(iOSConstants.TermsOfServiceHTML);
+		}
 
 		public override void ViewWillAppear(bool animated)
 		{
 			base.ViewWillAppear(animated);
 
-			this.Title = "E-Cehck In";
+			this.Title = "Terms of Service";
 			this.NavigationController.NavigationBar.Hidden = false;
 
 			BindSubscriptions();
@@ -53,7 +53,7 @@ namespace Hotel.iOS
 			if (signatureByteArray == null)
             {
 				this.SignButton.BackgroundColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(27f, 49f, 71f));
-				this.SignButton.SetTitle("Sign", UIControlState.Normal);
+				this.SignButton.SetTitle("SIGN", UIControlState.Normal);
 				this.SignButton.Enabled = true;
 
 				this.GoToStepTwoButton.BackgroundColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(190f, 204f, 219f));
@@ -64,7 +64,7 @@ namespace Hotel.iOS
             else
             {
 				this.SignButton.BackgroundColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(0f, 128f, 0f));
-				this.SignButton.SetTitle("Signed", UIControlState.Normal);
+				this.SignButton.SetTitle("SIGNED", UIControlState.Normal);
 				this.SignButton.Enabled = false;
 
 				
@@ -105,8 +105,7 @@ namespace Hotel.iOS
 		}
 
         private void SignButton_TouchUpInside(object sender, EventArgs e)
-        {
-            //GoTO
+        {           
 			//Goto ECheckInIdentificationDocumentViewController            
 			var currentNavigationController = UIHelpers.GetCurrentNavigationController();
 			if (currentNavigationController.Title == iOSEnums.NavigationControllers.AccountUINavigationController.ToString())
