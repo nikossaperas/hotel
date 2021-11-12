@@ -2,7 +2,6 @@
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="19455" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES" initialViewController="228">
     <device id="retina6_0" orientation="portrait" appearance="light"/>
     <dependencies>
-        <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19454"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="collection view cell content view" minToolsVersion="11.0"/>
@@ -2419,7 +2418,7 @@
                                         <constraints>
                                             <constraint firstAttribute="height" constant="44" id="hz5-l8-cI2"/>
                                         </constraints>
-                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                         <state key="normal" title="SIGN">
                                             <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -2436,6 +2435,7 @@
                                         <constraints>
                                             <constraint firstAttribute="height" constant="44" id="ErB-sf-zEF"/>
                                         </constraints>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                         <state key="normal" title="GO TO STEP 2">
                                             <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -2491,9 +2491,13 @@
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cCX-iZ-4sg" userLabel="Dummy View">
+                                <rect key="frame" x="0.0" y="44" width="390" height="700"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fYF-0h-VCn" userLabel="SignaturePadView" customClass="SignaturePadView">
-                                <rect key="frame" x="22" y="66" width="346" height="656"/>
-                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <rect key="frame" x="22" y="219" width="346" height="350"/>
+                                <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="calibratedRGB"/>
                                 <constraints>
                                     <constraint firstAttribute="height" relation="greaterThanOrEqual" id="8xZ-9h-IXU"/>
                                 </constraints>
@@ -2504,22 +2508,32 @@
                                 <constraints>
                                     <constraint firstAttribute="height" constant="44" id="Lw8-MV-gyc"/>
                                 </constraints>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
                                 <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                 <state key="normal" title="OK">
                                     <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 </state>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                        <integer key="value" value="4"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
                             </button>
                         </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
                             <constraint firstItem="k5J-OU-gjj" firstAttribute="bottom" secondItem="Kke-nc-eiC" secondAttribute="top" constant="-22" id="58A-zJ-ECY"/>
-                            <constraint firstItem="fYF-0h-VCn" firstAttribute="top" secondItem="DPr-QA-R2W" secondAttribute="bottom" constant="22" id="6Bk-47-HFf"/>
+                            <constraint firstItem="fYF-0h-VCn" firstAttribute="height" secondItem="cCX-iZ-4sg" secondAttribute="height" multiplier="0.5" id="Jsg-D4-hv9"/>
                             <constraint firstItem="fYF-0h-VCn" firstAttribute="leading" secondItem="BQ3-V9-nwZ" secondAttribute="leading" constant="22" id="Pa2-jI-xDw"/>
-                            <constraint firstItem="fYF-0h-VCn" firstAttribute="bottom" secondItem="k5J-OU-gjj" secondAttribute="top" constant="-22" id="UIO-Vk-Ni8"/>
+                            <constraint firstItem="fYF-0h-VCn" firstAttribute="centerY" secondItem="cCX-iZ-4sg" secondAttribute="centerY" id="RaK-wX-czo"/>
+                            <constraint firstItem="cCX-iZ-4sg" firstAttribute="top" secondItem="DPr-QA-R2W" secondAttribute="bottom" id="UMt-mc-amq"/>
                             <constraint firstItem="fYF-0h-VCn" firstAttribute="centerX" secondItem="BQ3-V9-nwZ" secondAttribute="centerX" id="aIa-nz-RTZ"/>
                             <constraint firstItem="k5J-OU-gjj" firstAttribute="trailing" secondItem="BQ3-V9-nwZ" secondAttribute="trailing" constant="-22" id="kBk-im-rH1"/>
+                            <constraint firstItem="cCX-iZ-4sg" firstAttribute="bottom" secondItem="k5J-OU-gjj" secondAttribute="top" id="mrG-V7-Pho"/>
                             <constraint firstAttribute="trailing" secondItem="fYF-0h-VCn" secondAttribute="trailing" constant="22" id="ojk-AA-9ig"/>
                             <constraint firstItem="k5J-OU-gjj" firstAttribute="leading" secondItem="BQ3-V9-nwZ" secondAttribute="leading" constant="22" id="onG-jh-2JB"/>
+                            <constraint firstItem="cCX-iZ-4sg" firstAttribute="width" secondItem="BQ3-V9-nwZ" secondAttribute="width" id="tHi-vu-XPa"/>
+                            <constraint firstItem="cCX-iZ-4sg" firstAttribute="centerX" secondItem="BQ3-V9-nwZ" secondAttribute="centerX" id="wja-HT-nwf"/>
                         </constraints>
                     </view>
                     <connections>

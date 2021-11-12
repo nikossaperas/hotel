@@ -18,10 +18,11 @@ namespace Hotel.iOS.CustomViews.SignaturePad
 		private const float DefaultFontSize = 15.0f;
 
 		private const string DefaultClearLabelText = "clear";
-		private const string DefaultPromptText = "▶";
+		private const string DefaultPromptText = "";
 		private const string DefaultCaptionText = "sign above the line";
 
- 
+
+		private static readonly NativeColor SignaturePadRedColor = NativeColor.Red;
 		private static readonly NativeColor SignaturePadDarkColor = NativeColor.Black;
 		private static readonly NativeColor SignaturePadLightColor = NativeColor.White;
  

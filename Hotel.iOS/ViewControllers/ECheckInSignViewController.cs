@@ -32,15 +32,25 @@ namespace Hotel.iOS
 			this.ECheckInSignaturePadView.ClearLabelTextColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(27f, 49f, 71f));
 			this.ECheckInSignaturePadView.BackgroundImageContentMode = UIViewContentMode.ScaleToFill;
 
-			this.ECheckInSignaturePadView.Layer.BorderColor = UIColor.FromRGBA(184, 134, 11, 255).CGColor;
-			this.ECheckInSignaturePadView.Layer.BorderWidth = 1f;
-
-			//TODO: Remove these Listeners on Dispose!
-			this.ECheckInSignaturePadView.StrokeCompleted += (sender, e) => UpdateControls();
-			this.ECheckInSignaturePadView.Cleared += (sender, e) => UpdateControls();
+			this.ECheckInSignaturePadView.Layer.BorderColor = UIHelpers.GetPrimaryDarkColor();
+			this.ECheckInSignaturePadView.Layer.CornerRadius = 4;
+			this.ECheckInSignaturePadView.Layer.BorderWidth = 2f;
+			 
+            this.ECheckInSignaturePadView.StrokeCompleted += ECheckInSignaturePadView_StrokeCompleted;
+            this.ECheckInSignaturePadView.Cleared += ECheckInSignaturePadView_Cleared;			 
 		}
 
-		private void UpdateControls()
+        private void ECheckInSignaturePadView_Cleared(object sender, EventArgs e)
+        {
+			UpdateControls();
+		}
+
+        private void ECheckInSignaturePadView_StrokeCompleted(object sender, EventArgs e)
+        {
+			UpdateControls();
+		}
+
+        private void UpdateControls()
 		{
 			this.SignatureOKButton.Enabled = !this.ECheckInSignaturePadView.IsBlank;
 		}
@@ -49,7 +59,7 @@ namespace Hotel.iOS
 		{
 			base.ViewWillAppear(animated);
 
-			this.Title = "Sign Terms of Service";
+			this.Title = "Terms of Service";
 			this.NavigationController.NavigationBar.Hidden = false;
 
 			BindSubscriptions();
@@ -107,6 +117,7 @@ namespace Hotel.iOS
 		public override void DisposeSubscriptions()
 		{
 			this.SignatureOKButton.TouchUpInside -= SignatureOKButton_TouchUpInside;
+			this.ECheckInSignaturePadView.StrokeCompleted -= ECheckInSignaturePadView_StrokeCompleted;
 		}
 
 		public override void Activated()

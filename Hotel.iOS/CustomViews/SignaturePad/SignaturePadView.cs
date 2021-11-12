@@ -65,7 +65,7 @@ namespace Hotel.iOS.CustomViews.SignaturePad
 					TextAlignment = UITextAlignment.Center,
 					Font = UIFont.SystemFontOfSize(DefaultFontSize),
 					Text = DefaultCaptionText,
-					TextColor = SignaturePadDarkColor,
+					TextColor = SignaturePadRedColor,
 				};
 				AddSubview(Caption);
 			}
@@ -99,7 +99,7 @@ namespace Hotel.iOS.CustomViews.SignaturePad
 				ClearLabel.BackgroundColor = UIColor.Clear;
 				ClearLabel.Font = UIFont.BoldSystemFontOfSize(DefaultFontSize);
 				ClearLabel.SetTitle(DefaultClearLabelText, UIControlState.Normal);
-				ClearLabel.SetTitleColor(SignaturePadDarkColor, UIControlState.Normal);
+				ClearLabel.SetTitleColor(SignaturePadRedColor, UIControlState.Normal);
 				AddSubview(ClearLabel);
 
 				// attach the "clear" command
