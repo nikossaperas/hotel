@@ -35,6 +35,10 @@ namespace Hotel.iOS
             this.Title = "Identification Document";
             this.NavigationController.NavigationBar.Hidden = false;
 
+            bool isECheckInComplted = ServicesProvider.ECheckInService.IsECheckinServiceCompleted();
+            if (isECheckInComplted)
+                (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
+
             BindSubscriptions();
             InitFlow();
         }
@@ -45,7 +49,7 @@ namespace Hotel.iOS
             DisposeSubscriptions();
 
             if (this.IsMovingFromParentViewController)
-            {                
+            {
                 ServicesProvider.StaticDataHolder.RemoveStaticObject("ECheckInIdentificationDocument");
                 this.View.DisposeEx();
             }
@@ -54,7 +58,7 @@ namespace Hotel.iOS
         private void InitFlow()
         {
             var identificationDocumentByteArray = ServicesProvider.StaticDataHolder.GetStaticObject("ECheckInIdentificationDocument") as byte[];
-            if(identificationDocumentByteArray == null)
+            if (identificationDocumentByteArray == null)
             {
                 this.CaptureButton.BackgroundColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(27f, 49f, 71f));
                 this.CaptureButton.SetTitle("CAPTURE", UIControlState.Normal);
@@ -86,10 +90,8 @@ namespace Hotel.iOS
 
         public override void BindSubscriptions()
         {
-            if (ServicesProvider.StaticDataHolder.GetStaticObject("ECheckInIdentificationDocument") == null)
-                this.CaptureButton.TouchUpInside += CaptureButton_TouchUpInside;
-            else
-                this.CaptureOKButton.TouchUpInside += CaptureOKButton_TouchUpInside;
+            this.CaptureButton.TouchUpInside += CaptureButton_TouchUpInside;
+            this.CaptureOKButton.TouchUpInside += CaptureOKButton_TouchUpInside;
 
             base.BindSubscriptions();
         }
@@ -121,7 +123,7 @@ namespace Hotel.iOS
                             await stream.CopyToAsync(ms);
                             identificationDocumentByteArray = ms.ToArray();
                         }
-                         
+
                         ServicesProvider.StaticDataHolder.AddStaticObject("ECheckInIdentificationDocument", identificationDocumentByteArray);
 
                         UIImage image;
@@ -130,8 +132,9 @@ namespace Hotel.iOS
                             image = UIImage.LoadFromData(data);
                         }
 
-                        MainThread.BeginInvokeOnMainThread(()=> {
-                            
+                        MainThread.BeginInvokeOnMainThread(() =>
+                        {
+
                             this.CaptureButton.BackgroundColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(0f, 128f, 0f));
                             this.CaptureButton.SetTitle("CAPTURED", UIControlState.Normal);
                             this.CaptureButton.Enabled = false;
@@ -145,7 +148,7 @@ namespace Hotel.iOS
                     });
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 Crashes.TrackError(ex);
             }

@@ -3,13 +3,16 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Foundation;
+using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
 using Hotel.iOS.Helpers;
+using Hotel.iOS.Interfaces;
 using Hotel.iOS.Services;
 using Microsoft.AppCenter.Analytics;
 using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
+using TTGSnackBar;
 using UIKit;
 using Xamarin.Essentials;
 
@@ -17,6 +20,8 @@ namespace Hotel.iOS
 {
     public partial class ECheckInSubmitViewController : AbstractViewController
     {
+        private CustomAlertViewController ECheckInDialog { get; set; }
+
         public ECheckInSubmitViewController(IntPtr handle) : base(handle)
         {
 
@@ -40,22 +45,34 @@ namespace Hotel.iOS
             this.Title = "E-Checkin";
             this.NavigationController.NavigationBar.Hidden = false;
 
+            bool isECheckInComplted = ServicesProvider.ECheckInService.IsECheckinServiceCompleted();
+            if (isECheckInComplted)
+                (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
+
             BindSubscriptions();
             InitFlow();
         }
 
+        public override void ViewDidAppear(bool animated)
+        {
+            //Scroll terms to top
+            this.TermsTextView.ScrollRangeToVisible(new NSRange(0, 0));
+            base.ViewDidAppear(animated);
+        }
+
         private void InitFlow()
         {
-
             byte[] signatureByteArray = ServicesProvider.StaticDataHolder.GetStaticObject("ECheckInSignature") as byte[];
             byte[] identificationDocumentByteArray = ServicesProvider.StaticDataHolder.GetStaticObject("ECheckInIdentificationDocument") as byte[];
 
             if (signatureByteArray == null || identificationDocumentByteArray == null)
                 (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
 
+            this.SendActivityIndicator.Hidden = true;
+            this.SendActivityIndicator.StopAnimating();
+
             Task.Run(() =>
             {
-
                 UIImage signatureImage;
                 using (var data = NSData.FromArray(signatureByteArray))
                 {
@@ -80,19 +97,27 @@ namespace Hotel.iOS
         public override void BindSubscriptions()
         {
             this.SendButton.TouchUpInside += SendButton_TouchUpInside;
+
+            this.ECheckInDialog?.DismissViewController(false, null);
+            this.ECheckInDialog = null;
+
             base.BindSubscriptions();
         }
+
         private void ExpirationHandler()
         {
             Analytics.TrackEvent("Sending ECheckIn Documents on background expired");
         }
+
         private void SendButton_TouchUpInside(object sender, EventArgs e)
         {
             try
             {
-                _ = Task.Run(async () =>
-                {
+                this.SendActivityIndicator.Hidden = false;
+                this.SendActivityIndicator.StartAnimating();
 
+                Task.Run(async () =>
+                {
                     var iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("SendECheckInDocuments", ExpirationHandler);
 
                     string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
@@ -118,14 +143,33 @@ namespace Hotel.iOS
                     if (success)
                         ServicesProvider.ECheckInService.CompleteECheckIn();
 
-                    //TODO: Move on from here
-
                     UIApplication.SharedApplication.EndBackgroundTask(iOSTaskId);
 
+                    MainThread.BeginInvokeOnMainThread(()=> {
 
+                        if (UIHelpers.IsViewControllerVisible(this))
+                        {
+                            this.SendActivityIndicator.Hidden = true;
+                            this.SendActivityIndicator.StopAnimating();
+
+                            if (ServicesProvider.ECheckInService.IsECheckinServiceCompleted())
+                            {
+                                this.ECheckInDialog?.DismissViewController(false, null);
+                                this.ECheckInDialog = CustomAlertViewController.Create();
+                                this.ECheckInDialog.Show("Your documents have beed submited!", "OK", null, null, new MessageDialogListener(this, operationFailed: false));
+                            }
+                            else
+                            {
+                                TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
+                                {
+                                    Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds),
+                                    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                                };
+                                messageSnackBar.Show();
+                            }
+                        }
+                    });                   
                 });
-
-
             }
             catch (Exception ex)
             {
@@ -157,6 +201,29 @@ namespace Hotel.iOS
         {
             //Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(ECheckInSubmitViewController));
             base.Dispose(disposing);
+        }
+
+        public void HandleMessageDialogSelection(bool operationFailed)
+        {
+            (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
+        }
+
+        private class MessageDialogListener : IOnClickListener
+        {
+            private readonly WeakReference<ECheckInSubmitViewController> WeakECheckInSubmitViewController;
+            private bool OperationFailed { get; }
+
+            public MessageDialogListener(ECheckInSubmitViewController eCheckInSubmitViewController, bool operationFailed)
+            {
+                this.WeakECheckInSubmitViewController = new WeakReference<ECheckInSubmitViewController>(eCheckInSubmitViewController);
+                this.OperationFailed = operationFailed;
+            }
+
+            public void OnClick(object input)
+            {
+                this.WeakECheckInSubmitViewController.TryGetTarget(out ECheckInSubmitViewController eCheckInSubmitViewController);
+                eCheckInSubmitViewController?.HandleMessageDialogSelection(this.OperationFailed);
+            }
         }
     }
 }
