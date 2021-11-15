@@ -9,6 +9,8 @@ using System.IO;
 using Hotel.Droid.Services;
 using Microsoft.AppCenter.Crashes;
 using AndroidX.CardView.Widget;
+using AndroidX.Core.Content;
+using Android.Graphics;
 
 namespace Hotel.Droid.Activities
 {
@@ -56,7 +58,7 @@ namespace Hotel.Droid.Activities
 				return;
 
 			this.ECheckInSignaturePadView.SignatureLineColor = Android.Graphics.Color.Black;
-			this.ECheckInSignaturePadView.CaptionTextColor = Android.Graphics.Color.Red;
+			this.ECheckInSignaturePadView.CaptionTextColor = new Color(ContextCompat.GetColor(this, Resource.Color.colorPrimaryDark));
 
 			this.SignatureCardView?.SetBackgroundResource(Resource.Drawable.card_view_border);
 

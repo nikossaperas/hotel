@@ -16,7 +16,7 @@
         android:layout_centerHorizontal="true"
         android:layout_alignParentBottom="true"
         android:includeFontPadding="true"
-        android:textColor="@color/signature_pad_dark_color"
+        android:textColor="@color/colorPrimaryDark"
         android:textSize="@dimen/signature_pad_font_size"
         android:layout_marginBottom="@dimen/signature_pad_narrow_spacing" />
     <View
@@ -43,7 +43,7 @@
         android:layout_height="wrap_content"
         android:id="@+id/clear_label"
         android:includeFontPadding="true"
-        android:textColor="@color/signature_pad_dark_color"
+        android:textColor="@color/colorPrimaryDark"
         android:textSize="@dimen/signature_pad_font_size"
         android:textStyle="bold"
         android:layout_alignParentTop="true"
