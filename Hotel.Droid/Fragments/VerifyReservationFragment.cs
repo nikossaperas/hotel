@@ -75,18 +75,7 @@ namespace Hotel.Droid.Fragments
 						   UIHelper.GetDarkTransparentColor(),  UIHelper.GetDarkTransparentColor()
 			});
 
-			submitButton.Click -= SubmitButton_Click;
-			logOutButton.Click -= LogOutButton_Click;
-			qrCodeButton.Click -= QrCodeButton_Click;
-			administrationButton.Click -= AdministrationButton_Click;
-			eCheckInButton.Click -= ECheckInButton_Click;
-
-			submitButton.Click += SubmitButton_Click;
-			logOutButton.Click += LogOutButton_Click;
-			qrCodeButton.Click += QrCodeButton_Click;
-			administrationButton.Click += AdministrationButton_Click;
-			eCheckInButton.Click += ECheckInButton_Click;
-
+			BindSubscriptions();
 			InitFlow();
 		}
 
@@ -331,6 +320,21 @@ namespace Hotel.Droid.Fragments
 		private bool IsFormValid()
 		{
 			return !string.IsNullOrEmpty(reservationCodeEditText.Text);
+		}
+
+		private void BindSubscriptions()
+		{
+			submitButton.Click -= SubmitButton_Click;
+			logOutButton.Click -= LogOutButton_Click;
+			qrCodeButton.Click -= QrCodeButton_Click;
+			administrationButton.Click -= AdministrationButton_Click;
+			eCheckInButton.Click -= ECheckInButton_Click;
+
+			submitButton.Click += SubmitButton_Click;
+			logOutButton.Click += LogOutButton_Click;
+			qrCodeButton.Click += QrCodeButton_Click;
+			administrationButton.Click += AdministrationButton_Click;
+			eCheckInButton.Click += ECheckInButton_Click;
 		}
 
 		public void DisposeSubscriptions()

@@ -112,10 +112,14 @@ namespace Hotel.Droid.Fragments
 
 			this.WineRequestsItemsRecycler.SetAdapter(new WineRequestsMonitorItemsAdapter(new List<WineRequest>(), new WineRequestMonitorItemClickListener(this.WineRequestsItemsRecycler, this), this.isInDetailsMode));
 
+			BindSubscriptions();
+		}
+
+		private void BindSubscriptions()
+		{
 			//Connect to Firebase and get the models!
 			if (firebaseWineRequestsChildEventListener != null)
 				firebaseWineRequestsQuery?.RemoveEventListener(firebaseWineRequestsChildEventListener);
-
 
 			if (firebaseCountWineRequestsEventListener != null)
 				firebaseWineRequestsQuery?.RemoveEventListener(firebaseCountWineRequestsEventListener);
@@ -198,7 +202,7 @@ namespace Hotel.Droid.Fragments
 							{
 								mealRequestsMonitorAdapter.RemoveModelItem(oldItemIndex);
 								mealRequestsMonitorAdapter.NotifyItemRemoved(oldItemIndex);
-							}							
+							}
 						}
 					}
 				}
@@ -327,7 +331,7 @@ namespace Hotel.Droid.Fragments
 				//Accept Clicked
 				newStatus = Enums.WineRequestStatus.Accepted;
 			}
-			
+
 			if (newStatus != null)
 			{
 				UpdateWineRequestStatusTask updateStatusTask = new UpdateWineRequestStatusTask(this, key, (Enums.WineRequestStatus)newStatus);

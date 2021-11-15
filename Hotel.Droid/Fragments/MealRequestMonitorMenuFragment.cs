@@ -77,24 +77,19 @@ namespace Hotel.Droid.Fragments
 
 			//Show the loader
 			this.progressBar.Visibility = ViewStates.Visible;
-
 			this.SubmitProgressBar.Visibility = ViewStates.Gone;
 
 			//Hide the textView
 			this.txtMessage.Visibility = ViewStates.Gone;
 
-
-			this.submitButton.Click -= SubmitButton_Click;
-			this.submitButton.Click += SubmitButton_Click;
-			
-			this.cancelButton.Click -= CancelButton_Click;			
-			this.cancelButton.Click += CancelButton_Click;
-			
-			this.addFab.Click -= AddFab_Click;
-			this.addFab.Click += AddFab_Click;
-
 			this.addFab.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor() });
-			
+
+			BindSubscriptions();
+			InitFlow();
+		}
+
+		private void InitFlow()
+		{
 			//Make an Async call to get the model from the server
 			this.getMealMenuTask = new GetMealMenuTask(this);
 			this.getMealMenuTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
@@ -107,7 +102,7 @@ namespace Hotel.Droid.Fragments
 
 		private void CancelButton_Click(object sender, EventArgs e)
 		{
-			 Cancel();
+			Cancel();
 		}
 
 		private void SubmitButton_Click(object sender, EventArgs e)
@@ -188,6 +183,18 @@ namespace Hotel.Droid.Fragments
 			MealMenuItemFlatModel modelItem = adapter.GetModel().FirstOrDefault(item => item.Id == id);
 			modelItem.IsAvailable = isAvailable;
 			adapter.NotifyItemChanged(modelItemPosition);
+		}
+
+		private void BindSubscriptions()
+		{
+			this.submitButton.Click -= SubmitButton_Click;
+			this.submitButton.Click += SubmitButton_Click;
+
+			this.cancelButton.Click -= CancelButton_Click;
+			this.cancelButton.Click += CancelButton_Click;
+
+			this.addFab.Click -= AddFab_Click;
+			this.addFab.Click += AddFab_Click;
 		}
 
 		public void DisposeSubscriptions()

@@ -78,6 +78,7 @@ namespace Hotel.Droid.Activities
 				titleBarTextView.TextFormatted = UIHelper.GetSpannableWithFontForString(this, DroidUtils.GetHouseName(this.house.Name));
 
 		}
+		
 		private void DisposeSubscriptions()
 		{
 			this.amenitiesRecyclerView?.GetAdapter()?.Dispose();

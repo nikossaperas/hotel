@@ -173,6 +173,8 @@ namespace Hotel.Droid.Activities
 			MealRequestDialog?.Dismiss();
 			MealRequestDialog = null;
 
+			//TODO:Like Breakfast Basket - Destroy the adapter so that is forcely recreated???
+
 			DisposeMealRequestSubscriptions();
 			DisposeFirebaseSubscriptions();
 		}

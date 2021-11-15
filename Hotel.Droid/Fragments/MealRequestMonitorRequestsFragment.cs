@@ -112,24 +112,7 @@ namespace Hotel.Droid.Fragments
 
 			this.mealRequestsItemsRecycler.SetAdapter(new MealRequestsMonitorItemsAdapter(new List<MealRequest>(), new MealRequestMonitorItemClickListener(this.mealRequestsItemsRecycler, this), this.isInDetailsMode));
 
-			//Connect to Firebase and get the models!
-			if (firebaseMealRequestsChildEventListener != null)
-				firebaseMealRequestsQuery?.RemoveEventListener(firebaseMealRequestsChildEventListener);
-
-
-			if (firebaseCountMealRequestsEventListener != null)
-				firebaseMealRequestsQuery?.RemoveEventListener(firebaseCountMealRequestsEventListener);
-
-			if (firebaseMealRequestsQuery == null)
-				firebaseMealRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.RoomServices.Meal)).OrderByChild("RequestTime");
-
-			firebaseMealRequestsChildEventListener = new FirebaseMealRequestChildEventListener(this);
-
-			firebaseMealRequestsQuery.AddChildEventListener(firebaseMealRequestsChildEventListener);
-
-			firebaseCountMealRequestsEventListener = new FirebaseMealRequestCountEventListener(this);
-
-			firebaseMealRequestsQuery.AddListenerForSingleValueEvent(firebaseCountMealRequestsEventListener);
+			BindSubscriptions();
 		}
 
 		public void HandleMealRequestAdded(MealRequest addedItem)
@@ -388,19 +371,36 @@ namespace Hotel.Droid.Fragments
 			}
 		}
 
+		private void BindSubscriptions()
+		{
+			if (firebaseMealRequestsChildEventListener != null)
+				firebaseMealRequestsQuery?.RemoveEventListener(firebaseMealRequestsChildEventListener);
+
+			if (firebaseCountMealRequestsEventListener != null)
+				firebaseMealRequestsQuery?.RemoveEventListener(firebaseCountMealRequestsEventListener);
+
+			if (firebaseMealRequestsQuery == null)
+				firebaseMealRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.RoomServices.Meal)).OrderByChild("RequestTime");
+
+			firebaseMealRequestsChildEventListener = new FirebaseMealRequestChildEventListener(this);
+
+			firebaseMealRequestsQuery.AddChildEventListener(firebaseMealRequestsChildEventListener);
+
+			firebaseCountMealRequestsEventListener = new FirebaseMealRequestCountEventListener(this);
+
+			firebaseMealRequestsQuery.AddListenerForSingleValueEvent(firebaseCountMealRequestsEventListener);
+		}
+
 		public void DisposeSubscriptions()
 		{
 			if (firebaseMealRequestsChildEventListener != null)
-			{
 				firebaseMealRequestsQuery?.RemoveEventListener(firebaseMealRequestsChildEventListener);
-			}
 
 			firebaseMealRequestsChildEventListener = null;
 
+
 			if (firebaseCountMealRequestsEventListener != null)
-			{
 				firebaseMealRequestsQuery?.RemoveEventListener(firebaseCountMealRequestsEventListener);
-			}
 
 			firebaseCountMealRequestsEventListener = null;
 
@@ -592,8 +592,8 @@ namespace Hotel.Droid.Fragments
 			}
 
 			protected override Object DoInBackground(params Object[] @params)
-			{ 
-				HotelHttpClient httpClient = null; 
+			{
+				HotelHttpClient httpClient = null;
 				try
 				{
 					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
@@ -608,7 +608,7 @@ namespace Hotel.Droid.Fragments
 
 						string installationId = HotelApplication.Instance.InstallationId;
 
-						HttpResponseMessage response = await httpClient.GetAsync(Urls.GetMealRequestStatusUpdateUrl(this.updateItemkey, ((int)this.newStatus).ToString(), installationId));;
+						HttpResponseMessage response = await httpClient.GetAsync(Urls.GetMealRequestStatusUpdateUrl(this.updateItemkey, ((int)this.newStatus).ToString(), installationId)); ;
 						this.resultResponse = response.IsSuccessStatusCode;
 					};
 

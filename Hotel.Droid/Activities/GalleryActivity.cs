@@ -62,10 +62,10 @@ namespace Hotel.Droid.Activities
 			if (titleBarTextView != null)
 				titleBarTextView.TextFormatted = UIHelper.GetSpannableWithFontForString(this, DroidUtils.GetHouseName(this.House.Name));
 
-			SetUpGallery();
+			InitFlow();
 		}
 
-		private void SetUpGallery()
+		private void InitFlow()
 		{
 			this.GalleryRecycler = FindViewById<RecyclerView>(Resource.Id.gallery_carousel_recyclerView);
 			this.GalleryProgressBar = FindViewById<ProgressBar>(Resource.Id.gallery_carousel_progressbar);
@@ -135,12 +135,16 @@ namespace Hotel.Droid.Activities
 
 		protected override void OnStop()
 		{
+			DisposeSubscriptions();
+			base.OnStop();
+		}
+
+		private void DisposeSubscriptions()
+		{
 			this.GalleryRecycler?.ClearOnScrollListeners();
-			
 			this.GalleryRecycler?.GetAdapter()?.Dispose();
 			this.GalleryRecycler?.SetLayoutManager(null);
 			this.GalleryRecycler?.SetAdapter(null);
-			base.OnStop();
 		}
 
 		private class GalleryRecyclerScrollListener : RecyclerView.OnScrollListener

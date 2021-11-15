@@ -828,12 +828,11 @@ namespace Hotel.Droid.Activities
 
 			this.MessageSnackBar?.Dismiss();
 			this.MessageSnackBar = null;
+						 
+			this.BreakfastRequestDialog?.Dismiss();
+			this.BreakfastRequestDialog = null;
 
-			//TODO:This should be called right??
-			//this.BreakfastRequestDialog?.Dismiss();
-			//this.BreakfastRequestDialog = null;
-
-			//Destroy the adapter so that is forcely recreatd
+			//Destroy the adapter so that is forcely recreated
 			(this.BreakfastItemsRecycler?.GetAdapter() as IHotelAdapter)?.Destroy();
 			this.BreakfastItemsRecycler?.GetAdapter()?.Dispose();
 			this.BreakfastItemsRecycler?.SetAdapter(null);

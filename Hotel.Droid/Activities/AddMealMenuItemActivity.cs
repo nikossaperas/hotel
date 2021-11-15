@@ -101,15 +101,12 @@ namespace Hotel.Droid.Activities
 			if (titleBarTextView != null)
 				titleBarTextView.Text = "Add Meal Menu Item";
 
-			this.submitButton.Click -= SubmitButton_Click;
-			this.submitButton.Click += SubmitButton_Click;
+			BindSubscriptions();
+			InitFlow();
+		}
 
-			this.takePhotoButton.Click -= TakePhotoButton_Click;
-			this.takePhotoButton.Click += TakePhotoButton_Click;
-
-			this.selectFileButton.Click -= SelectFileButton_Click;
-			this.selectFileButton.Click += SelectFileButton_Click;
-
+		private void InitFlow()
+		{
 			if (this.categoriesSpinner.Adapter == null)
 				this.categoriesSpinner.Adapter = new ArrayAdapter(this, Android.Resource.Layout.SimpleSpinnerDropDownItem, new List<string> { "Categories" });
 
@@ -386,6 +383,18 @@ namespace Hotel.Droid.Activities
 		{
 			DisposeSubscriptions();
 			base.OnStop();
+		}
+
+		private void BindSubscriptions()
+		{
+			this.submitButton.Click -= SubmitButton_Click;
+			this.submitButton.Click += SubmitButton_Click;
+
+			this.takePhotoButton.Click -= TakePhotoButton_Click;
+			this.takePhotoButton.Click += TakePhotoButton_Click;
+
+			this.selectFileButton.Click -= SelectFileButton_Click;
+			this.selectFileButton.Click += SelectFileButton_Click;
 		}
 
 		private void DisposeSubscriptions()

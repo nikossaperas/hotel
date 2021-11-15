@@ -128,30 +128,7 @@ namespace Hotel.Droid.Activities
 
 			this.transferRequestsItemsRecycler.SetAdapter(new TransferRequestsMonitorItemsAdapter(new List<TransferRequest>(), new TransferRequestMonitorItemClickListener(this.transferRequestsItemsRecycler, this), this.isInDetailsMode));
 
-			//Connect to Firebase and get the models!
-			if (firebaseTransferRequestsChildEventListener != null)
-			{
-				firebaseTransferRequestsQuery?.RemoveEventListener(firebaseTransferRequestsChildEventListener);
-			}
-
-			if (firebaseCountTransferRequestsEventListener != null)
-			{
-				firebaseTransferRequestsQuery?.RemoveEventListener(firebaseCountTransferRequestsEventListener);
-			}
-
-			if (firebaseTransferRequestsQuery == null)
-			{
-				firebaseTransferRequestsQuery = ServicesProvider.FirebaseClient.Instance
-										.GetReference(Utils.GetCollectionName(Enums.HotelServices.Transfer)).OrderByChild("RequestTime");
-			}
-
-			firebaseTransferRequestsChildEventListener = new FirebaseTransferRequestChildEventListener(this);
-
-			firebaseTransferRequestsQuery.AddChildEventListener(firebaseTransferRequestsChildEventListener);
-
-			firebaseCountTransferRequestsEventListener = new FirebaseTransferRequestCountEventListener(this);
-
-			firebaseTransferRequestsQuery.AddListenerForSingleValueEvent(firebaseCountTransferRequestsEventListener);
+			BindSubscriptions();
 		}
 
 		public void HandleDetailsClick()
@@ -328,6 +305,26 @@ namespace Hotel.Droid.Activities
 				//Hide no items msg
 				this.noItemsTextView.Visibility = ViewStates.Gone;
 			}
+		}
+
+		private void BindSubscriptions()
+		{			 
+			if (firebaseTransferRequestsChildEventListener != null)
+				firebaseTransferRequestsQuery?.RemoveEventListener(firebaseTransferRequestsChildEventListener);
+			
+			if (firebaseCountTransferRequestsEventListener != null)
+				firebaseTransferRequestsQuery?.RemoveEventListener(firebaseCountTransferRequestsEventListener);
+			
+			if (firebaseTransferRequestsQuery == null)
+				firebaseTransferRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.HotelServices.Transfer)).OrderByChild("RequestTime");
+			
+			firebaseTransferRequestsChildEventListener = new FirebaseTransferRequestChildEventListener(this);
+
+			firebaseTransferRequestsQuery.AddChildEventListener(firebaseTransferRequestsChildEventListener);
+
+			firebaseCountTransferRequestsEventListener = new FirebaseTransferRequestCountEventListener(this);
+
+			firebaseTransferRequestsQuery.AddListenerForSingleValueEvent(firebaseCountTransferRequestsEventListener);
 		}
 
 		private void DisposeSubscriptions()
