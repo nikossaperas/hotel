@@ -143,19 +143,6 @@ namespace Hotel.Droid.Activities
 			base.OnStop();
 		}
 
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
-		}
-
 		private class GalleryRecyclerScrollListener : RecyclerView.OnScrollListener
 		{
 			private WeakReference<GalleryActivity> galleryActitvity;

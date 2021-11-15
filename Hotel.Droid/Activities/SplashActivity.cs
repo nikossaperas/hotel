@@ -14,22 +14,20 @@ using Framework.Helpers;
 using Hotel.Droid.Services;
 using Microsoft.AppCenter.Crashes;
 using Framework.Common;
+using AndroidX.AppCompat.App;
 
 namespace Hotel.Droid.Activities
 {
 	[Activity(MainLauncher = true, Theme = "@style/MyTheme.Splash", NoHistory = true, ScreenOrientation = ScreenOrientation.Portrait)]
 	public class SplashActivity : AbstractActivity
 	{
-		private GetHotelConfigurationTask getHousesModelsTask;
+		private GetHotelConfigurationTask getHotelConfigurationTask;
 		private TextView txtMessage;
 		private ProgressBar progressBar;
 		
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
 			base.OnCreate(savedInstanceState);
-
-			//TODO: Move this to AbstractActivity
-			Xamarin.Essentials.Platform.Init(this, savedInstanceState);
 
 			SetContentView(Resource.Layout.activity_splash);
 			SetResizeDimensions();
@@ -72,8 +70,8 @@ namespace Hotel.Droid.Activities
 			this.progressBar = FindViewById<ProgressBar>(Resource.Id.splash_progressbar_loading);
 			this.txtMessage = FindViewById<TextView>(Resource.Id.splash_txt_message);
 
-			this.getHousesModelsTask = new GetHotelConfigurationTask(this);
-			this.getHousesModelsTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+			this.getHotelConfigurationTask = new GetHotelConfigurationTask(this);
+			this.getHotelConfigurationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
 		public void HandleModel(string jsonModel, string message)
@@ -118,7 +116,7 @@ namespace Hotel.Droid.Activities
 		protected override void OnStop()
 		{
 			base.OnStop();
-			this.getHousesModelsTask?.Cancel(true);
+			this.getHotelConfigurationTask?.Cancel(true);
 
 			if (this.progressBar != null)
 			{
@@ -130,7 +128,7 @@ namespace Hotel.Droid.Activities
 				this.txtMessage.Text = null;
 			}
 		}
-
+		
 		private class GetHotelConfigurationTask : AsyncTask
 		{
 			private WeakReference<SplashActivity> weakSplashActivity;

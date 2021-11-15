@@ -72,19 +72,6 @@ namespace Hotel.Droid.Activities
 				this.SupportActionBar.CustomView = titleBarView;
 		}
 
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
-		}
-
 		private void Init()
 		{
 			this.ParentView = FindViewById<RelativeLayout>(Resource.Id.add_menu_item_activity_relative_content);

@@ -424,19 +424,6 @@ namespace Hotel.Droid.Activities
 			this.RequestType = values.ContainsKey("RequestType") ? values["RequestType"] : null;
 		}
 
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
-		}
-
 		private class FirebaseTransferRequestGetItemEventListener : Java.Lang.Object, IValueEventListener
 		{
 			private WeakReference<PaymentMethodSelectionActivity> paymentActivity;

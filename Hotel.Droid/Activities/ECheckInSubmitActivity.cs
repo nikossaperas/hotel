@@ -202,19 +202,6 @@ namespace Hotel.Droid.Activities
 			base.OnStop();
 		}
 
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
-		}
-
 		public void HandleECheckInSubmitDialogSelection()
 		{
 			ServicesProvider.StaticDataHolder.RemoveStaticObject("ECheckInSignature");

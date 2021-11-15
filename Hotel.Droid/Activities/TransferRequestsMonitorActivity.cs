@@ -84,19 +84,6 @@ namespace Hotel.Droid.Activities
 			StartActivity(transferInProgressActivityIntent);
 		}
 
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
-		}
-
 		private void Init()
 		{
 			try

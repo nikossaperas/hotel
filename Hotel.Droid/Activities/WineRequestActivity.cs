@@ -447,19 +447,6 @@ namespace Hotel.Droid.Activities
 			base.OnResume();
 		}
 
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
-		}
-
 		public void ShowItemNotAvailableSnackbar()
 		{
 			var snackbar = UIHelper.GetSnackBar(this.ParentView, this.GetString(Resource.String.CategoryItemNotAvailiable), Snackbar.LengthShort);

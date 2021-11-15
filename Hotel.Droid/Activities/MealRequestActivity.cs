@@ -463,19 +463,6 @@ namespace Hotel.Droid.Activities
 			base.OnSaveInstanceState(outState);
 		}
 
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
-		}
-
 		private class MealRequestItemClickListener : Java.Lang.Object, View.IOnClickListener
 		{
 			private WeakReference<MealRequestActivity> weakFragment;

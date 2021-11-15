@@ -193,19 +193,6 @@ namespace Hotel.Droid.Activities
 		{
 			ServicesProvider.StaticDataHolder.RemoveStaticObject("ECheckInIdentificationDocument");
 			base.OnDestroy();
-		}
-
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
-		}
+		}	
 	}
 }

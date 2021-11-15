@@ -102,19 +102,6 @@ namespace Hotel.Droid.Activities
 			this.SupportActionBar.CustomView = titleBarView;
 		}
 
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
-		}
-
 		private void Init()
 		{
 			bool completed = this.Intent?.GetBooleanExtra("PaymentCompleted", false) ?? default(bool);

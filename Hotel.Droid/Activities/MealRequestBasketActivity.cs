@@ -515,19 +515,6 @@ namespace Hotel.Droid.Activities
 			base.OnSaveInstanceState(outState);
 		}
 
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
-		}
-
 		private void CancelCurrentMealRequest()
 		{
 			if (string.IsNullOrEmpty(this.MealRequest?.Key))

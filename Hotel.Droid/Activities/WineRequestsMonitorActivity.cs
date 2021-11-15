@@ -117,19 +117,6 @@ namespace Hotel.Droid.Activities
 				this.WineRequestMonitorRequestsFragment = this.SupportFragmentManager.FindFragmentById(Resource.Id.fragment_wine_requests_monitor_requests) as WineRequestMonitorRequestsFragment;
 				this.WineRequestMonitorRequestsFragment?.Init();
 			}
-		}
-
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
-		}
+		}		
 	}
 }

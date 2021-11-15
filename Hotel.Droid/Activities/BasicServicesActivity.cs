@@ -477,19 +477,6 @@ namespace Hotel.Droid.Activities
 			base.OnResume();
 		}
 
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
-		}
-
 		public void HandleServiceRequestStatusChange(string status, string key)
 		{
 			BasicServiceRequest serviceModel = BasicServiceRequestModelsFactory.FromStatusAndKey(status, key);
