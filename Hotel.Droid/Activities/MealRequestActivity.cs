@@ -160,6 +160,12 @@ namespace Hotel.Droid.Activities
 
 		private void InitFlow()
 		{
+			if (ServicesProvider.MealRequestBasket.IsMealRequestCompleted)
+			{
+				Finish();
+				return;
+			}
+
 			if (firebaseMealVersionChildEventListener != null)
 				firebaseMealVersionQuery?.RemoveEventListener(firebaseMealVersionChildEventListener);
 

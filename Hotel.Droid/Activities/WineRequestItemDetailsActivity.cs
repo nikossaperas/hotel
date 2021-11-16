@@ -215,7 +215,10 @@ namespace Hotel.Droid.Activities
 		private void InitFlow()
 		{
 			if (ServicesProvider.WineRequestBasket.IsWineRequestCompleted)
+			{
 				Finish();
+				return;
+			}
 
 			this.BarProduct = ServicesProvider.WineRequestBasket.GetMenuModel()?.ProductCategories?.SelectMany(c => c.Products)?.FirstOrDefault(p => p.Id == this.ProductId);
 

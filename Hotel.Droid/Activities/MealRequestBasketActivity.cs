@@ -119,6 +119,16 @@ namespace Hotel.Droid.Activities
 			this.MealRequest = null;
 
 			BindSubscriptions();
+		    InitFlow();
+		}
+
+		private void InitFlow()
+		{
+			if (ServicesProvider.MealRequestBasket.IsMealRequestCompleted)
+			{
+				Finish();
+				return;
+			}
 		}
 
 		private void UpdateBasketView()

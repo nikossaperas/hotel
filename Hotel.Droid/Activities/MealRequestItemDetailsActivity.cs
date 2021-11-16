@@ -136,6 +136,16 @@ namespace Hotel.Droid.Activities
 				titleBarTextView.Text = GetString(Resource.String.MealMenu);
 
 			BindSubscriptions();
+			InitFlow();
+		}
+
+		private void InitFlow()
+		{
+			if (ServicesProvider.MealRequestBasket.IsMealRequestCompleted)
+			{
+				Finish();
+				return;
+			}
 		}
 
 		private void RemoveQuantityButton_Click(object sender, EventArgs e)

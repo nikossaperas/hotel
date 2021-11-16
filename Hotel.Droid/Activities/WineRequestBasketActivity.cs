@@ -148,7 +148,10 @@ namespace Hotel.Droid.Activities
 		private void InitFlow()
 		{
 			if (ServicesProvider.WineRequestBasket.IsWineRequestCompleted)
+			{
 				Finish();
+				return;
+			}
 
 			var basketCount = ServicesProvider.WineRequestBasket.GetBasketCount();
 			if (basketCount == 0)
