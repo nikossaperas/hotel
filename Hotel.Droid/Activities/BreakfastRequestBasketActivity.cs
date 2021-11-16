@@ -192,14 +192,6 @@ namespace Hotel.Droid.Activities
 			base.OnResume();
 		}
 
-		protected override void OnDestroy()
-		{
-			(this.BreakfastItemsRecycler?.GetAdapter() as IHotelAdapter)?.Destroy();
-			this.BreakfastItemsRecycler?.GetAdapter()?.Dispose();
-			this.BreakfastItemsRecycler?.SetAdapter(null);
-			base.OnDestroy();
-		}
-
 		public void HandleBreakfastMenuVersion(string version)
 		{
 			//Make an Async call to get the model from the server

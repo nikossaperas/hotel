@@ -176,6 +176,11 @@ namespace Hotel.Droid.Activities
 			WineRequestDialog?.Dismiss();
 			WineRequestDialog = null;
 
+			//Destroy the adapter so that is forcely recreated
+			(this.WineRequestRecycler?.GetAdapter() as IHotelAdapter)?.Destroy();
+			this.WineRequestRecycler?.GetAdapter()?.Dispose();
+			this.WineRequestRecycler?.SetAdapter(null);
+
 			DisposeWineRequestSubscriptions();
 			DisposeFirebaseSubscriptions();
 		}
@@ -215,16 +220,7 @@ namespace Hotel.Droid.Activities
 			Init();
 			base.OnResume();
 		}
-
-		protected override void OnDestroy()
-		{
-			(this.WineRequestRecycler?.GetAdapter() as IHotelAdapter)?.Destroy();
-			this.WineRequestRecycler?.GetAdapter()?.Dispose();
-			this.WineRequestRecycler?.SetAdapter(null);
-
-			base.OnDestroy();
-		}
-
+		 
 		private void RequestBarProducts()
 		{
 			this.WineRequest = WineRequestModelsFactory.NewWineRequest(HotelApplication.Instance.InstallationId,
