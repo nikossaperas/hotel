@@ -100,7 +100,7 @@ namespace Hotel.Droid.Activities
 
 			if (this.mealRequestItemsRecycler.GetAdapter() == null)
 			{
-				this.mealRequestItemsRecycler.SetAdapter(new MealRequestItemsAdapter(new List<MealMenuItemFlatModel>() { new MealMenuItemFlatModel() }, "InitNoVersion"));
+				this.mealRequestItemsRecycler.SetAdapter(new MealRequestItemsAdapter(new List<MealMenuItemFlatModel>() { new MealMenuItemFlatModel() }));
 				(this.mealRequestItemsRecycler.GetAdapter() as MealRequestItemsAdapter).SetItemClickListener(new MealRequestItemClickListener(this));
 
 				this.tabLayout.TranslationY = -DroidUtils.GetTabLayoutDefaultHeightPixels(this);
@@ -194,7 +194,7 @@ namespace Hotel.Droid.Activities
 			{
 				fetchMealMenu = true;
 			}
-			else if ((this.mealRequestItemsRecycler.GetAdapter() as MealRequestItemsAdapter)?.GetModelVersion() != version)
+			else if (ServicesProvider.MealRequestBasket.GetMenuVersion() != version)
 			{
 				fetchMealMenu = true;
 			}
@@ -290,6 +290,18 @@ namespace Hotel.Droid.Activities
 
 		public void ApplyModel(MealMenu menu)
 		{
+			bool currentMenuVersionChanged = false;
+			
+			//Check if The current Menu version has changed
+			if (ServicesProvider.MealRequestBasket.GetMenuVersion() != menu.Version)
+			{
+				if (ServicesProvider.MealRequestBasket.GetMenuVersion() != "InitNoVersion")
+				{
+					UIHelper.ShowSnackBar(this, GetString(Resource.String.MealRequestMenuUpdated), Snackbar.LengthShort);
+				}
+				currentMenuVersionChanged = true;
+			}
+
 			ServicesProvider.MealRequestBasket.SetMenuModel(menu.ToMealMenuItemFlatModels(), menu.Version);
 			ServicesProvider.MealRequestBasket.UpdateBasketItemsFromLatestMenu();
 
@@ -298,27 +310,17 @@ namespace Hotel.Droid.Activities
 
 			if (!(this.mealRequestItemsRecycler.GetAdapter() is MealRequestItemsAdapter existingAdapter))
 			{
-				this.mealRequestItemsRecycler.SetAdapter(new MealRequestItemsAdapter(menuFlatModel, menu.Version));
+				this.mealRequestItemsRecycler.SetAdapter(new MealRequestItemsAdapter(menuFlatModel));
 				(this.mealRequestItemsRecycler.GetAdapter() as MealRequestItemsAdapter).SetItemClickListener(new MealRequestItemClickListener(this));
-
 				tabLayout.RemoveAllTabs();
 			}
 			else
 			{
-				//The current Menu version has changed
-				if (existingAdapter.GetModelVersion() != menu.Version)
-				{
-					if (existingAdapter.GetModelVersion() != "InitNoVersion")
-					{
-						UIHelper.ShowSnackBar(this, GetString(Resource.String.MealRequestMenuUpdated), Snackbar.LengthShort);
-					}
+				existingAdapter.SetModel(menuFlatModel);
+				existingAdapter.NotifyDataSetChanged();
 
-					existingAdapter.SetModel(menuFlatModel);
-					existingAdapter.SetModelVersion(menu.Version);
-					existingAdapter.NotifyDataSetChanged();
-
+				if (currentMenuVersionChanged)
 					tabLayout.RemoveAllTabs();
-				}
 			}
 
 			if (tabLayout.TabCount == 0)
@@ -329,24 +331,6 @@ namespace Hotel.Droid.Activities
 					this.tabLayout.AddTab(newTab);
 				});
 			}
-
-			//var dimensionWidth = (new DisplayMetrics()).WidthPixels;
-			//var dimensionHeight = Utils.GetPixelsFromDP(this.Activity, 200);
-			//var downloadImagesDictionary = menu.ToMealMenuItemFlatModels().
-			//	Where(item => !item.IsCategory).
-			//	Where(item=> !ServicesProvider.ImageKeysHolder.IsImageInCache(item.Image, ImageType.MealRequest.ToString())).
-			//	ToDictionary(i => i.Image, i => UIHelper.GetMealImageUrl(i.Image, 100, dimensionWidth, dimensionHeight));
-
-			//foreach (var imageKey in downloadImagesDictionary.Keys)
-			//{
-			//	//Task.Run(() =>
-			//	//{
-			//	//	ThreadPool.QueueUserWorkItem(_ => PreLoadImage(imageKey, downloadImagesDictionary[imageKey]));
-			//	//});
-			//	ThreadPool.QueueUserWorkItem(async _ => await PreLoadImage(imageKey, downloadImagesDictionary[imageKey]));
-			//}
-			//var downloadImagesTask = new LoadImagesOnBackgroundTask(downloadImagesDictionary);
-			//downloadImagesTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
 		private async Task PreLoadImage(string imageKey, string imageUrl)
@@ -629,10 +613,15 @@ namespace Hotel.Droid.Activities
 				if (fragment != null && snapshot?.Value != null)
 				{
 					string version = string.Empty;
+
 					foreach (DataSnapshot childSnapshot in snapshot.Children.ToEnumerable())
 					{
 						version = childSnapshot.Value.ToString();
 					}
+
+					if (string.IsNullOrEmpty(version))
+						version = snapshot.Value.ToString();
+
 					fragment.HandleMealMenuVersion(version);
 				}
 			}
