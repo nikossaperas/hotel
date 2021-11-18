@@ -143,7 +143,7 @@ namespace Hotel.Droid.Activities
 					ServicesProvider.WineRequestBasket.CompleteWineRequest();
 				}
 
-				if(!UIHelper.IsActivityVisible(this))
+				if (!UIHelper.IsActivityVisible(this))
 					return;
 
 				if (!string.IsNullOrEmpty(message))
@@ -207,7 +207,7 @@ namespace Hotel.Droid.Activities
 
 			HotelConfiguration hotelConfiguration = JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationJsonString);
 
-			bool shouldUseBiometricsFromConfiguration = hotelConfiguration.PaymentConfiguration.UseBiometrics;
+			bool shouldUseBiometricsFromConfiguration = hotelConfiguration?.PaymentConfiguration?.UseBiometrics ?? true;
 
 			if (!shouldUseBiometricsFromConfiguration)
 				return false;
@@ -233,7 +233,7 @@ namespace Hotel.Droid.Activities
 				{
 					Finish();
 					return;
-				}			      
+				}
 			}
 
 			if (this.RequestType == Enums.PaymentType.WineRequest)
