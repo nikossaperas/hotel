@@ -18,5 +18,6 @@ namespace Hotel.Droid.Interfaces
         void UpdateBasketItemsFromLatestMenu();
         bool IsMealRequestCompleted { get; set; }
         public void CompleteMealRequest();
+        public string GetMenuVersion();
     }
 }

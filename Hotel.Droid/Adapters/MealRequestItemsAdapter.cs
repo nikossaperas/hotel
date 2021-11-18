@@ -14,13 +14,12 @@ namespace Hotel.Droid.Adapters
 	public class MealRequestItemsAdapter : RecyclerView.Adapter, IHotelAdapter
 	{
 		private List<MealMenuItemFlatModel> MealItemModels;
-		private string ModelVersion;
+		 
 		private View.IOnClickListener ItemClickListener { get; set; }
 
-		public MealRequestItemsAdapter(List<MealMenuItemFlatModel> models, string modelVersion)
+		public MealRequestItemsAdapter(List<MealMenuItemFlatModel> models)
 		{
-			this.MealItemModels = models;
-			this.ModelVersion = modelVersion;			
+			this.MealItemModels = models;			 		
 		}
 
 		public MealRequestItemsAdapter()
@@ -41,19 +40,9 @@ namespace Hotel.Droid.Adapters
 			this.MealItemModels = models;
 		}
 
-		public void SetModelVersion(string version)
-		{
-			this.ModelVersion = version;
-		}
-
 		public List<MealMenuItemFlatModel> GetModel()
 		{
 			return this.MealItemModels;
-		}
-
-		public string GetModelVersion()
-		{
-			return this.ModelVersion;
 		}
 
 		public override int ItemCount => this.MealItemModels == null ? 0 : this.MealItemModels.Count;
@@ -143,8 +132,7 @@ namespace Hotel.Droid.Adapters
 		public void Destroy()
 		{
 			this.ItemClickListener = null;
-			this.MealItemModels = null;
-			this.ModelVersion = null;
+			this.MealItemModels = null;			
 		}
 	}
 }

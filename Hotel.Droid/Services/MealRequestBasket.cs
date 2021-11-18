@@ -33,6 +33,8 @@ namespace Hotel.Droid.Services
 				.SubscribeOn(TaskPoolScheduler.Default)
 				.ObserveOn(SynchronizationContext.Current)
 				.AsObservable();
+
+            this.MenuVersion = "InitNoVersion";
         }
 
         public void SetMenuModel(List<MealMenuItemFlatModel> menu, string version)
@@ -74,6 +76,11 @@ namespace Hotel.Droid.Services
         {
             return this.Basket.Values.ToList();
         }
+
+        public string GetMenuVersion()
+		{
+            return this.MenuVersion;
+		}
 
         public void BasketChanged()
         {
