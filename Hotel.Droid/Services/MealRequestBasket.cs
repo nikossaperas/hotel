@@ -20,7 +20,10 @@ namespace Hotel.Droid.Services
         private Dictionary<string, MealMenuItemFlatModel> Basket { get; set; }
 
         private Subject<bool> NotificationsSubject;
+        
         public IObservable<bool> Notifications { get; }
+
+        public bool IsMealRequestCompleted { get; set; }
 
         public MealRequestBasket()
         {
@@ -104,6 +107,12 @@ namespace Hotel.Droid.Services
         public void ClearBasket()
         {
             this.Basket.Clear();
+            this.IsMealRequestCompleted = false;
+        }
+
+        public void CompleteMealRequest()
+        {
+            this.IsMealRequestCompleted = true;
         }
     }
 }

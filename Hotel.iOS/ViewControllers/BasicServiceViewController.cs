@@ -753,7 +753,7 @@ namespace Hotel.iOS.ViewControllers
 							if (this.BasicServiceRequest != null)
 								this.BasicServiceRequest.Status = Enums.BasicServiceRequestsStatus.Keep;
 
-							Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+							MainThread.BeginInvokeOnMainThread(() =>
 							{
 								if (!UIHelpers.IsViewControllerVisible(this))
 									return;

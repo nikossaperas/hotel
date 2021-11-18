@@ -119,6 +119,16 @@ namespace Hotel.Droid.Activities
 			this.MealRequest = null;
 
 			BindSubscriptions();
+		    InitFlow();
+		}
+
+		private void InitFlow()
+		{
+			if (ServicesProvider.MealRequestBasket.IsMealRequestCompleted)
+			{
+				Finish();
+				return;
+			}
 		}
 
 		private void UpdateBasketView()
@@ -173,17 +183,13 @@ namespace Hotel.Droid.Activities
 			MealRequestDialog?.Dismiss();
 			MealRequestDialog = null;
 
-			DisposeMealRequestSubscriptions();
-			DisposeFirebaseSubscriptions();
-		}
-
-		protected override void OnDestroy()
-		{
+			//Destroy the adapter so that is forcely recreated
 			(this.orderItemsRecycler?.GetAdapter() as IHotelAdapter)?.Destroy();
 			this.orderItemsRecycler?.GetAdapter()?.Dispose();
 			this.orderItemsRecycler?.SetAdapter(null);
 
-			base.OnDestroy();
+			DisposeMealRequestSubscriptions();
+			DisposeFirebaseSubscriptions();
 		}
 
 		public void DisposeMealRequestSubscriptions()
@@ -513,19 +519,6 @@ namespace Hotel.Droid.Activities
 			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
 			this.Intent?.PutExtras(existingExtras);
 			base.OnSaveInstanceState(outState);
-		}
-
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
 		}
 
 		private void CancelCurrentMealRequest()

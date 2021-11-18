@@ -160,6 +160,12 @@ namespace Hotel.Droid.Activities
 
 		private void InitFlow()
 		{
+			if (ServicesProvider.MealRequestBasket.IsMealRequestCompleted)
+			{
+				Finish();
+				return;
+			}
+
 			if (firebaseMealVersionChildEventListener != null)
 				firebaseMealVersionQuery?.RemoveEventListener(firebaseMealVersionChildEventListener);
 
@@ -461,19 +467,6 @@ namespace Hotel.Droid.Activities
 			existingExtras.PutInt("mealRequestTabLayoutPosition", this.tabLayout?.SelectedTabPosition ?? default(int));
 			this.Intent?.PutExtras(existingExtras);
 			base.OnSaveInstanceState(outState);
-		}
-
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
 		}
 
 		private class MealRequestItemClickListener : Java.Lang.Object, View.IOnClickListener

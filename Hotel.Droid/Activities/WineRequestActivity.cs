@@ -277,7 +277,10 @@ namespace Hotel.Droid.Activities
 		private void InitFlow()
 		{
 			if(ServicesProvider.WineRequestBasket.IsWineRequestCompleted)
+			{	
 				Finish();
+			    return; 
+			}
 
 			//Check the Cache first for the Hotelconfiguration object - if not exists show error and return
 			string hotelConfigurationJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
@@ -445,19 +448,6 @@ namespace Hotel.Droid.Activities
 		{
 			Init();
 			base.OnResume();
-		}
-
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
 		}
 
 		public void ShowItemNotAvailableSnackbar()

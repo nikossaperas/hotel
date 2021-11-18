@@ -72,19 +72,6 @@ namespace Hotel.Droid.Activities
 				this.SupportActionBar.CustomView = titleBarView;
 		}
 
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
-		}
-
 		private void Init()
 		{
 			this.ParentView = FindViewById<RelativeLayout>(Resource.Id.add_menu_item_activity_relative_content);
@@ -114,15 +101,12 @@ namespace Hotel.Droid.Activities
 			if (titleBarTextView != null)
 				titleBarTextView.Text = "Add Meal Menu Item";
 
-			this.submitButton.Click -= SubmitButton_Click;
-			this.submitButton.Click += SubmitButton_Click;
+			BindSubscriptions();
+			InitFlow();
+		}
 
-			this.takePhotoButton.Click -= TakePhotoButton_Click;
-			this.takePhotoButton.Click += TakePhotoButton_Click;
-
-			this.selectFileButton.Click -= SelectFileButton_Click;
-			this.selectFileButton.Click += SelectFileButton_Click;
-
+		private void InitFlow()
+		{
 			if (this.categoriesSpinner.Adapter == null)
 				this.categoriesSpinner.Adapter = new ArrayAdapter(this, Android.Resource.Layout.SimpleSpinnerDropDownItem, new List<string> { "Categories" });
 
@@ -399,6 +383,18 @@ namespace Hotel.Droid.Activities
 		{
 			DisposeSubscriptions();
 			base.OnStop();
+		}
+
+		private void BindSubscriptions()
+		{
+			this.submitButton.Click -= SubmitButton_Click;
+			this.submitButton.Click += SubmitButton_Click;
+
+			this.takePhotoButton.Click -= TakePhotoButton_Click;
+			this.takePhotoButton.Click += TakePhotoButton_Click;
+
+			this.selectFileButton.Click -= SelectFileButton_Click;
+			this.selectFileButton.Click += SelectFileButton_Click;
 		}
 
 		private void DisposeSubscriptions()

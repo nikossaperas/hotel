@@ -148,7 +148,10 @@ namespace Hotel.Droid.Activities
 		private void InitFlow()
 		{
 			if (ServicesProvider.WineRequestBasket.IsWineRequestCompleted)
+			{
 				Finish();
+				return;
+			}
 
 			var basketCount = ServicesProvider.WineRequestBasket.GetBasketCount();
 			if (basketCount == 0)
@@ -175,6 +178,11 @@ namespace Hotel.Droid.Activities
 
 			WineRequestDialog?.Dismiss();
 			WineRequestDialog = null;
+
+			//Destroy the adapter so that is forcely recreated
+			(this.WineRequestRecycler?.GetAdapter() as IHotelAdapter)?.Destroy();
+			this.WineRequestRecycler?.GetAdapter()?.Dispose();
+			this.WineRequestRecycler?.SetAdapter(null);
 
 			DisposeWineRequestSubscriptions();
 			DisposeFirebaseSubscriptions();
@@ -215,29 +223,7 @@ namespace Hotel.Droid.Activities
 			Init();
 			base.OnResume();
 		}
-
-		protected override void OnDestroy()
-		{
-			(this.WineRequestRecycler?.GetAdapter() as IHotelAdapter)?.Destroy();
-			this.WineRequestRecycler?.GetAdapter()?.Dispose();
-			this.WineRequestRecycler?.SetAdapter(null);
-
-			base.OnDestroy();
-		}
-
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
-		}
-
+		 
 		private void RequestBarProducts()
 		{
 			this.WineRequest = WineRequestModelsFactory.NewWineRequest(HotelApplication.Instance.InstallationId,

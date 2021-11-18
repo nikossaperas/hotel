@@ -269,19 +269,6 @@ namespace Hotel.Droid.Activities
 			base.OnResume();
 		}
 
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
-		}
-
 		private List<Tuple<string, LatLng>> GetSuggestedBeachesBasedOnWind(string windDirection)
 		{
 

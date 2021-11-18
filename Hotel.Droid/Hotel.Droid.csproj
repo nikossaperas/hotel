@@ -88,6 +88,10 @@
     <Compile Include="Activities\BreakfastRequestBasketActivity.cs" />
     <Compile Include="Activities\BreakfastRequestCategoryItemsActivity.cs" />
     <Compile Include="Activities\BreakfastRequestsMonitorActivity.cs" />
+    <Compile Include="Activities\ECheckInSignActivity.cs" />
+    <Compile Include="Activities\ECheckInIdentificationDocumentActivity.cs" />
+    <Compile Include="Activities\ECheckInSubmitActivity.cs" />
+    <Compile Include="Activities\ECheckInTermsActivity.cs" />
     <Compile Include="Activities\HotelShopActivity.cs" />
     <Compile Include="Activities\ServiceNotImplementedActivity.cs" />
     <Compile Include="Activities\ContactActivity.cs" />
@@ -154,6 +158,17 @@
     <Compile Include="CustomViews\MapDialogFragment.cs" />
     <Compile Include="CustomViews\ParallaxScrollView.cs" />
     <Compile Include="CustomViews\ParallaxViewPager.cs" />
+    <Compile Include="CustomViews\SignaturePad\Extensions.cs" />
+    <Compile Include="CustomViews\SignaturePad\ImageConstructionSettings.cs" />
+    <Compile Include="CustomViews\SignaturePad\InkPresenter.cs" />
+    <Compile Include="CustomViews\SignaturePad\InkPresenter.Shared.cs" />
+    <Compile Include="CustomViews\SignaturePad\InkStroke.Shared.cs" />
+    <Compile Include="CustomViews\SignaturePad\PathSmoothing.cs" />
+    <Compile Include="CustomViews\SignaturePad\SignatureImageFormat.cs" />
+    <Compile Include="CustomViews\SignaturePad\SignaturePadCanvasView.cs" />
+    <Compile Include="CustomViews\SignaturePad\SignaturePadCanvasView.Shared.cs" />
+    <Compile Include="CustomViews\SignaturePad\SignaturePadView.cs" />
+    <Compile Include="CustomViews\SignaturePad\SignaturePadView.Shared.cs" />
     <Compile Include="CustomViews\TouchableWrapper.cs" />
     <Compile Include="CustomViews\WineRequestDetailsDialogFragment.cs" />
     <Compile Include="Factories\BasicServiceRequestModelsFactory.cs" />
@@ -174,9 +189,11 @@
     <Compile Include="Interfaces\IBreakfastHandler.cs" />
     <Compile Include="Interfaces\IBreakfastRequestBasket.cs" />
     <Compile Include="Interfaces\ICache.cs" />
+    <Compile Include="Interfaces\IECheckInService.cs" />
     <Compile Include="Interfaces\IGooglePlayInstallReferrerService.cs" />
     <Compile Include="Interfaces\IHotelAdapter.cs" />
     <Compile Include="Interfaces\IHotelShopBasket.cs" />
+    <Compile Include="Interfaces\IStaticDataHolder.cs" />
     <Compile Include="Interfaces\ISunbedRequestBasket.cs" />
     <Compile Include="Interfaces\IWineRequestBasket.cs" />
     <Compile Include="Listeners\BreakfastMenuVersionListener.cs" />
@@ -185,6 +202,7 @@
     <Compile Include="Listeners\WineRequestMonitorItemClickListener.cs" />
     <Compile Include="Listeners\WineRequestMonitorMenuItemClickListener.cs" />
     <Compile Include="Services\BreakfastRequestBasket.cs" />
+    <Compile Include="Services\ECheckInService.cs" />
     <Compile Include="Services\FileCache.cs" />
     <Compile Include="Services\FirebaseClient.cs" />
     <Compile Include="Fragments\AbstractFragment.cs" />
@@ -248,6 +266,7 @@
     <Compile Include="Listeners\TransferRequestListeners.cs" />
     <Compile Include="Resources\Resource.designer.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\StaticDataHolder.cs" />
     <Compile Include="Services\SunbedRequestBasket.cs" />
     <Compile Include="Services\WineRequestBasket.cs" />
     <Compile Include="ViewHolders\AmenitiesViewHolder.cs" />
@@ -333,31 +352,31 @@
       <Version>3.0.6</Version>
     </PackageReference>
     <PackageReference Include="Google.Apis.Auth">
-      <Version>1.54.0</Version>
+      <Version>1.55.0</Version>
     </PackageReference>
     <PackageReference Include="Microcharts">
       <Version>0.9.5.9</Version>
     </PackageReference>
     <PackageReference Include="Microsoft.AppCenter.Analytics">
-      <Version>4.3.0</Version>
+      <Version>4.4.0</Version>
     </PackageReference>
     <PackageReference Include="Microsoft.AppCenter.Crashes">
-      <Version>4.3.0</Version>
+      <Version>4.4.0</Version>
     </PackageReference>
     <PackageReference Include="Microsoft.Extensions.Caching.Memory">
-      <Version>5.0.0</Version>
+      <Version>6.0.0</Version>
     </PackageReference>
     <PackageReference Include="MonkeyCache.FileStore">
       <Version>1.5.2</Version>
     </PackageReference>
     <PackageReference Include="Newtonsoft.Json">
-      <Version>12.0.3</Version>
+      <Version>13.0.1</Version>
     </PackageReference>
     <PackageReference Include="Plugin.Fingerprint">
       <Version>2.1.4</Version>
     </PackageReference>
     <PackageReference Include="Stripe.net">
-      <Version>39.62.0</Version>
+      <Version>39.77.0</Version>
     </PackageReference>
     <PackageReference Include="System.Net.Http">
       <Version>4.3.4</Version>
@@ -375,25 +394,25 @@
       <Version>2.2.0</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.AndroidX.Browser">
-      <Version>1.3.0.6</Version>
+      <Version>1.3.0.8</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.AndroidX.CardView">
-      <Version>1.0.0.9</Version>
+      <Version>1.0.0.11</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.AndroidX.ConstraintLayout">
-      <Version>2.1.0</Version>
+      <Version>2.1.1.2</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.AndroidX.Fragment">
-      <Version>1.3.6.1</Version>
+      <Version>1.3.6.3</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.AndroidX.Legacy.Support.Core.UI">
-      <Version>1.0.0.9</Version>
+      <Version>1.0.0.11</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.AndroidX.Lifecycle.LiveData">
-      <Version>2.3.1.1</Version>
+      <Version>2.3.1.3</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.AndroidX.MediaRouter">
-      <Version>1.2.4.1</Version>
+      <Version>1.2.5.2</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.AndroidX.Migration">
       <Version>1.0.8</Version>
@@ -421,19 +440,19 @@
       <Version>3.0.1</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.Google.Android.Material">
-      <Version>1.4.0.2</Version>
+      <Version>1.4.0.4</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.Google.Dagger">
       <Version>2.37.0</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.GooglePlayServices.Base">
-      <Version>117.6.0</Version>
+      <Version>117.6.0.2</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.GooglePlayServices.Location">
-      <Version>118.0.0</Version>
+      <Version>118.0.0.2</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.GooglePlayServices.Maps">
-      <Version>117.0.1</Version>
+      <Version>117.0.1.2</Version>
     </PackageReference>
     <PackageReference Include="ZXing.Net.Mobile">
       <Version>3.0.0-beta5</Version>
@@ -1557,6 +1576,36 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\layout\holder_wine_request_monitor_menu_item.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\signature_pad_layout.axml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\drawable\signature_pad_background.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\values\attrs.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\values\signature_pad_defaults.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\activity_echeckin_sign.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\activity_echeckin_identification_document.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\drawable\Identity.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\activity_echeckin_terms.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\drawable\button_green.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\activity_echeckin_submit.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.

@@ -16,5 +16,7 @@ namespace Hotel.Droid.Interfaces
         void BasketChanged();
         IObservable<bool> Notifications { get; }
         void UpdateBasketItemsFromLatestMenu();
+        bool IsMealRequestCompleted { get; set; }
+        public void CompleteMealRequest();
     }
 }

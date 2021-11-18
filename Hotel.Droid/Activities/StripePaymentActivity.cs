@@ -102,19 +102,6 @@ namespace Hotel.Droid.Activities
 			this.SupportActionBar.CustomView = titleBarView;
 		}
 
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
-		}
-
 		private void Init()
 		{
 			bool completed = this.Intent?.GetBooleanExtra("PaymentCompleted", false) ?? default(bool);
@@ -133,11 +120,12 @@ namespace Hotel.Droid.Activities
 			this.creditCardExpirationEditText = FindViewById<AppCompatEditText>(Resource.Id.stripe_payment_expiry_date_edittext);
 			this.creditCardCvvEditText = FindViewById<AppCompatEditText>(Resource.Id.stripe_payment_cvv_edittext);
 			this.submitProgress = FindViewById<ProgressBar>(Resource.Id.stripe_payment_submit_payment_progress);
+			this.submitPaymentButton = FindViewById<Button>(Resource.Id.stripe_payment_submit_payment_button);
 
 			if (this.secureWebView == null || this.ParentView == null || this.paymentCardView == null ||
 				this.completedTextView == null || this.creditCardMessageTextView == null ||
 				this.creditCardEditText == null ||
-				this.totalTextView == null || this.creditCardExpirationEditText == null || this.submitProgress == null)
+				this.totalTextView == null || this.creditCardExpirationEditText == null || this.submitProgress == null || this.submitPaymentButton == null)
 				return;
 
 			if (this.secureWebView.Settings == null)
@@ -160,11 +148,16 @@ namespace Hotel.Droid.Activities
 			this.creditCardMessageTextView.Text = string.Empty;
 			this.creditCardCvvEditText.Text = string.Empty;
 			this.creditCardEditText.Text = string.Empty;
+			this.submitProgress.Visibility = ViewStates.Gone;
 
+			BindSubscriptions();
+			InitFlow();
+		}
+
+		private void BindSubscriptions()
+		{
 			if (this.creditCardInputTextWatcher != null)
-			{
 				this.creditCardEditText.RemoveTextChangedListener(this.creditCardInputTextWatcher);
-			}
 
 			this.creditCardInputTextWatcher = new CreditCardNumberTextWatcher(this.creditCardEditText);
 			this.creditCardEditText.AddTextChangedListener(this.creditCardInputTextWatcher);
@@ -177,16 +170,6 @@ namespace Hotel.Droid.Activities
 			this.creditCardExpirationInputTextWatcher = new CreditCardExpirationTextWatcher(this.creditCardExpirationEditText, this.creditCardMessageTextView);
 			this.creditCardExpirationEditText.AddTextChangedListener(this.creditCardExpirationInputTextWatcher);
 
-			this.submitProgress.Visibility = ViewStates.Gone;
-
-			this.submitPaymentButton = FindViewById<Button>(Resource.Id.stripe_payment_submit_payment_button);
-
-			BindSubscriptions();
-			InitFlow();
-		}
-
-		private void BindSubscriptions()
-		{
 			this.submitPaymentClickRegulator = new ClickRegulator();
 			this.submitPaymentButton.Click += SubmitPaymentButton_Click;
 		}
@@ -199,10 +182,10 @@ namespace Hotel.Droid.Activities
 
 		private async void SubmitPaymentButton_Click(object sender, EventArgs e)
 		{
-			if(this.submitPaymentClickRegulator.GetAndSet(nameof(SubmitPaymentButton_Click)))
+			if (this.submitPaymentClickRegulator.GetAndSet(nameof(SubmitPaymentButton_Click)))
 				return;
 
-			 await SubmitPayment();
+			await SubmitPayment();
 		}
 
 		private async Task SubmitPayment()
@@ -297,7 +280,7 @@ namespace Hotel.Droid.Activities
 				string installationId = (await AppCenter.GetInstallIdAsync()).ToString();
 
 				bool result = await Utils.Get(Urls.GetSubmitPaymentUrl(requestKey, requestType, installationId, paymentId), headers);
-				
+
 				return result;
 			}
 			catch (Exception ex)
@@ -364,7 +347,7 @@ namespace Hotel.Droid.Activities
 			{
 				firebaseGetItemEventListener = new FirebaseMealRequestGetItemEventListener(this);
 			}
-			
+
 			firebaseGetItemQuery.AddListenerForSingleValueEvent(firebaseGetItemEventListener);
 		}
 
@@ -658,7 +641,7 @@ namespace Hotel.Droid.Activities
 			this.messageSnackBar = null;
 
 			this.getFromStorageTask?.Cancel(true);
-			this.getFromStorageTask = null;			
+			this.getFromStorageTask = null;
 		}
 
 		protected override void OnResume()

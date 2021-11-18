@@ -158,7 +158,7 @@ namespace Hotel.Droid.Activities
 				bool result = false;
 				if (ServicesProvider.FirebaseClient.User == null)
 				{
-					await Task.Run(action: async () =>
+					await Task.Run(async () =>
 					{
 						await ServicesProvider.FirebaseClient.Authorize();
 
@@ -175,7 +175,7 @@ namespace Hotel.Droid.Activities
 									this.dialog?.Dismiss();
 									this.dialog = UIHelper.GetAlert(this, "Wine Request", GetString(Resource.String.general_error));
 									this.dialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
-									this.dialog.SetCancelable(false);									
+									this.dialog.SetCancelable(false);
 									this.dialog.Show();
 								}
 
@@ -215,7 +215,10 @@ namespace Hotel.Droid.Activities
 		private void InitFlow()
 		{
 			if (ServicesProvider.WineRequestBasket.IsWineRequestCompleted)
+			{
 				Finish();
+				return;
+			}
 
 			this.BarProduct = ServicesProvider.WineRequestBasket.GetMenuModel()?.ProductCategories?.SelectMany(c => c.Products)?.FirstOrDefault(p => p.Id == this.ProductId);
 
@@ -310,19 +313,6 @@ namespace Hotel.Droid.Activities
 			existingExtras.PutString("BarProductId", this.ProductId);
 			this.Intent?.PutExtras(existingExtras);
 			base.OnSaveInstanceState(outState);
-		}
-
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
 		}
 	}
 }

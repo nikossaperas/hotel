@@ -15,5 +15,6 @@ namespace Hotel.iOS.Services
         public static IImagesKeysHolder ImageKeysHolder => DependencyFactory.Resolve<IImagesKeysHolder>();
         public static IAccount Account => DependencyFactory.Resolve<IAccount>();
         public static ICache Cache => DependencyFactory.Resolve<ICache>();
+        public static IECheckInService ECheckInService => DependencyFactory.Resolve<IECheckInService>();
     }
 }
