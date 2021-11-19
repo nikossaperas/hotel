@@ -37,6 +37,12 @@ namespace Hotel.Droid.Services
             this.MenuVersion = "InitNoVersion";
         }
 
+        public void ResetMealMenu()
+		{
+            this.MealMenu = null;
+            this.MenuVersion = "InitNoVersion";
+        }
+
         public void SetMenuModel(List<MealMenuItemFlatModel> menu, string version)
         {
             this.MealMenu = menu;

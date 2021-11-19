@@ -177,6 +177,10 @@ namespace Hotel.Droid.Activities
 				AddToBasket();
 				Finish();
 			}
+			else
+			{
+				this.addToBasketClickRegulator.Reset(nameof(AddToBasketButton_Click));
+			}
 		}
 
 		private void RemoveQuantity()
@@ -248,7 +252,7 @@ namespace Hotel.Droid.Activities
 				bool result = false;
 				if (ServicesProvider.FirebaseClient.User == null)
 				{
-					await Task.Factory.StartNew(action: async () =>
+					await Task.Run(async () =>
 					{
 						await ServicesProvider.FirebaseClient.Authorize();
 

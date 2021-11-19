@@ -612,16 +612,7 @@ namespace Hotel.Droid.Activities
 				this.weakFragment.TryGetTarget(out MealRequestActivity fragment);
 				if (fragment != null && snapshot?.Value != null)
 				{
-					string version = string.Empty;
-
-					foreach (DataSnapshot childSnapshot in snapshot.Children.ToEnumerable())
-					{
-						version = childSnapshot.Value.ToString();
-					}
-
-					if (string.IsNullOrEmpty(version))
-						version = snapshot.Value.ToString();
-
+					string version = snapshot.Value.ToString();
 					fragment.HandleMealMenuVersion(version);
 				}
 			}
