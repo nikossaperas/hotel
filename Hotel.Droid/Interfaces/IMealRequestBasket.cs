@@ -19,5 +19,6 @@ namespace Hotel.Droid.Interfaces
         bool IsMealRequestCompleted { get; set; }
         public void CompleteMealRequest();
         public string GetMenuVersion();
+        public void ResetMealMenu();
     }
 }
