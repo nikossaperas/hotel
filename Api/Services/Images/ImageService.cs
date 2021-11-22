@@ -149,6 +149,6 @@ namespace Api.Services.Images
 			{
 				this.Logger.LogError(ex.Message);
 			}
-		}
+		}		
 	}
 }

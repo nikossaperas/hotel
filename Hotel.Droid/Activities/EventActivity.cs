@@ -184,19 +184,6 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
-		}
-
 		private class GetNotificationTask : AsyncTask
 		{
 			private WeakReference<EventActivity> notificationActivity;

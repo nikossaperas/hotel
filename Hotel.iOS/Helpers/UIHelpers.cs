@@ -138,6 +138,17 @@ namespace Hotel.iOS.Helpers
             return attributedString;
         }
 
+        public static NSAttributedString GetHTMLAttributedTextWithSystemFont(string htmlString)
+        {
+            //https://stackoverflow.com/questions/2454067/display-html-text-in-uitextview/40875434
+            NSError error = null;           
+            var htmlAttributedString = new NSAttributedString(NSData.FromString(htmlString,NSStringEncoding.Unicode),options: new NSAttributedStringDocumentAttributes { DocumentType = NSDocumentType.HTML},out _, ref error);
+            var attributedString = new NSMutableAttributedString(htmlAttributedString);
+            var stringAttributes = new UIStringAttributes { Font = UIFont.SystemFontOfSize(17), ForegroundColor = UIColor.FromCGColor(GetPrimaryDarkColor()), ParagraphStyle = new NSMutableParagraphStyle() { Alignment = UITextAlignment.Center } };
+            attributedString.AddAttributes(stringAttributes.Dictionary, new NSRange(0, attributedString.Length));
+            return attributedString;
+        }
+
         public static NSAttributedString GetHTMLHyperLinkAttributedText(string text, string url)
         {
             var attributedString = new NSMutableAttributedString(text);

@@ -112,24 +112,7 @@ namespace Hotel.Droid.Fragments
 
 			this.breakfastRequestsItemsRecycler.SetAdapter(new BreakfastRequestsMonitorItemsAdapter(new List<BreakfastRequest>(), new BreakfastRequestMonitorItemClickListener(this.breakfastRequestsItemsRecycler, this), this.isInDetailsMode));
 
-			//Connect to Firebase and get the models!
-			if (firebaseBreakfastRequestsChildEventListener != null)
-				firebaseBreakfastRequestsQuery?.RemoveEventListener(firebaseBreakfastRequestsChildEventListener);
-
-
-			if (firebaseCountBreakfastRequestsEventListener != null)
-				firebaseBreakfastRequestsQuery?.RemoveEventListener(firebaseCountBreakfastRequestsEventListener);
-
-			if (firebaseBreakfastRequestsQuery == null)
-				firebaseBreakfastRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.RoomServices.Breakfast)).OrderByChild("RequestTime");
-
-			firebaseBreakfastRequestsChildEventListener = new FirebaseBreakfastRequestChildEventListener(this);
-
-			firebaseBreakfastRequestsQuery.AddChildEventListener(firebaseBreakfastRequestsChildEventListener);
-
-			firebaseCountBreakfastRequestsEventListener = new FirebaseBreakfastRequestCountEventListener(this);
-
-			firebaseBreakfastRequestsQuery.AddListenerForSingleValueEvent(firebaseCountBreakfastRequestsEventListener);
+			BindSubscriptions();
 		}
 
 		public void HandleBreakfastRequestAdded(BreakfastRequest addedItem)
@@ -332,7 +315,7 @@ namespace Hotel.Droid.Fragments
 				//Accept Clicked
 				newStatus = Enums.BasicServiceRequestsStatus.Accepted;
 			}
-			
+
 			if (newStatus != null)
 			{
 				UpdateBreakfastRequestStatusTask updateStatusTask = new UpdateBreakfastRequestStatusTask(this, key, (Enums.BasicServiceRequestsStatus)newStatus);
@@ -371,6 +354,28 @@ namespace Hotel.Droid.Fragments
 				this.breakfastRequestMonitorDialog = new BreakfastRequestDetailsDialogFragment(modelItem);
 				this.breakfastRequestMonitorDialog.Show(this.Activity.SupportFragmentManager, "basket_dialog");
 			}
+		}
+
+		private void BindSubscriptions()
+		{
+			//Connect to Firebase and get the models!
+			if (firebaseBreakfastRequestsChildEventListener != null)
+				firebaseBreakfastRequestsQuery?.RemoveEventListener(firebaseBreakfastRequestsChildEventListener);
+
+
+			if (firebaseCountBreakfastRequestsEventListener != null)
+				firebaseBreakfastRequestsQuery?.RemoveEventListener(firebaseCountBreakfastRequestsEventListener);
+
+			if (firebaseBreakfastRequestsQuery == null)
+				firebaseBreakfastRequestsQuery = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetCollectionName(Enums.RoomServices.Breakfast)).OrderByChild("RequestTime");
+
+			firebaseBreakfastRequestsChildEventListener = new FirebaseBreakfastRequestChildEventListener(this);
+
+			firebaseBreakfastRequestsQuery.AddChildEventListener(firebaseBreakfastRequestsChildEventListener);
+
+			firebaseCountBreakfastRequestsEventListener = new FirebaseBreakfastRequestCountEventListener(this);
+
+			firebaseBreakfastRequestsQuery.AddListenerForSingleValueEvent(firebaseCountBreakfastRequestsEventListener);
 		}
 
 		public void DisposeSubscriptions()

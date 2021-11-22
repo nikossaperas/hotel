@@ -15,18 +15,15 @@ namespace Hotel.iOS.Services
         public void AddStaticObject(string key, object actualobject)
         {
             if (this.StaticObjectsDictionary.ContainsKey(key))
-            {
                 this.StaticObjectsDictionary[key] = actualobject;
-            }
             else
-            {
                 this.StaticObjectsDictionary.Add(key, actualobject);
-            }
         }
 
         public void RemoveStaticObject(string key)
         {
-            this.StaticObjectsDictionary.Remove(key);
+            if (this.StaticObjectsDictionary.ContainsKey(key))
+                this.StaticObjectsDictionary.Remove(key);
         }
 
         public object GetStaticObject(string key)

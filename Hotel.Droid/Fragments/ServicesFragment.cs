@@ -155,6 +155,8 @@ namespace Hotel.Droid.Fragments
 				return;
 
 			ServicesProvider.MealRequestBasket.ClearBasket();
+			ServicesProvider.MealRequestBasket.ResetMealMenu();
+
 			Intent mealRequestActivityIntent = new Intent(Application.Context, typeof(MealRequestActivity));
 			this.StartActivity(mealRequestActivityIntent);
 		}

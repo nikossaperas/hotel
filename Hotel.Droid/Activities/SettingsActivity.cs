@@ -4,15 +4,15 @@ using Android.Content.PM;
 using Android.OS;
 using Android.Views;
 using Android.Widget;
-using Xamarin.Essentials; 
-using AndroidX.ConstraintLayout.Widget; 
+using Xamarin.Essentials;
+using AndroidX.ConstraintLayout.Widget;
 
 namespace Hotel.Droid.Activities
 {
 	[Activity(ParentActivity = typeof(MainActivity), WindowSoftInputMode = SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class SettingsActivity : AbstractActivity
 	{
-		 
+
 		private ConstraintLayout moreSettingsConstraintLayout;
 		private TextView versionTextView;
 
@@ -41,19 +41,6 @@ namespace Hotel.Droid.Activities
 			this.SupportActionBar.CustomView = titleBarView;
 		}
 
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
-		}
-
 		private void Init()
 		{
 			this.versionTextView = FindViewById<TextView>(Resource.Id.versionnumber_textview);
@@ -64,13 +51,18 @@ namespace Hotel.Droid.Activities
 
 			this.versionTextView.Text = $"Version {AppInfo.VersionString}";
 
-			this.moreSettingsConstraintLayout.Click -= MoreSettingsConstraintLayout_Click;
-			this.moreSettingsConstraintLayout.Click += MoreSettingsConstraintLayout_Click;
+			BindSubscriptions();
 		}
 
 		private void MoreSettingsConstraintLayout_Click(object sender, EventArgs e)
 		{
 			AppInfo.ShowSettingsUI();
+		}
+
+		private void BindSubscriptions()
+		{
+			this.moreSettingsConstraintLayout.Click -= MoreSettingsConstraintLayout_Click;
+			this.moreSettingsConstraintLayout.Click += MoreSettingsConstraintLayout_Click;
 		}
 
 		private void DisposeSubscriptions()

@@ -19,6 +19,20 @@ namespace Api.Controllers
 			this.WebHostEnvironment = webHostEnvironment;
 		}
 
+		[Route("Images/ECheckIn/IdentificationDocument/{filename}")]
+		[HttpGet]
+		public IActionResult GetIdentificationDocumentImages(string filename)
+		{
+			return StatusCode(StatusCodes.Status401Unauthorized);
+		}
+
+		[Route("Images/ECheckIn/TermsOfService/{filename}")]
+		[HttpGet]
+		public IActionResult GetTermsOfServiceImages(string filename)
+		{
+			return StatusCode(StatusCodes.Status401Unauthorized);
+		}
+
 		//http://localhost:65195/HouseImages/Landscape_Anthos_1/100/1200/800
 		[Route("HouseImages/{imageName}/{quality}/{width}/{height}")]
 		[HttpGet]

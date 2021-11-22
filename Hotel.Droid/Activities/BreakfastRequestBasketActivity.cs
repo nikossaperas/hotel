@@ -192,27 +192,6 @@ namespace Hotel.Droid.Activities
 			base.OnResume();
 		}
 
-		protected override void OnDestroy()
-		{
-			(this.BreakfastItemsRecycler?.GetAdapter() as IHotelAdapter)?.Destroy();
-			this.BreakfastItemsRecycler?.GetAdapter()?.Dispose();
-			this.BreakfastItemsRecycler?.SetAdapter(null);
-			base.OnDestroy();
-		}
-
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
-		}
-
 		public void HandleBreakfastMenuVersion(string version)
 		{
 			//Make an Async call to get the model from the server
@@ -841,12 +820,11 @@ namespace Hotel.Droid.Activities
 
 			this.MessageSnackBar?.Dismiss();
 			this.MessageSnackBar = null;
+						 
+			this.BreakfastRequestDialog?.Dismiss();
+			this.BreakfastRequestDialog = null;
 
-			//TODO:This should be called right??
-			//this.BreakfastRequestDialog?.Dismiss();
-			//this.BreakfastRequestDialog = null;
-
-			//Destroy the adapter so that is forcely recreatd
+			//Destroy the adapter so that is forcely recreated
 			(this.BreakfastItemsRecycler?.GetAdapter() as IHotelAdapter)?.Destroy();
 			this.BreakfastItemsRecycler?.GetAdapter()?.Dispose();
 			this.BreakfastItemsRecycler?.SetAdapter(null);

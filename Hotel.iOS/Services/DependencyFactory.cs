@@ -26,6 +26,7 @@ namespace Hotel.iOS.Services
                 builder.Register(c => new FileCache()).As<ICache>().SingleInstance();
                 builder.RegisterDecorator(typeof(InMemoryCache), typeof(ICache));
                 builder.Register(c => new ImagesKeysHolder()).As<IImagesKeysHolder>().SingleInstance();
+                builder.Register(c => new ECheckInService()).As<IECheckInService>().SingleInstance();
 
                 _container = builder.Build();
             }            

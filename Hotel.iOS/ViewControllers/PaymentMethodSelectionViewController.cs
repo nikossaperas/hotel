@@ -178,7 +178,7 @@ namespace Hotel.iOS
 
             HotelConfiguration hotelConfiguration = JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationJsonString);
 
-            bool shouldUseBiometricsFromConfiguration = hotelConfiguration.PaymentConfiguration.UseBiometrics;
+            bool shouldUseBiometricsFromConfiguration = hotelConfiguration?.PaymentConfiguration?.UseBiometrics ?? true;
 
             if (!shouldUseBiometricsFromConfiguration)
                 return false;

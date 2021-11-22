@@ -20,7 +20,10 @@ namespace Hotel.Droid.Services
         private Dictionary<string, MealMenuItemFlatModel> Basket { get; set; }
 
         private Subject<bool> NotificationsSubject;
+        
         public IObservable<bool> Notifications { get; }
+
+        public bool IsMealRequestCompleted { get; set; }
 
         public MealRequestBasket()
         {
@@ -30,6 +33,14 @@ namespace Hotel.Droid.Services
 				.SubscribeOn(TaskPoolScheduler.Default)
 				.ObserveOn(SynchronizationContext.Current)
 				.AsObservable();
+
+            this.MenuVersion = "InitNoVersion";
+        }
+
+        public void ResetMealMenu()
+		{
+            this.MealMenu = null;
+            this.MenuVersion = "InitNoVersion";
         }
 
         public void SetMenuModel(List<MealMenuItemFlatModel> menu, string version)
@@ -72,6 +83,11 @@ namespace Hotel.Droid.Services
             return this.Basket.Values.ToList();
         }
 
+        public string GetMenuVersion()
+		{
+            return this.MenuVersion;
+		}
+
         public void BasketChanged()
         {
             this.NotificationsSubject.OnNext(true);
@@ -104,6 +120,12 @@ namespace Hotel.Droid.Services
         public void ClearBasket()
         {
             this.Basket.Clear();
+            this.IsMealRequestCompleted = false;
+        }
+
+        public void CompleteMealRequest()
+        {
+            this.IsMealRequestCompleted = true;
         }
     }
 }
