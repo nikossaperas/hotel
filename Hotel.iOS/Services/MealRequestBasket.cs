@@ -23,6 +23,8 @@ namespace Hotel.iOS.Services
 
         public IObservable<bool> Notifications { get; }
 
+        public bool IsMealRequestCompleted { get; set; }
+
         public MealRequestBasket()
         {
             this.Basket = new Dictionary<string, MealMenuItemFlatModel>();
@@ -31,12 +33,24 @@ namespace Hotel.iOS.Services
                 .SubscribeOn(TaskPoolScheduler.Default)
                 .ObserveOn(SynchronizationContext.Current)
                 .AsObservable();
+
+            this.MenuVersion = "InitNoVersion";
         }
 
         public void SetMenuModel(List<MealMenuItemFlatModel> menu, string version)
         {
             this.MealMenu = menu;
             this.MenuVersion = version;
+        }
+
+        public List<MealMenuItemFlatModel> GetMenuModel()
+        {
+            return this.MealMenu;
+        }
+
+        public string GetMenuVersion()
+        {
+            return this.MenuVersion;
         }
 
         public void UpdateBasketItemsFromLatestMenu()
@@ -110,6 +124,18 @@ namespace Hotel.iOS.Services
         public void ClearBasket()
         {
             this.Basket.Clear();
+            this.IsMealRequestCompleted = false;
+        }
+
+        public void ResetMealMenu()
+        {
+            this.MealMenu = null;
+            this.MenuVersion = "InitNoVersion";
+        }
+
+        public void CompleteMealRequest()
+        {
+            this.IsMealRequestCompleted = true;
         }
     }
 }

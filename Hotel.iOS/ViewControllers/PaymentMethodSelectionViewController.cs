@@ -267,16 +267,21 @@ namespace Hotel.iOS
                 else if (this.RequestType == Enums.PaymentType.MealRequest)
                 {
                     message = iOSConstants.MealRequestPaymentSuccess;
+                    ServicesProvider.MealRequestBasket.CompleteMealRequest();
                 }
                 else if (this.RequestType == Enums.PaymentType.WineRequest)
                 {
                     message = iOSConstants.WineRequestPaymentSuccess;
+                    ServicesProvider.WineRequestBasket.CompleteWineRequest();
                 }
 
                 if (string.IsNullOrEmpty(message))
                     return;
 
-                Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                if (!UIHelpers.IsViewControllerVisible(this))
+                   return;
+
+                MainThread.BeginInvokeOnMainThread(() =>
                 {
                     DisableChargeTheRoomButton();
                     DisableCreditCardButton();
@@ -295,6 +300,7 @@ namespace Hotel.iOS
                         {
                             snackBar.Dismiss();
                             ServicesProvider.MealRequestBasket.ClearBasket();
+                            ServicesProvider.MealRequestBasket.CompleteMealRequest();
                             (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
                         }
                         else if (this.RequestType == Enums.PaymentType.WineRequest)
@@ -323,7 +329,7 @@ namespace Hotel.iOS
             }
             else
             {
-                Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                MainThread.BeginInvokeOnMainThread(() =>
                 {
                     EnableChargeTheRoomButton();
                     EnableCreditCardButton();
