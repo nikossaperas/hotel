@@ -14,6 +14,7 @@ namespace Framework.Models
         {
             List<MealMenuItemFlatModel> flatModels = new List<MealMenuItemFlatModel>();
             int flatOrder = 0;
+            
             foreach (MealMenuCategoryModel category in this.MenuCategories.OrderBy(c => c.Order))
             {
                 flatModels.Add(new MealMenuItemFlatModel { Title = category.Name, IsCategory = true, CategoryOrder = category.Order, Id = category.Id, Order = flatOrder });
@@ -31,7 +32,7 @@ namespace Framework.Models
                     mealMenuItemFlatModel.Title = mealMenuItemModel.Title;
                     mealMenuItemFlatModel.IsAvailable = mealMenuItemModel.IsAvailable;
                     mealMenuItemFlatModel.IsCategory = false;
-                    mealMenuItemFlatModel.Order = flatOrder;
+                    mealMenuItemFlatModel.Order = flatOrder;                    
                     flatModels.Add(mealMenuItemFlatModel);
                     flatOrder++;
                 }

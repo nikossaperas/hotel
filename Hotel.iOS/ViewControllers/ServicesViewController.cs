@@ -132,6 +132,8 @@ namespace Hotel.iOS
                 return;
 
             ServicesProvider.MealRequestBasket.ClearBasket();
+            ServicesProvider.MealRequestBasket.ResetMealMenu();
+
             GoToViewController(iOSEnums.Controllers.MealRequestViewController);
         }
 

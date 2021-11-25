@@ -45,6 +45,16 @@ namespace Hotel.iOS
 				: new UIColor(UIHelpers.GetCGColorFromRGB(27f, 49f, 71f));
 
 			BindSubscriptions();
+			InitFlow();
+		}
+
+		private void InitFlow()
+        {
+			if (ServicesProvider.MealRequestBasket.IsMealRequestCompleted)
+			{
+				(UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
+				return;
+			}
 		}
 
 		private void Initialize()
@@ -161,6 +171,7 @@ namespace Hotel.iOS
 		public override void Activated()
 		{
 			BindSubscriptions();
+			InitFlow();
 
 			this.NotesViewController?.Activated();
 

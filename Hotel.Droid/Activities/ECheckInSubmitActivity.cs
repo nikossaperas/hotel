@@ -158,9 +158,11 @@ namespace Hotel.Droid.Activities
 								if (eCheckInPostRequestResultsResponse.IsSuccessStatusCode)
 								{
 									//Disable the submit button - show succes alert
-									this.ECheckInSubmitDialog = new CustomAlertDialog(this, "Your documents have beed submited!", cancelAnimation: false);
+									this.ECheckInSubmitDialog = new CustomAlertDialog(this, "Your documents have beed submited!", cancelAnimation: false);									 
 									this.ECheckInSubmitDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), new ECheckInSubmitDialogListener(this));
 									this.ECheckInSubmitDialog.SetCancelable(false);
+									this.ECheckInSubmitDialog.SetAnimationAndPlay("requested_service_accepted.json");
+
 									this.ECheckInSubmitDialog.Show();
 								}
 								else

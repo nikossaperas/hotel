@@ -16,10 +16,10 @@ namespace Hotel.Droid.Activities
 		private Snackbar lostInternetAccessSnackBar;
 		public View ParentView { get; set; }
 
-		public override void OnCreate(Bundle savedInstanceState, PersistableBundle persistentState)
-		{
-			base.OnCreate(savedInstanceState, persistentState);
+		protected override void OnCreate(Bundle savedInstanceState)
+		{ 
 			Xamarin.Essentials.Platform.Init(this, savedInstanceState);
+			base.OnCreate(savedInstanceState);
 		}
 
 		public override void OnRequestPermissionsResult(int requestCode, string[] permissions, [GeneratedEnum] Android.Content.PM.Permission[] grantResults)
@@ -55,7 +55,7 @@ namespace Hotel.Droid.Activities
 			Snackbar snackBar = Snackbar.Make(FindViewById(Android.Resource.Id.Content), Resource.String.InternetAccessReestablished, Snackbar.LengthShort);
 			snackBar.View.SetBackgroundColor(Android.Graphics.Color.DarkGreen);
 			snackBar.Show();
-		}		
+		}
 
 		public override void OnTrimMemory([GeneratedEnum] TrimMemory level)
 		{
