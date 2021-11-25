@@ -39,7 +39,7 @@ namespace Api.Services.Notifications
 
 				await this.NotificationsService.SaveNotification(Utils.GetCurrentLocalDateTime().Date, Enums.NotificationType.DidYouKnow);
 
-				IList<Reservation> runningReservations = (await ReservationsService.GetRunningReservations()).ToList();
+				IList<Reservation> runningReservations = (await this.ReservationsService.GetRunningReservations()).ToList();
 
 				foreach (Reservation runningReservation in runningReservations)
 				{
@@ -62,6 +62,32 @@ namespace Api.Services.Notifications
 							await this.AzureNotificationsService.SendDidYouKnowNotification("Did you know?", tag);
 						}
 					}
+				}
+			}
+			catch (Exception ex)
+			{
+				Logger.LogError(ex, ex.Message);
+			}
+		}
+
+		public async Task SendDidYouKnowNotificationToEmail(string email)
+		{
+			try
+			{
+				IList<Reservation> reservationsForEmail = (await ReservationsService.GetReservationsForEmail(email)).ToList();
+
+				foreach (Reservation reservationForEmail in reservationsForEmail)
+				{
+					//InstallationIds for every ReservationCode
+					IList<ClientInstallation> clientInstallations = (await this.ReservationsService.GetInstallationsForReservationCode(reservationForEmail.ReservationCode)).ToList();
+
+					foreach (string tag in clientInstallations.Select(ci => ci.InstallationId))
+					{
+						//Sending notification to specific instalationId(tag)!
+						this.Logger.LogInformation($"Sending DidYouKnow notification on {Utils.GetCurrentLocalDateTime():dd/MM/yyyy HH:mm} to tag: {tag}");
+						await this.AzureNotificationsService.SendDidYouKnowNotification("Did you know?", tag);
+					}
+
 				}
 			}
 			catch (Exception ex)

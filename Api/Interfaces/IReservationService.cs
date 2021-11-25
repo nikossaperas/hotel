@@ -19,5 +19,6 @@ namespace Api.Interfaces
 		Task<byte[]> GetIdentificationDocumentEncryptionKey(string reservationCode);
 		Task<byte[]> GetTermsOfServiceEncryptionKey(string reservationCode);
 		Task CreatePMSReservations();
+		Task<IEnumerable<Reservation>> GetReservationsForEmail(string email);
 	}
 }

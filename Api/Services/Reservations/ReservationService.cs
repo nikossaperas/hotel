@@ -353,6 +353,25 @@ namespace Api.Services.Reservations
 			return reservations;
 		}
 
+		public async Task<IEnumerable<Reservation>> GetReservationsForEmail(string email)
+		{
+			IEnumerable<Reservation> reservations = new List<Reservation>();
+
+			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			{
+				await connection.OpenAsync();
+
+				string sqlStatement =
+					@"Select * from Reservations
+					WHERE Email = @Email;";
+
+				reservations = await connection.QueryAsync<Reservation>(sqlStatement, param: new { @Email = email });
+			}
+
+			return reservations;
+		}
+
+
 		public async Task<IEnumerable<ClientInstallation>> GetInstallationsForReservationCode(string reservationCode)
 		{
 			IEnumerable<ClientInstallation> clientInstallations = new List<ClientInstallation>();
