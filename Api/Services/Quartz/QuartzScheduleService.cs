@@ -89,6 +89,16 @@ namespace Api.Services.Quartz
 						await RemoveCreatePMSReservationsScheduleFromQuartz();
 					}
 
+					//InProgress Requests Reconciliation
+					if (this.ApiConfiguration.Settings.ApiSettings.InProgressRequestsReconciliation.Enabled)
+					{
+						await AddInProgressRequestsReconciliationScheduleToQuartz();
+					}
+					else
+					{
+						await RemoveInProgressRequestsReconciliationScheduleFromQuartz();
+					}
+
 					//await AddBasicServicesCleanUpScheduleToQuartz();
 				});
 			}
@@ -127,6 +137,16 @@ namespace Api.Services.Quartz
 		public async Task RemoveGoodbyeNotificationsScheduleFromQuartz()
 		{
 			TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.GoodbyeNotificationsTriggerId, ScheduleConstants.GoodbyeNotificationsGroupName);
+
+			if (await Scheduler.CheckExists(jobTriggerKey))
+			{
+				await Scheduler.UnscheduleJob(jobTriggerKey);
+			}
+		}
+
+		public async Task RemoveInProgressRequestsReconciliationScheduleFromQuartz()
+		{
+			TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.InProgressRequestsReconciliationTriggerId, ScheduleConstants.InProgressRequestsReconciliationGroupName);
 
 			if (await Scheduler.CheckExists(jobTriggerKey))
 			{
@@ -259,6 +279,35 @@ namespace Api.Services.Quartz
 			await Task.CompletedTask;
 		}
 
+		public async Task AddInProgressRequestsReconciliationScheduleToQuartz()
+		{
+			await RemoveInProgressRequestsReconciliationScheduleFromQuartz();
+
+			int hour = this.ApiConfiguration.Settings.ApiSettings.InProgressRequestsReconciliation.Hour;
+			int minutes = this.ApiConfiguration.Settings.ApiSettings.InProgressRequestsReconciliation.Minutes;
+
+			DateTime greeceStartDateTime = Utils.GetCurrentLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
+			DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
+
+			IJobDetail goodbyeNotificationsJob = JobBuilder.Create<InProgressRequestsReconciliationJob>()
+				.WithIdentity(ScheduleConstants.InProgressRequestsReconciliationJobName + "_" + ScheduleConstants.InProgressRequestsReconciliationTriggerId, ScheduleConstants.InProgressRequestsReconciliationGroupName)
+				.UsingJobData("StartTime", startDateTime.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture))
+				.StoreDurably(false)
+				.RequestRecovery(true)
+				.Build();
+
+			ITrigger jobTrigger = TriggerBuilder.Create()
+				.WithIdentity(ScheduleConstants.InProgressRequestsReconciliationTriggerId, ScheduleConstants.InProgressRequestsReconciliationGroupName)
+				.WithSchedule(CronScheduleBuilder.DailyAtHourAndMinute(startDateTime.Hour, startDateTime.Minute))
+				.Build();
+
+			await Scheduler.ScheduleJob(goodbyeNotificationsJob, jobTrigger);
+
+			this.Logger.LogInformation("Added InProgress Requests Reconciliation Job to quartz..");
+
+			await Task.CompletedTask;
+		}
+
 		public async Task AddCreatePMSReservationsScheduleToQuartz()
 		{
 			await RemoveCreatePMSReservationsScheduleFromQuartz();
@@ -340,6 +389,10 @@ namespace Api.Services.Quartz
 
 			if (this.ApiConfiguration.Settings.ApiSettings.GoodbyeNotificationsTime.Enabled)
 				await AddGoodbyeNotificationsScheduleToQuartz();
+
+			if (this.ApiConfiguration.Settings.ApiSettings.InProgressRequestsReconciliation.Enabled)
+				await AddInProgressRequestsReconciliationScheduleToQuartz();
+
 			//await AddBasicServicesCleanUpScheduleToQuartz();
 
 			await Scheduler.Start();
@@ -403,6 +456,10 @@ namespace Api.Services.Quartz
 			public const string GoodbyeNotificationsTriggerId = "GoodbyeNotificationsTriggerId";
 			public const string GoodbyeNotificationsGroupName = "GoodbyeNotificationsGroupName";
 			public const string GoodbyeNotificationsJobName = "GoodbyeNotificationsJobName";
+
+			public const string InProgressRequestsReconciliationTriggerId = "InProgressRequestsReconciliationTriggerId";
+			public const string InProgressRequestsReconciliationGroupName = "InProgressRequestsReconciliationGroupName";
+			public const string InProgressRequestsReconciliationJobName = "InProgressRequestsReconciliationJobName";
 		}
 	}
 

@@ -27,7 +27,7 @@ namespace Api.Services.Quartz
 
 			try
 			{
-				IFirebaseRestClientService firebaseClientService = this.ChildLifeTimeScope.Resolve<IFirebaseRestClientService>();
+				IHotelServices firebaseClientService = this.ChildLifeTimeScope.Resolve<IHotelServices>();
 					
 				List<Task> tasks = new List<Task>
 				{

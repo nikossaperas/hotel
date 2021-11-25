@@ -32,13 +32,83 @@ namespace Api.Services.HotelServices
 			this.AzureNotificationsService = azureNotificationsService;
 			this.Localizer = localizer;
 		}
-
-		public async Task<bool> UpdateBasicServiceRequestStatus(string hotelServiceType, string requestKey, int newStatus, string partnerInstallationId, string userFirebaseToken)
+ 
+		public async Task ClearServiceRequests<T>() where T : IRequestModel
 		{
-			bool firebaseAuthorized = await this.FirebaseAuthService.VerifyFirebaseAuthToken(userFirebaseToken);
+			try
+			{
+				List<T> entries = await this.FirebaseRestClientService.GetCollectionItems<T>(Utils.GetFirebaseCollectionPath<T>());
 
-			if (!firebaseAuthorized)
-				throw new UnauthorizedAccessException();
+				//Remove all service requests that made two days before
+				List<T> entriesForRemoval = entries.Where(m => (Utils.GetCurrentLocalDateTime() - Utils.GetDateFromUnixTimeMilliseconds(m.RequestTime)).TotalHours >= 48).ToList();
+
+				if (entriesForRemoval.Any())
+				{
+					List<Task> tasks = new List<Task>();
+					tasks.AddRange(entriesForRemoval.Select(modelForRemoval => { return this.FirebaseRestClientService.DeleteCollectionItem<T>(modelForRemoval); }));
+
+					Task entriesRemovalTasks = Task.WhenAll(tasks);
+
+					try
+					{
+						await entriesRemovalTasks;
+					}
+					catch (Exception)
+					{
+						entriesRemovalTasks.Exception.InnerExceptions.ToList().ForEach(e => this.Logger.LogError(e, e.Message));
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+			}
+		}
+
+		public async Task ReconcilePendingServiceRequests<T>() where T : IRequestModel
+		{
+			try
+			{
+				List<T> inprogressServiceRequests = await GetServiceRequestsFromPropertyValue<T>("Status", ((int)Enums.TransferRequestStatus.InProgress).ToString());
+
+				//Remove all service requests that made one day before
+				List<T> entriesForRemoval = inprogressServiceRequests.Where(m => (Utils.GetCurrentLocalDateTime() - Utils.GetDateFromUnixTimeMilliseconds(m.RequestTime)).TotalHours >= 24).ToList();
+
+				if (entriesForRemoval.Any())
+				{
+					List<Task> tasks = new List<Task>();
+					tasks.AddRange(entriesForRemoval.Select(modelForRemoval =>
+					{
+						return UpdateServiceRequestStatus(typeof(T).Name, modelForRemoval.Key, (int)Enums.TransferRequestStatus.SystemCanceled, "NaN" , userFirebaseToken: null, veifyFirebaseToken: false);
+					}));
+
+					Task entriesRemovalTasks = Task.WhenAll(tasks);
+
+					try
+					{
+						await entriesRemovalTasks;
+					}
+					catch (Exception)
+					{
+						entriesRemovalTasks.Exception.InnerExceptions.ToList().ForEach(e => this.Logger.LogError(e, e.Message));
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+			}
+		}
+
+		public async Task<bool> UpdateBasicServiceRequestStatus(string hotelServiceType, string requestKey, int newStatus, string partnerInstallationId, string userFirebaseToken, bool veifyFirebaseToken = true)
+		{
+			if (veifyFirebaseToken)
+			{
+				bool firebaseAuthorized = await this.FirebaseAuthService.VerifyFirebaseAuthToken(userFirebaseToken);
+
+				if (!firebaseAuthorized)
+					throw new UnauthorizedAccessException();
+			}
 
 			bool result = default;
 
@@ -155,12 +225,16 @@ namespace Api.Services.HotelServices
 			return result;
 		}
 
-		public async Task<bool> UpdateServiceRequestStatus(string hotelServiceType, string requestKey, int newStatus, string partnerInstallationId, string userFirebaseToken)
+		public async Task<bool> UpdateServiceRequestStatus(string hotelServiceType, string requestKey, int newStatus, string partnerInstallationId, string userFirebaseToken, bool veifyFirebaseToken = true)
 		{
-			bool firebaseAuthorized = await this.FirebaseAuthService.VerifyFirebaseAuthToken(userFirebaseToken);
+			if (veifyFirebaseToken)
+			{
+				bool firebaseAuthorized = await this.FirebaseAuthService.VerifyFirebaseAuthToken(userFirebaseToken);
 
-			if (!firebaseAuthorized)
-				throw new UnauthorizedAccessException();
+				if (!firebaseAuthorized)
+					throw new UnauthorizedAccessException();
+
+			}
 
 			bool result = default;
 
@@ -173,7 +247,7 @@ namespace Api.Services.HotelServices
 					int currentStatus;
 					string installationId;
 					string jsonPatch;
-				
+
 					switch (hotelServiceType)
 					{
 						case nameof(MealRequest):
@@ -206,7 +280,7 @@ namespace Api.Services.HotelServices
 								{
 									return false;
 								}
-								
+
 								this.Logger.LogInformation($"Updating Status Request for {hotelServiceType} with key {requestKey} - current status {((BreakfastRequest)currentModel).Status} - new status {(Enums.BasicServiceRequestsStatus)newStatus}");
 								jsonPatch = GetJsonPatchForStatusUpdate(installationId, newStatus, partnerInstallationId);
 
@@ -263,7 +337,7 @@ namespace Api.Services.HotelServices
 								this.Logger.LogInformation($"Updated Status Result for {hotelServiceType} with key {requestKey} - current status {(Enums.MealRequestStatus)currentStatus} - new status {(Enums.MealRequestStatus)newStatus} - Success: {result} ");
 								break;
 							}
-							case nameof(BreakfastRequest):
+						case nameof(BreakfastRequest):
 							{
 								this.Logger.LogInformation($"Updated Status Result for {hotelServiceType} with key {requestKey} - current status {(Enums.BasicServiceRequestsStatus)currentStatus} - new status {(Enums.BasicServiceRequestsStatus)newStatus} - Success: {result} ");
 								break;
@@ -383,24 +457,13 @@ namespace Api.Services.HotelServices
 			}
 		}
 
-		public async Task<List<IRequestModel>> GetServiceRequestsFromPropertyValue(string hotelServiceType, string filterProperty, string filterValue)
+		public async Task<List<T>> GetServiceRequestsFromPropertyValue<T>(string filterProperty, string filterValue) where T : IRequestModel
 		{
-			List<IRequestModel> results = null;
+			List<T> results = null;
 			try
 			{
-				switch (hotelServiceType)
-				{
-					case nameof(BaggageRequest):
-						{
-							string collectionItemUrlPath = Utils.GetFirebaseCollectionItemWithFilterPath<BaggageRequest>(filterProperty, filterValue);
-							results = (await this.FirebaseRestClientService.GetCollectionItems<BaggageRequest>(collectionItemUrlPath)).ToList<IRequestModel>();
-							break;
-						}
-					default:
-						{
-							return null;
-						}
-				}
+				string collectionItemUrlPath = Utils.GetFirebaseCollectionItemWithFilterPath<T>(filterProperty, filterValue);
+				results = await this.FirebaseRestClientService.GetCollectionItems<T>(collectionItemUrlPath);
 			}
 			catch (Exception ex)
 			{
@@ -410,26 +473,25 @@ namespace Api.Services.HotelServices
 			return results;
 		}
 
-		public async Task<List<IRequestModel>> GetRequestsForRoomNumber<T>(string roomNumber) where T : IRequestModel
+		public async Task<List<T>> GetRequestsForRoomNumber<T>(string roomNumber) where T : IRequestModel
 		{
-			List<IRequestModel> baggageRequests = new List<IRequestModel>();
 			try
 			{
-				baggageRequests = (await GetServiceRequestsFromPropertyValue(typeof(T).Name, "RoomNumber", roomNumber));
+				return await GetServiceRequestsFromPropertyValue<T>("RoomNumber", roomNumber);
 			}
 			catch (Exception ex)
 			{
 				this.Logger.LogError(ex, ex.Message);
 			}
 
-			return baggageRequests;
+			return null;
 		}
 
 		public async Task<IRequestModel> GetLatestAcceptedBaggageRequest(string roomNumber)
 		{
-			List<BaggageRequest> baggageRequests = (await GetRequestsForRoomNumber<BaggageRequest>(roomNumber)).ConvertAll(item => item as BaggageRequest);
+			List<BaggageRequest> baggageRequests = await GetRequestsForRoomNumber<BaggageRequest>(roomNumber);
 
-			if (!baggageRequests.Any())
+			if (baggageRequests == null || !baggageRequests.Any())
 				return null;
 
 			BaggageRequest latestAcceptedBaggageRequest = baggageRequests.Where(request => request.Status == Enums.BasicServiceRequestsStatus.Accepted).OrderByDescending(r => Utils.GetDateFromUnixTimeMilliseconds(r.RequestTime)).FirstOrDefault();
@@ -788,6 +850,11 @@ namespace Api.Services.HotelServices
 					return false;
 				}
 			}
+			//From any Status to System Canceled
+			else if (newStatus == (int)Enums.TransferRequestStatus.SystemCanceled)
+			{
+				return true;
+			}
 
 			return false;
 		}
@@ -891,7 +958,7 @@ namespace Api.Services.HotelServices
 			}
 		}
 
-	    private bool ShouldSendNotificationForBreakfastServiceRequest(int newStatus, int currentStatus)
+		private bool ShouldSendNotificationForBreakfastServiceRequest(int newStatus, int currentStatus)
 		{
 			//From Keep to Accepted 
 			if (newStatus == (int)Enums.BasicServiceRequestsStatus.Accepted)
@@ -953,6 +1020,5 @@ namespace Api.Services.HotelServices
 
 			return jsonUpdatePart;
 		}
-
 	}
 }
