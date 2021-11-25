@@ -104,7 +104,7 @@ namespace Hotel.iOS
                         this.Events = Newtonsoft.Json.JsonConvert.DeserializeObject<List<Notification>>(eventsJsonString);
                         this.Event = this.Events.FirstOrDefault(e => e.Id.ToString() == this.EventId);
 
-                        InvokeOnMainThread(() =>
+                        Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                         {
                             if (!UIHelpers.IsViewControllerVisible(this))
                                 return;
@@ -123,7 +123,7 @@ namespace Hotel.iOS
                     {
                         Crashes.TrackError(ex);
 
-                        InvokeOnMainThread(() =>
+                        Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                         {
                             if (!UIHelpers.IsViewControllerVisible(this))
                                 return;

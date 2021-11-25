@@ -131,10 +131,8 @@ namespace Hotel.Droid.Activities
 			string appCenterInstallId = HotelApplication.Instance.InstallationId;
 			string reservationCode = (await SecureStorage.GetAsync("ReservationCode")).ToString();
 			string roomNumber = (await SecureStorage.GetAsync("RoomNumber")).ToString();
-			string email = (await SecureStorage.GetAsync("Email")).ToString();
-			string userIdentifier = Utils.GetUserIdentifier(roomNumber, email);
-
-			this.BasicServiceRequestModel = BasicServiceRequestModelsFactory.NewServiceRequest(appCenterInstallId, reservationCode, int.Parse(roomNumber), userIdentifier, actionData);
+			
+			this.BasicServiceRequestModel = BasicServiceRequestModelsFactory.NewServiceRequest(appCenterInstallId, reservationCode, roomNumber, actionData);
 
 			this.FirebaseBasicServiceRequestPostTask = new FirebaseBasicServiceRequestsPostTask(this, this.BasicServiceRequestModel, this.ServiceRequestCollectionName, this.ServiceType);
 			this.FirebaseBasicServiceRequestPostTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
@@ -477,19 +475,6 @@ namespace Hotel.Droid.Activities
 		{
 			Init();
 			base.OnResume();
-		}
-
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
 		}
 
 		public void HandleServiceRequestStatusChange(string status, string key)

@@ -40,6 +40,7 @@ namespace Hotel.Droid.Fragments
 		private CardView partnerCardView;
 		private FloatingActionButton logOutButton;
 		private ScrollView verifyReservationScrollView;
+		private Button eCheckInButton;
 
 		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
 		{
@@ -58,10 +59,11 @@ namespace Hotel.Droid.Fragments
 			this.logOutButton = this.View.FindViewById<FloatingActionButton>(Resource.Id.fragment_verify_reservation_log_out_fab);
 			this.verifyReservationScrollView = this.View.FindViewById<ScrollView>(Resource.Id.scrollview_fragment_verify_reservation);
 			this.administrationButton = this.View.FindViewById<Button>(Resource.Id.btn_partner_administration);
+			this.eCheckInButton = this.View.FindViewById<Button>(Resource.Id.btn_echeckin_submit);
 
 			if (this.reservationCodeEditText == null || this.submitProgress == null || this.submitButton == null ||
 				this.qrCodeButton == null || this.explanatoryTextView == null || this.verifyReservationCardView == null ||
-				this.logOutButton == null | this.verifyReservationScrollView == null || this.administrationButton == null)
+				this.logOutButton == null | this.verifyReservationScrollView == null || this.administrationButton == null || this.eCheckInButton == null)
 				return;
 
 			this.VerifyResevationClickRegulator = new ClickRegulator();
@@ -73,17 +75,18 @@ namespace Hotel.Droid.Fragments
 						   UIHelper.GetDarkTransparentColor(),  UIHelper.GetDarkTransparentColor()
 			});
 
-			submitButton.Click -= SubmitButton_Click;
-			logOutButton.Click -= LogOutButton_Click;
-			qrCodeButton.Click -= QrCodeButton_Click;
-			administrationButton.Click -= AdministrationButton_Click;
+			BindSubscriptions();
+			InitFlow();
+		}
 
-			submitButton.Click += SubmitButton_Click;
-			logOutButton.Click += LogOutButton_Click;
-			qrCodeButton.Click += QrCodeButton_Click;
-			administrationButton.Click += AdministrationButton_Click;
+		private void ECheckInButton_Click(object sender, EventArgs e)
+		{
+			bool isECheckInCompleted = ServicesProvider.ECheckInService.IsECheckinServiceCompleted();
+			if (isECheckInCompleted)
+				return;
 
-			SetPage();
+			Intent echeckInTermsActivityIntent = new Intent(Android.App.Application.Context, typeof(ECheckInTermsActivity));
+			this.Activity.StartActivity(echeckInTermsActivityIntent);
 		}
 
 		private void AdministrationButton_Click(object sender, EventArgs e)
@@ -141,7 +144,7 @@ namespace Hotel.Droid.Fragments
 
 			this.VerifyResevationClickRegulator.Reset(nameof(VerifyReservationFragment));
 
-			SetPage();
+			InitFlow();
 		}
 
 		private void SubmitButton_Click(object sender, EventArgs e)
@@ -195,12 +198,24 @@ namespace Hotel.Droid.Fragments
 					UIHelper.ShowAlert(this.Activity, this.Activity.GetString(Resource.String.general_thank_you_message));
 				}
 
-				SetPage();
+				InitFlow();
 			}
 		}
 
-		private void SetPage()
+		private void InitFlow()
 		{
+			bool isECheckInCompleted = ServicesProvider.ECheckInService.IsECheckinServiceCompleted();
+			if (!isECheckInCompleted)
+			{
+				this.eCheckInButton.Text = "E-CHECKIN";
+				this.eCheckInButton.SetBackgroundResource(Resource.Drawable.button_ripple);
+			}
+			else
+			{
+				this.eCheckInButton.Text = "E-CHECKEDIN";
+				this.eCheckInButton.SetBackgroundResource(Resource.Drawable.button_green);
+			}
+
 			Task.Run(async () =>
 			{
 				string isPartner = await SecureStorage.GetAsync("isPartner");
@@ -216,7 +231,7 @@ namespace Hotel.Droid.Fragments
 						verifyReservationCardView.Visibility = ViewStates.Gone;
 						partnerCardView.Visibility = ViewStates.Visible;
 						explanatoryTextView.Text = this.Activity.GetString(Resource.String.verify_partners_explenatorytext);
-
+						eCheckInButton.Visibility = ViewStates.Gone;
 					});
 				}
 				else
@@ -238,7 +253,7 @@ namespace Hotel.Droid.Fragments
 							explanatoryTextView.Text = String.Format(this.Activity.GetString(Resource.String.verify_reservation_already_verified), roomNumber, checkoutDate);
 							verifyReservationCardView.Visibility = ViewStates.Gone;
 							partnerCardView.Visibility = ViewStates.Gone;
-
+							eCheckInButton.Visibility = ViewStates.Visible;
 						});
 					}
 					else
@@ -252,7 +267,7 @@ namespace Hotel.Droid.Fragments
 							explanatoryTextView.Text = this.Activity.GetString(Resource.String.verify_reservation_explenatorytext);
 							verifyReservationCardView.Visibility = ViewStates.Visible;
 							partnerCardView.Visibility = ViewStates.Gone;
-
+							eCheckInButton.Visibility = ViewStates.Gone;
 						});
 					}
 
@@ -284,7 +299,7 @@ namespace Hotel.Droid.Fragments
 				imm?.HideSoftInputFromWindow(base.View.WindowToken, Android.Views.InputMethods.HideSoftInputFlags.None);
 			}
 
-			SetPage();
+			InitFlow();
 		}
 
 		public override void OnStop()
@@ -307,12 +322,28 @@ namespace Hotel.Droid.Fragments
 			return !string.IsNullOrEmpty(reservationCodeEditText.Text);
 		}
 
+		private void BindSubscriptions()
+		{
+			submitButton.Click -= SubmitButton_Click;
+			logOutButton.Click -= LogOutButton_Click;
+			qrCodeButton.Click -= QrCodeButton_Click;
+			administrationButton.Click -= AdministrationButton_Click;
+			eCheckInButton.Click -= ECheckInButton_Click;
+
+			submitButton.Click += SubmitButton_Click;
+			logOutButton.Click += LogOutButton_Click;
+			qrCodeButton.Click += QrCodeButton_Click;
+			administrationButton.Click += AdministrationButton_Click;
+			eCheckInButton.Click += ECheckInButton_Click;
+		}
+
 		public void DisposeSubscriptions()
 		{
 			submitButton.Click -= SubmitButton_Click;
 			logOutButton.Click -= LogOutButton_Click;
 			qrCodeButton.Click -= QrCodeButton_Click;
 			administrationButton.Click -= AdministrationButton_Click;
+			eCheckInButton.Click -= ECheckInButton_Click;
 
 			verifyReservationTask?.Cancel(true);
 			verifyReservationTask = null;
@@ -362,7 +393,6 @@ namespace Hotel.Droid.Fragments
 							await SecureStorage.SetAsync("CheckinDate", this.authorizationModel.CheckinDate);
 							await SecureStorage.SetAsync("CheckoutDate", this.authorizationModel.CheckoutDate);
 							await SecureStorage.SetAsync("ReservationCode", this.reservationCode);
-							await SecureStorage.SetAsync("Email", this.authorizationModel.Email);
 							await SecureStorage.SetAsync("RoomNumber", this.authorizationModel.RoomNumber);
 
 							await ServicesProvider.FirebaseClient.Authorize();

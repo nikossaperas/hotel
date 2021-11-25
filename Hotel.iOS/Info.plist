@@ -13,7 +13,7 @@
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>The app needs to access your location: Firstly to verify that when you request a service you are in Mykonos island and secondly to provide transfer to and from your current location.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>The app needs access to the camera to scan the QR code.</string>
+	<string>The app needs access to the camera to scan the QR code and capture your Identification Document.</string>
 	<key>NSCalendarsUsageDescription</key>
 	<string>The app would like to use your calendar</string>
 	<key>CFBundleDisplayName</key>
@@ -21,9 +21,9 @@
 	<key>CFBundleIdentifier</key>
 	<string>com.RealTimeMechanics.Hotel.ios</string>
 	<key>CFBundleShortVersionString</key>
-	<string>15.0</string>
+	<string>17.0</string>
 	<key>CFBundleVersion</key>
-	<string>15.0</string>
+	<string>17.0</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>MinimumOSVersion</key>
@@ -72,5 +72,7 @@
 		<string>Laila_Regular.ttf</string>
 		<string>Laila_SemiBold.ttf</string>
 	</array>
+	<key>NSFaceIDUsageDescription</key>
+	<string>The app needs to access your biometrics: In order to verify that any applied charges are reliably approved.</string>
 </dict>
 </plist>

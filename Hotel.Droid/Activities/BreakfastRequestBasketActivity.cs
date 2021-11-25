@@ -192,27 +192,6 @@ namespace Hotel.Droid.Activities
 			base.OnResume();
 		}
 
-		protected override void OnDestroy()
-		{
-			(this.BreakfastItemsRecycler?.GetAdapter() as IHotelAdapter)?.Destroy();
-			this.BreakfastItemsRecycler?.GetAdapter()?.Dispose();
-			this.BreakfastItemsRecycler?.SetAdapter(null);
-			base.OnDestroy();
-		}
-
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
-		}
-
 		public void HandleBreakfastMenuVersion(string version)
 		{
 			//Make an Async call to get the model from the server
@@ -256,11 +235,9 @@ namespace Hotel.Droid.Activities
 			{
 				string appCenterInstallId = HotelApplication.Instance.InstallationId;
 				string reservationCode = (await SecureStorage.GetAsync("ReservationCode")).ToString();
-				string roomNumber = (await SecureStorage.GetAsync("RoomNumber")).ToString();
-				string email = (await SecureStorage.GetAsync("Email")).ToString();
-				string userIdentifier = Utils.GetUserIdentifier(roomNumber, email);
-
-				this.BreakfastRequest = BreakfastRequestModelFactory.NewBreakfastRequest(appCenterInstallId, reservationCode, int.Parse(roomNumber), userIdentifier, notes, ServicesProvider.BreakfastRequestBasket.GetBasketItems());
+				string roomNumber = (await SecureStorage.GetAsync("RoomNumber")).ToString();				
+				
+				this.BreakfastRequest = BreakfastRequestModelFactory.NewBreakfastRequest(appCenterInstallId, reservationCode, roomNumber, notes, ServicesProvider.BreakfastRequestBasket.GetBasketItems());
 
 				string breakfastRequestKey = null;
 				bool refreshMenu = false;
@@ -843,12 +820,11 @@ namespace Hotel.Droid.Activities
 
 			this.MessageSnackBar?.Dismiss();
 			this.MessageSnackBar = null;
+						 
+			this.BreakfastRequestDialog?.Dismiss();
+			this.BreakfastRequestDialog = null;
 
-			//TODO:This should be called right??
-			//this.BreakfastRequestDialog?.Dismiss();
-			//this.BreakfastRequestDialog = null;
-
-			//Destroy the adapter so that is forcely recreatd
+			//Destroy the adapter so that is forcely recreated
 			(this.BreakfastItemsRecycler?.GetAdapter() as IHotelAdapter)?.Destroy();
 			this.BreakfastItemsRecycler?.GetAdapter()?.Dispose();
 			this.BreakfastItemsRecycler?.SetAdapter(null);

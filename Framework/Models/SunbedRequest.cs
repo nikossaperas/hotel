@@ -34,8 +34,7 @@ namespace Framework.Models
 				RoomNumber = this.RoomNumber,
 				Status = this.Status,
 				SunbedNumber = this.SunbedNumber,
-				TimeInterval = this.TimeInterval,
-				UserIdentifier = this.UserIdentifier
+				TimeInterval = this.TimeInterval,			
 			};
 		}		
 	}	

@@ -42,8 +42,7 @@ namespace Hotel.Droid.Factories
 			bool haveOnRoom = bool.Parse(snapshot.Child("HaveOnRoom").Value.ToString());
 			string id = snapshot.Child("Id").Value.ToString();
 			string installationId = snapshot.Child("InstallationId").Value.ToString();
-			string notes = snapshot.Child("Notes").Value.ToString();
-			string userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
+			string notes = snapshot.Child("Notes").Value.ToString();			
 			string total = snapshot.Child("Total").Value.ToString();
 			string paymentMethod = snapshot.Child("PaymentMethod").Value.ToString();
 			string payment3DSecureRedirectUrl = snapshot.Child("Payment3DSecureRedirectUrl").Value.ToString();
@@ -58,12 +57,11 @@ namespace Hotel.Droid.Factories
 				HaveOnRoom = haveOnRoom,
 				Id = id,
 				InstallationId = installationId,
-				Notes = notes,
-				UserIdentifier = userIdentifier,
+				Notes = notes,			
 				Payment3DSecureRedirectUrl = payment3DSecureRedirectUrl,
 				PaymentMethod = paymentMethod,
 				Total = total,
-				RoomNumber = int.Parse(roomNumber),
+				RoomNumber = roomNumber,
 				ReservationCode = reservationCode
 			};
 
@@ -108,8 +106,7 @@ namespace Hotel.Droid.Factories
 			haspMapModel.Put("HaveOnRoom", model.HaveOnRoom);
 			haspMapModel.Put("Total", model.Total);
 			haspMapModel.Put("Notes", model.Notes);
-			haspMapModel.Put("Payment3DSecureRedirectUrl", model.Payment3DSecureRedirectUrl);
-			haspMapModel.Put("UserIdentifier", model.UserIdentifier);
+			haspMapModel.Put("Payment3DSecureRedirectUrl", model.Payment3DSecureRedirectUrl);			
 			haspMapModel.Put("RoomNumber", model.RoomNumber);
 			haspMapModel.Put("PaymentMethod", model.PaymentMethod);
 

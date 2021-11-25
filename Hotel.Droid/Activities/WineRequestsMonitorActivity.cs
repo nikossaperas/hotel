@@ -54,16 +54,21 @@ namespace Hotel.Droid.Activities
 			if (this.ParentView == null || this.tabLayout == null || this.viewFlipper == null)
 				return;
 
-			this.tabLayout.ClearOnTabSelectedListeners();
-			this.tabLayout.TabSelected += TabSelectedListener;
-
 			int displayedChild = this.Intent?.GetIntExtra("WineRequestMonitorDisplayedPage", (int)WineRequestsMonitorPages.WineRequestsPage) ?? (int)WineRequestsMonitorPages.WineRequestsPage;
 			this.viewFlipper.DisplayedChild = displayedChild;
+
+			BindSubscriptions();
 		}
 
 		private void TabSelectedListener(object sender, TabLayout.TabSelectedEventArgs args)
 		{
 			HandleMenuTabSelected(args.Tab.Position);
+		}
+
+		private void BindSubscriptions()
+		{
+			this.tabLayout.ClearOnTabSelectedListeners();
+			this.tabLayout.TabSelected += TabSelectedListener;
 		}
 
 		private void DisposeSubscriptions()
@@ -117,19 +122,6 @@ namespace Hotel.Droid.Activities
 				this.WineRequestMonitorRequestsFragment = this.SupportFragmentManager.FindFragmentById(Resource.Id.fragment_wine_requests_monitor_requests) as WineRequestMonitorRequestsFragment;
 				this.WineRequestMonitorRequestsFragment?.Init();
 			}
-		}
-
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
-		}
+		}		
 	}
 }

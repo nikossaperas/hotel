@@ -9,20 +9,15 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using System.Reactive.Linq;
 using System.Text;
-using Android.Content;
 using AndroidX.RecyclerView.Widget;
 using Framework.Models;
 using Google.Android.Material.FloatingActionButton;
 using Google.Android.Material.Snackbar;
-using Hotel.Droid.Activities;
 using Hotel.Droid.Adapters;
 using Hotel.Droid.Helpers;
 using Xamarin.Essentials;
 using Framework.Helpers;
 using Hotel.Droid.Listeners;
-using Hotel.Droid.Interfaces;
-using Hotel.Droid.Services;
-using Framework.Common;
 
 namespace Hotel.Droid.Fragments
 {
@@ -84,16 +79,16 @@ namespace Hotel.Droid.Fragments
 			this.SubmitProgressBar.Visibility = ViewStates.Gone;
 
 			//Hide the textView
-
 			this.txtMessage.Visibility = ViewStates.Gone;
-
-
-			this.submitButton.Click += SubmitButton_Click;
-			this.cancelButton.Click += CancelButton_Click;
-			this.addFab.Click += AddFab_Click;
-
+						
 			this.addFab.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor() });
 
+			BindSubscriptions();
+			InitFlow();
+		}
+
+		private void InitFlow()
+		{
 			//Make an Async call to get the model from the server
 			this.getWineMenuTask = new GetWineMenuTask(this);
 			this.getWineMenuTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
@@ -188,6 +183,13 @@ namespace Hotel.Droid.Fragments
 			WineMenuItemFlatModel modelItem = adapter.GetModel().FirstOrDefault(item => item.Id == id);
 			modelItem.IsAvailable = isAvailable;
 			adapter.NotifyItemChanged(modelItemPosition);
+		}
+
+		private void BindSubscriptions()
+		{
+			this.submitButton.Click += SubmitButton_Click;
+			this.cancelButton.Click += CancelButton_Click;
+			this.addFab.Click += AddFab_Click;
 		}
 
 		public void DisposeSubscriptions()

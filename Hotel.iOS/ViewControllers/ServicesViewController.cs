@@ -132,6 +132,8 @@ namespace Hotel.iOS
                 return;
 
             ServicesProvider.MealRequestBasket.ClearBasket();
+            ServicesProvider.MealRequestBasket.ResetMealMenu();
+
             GoToViewController(iOSEnums.Controllers.MealRequestViewController);
         }
 
@@ -260,7 +262,7 @@ namespace Hotel.iOS
                     }
                     else
                     {
-                        InvokeOnMainThread(() =>
+                        Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                         {
                             BindSubscriptions();
                             ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.DisabledLocationPermissions);
@@ -272,7 +274,7 @@ namespace Hotel.iOS
 
         private void GoToTransferRequestViewController(bool requestedLocationPermissions)
         {
-            InvokeOnMainThread(() =>
+            Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
             {
                 if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
                     return;
@@ -320,7 +322,7 @@ namespace Hotel.iOS
                 }
                 else if (status == PermissionStatus.Denied || status == PermissionStatus.Disabled || status == PermissionStatus.Restricted)
                 {
-                    InvokeOnMainThread(() =>
+                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                     {
                         ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.DisabledLocationPermissions);
                     });
@@ -353,7 +355,7 @@ namespace Hotel.iOS
             catch (Exception ex)
             {
                 Crashes.TrackError(ex);
-                InvokeOnMainThread(() =>
+                Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                 {
                     ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.DisabledLocationPermissions);
                 });

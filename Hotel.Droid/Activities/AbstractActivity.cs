@@ -1,5 +1,6 @@
 ﻿using Android.App;
 using Android.Content;
+using Android.OS;
 using Android.Runtime;
 using Android.Views;
 using AndroidX.AppCompat.App;
@@ -15,35 +16,30 @@ namespace Hotel.Droid.Activities
 		private Snackbar lostInternetAccessSnackBar;
 		public View ParentView { get; set; }
 
+		protected override void OnCreate(Bundle savedInstanceState)
+		{ 
+			Xamarin.Essentials.Platform.Init(this, savedInstanceState);
+			base.OnCreate(savedInstanceState);
+		}
+
 		public override void OnRequestPermissionsResult(int requestCode, string[] permissions, [GeneratedEnum] Android.Content.PM.Permission[] grantResults)
 		{
 			Xamarin.Essentials.Platform.OnRequestPermissionsResult(requestCode, permissions, grantResults);
 			base.OnRequestPermissionsResult(requestCode, permissions, grantResults);
 		}
 
-		//public void SetToolBarTitle(string title)
-		//{
-		//	Toolbar toolbar = FindViewById<Toolbar>(Resource.Id.toolbar);
-		//	TextView toolBarTitleTextView = toolbar?.FindViewById<TextView>(Resource.Id.activity_toolbar_title);
-
-		//	if (toolBarTitleTextView != null)
-		//		toolBarTitleTextView.Text = title;
-
-		//	SupportActionBar.SetDisplayShowTitleEnabled(false);
-		//}
-
-		//public void SetLocale()
-		//{
-		//	var locale = new Java.Util.Locale("en_US");
-
-		//	if (Build.VERSION.SdkInt >= Android.OS.BuildVersionCodes.N)
-		//	{
-		//		Java.Util.Locale.SetDefault(Java.Util.Locale.Category.Display, locale);
-		//	}
-
-		//	var config = new Android.Content.Res.Configuration { Locale = locale };
-		//	this.BaseContext.Resources.UpdateConfiguration(config, this.BaseContext.Resources.DisplayMetrics);
-		//}
+		public override bool OnOptionsItemSelected(IMenuItem item)
+		{
+			if (item.ItemId == Android.Resource.Id.Home)
+			{
+				OnBackPressed();
+				return true;
+			}
+			else
+			{
+				return base.OnOptionsItemSelected(item);
+			}
+		}
 
 		public void LostInternetAccess()
 		{
@@ -59,7 +55,7 @@ namespace Hotel.Droid.Activities
 			Snackbar snackBar = Snackbar.Make(FindViewById(Android.Resource.Id.Content), Resource.String.InternetAccessReestablished, Snackbar.LengthShort);
 			snackBar.View.SetBackgroundColor(Android.Graphics.Color.DarkGreen);
 			snackBar.Show();
-		}		
+		}
 
 		public override void OnTrimMemory([GeneratedEnum] TrimMemory level)
 		{

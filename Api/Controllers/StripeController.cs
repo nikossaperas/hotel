@@ -41,7 +41,7 @@ namespace Api.Controllers
 
 		[HttpGet]
 		[Route("Checkouts/Stripe3DSecureProcessing/{requestKey}")]
-		public ActionResult Stripe3DSecureProcessing(string requestKey)
+		public IActionResult Stripe3DSecureProcessing(string requestKey)
 		{
 			string sourceId = Request.Query["source"].ToString() ?? Request.Form["source"].ToString() ?? Request.Cookies["source"].ToString() ?? string.Empty;
 
@@ -52,7 +52,7 @@ namespace Api.Controllers
 		}
 
 		[Route("Checkouts/StripePaymentWebhook")]
-		public async Task<ActionResult> StripePaymentWebhook([FromBody] StripePaymentModel model)
+		public async Task<IActionResult> StripePaymentWebhook([FromBody] StripePaymentModel model)
 		{
 			await this.StripeService.HandlePaymentWebHookCall(model);
 

@@ -39,18 +39,5 @@ namespace Hotel.Droid.Activities
 		}
 
 		private void DisposeSubscriptions() { }
-		
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
-		}
 	}
 }

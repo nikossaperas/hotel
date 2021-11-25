@@ -9,6 +9,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Framework.Common;
 using System.Reflection;
+using System.IO;
 
 namespace Framework.Helpers
 {
@@ -122,13 +123,9 @@ namespace Framework.Helpers
 			return typeof(T).Name.Replace("Model", "").Trim() + "s";
 		}
 
-		public static string GetUserIdentifier(string roomNumber, string email)
+		public static string GetUserIdentifier(string roomNumber)
 		{
-			string userIdentifier = !string.IsNullOrEmpty(roomNumber)
-				? $"Room Number:{roomNumber} {(string.IsNullOrEmpty(email) ? "" : $" ({email})")}"
-				: $"Email: {email}";
-
-			return userIdentifier;
+			return $"Room Number:{roomNumber}";
 		}
 
 		public static string GetCollectionName(Enums.RoomServices roomService)
@@ -248,6 +245,13 @@ namespace Framework.Helpers
 			{
 				return false;
 			}
+		}
+
+		public static string GetImageFileNameFromTitle(string title)
+		{
+			//Remove all spaces then all invalid chars
+			 var filename = title.Replace(" ","");			
+			 return string.Concat(filename.Split(Path.GetInvalidFileNameChars()));
 		}
 	}
 

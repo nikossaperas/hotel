@@ -6,7 +6,6 @@ using Android.Views;
 using Android.Widget;
 using Com.Airbnb.Lottie;
 using Hotel.Droid.Helpers;
-using Framework.Models;
 using Framework.Common;
 using static Framework.Common.Enums;
 
@@ -137,19 +136,6 @@ namespace Hotel.Droid.Activities
 			existingExtras.PutString("NotificationId", this.NotificationType.ToString());
 			this.Intent?.PutExtras(existingExtras);
 			base.OnSaveInstanceState(outState);
-		}
-
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
-		}
+		}		
 	}
 }

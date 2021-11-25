@@ -62,10 +62,10 @@ namespace Hotel.Droid.Activities
 			if (titleBarTextView != null)
 				titleBarTextView.TextFormatted = UIHelper.GetSpannableWithFontForString(this, DroidUtils.GetHouseName(this.House.Name));
 
-			SetUpGallery();
+			InitFlow();
 		}
 
-		private void SetUpGallery()
+		private void InitFlow()
 		{
 			this.GalleryRecycler = FindViewById<RecyclerView>(Resource.Id.gallery_carousel_recyclerView);
 			this.GalleryProgressBar = FindViewById<ProgressBar>(Resource.Id.gallery_carousel_progressbar);
@@ -135,25 +135,16 @@ namespace Hotel.Droid.Activities
 
 		protected override void OnStop()
 		{
-			this.GalleryRecycler?.ClearOnScrollListeners();
-			
-			this.GalleryRecycler?.GetAdapter()?.Dispose();
-			this.GalleryRecycler?.SetLayoutManager(null);
-			this.GalleryRecycler?.SetAdapter(null);
+			DisposeSubscriptions();
 			base.OnStop();
 		}
 
-		public override bool OnOptionsItemSelected(IMenuItem item)
+		private void DisposeSubscriptions()
 		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
+			this.GalleryRecycler?.ClearOnScrollListeners();
+			this.GalleryRecycler?.GetAdapter()?.Dispose();
+			this.GalleryRecycler?.SetLayoutManager(null);
+			this.GalleryRecycler?.SetAdapter(null);
 		}
 
 		private class GalleryRecyclerScrollListener : RecyclerView.OnScrollListener

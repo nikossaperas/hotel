@@ -21,6 +21,10 @@ using Hotel.Droid.Helpers;
 using Hotel.Droid.Services;
 using Microsoft.AppCenter.Crashes;
 using Xamarin.Essentials;
+using Plugin.Fingerprint;
+using Plugin.Fingerprint.Abstractions;
+using System.Threading;
+using Newtonsoft.Json;
 
 namespace Hotel.Droid.Activities
 {
@@ -30,14 +34,18 @@ namespace Hotel.Droid.Activities
 		private Button ChargeTheRoomButton { get; set; }
 		private Button CreditCardButton { get; set; }
 		private ProgressBar ChargeTheRoomProgressBar { get; set; }
+		private CancellationTokenSource BiometricsCancellationToken { get; set; }
 		private string RequestKey { get; set; }
 		private string RequestType { get; set; }
 		private Query firebaseGetItemQuery;
 		private IValueEventListener firebaseGetItemEventListener;
 		private bool scheduled;
 
+
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
+			CrossFingerprint.SetCurrentActivityResolver(() => this);
+
 			base.OnCreate(savedInstanceState);
 
 			SetContentView(Resource.Layout.activity_payment_method_selection);
@@ -95,6 +103,17 @@ namespace Hotel.Droid.Activities
 
 		private async void ChargeTheRoomButton_Click(object sender, EventArgs e)
 		{
+			if (await ShouldUseBiometrics())
+			{
+				var biometricsAuthenticationSuccess = await CheckBiometrics();
+				if (!biometricsAuthenticationSuccess)
+				{
+					Snackbar messageSnackBar = UIHelper.GetSnackBar(this.ParentView, "Biometrics Authentication Failed", Snackbar.LengthShort);
+					messageSnackBar.Show();
+					return;
+				}
+			}
+
 			this.CreditCardButton.Enabled = false;
 			this.ChargeTheRoomButton.Enabled = false;
 			this.ChargeTheRoomProgressBar.Visibility = ViewStates.Visible;
@@ -116,12 +135,16 @@ namespace Hotel.Droid.Activities
 				else if (this.RequestType == Enums.PaymentType.MealRequest)
 				{
 					message = GetString(Resource.String.MealRequestPayed);
+					ServicesProvider.MealRequestBasket.CompleteMealRequest();
 				}
 				else if (this.RequestType == Enums.PaymentType.WineRequest)
 				{
 					message = GetString(Resource.String.WineRequestPayed);
 					ServicesProvider.WineRequestBasket.CompleteWineRequest();
 				}
+
+				if (!UIHelper.IsActivityVisible(this))
+					return;
 
 				if (!string.IsNullOrEmpty(message))
 				{
@@ -133,6 +156,9 @@ namespace Hotel.Droid.Activities
 			}
 			else
 			{
+				if (!UIHelper.IsActivityVisible(this))
+					return;
+
 				this.CreditCardButton.Enabled = true;
 				this.ChargeTheRoomButton.Enabled = true;
 				this.ChargeTheRoomProgressBar.Visibility = ViewStates.Gone;
@@ -141,8 +167,19 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
-		private void CreditCardButton_Click(object sender, EventArgs e)
+		private async void CreditCardButton_Click(object sender, EventArgs e)
 		{
+			if (await ShouldUseBiometrics())
+			{
+				var biometricsAuthenticationSuccess = await CheckBiometrics();
+				if (!biometricsAuthenticationSuccess)
+				{
+					Snackbar messageSnackBar = UIHelper.GetSnackBar(this.ParentView, "Biometrics Authentication Failed", Snackbar.LengthShort);
+					messageSnackBar.Show();
+					return;
+				}
+			}
+
 			this.CreditCardButton.Enabled = false;
 			this.ChargeTheRoomButton.Enabled = false;
 			this.ChargeTheRoomProgressBar.Visibility = ViewStates.Gone;
@@ -157,8 +194,57 @@ namespace Hotel.Droid.Activities
 			Finish();
 		}
 
+		private async Task<bool> ShouldUseBiometrics()
+		{
+			bool areBiometricsAvailable = await CrossFingerprint.Current.IsAvailableAsync();
+
+			if (!areBiometricsAvailable)
+				return false;
+
+			string hotelConfigurationJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
+			if (string.IsNullOrEmpty(hotelConfigurationJsonString))
+				return true;//biometrics are avaialable and a configuration issue occured
+
+			HotelConfiguration hotelConfiguration = JsonConvert.DeserializeObject<HotelConfiguration>(hotelConfigurationJsonString);
+
+			bool shouldUseBiometricsFromConfiguration = hotelConfiguration?.PaymentConfiguration?.UseBiometrics ?? true;
+
+			if (!shouldUseBiometricsFromConfiguration)
+				return false;
+
+			return true;
+		}
+
+		private async Task<bool> CheckBiometrics()
+		{
+			this.BiometricsCancellationToken = new CancellationTokenSource();
+
+			var authenticationRequest = new AuthenticationRequestConfiguration("Please use biometrics to prove your identity", "This is required for any charge.");
+			var authenticationResult = await CrossFingerprint.Current.AuthenticateAsync(authenticationRequest, this.BiometricsCancellationToken.Token);
+
+			return authenticationResult.Authenticated;
+		}
+
 		private void InitFlow()
 		{
+			if (this.RequestType == Enums.PaymentType.MealRequest)
+			{
+				if (ServicesProvider.MealRequestBasket.IsMealRequestCompleted)
+				{
+					Finish();
+					return;
+				}
+			}
+
+			if (this.RequestType == Enums.PaymentType.WineRequest)
+			{
+				if (ServicesProvider.WineRequestBasket.IsWineRequestCompleted)
+				{
+					Finish();
+					return;
+				}
+			}
+
 			GetRequestFromFirebase();
 		}
 
@@ -173,15 +259,16 @@ namespace Hotel.Droid.Activities
 				if (this.RequestType == Enums.PaymentType.MealRequest)
 				{
 					ServicesProvider.MealRequestBasket.ClearBasket();
+					ServicesProvider.MealRequestBasket.CompleteMealRequest();
 					Finish();
 				}
-				else if(this.RequestType == Enums.PaymentType.WineRequest)
+				else if (this.RequestType == Enums.PaymentType.WineRequest)
 				{
 					ServicesProvider.WineRequestBasket.ClearBasket();
 					ServicesProvider.WineRequestBasket.CompleteWineRequest();
 					Finish();
 				}
-				else if(this.RequestType == Enums.PaymentType.TransferRequest)
+				else if (this.RequestType == Enums.PaymentType.TransferRequest)
 				{
 					GoToTransferInProgressActivity();
 				}
@@ -299,19 +386,26 @@ namespace Hotel.Droid.Activities
 		{
 			try
 			{
-				using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler()))
+				bool result = default;
+
+				await Task.Run(async () =>
 				{
-					string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
-					httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+					using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler()))
+					{
+						string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+						httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
 
-					string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
-					httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
+						string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+						httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
 
-					string url = Urls.GetChargeTheRoomUrl(serviceType, serviceKey);
+						string url = Urls.GetChargeTheRoomUrl(serviceType, serviceKey);
 
-					HttpResponseMessage response = await httpClient.GetAsync(url);
-					return response.IsSuccessStatusCode;
-				}
+						HttpResponseMessage response = await httpClient.GetAsync(url);
+						result = response.IsSuccessStatusCode;
+					}
+				});
+
+				return result;
 			}
 			catch (Exception ex)
 			{
@@ -339,6 +433,7 @@ namespace Hotel.Droid.Activities
 		{
 			this.CreditCardButton.Click -= CreditCardButton_Click;
 			this.ChargeTheRoomButton.Click -= ChargeTheRoomButton_Click;
+			this.BiometricsCancellationToken?.Cancel();
 		}
 
 		protected override void OnStop()
@@ -360,19 +455,6 @@ namespace Hotel.Droid.Activities
 
 			this.RequestKey = values.ContainsKey("RequestKey") ? values["RequestKey"] : null;
 			this.RequestType = values.ContainsKey("RequestType") ? values["RequestType"] : null;
-		}
-
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
 		}
 
 		private class FirebaseTransferRequestGetItemEventListener : Java.Lang.Object, IValueEventListener

@@ -181,10 +181,8 @@ namespace Hotel.iOS.ViewControllers
 
 				var reservationCode = (await SecureStorage.GetAsync("ReservationCode")).ToString();
 				var roomNumber = (await SecureStorage.GetAsync("RoomNumber")).ToString();
-				var email = (await SecureStorage.GetAsync("Email")).ToString();
-				var userIdentifier = Common.GetUserIdentifier(roomNumber, email);
-
-				this.BasicServiceRequest = BasicServiceRequestModelsFactory.NewServiceRequest(appCenterInstallId, reservationCode, int.Parse(roomNumber), userIdentifier, actionData);
+			
+				this.BasicServiceRequest = BasicServiceRequestModelsFactory.NewServiceRequest(appCenterInstallId, reservationCode, roomNumber, actionData);
 
 				//Get RealTime mode 
 				string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
@@ -226,7 +224,7 @@ namespace Hotel.iOS.ViewControllers
 
 				if (string.IsNullOrEmpty(this.BasicServiceRequest.Key))
 				{
-					InvokeOnMainThread(() =>
+					Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
 					{
 						if (!UIHelpers.IsViewControllerVisible(this))
 							return;
@@ -251,7 +249,7 @@ namespace Hotel.iOS.ViewControllers
 				}
 				else
 				{
-					InvokeOnMainThread(() =>
+					Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
 					{
 						if (!UIHelpers.IsViewControllerVisible(this))
 							return;
@@ -279,7 +277,7 @@ namespace Hotel.iOS.ViewControllers
 			{
 				Crashes.TrackError(ex);
 
-				InvokeOnMainThread(() =>
+				Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
 				{
 					if (!UIHelpers.IsViewControllerVisible(this))
 						return;
@@ -315,7 +313,7 @@ namespace Hotel.iOS.ViewControllers
 				}
 				else
 				{
-					InvokeOnMainThread(() =>
+					Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
 					{
 						ServiceRequestButtonStopLoading();
 					});
@@ -356,7 +354,7 @@ namespace Hotel.iOS.ViewControllers
 					var minutes = (TimeSpan.FromSeconds(this.ServiceRequestNoPartnerResponseEllapsedTime)).Minutes;
 					var keepwaiting = minutes < 3;
 
-					InvokeOnMainThread(() =>
+					Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
 					{
 						var minutesString = string.Empty;
 
@@ -438,7 +436,7 @@ namespace Hotel.iOS.ViewControllers
 			.Timeout(TimeSpan.FromSeconds(15))
 			.Catch(myExceptionHandler);
 
-			InvokeOnMainThread(() =>
+			Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
 			{
 				this.ServiceRequestSubscription = this.ServiceRequestObservable.SubscribeOn(TaskPoolScheduler.Default).ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (response) =>
@@ -755,7 +753,7 @@ namespace Hotel.iOS.ViewControllers
 							if (this.BasicServiceRequest != null)
 								this.BasicServiceRequest.Status = Enums.BasicServiceRequestsStatus.Keep;
 
-							InvokeOnMainThread(() =>
+							MainThread.BeginInvokeOnMainThread(() =>
 							{
 								if (!UIHelpers.IsViewControllerVisible(this))
 									return;
@@ -784,7 +782,7 @@ namespace Hotel.iOS.ViewControllers
 						{
 							this.SubmitButtonRequlator.Reset(nameof(ServiceSubmitUIButton_TouchUpInside));
 
-							InvokeOnMainThread(() =>
+							Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
 							{
 								ServiceRequestButtonStopLoading();
 							});
@@ -801,7 +799,7 @@ namespace Hotel.iOS.ViewControllers
 						//The stuff denied the request
 						this.SubmitButtonRequlator.Reset(nameof(ServiceSubmitUIButton_TouchUpInside));
 
-						InvokeOnMainThread(() =>
+						Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
 						{
 							ServiceRequestButtonStopLoading();
 						});

@@ -56,7 +56,11 @@
 			ServiceRequestNotificationViewController,
 			BreakfastRequestDetailsViewController,
 			WineRequestDetailsViewController,
-			BasicNotificationViewController
+			BasicNotificationViewController,
+			ECheckInSignViewController,
+			ECheckInTermsViewController,
+			ECheckInIdentificationDocumentViewController,
+			ECheckInSubmitViewController
 		}
 
 		public enum TabItems

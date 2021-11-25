@@ -22,15 +22,14 @@ namespace Hotel.iOS.Factories
             return servcieRequestModel;
         }
 
-        public static BasicServiceRequest NewServiceRequest(string appcenterInstallationId, string reservationCode, int roomNumber, string userIdentifier, string actionData)
+        public static BasicServiceRequest NewServiceRequest(string appcenterInstallationId, string reservationCode, string roomNumber, string actionData)
         {
             var serviceRequest = new BasicServiceRequest
             {
                 Id = Guid.NewGuid().ToString(),
                 InstallationId = appcenterInstallationId,
                 ReservationCode = reservationCode,
-                RequestTime = iOSUtils.GetCurrentUnixTimeInMilliseconds(),
-                UserIdentifier = userIdentifier,
+                RequestTime = iOSUtils.GetCurrentUnixTimeInMilliseconds(),               
                 ActionData = actionData,
                 RoomNumber = roomNumber
             };
@@ -46,9 +45,9 @@ namespace Hotel.iOS.Factories
             haspMapModel.Add((NSString)"RequestTime", (NSNumber)model.RequestTime);
             haspMapModel.Add((NSString)"Status", (NSNumber)(int)model.Status);
             haspMapModel.Add((NSString)"ReservationCode", (NSString)model.ReservationCode);
-            haspMapModel.Add((NSString)"InstallationId_Status", (NSString)$"{model.InstallationId}_{((int)model.Status).ToString()}");
-            haspMapModel.Add((NSString)"UserIdentifier", (NSString)model.UserIdentifier);
+            haspMapModel.Add((NSString)"InstallationId_Status", (NSString)$"{model.InstallationId}_{((int)model.Status).ToString()}");        
             haspMapModel.Add((NSString)"ActionData", (NSString)model.ActionData);
+            haspMapModel.Add((NSString)"RoomNumber", (NSString)model.RoomNumber);
 
             return haspMapModel;
         }
@@ -77,8 +76,6 @@ namespace Hotel.iOS.Factories
             {
                 BasicServiceRequest.Status = (Enums.BasicServiceRequestsStatus)status;
             }
-
-            BasicServiceRequest.UserIdentifier = childrenDictionary.ContainsKey(new NSString("UserIdentifier")) ? childrenDictionary["UserIdentifier"].ToString() : null;
 
             return BasicServiceRequest;
         }
@@ -120,8 +117,7 @@ namespace Hotel.iOS.Factories
                     basicServiceRequestModel.InstallationId = GetStringValue(childDictionary, "InstallationId");
                     basicServiceRequestModel.ReservationCode = GetStringValue(childDictionary, "ReservationCode");
                     basicServiceRequestModel.RequestTime = long.Parse(GetStringValue(childDictionary, "RequestTime"));
-                    basicServiceRequestModel.Status = (Enums.BasicServiceRequestsStatus)int.Parse(GetStringValue(childDictionary, "Status"));
-                    basicServiceRequestModel.UserIdentifier = GetStringValue(childDictionary, "UserIdentifier");
+                    basicServiceRequestModel.Status = (Enums.BasicServiceRequestsStatus)int.Parse(GetStringValue(childDictionary, "Status"));                   
                 }
 
                 if (basicServiceRequestModel != null)

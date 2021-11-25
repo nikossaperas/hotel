@@ -31,7 +31,6 @@ namespace Hotel.iOS
 		private NotesViewController NotesViewController;
 		private ClickRegulator SubmitMealRequestClickRegulator;
 		private CancellationTokenSource GetMenuCTS;
-		private MealMenu MealMenuModel;
 		private MealRequest MealRequest;
 		private bool HaveMealOnRoom;
 
@@ -61,10 +60,21 @@ namespace Hotel.iOS
 
 			this.NavigationController.NavigationBar.Hidden = false;
 			this.Title = "Meal Request Order";
-
-			MealRequestButtonStopLoading();
-			UpdateBasketView();
+			
 			BindSubscriptions();
+			InitFlow();
+		}
+
+		private void InitFlow()
+        {
+			if (ServicesProvider.MealRequestBasket.IsMealRequestCompleted)
+			{
+				(UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
+				return;
+			}
+
+			UpdateBasketView();
+			MealRequestButtonStopLoading();			
 		}
 
 		public override void ViewWillDisappear(bool animated)
@@ -142,7 +152,7 @@ namespace Hotel.iOS
 
 			if (!await ServicesProvider.Account.ValidReservation())
 			{
-				InvokeOnMainThread(() =>
+				MainThread.BeginInvokeOnMainThread(() =>
 				{
 					this.SubmitMealRequestClickRegulator?.Reset(nameof(MealRequestBasketUIButton_TouchUpInside));
 					MealRequestButtonStopLoading();
@@ -151,7 +161,7 @@ namespace Hotel.iOS
 			}
 			else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
 			{
-				InvokeOnMainThread(() =>
+				MainThread.BeginInvokeOnMainThread(() =>
 				{
 					this.SubmitMealRequestClickRegulator?.Reset(nameof(MealRequestBasketUIButton_TouchUpInside));
 					MealRequestButtonStopLoading();
@@ -167,7 +177,7 @@ namespace Hotel.iOS
 					return;
 				}
 
-				InvokeOnMainThread(async () =>
+				MainThread.BeginInvokeOnMainThread(async () =>
 				{
 					await RequestMeal();
 				});
@@ -179,18 +189,20 @@ namespace Hotel.iOS
 			this.GetMenuCTS = new CancellationTokenSource();
 			var jsonResult = await iOSUtils.GetJson(Urls.GetMealMenuUrl(), this.GetMenuCTS.Token, null);
 
+			MealMenu mealMenuModel = null;
+
 			try
 			{
-				this.MealMenuModel = JsonConvert.DeserializeObject<MealMenu>(jsonResult);
+				mealMenuModel = JsonConvert.DeserializeObject<MealMenu>(jsonResult);
 			}
 			catch (Exception ex)
 			{
 				Crashes.TrackError(ex);
 			}
 
-			if (this.MealMenuModel == null)
+			if (mealMenuModel == null)
 			{
-				InvokeOnMainThread(() =>
+				MainThread.BeginInvokeOnMainThread(() =>
 				{
 					ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
 				});
@@ -198,7 +210,7 @@ namespace Hotel.iOS
 			}
 			else
 			{
-				ServicesProvider.MealRequestBasket.SetMenuModel(this.MealMenuModel.ToMealMenuItemFlatModels(), this.MealMenuModel.Version);
+				ServicesProvider.MealRequestBasket.SetMenuModel(mealMenuModel.ToMealMenuItemFlatModels(), mealMenuModel.Version);
 				ServicesProvider.MealRequestBasket.UpdateBasketItemsFromLatestMenu();
 
 				if (ServicesProvider.MealRequestBasket.GetBasketItems().All(item => item.IsAvailable))
@@ -207,7 +219,7 @@ namespace Hotel.iOS
 				}
 				else
 				{
-					InvokeOnMainThread(() =>
+					MainThread.BeginInvokeOnMainThread(() =>
 					{
 						TTGSnackbar messageSnackBar = new TTGSnackbar("Some items in your order are not available")
 						{
@@ -244,12 +256,9 @@ namespace Hotel.iOS
 
 			var reservationCode = (await SecureStorage.GetAsync("ReservationCode")).ToString();
 			var roomNumber = (await SecureStorage.GetAsync("RoomNumber")).ToString();
-			var email = (await SecureStorage.GetAsync("Email")).ToString();
-			var userIdentifier = Common.GetUserIdentifier(roomNumber, email);
-
+			
 			this.MealRequest = MealRequestModelsFactory.NewMealRequest(appCenterInstallId,
-																	   reservationCode,
-																	   userIdentifier,
+																	   reservationCode,																	   
 																	   this.MealRequestBasketNotesUITextField.Text,
 																	   this.HaveMealOnRoom,
 																	   roomNumber,
@@ -324,7 +333,7 @@ namespace Hotel.iOS
 					var minutes = (TimeSpan.FromSeconds(this.MealRequestNoPartnerResponseEllapsedTime)).Minutes;
 					var keepwaiting = minutes < 3;
 
-					InvokeOnMainThread(() =>
+					Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
 					{
 						var minutesString = string.Empty;
 
@@ -407,7 +416,7 @@ namespace Hotel.iOS
 			.Timeout(TimeSpan.FromSeconds(15))
 			.Catch(myExceptionHandler);
 
-			InvokeOnMainThread(() =>
+			Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
 			{
 				this.MealRequestSubscription = this.MealRequestObservable.SubscribeOn(TaskPoolScheduler.Default).ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (response) =>
@@ -474,7 +483,7 @@ namespace Hotel.iOS
 					Task.Run(async () =>
 					{
 						var currentFirebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
-						InvokeOnMainThread(() =>
+						Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
 						{
 							//goto PaymentMethodSelectionViewController
 							if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
@@ -608,10 +617,9 @@ namespace Hotel.iOS
 		}
 
 		public override void Activated()
-		{
-			MealRequestButtonStopLoading();
-			BindSubscriptions();
-			UpdateBasketView();
+		{			 
+			BindSubscriptions();			 
+			InitFlow();
 			base.Activated();
 		}
 

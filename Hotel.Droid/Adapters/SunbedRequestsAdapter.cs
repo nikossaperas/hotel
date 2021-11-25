@@ -81,7 +81,7 @@ namespace Hotel.Droid.Adapters
 				if (existingSunbedRequestForZeroTimeInterval != null)
 				{
 					//Check if the reservation RoomNumber is the current roomNumber					
-					if (!string.IsNullOrEmpty(currentRoomNumber) && existingSunbedRequestForZeroTimeInterval.RoomNumber == int.Parse(currentRoomNumber))
+					if (!string.IsNullOrEmpty(currentRoomNumber) && existingSunbedRequestForZeroTimeInterval.RoomNumber == currentRoomNumber)
 					{
 						sunbedRequestReservableItemViewHolder.ImageViewZero.Tag = Enums.SunbedReservationStatus.ReservedFromCurrentRoom.ToString();
 						sunbedRequestReservableItemViewHolder.ImageViewZero.SetImageResource(Resource.Drawable.ic_menu_account);//sunbedReserved by Current Room
@@ -126,7 +126,7 @@ namespace Hotel.Droid.Adapters
 				if (existingSunbedRequestForOneTimeInterval != null)
 				{
 					//Check if the reservation RoomNumber is the current roomNumber					
-					if (!string.IsNullOrEmpty(currentRoomNumber) && existingSunbedRequestForOneTimeInterval.RoomNumber == int.Parse(currentRoomNumber))
+					if (!string.IsNullOrEmpty(currentRoomNumber) && existingSunbedRequestForOneTimeInterval.RoomNumber == currentRoomNumber)
 					{
 						sunbedRequestReservableItemViewHolder.ImageViewOne.Tag = Enums.SunbedReservationStatus.ReservedFromCurrentRoom.ToString();
 						sunbedRequestReservableItemViewHolder.ImageViewOne.SetImageResource(Resource.Drawable.ic_menu_account);//sunbedReserved by Current Room
@@ -170,7 +170,7 @@ namespace Hotel.Droid.Adapters
 				if (existingSunbedRequestForTwoTimeInterval != null)
 				{
 					//Check if the reservation RoomNumber is the current roomNumber					
-					if (!string.IsNullOrEmpty(currentRoomNumber) && existingSunbedRequestForTwoTimeInterval.RoomNumber == int.Parse(currentRoomNumber))
+					if (!string.IsNullOrEmpty(currentRoomNumber) && existingSunbedRequestForTwoTimeInterval.RoomNumber == currentRoomNumber)
 					{
 						sunbedRequestReservableItemViewHolder.ImageViewTwo.Tag = Enums.SunbedReservationStatus.ReservedFromCurrentRoom.ToString();
 						sunbedRequestReservableItemViewHolder.ImageViewTwo.SetImageResource(Resource.Drawable.ic_menu_account);//sunbedReserved by Current Room
@@ -215,7 +215,7 @@ namespace Hotel.Droid.Adapters
 				if (existingSunbedRequestForThreeTimeInterval != null)
 				{
 					//Check if the reservation RoomNumber is the current roomNumber					
-					if (!string.IsNullOrEmpty(currentRoomNumber) && existingSunbedRequestForThreeTimeInterval.RoomNumber == int.Parse(currentRoomNumber))
+					if (!string.IsNullOrEmpty(currentRoomNumber) && existingSunbedRequestForThreeTimeInterval.RoomNumber == currentRoomNumber)
 					{
 						sunbedRequestReservableItemViewHolder.ImageViewThree.Tag = Enums.SunbedReservationStatus.ReservedFromCurrentRoom.ToString();
 						sunbedRequestReservableItemViewHolder.ImageViewThree.SetImageResource(Resource.Drawable.ic_menu_account);//sunbedReserved by Current Room

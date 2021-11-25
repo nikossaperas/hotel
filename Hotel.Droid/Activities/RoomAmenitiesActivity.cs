@@ -78,6 +78,7 @@ namespace Hotel.Droid.Activities
 				titleBarTextView.TextFormatted = UIHelper.GetSpannableWithFontForString(this, DroidUtils.GetHouseName(this.house.Name));
 
 		}
+		
 		private void DisposeSubscriptions()
 		{
 			this.amenitiesRecyclerView?.GetAdapter()?.Dispose();
@@ -102,19 +103,6 @@ namespace Hotel.Droid.Activities
 		{
 			Init();
 			base.OnResume();
-		}
-
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
-		}
+		}		
 	}
 }

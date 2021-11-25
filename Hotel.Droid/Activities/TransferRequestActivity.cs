@@ -783,20 +783,7 @@ namespace Hotel.Droid.Activities
 			CancelCurrentTransferRequest();
 			DisposeSubscriptions();
 			base.OnStop();
-		}
-
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
-		}
+		}		 
 
 		public void OnBackClicked()
 		{
@@ -1558,14 +1545,8 @@ namespace Hotel.Droid.Activities
 
 					GetReservationCode().Wait();
 
-					haspmapModel.Put("RoomNumber", int.Parse(roomNumber));
+					haspmapModel.Put("RoomNumber", roomNumber);
 					haspmapModel.Put("ReservationCode", reservationCode);
-
-					string userIdentifier = !string.IsNullOrEmpty(roomNumber)
-						? $"Room Number:{roomNumber} {(string.IsNullOrEmpty(email) ? "" : $" ({email})")}"
-						: $"Email: {email}";
-
-					haspmapModel.Put("UserIdentifier", userIdentifier);
 
 					databaseReference.SetValue(haspmapModel);
 					this.newTransferRequestKey = databaseReference.Key;

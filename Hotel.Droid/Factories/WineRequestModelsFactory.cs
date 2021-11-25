@@ -40,8 +40,7 @@ namespace Hotel.Droid.Factories
 			haspMapModel.Put("RequestTime", model.RequestTime);
 			haspMapModel.Put("Status", (int)model.Status);			
 			haspMapModel.Put("Total", model.Total);			
-			haspMapModel.Put("Payment3DSecureRedirectUrl", model.Payment3DSecureRedirectUrl);
-			haspMapModel.Put("UserIdentifier", model.UserIdentifier);
+			haspMapModel.Put("Payment3DSecureRedirectUrl", model.Payment3DSecureRedirectUrl);			
 			haspMapModel.Put("RoomNumber", model.RoomNumber);
 			haspMapModel.Put("PaymentMethod", model.PaymentMethod);
 
@@ -93,8 +92,7 @@ namespace Hotel.Droid.Factories
 			long requestTime = long.Parse(snapshot.Child("RequestTime").Value.ToString());
 			string status = int.Parse(snapshot.Child("Status").Value.ToString()).ToString();
 			string id = snapshot.Child("Id").Value.ToString();
-			string installationId = snapshot.Child("InstallationId").Value.ToString();			
-			string userIdentifier = snapshot.Child("UserIdentifier").Value.ToString();
+			string installationId = snapshot.Child("InstallationId").Value.ToString();
 			string roomNumber = snapshot.Child("RoomNumber").Value.ToString();
 			string reservationCode = snapshot.Child("ReservationCode").Value.ToString();
 			string total = snapshot.Child("Total").Value.ToString();
@@ -104,9 +102,8 @@ namespace Hotel.Droid.Factories
 				RequestTime = requestTime,
 				Status = (Enums.WineRequestStatus)int.Parse(status),
 				Id = id,
-				InstallationId = installationId,				
-				UserIdentifier = userIdentifier,
-				RoomNumber = int.Parse(roomNumber),
+				InstallationId = installationId,
+				RoomNumber = roomNumber,
 				ReservationCode = reservationCode,
 				Total = total
 			};

@@ -22,10 +22,8 @@ namespace Hotel.iOS
 {
     public partial class MealRequestViewController : AbstractViewController
     {
-        private string MenuVersion;
         private DatabaseReference FirebaseMealMenuVersionReference;
         private nuint? FirebaseMealMenuVersionReferenceObserver;
-        private MealMenu MealMenuModel;
         private CancellationTokenSource GetMenuCTS;
         private UILabel BasketItemsCountBadgeUILabel { get; set; }
 
@@ -70,8 +68,6 @@ namespace Hotel.iOS
 
             this.MealRequestBasketButton.ImageEdgeInsets = new UIEdgeInsets(11, 11, 11, 11);
 
-            this.MenuVersion = "InitNoVersion";
-
             var parallaxHeader = new ParallaxHeader(UIImage.FromBundle("MealRequestMenu"), new RectangleF(0, 0, UIHelpers.GetStandardImageWidth(), UIHelpers.GetStandardImageHeight()));
             parallaxHeader.Initialize();
             this.MealMenuUITableView.TableHeaderView = parallaxHeader;
@@ -89,6 +85,12 @@ namespace Hotel.iOS
 
             this.MealRequestBasketButton.AddSubview(this.BasketItemsCountBadgeUILabel);
             this.MealRequestBasketButton.BringSubviewToFront(this.BasketItemsCountBadgeUILabel);
+
+            if (ServicesProvider.MealRequestBasket.IsMealRequestCompleted)
+            {
+                (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
+                return;
+            }
 
             var basketCount = ServicesProvider.MealRequestBasket.GetBasketCount();
             if (basketCount == 0)
@@ -108,7 +110,7 @@ namespace Hotel.iOS
                 this.MealMenuUITableView.TableHeaderView = parallaxHeader;
             }
 
-            if (this.MenuVersion == "InitNoVersion")
+            if (ServicesProvider.MealRequestBasket.GetMenuVersion() == "InitNoVersion")
             {
                 this.MealRequestUIActivityIndicator.Hidden = false;
                 this.MealRequestUIActivityIndicator.StartAnimating();
@@ -118,41 +120,45 @@ namespace Hotel.iOS
             if (this.FirebaseMealMenuVersionReferenceObserver != null)
                 this.FirebaseMealMenuVersionReference?.RemoveObserver((nuint)FirebaseMealMenuVersionReferenceObserver);
 
-            this.FirebaseMealMenuVersionReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetMealMenuVersionUrl());
+            this.FirebaseMealMenuVersionReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Utils.GetMealMenuVersionUrl());
 
             this.FirebaseMealMenuVersionReferenceObserver = this.FirebaseMealMenuVersionReference.ObserveEvent(DataEventType.Value, snapshot =>
             {
                 var latestMenuVersion = snapshot.GetValue().ToString();
-                if (this.MenuVersion == latestMenuVersion)
+                if (ServicesProvider.MealRequestBasket.GetMenuVersion() == latestMenuVersion)
                     return;
 
                 Task.Run(async () =>
                 {
                     this.GetMenuCTS = new CancellationTokenSource();
-                    var jsonResult = await iOSUtils.GetJson(Urls.GetMealMenuUrl(), this.GetMenuCTS.Token, null);
+                    string jsonResult = await iOSUtils.GetJson(Urls.GetMealMenuUrl(), this.GetMenuCTS.Token, null);
+
+                    bool mealMenuUpdated = false;
 
                     try
                     {
-                        this.MealMenuModel = JsonConvert.DeserializeObject<MealMenu>(jsonResult);
+                        MealMenu mealMenuModel = JsonConvert.DeserializeObject<MealMenu>(jsonResult);
+
+                        if (ServicesProvider.MealRequestBasket.GetMenuVersion() != "InitNoVersion" && ServicesProvider.MealRequestBasket.GetMenuVersion() != mealMenuModel.Version)
+                        {
+                            mealMenuUpdated = true;
+                        }
+
+                        ServicesProvider.MealRequestBasket.SetMenuModel(mealMenuModel.ToMealMenuItemFlatModels(), mealMenuModel.Version);
                     }
                     catch (Exception ex)
                     {
                         Crashes.TrackError(ex);
                     }
 
-                    if (this.MealMenuModel != null)
+                    if (ServicesProvider.MealRequestBasket.GetMenuModel() != null)
                     {
-                        InvokeOnMainThread(() =>
+                        Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                         {
                             if (!UIHelpers.IsViewControllerVisible(this))
                                 return;
 
-                            if (this.MenuVersion == "InitNoVersion" || this.MenuVersion == this.MealMenuModel.Version)
-                            {
-                                this.MealRequestUIActivityIndicator.StopAnimating();
-                                this.MealRequestUILabel.Hidden = true;
-                            }
-                            else
+                            if(mealMenuUpdated)
                             {
                                 TTGSnackbar messageSnackBar = new TTGSnackbar("Meal Menu has just been updated!")
                                 {
@@ -161,22 +167,24 @@ namespace Hotel.iOS
                                 };
                                 messageSnackBar.Show();
                             }
-
-                            this.MenuVersion = this.MealMenuModel.Version;
+                            else
+                            {
+                                this.MealRequestUIActivityIndicator.StopAnimating();
+                                this.MealRequestUILabel.Hidden = true;
+                            }
 
                             this.MealMenuUITableView.Source = new MealMenuTableViewSource(this);
                             this.MealMenuUITableView.ReloadData();
-
                         });
                     }
                     else
                     {
-                        InvokeOnMainThread(() =>
+                        Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                         {
                             if (!UIHelpers.IsViewControllerVisible(this))
                                 return;
 
-                            if (this.MenuVersion == "InitNoVersion")
+                            if (ServicesProvider.MealRequestBasket.GetMenuVersion() == "InitNoVersion")
                             {
                                 this.MealRequestUIActivityIndicator.StopAnimating();
                                 this.MealRequestUILabel.Hidden = true;
@@ -185,7 +193,6 @@ namespace Hotel.iOS
                         });
                     }
                 });
-
             });
         }
 
@@ -209,7 +216,10 @@ namespace Hotel.iOS
 
         public void HandleMealItemSelected(int section, int itemIndex)
         {
-            var selectedItem = this.MealMenuModel.MenuCategories.ElementAtOrDefault(section)?.CategoryItems.ElementAtOrDefault(itemIndex);
+            MealMenuItemFlatModel selectedCategory = ServicesProvider.MealRequestBasket.GetMenuModel()?.FirstOrDefault(m => m.IsCategory && m.CategoryOrder == section);
+
+            MealMenuItemFlatModel selectedItem = ServicesProvider.MealRequestBasket.GetMenuModel().Where(m => !m.IsCategory && m.CategoryId == selectedCategory?.Id)?.OrderBy(x => x.Order)?.ElementAtOrDefault(itemIndex);
+
             if (selectedItem != null)
             {
                 //Goto MealMenuItemViewController
@@ -220,9 +230,8 @@ namespace Hotel.iOS
 
                     if (!(targetViewController is MealRequestItemViewController mealRequestItemViewController))
                         return;
-
-                    var mealMenuItemFlatModels = this.MealMenuModel.ToMealMenuItemFlatModels();
-                    var selectedFlatModel = mealMenuItemFlatModels.FirstOrDefault(x => x.Id == selectedItem.Id);
+                                        
+                    var selectedFlatModel = ServicesProvider.MealRequestBasket.GetMenuModel().FirstOrDefault(x => x.Id == selectedItem.Id);
 
                     if (selectedFlatModel == null)
                         return;
@@ -244,7 +253,7 @@ namespace Hotel.iOS
             this.MealRequestBasketButton.TouchUpInside -= MealRequestBasketButton_TouchUpInside;
 
             this.GetMenuCTS?.Cancel();
-            this.GetMenuCTS = null;            
+            this.GetMenuCTS = null;
 
             this.BasketItemsCountBadgeUILabel?.RemoveFromSuperview();
             this.BasketItemsCountBadgeUILabel?.Dispose();
@@ -295,9 +304,7 @@ namespace Hotel.iOS
 
             public override UIView GetViewForHeader(UITableView tableView, nint section)
             {
-                this.WeakMealRequestViewController.TryGetTarget(out MealRequestViewController mealRequestViewController);
-
-                var categoryName = mealRequestViewController?.MealMenuModel?.MenuCategories?.ElementAtOrDefault((int)section)?.Name;
+                string categoryName = ServicesProvider.MealRequestBasket.GetMenuModel()?.FirstOrDefault(m => m.IsCategory && m.CategoryOrder == section)?.Title;
 
                 var headerTableCell = tableView.DequeueReusableCell("SectionHeaderUITableViewCell");
 
@@ -315,8 +322,11 @@ namespace Hotel.iOS
                 var row = indexPath.Row;
 
                 this.WeakMealRequestViewController.TryGetTarget(out MealRequestViewController mealRequestViewController);
-                var item = mealRequestViewController?.MealMenuModel?.MenuCategories?.ElementAtOrDefault(section)?.CategoryItems?.ElementAtOrDefault(row);
 
+                MealMenuItemFlatModel selectedCategory = ServicesProvider.MealRequestBasket.GetMenuModel()?.FirstOrDefault(m => m.IsCategory && m.CategoryOrder == section);
+
+                MealMenuItemFlatModel item = ServicesProvider.MealRequestBasket.GetMenuModel().Where(m => !m.IsCategory && m.CategoryId == selectedCategory?.Id)?.OrderBy(x => x.Order)?.ElementAtOrDefault(row);
+                
                 UITableViewCell tableCell = tableView.DequeueReusableCell("MenuItemUITableViewCell");
 
                 if (tableCell is MenuItemUITableViewCell menuItemUITableViewCell && item != null)
@@ -329,18 +339,16 @@ namespace Hotel.iOS
 
             public override nint NumberOfSections(UITableView tableView)
             {
-                this.WeakMealRequestViewController.TryGetTarget(out MealRequestViewController mealRequestViewController);
-
-                return mealRequestViewController?.MealMenuModel?.MenuCategories?.Count() ?? 0;
+                return ServicesProvider.MealRequestBasket.GetMenuModel().Count(m => m.IsCategory);   
             }
 
             public override nint RowsInSection(UITableView tableView, nint section)
             {
-                this.WeakMealRequestViewController.TryGetTarget(out MealRequestViewController mealRequestViewController);
+                MealMenuItemFlatModel selectedCategory = ServicesProvider.MealRequestBasket.GetMenuModel()?.FirstOrDefault(m => m.IsCategory && m.CategoryOrder == section);
 
-                var category = mealRequestViewController?.MealMenuModel?.MenuCategories?.ElementAtOrDefault((int)section);
+                int categoryCount = ServicesProvider.MealRequestBasket.GetMenuModel().Count(m => m.CategoryId == selectedCategory.Id);
 
-                return category?.CategoryItems?.Count() ?? 0;
+                return categoryCount;
             }
 
             public override void Scrolled(UIScrollView scrollView)

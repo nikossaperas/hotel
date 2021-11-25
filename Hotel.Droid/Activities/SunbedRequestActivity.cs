@@ -628,19 +628,6 @@ namespace Hotel.Droid.Activities
 			base.OnResume();
 		}
 
-		public override bool OnOptionsItemSelected(IMenuItem item)
-		{
-			if (item.ItemId == Android.Resource.Id.Home)
-			{
-				OnBackPressed();
-				return true;
-			}
-			else
-			{
-				return base.OnOptionsItemSelected(item);
-			}
-		}
-
 		public async Task SubmitSunbedRequest()
 		{
 			bool isVerifiedUser = await IsVerifiedUser();
@@ -660,13 +647,11 @@ namespace Hotel.Droid.Activities
 				string appCenterInstallId = HotelApplication.Instance.InstallationId;
 				string reservationCode = (await SecureStorage.GetAsync("ReservationCode")).ToString();
 				string roomNumber = (await SecureStorage.GetAsync("RoomNumber")).ToString();
-				string email = (await SecureStorage.GetAsync("Email")).ToString();
-				string userIdentifier = Utils.GetUserIdentifier(roomNumber, email);
 
 				List<SunbedRequest> sunbedRequests = new List<SunbedRequest>();
 				foreach (SunbedRequest sunbedRequest in ServicesProvider.SunbedRequestBasket.GetSunbedRequests())
 				{
-					sunbedRequests.Add(SunbedRequestModelFactory.NewSunbedRequest(appCenterInstallId, reservationCode, int.Parse(roomNumber), userIdentifier, sunbedRequest.SunbedNumber, sunbedRequest.TimeInterval, sunbedRequest.Day));
+					sunbedRequests.Add(SunbedRequestModelFactory.NewSunbedRequest(appCenterInstallId, reservationCode, roomNumber, sunbedRequest.SunbedNumber, sunbedRequest.TimeInterval, sunbedRequest.Day));
 				}
 
 				try

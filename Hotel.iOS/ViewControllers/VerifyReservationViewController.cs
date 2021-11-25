@@ -90,7 +90,9 @@ namespace Hotel.iOS
 
                 bool validReservationWithinDates = validReservation && isCurrentDateBeforeCheckOutDate;
 
-                InvokeOnMainThread(() =>
+                bool isECheckInCompleted = ServicesProvider.ECheckInService.IsECheckinServiceCompleted();
+                
+                MainThread.BeginInvokeOnMainThread(() =>
                 {
                     AccountUILabel.Text = validReservationWithinDates?
                     string.Format(iOSConstants.VerifiedReservation, roomNumber, checkOutDate)
@@ -99,6 +101,18 @@ namespace Hotel.iOS
                     AccountUILabel.Hidden = false;
                     AccountElementsUIView.Hidden = validReservationWithinDates;
                     LogOutUIButton.Hidden = !validReservationWithinDates;
+                    ECheckInButton.Hidden = !validReservationWithinDates;
+
+                    if (!isECheckInCompleted)
+                    {
+                        ECheckInButton.SetTitle("E-CHECKIN", UIControlState.Normal);
+                        this.ECheckInButton.BackgroundColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB((float)27.0, (float)49.0, (float)71.0));
+                    }
+                    else
+                    {
+                        ECheckInButton.SetTitle("E-CHECKEDIN", UIControlState.Normal);
+                        this.ECheckInButton.BackgroundColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB((float)0.0, (float)128.0, (float)0.0));
+                    }
                 });
             });
         }
@@ -120,6 +134,19 @@ namespace Hotel.iOS
             this.QRCodeUIButton.TouchUpInside += QRCodeUIButton_TouchUpInside;
             this.LogOutUIButton.TouchUpInside += LogOutUIButton_TouchUpInside;
             this.VerifyReservationTextField.ShouldChangeCharacters += CheckTexfieldMaxLength;
+            this.ECheckInButton.TouchUpInside += ECheckInButton_TouchUpInside;
+        }
+
+        private void ECheckInButton_TouchUpInside(object sender, EventArgs e)
+        {
+            //Goto ECheckInTermsViewController            
+            var currentNavigationController = UIHelpers.GetCurrentNavigationController();
+            if (currentNavigationController.Title == iOSEnums.NavigationControllers.AccountUINavigationController.ToString())
+            {
+                var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.ECheckInTermsViewController.ToString());
+
+                (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
+            }
         }
 
         private void VerifyReservationUIButton_TouchUpInside(object sender, EventArgs e)
@@ -156,7 +183,7 @@ namespace Hotel.iOS
                     }
                     else
                     {
-                        InvokeOnMainThread(() =>
+                        MainThread.BeginInvokeOnMainThread(() =>
                         {
                             ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseTryAgain);
                         });
@@ -223,6 +250,7 @@ namespace Hotel.iOS
             this.QRCodeUIButton.TouchUpInside -= QRCodeUIButton_TouchUpInside;
             this.LogOutUIButton.TouchUpInside -= LogOutUIButton_TouchUpInside;
             this.VerifyReservationTextField.ShouldChangeCharacters -= CheckTexfieldMaxLength;
+            this.ECheckInButton.TouchUpInside -= ECheckInButton_TouchUpInside;
 
             //Keyboard Notifications
             // Keyboard popup
@@ -260,6 +288,7 @@ namespace Hotel.iOS
                    AccountUILabel.Hidden = false;
                    AccountElementsUIView.Hidden = true;
                    LogOutUIButton.Hidden = false;
+                   ECheckInButton.Hidden = false;
                 }
                 else
                 {
@@ -268,6 +297,7 @@ namespace Hotel.iOS
                    AccountUILabel.Hidden = false;
                    AccountElementsUIView.Hidden = false;
                    LogOutUIButton.Hidden = true;
+                   ECheckInButton.Hidden = true;
                 }               
             }
         }
@@ -309,8 +339,7 @@ namespace Hotel.iOS
                         await SecureStorage.SetAsync("StripePublicToken", authorizationModel.StripePublicToken);
                         await SecureStorage.SetAsync("ReservationCode", reservationCode);
                         await SecureStorage.SetAsync("CheckinDate", authorizationModel.CheckinDate);
-                        await SecureStorage.SetAsync("CheckoutDate", authorizationModel.CheckoutDate);
-                        await SecureStorage.SetAsync("Email", authorizationModel.Email);
+                        await SecureStorage.SetAsync("CheckoutDate", authorizationModel.CheckoutDate);                       
                         await SecureStorage.SetAsync("RoomNumber", authorizationModel.RoomNumber);
 
                         roomNumber = authorizationModel.RoomNumber;
@@ -333,8 +362,7 @@ namespace Hotel.iOS
                         await SecureStorage.SetAsync("FirebaseUserPassword", string.Empty);
                         await SecureStorage.SetAsync("ReservationCode", string.Empty);
                         await SecureStorage.SetAsync("CheckinDate", string.Empty);
-                        await SecureStorage.SetAsync("CheckoutDate", string.Empty);
-                        await SecureStorage.SetAsync("Email", string.Empty);
+                        await SecureStorage.SetAsync("CheckoutDate", string.Empty);                       
                         await SecureStorage.SetAsync("RoomNumber", string.Empty);
 
                         _ = Task.Run(() =>
@@ -359,7 +387,7 @@ namespace Hotel.iOS
                     this.SubmitReservationClickRegulrator.Reset(nameof(VerifyReservationUIButton_TouchUpInside));
                 }
 
-                InvokeOnMainThread(() =>
+                Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                 {
                     this.HandleVerifyReservationResult(success, message,roomNumber,checkinDate,checkoutDate, reservationCode);
                 });

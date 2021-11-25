@@ -202,5 +202,10 @@ namespace Framework.Helpers
 		{
 			return $"https://{Constants.ApplicationDomain}/SubmitSunbedRequests";
 		}	
+
+		public static string GetPostECheckInDataUrl()
+		{
+			return $"https://{Constants.ApplicationDomain}/StoreECheckInData";			 
+		}
 	}
 }

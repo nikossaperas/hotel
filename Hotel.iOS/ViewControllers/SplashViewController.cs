@@ -32,6 +32,7 @@ namespace Hotel.iOS
         {
             VerifyReservationFromInstallReferrer();
             BindSubscriptions();
+            InitFlow();
             base.Activated();
         }
 
@@ -42,6 +43,11 @@ namespace Hotel.iOS
         }
 
         public override void BindSubscriptions()
+        {
+            
+        }
+
+        private void InitFlow()
         {
             StartUpActivityIndicator.Hidden = false;
             StartUpActivityIndicator.StartAnimating();
@@ -56,8 +62,8 @@ namespace Hotel.iOS
                 if (!string.IsNullOrEmpty(hotelConfigurationJsonString))
                 {
                     ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(), hotelConfigurationJsonString, TimeSpan.FromDays(365));
-                    
-                    InvokeOnMainThread(() =>
+
+                    MainThread.BeginInvokeOnMainThread(() =>
                     {
                         StartUpActivityIndicator.StopAnimating();
                         StartUpActivityIndicator.Hidden = true;
@@ -68,7 +74,7 @@ namespace Hotel.iOS
                 {
                     bool cancelationRequested = this._getHouseModelsCts?.IsCancellationRequested ?? false;
 
-                    InvokeOnMainThread(() =>
+                    MainThread.BeginInvokeOnMainThread(() =>
                     {
                         StartUpActivityIndicator.StopAnimating();
                         StartUpActivityIndicator.Hidden = true;
@@ -103,8 +109,7 @@ namespace Hotel.iOS
                         await SecureStorage.SetAsync("StripePublicToken", authorizationModel.StripePublicToken);
                         await SecureStorage.SetAsync("ReservationCode", reservationCode);
                         await SecureStorage.SetAsync("CheckinDate", authorizationModel.CheckinDate);
-                        await SecureStorage.SetAsync("CheckoutDate", authorizationModel.CheckoutDate);
-                        await SecureStorage.SetAsync("Email", authorizationModel.Email);
+                        await SecureStorage.SetAsync("CheckoutDate", authorizationModel.CheckoutDate);                        
                         await SecureStorage.SetAsync("RoomNumber", authorizationModel.RoomNumber);
 
                         _ = Task.Run(async () =>
@@ -138,12 +143,13 @@ namespace Hotel.iOS
 
         public override void DisposeSubscriptions()
         {
-            this._getHouseModelsCts?.Cancel(true);
-            this._getHouseModelsCts = null;
+            this._getHouseModelsCts?.Cancel(true);            
         }
 
         private void GoToMainController()
         {
+            this._getHouseModelsCts = null;
+
             MainController mainController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.MainController.ToString()) as MainController;
             if (UIApplication.SharedApplication.Delegate is AppDelegate appDelegate)
                 appDelegate.Window.RootViewController = mainController;

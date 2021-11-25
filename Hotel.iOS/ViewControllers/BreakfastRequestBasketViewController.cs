@@ -168,9 +168,7 @@ namespace Hotel.iOS
         public override void BindSubscriptions()
         {
             this.BasketSubscription?.Dispose();
-            this.BasketSubscription = ServicesProvider.BreakfastRequestBasket.GetObservable().
-             SubscribeOn(TaskPoolScheduler.Default)
-            .ObserveOn(SynchronizationContext.Current)
+            this.BasketSubscription = ServicesProvider.BreakfastRequestBasket.Notifications
             .Subscribe(onNext:
                  (obj) =>
                  {
@@ -241,10 +239,8 @@ namespace Hotel.iOS
                 string appCenterInstallId = (UIApplication.SharedApplication.Delegate as AppDelegate)?.InstallationId;
                 string reservationCode = (await SecureStorage.GetAsync("ReservationCode")).ToString();
                 string roomNumber = (await SecureStorage.GetAsync("RoomNumber")).ToString();
-                string email = (await SecureStorage.GetAsync("Email")).ToString();
-                string userIdentifier = Utils.GetUserIdentifier(roomNumber, email);
-
-                this.BreakfastRequest = BreakfastRequestModelFactory.NewBreakfastRequest(appCenterInstallId, reservationCode, int.Parse(roomNumber), userIdentifier, notes, ServicesProvider.BreakfastRequestBasket.GetBasketItems());
+             
+                this.BreakfastRequest = BreakfastRequestModelFactory.NewBreakfastRequest(appCenterInstallId, reservationCode, roomNumber, notes, ServicesProvider.BreakfastRequestBasket.GetBasketItems());
 
                 string breakfastRequestKey = null;
                 bool refreshMenu = false;
@@ -344,7 +340,7 @@ namespace Hotel.iOS
                         }
                         else
                         {
-                            InvokeOnMainThread(() =>
+                            Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                             {
                                 BreakfastRequestButtonStopLoading();
                             });
@@ -412,7 +408,7 @@ namespace Hotel.iOS
                     var minutes = (TimeSpan.FromSeconds(this.BreakfastRequestNoPartnerResponseEllapsedTime)).Minutes;
                     var keepwaiting = minutes < 3;
 
-                    InvokeOnMainThread(() =>
+                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                     {
                         var minutesString = string.Empty;
 
@@ -494,7 +490,7 @@ namespace Hotel.iOS
             .Timeout(TimeSpan.FromSeconds(15))
             .Catch(myExceptionHandler);
 
-            InvokeOnMainThread(() =>
+            Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
             {
                 this.ServiceRequestSubscription = this.ServiceRequestObservable.SubscribeOn(TaskPoolScheduler.Default).ObserveOn(SynchronizationContext.Current)
                 .Subscribe(onNext: (response) =>
@@ -603,7 +599,7 @@ namespace Hotel.iOS
                             if(this.BreakfastRequest!=null)
                                 this.BreakfastRequest.Status = Enums.BasicServiceRequestsStatus.Keep;
 
-                            InvokeOnMainThread(() =>
+                            Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                             {
                                 if (!UIHelpers.IsViewControllerVisible(this))
                                     return;
@@ -629,7 +625,7 @@ namespace Hotel.iOS
                         {
                             this.SubmitButtonRequlator?.Reset(nameof(SubmitBreakfastRequestButton_TouchUpInside));
 
-                            InvokeOnMainThread(() =>
+                            Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                             {
                                 BreakfastRequestButtonStopLoading();                                                            
                             });                            

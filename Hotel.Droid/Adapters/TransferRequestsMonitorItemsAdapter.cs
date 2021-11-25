@@ -8,6 +8,7 @@ using Framework.Models;
 using Hotel.Droid.Activities;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.ViewHolders;
+using Framework.Helpers;
 
 namespace Hotel.Droid.Adapters
 {
@@ -71,7 +72,7 @@ namespace Hotel.Droid.Adapters
 
 			itemHolder.TextViewStatus.Text = modelItem.Status.ToString();
 			itemHolder.TextViewRequestTime.Text = DroidUtils.GetDateStringFromUnixTimeMilliseconds(modelItem.RequestTime);
-			itemHolder.TextViewReservationId.Text = UIHelper.GetUserIdentifierDisplayText(modelItem.UserIdentifier);
+			itemHolder.TextViewReservationId.Text = Utils.GetUserIdentifier(modelItem.RoomNumber);
 			itemHolder.TextViewScheduleTime.Text = "Scheduled for: " + (string.IsNullOrEmpty(modelItem.ScheduleTime) ? " - " : modelItem.ScheduleTime);
 
 			if (this.isInDetailsMode)

@@ -149,14 +149,14 @@ namespace Hotel.iOS
 						ServicesProvider.Cache.Set(Enums.CacheItem.BreakfastMenu.ToString(), menuJsonString, TimeSpan.MaxValue);
 
 						BreakfastMenu breakfastMenuModel = JsonConvert.DeserializeObject<BreakfastMenu>(menuJsonString);
-						InvokeOnMainThread(() =>
+						Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
 						{
 							HandleBreakfstMenuModel(breakfastMenuModel, null);
 						});
 					}
 					else
 					{
-						InvokeOnMainThread(() =>
+						Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
 						{
 							HandleBreakfstMenuModel(null, iOSConstants.GeneralErrorMessage);
 						});
@@ -208,9 +208,7 @@ namespace Hotel.iOS
 		{
 			//Create Basket subscription
 			this.BasketSubscription?.Dispose();
-			this.BasketSubscription = ServicesProvider.BreakfastRequestBasket.GetObservable().
-			 SubscribeOn(TaskPoolScheduler.Default)
-			.ObserveOn(SynchronizationContext.Current)
+			this.BasketSubscription = ServicesProvider.BreakfastRequestBasket.Notifications
 			.Subscribe(onNext:
 				 (obj) =>
 				 {

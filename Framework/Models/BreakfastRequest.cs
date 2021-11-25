@@ -15,9 +15,8 @@ namespace Framework.Models
 		public Dictionary<string, BreakfastRequestBasketItem> BasketItems { get; set; }
 		public Enums.BasicServiceRequestsStatus Status { get; set; }
 		public string Notes { get; set; }
-		public int RoomNumber { get; set; }
-		public string ReservationCode { get; set; }
-		public string UserIdentifier { get; set; }
+		public string RoomNumber { get; set; }
+		public string ReservationCode { get; set; }	
 
 		public BreakfastRequest()
 		{

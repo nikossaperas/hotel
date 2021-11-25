@@ -25,6 +25,8 @@ namespace Hotel.iOS.Services
 			{
 				_inMemoryCache.Remove(key);
 			}
+
+			_decorated.Clear(key);
 		}
 
 		public string Get(string key)
