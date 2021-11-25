@@ -2,7 +2,6 @@
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="19455" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES" initialViewController="228">
     <device id="retina6_0" orientation="portrait" appearance="light"/>
     <dependencies>
-        <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19454"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="collection view cell content view" minToolsVersion="11.0"/>
@@ -2879,7 +2878,6 @@
                             <constraint firstItem="TTs-bO-g8S" firstAttribute="bottom" secondItem="OHK-48-zF0" secondAttribute="top" id="qi3-xf-ApM"/>
                         </constraints>
                     </view>
-                    <extendedEdge key="edgesForExtendedLayout"/>
                     <connections>
                         <outlet property="BackButton" destination="XBR-4N-6MB" id="name-outlet-XBR-4N-6MB"/>
                         <outlet property="MapLoadingWrapperUIView" destination="yJ3-1L-GHb" id="name-outlet-yJ3-1L-GHb"/>
