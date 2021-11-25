@@ -6,8 +6,9 @@ using Android.Views;
 using Android.Widget;
 using Com.Airbnb.Lottie;
 using Hotel.Droid.Helpers;
-using Framework.Common;
-using static Framework.Common.Enums;
+using Framework.Common; 
+using Android.Animation;
+using AndroidX.AppCompat.Widget;
 
 namespace Hotel.Droid.Activities
 {
@@ -16,8 +17,8 @@ namespace Hotel.Droid.Activities
 	{
 		private TextView messageTextView;
 		private LottieAnimationView animationView;
-		private NotificationType NotificationType { get; set; }
-
+		private AppCompatImageView imageView;
+		private Enums.NotificationType NotificationType { get; set; }
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -33,7 +34,6 @@ namespace Hotel.Droid.Activities
 			this.SupportActionBar.SetDisplayShowCustomEnabled(true);
 			this.SupportActionBar.SetDisplayShowTitleEnabled(false);
 		}
-
 
 		private void Init()
 		{
@@ -69,7 +69,7 @@ namespace Hotel.Droid.Activities
 			if (string.IsNullOrEmpty(notificationType))
 				Finish();
 
-			Enum.TryParse(notificationType, out NotificationType notType);
+			Enum.TryParse(notificationType, out Enums.NotificationType notType);
 			this.NotificationType = notType;
 
 			View titleBarView = LayoutInflater.From(this)?.Inflate(Resource.Layout.activity_title_bar, null);
@@ -83,31 +83,83 @@ namespace Hotel.Droid.Activities
 
 			this.messageTextView = this.FindViewById<TextView>(Resource.Id.activity_basic_notification_message_textview);
 			this.animationView = this.FindViewById<LottieAnimationView>(Resource.Id.activity_basic_notification_animation);
+			this.imageView = this.FindViewById<AppCompatImageView>(Resource.Id.activity_basic_notification_imageview);
 
-			if (this.messageTextView == null || this.animationView == null)
+			if (this.messageTextView == null || this.animationView == null || this.imageView == null)
 				Finish();
 
 			this.messageTextView.Text = GetLabelText();
+
+			HideImageView();
 
 			this.animationView.RepeatCount = 1;
 			this.animationView.Progress = 0f;
 			this.animationView.Speed = 1;
 			this.animationView.SetAnimation(GetAnimation());
 			this.animationView.PlayAnimation();
+			this.animationView.AddAnimatorListener(new LottieAnimationListener(this));
+		}
+
+		public void AnimationEnded()
+		{
+			switch (this.NotificationType)
+			{
+				case Enums.NotificationType.DidYouKnow:
+					{
+						//Fade In Image
+						this.imageView.Alpha = 0;
+						this.imageView.SetImageResource(Resource.Drawable.MykonosPiratesMap);
+						this.imageView.Visibility = ViewStates.Visible;
+						this.imageView.Animate().Alpha(1).SetDuration(UIHelper.GetFadeOutAnimationDuration()).Start();
+
+						//Fade Out Animation
+						this.animationView.Alpha = 1;
+						this.animationView.Animate().Alpha(0).SetDuration(UIHelper.GetFadeOutAnimationDuration()).Start();
+
+						break;
+					}
+			}
+		}
+
+		private void HideImageView()
+		{
+			switch (this.NotificationType)
+			{
+				case Enums.NotificationType.Welcome:
+					{
+						this.imageView.Visibility = ViewStates.Invisible;
+						break;
+					}
+				case Enums.NotificationType.Goodbye:
+					{
+						this.imageView.Visibility = ViewStates.Invisible;
+						break;
+					}
+				case Enums.NotificationType.DidYouKnow:
+					{
+						this.imageView.Visibility = ViewStates.Invisible;
+						break;
+					}
+			}
 		}
 
 		private string GetLabelText()
 		{
 			switch (this.NotificationType)
 			{
-				case NotificationType.Welcome:
+				case Enums.NotificationType.Welcome:
 					{
 						return string.Format(this.GetString(Resource.String.WelcomeNotificationText), Constants.HotelName);
 					}
-				case NotificationType.Goodbye:
+				case Enums.NotificationType.Goodbye:
 					{
 						return string.Format(this.GetString(Resource.String.GoodbyeNotificationText), Constants.HotelName);
 					}
+				case Enums.NotificationType.DidYouKnow:
+					{
+						return this.GetString(Resource.String.DidYouKnowNotification);
+					}
+
 			}
 
 			return string.Empty;
@@ -117,13 +169,17 @@ namespace Hotel.Droid.Activities
 		{
 			switch (this.NotificationType)
 			{
-				case NotificationType.Welcome:
+				case Enums.NotificationType.Welcome:
 					{
 						return "welcome_notification.json";
 					}
-				case NotificationType.Goodbye:
+				case Enums.NotificationType.Goodbye:
 					{
 						return "goodbye_notification.json";
+					}
+				case Enums.NotificationType.DidYouKnow:
+					{
+						return "did_you_know_notification.json";
 					}
 			}
 
@@ -136,6 +192,38 @@ namespace Hotel.Droid.Activities
 			existingExtras.PutString("NotificationId", this.NotificationType.ToString());
 			this.Intent?.PutExtras(existingExtras);
 			base.OnSaveInstanceState(outState);
-		}		
+		}
+
+		private class LottieAnimationListener : Java.Lang.Object, Animator.IAnimatorListener
+		{
+			private WeakReference<BasicNotificationActivity> WeakActivity;
+
+			public LottieAnimationListener(BasicNotificationActivity activity)
+			{
+				this.WeakActivity = new WeakReference<BasicNotificationActivity>(activity);
+			}
+
+			public void OnAnimationCancel(Animator animation)
+			{
+
+			}
+
+			public void OnAnimationEnd(Animator animation)
+			{
+				BasicNotificationActivity basicNotificationActivity = null;
+				this.WeakActivity?.TryGetTarget(out basicNotificationActivity);
+				basicNotificationActivity?.AnimationEnded();
+			}
+
+			public void OnAnimationRepeat(Animator animation)
+			{
+
+			}
+
+			public void OnAnimationStart(Animator animation)
+			{
+
+			}
+		}
 	}
 }

@@ -113,7 +113,7 @@ namespace Hotel.Droid.Services
 					notificationManager.Notify((int)Enums.NotificationType.RequestedService, notificationBuilder.Build());
 				}
 			}
-			//Other than zero(positive is for events - negative is for other notifications(Welcome/Goodbye/Weather)
+			//Other than zero(positive is for events - negative is for other notifications(Welcome/Goodbye/Weather/DidYouKnow)
 			else if (!string.IsNullOrEmpty(eventId) && int.TryParse(eventId, out int eventNotificationId) && eventNotificationId != (int)Enums.NotificationType.RequestedService)
 			{
 				string isPartner = SecureStorage.GetAsync("isPartner").Result;
@@ -186,6 +186,10 @@ namespace Hotel.Droid.Services
 			{
 				contentTitle = "Beach Suggestion";
 			}
+			else if (eventNotificationId == (int)Enums.NotificationType.DidYouKnow)
+			{
+				contentTitle = "Did you know?";
+			}
 			else if (eventNotificationId == (int)Enums.NotificationType.RequestedServiceStatusUpdate)
 			{
 				contentTitle = "Requested Service Response";
@@ -214,6 +218,10 @@ namespace Hotel.Droid.Services
 				notificationActivityType = typeof(BasicNotificationActivity);
 			}
 			else if(eventNotificationId == (int)Enums.NotificationType.Goodbye)
+			{
+				notificationActivityType = typeof(BasicNotificationActivity);
+			}
+			else if (eventNotificationId == (int)Enums.NotificationType.DidYouKnow)
 			{
 				notificationActivityType = typeof(BasicNotificationActivity);
 			}
