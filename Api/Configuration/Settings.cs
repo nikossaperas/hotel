@@ -81,6 +81,7 @@ namespace Api.Configuration
 			this.WelcomeNotificationsTime = new WelcomeNotificationsTime();
 			this.GoodbyeNotificationsTime = new GoodbyeNotificationsTime();
 			this.InProgressRequestsReconciliation = new InProgressRequestsReconciliation();
+			this.DidYouKnowNotifications = new DidYouKnowNotifications();
 		}
 
 		public EventsNotificationsTime EventsNotificationsTime { get; set; }
@@ -89,6 +90,8 @@ namespace Api.Configuration
 		public GoodbyeNotificationsTime GoodbyeNotificationsTime { get; set; }
 
 		public InProgressRequestsReconciliation InProgressRequestsReconciliation { get;set;}
+
+		public DidYouKnowNotifications DidYouKnowNotifications { get; set;}
 
 		public string BeachBarConnectionString { get; set; }
 		public int PollyRetryCount { get; set; }
@@ -125,6 +128,13 @@ namespace Api.Configuration
 	}
 
 	public class InProgressRequestsReconciliation
+	{
+		public bool Enabled { get; set; }
+		public int Hour { get; set; }
+		public int Minutes { get; set; }
+	}
+
+	public class DidYouKnowNotifications
 	{
 		public bool Enabled { get; set; }
 		public int Hour { get; set; }

@@ -317,6 +317,24 @@ namespace Api.Services.Reservations
 			return reservations;
 		}
 
+		public async Task<IEnumerable<Reservation>> GetRunningReservations()
+		{
+			IEnumerable<Reservation> reservations = new List<Reservation>();
+
+			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			{
+				await connection.OpenAsync();
+
+				string sqlStatement =
+					@"Select * from Reservations
+					WHERE CheckInDate >= @TodaysDate AND CheckOutDate <= @TodaysDate;";
+
+				reservations = await connection.QueryAsync<Reservation>(sqlStatement, param: new { @TodaysDate = Utils.GetCurrentLocalDateTime().Date });
+			}
+
+			return reservations;
+		}
+
 		public async Task<IEnumerable<Reservation>> GetReservationsForCheckOutDate(DateTime checkOutDate)
 		{
 			IEnumerable<Reservation> reservations = new List<Reservation>();

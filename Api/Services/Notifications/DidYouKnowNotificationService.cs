@@ -1,0 +1,73 @@
+﻿using Api.Configuration;
+using Api.Interfaces;
+using Framework.Helpers;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Framework.Common;
+using Framework.Models;
+
+namespace Api.Services.Notifications
+{
+	public class DidYouKnowNotificationService : IDidYouKnowNotificationService
+	{
+		private ILogger<DidYouKnowNotificationService> Logger { get; set; }
+		private ApiConfiguration ApiConfiguration { get; set; }
+		private IAzureNotificationsService AzureNotificationsService { get; set; }
+		private INotificationsPersistenceService NotificationsService { get; set; }
+		private IReservationService ReservationsService { get; set; }
+
+		public DidYouKnowNotificationService(IAzureNotificationsService azureNotificationsService, IReservationService reservationsService, INotificationsPersistenceService notificationsService, IOptionsSnapshot<ApiConfiguration> applicationConfiguration, ILogger<DidYouKnowNotificationService> logger)
+		{
+			ApiConfiguration = applicationConfiguration.Value;
+			Logger = logger;
+			AzureNotificationsService = azureNotificationsService;
+			NotificationsService = notificationsService;
+			ReservationsService = reservationsService;
+		}
+
+		public async Task SendDidYouKnowNotificationToCustomers()
+		{
+			try
+			{
+				bool isDidYouKnowNotificationSentToday = await this.NotificationsService.NotificationExists(Utils.GetCurrentLocalDateTime().Date, Enums.NotificationType.DidYouKnow);
+				if (isDidYouKnowNotificationSentToday)
+					return;
+
+				await this.NotificationsService.SaveNotification(Utils.GetCurrentLocalDateTime().Date, Enums.NotificationType.DidYouKnow);
+
+				IList<Reservation> runningReservations = (await ReservationsService.GetRunningReservations()).ToList();
+
+				foreach (Reservation runningReservation in runningReservations)
+				{
+					int daysofStay = (runningReservation.CheckOutDate.Date - runningReservation.CheckInDate.Date).Days;
+
+					//Sending the notification in the middle of the reservation in case of even days and one day before in case of even!
+					int daysToAdd = (int)Math.Floor((daysofStay / 2.0));
+
+					var shouldSendDate = runningReservation.CheckInDate.Date.AddDays(daysToAdd);
+
+					if (shouldSendDate.Date == Utils.GetCurrentLocalDateTime().Date)
+					{
+						//InstallationIds for every ReservationCode
+						IList<ClientInstallation> clientInstallations = (await ReservationsService.GetInstallationsForReservationCode(runningReservation.ReservationCode)).ToList();
+
+						foreach (string tag in clientInstallations.Select(ci => ci.InstallationId))
+						{
+							//Sending notification to specific instalationId(tag)!
+							this.Logger.LogInformation($"Sending DidYouKnow notification on {Utils.GetCurrentLocalDateTime():dd/MM/yyyy HH:mm} to tag: {tag}");
+							await this.AzureNotificationsService.SendDidYouKnowNotification("Did you know?", tag);
+						}
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				Logger.LogError(ex, ex.Message);
+			}
+		}
+	}
+}

@@ -57,9 +57,7 @@ namespace Api.Services.Notifications
 			catch (Exception ex)
 			{
 				Logger.LogError(ex, ex.Message);
-			}
-
-			await Task.CompletedTask;
+			}			 
 		}
 	}
 }
