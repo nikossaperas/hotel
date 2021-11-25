@@ -43,57 +43,7 @@ namespace Api.Services.Firebase
 			this.RequestsArchiveTemplatePath = contentRootPath + "\\RequestsArchives\\{0}\\{1}.txt";
 		}
 
-		public async Task ClearServiceRequests<T>() where T : IRequestModel
-		{
-			try
-			{
-				string accessToken = await this.Credential.GetAccessTokenForRequestAsync();
-
-				string operationResult = await this.HttpRequestService.GetAsync(Utils.GetFirebaseCollectionPath<T>(), accessToken);
-
-				Dictionary<string, T> entriesDictionary = operationResult != null ? JsonConvert.DeserializeObject<Dictionary<string, T>>(operationResult) : null;
-
-				if (entriesDictionary == null || !entriesDictionary.Any())
-				{
-					this.Logger.LogInformation($"{nameof(ClearServiceRequests)} for {typeof(T).Name} had no requests");
-					return;
-				}
-
-				foreach (string entriesDictionaryKey in entriesDictionary.Keys)
-				{
-					T value = entriesDictionary[entriesDictionaryKey];
-					value.Key = entriesDictionaryKey;
-				}
-
-				List<T> entries = entriesDictionary.Select(x => x.Value).ToList();
-
-				//Remove all service requests that made two days before
-				List<T> entriesForRemoval = entries.Where(m => (Utils.GetCurrentLocalDateTime() - Utils.GetDateFromUnixTimeMilliseconds(m.RequestTime)).TotalHours >= 48).ToList();
-
-				if (entriesForRemoval.Any())
-				{
-					List<Task> tasks = new List<Task>();
-					tasks.AddRange(entriesForRemoval.Select(modelForRemoval => { return RemoveBasicServiceRequest(modelForRemoval); }));
-
-					Task entriesRemovalTasks = Task.WhenAll(tasks);
-
-					try
-					{
-						await entriesRemovalTasks;
-					}
-					catch (Exception)
-					{
-						entriesRemovalTasks.Exception.InnerExceptions.ToList().ForEach(e => this.Logger.LogError(e, e.Message));
-					}
-				}
-			}
-			catch (Exception ex)
-			{
-				this.Logger.LogError(ex, ex.Message);
-			}
-		}
-
-		private async Task RemoveBasicServiceRequest<T>(T entry) where T : IRequestModel
+		public async Task DeleteCollectionItem<T>(T entry) where T : IRequestModel
 		{
 			try
 			{
@@ -185,10 +135,7 @@ namespace Api.Services.Firebase
 			try
 			{
 				string accessToken = await this.Credential.GetAccessTokenForRequestAsync();
-				string keyObject = await this.HttpRequestService.PostAsync
-				(url: collectionPath,
-					jsonValue: jsonString,
-					accessToken: accessToken);
+				string keyObject = await this.HttpRequestService.PostAsync(url: collectionPath,	jsonValue: jsonString, accessToken: accessToken);
 
 				string key = JsonConvert.DeserializeObject<FirebasePostResponseObject>(keyObject).name;
 
