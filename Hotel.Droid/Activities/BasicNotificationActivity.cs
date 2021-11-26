@@ -92,7 +92,11 @@ namespace Hotel.Droid.Activities
 
 			HideImageView();
 
-			this.animationView.RepeatCount = 1;
+			SetAnimationRepeatCount();
+
+			this.imageView.Alpha = 0;
+
+			this.animationView.Alpha = 1;
 			this.animationView.Progress = 0f;
 			this.animationView.Speed = 1;
 			this.animationView.SetAnimation(GetAnimation());
@@ -138,6 +142,28 @@ namespace Hotel.Droid.Activities
 				case Enums.NotificationType.DidYouKnow:
 					{
 						this.imageView.Visibility = ViewStates.Invisible;
+						break;
+					}
+			}
+		}
+
+		private void SetAnimationRepeatCount()
+		{
+			switch (this.NotificationType)
+			{
+				case Enums.NotificationType.Welcome:
+					{
+						this.animationView.RepeatCount = 1;
+						break;
+					}
+				case Enums.NotificationType.Goodbye:
+					{
+						this.animationView.RepeatCount = 1;
+						break;
+					}
+				case Enums.NotificationType.DidYouKnow:
+					{
+						this.animationView.RepeatCount = 0;
 						break;
 					}
 			}
