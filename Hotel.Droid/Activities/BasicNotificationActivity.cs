@@ -7,7 +7,6 @@ using Android.Widget;
 using Com.Airbnb.Lottie;
 using Hotel.Droid.Helpers;
 using Framework.Common;
-using static Framework.Common.Enums;
 
 namespace Hotel.Droid.Activities
 {
@@ -16,8 +15,8 @@ namespace Hotel.Droid.Activities
 	{
 		private TextView messageTextView;
 		private LottieAnimationView animationView;
-		private NotificationType NotificationType { get; set; }
 
+		private Enums.NotificationType NotificationType { get; set; }
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -33,7 +32,6 @@ namespace Hotel.Droid.Activities
 			this.SupportActionBar.SetDisplayShowCustomEnabled(true);
 			this.SupportActionBar.SetDisplayShowTitleEnabled(false);
 		}
-
 
 		private void Init()
 		{
@@ -69,7 +67,7 @@ namespace Hotel.Droid.Activities
 			if (string.IsNullOrEmpty(notificationType))
 				Finish();
 
-			Enum.TryParse(notificationType, out NotificationType notType);
+			Enum.TryParse(notificationType, out Enums.NotificationType notType);
 			this.NotificationType = notType;
 
 			View titleBarView = LayoutInflater.From(this)?.Inflate(Resource.Layout.activity_title_bar, null);
@@ -78,36 +76,86 @@ namespace Hotel.Droid.Activities
 			if (titleBarView == null || titleBarTextView == null)
 				return;
 
-			titleBarTextView.TextFormatted = UIHelper.GetSpannableWithFontForString(this, this.NotificationType.ToString());
+			titleBarTextView.TextFormatted = UIHelper.GetSpannableWithFontForString(this, GetTitle());
 			this.SupportActionBar.CustomView = titleBarView;
 
 			this.messageTextView = this.FindViewById<TextView>(Resource.Id.activity_basic_notification_message_textview);
 			this.animationView = this.FindViewById<LottieAnimationView>(Resource.Id.activity_basic_notification_animation);
+
 
 			if (this.messageTextView == null || this.animationView == null)
 				Finish();
 
 			this.messageTextView.Text = GetLabelText();
 
-			this.animationView.RepeatCount = 1;
+			SetAnimationRepeatCount();
+
+			this.animationView.Alpha = 1;
 			this.animationView.Progress = 0f;
 			this.animationView.Speed = 1;
 			this.animationView.SetAnimation(GetAnimation());
 			this.animationView.PlayAnimation();
 		}
 
+		private string GetTitle()
+		{
+			switch (this.NotificationType)
+			{
+				case Enums.NotificationType.Welcome:
+					{
+						return $"{Enums.NotificationType.Welcome}";
+					}
+				case Enums.NotificationType.Goodbye:
+					{
+						return $"{Enums.NotificationType.Goodbye}";
+					}
+				case Enums.NotificationType.DidYouKnow:
+					{
+						return "Did You Know?";
+					}
+			}
+			return String.Empty;
+		}
+
+		private void SetAnimationRepeatCount()
+		{
+			switch (this.NotificationType)
+			{
+				case Enums.NotificationType.Welcome:
+					{
+						this.animationView.RepeatCount = 1;
+						break;
+					}
+				case Enums.NotificationType.Goodbye:
+					{
+						this.animationView.RepeatCount = 1;
+						break;
+					}
+				case Enums.NotificationType.DidYouKnow:
+					{
+						this.animationView.RepeatCount = 0;
+						break;
+					}
+			}
+		}
+
 		private string GetLabelText()
 		{
 			switch (this.NotificationType)
 			{
-				case NotificationType.Welcome:
+				case Enums.NotificationType.Welcome:
 					{
 						return string.Format(this.GetString(Resource.String.WelcomeNotificationText), Constants.HotelName);
 					}
-				case NotificationType.Goodbye:
+				case Enums.NotificationType.Goodbye:
 					{
 						return string.Format(this.GetString(Resource.String.GoodbyeNotificationText), Constants.HotelName);
 					}
+				case Enums.NotificationType.DidYouKnow:
+					{
+						return this.GetString(Resource.String.DidYouKnowNotification);
+					}
+
 			}
 
 			return string.Empty;
@@ -117,13 +165,17 @@ namespace Hotel.Droid.Activities
 		{
 			switch (this.NotificationType)
 			{
-				case NotificationType.Welcome:
+				case Enums.NotificationType.Welcome:
 					{
 						return "welcome_notification.json";
 					}
-				case NotificationType.Goodbye:
+				case Enums.NotificationType.Goodbye:
 					{
 						return "goodbye_notification.json";
+					}
+				case Enums.NotificationType.DidYouKnow:
+					{
+						return "did_you_know_notification.json";
 					}
 			}
 
@@ -136,6 +188,6 @@ namespace Hotel.Droid.Activities
 			existingExtras.PutString("NotificationId", this.NotificationType.ToString());
 			this.Intent?.PutExtras(existingExtras);
 			base.OnSaveInstanceState(outState);
-		}		
+		}
 	}
 }

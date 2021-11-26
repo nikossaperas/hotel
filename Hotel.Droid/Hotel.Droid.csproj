@@ -310,6 +310,7 @@
     <AndroidAsset Include="Assets\requested_service_accepted.json" />
     <AndroidAsset Include="Assets\goodbye_notification.json" />
     <AndroidAsset Include="Assets\welcome_notification.json" />
+    <AndroidAsset Include="Assets\did_you_know_notification.json" />
     <None Include="KeystoreFiles\RealTimeHotel.keyInfo" />
     <None Include="KeystoreFiles\RealTimeHotel.keystore" />
     <ProguardConfiguration Include="proguard.cfg" />
@@ -349,7 +350,7 @@
       <Version>6.2.0</Version>
     </PackageReference>
     <PackageReference Include="Com.Airbnb.Android.Lottie">
-      <Version>3.0.6</Version>
+      <Version>4.1.0</Version>
     </PackageReference>
     <PackageReference Include="Google.Apis.Auth">
       <Version>1.55.0</Version>

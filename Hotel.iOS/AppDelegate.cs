@@ -159,6 +159,10 @@ namespace Hotel.iOS
                 {
                     notification = new GoodbyeNotification { Message = iOSConstants.GoodbyeNotificationText, Id = eventId };
                 }
+                else if(id== (int)Enums.NotificationType.DidYouKnow)
+                {
+                    notification = new DidYouKnowNotification { Message = iOSConstants.DidYouKnowNotificationText, Id = eventId };
+                }
             }
 
             if (notification != null)
@@ -231,9 +235,14 @@ namespace Hotel.iOS
         [Export("application:didReceiveRemoteNotification:fetchCompletionHandler:")]
         public override void DidReceiveRemoteNotification(UIApplication application, NSDictionary userInfo, Action<UIBackgroundFetchResult> completionHandler)
         {
-            //Raised when notification comes and the app is open            
-            Analytics.TrackEvent("Notification came and the app was open");
-            ProcessNotification(userInfo, false);
+            //Notification came and the app is open or closed             
+
+            //if the app is open
+            if (UIApplication.SharedApplication.ApplicationState == UIApplicationState.Active)
+            {
+                Analytics.TrackEvent("Notification came and the app was open");
+                ProcessNotification(userInfo, false);
+            }
         }
 
         [Export("application:didFailToRegisterForRemoteNotificationsWithError:")]

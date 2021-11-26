@@ -99,6 +99,16 @@ namespace Api.Services.Quartz
 						await RemoveInProgressRequestsReconciliationScheduleFromQuartz();
 					}
 
+					//DidYouKnow Notifications
+					if (this.ApiConfiguration.Settings.ApiSettings.DidYouKnowNotifications.Enabled)
+					{
+						await AddDidYouKnowScheduleToQuartz();
+					}
+					else
+					{
+						await RemoveDidYouKnowNotificationsScheduleFromQuartz();
+					}
+
 					//await AddBasicServicesCleanUpScheduleToQuartz();
 				});
 			}
@@ -127,6 +137,16 @@ namespace Api.Services.Quartz
 		public async Task RemoveWelcomeNotificationsScheduleFromQuartz()
 		{
 			TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.WelcomeNotificationsTriggerId, ScheduleConstants.WelcomeNotificationsGroupName);
+
+			if (await Scheduler.CheckExists(jobTriggerKey))
+			{
+				await Scheduler.UnscheduleJob(jobTriggerKey);
+			}
+		}
+
+		public async Task RemoveDidYouKnowNotificationsScheduleFromQuartz()
+		{
+			TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.DidYouKnowNotificationsTriggerId, ScheduleConstants.DidYouKnowNotificationsGroupName);
 
 			if (await Scheduler.CheckExists(jobTriggerKey))
 			{
@@ -246,6 +266,35 @@ namespace Api.Services.Quartz
 			await Scheduler.ScheduleJob(welcomeNotificationsJob, jobTrigger);
 
 			this.Logger.LogInformation("Added Welcome Job to quartz..");
+
+			await Task.CompletedTask;
+		}
+
+		public async Task AddDidYouKnowScheduleToQuartz()
+		{
+			await RemoveDidYouKnowNotificationsScheduleFromQuartz();
+
+			int hour = this.ApiConfiguration.Settings.ApiSettings.DidYouKnowNotifications.Hour;
+			int minutes = this.ApiConfiguration.Settings.ApiSettings.DidYouKnowNotifications.Minutes;
+
+			DateTime greeceStartDateTime = Utils.GetCurrentLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
+			DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
+
+			IJobDetail welcomeNotificationsJob = JobBuilder.Create<DidYouKnowNotificationsJob>()
+				.WithIdentity(ScheduleConstants.DidYouKnowNotificationsJobName + "_" + ScheduleConstants.DidYouKnowNotificationsTriggerId, ScheduleConstants.DidYouKnowNotificationsGroupName)
+				.UsingJobData("StartTime", startDateTime.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture))
+				.StoreDurably(false)
+				.RequestRecovery(true)
+				.Build();
+
+			ITrigger jobTrigger = TriggerBuilder.Create()
+				.WithIdentity(ScheduleConstants.DidYouKnowNotificationsTriggerId, ScheduleConstants.DidYouKnowNotificationsGroupName)
+				.WithSchedule(CronScheduleBuilder.DailyAtHourAndMinute(startDateTime.Hour, startDateTime.Minute))
+				.Build();
+
+			await Scheduler.ScheduleJob(welcomeNotificationsJob, jobTrigger);
+
+			this.Logger.LogInformation("Added DidYouKnow Notifications Job to quartz..");
 
 			await Task.CompletedTask;
 		}
@@ -393,6 +442,9 @@ namespace Api.Services.Quartz
 			if (this.ApiConfiguration.Settings.ApiSettings.InProgressRequestsReconciliation.Enabled)
 				await AddInProgressRequestsReconciliationScheduleToQuartz();
 
+			if(this.ApiConfiguration.Settings.ApiSettings.DidYouKnowNotifications.Enabled)
+				await AddDidYouKnowScheduleToQuartz();
+
 			//await AddBasicServicesCleanUpScheduleToQuartz();
 
 			await Scheduler.Start();
@@ -423,6 +475,12 @@ namespace Api.Services.Quartz
 
 					 if (this.ApiConfiguration.Settings.ApiSettings.GoodbyeNotificationsTime.Enabled)
 						 await AddGoodbyeNotificationsScheduleToQuartz();
+
+					 if(this.ApiConfiguration.Settings.ApiSettings.InProgressRequestsReconciliation.Enabled)
+						 await AddInProgressRequestsReconciliationScheduleToQuartz();
+
+					 if(this.ApiConfiguration.Settings.ApiSettings.DidYouKnowNotifications.Enabled)
+						 await AddDidYouKnowScheduleToQuartz();
 
 					 //await AddBasicServicesCleanUpScheduleToQuartz();
 				 });
@@ -460,6 +518,10 @@ namespace Api.Services.Quartz
 			public const string InProgressRequestsReconciliationTriggerId = "InProgressRequestsReconciliationTriggerId";
 			public const string InProgressRequestsReconciliationGroupName = "InProgressRequestsReconciliationGroupName";
 			public const string InProgressRequestsReconciliationJobName = "InProgressRequestsReconciliationJobName";
+
+			public const string DidYouKnowNotificationsTriggerId = "DidYouKnowNotificationsTriggerId";
+			public const string DidYouKnowNotificationsGroupName = "DidYouKnowNotificationsGroupName";
+			public const string DidYouKnowNotificationsJobName = "DidYouKnowNotificationsJobName";
 		}
 	}
 

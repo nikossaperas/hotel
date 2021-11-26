@@ -64,13 +64,14 @@ namespace Api
 			builder.RegisterType<AzureNotificationsService>().As<IAzureNotificationsService>().InstancePerDependency();
 			builder.RegisterType<WeatherService>().As<IWeatherService>().InstancePerDependency();
 			builder.RegisterType<WelcomeNotificationService>().As<IWelcomeNotificationService>().InstancePerDependency();
+			builder.RegisterType<DidYouKnowNotificationService>().As<IDidYouKnowNotificationService>().InstancePerDependency();
 			builder.RegisterType<GoodbyeNotificationService>().As<IGoodbyeNotificationService>().InstancePerDependency();
 			builder.RegisterType<PollyService>().As<IPollyService>().InstancePerDependency();
 			builder.RegisterType<HttpRequestService>().As<IHttpRequestService>().InstancePerDependency();
 			builder.RegisterType<FirebaseRestClientService>().As<IFirebaseRestClientService>().InstancePerDependency();
 			builder.RegisterType<MailerService>().As<IMailerService>().InstancePerDependency();
 			builder.RegisterType<NotificationsPersistenceService>().As<INotificationsPersistenceService>().InstancePerDependency();
-			builder.RegisterType<Services.HotelServices.HotelServicesConfigurationService>().As<IHotelServicesConfigurationService>().InstancePerDependency();
+			builder.RegisterType<HotelServicesConfigurationService>().As<IHotelServicesConfigurationService>().InstancePerDependency();
 			builder.RegisterType<ProtelPMSServiceService>().As<IPMSService>().InstancePerDependency();			
 		
 			builder.RegisterType<BookService>().As<IBookService>().InstancePerLifetimeScope();			
