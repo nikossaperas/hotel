@@ -34,7 +34,7 @@ namespace Hotel.iOS
 			
 			this.AnimationView = LOTAnimationView.AnimationNamed(animationName);
 			this.AnimationView.ContentMode = UIViewContentMode.ScaleAspectFit;
-			this.AnimationView.LoopAnimation = false;
+			this.AnimationView.LoopAnimation = false;			
 			//this.AnimationView.RepeatCount = 2;
 			this.AnimationView.AnimationSpeed = 1;
 
@@ -66,6 +66,10 @@ namespace Hotel.iOS
 					{
 						return string.Format(iOSConstants.GoodbyeNotificationText, Constants.HotelName);
 					}
+				case NotificationType.DidYouKnow:
+                    {
+						return iOSConstants.DidYouKnowNotificationText;
+					}
 			}
 
 			return string.Empty;
@@ -82,6 +86,10 @@ namespace Hotel.iOS
 				case NotificationType.Goodbye:
 					{
 						return "goodbye_notification";						
+					}
+				case NotificationType.DidYouKnow:
+                    {
+						return "did_you_know_notification";
 					}
 			}
 
@@ -100,6 +108,10 @@ namespace Hotel.iOS
 					{
 						return "Goodbye!";						
 					}
+				case NotificationType.DidYouKnow:
+                    {
+						return "Did You Know?";
+                    }
 			}
 			return string.Empty;
 		}

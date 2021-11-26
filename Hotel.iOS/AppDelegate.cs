@@ -159,6 +159,10 @@ namespace Hotel.iOS
                 {
                     notification = new GoodbyeNotification { Message = iOSConstants.GoodbyeNotificationText, Id = eventId };
                 }
+                else if(id== (int)Enums.NotificationType.DidYouKnow)
+                {
+                    notification = new DidYouKnowNotification { Message = iOSConstants.DidYouKnowNotificationText, Id = eventId };
+                }
             }
 
             if (notification != null)
