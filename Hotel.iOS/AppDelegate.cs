@@ -235,9 +235,14 @@ namespace Hotel.iOS
         [Export("application:didReceiveRemoteNotification:fetchCompletionHandler:")]
         public override void DidReceiveRemoteNotification(UIApplication application, NSDictionary userInfo, Action<UIBackgroundFetchResult> completionHandler)
         {
-            //Raised when notification comes and the app is open            
-            Analytics.TrackEvent("Notification came and the app was open");
-            ProcessNotification(userInfo, false);
+            //Notification came and the app is open or closed             
+
+            //if the app is open
+            if (UIApplication.SharedApplication.ApplicationState == UIApplicationState.Active)
+            {
+                Analytics.TrackEvent("Notification came and the app was open");
+                ProcessNotification(userInfo, false);
+            }
         }
 
         [Export("application:didFailToRegisterForRemoteNotificationsWithError:")]
