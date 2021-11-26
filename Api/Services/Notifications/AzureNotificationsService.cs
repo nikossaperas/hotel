@@ -379,7 +379,6 @@ namespace Api.Services.Notifications
 			// iOS
 			try
 			{
-
 				string alert = "{\"aps\":{" +
 							   "\"content-available\":1," +
 							   "\"eventId\":" + (int)NotificationType.DidYouKnow + "," +

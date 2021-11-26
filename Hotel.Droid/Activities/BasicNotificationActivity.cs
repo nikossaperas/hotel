@@ -6,9 +6,7 @@ using Android.Views;
 using Android.Widget;
 using Com.Airbnb.Lottie;
 using Hotel.Droid.Helpers;
-using Framework.Common; 
-using Android.Animation;
-using AndroidX.AppCompat.Widget;
+using Framework.Common;
 
 namespace Hotel.Droid.Activities
 {
@@ -17,7 +15,7 @@ namespace Hotel.Droid.Activities
 	{
 		private TextView messageTextView;
 		private LottieAnimationView animationView;
-		private AppCompatImageView imageView;
+
 		private Enums.NotificationType NotificationType { get; set; }
 
 		protected override void OnCreate(Bundle savedInstanceState)
@@ -78,73 +76,45 @@ namespace Hotel.Droid.Activities
 			if (titleBarView == null || titleBarTextView == null)
 				return;
 
-			titleBarTextView.TextFormatted = UIHelper.GetSpannableWithFontForString(this, this.NotificationType.ToString());
+			titleBarTextView.TextFormatted = UIHelper.GetSpannableWithFontForString(this, GetTitle());
 			this.SupportActionBar.CustomView = titleBarView;
 
 			this.messageTextView = this.FindViewById<TextView>(Resource.Id.activity_basic_notification_message_textview);
 			this.animationView = this.FindViewById<LottieAnimationView>(Resource.Id.activity_basic_notification_animation);
-			this.imageView = this.FindViewById<AppCompatImageView>(Resource.Id.activity_basic_notification_imageview);
 
-			if (this.messageTextView == null || this.animationView == null || this.imageView == null)
+
+			if (this.messageTextView == null || this.animationView == null)
 				Finish();
 
 			this.messageTextView.Text = GetLabelText();
 
-			HideImageView();
-
 			SetAnimationRepeatCount();
-
-			this.imageView.Alpha = 0;
 
 			this.animationView.Alpha = 1;
 			this.animationView.Progress = 0f;
 			this.animationView.Speed = 1;
 			this.animationView.SetAnimation(GetAnimation());
 			this.animationView.PlayAnimation();
-			this.animationView.AddAnimatorListener(new LottieAnimationListener(this));
 		}
 
-		public void AnimationEnded()
-		{
-			switch (this.NotificationType)
-			{
-				case Enums.NotificationType.DidYouKnow:
-					{
-						//Fade In Image
-						this.imageView.Alpha = 0;
-						this.imageView.SetImageResource(Resource.Drawable.MykonosPiratesMap);
-						this.imageView.Visibility = ViewStates.Visible;
-						this.imageView.Animate().Alpha(1).SetDuration(UIHelper.GetFadeOutAnimationDuration()).Start();
-
-						//Fade Out Animation
-						this.animationView.Alpha = 1;
-						this.animationView.Animate().Alpha(0).SetDuration(UIHelper.GetFadeOutAnimationDuration()).Start();
-
-						break;
-					}
-			}
-		}
-
-		private void HideImageView()
+		private string GetTitle()
 		{
 			switch (this.NotificationType)
 			{
 				case Enums.NotificationType.Welcome:
 					{
-						this.imageView.Visibility = ViewStates.Invisible;
-						break;
+						return $"{Enums.NotificationType.Welcome}";
 					}
 				case Enums.NotificationType.Goodbye:
 					{
-						this.imageView.Visibility = ViewStates.Invisible;
-						break;
+						return $"{Enums.NotificationType.Goodbye}";
 					}
 				case Enums.NotificationType.DidYouKnow:
 					{
-						this.imageView.Visibility = ViewStates.Invisible;
-						break;
+						return "Did You Know?";
 					}
 			}
+			return String.Empty;
 		}
 
 		private void SetAnimationRepeatCount()
@@ -218,38 +188,6 @@ namespace Hotel.Droid.Activities
 			existingExtras.PutString("NotificationId", this.NotificationType.ToString());
 			this.Intent?.PutExtras(existingExtras);
 			base.OnSaveInstanceState(outState);
-		}
-
-		private class LottieAnimationListener : Java.Lang.Object, Animator.IAnimatorListener
-		{
-			private WeakReference<BasicNotificationActivity> WeakActivity;
-
-			public LottieAnimationListener(BasicNotificationActivity activity)
-			{
-				this.WeakActivity = new WeakReference<BasicNotificationActivity>(activity);
-			}
-
-			public void OnAnimationCancel(Animator animation)
-			{
-
-			}
-
-			public void OnAnimationEnd(Animator animation)
-			{
-				BasicNotificationActivity basicNotificationActivity = null;
-				this.WeakActivity?.TryGetTarget(out basicNotificationActivity);
-				basicNotificationActivity?.AnimationEnded();
-			}
-
-			public void OnAnimationRepeat(Animator animation)
-			{
-
-			}
-
-			public void OnAnimationStart(Animator animation)
-			{
-
-			}
 		}
 	}
 }

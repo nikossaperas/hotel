@@ -188,7 +188,7 @@ namespace Hotel.Droid.Services
 			}
 			else if (eventNotificationId == (int)Enums.NotificationType.DidYouKnow)
 			{
-				contentTitle = "Did you know?";
+				contentTitle = Framework.Common.Constants.HotelName;
 			}
 			else if (eventNotificationId == (int)Enums.NotificationType.RequestedServiceStatusUpdate)
 			{
