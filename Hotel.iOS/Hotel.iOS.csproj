@@ -534,6 +534,7 @@
     </Compile>
     <Compile Include="Interfaces\IECheckInService.cs" />
     <Compile Include="Services\ECheckInService.cs" />
+    <BundleResource Include="Resources\did_you_know_notification.json" />
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">

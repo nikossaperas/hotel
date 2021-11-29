@@ -198,5 +198,7 @@
   <p>These Reservation Terms and Conditions are governed by the laws of England and the courts of England shall have exclusive jurisdiction in relation to any dispute in relation thereto.</p>
 
 ";
+
+        public static string DidYouKnowNotificationText = "Did you know that Mykonos was a pirates island?! \n This is the reason why Chora has this building structure with all these allays. It was a defensive mechanism for rivalries!";
     }
 }

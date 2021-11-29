@@ -80,12 +80,19 @@ namespace Api.Configuration
 			this.WeatherNotificationsTime = new WeatherNotificationsTime();
 			this.WelcomeNotificationsTime = new WelcomeNotificationsTime();
 			this.GoodbyeNotificationsTime = new GoodbyeNotificationsTime();
+			this.InProgressRequestsReconciliation = new InProgressRequestsReconciliation();
+			this.DidYouKnowNotifications = new DidYouKnowNotifications();
 		}
 
 		public EventsNotificationsTime EventsNotificationsTime { get; set; }
 		public WeatherNotificationsTime WeatherNotificationsTime { get; set; }
 		public WelcomeNotificationsTime WelcomeNotificationsTime { get; set; }
 		public GoodbyeNotificationsTime GoodbyeNotificationsTime { get; set; }
+
+		public InProgressRequestsReconciliation InProgressRequestsReconciliation { get;set;}
+
+		public DidYouKnowNotifications DidYouKnowNotifications { get; set;}
+
 		public string BeachBarConnectionString { get; set; }
 		public int PollyRetryCount { get; set; }
 		public string ServerApiToken { get; set; }
@@ -114,6 +121,20 @@ namespace Api.Configuration
 	}
 
 	public class GoodbyeNotificationsTime
+	{
+		public bool Enabled { get; set; }
+		public int Hour { get; set; }
+		public int Minutes { get; set; }
+	}
+
+	public class InProgressRequestsReconciliation
+	{
+		public bool Enabled { get; set; }
+		public int Hour { get; set; }
+		public int Minutes { get; set; }
+	}
+
+	public class DidYouKnowNotifications
 	{
 		public bool Enabled { get; set; }
 		public int Hour { get; set; }

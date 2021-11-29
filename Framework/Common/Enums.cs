@@ -137,7 +137,7 @@ namespace Framework.Common
 			RequestedServiceStatusUpdate = -1,
 			Welcome = -2,
 			Goodbye = -3,
-			//Evaluation = -4,
+			DidYouKnow = -4			
 		}
 
 		public enum RoomTypes

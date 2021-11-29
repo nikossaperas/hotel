@@ -45,4 +45,12 @@
         {
         }
     }
+
+    public class DidYouKnowNotification: NotificationBase
+    {
+        public DidYouKnowNotification()
+        {
+                
+        }
+    }
 }

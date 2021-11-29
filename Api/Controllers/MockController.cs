@@ -17,14 +17,16 @@ namespace Api.Controllers
 		private ILogger<MockController> Logger { get; set; }
 		private IWeatherService WeatherService { get; set; }
 		private IReservationService ReservationService { get; set; }
+		private IDidYouKnowNotificationService DidYouKnowNotificationService { get;set;}
 		private IKeyGenerator KeyGenerator { get; set; }
 
-		public MockController(ILogger<MockController> logger, IWeatherService weatherService, IReservationService reservationService, IKeyGenerator keyGenerator)
+		public MockController(ILogger<MockController> logger, IWeatherService weatherService, IDidYouKnowNotificationService didYouKnowNotificationService, IReservationService reservationService, IKeyGenerator keyGenerator)
 		{
 			this.Logger = logger;
 			this.WeatherService = weatherService;
 			this.ReservationService = reservationService;
 			this.KeyGenerator = keyGenerator;
+			this.DidYouKnowNotificationService = didYouKnowNotificationService;
 		}
 
 		[Route("SendWeatherNotification/{serverApiToken}")]
@@ -45,6 +47,26 @@ namespace Api.Controllers
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
+
+		[Route("SendDidYouKnowNotification/{email}")]
+		[HttpGet]
+		public async Task<IActionResult> SendDidYouKnowNotification(string email)
+		{
+			try
+			{
+				await this.DidYouKnowNotificationService.SendDidYouKnowNotificationToEmail(email);
+				return Ok();
+			}
+			catch (UnauthorizedAccessException)
+			{
+				return StatusCode(StatusCodes.Status401Unauthorized);
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+
 
 		[Route("CreateReservation/{email}/{roomnumber}/{checkindate}/{checkoutdate}/{serverApiToken}")]
 		[HttpGet]
