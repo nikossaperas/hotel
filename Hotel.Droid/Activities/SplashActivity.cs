@@ -74,8 +74,23 @@ namespace Hotel.Droid.Activities
 			this.getHotelConfigurationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
+		public override void RegainedInternetAccessAction()
+		{
+			if(!UIHelper.IsActivityVisible(this))
+				return;
+
+			this.txtMessage.Text = string.Empty;
+			this.progressBar.Visibility = ViewStates.Visible;
+
+			this.getHotelConfigurationTask = new GetHotelConfigurationTask(this);
+			this.getHotelConfigurationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+		}
+
 		public void HandleModel(string jsonModel, string message)
 		{
+			if (!UIHelper.IsActivityVisible(this))
+				return;
+
 			if (!string.IsNullOrEmpty(jsonModel))
 			{
 				try

@@ -48,6 +48,11 @@ namespace Hotel.Droid.Activities
 			this.lostInternetAccessSnackBar.Show();
 		}
 
+		public virtual void RegainedInternetAccessAction()
+		{
+
+		}
+
 		public void RegainedInternetAccess()
 		{
 			this.lostInternetAccessSnackBar?.Dismiss();
@@ -55,6 +60,8 @@ namespace Hotel.Droid.Activities
 			Snackbar snackBar = Snackbar.Make(FindViewById(Android.Resource.Id.Content), Resource.String.InternetAccessReestablished, Snackbar.LengthShort);
 			snackBar.View.SetBackgroundColor(Android.Graphics.Color.DarkGreen);
 			snackBar.Show();
+
+			RegainedInternetAccessAction();
 		}
 
 		public override void OnTrimMemory([GeneratedEnum] TrimMemory level)
