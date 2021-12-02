@@ -12,11 +12,7 @@ namespace Hotel.iOS
 {
     public partial class MykonosPopoverMenuViewController : UIViewController, IDisposableViewController
     {
-        private IDisposable _thingsToDoClickObservable;
-        private IDisposable _mapClickObservable;
-        private IDisposable _eventsClickObservable;
-        private IDisposable _informationClickObservable;
-
+        
         public MykonosPopoverMenuViewController(IntPtr handle) : base(handle)
         {
         }
@@ -49,63 +45,61 @@ namespace Hotel.iOS
         }
 
         private void BindSubscriptions()
-        {
-            this._thingsToDoClickObservable?.Dispose();
-            this._thingsToDoClickObservable = GetButtonClickObservable(this.ThingsToDoButton, iOSEnums.Controllers.ThingsToDoViewController);
+        {  
+            this.ThingsToDoButton.TouchUpInside += ThingsToDoButton_TouchUpInside;
 
-            this._mapClickObservable?.Dispose();
-            this._mapClickObservable = GetButtonClickObservable(this.MapUIButton, iOSEnums.Controllers.MapViewController);
+            this.MapUIButton.TouchUpInside += MapUIButton_TouchUpInside;
 
-            this._eventsClickObservable?.Dispose();
-            this._eventsClickObservable = GetButtonClickObservable(this.EventsUIButton, iOSEnums.Controllers.EventsViewController);
+            this.EventsUIButton.TouchUpInside += EventsUIButton_TouchUpInside;
 
-            this._informationClickObservable?.Dispose();
-            this._informationClickObservable = GetButtonClickObservable(this.InformationUIButton,iOSEnums.Controllers.InformationViewController);
+            this.InformationUIButton.TouchUpInside += InformationUIButton_TouchUpInside;
         }
 
-        private IDisposable GetButtonClickObservable(UIButton button,iOSEnums.Controllers targetController)
+        private void InformationUIButton_TouchUpInside(object sender, EventArgs e)
         {
-	       return Observable.FromEventPattern(
-			        handler => button.TouchUpInside += handler,
-			        handler => button.TouchUpInside -= handler)
-		        .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-		        .SelectMany(x => x.Take(1))
-		        .SubscribeOn(TaskPoolScheduler.Default)
-		        .ObserveOn(SynchronizationContext.Current)
-		        .Subscribe(onNext: (obj) =>
-		        {
-                    this.DismissViewController(false, null);
+            GoToTargetViewController(iOSEnums.Controllers.InformationViewController);
+        }
 
-                    if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
-				        return;
+        private void EventsUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+            GoToTargetViewController(iOSEnums.Controllers.EventsViewController);
+        }
 
-			        var mykonosUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == iOSEnums.NavigationControllers.MykonosUINavigationController.ToString());
+        private void MapUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+            GoToTargetViewController(iOSEnums.Controllers.MapViewController);
+        }
 
-			        var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(targetController.ToString());
+        private void ThingsToDoButton_TouchUpInside(object sender, EventArgs e)
+        {
+            GoToTargetViewController(iOSEnums.Controllers.ThingsToDoViewController);
+        }
 
-			        (mykonosUiNavigationController as UINavigationController)?.SetViewControllers(new[] { targetViewController }, false);
+        private void GoToTargetViewController(iOSEnums.Controllers targetController)
+        {
+            this.DismissViewController(false, null);
 
-			        var mykonosTabBarIndex = mainController.TabBar.Items.ToList().FindIndex(i => i.Title == iOSConstants.Mykonos);
-                    
-                    mainController.PreviousIndex = mykonosTabBarIndex;
-			        mainController.SelectedIndex = mykonosTabBarIndex;
+            if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
+                return;
 
-		        });
-		}
+            var mykonosUiNavigationController = mainController.ViewControllers.ToList().FirstOrDefault(controller => controller.Title == iOSEnums.NavigationControllers.MykonosUINavigationController.ToString());
 
+            var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(targetController.ToString());
+
+            (mykonosUiNavigationController as UINavigationController)?.SetViewControllers(new[] { targetViewController }, false);
+
+            var mykonosTabBarIndex = mainController.TabBar.Items.ToList().FindIndex(i => i.Title == iOSConstants.Mykonos);
+
+            mainController.PreviousIndex = mykonosTabBarIndex;
+            mainController.SelectedIndex = mykonosTabBarIndex;
+        }
+         
         private void DisposeSubscriptions()
         {
-            this._thingsToDoClickObservable?.Dispose();
-            this._thingsToDoClickObservable = null;
-
-            this._mapClickObservable?.Dispose();
-            this._mapClickObservable = null;
-
-            this._eventsClickObservable?.Dispose();
-            this._eventsClickObservable = null;
-
-            this._informationClickObservable?.Dispose();
-            this._informationClickObservable = null;
+            this.ThingsToDoButton.TouchUpInside -= ThingsToDoButton_TouchUpInside;
+            this.MapUIButton.TouchUpInside -= MapUIButton_TouchUpInside;
+            this.EventsUIButton.TouchUpInside -= EventsUIButton_TouchUpInside;
+            this.InformationUIButton.TouchUpInside -= InformationUIButton_TouchUpInside;           
         }
 
         public void DeActivated()

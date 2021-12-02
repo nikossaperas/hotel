@@ -4,10 +4,8 @@ using Foundation;
 using Hotel.iOS.Helpers;
 using MapKit;
 using System;
-using System.Linq;
-using System.Reactive.Concurrency;
-using System.Reactive.Linq;
-using System.Threading;
+using System.Linq; 
+using System.Reactive.Linq; 
 using UIKit;
 using Xamarin.Essentials;
 using Hotel.iOS.Interfaces;
@@ -18,8 +16,7 @@ using Framework.Models;
 namespace Hotel.iOS
 {
     public partial class TransferRequestDetailsViewController : UIViewController
-    {
-        private IDisposable CloseClickObservable { get; set; }
+    {         
         private TransferRequest TransferRequest { get; set; }
         private IOnDismissedListener DismissedListener { get; set; }
         private MKMapView MapView { get; set; }
@@ -160,17 +157,12 @@ namespace Hotel.iOS
 
         private void BindSubscriptions()
         {
-            this.CloseClickObservable = this.CloseClickObservable ?? Observable.FromEventPattern(
-                  handler => this.TransferRequestDetailsCloseUIButton.TouchUpInside += handler,
-                  handler => this.TransferRequestDetailsCloseUIButton.TouchUpInside -= handler)
-              .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-              .SelectMany(x => x.Take(1))
-              .SubscribeOn(TaskPoolScheduler.Default)
-              .ObserveOn(SynchronizationContext.Current)
-              .Subscribe(onNext: (obj) =>
-              {
-                  this.DismissViewController(true, null);
-              });
+            this.TransferRequestDetailsCloseUIButton.TouchUpInside += TransferRequestDetailsCloseUIButton_TouchUpInside;            
+        }
+
+        private void TransferRequestDetailsCloseUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+            this.DismissViewController(true, null);
         }
 
         public void DeActivated()
@@ -180,8 +172,8 @@ namespace Hotel.iOS
 
         private void DisposeSubscriptions()
         {
-            this.CloseClickObservable?.Dispose();
-            this.CloseClickObservable = null;
+            this.TransferRequestDetailsCloseUIButton.TouchUpInside -= TransferRequestDetailsCloseUIButton_TouchUpInside;
+
             this.TransferRequest = null;
             this.MapView?.Dispose();
             this.MapView = null;

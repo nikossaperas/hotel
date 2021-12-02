@@ -1,21 +1,15 @@
 ﻿using System;
-using System.Reactive.Concurrency;
-using System.Reactive.Linq;
-using System.Threading;
 using Airbnb.Lottie;
 using Hotel.iOS.Helpers;
 using UIKit;
 using Hotel.iOS.Interfaces;
-using Framework.Common;
 
 namespace Hotel.iOS
 {
     public partial class CustomAlertViewController : UIViewController, IDisposableViewController
     {
         private IOnClickListener ClickListener { get; set; }
-        private IDisposable PositiveClickObservable { get; set; }
-        private IDisposable NegativeClickObservable { get; set; }
-
+        
         private LOTAnimationView AnimationView { get; set; }
         private string AnimationName { get; set; }
 
@@ -59,32 +53,20 @@ namespace Hotel.iOS
 
         private void BindSubscriptions()
         {
-            this.PositiveClickObservable = Observable.FromEventPattern(
-                    handler => this.CustomAlertUIBottonPositive.TouchUpInside += handler,
-                    handler => this.CustomAlertUIBottonPositive.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-                .SelectMany(x => x.Take(1))
-                .SubscribeOn(TaskPoolScheduler.Default)
-                .ObserveOn(SynchronizationContext.Current)
-                .Subscribe(onNext: (obj) =>
-                {
-                    this.ClickListener?.OnClick("DISCARD");
-                    this.DismissViewController(true, null);
-                });
+            this.CustomAlertUIBottonPositive.TouchUpInside += CustomAlertUIBottonPositive_TouchUpInside;
+            this.CustomAlertUIButtonNegative.TouchUpInside += CustomAlertUIButtonNegative_TouchUpInside;            
+        }
 
+        private void CustomAlertUIButtonNegative_TouchUpInside(object sender, EventArgs e)
+        {
+            this.ClickListener?.OnClick("KEEP");
+            this.DismissViewController(true, null);
+        }
 
-            this.NegativeClickObservable = Observable.FromEventPattern(
-                    handler => this.CustomAlertUIButtonNegative.TouchUpInside += handler,
-                    handler => this.CustomAlertUIButtonNegative.TouchUpInside -= handler)
-                .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-                .SelectMany(x => x.Take(1))
-                .SubscribeOn(TaskPoolScheduler.Default)
-                .ObserveOn(SynchronizationContext.Current)
-                .Subscribe(onNext: (obj) =>
-                {
-                    this.ClickListener?.OnClick("KEEP");
-                    this.DismissViewController(true, null);
-                });
+        private void CustomAlertUIBottonPositive_TouchUpInside(object sender, EventArgs e)
+        {
+            this.ClickListener?.OnClick("DISCARD");
+            this.DismissViewController(true, null);
         }
 
         public void DeActivated()
@@ -95,8 +77,9 @@ namespace Hotel.iOS
         private void DisposeSubscriptions()
         {
             this.ClickListener = null;
-            this.PositiveClickObservable?.Dispose();
-            this.NegativeClickObservable?.Dispose();
+            this.CustomAlertUIBottonPositive.TouchUpInside -= CustomAlertUIBottonPositive_TouchUpInside;
+            this.CustomAlertUIButtonNegative.TouchUpInside -= CustomAlertUIButtonNegative_TouchUpInside;
+
             this.AnimationView?.Stop();
             this.AnimationView?.RemoveFromSuperview();
         }
@@ -233,8 +216,10 @@ namespace Hotel.iOS
         public override void DismissViewController(bool animated, Action completionHandler)
         {
             this.ClickListener = null;
-            this.PositiveClickObservable?.Dispose();
-            this.NegativeClickObservable?.Dispose();
+
+            this.CustomAlertUIBottonPositive.TouchUpInside -= CustomAlertUIBottonPositive_TouchUpInside;
+            this.CustomAlertUIButtonNegative.TouchUpInside -= CustomAlertUIButtonNegative_TouchUpInside;
+
             this.AnimationView?.Stop();
             this.AnimationView?.RemoveFromSuperview();
             base.DismissViewController(animated, completionHandler);
