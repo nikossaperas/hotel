@@ -2044,14 +2044,14 @@ namespace Hotel.iOS
 					if (transferReqestViewController.CurrentMode == Enums.TransferRequestMode.PickUp)
 					{
 						pinView = new MKMarkerAnnotationView(annotation, mId);
-						(pinView as MKMarkerAnnotationView).MarkerTintColor = UIColor.FromCGColor(new CGColor(27, 49, 71));//rgb for PrimaryColor
+						(pinView as MKMarkerAnnotationView).MarkerTintColor = UIColor.FromCGColor(UIHelpers.GetPrimaryDarkColor());//rgb for PrimaryColor
 						(pinView as MKMarkerAnnotationView).GlyphImage = UIImage.FromBundle("PickUp");
 
 					}
 					else if (transferReqestViewController.CurrentMode == Enums.TransferRequestMode.Destination)
 					{
 						pinView = new MKMarkerAnnotationView(annotation, mId);
-						(pinView as MKMarkerAnnotationView).MarkerTintColor = UIColor.FromCGColor(new CGColor(27, 49, 71));//rgb for PrimaryColor
+						(pinView as MKMarkerAnnotationView).MarkerTintColor = UIColor.FromCGColor(UIHelpers.GetPrimaryDarkColor());//rgb for PrimaryColor
 						(pinView as MKMarkerAnnotationView).GlyphImage = UIImage.FromBundle("Destination");
 					}
 					else
@@ -2059,13 +2059,13 @@ namespace Hotel.iOS
 						if (annotation.GetTitle() == iOSConstants.PickUpLocation)
 						{
 							pinView = new MKMarkerAnnotationView(annotation, mId);
-							(pinView as MKMarkerAnnotationView).MarkerTintColor = UIColor.FromCGColor(new CGColor(27, 49, 71));//rgb for PrimaryColor
+							(pinView as MKMarkerAnnotationView).MarkerTintColor = UIColor.FromCGColor(UIHelpers.GetPrimaryDarkColor());//rgb for PrimaryColor
 							(pinView as MKMarkerAnnotationView).GlyphImage = UIImage.FromBundle("PickUp");
 						}
 						else
 						{
 							pinView = new MKMarkerAnnotationView(annotation, mId);
-							(pinView as MKMarkerAnnotationView).MarkerTintColor = UIColor.FromCGColor(new CGColor(27, 49, 71));//rgb for PrimaryColor
+							(pinView as MKMarkerAnnotationView).MarkerTintColor = UIColor.FromCGColor(UIHelpers.GetPrimaryDarkColor());//rgb for PrimaryColor
 							(pinView as MKMarkerAnnotationView).GlyphImage = UIImage.FromBundle("Destination");
 						}
 					}

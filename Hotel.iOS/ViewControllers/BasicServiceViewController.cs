@@ -249,7 +249,7 @@ namespace Hotel.iOS.ViewControllers
 				}
 				else
 				{
-					Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+					MainThread.BeginInvokeOnMainThread(() =>
 					{
 						if (!UIHelpers.IsViewControllerVisible(this))
 							return;
@@ -277,7 +277,7 @@ namespace Hotel.iOS.ViewControllers
 			{
 				Crashes.TrackError(ex);
 
-				Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+				MainThread.BeginInvokeOnMainThread(() =>
 				{
 					if (!UIHelpers.IsViewControllerVisible(this))
 						return;
@@ -436,7 +436,7 @@ namespace Hotel.iOS.ViewControllers
 			.Timeout(TimeSpan.FromSeconds(15))
 			.Catch(myExceptionHandler);
 
-			Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+			MainThread.BeginInvokeOnMainThread(() =>
 			{
 				this.ServiceRequestSubscription = this.ServiceRequestObservable.SubscribeOn(TaskPoolScheduler.Default).ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (response) =>
@@ -782,7 +782,7 @@ namespace Hotel.iOS.ViewControllers
 						{
 							this.SubmitButtonRequlator.Reset(nameof(ServiceSubmitUIButton_TouchUpInside));
 
-							Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+							MainThread.BeginInvokeOnMainThread(() =>
 							{
 								ServiceRequestButtonStopLoading();
 							});
