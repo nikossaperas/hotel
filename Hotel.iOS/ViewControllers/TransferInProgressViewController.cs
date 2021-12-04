@@ -115,7 +115,9 @@ namespace Hotel.iOS
 			this.FirebaseTransferInProgressDriverLocationDatabaseReference?.RemoveAllObservers();
 
 			TransferRequestNoDriverResponseEllapsedTime = default(int);
-			
+
+			this.MessageSnackBar?.Dismiss();
+
 			this.FirebaseStatusDatabaseReference?.RemoveAllObservers();
 			this.FirebaseStatusDatabaseReference = null;
 
