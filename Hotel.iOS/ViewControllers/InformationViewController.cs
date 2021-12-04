@@ -88,8 +88,8 @@ namespace Hotel.iOS
 		{
 
 			UIBarButtonItem backButton = new UIBarButtonItem("Information", UIBarButtonItemStyle.Bordered, null, null);
-			backButton.SetTitleTextAttributes(new UITextAttributes { TextColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(27, 49, 71))},UIControlState.Normal);
-			backButton.TintColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(27, 49, 71));
+			backButton.SetTitleTextAttributes(new UITextAttributes { TextColor = UIColor.FromCGColor(UIHelpers.GetPrimaryDarkColor()) },UIControlState.Normal);
+			backButton.TintColor = UIColor.FromCGColor(UIHelpers.GetPrimaryDarkColor());
 			this.NavigationItem.BackBarButtonItem = backButton;
 
 			base.ViewWillDisappear(animated);

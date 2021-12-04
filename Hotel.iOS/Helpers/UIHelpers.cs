@@ -215,7 +215,14 @@ namespace Hotel.iOS.Helpers
 
         public static float GetSnackBarBottomMargin()
         {
-            var tabBarHeight = (float)(UIHelpers.GetCurrentNavigationController() as UINavigationController).TabBarController.TabBar.Frame.Size.Height;
+            float tabBarHeight;
+            var tabBar = (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.TabBarController?.TabBar;
+
+            if (tabBar != null)
+                tabBarHeight = (float)tabBar.Frame.Size.Height;
+            else
+                tabBarHeight = 49;
+
             var safeArea = UIApplication.SharedApplication.KeyWindow.SafeAreaInsets.Bottom;
             return (float)(tabBarHeight - safeArea + 11);
         }
@@ -243,6 +250,11 @@ namespace Hotel.iOS.Helpers
         public static CGColor GetPrimaryRedColor()
         {
             return GetCGColorFromRGB(153, 0, 0);
+        }
+
+        public static CGColor GetGreenColor()
+        {
+            return GetCGColorFromRGB(0, 128, 0);
         }
 
         public static CGColor GetWhiteColor()

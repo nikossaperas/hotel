@@ -44,7 +44,7 @@ namespace Hotel.iOS
 
         public override void BindSubscriptions()
         {
-            
+            base.BindSubscriptions();
         }
 
         private void InitFlow()
@@ -58,31 +58,43 @@ namespace Hotel.iOS
 
             Task.Run(async () =>
             {
-                string hotelConfigurationJsonString = await iOSUtils.GetJson(Urls.GetHotelConfiguration(), this._getHouseModelsCts.Token, minutesTimeout: 2);
-                if (!string.IsNullOrEmpty(hotelConfigurationJsonString))
+                try
                 {
-                    ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(), hotelConfigurationJsonString, TimeSpan.FromDays(365));
-
-                    MainThread.BeginInvokeOnMainThread(() =>
+                    string hotelConfigurationJsonString = await iOSUtils.GetJson(Urls.GetHotelConfiguration(), this._getHouseModelsCts.Token, minutesTimeout: 2);
+                    if (!string.IsNullOrEmpty(hotelConfigurationJsonString))
                     {
-                        StartUpActivityIndicator.StopAnimating();
-                        StartUpActivityIndicator.Hidden = true;
-                        GoToMainController();
-                    });
+                        ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(), hotelConfigurationJsonString, TimeSpan.FromDays(365));
+
+                        MainThread.BeginInvokeOnMainThread(() =>
+                        {
+                            StartUpActivityIndicator.StopAnimating();
+                            StartUpActivityIndicator.Hidden = true;
+                            GoToMainController();
+                        });
+                    }
+                    else
+                    {
+                        bool cancelationRequested = this._getHouseModelsCts?.IsCancellationRequested ?? false;
+
+                        MainThread.BeginInvokeOnMainThread(() =>
+                        {
+                            StartUpActivityIndicator.StopAnimating();
+                            StartUpActivityIndicator.Hidden = true;
+                            StartUpLabel.Hidden = false;
+                            StartUpLabel.Text = cancelationRequested ? "" : iOSConstants.GeneralErrorMessage;
+                        });
+                    }
                 }
-                else
+                catch(Exception ex)
                 {
-                    bool cancelationRequested = this._getHouseModelsCts?.IsCancellationRequested ?? false;
-
-                    MainThread.BeginInvokeOnMainThread(() =>
-                    {
-                        StartUpActivityIndicator.StopAnimating();
-                        StartUpActivityIndicator.Hidden = true;
-                        StartUpLabel.Hidden = false;
-                        StartUpLabel.Text = cancelationRequested ? "" : iOSConstants.GeneralErrorMessage;
-                    });
-                }
+                    Crashes.TrackError(ex);
+                }                
             });
+        }
+
+        public override void RegainedInternetAccessAction()
+        {
+            InitFlow();
         }
 
         private void VerifyReservationFromInstallReferrer()
@@ -143,7 +155,8 @@ namespace Hotel.iOS
 
         public override void DisposeSubscriptions()
         {
-            this._getHouseModelsCts?.Cancel(true);            
+            this._getHouseModelsCts?.Cancel(true);
+            base.DisposeSubscriptions();
         }
 
         private void GoToMainController()

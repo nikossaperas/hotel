@@ -310,7 +310,7 @@ namespace Hotel.iOS
                     MKAnnotationView clientAnnotationView = mapView.DequeueReusableAnnotation(ThingToDoMarkerId) ?? new MKMarkerAnnotationView(annotation, ThingToDoMarkerId);
                     if (clientAnnotationView is MKMarkerAnnotationView view)
                     {
-                        view.MarkerTintColor = UIColor.FromCGColor(new CGColor(27, 49, 71));//rgb for PrimaryColor                        
+                        view.MarkerTintColor = UIColor.FromCGColor(UIHelpers.GetPrimaryDarkColor());//rgb for PrimaryColor                        
                     }
                     pinView = clientAnnotationView;
                     pinView.CanShowCallout = true;

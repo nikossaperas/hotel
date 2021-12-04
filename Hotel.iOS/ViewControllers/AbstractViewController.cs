@@ -1,24 +1,19 @@
 ﻿using System;
-using System.Reactive.Concurrency;
-using System.Reactive.Subjects;
-using System.Reactive.Linq;
 using UIKit;
 using Xamarin.Essentials;
-using System.Threading;
 using Hotel.iOS.Helpers;
 using Hotel.iOS.Models;
 using Hotel.iOS.Interfaces;
 using Framework.Common;
+using TTGSnackBar;
 
 namespace Hotel.iOS
 {
     public partial class AbstractViewController : UIViewController,IDisposableViewController
     {
-        private UIAlertController _connectivityAlertController;
-        private Subject<object> _timerSubject;
-        private IDisposable _timerSubscription;
         private UIAlertController _notificationAlertController;
-        
+        private TTGSnackbar networkMessageSnackbar;
+
         public AbstractViewController(IntPtr handle) : base(handle)
         {
             
@@ -26,20 +21,13 @@ namespace Hotel.iOS
         
         public override void ViewDidLoad()
         {
-	        Initialize();
+	       
 			base.ViewDidLoad();
-        }
-        
-        private void Initialize()
-        {
-            this._connectivityAlertController = this._connectivityAlertController ?? UIAlertController.Create(Constants.HotelName, string.Empty, UIAlertControllerStyle.ActionSheet);
-            this._timerSubject = this._timerSubject ?? new Subject<object>();
         }
 
         public virtual void DeActivated()
         {
-            _notificationAlertController?.DismissViewController(false, null);
-            _notificationAlertController = null;
+             
         }
 
         public virtual void Activated()
@@ -50,33 +38,17 @@ namespace Hotel.iOS
         public virtual void DisposeSubscriptions()
         {            
             Connectivity.ConnectivityChanged -= ConnectivityChanged;
-            this._timerSubscription?.Dispose();
+
+            this.networkMessageSnackbar?.Dismiss();          
         }
 
         public virtual void BindSubscriptions()
         {
-            Initialize();
-
-            Connectivity.ConnectivityChanged += ConnectivityChanged;
-
-			this._timerSubscription = this._timerSubject.AsObservable()
-		        .Select(_ => Observable.Timer(TimeSpan.FromSeconds(4)))
-		        .Switch()
-		        .SubscribeOn(TaskPoolScheduler.Default)
-		        .ObserveOn(SynchronizationContext.Current)
-		        .Subscribe(_ => {
-			        this._connectivityAlertController.DismissViewController(animated: true, completionHandler: null);
-		        });
+            Connectivity.ConnectivityChanged += ConnectivityChanged;			
 		}
         		
         protected override void Dispose(bool disposing)
         {
-	        this._timerSubject?.Dispose();
-	        this._timerSubject = null;
-
-	        this._connectivityAlertController?.Dispose();
-	        this._connectivityAlertController = null;
-
 			base.Dispose(disposing);
         }
 
@@ -95,24 +67,41 @@ namespace Hotel.iOS
 
         private void LostInternetAccess()
         {
-            this._connectivityAlertController.Message = "Internet Access Lost!";            
-            if (!this._connectivityAlertController.IsBeingPresented)
+            this.networkMessageSnackbar?.Dismiss();
+            this.networkMessageSnackbar = new TTGSnackbar("Internet Access Lost!")
             {
-                PresentViewController(this._connectivityAlertController,animated: true, completionHandler: null);
-            }
-			//Resetting-Start the timer
-			this._timerSubject?.OnNext(new object());
+                BackgroundColor = UIColor.FromCGColor(UIHelpers.GetPrimaryRedColor()),
+                MessageTextColor = UIColor.White,
+                MessageTextAlign = UITextAlignment.Center,
+                Duration = TimeSpan.FromSeconds(5),
+                AnimationType = TTGSnackbarAnimationType.FadeInFadeOut,
+                BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+            };
+
+            this.networkMessageSnackbar.Show();		
         }
-		
+
+        public virtual void RegainedInternetAccessAction()
+        {
+
+        }
+
         private void RegainedInternetAccess()
         {
-            this._connectivityAlertController.Message = "Internet Access Reestablished!";
-            if (!this._connectivityAlertController.IsBeingPresented)
+            this.networkMessageSnackbar?.Dismiss();
+            this.networkMessageSnackbar = new TTGSnackbar("Internet Access Reestablished!")
             {
-                PresentViewController(this._connectivityAlertController, animated: true, completionHandler: null);
-            }
-            //Resetting-Start the timer
-            this._timerSubject?.OnNext(new object());
+                BackgroundColor = UIColor.FromCGColor(UIHelpers.GetGreenColor()),
+                MessageTextColor = UIColor.White,
+                MessageTextAlign = UITextAlignment.Center,
+                Duration = TimeSpan.FromSeconds(5),
+                AnimationType = TTGSnackbarAnimationType.FadeInFadeOut,
+                BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+            };
+
+            this.networkMessageSnackbar.Show();
+
+            RegainedInternetAccessAction();
         }
 
         public void PresentNotification(NotificationBase notification)
