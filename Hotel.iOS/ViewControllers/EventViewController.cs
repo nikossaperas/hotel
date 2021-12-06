@@ -44,8 +44,8 @@ namespace Hotel.iOS
                 var backBatButtonTitle = !string.IsNullOrEmpty(this.EventId) ? "Back" : "Events";
 
                 UIBarButtonItem backButton = new UIBarButtonItem(backBatButtonTitle, UIBarButtonItemStyle.Bordered, null, null);
-                backButton.SetTitleTextAttributes(new UITextAttributes { TextColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(27, 49, 71)) }, UIControlState.Normal);
-                backButton.TintColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(27, 49, 71));
+                backButton.SetTitleTextAttributes(new UITextAttributes { TextColor = UIColor.FromCGColor(UIHelpers.GetPrimaryDarkColor()) }, UIControlState.Normal);
+                backButton.TintColor = UIColor.FromCGColor(UIHelpers.GetPrimaryDarkColor());
 
                 this.NavigationController.NavigationBar.TopItem.BackBarButtonItem = backButton;
             }

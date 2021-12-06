@@ -59,6 +59,8 @@ namespace Hotel.iOS
 
 		public bool RequestedLocationPermissions { get; set; }
 
+		private ClickRegulator TransferRequestClickRegulator;
+
 		public TransferRequestViewController(IntPtr handle) : base(handle)
 		{
 		}
@@ -129,27 +131,26 @@ namespace Hotel.iOS
 
 			Task.Run(async () =>
 			{
-
 				this.PickUpLocation = await GetCurrentLocation();
 
 				if (this.PickUpLocation == null)
 				{
-					if (UIHelpers.GetCurrentViewController() is TransferRequestViewController)
-					{
+					if (UIHelpers.IsViewControllerVisible(this))
 						ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.UnableToGetCurrentLocation);
-					}
+					
 					return;
 				}
 
 				this.PickUpAddress = await GetAddress(this.PickUpLocation);
 
-				Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(async () =>
+				MainThread.BeginInvokeOnMainThread(async () =>
 				{
-					//DisableButton();
+					if (!UIHelpers.IsViewControllerVisible(this))
+						return;
 
 					InitializeMap(this.PickUpLocation);
 
-					SetPickUpLocationUI(true);
+					SetPickUpLocationUI();
 
 					if (ServicesProvider.FirebaseClient.User == null)
 					{
@@ -177,6 +178,8 @@ namespace Hotel.iOS
 
 		public override void BindSubscriptions()
 		{
+			this.TransferRequestClickRegulator = new ClickRegulator();
+
 			this.BackButton.TouchUpInside += BackButton_TouchUpInside;
 			base.BindSubscriptions();
 		}
@@ -209,6 +212,8 @@ namespace Hotel.iOS
 			DisposeFirebaseSubscriptions();
 
 			DisposeTransferRequestSubscriptions();
+
+			this.TransferRequestClickRegulator?.Dispose();
 
 			base.DisposeSubscriptions();
 		}
@@ -333,6 +338,11 @@ namespace Hotel.iOS
 
 		private async Task<Location> GetCurrentLocation()
 		{
+			MainThread.BeginInvokeOnMainThread(() => {
+				EnableProgressBar();
+				DisableButton();
+			});
+			
 			Location currentLocation = null;
 
 			try
@@ -364,6 +374,11 @@ namespace Hotel.iOS
 			{
 				Crashes.TrackError(ex);
 			}
+
+			MainThread.BeginInvokeOnMainThread(() => {
+				DisableProgressBar();
+				EnableButton();
+			});
 
 			return currentLocation;
 		}
@@ -479,6 +494,8 @@ namespace Hotel.iOS
 
 		public void OnButtonClicked()
 		{
+			if (this.TransferRequestClickRegulator.GetAndSet(nameof(OnButtonClicked))) return;
+
 			if (this.CurrentMode == Enums.TransferRequestMode.PickUp)
 			{
 				if (this.PickUpLocation != null)
@@ -503,14 +520,14 @@ namespace Hotel.iOS
 				{
 					if (!await ServicesProvider.Account.ValidReservation())
 					{
-						Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+						MainThread.BeginInvokeOnMainThread(() =>
 						{
 							ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseVerifyYourReservationFirst);
 						});
 					}
 					else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
 					{
-						Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+						MainThread.BeginInvokeOnMainThread(() =>
 						{
 							ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.ExpiredReservation);
 						});
@@ -531,14 +548,14 @@ namespace Hotel.iOS
 
 							if (ServicesProvider.FirebaseClient.User == null)
 							{
-								Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+								MainThread.BeginInvokeOnMainThread(() =>
 								{
 									ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
 								});
 							}
 							else
 							{
-								Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+								MainThread.BeginInvokeOnMainThread(() =>
 								{
 									DisableButton();
 									EnableProgressBar();
@@ -548,7 +565,7 @@ namespace Hotel.iOS
 						}
 						else
 						{
-							Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+							MainThread.BeginInvokeOnMainThread(() =>
 							{
 								DisableButton();
 								EnableProgressBar();
@@ -598,7 +615,7 @@ namespace Hotel.iOS
 			return currentCell as ITransferRequestCollectionViewCell;
 		}
 
-		private void SetPickUpLocationUI(bool initialization)
+		private void SetPickUpLocationUI()
 		{
 			DisableProgressBar();
 
@@ -627,19 +644,14 @@ namespace Hotel.iOS
 
 			//Remove any polyline!
 			RemoveAnyPolylineFromMap();
+		
+			RemoveAllAnnotationsFromMap();
 
-			if (initialization)
+			if (this.PickUpLocation != null)
 			{
-				RemoveAllAnnotationsFromMap();
-
-				if (this.PickUpLocation != null)
-				{
-					MapView.SetRegion(new MKCoordinateRegion(new CLLocationCoordinate2D { Latitude = this.PickUpLocation.Latitude, Longitude = this.PickUpLocation.Longitude }, new MKCoordinateSpan(0.1, 0.1)), animated: false);
-					AddAnnotationOnMap(this.PickUpLocation);
-				}
-
-				EnableButton();
-			}
+				MapView.SetRegion(new MKCoordinateRegion(new CLLocationCoordinate2D { Latitude = this.PickUpLocation.Latitude, Longitude = this.PickUpLocation.Longitude }, new MKCoordinateSpan(0.1, 0.1)), animated: false);
+				AddAnnotationOnMap(this.PickUpLocation);
+			}					
 		}
 
 		private bool CheckLocationPermissions(CLAuthorizationStatus status)
@@ -775,19 +787,32 @@ namespace Hotel.iOS
 
 		private void AddAllAnnotationsToMap()
 		{
-			this.PickUpAnnotation = new MKPointAnnotation()
-			{
-				Title = iOSConstants.PickUpLocation,
-				Coordinate = new CLLocationCoordinate2D(this.PickUpLocation.Latitude, this.PickUpLocation.Longitude)
-			};
+			if(this.PickUpLocation?.Latitude!=null && this.PickUpLocation?.Longitude!=null)
+            {
+				this.PickUpAnnotation = new MKPointAnnotation()
+				{
+					Title = iOSConstants.PickUpLocation,
+					Coordinate = new CLLocationCoordinate2D(this.PickUpLocation.Latitude, this.PickUpLocation.Longitude)
+				};
+			}
 
-			this.DestinationAnnotation = new MKPointAnnotation()
-			{
-				Title = iOSConstants.DestinationLocation,
-				Coordinate = new CLLocationCoordinate2D(this.DestinationLocation.Latitude, this.DestinationLocation.Longitude)
-			};
+			if(this.DestinationLocation?.Latitude != null && this.DestinationLocation?.Longitude!=null)
+            {
+				this.DestinationAnnotation = new MKPointAnnotation()
+				{
+					Title = iOSConstants.DestinationLocation,
+					Coordinate = new CLLocationCoordinate2D(this.DestinationLocation.Latitude, this.DestinationLocation.Longitude)
+				};
+			}
 
-			MapView.AddAnnotations(new IMKAnnotation[] { this.PickUpAnnotation, this.DestinationAnnotation });
+			List<IMKAnnotation> annotations = new List<IMKAnnotation>();
+			if (this.PickUpAnnotation != null)
+				annotations.Add(this.PickUpAnnotation);
+			if (this.DestinationLocation != null)
+				annotations.Add(this.DestinationAnnotation);
+
+			if(annotations.Any())
+			   MapView.AddAnnotations(annotations.ToArray());
 		}
 
 		private void DrawPolyline()
@@ -874,7 +899,7 @@ namespace Hotel.iOS
 
 				try
 				{
-					var databaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>());
+					var databaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Utils.GetServiceRequestUrl<TransferRequest>());
 
 					var childReference = databaseReference.GetChildByAutoId();
 
@@ -888,7 +913,10 @@ namespace Hotel.iOS
 				{
 					Crashes.TrackError(ex);
 
-					ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
+					MainThread.BeginInvokeOnMainThread(() => {
+						this.TransferRequestClickRegulator.Reset(nameof(OnButtonClicked));
+						ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
+					});					
 				}
 			});
 		}
@@ -971,7 +999,7 @@ namespace Hotel.iOS
 
 			this.FirebaseStatusDatabaseReference.ObserveEvent(DataEventType.Value, snapshot =>
 			{
-				var transferRequestModel = TransferRequestModelsFactory.FromStatusAndKey((snapshot.GetValue()).ToString(), this.TransferRequest.Key);
+				var transferRequestModel = TransferRequestModelsFactory.FromStatusAndKey(snapshot.GetValue().ToString(), this.TransferRequest.Key);
 
 				if (transferRequestModel.Status == Enums.TransferRequestStatus.Received)
 				{
@@ -999,7 +1027,7 @@ namespace Hotel.iOS
 					var minutes = (TimeSpan.FromSeconds(this.TransferRequestNoDriverResponseEllapsedTime)).Minutes;
 					var keepwaiting = minutes < 3;
 
-					Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+					MainThread.BeginInvokeOnMainThread(() =>
 					{
 						var minutesString = string.Empty;
 
@@ -1024,13 +1052,13 @@ namespace Hotel.iOS
 
 							if (this.TransferRequestDialog != null && UIHelpers.IsViewControllerVisible(this.TransferRequestDialog))
 							{
-								this.TransferRequestDialog.SetMessageAndAnimation(String.Format(message, replacementmessage), cancelAnimation: false);
+								this.TransferRequestDialog.SetMessageAndAnimation(string.Format(message, replacementmessage), cancelAnimation: false);
 							}
 							else
 							{
 								this.TransferRequestDialog?.DismissViewController(false, null);
 								this.TransferRequestDialog = CustomAlertViewController.Create();
-								this.TransferRequestDialog.Show(String.Format(message, "15 seconds"),
+								this.TransferRequestDialog.Show(string.Format(message, "15 seconds"),
 																"Cancel", null, "transfer_request_loading",
 																new TransferAlertDialogClickListener(this, Enums.TransferRequestStatus.UserCanceled), false);
 							}
@@ -1063,6 +1091,8 @@ namespace Hotel.iOS
 					}
 					else
 					{
+						this.TransferRequestClickRegulator.Reset(nameof(OnButtonClicked));
+
 						DisposeFirebaseSubscriptions();
 						DisposeTransferRequestSubscriptions();
 
@@ -1071,6 +1101,8 @@ namespace Hotel.iOS
 				}
 				else
 				{
+					this.TransferRequestClickRegulator.Reset(nameof(OnButtonClicked));
+
 					DisposeFirebaseSubscriptions();
 					DisposeTransferRequestSubscriptions();
 
@@ -1082,7 +1114,7 @@ namespace Hotel.iOS
 			.Timeout(TimeSpan.FromSeconds(15))
 			.Catch(myExceptionHandler);
 
-			Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+			MainThread.BeginInvokeOnMainThread(() =>
 			{
 				this.TransferRequestSubscription = this.TransferRequestObservable.SubscribeOn(TaskPoolScheduler.Default).ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (response) =>
@@ -1130,6 +1162,7 @@ namespace Hotel.iOS
 							this.TransferRequestDialog.Show(message, "OK", string.Empty, "transfer_request_loading", new TransferAlertDialogClickListener(this, response.Status), true);
 						}
 
+						this.TransferRequestClickRegulator.Reset(nameof(OnButtonClicked));
 						EnableButton();
 					}
 				});
@@ -1138,9 +1171,11 @@ namespace Hotel.iOS
 
 		public void HandleTransferRequestCollectionViewScrollEnded()
 		{
+			this.TransferRequestClickRegulator.Reset(nameof(OnButtonClicked));
+
 			//Scrolled from PickUp To Destination 
 			if (this.CurrentMode == Enums.TransferRequestMode.PickUp)
-			{
+			{ 
 				RemoveAnnotationFromMap();
 
 				this.CurrentMode = Enums.TransferRequestMode.Destination;
@@ -1182,6 +1217,7 @@ namespace Hotel.iOS
 				this.MapLoadingAnimation.AnimationProgress = 0;
 				this.MapLoadingAnimation.Stop();
 
+				DisableProgressBar();
 				EnableButton();
 
 				//Draw polyline                             
@@ -1195,17 +1231,7 @@ namespace Hotel.iOS
 				var euroSymbol = new NSString(NSData.FromString(new NSString("\\u20AC"), NSStringEncoding.UTF8), NSStringEncoding.NonLossyASCII);
 
 				SetText(this.PickUpAddress, this.DestinationAddress, $"Cost \n {this.TransferRequestCost} {euroSymbol}");
-			}
-			//Scrolled Back from RequestTransfer to Pick Up
-			//else if (this.CurrentMode == Enums.TransferRequestMode.RequestTransfer)
-			//{
-			//  this.CurrentMode = Enums.TransferRequestMode.PickUp;
-			//}
-			//Scrolled Back from Destination to PickUp
-			//else if (this.CurrentMode == Enums.TransferRequestMode.Destination)
-			//{ 
-			//   this.CurrentMode = Enums.TransferRequestMode.PickUp;
-			//}
+			}			
 		}
 
 		public void HandleMapScrollEnded()
@@ -1220,8 +1246,11 @@ namespace Hotel.iOS
 			Task.Run(async () =>
 			{
 				var centerAddress = await GetAddress(centerLocation);
-				Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+				MainThread.BeginInvokeOnMainThread(() =>
 				{
+					if (!UIHelpers.IsViewControllerVisible(this))
+						return;
+
 					HandleLocationAndAddress(centerAddress, centerLocation);
 				});
 			});
@@ -1335,8 +1364,11 @@ namespace Hotel.iOS
 							{
 								this.PickUpLocation = await GetCurrentLocation();
 								this.PickUpAddress = await GetAddress(this.PickUpLocation);
-								Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+								MainThread.BeginInvokeOnMainThread(() =>
 								{
+									if (!UIHelpers.IsViewControllerVisible(this))
+										return;
+
 									if (this.PickUpLocation != null)
 									{
 										(MapView.Delegate as TransferRequestMapViewDelegate).EventsEnabled = false;
@@ -1451,7 +1483,7 @@ namespace Hotel.iOS
 					Task.Run(async () =>
 					{
 						var currentFirebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
-						Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+						MainThread.BeginInvokeOnMainThread(() =>
 						{
 							//goto PaymentMethodSelectionViewController
 							if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
@@ -1484,6 +1516,8 @@ namespace Hotel.iOS
 
 					DisposeTransferRequestSubscriptions();
 
+					this.TransferRequestClickRegulator.Reset(nameof(OnButtonClicked));
+
 					EnableButton();
 					DisableProgressBar();
 
@@ -1514,8 +1548,7 @@ namespace Hotel.iOS
 		private class PickUpCollectionViewCell : UICollectionViewCell, ITransferRequestCollectionViewCell
 		{
 			private IOnClickListener ClickListener { get; set; }
-			private IDisposable PickUpLocationClickObservable;
-
+			
 			[Export("initWithFrame:")]
 			public PickUpCollectionViewCell(CGRect frame) : base(frame)
 			{
@@ -1568,21 +1601,15 @@ namespace Hotel.iOS
 			public void SetOnClickListener(IOnClickListener onclickListener)
 			{
 				this.ClickListener = this.ClickListener ?? onclickListener;
-
-				this.PickUpLocationClickObservable = this.PickUpLocationClickObservable ?? Observable.FromEventPattern(
-				handler => this.PickUpCell.PickUpLocationButton.TouchUpInside += handler,
-				handler => this.PickUpCell.PickUpLocationButton.TouchUpInside -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Framework.Common.Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					this.ClickListener.OnClick();
-				});
+                this.PickUpCell.PickUpLocationButton.TouchUpInside += PickUpLocationButton_TouchUpInside;				
 			}
 
-			public override bool CanPerform(Selector action, NSObject withSender)
+            private void PickUpLocationButton_TouchUpInside(object sender, EventArgs e)
+            {
+				this.ClickListener.OnClick();
+			}
+
+            public override bool CanPerform(Selector action, NSObject withSender)
 			{
 				return true;
 			}
@@ -1590,7 +1617,7 @@ namespace Hotel.iOS
 			protected override void Dispose(bool disposing)
 			{
 				this.ClickListener = null;
-				this.PickUpLocationClickObservable?.Dispose();
+				this.PickUpCell.PickUpLocationButton.TouchUpInside -= PickUpLocationButton_TouchUpInside;
 				base.Dispose(disposing);
 			}
 		}
@@ -1598,8 +1625,7 @@ namespace Hotel.iOS
 		private class DestinationCollectionViewCell : UICollectionViewCell, ITransferRequestCollectionViewCell
 		{
 			private IOnClickListener ClickListener { get; set; }
-			private IDisposable DestinationLocationClickObservable;
-
+			
 			[Export("initWithFrame:")]
 			public DestinationCollectionViewCell(CGRect frame) : base(frame)
 			{
@@ -1653,21 +1679,15 @@ namespace Hotel.iOS
 			public void SetOnClickListener(IOnClickListener onclickListener)
 			{
 				this.ClickListener = this.ClickListener ?? onclickListener;
-
-				this.DestinationLocationClickObservable = this.DestinationLocationClickObservable ?? Observable.FromEventPattern(
-				handler => this.DestinationCell.DestinationLocationButton.TouchUpInside += handler,
-				handler => this.DestinationCell.DestinationLocationButton.TouchUpInside -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Framework.Common.Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					this.ClickListener.OnClick();
-				});
+                this.DestinationCell.DestinationLocationButton.TouchUpInside += DestinationLocationButton_TouchUpInside;				 
 			}
 
-			public override bool CanPerform(Selector action, NSObject withSender)
+            private void DestinationLocationButton_TouchUpInside(object sender, EventArgs e)
+            {
+				this.ClickListener.OnClick();
+			}
+
+            public override bool CanPerform(Selector action, NSObject withSender)
 			{
 				return true;
 			}
@@ -1675,15 +1695,14 @@ namespace Hotel.iOS
 			protected override void Dispose(bool disposing)
 			{
 				this.ClickListener = null;
-				this.DestinationLocationClickObservable?.Dispose();
+				this.DestinationCell.DestinationLocationButton.TouchUpInside -= DestinationLocationButton_TouchUpInside;
 				base.Dispose(disposing);
 			}
 		}
 
 		private class RequestTransferCollectionViewCell : UICollectionViewCell, ITransferRequestCollectionViewCell
 		{
-			private IOnClickListener ClickListener { get; set; }
-			private IDisposable RequestTransferClickObservable;
+			private IOnClickListener ClickListener { get; set; }			
 
 			[Export("initWithFrame:")]
 			public RequestTransferCollectionViewCell(CGRect frame) : base(frame)
@@ -1739,21 +1758,15 @@ namespace Hotel.iOS
 			public void SetOnClickListener(IOnClickListener onclickListener)
 			{
 				this.ClickListener = this.ClickListener ?? onclickListener;
-
-				this.RequestTransferClickObservable = this.RequestTransferClickObservable ?? Observable.FromEventPattern(
-				handler => this.RequestTransferCell.SendTransferRequestButton.TouchUpInside += handler,
-				handler => this.RequestTransferCell.SendTransferRequestButton.TouchUpInside -= handler)
-				.Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Framework.Common.Constants.ThrottleMillisecondsSecondsDuration)))
-				.SelectMany(x => x.Take(1))
-				.SubscribeOn(TaskPoolScheduler.Default)
-				.ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (obj) =>
-				{
-					this.ClickListener.OnClick();
-				});
+                this.RequestTransferCell.SendTransferRequestButton.TouchUpInside += SendTransferRequestButton_TouchUpInside;				
 			}
 
-			public override bool CanPerform(Selector action, NSObject withSender)
+            private void SendTransferRequestButton_TouchUpInside(object sender, EventArgs e)
+            {
+				this.ClickListener.OnClick();
+			}
+
+            public override bool CanPerform(Selector action, NSObject withSender)
 			{
 				return true;
 			}
@@ -1761,7 +1774,7 @@ namespace Hotel.iOS
 			protected override void Dispose(bool disposing)
 			{
 				this.ClickListener = null;
-				this.RequestTransferClickObservable?.Dispose();
+				this.RequestTransferCell.SendTransferRequestButton.TouchUpInside -= SendTransferRequestButton_TouchUpInside;
 				base.Dispose(disposing);
 			}
 		}
@@ -2031,14 +2044,14 @@ namespace Hotel.iOS
 					if (transferReqestViewController.CurrentMode == Enums.TransferRequestMode.PickUp)
 					{
 						pinView = new MKMarkerAnnotationView(annotation, mId);
-						(pinView as MKMarkerAnnotationView).MarkerTintColor = UIColor.FromCGColor(new CGColor(27, 49, 71));//rgb for PrimaryColor
+						(pinView as MKMarkerAnnotationView).MarkerTintColor = UIColor.FromCGColor(UIHelpers.GetPrimaryDarkColor());//rgb for PrimaryColor
 						(pinView as MKMarkerAnnotationView).GlyphImage = UIImage.FromBundle("PickUp");
 
 					}
 					else if (transferReqestViewController.CurrentMode == Enums.TransferRequestMode.Destination)
 					{
 						pinView = new MKMarkerAnnotationView(annotation, mId);
-						(pinView as MKMarkerAnnotationView).MarkerTintColor = UIColor.FromCGColor(new CGColor(27, 49, 71));//rgb for PrimaryColor
+						(pinView as MKMarkerAnnotationView).MarkerTintColor = UIColor.FromCGColor(UIHelpers.GetPrimaryDarkColor());//rgb for PrimaryColor
 						(pinView as MKMarkerAnnotationView).GlyphImage = UIImage.FromBundle("Destination");
 					}
 					else
@@ -2046,13 +2059,13 @@ namespace Hotel.iOS
 						if (annotation.GetTitle() == iOSConstants.PickUpLocation)
 						{
 							pinView = new MKMarkerAnnotationView(annotation, mId);
-							(pinView as MKMarkerAnnotationView).MarkerTintColor = UIColor.FromCGColor(new CGColor(27, 49, 71));//rgb for PrimaryColor
+							(pinView as MKMarkerAnnotationView).MarkerTintColor = UIColor.FromCGColor(UIHelpers.GetPrimaryDarkColor());//rgb for PrimaryColor
 							(pinView as MKMarkerAnnotationView).GlyphImage = UIImage.FromBundle("PickUp");
 						}
 						else
 						{
 							pinView = new MKMarkerAnnotationView(annotation, mId);
-							(pinView as MKMarkerAnnotationView).MarkerTintColor = UIColor.FromCGColor(new CGColor(27, 49, 71));//rgb for PrimaryColor
+							(pinView as MKMarkerAnnotationView).MarkerTintColor = UIColor.FromCGColor(UIHelpers.GetPrimaryDarkColor());//rgb for PrimaryColor
 							(pinView as MKMarkerAnnotationView).GlyphImage = UIImage.FromBundle("Destination");
 						}
 					}

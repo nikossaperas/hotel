@@ -117,7 +117,6 @@ namespace Hotel.iOS
 			TransferRequestNoDriverResponseEllapsedTime = default(int);
 
 			this.MessageSnackBar?.Dismiss();
-			this.MessageSnackBar = null;
 
 			this.FirebaseStatusDatabaseReference?.RemoveAllObservers();
 			this.FirebaseStatusDatabaseReference = null;
@@ -706,7 +705,7 @@ namespace Hotel.iOS
 					MKAnnotationView clientAnnotationView = mapView.DequeueReusableAnnotation(ClientMarkerId) ?? new MKMarkerAnnotationView(annotation, ClientMarkerId);
 					if (clientAnnotationView is MKMarkerAnnotationView view)
 					{
-						view.MarkerTintColor = UIColor.FromCGColor(new CGColor(27, 49, 71));//rgb for PrimaryColor
+						view.MarkerTintColor = UIColor.FromCGColor(UIHelpers.GetPrimaryDarkColor());//rgb for PrimaryColor
 						view.GlyphImage = UIImage.FromBundle("PickUp");
 					}
 
@@ -717,7 +716,7 @@ namespace Hotel.iOS
 					MKAnnotationView driverAnnotationView = mapView.DequeueReusableAnnotation(DriverMarkerId) ?? new MKMarkerAnnotationView(annotation, DriverMarkerId);
 					if (driverAnnotationView is MKMarkerAnnotationView view)
 					{
-						view.MarkerTintColor = UIColor.FromCGColor(new CGColor(27, 49, 71));//rgb for PrimaryColor
+						view.MarkerTintColor = UIColor.FromCGColor(UIHelpers.GetPrimaryDarkColor());//rgb for PrimaryColor
 						view.GlyphImage = UIImage.FromBundle("Destination");
 					}
 

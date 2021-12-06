@@ -151,6 +151,9 @@ namespace Hotel.iOS
 
         private void VerifyReservationUIButton_TouchUpInside(object sender, EventArgs e)
         {
+            if (string.IsNullOrEmpty(VerifyReservationTextField.Text.Trim()))
+                return;
+
             this.ReservationFormUIActivityIndicator.Hidden = false;
             this.ReservationFormUIActivityIndicator.StartAnimating();
             SubmitReservationForm(VerifyReservationTextField.Text.Trim());

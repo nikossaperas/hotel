@@ -5,23 +5,18 @@ using System.Linq;
 using CoreGraphics;
 using UIKit;
 using Hotel.iOS.Helpers;
-using Hotel.iOS.Models;
 using ObjCRuntime;
 using FFImageLoading;
 using System.Reactive.Linq;
-using System.Threading;
-using System.Reactive.Concurrency;
 using Framework.Models;
 
 namespace Hotel.iOS
 {
     public partial class CarouselUITableViewCell : AbstractTableViewCell
-    {
-        private IDisposable _NextImageClickObservable;
-        private IDisposable _PreviousImagelickObservable;
-
+    { 
         public CarouselUITableViewCell (IntPtr handle) : base (handle)
         {
+
         }
 
         public void BindData(House houseModel)
@@ -39,52 +34,39 @@ namespace Hotel.iOS
         public override void BindSubscriptions()
         {
             base.BindSubscriptions();
-            this._NextImageClickObservable = this._NextImageClickObservable ?? Observable.FromEventPattern(
-                  handler => this.CarouselNextButton.TouchUpInside += handler,
-                  handler => this.CarouselNextButton.TouchUpInside -= handler)
-              .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Framework.Common.Constants.ThrottleMillisecondsSecondsDuration / 2)))
-              .SelectMany(x => x.Take(1))
-              .SubscribeOn(TaskPoolScheduler.Default)
-              .ObserveOn(SynchronizationContext.Current)
-              .Subscribe(onNext: (obj) =>
-              {
-                  var currentPage = this.CarouselUICollectionView.IndexPathsForVisibleItems.FirstOrDefault() ?? NSIndexPath.FromItemSection(0, 0);
+            this.CarouselNextButton.TouchUpInside += CarouselNextButton_TouchUpInside;
+            this.CarouselBackButton.TouchUpInside += CarouselBackButton_TouchUpInside;           
+        }
 
-                  // Check you are in range of UICollectionView's count)
-                  if (currentPage.Item + 1 < this.CarouselUICollectionView.DataSource.GetItemsCount(this.CarouselUICollectionView, 0))
-                  {
-                      var scrollIndex = NSIndexPath.FromItemSection(currentPage.Item + 1, 0);
-                      this.CarouselUICollectionView.ScrollToItem(scrollIndex, UICollectionViewScrollPosition.CenteredHorizontally, true);
-                  }
-              });
+        private void CarouselBackButton_TouchUpInside(object sender, EventArgs e)
+        {
+            var currentPage = this.CarouselUICollectionView.IndexPathsForVisibleItems.FirstOrDefault() ?? NSIndexPath.FromItemSection(0, 0);
 
-            this._PreviousImagelickObservable = this._PreviousImagelickObservable ?? Observable.FromEventPattern(
-                  handler => this.CarouselBackButton.TouchUpInside += handler,
-                  handler => this.CarouselBackButton.TouchUpInside -= handler)
-              .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Framework.Common.Constants.ThrottleMillisecondsSecondsDuration / 2)))
-              .SelectMany(x => x.Take(1))
-              .SubscribeOn(TaskPoolScheduler.Default)
-              .ObserveOn(SynchronizationContext.Current)
-              .Subscribe(onNext: (obj) =>
-              {
-                  var currentPage = this.CarouselUICollectionView.IndexPathsForVisibleItems.FirstOrDefault() ?? NSIndexPath.FromItemSection(0, 0);
+            // Check you are in range of UICollectionView's count)
+            if (currentPage.Item - 1 >= 0)
+            {
+                var scrollIndex = NSIndexPath.FromItemSection(currentPage.Item - 1, 0);
+                this.CarouselUICollectionView.ScrollToItem(scrollIndex, UICollectionViewScrollPosition.CenteredHorizontally, true);
+            }
+        }
 
-                  // Check you are in range of UICollectionView's count)
-                  if (currentPage.Item - 1 >= 0)
-                  {
-                      var scrollIndex = NSIndexPath.FromItemSection(currentPage.Item - 1, 0);
-                      this.CarouselUICollectionView.ScrollToItem(scrollIndex, UICollectionViewScrollPosition.CenteredHorizontally, true);
-                  }
-              });
+        private void CarouselNextButton_TouchUpInside(object sender, EventArgs e)
+        {
+            var currentPage = this.CarouselUICollectionView.IndexPathsForVisibleItems.FirstOrDefault() ?? NSIndexPath.FromItemSection(0, 0);
+
+            // Check you are in range of UICollectionView's count)
+            if (currentPage.Item + 1 < this.CarouselUICollectionView.DataSource.GetItemsCount(this.CarouselUICollectionView, 0))
+            {
+                var scrollIndex = NSIndexPath.FromItemSection(currentPage.Item + 1, 0);
+                this.CarouselUICollectionView.ScrollToItem(scrollIndex, UICollectionViewScrollPosition.CenteredHorizontally, true);
+            }
         }
 
         public override void DisposeSubscriptions()
         {
             base.DisposeSubscriptions();
-            this._NextImageClickObservable?.Dispose();
-            this._NextImageClickObservable = null;
-            this._PreviousImagelickObservable?.Dispose();
-            this._PreviousImagelickObservable = null;            
+            this.CarouselNextButton.TouchUpInside -= CarouselNextButton_TouchUpInside;
+            this.CarouselBackButton.TouchUpInside -= CarouselBackButton_TouchUpInside;
         }
 
         private class CarouselViewCell : UICollectionViewCell

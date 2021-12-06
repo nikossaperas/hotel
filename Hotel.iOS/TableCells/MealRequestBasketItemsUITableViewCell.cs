@@ -62,7 +62,7 @@ namespace Hotel.iOS
                         Font = UIFont.SystemFontOfSize(17),
                         AutosizesSubviews = true,
                         ClearsContextBeforeDrawing = true,
-                        TextColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(190, 204, 219))
+                        TextColor = UIColor.FromCGColor(UIHelpers.GetPrimaryLightColor())
                     };
 
                     label.SizeToFit();

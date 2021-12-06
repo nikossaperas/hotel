@@ -233,6 +233,6 @@ namespace Hotel.iOS
             MapTableViewCell = 4,
             DirectionsTitleTableViewCell = 5,
             DirectionsTextTableViewCell = 6
-        }
+        }       
     }
 }

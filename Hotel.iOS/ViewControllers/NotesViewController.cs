@@ -1,11 +1,7 @@
 ﻿using Hotel.iOS.Helpers;
 using System;
-using System.Reactive.Concurrency;
-using System.Reactive.Linq;
-using System.Threading;
 using UIKit;
 using Hotel.iOS.Interfaces;
-using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -13,9 +9,7 @@ namespace Hotel.iOS
     {
         private IOnClickListener ClickListener { get; set; }
         private IOnDismissedListener DismissedListener { get; set; }
-        private IDisposable OKClickObservable { get; set; }
-        private IDisposable CancelClickObservalble { get; set; }
-
+         
         public NotesViewController (IntPtr handle) : base (handle)
         {
         }
@@ -57,34 +51,23 @@ namespace Hotel.iOS
 
         private void BindSubscriptions()
         {
-            this.OKClickObservable = this.OKClickObservable?? Observable.FromEventPattern(
-                  handler => this.NotesOKUIButton.TouchUpInside += handler,
-                  handler => this.NotesOKUIButton.TouchUpInside -= handler)
-              .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-              .SelectMany(x => x.Take(1))
-              .SubscribeOn(TaskPoolScheduler.Default)
-              .ObserveOn(SynchronizationContext.Current)
-              .Subscribe(onNext: (obj) =>
-              {
-                  //Hide the keyboard
-                  this.NotesUITextView.ResignFirstResponder();
-                  this.ClickListener?.OnClick(this.NotesUITextView.Text);                  
-                  this.DismissViewController(true, null);
-              });
+            this.NotesOKUIButton.TouchUpInside += NotesOKUIButton_TouchUpInside;
+            this.NotesCancelUIButton.TouchUpInside += NotesCancelUIButton_TouchUpInside;           
+        }
 
-            this.CancelClickObservalble = this.CancelClickObservalble ?? Observable.FromEventPattern(
-                  handler => this.NotesCancelUIButton.TouchUpInside += handler,
-                  handler => this.NotesCancelUIButton.TouchUpInside -= handler)
-              .Window(() => Observable.Interval(TimeSpan.FromMilliseconds(Constants.ThrottleMillisecondsSecondsDuration)))
-              .SelectMany(x => x.Take(1))
-              .SubscribeOn(TaskPoolScheduler.Default)
-              .ObserveOn(SynchronizationContext.Current)
-              .Subscribe(onNext: (obj) =>
-              {
-                  //Hide the keyboard
-                  this.NotesUITextView.ResignFirstResponder();
-                  this.DismissViewController(true, null);
-              });
+        private void NotesCancelUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+            //Hide the keyboard
+            this.NotesUITextView.ResignFirstResponder();
+            this.DismissViewController(true, null);
+        }
+
+        private void NotesOKUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+            //Hide the keyboard
+            this.NotesUITextView.ResignFirstResponder();
+            this.ClickListener?.OnClick(this.NotesUITextView.Text);
+            this.DismissViewController(true, null);
         }
 
         public void DeActivated()
@@ -94,11 +77,8 @@ namespace Hotel.iOS
 
         private void DisposeSubscriptions()
         {
-            this.OKClickObservable?.Dispose();
-            this.OKClickObservable = null;
-
-            this.CancelClickObservalble?.Dispose();
-            this.CancelClickObservalble = null;
+            this.NotesOKUIButton.TouchUpInside -= NotesOKUIButton_TouchUpInside;
+            this.NotesCancelUIButton.TouchUpInside -= NotesCancelUIButton_TouchUpInside;
 
             this.ClickListener = null;
         }

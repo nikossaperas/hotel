@@ -13,21 +13,21 @@ namespace Hotel.iOS
 	partial class BasicNotificationViewController
 	{
 		[Outlet]
-		UIKit.UILabel BasicNotificationUILabel { get; set; }
+		UIKit.UITextView BasicNotificationTextView { get; set; }
 
 		[Outlet]
 		UIKit.UIView BasicNotificationWrapperView { get; set; }
 		
 		void ReleaseDesignerOutlets ()
 		{
+			if (BasicNotificationTextView != null) {
+				BasicNotificationTextView.Dispose ();
+				BasicNotificationTextView = null;
+			}
+
 			if (BasicNotificationWrapperView != null) {
 				BasicNotificationWrapperView.Dispose ();
 				BasicNotificationWrapperView = null;
-			}
-
-			if (BasicNotificationUILabel != null) {
-				BasicNotificationUILabel.Dispose ();
-				BasicNotificationUILabel = null;
 			}
 		}
 	}

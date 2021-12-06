@@ -1,5 +1,6 @@
 using System;
 using Airbnb.Lottie;
+using Foundation;
 using Framework.Common;
 using Hotel.iOS.Helpers;
 using UIKit;
@@ -26,7 +27,7 @@ namespace Hotel.iOS
 
 		private void UpdateView()
 		{
-			this.BasicNotificationUILabel.Text = GetLabelText();
+			this.BasicNotificationTextView.Text = GetLabelText();
 
 			string animationName = GetAnimation();
 			if (string.IsNullOrEmpty(animationName))
@@ -128,6 +129,13 @@ namespace Hotel.iOS
 			BindSubscriptions();
 
 			base.ViewWillAppear(animated);
+		}
+
+		public override void ViewDidAppear(bool animated)
+		{
+			//Scroll text to top
+			this.BasicNotificationTextView.ScrollRangeToVisible(new NSRange(0, 0));
+			base.ViewDidAppear(animated);
 		}
 
 		public override void Activated()
