@@ -40,7 +40,7 @@ namespace Api.Services.Quartz
 				Task.Run(async () =>
 				{
 					//Events Notifications
-					if (this.ApiConfiguration.Settings.ApiSettings.EventsNotificationsTime.Enabled)
+					if (this.ApiConfiguration.Settings.ApiSettings.EventsNotificationsJobSettings.Enabled)
 					{
 						await AddEventsNotificationsScheduleToQuartz();
 					}
@@ -50,7 +50,7 @@ namespace Api.Services.Quartz
 					}
 
 					//Weather Notifications
-					if (this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsTime.Enabled)
+					if (this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsJobSettings.Enabled)
 					{
 						await AddWeatherNotificationsScheduleToQuartz();
 					}
@@ -60,7 +60,7 @@ namespace Api.Services.Quartz
 					}
 
 					//Welcome Notifications
-					if (this.ApiConfiguration.Settings.ApiSettings.WelcomeNotificationsTime.Enabled)
+					if (this.ApiConfiguration.Settings.ApiSettings.WelcomeNotificationsJobSettings.Enabled)
 					{
 						await AddWelcomeNotificationsScheduleToQuartz();
 					}
@@ -70,7 +70,7 @@ namespace Api.Services.Quartz
 					}
 
 					//Goodbye Notifications
-					if (this.ApiConfiguration.Settings.ApiSettings.GoodbyeNotificationsTime.Enabled)
+					if (this.ApiConfiguration.Settings.ApiSettings.GoodbyeNotificationsJobSettings.Enabled)
 					{
 						await AddGoodbyeNotificationsScheduleToQuartz();
 					}
@@ -90,7 +90,7 @@ namespace Api.Services.Quartz
 					}
 
 					//InProgress Requests Reconciliation
-					if (this.ApiConfiguration.Settings.ApiSettings.InProgressRequestsReconciliation.Enabled)
+					if (this.ApiConfiguration.Settings.ApiSettings.InProgressRequestsReconciliationJobSettings.Enabled)
 					{
 						await AddInProgressRequestsReconciliationScheduleToQuartz();
 					}
@@ -100,13 +100,23 @@ namespace Api.Services.Quartz
 					}
 
 					//DidYouKnow Notifications
-					if (this.ApiConfiguration.Settings.ApiSettings.DidYouKnowNotifications.Enabled)
+					if (this.ApiConfiguration.Settings.ApiSettings.DidYouKnowNotificationsJobSettings.Enabled)
 					{
 						await AddDidYouKnowScheduleToQuartz();
 					}
 					else
 					{
 						await RemoveDidYouKnowNotificationsScheduleFromQuartz();
+					}
+
+					//Daily QRCode Reservation Mail ToReception
+					if (this.ApiConfiguration.Settings.ApiSettings.DailyQRCodeReservationsMailToReceptionJobSettings.Enabled)
+					{
+						await AddDailyQRCodeReservationsMailToReceptionScheduleToQuartz();
+					}
+					else
+					{
+						await RemoveDailyQRCodeReservationsMailToReceptionScheduleToQuartz();
 					}
 
 					//await AddBasicServicesCleanUpScheduleToQuartz();
@@ -154,6 +164,16 @@ namespace Api.Services.Quartz
 			}
 		}
 
+		public async Task RemoveDailyQRCodeReservationsMailToReceptionScheduleToQuartz()
+		{
+			TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.DailyQRCodeReservationsToReceptionTriggerId, ScheduleConstants.DailyQRCodeReservationsToReceptionGroupName);
+
+			if (await Scheduler.CheckExists(jobTriggerKey))
+			{
+				await Scheduler.UnscheduleJob(jobTriggerKey);
+			}
+		}
+
 		public async Task RemoveGoodbyeNotificationsScheduleFromQuartz()
 		{
 			TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.GoodbyeNotificationsTriggerId, ScheduleConstants.GoodbyeNotificationsGroupName);
@@ -188,8 +208,8 @@ namespace Api.Services.Quartz
 		{
 			await RemoveEventsNotificationsScheduleFromQuartz();
 
-			int hour = this.ApiConfiguration.Settings.ApiSettings.EventsNotificationsTime.Hour;
-			int minutes = this.ApiConfiguration.Settings.ApiSettings.EventsNotificationsTime.Minutes;
+			int hour = this.ApiConfiguration.Settings.ApiSettings.EventsNotificationsJobSettings.Hour;
+			int minutes = this.ApiConfiguration.Settings.ApiSettings.EventsNotificationsJobSettings.Minutes;
 
 			DateTime greeceStartDateTime = Utils.GetCurrentLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
 			DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
@@ -216,8 +236,8 @@ namespace Api.Services.Quartz
 		{
 			await RemoveWeatherNotificationsScheduleFromQuartz();
 
-			int hour = this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsTime.Hour;
-			int minutes = this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsTime.Minutes;
+			int hour = this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsJobSettings.Hour;
+			int minutes = this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsJobSettings.Minutes;
 
 			DateTime greeceStartDateTime = Utils.GetCurrentLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
 			DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
@@ -245,8 +265,8 @@ namespace Api.Services.Quartz
 		{
 			await RemoveWelcomeNotificationsScheduleFromQuartz();
 
-			int hour = this.ApiConfiguration.Settings.ApiSettings.WelcomeNotificationsTime.Hour;
-			int minutes = this.ApiConfiguration.Settings.ApiSettings.WelcomeNotificationsTime.Minutes;
+			int hour = this.ApiConfiguration.Settings.ApiSettings.WelcomeNotificationsJobSettings.Hour;
+			int minutes = this.ApiConfiguration.Settings.ApiSettings.WelcomeNotificationsJobSettings.Minutes;
 
 			DateTime greeceStartDateTime = Utils.GetCurrentLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
 			DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
@@ -274,8 +294,8 @@ namespace Api.Services.Quartz
 		{
 			await RemoveDidYouKnowNotificationsScheduleFromQuartz();
 
-			int hour = this.ApiConfiguration.Settings.ApiSettings.DidYouKnowNotifications.Hour;
-			int minutes = this.ApiConfiguration.Settings.ApiSettings.DidYouKnowNotifications.Minutes;
+			int hour = this.ApiConfiguration.Settings.ApiSettings.DidYouKnowNotificationsJobSettings.Hour;
+			int minutes = this.ApiConfiguration.Settings.ApiSettings.DidYouKnowNotificationsJobSettings.Minutes;
 
 			DateTime greeceStartDateTime = Utils.GetCurrentLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
 			DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
@@ -299,12 +319,41 @@ namespace Api.Services.Quartz
 			await Task.CompletedTask;
 		}
 
+		public async Task AddDailyQRCodeReservationsMailToReceptionScheduleToQuartz()
+		{
+			await RemoveDailyQRCodeReservationsMailToReceptionScheduleToQuartz();
+
+			int hour = this.ApiConfiguration.Settings.ApiSettings.DailyQRCodeReservationsMailToReceptionJobSettings.Hour;
+			int minutes = this.ApiConfiguration.Settings.ApiSettings.DailyQRCodeReservationsMailToReceptionJobSettings.Minutes;
+
+			DateTime greeceStartDateTime = Utils.GetCurrentLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
+			DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
+
+			IJobDetail dailyQRCodeReservationsMailToReceptionJob = JobBuilder.Create<DailyQRCodeReservationsMailToReceptionJob>()
+				.WithIdentity(ScheduleConstants.DailyQRCodeReservationsToReceptionJobName + "_" + ScheduleConstants.DailyQRCodeReservationsToReceptionTriggerId, ScheduleConstants.DailyQRCodeReservationsToReceptionGroupName)
+				.UsingJobData("StartTime", startDateTime.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture))
+				.StoreDurably(false)
+				.RequestRecovery(true)
+				.Build();
+
+			ITrigger jobTrigger = TriggerBuilder.Create()
+				.WithIdentity(ScheduleConstants.DailyQRCodeReservationsToReceptionTriggerId, ScheduleConstants.DailyQRCodeReservationsToReceptionGroupName)
+				.WithSchedule(CronScheduleBuilder.DailyAtHourAndMinute(startDateTime.Hour, startDateTime.Minute))
+				.Build();
+
+			await Scheduler.ScheduleJob(dailyQRCodeReservationsMailToReceptionJob, jobTrigger);
+
+			this.Logger.LogInformation("Added Daily QRCode Reservations Mail To Reception Job to quartz..");
+
+			await Task.CompletedTask;
+		}
+
 		public async Task AddGoodbyeNotificationsScheduleToQuartz()
 		{
 			await RemoveGoodbyeNotificationsScheduleFromQuartz();
 
-			int hour = this.ApiConfiguration.Settings.ApiSettings.GoodbyeNotificationsTime.Hour;
-			int minutes = this.ApiConfiguration.Settings.ApiSettings.GoodbyeNotificationsTime.Minutes;
+			int hour = this.ApiConfiguration.Settings.ApiSettings.GoodbyeNotificationsJobSettings.Hour;
+			int minutes = this.ApiConfiguration.Settings.ApiSettings.GoodbyeNotificationsJobSettings.Minutes;
 
 			DateTime greeceStartDateTime = Utils.GetCurrentLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
 			DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
@@ -332,8 +381,8 @@ namespace Api.Services.Quartz
 		{
 			await RemoveInProgressRequestsReconciliationScheduleFromQuartz();
 
-			int hour = this.ApiConfiguration.Settings.ApiSettings.InProgressRequestsReconciliation.Hour;
-			int minutes = this.ApiConfiguration.Settings.ApiSettings.InProgressRequestsReconciliation.Minutes;
+			int hour = this.ApiConfiguration.Settings.ApiSettings.InProgressRequestsReconciliationJobSettings.Hour;
+			int minutes = this.ApiConfiguration.Settings.ApiSettings.InProgressRequestsReconciliationJobSettings.Minutes;
 
 			DateTime greeceStartDateTime = Utils.GetCurrentLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
 			DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
@@ -424,26 +473,29 @@ namespace Api.Services.Quartz
 			Scheduler = await StdSchedulerFactory.GetDefaultScheduler();
 			Scheduler.JobFactory = (IJobFactory)this.Factory;
 
-			if (this.ApiConfiguration.Settings.ApiSettings.EventsNotificationsTime.Enabled)
+			if (this.ApiConfiguration.Settings.ApiSettings.EventsNotificationsJobSettings.Enabled)
 				await AddEventsNotificationsScheduleToQuartz();
 
-			if (this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsTime.Enabled)
+			if (this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsJobSettings.Enabled)
 				await AddWeatherNotificationsScheduleToQuartz();
 
 			if (this.ApiConfiguration.Settings.PmsSettings.CreatePMSReservationsEnabled)
 				await AddCreatePMSReservationsScheduleToQuartz();
 
-			if (this.ApiConfiguration.Settings.ApiSettings.WelcomeNotificationsTime.Enabled)
+			if (this.ApiConfiguration.Settings.ApiSettings.WelcomeNotificationsJobSettings.Enabled)
 				await AddWelcomeNotificationsScheduleToQuartz();
 
-			if (this.ApiConfiguration.Settings.ApiSettings.GoodbyeNotificationsTime.Enabled)
+			if (this.ApiConfiguration.Settings.ApiSettings.GoodbyeNotificationsJobSettings.Enabled)
 				await AddGoodbyeNotificationsScheduleToQuartz();
 
-			if (this.ApiConfiguration.Settings.ApiSettings.InProgressRequestsReconciliation.Enabled)
+			if (this.ApiConfiguration.Settings.ApiSettings.InProgressRequestsReconciliationJobSettings.Enabled)
 				await AddInProgressRequestsReconciliationScheduleToQuartz();
 
-			if(this.ApiConfiguration.Settings.ApiSettings.DidYouKnowNotifications.Enabled)
+			if(this.ApiConfiguration.Settings.ApiSettings.DidYouKnowNotificationsJobSettings.Enabled)
 				await AddDidYouKnowScheduleToQuartz();
+
+			if(this.ApiConfiguration.Settings.ApiSettings.DailyQRCodeReservationsMailToReceptionJobSettings.Enabled)
+				await AddDailyQRCodeReservationsMailToReceptionScheduleToQuartz();
 
 			//await AddBasicServicesCleanUpScheduleToQuartz();
 
@@ -461,26 +513,29 @@ namespace Api.Services.Quartz
 			{
 				_ = Task.Run(async () =>
 				 {
-					 if (this.ApiConfiguration.Settings.ApiSettings.EventsNotificationsTime.Enabled)
+					 if (this.ApiConfiguration.Settings.ApiSettings.EventsNotificationsJobSettings.Enabled)
 						 await AddEventsNotificationsScheduleToQuartz();
 
-					 if (this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsTime.Enabled)
+					 if (this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsJobSettings.Enabled)
 						 await AddWeatherNotificationsScheduleToQuartz();
 
 					 if (this.ApiConfiguration.Settings.PmsSettings.CreatePMSReservationsEnabled)
 						 await AddCreatePMSReservationsScheduleToQuartz();
 
-					 if (this.ApiConfiguration.Settings.ApiSettings.WelcomeNotificationsTime.Enabled)
+					 if (this.ApiConfiguration.Settings.ApiSettings.WelcomeNotificationsJobSettings.Enabled)
 						 await AddWelcomeNotificationsScheduleToQuartz();
 
-					 if (this.ApiConfiguration.Settings.ApiSettings.GoodbyeNotificationsTime.Enabled)
+					 if (this.ApiConfiguration.Settings.ApiSettings.GoodbyeNotificationsJobSettings.Enabled)
 						 await AddGoodbyeNotificationsScheduleToQuartz();
 
-					 if(this.ApiConfiguration.Settings.ApiSettings.InProgressRequestsReconciliation.Enabled)
+					 if(this.ApiConfiguration.Settings.ApiSettings.InProgressRequestsReconciliationJobSettings.Enabled)
 						 await AddInProgressRequestsReconciliationScheduleToQuartz();
 
-					 if(this.ApiConfiguration.Settings.ApiSettings.DidYouKnowNotifications.Enabled)
+					 if(this.ApiConfiguration.Settings.ApiSettings.DidYouKnowNotificationsJobSettings.Enabled)
 						 await AddDidYouKnowScheduleToQuartz();
+
+					 if(this.ApiConfiguration.Settings.ApiSettings.DailyQRCodeReservationsMailToReceptionJobSettings.Enabled)
+						 await AddDailyQRCodeReservationsMailToReceptionScheduleToQuartz();
 
 					 //await AddBasicServicesCleanUpScheduleToQuartz();
 				 });
@@ -522,6 +577,10 @@ namespace Api.Services.Quartz
 			public const string DidYouKnowNotificationsTriggerId = "DidYouKnowNotificationsTriggerId";
 			public const string DidYouKnowNotificationsGroupName = "DidYouKnowNotificationsGroupName";
 			public const string DidYouKnowNotificationsJobName = "DidYouKnowNotificationsJobName";
+
+			public const string DailyQRCodeReservationsToReceptionTriggerId = "DailyQRCodeReservationsToReceptionTriggerId";
+			public const string DailyQRCodeReservationsToReceptionGroupName = "DailyQRCodeReservationsToReceptionGroupName";
+			public const string DailyQRCodeReservationsToReceptionJobName = "DailyQRCodeReservationsToReceptionJobName";
 		}
 	}
 

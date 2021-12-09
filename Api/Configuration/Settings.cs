@@ -35,7 +35,7 @@ namespace Api.Configuration
 			this.ProtelSettings = new ProtelSettings();
 		}
 	}
-
+	
 	public class FirebaseSettings
 	{
 		public string AuthEmail { get; set; }
@@ -76,22 +76,22 @@ namespace Api.Configuration
 	{
 		public ApiSettings()
 		{
-			this.EventsNotificationsTime = new EventsNotificationsTime();
-			this.WeatherNotificationsTime = new WeatherNotificationsTime();
-			this.WelcomeNotificationsTime = new WelcomeNotificationsTime();
-			this.GoodbyeNotificationsTime = new GoodbyeNotificationsTime();
-			this.InProgressRequestsReconciliation = new InProgressRequestsReconciliation();
-			this.DidYouKnowNotifications = new DidYouKnowNotifications();
+			this.EventsNotificationsJobSettings = new EventsNotificationsJobSettings();
+			this.WeatherNotificationsJobSettings = new WeatherNotificationsJobSettings();
+			this.WelcomeNotificationsJobSettings = new WelcomeNotificationsJobSettings();
+			this.GoodbyeNotificationsJobSettings = new GoodbyeNotificationsJobSettings();
+			this.InProgressRequestsReconciliationJobSettings = new InProgressRequestsReconciliationJobSettings();
+			this.DidYouKnowNotificationsJobSettings = new DidYouKnowNotificationsJobSettings();
+			this.DailyQRCodeReservationsMailToReceptionJobSettings = new DailyQRCodeReservationsMailToReceptionJobSettings();
 		}
 
-		public EventsNotificationsTime EventsNotificationsTime { get; set; }
-		public WeatherNotificationsTime WeatherNotificationsTime { get; set; }
-		public WelcomeNotificationsTime WelcomeNotificationsTime { get; set; }
-		public GoodbyeNotificationsTime GoodbyeNotificationsTime { get; set; }
-
-		public InProgressRequestsReconciliation InProgressRequestsReconciliation { get;set;}
-
-		public DidYouKnowNotifications DidYouKnowNotifications { get; set;}
+		public EventsNotificationsJobSettings EventsNotificationsJobSettings { get; set; }
+		public WeatherNotificationsJobSettings WeatherNotificationsJobSettings { get; set; }
+		public WelcomeNotificationsJobSettings WelcomeNotificationsJobSettings { get; set; }
+		public GoodbyeNotificationsJobSettings GoodbyeNotificationsJobSettings { get; set; }
+		public InProgressRequestsReconciliationJobSettings InProgressRequestsReconciliationJobSettings { get;set;}
+		public DidYouKnowNotificationsJobSettings DidYouKnowNotificationsJobSettings { get; set;}
+		public DailyQRCodeReservationsMailToReceptionJobSettings DailyQRCodeReservationsMailToReceptionJobSettings { get;set;}
 
 		public string BeachBarConnectionString { get; set; }
 		public int PollyRetryCount { get; set; }
@@ -106,42 +106,49 @@ namespace Api.Configuration
 		public int[] PollyMaxRetryDurationInSecondsArray { get { return Array.ConvertAll(PollyMaxRetryDurationInSeconds.Split(','), int.Parse); } }
 	}
 
-	public class EventsNotificationsTime
+	public class EventsNotificationsJobSettings
 	{
 		public bool Enabled { get; set; }
 		public int Hour { get; set; }
 		public int Minutes { get; set; }
 	}
 
-	public class WeatherNotificationsTime
+	public class WeatherNotificationsJobSettings
 	{
 		public bool Enabled { get; set; }
 		public int Hour { get; set; }
 		public int Minutes { get; set; }
 	}
 
-	public class GoodbyeNotificationsTime
+	public class GoodbyeNotificationsJobSettings
 	{
 		public bool Enabled { get; set; }
 		public int Hour { get; set; }
 		public int Minutes { get; set; }
 	}
 
-	public class InProgressRequestsReconciliation
+	public class InProgressRequestsReconciliationJobSettings
 	{
 		public bool Enabled { get; set; }
 		public int Hour { get; set; }
 		public int Minutes { get; set; }
 	}
 
-	public class DidYouKnowNotifications
+	public class DidYouKnowNotificationsJobSettings
 	{
 		public bool Enabled { get; set; }
 		public int Hour { get; set; }
 		public int Minutes { get; set; }
 	}
 
-	public class WelcomeNotificationsTime
+	public class WelcomeNotificationsJobSettings
+	{
+		public bool Enabled { get; set; }
+		public int Hour { get; set; }
+		public int Minutes { get; set; }
+	}
+
+	public class DailyQRCodeReservationsMailToReceptionJobSettings
 	{
 		public bool Enabled { get; set; }
 		public int Hour { get; set; }
