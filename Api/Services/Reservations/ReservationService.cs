@@ -450,7 +450,7 @@ namespace Api.Services.Reservations
 
 				byte[] pdfFile = GetPdfByteArray(reservation.ReservationCode);
 
-				files.Add(new Tuple<string, byte[]>(reservation.ReservationCode, pdfFile));
+				files.Add(new Tuple<string, byte[]>($"Room Number {reservation.RoomNumber}", pdfFile));
 			}
 
 			await this.MailerService.SendWithAttachements(
