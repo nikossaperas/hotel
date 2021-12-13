@@ -7,6 +7,9 @@ using Framework.Models;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using PdfSharpCore;
+using PdfSharpCore.Drawing;
+using PdfSharpCore.Pdf;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -42,7 +45,6 @@ namespace Api.Services.Reservations
 			this.PMSService = pmsService;
 			this.ViewRenderService = viewRenderService;
 		}
-
 		public async Task<CreateReservationResponse> GetReservationCode(CreateReservationRequest reservationRequest)
 		{
 			try
@@ -185,7 +187,7 @@ namespace Api.Services.Reservations
 			}
 		}
 
-		public async Task StoreECheckInKeyForReservation(string reservationCode, byte[] eCheckInIdentificationDocumentKey,byte[] eCheckInTermsOfServiceDocumentKey)
+		public async Task StoreECheckInKeyForReservation(string reservationCode, byte[] eCheckInIdentificationDocumentKey, byte[] eCheckInTermsOfServiceDocumentKey)
 		{
 			try
 			{
@@ -194,9 +196,9 @@ namespace Api.Services.Reservations
 					await connection.ExecuteAsync("Insert Into ClientsECheckInKeys (ReservationCode, ECheckInIdentificationDocumentKey, ECheckInTermsOfServiceDocumentKey) values (@ReservationCode,@ECheckInIdentificationDocumentKey,@ECheckInTermsOfServiceDocumentKey)",
 					new
 					{
-							@ReservationCode = reservationCode,
-							@ECheckInIdentificationDocumentKey = eCheckInIdentificationDocumentKey,
-							@ECheckInTermsOfServiceDocumentKey = eCheckInTermsOfServiceDocumentKey
+						@ReservationCode = reservationCode,
+						@ECheckInIdentificationDocumentKey = eCheckInIdentificationDocumentKey,
+						@ECheckInTermsOfServiceDocumentKey = eCheckInTermsOfServiceDocumentKey
 					});
 				}
 			}
@@ -205,7 +207,6 @@ namespace Api.Services.Reservations
 				this.Logger.LogError(ex, ex.Message);
 			}
 		}
-
 		public async Task<Reservation> GetReservation(string reservationCode)
 		{
 			Reservation reservation = null;
@@ -371,7 +372,6 @@ namespace Api.Services.Reservations
 			return reservations;
 		}
 
-
 		public async Task<IEnumerable<ClientInstallation>> GetInstallationsForReservationCode(string reservationCode)
 		{
 			IEnumerable<ClientInstallation> clientInstallations = new List<ClientInstallation>();
@@ -424,6 +424,75 @@ namespace Api.Services.Reservations
 			}
 
 			return termsOfServiceEncryptionKey;
+		}
+
+		public async Task SendDailyQRCodeReservationMailToReception()
+		{
+			DateTime todaysDate = Utils.GetCurrentLocalDateTime();
+
+			IEnumerable<Reservation> todaysReservations = await GetReservationsForCheckInDate(todaysDate.Date);
+
+			if (todaysReservations.Count() == 0)
+				return;
+
+			List<Tuple<string, byte[]>> files = new List<Tuple<string, byte[]>>();
+
+			foreach (Reservation reservation in todaysReservations)
+			{
+				string contentRootPath = this.WebHostEnvironment.ContentRootPath;
+				string pathToQRCodes = contentRootPath + "\\Images\\QRCodes";
+				string QRCodesfilepath = pathToQRCodes + $"\\{reservation.ReservationCode}.png";
+
+				if (!File.Exists(QRCodesfilepath))
+				{
+					GenerateQRCode(reservation.ReservationCode);
+				}
+
+				byte[] pdfFile = GetPdfByteArray(reservation.ReservationCode);
+
+				files.Add(new Tuple<string, byte[]>($"Room Number {reservation.RoomNumber}", pdfFile));
+			}
+
+			await this.MailerService.SendWithAttachements(
+				$"{Utils.GetCurrentLocalDateTime():dd/MM/yyyy} Reservation QR Codes",
+				"You can find today's checkin reservation QR Codes",
+				Constants.ApplicationMailerFrom,
+				Constants.HotelAdministrationMail,
+				files.ToArray());
+		}
+		
+		private byte[] GetPdfByteArray(string reservationCode)
+		{
+			try
+			{
+				string contentRootPath = this.WebHostEnvironment.ContentRootPath;
+				string pathToQRCodes = contentRootPath + "\\Images\\QRCodes";
+				string QRCodesfilepath = pathToQRCodes + $"\\{reservationCode}.png";
+
+				var pdf = new PdfDocument();
+				var page = pdf.AddPage();
+				page.Size = PageSize.A4;
+				var gfx = XGraphics.FromPdfPage(page);
+
+				gfx.DrawString($"Thank you for your reservation on {Constants.HotelName}!", new XFont("Arial", 16, XFontStyle.Regular), XBrushes.Black, new XRect(0, 20, page.Width, 20), XStringFormats.Center);
+				gfx.DrawString($"You can download our application using the QR Code below and use our services.", new XFont("Arial", 16, XFontStyle.Regular), XBrushes.Black, new XRect(0, 40, page.Width, 20), XStringFormats.Center);
+				gfx.DrawString($"Your Reservation Code is: {reservationCode} ", new XFont("Arial", 16, XFontStyle.Bold), XBrushes.Black, new XRect(0, 60, page.Width, 20), XStringFormats.Center);
+				gfx.DrawImage(XImage.FromFile(path: QRCodesfilepath), new XRect(page.Width * 0.33, 80, page.Width * 0.33, page.Width * 0.33));
+
+				byte[] pdfbytes;
+				using (MemoryStream stream = new MemoryStream())
+				{
+					pdf.Save(stream, false);
+					pdfbytes = stream.ToArray();
+				}
+
+				return pdfbytes;
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+				throw;
+			}
 		}
 	}
 }

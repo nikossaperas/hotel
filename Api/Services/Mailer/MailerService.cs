@@ -5,6 +5,9 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using System.Threading.Tasks;
 using Autofac;
+using SendGrid;
+using SendGrid.Helpers.Mail; 
+using System.IO;
 
 namespace Api.Services.Mailer
 {
@@ -39,6 +42,32 @@ namespace Api.Services.Mailer
 			catch (Exception ex)
 			{
 				this.Logger.LogError(ex,ex.Message);
+			}
+
+			return false;
+		}
+
+		public async Task<bool> SendWithAttachements(string subject, string body, string from, string to,Tuple<string,byte[]>[] files)
+		{
+			try
+			{
+				SendGridClient sendGridClient = new SendGridClient(this.ApiConfiguration.Settings.SendGridSettings.ApiKey);
+				SendGridMessage sendGridMessage = MailHelper.CreateSingleEmail(new EmailAddress(from), new EmailAddress(to), subject, body, "");
+
+				foreach(Tuple<string,byte[]> fileTuple in files)
+				{
+					byte[] bytes = fileTuple.Item2;
+					string file = Convert.ToBase64String(bytes);
+					sendGridMessage.AddAttachment($"{fileTuple.Item1}.pdf", file);
+				}
+
+				Response response = await sendGridClient.SendEmailAsync(sendGridMessage);
+
+				return response.IsSuccessStatusCode;
+			}
+			catch(Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
 			}
 
 			return false;
