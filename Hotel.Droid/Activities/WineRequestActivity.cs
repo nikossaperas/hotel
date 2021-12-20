@@ -260,6 +260,7 @@ namespace Hotel.Droid.Activities
 				(this.WinesRecycler.GetAdapter() as BarProductsAdapter)?.SetModel(new BarProducts() { ProductCategories = new List<BarProductCategory>() });
 
 			this.WinesRecycler.GetAdapter().NotifyDataSetChanged();
+			this.WinesRecycler.ScrollToPosition(default);
 
 			BarProducts barProducts = ServicesProvider.WineRequestBasket.GetMenuModel();
 			if (barProducts == null || this.SelectedCategoryIndex == null)
@@ -270,7 +271,8 @@ namespace Hotel.Droid.Activities
 			}
 
 			(this.WinesRecycler.GetAdapter() as BarProductsAdapter)?.SetModel(barProducts.Clone());
-			(this.WinesRecycler.GetAdapter() as BarProductsAdapter)?.SetSelectedCategoryIndex((int)this.SelectedCategoryIndex);
+			(this.WinesRecycler.GetAdapter() as BarProductsAdapter)?.SetSelectedCategoryIndex((int)this.SelectedCategoryIndex);			
+			
 			this.WinesRecycler.GetAdapter().NotifyDataSetChanged();
 		}
 
