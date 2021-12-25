@@ -337,7 +337,8 @@ namespace Hotel.iOS
                 (this.WinesCollectionView.DataSource as BarproductsViewDataSource)?.SetModel(new BarProducts() { ProductCategories = new List<BarProductCategory>() });
 
             this.WinesCollectionView.ReloadData();
-            this.WinesCollectionView.ScrollToItem(NSIndexPath.FromIndex(default),UICollectionViewScrollPosition.Left,false);
+            //TODO: fix this!
+            //this.WinesCollectionView.ScrollToItem(NSIndexPath.FromIndex(default),UICollectionViewScrollPosition.Left,false);
 
             BarProducts barProducts = ServicesProvider.WineRequestBasket.GetMenuModel();
             if (barProducts == null || this.SelectedCategoryIndex == null)
