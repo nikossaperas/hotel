@@ -4,7 +4,6 @@ using Framework.Models;
 using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
@@ -30,7 +29,7 @@ namespace Api.Controllers
 
 		[HttpGet]
 		[Route("smarthotel")]
-		public async Task<IActionResult> HomeSmartHotel()
+		public async Task<IActionResult> SmartHotelHome()
 		{
 			string demolink = string.Empty;
 
@@ -54,6 +53,34 @@ namespace Api.Controllers
 
 			ViewBag.demoLink = demolink;
 			return View("SmartHotelHome");
+		}
+
+		[HttpGet]
+		[Route("smarthoteldemo")]
+		public async Task<IActionResult> SmartHotelHomeDemo()
+		{
+			string demolink = string.Empty;
+
+			try
+			{
+				DateTime checkInDate = Utils.GetCurrentLocalDateTime();
+				DateTime checkOutDate = Utils.GetCurrentLocalDateTime().AddDays(6);
+
+				//Generate Reservation Code and Adding dash en every 6 chars								
+				string reservationCode = Regex.Replace(this.KeyGenerator.GetUniqueId(), ".{6}(?!$)", "$0-");
+				Reservation mockReservation = new Reservation { CheckInDate = checkInDate, CheckOutDate = checkOutDate, EMail = "test@gmail.com", RoomNumber = "23", ReservationCode = reservationCode };
+
+				await this.ReservationService.CreateReservations(new List<Reservation>() { mockReservation });
+
+				demolink = Utils.GetPlatformSelectorPath(mockReservation.ReservationCode);
+			}
+			catch (Exception)
+			{
+				return RedirectToAction("SmartHotelHome", "HomeController");
+			}
+
+			ViewBag.demoLink = demolink;
+			return View("SmartHotelHomeDemo");
 		}
 
 		[HttpGet]
