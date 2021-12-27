@@ -337,8 +337,7 @@ namespace Hotel.iOS
                 (this.WinesCollectionView.DataSource as BarproductsViewDataSource)?.SetModel(new BarProducts() { ProductCategories = new List<BarProductCategory>() });
 
             this.WinesCollectionView.ReloadData();
-            this.WinesCollectionView.ScrollToItem(NSIndexPath.FromIndex(default),UICollectionViewScrollPosition.Left,false);
-
+            
             BarProducts barProducts = ServicesProvider.WineRequestBasket.GetMenuModel();
             if (barProducts == null || this.SelectedCategoryIndex == null)
             {
@@ -354,6 +353,10 @@ namespace Hotel.iOS
 
             (this.WinesCollectionView.DataSource as BarproductsViewDataSource)?.SetModel(barProducts.Clone());
             (this.WinesCollectionView.DataSource as BarproductsViewDataSource)?.SetSelectedCategoryIndex((int)this.SelectedCategoryIndex);
+
+            if((this.WinesCollectionView.DataSource as BarproductsViewDataSource).GetCategoryProductsCount() > 0)
+             this.WinesCollectionView.ScrollToItem(NSIndexPath.FromRowSection(default, default), UICollectionViewScrollPosition.CenteredHorizontally, false);
+
             this.WinesCollectionView.ReloadData();
         }
 
@@ -709,6 +712,11 @@ namespace Hotel.iOS
             private void SetCategoryProducts()
             {
                 this.CategoryProducts = this.BarProducts.ProductCategories.FirstOrDefault(c => c.Index == this.SelectedCategoryIndex)?.Products?.ToArray() ?? Array.Empty<BarProduct>();
+            }
+
+            public int GetCategoryProductsCount()
+            {
+                return this.CategoryProducts?.Count() ?? default;
             }
 
             public override nint NumberOfSections(UICollectionView collectionView)
