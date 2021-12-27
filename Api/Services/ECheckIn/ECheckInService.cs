@@ -53,6 +53,7 @@ namespace Api.Services.ECheckIn
 			catch (Exception ex)
 			{
 				this.Logger.LogError(ex, ex.Message);
+				throw;
 			}
 		}
 
