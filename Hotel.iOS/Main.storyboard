@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="19455" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES" initialViewController="228">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="19529" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES" initialViewController="228">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19454"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19519"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="collection view cell content view" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -4321,10 +4321,10 @@
                                 </constraints>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="0.0" reuseIdentifier="MealRequestBasketItemsUITableViewCell" id="1fc-19-q7E" customClass="MealRequestBasketItemsUITableViewCell">
-                                        <rect key="frame" x="0.0" y="44.5" width="414" height="99"/>
+                                        <rect key="frame" x="0.0" y="44.5" width="414" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="1fc-19-q7E" id="CES-sX-Tfr">
-                                            <rect key="frame" x="0.0" y="0.0" width="414" height="99"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="414" height="44"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="sYi-Th-hIV" userLabel="Meal Request Basket Item Quantity Label">
@@ -4338,7 +4338,7 @@
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="q3o-ws-BqM" userLabel="Meal Request Basket Item Title">
-                                                    <rect key="frame" x="55" y="11" width="260" height="22"/>
+                                                    <rect key="frame" x="55" y="11" width="260" height="0.0"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="22" id="u3L-xB-rNr"/>
                                                     </constraints>
@@ -4357,11 +4357,11 @@
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                                 <stackView opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="im2-jN-G6I" userLabel="Notes Stack View">
-                                                    <rect key="frame" x="11" y="44" width="392" height="0.0"/>
+                                                    <rect key="frame" x="11" y="22" width="392" height="0.0"/>
                                                     <color key="backgroundColor" systemColor="systemGreenColor"/>
                                                 </stackView>
                                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="dgl-nd-kFH" userLabel="Meal Request Basket Item Remove Button">
-                                                    <rect key="frame" x="329" y="55" width="63" height="33"/>
+                                                    <rect key="frame" x="329" y="33" width="63" height="0.0"/>
                                                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                     <constraints>
                                                         <constraint firstAttribute="width" relation="greaterThanOrEqual" id="CzM-P6-Cql"/>
@@ -4398,14 +4398,14 @@
                                         </connections>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="MealRequestBasketItemHeaderUITableViewCell" id="lMM-ma-4qb" userLabel="MealRequestBasketItemsHeaderUITableViewCell" customClass="MealRequestBasketItemHeaderUITableViewCell">
-                                        <rect key="frame" x="0.0" y="143.5" width="414" height="44"/>
+                                        <rect key="frame" x="0.0" y="88.5" width="414" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="lMM-ma-4qb" id="vhb-PR-kgp">
                                             <rect key="frame" x="0.0" y="0.0" width="414" height="44"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="You will have your meal: " textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="BGk-BG-K9N" userLabel="Meal Request Title">
-                                                    <rect key="frame" x="11" y="11" width="368" height="22"/>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="You will have your meal: " textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="BGk-BG-K9N" userLabel="Meal Request Title">
+                                                    <rect key="frame" x="11" y="11" width="392" height="22"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="22" id="Zs3-bg-KwN"/>
                                                         <constraint firstAttribute="width" relation="greaterThanOrEqual" id="z7R-VE-Tr8"/>
@@ -4414,8 +4414,8 @@
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
-                                                <segmentedControl opaque="NO" contentMode="scaleToFill" ambiguous="YES" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="7x2-8c-0yH" userLabel="Meal Request Segmented Control">
-                                                    <rect key="frame" x="67.666666666666686" y="44" width="255" height="34"/>
+                                                <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="7x2-8c-0yH" userLabel="Meal Request Segmented Control">
+                                                    <rect key="frame" x="79.5" y="44" width="255" height="34"/>
                                                     <constraints>
                                                         <constraint firstAttribute="width" relation="greaterThanOrEqual" id="Cgl-8O-cAw"/>
                                                         <constraint firstAttribute="height" constant="33" id="N8h-mM-MVE"/>
@@ -4426,15 +4426,15 @@
                                                     </segments>
                                                     <color key="tintColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                 </segmentedControl>
-                                                <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="X74-TW-UW1" userLabel="Basket Item Top Horizontal View">
-                                                    <rect key="frame" x="0.0" y="88" width="390" height="1"/>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="X74-TW-UW1" userLabel="Basket Item Top Horizontal View">
+                                                    <rect key="frame" x="0.0" y="88" width="414" height="1"/>
                                                     <color key="backgroundColor" white="0.66666666666666663" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="1" id="Jgv-nq-iA6"/>
                                                     </constraints>
                                                 </view>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="Your Order" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cei-DY-bOg" userLabel="Order Title Label">
-                                                    <rect key="frame" x="11" y="100" width="368" height="22"/>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your Order" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cei-DY-bOg" userLabel="Order Title Label">
+                                                    <rect key="frame" x="11" y="100" width="392" height="22"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="22" id="NnM-K1-oh7"/>
                                                     </constraints>
@@ -4464,14 +4464,14 @@
                                         </connections>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="MealRequestBasketItemFooterUITableViewCell" id="gkm-7X-Zvu" userLabel="MealRequestBasketItemFooterUITableViewCell" customClass="MealRequestBasketItemFooterUITableViewCell">
-                                        <rect key="frame" x="0.0" y="187.5" width="414" height="44"/>
+                                        <rect key="frame" x="0.0" y="132.5" width="414" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="gkm-7X-Zvu" id="PCm-Br-hJi">
                                             <rect key="frame" x="0.0" y="0.0" width="414" height="44"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ZUc-Tz-lEB" userLabel="Total Label">
-                                                    <rect key="frame" x="11" y="11" width="368" height="22"/>
+                                                    <rect key="frame" x="11" y="11" width="392" height="22"/>
                                                     <constraints>
                                                         <constraint firstAttribute="width" constant="180" id="5xe-sq-4hg"/>
                                                         <constraint firstAttribute="height" constant="22" id="CDA-Ot-iHa"/>
@@ -4481,7 +4481,7 @@
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Hb9-Sa-Tkx">
-                                                    <rect key="frame" x="0.0" y="44" width="390" height="1"/>
+                                                    <rect key="frame" x="0.0" y="44" width="414" height="1"/>
                                                     <color key="backgroundColor" white="0.66666666666666696" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="1" id="d3R-Dm-36y"/>
@@ -6551,6 +6551,80 @@
             </objects>
             <point key="canvasLocation" x="2029" y="2582"/>
         </scene>
+        <!--Complaints View Controller-->
+        <scene sceneID="MD0-Ba-Lij">
+            <objects>
+                <viewController storyboardIdentifier="ComplaintsViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="rjx-9B-jxv" customClass="ComplaintsViewController" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="eoo-j1-ZTb"/>
+                        <viewControllerLayoutGuide type="bottom" id="n2q-rA-lg2"/>
+                    </layoutGuides>
+                    <view key="view" contentMode="scaleToFill" id="VL1-rp-oW6">
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Please let us know how we can improve our services." textAlignment="center" lineBreakMode="wordWrap" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="UeP-LY-ylo" userLabel="Title Label">
+                                <rect key="frame" x="22" y="55" width="370" height="44"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="44" id="g9g-nt-4su"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" bouncesZoom="NO" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="X4r-2A-fp4">
+                                <rect key="frame" x="22" y="110" width="370" height="684"/>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <string key="text">Lorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Nam liber te conscient to factor tum poen legum odioque civiuda.</string>
+                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                            </textView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="kQw-CD-KDU" userLabel="Submit Complaint Button">
+                                <rect key="frame" x="22" y="805" width="370" height="44"/>
+                                <color key="backgroundColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="44" id="dH6-lF-2uh"/>
+                                </constraints>
+                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                <state key="normal" title="SEND COMPLAINT">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </state>
+                            </button>
+                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" style="whiteLarge" translatesAutoresizingMaskIntoConstraints="NO" id="739-XF-RJb" userLabel="Submit Complaint Activity Indicator">
+                                <rect key="frame" x="188.5" y="808.5" width="37" height="37"/>
+                                <color key="color" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </activityIndicatorView>
+                        </subviews>
+                        <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="calibratedRGB"/>
+                        <constraints>
+                            <constraint firstItem="739-XF-RJb" firstAttribute="centerX" secondItem="kQw-CD-KDU" secondAttribute="centerX" id="24U-0S-HqT"/>
+                            <constraint firstItem="kQw-CD-KDU" firstAttribute="leading" secondItem="VL1-rp-oW6" secondAttribute="leading" constant="22" id="4oO-g7-geC"/>
+                            <constraint firstItem="739-XF-RJb" firstAttribute="centerY" secondItem="kQw-CD-KDU" secondAttribute="centerY" id="5or-Ka-DYU"/>
+                            <constraint firstItem="UeP-LY-ylo" firstAttribute="top" secondItem="eoo-j1-ZTb" secondAttribute="bottom" constant="11" id="F2L-yv-VPS"/>
+                            <constraint firstItem="UeP-LY-ylo" firstAttribute="centerX" secondItem="VL1-rp-oW6" secondAttribute="centerX" id="W74-3n-78I"/>
+                            <constraint firstItem="kQw-CD-KDU" firstAttribute="top" secondItem="X4r-2A-fp4" secondAttribute="bottom" constant="11" id="j4P-X3-j5P"/>
+                            <constraint firstItem="UeP-LY-ylo" firstAttribute="leading" secondItem="VL1-rp-oW6" secondAttribute="leading" constant="22" id="jrt-Ne-ph3"/>
+                            <constraint firstItem="kQw-CD-KDU" firstAttribute="centerX" secondItem="VL1-rp-oW6" secondAttribute="centerX" id="jsN-Xx-gXh"/>
+                            <constraint firstItem="UeP-LY-ylo" firstAttribute="trailing" secondItem="VL1-rp-oW6" secondAttribute="trailing" constant="-22" id="k0K-4K-Wwb"/>
+                            <constraint firstItem="X4r-2A-fp4" firstAttribute="height" secondItem="VL1-rp-oW6" secondAttribute="height" constant="-212" identifier="TextViewConstraint" id="kOs-YS-S0Q"/>
+                            <constraint firstItem="X4r-2A-fp4" firstAttribute="leading" secondItem="VL1-rp-oW6" secondAttribute="leading" constant="22" id="okL-Kw-rWI"/>
+                            <constraint firstItem="kQw-CD-KDU" firstAttribute="trailing" secondItem="VL1-rp-oW6" secondAttribute="trailing" constant="-22" id="pTc-II-6nL"/>
+                            <constraint firstItem="X4r-2A-fp4" firstAttribute="top" secondItem="UeP-LY-ylo" secondAttribute="bottom" constant="11" id="rd2-lb-4Co"/>
+                            <constraint firstItem="X4r-2A-fp4" firstAttribute="trailing" secondItem="VL1-rp-oW6" secondAttribute="trailing" constant="-22" id="wJL-E8-E9v"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="ComplaintsTextView" destination="X4r-2A-fp4" id="aAw-qB-Tmb"/>
+                        <outlet property="SubmitComplaintActivityIndicator" destination="739-XF-RJb" id="nbZ-h9-DzP"/>
+                        <outlet property="SubmitComplaintButton" destination="kQw-CD-KDU" id="wxD-0b-nkC"/>
+                        <outlet property="TextViewConstraint" destination="kOs-YS-S0Q" id="rac-Fc-pmw"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="7nx-La-3wD" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-1284" y="4588"/>
+        </scene>
         <!--Wine Request Basket View Controller-->
         <scene sceneID="fme-Lu-wsU">
             <objects>
@@ -6680,7 +6754,7 @@
                                 <color key="color" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             </activityIndicatorView>
                         </subviews>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="calibratedRGB"/>
                         <constraints>
                             <constraint firstItem="s2D-Ca-05m" firstAttribute="centerX" secondItem="cdr-Kw-SPT" secondAttribute="centerX" id="2Sn-q7-Mm3"/>
                             <constraint firstItem="TVS-1B-5qi" firstAttribute="bottom" secondItem="s2D-Ca-05m" secondAttribute="top" constant="-11" id="4gs-n0-K0W"/>
