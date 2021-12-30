@@ -1312,6 +1312,8 @@
     <ImageAsset Include="Assets.xcassets\Identity.imageset\Identity%403x.jpg">
       <Visible>false</Visible>
     </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Meh.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\Meh.imageset\Meh.pdf" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -1471,6 +1473,7 @@
     <Folder Include="Assets.xcassets\WineImageLoading.imageset\" />
     <Folder Include="CustomViews\SignaturePad\" />
     <Folder Include="Assets.xcassets\Identity.imageset\" />
+    <Folder Include="Assets.xcassets\Meh.imageset\" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup />

@@ -3,6 +3,7 @@ using Hotel.iOS.Helpers;
 using UIKit;
 using Foundation;
 using CoreGraphics;
+using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.iOS
 {
@@ -24,7 +25,9 @@ namespace Hotel.iOS
         public override void ViewWillAppear(bool animated)
         {
             base.ViewWillAppear(animated);
-             
+
+            this.Title = "Complaints";
+
             this.NavigationController.NavigationBar.Hidden = false;
             if (this.NavigationController.NavigationBar.TopItem != null)
             {
@@ -48,7 +51,7 @@ namespace Hotel.iOS
             if (this.IsMovingFromParentViewController)
                 this.View.DisposeEx();
 
-            base.ViewWillDisappear(animated);
+            base.ViewWillDisappear(animated);            
         }
 
         private void Initialize()
@@ -73,11 +76,11 @@ namespace Hotel.iOS
              
                  int controllsAndMargins = 44 + 11 + 11 + 44 + 11 + 11;
 
-                 this.TextViewConstraint.Constant = - (navigationBarHeight + statusBarHeight + 132 + keyboardheight);
+                 this.TextViewConstraint.Constant = - (navigationBarHeight + statusBarHeight + controllsAndMargins + keyboardheight);
             }
             catch(Exception ex)
             {
-
+                Crashes.TrackError(ex);
             }            
         }
 
