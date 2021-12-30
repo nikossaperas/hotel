@@ -118,7 +118,7 @@
 					android:id="@+id/contact_imageView_complaints"
 					android:layout_width="24dp"
 					android:layout_height="24dp"			    
-					app:srcCompat="@drawable/email"				
+					app:srcCompat="@drawable/meh"				
 					app:layout_constraintStart_toStartOf="parent"
 					app:layout_constraintEnd_toStartOf="@+id/contact_complaints_guideline"
 					app:layout_constraintTop_toTopOf="parent"
