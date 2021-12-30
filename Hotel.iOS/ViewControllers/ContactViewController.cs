@@ -101,12 +101,25 @@ namespace Hotel.iOS
 
             try
             {
+                //TODO: Use the phone from settings
                 UIApplication.SharedApplication.OpenUrl(Foundation.NSUrl.FromString("telprompt://6942487224"));
             }
             finally
             {
                 PhoneUIButtonClickRegulator.Reset(nameof(PhoneUIButton_TouchUpInside));
             }            
+        }
+
+        private void ComplaintsButton_TouchUpInside(object sender, EventArgs e)
+        {
+            //Goto ComplaintsViewController   
+            var currentNavigationController = UIHelpers.GetCurrentNavigationController();
+            if (currentNavigationController.Title == iOSEnums.NavigationControllers.AccountUINavigationController.ToString())
+            {
+                var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.ComplaintsViewController.ToString());
+
+                (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
+            }
         }
 
         protected override void Dispose(bool disposing)

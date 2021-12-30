@@ -139,27 +139,11 @@ namespace Hotel.iOS
 
         private void ECheckInButton_TouchUpInside(object sender, EventArgs e)
         {
-            //TODO: Revert this
-            ComplaintsButton_TouchUpInside(sender,e);
-            return;
-
             //Goto ECheckInTermsViewController            
             var currentNavigationController = UIHelpers.GetCurrentNavigationController();
             if (currentNavigationController.Title == iOSEnums.NavigationControllers.AccountUINavigationController.ToString())
             {
                 var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.ECheckInTermsViewController.ToString());
-
-                (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
-            }
-        }
-
-        private void ComplaintsButton_TouchUpInside(object sender, EventArgs e)
-        {
-            //Goto ComplaintsViewController   
-            var currentNavigationController = UIHelpers.GetCurrentNavigationController();
-            if (currentNavigationController.Title == iOSEnums.NavigationControllers.AccountUINavigationController.ToString())
-            {
-                var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.ComplaintsViewController.ToString());
 
                 (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
             }
