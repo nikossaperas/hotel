@@ -41,7 +41,7 @@ namespace Hotel.Droid.Fragments
 		private FloatingActionButton logOutButton;
 		private ScrollView verifyReservationScrollView;
 		private Button eCheckInButton;
-		private Button complaintsButton;
+		
 
 		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
 		{
@@ -61,12 +61,11 @@ namespace Hotel.Droid.Fragments
 			this.verifyReservationScrollView = this.View.FindViewById<ScrollView>(Resource.Id.scrollview_fragment_verify_reservation);
 			this.administrationButton = this.View.FindViewById<Button>(Resource.Id.btn_partner_administration);
 			this.eCheckInButton = this.View.FindViewById<Button>(Resource.Id.btn_echeckin_submit);
-			this.complaintsButton = this.View.FindViewById<Button>(Resource.Id.btn_complaints);
-
+			
 			if (this.reservationCodeEditText == null || this.submitProgress == null || this.submitButton == null ||
 				this.qrCodeButton == null || this.explanatoryTextView == null || this.verifyReservationCardView == null ||
 				this.logOutButton == null || this.verifyReservationScrollView == null || this.administrationButton == null ||
-				this.eCheckInButton == null || this.complaintsButton == null)
+				this.eCheckInButton == null)
 				return;
 
 			this.VerifyResevationClickRegulator = new ClickRegulator();
@@ -90,12 +89,6 @@ namespace Hotel.Droid.Fragments
 
 			Intent echeckInTermsActivityIntent = new Intent(Android.App.Application.Context, typeof(ECheckInTermsActivity));
 			this.Activity.StartActivity(echeckInTermsActivityIntent);
-		}
-
-		private void ComplaintsButton_Click(object sender, EventArgs e)
-		{
-			Intent complaintsActivityIntent = new Intent(Android.App.Application.Context, typeof(ComplaintsActivity));
-			this.Activity.StartActivity(complaintsActivityIntent);
 		}
 
 		private void AdministrationButton_Click(object sender, EventArgs e)
@@ -240,8 +233,7 @@ namespace Hotel.Droid.Fragments
 						verifyReservationCardView.Visibility = ViewStates.Gone;
 						partnerCardView.Visibility = ViewStates.Visible;
 						explanatoryTextView.Text = this.Activity.GetString(Resource.String.verify_partners_explenatorytext);
-						eCheckInButton.Visibility = ViewStates.Gone;
-						complaintsButton.Visibility = ViewStates.Gone;
+						eCheckInButton.Visibility = ViewStates.Gone;						 
 					});
 				}
 				else
@@ -264,8 +256,6 @@ namespace Hotel.Droid.Fragments
 							verifyReservationCardView.Visibility = ViewStates.Gone;
 							partnerCardView.Visibility = ViewStates.Gone;
 							eCheckInButton.Visibility = ViewStates.Visible;
-							complaintsButton.Visibility = ViewStates.Visible;
-							HideKeyboard();
 						});
 					}
 					else
@@ -279,8 +269,7 @@ namespace Hotel.Droid.Fragments
 							explanatoryTextView.Text = this.Activity.GetString(Resource.String.verify_reservation_explenatorytext);
 							verifyReservationCardView.Visibility = ViewStates.Visible;
 							partnerCardView.Visibility = ViewStates.Gone;
-							eCheckInButton.Visibility = ViewStates.Gone;
-							complaintsButton.Visibility = ViewStates.Gone;							
+							eCheckInButton.Visibility = ViewStates.Gone;													
 						});
 					}
 				}
@@ -328,17 +317,6 @@ namespace Hotel.Droid.Fragments
 			base.OnResume();
 		}
 
-		private void HideKeyboard()
-		{
-			//Hide the keyboard		
-			var windowtoken = (this.Activity as AbstractActivity)?.ParentView?.WindowToken;
-			if (windowtoken == null)
-				return;
-
-			InputMethodManager imm = (InputMethodManager)(this.Activity).GetSystemService(Context.InputMethodService);
-			imm?.HideSoftInputFromWindow(windowtoken, HideSoftInputFlags.None);
-		}
-
 		private bool IsFormValid()
 		{
 			return !string.IsNullOrEmpty(reservationCodeEditText.Text);
@@ -351,14 +329,12 @@ namespace Hotel.Droid.Fragments
 			qrCodeButton.Click -= QrCodeButton_Click;
 			administrationButton.Click -= AdministrationButton_Click;
 			eCheckInButton.Click -= ECheckInButton_Click;
-			complaintsButton.Click -= ComplaintsButton_Click;
-
+			
 			submitButton.Click += SubmitButton_Click;
 			logOutButton.Click += LogOutButton_Click;
 			qrCodeButton.Click += QrCodeButton_Click;
 			administrationButton.Click += AdministrationButton_Click;
-			eCheckInButton.Click += ECheckInButton_Click;
-			complaintsButton.Click += ComplaintsButton_Click;
+			eCheckInButton.Click += ECheckInButton_Click;			
 		}
 
 		public void DisposeSubscriptions()
@@ -368,8 +344,7 @@ namespace Hotel.Droid.Fragments
 			qrCodeButton.Click -= QrCodeButton_Click;
 			administrationButton.Click -= AdministrationButton_Click;
 			eCheckInButton.Click -= ECheckInButton_Click;
-			complaintsButton.Click -= ComplaintsButton_Click;
-
+			
 			verifyReservationTask?.Cancel(true);
 			verifyReservationTask = null;
 

@@ -19,13 +19,12 @@
 
 			<androidx.constraintlayout.widget.ConstraintLayout 
 				android:id="@+id/contact_phone_constraint"
-				android:layout_width="wrap_content"
+				android:layout_width="0dp"
 				android:layout_height="wrap_content"
-				android:layout_margin="25dp"
 				android:padding="25dp"
 				android:background="@drawable/rounded_rectangle"
-				app:layout_constraintStart_toStartOf="parent"
-				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintStart_toStartOf="@+id/contact_complaints_constraint"
+				app:layout_constraintEnd_toEndOf="@+id/contact_complaints_constraint"
 				app:layout_constraintTop_toTopOf="parent"
                 android:foreground="@drawable/custom_ripple"
 				app:layout_constraintBottom_toTopOf="@+id/contact_mail_constraint">
@@ -62,13 +61,13 @@
 
 			<androidx.constraintlayout.widget.ConstraintLayout 
 				android:id="@+id/contact_mail_constraint"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:layout_margin="25dp"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"	
+				android:layout_marginTop="25dp"
 				android:padding="25dp"
 				android:background="@drawable/rounded_rectangle"
-				app:layout_constraintStart_toStartOf="parent"
-				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintStart_toStartOf="@+id/contact_complaints_constraint"
+				app:layout_constraintEnd_toEndOf="@+id/contact_complaints_constraint"
                 android:foreground="@drawable/custom_ripple"
 				app:layout_constraintTop_toBottomOf="@+id/contact_phone_constraint">
 
@@ -102,6 +101,49 @@
 
 			</androidx.constraintlayout.widget.ConstraintLayout >
 		
+			<androidx.constraintlayout.widget.ConstraintLayout 
+				android:id="@+id/contact_complaints_constraint"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_margin="25dp"
+				android:visibility="invisible"
+				android:padding="25dp"
+				android:background="@drawable/rounded_rectangle"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintEnd_toEndOf="parent"
+                android:foreground="@drawable/custom_ripple"
+				app:layout_constraintTop_toBottomOf="@id/contact_mail_constraint">
+
+				<androidx.appcompat.widget.AppCompatImageView
+					android:id="@+id/contact_imageView_complaints"
+					android:layout_width="24dp"
+					android:layout_height="24dp"			    
+					app:srcCompat="@drawable/email"				
+					app:layout_constraintStart_toStartOf="parent"
+					app:layout_constraintEnd_toStartOf="@+id/contact_complaints_guideline"
+					app:layout_constraintTop_toTopOf="parent"
+					app:layout_constraintBottom_toBottomOf="parent"/>
+
+				<androidx.constraintlayout.widget.Guideline
+							android:id="@+id/contact_complaints_guideline"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:orientation="vertical"
+							app:layout_constraintGuide_percent="0.3" />
+
+				<TextView
+						android:id="@+id/contact_complaints_textview"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"			
+						android:text="Complaints"			
+						android:layout_margin="5dp"
+						app:layout_constraintStart_toStartOf="@+id/contact_complaints_guideline"
+						app:layout_constraintEnd_toEndOf="parent"
+						app:layout_constraintTop_toTopOf="@+id/contact_imageView_complaints"
+						app:layout_constraintBottom_toBottomOf="@+id/contact_imageView_complaints"/>
+
+			</androidx.constraintlayout.widget.ConstraintLayout >
+
 		</androidx.constraintlayout.widget.ConstraintLayout>
 
 	</androidx.constraintlayout.widget.ConstraintLayout>
