@@ -1,9 +1,12 @@
 ﻿using System;
+using System.Threading.Tasks;
 using Framework.Common;
 using Framework.Helpers;
 using Hotel.iOS.Helpers;
+using Hotel.iOS.Services;
 using Microsoft.AppCenter.Analytics;
 using UIKit;
+using Xamarin.Essentials;
 
 namespace Hotel.iOS
 {
@@ -67,7 +70,35 @@ namespace Hotel.iOS
 
         private void InitFlow()
         {
-             
+            _ = Task.Run(async () =>
+            {
+
+                bool validReservation = await ServicesProvider.Account.ValidReservation();
+                bool isCurrentDateBeforeCheckOutDate = await ServicesProvider.Account.IsCurrentDateBeforeCheckOutDate();
+
+                if (validReservation && isCurrentDateBeforeCheckOutDate)
+                {
+                    MainThread.BeginInvokeOnMainThread(() =>
+                    {
+                        if (!UIHelpers.IsViewControllerVisible(this))
+                            return;
+
+                        this.ComplaintsUIView.Hidden = false;
+
+                    });
+                }
+                else
+                {
+                    MainThread.BeginInvokeOnMainThread(() =>
+                    {
+                        if (!UIHelpers.IsViewControllerVisible(this))
+                            return;
+
+                        this.ComplaintsUIView.Hidden = true;
+
+                    });
+                }
+            });
         }
 
         public override void DisposeSubscriptions()
