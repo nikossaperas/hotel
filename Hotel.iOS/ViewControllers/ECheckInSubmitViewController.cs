@@ -73,6 +73,7 @@ namespace Hotel.iOS
 
             Task.Run(() =>
             {
+
                 UIImage signatureImage;
                 using (var data = NSData.FromArray(signatureByteArray))
                 {
@@ -156,7 +157,7 @@ namespace Hotel.iOS
                             {
                                 this.ECheckInDialog?.DismissViewController(false, null);
                                 this.ECheckInDialog = CustomAlertViewController.Create();
-                                this.ECheckInDialog.Show("Your documents have beed submited!", "OK", null, null, new MessageDialogListener(this, operationFailed: false));
+                                this.ECheckInDialog.Show("Your documents have beed submited!", "OK", null, "requested_service_accepted", new MessageDialogListener(this, operationFailed: false));                                 
                             }
                             else
                             {
