@@ -1312,8 +1312,12 @@
     <ImageAsset Include="Assets.xcassets\Identity.imageset\Identity%403x.jpg">
       <Visible>false</Visible>
     </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Meh.imageset\Contents.json" />
-    <ImageAsset Include="Assets.xcassets\Meh.imageset\Meh.pdf" />
+    <ImageAsset Include="Assets.xcassets\Meh.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Meh.imageset\Meh.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
