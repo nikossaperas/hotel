@@ -213,7 +213,7 @@ namespace Hotel.iOS.Helpers
             return topViewController.ParentViewController as UINavigationController;
         }
 
-        public static float GetSnackBarBottomMargin()
+        public static float GetTabBarHeight()
         {
             float tabBarHeight;
             var tabBar = (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.TabBarController?.TabBar;
@@ -223,6 +223,12 @@ namespace Hotel.iOS.Helpers
             else
                 tabBarHeight = 49;
 
+            return tabBarHeight;
+        }
+
+        public static float GetSnackBarBottomMargin()
+        {
+            float tabBarHeight = GetTabBarHeight();
             var safeArea = UIApplication.SharedApplication.KeyWindow.SafeAreaInsets.Bottom;
             return (float)(tabBarHeight - safeArea + 11);
         }

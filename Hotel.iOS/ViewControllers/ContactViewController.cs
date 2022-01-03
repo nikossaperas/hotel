@@ -1,9 +1,12 @@
 ﻿using System;
+using System.Threading.Tasks;
 using Framework.Common;
 using Framework.Helpers;
 using Hotel.iOS.Helpers;
+using Hotel.iOS.Services;
 using Microsoft.AppCenter.Analytics;
 using UIKit;
+using Xamarin.Essentials;
 
 namespace Hotel.iOS
 {
@@ -11,6 +14,7 @@ namespace Hotel.iOS
     {
         private ClickRegulator PhoneUIButtonClickRegulator;
         private ClickRegulator MailUIButtonClickRegulator;
+        private ClickRegulator ComplaintsClickRegulator;
 
         public ContactViewController(IntPtr handle) : base(handle)
         {
@@ -25,12 +29,13 @@ namespace Hotel.iOS
 
         private void Initialize()
         {
-            this.Title = "Contact";
+            
         }
 
         public override void Activated()
         {
             BindSubscriptions();
+            InitFlow();
             base.Activated();
         }
 
@@ -43,6 +48,7 @@ namespace Hotel.iOS
         public override void ViewWillAppear(bool animated)
         {
             base.ViewWillAppear(animated);
+
             this.NavigationController.NavigationBar.Hidden = false;
             if (this.NavigationController.NavigationBar.TopItem != null)
             {
@@ -50,22 +56,60 @@ namespace Hotel.iOS
             }
 
             BindSubscriptions();
+            InitFlow();
         }
 
         public override void ViewWillDisappear(bool animated)
         {
             base.ViewWillDisappear(animated);
             DisposeSubscriptions();
-            this.View.DisposeEx();
+
+            if (this.IsMovingFromParentViewController)
+                this.View.DisposeEx();
+        }
+
+        private void InitFlow()
+        {
+            _ = Task.Run(async () =>
+            {
+
+                bool validReservation = await ServicesProvider.Account.ValidReservation();
+                bool isCurrentDateBeforeCheckOutDate = await ServicesProvider.Account.IsCurrentDateBeforeCheckOutDate();
+
+                if (validReservation && isCurrentDateBeforeCheckOutDate)
+                {
+                    MainThread.BeginInvokeOnMainThread(() =>
+                    {
+                        if (!UIHelpers.IsViewControllerVisible(this))
+                            return;
+
+                        this.ComplaintsUIView.Hidden = false;
+
+                    });
+                }
+                else
+                {
+                    MainThread.BeginInvokeOnMainThread(() =>
+                    {
+                        if (!UIHelpers.IsViewControllerVisible(this))
+                            return;
+
+                        this.ComplaintsUIView.Hidden = true;
+
+                    });
+                }
+            });
         }
 
         public override void DisposeSubscriptions()
         {
             this.PhoneUIButtonClickRegulator?.Dispose();
             this.MailUIButtonClickRegulator?.Dispose();
+            this.ComplaintsClickRegulator?.Dispose();
 
             this.PhoneUIButton.TouchUpInside -= PhoneUIButton_TouchUpInside;
             this.MailUIButton.TouchUpInside -= MailUIButton_TouchUpInside;
+            this.ComplaintsUIButton.TouchUpInside -= ComplaintsButton_TouchUpInside;
 
             base.DisposeSubscriptions();
         }
@@ -74,9 +118,11 @@ namespace Hotel.iOS
         {
             this.PhoneUIButtonClickRegulator = new ClickRegulator();
             this.MailUIButtonClickRegulator = new ClickRegulator();
+            this.ComplaintsClickRegulator = new ClickRegulator();
 
             this.PhoneUIButton.TouchUpInside += PhoneUIButton_TouchUpInside;
             this.MailUIButton.TouchUpInside += MailUIButton_TouchUpInside;
+            this.ComplaintsUIButton.TouchUpInside += ComplaintsButton_TouchUpInside;
 
             base.BindSubscriptions();
         }
@@ -101,11 +147,30 @@ namespace Hotel.iOS
 
             try
             {
+                //TODO: Use the phone from settings
                 UIApplication.SharedApplication.OpenUrl(Foundation.NSUrl.FromString("telprompt://6942487224"));
             }
             finally
             {
                 PhoneUIButtonClickRegulator.Reset(nameof(PhoneUIButton_TouchUpInside));
+            }            
+        }
+
+        private void ComplaintsButton_TouchUpInside(object sender, EventArgs e)
+        {
+            if (ComplaintsClickRegulator.GetAndSet(nameof(ComplaintsButton_TouchUpInside))) return;
+
+            try
+            {
+                //Goto ComplaintsViewController   
+                var currentNavigationController = UIHelpers.GetCurrentNavigationController();               
+                var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.ComplaintsViewController.ToString());
+
+                (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);                
+            }
+            finally
+            {
+                ComplaintsClickRegulator.Reset(nameof(ComplaintsButton_TouchUpInside));
             }            
         }
 

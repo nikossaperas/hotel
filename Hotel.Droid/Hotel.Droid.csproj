@@ -88,6 +88,7 @@
     <Compile Include="Activities\BreakfastRequestBasketActivity.cs" />
     <Compile Include="Activities\BreakfastRequestCategoryItemsActivity.cs" />
     <Compile Include="Activities\BreakfastRequestsMonitorActivity.cs" />
+    <Compile Include="Activities\ComplaintsActivity.cs" />
     <Compile Include="Activities\ECheckInSignActivity.cs" />
     <Compile Include="Activities\ECheckInIdentificationDocumentActivity.cs" />
     <Compile Include="Activities\ECheckInSubmitActivity.cs" />
@@ -1607,6 +1608,14 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\layout\activity_echeckin_submit.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\activity_complaints.xml">
+      <SubType>Designer</SubType>
+    </AndroidResource>
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\drawable\meh.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.

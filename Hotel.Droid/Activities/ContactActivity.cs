@@ -8,6 +8,10 @@ using Android.Widget;
 using AndroidX.ConstraintLayout.Widget;
 using Hotel.Droid.Helpers;
 using Framework.Common;
+using Android.Views.InputMethods;
+using System.Threading.Tasks;
+using Hotel.Droid.Services;
+using Xamarin.Essentials;
 
 namespace Hotel.Droid.Activities
 {
@@ -16,6 +20,7 @@ namespace Hotel.Droid.Activities
 	{
 		private ConstraintLayout phoneConstraint;
 		private ConstraintLayout mailConstraint;
+		private ConstraintLayout complaintsConstraint;
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
 			base.OnCreate(savedInstanceState);
@@ -44,17 +49,66 @@ namespace Hotel.Droid.Activities
 		{
 			this.phoneConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.contact_phone_constraint);
 			this.mailConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.contact_mail_constraint);
+			this.complaintsConstraint = this.FindViewById<ConstraintLayout>(Resource.Id.contact_complaints_constraint);
 
-			if (phoneConstraint == null || mailConstraint == null)
+			if (phoneConstraint == null || mailConstraint == null || this.complaintsConstraint == null)
 				return;
 
 			BindSubscriptions();
+			InitFlow();
+		}
+
+		private void InitFlow()
+		{
+			HideKeyboard();
+
+			_ = Task.Run(async () =>
+			{
+
+				bool validReservation = await ServicesProvider.Account.ValidReservation();
+				bool isCurrentDateBeforeCheckOutDate = await ServicesProvider.Account.IsCurrentDateBeforeCheckOutDate();
+
+				if (validReservation && isCurrentDateBeforeCheckOutDate)
+				{
+					MainThread.BeginInvokeOnMainThread(() =>
+					{
+						if (!UIHelper.IsActivityVisible(this))
+							return;
+
+						this.complaintsConstraint.Visibility = ViewStates.Visible;
+
+					});
+				}
+				else
+				{
+					MainThread.BeginInvokeOnMainThread(() =>
+					{
+						if (!UIHelper.IsActivityVisible(this))
+							return;
+
+						this.complaintsConstraint.Visibility = ViewStates.Invisible;
+
+					});
+				}
+			});
+		}
+
+		private void HideKeyboard()
+		{
+			//Hide the keyboard		
+			var windowtoken = this.ParentView?.WindowToken;
+			if (windowtoken == null)
+				return;
+
+			InputMethodManager imm = (InputMethodManager)(this).GetSystemService(Context.InputMethodService);
+			imm?.HideSoftInputFromWindow(windowtoken, HideSoftInputFlags.None);
 		}
 
 		private void BindSubscriptions()
 		{
 			phoneConstraint.Click += PhoneConstraint_Click;
 			mailConstraint.Click += MailConstraint_Click;
+			complaintsConstraint.Click += ComplaintsButton_Click;
 		}
 
 		private void MailConstraint_Click(object sender, EventArgs e)
@@ -71,6 +125,12 @@ namespace Hotel.Droid.Activities
 			StartActivity(i);
 		}
 
+		private void ComplaintsButton_Click(object sender, EventArgs e)
+		{
+			Intent complaintsActivityIntent = new Intent(Application.Context, typeof(ComplaintsActivity));
+			this.StartActivity(complaintsActivityIntent);
+		}
+
 		protected override void OnResume()
 		{
 			Init();
@@ -81,12 +141,13 @@ namespace Hotel.Droid.Activities
 		{
 			phoneConstraint.Click -= PhoneConstraint_Click;
 			mailConstraint.Click -= MailConstraint_Click;
+			complaintsConstraint.Click -= ComplaintsButton_Click;
 		}
 
 		protected override void OnStop()
 		{
 			DisposeSubscriptions();
 			base.OnStop();
-		}	
+		}
 	}
 }
