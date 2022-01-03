@@ -66,6 +66,7 @@
     <None Remove="ViewsAssets\Scripts\platformselector.js" />
     <None Remove="ViewsAssets\Scripts\reservations.js" />
     <None Remove="ViewsAssets\Scripts\servicesmonitor.js" />
+    <None Remove="ViewsAssets\Scripts\smarthotelhomedemo.js" />
     <None Remove="ViewsAssets\Styles\font-awesome.min.css" />
     <None Remove="ViewsAssets\Styles\jquery-ui.css" />
     <None Remove="ViewsAssets\Styles\login.css" />
