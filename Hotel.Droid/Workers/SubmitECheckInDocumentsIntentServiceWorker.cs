@@ -8,9 +8,7 @@ using Hotel.Droid.Helpers;
 using Newtonsoft.Json;
 using System.Net.Http;
 using Hotel.Droid.Services;
-using System.Threading.Tasks;
 using Microsoft.AppCenter.Crashes;
-using Hotel.Droid.Activities;
 
 namespace Hotel.Droid.Workers
 {
@@ -20,7 +18,6 @@ namespace Hotel.Droid.Workers
 		{
 
 		}
-
 
 		public override Result DoWork()
 		{
@@ -34,6 +31,14 @@ namespace Hotel.Droid.Workers
 				string firebaseUserToken = fileCache.Get("FirebaseUserToken");
 				string reservationCode = fileCache.Get("ReservationCode");
 				string appCenterInstallId = fileCache.Get("InstallationId");
+
+				//Clear the Cache
+				fileCache.Clear("ECheckInSignature");
+				fileCache.Clear("ECheckInIdentificationDocument");
+				fileCache.Clear("ServerAPIToken");
+				fileCache.Clear("FirebaseUserToken");
+				fileCache.Clear("ReservationCode");
+				fileCache.Clear("InstallationId");
 
 				using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler()))
 				{
@@ -52,11 +57,7 @@ namespace Hotel.Droid.Workers
 			{
 				Crashes.TrackError(ex);
 				success = false;
-			}
-			finally
-			{
-
-			}
+			}			
 
 			return success ? Result.InvokeSuccess() : Result.InvokeFailure();
 		}

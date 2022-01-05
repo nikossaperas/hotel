@@ -34,7 +34,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toTopOf="@+id/activity_echeckIn_submit_signature_vertical_guideline"/>
 
-         <androidx.constraintlayout.widget.Guideline
+        <androidx.constraintlayout.widget.Guideline
             android:id="@+id/activity_echeckIn_submit_signature_vertical_guideline"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -46,7 +46,7 @@
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:scaleType="fitCenter"
-            android:adjustViewBounds="true"            
+            android:adjustViewBounds="true"
             app:layout_constraintDimensionRatio="h 3,2"
             app:layout_constraintTop_toTopOf="@+id/activity_echeckIn_submit_signature_vertical_guideline"
             app:layout_constraintEnd_toEndOf="@+id/activity_echeckin_submit_termsofservice_textview"
@@ -88,5 +88,20 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="parent">
     </Button>
+
+    <ProgressBar
+        android:id="@+id/activity_echeckIn_submit_submit_progress"
+        style="?android:attr/progressBarStyleSmall"
+        android:theme="@style/AppTheme.WhiteAccent"
+        android:layout_width="45dp"
+        android:layout_height="45dp"
+        android:padding="5dp"
+        android:visibility="gone"
+        android:elevation="10dp"
+        app:elevation="10dp"
+        app:layout_constraintStart_toStartOf="@+id/activity_echeckIn_submit_send_button"
+        app:layout_constraintEnd_toEndOf="@+id/activity_echeckIn_submit_send_button"
+        app:layout_constraintTop_toTopOf="@+id/activity_echeckIn_submit_send_button"
+        app:layout_constraintBottom_toBottomOf="@+id/activity_echeckIn_submit_send_button"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

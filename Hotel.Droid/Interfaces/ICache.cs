@@ -9,5 +9,6 @@ namespace Hotel.Droid.Interfaces
 		public void Set(string key, string value, TimeSpan expireIn);
 		public void Clear(string key);
 		public IEnumerable<string> GetAllKeys();
+		void SetInFileCache(string key, string value, TimeSpan expireIn);
 	}
 }

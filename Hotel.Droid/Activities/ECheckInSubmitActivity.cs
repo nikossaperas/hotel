@@ -33,6 +33,8 @@ namespace Hotel.Droid.Activities
 		private Snackbar MessageSnackBar { get; set; }
 		private CustomAlertDialog ECheckInSubmitDialog;
 		private ClickRegulator SubmitButtonRegulator;
+		private ProgressBar SubmitProgressBar;
+
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -72,15 +74,12 @@ namespace Hotel.Droid.Activities
 			this.TermsOfServiceTextView = this.FindViewById<TextView>(Resource.Id.activity_echeckin_submit_termsofservice_textview);
 			this.IdentificationDocumentImageView = this.FindViewById<AppCompatImageView>(Resource.Id.activity_echeckIn_identification_document_photo);
 			this.SignatureImageView = this.FindViewById<AppCompatImageView>(Resource.Id.activity_echeckin_submit_signature_image_view);
+			this.SubmitProgressBar = this.FindViewById<ProgressBar>(Resource.Id.activity_echeckIn_submit_submit_progress);
 
 			if (this.ParentView == null || this.SubmitButton == null ||
 				this.TermsOfServiceTextView == null || this.IdentificationDocumentImageView == null ||
-				this.SignatureImageView == null)
+				this.SignatureImageView == null || this.SubmitProgressBar == null)
 				return;
-
-			string echeckInDocumentsUploading = this.Intent?.GetStringExtra("EcheckInDocumentsUploading");
-			if (!string.IsNullOrEmpty(echeckInDocumentsUploading) && echeckInDocumentsUploading == Boolean.TrueString)
-				this.SubmitButton.Enabled = false;
 
 			BindSubscriptions();
 			InitFlow();
@@ -127,9 +126,10 @@ namespace Hotel.Droid.Activities
 				if (this.SubmitButtonRegulator.GetAndSet(nameof(SubmitButton_Click)))
 					return;
 
-				this.SubmitButton.Enabled = false;
-
-				ServicesProvider.ECheckInService.CompleteECheckInUplaod();
+				//Show the loader
+				this.SubmitProgressBar.Visibility = ViewStates.Visible;
+				
+				//TODO:Do this in a new Task
 
 				StartUploadingProcess(await SecureStorage.GetAsync("ServerAPIToken"),
 											await ServicesProvider.FirebaseClient.GetIdToken(),
@@ -137,6 +137,14 @@ namespace Hotel.Droid.Activities
 											ServicesProvider.StaticDataHolder.GetStaticObject("ECheckInSignature") as byte[],
 											ServicesProvider.StaticDataHolder.GetStaticObject("ECheckInIdentificationDocument") as byte[],
 											HotelApplication.Instance.InstallationId);
+
+				ServicesProvider.ECheckInService.CompleteECheckInUplaod();
+
+				//ServicesProvider.StaticDataHolder.RemoveStaticObject("ECheckInSignature");
+				//ServicesProvider.StaticDataHolder.RemoveStaticObject("ECheckInIdentificationDocument");
+
+				//Hide the loader
+				this.SubmitProgressBar.Visibility = ViewStates.Gone;
 
 				this.MessageSnackBar = UIHelper.GetSnackBar(this.ParentView, "Your documents are uploading.You will be notified when completed.", Snackbar.LengthIndefinite);
 				this.MessageSnackBar.SetAction(GetString(Resource.String.OK), new ECheckInSubmitDialogListener(this));
@@ -171,20 +179,9 @@ namespace Hotel.Droid.Activities
 			catch (Exception ex)
 			{
 				Crashes.TrackError(ex);
-			}
-
-			//Intent uploadECheckInDocumentsIntent = new Intent(this, typeof(SubmitECheckInDocumentsIntentService));
-			//StartService(uploadECheckInDocumentsIntent);
+			}			 
 		}
-
-		protected override void OnSaveInstanceState(Bundle outState)
-		{
-			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
-			existingExtras.PutString("EcheckInDocumentsUploading", this.SubmitButton.Enabled ? Boolean.FalseString : Boolean.TrueString);
-			this.Intent?.PutExtras(existingExtras);
-			base.OnSaveInstanceState(outState);
-		}
-
+		
 		protected override void OnResume()
 		{
 			Init();

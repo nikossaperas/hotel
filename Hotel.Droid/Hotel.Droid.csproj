@@ -268,7 +268,6 @@
     <Compile Include="Resources\Resource.designer.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Services\StaticDataHolder.cs" />
-    <Compile Include="Services\SubmitECheckInDocumentsIntentService.cs" />
     <Compile Include="Services\SunbedRequestBasket.cs" />
     <Compile Include="Services\WineRequestBasket.cs" />
     <Compile Include="ViewHolders\AmenitiesViewHolder.cs" />

@@ -53,5 +53,10 @@ namespace Hotel.Droid.Services
 			_inMemoryCache.Set(key, value, expireIn);
 			_decorated.Set(key, value, expireIn);
 		}
+
+		public void SetInFileCache(string key, string value, TimeSpan expireIn)
+		{
+			_decorated.Set(key, value, expireIn);
+		}
 	}
 }
