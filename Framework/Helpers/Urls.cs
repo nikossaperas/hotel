@@ -208,6 +208,11 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/StoreECheckInData";			 
 		}
 
+		public static string GetHasCustomerECheckedInUrl(string reservationCode)
+		{
+			return $"https://{Constants.ApplicationDomain}/HasCustomerECheckedIn/{reservationCode}";
+		}
+
 		public static string GetPostComplaintUrl()
 		{
 			return $"https://{Constants.ApplicationDomain}/NewComplaint";

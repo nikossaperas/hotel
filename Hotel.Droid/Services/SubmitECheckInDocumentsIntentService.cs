@@ -45,24 +45,15 @@ namespace Hotel.Droid.Services
 						string identificationDocumentPhotoEncodedString = Convert.ToBase64String(identificationDocumentByteArray);
 						ServicesProvider.StaticDataHolder.RemoveStaticObject("ECheckInIdentificationDocument");
 
-						ECheckInModel eCheckinModel = new ECheckInModel { ReservationCode = reservationCode, IdentificationDocumentPhotoEncodedString = identificationDocumentPhotoEncodedString, TermsOfServicePhotoEncodedString = termsOfServicePhotoEncodedString };
+						string appCenterInstallId = HotelApplication.Instance.InstallationId;
+
+						ECheckInModel eCheckinModel = new ECheckInModel { ReservationCode = reservationCode, InstallationId = appCenterInstallId, IdentificationDocumentPhotoEncodedString = identificationDocumentPhotoEncodedString, TermsOfServicePhotoEncodedString = termsOfServicePhotoEncodedString };
 
 						string jsonContent = JsonConvert.SerializeObject(eCheckinModel);
 						StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
 
 						await httpClient.PostAsync(Urls.GetPostECheckInDataUrl(), content);
-
-							//HttpResponseMessage result =
-							//try
-							//{
-							//	if (result.IsSuccessStatusCode)
-							//		ServicesProvider.ECheckInService.CompleteECheckIn();
-							//}
-							//catch (Exception)
-							//{
-							//	//Crashes.TrackError(ex);
-							//}											 
-						}
+					}
 				}
 				catch (Exception ex)
 				{

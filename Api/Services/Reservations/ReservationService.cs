@@ -184,6 +184,7 @@ namespace Api.Services.Reservations
 			catch (Exception ex)
 			{
 				this.Logger.LogError(ex, ex.Message);
+				throw ex;
 			}
 		}
 
@@ -205,8 +206,10 @@ namespace Api.Services.Reservations
 			catch (Exception ex)
 			{
 				this.Logger.LogError(ex, ex.Message);
+				throw;
 			}
 		}
+		
 		public async Task<Reservation> GetReservation(string reservationCode)
 		{
 			Reservation reservation = null;

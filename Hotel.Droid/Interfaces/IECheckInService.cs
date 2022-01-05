@@ -7,5 +7,6 @@
 		void CompleteECheckIn();
 		void CompleteECheckInUplaod();
 		void ResetECheckInUplaod();
+		void CheckECheckInSubmition();
 	}
 }

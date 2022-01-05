@@ -7,5 +7,6 @@ namespace Api.Interfaces
 	{
 		void StoreECheckInData(ECheckInModel eCheckInModel);
 		Task<byte[]> GetECheckInFiles(string reservationCode);
+		Task<bool> CheckInFilesExist(string reservationCode);
 	}
 }

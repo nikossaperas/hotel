@@ -260,6 +260,8 @@ namespace Hotel.Droid.Fragments
 							partnerCardView.Visibility = ViewStates.Gone;
 							eCheckInButton.Visibility = ViewStates.Visible;
 						});
+
+
 					}
 					else
 					{
