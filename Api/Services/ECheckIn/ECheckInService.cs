@@ -49,6 +49,8 @@ namespace Api.Services.ECheckIn
 				byte[] termsOdServiceDocumentKey = AESOperations.EncyptedTextAndStoreToFile(termsOfServiceImagePath, eCheckInModel.TermsOfServicePhotoEncodedString);
 
 				this.ReservationService.StoreECheckInKeyForReservation(eCheckInModel.ReservationCode,identificationDocumentKey,termsOdServiceDocumentKey);
+
+				//TODO: Send notification to the customer
 			}
 			catch (Exception ex)
 			{

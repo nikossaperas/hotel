@@ -10,10 +10,6 @@ using System.Threading.Tasks;
 using Hotel.Droid.Helpers;
 using Xamarin.Essentials;
 using Framework.Helpers;
-using Newtonsoft.Json;
-using System.Net.Http;
-using System.Text;
-using Framework.Models;
 using AndroidX.ConstraintLayout.Widget;
 using AndroidX.AppCompat.Widget;
 using Android.Graphics;
@@ -31,9 +27,9 @@ namespace Hotel.Droid.Activities
 		private TextView TermsOfServiceTextView;
 		private AppCompatImageView IdentificationDocumentImageView;
 		private AppCompatImageView SignatureImageView;
-		private ProgressBar SubmitProgressBar;
 		private Snackbar MessageSnackBar { get; set; }
 		private CustomAlertDialog ECheckInSubmitDialog;
+		private ClickRegulator SubmitButtonRegulator;
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -60,8 +56,8 @@ namespace Hotel.Droid.Activities
 
 		public void Init()
 		{
-			bool isECheckInComplted = ServicesProvider.ECheckInService.IsECheckinServiceCompleted();
-			if (isECheckInComplted)
+			bool isECheckInUploadComplted = ServicesProvider.ECheckInService.IsECheckinServiceUploadCompleted();
+			if (isECheckInUploadComplted)
 				Finish();
 
 			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
@@ -73,12 +69,15 @@ namespace Hotel.Droid.Activities
 			this.TermsOfServiceTextView = this.FindViewById<TextView>(Resource.Id.activity_echeckin_submit_termsofservice_textview);
 			this.IdentificationDocumentImageView = this.FindViewById<AppCompatImageView>(Resource.Id.activity_echeckIn_identification_document_photo);
 			this.SignatureImageView = this.FindViewById<AppCompatImageView>(Resource.Id.activity_echeckin_submit_signature_image_view);
-			this.SubmitProgressBar = this.FindViewById<ProgressBar>(Resource.Id.activity_echeckIn_submit_submit_progress);
 
 			if (this.ParentView == null || this.SubmitButton == null ||
 				this.TermsOfServiceTextView == null || this.IdentificationDocumentImageView == null ||
-				this.SignatureImageView == null || this.SubmitProgressBar == null)
+				this.SignatureImageView == null)
 				return;
+
+			string echeckInDocumentsUploading = this.Intent?.GetStringExtra("EcheckInDocumentsUploading");
+			if (!string.IsNullOrEmpty(echeckInDocumentsUploading) && echeckInDocumentsUploading == Boolean.TrueString)
+				this.SubmitButton.Enabled = false;			
 
 			BindSubscriptions();
 			InitFlow();
@@ -96,6 +95,8 @@ namespace Hotel.Droid.Activities
 				this.TermsOfServiceTextView.TextFormatted = DroidUtils.FromHtml(GetString(Resource.String.HotelTermsOfSerice));
 				this.TermsOfServiceTextView.MovementMethod = new ScrollingMovementMethod();
 
+				//EcheckInDocumentsUploading
+
 				Task.Run(async () =>
 				{
 					Bitmap identificationDocumentBitmap = await BitmapFactory.DecodeByteArrayAsync(identificationDocumentByteArray, 0, identificationDocumentByteArray.Length);
@@ -112,6 +113,7 @@ namespace Hotel.Droid.Activities
 
 		private void BindSubscriptions()
 		{
+			this.SubmitButtonRegulator = new ClickRegulator();
 			this.SubmitButton.Click += SubmitButton_Click;
 		}
 
@@ -119,66 +121,33 @@ namespace Hotel.Droid.Activities
 		{
 			try
 			{
-				this.SubmitProgressBar.Visibility = ViewStates.Visible;
+				if (this.SubmitButtonRegulator.GetAndSet(nameof(SubmitButton_Click)))
+					return;
 
-				_ = Task.Run(async () =>
-				{
-					using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler()))
-					{
-						string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
-						httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+				this.SubmitButton.Enabled = false;
 
-						string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
-						httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
+				ServicesProvider.ECheckInService.CompleteECheckInUplaod();
 
-						string reservationCode = (await SecureStorage.GetAsync("ReservationCode")).ToString();
+				this.MessageSnackBar = UIHelper.GetSnackBar(this.ParentView, "Your documents are uploading.You will be notified when completed.", Snackbar.LengthIndefinite);
+				this.MessageSnackBar.SetAction(GetString(Resource.String.OK), new ECheckInSubmitDialogListener(this));
+				this.MessageSnackBar.SetActionTextColor(Color.White);
+				this.MessageSnackBar.Show();
 
-						byte[] termsOfServicePhotoByteArray = ServicesProvider.StaticDataHolder.GetStaticObject("ECheckInSignature") as byte[];
-						string termsOfServicePhotoEncodedString = Convert.ToBase64String(termsOfServicePhotoByteArray);
-
-						byte[] identificationDocumentByteArray = ServicesProvider.StaticDataHolder.GetStaticObject("ECheckInIdentificationDocument") as byte[];
-						string identificationDocumentPhotoEncodedString = Convert.ToBase64String(identificationDocumentByteArray);
-
-						ECheckInModel eCheckinModel = new ECheckInModel { ReservationCode = reservationCode, IdentificationDocumentPhotoEncodedString = identificationDocumentPhotoEncodedString, TermsOfServicePhotoEncodedString = termsOfServicePhotoEncodedString };
-
-						string jsonContent = JsonConvert.SerializeObject(eCheckinModel);
-						StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
-
-						HttpResponseMessage eCheckInPostRequestResultsResponse = await httpClient.PostAsync(Urls.GetPostECheckInDataUrl(), content);
-
-						if (eCheckInPostRequestResultsResponse.IsSuccessStatusCode)
-							ServicesProvider.ECheckInService.CompleteECheckIn();
-
-						if (UIHelper.IsActivityVisible(this))
-						{
-							MainThread.BeginInvokeOnMainThread(() =>
-							{
-								this.SubmitProgressBar.Visibility = ViewStates.Gone;
-
-								if (eCheckInPostRequestResultsResponse.IsSuccessStatusCode)
-								{
-									//Disable the submit button - show succes alert
-									this.ECheckInSubmitDialog = new CustomAlertDialog(this, "Your documents have beed submited!", cancelAnimation: false);									 
-									this.ECheckInSubmitDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), new ECheckInSubmitDialogListener(this));
-									this.ECheckInSubmitDialog.SetCancelable(false);
-									this.ECheckInSubmitDialog.SetAnimationAndPlay("requested_service_accepted.json");
-
-									this.ECheckInSubmitDialog.Show();
-								}
-								else
-								{
-									this.MessageSnackBar = UIHelper.GetSnackBar(this.ParentView, this.GetString(Resource.String.general_error), Snackbar.LengthShort);
-									this.MessageSnackBar.Show();
-								}
-							});
-						}
-					}
-				});
+				Intent uploadECheckInDocumentsIntent = new Intent(this, typeof(SubmitECheckInDocumentsIntentService));
+				StartService(uploadECheckInDocumentsIntent);
 			}
 			catch (Exception ex)
 			{
 				Crashes.TrackError(ex);
 			}
+		}
+
+		protected override void OnSaveInstanceState(Bundle outState)
+		{
+			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
+			existingExtras.PutString("EcheckInDocumentsUploading", this.SubmitButton.Enabled ? Boolean.FalseString : Boolean.TrueString);
+			this.Intent?.PutExtras(existingExtras);
+			base.OnSaveInstanceState(outState);
 		}
 
 		protected override void OnResume()
@@ -189,6 +158,9 @@ namespace Hotel.Droid.Activities
 
 		public void DisposeSubscriptions()
 		{
+			this.SubmitButtonRegulator?.Dispose();
+			this.SubmitButtonRegulator = null;
+
 			this.SubmitButton.Click -= SubmitButton_Click;
 
 			this.MessageSnackBar?.Dismiss();
@@ -205,22 +177,20 @@ namespace Hotel.Droid.Activities
 		}
 
 		public void HandleECheckInSubmitDialogSelection()
-		{
-			ServicesProvider.StaticDataHolder.RemoveStaticObject("ECheckInSignature");
-			ServicesProvider.StaticDataHolder.RemoveStaticObject("ECheckInIdentificationDocument");
+		{	
 			Finish();
 		}
 
-		private class ECheckInSubmitDialogListener : Java.Lang.Object, IDialogInterfaceOnClickListener
+		private class ECheckInSubmitDialogListener : Java.Lang.Object, View.IOnClickListener
 		{
 			private WeakReference<ECheckInSubmitActivity> weakActivity;
 
 			public ECheckInSubmitDialogListener(ECheckInSubmitActivity activity)
 			{
 				this.weakActivity = new WeakReference<ECheckInSubmitActivity>(activity);
-			}
+			} 
 
-			public void OnClick(IDialogInterface dialog, int which)
+			public void OnClick(View v)
 			{
 				this.weakActivity.TryGetTarget(out ECheckInSubmitActivity activity);
 				activity?.HandleECheckInSubmitDialogSelection();

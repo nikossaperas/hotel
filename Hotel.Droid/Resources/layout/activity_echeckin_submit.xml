@@ -89,19 +89,4 @@
         app:layout_constraintBottom_toBottomOf="parent">
     </Button>
 
-    <ProgressBar
-        android:id="@+id/activity_echeckIn_submit_submit_progress"
-        style="?android:attr/progressBarStyleSmall"
-        android:theme="@style/AppTheme.WhiteAccent"
-        android:layout_width="45dp"
-        android:layout_height="45dp"
-        android:padding="5dp"
-        android:visibility="gone"
-        android:elevation="10dp"
-        app:elevation="10dp"
-        app:layout_constraintStart_toStartOf="@+id/activity_echeckIn_submit_send_button"
-        app:layout_constraintEnd_toEndOf="@+id/activity_echeckIn_submit_send_button"
-        app:layout_constraintTop_toTopOf="@+id/activity_echeckIn_submit_send_button"
-        app:layout_constraintBottom_toBottomOf="@+id/activity_echeckIn_submit_send_button"/>
-
 </androidx.constraintlayout.widget.ConstraintLayout>

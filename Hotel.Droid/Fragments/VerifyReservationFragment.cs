@@ -87,9 +87,11 @@ namespace Hotel.Droid.Fragments
 			if (isECheckInCompleted)
 				return;
 
+			ServicesProvider.ECheckInService.ResetECheckInUplaod();
+
 			Intent echeckInTermsActivityIntent = new Intent(Android.App.Application.Context, typeof(ECheckInTermsActivity));
 			this.Activity.StartActivity(echeckInTermsActivityIntent);
-		}
+		} 
 
 		private void AdministrationButton_Click(object sender, EventArgs e)
 		{
@@ -206,6 +208,7 @@ namespace Hotel.Droid.Fragments
 
 		private void InitFlow()
 		{
+			//TODO:Get E-CheckIn value(true/false) from server based on reservation code 
 			bool isECheckInCompleted = ServicesProvider.ECheckInService.IsECheckinServiceCompleted();
 			if (!isECheckInCompleted)
 			{
