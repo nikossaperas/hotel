@@ -15,12 +15,10 @@ using AndroidX.AppCompat.Widget;
 using Android.Graphics;
 using Android.Text.Method;
 using Google.Android.Material.Snackbar;
-using Hotel.Droid.CustomViews;
-using Android.Content;
+using Hotel.Droid.CustomViews; 
 using AndroidX.Work;
 using Hotel.Droid.Workers;
-using System.Collections.Generic;
-
+ 
 namespace Hotel.Droid.Activities
 {
 	[Activity(WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
@@ -129,7 +127,7 @@ namespace Hotel.Droid.Activities
 				//Show the loader
 				this.SubmitProgressBar.Visibility = ViewStates.Visible;
 				
-				//TODO:Do this in a new Task
+				//TODO:Do this in a new Task??
 
 				StartUploadingProcess(await SecureStorage.GetAsync("ServerAPIToken"),
 											await ServicesProvider.FirebaseClient.GetIdToken(),
@@ -140,8 +138,8 @@ namespace Hotel.Droid.Activities
 
 				ServicesProvider.ECheckInService.CompleteECheckInUplaod();
 
-				//ServicesProvider.StaticDataHolder.RemoveStaticObject("ECheckInSignature");
-				//ServicesProvider.StaticDataHolder.RemoveStaticObject("ECheckInIdentificationDocument");
+				ServicesProvider.StaticDataHolder.RemoveStaticObject("ECheckInSignature");
+				ServicesProvider.StaticDataHolder.RemoveStaticObject("ECheckInIdentificationDocument");
 
 				//Hide the loader
 				this.SubmitProgressBar.Visibility = ViewStates.Gone;
@@ -161,17 +159,21 @@ namespace Hotel.Droid.Activities
 		{
 			try
 			{
-				ServicesProvider.Cache.Set("ServerAPIToken",serverAPIToken,TimeSpan.FromHours(24));
-				ServicesProvider.Cache.Set("FirebaseUserToken", firebaseUserToken, TimeSpan.FromHours(24));
-				ServicesProvider.Cache.Set("ReservationCode", reservationCode, TimeSpan.FromHours(24));
-				ServicesProvider.Cache.Set("ECheckInSignature", Convert.ToBase64String(eCheckInSignature), TimeSpan.FromHours(24));
-				ServicesProvider.Cache.Set("ECheckInIdentificationDocument", Convert.ToBase64String(eCheckInIdentificationDocument), TimeSpan.FromHours(24));
-				ServicesProvider.Cache.Set("InstallationId", installationId, TimeSpan.FromHours(24));
-				  
-				var constraints = new AndroidX.Work.Constraints.Builder().SetRequiredNetworkType(NetworkType.Connected).Build();
+				ServicesProvider.Cache.SetInFileCache("ServerAPIToken",serverAPIToken,TimeSpan.FromHours(24));
+				ServicesProvider.Cache.SetInFileCache("FirebaseUserToken", firebaseUserToken, TimeSpan.FromHours(24));
+				ServicesProvider.Cache.SetInFileCache("ReservationCode", reservationCode, TimeSpan.FromHours(24));
+				ServicesProvider.Cache.SetInFileCache("ECheckInSignature", Convert.ToBase64String(eCheckInSignature), TimeSpan.FromHours(24));
+				ServicesProvider.Cache.SetInFileCache("ECheckInIdentificationDocument", Convert.ToBase64String(eCheckInIdentificationDocument), TimeSpan.FromHours(24));
+				ServicesProvider.Cache.SetInFileCache("InstallationId", installationId, TimeSpan.FromHours(24));
 
+				AndroidX.Work.Constraints constraints = new AndroidX.Work.Constraints.Builder().SetRequiredNetworkType(NetworkType.Connected).Build();
+
+				//https://stackoverflow.com/questions/67749284/how-does-setexpedited-work-and-is-it-as-goodreliable-as-a-foreground-service
+				//TODO: You can request a WorkRequest to be run ASAP by using setExpedited when building it.
+				//https://stackoverflow.com/questions/55349488/work-manager-not-working-when-app-is-killed-by-the-user-why
+				//Work manager completely depends upon the manufacturer
 				OneTimeWorkRequest workRequest = OneTimeWorkRequest.Builder.From<SubmitECheckInDocumentsIntentServiceWorker>()
-					.SetConstraints(constraints)				 
+					.SetConstraints(constraints)
 					.Build();
 
 				WorkManager.GetInstance(this.ApplicationContext).Enqueue(workRequest);
