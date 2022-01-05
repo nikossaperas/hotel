@@ -17,6 +17,8 @@ using Android.Text.Method;
 using Google.Android.Material.Snackbar;
 using Hotel.Droid.CustomViews;
 using Android.Content;
+using AndroidX.Work;
+using Hotel.Droid.Workers;
 
 namespace Hotel.Droid.Activities
 {
@@ -120,7 +122,7 @@ namespace Hotel.Droid.Activities
 		private void SubmitButton_Click(object sender, EventArgs e)
 		{
 			try
-			{
+			{ 
 				if (this.SubmitButtonRegulator.GetAndSet(nameof(SubmitButton_Click)))
 					return;
 
@@ -133,13 +135,26 @@ namespace Hotel.Droid.Activities
 				this.MessageSnackBar.SetActionTextColor(Color.White);
 				this.MessageSnackBar.Show();
 
-				Intent uploadECheckInDocumentsIntent = new Intent(this, typeof(SubmitECheckInDocumentsIntentService));
-				StartService(uploadECheckInDocumentsIntent);
+				StartUploadingProcess();
 			}
 			catch (Exception ex)
 			{
 				Crashes.TrackError(ex);
 			}
+		}
+
+		private void StartUploadingProcess()
+		{
+			var constraints = new AndroidX.Work.Constraints.Builder().SetRequiredNetworkType(NetworkType.Connected).Build();
+
+			OneTimeWorkRequest workRequest = OneTimeWorkRequest.Builder.From<SubmitECheckInDocumentsIntentServiceWorker>()
+				.SetConstraints(constraints)				
+				.Build();
+
+			WorkManager.GetInstance(this.ApplicationContext).Enqueue(workRequest);
+
+			//Intent uploadECheckInDocumentsIntent = new Intent(this, typeof(SubmitECheckInDocumentsIntentService));
+			//StartService(uploadECheckInDocumentsIntent);
 		}
 
 		protected override void OnSaveInstanceState(Bundle outState)
