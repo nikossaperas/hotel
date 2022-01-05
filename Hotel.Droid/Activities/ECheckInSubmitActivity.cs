@@ -19,6 +19,7 @@ using Hotel.Droid.CustomViews;
 using Android.Content;
 using AndroidX.Work;
 using Hotel.Droid.Workers;
+using System.Collections.Generic;
 
 namespace Hotel.Droid.Activities
 {
@@ -79,7 +80,7 @@ namespace Hotel.Droid.Activities
 
 			string echeckInDocumentsUploading = this.Intent?.GetStringExtra("EcheckInDocumentsUploading");
 			if (!string.IsNullOrEmpty(echeckInDocumentsUploading) && echeckInDocumentsUploading == Boolean.TrueString)
-				this.SubmitButton.Enabled = false;			
+				this.SubmitButton.Enabled = false;
 
 			BindSubscriptions();
 			InitFlow();
@@ -119,10 +120,10 @@ namespace Hotel.Droid.Activities
 			this.SubmitButton.Click += SubmitButton_Click;
 		}
 
-		private void SubmitButton_Click(object sender, EventArgs e)
+		private async void SubmitButton_Click(object sender, EventArgs e)
 		{
 			try
-			{ 
+			{
 				if (this.SubmitButtonRegulator.GetAndSet(nameof(SubmitButton_Click)))
 					return;
 
@@ -130,12 +131,17 @@ namespace Hotel.Droid.Activities
 
 				ServicesProvider.ECheckInService.CompleteECheckInUplaod();
 
+				StartUploadingProcess(await SecureStorage.GetAsync("ServerAPIToken"),
+											await ServicesProvider.FirebaseClient.GetIdToken(),
+											(await SecureStorage.GetAsync("ReservationCode")).ToString(),
+											ServicesProvider.StaticDataHolder.GetStaticObject("ECheckInSignature") as byte[],
+											ServicesProvider.StaticDataHolder.GetStaticObject("ECheckInIdentificationDocument") as byte[],
+											HotelApplication.Instance.InstallationId);
+
 				this.MessageSnackBar = UIHelper.GetSnackBar(this.ParentView, "Your documents are uploading.You will be notified when completed.", Snackbar.LengthIndefinite);
 				this.MessageSnackBar.SetAction(GetString(Resource.String.OK), new ECheckInSubmitDialogListener(this));
 				this.MessageSnackBar.SetActionTextColor(Color.White);
-				this.MessageSnackBar.Show();
-
-				StartUploadingProcess();
+				this.MessageSnackBar.Show();				 
 			}
 			catch (Exception ex)
 			{
@@ -143,15 +149,29 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
-		private void StartUploadingProcess()
+		private void StartUploadingProcess(string serverAPIToken,string firebaseUserToken,string reservationCode,byte[] eCheckInSignature,byte[] eCheckInIdentificationDocument,string installationId)
 		{
-			var constraints = new AndroidX.Work.Constraints.Builder().SetRequiredNetworkType(NetworkType.Connected).Build();
+			try
+			{
+				ServicesProvider.Cache.Set("ServerAPIToken",serverAPIToken,TimeSpan.FromHours(24));
+				ServicesProvider.Cache.Set("FirebaseUserToken", firebaseUserToken, TimeSpan.FromHours(24));
+				ServicesProvider.Cache.Set("ReservationCode", reservationCode, TimeSpan.FromHours(24));
+				ServicesProvider.Cache.Set("ECheckInSignature", Convert.ToBase64String(eCheckInSignature), TimeSpan.FromHours(24));
+				ServicesProvider.Cache.Set("ECheckInIdentificationDocument", Convert.ToBase64String(eCheckInIdentificationDocument), TimeSpan.FromHours(24));
+				ServicesProvider.Cache.Set("InstallationId", installationId, TimeSpan.FromHours(24));
+				  
+				var constraints = new AndroidX.Work.Constraints.Builder().SetRequiredNetworkType(NetworkType.Connected).Build();
 
-			OneTimeWorkRequest workRequest = OneTimeWorkRequest.Builder.From<SubmitECheckInDocumentsIntentServiceWorker>()
-				.SetConstraints(constraints)				
-				.Build();
+				OneTimeWorkRequest workRequest = OneTimeWorkRequest.Builder.From<SubmitECheckInDocumentsIntentServiceWorker>()
+					.SetConstraints(constraints)				 
+					.Build();
 
-			WorkManager.GetInstance(this.ApplicationContext).Enqueue(workRequest);
+				WorkManager.GetInstance(this.ApplicationContext).Enqueue(workRequest);
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+			}
 
 			//Intent uploadECheckInDocumentsIntent = new Intent(this, typeof(SubmitECheckInDocumentsIntentService));
 			//StartService(uploadECheckInDocumentsIntent);
@@ -192,7 +212,7 @@ namespace Hotel.Droid.Activities
 		}
 
 		public void HandleECheckInSubmitDialogSelection()
-		{	
+		{
 			Finish();
 		}
 
@@ -203,7 +223,7 @@ namespace Hotel.Droid.Activities
 			public ECheckInSubmitDialogListener(ECheckInSubmitActivity activity)
 			{
 				this.weakActivity = new WeakReference<ECheckInSubmitActivity>(activity);
-			} 
+			}
 
 			public void OnClick(View v)
 			{

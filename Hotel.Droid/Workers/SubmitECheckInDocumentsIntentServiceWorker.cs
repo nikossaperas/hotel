@@ -7,10 +7,10 @@ using Framework.Models;
 using Hotel.Droid.Helpers;
 using Newtonsoft.Json;
 using System.Net.Http;
-using Xamarin.Essentials;
 using Hotel.Droid.Services;
 using System.Threading.Tasks;
 using Microsoft.AppCenter.Crashes;
+using Hotel.Droid.Activities;
 
 namespace Hotel.Droid.Workers
 {
@@ -25,48 +25,38 @@ namespace Hotel.Droid.Workers
 		public override Result DoWork()
 		{
 			bool success = false;
-
-			Task.Run(async () =>
+			try
 			{
-				try
+				FileCache fileCache = new FileCache();
+				string termsOfServicePhotoEncodedString = fileCache.Get("ECheckInSignature");
+				string identificationDocumentPhotoEncodedString = fileCache.Get("ECheckInIdentificationDocument");
+				string serverAPIToken = fileCache.Get("ServerAPIToken");
+				string firebaseUserToken = fileCache.Get("FirebaseUserToken");
+				string reservationCode = fileCache.Get("ReservationCode");
+				string appCenterInstallId = fileCache.Get("InstallationId");
+
+				using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler()))
 				{
-					using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler()))
-					{
-						string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
-						httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+					httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+					httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
+					ECheckInModel eCheckinModel = new ECheckInModel { ReservationCode = reservationCode, InstallationId = appCenterInstallId, IdentificationDocumentPhotoEncodedString = identificationDocumentPhotoEncodedString, TermsOfServicePhotoEncodedString = termsOfServicePhotoEncodedString };
+					string jsonContent = JsonConvert.SerializeObject(eCheckinModel);
+					StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
 
-						string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
-						httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
+					HttpResponseMessage resposne = httpClient.PostAsync(Urls.GetPostECheckInDataUrl(), content).GetAwaiter().GetResult();
 
-						string reservationCode = (await SecureStorage.GetAsync("ReservationCode")).ToString();
-
-						var termsOfServicePhotoByteArray = ServicesProvider.StaticDataHolder.GetStaticObject("ECheckInSignature") as byte[];
-						string termsOfServicePhotoEncodedString = Convert.ToBase64String(termsOfServicePhotoByteArray);
-						ServicesProvider.StaticDataHolder.RemoveStaticObject("ECheckInSignature");
-
-						var identificationDocumentByteArray = ServicesProvider.StaticDataHolder.GetStaticObject("ECheckInIdentificationDocument") as byte[];
-						string identificationDocumentPhotoEncodedString = Convert.ToBase64String(identificationDocumentByteArray);
-						ServicesProvider.StaticDataHolder.RemoveStaticObject("ECheckInIdentificationDocument");
-
-						string appCenterInstallId = HotelApplication.Instance.InstallationId;
-
-						ECheckInModel eCheckinModel = new ECheckInModel { ReservationCode = reservationCode, InstallationId = appCenterInstallId, IdentificationDocumentPhotoEncodedString = identificationDocumentPhotoEncodedString, TermsOfServicePhotoEncodedString = termsOfServicePhotoEncodedString };
-
-						string jsonContent = JsonConvert.SerializeObject(eCheckinModel);
-						StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
-
-						await httpClient.PostAsync(Urls.GetPostECheckInDataUrl(), content);
-
-						success = true;
-					}
+					success = resposne.IsSuccessStatusCode;
 				}
-				catch (Exception ex)
-				{		
-					Crashes.TrackError(ex);
-					success = false;
-				}
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+				success = false;
+			}
+			finally
+			{
 
-			}).GetAwaiter().GetResult();
+			}
 
 			return success ? Result.InvokeSuccess() : Result.InvokeFailure();
 		}
