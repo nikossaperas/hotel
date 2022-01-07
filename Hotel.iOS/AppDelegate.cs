@@ -36,6 +36,12 @@ namespace Hotel.iOS
             set;
         }
 
+        public Action BackgroundSessionCompletionHandler;
+
+        public override void HandleEventsForBackgroundUrl(UIApplication application, string sessionIdentifier, Action completionHandler)
+        {
+            this.BackgroundSessionCompletionHandler = completionHandler;
+        }
 
         public override bool FinishedLaunching(UIApplication application, NSDictionary launchOptions)
         {

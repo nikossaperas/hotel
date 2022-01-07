@@ -4,5 +4,6 @@
     {
         bool IsECheckinServiceCompleted();
         void CompleteECheckIn();
+        void ResetECheckIn();
     }
 }

@@ -202,6 +202,7 @@ namespace Hotel.iOS
         private async void LogOutUIButton_TouchUpInside(object sender, EventArgs e)
         {
             await ServicesProvider.Account.Logout();
+            ServicesProvider.ECheckInService.ResetECheckIn();
 
             MainThread.BeginInvokeOnMainThread(() =>
             {
