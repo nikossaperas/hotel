@@ -103,12 +103,7 @@ namespace Hotel.iOS
             this.ECheckInDialog = null;
 
             base.BindSubscriptions();
-        }
-
-        private void ExpirationHandler()
-        {
-            Analytics.TrackEvent("Sending ECheckIn Documents on background expired");
-        }
+        }        
 
         private void SendButton_TouchUpInside(object sender, EventArgs e)
         {
@@ -119,7 +114,11 @@ namespace Hotel.iOS
 
                 Task.Run(async () =>
                 {
-                    var iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("SendECheckInDocuments", ExpirationHandler);
+                   nint iOSTaskId = default;
+                   iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("SendECheckInDocuments", expirationHandler:()=> {
+                        Analytics.TrackEvent("Canceling ECheckIn Submit on background expired");
+                        UIApplication.SharedApplication.EndBackgroundTask(iOSTaskId);
+                    });
 
                     string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
 

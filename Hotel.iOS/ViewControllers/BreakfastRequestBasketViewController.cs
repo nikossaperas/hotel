@@ -745,12 +745,7 @@ namespace Hotel.iOS
             CancelBreakfastServiceRequestOnBackground();
             DisposeSubscriptions();            
             base.DeActivated();
-        }
-
-        private void ExpirationHandler()
-        {
-            Analytics.TrackEvent("Canceling Meal Service Request on background expired");
-        }
+        }         
 
         private void CancelBreakfastServiceRequest()
         {
@@ -862,7 +857,11 @@ namespace Hotel.iOS
 
                     if (this.BreakfastRequest.Status == cancellableStatus)
                     {
-                        var iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelBreakfastServiceRequest", ExpirationHandler);
+                        nint iOSTaskId = default;
+                        iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelBreakfastServiceRequest", expirationHandler:()=> {
+                            Analytics.TrackEvent("Canceling Breakfast Service Request on background expired");
+                            UIApplication.SharedApplication.EndBackgroundTask(iOSTaskId);
+                        });
 
                         string firebaseUserToken = string.Empty;
                         ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler((token, error) => { firebaseUserToken = token; }));
