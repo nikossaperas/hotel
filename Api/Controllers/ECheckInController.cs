@@ -12,13 +12,11 @@ using System.IO;
 namespace Api.Controllers
 {
 	public class ECheckInController : ControllerBase
-	{
-		private ILogger<ECheckInController> Logger { get; set; }
+	{  
 		private IECheckInService ECheckInService {get;set;}
 
 		public ECheckInController(ILogger<ECheckInController> logger, IECheckInService eCheckInService)
-		{
-			this.Logger = logger;
+		{			 
 			this.ECheckInService = eCheckInService;
 		}
 
