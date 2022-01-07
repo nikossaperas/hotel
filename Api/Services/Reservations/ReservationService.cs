@@ -194,6 +194,23 @@ namespace Api.Services.Reservations
 			{
 				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
 				{
+					await connection.ExecuteAsync("Delete ClientsECheckInKeys Where ReservationCode = @ReservationCode",
+					new
+					{
+						@ReservationCode = reservationCode					 
+					});
+				}
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+				throw;
+			}
+
+			try
+			{
+				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				{
 					await connection.ExecuteAsync("Insert Into ClientsECheckInKeys (ReservationCode, ECheckInIdentificationDocumentKey, ECheckInTermsOfServiceDocumentKey) values (@ReservationCode,@ECheckInIdentificationDocumentKey,@ECheckInTermsOfServiceDocumentKey)",
 					new
 					{
