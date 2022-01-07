@@ -54,12 +54,15 @@ namespace Hotel.Droid.Services
 					if (IsECheckinServiceCompleted())
 						return;
 
+					string serverApiToken = await SecureStorage.GetAsync("ServerAPIToken");
 					string reservationCode = (await SecureStorage.GetAsync("ReservationCode"))?.ToString();
 
-					if (string.IsNullOrEmpty(reservationCode))
+					if (string.IsNullOrEmpty(serverApiToken) || string.IsNullOrEmpty(reservationCode))
 						return;
 
 					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+					httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverApiToken);
+
 					HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetHasCustomerECheckedInUrl(reservationCode));
 
 					if (resultsResponse.IsSuccessStatusCode)

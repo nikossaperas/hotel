@@ -207,8 +207,7 @@ namespace Hotel.Droid.Fragments
 		}
 
 		private void InitFlow()
-		{
-			//TODO:Get E-CheckIn value(true/false) from server based on reservation code 
+		{	
 			bool isECheckInCompleted = ServicesProvider.ECheckInService.IsECheckinServiceCompleted();
 			if (!isECheckInCompleted)
 			{
