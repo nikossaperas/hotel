@@ -4,6 +4,10 @@
     {
         bool IsECheckinServiceCompleted();
         void CompleteECheckIn();
-        void ResetECheckIn();
+        void ResetECheckIn();        
+        bool IsECheckinServiceUploadCompleted();        
+        void CompleteECheckInUplaod();
+        void ResetECheckInUplaod();
+        void CheckECheckInSubmition();
     }
 }

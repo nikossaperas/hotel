@@ -3,6 +3,8 @@ using Airbnb.Lottie;
 using Foundation;
 using Framework.Common;
 using Hotel.iOS.Helpers;
+using Hotel.iOS.Services;
+using Microsoft.AppCenter.Crashes;
 using UIKit;
 using static Framework.Common.Enums;
 
@@ -10,7 +12,7 @@ namespace Hotel.iOS
 {
 	public partial class BasicNotificationViewController : AbstractViewController
 	{
-		public NotificationType NotiifcationType { get; set; }
+		public NotificationType NotificationType { get; set; }
 		private LOTAnimationView AnimationView { get; set; }
 
 		public BasicNotificationViewController (IntPtr handle) : base (handle)
@@ -57,7 +59,7 @@ namespace Hotel.iOS
 
 		private string GetLabelText()
         {
-			switch (this.NotiifcationType)
+			switch (this.NotificationType)
 			{
 				case NotificationType.Welcome:
 					{
@@ -71,6 +73,10 @@ namespace Hotel.iOS
                     {
 						return iOSConstants.DidYouKnowNotificationText;
 					}
+				case NotificationType.ECheckIn:
+					{
+						return iOSConstants.ECheckInDocuments;
+					}
 			}
 
 			return string.Empty;
@@ -78,7 +84,7 @@ namespace Hotel.iOS
 
 		private string GetAnimation()
         {
-			switch (this.NotiifcationType)
+			switch (this.NotificationType)
 			{
 				case NotificationType.Welcome:
 					{
@@ -92,6 +98,10 @@ namespace Hotel.iOS
                     {
 						return "did_you_know_notification";
 					}
+				case Enums.NotificationType.ECheckIn:
+					{
+						return "requested_service_accepted";
+					}
 			}
 
 			return string.Empty;
@@ -99,7 +109,7 @@ namespace Hotel.iOS
 
 		private string GetTitle()
         {
-			switch (this.NotiifcationType)
+			switch (this.NotificationType)
 			{
 				case NotificationType.Welcome:
 					{
@@ -113,8 +123,36 @@ namespace Hotel.iOS
                     {
 						return "Did You Know?";
                     }
+				case Enums.NotificationType.ECheckIn:
+					{
+						return "E-CheckIn Documents";
+					}
 			}
 			return string.Empty;
+		}
+
+		private void InitFlow()
+        {
+			AfterNotificationOperation();
+		}
+
+		private void AfterNotificationOperation()
+		{
+			try
+			{
+				switch (this.NotificationType)
+				{
+					case Enums.NotificationType.ECheckIn:
+						{
+							ServicesProvider.ECheckInService.CompleteECheckIn();
+							return;
+						}
+				}
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+			}
 		}
 
 		public override void ViewWillAppear(bool animated)
@@ -127,6 +165,7 @@ namespace Hotel.iOS
 			}
 
 			BindSubscriptions();
+			InitFlow();
 
 			base.ViewWillAppear(animated);
 		}
@@ -142,6 +181,7 @@ namespace Hotel.iOS
 		{
 			UpdateView();
 			BindSubscriptions();
+			InitFlow();
 			base.Activated();
 		}
 

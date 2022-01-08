@@ -139,6 +139,12 @@ namespace Hotel.iOS
 
         private void ECheckInButton_TouchUpInside(object sender, EventArgs e)
         {
+            bool isECheckInCompleted = ServicesProvider.ECheckInService.IsECheckinServiceCompleted();
+            if (isECheckInCompleted)
+                return;
+
+            ServicesProvider.ECheckInService.ResetECheckInUplaod();
+
             //Goto ECheckInTermsViewController            
             var currentNavigationController = UIHelpers.GetCurrentNavigationController();
             if (currentNavigationController.Title == iOSEnums.NavigationControllers.AccountUINavigationController.ToString())

@@ -1,16 +1,13 @@
 using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Threading;
+using System.IO; 
 using System.Threading.Tasks;
 using Foundation;
-using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
 using Hotel.iOS.Helpers;
 using Hotel.iOS.Interfaces;
 using Hotel.iOS.Services;
+using Microsoft.AppCenter;
 using Microsoft.AppCenter.Analytics;
 using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
@@ -23,6 +20,7 @@ namespace Hotel.iOS
     public partial class ECheckInSubmitViewController : AbstractViewController
     {
         private CustomAlertViewController ECheckInDialog { get; set; }
+        private ClickRegulator SubmitButtonRegulator;
 
         public ECheckInSubmitViewController(IntPtr handle) : base(handle)
         {
@@ -47,8 +45,8 @@ namespace Hotel.iOS
             this.Title = "E-Checkin";
             this.NavigationController.NavigationBar.Hidden = false;
 
-            bool isECheckInComplted = ServicesProvider.ECheckInService.IsECheckinServiceCompleted();
-            if (isECheckInComplted)
+            bool isECheckInUploadComplted = ServicesProvider.ECheckInService.IsECheckinServiceUploadCompleted();
+            if (isECheckInUploadComplted)
                 (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
 
             BindSubscriptions();
@@ -99,6 +97,8 @@ namespace Hotel.iOS
 
         public override void BindSubscriptions()
         {
+            this.SubmitButtonRegulator = new ClickRegulator();
+
             this.SendButton.TouchUpInside += SendButton_TouchUpInside;
 
             this.ECheckInDialog?.DismissViewController(false, null);
@@ -109,24 +109,23 @@ namespace Hotel.iOS
 
         private void SendButton_TouchUpInside(object sender, EventArgs e)
         {
+            if (this.SubmitButtonRegulator.GetAndSet(nameof(SendButton_TouchUpInside)))
+                return;
+
             try
             {
                 this.SendActivityIndicator.Hidden = false;
                 this.SendActivityIndicator.StartAnimating();
 
                 Task.Run(async () =>
-                {
-                   //nint iOSTaskId = default;
-                   //iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("SendECheckInDocuments", expirationHandler:()=> {
-                   //     Analytics.TrackEvent("Canceling ECheckIn Submit on background expired");
-                   //     UIApplication.SharedApplication.EndBackgroundTask(iOSTaskId);
-                   // });
-
+                { 
                     string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
 
                     string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
 
                     string reservationCode = (await SecureStorage.GetAsync("ReservationCode")).ToString();
+
+                    string installationId = (await AppCenter.GetInstallIdAsync()).ToString();
 
                     byte[] termsOfServicePhotoByteArray = ServicesProvider.StaticDataHolder.GetStaticObject("ECheckInSignature") as byte[];
                     string termsOfServicePhotoEncodedString = Convert.ToBase64String(termsOfServicePhotoByteArray);
@@ -134,20 +133,11 @@ namespace Hotel.iOS
                     byte[] identificationDocumentByteArray = ServicesProvider.StaticDataHolder.GetStaticObject("ECheckInIdentificationDocument") as byte[];
                     string identificationDocumentPhotoEncodedString = Convert.ToBase64String(identificationDocumentByteArray);
 
-                    ECheckInModel eCheckinModel = new ECheckInModel { ReservationCode = reservationCode, IdentificationDocumentPhotoEncodedString = identificationDocumentPhotoEncodedString, TermsOfServicePhotoEncodedString = termsOfServicePhotoEncodedString };
+                    ECheckInModel eCheckinModel = new ECheckInModel { ReservationCode = reservationCode, InstallationId = installationId, IdentificationDocumentPhotoEncodedString = identificationDocumentPhotoEncodedString, TermsOfServicePhotoEncodedString = termsOfServicePhotoEncodedString };
 
-                    CreateECheckInDocumentsBackgroundUploadSession(serverAPIToken, firebaseUserToken, JsonConvert.SerializeObject(eCheckinModel));
+                    StartUploadingProcess(serverAPIToken, firebaseUserToken, JsonConvert.SerializeObject(eCheckinModel));
 
-                    //var headers = new Dictionary<string, string>();
-                    //headers.Add("ServerAPIToken", serverAPIToken);
-                    //headers.Add("FirebaseUserToken", firebaseUserToken);
-
-                    //bool success = await iOSUtils.PostJsonAsync(Urls.GetPostECheckInDataUrl(), JsonConvert.SerializeObject(eCheckinModel), CancellationToken.None, headers);
-
-                    //if (success)
-                    //    ServicesProvider.ECheckInService.CompleteECheckIn();
-
-                    //UIApplication.SharedApplication.EndBackgroundTask(iOSTaskId);
+                    ServicesProvider.ECheckInService.CompleteECheckInUplaod();
 
                     MainThread.BeginInvokeOnMainThread(()=> {
                          
@@ -156,29 +146,18 @@ namespace Hotel.iOS
                             this.SendActivityIndicator.Hidden = true;
                             this.SendActivityIndicator.StopAnimating();
 
-                            TTGSnackbar messageSnackBar = new TTGSnackbar("Your Documents are uploading...")
+                            TTGSnackbar messageSnackbar = new TTGSnackbar("Your documents are uploading.You will be notified when completed.")
                             {
-                                Duration = TimeSpan.FromSeconds(5),
+                                Duration = TimeSpan.MaxValue,
                                 BottomMargin = UIHelpers.GetSnackBarBottomMargin()
                             };
-                            //TODO: Add the OK button
-                            messageSnackBar.Show();
-
-                            //if (ServicesProvider.ECheckInService.IsECheckinServiceCompleted())
-                            //{
-                            //    this.ECheckInDialog?.DismissViewController(false, null);
-                            //    this.ECheckInDialog = CustomAlertViewController.Create();
-                            //    this.ECheckInDialog.Show("Your documents have beed submited!", "OK", null, "requested_service_accepted", new MessageDialogListener(this, operationFailed: false));                                 
-                            //}
-                            //else
-                            //{
-                            //    TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
-                            //    {
-                            //        Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds),
-                            //        BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                            //    };
-                            //    messageSnackBar.Show();
-                            //}
+                            messageSnackbar.ActionText = "OK";
+                            messageSnackbar.ActionTextColor = UIColor.White;
+                            messageSnackbar.ActionBlock = (snackBar) => {
+                                snackBar.Dismiss();
+                                HandleECheckInSubmitDialogSelection();
+                            };
+                            messageSnackbar.Show();                           
                         }
                     });                   
                 });
@@ -190,7 +169,8 @@ namespace Hotel.iOS
         }
 
         //https://docs.microsoft.com/en-us/xamarin/ios/app-fundamentals/backgrounding/ios-backgrounding-walkthroughs/background-transfer-walkthrough
-        private void CreateECheckInDocumentsBackgroundUploadSession(string serverapiToken,string firebaseuserToken, string body)
+        //https://github.com/dannycabrera/SimpleBackgroundUpload/blob/master/SimpleBackgroundUpload/SimpleBackgroundUpload/AppDelegate.cs
+        private void StartUploadingProcess(string serverapiToken,string firebaseuserToken, string body)
         {
             try
             {
@@ -198,6 +178,8 @@ namespace Hotel.iOS
                 configuration.AllowsCellularAccess = true;
                 configuration.Discretionary = false;
                 configuration.SessionSendsLaunchEvents = false;
+                configuration.TimeoutIntervalForRequest = 600.0; //30min allowance; iOS default is 60 seconds.
+                configuration.TimeoutIntervalForResource = 600.0; //30min; iOS Default is 7 days
 
                 NSUrlSession session = NSUrlSession.FromConfiguration(configuration, new EChecInDocumentsUploadSessionDelegate(), new NSOperationQueue());
                  
@@ -207,7 +189,7 @@ namespace Hotel.iOS
                 request["FirebaseUserToken"] = firebaseuserToken;
                 request["Content-Type"] = "application/json";
 
-                //Error: Upload tasks from NSData are not supported in background sessions prevent using //Create a fileUrl instead
+                //Passing NSData on the CreateUploadTask method for large data size is not supported in background sessions - Creating a fileUrl instead
                 NSData data = NSData.FromString(body, NSStringEncoding.UTF8);
                 string localpath = Path.Combine(FileSystem.CacheDirectory,"tempfile.txt");                 
                 data.Save(new NSUrl(localpath,isDir: false), atomically: true);
@@ -223,8 +205,18 @@ namespace Hotel.iOS
             }           
         }
 
+        private void HandleECheckInSubmitDialogSelection()
+        {
+            var currentViewController = UIHelpers.GetCurrentViewController();
+            if (currentViewController is ECheckInSubmitViewController)
+                (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
+        }
+
         public override void DisposeSubscriptions()
         {
+            this.SubmitButtonRegulator?.Dispose();
+            this.SubmitButtonRegulator = null;
+
             this.SendButton.TouchUpInside -= SendButton_TouchUpInside;
             base.DisposeSubscriptions();
         }
@@ -264,7 +256,7 @@ namespace Hotel.iOS
                     string localpath = Path.Combine(FileSystem.CacheDirectory, "tempfile.txt");
                     File.WriteAllText(localpath, string.Empty);
                 }
-                catch(Exception ex)
+                catch(Exception)
                 {
 
                 }
@@ -283,15 +275,14 @@ namespace Hotel.iOS
             [Export("URLSession:didBecomeInvalidWithError:")]
             public void DidBecomeInvalid(NSUrlSession nSUrlSession,NSError nSError)
             {
-                var error = nSError;
+                 
             }
 
             [Export("URLSession:didReceiveChallenge:completionHandler:")]
             public void DidReceiveChallenge(NSUrlSession urlsession,NSUrlAuthenticationChallenge challenge, Action<NSUrlSessionAuthChallengeDisposition, NSUrlCredential> action)
             {
-                var lksd = "Sdfs";
+                 
             }
-
         }
 
         private class MessageDialogListener : IOnClickListener

@@ -101,7 +101,7 @@ namespace Hotel.iOS
             //Results to true when app launches from a notification
             if (launchOptions != null && (launchOptions[UIApplication.LaunchOptionsRemoteNotificationKey] != null))
             {
-                Analytics.TrackEvent("Notification came and the app was closed");
+                //Analytics.TrackEvent("Notification came and the app was closed");
 
                 NotificationBase notification = null;
 
@@ -165,9 +165,13 @@ namespace Hotel.iOS
                 {
                     notification = new GoodbyeNotification { Message = iOSConstants.GoodbyeNotificationText, Id = eventId };
                 }
-                else if(id== (int)Enums.NotificationType.DidYouKnow)
+                else if(id == (int)Enums.NotificationType.DidYouKnow)
                 {
                     notification = new DidYouKnowNotification { Message = iOSConstants.DidYouKnowNotificationText, Id = eventId };
+                }
+                else if (id == (int)Enums.NotificationType.ECheckIn)
+                {
+                    notification = new ECheckInNotification { Message = iOSConstants.ECheckInDocuments, Id = eventId };
                 }
             }
 
@@ -246,7 +250,7 @@ namespace Hotel.iOS
             //if the app is open
             if (UIApplication.SharedApplication.ApplicationState == UIApplicationState.Active)
             {
-                Analytics.TrackEvent("Notification came and the app was open");
+                //Analytics.TrackEvent("Notification came and the app was open");
                 ProcessNotification(userInfo, false);
             }
         }
@@ -277,6 +281,7 @@ namespace Hotel.iOS
                         {
                             currentAbstractViewController.PresentNotification(notification);
                         }
+                        //If an AlertViewController is visible show snackbar 
                         else if (!string.IsNullOrEmpty(notification.Message))
                         {
                             var notificationSnackBar = new TTGSnackbar(notification.Message)
