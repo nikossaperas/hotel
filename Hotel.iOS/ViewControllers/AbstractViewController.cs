@@ -118,6 +118,7 @@ namespace Hotel.iOS
             bool welcomeNotification = notification is WelcomeNotification;
             bool goodbyeNotification = notification is GoodbyeNotification;
             bool didyouKnowNotification = notification is DidYouKnowNotification;
+            bool eCheckInNotification = notification is ECheckInNotification;
 
             if (eventNotification)
             {
@@ -299,7 +300,7 @@ namespace Hotel.iOS
                         if (welcomeNotificationObject == null)
                             return;
 
-                        basicNotificationViewController.NotiifcationType = Enums.NotificationType.Welcome;
+                        basicNotificationViewController.NotificationType = Enums.NotificationType.Welcome;
 
                         (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
 
@@ -325,7 +326,7 @@ namespace Hotel.iOS
                     if (welcomeNotificationObject == null)
                         return;
 
-                    basicNotificationViewController.NotiifcationType = Enums.NotificationType.Welcome;
+                    basicNotificationViewController.NotificationType = Enums.NotificationType.Welcome;
                     (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
                 }
             }
@@ -349,7 +350,7 @@ namespace Hotel.iOS
                         if (goodbyeNotificationObject == null)
                             return;
 
-                        basicNotificationViewController.NotiifcationType = Enums.NotificationType.Goodbye;
+                        basicNotificationViewController.NotificationType = Enums.NotificationType.Goodbye;
                         (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
 
                     }));
@@ -373,7 +374,7 @@ namespace Hotel.iOS
                     if (goodbyeNotificationObject == null)
                         return;
 
-                    basicNotificationViewController.NotiifcationType = Enums.NotificationType.Goodbye;
+                    basicNotificationViewController.NotificationType = Enums.NotificationType.Goodbye;
                     (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
                 }
             }
@@ -397,7 +398,7 @@ namespace Hotel.iOS
                         if (didYouKnowNotificationObject == null)
                             return;
 
-                        basicNotificationViewController.NotiifcationType = Enums.NotificationType.DidYouKnow;
+                        basicNotificationViewController.NotificationType = Enums.NotificationType.DidYouKnow;
                         (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
 
                     }));
@@ -421,7 +422,55 @@ namespace Hotel.iOS
                     if (didYouKnowNotificationObject == null)
                         return;
 
-                    basicNotificationViewController.NotiifcationType = Enums.NotificationType.DidYouKnow;
+                    basicNotificationViewController.NotificationType = Enums.NotificationType.DidYouKnow;
+                    (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
+                }
+            }
+            else if (eCheckInNotification)
+            {
+                if (notification.ApplicationIsRunning)
+                {
+                    _notificationAlertController.AddAction(UIAlertAction.Create("Details", UIAlertActionStyle.Default, alert => {
+
+                        _notificationAlertController?.DismissViewController(false, null);
+                        _notificationAlertController = null;
+
+                        var currentNavigationController = UIHelpers.GetCurrentNavigationController();
+                        var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.BasicNotificationViewController.ToString());
+
+                        if (!(targetViewController is BasicNotificationViewController basicNotificationViewController))
+                            return;
+
+                        var eCheckInNotificationObject = notification as ECheckInNotification;
+
+                        if (eCheckInNotificationObject == null)
+                            return;
+
+                        basicNotificationViewController.NotificationType = Enums.NotificationType.ECheckIn;
+                        (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
+
+                    }));
+
+                    _notificationAlertController.AddAction(UIAlertAction.Create("OK", UIAlertActionStyle.Default, alert => {
+                        _notificationAlertController?.DismissViewController(true, null);
+                        _notificationAlertController = null;
+                    }));
+
+                    PresentViewController(_notificationAlertController, true, null);
+                }
+                else
+                {
+                    var currentNavigationController = UIHelpers.GetCurrentNavigationController();
+                    var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.BasicNotificationViewController.ToString());
+                    if (!(targetViewController is BasicNotificationViewController basicNotificationViewController))
+                        return;
+
+                    var eCheckInNotificationObject = notification as ECheckInNotification;
+
+                    if (eCheckInNotificationObject == null)
+                        return;
+
+                    basicNotificationViewController.NotificationType = Enums.NotificationType.ECheckIn;
                     (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
                 }
             }

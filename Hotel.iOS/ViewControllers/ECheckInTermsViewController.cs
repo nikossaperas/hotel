@@ -31,8 +31,8 @@ namespace Hotel.iOS
 			this.Title = "Terms of Service";
 			this.NavigationController.NavigationBar.Hidden = false;
 
-			bool isECheckInComplted = ServicesProvider.ECheckInService.IsECheckinServiceCompleted();
-			if (isECheckInComplted)
+			bool isECheckInUploadComplted = ServicesProvider.ECheckInService.IsECheckinServiceUploadCompleted();
+			if (isECheckInUploadComplted)
 				(UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
 
 			BindSubscriptions();

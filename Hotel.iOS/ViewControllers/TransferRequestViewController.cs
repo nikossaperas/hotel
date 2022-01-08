@@ -254,7 +254,11 @@ namespace Hotel.iOS
 			{
 				Task.Run(async () =>
 				{
-					var iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelTransferRequest", ExpirationHandler);
+					nint iOSTaskId = default;
+					iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelTransferRequest", expirationHandler:()=> {
+						Analytics.TrackEvent("Canceling Transfer Service Request on background expired");
+						UIApplication.SharedApplication.EndBackgroundTask(iOSTaskId);
+					});
 
 					string firebaseUserToken = string.Empty;
 					ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler((token, error) => { firebaseUserToken = token; }));
@@ -277,11 +281,7 @@ namespace Hotel.iOS
 				Crashes.TrackError(ex);
 			}
 		}
-
-		private void ExpirationHandler()
-		{
-			Analytics.TrackEvent("Canceling Transfer Service Request on background expired");
-		}
+			
 
 		private void DisposeFirebaseSubscriptions()
 		{

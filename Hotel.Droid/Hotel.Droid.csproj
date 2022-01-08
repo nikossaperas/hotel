@@ -302,6 +302,7 @@
     <Compile Include="ViewHolders\WineRequestsMonitorItemViewHolder.cs" />
     <Compile Include="ViewHolders\WineRequestsMonitorMenuCategoryItemViewHolder.cs" />
     <Compile Include="ViewHolders\WineRequestsMonitorMenuItemViewHolder.cs" />
+    <Compile Include="Workers\SubmitECheckInDocumentsIntentServiceWorker.cs" />
   </ItemGroup>
   <ItemGroup>
     <AndroidAsset Include="Assets\map_loading.json" />
@@ -418,6 +419,9 @@
     </PackageReference>
     <PackageReference Include="Xamarin.AndroidX.Migration">
       <Version>1.0.8</Version>
+    </PackageReference>
+    <PackageReference Include="Xamarin.AndroidX.Work.Runtime">
+      <Version>2.7.0</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.Azure.NotificationHubs.Android">
       <Version>1.1.4.1</Version>

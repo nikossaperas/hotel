@@ -87,9 +87,11 @@ namespace Hotel.Droid.Fragments
 			if (isECheckInCompleted)
 				return;
 
+			ServicesProvider.ECheckInService.ResetECheckInUplaod();
+
 			Intent echeckInTermsActivityIntent = new Intent(Android.App.Application.Context, typeof(ECheckInTermsActivity));
 			this.Activity.StartActivity(echeckInTermsActivityIntent);
-		}
+		} 
 
 		private void AdministrationButton_Click(object sender, EventArgs e)
 		{
@@ -205,7 +207,7 @@ namespace Hotel.Droid.Fragments
 		}
 
 		private void InitFlow()
-		{
+		{	
 			bool isECheckInCompleted = ServicesProvider.ECheckInService.IsECheckinServiceCompleted();
 			if (!isECheckInCompleted)
 			{
@@ -257,6 +259,8 @@ namespace Hotel.Droid.Fragments
 							partnerCardView.Visibility = ViewStates.Gone;
 							eCheckInButton.Visibility = ViewStates.Visible;
 						});
+
+
 					}
 					else
 					{

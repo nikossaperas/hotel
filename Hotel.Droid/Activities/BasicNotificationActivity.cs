@@ -7,6 +7,8 @@ using Android.Widget;
 using Com.Airbnb.Lottie;
 using Hotel.Droid.Helpers;
 using Framework.Common;
+using Hotel.Droid.Services;
+using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.Droid.Activities
 {
@@ -95,6 +97,8 @@ namespace Hotel.Droid.Activities
 			this.animationView.Speed = 1;
 			this.animationView.SetAnimation(GetAnimation());
 			this.animationView.PlayAnimation();
+
+			AfterNotificationOperation();
 		}
 
 		private string GetTitle()
@@ -112,6 +116,10 @@ namespace Hotel.Droid.Activities
 				case Enums.NotificationType.DidYouKnow:
 					{
 						return "Did You Know?";
+					}
+				case Enums.NotificationType.ECheckIn:
+					{
+						return "E-CheckIn Documents";
 					}
 			}
 			return String.Empty;
@@ -136,6 +144,11 @@ namespace Hotel.Droid.Activities
 						this.animationView.RepeatCount = 0;
 						break;
 					}
+				case Enums.NotificationType.ECheckIn:
+					{
+						this.animationView.RepeatCount = 1;
+						break;
+					}
 			}
 		}
 
@@ -155,7 +168,10 @@ namespace Hotel.Droid.Activities
 					{
 						return this.GetString(Resource.String.DidYouKnowNotification);
 					}
-
+				case Enums.NotificationType.ECheckIn:
+					{
+						return this.GetString(Resource.String.ECheckInDocuments);
+					}
 			}
 
 			return string.Empty;
@@ -177,9 +193,32 @@ namespace Hotel.Droid.Activities
 					{
 						return "did_you_know_notification.json";
 					}
+				case Enums.NotificationType.ECheckIn:
+					{
+						return "requested_service_accepted.json";
+					}
 			}
 
 			return string.Empty;
+		}
+
+		private void AfterNotificationOperation()
+		{
+			try
+			{
+				switch (this.NotificationType)
+				{
+					case Enums.NotificationType.ECheckIn:
+						{
+							ServicesProvider.ECheckInService.CompleteECheckIn();
+							return;
+						}
+				}
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+			}
 		}
 
 		protected override void OnSaveInstanceState(Bundle outState)

@@ -71,5 +71,17 @@ namespace Hotel.Droid.Services
 
 			return keys.Distinct();
 		}
+
+		public void SetInFileCache(string key, string value, TimeSpan expireIn)
+		{
+			try
+			{
+				Barrel.Current.Add(key, value, expireIn);
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+			}
+		}
 	}
 }

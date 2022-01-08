@@ -12,13 +12,11 @@ using System.IO;
 namespace Api.Controllers
 {
 	public class ECheckInController : ControllerBase
-	{
-		private ILogger<ECheckInController> Logger { get; set; }
+	{  
 		private IECheckInService ECheckInService {get;set;}
 
 		public ECheckInController(ILogger<ECheckInController> logger, IECheckInService eCheckInService)
-		{
-			this.Logger = logger;
+		{			 
 			this.ECheckInService = eCheckInService;
 		}
 
@@ -38,7 +36,25 @@ namespace Api.Controllers
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
-		
+
+
+		[Route("HasCustomerECheckedIn/{reservationCode}")]
+		[HttpGet]
+		[RequireHttps]
+		[Authorize(new[] { Enums.Role.MobileClient })]
+		public async Task<IActionResult> HasCustomerECheckedIn(string reservationCode)
+		{
+			try
+			{
+				bool result = await this.ECheckInService.CheckInFilesExist(reservationCode);
+				return Ok(result);
+			}
+			catch(Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+
 		[Route("GetECheckInData/{reservationCode}")]
 		[HttpGet]		 
 		[RequireHttps]

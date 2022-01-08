@@ -652,7 +652,11 @@ namespace Hotel.iOS
 				{
 					if (this.WineRequest?.Key != null && this.WineRequest.Status == Enums.WineRequestStatus.Received)
 					{
-						var iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelWineServiceRequest", ExpirationHandler);
+						nint iOSTaskId = default;
+						iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelWineServiceRequest", expirationHandler:()=> {
+							Analytics.TrackEvent("Canceling Wine Service Request on background expired");
+							UIApplication.SharedApplication.EndBackgroundTask(iOSTaskId);
+						});
 
 						string firebaseUserToken = string.Empty;
 						ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler((token, error) => { firebaseUserToken = token; }));
@@ -667,7 +671,6 @@ namespace Hotel.iOS
 
 						await Helpers.iOSUtils.GetJson(updateWineRequestStatusURL, CancellationToken.None, headers);
 
-
 						UIApplication.SharedApplication.EndBackgroundTask(iOSTaskId);
 					}
 				});
@@ -676,12 +679,7 @@ namespace Hotel.iOS
 			{
 				Crashes.TrackError(ex);
 			}
-		}
-
-		private void ExpirationHandler()
-		{
-			Analytics.TrackEvent("Canceling Wine Service Request on background expired");
-		}
+		}		 
 
 		private class WineRequestBasketItemsTableViewSource : UITableViewSource
 		{

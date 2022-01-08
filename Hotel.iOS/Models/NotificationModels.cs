@@ -53,4 +53,13 @@
                 
         }
     }
+
+    public class ECheckInNotification : NotificationBase
+    {
+        public ECheckInNotification()
+        {
+
+        }
+    }
+
 }

@@ -30,6 +30,7 @@ namespace Hotel.iOS
 
         public override void Activated()
         {
+            CheckECheckInSubmition();
             VerifyReservationFromInstallReferrer();
             BindSubscriptions();
             InitFlow();
@@ -146,6 +147,18 @@ namespace Hotel.iOS
                         });
                     }
                 });
+            }
+            catch (Exception ex)
+            {
+                Crashes.TrackError(ex);
+            }
+        }
+
+        private void CheckECheckInSubmition()
+        {
+            try
+            {
+                ServicesProvider.ECheckInService.CheckECheckInSubmition();
             }
             catch (Exception ex)
             {

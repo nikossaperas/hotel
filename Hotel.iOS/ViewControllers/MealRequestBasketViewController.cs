@@ -678,7 +678,11 @@ namespace Hotel.iOS
 				{
 					if (this.MealRequest?.Key != null && this.MealRequest.Status == Enums.MealRequestStatus.Received)
 					{
-						var iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelMealServiceRequest", ExpirationHandler);
+						nint iOSTaskId = default;
+						iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelMealServiceRequest", expirationHandler:()=> {
+							Analytics.TrackEvent("Canceling Meal Service Request on background expired");
+							UIApplication.SharedApplication.EndBackgroundTask(iOSTaskId);
+						});
 
 						string firebaseUserToken = string.Empty;
 						ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler((token, error) => { firebaseUserToken = token; }));
@@ -702,12 +706,7 @@ namespace Hotel.iOS
 			{
 				Crashes.TrackError(ex);
 			}
-		}
-
-		private void ExpirationHandler()
-		{
-			Analytics.TrackEvent("Canceling Meal Service Request on background expired");
-		}
+		}				
 
 		public void SetNotesText(string text)
 		{
