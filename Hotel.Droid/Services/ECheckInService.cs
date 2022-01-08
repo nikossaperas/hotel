@@ -19,8 +19,7 @@ namespace Hotel.Droid.Services
 
 			return bool.Parse(isECheckinServiceCompleted);
 		}
-
-		//TODO:Call this method on Log out!
+		 
 		public void ResetECheckIn()
 		{
 			SecureStorage.SetAsync("ECheckInCopmleted", bool.FalseString).GetAwaiter().GetResult();

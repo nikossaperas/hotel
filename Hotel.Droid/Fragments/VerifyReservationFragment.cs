@@ -144,11 +144,13 @@ namespace Hotel.Droid.Fragments
 			if (this.VerifyResevationClickRegulator.GetAndSet(nameof(VerifyReservationFragment)))
 				return;
 
+			ServicesProvider.ECheckInService.ResetECheckIn();
 			await ServicesProvider.Account.Logout();
-
+			
 			this.VerifyResevationClickRegulator.Reset(nameof(VerifyReservationFragment));
 
-			InitFlow();
+			await SetMobileClientORPartnerUI();
+			SetECheckInButton();			
 		}
 
 		private void SubmitButton_Click(object sender, EventArgs e)
@@ -207,7 +209,75 @@ namespace Hotel.Droid.Fragments
 		}
 
 		private void InitFlow()
-		{	
+		{
+			SetECheckInButton();
+
+			Task.Run(async () =>
+			{
+			  await SetMobileClientORPartnerUI();
+			});
+		}
+
+		private async Task SetMobileClientORPartnerUI()
+		{
+			string isPartner = await SecureStorage.GetAsync("isPartner");
+
+			if (!string.IsNullOrEmpty(isPartner) && bool.Parse(isPartner))
+			{
+				MainThread.BeginInvokeOnMainThread(() =>
+				{
+					//Verify that the Fragment is not destroyed after getting the response  
+					if (!this.IsAdded) return;
+
+					logOutButton.Visibility = ViewStates.Visible;
+					verifyReservationCardView.Visibility = ViewStates.Gone;
+					partnerCardView.Visibility = ViewStates.Visible;
+					explanatoryTextView.Text = this.Activity.GetString(Resource.String.verify_partners_explenatorytext);
+					eCheckInButton.Visibility = ViewStates.Gone;
+				});
+			}
+			else
+			{
+				bool validReservation = await ServicesProvider.Account.ValidReservation();
+				bool isCurrentDateBeforeCheckOutDate = await ServicesProvider.Account.IsCurrentDateBeforeCheckOutDate();
+				if (validReservation && isCurrentDateBeforeCheckOutDate)
+				{
+					string roomNumber = await SecureStorage.GetAsync("RoomNumber");
+					string checkoutDate = await SecureStorage.GetAsync("CheckoutDate");
+
+					MainThread.BeginInvokeOnMainThread(() =>
+					{
+						//Verify that the Fragment is not destroyed after getting the response  
+						if (!this.IsAdded) return;
+
+						logOutButton.Visibility = ViewStates.Visible;
+						explanatoryTextView.Text = String.Format(this.Activity.GetString(Resource.String.verify_reservation_already_verified), roomNumber, checkoutDate);
+						verifyReservationCardView.Visibility = ViewStates.Gone;
+						partnerCardView.Visibility = ViewStates.Gone;
+						eCheckInButton.Visibility = ViewStates.Visible;
+					});
+
+
+				}
+				else
+				{
+					MainThread.BeginInvokeOnMainThread(() =>
+					{
+						//Verify that the Fragment is not destroyed after getting the response  
+						if (!this.IsAdded) return;
+
+						logOutButton.Visibility = ViewStates.Gone;
+						explanatoryTextView.Text = this.Activity.GetString(Resource.String.verify_reservation_explenatorytext);
+						verifyReservationCardView.Visibility = ViewStates.Visible;
+						partnerCardView.Visibility = ViewStates.Gone;
+						eCheckInButton.Visibility = ViewStates.Gone;
+					});
+				}
+			}
+		}
+
+		private void SetECheckInButton()
+		{
 			bool isECheckInCompleted = ServicesProvider.ECheckInService.IsECheckinServiceCompleted();
 			if (!isECheckInCompleted)
 			{
@@ -219,65 +289,6 @@ namespace Hotel.Droid.Fragments
 				this.eCheckInButton.Text = "E-CHECKEDIN";
 				this.eCheckInButton.SetBackgroundResource(Resource.Drawable.button_green);
 			}
-
-			Task.Run(async () =>
-			{
-				string isPartner = await SecureStorage.GetAsync("isPartner");
-
-				if (!string.IsNullOrEmpty(isPartner) && bool.Parse(isPartner))
-				{
-					MainThread.BeginInvokeOnMainThread(() =>
-					{
-						//Verify that the Fragment is not destroyed after getting the response  
-						if (!this.IsAdded) return;
-
-						logOutButton.Visibility = ViewStates.Visible;
-						verifyReservationCardView.Visibility = ViewStates.Gone;
-						partnerCardView.Visibility = ViewStates.Visible;
-						explanatoryTextView.Text = this.Activity.GetString(Resource.String.verify_partners_explenatorytext);
-						eCheckInButton.Visibility = ViewStates.Gone;						 
-					});
-				}
-				else
-				{
-					bool validReservation = await ServicesProvider.Account.ValidReservation();
-					bool isCurrentDateBeforeCheckOutDate = await ServicesProvider.Account.IsCurrentDateBeforeCheckOutDate();
-					if (validReservation && isCurrentDateBeforeCheckOutDate)
-					{
-						string roomNumber = await SecureStorage.GetAsync("RoomNumber");
-						string checkoutDate = await SecureStorage.GetAsync("CheckoutDate");
-
-						MainThread.BeginInvokeOnMainThread(() =>
-						{
-							//Verify that the Fragment is not destroyed after getting the response  
-							if (!this.IsAdded) return;
-
-							logOutButton.Visibility = ViewStates.Visible;
-
-							explanatoryTextView.Text = String.Format(this.Activity.GetString(Resource.String.verify_reservation_already_verified), roomNumber, checkoutDate);
-							verifyReservationCardView.Visibility = ViewStates.Gone;
-							partnerCardView.Visibility = ViewStates.Gone;
-							eCheckInButton.Visibility = ViewStates.Visible;
-						});
-
-
-					}
-					else
-					{
-						MainThread.BeginInvokeOnMainThread(() =>
-						{
-							//Verify that the Fragment is not destroyed after getting the response  
-							if (!this.IsAdded) return;
-
-							logOutButton.Visibility = ViewStates.Gone;
-							explanatoryTextView.Text = this.Activity.GetString(Resource.String.verify_reservation_explenatorytext);
-							verifyReservationCardView.Visibility = ViewStates.Visible;
-							partnerCardView.Visibility = ViewStates.Gone;
-							eCheckInButton.Visibility = ViewStates.Gone;													
-						});
-					}
-				}
-			});
 		}
 
 		public void HandlePartnerSubmitResult(bool validPartnerCode, string message)

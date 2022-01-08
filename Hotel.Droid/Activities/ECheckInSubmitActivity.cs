@@ -15,10 +15,13 @@ using AndroidX.AppCompat.Widget;
 using Android.Graphics;
 using Android.Text.Method;
 using Google.Android.Material.Snackbar;
-using Hotel.Droid.CustomViews; 
+using Hotel.Droid.CustomViews;
 using AndroidX.Work;
 using Hotel.Droid.Workers;
+using Newtonsoft.Json;
+using System.IO;
  
+
 namespace Hotel.Droid.Activities
 {
 	[Activity(WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
@@ -117,7 +120,7 @@ namespace Hotel.Droid.Activities
 			this.SubmitButton.Click += SubmitButton_Click;
 		}
 
-		private async void SubmitButton_Click(object sender, EventArgs e)
+		private void SubmitButton_Click(object sender, EventArgs e)
 		{
 			try
 			{
@@ -126,28 +129,44 @@ namespace Hotel.Droid.Activities
 
 				//Show the loader
 				this.SubmitProgressBar.Visibility = ViewStates.Visible;
+
+				 _ = Task.Run(async () =>
+				 {
+					 string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+
+					 string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+
+					 string reservationCode = (await SecureStorage.GetAsync("ReservationCode")).ToString();
+
+					 string installationId = HotelApplication.Instance.InstallationId;
+
+					 byte[] termsOfServicePhotoByteArray = ServicesProvider.StaticDataHolder.GetStaticObject("ECheckInSignature") as byte[];
+					 string termsOfServicePhotoEncodedString = Convert.ToBase64String(termsOfServicePhotoByteArray);
+
+					 byte[] identificationDocumentByteArray = ServicesProvider.StaticDataHolder.GetStaticObject("ECheckInIdentificationDocument") as byte[];
+					 string identificationDocumentPhotoEncodedString = Convert.ToBase64String(identificationDocumentByteArray);
+
+					 ECheckInSubmitModel eCheckinModel = new ECheckInSubmitModel { ServerAPIToken = serverAPIToken, FirebaseUserToken = firebaseUserToken , ReservationCode = reservationCode, InstallationId = installationId, IdentificationDocumentPhotoEncodedString = identificationDocumentPhotoEncodedString, TermsOfServicePhotoEncodedString = termsOfServicePhotoEncodedString };
+
+					 StartUploadingProcess(JsonConvert.SerializeObject(eCheckinModel));
+
+					 ServicesProvider.ECheckInService.CompleteECheckInUplaod();
+
+					 ServicesProvider.StaticDataHolder.RemoveStaticObject("ECheckInSignature");
+					 ServicesProvider.StaticDataHolder.RemoveStaticObject("ECheckInIdentificationDocument");
+				 });
+
+				MainThread.BeginInvokeOnMainThread(() =>
+				{
+					//Hide the loader
+					this.SubmitProgressBar.Visibility = ViewStates.Gone;
+
+					this.MessageSnackBar = UIHelper.GetSnackBar(this.ParentView, "Your documents are uploading.You will be notified when completed.", Snackbar.LengthIndefinite);
+					this.MessageSnackBar.SetAction(GetString(Resource.String.OK), new ECheckInSubmitDialogListener(this));
+					this.MessageSnackBar.SetActionTextColor(Color.White);
+					this.MessageSnackBar.Show();
 				
-				//TODO:Do this in a new Task??
-
-				StartUploadingProcess(await SecureStorage.GetAsync("ServerAPIToken"),
-											await ServicesProvider.FirebaseClient.GetIdToken(),
-											(await SecureStorage.GetAsync("ReservationCode")).ToString(),
-											ServicesProvider.StaticDataHolder.GetStaticObject("ECheckInSignature") as byte[],
-											ServicesProvider.StaticDataHolder.GetStaticObject("ECheckInIdentificationDocument") as byte[],
-											HotelApplication.Instance.InstallationId);
-
-				ServicesProvider.ECheckInService.CompleteECheckInUplaod();
-
-				ServicesProvider.StaticDataHolder.RemoveStaticObject("ECheckInSignature");
-				ServicesProvider.StaticDataHolder.RemoveStaticObject("ECheckInIdentificationDocument");
-
-				//Hide the loader
-				this.SubmitProgressBar.Visibility = ViewStates.Gone;
-
-				this.MessageSnackBar = UIHelper.GetSnackBar(this.ParentView, "Your documents are uploading.You will be notified when completed.", Snackbar.LengthIndefinite);
-				this.MessageSnackBar.SetAction(GetString(Resource.String.OK), new ECheckInSubmitDialogListener(this));
-				this.MessageSnackBar.SetActionTextColor(Color.White);
-				this.MessageSnackBar.Show();				 
+				});
 			}
 			catch (Exception ex)
 			{
@@ -155,16 +174,12 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
-		private void StartUploadingProcess(string serverAPIToken,string firebaseUserToken,string reservationCode,byte[] eCheckInSignature,byte[] eCheckInIdentificationDocument,string installationId)
+		private void StartUploadingProcess(string body)
 		{
 			try
 			{
-				ServicesProvider.Cache.SetInFileCache("ServerAPIToken",serverAPIToken,TimeSpan.FromHours(24));
-				ServicesProvider.Cache.SetInFileCache("FirebaseUserToken", firebaseUserToken, TimeSpan.FromHours(24));
-				ServicesProvider.Cache.SetInFileCache("ReservationCode", reservationCode, TimeSpan.FromHours(24));
-				ServicesProvider.Cache.SetInFileCache("ECheckInSignature", Convert.ToBase64String(eCheckInSignature), TimeSpan.FromHours(24));
-				ServicesProvider.Cache.SetInFileCache("ECheckInIdentificationDocument", Convert.ToBase64String(eCheckInIdentificationDocument), TimeSpan.FromHours(24));
-				ServicesProvider.Cache.SetInFileCache("InstallationId", installationId, TimeSpan.FromHours(24));
+				string localpath = System.IO.Path.Combine(FileSystem.CacheDirectory, "tempfile.txt");
+				File.WriteAllText(localpath,body);
 
 				AndroidX.Work.Constraints constraints = new AndroidX.Work.Constraints.Builder().SetRequiredNetworkType(NetworkType.Connected).Build();
 
@@ -181,9 +196,9 @@ namespace Hotel.Droid.Activities
 			catch (Exception ex)
 			{
 				Crashes.TrackError(ex);
-			}			 
+			}
 		}
-		
+
 		protected override void OnResume()
 		{
 			Init();
