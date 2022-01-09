@@ -307,7 +307,7 @@ namespace Hotel.Droid.Activities
 
 						if (!string.IsNullOrEmpty(hotelShopProductsJsonString))
 						{
-							ServicesProvider.Cache.Set(Enums.CacheItem.HotelShopProducts.ToString(), hotelShopProductsJsonString, TimeSpan.MaxValue);
+							ServicesProvider.Cache.Set(Enums.CacheItem.HotelShopProducts.ToString(), hotelShopProductsJsonString, TimeSpan.FromDays(360));
 							this.SelectedCategoryIndex = 0;
 						}
 						else
