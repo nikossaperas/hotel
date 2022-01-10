@@ -1,56 +1,70 @@
-﻿// WARNING
+// WARNING
 //
-// This file has been generated automatically by Visual Studio from the outlets and
-// actions declared in your storyboard file.
-// Manual changes to this file will not be maintained.
+// This file has been generated automatically by Visual Studio to store outlets and
+// actions made in the UI designer. If it is removed, they will be lost.
+// Manual changes to this file may not be handled correctly.
 //
 using Foundation;
-using System;
 using System.CodeDom.Compiler;
-using UIKit;
 
 namespace Hotel.iOS
 {
-    [Register ("ContactViewController")]
-    partial class ContactViewController
-    {
-        [Outlet]
-        [GeneratedCode ("iOS Designer", "1.0")]
-        UIKit.UIButton MailUIButton { get; set; }
+	[Register ("ContactViewController")]
+	partial class ContactViewController
+	{
+		[Outlet]
+		UIKit.UIButton ComplaintsUIButton { get; set; }
 
-        [Outlet]
-        [GeneratedCode ("iOS Designer", "1.0")]
-        UIKit.UIView MailUIView { get; set; }
+		[Outlet]
+		UIKit.UIView ComplaintsUIView { get; set; }
 
-        [Outlet]
-        [GeneratedCode ("iOS Designer", "1.0")]
-        UIKit.UIButton PhoneUIButton { get; set; }
+		[Outlet]
+		[GeneratedCode ("iOS Designer", "1.0")]
+		UIKit.UIButton MailUIButton { get; set; }
 
-        [Outlet]
-        [GeneratedCode ("iOS Designer", "1.0")]
-        UIKit.UIView PhoneUIView { get; set; }
+		[Outlet]
+		[GeneratedCode ("iOS Designer", "1.0")]
+		UIKit.UIView MailUIView { get; set; }
 
-        void ReleaseDesignerOutlets ()
-        {
-            if (MailUIButton != null) {
-                MailUIButton.Dispose ();
-                MailUIButton = null;
-            }
+		[Outlet]
+		[GeneratedCode ("iOS Designer", "1.0")]
+		UIKit.UIButton PhoneUIButton { get; set; }
 
-            if (MailUIView != null) {
-                MailUIView.Dispose ();
-                MailUIView = null;
-            }
+		[Outlet]
+		[GeneratedCode ("iOS Designer", "1.0")]
+		UIKit.UIView PhoneUIView { get; set; }
+		
+		void ReleaseDesignerOutlets ()
+		{
+			if (MailUIButton != null) {
+				MailUIButton.Dispose ();
+				MailUIButton = null;
+			}
 
-            if (PhoneUIButton != null) {
-                PhoneUIButton.Dispose ();
-                PhoneUIButton = null;
-            }
+			if (MailUIView != null) {
+				MailUIView.Dispose ();
+				MailUIView = null;
+			}
 
-            if (PhoneUIView != null) {
-                PhoneUIView.Dispose ();
-                PhoneUIView = null;
-            }
-        }
-    }
+			if (PhoneUIButton != null) {
+				PhoneUIButton.Dispose ();
+				PhoneUIButton = null;
+			}
+
+			if (PhoneUIView != null) {
+				PhoneUIView.Dispose ();
+				PhoneUIView = null;
+			}
+
+			if (ComplaintsUIButton != null) {
+				ComplaintsUIButton.Dispose ();
+				ComplaintsUIButton = null;
+			}
+
+			if (ComplaintsUIView != null) {
+				ComplaintsUIView.Dispose ();
+				ComplaintsUIView = null;
+			}
+		}
+	}
 }

@@ -33,7 +33,6 @@ namespace Framework.Helpers
 		{
 			return $"https://{Constants.ApplicationDomain}/UpdateStatus/BreakfastRequest/{updateItemKey}/{newStatus}/{partnerInstallationId ?? "NaN"}";
 		}
-
 		public static string GetChargeTheRoomUrl(string serviceType, string requestKey)
 		{
 			return $"https://{Constants.ApplicationDomain}/ChargeTheRoom/{requestKey}/{serviceType}";
@@ -148,6 +147,7 @@ namespace Framework.Helpers
 		{
 			return $"https://{Constants.ApplicationDomain}/InfoItemsImages/{imageName}";
 		}
+
 		public static string GetVerifyPartnerUrl(string partnerCode, string installationId)
 		{
 			return $"https://{Constants.ApplicationDomain}/VerifyPartner/{partnerCode}/{installationId}";
@@ -207,5 +207,15 @@ namespace Framework.Helpers
 		{
 			return $"https://{Constants.ApplicationDomain}/StoreECheckInData";			 
 		}
+
+		public static string GetHasCustomerECheckedInUrl(string reservationCode)
+		{
+			return $"https://{Constants.ApplicationDomain}/HasCustomerECheckedIn/{reservationCode}";
+		}
+
+		public static string GetPostComplaintUrl()
+		{
+			return $"https://{Constants.ApplicationDomain}/NewComplaint";
+		} 
 	}
 }

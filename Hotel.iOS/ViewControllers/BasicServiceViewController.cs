@@ -313,7 +313,7 @@ namespace Hotel.iOS.ViewControllers
 				}
 				else
 				{
-					Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+					MainThread.BeginInvokeOnMainThread(() =>
 					{
 						ServiceRequestButtonStopLoading();
 					});
@@ -590,7 +590,11 @@ namespace Hotel.iOS.ViewControllers
 
 					if (this.BasicServiceRequest.Status == cancellableStatus)
 					{
-						var iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelBasicServiceRequest", ExpirationHandler);
+						nint iOSTaskId = default;
+						iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelBasicServiceRequest", expirationHandler: ()=> {
+							Analytics.TrackEvent("Canceling Basic Service Request on background expired");
+							UIApplication.SharedApplication.EndBackgroundTask(iOSTaskId);														
+						});
 
 						string firebaseUserToken = string.Empty;
 						ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler((token, error) => { firebaseUserToken = token; }));
@@ -623,7 +627,11 @@ namespace Hotel.iOS.ViewControllers
 				{
 					if (this.BasicServiceRequest?.Key != null)
 					{
-						var iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelBasicServiceRequest", ExpirationHandler);
+						nint iOSTaskId = default;
+						iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelBasicServiceRequest", expirationHandler:()=> {
+							Analytics.TrackEvent("Updating Basic Service Request on background expired");
+							UIApplication.SharedApplication.EndBackgroundTask(iOSTaskId);
+						});
 
 						string firebaseUserToken = string.Empty;
 						ServicesProvider.FirebaseClient.User.GetIdToken(new Firebase.Auth.AuthTokenHandler((token, error) => { firebaseUserToken = token; }));
@@ -646,11 +654,6 @@ namespace Hotel.iOS.ViewControllers
 			{
 				Crashes.TrackError(ex);
 			}
-		}
-
-		private void ExpirationHandler()
-		{
-			Analytics.TrackEvent("Canceling Basic Service Request on background expired");
 		}
 
 		public void ServiceRequestButtonStopLoading()

@@ -10,6 +10,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Collections.Generic;
 using ICSharpCode.SharpZipLib.Zip;
+using Framework.Helpers;
 
 namespace Api.Services.ECheckIn
 {
@@ -19,13 +20,15 @@ namespace Api.Services.ECheckIn
 		private ApiConfiguration ApiConfiguration { get; set; }
 		private IWebHostEnvironment WebHostEnvironment { get; set; }
 		private IReservationService ReservationService { get; set; }
+		private IAzureNotificationsService AzureNotificationsService { get; set; }
 
-		public ECheckInService(ILogger<ECheckInService> logger, IReservationService reservationService, IOptionsSnapshot<ApiConfiguration> apiConfiguration, IWebHostEnvironment webHostEnvironment)
+		public ECheckInService(ILogger<ECheckInService> logger,IAzureNotificationsService azureNotificationsService, IReservationService reservationService, IOptionsSnapshot<ApiConfiguration> apiConfiguration, IWebHostEnvironment webHostEnvironment)
 		{
 			this.Logger = logger;
 			this.ApiConfiguration = apiConfiguration.Value;
 			this.WebHostEnvironment = webHostEnvironment;
 			this.ReservationService = reservationService;
+			this.AzureNotificationsService = azureNotificationsService;
 		}
 
 		public void StoreECheckInData(ECheckInModel eCheckInModel)
@@ -48,7 +51,14 @@ namespace Api.Services.ECheckIn
 
 				byte[] termsOdServiceDocumentKey = AESOperations.EncyptedTextAndStoreToFile(termsOfServiceImagePath, eCheckInModel.TermsOfServicePhotoEncodedString);
 
-				this.ReservationService.StoreECheckInKeyForReservation(eCheckInModel.ReservationCode,identificationDocumentKey,termsOdServiceDocumentKey);
+				this.ReservationService.StoreECheckInKeyForReservation(eCheckInModel.ReservationCode, identificationDocumentKey, termsOdServiceDocumentKey);
+
+				//Send notification to the customer
+				this.Logger.LogInformation($"Sending ECheckIn notification on {Utils.GetCurrentLocalDateTime():dd/MM/yyyy HH:mm} to tag: {eCheckInModel.InstallationId}");
+				
+				Task.Run(async () => {
+					await this.AzureNotificationsService.SendECheckInNotification($"Your E-Checkin documents have been submited!", eCheckInModel.InstallationId);
+				});
 			}
 			catch (Exception ex)
 			{
@@ -114,6 +124,14 @@ namespace Api.Services.ECheckIn
 			eCheckInFiles.Add(new ECheckInFile { Content = termsOfServiceFile, FileName = "TermsOfService", Mime = "jpg" });
 
 			return await GetZipArchive(eCheckInFiles, this.ApiConfiguration.Settings.ApiSettings.AdministratorPassword);
+		}
+
+		public async Task<bool> CheckInFilesExist(string reservationCode)
+		{
+			byte[] identificationDocumentFile = await GetIdenticationDocumentFile(reservationCode);
+			byte[] termsOfServiceFile = await GetTermsOfServiceFile(reservationCode);
+
+			return identificationDocumentFile != null && termsOfServiceFile != null;
 		}
 
 		private async Task<byte[]> GetZipArchive(List<ECheckInFile> inMemoryFiles, string password)

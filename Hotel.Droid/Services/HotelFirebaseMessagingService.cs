@@ -194,6 +194,10 @@ namespace Hotel.Droid.Services
 			{
 				contentTitle = "Requested Service Response";
 			}
+			else if (eventNotificationId == (int)Enums.NotificationType.ECheckIn)
+			{
+				contentTitle = "E-CheckIn documents submition";
+			}
 
 			return contentTitle;
 		}
@@ -222,6 +226,10 @@ namespace Hotel.Droid.Services
 				notificationActivityType = typeof(BasicNotificationActivity);
 			}
 			else if (eventNotificationId == (int)Enums.NotificationType.DidYouKnow)
+			{
+				notificationActivityType = typeof(BasicNotificationActivity);
+			}
+			else if (eventNotificationId == (int)Enums.NotificationType.ECheckIn)
 			{
 				notificationActivityType = typeof(BasicNotificationActivity);
 			}

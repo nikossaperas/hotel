@@ -699,7 +699,7 @@ namespace Hotel.Droid.Activities
 							if (isRealTimeResultResponse.IsSuccessStatusCode)
 							{
 								hotelConfigurationJsonString = await isRealTimeResultResponse.Content.ReadAsStringAsync();
-								ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(), hotelConfigurationJsonString, TimeSpan.MaxValue);
+								ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(), hotelConfigurationJsonString, TimeSpan.FromDays(360));
 							}
 						};
 

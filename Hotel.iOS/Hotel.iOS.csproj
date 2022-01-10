@@ -535,6 +535,10 @@
     <Compile Include="Interfaces\IECheckInService.cs" />
     <Compile Include="Services\ECheckInService.cs" />
     <BundleResource Include="Resources\did_you_know_notification.json" />
+    <Compile Include="ViewControllers\ComplaintsViewController.cs" />
+    <Compile Include="ViewControllers\ComplaintsViewController.designer.cs">
+      <DependentUpon>ComplaintsViewController.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">
@@ -1308,6 +1312,12 @@
     <ImageAsset Include="Assets.xcassets\Identity.imageset\Identity%403x.jpg">
       <Visible>false</Visible>
     </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Meh.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Meh.imageset\Meh.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -1467,6 +1477,7 @@
     <Folder Include="Assets.xcassets\WineImageLoading.imageset\" />
     <Folder Include="CustomViews\SignaturePad\" />
     <Folder Include="Assets.xcassets\Identity.imageset\" />
+    <Folder Include="Assets.xcassets\Meh.imageset\" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup />

@@ -272,7 +272,7 @@ namespace Hotel.Droid.Activities
 							if (hotelConfigurationResultResponse.IsSuccessStatusCode)
 							{
 								hotelConfigurationJsonString = await hotelConfigurationResultResponse.Content.ReadAsStringAsync();
-								ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(), hotelConfigurationJsonString, TimeSpan.MaxValue);
+								ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(), hotelConfigurationJsonString, TimeSpan.FromDays(360));
 							}
 						}
 

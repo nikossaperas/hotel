@@ -50,8 +50,8 @@ namespace Hotel.Droid.Activities
 
 		public void Init()
 		{
-			bool isECheckInComplted = ServicesProvider.ECheckInService.IsECheckinServiceCompleted();
-			if (isECheckInComplted)
+			bool isECheckInUploadComplted = ServicesProvider.ECheckInService.IsECheckinServiceUploadCompleted();
+			if (isECheckInUploadComplted)
 				Finish();
 
 			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);

@@ -184,11 +184,29 @@ namespace Api.Services.Reservations
 			catch (Exception ex)
 			{
 				this.Logger.LogError(ex, ex.Message);
+				throw ex;
 			}
 		}
 
 		public async Task StoreECheckInKeyForReservation(string reservationCode, byte[] eCheckInIdentificationDocumentKey, byte[] eCheckInTermsOfServiceDocumentKey)
 		{
+			try
+			{
+				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				{
+					await connection.ExecuteAsync("Delete ClientsECheckInKeys Where ReservationCode = @ReservationCode",
+					new
+					{
+						@ReservationCode = reservationCode					 
+					});
+				}
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+				throw;
+			}
+
 			try
 			{
 				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
@@ -205,8 +223,10 @@ namespace Api.Services.Reservations
 			catch (Exception ex)
 			{
 				this.Logger.LogError(ex, ex.Message);
+				throw;
 			}
 		}
+		
 		public async Task<Reservation> GetReservation(string reservationCode)
 		{
 			Reservation reservation = null;

@@ -31,7 +31,8 @@ namespace Hotel.Droid.Activities
 
 			SetContentView(Resource.Layout.activity_splash);
 			SetResizeDimensions();
-			VerifyReservationFromInstallReferer();
+			CheckECheckInSubmition();
+			VerifyReservationFromInstallReferer();			
 		}
 
 		private void VerifyReservationFromInstallReferer()
@@ -41,6 +42,18 @@ namespace Hotel.Droid.Activities
 				ServicesProvider.GooglePlayInstallReferrerService.VerifyReservationFromInstallReferrer();
 			}
 			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+			}
+		}
+
+		private void CheckECheckInSubmition()
+		{
+			try
+			{
+				ServicesProvider.ECheckInService.CheckECheckInSubmition();
+			}
+			catch(Exception ex)
 			{
 				Crashes.TrackError(ex);
 			}

@@ -49,12 +49,13 @@ namespace Hotel.Droid.Services
 		}
 
 		public void Set(string key, string value, TimeSpan expireIn)
-		{
-			if (_inMemoryKeys.Contains(key))
-			{
-				_inMemoryCache.Set(key, value, expireIn);
-			}
+		{	
+			_inMemoryCache.Set(key, value, expireIn);
+			_decorated.Set(key, value, expireIn);
+		}
 
+		public void SetInFileCache(string key, string value, TimeSpan expireIn)
+		{
 			_decorated.Set(key, value, expireIn);
 		}
 	}

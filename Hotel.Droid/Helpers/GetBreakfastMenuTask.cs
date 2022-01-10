@@ -36,7 +36,7 @@ namespace Hotel.Droid.Helpers
 
 					string menuJsonString = resultsresponse.Content.ReadAsStringAsync().Result;
 
-					ServicesProvider.Cache.Set(Enums.CacheItem.BreakfastMenu.ToString(), menuJsonString, TimeSpan.MaxValue);
+					ServicesProvider.Cache.Set(Enums.CacheItem.BreakfastMenu.ToString(), menuJsonString, TimeSpan.FromDays(360));
 
 					this.breakfastMenuModel = JsonConvert.DeserializeObject<BreakfastMenu>(menuJsonString);
 				};
