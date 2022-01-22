@@ -85,4 +85,20 @@
 
     </androidx.cardview.widget.CardView>
 
+     <RadioGroup
+            android:id="@+id/payments_monitor_matching_reservations_radio_group"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_margin="5dp"
+            android:padding="2dp"            
+            app:layout_constraintStart_toStartOf="parent"            
+            app:layout_constraintTop_toBottomOf="@+id/payments_monitor_cardview">                   
+            <RadioButton
+                android:id="@+id/transfer_request_location_from_map_checkbox"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Location from Map"/>
+        </RadioGroup>
+
 </androidx.constraintlayout.widget.ConstraintLayout>
