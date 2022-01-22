@@ -21,5 +21,6 @@ namespace Api.Interfaces
 		Task CreatePMSReservations();
 		Task<IEnumerable<Reservation>> GetReservationsForEmail(string email);
 		Task SendDailyQRCodeReservationMailToReception();
+		Task<IEnumerable<Reservation>> GetCurrentReservationsForRoomNumber(string roomNumber);
 	}
 }
