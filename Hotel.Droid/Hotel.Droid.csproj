@@ -94,6 +94,7 @@
     <Compile Include="Activities\ECheckInSubmitActivity.cs" />
     <Compile Include="Activities\ECheckInTermsActivity.cs" />
     <Compile Include="Activities\HotelShopActivity.cs" />
+    <Compile Include="Activities\PaymentsMonitorActivity.cs" />
     <Compile Include="Activities\ServiceNotImplementedActivity.cs" />
     <Compile Include="Activities\ContactActivity.cs" />
     <Compile Include="Activities\DoNotDisturbActivity.cs" />
@@ -1621,6 +1622,9 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\drawable\meh.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\activity_payments_monitor.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
