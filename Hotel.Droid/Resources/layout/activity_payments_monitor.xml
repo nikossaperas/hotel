@@ -49,6 +49,7 @@
                 android:textCursorDrawable="@drawable/custom_cursor"
                 android:layout_width="48dp"
                 android:maxLength="5"
+                android:gravity="center"
                 android:layout_height="wrap_content"
                 app:layout_constraintEnd_toStartOf="@+id/btn_payments_monitor_check_reservations"
                 app:layout_constraintStart_toStartOf="parent"
@@ -93,12 +94,7 @@
             android:layout_margin="5dp"
             android:padding="2dp"            
             app:layout_constraintStart_toStartOf="parent"            
-            app:layout_constraintTop_toBottomOf="@+id/payments_monitor_cardview">                   
-            <RadioButton
-                android:id="@+id/transfer_request_location_from_map_checkbox"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Location from Map"/>
+            app:layout_constraintTop_toBottomOf="@+id/payments_monitor_cardview"> 
         </RadioGroup>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

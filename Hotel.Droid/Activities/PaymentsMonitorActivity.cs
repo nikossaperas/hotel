@@ -4,6 +4,7 @@ using Android.OS;
 using Android.Views;
 using Android.Widget;
 using AndroidX.AppCompat.Widget;
+using AndroidX.ConstraintLayout.Widget;
 using Framework.Helpers;
 using Framework.Interfaces;
 using Framework.Models;
@@ -12,11 +13,13 @@ using Google.Android.Material.Tabs;
 using Hotel.Droid.Fragments;
 using Hotel.Droid.Helpers;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
+using Xamarin.Essentials;
 
 namespace Hotel.Droid.Activities
 {
@@ -58,12 +61,15 @@ namespace Hotel.Droid.Activities
 
 		public void Init()
 		{
+			this.ParentView = FindViewById<ConstraintLayout>(Resource.Id.activity_payments_monitor_constraint_layout);
 			this.RoomNumberEditText = this.FindViewById<AppCompatEditText>(Resource.Id.edit_text_payments_monitor_room_number);
 			this.CheckButton = this.FindViewById<Button>(Resource.Id.btn_payments_monitor_check_reservations);
 			this.CheckProgressBar = this.FindViewById<ProgressBar>(Resource.Id.payments_monitor_check_reservations_progress);
 			this.MatchingReservationsRadioGroup = this.FindViewById<RadioGroup>(Resource.Id.payments_monitor_matching_reservations_radio_group);
 
-			if (this.RoomNumberEditText == null || this.CheckButton == null || this.CheckProgressBar == null || this.MatchingReservationsRadioGroup == null)
+			if (this.ParentView==null || this.RoomNumberEditText == null
+				|| this.CheckButton == null || this.CheckProgressBar == null 
+				|| this.MatchingReservationsRadioGroup == null)
 				return;
 
 			BindSubscriptions();
@@ -72,7 +78,20 @@ namespace Hotel.Droid.Activities
 
 		private void InitFlow()
 		{
-			//Get the value from SelectedCheckedRadioButtonIdId saves in the bundle and set the radio button
+			//Get the value from SelectedCheckedRadioButtonIdId saved in the bundle and set the radio button
+			int selectedRadioButtonId = this.Intent?.GetIntExtra("SelectedCheckedRadioButtonIdId", default(int)) ?? default(int);
+			bool hasReservations = false;
+			for (int i = 0; i < this.MatchingReservationsRadioGroup.ChildCount; i++)
+			{
+				if (this.MatchingReservationsRadioGroup.GetChildAt(i) is RadioButton)
+				{
+					hasReservations = true;
+					break;
+				}
+			}
+			
+			if(hasReservations && selectedRadioButtonId!=default)
+				this.FindViewById<RadioButton>(selectedRadioButtonId).Checked = true;			
 		}
 
 		private void BindSubscriptions()
@@ -247,8 +266,14 @@ namespace Hotel.Droid.Activities
 
 					Func<Task> GetCurrentReservationsForRoomNumber = async () =>
 					{
+						string serverApiToken = await SecureStorage.GetAsync("ServerAPIToken");
+						httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverApiToken);
+
+						string partnerToken = await SecureStorage.GetAsync("PartnerToken");
+						httpClient.DefaultRequestHeaders.Add("PartnerToken", partnerToken);
+
 						HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetCurrentReservationsForRoomNumberUrl(this.RoomNumber));
-						this.Reservations = JsonConvert.DeserializeObject<List<Reservation>>(resultsResponse.Content.ReadAsStringAsync().Result);
+						this.Reservations = JsonConvert.DeserializeObject<List<Reservation>>(resultsResponse.Content.ReadAsStringAsync().Result, new JsonSerializerSettings { DateFormatString = "dd/MM/yyyy" });
 					};
 
 					GetCurrentReservationsForRoomNumber().Wait();
@@ -293,16 +318,16 @@ namespace Hotel.Droid.Activities
 			public GetServicesForReservationTask(PaymentsMonitorActivity paymentsMonitorActivity, string reservationCode)
 			{
 				this.weakActivity = new WeakReference<PaymentsMonitorActivity>(paymentsMonitorActivity);
-				this.reservationCode = reservationCode;	
-				
+				this.reservationCode = reservationCode;
+
 			}
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
-			{	
+			{
 				//TODO get all services from Firebase just like in the RequestedServices Fragment for that reservation code
 				this.reservationRequests = new List<IRequestModel>();
 
-				return null;	
+				return null;
 			}
 
 			protected override void OnPostExecute(Java.Lang.Object result)
