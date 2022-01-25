@@ -6,7 +6,7 @@ using System.Collections.Generic;
 namespace Framework.Models
 {
 	[ServiceRequestRoleHandler(new[] { Enums.Role.PartnersAdministrator,Enums.Role.Chef })]
-	public class WineRequest : IRequestModel
+	public class WineRequest : IPaidRequestModel, IRequestModel
 	{
 		public WineRequest()
 		{

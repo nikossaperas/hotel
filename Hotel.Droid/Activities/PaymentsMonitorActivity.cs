@@ -214,9 +214,13 @@ namespace Hotel.Droid.Activities
 						continue;
 
 					//Include only the paid services
-					if (Enums.PaymentType.All.Contains(nameof(type)))
+					foreach (var requestedService in requestedServicesByTypeList)
 					{
-						allRequestedServices.AddRange(requestedServicesByTypeList);
+						if (requestedService is IPaidRequestModel paidRequestModel)
+						{
+							if(!string.IsNullOrEmpty(paidRequestModel.PaymentMethod))
+								allRequestedServices.Add(requestedService);
+						}
 					}
 				}
 

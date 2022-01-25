@@ -6,7 +6,7 @@ using Framework.Models.Attributes;
 namespace Framework.Models
 {
 	[ServiceRequestRoleHandler(new[] { Enums.Role.PartnersAdministrator,Enums.Role.Chef })]
-	public class MealRequest : IRequestModel
+	public class MealRequest : IPaidRequestModel, IRequestModel
 	{
 		public MealRequest()
 		{

@@ -71,6 +71,8 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewData.Text = baggageRequest.ActionData;
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
 						itemHolder.TextViewTotal.Text = string.Empty;
+						itemHolder.TextViewPaymentMethod.Visibility = ViewStates.Gone;
+						itemHolder.TextViewPaymentMethod.Text = string.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.baggagesrequest);
 						itemHolder.ButtonInProgress.Visibility = ViewStates.Gone;
 						break;
@@ -82,7 +84,9 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewRequestedOn.Text = "Requested on: " + DroidUtils.GetDateFromUnixTimeMilliseconds(transferRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
 						itemHolder.TextViewData.Text = "From: " + transferRequest.PickUpAddress + "\n" + "To: " + transferRequest.DestinationAddress;
 						itemHolder.TextViewTotal.Visibility = ViewStates.Visible;
-						itemHolder.TextViewTotal.Text = $"Total: {transferRequest.Total}€" + GetPaymentMethodText(transferRequest.PaymentMethod);
+						itemHolder.TextViewTotal.Text = $"Total: {transferRequest.Total}€";
+						itemHolder.TextViewPaymentMethod.Visibility = ViewStates.Visible;
+						itemHolder.TextViewPaymentMethod.Text = GetPaymentMethodText(transferRequest.PaymentMethod);
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.ic_menu_transfer_request);
 						itemHolder.ButtonInProgress.Visibility = transferRequest.Status == Enums.TransferRequestStatus.InProgress ? ViewStates.Visible : ViewStates.Gone;
 						break;
@@ -95,6 +99,8 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewData.Text = "At: " + lateCheckOutRequest.ActionData;
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
 						itemHolder.TextViewTotal.Text = string.Empty;
+						itemHolder.TextViewPaymentMethod.Visibility = ViewStates.Gone;
+						itemHolder.TextViewPaymentMethod.Text = string.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.latecheckout);
 						itemHolder.ButtonInProgress.Visibility = ViewStates.Gone;
 						break;
@@ -107,6 +113,8 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewData.Text = "At: " + earlyCheckInRequest.ActionData;
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
 						itemHolder.TextViewTotal.Text = string.Empty;
+						itemHolder.TextViewPaymentMethod.Visibility = ViewStates.Gone;
+						itemHolder.TextViewPaymentMethod.Text = string.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.earlycheckin);
 						itemHolder.ButtonInProgress.Visibility = ViewStates.Gone;
 						break;
@@ -119,6 +127,8 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewData.Text = hotelShopRequest.ActionData;
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
 						itemHolder.TextViewTotal.Text = string.Empty;
+						itemHolder.TextViewPaymentMethod.Visibility = ViewStates.Gone;
+						itemHolder.TextViewPaymentMethod.Text = String.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.hoteinshoprequest);
 						itemHolder.ButtonInProgress.Visibility = ViewStates.Gone;
 						break;
@@ -131,6 +141,8 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewData.Text = $"Sunbed Number:{sunbedRequest.SunbedNumber} for {sunbedRequest.TimeInterval.GetDisplayText()}";
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
 						itemHolder.TextViewTotal.Text = string.Empty;
+						itemHolder.TextViewPaymentMethod.Visibility = ViewStates.Gone;
+						itemHolder.TextViewPaymentMethod.Text = String.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.sunbedrequest);
 						itemHolder.ButtonInProgress.Visibility = ViewStates.Gone;
 						break;
@@ -144,7 +156,9 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewRequestedOn.Text = "Requested on: " + DroidUtils.GetDateFromUnixTimeMilliseconds(mealRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
 						itemHolder.TextViewData.Text = mealRequest.HaveOnRestaurant ? "On the Restaurant" : "On the Room";
 						itemHolder.TextViewTotal.Visibility = ViewStates.Visible;
-						itemHolder.TextViewTotal.Text = $"Total: {mealRequest.Total}€" + GetPaymentMethodText(mealRequest.PaymentMethod);
+						itemHolder.TextViewTotal.Text = $"Total: {mealRequest.Total}€";
+						itemHolder.TextViewPaymentMethod.Visibility = ViewStates.Visible;
+						itemHolder.TextViewPaymentMethod.Text = GetPaymentMethodText(mealRequest.PaymentMethod);
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.ic_menu_meal_request);
 						itemHolder.ButtonInProgress.Visibility = ViewStates.Gone;
 						break;
@@ -157,6 +171,8 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewData.Text = "Items: " + amenitiesRequest.ActionData;
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
 						itemHolder.TextViewTotal.Text = string.Empty;
+						itemHolder.TextViewPaymentMethod.Visibility = ViewStates.Gone;
+						itemHolder.TextViewPaymentMethod.Text = string.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.amenitiesrequest);
 						itemHolder.ButtonInProgress.Visibility = ViewStates.Gone;
 						break;
@@ -169,6 +185,8 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewData.Text = aCOnDemandRequest.ActionData;
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
 						itemHolder.TextViewTotal.Text = string.Empty;
+						itemHolder.TextViewPaymentMethod.Visibility = ViewStates.Gone;
+						itemHolder.TextViewPaymentMethod.Text = string.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.acondeandrequest);
 						itemHolder.ButtonInProgress.Visibility = ViewStates.Gone;
 						break;
@@ -177,9 +195,11 @@ namespace Hotel.Droid.Adapters
 					{
 						itemHolder.TextViewTitle.Text = "Wine Request";
 						itemHolder.TextViewStatus.Text = "Status: " + wineRequest.Status.GetDisplayText();
-						itemHolder.TextViewRequestedOn.Text = "Requested on: " + DroidUtils.GetDateFromUnixTimeMilliseconds(wineRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");						
-						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
-						itemHolder.TextViewTotal.Text = $"Total: {wineRequest.Total}€" + GetPaymentMethodText(wineRequest.PaymentMethod);
+						itemHolder.TextViewRequestedOn.Text = "Requested on: " + DroidUtils.GetDateFromUnixTimeMilliseconds(wineRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
+						itemHolder.TextViewTotal.Visibility = ViewStates.Visible;
+						itemHolder.TextViewTotal.Text = $"Total: {wineRequest.Total}€";
+						itemHolder.TextViewPaymentMethod.Visibility = ViewStates.Visible;
+						itemHolder.TextViewPaymentMethod.Text = GetPaymentMethodText(wineRequest.PaymentMethod);
 						itemHolder.TextViewData.Text = string.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.cocktailrequest);
 						itemHolder.ButtonInProgress.Visibility = ViewStates.Gone;
@@ -192,6 +212,8 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewRequestedOn.Text = "Requested on: " + DroidUtils.GetDateFromUnixTimeMilliseconds(breakfastInBedRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
 						itemHolder.TextViewTotal.Text = string.Empty;
+						itemHolder.TextViewPaymentMethod.Visibility = ViewStates.Gone;
+						itemHolder.TextViewPaymentMethod.Text = string.Empty;
 						itemHolder.TextViewData.Text = string.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.breakfastinbedrequest);
 						itemHolder.ButtonInProgress.Visibility = ViewStates.Gone;
@@ -205,6 +227,8 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewData.Text = "Until: " + doNotDisturbRequest.ActionData;
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
 						itemHolder.TextViewTotal.Text = string.Empty;
+						itemHolder.TextViewPaymentMethod.Visibility = ViewStates.Gone;
+						itemHolder.TextViewPaymentMethod.Text = string.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.donotdisturbrequest);
 						itemHolder.ButtonInProgress.Visibility = ViewStates.Gone;
 						break;
@@ -216,7 +240,7 @@ namespace Hotel.Droid.Adapters
 		{
 			if (Enum.TryParse(paymentMethodString, out Enums.PaymentMethods paymentMethod))
 			{
-				return "\n" + $"({paymentMethod.GetDisplayText()})";
+				return $"({paymentMethod.GetDisplayText()})";
 			}
 
 			return string.Empty;

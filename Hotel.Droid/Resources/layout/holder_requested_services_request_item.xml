@@ -48,6 +48,22 @@
             app:layout_constraintEnd_toStartOf="@+id/requested_service_item_guideline"
             app:layout_constraintTop_toBottomOf="@+id/requested_service_item_image"/>
 
+         <TextView
+            android:id="@+id/requested_service_item_paymentmethod_textview"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/colorPrimary"            
+            android:textSize="10sp"            
+            android:textStyle="bold"
+            android:gravity="center"
+            android:fontFamily="@font/laila"
+            android:layout_margin="2dp"
+            android:lines="1"
+            android:singleLine="true"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/requested_service_item_guideline"
+            app:layout_constraintTop_toBottomOf="@+id/requested_service_item_total_textview"/>
+
         <Button
             android:id="@+id/requested_service_item_inprogress_button"
             android:layout_width="wrap_content"
@@ -62,7 +78,7 @@
             android:autoSizeTextType="uniform"
             app:layout_constraintEnd_toStartOf="@+id/requested_service_item_guideline"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/requested_service_item_total_textview"
+            app:layout_constraintTop_toBottomOf="@+id/requested_service_item_paymentmethod_textview"
             app:layout_constraintBottom_toBottomOf="parent">
 
         </Button>
