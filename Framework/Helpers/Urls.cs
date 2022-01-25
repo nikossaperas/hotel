@@ -33,6 +33,7 @@ namespace Framework.Helpers
 		{
 			return $"https://{Constants.ApplicationDomain}/UpdateStatus/BreakfastRequest/{updateItemKey}/{newStatus}/{partnerInstallationId ?? "NaN"}";
 		}
+		
 		public static string GetChargeTheRoomUrl(string serviceType, string requestKey)
 		{
 			return $"https://{Constants.ApplicationDomain}/ChargeTheRoom/{requestKey}/{serviceType}";
@@ -216,6 +217,11 @@ namespace Framework.Helpers
 		public static string GetPostComplaintUrl()
 		{
 			return $"https://{Constants.ApplicationDomain}/NewComplaint";
-		} 
+		}
+		
+		public static string GetCurrentReservationsForRoomNumberUrl(string roomNumber)
+		{
+			return $"https://{Constants.ApplicationDomain}/Reservations/GetCurrentReservationsForRoomNumber/{roomNumber}";
+		}
 	}
 }

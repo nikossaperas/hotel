@@ -94,6 +94,7 @@
     <Compile Include="Activities\ECheckInSubmitActivity.cs" />
     <Compile Include="Activities\ECheckInTermsActivity.cs" />
     <Compile Include="Activities\HotelShopActivity.cs" />
+    <Compile Include="Activities\PaymentsMonitorActivity.cs" />
     <Compile Include="Activities\ServiceNotImplementedActivity.cs" />
     <Compile Include="Activities\ContactActivity.cs" />
     <Compile Include="Activities\DoNotDisturbActivity.cs" />
@@ -192,6 +193,7 @@
     <Compile Include="Interfaces\IBreakfastRequestBasket.cs" />
     <Compile Include="Interfaces\ICache.cs" />
     <Compile Include="Interfaces\IECheckInService.cs" />
+    <Compile Include="Interfaces\IFirebaseRequestEventListener.cs" />
     <Compile Include="Interfaces\IGooglePlayInstallReferrerService.cs" />
     <Compile Include="Interfaces\IHotelAdapter.cs" />
     <Compile Include="Interfaces\IHotelShopBasket.cs" />
@@ -201,6 +203,7 @@
     <Compile Include="Listeners\BreakfastMenuVersionListener.cs" />
     <Compile Include="Listeners\BreakfastRequestMonitorItemClickListener.cs" />
     <Compile Include="Listeners\BreakfastRequestMonitorMenuItemClickListener.cs" />
+    <Compile Include="Listeners\FirebaseRequestEventListener.cs" />
     <Compile Include="Listeners\WineRequestMonitorItemClickListener.cs" />
     <Compile Include="Listeners\WineRequestMonitorMenuItemClickListener.cs" />
     <Compile Include="Services\BreakfastRequestBasket.cs" />
@@ -353,7 +356,7 @@
       <Version>6.2.0</Version>
     </PackageReference>
     <PackageReference Include="Com.Airbnb.Android.Lottie">
-      <Version>4.1.0</Version>
+      <Version>3.0.6</Version>
     </PackageReference>
     <PackageReference Include="Google.Apis.Auth">
       <Version>1.55.0</Version>
@@ -1621,6 +1624,9 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\drawable\meh.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\activity_payments_monitor.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.

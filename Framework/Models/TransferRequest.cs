@@ -6,7 +6,7 @@ using Newtonsoft.Json.Linq;
 namespace Framework.Models
 {
 	[ServiceRequestRoleHandler(new[] { Enums.Role.PartnersAdministrator, Enums.Role.Driver })]
-	public class TransferRequest : IRequestModel
+	public class TransferRequest : IPaidRequestModel, IRequestModel
 	{
 		public TransferRequest()
 		{
