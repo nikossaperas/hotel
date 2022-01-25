@@ -98,6 +98,7 @@ namespace Framework.Helpers
 			return $"https://{Constants.FirebaseApplicationName}/{collectionName}.json?orderBy=\"{filterProperty}\"&equalTo={filterValue}&access_token=";
 
 		}
+	
 		public static string ToPlural(string baseString)
 		{
 			return baseString + "s";

@@ -82,7 +82,7 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewRequestedOn.Text = "Requested on: " + DroidUtils.GetDateFromUnixTimeMilliseconds(transferRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
 						itemHolder.TextViewData.Text = "From: " + transferRequest.PickUpAddress + "\n" + "To: " + transferRequest.DestinationAddress;
 						itemHolder.TextViewTotal.Visibility = ViewStates.Visible;
-						itemHolder.TextViewTotal.Text = "Total: " + transferRequest.Total + "€";
+						itemHolder.TextViewTotal.Text = $"Total: {transferRequest.Total}€" + GetPaymentMethodText(transferRequest.PaymentMethod);
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.ic_menu_transfer_request);
 						itemHolder.ButtonInProgress.Visibility = transferRequest.Status == Enums.TransferRequestStatus.InProgress ? ViewStates.Visible : ViewStates.Gone;
 						break;
@@ -144,7 +144,7 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewRequestedOn.Text = "Requested on: " + DroidUtils.GetDateFromUnixTimeMilliseconds(mealRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
 						itemHolder.TextViewData.Text = mealRequest.HaveOnRestaurant ? "On the Restaurant" : "On the Room";
 						itemHolder.TextViewTotal.Visibility = ViewStates.Visible;
-						itemHolder.TextViewTotal.Text = "Total: " + mealRequest.Total + "€";
+						itemHolder.TextViewTotal.Text = $"Total: {mealRequest.Total}€" + GetPaymentMethodText(mealRequest.PaymentMethod);
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.ic_menu_meal_request);
 						itemHolder.ButtonInProgress.Visibility = ViewStates.Gone;
 						break;
@@ -179,7 +179,7 @@ namespace Hotel.Droid.Adapters
 						itemHolder.TextViewStatus.Text = "Status: " + wineRequest.Status.GetDisplayText();
 						itemHolder.TextViewRequestedOn.Text = "Requested on: " + DroidUtils.GetDateFromUnixTimeMilliseconds(wineRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");						
 						itemHolder.TextViewTotal.Visibility = ViewStates.Gone;
-						itemHolder.TextViewTotal.Text = string.Empty;
+						itemHolder.TextViewTotal.Text = $"Total: {wineRequest.Total}€" + GetPaymentMethodText(wineRequest.PaymentMethod);
 						itemHolder.TextViewData.Text = string.Empty;
 						itemHolder.ImageView.SetImageResource(Resource.Drawable.cocktailrequest);
 						itemHolder.ButtonInProgress.Visibility = ViewStates.Gone;
@@ -210,6 +210,16 @@ namespace Hotel.Droid.Adapters
 						break;
 					}
 			}
+		}
+
+		private string GetPaymentMethodText(string paymentMethodString)
+		{
+			if (Enum.TryParse(paymentMethodString, out Enums.PaymentMethods paymentMethod))
+			{
+				return "\n" + $"({paymentMethod.GetDisplayText()})";
+			}
+
+			return string.Empty;
 		}
 
 		public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int viewType)

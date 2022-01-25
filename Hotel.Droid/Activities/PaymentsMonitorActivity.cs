@@ -1,20 +1,27 @@
 ﻿using Android.App;
+using Android.Content;
 using Android.Content.PM;
 using Android.OS;
 using Android.Views;
+using Android.Views.InputMethods;
 using Android.Widget;
 using AndroidX.AppCompat.Widget;
 using AndroidX.ConstraintLayout.Widget;
+using AndroidX.RecyclerView.Widget;
+using Firebase.Database;
+using Framework.Common;
 using Framework.Helpers;
 using Framework.Interfaces;
 using Framework.Models;
 using Google.Android.Material.Snackbar;
-using Google.Android.Material.Tabs;
-using Hotel.Droid.Fragments;
+using Hotel.Droid.Adapters;
 using Hotel.Droid.Helpers;
+using Hotel.Droid.Interfaces;
+using Hotel.Droid.Listeners;
+using Hotel.Droid.Services;
 using Newtonsoft.Json;
-using Newtonsoft.Json.Converters;
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
@@ -25,14 +32,19 @@ namespace Hotel.Droid.Activities
 {
 	[Activity(ParentActivity = typeof(AdministrationActivity), WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 
-	public class PaymentsMonitorActivity : AbstractActivity
+	public class PaymentsMonitorActivity : AbstractActivity, IFirebaseRequestEventListener
 	{
 		private AppCompatEditText RoomNumberEditText;
 		private Button CheckButton;
-		private ProgressBar CheckProgressBar;
+		private ProgressBar CheckServicesProgressBar;
 		private ClickRegulator CheckClickRegulator;
 		private RadioGroup MatchingReservationsRadioGroup;
 		private AsyncTask GetServicesForReservationCodeTask;
+		private AsyncTask CheckCurrentReservationsForRoomNumberTask;
+		private RecyclerView RequestedServicesRecycler;
+		private ProgressBar GetServicesProgressBar;
+		private ConcurrentDictionary<Type, List<IRequestModel>> requestedServicesByTypeDictionary;
+		private ConcurrentDictionary<Type, Tuple<Query, IValueEventListener>> queriesListenersTypeDictionary;
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -61,16 +73,43 @@ namespace Hotel.Droid.Activities
 
 		public void Init()
 		{
+			if (requestedServicesByTypeDictionary == null)
+			{
+				requestedServicesByTypeDictionary = new ConcurrentDictionary<Type, List<IRequestModel>>();
+			}
+			else
+			{
+				requestedServicesByTypeDictionary.Clear();
+			}
+
+			if (queriesListenersTypeDictionary == null)
+			{
+				queriesListenersTypeDictionary = new ConcurrentDictionary<Type, Tuple<Query, IValueEventListener>>();
+			}
+			else
+			{
+				queriesListenersTypeDictionary.Clear();
+			}
+
+
 			this.ParentView = FindViewById<ConstraintLayout>(Resource.Id.activity_payments_monitor_constraint_layout);
 			this.RoomNumberEditText = this.FindViewById<AppCompatEditText>(Resource.Id.edit_text_payments_monitor_room_number);
 			this.CheckButton = this.FindViewById<Button>(Resource.Id.btn_payments_monitor_check_reservations);
-			this.CheckProgressBar = this.FindViewById<ProgressBar>(Resource.Id.payments_monitor_check_reservations_progress);
+			this.CheckServicesProgressBar = this.FindViewById<ProgressBar>(Resource.Id.payments_monitor_check_reservations_progress);
 			this.MatchingReservationsRadioGroup = this.FindViewById<RadioGroup>(Resource.Id.payments_monitor_matching_reservations_radio_group);
+			this.RequestedServicesRecycler = this.FindViewById<RecyclerView>(Resource.Id.payments_monitor_get_reservations_recyclerView);
+			this.GetServicesProgressBar = this.FindViewById<ProgressBar>(Resource.Id.payments_monitor_get_reservations_progress);
 
-			if (this.ParentView==null || this.RoomNumberEditText == null
-				|| this.CheckButton == null || this.CheckProgressBar == null 
-				|| this.MatchingReservationsRadioGroup == null)
+			if (this.ParentView == null || this.RoomNumberEditText == null
+				|| this.CheckButton == null || this.CheckServicesProgressBar == null
+				|| this.MatchingReservationsRadioGroup == null || this.RequestedServicesRecycler == null
+				|| this.GetServicesProgressBar == null)
 				return;
+
+			if (this.RequestedServicesRecycler.GetAdapter() == null)
+				this.RequestedServicesRecycler.SetAdapter(new RequestedServicesAdapter(new List<IRequestModel>()));
+
+			this.RequestedServicesRecycler.GetAdapter().NotifyDataSetChanged();
 
 			BindSubscriptions();
 			InitFlow();
@@ -78,20 +117,8 @@ namespace Hotel.Droid.Activities
 
 		private void InitFlow()
 		{
-			//Get the value from SelectedCheckedRadioButtonIdId saved in the bundle and set the radio button
-			int selectedRadioButtonId = this.Intent?.GetIntExtra("SelectedCheckedRadioButtonIdId", default(int)) ?? default(int);
-			bool hasReservations = false;
-			for (int i = 0; i < this.MatchingReservationsRadioGroup.ChildCount; i++)
-			{
-				if (this.MatchingReservationsRadioGroup.GetChildAt(i) is RadioButton)
-				{
-					hasReservations = true;
-					break;
-				}
-			}
-			
-			if(hasReservations && selectedRadioButtonId!=default)
-				this.FindViewById<RadioButton>(selectedRadioButtonId).Checked = true;			
+			this.RoomNumberEditText.Text = String.Empty;
+			ResetServicesResults();
 		}
 
 		private void BindSubscriptions()
@@ -103,7 +130,7 @@ namespace Hotel.Droid.Activities
 			this.MatchingReservationsRadioGroup.SetOnCheckedChangeListener(new MatchingReservationCheckChangedListener(this));
 		}
 
-		private void CheckButton_Click(object sender, System.EventArgs e)
+		private void CheckButton_Click(object sender, EventArgs e)
 		{
 			if (string.IsNullOrEmpty(this.RoomNumberEditText.Text))
 				return;
@@ -111,21 +138,21 @@ namespace Hotel.Droid.Activities
 			if (this.CheckClickRegulator.GetAndSet(nameof(CheckButton_Click)))
 				return;
 
-			ResetMatchingReservations();
+			ResetServicesResults();
 
-			this.CheckProgressBar.Visibility = ViewStates.Visible;
+			this.CheckServicesProgressBar.Visibility = ViewStates.Visible;
 
-			GetCurrentReservationsForRoomNumberTask getCurrentReservationsForRoomNumberTask = new GetCurrentReservationsForRoomNumberTask(this, this.RoomNumberEditText.Text);
-			getCurrentReservationsForRoomNumberTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+			this.CheckCurrentReservationsForRoomNumberTask = new CheckReservationsForRoomNumberTask(this, this.RoomNumberEditText.Text);
+			this.CheckCurrentReservationsForRoomNumberTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
-		public void HandleGetCurrentReservationsForRoomNumber(List<Reservation> reservations, string message)
+		public void HandleCheckCurrentReservationsForRoomNumber(List<Reservation> reservations, string message)
 		{
 			if (!UIHelper.IsActivityVisible(this))
 				return;
 
 			this.CheckClickRegulator.Reset(nameof(CheckButton_Click));
-			this.CheckProgressBar.Visibility = ViewStates.Gone;
+			this.CheckServicesProgressBar.Visibility = ViewStates.Gone;
 
 			if (reservations != null && message == null)
 			{
@@ -151,11 +178,78 @@ namespace Hotel.Droid.Activities
 			RadioButton radioBtn = this.FindViewById<RadioButton>(checkedRadioButtonId);
 			string reservationCode = radioBtn.Tag.ToString();
 			GetServicesForReservation(reservationCode);
+
+			//Hide the Keyboard
+			InputMethodManager imm = (InputMethodManager)(this).GetSystemService(Context.InputMethodService);
+			imm?.HideSoftInputFromWindow(this.ParentView.WindowToken, HideSoftInputFlags.None);
 		}
 
-		public void HandleReservationRequestsForRoomNumber(List<IRequestModel> reservationRequests)
+		public void HandleRequestedServices(Type type, List<IRequestModel> serviceModels)
 		{
+			//Verify that the Activity is Visible
+			if (!UIHelper.IsActivityVisible(this))
+				return;
 
+			requestedServicesByTypeDictionary.TryAdd(type, serviceModels.ConvertAll(i => (IRequestModel)i));
+
+			queriesListenersTypeDictionary.TryGetValue(type, out Tuple<Query, IValueEventListener> queriesListenersTuple);
+			if (queriesListenersTuple?.Item2 != null)
+				queriesListenersTuple.Item1?.RemoveEventListener(queriesListenersTuple.Item2);
+
+			queriesListenersTypeDictionary.TryRemove(type, out _);
+
+			if (requestedServicesByTypeDictionary.Keys.Count == Enum.GetNames(typeof(Enums.RoomServices)).Length + Enum.GetNames(typeof(Enums.HotelServices)).Length)
+			{
+				ICollection<Type> keys = requestedServicesByTypeDictionary.Keys;
+
+				if (!keys.Any())
+					return;
+
+				List<IRequestModel> allRequestedServices = new List<IRequestModel>();
+				foreach (Type key in keys)
+				{
+					requestedServicesByTypeDictionary.TryGetValue(key, out List<IRequestModel> requestedServicesByTypeList);
+
+					if (requestedServicesByTypeList == null || !requestedServicesByTypeList.Any())
+						continue;
+
+					//Include only the paid services
+					if (Enums.PaymentType.All.Contains(nameof(type)))
+					{
+						allRequestedServices.AddRange(requestedServicesByTypeList);
+					}
+				}
+
+				this.GetServicesProgressBar.Visibility = ViewStates.Gone;
+
+				if (allRequestedServices.Any())
+				{
+					allRequestedServices = allRequestedServices.OrderByDescending(s => DroidUtils.GetDateFromUnixTimeMilliseconds(s.RequestTime)).ToList();
+
+					this.RequestedServicesRecycler.SetLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.Vertical, false));
+					if (this.RequestedServicesRecycler.ItemDecorationCount == 0)
+					{
+						MarginItemDecoration itemDecoration = new MarginItemDecoration((int)Resources.GetDimension(Resource.Dimension.recycler_items_space));
+						this.RequestedServicesRecycler.AddItemDecoration(itemDecoration);
+					}
+
+					if (this.RequestedServicesRecycler.GetAdapter() is RequestedServicesAdapter requestedServicesAdapter)
+					{
+						requestedServicesAdapter.SetModel(allRequestedServices);
+						requestedServicesAdapter.NotifyDataSetChanged();
+					}
+					else
+					{
+						RequestedServicesAdapter newAdapter = new RequestedServicesAdapter(allRequestedServices);
+						this.RequestedServicesRecycler.SetAdapter(newAdapter);
+						this.RequestedServicesRecycler.GetAdapter().NotifyDataSetChanged();
+					}
+				}
+				else
+				{
+					UIHelper.ShowSnackBar(this, GetString(Resource.String.ZeroRequestedServices), Snackbar.LengthShort);
+				}
+			}
 		}
 
 		private void SetMatchingReservations(List<Reservation> reservations)
@@ -164,7 +258,7 @@ namespace Hotel.Droid.Activities
 			foreach (Reservation reservation in reservations)
 			{
 				var radioButton = new RadioButton(this.MatchingReservationsRadioGroup.Context);
-				radioButton.Text = $"{reservation.EMail ?? reservation.ReservationCode} - CheckIn:{reservation.CheckInDate.ToString("dd/MM/yyyy")} CheckOut: {reservation.CheckOutDate.ToString("dd/MM/yyyy")}";
+				radioButton.Text = $"{reservation.EMail ?? reservation.ReservationCode} \n CheckIn:{reservation.CheckInDate.ToString("dd/MM/yyyy")} CheckOut: {reservation.CheckOutDate.ToString("dd/MM/yyyy")}";
 				radioButton.Id = View.GenerateViewId();
 				radioButton.Tag = reservation.ReservationCode;
 				this.MatchingReservationsRadioGroup.AddView(radioButton);
@@ -174,16 +268,46 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
-		private void ResetMatchingReservations()
+		private void ResetServicesResults()
 		{
+			ResetCheckOperations();
+			ResetGetOperations();
+		}
+
+		private void ResetCheckOperations()
+		{
+			//Cancel any Check Operation
+			this.CheckCurrentReservationsForRoomNumberTask?.Cancel(true);
+			this.CheckServicesProgressBar.Visibility = ViewStates.Gone;
+
+			//Empty the RadioGroup
 			this.MatchingReservationsRadioGroup.RemoveAllViews();
+		}
+
+		private void ResetGetOperations()
+		{
+			//Cancel any Get Operation
+			this.GetServicesForReservationCodeTask?.Cancel(true);
+			this.GetServicesProgressBar.Visibility = ViewStates.Gone;
+
+			//Empty the Recycler
+			this.RequestedServicesRecycler.SetAdapter(new RequestedServicesAdapter(new List<IRequestModel>()));
+			this.RequestedServicesRecycler.GetAdapter().NotifyDataSetChanged();
+
+			//Clear the Dictionary
+			requestedServicesByTypeDictionary.Clear();
 		}
 
 		private void GetServicesForReservation(string reservationCode)
 		{
-			//TODO: Show the Getting Services Reservation loader
-			this.GetServicesForReservationCodeTask?.Cancel(true);
-			this.GetServicesForReservationCodeTask = new GetServicesForReservationTask(this, reservationCode);
+			//Clear any previous Results
+			ResetGetOperations();
+
+			//Show the Getting Services Reservation loader
+			this.GetServicesProgressBar.Visibility = ViewStates.Visible;
+
+			this.GetServicesForReservationCodeTask = new GetServicesForReservationTask(this, this.queriesListenersTypeDictionary, reservationCode);
+			this.GetServicesForReservationCodeTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
 		public void DisposeSubscriptions()
@@ -193,18 +317,14 @@ namespace Hotel.Droid.Activities
 			this.MatchingReservationsRadioGroup.SetOnCheckedChangeListener(null);
 
 			this.CheckButton.Click -= CheckButton_Click;
-		}
 
-		protected override void OnSaveInstanceState(Bundle outState)
-		{
-			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
+			this.CheckCurrentReservationsForRoomNumberTask?.Cancel(true);
+			this.CheckCurrentReservationsForRoomNumberTask = null;
 
-			int checkedRadioButtonId = this.MatchingReservationsRadioGroup.CheckedRadioButtonId;
-			if (checkedRadioButtonId != default)
-				existingExtras.PutInt("SelectedCheckedRadioButtonIdId", (int)checkedRadioButtonId);
+			this.GetServicesForReservationCodeTask?.Cancel(true);
+			this.GetServicesForReservationCodeTask = null;
 
-			this.Intent?.PutExtras(existingExtras);
-			base.OnSaveInstanceState(outState);
+			requestedServicesByTypeDictionary?.Clear();
 		}
 
 		protected override void OnStop()
@@ -215,10 +335,8 @@ namespace Hotel.Droid.Activities
 
 		protected override void OnDestroy()
 		{
-			//(this.ReservationRequestsRecycler?.GetAdapter() as IHotelAdapter)?.Destroy();
-			//this.ReservationRequestsRecycler?.GetAdapter()?.Dispose();
-			//this.ReservationRequestsRecycler.SetAdapter(null);
-
+			this.RequestedServicesRecycler?.GetAdapter()?.Dispose();
+			this.RequestedServicesRecycler.SetAdapter(null);
 			base.OnDestroy();
 		}
 
@@ -244,14 +362,14 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
-		private class GetCurrentReservationsForRoomNumberTask : AsyncTask
+		private class CheckReservationsForRoomNumberTask : AsyncTask
 		{
 			private WeakReference<PaymentsMonitorActivity> weakActivity;
 			private List<Reservation> Reservations;
 			private string RoomNumber;
 			private string message;
 
-			public GetCurrentReservationsForRoomNumberTask(PaymentsMonitorActivity paymentsMonitorActivity, string roomNumber)
+			public CheckReservationsForRoomNumberTask(PaymentsMonitorActivity paymentsMonitorActivity, string roomNumber)
 			{
 				this.weakActivity = new WeakReference<PaymentsMonitorActivity>(paymentsMonitorActivity);
 				this.RoomNumber = roomNumber;
@@ -305,35 +423,104 @@ namespace Hotel.Droid.Activities
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
 				this.weakActivity.TryGetTarget(out PaymentsMonitorActivity activity);
-				activity?.HandleGetCurrentReservationsForRoomNumber(this.Reservations, this.message);
+				activity?.HandleCheckCurrentReservationsForRoomNumber(this.Reservations, this.message);
 			}
 		}
 
 		private class GetServicesForReservationTask : AsyncTask
 		{
-			private WeakReference<PaymentsMonitorActivity> weakActivity;
+			private WeakReference<IFirebaseRequestEventListener> weakActivity;
+			private WeakReference<ConcurrentDictionary<Type, List<IRequestModel>>> weakRequestedServicesByTypeDictionary;
+			private WeakReference<ConcurrentDictionary<Type, Tuple<Query, IValueEventListener>>> weakQueriesListenersTypeDictionary;
 			private string reservationCode;
-			private List<IRequestModel> reservationRequests;
 
-			public GetServicesForReservationTask(PaymentsMonitorActivity paymentsMonitorActivity, string reservationCode)
+			public GetServicesForReservationTask(IFirebaseRequestEventListener paymentsMonitorActivity, ConcurrentDictionary<Type, Tuple<Query, IValueEventListener>> queriesListenersTypeDictionary, string reservationCode)
 			{
-				this.weakActivity = new WeakReference<PaymentsMonitorActivity>(paymentsMonitorActivity);
+				this.weakActivity = new WeakReference<IFirebaseRequestEventListener>(paymentsMonitorActivity);
 				this.reservationCode = reservationCode;
-
+				this.weakQueriesListenersTypeDictionary = new WeakReference<ConcurrentDictionary<Type, Tuple<Query, IValueEventListener>>>(queriesListenersTypeDictionary);
 			}
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
-				//TODO get all services from Firebase just like in the RequestedServices Fragment for that reservation code
-				this.reservationRequests = new List<IRequestModel>();
+				//Hotel Services						
+				CheckForRequestedServices<SunbedRequest>(reservationCode);
+				CheckForRequestedServices<HotelShopRequest>(reservationCode);
+				CheckForRequestedServices<EarlyCheckInRequest>(reservationCode);
+				CheckForRequestedServices<LateCheckOutRequest>(reservationCode);
+				CheckForRequestedServices<BaggageRequest>(reservationCode);
+				CheckForRequestedServices<TransferRequest>(reservationCode);
+
+				////Room Services
+				CheckForRequestedServices<ACOnDemandRequest>(reservationCode);
+				CheckForRequestedServices<WineRequest>(reservationCode);
+				CheckForRequestedServices<BreakfastRequest>(reservationCode);
+				CheckForRequestedServices<DoNotDisturbRequest>(reservationCode);
+				CheckForRequestedServices<MealRequest>(reservationCode);
+				CheckForRequestedServices<AmenitiesRequest>(reservationCode);
 
 				return null;
 			}
 
+			private void CheckForRequestedServices<T>(string reservationCode) where T : IRequestModel
+			{
+				this.weakQueriesListenersTypeDictionary.TryGetTarget(out ConcurrentDictionary<Type, Tuple<Query, IValueEventListener>> queriesListenersTypeDictionary);
+				if (queriesListenersTypeDictionary == null)
+					return;
+
+				queriesListenersTypeDictionary.TryGetValue(typeof(T), out Tuple<Query, IValueEventListener> queryListenerTuple);
+
+				if (queryListenerTuple?.Item2 != null)
+				{
+					queryListenerTuple?.Item1?.RemoveEventListener(queryListenerTuple.Item2);
+					queryListenerTuple?.Item1?.Dispose();
+				}
+
+				queriesListenersTypeDictionary.TryRemove(typeof(T), out _);
+
+				Query query = ServicesProvider.FirebaseClient.Instance
+						.GetReference(Utils.GetFirebaseCollectionName<T>())
+						.OrderByChild("ReservationCode").EqualTo(reservationCode);
+
+				this.weakActivity.TryGetTarget(out IFirebaseRequestEventListener activity);
+				if (activity == null)
+					return;
+
+				IValueEventListener listener = new FirebaseRequestEventListener(typeof(T), activity);
+
+				query.AddListenerForSingleValueEvent(listener);
+
+				queriesListenersTypeDictionary.TryAdd(typeof(T), new Tuple<Query, IValueEventListener>(query, listener));
+			}
+
+
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
-				this.weakActivity.TryGetTarget(out PaymentsMonitorActivity activity);
-				activity?.HandleReservationRequestsForRoomNumber(this.reservationRequests);
+
+			}
+
+			protected override void OnCancelled()
+			{
+				this.weakQueriesListenersTypeDictionary.TryGetTarget(out ConcurrentDictionary<Type, Tuple<Query, IValueEventListener>> queriesListenersTypeDictionary);
+				if (queriesListenersTypeDictionary == null)
+					return;
+
+				ICollection<Type> keys = queriesListenersTypeDictionary?.Keys;
+
+				if (keys == null || !keys.Any())
+					return;
+
+				foreach (Type key in keys)
+				{
+					queriesListenersTypeDictionary.TryGetValue(key, out Tuple<Query, IValueEventListener> queriesListenersTuple);
+
+					if (queriesListenersTuple?.Item2 != null)
+						queriesListenersTuple.Item1?.RemoveEventListener(queriesListenersTuple.Item2);
+				}
+
+				queriesListenersTypeDictionary?.Clear();
+
+				base.OnCancelled();
 			}
 		}
 	}

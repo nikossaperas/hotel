@@ -155,11 +155,15 @@ namespace Framework.Common
 			public const string MealRequest = nameof(MealRequest);
 
 			public const string WineRequest = nameof(WineRequest);
+			
+			public static string[] All = new string[] { TransferRequest, MealRequest , WineRequest };
 		}
 
 		public enum PaymentMethods
 		{
+			[DisplayText(Value = "Charged In Room")]
 			ChargeTheRoom,
+			[DisplayText(Value = "Credit Card")]
 			CreditCard
 		}
 
@@ -236,7 +240,7 @@ namespace Framework.Common
 			Events,
 			InformationItems,
 			HotelConfiguration,
-			HotelShopProducts			
+			HotelShopProducts
 		}
 
 		public enum SunbedRequestTimeInterval
