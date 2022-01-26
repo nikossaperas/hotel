@@ -5686,23 +5686,23 @@
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="RequestedServicesUITableViewCell" id="BvH-yy-Z2m" userLabel="RequestedServicesUITableViewCell" customClass="RequestedServicesUITableViewCell">
-                                        <rect key="frame" x="0.0" y="44.5" width="414" height="154"/>
+                                        <rect key="frame" x="0.0" y="44.5" width="414" height="187"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="BvH-yy-Z2m" id="VkD-o6-VEY">
-                                            <rect key="frame" x="0.0" y="0.0" width="414" height="154"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="414" height="187"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="0uN-z0-xpZ" userLabel="Card View">
-                                                    <rect key="frame" x="11" y="11" width="392" height="132"/>
+                                                    <rect key="frame" x="11" y="11" width="392" height="165"/>
                                                     <subviews>
                                                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="jEL-Za-Xeo" userLabel="Card Wrapper View">
-                                                            <rect key="frame" x="0.0" y="0.0" width="392" height="132"/>
+                                                            <rect key="frame" x="0.0" y="0.0" width="392" height="165"/>
                                                             <subviews>
                                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="0ad-VZ-NZn" userLabel="Parent Horizontal Stack View">
-                                                                    <rect key="frame" x="0.0" y="0.0" width="392" height="132"/>
+                                                                    <rect key="frame" x="0.0" y="0.0" width="392" height="165"/>
                                                                     <subviews>
                                                                         <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="11" translatesAutoresizingMaskIntoConstraints="NO" id="ntW-PW-Unv" userLabel="Left Vertical Stack View">
-                                                                            <rect key="frame" x="0.0" y="0.0" width="88" height="132"/>
+                                                                            <rect key="frame" x="0.0" y="0.0" width="88" height="165"/>
                                                                             <subviews>
                                                                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="GYN-nt-chb" userLabel="Request Item Button">
                                                                                     <rect key="frame" x="22" y="0.0" width="44" height="44"/>
@@ -5722,8 +5722,18 @@
                                                                                     <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                                     <nil key="highlightedColor"/>
                                                                                 </label>
+                                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="10" translatesAutoresizingMaskIntoConstraints="NO" id="h8t-oA-TXg" userLabel="Payment Method Label">
+                                                                                    <rect key="frame" x="11" y="88" width="66" height="22"/>
+                                                                                    <constraints>
+                                                                                        <constraint firstAttribute="height" constant="22" id="YHB-Q1-VtZ"/>
+                                                                                        <constraint firstAttribute="width" constant="66" id="nEo-Ln-O8z"/>
+                                                                                    </constraints>
+                                                                                    <fontDescription key="fontDescription" name="Laila-Light" family="Laila Light" pointSize="17"/>
+                                                                                    <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                                                                                    <nil key="highlightedColor"/>
+                                                                                </label>
                                                                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="zei-AY-HN5" userLabel="In Progress Button">
-                                                                                    <rect key="frame" x="22" y="88" width="44" height="44"/>
+                                                                                    <rect key="frame" x="22" y="121" width="44" height="44"/>
                                                                                     <color key="backgroundColor" red="0.67173939943313599" green="0.084162838757038103" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                                     <constraints>
                                                                                         <constraint firstAttribute="width" constant="44" id="8kp-TO-kOt"/>
@@ -5746,7 +5756,7 @@
                                                                             </constraints>
                                                                         </stackView>
                                                                         <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="11" translatesAutoresizingMaskIntoConstraints="NO" id="dQ8-YC-YQZ" userLabel="Right Vertical Stack View">
-                                                                            <rect key="frame" x="88" y="0.0" width="304" height="132"/>
+                                                                            <rect key="frame" x="88" y="16.5" width="304" height="132"/>
                                                                             <subviews>
                                                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="qGT-bn-LcD" userLabel="Request Type Title Label">
                                                                                     <rect key="frame" x="0.0" y="0.0" width="304" height="33"/>
@@ -5831,6 +5841,7 @@
                                             <outlet property="RequestedServiceItemButton" destination="GYN-nt-chb" id="name-outlet-GYN-nt-chb"/>
                                             <outlet property="RequestedServiceItemDataUILabel" destination="vhT-sf-Ggf" id="name-outlet-vhT-sf-Ggf"/>
                                             <outlet property="RequestedServiceItemInProgressButton" destination="zei-AY-HN5" id="name-outlet-zei-AY-HN5"/>
+                                            <outlet property="RequestedServiceItemPaymentMethodUILabel" destination="h8t-oA-TXg" id="VFY-hA-QaQ"/>
                                             <outlet property="RequestedServiceItemRequestedOnUILAbel" destination="abw-YK-2ws" id="name-outlet-abw-YK-2ws"/>
                                             <outlet property="RequestedServiceItemStatusUILabel" destination="8kQ-OI-zjQ" id="name-outlet-8kQ-OI-zjQ"/>
                                             <outlet property="RequestedServiceItemTotalLabel" destination="rQO-D1-893" id="name-outlet-rQO-D1-893"/>

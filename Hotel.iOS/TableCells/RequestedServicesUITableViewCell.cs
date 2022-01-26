@@ -84,6 +84,8 @@ namespace Hotel.iOS
 						this.RequestedServiceItemButton.ContentMode = UIViewContentMode.ScaleAspectFit;
 						this.RequestedServiceItemTotalLabel.Hidden = false;
 						this.RequestedServiceItemTotalLabel.Text = "Total: " + transferRequest.Total + "€";
+						this.RequestedServiceItemPaymentMethodUILabel.Hidden = false;
+						this.RequestedServiceItemPaymentMethodUILabel.Text = GetPaymentMethodText(transferRequest.PaymentMethod);
 						this.RequestedServiceItemInProgressButton.Hidden = transferRequest.Status != Enums.TransferRequestStatus.InProgress;
 						this.RequestedServiceItemTypeTitleUILabel.Text = "Transfer Request";
 						this.RequestedServiceItemStatusUILabel.Text = "Status: " + transferRequest.Status.GetDisplayText();
@@ -98,6 +100,8 @@ namespace Hotel.iOS
 						this.RequestedServiceItemButton.ContentMode = UIViewContentMode.ScaleAspectFit;
 						this.RequestedServiceItemTotalLabel.Hidden = false;
 						this.RequestedServiceItemTotalLabel.Text = "Total: " + mealRequest.Total + "€";
+						this.RequestedServiceItemPaymentMethodUILabel.Hidden = false;
+						this.RequestedServiceItemPaymentMethodUILabel.Text = GetPaymentMethodText(mealRequest.PaymentMethod);
 						this.RequestedServiceItemInProgressButton.Hidden = true;
 						this.RequestedServiceItemTypeTitleUILabel.Text = "Meal Request";
 						this.RequestedServiceItemStatusUILabel.Text = "Status: " + mealRequest.Status.GetDisplayText();
@@ -109,9 +113,11 @@ namespace Hotel.iOS
 					{
 						this.RequestedServiceItemButton.SetImage(UIImage.FromBundle("Sunbed"), forState: UIControlState.Normal);
 						this.RequestedServiceItemButton.TintColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB((float)27.0, (float)49.0, (float)71.0));
-						this.RequestedServiceItemButton.ContentMode = UIViewContentMode.ScaleAspectFit;
-						this.RequestedServiceItemTotalLabel.Hidden = false;
+						this.RequestedServiceItemButton.ContentMode = UIViewContentMode.ScaleAspectFit;						 
 						this.RequestedServiceItemTotalLabel.Hidden = true;
+						this.RequestedServiceItemTotalLabel.Text = string.Empty;
+						this.RequestedServiceItemPaymentMethodUILabel.Hidden = true;
+						this.RequestedServiceItemPaymentMethodUILabel.Text = string.Empty;
 						this.RequestedServiceItemInProgressButton.Hidden = true;
 						this.RequestedServiceItemTypeTitleUILabel.Text = "Sunbed Request";
 						this.RequestedServiceItemStatusUILabel.Text = "Status: " + sunbedRequest.Status.GetDisplayText();
@@ -124,8 +130,10 @@ namespace Hotel.iOS
 						this.RequestedServiceItemButton.SetImage(UIImage.FromBundle("HotelShop"), forState: UIControlState.Normal);
 						this.RequestedServiceItemButton.TintColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB((float)27.0, (float)49.0, (float)71.0));
 						this.RequestedServiceItemButton.ContentMode = UIViewContentMode.ScaleAspectFit;
-						this.RequestedServiceItemTotalLabel.Hidden = false;
 						this.RequestedServiceItemTotalLabel.Hidden = true;
+						this.RequestedServiceItemTotalLabel.Text = string.Empty;
+						this.RequestedServiceItemPaymentMethodUILabel.Hidden = true;
+						this.RequestedServiceItemPaymentMethodUILabel.Text = string.Empty;
 						this.RequestedServiceItemInProgressButton.Hidden = true;
 						this.RequestedServiceItemTypeTitleUILabel.Text = "Shop Request";
 						this.RequestedServiceItemStatusUILabel.Text = "Status: " + hotelShopRequest.Status.GetDisplayText();
@@ -153,8 +161,10 @@ namespace Hotel.iOS
 						this.RequestedServiceItemButton.SetImage(UIImage.FromBundle("LateCheckOut"), forState: UIControlState.Normal);
 						this.RequestedServiceItemButton.TintColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB((float)27.0, (float)49.0, (float)71.0));
 						this.RequestedServiceItemButton.ContentMode = UIViewContentMode.ScaleAspectFit;
-						this.RequestedServiceItemTotalLabel.Hidden = false;
 						this.RequestedServiceItemTotalLabel.Hidden = true;
+						this.RequestedServiceItemTotalLabel.Text = string.Empty;
+						this.RequestedServiceItemPaymentMethodUILabel.Hidden = true;
+						this.RequestedServiceItemPaymentMethodUILabel.Text = string.Empty;
 						this.RequestedServiceItemInProgressButton.Hidden = true;
 						this.RequestedServiceItemTypeTitleUILabel.Text = "Late Check Out Request";
 						this.RequestedServiceItemStatusUILabel.Text = "Status: " + lateCheckOutRequest.Status.GetDisplayText();
@@ -167,9 +177,11 @@ namespace Hotel.iOS
 					{
 						this.RequestedServiceItemButton.SetImage(UIImage.FromBundle("Baggage"), forState: UIControlState.Normal);
 						this.RequestedServiceItemButton.TintColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB((float)27.0, (float)49.0, (float)71.0));
-						this.RequestedServiceItemButton.ContentMode = UIViewContentMode.ScaleAspectFit;
-						this.RequestedServiceItemTotalLabel.Hidden = false;
+						this.RequestedServiceItemButton.ContentMode = UIViewContentMode.ScaleAspectFit;						 
 						this.RequestedServiceItemTotalLabel.Hidden = true;
+						this.RequestedServiceItemTotalLabel.Text = string.Empty;
+						this.RequestedServiceItemPaymentMethodUILabel.Hidden = true;
+						this.RequestedServiceItemPaymentMethodUILabel.Text = string.Empty;
 						this.RequestedServiceItemInProgressButton.Hidden = true;
 						this.RequestedServiceItemTypeTitleUILabel.Text = "Baggage Request";
 						this.RequestedServiceItemStatusUILabel.Text = "Status: " + baggageRequest.Status.GetDisplayText();
@@ -181,10 +193,12 @@ namespace Hotel.iOS
 					{
 						this.RequestedServiceItemButton.SetImage(UIImage.FromBundle("AirCondition"), forState: UIControlState.Normal);
 						this.RequestedServiceItemButton.TintColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB((float)27.0, (float)49.0, (float)71.0));
-						this.RequestedServiceItemButton.ContentMode = UIViewContentMode.ScaleAspectFit;
-						this.RequestedServiceItemTotalLabel.Hidden = false;
+						this.RequestedServiceItemButton.ContentMode = UIViewContentMode.ScaleAspectFit;						 
 						this.RequestedServiceItemTotalLabel.Hidden = true;
+						this.RequestedServiceItemTotalLabel.Text = string.Empty;
 						this.RequestedServiceItemInProgressButton.Hidden = true;
+						this.RequestedServiceItemPaymentMethodUILabel.Hidden = true;
+						this.RequestedServiceItemPaymentMethodUILabel.Text = string.Empty;
 						this.RequestedServiceItemTypeTitleUILabel.Text = "A/C On Demand Request";
 						this.RequestedServiceItemStatusUILabel.Text = "Status: " + acOnDemandRequest.Status.GetDisplayText();
 						this.RequestedServiceItemRequestedOnUILAbel.Text = "Requested on: " + Helpers.iOSUtils.GetDateFromUnixTimeMilliseconds(acOnDemandRequest.RequestTime).ToString("dd/MM/yyyy HH:mm");
@@ -197,7 +211,9 @@ namespace Hotel.iOS
 						this.RequestedServiceItemButton.TintColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB((float)27.0, (float)49.0, (float)71.0));
 						this.RequestedServiceItemButton.ContentMode = UIViewContentMode.ScaleAspectFit;
 						this.RequestedServiceItemTotalLabel.Hidden = false;
-						this.RequestedServiceItemTotalLabel.Hidden = true;
+						this.RequestedServiceItemTotalLabel.Text = "Total: " + wineCoctailRequest.Total + "€";
+						this.RequestedServiceItemPaymentMethodUILabel.Hidden = false;
+						this.RequestedServiceItemPaymentMethodUILabel.Text = GetPaymentMethodText(wineCoctailRequest.PaymentMethod);
 						this.RequestedServiceItemInProgressButton.Hidden = true;
 						this.RequestedServiceItemTypeTitleUILabel.Text = "Wine-Cocktail Request";
 						this.RequestedServiceItemStatusUILabel.Text = "Status: " + wineCoctailRequest.Status.GetDisplayText();
@@ -209,9 +225,11 @@ namespace Hotel.iOS
 					{
 						this.RequestedServiceItemButton.SetImage(UIImage.FromBundle("BreakfastInBed"), forState: UIControlState.Normal);
 						this.RequestedServiceItemButton.TintColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB((float)27.0, (float)49.0, (float)71.0));
-						this.RequestedServiceItemButton.ContentMode = UIViewContentMode.ScaleAspectFit;
-						this.RequestedServiceItemTotalLabel.Hidden = false;
+						this.RequestedServiceItemButton.ContentMode = UIViewContentMode.ScaleAspectFit;					 
 						this.RequestedServiceItemTotalLabel.Hidden = true;
+						this.RequestedServiceItemTotalLabel.Text = string.Empty;
+						this.RequestedServiceItemPaymentMethodUILabel.Hidden = true;
+						this.RequestedServiceItemPaymentMethodUILabel.Text = string.Empty;
 						this.RequestedServiceItemInProgressButton.Hidden = true;
 						this.RequestedServiceItemTypeTitleUILabel.Text = "Breakfast Request";
 						this.RequestedServiceItemStatusUILabel.Text = "Status: " + breakfastInBedRequest.Status.GetDisplayText();
@@ -223,9 +241,11 @@ namespace Hotel.iOS
 					{
 						this.RequestedServiceItemButton.SetImage(UIImage.FromBundle("DoNotDisturb"), forState: UIControlState.Normal);
 						this.RequestedServiceItemButton.TintColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB((float)27.0, (float)49.0, (float)71.0));
-						this.RequestedServiceItemButton.ContentMode = UIViewContentMode.ScaleAspectFit;
-						this.RequestedServiceItemTotalLabel.Hidden = false;
+						this.RequestedServiceItemButton.ContentMode = UIViewContentMode.ScaleAspectFit;						 
 						this.RequestedServiceItemTotalLabel.Hidden = true;
+						this.RequestedServiceItemTotalLabel.Text = string.Empty;
+						this.RequestedServiceItemPaymentMethodUILabel.Hidden = true;
+						this.RequestedServiceItemPaymentMethodUILabel.Text = string.Empty;
 						this.RequestedServiceItemInProgressButton.Hidden = true;
 						this.RequestedServiceItemTypeTitleUILabel.Text = "Do Not Disturb Request";
 						this.RequestedServiceItemStatusUILabel.Text = "Status: " + doNotDisturbRequest.Status.GetDisplayText();
@@ -238,9 +258,11 @@ namespace Hotel.iOS
 					{
 						this.RequestedServiceItemButton.SetImage(UIImage.FromBundle("Amenities"), forState: UIControlState.Normal);
 						this.RequestedServiceItemButton.TintColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB((float)27.0, (float)49.0, (float)71.0));
-						this.RequestedServiceItemButton.ContentMode = UIViewContentMode.ScaleAspectFit;
-						this.RequestedServiceItemTotalLabel.Hidden = false;
+						this.RequestedServiceItemButton.ContentMode = UIViewContentMode.ScaleAspectFit;						 
 						this.RequestedServiceItemTotalLabel.Hidden = true;
+						this.RequestedServiceItemTotalLabel.Text = string.Empty;
+						this.RequestedServiceItemPaymentMethodUILabel.Hidden = true;
+						this.RequestedServiceItemPaymentMethodUILabel.Text = string.Empty;
 						this.RequestedServiceItemInProgressButton.Hidden = true;
 						this.RequestedServiceItemTypeTitleUILabel.Text = "Amenities Request";
 						this.RequestedServiceItemStatusUILabel.Text = "Status: " + amenitiesRequest.Status.GetDisplayText();
@@ -254,6 +276,16 @@ namespace Hotel.iOS
 						break;
 					}
 			}
+		}
+
+		private string GetPaymentMethodText(string paymentMethodString)
+		{
+			if (Enum.TryParse(paymentMethodString, out Enums.PaymentMethods paymentMethod))
+			{
+				return $"({paymentMethod.GetDisplayText()})";
+			}
+
+			return string.Empty;
 		}
 
 		public override void DisposeSubscriptions()
