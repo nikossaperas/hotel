@@ -42,7 +42,7 @@ namespace Hotel.Droid.Fragments
 		private ScrollView verifyReservationScrollView;
 		private Button eCheckInButton;
 		private Button paymentsButtonButton;
-
+		private Button eCheckInMonitorButton;
 		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
 		{
 			return inflater.Inflate(Resource.Layout.fragment_verify_reservation, container, false);
@@ -62,11 +62,12 @@ namespace Hotel.Droid.Fragments
 			this.administrationButton = this.View.FindViewById<Button>(Resource.Id.btn_partner_administration);
 			this.eCheckInButton = this.View.FindViewById<Button>(Resource.Id.btn_echeckin_submit);
 			this.paymentsButtonButton = this.View.FindViewById<Button>(Resource.Id.btn_partner_payments);
-			
+			this.eCheckInMonitorButton = this.View.FindViewById<Button>(Resource.Id.btn_partner_echeckin);
+
 			if (this.reservationCodeEditText == null || this.submitProgress == null || this.submitButton == null ||
 				this.qrCodeButton == null || this.explanatoryTextView == null || this.verifyReservationCardView == null ||
 				this.logOutButton == null || this.verifyReservationScrollView == null || this.administrationButton == null ||
-				this.eCheckInButton == null || this.paymentsButtonButton == null)
+				this.eCheckInButton == null || this.paymentsButtonButton == null || this.eCheckInMonitorButton == null)
 				return;
 
 			this.VerifyResevationClickRegulator = new ClickRegulator();
@@ -92,7 +93,7 @@ namespace Hotel.Droid.Fragments
 
 			Intent echeckInTermsActivityIntent = new Intent(Android.App.Application.Context, typeof(ECheckInTermsActivity));
 			this.Activity.StartActivity(echeckInTermsActivityIntent);
-		} 
+		}
 
 		private void AdministrationButton_Click(object sender, EventArgs e)
 		{
@@ -104,6 +105,12 @@ namespace Hotel.Droid.Fragments
 		{
 			Intent paymentsMonitorActivity = new Intent(this.Context, typeof(PaymentsMonitorActivity));
 			this.StartActivity(paymentsMonitorActivity);
+		}
+
+		private void ECheckInMonitorButton_Click(object sender, EventArgs e)
+		{
+			Intent eCheckInMonitorActivity = new Intent(this.Context, typeof(ECheckInMonitorActivity));
+			this.StartActivity(eCheckInMonitorActivity);
 		}
 
 		private async void QrCodeButton_Click(object sender, EventArgs e)
@@ -153,11 +160,11 @@ namespace Hotel.Droid.Fragments
 
 			ServicesProvider.ECheckInService.ResetECheckIn();
 			await ServicesProvider.Account.Logout();
-			
+
 			this.VerifyResevationClickRegulator.Reset(nameof(VerifyReservationFragment));
 
 			await SetMobileClientORPartnerUI();
-			SetECheckInButton();			
+			SetECheckInButton();
 		}
 
 		private void SubmitButton_Click(object sender, EventArgs e)
@@ -221,7 +228,7 @@ namespace Hotel.Droid.Fragments
 
 			Task.Run(async () =>
 			{
-			  await SetMobileClientORPartnerUI();
+				await SetMobileClientORPartnerUI();
 			});
 		}
 
@@ -351,14 +358,17 @@ namespace Hotel.Droid.Fragments
 			qrCodeButton.Click -= QrCodeButton_Click;
 			administrationButton.Click -= AdministrationButton_Click;
 			paymentsButtonButton.Click -= PaymentsButtonButton_Click;
+			eCheckInMonitorButton.Click -= ECheckInMonitorButton_Click;
 			eCheckInButton.Click -= ECheckInButton_Click;
-			
+
 			submitButton.Click += SubmitButton_Click;
 			logOutButton.Click += LogOutButton_Click;
 			qrCodeButton.Click += QrCodeButton_Click;
 			administrationButton.Click += AdministrationButton_Click;
 			paymentsButtonButton.Click += PaymentsButtonButton_Click;
-			eCheckInButton.Click += ECheckInButton_Click;			
+			eCheckInMonitorButton.Click += ECheckInMonitorButton_Click;
+
+			eCheckInButton.Click += ECheckInButton_Click;
 		}
 
 		public void DisposeSubscriptions()
@@ -368,8 +378,9 @@ namespace Hotel.Droid.Fragments
 			qrCodeButton.Click -= QrCodeButton_Click;
 			administrationButton.Click -= AdministrationButton_Click;
 			paymentsButtonButton.Click -= PaymentsButtonButton_Click;
+			eCheckInMonitorButton.Click -= ECheckInMonitorButton_Click;
 			eCheckInButton.Click -= ECheckInButton_Click;
-			
+
 			verifyReservationTask?.Cancel(true);
 			verifyReservationTask = null;
 
