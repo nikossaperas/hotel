@@ -223,5 +223,15 @@ namespace Framework.Helpers
 		{
 			return $"https://{Constants.ApplicationDomain}/Reservations/GetCurrentReservationsForRoomNumber/{roomNumber}";
 		}
+
+		public static string GetAllReservationsForRoomNumberUrl(string roomNumber)
+		{
+			return $"https://{Constants.ApplicationDomain}/Reservations/GetAllReservationsForRoomNumber/{roomNumber}";
+		}
+
+		public static string GetEcheckInDocumentsUrl(string reservationCode)
+		{
+			return $"https://{Constants.ApplicationDomain}/GetECheckInData/{reservationCode}";			
+		}
 	}
 }

@@ -30,13 +30,13 @@ using Xamarin.Essentials;
 
 namespace Hotel.Droid.Activities
 {
-	[Activity(ParentActivity = typeof(AdministrationActivity), WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
+	[Activity(ParentActivity = typeof(MainActivity), WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 
 	public class PaymentsMonitorActivity : AbstractActivity, IFirebaseRequestEventListener
 	{
 		private AppCompatEditText RoomNumberEditText;
 		private Button CheckButton;
-		private ProgressBar CheckServicesProgressBar;
+		private ProgressBar CheckReservationsProgressBar;
 		private ClickRegulator CheckClickRegulator;
 		private RadioGroup MatchingReservationsRadioGroup;
 		private AsyncTask GetServicesForReservationCodeTask;
@@ -95,13 +95,13 @@ namespace Hotel.Droid.Activities
 			this.ParentView = FindViewById<ConstraintLayout>(Resource.Id.activity_payments_monitor_constraint_layout);
 			this.RoomNumberEditText = this.FindViewById<AppCompatEditText>(Resource.Id.edit_text_payments_monitor_room_number);
 			this.CheckButton = this.FindViewById<Button>(Resource.Id.btn_payments_monitor_check_reservations);
-			this.CheckServicesProgressBar = this.FindViewById<ProgressBar>(Resource.Id.payments_monitor_check_reservations_progress);
+			this.CheckReservationsProgressBar = this.FindViewById<ProgressBar>(Resource.Id.payments_monitor_check_reservations_progress);
 			this.MatchingReservationsRadioGroup = this.FindViewById<RadioGroup>(Resource.Id.payments_monitor_matching_reservations_radio_group);
 			this.RequestedServicesRecycler = this.FindViewById<RecyclerView>(Resource.Id.payments_monitor_get_reservations_recyclerView);
 			this.GetServicesProgressBar = this.FindViewById<ProgressBar>(Resource.Id.payments_monitor_get_reservations_progress);
 
 			if (this.ParentView == null || this.RoomNumberEditText == null
-				|| this.CheckButton == null || this.CheckServicesProgressBar == null
+				|| this.CheckButton == null || this.CheckReservationsProgressBar == null
 				|| this.MatchingReservationsRadioGroup == null || this.RequestedServicesRecycler == null
 				|| this.GetServicesProgressBar == null)
 				return;
@@ -140,7 +140,7 @@ namespace Hotel.Droid.Activities
 
 			ResetServicesResults();
 
-			this.CheckServicesProgressBar.Visibility = ViewStates.Visible;
+			this.CheckReservationsProgressBar.Visibility = ViewStates.Visible;
 
 			this.CheckCurrentReservationsForRoomNumberTask = new CheckReservationsForRoomNumberTask(this, this.RoomNumberEditText.Text);
 			this.CheckCurrentReservationsForRoomNumberTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
@@ -152,7 +152,7 @@ namespace Hotel.Droid.Activities
 				return;
 
 			this.CheckClickRegulator.Reset(nameof(CheckButton_Click));
-			this.CheckServicesProgressBar.Visibility = ViewStates.Gone;
+			this.CheckReservationsProgressBar.Visibility = ViewStates.Gone;
 
 			if (reservations != null && message == null)
 			{
@@ -282,7 +282,7 @@ namespace Hotel.Droid.Activities
 		{
 			//Cancel any Check Operation
 			this.CheckCurrentReservationsForRoomNumberTask?.Cancel(true);
-			this.CheckServicesProgressBar.Visibility = ViewStates.Gone;
+			this.CheckReservationsProgressBar.Visibility = ViewStates.Gone;
 
 			//Empty the RadioGroup
 			this.MatchingReservationsRadioGroup.RemoveAllViews();

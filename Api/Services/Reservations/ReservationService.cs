@@ -45,6 +45,7 @@ namespace Api.Services.Reservations
 			this.PMSService = pmsService;
 			this.ViewRenderService = viewRenderService;
 		}
+
 		public async Task<CreateReservationResponse> GetReservationCode(CreateReservationRequest reservationRequest)
 		{
 			try
@@ -197,7 +198,7 @@ namespace Api.Services.Reservations
 					await connection.ExecuteAsync("Delete ClientsECheckInKeys Where ReservationCode = @ReservationCode",
 					new
 					{
-						@ReservationCode = reservationCode					 
+						@ReservationCode = reservationCode
 					});
 				}
 			}
@@ -226,7 +227,7 @@ namespace Api.Services.Reservations
 				throw;
 			}
 		}
-		
+
 		public async Task<Reservation> GetReservation(string reservationCode)
 		{
 			Reservation reservation = null;
@@ -245,7 +246,7 @@ namespace Api.Services.Reservations
 
 			return reservation;
 		}
-		
+
 		public async Task<Authorization> VerifyReservationCode(string reservationCode, string installationId)
 		{
 			Reservation reservation = await GetReservation(reservationCode);
@@ -456,9 +457,33 @@ namespace Api.Services.Reservations
 
 				return reservations;
 			}
-			catch(Exception ex)
+			catch (Exception ex)
 			{
-				this.Logger.LogError(ex,ex.Message);
+				this.Logger.LogError(ex, ex.Message);
+				throw;
+			}
+		}
+
+		public async Task<IEnumerable<Reservation>> GetAllReservationsForRoomNumber(string roomNumber)
+		{
+			try
+			{
+				IEnumerable<Reservation> reservations = new List<Reservation>();
+
+				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				{
+					await connection.OpenAsync();
+
+					string sqlStatement = @"Select * from Reservations WHERE RoomNumber = @RoomNumber";
+
+					reservations = await connection.QueryAsync<Reservation>(sqlStatement, param: new { RoomNumber = roomNumber });
+				}
+
+				return reservations.OrderBy(r => r.CheckInDate);
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
 				throw;
 			}
 		}

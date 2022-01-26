@@ -58,7 +58,7 @@ namespace Api.Controllers
 		[Route("GetECheckInData/{reservationCode}")]
 		[HttpGet]		 
 		[RequireHttps]
-		[Authorize(Enums.Role.Administrator)]
+		[Authorize(Enums.Role.PartnersAdministrator)]
 		public async Task<IActionResult> GetECheckInData(string reservationCode)
 		{
 			try

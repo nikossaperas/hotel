@@ -89,6 +89,7 @@
     <Compile Include="Activities\BreakfastRequestCategoryItemsActivity.cs" />
     <Compile Include="Activities\BreakfastRequestsMonitorActivity.cs" />
     <Compile Include="Activities\ComplaintsActivity.cs" />
+    <Compile Include="Activities\ECheckInMonitorActivity.cs" />
     <Compile Include="Activities\ECheckInSignActivity.cs" />
     <Compile Include="Activities\ECheckInIdentificationDocumentActivity.cs" />
     <Compile Include="Activities\ECheckInSubmitActivity.cs" />
@@ -1627,6 +1628,9 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\layout\activity_payments_monitor.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\activity_echekcin_monitor.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.

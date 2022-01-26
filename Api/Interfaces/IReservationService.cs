@@ -22,5 +22,6 @@ namespace Api.Interfaces
 		Task<IEnumerable<Reservation>> GetReservationsForEmail(string email);
 		Task SendDailyQRCodeReservationMailToReception();
 		Task<IEnumerable<Reservation>> GetCurrentReservationsForRoomNumber(string roomNumber);
+		Task<IEnumerable<Reservation>> GetAllReservationsForRoomNumber(string roomNumber);
 	}
 }
