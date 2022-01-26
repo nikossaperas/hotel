@@ -54,7 +54,7 @@ namespace Hotel.Droid.Activities
 			if (titleBarView == null || titleBarTextView == null)
 				return;
 
-			titleBarTextView.Text = "Payments Monitor";
+			titleBarTextView.Text = "ECheckIn Monitor";
 			this.SupportActionBar.CustomView = titleBarView;
 		}
 
