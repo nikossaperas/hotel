@@ -11050,10 +11050,10 @@ namespace Hotel.Droid
 			public const int echeckin_monitor_cardview = 2131362362;
 			
 			// aapt resource value: 0x7F0A023B
-			public const int echeckin_monitor_check_reservations_progress = 2131362363;
+			public const int echeckin_monitor_check_echekin_documents_exist_progress = 2131362363;
 			
 			// aapt resource value: 0x7F0A023C
-			public const int echeckin_monitor_get_echekin_documents_progress = 2131362364;
+			public const int echeckin_monitor_check_reservations_progress = 2131362364;
 			
 			// aapt resource value: 0x7F0A023D
 			public const int echeckin_monitor_label = 2131362365;

@@ -11,6 +11,7 @@ using Framework.Helpers;
 using Framework.Models;
 using Google.Android.Material.Snackbar;
 using Hotel.Droid.Helpers;
+using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -31,7 +32,7 @@ namespace Hotel.Droid.Activities
 		private RadioGroup MatchingReservationsRadioGroup;
 		private AsyncTask CheckReservationsForRoomNumberTask;
 		private AsyncTask CheckECheckinDocumentsForReservationExistTask;
-		private ProgressBar GetCheckInDocumentsProgressBar;
+		private ProgressBar CheckECheckInDocumentsForReservationExistProgressBar;
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -65,11 +66,11 @@ namespace Hotel.Droid.Activities
 			this.CheckButton = this.FindViewById<Button>(Resource.Id.btn_echeckin_monitor_check_reservations);
 			this.CheckReservationsProgressBar = this.FindViewById<ProgressBar>(Resource.Id.echeckin_monitor_check_reservations_progress);
 			this.MatchingReservationsRadioGroup = this.FindViewById<RadioGroup>(Resource.Id.echeckin_monitor_matching_reservations_radio_group);
-			this.GetCheckInDocumentsProgressBar = this.FindViewById<ProgressBar>(Resource.Id.echeckin_monitor_get_echekin_documents_progress);
+			this.CheckECheckInDocumentsForReservationExistProgressBar = this.FindViewById<ProgressBar>(Resource.Id.echeckin_monitor_check_echekin_documents_exist_progress);
 
 			if (this.ParentView == null || this.RoomNumberEditText == null
 				|| this.CheckButton == null || this.CheckReservationsProgressBar == null
-				|| this.MatchingReservationsRadioGroup == null || this.GetCheckInDocumentsProgressBar == null)
+				|| this.MatchingReservationsRadioGroup == null || this.CheckECheckInDocumentsForReservationExistProgressBar == null)
 				return;
 
 			BindSubscriptions();
@@ -169,6 +170,13 @@ namespace Hotel.Droid.Activities
 
 		private void SetMatchingReservations(List<Reservation> reservations)
 		{
+			if (reservations.Any())
+			{
+				//Hide the Keyboard
+				InputMethodManager imm = (InputMethodManager)(this).GetSystemService(Context.InputMethodService);
+				imm?.HideSoftInputFromWindow(this.ParentView.WindowToken, HideSoftInputFlags.None);
+			}
+
 			//https://stackoverflow.com/questions/19929295/creating-radiogroup-programmatically
 			foreach (Reservation reservation in reservations)
 			{
@@ -184,15 +192,14 @@ namespace Hotel.Droid.Activities
 		{
 			RadioButton radioBtn = this.FindViewById<RadioButton>(checkedRadioButtonId);
 			string reservationCode = radioBtn.Tag.ToString();
-			GetEChekinDocumentsForReservation(reservationCode);
-
-			//Hide the Keyboard
-			InputMethodManager imm = (InputMethodManager)(this).GetSystemService(Context.InputMethodService);
-			imm?.HideSoftInputFromWindow(this.ParentView.WindowToken, HideSoftInputFlags.None);
+			string roomNumber = this.RoomNumberEditText.Text;
+			GetEChekinDocumentsForReservation(reservationCode, roomNumber);
 		}
 
-		public void HandleCheckECheckinDocumentsExist(string reservationCode, string message)
+		public void HandleCheckECheckinDocumentsExist(string reservationCode, string roomNumber, string message)
 		{
+			this.CheckECheckInDocumentsForReservationExistProgressBar.Visibility = ViewStates.Gone;
+
 			if (!string.IsNullOrEmpty(message))
 			{
 				UIHelper.ShowSnackBar(this, message, Snackbar.LengthShort);
@@ -213,51 +220,59 @@ namespace Hotel.Droid.Activities
 					}
 					else
 					{
+						UIHelper.ShowSnackBar(this, "Downloading ECheckin Documents..", Snackbar.LengthShort);
+
 						_ = Task.Run(async () =>
 						{
-							//https://doumer.me/xamarin-android-download-manager-advanced-guide/
-							await DownloadECheckInDocuments(reservationCode);
-
+							try
+							{
+								//https://doumer.me/xamarin-android-download-manager-advanced-guide/
+								await DownloadECheckInDocuments(reservationCode, roomNumber);
+							}
+							catch (Exception ex)
+							{
+								Crashes.TrackError(ex);
+								MainThread.BeginInvokeOnMainThread(() =>
+								{
+									UIHelper.ShowSnackBar(this, this.GetString(Resource.String.general_error), Snackbar.LengthShort);
+								});
+							}
 						});
 					}
 				});
 			}
 		}
 
-		private async Task DownloadECheckInDocuments(string reservationCode)
+		private async Task DownloadECheckInDocuments(string reservationCode, string roomNumber)
 		{
 			string downloadUrl = Urls.GetEcheckInDocumentsUrl(reservationCode);
 
+			var source = Android.Net.Uri.Parse(downloadUrl);
 			var manager = DownloadManager.FromContext(Application.Context);
-			var request = new DownloadManager.Request(Android.Net.Uri.Parse(downloadUrl));
+			var request = new DownloadManager.Request(source);
 
 			string serverApiToken = await SecureStorage.GetAsync("ServerAPIToken");
 			request.AddRequestHeader("ServerAPIToken", serverApiToken);
 
 			string partnerToken = await SecureStorage.GetAsync("PartnerToken");
 			request.AddRequestHeader("PartnerToken", partnerToken);
-
-			var fileName = $"{reservationCode}.zip";
-			var temporaryPublicDownloadDestination = System.Environment.GetFolderPath(System.Environment.SpecialFolder.MyDocuments);
-
 			request.SetNotificationVisibility(DownloadVisibility.VisibleNotifyCompleted);
-			request.SetDestinationInExternalPublicDir(temporaryPublicDownloadDestination, fileName);
-			request.SetTitle("Title of Item");
-			request.SetDescription("Download Description");
-
+			var fileName = $"Room {roomNumber} EcheckIn Documents.zip";
+			request.SetDestinationInExternalPublicDir(Android.OS.Environment.DirectoryDownloads, fileName);
+			request.SetTitle($"Room {roomNumber} EcheckIn Documents");
+			request.SetDescription("Echeck In Documents");
 			long downloadId = manager.Enqueue(request);
-			//$"Download manager successfully started the download.");
 		}
 
-		private void GetEChekinDocumentsForReservation(string reservationCode)
+		private void GetEChekinDocumentsForReservation(string reservationCode, string roomNumber)
 		{
 			//Clear any previous Results
 			ResetCheckECheckinDocumentsExistOperations();
 
 			//Show the Getting Documents Reservation loader
-			this.GetCheckInDocumentsProgressBar.Visibility = ViewStates.Visible;
+			this.CheckECheckInDocumentsForReservationExistProgressBar.Visibility = ViewStates.Visible;
 
-			this.CheckECheckinDocumentsForReservationExistTask = new CheckECheckinDocumentsExistTask(this, reservationCode);
+			this.CheckECheckinDocumentsForReservationExistTask = new CheckECheckinDocumentsExistTask(this, reservationCode, roomNumber);
 			this.CheckECheckinDocumentsForReservationExistTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
@@ -373,12 +388,14 @@ namespace Hotel.Droid.Activities
 		{
 			private WeakReference<ECheckInMonitorActivity> weakActivity;
 			private string ReservationCode;
+			private string RoomNumber;
 			private string message;
 
-			public CheckECheckinDocumentsExistTask(ECheckInMonitorActivity echeckinMonitorActivity, string reservationCode)
+			public CheckECheckinDocumentsExistTask(ECheckInMonitorActivity echeckinMonitorActivity, string reservationCode, string roomNumber)
 			{
 				this.weakActivity = new WeakReference<ECheckInMonitorActivity>(echeckinMonitorActivity);
 				this.ReservationCode = reservationCode;
+				this.RoomNumber = roomNumber;
 			}
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
@@ -442,7 +459,7 @@ namespace Hotel.Droid.Activities
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
 				this.weakActivity.TryGetTarget(out ECheckInMonitorActivity activity);
-				activity?.HandleCheckECheckinDocumentsExist(this.ReservationCode, this.message);
+				activity?.HandleCheckECheckinDocumentsExist(this.ReservationCode, this.RoomNumber, this.message);
 			}
 		}
 	}

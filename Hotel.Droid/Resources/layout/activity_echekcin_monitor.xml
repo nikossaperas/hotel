@@ -86,19 +86,38 @@
 
     </androidx.cardview.widget.CardView>
 
-    <RadioGroup
-        android:id="@+id/echeckin_monitor_matching_reservations_radio_group"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:layout_margin="5dp"
-        android:padding="2dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/echeckin_monitor_cardview">
-    </RadioGroup>    
 
-     <ProgressBar
-                android:id="@+id/echeckin_monitor_get_echekin_documents_progress"
+    <ScrollView
+        android:id="@+id/meal_request_basket_scroll_view"
+        android:layout_above ="@+id/meal_request_basket_submit_meal_request_button"
+        android:background="@color/colorBackground"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:scrollbars="vertical"
+        android:fillViewport="true"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/echeckin_monitor_cardview"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/colorBackground">
+
+            <RadioGroup
+                android:id="@+id/echeckin_monitor_matching_reservations_radio_group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_margin="5dp"
+                android:padding="2dp"
+                app:layout_constraintStart_toStartOf="parent"
+               app:layout_constraintEnd_toEndOf="parent">
+            </RadioGroup>
+
+            <ProgressBar
+                android:id="@+id/echeckin_monitor_check_echekin_documents_exist_progress"
                 style="?android:attr/progressBarStyleSmall"
                 android:theme="@style/AppTheme.WhiteAccent"
                 android:layout_width="34dp"
@@ -111,5 +130,9 @@
                 app:layout_constraintEnd_toEndOf="@+id/echeckin_monitor_matching_reservations_radio_group"
                 app:layout_constraintStart_toStartOf="@+id/echeckin_monitor_matching_reservations_radio_group"
                 app:layout_constraintTop_toTopOf="@+id/echeckin_monitor_matching_reservations_radio_group"/>
+        
+        </androidx.constraintlayout.widget.ConstraintLayout>         
+    
+    </ScrollView> 
 
 </androidx.constraintlayout.widget.ConstraintLayout>
