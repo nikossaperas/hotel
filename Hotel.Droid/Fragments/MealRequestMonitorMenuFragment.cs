@@ -20,6 +20,7 @@ using Hotel.Droid.Helpers;
 using Xamarin.Essentials;
 using Framework.Helpers;
 using Hotel.Droid.Listeners;
+using Hotel.Droid.Services;
 
 namespace Hotel.Droid.Fragments
 {
@@ -163,6 +164,9 @@ namespace Hotel.Droid.Fragments
 		{
 			if (menu != null && string.IsNullOrEmpty(message))
 			{
+				//Add the menu in the cache so that AddMenuCategoryActivity can access it if required
+				ServicesProvider.Cache.SetInMemoryCache("MealRequestMonitor_MealMenu",JsonConvert.SerializeObject(menu),TimeSpan.FromDays(365));
+
 				ApplyModel(menu);
 				//Hide the loader
 				this.progressBar.Visibility = ViewStates.Gone;

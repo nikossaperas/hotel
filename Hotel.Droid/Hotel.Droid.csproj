@@ -126,6 +126,7 @@
     <Compile Include="Activities\WineRequestBasketActivity.cs" />
     <Compile Include="Activities\WineRequestItemDetailsActivity.cs" />
     <Compile Include="Activities\WineRequestsMonitorActivity.cs" />
+    <Compile Include="Adapters\AddMenuCategoryAdapter.cs" />
     <Compile Include="Adapters\AmenitiesAdapter.cs" />
     <Compile Include="Adapters\BarProductsAdapter.cs" />
     <Compile Include="Adapters\BasicServiceRequestsMonitorItemsAdapter.cs" />
@@ -276,6 +277,7 @@
     <Compile Include="Services\StaticDataHolder.cs" />
     <Compile Include="Services\SunbedRequestBasket.cs" />
     <Compile Include="Services\WineRequestBasket.cs" />
+    <Compile Include="ViewHolders\AddMenuCategoryViewHolder.cs" />
     <Compile Include="ViewHolders\AmenitiesViewHolder.cs" />
     <Compile Include="ViewHolders\BarProductViewHolder.cs" />
     <Compile Include="ViewHolders\BasicServiceRequestsMonitorItemViewHolder.cs" />
@@ -1638,6 +1640,12 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\drawable\category_item.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\activity_add_meal_menu_category.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\holder_add_menu_category.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.

@@ -83,5 +83,10 @@ namespace Hotel.Droid.Services
 				Crashes.TrackError(ex);
 			}
 		}
+
+		public void SetInMemoryCache(string key, string value, TimeSpan expireIn)
+		{
+			
+		}
 	}
 }

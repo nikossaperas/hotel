@@ -6,6 +6,7 @@ using Android.Widget;
 using Google.Android.Material.Tabs;
 using Hotel.Droid.Fragments;
 using Hotel.Droid.Helpers;
+using Hotel.Droid.Services;
 
 namespace Hotel.Droid.Activities
 {
@@ -118,6 +119,12 @@ namespace Hotel.Droid.Activities
 				this.mealRequestMonitorRequestsFragment = this.SupportFragmentManager.FindFragmentById(Resource.Id.fragment_meal_requests_monitor_requests) as MealRequestMonitorRequestsFragment;
 				this.mealRequestMonitorRequestsFragment?.Init();
 			}
-		}	
+		}
+
+		protected override void OnDestroy()
+		{
+			ServicesProvider.Cache.Clear("MealRequestMonitor_MealMenu");
+			base.OnDestroy();
+		}
 	}
 }
