@@ -7,4 +7,6 @@
   <dimen name="fab_margin">16dp</dimen>
   <dimen name="button_height">55dp</dimen>
   <dimen name="recycler_items_space">7dp</dimen>
+  <dimen name="sub_fab_58">58dp</dimen>
+  <dimen name="sub_fab_111">111dp</dimen>
 </resources>

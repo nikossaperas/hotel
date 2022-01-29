@@ -35,7 +35,10 @@ namespace Hotel.Droid.Fragments
 		private Button cancelButton;
 		private MarginItemDecoration itemDecoration;
 		private FloatingActionButton addFab;
+		private FloatingActionButton addCategoryItemFab;
+		private FloatingActionButton addCategoryFab;
 		private List<MealMenuItemFlatModel> mealMenuCategories;
+		private bool isFabOpen;
 
 		public MealRequestMonitorMenuFragment()
 		{
@@ -57,10 +60,12 @@ namespace Hotel.Droid.Fragments
 			this.cancelButton = this.View.FindViewById<Button>(Resource.Id.meal_request_monitor_menu_cancel_button);
 			this.submitButton = this.View.FindViewById<Button>(Resource.Id.meal_request_monitor_menu_submit_button);
 			this.addFab = this.View.FindViewById<FloatingActionButton>(Resource.Id.meal_request_monitor_menu_add_fab);
+			this.addCategoryItemFab = this.View.FindViewById<FloatingActionButton>(Resource.Id.meal_request_monitor_menu_add_category_item_fab);
+			this.addCategoryFab = this.View.FindViewById<FloatingActionButton>(Resource.Id.meal_request_monitor_menu_add_category_fab);
 
 			if (this.mealMenuItemsRecycler == null || this.progressBar == null || this.SubmitProgressBar == null
 				|| this.txtMessage == null || this.cancelButton == null || this.submitButton == null ||
-				this.addFab == null)
+				this.addFab == null || this.addCategoryItemFab == null || this.addCategoryFab == null)
 				return;
 
 			this.mealMenuItemsRecycler.SetLayoutManager(new LinearLayoutManager(this.Activity, LinearLayoutManager.Vertical, false));
@@ -93,6 +98,12 @@ namespace Hotel.Droid.Fragments
 			//Make an Async call to get the model from the server
 			this.getMealMenuTask = new GetMealMenuTask(this);
 			this.getMealMenuTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+
+			this.isFabOpen = this.Activity.Intent?.GetBooleanExtra("isFabOpen", false) ?? false;
+			if (this.isFabOpen)
+				ShowFabMenu();
+			else
+				HideFabMenu();
 		}
 
 		private void AddFab_Click(object sender, EventArgs e)
@@ -112,8 +123,28 @@ namespace Hotel.Droid.Fragments
 
 		private void Add()
 		{
-			Intent addMenuItemIntent = new Intent(this.Context, typeof(AddMealMenuItemActivity));
-			this.Activity.StartActivity(addMenuItemIntent);
+			//https://stackoverflow.com/questions/30699302/android-design-support-library-expandable-floating-action-buttonfab-menu
+			if (!isFabOpen)
+				ShowFabMenu();
+			else
+				HideFabMenu();
+		}
+
+		private void ShowFabMenu()
+		{
+			isFabOpen = true;
+			this.addCategoryItemFab.Visibility = ViewStates.Visible;
+			this.addCategoryItemFab.Animate().TranslationY(-this.Resources.GetDimension(Resource.Dimension.sub_fab_58)); //Fab button size plus 5 top plus 5 bottom => [48 + 5 + 5] = 55
+
+			this.addCategoryFab.Visibility = ViewStates.Visible;
+			this.addCategoryFab.Animate().TranslationY(-this.Resources.GetDimension(Resource.Dimension.sub_fab_111)); //Above Fab Button size * 2 minus 5 => [(58 * 2)-5] = 111 
+		}
+
+		private void HideFabMenu()
+		{
+			isFabOpen = false;
+			this.addCategoryItemFab.Animate().TranslationY(0).WithEndAction(new Java.Lang.Runnable(() => { addCategoryItemFab.Visibility = ViewStates.Gone; }));
+			this.addCategoryFab.Animate().TranslationY(0).WithEndAction(new Java.Lang.Runnable(() => { addCategoryFab.Visibility = ViewStates.Gone; }));
 		}
 
 		private void Cancel()
@@ -195,6 +226,24 @@ namespace Hotel.Droid.Fragments
 
 			this.addFab.Click -= AddFab_Click;
 			this.addFab.Click += AddFab_Click;
+
+			this.addCategoryItemFab.Click -= AddCategoryItemFab_Click;
+			this.addCategoryItemFab.Click += AddCategoryItemFab_Click;
+
+			this.addCategoryFab.Click -= AddCategoryFab_Click;
+			this.addCategoryFab.Click += AddCategoryFab_Click;
+		}
+
+		private void AddCategoryFab_Click(object sender, EventArgs e)
+		{
+			Intent addMenuCategoryIntent = new Intent(this.Context, typeof(AddMealMenuCategoryActivity));
+			this.Activity.StartActivity(addMenuCategoryIntent);
+		}
+
+		private void AddCategoryItemFab_Click(object sender, EventArgs e)
+		{
+			Intent addMenuItemIntent = new Intent(this.Context, typeof(AddMealMenuItemActivity));
+			this.Activity.StartActivity(addMenuItemIntent);
 		}
 
 		public void DisposeSubscriptions()
@@ -209,6 +258,8 @@ namespace Hotel.Droid.Fragments
 			this.submitButton.Click -= SubmitButton_Click;
 			this.cancelButton.Click -= CancelButton_Click;
 			this.addFab.Click -= AddFab_Click;
+			this.addCategoryItemFab.Click -= AddCategoryItemFab_Click;
+			this.addCategoryFab.Click -= AddCategoryFab_Click;
 		}
 
 		public void HandlePostMealMenuModel(bool success, string message)
@@ -229,6 +280,14 @@ namespace Hotel.Droid.Fragments
 		{
 			Init();
 			base.OnResume();
+		}
+
+		public override void OnSaveInstanceState(Bundle outState)
+		{
+			Bundle existingExtras = this.Activity.Intent?.Extras ?? new Bundle();
+			existingExtras.PutBoolean("isFabOpen", this.isFabOpen);
+			this.Activity.Intent?.PutExtras(existingExtras);
+			base.OnSaveInstanceState(outState);
 		}
 
 		private class GetMealMenuTask : AsyncTask
