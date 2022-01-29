@@ -15,7 +15,7 @@ namespace Hotel.Droid.Adapters
 
 		public AddMenuCategoryAdapter(List<MenuCategoryModel> categories)
 		{
-			this.categoriesModel = categories;			 
+			this.categoriesModel = categories;
 		}
 
 		public AddMenuCategoryAdapter()
@@ -27,6 +27,16 @@ namespace Hotel.Droid.Adapters
 
 		}
 
+		public List<MenuCategoryModel> GetModel()
+		{
+			return this.categoriesModel;
+		}
+
+		public void SetModel(List<MenuCategoryModel> model)
+		{
+			this.categoriesModel = model;
+		}
+
 		public override void OnBindViewHolder(RecyclerView.ViewHolder holder, int position)
 		{
 			MenuCategoryModel modelItem = this.categoriesModel[position];
@@ -34,7 +44,7 @@ namespace Hotel.Droid.Adapters
 			if (holder is AddMenuCategoryViewHolder itemHolder)
 			{
 				itemHolder.CategoryNameTextView.Text = modelItem.Name;
-				itemHolder.CategoryOrderTextView.Text = modelItem.Order.ToString();
+				itemHolder.CategoryOrderTextView.Text = (modelItem.Order + 1).ToString();
 			}
 		}
 

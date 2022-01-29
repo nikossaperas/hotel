@@ -11,6 +11,9 @@ using AndroidX.RecyclerView.Widget;
 using Hotel.Droid.Services;
 using Hotel.Droid.Adapters;
 using AndroidX.ConstraintLayout.Widget;
+using System.Collections.Generic;
+using Android.Content;
+using Android.Views.InputMethods;
 
 namespace Hotel.Droid.Activities
 {
@@ -92,12 +95,35 @@ namespace Hotel.Droid.Activities
 
 		private void BindSubscriptions()
 		{
+			this.AddNewCategoryButton.Click += AddNewCategoryButton_Click;
+		}
 
+		private void AddNewCategoryButton_Click(object sender, System.EventArgs e)
+		{
+			if(string.IsNullOrEmpty(this.NewCategoryEditText.Text))
+				return;
+
+			 if(this.CategoriesRecycler.GetAdapter() is AddMenuCategoryAdapter addMenuCategoryAdapter)
+			 {
+
+				List<MenuCategoryModel> categories = addMenuCategoryAdapter.GetModel();
+				categories.Add(new MenuCategoryModel { Name = this.NewCategoryEditText.Text, Order = categories.Count });
+
+				addMenuCategoryAdapter.SetModel(categories);
+				this.CategoriesRecycler.GetAdapter().NotifyDataSetChanged();
+
+				//Clear the Edit Text
+				this.NewCategoryEditText.Text = string.Empty;
+
+				//Hide the keyboard
+				InputMethodManager imm = (InputMethodManager)(this).GetSystemService(Context.InputMethodService);
+				imm?.HideSoftInputFromWindow(this.ParentView.WindowToken, HideSoftInputFlags.None);
+			}
 		}
 
 		private void DisposeSubscriptions()
 		{
-
+			this.AddNewCategoryButton.Click -= AddNewCategoryButton_Click;
 		}
 
 		protected override void OnResume()
