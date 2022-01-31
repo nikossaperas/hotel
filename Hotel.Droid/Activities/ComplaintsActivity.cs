@@ -103,6 +103,7 @@ namespace Hotel.Droid.Activities
 						string jsonContent = JsonConvert.SerializeObject(complaintModel);
 						StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
 
+						//TODO:Handle any exceptions!
 						HttpResponseMessage complaintPostRequestResultsResponse = await httpClient.PostAsync(Urls.GetPostComplaintUrl(), content);
 
 						if (UIHelper.IsActivityVisible(this))

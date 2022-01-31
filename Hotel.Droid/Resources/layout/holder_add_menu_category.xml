@@ -42,8 +42,18 @@
             android:fontFamily="@font/laila"
             app:layout_constraintStart_toEndOf="@+id/holder_add_menu_category_order_textview"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/holder_add_menu_category_drag_image"
             app:layout_constraintTop_toTopOf="parent"/>
+
+          <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/holder_add_menu_category_drag_image"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_margin="4dp"
+            app:srcCompat="@drawable/drag"
+            app:layout_constraintTop_toTopOf="parent"             
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

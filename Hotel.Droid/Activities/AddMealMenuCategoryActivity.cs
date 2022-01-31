@@ -16,6 +16,9 @@ using Android.Content;
 using Android.Views.InputMethods;
 using Hotel.Droid.Interfaces;
 using Hotel.Droid.Listeners;
+using Framework.Helpers;
+using Google.Android.Material.Snackbar;
+using Hotel.Droid.Helpers;
 
 namespace Hotel.Droid.Activities
 {
@@ -26,9 +29,11 @@ namespace Hotel.Droid.Activities
 		private EditText NewCategoryEditText;
 		private Button AddNewCategoryButton;
 		private Button SaveCategoriesButton;
+		private Button CancelButton;
 		private ProgressBar SaveCategoriesProrgessBar;
 		private ItemTouchHelperCallBack TouchHelperCallBack;
 		private ItemTouchHelper CategoryItemsTouchHelper;
+		private ClickRegulator MealMenuCategoriesClickRegulator;
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -58,10 +63,11 @@ namespace Hotel.Droid.Activities
 			this.AddNewCategoryButton = FindViewById<Button>(Resource.Id.activity_add_meal_menu_category_add_button);
 			this.SaveCategoriesButton = FindViewById<Button>(Resource.Id.activity_add_meal_menu_category_save_button);
 			this.SaveCategoriesProrgessBar = FindViewById<ProgressBar>(Resource.Id.activity_add_meal_menu_category_save_progressbar);
+			this.CancelButton = FindViewById<Button>(Resource.Id.activity_add_meal_menu_category_cancel_button);
 
 			if (this.ParentView == null || this.CategoriesRecycler == null ||
 				this.NewCategoryEditText == null || this.AddNewCategoryButton == null ||
-				this.SaveCategoriesButton == null || this.SaveCategoriesProrgessBar == null)
+				this.SaveCategoriesButton == null || this.SaveCategoriesProrgessBar == null || this.CancelButton == null)
 				return;
 
 			if (this.CategoriesRecycler.GetLayoutManager() == null)
@@ -92,7 +98,7 @@ namespace Hotel.Droid.Activities
 
 				this.TouchHelperCallBack = new ItemTouchHelperCallBack(adapter);
 				this.CategoryItemsTouchHelper = new ItemTouchHelper(this.TouchHelperCallBack);
-				this.CategoryItemsTouchHelper.AttachToRecyclerView(this.CategoriesRecycler);				
+				this.CategoryItemsTouchHelper.AttachToRecyclerView(this.CategoriesRecycler);
 			}
 		}
 
@@ -109,12 +115,65 @@ namespace Hotel.Droid.Activities
 
 		private void BindSubscriptions()
 		{
+			this.MealMenuCategoriesClickRegulator = new ClickRegulator();
+			this.MealMenuCategoriesClickRegulator = null;
+
 			this.AddNewCategoryButton.Click += AddNewCategoryButton_Click;
+			this.SaveCategoriesButton.Click += SaveCategoriesButton_Click;
+			this.CancelButton.Click += CancelButton_Click;
+
+		}
+
+		public void HandleAddCategoriesSave(string message)
+		{
+			this.MealMenuCategoriesClickRegulator.Reset(nameof(AddMealMenuCategoryActivity));
+			this.SaveCategoriesProrgessBar.Visibility = ViewStates.Gone;
+
+			if (!string.IsNullOrEmpty(message))
+			{
+				UIHelper.ShowSnackBar(this, message, Snackbar.LengthShort);
+				return;
+			}
+
+			UIHelper.ShowSnackBar(this,"Categories Saved!", Snackbar.LengthShort);
+		}
+
+		private void SaveCategoriesButton_Click(object sender, System.EventArgs e)
+		{
+			if (this.MealMenuCategoriesClickRegulator.GetAndSet(nameof(AddMealMenuCategoryActivity)))
+				return;
+
+			this.SaveCategoriesProrgessBar.Visibility = ViewStates.Visible;
+
+			//TODO: Move on from here and check Complaints Activity for the post!
+		}
+
+		private void CancelButton_Click(object sender, System.EventArgs e)
+		{
+			if (this.MealMenuCategoriesClickRegulator.GetAndSet(nameof(AddMealMenuCategoryActivity)))
+				return;
+						
+			string mealMenu = ServicesProvider.Cache.Get("MealRequestMonitor_MealMenu");
+			if (string.IsNullOrEmpty(mealMenu))
+				Finish();
+
+			if(!(this.CategoriesRecycler.GetAdapter() is AddMenuCategoryAdapter addMenuCategoryAdapter))
+				return;
+
+			MealMenu menu = JsonConvert.DeserializeObject<MealMenu>(mealMenu);
+			addMenuCategoryAdapter.SetModel(menu.GetCategories().Select(c => new MenuCategoryModel { Id = c.Id, Name = c.Title, Order = c.Order }).ToList());
+
+			addMenuCategoryAdapter.NotifyDataSetChanged();
+
+			this.MealMenuCategoriesClickRegulator.Reset(nameof(AddMealMenuCategoryActivity));
 		}
 
 		private void AddNewCategoryButton_Click(object sender, System.EventArgs e)
 		{
 			if (string.IsNullOrEmpty(this.NewCategoryEditText.Text))
+				return;
+
+			if (this.MealMenuCategoriesClickRegulator.GetAndSet(nameof(AddMealMenuCategoryActivity)))
 				return;
 
 			if (this.CategoriesRecycler.GetAdapter() is AddMenuCategoryAdapter addMenuCategoryAdapter)
@@ -133,11 +192,17 @@ namespace Hotel.Droid.Activities
 				InputMethodManager imm = (InputMethodManager)(this).GetSystemService(Context.InputMethodService);
 				imm?.HideSoftInputFromWindow(this.ParentView.WindowToken, HideSoftInputFlags.None);
 			}
+
+			this.MealMenuCategoriesClickRegulator.Reset(nameof(AddMealMenuCategoryActivity));
 		}
 
 		private void DisposeSubscriptions()
 		{
+			this.MealMenuCategoriesClickRegulator?.Dispose();
+
 			this.AddNewCategoryButton.Click -= AddNewCategoryButton_Click;
+			this.SaveCategoriesButton.Click -= SaveCategoriesButton_Click;
+			this.CancelButton.Click -= CancelButton_Click;
 
 			this.TouchHelperCallBack?.DisposeSubscriptions();
 			this.CategoryItemsTouchHelper?.AttachToRecyclerView(null);
@@ -161,6 +226,6 @@ namespace Hotel.Droid.Activities
 			this.CategoriesRecycler.SetAdapter(null);
 
 			base.OnDestroy();
-		}		
+		}
 	}
 }
