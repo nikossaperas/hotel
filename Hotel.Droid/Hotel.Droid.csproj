@@ -200,6 +200,10 @@
     <Compile Include="Interfaces\IGooglePlayInstallReferrerService.cs" />
     <Compile Include="Interfaces\IHotelAdapter.cs" />
     <Compile Include="Interfaces\IHotelShopBasket.cs" />
+    <Compile Include="Interfaces\IItemTouchHelperAdapter.cs" />
+    <Compile Include="Interfaces\IItemTouchHelperViewHolder.cs" />
+    <Compile Include="Interfaces\IOnStartDragListener.cs" />
+    <Compile Include="Interfaces\IStartDragListenerActivity.cs" />
     <Compile Include="Interfaces\IStaticDataHolder.cs" />
     <Compile Include="Interfaces\ISunbedRequestBasket.cs" />
     <Compile Include="Interfaces\IWineRequestBasket.cs" />
@@ -207,6 +211,8 @@
     <Compile Include="Listeners\BreakfastRequestMonitorItemClickListener.cs" />
     <Compile Include="Listeners\BreakfastRequestMonitorMenuItemClickListener.cs" />
     <Compile Include="Listeners\FirebaseRequestEventListener.cs" />
+    <Compile Include="Listeners\ItemTouchHelperCallBack.cs" />
+    <Compile Include="Listeners\MenuCategoryStartDragListener.cs" />
     <Compile Include="Listeners\WineRequestMonitorItemClickListener.cs" />
     <Compile Include="Listeners\WineRequestMonitorMenuItemClickListener.cs" />
     <Compile Include="Services\BreakfastRequestBasket.cs" />

@@ -14,17 +14,21 @@ using AndroidX.ConstraintLayout.Widget;
 using System.Collections.Generic;
 using Android.Content;
 using Android.Views.InputMethods;
+using Hotel.Droid.Interfaces;
+using Hotel.Droid.Listeners;
 
 namespace Hotel.Droid.Activities
 {
 	[Activity(ParentActivity = typeof(MealRequestsMonitorActivity), WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
-	public class AddMealMenuCategoryActivity : AbstractActivity
+	public class AddMealMenuCategoryActivity : AbstractActivity, IStartDragListenerActivity
 	{
 		private RecyclerView CategoriesRecycler;
 		private EditText NewCategoryEditText;
 		private Button AddNewCategoryButton;
 		private Button SaveCategoriesButton;
 		private ProgressBar SaveCategoriesProrgessBar;
+		private ItemTouchHelperCallBack TouchHelperCallBack;
+		private ItemTouchHelper CategoryItemsTouchHelper;
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -65,7 +69,7 @@ namespace Hotel.Droid.Activities
 
 			this.CategoriesRecycler.SaveEnabled = true;
 			this.CategoriesRecycler.NestedScrollingEnabled = false;
-			
+
 
 			BindSubscriptions();
 			InitFlow();
@@ -74,7 +78,7 @@ namespace Hotel.Droid.Activities
 		private void InitFlow()
 		{
 			var currentAddapter = this.CategoriesRecycler.GetAdapter();
-			if(currentAddapter == null)
+			if (currentAddapter == null)
 			{
 				string mealMenu = ServicesProvider.Cache.Get("MealRequestMonitor_MealMenu");
 				if (string.IsNullOrEmpty(mealMenu))
@@ -82,9 +86,19 @@ namespace Hotel.Droid.Activities
 
 				MealMenu menu = JsonConvert.DeserializeObject<MealMenu>(mealMenu);
 
-				this.CategoriesRecycler.SetAdapter(new AddMenuCategoryAdapter(menu.GetCategories().Select(c => new MenuCategoryModel { Id = c.Id, Name = c.Title, Order = c.Order }).ToList()));
+				var adapter = new AddMenuCategoryAdapter(menu.GetCategories().Select(c => new MenuCategoryModel { Id = c.Id, Name = c.Title, Order = c.Order }).ToList(), new MenuCategoryStartDragListener(this));
+				this.CategoriesRecycler.SetAdapter(adapter);
 				this.CategoriesRecycler.GetAdapter().NotifyDataSetChanged();
-			}			
+
+				this.TouchHelperCallBack = new ItemTouchHelperCallBack(adapter);
+				this.CategoryItemsTouchHelper = new ItemTouchHelper(this.TouchHelperCallBack);
+				this.CategoryItemsTouchHelper.AttachToRecyclerView(this.CategoriesRecycler);				
+			}
+		}
+
+		public void StartDrag(RecyclerView.ViewHolder viewHolder)
+		{
+			this.CategoryItemsTouchHelper?.StartDrag(viewHolder);
 		}
 
 		protected override void OnStop()
@@ -100,11 +114,11 @@ namespace Hotel.Droid.Activities
 
 		private void AddNewCategoryButton_Click(object sender, System.EventArgs e)
 		{
-			if(string.IsNullOrEmpty(this.NewCategoryEditText.Text))
+			if (string.IsNullOrEmpty(this.NewCategoryEditText.Text))
 				return;
 
-			 if(this.CategoriesRecycler.GetAdapter() is AddMenuCategoryAdapter addMenuCategoryAdapter)
-			 {
+			if (this.CategoriesRecycler.GetAdapter() is AddMenuCategoryAdapter addMenuCategoryAdapter)
+			{
 
 				List<MenuCategoryModel> categories = addMenuCategoryAdapter.GetModel();
 				categories.Add(new MenuCategoryModel { Name = this.NewCategoryEditText.Text, Order = categories.Count });
@@ -124,6 +138,10 @@ namespace Hotel.Droid.Activities
 		private void DisposeSubscriptions()
 		{
 			this.AddNewCategoryButton.Click -= AddNewCategoryButton_Click;
+
+			this.TouchHelperCallBack?.DisposeSubscriptions();
+			this.CategoryItemsTouchHelper?.AttachToRecyclerView(null);
+			this.CategoryItemsTouchHelper = null;
 		}
 
 		protected override void OnResume()
@@ -131,5 +149,18 @@ namespace Hotel.Droid.Activities
 			Init();
 			base.OnResume();
 		}
+
+		protected override void OnDestroy()
+		{
+			this.TouchHelperCallBack?.DisposeSubscriptions();
+			this.CategoryItemsTouchHelper?.AttachToRecyclerView(null);
+			this.CategoryItemsTouchHelper = null;
+
+			(this.CategoriesRecycler?.GetAdapter() as IHotelAdapter)?.Destroy();
+			this.CategoriesRecycler?.GetAdapter()?.Dispose();
+			this.CategoriesRecycler.SetAdapter(null);
+
+			base.OnDestroy();
+		}		
 	}
 }

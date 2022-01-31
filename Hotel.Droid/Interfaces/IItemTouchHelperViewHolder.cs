@@ -1,0 +1,8 @@
+﻿namespace Hotel.Droid.Interfaces
+{
+	public interface IItemTouchHelperViewHolder
+	{
+		void OnItemSelected();
+		void OnItemClear();
+	}
+}
