@@ -24,7 +24,8 @@
       android:layout_gravity="start"
       android:layout_alignParentBottom="true"
       android:background="@android:color/white"
-      app:elevation="16dp"
+      android:visibility="visible"      
+      app:elevation="16dp"            
       app:labelVisibilityMode="labeled"
       app:menu="@menu/bottom_navigation_main" />
 

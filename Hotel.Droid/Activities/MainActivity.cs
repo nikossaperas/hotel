@@ -40,23 +40,35 @@ namespace Hotel.Droid.Activities
 			if (this.BottomNavigation == null)
 				return;
 
-			//Show Home
-			ShowPage(Resource.Id.nav_home);
+			bool? isPartner = this.Intent?.GetBooleanExtra("isPartner", false);
+
+			if (isPartner != null && (bool)isPartner)
+			{
+				//Show Account Fragment
+				ShowPage(Resource.Id.nav_account);
+				this.BottomNavigation.Visibility = ViewStates.Gone;
+			}
+			else
+			{
+				//Show Home
+				ShowPage(Resource.Id.nav_home);
+				this.BottomNavigation.Visibility = ViewStates.Visible;
+			}
 		}
 
 		private void Init()
 		{
 			this.ParentView = FindViewById<View>(Resource.Id.fragment_container);
 			BindSubscriptions();
-			InitFlow();			
+			InitFlow();
 		}
 
 		private void InitFlow()
 		{
-			
+			 
 		}
 
-		public bool IsPlayServicesAvailable()
+		private bool IsPlayServicesAvailable()
 		{
 			int resultCode = GoogleApiAvailability.Instance.IsGooglePlayServicesAvailable(this);
 			if (resultCode != ConnectionResult.Success)
@@ -143,7 +155,7 @@ namespace Hotel.Droid.Activities
 					break;
 				case (int)DroidPages.Account:
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
-					fragmentTransaction.Replace(Resource.Id.fragment_container, new AccountFragment()).Commit();
+					fragmentTransaction.Replace(Resource.Id.fragment_container, new AccountFragment(), nameof(AccountFragment)).Commit();
 					break;
 				case (int)DroidPages.Mykonos:
 					ShowMykonosPopUpMenu();
@@ -198,7 +210,7 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
-		public DroidPages GetCurrentPage()
+		private DroidPages GetCurrentPage()
 		{
 			List<AndroidX.Fragment.App.Fragment> currentFragments = this.SupportFragmentManager.Fragments.Where(fragment => fragment != null && fragment.IsVisible && fragment is AbstractFragment).ToList();
 
@@ -281,6 +293,17 @@ namespace Hotel.Droid.Activities
 			{
 
 			}
+		}
+		 
+		public void SetMobileClientORPartnerUI(bool isPartner)
+		{
+			if(!UIHelper.IsActivityVisible(this))
+				return;
+
+			if (isPartner)			
+				this.BottomNavigation.Visibility = ViewStates.Gone;			
+			else			
+				this.BottomNavigation.Visibility = ViewStates.Visible;			
 		}
 
 		private class MykonosPopMenuItemClickListener : Java.Lang.Object, PopupMenu.IOnMenuItemClickListener

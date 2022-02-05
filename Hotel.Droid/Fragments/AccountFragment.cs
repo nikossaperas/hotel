@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using Android.OS;
 using Android.Views;
 using Android.Widget;
@@ -8,6 +9,7 @@ using AndroidX.ViewPager.Widget;
 using Hotel.Droid.Adapters;
 using Hotel.Droid.CustomViews;
 using Hotel.Droid.Helpers;
+using Xamarin.Essentials;
 
 namespace Hotel.Droid.Fragments
 {
@@ -15,6 +17,7 @@ namespace Hotel.Droid.Fragments
 	{
 		private Button verifyReservationButton;
 		private Button requestedServicesButton;
+		private LinearLayout accountButtonsLineraLayout;
 		private ParallaxViewPager viewPager;
 		private AccountPageChangeListener AccountPageListener;
 
@@ -27,14 +30,13 @@ namespace Hotel.Droid.Fragments
 		{
 			this.verifyReservationButton = this.View.FindViewById<Button>(Resource.Id.fragment_account_verify_reservation_button);
 			this.requestedServicesButton = this.View.FindViewById<Button>(Resource.Id.fragment_account_requested_services_button);
+			this.accountButtonsLineraLayout = this.View.FindViewById<LinearLayout>(Resource.Id.fragment_account_linear_layout);
+
 			this.viewPager = this.View.FindViewById<ParallaxViewPager>(Resource.Id.fragment_account_viewpager);
 
-			if (this.verifyReservationButton == null || this.requestedServicesButton == null || this.viewPager == null)
+			if (this.verifyReservationButton == null || this.requestedServicesButton == null ||
+				this.viewPager == null || this.accountButtonsLineraLayout == null)
 				return;
-
-			verifyReservationButton.Click += VerifyReservationButton_Click;
-
-			requestedServicesButton.Click += RequestedServicesButton_Click;
 
 			bool isRequestedServicesSelected = this.Activity.Intent?.GetBooleanExtra("accountIsRequestedServicesSelected", false) ?? false;
 
@@ -62,6 +64,32 @@ namespace Hotel.Droid.Fragments
 				this.viewPager.ClearOnPageChangeListeners();
 				this.viewPager.AddOnPageChangeListener(this.AccountPageListener);
 			}
+
+			BindSubscriptions();
+			InitFlow();
+		}
+
+		private void InitFlow()
+		{
+
+		}
+
+		public void SetMobileClientORPartnerUI(bool isPartner)
+		{
+			if (isPartner)
+			{
+				this.accountButtonsLineraLayout.Visibility = ViewStates.Gone;
+			}
+			else
+			{
+				this.accountButtonsLineraLayout.Visibility = ViewStates.Visible;
+			}
+		}
+
+		private void BindSubscriptions()
+		{
+			verifyReservationButton.Click += VerifyReservationButton_Click;
+			requestedServicesButton.Click += RequestedServicesButton_Click;
 		}
 
 		private void RequestedServicesButton_Click(object sender, EventArgs e)

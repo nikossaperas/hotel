@@ -248,6 +248,7 @@ namespace Hotel.Droid.Fragments
 					partnerCardView.Visibility = ViewStates.Visible;
 					explanatoryTextView.Text = this.Activity.GetString(Resource.String.verify_partners_explenatorytext);
 					eCheckInButton.Visibility = ViewStates.Gone;
+					SetMobileClientORPartnerOuterUI(isPartner:true);
 				});
 			}
 			else
@@ -269,6 +270,7 @@ namespace Hotel.Droid.Fragments
 						verifyReservationCardView.Visibility = ViewStates.Gone;
 						partnerCardView.Visibility = ViewStates.Gone;
 						eCheckInButton.Visibility = ViewStates.Visible;
+						SetMobileClientORPartnerOuterUI(isPartner:false);
 					});
 
 
@@ -285,8 +287,21 @@ namespace Hotel.Droid.Fragments
 						verifyReservationCardView.Visibility = ViewStates.Visible;
 						partnerCardView.Visibility = ViewStates.Gone;
 						eCheckInButton.Visibility = ViewStates.Gone;
+						SetMobileClientORPartnerOuterUI(isPartner:false);
 					});
 				}
+			}
+		}
+
+		private void SetMobileClientORPartnerOuterUI(bool isPartner)
+		{
+			if(this.Activity is MainActivity mainActivity)
+			{
+				mainActivity.SetMobileClientORPartnerUI(isPartner);
+
+				AccountFragment accountFragment = mainActivity.SupportFragmentManager?.FindFragmentByTag(nameof(AccountFragment)) as AccountFragment;
+
+				accountFragment?.SetMobileClientORPartnerUI(isPartner);
 			}
 		}
 
