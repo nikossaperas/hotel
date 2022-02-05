@@ -88,8 +88,6 @@ namespace Hotel.Droid.Activities
 				this.goToBasketBadgeTextView == null)
 				return;
 
-			this.tabLayout.ClearOnTabSelectedListeners();
-
 			if (this.mealRequestItemsRecycler.GetLayoutManager() == null)
 				this.mealRequestItemsRecycler.SetLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.Vertical, false));
 
@@ -405,8 +403,7 @@ namespace Hotel.Droid.Activities
 
 			firebaseMealVersionChildEventListener = null;
 			firebaseMealVersionQuery = null;
-
-			this.tabLayout?.ClearOnTabSelectedListeners();
+			 
 			this.mealRequestItemsRecycler?.ClearOnScrollListeners();
 
 			this.goToBasketClickgulator?.Dispose();
@@ -418,6 +415,7 @@ namespace Hotel.Droid.Activities
 
 		public void BindSubscriptions()
 		{
+			this.tabLayout.TabSelected -= TabSelectedListener;
 			this.tabLayout.TabSelected += TabSelectedListener;
 
 			this.goToBasketClickgulator = new ClickRegulator();

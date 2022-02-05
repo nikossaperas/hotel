@@ -56,7 +56,7 @@ namespace Hotel.Droid.Activities
 			if (this.ParentView == null || this.tabLayout == null || this.viewFlipper == null)
 				return;
 
-			this.tabLayout.ClearOnTabSelectedListeners();
+			this.tabLayout.TabSelected -= TabSelectedListener;
 			this.tabLayout.TabSelected += TabSelectedListener;
 
 			int displayedChild = this.Intent?.GetIntExtra("MealRequestMonitorDisplayedPage", (int)MealRequestsMonitorPages.MealRequestsPage) ?? (int)MealRequestsMonitorPages.MealRequestsPage;
@@ -72,7 +72,8 @@ namespace Hotel.Droid.Activities
 		{
 			this.mealRequestMonitorRequestsFragment?.DisposeSubscriptions();
 			this.mealRequestMonitorMenuFragment?.DisposeSubscriptions();
-			this.tabLayout?.ClearOnTabSelectedListeners();
+
+			this.tabLayout.TabSelected -= TabSelectedListener;
 		}
 
 		protected override void OnSaveInstanceState(Bundle outState)

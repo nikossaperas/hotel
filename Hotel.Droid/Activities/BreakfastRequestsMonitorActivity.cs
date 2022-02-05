@@ -67,7 +67,7 @@ namespace Hotel.Droid.Activities
 
 		private void BindSubscriptions()
 		{
-			this.tabLayout.ClearOnTabSelectedListeners();
+			this.tabLayout.TabSelected -= TabSelectedListener;
 			this.tabLayout.TabSelected += TabSelectedListener;
 		}
 
@@ -75,7 +75,7 @@ namespace Hotel.Droid.Activities
 		{
 			this.breakfastRequestMonitorRequestsFragment?.DisposeSubscriptions();
 			this.breakfastRequestMonitorMenuFragment?.DisposeSubscriptions();
-			this.tabLayout?.ClearOnTabSelectedListeners();
+			this.tabLayout.TabSelected -= TabSelectedListener;
 		}
 
 		protected override void OnSaveInstanceState(Bundle outState)

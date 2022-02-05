@@ -23,6 +23,7 @@ namespace Hotel.Droid.Activities
 	{
 		private BottomNavigationView BottomNavigation;
 		private PopupMenu PopupMenu;
+		private bool isPartner;
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -40,23 +41,35 @@ namespace Hotel.Droid.Activities
 			if (this.BottomNavigation == null)
 				return;
 
-			//Show Home
-			ShowPage(Resource.Id.nav_home);
+			this.isPartner = this.Intent?.GetBooleanExtra("isPartner", false) ?? false;
+
+			if (this.isPartner)
+			{
+				//Show Account Fragment
+				ShowPage(Resource.Id.nav_account);
+				this.BottomNavigation.Visibility = ViewStates.Gone;
+			}
+			else
+			{
+				//Show Home
+				ShowPage(Resource.Id.nav_home);
+				this.BottomNavigation.Visibility = ViewStates.Visible;
+			}
 		}
 
 		private void Init()
 		{
 			this.ParentView = FindViewById<View>(Resource.Id.fragment_container);
 			BindSubscriptions();
-			InitFlow();			
+			InitFlow();
 		}
 
 		private void InitFlow()
 		{
-			
+			 
 		}
 
-		public bool IsPlayServicesAvailable()
+		private bool IsPlayServicesAvailable()
 		{
 			int resultCode = GoogleApiAvailability.Instance.IsGooglePlayServicesAvailable(this);
 			if (resultCode != ConnectionResult.Success)
@@ -95,8 +108,7 @@ namespace Hotel.Droid.Activities
 		{
 			if (GetCurrentPage() != (int)DroidPages.Home)
 			{
-				this.SupportFragmentManager.BeginTransaction().Replace(Resource.Id.fragment_container, new HomeFragment()).Commit();
-				SaveCurrentSelectedPage();
+				this.SupportFragmentManager.BeginTransaction().Replace(Resource.Id.fragment_container, new HomeFragment()).Commit();			 
 				//ReclaimMemory();
 			}
 			else
@@ -143,7 +155,7 @@ namespace Hotel.Droid.Activities
 					break;
 				case (int)DroidPages.Account:
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
-					fragmentTransaction.Replace(Resource.Id.fragment_container, new AccountFragment()).Commit();
+					fragmentTransaction.Replace(Resource.Id.fragment_container, new AccountFragment(), nameof(AccountFragment)).Commit();
 					break;
 				case (int)DroidPages.Mykonos:
 					ShowMykonosPopUpMenu();
@@ -168,9 +180,7 @@ namespace Hotel.Droid.Activities
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new ServicesFragment()).Commit();
 					break;
-			}
-
-			SaveCurrentSelectedPage();
+			} 
 		}
 
 		private int GetCurrentDisplayPageFromLayoutId(int layoutId)
@@ -198,7 +208,7 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
-		public DroidPages GetCurrentPage()
+		private DroidPages GetCurrentPage()
 		{
 			List<AndroidX.Fragment.App.Fragment> currentFragments = this.SupportFragmentManager.Fragments.Where(fragment => fragment != null && fragment.IsVisible && fragment is AbstractFragment).ToList();
 
@@ -254,15 +264,11 @@ namespace Hotel.Droid.Activities
 
 		protected override void OnSaveInstanceState(Bundle outState)
 		{
-			SaveCurrentSelectedPage();
-			base.OnSaveInstanceState(outState);
-		}
-
-		private void SaveCurrentSelectedPage()
-		{
 			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
+			existingExtras.PutBoolean("isPartner",this.isPartner);
 			this.Intent?.PutExtras(existingExtras);
-		}
+			base.OnSaveInstanceState(outState);
+		}		 
 
 		private void PreLoadImage(string imageKey, string imageUrl)
 		{
@@ -281,6 +287,17 @@ namespace Hotel.Droid.Activities
 			{
 
 			}
+		}
+		 
+		public void SetMobileClientORPartnerUI(bool isPartner)
+		{
+			if(!UIHelper.IsActivityVisible(this))
+				return;
+
+			if (isPartner)			
+				this.BottomNavigation.Visibility = ViewStates.Gone;			
+			else			
+				this.BottomNavigation.Visibility = ViewStates.Visible;			
 		}
 
 		private class MykonosPopMenuItemClickListener : Java.Lang.Object, PopupMenu.IOnMenuItemClickListener
