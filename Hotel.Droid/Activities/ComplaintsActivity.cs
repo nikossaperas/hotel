@@ -69,7 +69,7 @@ namespace Hotel.Droid.Activities
 			this.complaintsEditText.MovementMethod = new ScrollingMovementMethod();
 			this.complaintsEditText.RequestFocus();
 
-			BindSubscriptions();			
+			BindSubscriptions();
 		}
 
 		private void BindSubscriptions()
@@ -98,36 +98,37 @@ namespace Hotel.Droid.Activities
 						string reservationCode = (await SecureStorage.GetAsync("ReservationCode")).ToString();
 						string roomNumber = (await SecureStorage.GetAsync("RoomNumber")).ToString();
 
-						Complaint complaintModel = new Complaint { ReservationCode = reservationCode , RoomNumber = roomNumber, Message = complaintMessage };
+						Complaint complaintModel = new Complaint { ReservationCode = reservationCode, RoomNumber = roomNumber, Message = complaintMessage };
 
 						string jsonContent = JsonConvert.SerializeObject(complaintModel);
 						StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
-
+ 
 						HttpResponseMessage complaintPostRequestResultsResponse = await httpClient.PostAsync(Urls.GetPostComplaintUrl(), content);
 
-						if (UIHelper.IsActivityVisible(this))
+						MainThread.BeginInvokeOnMainThread(() =>
 						{
-							MainThread.BeginInvokeOnMainThread(() =>
-							{
-								this.complaintsSubmitProrgessBar.Visibility = ViewStates.Gone;
+							if (!UIHelper.IsActivityVisible(this))
+								return;
 
-								if (complaintPostRequestResultsResponse.IsSuccessStatusCode)
-								{
+							this.complaintsSubmitProrgessBar.Visibility = ViewStates.Gone;
+
+							if (complaintPostRequestResultsResponse.IsSuccessStatusCode)
+							{
 									//show succes alert
 									this.ComplaintSubmitDialog = new CustomAlertDialog(this, "Your complaint has beed submited", cancelAnimation: false);
-									this.ComplaintSubmitDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), new CopmlaintSubmitDialogListener(this));
-									this.ComplaintSubmitDialog.SetCancelable(false);
-									this.ComplaintSubmitDialog.SetAnimationAndPlay("requested_service_accepted.json");
+								this.ComplaintSubmitDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), new CopmlaintSubmitDialogListener(this));
+								this.ComplaintSubmitDialog.SetCancelable(false);
+								this.ComplaintSubmitDialog.SetAnimationAndPlay("requested_service_accepted.json");
 
-									this.ComplaintSubmitDialog.Show();
-								}
-								else
-								{
-									this.MessageSnackBar = UIHelper.GetSnackBar(this.ParentView, this.GetString(Resource.String.general_error), Snackbar.LengthShort);
-									this.MessageSnackBar.Show();
-								}
-							});
-						}
+								this.ComplaintSubmitDialog.Show();
+							}
+							else
+							{
+								this.MessageSnackBar = UIHelper.GetSnackBar(this.ParentView, this.GetString(Resource.String.general_error), Snackbar.LengthShort);
+								this.MessageSnackBar.Show();
+							}
+						});
+
 					}
 				});
 			}
@@ -162,9 +163,9 @@ namespace Hotel.Droid.Activities
 
 		protected override void OnStop()
 		{
-			DisposeSubscriptions();			
+			DisposeSubscriptions();
 			base.OnStop();
-		}		 
+		}
 
 		private void ShowKeyboard()
 		{

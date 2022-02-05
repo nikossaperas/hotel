@@ -192,6 +192,19 @@
                         app:layout_constraintTop_toBottomOf="@+id/btn_partner_administration">
                     </Button>
 
+                     <Button
+                        android:id="@+id/btn_partner_echeckin"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/colorPrimary"
+                        android:textColor="@android:color/white"
+                        android:text="ECheckin Monitor"
+                        android:layout_margin="5dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/btn_partner_payments">
+                    </Button>
+
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
             </androidx.cardview.widget.CardView>

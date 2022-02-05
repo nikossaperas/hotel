@@ -1,12 +1,15 @@
-﻿using System.Threading.Tasks;
+﻿using Framework.Models;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace Api.Interfaces
 {
 	public interface IMealMenuService
 	{
 		Task Start();
-		Task Update(Framework.Models.MealMenu model);
-		Framework.Models.MealMenu GetMealMenu();
-		Task AddMealMenuItem(Framework.Models.MealMenuItemModel mealMenuItem);
+		Task Update(MealMenu model);
+		MealMenu GetMealMenu();
+		Task AddMealMenuItem(MealMenuItemModel mealMenuItem);
+		Task UpdateMealMenuCategories(IEnumerable<MealMenuCategoryModel> updatedMenuCategories);
 	}
 }

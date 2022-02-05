@@ -6,6 +6,7 @@ using System;
 using System.Threading.Tasks;
 using Api.Filters;
 using Framework.Common;
+using System.Collections.Generic;
 
 namespace Api.Controllers
 {
@@ -57,6 +58,22 @@ namespace Api.Controllers
 			try
 			{
 				await this.MealMenuService.AddMealMenuItem(newMenuItem);
+				return Ok();
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+
+		[HttpPost]
+		[Route("UpdateMealMenuCategories")]
+		[Authorize(new[] { Enums.Role.Chef, Enums.Role.PartnersAdministrator })]
+		public async Task<IActionResult> UpdateMealMenuCategories([FromBody] IEnumerable<MealMenuCategoryModel> updatedMenuCategories)
+		{
+			try
+			{
+				await this.MealMenuService.UpdateMealMenuCategories(updatedMenuCategories);
 				return Ok();
 			}
 			catch (Exception)
