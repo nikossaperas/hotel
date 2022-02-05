@@ -23,6 +23,7 @@ namespace Hotel.Droid.Activities
 	{
 		private BottomNavigationView BottomNavigation;
 		private PopupMenu PopupMenu;
+		private bool isPartner;
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -40,9 +41,9 @@ namespace Hotel.Droid.Activities
 			if (this.BottomNavigation == null)
 				return;
 
-			bool? isPartner = this.Intent?.GetBooleanExtra("isPartner", false);
+			this.isPartner = this.Intent?.GetBooleanExtra("isPartner", false) ?? false;
 
-			if (isPartner != null && (bool)isPartner)
+			if (this.isPartner)
 			{
 				//Show Account Fragment
 				ShowPage(Resource.Id.nav_account);
@@ -107,8 +108,7 @@ namespace Hotel.Droid.Activities
 		{
 			if (GetCurrentPage() != (int)DroidPages.Home)
 			{
-				this.SupportFragmentManager.BeginTransaction().Replace(Resource.Id.fragment_container, new HomeFragment()).Commit();
-				SaveCurrentSelectedPage();
+				this.SupportFragmentManager.BeginTransaction().Replace(Resource.Id.fragment_container, new HomeFragment()).Commit();			 
 				//ReclaimMemory();
 			}
 			else
@@ -180,9 +180,7 @@ namespace Hotel.Droid.Activities
 					fragmentTransaction = this.SupportFragmentManager.BeginTransaction();
 					fragmentTransaction.Replace(Resource.Id.fragment_container, new ServicesFragment()).Commit();
 					break;
-			}
-
-			SaveCurrentSelectedPage();
+			} 
 		}
 
 		private int GetCurrentDisplayPageFromLayoutId(int layoutId)
@@ -266,15 +264,11 @@ namespace Hotel.Droid.Activities
 
 		protected override void OnSaveInstanceState(Bundle outState)
 		{
-			SaveCurrentSelectedPage();
-			base.OnSaveInstanceState(outState);
-		}
-
-		private void SaveCurrentSelectedPage()
-		{
 			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
+			existingExtras.PutBoolean("isPartner",this.isPartner);
 			this.Intent?.PutExtras(existingExtras);
-		}
+			base.OnSaveInstanceState(outState);
+		}		 
 
 		private void PreLoadImage(string imageKey, string imageUrl)
 		{
