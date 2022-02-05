@@ -144,6 +144,11 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/AddMealMenuItem";
 		}
 
+		public static string GetPostMealMenuCategoriesUrl()
+		{
+			return $"https://{Constants.ApplicationDomain}/UpdateMealMenuCategories";
+		}
+
 		public static string GetInfoItemImageUrl(string imageName)
 		{
 			return $"https://{Constants.ApplicationDomain}/InfoItemsImages/{imageName}";

@@ -19,6 +19,13 @@ using Hotel.Droid.Listeners;
 using Framework.Helpers;
 using Google.Android.Material.Snackbar;
 using Hotel.Droid.Helpers;
+using System.Threading.Tasks;
+using Xamarin.Essentials;
+using System.Text;
+using System.Net.Http;
+using System;
+using Microsoft.AppCenter.Crashes;
+using Hotel.Droid.CustomViews;
 
 namespace Hotel.Droid.Activities
 {
@@ -34,6 +41,8 @@ namespace Hotel.Droid.Activities
 		private ItemTouchHelperCallBack TouchHelperCallBack;
 		private ItemTouchHelper CategoryItemsTouchHelper;
 		private ClickRegulator MealMenuCategoriesClickRegulator;
+		private CustomAlertDialog MealMenuCategoriesSaveDialog;
+		private Snackbar MessageSnackBar { get; set; }
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -76,6 +85,9 @@ namespace Hotel.Droid.Activities
 			this.CategoriesRecycler.SaveEnabled = true;
 			this.CategoriesRecycler.NestedScrollingEnabled = false;
 
+			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
+			if (titleBarTextView != null)
+				titleBarTextView.Text = "Set Meal Menu Categories";
 
 			BindSubscriptions();
 			InitFlow();
@@ -116,8 +128,7 @@ namespace Hotel.Droid.Activities
 		private void BindSubscriptions()
 		{
 			this.MealMenuCategoriesClickRegulator = new ClickRegulator();
-			this.MealMenuCategoriesClickRegulator = null;
-
+			
 			this.AddNewCategoryButton.Click += AddNewCategoryButton_Click;
 			this.SaveCategoriesButton.Click += SaveCategoriesButton_Click;
 			this.CancelButton.Click += CancelButton_Click;
@@ -135,7 +146,7 @@ namespace Hotel.Droid.Activities
 				return;
 			}
 
-			UIHelper.ShowSnackBar(this,"Categories Saved!", Snackbar.LengthShort);
+			UIHelper.ShowSnackBar(this, "Categories Saved!", Snackbar.LengthShort);
 		}
 
 		private void SaveCategoriesButton_Click(object sender, System.EventArgs e)
@@ -144,20 +155,74 @@ namespace Hotel.Droid.Activities
 				return;
 
 			this.SaveCategoriesProrgessBar.Visibility = ViewStates.Visible;
+						
+			List<MenuCategoryModel> updatedCategories = (this.CategoriesRecycler.GetAdapter() as AddMenuCategoryAdapter)?.GetModel();
+			IEnumerable<MealMenuCategoryModel> mealMenuCategoryModel = updatedCategories.Select(c=>new MealMenuCategoryModel { Id = c.Id, Name = c.Name, Order = c.Order });
 
-			//TODO: Move on from here and check Complaints Activity for the post!
+			_ = Task.Run(async () =>
+			{
+				try
+				{
+					using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler()))
+					{
+						string serverApiToken = await SecureStorage.GetAsync("ServerAPIToken");
+						httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverApiToken);
+
+						string partnerToken = await SecureStorage.GetAsync("PartnerToken");
+						httpClient.DefaultRequestHeaders.Add("PartnerToken", partnerToken);
+						
+						string jsonContent = JsonConvert.SerializeObject(mealMenuCategoryModel);
+						StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+
+						HttpResponseMessage complaintPostRequestResultsResponse = await httpClient.PostAsync(Urls.GetPostMealMenuCategoriesUrl(), content);
+
+						MainThread.BeginInvokeOnMainThread(() =>
+						{
+							if (!UIHelper.IsActivityVisible(this))
+								return;
+
+							this.SaveCategoriesProrgessBar.Visibility = ViewStates.Gone;
+
+							if (complaintPostRequestResultsResponse.IsSuccessStatusCode)
+							{
+								//show succes alert
+								this.MealMenuCategoriesSaveDialog = new CustomAlertDialog(this, "Meal menu has been updated", cancelAnimation: false);
+								this.MealMenuCategoriesSaveDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), new MealMenuCategoriesSaveDialogListener(this));
+								this.MealMenuCategoriesSaveDialog.SetCancelable(false);
+								this.MealMenuCategoriesSaveDialog.SetAnimationAndPlay("requested_service_accepted.json");
+
+								this.MealMenuCategoriesSaveDialog.Show();
+							}
+							else
+							{
+								this.MessageSnackBar = UIHelper.GetSnackBar(this.ParentView, this.GetString(Resource.String.general_error), Snackbar.LengthShort);
+								this.MessageSnackBar.Show();
+							}
+						});
+					}
+				}
+				catch (Exception ex)
+				{
+					Crashes.TrackError(ex);
+				}
+			});
+		}
+
+		public void HandleComplaintSubmitDialogSelection()
+		{
+			Finish();
 		}
 
 		private void CancelButton_Click(object sender, System.EventArgs e)
 		{
 			if (this.MealMenuCategoriesClickRegulator.GetAndSet(nameof(AddMealMenuCategoryActivity)))
 				return;
-						
+
 			string mealMenu = ServicesProvider.Cache.Get("MealRequestMonitor_MealMenu");
 			if (string.IsNullOrEmpty(mealMenu))
 				Finish();
 
-			if(!(this.CategoriesRecycler.GetAdapter() is AddMenuCategoryAdapter addMenuCategoryAdapter))
+			if (!(this.CategoriesRecycler.GetAdapter() is AddMenuCategoryAdapter addMenuCategoryAdapter))
 				return;
 
 			MealMenu menu = JsonConvert.DeserializeObject<MealMenu>(mealMenu);
@@ -178,9 +243,8 @@ namespace Hotel.Droid.Activities
 
 			if (this.CategoriesRecycler.GetAdapter() is AddMenuCategoryAdapter addMenuCategoryAdapter)
 			{
-
 				List<MenuCategoryModel> categories = addMenuCategoryAdapter.GetModel();
-				categories.Add(new MenuCategoryModel { Name = this.NewCategoryEditText.Text, Order = categories.Count });
+				categories.Add(new MenuCategoryModel { Name = this.NewCategoryEditText.Text.Trim(), Order = categories.Count });
 
 				addMenuCategoryAdapter.SetModel(categories);
 				this.CategoriesRecycler.GetAdapter().NotifyDataSetChanged();
@@ -199,6 +263,7 @@ namespace Hotel.Droid.Activities
 		private void DisposeSubscriptions()
 		{
 			this.MealMenuCategoriesClickRegulator?.Dispose();
+			this.MealMenuCategoriesClickRegulator = null;
 
 			this.AddNewCategoryButton.Click -= AddNewCategoryButton_Click;
 			this.SaveCategoriesButton.Click -= SaveCategoriesButton_Click;
@@ -207,6 +272,12 @@ namespace Hotel.Droid.Activities
 			this.TouchHelperCallBack?.DisposeSubscriptions();
 			this.CategoryItemsTouchHelper?.AttachToRecyclerView(null);
 			this.CategoryItemsTouchHelper = null;
+
+			this.MessageSnackBar?.Dismiss();
+			this.MessageSnackBar = null;
+
+			this.MealMenuCategoriesSaveDialog?.Dismiss();
+			this.MealMenuCategoriesSaveDialog = null;
 		}
 
 		protected override void OnResume()
@@ -226,6 +297,22 @@ namespace Hotel.Droid.Activities
 			this.CategoriesRecycler.SetAdapter(null);
 
 			base.OnDestroy();
+		}
+
+		private class MealMenuCategoriesSaveDialogListener : Java.Lang.Object, IDialogInterfaceOnClickListener
+		{
+			private WeakReference<AddMealMenuCategoryActivity> weakActivity;
+
+			public MealMenuCategoriesSaveDialogListener(AddMealMenuCategoryActivity activity)
+			{
+				this.weakActivity = new WeakReference<AddMealMenuCategoryActivity>(activity);
+			}
+
+			public void OnClick(IDialogInterface dialog, int which)
+			{
+				this.weakActivity.TryGetTarget(out AddMealMenuCategoryActivity activity);
+				activity?.HandleComplaintSubmitDialogSelection();
+			}
 		}
 	}
 }

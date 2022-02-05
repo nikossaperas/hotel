@@ -106,9 +106,11 @@ namespace Api.Services.MealMenu
 			{
 				Framework.Models.MealMenu existingMenu = this.MealMenuCache.Get();
 
-				//check if a category with the same name already exists (the new Categories will have no Id)
-				IEnumerable<MealMenuCategoryModel> newMenuCategories = existingMenu.MenuCategories.Where(category => string.IsNullOrEmpty(category.Id));
+				IEnumerable<MealMenuCategoryModel> newMenuCategories = updatedMenuCategories.Where(category => string.IsNullOrEmpty(category.Id));
 
+				IEnumerable<MealMenuCategoryModel> removedCategories = existingMenu.MenuCategories.Where(existingCategory => !updatedMenuCategories.Any(updatedCategory => updatedCategory.Name == existingCategory.Name));
+
+				//check if a category with the same name already exists (the new Categories will have no Id)
 				bool newNameAlreadyExists = existingMenu.MenuCategories.Select(c => c.Name)
 															.Any(existingCateogryName => newMenuCategories.Select(newMenuCategory => newMenuCategory.Name)
 															.Any(newMenuCategoryName => newMenuCategoryName == existingCateogryName));
@@ -116,23 +118,27 @@ namespace Api.Services.MealMenu
 				if (newNameAlreadyExists)
 					throw new InvalidOperationException();
 
+				//Remove any Categories
+				existingMenu.MenuCategories.RemoveAll(i => removedCategories.Select(c => c.Name).Contains(i.Name));
+
 				//Update the Ordering on the existing Cateogies
-				IEnumerable<MealMenuCategoryModel> updatedExistingCatgories = updatedMenuCategories.Where( category=> !string.IsNullOrEmpty(category.Id));
+				IEnumerable<MealMenuCategoryModel> updatedExistingCatgories = updatedMenuCategories.Where(category => !string.IsNullOrEmpty(category.Id));
 				foreach (MealMenuCategoryModel updatedExistingCatgory in updatedExistingCatgories)
 				{
-					MealMenuCategoryModel matchingCategory = existingMenu.MenuCategories.FirstOrDefault(c=>c.Id == updatedExistingCatgory.Id);
-					if(matchingCategory!=null)
+					MealMenuCategoryModel matchingCategory = existingMenu.MenuCategories.FirstOrDefault(c => c.Id == updatedExistingCatgory.Id);
+					if (matchingCategory != null)
 						matchingCategory.Order = updatedExistingCatgory.Order;
 				}
 
 				//Add the new Categories
-				foreach(MealMenuCategoryModel newMealMenuCategory in newMenuCategories)
+				foreach (MealMenuCategoryModel newMealMenuCategory in newMenuCategories)
 				{
 					newMealMenuCategory.Id = this.KeyGenerator.GetUniqueId();
+					newMealMenuCategory.CategoryItems = new List<MealMenuItemModel>();
 					existingMenu.MenuCategories.Add(newMealMenuCategory);
 				}
 
-				existingMenu.MenuCategories.OrderBy(c=>c.Order);
+				existingMenu.MenuCategories.OrderBy(c => c.Order);
 
 				Framework.Models.MealMenu newMenu = existingMenu;
 
