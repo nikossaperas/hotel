@@ -31,6 +31,7 @@ namespace Hotel.iOS.Services
 
 		public string Get(string key)
 		{
+			//TODO:This is a bug! Remove the check! See the Android implementation
 			if (_inMemoryKeys.Contains(key))
 			{
 				string value = _inMemoryCache.Get<string>(key);
@@ -50,6 +51,7 @@ namespace Hotel.iOS.Services
 
 		public void Set(string key, string value, TimeSpan expireIn)
 		{
+			//TODO:This is a bug! Remove the check! See the Android implementation
 			if (_inMemoryKeys.Contains(key))
 			{
 				_inMemoryCache.Set(key, value, expireIn);

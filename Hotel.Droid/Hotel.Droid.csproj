@@ -79,6 +79,7 @@
     <Compile Include="Activities\AbstractActivity.cs" />
     <Compile Include="Activities\ACOnDemandActivity.cs" />
     <Compile Include="Activities\AddBreakfastMenuItemActivity.cs" />
+    <Compile Include="Activities\AddMealMenuCategoryActivity.cs" />
     <Compile Include="Activities\AddMealMenuItemActivity.cs" />
     <Compile Include="Activities\AmenitiesActivity.cs" />
     <Compile Include="Activities\BaggageRequestActivity.cs" />
@@ -89,11 +90,13 @@
     <Compile Include="Activities\BreakfastRequestCategoryItemsActivity.cs" />
     <Compile Include="Activities\BreakfastRequestsMonitorActivity.cs" />
     <Compile Include="Activities\ComplaintsActivity.cs" />
+    <Compile Include="Activities\ECheckInMonitorActivity.cs" />
     <Compile Include="Activities\ECheckInSignActivity.cs" />
     <Compile Include="Activities\ECheckInIdentificationDocumentActivity.cs" />
     <Compile Include="Activities\ECheckInSubmitActivity.cs" />
     <Compile Include="Activities\ECheckInTermsActivity.cs" />
     <Compile Include="Activities\HotelShopActivity.cs" />
+    <Compile Include="Activities\PaymentsMonitorActivity.cs" />
     <Compile Include="Activities\ServiceNotImplementedActivity.cs" />
     <Compile Include="Activities\ContactActivity.cs" />
     <Compile Include="Activities\DoNotDisturbActivity.cs" />
@@ -123,6 +126,7 @@
     <Compile Include="Activities\WineRequestBasketActivity.cs" />
     <Compile Include="Activities\WineRequestItemDetailsActivity.cs" />
     <Compile Include="Activities\WineRequestsMonitorActivity.cs" />
+    <Compile Include="Adapters\AddMenuCategoryAdapter.cs" />
     <Compile Include="Adapters\AmenitiesAdapter.cs" />
     <Compile Include="Adapters\BarProductsAdapter.cs" />
     <Compile Include="Adapters\BasicServiceRequestsMonitorItemsAdapter.cs" />
@@ -192,15 +196,23 @@
     <Compile Include="Interfaces\IBreakfastRequestBasket.cs" />
     <Compile Include="Interfaces\ICache.cs" />
     <Compile Include="Interfaces\IECheckInService.cs" />
+    <Compile Include="Interfaces\IFirebaseRequestEventListener.cs" />
     <Compile Include="Interfaces\IGooglePlayInstallReferrerService.cs" />
     <Compile Include="Interfaces\IHotelAdapter.cs" />
     <Compile Include="Interfaces\IHotelShopBasket.cs" />
+    <Compile Include="Interfaces\IItemTouchHelperAdapter.cs" />
+    <Compile Include="Interfaces\IItemTouchHelperViewHolder.cs" />
+    <Compile Include="Interfaces\IOnStartDragListener.cs" />
+    <Compile Include="Interfaces\IStartDragListenerActivity.cs" />
     <Compile Include="Interfaces\IStaticDataHolder.cs" />
     <Compile Include="Interfaces\ISunbedRequestBasket.cs" />
     <Compile Include="Interfaces\IWineRequestBasket.cs" />
     <Compile Include="Listeners\BreakfastMenuVersionListener.cs" />
     <Compile Include="Listeners\BreakfastRequestMonitorItemClickListener.cs" />
     <Compile Include="Listeners\BreakfastRequestMonitorMenuItemClickListener.cs" />
+    <Compile Include="Listeners\FirebaseRequestEventListener.cs" />
+    <Compile Include="Listeners\ItemTouchHelperCallBack.cs" />
+    <Compile Include="Listeners\MenuCategoryStartDragListener.cs" />
     <Compile Include="Listeners\WineRequestMonitorItemClickListener.cs" />
     <Compile Include="Listeners\WineRequestMonitorMenuItemClickListener.cs" />
     <Compile Include="Services\BreakfastRequestBasket.cs" />
@@ -271,6 +283,7 @@
     <Compile Include="Services\StaticDataHolder.cs" />
     <Compile Include="Services\SunbedRequestBasket.cs" />
     <Compile Include="Services\WineRequestBasket.cs" />
+    <Compile Include="ViewHolders\AddMenuCategoryViewHolder.cs" />
     <Compile Include="ViewHolders\AmenitiesViewHolder.cs" />
     <Compile Include="ViewHolders\BarProductViewHolder.cs" />
     <Compile Include="ViewHolders\BasicServiceRequestsMonitorItemViewHolder.cs" />
@@ -350,10 +363,10 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Autofac">
-      <Version>6.2.0</Version>
+      <Version>6.3.0</Version>
     </PackageReference>
     <PackageReference Include="Com.Airbnb.Android.Lottie">
-      <Version>4.1.0</Version>
+      <Version>3.0.6</Version>
     </PackageReference>
     <PackageReference Include="Google.Apis.Auth">
       <Version>1.55.0</Version>
@@ -362,10 +375,10 @@
       <Version>0.9.5.9</Version>
     </PackageReference>
     <PackageReference Include="Microsoft.AppCenter.Analytics">
-      <Version>4.4.0</Version>
+      <Version>4.5.0</Version>
     </PackageReference>
     <PackageReference Include="Microsoft.AppCenter.Crashes">
-      <Version>4.4.0</Version>
+      <Version>4.5.0</Version>
     </PackageReference>
     <PackageReference Include="Microsoft.Extensions.Caching.Memory">
       <Version>6.0.0</Version>
@@ -377,7 +390,7 @@
       <Version>13.0.1</Version>
     </PackageReference>
     <PackageReference Include="Plugin.Fingerprint">
-      <Version>2.1.4</Version>
+      <Version>2.1.5</Version>
     </PackageReference>
     <PackageReference Include="Stripe.net">
       <Version>39.77.0</Version>
@@ -427,7 +440,7 @@
     <PackageReference Include="Xamarin.Azure.NotificationHubs.Android">
       <Version>1.1.4.1</Version>
     </PackageReference>
-    <PackageReference Include="Xamarin.Essentials" Version="1.7.0" />
+    <PackageReference Include="Xamarin.Essentials" Version="1.7.1" />
     <PackageReference Include="Xamarin.FFImageLoading">
       <Version>2.4.11.982</Version>
     </PackageReference>
@@ -441,25 +454,25 @@
       <Version>121.0.1</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.Google.Android.DataTransport.TransportBackendCct">
-      <Version>3.0.0</Version>
+      <Version>3.0.0.1</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.Google.Android.DataTransport.TransportRuntime">
-      <Version>3.0.1</Version>
+      <Version>3.0.1.1</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.Google.Android.Material">
       <Version>1.4.0.4</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.Google.Dagger">
-      <Version>2.37.0</Version>
+      <Version>2.39.1</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.GooglePlayServices.Base">
-      <Version>117.6.0.2</Version>
+      <Version>117.6.0.3</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.GooglePlayServices.Location">
-      <Version>118.0.0.2</Version>
+      <Version>118.0.0.3</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.GooglePlayServices.Maps">
-      <Version>117.0.1.2</Version>
+      <Version>117.0.1.3</Version>
     </PackageReference>
     <PackageReference Include="ZXing.Net.Mobile">
       <Version>3.0.0-beta5</Version>
@@ -1621,6 +1634,27 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\drawable\meh.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\activity_payments_monitor.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\activity_echekcin_monitor.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\drawable\category.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\drawable\category_item.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\activity_add_meal_menu_category.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\holder_add_menu_category.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\drawable\drag.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.

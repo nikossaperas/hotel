@@ -6,6 +6,7 @@ using Android.Widget;
 using Google.Android.Material.Tabs;
 using Hotel.Droid.Fragments;
 using Hotel.Droid.Helpers;
+using Hotel.Droid.Services;
 
 namespace Hotel.Droid.Activities
 {
@@ -55,7 +56,7 @@ namespace Hotel.Droid.Activities
 			if (this.ParentView == null || this.tabLayout == null || this.viewFlipper == null)
 				return;
 
-			this.tabLayout.ClearOnTabSelectedListeners();
+			this.tabLayout.TabSelected -= TabSelectedListener;
 			this.tabLayout.TabSelected += TabSelectedListener;
 
 			int displayedChild = this.Intent?.GetIntExtra("MealRequestMonitorDisplayedPage", (int)MealRequestsMonitorPages.MealRequestsPage) ?? (int)MealRequestsMonitorPages.MealRequestsPage;
@@ -71,7 +72,8 @@ namespace Hotel.Droid.Activities
 		{
 			this.mealRequestMonitorRequestsFragment?.DisposeSubscriptions();
 			this.mealRequestMonitorMenuFragment?.DisposeSubscriptions();
-			this.tabLayout?.ClearOnTabSelectedListeners();
+
+			this.tabLayout.TabSelected -= TabSelectedListener;
 		}
 
 		protected override void OnSaveInstanceState(Bundle outState)
@@ -118,6 +120,12 @@ namespace Hotel.Droid.Activities
 				this.mealRequestMonitorRequestsFragment = this.SupportFragmentManager.FindFragmentById(Resource.Id.fragment_meal_requests_monitor_requests) as MealRequestMonitorRequestsFragment;
 				this.mealRequestMonitorRequestsFragment?.Init();
 			}
-		}	
+		}
+
+		protected override void OnDestroy()
+		{
+			ServicesProvider.Cache.Clear("MealRequestMonitor_MealMenu");
+			base.OnDestroy();
+		}
 	}
 }

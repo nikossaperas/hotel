@@ -15,6 +15,7 @@ using Hotel.Droid.Services;
 using Microsoft.AppCenter.Crashes;
 using Framework.Common;
 using AndroidX.AppCompat.App;
+using Xamarin.Essentials;
 
 namespace Hotel.Droid.Activities
 {
@@ -99,7 +100,7 @@ namespace Hotel.Droid.Activities
 			this.getHotelConfigurationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
-		public void HandleModel(string jsonModel, string message)
+		public void HandleModel(string jsonModel, string message, bool isPartner)
 		{
 			if (!UIHelper.IsActivityVisible(this))
 				return;
@@ -108,7 +109,7 @@ namespace Hotel.Droid.Activities
 			{
 				try
 				{					
-					GoToMainActivity();
+					GoToMainActivity(isPartner);
 				}
 				catch (Exception ex)
 				{
@@ -134,9 +135,10 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
-		public void GoToMainActivity()
+		public void GoToMainActivity(bool isPartner)
 		{
-			Intent mainActivityIntent = new Intent(Application.Context, typeof(MainActivity));			
+			Intent mainActivityIntent = new Intent(Application.Context, typeof(MainActivity));
+			mainActivityIntent.PutExtra("isPartner", isPartner);
 			StartActivity(mainActivityIntent);
 			Finish();
 		}
@@ -162,6 +164,7 @@ namespace Hotel.Droid.Activities
 			private WeakReference<SplashActivity> weakSplashActivity;
 			private string hotelConfigurationModelJson;
 			private string message;
+			private bool isPartner;
 
 			public GetHotelConfigurationTask(SplashActivity activity)
 			{
@@ -182,6 +185,13 @@ namespace Hotel.Droid.Activities
 
 						if (!string.IsNullOrEmpty(this.hotelConfigurationModelJson))
 							ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(), this.hotelConfigurationModelJson, TimeSpan.FromDays(365));
+
+						string isPartnerString = await SecureStorage.GetAsync("isPartner");
+						
+						if (!string.IsNullOrEmpty(isPartnerString) && bool.Parse(isPartnerString))
+							isPartner = true;
+						else
+							isPartner = false;
 					};
 
 					GetHotelConfiguration().Wait();
@@ -224,7 +234,7 @@ namespace Hotel.Droid.Activities
 			private void ExecutionCompleted()
 			{
 				this.weakSplashActivity.TryGetTarget(out SplashActivity activity);
-				activity?.HandleModel(this.hotelConfigurationModelJson, this.message);
+				activity?.HandleModel(this.hotelConfigurationModelJson, this.message, this.isPartner);
 			}
 		}
 	}

@@ -88,5 +88,39 @@ namespace Api.Controllers
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
+
+		[HttpGet]
+		[Route("GetCurrentReservationsForRoomNumber/{roomNumber}")]
+		[RequireHttps]
+		[Authorize(Enums.Role.PartnersAdministrator)]
+		public async Task<IActionResult> GetCurrentReservationsForRoomNumber(string roomNumber)
+		{
+			try
+			{
+				var result = await this.ReservationService.GetCurrentReservationsForRoomNumber(roomNumber);
+				return new JsonResult(result);
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+
+		[HttpGet]
+		[Route("GetAllReservationsForRoomNumber/{roomNumber}")]
+		[RequireHttps]
+		[Authorize(Enums.Role.PartnersAdministrator)]
+		public async Task<IActionResult> GetAllReservationsForRoomNumber(string roomNumber)
+		{
+			try
+			{
+				var result = await this.ReservationService.GetAllReservationsForRoomNumber(roomNumber);
+				return new JsonResult(result);
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
 	}
 }

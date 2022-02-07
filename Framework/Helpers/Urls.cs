@@ -33,6 +33,7 @@ namespace Framework.Helpers
 		{
 			return $"https://{Constants.ApplicationDomain}/UpdateStatus/BreakfastRequest/{updateItemKey}/{newStatus}/{partnerInstallationId ?? "NaN"}";
 		}
+		
 		public static string GetChargeTheRoomUrl(string serviceType, string requestKey)
 		{
 			return $"https://{Constants.ApplicationDomain}/ChargeTheRoom/{requestKey}/{serviceType}";
@@ -143,6 +144,11 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/AddMealMenuItem";
 		}
 
+		public static string GetPostMealMenuCategoriesUrl()
+		{
+			return $"https://{Constants.ApplicationDomain}/UpdateMealMenuCategories";
+		}
+
 		public static string GetInfoItemImageUrl(string imageName)
 		{
 			return $"https://{Constants.ApplicationDomain}/InfoItemsImages/{imageName}";
@@ -216,6 +222,21 @@ namespace Framework.Helpers
 		public static string GetPostComplaintUrl()
 		{
 			return $"https://{Constants.ApplicationDomain}/NewComplaint";
-		} 
+		}
+		
+		public static string GetCurrentReservationsForRoomNumberUrl(string roomNumber)
+		{
+			return $"https://{Constants.ApplicationDomain}/Reservations/GetCurrentReservationsForRoomNumber/{roomNumber}";
+		}
+
+		public static string GetAllReservationsForRoomNumberUrl(string roomNumber)
+		{
+			return $"https://{Constants.ApplicationDomain}/Reservations/GetAllReservationsForRoomNumber/{roomNumber}";
+		}
+
+		public static string GetEcheckInDocumentsUrl(string reservationCode)
+		{
+			return $"https://{Constants.ApplicationDomain}/GetECheckInData/{reservationCode}";			
+		}
 	}
 }

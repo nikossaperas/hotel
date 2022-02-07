@@ -17,6 +17,8 @@ namespace Hotel.Droid.ViewHolders
 		public TextView TextViewRequestedOn { get; private set; }
 		public TextView TextViewData { get; private set; }
 		public TextView TextViewTotal { get; set; }
+		public TextView TextViewPaymentMethod { get;set;}
+
 		public AppCompatImageView ImageView { get; private set; }
 		public ConstraintLayout CliclkableConstraint { get; private set; }
 		public Button ButtonInProgress { get; private set; }
@@ -29,6 +31,7 @@ namespace Hotel.Droid.ViewHolders
 			CliclkableConstraint = itemView.FindViewById<ConstraintLayout>(Resource.Id.requested_service_clickable_constraint);
 			TextViewStatus = itemView.FindViewById<TextView>(Resource.Id.requested_service_item_status_textview);
 			TextViewTotal = itemView.FindViewById<TextView>(Resource.Id.requested_service_item_total_textview);
+			TextViewPaymentMethod = itemView.FindViewById<TextView>(Resource.Id.requested_service_item_paymentmethod_textview);
 			TextViewTitle = itemView.FindViewById<TextView>(Resource.Id.requested_service_item_title_textview);
 			TextViewRequestedOn = itemView.FindViewById<TextView>(Resource.Id.requested_service_item_requested_on_textview);
 			TextViewData = itemView.FindViewById<TextView>(Resource.Id.requested_service_item_data_textview);

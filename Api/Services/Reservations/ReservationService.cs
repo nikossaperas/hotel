@@ -45,6 +45,7 @@ namespace Api.Services.Reservations
 			this.PMSService = pmsService;
 			this.ViewRenderService = viewRenderService;
 		}
+
 		public async Task<CreateReservationResponse> GetReservationCode(CreateReservationRequest reservationRequest)
 		{
 			try
@@ -197,7 +198,7 @@ namespace Api.Services.Reservations
 					await connection.ExecuteAsync("Delete ClientsECheckInKeys Where ReservationCode = @ReservationCode",
 					new
 					{
-						@ReservationCode = reservationCode					 
+						@ReservationCode = reservationCode
 					});
 				}
 			}
@@ -226,7 +227,7 @@ namespace Api.Services.Reservations
 				throw;
 			}
 		}
-		
+
 		public async Task<Reservation> GetReservation(string reservationCode)
 		{
 			Reservation reservation = null;
@@ -244,52 +245,6 @@ namespace Api.Services.Reservations
 			}
 
 			return reservation;
-		}
-
-		private void GenerateQRCode(string reservationId)
-		{
-			string contentRootPath = this.WebHostEnvironment.ContentRootPath;
-			string pathToQRCodes = contentRootPath + "\\Images\\QRCodes";
-			string QRCodesfilepath = pathToQRCodes + $"\\{reservationId}.png";
-
-			if (File.Exists(QRCodesfilepath))
-				return;
-
-			QrCodeEncodingOptions options = new QrCodeEncodingOptions
-			{
-				DisableECI = true,
-				CharacterSet = "UTF-8",
-				Width = 250,
-				Height = 250,
-			};
-
-			BarcodeWriterPixelData qr = new BarcodeWriterPixelData { Options = options, Format = BarcodeFormat.QR_CODE };
-
-			string qrCodeUrlText = Utils.GetPlatformSelectorPath(reservationId);
-
-			PixelData pixelData = qr.Write(qrCodeUrlText);
-
-			using (Bitmap bitmap = new Bitmap(pixelData.Width, pixelData.Height, PixelFormat.Format32bppRgb))
-			{
-				using (MemoryStream ms = new MemoryStream())
-				{
-					// lock the data area for fast access
-					BitmapData bitmapData = bitmap.LockBits(new Rectangle(0, 0, pixelData.Width, pixelData.Height), ImageLockMode.WriteOnly, PixelFormat.Format32bppRgb);
-					try
-					{
-						// we assume that the row stride of the bitmap is aligned to 4 byte multiplied by the width of the image
-						System.Runtime.InteropServices.Marshal.Copy(pixelData.Pixels, 0, bitmapData.Scan0, pixelData.Pixels.Length);
-					}
-					finally
-					{
-						bitmap.UnlockBits(bitmapData);
-					}
-					// save to stream as PNG
-					bitmap.Save(ms, ImageFormat.Png);
-
-					bitmap.Save(QRCodesfilepath, ImageFormat.Png);
-				}
-			}
 		}
 
 		public async Task<Authorization> VerifyReservationCode(string reservationCode, string installationId)
@@ -480,7 +435,59 @@ namespace Api.Services.Reservations
 				Constants.HotelAdministrationMail,
 				files.ToArray());
 		}
-		
+
+		public async Task<IEnumerable<Reservation>> GetCurrentReservationsForRoomNumber(string roomNumber)
+		{
+			try
+			{
+				IEnumerable<Reservation> reservations = new List<Reservation>();
+
+				DateTime currentDate = (Utils.GetCurrentLocalDateTime()).Date;
+
+				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				{
+					await connection.OpenAsync();
+
+					string sqlStatement =
+						@"Select * from Reservations
+					WHERE CheckInDate <= @CurrentDate AND @CurrentDate <= CheckOutDate AND RoomNumber = @RoomNumber";
+
+					reservations = await connection.QueryAsync<Reservation>(sqlStatement, param: new { @CurrentDate = currentDate, RoomNumber = roomNumber });
+				}
+
+				return reservations;
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+				throw;
+			}
+		}
+
+		public async Task<IEnumerable<Reservation>> GetAllReservationsForRoomNumber(string roomNumber)
+		{
+			try
+			{
+				IEnumerable<Reservation> reservations = new List<Reservation>();
+
+				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				{
+					await connection.OpenAsync();
+
+					string sqlStatement = @"Select * from Reservations WHERE RoomNumber = @RoomNumber";
+
+					reservations = await connection.QueryAsync<Reservation>(sqlStatement, param: new { RoomNumber = roomNumber });
+				}
+
+				return reservations.OrderBy(r => r.CheckInDate);
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+				throw;
+			}
+		}
+
 		private byte[] GetPdfByteArray(string reservationCode)
 		{
 			try
@@ -512,6 +519,52 @@ namespace Api.Services.Reservations
 			{
 				this.Logger.LogError(ex, ex.Message);
 				throw;
+			}
+		}
+
+		private void GenerateQRCode(string reservationId)
+		{
+			string contentRootPath = this.WebHostEnvironment.ContentRootPath;
+			string pathToQRCodes = contentRootPath + "\\Images\\QRCodes";
+			string QRCodesfilepath = pathToQRCodes + $"\\{reservationId}.png";
+
+			if (File.Exists(QRCodesfilepath))
+				return;
+
+			QrCodeEncodingOptions options = new QrCodeEncodingOptions
+			{
+				DisableECI = true,
+				CharacterSet = "UTF-8",
+				Width = 250,
+				Height = 250,
+			};
+
+			BarcodeWriterPixelData qr = new BarcodeWriterPixelData { Options = options, Format = BarcodeFormat.QR_CODE };
+
+			string qrCodeUrlText = Utils.GetPlatformSelectorPath(reservationId);
+
+			PixelData pixelData = qr.Write(qrCodeUrlText);
+
+			using (Bitmap bitmap = new Bitmap(pixelData.Width, pixelData.Height, PixelFormat.Format32bppRgb))
+			{
+				using (MemoryStream ms = new MemoryStream())
+				{
+					// lock the data area for fast access
+					BitmapData bitmapData = bitmap.LockBits(new Rectangle(0, 0, pixelData.Width, pixelData.Height), ImageLockMode.WriteOnly, PixelFormat.Format32bppRgb);
+					try
+					{
+						// we assume that the row stride of the bitmap is aligned to 4 byte multiplied by the width of the image
+						System.Runtime.InteropServices.Marshal.Copy(pixelData.Pixels, 0, bitmapData.Scan0, pixelData.Pixels.Length);
+					}
+					finally
+					{
+						bitmap.UnlockBits(bitmapData);
+					}
+					// save to stream as PNG
+					bitmap.Save(ms, ImageFormat.Png);
+
+					bitmap.Save(QRCodesfilepath, ImageFormat.Png);
+				}
 			}
 		}
 	}

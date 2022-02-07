@@ -159,7 +159,9 @@ namespace Framework.Common
 
 		public enum PaymentMethods
 		{
+			[DisplayText(Value = "Room Charge")]
 			ChargeTheRoom,
+			[DisplayText(Value = "Credit Card")]
 			CreditCard
 		}
 
@@ -236,7 +238,7 @@ namespace Framework.Common
 			Events,
 			InformationItems,
 			HotelConfiguration,
-			HotelShopProducts			
+			HotelShopProducts
 		}
 
 		public enum SunbedRequestTimeInterval
