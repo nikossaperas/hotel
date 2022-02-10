@@ -54,6 +54,41 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/breakfast_request_monitor_menu_progressbar_loading"/>
 
+         <com.google.android.material.floatingactionbutton.FloatingActionButton
+          android:id="@+id/breakfast_request_monitor_menu_add_category_fab"
+          android:layout_width="48dp"
+          android:layout_height="48dp"
+          android:visibility="gone"
+          app:fabCustomSize="48dp"          
+          app:fabSize="normal"
+          app:maxImageSize="24dp"
+          app:elevation="0dp"
+          app:pressedTranslationZ="0dp"
+          app:layout_constraintBottom_toBottomOf="@+id/breakfast_request_monitor_menu_add_fab"
+          app:layout_constraintEnd_toEndOf="@+id/breakfast_request_monitor_menu_add_fab"
+          app:layout_constraintTop_toTopOf="@+id/breakfast_request_monitor_menu_add_fab"
+          app:layout_constraintStart_toStartOf="@+id/breakfast_request_monitor_menu_add_fab"
+          android:layout_margin="@dimen/fab_margin"
+          app:srcCompat="@drawable/category" />
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+          android:id="@+id/breakfast_request_monitor_menu_add_category_item_fab"
+          android:layout_width="48dp"
+          android:layout_height="48dp"
+          android:visibility="gone"
+          app:fabCustomSize="48dp"          
+          app:fabSize="normal"
+          app:maxImageSize="24dp"
+          app:elevation="0dp"
+          app:pressedTranslationZ="0dp"
+          app:layout_constraintBottom_toBottomOf="@+id/breakfast_request_monitor_menu_add_fab"
+          app:layout_constraintEnd_toEndOf="@+id/breakfast_request_monitor_menu_add_fab"
+          app:layout_constraintTop_toTopOf="@+id/breakfast_request_monitor_menu_add_fab"
+          app:layout_constraintStart_toStartOf="@+id/breakfast_request_monitor_menu_add_fab"
+          android:layout_margin="@dimen/fab_margin"
+          app:srcCompat="@drawable/category_item" />
+
+
         <com.google.android.material.floatingactionbutton.FloatingActionButton
           android:id="@+id/breakfast_request_monitor_menu_add_fab"
           android:layout_width="56dp"
