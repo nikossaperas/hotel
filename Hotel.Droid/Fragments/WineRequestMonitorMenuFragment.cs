@@ -18,6 +18,8 @@ using Hotel.Droid.Helpers;
 using Xamarin.Essentials;
 using Framework.Helpers;
 using Hotel.Droid.Listeners;
+using Android.Content;
+using Hotel.Droid.Activities;
 
 namespace Hotel.Droid.Fragments
 {
@@ -110,10 +112,9 @@ namespace Hotel.Droid.Fragments
 		}
 
 		private void Add()
-		{
-			//TODO:
-			//Intent addMenuItemIntent = new Intent(this.Context, typeof(AddWineMenuItemActivity));
-			//this.Activity.StartActivity(addMenuItemIntent);
+		{	
+			Intent addMenuItemIntent = new Intent(this.Context, typeof(AddBarMenuItemActivity));
+			this.Activity.StartActivity(addMenuItemIntent);
 		}
 
 		private void Cancel()
@@ -264,7 +265,7 @@ namespace Hotel.Droid.Fragments
 						string jsonContent = JsonConvert.SerializeObject(WineMenu);
 						StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
 
-						HttpResponseMessage resultsResponse = await httpClient.PostAsync(Urls.GetPostWineMenuUrl(), content);
+						HttpResponseMessage resultsResponse = await httpClient.PostAsync(Urls.GetPostBarMenuUrl(), content);
 
 						if (resultsResponse.IsSuccessStatusCode)
 						{
