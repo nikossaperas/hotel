@@ -9,6 +9,7 @@ using Framework.Common;
 using System.Diagnostics;
 using Microsoft.Extensions.Logging;
 using Framework.Helpers;
+using System.Collections.Generic;
 
 namespace Api.Controllers
 {
@@ -62,6 +63,22 @@ namespace Api.Controllers
 			try
 			{
 				await this.BreakfastMenuService.AddBreakfastMenuItem(newMenuItem);
+				return Ok();
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+
+		[HttpPost]
+		[Route("UpdateBreakfastMenuCategories")]
+		[Authorize(new[] { Enums.Role.Chef, Enums.Role.PartnersAdministrator })]
+		public async Task<IActionResult> UpdateMealMenuCategories([FromBody] IEnumerable<BreakfastMenuCategoryModel> updatedMenuCategories)
+		{
+			try
+			{
+				await this.BreakfastMenuService.UpdateBreakfastMenuCategories(updatedMenuCategories);
 				return Ok();
 			}
 			catch (Exception)

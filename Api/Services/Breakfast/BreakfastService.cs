@@ -155,6 +155,71 @@ namespace Api.Services.Breakfast
 			}
 		}
 
+		public async Task UpdateBreakfastMenuCategories(IEnumerable<BreakfastMenuCategoryModel> updatedMenuCategories)
+		{
+			using IDisposable access = await this.ThreadSafetyGuard.Admit(new BreakfastMenuUpdate());
+			{
+				try
+				{
+					//Close the gate so that any thread calling WaitOne need to wait
+					MenuUpdateOperation.Reset();
+
+					BreakfastMenu existingMenu = this.BreakfastMenuCache.Get();
+
+					IEnumerable<BreakfastMenuCategoryModel> newMenuCategories = updatedMenuCategories.Where(category => string.IsNullOrEmpty(category.Id));
+
+					IEnumerable<BreakfastMenuCategoryModel> removedCategories = existingMenu.MenuCategories.Where(existingCategory => !updatedMenuCategories.Any(updatedCategory => updatedCategory.Name == existingCategory.Name));
+
+					//check if a category with the same name already exists (the new Categories will have no Id)
+					bool newNameAlreadyExists = existingMenu.MenuCategories.Select(c => c.Name)
+																.Any(existingCateogryName => newMenuCategories.Select(newMenuCategory => newMenuCategory.Name)
+																.Any(newMenuCategoryName => newMenuCategoryName == existingCateogryName));
+
+					if (newNameAlreadyExists)
+						throw new InvalidOperationException();
+
+					//Remove any Categories
+					existingMenu.MenuCategories.RemoveAll(i => removedCategories.Select(c => c.Name).Contains(i.Name));
+
+					//Update the Ordering on the existing Cateogies
+					IEnumerable<BreakfastMenuCategoryModel> updatedExistingCatgories = updatedMenuCategories.Where(category => !string.IsNullOrEmpty(category.Id));
+					foreach (BreakfastMenuCategoryModel updatedExistingCatgory in updatedExistingCatgories)
+					{
+						BreakfastMenuCategoryModel matchingCategory = existingMenu.MenuCategories.FirstOrDefault(c => c.Id == updatedExistingCatgory.Id);
+						if (matchingCategory != null)
+							matchingCategory.Order = updatedExistingCatgory.Order;
+					}
+
+					//Add the new Categories
+					foreach (BreakfastMenuCategoryModel newMealMenuCategory in newMenuCategories)
+					{
+						newMealMenuCategory.Id = this.KeyGenerator.GetUniqueId();
+						newMealMenuCategory.CategoryItems = new List<BreakfastMenuItemModel>();
+						existingMenu.MenuCategories.Add(newMealMenuCategory);
+					}
+
+					existingMenu.MenuCategories.OrderBy(c => c.Order);
+
+					BreakfastMenu newMenu = existingMenu;
+
+					await UpdateBreakfastMenuToDatabase(newMenu);
+
+					this.BreakfastMenuCache.Set(newMenu);
+				}
+				catch (Exception ex)
+				{
+					this.Logger.LogError(ex, ex.Message);
+					throw;
+				}
+				finally
+				{
+					//Re Open the gate if no more Breakfast Updates are waiting
+					if (!(this.ThreadSafetyGuard.WaitingThreads >= 1))
+						MenuUpdateOperation.Set();
+				}
+			}			
+		}
+
 		private async Task SaveImageToDisk(string filename, string photoEncodedString)
 		{
 			if (string.IsNullOrWhiteSpace(photoEncodedString))
@@ -297,6 +362,9 @@ namespace Api.Services.Breakfast
 			try
 			{
 				//Wait until any update operation on the menu completes
+				//Comments: The thread is been blocked - async support is possible
+				//https://stackoverflow.com/questions/18756354/wrapping-manualresetevent-as-awaitable-task
+				//https://github.com/StephenCleary/AsyncEx
 				MenuUpdateOperation.WaitOne();
 
 				string jsonString = JsonConvert.SerializeObject(breakfastRequest);
@@ -333,10 +401,10 @@ namespace Api.Services.Breakfast
 
 		public async Task Start()
 		{
-			BreakfastMenu mealMenu = await GetBreakfastMenuFromDataBase();
+			BreakfastMenu breakfastMenu = await GetBreakfastMenuFromDataBase();
 
-			if (mealMenu != null)
-				this.BreakfastMenuCache.Set(mealMenu);
+			if (breakfastMenu != null)
+				this.BreakfastMenuCache.Set(breakfastMenu);
 		}
 	}
 }

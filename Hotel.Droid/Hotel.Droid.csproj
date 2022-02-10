@@ -78,6 +78,7 @@
   <ItemGroup>
     <Compile Include="Activities\AbstractActivity.cs" />
     <Compile Include="Activities\ACOnDemandActivity.cs" />
+    <Compile Include="Activities\AddBreakfastMenuCategoryActivity.cs" />
     <Compile Include="Activities\AddBreakfastMenuItemActivity.cs" />
     <Compile Include="Activities\AddMealMenuCategoryActivity.cs" />
     <Compile Include="Activities\AddMealMenuItemActivity.cs" />
@@ -1655,6 +1656,9 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\drawable\drag.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\activity_add_breakfast_menu_category.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
