@@ -20,7 +20,7 @@ namespace Framework.Models
 				{
 					WineMenuItemFlatModel WineMenuItemFlatModel = new WineMenuItemFlatModel();
 					WineMenuItemFlatModel.Category = WineMenuItemModel.Category;
-					WineMenuItemFlatModel.CategoryId = WineMenuItemModel.CategoryId;					
+					WineMenuItemFlatModel.CategoryId = category.Id;					
 					WineMenuItemFlatModel.Id = WineMenuItemModel.Id;
 					WineMenuItemFlatModel.Image = WineMenuItemModel.Image;
 					WineMenuItemFlatModel.ShortDescription = WineMenuItemModel.ShortDescription;
@@ -63,7 +63,7 @@ namespace Framework.Models
 						Order = WineMenuFlatItemModel.Order,
 						Category = WineMenuFlatItemModel.Category,
 						Image = WineMenuFlatItemModel.Image,
-						Price = WineMenuFlatItemModel.Price					
+						Price = WineMenuFlatItemModel.Price
 					});
 				}
 
