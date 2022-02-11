@@ -201,7 +201,9 @@ namespace Hotel.Droid.Activities
 			//	.Into(this.PhotoImageView);
 
 			Bitmap image = BitmapFactory.DecodeFile(this.currentPhotoPath);
-			this.photoImageView.SetImageBitmap(image);
+			Bitmap rotatedBitmap = RotateImageIfRequired(image,this.currentPhotoPath);
+			Bitmap photoBitmap = rotatedBitmap ?? image;
+			this.photoImageView.SetImageBitmap(photoBitmap);
 
 			BroadcastNewImageCreation();
 		}
@@ -381,6 +383,55 @@ namespace Hotel.Droid.Activities
 			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
 			existingExtras.PutInt("SelectedBarMenuCategory", position);
 			this.Intent?.PutExtras(existingExtras);
+		}
+
+		private Bitmap RotateImageIfRequired(Bitmap bitmap, string photoPath)
+		{
+			try
+			{
+				ExifInterface ei = new ExifInterface(photoPath);
+				int orientation = ei.GetAttributeInt(ExifInterface.TagOrientation, 0);
+
+				Bitmap rotatedBitmap;
+				switch (orientation)
+				{
+
+					case (int)Android.Media.Orientation.Rotate90:
+						rotatedBitmap = RotateImage(bitmap, 90);
+						break;
+
+					case (int)Android.Media.Orientation.Rotate180:
+						rotatedBitmap = RotateImage(bitmap, 180);
+						break;
+
+					case (int)Android.Media.Orientation.Rotate270:
+						rotatedBitmap = RotateImage(bitmap, 270);
+						break;
+					default:
+						rotatedBitmap = RotateImage(bitmap, 0);
+						break;
+				}
+				return rotatedBitmap;
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+				return bitmap;
+			}
+		}
+
+		private Bitmap RotateImage(Bitmap source, float angle)
+		{
+			try
+			{
+				Matrix matrix = new Matrix();
+				matrix.PostRotate(angle);
+				return Bitmap.CreateBitmap(source, 0, 0, source.Width, source.Height, matrix, true);
+			}
+			catch (Exception)
+			{
+				return null;
+			}
 		}
 
 		private class SpinnerSelectedListener : Java.Lang.Object, AdapterView.IOnItemSelectedListener

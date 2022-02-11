@@ -192,8 +192,13 @@ namespace Hotel.Droid.Fragments
 
 		private void BindSubscriptions()
 		{
+			this.submitButton.Click -= SubmitButton_Click;
 			this.submitButton.Click += SubmitButton_Click;
+
+			this.cancelButton.Click -= CancelButton_Click;
 			this.cancelButton.Click += CancelButton_Click;
+			
+			this.addFab.Click -= AddFab_Click;
 			this.addFab.Click += AddFab_Click;
 		}
 
