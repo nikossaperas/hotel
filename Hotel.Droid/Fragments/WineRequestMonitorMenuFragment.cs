@@ -20,6 +20,7 @@ using Framework.Helpers;
 using Hotel.Droid.Listeners;
 using Android.Content;
 using Hotel.Droid.Activities;
+using Hotel.Droid.Services;
 
 namespace Hotel.Droid.Fragments
 {
@@ -133,6 +134,9 @@ namespace Hotel.Droid.Fragments
 		{
 			if (menu != null && string.IsNullOrEmpty(message))
 			{
+				//Add the menu in the cache so that AddBarMenuItemActivity can access it
+				ServicesProvider.Cache.SetInMemoryCache("BarRequestMonitor_BarProductsMenu", JsonConvert.SerializeObject(BarProducts.FromWineMenu(menu)), TimeSpan.FromDays(365));
+
 				ApplyModel(menu);
 				//Hide the loader
 				this.progressBar.Visibility = ViewStates.Gone;
@@ -257,12 +261,12 @@ namespace Hotel.Droid.Fragments
 						string partnerToken = await SecureStorage.GetAsync("PartnerToken");
 						httpClient.DefaultRequestHeaders.Add("PartnerToken", partnerToken);
 
-						WineMenu WineMenu = new WineMenu
+						WineMenu wineMenu = new WineMenu
 						{
 							MenuCategories = WineMenu.FromWineMenuFlatModel(this.WineMenuModel, this.WineMenuCategories)							
 						};
 
-						string jsonContent = JsonConvert.SerializeObject(WineMenu);
+						string jsonContent = JsonConvert.SerializeObject(BarProducts.FromWineMenu(wineMenu));
 						StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
 
 						HttpResponseMessage resultsResponse = await httpClient.PostAsync(Urls.GetPostBarMenuUrl(), content);

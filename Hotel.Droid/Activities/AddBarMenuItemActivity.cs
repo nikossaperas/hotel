@@ -27,6 +27,7 @@ using Framework.Helpers;
 using Encoding = System.Text.Encoding;
 using Exception = System.Exception;
 using Stream = System.IO.Stream;
+using Hotel.Droid.Services;
 
 namespace Hotel.Droid.Activities
 {
@@ -38,13 +39,12 @@ namespace Hotel.Droid.Activities
 		private SubmitBarMenuItemTask submitMenuMenuTask;
 		private TextInputEditText titleEditText;
 		private TextInputEditText shortDescriptionEditText;		 
-		private TextInputEditText priceEditText;
-		private CheckBox isAvailableCheckbox;
+		private TextInputEditText priceEditText;		
 		private Spinner categoriesSpinner;
 		private AppCompatImageView photoImageView;
 		private ImageButton takePhotoButton;
 		private ImageButton selectFileButton;		
-		private MealMenu mealMenu;
+		private BarProducts barProducts;
 		private static int REQUEST_IMAGE_CAPTURE = 1;
 		private string currentPhotoPath;
 		private FileResult selectedFileResult;
@@ -74,8 +74,7 @@ namespace Hotel.Droid.Activities
 			this.ParentView = FindViewById<RelativeLayout>(Resource.Id.add_bar_menu_item_activity_relative_content);
 			this.titleEditText = FindViewById<TextInputEditText>(Resource.Id.add_bar_menu_item_activity_title_edit_text);
 			this.shortDescriptionEditText = FindViewById<TextInputEditText>(Resource.Id.add_bar_menu_item_activity_short_description_edit_text);			 
-			this.priceEditText = FindViewById<TextInputEditText>(Resource.Id.add_bar_menu_item_activity_price_edit_text);
-			this.isAvailableCheckbox = FindViewById<CheckBox>(Resource.Id.add_bar_menu_item_activity_is_available_checkbox);
+			this.priceEditText = FindViewById<TextInputEditText>(Resource.Id.add_bar_menu_item_activity_price_edit_text);			
 			this.submitProgressBar = FindViewById<ProgressBar>(Resource.Id.add_bar_menu_item_activity_submit_request_progress);
 			this.submitButton = FindViewById<Button>(Resource.Id.add_bar_menu_item_activity_submit_item_button);
 			this.photoImageView = FindViewById<AppCompatImageView>(Resource.Id.add_bar_menu_item_activity_photo);
@@ -84,7 +83,7 @@ namespace Hotel.Droid.Activities
 			this.categoriesSpinner = FindViewById<Spinner>(Resource.Id.add_bar_menu_item_activity_categories_spinner);
 
 			if (this.ParentView == null || this.titleEditText == null || this.shortDescriptionEditText == null ||				 
-				this.priceEditText == null || this.isAvailableCheckbox == null || this.submitProgressBar == null ||
+				this.priceEditText == null || this.submitProgressBar == null ||
 				this.submitButton == null ||
 				this.photoImageView == null || this.takePhotoButton == null || this.selectFileButton == null ||
 				this.categoriesSpinner == null)
@@ -102,6 +101,12 @@ namespace Hotel.Droid.Activities
 
 		private void InitFlow()
 		{
+			string barProductsMenu = ServicesProvider.Cache.Get("BarRequestMonitor_BarProductsMenu");
+			if (string.IsNullOrEmpty(barProductsMenu))
+				Finish();
+
+			this.barProducts = JsonConvert.DeserializeObject<BarProducts>(barProductsMenu);
+
 			if (this.categoriesSpinner.Adapter == null)
 				this.categoriesSpinner.Adapter = new ArrayAdapter(this, Android.Resource.Layout.SimpleSpinnerDropDownItem, new List<string> { "Categories", WineMenuCategory.Whites.ToString(), WineMenuCategory.Reds.ToString(), WineMenuCategory.Cocktails.ToString(), WineMenuCategory.Champagnes.ToString() });
 
@@ -253,6 +258,7 @@ namespace Hotel.Droid.Activities
 				Crashes.TrackError(ex);
 			}
 		}
+
 		private void BroadcastNewImageCreation()
 		{
 			try
@@ -282,12 +288,11 @@ namespace Hotel.Droid.Activities
 			{
 				this.titleEditText.Text = string.Empty;
 				this.shortDescriptionEditText.Text = string.Empty;				 
-				this.isAvailableCheckbox.Checked = false;
 				this.priceEditText.Text = string.Empty;
 				this.photoImageView.SetImageBitmap(null);
 				this.categoriesSpinner.SetSelection(0);
 
-				UIHelper.ShowSnackBar(this, "New bar menu item added!", Snackbar.LengthLong);
+				UIHelper.ShowSnackBar(this, "New bar item added! Please contact support for photo set up.", Snackbar.LengthLong);
 			}
 			else
 			{
@@ -321,8 +326,8 @@ namespace Hotel.Droid.Activities
 				ShortDescription = this.shortDescriptionEditText.Text,				 
 				Id = Guid.NewGuid().ToString(),
 				Price = this.priceEditText.Text,
-				IsAvailable = this.isAvailableCheckbox.Checked,
-				CategoryId = this.mealMenu.ToMealMenuItemFlatModels().Where(menuItem => menuItem.IsCategory).OrderBy(category => category.CategoryOrder).ElementAt(this.categoriesSpinner.SelectedItemPosition - 1).Id,
+				IsAvailable = false,
+				CategoryId = this.barProducts.ProductCategories.OrderBy(category => category.Index).ElementAt(this.categoriesSpinner.SelectedItemPosition - 1).Id,
 				PhotoPath = this.currentPhotoPath
 			};
 
@@ -478,7 +483,7 @@ namespace Hotel.Droid.Activities
 						string partnerToken = await SecureStorage.GetAsync("PartnerToken");
 						httpClient.DefaultRequestHeaders.Add("PartnerToken", partnerToken);
 
-						string jsonContent = JsonConvert.SerializeObject(this._barMenuItemModel);
+						string jsonContent = JsonConvert.SerializeObject(BarProduct.FromWineMenuItem(this._barMenuItemModel));
 						StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
 
 						HttpResponseMessage resultsResponse = await httpClient.PostAsync(Urls.GetPostBarMenuItemUrl(), content); ;
