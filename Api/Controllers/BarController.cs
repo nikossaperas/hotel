@@ -1,8 +1,15 @@
 ﻿using Api.Interfaces;
+using Framework.Models;
 using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc; 
-using Microsoft.Extensions.Logging;
+using Microsoft.AspNetCore.Mvc;
 using System;
+using System.Threading.Tasks;
+using Api.Filters;
+using Framework.Common;
+using System.Diagnostics;
+using Microsoft.Extensions.Logging;
+using Framework.Helpers;
+using System.Collections.Generic;
 
 namespace Api.Controllers
 {
@@ -24,6 +31,39 @@ namespace Api.Controllers
 			try
 			{
 				return new JsonResult(this.BarService.GetBarProducts());
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+
+		 
+		[HttpPost]
+		[Route("PostBarMenu")]
+		[Authorize(new[] { Enums.Role.Chef, Enums.Role.PartnersAdministrator })]
+		public async Task<IActionResult> Post([FromBody] BarProducts barProducts)
+		{
+			try
+			{
+				await this.BarService.Update(barProducts);
+				return Ok();
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+
+		[HttpPost]
+		[Route("AddBarMenuItem")]
+		[Authorize(new[] { Enums.Role.Chef, Enums.Role.PartnersAdministrator })]
+		public async Task<IActionResult> Post([FromBody] BarProduct barProduct)
+		{
+			try
+			{
+				await this.BarService.AddBarMenuMenuItem(barProduct);
+				return Ok();
 			}
 			catch (Exception)
 			{

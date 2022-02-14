@@ -54,6 +54,36 @@ namespace Framework.Models
 
 			return wineMenu;
 		}
+
+		public static BarProducts FromWineMenu(WineMenu wineMenu)
+		{
+			BarProducts barProducts = new BarProducts();
+			barProducts.ProductCategories = new List<BarProductCategory>();
+
+			foreach (WineMenuCategoryModel wineMenuCategory in wineMenu.MenuCategories)
+			{
+				BarProductCategory barProductCateogry = new BarProductCategory { Id = wineMenuCategory.Id, CategoryName = wineMenuCategory.Name, Index = wineMenuCategory.Order, Products = new List<BarProduct>() };
+
+				foreach (WineMenuItemModel wineMenuItem in wineMenuCategory.CategoryItems)
+				{
+					BarProduct barProduct = new BarProduct
+					{
+						Id = wineMenuItem.Id,
+						CategoryId = barProductCateogry.Id,
+						IsAvailable = wineMenuItem.IsAvailable,
+						Price = wineMenuItem.Price,
+						Title = wineMenuItem.Title,
+						Image = wineMenuItem.Image
+					};
+
+					barProductCateogry.Products.Add(barProduct);
+				}
+
+				barProducts.ProductCategories.Add(barProductCateogry);
+			}
+
+			return barProducts;
+		}
 	}
 
 	public class BarProduct
@@ -63,7 +93,8 @@ namespace Framework.Models
 		public string Price { get; set; }
 		public string Image { get; set; }
 		public string CategoryId { get; set; }
-		public bool IsAvailable { get; set; }
+		public bool IsAvailable { get; set; }	
+		public string PhotoEncodedString { get;set;}
 
 		public BarProduct Clone()
 		{
@@ -77,6 +108,17 @@ namespace Framework.Models
 			barProductClone.IsAvailable = this.IsAvailable;
 
 			return barProductClone;
+		}
+
+		public static BarProduct FromWineMenuItem(WineMenuItemModel wineMenuItem)
+		{
+			return new BarProduct { Id = wineMenuItem.Id,
+				                    CategoryId = wineMenuItem.CategoryId,
+									IsAvailable = wineMenuItem.IsAvailable,	
+									PhotoEncodedString = wineMenuItem.PhotoEncodedString,
+									Price = wineMenuItem.Price,
+									Image = wineMenuItem.Image,
+									Title = wineMenuItem.Title };
 		}
 	}
 

@@ -1,4 +1,5 @@
 ﻿using Framework.Models;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace Api.Interfaces
@@ -10,5 +11,6 @@ namespace Api.Interfaces
 		Framework.Models.BreakfastMenu GetBreakfastMenu();
 		Task AddBreakfastMenuItem(Framework.Models.BreakfastMenuItemModel mealMenuItem);
 		Task<SubmitBreakfastRequestResult> SubmitBreakfastRequest(BreakfastRequest breakfastRequest);
+		Task UpdateBreakfastMenuCategories(IEnumerable<BreakfastMenuCategoryModel> updatedMenuCategories);
 	}
 }

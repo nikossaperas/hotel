@@ -6,6 +6,7 @@ using Android.Widget;
 using Google.Android.Material.Tabs;
 using Hotel.Droid.Fragments;
 using Hotel.Droid.Helpers;
+using Hotel.Droid.Services;
 
 namespace Hotel.Droid.Activities
 {
@@ -101,6 +102,12 @@ namespace Hotel.Droid.Activities
 		{
 			DisposeSubscriptions();
 			base.OnStop();
+		}
+
+		protected override void OnDestroy()
+		{	 
+			ServicesProvider.Cache.Clear("BarRequestMonitor_BarProductsMenu");
+			base.OnDestroy();
 		}
 
 		public void HandleMenuTabSelected(int position)

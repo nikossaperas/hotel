@@ -68,7 +68,7 @@ namespace Hotel.Droid.Activities
 		{
 			this.ParentView = FindViewById<ConstraintLayout>(Resource.Id.activity_add_meal_menu_category_constraintLayout);
 			this.CategoriesRecycler = FindViewById<RecyclerView>(Resource.Id.activity_add_meal_menu_category_recyclerView);
-			this.NewCategoryEditText = FindViewById<EditText>(Resource.Id.edit_text_echeckin_monitor_room_number);
+			this.NewCategoryEditText = FindViewById<EditText>(Resource.Id.edit_text_echeckin_monitor_room_number);//TODO:Rename this!
 			this.AddNewCategoryButton = FindViewById<Button>(Resource.Id.activity_add_meal_menu_category_add_button);
 			this.SaveCategoriesButton = FindViewById<Button>(Resource.Id.activity_add_meal_menu_category_save_button);
 			this.SaveCategoriesProrgessBar = FindViewById<ProgressBar>(Resource.Id.activity_add_meal_menu_category_save_progressbar);

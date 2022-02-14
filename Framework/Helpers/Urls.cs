@@ -129,14 +129,24 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/PostBreakfastMenu";
 		}
 
-		public static string GetPostWineMenuUrl()
+		public static string GetPostBarMenuUrl()
 		{
-			return $"https://{Constants.ApplicationDomain}/PostWineMenu";
+			return $"https://{Constants.ApplicationDomain}/PostBarMenu";
+		}
+
+		public static string GetPostBarMenuItemUrl()
+		{
+			return $"https://{Constants.ApplicationDomain}/AddBarMenuItem";
 		}
 
 		public static string GetPostBreakfastMenuItemUrl()
 		{
 			return $"https://{Constants.ApplicationDomain}/AddBreakfastMenuItem";
+		}
+
+		public static string GetPostBreakfastMenuCategoriesUrl()
+		{
+			return $"https://{Constants.ApplicationDomain}/UpdateBreakfastMenuCategories";
 		}
 
 		public static string GetPostMealMenuItemUrl()
