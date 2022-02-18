@@ -22,7 +22,7 @@ namespace Api.Services.ECheckIn
 		private IReservationService ReservationService { get; set; }
 		private IAzureNotificationsService AzureNotificationsService { get; set; }
 
-		public ECheckInService(ILogger<ECheckInService> logger,IAzureNotificationsService azureNotificationsService, IReservationService reservationService, IOptionsSnapshot<ApiConfiguration> apiConfiguration, IWebHostEnvironment webHostEnvironment)
+		public ECheckInService(ILogger<ECheckInService> logger, IAzureNotificationsService azureNotificationsService, IReservationService reservationService, IOptionsSnapshot<ApiConfiguration> apiConfiguration, IWebHostEnvironment webHostEnvironment)
 		{
 			this.Logger = logger;
 			this.ApiConfiguration = apiConfiguration.Value;
@@ -55,8 +55,9 @@ namespace Api.Services.ECheckIn
 
 				//Send notification to the customer
 				this.Logger.LogInformation($"Sending ECheckIn notification on {Utils.GetCurrentLocalDateTime():dd/MM/yyyy HH:mm} to tag: {eCheckInModel.InstallationId}");
-				
-				Task.Run(async () => {
+
+				Task.Run(async () =>
+				{
 					await this.AzureNotificationsService.SendECheckInNotification($"Your E-Checkin documents have been submited!", eCheckInModel.InstallationId);
 				});
 			}
@@ -96,13 +97,13 @@ namespace Api.Services.ECheckIn
 
 			try
 			{
-				string identificationDocumentImagePath = contentRootPath + $"\\Images\\ECheckIn\\TermsOfService\\{reservationCode}.txt";
-				if (!File.Exists(identificationDocumentImagePath))
+				string termsOfServiceDocumentImagePath = contentRootPath + $"\\Images\\ECheckIn\\TermsOfService\\{reservationCode}.txt";
+				if (!File.Exists(termsOfServiceDocumentImagePath))
 					return null;
 
 				byte[] encryptionKey = await this.ReservationService.GetTermsOfServiceEncryptionKey(reservationCode);
 
-				var decodedString = await AESOperations.DecryptTextFromFile(encryptionKey, identificationDocumentImagePath);
+				var decodedString = await AESOperations.DecryptTextFromFile(encryptionKey, termsOfServiceDocumentImagePath);
 				byte[] imageBytes = Convert.FromBase64String(decodedString);
 				return imageBytes;
 			}
@@ -156,6 +157,23 @@ namespace Api.Services.ECheckIn
 				}
 				return output.ToArray();
 			}
+		}
+
+		public async Task DeleteECheckInData(string reservationCode)
+		{
+			string contentRootPath = this.WebHostEnvironment.ContentRootPath;
+
+			//Identification Document
+			string identificationDocumentImagePath = contentRootPath + $"\\Images\\ECheckIn\\IdentificationDocument\\{reservationCode}.txt";
+			if (File.Exists(identificationDocumentImagePath))
+				File.Delete(identificationDocumentImagePath);
+
+			//Terms of Service
+			string termsOfServiceDocumentImagePath = contentRootPath + $"\\Images\\ECheckIn\\TermsOfService\\{reservationCode}.txt";
+			if (File.Exists(termsOfServiceDocumentImagePath))
+				File.Delete(termsOfServiceDocumentImagePath);
+
+			await this.ReservationService.DeleteClientECheckInKeys(reservationCode);
 		}
 	}
 
