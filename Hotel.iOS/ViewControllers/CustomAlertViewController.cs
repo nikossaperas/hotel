@@ -59,6 +59,7 @@ namespace Hotel.iOS
 
         private void CustomAlertUIButtonNegative_TouchUpInside(object sender, EventArgs e)
         {
+            //TODO:Use an enum instead and pass Postive/Negative and based on the passed string translate to "KEEP"/"DISCARD"
             this.ClickListener?.OnClick("KEEP");
             this.DismissViewController(true, null);
         }

@@ -22,6 +22,7 @@ using Framework.Helpers;
 using Hotel.Droid.Activities;
 using Hotel.Droid.Services;
 using ZXing;
+using Hotel.Droid.CustomViews;
 
 namespace Hotel.Droid.Fragments
 {
@@ -43,6 +44,8 @@ namespace Hotel.Droid.Fragments
 		private Button eCheckInButton;
 		private Button paymentsButtonButton;
 		private Button eCheckInMonitorButton;
+		private CustomAlertDialog LogOutRequestDialog { get; set; }
+
 		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
 		{
 			return inflater.Inflate(Resource.Layout.fragment_verify_reservation, container, false);
@@ -153,18 +156,15 @@ namespace Hotel.Droid.Fragments
 			}
 		}
 
-		private async void LogOutButton_Click(object sender, EventArgs e)
+		private void LogOutButton_Click(object sender, EventArgs e)
 		{
-			if (this.VerifyResevationClickRegulator.GetAndSet(nameof(VerifyReservationFragment)))
-				return;
-
-			ServicesProvider.ECheckInService.ResetECheckIn();
-			await ServicesProvider.Account.Logout();
-
-			this.VerifyResevationClickRegulator.Reset(nameof(VerifyReservationFragment));
-
-			await SetMobileClientORPartnerUI();
-			SetECheckInButton();
+			this.LogOutRequestDialog = this.LogOutRequestDialog ?? new CustomAlertDialog(this.Activity, "By loging out all your account information will be deleted.", cancelAnimation: false);
+			this.LogOutRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), new LogOutRequestAlertDialogListener(this, CustomAlertDialog.Selection.Positive));
+			this.LogOutRequestDialog.SetButton((int)DialogButtonType.Negative, GetString(Resource.String.Cancel), new LogOutRequestAlertDialogListener(this, CustomAlertDialog.Selection.Negative));
+			this.LogOutRequestDialog.SetCancelable(false);
+			this.LogOutRequestDialog.SetAnimationAndPlay("warning.json");
+			this.LogOutRequestDialog.Show();
+			this.LogOutRequestDialog.SetTextAlignCenter();
 		}
 
 		private void SubmitButton_Click(object sender, EventArgs e)
@@ -189,6 +189,10 @@ namespace Hotel.Droid.Fragments
 					this.verifyReservationTask = new VerifyReservationTask(this, this.reservationCodeEditText.Text.Trim(), HotelApplication.Instance.InstallationId);
 					this.verifyReservationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 				}
+			}
+			else
+			{
+				this.VerifyResevationClickRegulator.Reset(nameof(VerifyReservationFragment));
 			}
 		}
 
@@ -248,7 +252,7 @@ namespace Hotel.Droid.Fragments
 					partnerCardView.Visibility = ViewStates.Visible;
 					explanatoryTextView.Text = this.Activity.GetString(Resource.String.verify_partners_explenatorytext);
 					eCheckInButton.Visibility = ViewStates.Gone;
-					SetMobileClientORPartnerOuterUI(isPartner:true);
+					SetMobileClientORPartnerOuterUI(isPartner: true);
 				});
 			}
 			else
@@ -270,7 +274,7 @@ namespace Hotel.Droid.Fragments
 						verifyReservationCardView.Visibility = ViewStates.Gone;
 						partnerCardView.Visibility = ViewStates.Gone;
 						eCheckInButton.Visibility = ViewStates.Visible;
-						SetMobileClientORPartnerOuterUI(isPartner:false);
+						SetMobileClientORPartnerOuterUI(isPartner: false);
 					});
 
 
@@ -287,7 +291,7 @@ namespace Hotel.Droid.Fragments
 						verifyReservationCardView.Visibility = ViewStates.Visible;
 						partnerCardView.Visibility = ViewStates.Gone;
 						eCheckInButton.Visibility = ViewStates.Gone;
-						SetMobileClientORPartnerOuterUI(isPartner:false);
+						SetMobileClientORPartnerOuterUI(isPartner: false);
 					});
 				}
 			}
@@ -295,7 +299,7 @@ namespace Hotel.Droid.Fragments
 
 		private void SetMobileClientORPartnerOuterUI(bool isPartner)
 		{
-			if(this.Activity is MainActivity mainActivity)
+			if (this.Activity is MainActivity mainActivity)
 			{
 				mainActivity.SetMobileClientORPartnerUI(isPartner);
 
@@ -386,6 +390,50 @@ namespace Hotel.Droid.Fragments
 			eCheckInButton.Click += ECheckInButton_Click;
 		}
 
+		private void LogOut()
+		{
+			Task.Run(async () =>
+			{
+				string logoutReservationCode = await SecureStorage.GetAsync("ReservationCode");
+				string logOutServerAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+
+				await ServicesProvider.Account.Logout();
+				await ServicesProvider.ECheckInService.ResetECheckIn();
+
+				MainThread.BeginInvokeOnMainThread(async () =>
+				{
+					if (!this.IsAdded)
+						return;
+
+					await SetMobileClientORPartnerUI();
+
+					this.LogOutRequestDialog?.Dismiss();
+
+					SetECheckInButton();
+				});
+
+				await DeleteECheckInData(logoutReservationCode, logOutServerAPIToken);
+			});
+		}
+
+		private async Task DeleteECheckInData(string reservationCode, string serverAPIToken)
+		{
+			try
+			{
+				using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler()))
+				{
+					httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+
+					string url = Urls.GetDeleteECheckInData(reservationCode);
+					await httpClient.GetAsync(url);
+				}
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+			}
+		}
+
 		public void DisposeSubscriptions()
 		{
 			submitButton.Click -= SubmitButton_Click;
@@ -401,6 +449,16 @@ namespace Hotel.Droid.Fragments
 
 			verifyPartnerTask?.Cancel(true);
 			verifyPartnerTask = null;
+
+			this.LogOutRequestDialog?.Dismiss();
+		}
+
+		public void HandleLogOutDialogSelection(CustomAlertDialog.Selection selection)
+		{
+			if (selection == CustomAlertDialog.Selection.Positive)
+				LogOut();
+			else
+				this.LogOutRequestDialog?.Dismiss();
 		}
 
 		private class VerifyReservationTask : AsyncTask
@@ -579,6 +637,24 @@ namespace Hotel.Droid.Fragments
 			{
 				this.weakVerifyReservationFragment.TryGetTarget(out VerifyReservationFragment verifyReservationFragment);
 				verifyReservationFragment?.HandlePartnerSubmitResult(this.validPartnerCode, this.message);
+			}
+		}
+
+		private class LogOutRequestAlertDialogListener : Java.Lang.Object, IDialogInterfaceOnClickListener
+		{
+			private WeakReference<VerifyReservationFragment> weakFragment;
+			private CustomAlertDialog.Selection selection;
+
+			public LogOutRequestAlertDialogListener(VerifyReservationFragment fragment, CustomAlertDialog.Selection selection)
+			{
+				this.weakFragment = new WeakReference<VerifyReservationFragment>(fragment);
+				this.selection = selection;
+			}
+
+			public void OnClick(IDialogInterface dialog, int which)
+			{
+				this.weakFragment.TryGetTarget(out VerifyReservationFragment fragment);
+				fragment?.HandleLogOutDialogSelection(this.selection);
 			}
 		}
 	}

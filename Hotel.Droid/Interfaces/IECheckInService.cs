@@ -1,10 +1,12 @@
-﻿namespace Hotel.Droid.Interfaces
+﻿using System.Threading.Tasks;
+
+namespace Hotel.Droid.Interfaces
 {
 	public interface IECheckInService
 	{
 		bool IsECheckinServiceCompleted();
 		void CompleteECheckIn();
-		void ResetECheckIn();
+		Task ResetECheckIn();
 
 		bool IsECheckinServiceUploadCompleted();
 		void CompleteECheckInUplaod();
