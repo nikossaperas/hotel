@@ -13,6 +13,7 @@ using CoreGraphics;
 using Hotel.iOS.Interfaces;
 using Framework.Helpers;
 using Hotel.iOS.Services;
+using System.Collections.Generic;
 
 namespace Hotel.iOS
 {
@@ -32,6 +33,8 @@ namespace Hotel.iOS
         //Submit button heigth = 44 + 22 + 22 = 88 (button heigth + top + bottom margins - from Account View controller)
         //Account label top = 11
         //Total = 187
+
+        private CustomAlertViewController LogOutRequestDialog { get; set; }
 
         public VerifyReservationViewController(IntPtr handle) : base(handle)
         {
@@ -137,6 +140,14 @@ namespace Hotel.iOS
             this.ECheckInButton.TouchUpInside += ECheckInButton_TouchUpInside;
         }
 
+        public void HandleLogOutDialogSelection(bool logout)
+        {
+            if (logout)
+                LogOut();
+            else
+                this.LogOutRequestDialog?.DismissViewController(false, null);
+        }
+
         private void ECheckInButton_TouchUpInside(object sender, EventArgs e)
         {
             bool isECheckInCompleted = ServicesProvider.ECheckInService.IsECheckinServiceCompleted();
@@ -205,20 +216,54 @@ namespace Hotel.iOS
             }
         }
 
-        private async void LogOutUIButton_TouchUpInside(object sender, EventArgs e)
+        private void LogOutUIButton_TouchUpInside(object sender, EventArgs e)
         {
-            await ServicesProvider.Account.Logout();
-            ServicesProvider.ECheckInService.ResetECheckIn();
+            this.LogOutRequestDialog = this.LogOutRequestDialog ?? CustomAlertViewController.Create();
+            //TODO:Is an animation required?
+            this.LogOutRequestDialog.Show("By loging out all your account information will be deleted.", "OK", "Cancel", null, new LogoutAlertDialogClickListener(this));           
+        }
 
-            MainThread.BeginInvokeOnMainThread(() =>
+        private void LogOut()
+        {
+            Task.Run(async () => {
+
+                var reservationCode = await SecureStorage.GetAsync("ReservationCode");
+                var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+                var firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+                
+                await ServicesProvider.Account.Logout();
+                ServicesProvider.ECheckInService.ResetECheckIn();
+
+                MainThread.BeginInvokeOnMainThread(() =>
+                {
+                    if (!UIHelpers.IsViewControllerVisible(this))
+                        return;
+
+                    AccountUILabel.Text = iOSConstants.VerifiedReservationRequired;
+                    AccountUILabel.Hidden = false;
+                    AccountElementsUIView.Hidden = false;
+                    LogOutUIButton.Hidden = true;
+                    this.LogOutRequestDialog?.DismissViewController(true,null);
+                });
+
+                await DeleteECheckInData(reservationCode,serverAPIToken,firebaseUserToken);
+            });            
+        }
+
+        private async Task DeleteECheckInData(string reservationCode,string serverAPIToken, string firebaseUserToken)
+        {
+            try
             {
+                var headers = new Dictionary<string, string>();
+                headers.Add("ServerAPIToken", serverAPIToken);
+                headers.Add("FirebaseUserToken", firebaseUserToken);
 
-                AccountUILabel.Text = iOSConstants.VerifiedReservationRequired;
-                AccountUILabel.Hidden = false;
-                AccountElementsUIView.Hidden = false;
-                LogOutUIButton.Hidden = true;
-
-            });
+                await iOSUtils.GetJson(Urls.GetDeleteECheckInData(reservationCode), CancellationToken.None, headers);
+            }
+            catch (Exception ex)
+            {
+                Crashes.TrackError(ex);
+            }
         }
 
         //https://stackoverflow.com/questions/17240655/uitextfield-max-length-in-c-sharp-with-xamarin-ios
@@ -272,6 +317,8 @@ namespace Hotel.iOS
 
             this.keyboardUpObserver = null;
             this.KeyboardDownObserver = null;
+
+            this.LogOutRequestDialog?.DismissViewController(false, null);
         }
 
         private void HandleVerifyReservationResult(bool success, string message,string roomNumber,string checkinDate,string checkoutDate, string reservationCode = null)
@@ -405,6 +452,25 @@ namespace Hotel.iOS
             });
 
             return;
+        }
+
+        private class LogoutAlertDialogClickListener : IOnClickListener
+        {
+            private WeakReference<VerifyReservationViewController> WeakVerifyReservationViewController;
+             
+            public LogoutAlertDialogClickListener(VerifyReservationViewController verifyReservationViewController)
+            {
+                this.WeakVerifyReservationViewController = new WeakReference<VerifyReservationViewController>(verifyReservationViewController);                 
+            }
+
+            public void OnClick(object input)
+            {
+                this.WeakVerifyReservationViewController.TryGetTarget(out VerifyReservationViewController verifyReservationViewController);
+
+                bool logout = input.ToString() == "DISCARD";
+
+                verifyReservationViewController?.HandleLogOutDialogSelection(logout);
+            }
         }
 
         #region Keyboard Up/Down Methods       

@@ -8,14 +8,14 @@ namespace Hotel.iOS
 {
     public partial class CustomAlertViewController : UIViewController, IDisposableViewController
     {
-        private IOnClickListener ClickListener { get; set; }
-        
+        private IOnClickListener ClickListener { get; set; }        
         private LOTAnimationView AnimationView { get; set; }
         private string AnimationName { get; set; }
-
+        
         public CustomAlertViewController(IntPtr handle) : base(handle)
         {
         }
+
 
         public static CustomAlertViewController Create()
         {
