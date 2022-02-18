@@ -71,5 +71,22 @@ namespace Api.Controllers
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
+
+		[Route("DeleteECheckInData/{reservationCode}")]
+		[HttpGet]
+		[RequireHttps]
+		[Authorize(new[] { Enums.Role.MobileClient })]
+		public async Task<IActionResult> DeleteECheckInData(string reservationCode)
+		{
+			try
+			{
+				await this.ECheckInService.DeleteECheckInData(reservationCode);
+				return Ok();
+			}
+			catch(Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
 	}
 }
