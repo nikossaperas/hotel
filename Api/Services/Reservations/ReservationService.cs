@@ -401,6 +401,18 @@ namespace Api.Services.Reservations
 			return termsOfServiceEncryptionKey;
 		}
 
+		public async Task DeleteClientECheckInKeys(string reservationCode)
+		{
+			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			{
+				await connection.OpenAsync();
+
+				string sqlStatement = @"Delete from ClientsECheckInKeys WHERE ReservationCode = @ReservationCode;";
+
+				await connection.ExecuteAsync(sqlStatement, param: new { @ReservationCode = reservationCode });
+			}
+		}
+
 		public async Task SendDailyQRCodeReservationMailToReception()
 		{
 			DateTime todaysDate = Utils.GetCurrentLocalDateTime();

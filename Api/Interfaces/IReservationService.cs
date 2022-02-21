@@ -23,5 +23,6 @@ namespace Api.Interfaces
 		Task SendDailyQRCodeReservationMailToReception();
 		Task<IEnumerable<Reservation>> GetCurrentReservationsForRoomNumber(string roomNumber);
 		Task<IEnumerable<Reservation>> GetAllReservationsForRoomNumber(string roomNumber);
+		Task DeleteClientECheckInKeys(string reservationCode);
 	}
 }
