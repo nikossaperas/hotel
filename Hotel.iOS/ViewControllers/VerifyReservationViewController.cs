@@ -219,8 +219,7 @@ namespace Hotel.iOS
         private void LogOutUIButton_TouchUpInside(object sender, EventArgs e)
         {
             this.LogOutRequestDialog = this.LogOutRequestDialog ?? CustomAlertViewController.Create();
-            //TODO:Is an animation required?
-            this.LogOutRequestDialog.Show("By loging out all your account information will be deleted.", "OK", "Cancel", null, new LogoutAlertDialogClickListener(this));           
+            this.LogOutRequestDialog.Show("By loging out all your account information will be deleted.", "OK", "Cancel", "warning", new LogoutAlertDialogClickListener(this));           
         }
 
         private void LogOut()
@@ -229,8 +228,7 @@ namespace Hotel.iOS
 
                 var reservationCode = await SecureStorage.GetAsync("ReservationCode");
                 var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
-                var firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
-                
+                                
                 await ServicesProvider.Account.Logout();
                 ServicesProvider.ECheckInService.ResetECheckIn();
 
@@ -246,18 +244,17 @@ namespace Hotel.iOS
                     this.LogOutRequestDialog?.DismissViewController(true,null);
                 });
 
-                await DeleteECheckInData(reservationCode,serverAPIToken,firebaseUserToken);
+                await DeleteECheckInData(reservationCode,serverAPIToken);
             });            
         }
 
-        private async Task DeleteECheckInData(string reservationCode,string serverAPIToken, string firebaseUserToken)
+        private async Task DeleteECheckInData(string reservationCode,string serverAPIToken)
         {
             try
             {
                 var headers = new Dictionary<string, string>();
                 headers.Add("ServerAPIToken", serverAPIToken);
-                headers.Add("FirebaseUserToken", firebaseUserToken);
-
+                
                 await iOSUtils.GetJson(Urls.GetDeleteECheckInData(reservationCode), CancellationToken.None, headers);
             }
             catch (Exception ex)

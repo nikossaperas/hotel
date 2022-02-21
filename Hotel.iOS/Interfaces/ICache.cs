@@ -8,6 +8,8 @@ namespace Hotel.iOS.Interfaces
 		string Get(string key);
 		void Set(string key, string value, TimeSpan expireIn);
 		void Clear(string key);
+		void SetInMemoryCache(string key, string value, TimeSpan expireIn);
+		void SetInFileCache(string key, string value, TimeSpan expireIn);
 		IEnumerable<string> GetAllKeys();
 	}
 }
