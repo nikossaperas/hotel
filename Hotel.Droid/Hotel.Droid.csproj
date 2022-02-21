@@ -329,6 +329,7 @@
     <AndroidAsset Include="Assets\goodbye_notification.json" />
     <AndroidAsset Include="Assets\welcome_notification.json" />
     <AndroidAsset Include="Assets\did_you_know_notification.json" />
+    <AndroidAsset Include="Assets\warning.json" />
     <None Include="KeystoreFiles\RealTimeHotel.keyInfo" />
     <None Include="KeystoreFiles\RealTimeHotel.keystore" />
     <ProguardConfiguration Include="proguard.cfg" />

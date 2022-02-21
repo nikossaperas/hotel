@@ -20,9 +20,9 @@ namespace Hotel.Droid.Services
 			return bool.Parse(isECheckinServiceCompleted);
 		}
 		 
-		public void ResetECheckIn()
+		public async Task ResetECheckIn()
 		{
-			SecureStorage.SetAsync("ECheckInCopmleted", bool.FalseString).GetAwaiter().GetResult();
+			await SecureStorage.SetAsync("ECheckInCopmleted", bool.FalseString);
 		}
 
 		public bool IsECheckinServiceUploadCompleted()
