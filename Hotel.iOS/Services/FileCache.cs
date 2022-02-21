@@ -47,6 +47,7 @@ namespace Hotel.iOS.Services
 				Crashes.TrackError(ex);
 			}
 		}
+
 		public void Clear(string key)
 		{
 			try
@@ -70,6 +71,23 @@ namespace Hotel.iOS.Services
 			keys.AddRange(Barrel.Current.GetKeys(MonkeyCache.CacheState.None));
 
 			return keys.Distinct();
+		}
+
+		public void SetInFileCache(string key, string value, TimeSpan expireIn)
+		{
+			try
+			{
+				Barrel.Current.Add(key, value, expireIn);
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+			}
+		}
+
+		public void SetInMemoryCache(string key, string value, TimeSpan expireIn)
+		{
+
 		}
 	}
 }
