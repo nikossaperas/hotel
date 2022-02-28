@@ -249,7 +249,7 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/GetECheckInData/{reservationCode}";			
 		}
 
-		public static string DeleteECheckInData(string reservationCode)
+		public static string GetDeleteECheckInData(string reservationCode)
 		{			 
 			return $"https://{Constants.ApplicationDomain}/DeleteECheckInData/{reservationCode}";
 		}

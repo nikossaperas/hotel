@@ -8,14 +8,14 @@ namespace Hotel.iOS
 {
     public partial class CustomAlertViewController : UIViewController, IDisposableViewController
     {
-        private IOnClickListener ClickListener { get; set; }
-        
+        private IOnClickListener ClickListener { get; set; }        
         private LOTAnimationView AnimationView { get; set; }
         private string AnimationName { get; set; }
-
+        
         public CustomAlertViewController(IntPtr handle) : base(handle)
         {
         }
+
 
         public static CustomAlertViewController Create()
         {
@@ -59,6 +59,7 @@ namespace Hotel.iOS
 
         private void CustomAlertUIButtonNegative_TouchUpInside(object sender, EventArgs e)
         {
+            //TODO:Use an enum instead and pass Postive/Negative and based on the passed string translate to "KEEP"/"DISCARD"
             this.ClickListener?.OnClick("KEEP");
             this.DismissViewController(true, null);
         }

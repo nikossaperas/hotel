@@ -29,6 +29,13 @@ namespace Hotel.iOS
 
 		public override void ItemSelected(UITabBar tabBar, UITabBarItem item)
 		{
+			//Dissmiss any Alert Dialog that might be visible on tab selection
+            UIViewController currentNavigationController = UIHelpers.GetCurrentNavigationController();
+            UIViewController presentedViewcontroller = currentNavigationController?.PresentedViewController;
+			 
+			if(presentedViewcontroller is CustomAlertViewController customAlertViewController)
+				customAlertViewController.DismissViewController(false, null);
+
 			if (item.Title == iOSEnums.TabItems.Mykonos.ToString())
 			{
 				if (!(UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.MykonosPopoverMenuViewController.ToString()) is MykonosPopoverMenuViewController mykonosPopoverMenuViewController))

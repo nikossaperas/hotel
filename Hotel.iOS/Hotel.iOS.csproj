@@ -539,6 +539,7 @@
     <Compile Include="ViewControllers\ComplaintsViewController.designer.cs">
       <DependentUpon>ComplaintsViewController.cs</DependentUpon>
     </Compile>
+    <BundleResource Include="Resources\warning.json" />
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">

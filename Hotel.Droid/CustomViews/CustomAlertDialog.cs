@@ -13,6 +13,12 @@ namespace Hotel.Droid.CustomViews
 {
 	public sealed class CustomAlertDialog : AlertDialog
 	{
+		public enum Selection
+		{
+			Positive,
+			Negative
+		}
+
 		private View titleView { get; }
 
 		public CustomAlertDialog(Context context, string message, bool cancelAnimation = false) : base(context)
