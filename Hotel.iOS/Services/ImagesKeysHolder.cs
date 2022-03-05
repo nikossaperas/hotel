@@ -16,7 +16,7 @@ namespace Hotel.iOS.Services
 			var key = GetImageCacheKey(type, image);
 			if (string.IsNullOrEmpty(ServicesProvider.Cache.Get(key)))
 			{
-				ServicesProvider.Cache.Set(key, true.ToString(), System.TimeSpan.MaxValue);
+				ServicesProvider.Cache.Set(key, true.ToString(), System.TimeSpan.FromDays(365));
 			}
 		}
 

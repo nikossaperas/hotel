@@ -148,7 +148,7 @@ namespace Hotel.iOS
 
                             TTGSnackbar messageSnackbar = new TTGSnackbar("Your documents are uploading.You will be notified when completed.")
                             {
-                                Duration = TimeSpan.MaxValue,
+                                Duration = TimeSpan.FromDays(365),
                                 BottomMargin = UIHelpers.GetSnackBarBottomMargin()
                             };
                             messageSnackbar.ActionText = "OK";

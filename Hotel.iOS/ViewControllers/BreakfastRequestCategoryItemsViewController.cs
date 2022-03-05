@@ -146,7 +146,7 @@ namespace Hotel.iOS
 					string menuJsonString = await iOSUtils.GetJson(Urls.GetBreakfastMenuUrl(), this.GetMenuCTS.Token, null);
 					if (!string.IsNullOrEmpty(menuJsonString))
 					{
-						ServicesProvider.Cache.Set(Enums.CacheItem.BreakfastMenu.ToString(), menuJsonString, TimeSpan.MaxValue);
+						ServicesProvider.Cache.Set(Enums.CacheItem.BreakfastMenu.ToString(), menuJsonString, TimeSpan.FromDays(365));
 
 						BreakfastMenu breakfastMenuModel = JsonConvert.DeserializeObject<BreakfastMenu>(menuJsonString);
 						Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>

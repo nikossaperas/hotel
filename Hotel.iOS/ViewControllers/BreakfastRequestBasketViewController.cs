@@ -120,7 +120,7 @@ namespace Hotel.iOS
                 string menuJsonString = await iOSUtils.GetJson(Urls.GetBreakfastMenuUrl(), this.GetMenuCTS.Token, null);
                 if (!string.IsNullOrEmpty(menuJsonString))
                 {
-                    ServicesProvider.Cache.Set(Enums.CacheItem.BreakfastMenu.ToString(), menuJsonString, TimeSpan.MaxValue);
+                    ServicesProvider.Cache.Set(Enums.CacheItem.BreakfastMenu.ToString(), menuJsonString, TimeSpan.FromDays(365));
 
                     BreakfastMenu breakfastMenuModel = JsonConvert.DeserializeObject<BreakfastMenu>(menuJsonString);
 
@@ -268,7 +268,7 @@ namespace Hotel.iOS
 
                     if (requestSuccess)
                     {
-                        ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(), hotelConfigurationJsonString, TimeSpan.MaxValue);
+                        ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(), hotelConfigurationJsonString, TimeSpan.FromDays(365));
                     }
                 }
 
@@ -608,7 +608,7 @@ namespace Hotel.iOS
 
                                 TTGSnackbar messageSnackbar = new TTGSnackbar($"{Constants.HotelName} will notify you about your request.")
                                 {
-                                    Duration = TimeSpan.MaxValue,
+                                    Duration = TimeSpan.FromDays(365),
                                     BottomMargin = UIHelpers.GetSnackBarBottomMargin()
                                 };
                                 messageSnackbar.ActionText = "OK";
