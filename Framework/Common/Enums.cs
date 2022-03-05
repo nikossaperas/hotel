@@ -138,7 +138,8 @@ namespace Framework.Common
 			Welcome = -2,
 			Goodbye = -3,
 			DidYouKnow = -4,
-			ECheckIn = -5
+			ECheckIn = -5,
+			ComplaintReply = -6
 		}
 
 		public enum RoomTypes

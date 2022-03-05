@@ -34,5 +34,22 @@ namespace Api.Controllers
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
+
+		[Route("ReplyToComplaint")]
+		[HttpPost]
+		[Authorize(new[] { Enums.Role.PartnersAdministrator })]
+		[RequireHttps]
+		public async Task<IActionResult> ReplyToComplaint([FromBody] ComplaintResponse complaintResponse)
+        {
+            try
+            {
+				await this.ComplaintsService.ReplyToComplaint(complaintResponse);
+				return Ok();
+			}
+			catch(Exception)
+            {
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+        }        
 	}
 }

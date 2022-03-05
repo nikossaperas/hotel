@@ -1,4 +1,6 @@
-﻿namespace Framework.Models
+﻿using System;
+
+namespace Framework.Models
 {
 	public class Complaint
 	{
@@ -8,6 +10,10 @@
 	
 		public string RoomNumber { get;set;}
 
-		public string Message { get;set;}		
+		public string Message { get;set;}
+
+		public DateTime Created { get; set; }
+
+		public string InstallationId { get; set; }
 	}
 }
