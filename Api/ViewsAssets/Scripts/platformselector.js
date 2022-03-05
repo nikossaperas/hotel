@@ -130,9 +130,15 @@ function SetiOSAppStoreUrl() {
 }
 
 function CopyUniqueIdForiOSToClipboard() {
-	var uniqueId = GetUniqueIdQueryStringParameter();
-	if (uniqueId != null) {
-		CopyTextToClipboard(uniqueId);
+
+	try {
+		var uniqueId = GetUniqueIdQueryStringParameter();
+		if (uniqueId != null) {
+			CopyTextToClipboard(uniqueId);
+		}
+	}
+	catch (exception) {
+
 	}
 }
 
