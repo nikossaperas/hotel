@@ -282,7 +282,6 @@ namespace Hotel.iOS
 			}
 		}
 			
-
 		private void DisposeFirebaseSubscriptions()
 		{
 			this.FirebaseStatusDatabaseReference?.RemoveAllObservers();
@@ -1000,6 +999,8 @@ namespace Hotel.iOS
 			this.FirebaseStatusDatabaseReference.ObserveEvent(DataEventType.Value, snapshot =>
 			{
 				var transferRequestModel = TransferRequestModelsFactory.FromStatusAndKey(snapshot.GetValue().ToString(), this.TransferRequest.Key);
+
+				this.TransferRequest.Status = transferRequestModel.Status;
 
 				if (transferRequestModel.Status == Enums.TransferRequestStatus.Received)
 				{
