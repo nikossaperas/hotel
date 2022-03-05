@@ -69,8 +69,8 @@
     <CodesignKey>iPhone Distribution</CodesignKey>
     <MtouchFloat32>true</MtouchFloat32>
     <MtouchEnableSGenConc>false</MtouchEnableSGenConc>
-    <CodesignProvision>Hotel Provisioning Distribution Profile</CodesignProvision>
     <MtouchLink>SdkOnly</MtouchLink>
+    <CodesignProvision>2023 Hotel Provisioning Distribution Profile</CodesignProvision>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(RunConfiguration)' == 'Default' ">
     <AppExtensionDebugBundleId />
