@@ -307,6 +307,8 @@ namespace Hotel.iOS
 			{
 				var mealRequestModel = MealRequestModelsFactory.FromStatusAndKey((snapshot.GetValue()).ToString(), this.MealRequest.Key);
 
+				this.MealRequest.Status = mealRequestModel.Status;
+
 				if (mealRequestModel.Status == Enums.MealRequestStatus.Received)
 				{
 
@@ -333,7 +335,7 @@ namespace Hotel.iOS
 					var minutes = (TimeSpan.FromSeconds(this.MealRequestNoPartnerResponseEllapsedTime)).Minutes;
 					var keepwaiting = minutes < 3;
 
-					Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+					MainThread.BeginInvokeOnMainThread(() =>
 					{
 						var minutesString = string.Empty;
 
@@ -416,7 +418,7 @@ namespace Hotel.iOS
 			.Timeout(TimeSpan.FromSeconds(15))
 			.Catch(myExceptionHandler);
 
-			Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+			MainThread.BeginInvokeOnMainThread(() =>
 			{
 				this.MealRequestSubscription = this.MealRequestObservable.SubscribeOn(TaskPoolScheduler.Default).ObserveOn(SynchronizationContext.Current)
 				.Subscribe(onNext: (response) =>
