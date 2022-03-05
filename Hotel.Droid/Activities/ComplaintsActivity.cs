@@ -98,7 +98,9 @@ namespace Hotel.Droid.Activities
 						string reservationCode = (await SecureStorage.GetAsync("ReservationCode")).ToString();
 						string roomNumber = (await SecureStorage.GetAsync("RoomNumber")).ToString();
 
-						Complaint complaintModel = new Complaint { ReservationCode = reservationCode, RoomNumber = roomNumber, Message = complaintMessage };
+						string installationId = HotelApplication.Instance.InstallationId;
+
+						Complaint complaintModel = new Complaint { ReservationCode = reservationCode,InstallationId = installationId, RoomNumber = roomNumber, Message = complaintMessage };
 
 						string jsonContent = JsonConvert.SerializeObject(complaintModel);
 						StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");

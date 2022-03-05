@@ -6,6 +6,8 @@ using System;
 using System.Threading.Tasks; 
 using Api.Filters;
 using Framework.Common;
+using System.Linq;
+using System.Collections.Generic;
 
 namespace Api.Controllers
 {
@@ -50,6 +52,23 @@ namespace Api.Controllers
             {
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
-        }        
+        }
+
+		[Route("Complaints/All")]
+		[HttpGet]
+		[Authorize(new[] { Enums.Role.PartnersAdministrator })]
+		[RequireHttps]
+		public async Task<IActionResult> GetAllComplaints()
+		{
+			try
+			{
+				List<Complaint> allComplaints = (await this.ComplaintsService.GetComplaints()).ToList();
+				return Ok(allComplaints);
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
 	}
 }

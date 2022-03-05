@@ -44,6 +44,8 @@ namespace Hotel.Droid.Fragments
 		private Button eCheckInButton;
 		private Button paymentsButtonButton;
 		private Button eCheckInMonitorButton;
+		private Button complaintsMonitorButton;
+
 		private CustomAlertDialog LogOutRequestDialog { get; set; }
 
 		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
@@ -66,11 +68,13 @@ namespace Hotel.Droid.Fragments
 			this.eCheckInButton = this.View.FindViewById<Button>(Resource.Id.btn_echeckin_submit);
 			this.paymentsButtonButton = this.View.FindViewById<Button>(Resource.Id.btn_partner_payments);
 			this.eCheckInMonitorButton = this.View.FindViewById<Button>(Resource.Id.btn_partner_echeckin);
+			this.complaintsMonitorButton = this.View.FindViewById<Button>(Resource.Id.btn_partner_complaints);
 
 			if (this.reservationCodeEditText == null || this.submitProgress == null || this.submitButton == null ||
 				this.qrCodeButton == null || this.explanatoryTextView == null || this.verifyReservationCardView == null ||
 				this.logOutButton == null || this.verifyReservationScrollView == null || this.administrationButton == null ||
-				this.eCheckInButton == null || this.paymentsButtonButton == null || this.eCheckInMonitorButton == null)
+				this.eCheckInButton == null || this.paymentsButtonButton == null || this.eCheckInMonitorButton == null ||
+				this.complaintsMonitorButton == null)
 				return;
 
 			this.VerifyResevationClickRegulator = new ClickRegulator();
@@ -84,6 +88,12 @@ namespace Hotel.Droid.Fragments
 
 			BindSubscriptions();
 			InitFlow();
+		}
+
+		private void ComplaintsMonitorButton_Click(object sender, EventArgs e)
+		{
+			Intent complaintsMonitorActivity = new Intent(this.Context, typeof(ComplaintsMonitorActivity));
+			this.StartActivity(complaintsMonitorActivity);
 		}
 
 		private void ECheckInButton_Click(object sender, EventArgs e)
@@ -379,6 +389,7 @@ namespace Hotel.Droid.Fragments
 			paymentsButtonButton.Click -= PaymentsButtonButton_Click;
 			eCheckInMonitorButton.Click -= ECheckInMonitorButton_Click;
 			eCheckInButton.Click -= ECheckInButton_Click;
+			complaintsMonitorButton.Click -= ComplaintsMonitorButton_Click;
 
 			submitButton.Click += SubmitButton_Click;
 			logOutButton.Click += LogOutButton_Click;
@@ -386,6 +397,7 @@ namespace Hotel.Droid.Fragments
 			administrationButton.Click += AdministrationButton_Click;
 			paymentsButtonButton.Click += PaymentsButtonButton_Click;
 			eCheckInMonitorButton.Click += ECheckInMonitorButton_Click;
+			complaintsMonitorButton.Click += ComplaintsMonitorButton_Click;
 
 			eCheckInButton.Click += ECheckInButton_Click;
 		}
@@ -443,6 +455,7 @@ namespace Hotel.Droid.Fragments
 			paymentsButtonButton.Click -= PaymentsButtonButton_Click;
 			eCheckInMonitorButton.Click -= ECheckInMonitorButton_Click;
 			eCheckInButton.Click -= ECheckInButton_Click;
+			complaintsMonitorButton.Click -= ComplaintsMonitorButton_Click;
 
 			verifyReservationTask?.Cancel(true);
 			verifyReservationTask = null;
