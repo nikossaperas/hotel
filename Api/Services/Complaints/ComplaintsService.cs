@@ -11,6 +11,7 @@ using System.Linq;
 using Framework.Common;
 using static Framework.Common.Enums;
 using System;
+using Microsoft.Extensions.Logging;
 
 namespace Api.Services.Complaints
 {
@@ -18,64 +19,95 @@ namespace Api.Services.Complaints
 	{
 		private ApiConfiguration ApiConfiguration { get; set; }
 		private IAzureNotificationsService AzureNotificationsService { get; set; }
+		private ILogger<ComplaintsService> Logger { get; set; }
 
-		public ComplaintsService(IOptionsSnapshot<ApiConfiguration> configuration, IAzureNotificationsService azureNotificationsService)
+		public ComplaintsService(IOptionsSnapshot<ApiConfiguration> configuration, ILogger<ComplaintsService> logger, IAzureNotificationsService azureNotificationsService)
 		{
 			this.ApiConfiguration = configuration.Value;
 			this.AzureNotificationsService = azureNotificationsService;
+			this.Logger = logger;
 		}
 
-		public async Task AddComplaint(Complaint complaint)
+		public async Task<bool> AddComplaint(Complaint complaint)
 		{
-			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			try
 			{
-				await connection.OpenAsync();
+				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				{
+					await connection.OpenAsync();
 
-				complaint.Created = Utils.GetCurrentLocalDateTime();
-				complaint.Status = ComplaintStatus.New.ToString();
+					complaint.Created = Utils.GetCurrentLocalDateTime();
+					complaint.Status = ComplaintStatus.New.ToString();
 
-				string sqlStatement =
-					@"INSERT INTO Complaints 
-					(ReservationCode,RoomNumber,InstallationId,Message,@Status,@Created)
+					string sqlStatement =
+						@"INSERT INTO Complaints 
+					(ReservationCode,RoomNumber,InstallationId,Message,Status,Created)
 					VALUES (@ReservationCode,@RoomNumber,@InstallationId,@Message,@Status,@Created);";
 
-				await connection.ExecuteAsync(sqlStatement, complaint);
+					await connection.ExecuteAsync(sqlStatement, complaint);
+				}
+
+				return true;
 			}
+			catch(Exception ex)
+			{
+				this.Logger.LogError(ex,ex.Message);
+				return false;
+			}			
 		}
 
 		public async Task<IEnumerable<Complaint>> GetComplaints()
 		{
-			IEnumerable<Complaint> complaints = new List<Complaint>();
-
-			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			try
 			{
-				await connection.OpenAsync();
 
-				string sqlStatement = @"Select * from Complaints";
+				IEnumerable<Complaint> complaints = new List<Complaint>();
 
-				complaints = await connection.QueryAsync<Complaint>(sqlStatement);
+				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				{
+					await connection.OpenAsync();
+
+					string sqlStatement = @"Select * from Complaints";
+
+					complaints = await connection.QueryAsync<Complaint>(sqlStatement);
+				}
+
+				return complaints.OrderBy(c => c.Created);
 			}
-
-			return complaints.OrderBy(c => c.Created);
+			catch(Exception ex)
+			{
+				this.Logger.LogError(ex,ex.Message);
+				return null;
+			}
 		}
 
-		public async Task RespondToComplaint(ComplaintResponse complaintResponse)
+		public async Task<bool> RespondToComplaint(ComplaintResponse complaintResponse)
 		{
-			ComplaintStatus status = (ComplaintStatus)Enum.Parse(typeof(ComplaintStatus), complaintResponse.Status);
-
-			switch (status)
+			try
 			{
-				case ComplaintStatus.Ignored:
-					{
-						await ReplyToComplaint(complaintResponse);
-						break;
-					}
-				case ComplaintStatus.Replied:
-					{
-						await IgnoreComplaint(complaintResponse);
-						break;
-					}
+				ComplaintStatus status = (ComplaintStatus)Enum.Parse(typeof(ComplaintStatus), complaintResponse.Status);
+
+				switch (status)
+				{
+					case ComplaintStatus.Ignored:
+						{
+							await ReplyToComplaint(complaintResponse);
+							break;
+						}
+					case ComplaintStatus.Replied:
+						{
+							await IgnoreComplaint(complaintResponse);
+							break;
+						}
+				}
+
+				return true;
 			}
+			catch(Exception ex)
+			{
+				this.Logger.LogError(ex,ex.Message);				
+				return false;
+			}		
 		}
 
 		private async Task ReplyToComplaint(ComplaintResponse complaintResponse)

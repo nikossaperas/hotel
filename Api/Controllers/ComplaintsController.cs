@@ -28,8 +28,8 @@ namespace Api.Controllers
 		{
 			try
 			{
-				await this.ComplaintsService.AddComplaint(complaint);
-				return Ok();
+				bool result = await this.ComplaintsService.AddComplaint(complaint);
+				return result ? (IActionResult)Ok() : Problem();
 			}
 			catch (Exception)
 			{
@@ -45,8 +45,8 @@ namespace Api.Controllers
         {
             try
             {
-				await this.ComplaintsService.RespondToComplaint(complaintResponse);
-				return Ok();
+				bool result = await this.ComplaintsService.RespondToComplaint(complaintResponse);
+				return result ? (IActionResult)Ok() : Problem();
 			}
 			catch(Exception)
             {

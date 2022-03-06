@@ -20,6 +20,7 @@ using Framework.Helpers;
 using Hotel.Droid.CustomViews;
 using Google.Android.Material.Snackbar;
 using Microsoft.AppCenter.Crashes;
+using AndroidX.ConstraintLayout.Widget;
 
 namespace Hotel.Droid.Activities
 {
@@ -58,11 +59,13 @@ namespace Hotel.Droid.Activities
 
 		public void Init()
 		{
+			this.ParentView = this.FindViewById<ConstraintLayout>(Resource.Id.activity_complaints_constraint_layout);
 			this.complaintsEditText = this.FindViewById<AppCompatEditText>(Resource.Id.activity_complaints_edittext);
 			this.complaintsSubmitButton = this.FindViewById<Button>(Resource.Id.activity_complaints_submit_complaints_button);
 			this.complaintsSubmitProrgessBar = this.FindViewById<ProgressBar>(Resource.Id.activity_complaints_submit_progressbar);
 
-			if (this.complaintsEditText == null || this.complaintsSubmitButton == null || this.complaintsSubmitProrgessBar == null)
+			if (this.ParentView == null || this.complaintsEditText == null || 
+				this.complaintsSubmitButton == null || this.complaintsSubmitProrgessBar == null)
 				return;
 
 			this.complaintsEditText.VerticalScrollBarEnabled = true;

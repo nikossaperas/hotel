@@ -6,10 +6,10 @@ namespace Api.Interfaces
 {
 	public interface IComplaintsService
 	{
-	   Task AddComplaint (Complaint complaint);
+	    Task<bool> AddComplaint (Complaint complaint);
 
 		Task<IEnumerable<Complaint>> GetComplaints();
 
-		Task RespondToComplaint(ComplaintResponse complaintResponse);
+		Task<bool> RespondToComplaint(ComplaintResponse complaintResponse);
 	}
 }
