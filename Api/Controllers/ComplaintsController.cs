@@ -45,7 +45,7 @@ namespace Api.Controllers
         {
             try
             {
-				await this.ComplaintsService.ReplyToComplaint(complaintResponse);
+				await this.ComplaintsService.RespondToComplaint(complaintResponse);
 				return Ok();
 			}
 			catch(Exception)

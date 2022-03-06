@@ -10,6 +10,6 @@ namespace Api.Interfaces
 
 		Task<IEnumerable<Complaint>> GetComplaints();
 
-		Task ReplyToComplaint(ComplaintResponse complaintResponse);
+		Task RespondToComplaint(ComplaintResponse complaintResponse);
 	}
 }

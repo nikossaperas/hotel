@@ -149,6 +149,16 @@ namespace Framework.Common
 			Faethon = 2
 		}
 
+		public enum ComplaintStatus
+		{
+			[DisplayText(Value = "New")]
+			New = 0,
+			[DisplayText(Value = "Ignored")]
+			Ignored = 1,
+			[DisplayText(Value = "Replied")]
+			Replied = 2
+		}
+
 		public static class PaymentType
 		{
 			public const string TransferRequest = nameof(TransferRequest);

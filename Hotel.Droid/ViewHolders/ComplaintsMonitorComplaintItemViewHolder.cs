@@ -9,20 +9,17 @@ namespace Hotel.Droid.ViewHolders
 {
 	public class ComplaintsMonitorComplaintItemViewHolder : RecyclerView.ViewHolder
 	{
-		public TextView TextRoomNumber { get; }
-		public TextView TextCreated { get;}
+		public TextView TextTitle { get; }		 
 		public TextView TextComplaint { get;set; }		
 		public CardView CardViewWrapper { get;set;}
 
 		private View.IOnClickListener ItemClickListener { get; set; }
 
 		public ComplaintsMonitorComplaintItemViewHolder(View itemView, View.IOnClickListener clickListener) : base(itemView)
-		{
-			//TODO:Fix these based on the layout!
-			this.CardViewWrapper = itemView.FindViewById<CardView>(Resource.Id.meal_request_monitor_menu_category_item_title_textview);
-			this.TextRoomNumber = itemView.FindViewById<TextView>(Resource.Id.meal_request_monitor_menu_category_item_title_textview);
-			this.TextCreated = itemView.FindViewById<TextView>(Resource.Id.meal_request_monitor_menu_category_item_title_textview);
-			this.TextComplaint = itemView.FindViewById<TextView>(Resource.Id.meal_request_monitor_menu_category_item_title_textview);
+		{	 
+			this.CardViewWrapper = itemView.FindViewById<CardView>(Resource.Id.holder_complaints_monitor_item_complaint_cardview);
+			this.TextTitle = itemView.FindViewById<TextView>(Resource.Id.holder_complaints_monitor_item_complaint_title_textview);
+			this.TextComplaint = itemView.FindViewById<TextView>(Resource.Id.holder_complaints_monitor_item_complaint_textview);		 
 			this.ItemClickListener = clickListener;
 		}
 
@@ -30,7 +27,6 @@ namespace Hotel.Droid.ViewHolders
 		{
 
 		}
-
 
 		public void SetItemClickListener(View.IOnClickListener clickListener)
 		{

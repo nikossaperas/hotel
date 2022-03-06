@@ -7,6 +7,8 @@ using AndroidX.RecyclerView.Widget;
 using Framework.Models;
 using Hotel.Droid.Interfaces;
 using Hotel.Droid.ViewHolders;
+using static Framework.Common.Enums;
+using Framework.Helpers;
 
 namespace Hotel.Droid.Adapters
 {
@@ -39,8 +41,7 @@ namespace Hotel.Droid.Adapters
 			if (holder is ComplaintsMonitorComplaintItemViewHolder itemHolder)
 			{				
 				itemHolder.TextComplaint.Text = complaint.Message;
-				itemHolder.TextRoomNumber.Text = complaint.RoomNumber;
-				itemHolder.TextCreated.Text = complaint.Created.ToString("dd/MM/yyyy");
+				itemHolder.TextTitle.Text = $"Room Number: {complaint.RoomNumber} - At:{complaint.Created.ToString("dd/MM/yyyy")} - { ((ComplaintStatus)Enum.Parse(typeof(ComplaintStatus), complaint.Status)).GetDisplayText()} ";
 				itemHolder.CardViewWrapper.Tag = complaint.Id;
 
 				itemHolder.SetItemClickListener(this.ItemClickListener);
