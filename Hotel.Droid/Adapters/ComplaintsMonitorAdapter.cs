@@ -71,6 +71,11 @@ namespace Hotel.Droid.Adapters
 			this.ComplaintsModel = model;			 
 		}
 
+		public List<Complaint> GetModel()
+		{
+			return this.ComplaintsModel;
+		}
+
 		public void SetItemClickListener(View.IOnClickListener clickListener)
 		{
 			this.ItemClickListener = clickListener;

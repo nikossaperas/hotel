@@ -1,4 +1,5 @@
 ﻿using Android.App;
+using Android.Content;
 using Android.Content.PM;
 using Android.OS;
 using Android.Views;
@@ -13,9 +14,11 @@ using Hotel.Droid.Interfaces;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
 using Xamarin.Essentials;
+
 namespace Hotel.Droid.Activities
 {
 	[Activity(ParentActivity = typeof(MainActivity), WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
@@ -47,7 +50,7 @@ namespace Hotel.Droid.Activities
 			if (titleBarView == null || titleBarTextView == null)
 				return;
 
-			titleBarTextView.Text = "Complaints Monitor";
+			titleBarTextView.Text = "Complaints";
 			this.SupportActionBar.CustomView = titleBarView;
 		}
 
@@ -118,7 +121,15 @@ namespace Hotel.Droid.Activities
 
 		public void ComlaintItemClick(string complaintId)
 		{
-			//TODO: Go to ComplaintReplyMonitorActivity
+			Intent complaintRespondMonitorActivity = new Intent(this, typeof(ComplaintRespondMonitorActivity));
+
+			Complaint complaintModel = (this.ComplaintsRecycler.GetAdapter() as ComplaintsMonitorAdapter)?.GetModel()?.FirstOrDefault(c => c.Id == complaintId);
+
+			if (complaintModel == null)
+				return;
+
+			complaintRespondMonitorActivity.PutExtra("complaintModel", JsonConvert.SerializeObject(complaintModel));
+			this.StartActivity(complaintRespondMonitorActivity);
 		}
 
 		private void BindSubscriptions()
@@ -218,7 +229,7 @@ namespace Hotel.Droid.Activities
 
 		private class ComplaintItemClickListener : Java.Lang.Object, View.IOnClickListener
 		{
-			private WeakReference<ComplaintsMonitorActivity>  WeakActivity;
+			private WeakReference<ComplaintsMonitorActivity> WeakActivity;
 
 			public ComplaintItemClickListener(ComplaintsMonitorActivity activity)
 			{

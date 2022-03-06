@@ -91,6 +91,7 @@
     <Compile Include="Activities\BreakfastRequestBasketActivity.cs" />
     <Compile Include="Activities\BreakfastRequestCategoryItemsActivity.cs" />
     <Compile Include="Activities\BreakfastRequestsMonitorActivity.cs" />
+    <Compile Include="Activities\ComplaintRespondMonitorActivity.cs" />
     <Compile Include="Activities\ComplaintsActivity.cs" />
     <Compile Include="Activities\ComplaintsMonitorActivity.cs" />
     <Compile Include="Activities\ECheckInMonitorActivity.cs" />
@@ -1677,6 +1678,9 @@
     <AndroidResource Include="Resources\layout\holder_complaints_monitor_complaint_item.xml">
       <SubType>Designer</SubType>
     </AndroidResource>
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\activity_complaint_respond_monitor.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
