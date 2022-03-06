@@ -120,7 +120,8 @@ namespace Hotel.Droid.Activities
 		{
 			if (this.ComplaintRespondClickRegulator.GetAndSet(nameof(ComplaintRespondMonitorActivity)))
 				return;
-
+			
+			//TODO:Why complaintId below is string?
 			ComplaintResponse response = new ComplaintResponse { ComplaintId = int.Parse(this.Complaint.Id), Reply = this.replyEditText.Text, Status = ComplaintStatus.Replied.ToString() };
 
 			this.complaintRespondTask = new ComplaintRespondTask(this,response);
