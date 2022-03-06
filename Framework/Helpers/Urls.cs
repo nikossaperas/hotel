@@ -238,6 +238,11 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/Complaints/All";
 		}
 
+	    public static string GetPostRespondToCompaintUrl()
+		{	 
+			return $"https://{Constants.ApplicationDomain}/RespondToComplaint";
+		}   
+
 		public static string GetCurrentReservationsForRoomNumberUrl(string roomNumber)
 		{
 			return $"https://{Constants.ApplicationDomain}/Reservations/GetCurrentReservationsForRoomNumber/{roomNumber}";

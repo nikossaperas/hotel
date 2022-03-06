@@ -37,11 +37,11 @@ namespace Api.Controllers
 			}
 		}
 
-		[Route("ReplyToComplaint")]
+		[Route("RespondToComplaint")]
 		[HttpPost]
 		[Authorize(new[] { Enums.Role.PartnersAdministrator })]
 		[RequireHttps]
-		public async Task<IActionResult> ReplyToComplaint([FromBody] ComplaintResponse complaintResponse)
+		public async Task<IActionResult> RespondToComplaint([FromBody] ComplaintResponse complaintResponse)
         {
             try
             {
