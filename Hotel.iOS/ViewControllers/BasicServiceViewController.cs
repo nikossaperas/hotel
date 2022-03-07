@@ -200,7 +200,7 @@ namespace Hotel.iOS.ViewControllers
 
 					if (requestSuccess)
 					{
-						ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(), hotelConfigurationJsonString, TimeSpan.MaxValue);
+						ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(), hotelConfigurationJsonString, TimeSpan.FromDays(365));
 					}
 				}
 
@@ -765,7 +765,7 @@ namespace Hotel.iOS.ViewControllers
 
 								TTGSnackbar messageSnackbar = new TTGSnackbar($"{Constants.HotelName} will notify you about your request.")
 								{
-									Duration = TimeSpan.MaxValue,
+									Duration = TimeSpan.FromDays(365),
 									BottomMargin = UIHelpers.GetSnackBarBottomMargin()
 								};
 

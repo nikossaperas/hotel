@@ -241,7 +241,7 @@ namespace Hotel.iOS
 					string hotelShopProductsJsonString = await iOSUtils.GetJson(Urls.GetHotelShopProductsUrl(), CancellationToken.None, null);
 					if (!string.IsNullOrEmpty(hotelShopProductsJsonString))
 					{
-						ServicesProvider.Cache.Set(Enums.CacheItem.HotelShopProducts.ToString(), hotelShopProductsJsonString, TimeSpan.MaxValue);
+						ServicesProvider.Cache.Set(Enums.CacheItem.HotelShopProducts.ToString(), hotelShopProductsJsonString, TimeSpan.FromDays(365));
 						this.SelectedCategoryIndex = 0;
 					}
 					else

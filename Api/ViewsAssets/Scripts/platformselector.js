@@ -93,6 +93,7 @@ function RedirectCounter() {
 			$(".onAndroidHref")[0].click();
 		}
 		else if (platform === "iOS") {
+			CopyUniqueIdForiOSToClipboard();
 			$(".oniOSHref")[0].click();
 		}
 	}
@@ -120,15 +121,23 @@ function SetiOSAppStoreUrl() {
 
 	try {
 		$('.oniOSHref').click(function() {
-
-			var uniqueId = GetUniqueIdQueryStringParameter();
-			if (uniqueId != null) {
-				CopyTextToClipboard(uniqueId);
-			}
-
+			CopyUniqueIdForiOSToClipboard();
 			return true;
 		});
 	} catch (exception) {
+
+	}
+}
+
+function CopyUniqueIdForiOSToClipboard() {
+
+	try {
+		var uniqueId = GetUniqueIdQueryStringParameter();
+		if (uniqueId != null) {
+			CopyTextToClipboard(uniqueId);
+		}
+	}
+	catch (exception) {
 
 	}
 }

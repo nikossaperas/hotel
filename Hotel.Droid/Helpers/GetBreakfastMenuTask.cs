@@ -5,6 +5,7 @@ using Framework.Helpers;
 using Framework.Models;
 using Hotel.Droid.Interfaces;
 using Hotel.Droid.Services;
+using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
 using System;
 using System.Net.Http;
@@ -45,6 +46,8 @@ namespace Hotel.Droid.Helpers
 			}
 			catch (Exception ex)
 			{
+				Crashes.TrackError(ex);
+
 				//No internet connection
 				if (ex.InnerException is Java.Net.UnknownHostException)
 				{
