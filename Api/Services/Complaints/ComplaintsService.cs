@@ -91,12 +91,12 @@ namespace Api.Services.Complaints
 				{
 					case ComplaintStatus.Ignored:
 						{
-							await ReplyToComplaint(complaintResponse);
+							await IgnoreComplaint(complaintResponse);							
 							break;
 						}
 					case ComplaintStatus.Replied:
 						{
-							await IgnoreComplaint(complaintResponse);
+							await ReplyToComplaint(complaintResponse);
 							break;
 						}
 				}
@@ -117,12 +117,12 @@ namespace Api.Services.Complaints
 			{
 				await connection.OpenAsync();
 
-				await connection.ExecuteAsync(@"Update Complaints " + "SET Reply = @Reply, RepliedAt = @RepliedAt, Status = @Staus" + " WHERE Id = @Id",
+				await connection.ExecuteAsync(@"Update Complaints " + "SET Reply = @Reply, Replied = @Replied, Status = @Status" + " WHERE Id = @Id",
 						new
 						{
 							@Id = complaintResponse.ComplaintId,
 							@Reply = complaintResponse.Reply,
-							@RepliedAt = Utils.GetCurrentLocalDateTime(),
+							@Replied = Utils.GetCurrentLocalDateTime(),
 							@Status = ComplaintStatus.Replied.ToString()
 						}); ;
 
@@ -133,7 +133,7 @@ namespace Api.Services.Complaints
 
 			//Send Notification to Customer
 			string tag = installationId;
-			await this.AzureNotificationsService.SendComplaintReplyNotification($"{Constants.HotelName} replied on your complaint.", tag);
+			await this.AzureNotificationsService.SendComplaintReplyNotification(complaintResponse.Reply, tag);
 		}
 
 		private async Task IgnoreComplaint(ComplaintResponse complaintResponse)
@@ -142,7 +142,7 @@ namespace Api.Services.Complaints
 			{
 				await connection.OpenAsync();
 
-				await connection.ExecuteAsync(@"Update Complaints " + "SET Status = @Staus" + " WHERE Id = @Id",
+				await connection.ExecuteAsync(@"Update Complaints " + "SET Status = @Status" + " WHERE Id = @Id",
 					new
 					{
 						@Id = complaintResponse.ComplaintId,

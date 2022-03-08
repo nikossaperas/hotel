@@ -19,7 +19,6 @@ using System.Text;
 using Google.Android.Material.Snackbar;
 using Hotel.Droid.CustomViews;
 using Android.Content;
-using Framework.Helpers;
 
 namespace Hotel.Droid.Activities
 {
@@ -103,6 +102,8 @@ namespace Hotel.Droid.Activities
 
 		private void InitFlow()
 		{
+			this.ComplaintTextView.Text = this.Complaint.Message;
+
 			ComplaintStatus status = (ComplaintStatus)Enum.Parse(typeof(ComplaintStatus), this.Complaint.Status);
 
 			switch (status)
@@ -175,6 +176,9 @@ namespace Hotel.Droid.Activities
 
 		private void ReplyButton_Click(object sender, EventArgs e)
 		{
+			if(string.IsNullOrEmpty(this.replyEditText.Text))
+				return;
+
 			if (this.ComplaintRespondClickRegulator.GetAndSet(nameof(ComplaintRespondMonitorActivity)))
 				return;
 
@@ -257,7 +261,10 @@ namespace Hotel.Droid.Activities
 						string jsonContent = JsonConvert.SerializeObject(this.ComplaintResponse);
 						StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
 
-						await httpClient.PostAsync(Urls.GetPostRespondToCompaintUrl(), content);
+						HttpResponseMessage result = await httpClient.PostAsync(Urls.GetPostRespondToCompaintUrl(), content);
+					
+						if(!result.IsSuccessStatusCode)
+					      throw new Exception();
 					};
 
 					RespondToComplaint().Wait();
