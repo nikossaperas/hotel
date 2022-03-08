@@ -173,6 +173,10 @@ namespace Hotel.iOS
                 {
                     notification = new ECheckInNotification { Message = iOSConstants.ECheckInDocuments, Id = eventId };
                 }
+                else if (id == (int)Enums.NotificationType.ComplaintReply)
+                {
+                    notification = new ComplaintReplyNotification { Message = message, Id = eventId };
+                }
             }
 
             if (notification != null)

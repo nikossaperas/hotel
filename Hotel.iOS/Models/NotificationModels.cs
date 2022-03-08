@@ -62,4 +62,12 @@
         }
     }
 
+    public class ComplaintReplyNotification : NotificationBase
+    {
+        public ComplaintReplyNotification()
+        {
+
+        }
+    }
+
 }
