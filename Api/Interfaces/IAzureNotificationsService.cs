@@ -13,5 +13,6 @@ namespace Api.Interfaces
 		Task<bool> SendStatusUpdateServiceRequestNotification(string message, string data, string tag);
 		Task<bool> SendDidYouKnowNotification(string message, string tag);
 		Task<bool> SendECheckInNotification(string message, string tag);
+		Task<bool> SendComplaintReplyNotification(string message, string tag);
 	}
 }

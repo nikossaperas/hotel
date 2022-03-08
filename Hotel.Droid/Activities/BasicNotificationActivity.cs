@@ -19,6 +19,7 @@ namespace Hotel.Droid.Activities
 		private LottieAnimationView animationView;
 
 		private Enums.NotificationType NotificationType { get; set; }
+		private string NotificationMessage { get; set; }
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -121,6 +122,10 @@ namespace Hotel.Droid.Activities
 					{
 						return "E-CheckIn Documents";
 					}
+				case Enums.NotificationType.ComplaintReply:
+					{
+						return "About your Complaint";
+					}
 			}
 			return String.Empty;
 		}
@@ -149,6 +154,11 @@ namespace Hotel.Droid.Activities
 						this.animationView.RepeatCount = 1;
 						break;
 					}
+				case Enums.NotificationType.ComplaintReply:
+					{
+						this.animationView.RepeatCount = 0;
+						break;
+					}
 			}
 		}
 
@@ -172,6 +182,14 @@ namespace Hotel.Droid.Activities
 					{
 						return this.GetString(Resource.String.ECheckInDocuments);
 					}
+				case Enums.NotificationType.ComplaintReply:
+					{
+						this.NotificationMessage = this.Intent?.GetStringExtra("NotificationMessage");
+						if (string.IsNullOrEmpty(this.NotificationMessage))
+							Finish();
+
+						return this.NotificationMessage;
+					}
 			}
 
 			return string.Empty;
@@ -194,6 +212,10 @@ namespace Hotel.Droid.Activities
 						return "did_you_know_notification.json";
 					}
 				case Enums.NotificationType.ECheckIn:
+					{
+						return "requested_service_accepted.json";
+					}
+				case Enums.NotificationType.ComplaintReply:
 					{
 						return "requested_service_accepted.json";
 					}
@@ -225,6 +247,7 @@ namespace Hotel.Droid.Activities
 		{
 			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
 			existingExtras.PutString("NotificationId", this.NotificationType.ToString());
+			existingExtras.PutString("NotificationMessage", this.NotificationMessage?.ToString() ?? string.Empty);
 			this.Intent?.PutExtras(existingExtras);
 			base.OnSaveInstanceState(outState);
 		}
