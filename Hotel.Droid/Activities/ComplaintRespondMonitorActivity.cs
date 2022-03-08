@@ -11,6 +11,15 @@ using Newtonsoft.Json;
 using System;
 using AndroidX.AppCompat.Widget;
 using static Framework.Common.Enums;
+using Hotel.Droid.Helpers;
+using System.Threading.Tasks;
+using Xamarin.Essentials;
+using System.Net.Http;
+using System.Text;
+using Google.Android.Material.Snackbar;
+using Hotel.Droid.CustomViews;
+using Android.Content;
+using Framework.Helpers;
 
 namespace Hotel.Droid.Activities
 {
@@ -25,7 +34,8 @@ namespace Hotel.Droid.Activities
 		private ProgressBar ignoreProgressBar { get; set; }
 		private Button replyButton { get; set; }
 		private ProgressBar preplyProgressBar { get; set; }
-		private ClickRegulator ComplaintRespondClickRegulator { get;set;}
+		private ClickRegulator ComplaintRespondClickRegulator { get; set; }
+		private CustomAlertDialog ComplaintRespondDialog { get; set; }
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -93,19 +103,66 @@ namespace Hotel.Droid.Activities
 
 		private void InitFlow()
 		{
+			ComplaintStatus status = (ComplaintStatus)Enum.Parse(typeof(ComplaintStatus), this.Complaint.Status);
 
+			switch (status)
+			{
+				case ComplaintStatus.New:
+					{
+						break;
+					}
+				case ComplaintStatus.Ignored:
+					{
+						this.replyButton.Enabled = false;
+						this.ignoreButton.Enabled = false;
+						UIHelper.ShowSnackBar(this, $"Complaint is {status.GetDisplayText()}", Snackbar.LengthShort);
+						break;
+					}
+				case ComplaintStatus.Replied:
+					{
+						this.replyButton.Enabled = false;
+						this.ignoreButton.Enabled = false;
+						this.replyEditText.Text = this.Complaint.Reply;
+						this.replyEditText.Enabled = false;
+						UIHelper.ShowSnackBar(this, $"Complaint is {status.GetDisplayText()}", Snackbar.LengthShort);
+						break;
+					}
+			}
 		}
 
-		public void HandleComplaintRespond(string message)
+		public void HandleComplaintRespond(string message, ComplaintResponse complaintResponse)
 		{
-			if (!string.IsNullOrEmpty(message))
-			{
-				//TODO:Show Snackbar with message!
-				this.ComplaintRespondClickRegulator.Reset(nameof(ComplaintRespondMonitorActivity));
-				return;
-			}
+			this.Complaint.Status = complaintResponse.Status;
 
-			//TODO: Show confirmation dialog, which on ok will Finish the activity!
+			MainThread.BeginInvokeOnMainThread(() =>
+			{
+				if (!UIHelper.IsActivityVisible(this))
+					return;
+
+				this.preplyProgressBar.Visibility = ViewStates.Gone;
+				this.ignoreProgressBar.Visibility = ViewStates.Gone;
+
+				if (!string.IsNullOrEmpty(message))
+				{
+					this.ComplaintRespondClickRegulator.Reset(nameof(ComplaintRespondMonitorActivity));
+					UIHelper.ShowSnackBar(this, message, Snackbar.LengthShort);
+					return;
+				}
+				else
+				{
+					this.ComplaintRespondDialog = new CustomAlertDialog(this, $"Copmlaint {((Framework.Common.Enums.ComplaintStatus)Enum.Parse(typeof(Framework.Common.Enums.ComplaintStatus), complaintResponse.Status)).GetDisplayText()}", cancelAnimation: false);
+					this.ComplaintRespondDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), new CopmlaintRespondDialogListener(this));
+					this.ComplaintRespondDialog.SetCancelable(false);
+					this.ComplaintRespondDialog.SetAnimationAndPlay("requested_service_accepted.json");
+
+					this.ComplaintRespondDialog.Show();
+				}
+			});
+		}
+
+		public void CopmlaintRespondDialogSelection()
+		{
+			Finish();
 		}
 
 		private void BindSubscriptions()
@@ -120,22 +177,26 @@ namespace Hotel.Droid.Activities
 		{
 			if (this.ComplaintRespondClickRegulator.GetAndSet(nameof(ComplaintRespondMonitorActivity)))
 				return;
-			
-			//TODO:Why complaintId below is string?
-			ComplaintResponse response = new ComplaintResponse { ComplaintId = int.Parse(this.Complaint.Id), Reply = this.replyEditText.Text, Status = ComplaintStatus.Replied.ToString() };
 
-			this.complaintRespondTask = new ComplaintRespondTask(this,response);
+			this.preplyProgressBar.Visibility = ViewStates.Visible;
+
+			//TODO:Why complaintId below is string?
+			ComplaintResponse complaintResponse = new ComplaintResponse { ComplaintId = int.Parse(this.Complaint.Id), Reply = this.replyEditText.Text, Status = ComplaintStatus.Replied.ToString() };
+
+			this.complaintRespondTask = new ComplaintRespondTask(this, complaintResponse);
 			this.complaintRespondTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
 		private void IgnoreButton_Click(object sender, EventArgs e)
 		{
-			if(this.ComplaintRespondClickRegulator.GetAndSet(nameof(ComplaintRespondMonitorActivity))) 
+			if (this.ComplaintRespondClickRegulator.GetAndSet(nameof(ComplaintRespondMonitorActivity)))
 				return;
 
-			ComplaintResponse response = new ComplaintResponse {ComplaintId = int.Parse(this.Complaint.Id), Status = ComplaintStatus.Ignored.ToString()};
+			this.ignoreProgressBar.Visibility = ViewStates.Visible;
 
-			this.complaintRespondTask = new ComplaintRespondTask(this, response);
+			ComplaintResponse complaintResponse = new ComplaintResponse { ComplaintId = int.Parse(this.Complaint.Id), Status = ComplaintStatus.Ignored.ToString() };
+
+			this.complaintRespondTask = new ComplaintRespondTask(this, complaintResponse);
 			this.complaintRespondTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
 		}
 
@@ -153,8 +214,11 @@ namespace Hotel.Droid.Activities
 			this.ComplaintRespondClickRegulator?.Dispose();
 			this.ComplaintRespondClickRegulator = null;
 
-			this.ignoreButton.Click -= IgnoreButton_Click; 
+			this.ignoreButton.Click -= IgnoreButton_Click;
 			this.replyButton.Click -= ReplyButton_Click;
+
+			this.ComplaintRespondDialog?.Dismiss();
+			this.ComplaintRespondDialog = null;
 		}
 
 		protected override void OnResume()
@@ -167,24 +231,81 @@ namespace Hotel.Droid.Activities
 		{
 			private WeakReference<ComplaintRespondMonitorActivity> weakActivity;
 			private string Message;
-			private ComplaintResponse Response;
+			private ComplaintResponse ComplaintResponse;
 
-			public ComplaintRespondTask(ComplaintRespondMonitorActivity activity, ComplaintResponse response)
+			public ComplaintRespondTask(ComplaintRespondMonitorActivity activity, ComplaintResponse complaintResponse)
 			{
 				this.weakActivity = new WeakReference<ComplaintRespondMonitorActivity>(activity);
-				this.Response = response;
+				this.ComplaintResponse = complaintResponse;
 			}
 
 			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
 			{
-				//TODO:Move on from here! Make the request!
+				HotelHttpClient httpClient = null;
+				try
+				{
+					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+
+					Func<Task> RespondToComplaint = async () =>
+					{
+						string serverApiToken = await SecureStorage.GetAsync("ServerAPIToken");
+						httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverApiToken);
+
+						string partnerToken = await SecureStorage.GetAsync("PartnerToken");
+						httpClient.DefaultRequestHeaders.Add("PartnerToken", partnerToken);
+
+						string jsonContent = JsonConvert.SerializeObject(this.ComplaintResponse);
+						StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+
+						await httpClient.PostAsync(Urls.GetPostRespondToCompaintUrl(), content);
+					};
+
+					RespondToComplaint().Wait();
+				}
+				catch (Exception ex)
+				{
+					this.weakActivity.TryGetTarget(out ComplaintRespondMonitorActivity activity);
+					if (activity != null)
+					{
+						//No internet connection
+						if (ex.InnerException is Java.Net.UnknownHostException)
+						{
+							this.Message = activity.GetString(Resource.String.no_internet_error);
+						}
+						//Any other error
+						else
+						{
+							this.Message = activity.GetString(Resource.String.general_error);
+						}
+					}
+				}
+				finally
+				{
+					httpClient?.Dispose();
+				}
 				return null;
 			}
-		
+
 			protected override void OnPostExecute(Java.Lang.Object result)
 			{
 				this.weakActivity.TryGetTarget(out ComplaintRespondMonitorActivity activity);
-				activity?.HandleComplaintRespond(this.Message);
+				activity?.HandleComplaintRespond(this.Message, this.ComplaintResponse);
+			}
+		}
+
+		private class CopmlaintRespondDialogListener : Java.Lang.Object, IDialogInterfaceOnClickListener
+		{
+			private WeakReference<ComplaintRespondMonitorActivity> weakActivity;
+
+			public CopmlaintRespondDialogListener(ComplaintRespondMonitorActivity activity)
+			{
+				this.weakActivity = new WeakReference<ComplaintRespondMonitorActivity>(activity);
+			}
+
+			public void OnClick(IDialogInterface dialog, int which)
+			{
+				this.weakActivity.TryGetTarget(out ComplaintRespondMonitorActivity activity);
+				activity?.CopmlaintRespondDialogSelection();
 			}
 		}
 	}

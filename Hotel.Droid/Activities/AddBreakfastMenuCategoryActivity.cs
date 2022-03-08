@@ -209,7 +209,7 @@ namespace Hotel.Droid.Activities
 			});
 		}
 
-		public void HandleComplaintSubmitDialogSelection()
+		public void CategoriesSaveDialogSelection()
 		{
 			Finish();
 		}
@@ -312,7 +312,7 @@ namespace Hotel.Droid.Activities
 			public void OnClick(IDialogInterface dialog, int which)
 			{
 				this.weakActivity.TryGetTarget(out AddBreakfastMenuCategoryActivity activity);
-				activity?.HandleComplaintSubmitDialogSelection();
+				activity?.CategoriesSaveDialogSelection();
 			}
 		}
 	}
