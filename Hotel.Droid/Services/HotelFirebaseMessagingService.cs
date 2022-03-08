@@ -81,6 +81,7 @@ namespace Hotel.Droid.Services
 				//The app is open 
 				if (currentActivity != null)
 				{
+					//TODO: Rethink this!
 					if (currentActivity is AdministrationActivity ||
 					    currentActivity is BasicServiceRequestMonitorActivity || 
 					    currentActivity is TransferRequestsMonitorActivity || 
@@ -198,6 +199,10 @@ namespace Hotel.Droid.Services
 			{
 				contentTitle = "E-CheckIn documents submition";
 			}
+			else if (eventNotificationId == (int)Enums.NotificationType.ComplaintReply)
+			{
+				contentTitle = "About your Complaint";
+			}
 
 			return contentTitle;
 		}
@@ -230,6 +235,10 @@ namespace Hotel.Droid.Services
 				notificationActivityType = typeof(BasicNotificationActivity);
 			}
 			else if (eventNotificationId == (int)Enums.NotificationType.ECheckIn)
+			{
+				notificationActivityType = typeof(BasicNotificationActivity);
+			}
+			else if (eventNotificationId == (int)Enums.NotificationType.ComplaintReply)
 			{
 				notificationActivityType = typeof(BasicNotificationActivity);
 			}
