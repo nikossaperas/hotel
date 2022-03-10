@@ -88,7 +88,7 @@ namespace Hotel.Droid.Activities
 
 			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
 			if (titleBarTextView != null)
-				titleBarTextView.Text = "Set Breakfast Menu Categories";
+				titleBarTextView.Text = "Breakfast Menu Categories";
 
 			BindSubscriptions();
 			InitFlow();
@@ -105,7 +105,7 @@ namespace Hotel.Droid.Activities
 
 				BreakfastMenu menu = JsonConvert.DeserializeObject<BreakfastMenu>(breakfastMenu);
 
-				var adapter = new AddMenuCategoryAdapter(menu.GetCategories().Select(c => new MenuCategoryModel { Id = c.Id, Name = c.Title, Order = c.Order }).ToList(), new MenuCategoryStartDragListener(this));
+				var adapter = new AddMenuCategoryAdapter(menu.GetCategories().Select(c => new MenuCategoryModel { Id = c.Id, Name = c.Title, Order = c.Order }).ToList(), new MenuCategoryStartDragListener(this), new BreakfastMenuCategoryItemClickListener(this));
 				this.CategoriesRecycler.SetAdapter(adapter);
 				this.CategoriesRecycler.GetAdapter().NotifyDataSetChanged();
 
@@ -175,7 +175,7 @@ namespace Hotel.Droid.Activities
 						string jsonContent = JsonConvert.SerializeObject(breakfastMenuCategoryModel);
 						StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
 
-						HttpResponseMessage complaintPostRequestResultsResponse = await httpClient.PostAsync(Urls.GetPostBreakfastMenuCategoriesUrl(), content);
+						HttpResponseMessage postBreakfastMenuCategoriesRequestResponse = await httpClient.PostAsync(Urls.GetPostBreakfastMenuCategoriesUrl(), content);
 
 						MainThread.BeginInvokeOnMainThread(() =>
 						{
@@ -184,7 +184,7 @@ namespace Hotel.Droid.Activities
 
 							this.SaveCategoriesProrgessBar.Visibility = ViewStates.Gone;
 
-							if (complaintPostRequestResultsResponse.IsSuccessStatusCode)
+							if (postBreakfastMenuCategoriesRequestResponse.IsSuccessStatusCode)
 							{
 								//show succes alert
 								this.BreakfastMenuCategoriesSaveDialog = new CustomAlertDialog(this, "Breakfast menu has been updated", cancelAnimation: false);
@@ -300,6 +300,20 @@ namespace Hotel.Droid.Activities
 			base.OnDestroy();
 		}
 
+		public void HandleMenuCategoryTitleClicked(string categoryId)
+		{
+			List<MenuCategoryModel> menuCategoryModels = (this.CategoriesRecycler.GetAdapter() as AddMenuCategoryAdapter)?.GetModel();
+			MenuCategoryModel menuCategoryModel = menuCategoryModels.FirstOrDefault(c => c.Id == categoryId);
+			
+			if (menuCategoryModel == null)
+				return;
+
+			Intent addBreakfastMenuCategoryPhotoActivity = new Intent(this, typeof(AddBreakfastMenuCategoryPhotoActivity));
+
+			addBreakfastMenuCategoryPhotoActivity.PutExtra("menuCategoryModel", JsonConvert.SerializeObject(menuCategoryModel));
+			this.StartActivity(addBreakfastMenuCategoryPhotoActivity);
+		}
+
 		private class BreakfastMenuCategoriesSaveDialogListener : Java.Lang.Object, IDialogInterfaceOnClickListener
 		{
 			private WeakReference<AddBreakfastMenuCategoryActivity> weakActivity;
@@ -313,6 +327,26 @@ namespace Hotel.Droid.Activities
 			{
 				this.weakActivity.TryGetTarget(out AddBreakfastMenuCategoryActivity activity);
 				activity?.CategoriesSaveDialogSelection();
+			}
+		}
+
+		private class BreakfastMenuCategoryItemClickListener : Java.Lang.Object, View.IOnClickListener
+		{
+			private WeakReference<AddBreakfastMenuCategoryActivity> weakActivity;
+
+			public BreakfastMenuCategoryItemClickListener(AddBreakfastMenuCategoryActivity activity)
+			{
+				this.weakActivity = new WeakReference<AddBreakfastMenuCategoryActivity>(activity);
+			}
+
+			public void OnClick(View v)
+			{
+				this.weakActivity.TryGetTarget(out AddBreakfastMenuCategoryActivity activity);
+				if (activity != null)
+				{
+					string categoryId = v.Tag.ToString();
+					activity.HandleMenuCategoryTitleClicked(categoryId);
+				}
 			}
 		}
 	}

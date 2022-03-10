@@ -121,12 +121,12 @@ namespace Hotel.Droid.Activities
 
 		public void ComlaintItemClick(string complaintId)
 		{
-			Intent complaintRespondMonitorActivity = new Intent(this, typeof(ComplaintRespondMonitorActivity));
-
 			Complaint complaintModel = (this.ComplaintsRecycler.GetAdapter() as ComplaintsMonitorAdapter)?.GetModel()?.FirstOrDefault(c => c.Id == complaintId);
 
 			if (complaintModel == null)
 				return;
+
+			Intent complaintRespondMonitorActivity = new Intent(this, typeof(ComplaintRespondMonitorActivity));
 
 			complaintRespondMonitorActivity.PutExtra("complaintModel", JsonConvert.SerializeObject(complaintModel));
 			this.StartActivity(complaintRespondMonitorActivity);

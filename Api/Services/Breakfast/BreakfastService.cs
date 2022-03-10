@@ -155,6 +155,19 @@ namespace Api.Services.Breakfast
 			}
 		}
 
+		public async Task AddBreakfastCategoryPhoto(BreakfastMenuCategoryModel categoryModel)
+		{
+			try
+			{
+				string filename = Utils.GetImageFileNameFromTitle(categoryModel.Name);				
+				await SaveImageToDisk(filename, categoryModel.PhotoEncodedString);
+			}
+			catch(Exception ex)
+			{
+				this.Logger.LogError(ex,ex.Message);
+			}
+		}
+
 		public async Task UpdateBreakfastMenuCategories(IEnumerable<BreakfastMenuCategoryModel> updatedMenuCategories)
 		{
 			using IDisposable access = await this.ThreadSafetyGuard.Admit(new BreakfastMenuUpdate());

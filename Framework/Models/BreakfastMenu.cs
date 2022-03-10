@@ -95,6 +95,7 @@ namespace Framework.Models
 		public int Order { get; set; }
 		public string Version { get; set; }
 		public List<BreakfastMenuItemModel> CategoryItems { get; set; }
+		public string PhotoEncodedString { get; set; }
 	}
 
 	public class BreakfastMenuItemModel

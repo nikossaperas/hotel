@@ -72,6 +72,24 @@ namespace Api.Controllers
 		}
 
 		[HttpPost]
+		[Route("AddBreakfastCategoryPhoto")]
+		[Authorize(new[] { Enums.Role.Chef, Enums.Role.PartnersAdministrator })]
+		public async Task<IActionResult> AddBreakfastCategoryPhoto([FromBody] BreakfastMenuCategoryModel categoryModel)
+		{
+			try
+			{
+				await this.BreakfastMenuService.AddBreakfastCategoryPhoto(categoryModel);
+				return Ok();
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+
+
+
+		[HttpPost]
 		[Route("UpdateBreakfastMenuCategories")]
 		[Authorize(new[] { Enums.Role.Chef, Enums.Role.PartnersAdministrator })]
 		public async Task<IActionResult> UpdateMealMenuCategories([FromBody] IEnumerable<BreakfastMenuCategoryModel> updatedMenuCategories)
