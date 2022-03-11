@@ -164,6 +164,7 @@ namespace Hotel.Droid.Activities
 			if (this.AddBreakfastMenuCategoryPhotoClickRegulator.GetAndSet(nameof(AddBreakfastMenuCategoryPhotoActivity)))
 				return;
 
+			this.selectedFileResult = null;
 			await PickImage();
 		}
 

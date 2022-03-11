@@ -7,12 +7,9 @@ using System.Reactive.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Android.App;
-using Android.Content;
 using Android.Content.PM;
 using Android.Graphics;
-using Android.Media;
 using Android.OS;
-using Android.Provider;
 using Android.Views;
 using Android.Widget;
 using AndroidX.AppCompat.Widget;
@@ -48,9 +45,8 @@ namespace Hotel.Droid.Activities
 		private ImageButton selectFileButton;
 		private GetMealMenuTask getMenuTask;
 		private MealMenu mealMenu;
-		private static int REQUEST_IMAGE_CAPTURE = 1;
-		private string currentPhotoPath;
 		private FileResult selectedFileResult;
+		private ClickRegulator AddMealMenuItemClickRegulator;
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -120,18 +116,27 @@ namespace Hotel.Droid.Activities
 
 		private async void SelectFileButton_Click(object sender, EventArgs e)
 		{
-			this.currentPhotoPath = null;
+			if (this.AddMealMenuItemClickRegulator.GetAndSet(nameof(AddMealMenuItemActivity)))
+				return;
+
+			this.selectedFileResult = null;
 			await PickImage();
 		}
 
 		private async void TakePhotoButton_Click(object sender, EventArgs e)
 		{
+			if (this.AddMealMenuItemClickRegulator.GetAndSet(nameof(AddMealMenuItemActivity)))
+				return;
+
 			this.selectedFileResult = null;
 			await TakePhoto();
 		}
 
 		private void SubmitButton_Click(object sender, EventArgs e)
 		{
+			if (this.AddMealMenuItemClickRegulator.GetAndSet(nameof(AddMealMenuItemActivity)))
+				return;
+
 			SubmitNewMenuItem();
 		}
 
@@ -144,7 +149,10 @@ namespace Hotel.Droid.Activities
 			}
 
 			if (cameraStatus != PermissionStatus.Granted)
+			{
+				this.AddMealMenuItemClickRegulator.Reset(nameof(AddMealMenuItemActivity));
 				return;
+			}
 
 			PermissionStatus storageStatus = await Permissions.CheckStatusAsync<Permissions.StorageWrite>();
 
@@ -154,76 +162,47 @@ namespace Hotel.Droid.Activities
 			}
 
 			if (storageStatus != PermissionStatus.Granted)
+			{
+				this.AddMealMenuItemClickRegulator.Reset(nameof(AddMealMenuItemActivity));
 				return;
+			}
+				
+			this.selectedFileResult = await MediaPicker.CapturePhotoAsync();
 
-			Intent takePictureIntent = new Intent(MediaStore.ActionImageCapture);
-			if (takePictureIntent.ResolveActivity(this.PackageManager) != null)
+			try
 			{
-				Java.IO.File photoFile = null;
+				if (this.selectedFileResult != null)
+				{
+					Bitmap bitmap = null;
+					await Task.Run(async () =>
+					{
+						Stream stream = await this.selectedFileResult.OpenReadAsync();
+						byte[] byteArrayImage = null;
+						using (MemoryStream ms = new MemoryStream())
+						{
+							await stream.CopyToAsync(ms);
+							byteArrayImage = ms.ToArray();
+						}
+						bitmap = await BitmapFactory.DecodeByteArrayAsync(byteArrayImage, 0, byteArrayImage.Length);
+					});
 
-				try
-				{
-					photoFile = CreateImageFile();
-				}
-				catch (Exception ex)
-				{
-					Crashes.TrackError(ex);
-				}
-
-				if (photoFile != null)
-				{
-					Android.Net.Uri photoUri = FileProvider.GetUriForFile(this, "com.realtimemechanics.hotel.droid.fileprovider", photoFile);
-					takePictureIntent.PutExtra(MediaStore.ExtraOutput, photoUri);
-					StartActivityForResult(takePictureIntent, REQUEST_IMAGE_CAPTURE);
+					if (bitmap != null)
+					{
+						MainThread.BeginInvokeOnMainThread(() =>
+						{
+							this.photoImageView.SetImageBitmap(bitmap);
+						});
+					}
 				}
 			}
-		}
-
-		protected override void OnActivityResult(int requestCode, Result resultCode, Intent data)
-		{
-			if (requestCode == REQUEST_IMAGE_CAPTURE && resultCode == Result.Ok)
+			catch (Exception ex)
 			{
-				try
-				{
-					SetImage();
-				}
-				catch (Exception ex)
-				{
-					Crashes.TrackError(ex);
-				}
+				Crashes.TrackError(ex);
 			}
-			base.OnActivityResult(requestCode, resultCode, data);
-		}
-
-		private void SetImage()
-		{
-			//FFImage Loading is not working on the tablet..strange..
-			//ImageService.Instance.LoadFile(this.currentPhotoPath)
-			//	.DownSample(width: this.PhotoImageView.Width)
-			//	.FadeAnimation(true)
-			//	.Into(this.PhotoImageView);
-
-			Bitmap image = BitmapFactory.DecodeFile(this.currentPhotoPath);
-			this.photoImageView.SetImageBitmap(image);
-
-			BroadcastNewImageCreation();
-		}
-
-		private Java.IO.File CreateImageFile()
-		{
-			string timeStamp = DroidUtils.GetCurrentLocalDateTime().ToString("dd_MM_yyyy_HH_mm_ss");
-			string imageFileName = timeStamp + "_";
-
-			Java.IO.File storageDir = GetExternalFilesDir(Android.OS.Environment.DirectoryPictures);
-			Java.IO.File image = Java.IO.File.CreateTempFile(
-				imageFileName,  /* prefix */
-				".jpg",         /* suffix */
-				storageDir      /* directory */
-			);
-
-			this.currentPhotoPath = image.AbsolutePath;
-
-			return image;
+			finally
+			{
+				this.AddMealMenuItemClickRegulator.Reset(nameof(AddMealMenuItemActivity));
+			}
 		}
 
 		private async Task PickImage()
@@ -260,26 +239,9 @@ namespace Hotel.Droid.Activities
 			{
 				Crashes.TrackError(ex);
 			}
-		}
-
-		private void BroadcastNewImageCreation()
-		{
-			try
+			finally
 			{
-				//https://stackoverflow.com/questions/60203353/action-media-scanner-scan-filestring-is-deprecated
-				Java.IO.File file = new Java.IO.File(currentPhotoPath);
-				MediaScannerConnection.ScanFile(this,
-				new String[] { file.ToString() },
-				new String[] { file.Name }, null);
-
-				//Intent mediaScanIntent = new Intent(Intent.ActionMediaScannerScanFile);
-				//Uri contentUri = Android.Net.Uri.FromFile(file);
-				//mediaScanIntent.SetData(contentUri);
-				//this.SendBroadcast(mediaScanIntent);
-			}
-			catch (Exception ex)
-			{
-				Crashes.TrackError(ex);
+				this.AddMealMenuItemClickRegulator.Reset(nameof(AddMealMenuItemActivity));
 			}
 		}
 
@@ -371,7 +333,6 @@ namespace Hotel.Droid.Activities
 				Price = this.priceEditText.Text,
 				IsAvailable = this.isAvailableCheckbox.Checked,
 				CategoryId = this.mealMenu.ToMealMenuItemFlatModels().Where(menuItem => menuItem.IsCategory).OrderBy(category => category.CategoryOrder).ElementAt(this.categoriesSpinner.SelectedItemPosition - 1).Id,
-				PhotoPath = this.currentPhotoPath
 			};
 
 			this.submitProgressBar.Visibility = ViewStates.Visible;
@@ -387,6 +348,8 @@ namespace Hotel.Droid.Activities
 
 		private void BindSubscriptions()
 		{
+			this.AddMealMenuItemClickRegulator = new ClickRegulator();
+
 			this.submitButton.Click -= SubmitButton_Click;
 			this.submitButton.Click += SubmitButton_Click;
 
@@ -399,6 +362,9 @@ namespace Hotel.Droid.Activities
 
 		private void DisposeSubscriptions()
 		{
+			this.AddMealMenuItemClickRegulator?.Dispose();
+			this.AddMealMenuItemClickRegulator = null;
+
 			this.submitButton.Click -= SubmitButton_Click;
 			this.takePhotoButton.Click -= TakePhotoButton_Click;
 			this.selectFileButton.Click -= SelectFileButton_Click;
@@ -446,52 +412,23 @@ namespace Hotel.Droid.Activities
 				HotelHttpClient httpClient = null;
 				try
 				{
-					if (!string.IsNullOrWhiteSpace(this._mealMenuItemModel.PhotoPath))
+					byte[] bytes = null;
+					Func<Task> loadImage = async () =>
 					{
-						//Process the image
-						BitmapFactory.Options bmOptions = new BitmapFactory.Options();
-						bmOptions.InJustDecodeBounds = true;
+						Stream stream = await this._selectedFileResult.OpenReadAsync();
 
-						BitmapFactory.DecodeFile(this._mealMenuItemModel.PhotoPath, bmOptions);
-
-						int photoW = bmOptions.OutWidth;
-						int photoH = bmOptions.OutHeight;
-
-						BitmapFactory.Options savebmOptions = new BitmapFactory.Options();
-						savebmOptions.InSampleSize = CalculateInSampleSize(photoW, photoH, 2400, 1600);
-						savebmOptions.InJustDecodeBounds = false;
-
-						Bitmap saveBitmap = BitmapFactory.DecodeFile(this._mealMenuItemModel.PhotoPath, savebmOptions);
-						Bitmap rotatedSavebitmap = RotateImageIfRequired(saveBitmap, this._mealMenuItemModel.PhotoPath);
-						Bitmap photoBitmap = rotatedSavebitmap ?? saveBitmap;
-
-						using (MemoryStream stream = new MemoryStream())
+						using (MemoryStream ms = new MemoryStream())
 						{
-							photoBitmap.Compress(Bitmap.CompressFormat.Jpeg, 100, stream);
-							byte[] bytes = stream.ToArray();
-							this._mealMenuItemModel.PhotoEncodedString = Convert.ToBase64String(bytes);
+							await stream.CopyToAsync(ms);
+							bytes = ms.ToArray();
 						}
-					}
-					else if (this._selectedFileResult != null)
+					};
+
+					loadImage().Wait();
+
+					if (bytes != null)
 					{
-						byte[] bytes = null;
-						Func<Task> loadImage = async () =>
-						{
-							Stream stream = await this._selectedFileResult.OpenReadAsync();
-
-							using (MemoryStream ms = new MemoryStream())
-							{
-								await stream.CopyToAsync(ms);
-								bytes = ms.ToArray();
-							}
-						};
-
-						loadImage().Wait();
-
-						if (bytes != null)
-						{
-							this._mealMenuItemModel.PhotoEncodedString = Convert.ToBase64String(bytes);
-						}
+						this._mealMenuItemModel.PhotoEncodedString = Convert.ToBase64String(bytes);
 					}
 
 					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
@@ -552,76 +489,6 @@ namespace Hotel.Droid.Activities
 			{
 				this._weakActivity.TryGetTarget(out AddMealMenuItemActivity activity);
 				activity?.HandlePostMealItemMenuModel(this.success, this.message);
-			}
-
-			private Bitmap RotateImageIfRequired(Bitmap bitmap, string photoPath)
-			{
-				try
-				{
-					ExifInterface ei = new ExifInterface(photoPath);
-					int orientation = ei.GetAttributeInt(ExifInterface.TagOrientation, 0);
-
-					Bitmap rotatedBitmap;
-					switch (orientation)
-					{
-
-						case (int)Android.Media.Orientation.Rotate90:
-							rotatedBitmap = RotateImage(bitmap, 90);
-							break;
-
-						case (int)Android.Media.Orientation.Rotate180:
-							rotatedBitmap = RotateImage(bitmap, 180);
-							break;
-
-						case (int)Android.Media.Orientation.Rotate270:
-							rotatedBitmap = RotateImage(bitmap, 270);
-							break;
-						default:
-							rotatedBitmap = RotateImage(bitmap, 0);
-							break;
-					}
-					return rotatedBitmap;
-				}
-				catch (Exception ex)
-				{
-					Crashes.TrackError(ex);
-					return bitmap;
-				}
-			}
-
-			private Bitmap RotateImage(Bitmap source, float angle)
-			{
-				try
-				{
-					Matrix matrix = new Matrix();
-					matrix.PostRotate(angle);
-					return Bitmap.CreateBitmap(source, 0, 0, source.Width, source.Height, matrix, true);
-				}
-				catch (Exception)
-				{
-					return null;
-				}
-			}
-
-			private int CalculateInSampleSize(int rawImageWidth, int rawImageHeight, int reqWidth, int reqHeight)
-			{
-				// Raw height and width of image
-				int height = rawImageHeight;
-				int width = rawImageWidth;
-				int inSampleSize = 1;
-
-				if (height > reqHeight || width > reqWidth)
-				{
-					// Calculate ratios of height and width to requested height and width
-					float heightRatio = (float)height / (float)reqHeight;
-					float widthRatio = (float)width / (float)reqWidth;
-
-					// Choose the largest ratio as inSampleSize value, this will guarantee
-					// a final image with both dimensions smaller than or equal to the
-					// requested height and width.
-					inSampleSize = (int)Math.Ceiling(Math.Max(widthRatio, heightRatio));
-				}
-				return inSampleSize;
 			}
 		}
 

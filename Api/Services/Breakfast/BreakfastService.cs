@@ -209,6 +209,7 @@ namespace Api.Services.Breakfast
 					{
 						newMealMenuCategory.Id = this.KeyGenerator.GetUniqueId();
 						newMealMenuCategory.CategoryItems = new List<BreakfastMenuItemModel>();
+						newMealMenuCategory.Version = "0";						
 						existingMenu.MenuCategories.Add(newMealMenuCategory);
 					}
 
