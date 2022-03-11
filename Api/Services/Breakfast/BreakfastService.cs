@@ -179,6 +179,8 @@ namespace Api.Services.Breakfast
 
 					BreakfastMenu existingMenu = this.BreakfastMenuCache.Get();
 
+					int existingVersion = int.Parse(existingMenu.Version);
+
 					IEnumerable<BreakfastMenuCategoryModel> newMenuCategories = updatedMenuCategories.Where(category => string.IsNullOrEmpty(category.Id));
 
 					IEnumerable<BreakfastMenuCategoryModel> removedCategories = existingMenu.MenuCategories.Where(existingCategory => !updatedMenuCategories.Any(updatedCategory => updatedCategory.Name == existingCategory.Name));
@@ -187,7 +189,6 @@ namespace Api.Services.Breakfast
 					bool newNameAlreadyExists = existingMenu.MenuCategories.Select(c => c.Name)
 																.Any(existingCateogryName => newMenuCategories.Select(newMenuCategory => newMenuCategory.Name)
 																.Any(newMenuCategoryName => newMenuCategoryName == existingCateogryName));
-
 					if (newNameAlreadyExists)
 						throw new InvalidOperationException();
 
@@ -212,12 +213,16 @@ namespace Api.Services.Breakfast
 					}
 
 					existingMenu.MenuCategories.OrderBy(c => c.Order);
+					existingMenu.Version = (++existingVersion).ToString();
 
-					BreakfastMenu newMenu = existingMenu;
+					await UpdateBreakfastMenuToDatabase(existingMenu);
 
-					await UpdateBreakfastMenuToDatabase(newMenu);
+					this.BreakfastMenuCache.Set(existingMenu);
 
-					this.BreakfastMenuCache.Set(newMenu);
+					_ = Task.Run(async () =>
+					{
+						await UpdateMenuVersionToFirebase(existingMenu);
+					});
 				}
 				catch (Exception ex)
 				{
