@@ -251,7 +251,7 @@ namespace Framework.Helpers
 		public static string GetImageFileNameFromTitle(string title)
 		{
 			//Remove all spaces then all invalid chars
-			 var filename = title.Replace(" ","");			
+			 var filename = title.Replace(" ","").Trim();			
 			 return string.Concat(filename.Split(Path.GetInvalidFileNameChars()));
 		}
 	}

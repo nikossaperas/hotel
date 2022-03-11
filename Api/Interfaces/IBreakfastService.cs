@@ -7,9 +7,10 @@ namespace Api.Interfaces
 	public interface IBreakfastService
 	{
 		Task Start();
-		Task Update(Framework.Models.BreakfastMenu model);
-		Framework.Models.BreakfastMenu GetBreakfastMenu();
-		Task AddBreakfastMenuItem(Framework.Models.BreakfastMenuItemModel mealMenuItem);
+		Task Update(BreakfastMenu model);
+		BreakfastMenu GetBreakfastMenu();
+		Task AddBreakfastMenuItem(BreakfastMenuItemModel mealMenuItem);
+		Task AddBreakfastCategoryPhoto(BreakfastMenuCategoryModel categoryModel);
 		Task<SubmitBreakfastRequestResult> SubmitBreakfastRequest(BreakfastRequest breakfastRequest);
 		Task UpdateBreakfastMenuCategories(IEnumerable<BreakfastMenuCategoryModel> updatedMenuCategories);
 	}
