@@ -105,14 +105,14 @@ namespace Hotel.Droid.Activities
 
 				BreakfastMenu menu = JsonConvert.DeserializeObject<BreakfastMenu>(breakfastMenu);
 
-				var adapter = new AddMenuCategoryAdapter(menu.GetCategories().Select(c => new MenuCategoryModel { Id = c.Id, Name = c.Title, Order = c.Order }).ToList(), new MenuCategoryStartDragListener(this), new BreakfastMenuCategoryItemClickListener(this));
+				var adapter = new AddMenuCategoryAdapter(menu.GetCategories().Select(c => new MenuCategoryModel { Id = c.Id, Name = c.Title, Order = c.Order }).ToList(), new MenuCategoryStartDragListener(this), new BreakfastMenuCategoryItemClickListener(this)); 
 				this.CategoriesRecycler.SetAdapter(adapter);
-				this.CategoriesRecycler.GetAdapter().NotifyDataSetChanged();
-
-				this.TouchHelperCallBack = new ItemTouchHelperCallBack(adapter);
-				this.CategoryItemsTouchHelper = new ItemTouchHelper(this.TouchHelperCallBack);
-				this.CategoryItemsTouchHelper.AttachToRecyclerView(this.CategoriesRecycler);
+				this.CategoriesRecycler.GetAdapter().NotifyDataSetChanged();				
 			}
+
+			this.TouchHelperCallBack = new ItemTouchHelperCallBack(this.CategoriesRecycler.GetAdapter() as IItemTouchHelperAdapter);
+			this.CategoryItemsTouchHelper = new ItemTouchHelper(this.TouchHelperCallBack);
+			this.CategoryItemsTouchHelper.AttachToRecyclerView(this.CategoriesRecycler);
 		}
 
 		public void StartDrag(RecyclerView.ViewHolder viewHolder)

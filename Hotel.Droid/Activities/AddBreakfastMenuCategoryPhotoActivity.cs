@@ -95,7 +95,7 @@ namespace Hotel.Droid.Activities
 
 			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
 			if (titleBarTextView != null)
-				titleBarTextView.Text = "Breakfast Menu Category Photo";
+				titleBarTextView.Text = "Breakfast Category Photo";
 
 			BindSubscriptions();
 			InitFlow();
