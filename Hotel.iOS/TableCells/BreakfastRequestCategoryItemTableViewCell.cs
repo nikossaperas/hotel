@@ -1,8 +1,14 @@
 using System;
+using System.Threading.Tasks;
 using CoreGraphics;
+using FFImageLoading;
+using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
+using Hotel.iOS.Helpers;
+using Microsoft.AppCenter.Crashes;
 using UIKit;
+using Xamarin.Essentials;
 using static Hotel.iOS.Helpers.NativeDisposer;
 
 namespace Hotel.iOS
@@ -23,7 +29,58 @@ namespace Hotel.iOS
 
             this.BreakfastRequestCategoryItemCardLabel.Text = $" {this.BreakfastMenuCategoryItem.Title}  ";
 
-            BreakfastRequestCategoryItemCardImageView.Image = UIImage.FromBundle(Utils.GetImageFileNameFromTitle(this.BreakfastMenuCategoryItem.Title));
+            string categoryFileName = Utils.GetImageFileNameFromTitle(this.BreakfastMenuCategoryItem.Title);
+
+			if(categoryFileName == BreakfastMenuCategory.Beverages.ToString() ||
+				    categoryFileName == BreakfastMenuCategory.ColdCuts.ToString() ||
+					categoryFileName == BreakfastMenuCategory.Dairy.ToString() ||
+					categoryFileName == BreakfastMenuCategory.Eggs.ToString() ||
+					categoryFileName == BreakfastMenuCategory.Fruits.ToString() ||
+					categoryFileName == BreakfastMenuCategory.Pastries.ToString() ||
+                    categoryFileName == BreakfastMenuCategory.Savory.ToString() ||
+                    categoryFileName == BreakfastMenuCategory.Cereals.ToString() ||
+                    categoryFileName == BreakfastMenuCategory.Spreads.ToString() ||
+                    categoryFileName == BreakfastMenuCategory.Sweets.ToString())
+            {
+                this.BreakfastRequestCategoryItemCardImageView.Image = UIImage.FromBundle(categoryFileName);
+            }
+            else
+            {
+                SetImageView(categoryFileName, categoryItem.Id);
+            }
+		}
+
+        private void SetImageView(string categoryFilename,string id)
+        {
+            int heightPixelsSize = UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastCategoryImageHeight()); 
+
+            Task.Run(async () =>
+            {
+                try
+                {
+                    FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
+                     .LoadUrl(Urls.GetBreakfastImageUrl(categoryFilename, 0, heightPixelsSize))
+                     .DownSample(0, heightPixelsSize)
+                     .Retry(Constants.ImageRetryAttempts);
+
+                    UIImage uiImageOne = await getImageTask.AsUIImageAsync();
+
+                    if (this.BreakfastMenuCategoryItem.Id != id)
+                        return;                                       
+
+                    MainThread.BeginInvokeOnMainThread(() =>
+                    {
+                        if (this.BreakfastRequestCategoryItemCardImageView == null)
+                            return;
+
+                        this.BreakfastRequestCategoryItemCardImageView.Image = uiImageOne;                        
+                    });
+                }
+                catch (Exception ex)
+                {
+                    Crashes.TrackError(ex);
+                }
+            });             
         }
 
         public void MakeCardView()
