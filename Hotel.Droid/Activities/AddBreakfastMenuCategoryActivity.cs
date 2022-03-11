@@ -42,8 +42,7 @@ namespace Hotel.Droid.Activities
 		private ItemTouchHelperCallBack TouchHelperCallBack;
 		private ItemTouchHelper CategoryItemsTouchHelper;
 		private ClickRegulator BreakfastMenuCategoriesClickRegulator;
-		private CustomAlertDialog BreakfastMenuCategoriesSaveDialog;
-		private Snackbar MessageSnackBar { get; set; }
+		private CustomAlertDialog BreakfastMenuCategoriesSaveDialog; 
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -196,8 +195,7 @@ namespace Hotel.Droid.Activities
 							}
 							else
 							{
-								this.MessageSnackBar = UIHelper.GetSnackBar(this.ParentView, this.GetString(Resource.String.general_error), Snackbar.LengthShort);
-								this.MessageSnackBar.Show();
+								UIHelper.ShowSnackBar(this, this.GetString(Resource.String.general_error), Snackbar.LengthShort);
 							}
 						});
 					}
@@ -273,10 +271,7 @@ namespace Hotel.Droid.Activities
 			this.TouchHelperCallBack?.DisposeSubscriptions();
 			this.CategoryItemsTouchHelper?.AttachToRecyclerView(null);
 			this.CategoryItemsTouchHelper = null;
-
-			this.MessageSnackBar?.Dismiss();
-			this.MessageSnackBar = null;
-
+  
 			this.BreakfastMenuCategoriesSaveDialog?.Dismiss();
 			this.BreakfastMenuCategoriesSaveDialog = null;
 		}
@@ -302,6 +297,12 @@ namespace Hotel.Droid.Activities
 
 		public void HandleMenuCategoryTitleClicked(string categoryId)
 		{
+			if (string.IsNullOrEmpty(categoryId))
+			{
+				UIHelper.ShowSnackBar(this, "Please save your changes first", Snackbar.LengthShort);
+				return;
+			}
+
 			List<MenuCategoryModel> menuCategoryModels = (this.CategoriesRecycler.GetAdapter() as AddMenuCategoryAdapter)?.GetModel();
 			MenuCategoryModel menuCategoryModel = menuCategoryModels.FirstOrDefault(c => c.Id == categoryId);
 			
@@ -344,7 +345,7 @@ namespace Hotel.Droid.Activities
 				this.weakActivity.TryGetTarget(out AddBreakfastMenuCategoryActivity activity);
 				if (activity != null)
 				{
-					string categoryId = v.Tag.ToString();
+					string categoryId = v.Tag?.ToString();
 					activity.HandleMenuCategoryTitleClicked(categoryId);
 				}
 			}
