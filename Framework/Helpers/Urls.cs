@@ -1,96 +1,84 @@
 ﻿using Framework.Common;
+using IdGen;
+using System;
 
 namespace Framework.Helpers
 {
 	public static class Urls
-	{
-		//TODO:Add query string
+	{		 
 		public static string GetHotelConfiguration()
 		{
-			return $"https://{Constants.ApplicationDomain}/HotelConfiguration/GetConfiguration";
+			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/HotelConfiguration/GetConfiguration");
 		}
-
-		//TODO:Add query string
+				 
 		public static string GetBasicServiceStatusUpdateUrl(string serviceType, string updateItemKey, string newStatus, string partnerInstallationId = null)
 		{
-			return $"https://{Constants.ApplicationDomain}/UpdateStatus/BasicService/{serviceType}/{updateItemKey}/{newStatus}/{partnerInstallationId ?? "NaN"}";
+			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/UpdateStatus/BasicService/{serviceType}/{updateItemKey}/{newStatus}/{partnerInstallationId ?? "NaN"}");
 		}
-
-		//TODO:Add query string
+				 
 		public static string GetTransferRequestStatusUpdateUrl(string updateItemKey, string newStatus, string partnerInstallationId = null)
 		{
-			return $"https://{Constants.ApplicationDomain}/UpdateStatus/TransferRequest/{updateItemKey}/{newStatus}/{partnerInstallationId ?? "NaN"}";
-		}	
-
-		//TODO:Add query string
+			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/UpdateStatus/TransferRequest/{updateItemKey}/{newStatus}/{partnerInstallationId ?? "NaN"}");
+		}
+				 
 		public static string GetMealRequestStatusUpdateUrl(string updateItemKey, string newStatus, string partnerInstallationId = null)
 		{
-			return $"https://{Constants.ApplicationDomain}/UpdateStatus/MealRequest/{updateItemKey}/{newStatus}/{partnerInstallationId ?? "NaN"}";
+			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/UpdateStatus/MealRequest/{updateItemKey}/{newStatus}/{partnerInstallationId ?? "NaN"}");
 		}
-
-		//TODO:Add query string
+				 
 		public static string GetWineRequestStatusUpdateUrl(string updateItemKey, string newStatus, string partnerInstallationId = null)
 		{
-			return $"https://{Constants.ApplicationDomain}/UpdateStatus/WineRequest/{updateItemKey}/{newStatus}/{partnerInstallationId ?? "NaN"}";
+			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/UpdateStatus/WineRequest/{updateItemKey}/{newStatus}/{partnerInstallationId ?? "NaN"}");
 		}
-
-		//TODO:Add query string
+		 
 		public static string GetBreakfastRequestStatusUpdateUrl(string updateItemKey, string newStatus, string partnerInstallationId = null)
 		{
-			return $"https://{Constants.ApplicationDomain}/UpdateStatus/BreakfastRequest/{updateItemKey}/{newStatus}/{partnerInstallationId ?? "NaN"}";
+			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/UpdateStatus/BreakfastRequest/{updateItemKey}/{newStatus}/{partnerInstallationId ?? "NaN"}");
 		}
-
-		//TODO:Add query string
+		 
 		public static string GetChargeTheRoomUrl(string serviceType, string requestKey)
 		{
-			return $"https://{Constants.ApplicationDomain}/ChargeTheRoom/{requestKey}/{serviceType}";
+			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/ChargeTheRoom/{requestKey}/{serviceType}");
 		}
-
-		//TODO:Add query string
+				
 		public static string GetInfosUrl(string infoOptionType)
 		{
-			return $"https://{Constants.ApplicationDomain}/InfoItems/{infoOptionType}?type=json";
+			return $"https://{Constants.ApplicationDomain}/InfoItems/{infoOptionType}?type=json"+$"&uniqueId={UrlsKeyGenrator.GetUniqueId()}";
 		}
-
-		//TODO:Add query string
+				 
 		public static string GetSendMealRequestNotificationToPartnerUrl(string key)
 		{
-			return $"https://{Constants.ApplicationDomain}/Notifications/SendMealRequestNotificationToPartners/{key}";
+			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/Notifications/SendMealRequestNotificationToPartners/{key}");
 		}
-
-		//TODO:Add query string
+				 
 		public static string GetSendWineRequestNotificationToPartnerUrl(string key)
 		{
-			return $"https://{Constants.ApplicationDomain}/Notifications/SendWineRequestNotificationToPartners/{key}";
+			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/Notifications/SendWineRequestNotificationToPartners/{key}");
 		}
-
-		//TODO:Add query string
+				 
 		public static string GetSubmitPaymentUrl(string requestKey, string requestType, string installationId, string paymentId)
 		{
-			return $"https://{Constants.ApplicationDomain}/Checkouts/SubmitPayment/{requestKey}/{requestType}/{installationId}/{paymentId}";
+			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/Checkouts/SubmitPayment/{requestKey}/{requestType}/{installationId}/{paymentId}");
 		}
 
 		public static string GetThankYouUrl()
 		{
 			return $"https://{Constants.ApplicationDomain}/Message/Thank%20you";
 		}
-
-		//TODO:Add query string
+				 
 		public static string GetEventsUrl()
 		{
-			return $"https://{Constants.ApplicationDomain}/Events/All";
+			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/Events/All");
 		}
-
-		//TODO:Add query string
+				 
 		public static string GetSendTransferRequestNotificationToPartnerUrl(string key)
 		{
-			return $"https://{Constants.ApplicationDomain}/Notifications/SendTransferRequestNotificationToPartners/{key}";
+			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/Notifications/SendTransferRequestNotificationToPartners/{key}");
 		}
-
-		//TODO:Add query string
+				 
 		public static string GetSendBasicServiceRequestNotificationToPartnerUrl(string serviceType, string key)
 		{
-			return $"https://{Constants.ApplicationDomain}/Notifications/SendBasicServiceRequestToPartners/{serviceType}/{key}";
+			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/Notifications/SendBasicServiceRequestToPartners/{serviceType}/{key}");
 		}
 
 		public static string GetMapsRoutePointsUrl(string lat1, string lon1, string lat2, string lon2)
@@ -102,7 +90,7 @@ namespace Framework.Helpers
 		{
 			return $"https://{Constants.ApplicationDomain}/HouseImages/{imageName}/{quality}/{width}/{height}";
 		}
-		
+
 		public static string GetThingsToDoImageUrl(string imageName)
 		{
 			return $"https://{Constants.ApplicationDomain}/ThingsToDoItemsImages/{imageName}";
@@ -112,29 +100,25 @@ namespace Framework.Helpers
 		{
 			return $"https://{Constants.ApplicationDomain}/Images/General/PlatformSelector_Small.jpg";
 		}
-
-		//TODO:Add query string
+				 
 		public static string GetMealMenuUrl()
 		{
-			return $"https://{Constants.ApplicationDomain}/GetMealMenu";
+			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/GetMealMenu");
 		}
-
-		//TODO:Add query string
+				 
 		public static string GetBreakfastMenuUrl()
 		{
-			return $"https://{Constants.ApplicationDomain}/GetBreakfastMenu";
+			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/GetBreakfastMenu");
 		}
-
-		//TODO:Add query string
+				 
 		public static string GetHotelShopProductsUrl()
 		{
-			return $"https://{Constants.ApplicationDomain}/GetHotelShopProducts";
+			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/GetHotelShopProducts");
 		}
-
-		//TODO:Add query string
+				 
 		public static string GetBarProductsUrl()
 		{
-			return $"https://{Constants.ApplicationDomain}/GetBarProducts";
+			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/GetBarProducts");
 		}
 
 		public static string GetPostMealMenuUrl()
@@ -186,17 +170,15 @@ namespace Framework.Helpers
 		{
 			return $"https://{Constants.ApplicationDomain}/InfoItemsImages/{imageName}";
 		}
-
-		//TODO:Add query string
+			 
 		public static string GetVerifyPartnerUrl(string partnerCode, string installationId)
 		{
-			return $"https://{Constants.ApplicationDomain}/VerifyPartner/{partnerCode}/{installationId}";
+			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/VerifyPartner/{partnerCode}/{installationId}");
 		}
-
-		//TODO:Add query string
+		 
 		public static string GetVerifyReservationUrl(string reservationId, string installationId)
 		{
-			return $"https://{Constants.ApplicationDomain}/Reservations/VerifyReservation/{reservationId}/{installationId}";
+			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/Reservations/VerifyReservation/{reservationId}/{installationId}");
 		}
 
 		public static string GetEventsImageUrl(string imageName)
@@ -223,11 +205,10 @@ namespace Framework.Helpers
 		{
 			return $"https://{Constants.ApplicationDomain}/MealImages/{imageName}/{width}/{height}";
 		}
-
-		//TODO:Add query string
+				 
 		public static string GetEventUrl(string notificationId)
 		{
-			return $"http://{Constants.ApplicationDomain}/Events/{notificationId}";
+			return AppendUniqueIdInQueryString($"http://{Constants.ApplicationDomain}/Events/{notificationId}");
 		}
 
 		public static string GetAzureNotificationHubUrl()
@@ -243,57 +224,95 @@ namespace Framework.Helpers
 		public static string GetPostSunbedRequestsUrl()
 		{
 			return $"https://{Constants.ApplicationDomain}/SubmitSunbedRequests";
-		}	
+		}
 
 		public static string GetPostECheckInDataUrl()
 		{
-			return $"https://{Constants.ApplicationDomain}/StoreECheckInData";			 
+			return $"https://{Constants.ApplicationDomain}/StoreECheckInData";
 		}
-
-		//TODO:Add query string
+				 
 		public static string GetHasCustomerECheckedInUrl(string reservationCode)
 		{
-			return $"https://{Constants.ApplicationDomain}/HasCustomerECheckedIn/{reservationCode}";
+			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/HasCustomerECheckedIn/{reservationCode}");
 		}
 
 		public static string GetPostComplaintUrl()
 		{
 			return $"https://{Constants.ApplicationDomain}/NewComplaint";
 		}
-		
-		//TODO:Add query string
+				 
 		public static string GetAllComplaintsUrl()
 		{
-			return $"https://{Constants.ApplicationDomain}/Complaints/All";
+			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/Complaints/All");
 		}
 
-	    public static string GetPostRespondToCompaintUrl()
-		{	 
+		public static string GetPostRespondToCompaintUrl()
+		{
 			return $"https://{Constants.ApplicationDomain}/RespondToComplaint";
 		}
-
-		//TODO:Add query string
+				 
 		public static string GetCurrentReservationsForRoomNumberUrl(string roomNumber)
 		{
-			return $"https://{Constants.ApplicationDomain}/Reservations/GetCurrentReservationsForRoomNumber/{roomNumber}";
+			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/Reservations/GetCurrentReservationsForRoomNumber/{roomNumber}");
 		}
-
-		//TODO:Add query string
+			 
 		public static string GetAllReservationsForRoomNumberUrl(string roomNumber)
 		{
-			return $"https://{Constants.ApplicationDomain}/Reservations/GetAllReservationsForRoomNumber/{roomNumber}";
+			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/Reservations/GetAllReservationsForRoomNumber/{roomNumber}");
 		}
-
-		//TODO:Add query string
+			 
 		public static string GetEcheckInDocumentsUrl(string reservationCode)
 		{
-			return $"https://{Constants.ApplicationDomain}/GetECheckInData/{reservationCode}";			
+			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/GetECheckInData/{reservationCode}");
+		}
+				 
+		public static string GetDeleteECheckInData(string reservationCode)
+		{
+			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/DeleteECheckInData/{reservationCode}");
 		}
 
-		//TODO:Add query string
-		public static string GetDeleteECheckInData(string reservationCode)
-		{			 
-			return $"https://{Constants.ApplicationDomain}/DeleteECheckInData/{reservationCode}";
+		private static string AppendUniqueIdInQueryString(string url)
+		{
+			var randomId = UrlsKeyGenrator.GetUniqueId();
+			return url + $"?uniqueId={randomId}";
+		}
+	}
+
+	public static class UrlsKeyGenrator
+	{
+		private static IdGenerator Generator { get; set; }
+
+		public static string GetUniqueId()
+		{
+			Init();
+			return Generator.CreateId().ToString();
+		}
+
+		private static void Init()
+		{
+			if (Generator != null)
+				return;
+
+			int generatorid = 0;
+			try
+			{
+				string executingAssemblyLocation = System.Reflection.Assembly.GetExecutingAssembly()?.Location;
+				if (executingAssemblyLocation == null)
+					generatorid = 0;
+				else if (executingAssemblyLocation.IndexOf("Hotel.Droid", 0, StringComparison.InvariantCultureIgnoreCase) != -1)
+				{
+					generatorid = 1;
+				}
+				else if (executingAssemblyLocation.IndexOf("Hotel.iOS", 0, StringComparison.InvariantCultureIgnoreCase) != -1)
+				{
+					generatorid = 2;
+				}
+			}
+			catch (Exception)
+			{
+
+			}
+			Generator = new IdGenerator(generatorid);
 		}
 	}
 }
