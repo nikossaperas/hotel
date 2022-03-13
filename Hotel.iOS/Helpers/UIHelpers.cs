@@ -9,26 +9,26 @@ using UIKit;
 namespace Hotel.iOS.Helpers
 {
     public static class UIHelpers
-    {       
+    {
         public static string GetHouseImageUrl(string imageName)
         {
             var widthInPixels = (int)Math.Floor(UIScreen.MainScreen.NativeBounds.Size.Width);
             var heightInPixels = (int)Math.Floor((float)(2.0 / 3.0) * widthInPixels);
 
-            return Framework.Helpers.Urls.GetHouseImageUrl(imageName, 100, widthInPixels, heightInPixels);            
+            return Framework.Helpers.Urls.GetHouseImageUrl(imageName, 100, widthInPixels, heightInPixels);
         }
 
         public static string GetMealImageUrl(string imageName)
         {
             var widthInPixels = (int)Math.Ceiling(UIScreen.MainScreen.NativeBounds.Size.Width);
             var heightInPixels = (int)Math.Ceiling((float)(2.0 / 3.0) * widthInPixels);
-            
-            return Framework.Helpers.Urls.GetMealImageUrl(imageName, widthInPixels, heightInPixels);            
+
+            return Framework.Helpers.Urls.GetMealImageUrl(imageName, widthInPixels, heightInPixels);
         }
 
         public static int GetPointsFromPixels(int pixels)
         {
-            return (int)Math.Ceiling(pixels/UIScreen.MainScreen.Scale);
+            return (int)Math.Ceiling(pixels / UIScreen.MainScreen.Scale);
         }
 
         public static int GetPixelsFromPoints(int points)
@@ -46,8 +46,8 @@ namespace Hotel.iOS.Helpers
             if (imageName == "HorseLand")
                 finalImageName = "HorseRiding";
 
-            return Framework.Helpers.Urls.GetThingsToDoImageUrl(finalImageName);            
-        }       
+            return Framework.Helpers.Urls.GetThingsToDoImageUrl(finalImageName);
+        }
 
         public static float GetStandardImageWidth()
         {
@@ -69,6 +69,11 @@ namespace Hotel.iOS.Helpers
         public static int GetBreakfastImageHeight()
         {
             return 88;
+        }
+
+        public static int GetBreakfastCategoryImageHeight()
+        {
+            return 165;
         }
 
         public static int GetHotelShopProductImageHeight()
