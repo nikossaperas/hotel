@@ -188,7 +188,7 @@ namespace Api.Services.Images
 					allUrls.AddRange(GetUrls("Bar", (fileName) => { return Urls.GetBarProductImageUrl(fileName, width, height); }));
 					allUrls.AddRange(GetUrls("HotelShop", (fileName) => { return Urls.GetHotelShopProductImageUrl(fileName, width, height); }));
 					allUrls.AddRange(GetUrls("Breakfast", (fileName) => { return Urls.GetBreakfastImageUrl(fileName, width, height); }));
-					allUrls.AddRange(GetUrls("Hotel", (fileName) => { return Urls.GetHouseImageUrl(fileName, 100, width, height); }));
+					//allUrls.AddRange(GetUrls("Hotel", (fileName) => { return Urls.GetHouseImageUrl(fileName, 100, width, height); }));
 				}
 			}
 
@@ -197,18 +197,26 @@ namespace Api.Services.Images
 				HttpClient httpClient = new HttpClient();
 				try
 				{
-					int totalSeconds = (60*60)*48; //48hours
-					int delayPerRequest = totalSeconds/allUrls.Count;
-					foreach (string url in allUrls)
-					{
+					//int totalSeconds = (int)Math.Ceiling((double)(60*60)*(1.8)); //1.5hours
+					//int delayPerRequest = (int)Math.Ceiling((double)totalSeconds/allUrls.Count);
+					//foreach (string url in allUrls)
+					//{
+						//check the cf-cache-status value on the header of the response
+						//https://getfishtank.ca/blog/cloudflare-cdn-cf-cache-status-headers-explained
 						//This will set the Cache status to MISS
-						await httpClient.GetAsync(url);
+						//await httpClient.GetAsync(url);
 						//This will set the Cache status to HIT
-						await httpClient.GetAsync(url);
-						await Task.Delay(TimeSpan.FromSeconds(delayPerRequest));
-					}
+						//HttpResponseMessage response = await httpClient.GetAsync(url);
+						//if (response.Headers.Contains("cf-cache-status"))
+						//{
+					    //   string hit = response.Headers.GetValues("cf-cache-status").FirstOrDefault();
+						//	if (hit != null && string.Equals(hit,"HIT",StringComparison.InvariantCultureIgnoreCase))
+						//		this.Logger.LogInformation($"{url} cached");
+						//}
 
-					this.Logger.LogInformation("Cache Images completed");
+						//await Task.Delay(TimeSpan.FromSeconds(delayPerRequest));
+					//}
+					//this.Logger.LogInformation("Cache Images completed");
 				}
 				catch(Exception ex)
 				{
