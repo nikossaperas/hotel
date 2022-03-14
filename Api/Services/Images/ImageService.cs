@@ -201,6 +201,9 @@ namespace Api.Services.Images
 					int delayPerRequest = totalSeconds/allUrls.Count;
 					foreach (string url in allUrls)
 					{
+						//This will set the Cache status to MISS
+						await httpClient.GetAsync(url);
+						//This will set the Cache status to HIT
 						await httpClient.GetAsync(url);
 						await Task.Delay(TimeSpan.FromSeconds(delayPerRequest));
 					}
