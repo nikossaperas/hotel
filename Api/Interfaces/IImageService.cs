@@ -4,5 +4,6 @@
 	{
 		byte[] GetImage(string imagePath, int? width = null, int? height = null);
 		byte[] GetImageWithoutBackground(string imagePath, int? width = null, int? height = null);
+		void CacheImages();
 	}
 }

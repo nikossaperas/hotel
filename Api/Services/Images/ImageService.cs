@@ -6,16 +6,26 @@ using SixLabors.ImageSharp.Processing;
 using Microsoft.Extensions.Logging;
 using System;
 using SixLabors.ImageSharp.Memory;
+using Microsoft.AspNetCore.Hosting;
+using System.Linq;
+using System.Collections.Generic;
+using Framework.Helpers;
+using Framework.Common;
+using System.Threading.Tasks;
+using System.Net.Http;
 
 namespace Api.Services.Images
 {
 	public class ImageService : IImageService
 	{
 		private ILogger<ImageService> Logger { get; set; }
-
-		public ImageService(ILogger<ImageService> logger)
+		private IWebHostEnvironment WebHostEnvironment { get; set; }
+	
+		public ImageService(ILogger<ImageService> logger, IWebHostEnvironment webHostEnvironment)
 		{
 			this.Logger = logger;
+			this.WebHostEnvironment = webHostEnvironment;
+			
 			//https://docs.sixlabors.com/articles/imagesharp/memorymanagement.html
 			//TODO: comment the line below and check memory consumption and performance again
 			SixLabors.ImageSharp.Configuration.Default.MemoryAllocator = ArrayPoolMemoryAllocator.CreateWithModeratePooling();
@@ -108,7 +118,7 @@ namespace Api.Services.Images
 				{
 					IImageFormat format;
 					using (Image image = Image.Load(inStream, out format))
-					{						
+					{
 						image.Save(outStream, format);
 					}
 				}
@@ -149,6 +159,63 @@ namespace Api.Services.Images
 			{
 				this.Logger.LogError(ex.Message);
 			}
-		}		
+		}
+
+		public void CacheImages()
+		{
+			//GetHouseImageUrl
+			//GetBreakfastImageUrl
+			//GetHotelShopProductImageUrl
+			//GetBarProductImageUrl
+			//GetMealImageUrl
+
+			Func<string, Func<string, string>, List<string>> GetUrls = (imagesSubfolder, getUrlFunc) =>
+			{
+				string contentRootPath = WebHostEnvironment.ContentRootPath;
+				string imagesDirectory = Path.Combine(contentRootPath, "Images", imagesSubfolder);
+				return Directory.GetFiles(imagesDirectory).Select(Path.GetFileNameWithoutExtension).Select(getUrlFunc).ToList();
+			};
+
+			List<string> allUrls = new List<string>();
+			foreach (int width in Enum.GetValues(typeof(Enums.ImageWidthRoundedDimensions)))
+			{
+				foreach (int height in Enum.GetValues(typeof(Enums.ImageHeightRoundedDimensions)))
+				{
+					if (width == 0 && height == 0)
+						continue;
+
+					allUrls.AddRange(GetUrls("Meal", (fileName) => { return Urls.GetMealImageUrl(fileName, width, height); }));
+					allUrls.AddRange(GetUrls("Bar", (fileName) => { return Urls.GetBarProductImageUrl(fileName, width, height); }));
+					allUrls.AddRange(GetUrls("HotelShop", (fileName) => { return Urls.GetHotelShopProductImageUrl(fileName, width, height); }));
+					allUrls.AddRange(GetUrls("Breakfast", (fileName) => { return Urls.GetBreakfastImageUrl(fileName, width, height); }));
+					allUrls.AddRange(GetUrls("Hotel", (fileName) => { return Urls.GetHouseImageUrl(fileName, 100, width, height); }));
+				}
+			}
+
+			Task.Run(async () =>
+			{
+				HttpClient httpClient = new HttpClient();
+				try
+				{
+					int totalSeconds = (60*60)*48; //48hours
+					int delayPerRequest = totalSeconds/allUrls.Count;
+					foreach (string url in allUrls)
+					{
+						await httpClient.GetAsync(url);
+						await Task.Delay(TimeSpan.FromSeconds(delayPerRequest));
+					}
+
+					this.Logger.LogInformation("Cache Images completed");
+				}
+				catch(Exception ex)
+				{
+					this.Logger.LogError(ex,ex.Message);
+				}
+				finally
+				{
+					httpClient.Dispose();
+				}
+			});
+		}
 	}
 }

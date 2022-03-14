@@ -282,5 +282,31 @@ namespace Framework.Common
 			Selected,
 			PassedTime
 		}
+
+		public enum ImageWidthRoundedDimensions
+		{
+			W0 = 0,
+			W256 = 256,
+			W460 = 460,
+			W640 = 640,
+			W800 = 800,
+			W1080 = 1080,
+			W1280 = 1280,
+			W1400 = 1400,
+			W1600 = 1600
+		}
+
+		public enum ImageHeightRoundedDimensions
+		{
+			H0 = 0,
+			H100 = 100,
+			H200 = 200,
+			H400 = 400,
+			H600 = 600,
+			H800 = 800,
+			H1024 = 1024,
+			H1200 = 1200,
+			H1400 = 1400
+		}
 	}
 }
