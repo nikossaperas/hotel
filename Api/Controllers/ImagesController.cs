@@ -4,8 +4,6 @@ using Api.Interfaces;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Logging;
-
 
 namespace Api.Controllers
 {
@@ -14,12 +12,11 @@ namespace Api.Controllers
 	{
 		private IWebHostEnvironment WebHostEnvironment { get; set; }
 		private IImageService ImageService { get; set; }
-		private ILogger<ImagesController> Logger { get; set; }
-		public ImagesController(IImageService imageService, IWebHostEnvironment webHostEnvironment, ILogger<ImagesController> logger)
+		
+		public ImagesController(IImageService imageService, IWebHostEnvironment webHostEnvironment)
 		{
 			this.ImageService = imageService;
-			this.WebHostEnvironment = webHostEnvironment;
-			this.Logger = logger;
+			this.WebHostEnvironment = webHostEnvironment;			
 		}
 
 		[Route("Images/ECheckIn/IdentificationDocument/{filename}")]
@@ -137,8 +134,6 @@ namespace Api.Controllers
 		{
 			try
 			{
-				this.Logger.LogInformation($"--->Breakfast Image Request:{HttpContext.Request.Path}");
-
 				string contentRootPath = WebHostEnvironment.ContentRootPath;
 				string imagePath = Path.Combine(contentRootPath, "Images", "Breakfast", imageName);
 				byte[] result = this.ImageService.GetImage(imagePath + ".jpg",width,height);
