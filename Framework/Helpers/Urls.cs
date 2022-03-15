@@ -92,6 +92,9 @@ namespace Framework.Helpers
 			width = ImageDimensionRounder.RoundWidth(width);
 			height = ImageDimensionRounder.RoundHeight(height);
 
+			width = ImageDimensionRounder.GetWidth(width, height);
+			height = ImageDimensionRounder.GetHeight(width, height);
+
 			return $"https://{Constants.ApplicationDomain}/HouseImages/{imageName}/{quality}/{width}/{height}";
 		}
 
@@ -195,6 +198,9 @@ namespace Framework.Helpers
 			width = ImageDimensionRounder.RoundWidth(width);
 			height = ImageDimensionRounder.RoundHeight(height);
 
+			width = ImageDimensionRounder.GetWidth(width, height);
+			height = ImageDimensionRounder.GetHeight(width, height);
+
 			return $"https://{Constants.ApplicationDomain}/BreakfastImages/{imageName}/{width}/{height}";
 		}
 
@@ -202,6 +208,9 @@ namespace Framework.Helpers
 		{
 			width = ImageDimensionRounder.RoundWidth(width);
 			height = ImageDimensionRounder.RoundHeight(height);
+
+			width = ImageDimensionRounder.GetWidth(width, height);
+			height = ImageDimensionRounder.GetHeight(width, height);
 
 			return $"https://{Constants.ApplicationDomain}/HotelShopProductImages/{imageName}/{width}/{height}";
 		}
@@ -211,6 +220,9 @@ namespace Framework.Helpers
 			width = ImageDimensionRounder.RoundWidth(width);
 			height = ImageDimensionRounder.RoundHeight(height);
 
+			width = ImageDimensionRounder.GetWidth(width, height);
+			height = ImageDimensionRounder.GetHeight(width, height);
+
 			return $"https://{Constants.ApplicationDomain}/BarProductImages/{imageName}/{width}/{height}";
 		}
 
@@ -218,6 +230,9 @@ namespace Framework.Helpers
 		{
 			width = ImageDimensionRounder.RoundWidth(width);
 			height = ImageDimensionRounder.RoundHeight(height);
+
+			width = ImageDimensionRounder.GetWidth(width,height);
+			height = ImageDimensionRounder.GetHeight(width,height);
 
 			return $"https://{Constants.ApplicationDomain}/MealImages/{imageName}/{width}/{height}";
 		}
@@ -340,19 +355,19 @@ namespace Framework.Helpers
 				return 0;
 			else if (width < (int)ImageWidthRoundedDimensions.W256)
 				return (int)ImageWidthRoundedDimensions.W256;
-			else if((int)ImageWidthRoundedDimensions.W256 <= width && width < (int)ImageWidthRoundedDimensions.W460)
+			else if ((int)ImageWidthRoundedDimensions.W256 <= width && width < (int)ImageWidthRoundedDimensions.W460)
 				return (int)ImageWidthRoundedDimensions.W460;
-			else if((int)ImageWidthRoundedDimensions.W460 <= width && width < (int)ImageWidthRoundedDimensions.W640)
+			else if ((int)ImageWidthRoundedDimensions.W460 <= width && width < (int)ImageWidthRoundedDimensions.W640)
 				return (int)ImageWidthRoundedDimensions.W640;
-			else if((int)ImageWidthRoundedDimensions.W640 <= width && width < (int)ImageWidthRoundedDimensions.W800)
+			else if ((int)ImageWidthRoundedDimensions.W640 <= width && width < (int)ImageWidthRoundedDimensions.W800)
 				return (int)ImageWidthRoundedDimensions.W800;
-			else if((int)ImageWidthRoundedDimensions.W800 <= width && width < (int)ImageWidthRoundedDimensions.W1080)
+			else if ((int)ImageWidthRoundedDimensions.W800 <= width && width < (int)ImageWidthRoundedDimensions.W1080)
 				return (int)ImageWidthRoundedDimensions.W1080;
-			else if((int)ImageWidthRoundedDimensions.W1080 <= width && width < (int)ImageWidthRoundedDimensions.W1280)
+			else if ((int)ImageWidthRoundedDimensions.W1080 <= width && width < (int)ImageWidthRoundedDimensions.W1280)
 				return (int)ImageWidthRoundedDimensions.W1280;
-			else if((int)ImageWidthRoundedDimensions.W1280 <= width && width < (int)ImageWidthRoundedDimensions.W1400)
+			else if ((int)ImageWidthRoundedDimensions.W1280 <= width && width < (int)ImageWidthRoundedDimensions.W1400)
 				return (int)ImageWidthRoundedDimensions.W1400;
-			else if((int)ImageWidthRoundedDimensions.W1400 <= width && width < (int)ImageWidthRoundedDimensions.W1600)
+			else if ((int)ImageWidthRoundedDimensions.W1400 <= width && width < (int)ImageWidthRoundedDimensions.W1600)
 				return (int)ImageWidthRoundedDimensions.W1600;
 			else //width >= 1600
 				return (int)ImageWidthRoundedDimensions.W1600;
@@ -377,9 +392,25 @@ namespace Framework.Helpers
 			else if ((int)ImageHeightRoundedDimensions.H1024 <= height && height < (int)ImageHeightRoundedDimensions.H1200)
 				return (int)ImageHeightRoundedDimensions.H1200;
 			else if ((int)ImageHeightRoundedDimensions.H1200 <= height && height < (int)ImageHeightRoundedDimensions.H1400)
-				return (int)ImageHeightRoundedDimensions.H1400;		
+				return (int)ImageHeightRoundedDimensions.H1400;
 			else //height >= 1400
 				return (int)ImageHeightRoundedDimensions.H1400;
+		}
+
+		public static int GetWidth(int width, int height)
+		{
+			if (width >= height)
+				return width;
+			else
+				return 0;
+		}
+
+		public static int GetHeight(int width, int height)
+		{
+			if (height > width)
+				return height;
+			else
+				return 0;
 		}
 	}
 }

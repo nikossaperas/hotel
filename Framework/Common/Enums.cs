@@ -284,8 +284,7 @@ namespace Framework.Common
 		}
 
 		public enum ImageWidthRoundedDimensions
-		{
-			W0 = 0,
+		{		
 			W256 = 256,
 			W460 = 460,
 			W640 = 640,
@@ -297,8 +296,7 @@ namespace Framework.Common
 		}
 
 		public enum ImageHeightRoundedDimensions
-		{
-			H0 = 0,
+		{			
 			H100 = 100,
 			H200 = 200,
 			H400 = 400,

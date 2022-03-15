@@ -179,17 +179,19 @@ namespace Api.Services.Images
 			List<string> allUrls = new List<string>();
 			foreach (int width in Enum.GetValues(typeof(Enums.ImageWidthRoundedDimensions)))
 			{
-				foreach (int height in Enum.GetValues(typeof(Enums.ImageHeightRoundedDimensions)))
-				{
-					if (width == 0 && height == 0)
-						continue;
+				allUrls.AddRange(GetUrls("Meal", (fileName) => { return Urls.GetMealImageUrl(fileName, width, 0); }));
+				allUrls.AddRange(GetUrls("Bar", (fileName) => { return Urls.GetBarProductImageUrl(fileName, width, 0); }));
+				allUrls.AddRange(GetUrls("HotelShop", (fileName) => { return Urls.GetHotelShopProductImageUrl(fileName, width, 0); }));
+				allUrls.AddRange(GetUrls("Breakfast", (fileName) => { return Urls.GetBreakfastImageUrl(fileName, width, 0); }));
+			}
 
-					allUrls.AddRange(GetUrls("Meal", (fileName) => { return Urls.GetMealImageUrl(fileName, width, height); }));
-					allUrls.AddRange(GetUrls("Bar", (fileName) => { return Urls.GetBarProductImageUrl(fileName, width, height); }));
-					allUrls.AddRange(GetUrls("HotelShop", (fileName) => { return Urls.GetHotelShopProductImageUrl(fileName, width, height); }));
-					allUrls.AddRange(GetUrls("Breakfast", (fileName) => { return Urls.GetBreakfastImageUrl(fileName, width, height); }));
-					//allUrls.AddRange(GetUrls("Hotel", (fileName) => { return Urls.GetHouseImageUrl(fileName, 100, width, height); }));
-				}
+			foreach (int height in Enum.GetValues(typeof(Enums.ImageHeightRoundedDimensions)))
+			{
+				allUrls.AddRange(GetUrls("Meal", (fileName) => { return Urls.GetMealImageUrl(fileName, 0, height); }));
+				allUrls.AddRange(GetUrls("Bar", (fileName) => { return Urls.GetBarProductImageUrl(fileName, 0, height); }));
+				allUrls.AddRange(GetUrls("HotelShop", (fileName) => { return Urls.GetHotelShopProductImageUrl(fileName, 0, height); }));
+				allUrls.AddRange(GetUrls("Breakfast", (fileName) => { return Urls.GetBreakfastImageUrl(fileName, 0, height); }));
+				//allUrls.AddRange(GetUrls("Hotel", (fileName) => { return Urls.GetHouseImageUrl(fileName, 100, width, height); }));
 			}
 
 			Task.Run(async () =>
