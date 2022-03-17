@@ -190,23 +190,17 @@ namespace Api.Services.Images
 			HttpClient httpClient = new HttpClient();
 			try
 			{
-				var outerLoopCount = allUrls.Count;
-				for (int i = 0; i < outerLoopCount; i++)
-				{
-					await httpClient.GetAsync(allUrls.ElementAt(i));
+				int groupsCount = 48;
 
-					for (int j = 0; j < i - 1; j++)
-					{
-						HttpResponseMessage response = await httpClient.GetAsync(allUrls.ElementAt(j));
-						if (response.Headers.Contains("cf-cache-status"))
-						{
-							string hit = response.Headers.GetValues("cf-cache-status").FirstOrDefault();
-							if (hit != null && string.Equals(hit, "MISS", StringComparison.InvariantCultureIgnoreCase))
-							{
-								await httpClient.GetAsync(allUrls.ElementAt(j));
-							}
-						}
-					}
+				List<List<string>> allUrlsLists = Utils.SplitListIntoSubListsOfNSize(allUrls, (int)Math.Ceiling((decimal)(allUrls.Count / groupsCount)));
+
+				//Sequesntial Batches of urls - Each Batch will make Maximum urlSubList.Count Requests(threads)
+				int i = 0;
+				foreach (List<string> urlSubList in allUrlsLists)
+				{
+					this.Logger.LogInformation($"CDN Image Caching Processing Batch {i + 1}");
+					await Task.WhenAll(CacheSubset(httpClient, urlSubList));
+					i++;
 				}
 			}
 			catch (Exception ex)
@@ -217,7 +211,16 @@ namespace Api.Services.Images
 			{
 				httpClient.Dispose();
 			}
+		}
 
+		private List<Task> CacheSubset(HttpClient httpClient, List<string> urlSublist)
+		{			
+			List<Task> tasks = new List<Task>();
+			foreach (string url in urlSublist)
+			{
+				tasks.Add(httpClient.GetAsync(url));
+			}
+			return tasks;			
 		}
 	}
 }
