@@ -35,7 +35,7 @@ namespace Api.Configuration
 			this.ProtelSettings = new ProtelSettings();
 		}
 	}
-	
+
 	public class FirebaseSettings
 	{
 		public string AuthEmail { get; set; }
@@ -78,6 +78,7 @@ namespace Api.Configuration
 		{
 			this.EventsNotificationsJobSettings = new EventsNotificationsJobSettings();
 			this.WeatherNotificationsJobSettings = new WeatherNotificationsJobSettings();
+			this.CDNImageCacheJobSettings = new CDNImageCacheJobSettings();
 			this.WelcomeNotificationsJobSettings = new WelcomeNotificationsJobSettings();
 			this.GoodbyeNotificationsJobSettings = new GoodbyeNotificationsJobSettings();
 			this.InProgressRequestsReconciliationJobSettings = new InProgressRequestsReconciliationJobSettings();
@@ -87,11 +88,12 @@ namespace Api.Configuration
 
 		public EventsNotificationsJobSettings EventsNotificationsJobSettings { get; set; }
 		public WeatherNotificationsJobSettings WeatherNotificationsJobSettings { get; set; }
+		public CDNImageCacheJobSettings CDNImageCacheJobSettings { get; set; }
 		public WelcomeNotificationsJobSettings WelcomeNotificationsJobSettings { get; set; }
 		public GoodbyeNotificationsJobSettings GoodbyeNotificationsJobSettings { get; set; }
-		public InProgressRequestsReconciliationJobSettings InProgressRequestsReconciliationJobSettings { get;set;}
-		public DidYouKnowNotificationsJobSettings DidYouKnowNotificationsJobSettings { get; set;}
-		public DailyQRCodeReservationsMailToReceptionJobSettings DailyQRCodeReservationsMailToReceptionJobSettings { get;set;}
+		public InProgressRequestsReconciliationJobSettings InProgressRequestsReconciliationJobSettings { get; set; }
+		public DidYouKnowNotificationsJobSettings DidYouKnowNotificationsJobSettings { get; set; }
+		public DailyQRCodeReservationsMailToReceptionJobSettings DailyQRCodeReservationsMailToReceptionJobSettings { get; set; }
 
 		public string BeachBarConnectionString { get; set; }
 		public int PollyRetryCount { get; set; }
@@ -99,7 +101,7 @@ namespace Api.Configuration
 		public string AdministrationToken { get; set; }
 		public string PartnerToken { get; set; }
 		public string AdministratorEmail { get; set; }
-		public string AdministratorPassword { get; set; }		 
+		public string AdministratorPassword { get; set; }
 		public int LoginTimeoutInMinutes { get; set; }
 		public string PollyMaxRetryDurationInSeconds { get; set; }
 		public int PollyRetryDurationInMinutes { get; set; }
@@ -114,6 +116,13 @@ namespace Api.Configuration
 	}
 
 	public class WeatherNotificationsJobSettings
+	{
+		public bool Enabled { get; set; }
+		public int Hour { get; set; }
+		public int Minutes { get; set; }
+	}
+
+	public class CDNImageCacheJobSettings
 	{
 		public bool Enabled { get; set; }
 		public int Hour { get; set; }

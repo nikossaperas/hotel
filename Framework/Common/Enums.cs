@@ -295,6 +295,16 @@ namespace Framework.Common
 			W1600 = 1600
 		}
 
+		public enum ImageWidthRoundedCachedDimensions
+		{
+			W256 = 256,
+			W460 = 460,
+			W640 = 640,
+			W800 = 800,
+			W1080 = 1080		 
+		}
+
+
 		public enum ImageHeightRoundedDimensions
 		{			
 			H100 = 100,
@@ -305,6 +315,15 @@ namespace Framework.Common
 			H1024 = 1024,
 			H1200 = 1200,
 			H1400 = 1400
+		}
+
+		public enum ImageHeightRoundedCachedDimensions
+		{
+			H100 = 100,
+			H200 = 200,
+			H400 = 400,
+			H600 = 600,
+			H800 = 800			
 		}
 	}
 }

@@ -59,6 +59,16 @@ namespace Api.Services.Quartz
 						await RemoveWeatherNotificationsScheduleFromQuartz();
 					}
 
+					//CDN Image Cache
+					if (this.ApiConfiguration.Settings.ApiSettings.CDNImageCacheJobSettings.Enabled)
+					{
+						await AddCDNImageCacheScheduleToQuartz();
+					}
+					else
+					{
+						await RemoveCDNImageCacheScheduleFromQuartz();
+					}
+
 					//Welcome Notifications
 					if (this.ApiConfiguration.Settings.ApiSettings.WelcomeNotificationsJobSettings.Enabled)
 					{
@@ -137,6 +147,16 @@ namespace Api.Services.Quartz
 		public async Task RemoveWeatherNotificationsScheduleFromQuartz()
 		{
 			TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.WeatherNotificationsTriggerId, ScheduleConstants.WeatherNotificationsGroupName);
+
+			if (await Scheduler.CheckExists(jobTriggerKey))
+			{
+				await Scheduler.UnscheduleJob(jobTriggerKey);
+			}
+		}
+
+		public async Task RemoveCDNImageCacheScheduleFromQuartz()
+		{	
+			TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.CDNImageCacheTriggerId, ScheduleConstants.CDNImageCacheGroupName);
 
 			if (await Scheduler.CheckExists(jobTriggerKey))
 			{
@@ -257,6 +277,34 @@ namespace Api.Services.Quartz
 			await Scheduler.ScheduleJob(weatherNotificationsJob, jobTrigger);
 
 			this.Logger.LogInformation("Added Weather Job to quartz..");
+
+			await Task.CompletedTask;
+		}
+
+		public async Task AddCDNImageCacheScheduleToQuartz()
+		{
+			await RemoveCDNImageCacheScheduleFromQuartz();
+						
+			int minutes = this.ApiConfiguration.Settings.ApiSettings.CDNImageCacheJobSettings.Minutes;
+
+			DateTime greeceStartDateTime = Utils.GetCurrentLocalDateTime();
+			DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local).AddMinutes(1);
+
+			IJobDetail CDNImagesCachingJob = JobBuilder.Create<CDNImagesCachingJob>()
+				.WithIdentity(ScheduleConstants.CDNImageCacheJobName + "_" + ScheduleConstants.CDNImageCacheTriggerId, ScheduleConstants.CDNImageCacheGroupName)
+				.UsingJobData("StartTime", startDateTime.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture))
+				.StoreDurably(false)
+				.RequestRecovery(true)
+				.Build();
+
+			ITrigger jobTrigger = TriggerBuilder.Create()
+				.WithIdentity(ScheduleConstants.CDNImageCacheTriggerId, ScheduleConstants.CDNImageCacheGroupName)
+				.WithDailyTimeIntervalSchedule(x=>x.WithIntervalInMinutes(minutes))				 
+				.Build();
+
+			await Scheduler.ScheduleJob(CDNImagesCachingJob, jobTrigger);
+
+			this.Logger.LogInformation("Added CDN Image Cache Job to quartz..");
 
 			await Task.CompletedTask;
 		}
@@ -479,6 +527,9 @@ namespace Api.Services.Quartz
 			if (this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsJobSettings.Enabled)
 				await AddWeatherNotificationsScheduleToQuartz();
 
+			if (this.ApiConfiguration.Settings.ApiSettings.CDNImageCacheJobSettings.Enabled)
+				await AddCDNImageCacheScheduleToQuartz();
+
 			if (this.ApiConfiguration.Settings.PmsSettings.CreatePMSReservationsEnabled)
 				await AddCreatePMSReservationsScheduleToQuartz();
 
@@ -496,8 +547,6 @@ namespace Api.Services.Quartz
 
 			if(this.ApiConfiguration.Settings.ApiSettings.DailyQRCodeReservationsMailToReceptionJobSettings.Enabled)
 				await AddDailyQRCodeReservationsMailToReceptionScheduleToQuartz();
-
-			//await AddBasicServicesCleanUpScheduleToQuartz();
 
 			await Scheduler.Start();
 		}
@@ -518,6 +567,9 @@ namespace Api.Services.Quartz
 
 					 if (this.ApiConfiguration.Settings.ApiSettings.WeatherNotificationsJobSettings.Enabled)
 						 await AddWeatherNotificationsScheduleToQuartz();
+
+					 if (this.ApiConfiguration.Settings.ApiSettings.CDNImageCacheJobSettings.Enabled)
+						 await AddCDNImageCacheScheduleToQuartz();
 
 					 if (this.ApiConfiguration.Settings.PmsSettings.CreatePMSReservationsEnabled)
 						 await AddCreatePMSReservationsScheduleToQuartz();
@@ -553,6 +605,10 @@ namespace Api.Services.Quartz
 			public const string WeatherNotificationsTriggerId = "WeatherNotificationsTriggerId";
 			public const string WeatherNotificationsGroupName = "WeatherNotificationsGroupName";
 			public const string WeatherNotificationsJobName = "WeatherNotificationsJobName";
+
+			public const string CDNImageCacheTriggerId = "CDNImageCacheTriggerId";
+			public const string CDNImageCacheGroupName = "CDNImageCacheGroupName";
+			public const string CDNImageCacheJobName = "CDNImageCacheJobName";
 
 			public const string BasicServiceRequestsCleanUpTriggerId = "BasicServiceRequestsCleanUpTriggerId";
 			public const string BasicServiceRequestsCleanUpGroupName = "BasicServiceRequestsCleanUpGroupName";

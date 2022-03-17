@@ -20,12 +20,12 @@ namespace Api.Services.Images
 	{
 		private ILogger<ImageService> Logger { get; set; }
 		private IWebHostEnvironment WebHostEnvironment { get; set; }
-	
+
 		public ImageService(ILogger<ImageService> logger, IWebHostEnvironment webHostEnvironment)
 		{
 			this.Logger = logger;
 			this.WebHostEnvironment = webHostEnvironment;
-			
+
 			//https://docs.sixlabors.com/articles/imagesharp/memorymanagement.html
 			//TODO: comment the line below and check memory consumption and performance again
 			SixLabors.ImageSharp.Configuration.Default.MemoryAllocator = ArrayPoolMemoryAllocator.CreateWithModeratePooling();
@@ -161,14 +161,8 @@ namespace Api.Services.Images
 			}
 		}
 
-		public void CacheImages()
+		public async Task CacheImages()
 		{
-			//GetHouseImageUrl
-			//GetBreakfastImageUrl
-			//GetHotelShopProductImageUrl
-			//GetBarProductImageUrl
-			//GetMealImageUrl
-
 			Func<string, Func<string, string>, List<string>> GetUrls = (imagesSubfolder, getUrlFunc) =>
 			{
 				string contentRootPath = WebHostEnvironment.ContentRootPath;
@@ -177,7 +171,7 @@ namespace Api.Services.Images
 			};
 
 			List<string> allUrls = new List<string>();
-			foreach (int width in Enum.GetValues(typeof(Enums.ImageWidthRoundedDimensions)))
+			foreach (int width in Enum.GetValues(typeof(Enums.ImageWidthRoundedCachedDimensions)))
 			{
 				allUrls.AddRange(GetUrls("Meal", (fileName) => { return Urls.GetMealImageUrl(fileName, width, 0); }));
 				allUrls.AddRange(GetUrls("Bar", (fileName) => { return Urls.GetBarProductImageUrl(fileName, width, 0); }));
@@ -185,50 +179,45 @@ namespace Api.Services.Images
 				allUrls.AddRange(GetUrls("Breakfast", (fileName) => { return Urls.GetBreakfastImageUrl(fileName, width, 0); }));
 			}
 
-			foreach (int height in Enum.GetValues(typeof(Enums.ImageHeightRoundedDimensions)))
+			foreach (int height in Enum.GetValues(typeof(Enums.ImageHeightRoundedCachedDimensions)))
 			{
 				allUrls.AddRange(GetUrls("Meal", (fileName) => { return Urls.GetMealImageUrl(fileName, 0, height); }));
 				allUrls.AddRange(GetUrls("Bar", (fileName) => { return Urls.GetBarProductImageUrl(fileName, 0, height); }));
 				allUrls.AddRange(GetUrls("HotelShop", (fileName) => { return Urls.GetHotelShopProductImageUrl(fileName, 0, height); }));
 				allUrls.AddRange(GetUrls("Breakfast", (fileName) => { return Urls.GetBreakfastImageUrl(fileName, 0, height); }));
-				//allUrls.AddRange(GetUrls("Hotel", (fileName) => { return Urls.GetHouseImageUrl(fileName, 100, width, height); }));
 			}
 
-			Task.Run(async () =>
+			HttpClient httpClient = new HttpClient();
+			try
 			{
-				HttpClient httpClient = new HttpClient();
-				try
+				var outerLoopCount = allUrls.Count;
+				for (int i = 0; i < outerLoopCount; i++)
 				{
-					//int totalSeconds = (int)Math.Ceiling((double)(60*60)*(1.8)); //1.5hours
-					//int delayPerRequest = (int)Math.Ceiling((double)totalSeconds/allUrls.Count);
-					//foreach (string url in allUrls)
-					//{
-						//check the cf-cache-status value on the header of the response
-						//https://getfishtank.ca/blog/cloudflare-cdn-cf-cache-status-headers-explained
-						//This will set the Cache status to MISS
-						//await httpClient.GetAsync(url);
-						//This will set the Cache status to HIT
-						//HttpResponseMessage response = await httpClient.GetAsync(url);
-						//if (response.Headers.Contains("cf-cache-status"))
-						//{
-					    //   string hit = response.Headers.GetValues("cf-cache-status").FirstOrDefault();
-						//	if (hit != null && string.Equals(hit,"HIT",StringComparison.InvariantCultureIgnoreCase))
-						//		this.Logger.LogInformation($"{url} cached");
-						//}
+					await httpClient.GetAsync(allUrls.ElementAt(i));
 
-						//await Task.Delay(TimeSpan.FromSeconds(delayPerRequest));
-					//}
-					//this.Logger.LogInformation("Cache Images completed");
+					for (int j = 0; j < i - 1; j++)
+					{
+						HttpResponseMessage response = await httpClient.GetAsync(allUrls.ElementAt(j));
+						if (response.Headers.Contains("cf-cache-status"))
+						{
+							string hit = response.Headers.GetValues("cf-cache-status").FirstOrDefault();
+							if (hit != null && string.Equals(hit, "MISS", StringComparison.InvariantCultureIgnoreCase))
+							{
+								await httpClient.GetAsync(allUrls.ElementAt(j));
+							}
+						}
+					}
 				}
-				catch(Exception ex)
-				{
-					this.Logger.LogError(ex,ex.Message);
-				}
-				finally
-				{
-					httpClient.Dispose();
-				}
-			});
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+			}
+			finally
+			{
+				httpClient.Dispose();
+			}
+
 		}
 	}
 }

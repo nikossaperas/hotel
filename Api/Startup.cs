@@ -19,7 +19,6 @@ using Autofac.Extensions.DependencyInjection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Razor;
 using Microsoft.EntityFrameworkCore;
-using Api.HostedServices;
 
 namespace Api
 {
@@ -95,9 +94,7 @@ namespace Api
 
 			services.AddMvc()
 				.AddViewLocalization(LanguageViewLocationExpanderFormat.Suffix)
-				.AddDataAnnotationsLocalization();
-
-			services.AddHostedService<ImagesCacheHostedService>();
+				.AddDataAnnotationsLocalization();			
 		}
 
 		// This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
