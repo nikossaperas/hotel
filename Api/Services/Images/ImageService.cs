@@ -13,6 +13,7 @@ using Framework.Helpers;
 using Framework.Common;
 using System.Threading.Tasks;
 using System.Net.Http;
+using Dasync.Collections;
 
 namespace Api.Services.Images
 {
@@ -196,10 +197,11 @@ namespace Api.Services.Images
 
 				//Sequesntial Batches of urls - Each Batch will make Maximum urlSubList.Count Requests(threads)
 				int i = 0;
-				foreach (List<string> urlSubList in allUrlsLists)
+				foreach (List<string> urlsSubList in allUrlsLists)
 				{
 					this.Logger.LogInformation($"CDN Image Caching Processing Batch {i + 1}");
-					await Task.WhenAll(CacheSubset(httpClient, urlSubList));
+					await urlsSubList.ParallelForEachAsync(async url => await httpClient.GetAsync(url), maxDegreeOfParallelism: 4);
+					await Task.Delay(TimeSpan.FromSeconds(10));
 					i++;
 				}
 			}
