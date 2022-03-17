@@ -299,7 +299,8 @@ namespace Api.Services.Quartz
 
 			ITrigger jobTrigger = TriggerBuilder.Create()
 				.WithIdentity(ScheduleConstants.CDNImageCacheTriggerId, ScheduleConstants.CDNImageCacheGroupName)
-				.WithDailyTimeIntervalSchedule(x=>x.WithIntervalInMinutes(minutes))				 
+				.WithDailyTimeIntervalSchedule(x=>x.StartingDailyAt(TimeOfDay.HourAndMinuteOfDay(startDateTime.Hour,startDateTime.Minute))
+				                                   .WithIntervalInMinutes(minutes)  )				 
 				.Build();
 
 			await Scheduler.ScheduleJob(CDNImagesCachingJob, jobTrigger);
