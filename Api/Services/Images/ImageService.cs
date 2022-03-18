@@ -199,7 +199,7 @@ namespace Api.Services.Images
 				int i = 0;
 				foreach (List<string> urlsSubList in allUrlsLists)
 				{
-					this.Logger.LogInformation($"CDN Image Caching Processing Batch {i + 1}");
+					//this.Logger.LogInformation($"CDN Image Caching Processing Batch {i + 1}");
 					await urlsSubList.ParallelForEachAsync(async url => await httpClient.GetAsync(url), maxDegreeOfParallelism: 4);
 					await Task.Delay(TimeSpan.FromSeconds(10));
 					i++;
@@ -213,16 +213,6 @@ namespace Api.Services.Images
 			{
 				httpClient.Dispose();
 			}
-		}
-
-		private List<Task> CacheSubset(HttpClient httpClient, List<string> urlSublist)
-		{			
-			List<Task> tasks = new List<Task>();
-			foreach (string url in urlSublist)
-			{
-				tasks.Add(httpClient.GetAsync(url));
-			}
-			return tasks;			
-		}
+		}		
 	}
 }
