@@ -172,7 +172,7 @@ namespace Api.Services.Images
 			};
 
 			List<string> allUrls = new List<string>();
-			foreach (int width in Enum.GetValues(typeof(Enums.ImageWidthRoundedCachedDimensions)))
+			foreach (int width in Enum.GetValues(typeof(Enums.ImageWidthRoundedDimensions)))
 			{
 				allUrls.AddRange(GetUrls("Meal", (fileName) => { return Urls.GetMealImageUrl(fileName, width, 0); }));
 				allUrls.AddRange(GetUrls("Bar", (fileName) => { return Urls.GetBarProductImageUrl(fileName, width, 0); }));
@@ -180,7 +180,7 @@ namespace Api.Services.Images
 				allUrls.AddRange(GetUrls("Breakfast", (fileName) => { return Urls.GetBreakfastImageUrl(fileName, width, 0); }));
 			}
 
-			foreach (int height in Enum.GetValues(typeof(Enums.ImageHeightRoundedCachedDimensions)))
+			foreach (int height in Enum.GetValues(typeof(Enums.ImageHeightRoundedDimensions)))
 			{
 				allUrls.AddRange(GetUrls("Meal", (fileName) => { return Urls.GetMealImageUrl(fileName, 0, height); }));
 				allUrls.AddRange(GetUrls("Bar", (fileName) => { return Urls.GetBarProductImageUrl(fileName, 0, height); }));
@@ -199,7 +199,7 @@ namespace Api.Services.Images
 				int i = 0;
 				foreach (List<string> urlsSubList in allUrlsLists)
 				{
-					this.Logger.LogInformation($"CDN Image Caching Processing Batch {i + 1}");
+					//this.Logger.LogInformation($"CDN Image Caching Processing Batch {i + 1}");
 					await urlsSubList.ParallelForEachAsync(async url => await httpClient.GetAsync(url), maxDegreeOfParallelism: 4);
 					TriggerGarbageCollection();
 					await Task.Delay(TimeSpan.FromSeconds(10));
