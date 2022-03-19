@@ -165,6 +165,7 @@ namespace Api.Controllers
 				 
 		[Route("BarProductImages/{imageName}/{width}/{height}")]
 		[HttpGet]
+		//[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
 		public IActionResult GetBarProductImage(string imageName,int width,int height)
 		{
 			try
