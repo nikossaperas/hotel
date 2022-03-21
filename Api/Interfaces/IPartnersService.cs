@@ -10,5 +10,6 @@ namespace Api.Interfaces
 
 		Task SendServiceRequestNotification<T>(string key) where T : IRequestModel;
 		Task SendServiceRequestNotification(string serviceType,string key);
+		Task ProcessStoredPartnerNotifications();
 	}
 }

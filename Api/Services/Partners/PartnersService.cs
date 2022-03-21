@@ -160,7 +160,7 @@ namespace Api.Services.Partners
 		{
 			if (this.ApiConfiguration.Settings.ApiSettings.PartnerNotificationsJobSettings.Enabled)
 			{
-				await StoreServiceRequestNotfication(serviceType,key);
+				await StoreServiceRequestNotfication(serviceType, key);
 			}
 			else
 			{
@@ -199,12 +199,55 @@ namespace Api.Services.Partners
 			}
 		}
 
+		public async Task ProcessStoredPartnerNotifications()
+		{
+			try
+			{	
+				IEnumerable<PartnerNotification> unprocessedPartnerNotifications = await GetPartnerNotifications(PartnerNotificationProcessStatus.UnProcessed);
+
+				await UpdateStatusOnPartnerNotifications(unprocessedPartnerNotifications.Select(x => x.Id), PartnerNotificationProcessStatus.Processing);
+
+				//Get all Partners in PartnerAdministrator Role!
+				List<IdentityUser> partnersInRole = new List<IdentityUser>();
+				List<IdentityUser> partners = await this.IdentityService.GetPartners(inRole: Enums.Role.PartnersAdministrator);
+				foreach (var partner in partners)
+				{
+					if (partnersInRole.All(x => x.Id != partner.Id))
+					{
+						partnersInRole.Add(partner);
+					}
+				}
+
+				string message = $"You have {unprocessedPartnerNotifications.Count()} new service requests!"; ;
+
+				foreach (var partner in partnersInRole)
+				{
+					Installation partnerInstallationId = await GetPartnersInstallationId(partner.Id);
+
+					if (partnerInstallationId == null)
+						continue;
+
+					await this.AzureNotificationService.SendNewServiceRequestNotification(message, partnerInstallationId.InstallationId);
+				}
+
+				await UpdateStatusOnPartnerNotifications(unprocessedPartnerNotifications.Select(x=>x.Id),PartnerNotificationProcessStatus.Processed);
+
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+				throw;
+			}
+		}
+
 		private async Task StoreServiceRequestNotfication(string serviceType, string key)
 		{
 			try
 			{
 				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
 				{
+					await connection.OpenAsync();
+
 					await connection.ExecuteAsync("insert into PartnerNotifications (ServiceType, Key, Status) " +
 												  "values (@ServiceType,@Key,@Status) ",
 						new
@@ -220,7 +263,7 @@ namespace Api.Services.Partners
 				this.Logger.LogError(ex, ex.Message);
 				throw;
 			}
-		}		
+		}
 
 		private async Task<IEnumerable<PartnerNotification>> GetPartnerNotifications(Enums.PartnerNotificationProcessStatus status)
 		{
@@ -228,7 +271,31 @@ namespace Api.Services.Partners
 			{
 				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
 				{
+					await connection.OpenAsync();
 					return await connection.QueryAsync<PartnerNotification>("select Id,ServiceType,Key,Status from PartnerNotifications where Status = @Status", new { @Status = status.ToString() });
+				}
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+				throw;
+			}
+		}
+
+		private async Task UpdateStatusOnPartnerNotifications(IEnumerable<int> partnerNotifications, Enums.PartnerNotificationProcessStatus status)
+		{
+			try
+			{
+				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				{
+					await connection.OpenAsync();
+
+					await connection.ExecuteAsync(@"Update PartnerNotifications " + "SET Status = @Status" + " WHERE Id in (@Id)",
+							new
+							{
+								@Status = status,
+								@Id = string.Join(",", partnerNotifications)
+							});
 				}
 			}
 			catch(Exception ex)
