@@ -306,5 +306,12 @@ namespace Framework.Common
 			H1200 = 1200,
 			H1400 = 1400
 		}
+
+		public enum PartnerNotificationProcessStatus
+		{
+			UnProcessed,
+			Processing,
+			Processed,
+		}
 	}
 }

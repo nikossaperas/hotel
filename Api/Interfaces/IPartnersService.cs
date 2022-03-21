@@ -9,5 +9,6 @@ namespace Api.Interfaces
 		Task<Authorization> VerifyPartner(string email, string installationId);
 
 		Task SendServiceRequestNotification<T>(string key) where T : IRequestModel;
+		Task SendServiceRequestNotification(string serviceType,string key);
 	}
 }
