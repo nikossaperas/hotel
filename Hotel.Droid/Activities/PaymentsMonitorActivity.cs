@@ -434,7 +434,6 @@ namespace Hotel.Droid.Activities
 		private class GetServicesForReservationTask : AsyncTask
 		{
 			private WeakReference<IFirebaseRequestEventListener> weakActivity;
-			private WeakReference<ConcurrentDictionary<Type, List<IRequestModel>>> weakRequestedServicesByTypeDictionary;
 			private WeakReference<ConcurrentDictionary<Type, Tuple<Query, IValueEventListener>>> weakQueriesListenersTypeDictionary;
 			private string reservationCode;
 
