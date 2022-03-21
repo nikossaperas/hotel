@@ -77,6 +77,11 @@ namespace Framework.Helpers
 			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/Notifications/SendTransferRequestNotificationToPartners/{key}");
 		}
 
+		public static string GetSendBreakfastRequestNotificationToPartnerUrl(string key)
+		{
+			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/Notifications/SendBreakfastRequestNotificationToPartners/{key}");
+		}
+
 		public static string GetSendBasicServiceRequestNotificationToPartnerUrl(string serviceType, string key)
 		{
 			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/Notifications/SendBasicServiceRequestToPartners/{serviceType}/{key}");

@@ -91,6 +91,28 @@ namespace Api.Controllers
 			}
 		}
 
+		[Route("SendBreakfastRequestNotificationToPartners/{key}")]
+		[HttpGet]
+		[RequireHttps]
+		[Authorize(Enums.Role.MobileClient)]
+		public async Task<IActionResult> SendBreakfastServiceRequestToPartners(string key)
+		{
+			try
+			{
+				await this.PartnerService.SendServiceRequestNotification<BreakfastRequest>(key);
+				return Ok();
+			}
+			catch (UnauthorizedAccessException)
+			{
+				return StatusCode(StatusCodes.Status401Unauthorized);
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
+		
+
 		[Route("SendBasicServiceRequestToPartners/{serviceType}/{key}")]
 		[HttpGet]
 		[RequireHttps]
@@ -125,12 +147,7 @@ namespace Api.Controllers
 						{
 							await this.PartnerService.SendServiceRequestNotification<BaggageRequest>(key);
 							break;
-						}
-					case nameof(BreakfastRequest):
-						{
-							await this.PartnerService.SendServiceRequestNotification<BreakfastRequest>(key);
-							break;
-						}
+						}					
 					default:
 						{
 							throw new InvalidOperationException();
