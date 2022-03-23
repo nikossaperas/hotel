@@ -82,6 +82,29 @@
     <Compile Include="Interfaces\IHotelShopBasket.cs" />
     <Compile Include="Main.cs" />
     <Compile Include="AppDelegate.cs" />
+    <ImageAsset Include="Assets.xcassets\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\SplashLogo.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\SplashLogo.imageset\splashlogo.pdf" />
+    <ImageAsset Include="Assets.xcassets\Services.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\Search.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\Search.imageset\search.pdf" />
+    <ImageAsset Include="Assets.xcassets\PharmaceuticalProducts.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\PharmaceuticalProducts.imageset\PharmaceuticalProducts.pdf" />
+    <ImageAsset Include="Assets.xcassets\PersonalHygiene.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\PersonalHygiene.imageset\PersonalHygiene.pdf" />
+    <ImageAsset Include="Assets.xcassets\Navigation.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\Navigation.imageset\navigation.pdf" />
+    <ImageAsset Include="Assets.xcassets\LaunchImage.launchimage\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\Island.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\House.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\GiftsSouvenirs.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\GiftsSouvenirs.imageset\GiftsSouvenirs.pdf" />
+    <ImageAsset Include="Assets.xcassets\Floral.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\Floral.imageset\floral.pdf" />
+    <ImageAsset Include="Assets.xcassets\CigarettesCigars.imageset\CigarettesCigars.pdf" />
+    <ImageAsset Include="Assets.xcassets\CigarettesCigars.imageset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json" />
+    <ImageAsset Include="Assets.xcassets\Account.imageset\Contents.json" />
     <None Include="Info.plist" />
     <Compile Include="Models\GoogleMapModels.cs" />
     <Compile Include="Models\Notification.cs" />
@@ -1399,6 +1422,36 @@
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
+    <ImageAsset Include="Assets.xcassets\Services.imageset\Services%401x.png" />
+    <ImageAsset Include="Assets.xcassets\Services.imageset\Services%402x.png" />
+    <ImageAsset Include="Assets.xcassets\Services.imageset\Services%403x.png" />
+    <ImageAsset Include="Assets.xcassets\Island.imageset\island%401x.png" />
+    <ImageAsset Include="Assets.xcassets\Island.imageset\island%402x.png" />
+    <ImageAsset Include="Assets.xcassets\Island.imageset\island%403x.png" />
+    <ImageAsset Include="Assets.xcassets\House.imageset\house%401x.png" />
+    <ImageAsset Include="Assets.xcassets\House.imageset\house%402x.png" />
+    <ImageAsset Include="Assets.xcassets\House.imageset\house%403x.png" />
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\1024.png" />
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\120-1.png" />
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\120.png" />
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\152.png" />
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\167.png" />
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\180.png" />
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\20.png" />
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\29.png" />
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\40-1.png" />
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\40-2.png" />
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\40.png" />
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\58-1.png" />
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\58.png" />
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\60.png" />
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\76.png" />
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\80-1.png" />
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\80.png" />
+    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\87.png" />
+    <ImageAsset Include="Assets.xcassets\Account.imageset\account%401x.png" />
+    <ImageAsset Include="Assets.xcassets\Account.imageset\account%402x.png" />
+    <ImageAsset Include="Assets.xcassets\Account.imageset\account%403x.png" />
     <Content Include="Entitlements.plist" />
   </ItemGroup>
   <ItemGroup>
@@ -1433,6 +1486,7 @@
     <Folder Include="Assets.xcassets\FloralR.imageset\" />
     <Folder Include="Assets.xcassets\Fruits.imageset\" />
     <Folder Include="Assets.xcassets\HotelShop.imageset\" />
+    <Folder Include="Assets.xcassets\Identity.imageset\" />
     <Folder Include="Assets.xcassets\Info.imageset\" />
     <Folder Include="Assets.xcassets\LateCheckOut.imageset\" />
     <Folder Include="Assets.xcassets\LeftArrow.imageset\" />
@@ -1443,10 +1497,9 @@
     <Folder Include="Assets.xcassets\Mattress.imageset\" />
     <Folder Include="Assets.xcassets\MealRequest.imageset\" />
     <Folder Include="Assets.xcassets\MealRequestMenu.imageset\" />
+    <Folder Include="Assets.xcassets\Meh.imageset\" />
     <Folder Include="Assets.xcassets\Minus.imageset\" />
     <Folder Include="Assets.xcassets\Museums.imageset\" />
-    <Folder Include="Assets.xcassets\MyDoubleBed.imageset\" />
-    <Folder Include="Assets.xcassets\MyNewDoubleBed.imageset\" />
     <Folder Include="Assets.xcassets\Pastries.imageset\" />
     <Folder Include="Assets.xcassets\Phone.imageset\" />
     <Folder Include="Assets.xcassets\PickUp.imageset\" />
@@ -1462,7 +1515,6 @@
     <Folder Include="Assets.xcassets\Savory.imageset\" />
     <Folder Include="Assets.xcassets\Select.imageset\" />
     <Folder Include="Assets.xcassets\Selected.imageset\" />
-    <Folder Include="Assets.xcassets\Serials.imageset\" />
     <Folder Include="Assets.xcassets\Share.imageset\" />
     <Folder Include="Assets.xcassets\SingleBed.imageset\" />
     <Folder Include="Assets.xcassets\Souvenirs.imageset\" />
@@ -1476,9 +1528,6 @@
     <Folder Include="Assets.xcassets\Transportation.imageset\" />
     <Folder Include="Assets.xcassets\Welcome.imageset\" />
     <Folder Include="Assets.xcassets\WineImageLoading.imageset\" />
-    <Folder Include="CustomViews\SignaturePad\" />
-    <Folder Include="Assets.xcassets\Identity.imageset\" />
-    <Folder Include="Assets.xcassets\Meh.imageset\" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup />
