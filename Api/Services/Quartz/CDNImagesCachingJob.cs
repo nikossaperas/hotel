@@ -25,9 +25,9 @@ namespace Api.Services.Quartz
 
 			try
 			{
-				IImageService reservationsService = this.ChildLifeTimeScope.Resolve<IImageService>();
+				IImageService imageService = this.ChildLifeTimeScope.Resolve<IImageService>();
 				
-				await reservationsService.CacheImages();
+				await imageService.CacheImages();
 
 				logger.LogInformation("CDN Images Caching job ended..");
 			}

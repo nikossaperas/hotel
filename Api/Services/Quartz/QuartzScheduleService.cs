@@ -22,6 +22,7 @@ namespace Api.Services.Quartz
 		private ICustomJobFactory Factory { get; set; }
 		private ILogger<QuartzScheduleService> Logger { get; set; }
 		private object UpdateLocker { get; set; }
+
 		public QuartzScheduleService(ILogger<QuartzScheduleService> logger, IOptionsSnapshot<ApiConfiguration> apiConfiguration, IOptionsMonitor<ApiConfiguration> optionsMonitor, ICustomJobFactory factory)
 		{
 			this.ApiConfiguration = apiConfiguration.Value;
@@ -68,6 +69,16 @@ namespace Api.Services.Quartz
 					{
 						await RemoveCDNImageCacheScheduleFromQuartz();
 					}
+
+                    //Partner Notifications
+                    if (this.ApiConfiguration.Settings.ApiSettings.PartnerNotificationsJobSettings.Enabled)
+                    {
+						await AddPartnerNotificationsScheduleToQuartz();
+                    }
+                    else
+                    {
+						await RemovePartnerNotificationsScheduleFromQuartz();
+                    }
 
 					//Welcome Notifications
 					if (this.ApiConfiguration.Settings.ApiSettings.WelcomeNotificationsJobSettings.Enabled)
@@ -157,6 +168,16 @@ namespace Api.Services.Quartz
 		public async Task RemoveCDNImageCacheScheduleFromQuartz()
 		{	
 			TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.CDNImageCacheTriggerId, ScheduleConstants.CDNImageCacheGroupName);
+
+			if (await Scheduler.CheckExists(jobTriggerKey))
+			{
+				await Scheduler.UnscheduleJob(jobTriggerKey);
+			}
+		}
+
+		public async Task RemovePartnerNotificationsScheduleFromQuartz()
+		{
+			TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.PartnerNotificationsTriggerId, ScheduleConstants.PartnerNotificationsGroupName);
 
 			if (await Scheduler.CheckExists(jobTriggerKey))
 			{
@@ -306,6 +327,35 @@ namespace Api.Services.Quartz
 			await Scheduler.ScheduleJob(CDNImagesCachingJob, jobTrigger);
 
 			this.Logger.LogInformation("Added CDN Image Cache Job to quartz..");
+
+			await Task.CompletedTask;
+		}
+
+		public async Task AddPartnerNotificationsScheduleToQuartz()
+		{
+			await RemovePartnerNotificationsScheduleFromQuartz();
+
+			int hour = this.ApiConfiguration.Settings.ApiSettings.PartnerNotificationsJobSettings.Hour;
+			int minutes = this.ApiConfiguration.Settings.ApiSettings.PartnerNotificationsJobSettings.Minutes;
+
+			DateTime greeceStartDateTime = Utils.GetCurrentLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
+			DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
+
+			IJobDetail partnerNotificationsJob = JobBuilder.Create<PartnerNotificationsJob>()
+				.WithIdentity(ScheduleConstants.PartnerNotificationsJobName + "_" + ScheduleConstants.PartnerNotificationsTriggerId, ScheduleConstants.PartnerNotificationsGroupName)
+				.UsingJobData("StartTime", startDateTime.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture))
+				.StoreDurably(false)
+				.RequestRecovery(true)
+				.Build();
+
+			ITrigger jobTrigger = TriggerBuilder.Create()
+				.WithIdentity(ScheduleConstants.PartnerNotificationsTriggerId, ScheduleConstants.PartnerNotificationsGroupName)
+				.WithSchedule(CronScheduleBuilder.DailyAtHourAndMinute(startDateTime.Hour, startDateTime.Minute))
+				.Build();
+
+			await Scheduler.ScheduleJob(partnerNotificationsJob, jobTrigger);
+
+			this.Logger.LogInformation("Added Partner Notifications Job to quartz..");
 
 			await Task.CompletedTask;
 		}
@@ -531,6 +581,9 @@ namespace Api.Services.Quartz
 			if (this.ApiConfiguration.Settings.ApiSettings.CDNImageCacheJobSettings.Enabled)
 				await AddCDNImageCacheScheduleToQuartz();
 
+			if (this.ApiConfiguration.Settings.ApiSettings.PartnerNotificationsJobSettings.Enabled)
+				await AddPartnerNotificationsScheduleToQuartz();
+
 			if (this.ApiConfiguration.Settings.PmsSettings.CreatePMSReservationsEnabled)
 				await AddCreatePMSReservationsScheduleToQuartz();
 
@@ -572,6 +625,9 @@ namespace Api.Services.Quartz
 					 if (this.ApiConfiguration.Settings.ApiSettings.CDNImageCacheJobSettings.Enabled)
 						 await AddCDNImageCacheScheduleToQuartz();
 
+					 if (this.ApiConfiguration.Settings.ApiSettings.PartnerNotificationsJobSettings.Enabled)
+						 await AddPartnerNotificationsScheduleToQuartz();
+
 					 if (this.ApiConfiguration.Settings.PmsSettings.CreatePMSReservationsEnabled)
 						 await AddCreatePMSReservationsScheduleToQuartz();
 
@@ -610,6 +666,10 @@ namespace Api.Services.Quartz
 			public const string CDNImageCacheTriggerId = "CDNImageCacheTriggerId";
 			public const string CDNImageCacheGroupName = "CDNImageCacheGroupName";
 			public const string CDNImageCacheJobName = "CDNImageCacheJobName";
+
+			public const string PartnerNotificationsTriggerId = "PartnerNotificationsTriggerId";
+			public const string PartnerNotificationsGroupName = "PartnerNotificationsGroupName";
+			public const string PartnerNotificationsJobName = "PartnerNotificationsJobName";
 
 			public const string BasicServiceRequestsCleanUpTriggerId = "BasicServiceRequestsCleanUpTriggerId";
 			public const string BasicServiceRequestsCleanUpGroupName = "BasicServiceRequestsCleanUpGroupName";
