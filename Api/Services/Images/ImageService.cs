@@ -5,7 +5,6 @@ using SixLabors.ImageSharp.Formats;
 using SixLabors.ImageSharp.Processing;
 using Microsoft.Extensions.Logging;
 using System;
-using SixLabors.ImageSharp.Memory;
 using Microsoft.AspNetCore.Hosting;
 using System.Linq;
 using System.Collections.Generic;
@@ -26,10 +25,6 @@ namespace Api.Services.Images
 		{
 			this.Logger = logger;
 			this.WebHostEnvironment = webHostEnvironment;
-
-			//https://docs.sixlabors.com/articles/imagesharp/memorymanagement.html
-			//TODO: comment the line below and check memory consumption and performance again
-			SixLabors.ImageSharp.Configuration.Default.MemoryAllocator = ArrayPoolMemoryAllocator.CreateWithModeratePooling();
 		}
 
 		public byte[] GetImage(string imagePath, int? width = null, int? height = null)
