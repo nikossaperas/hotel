@@ -84,11 +84,13 @@ namespace Api.Configuration
 			this.InProgressRequestsReconciliationJobSettings = new InProgressRequestsReconciliationJobSettings();
 			this.DidYouKnowNotificationsJobSettings = new DidYouKnowNotificationsJobSettings();
 			this.DailyQRCodeReservationsMailToReceptionJobSettings = new DailyQRCodeReservationsMailToReceptionJobSettings();
+			this.PartnerNotificationsJobSettings = new PartnerNotificationsJobSettings();
 		}
 
 		public EventsNotificationsJobSettings EventsNotificationsJobSettings { get; set; }
 		public WeatherNotificationsJobSettings WeatherNotificationsJobSettings { get; set; }
 		public CDNImageCacheJobSettings CDNImageCacheJobSettings { get; set; }
+		public PartnerNotificationsJobSettings PartnerNotificationsJobSettings { get; set; }
 		public WelcomeNotificationsJobSettings WelcomeNotificationsJobSettings { get; set; }
 		public GoodbyeNotificationsJobSettings GoodbyeNotificationsJobSettings { get; set; }
 		public InProgressRequestsReconciliationJobSettings InProgressRequestsReconciliationJobSettings { get; set; }
@@ -123,6 +125,12 @@ namespace Api.Configuration
 	}
 
 	public class CDNImageCacheJobSettings
+	{
+		public bool Enabled { get; set; }		
+		public int Minutes { get; set; }
+	}
+
+	public class PartnerNotificationsJobSettings
 	{
 		public bool Enabled { get; set; }
 		public int Hour { get; set; }

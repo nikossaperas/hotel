@@ -121,39 +121,7 @@ namespace Api.Controllers
 		{
 			try
 			{
-				switch (serviceType)
-				{
-					case nameof(AmenitiesRequest):
-						{
-							await this.PartnerService.SendServiceRequestNotification<AmenitiesRequest>(key);
-							break;
-						}
-					case nameof(DoNotDisturbRequest):
-						{
-							await this.PartnerService.SendServiceRequestNotification<DoNotDisturbRequest>(key);
-							break;
-						}
-					case nameof(EarlyCheckInRequest):
-						{
-							await this.PartnerService.SendServiceRequestNotification<EarlyCheckInRequest>(key);
-							break;
-						}
-					case nameof(LateCheckOutRequest):
-						{
-							await this.PartnerService.SendServiceRequestNotification<LateCheckOutRequest>(key);
-							break;
-						}
-					case nameof(BaggageRequest):
-						{
-							await this.PartnerService.SendServiceRequestNotification<BaggageRequest>(key);
-							break;
-						}					
-					default:
-						{
-							throw new InvalidOperationException();
-						}
-				}
-
+				await this.PartnerService.SendServiceRequestNotification(serviceType, key);
 				return Ok();
 			}
 			catch (UnauthorizedAccessException)
