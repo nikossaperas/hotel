@@ -183,9 +183,8 @@ namespace Hotel.Droid.Activities
 				return;
 
 			this.preplyProgressBar.Visibility = ViewStates.Visible;
-
-			//TODO:Why complaintId below is string?
-			ComplaintResponse complaintResponse = new ComplaintResponse { ComplaintId = int.Parse(this.Complaint.Id), Reply = this.replyEditText.Text, Status = ComplaintStatus.Replied.ToString() };
+						
+			ComplaintResponse complaintResponse = new ComplaintResponse { ComplaintId = this.Complaint.Id, Reply = this.replyEditText.Text, Status = ComplaintStatus.Replied.ToString() };
 
 			this.complaintRespondTask = new ComplaintRespondTask(this, complaintResponse);
 			this.complaintRespondTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
@@ -198,7 +197,7 @@ namespace Hotel.Droid.Activities
 
 			this.ignoreProgressBar.Visibility = ViewStates.Visible;
 
-			ComplaintResponse complaintResponse = new ComplaintResponse { ComplaintId = int.Parse(this.Complaint.Id), Status = ComplaintStatus.Ignored.ToString() };
+			ComplaintResponse complaintResponse = new ComplaintResponse { ComplaintId = this.Complaint.Id, Status = ComplaintStatus.Ignored.ToString() };
 
 			this.complaintRespondTask = new ComplaintRespondTask(this, complaintResponse);
 			this.complaintRespondTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);

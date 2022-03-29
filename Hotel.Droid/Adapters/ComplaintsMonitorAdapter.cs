@@ -42,7 +42,7 @@ namespace Hotel.Droid.Adapters
 			{				
 				itemHolder.TextComplaint.Text = complaint.Message;
 				itemHolder.TextTitle.Text = $"Room Number: {complaint.RoomNumber} - At:{complaint.Created.ToString("dd/MM/yyyy")} - { ((ComplaintStatus)Enum.Parse(typeof(ComplaintStatus), complaint.Status)).GetDisplayText()} ";
-				itemHolder.CardViewWrapper.Tag = complaint.Id;
+				itemHolder.CardViewWrapper.Tag = complaint.Id.ToString();
 
 				itemHolder.SetItemClickListener(this.ItemClickListener);
 				itemHolder.BindSubscriptions();
