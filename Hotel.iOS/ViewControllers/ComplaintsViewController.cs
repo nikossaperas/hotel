@@ -15,6 +15,7 @@ using System.Collections.Generic;
 using Hotel.iOS.Interfaces;
 using TTGSnackBar;
 using Framework.Common;
+using Microsoft.AppCenter;
 
 namespace Hotel.iOS
 {
@@ -137,8 +138,9 @@ namespace Hotel.iOS
                 {
                     string reservationCode = (await SecureStorage.GetAsync("ReservationCode")).ToString();
                     string roomNumber = (await SecureStorage.GetAsync("RoomNumber")).ToString();
+                    string installationId = (await AppCenter.GetInstallIdAsync()).ToString();
 
-                    Complaint complaintModel = new Complaint { ReservationCode = reservationCode, RoomNumber = roomNumber, Message = complaintMessage };
+                    Complaint complaintModel = new Complaint { ReservationCode = reservationCode, InstallationId = installationId, RoomNumber = roomNumber, Message = complaintMessage };
 
                     string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
                     string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();

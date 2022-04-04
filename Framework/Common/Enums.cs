@@ -138,7 +138,8 @@ namespace Framework.Common
 			Welcome = -2,
 			Goodbye = -3,
 			DidYouKnow = -4,
-			ECheckIn = -5
+			ECheckIn = -5,
+			ComplaintReply = -6
 		}
 
 		public enum RoomTypes
@@ -146,6 +147,16 @@ namespace Framework.Common
 			Helios = 0,
 			Anthos = 1,
 			Faethon = 2
+		}
+
+		public enum ComplaintStatus
+		{
+			[DisplayText(Value = "New")]
+			New = 0,
+			[DisplayText(Value = "Ignored")]
+			Ignored = 1,
+			[DisplayText(Value = "Replied")]
+			Replied = 2
 		}
 
 		public static class PaymentType

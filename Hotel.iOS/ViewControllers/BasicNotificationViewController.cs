@@ -13,6 +13,7 @@ namespace Hotel.iOS
 	public partial class BasicNotificationViewController : AbstractViewController
 	{
 		public NotificationType NotificationType { get; set; }
+		public string Message { get; set; }
 		private LOTAnimationView AnimationView { get; set; }
 
 		public BasicNotificationViewController (IntPtr handle) : base (handle)
@@ -77,6 +78,10 @@ namespace Hotel.iOS
 					{
 						return iOSConstants.ECheckInDocuments;
 					}
+				case NotificationType.ComplaintReply:
+                    {
+						return this.Message;
+                    }
 			}
 
 			return string.Empty;
@@ -99,6 +104,10 @@ namespace Hotel.iOS
 						return "did_you_know_notification";
 					}
 				case Enums.NotificationType.ECheckIn:
+					{
+						return "requested_service_accepted";
+					}
+				case Enums.NotificationType.ComplaintReply:
 					{
 						return "requested_service_accepted";
 					}
@@ -126,6 +135,10 @@ namespace Hotel.iOS
 				case Enums.NotificationType.ECheckIn:
 					{
 						return "E-CheckIn Documents";
+					}
+				case Enums.NotificationType.ComplaintReply:
+					{
+						return "About your Complaint";
 					}
 			}
 			return string.Empty;

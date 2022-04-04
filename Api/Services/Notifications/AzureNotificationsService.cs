@@ -498,5 +498,69 @@ namespace Api.Services.Notifications
 
 			return iosOutcome && androidOutcome;
 		}
+
+		public async Task<bool> SendComplaintReplyNotification(string message, string tag)
+		{
+			bool iosOutcome = false;
+			bool androidOutcome = false;
+
+			// iOS
+			try
+			{
+
+				string alert = "{\"aps\":{" +
+							   "\"content-available\":1," +
+							   "\"eventId\":" + (int)NotificationType.ComplaintReply + "," +
+							   "\"data\":\"" + string.Empty + "\"," +
+							   "\"alert\":\"" + message + "\"}}";
+
+				//ComplaintReply Notifications with the same apns-collapse-id should not collapse into the latest notification!
+				AppleNotification notification = new AppleNotification(alert);
+
+				NotificationOutcome iosResult = await this.Hub.SendNotificationAsync(notification, tag);
+
+				if (iosResult != null)
+				{
+					if (!(iosResult.State == NotificationOutcomeState.Abandoned ||
+						  iosResult.State == NotificationOutcomeState.Unknown))
+					{
+						iosOutcome = true;
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+			}
+
+			//Android
+			try
+			{
+				string androidNotification = "{\"data\":{" +
+											 "\"eventId\":" + (int)NotificationType.ComplaintReply + "," +
+											 "\"data\":\"" + string.Empty + "\"," +
+											 "\"alert\":\"" + message + "\"}}";
+
+				NotificationOutcome androidResult = await this.Hub.SendFcmNativeNotificationAsync(androidNotification, tag);
+
+				if (androidResult != null)
+				{
+					if (!(androidResult.State == NotificationOutcomeState.Abandoned ||
+						  androidResult.State == NotificationOutcomeState.Unknown))
+					{
+						androidOutcome = true;
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+			}
+
+			this.Logger.LogInformation($"{nameof(SendComplaintReplyNotification)} on tag {tag} Android:{androidOutcome} ");
+			this.Logger.LogInformation($"{nameof(SendComplaintReplyNotification)} on tag {tag} iOS:{iosOutcome} ");
+
+			return iosOutcome && androidOutcome;
+		}
 	}
 }

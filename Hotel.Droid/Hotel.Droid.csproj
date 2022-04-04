@@ -79,6 +79,7 @@
     <Compile Include="Activities\AbstractActivity.cs" />
     <Compile Include="Activities\ACOnDemandActivity.cs" />
     <Compile Include="Activities\AddBreakfastMenuCategoryActivity.cs" />
+    <Compile Include="Activities\AddBreakfastMenuCategoryPhotoActivity.cs" />
     <Compile Include="Activities\AddBreakfastMenuItemActivity.cs" />
     <Compile Include="Activities\AddMealMenuCategoryActivity.cs" />
     <Compile Include="Activities\AddMealMenuItemActivity.cs" />
@@ -91,7 +92,9 @@
     <Compile Include="Activities\BreakfastRequestBasketActivity.cs" />
     <Compile Include="Activities\BreakfastRequestCategoryItemsActivity.cs" />
     <Compile Include="Activities\BreakfastRequestsMonitorActivity.cs" />
+    <Compile Include="Activities\ComplaintRespondMonitorActivity.cs" />
     <Compile Include="Activities\ComplaintsActivity.cs" />
+    <Compile Include="Activities\ComplaintsMonitorActivity.cs" />
     <Compile Include="Activities\ECheckInMonitorActivity.cs" />
     <Compile Include="Activities\ECheckInSignActivity.cs" />
     <Compile Include="Activities\ECheckInIdentificationDocumentActivity.cs" />
@@ -138,6 +141,7 @@
     <Compile Include="Adapters\BreakfastRequestsMonitorItemsAdapter.cs" />
     <Compile Include="Adapters\BreakfastRequestsMonitorMenuAdapter.cs" />
     <Compile Include="Adapters\CarouselAdapter.cs" />
+    <Compile Include="Adapters\ComplaintsMonitorAdapter.cs" />
     <Compile Include="Adapters\GalleryAdapter.cs" />
     <Compile Include="Adapters\HotelShopProductAdapter.cs" />
     <Compile Include="Adapters\InfoItemsAdapter.cs" />
@@ -297,6 +301,7 @@
     <Compile Include="ViewHolders\BreakfastRequestsMonitorMenuItemViewHolder.cs" />
     <Compile Include="ViewHolders\CarouselViewHolder.cs" />
     <Compile Include="ViewHolders\CommonViewHolder.cs" />
+    <Compile Include="ViewHolders\ComplaintsMonitorComplaintItemViewHolder.cs" />
     <Compile Include="ViewHolders\GalleryViewHolder.cs" />
     <Compile Include="ViewHolders\HotelShopProductViewHolder.cs" />
     <Compile Include="ViewHolders\InfoItemViewHolder.cs" />
@@ -1664,6 +1669,22 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\layout\activity_add_bar_menu_item.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\activity_complaints_monitor.xml">
+      <SubType>Designer</SubType>
+    </AndroidResource>
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\holder_complaints_monitor_complaint_item.xml">
+      <SubType>Designer</SubType>
+    </AndroidResource>
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\activity_complaint_respond_monitor.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\activity_add_breakfast_menu_category_photo.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.

@@ -14,11 +14,13 @@ namespace Hotel.Droid.Adapters
 	{
 		private List<MenuCategoryModel> categoriesModel;
 		private IOnStartDragListener dragListener;
+		private View.IOnClickListener clickListener;
 
-		public AddMenuCategoryAdapter(List<MenuCategoryModel> categories, IOnStartDragListener listener)
+		public AddMenuCategoryAdapter(List<MenuCategoryModel> categories, IOnStartDragListener onDragListener, View.IOnClickListener onClickListener = null)
 		{
 			this.categoriesModel = categories;
-			this.dragListener = listener;
+			this.dragListener = onDragListener;
+			this.clickListener = onClickListener;
 		}
 
 		public AddMenuCategoryAdapter()
@@ -48,9 +50,11 @@ namespace Hotel.Droid.Adapters
 			if (holder is AddMenuCategoryViewHolder itemHolder)
 			{
 				itemHolder.CategoryNameTextView.Text = modelItem.Name;
+				itemHolder.ItemView.Tag = modelItem.Id;
 				itemHolder.CategoryOrderTextView.Text = (modelItem.Order + 1).ToString();
 
 				itemHolder.SetMenuCategoryLongClickListener(this.dragListener);
+				itemHolder.SetMenuCategoryClickListener(this.clickListener);
 				itemHolder.BindSubscriptions();
 			}
 		}

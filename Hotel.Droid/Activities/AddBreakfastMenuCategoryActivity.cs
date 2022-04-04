@@ -42,8 +42,7 @@ namespace Hotel.Droid.Activities
 		private ItemTouchHelperCallBack TouchHelperCallBack;
 		private ItemTouchHelper CategoryItemsTouchHelper;
 		private ClickRegulator BreakfastMenuCategoriesClickRegulator;
-		private CustomAlertDialog BreakfastMenuCategoriesSaveDialog;
-		private Snackbar MessageSnackBar { get; set; }
+		private CustomAlertDialog BreakfastMenuCategoriesSaveDialog; 
 
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
@@ -88,7 +87,7 @@ namespace Hotel.Droid.Activities
 
 			TextView titleBarTextView = this.SupportActionBar?.CustomView?.FindViewById<TextView>(Resource.Id.activity_title_bar_textview);
 			if (titleBarTextView != null)
-				titleBarTextView.Text = "Set Breakfast Menu Categories";
+				titleBarTextView.Text = "Breakfast Menu Categories";
 
 			BindSubscriptions();
 			InitFlow();
@@ -105,14 +104,14 @@ namespace Hotel.Droid.Activities
 
 				BreakfastMenu menu = JsonConvert.DeserializeObject<BreakfastMenu>(breakfastMenu);
 
-				var adapter = new AddMenuCategoryAdapter(menu.GetCategories().Select(c => new MenuCategoryModel { Id = c.Id, Name = c.Title, Order = c.Order }).ToList(), new MenuCategoryStartDragListener(this));
+				var adapter = new AddMenuCategoryAdapter(menu.GetCategories().Select(c => new MenuCategoryModel { Id = c.Id, Name = c.Title, Order = c.Order }).ToList(), new MenuCategoryStartDragListener(this), new BreakfastMenuCategoryItemClickListener(this)); 
 				this.CategoriesRecycler.SetAdapter(adapter);
-				this.CategoriesRecycler.GetAdapter().NotifyDataSetChanged();
-
-				this.TouchHelperCallBack = new ItemTouchHelperCallBack(adapter);
-				this.CategoryItemsTouchHelper = new ItemTouchHelper(this.TouchHelperCallBack);
-				this.CategoryItemsTouchHelper.AttachToRecyclerView(this.CategoriesRecycler);
+				this.CategoriesRecycler.GetAdapter().NotifyDataSetChanged();				
 			}
+
+			this.TouchHelperCallBack = new ItemTouchHelperCallBack(this.CategoriesRecycler.GetAdapter() as IItemTouchHelperAdapter);
+			this.CategoryItemsTouchHelper = new ItemTouchHelper(this.TouchHelperCallBack);
+			this.CategoryItemsTouchHelper.AttachToRecyclerView(this.CategoriesRecycler);
 		}
 
 		public void StartDrag(RecyclerView.ViewHolder viewHolder)
@@ -175,7 +174,7 @@ namespace Hotel.Droid.Activities
 						string jsonContent = JsonConvert.SerializeObject(breakfastMenuCategoryModel);
 						StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
 
-						HttpResponseMessage complaintPostRequestResultsResponse = await httpClient.PostAsync(Urls.GetPostBreakfastMenuCategoriesUrl(), content);
+						HttpResponseMessage postBreakfastMenuCategoriesRequestResponse = await httpClient.PostAsync(Urls.GetPostBreakfastMenuCategoriesUrl(), content);
 
 						MainThread.BeginInvokeOnMainThread(() =>
 						{
@@ -184,7 +183,7 @@ namespace Hotel.Droid.Activities
 
 							this.SaveCategoriesProrgessBar.Visibility = ViewStates.Gone;
 
-							if (complaintPostRequestResultsResponse.IsSuccessStatusCode)
+							if (postBreakfastMenuCategoriesRequestResponse.IsSuccessStatusCode)
 							{
 								//show succes alert
 								this.BreakfastMenuCategoriesSaveDialog = new CustomAlertDialog(this, "Breakfast menu has been updated", cancelAnimation: false);
@@ -196,8 +195,7 @@ namespace Hotel.Droid.Activities
 							}
 							else
 							{
-								this.MessageSnackBar = UIHelper.GetSnackBar(this.ParentView, this.GetString(Resource.String.general_error), Snackbar.LengthShort);
-								this.MessageSnackBar.Show();
+								UIHelper.ShowSnackBar(this, this.GetString(Resource.String.general_error), Snackbar.LengthShort);
 							}
 						});
 					}
@@ -209,7 +207,7 @@ namespace Hotel.Droid.Activities
 			});
 		}
 
-		public void HandleComplaintSubmitDialogSelection()
+		public void CategoriesSaveDialogSelection()
 		{
 			Finish();
 		}
@@ -273,10 +271,7 @@ namespace Hotel.Droid.Activities
 			this.TouchHelperCallBack?.DisposeSubscriptions();
 			this.CategoryItemsTouchHelper?.AttachToRecyclerView(null);
 			this.CategoryItemsTouchHelper = null;
-
-			this.MessageSnackBar?.Dismiss();
-			this.MessageSnackBar = null;
-
+  
 			this.BreakfastMenuCategoriesSaveDialog?.Dismiss();
 			this.BreakfastMenuCategoriesSaveDialog = null;
 		}
@@ -300,6 +295,26 @@ namespace Hotel.Droid.Activities
 			base.OnDestroy();
 		}
 
+		public void HandleMenuCategoryTitleClicked(string categoryId)
+		{
+			if (string.IsNullOrEmpty(categoryId))
+			{
+				UIHelper.ShowSnackBar(this, "Please save your changes first", Snackbar.LengthShort);
+				return;
+			}
+
+			List<MenuCategoryModel> menuCategoryModels = (this.CategoriesRecycler.GetAdapter() as AddMenuCategoryAdapter)?.GetModel();
+			MenuCategoryModel menuCategoryModel = menuCategoryModels.FirstOrDefault(c => c.Id == categoryId);
+			
+			if (menuCategoryModel == null)
+				return;
+
+			Intent addBreakfastMenuCategoryPhotoActivity = new Intent(this, typeof(AddBreakfastMenuCategoryPhotoActivity));
+
+			addBreakfastMenuCategoryPhotoActivity.PutExtra("menuCategoryModel", JsonConvert.SerializeObject(menuCategoryModel));
+			this.StartActivity(addBreakfastMenuCategoryPhotoActivity);
+		}
+
 		private class BreakfastMenuCategoriesSaveDialogListener : Java.Lang.Object, IDialogInterfaceOnClickListener
 		{
 			private WeakReference<AddBreakfastMenuCategoryActivity> weakActivity;
@@ -312,7 +327,27 @@ namespace Hotel.Droid.Activities
 			public void OnClick(IDialogInterface dialog, int which)
 			{
 				this.weakActivity.TryGetTarget(out AddBreakfastMenuCategoryActivity activity);
-				activity?.HandleComplaintSubmitDialogSelection();
+				activity?.CategoriesSaveDialogSelection();
+			}
+		}
+
+		private class BreakfastMenuCategoryItemClickListener : Java.Lang.Object, View.IOnClickListener
+		{
+			private WeakReference<AddBreakfastMenuCategoryActivity> weakActivity;
+
+			public BreakfastMenuCategoryItemClickListener(AddBreakfastMenuCategoryActivity activity)
+			{
+				this.weakActivity = new WeakReference<AddBreakfastMenuCategoryActivity>(activity);
+			}
+
+			public void OnClick(View v)
+			{
+				this.weakActivity.TryGetTarget(out AddBreakfastMenuCategoryActivity activity);
+				if (activity != null)
+				{
+					string categoryId = v.Tag?.ToString();
+					activity.HandleMenuCategoryTitleClicked(categoryId);
+				}
 			}
 		}
 	}
