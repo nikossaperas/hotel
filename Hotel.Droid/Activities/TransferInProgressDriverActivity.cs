@@ -653,7 +653,7 @@ namespace Hotel.Droid.Activities
 			{
 				this.fusedLocationProviderClient = LocationServices.GetFusedLocationProviderClient(this);
 				this.fusedLocationProviderListener = new FusedLocationListener(this);
-				this.fusedLocationProviderClient.RequestLocationUpdates(LocationRequest.Create(), this.fusedLocationProviderListener, null);
+				this.fusedLocationProviderClient.RequestLocationUpdates(Android.Gms.Location.LocationRequest.Create(), this.fusedLocationProviderListener, null);
 			}
 		}
 
