@@ -14,7 +14,6 @@ using System.Linq;
 using System.Reactive.Linq;
 using Android.Graphics;
 using Android.Text;
-using Android.Views.InputMethods;
 using Android.Webkit;
 using AndroidX.AppCompat.Widget;
 using Microsoft.AppCenter.Crashes;
@@ -400,8 +399,7 @@ namespace Hotel.Droid.Activities
 					this.messageSnackBar.Show();
 
 					//Hide the keyboard!
-					InputMethodManager imm = (InputMethodManager)(this).GetSystemService(Context.InputMethodService);
-					imm?.HideSoftInputFromWindow(this.ParentView.WindowToken, HideSoftInputFlags.None);
+					this.HideKeyboard();
 				}
 				else
 				{
@@ -473,8 +471,7 @@ namespace Hotel.Droid.Activities
 					this.messageSnackBar.Show();
 
 					//Hide the keyboard!
-					InputMethodManager imm = (InputMethodManager)(this).GetSystemService(Context.InputMethodService);
-					imm?.HideSoftInputFromWindow(this.ParentView.WindowToken, Android.Views.InputMethods.HideSoftInputFlags.None);
+					this.HideKeyboard();
 				}
 				else
 				{

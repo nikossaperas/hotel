@@ -1,9 +1,7 @@
 ﻿using Android.App;
-using Android.Content;
 using Android.Content.PM;
 using Android.OS;
 using Android.Views;
-using Android.Views.InputMethods;
 using Android.Widget;
 using AndroidX.AppCompat.Widget;
 using AndroidX.ConstraintLayout.Widget;
@@ -180,8 +178,7 @@ namespace Hotel.Droid.Activities
 			GetServicesForReservation(reservationCode);
 
 			//Hide the Keyboard
-			InputMethodManager imm = (InputMethodManager)(this).GetSystemService(Context.InputMethodService);
-			imm?.HideSoftInputFromWindow(this.ParentView.WindowToken, HideSoftInputFlags.None);
+			this.HideKeyboard();
 		}
 
 		public void HandleRequestedServices(Type type, List<IRequestModel> serviceModels)
