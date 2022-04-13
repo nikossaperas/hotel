@@ -8,7 +8,6 @@ using Android.Views;
 using Android.Widget;
 using System.Reactive.Linq;
 using Xamarin.Essentials;
-using Android.Views.InputMethods;
 using AndroidX.AppCompat.Widget;
 using AndroidX.CardView.Widget;
 using AndroidX.Fragment.App;
@@ -225,8 +224,7 @@ namespace Hotel.Droid.Fragments
 				else
 				{
 					//Hide the keyboard!
-					InputMethodManager imm = (InputMethodManager)(this.Activity).GetSystemService(Context.InputMethodService);
-					imm.HideSoftInputFromWindow(base.View.WindowToken, HideSoftInputFlags.None);
+					(this.Activity as AbstractActivity)?.HideKeyboard();
 
 					reservationCodeEditText.Text = string.Empty;
 					UIHelper.ShowAlert(this.Activity, this.Activity.GetString(Resource.String.general_thank_you_message));
@@ -352,9 +350,9 @@ namespace Hotel.Droid.Fragments
 			{
 				reservationCodeEditText.Text = string.Empty;
 				UIHelper.ShowAlert(this.Activity, this.Activity.GetString(Resource.String.general_thank_you_message));
+
 				//Hide the keyboard!
-				InputMethodManager imm = (InputMethodManager)(this.Activity).GetSystemService(Context.InputMethodService);
-				imm?.HideSoftInputFromWindow(base.View.WindowToken, Android.Views.InputMethods.HideSoftInputFlags.None);
+				(this.Activity as AbstractActivity)?.HideKeyboard();
 			}
 
 			InitFlow();

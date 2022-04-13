@@ -22,7 +22,6 @@ using Firebase.Database;
 using Hotel.Droid.Interfaces;
 using Hotel.Droid.Listeners;
 using Google.Android.Material.Snackbar;
-using Android.Views.InputMethods;
 using System.Threading.Tasks;
 using Framework.Helpers;
 
@@ -116,8 +115,7 @@ namespace Hotel.Droid.Activities
 				});
 
 			//Hide the keyboard
-			InputMethodManager imm = (InputMethodManager)(this).GetSystemService(Context.InputMethodService);
-			imm?.HideSoftInputFromWindow(this.ParentView.WindowToken, HideSoftInputFlags.None);
+			this.HideKeyboard();
 
 			UpdateBasketButton();
 			BindSubscriptions();

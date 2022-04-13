@@ -121,7 +121,7 @@ namespace Hotel.Droid.Activities
 
 		public void ComlaintItemClick(string complaintId)
 		{
-			Complaint complaintModel = (this.ComplaintsRecycler.GetAdapter() as ComplaintsMonitorAdapter)?.GetModel()?.FirstOrDefault(c => c.Id == complaintId);
+			Complaint complaintModel = (this.ComplaintsRecycler.GetAdapter() as ComplaintsMonitorAdapter)?.GetModel()?.FirstOrDefault(c => c.Id == int.Parse(complaintId));
 
 			if (complaintModel == null)
 				return;

@@ -8,7 +8,6 @@ using Android.Widget;
 using AndroidX.ConstraintLayout.Widget;
 using Hotel.Droid.Helpers;
 using Framework.Common;
-using Android.Views.InputMethods;
 using System.Threading.Tasks;
 using Hotel.Droid.Services;
 using Xamarin.Essentials;
@@ -60,7 +59,7 @@ namespace Hotel.Droid.Activities
 
 		private void InitFlow()
 		{
-			HideKeyboard();
+			this.HideKeyboard();
 
 			_ = Task.Run(async () =>
 			{
@@ -91,17 +90,6 @@ namespace Hotel.Droid.Activities
 					});
 				}
 			});
-		}
-
-		private void HideKeyboard()
-		{
-			//Hide the keyboard		
-			var windowtoken = this.ParentView?.WindowToken;
-			if (windowtoken == null)
-				return;
-
-			InputMethodManager imm = (InputMethodManager)(this).GetSystemService(Context.InputMethodService);
-			imm?.HideSoftInputFromWindow(windowtoken, HideSoftInputFlags.None);
 		}
 
 		private void BindSubscriptions()

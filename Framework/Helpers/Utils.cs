@@ -16,7 +16,16 @@ namespace Framework.Helpers
 	public static class Utils
 	{
 		public static string DateFormatString = "dd/MM/yyyy";
-		public static string[] SunbedNumbers = new string[] { "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z" }; 
+		public static string[] SunbedNumbers = new string[] { "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z" };
+
+		public static List<List<T>> SplitListIntoSubListsOfNSize<T>(IList<T> source, int nSize)
+		{
+			return source
+				.Select((x, i) => new { Index = i, Value = x })
+				.GroupBy(x => x.Index / nSize)
+				.Select(x => x.Select(v => v.Value).ToList())
+				.ToList();
+		}
 
 		public static string GetPlatformSelectorPath(string reservationId)
 		{

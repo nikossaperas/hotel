@@ -514,8 +514,9 @@ namespace Hotel.iOS
                         return;
                     }
 
-                    var imagePixelsWidth = UIHelpers.GetPixelsFromPoints((int)this.BarProductsCell.ImageViewOne.Frame.Size.Width);
-                    var imagePixelsHeight = UIHelpers.GetPixelsFromPoints((int)this.BarProductsCell.ImageViewOne.Frame.Size.Height);
+                    //Use the same dimensions as in the item details activity
+                    var imagePixelsWidth = (int)(UIHelpers.GetPixelsFromPoints((int)UIHelpers.GetScreenWidth()) * 0.4);
+                    var imagePixelsHeight = 0;
 
 
                     if (!ServicesProvider.ImageKeysHolder.IsImageInCache($"{imageOneName}_{imagePixelsWidth}_{imagePixelsHeight}", Enums.ImageType.BarProduct.ToString()))
@@ -570,8 +571,9 @@ namespace Hotel.iOS
                         return;
                     }
 
-                    var imagePixelsWidth = UIHelpers.GetPixelsFromPoints((int)this.BarProductsCell.ImageViewTwo.Frame.Size.Width);
-                    var imagePixelsHeight = UIHelpers.GetPixelsFromPoints((int)this.BarProductsCell.ImageViewTwo.Frame.Size.Height);
+                    //Use the same dimensions as in the item details activity
+                    var imagePixelsWidth = (int)(UIHelpers.GetPixelsFromPoints((int)UIHelpers.GetScreenWidth()) * 0.4);
+                    var imagePixelsHeight = 0;
 
                     if (!ServicesProvider.ImageKeysHolder.IsImageInCache($"{imageTwoName}_{imagePixelsWidth}_{imagePixelsHeight}", Enums.ImageType.BarProduct.ToString()))
                         this.BarProductsCell.ImageViewTwo.Image = UIImage.FromBundle("WineImageLoading");

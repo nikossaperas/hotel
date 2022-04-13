@@ -118,8 +118,9 @@ namespace Hotel.Droid.Adapters
 			{
 				try
 				{
-					var imagePixelsWidth = DroidUtils.GetPixelsFromDP(itemHolder.ImageViewOne.Context, 72);
-					var imagePixelsHeight = DroidUtils.GetPixelsFromDP(itemHolder.ImageViewOne.Context, 144);
+					//Use the width used in the WineRequestItemDetailsActivity
+					var imagePixelsWidth = (int)(itemHolder.ImageViewOne.Context.Resources.DisplayMetrics.WidthPixels * 0.4);
+					var imagePixelsHeight = 0;
 
 					var drawableOne = await ImageService.Instance
 						 .LoadUrl(Urls.GetBarProductImageUrl(imageName, imagePixelsWidth, imagePixelsHeight))
@@ -162,8 +163,9 @@ namespace Hotel.Droid.Adapters
 			{
 				try
 				{
-					var imagePixelsWidth = DroidUtils.GetPixelsFromDP(itemHolder.ImageViewOne.Context, 72);
-					var imagePixelsHeight = DroidUtils.GetPixelsFromDP(itemHolder.ImageViewOne.Context, 144);
+					//Use the width used in the WineRequestItemDetailsActivity
+					var imagePixelsWidth = (int)(itemHolder.ImageViewOne.Context.Resources.DisplayMetrics.WidthPixels * 0.4);
+					var imagePixelsHeight = 0;
 
 					var drawableTwo = await ImageService.Instance
 						 .LoadUrl(Urls.GetBarProductImageUrl(imageName, imagePixelsWidth, imagePixelsHeight))

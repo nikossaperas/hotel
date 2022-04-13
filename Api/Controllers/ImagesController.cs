@@ -12,11 +12,11 @@ namespace Api.Controllers
 	{
 		private IWebHostEnvironment WebHostEnvironment { get; set; }
 		private IImageService ImageService { get; set; }
-
+		
 		public ImagesController(IImageService imageService, IWebHostEnvironment webHostEnvironment)
 		{
 			this.ImageService = imageService;
-			this.WebHostEnvironment = webHostEnvironment;
+			this.WebHostEnvironment = webHostEnvironment;			
 		}
 
 		[Route("Images/ECheckIn/IdentificationDocument/{filename}")]
@@ -165,6 +165,7 @@ namespace Api.Controllers
 				 
 		[Route("BarProductImages/{imageName}/{width}/{height}")]
 		[HttpGet]
+		//[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
 		public IActionResult GetBarProductImage(string imageName,int width,int height)
 		{
 			try
