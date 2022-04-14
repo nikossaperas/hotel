@@ -15,7 +15,7 @@ using TaskStackBuilder = Android.App.TaskStackBuilder;
 
 namespace Hotel.Droid.Services
 {
-    [Service]
+    [Service( Exported = true )]
     [IntentFilter(new[] { "com.google.firebase.MESSAGING_EVENT" })]
     [IntentFilter(new[] { "com.google.firebase.INSTANCE_ID_EVENT" })]
     public class HotelFirebaseMessagingService : FirebaseMessagingService
