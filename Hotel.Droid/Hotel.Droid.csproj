@@ -1687,7 +1687,7 @@
     <AndroidResource Include="Resources\layout\activity_add_breakfast_menu_category_photo.xml" />
   </ItemGroup>
   <ItemGroup>
-      <AndroidResource Include="Resources\layout\activity_reservations_monitor_two.xml">      
+      <AndroidResource Include="Resources\layout\activity_reservations_monitor.xml">      
           <SubType>Designer</SubType>
       </AndroidResource>
   </ItemGroup>
