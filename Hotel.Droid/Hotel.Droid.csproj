@@ -101,6 +101,7 @@
     <Compile Include="Activities\ECheckInTermsActivity.cs" />
     <Compile Include="Activities\HotelShopActivity.cs" />
     <Compile Include="Activities\PaymentsMonitorActivity.cs" />
+    <Compile Include="Activities\ReservationsMonitorActivity.cs" />
     <Compile Include="Activities\ServiceNotImplementedActivity.cs" />
     <Compile Include="Activities\ContactActivity.cs" />
     <Compile Include="Activities\DoNotDisturbActivity.cs" />

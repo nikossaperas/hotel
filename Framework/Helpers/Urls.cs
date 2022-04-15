@@ -287,6 +287,11 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/RespondToComplaint";
 		}
 
+		public static string GetCreateReservationUrl()
+        {
+			return $"https://{Constants.ApplicationDomain}/Reservations/GetQRCode";
+		}
+
 		public static string GetCurrentReservationsForRoomNumberUrl(string roomNumber)
 		{
 			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/Reservations/GetCurrentReservationsForRoomNumber/{roomNumber}");
