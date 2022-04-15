@@ -34,7 +34,7 @@ namespace Hotel.Droid.Activities
         {
             base.OnCreate(savedInstanceState);
 
-            SetContentView(Resource.Layout.activity_reservations_monitor);
+            SetContentView(Resource.Layout.activity_reservations_monitor_two);
 
             if (this.SupportActionBar == null)
                 return;

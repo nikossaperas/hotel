@@ -345,7 +345,7 @@
     <AndroidResource Include="Resources\font\Laila_Light.ttf" />
     <AndroidResource Include="Resources\font\Laila_Medium.ttf" />
     <AndroidResource Include="Resources\font\Laila_Regular.ttf" />
-    <AndroidResource Include="Resources\font\Laila_SemiBold.ttf" />
+    <AndroidResource Include="Resources\font\Laila_SemiBold.ttf" />    
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\layout\activity_main.xml">
@@ -1685,6 +1685,11 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\layout\activity_add_breakfast_menu_category_photo.xml" />
+  </ItemGroup>
+  <ItemGroup>
+      <AndroidResource Include="Resources\layout\activity_reservations_monitor_two.xml">      
+          <SubType>Designer</SubType>
+      </AndroidResource>
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
