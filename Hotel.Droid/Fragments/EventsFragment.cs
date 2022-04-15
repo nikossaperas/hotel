@@ -13,12 +13,12 @@ using Framework.Models;
 using Hotel.Droid.Listeners;
 using Hotel.Droid.Services;
 using Framework.Common;
+using Xamarin.Essentials;
 
 namespace Hotel.Droid.Fragments
 {
 	public class EventsFragment : AbstractFragment
-	{
-		private GetEventsTask getNotificationsTask;
+	{		
 		private RecyclerView notificationsRecycler;
 		private TextView txtMessage;
 		private ProgressBar progressBar;
@@ -41,9 +41,7 @@ namespace Hotel.Droid.Fragments
 			if (this.notificationsRecycler.GetLayoutManager() == null)
 				this.notificationsRecycler.SetLayoutManager(new LinearLayoutManager(this.Activity, LinearLayoutManager.Vertical, false));
 
-			this.notificationsRecycler.SaveEnabled = true;
-			this.notificationsRecycler.ClearOnScrollListeners();
-			this.notificationsRecycler.AddOnScrollListener(new EventsRecyclerScrollListener());
+			this.notificationsRecycler.SaveEnabled = true;			
 
 			if (this.itemDecoration != null)
 				this.notificationsRecycler.RemoveItemDecoration(this.itemDecoration);
@@ -51,18 +49,38 @@ namespace Hotel.Droid.Fragments
 			this.itemDecoration = new MarginItemDecoration((int)Resources.GetDimension(Resource.Dimension.recycler_items_space));
 			this.notificationsRecycler.AddItemDecoration(itemDecoration);
 
-			this.progressBar.Visibility = ViewStates.Visible;
-			this.notificationsRecycler.Visibility = ViewStates.Gone;
-			this.txtMessage.Visibility = ViewStates.Gone;
-
 			BindSubscriptions();
 			InitFlow();
 		}
 
 		private void InitFlow()
-		{
-			this.getNotificationsTask = new GetEventsTask(this);
-			this.getNotificationsTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+		{			
+			string eventsJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.Events.ToString());
+			if(!string.IsNullOrEmpty(eventsJsonString))
+            {
+				this.progressBar.Visibility = ViewStates.Gone;
+				this.txtMessage.Visibility = ViewStates.Gone;
+				this.notificationsRecycler.Visibility = ViewStates.Gone;
+
+				List<EventItem> eventItems = Newtonsoft.Json.JsonConvert.DeserializeObject<List<EventItem>>(eventsJsonString);
+				HandleModel(eventItems, null);
+			}
+            else
+            {
+				this.progressBar.Visibility = ViewStates.Visible;
+				this.txtMessage.Visibility = ViewStates.Gone;
+				this.notificationsRecycler.Visibility = ViewStates.Gone;
+
+				Task.Run(async () => {
+
+                    (string message, List<EventItem> evetnItems) result = await GetEvents();
+
+					MainThread.BeginInvokeOnMainThread(() => {
+						HandleModel(result.evetnItems, result.message); 
+					});
+
+				});
+			}
 		}
 
 		public void HandleModel(List<EventItem> notifications, string message)
@@ -96,17 +114,13 @@ namespace Hotel.Droid.Fragments
 			}
 		}
 
-
 		private void BindSubscriptions()
 		{
 
 		}
 
 		private void DisposeSubscriptions()
-		{
-			this.getNotificationsTask?.Cancel(true);
-			this.getNotificationsTask = null;
-
+		{			
 			this.notificationsRecycler?.ClearOnScrollListeners();
 			this.notificationsRecycler?.SetLayoutManager(null);
 			
@@ -124,100 +138,46 @@ namespace Hotel.Droid.Fragments
 		{
 			DisposeSubscriptions();
 			base.OnStop();
-		}
+		}	
 
-		public class EventsRecyclerScrollListener : RecyclerView.OnScrollListener
-		{
-			public EventsRecyclerScrollListener()
-			{
+		private async Task<(string message, List<EventItem> evetnItems)> GetEvents()
+        {
+			HotelHttpClient httpClient = null;
+            try
+            {
+				httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+				HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetEventsUrl());
+				if (!resultsResponse.IsSuccessStatusCode)
+					throw new Exception();
 
+				string eventsJsonString = resultsResponse.Content.ReadAsStringAsync().Result;
+
+				if (string.IsNullOrEmpty(eventsJsonString))
+					throw new Exception();
+
+				ServicesProvider.Cache.Set(Enums.CacheItem.Events.ToString(), eventsJsonString, DroidUtils.GetTimespanUntilStaticContentExpiration());
+
+				List<EventItem> events = Newtonsoft.Json.JsonConvert.DeserializeObject<List<EventItem>>(eventsJsonString);
+
+				return (null, events);
 			}
-
-			public override void OnScrollStateChanged(RecyclerView recyclerView, int newState)
-			{
-				base.OnScrollStateChanged(recyclerView, newState);
-				switch (newState)
+			catch(Exception ex)
+            {
+				//No internet connection
+				if (ex.InnerException is Java.Net.UnknownHostException)
 				{
-					case RecyclerView.ScrollStateDragging:
-						{
-							//ImageService.Instance.SetPauseWork(true);
-							break;
-						}
-					case RecyclerView.ScrollStateIdle:
-						{
-							//ImageService.Instance.SetPauseWork(false);
-							break;
-						}
+					return (message:this.GetString(Resource.String.no_internet_error), null);
+				}
+				//Any other error
+				else
+				{
+					return (this.GetString(Resource.String.general_error),null);
 				}
 			}
-		}
-
-		private class GetEventsTask : AsyncTask
-		{
-			private WeakReference<EventsFragment> notificationsFragment;
-			private List<EventItem> Notifications;
-			private string Message;
-
-			public GetEventsTask(EventsFragment fragment)
-			{
-				this.notificationsFragment = new WeakReference<EventsFragment>(fragment);
-			}
-
-			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
-			{
-				HotelHttpClient httpClient = null;
-				try
-				{
-					string eventsJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.Events.ToString());
-					if (!string.IsNullOrEmpty(eventsJsonString))
-					{
-						this.Notifications = Newtonsoft.Json.JsonConvert.DeserializeObject<List<EventItem>>(eventsJsonString);
-						return null;
-					}
-
-					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-					Func<Task> GetModels = async () =>
-					{
-						HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetEventsUrl());
-						string eventsJsonString = resultsResponse.Content.ReadAsStringAsync().Result;
-
-						if (!string.IsNullOrEmpty(eventsJsonString))
-							ServicesProvider.Cache.Set(Enums.CacheItem.Events.ToString(), eventsJsonString, DroidUtils.GetTimespanUntilStaticContentExpiration());
-
-						this.Notifications = Newtonsoft.Json.JsonConvert.DeserializeObject<List<EventItem>>(eventsJsonString);
-					};
-
-					GetModels().Wait();
-				}
-				catch (Exception ex)
-				{
-					this.notificationsFragment.TryGetTarget(out EventsFragment notificationsfragment);
-					if (notificationsfragment != null)
-					{
-						//No internet connection
-						if (ex.InnerException is Java.Net.UnknownHostException)
-						{
-							this.Message = notificationsfragment.GetString(Resource.String.no_internet_error);
-						}
-						//Any other error
-						else
-						{
-							this.Message = notificationsfragment.GetString(Resource.String.general_error);
-						}
-					}
-				}
-				finally
-				{
-					httpClient?.Dispose();
-				}
-				return null;
-			}
-
-			protected override void OnPostExecute(Java.Lang.Object result)
-			{
-				this.notificationsFragment.TryGetTarget(out EventsFragment fragment);
-				fragment?.HandleModel(this.Notifications, this.Message);
-			}
-		}
+            finally
+            {
+				httpClient?.Dispose();
+            }
+		}		
 	}
 }
