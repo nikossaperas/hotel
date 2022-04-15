@@ -9,6 +9,13 @@ using Google.Android.Material.TextField;
 using Hotel.Droid.Helpers;
 using System;
 using System.Globalization;
+using Framework.Helpers;
+using System.Threading.Tasks;
+using Framework.Models;
+using Xamarin.Essentials;
+using Newtonsoft.Json;
+using System.Net.Http;
+using System.Text;
 
 namespace Hotel.Droid.Activities
 {
@@ -18,7 +25,10 @@ namespace Hotel.Droid.Activities
         private TextInputEditText FromDateEditText;
         private TextInputEditText ToDateEditText;
         private TextInputEditText RoomNumberEditText;
+        private TextInputEditText EmailEditText;
         private Button SubmitButton;
+        private ProgressBar SubmitProgressBar;
+        private ClickRegulator ReservationsMonitorClickRegulator;
 
         protected override void OnCreate(Bundle savedInstanceState)
         {
@@ -53,9 +63,13 @@ namespace Hotel.Droid.Activities
             this.ToDateEditText = FindViewById<TextInputEditText>(Resource.Id.reservations_monitor_todate_text_edit_text);
             this.SubmitButton = FindViewById<Button>(Resource.Id.reservations_monitor_submit_btn);
             this.RoomNumberEditText = FindViewById<TextInputEditText>(Resource.Id.reservations_monitor_room_number_text_edit_text);
+            this.EmailEditText = FindViewById<TextInputEditText>(Resource.Id.reservations_monitor_email_text_edit_text);
+            this.SubmitProgressBar = FindViewById<ProgressBar>(Resource.Id.reservations_monitor_submit_progressbar);
 
             if (this.ParentView == null || this.FromDateEditText == null ||
-                this.ToDateEditText == null || this.SubmitButton == null || this.RoomNumberEditText == null)
+                this.ToDateEditText == null || this.SubmitButton == null ||
+                this.RoomNumberEditText == null || this.EmailEditText == null ||
+                this.SubmitProgressBar == null)
                 return;
 
             BindSubscriptions();
@@ -69,39 +83,131 @@ namespace Hotel.Droid.Activities
 
         private void BindSubscriptions()
         {
+            this.ReservationsMonitorClickRegulator = new ClickRegulator();
+
             this.FromDateEditText.Click += FromDateEditText_Click;
             this.ToDateEditText.Click += ToDateEditText_Click;
             this.SubmitButton.Click += SubmitButton_Click;
         }
 
-        private void SubmitButton_Click(object sender, EventArgs e)
+        private async void SubmitButton_Click(object sender, EventArgs e)
         {
-            if (DateTime.TryParseExact(this.FromDateEditText.Text, "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime fromDateTime) &&
-                DateTime.TryParseExact(this.ToDateEditText.Text, "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime toDateTime))
+            if (this.ReservationsMonitorClickRegulator.GetAndSet(nameof(ReservationsMonitorActivity)))
+                return;
+
+            if (string.IsNullOrEmpty(this.FromDateEditText.Text) || string.IsNullOrEmpty(this.ToDateEditText.Text))
+            {
+                UIHelper.ShowSnackBar(this, "Start Date and End Date are required", Snackbar.LengthShort);
+                this.ReservationsMonitorClickRegulator.Reset(nameof(ReservationsMonitorActivity));
+                return;
+            }
+
+            if (string.IsNullOrEmpty(this.RoomNumberEditText.Text))
+            {
+                UIHelper.ShowSnackBar(this, "Room number is required", Snackbar.LengthShort);
+                this.ReservationsMonitorClickRegulator.Reset(nameof(ReservationsMonitorActivity));
+                return;
+            }
+
+            if (!string.IsNullOrEmpty(this.EmailEditText.Text) && !Utils.IsValidEmail(this.EmailEditText.Text))
+            {
+                UIHelper.ShowSnackBar(this, "Invalid Email", Snackbar.LengthShort);
+                this.ReservationsMonitorClickRegulator.Reset(nameof(ReservationsMonitorActivity));
+                return;
+            }
+
+            if (DateTime.TryParseExact(this.FromDateEditText.Text, Utils.DateFormatString, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime fromDateTime) &&
+                DateTime.TryParseExact(this.ToDateEditText.Text, Utils.DateFormatString, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime toDateTime))
             {
                 if (toDateTime < fromDateTime)
                 {
                     UIHelper.ShowSnackBar(this, "Start Date must be before End Date", Snackbar.LengthShort);
+                    this.ReservationsMonitorClickRegulator.Reset(nameof(ReservationsMonitorActivity));
                     return;
                 }
             }
             else
             {
                 UIHelper.ShowSnackBar(this, "Invalid Dates", Snackbar.LengthShort);
+                this.ReservationsMonitorClickRegulator.Reset(nameof(ReservationsMonitorActivity));
                 return;
             }
+                      
+            this.SubmitProgressBar.Visibility = ViewStates.Visible;
 
-            if(string.IsNullOrEmpty(this.RoomNumberEditText.Text))
+            string roomNumber = this.RoomNumberEditText.Text;
+            string email = this.EmailEditText.Text;
+
+            await Task.Run(async () =>
             {
-                UIHelper.ShowSnackBar(this, "Invalid Room Number", Snackbar.LengthShort);
-                return;
+                string message = await CreateReservation(new CreateReservationRequest { CheckInDate = fromDateTime, CheckOutDate = toDateTime, RoomNumber = roomNumber, EMail = email });
+
+                MainThread.BeginInvokeOnMainThread(() =>
+                {
+                    this.HideKeyboard();
+
+                    UIHelper.ShowSnackBar(this, message ?? "Pass created!", Snackbar.LengthShort);
+
+                    this.FromDateEditText.Text = string.Empty;
+                    this.ToDateEditText.Text = string.Empty;
+                    this.RoomNumberEditText.Text = string.Empty;
+                    this.EmailEditText.Text = string.Empty;
+
+                    this.SubmitProgressBar.Visibility = ViewStates.Gone;
+                });
+            });
+
+            this.ReservationsMonitorClickRegulator.Reset(nameof(ReservationsMonitorActivity));
+        }
+
+        private async Task<string> CreateReservation(CreateReservationRequest createReservationRequest)
+        {
+            string message = null;
+
+            var httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+            try
+            {
+                string serverApiToken = await SecureStorage.GetAsync("ServerAPIToken");
+                httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverApiToken);
+
+                string partnerToken = await SecureStorage.GetAsync("PartnerToken");
+                httpClient.DefaultRequestHeaders.Add("PartnerToken", partnerToken);
+
+                string jsonContent = JsonConvert.SerializeObject(createReservationRequest);
+                StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+
+                HttpResponseMessage result = await httpClient.PostAsync(Urls.GetCreateReservationUrl(), content);
+
+                if (!result.IsSuccessStatusCode)
+                    throw new Exception();
+
+            }
+            catch (Exception ex)
+            {
+                //No internet connection
+                if (ex.InnerException is Java.Net.UnknownHostException)
+                {
+                    message = this.GetString(Resource.String.no_internet_error);
+                }
+                //Any other error
+                else
+                {
+                    message = this.GetString(Resource.String.general_error);
+                }
+            }
+            finally
+            {
+                httpClient?.Dispose();
             }
 
-            //TODO: Make the Call to the server
+            return message;
         }
 
         private void ToDateEditText_Click(object sender, EventArgs e)
         {
+            if (this.ReservationsMonitorClickRegulator.GetAndSet(nameof(ReservationsMonitorActivity)))
+                return;
+
             DateTime localDateTime;
 
             if (DateTime.TryParseExact(this.ToDateEditText.Text, "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime toDateTime))
@@ -110,10 +216,15 @@ namespace Hotel.Droid.Activities
                 localDateTime = DroidUtils.GetCurrentLocalDateTime();
 
             new DatePickerDialog(this, new ToDateSetListener(this), localDateTime.Year, localDateTime.Month - 1, localDateTime.Day).Show();
+
+            this.ReservationsMonitorClickRegulator.Reset(nameof(ReservationsMonitorActivity));
         }
 
         private void FromDateEditText_Click(object sender, EventArgs e)
         {
+            if (this.ReservationsMonitorClickRegulator.GetAndSet(nameof(ReservationsMonitorActivity)))
+                return;
+
             DateTime localDateTime;
 
             if (DateTime.TryParseExact(this.FromDateEditText.Text, "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime fromDateTime))
@@ -122,6 +233,8 @@ namespace Hotel.Droid.Activities
                 localDateTime = DroidUtils.GetCurrentLocalDateTime();
 
             new DatePickerDialog(this, new FromDateSetListener(this), localDateTime.Year, localDateTime.Month - 1, localDateTime.Day).Show();
+
+            this.ReservationsMonitorClickRegulator.Reset(nameof(ReservationsMonitorActivity));
         }
 
         public void FromDateSet(string fromDate)
@@ -142,6 +255,9 @@ namespace Hotel.Droid.Activities
 
         public void DisposeSubscriptions()
         {
+            this.ReservationsMonitorClickRegulator?.Dispose();
+            this.ReservationsMonitorClickRegulator = null;
+
             this.FromDateEditText.Click -= FromDateEditText_Click;
             this.ToDateEditText.Click -= ToDateEditText_Click;
             this.SubmitButton.Click -= SubmitButton_Click;
@@ -165,7 +281,7 @@ namespace Hotel.Droid.Activities
             void DatePickerDialog.IOnDateSetListener.OnDateSet(DatePicker view, int year, int month, int dayOfMonth)
             {
                 if (this.weakActivity.TryGetTarget(out ReservationsMonitorActivity activity))
-                    activity.FromDateSet($"{dayOfMonth}/{(month+1).ToString("00")}/{year}");
+                    activity.FromDateSet($"{dayOfMonth}/{(month + 1).ToString("00")}/{year}");
             }
         }
 
