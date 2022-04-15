@@ -1,0 +1,154 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<androidx.constraintlayout.widget.ConstraintLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/activity_reservations_monitor_constraint_layout"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:background="@color/colorBackground">
+
+	<androidx.cardview.widget.CardView
+		android:id="@+id/reservations_monitor_cardview"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_margin="10dp"
+		app:cardElevation="4dp"
+		app:cardCornerRadius="4dp"
+		app:cardBackgroundColor="@color/colorBackground"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintTop_toTopOf="parent">
+
+		<androidx.constraintlayout.widget.ConstraintLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content">
+
+			<androidx.constraintlayout.widget.Guideline
+				android:id="@+id/reservations_monitor_guideline"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:orientation="vertical"
+				app:layout_constraintGuide_percent="0.5"/>
+
+			<com.google.android.material.textfield.TextInputLayout
+				android:id="@+id/reservations_monitor_fromdate_text_input_layout"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:layout_margin="8dp"
+				android:theme="@style/TextInputLayoutAppearance"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintEnd_toStartOf="@+id/reservations_monitor_guideline"
+				app:layout_constraintTop_toTopOf="parent">
+
+				<com.google.android.material.textfield.TextInputEditText
+					android:id="@+id/reservations_monitor_fromdate_text_edit_text"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:longClickable="false"
+					android:focusable="false"
+					android:maxLines="1"
+					android:gravity="center"
+					android:inputType="textCapSentences|textNoSuggestions"
+					android:hint="Start Date"/>
+
+			</com.google.android.material.textfield.TextInputLayout>
+
+			<com.google.android.material.textfield.TextInputLayout
+				android:id="@+id/reservations_monitor_todate_text_input_layout"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:layout_margin="8dp"
+				android:theme="@style/TextInputLayoutAppearance"
+				app:layout_constraintStart_toEndOf="@+id/reservations_monitor_guideline"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintTop_toTopOf="parent">
+
+				<com.google.android.material.textfield.TextInputEditText
+					android:id="@+id/reservations_monitor_todate_text_edit_text"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:longClickable="false"
+					android:focusable="false"
+					android:maxLines="1"
+					android:gravity="center"
+					android:inputType="textCapSentences|textNoSuggestions"
+					android:hint="End Date"/>
+
+			</com.google.android.material.textfield.TextInputLayout>
+
+			<com.google.android.material.textfield.TextInputLayout
+				android:id="@+id/reservations_monitor_room_number_text_input_layout"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:layout_margin="8dp"
+				android:theme="@style/TextInputLayoutAppearance"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintEnd_toStartOf="@+id/reservations_monitor_guideline"
+				app:layout_constraintTop_toBottomOf="@+id/reservations_monitor_fromdate_text_input_layout">
+
+				<com.google.android.material.textfield.TextInputEditText
+					android:id="@+id/reservations_monitor_room_number_text_edit_text"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:maxLines="1"
+					android:gravity="left"
+					android:inputType="textCapSentences|textNoSuggestions"
+					android:hint="Room Number"/>
+
+			</com.google.android.material.textfield.TextInputLayout>
+
+			<com.google.android.material.textfield.TextInputLayout
+				android:id="@+id/reservations_monitor_email_text_input_layout"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:layout_margin="8dp"
+				android:theme="@style/TextInputLayoutAppearance"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintEnd_toStartOf="@+id/reservations_monitor_guideline"
+				app:layout_constraintTop_toBottomOf="@+id/reservations_monitor_room_number_text_input_layout">
+
+				<com.google.android.material.textfield.TextInputEditText
+					android:id="@+id/reservations_monitor_email_text_edit_text"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:maxLines="1"
+					android:gravity="left"
+					android:inputType="textCapSentences|textNoSuggestions"
+					android:hint="Email"/>
+
+			</com.google.android.material.textfield.TextInputLayout>
+
+			<Button
+				android:id="@+id/reservations_monitor_submit_btn"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:background="@drawable/button_ripple"
+				android:textColor="@android:color/white"
+				android:text="Create"
+				android:layout_margin="5dp"
+				app:layout_constraintTop_toBottomOf="@+id/reservations_monitor_email_text_input_layout"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintStart_toStartOf="parent">
+			</Button>
+
+			<ProgressBar
+				android:id="@+id/reservations_monitor_submit_progressbar"
+				style="?android:attr/progressBarStyleSmall"
+				android:theme="@style/AppTheme.WhiteAccent"
+				android:layout_width="45dp"
+				android:layout_height="45dp"
+				android:padding="5dp"
+				android:visibility="gone"
+				android:elevation="10dp"
+				app:elevation="10dp"
+				app:layout_constraintStart_toStartOf="@+id/reservations_monitor_submit_btn"
+				app:layout_constraintEnd_toEndOf="@+id/reservations_monitor_submit_btn"
+				app:layout_constraintTop_toTopOf="@+id/reservations_monitor_submit_btn"
+				app:layout_constraintBottom_toBottomOf="@+id/reservations_monitor_submit_btn"/>
+
+		</androidx.constraintlayout.widget.ConstraintLayout>
+
+	</androidx.cardview.widget.CardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
