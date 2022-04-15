@@ -16699,7 +16699,7 @@ namespace Hotel.Droid
 			public const int activity_payment_method_selection = 2131558466;
 			
 			// aapt resource value: 0x7F0D0044
-			public const int activity_reservations_monitor_two = 2131558468;
+			public const int activity_reservations_monitor = 2131558468;
 			
 			// aapt resource value: 0x7F0D0045
 			public const int activity_service_not_implemented = 2131558469;
