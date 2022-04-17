@@ -52,6 +52,8 @@ namespace Hotel.iOS
 
         private void InitFlow()
         {
+            this.EventsTitleLabel.Text = $"{iOSUtils.GetCurrentLocalDateTime().Year} Events";
+
             string eventsJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.Events.ToString());
             if (!string.IsNullOrEmpty(eventsJsonString))
             {

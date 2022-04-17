@@ -16,6 +16,9 @@ namespace Hotel.iOS
 		UIKit.UILabel EventsErrorMessageLabel { get; set; }
 
 		[Outlet]
+		UIKit.UILabel EventsTitleLabel { get; set; }
+
+		[Outlet]
 		[GeneratedCode ("iOS Designer", "1.0")]
 		UIKit.UIActivityIndicatorView EventsUIActivityIndicator { get; set; }
 
@@ -38,6 +41,11 @@ namespace Hotel.iOS
 			if (EventsErrorMessageLabel != null) {
 				EventsErrorMessageLabel.Dispose ();
 				EventsErrorMessageLabel = null;
+			}
+
+			if (EventsTitleLabel != null) {
+				EventsTitleLabel.Dispose ();
+				EventsTitleLabel = null;
 			}
 		}
 	}
