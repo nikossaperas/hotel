@@ -13,13 +13,13 @@ using Hotel.iOS.Services;
 using Framework.Common;
 using Microsoft.AppCenter.Analytics;
 using Hotel.iOS.Interfaces;
+using Framework.Models;
+using Xamarin.Essentials;
 
 namespace Hotel.iOS
 {
     public partial class EventsViewController : AbstractViewController
     {
-        private CancellationTokenSource GetEventsCTS { get; set; }
-
         public EventsViewController(IntPtr handle) : base(handle)
         {
         }
@@ -35,10 +35,6 @@ namespace Hotel.iOS
             base.ViewWillAppear(animated);
 
             this.NavigationController.NavigationBar.Hidden = true;
-            //if (this.NavigationController.NavigationBar.TopItem != null)
-            //{
-            //    this.NavigationController.NavigationBar.TopItem.Title = "Events";
-            //}
 
             BindSubscriptions();
             InitFlow();
@@ -56,62 +52,53 @@ namespace Hotel.iOS
 
         private void InitFlow()
         {
-            if (this.EventsUITableView?.Source!=null)
-                return;
-
-            EventsUIActivityIndicator.Hidden = false;
-            EventsUIActivityIndicator.StartAnimating();
-
-            Task.Run(async () =>
+            string eventsJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.Events.ToString());
+            if (!string.IsNullOrEmpty(eventsJsonString))
             {
-                try
+                EventsUIActivityIndicator.Hidden = true;
+                EventsUIActivityIndicator.StopAnimating();
+                this.EventsUITableView.Hidden = true;
+                //Hide the error messsage!
+
+                List<EventItem> eventItems = Newtonsoft.Json.JsonConvert.DeserializeObject<List<EventItem>>(eventsJsonString);
+                HandleModel(eventItems, null);
+            }
+            else
+            {
+                EventsUIActivityIndicator.Hidden = false;
+                EventsUIActivityIndicator.StartAnimating();
+                this.EventsUITableView.Hidden = true;
+                //Hide the error messsage!
+
+                Task.Run(async () =>
                 {
-                    List<Notification> events;
-                    string eventsJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.Events.ToString());
-                    if (!string.IsNullOrEmpty(eventsJsonString))
+
+                    (string message, List<EventItem> evetnItems) result = await GetEvents();
+
+                    MainThread.BeginInvokeOnMainThread(() =>
                     {
-                        events = Newtonsoft.Json.JsonConvert.DeserializeObject<List<Notification>>(eventsJsonString);
 
-                        Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
-                        {
-                            EventsUIActivityIndicator.Hidden = true;
-                            EventsUIActivityIndicator.StopAnimating();
-                            HandleModel(events);
-                        });
+                        if (!UIHelpers.IsViewControllerVisible(this))
+                            return;
 
-                        return;
-                    }
-
-                    this.GetEventsCTS = new CancellationTokenSource();
-                    eventsJsonString = await iOSUtils.GetJson(Urls.GetEventsUrl(), this.GetEventsCTS.Token, null);
-
-                    if (string.IsNullOrEmpty(eventsJsonString))
-                        return;
-
-                    if (!string.IsNullOrEmpty(eventsJsonString))
-                        ServicesProvider.Cache.Set(Enums.CacheItem.Events.ToString(), eventsJsonString, iOSUtils.GetTimespanUntilStaticContentExpiration());
-
-                    events = Newtonsoft.Json.JsonConvert.DeserializeObject<List<Notification>>(eventsJsonString);
-
-                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
-                    {
-                        EventsUIActivityIndicator.Hidden = true;
-                        EventsUIActivityIndicator.StopAnimating();
-                        HandleModel(events);
+                        HandleModel(result.evetnItems, result.message);
                     });
-                }
-                catch (Exception ex)
-                {
-                    Crashes.TrackError(ex);
+                });
+            }
+        }
 
-                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
-                    {
-                        EventsUIActivityIndicator.Hidden = true;
-                        EventsUIActivityIndicator.StopAnimating();
-                        ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
-                    });
-                }
-            });
+        private async Task<(string message, List<EventItem> evetnItems)> GetEvents()
+        {
+            string eventsJsonString = await iOSUtils.GetJson(Urls.GetEventsUrl(), CancellationToken.None, null);
+
+            if (string.IsNullOrEmpty(eventsJsonString))
+                return (iOSConstants.GeneralErrorMessage, null);
+
+            ServicesProvider.Cache.Set(Enums.CacheItem.Events.ToString(), eventsJsonString, iOSUtils.GetTimespanUntilStaticContentExpiration());
+
+            List<EventItem> events = Newtonsoft.Json.JsonConvert.DeserializeObject<List<EventItem>>(eventsJsonString);
+
+            return (null, events);
         }
 
         public void HandleEventSelected(int itemIndex)
@@ -142,10 +129,23 @@ namespace Hotel.iOS
             }
         }
 
-        public void HandleModel(List<Notification> events)
+        public void HandleModel(List<EventItem> events, string message)
         {
-            this.EventsUITableView.Source = new EventsTableViewSource(this,events);
-            this.EventsUITableView.ReloadData();
+            EventsUIActivityIndicator.Hidden = true;
+            EventsUIActivityIndicator.StopAnimating();
+
+            if (!string.IsNullOrEmpty(message))
+            {
+                //Show the error messsage!
+                this.EventsUITableView.Hidden = true;
+            }
+            else
+            {
+                //Hide the error messsage!
+                this.EventsUITableView.Hidden = false;
+                this.EventsUITableView.Source = new EventsTableViewSource(this, events);
+                this.EventsUITableView.ReloadData();
+            }
         }
 
         public override void BindSubscriptions()
@@ -155,9 +155,6 @@ namespace Hotel.iOS
 
         public override void DisposeSubscriptions()
         {
-            this.GetEventsCTS?.Cancel(true);
-            this.GetEventsCTS = null;
-
             //Dispose all click subscriptions on all cells!
             for (int s = 0; s < this.EventsUITableView.NumberOfSections(); s++)
             {
@@ -202,9 +199,9 @@ namespace Hotel.iOS
         private class EventsTableViewSource : UITableViewSource
         {
             private WeakReference<EventsViewController> WeakEventsViewController;
-            private List<Notification> Events;
+            private List<EventItem> Events;
 
-            public EventsTableViewSource(EventsViewController eventsViewController, List<Notification> events)
+            public EventsTableViewSource(EventsViewController eventsViewController, List<EventItem> events)
             {
                 this.WeakEventsViewController = new WeakReference<EventsViewController>(eventsViewController);
                 this.Events = events;
