@@ -11,10 +11,10 @@ using UIKit;
 using Framework.Helpers;
 using Hotel.iOS.Services;
 using Framework.Common;
-using Microsoft.AppCenter.Analytics;
 using Hotel.iOS.Interfaces;
 using Framework.Models;
 using Xamarin.Essentials;
+using Microsoft.AppCenter.Analytics;
 
 namespace Hotel.iOS
 {
@@ -58,7 +58,7 @@ namespace Hotel.iOS
                 EventsUIActivityIndicator.Hidden = true;
                 EventsUIActivityIndicator.StopAnimating();
                 this.EventsUITableView.Hidden = true;
-                //Hide the error messsage!
+                this.EventsErrorMessageLabel.Hidden = true;
 
                 List<EventItem> eventItems = Newtonsoft.Json.JsonConvert.DeserializeObject<List<EventItem>>(eventsJsonString);
                 HandleModel(eventItems, null);
@@ -68,7 +68,7 @@ namespace Hotel.iOS
                 EventsUIActivityIndicator.Hidden = false;
                 EventsUIActivityIndicator.StartAnimating();
                 this.EventsUITableView.Hidden = true;
-                //Hide the error messsage!
+                this.EventsErrorMessageLabel.Hidden = true;
 
                 Task.Run(async () =>
                 {
@@ -136,12 +136,13 @@ namespace Hotel.iOS
 
             if (!string.IsNullOrEmpty(message))
             {
-                //Show the error messsage!
+                this.EventsErrorMessageLabel.Hidden = false;
+                this.EventsErrorMessageLabel.Text = message;
                 this.EventsUITableView.Hidden = true;
             }
             else
             {
-                //Hide the error messsage!
+                this.EventsErrorMessageLabel.Hidden = true;
                 this.EventsUITableView.Hidden = false;
                 this.EventsUITableView.Source = new EventsTableViewSource(this, events);
                 this.EventsUITableView.ReloadData();

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="19529" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES" initialViewController="228">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="20037" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES" initialViewController="228">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19519"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="collection view cell content view" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -3340,11 +3340,19 @@
                                 <rect key="frame" x="188.5" y="429.5" width="37" height="37"/>
                                 <color key="color" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                             </activityIndicatorView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="7m9-pq-pXE" userLabel="Events Error Mesage Label">
+                                <rect key="frame" x="186" y="437" width="42" height="22.5"/>
+                                <fontDescription key="fontDescription" name="Futura-Medium" family="Futura" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
                         </subviews>
                         <color key="backgroundColor" red="0.99995630979537997" green="0.99902325868606601" blue="0.96872073411941495" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
                             <constraint firstItem="zk2-h8-383" firstAttribute="centerY" secondItem="27566" secondAttribute="centerY" id="0rb-5J-SrI"/>
+                            <constraint firstItem="7m9-pq-pXE" firstAttribute="centerY" secondItem="27566" secondAttribute="centerY" id="2Wn-p5-0Xw"/>
                             <constraint firstItem="zk2-h8-383" firstAttribute="centerX" secondItem="27566" secondAttribute="centerX" id="8nY-Mr-iEg"/>
+                            <constraint firstItem="7m9-pq-pXE" firstAttribute="centerX" secondItem="27566" secondAttribute="centerX" id="GgA-wL-r6O"/>
                             <constraint firstItem="oKG-X7-fTs" firstAttribute="centerY" secondItem="27566" secondAttribute="centerY" id="cVo-aU-cCu"/>
                             <constraint firstItem="oKG-X7-fTs" firstAttribute="centerX" secondItem="27566" secondAttribute="centerX" id="dyq-yS-kAH"/>
                             <constraint firstItem="zk2-h8-383" firstAttribute="height" secondItem="27566" secondAttribute="height" id="iQX-34-1c9"/>
@@ -3352,6 +3360,7 @@
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="EventsErrorMessageLabel" destination="7m9-pq-pXE" id="lc9-QU-OCr"/>
                         <outlet property="EventsUIActivityIndicator" destination="oKG-X7-fTs" id="name-outlet-oKG-X7-fTs"/>
                         <outlet property="EventsUITableView" destination="zk2-h8-383" id="name-outlet-zk2-h8-383"/>
                     </connections>
