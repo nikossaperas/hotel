@@ -50,8 +50,7 @@ namespace Api.Services.Events
 				if (eventTakingPlaceToday != null)
 				{
 					await this.NotificationsService.SaveNotification(greeceLocalDateTime.Date, Enums.NotificationType.Event);
-
-					//Sending tag null to include everyone!
+										
 					this.Logger.LogInformation($"Sending event notification on {Utils.GetCurrentLocalDateTime():dd/MM/yyyy HH:mm} to everyone");
 
 					//Sending tag null to include everyone!

@@ -13,7 +13,6 @@ using System.Reactive.Linq;
 using Android.App;
 using Android.Content.PM;
 using Android.Runtime;
-using Android.Views.InputMethods;
 using AndroidX.ConstraintLayout.Widget;
 using AndroidX.RecyclerView.Widget;
 using FFImageLoading;
@@ -144,8 +143,7 @@ namespace Hotel.Droid.Activities
 			}
 
 			//Hide the keyboard
-			InputMethodManager imm = (InputMethodManager)(this).GetSystemService(Context.InputMethodService);
-			imm?.HideSoftInputFromWindow(this.ParentView.WindowToken, HideSoftInputFlags.None);
+			this.HideKeyboard();
 
 			BindSubscriptions();
 			InitFlow();

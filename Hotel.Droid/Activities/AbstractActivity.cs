@@ -3,6 +3,7 @@ using Android.Content;
 using Android.OS;
 using Android.Runtime;
 using Android.Views;
+using Android.Views.InputMethods;
 using AndroidX.AppCompat.App;
 using FFImageLoading;
 using Google.Android.Material.Snackbar;
@@ -26,6 +27,17 @@ namespace Hotel.Droid.Activities
 		{
 			Xamarin.Essentials.Platform.OnRequestPermissionsResult(requestCode, permissions, grantResults);
 			base.OnRequestPermissionsResult(requestCode, permissions, grantResults);
+		}
+
+		public void HideKeyboard()
+		{
+			//Hide the keyboard		
+			var windowtoken = this.ParentView?.WindowToken;
+			if (windowtoken == null)
+				return;
+
+			InputMethodManager imm = (InputMethodManager)(this).GetSystemService(Context.InputMethodService);
+			imm?.HideSoftInputFromWindow(windowtoken, HideSoftInputFlags.None);
 		}
 
 		public override bool OnOptionsItemSelected(IMenuItem item)

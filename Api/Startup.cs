@@ -30,7 +30,7 @@ namespace Api
 		{
 			Configuration = configuration;
 		}
-
+		
 		public IConfiguration Configuration { get; }
 
 		public void ConfigureContainer(ContainerBuilder builder)
@@ -94,7 +94,7 @@ namespace Api
 
 			services.AddMvc()
 				.AddViewLocalization(LanguageViewLocationExpanderFormat.Suffix)
-				.AddDataAnnotationsLocalization();
+				.AddDataAnnotationsLocalization();			
 		}
 
 		// This method gets called by the runtime. Use this method to configure the HTTP request pipeline.

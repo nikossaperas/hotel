@@ -37,8 +37,8 @@
                 android:id="@+id/btn_echeckin_submit"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:visibility="gone"                 
-                android:textColor="@android:color/white"                
+                android:visibility="gone"
+                android:textColor="@android:color/white"
                 android:layout_marginRight="32dp"
                 android:layout_marginLeft="32dp"
                 android:layout_marginTop="12dp"
@@ -119,7 +119,7 @@
                         android:id="@+id/btn_airbnb_submit"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                         android:background="@drawable/button_ripple"
+                        android:background="@drawable/button_ripple"
                         android:textColor="@android:color/white"
                         android:text="Send"
                         android:layout_margin="5dp"
@@ -167,16 +167,29 @@
                     android:layout_height="match_parent">
 
                     <Button
-                        android:id="@+id/btn_partner_administration"
+                        android:id="@+id/btn_partner_reservations"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@color/colorPrimary"
                         android:textColor="@android:color/white"
-                        android:text="Services Monitor"
+                        android:text="Pass"
                         android:layout_margin="5dp"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent">
+                    </Button>
+
+                    <Button
+                        android:id="@+id/btn_partner_services"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/colorPrimary"
+                        android:textColor="@android:color/white"
+                        android:text="Services"
+                        android:layout_margin="5dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/btn_partner_reservations">
                     </Button>
 
                     <Button
@@ -185,33 +198,33 @@
                         android:layout_height="wrap_content"
                         android:background="@color/colorPrimary"
                         android:textColor="@android:color/white"
-                        android:text="Payments Monitor"
+                        android:text="Payments"
                         android:layout_margin="5dp"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/btn_partner_administration">
+                        app:layout_constraintTop_toBottomOf="@+id/btn_partner_services">
                     </Button>
 
-                     <Button
+                    <Button
                         android:id="@+id/btn_partner_echeckin"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@color/colorPrimary"
                         android:textColor="@android:color/white"
-                        android:text="ECheckin Monitor"
+                        android:text="ECheckin"
                         android:layout_margin="5dp"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/btn_partner_payments">
                     </Button>
 
-                     <Button
+                    <Button
                         android:id="@+id/btn_partner_complaints"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@color/colorPrimary"
                         android:textColor="@android:color/white"
-                        android:text="Complaints Monitor"
+                        android:text="Complaints"
                         android:layout_margin="5dp"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"

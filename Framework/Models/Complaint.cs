@@ -4,7 +4,7 @@ namespace Framework.Models
 {
 	public class Complaint
 	{
-		public string Id { get; set; }
+		public int Id { get; set; }
 
 		public string ReservationCode { get; set; }
 

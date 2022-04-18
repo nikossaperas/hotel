@@ -13,7 +13,6 @@ using Hotel.Droid.Adapters;
 using AndroidX.ConstraintLayout.Widget;
 using System.Collections.Generic;
 using Android.Content;
-using Android.Views.InputMethods;
 using Hotel.Droid.Interfaces;
 using Hotel.Droid.Listeners;
 using Framework.Helpers;
@@ -253,8 +252,7 @@ namespace Hotel.Droid.Activities
 				this.NewCategoryEditText.Text = string.Empty;
 
 				//Hide the keyboard
-				InputMethodManager imm = (InputMethodManager)(this).GetSystemService(Context.InputMethodService);
-				imm?.HideSoftInputFromWindow(this.ParentView.WindowToken, HideSoftInputFlags.None);
+				this.HideKeyboard();
 			}
 
 			this.MealMenuCategoriesClickRegulator.Reset(nameof(AddMealMenuCategoryActivity));
