@@ -13,211 +13,178 @@ using Framework.Models;
 using Hotel.Droid.Listeners;
 using Hotel.Droid.Services;
 using Framework.Common;
+using Xamarin.Essentials; 
 
 namespace Hotel.Droid.Fragments
 {
-	public class EventsFragment : AbstractFragment
-	{
-		private GetEventsTask getNotificationsTask;
-		private RecyclerView notificationsRecycler;
-		private TextView txtMessage;
-		private ProgressBar progressBar;
-		private MarginItemDecoration itemDecoration;
+    public class EventsFragment : AbstractFragment
+    {
+        private RecyclerView notificationsRecycler;
+        private TextView txtMessage;
+        private TextView titleTextView;
+        private ProgressBar progressBar;
+        private MarginItemDecoration itemDecoration;
 
-		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
-		{
-			return inflater.Inflate(Resource.Layout.fragment_events, container, false);
-		}
+        public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
+        {
+            return inflater.Inflate(Resource.Layout.fragment_events, container, false);
+        }
 
-		public void Init()
-		{
-			this.notificationsRecycler = this.View.FindViewById<RecyclerView>(Resource.Id.notifications_recyclerView);
-			this.progressBar = this.View.FindViewById<ProgressBar>(Resource.Id.notifications_progressbar_loading);
-			this.txtMessage = this.View.FindViewById<TextView>(Resource.Id.notifications_txt_message);
+        public void Init()
+        {
+            this.notificationsRecycler = this.View.FindViewById<RecyclerView>(Resource.Id.events_recyclerView);
+            this.progressBar = this.View.FindViewById<ProgressBar>(Resource.Id.events_progressbar_loading);
+            this.txtMessage = this.View.FindViewById<TextView>(Resource.Id.events_error_message_textView);
+            this.titleTextView = this.View.FindViewById<TextView>(Resource.Id.events_title_textView);
 
-			if (this.notificationsRecycler == null || this.progressBar == null || this.txtMessage == null)
-				return;
+            if (this.notificationsRecycler == null || this.progressBar == null ||
+                this.txtMessage == null || this.titleTextView == null)
+                return;
 
-			if (this.notificationsRecycler.GetLayoutManager() == null)
-				this.notificationsRecycler.SetLayoutManager(new LinearLayoutManager(this.Activity, LinearLayoutManager.Vertical, false));
+            if (this.notificationsRecycler.GetLayoutManager() == null)
+                this.notificationsRecycler.SetLayoutManager(new LinearLayoutManager(this.Activity, LinearLayoutManager.Vertical, false));
 
-			this.notificationsRecycler.SaveEnabled = true;
-			this.notificationsRecycler.ClearOnScrollListeners();
-			this.notificationsRecycler.AddOnScrollListener(new EventsRecyclerScrollListener());
+            this.notificationsRecycler.SaveEnabled = true;
 
-			if (this.itemDecoration != null)
-				this.notificationsRecycler.RemoveItemDecoration(this.itemDecoration);
+            if (this.itemDecoration != null)
+                this.notificationsRecycler.RemoveItemDecoration(this.itemDecoration);
 
-			this.itemDecoration = new MarginItemDecoration((int)Resources.GetDimension(Resource.Dimension.recycler_items_space));
-			this.notificationsRecycler.AddItemDecoration(itemDecoration);
+            this.itemDecoration = new MarginItemDecoration((int)Resources.GetDimension(Resource.Dimension.recycler_items_space));
+            this.notificationsRecycler.AddItemDecoration(itemDecoration);
 
-			this.progressBar.Visibility = ViewStates.Visible;
-			this.notificationsRecycler.Visibility = ViewStates.Gone;
-			this.txtMessage.Visibility = ViewStates.Gone;
+            BindSubscriptions();
+            InitFlow();
+        }
 
-			BindSubscriptions();
-			InitFlow();
-		}
+        private void InitFlow()
+        {
+            this.titleTextView.Text = $"{DroidUtils.GetCurrentLocalDateTime().Year} Events";
 
-		private void InitFlow()
-		{
-			this.getNotificationsTask = new GetEventsTask(this);
-			this.getNotificationsTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
-		}
+            string eventsJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.Events.ToString());
+            if (!string.IsNullOrEmpty(eventsJsonString))
+            {
+                this.progressBar.Visibility = ViewStates.Gone;
+                this.txtMessage.Visibility = ViewStates.Gone;
+                this.notificationsRecycler.Visibility = ViewStates.Gone;
 
-		public void HandleModel(List<EventItem> notifications, string message)
-		{
-			this.progressBar.Visibility = ViewStates.Gone;
+                List<EventItem> eventItems = Newtonsoft.Json.JsonConvert.DeserializeObject<List<EventItem>>(eventsJsonString);
+                HandleModel(eventItems, null);
+            }
+            else
+            {
+                this.progressBar.Visibility = ViewStates.Visible;
+                this.txtMessage.Visibility = ViewStates.Gone;
+                this.notificationsRecycler.Visibility = ViewStates.Gone;
 
-			if (!string.IsNullOrEmpty(message))
-			{
-				this.txtMessage.Visibility = ViewStates.Visible;
-				this.txtMessage.Text = message;
-				this.notificationsRecycler.Visibility = ViewStates.Gone;
-			}
-			else
-			{
-				if (this.notificationsRecycler.GetAdapter() is EventsAdapter notificationsAdapter)
-				{
-					notificationsAdapter.SetModel(notifications);
-					notificationsAdapter.SetNotificationItemClickListener(new EventsItemClickListener(this.notificationsRecycler, this.Activity));
-					notificationsAdapter.NotifyDataSetChanged();
-				}
-				else
-				{
-					EventsAdapter newAdapter = new EventsAdapter(notifications);
-					newAdapter.SetNotificationItemClickListener(new EventsItemClickListener(this.notificationsRecycler, this.Activity));
-					this.notificationsRecycler.SetAdapter(newAdapter);
-					this.notificationsRecycler.GetAdapter().NotifyDataSetChanged();
-				}
+                Task.Run(async () =>
+                {
 
-				this.notificationsRecycler.Visibility = ViewStates.Visible;
-				this.txtMessage.Visibility = ViewStates.Gone;
-			}
-		}
+                    (string message, List<EventItem> evetnItems) result = await GetEvents();
 
+                    MainThread.BeginInvokeOnMainThread(() =>
+                    {
+                        if (UIHelper.IsActivityVisible(this.Activity) && UIHelper.GetCurrentPage(this.Activity) == DroidPages.Events)
+                            HandleModel(result.evetnItems, result.message);
+                    });
+                });
+            }
+        }
 
-		private void BindSubscriptions()
-		{
+        public void HandleModel(List<EventItem> notifications, string message)
+        {
+            this.progressBar.Visibility = ViewStates.Gone;
 
-		}
+            if (!string.IsNullOrEmpty(message))
+            {
+                this.txtMessage.Visibility = ViewStates.Visible;
+                this.txtMessage.Text = message;
+                this.notificationsRecycler.Visibility = ViewStates.Gone;
+            }
+            else
+            {
+                if (this.notificationsRecycler.GetAdapter() is EventsAdapter notificationsAdapter)
+                {
+                    notificationsAdapter.SetModel(notifications);
+                    notificationsAdapter.SetNotificationItemClickListener(new EventsItemClickListener(this.notificationsRecycler, this.Activity));
+                    notificationsAdapter.NotifyDataSetChanged();
+                }
+                else
+                {
+                    EventsAdapter newAdapter = new EventsAdapter(notifications);
+                    newAdapter.SetNotificationItemClickListener(new EventsItemClickListener(this.notificationsRecycler, this.Activity));
+                    this.notificationsRecycler.SetAdapter(newAdapter);
+                    this.notificationsRecycler.GetAdapter().NotifyDataSetChanged();
+                }
 
-		private void DisposeSubscriptions()
-		{
-			this.getNotificationsTask?.Cancel(true);
-			this.getNotificationsTask = null;
+                this.notificationsRecycler.Visibility = ViewStates.Visible;
+                this.txtMessage.Visibility = ViewStates.Gone;
+            }
+        }
 
-			this.notificationsRecycler?.ClearOnScrollListeners();
-			this.notificationsRecycler?.SetLayoutManager(null);
-			
-			this.notificationsRecycler?.GetAdapter()?.Dispose();
-			this.notificationsRecycler?.SetAdapter(null);
-		}
+        private void BindSubscriptions()
+        {
 
-		public override void OnResume()
-		{
-			Init();
-			base.OnResume();
-		}
+        }
 
-		public override void OnStop()
-		{
-			DisposeSubscriptions();
-			base.OnStop();
-		}
+        private void DisposeSubscriptions()
+        {
+            this.notificationsRecycler?.ClearOnScrollListeners();
+            this.notificationsRecycler?.SetLayoutManager(null);
 
-		public class EventsRecyclerScrollListener : RecyclerView.OnScrollListener
-		{
-			public EventsRecyclerScrollListener()
-			{
+            this.notificationsRecycler?.GetAdapter()?.Dispose();
+            this.notificationsRecycler?.SetAdapter(null);
+        }
 
-			}
+        public override void OnResume()
+        {
+            Init();
+            base.OnResume();
+        }
 
-			public override void OnScrollStateChanged(RecyclerView recyclerView, int newState)
-			{
-				base.OnScrollStateChanged(recyclerView, newState);
-				switch (newState)
-				{
-					case RecyclerView.ScrollStateDragging:
-						{
-							//ImageService.Instance.SetPauseWork(true);
-							break;
-						}
-					case RecyclerView.ScrollStateIdle:
-						{
-							//ImageService.Instance.SetPauseWork(false);
-							break;
-						}
-				}
-			}
-		}
+        public override void OnStop()
+        {
+            DisposeSubscriptions();
+            base.OnStop();
+        }
 
-		private class GetEventsTask : AsyncTask
-		{
-			private WeakReference<EventsFragment> notificationsFragment;
-			private List<EventItem> Notifications;
-			private string Message;
+        private async Task<(string message, List<EventItem> evetnItems)> GetEvents()
+        {
+            HotelHttpClient httpClient = null;
+            try
+            {
+                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+                HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetEventsUrl());
+                if (!resultsResponse.IsSuccessStatusCode)
+                    throw new Exception();
 
-			public GetEventsTask(EventsFragment fragment)
-			{
-				this.notificationsFragment = new WeakReference<EventsFragment>(fragment);
-			}
+                string eventsJsonString = resultsResponse.Content.ReadAsStringAsync().Result;
 
-			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
-			{
-				HotelHttpClient httpClient = null;
-				try
-				{
-					string eventsJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.Events.ToString());
-					if (!string.IsNullOrEmpty(eventsJsonString))
-					{
-						this.Notifications = Newtonsoft.Json.JsonConvert.DeserializeObject<List<EventItem>>(eventsJsonString);
-						return null;
-					}
+                if (string.IsNullOrEmpty(eventsJsonString))
+                    throw new Exception();
 
-					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-					Func<Task> GetModels = async () =>
-					{
-						HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetEventsUrl());
-						string eventsJsonString = resultsResponse.Content.ReadAsStringAsync().Result;
+                ServicesProvider.Cache.Set(Enums.CacheItem.Events.ToString(), eventsJsonString, DroidUtils.GetTimespanUntilStaticContentExpiration());
 
-						if (!string.IsNullOrEmpty(eventsJsonString))
-							ServicesProvider.Cache.Set(Enums.CacheItem.Events.ToString(), eventsJsonString, DroidUtils.GetTimespanUntilStaticContentExpiration());
+                List<EventItem> events = Newtonsoft.Json.JsonConvert.DeserializeObject<List<EventItem>>(eventsJsonString);
 
-						this.Notifications = Newtonsoft.Json.JsonConvert.DeserializeObject<List<EventItem>>(eventsJsonString);
-					};
-
-					GetModels().Wait();
-				}
-				catch (Exception ex)
-				{
-					this.notificationsFragment.TryGetTarget(out EventsFragment notificationsfragment);
-					if (notificationsfragment != null)
-					{
-						//No internet connection
-						if (ex.InnerException is Java.Net.UnknownHostException)
-						{
-							this.Message = notificationsfragment.GetString(Resource.String.no_internet_error);
-						}
-						//Any other error
-						else
-						{
-							this.Message = notificationsfragment.GetString(Resource.String.general_error);
-						}
-					}
-				}
-				finally
-				{
-					httpClient?.Dispose();
-				}
-				return null;
-			}
-
-			protected override void OnPostExecute(Java.Lang.Object result)
-			{
-				this.notificationsFragment.TryGetTarget(out EventsFragment fragment);
-				fragment?.HandleModel(this.Notifications, this.Message);
-			}
-		}
-	}
+                return (null, events);
+            }
+            catch (Exception ex)
+            {
+                //No internet connection
+                if (ex.InnerException is Java.Net.UnknownHostException)
+                {
+                    return (message: this.GetString(Resource.String.no_internet_error), null);
+                }
+                //Any other error
+                else
+                {
+                    return (this.GetString(Resource.String.general_error), null);
+                }
+            }
+            finally
+            {
+                httpClient?.Dispose();
+            }
+        }
+    }
 }
