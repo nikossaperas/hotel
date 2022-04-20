@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="19529" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES" initialViewController="228">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="20037" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES" initialViewController="228">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19519"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="collection view cell content view" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -2973,19 +2973,18 @@
                                         </connections>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="default" indentationWidth="10" reuseIdentifier="HouseDescriptionUITableViewCell" id="D2K-59-2wp" userLabel="House Description Table View Cell" customClass="HouseDescriptionUITableViewCell">
-                                        <rect key="frame" x="0.0" y="320.5" width="414" height="90.5"/>
+                                        <rect key="frame" x="0.0" y="320.5" width="414" height="11"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="D2K-59-2wp" id="W6T-06-38r">
-                                            <rect key="frame" x="0.0" y="0.0" width="414" height="90.5"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="414" height="11"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2IH-XD-37N">
-                                                    <rect key="frame" x="11" y="11" width="392" height="79.5"/>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2IH-XD-37N">
+                                                    <rect key="frame" x="11" y="11" width="392" height="0.0"/>
                                                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" relation="greaterThanOrEqual" id="zEk-GX-W7I"/>
                                                     </constraints>
-                                                    <string key="text">LabeldfgfdgfdgdfgdfgdfgdfgdfgdfgdfgdfgdfgdfgdfgdfgdfgdfgdfgdfgdfgdfgdfgnikosnikospetrosLabeldfgfdgfdgdfgdfgdfgdfgdfgdfgdfgdfgdfgdfgdfgdfgdfgdfgdfgdfgdfgdfgdfgnikosnikospetrosjjj</string>
                                                     <fontDescription key="fontDescription" name="Laila-Medium" family="Laila Medium" pointSize="17"/>
                                                     <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                     <nil key="highlightedColor"/>
@@ -3006,7 +3005,7 @@
                                         </connections>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="FloralUITableViewCell" rowHeight="80" id="4W9-bf-pDD" userLabel="Floral Table View Cell" customClass="FloralUITableViewCell">
-                                        <rect key="frame" x="0.0" y="411" width="414" height="80"/>
+                                        <rect key="frame" x="0.0" y="331.5" width="414" height="80"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="4W9-bf-pDD" id="KsV-Oj-y60">
                                             <rect key="frame" x="0.0" y="0.0" width="414" height="80"/>
@@ -3032,7 +3031,7 @@
                                         <edgeInsets key="layoutMargins" top="0.0" left="0.0" bottom="0.0" right="0.0"/>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="AmentiesUITableViewCell" id="nYX-kM-eUM" userLabel="Amenitites Table View Cell" customClass="AmenitiesUITableViewCell">
-                                        <rect key="frame" x="0.0" y="491" width="414" height="64.5"/>
+                                        <rect key="frame" x="0.0" y="411.5" width="414" height="64.5"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="nYX-kM-eUM" id="MBp-Fq-6u8">
                                             <rect key="frame" x="0.0" y="0.0" width="414" height="64.5"/>
@@ -3102,7 +3101,7 @@
                                         </connections>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="SleepingArrangementsTitle" id="Waa-pB-MnO" userLabel="Sleeping Arrangements Title Table View Cell">
-                                        <rect key="frame" x="0.0" y="555.5" width="414" height="42"/>
+                                        <rect key="frame" x="0.0" y="476" width="414" height="42"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Waa-pB-MnO" id="lRL-Vj-7l4">
                                             <rect key="frame" x="0.0" y="0.0" width="414" height="42"/>
@@ -3130,7 +3129,7 @@
                                         <accessibility key="accessibilityConfiguration" identifier="SleepingArrangementsTitle"/>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="SleepingArrangementsTableViewCell" id="BI4-iJ-1MJ" userLabel="SleepingArrangementsTableViewCell" customClass="SleepingArrangementsTableViewCell">
-                                        <rect key="frame" x="0.0" y="597.5" width="414" height="88"/>
+                                        <rect key="frame" x="0.0" y="518" width="414" height="88"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="BI4-iJ-1MJ" id="E5v-wJ-2y4">
                                             <rect key="frame" x="0.0" y="0.0" width="414" height="88"/>
@@ -3288,8 +3287,17 @@
                         <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="88" sectionHeaderHeight="1" sectionFooterHeight="1" translatesAutoresizingMaskIntoConstraints="NO" id="zk2-h8-383" userLabel="Events Table View">
-                                <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ESz-hI-zEC" userLabel="Events Title Label">
+                                <rect key="frame" x="207" y="66" width="0.0" height="44"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="44" id="FSx-1g-Mjl"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" name="Laila-Medium" family="Laila Medium" pointSize="17"/>
+                                <color key="textColor" red="0.10588235294117647" green="0.19215686274509802" blue="0.27843137254901962" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" bouncesZoom="NO" dataMode="prototypes" style="plain" rowHeight="88" sectionHeaderHeight="1" sectionFooterHeight="1" translatesAutoresizingMaskIntoConstraints="NO" id="zk2-h8-383" userLabel="Events Table View">
+                                <rect key="frame" x="0.0" y="121" width="414" height="741"/>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <color key="separatorColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <inset key="separatorInset" minX="22" minY="0.0" maxX="22" maxY="0.0"/>
@@ -3340,18 +3348,30 @@
                                 <rect key="frame" x="188.5" y="429.5" width="37" height="37"/>
                                 <color key="color" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                             </activityIndicatorView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="7m9-pq-pXE" userLabel="Events Error Mesage Label">
+                                <rect key="frame" x="207" y="448" width="0.0" height="0.0"/>
+                                <fontDescription key="fontDescription" name="Laila-Medium" family="Laila Medium" pointSize="17"/>
+                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
                         </subviews>
                         <color key="backgroundColor" red="0.99995630979537997" green="0.99902325868606601" blue="0.96872073411941495" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
-                            <constraint firstItem="zk2-h8-383" firstAttribute="centerY" secondItem="27566" secondAttribute="centerY" id="0rb-5J-SrI"/>
+                            <constraint firstItem="ESz-hI-zEC" firstAttribute="centerX" secondItem="27566" secondAttribute="centerX" id="0cM-tb-avd"/>
+                            <constraint firstItem="7m9-pq-pXE" firstAttribute="centerY" secondItem="27566" secondAttribute="centerY" id="2Wn-p5-0Xw"/>
                             <constraint firstItem="zk2-h8-383" firstAttribute="centerX" secondItem="27566" secondAttribute="centerX" id="8nY-Mr-iEg"/>
+                            <constraint firstItem="ESz-hI-zEC" firstAttribute="top" secondItem="27562" secondAttribute="bottom" constant="22" id="97B-8X-xVH"/>
+                            <constraint firstItem="zk2-h8-383" firstAttribute="bottom" secondItem="27563" secondAttribute="top" id="DiI-ef-kWp"/>
+                            <constraint firstItem="7m9-pq-pXE" firstAttribute="centerX" secondItem="27566" secondAttribute="centerX" id="GgA-wL-r6O"/>
                             <constraint firstItem="oKG-X7-fTs" firstAttribute="centerY" secondItem="27566" secondAttribute="centerY" id="cVo-aU-cCu"/>
                             <constraint firstItem="oKG-X7-fTs" firstAttribute="centerX" secondItem="27566" secondAttribute="centerX" id="dyq-yS-kAH"/>
-                            <constraint firstItem="zk2-h8-383" firstAttribute="height" secondItem="27566" secondAttribute="height" id="iQX-34-1c9"/>
+                            <constraint firstItem="zk2-h8-383" firstAttribute="top" secondItem="ESz-hI-zEC" secondAttribute="bottom" constant="11" id="lIc-Fx-VEk"/>
                             <constraint firstItem="zk2-h8-383" firstAttribute="width" secondItem="27566" secondAttribute="width" id="wb0-8s-EFh"/>
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="EventsErrorMessageLabel" destination="7m9-pq-pXE" id="lc9-QU-OCr"/>
+                        <outlet property="EventsTitleLabel" destination="ESz-hI-zEC" id="tmf-lI-LQq"/>
                         <outlet property="EventsUIActivityIndicator" destination="oKG-X7-fTs" id="name-outlet-oKG-X7-fTs"/>
                         <outlet property="EventsUITableView" destination="zk2-h8-383" id="name-outlet-zk2-h8-383"/>
                     </connections>
@@ -4860,10 +4880,10 @@
                         </subviews>
                         <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="calibratedRGB"/>
                         <constraints>
-                            <constraint firstItem="HvR-st-FYs" firstAttribute="top" secondItem="VA7-gj-df9" secondAttribute="bottom" constant="11" id="17C-Hl-RTN"/>
+                            <constraint firstItem="VA7-gj-df9" firstAttribute="bottom" secondItem="HvR-st-FYs" secondAttribute="top" constant="-11" id="17C-Hl-RTN"/>
                             <constraint firstItem="LsT-My-sfG" firstAttribute="width" secondItem="9qy-iK-d00" secondAttribute="width" id="4TZ-Mc-KJV"/>
                             <constraint firstItem="J8f-TO-vzr" firstAttribute="top" secondItem="mcf-9i-zJR" secondAttribute="bottom" constant="11" id="7wh-Rx-TyO"/>
-                            <constraint firstAttribute="trailing" secondItem="8Vx-au-owN" secondAttribute="trailing" constant="22" id="Ahk-tR-BP9"/>
+                            <constraint firstItem="8Vx-au-owN" firstAttribute="trailing" secondItem="9qy-iK-d00" secondAttribute="trailing" constant="-22" id="Ahk-tR-BP9"/>
                             <constraint firstItem="mcf-9i-zJR" firstAttribute="top" secondItem="aWk-GO-cf1" secondAttribute="bottom" constant="11" id="CR7-9d-FAz"/>
                             <constraint firstItem="VA7-gj-df9" firstAttribute="centerX" secondItem="9qy-iK-d00" secondAttribute="centerX" id="EBO-e0-Jnx"/>
                             <constraint firstItem="mcf-9i-zJR" firstAttribute="leading" secondItem="9qy-iK-d00" secondAttribute="leading" constant="22" id="FoZ-jB-75F"/>

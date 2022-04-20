@@ -7,6 +7,7 @@ using Framework.Helpers;
 using System.Threading.Tasks;
 using Xamarin.Essentials;
 using Microsoft.AppCenter.Crashes;
+using Framework.Models;
 
 namespace Hotel.iOS
 {
@@ -18,12 +19,12 @@ namespace Hotel.iOS
         {
         }
 
-        public void UpdateContent(Notification notification) 
+        public void UpdateContent(EventItem eventItem) 
         {
-            this.ItemId = notification.Id.ToString();
-            this.EventTitleUILabel.Text = notification.Title;
+            this.ItemId = eventItem.Id.ToString();
+            this.EventTitleUILabel.Text = eventItem.Title;
 
-            Setimage(notification.ImageName, this.ItemId);
+            Setimage(eventItem.ImageName, this.ItemId);
         }
 
         private void Setimage(string imageName, string id)

@@ -208,7 +208,7 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
-		private DroidPages GetCurrentPage()
+		public DroidPages GetCurrentPage()
 		{
 			List<AndroidX.Fragment.App.Fragment> currentFragments = this.SupportFragmentManager.Fragments.Where(fragment => fragment != null && fragment.IsVisible && fragment is AbstractFragment).ToList();
 
