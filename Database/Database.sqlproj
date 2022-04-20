@@ -71,8 +71,22 @@
   </ItemGroup>
   <ItemGroup>
     <Build Include="dbo\Tables\Reservations.sql" />
-    <Build Include="dbo\Tables\Partners.sql" />
     <Build Include="dbo\Tables\Notifications.sql" />
     <Build Include="dbo\Tables\Data.sql" />
+    <Build Include="dbo\Tables\SunbedsConfiguration.sql" />
+    <Build Include="dbo\Tables\ServcicesConfiguration.sql" />
+    <Build Include="dbo\Tables\PartnerNotifications.sql" />
+    <Build Include="dbo\Tables\InstallationIds.sql" />
+    <Build Include="dbo\Tables\Complaints.sql" />
+    <Build Include="dbo\Tables\ClientsInstallationIds.sql" />
+    <Build Include="dbo\Tables\ClientsECheckInKeys.sql" />
+    <Build Include="dbo\Tables\AspNetUserTokens.sql" />
+    <Build Include="dbo\Tables\AspNetUsers.sql" />
+    <Build Include="dbo\Tables\AspNetUserRoles.sql" />
+    <Build Include="dbo\Tables\AspNetUserLogins.sql" />
+    <Build Include="dbo\Tables\AspNetUserClaims.sql" />
+    <Build Include="dbo\Tables\AspNetRoles.sql" />
+    <Build Include="dbo\Tables\AspNetRoleClaims.sql" />
+    <Build Include="dbo\Tables\__EFMigrationsHistory.sql" />
   </ItemGroup>
 </Project>
