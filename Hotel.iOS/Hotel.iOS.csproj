@@ -29,6 +29,7 @@
     <CodesignKey>iPhone Developer: Stamatina Kontou (SB7QRMRYK3)</CodesignKey>
     <CodesignProvision>Hotel Provisioning Development Profile</CodesignProvision>
     <OptimizePNGs>false</OptimizePNGs>
+    <CodesignEntitlements>Entitlements.plist</CodesignEntitlements>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|iPhoneSimulator' ">
     <DebugType>none</DebugType>
