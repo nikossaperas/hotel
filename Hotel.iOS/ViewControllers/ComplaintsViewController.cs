@@ -69,9 +69,10 @@ namespace Hotel.iOS
 
         private void Initialize()
         {
-            this.ComplaintsTextView.Editable = true;
-
-            //TODO: add border on the text view!
+            this.ComplaintsTextView.Editable = true;            
+            this.ComplaintsTextView.Layer.BorderColor = UIHelpers.GetPrimaryLightColor();
+            this.ComplaintsTextView.Layer.CornerRadius = 4;
+            this.ComplaintsTextView.Layer.BorderWidth = 2f;
         }
 
         public virtual void KeyBoardUpNotification(NSNotification notification)
