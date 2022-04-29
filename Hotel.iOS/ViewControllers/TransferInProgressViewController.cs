@@ -264,7 +264,7 @@ namespace Hotel.iOS
 
 		private void AddMarkerOnMap(Enums.TransferInProgressMode mode, Location location)
 		{
-			//TODO:Verify this!
+			//TODO:Verify Coordinates Change updates the annotation on the map 
 			//https://forums.xamarin.com/discussion/64/updating-mapview-annotations
 			if (mode == Enums.TransferInProgressMode.Client)
 			{

@@ -174,9 +174,9 @@ namespace Hotel.iOS.Helpers
 
         public static bool IsViewControllerVisible(UIViewController viewController)
         {
-            //TODO:Use the Reference Equals method as well but be very careful because it is used with the CustomAlertViewController/DialogViewController! 
-            //UIViewController currentViewController = GetCurrentViewController();
-            //ReferenceEquals(currentViewController, viewController) &&
+            //UIViewController currentViewController = (GetCurrentNavigationController() as UINavigationController).VisibleViewController; //pop over view controller case
+            //Handle PageViewContrller case like AccountViewController
+            //&& ReferenceEquals(currentViewController, viewController)
 
             return viewController.IsViewLoaded && (viewController.View.Window != null);
         }

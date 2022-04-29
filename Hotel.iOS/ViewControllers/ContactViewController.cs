@@ -146,9 +146,8 @@ namespace Hotel.iOS
             if (PhoneUIButtonClickRegulator.GetAndSet(nameof(PhoneUIButton_TouchUpInside))) return;
 
             try
-            {
-                //TODO: Use the phone from settings
-                UIApplication.SharedApplication.OpenUrl(Foundation.NSUrl.FromString("telprompt://6942487224"));
+            {                
+                UIApplication.SharedApplication.OpenUrl(Foundation.NSUrl.FromString($"telprompt://{Constants.ContactPhone}"));
             }
             finally
             {
