@@ -339,7 +339,7 @@ namespace Hotel.iOS
             this.WinesCollectionView.ReloadData();
             
             BarProducts barProducts = ServicesProvider.WineRequestBasket.GetMenuModel();
-            if (barProducts == null || this.SelectedCategoryIndex == null)
+            if (barProducts?.ProductCategories == null || this.SelectedCategoryIndex == null)
             {
                 //Show Snackbar!
                 TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
