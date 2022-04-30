@@ -5790,6 +5790,7 @@
                                                                                     </userDefinedRuntimeAttributes>
                                                                                 </button>
                                                                             </subviews>
+                                                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                                             <constraints>
                                                                                 <constraint firstAttribute="width" constant="88" id="fHk-Z0-7zq"/>
                                                                             </constraints>
@@ -5834,6 +5835,7 @@
                                                                                     <nil key="highlightedColor"/>
                                                                                 </label>
                                                                             </subviews>
+                                                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                                             <constraints>
                                                                                 <constraint firstItem="abw-YK-2ws" firstAttribute="trailing" secondItem="dQ8-YC-YQZ" secondAttribute="trailing" constant="-11" id="Ahg-uO-xTz"/>
                                                                                 <constraint firstItem="8kQ-OI-zjQ" firstAttribute="leading" secondItem="dQ8-YC-YQZ" secondAttribute="leading" constant="11" id="JlJ-Ju-tMH"/>
@@ -5844,12 +5846,13 @@
                                                                             </constraints>
                                                                         </stackView>
                                                                     </subviews>
+                                                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                                     <constraints>
                                                                         <constraint firstItem="dQ8-YC-YQZ" firstAttribute="width" secondItem="0ad-VZ-NZn" secondAttribute="width" constant="-88" id="XGI-1E-7QN" userLabel="Right Vertical Stack View.width = width"/>
                                                                     </constraints>
                                                                 </stackView>
                                                             </subviews>
-                                                            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <constraints>
                                                                 <constraint firstItem="0ad-VZ-NZn" firstAttribute="centerY" secondItem="jEL-Za-Xeo" secondAttribute="centerY" id="M1L-da-NKl"/>
                                                                 <constraint firstItem="0ad-VZ-NZn" firstAttribute="height" secondItem="jEL-Za-Xeo" secondAttribute="height" id="WYF-3S-tug"/>
@@ -5867,6 +5870,7 @@
                                                     </constraints>
                                                 </view>
                                             </subviews>
+                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                             <constraints>
                                                 <constraint firstItem="0uN-z0-xpZ" firstAttribute="trailing" secondItem="VkD-o6-VEY" secondAttribute="trailing" constant="-11" id="8Bs-Hv-WP5"/>
                                                 <constraint firstItem="0uN-z0-xpZ" firstAttribute="bottom" secondItem="VkD-o6-VEY" secondAttribute="bottom" constant="-11" id="B33-Pw-HrA"/>
