@@ -18,17 +18,21 @@ namespace Api.Services.HotelShop
 		private HotelShopProductsCache HotelShopProductsCache { get; set; }
 		private ApiConfiguration ApiConfiguration { get; set; }
 
-		public HotelShopService(ILogger<HotelShopService> logger,IInMemoryCache<HotelShopProducts> hotelShopProductsCache, IOptionsSnapshot<ApiConfiguration> apiConfiguration)
+		public HotelShopService(ILogger<HotelShopService> logger, IInMemoryCache<HotelShopProducts> hotelShopProductsCache, IOptionsSnapshot<ApiConfiguration> apiConfiguration)
 		{
 			this.Logger = logger;
 			this.ApiConfiguration = apiConfiguration.Value;
 			this.HotelShopProductsCache = (HotelShopProductsCache)hotelShopProductsCache;
 		}
 
-		public  HotelShopProducts GetHotelShopProducts()
+		public async Task<HotelShopProducts> GetHotelShopProducts()
 		{
 			try
 			{
+				var hoteShopProducts = this.HotelShopProductsCache.Get();
+				if (hoteShopProducts == null)
+					await Start();
+
 				return this.HotelShopProductsCache.Get();
 			}
 			catch (Exception ex)

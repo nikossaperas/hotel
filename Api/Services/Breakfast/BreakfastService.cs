@@ -363,10 +363,14 @@ namespace Api.Services.Breakfast
 			}
 		}
 
-		public BreakfastMenu GetBreakfastMenu()
+		public async Task<BreakfastMenu> GetBreakfastMenu()
 		{
 			try
 			{
+				var breakfastMenu = this.BreakfastMenuCache.Get();
+				if(breakfastMenu == null)
+					await Start();
+
 				return this.BreakfastMenuCache.Get();
 			}
 			catch (Exception ex)

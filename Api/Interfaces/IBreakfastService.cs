@@ -8,7 +8,7 @@ namespace Api.Interfaces
 	{
 		Task Start();
 		Task Update(BreakfastMenu model);
-		BreakfastMenu GetBreakfastMenu();
+		Task<BreakfastMenu> GetBreakfastMenu();
 		Task AddBreakfastMenuItem(BreakfastMenuItemModel mealMenuItem);
 		Task AddBreakfastCategoryPhoto(BreakfastMenuCategoryModel categoryModel);
 		Task<SubmitBreakfastRequestResult> SubmitBreakfastRequest(BreakfastRequest breakfastRequest);

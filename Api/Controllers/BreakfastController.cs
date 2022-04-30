@@ -26,11 +26,11 @@ namespace Api.Controllers
 
 		[Route("GetBreakfastMenu")]
 		[HttpGet]
-		public IActionResult Get()
+		public async Task<IActionResult> Get()
 		{
 			try
 			{
-				return new JsonResult(this.BreakfastMenuService.GetBreakfastMenu());
+				return new JsonResult(await this.BreakfastMenuService.GetBreakfastMenu());
 			}
 			catch (Exception)
 			{
