@@ -1537,7 +1537,7 @@
                                                                                     <constraint firstAttribute="height" constant="22" id="ON6-Tv-pGX"/>
                                                                                 </constraints>
                                                                                 <fontDescription key="fontDescription" name="Laila-Medium" family="Laila Medium" pointSize="17"/>
-                                                                                <nil key="textColor"/>
+                                                                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                                 <nil key="highlightedColor"/>
                                                                             </label>
                                                                         </subviews>
@@ -1580,7 +1580,7 @@
                                                                                     <constraint firstAttribute="height" constant="22" id="McB-vr-xl7"/>
                                                                                 </constraints>
                                                                                 <fontDescription key="fontDescription" name="Laila-Medium" family="Laila Medium" pointSize="17"/>
-                                                                                <nil key="textColor"/>
+                                                                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                                 <nil key="highlightedColor"/>
                                                                             </label>
                                                                         </subviews>
@@ -1631,7 +1631,7 @@
                                                                                     <constraint firstAttribute="height" constant="22" id="h2x-YQ-N6g"/>
                                                                                 </constraints>
                                                                                 <fontDescription key="fontDescription" name="Laila-Medium" family="Laila Medium" pointSize="17"/>
-                                                                                <nil key="textColor"/>
+                                                                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                                 <nil key="highlightedColor"/>
                                                                             </label>
                                                                         </subviews>
@@ -1674,7 +1674,7 @@
                                                                                     <constraint firstAttribute="height" constant="22" id="kgi-hZ-5e8"/>
                                                                                 </constraints>
                                                                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                                                                <nil key="textColor"/>
+                                                                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                                 <nil key="highlightedColor"/>
                                                                             </label>
                                                                         </subviews>
@@ -1725,7 +1725,7 @@
                                                     <constraint firstAttribute="height" constant="22" id="QHi-ux-hcf"/>
                                                 </constraints>
                                                 <fontDescription key="fontDescription" name="Laila-SemiBold" family="Laila SemiBold" pointSize="17"/>
-                                                <nil key="textColor"/>
+                                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Ca1-Jj-xTo" userLabel="Hotel Services Wrapper View">
@@ -1755,7 +1755,7 @@
                                                                                     <constraint firstAttribute="height" constant="22" id="KFT-en-xHd"/>
                                                                                 </constraints>
                                                                                 <fontDescription key="fontDescription" name="Laila-Medium" family="Laila Medium" pointSize="17"/>
-                                                                                <nil key="textColor"/>
+                                                                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                                 <nil key="highlightedColor"/>
                                                                             </label>
                                                                         </subviews>
@@ -1798,7 +1798,7 @@
                                                                                     <constraint firstAttribute="height" constant="22" id="g5H-tc-VMP"/>
                                                                                 </constraints>
                                                                                 <fontDescription key="fontDescription" name="Laila-Medium" family="Laila Medium" pointSize="17"/>
-                                                                                <nil key="textColor"/>
+                                                                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                                 <nil key="highlightedColor"/>
                                                                             </label>
                                                                         </subviews>
@@ -1850,7 +1850,7 @@
                                                                                     <constraint firstAttribute="height" constant="22" id="wfc-sf-Div"/>
                                                                                 </constraints>
                                                                                 <fontDescription key="fontDescription" name="Laila-Medium" family="Laila Medium" pointSize="17"/>
-                                                                                <nil key="textColor"/>
+                                                                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                                 <nil key="highlightedColor"/>
                                                                             </label>
                                                                         </subviews>
@@ -1893,7 +1893,7 @@
                                                                                     <constraint firstAttribute="height" constant="22" id="FSD-J9-UDU"/>
                                                                                 </constraints>
                                                                                 <fontDescription key="fontDescription" name="Laila-Medium" family="Laila Medium" pointSize="17"/>
-                                                                                <nil key="textColor"/>
+                                                                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                                 <nil key="highlightedColor"/>
                                                                             </label>
                                                                         </subviews>
@@ -1944,7 +1944,7 @@
                                                                                     <constraint firstAttribute="height" constant="22" id="5ks-qU-fpu"/>
                                                                                 </constraints>
                                                                                 <fontDescription key="fontDescription" name="Laila-Medium" family="Laila Medium" pointSize="17"/>
-                                                                                <nil key="textColor"/>
+                                                                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                                 <nil key="highlightedColor"/>
                                                                             </label>
                                                                         </subviews>
@@ -1987,7 +1987,7 @@
                                                                                     <constraint firstAttribute="height" constant="22" id="Rap-m9-fyg"/>
                                                                                 </constraints>
                                                                                 <fontDescription key="fontDescription" name="Laila-Medium" family="Laila Medium" pointSize="17"/>
-                                                                                <nil key="textColor"/>
+                                                                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                                 <nil key="highlightedColor"/>
                                                                             </label>
                                                                         </subviews>
