@@ -50,14 +50,27 @@ namespace Hotel.iOS
             base.ViewWillAppear(animated);
 
             this.NavigationController.NavigationBar.Hidden = false;
+            
             if (this.NavigationController.NavigationBar.TopItem != null)
             {
                 UIBarButtonItem backButton = new UIBarButtonItem("Home", UIBarButtonItemStyle.Bordered, null, null);
-                backButton.SetTitleTextAttributes(new UITextAttributes { TextColor = UIColor.FromCGColor(UIHelpers.GetWhiteColor()) }, UIControlState.Normal);
-                backButton.TintColor = UIColor.FromCGColor(UIHelpers.GetWhiteColor());
+                backButton.SetTitleTextAttributes(new UITextAttributes { TextColor = UIColor.FromCGColor(UIHelpers.GetPrimaryDarkColor()) }, UIControlState.Normal);
+                backButton.TintColor = UIColor.FromCGColor(UIHelpers.GetPrimaryDarkColor());
 
                 this.NavigationController.NavigationBar.TopItem.BackBarButtonItem = backButton;
             }
+
+            this.PhoneUIView.Layer.BorderColor = UIHelpers.GetPrimaryLightColor();
+            this.PhoneUIView.Layer.CornerRadius = 4;
+            this.PhoneUIView.Layer.BorderWidth = 2f;
+
+            this.MailUIView.Layer.BorderColor = UIHelpers.GetPrimaryLightColor();
+            this.MailUIView.Layer.CornerRadius = 4;
+            this.MailUIView.Layer.BorderWidth = 2f;
+
+            this.ComplaintsUIView.Layer.BorderColor = UIHelpers.GetPrimaryLightColor();
+            this.ComplaintsUIView.Layer.CornerRadius = 4;
+            this.ComplaintsUIView.Layer.BorderWidth = 2f;
 
             BindSubscriptions();
             InitFlow();

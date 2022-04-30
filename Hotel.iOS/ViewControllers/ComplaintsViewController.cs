@@ -42,6 +42,7 @@ namespace Hotel.iOS
             this.Title = "Complaints";
 
             this.NavigationController.NavigationBar.Hidden = false;
+            
             if (this.NavigationController.NavigationBar.TopItem != null)
             {
                 var backBatButtonTitle = "Back";

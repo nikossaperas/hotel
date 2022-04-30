@@ -258,6 +258,11 @@ namespace Hotel.iOS.Helpers
             return GetCGColorFromRGB(190, 204, 219);
         }
 
+        public static CGColor GetPrimaryBackgroundColor()
+        {
+            return GetCGColorFromRGB(255,255,245);
+        }
+
         public static CGColor GetPrimaryRedColor()
         {
             return GetCGColorFromRGB(153, 0, 0);
