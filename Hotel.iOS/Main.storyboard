@@ -919,8 +919,8 @@
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="PdD-Xh-Fh6" userLabel="Buttons Wrapper View">
                                 <rect key="frame" x="0.0" y="332.5" width="414" height="231"/>
                                 <subviews>
-                                    <button opaque="NO" contentMode="scaleAspectFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="15931">
-                                        <rect key="frame" x="11" y="11" width="128" height="44"/>
+                                    <button opaque="NO" contentMode="scaleAspectFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="15931">
+                                        <rect key="frame" x="11" y="11" width="414" height="44"/>
                                         <color key="backgroundColor" red="0.99995630979537997" green="0.99902325868606601" blue="0.96872073411941495" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="44" id="15935"/>
@@ -931,8 +931,8 @@
                                             <color key="titleColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         </state>
                                     </button>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="k3a-Dj-jRh" userLabel="Events Button">
-                                        <rect key="frame" x="11" y="66" width="84" height="44"/>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="k3a-Dj-jRh" userLabel="Events Button">
+                                        <rect key="frame" x="11" y="66" width="414" height="44"/>
                                         <color key="backgroundColor" red="0.99995630979537997" green="0.99902325868606601" blue="0.96872073411941495" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="44" id="bcu-Fd-e5I"/>
@@ -943,8 +943,8 @@
                                             <color key="titleColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         </state>
                                     </button>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="8H3-KL-7NJ" userLabel="Map Button">
-                                        <rect key="frame" x="11" y="121" width="67" height="44"/>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="8H3-KL-7NJ" userLabel="Map Button">
+                                        <rect key="frame" x="11" y="121" width="414" height="44"/>
                                         <color key="backgroundColor" red="0.99995630979537997" green="0.99902325868606601" blue="0.96872073411941495" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="44" id="ORX-mM-hLg"/>
@@ -955,8 +955,8 @@
                                             <color key="titleColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         </state>
                                     </button>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="St1-jb-ObK" userLabel="Info Button">
-                                        <rect key="frame" x="11" y="176" width="119" height="44"/>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="St1-jb-ObK" userLabel="Info Button">
+                                        <rect key="frame" x="11" y="176" width="414" height="44"/>
                                         <color key="backgroundColor" red="0.99995630979537997" green="0.99902325868606601" blue="0.96872073411941495" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="44" id="wje-IW-tyF"/>
@@ -970,23 +970,23 @@
                                 </subviews>
                                 <color key="backgroundColor" red="0.99995630979537997" green="0.99902325868606601" blue="0.96872073411941495" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <constraints>
-                                    <constraint firstItem="15931" firstAttribute="width" relation="lessThanOrEqual" secondItem="PdD-Xh-Fh6" secondAttribute="width" id="8uM-8J-lOQ"/>
-                                    <constraint firstItem="k3a-Dj-jRh" firstAttribute="width" relation="lessThanOrEqual" secondItem="PdD-Xh-Fh6" secondAttribute="width" id="9LS-UX-4Sf"/>
+                                    <constraint firstItem="15931" firstAttribute="width" secondItem="PdD-Xh-Fh6" secondAttribute="width" id="8uM-8J-lOQ"/>
+                                    <constraint firstItem="k3a-Dj-jRh" firstAttribute="width" secondItem="PdD-Xh-Fh6" secondAttribute="width" id="9LS-UX-4Sf"/>
                                     <constraint firstItem="15931" firstAttribute="leading" secondItem="PdD-Xh-Fh6" secondAttribute="leading" constant="11" id="Btc-oq-sYG"/>
                                     <constraint firstItem="St1-jb-ObK" firstAttribute="top" secondItem="8H3-KL-7NJ" secondAttribute="bottom" constant="11" id="Dat-5G-bK5"/>
                                     <constraint firstItem="k3a-Dj-jRh" firstAttribute="top" secondItem="15931" secondAttribute="bottom" constant="11" id="Wsj-ik-iYP"/>
                                     <constraint firstItem="St1-jb-ObK" firstAttribute="leading" secondItem="PdD-Xh-Fh6" secondAttribute="leading" constant="11" id="XcU-58-wPV"/>
                                     <constraint firstItem="8H3-KL-7NJ" firstAttribute="top" secondItem="k3a-Dj-jRh" secondAttribute="bottom" constant="11" id="g8I-lT-ABV"/>
                                     <constraint firstAttribute="height" constant="231" id="hJQ-3Q-KvA"/>
-                                    <constraint firstItem="8H3-KL-7NJ" firstAttribute="width" relation="lessThanOrEqual" secondItem="PdD-Xh-Fh6" secondAttribute="width" id="hWj-EE-TWY"/>
+                                    <constraint firstItem="8H3-KL-7NJ" firstAttribute="width" secondItem="PdD-Xh-Fh6" secondAttribute="width" id="hWj-EE-TWY"/>
                                     <constraint firstItem="8H3-KL-7NJ" firstAttribute="leading" secondItem="PdD-Xh-Fh6" secondAttribute="leading" constant="11" id="jyt-F6-fP3"/>
                                     <constraint firstItem="k3a-Dj-jRh" firstAttribute="leading" secondItem="PdD-Xh-Fh6" secondAttribute="leading" constant="11" id="nKE-Qv-o8y"/>
                                     <constraint firstItem="15931" firstAttribute="top" secondItem="PdD-Xh-Fh6" secondAttribute="top" constant="11" id="p8J-zB-R4t"/>
-                                    <constraint firstItem="St1-jb-ObK" firstAttribute="width" relation="lessThanOrEqual" secondItem="PdD-Xh-Fh6" secondAttribute="width" id="v9Q-er-EmP"/>
+                                    <constraint firstItem="St1-jb-ObK" firstAttribute="width" secondItem="PdD-Xh-Fh6" secondAttribute="width" id="v9Q-er-EmP"/>
                                 </constraints>
                             </view>
                         </subviews>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
                             <constraint firstItem="PdD-Xh-Fh6" firstAttribute="centerX" secondItem="12046" secondAttribute="centerX" id="7oL-9d-gSN"/>
                             <constraint firstItem="PdD-Xh-Fh6" firstAttribute="width" secondItem="12046" secondAttribute="width" id="x4D-Ej-vMa"/>
