@@ -52,7 +52,11 @@ namespace Hotel.iOS
             this.NavigationController.NavigationBar.Hidden = false;
             if (this.NavigationController.NavigationBar.TopItem != null)
             {
-                this.NavigationController.NavigationBar.TopItem.Title = "Home";
+                UIBarButtonItem backButton = new UIBarButtonItem("Home", UIBarButtonItemStyle.Bordered, null, null);
+                backButton.SetTitleTextAttributes(new UITextAttributes { TextColor = UIColor.FromCGColor(UIHelpers.GetWhiteColor()) }, UIControlState.Normal);
+                backButton.TintColor = UIColor.FromCGColor(UIHelpers.GetWhiteColor());
+
+                this.NavigationController.NavigationBar.TopItem.BackBarButtonItem = backButton;
             }
 
             BindSubscriptions();
