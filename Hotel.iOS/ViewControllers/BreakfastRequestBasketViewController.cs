@@ -942,7 +942,7 @@ namespace Hotel.iOS
 
             public override nint RowsInSection(UITableView tableview, nint section)
             {
-                return ServicesProvider.BreakfastRequestBasket.GetBasketCount();
+                return ServicesProvider.BreakfastRequestBasket.GetBasketItems().Count();
             }
 
             public override nint NumberOfSections(UITableView tableView)
