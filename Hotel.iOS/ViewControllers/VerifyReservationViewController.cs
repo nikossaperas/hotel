@@ -83,6 +83,9 @@ namespace Hotel.iOS
             (UIKeyboard.WillHideNotification, KeyBoardDownNotification);
 
             this.LogOutUIButton.ImageEdgeInsets = new UIEdgeInsets(11, 11, 11, 11);
+            this.VerifyReservationTextField.Layer.BorderColor = UIHelpers.GetPrimaryLightColor();
+            this.VerifyReservationTextField.Layer.CornerRadius = 4;
+            this.VerifyReservationTextField.Layer.BorderWidth = 2f;
 
             Task.Run(async () =>
             {
