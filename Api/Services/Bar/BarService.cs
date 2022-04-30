@@ -40,7 +40,7 @@ namespace Api.Services.Bar
 				var barProducts = this.BarProductsCache.Get();
 				if (barProducts == null)
 					await Start();
-
+				
 				return this.BarProductsCache.Get();
 			}
 			catch (Exception ex)
