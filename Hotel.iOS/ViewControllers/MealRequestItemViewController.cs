@@ -44,6 +44,10 @@ namespace Hotel.iOS
 				? new UIColor(UIHelpers.GetCGColorFromRGB(190f, 204f, 219f))
 				: new UIColor(UIHelpers.GetCGColorFromRGB(27f, 49f, 71f));
 
+			this.MealMenuItemNotesUITextFiled.Layer.BorderColor = UIHelpers.GetPrimaryLightColor();
+			this.MealMenuItemNotesUITextFiled.Layer.CornerRadius = 4;
+			this.MealMenuItemNotesUITextFiled.Layer.BorderWidth = 2f;
+
 			BindSubscriptions();
 			InitFlow();
 		}
