@@ -60,7 +60,13 @@ namespace Hotel.iOS
             {
                 try
                 {
-                    await VerifyReservationFromInstallReferrer();
+                    string reservationCodeFromInstallReferer = null;
+                    await MainThread.InvokeOnMainThreadAsync(async () =>
+                    {
+                        reservationCodeFromInstallReferer = Clipboard.HasText ? await Clipboard.GetTextAsync() : null;
+                    });
+
+                    await VerifyReservationFromInstallReferrer(reservationCodeFromInstallReferer);
                     string hotelConfigurationJsonString = await iOSUtils.GetJson(Urls.GetHotelConfiguration(), this._getHouseModelsCts.Token, minutesTimeout: 2);
                     if (!string.IsNullOrEmpty(hotelConfigurationJsonString))
                     {
@@ -98,12 +104,10 @@ namespace Hotel.iOS
             InitFlow();
         }
 
-        private async Task VerifyReservationFromInstallReferrer()
+        private async Task VerifyReservationFromInstallReferrer(string reservationCode)
         {
             try
             {
-                string reservationCode = Clipboard.HasText ? await Clipboard.GetTextAsync() : string.Empty;
-
                 if (string.IsNullOrEmpty(reservationCode))
                     return;
 
