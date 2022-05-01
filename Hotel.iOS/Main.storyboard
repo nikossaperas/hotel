@@ -4245,6 +4245,7 @@
                                         <nil key="highlightedColor"/>
                                     </label>
                                 </subviews>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             </stackView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="l99-Hv-VdH" userLabel="Remove Quantity Button">
                                 <rect key="frame" x="11" y="418.5" width="44" height="44"/>
@@ -4274,6 +4275,7 @@
                             </view>
                             <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Notes" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Y4t-LE-Qya" userLabel="Notes Text Field">
                                 <rect key="frame" x="11" y="478" width="392" height="34"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>
                                     <constraint firstAttribute="height" relation="lessThanOrEqual" constant="44" id="L7I-7i-EhI"/>
                                 </constraints>
@@ -4296,7 +4298,7 @@
                                 </userDefinedRuntimeAttributes>
                             </button>
                         </subviews>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
                             <constraint firstItem="IWr-GO-47p" firstAttribute="centerX" secondItem="36676" secondAttribute="centerX" id="2rN-3M-7Em"/>
                             <constraint firstAttribute="trailing" secondItem="Y4t-LE-Qya" secondAttribute="trailing" constant="11" id="3LU-oT-4HY"/>
