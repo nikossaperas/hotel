@@ -86,10 +86,10 @@ namespace Hotel.iOS
                         });
                     }
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     Crashes.TrackError(ex);
-                }                
+                }
             });
         }
 
@@ -109,6 +109,8 @@ namespace Hotel.iOS
                     if (string.IsNullOrEmpty(reservationCode))
                         return;
 
+                    Analytics.TrackEvent($"iOS - VerifyReservationFromInstallReferrer - Reservation Code {reservationCode}");
+
                     string installationId = (await AppCenter.GetInstallIdAsync()).ToString();
                     string jsonStringResult = await iOSUtils.GetJson(Urls.GetVerifyReservationUrl(reservationCode, installationId), CancellationToken.None);
 
@@ -122,7 +124,7 @@ namespace Hotel.iOS
                         await SecureStorage.SetAsync("StripePublicToken", authorizationModel.StripePublicToken);
                         await SecureStorage.SetAsync("ReservationCode", reservationCode);
                         await SecureStorage.SetAsync("CheckinDate", authorizationModel.CheckinDate);
-                        await SecureStorage.SetAsync("CheckoutDate", authorizationModel.CheckoutDate);                        
+                        await SecureStorage.SetAsync("CheckoutDate", authorizationModel.CheckoutDate);
                         await SecureStorage.SetAsync("RoomNumber", authorizationModel.RoomNumber);
 
                         _ = Task.Run(async () =>
@@ -131,16 +133,16 @@ namespace Hotel.iOS
                             {
                                 await ServicesProvider.FirebaseClient.Authorize();
                             }
-                            catch(Exception ex)
+                            catch (Exception ex)
                             {
-                                Crashes.TrackError(ex);                                
+                                Crashes.TrackError(ex);
                             }
 
                             try
                             {
                                 await Clipboard.SetTextAsync(string.Empty);
                             }
-                            catch(Exception ex)
+                            catch (Exception ex)
                             {
                                 Crashes.TrackError(ex);
                             }
