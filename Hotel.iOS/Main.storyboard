@@ -7583,7 +7583,7 @@
                                         </constraints>
                                     </view>
                                 </subviews>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>
                                     <constraint firstItem="yyU-32-hFL" firstAttribute="width" secondItem="0eK-5c-eX3" secondAttribute="width" id="3vY-9K-q9w"/>
                                     <constraint firstAttribute="width" secondItem="0eK-5c-eX3" secondAttribute="height" multiplier="3:2" id="CnC-hu-mu1"/>
@@ -7662,7 +7662,7 @@
                             </stackView>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="187-SA-pZP" userLabel="Sunbed Requests Table View">
                                 <rect key="frame" x="0.0" y="427" width="414" height="358"/>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="SunbedRequestsTableViewCell" rowHeight="43.666667938232422" id="h2N-8U-xYk" customClass="SunbedRequestsTableViewCell">
                                         <rect key="frame" x="0.0" y="44.5" width="414" height="43.666667938232422"/>
@@ -7707,6 +7707,7 @@
                                                     </constraints>
                                                 </stackView>
                                             </subviews>
+                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                             <constraints>
                                                 <constraint firstItem="PGa-N2-R6X" firstAttribute="leading" secondItem="ZpK-H3-1Q6" secondAttribute="leading" constant="4" id="CQx-E3-KAJ"/>
                                                 <constraint firstItem="9mX-Ct-xgc" firstAttribute="height" secondItem="ZpK-H3-1Q6" secondAttribute="height" id="MH0-mR-T8i"/>
@@ -7716,6 +7717,7 @@
                                                 <constraint firstItem="9mX-Ct-xgc" firstAttribute="leading" secondItem="PGa-N2-R6X" secondAttribute="trailing" constant="4" id="uNb-gi-iVQ"/>
                                             </constraints>
                                         </tableViewCellContentView>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <connections>
                                             <outlet property="SunbedNumberLabel" destination="PGa-N2-R6X" id="Abo-LU-rEa"/>
                                             <outlet property="TimeIntervalButtonOne" destination="l1h-FW-fS7" id="NKR-4q-a9e"/>
@@ -7751,6 +7753,7 @@
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                             </subviews>
+                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                             <constraints>
                                                 <constraint firstItem="hxT-32-PXl" firstAttribute="leading" secondItem="aR8-YV-mm4" secondAttribute="trailing" constant="4" id="J85-aW-b7z"/>
                                                 <constraint firstItem="hxT-32-PXl" firstAttribute="centerY" secondItem="Dop-gR-7rK" secondAttribute="centerY" id="K6X-Tj-foC"/>
@@ -7760,6 +7763,7 @@
                                                 <constraint firstItem="hxT-32-PXl" firstAttribute="trailing" secondItem="Dop-gR-7rK" secondAttribute="trailing" id="njM-Ni-dnN"/>
                                             </constraints>
                                         </tableViewCellContentView>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <connections>
                                             <outlet property="NoReservationRequiredLabel" destination="hxT-32-PXl" id="39h-cG-3Q7"/>
                                             <outlet property="SunbedNumberLabel" destination="aR8-YV-mm4" id="rEk-Wp-dHH"/>
@@ -7796,7 +7800,7 @@
                                 <color key="color" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             </activityIndicatorView>
                         </subviews>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
                             <constraint firstItem="XgF-I7-dFR" firstAttribute="top" secondItem="WgR-Ih-nhG" secondAttribute="bottom" constant="22" id="0Ul-Bl-ti4"/>
                             <constraint firstItem="Zlo-iG-gOo" firstAttribute="centerX" secondItem="WgR-Ih-nhG" secondAttribute="centerX" id="1hJ-Pt-Vfe"/>
