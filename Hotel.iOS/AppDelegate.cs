@@ -373,8 +373,7 @@ namespace Hotel.iOS
             _ = Task.Run(async () =>
             {
                 await ImageService.Instance.InvalidateCacheAsync(FFImageLoading.Cache.CacheType.Memory);
-            });
-            base.ReceiveMemoryWarning(application);
+            });           
         }
 
         private void SetUpAppCenter()

@@ -146,8 +146,8 @@ namespace Hotel.iOS.Helpers
         public static NSAttributedString GetHTMLAttributedTextWithSystemFont(string htmlString)
         {
             //https://stackoverflow.com/questions/2454067/display-html-text-in-uitextview/40875434
-            NSError error = null;           
-            var htmlAttributedString = new NSAttributedString(NSData.FromString(htmlString,NSStringEncoding.Unicode),options: new NSAttributedStringDocumentAttributes { DocumentType = NSDocumentType.HTML},out _, ref error);
+            NSError error = null;
+            var htmlAttributedString = new NSAttributedString(NSData.FromString(htmlString, NSStringEncoding.Unicode), options: new NSAttributedStringDocumentAttributes { DocumentType = NSDocumentType.HTML }, out _, ref error);
             var attributedString = new NSMutableAttributedString(htmlAttributedString);
             var stringAttributes = new UIStringAttributes { Font = UIFont.SystemFontOfSize(17), ForegroundColor = UIColor.FromCGColor(GetPrimaryDarkColor()), ParagraphStyle = new NSMutableParagraphStyle() { Alignment = UITextAlignment.Center } };
             attributedString.AddAttributes(stringAttributes.Dictionary, new NSRange(0, attributedString.Length));
@@ -183,7 +183,11 @@ namespace Hotel.iOS.Helpers
 
         public static UIViewController FindPresentedViewController()
         {
-            UIViewController controller = UIApplication.SharedApplication.KeyWindow.RootViewController;
+            UIViewController controller = UIApplication.SharedApplication?.KeyWindow?.RootViewController;
+
+            if (controller == null || controller?.PresentedViewController == null)
+                return null;
+
             while (controller.PresentedViewController != null)
             {
                 controller = controller.PresentedViewController;
@@ -238,9 +242,9 @@ namespace Hotel.iOS.Helpers
             return (float)(tabBarHeight - safeArea + 11);
         }
 
-        public static CGColor GetCGColorFromRGB(float red,float green,float blue)
+        public static CGColor GetCGColorFromRGB(float red, float green, float blue)
         {
-            return new CGColor(red/255f, green/255f, blue/255f);
+            return new CGColor(red / 255f, green / 255f, blue / 255f);
         }
 
         public static CGColor GetCyrcleBackgroundColor()
@@ -260,7 +264,7 @@ namespace Hotel.iOS.Helpers
 
         public static CGColor GetPrimaryBackgroundColor()
         {
-            return GetCGColorFromRGB(255,255,245);
+            return GetCGColorFromRGB(255, 255, 245);
         }
 
         public static CGColor GetPrimaryRedColor()
@@ -275,11 +279,11 @@ namespace Hotel.iOS.Helpers
 
         public static CGColor GetWhiteColor()
         {
-            return GetCGColorFromRGB(255,255,255);
+            return GetCGColorFromRGB(255, 255, 255);
         }
 
         public static int GetBasketHeaderCellHeight()
-        {            
+        {
             return 122;
         }
 
@@ -301,7 +305,7 @@ namespace Hotel.iOS.Helpers
         public static int GetStandardPadding()
         {
             return 11;
-        }  
+        }
 
         public static nfloat GetHeightForLabel()
         {
@@ -402,11 +406,11 @@ namespace Hotel.iOS.Helpers
                         return new UIImage(imageRef);
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 Crashes.TrackError(ex);
                 return null;
-            }           
+            }
         }
 
         public enum BorderSide
