@@ -2861,13 +2861,14 @@
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                             </subviews>
+                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                             <constraints>
                                                 <constraint firstItem="fxb-wK-juJ" firstAttribute="width" secondItem="kGB-sr-K4U" secondAttribute="width" id="DmY-i5-yNQ"/>
                                                 <constraint firstItem="fxb-wK-juJ" firstAttribute="centerY" secondItem="kGB-sr-K4U" secondAttribute="centerY" id="Dtw-lL-VFK"/>
                                                 <constraint firstItem="fxb-wK-juJ" firstAttribute="centerX" secondItem="kGB-sr-K4U" secondAttribute="centerX" id="GrL-g3-TFL"/>
                                             </constraints>
                                         </tableViewCellContentView>
-                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <color key="tintColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         <accessibility key="accessibilityConfiguration" identifier="CheckBoxUITableViewCell"/>
                                         <connections>
@@ -2878,7 +2879,7 @@
                             </tableView>
                             <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="OHK-48-zF0">
                                 <rect key="frame" x="0.0" y="692" width="414" height="170"/>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="170" id="YmU-vy-ipB"/>
                                 </constraints>
@@ -2891,7 +2892,7 @@
                                 <cells/>
                             </collectionView>
                         </subviews>
-                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
                             <constraint firstItem="XBR-4N-6MB" firstAttribute="centerY" secondItem="s0b-Fy-crl" secondAttribute="centerY" id="24p-qq-4Wi"/>
                             <constraint firstItem="yJ3-1L-GHb" firstAttribute="centerY" secondItem="TTs-bO-g8S" secondAttribute="centerY" id="2eP-1b-kUT"/>
@@ -6503,7 +6504,7 @@
                                 </constraints>
                             </stackView>
                         </subviews>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
                             <constraint firstItem="aoJ-KV-IN9" firstAttribute="trailing" secondItem="67163" secondAttribute="trailing" constant="-22" id="B6m-bW-caN"/>
                             <constraint firstItem="67v-BE-OxX" firstAttribute="trailing" secondItem="67163" secondAttribute="trailing" constant="-22" id="CTg-Fs-kBV"/>
