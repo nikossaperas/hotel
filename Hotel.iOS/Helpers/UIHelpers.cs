@@ -185,7 +185,7 @@ namespace Hotel.iOS.Helpers
         {
             UIViewController controller = UIApplication.SharedApplication?.KeyWindow?.RootViewController;
 
-            if (controller == null || controller?.PresentedViewController == null)
+            if (controller == null)
                 return null;
 
             while (controller.PresentedViewController != null)
