@@ -2285,7 +2285,8 @@
                                         <subviews>
                                             <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="oIc-AZ-K5H" userLabel="Terms Text View">
                                                 <rect key="frame" x="0.0" y="22" width="370" height="223.5"/>
-                                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <color key="tintColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
                                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                 <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
@@ -2326,7 +2327,7 @@
                                         </constraints>
                                     </view>
                                 </subviews>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>
                                     <constraint firstItem="JVI-Ce-j0V" firstAttribute="width" secondItem="YCU-Y6-r24" secondAttribute="width" id="0wW-rO-TtZ"/>
                                     <constraint firstItem="JVI-Ce-j0V" firstAttribute="centerY" secondItem="YCU-Y6-r24" secondAttribute="centerY" multiplier="0.5" id="HNp-cM-Oz5"/>
@@ -2360,7 +2361,7 @@
                                 <color key="color" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             </activityIndicatorView>
                         </subviews>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
                             <constraint firstItem="i3u-CT-uyc" firstAttribute="trailing" secondItem="SJn-DX-RFj" secondAttribute="trailing" constant="-22" id="08I-zb-vWD"/>
                             <constraint firstItem="YCU-Y6-r24" firstAttribute="leading" secondItem="SJn-DX-RFj" secondAttribute="leading" constant="22" id="6sB-uo-cec"/>
@@ -2426,7 +2427,7 @@
                                         </constraints>
                                     </imageView>
                                 </subviews>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>
                                     <constraint firstItem="IJi-RB-8zs" firstAttribute="width" secondItem="ifV-Uz-WKr" secondAttribute="width" id="4DI-jm-cOj"/>
                                     <constraint firstItem="IJi-RB-8zs" firstAttribute="centerY" secondItem="ifV-Uz-WKr" secondAttribute="centerY" id="DmD-0s-Lu0"/>
@@ -2471,9 +2472,10 @@
                                         </userDefinedRuntimeAttributes>
                                     </button>
                                 </subviews>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             </stackView>
                         </subviews>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
                             <constraint firstItem="ifV-Uz-WKr" firstAttribute="trailing" secondItem="HLk-kl-qiK" secondAttribute="trailing" constant="-22" id="600-B4-pbF"/>
                             <constraint firstItem="L4C-hx-NmH" firstAttribute="leading" secondItem="HLk-kl-qiK" secondAttribute="leading" constant="22" id="8R8-J3-rBn"/>
@@ -2524,6 +2526,7 @@
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1eC-FN-pVf" userLabel="Terms Explenatory Label">
                                 <rect key="frame" x="11" y="121" width="392" height="81.5"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>
                                     <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="44" id="ay9-Wu-jgB"/>
                                 </constraints>
@@ -2534,8 +2537,9 @@
                             </label>
                             <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" editable="NO" textAlignment="center" selectable="NO" translatesAutoresizingMaskIntoConstraints="NO" id="71S-az-rdr" userLabel="Terms Text View">
                                 <rect key="frame" x="22" y="224.5" width="370" height="483.5"/>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                                <color key="textColor" systemColor="labelColor"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <color key="tintColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
                             </textView>
@@ -2585,9 +2589,10 @@
                                         </userDefinedRuntimeAttributes>
                                     </button>
                                 </subviews>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             </stackView>
                         </subviews>
-                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
                             <constraint firstItem="1eC-FN-pVf" firstAttribute="top" secondItem="cFr-T5-f1v" secondAttribute="bottom" constant="22" id="2UR-OP-aon"/>
                             <constraint firstItem="Wbo-AU-cqu" firstAttribute="trailing" secondItem="BIG-xZ-vgf" secondAttribute="trailing" constant="-22" id="2hx-YB-Ezy"/>
@@ -2631,7 +2636,7 @@
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cCX-iZ-4sg" userLabel="Dummy View">
                                 <rect key="frame" x="0.0" y="44" width="414" height="752"/>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fYF-0h-VCn" userLabel="SignaturePadView" customClass="SignaturePadView">
                                 <rect key="frame" x="22" y="232" width="370" height="376"/>
@@ -2658,7 +2663,7 @@
                                 </userDefinedRuntimeAttributes>
                             </button>
                         </subviews>
-                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
                             <constraint firstItem="k5J-OU-gjj" firstAttribute="bottom" secondItem="Kke-nc-eiC" secondAttribute="top" constant="-22" id="58A-zJ-ECY"/>
                             <constraint firstItem="fYF-0h-VCn" firstAttribute="height" secondItem="cCX-iZ-4sg" secondAttribute="height" multiplier="0.5" id="Jsg-D4-hv9"/>
@@ -8011,9 +8016,6 @@
         <image name="TopSunbed" width="184" height="184"/>
         <image name="TransferRequest" width="410" height="410"/>
         <image name="Transportation" width="556.5" height="371"/>
-        <systemColor name="labelColor">
-            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-        </systemColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

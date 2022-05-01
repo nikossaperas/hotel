@@ -62,6 +62,17 @@ namespace Hotel.iOS
 			this.Title = "Terms of Service";
 			this.NavigationController.NavigationBar.Hidden = false;
 
+			if (this.NavigationController.NavigationBar.TopItem != null)
+			{
+				var backBatButtonTitle = "Back";
+
+				UIBarButtonItem backButton = new UIBarButtonItem(backBatButtonTitle, UIBarButtonItemStyle.Bordered, null, null);
+				backButton.SetTitleTextAttributes(new UITextAttributes { TextColor = UIColor.FromCGColor(UIHelpers.GetPrimaryDarkColor()) }, UIControlState.Normal);
+				backButton.TintColor = UIColor.FromCGColor(UIHelpers.GetPrimaryDarkColor());
+
+				this.NavigationController.NavigationBar.TopItem.BackBarButtonItem = backButton;
+			}
+
 			BindSubscriptions();
 			InitFlow();
 		}
