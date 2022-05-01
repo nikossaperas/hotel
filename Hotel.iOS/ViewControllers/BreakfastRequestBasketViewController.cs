@@ -65,6 +65,10 @@ namespace Hotel.iOS
             this.Title = "Breakfast Request";
             this.NavigationController.NavigationBar.Hidden = false;
 
+            this.NotesTextField.Layer.BorderColor = UIHelpers.GetPrimaryLightColor();
+            this.NotesTextField.Layer.CornerRadius = 4;
+            this.NotesTextField.Layer.BorderWidth = 2f;
+
             BindSubscriptions();
             InitFlow();
         }
