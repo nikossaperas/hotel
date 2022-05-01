@@ -31,7 +31,6 @@ namespace Hotel.iOS
         public override void Activated()
         {
             CheckECheckInSubmition();
-            VerifyReservationFromInstallReferrer();
             BindSubscriptions();
             InitFlow();
             base.Activated();
@@ -61,6 +60,7 @@ namespace Hotel.iOS
             {
                 try
                 {
+                    await VerifyReservationFromInstallReferrer();
                     string hotelConfigurationJsonString = await iOSUtils.GetJson(Urls.GetHotelConfiguration(), this._getHouseModelsCts.Token, minutesTimeout: 2);
                     if (!string.IsNullOrEmpty(hotelConfigurationJsonString))
                     {
@@ -98,57 +98,53 @@ namespace Hotel.iOS
             InitFlow();
         }
 
-        private void VerifyReservationFromInstallReferrer()
+        private async Task VerifyReservationFromInstallReferrer()
         {
             try
             {
-                Task.Run(async () =>
+                string reservationCode = Clipboard.HasText ? await Clipboard.GetTextAsync() : string.Empty;
+
+                if (string.IsNullOrEmpty(reservationCode))
+                    return;
+
+                string installationId = (await AppCenter.GetInstallIdAsync()).ToString();
+                string jsonStringResult = await iOSUtils.GetJson(Urls.GetVerifyReservationUrl(reservationCode, installationId), CancellationToken.None);
+
+                if (!string.IsNullOrEmpty(jsonStringResult))
                 {
-                    string reservationCode = Clipboard.HasText ? await Clipboard.GetTextAsync() : string.Empty;
+                    Authorization authorizationModel = Newtonsoft.Json.JsonConvert.DeserializeObject<Authorization>(jsonStringResult);
 
-                    if (string.IsNullOrEmpty(reservationCode))
-                        return;
+                    await SecureStorage.SetAsync("ServerAPIToken", authorizationModel.ServerAPIToken);
+                    await SecureStorage.SetAsync("FirebaseUserEmail", authorizationModel.FirebaseUserEmail);
+                    await SecureStorage.SetAsync("FirebaseUserPassword", authorizationModel.FirebaseUserPassword);
+                    await SecureStorage.SetAsync("StripePublicToken", authorizationModel.StripePublicToken);
+                    await SecureStorage.SetAsync("ReservationCode", reservationCode);
+                    await SecureStorage.SetAsync("CheckinDate", authorizationModel.CheckinDate);
+                    await SecureStorage.SetAsync("CheckoutDate", authorizationModel.CheckoutDate);
+                    await SecureStorage.SetAsync("RoomNumber", authorizationModel.RoomNumber);
 
-                    Analytics.TrackEvent($"iOS - VerifyReservationFromInstallReferrer - Reservation Code {reservationCode}");
-
-                    string installationId = (await AppCenter.GetInstallIdAsync()).ToString();
-                    string jsonStringResult = await iOSUtils.GetJson(Urls.GetVerifyReservationUrl(reservationCode, installationId), CancellationToken.None);
-
-                    if (!string.IsNullOrEmpty(jsonStringResult))
+                    _ = Task.Run(async () =>
                     {
-                        Authorization authorizationModel = Newtonsoft.Json.JsonConvert.DeserializeObject<Authorization>(jsonStringResult);
-
-                        await SecureStorage.SetAsync("ServerAPIToken", authorizationModel.ServerAPIToken);
-                        await SecureStorage.SetAsync("FirebaseUserEmail", authorizationModel.FirebaseUserEmail);
-                        await SecureStorage.SetAsync("FirebaseUserPassword", authorizationModel.FirebaseUserPassword);
-                        await SecureStorage.SetAsync("StripePublicToken", authorizationModel.StripePublicToken);
-                        await SecureStorage.SetAsync("ReservationCode", reservationCode);
-                        await SecureStorage.SetAsync("CheckinDate", authorizationModel.CheckinDate);
-                        await SecureStorage.SetAsync("CheckoutDate", authorizationModel.CheckoutDate);
-                        await SecureStorage.SetAsync("RoomNumber", authorizationModel.RoomNumber);
-
-                        _ = Task.Run(async () =>
+                        try
                         {
-                            try
-                            {
-                                await ServicesProvider.FirebaseClient.Authorize();
-                            }
-                            catch (Exception ex)
-                            {
-                                Crashes.TrackError(ex);
-                            }
+                            await ServicesProvider.FirebaseClient.Authorize();
+                        }
+                        catch (Exception ex)
+                        {
+                            Crashes.TrackError(ex);
+                        }
 
-                            try
-                            {
-                                await Clipboard.SetTextAsync(string.Empty);
-                            }
-                            catch (Exception ex)
-                            {
-                                Crashes.TrackError(ex);
-                            }
-                        });
-                    }
-                });
+                        try
+                        {
+                            await Clipboard.SetTextAsync(string.Empty);
+                        }
+                        catch (Exception ex)
+                        {
+                            Crashes.TrackError(ex);
+                        }
+                    });
+                }
+
             }
             catch (Exception ex)
             {
