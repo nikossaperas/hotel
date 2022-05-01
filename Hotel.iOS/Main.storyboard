@@ -5179,7 +5179,7 @@
                                 <color key="color" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             </activityIndicatorView>
                         </subviews>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
                             <constraint firstItem="rb9-NC-MH6" firstAttribute="leading" secondItem="53153" secondAttribute="leading" constant="22" id="5AT-dS-otD"/>
                             <constraint firstItem="IvW-CQ-jhv" firstAttribute="centerY" secondItem="ZAl-DG-6Vk" secondAttribute="centerY" id="6Dw-Ad-nbc"/>
