@@ -919,8 +919,8 @@
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="PdD-Xh-Fh6" userLabel="Buttons Wrapper View">
                                 <rect key="frame" x="0.0" y="332.5" width="414" height="231"/>
                                 <subviews>
-                                    <button opaque="NO" contentMode="scaleAspectFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="15931">
-                                        <rect key="frame" x="11" y="11" width="128" height="44"/>
+                                    <button opaque="NO" contentMode="scaleAspectFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="15931">
+                                        <rect key="frame" x="11" y="11" width="414" height="44"/>
                                         <color key="backgroundColor" red="0.99995630979537997" green="0.99902325868606601" blue="0.96872073411941495" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="44" id="15935"/>
@@ -931,8 +931,8 @@
                                             <color key="titleColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         </state>
                                     </button>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="k3a-Dj-jRh" userLabel="Events Button">
-                                        <rect key="frame" x="11" y="66" width="84" height="44"/>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="k3a-Dj-jRh" userLabel="Events Button">
+                                        <rect key="frame" x="11" y="66" width="414" height="44"/>
                                         <color key="backgroundColor" red="0.99995630979537997" green="0.99902325868606601" blue="0.96872073411941495" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="44" id="bcu-Fd-e5I"/>
@@ -943,8 +943,8 @@
                                             <color key="titleColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         </state>
                                     </button>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="8H3-KL-7NJ" userLabel="Map Button">
-                                        <rect key="frame" x="11" y="121" width="67" height="44"/>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="8H3-KL-7NJ" userLabel="Map Button">
+                                        <rect key="frame" x="11" y="121" width="414" height="44"/>
                                         <color key="backgroundColor" red="0.99995630979537997" green="0.99902325868606601" blue="0.96872073411941495" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="44" id="ORX-mM-hLg"/>
@@ -955,8 +955,8 @@
                                             <color key="titleColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         </state>
                                     </button>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="St1-jb-ObK" userLabel="Info Button">
-                                        <rect key="frame" x="11" y="176" width="119" height="44"/>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="St1-jb-ObK" userLabel="Info Button">
+                                        <rect key="frame" x="11" y="176" width="414" height="44"/>
                                         <color key="backgroundColor" red="0.99995630979537997" green="0.99902325868606601" blue="0.96872073411941495" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="44" id="wje-IW-tyF"/>
@@ -970,23 +970,23 @@
                                 </subviews>
                                 <color key="backgroundColor" red="0.99995630979537997" green="0.99902325868606601" blue="0.96872073411941495" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <constraints>
-                                    <constraint firstItem="15931" firstAttribute="width" relation="lessThanOrEqual" secondItem="PdD-Xh-Fh6" secondAttribute="width" id="8uM-8J-lOQ"/>
-                                    <constraint firstItem="k3a-Dj-jRh" firstAttribute="width" relation="lessThanOrEqual" secondItem="PdD-Xh-Fh6" secondAttribute="width" id="9LS-UX-4Sf"/>
+                                    <constraint firstItem="15931" firstAttribute="width" secondItem="PdD-Xh-Fh6" secondAttribute="width" id="8uM-8J-lOQ"/>
+                                    <constraint firstItem="k3a-Dj-jRh" firstAttribute="width" secondItem="PdD-Xh-Fh6" secondAttribute="width" id="9LS-UX-4Sf"/>
                                     <constraint firstItem="15931" firstAttribute="leading" secondItem="PdD-Xh-Fh6" secondAttribute="leading" constant="11" id="Btc-oq-sYG"/>
                                     <constraint firstItem="St1-jb-ObK" firstAttribute="top" secondItem="8H3-KL-7NJ" secondAttribute="bottom" constant="11" id="Dat-5G-bK5"/>
                                     <constraint firstItem="k3a-Dj-jRh" firstAttribute="top" secondItem="15931" secondAttribute="bottom" constant="11" id="Wsj-ik-iYP"/>
                                     <constraint firstItem="St1-jb-ObK" firstAttribute="leading" secondItem="PdD-Xh-Fh6" secondAttribute="leading" constant="11" id="XcU-58-wPV"/>
                                     <constraint firstItem="8H3-KL-7NJ" firstAttribute="top" secondItem="k3a-Dj-jRh" secondAttribute="bottom" constant="11" id="g8I-lT-ABV"/>
                                     <constraint firstAttribute="height" constant="231" id="hJQ-3Q-KvA"/>
-                                    <constraint firstItem="8H3-KL-7NJ" firstAttribute="width" relation="lessThanOrEqual" secondItem="PdD-Xh-Fh6" secondAttribute="width" id="hWj-EE-TWY"/>
+                                    <constraint firstItem="8H3-KL-7NJ" firstAttribute="width" secondItem="PdD-Xh-Fh6" secondAttribute="width" id="hWj-EE-TWY"/>
                                     <constraint firstItem="8H3-KL-7NJ" firstAttribute="leading" secondItem="PdD-Xh-Fh6" secondAttribute="leading" constant="11" id="jyt-F6-fP3"/>
                                     <constraint firstItem="k3a-Dj-jRh" firstAttribute="leading" secondItem="PdD-Xh-Fh6" secondAttribute="leading" constant="11" id="nKE-Qv-o8y"/>
                                     <constraint firstItem="15931" firstAttribute="top" secondItem="PdD-Xh-Fh6" secondAttribute="top" constant="11" id="p8J-zB-R4t"/>
-                                    <constraint firstItem="St1-jb-ObK" firstAttribute="width" relation="lessThanOrEqual" secondItem="PdD-Xh-Fh6" secondAttribute="width" id="v9Q-er-EmP"/>
+                                    <constraint firstItem="St1-jb-ObK" firstAttribute="width" secondItem="PdD-Xh-Fh6" secondAttribute="width" id="v9Q-er-EmP"/>
                                 </constraints>
                             </view>
                         </subviews>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
                             <constraint firstItem="PdD-Xh-Fh6" firstAttribute="centerX" secondItem="12046" secondAttribute="centerX" id="7oL-9d-gSN"/>
                             <constraint firstItem="PdD-Xh-Fh6" firstAttribute="width" secondItem="12046" secondAttribute="width" id="x4D-Ej-vMa"/>
@@ -1021,7 +1021,9 @@
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="15995">
                         <rect key="frame" x="0.0" y="44" width="414" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
+                        <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <color key="tintColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                        <color key="barTintColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <textAttributes key="titleTextAttributes">
                             <fontDescription key="fontDescription" name="Laila-Light" family="Laila Light" pointSize="15"/>
                             <color key="textColor" red="0.10196078431372549" green="0.18823529411764706" blue="0.27843137254901962" alpha="1" colorSpace="calibratedRGB"/>
@@ -1047,7 +1049,12 @@
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="16100">
                         <rect key="frame" x="0.0" y="44" width="414" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
+                        <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <color key="tintColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
+                        <color key="barTintColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <textAttributes key="titleTextAttributes">
+                            <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        </textAttributes>
                     </navigationBar>
                     <connections>
                         <segue destination="16134" kind="relationship" relationship="rootViewController" id="16156"/>
@@ -1537,7 +1544,7 @@
                                                                                     <constraint firstAttribute="height" constant="22" id="ON6-Tv-pGX"/>
                                                                                 </constraints>
                                                                                 <fontDescription key="fontDescription" name="Laila-Medium" family="Laila Medium" pointSize="17"/>
-                                                                                <nil key="textColor"/>
+                                                                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                                 <nil key="highlightedColor"/>
                                                                             </label>
                                                                         </subviews>
@@ -1580,7 +1587,7 @@
                                                                                     <constraint firstAttribute="height" constant="22" id="McB-vr-xl7"/>
                                                                                 </constraints>
                                                                                 <fontDescription key="fontDescription" name="Laila-Medium" family="Laila Medium" pointSize="17"/>
-                                                                                <nil key="textColor"/>
+                                                                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                                 <nil key="highlightedColor"/>
                                                                             </label>
                                                                         </subviews>
@@ -1631,7 +1638,7 @@
                                                                                     <constraint firstAttribute="height" constant="22" id="h2x-YQ-N6g"/>
                                                                                 </constraints>
                                                                                 <fontDescription key="fontDescription" name="Laila-Medium" family="Laila Medium" pointSize="17"/>
-                                                                                <nil key="textColor"/>
+                                                                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                                 <nil key="highlightedColor"/>
                                                                             </label>
                                                                         </subviews>
@@ -1674,7 +1681,7 @@
                                                                                     <constraint firstAttribute="height" constant="22" id="kgi-hZ-5e8"/>
                                                                                 </constraints>
                                                                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                                                                <nil key="textColor"/>
+                                                                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                                 <nil key="highlightedColor"/>
                                                                             </label>
                                                                         </subviews>
@@ -1725,7 +1732,7 @@
                                                     <constraint firstAttribute="height" constant="22" id="QHi-ux-hcf"/>
                                                 </constraints>
                                                 <fontDescription key="fontDescription" name="Laila-SemiBold" family="Laila SemiBold" pointSize="17"/>
-                                                <nil key="textColor"/>
+                                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Ca1-Jj-xTo" userLabel="Hotel Services Wrapper View">
@@ -1755,7 +1762,7 @@
                                                                                     <constraint firstAttribute="height" constant="22" id="KFT-en-xHd"/>
                                                                                 </constraints>
                                                                                 <fontDescription key="fontDescription" name="Laila-Medium" family="Laila Medium" pointSize="17"/>
-                                                                                <nil key="textColor"/>
+                                                                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                                 <nil key="highlightedColor"/>
                                                                             </label>
                                                                         </subviews>
@@ -1798,7 +1805,7 @@
                                                                                     <constraint firstAttribute="height" constant="22" id="g5H-tc-VMP"/>
                                                                                 </constraints>
                                                                                 <fontDescription key="fontDescription" name="Laila-Medium" family="Laila Medium" pointSize="17"/>
-                                                                                <nil key="textColor"/>
+                                                                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                                 <nil key="highlightedColor"/>
                                                                             </label>
                                                                         </subviews>
@@ -1850,7 +1857,7 @@
                                                                                     <constraint firstAttribute="height" constant="22" id="wfc-sf-Div"/>
                                                                                 </constraints>
                                                                                 <fontDescription key="fontDescription" name="Laila-Medium" family="Laila Medium" pointSize="17"/>
-                                                                                <nil key="textColor"/>
+                                                                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                                 <nil key="highlightedColor"/>
                                                                             </label>
                                                                         </subviews>
@@ -1893,7 +1900,7 @@
                                                                                     <constraint firstAttribute="height" constant="22" id="FSD-J9-UDU"/>
                                                                                 </constraints>
                                                                                 <fontDescription key="fontDescription" name="Laila-Medium" family="Laila Medium" pointSize="17"/>
-                                                                                <nil key="textColor"/>
+                                                                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                                 <nil key="highlightedColor"/>
                                                                             </label>
                                                                         </subviews>
@@ -1944,7 +1951,7 @@
                                                                                     <constraint firstAttribute="height" constant="22" id="5ks-qU-fpu"/>
                                                                                 </constraints>
                                                                                 <fontDescription key="fontDescription" name="Laila-Medium" family="Laila Medium" pointSize="17"/>
-                                                                                <nil key="textColor"/>
+                                                                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                                 <nil key="highlightedColor"/>
                                                                             </label>
                                                                         </subviews>
@@ -1987,7 +1994,7 @@
                                                                                     <constraint firstAttribute="height" constant="22" id="Rap-m9-fyg"/>
                                                                                 </constraints>
                                                                                 <fontDescription key="fontDescription" name="Laila-Medium" family="Laila Medium" pointSize="17"/>
-                                                                                <nil key="textColor"/>
+                                                                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                                 <nil key="highlightedColor"/>
                                                                             </label>
                                                                         </subviews>
@@ -2121,6 +2128,11 @@
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="17548">
                         <rect key="frame" x="0.0" y="44" width="414" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
+                        <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <color key="barTintColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <textAttributes key="titleTextAttributes">
+                            <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        </textAttributes>
                     </navigationBar>
                     <connections>
                         <segue destination="17908" kind="relationship" relationship="rootViewController" id="18216"/>
@@ -2193,6 +2205,11 @@
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="18236">
                         <rect key="frame" x="0.0" y="44" width="414" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
+                        <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <color key="barTintColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <textAttributes key="titleTextAttributes">
+                            <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        </textAttributes>
                     </navigationBar>
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="18237" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -3425,6 +3442,7 @@
                                     </label>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="50u-B0-ybh" userLabel="Restaurants Bottom View">
                                         <rect key="frame" x="0.0" y="142.5" width="185" height="6"/>
+                                        <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="6" id="FzH-7k-nrz"/>
                                         </constraints>
@@ -3458,6 +3476,7 @@
                                     </label>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="heF-lU-yT9" userLabel="Museums Bottom View">
                                         <rect key="frame" x="0.0" y="142.5" width="185" height="6"/>
+                                        <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="6" id="lkk-nf-tRL"/>
                                         </constraints>
@@ -3491,7 +3510,7 @@
                                     </label>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="2qF-F6-wIs" userLabel="Souvenirs Bottom View">
                                         <rect key="frame" x="0.0" y="142" width="185" height="6"/>
-                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                        <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="6" id="gzJ-zg-adF"/>
                                         </constraints>
@@ -3525,7 +3544,7 @@
                                     </label>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="iNO-bh-rdy" userLabel="Transportation Bottom View">
                                         <rect key="frame" x="0.0" y="142" width="185" height="6"/>
-                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                        <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="6" id="XfY-uu-lYx"/>
                                         </constraints>
@@ -3538,7 +3557,7 @@
                                 </constraints>
                             </stackView>
                         </subviews>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
                             <constraint firstItem="WbS-0R-DHS" firstAttribute="width" secondItem="27573" secondAttribute="width" multiplier="0.5" constant="-22" id="2eL-Il-70Y"/>
                             <constraint firstItem="WbS-0R-DHS" firstAttribute="top" secondItem="HlO-S4-h3a" secondAttribute="bottom" constant="11" id="392-Bi-zqT"/>
@@ -3602,7 +3621,7 @@
                                 <nil key="highlightedColor"/>
                             </label>
                         </subviews>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
                             <constraint firstItem="IJm-7A-awQ" firstAttribute="trailing" secondItem="29325" secondAttribute="trailing" constant="-22" id="Ocf-PS-epJ"/>
                             <constraint firstItem="XYe-Jt-NLg" firstAttribute="leading" secondItem="29325" secondAttribute="leading" constant="22" id="Y9a-0P-w7i"/>
@@ -3637,7 +3656,7 @@
                         <subviews>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="qJ8-Ba-3Cp">
                                 <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <color key="sectionIndexBackgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="InfoItemUITableViewCell" id="c5L-H3-OSk" customClass="InfoItemUITableViewCell">
@@ -3771,7 +3790,7 @@
                                 <color key="color" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                             </activityIndicatorView>
                         </subviews>
-                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
                             <constraint firstItem="qJ8-Ba-3Cp" firstAttribute="centerX" secondItem="30340" secondAttribute="centerX" id="26O-O1-KVZ"/>
                             <constraint firstItem="qJ8-Ba-3Cp" firstAttribute="width" secondItem="30340" secondAttribute="width" id="3Fm-OD-mm8"/>
@@ -4928,11 +4947,12 @@
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Please do not disturb me tomorow morning until: " textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="qdo-lb-xEY" userLabel="DoNotDisturbUILabel">
                                 <rect key="frame" x="22" y="88" width="370" height="20.5"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>
                                     <constraint firstAttribute="height" relation="greaterThanOrEqual" id="ZJT-zP-RGe"/>
                                 </constraints>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <nil key="textColor"/>
+                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <datePicker contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" datePickerMode="time" minuteInterval="30" style="wheels" useCurrentDate="NO" translatesAutoresizingMaskIntoConstraints="NO" id="wV9-Hh-Mn2">
@@ -4963,7 +4983,7 @@
                                 <color key="color" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             </activityIndicatorView>
                         </subviews>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
                             <constraint firstItem="Oc3-uG-SX2" firstAttribute="top" relation="greaterThanOrEqual" secondItem="wV9-Hh-Mn2" secondAttribute="bottom" id="2Yh-zN-6NU"/>
                             <constraint firstItem="41872" firstAttribute="top" secondItem="Oc3-uG-SX2" secondAttribute="bottom" constant="22" id="BzA-KR-Mfs"/>
@@ -5546,7 +5566,7 @@
                                                 <inset key="contentEdgeInsets" minX="11" minY="21" maxX="0.0" maxY="21"/>
                                                 <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="99" maxY="0.0"/>
                                                 <state key="normal" image="Meh">
-                                                    <color key="titleColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <color key="titleColor" red="0.0" green="0.0" blue="0.0" alpha="0.0" colorSpace="calibratedRGB"/>
                                                 </state>
                                                 <userDefinedRuntimeAttributes>
                                                     <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
@@ -5555,7 +5575,7 @@
                                                 </userDefinedRuntimeAttributes>
                                             </button>
                                         </subviews>
-                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <constraints>
                                             <constraint firstItem="9wK-us-nl9" firstAttribute="trailing" secondItem="06F-pg-Slc" secondAttribute="trailing" id="1c0-OY-MPc"/>
                                             <constraint firstAttribute="height" constant="99" id="7lY-J5-36f"/>
@@ -5575,7 +5595,7 @@
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             </stackView>
                         </subviews>
-                        <color key="backgroundColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
                             <constraint firstItem="dSU-i4-qEu" firstAttribute="centerX" secondItem="57641" secondAttribute="centerX" id="HL6-G3-92w"/>
                             <constraint firstItem="dSU-i4-qEu" firstAttribute="centerY" secondItem="57641" secondAttribute="centerY" id="jfu-bk-P5Y"/>
@@ -5771,6 +5791,7 @@
                                                                                     </userDefinedRuntimeAttributes>
                                                                                 </button>
                                                                             </subviews>
+                                                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                                             <constraints>
                                                                                 <constraint firstAttribute="width" constant="88" id="fHk-Z0-7zq"/>
                                                                             </constraints>
@@ -5815,6 +5836,7 @@
                                                                                     <nil key="highlightedColor"/>
                                                                                 </label>
                                                                             </subviews>
+                                                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                                             <constraints>
                                                                                 <constraint firstItem="abw-YK-2ws" firstAttribute="trailing" secondItem="dQ8-YC-YQZ" secondAttribute="trailing" constant="-11" id="Ahg-uO-xTz"/>
                                                                                 <constraint firstItem="8kQ-OI-zjQ" firstAttribute="leading" secondItem="dQ8-YC-YQZ" secondAttribute="leading" constant="11" id="JlJ-Ju-tMH"/>
@@ -5825,12 +5847,13 @@
                                                                             </constraints>
                                                                         </stackView>
                                                                     </subviews>
+                                                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                                     <constraints>
                                                                         <constraint firstItem="dQ8-YC-YQZ" firstAttribute="width" secondItem="0ad-VZ-NZn" secondAttribute="width" constant="-88" id="XGI-1E-7QN" userLabel="Right Vertical Stack View.width = width"/>
                                                                     </constraints>
                                                                 </stackView>
                                                             </subviews>
-                                                            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <constraints>
                                                                 <constraint firstItem="0ad-VZ-NZn" firstAttribute="centerY" secondItem="jEL-Za-Xeo" secondAttribute="centerY" id="M1L-da-NKl"/>
                                                                 <constraint firstItem="0ad-VZ-NZn" firstAttribute="height" secondItem="jEL-Za-Xeo" secondAttribute="height" id="WYF-3S-tug"/>
@@ -5848,6 +5871,7 @@
                                                     </constraints>
                                                 </view>
                                             </subviews>
+                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                             <constraints>
                                                 <constraint firstItem="0uN-z0-xpZ" firstAttribute="trailing" secondItem="VkD-o6-VEY" secondAttribute="trailing" constant="-11" id="8Bs-Hv-WP5"/>
                                                 <constraint firstItem="0uN-z0-xpZ" firstAttribute="bottom" secondItem="VkD-o6-VEY" secondAttribute="bottom" constant="-11" id="B33-Pw-HrA"/>
@@ -5926,6 +5950,7 @@
                                 <subviews>
                                     <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" minimumFontSize="6" translatesAutoresizingMaskIntoConstraints="NO" id="62398" userLabel="AccountLabel">
                                         <rect key="frame" x="11" y="11" width="392" height="0.0"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <accessibility key="accessibilityConfiguration" label="ghfhfghf"/>
                                         <constraints>
                                             <constraint firstAttribute="height" relation="greaterThanOrEqual" id="62399"/>
@@ -5962,9 +5987,11 @@
                                                         <subviews>
                                                             <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="249" horizontalCompressionResistancePriority="749" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="62403">
                                                                 <rect key="frame" x="0.0" y="0.0" width="319" height="44"/>
+                                                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                                 <constraints>
                                                                     <constraint firstAttribute="height" constant="44" id="62404"/>
                                                                 </constraints>
+                                                                <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                                                 <textInputTraits key="textInputTraits"/>
                                                             </textField>
@@ -6653,7 +6680,8 @@
                             </label>
                             <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" bouncesZoom="NO" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="X4r-2A-fp4">
                                 <rect key="frame" x="22" y="110" width="370" height="684"/>
-                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <color key="tintColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
@@ -6668,6 +6696,11 @@
                                 <state key="normal" title="SEND COMPLAINT">
                                     <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 </state>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                        <integer key="value" value="4"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
                             </button>
                             <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" style="whiteLarge" translatesAutoresizingMaskIntoConstraints="NO" id="739-XF-RJb" userLabel="Submit Complaint Activity Indicator">
                                 <rect key="frame" x="188.5" y="808.5" width="37" height="37"/>

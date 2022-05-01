@@ -22,6 +22,7 @@ using Hotel.iOS.Factories;
 using Firebase.Database;
 using System.Reactive.Subjects;
 using Hotel.iOS.Services;
+using System.Net;
 
 namespace Hotel.iOS
 {
@@ -84,7 +85,7 @@ namespace Hotel.iOS
             if (ServicesProvider.BreakfastRequestBasket.GetBasketCount() == 0 || ServicesProvider.BreakfastRequestBasket.IsBreakfastRequestCompleted)
             {
                 var currentViewController = UIHelpers.GetCurrentViewController();
-                if(currentViewController is BreakfastRequestBasketViewController)
+                if (currentViewController is BreakfastRequestBasketViewController)
                     (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
 
                 return;
@@ -94,7 +95,7 @@ namespace Hotel.iOS
 
             BreakfastRequestButtonStopLoading();
 
-            CreateBreakfastMenuVersionSubscriptions();           
+            CreateBreakfastMenuVersionSubscriptions();
         }
 
         private void CreateBreakfastMenuVersionSubscriptions()
@@ -206,22 +207,23 @@ namespace Hotel.iOS
                     }
                     else
                     {
-                         MainThread.BeginInvokeOnMainThread(()=> {
+                        MainThread.BeginInvokeOnMainThread(() =>
+                        {
 
-                             BreakfastRequestButtonStopLoading();
+                            BreakfastRequestButtonStopLoading();
 
-                             TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.BreakfastItemsUnavailable)
-                             {
-                                 Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds),
-                                 BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                             };
-                             messageSnackBar.Show();
-                            
-                         });
+                            TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.BreakfastItemsUnavailable)
+                            {
+                                Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds),
+                                BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                            };
+                            messageSnackBar.Show();
+
+                        });
 
                         this.BreakfastRequestNoPartnerResponseEllapsedTime = default(int);
                         this.SubmitButtonRequlator.Reset(nameof(SubmitBreakfastRequestButton_TouchUpInside));
-                    }                    
+                    }
                 });
             }
             catch (Exception ex)
@@ -239,7 +241,7 @@ namespace Hotel.iOS
                 string appCenterInstallId = (UIApplication.SharedApplication.Delegate as AppDelegate)?.InstallationId;
                 string reservationCode = (await SecureStorage.GetAsync("ReservationCode")).ToString();
                 string roomNumber = (await SecureStorage.GetAsync("RoomNumber")).ToString();
-             
+
                 this.BreakfastRequest = BreakfastRequestModelFactory.NewBreakfastRequest(appCenterInstallId, reservationCode, roomNumber, notes, ServicesProvider.BreakfastRequestBasket.GetBasketItems());
 
                 string breakfastRequestKey = null;
@@ -261,7 +263,7 @@ namespace Hotel.iOS
                 string hotelConfigurationJsonString = ServicesProvider.Cache.Get(Enums.CacheItem.HotelConfiguration.ToString());
                 if (string.IsNullOrEmpty(hotelConfigurationJsonString))
                 {
-                    Tuple<bool, string> isRealTimeResult = await iOSUtils.GetJsonAsync(Urls.GetHotelConfiguration(), CancellationToken.None, headers);
+                    Tuple<bool, string, HttpStatusCode?> isRealTimeResult = await iOSUtils.GetJsonAsync(Urls.GetHotelConfiguration(), CancellationToken.None, headers);
 
                     bool requestSuccess = isRealTimeResult.Item1;
                     hotelConfigurationJsonString = isRealTimeResult.Item2;
@@ -312,7 +314,7 @@ namespace Hotel.iOS
             }
             else
             {
-                if (this.BreakfastRequest!=null && !string.IsNullOrEmpty(breakfastRequestKey))
+                if (this.BreakfastRequest != null && !string.IsNullOrEmpty(breakfastRequestKey))
                 {
                     this.BreakfastRequest.Key = breakfastRequestKey;
                     this.BreakfastRequest.Status = isRealTime ? Enums.BasicServiceRequestsStatus.Received : Enums.BasicServiceRequestsStatus.Keep;
@@ -596,7 +598,7 @@ namespace Hotel.iOS
                         bool result = await UpdateBreakfastServiceRequestStatusAsync(Enums.BasicServiceRequestsStatus.Keep);
                         if (result)
                         {
-                            if(this.BreakfastRequest!=null)
+                            if (this.BreakfastRequest != null)
                                 this.BreakfastRequest.Status = Enums.BasicServiceRequestsStatus.Keep;
 
                             Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
@@ -613,7 +615,8 @@ namespace Hotel.iOS
                                 };
                                 messageSnackbar.ActionText = "OK";
                                 messageSnackbar.ActionTextColor = UIColor.White;
-                                messageSnackbar.ActionBlock = (snackBar) => {
+                                messageSnackbar.ActionBlock = (snackBar) =>
+                                {
                                     ServicesProvider.BreakfastRequestBasket.CompleteBreakfastRequest();
                                     snackBar.Dismiss();
                                     InitFlow();
@@ -627,20 +630,20 @@ namespace Hotel.iOS
 
                             Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                             {
-                                BreakfastRequestButtonStopLoading();                                                            
-                            });                            
+                                BreakfastRequestButtonStopLoading();
+                            });
                         }
                     });
 
                     this.BreakfastRequestNoPartnerResponseEllapsedTime = default(int);
 
-                    DisposeServiceRequestSubscriptions();                   
+                    DisposeServiceRequestSubscriptions();
 
                     break;
                 case Enums.BasicServiceRequestsStatus.Declined:
                     //The stuff denied the request
                     this.SubmitButtonRequlator.Reset(nameof(SubmitBreakfastRequestButton_TouchUpInside));
-                    BreakfastRequestButtonStopLoading();                    
+                    BreakfastRequestButtonStopLoading();
                     break;
             }
 
@@ -743,9 +746,9 @@ namespace Hotel.iOS
         public override void DeActivated()
         {
             CancelBreakfastServiceRequestOnBackground();
-            DisposeSubscriptions();            
+            DisposeSubscriptions();
             base.DeActivated();
-        }         
+        }
 
         private void CancelBreakfastServiceRequest()
         {
@@ -772,7 +775,7 @@ namespace Hotel.iOS
             }
         }
 
-        private void UpdateBreakfastServiceRequestStatus(Enums.BasicServiceRequestsStatus newStatus,string key = null)
+        private void UpdateBreakfastServiceRequestStatus(Enums.BasicServiceRequestsStatus newStatus, string key = null)
         {
             try
             {
@@ -858,7 +861,8 @@ namespace Hotel.iOS
                     if (this.BreakfastRequest.Status == cancellableStatus)
                     {
                         nint iOSTaskId = default;
-                        iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelBreakfastServiceRequest", expirationHandler:()=> {
+                        iOSTaskId = UIApplication.SharedApplication.BeginBackgroundTask("CancelBreakfastServiceRequest", expirationHandler: () =>
+                        {
                             Analytics.TrackEvent("Canceling Breakfast Service Request on background expired");
                             UIApplication.SharedApplication.EndBackgroundTask(iOSTaskId);
                         });
@@ -877,7 +881,7 @@ namespace Hotel.iOS
                         await iOSUtils.GetJson(updateBreakfastRequestStatusURL, CancellationToken.None, headers);
 
                         UIApplication.SharedApplication.EndBackgroundTask(iOSTaskId);
-                    }                    
+                    }
                 });
             }
             catch (Exception ex)
@@ -942,7 +946,7 @@ namespace Hotel.iOS
 
             public override nint RowsInSection(UITableView tableview, nint section)
             {
-                return ServicesProvider.BreakfastRequestBasket.GetBasketCount();
+                return ServicesProvider.BreakfastRequestBasket.GetBasketItems().Count();
             }
 
             public override nint NumberOfSections(UITableView tableView)

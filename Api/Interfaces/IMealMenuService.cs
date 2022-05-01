@@ -8,7 +8,7 @@ namespace Api.Interfaces
 	{
 		Task Start();
 		Task Update(MealMenu model);
-		MealMenu GetMealMenu();
+		Task<MealMenu> GetMealMenu();
 		Task AddMealMenuItem(MealMenuItemModel mealMenuItem);
 		Task UpdateMealMenuCategories(IEnumerable<MealMenuCategoryModel> updatedMenuCategories);
 	}

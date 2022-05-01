@@ -56,7 +56,7 @@ namespace Hotel.iOS
 
         public override void ViewWillDisappear(bool animated)
         {
-            DisposeSubscriptions();  
+            DisposeSubscriptions();
 
             base.ViewWillDisappear(animated);
         }
@@ -83,6 +83,9 @@ namespace Hotel.iOS
             (UIKeyboard.WillHideNotification, KeyBoardDownNotification);
 
             this.LogOutUIButton.ImageEdgeInsets = new UIEdgeInsets(11, 11, 11, 11);
+            this.VerifyReservationTextField.Layer.BorderColor = UIHelpers.GetPrimaryLightColor();
+            this.VerifyReservationTextField.Layer.CornerRadius = 4;
+            this.VerifyReservationTextField.Layer.BorderWidth = 2f;
 
             Task.Run(async () =>
             {
@@ -94,10 +97,10 @@ namespace Hotel.iOS
                 bool validReservationWithinDates = validReservation && isCurrentDateBeforeCheckOutDate;
 
                 bool isECheckInCompleted = ServicesProvider.ECheckInService.IsECheckinServiceCompleted();
-                
+
                 MainThread.BeginInvokeOnMainThread(() =>
                 {
-                    AccountUILabel.Text = validReservationWithinDates?
+                    AccountUILabel.Text = validReservationWithinDates ?
                     string.Format(iOSConstants.VerifiedReservation, roomNumber, checkOutDate)
                     : iOSConstants.VerifiedReservationRequired;
 
@@ -219,16 +222,17 @@ namespace Hotel.iOS
         private void LogOutUIButton_TouchUpInside(object sender, EventArgs e)
         {
             this.LogOutRequestDialog = this.LogOutRequestDialog ?? CustomAlertViewController.Create();
-            this.LogOutRequestDialog.Show("By loging out all your account information will be deleted.", "OK", "Cancel", "warning", new LogoutAlertDialogClickListener(this));           
+            this.LogOutRequestDialog.Show("By loging out all your account information will be deleted.", "OK", "Cancel", "warning", new LogoutAlertDialogClickListener(this));
         }
 
         private void LogOut()
         {
-            Task.Run(async () => {
+            Task.Run(async () =>
+            {
 
                 var reservationCode = await SecureStorage.GetAsync("ReservationCode");
                 var serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
-                                
+
                 await ServicesProvider.Account.Logout();
                 ServicesProvider.ECheckInService.ResetECheckIn();
 
@@ -241,20 +245,20 @@ namespace Hotel.iOS
                     AccountUILabel.Hidden = false;
                     AccountElementsUIView.Hidden = false;
                     LogOutUIButton.Hidden = true;
-                    this.LogOutRequestDialog?.DismissViewController(true,null);
+                    this.LogOutRequestDialog?.DismissViewController(true, null);
                 });
 
-                await DeleteECheckInData(reservationCode,serverAPIToken);
-            });            
+                await DeleteECheckInData(reservationCode, serverAPIToken);
+            });
         }
 
-        private async Task DeleteECheckInData(string reservationCode,string serverAPIToken)
+        private async Task DeleteECheckInData(string reservationCode, string serverAPIToken)
         {
             try
             {
                 var headers = new Dictionary<string, string>();
                 headers.Add("ServerAPIToken", serverAPIToken);
-                
+
                 await iOSUtils.GetJson(Urls.GetDeleteECheckInData(reservationCode), CancellationToken.None, headers);
             }
             catch (Exception ex)
@@ -318,7 +322,7 @@ namespace Hotel.iOS
             this.LogOutRequestDialog?.DismissViewController(false, null);
         }
 
-        private void HandleVerifyReservationResult(bool success, string message,string roomNumber,string checkinDate,string checkoutDate, string reservationCode = null)
+        private void HandleVerifyReservationResult(bool success, string message, string roomNumber, string checkinDate, string checkoutDate, string reservationCode = null)
         {
             if (!UIHelpers.IsViewControllerVisible(this))
                 return;
@@ -336,23 +340,23 @@ namespace Hotel.iOS
                 this.VerifyReservationTextField.ResignFirstResponder();
 
                 if (success)
-                {                   
-                   AccountUILabel.Text = string.Format(iOSConstants.VerifiedReservation, roomNumber,checkoutDate);
-                   ServicesProvider.AlertProvider.ShowAndAutoDismiss("Thank you!");
-                   AccountUILabel.Hidden = false;
-                   AccountElementsUIView.Hidden = true;
-                   LogOutUIButton.Hidden = false;
-                   ECheckInButton.Hidden = false;
+                {
+                    AccountUILabel.Text = string.Format(iOSConstants.VerifiedReservation, roomNumber, checkoutDate);
+                    ServicesProvider.AlertProvider.ShowAndAutoDismiss("Thank you!");
+                    AccountUILabel.Hidden = false;
+                    AccountElementsUIView.Hidden = true;
+                    LogOutUIButton.Hidden = false;
+                    ECheckInButton.Hidden = false;
                 }
                 else
                 {
-                   AccountUILabel.Text = iOSConstants.VerifiedReservationRequired;
-                   ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
-                   AccountUILabel.Hidden = false;
-                   AccountElementsUIView.Hidden = false;
-                   LogOutUIButton.Hidden = true;
-                   ECheckInButton.Hidden = true;
-                }               
+                    AccountUILabel.Text = iOSConstants.VerifiedReservationRequired;
+                    ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
+                    AccountUILabel.Hidden = false;
+                    AccountElementsUIView.Hidden = false;
+                    LogOutUIButton.Hidden = true;
+                    ECheckInButton.Hidden = true;
+                }
             }
         }
 
@@ -363,7 +367,7 @@ namespace Hotel.iOS
 
             if (this.SubmitReservationClickRegulrator.GetAndSet(nameof(VerifyReservationUIButton_TouchUpInside)))
                 return;
-            
+
             string message = default;
             bool success = default;
             string roomNumber = default;
@@ -378,10 +382,11 @@ namespace Hotel.iOS
                     this.SubmitReservationCts = new CancellationTokenSource();
 
                     string installationId = (await AppCenter.GetInstallIdAsync()).ToString();
-                    Tuple<bool, string> result = await iOSUtils.GetJsonAsync(Urls.GetVerifyReservationUrl(reservationCode, installationId), this.SubmitReservationCts.Token);
+                    Tuple<bool, string, HttpStatusCode?> result = await iOSUtils.GetJsonAsync(Urls.GetVerifyReservationUrl(reservationCode, installationId), this.SubmitReservationCts.Token);
 
                     bool requestSuccess = result.Item1;
                     string jsonStringResult = result.Item2;
+                    HttpStatusCode? statusCode = result.Item3;
 
                     if (requestSuccess && !string.IsNullOrEmpty(jsonStringResult))
                     {
@@ -393,7 +398,7 @@ namespace Hotel.iOS
                         await SecureStorage.SetAsync("StripePublicToken", authorizationModel.StripePublicToken);
                         await SecureStorage.SetAsync("ReservationCode", reservationCode);
                         await SecureStorage.SetAsync("CheckinDate", authorizationModel.CheckinDate);
-                        await SecureStorage.SetAsync("CheckoutDate", authorizationModel.CheckoutDate);                       
+                        await SecureStorage.SetAsync("CheckoutDate", authorizationModel.CheckoutDate);
                         await SecureStorage.SetAsync("RoomNumber", authorizationModel.RoomNumber);
 
                         roomNumber = authorizationModel.RoomNumber;
@@ -410,13 +415,16 @@ namespace Hotel.iOS
                     else
                     {
                         success = false;
-                        message = !requestSuccess ? iOSConstants.GeneralErrorMessage : "Invalid reservation code";
+                        if (statusCode != null && statusCode == HttpStatusCode.Unauthorized)
+                            message = "Invalid reservation code";
+                        else
+                            message = iOSConstants.GeneralErrorMessage;
 
                         await SecureStorage.SetAsync("FirebaseUserEmail", string.Empty);
                         await SecureStorage.SetAsync("FirebaseUserPassword", string.Empty);
                         await SecureStorage.SetAsync("ReservationCode", string.Empty);
                         await SecureStorage.SetAsync("CheckinDate", string.Empty);
-                        await SecureStorage.SetAsync("CheckoutDate", string.Empty);                       
+                        await SecureStorage.SetAsync("CheckoutDate", string.Empty);
                         await SecureStorage.SetAsync("RoomNumber", string.Empty);
 
                         _ = Task.Run(() =>
@@ -428,7 +436,7 @@ namespace Hotel.iOS
                 catch (Exception ex) when (ex is OperationCanceledException ||
                                            ex is WebException exception && exception.Status == WebExceptionStatus.RequestCanceled)
                 {
-                    success = false;                   
+                    success = false;
                 }
                 catch (Exception ex)
                 {
@@ -441,9 +449,9 @@ namespace Hotel.iOS
                     this.SubmitReservationClickRegulrator.Reset(nameof(VerifyReservationUIButton_TouchUpInside));
                 }
 
-                Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                MainThread.BeginInvokeOnMainThread(() =>
                 {
-                    this.HandleVerifyReservationResult(success, message,roomNumber,checkinDate,checkoutDate, reservationCode);
+                    this.HandleVerifyReservationResult(success, message, roomNumber, checkinDate, checkoutDate, reservationCode);
                 });
 
             });
@@ -454,10 +462,10 @@ namespace Hotel.iOS
         private class LogoutAlertDialogClickListener : IOnClickListener
         {
             private WeakReference<VerifyReservationViewController> WeakVerifyReservationViewController;
-             
+
             public LogoutAlertDialogClickListener(VerifyReservationViewController verifyReservationViewController)
             {
-                this.WeakVerifyReservationViewController = new WeakReference<VerifyReservationViewController>(verifyReservationViewController);                 
+                this.WeakVerifyReservationViewController = new WeakReference<VerifyReservationViewController>(verifyReservationViewController);
             }
 
             public void OnClick(object input)

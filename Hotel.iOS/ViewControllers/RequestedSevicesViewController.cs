@@ -94,6 +94,8 @@ namespace Hotel.iOS
                         this.RequestedServiceItemsUILabel.Hidden = false;
                         this.RequestedServiceItemsUILabel.Text = iOSConstants.PleaseVerifyYourReservationFirst;
                         this.RequestedServicesUITableView.Hidden = true;
+                        this.RequestedServicesUIActivityIndicator.Hidden = true;
+                        this.RequestedServicesUIActivityIndicator.StopAnimating();
                     });
                 }
                 else
@@ -144,7 +146,6 @@ namespace Hotel.iOS
                         CheckForRequestedServices<DoNotDisturbRequest>(reservationCode);
                         CheckForRequestedServices<MealRequest>(reservationCode);
                         CheckForRequestedServices<AmenitiesRequest>(reservationCode);
-
                     }
                 }
             });
@@ -165,11 +166,12 @@ namespace Hotel.iOS
                     this.RequestedServices.AddRange(requestedServicesByTypeList);
                 }
 
+                this.RequestedServicesUIActivityIndicator.Hidden = true;
                 this.RequestedServicesUIActivityIndicator.StopAnimating();
 
                 if (this.RequestedServices.Any())
                 {
-                    this.RequestedServices = this.RequestedServices.OrderByDescending(x => Helpers.iOSUtils.GetDateFromUnixTimeMilliseconds(x.RequestTime)).ToList();
+                    this.RequestedServices = this.RequestedServices.OrderByDescending(x => iOSUtils.GetDateFromUnixTimeMilliseconds(x.RequestTime)).ToList();
 
                     this.RequestedServiceItemsUILabel.Hidden = true;
                     this.RequestedServiceItemsUILabel.Text = string.Empty;

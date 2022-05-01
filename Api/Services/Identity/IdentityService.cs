@@ -7,7 +7,6 @@ using System.Threading.Tasks;
 using System;
 using System.Linq;
 using System.IO;
-using System.Security.Claims;
 using Api.Interfaces;
 using Framework.Models.Administration.ReceptionResponse;
 using Framework.Common;
@@ -161,7 +160,7 @@ namespace Api.Services.Identity
 		{
 			try
 			{
-				return await this.IdentityContext.Users.Where(u => u.Email == email).FirstOrDefaultAsync();
+			  return await this.IdentityContext.Users.Where(u => u.Email == email).FirstOrDefaultAsync();
 			}
 			catch (Exception ex)
 			{

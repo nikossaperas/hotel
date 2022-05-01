@@ -42,7 +42,10 @@ namespace Hotel.iOS
                 (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
                        
             this.Title = Constants.HotelName;
-            
+
+            this.NavigationController.NavigationBar.BackgroundColor = UIColor.FromCGColor(UIHelpers.GetPrimaryBackgroundColor());
+            this.NavigationController.NavigationBar.BarTintColor = UIColor.FromCGColor(UIHelpers.GetPrimaryBackgroundColor());
+
             this.HouseUITableView.Source = new HouseTableViewSource(houseModel);
             this.HouseUITableView.AllowsSelection = false;
         }

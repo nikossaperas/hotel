@@ -174,9 +174,9 @@ namespace Hotel.iOS.Helpers
 
         public static bool IsViewControllerVisible(UIViewController viewController)
         {
-            //TODO:Use the Reference Equals method as well but be very careful because it is used with the CustomAlertViewController/DialogViewController! 
-            //UIViewController currentViewController = GetCurrentViewController();
-            //ReferenceEquals(currentViewController, viewController) &&
+            //UIViewController currentViewController = (GetCurrentNavigationController() as UINavigationController).VisibleViewController; //pop over view controller case
+            //Handle PageViewContrller case like AccountViewController
+            //&& ReferenceEquals(currentViewController, viewController)
 
             return viewController.IsViewLoaded && (viewController.View.Window != null);
         }
@@ -256,6 +256,11 @@ namespace Hotel.iOS.Helpers
         public static CGColor GetPrimaryLightColor()
         {
             return GetCGColorFromRGB(190, 204, 219);
+        }
+
+        public static CGColor GetPrimaryBackgroundColor()
+        {
+            return GetCGColorFromRGB(255,255,245);
         }
 
         public static CGColor GetPrimaryRedColor()

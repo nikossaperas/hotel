@@ -263,7 +263,7 @@ namespace Hotel.Droid.Activities
 			this.WinesRecycler.ScrollToPosition(default);
 
 			BarProducts barProducts = ServicesProvider.WineRequestBasket.GetMenuModel();
-			if (barProducts == null || this.SelectedCategoryIndex == null)
+			if (barProducts?.ProductCategories == null || this.SelectedCategoryIndex == null)
 			{
 				var snackbar = UIHelper.GetSnackBar(this.ParentView, this.GetString(Resource.String.general_error), Snackbar.LengthShort);
 				snackbar.Show();

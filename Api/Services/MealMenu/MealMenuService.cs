@@ -239,10 +239,14 @@ namespace Api.Services.MealMenu
 			return mealMenu;
 		}
 
-		public Framework.Models.MealMenu GetMealMenu()
+		public async Task<Framework.Models.MealMenu> GetMealMenu()
 		{
 			try
 			{
+				var mealMenu = this.MealMenuCache.Get();
+				if (mealMenu == null)
+					await Start();
+
 				return this.MealMenuCache.Get();
 			}
 			catch (Exception ex)

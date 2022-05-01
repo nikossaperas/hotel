@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System;
 using Microsoft.Extensions.Logging;
+using System.Threading.Tasks;
 
 namespace Api.Controllers
 {
@@ -19,11 +20,11 @@ namespace Api.Controllers
 
 		[Route("GetHotelShopProducts")]
 		[HttpGet]
-		public IActionResult GetHotelShopProducts()
+		public async Task<IActionResult> GetHotelShopProducts()
 		{
 			try
 			{
-				return new JsonResult(this.HotelShopService.GetHotelShopProducts());
+				return new JsonResult(await this.HotelShopService.GetHotelShopProducts());
 			}
 			catch (Exception)
 			{

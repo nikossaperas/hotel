@@ -5,7 +5,7 @@ namespace Api.Interfaces
 {
 	public interface IHotelShopService
 	{
-	   public HotelShopProducts	GetHotelShopProducts();
+	   public Task<HotelShopProducts> GetHotelShopProducts();
 	   public Task Start();
 	}
 }
