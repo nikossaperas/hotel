@@ -44,6 +44,7 @@ namespace Hotel.iOS
 
         public virtual void BindSubscriptions()
         {
+            Connectivity.ConnectivityChanged -= ConnectivityChanged;
             Connectivity.ConnectivityChanged += ConnectivityChanged;			
 		}
         		

@@ -10,80 +10,76 @@ using Xamarin.Essentials;
 
 namespace Hotel.iOS.Services
 {
-	public class ECheckInService : IECheckInService
-	{
-		public bool IsECheckinServiceCompleted()
-		{
-			string isECheckinServiceCompleted = SecureStorage.GetAsync("ECheckInCopmleted").GetAwaiter().GetResult();
-			if (string.IsNullOrEmpty(isECheckinServiceCompleted))
-				return false;
+    public class ECheckInService : IECheckInService
+    {
+        public async Task<bool> IsECheckinServiceCompleted()
+        {
+            string isECheckinServiceCompleted = await SecureStorage.GetAsync("ECheckInCopmleted");
+            if (string.IsNullOrEmpty(isECheckinServiceCompleted))
+                return false;
 
-			return bool.Parse(isECheckinServiceCompleted);
-		}
+            return bool.Parse(isECheckinServiceCompleted);
+        }
 
-		public void CompleteECheckIn()
-		{
-			SecureStorage.SetAsync("ECheckInCopmleted", bool.TrueString).GetAwaiter().GetResult();
-		}
+        public async Task CompleteECheckIn()
+        {
+            await SecureStorage.SetAsync("ECheckInCopmleted", bool.TrueString);
+        }
 
-		public void ResetECheckIn()
-		{
-			SecureStorage.SetAsync("ECheckInCopmleted", bool.FalseString).GetAwaiter().GetResult();
-		}
+        public void ResetECheckIn()
+        {
+            SecureStorage.SetAsync("ECheckInCopmleted", bool.FalseString).GetAwaiter().GetResult();
+        }
 
-		public bool IsECheckinServiceUploadCompleted()
-		{
-			string isECheckinServiceCompleted = SecureStorage.GetAsync("ECheckInUploadCopmleted").GetAwaiter().GetResult();
-			if (string.IsNullOrEmpty(isECheckinServiceCompleted))
-				return false;
+        public bool IsECheckinServiceUploadCompleted()
+        {
+            string isECheckinServiceCompleted = SecureStorage.GetAsync("ECheckInUploadCopmleted").GetAwaiter().GetResult();
+            if (string.IsNullOrEmpty(isECheckinServiceCompleted))
+                return false;
 
-			return bool.Parse(isECheckinServiceCompleted);
-		}
+            return bool.Parse(isECheckinServiceCompleted);
+        }
 
-		public void CompleteECheckInUplaod()
-		{
-			SecureStorage.SetAsync("ECheckInUploadCopmleted", bool.TrueString).GetAwaiter().GetResult();
-		}
+        public void CompleteECheckInUplaod()
+        {
+            SecureStorage.SetAsync("ECheckInUploadCopmleted", bool.TrueString).GetAwaiter().GetResult();
+        }
 
-		public void ResetECheckInUplaod()
-		{
-			SecureStorage.SetAsync("ECheckInUploadCopmleted", bool.FalseString).GetAwaiter().GetResult();
-		}
+        public void ResetECheckInUplaod()
+        {
+            SecureStorage.SetAsync("ECheckInUploadCopmleted", bool.FalseString).GetAwaiter().GetResult();
+        }
 
-		public void CheckECheckInSubmition()
-		{
-			_ = Task.Run(async () =>
-			{				
-				try
-				{
-					if (IsECheckinServiceCompleted())
-						return;
+        public async Task CheckECheckInSubmition()
+        {
+            try
+            {
+                if (await IsECheckinServiceCompleted())
+                    return;
 
-					string serverApiToken = await SecureStorage.GetAsync("ServerAPIToken");
-					string reservationCode = (await SecureStorage.GetAsync("ReservationCode"))?.ToString();
+                string serverApiToken = await SecureStorage.GetAsync("ServerAPIToken");
+                string reservationCode = (await SecureStorage.GetAsync("ReservationCode"))?.ToString();
 
-					if (string.IsNullOrEmpty(serverApiToken) || string.IsNullOrEmpty(reservationCode))
-						return;
+                if (string.IsNullOrEmpty(serverApiToken) || string.IsNullOrEmpty(reservationCode))
+                    return;
 
-					var headers = new Dictionary<string, string>();
-					headers.Add("ServerAPIToken", serverApiToken);
-					  
+                var headers = new Dictionary<string, string>();
+                headers.Add("ServerAPIToken", serverApiToken);
 
-					string resultString =  await iOSUtils.GetJson(Urls.GetHasCustomerECheckedInUrl(reservationCode),CancellationToken.None,headers);
+                string resultString = await iOSUtils.GetJson(Urls.GetHasCustomerECheckedInUrl(reservationCode), CancellationToken.None, headers);
 
-					if (!string.IsNullOrEmpty(resultString))
-					{						 
-						if (string.Equals(resultString, Boolean.TrueString, StringComparison.OrdinalIgnoreCase))
-						{
-							CompleteECheckIn();
-						}
-					}
-				}
-				catch (Exception ex)
-				{
-					Crashes.TrackError(ex);
-				}				 
-			});
-		}
-	}
+                if (!string.IsNullOrEmpty(resultString))
+                {
+                    if (string.Equals(resultString, Boolean.TrueString, StringComparison.OrdinalIgnoreCase))
+                    {
+                        await CompleteECheckIn();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Crashes.TrackError(ex);
+            }
+        }
+    }
 }

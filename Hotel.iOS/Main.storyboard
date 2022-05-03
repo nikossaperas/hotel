@@ -61,7 +61,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="230" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-951" y="403"/>
+            <point key="canvasLocation" x="-903" y="435"/>
         </scene>
         <!--Main Controller-->
         <scene sceneID="4797">
@@ -83,7 +83,7 @@
                 </tabBarController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="4802" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-445" y="-73"/>
+            <point key="canvasLocation" x="-203" y="-155"/>
         </scene>
         <!--Custom Alert ViewController-->
         <scene sceneID="gEm-Af-dN5">
@@ -1015,7 +1015,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="12047" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-442" y="765"/>
+            <point key="canvasLocation" x="-204" y="534"/>
         </scene>
         <!--ThingsToDoViewController-->
         <scene sceneID="15972">
@@ -1075,7 +1075,7 @@
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="16101" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="157" y="-81"/>
+            <point key="canvasLocation" x="443" y="-85"/>
         </scene>
         <!--HomeViewController-->
         <scene sceneID="16106">
@@ -2153,7 +2153,7 @@
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="17549" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="171" y="780"/>
+            <point key="canvasLocation" x="-204" y="1201"/>
         </scene>
         <!--AccountViewController-->
         <scene sceneID="17907">

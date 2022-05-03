@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 using Airbnb.Lottie;
 using Foundation;
 using Framework.Common;
@@ -157,7 +158,9 @@ namespace Hotel.iOS
 				{
 					case Enums.NotificationType.ECheckIn:
 						{
-							ServicesProvider.ECheckInService.CompleteECheckIn();
+							Task.Run(async () => {
+								await ServicesProvider.ECheckInService.CompleteECheckIn();
+							});
 							return;
 						}
 				}
