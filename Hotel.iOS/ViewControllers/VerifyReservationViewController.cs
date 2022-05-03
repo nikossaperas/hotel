@@ -96,7 +96,7 @@ namespace Hotel.iOS
 
                 bool validReservationWithinDates = validReservation && isCurrentDateBeforeCheckOutDate;
 
-                bool isECheckInCompleted = ServicesProvider.ECheckInService.IsECheckinServiceCompleted();
+                bool isECheckInCompleted = await ServicesProvider.ECheckInService.IsECheckinServiceCompleted();
 
                 MainThread.BeginInvokeOnMainThread(() =>
                 {
@@ -151,9 +151,9 @@ namespace Hotel.iOS
                 this.LogOutRequestDialog?.DismissViewController(false, null);
         }
 
-        private void ECheckInButton_TouchUpInside(object sender, EventArgs e)
+        private async void ECheckInButton_TouchUpInside(object sender, EventArgs e)
         {
-            bool isECheckInCompleted = ServicesProvider.ECheckInService.IsECheckinServiceCompleted();
+            bool isECheckInCompleted = await ServicesProvider.ECheckInService.IsECheckinServiceCompleted();
             if (isECheckInCompleted)
                 return;
 

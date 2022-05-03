@@ -18,8 +18,11 @@ namespace Hotel.iOS
     {
         private CancellationTokenSource _getHouseModelsCts;
 
+        private ClickRegulator initFlowClickRegulator;
+
         public SplashViewController(IntPtr handle) : base(handle)
         {
+
         }
 
         public override void ViewDidDisappear(bool animated)
@@ -30,10 +33,16 @@ namespace Hotel.iOS
 
         public override void Activated()
         {
-            CheckECheckInSubmition();
             BindSubscriptions();
             InitFlow();
             base.Activated();
+        }
+
+        public override void ViewWillAppear(bool animated)
+        {
+            base.ViewWillAppear(animated);
+            BindSubscriptions();
+            InitFlow();
         }
 
         public override void DeActivated()
@@ -42,13 +51,25 @@ namespace Hotel.iOS
             base.DeActivated();
         }
 
+        public override void ViewWillDisappear(bool animated)
+        {
+            base.ViewWillDisappear(animated);
+            DisposeSubscriptions();
+        }
+
         public override void BindSubscriptions()
         {
+            if (this.initFlowClickRegulator == null)
+                this.initFlowClickRegulator = new ClickRegulator();
+            
             base.BindSubscriptions();
         }
 
         private void InitFlow()
         {
+            if (this.initFlowClickRegulator.GetAndSet(nameof(SplashViewController)))
+                return;
+
             StartUpActivityIndicator.Hidden = false;
             StartUpActivityIndicator.StartAnimating();
 
@@ -67,6 +88,8 @@ namespace Hotel.iOS
                     });
 
                     await VerifyReservationFromInstallReferrer(reservationCodeFromInstallReferer);
+                    await CheckECheckInSubmition();
+
                     string hotelConfigurationJsonString = await iOSUtils.GetJson(Urls.GetHotelConfiguration(), this._getHouseModelsCts.Token, minutesTimeout: 2);
                     if (!string.IsNullOrEmpty(hotelConfigurationJsonString))
                     {
@@ -95,6 +118,10 @@ namespace Hotel.iOS
                 catch (Exception ex)
                 {
                     Crashes.TrackError(ex);
+                }
+                finally
+                {
+                    this.initFlowClickRegulator?.Reset(nameof(SplashViewController));
                 }
             });
         }
@@ -156,11 +183,11 @@ namespace Hotel.iOS
             }
         }
 
-        private void CheckECheckInSubmition()
+        private async Task CheckECheckInSubmition()
         {
             try
             {
-                ServicesProvider.ECheckInService.CheckECheckInSubmition();
+                await ServicesProvider.ECheckInService.CheckECheckInSubmition();
             }
             catch (Exception ex)
             {
@@ -171,6 +198,8 @@ namespace Hotel.iOS
         public override void DisposeSubscriptions()
         {
             this._getHouseModelsCts?.Cancel(true);
+            this.initFlowClickRegulator?.Dispose();
+            this.initFlowClickRegulator = null;
             base.DisposeSubscriptions();
         }
 
