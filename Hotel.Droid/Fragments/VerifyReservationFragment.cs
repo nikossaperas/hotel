@@ -103,13 +103,13 @@ namespace Hotel.Droid.Fragments
 			this.StartActivity(reservationsMonitorActivity);
 		}
 
-		private void ECheckInButton_Click(object sender, EventArgs e)
+		private async void ECheckInButton_Click(object sender, EventArgs e)
 		{
-			bool isECheckInCompleted = ServicesProvider.ECheckInService.IsECheckinServiceCompleted();
+			bool isECheckInCompleted = await ServicesProvider.ECheckInService.IsECheckinServiceCompleted();
 			if (isECheckInCompleted)
 				return;
 
-			ServicesProvider.ECheckInService.ResetECheckInUplaod();
+			await ServicesProvider.ECheckInService.ResetECheckInUplaod();
 
 			Intent echeckInTermsActivityIntent = new Intent(Android.App.Application.Context, typeof(ECheckInTermsActivity));
 			this.Activity.StartActivity(echeckInTermsActivityIntent);
@@ -244,7 +244,9 @@ namespace Hotel.Droid.Fragments
 
 		private void InitFlow()
 		{
-			SetECheckInButton();
+			MainThread.BeginInvokeOnMainThread(async () => {
+				await SetECheckInButton();
+			});
 
 			Task.Run(async () =>
 			{
@@ -325,9 +327,9 @@ namespace Hotel.Droid.Fragments
 			}
 		}
 
-		private void SetECheckInButton()
+		private async Task SetECheckInButton()
 		{
-			bool isECheckInCompleted = ServicesProvider.ECheckInService.IsECheckinServiceCompleted();
+			bool isECheckInCompleted = await ServicesProvider.ECheckInService.IsECheckinServiceCompleted();
 			if (!isECheckInCompleted)
 			{
 				this.eCheckInButton.Text = "E-CHECKIN";
@@ -429,7 +431,7 @@ namespace Hotel.Droid.Fragments
 
 					this.LogOutRequestDialog?.Dismiss();
 
-					SetECheckInButton();
+					await SetECheckInButton();
 				});
 
 				await DeleteECheckInData(logoutReservationCode, logOutServerAPIToken);

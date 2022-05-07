@@ -135,6 +135,10 @@ namespace Hotel.iOS
         {
             try
             {
+                bool validReservation = await ServicesProvider.Account.ValidReservation();
+                if (validReservation)
+                    return;
+
                 if (string.IsNullOrEmpty(reservationCode))
                     return;
 

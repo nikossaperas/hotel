@@ -4,14 +4,14 @@ namespace Hotel.Droid.Interfaces
 {
 	public interface IECheckInService
 	{
-		bool IsECheckinServiceCompleted();
+		Task<bool> IsECheckinServiceCompleted();
 		void CompleteECheckIn();
 		Task ResetECheckIn();
 
 		bool IsECheckinServiceUploadCompleted();
 		void CompleteECheckInUplaod();
-		void ResetECheckInUplaod();
+		Task ResetECheckInUplaod();
 
-		void CheckECheckInSubmition();
+		Task CheckECheckInSubmition();
 	}
 }
