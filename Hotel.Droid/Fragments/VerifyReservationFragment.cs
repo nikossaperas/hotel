@@ -173,9 +173,26 @@ namespace Hotel.Droid.Fragments
 			}
 		}
 
-		private void LogOutButton_Click(object sender, EventArgs e)
+		private async void LogOutButton_Click(object sender, EventArgs e)
 		{
-			this.LogOutRequestDialog = this.LogOutRequestDialog ?? new CustomAlertDialog(this.Activity, "By loging out all your account information will be deleted.", cancelAnimation: false);
+			string message;
+
+			string isPartner = await SecureStorage.GetAsync("isPartner");
+			if (string.IsNullOrEmpty(isPartner) || bool.Parse(isPartner) == false)
+				message = "By loging out all your account information will be deleted.";
+			else
+				message = "Dear Partner, are you sure you want to log out?";
+
+			CustomAlertDialog logOutRequestDialog;
+			if (this.LogOutRequestDialog != null)
+            {
+				this.LogOutRequestDialog.SetMessage(message);
+				logOutRequestDialog = this.LogOutRequestDialog;
+			}				
+			else
+				logOutRequestDialog = new CustomAlertDialog(this.Activity, message, cancelAnimation: false);
+
+			this.LogOutRequestDialog = logOutRequestDialog;
 			this.LogOutRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), new LogOutRequestAlertDialogListener(this, CustomAlertDialog.Selection.Positive));
 			this.LogOutRequestDialog.SetButton((int)DialogButtonType.Negative, GetString(Resource.String.Cancel), new LogOutRequestAlertDialogListener(this, CustomAlertDialog.Selection.Negative));
 			this.LogOutRequestDialog.SetCancelable(false);
