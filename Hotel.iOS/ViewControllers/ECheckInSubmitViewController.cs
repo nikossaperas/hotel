@@ -275,13 +275,14 @@ namespace Hotel.iOS
             [Export("URLSession:didBecomeInvalidWithError:")]
             public void DidBecomeInvalid(NSUrlSession nSUrlSession,NSError nSError)
             {
-                 
+              
             }
 
             [Export("URLSession:didReceiveChallenge:completionHandler:")]
             public void DidReceiveChallenge(NSUrlSession urlsession,NSUrlAuthenticationChallenge challenge, Action<NSUrlSessionAuthChallengeDisposition, NSUrlCredential> action)
             {
-                 
+                //https://social.msdn.microsoft.com/Forums/en-US/7ca3aa08-8dfc-43e7-a5a5-24d796eba713/cant-get-uploads-to-work-with-background-transfer-services?forum=xamarinios
+                action(NSUrlSessionAuthChallengeDisposition.UseCredential, NSUrlCredential.FromTrust(challenge.ProtectionSpace.ServerSecTrust));
             }
         }
 
