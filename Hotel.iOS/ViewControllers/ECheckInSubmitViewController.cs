@@ -170,10 +170,15 @@ namespace Hotel.iOS
 
         //https://docs.microsoft.com/en-us/xamarin/ios/app-fundamentals/backgrounding/ios-backgrounding-walkthroughs/background-transfer-walkthrough
         //https://github.com/dannycabrera/SimpleBackgroundUpload/blob/master/SimpleBackgroundUpload/SimpleBackgroundUpload/AppDelegate.cs
-        private void StartUploadingProcess(string serverapiToken,string firebaseuserToken, string body)
+        public static void StartUploadingProcess(string serverapiToken,string firebaseuserToken, string body)
         {
             try
             {
+                var appDelegate = UIApplication.SharedApplication.Delegate as AppDelegate;
+
+                if (appDelegate == null)
+                    return;
+
                 NSUrlSessionConfiguration configuration = NSUrlSessionConfiguration.CreateBackgroundSessionConfiguration("ECheckInDocumentsBackgroundUploadSession");
                 configuration.AllowsCellularAccess = true;
                 configuration.Discretionary = false;
@@ -181,8 +186,8 @@ namespace Hotel.iOS
                 configuration.TimeoutIntervalForRequest = 600.0; //30min allowance; iOS default is 60 seconds.
                 configuration.TimeoutIntervalForResource = 600.0; //30min; iOS Default is 7 days
 
-                NSUrlSession session = NSUrlSession.FromConfiguration(configuration, new EChecInDocumentsUploadSessionDelegate(), new NSOperationQueue());
-                 
+                NSUrlSession ECheckInDocumentsUploadSession = NSUrlSession.FromConfiguration(configuration,(INSUrlSessionDelegate)new EChecInDocumentsUploadSessionDelegate(), new NSOperationQueue());
+
                 NSMutableUrlRequest request = new NSMutableUrlRequest(url: NSUrl.FromString(Urls.GetPostECheckInDataUrl()));
                 request.HttpMethod = "POST";
                 request["ServerAPIToken"] = serverapiToken;
@@ -194,7 +199,7 @@ namespace Hotel.iOS
                 string localpath = Path.Combine(FileSystem.CacheDirectory,"tempfile.txt");                 
                 data.Save(new NSUrl(localpath,isDir: false), atomically: true);
 
-                NSUrlSessionUploadTask uploadTask = session.CreateUploadTask(request, NSUrl.FromFilename(localpath));
+                NSUrlSessionUploadTask uploadTask = ECheckInDocumentsUploadSession.CreateUploadTask(request, NSUrl.FromFilename(localpath));
 
                 // Start task
                 uploadTask.Resume();                
@@ -246,40 +251,44 @@ namespace Hotel.iOS
             (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
         }
 
-        private class EChecInDocumentsUploadSessionDelegate : NSObject, INSUrlSessionDelegate
+        private class EChecInDocumentsUploadSessionDelegate : NSUrlSessionTaskDelegate, INSUrlSessionDelegate
         {
-            [Export("URLSessionDidFinishEventsForBackgroundURLSession:")]
-            public void DidFinishEventsForBackgroundSession(NSUrlSession session)
+            //https://stackoverflow.com/questions/25877984/xamarin-ios-background-upload-task-ios-7-didfinisheventsforbackgroundsession
+            //Called by iOS when the task finished trasferring data. It's important to note that his is called even when there isn't an error.
+            public override void DidCompleteWithError(NSUrlSession session, NSUrlSessionTask task, NSError error)
             {
                 try
                 {
-                    string localpath = Path.Combine(FileSystem.CacheDirectory, "tempfile.txt");
-                    File.WriteAllText(localpath, string.Empty);
+                    if (task.State == NSUrlSessionTaskState.Completed)
+                    {
+                        string localpath = Path.Combine(FileSystem.CacheDirectory, "tempfile.txt");
+                        File.WriteAllText(localpath, string.Empty);
+                    }
                 }
-                catch(Exception)
+                catch (Exception ex)
                 {
-
+                    Crashes.TrackError(ex);
                 }
 
-                var appDelegate = UIApplication.SharedApplication.Delegate as AppDelegate;
-
-                // call completion handler when you're done
-                if (appDelegate.BackgroundSessionCompletionHandler != null)
+                try
                 {
-                    Action handler = appDelegate.BackgroundSessionCompletionHandler;
-                    appDelegate.BackgroundSessionCompletionHandler = null;
-                    handler.Invoke();
+                    var appDelegate = UIApplication.SharedApplication.Delegate as AppDelegate;
+                    
+                    // call completion handler when you're done
+                    if (appDelegate?.ECheckInDocumentsBackgroundSessionCompletionHandler != null)
+                    {
+                        Action handler = appDelegate.ECheckInDocumentsBackgroundSessionCompletionHandler;
+                        appDelegate.ECheckInDocumentsBackgroundSessionCompletionHandler = null;
+                        handler.Invoke();
+                    }
                 }
+                catch (Exception ex)
+                {
+                    Crashes.TrackError(ex);
+                }               
             }
-
-            [Export("URLSession:didBecomeInvalidWithError:")]
-            public void DidBecomeInvalid(NSUrlSession nSUrlSession,NSError nSError)
-            {
-              
-            }
-
-            [Export("URLSession:didReceiveChallenge:completionHandler:")]
-            public void DidReceiveChallenge(NSUrlSession urlsession,NSUrlAuthenticationChallenge challenge, Action<NSUrlSessionAuthChallengeDisposition, NSUrlCredential> action)
+         
+            public override void DidReceiveChallenge(NSUrlSession urlsession,NSUrlAuthenticationChallenge challenge, Action<NSUrlSessionAuthChallengeDisposition, NSUrlCredential> action)
             {
                 //https://social.msdn.microsoft.com/Forums/en-US/7ca3aa08-8dfc-43e7-a5a5-24d796eba713/cant-get-uploads-to-work-with-background-transfer-services?forum=xamarinios
                 action(NSUrlSessionAuthChallengeDisposition.UseCredential, NSUrlCredential.FromTrust(challenge.ProtectionSpace.ServerSecTrust));
