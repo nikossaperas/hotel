@@ -87,8 +87,7 @@ namespace Hotel.iOS
                         reservationCodeFromInstallReferer = Clipboard.HasText ? await Clipboard.GetTextAsync() : null;
                     });
 
-                    await VerifyReservationFromInstallReferrer(reservationCodeFromInstallReferer);
-                    await CheckECheckInSubmition();
+                    await VerifyReservationFromInstallReferrer(reservationCodeFromInstallReferer);                    
 
                     string hotelConfigurationJsonString = await iOSUtils.GetJson(Urls.GetHotelConfiguration(), this._getHouseModelsCts.Token, minutesTimeout: 2);
                     if (!string.IsNullOrEmpty(hotelConfigurationJsonString))
@@ -185,19 +184,7 @@ namespace Hotel.iOS
             {
                 Crashes.TrackError(ex);
             }
-        }
-
-        private async Task CheckECheckInSubmition()
-        {
-            try
-            {
-                await ServicesProvider.ECheckInService.CheckECheckInSubmition();
-            }
-            catch (Exception ex)
-            {
-                Crashes.TrackError(ex);
-            }
-        }
+        }       
 
         public override void DisposeSubscriptions()
         {

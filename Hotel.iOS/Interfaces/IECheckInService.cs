@@ -10,6 +10,6 @@ namespace Hotel.iOS.Interfaces
         bool IsECheckinServiceUploadCompleted();        
         void CompleteECheckInUplaod();
         void ResetECheckInUplaod();
-        Task CheckECheckInSubmition();
+        Task<bool> CheckECheckInSubmition();
     }
 }

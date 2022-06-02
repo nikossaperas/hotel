@@ -144,10 +144,7 @@ namespace Hotel.Droid.Activities
                     if (!string.IsNullOrEmpty(isPartnerString) && bool.Parse(isPartnerString))
                         isPartner = true;
                     else
-                    {
                         isPartner = false;
-                        await CheckECheckInSubmition();
-                    }
                 }
                 catch (Exception ex)
                 {
@@ -172,18 +169,6 @@ namespace Hotel.Droid.Activities
                     HandleModel(hotelConfigurationModelJson, message, isPartner);
                 });
             });
-        }
-
-        private async Task CheckECheckInSubmition()
-        {
-            try
-            {
-                await ServicesProvider.ECheckInService.CheckECheckInSubmition();
-            }
-            catch (Exception ex)
-            {
-                Crashes.TrackError(ex);
-            }
-        }
+        }      
     }
 }

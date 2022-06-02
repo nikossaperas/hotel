@@ -34,9 +34,9 @@ namespace Hotel.Droid.Services
             return bool.Parse(isECheckinServiceCompleted);
         }
 
-        public void CompleteECheckIn()
+        public async Task CompleteECheckIn()
         {
-            SecureStorage.SetAsync("ECheckInCopmleted", bool.TrueString).GetAwaiter().GetResult();
+            await SecureStorage.SetAsync("ECheckInCopmleted", bool.TrueString);
         }
 
         public void CompleteECheckInUplaod()
@@ -49,19 +49,19 @@ namespace Hotel.Droid.Services
             await SecureStorage.SetAsync("ECheckInUploadCopmleted", bool.FalseString);
         }
 
-        public async Task CheckECheckInSubmition()
+        public async Task<bool> CheckECheckInSubmition()
         {
             HotelHttpClient httpClient = null;
             try
             {
                 if (await IsECheckinServiceCompleted())
-                    return;
+                    return true;
 
                 string serverApiToken = await SecureStorage.GetAsync("ServerAPIToken");
                 string reservationCode = (await SecureStorage.GetAsync("ReservationCode"))?.ToString();
 
                 if (string.IsNullOrEmpty(serverApiToken) || string.IsNullOrEmpty(reservationCode))
-                    return;
+                    return false;
 
                 httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
                 httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverApiToken);
@@ -73,18 +73,23 @@ namespace Hotel.Droid.Services
                     string resultString = await resultsResponse.Content.ReadAsStringAsync();
                     if (string.Equals(resultString, Boolean.TrueString, StringComparison.OrdinalIgnoreCase))
                     {
-                        CompleteECheckIn();
+                        await CompleteECheckIn();
+                        return true;
                     }
+                    else
+                        return false;
                 }
             }
             catch (Exception ex)
             {
-                Crashes.TrackError(ex);
+                Crashes.TrackError(ex);                
             }
             finally
             {
                 httpClient?.Dispose();
             }
+
+            return false;
         }
     }
 }

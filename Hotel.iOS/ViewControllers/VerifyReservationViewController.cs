@@ -52,12 +52,12 @@ namespace Hotel.iOS
         {
             base.ViewWillAppear(animated);
             BindSubscriptions();
+            InitFlow();
         }
 
         public override void ViewWillDisappear(bool animated)
         {
             DisposeSubscriptions();
-
             base.ViewWillDisappear(animated);
         }
 
@@ -86,7 +86,10 @@ namespace Hotel.iOS
             this.VerifyReservationTextField.Layer.BorderColor = UIHelpers.GetPrimaryLightColor();
             this.VerifyReservationTextField.Layer.CornerRadius = 4;
             this.VerifyReservationTextField.Layer.BorderWidth = 2f;
+        }
 
+        private void InitFlow()
+        {
             Task.Run(async () =>
             {
                 bool validReservation = await ServicesProvider.Account.ValidReservation();
@@ -96,9 +99,7 @@ namespace Hotel.iOS
 
                 bool validReservationWithinDates = validReservation && isCurrentDateBeforeCheckOutDate;
 
-                bool isECheckInCompleted = await ServicesProvider.ECheckInService.IsECheckinServiceCompleted();
-
-                MainThread.BeginInvokeOnMainThread(() =>
+                await MainThread.InvokeOnMainThreadAsync(() =>
                 {
                     AccountUILabel.Text = validReservationWithinDates ?
                     string.Format(iOSConstants.VerifiedReservation, roomNumber, checkOutDate)
@@ -107,25 +108,54 @@ namespace Hotel.iOS
                     AccountUILabel.Hidden = false;
                     AccountElementsUIView.Hidden = validReservationWithinDates;
                     LogOutUIButton.Hidden = !validReservationWithinDates;
-                    ECheckInButton.Hidden = !validReservationWithinDates;
-
-                    if (!isECheckInCompleted)
-                    {
-                        ECheckInButton.SetTitle("E-CHECKIN", UIControlState.Normal);
-                        this.ECheckInButton.BackgroundColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB((float)27.0, (float)49.0, (float)71.0));
-                    }
-                    else
-                    {
-                        ECheckInButton.SetTitle("E-CHECKEDIN", UIControlState.Normal);
-                        this.ECheckInButton.BackgroundColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB((float)0.0, (float)128.0, (float)0.0));
-                    }
+                    ECheckInButton.Hidden = !validReservationWithinDates;                   
                 });
+
+                await SetECheckInButton();
+
+            });
+        }
+
+        private async Task SetECheckInButton()
+        {
+            bool isECheckInCompleted = await ServicesProvider.ECheckInService.IsECheckinServiceCompleted();
+
+            if (!isECheckInCompleted)
+            {
+                await SetEcheckInButtonUI(false);
+
+                isECheckInCompleted = await ServicesProvider.ECheckInService.CheckECheckInSubmition();
+
+                if (isECheckInCompleted)
+                    await SetEcheckInButtonUI(true);
+            }
+            else
+            {
+                await SetEcheckInButtonUI(true);
+            }
+        }
+
+        private async Task SetEcheckInButtonUI(bool isECheckInCompleted)
+        {
+            await MainThread.InvokeOnMainThreadAsync(() =>
+            {
+                if (!isECheckInCompleted)
+                {
+                    ECheckInButton.SetTitle("E-CHECKIN", UIControlState.Normal);
+                    this.ECheckInButton.BackgroundColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB((float)27.0, (float)49.0, (float)71.0));
+                }
+                else
+                {
+                    ECheckInButton.SetTitle("E-CHECKEDIN", UIControlState.Normal);
+                    this.ECheckInButton.BackgroundColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB((float)0.0, (float)128.0, (float)0.0));
+                }
             });
         }
 
         public void Activated()
         {
             BindSubscriptions();
+            InitFlow();
         }
 
         public void DeActivated()

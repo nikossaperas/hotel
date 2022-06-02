@@ -50,18 +50,18 @@ namespace Hotel.iOS.Services
             SecureStorage.SetAsync("ECheckInUploadCopmleted", bool.FalseString).GetAwaiter().GetResult();
         }
 
-        public async Task CheckECheckInSubmition()
+        public async Task<bool> CheckECheckInSubmition()
         {
             try
             {
                 if (await IsECheckinServiceCompleted())
-                    return;
+                    return true;
 
                 string serverApiToken = await SecureStorage.GetAsync("ServerAPIToken");
                 string reservationCode = (await SecureStorage.GetAsync("ReservationCode"))?.ToString();
 
                 if (string.IsNullOrEmpty(serverApiToken) || string.IsNullOrEmpty(reservationCode))
-                    return;
+                    return false;
 
                 var headers = new Dictionary<string, string>();
                 headers.Add("ServerAPIToken", serverApiToken);
@@ -73,12 +73,16 @@ namespace Hotel.iOS.Services
                     if (string.Equals(resultString, Boolean.TrueString, StringComparison.OrdinalIgnoreCase))
                     {
                         await CompleteECheckIn();
+                        return true;
                     }
                 }
+
+                return false;
             }
             catch (Exception ex)
             {
                 Crashes.TrackError(ex);
+                return false;
             }
         }
     }
