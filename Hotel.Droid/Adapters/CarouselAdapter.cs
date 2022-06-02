@@ -51,12 +51,15 @@ namespace Hotel.Droid.Adapters
 
 				carouselHolder.Image.SetImageResource(Resource.Drawable.loading);
 
+				int imagePixelsWidth = holder.ItemView.Context.Resources.DisplayMetrics.WidthPixels;
+
 				Task.Run(async () =>
 				{
 					try
 					{
 						await ImageService.Instance
-							.LoadUrl(Urls.GetHouseImageUrl(imageName, 100, UIHelper.GetResizeImageWidth(imageName), UIHelper.GetResizeImageHeight(imageName)))
+							.LoadUrl(Urls.GetHouseImageUrl(imageName, 100, imagePixelsWidth, 0))
+							.DownSample(width: imagePixelsWidth)
 							.Success(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.Home.ToString(), imageName); })
 							.Retry(3)
 							.CacheKey(imageName)

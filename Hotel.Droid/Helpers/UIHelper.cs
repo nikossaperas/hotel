@@ -12,29 +12,11 @@ using Framework.Common;
 using Hotel.Droid.Listeners;
 using Microsoft.AppCenter.Crashes;
 using System.Collections.Generic;
-using Android.Content.Res;
 
 namespace Hotel.Droid.Helpers
 {
     public static class UIHelper
     {
-        public static int LWidth { get; set; }
-        public static int LHeight { get; set; }
-        public static int PWidth { get; set; }
-        public static int PHeight { get; set; }
-
-        public static void SetLandscapeResizeDimensions(int w, int h)
-        {
-            LWidth = w;
-            LHeight = h;
-        }
-
-        public static void SetPortraitResizeDimensions(int w, int h)
-        {
-            PWidth = w;
-            PHeight = h;
-        }
-
         public static Snackbar GetSnackBar(View parentView, string message, int duration)
         {
             Snackbar snackBar = Snackbar.Make(
@@ -128,30 +110,6 @@ namespace Hotel.Droid.Helpers
 			};
 
             return states;
-        }
-
-        public static int GetResizeImageWidth(string image)
-        {
-            if (!string.IsNullOrEmpty(image) && image.StartsWith("Portrait"))
-            {
-                return PWidth;
-            }
-            else
-            {
-                return LWidth;
-            }
-        }
-
-        public static int GetResizeImageHeight(string image)
-        {
-            if (!string.IsNullOrEmpty(image) && image.StartsWith("Portrait"))
-            {
-                return PHeight;
-            }
-            else
-            {
-                return LHeight;
-            }
         }
 
         public static string GetDimensionRatio(string image)

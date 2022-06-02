@@ -60,15 +60,15 @@ namespace Hotel.iOS
                 this.NavigationController.NavigationBar.TopItem.BackBarButtonItem = backButton;
             }
 
-            this.PhoneUIView.Layer.BorderColor = UIHelpers.GetPrimaryLightColor();
+            this.PhoneUIView.Layer.BorderColor = UIHelpers.GetPrimaryDarkColor();
             this.PhoneUIView.Layer.CornerRadius = 4;
             this.PhoneUIView.Layer.BorderWidth = 2f;
 
-            this.MailUIView.Layer.BorderColor = UIHelpers.GetPrimaryLightColor();
+            this.MailUIView.Layer.BorderColor = UIHelpers.GetPrimaryDarkColor();
             this.MailUIView.Layer.CornerRadius = 4;
             this.MailUIView.Layer.BorderWidth = 2f;
 
-            this.ComplaintsUIView.Layer.BorderColor = UIHelpers.GetPrimaryLightColor();
+            this.ComplaintsUIView.Layer.BorderColor = UIHelpers.GetPrimaryDarkColor();
             this.ComplaintsUIView.Layer.CornerRadius = 4;
             this.ComplaintsUIView.Layer.BorderWidth = 2f;
 

@@ -32,8 +32,12 @@ namespace Hotel.Droid.Services
 		{
 			try
 			{
-				Task.Run(() =>
+				Task.Run(async () =>
 				{
+					bool validReservation = await ServicesProvider.Account.ValidReservation();
+					if (validReservation)
+						return;
+
 					ReferrerClient?.StartConnection(new ReferrerListener());
 				});
 			}
