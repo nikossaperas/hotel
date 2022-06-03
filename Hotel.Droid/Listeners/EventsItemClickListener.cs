@@ -40,7 +40,7 @@ namespace Hotel.Droid.Listeners
 						string notificationId = obj as string;
 						Intent notificationActivityIntent = new Intent(Application.Context, typeof(EventActivity));
 						notificationActivityIntent.PutExtra("NotificationId", notificationId);
-						notificationActivityIntent.PutExtra("Event", true);
+						notificationActivityIntent.PutExtra("ComingFromEvents", true);
 						activity.StartActivity(notificationActivityIntent);
 					}
 				});
