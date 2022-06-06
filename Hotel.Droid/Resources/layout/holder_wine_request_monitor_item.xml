@@ -31,7 +31,7 @@
             android:id="@+id/wine_request_monitor_item_image"
             android:layout_width="48dp"
             android:layout_height="48dp"            
-            app:srcCompat="@drawable/ic_menu_meal_request"
+            app:srcCompat="@drawable/ic_menu_wine"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintBottom_toTopOf="@+id/wine_request_monitor_item_status_textview"
