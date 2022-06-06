@@ -26,8 +26,7 @@ using Hotel.Droid.CustomViews;
 namespace Hotel.Droid.Fragments
 {
     public class VerifyReservationFragment : Fragment
-    {
-        private VerifyReservationTask verifyReservationTask;
+    {         
         private VerifyPartnerTask verifyPartnerTask;
         private AppCompatEditText reservationCodeEditText;
         private ProgressBar submitProgress;
@@ -163,8 +162,12 @@ namespace Hotel.Droid.Fragments
                 {
                     this.submitProgress.Visibility = ViewStates.Visible;
                     //Verify the Reservation
-                    this.verifyReservationTask = new VerifyReservationTask(this, reservationCode.Trim(), HotelApplication.Instance.InstallationId);
-                    this.verifyReservationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+                    await Task.Run(async () => {
+                        Tuple<bool, string> verifyReservartionResult = await VerifyReservation(reservationCode.Trim(), HotelApplication.Instance.InstallationId);
+                        await MainThread.InvokeOnMainThreadAsync(() => {                             
+                            HandleVerifyReservationResult(verifyReservartionResult.Item1, verifyReservartionResult.Item2);
+                        });
+                    });                   
                 }
                 else
                 {
@@ -201,7 +204,7 @@ namespace Hotel.Droid.Fragments
             this.LogOutRequestDialog.SetTextAlignCenter();
         }
 
-        private void SubmitButton_Click(object sender, EventArgs e)
+        private async void SubmitButton_Click(object sender, EventArgs e)
         {
             if (this.VerifyResevationClickRegulator.GetAndSet(nameof(VerifyReservationFragment)))
                 return;
@@ -220,8 +223,12 @@ namespace Hotel.Droid.Fragments
                 }
                 else
                 {
-                    this.verifyReservationTask = new VerifyReservationTask(this, this.reservationCodeEditText.Text.Trim(), HotelApplication.Instance.InstallationId);
-                    this.verifyReservationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+                    await Task.Run(async () => {
+                        Tuple<bool, string> verifyReservartionResult = await VerifyReservation(this.reservationCodeEditText.Text.Trim(), HotelApplication.Instance.InstallationId);
+                        await MainThread.InvokeOnMainThreadAsync(() => {
+                            HandleVerifyReservationResult(verifyReservartionResult.Item1, verifyReservartionResult.Item2);
+                        });
+                    });                     
                 }
             }
             else
@@ -232,6 +239,9 @@ namespace Hotel.Droid.Fragments
 
         public void HandleVerifyReservationResult(bool validReservationCode, string message)
         {
+            if (!this.IsAdded)
+                return;
+
             this.VerifyResevationClickRegulator.Reset(nameof(VerifyReservationFragment));
 
             submitProgress.Visibility = ViewStates.Gone;
@@ -508,9 +518,6 @@ namespace Hotel.Droid.Fragments
             complaintsMonitorButton.Click -= ComplaintsMonitorButton_Click;
             reservationsMonitorButton.Click -= ReservationsMonitorButton_Click;
 
-            verifyReservationTask?.Cancel(true);
-            verifyReservationTask = null;
-
             verifyPartnerTask?.Cancel(true);
             verifyPartnerTask = null;
 
@@ -525,98 +532,68 @@ namespace Hotel.Droid.Fragments
                 this.LogOutRequestDialog?.Dismiss();
         }
 
-        private class VerifyReservationTask : AsyncTask
+        private async Task<Tuple<bool, string>> VerifyReservation(string reservationCode, string installationId)
         {
-            private WeakReference<VerifyReservationFragment> weakVerifyReservationFragment;
-            private Authorization authorizationModel;
-            private bool validReservationCodeResult = false;
-            private string reservationCode = null;
-            private string installationId = null;
-            private string message = null;
+            Authorization authorizationModel = null;
+            string message = null;
 
-            public VerifyReservationTask(VerifyReservationFragment verifyReservationActivity, string code, string installid)
+            HotelHttpClient httpClient = null;
+            try
             {
-                this.weakVerifyReservationFragment = new WeakReference<VerifyReservationFragment>(verifyReservationActivity);
-                this.reservationCode = code;
-                this.installationId = installid;
+                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+
+                HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetVerifyReservationUrl(reservationCode, installationId)); ;
+                string jsonResponse = await resultsResponse.Content.ReadAsStringAsync();
+                if (!string.IsNullOrEmpty(jsonResponse))
+                {
+                    authorizationModel = Newtonsoft.Json.JsonConvert.DeserializeObject<Authorization>(jsonResponse);
+                    await SecureStorage.SetAsync("ServerAPIToken", authorizationModel.ServerAPIToken);
+                    await SecureStorage.SetAsync("FirebaseUserEmail", authorizationModel.FirebaseUserEmail);
+                    await SecureStorage.SetAsync("FirebaseUserPassword", authorizationModel.FirebaseUserPassword);
+                    await SecureStorage.SetAsync("StripePublicToken", authorizationModel.StripePublicToken);
+                    await SecureStorage.SetAsync("CheckinDate", authorizationModel.CheckinDate);
+                    await SecureStorage.SetAsync("CheckoutDate", authorizationModel.CheckoutDate);
+                    await SecureStorage.SetAsync("ReservationCode", reservationCode);
+                    await SecureStorage.SetAsync("RoomNumber", authorizationModel.RoomNumber);
+
+                    await ServicesProvider.FirebaseClient.Authorize();
+
+                    //Starting the Service
+                    ServicesProvider.AndroidServicesClient.StartServices();
+
+                    await SecureStorage.SetAsync("Role", string.Empty);
+                    await SecureStorage.SetAsync("isPartner", false.ToString());
+                }
+                else
+                {
+                    await SecureStorage.SetAsync("ServerAPIToken", string.Empty);
+                    await SecureStorage.SetAsync("FirebaseUserEmail", string.Empty);
+                    await SecureStorage.SetAsync("FirebaseUserPassword", string.Empty);
+                    await SecureStorage.SetAsync("StripePublicToken", string.Empty);
+                    await SecureStorage.SetAsync("CheckinDate", string.Empty);
+                    await SecureStorage.SetAsync("CheckoutDate", string.Empty);
+                    await SecureStorage.SetAsync("ReservationCode", string.Empty);
+                    await SecureStorage.SetAsync("Email", string.Empty);
+                    await SecureStorage.SetAsync("RoomNumber", string.Empty);
+
+                    ServicesProvider.FirebaseClient.UnAuthorize();
+
+                    ServicesProvider.AndroidServicesClient.StopServices();
+                }
+            }
+            catch (Exception ex)
+            {
+                Crashes.TrackError(ex);
+                message = this.GetString(Resource.String.general_error);
+            }
+            finally
+            {
+                httpClient?.Dispose();
             }
 
-            protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
-            {
-                HotelHttpClient httpClient = null;
-                try
-                {
-                    Func<Task> ValidReservationCode = async () =>
-                    {
-                        this.weakVerifyReservationFragment.TryGetTarget(out var verifyReservationFragment);
-                        if (verifyReservationFragment == null)
-                            return;
+            bool validReservationCodeResult =  authorizationModel != null;
 
-                        httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-
-                        HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetVerifyReservationUrl(this.reservationCode, this.installationId)); ;
-                        string jsonResponse = await resultsResponse.Content.ReadAsStringAsync();
-                        if (!string.IsNullOrEmpty(jsonResponse))
-                        {
-                            this.authorizationModel = Newtonsoft.Json.JsonConvert.DeserializeObject<Authorization>(jsonResponse);
-                            await SecureStorage.SetAsync("ServerAPIToken", this.authorizationModel.ServerAPIToken);
-                            await SecureStorage.SetAsync("FirebaseUserEmail", this.authorizationModel.FirebaseUserEmail);
-                            await SecureStorage.SetAsync("FirebaseUserPassword", this.authorizationModel.FirebaseUserPassword);
-                            await SecureStorage.SetAsync("StripePublicToken", this.authorizationModel.StripePublicToken);
-                            await SecureStorage.SetAsync("CheckinDate", this.authorizationModel.CheckinDate);
-                            await SecureStorage.SetAsync("CheckoutDate", this.authorizationModel.CheckoutDate);
-                            await SecureStorage.SetAsync("ReservationCode", this.reservationCode);
-                            await SecureStorage.SetAsync("RoomNumber", this.authorizationModel.RoomNumber);
-
-                            await ServicesProvider.FirebaseClient.Authorize();
-
-                            //Starting the Service
-                            ServicesProvider.AndroidServicesClient.StartServices();
-
-                            await SecureStorage.SetAsync("Role", string.Empty);
-                            await SecureStorage.SetAsync("isPartner", false.ToString());
-                        }
-                        else
-                        {
-                            await SecureStorage.SetAsync("ServerAPIToken", string.Empty);
-                            await SecureStorage.SetAsync("FirebaseUserEmail", string.Empty);
-                            await SecureStorage.SetAsync("FirebaseUserPassword", string.Empty);
-                            await SecureStorage.SetAsync("StripePublicToken", string.Empty);
-                            await SecureStorage.SetAsync("CheckinDate", string.Empty);
-                            await SecureStorage.SetAsync("CheckoutDate", string.Empty);
-                            await SecureStorage.SetAsync("ReservationCode", string.Empty);
-                            await SecureStorage.SetAsync("Email", string.Empty);
-                            await SecureStorage.SetAsync("RoomNumber", string.Empty);
-
-                            ServicesProvider.FirebaseClient.UnAuthorize();
-
-                            ServicesProvider.AndroidServicesClient.StopServices();
-                        }
-                    };
-
-                    ValidReservationCode().Wait();
-                }
-                catch (Exception ex)
-                {
-                    Crashes.TrackError(ex);
-                    this.authorizationModel = null;
-                    this.weakVerifyReservationFragment.TryGetTarget(out VerifyReservationFragment verifyReservationFragment);
-                    this.message = verifyReservationFragment?.Activity?.GetString(Resource.String.general_error);
-                }
-                finally
-                {
-                    httpClient?.Dispose();
-                }
-
-                this.validReservationCodeResult = this.authorizationModel != null;
-
-                return null;
-            }
-            protected override void OnPostExecute(Java.Lang.Object result)
-            {
-                this.weakVerifyReservationFragment.TryGetTarget(out VerifyReservationFragment verifyReservationFragment);
-                verifyReservationFragment?.HandleVerifyReservationResult(this.validReservationCodeResult, this.message);
-            }
+            return new Tuple<bool, string>(validReservationCodeResult, message);
         }
 
         private class VerifyPartnerTask : AsyncTask
