@@ -18,7 +18,7 @@ namespace Framework.Models
 
 		public string Reply { get; set; }
 
-		public DateTime Replied { get; set; }
+		public DateTime? Replied { get; set; }
 
 		public string Status { get; set; }
 	}
