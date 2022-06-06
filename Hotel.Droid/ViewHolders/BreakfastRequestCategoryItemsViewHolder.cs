@@ -58,11 +58,11 @@ namespace Hotel.Droid.ViewHolders
 			
 			try
 			{
-				ImageService.Instance.CancelWorkForView(this.ImageViewOne);
-				ImageService.Instance.CancelWorkForView(this.ImageViewTwo);
-
 				this.ImageViewOne.Tag = null;
 				this.ImageViewTwo.Tag = null;
+
+				ImageService.Instance.CancelWorkForView(this.ImageViewOne);
+				ImageService.Instance.CancelWorkForView(this.ImageViewTwo);
 
 				this.ImageViewOne.SetImageDrawable(null);
 				this.ImageViewTwo.SetImageDrawable(null);

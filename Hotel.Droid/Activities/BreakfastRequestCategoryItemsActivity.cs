@@ -35,7 +35,7 @@ namespace Hotel.Droid.Activities
 		private ConstraintLayout BasketConstraintLayout { get; set; }
 		private TextView BasketCountBadge { get; set; }
 		private FloatingActionButton GoToBasketButton { get; set; }
-		private ClickRegulator GoToBasketClickRegulator { get; set; }
+		private ClickRegulator GoToBasketClickRegulator { get; set; }		
 		private string CategoryId { get; set; }
 		private IDisposable BasketSubscription { get; set; }
 		private IValueEventListener FirebaseBreakfastVersionChildEventListener { get; set; }
@@ -132,7 +132,7 @@ namespace Hotel.Droid.Activities
 		private void BindSubscriptions()
 		{
 			this.GoToBasketClickRegulator = new ClickRegulator();
-			this.GoToBasketButton.Click += GoToBasketButton_Click;
+			this.GoToBasketButton.Click += GoToBasketButton_Click;	
 
 			//Create Basket subscription
 			this.BasketSubscription?.Dispose();
@@ -225,6 +225,9 @@ namespace Hotel.Droid.Activities
 
 		public void CategoryItemClick(string itemId)
 		{
+			if (this.BreakfastRequestItemBottomSheetDialogFragment?.IsAdded ?? false)
+				return;
+
 			BreakfastMenuItemFlatModel item = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == itemId);
 
 			if (item.IsAvailable)
