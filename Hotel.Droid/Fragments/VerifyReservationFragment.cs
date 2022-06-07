@@ -75,8 +75,6 @@ namespace Hotel.Droid.Fragments
                 this.complaintsMonitorButton == null || this.reservationsMonitorButton == null)
                 return;
 
-            this.VerifyResevationClickRegulator = new ClickRegulator();
-
             logOutButton.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(),
             new int[]
             {
@@ -450,6 +448,8 @@ namespace Hotel.Droid.Fragments
 
         private void BindSubscriptions()
         {
+            this.VerifyResevationClickRegulator = new ClickRegulator();
+
             submitButton.Click -= SubmitButton_Click;
             logOutButton.Click -= LogOutButton_Click;
             qrCodeButton.Click -= QrCodeButton_Click;
@@ -517,6 +517,9 @@ namespace Hotel.Droid.Fragments
 
         public void DisposeSubscriptions()
         {
+            this.VerifyResevationClickRegulator?.Dispose();
+            this.VerifyResevationClickRegulator = null;
+
             submitButton.Click -= SubmitButton_Click;
             logOutButton.Click -= LogOutButton_Click;
             qrCodeButton.Click -= QrCodeButton_Click;
