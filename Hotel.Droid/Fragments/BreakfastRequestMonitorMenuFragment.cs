@@ -22,353 +22,391 @@ using Framework.Helpers;
 using Hotel.Droid.Listeners;
 using Hotel.Droid.Interfaces;
 using Hotel.Droid.Services;
+using Framework.Common;
+using Microsoft.AppCenter.Crashes;
 
 namespace Hotel.Droid.Fragments
 {
-	public class BreakfastRequestMonitorMenuFragment : AbstractFragment, IBreakfastHandler
-	{
-		private RecyclerView breakfastMenuItemsRecycler;
-		private GetBreakfastMenuTask getbreakfastMenuTask;
-		private SubmitBreakfastMenuTask submitMenuMenuTask;
-		private ProgressBar progressBar;
-		private ProgressBar SubmitProgressBar;
-		private TextView txtMessage;
-		private Button submitButton;
-		private Button cancelButton;
-		private MarginItemDecoration itemDecoration;
-		private FloatingActionButton addFab;
-		private FloatingActionButton addCategoryItemFab;
-		private FloatingActionButton addCategoryFab;
-		private List<BreakfastMenuItemFlatModel> breakfastMenuCategories;
-		private bool isFabOpen;
+    public class BreakfastRequestMonitorMenuFragment : AbstractFragment, IBreakfastHandler
+    {
+        private RecyclerView breakfastMenuItemsRecycler;
+        private ProgressBar progressBar;
+        private ProgressBar SubmitProgressBar;
+        private TextView txtMessage;
+        private Button submitButton;
+        private Button cancelButton;
+        private ClickRegulator ButtonsClickRegulator;
+        private MarginItemDecoration itemDecoration;
+        private FloatingActionButton addFab;
+        private FloatingActionButton addCategoryItemFab;
+        private FloatingActionButton addCategoryFab;
+        private List<BreakfastMenuItemFlatModel> breakfastMenuCategories;
+        private bool isFabOpen;
 
-		public BreakfastRequestMonitorMenuFragment()
-		{
-			// Required empty public constructor
-			this.Arguments = new Bundle();
-		}
+        public BreakfastRequestMonitorMenuFragment()
+        {
+            // Required empty public constructor
+            this.Arguments = new Bundle();
+        }
 
-		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
-		{
-			return inflater.Inflate(Resource.Layout.fragment_breakfast_requests_monitor_menu, container, false);
-		}
+        public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
+        {
+            return inflater.Inflate(Resource.Layout.fragment_breakfast_requests_monitor_menu, container, false);
+        }
 
-		public void Init()
-		{
-			this.breakfastMenuItemsRecycler = this.View.FindViewById<RecyclerView>(Resource.Id.breakfast_request_monitor_menu_recyclerView);
-			this.progressBar = this.View.FindViewById<ProgressBar>(Resource.Id.breakfast_request_monitor_menu_progressbar_loading);
-			this.SubmitProgressBar = this.View.FindViewById<ProgressBar>(Resource.Id.breakfast_request_monitor_menu_submit_progress);
-			this.txtMessage = this.View.FindViewById<TextView>(Resource.Id.breakfast_request_monitor_menu_txt_message);
-			this.cancelButton = this.View.FindViewById<Button>(Resource.Id.breakfast_request_monitor_menu_cancel_button);
-			this.submitButton = this.View.FindViewById<Button>(Resource.Id.breakfast_request_monitor_menu_submit_button);
-			this.addFab = this.View.FindViewById<FloatingActionButton>(Resource.Id.breakfast_request_monitor_menu_add_fab);
-			this.addCategoryItemFab = this.View.FindViewById<FloatingActionButton>(Resource.Id.breakfast_request_monitor_menu_add_category_item_fab);
-			this.addCategoryFab = this.View.FindViewById<FloatingActionButton>(Resource.Id.breakfast_request_monitor_menu_add_category_fab);
+        public void Init()
+        {
+            this.breakfastMenuItemsRecycler = this.View.FindViewById<RecyclerView>(Resource.Id.breakfast_request_monitor_menu_recyclerView);
+            this.progressBar = this.View.FindViewById<ProgressBar>(Resource.Id.breakfast_request_monitor_menu_progressbar_loading);
+            this.SubmitProgressBar = this.View.FindViewById<ProgressBar>(Resource.Id.breakfast_request_monitor_menu_submit_progress);
+            this.txtMessage = this.View.FindViewById<TextView>(Resource.Id.breakfast_request_monitor_menu_txt_message);
+            this.cancelButton = this.View.FindViewById<Button>(Resource.Id.breakfast_request_monitor_menu_cancel_button);
+            this.submitButton = this.View.FindViewById<Button>(Resource.Id.breakfast_request_monitor_menu_submit_button);
+            this.addFab = this.View.FindViewById<FloatingActionButton>(Resource.Id.breakfast_request_monitor_menu_add_fab);
+            this.addCategoryItemFab = this.View.FindViewById<FloatingActionButton>(Resource.Id.breakfast_request_monitor_menu_add_category_item_fab);
+            this.addCategoryFab = this.View.FindViewById<FloatingActionButton>(Resource.Id.breakfast_request_monitor_menu_add_category_fab);
 
-			if (this.breakfastMenuItemsRecycler == null || this.progressBar == null || this.SubmitProgressBar == null
-				|| this.txtMessage == null || this.cancelButton == null || this.submitButton == null ||
-				this.addFab == null || this.addCategoryItemFab == null || this.addCategoryFab == null)
-				return;
+            if (this.breakfastMenuItemsRecycler == null || this.progressBar == null || this.SubmitProgressBar == null
+                || this.txtMessage == null || this.cancelButton == null || this.submitButton == null ||
+                this.addFab == null || this.addCategoryItemFab == null || this.addCategoryFab == null)
+                return;
 
-			this.breakfastMenuItemsRecycler.SetLayoutManager(new LinearLayoutManager(this.Activity, LinearLayoutManager.Vertical, false));
-			this.breakfastMenuItemsRecycler.SetAdapter(null);
+            this.breakfastMenuItemsRecycler.SetLayoutManager(new LinearLayoutManager(this.Activity, LinearLayoutManager.Vertical, false));
+            this.breakfastMenuItemsRecycler.SetAdapter(null);
 
-			if (this.itemDecoration != null)
-				this.breakfastMenuItemsRecycler.RemoveItemDecoration(this.itemDecoration);
+            if (this.itemDecoration != null)
+                this.breakfastMenuItemsRecycler.RemoveItemDecoration(this.itemDecoration);
 
-			this.itemDecoration = new MarginItemDecoration((int)Resources.GetDimension(Resource.Dimension.recycler_items_space));
-			this.breakfastMenuItemsRecycler.AddItemDecoration(itemDecoration);
+            this.itemDecoration = new MarginItemDecoration((int)Resources.GetDimension(Resource.Dimension.recycler_items_space));
+            this.breakfastMenuItemsRecycler.AddItemDecoration(itemDecoration);
 
-			//Hide the recycler
-			this.breakfastMenuItemsRecycler.Visibility = ViewStates.Gone;
+            this.addFab.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor() });
 
-			//Show the loader
-			this.progressBar.Visibility = ViewStates.Visible;
-			this.SubmitProgressBar.Visibility = ViewStates.Gone;
+            BindSubscriptions();
+            InitFlow();
+        }
 
-			//Hide the textView
-			this.txtMessage.Visibility = ViewStates.Gone;
+        private void BindSubscriptions()
+        {
+            this.ButtonsClickRegulator = new ClickRegulator();
 
-			this.addFab.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor() });
+            this.submitButton.Click -= SubmitButton_Click;
+            this.submitButton.Click += SubmitButton_Click;
 
-			BindSubscriptions();
-			InitFlow();
-		}
+            this.cancelButton.Click -= CancelButton_Click;
+            this.cancelButton.Click += CancelButton_Click;
 
-		private void BindSubscriptions()
-		{
-			this.submitButton.Click -= SubmitButton_Click;
-			this.submitButton.Click += SubmitButton_Click;
+            this.addFab.Click -= AddFab_Click;
+            this.addFab.Click += AddFab_Click;
 
-			this.cancelButton.Click -= CancelButton_Click;
-			this.cancelButton.Click += CancelButton_Click;
+            this.addCategoryItemFab.Click -= AddCategoryItemFab_Click;
+            this.addCategoryItemFab.Click += AddCategoryItemFab_Click;
 
-			this.addFab.Click -= AddFab_Click;
-			this.addFab.Click += AddFab_Click;
+            this.addCategoryFab.Click -= AddCategoryFab_Click;
+            this.addCategoryFab.Click += AddCategoryFab_Click;
+        }
 
-			this.addCategoryItemFab.Click -= AddCategoryItemFab_Click;
-			this.addCategoryItemFab.Click += AddCategoryItemFab_Click;
+        private void InitFlow()
+        {
+            //Hide the recycler
+            this.breakfastMenuItemsRecycler.Visibility = ViewStates.Gone;
 
-			this.addCategoryFab.Click -= AddCategoryFab_Click;
-			this.addCategoryFab.Click += AddCategoryFab_Click;
-		}
+            //Show the loader
+            this.progressBar.Visibility = ViewStates.Visible;
+            this.SubmitProgressBar.Visibility = ViewStates.Gone;
 
-		private void InitFlow()
-		{
-			//Make an Async call to get the model from the server
-			this.getbreakfastMenuTask = new GetBreakfastMenuTask(this);
-			this.getbreakfastMenuTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
-		}
+            //Hide the textView
+            this.txtMessage.Visibility = ViewStates.Gone;
 
-		private void AddFab_Click(object sender, EventArgs e)
-		{
-			Add();
-		}
+            //Make an Async call to get the model from the server
+            Task.Run(async () =>
+            {
+                Tuple<BreakfastMenu, string> result = await GetBreakfastMenu();
+                await MainThread.InvokeOnMainThreadAsync(() => { HandleBreakfastMenuModel(result.Item1, result.Item2); });
+            });
+        }
 
-		private void CancelButton_Click(object sender, EventArgs e)
-		{
-			Cancel();
-		}
+        private void AddFab_Click(object sender, EventArgs e)
+        {
+            Add();
+        }
 
-		private void SubmitButton_Click(object sender, EventArgs e)
-		{
-			SubmitUpdatedMenu();
-		}
+        private async void CancelButton_Click(object sender, EventArgs e)
+        {
+            if (this.ButtonsClickRegulator.GetAndSet(nameof(BreakfastRequestMonitorMenuFragment)))
+                return;
 
-		private void Add()
-		{
-			//https://stackoverflow.com/questions/30699302/android-design-support-library-expandable-floating-action-buttonfab-menu
-			if (!isFabOpen)
-				ShowFabMenu();
-			else
-				HideFabMenu();
-		}
+            await Cancel();
+            this.ButtonsClickRegulator.Reset(nameof(BreakfastRequestMonitorMenuFragment));
+        }
 
-		private void AddCategoryItemFab_Click(object sender, EventArgs e)
-		{
-			Intent addMenuItemIntent = new Intent(this.Context, typeof(AddBreakfastMenuItemActivity));
-			this.Activity.StartActivity(addMenuItemIntent);
-		}
+        private async void SubmitButton_Click(object sender, EventArgs e)
+        {
+            if (this.ButtonsClickRegulator.GetAndSet(nameof(BreakfastRequestMonitorMenuFragment)))
+                return;
 
-		private void AddCategoryFab_Click(object sender, EventArgs e)
-		{
-			Intent addMenuCategoryIntent = new Intent(this.Context, typeof(AddBreakfastMenuCategoryActivity));
-			this.Activity.StartActivity(addMenuCategoryIntent);
-		}
+            await SubmitUpdatedMenu();
+            this.ButtonsClickRegulator.Reset(nameof(BreakfastRequestMonitorMenuFragment));
+        }
 
-		private void ShowFabMenu()
-		{
-			isFabOpen = true;
-			this.addCategoryItemFab.Visibility = ViewStates.Visible;
-			this.addCategoryItemFab.Animate().TranslationY(-this.Resources.GetDimension(Resource.Dimension.sub_fab_58)); //Fab button size plus 5 top plus 5 bottom => [48 + 5 + 5] = 55
+        private void Add()
+        {
+            //https://stackoverflow.com/questions/30699302/android-design-support-library-expandable-floating-action-buttonfab-menu
+            if (!isFabOpen)
+                ShowFabMenu();
+            else
+                HideFabMenu();
+        }
 
-			this.addCategoryFab.Visibility = ViewStates.Visible;
-			this.addCategoryFab.Animate().TranslationY(-this.Resources.GetDimension(Resource.Dimension.sub_fab_111)); //Above Fab Button size * 2 minus 5 => [(58 * 2)-5] = 111 
-		}
+        private void AddCategoryItemFab_Click(object sender, EventArgs e)
+        {
+            Intent addMenuItemIntent = new Intent(this.Context, typeof(AddBreakfastMenuItemActivity));
+            this.Activity.StartActivity(addMenuItemIntent);
+        }
 
-		private void HideFabMenu()
-		{
-			isFabOpen = false;
-			this.addCategoryItemFab.Animate().TranslationY(0).WithEndAction(new Java.Lang.Runnable(() => { addCategoryItemFab.Visibility = ViewStates.Gone; }));
-			this.addCategoryFab.Animate().TranslationY(0).WithEndAction(new Java.Lang.Runnable(() => { addCategoryFab.Visibility = ViewStates.Gone; }));
-		}
+        private void AddCategoryFab_Click(object sender, EventArgs e)
+        {
+            Intent addMenuCategoryIntent = new Intent(this.Context, typeof(AddBreakfastMenuCategoryActivity));
+            this.Activity.StartActivity(addMenuCategoryIntent);
+        }
 
-		private void Cancel()
-		{
-			Init();
-		}
+        private void ShowFabMenu()
+        {
+            isFabOpen = true;
+            this.addCategoryItemFab.Visibility = ViewStates.Visible;
+            this.addCategoryItemFab.Animate().TranslationY(-this.Resources.GetDimension(Resource.Dimension.sub_fab_58)); //Fab button size plus 5 top plus 5 bottom => [48 + 5 + 5] = 55
 
-		public void SubmitUpdatedMenu()
-		{
-			this.SubmitProgressBar.Visibility = ViewStates.Visible;
-			this.submitMenuMenuTask = new SubmitBreakfastMenuTask(this, (this.breakfastMenuItemsRecycler.GetAdapter() as BreakfastRequestsMonitorMenuAdapter)?.GetModel(), this.breakfastMenuCategories);
-			this.submitMenuMenuTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
-		}
+            this.addCategoryFab.Visibility = ViewStates.Visible;
+            this.addCategoryFab.Animate().TranslationY(-this.Resources.GetDimension(Resource.Dimension.sub_fab_111)); //Above Fab Button size * 2 minus 5 => [(58 * 2)-5] = 111 
+        }
 
-		public void HandleBreakfastMenuModel(BreakfastMenu menu, string message)
-		{
-			if (menu != null && string.IsNullOrEmpty(message))
-			{
-				//Add the menu in the cache so that AddMenuCategoryActivity can access it if required
-				ServicesProvider.Cache.SetInMemoryCache("BreakfastRequestMonitor_BreakfastMenu", JsonConvert.SerializeObject(menu), TimeSpan.FromDays(365));
+        private void HideFabMenu()
+        {
+            isFabOpen = false;
+            this.addCategoryItemFab.Animate().TranslationY(0).WithEndAction(new Java.Lang.Runnable(() => { addCategoryItemFab.Visibility = ViewStates.Gone; }));
+            this.addCategoryFab.Animate().TranslationY(0).WithEndAction(new Java.Lang.Runnable(() => { addCategoryFab.Visibility = ViewStates.Gone; }));
+        }
 
-				ApplyModel(menu);
-				//Hide the loader
-				this.progressBar.Visibility = ViewStates.Gone;
+        private async Task Cancel()
+        {
+            await MainThread.InvokeOnMainThreadAsync(() =>
+            {
+                InitFlow();
+            });
+        }
 
-				//Show the Recycler
-				this.breakfastMenuItemsRecycler.Visibility = ViewStates.Visible;
+        public async Task SubmitUpdatedMenu()
+        {
+            this.SubmitProgressBar.Visibility = ViewStates.Visible;
 
-				//Hide the message
-				this.txtMessage.Visibility = ViewStates.Gone;
-			}
-			else
-			{
-				//Hide the loader
-				this.progressBar.Visibility = ViewStates.Gone;
+            await Task.Run(async () =>
+            {
+                Tuple<bool, string> result = await SubmitBreakfastMenu((this.breakfastMenuItemsRecycler.GetAdapter() as BreakfastRequestsMonitorMenuAdapter)?.GetModel(), this.breakfastMenuCategories);
+                await MainThread.InvokeOnMainThreadAsync(() => { HandlePostbreakfastMenuModel(result.Item1, result.Item2); });
+            });
+        }
 
-				//Show the massage
-				this.txtMessage.Text = message;
-				this.txtMessage.Visibility = ViewStates.Visible;
-			}
-		}
+        public void HandleBreakfastMenuModel(BreakfastMenu menu, string message)
+        {
+            if (!this.IsAdded)
+                return;
 
-		public void ApplyModel(BreakfastMenu menu)
-		{
-			List<BreakfastMenuItemFlatModel> menuFlatModel = new List<BreakfastMenuItemFlatModel>();
-			IOrderedEnumerable<BreakfastMenuItemFlatModel> models = menu.ToBreakfastMenuItemFlatModels().OrderBy(x => x.Order);
-			menuFlatModel.AddRange(models);
+            if (menu != null && string.IsNullOrEmpty(message))
+            {
+                //Add the menu in the cache so that AddMenuCategoryActivity can access it if required
+                ServicesProvider.Cache.SetInMemoryCache("BreakfastRequestMonitor_BreakfastMenu", JsonConvert.SerializeObject(menu), TimeSpan.FromDays(365));
 
-			this.breakfastMenuCategories = new List<BreakfastMenuItemFlatModel>();
-			this.breakfastMenuCategories.AddRange(menu.ToBreakfastMenuItemFlatModels().Where(item => item.IsCategory));
+                ApplyModel(menu);
+                //Hide the loader
+                this.progressBar.Visibility = ViewStates.Gone;
 
-			BreakfastRequestsMonitorMenuAdapter adapter = new BreakfastRequestsMonitorMenuAdapter(menuFlatModel);
-			adapter.SetListener(new BreakfastRequestMonitorMenuItemClickListener(this.breakfastMenuItemsRecycler, this));
-			this.breakfastMenuItemsRecycler.SetAdapter(adapter);
-			adapter.NotifyDataSetChanged();
-		}
+                //Show the Recycler
+                this.breakfastMenuItemsRecycler.Visibility = ViewStates.Visible;
 
-		public void HandleDeleteButtonViewClick(string id)
-		{
-			BreakfastRequestsMonitorMenuAdapter adapter = this.breakfastMenuItemsRecycler.GetAdapter() as BreakfastRequestsMonitorMenuAdapter;
-			int modelItemPosition = adapter.GetModel().FindIndex(item => item.Id == id);
-			adapter.RemoveModelItem(modelItemPosition);
-			adapter.NotifyItemRemoved(modelItemPosition);
-		}
+                //Hide the message
+                this.txtMessage.Visibility = ViewStates.Gone;
+            }
+            else
+            {
+                //Hide the loader
+                this.progressBar.Visibility = ViewStates.Gone;
 
-		public void HandleIsAvailableChange(string id, bool isAvailable)
-		{
-			BreakfastRequestsMonitorMenuAdapter adapter = this.breakfastMenuItemsRecycler.GetAdapter() as BreakfastRequestsMonitorMenuAdapter;
-			int modelItemPosition = adapter.GetModel().FindIndex(item => item.Id == id);
-			BreakfastMenuItemFlatModel modelItem = adapter.GetModel().FirstOrDefault(item => item.Id == id);
-			modelItem.IsAvailable = isAvailable;
-			adapter.NotifyItemChanged(modelItemPosition);
-		}
+                //Show the massage
+                this.txtMessage.Text = message;
+                this.txtMessage.Visibility = ViewStates.Visible;
+            }
+        }
 
-		public void DisposeSubscriptions()
-		{
-			this.getbreakfastMenuTask?.Cancel(true);
-			this.submitMenuMenuTask?.Cancel(true);
+        public void ApplyModel(BreakfastMenu menu)
+        {
+            List<BreakfastMenuItemFlatModel> menuFlatModel = new List<BreakfastMenuItemFlatModel>();
+            IOrderedEnumerable<BreakfastMenuItemFlatModel> models = menu.ToBreakfastMenuItemFlatModels().OrderBy(x => x.Order);
+            menuFlatModel.AddRange(models);
 
-			this.breakfastMenuItemsRecycler?.GetAdapter()?.Dispose();
-			this.breakfastMenuItemsRecycler?.SetLayoutManager(null);
-			this.breakfastMenuItemsRecycler?.SetAdapter(null);
+            this.breakfastMenuCategories = new List<BreakfastMenuItemFlatModel>();
+            this.breakfastMenuCategories.AddRange(menu.ToBreakfastMenuItemFlatModels().Where(item => item.IsCategory));
 
-			this.cancelButton.Click -= CancelButton_Click;
-			this.submitButton.Click -= SubmitButton_Click;
-			this.addFab.Click -= AddFab_Click;
-			this.addCategoryItemFab.Click -= AddCategoryItemFab_Click;
-			this.addCategoryFab.Click -= AddCategoryFab_Click;
-		}
+            BreakfastRequestsMonitorMenuAdapter adapter = new BreakfastRequestsMonitorMenuAdapter(menuFlatModel);
+            adapter.SetListener(new BreakfastRequestMonitorMenuItemClickListener(this.breakfastMenuItemsRecycler, this));
+            this.breakfastMenuItemsRecycler.SetAdapter(adapter);
+            adapter.NotifyDataSetChanged();
+        }
 
-		public void HandlePostbreakfastMenuModel(bool success, string message)
-		{
-			this.SubmitProgressBar.Visibility = ViewStates.Gone;
+        public void HandleDeleteButtonViewClick(string id)
+        {
+            BreakfastRequestsMonitorMenuAdapter adapter = this.breakfastMenuItemsRecycler.GetAdapter() as BreakfastRequestsMonitorMenuAdapter;
+            int modelItemPosition = adapter.GetModel().FindIndex(item => item.Id == id);
+            adapter.RemoveModelItem(modelItemPosition);
+            adapter.NotifyItemRemoved(modelItemPosition);
+        }
 
-			UIHelper.ShowSnackBar(this.Activity, success ? GetString(Resource.String.BreakfastRequestMenuUpdated) : this.Activity.GetString(Resource.String.general_error), Snackbar.LengthLong);
-			Init();
-		}
+        public void HandleIsAvailableChange(string id, bool isAvailable)
+        {
+            BreakfastRequestsMonitorMenuAdapter adapter = this.breakfastMenuItemsRecycler.GetAdapter() as BreakfastRequestsMonitorMenuAdapter;
+            int modelItemPosition = adapter.GetModel().FindIndex(item => item.Id == id);
+            BreakfastMenuItemFlatModel modelItem = adapter.GetModel().FirstOrDefault(item => item.Id == id);
+            modelItem.IsAvailable = isAvailable;
+            adapter.NotifyItemChanged(modelItemPosition);
+        }
 
-		public override void OnStop()
-		{
-			DisposeSubscriptions();
-			base.OnStop();
-		}
+        public void DisposeSubscriptions()
+        {
+            this.ButtonsClickRegulator?.Dispose();
+            this.ButtonsClickRegulator = null;
 
-		public override void OnResume()
-		{
-			Init();
-			base.OnResume();
-		}
+            this.breakfastMenuItemsRecycler?.GetAdapter()?.Dispose();
+            this.breakfastMenuItemsRecycler?.SetLayoutManager(null);
+            this.breakfastMenuItemsRecycler?.SetAdapter(null);
 
-		public void HandleBreakfastMenuVersion(string version)
-		{
+            this.cancelButton.Click -= CancelButton_Click;
+            this.submitButton.Click -= SubmitButton_Click;
+            this.addFab.Click -= AddFab_Click;
+            this.addCategoryItemFab.Click -= AddCategoryItemFab_Click;
+            this.addCategoryFab.Click -= AddCategoryFab_Click;
+        }
 
-		}
+        public void HandlePostbreakfastMenuModel(bool success, string message)
+        {
+            this.SubmitProgressBar.Visibility = ViewStates.Gone;
 
-		private class SubmitBreakfastMenuTask : AsyncTask
-		{
-			private WeakReference<BreakfastRequestMonitorMenuFragment> weakFragment;
-			private List<BreakfastMenuItemFlatModel> breakfastMenuModel;
-			private List<BreakfastMenuItemFlatModel> breakfastMenuCategories;
-			private string message;
-			private bool success;
+            UIHelper.ShowSnackBar(this.Activity, success ? GetString(Resource.String.BreakfastRequestMenuUpdated) : this.Activity.GetString(Resource.String.general_error), Snackbar.LengthLong);
+            Init();
+        }
 
-			public SubmitBreakfastMenuTask(BreakfastRequestMonitorMenuFragment fragment, List<BreakfastMenuItemFlatModel> menu, List<BreakfastMenuItemFlatModel> categories)
-			{
-				this.weakFragment = new WeakReference<BreakfastRequestMonitorMenuFragment>(fragment);
-				this.breakfastMenuModel = menu;
-				this.breakfastMenuCategories = categories;
-			}
+        public override void OnStop()
+        {
+            DisposeSubscriptions();
+            base.OnStop();
+        }
 
-			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
-			{
-				HotelHttpClient httpClient = null;
-				try
-				{
-					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+        public override void OnResume()
+        {
+            Init();
+            base.OnResume();
+        }
 
-					Func<Task> PostbreakfastMenuModel = async () =>
-					{
-						string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
-						httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+        public void HandleBreakfastMenuVersion(string version)
+        {
 
-						string partnerToken = await SecureStorage.GetAsync("PartnerToken");
-						httpClient.DefaultRequestHeaders.Add("PartnerToken", partnerToken);
+        }
 
-						BreakfastMenu breakfastMenu = new BreakfastMenu
-						{
-							MenuCategories = BreakfastMenu.FromBreakfastMenuFlatModel(this.breakfastMenuModel, this.breakfastMenuCategories),
-							Version = string.Empty
-						};
+        private async Task<Tuple<BreakfastMenu, string>> GetBreakfastMenu()
+        {
+            BreakfastMenu breakfastMenuModel = null;
+            string message = null;
 
-						string jsonContent = JsonConvert.SerializeObject(breakfastMenu);
-						StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+            HotelHttpClient httpClient = null;
+            try
+            {
+                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 
-						HttpResponseMessage resultsResponse = await httpClient.PostAsync(Urls.GetPostBreakfastMenuUrl(), content);
+                HttpResponseMessage resultsresponse = await httpClient.GetAsync(Urls.GetBreakfastMenuUrl());
 
-						if (resultsResponse.IsSuccessStatusCode)
-						{
-							this.success = true;
-						}
-						else
-						{
-							this.success = false;
-							throw new Exception();
-						}
-					};
+                string menuJsonString = resultsresponse.Content.ReadAsStringAsync().Result;
 
-					PostbreakfastMenuModel().Wait();
-				}
-				catch (Exception ex)
-				{
-					this.weakFragment.TryGetTarget(out BreakfastRequestMonitorMenuFragment fragment);
-					if (fragment != null)
-					{
-						//No internet connection
-						if (ex.InnerException is Java.Net.UnknownHostException)
-						{
-							this.message = fragment.Activity.GetString(Resource.String.no_internet_error);
-						}
-						//Any other error
-						else
-						{
-							this.message = fragment.Activity.GetString(Resource.String.general_error);
-						}
-					}
-				}
-				finally
-				{
-					httpClient?.Dispose();
-				}
-				return null;
-			}
+                ServicesProvider.Cache.Set(Enums.CacheItem.BreakfastMenu.ToString(), menuJsonString, TimeSpan.FromDays(360));
 
-			protected override void OnPostExecute(Java.Lang.Object result)
-			{
-				this.weakFragment.TryGetTarget(out BreakfastRequestMonitorMenuFragment fragment);
-				fragment?.HandlePostbreakfastMenuModel(this.success, this.message);
-			}
-		}
-	}
+                breakfastMenuModel = JsonConvert.DeserializeObject<BreakfastMenu>(menuJsonString);
+            }
+            catch (Exception ex)
+            {
+                Crashes.TrackError(ex);
+
+                //No internet connection
+                if (ex.InnerException is Java.Net.UnknownHostException)
+                {
+                    message = this.Activity.GetString(Resource.String.no_internet_error);
+                }
+                //Any other error
+                else
+                {
+                    message = this.Activity.GetString(Resource.String.general_error);
+                }
+            }
+            finally
+            {
+                httpClient?.Dispose();
+            }
+
+            return new Tuple<BreakfastMenu, string>(breakfastMenuModel, message);
+        }
+
+        private async Task<Tuple<bool, string>> SubmitBreakfastMenu(List<BreakfastMenuItemFlatModel> breakfastMenuModel, List<BreakfastMenuItemFlatModel> breakfastMenuCategories)
+        {
+            bool success = false;
+            string message = null;
+
+            HotelHttpClient httpClient = null;
+            try
+            {
+                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+
+                string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+                httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+
+                string partnerToken = await SecureStorage.GetAsync("PartnerToken");
+                httpClient.DefaultRequestHeaders.Add("PartnerToken", partnerToken);
+
+                BreakfastMenu breakfastMenu = new BreakfastMenu
+                {
+                    MenuCategories = BreakfastMenu.FromBreakfastMenuFlatModel(breakfastMenuModel, breakfastMenuCategories),
+                    Version = string.Empty
+                };
+
+                string jsonContent = JsonConvert.SerializeObject(breakfastMenu);
+                StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+
+                HttpResponseMessage resultsResponse = await httpClient.PostAsync(Urls.GetPostBreakfastMenuUrl(), content);
+
+                if (resultsResponse.IsSuccessStatusCode)
+                {
+                    success = true;
+                }
+                else
+                {
+                    success = false;
+                    throw new Exception();
+                }
+            }
+            catch (Exception ex)
+            {
+                //No internet connection
+                if (ex.InnerException is Java.Net.UnknownHostException)
+                {
+                    message = this.Activity.GetString(Resource.String.no_internet_error);
+                }
+                //Any other error
+                else
+                {
+                    message = this.Activity.GetString(Resource.String.general_error);
+                }
+            }
+            finally
+            {
+                httpClient?.Dispose();
+            }
+
+            return new Tuple<bool, string>(success, message);
+        }
+    }
 }
