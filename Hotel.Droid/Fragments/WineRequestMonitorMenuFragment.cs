@@ -24,359 +24,342 @@ using Hotel.Droid.Services;
 
 namespace Hotel.Droid.Fragments
 {
-	public class WineRequestMonitorMenuFragment : AbstractFragment
-	{
-		private RecyclerView WineMenuItemsRecycler;
-		private GetWineMenuTask getWineMenuTask;
-		private SubmitWineMenuTask submitMenuMenuTask;
-		private ProgressBar progressBar;
-		private ProgressBar SubmitProgressBar;
-		private TextView txtMessage;
-		private Button submitButton;
-		private Button cancelButton;
-		private MarginItemDecoration itemDecoration;
-		private FloatingActionButton addFab;
-		private List<WineMenuItemFlatModel> WineMenuCategories;
+    public class WineRequestMonitorMenuFragment : AbstractFragment
+    {
+        private RecyclerView WineMenuItemsRecycler;     
+        private ProgressBar progressBar;
+        private ProgressBar SubmitProgressBar;
+        private TextView txtMessage;
+        private Button submitButton;
+        private Button cancelButton;
+        private ClickRegulator ButtonClickRegulator;
+        private MarginItemDecoration itemDecoration;
+        private FloatingActionButton addFab;
+        private List<WineMenuItemFlatModel> WineMenuCategories;
 
-		public WineRequestMonitorMenuFragment()
-		{
-			// Required empty public constructor
-			this.Arguments = new Bundle();
-		}
+        public WineRequestMonitorMenuFragment()
+        {
+            // Required empty public constructor
+            this.Arguments = new Bundle();
+        }
 
-		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
-		{
-			return inflater.Inflate(Resource.Layout.fragment_wine_requests_monitor_menu, container, false);
-		}
+        public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
+        {
+            return inflater.Inflate(Resource.Layout.fragment_wine_requests_monitor_menu, container, false);
+        }
 
-		public void Init()
-		{
-			this.WineMenuItemsRecycler = this.View.FindViewById<RecyclerView>(Resource.Id.wine_request_monitor_menu_recyclerView);
-			this.progressBar = this.View.FindViewById<ProgressBar>(Resource.Id.wine_request_monitor_menu_progressbar_loading);
-			this.SubmitProgressBar = this.View.FindViewById<ProgressBar>(Resource.Id.wine_request_monitor_menu_submit_progress);
-			this.txtMessage = this.View.FindViewById<TextView>(Resource.Id.wine_request_monitor_menu_txt_message);
-			this.cancelButton = this.View.FindViewById<Button>(Resource.Id.wine_request_monitor_menu_cancel_button);
-			this.submitButton = this.View.FindViewById<Button>(Resource.Id.wine_request_monitor_menu_submit_button);
-			this.addFab = this.View.FindViewById<FloatingActionButton>(Resource.Id.wine_request_monitor_menu_add_fab);
+        public void Init()
+        {
+            this.WineMenuItemsRecycler = this.View.FindViewById<RecyclerView>(Resource.Id.wine_request_monitor_menu_recyclerView);
+            this.progressBar = this.View.FindViewById<ProgressBar>(Resource.Id.wine_request_monitor_menu_progressbar_loading);
+            this.SubmitProgressBar = this.View.FindViewById<ProgressBar>(Resource.Id.wine_request_monitor_menu_submit_progress);
+            this.txtMessage = this.View.FindViewById<TextView>(Resource.Id.wine_request_monitor_menu_txt_message);
+            this.cancelButton = this.View.FindViewById<Button>(Resource.Id.wine_request_monitor_menu_cancel_button);
+            this.submitButton = this.View.FindViewById<Button>(Resource.Id.wine_request_monitor_menu_submit_button);
+            this.addFab = this.View.FindViewById<FloatingActionButton>(Resource.Id.wine_request_monitor_menu_add_fab);
 
-			if (this.WineMenuItemsRecycler == null || this.progressBar == null || this.SubmitProgressBar == null
-				|| this.txtMessage == null || this.cancelButton == null || this.submitButton == null ||
-				this.addFab == null)
-				return;
+            if (this.WineMenuItemsRecycler == null || this.progressBar == null || this.SubmitProgressBar == null
+                || this.txtMessage == null || this.cancelButton == null || this.submitButton == null ||
+                this.addFab == null)
+                return;
 
-			this.WineMenuItemsRecycler.SetLayoutManager(new LinearLayoutManager(this.Activity, LinearLayoutManager.Vertical, false));
-			this.WineMenuItemsRecycler.SetAdapter(null);
+            this.WineMenuItemsRecycler.SetLayoutManager(new LinearLayoutManager(this.Activity, LinearLayoutManager.Vertical, false));
+            this.WineMenuItemsRecycler.SetAdapter(null);
 
-			if (this.itemDecoration != null)
-				this.WineMenuItemsRecycler.RemoveItemDecoration(this.itemDecoration);
+            if (this.itemDecoration != null)
+                this.WineMenuItemsRecycler.RemoveItemDecoration(this.itemDecoration);
 
-			this.itemDecoration = new MarginItemDecoration((int)Resources.GetDimension(Resource.Dimension.recycler_items_space));
-			this.WineMenuItemsRecycler.AddItemDecoration(itemDecoration);
+            this.itemDecoration = new MarginItemDecoration((int)Resources.GetDimension(Resource.Dimension.recycler_items_space));
+            this.WineMenuItemsRecycler.AddItemDecoration(itemDecoration);
 
-			//Hide the recycler
-			this.WineMenuItemsRecycler.Visibility = ViewStates.Gone;
+            this.addFab.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor() });
 
-			//Show the loader
-			this.progressBar.Visibility = ViewStates.Visible;
+            BindSubscriptions();
+            InitFlow();
+        }
 
-			this.SubmitProgressBar.Visibility = ViewStates.Gone;
+        private void InitFlow()
+        {
+            //Hide the recycler
+            this.WineMenuItemsRecycler.Visibility = ViewStates.Gone;
 
-			//Hide the textView
-			this.txtMessage.Visibility = ViewStates.Gone;
-						
-			this.addFab.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor() });
+            //Show the loader
+            this.progressBar.Visibility = ViewStates.Visible;
 
-			BindSubscriptions();
-			InitFlow();
-		}
+            this.SubmitProgressBar.Visibility = ViewStates.Gone;
 
-		private void InitFlow()
-		{
-			//Make an Async call to get the model from the server
-			this.getWineMenuTask = new GetWineMenuTask(this);
-			this.getWineMenuTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
-		}
+            //Hide the textView
+            this.txtMessage.Visibility = ViewStates.Gone;
 
-		private void AddFab_Click(object sender, EventArgs e)
-		{
-			Add();
-		}
+            //Make an Async call to get the model from the server
+            Task.Run(async () =>
+            {
+                Tuple<WineMenu, string> result = await GetWineMenu();
+                await MainThread.InvokeOnMainThreadAsync(() =>
+                {
+                    HandleWineMenuModel(result.Item1, result.Item2);
+                });
+            });
+        }
 
-		private void CancelButton_Click(object sender, EventArgs e)
-		{
-			Cancel();
-		}
+        private void AddFab_Click(object sender, EventArgs e)
+        {
+            Add();
+        }
 
-		private void SubmitButton_Click(object sender, EventArgs e)
-		{
-			SubmitUpdatedMenu();
-		}
+        private async void CancelButton_Click(object sender, EventArgs e)
+        {
+            if (this.ButtonClickRegulator.GetAndSet(nameof(WineRequestMonitorMenuFragment)))
+                return;
 
-		private void Add()
-		{	
-			Intent addMenuItemIntent = new Intent(this.Context, typeof(AddBarMenuItemActivity));
-			this.Activity.StartActivity(addMenuItemIntent);
-		}
+            await Cancel();
 
-		private void Cancel()
-		{
-			Init();
-		}
+            this.ButtonClickRegulator.Reset(nameof(WineRequestMonitorMenuFragment));
+        }
 
-		public void SubmitUpdatedMenu()
-		{
-			this.SubmitProgressBar.Visibility = ViewStates.Visible;
-			this.submitMenuMenuTask = new SubmitWineMenuTask(this, (this.WineMenuItemsRecycler.GetAdapter() as WineRequestsMonitorMenuAdapter)?.GetModel(), this.WineMenuCategories);
-			this.submitMenuMenuTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
-		}
+        private async void SubmitButton_Click(object sender, EventArgs e)
+        {
+            if (this.ButtonClickRegulator.GetAndSet(nameof(WineRequestMonitorMenuFragment)))
+                return;
 
-		public void HandleWineMenuModel(WineMenu menu, string message)
-		{
-			if (menu != null && string.IsNullOrEmpty(message))
-			{
-				//Add the menu in the cache so that AddBarMenuItemActivity can access it
-				ServicesProvider.Cache.SetInMemoryCache("BarRequestMonitor_BarProductsMenu", JsonConvert.SerializeObject(BarProducts.FromWineMenu(menu)), TimeSpan.FromDays(365));
+            await SubmitUpdatedMenu();
 
-				ApplyModel(menu);
-				//Hide the loader
-				this.progressBar.Visibility = ViewStates.Gone;
+            this.ButtonClickRegulator.Reset(nameof(WineRequestMonitorMenuFragment));
+        }
 
-				//Show the Recycler
-				this.WineMenuItemsRecycler.Visibility = ViewStates.Visible;
+        private void Add()
+        {
+            Intent addMenuItemIntent = new Intent(this.Context, typeof(AddBarMenuItemActivity));
+            this.Activity.StartActivity(addMenuItemIntent);
+        }
 
-				//Hide the message
-				this.txtMessage.Visibility = ViewStates.Gone;
-			}
-			else
-			{
-				//Hide the loader
-				this.progressBar.Visibility = ViewStates.Gone;
+        private async Task Cancel()
+        {
+            await MainThread.InvokeOnMainThreadAsync(() => {
+                InitFlow();
+            });
+        }
 
-				//Show the massage
-				this.txtMessage.Text = message;
-				this.txtMessage.Visibility = ViewStates.Visible;
-			}
-		}
+        public async Task SubmitUpdatedMenu()
+        {
+            this.SubmitProgressBar.Visibility = ViewStates.Visible;
 
-		public void ApplyModel(WineMenu menu)
-		{
-			List<WineMenuItemFlatModel> menuFlatModel = new List<WineMenuItemFlatModel>();
-			IOrderedEnumerable<WineMenuItemFlatModel> models = menu.ToWineMenuItemFlatModels().OrderBy(x => x.Order);
-			menuFlatModel.AddRange(models);
+            await Task.Run(async () => {
+                Tuple<bool, string> result = await SubmitWineMenu((this.WineMenuItemsRecycler.GetAdapter() as WineRequestsMonitorMenuAdapter)?.GetModel(),this.WineMenuCategories);
+                await MainThread.InvokeOnMainThreadAsync(() => {
+                    HandlePostWineMenuModel(result.Item1, result.Item2);
+                });
+            });            
+        }
 
-			this.WineMenuCategories = new List<WineMenuItemFlatModel>();
-			this.WineMenuCategories.AddRange(menu.ToWineMenuItemFlatModels().Where(item => item.IsCategory));
+        public void HandleWineMenuModel(WineMenu menu, string message)
+        {
+            if (!this.IsAdded)
+                return;
 
-			WineRequestsMonitorMenuAdapter adapter = new WineRequestsMonitorMenuAdapter(menuFlatModel);
-			adapter.SetListener(new WineRequestMonitorMenuItemClickListener(this.WineMenuItemsRecycler, this));
-			this.WineMenuItemsRecycler.SetAdapter(adapter);
-			adapter.NotifyDataSetChanged();
-		}
+            if (menu != null && string.IsNullOrEmpty(message))
+            {
+                //Add the menu in the cache so that AddBarMenuItemActivity can access it
+                ServicesProvider.Cache.SetInMemoryCache("BarRequestMonitor_BarProductsMenu", JsonConvert.SerializeObject(BarProducts.FromWineMenu(menu)), TimeSpan.FromDays(365));
 
-		public void HandleDeleteButtonViewClick(string id)
-		{
-			WineRequestsMonitorMenuAdapter adapter = this.WineMenuItemsRecycler.GetAdapter() as WineRequestsMonitorMenuAdapter;
-			int modelItemPosition = adapter.GetModel().FindIndex(item => item.Id == id);
-			adapter.RemoveModelItem(modelItemPosition);
-			adapter.NotifyItemRemoved(modelItemPosition);
-		}
+                ApplyModel(menu);
+                //Hide the loader
+                this.progressBar.Visibility = ViewStates.Gone;
 
-		public void HandleIsAvailableChange(string id, bool isAvailable)
-		{
-			WineRequestsMonitorMenuAdapter adapter = this.WineMenuItemsRecycler.GetAdapter() as WineRequestsMonitorMenuAdapter;
-			int modelItemPosition = adapter.GetModel().FindIndex(item => item.Id == id);
-			WineMenuItemFlatModel modelItem = adapter.GetModel().FirstOrDefault(item => item.Id == id);
-			modelItem.IsAvailable = isAvailable;
-			adapter.NotifyItemChanged(modelItemPosition);
-		}
+                //Show the Recycler
+                this.WineMenuItemsRecycler.Visibility = ViewStates.Visible;
 
-		private void BindSubscriptions()
-		{
-			this.submitButton.Click -= SubmitButton_Click;
-			this.submitButton.Click += SubmitButton_Click;
+                //Hide the message
+                this.txtMessage.Visibility = ViewStates.Gone;
+            }
+            else
+            {
+                //Hide the loader
+                this.progressBar.Visibility = ViewStates.Gone;
 
-			this.cancelButton.Click -= CancelButton_Click;
-			this.cancelButton.Click += CancelButton_Click;
-			
-			this.addFab.Click -= AddFab_Click;
-			this.addFab.Click += AddFab_Click;
-		}
+                //Show the massage
+                this.txtMessage.Text = message;
+                this.txtMessage.Visibility = ViewStates.Visible;
+            }
+        }
 
-		public void DisposeSubscriptions()
-		{
-			this.getWineMenuTask?.Cancel(true);
-			this.submitMenuMenuTask?.Cancel(true);
+        public void ApplyModel(WineMenu menu)
+        {
+            List<WineMenuItemFlatModel> menuFlatModel = new List<WineMenuItemFlatModel>();
+            IOrderedEnumerable<WineMenuItemFlatModel> models = menu.ToWineMenuItemFlatModels().OrderBy(x => x.Order);
+            menuFlatModel.AddRange(models);
 
-			this.WineMenuItemsRecycler?.GetAdapter()?.Dispose();
-			this.WineMenuItemsRecycler?.SetLayoutManager(null);
-			this.WineMenuItemsRecycler?.SetAdapter(null);
+            this.WineMenuCategories = new List<WineMenuItemFlatModel>();
+            this.WineMenuCategories.AddRange(menu.ToWineMenuItemFlatModels().Where(item => item.IsCategory));
 
-			this.cancelButton.Click -= CancelButton_Click;
-			this.submitButton.Click -= SubmitButton_Click;
-			this.addFab.Click -= AddFab_Click;
-		}
+            WineRequestsMonitorMenuAdapter adapter = new WineRequestsMonitorMenuAdapter(menuFlatModel);
+            adapter.SetListener(new WineRequestMonitorMenuItemClickListener(this.WineMenuItemsRecycler, this));
+            this.WineMenuItemsRecycler.SetAdapter(adapter);
+            adapter.NotifyDataSetChanged();
+        }
 
-		public void HandlePostWineMenuModel(bool success, string message)
-		{
-			this.SubmitProgressBar.Visibility = ViewStates.Gone;
+        public void HandleDeleteButtonViewClick(string id)
+        {
+            WineRequestsMonitorMenuAdapter adapter = this.WineMenuItemsRecycler.GetAdapter() as WineRequestsMonitorMenuAdapter;
+            int modelItemPosition = adapter.GetModel().FindIndex(item => item.Id == id);
+            adapter.RemoveModelItem(modelItemPosition);
+            adapter.NotifyItemRemoved(modelItemPosition);
+        }
 
-			UIHelper.ShowSnackBar(this.Activity, success ? GetString(Resource.String.WineRequestMenuUpdated) : this.Activity.GetString(Resource.String.general_error), Snackbar.LengthLong);
-			Init();
-		}
+        public void HandleIsAvailableChange(string id, bool isAvailable)
+        {
+            WineRequestsMonitorMenuAdapter adapter = this.WineMenuItemsRecycler.GetAdapter() as WineRequestsMonitorMenuAdapter;
+            int modelItemPosition = adapter.GetModel().FindIndex(item => item.Id == id);
+            WineMenuItemFlatModel modelItem = adapter.GetModel().FirstOrDefault(item => item.Id == id);
+            modelItem.IsAvailable = isAvailable;
+            adapter.NotifyItemChanged(modelItemPosition);
+        }
 
-		public override void OnStop()
-		{
-			DisposeSubscriptions();
-			base.OnStop();
-		}
+        private void BindSubscriptions()
+        {
+            this.ButtonClickRegulator = new ClickRegulator();
 
-		public override void OnResume()
-		{
-			Init();
-			base.OnResume();
-		}
+            this.submitButton.Click -= SubmitButton_Click;
+            this.submitButton.Click += SubmitButton_Click;
 
-		private class SubmitWineMenuTask : AsyncTask
-		{
-			private WeakReference<WineRequestMonitorMenuFragment> weakFragment;
-			private List<WineMenuItemFlatModel> WineMenuModel;
-			private List<WineMenuItemFlatModel> WineMenuCategories;
-			private string message;
-			private bool success;
+            this.cancelButton.Click -= CancelButton_Click;
+            this.cancelButton.Click += CancelButton_Click;
 
-			public SubmitWineMenuTask(WineRequestMonitorMenuFragment fragment, List<WineMenuItemFlatModel> menu, List<WineMenuItemFlatModel> categories)
-			{
-				this.weakFragment = new WeakReference<WineRequestMonitorMenuFragment>(fragment);
-				this.WineMenuModel = menu;
-				this.WineMenuCategories = categories;
-			}
+            this.addFab.Click -= AddFab_Click;
+            this.addFab.Click += AddFab_Click;
+        }
 
-			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
-			{
-				HotelHttpClient httpClient = null;
-				try
-				{
-					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+        public void DisposeSubscriptions()
+        {
+            this.ButtonClickRegulator?.Dispose();
+            this.ButtonClickRegulator = null;
 
-					Func<Task> PostWineMenuModel = async () =>
-					{
-						string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
-						httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+            this.WineMenuItemsRecycler?.GetAdapter()?.Dispose();
+            this.WineMenuItemsRecycler?.SetLayoutManager(null);
+            this.WineMenuItemsRecycler?.SetAdapter(null);
 
-						string partnerToken = await SecureStorage.GetAsync("PartnerToken");
-						httpClient.DefaultRequestHeaders.Add("PartnerToken", partnerToken);
+            this.cancelButton.Click -= CancelButton_Click;
+            this.submitButton.Click -= SubmitButton_Click;
+            this.addFab.Click -= AddFab_Click;
+        }
 
-						WineMenu wineMenu = new WineMenu
-						{
-							MenuCategories = WineMenu.FromWineMenuFlatModel(this.WineMenuModel, this.WineMenuCategories)							
-						};
+        public void HandlePostWineMenuModel(bool success, string message)
+        {
+            if (!this.IsAdded)
+                return;
 
-						string jsonContent = JsonConvert.SerializeObject(BarProducts.FromWineMenu(wineMenu));
-						StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
+            this.SubmitProgressBar.Visibility = ViewStates.Gone;
 
-						HttpResponseMessage resultsResponse = await httpClient.PostAsync(Urls.GetPostBarMenuUrl(), content);
+            UIHelper.ShowSnackBar(this.Activity, success ? GetString(Resource.String.WineRequestMenuUpdated) : this.Activity.GetString(Resource.String.general_error), Snackbar.LengthLong);
+            Init();
+        }
 
-						if (resultsResponse.IsSuccessStatusCode)
-						{
-							this.success = true;
-						}
-						else
-						{
-							this.success = false;
-							throw new Exception();
-						}
-					};
+        public override void OnStop()
+        {
+            DisposeSubscriptions();
+            base.OnStop();
+        }
 
-					PostWineMenuModel().Wait();
-				}
-				catch (Exception ex)
-				{
-					this.weakFragment.TryGetTarget(out WineRequestMonitorMenuFragment fragment);
-					if (fragment != null)
-					{
-						//No internet connection
-						if (ex.InnerException is Java.Net.UnknownHostException)
-						{
-							this.message = fragment.Activity.GetString(Resource.String.no_internet_error);
-						}
-						//Any other error
-						else
-						{
-							this.message = fragment.Activity.GetString(Resource.String.general_error);
-						}
-					}
-				}
-				finally
-				{
-					httpClient?.Dispose();
-				}
-				return null;
-			}
+        public override void OnResume()
+        {
+            Init();
+            base.OnResume();
+        }
 
-			protected override void OnPostExecute(Java.Lang.Object result)
-			{
-				this.weakFragment.TryGetTarget(out WineRequestMonitorMenuFragment fragment);
-				fragment?.HandlePostWineMenuModel(this.success, this.message);
-			}
-		}
+        private async Task<Tuple<bool, string>> SubmitWineMenu(List<WineMenuItemFlatModel> wineMenuModel, List<WineMenuItemFlatModel> wineMenuCategories)
+        {
+            bool success = false;
+            string message = null;
 
-		private class GetWineMenuTask : AsyncTask
-		{
-			private WeakReference<WineRequestMonitorMenuFragment> weakWineHandler;
-			private WineMenu WineMenuModel;
-			private string message;
+            HotelHttpClient httpClient = null;
+            try
+            {
+                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 
-			public GetWineMenuTask(WineRequestMonitorMenuFragment WineHandler)
-			{
-				this.weakWineHandler = new WeakReference<WineRequestMonitorMenuFragment>(WineHandler);
-			}
+                string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+                httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
 
-			protected override Java.Lang.Object DoInBackground(params Java.Lang.Object[] @params)
-			{
-				HotelHttpClient httpClient = null;
-				try
-				{
-					httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+                string partnerToken = await SecureStorage.GetAsync("PartnerToken");
+                httpClient.DefaultRequestHeaders.Add("PartnerToken", partnerToken);
 
-					Func<Task> GetMealMenuModel = async () =>
-					{
-						HttpResponseMessage resultsresponse = await httpClient.GetAsync(Urls.GetBarProductsUrl());
+                WineMenu wineMenu = new WineMenu
+                {
+                    MenuCategories = WineMenu.FromWineMenuFlatModel(wineMenuModel, wineMenuCategories)
+                };
 
-						string menuJsonString = resultsresponse.Content.ReadAsStringAsync().Result;
+                string jsonContent = JsonConvert.SerializeObject(BarProducts.FromWineMenu(wineMenu));
+                StringContent content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
 
-						BarProducts barProducts = JsonConvert.DeserializeObject<BarProducts>(menuJsonString);
-					
-						this.WineMenuModel = barProducts.ToWineMenu();
-					};
+                HttpResponseMessage resultsResponse = await httpClient.PostAsync(Urls.GetPostBarMenuUrl(), content);
 
-					GetMealMenuModel().Wait();
-				}
-				catch (Exception ex)
-				{
-					//No internet connection
-					if (ex.InnerException is Java.Net.UnknownHostException)
-					{
-						this.message = HotelApplication.Instance?.BaseContext?.GetString(Resource.String.no_internet_error);
-					}
-					//Any other error
-					else
-					{
-						this.message = HotelApplication.Instance?.BaseContext?.GetString(Resource.String.general_error);
-					}
-				}
-				finally
-				{
-					httpClient?.Dispose();
-				}
+                if (resultsResponse.IsSuccessStatusCode)
+                {
+                    success = true;
+                }
+                else
+                {
+                    success = false;
+                    throw new Exception();
+                }
+            }
+            catch (Exception ex)
+            {
+                //No internet connection
+                if (ex.InnerException is Java.Net.UnknownHostException)
+                {
+                    message = this.Activity.GetString(Resource.String.no_internet_error);
+                }
+                //Any other error
+                else
+                {
+                    message = this.Activity.GetString(Resource.String.general_error);
+                }
+            }
+            finally
+            {
+                httpClient?.Dispose();
+            }
 
-				return null;
-			}
+            return new Tuple<bool, string>(success, message);
+        }
 
-			protected override void OnPostExecute(Java.Lang.Object result)
-			{
-				this.weakWineHandler.TryGetTarget(out WineRequestMonitorMenuFragment WineHandler);
-				WineHandler?.HandleWineMenuModel(this.WineMenuModel, this.message);
-			}
-		}
-	}
+        private async Task<Tuple<WineMenu, string>> GetWineMenu()
+        {
+            WineMenu wineMenuModel = null;
+            string message = null;
+
+            HotelHttpClient httpClient = null;
+            try
+            {
+                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+
+                HttpResponseMessage resultsresponse = await httpClient.GetAsync(Urls.GetBarProductsUrl());
+
+                string menuJsonString = resultsresponse.Content.ReadAsStringAsync().Result;
+
+                BarProducts barProducts = JsonConvert.DeserializeObject<BarProducts>(menuJsonString);
+
+                wineMenuModel = barProducts.ToWineMenu();
+            }
+            catch (Exception ex)
+            {
+                //No internet connection
+                if (ex.InnerException is Java.Net.UnknownHostException)
+                {
+                    message = this.Activity.GetString(Resource.String.no_internet_error);
+                }
+                //Any other error
+                else
+                {
+                    message = this.Activity.GetString(Resource.String.general_error);
+                }
+            }
+            finally
+            {
+                httpClient?.Dispose();
+            }
+
+            return new Tuple<WineMenu, string>(wineMenuModel, message);
+        }
+    }
 }
