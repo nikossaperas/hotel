@@ -60,7 +60,5 @@ pipelines:
           - git push
       - step:
          name: Build Api project
-         caches: 
-          - dotnetcore
          script:
           - dotnet build Api/Api.csproj
