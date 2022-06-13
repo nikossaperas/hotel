@@ -46,7 +46,7 @@ pipelines:
          script:
           - apt-get update -y
           - apt-get install git -y
-          -apt-get install openssh-client
+          - apt-get install openssh-client
           - mkdir repos
           - cd repos
           # full name variable used to make things generic
