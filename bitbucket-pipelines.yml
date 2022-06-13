@@ -24,7 +24,7 @@ pipelines:
           - export MergedAndBuildFlag=false
           - apt-get update -y
           - apt-get install git -y
-          - apt-get install openssh-client
+          - apt-get install -y ssh
           - mkdir repos
           - cd repos         
           - git clone git@bitbucket.org:$BITBUCKET_REPO_FULL_NAME
@@ -46,7 +46,7 @@ pipelines:
          script:
           - apt-get update -y
           - apt-get install git -y
-          - apt-get install openssh-client
+          - apt-get install -y ssh
           - mkdir repos
           - cd repos
           # full name variable used to make things generic
