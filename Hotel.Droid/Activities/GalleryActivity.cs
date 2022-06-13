@@ -114,7 +114,7 @@ namespace Hotel.Droid.Activities
 					this.GalleryProgressBar.Visibility = ViewStates.Gone;
 				};
 
-			Handler handler = new Handler();
+			Handler handler = new Handler(Looper.MainLooper);
 			handler.PostDelayed(handleFinishedScrolling, 1000);
 		}
 
