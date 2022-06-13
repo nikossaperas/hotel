@@ -24,6 +24,9 @@ using Hotel.Droid.Listeners;
 using Google.Android.Material.Snackbar;
 using System.Threading.Tasks;
 using Framework.Helpers;
+using System.Net.Http;
+using Microsoft.AppCenter.Crashes;
+using Newtonsoft.Json;
 
 namespace Hotel.Droid.Activities
 {
@@ -39,8 +42,7 @@ namespace Hotel.Droid.Activities
 		private string CategoryId { get; set; }
 		private IDisposable BasketSubscription { get; set; }
 		private IValueEventListener FirebaseBreakfastVersionChildEventListener { get; set; }
-		private Query FirebaseBreakfastVersionQuery { get; set; }
-		private GetBreakfastMenuTask GetMenuTask { get; set; }
+		private Query FirebaseBreakfastVersionQuery { get; set; }	
 		private AlertDialog dialog;
 
 		protected override void OnCreate(Bundle savedInstanceState)
@@ -192,10 +194,7 @@ namespace Hotel.Droid.Activities
 			this.GoToBasketClickRegulator?.Dispose();
 			this.GoToBasketClickRegulator = null;
 
-			this.GoToBasketButton.Click -= GoToBasketButton_Click;
-
-			this.GetMenuTask?.Cancel(true);
-			this.GetMenuTask = null;
+			this.GoToBasketButton.Click -= GoToBasketButton_Click;			
 
 			this.BasketSubscription?.Dispose();
 
@@ -335,9 +334,54 @@ namespace Hotel.Droid.Activities
 			if (currentVersion != newVersion)
 			{
 				//Make an Async call to get the model from the server
-				this.GetMenuTask = new GetBreakfastMenuTask(this);
-				this.GetMenuTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+				Task.Run(async () => {
+                    Tuple<BreakfastMenu, string> result = await GetBreakfastMenu();
+					await MainThread.InvokeOnMainThreadAsync(() => {
+						HandleBreakfastMenuModel(result.Item1, result.Item2);
+					});
+				});
 			}
+		}
+
+		private async Task<Tuple<BreakfastMenu, string>> GetBreakfastMenu()
+		{
+			BreakfastMenu breakfastMenuModel = null;
+			string message = null;
+
+			HotelHttpClient httpClient = null;
+			try
+			{
+				httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+
+				HttpResponseMessage resultsresponse = await httpClient.GetAsync(Urls.GetBreakfastMenuUrl());
+
+				string menuJsonString = resultsresponse.Content.ReadAsStringAsync().Result;
+
+				ServicesProvider.Cache.Set(Enums.CacheItem.BreakfastMenu.ToString(), menuJsonString, TimeSpan.FromDays(360));
+
+				breakfastMenuModel = JsonConvert.DeserializeObject<BreakfastMenu>(menuJsonString);
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+
+				//No internet connection
+				if (ex.InnerException is Java.Net.UnknownHostException)
+				{
+					message = HotelApplication.Instance?.BaseContext?.GetString(Resource.String.no_internet_error);
+				}
+				//Any other error
+				else
+				{
+					message = HotelApplication.Instance?.BaseContext?.GetString(Resource.String.general_error);
+				}
+			}
+			finally
+			{
+				httpClient?.Dispose();
+			}
+
+			return new Tuple<BreakfastMenu, string>(breakfastMenuModel, message);
 		}
 
 		public void HandleBreakfastMenuModel(BreakfastMenu menu, string message)
