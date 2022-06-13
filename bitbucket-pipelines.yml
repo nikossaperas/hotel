@@ -19,13 +19,12 @@ pipelines:
   custom:
     syncMasterWithBeta:      
       - step:
-         name: Merge beta to master build and push
-         caches: 
-          - dotnetcore          
+         name: Merge beta to master build and push                 
          script:
           - export MergedAndBuildFlag=false
           - apt-get update -y
           - apt-get install git -y
+          - apt-get install openssh-client
           - mkdir repos
           - cd repos         
           - git clone git@bitbucket.org:$BITBUCKET_REPO_FULL_NAME
@@ -47,6 +46,7 @@ pipelines:
          script:
           - apt-get update -y
           - apt-get install git -y
+          -apt-get install openssh-client
           - mkdir repos
           - cd repos
           # full name variable used to make things generic
