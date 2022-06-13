@@ -196,7 +196,6 @@
     <Compile Include="Fragments\WineRequestMonitorMenuFragment.cs" />
     <Compile Include="Fragments\WineRequestMonitorRequestsFragment.cs" />
     <Compile Include="Helpers\ECheckInSubmitModel.cs" />
-    <Compile Include="Helpers\GetBreakfastMenuTask.cs" />
     <Compile Include="Interfaces\IAccount.cs" />
     <Compile Include="Interfaces\IBreakfastHandler.cs" />
     <Compile Include="Interfaces\IBreakfastRequestBasket.cs" />
