@@ -176,7 +176,7 @@ namespace Hotel.Droid.Activities
 		{
 			//Show Keyboard
 			InputMethodManager imm = (InputMethodManager)(this).GetSystemService(Context.InputMethodService);
-			imm?.ToggleSoftInput(ShowFlags.Implicit, HideSoftInputFlags.None);
+			imm?.ShowSoftInput(this.complaintsEditText,ShowFlags.Implicit);
 		}
 
 		private class CopmlaintSubmitDialogListener : Java.Lang.Object, IDialogInterfaceOnClickListener
