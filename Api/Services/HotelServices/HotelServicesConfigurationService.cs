@@ -27,7 +27,7 @@ namespace Api.Services.HotelServices
 		private IStringLocalizer<HotelController> Localizer { get; set; }
 		private IWebHostEnvironment WebHostEnvironment { get; set; }
 
-		public HotelServicesConfigurationService(IStringLocalizer<HotelController> localizer, IWebHostEnvironment webHostEnvironment, IOptionsSnapshot<ApiConfiguration> apiConfiguration, ISunbedService sunbedService, IInMemoryCache<Framework.Models.HotelConfiguration> hotelConfigurationCache, ILogger<HotelServicesConfigurationService> logger)
+		public HotelServicesConfigurationService(IStringLocalizer<HotelController> localizer, IWebHostEnvironment webHostEnvironment, IOptionsSnapshot<ApiConfiguration> apiConfiguration, ISunbedService sunbedService, IInMemoryCache<HotelConfiguration> hotelConfigurationCache, ILogger<HotelServicesConfigurationService> logger)
 		{
 			this.ApiConfiguration = apiConfiguration.Value;
 			this.SunbedService = sunbedService;
@@ -61,6 +61,30 @@ namespace Api.Services.HotelServices
 			}
 		}
 
+		private async Task<int?> GetServiceLimit(string serviceName)
+        {
+			try
+			{
+				int? serviceRequestLimit;
+
+				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				{
+					await connection.OpenAsync();
+
+					string sqlStatement = @"Select ServiceRequestLimit from ServcicesConfiguration WHERE ServiceName = @ServiceName;";
+
+					serviceRequestLimit = await connection.QuerySingleOrDefaultAsync<int?>(sqlStatement, param: new { @ServiceName = serviceName });
+				}
+
+				return serviceRequestLimit;
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+				throw;
+			}
+		} 
+
 		private async Task<Dictionary<string, bool>> GetServicesConfiguration()
 		{
 			Dictionary<string, bool> servicesConfigurationDictionary = new Dictionary<string, bool>();
@@ -85,6 +109,32 @@ namespace Api.Services.HotelServices
 			}
 
 			return servicesConfigurationDictionary;
+		}
+
+		private async Task<Dictionary<string,int?>> GetServicesLimitsConfiguration()
+        {
+			Dictionary<string, int?> servicesLimitsConfigurationDictionary = new Dictionary<string, int?>();
+
+			List<string> services = new List<string>{
+				Enums.RoomServices.Breakfast.ToString(),
+				Enums.RoomServices.Amenities.ToString(),
+				Enums.RoomServices.ACOnDemand.ToString(),
+				Enums.RoomServices.DoNotDisturb.ToString(),
+				Enums.RoomServices.Meal.ToString(),
+				Enums.RoomServices.Wine.ToString(),
+				Enums.HotelServices.Baggage.ToString(),
+				Enums.HotelServices.EarlyCheckIn.ToString(),
+				Enums.HotelServices.HotelShop.ToString(),
+				Enums.HotelServices.LateCheckOut.ToString(),
+				Enums.HotelServices.Sunbed.ToString(),
+				Enums.HotelServices.Transfer.ToString()};
+
+			foreach (string serviveName in services)
+			{
+				servicesLimitsConfigurationDictionary.Add(serviveName, await GetServiceLimit(serviveName));
+			}
+
+			return servicesLimitsConfigurationDictionary;
 		}
 
 		private List<House> GetRoomTypesConfiguration()
@@ -164,6 +214,7 @@ namespace Api.Services.HotelServices
 				return hotelConfiguration;
 
 			var servicesConfiguration = await GetServicesConfiguration();
+			var servicesLimitsConfiguration = await GetServicesLimitsConfiguration();
 			var roomtypesConfiguration = GetRoomTypesConfiguration();
 			var sundebServicesConfgiuration = await this.SunbedService.GetSunbedsConfiguration();
 			var hotelShopConfiguration = GetHotelShopConfiguration();
@@ -175,6 +226,7 @@ namespace Api.Services.HotelServices
 				{
 					RoomTypesConfiguration = roomtypesConfiguration,
 					ServicesConfiguration = servicesConfiguration,
+					ServicesLimitsConfiguration = servicesLimitsConfiguration,
 					SunbedsConfiguration = sundebServicesConfgiuration,
 					HotelShopConfiguration = hotelShopConfiguration,
 					HotelBarConfiguration = hotelBarConfiguration,
