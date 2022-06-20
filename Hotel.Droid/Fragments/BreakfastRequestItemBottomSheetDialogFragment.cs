@@ -14,170 +14,307 @@ using Microsoft.AppCenter.Crashes;
 using Framework.Helpers;
 using Framework.Models;
 using Hotel.Droid.Helpers;
+using Hotel.Droid.Interfaces;
+using Framework.Interfaces;
+using System.Collections.Generic;
+using Google.Android.Material.Snackbar;
+using Android.App;
+using Xamarin.Essentials;
+using Android.Content;
+using AndroidX.CoordinatorLayout.Widget;
 
 namespace Hotel.Droid.Fragments
 {
-	public class BreakfastRequestItemBottomSheetDialogFragment : BottomSheetDialogFragment
-	{
-		private ImageButton CloseButton { get; set; }
-		private AppCompatImageView ItemImageView { get; set; }
-		private AppCompatImageView RemoveImageView { get; set; }
-		private AppCompatImageView AddImageView { get; set; }
-		private TextView ItemCountTextView { get; set; }
-		private TextView ItemTitleTextView { get; set; }
-		private Button AddToBasketButton { get; set; }
+    public class BreakfastRequestItemBottomSheetDialogFragment : BottomSheetDialogFragment, IFirebaseRequestEventListener
+    {
+        private ImageButton CloseButton { get; set; }
+        private AppCompatImageView ItemImageView { get; set; }
+        private AppCompatImageView RemoveImageView { get; set; }
+        private AppCompatImageView AddImageView { get; set; }
+        private TextView ItemCountTextView { get; set; }
+        private TextView ItemTitleTextView { get; set; }
+        private Button AddToBasketButton { get; set; }
+        private ProgressBar AddToBasketProgressBar { get; set; }
+        private ServiceRequestLimitsChecker ServiceRequestLimitsChecker { get; set; }
+        private Snackbar MessageSnackBar { get; set; }
+        private View ParentView { get; set; }
+        private AlertDialog dialog;
 
-		private string ItemId { get; set; }
+        private string ItemId { get; set; }
 
-		public BreakfastRequestItemBottomSheetDialogFragment(string itemId)
-		{
-			this.ItemId = itemId;
-		}
+        public BreakfastRequestItemBottomSheetDialogFragment(string itemId)
+        {
+            this.ItemId = itemId;
+        }
 
-		public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
-		{
-			return inflater.Inflate(Resource.Layout.dialog_fragment_breakfast_request_item, container, false);
-		}
+        public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
+        {
+            return inflater.Inflate(Resource.Layout.dialog_fragment_breakfast_request_item, container, false);
+        }
 
-		private void Init()
-		{
-			this.CloseButton = this.View.FindViewById<ImageButton>(Resource.Id.dialog_fragment_breakfast_request_close_button);
-			this.ItemImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.dialog_fragment_breakfast_request_item_image_view);
-			this.RemoveImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.dialog_fragment_breakfast_request_item_details_image_view_remove);
-			this.AddImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.dialog_fragment_breakfast_request_item_details_image_view_add);
-			this.ItemCountTextView = this.View.FindViewById<TextView>(Resource.Id.dialog_fragment_breakfast_request_item_count);
-			this.AddToBasketButton = this.View.FindViewById<Button>(Resource.Id.dialog_fragment_breakfast_request_add_to_basket_button);
-			this.ItemTitleTextView = this.View.FindViewById<TextView>(Resource.Id.dialog_fragment_breakfast_request_item_title);
+        private void Init()
+        {
+            this.CloseButton = this.View.FindViewById<ImageButton>(Resource.Id.dialog_fragment_breakfast_request_close_button);
+            this.ItemImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.dialog_fragment_breakfast_request_item_image_view);
+            this.RemoveImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.dialog_fragment_breakfast_request_item_details_image_view_remove);
+            this.AddImageView = this.View.FindViewById<AppCompatImageView>(Resource.Id.dialog_fragment_breakfast_request_item_details_image_view_add);
+            this.ItemCountTextView = this.View.FindViewById<TextView>(Resource.Id.dialog_fragment_breakfast_request_item_count);
+            this.AddToBasketButton = this.View.FindViewById<Button>(Resource.Id.dialog_fragment_breakfast_request_add_to_basket_button);
+            this.ItemTitleTextView = this.View.FindViewById<TextView>(Resource.Id.dialog_fragment_breakfast_request_item_title);
+            this.AddToBasketProgressBar = this.View.FindViewById<ProgressBar>(Resource.Id.dialog_fragment_breakfast_request_add_to_basket_progress);
 
-			if (this.CloseButton == null || this.ItemImageView == null || this.RemoveImageView == null ||
-				this.AddImageView == null || this.ItemCountTextView == null || this.AddToBasketButton == null ||
-				this.ItemTitleTextView == null)
-				return;
+            this.ParentView = this.View.FindViewById<CoordinatorLayout>(Resource.Id.dialog_fragment_breakfast_request_coordinator_layout);
 
-			//Make dialog transparent
-			(this.View?.Parent as View)?.SetBackgroundColor(Android.Graphics.Color.Transparent);
+            if (this.CloseButton == null || this.ItemImageView == null || this.RemoveImageView == null ||
+                this.AddImageView == null || this.ItemCountTextView == null || this.AddToBasketButton == null ||
+                this.ItemTitleTextView == null || this.AddToBasketProgressBar ==null || this.ParentView == null)
+                return;
 
-			int itemCount = ServicesProvider.BreakfastRequestBasket.GetBasketItems().FirstOrDefault(i => i.Id == this.ItemId)?.Quantity ?? 0;
-			this.ItemCountTextView.Text = itemCount == 0 ? "1" : itemCount.ToString();
+            //Make dialog transparent
+            (this.View?.Parent as View)?.SetBackgroundColor(Android.Graphics.Color.Transparent);
 
-			BreakfastMenuItemFlatModel item = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == this.ItemId);
+            int itemCount = ServicesProvider.BreakfastRequestBasket.GetBasketItems().FirstOrDefault(i => i.Id == this.ItemId)?.Quantity ?? 0;
+            this.ItemCountTextView.Text = itemCount == 0 ? "1" : itemCount.ToString();
 
-			if (item == null)
-				this.Dismiss();
+            BreakfastMenuItemFlatModel item = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == this.ItemId);
 
-			this.ItemTitleTextView.Text = item.Title;
+            if (item == null)
+                this.Dismiss();
 
-			SetImage(item.Image);
+            this.ItemTitleTextView.Text = item.Title;
 
-			BindSubscriptions();
-		}
+            SetImage(item.Image);
 
-		private void SetImage(string imageName)
-		{
-			if (string.IsNullOrEmpty(imageName))
-				return;
+            this.AddToBasketProgressBar.Visibility = ViewStates.Gone;
 
-			Task.Run(async () =>
-			{
-				try
-				{
-					var imagePixelsWidth = DroidUtils.GetPixelsFromDP(this.ItemImageView.Context, 132);
-					var imagePixelsHeight = imagePixelsWidth;
+            BindSubscriptions();
+        }
 
-					await ImageService.Instance
-						.LoadUrl(Urls.GetBreakfastImageUrl(imageName, imagePixelsWidth, imagePixelsHeight))
-						.DownSample(imagePixelsWidth, imagePixelsHeight)
-						.Retry(Constants.ImageRetryAttempts)
-						.FadeAnimation(true)
-						.IntoAsync(this.ItemImageView);
-				}
-				catch (Exception ex)
-				{
-					Crashes.TrackError(ex);
-				}
-			});
-		}
+        private void SetImage(string imageName)
+        {
+            if (string.IsNullOrEmpty(imageName))
+                return;
 
-		private void BindSubscriptions()
-		{
-			//Close Button
-			this.CloseButton.Click += CloseButton_Click;
-			//Add Button			
-			this.AddImageView.Click += AddImageView_Click;
-			//Remove Button
-			this.RemoveImageView.Click += RemoveImageView_Click;
-			//Add to Bsasket Button
-			this.AddToBasketButton.Click += AddToBasketButton_Click;
-		}
+            Task.Run(async () =>
+            {
+                try
+                {
+                    var imagePixelsWidth = DroidUtils.GetPixelsFromDP(this.ItemImageView.Context, 132);
+                    var imagePixelsHeight = imagePixelsWidth;
 
-		private void AddToBasketButton_Click(object sender, EventArgs e)
-		{
-			int newItemQuantity = int.Parse(this.ItemCountTextView.Text);
+                    await ImageService.Instance
+                        .LoadUrl(Urls.GetBreakfastImageUrl(imageName, imagePixelsWidth, imagePixelsHeight))
+                        .DownSample(imagePixelsWidth, imagePixelsHeight)
+                        .Retry(Constants.ImageRetryAttempts)
+                        .FadeAnimation(true)
+                        .IntoAsync(this.ItemImageView);
+                }
+                catch (Exception ex)
+                {
+                    Crashes.TrackError(ex);
+                }
+            });
+        }
 
-			if (newItemQuantity == 0)
-			{
-				ServicesProvider.BreakfastRequestBasket.RemoveItemFromBasket(this.ItemId);
-			}
-			else
-			{
-				BreakfastMenuItemFlatModel item = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == this.ItemId)?.GetCopy();
-				item.Quantity = newItemQuantity;
-				ServicesProvider.BreakfastRequestBasket.SetItemToBasket(item);
-			}
+        private void BindSubscriptions()
+        {
+            this.ServiceRequestLimitsChecker = new ServiceRequestLimitsChecker();
 
-			this.Dismiss();
-		}
+            //Close Button
+            this.CloseButton.Click += CloseButton_Click;
+            //Add Button			
+            this.AddImageView.Click += AddImageView_Click;
+            //Remove Button
+            this.RemoveImageView.Click += RemoveImageView_Click;
+            //Add to Bsasket Button
+            this.AddToBasketButton.Click += AddToBasketButton_Click;
+        }
 
-		private void RemoveImageView_Click(object sender, EventArgs e)
-		{
-			int currentCount = int.Parse(this.ItemCountTextView.Text);
-			int newCount = currentCount - 1;
-			if (newCount < 0)
-			{ }
-			else if (newCount == 0)
-			{
-				this.ItemCountTextView.Text = newCount.ToString();
-				this.AddToBasketButton.Text = this.GetString(Resource.String.RemoveFromMyBreakfast);
-			}
-			else
-			{
-				this.ItemCountTextView.Text = (--currentCount).ToString();
-			}
-		}
+        private async void AddToBasketButton_Click(object sender, EventArgs e)
+        {
+            if (await IsVerifiedUser())
+            {
+                bool shouldLimitServiceRequests = await ServiceRequestLimitsChecker?.ShouldLimitServiceRequests(Enums.RoomServices.Breakfast.ToString());
+                if (!shouldLimitServiceRequests)
+                {
+                    AddToBasket();
+                    this.Dismiss();
+                }
+                else
+                {
+                    this.AddToBasketProgressBar.Visibility = ViewStates.Visible;
 
-		private void AddImageView_Click(object sender, EventArgs e)
-		{
-			int currentCount = int.Parse(this.ItemCountTextView.Text);
-			this.AddToBasketButton.Text = this.GetString(Resource.String.AddToMyBreakfast);
-			this.ItemCountTextView.Text = (++currentCount).ToString();
-		}
+                    this.ServiceRequestLimitsChecker.CountRequestedServices(this);
+                }
+            }
+        }
 
-		private void CloseButton_Click(object sender, EventArgs e)
-		{
-			this.Dismiss();
-		}
+        private void AddToBasket()
+        {
+            int newItemQuantity = int.Parse(this.ItemCountTextView.Text);
 
-		private void DisposeSubscriptions()
-		{
-			ImageService.Instance.CancelWorkForView(this.ItemImageView);
-			this.ItemImageView.SetImageDrawable(null);
+            if (newItemQuantity == 0)
+            {
+                ServicesProvider.BreakfastRequestBasket.RemoveItemFromBasket(this.ItemId);
+            }
+            else
+            {
+                BreakfastMenuItemFlatModel item = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == this.ItemId)?.GetCopy();
+                item.Quantity = newItemQuantity;
+                ServicesProvider.BreakfastRequestBasket.SetItemToBasket(item);
+            }
+        }
 
-			this.CloseButton.Click -= CloseButton_Click;
-			this.AddImageView.Click -= AddImageView_Click;
-			this.RemoveImageView.Click -= RemoveImageView_Click;
-			this.AddToBasketButton.Click -= AddToBasketButton_Click;
-		}
+        private void RemoveImageView_Click(object sender, EventArgs e)
+        {
+            int currentCount = int.Parse(this.ItemCountTextView.Text);
+            int newCount = currentCount - 1;
+            if (newCount < 0)
+            { }
+            else if (newCount == 0)
+            {
+                this.ItemCountTextView.Text = newCount.ToString();
+                this.AddToBasketButton.Text = this.GetString(Resource.String.RemoveFromMyBreakfast);
+            }
+            else
+            {
+                this.ItemCountTextView.Text = (--currentCount).ToString();
+            }
+        }
 
-		public override void OnResume()
-		{
-			Init();
-			base.OnResume();
-		}
+        private void AddImageView_Click(object sender, EventArgs e)
+        {
+            int currentCount = int.Parse(this.ItemCountTextView.Text);
+            this.AddToBasketButton.Text = this.GetString(Resource.String.AddToMyBreakfast);
+            this.ItemCountTextView.Text = (++currentCount).ToString();
+        }
 
-		public override void OnStop()
-		{
-			DisposeSubscriptions();
-			base.OnStop();
-		}
-	}
+        private void CloseButton_Click(object sender, EventArgs e)
+        {
+            this.Dismiss();
+        }
+
+        private void DisposeSubscriptions()
+        {
+            this.ServiceRequestLimitsChecker?.Dispose();
+            this.ServiceRequestLimitsChecker = null;
+
+            ImageService.Instance.CancelWorkForView(this.ItemImageView);
+            this.ItemImageView.SetImageDrawable(null);
+
+            this.CloseButton.Click -= CloseButton_Click;
+            this.AddImageView.Click -= AddImageView_Click;
+            this.RemoveImageView.Click -= RemoveImageView_Click;
+            this.AddToBasketButton.Click -= AddToBasketButton_Click;
+        }
+
+        public void HandleRequestedServices(Type type, List<IRequestModel> serviceModels)
+        {
+            if (!this.IsAdded)
+                return;
+                        
+            this.AddToBasketProgressBar.Visibility = ViewStates.Gone;
+
+            if (!this.ServiceRequestLimitsChecker.IsServiceRequestLimitReached(serviceModels))
+            {
+                AddToBasket();
+                this.Dismiss();
+            }
+            else
+            {
+                this.MessageSnackBar?.Dismiss();
+
+                string message = $"{this.GetString(Resource.String.ServiceRequestLimitReached)}";
+                this.MessageSnackBar = UIHelper.GetSnackBar(this.ParentView, message, Snackbar.LengthLong);
+                this.MessageSnackBar.Show();
+            }
+        }
+
+        private async Task<bool> IsVerifiedUser()
+        {
+            if (!(await ServicesProvider.Account.ValidReservation()))
+            {
+                if (this.dialog != null && this.dialog.IsShowing) { }
+                else
+                {
+                    this.dialog?.Dismiss();
+                    this.dialog = UIHelper.GetAlert(this.Activity, Constants.HotelName, GetString(Resource.String.NotLoggedInText));
+                    this.dialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
+                    this.dialog.SetCancelable(false);
+                    if (this.IsAdded)
+                        this.dialog.Show();
+                }
+                return false;
+            }
+            else if (await ServicesProvider.Account.IsCurrentDateOutsideReservationDates())
+            {
+                if (this.dialog != null && this.dialog.IsShowing) { }
+                else
+                {
+                    this.dialog?.Dismiss();
+                    this.dialog = UIHelper.GetAlert(this.Activity, Constants.HotelName, GetString(Resource.String.ExpiredReservation));
+                    this.dialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
+                    this.dialog.SetCancelable(false);
+                    if (this.IsAdded)
+                        this.dialog.Show();
+                }
+                return false;
+            }
+            else
+            {
+                bool result = false;
+                if (ServicesProvider.FirebaseClient.User == null)
+                {
+                    await Task.Run(action: async () =>
+                    {
+                        await ServicesProvider.FirebaseClient.Authorize();
+
+                        MainThread.BeginInvokeOnMainThread(() =>
+                        {
+                            if (!this.IsAdded)
+                                return;
+
+                            if (ServicesProvider.FirebaseClient.User == null)
+                            {
+                                if (this.dialog != null && this.dialog.IsShowing) { }
+                                else
+                                {
+                                    this.dialog?.Dismiss();
+                                    this.dialog = UIHelper.GetAlert(this.Activity, "Breakfast Request", GetString(Resource.String.general_error));
+                                    this.dialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
+                                    this.dialog.SetCancelable(false);
+                                    if (this.IsAdded)
+                                        this.dialog.Show();
+                                }
+
+                                result = false;
+                            }
+                            else
+                            {
+                                result = true;
+                            }
+                        });
+                    });
+                }
+                else
+                {
+                    result = true;
+                }
+
+                return result;
+            }
+        }
+
+        public override void OnResume()
+        {
+            Init();
+            base.OnResume();
+        }
+
+        public override void OnStop()
+        {
+            DisposeSubscriptions();
+            base.OnStop();
+        }
+    }
 }

@@ -26,10 +26,13 @@ using Hotel.Droid.Listeners;
 using Observable = System.Reactive.Linq.Observable;
 using Newtonsoft.Json;
 using Android.Graphics;
+using Hotel.Droid.Interfaces;
+using Framework.Interfaces;
+using System.Collections.Generic;
 
 namespace Hotel.Droid.Activities
 {
-    public class BasicServicesActivity : AbstractActivity
+    public class BasicServicesActivity : AbstractActivity, IFirebaseRequestEventListener
     {
         public virtual string ServiceTitle { get; set; }
         public virtual string ServiceRequestCollectionName { get; set; }
@@ -46,9 +49,10 @@ namespace Hotel.Droid.Activities
         private BasicServiceRequest BasicServiceRequestModel { get; set; }
         private IObservable<BasicServiceRequest> BasicServiceRequestObservable { get; set; }
         private IDisposable BasicServiceRequestSubscription { get; set; }
-        private CustomAlertDialog BasicServiceRequestDialog { get; set; }         
+        private CustomAlertDialog BasicServiceRequestDialog { get; set; }
         private DatabaseReference FirebaseBasicServiceRequestStatusDatabaseReference { get; set; }
         private IValueEventListener FirebaseBasicServiceRequestStatusChangeEventListener { get; set; }
+        private ServiceRequestLimitsChecker ServiceRequestLimitsChecker { get; set; }
 
         private int basicServiceRequestNoPartnerResponseElapsedTime = default(int);
 
@@ -110,7 +114,10 @@ namespace Hotel.Droid.Activities
                     {
                         _ = Task.Run(async () =>
                         {
-                            await RequestService(actionData);
+                            if (!await this.ServiceRequestLimitsChecker.ShouldLimitServiceRequests(this.ServiceType))
+                                await RequestService(actionData);
+                            else
+                                this.ServiceRequestLimitsChecker.CountRequestedServices(this);
                         });
                     }
                 }
@@ -118,9 +125,40 @@ namespace Hotel.Droid.Activities
                 {
                     _ = Task.Run(async () =>
                     {
-                        await RequestService(actionData);
+                        if (!await this.ServiceRequestLimitsChecker.ShouldLimitServiceRequests(this.ServiceType))
+                            await RequestService(actionData);
+                        else
+                            this.ServiceRequestLimitsChecker.CountRequestedServices(this);
                     });
                 }
+            }
+        }
+
+        public void HandleRequestedServices(Type type, List<IRequestModel> serviceModels)
+        {
+            if (!UIHelper.IsActivityVisible(this))
+                return;
+
+            if(!this.ServiceRequestLimitsChecker.IsServiceRequestLimitReached(serviceModels))
+            {
+                string actionData = this.GetActionData();
+                _ = Task.Run(async () =>
+                {
+                    await RequestService(actionData);
+                });
+            }
+            else
+            {
+                
+                this.MessageSnackBar?.Dismiss();
+
+                string message = $"{this.GetString(Resource.String.ServiceRequestLimitReached)}";
+                this.MessageSnackBar = UIHelper.GetSnackBar(this.ParentView, message, Snackbar.LengthLong);
+                this.MessageSnackBar.Show();
+
+                this.ServiceSubmitClickRegulator.Reset(nameof(ServiceSubmitButton_Click));
+
+                ServiceRequestButtonStopLoading();                 
             }
         }
 
@@ -135,7 +173,8 @@ namespace Hotel.Droid.Activities
             await Task.Run(async () =>
             {
                 Tuple<bool, string> result = await FirebaseBasicServiceRequestPost(this.BasicServiceRequestModel, this.ServiceRequestCollectionName, this.ServiceType);
-                await MainThread.InvokeOnMainThreadAsync(() => {
+                await MainThread.InvokeOnMainThreadAsync(() =>
+                {
                     HandleServiceRequestResponse(result.Item1, result.Item2);
                 });
             });
@@ -420,6 +459,7 @@ namespace Hotel.Droid.Activities
         private void BindSubscriptions()
         {
             this.ServiceSubmitClickRegulator = new ClickRegulator();
+            this.ServiceRequestLimitsChecker = new ServiceRequestLimitsChecker();
             this.ServiceSubmitButton.Click += ServiceSubmitButton_Click;
         }
 
@@ -436,16 +476,19 @@ namespace Hotel.Droid.Activities
             this.ServiceSubmitClickRegulator?.Dispose();
             this.ServiceSubmitClickRegulator = null;
 
-            this.ServiceSubmitButton.Click -= ServiceSubmitButton_Click;         
+            this.ServiceSubmitButton.Click -= ServiceSubmitButton_Click;
 
             this.BasicServiceRequestDialog?.Dismiss();
+
+            this.ServiceRequestLimitsChecker?.Dispose();
+            this.ServiceRequestLimitsChecker = null;
 
             DisposeServiceRequestSubscriptions();
             DisposeFirebaseSubscriptions();
         }
 
         private void DisposeServiceRequestSubscriptions()
-        {            
+        {
             this.ServiceRequestSubject?.Dispose();
             this.ServiceRequestSubject = null;
 
@@ -520,7 +563,7 @@ namespace Hotel.Droid.Activities
                                 if (!UIHelper.IsActivityVisible(this))
                                     return;
 
-                                this.ServiceProgressBar.Visibility = ViewStates.Gone;
+                                ServiceRequestButtonStopLoading();
 
                                 //Show Snack Bar
                                 string message = $"{Constants.HotelName} {this.GetString(Resource.String.WillBeNotifiedForYourKeepRequest)}";
@@ -540,7 +583,7 @@ namespace Hotel.Droid.Activities
 
                                 this.ServiceSubmitClickRegulator.Reset(nameof(ServiceSubmitButton_Click));
 
-                                this.ServiceProgressBar.Visibility = ViewStates.Gone;
+                                ServiceRequestButtonStopLoading();
                             });
                         }
                     });
@@ -701,11 +744,11 @@ namespace Hotel.Droid.Activities
 
                 databaseReference.SetValue(haspMapModel);
 
-                newServiceRequestKey = databaseReference.Key;                
+                newServiceRequestKey = databaseReference.Key;
             }
             catch (Exception ex)
             {
-                Crashes.TrackError(ex);               
+                Crashes.TrackError(ex);
             }
             finally
             {

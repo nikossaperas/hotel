@@ -321,6 +321,7 @@
     <Compile Include="ViewHolders\WineRequestsMonitorMenuCategoryItemViewHolder.cs" />
     <Compile Include="ViewHolders\WineRequestsMonitorMenuItemViewHolder.cs" />
     <Compile Include="Workers\SubmitECheckInDocumentsIntentServiceWorker.cs" />
+    <Compile Include="Helpers\ServiceRequestLimitsChecker.cs" />
   </ItemGroup>
   <ItemGroup>
     <AndroidAsset Include="Assets\map_loading.json" />
