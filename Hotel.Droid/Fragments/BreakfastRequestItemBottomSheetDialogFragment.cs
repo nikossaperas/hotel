@@ -39,6 +39,7 @@ namespace Hotel.Droid.Fragments
         private Snackbar MessageSnackBar { get; set; }
         private View ParentView { get; set; }
         private AlertDialog dialog;
+        //TODO: Add click regulator AddToBasketButtonClickRequlator
 
         private string ItemId { get; set; }
 

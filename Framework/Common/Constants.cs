@@ -25,7 +25,8 @@ namespace Framework.Common
 		public static string AzureNotificationHubPath = "RTHotelNotificationHub";
 		public static int ImageRetryAttempts = 3;
 		public static int GetLocationTimeoutMinutes = 3;
-		public static int AlertShowDurationSeconds = 4;
+		public static int AlertShowDurationSecondsShort = 4;
+		public static int AlertShowDurationSecondsLong = 8;
 		public static TimeSpan StaticContentExpirationTime = new TimeSpan(10, 0, 0);
 		public static int MaxSunbedReservationsPerDay = 3; //TODO:On iOS project use this from the configuration returned from the server
 	}

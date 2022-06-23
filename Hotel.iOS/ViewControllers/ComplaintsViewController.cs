@@ -172,7 +172,7 @@ namespace Hotel.iOS
                             {
                                 TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
                                 {
-                                    Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds),
+                                    Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
                                     BottomMargin = UIHelpers.GetSnackBarBottomMargin()
                                 };
                                 messageSnackBar.Show();

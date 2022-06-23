@@ -16,6 +16,9 @@ namespace Hotel.iOS
 		UIKit.UIButton AddButton { get; set; }
 
 		[Outlet]
+		UIKit.UIActivityIndicatorView AddToBreakfastActivityIndicator { get; set; }
+
+		[Outlet]
 		UIKit.UIButton AddToBreakfastButton { get; set; }
 
 		[Outlet]
@@ -65,6 +68,11 @@ namespace Hotel.iOS
 				BasketButton = null;
 			}
 
+			if (BottomSheetBackgroundView != null) {
+				BottomSheetBackgroundView.Dispose ();
+				BottomSheetBackgroundView = null;
+			}
+
 			if (BottomSheetDialogView != null) {
 				BottomSheetDialogView.Dispose ();
 				BottomSheetDialogView = null;
@@ -105,9 +113,9 @@ namespace Hotel.iOS
 				RemoveButton = null;
 			}
 
-			if (BottomSheetBackgroundView != null) {
-				BottomSheetBackgroundView.Dispose ();
-				BottomSheetBackgroundView = null;
+			if (AddToBreakfastActivityIndicator != null) {
+				AddToBreakfastActivityIndicator.Dispose ();
+				AddToBreakfastActivityIndicator = null;
 			}
 		}
 	}

@@ -22,10 +22,11 @@ using static Hotel.iOS.Helpers.NativeDisposer;
 using Hotel.iOS.Services;
 using Newtonsoft.Json;
 using System.Net;
+using Framework.Interfaces;
 
 namespace Hotel.iOS.ViewControllers
 {
-    public abstract class BasicServiceViewController : AbstractViewController, ISpecialDisposable
+    public abstract class BasicServiceViewController : AbstractViewController, ISpecialDisposable, IFirebaseRequestEventListener
     {
         public virtual string ServiceTitle { get; set; }
         public virtual string ServiceRequestCollectionName { get; set; }
@@ -40,7 +41,8 @@ namespace Hotel.iOS.ViewControllers
         public virtual string GetActionData() { return null; }
         public virtual void InitializeServiceControlls() { }
         public virtual void ResetServiceViewController() { }
-        private ClickRegulator SubmitButtonRequlator { get; set; }
+        private ClickRegulator SubmitButtonClickRequlator { get; set; }
+        private ServiceRequestLimitsChecker ServiceRequestLimitsChecker { get; set; }
 
         private DatabaseReference FirebaseStatusDatabaseReference { get; set; }
 
@@ -98,7 +100,8 @@ namespace Hotel.iOS.ViewControllers
 
         public override void BindSubscriptions()
         {
-            this.SubmitButtonRequlator = new ClickRegulator();
+            this.SubmitButtonClickRequlator = new ClickRegulator();
+            this.ServiceRequestLimitsChecker = new ServiceRequestLimitsChecker();
             this.ServiceSubmitUIButton.TouchUpInside += ServiceSubmitUIButton_TouchUpInside;
             base.BindSubscriptions();
         }
@@ -124,20 +127,20 @@ namespace Hotel.iOS.ViewControllers
             if (string.IsNullOrEmpty(actionData))
                 return;
 
-            if (this.SubmitButtonRequlator.GetAndSet(nameof(ServiceSubmitUIButton_TouchUpInside)))
+            if (this.SubmitButtonClickRequlator.GetAndSet(nameof(ServiceSubmitUIButton_TouchUpInside)))
                 return;
 
             ServiceRequestButtonStartLoading();
 
             if (!await ServicesProvider.Account.ValidReservation())
             {
-                this.SubmitButtonRequlator?.Reset(nameof(ServiceSubmitUIButton_TouchUpInside));
+                this.SubmitButtonClickRequlator?.Reset(nameof(ServiceSubmitUIButton_TouchUpInside));
                 ServiceRequestButtonStopLoading();
                 ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseVerifyYourReservationFirst);
             }
             else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
             {
-                this.SubmitButtonRequlator?.Reset(nameof(ServiceSubmitUIButton_TouchUpInside));
+                this.SubmitButtonClickRequlator?.Reset(nameof(ServiceSubmitUIButton_TouchUpInside));
                 ServiceRequestButtonStopLoading();
                 ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.ExpiredReservation);
             }
@@ -152,7 +155,7 @@ namespace Hotel.iOS.ViewControllers
 
                     if (ServicesProvider.FirebaseClient.User == null)
                     {
-                        this.SubmitButtonRequlator?.Reset(nameof(ServiceSubmitUIButton_TouchUpInside));
+                        this.SubmitButtonClickRequlator?.Reset(nameof(ServiceSubmitUIButton_TouchUpInside));
                         ServiceRequestButtonStopLoading();
                         ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
                     }
@@ -160,7 +163,10 @@ namespace Hotel.iOS.ViewControllers
                     {
                         _ = Task.Run(async () =>
                         {
-                            await RequestService(actionData);
+                            if (!await this.ServiceRequestLimitsChecker.ShouldLimitServiceRequests(this.ServiceType))
+                                await RequestService(actionData);
+                            else
+                                this.ServiceRequestLimitsChecker.CountRequestedServices(this);
                         });
                     }
                 }
@@ -168,7 +174,10 @@ namespace Hotel.iOS.ViewControllers
                 {
                     _ = Task.Run(async () =>
                     {
-                        await RequestService(actionData);
+                        if (!await this.ServiceRequestLimitsChecker.ShouldLimitServiceRequests(this.ServiceType))
+                            await RequestService(actionData);
+                        else
+                            this.ServiceRequestLimitsChecker.CountRequestedServices(this);
                     });
                 }
             }
@@ -230,7 +239,7 @@ namespace Hotel.iOS.ViewControllers
                         if (!UIHelpers.IsViewControllerVisible(this))
                             return;
 
-                        this.SubmitButtonRequlator?.Reset(nameof(ServiceSubmitUIButton_TouchUpInside));
+                        this.SubmitButtonClickRequlator?.Reset(nameof(ServiceSubmitUIButton_TouchUpInside));
                         ServiceRequestButtonStopLoading();
                         ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
                     });
@@ -283,7 +292,7 @@ namespace Hotel.iOS.ViewControllers
                     if (!UIHelpers.IsViewControllerVisible(this))
                         return;
 
-                    this.SubmitButtonRequlator?.Reset(nameof(ServiceSubmitUIButton_TouchUpInside));
+                    this.SubmitButtonClickRequlator?.Reset(nameof(ServiceSubmitUIButton_TouchUpInside));
                     ServiceRequestButtonStopLoading();
                     ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
                 });
@@ -519,10 +528,16 @@ namespace Hotel.iOS.ViewControllers
         public override void DisposeSubscriptions()
         {
             this.ServiceSubmitUIButton.TouchUpInside -= ServiceSubmitUIButton_TouchUpInside;
-            this.SubmitButtonRequlator?.Dispose();
-            this.SubmitButtonRequlator = null;
+
+            this.SubmitButtonClickRequlator?.Dispose();
+            this.SubmitButtonClickRequlator = null;
+
+            this.ServiceRequestLimitsChecker?.Dispose();
+            this.ServiceRequestLimitsChecker = null;
+
             DisposeServiceRequestSubscriptions();
             DisposeFirebaseSubscriptions();
+
             this.ServiceRequestDialog?.DismissViewController(false, null);
             ServiceRequestButtonStopLoading();
             base.DisposeSubscriptions();
@@ -786,7 +801,7 @@ namespace Hotel.iOS.ViewControllers
                         }
                         else
                         {
-                            this.SubmitButtonRequlator.Reset(nameof(ServiceSubmitUIButton_TouchUpInside));
+                            this.SubmitButtonClickRequlator.Reset(nameof(ServiceSubmitUIButton_TouchUpInside));
 
                             MainThread.BeginInvokeOnMainThread(() =>
                             {
@@ -803,9 +818,9 @@ namespace Hotel.iOS.ViewControllers
                 case Enums.BasicServiceRequestsStatus.Declined:
                     {
                         //The stuff denied the request
-                        this.SubmitButtonRequlator.Reset(nameof(ServiceSubmitUIButton_TouchUpInside));
+                        this.SubmitButtonClickRequlator.Reset(nameof(ServiceSubmitUIButton_TouchUpInside));
 
-                        Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                        MainThread.BeginInvokeOnMainThread(() =>
                         {
                             ServiceRequestButtonStopLoading();
                         });
@@ -815,6 +830,34 @@ namespace Hotel.iOS.ViewControllers
 
             this.ServiceRequestDialog?.DismissViewController(false, null);
             this.ServiceRequestDialog = null;
+        }
+
+        public void HandleRequestedServices(Type type, List<IRequestModel> serviceModels)
+        {
+            if (!UIHelpers.IsViewControllerVisible(this))
+                return;
+
+            if (!this.ServiceRequestLimitsChecker.IsServiceRequestLimitReached(serviceModels))
+            {
+                string actionData = this.GetActionData();
+                _ = Task.Run(async () =>
+                {
+                    await RequestService(actionData);
+                });
+            }
+            else
+            {
+                TTGSnackbar messageSnackbar = new TTGSnackbar(iOSConstants.ServiceRequestLimitReached)
+                {
+                    Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
+                    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                };           
+                messageSnackbar.Show();
+
+                this.SubmitButtonClickRequlator.Reset(nameof(ServiceSubmitUIButton_TouchUpInside));
+
+                ServiceRequestButtonStopLoading();
+            }
         }
 
         private class ServiceAlertDialogClickListener : IOnClickListener
@@ -892,6 +935,6 @@ namespace Hotel.iOS.ViewControllers
                 this.ServiceSubmitUIButton?.Dispose();
                 this.ServiceSubmitUIButton = null;
             }
-        }
+        }       
     }
 }

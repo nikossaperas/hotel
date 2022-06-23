@@ -126,7 +126,7 @@ namespace Hotel.iOS
                 {
                     TTGSnackbar messageSnackBar = new TTGSnackbar("Biometrics Authentication Failed")
                     {
-                        Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds),
+                        Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
                         BottomMargin = UIHelpers.GetSnackBarBottomMargin()
                     };
                     messageSnackBar.Show();
@@ -154,7 +154,7 @@ namespace Hotel.iOS
                 {
                     TTGSnackbar messageSnackBar = new TTGSnackbar("Biometrics Authentication Failed")
                     {
-                        Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds),
+                        Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
                         BottomMargin = UIHelpers.GetSnackBarBottomMargin()
                     };
                     messageSnackBar.Show();
