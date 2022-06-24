@@ -369,7 +369,7 @@ namespace Api.Services.Quartz
 
 			ITrigger jobTrigger = TriggerBuilder.Create()
 				.WithIdentity(ScheduleConstants.AutoDeclineServiceRequestsTriggerId, ScheduleConstants.AutoDeclineServiceRequestsGroupName)
-				.WithCronSchedule($"50 59 {hours} * * ?")    //https://bradymholt.github.io/cron-expression-descriptor/			 
+				.WithCronSchedule($"50 59 {hours} * * ?") //https://bradymholt.github.io/cron-expression-descriptor/			 
 				.Build();
 
 			await Scheduler.ScheduleJob(AutoDeclineServiceRequestsJob, jobTrigger);
