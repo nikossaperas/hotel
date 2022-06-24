@@ -103,6 +103,8 @@ namespace Api.Services.HotelServices
 
         public async Task AutoDeclineBasicServiceRequests()
         {
+            DateTime currentDate = Utils.GetCurrentLocalDateTime().Date;
+
             List<string> basicServices = new List<string> {
                 Enums.HotelServices.EarlyCheckIn.ToString(),
                 Enums.HotelServices.LateCheckOut.ToString(),
@@ -133,7 +135,7 @@ namespace Api.Services.HotelServices
                 foreach (IRequestModel request in requests)
                 {
                     DateTime requestDate = Utils.GetDateFromUnixTimeMilliseconds(request.RequestTime);
-                    if (requestDate.Date == Utils.GetCurrentLocalDateTime().Date)
+                    if (requestDate.Date == currentDate)
                     {
                         await UpdateBasicServiceRequestStatus(hotelServiceType, request.Key, (int)Enums.BasicServiceRequestsStatus.Declined, "NaN", null, false);
                     }
@@ -143,8 +145,9 @@ namespace Api.Services.HotelServices
 
         public async Task AutoDeclineServiceRequests()
         {
-            List<string> services = new List<string> {
-                
+            DateTime currentDate = Utils.GetCurrentLocalDateTime().Date;
+
+            List<string> services = new List<string> {                
                 Enums.RoomServices.Meal.ToString(),
                 Enums.RoomServices.Wine.ToString(),
                 Enums.RoomServices.Breakfast.ToString()
@@ -155,7 +158,7 @@ namespace Api.Services.HotelServices
             foreach (IRequestModel request in receivedTransferRequests)
             {
                 DateTime requestDate = Utils.GetDateFromUnixTimeMilliseconds(request.RequestTime);
-                if (requestDate.Date == Utils.GetCurrentLocalDateTime().Date)
+                if (requestDate.Date == currentDate)
                 {
                     await UpdateServiceRequestStatus(nameof(TransferRequest), request.Key, (int)Enums.TransferRequestStatus.Declined, "NaN", null, false);
                 }
@@ -166,7 +169,7 @@ namespace Api.Services.HotelServices
             foreach (IRequestModel request in receivedMealRequests)
             {
                 DateTime requestDate = Utils.GetDateFromUnixTimeMilliseconds(request.RequestTime);
-                if (requestDate.Date == Utils.GetCurrentLocalDateTime().Date)
+                if (requestDate.Date == currentDate)
                 {
                     await UpdateServiceRequestStatus(nameof(MealRequest), request.Key, (int)Enums.MealRequestStatus.Declined, "NaN", null, false);
                 }
@@ -177,7 +180,7 @@ namespace Api.Services.HotelServices
             foreach (IRequestModel request in receivedWineRequests)
             {
                 DateTime requestDate = Utils.GetDateFromUnixTimeMilliseconds(request.RequestTime);
-                if (requestDate.Date == Utils.GetCurrentLocalDateTime().Date)
+                if (requestDate.Date == currentDate)
                 {
                     await UpdateServiceRequestStatus(nameof(WineRequest), request.Key, (int)Enums.WineRequestStatus.Declined, "NaN", null, false);
                 }
@@ -188,7 +191,7 @@ namespace Api.Services.HotelServices
             foreach (IRequestModel request in receivedBreakfastRequests)
             {
                 DateTime requestDate = Utils.GetDateFromUnixTimeMilliseconds(request.RequestTime);
-                if (requestDate.Date == Utils.GetCurrentLocalDateTime().Date)
+                if (requestDate.Date == currentDate)
                 {
                     await UpdateServiceRequestStatus(nameof(BreakfastRequest), request.Key, (int)Enums.BasicServiceRequestsStatus.Declined, "NaN", null, false);
                 }
