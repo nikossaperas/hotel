@@ -163,7 +163,7 @@ namespace Hotel.iOS
                 //Show Snackbar!
                 TTGSnackbar messageSnackBar = new TTGSnackbar(!string.IsNullOrEmpty(message) ? message : iOSConstants.GeneralErrorMessage)
                 {
-                    Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds),
+                    Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
                     BottomMargin = UIHelpers.GetSnackBarBottomMargin()
                 };
                 messageSnackBar.Show();
@@ -218,7 +218,7 @@ namespace Hotel.iOS
 
                             TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.BreakfastItemsUnavailable)
                             {
-                                Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds),
+                                Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
                                 BottomMargin = UIHelpers.GetSnackBarBottomMargin()
                             };
                             messageSnackBar.Show();
@@ -311,7 +311,7 @@ namespace Hotel.iOS
 
                 TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
                 {
-                    Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds),
+                    Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
                     BottomMargin = UIHelpers.GetSnackBarBottomMargin()
                 };
                 messageSnackBar.Show();
@@ -366,7 +366,7 @@ namespace Hotel.iOS
 
                         TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.BreakfastSubmitReviewBasket)
                         {
-                            Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds),
+                            Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
                             BottomMargin = UIHelpers.GetSnackBarBottomMargin()
                         };
                         messageSnackBar.Show();
@@ -435,7 +435,7 @@ namespace Hotel.iOS
                         {
                             var replacementmessage = !string.IsNullOrEmpty(minutesString) ? $"{minutesString} minute(s)" : $"{this.BreakfastRequestNoPartnerResponseEllapsedTime} seconds";
 
-                            var message = "{0} passed and the hotel staff is not responding. \n We can keep your keep your request and notify you upon response or discard it.";
+                            var message = "{0} passed and the hotel staff is not responding. \n We can keep your request and notify you upon response or discard it.";
 
                             if (this.BreakfastRequestDialog != null && UIHelpers.IsViewControllerVisible(this.BreakfastRequestDialog))
                             {
@@ -453,7 +453,7 @@ namespace Hotel.iOS
                         //After 3 minutes do not let the user wait any more - promt cancel dialog
                         else
                         {
-                            var message = "Seems that the hotel staff is not available at the moment. \n We can keep your keep your request and notify you upon response or discard it.";
+                            var message = "Seems that the hotel staff is not available at the moment. \n We can keep your request and notify you upon response or discard it.";
 
                             if (this.BreakfastRequestDialog != null && UIHelpers.IsViewControllerVisible(this.BreakfastRequestDialog))
                             {

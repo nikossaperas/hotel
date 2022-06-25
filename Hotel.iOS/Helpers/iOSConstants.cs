@@ -201,5 +201,6 @@
 
         public static string DidYouKnowNotificationText = "Did you know that Mykonos was a pirates island?! \n This is the reason why Chora has this building structure with all these allays. It was a defensive mechanism for rivalries!";
         public static string ECheckInDocuments = "Thank you!\nHotel stuff can now review your submited E-CheckIn documents.";
+        public static string ServiceRequestLimitReached = "You have reached the daily limit for this service request.";
     }
 }

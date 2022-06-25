@@ -66,7 +66,7 @@ namespace Hotel.iOS.Helpers
             };
 
             this.TimerObservable = this.TimerSubject.AsObservable()           
-            .Timeout(TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds))
+            .Timeout(TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort))
             .Catch(myExceptionHandler);
 
            this.TimerSubscription = this.TimerObservable

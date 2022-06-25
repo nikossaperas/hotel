@@ -142,7 +142,7 @@ namespace Hotel.iOS
                     //Show Snackbar!
                     TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
                     {
-                        Duration = TimeSpan.FromSeconds(Framework.Common.Constants.AlertShowDurationSeconds),
+                        Duration = TimeSpan.FromSeconds(Framework.Common.Constants.AlertShowDurationSecondsShort),
                         BottomMargin = UIHelpers.GetSnackBarBottomMargin()
                     };
                     messageSnackBar.Show();
@@ -344,7 +344,7 @@ namespace Hotel.iOS
                 //Show Snackbar!
                 TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
                 {
-                    Duration = TimeSpan.FromSeconds(Framework.Common.Constants.AlertShowDurationSeconds),
+                    Duration = TimeSpan.FromSeconds(Framework.Common.Constants.AlertShowDurationSecondsShort),
                     BottomMargin = UIHelpers.GetSnackBarBottomMargin()
                 };
                 messageSnackBar.Show();
@@ -457,7 +457,7 @@ namespace Hotel.iOS
             //Show Snackbar!
             TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.CategoryItemNotAvailiable)
             {
-                Duration = TimeSpan.FromSeconds(Framework.Common.Constants.AlertShowDurationSeconds),
+                Duration = TimeSpan.FromSeconds(Framework.Common.Constants.AlertShowDurationSecondsShort),
                 BottomMargin = UIHelpers.GetSnackBarBottomMargin()
             };
             messageSnackBar.Show();

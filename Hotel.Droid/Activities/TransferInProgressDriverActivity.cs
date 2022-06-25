@@ -33,6 +33,10 @@ using System.Threading.Tasks;
 using Android;
 using Android.Runtime;
 using System.Linq;
+using System.Collections.Generic;
+using System.Net.Http;
+using Xamarin.Essentials;
+using Location = Android.Locations.Location;
 
 namespace Hotel.Droid.Activities
 {
@@ -198,15 +202,23 @@ namespace Hotel.Droid.Activities
 			}
 			else if (action == Enums.TransferRequestStatus.DriverCanceled)
 			{
-				(new UpdateTransferRequestStatusTask(this, this.currentRequestKey, Enums.TransferRequestStatus.DriverCanceled, Enums.TransferInProgressMode.Driver))
-					.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+				Task.Run(async () => {
+					Tuple<Enums.TransferRequestStatus, bool> result = await UpdateTransferRequestStatus(this.currentRequestKey, Enums.TransferRequestStatus.DriverCanceled, Enums.TransferInProgressMode.Driver);
+					await MainThread.InvokeOnMainThreadAsync(() => {
+						HandleStatusUpdate(result.Item1, result.Item2);
+					});
+				});
 			}
 		}
 
 		private void HandleSnackBarClick()
 		{
-			(new UpdateTransferRequestStatusTask(this, this.currentRequestKey, Enums.TransferRequestStatus.Completed, Enums.TransferInProgressMode.Driver))
-				.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+			Task.Run(async () => {
+				Tuple<Enums.TransferRequestStatus, bool> result = await UpdateTransferRequestStatus(this.currentRequestKey, Enums.TransferRequestStatus.Completed, Enums.TransferInProgressMode.Driver);
+				await MainThread.InvokeOnMainThreadAsync(() => {
+					HandleStatusUpdate(result.Item1, result.Item2);
+				});
+			});
 		}
 
 		private void InitTransferInProgressFlow()
@@ -258,8 +270,9 @@ namespace Hotel.Droid.Activities
 					{
 						string driverLatestLocationString = $"{this.driverLatestLocation.LatestLocation.Latitude}-{this.driverLatestLocation.LatestLocation.Longitude}";
 
-						FirebaseTransferRequestInProgressUpdateLocationPostTask updateClientLocationTask = new FirebaseTransferRequestInProgressUpdateLocationPostTask(this.currentInProgressKey, driverLatestLocationString, Enums.TransferInProgressMode.Driver);
-						updateClientLocationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+						Task.Run(() => {
+							FirebaseTransferRequestInProgressUpdateLocationPost(this.currentInProgressKey, driverLatestLocationString, Enums.TransferInProgressMode.Driver);
+						});						
 					}
 					return this.heartBeatObservable;
 				}
@@ -500,8 +513,9 @@ namespace Hotel.Droid.Activities
 
 			AddMarkerOnMap(Enums.TransferInProgressMode.Driver, new LatLng(location.Latitude, location.Longitude));
 
-			FirebaseTransferRequestInProgressUpdateLocationPostTask updateClientLocationTask = new FirebaseTransferRequestInProgressUpdateLocationPostTask(this.currentInProgressKey, driverLatestLocationString, Enums.TransferInProgressMode.Driver);
-			updateClientLocationTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+			Task.Run(() => {
+				FirebaseTransferRequestInProgressUpdateLocationPost(this.currentInProgressKey, driverLatestLocationString, Enums.TransferInProgressMode.Driver);
+			});
 		}
 
 		private void AddMarkerOnMap(Enums.TransferInProgressMode mode, LatLng setLatLng)
@@ -608,6 +622,52 @@ namespace Hotel.Droid.Activities
 			clientLatestLocation = null;
 
 			transferRequestNoClientResponseElapsedTime = default(int);
+		}
+
+		private void FirebaseTransferRequestInProgressUpdateLocationPost(string transferInProgressKey, string transferInProgressLocation, Enums.TransferInProgressMode clientordrivermode)
+		{
+			try
+			{
+				DatabaseReference databaseReference = ServicesProvider.FirebaseClient.Instance.GetReference(Utils.GetFirebaseCollectionName<TransferInProgressRequest>()).Child(transferInProgressKey);
+				Dictionary<string, Java.Lang.Object> updateData = new Dictionary<string, Java.Lang.Object>();
+				updateData.Add(clientordrivermode == Enums.TransferInProgressMode.Client ? "ClientLocation" : "DriverLocation", transferInProgressLocation);
+				databaseReference.UpdateChildren(updateData);
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+
+			}
+		}
+
+		private async Task<Tuple<Enums.TransferRequestStatus, bool>> UpdateTransferRequestStatus(string updateItemkey, Enums.TransferRequestStatus newStatus, Enums.TransferInProgressMode mode)
+		{
+			bool resultResponse = false;
+
+			HotelHttpClient httpClient = null;
+			try
+			{
+				httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+
+				string serverAPIToken = await Xamarin.Essentials.SecureStorage.GetAsync("ServerAPIToken");
+				httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+
+				string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+				httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", firebaseUserToken);
+
+				HttpResponseMessage response = await httpClient.GetAsync(Urls.GetTransferRequestStatusUpdateUrl(updateItemkey, ((int)newStatus).ToString(), mode == Enums.TransferInProgressMode.Client ? "NaN" : HotelApplication.Instance.InstallationId)); ;
+				resultResponse = response.IsSuccessStatusCode;
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+			}
+			finally
+			{
+				httpClient?.Dispose();
+			}
+
+			return new Tuple<Enums.TransferRequestStatus, bool>(newStatus, resultResponse);
 		}
 
 		public void HandleStatusUpdate(Enums.TransferRequestStatus newStatus, bool failed)

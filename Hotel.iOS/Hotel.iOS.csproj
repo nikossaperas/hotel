@@ -958,6 +958,9 @@
       <DependentUpon>ComplaintsViewController.cs</DependentUpon>
     </Compile>
     <BundleResource Include="Resources\warning.json" />
+    <Compile Include="Helpers\ServiceRequestLimitsChecker.cs" />
+    <Compile Include="Interfaces\IFirebaseRequestEventListener.cs" />
+    <Compile Include="Helpers\FirebaseHelpers.cs" />
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">

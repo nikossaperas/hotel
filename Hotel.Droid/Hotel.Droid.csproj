@@ -249,8 +249,6 @@
     <Compile Include="Services\DependencyFactory.cs" />
     <Compile Include="Helpers\DroidEnums.cs" />
     <Compile Include="Helpers\DroidUtils.cs" />
-    <Compile Include="Helpers\LocationTasks.cs" />
-    <Compile Include="Helpers\TransferRequestTasks.cs" />
     <Compile Include="Helpers\GoogleMapsObjects.cs" />
     <Compile Include="Helpers\HotelHttpClient.cs" />
     <Compile Include="Helpers\HotelWebViewClient.cs" />
@@ -323,6 +321,7 @@
     <Compile Include="ViewHolders\WineRequestsMonitorMenuCategoryItemViewHolder.cs" />
     <Compile Include="ViewHolders\WineRequestsMonitorMenuItemViewHolder.cs" />
     <Compile Include="Workers\SubmitECheckInDocumentsIntentServiceWorker.cs" />
+    <Compile Include="Helpers\ServiceRequestLimitsChecker.cs" />
   </ItemGroup>
   <ItemGroup>
     <AndroidAsset Include="Assets\map_loading.json" />
@@ -370,7 +369,7 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Autofac">
-      <Version>6.3.0</Version>
+      <Version>6.4.0</Version>
     </PackageReference>
     <PackageReference Include="Com.Airbnb.Android.Lottie">
       <Version>4.2.2</Version>
@@ -382,10 +381,10 @@
       <Version>0.9.5.9</Version>
     </PackageReference>
     <PackageReference Include="Microsoft.AppCenter.Analytics">
-      <Version>4.5.0</Version>
+      <Version>4.5.1</Version>
     </PackageReference>
     <PackageReference Include="Microsoft.AppCenter.Crashes">
-      <Version>4.5.0</Version>
+      <Version>4.5.1</Version>
     </PackageReference>
     <PackageReference Include="Microsoft.Extensions.Caching.Memory">
       <Version>6.0.1</Version>
@@ -418,36 +417,36 @@
       <Version>2.2.0</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.AndroidX.Browser">
-      <Version>1.4.0.1</Version>
+      <Version>1.3.0.10</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.AndroidX.CardView">
-      <Version>1.0.0.15</Version>
+      <Version>1.0.0.16</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.AndroidX.ConstraintLayout">
-      <Version>2.1.3.1</Version>
+      <Version>2.1.4.1</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.AndroidX.Fragment">
-      <Version>1.4.1.1</Version>
+      <Version>1.4.1.2</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.AndroidX.Legacy.Support.Core.UI">
-      <Version>1.0.0.14</Version>
+      <Version>1.0.0.15</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.AndroidX.Lifecycle.LiveData">
-      <Version>2.4.1.1</Version>
+      <Version>2.4.1.2</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.AndroidX.MediaRouter">
-      <Version>1.2.6.1</Version>
+      <Version>1.3.0.1</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.AndroidX.Migration">
-      <Version>1.0.8</Version>
+      <Version>1.0.10</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.AndroidX.Work.Runtime">
-      <Version>2.7.1.3</Version>
+      <Version>2.7.1.4</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.Azure.NotificationHubs.Android">
       <Version>1.1.4.1</Version>
     </PackageReference>
-    <PackageReference Include="Xamarin.Essentials" Version="1.7.2" />
+    <PackageReference Include="Xamarin.Essentials" Version="1.7.3" />
     <PackageReference Include="Xamarin.FFImageLoading">
       <Version>2.4.11.982</Version>
     </PackageReference>
@@ -461,25 +460,25 @@
       <Version>121.0.1</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.Google.Android.DataTransport.TransportBackendCct">
-      <Version>3.0.0.3</Version>
+      <Version>3.1.4.1</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.Google.Android.DataTransport.TransportRuntime">
-      <Version>3.0.1.3</Version>
+      <Version>3.1.4.1</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.Google.Android.Material">
-      <Version>1.5.0.2</Version>
+      <Version>1.6.1.1</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.Google.Dagger">
-      <Version>2.39.1</Version>
+      <Version>2.41.0.1</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.GooglePlayServices.Base">
-      <Version>117.6.0.5</Version>
+      <Version>118.0.1.1</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.GooglePlayServices.Location">
-      <Version>118.0.0.5</Version>
+      <Version>119.0.1.1</Version>
     </PackageReference>
     <PackageReference Include="Xamarin.GooglePlayServices.Maps">
-      <Version>117.0.1.5</Version>
+      <Version>118.0.2.1</Version>
     </PackageReference>
     <PackageReference Include="ZXing.Net.Mobile">
       <Version>3.0.0-beta5</Version>
@@ -1006,7 +1005,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Framework\Framework.csproj">
-      <Project>{2FB795AF-4D1B-4C2A-8CD0-32606C04DFF8}</Project>
+      <Project>{067BB2AE-5451-4904-AB12-80876990475B}</Project>
       <Name>Framework</Name>
     </ProjectReference>
   </ItemGroup>

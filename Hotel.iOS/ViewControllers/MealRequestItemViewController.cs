@@ -9,14 +9,18 @@ using Microsoft.AppCenter.Analytics;
 using Framework.Helpers;
 using Hotel.iOS.Services;
 using System.Threading.Tasks;
+using System.Collections.Generic;
+using Framework.Interfaces;
+using TTGSnackBar;
 
 namespace Hotel.iOS
 {
-	public partial class MealRequestItemViewController : AbstractViewController
+	public partial class MealRequestItemViewController : AbstractViewController, IFirebaseRequestEventListener
 	{
 		public MealMenuItemFlatModel MealMenuItemModel { get; set; }
 		private NotesViewController NotesViewController;
 		private ClickRegulator AddToBasketButtonRequlator { get; set; }
+		private ServiceRequestLimitsChecker ServiceRequestLimitsChecker { get; set; }
 		private int Quantity;
 
 		public MealRequestItemViewController(IntPtr handle) : base(handle)
@@ -54,6 +58,9 @@ namespace Hotel.iOS
 
 		private void InitFlow()
         {
+			this.AddToOrderActivityIndicator.Hidden = true;
+			this.AddToOrderActivityIndicator.StopAnimating();
+
 			if (ServicesProvider.MealRequestBasket.IsMealRequestCompleted)
 			{
 				(UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
@@ -93,6 +100,8 @@ namespace Hotel.iOS
 		public override void BindSubscriptions()
 		{
 			this.AddToBasketButtonRequlator = new ClickRegulator();
+			this.ServiceRequestLimitsChecker = new ServiceRequestLimitsChecker();
+
 			this.RemoveQuantityUIButton.TouchUpInside += RemoveQuantityUIButton_TouchUpInside;
 			this.AddQuantityUIButton.TouchUpInside += AddQuantityUIButton_TouchUpInside;
 			this.MealMenuItemAddToBasketUIButton.TouchUpInside += MealMenuItemAddToBasketUIButton_TouchUpInside;
@@ -119,10 +128,14 @@ namespace Hotel.iOS
 			if (!await ServicesProvider.Account.ValidReservation())
 			{
 				ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseVerifyYourReservationFirst);
+				this.AddToBasketButtonRequlator.Reset(nameof(MealMenuItemAddToBasketUIButton_TouchUpInside));
+				return;
 			}
 			else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
 			{
 				ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.ExpiredReservation);
+				this.AddToBasketButtonRequlator.Reset(nameof(MealMenuItemAddToBasketUIButton_TouchUpInside));
+				return;
 			}
 			else
 			{
@@ -136,12 +149,24 @@ namespace Hotel.iOS
 					if (ServicesProvider.FirebaseClient.User == null)
 					{
 						ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
+						this.AddToBasketButtonRequlator.Reset(nameof(MealMenuItemAddToBasketUIButton_TouchUpInside));
 						return;
 					}					 
 				}
 
-				AddToBasket();
-				DismissViewController();
+				bool shouldLimitServiceRequests = await ServiceRequestLimitsChecker?.ShouldLimitServiceRequests(Enums.RoomServices.Meal.ToString());
+				if (!shouldLimitServiceRequests)
+				{
+					AddToBasket();
+					DismissViewController();
+				}
+				else
+				{
+					this.AddToOrderActivityIndicator.Hidden = false;
+					this.AddToOrderActivityIndicator.StartAnimating();
+
+					this.ServiceRequestLimitsChecker.CountRequestedServices(this);
+				}
 			}
 		}
 
@@ -163,6 +188,9 @@ namespace Hotel.iOS
 
 			this.AddToBasketButtonRequlator?.Dispose();
 			this.AddToBasketButtonRequlator = null;
+
+			this.ServiceRequestLimitsChecker?.Dispose();
+			this.ServiceRequestLimitsChecker = null;
 
 			if (this.NotesViewController != null)
 				this.NotesViewController.DismissViewController(false, null);
@@ -289,5 +317,31 @@ namespace Hotel.iOS
 			//Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(MealRequestItemViewController));
 			base.Dispose(disposing);
 		}
-	}
+
+        public void HandleRequestedServices(Type type, List<IRequestModel> serviceModels)
+        {
+			if (!UIHelpers.IsViewControllerVisible(this))
+				return;
+
+			this.AddToOrderActivityIndicator.Hidden = true;
+			this.AddToOrderActivityIndicator.StopAnimating();
+
+			if (!this.ServiceRequestLimitsChecker.IsServiceRequestLimitReached(serviceModels))
+			{
+				AddToBasket();
+				DismissViewController();
+			}
+			else
+			{
+				TTGSnackbar messageSnackbar = new TTGSnackbar(iOSConstants.ServiceRequestLimitReached)
+				{
+					Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
+					BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+				};
+				messageSnackbar.Show();
+
+				this.AddToBasketButtonRequlator.Reset(nameof(MealMenuItemAddToBasketUIButton_TouchUpInside));
+			}
+		}
+    }
 }

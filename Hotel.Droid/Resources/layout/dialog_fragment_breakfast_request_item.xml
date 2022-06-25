@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+<androidx.coordinatorlayout.widget.CoordinatorLayout 
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/dialog_fragment_breakfast_request_coordinator_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"    
+	android:background="@android:color/transparent">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@android:color/transparent">
@@ -156,6 +162,21 @@
                         app:layout_constraintBottom_toBottomOf="parent">
                     </Button>
 
+                     <ProgressBar
+                        android:id="@+id/dialog_fragment_breakfast_request_add_to_basket_progress"
+                        style="?android:attr/progressBarStyleSmall"
+                        android:theme="@style/AppTheme.WhiteAccent"
+                        android:layout_width="45dp"
+                        android:layout_height="45dp"
+                        android:padding="5dp"
+                        android:visibility="gone"
+                        android:elevation="10dp"
+                        app:elevation="10dp"
+                        app:layout_constraintStart_toStartOf="@+id/dialog_fragment_breakfast_request_add_to_basket_button"
+                        app:layout_constraintEnd_toEndOf="@+id/dialog_fragment_breakfast_request_add_to_basket_button"
+                        app:layout_constraintTop_toTopOf="@+id/dialog_fragment_breakfast_request_add_to_basket_button"
+                        app:layout_constraintBottom_toBottomOf="@+id/dialog_fragment_breakfast_request_add_to_basket_button"/>
+
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
@@ -163,3 +184,7 @@
     </androidx.cardview.widget.CardView> 
 
 </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout> 
+
+

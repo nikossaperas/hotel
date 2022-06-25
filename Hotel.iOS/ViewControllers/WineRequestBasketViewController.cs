@@ -253,7 +253,7 @@ namespace Hotel.iOS
 
 					TTGSnackbar messageSnackBar = new TTGSnackbar(!string.IsNullOrEmpty(message) ? message : iOSConstants.WineRequestItemsNotAvailable)
 					{
-						Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds),
+						Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
 						BottomMargin = UIHelpers.GetSnackBarBottomMargin()
 					};
 					messageSnackBar.Show();
@@ -267,7 +267,7 @@ namespace Hotel.iOS
 
 				TTGSnackbar messageSnackBar = new TTGSnackbar(!string.IsNullOrEmpty(message) ? message : iOSConstants.GeneralErrorMessage)
 				{
-					Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds),
+					Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
 					BottomMargin = UIHelpers.GetSnackBarBottomMargin()
 				};
 				messageSnackBar.Show();

@@ -854,6 +854,10 @@
                                             <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         </state>
                                     </button>
+                                    <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" style="whiteLarge" translatesAutoresizingMaskIntoConstraints="NO" id="XvY-zx-SBj" userLabel="Add To Breakfast Activity Indicator">
+                                        <rect key="frame" x="177.5" y="346.5" width="37" height="37"/>
+                                        <color key="color" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    </activityIndicatorView>
                                 </subviews>
                                 <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>
@@ -863,11 +867,13 @@
                                     <constraint firstItem="EYX-kt-1cV" firstAttribute="leading" secondItem="UdI-vr-J4h" secondAttribute="leading" constant="22" id="6rU-lX-hY6"/>
                                     <constraint firstItem="whS-yR-WSH" firstAttribute="centerX" secondItem="UdI-vr-J4h" secondAttribute="centerX" id="7g0-Kf-cU5"/>
                                     <constraint firstItem="EYX-kt-1cV" firstAttribute="trailing" secondItem="UdI-vr-J4h" secondAttribute="trailing" constant="-22" id="AZG-53-HFM"/>
+                                    <constraint firstItem="XvY-zx-SBj" firstAttribute="centerX" secondItem="EYX-kt-1cV" secondAttribute="centerX" id="Eai-Mb-rky"/>
                                     <constraint firstItem="whS-yR-WSH" firstAttribute="bottom" secondItem="3hs-wc-Uch" secondAttribute="top" constant="-11" id="ODy-4m-He0"/>
                                     <constraint firstItem="3hs-wc-Uch" firstAttribute="trailing" secondItem="UdI-vr-J4h" secondAttribute="trailing" constant="-11" id="Rff-Pg-cCB"/>
                                     <constraint firstItem="r0W-qi-GPQ" firstAttribute="top" secondItem="UdI-vr-J4h" secondAttribute="top" constant="22" id="S15-IV-qMf"/>
                                     <constraint firstAttribute="trailing" secondItem="r0W-qi-GPQ" secondAttribute="trailing" constant="22" id="Z5z-DZ-QQh"/>
                                     <constraint firstItem="gXc-Oh-Dk2" firstAttribute="centerX" secondItem="UdI-vr-J4h" secondAttribute="centerX" id="bVA-b2-zS6"/>
+                                    <constraint firstItem="XvY-zx-SBj" firstAttribute="centerY" secondItem="EYX-kt-1cV" secondAttribute="centerY" id="boz-ex-l2N"/>
                                     <constraint firstItem="qK2-fT-2TZ" firstAttribute="centerY" secondItem="3hs-wc-Uch" secondAttribute="centerY" id="dg9-Jh-8mm"/>
                                     <constraint firstItem="1hx-h0-wTd" firstAttribute="top" secondItem="whS-yR-WSH" secondAttribute="bottom" constant="11" id="etb-fC-Wiq"/>
                                     <constraint firstItem="3hU-Na-572" firstAttribute="top" secondItem="gXc-Oh-Dk2" secondAttribute="bottom" constant="22" id="h1u-6m-And"/>
@@ -901,6 +907,7 @@
                     </view>
                     <connections>
                         <outlet property="AddButton" destination="3hs-wc-Uch" id="Onu-T6-qyp"/>
+                        <outlet property="AddToBreakfastActivityIndicator" destination="XvY-zx-SBj" id="dUL-qC-6cU"/>
                         <outlet property="AddToBreakfastButton" destination="EYX-kt-1cV" id="zqw-dp-sxF"/>
                         <outlet property="BasketButton" destination="qdU-vU-fBm" id="Zcm-Bq-JwZ"/>
                         <outlet property="BottomSheetBackgroundView" destination="jeB-dW-Paa" id="cbu-fN-M84"/>
@@ -4303,6 +4310,10 @@
                                     </userDefinedRuntimeAttribute>
                                 </userDefinedRuntimeAttributes>
                             </button>
+                            <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" style="whiteLarge" translatesAutoresizingMaskIntoConstraints="NO" id="eY4-He-WMS" userLabel="Add To Order Activity Indicator">
+                                <rect key="frame" x="188.5" y="810.5" width="37" height="37"/>
+                                <color key="color" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </activityIndicatorView>
                         </subviews>
                         <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
@@ -4320,12 +4331,14 @@
                             <constraint firstItem="iix-7d-JYT" firstAttribute="leading" secondItem="36676" secondAttribute="leading" constant="11" id="RGJ-bA-UfK"/>
                             <constraint firstItem="dPp-Hf-dMx" firstAttribute="bottom" secondItem="36673" secondAttribute="top" constant="-11" id="Sbk-Lg-Zze"/>
                             <constraint firstItem="5mg-nr-ssL" firstAttribute="top" secondItem="36672" secondAttribute="bottom" id="Svf-C3-Y2x"/>
+                            <constraint firstItem="eY4-He-WMS" firstAttribute="centerX" secondItem="dPp-Hf-dMx" secondAttribute="centerX" id="SwY-UU-65Y"/>
                             <constraint firstItem="Y4t-LE-Qya" firstAttribute="centerX" secondItem="36676" secondAttribute="centerX" id="SzJ-PE-1SV"/>
                             <constraint firstItem="5mg-nr-ssL" firstAttribute="width" secondItem="36676" secondAttribute="width" id="Ubg-IS-M6S"/>
                             <constraint firstItem="zW5-el-tyD" firstAttribute="top" secondItem="P8Q-Li-gzE" secondAttribute="bottom" constant="11" id="VXK-NI-IR9"/>
                             <constraint firstItem="aAz-I2-sDs" firstAttribute="top" secondItem="5mg-nr-ssL" secondAttribute="bottom" constant="11" id="YhP-qk-K65"/>
                             <constraint firstItem="IWr-GO-47p" firstAttribute="top" relation="greaterThanOrEqual" secondItem="l99-Hv-VdH" secondAttribute="bottom" constant="6" id="YzH-Du-T39"/>
                             <constraint firstItem="P3R-At-IaO" firstAttribute="centerY" secondItem="zW5-el-tyD" secondAttribute="centerY" id="Zyk-V5-MPq"/>
+                            <constraint firstItem="eY4-He-WMS" firstAttribute="centerY" secondItem="dPp-Hf-dMx" secondAttribute="centerY" id="a7p-gm-LYp"/>
                             <constraint firstItem="dPp-Hf-dMx" firstAttribute="top" relation="greaterThanOrEqual" secondItem="Y4t-LE-Qya" secondAttribute="bottom" constant="2" id="aB4-o3-8xw"/>
                             <constraint firstItem="P8Q-Li-gzE" firstAttribute="top" secondItem="iix-7d-JYT" secondAttribute="bottom" constant="6" id="dBd-h1-IFz"/>
                             <constraint firstItem="IWr-GO-47p" firstAttribute="top" secondItem="zW5-el-tyD" secondAttribute="bottom" constant="11" id="dmx-Vn-066"/>
@@ -4346,6 +4359,7 @@
                     </view>
                     <connections>
                         <outlet property="AddQuantityUIButton" destination="P3R-At-IaO" id="name-outlet-P3R-At-IaO"/>
+                        <outlet property="AddToOrderActivityIndicator" destination="eY4-He-WMS" id="vOI-HY-WKS"/>
                         <outlet property="MealMenuItemAddToBasketUIButton" destination="dPp-Hf-dMx" id="name-outlet-dPp-Hf-dMx"/>
                         <outlet property="MealMenuItemNotesUITextFiled" destination="Y4t-LE-Qya" id="name-outlet-Y4t-LE-Qya"/>
                         <outlet property="MenuItemAddToBasketBottomConstraint" destination="Sbk-Lg-Zze" id="name-outlet-Sbk-Lg-Zze"/>
@@ -7020,6 +7034,10 @@
                                     <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 </state>
                             </button>
+                            <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" style="whiteLarge" translatesAutoresizingMaskIntoConstraints="NO" id="ex6-OD-fwT" userLabel="OK Button Activity Indicator">
+                                <rect key="frame" x="333.5" y="541.5" width="37" height="37"/>
+                                <color key="color" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </activityIndicatorView>
                             <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Vpw-Ql-tIn" userLabel="Basket Button">
                                 <rect key="frame" x="174" y="785" width="66" height="66"/>
                                 <color key="backgroundColor" red="0.74509803919999995" green="0.80000000000000004" blue="0.85882352939999995" alpha="1" colorSpace="calibratedRGB"/>
@@ -7044,12 +7062,14 @@
                             <constraint firstItem="3NT-Yy-qTh" firstAttribute="centerX" secondItem="qmE-bZ-6pr" secondAttribute="centerX" multiplier="1.25" id="IPO-T4-Nwe"/>
                             <constraint firstItem="Vpw-Ql-tIn" firstAttribute="bottom" secondItem="93t-40-cum" secondAttribute="top" constant="-11" id="ItO-Uj-RmB"/>
                             <constraint firstItem="jME-NH-jYh" firstAttribute="bottom" secondItem="3NT-Yy-qTh" secondAttribute="top" constant="-8" id="ItP-OB-jHU"/>
+                            <constraint firstItem="ex6-OD-fwT" firstAttribute="centerY" secondItem="ham-tr-Vfu" secondAttribute="centerY" id="K5a-dA-Pwu"/>
                             <constraint firstItem="3NT-Yy-qTh" firstAttribute="centerY" secondItem="qmE-bZ-6pr" secondAttribute="centerY" multiplier="1.25" id="KrY-cd-Cng"/>
                             <constraint firstItem="dTy-UW-0RH" firstAttribute="top" secondItem="3NT-Yy-qTh" secondAttribute="bottom" constant="8" id="Myw-fE-eCT"/>
                             <constraint firstItem="ON4-iZ-rvq" firstAttribute="trailing" secondItem="qmE-bZ-6pr" secondAttribute="trailing" constant="-8" id="OG0-6G-bcd"/>
                             <constraint firstItem="ON4-iZ-rvq" firstAttribute="top" secondItem="nqT-U4-kbq" secondAttribute="bottom" id="PUW-DO-DhO"/>
                             <constraint firstItem="5p7-y0-LwV" firstAttribute="top" secondItem="nqT-U4-kbq" secondAttribute="bottom" constant="8" id="Pw9-TJ-9AW"/>
                             <constraint firstItem="dTy-UW-0RH" firstAttribute="centerX" secondItem="qmE-bZ-6pr" secondAttribute="centerX" multiplier="1.25" id="WS4-8s-C0y"/>
+                            <constraint firstItem="ex6-OD-fwT" firstAttribute="centerX" secondItem="ham-tr-Vfu" secondAttribute="centerX" id="YZY-8M-BeE"/>
                             <constraint firstItem="ham-tr-Vfu" firstAttribute="centerX" secondItem="qmE-bZ-6pr" secondAttribute="centerX" multiplier="1.7" id="ivp-Ln-xjA"/>
                         </constraints>
                     </view>
@@ -7057,6 +7077,7 @@
                         <outlet property="AddQuantityButton" destination="jME-NH-jYh" id="yhq-ZM-21l"/>
                         <outlet property="BasketButton" destination="Vpw-Ql-tIn" id="t2p-K6-R9o"/>
                         <outlet property="OKButton" destination="ham-tr-Vfu" id="EVr-G9-cUF"/>
+                        <outlet property="OKButtonActivityIndicator" destination="ex6-OD-fwT" id="jtr-wa-wJl"/>
                         <outlet property="ProductDescriptionLabel" destination="uot-E9-wc4" id="zw5-uD-OmQ"/>
                         <outlet property="ProductImageView" destination="5p7-y0-LwV" id="jvi-1m-rjo"/>
                         <outlet property="ProductPriceLabel" destination="pt8-Me-Srn" id="rtH-F3-zcm"/>

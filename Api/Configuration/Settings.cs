@@ -79,6 +79,7 @@ namespace Api.Configuration
 			this.EventsNotificationsJobSettings = new EventsNotificationsJobSettings();
 			this.WeatherNotificationsJobSettings = new WeatherNotificationsJobSettings();
 			this.CDNImageCacheJobSettings = new CDNImageCacheJobSettings();
+			this.AutoDeclineServiceRequestsJobSettings = new AutoDeclineServiceRequestsJobSettings();
 			this.WelcomeNotificationsJobSettings = new WelcomeNotificationsJobSettings();
 			this.GoodbyeNotificationsJobSettings = new GoodbyeNotificationsJobSettings();
 			this.InProgressRequestsReconciliationJobSettings = new InProgressRequestsReconciliationJobSettings();
@@ -90,6 +91,7 @@ namespace Api.Configuration
 		public EventsNotificationsJobSettings EventsNotificationsJobSettings { get; set; }
 		public WeatherNotificationsJobSettings WeatherNotificationsJobSettings { get; set; }
 		public CDNImageCacheJobSettings CDNImageCacheJobSettings { get; set; }
+		public AutoDeclineServiceRequestsJobSettings AutoDeclineServiceRequestsJobSettings { get; set; }
 		public PartnerNotificationsJobSettings PartnerNotificationsJobSettings { get; set; }
 		public WelcomeNotificationsJobSettings WelcomeNotificationsJobSettings { get; set; }
 		public GoodbyeNotificationsJobSettings GoodbyeNotificationsJobSettings { get; set; }
@@ -129,6 +131,12 @@ namespace Api.Configuration
 		public bool Enabled { get; set; }		
 		public int Minutes { get; set; }
 	}
+
+	public class AutoDeclineServiceRequestsJobSettings
+    {
+		public bool Enabled { get; set; }
+		public string Hours { get; set; }
+    }
 
 	public class PartnerNotificationsJobSettings
 	{

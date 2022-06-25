@@ -9,7 +9,6 @@ using Hotel.iOS.Interfaces;
 using Microsoft.AppCenter.Crashes;
 using System.Reactive.Linq;
 using Framework.Common;
-using System.Reactive.Concurrency;
 using System.Threading;
 using FFImageLoading;
 using Framework.Helpers;
@@ -20,10 +19,11 @@ using Newtonsoft.Json;
 using TTGSnackBar;
 using Hotel.iOS.Services;
 using Microsoft.AppCenter.Analytics;
+using Framework.Interfaces;
 
 namespace Hotel.iOS
 {
-	public partial class BreakfastRequestCategoryItemsViewController : AbstractViewController
+	public partial class BreakfastRequestCategoryItemsViewController : AbstractViewController, IFirebaseRequestEventListener
 	{
 		public string CategoryId { get; set; }
 		private string ItemId { get; set; }
@@ -32,6 +32,8 @@ namespace Hotel.iOS
 		private IDisposable BasketSubscription { get; set; }
 		private UILabel BasketItemsCountBadgeUILabel { get; set; }
 		private CancellationTokenSource GetMenuCTS { get; set; }
+		private ClickRegulator AddToBasketButtonClickRequlator { get; set; }
+		private ServiceRequestLimitsChecker ServiceRequestLimitsChecker { get; set; }
 
 		public BreakfastRequestCategoryItemsViewController(IntPtr handle) : base(handle)
 		{
@@ -196,7 +198,7 @@ namespace Hotel.iOS
 					//Show Snackbar!
 					TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.BreakfastRequestMenuUpdated)
 					{
-						Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds),
+						Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
 						BottomMargin = UIHelpers.GetSnackBarBottomMargin()
 					};
 					messageSnackBar.Show();
@@ -226,6 +228,9 @@ namespace Hotel.iOS
 			this.RemoveButton.TouchUpInside += RemoveButton_TouchUpInside;
 			this.AddButton.TouchUpInside += AddButton_TouchUpInside;
 			this.AddToBreakfastButton.TouchUpInside += AddToBreakfastButton_TouchUpInside;
+
+			this.AddToBasketButtonClickRequlator = new ClickRegulator();
+			this.ServiceRequestLimitsChecker = new ServiceRequestLimitsChecker();
 
 			base.BindSubscriptions();
 		}
@@ -273,8 +278,58 @@ namespace Hotel.iOS
 			this.QuantityLabel.Text = (++currentCount).ToString();
 		}
 
-		private void AddToBreakfastButton_TouchUpInside(object sender, EventArgs e)
+		private async void AddToBreakfastButton_TouchUpInside(object sender, EventArgs e)
 		{
+			if (this.AddToBasketButtonClickRequlator.GetAndSet(nameof(AddToBreakfastButton_TouchUpInside)))
+				return;
+
+			if (!await ServicesProvider.Account.ValidReservation())
+			{
+				ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseVerifyYourReservationFirst);
+				this.AddToBasketButtonClickRequlator.Reset(nameof(AddToBreakfastButton_TouchUpInside));
+				return;
+			}
+			else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
+			{
+				ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.ExpiredReservation);
+				this.AddToBasketButtonClickRequlator.Reset(nameof(AddToBreakfastButton_TouchUpInside));
+				return; 
+			}
+			else
+			{
+				if (ServicesProvider.FirebaseClient.User == null)
+				{
+					await Task.Run(async () => { await ServicesProvider.FirebaseClient.Authorize(); });
+
+					if (!UIHelpers.IsViewControllerVisible(this))
+						return;
+
+					if (ServicesProvider.FirebaseClient.User == null)
+					{
+						ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
+						this.AddToBasketButtonClickRequlator.Reset(nameof(AddToBreakfastButton_TouchUpInside));
+						return;
+					}
+				}
+			}
+
+			bool shouldLimitServiceRequests = await ServiceRequestLimitsChecker?.ShouldLimitServiceRequests(Enums.RoomServices.Breakfast.ToString());
+			if (!shouldLimitServiceRequests)
+			{
+				AddToBasket();
+				HideBottomSheetDialogView();
+			}
+			else
+			{
+				this.AddToBreakfastActivityIndicator.Hidden = false;
+				this.AddToBreakfastActivityIndicator.StartAnimating();
+
+				this.ServiceRequestLimitsChecker.CountRequestedServices(this);
+			}			
+		}
+
+		private void AddToBasket()
+        {
 			int newItemQuantity = int.Parse(this.QuantityLabel.Text);
 
 			if (newItemQuantity == 0)
@@ -287,8 +342,6 @@ namespace Hotel.iOS
 				item.Quantity = newItemQuantity;
 				ServicesProvider.BreakfastRequestBasket.SetItemToBasket(item);
 			}
-
-			HideBottomSheetDialogView();
 		}
 
 		private void UpdateBasketView()
@@ -351,6 +404,12 @@ namespace Hotel.iOS
 			this.BasketItemsCountBadgeUILabel?.Dispose();
 			this.BasketItemsCountBadgeUILabel = null;
 
+			this.AddToBasketButtonClickRequlator?.Dispose();
+			this.AddToBasketButtonClickRequlator = null;
+
+			this.ServiceRequestLimitsChecker?.Dispose();
+			this.ServiceRequestLimitsChecker = null;
+
 			HideBottomSheetDialogView();
 
 			base.DisposeSubscriptions();
@@ -371,52 +430,27 @@ namespace Hotel.iOS
 
 		public void CategoryItemClicked(string itemId)
 		{
-			MainThread.BeginInvokeOnMainThread(async () =>
+			MainThread.BeginInvokeOnMainThread(() =>
 			{
-				if (!await ServicesProvider.Account.ValidReservation())
+				BreakfastMenuItemFlatModel item = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == itemId);
+				if (item == null)
+					return;
+
+				if (item.IsAvailable)
 				{
-					ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseVerifyYourReservationFirst);
-				}
-				else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
-				{
-					ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.ExpiredReservation);
+					//Show the botom shit dialog fragment
+					this.ItemId = itemId;
+					ShowBottomSheetDialogView();
 				}
 				else
 				{
-					if (ServicesProvider.FirebaseClient.User == null)
+					//Show Snackbar!
+					TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.CategoryItemNotAvailiable)
 					{
-						await Task.Run(async () => { await ServicesProvider.FirebaseClient.Authorize(); });
-
-						if (!UIHelpers.IsViewControllerVisible(this))
-							return;
-
-						if (ServicesProvider.FirebaseClient.User == null)
-						{
-							ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
-							return;
-						}
-					}
-
-					BreakfastMenuItemFlatModel item = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == itemId);
-					if (item == null)
-						return;
-
-					if (item.IsAvailable)
-					{
-						//Show the botom shit dialog fragment
-						this.ItemId = itemId;
-						ShowBottomSheetDialogView();
-					}
-					else
-					{
-						//Show Snackbar!
-						TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.CategoryItemNotAvailiable)
-						{
-							Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds / 2),
-							BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-						};
-						messageSnackBar.Show();
-					}
+						Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort / 2),
+						BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+					};
+					messageSnackBar.Show();
 				}
 			});
 		}
@@ -446,6 +480,8 @@ namespace Hotel.iOS
 
 			//Show the dialog
 			this.BottomSheetBackgroundView.Hidden = false;
+			this.AddToBreakfastActivityIndicator.Hidden = true;
+			this.AddToBreakfastActivityIndicator.StopAnimating();
 
 			UIView.Animate(0.3, () =>
 			{
@@ -466,7 +502,6 @@ namespace Hotel.iOS
 
 			UIView.Animate(0.3, () =>
 			{
-
 				BreakfastRequestBottomSheetDialogViewHeightConstraint.Constant = 0;
 				this.View.LayoutIfNeeded();
 			});
@@ -573,5 +608,31 @@ namespace Hotel.iOS
 			//Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(BreakfastRequestCategoryItemsViewController));
 			base.Dispose(disposing);
 		}
-	}
+
+        public void HandleRequestedServices(Type type, List<IRequestModel> serviceModels)
+        {
+			if (!UIHelpers.IsViewControllerVisible(this))
+				return;
+
+			this.AddToBreakfastActivityIndicator.Hidden = true;
+			this.AddToBreakfastActivityIndicator.StopAnimating();
+
+			if (!this.ServiceRequestLimitsChecker.IsServiceRequestLimitReached(serviceModels))
+			{
+				AddToBasket();
+				HideBottomSheetDialogView();
+			}
+			else
+			{
+				TTGSnackbar messageSnackbar = new TTGSnackbar(iOSConstants.ServiceRequestLimitReached)
+				{
+					Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
+					BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+				};
+				messageSnackbar.Show();
+
+				this.AddToBasketButtonClickRequlator.Reset(nameof(AddToBreakfastButton_TouchUpInside));
+			}
+		}
+    }
 }
