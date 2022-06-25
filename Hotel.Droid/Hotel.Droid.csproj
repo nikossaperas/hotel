@@ -1005,7 +1005,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Framework\Framework.csproj">
-      <Project>{2FB795AF-4D1B-4C2A-8CD0-32606C04DFF8}</Project>
+      <Project>{067BB2AE-5451-4904-AB12-80876990475B}</Project>
       <Name>Framework</Name>
     </ProjectReference>
   </ItemGroup>
