@@ -76,6 +76,8 @@ namespace Hotel.iOS
         {
             int heightPixelsSize = UIHelpers.GetPixelsFromPoints(UIHelpers.GetHotelShopProductImageHeight());
 
+            this.HotelShopProductOneImageView.Image = null;
+
             Task.Run(async () =>
             {
                 try
@@ -115,6 +117,8 @@ namespace Hotel.iOS
         private void SetImageTwo(string imageName, string id, bool isAvailable)
         {
             int heightPixelsSize = UIHelpers.GetPixelsFromPoints(UIHelpers.GetHotelShopProductImageHeight());
+
+            this.HotelShopProductTwoImageView.Image = null;
 
             Task.Run(async () =>
             {

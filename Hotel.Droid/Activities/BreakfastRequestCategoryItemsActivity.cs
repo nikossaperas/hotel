@@ -24,6 +24,9 @@ using Hotel.Droid.Listeners;
 using Google.Android.Material.Snackbar;
 using System.Threading.Tasks;
 using Framework.Helpers;
+using System.Net.Http;
+using Microsoft.AppCenter.Crashes;
+using Newtonsoft.Json; 
 
 namespace Hotel.Droid.Activities
 {
@@ -35,14 +38,12 @@ namespace Hotel.Droid.Activities
 		private ConstraintLayout BasketConstraintLayout { get; set; }
 		private TextView BasketCountBadge { get; set; }
 		private FloatingActionButton GoToBasketButton { get; set; }
-		private ClickRegulator GoToBasketClickRegulator { get; set; }
+		private ClickRegulator GoToBasketClickRegulator { get; set; }		
 		private string CategoryId { get; set; }
 		private IDisposable BasketSubscription { get; set; }
 		private IValueEventListener FirebaseBreakfastVersionChildEventListener { get; set; }
-		private Query FirebaseBreakfastVersionQuery { get; set; }
-		private GetBreakfastMenuTask GetMenuTask { get; set; }
-		private AlertDialog dialog;
-
+		private Query FirebaseBreakfastVersionQuery { get; set; }		
+				
 		protected override void OnCreate(Bundle savedInstanceState)
 		{
 			base.OnCreate(savedInstanceState);
@@ -132,7 +133,7 @@ namespace Hotel.Droid.Activities
 		private void BindSubscriptions()
 		{
 			this.GoToBasketClickRegulator = new ClickRegulator();
-			this.GoToBasketButton.Click += GoToBasketButton_Click;
+			this.GoToBasketButton.Click += GoToBasketButton_Click;	
 
 			//Create Basket subscription
 			this.BasketSubscription?.Dispose();
@@ -192,10 +193,7 @@ namespace Hotel.Droid.Activities
 			this.GoToBasketClickRegulator?.Dispose();
 			this.GoToBasketClickRegulator = null;
 
-			this.GoToBasketButton.Click -= GoToBasketButton_Click;
-
-			this.GetMenuTask?.Cancel(true);
-			this.GetMenuTask = null;
+			this.GoToBasketButton.Click -= GoToBasketButton_Click;			
 
 			this.BasketSubscription?.Dispose();
 
@@ -225,97 +223,22 @@ namespace Hotel.Droid.Activities
 
 		public void CategoryItemClick(string itemId)
 		{
+			if (this.BreakfastRequestItemBottomSheetDialogFragment?.IsAdded ?? false)
+				return;
+
 			BreakfastMenuItemFlatModel item = ServicesProvider.BreakfastRequestBasket.GetBreakfastMenu().FirstOrDefault(i => i.Id == itemId);
 
 			if (item.IsAvailable)
 			{
-				MainThread.BeginInvokeOnMainThread(async () =>
+				MainThread.BeginInvokeOnMainThread(() =>
 				{
-					if (await IsVerifiedUser())
-					{
-						this.BreakfastRequestItemBottomSheetDialogFragment = new BreakfastRequestItemBottomSheetDialogFragment(itemId);
-						this.BreakfastRequestItemBottomSheetDialogFragment.Show(this.SupportFragmentManager, itemId);
-					}
+					this.BreakfastRequestItemBottomSheetDialogFragment = new BreakfastRequestItemBottomSheetDialogFragment(itemId);
+					this.BreakfastRequestItemBottomSheetDialogFragment.Show(this.SupportFragmentManager, itemId);					
 				});
 			}
 			else
 			{
 				UIHelper.ShowSnackBar(this, this.GetString(Resource.String.CategoryItemNotAvailiable), Snackbar.LengthLong, this.ParentView);
-			}
-		}
-
-		private async Task<bool> IsVerifiedUser()
-		{
-			if (!(await ServicesProvider.Account.ValidReservation()))
-			{
-				if (this.dialog != null && this.dialog.IsShowing) { }
-				else
-				{
-					this.dialog?.Dismiss();
-					this.dialog = UIHelper.GetAlert(this, Constants.HotelName, GetString(Resource.String.NotLoggedInText));
-					this.dialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
-					this.dialog.SetCancelable(false);
-					if (UIHelper.IsActivityVisible(this))
-						this.dialog.Show();
-				}
-				return false;
-			}
-			else if (await ServicesProvider.Account.IsCurrentDateOutsideReservationDates())
-			{
-				if (this.dialog != null && this.dialog.IsShowing) { }
-				else
-				{
-					this.dialog?.Dismiss();
-					this.dialog = UIHelper.GetAlert(this, Constants.HotelName, GetString(Resource.String.ExpiredReservation));
-					this.dialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
-					this.dialog.SetCancelable(false);
-					if (UIHelper.IsActivityVisible(this))
-						this.dialog.Show();
-				}
-				return false;
-			}
-			else
-			{
-				bool result = false;
-				if (ServicesProvider.FirebaseClient.User == null)
-				{
-					await Task.Run(action: async () =>
-					{
-						await ServicesProvider.FirebaseClient.Authorize();
-
-						MainThread.BeginInvokeOnMainThread(() =>
-						{
-							if (!UIHelper.IsActivityVisible(this))
-							return;
-
-							if (ServicesProvider.FirebaseClient.User == null)
-							{
-								if (this.dialog != null && this.dialog.IsShowing) { }
-								else
-								{
-									this.dialog?.Dismiss();
-									this.dialog = UIHelper.GetAlert(this, "Breakfast Request", GetString(Resource.String.general_error));
-									this.dialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
-									this.dialog.SetCancelable(false);
-									if (UIHelper.IsActivityVisible(this))
-										this.dialog.Show();
-								}
-
-								result = false;
-							}
-							else
-							{
-								result = true;
-							}
-						});
-					});
-				}
-				else
-				{
-					result = true;
-				}
-
-				return result;
 			}
 		}
 
@@ -332,9 +255,54 @@ namespace Hotel.Droid.Activities
 			if (currentVersion != newVersion)
 			{
 				//Make an Async call to get the model from the server
-				this.GetMenuTask = new GetBreakfastMenuTask(this);
-				this.GetMenuTask.ExecuteOnExecutor(AsyncTask.ThreadPoolExecutor);
+				Task.Run(async () => {
+                    Tuple<BreakfastMenu, string> result = await GetBreakfastMenu();
+					await MainThread.InvokeOnMainThreadAsync(() => {
+						HandleBreakfastMenuModel(result.Item1, result.Item2);
+					});
+				});
 			}
+		}
+
+		private async Task<Tuple<BreakfastMenu, string>> GetBreakfastMenu()
+		{
+			BreakfastMenu breakfastMenuModel = null;
+			string message = null;
+
+			HotelHttpClient httpClient = null;
+			try
+			{
+				httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+
+				HttpResponseMessage resultsresponse = await httpClient.GetAsync(Urls.GetBreakfastMenuUrl());
+
+				string menuJsonString = resultsresponse.Content.ReadAsStringAsync().Result;
+
+				ServicesProvider.Cache.Set(Enums.CacheItem.BreakfastMenu.ToString(), menuJsonString, TimeSpan.FromDays(360));
+
+				breakfastMenuModel = JsonConvert.DeserializeObject<BreakfastMenu>(menuJsonString);
+			}
+			catch (Exception ex)
+			{
+				Crashes.TrackError(ex);
+
+				//No internet connection
+				if (ex.InnerException is Java.Net.UnknownHostException)
+				{
+					message = HotelApplication.Instance?.BaseContext?.GetString(Resource.String.no_internet_error);
+				}
+				//Any other error
+				else
+				{
+					message = HotelApplication.Instance?.BaseContext?.GetString(Resource.String.general_error);
+				}
+			}
+			finally
+			{
+				httpClient?.Dispose();
+			}
+
+			return new Tuple<BreakfastMenu, string>(breakfastMenuModel, message);
 		}
 
 		public void HandleBreakfastMenuModel(BreakfastMenu menu, string message)
@@ -395,6 +363,6 @@ namespace Hotel.Droid.Activities
 		protected override void Dispose(bool disposing)
 		{
 			base.Dispose(disposing);
-		}
-	}
+		}        
+    }
 }

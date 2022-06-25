@@ -1,6 +1,6 @@
 ﻿using Api.Interfaces;
 using Framework.Models;
-using System;  
+using System;
 using System.Threading.Tasks;
 using Api.Configuration;
 using Api.Services.InMemoryCache;
@@ -25,7 +25,7 @@ namespace Api.Services.Bar
 		private ApiConfiguration ApiConfiguration { get; set; }
 		private IWebHostEnvironment WebHostEnvironment { get; set; }
 
-		public BarService(IWebHostEnvironment webHostEnvironment,ILogger<BarService> logger,IInMemoryCache<BarProducts> barProductsCache, IOptionsSnapshot<ApiConfiguration> apiConfiguration)
+		public BarService(IWebHostEnvironment webHostEnvironment, ILogger<BarService> logger, IInMemoryCache<BarProducts> barProductsCache, IOptionsSnapshot<ApiConfiguration> apiConfiguration)
 		{
 			this.Logger = logger;
 			this.ApiConfiguration = apiConfiguration.Value;
@@ -33,10 +33,14 @@ namespace Api.Services.Bar
 			this.WebHostEnvironment = webHostEnvironment;
 		}
 
-		public BarProducts GetBarProducts()
+		public async Task<BarProducts> GetBarProducts()
 		{
 			try
 			{
+				var barProducts = this.BarProductsCache.Get();
+				if (barProducts == null)
+					await Start();
+				
 				return this.BarProductsCache.Get();
 			}
 			catch (Exception ex)
@@ -97,13 +101,13 @@ namespace Api.Services.Bar
 
 				this.BarProductsCache.Set(barProducts);
 			}
-			catch(Exception ex)
+			catch (Exception ex)
 			{
 				this.Logger.LogError(ex, ex.Message);
 				throw;
 			}
 		}
-		
+
 		public async Task AddBarMenuMenuItem(BarProduct newbarProduct)
 		{
 			try
@@ -126,12 +130,12 @@ namespace Api.Services.Bar
 				newbarProduct.PhotoEncodedString = string.Empty;
 
 				existingMenuCategory.Products.Add(newbarProduct);
-				
+
 				await UpdateBarProductsToDatabase(existingMenu);
 
 				this.BarProductsCache.Set(existingMenu);
 			}
-			catch(Exception ex)
+			catch (Exception ex)
 			{
 				this.Logger.LogError(ex, ex.Message);
 				throw;

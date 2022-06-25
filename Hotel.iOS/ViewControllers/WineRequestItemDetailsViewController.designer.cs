@@ -22,6 +22,9 @@ namespace Hotel.iOS
 		UIKit.UIButton OKButton { get; set; }
 
 		[Outlet]
+		UIKit.UIActivityIndicatorView OKButtonActivityIndicator { get; set; }
+
+		[Outlet]
 		UIKit.UILabel ProductDescriptionLabel { get; set; }
 
 		[Outlet]
@@ -41,14 +44,19 @@ namespace Hotel.iOS
 		
 		void ReleaseDesignerOutlets ()
 		{
-			if (ProductImageView != null) {
-				ProductImageView.Dispose ();
-				ProductImageView = null;
+			if (AddQuantityButton != null) {
+				AddQuantityButton.Dispose ();
+				AddQuantityButton = null;
 			}
 
-			if (ProductTitleLabel != null) {
-				ProductTitleLabel.Dispose ();
-				ProductTitleLabel = null;
+			if (BasketButton != null) {
+				BasketButton.Dispose ();
+				BasketButton = null;
+			}
+
+			if (OKButton != null) {
+				OKButton.Dispose ();
+				OKButton = null;
 			}
 
 			if (ProductDescriptionLabel != null) {
@@ -56,14 +64,19 @@ namespace Hotel.iOS
 				ProductDescriptionLabel = null;
 			}
 
+			if (ProductImageView != null) {
+				ProductImageView.Dispose ();
+				ProductImageView = null;
+			}
+
 			if (ProductPriceLabel != null) {
 				ProductPriceLabel.Dispose ();
 				ProductPriceLabel = null;
 			}
 
-			if (AddQuantityButton != null) {
-				AddQuantityButton.Dispose ();
-				AddQuantityButton = null;
+			if (ProductTitleLabel != null) {
+				ProductTitleLabel.Dispose ();
+				ProductTitleLabel = null;
 			}
 
 			if (QuantityLabel != null) {
@@ -76,14 +89,9 @@ namespace Hotel.iOS
 				RemoveQuantityButton = null;
 			}
 
-			if (OKButton != null) {
-				OKButton.Dispose ();
-				OKButton = null;
-			}
-
-			if (BasketButton != null) {
-				BasketButton.Dispose ();
-				BasketButton = null;
+			if (OKButtonActivityIndicator != null) {
+				OKButtonActivityIndicator.Dispose ();
+				OKButtonActivityIndicator = null;
 			}
 		}
 	}

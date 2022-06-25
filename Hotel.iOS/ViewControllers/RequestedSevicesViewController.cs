@@ -12,7 +12,6 @@ using Hotel.iOS.Interfaces;
 using Framework.Common;
 using Framework.Models;
 using Framework.Interfaces;
-using Hotel.iOS.Factories;
 using Hotel.iOS.Services;
 
 namespace Hotel.iOS
@@ -94,6 +93,8 @@ namespace Hotel.iOS
                         this.RequestedServiceItemsUILabel.Hidden = false;
                         this.RequestedServiceItemsUILabel.Text = iOSConstants.PleaseVerifyYourReservationFirst;
                         this.RequestedServicesUITableView.Hidden = true;
+                        this.RequestedServicesUIActivityIndicator.Hidden = true;
+                        this.RequestedServicesUIActivityIndicator.StopAnimating();
                     });
                 }
                 else
@@ -144,7 +145,6 @@ namespace Hotel.iOS
                         CheckForRequestedServices<DoNotDisturbRequest>(reservationCode);
                         CheckForRequestedServices<MealRequest>(reservationCode);
                         CheckForRequestedServices<AmenitiesRequest>(reservationCode);
-
                     }
                 }
             });
@@ -165,11 +165,12 @@ namespace Hotel.iOS
                     this.RequestedServices.AddRange(requestedServicesByTypeList);
                 }
 
+                this.RequestedServicesUIActivityIndicator.Hidden = true;
                 this.RequestedServicesUIActivityIndicator.StopAnimating();
 
                 if (this.RequestedServices.Any())
                 {
-                    this.RequestedServices = this.RequestedServices.OrderByDescending(x => Helpers.iOSUtils.GetDateFromUnixTimeMilliseconds(x.RequestTime)).ToList();
+                    this.RequestedServices = this.RequestedServices.OrderByDescending(x => iOSUtils.GetDateFromUnixTimeMilliseconds(x.RequestTime)).ToList();
 
                     this.RequestedServiceItemsUILabel.Hidden = true;
                     this.RequestedServiceItemsUILabel.Text = string.Empty;
@@ -214,7 +215,7 @@ namespace Hotel.iOS
 
                 if (snapshot != null && snapshot.HasChildren)
                 {
-                    requestedServicesForType.AddRange(GetRequestedServicesModel<T>(snapshot));
+                    requestedServicesForType.AddRange(FirebaseHelpers.GetRequestedServicesModel<T>(snapshot));
                 }
 
                 RequestedServicesByTypeDictionary.TryAdd(typeof(T), requestedServicesForType);
@@ -232,93 +233,6 @@ namespace Hotel.iOS
                     HandleRequestedServices<T>(requestedServicesForType);
                 });
             });
-        }
-
-        private List<IRequestModel> GetRequestedServicesModel<T>(DataSnapshot snapShot) where T : IRequestModel
-        {
-            var serviceRequestModels = new List<IRequestModel>();
-
-            if (snapShot == null)
-                return serviceRequestModels;
-
-            if (typeof(T) == typeof(TransferRequest))
-            {
-                serviceRequestModels.AddRange(TransferRequestModelsFactory.FromFirebaseObjects(snapShot));
-            }
-            else if (typeof(T) == typeof(MealRequest))
-            {
-                serviceRequestModels.AddRange(MealRequestModelsFactory.FromFirebaseObjects(snapShot));
-            }
-            else if (typeof(T) == typeof(SunbedRequest))
-            {
-                serviceRequestModels.AddRange(SunbedRequestModelsFactory.FromFirebaseObjects(snapShot));
-            }
-            else if (typeof(T) == typeof(HotelShopRequest))
-            {
-                var basicServiceRequests = BasicServiceRequestModelsFactory.FromFirebaseObjects(snapShot);
-
-                List<HotelShopRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new HotelShopRequest(r)).ToList();
-
-                serviceRequestModels.AddRange(typedBasicServiceRequests);
-            }
-            else if (typeof(T) == typeof(EarlyCheckInRequest))
-            {
-                var basicServiceRequests = BasicServiceRequestModelsFactory.FromFirebaseObjects(snapShot);
-
-                List<EarlyCheckInRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new EarlyCheckInRequest(r)).ToList();
-
-                serviceRequestModels.AddRange(typedBasicServiceRequests);
-            }
-            else if (typeof(T) == typeof(LateCheckOutRequest))
-            {
-                var basicServiceRequests = BasicServiceRequestModelsFactory.FromFirebaseObjects(snapShot);
-
-                List<LateCheckOutRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new LateCheckOutRequest(r)).ToList();
-
-                serviceRequestModels.AddRange(typedBasicServiceRequests);
-            }          
-            else if (typeof(T) == typeof(BaggageRequest))
-            {
-                var basicServiceRequests = BasicServiceRequestModelsFactory.FromFirebaseObjects(snapShot);
-
-                List<BaggageRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new BaggageRequest(r)).ToList();
-
-                serviceRequestModels.AddRange(typedBasicServiceRequests);
-            }
-            else if (typeof(T) == typeof(ACOnDemandRequest))
-            {
-                var basicServiceRequests = BasicServiceRequestModelsFactory.FromFirebaseObjects(snapShot);
-
-                List<ACOnDemandRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new ACOnDemandRequest(r)).ToList();
-
-                serviceRequestModels.AddRange(typedBasicServiceRequests);
-            }
-            else if (typeof(T) == typeof(WineRequest))
-            { 
-                serviceRequestModels.AddRange(WineRequestModelsFactory.FromFirebaseObjects(snapShot));
-            }
-            else if (typeof(T) == typeof(BreakfastRequest))
-            {
-                serviceRequestModels.AddRange(BreakfastRequestModelFactory.FromFirebaseObjects(snapShot));
-            }
-            else if (typeof(T) == typeof(DoNotDisturbRequest))
-            {
-                var basicServiceRequests = BasicServiceRequestModelsFactory.FromFirebaseObjects(snapShot);
-
-                List<DoNotDisturbRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new DoNotDisturbRequest(r)).ToList();
-
-                serviceRequestModels.AddRange(typedBasicServiceRequests);
-            }
-            else if (typeof(T) == typeof(AmenitiesRequest))
-            {
-                var basicServiceRequests = BasicServiceRequestModelsFactory.FromFirebaseObjects(snapShot);
-
-                List<AmenitiesRequest> typedBasicServiceRequests = basicServiceRequests.Select(r => new AmenitiesRequest(r)).ToList();
-
-                serviceRequestModels.AddRange(typedBasicServiceRequests);
-            }
-
-            return serviceRequestModels;
         }
 
         public void Activated()

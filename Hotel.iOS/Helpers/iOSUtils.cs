@@ -15,7 +15,7 @@ namespace Hotel.iOS.Helpers
 {
     public static class iOSUtils
     {
-        public static async Task<string> GetJson(string url, CancellationToken cancellationToken,Dictionary<string, string> headers = null, int minutesTimeout = 5)
+        public static async Task<string> GetJson(string url, CancellationToken cancellationToken, Dictionary<string, string> headers = null, int minutesTimeout = 5)
         {
             try
             {
@@ -35,7 +35,7 @@ namespace Hotel.iOS.Helpers
 
                     cancellationToken.ThrowIfCancellationRequested();
 
-                    using (var response = await client.GetAsync(url,cancellationToken))
+                    using (var response = await client.GetAsync(url, cancellationToken))
                     {
                         jsonStringResult = await response.Content.ReadAsStringAsync().WithCancellation(cancellationToken);
                     }
@@ -44,15 +44,15 @@ namespace Hotel.iOS.Helpers
                 return jsonStringResult;
             }
             catch (Exception ex) when (ex is OperationCanceledException)
-            {                
-               
+            {
+
             }
             catch (Exception ex) when (ex is WebException exception && exception.Status == WebExceptionStatus.RequestCanceled)
             {
-               
+
             }
             catch (Exception ex)
-            {                
+            {
                 Crashes.TrackError(ex);
             }
             return default;
@@ -102,11 +102,12 @@ namespace Hotel.iOS.Helpers
             return default;
         }
 
-        public static async Task<Tuple<bool,string>> GetJsonAsync(string url, CancellationToken cancellationToken, Dictionary<string, string> headers = null, int minutesTimeout = 5)
+        public static async Task<Tuple<bool, string, HttpStatusCode?>> GetJsonAsync(string url, CancellationToken cancellationToken, Dictionary<string, string> headers = null, int minutesTimeout = 5)
         {
             try
             {
                 bool result;
+                HttpStatusCode statusCode;
                 string jsonStringResult;
 
                 using (var client = new HttpClient())
@@ -126,11 +127,13 @@ namespace Hotel.iOS.Helpers
                     using (var response = await client.GetAsync(url, cancellationToken))
                     {
                         result = response.IsSuccessStatusCode;
+                        statusCode = response.StatusCode;
                         jsonStringResult = await response.Content.ReadAsStringAsync().WithCancellation(cancellationToken);
+
                     }
                 }
 
-                return new Tuple<bool, string>(result, jsonStringResult);
+                return new Tuple<bool, string, HttpStatusCode?>(result, jsonStringResult, statusCode);
             }
             catch (Exception ex) when (ex is OperationCanceledException)
             {
@@ -144,7 +147,7 @@ namespace Hotel.iOS.Helpers
             {
                 Crashes.TrackError(ex);
             }
-            return new Tuple<bool, string>(false, null);
+            return new Tuple<bool, string, HttpStatusCode?>(false, null, null);
         }
 
         public static async Task<string> PostJson(string url, string jsonString, CancellationToken cancellationToken, Dictionary<string, string> headers = null, int minutesTimeout = 5)
@@ -284,7 +287,7 @@ namespace Hotel.iOS.Helpers
                 greeceTime = gmtTime.AddHours(3);
             }
 
-            return greeceTime;            
+            return greeceTime;
         }
 
         public static long GetCurrentUnixTimeInMilliseconds()
@@ -399,7 +402,7 @@ namespace Hotel.iOS.Helpers
                 Crashes.TrackError(ex);
             }
             return poly;
-        }       
+        }
     }
 
     public static class NSDateExtensions
@@ -419,5 +422,5 @@ namespace Hotel.iOS.Helpers
             var date = NSDate.FromTimeIntervalSinceReferenceDate((utcDateTime - reference).TotalSeconds);
             return date;
         }
-    }   
+    }
 }

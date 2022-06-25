@@ -17,7 +17,6 @@ namespace Hotel.iOS
     {
         private bool _requestedLocationPermissions;
         private CancellationTokenSource _servicesCts;
-        private CLLocationManager _CCLocationManager;
         private ClickRegulator ClickButtonRequlator { get; set; }
 
         public ServicesViewController(IntPtr handle) : base(handle)
@@ -49,6 +48,7 @@ namespace Hotel.iOS
             this.NavigationController.NavigationBar.Hidden = true;
 
             BindSubscriptions();
+            InitFlow();
         }
 
         public override void ViewWillDisappear(bool animated)
@@ -68,6 +68,7 @@ namespace Hotel.iOS
         public override void Activated()
         {
             BindSubscriptions();
+            InitFlow();
             base.Activated();
         }
 
@@ -92,13 +93,37 @@ namespace Hotel.iOS
             this.HotelShopUIBotton.TouchUpInside += HotelShopUIBotton_TouchUpInside;
             this.CoctailUIButton.TouchUpInside += CoctailUIButton_TouchUpInside;
 
-            if (_CCLocationManager == null)
-            {
-                _CCLocationManager = new CLLocationManager();
-                _CCLocationManager.AuthorizationChanged += CCLocationManagerAuthorizationChanged;
-            }
-
             base.BindSubscriptions();
+        }
+
+        public void InitFlow()
+        {
+            if (_requestedLocationPermissions)
+            {
+                _requestedLocationPermissions = false;
+
+                try
+                {
+                    MainThread.BeginInvokeOnMainThread(async () =>
+                    {
+                        var status = await Permissions.CheckStatusAsync<Permissions.LocationWhenInUse>();
+
+                        if (status == PermissionStatus.Granted)
+                        {
+                            GoToTransferRequestViewController(requestedLocationPermissions: false);
+                            return;
+                        }
+                        else
+                        {                           
+                            ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.DisabledLocationPermissions);
+                        }
+                    });
+                }
+                catch (Exception ex)
+                {
+                    Crashes.TrackError(ex);
+                }
+            }
         }
 
         private void CoctailUIButton_TouchUpInside(object sender, EventArgs e)
@@ -128,7 +153,7 @@ namespace Hotel.iOS
 
         private void MealRequestUIButton_TouchUpInside(object sender, EventArgs e)
         {
-            if (this.ClickButtonRequlator.GetAndSet(nameof(ServicesViewController),preventOtherClicks:true))
+            if (this.ClickButtonRequlator.GetAndSet(nameof(ServicesViewController), preventOtherClicks: true))
                 return;
 
             ServicesProvider.MealRequestBasket.ClearBasket();
@@ -234,47 +259,12 @@ namespace Hotel.iOS
             this._servicesCts?.Dispose();
             this._servicesCts = null;
 
-            if (!_requestedLocationPermissions)
-            {
-                if (_CCLocationManager != null)
-                {
-                    _CCLocationManager.AuthorizationChanged -= CCLocationManagerAuthorizationChanged;
-                    _CCLocationManager = null;
-                }
-            }
-
             base.DisposeSubscriptions();
-        }
-
-        private void CCLocationManagerAuthorizationChanged(object obj1, CLAuthorizationChangedEventArgs e)
-        {
-            Task.Run(async () =>
-            {
-
-                var status = await Permissions.CheckStatusAsync<Permissions.LocationWhenInUse>();
-
-                if (_requestedLocationPermissions)
-                {
-                    _requestedLocationPermissions = false;
-                    if (status == PermissionStatus.Granted)
-                    {
-                        GoToTransferRequestViewController(requestedLocationPermissions: true);
-                    }
-                    else
-                    {
-                        Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
-                        {
-                            BindSubscriptions();
-                            ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.DisabledLocationPermissions);
-                        });
-                    }
-                }
-            });
-        }
+        }      
 
         private void GoToTransferRequestViewController(bool requestedLocationPermissions)
         {
-            Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+            MainThread.BeginInvokeOnMainThread(() =>
             {
                 if (!((UIApplication.SharedApplication.Delegate as AppDelegate)?.Window?.RootViewController is MainController mainController))
                     return;
@@ -322,7 +312,7 @@ namespace Hotel.iOS
                 }
                 else if (status == PermissionStatus.Denied || status == PermissionStatus.Disabled || status == PermissionStatus.Restricted)
                 {
-                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                    MainThread.BeginInvokeOnMainThread(() =>
                     {
                         ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.DisabledLocationPermissions);
                     });

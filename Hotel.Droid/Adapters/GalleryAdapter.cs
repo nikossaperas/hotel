@@ -38,12 +38,14 @@ namespace Hotel.Droid.Adapters
 
 				galleryViewHolder.Image.SetImageDrawable(null);
 
+				int imagePixelsWidth = holder.ItemView.Context.Resources.DisplayMetrics.WidthPixels;
+
 				Task.Run(async () =>
 				{
 					try
 					{
 						await ImageService.Instance
-							.LoadUrl(Urls.GetHouseImageUrl(imageName, 100, UIHelper.GetResizeImageWidth(imageName), UIHelper.GetResizeImageHeight(imageName)))
+							.LoadUrl(Urls.GetHouseImageUrl(imageName, 100, imagePixelsWidth, 0))
 							.Success(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.Home.ToString(), imageName); })
 							.Retry(3)
 							.CacheKey(imageName)

@@ -25,6 +25,11 @@ namespace Api.Interfaces
 		Task<bool> DeleteCollection<T>() where T: IRequestModel;
 
 		Task ReconcilePendingServiceRequests<T>() where T : IRequestModel;
+
 		Task ClearServiceRequests<T>() where T : IRequestModel;
+
+		Task AutoDeclineBasicServiceRequests();
+
+		Task AutoDeclineServiceRequests();
 	}
 }

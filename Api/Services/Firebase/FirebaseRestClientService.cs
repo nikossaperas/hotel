@@ -27,7 +27,7 @@ namespace Api.Services.Firebase
 			this.HttpRequestService = httpRequestService;
 
 			string contentRootPath = webHostEnvironment.ContentRootPath;
-			string pathToJson = contentRootPath + "\\Config\\FirebaseServiceAccount.json";
+			string pathToJson = Path.Combine(contentRootPath,"Config", "FirebaseServiceAccount.json");
 			string jsonContent;
 			using (StreamReader stream = new StreamReader(pathToJson))
 			{
@@ -35,19 +35,19 @@ namespace Api.Services.Firebase
 			}
 
 			Credential = GoogleCredential.FromJson(jsonContent).CreateScoped(new string[]
-			{"https://www.googleapis.com/auth/firebase.database",
-				"https://www.googleapis.com/auth/userinfo.email" });
+			{"https://www.googleapis.com/auth/firebase.database","https://www.googleapis.com/auth/userinfo.email" });
 
 			this.Logger = logger;
 
-			this.RequestsArchiveTemplatePath = contentRootPath + "\\RequestsArchives\\{0}\\{1}.txt";
+			this.RequestsArchiveTemplatePath = Path.Combine(contentRootPath, "RequestsArchives");
 		}
 
 		public async Task DeleteCollectionItem<T>(T entry) where T : IRequestModel
 		{
 			try
 			{
-				File.WriteAllText(string.Format(this.RequestsArchiveTemplatePath, typeof(T).Name, entry.Key), JsonConvert.SerializeObject(entry));
+				string path = Path.Combine(this.RequestsArchiveTemplatePath, typeof(T).Name, entry.Key + ".txt");
+				File.WriteAllText(path, JsonConvert.SerializeObject(entry));
 			}
 			catch (Exception ex)
 			{

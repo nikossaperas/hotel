@@ -42,8 +42,9 @@ namespace Hotel.iOS
 					return;
 
 				mykonosPopoverMenuViewController.ModalPresentationStyle = UIModalPresentationStyle.Popover;
-				//TODO:Set this height equal to (44 * number of buttons)+ margins - what is the width?... maybe (ScreenWidth/2) * 0.8 ??
-				mykonosPopoverMenuViewController.PreferredContentSize = new CoreGraphics.CGSize(166, 231);
+				//Set this Height equal to (44 * number of buttons) + margins and Width equal to ScreenWidth * 0.5				
+				var popoverHeight = (44 * 4) + (11 * 5); //results in 231 as set in the layout 
+				mykonosPopoverMenuViewController.PreferredContentSize = new CoreGraphics.CGSize(UIHelpers.GetScreenWidth() * 0.5, popoverHeight);
 				var mykonosTabBarButton = this.TabBar.Subviews.ToList().Last();
 
 				mykonosPopoverMenuViewController.PopoverPresentationController.Delegate = new PopoverViewDelegate();

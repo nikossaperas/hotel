@@ -1618,7 +1618,12 @@ namespace Hotel.iOS
 			protected override void Dispose(bool disposing)
 			{
 				this.ClickListener = null;
-				this.PickUpCell.PickUpLocationButton.TouchUpInside -= PickUpLocationButton_TouchUpInside;
+
+				MainThread.BeginInvokeOnMainThread(() => {
+					if(this.PickUpCell?.PickUpLocationButton != null)
+					   this.PickUpCell.PickUpLocationButton.TouchUpInside -= PickUpLocationButton_TouchUpInside;
+				});
+
 				base.Dispose(disposing);
 			}
 		}
@@ -1696,7 +1701,12 @@ namespace Hotel.iOS
 			protected override void Dispose(bool disposing)
 			{
 				this.ClickListener = null;
-				this.DestinationCell.DestinationLocationButton.TouchUpInside -= DestinationLocationButton_TouchUpInside;
+
+				MainThread.BeginInvokeOnMainThread(() => {
+					if(this.DestinationCell?.DestinationLocationButton!=null)
+						this.DestinationCell.DestinationLocationButton.TouchUpInside -= DestinationLocationButton_TouchUpInside;
+				});				
+
 				base.Dispose(disposing);
 			}
 		}
@@ -1775,7 +1785,12 @@ namespace Hotel.iOS
 			protected override void Dispose(bool disposing)
 			{
 				this.ClickListener = null;
-				this.RequestTransferCell.SendTransferRequestButton.TouchUpInside -= SendTransferRequestButton_TouchUpInside;
+
+				MainThread.BeginInvokeOnMainThread(() => {
+					if(this.RequestTransferCell?.SendTransferRequestButton!=null)
+						this.RequestTransferCell.SendTransferRequestButton.TouchUpInside -= SendTransferRequestButton_TouchUpInside;
+				});
+
 				base.Dispose(disposing);
 			}
 		}

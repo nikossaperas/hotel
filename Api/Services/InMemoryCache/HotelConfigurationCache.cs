@@ -53,8 +53,9 @@ namespace Api.Services.InMemoryCache
 			try
 			{
 				MemoryCacheEntryOptions cacheEntryOptions = new MemoryCacheEntryOptions()
-						.SetPriority(CacheItemPriority.NeverRemove);
-			
+						.SetPriority(CacheItemPriority.NeverRemove)
+						.SetAbsoluteExpiration(TimeSpan.FromDays(365));
+
 				this.MemoryCache.Set(HotelConfigurationKey, cachedObject, cacheEntryOptions);
 			}
 			catch (Exception ex)

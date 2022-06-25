@@ -142,7 +142,7 @@ namespace Hotel.iOS
                     //Show Snackbar!
                     TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
                     {
-                        Duration = TimeSpan.FromSeconds(Framework.Common.Constants.AlertShowDurationSeconds),
+                        Duration = TimeSpan.FromSeconds(Framework.Common.Constants.AlertShowDurationSecondsShort),
                         BottomMargin = UIHelpers.GetSnackBarBottomMargin()
                     };
                     messageSnackBar.Show();
@@ -339,12 +339,12 @@ namespace Hotel.iOS
             this.WinesCollectionView.ReloadData();
             
             BarProducts barProducts = ServicesProvider.WineRequestBasket.GetMenuModel();
-            if (barProducts == null || this.SelectedCategoryIndex == null)
+            if (barProducts?.ProductCategories == null || this.SelectedCategoryIndex == null)
             {
                 //Show Snackbar!
                 TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
                 {
-                    Duration = TimeSpan.FromSeconds(Framework.Common.Constants.AlertShowDurationSeconds),
+                    Duration = TimeSpan.FromSeconds(Framework.Common.Constants.AlertShowDurationSecondsShort),
                     BottomMargin = UIHelpers.GetSnackBarBottomMargin()
                 };
                 messageSnackBar.Show();
@@ -457,7 +457,7 @@ namespace Hotel.iOS
             //Show Snackbar!
             TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.CategoryItemNotAvailiable)
             {
-                Duration = TimeSpan.FromSeconds(Framework.Common.Constants.AlertShowDurationSeconds),
+                Duration = TimeSpan.FromSeconds(Framework.Common.Constants.AlertShowDurationSecondsShort),
                 BottomMargin = UIHelpers.GetSnackBarBottomMargin()
             };
             messageSnackBar.Show();

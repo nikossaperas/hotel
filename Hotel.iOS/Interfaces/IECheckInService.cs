@@ -1,13 +1,15 @@
-﻿namespace Hotel.iOS.Interfaces
+﻿using System.Threading.Tasks;
+
+namespace Hotel.iOS.Interfaces
 {
     public interface IECheckInService
     {
-        bool IsECheckinServiceCompleted();
-        void CompleteECheckIn();
+        Task<bool> IsECheckinServiceCompleted();
+        Task CompleteECheckIn();
         void ResetECheckIn();        
         bool IsECheckinServiceUploadCompleted();        
         void CompleteECheckInUplaod();
         void ResetECheckInUplaod();
-        void CheckECheckInSubmition();
+        Task<bool> CheckECheckInSubmition();
     }
 }

@@ -210,7 +210,7 @@ namespace Hotel.iOS
 					//Show Snackbar!
 					TTGSnackbar messageSnackBar = new TTGSnackbar($"Maximum daily sunbed reservations is {Constants.MaxSunbedReservationsPerDay}.")
 					{
-						Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSeconds),
+						Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
 						BottomMargin = UIHelpers.GetSnackBarBottomMargin()
 					};
 					messageSnackBar.Show();

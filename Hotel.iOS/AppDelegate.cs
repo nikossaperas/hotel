@@ -18,6 +18,8 @@ using Hotel.iOS.Services;
 using Hotel.iOS.Interfaces;
 using Framework.Common;
 using Framework.Helpers;
+using System.IO;
+using Xamarin.Essentials;
 
 namespace Hotel.iOS
 {
@@ -36,11 +38,11 @@ namespace Hotel.iOS
             set;
         }
 
-        public Action BackgroundSessionCompletionHandler;
-
+        public Action ECheckInDocumentsBackgroundSessionCompletionHandler;
+        
         public override void HandleEventsForBackgroundUrl(UIApplication application, string sessionIdentifier, Action completionHandler)
         {
-            this.BackgroundSessionCompletionHandler = completionHandler;
+            this.ECheckInDocumentsBackgroundSessionCompletionHandler = completionHandler;
         }
 
         public override bool FinishedLaunching(UIApplication application, NSDictionary launchOptions)
@@ -165,7 +167,7 @@ namespace Hotel.iOS
                 {
                     notification = new GoodbyeNotification { Message = iOSConstants.GoodbyeNotificationText, Id = eventId };
                 }
-                else if(id == (int)Enums.NotificationType.DidYouKnow)
+                else if (id == (int)Enums.NotificationType.DidYouKnow)
                 {
                     notification = new DidYouKnowNotification { Message = iOSConstants.DidYouKnowNotificationText, Id = eventId };
                 }
@@ -352,7 +354,7 @@ namespace Hotel.iOS
         public override void WillEnterForeground(UIApplication application)
         {
             // Called as part of the transiton from background to active state.
-            // Here you can undo many of the changes made on entering the background.           
+            // Here you can undo many of the changes made on entering the background.
         }
 
         public override void OnActivated(UIApplication application)
@@ -361,6 +363,7 @@ namespace Hotel.iOS
             // If the application was previously in the background, optionally refresh the user interface.
             ImageService.Instance.SetExitTasksEarly(false);
             Activated();
+            RetryECheckInDocumentsUpload();
         }
 
         public override void WillTerminate(UIApplication application)
@@ -374,7 +377,6 @@ namespace Hotel.iOS
             {
                 await ImageService.Instance.InvalidateCacheAsync(FFImageLoading.Cache.CacheType.Memory);
             });
-            base.ReceiveMemoryWarning(application);
         }
 
         private void SetUpAppCenter()
@@ -422,6 +424,28 @@ namespace Hotel.iOS
 
             ServicesProvider.AlertProvider?.Dismiss();
         }
+
+        private void RetryECheckInDocumentsUpload()
+        {
+            Task.Run(async () => {
+
+                string localpath = Path.Combine(FileSystem.CacheDirectory, "tempfile.txt");
+                string body = File.ReadAllText(localpath);
+
+                if (string.IsNullOrEmpty(body))
+                    return;
+
+                string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+
+                string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();
+
+                if (string.IsNullOrEmpty(serverAPIToken) || string.IsNullOrEmpty(firebaseUserToken))
+                    return;
+
+                ECheckInSubmitViewController.StartUploadingProcess(serverAPIToken,firebaseUserToken,body);
+
+            });            
+        }      
     }
 }
 

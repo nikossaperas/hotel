@@ -37,8 +37,8 @@ namespace Hotel.iOS
         {
             base.ViewWillAppear(animated);
 
-            this.NavigationController.NavigationBar.Hidden = false;
             this.Title = Option.ToString();
+            this.NavigationController.NavigationBar.Hidden = false;
 
             BindSubscriptions();
             InitFlow();

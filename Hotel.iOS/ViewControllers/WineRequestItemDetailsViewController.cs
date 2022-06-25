@@ -1,23 +1,29 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using FFImageLoading;
 using Framework.Common;
 using Framework.Helpers;
+using Framework.Interfaces;
 using Framework.Models;
 using Hotel.iOS.Helpers;
+using Hotel.iOS.Interfaces;
 using Hotel.iOS.Services;
+using TTGSnackBar;
 using UIKit;
 using Xamarin.Essentials;
 using static Hotel.iOS.Helpers.NativeDisposer;
 
 namespace Hotel.iOS
 {
-	public partial class WineRequestItemDetailsViewController : AbstractViewController
+	public partial class WineRequestItemDetailsViewController : AbstractViewController, IFirebaseRequestEventListener
 	{
 		public string ProductId { get; set; }
 		private BarProduct BarProduct { get; set; }
 		private UILabel BasketItemsCountBadgeUILabel { get; set; }
+		private ClickRegulator AddToBasketButtonClickRequlator { get; set; }
+		private ServiceRequestLimitsChecker ServiceRequestLimitsChecker { get; set; }
 
 		public WineRequestItemDetailsViewController(IntPtr handle) : base(handle)
 		{
@@ -117,9 +123,11 @@ namespace Hotel.iOS
 			else
 				this.ProductImageView.Image = null;
 
+			this.OKButtonActivityIndicator.Hidden = true;
+			this.OKButtonActivityIndicator.StopAnimating();
+
 			Task.Run(async () =>
 			{
-
 				UIImage uiImage = await ImageService.Instance
 						 .LoadUrl(Urls.GetBarProductImageUrl(this.BarProduct.Image, imagePixelsWidth, imagePixelsHeight))
 						 .DownSample(imagePixelsWidth, imagePixelsHeight)
@@ -146,18 +154,28 @@ namespace Hotel.iOS
 			this.OKButton.TouchUpInside += OKButton_TouchUpInside;
 			this.BasketButton.TouchUpInside += BasketButton_TouchUpInside;
 
+			this.AddToBasketButtonClickRequlator = new ClickRegulator();
+			this.ServiceRequestLimitsChecker = new ServiceRequestLimitsChecker();
+
 			base.BindSubscriptions();
 		}
 
 		private async void OKButton_TouchUpInside(object sender, EventArgs e)
 		{
+			if (this.AddToBasketButtonClickRequlator.GetAndSet(nameof(OKButton_TouchUpInside)))
+				return;
+
 			if (!await ServicesProvider.Account.ValidReservation())
 			{
 				ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseVerifyYourReservationFirst);
+				this.AddToBasketButtonClickRequlator.Reset(nameof(OKButton_TouchUpInside));
+				return;
 			}
 			else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
 			{
 				ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.ExpiredReservation);
+				this.AddToBasketButtonClickRequlator.Reset(nameof(OKButton_TouchUpInside));
+				return;
 			}
 			else
 			{
@@ -171,15 +189,32 @@ namespace Hotel.iOS
 					if (ServicesProvider.FirebaseClient.User == null)
 					{ 
 						ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
+						this.AddToBasketButtonClickRequlator.Reset(nameof(OKButton_TouchUpInside));
 						return;
 					}					
-				}		
-				
-				var barBasketProduct = new BarBasketProduct(this.BarProduct);
-				barBasketProduct.Quantity = int.Parse(this.QuantityLabel.Text);
-				ServicesProvider.WineRequestBasket.AddItemToBasket(barBasketProduct);
-				(UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
+				}
+
+				bool shouldLimitServiceRequests = await ServiceRequestLimitsChecker?.ShouldLimitServiceRequests(Enums.RoomServices.Wine.ToString());
+				if (!shouldLimitServiceRequests)
+				{
+					AddToBasket();
+					(UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
+				}
+				else
+				{
+					this.OKButtonActivityIndicator.Hidden = false;
+					this.OKButtonActivityIndicator.StartAnimating();
+
+					this.ServiceRequestLimitsChecker.CountRequestedServices(this);
+				}
 			}
+		}
+
+		private void AddToBasket()
+        {
+			var barBasketProduct = new BarBasketProduct(this.BarProduct);
+			barBasketProduct.Quantity = int.Parse(this.QuantityLabel.Text);
+			ServicesProvider.WineRequestBasket.AddItemToBasket(barBasketProduct);
 		}
 
 		private void BasketButton_TouchUpInside(object sender, EventArgs e)
@@ -216,6 +251,12 @@ namespace Hotel.iOS
 			this.BasketItemsCountBadgeUILabel?.Dispose();
 			this.BasketItemsCountBadgeUILabel = null;
 
+			this.AddToBasketButtonClickRequlator?.Dispose();
+			this.AddToBasketButtonClickRequlator = null;
+
+			this.ServiceRequestLimitsChecker?.Dispose();
+			this.ServiceRequestLimitsChecker = null;
+
 			base.DisposeSubscriptions();
 		}
 
@@ -224,5 +265,31 @@ namespace Hotel.iOS
 			//Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(WineRequestViewController));
 			base.Dispose(disposing);
 		}
-	}
+
+        public void HandleRequestedServices(Type type, List<IRequestModel> serviceModels)
+        {
+			if (!UIHelpers.IsViewControllerVisible(this))
+				return;
+
+			this.OKButtonActivityIndicator.Hidden = true;
+			this.OKButtonActivityIndicator.StopAnimating();
+
+			if (!this.ServiceRequestLimitsChecker.IsServiceRequestLimitReached(serviceModels))
+			{
+				AddToBasket();
+				(UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
+			}
+			else
+			{
+				TTGSnackbar messageSnackbar = new TTGSnackbar(iOSConstants.ServiceRequestLimitReached)
+				{
+					Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
+					BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+				};
+				messageSnackbar.Show();
+
+				this.AddToBasketButtonClickRequlator.Reset(nameof(OKButton_TouchUpInside));
+			}
+		}
+    }
 }

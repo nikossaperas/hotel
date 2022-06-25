@@ -21,11 +21,11 @@ namespace Api.Controllers
 
 		[Route("GetMealMenu")]
 		[HttpGet]
-		public IActionResult Get()
+		public async Task<IActionResult> Get()
 		{
 			try
 			{
-				return new JsonResult(this.MealMenuService.GetMealMenu());
+				return new JsonResult(await this.MealMenuService.GetMealMenu());
 			}
 			catch (Exception)
 			{

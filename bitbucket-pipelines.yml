@@ -13,19 +13,18 @@
 # NOTE: Pay no attention to the image utilized below. I chose dotnet, but it probably doesn't matter
 #       which one you choose since it is script which means we'll be working "from the shell" anyway.
 # -----
-image: mcr.microsoft.com/dotnet/core/sdk:3.1
+image: mcr.microsoft.com/dotnet/sdk:6.0
 
 pipelines:
   custom:
     syncMasterWithBeta:      
       - step:
-         name: Merge beta to master build and push
-         caches: 
-          - dotnetcore          
+         name: Merge beta to master build and push                 
          script:
           - export MergedAndBuildFlag=false
           - apt-get update -y
           - apt-get install git -y
+          - apt-get install -y ssh
           - mkdir repos
           - cd repos         
           - git clone git@bitbucket.org:$BITBUCKET_REPO_FULL_NAME
@@ -47,6 +46,7 @@ pipelines:
          script:
           - apt-get update -y
           - apt-get install git -y
+          - apt-get install -y ssh
           - mkdir repos
           - cd repos
           # full name variable used to make things generic
@@ -60,7 +60,5 @@ pipelines:
           - git push
       - step:
          name: Build Api project
-         caches: 
-          - dotnetcore
          script:
           - dotnet build Api/Api.csproj

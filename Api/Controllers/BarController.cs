@@ -6,31 +6,26 @@ using System;
 using System.Threading.Tasks;
 using Api.Filters;
 using Framework.Common;
-using System.Diagnostics;
-using Microsoft.Extensions.Logging;
-using Framework.Helpers;
-using System.Collections.Generic;
 
 namespace Api.Controllers
 {
 	public class BarController : ControllerBase
 	{
-		private ILogger<BarController> Logger { get; set; }
+		
 		private IBarService BarService {get;set;}
 
-		public BarController(ILogger<BarController> logger, IBarService barService)
-		{
-			this.Logger = logger;
+		public BarController(IBarService barService)
+		{			
 			this.BarService = barService;
 		}
 		
 		[Route("GetBarProducts")]
 		[HttpGet]
-		public IActionResult GetBarProducts()
+		public async Task<IActionResult> GetBarProducts()
 		{
 			try
 			{
-				return new JsonResult(this.BarService.GetBarProducts());
+				return new JsonResult(await this.BarService.GetBarProducts());
 			}
 			catch (Exception)
 			{
