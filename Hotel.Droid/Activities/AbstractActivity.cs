@@ -8,6 +8,7 @@ using AndroidX.AppCompat.App;
 using FFImageLoading;
 using Google.Android.Material.Snackbar;
 using System.Threading.Tasks;
+//
 
 namespace Hotel.Droid.Activities
 {
