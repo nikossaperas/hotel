@@ -4,7 +4,7 @@
 <dict>
 	<key>keychain-access-groups</key>
 	<array>
-		<string>$(AppIdentifierPrefix)com.RealTimeMechanics.Hotel.ios</string>
+		<string>$(AppIdentifierPrefix)com.RealTimeMechanics.AnatoliaHotel.ios</string>
 	</array>
 	<key>aps-environment</key>
 	<string>development</string>

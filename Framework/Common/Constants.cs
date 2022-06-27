@@ -5,10 +5,10 @@ namespace Framework.Common
 {
 	public static class Constants
 	{
-		public static string HotelName = "Imperial Hotel";
+		public static string HotelName = "Anatolia Hotel";
 		public static string HotelAdministrationMail = "nikossaperas@gmail.com";
-		public static string MailTo = "support@realtimemechanics.com";
-		public static string ContactPhone = "+306942487224";
+		public static string MailTo = "info@hotelanatolia.gr";
+		public static string ContactPhone = "+306977485013";
 		public static int HotelRoomNumbers = 99;
 		public static string ApplicationDomain = "www.realtimemechanics.com";
 		public static string ApplicationMailerFrom = "ImperialHotel@realtimemechanics.com";//the domain mail must be verified with SendGrid and the mailer User must be also added to the domain provider.
@@ -16,8 +16,8 @@ namespace Framework.Common
 		public static int ThrottleMillisecondsSecondsDuration = 1500;
 		public static int ThrottleMillisecondsSecondsNormalDuration = 500;
 		public static int ThrottleMillisecondsSecondsCurrentLocationDuration = 1000;
-		public static double HotelLatitude = 37.459209;
-		public static double HotelLongitude = 25.400639;
+		public static double HotelLatitude = 37.44642285846638;
+		public static double HotelLongitude = 25.394822203698766;
 		public static double MykonosCenterLatitude = 37.451182;
 		public static double MykonosCenterLongitude = 25.387066;
 		public static int TransferCostPerKilometer = 3;

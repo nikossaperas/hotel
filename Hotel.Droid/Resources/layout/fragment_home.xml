@@ -94,7 +94,7 @@
                         android:padding="10dp"
                         android:background="@drawable/button_border_background_left"
                         android:textColor="@drawable/button_text_color"
-                        android:text="Double"/>
+                        android:text="Standard"/>
 
                     <Button
                         android:id="@+id/fragment_home_room_types_two_button"
@@ -108,7 +108,7 @@
                         android:padding="10dp"
                         android:background="@drawable/button_border_background_top_bottom"
                         android:textColor="@drawable/button_text_color"
-                        android:text="Double Deluxe"/>
+                        android:text="Superior"/>
 
                     <Button
                         android:id="@+id/fragment_home_room_types_three_button"

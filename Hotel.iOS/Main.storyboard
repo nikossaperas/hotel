@@ -1124,8 +1124,8 @@
                                                         <constraint firstAttribute="height" constant="44" id="PQu-0W-5BR"/>
                                                     </constraints>
                                                     <segments>
-                                                        <segment title="Double"/>
-                                                        <segment title="Deluxe Double"/>
+                                                        <segment title="Standard"/>
+                                                        <segment title="Superior"/>
                                                         <segment title="Souite"/>
                                                     </segments>
                                                     <color key="tintColor" red="0.137105822563171" green="0.25350478291511502" blue="0.34974652528762801" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -1158,7 +1158,7 @@
                                             <rect key="frame" x="0.0" y="0.0" width="414" height="44"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Welcome to Imperial Hotel!" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Qo6-wY-HGQ">
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Welcome to Anatolia Hotel!" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Qo6-wY-HGQ">
                                                     <rect key="frame" x="0.0" y="0.0" width="414" height="44"/>
                                                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                     <accessibility key="accessibilityConfiguration">
@@ -1189,20 +1189,20 @@
                                         <edgeInsets key="layoutMargins" top="0.0" left="0.0" bottom="0.0" right="0.0"/>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="WelcomeTextTableViewCell" id="tFN-gV-oBb">
-                                        <rect key="frame" x="0.0" y="192.5" width="414" height="218"/>
+                                        <rect key="frame" x="0.0" y="192.5" width="414" height="238"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="tFN-gV-oBb" id="8DH-sh-b9e">
-                                            <rect key="frame" x="0.0" y="0.0" width="414" height="218"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="414" height="238"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lKe-pz-Teo" userLabel="WelcomeText">
-                                                    <rect key="frame" x="11" y="0.0" width="392" height="218"/>
+                                                    <rect key="frame" x="11" y="0.0" width="392" height="238"/>
                                                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" relation="greaterThanOrEqual" id="c3b-Nk-q3e"/>
                                                     </constraints>
                                                     <edgeInsets key="layoutMargins" top="0.0" left="0.0" bottom="0.0" right="0.0"/>
-                                                    <string key="text">Whether you are planning to visit Mykonos for summer vacation or business, Imperial Hotel can provide you with an ideal residence. It 's located in a quiet area at Ano Mera(the only village in Mykonos), just 15 minutes from town and few minutes drive from the island's most beautiful beaches. The house was build in 2016 and is composed from a superior villa and two houses.There is free parking area inside the premises while the property includes a farmyard with the family's orchard and olive trees.</string>
+                                                    <mutableString key="text">Anatolia Hotel is a modern property located in the picturesque village of Ano Mera. It is a 4 star hotel in Mykonos and offers all the amenities you could expect, in a family friendly environment. All rooms are elegantly modern and spacious, with views to the garden and swimming pool. They are fully equipped with all the amenities, promising a pleasant and comfortable stay. We strive to keep our hotel as inclusive as we can. Our Mini Suites are ideal for families. Moreover, some of our Standard Rooms are designed to accommodate people with special needs.</mutableString>
                                                     <fontDescription key="fontDescription" name="Laila-Medium" family="Laila Medium" pointSize="17"/>
                                                     <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
                                                     <nil key="highlightedColor"/>
@@ -1222,7 +1222,7 @@
                                         <edgeInsets key="layoutMargins" top="0.0" left="8" bottom="0.0" right="8"/>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="FloralTableViewCell" rowHeight="80" id="IXl-lQ-dDx">
-                                        <rect key="frame" x="0.0" y="410.5" width="414" height="80"/>
+                                        <rect key="frame" x="0.0" y="430.5" width="414" height="80"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="IXl-lQ-dDx" id="ncS-aC-qoC">
                                             <rect key="frame" x="0.0" y="0.0" width="414" height="80"/>
@@ -1248,7 +1248,7 @@
                                         <edgeInsets key="layoutMargins" top="11" left="8" bottom="11" right="8"/>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="MapTableViewCell" id="oXZ-2d-NqV" userLabel="MapTableViewCell" customClass="MapTableViewCell">
-                                        <rect key="frame" x="0.0" y="490.5" width="414" height="44"/>
+                                        <rect key="frame" x="0.0" y="510.5" width="414" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="oXZ-2d-NqV" id="BRj-86-2I7">
                                             <rect key="frame" x="0.0" y="0.0" width="414" height="44"/>
@@ -1306,7 +1306,7 @@
                                         </connections>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="DirectionsTitleTableViewCell" rowHeight="44" id="eBR-kV-OUf" userLabel="DirectionsTiteViewCell" customClass="AbstractTableViewCell">
-                                        <rect key="frame" x="0.0" y="534.5" width="414" height="44"/>
+                                        <rect key="frame" x="0.0" y="554.5" width="414" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="eBR-kV-OUf" id="Qy6-cC-FXz">
                                             <rect key="frame" x="0.0" y="0.0" width="414" height="44"/>
@@ -1341,14 +1341,14 @@
                                         <accessibility key="accessibilityConfiguration" identifier="DirectionsViewCell"/>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="DirectionsTextTableViewCell" id="OP6-kF-Voa" userLabel="DirectionsTextViewCell">
-                                        <rect key="frame" x="0.0" y="578.5" width="414" height="147.5"/>
+                                        <rect key="frame" x="0.0" y="598.5" width="414" height="167.5"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" clipsSubviews="YES" multipleTouchEnabled="YES" userInteractionEnabled="NO" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="OP6-kF-Voa" id="XXa-dC-mrz">
-                                            <rect key="frame" x="0.0" y="0.0" width="414" height="147.5"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="414" height="167.5"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oq8-Sc-rcj" userLabel="DirectionsText">
-                                                    <rect key="frame" x="11" y="0.0" width="392" height="59.5"/>
+                                                    <rect key="frame" x="11" y="0.0" width="392" height="79.5"/>
                                                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                     <accessibility key="accessibilityConfiguration">
                                                         <accessibilityTraits key="traits" staticText="YES" notEnabled="YES"/>
@@ -1356,7 +1356,7 @@
                                                     <constraints>
                                                         <constraint firstAttribute="height" relation="greaterThanOrEqual" id="PdR-T5-whJ"/>
                                                     </constraints>
-                                                    <string key="text">Imperial Hotel is located in Ano Mera region. On the way to Fokos beach, after the last crossroad it's the first house on your left!</string>
+                                                    <string key="text">From the airport or from the port. The easiest way to reach our hotel from the airport or the port is by taxi. It is a 10 to 15-minute ride either way and the taxi drops you off right in front of the hotel.</string>
                                                     <fontDescription key="fontDescription" name="Laila-Medium" family="Laila Medium" pointSize="17"/>
                                                     <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
                                                     <nil key="highlightedColor"/>
@@ -8031,7 +8031,7 @@
         <image name="Share" width="410" height="410"/>
         <image name="Souvenirs" width="556.5" height="372.5"/>
         <image name="SpeechBubbleAnswer" width="119.5" height="119.5"/>
-        <image name="SplashLogo" width="410" height="410"/>
+        <image name="SplashLogo" width="384" height="384"/>
         <image name="Sunbed" width="410" height="410"/>
         <image name="ThingsToDo" width="32" height="32"/>
         <image name="TopSunbed" width="184" height="184"/>

@@ -1,5 +1,5 @@
 <resources>
- <string name="app_name">Imperial Hotel</string>
+ <string name="app_name">Anatolia Hotel</string>
   <string name="navigation_drawer_open">Open navigation drawer</string>
   <string name="navigation_drawer_close">Close navigation drawer</string>
   <string name="action_settings">Settings</string>
@@ -172,13 +172,13 @@
 
   <string name="WelcomeText">
     &lt;br/>
-    &lt;b>Welcome to Imperial Hotel!&lt;/b> &lt;br/>
-    Whether you are planning to visit Mykonos for summer vacation or business, Imperial Hotel can provide you with an ideal residence. It\'s located in a quiet area at Ano Mera(the only village in Mykonos), just 15 minutes from town and few minutes drive from the island\'s most beautiful beaches. The house was build in 2016 and is composed from a superior villa and two houses.There is free parking area inside the premises while the property includes a farmyard with the family\'s orchard and olive trees.
+    &lt;b>Welcome to Anatolia Hotel!&lt;/b> &lt;br/>
+   Anatolia Hotel is a modern property located in the picturesque village of Ano Mera. It is a 4 star hotel in Mykonos and offers all the amenities you could expect, in a family friendly environment. All rooms are elegantly modern and spacious, with views to the garden and swimming pool. They are fully equipped with all the amenities, promising a pleasant and comfortable stay. We strive to keep our hotel as inclusive as we can. Our Mini Suites are ideal for families. Moreover, some of our Standard Rooms are designed to accommodate people with special needs.
   </string>
   <string name="Directions">
     &lt;br/>
     &lt;b>Directions&lt;/b> &lt;br/>
-    Imperial Hotel is located on Ano Mera region. On the way to Fokos beach, after the last crossroad it\'s the first house on your left!
+    From the airport or from the port. The easiest way to reach our hotel from the airport or the port is by taxi. It is a 10 to 15-minute ride either way and the taxi drops you off right in front of the hotel.
   </string>
   <string name="Information">
     &lt;br/>
