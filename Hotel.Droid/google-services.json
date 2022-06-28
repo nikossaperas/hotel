@@ -1,40 +1,39 @@
 {
-	"project_info": {
-		"project_number": "879956704031",
-		"firebase_url": "https://real-time-hotel.firebaseio.com",
-		"project_id": "real-time-hotel",
-		"storage_bucket": "real-time-hotel.appspot.com"
-	},
-	"client": [
-		{
-			"client_info": {
-				"mobilesdk_app_id": "1:879956704031:android:63907bbed04c9903074e2a",
-				"android_client_info": {
-					"package_name": "com.realtimemechanics.hotel.droid"
-				}
-			},
-			"oauth_client": [
-				{
-					"client_id": "879956704031-dns9kg12rm3lseb65t1n8j7rd9gf6j14.apps.googleusercontent.com",
-					"client_type": 3
-				}
-			],
-			"api_key": [
-				{
-					"current_key": "AIzaSyC-2eHkzTsaLlv8NN5GAOJKon375onGJg8"
-				}
-			],
-			"services": {
-				"appinvite_service": {
-					"other_platform_oauth_client": [
-						{
-							"client_id": "879956704031-dns9kg12rm3lseb65t1n8j7rd9gf6j14.apps.googleusercontent.com",
-							"client_type": 3
-						}
-					]
-				}
-			}
-		}
-	],
-	"configuration_version": "1"
+  "project_info": {
+    "project_number": "1078190878833",
+    "project_id": "anatolia-hotel-354712",
+    "storage_bucket": "anatolia-hotel-354712.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1078190878833:android:d7291c6f97479371d32bd0",
+        "android_client_info": {
+          "package_name": "com.realtimemechanics.anatoliahotel.droid"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1078190878833-1npeq51mt689rpuavihm7v0udakolqpm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCU_LglB154lbj9bIK-qeb7ZatUbJCpmtk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1078190878833-1npeq51mt689rpuavihm7v0udakolqpm.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
 }
