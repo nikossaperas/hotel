@@ -3,34 +3,34 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>879956704031-mj9oa9i8s8fakf2oes8bn43919anph4b.apps.googleusercontent.com</string>
+	<string>1078190878833-70evi1i9n8sh4pj8k690h2gs8lo41vdd.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.879956704031-mj9oa9i8s8fakf2oes8bn43919anph4b</string>
+	<string>com.googleusercontent.apps.1078190878833-70evi1i9n8sh4pj8k690h2gs8lo41vdd</string>
 	<key>API_KEY</key>
-	<string>AIzaSyBFgng-Wmz3ePhXX8MjNJ8RgmUYLWHDp7M</string>
+	<string>AIzaSyCFi1j5IOPWKqyPQX7XSsBjM3ETHvMVZ2k</string>
 	<key>GCM_SENDER_ID</key>
-	<string>879956704031</string>
+	<string>1078190878833</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.RealTimeMechanics.Hotel.ios</string>
+	<string>com.RealTimeMechanics.AnatoliaHotel.iOS</string>
 	<key>PROJECT_ID</key>
-	<string>real-time-hotel</string>
+	<string>anatolia-hotel-354712</string>
 	<key>STORAGE_BUCKET</key>
-	<string>real-time-hotel.appspot.com</string>
+	<string>anatolia-hotel-354712.appspot.com</string>
 	<key>IS_ADS_ENABLED</key>
-	<false></false>
+	<false/>
 	<key>IS_ANALYTICS_ENABLED</key>
-	<false></false>
+	<false/>
 	<key>IS_APPINVITE_ENABLED</key>
-	<true></true>
+	<true/>
 	<key>IS_GCM_ENABLED</key>
-	<true></true>
+	<true/>
 	<key>IS_SIGNIN_ENABLED</key>
-	<true></true>
+	<true/>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:879956704031:ios:64013b90032c252c074e2a</string>
+	<string>1:1078190878833:ios:797389df0c79e26bd32bd0</string>
 	<key>DATABASE_URL</key>
-	<string>https://real-time-hotel.firebaseio.com</string>
+	<string>https://anatolia-hotel-354712-default-rtdb.firebaseio.com</string>
 </dict>
 </plist>

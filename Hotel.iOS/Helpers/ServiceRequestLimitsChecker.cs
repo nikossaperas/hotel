@@ -46,7 +46,7 @@ namespace Hotel.iOS.Helpers
 
             ServiceRequestLimit = serviceRequestLimit;
 
-            return ServiceRequestLimit != null;
+            return false;//ServiceRequestLimit != null;
         }
 
         public bool IsServiceRequestLimitReached(List<IRequestModel> serviceModels)
