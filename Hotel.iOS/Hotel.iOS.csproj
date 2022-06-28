@@ -41,7 +41,7 @@
     <MtouchArch>x86_64</MtouchArch>
     <ConsolePause>false</ConsolePause>
     <CodesignKey>iPhone Distribution</CodesignKey>
-    <CodesignProvision>Hotel Provisioning Distribution Profile</CodesignProvision>
+    <CodesignProvision>Anatolia Hotel Distribution Provisioning Profile</CodesignProvision>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|iPhone' ">
     <DebugSymbols>true</DebugSymbols>
@@ -72,7 +72,7 @@
     <MtouchFloat32>true</MtouchFloat32>
     <MtouchEnableSGenConc>false</MtouchEnableSGenConc>
     <MtouchLink>SdkOnly</MtouchLink>
-    <CodesignProvision>2023 Hotel Provisioning Distribution Profile 2</CodesignProvision>
+    <CodesignProvision>Anatolia Hotel Distribution Provisioning Profile</CodesignProvision>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(RunConfiguration)' == 'Default' ">
     <AppExtensionDebugBundleId />
