@@ -383,7 +383,7 @@ namespace Hotel.iOS
         {
             Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
             {
-                AppCenter.Start("5f255914-8c24-4302-b67a-84d0d9d62669", new[] { typeof(Crashes), typeof(Analytics) });
+                AppCenter.Start("549f176a-f170-48f7-81cf-66b04e3bcc8f", new[] { typeof(Crashes), typeof(Analytics) });
             });
         }
 

@@ -74,7 +74,7 @@ namespace Hotel.Droid
 
 		private void SetUpAppCenter()
 		{
-			AppCenter.Start("b4a16b68-d693-4951-9584-60a77b1e7c46", new[] { typeof(Crashes), typeof(Analytics) });
+			AppCenter.Start("be5d8cfc-59b3-42bf-8a36-41141412172d", new[] { typeof(Crashes), typeof(Analytics) });
 		}
 
 		private void SetUpGlobalExceptionHandling()
