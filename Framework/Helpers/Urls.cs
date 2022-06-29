@@ -249,7 +249,7 @@ namespace Framework.Helpers
 
 		public static string GetAzureNotificationHubUrl()
 		{
-			return "Endpoint=sb://rthotel.servicebus.windows.net/;SharedAccessKeyName=DefaultListenSharedAccessSignature;SharedAccessKey=2ZveGFaCSyo19jdnssibr5h4ox/reVFJ3Cy6FDmsQyo=";
+			return "Endpoint=sb://AnatoliaHotel.servicebus.windows.net/;SharedAccessKeyName=DefaultListenSharedAccessSignature;SharedAccessKey=cgcy2aXzzypz6QvIInfmCqXh+y3dqd2HRqYLl9rhsNA=";
 		}
 
 		public static string GetPostBreakfastRequestUrl()

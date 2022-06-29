@@ -22,7 +22,7 @@ namespace Framework.Common
 		public static double MykonosCenterLongitude = 25.387066;
 		public static int TransferCostPerKilometer = 3;
 		public static List<string> PaymentKeys = new List<string> { "RequestKey", "RequestType" };
-		public static string AzureNotificationHubPath = "RTHotelNotificationHub";
+		public static string AzureNotificationHubPath = "anatoliahotelnotificationhub";
 		public static int ImageRetryAttempts = 3;
 		public static int GetLocationTimeoutMinutes = 3;
 		public static int AlertShowDurationSecondsShort = 4;
