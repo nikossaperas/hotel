@@ -11,7 +11,7 @@ namespace Framework.Common
 		public static string ContactPhone = "+306977485013";
 		public static int HotelRoomNumbers = 99;
 		public static string ApplicationDomain = "www.realtimemechanics.com";
-		public static string ApplicationMailerFrom = "ImperialHotel@realtimemechanics.com";//the domain mail must be verified with SendGrid and the mailer User must be also added to the domain provider.
+		public static string ApplicationMailerFrom = "AnatoliaHotel@realtimemechanics.com";//the domain mail must be verified with SendGrid and the mailer User must be also added to the domain provider.
 		public static string FirebaseApplicationName = "anatolia-hotel-354712-default-rtdb.firebaseio.com";
 		public static int ThrottleMillisecondsSecondsDuration = 1500;
 		public static int ThrottleMillisecondsSecondsNormalDuration = 500;
