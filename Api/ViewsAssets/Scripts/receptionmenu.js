@@ -9,7 +9,7 @@
     });
 
     $("#btn-payments").click(function () {
-        window.location = "/HotelServicesAdministration/PaymentsMonitor";
+        window.location = "/Payments/PaymentsMonitor";
     });
 
     $("#btn-echeckin").click(function () {

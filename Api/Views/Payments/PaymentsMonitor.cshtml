@@ -1,0 +1,56 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hotel Services Login</title>
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/jquery-ui.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/font-awesome.min.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/paymentsmonitor.css">
+
+    <style>
+        .fontawasomeicon {
+            float: right;
+            margin-right: 6px;
+            margin-top: -60px;
+            position: relative;
+            z-index: 2;
+            color: #1fb5bf;
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="log-form">
+        <h2 style="text-align: center;color: white">Payments Monitor</h2>
+        <form autocomplete="off" id="PaymentsMonitorForm">
+                       
+            <input id="RoomNumber" type="text" autocomplete="off" title="Room Number" placeholder="Room Number" style="width:30%;text-align:center"/>
+
+            <div class="item" style="width: 100%; text-align: center;">
+                <label id="ReservatinoCodeLabel" style="font-weight: bold;color:#990000"></label>
+            </div>
+
+            <br />
+
+            <div style="width: 100%; text-align: center;">
+                <button id="CheckBtn" type="submit" class="btn">Check</button>
+            </div>
+
+            <div id="ReservationsWrapper" style="margin-top:50px">
+                <div id="ReservationRadioButtonGroup">
+
+                </div>
+            </div>
+
+        </form>
+    </div>
+    <script src="~/ViewsAssets/Scripts/common.js"></script>
+    <script src="~/ViewsAssets/Scripts/jquery.min.js"></script>
+    <script src="~/ViewsAssets/Scripts/js.cookie.min.js"></script>
+    <script src="~/ViewsAssets/Scripts/jquery-ui.js"></script>
+    <script src="~/ViewsAssets/Scripts/paymentsmonitor.js"></script>
+</body>
+</html>
