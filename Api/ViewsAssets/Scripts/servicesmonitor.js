@@ -1,7 +1,8 @@
 ﻿$(document).ready(function () {
 
 	window.ServicesMonitorHelpers = new Helpers();
-	SetFirebaeAuthorization();
+	GetCustomTokenAndAuthorizeFirebase();
+	StartFirebaeAuthorizationTimer();
 
 });
 
@@ -34,20 +35,18 @@ Helpers = function () {
 };
 
 function Init() {
-
 	ClearFirebaseListeners();
-	window.ServicesMonitorHelpers.SetListenersDictionary();
+	SetListenersDictionary();
 	GetServicesCount();
 	InitServicesListeners();
-
 }
 
 function Stop() {
-	StopTimer();
+	StopFirebaeAuthorizationTimer();
 	ClearFirebaseListeners();
 }
 
-function StopTimer() {
+function StopFirebaeAuthorizationTimer() {
 	try {
 		clearInterval(window.FirebaseAuthInterval);
 	}
@@ -56,13 +55,19 @@ function StopTimer() {
 	}
 }
 
+function SetListenersDictionary() {
+	window.ServicesMonitorHelpers.SetListenersDictionary();
+}
+
 function ClearFirebaseListeners() {
 
 	try {
 
-		for (var collectionRef in window.ServicesMonitorHelpers.GetListenersDictionary()) {
+		var listenersDictionary = window.ServicesMonitorHelpers.GetListenersDictionary();
 
-			var listenersForRef = dict[collectionRef];
+		for (var collectionRef in listenersDictionary) {
+
+			var listenersForRef = listenersDictionary[collectionRef];
 
 			for (var i = 0; i < listenersForRef.length; i++) {
 
@@ -76,7 +81,7 @@ function ClearFirebaseListeners() {
 	}
 }
 
-function SetFirebaeAuthorization() {
+function StartFirebaeAuthorizationTimer() {
 	window.FirebaseAuthInterval = setInterval(GetCustomTokenAndAuthorizeFirebase, 3000000);//Every 50 minutes - Firebase custom token expires every 1 hour
 }
 
@@ -90,7 +95,10 @@ function GetServicesCount() {
 	GetPendingBasicServiceRequests("BaggageRequests");
 
 	//Get Non Basic Service Requests
+	GetPendingBasicServiceRequests("BreakfastRequests");//Breakfast Request is NonBasicRequest but with BasicRequest Status 
+
 	GetPendingNonBasicServiceRequests("TransferRequests");
+	GetPendingNonBasicServiceRequests("WineRequests");
 	GetPendingNonBasicServiceRequests("MealRequests");
 }
 
@@ -136,8 +144,10 @@ function InitServicesListeners() {
 	InitServiceRequestsListener("BaggageRequests");
 
 	//Init Listeners for Non Basic Service Requests
-	InitServiceRequestsListener("MealRequests");
+	InitServiceRequestsListener("BreakfastRequests");
 	InitServiceRequestsListener("TransferRequests");
+	InitServiceRequestsListener("MealRequests");
+	InitServiceRequestsListener("WineRequests");	
 }
 
 function IsBasicRequestType(requestType) {
@@ -224,15 +234,16 @@ function GetCustomTokenAndAuthorizeFirebase() {
 		async: true,
 		retryLimit : 10,
 		success: function (result) {
-			
+
+			this.retryLimit = 10;
+
 			if (window.FirebaseAuthRetryTimeout != null && window.FirebaseAuthRetryTimeout != undefined) {
 				clearTimeout(window.FirebaseAuthRetryTimeout);
 				window.FirebaseAuthRetryTimeout = null;
 			}
 
 			var customToken = result;
-			FirebaseAuthorizeWithCustomToken(customToken);
-		
+			FirebaseAuthorizeWithCustomToken(customToken);		
 		},
 		error: function (error) {
 			console.log(error);
