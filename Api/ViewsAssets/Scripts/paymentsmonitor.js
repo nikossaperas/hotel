@@ -6,13 +6,14 @@
 
         //Validate text box!
         var roomNumber = $('#RoomNumber').val();
-        if (roomNumber === ' ')
+        if (roomNumber === ' ' || roomNumber === '')
             return;
 
         //Clear the radio button
         $('#ReservationRadioButtonGroup').empty();
 
         //Make the ajax call
+        $("#CheckBtnLoading").show();
         CheckReservationsForRoomNumber(roomNumber);
     });
 });
@@ -32,6 +33,8 @@ function CheckReservationsForRoomNumber(roomNumber) {
         async: true,
         success: function (result) {
 
+            $("#CheckBtnLoading").hide();
+
             var resultJsonObject = $.parseJSON(result);
             for (var i = 0; i < resultJsonObject.length; i++) {
 
@@ -46,7 +49,7 @@ function CheckReservationsForRoomNumber(roomNumber) {
                 var radioButtonTextTwo = 'CheckIn:' + resultJsonObject[i].CheckInDate + ' CheckOut:' + resultJsonObject[i].CheckOutDate;
                 var labelTwo = '<label for="' + resultJsonObject[i].ReservationCode + '">' + radioButtonTextTwo + ' </label>';
 
-                $('#ReservationRadioButtonGroup').append(radioButton + '<div style="display:inline-block">' + labelOne + labelTwo+' </div>');
+                $('#ReservationRadioButtonGroup').append(radioButton + '<div style="display:inline-block">' + labelOne + labelTwo + ' </div>');
             }
         },
         statusCode: {
@@ -55,6 +58,9 @@ function CheckReservationsForRoomNumber(roomNumber) {
             }
         },
         error: function (error) {
+
+            $("#CheckBtnLoading").hide();
+
             console.log(error);
         }
     });
