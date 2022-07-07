@@ -72,8 +72,8 @@ function CheckReservationsForRoomNumber(roomNumber) {
 
             BindRadioButtonEvents();
 
-            if (resultJsonObject.length == 1)
-                SelectSingleRadioButton();
+            if (resultJsonObject.length == 1) 
+                SelectSingleRadioButton();                           
             //else
             //show snackbar for please select!!
         },
@@ -91,6 +91,8 @@ function CheckReservationsForRoomNumber(roomNumber) {
 
 function SelectSingleRadioButton() {
     $('.reservationradiobutton').prop("checked", true);
+    var reservationCode = $('.reservationradiobutton').attr('id');
+    GetServicesForReservation(reservationCode);
 }
 
 function BindRadioButtonEvents() {
