@@ -51,6 +51,13 @@ function CheckReservationsForRoomNumber(roomNumber) {
 
                 $('#ReservationRadioButtonGroup').append(radioButton + '<div style="display:inline-block">' + labelOne + labelTwo + ' </div>');
             }
+
+            BindRadioButtonEvents();
+
+            if (resultJsonObject.length == 1)
+                SelectSingleRadioButton();
+            //else
+                //show snackbar for please select!!
         },
         statusCode: {
             401: function () {
@@ -64,4 +71,21 @@ function CheckReservationsForRoomNumber(roomNumber) {
             console.log(error);
         }
     });
+}
+
+function SelectSingleRadioButton() {
+    $('.reservationradiobutton').prop("checked", true);
+}
+
+function BindRadioButtonEvents() {    
+    $(".reservationradiobutton").change(function () {
+        var reservationCode = $(this).val();
+        GetServicesForReservation(reservationCode);
+    });    
+}
+
+function GetServicesForReservation(reservationCode) {
+
+    alert("GetServicesForReservation!");
+
 }
