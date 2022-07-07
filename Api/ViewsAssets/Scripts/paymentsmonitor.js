@@ -16,9 +16,9 @@
         //Clear the radio button
         $('#ReservationRadioButtonGroup').empty();
 
-        //Make the ajax call
-        $("#CheckBtnLoading").show();
+        //Make the ajax call        
         CheckReservationsForRoomNumber(roomNumber);
+    
     });
 });
 
@@ -42,15 +42,17 @@ function CheckReservationsForRoomNumber(roomNumber) {
         cache: false,
         type: "get",
         beforeSend: function (request) {
+            $("#CheckBtnLoading").show();
             request.setRequestHeader("PartnerToken", Cookies.get("PartnerToken"));
+        },
+        complete: function () {
+            $("#CheckBtnLoading").hide();
         },
         dataType: "text",
         contentType: "application/json",
         async: true,
         success: function (result) {
-
-            $("#CheckBtnLoading").hide();
-
+             
             var resultJsonObject = $.parseJSON(result);
             for (var i = 0; i < resultJsonObject.length; i++) {
 
@@ -82,8 +84,6 @@ function CheckReservationsForRoomNumber(roomNumber) {
         },
         error: function (error) {
 
-            $("#CheckBtnLoading").hide();
-
             console.log(error);
         }
     });
@@ -105,7 +105,8 @@ function GetServicesForReservation(reservationCode) {
         GetServicesForReservationFromFirebase(reservationCode);        
     }
     else {
-        GetCustomTokenAndAuthorizeFirebase(reservationCode);
+        GetCustomTokenAndAuthorizeFirebase();
+        GetServicesForReservationFromFirebase(reservationCode);
     }
 }
 
@@ -113,7 +114,7 @@ function GetServicesForReservationFromFirebase(reservationCode) {
     alert("GetServicesForReservationFromFirebase for Reservation Code: " + reservationCode);
 }
 
-function GetCustomTokenAndAuthorizeFirebase(reservationCode) {
+function GetCustomTokenAndAuthorizeFirebase() {
 
     $.ajax({
         url: "/HotelServicesAdministration/GetFirebaseCustomToken",
@@ -124,7 +125,7 @@ function GetCustomTokenAndAuthorizeFirebase(reservationCode) {
         retryLimit: 10,
         success: function (result) {
             var customToken = result;
-            FirebaseAuthorizeWithCustomToken(customToken, reservationCode);
+            FirebaseAuthorizeWithCustomToken(customToken);
         },
         error: function (error) {
             console.log(error);
@@ -151,13 +152,13 @@ function SetFirebaseListenerForAuthorizationStateChange() {
     }
 }
 
-function FirebaseAuthorizeWithCustomToken(customToken, reservationCode) {
+function FirebaseAuthorizeWithCustomToken(customToken) {
 
     try {
         firebase.auth().signInWithCustomToken(customToken)
             .then((userCredential) => {
                 // Signed in
-                GetServicesForReservationFromFirebase(reservationCode);
+                window.PaymentMonitorHelpers.SetIsFirebaseAuthorized(true);
             })
             .catch((error) => {
                 console.log(error.message);
