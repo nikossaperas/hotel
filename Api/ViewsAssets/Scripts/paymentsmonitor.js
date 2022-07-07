@@ -35,7 +35,10 @@ function CheckReservationsForRoomNumber(roomNumber) {
             var resultJsonObject = $.parseJSON(result);
             for (var i = 0; i < resultJsonObject.length; i++) {
 
-                var radioButton = '<br> <input type="radio"' + ' class="reservationradiobutton"' + ' id="' + resultJsonObject[i].ReservationCode + '"' + ' name="ReservationRadioButton" value="' + resultJsonObject[i].ReservationCode + '">';
+                var radioButton = '<input type="radio"' + ' class="reservationradiobutton"' + ' id="' + resultJsonObject[i].ReservationCode + '"' + ' name="ReservationRadioButton" value="' + resultJsonObject[i].ReservationCode + '">';
+
+                if (i != 0)
+                    radioButton = '<br>' + radioButton
 
                 var radioButtonTextOne = resultJsonObject[i].EMail;
                 var labelOne = '<label for="' + resultJsonObject[i].ReservationCode + '">' + radioButtonTextOne + ' </label><br>';
