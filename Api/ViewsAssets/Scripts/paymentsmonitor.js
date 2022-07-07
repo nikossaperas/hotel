@@ -1,5 +1,9 @@
 ﻿$(document).ready(function () {
 
+    window.PaymentMonitorHelpers = new Helpers();
+
+    SetFirebaseListenerForAuthorizationStateChange();
+
     $("#PaymentsMonitorForm").on("submit", function (event) { event.preventDefault() });
 
     $("#CheckBtn").click(function () {
@@ -18,6 +22,18 @@
     });
 });
 
+Helpers = function () {
+
+    this.FirebaseAuthorized = false;
+
+    this.GetIsFirebaseAuthorized = function () {
+        return this.FirebaseAuthorized;
+    };
+
+    this.SetIsFirebaseAuthorized = function (firebaseAuthorized) {
+        this.FirebaseAuthorized = firebaseAuthorized;
+    };
+};
 
 function CheckReservationsForRoomNumber(roomNumber) {
 
@@ -57,7 +73,7 @@ function CheckReservationsForRoomNumber(roomNumber) {
             if (resultJsonObject.length == 1)
                 SelectSingleRadioButton();
             //else
-                //show snackbar for please select!!
+            //show snackbar for please select!!
         },
         statusCode: {
             401: function () {
@@ -77,15 +93,77 @@ function SelectSingleRadioButton() {
     $('.reservationradiobutton').prop("checked", true);
 }
 
-function BindRadioButtonEvents() {    
+function BindRadioButtonEvents() {
     $(".reservationradiobutton").change(function () {
         var reservationCode = $(this).val();
         GetServicesForReservation(reservationCode);
-    });    
+    });
 }
 
-function GetServicesForReservation(reservationCode) {
+function GetServicesForReservation(reservationCode) {    
+    if (window.PaymentMonitorHelpers.GetIsFirebaseAuthorized()) {
+        GetServicesForReservationFromFirebase(reservationCode);        
+    }
+    else {
+        GetCustomTokenAndAuthorizeFirebase(reservationCode);
+    }
+}
 
-    alert("GetServicesForReservation!");
+function GetServicesForReservationFromFirebase(reservationCode) {
+    alert("GetServicesForReservationFromFirebase for Reservation Code: " + reservationCode);
+}
 
+function GetCustomTokenAndAuthorizeFirebase(reservationCode) {
+
+    $.ajax({
+        url: "/HotelServicesAdministration/GetFirebaseCustomToken",
+        cache: false,
+        type: "get",
+        contentType: "application/json",
+        async: false,
+        retryLimit: 10,
+        success: function (result) {
+            var customToken = result;
+            FirebaseAuthorizeWithCustomToken(customToken, reservationCode);
+        },
+        error: function (error) {
+            console.log(error);
+        }
+    });
+
+}
+
+function SetFirebaseListenerForAuthorizationStateChange() {
+
+    try {
+        firebase.auth().onAuthStateChanged(function (user) {
+            if (user) {
+                //User is signed in.
+                window.PaymentMonitorHelpers.SetIsFirebaseAuthorized(true);
+            } else {
+                //No user is signed in.
+                window.PaymentMonitorHelpers.SetIsFirebaseAuthorized(false);
+            }
+        });
+    }
+    catch (exception) {
+        console.error(exception);
+    }
+}
+
+function FirebaseAuthorizeWithCustomToken(customToken, reservationCode) {
+
+    try {
+        firebase.auth().signInWithCustomToken(customToken)
+            .then((userCredential) => {
+                // Signed in
+                GetServicesForReservationFromFirebase(reservationCode);
+            })
+            .catch((error) => {
+                console.log(error.message);
+            });
+    }
+    catch (exception) {
+        console.error(exception);
+    }
 }
