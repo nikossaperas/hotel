@@ -18,7 +18,7 @@
 
         //Make the ajax call        
         CheckReservationsForRoomNumber(roomNumber);
-    
+
     });
 });
 
@@ -38,16 +38,16 @@ Helpers = function () {
     this.transferServiceRequests = null;
     this.wineServiceRequests = null;
 
-    this.ResetServiceRequests = function() {
+    this.ResetServiceRequests = function () {
 
         this.mealServiceRequests = null;
         this.transferServiceRequests = null;
         this.wineServiceRequests = null;
     }
 
-    this.GetServiceRequests = function() {
+    this.GetServiceRequests = function () {
 
-        var allServiceRequests = this.mealServiceRequests.concat(this.transferServiceRequests, this.wineServiceRequests); 
+        var allServiceRequests = this.mealServiceRequests.concat(this.transferServiceRequests, this.wineServiceRequests);
 
         return allServiceRequests.sort((a, b) => (a.RequestTime > b.RequestTime) ? 1 : ((b.RequestTime > a.RequestTime) ? -1 : 0));
     }
@@ -70,8 +70,9 @@ Helpers = function () {
     }
 };
 
-ServiceRequest = function (paymentMethod,requestTime) {
+ServiceRequest = function (requestType, paymentMethod, requestTime) {
 
+    this.RequestType = requestType;
     this.PaymentMethod = paymentMethod;
     this.RequestTime = requestTime;
 }
@@ -93,7 +94,7 @@ function CheckReservationsForRoomNumber(roomNumber) {
         contentType: "application/json",
         async: true,
         success: function (result) {
-             
+
             var resultJsonObject = $.parseJSON(result);
             for (var i = 0; i < resultJsonObject.length; i++) {
 
@@ -113,8 +114,8 @@ function CheckReservationsForRoomNumber(roomNumber) {
 
             BindRadioButtonEvents();
 
-            if (resultJsonObject.length == 1) 
-                SelectSingleRadioButton();                           
+            if (resultJsonObject.length == 1)
+                SelectSingleRadioButton();
             //else
             //show snackbar for please select!!
         },
@@ -142,16 +143,16 @@ function BindRadioButtonEvents() {
         var reservationCode = $(this).val();
         GetServicesForReservation(reservationCode);
     });
-}
+}   
 
 function ClearServiceRequests() {
     window.PaymentMonitorHelpers.ResetServiceRequests();
-    $("#ServicesWrapper").empty();
+    $("#ServicesTable").empty();
 }
 
-function GetServicesForReservation(reservationCode) {    
+function GetServicesForReservation(reservationCode) {
     if (window.PaymentMonitorHelpers.GetIsFirebaseAuthorized()) {
-        GetServicesForReservationFromFirebase(reservationCode);        
+        GetServicesForReservationFromFirebase(reservationCode);
     }
     else {
         GetCustomTokenAndAuthorizeFirebase();
@@ -159,56 +160,57 @@ function GetServicesForReservation(reservationCode) {
     }
 }
 
-function GetServicesForReservationFromFirebase(reservationCode) {   
+function GetServicesForReservationFromFirebase(reservationCode) {
     GetPendingBasicServiceRequests("MealRequests", reservationCode);
     GetPendingBasicServiceRequests("TransferRequests", reservationCode);
-    GetPendingBasicServiceRequests("WineRequests", reservationCode);     
+    GetPendingBasicServiceRequests("WineRequests", reservationCode);
 }
 
 function AddToServiceRequests(requestType, serviceRequests) {
 
-    if (requestType == "MealRequests") {        
+    if (requestType == "MealRequests") {
         window.PaymentMonitorHelpers.SetServiceRequests(serviceRequests, null, null);
         RenderServiceRequests();
     }
 
-    if (requestType == "TransferRequests") {        
+    if (requestType == "TransferRequests") {
         window.PaymentMonitorHelpers.SetServiceRequests(null, serviceRequests, null);
         RenderServiceRequests();
     }
 
-    if (requestType == "WineRequests") {         
+    if (requestType == "WineRequests") {
         window.PaymentMonitorHelpers.SetServiceRequests(null, null, serviceRequests);
         RenderServiceRequests();
     }
 }
 
 function RenderServiceRequests() {
+
     if (window.PaymentMonitorHelpers.AreServiceRequestsSet()) {
 
         var serviceRequests = window.PaymentMonitorHelpers.GetServiceRequests();
 
-        let template = { 'html': '<div>${PaymentMethod}</div>' };
+        let template = { 'html': '<div>${PaymentMethod}</div > ' };
 
-        $('#ServicesWrapper').json2html(JSON.stringify(serviceRequests),template);
+        $('#ServicesTable').json2html(JSON.stringify(serviceRequests), template);
     }
 }
 
-function GetPendingBasicServiceRequests(requestType,reservationCode) {
+function GetPendingBasicServiceRequests(requestType, reservationCode) {
     try {
-
+        
         var serviceRequests = [];
         var collectionRef = firebase.database().ref().child(requestType).orderByChild("ReservationCode").equalTo(reservationCode);
         collectionRef.once('value', (snapshot) => {
             snapshot.forEach(function (childSnapshot) {
                 var value = childSnapshot.val();
-                var paymentMethodValue = value.PaymentMethod; 
+                var paymentMethodValue = value.PaymentMethod;
                 if (paymentMethodValue != null && value.PaymentMethod != '') {
-                        serviceRequests.push(new ServiceRequest(value.PaymentMethod, value.RequestTime));
+                    serviceRequests.push(new ServiceRequest(requestType,value.PaymentMethod, value.RequestTime));
                 }
             });
             AddToServiceRequests(requestType, serviceRequests);
-        });        
+        });
     }
     catch (exception) {
         console.log(exception);
