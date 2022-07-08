@@ -184,9 +184,13 @@ function AddToServiceRequests(requestType, serviceRequests) {
 }
 
 function RenderServiceRequests() {
-    if (window.PaymentMonitorHelpers.AreServiceRequestsSet()) { 
+    if (window.PaymentMonitorHelpers.AreServiceRequestsSet()) {
+
         var serviceRequests = window.PaymentMonitorHelpers.GetServiceRequests();
-        alert("OK");
+
+        let template = { 'html': '<div>${PaymentMethod}</div>' };
+
+        $('#ServicesWrapper').json2html(JSON.stringify(serviceRequests),template);
     }
 }
 
