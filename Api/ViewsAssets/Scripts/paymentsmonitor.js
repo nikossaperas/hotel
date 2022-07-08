@@ -33,7 +33,48 @@ Helpers = function () {
     this.SetIsFirebaseAuthorized = function (firebaseAuthorized) {
         this.FirebaseAuthorized = firebaseAuthorized;
     };
+
+    this.mealServiceRequests = null;
+    this.transferServiceRequests = null;
+    this.wineServiceRequests = null;
+
+    this.ResetServiceRequests = function() {
+
+        this.mealServiceRequests = null;
+        this.transferServiceRequests = null;
+        this.wineServiceRequests = null;
+    }
+
+    this.GetServiceRequests = function() {
+
+        var allServiceRequests = this.mealServiceRequests.concat(this.transferServiceRequests, this.wineServiceRequests); 
+
+        return allServiceRequests.sort((a, b) => (a.RequestTime > b.RequestTime) ? 1 : ((b.RequestTime > a.RequestTime) ? -1 : 0));
+    }
+
+    this.SetServiceRequests = function (mealRequests, transferRequests, wineRequests) {
+
+        if (mealRequests != null)
+            this.mealServiceRequests = mealRequests;
+        if (transferRequests != null)
+            this.transferServiceRequests = transferRequests;
+        if (wineRequests != null)
+            this.wineServiceRequests = wineRequests;
+    }
+
+    this.AreServiceRequestsSet = function () {
+        if (this.mealServiceRequests != null && this.transferServiceRequests != null && this.wineServiceRequests != null)
+            return true;
+        else
+            return false;
+    }
 };
+
+ServiceRequest = function (paymentMethod,requestTime) {
+
+    this.PaymentMethod = paymentMethod;
+    this.RequestTime = requestTime;
+}
 
 function CheckReservationsForRoomNumber(roomNumber) {
 
@@ -97,9 +138,15 @@ function SelectSingleRadioButton() {
 
 function BindRadioButtonEvents() {
     $(".reservationradiobutton").change(function () {
+        ClearServiceRequests();
         var reservationCode = $(this).val();
         GetServicesForReservation(reservationCode);
     });
+}
+
+function ClearServiceRequests() {
+    window.PaymentMonitorHelpers.ResetServiceRequests();
+    $("#ServicesWrapper").empty();
 }
 
 function GetServicesForReservation(reservationCode) {    
@@ -112,8 +159,56 @@ function GetServicesForReservation(reservationCode) {
     }
 }
 
-function GetServicesForReservationFromFirebase(reservationCode) {
-    alert("GetServicesForReservationFromFirebase for Reservation Code: " + reservationCode);
+function GetServicesForReservationFromFirebase(reservationCode) {   
+    GetPendingBasicServiceRequests("MealRequests", reservationCode);
+    GetPendingBasicServiceRequests("TransferRequests", reservationCode);
+    GetPendingBasicServiceRequests("WineRequests", reservationCode);     
+}
+
+function AddToServiceRequests(requestType, serviceRequests) {
+
+    if (requestType == "MealRequests") {        
+        window.PaymentMonitorHelpers.SetServiceRequests(serviceRequests, null, null);
+        RenderServiceRequests();
+    }
+
+    if (requestType == "TransferRequests") {        
+        window.PaymentMonitorHelpers.SetServiceRequests(null, serviceRequests, null);
+        RenderServiceRequests();
+    }
+
+    if (requestType == "WineRequests") {         
+        window.PaymentMonitorHelpers.SetServiceRequests(null, null, serviceRequests);
+        RenderServiceRequests();
+    }
+}
+
+function RenderServiceRequests() {
+    if (window.PaymentMonitorHelpers.AreServiceRequestsSet()) { 
+        var serviceRequests = window.PaymentMonitorHelpers.GetServiceRequests();
+        alert("OK");
+    }
+}
+
+function GetPendingBasicServiceRequests(requestType,reservationCode) {
+    try {
+
+        var serviceRequests = [];
+        var collectionRef = firebase.database().ref().child(requestType).orderByChild("ReservationCode").equalTo(reservationCode);
+        collectionRef.once('value', (snapshot) => {
+            snapshot.forEach(function (childSnapshot) {
+                var value = childSnapshot.val();
+                var paymentMethodValue = value.PaymentMethod; 
+                if (paymentMethodValue != null && value.PaymentMethod != '') {
+                        serviceRequests.push(new ServiceRequest(value.PaymentMethod, value.RequestTime));
+                }
+            });
+            AddToServiceRequests(requestType, serviceRequests);
+        });        
+    }
+    catch (exception) {
+        console.log(exception);
+    }
 }
 
 function GetCustomTokenAndAuthorizeFirebase() {
