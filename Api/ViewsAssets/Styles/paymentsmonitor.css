@@ -76,9 +76,9 @@ body {
     color: #757575;
 }
 
-.log-form input:focus {
-    outline: none;
-}
+    .log-form input:focus {
+        outline: none;
+    }
 
 .log-form .btn {
     display: inline-block;
@@ -90,18 +90,18 @@ body {
     box-shadow: inset 0px 1px 0px rgba(255,255,255,0.2);
 }
 
-.log-form .btn:hover {
-    background: #23cad5;
-}
+    .log-form .btn:hover {
+        background: #23cad5;
+    }
 
-.log-form .btn:active {
-    background: #1fb5bf;
-    box-shadow: inset 0px 1px 1px rgba(0,0,0,0.1);
-}
+    .log-form .btn:active {
+        background: #1fb5bf;
+        box-shadow: inset 0px 1px 1px rgba(0,0,0,0.1);
+    }
 
-.log-form .btn:focus {
-    outline: none;
-}
+    .log-form .btn:focus {
+        outline: none;
+    }
 
 .log-form .forgot {
     color: #33d3de;
@@ -115,9 +115,9 @@ body {
     float: right;
 }
 
-.log-form .forgot:hover {
-    color: #1ba0a9;
-}
+    .log-form .forgot:hover {
+        color: #1ba0a9;
+    }
 
 .reservationradiobutton {
     width: 10% !important;
@@ -139,11 +139,13 @@ body {
 .tablecellone {
     display: table-cell;
     width: 30%;
+    text-align: center;
 }
 
 .tablecelltwo {
     display: table-cell;
     width: 70%;
+    text-align: center;
 }
 
 .displayitem {
@@ -155,4 +157,8 @@ body {
     border: 2px solid #1B3147;
     border-radius: 25px;
     padding: 10px;
+}
+
+.tablecellwrapper {
+    display:inline-block;
 }
