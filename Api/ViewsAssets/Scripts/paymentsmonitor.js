@@ -15,6 +15,7 @@
 
         //Clear the radio button
         $('#ReservationRadioButtonGroup').empty();
+        $("#ServicesTable").empty();
 
         //Make the ajax call        
         CheckReservationsForRoomNumber(roomNumber);
