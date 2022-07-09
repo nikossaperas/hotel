@@ -152,6 +152,10 @@ body {
     text-align: center;
 }
 
+.displayitembold {
+   font-weight:bold;
+}
+
 .tablerowwrapper {
     margin-bottom: 20px;
     border: 2px solid #1B3147;

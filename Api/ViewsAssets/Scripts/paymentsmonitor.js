@@ -49,7 +49,7 @@ Helpers = function () {
 
         var allServiceRequests = this.mealServiceRequests.concat(this.transferServiceRequests, this.wineServiceRequests);
 
-        return allServiceRequests.sort((a, b) => (a.RequestTime > b.RequestTime) ? 1 : ((b.RequestTime > a.RequestTime) ? -1 : 0));
+        return allServiceRequests.sort((a, b) => (a.RequestTime > b.RequestTime) ? -1 : ((b.RequestTime > a.RequestTime) ? 1 : 0));
     }
 
     this.SetServiceRequests = function (mealRequests, transferRequests, wineRequests) {
@@ -70,11 +70,207 @@ Helpers = function () {
     }
 };
 
-ServiceRequest = function (requestType, paymentMethod, requestTime) {
+ServiceRequest = function (requestType, value) {
+        
+    this.RequestDataOne = GetRequestDataOne(requestType, value);
+    function GetRequestDataOne(requestType, value) {
+        if (requestType == "WineRequests")
+            return " ";
+        else if (requestType == "TransferRequests") {
+            var fromAddress = "From:" + value.PickUpAddress;
+            return fromAddress;
+        }
+        else if (requestType == "MealRequests") {
+            if (value.HaveOnRestaurant == true)
+                return "On the Restaurant";
+            else
+                return "On the Room";
+        }
+    }
+
+    this.RequestDataTwo = GetRequestDataTwo(requestType, value);
+    function GetRequestDataTwo(requestType, value) {
+        if (requestType == "WineRequests")
+            return " ";
+        else if (requestType == "TransferRequests") {             
+            var toAddress = " To:" + value.DestinationAddress;
+            return toAddress;
+        }
+        else if (requestType == "MealRequests") {
+            return " ";             
+        }
+    }
+
+    this.ImageFileName = GetImageFileName(requestType);
+    function GetImageFileName(requestType) {
+        if (requestType == "WineRequests")
+            return "ic_menu_wine.svg";
+        else if (requestType == "TransferRequests") {
+            return "ic_menu_transfer_request.svg";
+        }
+        else if (requestType == "MealRequests") {
+            return "ic_menu_meal_request.svg";
+        }
+    }
+
+    this.PaymentMethod = value.PaymentMethod;
+    this.PaymentMethodDisplayText = GetPaymentMethodDisplayText(value.PaymentMethod);
+    function GetPaymentMethodDisplayText(paymentMethod) {
+        if (paymentMethod == "ChargeTheRoom")
+            return "(Room Charge)";
+        else if (paymentMethod == "CreditCard") {
+            return "(Credit Card)";
+        }
+    }
+
+    this.Total = value.Total;
+    this.TotalDisplayText = 'Total: ' + value.Total + "€";
 
     this.RequestType = requestType;
-    this.PaymentMethod = paymentMethod;
-    this.RequestTime = requestTime;
+    this.RequestTypeDisplayText = GetRequestTypeDisplayText(requestType);
+    function GetRequestTypeDisplayText(requestType) {
+        if (requestType == "MealRequests")
+            return "Meal Request";
+        else if (requestType == "TransferRequests")
+            return "Transfer Request";
+        else if (requestType == "WineRequests")
+            return "Wine Request";
+    }
+
+    this.Status = value.Status;
+    this.StatusDisplayText = GetStatusDisplayText(requestType, value.Status);
+    function GetStatusDisplayText(requestType, status) {
+        if (requestType == "TransferRequests") {
+            if (status == 0)
+                return "Status: " + "Received";
+            else if (status == 1) {
+                return "Status: " + "Accepted (Unfulfilled Payment)"
+            }
+            else if (status == 2) {
+                return "Status: " + "Declined"
+            }
+            else if (status == 3) {
+                return "Status: " + "Paid"
+            }
+            else if (status == 4) {
+                return "Status: " + "Uncompleted (Payment Failed)"
+            }
+            else if (status == 5) {
+                return "Status: " + "Pending"
+            }
+            else if (status == 6) {
+                return "Status: " + "InProgress"
+            }
+            else if (status == 7) {
+                return "Status: " + "Uncompleted (Canceled)"
+            }
+            else if (status == 8) {
+                return "Status: " + "Canceled"
+            }
+            else if (status == 9) {
+                return "Status: " + "Auto Canceled"
+            }
+            else if (status == 10) {
+                return "Status: " + "Completed"
+            }
+            else if (status == -1) {
+                return "Status: " + "System Error"
+            }
+            else if (status == 99) {
+                return "Status: " + "Uncompleted (Payment Incomplete)"
+            }            
+        }
+        else if (requestType == "WineRequests") {
+            if (status == 0)
+                return "Status: " + "Received";
+            else if (status == 1) {
+                return "Status: " + "Accepted (Unfulfilled Payment)"
+            }
+            else if (status == 2) {
+                return "Status: " + "Declined"
+            }
+            else if (status == 3) {
+                return "Status: " + "Paid"
+            }
+            else if (status == 4) {
+                return "Status: " + "Uncompleted (Payment Failed)"
+            }
+            else if (status == 5) {
+                return "Status: " + "Pending"
+            }
+            else if (status == 6) {
+                return "Status: " + "Uncompleted (Canceled)"
+            }
+            else if (status == 7) {
+                return "Status: " + "Canceled"
+            }
+            else if (status == 8) {
+                return "Status: " + "Auto Canceled"
+            }
+            else if (status == 9) {
+                return "Status: " + "Completed"
+            }           
+            else if (status == -1) {
+                return "Status: " + "System Error"
+            }
+            else if (status == 99) {
+                return "Status: " + "Uncompleted (Payment Incomplete)"
+            }            
+        }
+        else if (requestType == "MealRequests") {
+            if (status == 0)
+                return "Status: " + "Received";
+            else if (status == 1) {
+                return "Status: " + "Accepted (Unfulfilled Payment)"
+            }
+            else if (status == 2) {
+                return "Status: " + "Declined"
+            }
+            else if (status == 3) {
+                return "Status: " + "Paid"
+            }
+            else if (status == 4) {
+                return "Status: " + "Uncompleted (Payment Failed)"
+            }
+            else if (status == 5) {
+                return "Status: " + "Pending"
+            }
+            else if (status == 6) {
+                return "Status: " + "Uncompleted (Canceled)"
+            }
+            else if (status == 7) {
+                return "Status: " + "Canceled"
+            }
+            else if (status == 8) {
+                return "Status: " + "Auto Canceled"
+            }
+            else if (status == 9) {
+                return "Status: " + "Completed"
+            }
+            else if (status == -1) {
+                return "Status: " + "System Error"
+            }
+            else if (status == 99) {
+                return "Status: " + "Uncompleted (Payment Incomplete)"
+            }     
+        }
+    }
+
+    this.RequestTime = value.RequestTime;
+    this.RequestTimeDisplayText = GetRequestTimeDisplayText(value.RequestTime);
+    function GetRequestTimeDisplayText(requestTime) {
+
+        var date = new Date(requestTime);
+
+        var d = date.getDate();
+        var m = date.getMonth() + 1; //Month from 0 to 11
+        var y = date.getFullYear();
+
+        var hours = date.getHours();
+        var minutes = date.getMinutes();
+
+        return 'Requested On:' + (d <= 9 ? '0' + d : d) + '-' + (m <= 9 ? '0' + m : m) + '-' + '' + y + ' ' + hours + ':' + minutes;
+    }
 }
 
 function CheckReservationsForRoomNumber(roomNumber) {
@@ -143,7 +339,7 @@ function BindRadioButtonEvents() {
         var reservationCode = $(this).val();
         GetServicesForReservation(reservationCode);
     });
-}   
+}
 
 function ClearServiceRequests() {
     window.PaymentMonitorHelpers.ResetServiceRequests();
@@ -190,7 +386,7 @@ function RenderServiceRequests() {
 
         var serviceRequests = window.PaymentMonitorHelpers.GetServiceRequests();
 
-        let template = { 'html': '<div>${PaymentMethod}</div > ' };
+        let template = { 'html': '  <div class="tablerowwrapper"><div class="tablerow"><div class="tablecellone"><div class="tablecellwrapper"><div class="displayitem"><img src="../../Images/ServiceIcons/${ImageFileName}" alt="" width="50" height="50"></div><div class="displayitem displayitembold">${TotalDisplayText}</div><div class="displayitem displayitembold">${PaymentMethodDisplayText}</div></div></div><div class="tablecelltwo"><div class="tablecellwrapper"><div class="displayitem displayitembold">${RequestTypeDisplayText}</div><div class="displayitem">${StatusDisplayText}</div><div class="displayitem">${RequestTimeDisplayText}</div><div class="displayitem">${RequestDataOne}</div><div class="displayitem">${RequestDataTwo}</div></div></div></div></div>' };
 
         $('#ServicesTable').json2html(JSON.stringify(serviceRequests), template);
     }
@@ -198,7 +394,7 @@ function RenderServiceRequests() {
 
 function GetPendingBasicServiceRequests(requestType, reservationCode) {
     try {
-        
+
         var serviceRequests = [];
         var collectionRef = firebase.database().ref().child(requestType).orderByChild("ReservationCode").equalTo(reservationCode);
         collectionRef.once('value', (snapshot) => {
@@ -206,7 +402,8 @@ function GetPendingBasicServiceRequests(requestType, reservationCode) {
                 var value = childSnapshot.val();
                 var paymentMethodValue = value.PaymentMethod;
                 if (paymentMethodValue != null && value.PaymentMethod != '') {
-                    serviceRequests.push(new ServiceRequest(requestType,value.PaymentMethod, value.RequestTime));
+
+                    serviceRequests.push(new ServiceRequest(requestType, value));
                 }
             });
             AddToServiceRequests(requestType, serviceRequests);
