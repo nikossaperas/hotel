@@ -311,10 +311,12 @@ function CheckReservationsForRoomNumber(roomNumber) {
 
             BindRadioButtonEvents();
 
-            if (resultJsonObject.length == 1)
+            if (resultJsonObject.length == 0)
+                window.ShowSnackBar('No Running Reservations');
+            else if (resultJsonObject.length == 1)
                 SelectSingleRadioButton();
-            //else
-            //show snackbar for please select!!
+            else
+                window.ShowSnackBar('Please Select Reservation');
         },
         statusCode: {
             401: function () {
@@ -387,10 +389,15 @@ function RenderServiceRequests() {
 
         var serviceRequests = window.PaymentMonitorHelpers.GetServiceRequests();
 
-        let template = { 'html': '  <div class="tablerowwrapper"><div class="tablerow"><div class="tablecellone"><div class="tablecellwrapper"><div class="displayitem"><img src="../../Images/ServiceIcons/${ImageFileName}" alt="" width="50" height="50"></div><div class="displayitem displayitembold">${TotalDisplayText}</div><div class="displayitem displayitembold">${PaymentMethodDisplayText}</div></div></div><div class="tablecelltwo"><div class="tablecellwrapper"><div class="displayitem displayitembold">${RequestTypeDisplayText}</div><div class="displayitem">${StatusDisplayText}</div><div class="displayitem">${RequestTimeDisplayText}</div><div class="displayitem">${RequestDataOne}</div><div class="displayitem">${RequestDataTwo}</div></div></div></div></div>' };
-
-        $('#ServicesTable').json2html(JSON.stringify(serviceRequests), template);
+        if (serviceRequests.length > 0) {
+            let template = { 'html': '  <div class="tablerowwrapper"><div class="tablerow"><div class="tablecellone"><div class="tablecellwrapper"><div class="displayitem"><img src="../../Images/ServiceIcons/${ImageFileName}" alt="" width="50" height="50"></div><div class="displayitem displayitembold">${TotalDisplayText}</div><div class="displayitem displayitembold">${PaymentMethodDisplayText}</div></div></div><div class="tablecelltwo"><div class="tablecellwrapper"><div class="displayitem displayitembold">${RequestTypeDisplayText}</div><div class="displayitem">${StatusDisplayText}</div><div class="displayitem">${RequestTimeDisplayText}</div><div class="displayitem">${RequestDataOne}</div><div class="displayitem">${RequestDataTwo}</div></div></div></div></div>' };
+            $('#ServicesTable').json2html(JSON.stringify(serviceRequests), template);
+        }
+        else {
+            window.ShowSnackBar('No Service Requests Found');
+        }        
     }
+
 }
 
 function GetPendingBasicServiceRequests(requestType, reservationCode) {
@@ -468,4 +475,12 @@ function FirebaseAuthorizeWithCustomToken(customToken) {
     catch (exception) {
         console.error(exception);
     }
+}
+
+window["ShowSnackBar"] = function(message) {
+
+    var x = $("#snackbar");
+    x.text(message);
+    x.addClass("show");
+    setTimeout(function () { x.removeClass("show"); }, 3000);
 }
