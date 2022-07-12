@@ -350,6 +350,9 @@ function ClearServiceRequests() {
 }
 
 function GetServicesForReservation(reservationCode) {
+
+    $("#spinner").show();
+
     if (window.PaymentMonitorHelpers.GetIsFirebaseAuthorized()) {
         GetServicesForReservationFromFirebase(reservationCode);
     }
@@ -386,6 +389,8 @@ function AddToServiceRequests(requestType, serviceRequests) {
 function RenderServiceRequests() {
 
     if (window.PaymentMonitorHelpers.AreServiceRequestsSet()) {
+
+        $("#spinner").hide();
 
         var serviceRequests = window.PaymentMonitorHelpers.GetServiceRequests();
 

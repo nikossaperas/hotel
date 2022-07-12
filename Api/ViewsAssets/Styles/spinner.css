@@ -1,0 +1,133 @@
+﻿@import url(https://fonts.googleapis.com/css?family=Roboto);
+
+.circonf-wrapper {
+    text-align: center;
+}
+
+.circonf {
+    margin: 1em;
+    display: inline-block;
+    width: 2em;
+    height: 2em;
+    border-radius: 50%;
+    border: 4px solid silver;
+    animation: circ-anim 0.7s linear infinite;
+}
+
+.circonf-2 {
+    border-color: grey;
+    border-bottom-color: transparent;
+}
+
+@keyframes circ-anim {
+    from {
+        transform: rotate(0);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loading-2 .spinner * {
+    box-sizing: border-box;
+}
+
+.loading-2 .spinner {
+    display: inline-block;
+    animation-name: anim-spinner;
+    animation-duration: 0.7s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+}
+
+.loading-2 .spinner .circle {
+        width: 2em;
+        height: 1em;
+        overflow: hidden;
+}
+
+.loading-2 .spinner .circle-inner {
+        transform: rotate(45deg);
+        border-radius: 50%;
+        border: 0.25em solid black;
+        border-right: 0.25em solid transparent;
+        border-bottom: 0.25em solid transparent;
+        width: 100%;
+        height: 200%;
+        animation-name: anim-circle-1;
+        animation-duration: 0.7s;
+        animation-iteration-count: infinite;
+        animation-direction: alternate;
+        animation-timing-function: cubic-bezier(0.25, 0.1, 0.5, 1);
+}
+
+.loading-2 .spinner .circle-2 {
+     transform: rotate(180deg);
+}
+
+.loading-2 .spinner .circle-2 .circle-inner {
+   animation-name: anim-circle-2;
+}
+
+@keyframes anim-circle-1 {
+    from {
+        transform: rotate(60deg);
+    }
+
+    to {
+        transform: rotate(205deg);
+    }
+}
+
+@keyframes anim-circle-2 {
+    from {
+        transform: rotate(30deg);
+    }
+
+    to {
+        transform: rotate(-115deg);
+    }
+}
+
+@keyframes anim-spinner {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+circle {
+    fill: none;
+    stroke: #fc2f70;
+    stroke-width: 2;
+    stroke-dasharray: 1, 200;
+    stroke-dashoffset: 0;
+    stroke-linecap: round;
+    animation: dash 1.5s ease-in-out infinite;
+}
+
+@keyframes rotate {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes dash {
+    0% {
+        stroke-dasharray: 1, 200;
+        stroke-dashoffset: 0;
+    }
+
+    50% {
+        stroke-dasharray: 90, 200;
+        stroke-dashoffset: -35px;
+    }
+
+    100% {
+        stroke-dashoffset: -125px;
+    }
+}
