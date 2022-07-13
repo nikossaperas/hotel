@@ -1,10 +1,8 @@
 ﻿$(document).ready(function () {
 
-    var serviceType = window.GetUrlParameter("serviceType");
+    var requestType = window.GetUrlParameter("requestType");
 
-    window.BasicServiceRequestsMonitorHelpers = new Helpers(serviceType);
-
-    $("#monitorTitle").text(GetFormTitle(serviceType));
+    window.BasicServiceRequestsMonitorHelpers = new Helpers(requestType);
 
     Init();
 });
@@ -18,16 +16,16 @@ window.onbeforeunload = function () {
     }
 };
 
-Helpers = function (serviceType) {
+Helpers = function (requestType) {
 
-    this.ServiceType = serviceType;
+    this.RequestType = requestType;
 
     this.FirebaseAuthorized = false;
 
     this.ListenersDictionary = new Object();
 
-    this.GetServiceType = function() {
-        return this.ServiceType;
+    this.GetRequestType = function() {
+        return this.RequestType;
     }
 
     this.GetListenersDictionary = function () {
@@ -91,13 +89,6 @@ function StopFirebaeAuthorizationTimer() {
     }
 }
 
-function GetFormTitle(serviceType) {
-
-    if (serviceType == 'DoNotDisturbRequests')
-        return "Do not Disturb Requests";
-    else return '';//TODO add the rest!
-}
-
 function Init() {
 
     $("#spinner").show();
@@ -115,12 +106,12 @@ function Init() {
 }
 
 function GetServicesCount() {
-    var serviceType = window.BasicServiceRequestsMonitorHelpers.GetServiceType();
-    GetPendingBasicServiceRequests(serviceType);
+    var requestType = window.BasicServiceRequestsMonitorHelpers.GetRequestType();
+    GetPendingBasicServiceRequests(requestType);
 }
 
 function InitServicesListeners() {
-    var serviceType = window.BasicServiceRequestsMonitorHelpers.GetServiceType();
+    var requestType = window.BasicServiceRequestsMonitorHelpers.GetRequestType();
     //InitServiceRequestsListener(serviceType);   
 }
 

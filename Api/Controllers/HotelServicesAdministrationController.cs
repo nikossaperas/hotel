@@ -32,6 +32,21 @@ namespace Api.Controllers
 		//[RequireHttps]
 		public IActionResult BasicServiceReuqestMonitor()
         {
+			string requestType = Request.Query["requestType"].ToString();
+
+			string requestTypeTitle;
+
+            switch (requestType)
+            {
+				case "DoNotDisturbRequests":
+					requestTypeTitle = "Do Not Disturb Requests";
+					break;
+				default://TODO:Add the rest!
+					requestTypeTitle = string.Empty;
+					break;
+            }
+
+			ViewBag.RequestType = requestTypeTitle;
 			return View();
         }
 

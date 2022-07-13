@@ -5,7 +5,7 @@
 	StartFirebaeAuthorizationTimer();
 
 	$(".btn-donotdisturbrequests").click(function () {
-		window.location = "/HotelServicesAdministration/BasicServiceReuqestMonitor?serviceType=DoNotDisturbRequests";
+		window.location = "/HotelServicesAdministration/BasicServiceReuqestMonitor?requestType=DoNotDisturbRequests";
 	});
 });
 
