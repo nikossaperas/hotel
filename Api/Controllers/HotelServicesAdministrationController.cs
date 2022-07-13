@@ -27,6 +27,13 @@ namespace Api.Controllers
 		}
 
 		[HttpGet]
+		[Route("BasicServiceReuqestMonitor")]
+		public IActionResult BasicServiceReuqestMonitor()
+        {
+			return View();
+        }
+
+		[HttpGet]
 		[Route("GetFirebaseCustomToken")]
 		[Authorize(Enums.Role.PartnersAdministrator)]
 		public async Task<IActionResult> GetFirebaseCustomToken()

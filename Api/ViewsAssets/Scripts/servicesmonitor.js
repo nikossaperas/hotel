@@ -4,6 +4,9 @@
 	GetCustomTokenAndAuthorizeFirebase();
 	StartFirebaeAuthorizationTimer();
 
+	$(".btn-donotdisturbrequests").click(function () {
+		window.location = "/HotelServicesAdministration/BasicServiceReuqestMonitor?serviceType=DoNotDisturbRequests";
+	});
 });
 
 window.onbeforeunload = function () {
