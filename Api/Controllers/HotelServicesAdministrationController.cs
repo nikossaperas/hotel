@@ -21,6 +21,7 @@ namespace Api.Controllers
 		[HttpGet]
 		[Route("ServicesMonitor")]
 		[Authorize(Enums.Role.PartnersAdministrator)]
+		//[RequireHttps]
 		public IActionResult ServicesMonitor()
 		{
 			return View();
@@ -28,6 +29,7 @@ namespace Api.Controllers
 
 		[HttpGet]
 		[Route("BasicServiceReuqestMonitor")]
+		//[RequireHttps]
 		public IActionResult BasicServiceReuqestMonitor()
         {
 			return View();
@@ -36,6 +38,7 @@ namespace Api.Controllers
 		[HttpGet]
 		[Route("GetFirebaseCustomToken")]
 		[Authorize(Enums.Role.PartnersAdministrator)]
+		//[RequireHttps]
 		public async Task<IActionResult> GetFirebaseCustomToken()
 		{
 			try
