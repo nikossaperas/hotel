@@ -277,7 +277,7 @@ function HandleBasicServiceRequestChanged(serviceRequest) {
         if (serviceRequest.Status == 5 || serviceRequest.Status == 4 || serviceRequest.Status == 2 || serviceRequest.Status == 3)
             $('#tablerowwrapper-' + serviceRequest.Id).remove();
         else if (serviceRequest.Status == 1) { //Update on Keep 1 
-            var updateTemplate = { 'html': ' <div id="tablerowwrapper-${Id}" class="tablerowwrapper"><div class="tablerow"><div class="tablecellone"><div class="tablecellwrapper"><div class="displayitem"><img src="../../Images/ServiceIcons/${ImageFileName}" alt="" width="50" height="50"></div><div class="displayitem displayitembold">${TotalDisplayText}</div><div class="displayitem displayitembold">${PaymentMethodDisplayText}</div><div class="displayitem">${StatusDisplayText}</div></div></div><div class="tablecelltwo"><div class="tablecellwrapper"><div class="displayitem displayitembold">${RequestTypeDisplayText}</div><div class="displayitem">${RoomNumberDisplayText}</div><div class="displayitem">${RequestTimeDisplayText}</div><div class="displayitem">${RequestDataOne}</div><div class="displayitem">${RequestDataTwo}</div></div></div></div></div>' };
+            var updateTemplate = { 'html': '<div id="tablerowwrapper-${Id}" class="tablerowwrapper"><div class="tablerow"><div class="tablecellone"><div class="tablecellwrapper"><div class="displayitem"><img src="../../Images/ServiceIcons/${ImageFileName}" alt="" width="50" height="50"></div><div class="displayitem displayitembold">${TotalDisplayText}</div><div class="displayitem displayitembold">${PaymentMethodDisplayText}</div><div class="displayitem">${StatusDisplayText}</div></div></div><div class="tablecelltwo"><div class="tablecellwrapper"><div class="displayitem displayitembold">${RequestTypeDisplayText}</div><div class="displayitem">${RoomNumberDisplayText}</div><div class="displayitem">${RequestTimeDisplayText}</div><div class="displayitem">${RequestDataOne}</div><div class="displayitem">${RequestDataTwo}</div><div class="buttons"><button class="displayitembutton btnignore">Ignore</button><button class="displayitembutton btndecline">Decline</button><button class="displayitembutton btnaccept">Accept</button></div></div></div></div></div>' };
             $('#tablerowwrapper-' + serviceRequest.Id).json2html(JSON.stringify(serviceRequest), updateTemplate, { method: "replace" });
         }
     }
@@ -291,14 +291,22 @@ function HandleBasicServiceRequestAdded(serviceRequest) {
     else {
         //Received or Keep status
         if (serviceRequest.Status == 0 || serviceRequest.Status == 1) {
-            let addTemplate = { 'html': ' <div id="tablerowwrapper-${Id}" class="tablerowwrapper"><div class="tablerow"><div class="tablecellone"><div class="tablecellwrapper"><div class="displayitem"><img src="../../Images/ServiceIcons/${ImageFileName}" alt="" width="50" height="50"></div><div class="displayitem displayitembold">${TotalDisplayText}</div><div class="displayitem displayitembold">${PaymentMethodDisplayText}</div><div class="displayitem">${StatusDisplayText}</div></div></div><div class="tablecelltwo"><div class="tablecellwrapper"><div class="displayitem displayitembold">${RequestTypeDisplayText}</div><div class="displayitem">${RoomNumberDisplayText}</div><div class="displayitem">${RequestTimeDisplayText}</div><div class="displayitem">${RequestDataOne}</div><div class="displayitem">${RequestDataTwo}</div></div></div></div></div>' };
+            let addTemplate = { 'html': '<div id="tablerowwrapper-${Id}" class="tablerowwrapper"><div class="tablerow"><div class="tablecellone"><div class="tablecellwrapper"><div class="displayitem"><img src="../../Images/ServiceIcons/${ImageFileName}" alt="" width="50" height="50"></div><div class="displayitem displayitembold">${TotalDisplayText}</div><div class="displayitem displayitembold">${PaymentMethodDisplayText}</div><div class="displayitem">${StatusDisplayText}</div></div></div><div class="tablecelltwo"><div class="tablecellwrapper"><div class="displayitem displayitembold">${RequestTypeDisplayText}</div><div class="displayitem">${RoomNumberDisplayText}</div><div class="displayitem">${RequestTimeDisplayText}</div><div class="displayitem">${RequestDataOne}</div><div class="displayitem">${RequestDataTwo}</div><div class="buttons"><button class="displayitembutton btnignore">Ignore</button><button class="displayitembutton btndecline">Decline</button><button class="displayitembutton btnaccept">Accept</button></div></div></div></div></div>' };
             $('#ServicesTable').json2html(JSON.stringify(serviceRequest), addTemplate, { method: "prepend" });
         }
     }
 }
 
 function BindButtonClickEvents() {
-    $(".btn-accept").off('click').on('click', function () {
+    $(".btnaccept").off('click').on('click', function () {
+        // function body - get the JQuery clicked object,get the Id..
+    });
+
+    $(".btndecline").off('click').on('click', function () {
+        // function body - get the JQuery clicked object,get the Id..
+    });
+
+    $(".btnignore").off('click').on('click', function () {
         // function body - get the JQuery clicked object,get the Id..
     });
 }
