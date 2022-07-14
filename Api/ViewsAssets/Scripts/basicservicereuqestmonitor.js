@@ -61,9 +61,18 @@ ServiceRequest = function (value) {
 
     this.Id = value.Id;
 
+    this.RoomNumber = value.RoomNumber;
+    this.RoomNumberDisplayText = GetRoomNumberDisplayText(this.RoomNumber);
+    function GetRoomNumberDisplayText(roomNumber) {
+        return "Room Number:" + roomNumber;
+    }
+
     this.RequestDataOne = GetRequestDataOne(this.RequestType, value);
     function GetRequestDataOne(requestType, value) {
-        return value.ActionData;
+        if (requestType == "DoNotDisturbRequests")
+            return "Do not disturb until:" + value.ActionData;
+        else
+            return "";//TODO: add the rest        
     }
 
     this.RequestDataTwo = GetRequestDataTwo(this.RequestType, value);
