@@ -18,13 +18,23 @@ window.onbeforeunload = function () {
 
 Helpers = function (requestType) {
 
+    this.InDetailsMode = false;
+
     this.RequestType = requestType;
 
     this.FirebaseAuthorized = false;
 
     this.ListenersDictionary = new Object();
 
-    this.GetRequestType = function() {
+    this.GetInDetailsMode = function () {
+        return this.InDetailsMode;
+    }
+
+    this.SetInDetaisMode = function (inDetailsMode) {
+        this.InDetailsMode = inDetailsMode;
+    }
+
+    this.GetRequestType = function () {
         return this.RequestType;
     }
 
@@ -45,19 +55,23 @@ Helpers = function (requestType) {
     };
 }
 
-ServiceRequest = function (requestType, value) {
+ServiceRequest = function (value) {
 
-    this.RequestDataOne = GetRequestDataOne(requestType, value);
+    this.RequestType = window.BasicServiceRequestsMonitorHelpers.GetRequestType();
+
+    this.Id = value.Id;
+
+    this.RequestDataOne = GetRequestDataOne(this.RequestType, value);
     function GetRequestDataOne(requestType, value) {
         return value.ActionData;
     }
 
-    this.RequestDataTwo = GetRequestDataTwo(requestType, value);
+    this.RequestDataTwo = GetRequestDataTwo(this.RequestType, value);
     function GetRequestDataTwo(requestType, value) {
         return " ";
     }
 
-    this.ImageFileName = GetImageFileName(requestType);
+    this.ImageFileName = GetImageFileName(this.RequestType);
     function GetImageFileName(requestType) {
         if (requestType == "DoNotDisturbRequests")
             return "ic_menu_do_not_disturb.svg";
@@ -74,23 +88,30 @@ ServiceRequest = function (requestType, value) {
     this.Total = value.Total;
     this.TotalDisplayText = " ";
 
-    this.RequestType = requestType;
-    this.RequestTypeDisplayText = GetRequestTypeDisplayText(requestType);
+    this.RequestTypeDisplayText = GetRequestTypeDisplayText(this.RequestType);
     function GetRequestTypeDisplayText(requestType) {
         if (requestType == "DoNotDisturbRequests")
             return "Do Not Disturb Request";
         else
-            return " ";
+            return " ";//TODO: add the rest
     }
 
     this.Status = value.Status;
-    this.StatusDisplayText = GetStatusDisplayText(requestType, value.Status);
+    this.StatusDisplayText = GetStatusDisplayText(this.RequestType, value.Status);
     function GetStatusDisplayText(requestType, status) {
         if (status == 0)
             return "Received";
         else if (status == 1)
-            return "Keep"
-        return status;
+            return "Pending"
+        else if (status == 2)
+            return "Uncompleted (Canceled)";
+        else if (status == 3)
+            return "System Canceled";
+        else if (status == 4)
+            return "Declined";
+        else if (status == 5)
+            return "Accepted";
+        return "";
     }
 
     this.RequestTime = value.RequestTime;
@@ -104,7 +125,7 @@ ServiceRequest = function (requestType, value) {
         var y = date.getFullYear();
 
         var hours = date.getHours();
-        var minutes = date.getMinutes();
+        var minutes = String(date.getMinutes()).padStart(2, '0');
 
         return 'Requested On:' + (d <= 9 ? '0' + d : d) + '-' + (m <= 9 ? '0' + m : m) + '-' + '' + y + ' ' + hours + ':' + minutes;
     }
@@ -194,7 +215,7 @@ function GetPendingBasicServiceRequests(requestType) {
     }
     catch (exception) {
         console.log(exception);
-    }     
+    }
 }
 
 function InitServiceRequestsListener(requestType) {
@@ -206,23 +227,19 @@ function InitServiceRequestsListener(requestType) {
         var listenersArray = new Array();
 
         var childAddedListener = collectionRef.on("child_added", snapshot => {
-
-            HandleBasicServiceRequestAdded(new ServiceRequest(window.BasicServiceRequestsMonitorHelpers.GetRequestType(), snapshot.val()));
-
+            HandleBasicServiceRequestAdded(new ServiceRequest(snapshot.val()));
         });
 
         listenersArray.push(childAddedListener);
 
         var childChangedListener = collectionRef.on("child_changed", snapshot => {
-
-
+            HandleBasicServiceRequestChanged(new ServiceRequest(snapshot.val()));
         });
 
         listenersArray.push(childChangedListener);
 
         var chlidRemovedListener = collectionRef.on("child_removed", snapshot => {
-
-          
+            HandleBasicServiceRequestRemoved(new ServiceRequest(snapshot.val()));
         });
 
         listenersArray.push(chlidRemovedListener);
@@ -236,15 +253,39 @@ function InitServiceRequestsListener(requestType) {
     }
 }
 
-function HandleBasicServiceRequestAdded(serviceRequest){
+function HandleBasicServiceRequestRemoved(serviceRequest) {
+    $('#tablerowwrapper-' + serviceRequest.Id).remove();
+}
 
-    //TODO:Decide what to show based on whether the page is on details mode
+function HandleBasicServiceRequestChanged(serviceRequest) {
 
-    //Received or Keep status
-    if (serviceRequest.Status == 0 || serviceRequest.Status == 1) {
+    var isInDetailsMode = window.BasicServiceRequestsMonitorHelpers.GetInDetailsMode();
+    if (isInDetailsMode) {
+        //TODO:Decide what to do based on when is on details mode
+    }
+    else {
+        //Remove when Accepted 5 or Declined 4 or UserCanceled 2 or SystemCanceled 3
+        if (serviceRequest.Status == 5 || serviceRequest.Status == 4 || serviceRequest.Status == 2 || serviceRequest.Status == 3)
+            $('#tablerowwrapper-' + serviceRequest.Id).remove();
+        else if (serviceRequest.Status == 1) { //Update on Keep 1 
+            var updateTemplate = { 'html': '  <div id="tablerowwrapper-${Id}" class="tablerowwrapper"><div class="tablerow"><div class="tablecellone"><div class="tablecellwrapper"><div class="displayitem"><img src="../../Images/ServiceIcons/${ImageFileName}" alt="" width="50" height="50"></div><div class="displayitem displayitembold">${TotalDisplayText}</div><div class="displayitem displayitembold">${PaymentMethodDisplayText}</div></div></div><div class="tablecelltwo"><div class="tablecellwrapper"><div class="displayitem displayitembold">${RequestTypeDisplayText}</div><div class="displayitem">${StatusDisplayText}</div><div class="displayitem">${RequestTimeDisplayText}</div><div class="displayitem">${RequestDataOne}</div><div class="displayitem">${RequestDataTwo}</div></div></div></div></div>' };
+            $('#tablerowwrapper-' + serviceRequest.Id).json2html(JSON.stringify(serviceRequest), updateTemplate, { method: "replace" });
+        }
+    }
 
-        let template = { 'html': '  <div class="tablerowwrapper"><div class="tablerow"><div class="tablecellone"><div class="tablecellwrapper"><div class="displayitem"><img src="../../Images/ServiceIcons/${ImageFileName}" alt="" width="50" height="50"></div><div class="displayitem displayitembold">${TotalDisplayText}</div><div class="displayitem displayitembold">${PaymentMethodDisplayText}</div></div></div><div class="tablecelltwo"><div class="tablecellwrapper"><div class="displayitem displayitembold">${RequestTypeDisplayText}</div><div class="displayitem">${StatusDisplayText}</div><div class="displayitem">${RequestTimeDisplayText}</div><div class="displayitem">${RequestDataOne}</div><div class="displayitem">${RequestDataTwo}</div></div></div></div></div>' };
-        $('#ServicesTable').json2html(JSON.stringify(serviceRequest), template, { method: "prepend" });
+}
+
+function HandleBasicServiceRequestAdded(serviceRequest) {    
+    var isInDetailsMode = window.BasicServiceRequestsMonitorHelpers.GetInDetailsMode();
+    if (isInDetailsMode) {
+        //TODO:Decide what to do based on when the page is on details mode
+    }
+    else {
+        //Received or Keep status
+        if (serviceRequest.Status == 0 || serviceRequest.Status == 1) {
+            let addTemplate = { 'html': '  <div id="tablerowwrapper-${Id}" class="tablerowwrapper"><div class="tablerow"><div class="tablecellone"><div class="tablecellwrapper"><div class="displayitem"><img src="../../Images/ServiceIcons/${ImageFileName}" alt="" width="50" height="50"></div><div class="displayitem displayitembold">${TotalDisplayText}</div><div class="displayitem displayitembold">${PaymentMethodDisplayText}</div></div></div><div class="tablecelltwo"><div class="tablecellwrapper"><div class="displayitem displayitembold">${RequestTypeDisplayText}</div><div class="displayitem">${StatusDisplayText}</div><div class="displayitem">${RequestTimeDisplayText}</div><div class="displayitem">${RequestDataOne}</div><div class="displayitem">${RequestDataTwo}</div></div></div></div></div>' };
+            $('#ServicesTable').json2html(JSON.stringify(serviceRequest), addTemplate, { method: "prepend" });
+        }
     }
 }
 
