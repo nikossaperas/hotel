@@ -297,6 +297,12 @@ function HandleBasicServiceRequestAdded(serviceRequest) {
     }
 }
 
+function BindButtonClickEvents() {
+    $(".btn-accept").off('click').on('click', function () {
+        // function body - get the JQuery clicked object,get the Id..
+    });
+}
+
 function GetCustomTokenAndAuthorizeFirebase() {
 
     $.ajax({
