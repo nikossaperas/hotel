@@ -319,13 +319,30 @@ function BindButtonClickEvents() {
     });
 
     $(".btndecline").off('click').on('click', function (event) {
+
         var serviceRequestId = event.target.id.replace("btndecline-", "");
-        // function body - get the JQuery clicked object,get the Id..
+
+        var isOperationInProgressForServiceRequest = IsOperationInProgressForServiceRequest(serviceRequestId);
+        if (isOperationInProgressForServiceRequest)
+            return;
+
+        var spinnerId = "spinnerdecline-" + serviceRequestId;
+        var serviceRequestKey = $("#" + event.target.id).attr("key");
+        UpdateBasicServiceRequestStatus(spinnerId, serviceRequestId, serviceRequestKey, 4);
+
     });
 
     $(".btnignore").off('click').on('click', function (event) {
         var serviceRequestId = event.target.id.replace("btnignore-", "");
-        // function body - get the JQuery clicked object,get the Id..
+
+        var isOperationInProgressForServiceRequest = IsOperationInProgressForServiceRequest(serviceRequestId);
+        if (isOperationInProgressForServiceRequest)
+            return;
+
+        var spinnerId = "spinnerignore-" + serviceRequestId;
+        var serviceRequestKey = $("#" + event.target.id).attr("key");
+        UpdateBasicServiceRequestStatus(spinnerId, serviceRequestId, serviceRequestKey, 3);
+
     });
 }
 
