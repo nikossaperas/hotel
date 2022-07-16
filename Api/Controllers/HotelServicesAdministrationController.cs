@@ -1,6 +1,7 @@
 ﻿using Api.Filters;
 using Api.Interfaces;
 using Framework.Common;
+using Framework.Helpers;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System;
@@ -12,9 +13,11 @@ namespace Api.Controllers
 	public class HotelServicesAdministrationController : Controller
 	{
 		private IFirebaseAuthService FirebaseAuthService { get; set; }
+		private IHotelServices HotelServices { get; set; }
 
-		public HotelServicesAdministrationController(IFirebaseAuthService firebaseAuthService)
+		public HotelServicesAdministrationController(IHotelServices hotelServices, IFirebaseAuthService firebaseAuthService)
 		{
+			this.HotelServices = hotelServices;
 			this.FirebaseAuthService = firebaseAuthService;
 		}
 
@@ -29,6 +32,7 @@ namespace Api.Controllers
 
 		[HttpGet]
 		[Route("BasicServiceReuqestMonitor")]
+		[Authorize(Enums.Role.PartnersAdministrator)]
 		//[RequireHttps]
 		public IActionResult BasicServiceReuqestMonitor()
         {
@@ -49,6 +53,27 @@ namespace Api.Controllers
 			ViewBag.RequestType = requestTypeTitle;
 			return View();
         }
+
+		[Route("UpdateStatus/BasicService/{serviceType}/{requestKey}/{newStatus}/{partnerInstallationId}")]
+		[HttpGet]		
+		[Authorize(Enums.Role.PartnersAdministrator)]
+		//[RequireHttps]
+		public async Task<IActionResult> UpdateBasicServiceRequestStatus(string serviceType, string requestKey, int newStatus, string partnerInstallationId)
+		{
+			try
+			{
+				bool result = await this.HotelServices.UpdateBasicServiceRequestStatus(Utils.GetServiceType(serviceType), requestKey, newStatus, partnerInstallationId, null, false);
+				return result ? (IActionResult)Ok() : Problem();
+			}
+			catch (UnauthorizedAccessException)
+			{
+				return StatusCode(StatusCodes.Status401Unauthorized);
+			}
+			catch (Exception)
+			{
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+		}
 
 		[HttpGet]
 		[Route("GetFirebaseCustomToken")]

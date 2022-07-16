@@ -1,5 +1,7 @@
 ﻿$(document).ready(function () {
 
+    $("#BasicServiceRequestsMonitorForm").on("submit", function (event) { event.preventDefault() });
+
     var requestType = window.GetUrlParameter("requestType");
 
     window.BasicServiceRequestsMonitorHelpers = new Helpers(requestType);
@@ -55,10 +57,11 @@ Helpers = function (requestType) {
     };
 }
 
-ServiceRequest = function (value) {
+ServiceRequest = function (value, key) {
 
     this.RequestType = window.BasicServiceRequestsMonitorHelpers.GetRequestType();
 
+    this.Key = key;
     this.Id = value.Id;
 
     this.RoomNumber = value.RoomNumber;
@@ -236,19 +239,19 @@ function InitServiceRequestsListener(requestType) {
         var listenersArray = new Array();
 
         var childAddedListener = collectionRef.on("child_added", snapshot => {
-            HandleBasicServiceRequestAdded(new ServiceRequest(snapshot.val()));
+            HandleBasicServiceRequestAdded(new ServiceRequest(snapshot.val(), snapshot.key));
         });
 
         listenersArray.push(childAddedListener);
 
         var childChangedListener = collectionRef.on("child_changed", snapshot => {
-            HandleBasicServiceRequestChanged(new ServiceRequest(snapshot.val()));
+            HandleBasicServiceRequestChanged(new ServiceRequest(snapshot.val(), snapshot.key));
         });
 
         listenersArray.push(childChangedListener);
 
         var chlidRemovedListener = collectionRef.on("child_removed", snapshot => {
-            HandleBasicServiceRequestRemoved(new ServiceRequest(snapshot.val()));
+            HandleBasicServiceRequestRemoved(new ServiceRequest(snapshot.val(), snapshot.key));
         });
 
         listenersArray.push(chlidRemovedListener);
@@ -277,13 +280,15 @@ function HandleBasicServiceRequestChanged(serviceRequest) {
         if (serviceRequest.Status == 5 || serviceRequest.Status == 4 || serviceRequest.Status == 2 || serviceRequest.Status == 3)
             $('#tablerowwrapper-' + serviceRequest.Id).remove();
         else if (serviceRequest.Status == 1) { //Update on Keep 1 
-            var updateTemplate = { 'html': '<div id="tablerowwrapper-${Id}" class="tablerowwrapper"> <div class="tablerow"> <div class="tablecellone"> <div class="tablecellwrapper"> <div class="displayitem"> <img src="../../Images/ServiceIcons/${ImageFileName}" alt="" width="50" height="50"> </div> <div class="displayitem displayitembold">${TotalDisplayText}</div> <div class="displayitem displayitembold">${PaymentMethodDisplayText}</div> <div class="displayitem">${StatusDisplayText}</div> </div> </div> <div class="tablecelltwo"> <div class="tablecellwrapper"> <div class="displayitem displayitembold">${RequestTypeDisplayText}</div> <div class="displayitem">${RoomNumberDisplayText}</div><div class="displayitem">${RequestTimeDisplayText}</div> <div class="displayitem">${RequestDataOne}</div><div class="displayitem">${RequestDataTwo}</div> <div class="buttons"> <div class="buttonspinnercontainer"> <div class="buttonwrapper"> <button id="btnignore-${Id}" class="displayitembutton btnignore">Ignore</button> <div class="buttonwrapper buttonoverlay"> <div id="spinnerignore-${Id}" style="display:none;text-align:center" class="loading-2"> <div class="spinner"> <div class="circle circle-1"> <div class="circle-inner circle-1-inner-white"></div> </div> <div class="circle circle-2"> <div class="circle-inner circle-2-inner-white"></div> </div> </div> </div> </div> </div> </div> <div class="buttonspinnercontainer"> <div class="buttonwrapper"> <button id="btndecline-${Id}" class="displayitembutton btndecline">Decline</button> <div class="buttonwrapper buttonoverlay"> <div id="spinnerdecline-${Id}" style="display: none; text-align: center" class="loading-2"> <div class="spinner"> <div class="circle circle-1"> <div class="circle-inner circle-1-inner-white"></div> </div> <div class="circle circle-2"> <div class="circle-inner circle-2-inner-white"></div> </div> </div> </div> </div> </div> </div> <div class="buttonspinnercontainer"> <div class="buttonwrapper"> <button id="btnaccept-${Id}" class="displayitembutton btnaccept">Accept</button> <div class="buttonwrapper buttonoverlay"> <div id="spinneraccept-${Id}" style="display: none;text-align: center" class="loading-2"> <div class="spinner"> <div class="circle circle-1"> <div class="circle-inner circle-1-inner-white"></div> </div> <div class="circle circle-2"> <div class="circle-inner circle-2-inner-white"></div> </div> </div> </div> </div> </div> </div> </div> </div> </div> </div> </div>' };
+            var updateTemplate = { 'html': '<div id="tablerowwrapper-${Id}" class="tablerowwrapper"> <div class="tablerow"> <div class="tablecellone"> <div class="tablecellwrapper"> <div class="displayitem"> <img src="../../Images/ServiceIcons/${ImageFileName}" alt="" width="50" height="50"> </div> <div class="displayitem displayitembold">${TotalDisplayText}</div> <div class="displayitem displayitembold">${PaymentMethodDisplayText}</div> <div class="displayitem">${StatusDisplayText}</div> </div> </div> <div class="tablecelltwo"> <div class="tablecellwrapper"> <div class="displayitem displayitembold">${RequestTypeDisplayText}</div> <div class="displayitem">${RoomNumberDisplayText}</div><div class="displayitem">${RequestTimeDisplayText}</div> <div class="displayitem">${RequestDataOne}</div><div class="displayitem">${RequestDataTwo}</div> <div class="buttons"> <div class="buttonspinnercontainer"> <div class="buttonwrapper"> <button id="btnignore-${Id}" key="${Key}" class="displayitembutton btnignore">Ignore</button> <div class="buttonwrapper buttonoverlay"> <div id="spinnerignore-${Id}" style="display:none;text-align:center" class="loading-2"> <div class="spinner"> <div class="circle circle-1"> <div class="circle-inner circle-1-inner-white"></div> </div> <div class="circle circle-2"> <div class="circle-inner circle-2-inner-white"></div> </div> </div> </div> </div> </div> </div> <div class="buttonspinnercontainer"> <div class="buttonwrapper"> <button id="btndecline-${Id}" key="${Key}" class="displayitembutton btndecline">Decline</button> <div class="buttonwrapper buttonoverlay"> <div id="spinnerdecline-${Id}" style="display: none; text-align: center" class="loading-2"> <div class="spinner"> <div class="circle circle-1"> <div class="circle-inner circle-1-inner-white"></div> </div> <div class="circle circle-2"> <div class="circle-inner circle-2-inner-white"></div> </div> </div> </div> </div> </div> </div> <div class="buttonspinnercontainer"> <div class="buttonwrapper"> <button id="btnaccept-${Id}" key="${Key}" class="displayitembutton btnaccept">Accept</button> <div class="buttonwrapper buttonoverlay"> <div id="spinneraccept-${Id}" style="display: none;text-align: center" class="loading-2"> <div class="spinner"> <div class="circle circle-1"> <div class="circle-inner circle-1-inner-white"></div> </div> <div class="circle circle-2"> <div class="circle-inner circle-2-inner-white"></div> </div> </div> </div> </div> </div> </div> </div> </div> </div> </div> </div>' };
             $('#tablerowwrapper-' + serviceRequest.Id).json2html(JSON.stringify(serviceRequest), updateTemplate, { method: "replace" });
         }
+
+        BindButtonClickEvents();
     }
 }
 
-function HandleBasicServiceRequestAdded(serviceRequest) {    
+function HandleBasicServiceRequestAdded(serviceRequest) {
     var isInDetailsMode = window.BasicServiceRequestsMonitorHelpers.GetInDetailsMode();
     if (isInDetailsMode) {
         //TODO:Decide what to do based on when the page is on details mode
@@ -291,24 +296,69 @@ function HandleBasicServiceRequestAdded(serviceRequest) {
     else {
         //Received or Keep status
         if (serviceRequest.Status == 0 || serviceRequest.Status == 1) {
-            let addTemplate = { 'html': '<div id="tablerowwrapper-${Id}" class="tablerowwrapper"> <div class="tablerow"> <div class="tablecellone"> <div class="tablecellwrapper"> <div class="displayitem"> <img src="../../Images/ServiceIcons/${ImageFileName}" alt="" width="50" height="50"> </div> <div class="displayitem displayitembold">${TotalDisplayText}</div> <div class="displayitem displayitembold">${PaymentMethodDisplayText}</div> <div class="displayitem">${StatusDisplayText}</div> </div> </div> <div class="tablecelltwo"> <div class="tablecellwrapper"> <div class="displayitem displayitembold">${RequestTypeDisplayText}</div> <div class="displayitem">${RoomNumberDisplayText}</div><div class="displayitem">${RequestTimeDisplayText}</div> <div class="displayitem">${RequestDataOne}</div><div class="displayitem">${RequestDataTwo}</div> <div class="buttons"> <div class="buttonspinnercontainer"> <div class="buttonwrapper"> <button id="btnignore-${Id}" class="displayitembutton btnignore">Ignore</button> <div class="buttonwrapper buttonoverlay"> <div id="spinnerignore-${Id}" style="display:none;text-align:center" class="loading-2"> <div class="spinner"> <div class="circle circle-1"> <div class="circle-inner circle-1-inner-white"></div> </div> <div class="circle circle-2"> <div class="circle-inner circle-2-inner-white"></div> </div> </div> </div> </div> </div> </div> <div class="buttonspinnercontainer"> <div class="buttonwrapper"> <button id="btndecline-${Id}" class="displayitembutton btndecline">Decline</button> <div class="buttonwrapper buttonoverlay"> <div id="spinnerdecline-${Id}" style="display: none; text-align: center" class="loading-2"> <div class="spinner"> <div class="circle circle-1"> <div class="circle-inner circle-1-inner-white"></div> </div> <div class="circle circle-2"> <div class="circle-inner circle-2-inner-white"></div> </div> </div> </div> </div> </div> </div> <div class="buttonspinnercontainer"> <div class="buttonwrapper"> <button id="btnaccept-${Id}" class="displayitembutton btnaccept">Accept</button> <div class="buttonwrapper buttonoverlay"> <div id="spinneraccept-${Id}" style="display: none;text-align: center" class="loading-2"> <div class="spinner"> <div class="circle circle-1"> <div class="circle-inner circle-1-inner-white"></div> </div> <div class="circle circle-2"> <div class="circle-inner circle-2-inner-white"></div> </div> </div> </div> </div> </div> </div> </div> </div> </div> </div> </div>' };
+            let addTemplate = { 'html': '<div id="tablerowwrapper-${Id}" class="tablerowwrapper"> <div class="tablerow"> <div class="tablecellone"> <div class="tablecellwrapper"> <div class="displayitem"> <img src="../../Images/ServiceIcons/${ImageFileName}" alt="" width="50" height="50"> </div> <div class="displayitem displayitembold">${TotalDisplayText}</div> <div class="displayitem displayitembold">${PaymentMethodDisplayText}</div> <div class="displayitem">${StatusDisplayText}</div> </div> </div> <div class="tablecelltwo"> <div class="tablecellwrapper"> <div class="displayitem displayitembold">${RequestTypeDisplayText}</div> <div class="displayitem">${RoomNumberDisplayText}</div><div class="displayitem">${RequestTimeDisplayText}</div> <div class="displayitem">${RequestDataOne}</div><div class="displayitem">${RequestDataTwo}</div> <div class="buttons"> <div class="buttonspinnercontainer"> <div class="buttonwrapper"> <button id="btnignore-${Id}" key="${Key}" class="displayitembutton btnignore">Ignore</button> <div class="buttonwrapper buttonoverlay"> <div id="spinnerignore-${Id}" style="display:none;text-align:center" class="loading-2"> <div class="spinner"> <div class="circle circle-1"> <div class="circle-inner circle-1-inner-white"></div> </div> <div class="circle circle-2"> <div class="circle-inner circle-2-inner-white"></div> </div> </div> </div> </div> </div> </div> <div class="buttonspinnercontainer"> <div class="buttonwrapper"> <button id="btndecline-${Id}" key="${Key}" class="displayitembutton btndecline">Decline</button> <div class="buttonwrapper buttonoverlay"> <div id="spinnerdecline-${Id}" style="display: none; text-align: center" class="loading-2"> <div class="spinner"> <div class="circle circle-1"> <div class="circle-inner circle-1-inner-white"></div> </div> <div class="circle circle-2"> <div class="circle-inner circle-2-inner-white"></div> </div> </div> </div> </div> </div> </div> <div class="buttonspinnercontainer"> <div class="buttonwrapper"> <button id="btnaccept-${Id}" key="${Key}" class="displayitembutton btnaccept">Accept</button> <div class="buttonwrapper buttonoverlay"> <div id="spinneraccept-${Id}" style="display: none;text-align: center" class="loading-2"> <div class="spinner"> <div class="circle circle-1"> <div class="circle-inner circle-1-inner-white"></div> </div> <div class="circle circle-2"> <div class="circle-inner circle-2-inner-white"></div> </div> </div> </div> </div> </div> </div> </div> </div> </div> </div> </div>' };
             $('#ServicesTable').json2html(JSON.stringify(serviceRequest), addTemplate, { method: "prepend" });
         }
+
+        BindButtonClickEvents();
     }
 }
 
 function BindButtonClickEvents() {
-    $(".btnaccept").off('click').on('click', function () {
+    $(".btnaccept").off('click').on('click', function (event) {
+
+        //If an other click evenrt for this serviceRequestId is aleady on process(check if a spinner is visible) return;!
+        var serviceRequestId = event.target.id.replace("btnaccept-", "");
+        var serviceRequestKey = $("#" + event.target.id).attr("key");
+        UpdateBasicServiceRequestStatus("accept", serviceRequestId, serviceRequestKey, 5);
+    });
+
+    $(".btndecline").off('click').on('click', function (event) {
+        var serviceRequestId = event.target.id.replace("btndecline-", "");
         // function body - get the JQuery clicked object,get the Id..
     });
 
-    $(".btndecline").off('click').on('click', function () {
+    $(".btnignore").off('click').on('click', function (event) {
+        var serviceRequestId = event.target.id.replace("btnignore-", "");
         // function body - get the JQuery clicked object,get the Id..
     });
+}
 
-    $(".btnignore").off('click').on('click', function () {
-        // function body - get the JQuery clicked object,get the Id..
-    });
+function UpdateBasicServiceRequestStatus(operation, serviceRequestId, serviceRequestKey, newStatus) {
+    try {
+
+        var updateBasicRequestStatusUrl = "/HotelServicesAdministration/UpdateStatus/BasicService/" + window.BasicServiceRequestsMonitorHelpers.GetRequestType() + "/" + serviceRequestKey + "/" + newStatus + "/" + "NaN";
+
+        $.ajax({
+            url: updateBasicRequestStatusUrl,
+            cache: false,
+            type: "get",
+            contentType: "application/json",
+            async: false,
+            retryLimit: 10,
+            beforeSend: function (request) {
+                var spinnerId = "spinner" + operation + "-" + serviceRequestId;
+                $("#" + spinnerId).show();
+            },
+            complete: function () {
+                var spinnerId = "spinner" + operation + "-" + serviceRequestId;
+                $("#" + spinnerId).hide();
+            },
+            success: function (result) {
+
+            },
+            error: function (error) {
+                console.log(error);
+            }
+        });
+
+    }
+    catch (error) {
+        console.log(error);
+    }
+    finally {
+
+    }
 }
 
 function GetCustomTokenAndAuthorizeFirebase() {
@@ -354,7 +404,7 @@ function FirebaseAuthorizeWithCustomToken(customToken) {
     try {
         firebase.auth().signInWithCustomToken(customToken)
             .then((userCredential) => {
-                // Signed in
+                // Signed in   
                 window.BasicServiceRequestsMonitorHelpers.SetIsFirebaseAuthorized(true);
             })
             .catch((error) => {
