@@ -185,3 +185,36 @@ body {
     border-radius: 4px;
 }
 
+.buttonwrapper {
+    position: realtive;
+    top: 0;
+    left: 0;
+}
+
+.buttonoverlay {
+    position: absolute;
+    display: inline-block;
+    z-index: 9;
+    margin: auto;
+    left: 0;
+    right: 0;
+    text-align: center;
+    padding-top: 5px;
+}
+
+.buttonspinnercontainer {
+    display: inline-block;
+    position: relative;
+}
+
+.circle-2-inner-white {
+    border: 0.25em solid white !important;
+    border-right: 0.25em solid transparent !important;
+    border-bottom: 0.25em solid transparent !important;
+}
+
+.circle-1-inner-white {
+    border: 0.25em solid white !important;
+    border-right: 0.25em solid transparent !important;
+    border-bottom: 0.25em solid transparent !important;
+}
