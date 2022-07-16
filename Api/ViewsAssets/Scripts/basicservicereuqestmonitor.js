@@ -309,8 +309,13 @@ function BindButtonClickEvents() {
 
         //If an other click evenrt for this serviceRequestId is aleady on process(check if a spinner is visible) return;!
         var serviceRequestId = event.target.id.replace("btnaccept-", "");
+
+        var spinnerId = "spinneraccept-" + serviceRequestId;
+
+        $("#" + spinnerId).show();
+
         var serviceRequestKey = $("#" + event.target.id).attr("key");
-        UpdateBasicServiceRequestStatus("accept", serviceRequestId, serviceRequestKey, 5);
+        UpdateBasicServiceRequestStatus(spinnerId, serviceRequestId, serviceRequestKey, 5);
     });
 
     $(".btndecline").off('click').on('click', function (event) {
@@ -324,7 +329,7 @@ function BindButtonClickEvents() {
     });
 }
 
-function UpdateBasicServiceRequestStatus(operation, serviceRequestId, serviceRequestKey, newStatus) {
+function UpdateBasicServiceRequestStatus(spinnerId, serviceRequestId, serviceRequestKey, newStatus) {
     try {
 
         var updateBasicRequestStatusUrl = "/HotelServicesAdministration/UpdateStatus/BasicService/" + window.BasicServiceRequestsMonitorHelpers.GetRequestType() + "/" + serviceRequestKey + "/" + newStatus + "/" + "NaN";
@@ -334,18 +339,18 @@ function UpdateBasicServiceRequestStatus(operation, serviceRequestId, serviceReq
             cache: false,
             type: "get",
             contentType: "application/json",
-            async: false,
+            async: true,
             retryLimit: 10,
-            beforeSend: function (request) {
-                var spinnerId = "spinner" + operation + "-" + serviceRequestId;
-                $("#" + spinnerId).show();
-            },
-            complete: function () {
-                var spinnerId = "spinner" + operation + "-" + serviceRequestId;
-                $("#" + spinnerId).hide();
-            },
             success: function (result) {
 
+            },
+            completed: function () {
+                try {
+                    $("#" + spinnerId).hide();
+                }
+                catch (error) {
+
+                }
             },
             error: function (error) {
                 console.log(error);
