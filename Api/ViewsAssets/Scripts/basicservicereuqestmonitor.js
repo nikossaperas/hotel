@@ -307,13 +307,13 @@ function HandleBasicServiceRequestAdded(serviceRequest) {
 function BindButtonClickEvents() {
     $(".btnaccept").off('click').on('click', function (event) {
 
-        //If an other click evenrt for this serviceRequestId is aleady on process(check if a spinner is visible) return;!
         var serviceRequestId = event.target.id.replace("btnaccept-", "");
 
+        var isOperationInProgressForServiceRequest = IsOperationInProgressForServiceRequest(serviceRequestId);
+        if (isOperationInProgressForServiceRequest)
+            return;
+
         var spinnerId = "spinneraccept-" + serviceRequestId;
-
-        $("#" + spinnerId).show();
-
         var serviceRequestKey = $("#" + event.target.id).attr("key");
         UpdateBasicServiceRequestStatus(spinnerId, serviceRequestId, serviceRequestKey, 5);
     });
@@ -329,6 +329,38 @@ function BindButtonClickEvents() {
     });
 }
 
+function IsOperationInProgressForServiceRequest(serviceRequestId) {
+
+    var acceptspinnerId = "#" + "spinneraccept-" + serviceRequestId;
+    var acceptOperationInprogress;
+    if ($(acceptspinnerId).length && ($(acceptspinnerId).css('display') == 'none' || $(acceptspinnerId).css("visibility") == "hidden")) {
+        acceptOperationInprogress = false;
+    }
+    else {
+        acceptOperationInprogress = true;
+    }
+
+    var declinespinnerId = "#" + "spinnerdecline-" + serviceRequestId;
+    var declineOperationInprogress;
+    if ($(declinespinnerId).length && ($(declinespinnerId).css('display') == 'none' || $(declinespinnerId).css("visibility") == "hidden")) {
+        declineOperationInprogress = false;
+    }
+    else {
+        declineOperationInprogress = true;
+    }
+
+    var ignorespinnerId = "#" + "spinnerignore-" + serviceRequestId;
+    var ignoreOperationInprogress;
+    if ($(ignorespinnerId).length && ($(ignorespinnerId).css('display') == 'none' || $(ignorespinnerId).css("visibility") == "hidden")) {
+        ignoreOperationInprogress = false;
+    }
+    else {
+        ignoreOperationInprogress = true;
+    }
+
+    return ((acceptOperationInprogress == true) || (declineOperationInprogress == true) || (ignoreOperationInprogress == true));
+}
+
 function UpdateBasicServiceRequestStatus(spinnerId, serviceRequestId, serviceRequestKey, newStatus) {
     try {
 
@@ -341,16 +373,15 @@ function UpdateBasicServiceRequestStatus(spinnerId, serviceRequestId, serviceReq
             contentType: "application/json",
             async: true,
             retryLimit: 10,
+            beforeSend: function (request) {
+                $("#" + spinnerId).show();
+            },
             success: function (result) {
 
             },
             completed: function () {
-                try {
+                if ($("#" + spinnerId).length)
                     $("#" + spinnerId).hide();
-                }
-                catch (error) {
-
-                }
             },
             error: function (error) {
                 console.log(error);
