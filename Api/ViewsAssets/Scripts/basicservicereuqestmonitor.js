@@ -6,6 +6,21 @@
 
     window.BasicServiceRequestsMonitorHelpers = new Helpers(requestType);
 
+    $("#modeselectbutton").on('click', function (event) {
+
+        if (window.BasicServiceRequestsMonitorHelpers.GetIsInDetailsMode()) {
+            window.BasicServiceRequestsMonitorHelpers.SetIsInDetailsMode(false);
+            $("#modeselectbutton").removeClass('roundbutton-selected'); 
+        }
+        else {
+            window.BasicServiceRequestsMonitorHelpers.SetIsInDetailsMode(true);
+            $("#modeselectbutton").addClass('roundbutton-selected'); 
+        }
+
+        Init();
+
+    });
+
     Init();
 });
 
@@ -21,6 +36,14 @@ window.onbeforeunload = function () {
 Helpers = function (requestType) {
 
     this.InDetailsMode = false;
+
+    this.GetIsInDetailsMode = function () {
+        return this.InDetailsMode;
+    }
+
+    this.SetIsInDetailsMode = function (inDetailsMode) {
+        this.InDetailsMode = inDetailsMode;
+    }
 
     this.RequestType = requestType;
 
@@ -191,6 +214,8 @@ function Init() {
 
     $("#spinner").show();
 
+    EmptyRequestedServices();
+
     ClearFirebaseListeners();
     SetListenersDictionary();
 
@@ -198,9 +223,16 @@ function Init() {
         GetCustomTokenAndAuthorizeFirebase();
 
     SetFirebaseListenerForAuthorizationStateChange();
+
+    StopFirebaeAuthorizationTimer();
     StartFirebaeAuthorizationTimer();
+
     GetServicesCount();
     InitServicesListeners();
+}
+
+function EmptyRequestedServices() {
+    $("#ServicesTable").empty();
 }
 
 function GetServicesCount() {

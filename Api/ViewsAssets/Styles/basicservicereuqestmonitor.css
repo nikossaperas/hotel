@@ -168,7 +168,7 @@ body {
 }
 
 .buttons {
-    margin:10px;
+    margin: 10px;
 }
 
 .displayitembutton {
@@ -217,4 +217,27 @@ body {
     border: 0.25em solid white !important;
     border-right: 0.25em solid transparent !important;
     border-bottom: 0.25em solid transparent !important;
+}
+
+.roundbutton {
+    width: 45px;
+    height: 45px;
+    border: none;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 2px 2px;
+    cursor: pointer;
+    border-radius: 50%;
+    background-color: #1B3147;
+}
+
+.roundbutton-selected {
+    background-color: #04AA6D !important;
+}
+
+.modeselectbuttonwrapper {
+    text-align: right;
 }
