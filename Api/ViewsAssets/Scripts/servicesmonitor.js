@@ -68,15 +68,28 @@ function ClearFirebaseListeners() {
 
 		var listenersDictionary = window.ServicesMonitorHelpers.GetListenersDictionary();
 
-		for (var collectionRef in listenersDictionary) {
+		for (var requestType in listenersDictionary) {
 
-			var listenersForRef = listenersDictionary[collectionRef];
+			var listenersForRef = listenersDictionary[requestType];
 
-			for (var i = 0; i < listenersForRef.length; i++) {
+			if (listenersForRef.length > 0) {
 
-				var listener = listenersForRef[i];
-				collectionRef.off(listener);
-			}
+				var collectionRef = firebase.database().ref().child(requestType).orderByChild("RequestTime");
+
+				for (var i = 0; i < listenersForRef.length; i++) {
+
+					var listener = listenersForRef[i];
+					if (i == 0) {
+						collectionRef.off("child_added", listener);
+					}
+					else if (i == 1) {
+						collectionRef.off("child_changed", listener);
+					}
+					else if (i == 2) {
+						collectionRef.off("child_removed", listener);
+					}
+				}
+			}			
 		}
 	}
 	catch (exception) {
@@ -220,7 +233,7 @@ function InitServiceRequestsListener(requestType) {
 
 		var listenersDictionary = window.ServicesMonitorHelpers.GetListenersDictionary();
 
-		listenersDictionary[collectionRef] = listenersArray;
+		listenersDictionary[requestType] = listenersArray;
 	}
 	catch (exception) {
 		console.log(exception);
