@@ -177,14 +177,27 @@ function ClearFirebaseListeners() {
 
         var listenersDictionary = window.BasicServiceRequestsMonitorHelpers.GetListenersDictionary();
 
-        for (var collectionRef in listenersDictionary) {
+        for (var requestType in listenersDictionary) {
 
-            var listenersForRef = listenersDictionary[collectionRef];
+            var listenersForRef = listenersDictionary[requestType];
 
-            for (var i = 0; i < listenersForRef.length; i++) {
+            if (listenersForRef.length > 0) {
 
-                var listener = listenersForRef[i];
-                collectionRef.off(listener);
+                var collectionRef = firebase.database().ref().child(requestType).orderByChild("RequestTime");
+
+                for (var i = 0; i < listenersForRef.length; i++) {
+
+                    var listener = listenersForRef[i];
+                    if (i == 0) {
+                        collectionRef.off("child_added", listener);     
+                    }
+                    else if (i == 1) {
+                        collectionRef.off("child_changed", listener);
+                    }
+                    else if (i == 2) {
+                        collectionRef.off("child_removed", listener);
+                    }
+                }
             }
         }
     }
@@ -237,12 +250,36 @@ function EmptyRequestedServices() {
 
 function GetServicesCount() {
     var requestType = window.BasicServiceRequestsMonitorHelpers.GetRequestType();
-    GetPendingBasicServiceRequests(requestType);
+
+    var isInDetailsMode = window.BasicServiceRequestsMonitorHelpers.GetInDetailsMode();
+    if (isInDetailsMode) {
+        GetAllBasicServiceRequests(requestType);
+    }
+    else {
+        GetPendingBasicServiceRequests(requestType);
+    }    
 }
 
 function InitServicesListeners() {
     var requestType = window.BasicServiceRequestsMonitorHelpers.GetRequestType();
     InitServiceRequestsListener(requestType);
+}
+
+function GetAllBasicServiceRequests(requestType) {
+    try {
+        var collectionRef = firebase.database().ref().child(requestType).orderByChild("RequestTime");
+        collectionRef.once('value', (snapshot) => {
+
+            $("#spinner").hide();
+
+            if (snapshot.numChildren() == 0) {
+                window.ShowSnackBar('No Service Requests');
+            }
+        });
+    }
+    catch (exception) {
+        console.log(exception);
+    }
 }
 
 function GetPendingBasicServiceRequests(requestType) {
@@ -290,7 +327,7 @@ function InitServiceRequestsListener(requestType) {
 
         var listenersDictionary = window.BasicServiceRequestsMonitorHelpers.GetListenersDictionary();
 
-        listenersDictionary[collectionRef] = listenersArray;
+        listenersDictionary[requestType] = listenersArray;
     }
     catch (exception) {
         console.log(exception);
@@ -305,7 +342,8 @@ function HandleBasicServiceRequestChanged(serviceRequest) {
 
     var isInDetailsMode = window.BasicServiceRequestsMonitorHelpers.GetInDetailsMode();
     if (isInDetailsMode) {
-        //TODO:Decide what to do based on when is on details mode
+        var updateTemplate = { 'html': '<div id="tablerowwrapper-${Id}" class="tablerowwrapper"><div class="tablerow"><div class="tablecellone"><div class="tablecellwrapper"><div class="displayitem"> <img src="../../Images/ServiceIcons/${ImageFileName}" alt="" width="50" height="50"></div><div class="displayitem displayitembold">${TotalDisplayText}</div><div class="displayitem displayitembold">${PaymentMethodDisplayText}</div><div class="displayitem">${StatusDisplayText}</div></div></div><div class="tablecelltwo"><div class="tablecellwrapper"><div class="displayitem displayitembold">${RequestTypeDisplayText}</div><div class="displayitem">${RoomNumberDisplayText}</div><div class="displayitem">${RequestTimeDisplayText}</div><div class="displayitem">${RequestDataOne}</div><div class="displayitem">${RequestDataTwo}</div></div></div></div></div>' };
+        $('#tablerowwrapper-' + serviceRequest.Id).json2html(JSON.stringify(serviceRequest), updateTemplate, { method: "replace" });
     }
     else {
         //Remove when Accepted 5 or Declined 4 or UserCanceled 2 or SystemCanceled 3
@@ -323,7 +361,8 @@ function HandleBasicServiceRequestChanged(serviceRequest) {
 function HandleBasicServiceRequestAdded(serviceRequest) {
     var isInDetailsMode = window.BasicServiceRequestsMonitorHelpers.GetInDetailsMode();
     if (isInDetailsMode) {
-        //TODO:Decide what to do based on when the page is on details mode
+            let addTemplate = { 'html': '<div id="tablerowwrapper-${Id}" class="tablerowwrapper"><div class="tablerow"><div class="tablecellone"><div class="tablecellwrapper"><div class="displayitem"> <img src="../../Images/ServiceIcons/${ImageFileName}" alt="" width="50" height="50"></div><div class="displayitem displayitembold">${TotalDisplayText}</div><div class="displayitem displayitembold">${PaymentMethodDisplayText}</div><div class="displayitem">${StatusDisplayText}</div></div></div><div class="tablecelltwo"><div class="tablecellwrapper"><div class="displayitem displayitembold">${RequestTypeDisplayText}</div><div class="displayitem">${RoomNumberDisplayText}</div><div class="displayitem">${RequestTimeDisplayText}</div><div class="displayitem">${RequestDataOne}</div><div class="displayitem">${RequestDataTwo}</div></div></div></div></div>' };
+            $('#ServicesTable').json2html(JSON.stringify(serviceRequest), addTemplate, { method: "prepend" });
     }
     else {
         //Received or Keep status

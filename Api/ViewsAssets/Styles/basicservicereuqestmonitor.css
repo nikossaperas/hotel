@@ -231,11 +231,11 @@ body {
     margin: 2px 2px;
     cursor: pointer;
     border-radius: 50%;
-    background-color: #1B3147;
+    background-color: #DCDCDC;
 }
 
 .roundbutton-selected {
-    background-color: #04AA6D !important;
+    background-color: #1B3147 !important;
 }
 
 .modeselectbuttonwrapper {
