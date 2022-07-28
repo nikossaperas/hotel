@@ -7,6 +7,22 @@
 	$(".btn-donotdisturbrequests").click(function () {
 		window.location = "/HotelServicesAdministration/BasicServiceReuqestMonitor?requestType=DoNotDisturbRequests";
 	});
+
+	$(".btn-amenitiesrequests").click(function () {
+		window.location = "/HotelServicesAdministration/BasicServiceReuqestMonitor?requestType=AmenitiesRequests";
+	});
+
+	$(".btn-earlycheckinrequests").click(function () {
+		window.location = "/HotelServicesAdministration/BasicServiceReuqestMonitor?requestType=EarlyCheckInRequests";
+	});
+
+	$(".btn-latecheckoutrequests").click(function () {
+		window.location = "/HotelServicesAdministration/BasicServiceReuqestMonitor?requestType=LateCheckOutRequests";
+	});
+
+	$(".btn-baggagerequests").click(function () {
+		window.location = "/HotelServicesAdministration/BasicServiceReuqestMonitor?requestType=BaggageRequests";
+	});	
 });
 
 window.onbeforeunload = function () {

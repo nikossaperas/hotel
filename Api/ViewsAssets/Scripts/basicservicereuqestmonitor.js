@@ -97,8 +97,16 @@ ServiceRequest = function (value, key) {
     function GetRequestDataOne(requestType, value) {
         if (requestType == "DoNotDisturbRequests")
             return "Do not disturb until:" + value.ActionData;
+        else if (requestType == "AmenitiesRequests")
+            return "Amenities:" + value.ActionData;
+        else if (requestType == "EarlyCheckInRequests")
+            return "At:" + value.ActionData;
+        else if (requestType == "LateCheckOutRequests")
+            return "At:" + value.ActionData;
+        else if (requestType == "BaggageRequests")
+            return value.ActionData;
         else
-            return "";//TODO: add the rest        
+            return "";      
     }
 
     this.RequestDataTwo = GetRequestDataTwo(this.RequestType, value);
@@ -110,14 +118,22 @@ ServiceRequest = function (value, key) {
     function GetImageFileName(requestType) {
         if (requestType == "DoNotDisturbRequests")
             return "ic_menu_do_not_disturb.svg";
+        else if (requestType == "AmenitiesRequests")
+            return "ic_menu_amenities.svg";
+        else if (requestType == "EarlyCheckInRequests")
+            return "ic_menu_early_check_in.svg";
+        else if (requestType == "LateCheckOutRequests")
+            return "ic_menu_late_check_out.svg";
+        else if (requestType == "BaggageRequests")
+            return "ic_menu_baggage_request.svg";
         else
-            return "";//TODO: add the rest
+            return "";
     }
 
     this.PaymentMethod = value.PaymentMethod;
     this.PaymentMethodDisplayText = GetPaymentMethodDisplayText(value.PaymentMethod);
     function GetPaymentMethodDisplayText(paymentMethod) {
-        return " ";
+        return "";
     }
 
     this.Total = value.Total;
@@ -127,8 +143,16 @@ ServiceRequest = function (value, key) {
     function GetRequestTypeDisplayText(requestType) {
         if (requestType == "DoNotDisturbRequests")
             return "Do Not Disturb Request";
+        else if (requestType == "AmenitiesRequests")
+            return "Amenities Request";
+        else if (requestType == "EarlyCheckInRequests")
+            return "Early CheckIn Request";
+        else if (requestType == "LateCheckOutRequests")
+            return "Late CheckOut Request";
+        else if (requestType == "BaggageRequests")
+            return "Baggage Request";
         else
-            return " ";//TODO: add the rest
+            return "";
     }
 
     this.Status = value.Status;

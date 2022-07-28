@@ -45,7 +45,19 @@ namespace Api.Controllers
 				case "DoNotDisturbRequests":
 					requestTypeTitle = "Do Not Disturb Requests";
 					break;
-				default://TODO:Add the rest!
+				case "AmenitiesRequests":
+					requestTypeTitle = "Amenities Requests";
+					break;
+				case "EarlyCheckInRequests":
+					requestTypeTitle = "Early CheckIn Requests";
+					break;
+				case "LateCheckOutRequests":
+					requestTypeTitle = "Late CheckOut Requests";
+					break;
+				case "BaggageRequests":
+					requestTypeTitle = "Baggage Requests";
+					break;
+				default:
 					requestTypeTitle = string.Empty;
 					break;
             }
