@@ -22,7 +22,11 @@
 
 	$(".btn-baggagerequests").click(function () {
 		window.location = "/HotelServicesAdministration/BasicServiceReuqestMonitor?requestType=BaggageRequests";
-	});	
+	});
+
+	$(".btn-transferrequests").click(function () {
+		window.location = "/HotelServicesAdministration/TransferReuqestsMonitor";
+	});	 
 });
 
 window.onbeforeunload = function () {

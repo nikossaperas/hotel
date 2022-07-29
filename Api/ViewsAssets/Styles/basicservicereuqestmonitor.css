@@ -150,6 +150,7 @@ body {
 
 .displayitem {
     text-align: center;
+    white-space: pre-line;
 }
 
 .displayitembold {

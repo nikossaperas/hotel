@@ -496,12 +496,20 @@ function UpdateBasicServiceRequestStatus(spinnerId, serviceRequestId, serviceReq
                     $("#" + spinnerId).hide();
             },
             error: function (error) {
+
+                if ($("#" + spinnerId).length)
+                    $("#" + spinnerId).hide();
+
                 console.log(error);
             }
         });
 
     }
     catch (error) {
+
+        if ($("#" + spinnerId).length)
+            $("#" + spinnerId).hide();
+
         console.log(error);
     }
     finally {
