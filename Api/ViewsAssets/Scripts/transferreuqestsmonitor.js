@@ -93,7 +93,7 @@ ServiceRequest = function (value, key) {
 
     this.RequestDataOne = GetRequestDataOne(this.RequestType, value);
     function GetRequestDataOne(requestType, value) {
-         return "From:"+value.PickUpAddress + "\n" + "To:"+ value.DestinationAddress;
+        return "From:" + value.PickUpAddress + "\n" + "To:" + value.DestinationAddress;
     }
 
     this.RequestDataTwo = GetRequestDataTwo(this.RequestType, value);
@@ -102,7 +102,7 @@ ServiceRequest = function (value, key) {
     }
 
     this.ImageFileName = GetImageFileName(this.RequestType);
-    function GetImageFileName(requestType) {       
+    function GetImageFileName(requestType) {
         return "ic_menu_transfer_request.svg";
     }
 
@@ -112,7 +112,7 @@ ServiceRequest = function (value, key) {
         if (paymentMethod == "ChargeTheRoom")
             return "Room Charge";
         else if (paymentMethod == "CreditCard")
-            return "Credit Card"; 
+            return "Credit Card";
     }
 
     this.Total = value.Total;
@@ -120,7 +120,7 @@ ServiceRequest = function (value, key) {
 
     this.RequestTypeDisplayText = GetRequestTypeDisplayText(this.RequestType);
     function GetRequestTypeDisplayText(requestType) {
-          return "Transfer Request";
+        return "Transfer Request";
     }
 
     this.Status = value.Status;
@@ -149,10 +149,10 @@ ServiceRequest = function (value, key) {
         else if (status == 10)
             return "Completed";
         else if (status == -1)
-            return "System Error";        
+            return "System Error";
         else if (status == 99)
             return "Uncompleted (Payment Incomplete)";
-        
+
         return "";
     }
 
@@ -171,6 +171,9 @@ ServiceRequest = function (value, key) {
 
         return 'Requested On:' + (d <= 9 ? '0' + d : d) + '-' + (m <= 9 ? '0' + m : m) + '-' + '' + y + ' ' + hours + ':' + minutes;
     }
+
+    this.FromLatLng = value.PickUpLat + "-" + value.PickUpLng;
+    this.ToLatLng = value.DestinationLat + "-" + value.DestinationLng;
 }
 
 function Stop() {
@@ -304,7 +307,7 @@ function GetPendingTransferRequests(requestType) {
                 var totalPendingTransferRequests = 0;
 
                 snapshot.forEach(function (childSnapshot) {
-                         
+
                     var childData = childSnapshot.val();
                     var childStatus = childData.Status;
                     //Received || Accepted || Paid || InProgress
@@ -370,36 +373,42 @@ function HandleTransferRequestChanged(serviceRequest) {
 
     var isInDetailsMode = window.TransferRequestsMonitorHelpers.GetInDetailsMode();
     if (isInDetailsMode) {
-        var updateTemplate = { 'html': '<div id="tablerowwrapper-${Id}" class="tablerowwrapper"><div class="tablerow"><div class="tablecellone"><div class="tablecellwrapper"><div class="displayitem"> <img src="../../Images/ServiceIcons/${ImageFileName}" alt="" width="50" height="50"></div><div class="displayitem displayitembold">${TotalDisplayText}</div><div class="displayitem displayitembold">${PaymentMethodDisplayText}</div><div class="displayitem">${StatusDisplayText}</div></div></div><div class="tablecelltwo"><div class="tablecellwrapper"><div class="displayitem displayitembold">${RequestTypeDisplayText}</div><div class="displayitem">${RoomNumberDisplayText}</div><div class="displayitem">${RequestTimeDisplayText}</div><div class="displayitem">${RequestDataOne}</div><div class="displayitem">${RequestDataTwo}</div></div></div></div></div>' };
+        var updateTemplate = { 'html': '<div id="tablerowwrapper-${Id}" class="tablerowwrapper"><div class="tablerow"><div class="tablecellone"><div class="tablecellwrapper"><div class="displayitem"> <img class="showdata" src="../../Images/ServiceIcons/${ImageFileName}" from="${FromLatLng}" to="${ToLatLng}" alt="" width="50" height="50"></div><div class="displayitem displayitembold">${TotalDisplayText}</div><div class="displayitem displayitembold">${PaymentMethodDisplayText}</div><div class="displayitem">${StatusDisplayText}</div></div></div><div class="tablecelltwo"><div class="tablecellwrapper"><div class="displayitem displayitembold">${RequestTypeDisplayText}</div><div class="displayitem">${RoomNumberDisplayText}</div><div class="displayitem">${RequestTimeDisplayText}</div><div class="displayitem">${RequestDataOne}</div><div class="displayitem">${RequestDataTwo}</div></div></div></div></div>' };
         $('#tablerowwrapper-' + serviceRequest.Id).json2html(JSON.stringify(serviceRequest), updateTemplate, { method: "replace" });
+
+        BindDataClickEvents();
     }
     else {
         //Remove when Completed 10 or Declined 2 or PaymentFailed 4 or Pending 5 or Unkknown -1 or DireverCanceled 8 or UserCanceled 7
         if (serviceRequest.Status == 10 || serviceRequest.Status == 2 || serviceRequest.Status == 4 || serviceRequest.Status == 5 || serviceRequest.Status == -1 || serviceRequest.Status == 8 || serviceRequest.Status == 7)
             $('#tablerowwrapper-' + serviceRequest.Id).remove();
         else if (serviceRequest.Status == 1 || serviceRequest.Status == 3 || serviceRequest.Status == 6) { //Update on Accepted 1 or Paid 3 or InProgress 6  
-            var updateTemplate = { 'html': '<div id="tablerowwrapper-${Id}" class="tablerowwrapper"> <div class="tablerow"> <div class="tablecellone"> <div class="tablecellwrapper"> <div class="displayitem"> <img src="../../Images/ServiceIcons/${ImageFileName}" alt="" width="50" height="50"> </div> <div class="displayitem displayitembold">${TotalDisplayText}</div> <div class="displayitem displayitembold">${PaymentMethodDisplayText}</div> <div class="displayitem">${StatusDisplayText}</div> </div> </div> <div class="tablecelltwo"> <div class="tablecellwrapper"> <div class="displayitem displayitembold">${RequestTypeDisplayText}</div> <div class="displayitem">${RoomNumberDisplayText}</div><div class="displayitem">${RequestTimeDisplayText}</div> <div class="displayitem">${RequestDataOne}</div><div class="displayitem">${RequestDataTwo}</div> <div class="buttons"> <div class="buttonspinnercontainer"> <div class="buttonwrapper"><div class="buttonwrapper buttonoverlay"> <div id="spinnerignore-${Id}" style="display:none;text-align:center" class="loading-2"> <div class="spinner"> <div class="circle circle-1"> <div class="circle-inner circle-1-inner-white"></div> </div> <div class="circle circle-2"> <div class="circle-inner circle-2-inner-white"></div> </div> </div> </div> </div> </div> </div> <div class="buttonspinnercontainer"> <div class="buttonwrapper"> <button id="btndecline-${Id}" key="${Key}" class="displayitembutton btndecline">Decline</button> <div class="buttonwrapper buttonoverlay"> <div id="spinnerdecline-${Id}" style="display: none; text-align: center" class="loading-2"> <div class="spinner"> <div class="circle circle-1"> <div class="circle-inner circle-1-inner-white"></div> </div> <div class="circle circle-2"> <div class="circle-inner circle-2-inner-white"></div> </div> </div> </div> </div> </div> </div> <div class="buttonspinnercontainer"> <div class="buttonwrapper"> <button id="btnaccept-${Id}" key="${Key}" class="displayitembutton btnaccept">Accept</button> <div class="buttonwrapper buttonoverlay"> <div id="spinneraccept-${Id}" style="display: none;text-align: center" class="loading-2"> <div class="spinner"> <div class="circle circle-1"> <div class="circle-inner circle-1-inner-white"></div> </div> <div class="circle circle-2"> <div class="circle-inner circle-2-inner-white"></div> </div> </div> </div> </div> </div> </div> </div> </div> </div> </div> </div>' };
+            var updateTemplate = { 'html': '<div id="tablerowwrapper-${Id}" class="tablerowwrapper"> <div class="tablerow"> <div class="tablecellone"> <div class="tablecellwrapper"> <div class="displayitem"> <img class ="showdata" src="../../Images/ServiceIcons/${ImageFileName}" from="${FromLatLng}" to="${ToLatLng}" alt="" width="50" height="50"> </div> <div class="displayitem displayitembold">${TotalDisplayText}</div> <div class="displayitem displayitembold">${PaymentMethodDisplayText}</div> <div class="displayitem">${StatusDisplayText}</div> </div> </div> <div class="tablecelltwo"> <div class="tablecellwrapper"> <div class="displayitem displayitembold">${RequestTypeDisplayText}</div> <div class="displayitem">${RoomNumberDisplayText}</div><div class="displayitem">${RequestTimeDisplayText}</div> <div class="displayitem">${RequestDataOne}</div><div class="displayitem">${RequestDataTwo}</div> <div class="buttons"> <div class="buttonspinnercontainer"> <div class="buttonwrapper"><div class="buttonwrapper buttonoverlay"> <div id="spinnerignore-${Id}" style="display:none;text-align:center" class="loading-2"> <div class="spinner"> <div class="circle circle-1"> <div class="circle-inner circle-1-inner-white"></div> </div> <div class="circle circle-2"> <div class="circle-inner circle-2-inner-white"></div> </div> </div> </div> </div> </div> </div> <div class="buttonspinnercontainer"> <div class="buttonwrapper"> <button id="btndecline-${Id}" key="${Key}" class="displayitembutton btndecline">Decline</button> <div class="buttonwrapper buttonoverlay"> <div id="spinnerdecline-${Id}" style="display: none; text-align: center" class="loading-2"> <div class="spinner"> <div class="circle circle-1"> <div class="circle-inner circle-1-inner-white"></div> </div> <div class="circle circle-2"> <div class="circle-inner circle-2-inner-white"></div> </div> </div> </div> </div> </div> </div> <div class="buttonspinnercontainer"> <div class="buttonwrapper"> <button id="btnaccept-${Id}" key="${Key}" class="displayitembutton btnaccept">Accept</button> <div class="buttonwrapper buttonoverlay"> <div id="spinneraccept-${Id}" style="display: none;text-align: center" class="loading-2"> <div class="spinner"> <div class="circle circle-1"> <div class="circle-inner circle-1-inner-white"></div> </div> <div class="circle circle-2"> <div class="circle-inner circle-2-inner-white"></div> </div> </div> </div> </div> </div> </div> </div> </div> </div> </div> </div>' };
             $('#tablerowwrapper-' + serviceRequest.Id).json2html(JSON.stringify(serviceRequest), updateTemplate, { method: "replace" });
         }
 
         BindButtonClickEvents();
+        BindDataClickEvents();
     }
 }
 
 function HandleTransferRequestAdded(serviceRequest) {
     var isInDetailsMode = window.TransferRequestsMonitorHelpers.GetInDetailsMode();
     if (isInDetailsMode) {
-        let addTemplate = { 'html': '<div id="tablerowwrapper-${Id}" class="tablerowwrapper"><div class="tablerow"><div class="tablecellone"><div class="tablecellwrapper"><div class="displayitem"> <img src="../../Images/ServiceIcons/${ImageFileName}" alt="" width="50" height="50"></div><div class="displayitem displayitembold">${TotalDisplayText}</div><div class="displayitem displayitembold">${PaymentMethodDisplayText}</div><div class="displayitem">${StatusDisplayText}</div></div></div><div class="tablecelltwo"><div class="tablecellwrapper"><div class="displayitem displayitembold">${RequestTypeDisplayText}</div><div class="displayitem">${RoomNumberDisplayText}</div><div class="displayitem">${RequestTimeDisplayText}</div><div class="displayitem">${RequestDataOne}</div><div class="displayitem">${RequestDataTwo}</div></div></div></div></div>' };
+        let addTemplate = { 'html': '<div id="tablerowwrapper-${Id}" class="tablerowwrapper"><div class="tablerow"><div class="tablecellone"><div class="tablecellwrapper"><div class="displayitem"> <img class="showdata" src="../../Images/ServiceIcons/${ImageFileName}" from="${FromLatLng}" to="${ToLatLng}" alt="" width="50" height="50"></div><div class="displayitem displayitembold">${TotalDisplayText}</div><div class="displayitem displayitembold">${PaymentMethodDisplayText}</div><div class="displayitem">${StatusDisplayText}</div></div></div><div class="tablecelltwo"><div class="tablecellwrapper"><div class="displayitem displayitembold">${RequestTypeDisplayText}</div><div class="displayitem">${RoomNumberDisplayText}</div><div class="displayitem">${RequestTimeDisplayText}</div><div class="displayitem">${RequestDataOne}</div><div class="displayitem">${RequestDataTwo}</div></div></div></div></div>' };
         $('#ServicesTable').json2html(JSON.stringify(serviceRequest), addTemplate, { method: "prepend" });
+
+        BindDataClickEvents();
     }
     else {
         //Received 0 or Accepted 1 or or Paid 3 or InProgress 6
         if (serviceRequest.Status == 0 || serviceRequest.Status == 1 || serviceRequest.Status == 3 || serviceRequest.Status == 6) {
-            let addTemplate = { 'html': '<div id="tablerowwrapper-${Id}" class="tablerowwrapper"> <div class="tablerow"> <div class="tablecellone"> <div class="tablecellwrapper"> <div class="displayitem"> <img src="../../Images/ServiceIcons/${ImageFileName}" alt="" width="50" height="50"> </div> <div class="displayitem displayitembold">${TotalDisplayText}</div> <div class="displayitem displayitembold">${PaymentMethodDisplayText}</div> <div class="displayitem">${StatusDisplayText}</div> </div> </div> <div class="tablecelltwo"> <div class="tablecellwrapper"> <div class="displayitem displayitembold">${RequestTypeDisplayText}</div> <div class="displayitem">${RoomNumberDisplayText}</div><div class="displayitem">${RequestTimeDisplayText}</div> <div class="displayitem">${RequestDataOne}</div><div class="displayitem">${RequestDataTwo}</div> <div class="buttons"> <div class="buttonspinnercontainer"> <div class="buttonwrapper"><div class="buttonwrapper buttonoverlay"> <div id="spinnerignore-${Id}" style="display:none;text-align:center" class="loading-2"> <div class="spinner"> <div class="circle circle-1"> <div class="circle-inner circle-1-inner-white"></div> </div> <div class="circle circle-2"> <div class="circle-inner circle-2-inner-white"></div> </div> </div> </div> </div> </div> </div> <div class="buttonspinnercontainer"> <div class="buttonwrapper"> <button id="btndecline-${Id}" key="${Key}" class="displayitembutton btndecline">Decline</button> <div class="buttonwrapper buttonoverlay"> <div id="spinnerdecline-${Id}" style="display: none; text-align: center" class="loading-2"> <div class="spinner"> <div class="circle circle-1"> <div class="circle-inner circle-1-inner-white"></div> </div> <div class="circle circle-2"> <div class="circle-inner circle-2-inner-white"></div> </div> </div> </div> </div> </div> </div> <div class="buttonspinnercontainer"> <div class="buttonwrapper"> <button id="btnaccept-${Id}" key="${Key}" class="displayitembutton btnaccept">Accept</button> <div class="buttonwrapper buttonoverlay"> <div id="spinneraccept-${Id}" style="display: none;text-align: center" class="loading-2"> <div class="spinner"> <div class="circle circle-1"> <div class="circle-inner circle-1-inner-white"></div> </div> <div class="circle circle-2"> <div class="circle-inner circle-2-inner-white"></div> </div> </div> </div> </div> </div> </div> </div> </div> </div> </div> </div>' };
+            let addTemplate = { 'html': '<div id="tablerowwrapper-${Id}" class="tablerowwrapper"> <div class="tablerow"> <div class="tablecellone"> <div class="tablecellwrapper"> <div class="displayitem"> <img class="showdata" src="../../Images/ServiceIcons/${ImageFileName}" from="${FromLatLng}" to="${ToLatLng}" alt="" width="50" height="50"> </div> <div class="displayitem displayitembold">${TotalDisplayText}</div> <div class="displayitem displayitembold">${PaymentMethodDisplayText}</div> <div class="displayitem">${StatusDisplayText}</div> </div> </div> <div class="tablecelltwo"> <div class="tablecellwrapper"> <div class="displayitem displayitembold">${RequestTypeDisplayText}</div> <div class="displayitem">${RoomNumberDisplayText}</div><div class="displayitem">${RequestTimeDisplayText}</div> <div class="displayitem">${RequestDataOne}</div><div class="displayitem">${RequestDataTwo}</div> <div class="buttons"> <div class="buttonspinnercontainer"> <div class="buttonwrapper"><div class="buttonwrapper buttonoverlay"> <div id="spinnerignore-${Id}" style="display:none;text-align:center" class="loading-2"> <div class="spinner"> <div class="circle circle-1"> <div class="circle-inner circle-1-inner-white"></div> </div> <div class="circle circle-2"> <div class="circle-inner circle-2-inner-white"></div> </div> </div> </div> </div> </div> </div> <div class="buttonspinnercontainer"> <div class="buttonwrapper"> <button id="btndecline-${Id}" key="${Key}" class="displayitembutton btndecline">Decline</button> <div class="buttonwrapper buttonoverlay"> <div id="spinnerdecline-${Id}" style="display: none; text-align: center" class="loading-2"> <div class="spinner"> <div class="circle circle-1"> <div class="circle-inner circle-1-inner-white"></div> </div> <div class="circle circle-2"> <div class="circle-inner circle-2-inner-white"></div> </div> </div> </div> </div> </div> </div> <div class="buttonspinnercontainer"> <div class="buttonwrapper"> <button id="btnaccept-${Id}" key="${Key}" class="displayitembutton btnaccept">Accept</button> <div class="buttonwrapper buttonoverlay"> <div id="spinneraccept-${Id}" style="display: none;text-align: center" class="loading-2"> <div class="spinner"> <div class="circle circle-1"> <div class="circle-inner circle-1-inner-white"></div> </div> <div class="circle circle-2"> <div class="circle-inner circle-2-inner-white"></div> </div> </div> </div> </div> </div> </div> </div> </div> </div> </div> </div>' };
             $('#ServicesTable').json2html(JSON.stringify(serviceRequest), addTemplate, { method: "prepend" });
         }
 
         BindButtonClickEvents();
+        BindDataClickEvents();
     }
 }
 
@@ -430,6 +439,18 @@ function BindButtonClickEvents() {
         UpdateTransferRequestStatus(spinnerId, serviceRequestId, serviceRequestKey, 2);
 
     });
+}
+
+function BindDataClickEvents() {
+
+    $(".showdata").off('click').on('click', function (event) {
+
+        var fromlatlng = event.target.attributes["from"];
+        var tolatlng = event.target.attributes["to"];;
+        ShowMap(fromlatlng, tolatlng);
+
+    });
+
 }
 
 function IsOperationInProgressForServiceRequest(serviceRequestId) {
@@ -560,5 +581,44 @@ function FirebaseAuthorizeWithCustomToken(customToken) {
     }
     catch (exception) {
         console.error(exception);
+    }
+}
+
+function ShowMap(fromlatlng, tolatlng) {
+
+    try {
+
+        $(".mapdialog").dialog({
+            modal: true,
+            dialogClass: "mapdialogclass",
+            closeOnEscape: true,
+            title: "Pick Up - Destination Locations",
+            width: 600,
+            hright: 450,
+            buttons: {
+                Close: function () {
+                    $(this).dialog('close');
+                }
+            },
+            open: function (event, ui) {
+                var mapOptions = {
+                    center: new google.maps.LatLng(window.MykonosCenterLatitude, window.MykonosCenterLongitude),
+                    zoom: 12,
+                    mapTypeId: google.maps.MapTypeId.ROADMAP
+                }
+                var map = new google.maps.Map($("#dvMap")[0], mapOptions);
+
+                //TODO: Move on from here
+                var fromlocation = new google.maps.LatLng(window.MykonosCenterLatitude, window.MykonosCenterLongitude);
+                new google.maps.Marker({
+                    position: fromlocation,
+                    map: map
+                });
+            }
+        });
+
+    }
+    catch (error) {
+
     }
 }

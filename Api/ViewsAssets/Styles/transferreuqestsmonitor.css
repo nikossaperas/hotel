@@ -242,3 +242,17 @@ body {
 .modeselectbuttonwrapper {
     text-align: right;
 }
+
+.mapdialogclass .ui-dialog-titlebar-close {
+    display: none;
+}
+
+.mapdialogclass .ui-dialog-titlebar {
+    background: #1B3147;
+}
+
+.mapdialogclass .ui-dialog-title {
+    text-align: center;
+    width:100%;
+    color:white;
+}

@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="~/ViewsAssets/Styles/font-awesome.min.css">
     <link rel="stylesheet" href="~/ViewsAssets/Styles/transferreuqestsmonitor.css">
     <link rel="stylesheet" href="~/ViewsAssets/Styles/snackbar.css">
-    <link rel="stylesheet" href="~/ViewsAssets/Styles/spinner.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/spinner.css"> 
 
     <style>
         .fontawasomeicon {
@@ -54,6 +54,12 @@
                     <img src="../../Images/ServiceIcons/details_fab.svg" alt="Details" width="30" height="30">
                 </button>
             </div>
+
+            <div class="mapdialog" style="display: none">
+                <div id="dvMap" style="height: 380px; width: 580px;">
+                </div>
+            </div>
+
         </form>
 
         <div id="snackbar"></div>
@@ -71,7 +77,9 @@
     <script src="~/ViewsAssets/Scripts/transferreuqestsmonitor.js"></script>
     <script src="~/ViewsAssets/Scripts/snackbar.js"></script>
     <script src="~/ViewsAssets/Scripts/common.js"></script>
+
+    <!-- API KEY required -->
+    <script src="http://maps.googleapis.com/maps/api/js"></script>
+
 </body>
 </html>
-
-
