@@ -1,4 +1,5 @@
 ﻿using Api.Interfaces;
+using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -24,6 +25,7 @@ namespace Api.Controllers
 		[HttpGet]
 		public IActionResult Home()
 		{
+			ViewBag.GoogleMapsAPIKey = Constants.GoogleMapsAPIKey;
 			return View();
 		}
 
@@ -31,6 +33,7 @@ namespace Api.Controllers
 		[Route("smarthotel")]
 		public async Task<IActionResult> SmartHotelHome()
 		{
+			ViewBag.GoogleMapsAPIKey = Constants.GoogleMapsAPIKey;
 			string demolink = string.Empty;
 
 			try
