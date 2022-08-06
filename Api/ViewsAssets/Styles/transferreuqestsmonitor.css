@@ -186,11 +186,15 @@ body {
     border-radius: 4px;
 }
 
-.buttonwrapper {
-    position: realtive;
-    top: 0;
-    left: 0;
+.displayitembuttongray {
+    background-color: gray!important;
 }
+
+    .buttonwrapper {
+        position: realtive;
+        top: 0;
+        left: 0;
+    }
 
 .buttonoverlay {
     position: absolute;
