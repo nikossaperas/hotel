@@ -41,8 +41,9 @@ function LogIn() {
 				$('#LoginBtnLoading').hide();
 				return;
 			} else {
-				Cookies.set("LogInId",resultJsonObject.LogInId,{ secure: true, expires: 1 });//Change this on debug
-				window.location = "/Reservations/New";
+				//Change this on debug
+				Cookies.set("LogInId",resultJsonObject.LogInId,{ secure: true, expires: 1 });
+				window.location = "/Reception/Menu";
 			}
 		},
 		error: function (error) {

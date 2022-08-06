@@ -1,0 +1,258 @@
+﻿@import url(https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300,700|Open+Sans:400,300,600);
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'open sans', helvetica, arial, sans;
+    background: url('/Images/General/PlatformSelector_Medium.jpg') no-repeat center center fixed;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+}
+
+.log-form {
+    width: 40%;
+    min-width: 320px;
+    max-width: 475px;
+    background: #fff;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    -webkit-transform: translate(-50%,-50%);
+    -moz-transform: translate(-50%,-50%);
+    -o-transform: translate(-50%,-50%);
+    -ms-transform: translate(-50%,-50%);
+    transform: translate(-50%,-50%);
+    box-shadow: 0px 2px 5px rgba(0,0,0,0.25);
+}
+
+@media (max-width: 40em) {
+    .log-form {
+        width: 95%;
+        position: relative;
+        margin: 2.5% auto 0 auto;
+        left: 0%;
+        -webkit-transform: translate(0%,0%);
+        -moz-transform: translate(0%,0%);
+        -o-transform: translate(0%,0%);
+        -ms-transform: translate(0%,0%);
+        transform: translate(0%,0%);
+    }
+}
+
+.log-form form {
+    display: block;
+    width: 100%;
+    padding: 2em;
+}
+
+.log-form h2 {
+    width: 100%;
+    color: #5d5d5d;
+    font-family: 'open sans condensed';
+    font-size: 1.35em;
+    display: block;
+    background: #2a2a2a;
+    text-transform: uppercase;
+    padding: .75em 1em .75em 1.5em;
+    box-shadow: inset 0px 1px 1px rgba(255,255,255,0.05);
+    border: 1px solid #1d1d1d;
+    margin: 0;
+    font-weight: 200;
+}
+
+.log-form input {
+    display: block;
+    margin: auto auto;
+    width: 100%;
+    margin-bottom: 2em;
+    padding: .5em 0;
+    border: none;
+    border-bottom: 1px solid #2a2a2a;
+    padding-bottom: 1.25em;
+    color: #757575;
+}
+
+    .log-form input:focus {
+        outline: none;
+    }
+
+.log-form .btn {
+    display: inline-block;
+    background: #1fb5bf;
+    border: 1px solid #1ba0a9;
+    padding: .5em 2em;
+    color: white;
+    margin-right: .5em;
+    box-shadow: inset 0px 1px 0px rgba(255,255,255,0.2);
+}
+
+    .log-form .btn:hover {
+        background: #23cad5;
+    }
+
+    .log-form .btn:active {
+        background: #1fb5bf;
+        box-shadow: inset 0px 1px 1px rgba(0,0,0,0.1);
+    }
+
+    .log-form .btn:focus {
+        outline: none;
+    }
+
+.log-form .forgot {
+    color: #33d3de;
+    line-height: .5em;
+    position: relative;
+    top: 2.5em;
+    text-decoration: none;
+    font-size: .75em;
+    margin: 0;
+    padding: 0;
+    float: right;
+}
+
+    .log-form .forgot:hover {
+        color: #1ba0a9;
+    }
+
+.reservationradiobutton {
+    width: 10% !important;
+    text-align: left;
+    display: inline !important;
+}
+
+/* Requested Services */
+.table {
+    display: table;
+    width: 100%;
+}
+
+.tablerow {
+    display: table-row;
+    width: 100%;
+}
+
+.tablecellone {
+    display: table-cell;
+    width: 30%;
+    text-align: center;
+}
+
+.tablecelltwo {
+    display: table-cell;
+    width: 70%;
+    text-align: center;
+}
+
+.displayitem {
+    text-align: center;
+    white-space: pre-line;
+}
+
+.displayitembold {
+    font-weight: bold;
+}
+
+.tablerowwrapper {
+    margin-bottom: 20px;
+    border: 2px solid #1B3147;
+    border-radius: 25px;
+    padding: 10px;
+}
+
+.tablecellwrapper {
+    display: inline-block;
+}
+
+.buttons {
+    margin: 10px;
+}
+
+.displayitembutton {
+    background-color: #1B3147;
+    border: none;
+    color: white;
+    padding: 10px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 2px 2px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.buttonwrapper {
+    position: realtive;
+    top: 0;
+    left: 0;
+}
+
+.buttonoverlay {
+    position: absolute;
+    display: inline-block;
+    z-index: 9;
+    margin: auto;
+    left: 0;
+    right: 0;
+    text-align: center;
+    padding-top: 5px;
+}
+
+.buttonspinnercontainer {
+    display: inline-block;
+    position: relative;
+}
+
+.circle-2-inner-white {
+    border: 0.25em solid white !important;
+    border-right: 0.25em solid transparent !important;
+    border-bottom: 0.25em solid transparent !important;
+}
+
+.circle-1-inner-white {
+    border: 0.25em solid white !important;
+    border-right: 0.25em solid transparent !important;
+    border-bottom: 0.25em solid transparent !important;
+}
+
+.roundbutton {
+    width: 45px;
+    height: 45px;
+    border: none;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 2px 2px;
+    cursor: pointer;
+    border-radius: 50%;
+    background-color: #DCDCDC;
+}
+
+.roundbutton-selected {
+    background-color: #1B3147 !important;
+}
+
+.modeselectbuttonwrapper {
+    text-align: right;
+}
+
+.mapdialogclass .ui-dialog-titlebar-close {
+    display: none;
+}
+
+.mapdialogclass .ui-dialog-titlebar {
+    background: #1B3147;
+}
+
+.mapdialogclass .ui-dialog-title {
+    text-align: center;
+    width:100%;
+    color:white;
+}
