@@ -77,9 +77,8 @@
     <script src="~/ViewsAssets/Scripts/transferreuqestsmonitor.js"></script>
     <script src="~/ViewsAssets/Scripts/snackbar.js"></script>
     <script src="~/ViewsAssets/Scripts/common.js"></script>
-
-    <!-- API KEY required -->
-    <script src="http://maps.googleapis.com/maps/api/js"></script>
+        
+    <script src=@Html.Raw($"https://maps.googleapis.com/maps/api/js?key={ViewBag.GoogleMapsAPIKey}")></script>
 
 </body>
 </html>

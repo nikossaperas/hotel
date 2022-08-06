@@ -95,6 +95,7 @@ namespace Api.Controllers
         public IActionResult TransferReuqestsMonitor()
         {
             ViewBag.RequestType = "Transfer Requests";
+            ViewBag.GoogleMapsAPIKey = Constants.GoogleMapsAPIKey;
             return View();
         }
 
