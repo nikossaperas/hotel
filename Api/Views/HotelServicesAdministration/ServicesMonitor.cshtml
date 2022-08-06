@@ -1,141 +1,143 @@
 ﻿@{
-	Layout = null;
+    Layout = null;
 }
 <!DOCTYPE html>
 <html>
 <head>
-	<title>Hotel Services Monitor</title>
-	<link rel="stylesheet" href="~/ViewsAssets/Styles/font-awesome.min.css">
-	<link rel="stylesheet" href="~/ViewsAssets/Styles/servicesmonitor.css">
+    <title>Hotel Services Monitor</title>
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/font-awesome.min.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/servicesmonitor.css">
 </head>
 <body>
 
-	<div class="table">
+    <div class="table">
 
-		<div class="row">
-			<div class="column">
-				<div class="card">
-					<div class="cardcontent cardcontentpointer btn-donotdisturbrequests">
-						<img src="../../Images/ServiceIcons/ic_menu_do_not_disturb.svg" alt="Do Not Diturb" width="100" height="100">
-					</div>
-					<small id="donotdisturbrequests"></small>
-				</div>
-			</div>
-			<div class="column">
-				<div class="card">
-					<div class="cardcontent">
-						<img src="../../Images/ServiceIcons/ic_menu_breakfast_in_bed.svg" alt="Breakfast in bed" width="100" height="100">
-					</div>
-					<small id="breakfastrequests"></small>
-				</div>
-			</div>
-		</div>
+        <div class="title-text"> <span> Please select one of the following Services to monitor</span> </div>
 
-		<div class="row">
-			<div class="column">
-				<div class="card">
-					<div class="cardcontent">
-						<img src="../../Images/ServiceIcons/ic_menu_wine.svg" alt="Wine-Coctail" width="100" height="100">
-					</div>
-					<small id="winerequests"></small>
-				</div>
-			</div>
-			<div class="column">
-				<div class="card">
-					<div class="cardcontent">
-						<img src="../../Images/ServiceIcons/ic_menu_ac_on_demand.svg" alt="A/C On Demand" width="100" height="100">
-					</div>
-					<small id="acondemandrequests"></small>
-				</div>
-			</div>
-		</div>
+        <div class="row">
+            <div class="column">
+                <div class="card">
+                    <div class="cardcontent cardcontentpointer btn-donotdisturbrequests">
+                        <img src="../../Images/ServiceIcons/ic_menu_do_not_disturb.svg" alt="Do Not Diturb" width="100" height="100">
+                    </div>
+                    <small id="donotdisturbrequests"></small>
+                </div>
+            </div>
+            <div class="column">
+                <div class="card">
+                    <div class="cardcontent">
+                        <img src="../../Images/ServiceIcons/ic_menu_breakfast_in_bed.svg" alt="Breakfast in bed" width="100" height="100">
+                    </div>
+                    <small id="breakfastrequests"></small>
+                </div>
+            </div>
+        </div>
 
-		<div class="row">
-			<div class="column">
-				<div class="card">
-					<div class="cardcontent cardcontentpointer btn-amenitiesrequests">
-						<img src="../../Images/ServiceIcons/ic_menu_amenities.svg" alt="Amenities" width="100" height="100">
-					</div>
-					<small id="amenitiesrequests"></small>
-				</div>
-			</div>
-			<div class="column">
-				<div class="card">
-					<div class="cardcontent">
-						<img src="../../Images/ServiceIcons/ic_menu_meal_request.svg" alt="Meal Request" width="100" height="100">
-					</div>
-					<small id="mealrequests"></small>
-				</div>
-			</div>
-		</div>
+        <div class="row">
+            <div class="column">
+                <div class="card">
+                    <div class="cardcontent">
+                        <img src="../../Images/ServiceIcons/ic_menu_wine.svg" alt="Wine-Coctail" width="100" height="100">
+                    </div>
+                    <small id="winerequests"></small>
+                </div>
+            </div>
+            <div class="column">
+                <div class="card">
+                    <div class="cardcontent">
+                        <img src="../../Images/ServiceIcons/ic_menu_ac_on_demand.svg" alt="A/C On Demand" width="100" height="100">
+                    </div>
+                    <small id="acondemandrequests"></small>
+                </div>
+            </div>
+        </div>
 
-		<div class="row">
-			<div class="column">
-				<div class="card">
-					<div class="cardcontent">
-						<img src="../../Images/ServiceIcons/ic_menu_sunbed.svg" alt="Sunbed" width="100" height="100">
-					</div>
-					<small id="sunbedrequests"></small>
-				</div>
-			</div>
-			<div class="column">
-				<div class="card">
-					<div class="cardcontent">
-						<img src="../../Images/ServiceIcons/ic_menu_shop_request.svg" alt="Shop Request" width="100" height="100">
-					</div>
-					<small id="shoprequests"></small>
-				</div>
-			</div>
-		</div>
+        <div class="row">
+            <div class="column">
+                <div class="card">
+                    <div class="cardcontent cardcontentpointer btn-amenitiesrequests">
+                        <img src="../../Images/ServiceIcons/ic_menu_amenities.svg" alt="Amenities" width="100" height="100">
+                    </div>
+                    <small id="amenitiesrequests"></small>
+                </div>
+            </div>
+            <div class="column">
+                <div class="card">
+                    <div class="cardcontent">
+                        <img src="../../Images/ServiceIcons/ic_menu_meal_request.svg" alt="Meal Request" width="100" height="100">
+                    </div>
+                    <small id="mealrequests"></small>
+                </div>
+            </div>
+        </div>
 
-		<div class="row">
-			<div class="column">
-				<div class="card">
-					<div class="cardcontent cardcontentpointer btn-earlycheckinrequests">
-						<img src="../../Images/ServiceIcons/ic_menu_early_check_in.svg" alt="Early Check In" width="100" height="100">
-					</div>
-					<small id="earlycheckinrequests"></small>
-				</div>
-			</div>
-			<div class="column">
-				<div class="card">
-					<div class="cardcontent cardcontentpointer btn-latecheckoutrequests">
-						<img src="../../Images/ServiceIcons/ic_menu_late_check_out.svg" alt="Late Check Out" width="100" height="100">
-					</div>
-					<small id="latecheckoutrequests"></small>
-				</div>
-			</div>
-		</div>
+        <div class="row">
+            <div class="column">
+                <div class="card">
+                    <div class="cardcontent">
+                        <img src="../../Images/ServiceIcons/ic_menu_sunbed.svg" alt="Sunbed" width="100" height="100">
+                    </div>
+                    <small id="sunbedrequests"></small>
+                </div>
+            </div>
+            <div class="column">
+                <div class="card">
+                    <div class="cardcontent">
+                        <img src="../../Images/ServiceIcons/ic_menu_shop_request.svg" alt="Shop Request" width="100" height="100">
+                    </div>
+                    <small id="shoprequests"></small>
+                </div>
+            </div>
+        </div>
 
-		<div class="row">
-			<div class="column">
-				<div class="card">
-					<div class="cardcontent cardcontentpointer btn-baggagerequests">
-						<img src="../../Images/ServiceIcons/ic_menu_baggage_request.svg" alt="Baggage Request" width="100" height="100">
-					</div>
-					<small id="baggagerequests"></small>
-				</div>
-			</div>
-			<div class="column">
-				<div class="card">
-					<div class="cardcontent cardcontentpointer btn-transferrequests">
-						<img src="../../Images/ServiceIcons/ic_menu_transfer_request.svg" alt="Transfer Request" width="100" height="100">
-					</div>
-					<small id="transferrequests"></small>
-				</div>
-			</div>
-		</div>
+        <div class="row">
+            <div class="column">
+                <div class="card">
+                    <div class="cardcontent cardcontentpointer btn-earlycheckinrequests">
+                        <img src="../../Images/ServiceIcons/ic_menu_early_check_in.svg" alt="Early Check In" width="100" height="100">
+                    </div>
+                    <small id="earlycheckinrequests"></small>
+                </div>
+            </div>
+            <div class="column">
+                <div class="card">
+                    <div class="cardcontent cardcontentpointer btn-latecheckoutrequests">
+                        <img src="../../Images/ServiceIcons/ic_menu_late_check_out.svg" alt="Late Check Out" width="100" height="100">
+                    </div>
+                    <small id="latecheckoutrequests"></small>
+                </div>
+            </div>
+        </div>
 
-	</div>
+        <div class="row">
+            <div class="column">
+                <div class="card">
+                    <div class="cardcontent cardcontentpointer btn-baggagerequests">
+                        <img src="../../Images/ServiceIcons/ic_menu_baggage_request.svg" alt="Baggage Request" width="100" height="100">
+                    </div>
+                    <small id="baggagerequests"></small>
+                </div>
+            </div>
+            <div class="column">
+                <div class="card">
+                    <div class="cardcontent cardcontentpointer btn-transferrequests">
+                        <img src="../../Images/ServiceIcons/ic_menu_transfer_request.svg" alt="Transfer Request" width="100" height="100">
+                    </div>
+                    <small id="transferrequests"></small>
+                </div>
+            </div>
+        </div>
 
-	<script src="~/ViewsAssets/Scripts/common.js"></script>
-	<script src="~/ViewsAssets/Scripts/jquery.min.js"></script>
-	<script src="~/ViewsAssets/Scripts/js.cookie.min.js"></script>
-	<script src="https://www.gstatic.com/firebasejs/8.2.6/firebase-app.js"></script>
-	<script src="https://www.gstatic.com/firebasejs/8.2.6/firebase-auth.js"></script>
-	<script src="https://www.gstatic.com/firebasejs/8.2.6/firebase-database.js"></script>
-	<script src="~/ViewsAssets/Scripts/firebase.setup.js"></script>
-	<script src="~/ViewsAssets/Scripts/servicesmonitor.js"></script>
+    </div>
+
+    <script src="~/ViewsAssets/Scripts/common.js"></script>
+    <script src="~/ViewsAssets/Scripts/jquery.min.js"></script>
+    <script src="~/ViewsAssets/Scripts/js.cookie.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.2.6/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.2.6/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.2.6/firebase-database.js"></script>
+    <script src="~/ViewsAssets/Scripts/firebase.setup.js"></script>
+    <script src="~/ViewsAssets/Scripts/servicesmonitor.js"></script>
 
 </body>
 </html>
