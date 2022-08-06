@@ -19,7 +19,7 @@ namespace Api.Controllers
         [HttpGet]
         [Route("PaymentsMonitor")]
         [Authorize(Enums.Role.PartnersAdministrator)]
-        //[RequireHttps]
+        [RequireHttps]
         public IActionResult PaymentsMonitor()
         {
             return View();
