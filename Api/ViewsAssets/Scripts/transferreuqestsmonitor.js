@@ -445,8 +445,8 @@ function BindDataClickEvents() {
 
     $(".showdata").off('click').on('click', function (event) {
 
-        var fromlatlng = event.target.attributes["from"];
-        var tolatlng = event.target.attributes["to"];;
+        var fromlatlng = event.target.attributes["from"].value;
+        var tolatlng = event.target.attributes["to"].value;
         ShowMap(fromlatlng, tolatlng);
 
     });
@@ -608,10 +608,24 @@ function ShowMap(fromlatlng, tolatlng) {
                 }
                 var map = new google.maps.Map($("#dvMap")[0], mapOptions);
 
-                //TODO: Move on from here
-                var fromlocation = new google.maps.LatLng(window.MykonosCenterLatitude, window.MykonosCenterLongitude);
+                var fromLat = fromlatlng.split("-")[0];
+                var fromLng = fromlatlng.split("-")[1];
+
+                var fromlocation = new google.maps.LatLng(fromLat, fromLng);
                 new google.maps.Marker({
                     position: fromlocation,
+                    label: "A",
+                    title: "PICK UP",
+                    map: map
+                });
+
+                var toLat = tolatlng.split("-")[0];
+                var toLng = tolatlng.split("-")[1];
+                var tolocation = new google.maps.LatLng(toLat, toLng);
+                new google.maps.Marker({
+                    position: tolocation,
+                    label: "B",
+                    title: "DESTINATION",
                     map: map
                 });
             }
