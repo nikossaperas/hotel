@@ -7,6 +7,14 @@
 
 	}
 
+	//Maps
+	try {
+		SetUpMap();
+	}
+	catch (error) {
+		console.log(error);
+    }
+
 	//Smart Hotel Vimeo Video triger
 	$('.vimeovideo').magnificPopup({
 		items: [
@@ -28,6 +36,28 @@
 
 	}
 });
+
+function SetUpMap() {
+
+	// Map Initial Location
+	var initLatitude = 37.45922974344658;
+	var initLongitude = 25.4006486404708;
+
+	var mapOptions = {
+		center: new google.maps.LatLng(initLatitude, initLongitude),
+		zoom: 12,
+		mapTypeId: google.maps.MapTypeId.ROADMAP
+	};
+
+	var map = new google.maps.Map($("#googlemaps")[0], mapOptions);
+ 
+	var location = new google.maps.LatLng(initLatitude, initLongitude);
+	new google.maps.Marker({
+		position: location,
+		map: map
+	});
+
+}
 
 function LogoImageFixOnSafari() {
 	//if Safari Check
