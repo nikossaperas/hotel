@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Linq;
 using System.Threading.Tasks;
+using Api.Filters;
 using Api.Interfaces;
 using FluentValidation.Results;
+using Framework.Common;
 using Framework.Models.Administration.ReceptionRequest;
 using Framework.Models.Administration.ReceptionResponse;
 using Microsoft.AspNetCore.Http;
@@ -22,7 +24,7 @@ namespace Api.Controllers
 
 		[HttpGet]
 		[Route("LogIn")]
-		[RequireHttps] 
+		//[RequireHttps] 
 		public IActionResult LogIn()
 		{
 			return View();
@@ -30,7 +32,7 @@ namespace Api.Controllers
 
 		[HttpPost]
 		[Route("RequestLogIn")]
-		[RequireHttps]
+		//[RequireHttps]
 		public async Task<IActionResult> LogIn([FromBody] ReceptionLogInRequest logInRequest)
 		{
 			try
@@ -60,5 +62,14 @@ namespace Api.Controllers
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
+
+		[HttpGet]
+		[Route("Menu")]
+		//[RequireHttps]
+		[Authorize(Enums.Role.PartnersAdministrator)]
+		public IActionResult Menu()
+        {
+			return View();
+        }
 	}
 }
