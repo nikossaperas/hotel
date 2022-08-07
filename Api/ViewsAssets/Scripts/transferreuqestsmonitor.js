@@ -4,6 +4,10 @@
 
     window.TransferRequestsMonitorHelpers = new Helpers("TransferRequests");
 
+    $("#backbutton").click(function () {
+        window.location = "/HotelServicesAdministration/ServicesMonitor";
+    });
+
     $("#modeselectbutton").on('click', function (event) {
 
         if (window.TransferRequestsMonitorHelpers.GetIsInDetailsMode()) {
@@ -310,11 +314,9 @@ function GetPendingTransferRequests(requestType) {
 
                     var childData = childSnapshot.val();
                     var childStatus = childData.Status;
-                    //Received || Accepted || Paid || InProgress
+                    //Received || Accepted (Unfulfilled Payment)
                     if (childStatus == 0 ||
-                        childStatus == 1 ||
-                        childStatus == 3 ||
-                        childStatus == 6) {
+                        childStatus == 1) {
                         totalPendingTransferRequests++;
                     }
                 });
@@ -379,8 +381,8 @@ function HandleTransferRequestChanged(serviceRequest) {
         BindDataClickEvents();
     }
     else {
-        //Remove when Completed 10 or Declined 2 or PaymentFailed 4 or Pending 5 or Unkknown -1 or DireverCanceled 8 or UserCanceled 7
-        if (serviceRequest.Status == 10 || serviceRequest.Status == 2 || serviceRequest.Status == 4 || serviceRequest.Status == 5 || serviceRequest.Status == -1 || serviceRequest.Status == 8 || serviceRequest.Status == 7) {
+        //Remove when Completed 10 or Declined 2 or PaymentFailed 4 or Pending 5 or Unkknown -1 or DireverCanceled 8 or UserCanceled 7 or System Cancelled 9 
+        if (serviceRequest.Status == 10 || serviceRequest.Status == 2 || serviceRequest.Status == 4 || serviceRequest.Status == 5 || serviceRequest.Status == -1 || serviceRequest.Status == 8 || serviceRequest.Status == 7 || serviceRequest.Status == 9) {
             $('#tablerowwrapper-' + serviceRequest.Id).remove();
         }
         else if (serviceRequest.Status == 3 || serviceRequest.Status == 6) { //on Paid 3 or InProgress 6 remove it, the Android driver can update the request status!
@@ -410,7 +412,7 @@ function HandleTransferRequestAdded(serviceRequest) {
             let addTemplate = { 'html': '<div id="tablerowwrapper-${Id}" class="tablerowwrapper"> <div class="tablerow"> <div class="tablecellone"> <div class="tablecellwrapper"> <div class="displayitem"> <img class="showdata" src="../../Images/ServiceIcons/${ImageFileName}" from="${FromLatLng}" to="${ToLatLng}" alt="" width="50" height="50"> </div> <div class="displayitem displayitembold">${TotalDisplayText}</div> <div class="displayitem displayitembold">${PaymentMethodDisplayText}</div> <div class="displayitem">${StatusDisplayText}</div> </div> </div> <div class="tablecelltwo"> <div class="tablecellwrapper"> <div class="displayitem displayitembold">${RequestTypeDisplayText}</div> <div class="displayitem">${RoomNumberDisplayText}</div> <div class="displayitem">${RequestTimeDisplayText}</div> <div class="displayitem">${RequestDataOne}</div> <div class="displayitem">${RequestDataTwo}</div> <div class="buttons"> <div class="buttonspinnercontainer"> <div class="buttonwrapper"> <button id="btndecline-${Id}" key="${Key}" class="displayitembutton btndecline">Decline</button> <div class="buttonwrapper buttonoverlay"> <div id="spinnerdecline-${Id}" style="display: none; text-align: center" class="loading-2"> <div class="spinner"> <div class="circle circle-1"> <div class="circle-inner circle-1-inner-white"></div> </div> <div class="circle circle-2"> <div class="circle-inner circle-2-inner-white"></div> </div> </div> </div> </div> </div> </div> <div class="buttonspinnercontainer"> <div class="buttonwrapper"> <button id="btnaccept-${Id}" key="${Key}" class="displayitembutton btnaccept">Accept</button> <div class="buttonwrapper buttonoverlay"> <div id="spinneraccept-${Id}" style="display: none;text-align: center" class="loading-2"> <div class="spinner"> <div class="circle circle-1"> <div class="circle-inner circle-1-inner-white"></div> </div> <div class="circle circle-2"> <div class="circle-inner circle-2-inner-white"></div> </div> </div> </div> </div> </div> </div> </div> </div> </div> </div> </div>' };
             $('#ServicesTable').json2html(JSON.stringify(serviceRequest), addTemplate, { method: "prepend" });            
         }//Accepted(Unfulfilled Payment) 1
-        else if (serviceRequest.Status == 1) {
+        else if (serviceRequest.Status == 1) { 
             let addTemplate = { 'html': '<div id="tablerowwrapper-${Id}" class="tablerowwrapper"> <div class="tablerow"> <div class="tablecellone"> <div class="tablecellwrapper"> <div class="displayitem"> <img class="showdata" src="../../Images/ServiceIcons/${ImageFileName}" from="${FromLatLng}" to="${ToLatLng}" alt="" width="50" height="50"> </div> <div class="displayitem displayitembold">${TotalDisplayText}</div> <div class="displayitem displayitembold">${PaymentMethodDisplayText}</div> <div class="displayitem">${StatusDisplayText}</div> </div> </div> <div class="tablecelltwo"> <div class="tablecellwrapper"> <div class="displayitem displayitembold">${RequestTypeDisplayText}</div> <div class="displayitem">${RoomNumberDisplayText}</div> <div class="displayitem">${RequestTimeDisplayText}</div> <div class="displayitem">${RequestDataOne}</div> <div class="displayitem">${RequestDataTwo}</div> <div class="buttons"> <div class="buttonspinnercontainer"> <div class="buttonwrapper"> <button key="${Key}" class="displayitembutton displayitembuttongray btndecline">Pending Payment</button> </div> </div> </div> </div> </div> </div> </div>'};
             $('#ServicesTable').json2html(JSON.stringify(serviceRequest), addTemplate, { method: "prepend" });            
         }       
@@ -481,16 +483,7 @@ function IsOperationInProgressForServiceRequest(serviceRequestId) {
         declineOperationInprogress = true;
     }
 
-    var ignorespinnerId = "#" + "spinnerignore-" + serviceRequestId;
-    var ignoreOperationInprogress;
-    if ($(ignorespinnerId).length && ($(ignorespinnerId).css('display') == 'none' || $(ignorespinnerId).css("visibility") == "hidden")) {
-        ignoreOperationInprogress = false;
-    }
-    else {
-        ignoreOperationInprogress = true;
-    }
-
-    return ((acceptOperationInprogress == true) || (declineOperationInprogress == true) || (ignoreOperationInprogress == true));
+    return ((acceptOperationInprogress == true) || (declineOperationInprogress == true));
 }
 
 function UpdateTransferRequestStatus(spinnerId, serviceRequestId, serviceRequestKey, newStatus) {

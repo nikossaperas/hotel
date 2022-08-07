@@ -64,7 +64,7 @@
 	margin-top: -10px;
 }
 
-	/* Height = width */
+/* Height = width */
 .badge::after {
 		content: "";
 		display: block;
@@ -94,7 +94,6 @@
 	margin-top: 10px;
 	margin-bottom: 15px;
 }
-
 
 .roundbutton {
 	width: 45px;

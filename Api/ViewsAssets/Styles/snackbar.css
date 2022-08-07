@@ -1,5 +1,5 @@
 ﻿#snackbar {
-    visibility: hidden;
+    /*    visibility: hidden;
     min-width: 250px;
     margin-left: -125px;
     background-color: #333;
@@ -11,7 +11,22 @@
     z-index: 1;
     left: 50%;
     bottom: 30px;
+    font-size: 17px;*/
+
+    visibility: hidden;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 2px;
+    padding: 16px;
+    position: relative;
+    display: inline;
+    z-index: 1;
+    bottom:30px;
     font-size: 17px;
+    width: 100%;
+    min-width: 320px;
+    max-width: 475px;
 }
 
     #snackbar.show {
