@@ -6,6 +6,10 @@
 
     window.BasicServiceRequestsMonitorHelpers = new Helpers(requestType);
 
+    $("#backbutton").click(function () {
+        window.location = "/HotelServicesAdministration/ServicesMonitor";
+    });
+
     $("#modeselectbutton").on('click', function (event) {
 
         if (window.BasicServiceRequestsMonitorHelpers.GetIsInDetailsMode()) {

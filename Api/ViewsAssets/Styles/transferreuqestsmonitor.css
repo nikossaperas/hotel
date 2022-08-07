@@ -37,7 +37,7 @@ body {
     transform: translate(-50%,-50%);
 }
 
-    .bodytable form {
+.bodytable form {
         position: relative;
         display: inline-block;
         text-align: center;
@@ -45,7 +45,7 @@ body {
         width: 40%;
         min-width: 320px;
         max-width: 475px;
-    }
+}
 
 .bodytable input {
         display: block;
@@ -57,11 +57,11 @@ body {
         border-bottom: 1px solid #2a2a2a;
         padding-bottom: 1.25em;
         color: #757575;
-    }
+}
 
 .bodytable input:focus {
             outline: none;
-        }
+}
 
 .bodytable .btn {
         display: inline-block;
@@ -71,20 +71,20 @@ body {
         color: white;
         margin-right: .5em;
         box-shadow: inset 0px 1px 0px rgba(255,255,255,0.2);
-    }
+}
 
 .bodytable .btn:hover {
             background: #23cad5;
-        }
+}
 
 .bodytable .btn:active {
             background: #1fb5bf;
             box-shadow: inset 0px 1px 1px rgba(0,0,0,0.1);
-        }
+}
 
 .bodytable .btn:focus {
             outline: none;
-        }
+}
 
 .bodytable .forgot {
         color: #33d3de;
@@ -96,11 +96,11 @@ body {
         margin: 0;
         padding: 0;
         float: right;
-    }
+}
 
 .bodytable .forgot:hover {
             color: #1ba0a9;
-        }
+}
 
 .monitorTitle {
     text-align: center;
@@ -185,7 +185,7 @@ body {
 }
 
 .buttonwrapper {
-    position: realtive;
+    position: relative;
     top: 0;
     left: 0;
 }
@@ -260,7 +260,7 @@ body {
         font: inherit;
         cursor: pointer;
         outline: inherit;
-    }
+}
 
 .mapdialogclass .ui-dialog-titlebar-close {
     display: none;
