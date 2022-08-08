@@ -74,6 +74,7 @@
     <None Remove="ViewsAssets\Styles\newreservation.css" />
     <None Remove="ViewsAssets\Styles\platformselector.css" />
     <None Remove="ViewsAssets\Styles\servicesmonitor.css" />
+    <None Remove="Views\Payments\" />
   </ItemGroup>
 
   <ItemGroup>
@@ -95,6 +96,7 @@
     <Folder Include="RequestsArchives\LateCheckOutRequest\" />
     <Folder Include="RequestsArchives\MealRequest\" />
     <Folder Include="ViewsAssets\Fonts\" />
+    <Folder Include="Views\Payments\" />
   </ItemGroup>
 
   <ItemGroup>

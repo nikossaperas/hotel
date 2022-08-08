@@ -211,7 +211,7 @@ namespace Hotel.Droid.Activities
                     int oldItemIndex = transferRequestsMonitorAdapter.GetModel().IndexOf(oldItem);
                     if (updatedItem.Status == Enums.TransferRequestStatus.InProgress)
                     {
-                        transferRequestsMonitorAdapter.RemoveModelItem(oldItemIndex);
+                        transferRequestsMonitorAdapter.RemoveModelItem(oldItemIndex); //TODO: Here the item must be updated - not removed
                         transferRequestsMonitorAdapter.NotifyItemRemoved(oldItemIndex);
 
                         //Check if the driver on the request is the current driver

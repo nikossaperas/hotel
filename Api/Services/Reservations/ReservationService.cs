@@ -185,7 +185,7 @@ namespace Api.Services.Reservations
 			catch (Exception ex)
 			{
 				this.Logger.LogError(ex, ex.Message);
-				throw ex;
+				throw;
 			}
 		}
 
