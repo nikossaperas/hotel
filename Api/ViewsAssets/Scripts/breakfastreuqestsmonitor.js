@@ -109,7 +109,7 @@ ServiceRequest = function (value, key) {
 
     this.ImageFileName = GetImageFileName(this.RequestType);
     function GetImageFileName(requestType) {
-        return "ic_menu_breakfast_request.svg";
+        return "ic_menu_breakfast_in_bed.svg";
     }
 
     this.PaymentMethod = value.PaymentMethod;
@@ -122,7 +122,7 @@ ServiceRequest = function (value, key) {
     }
 
     this.Total = value.Total;
-    this.TotalDisplayText = this.Total + " €";
+    this.TotalDisplayText = "";
 
     this.RequestTypeDisplayText = GetRequestTypeDisplayText(this.RequestType);
     function GetRequestTypeDisplayText(requestType) {
@@ -133,35 +133,19 @@ ServiceRequest = function (value, key) {
     this.StatusDisplayText = GetStatusDisplayText(this.RequestType, value.Status);
     function GetStatusDisplayText(requestType, status) {
 
-        //TODO: Change the statuse according to BreakfastServiceRequest Statuses
-
         if (status == 0)
             return "Received";
         else if (status == 1)
-            return "Accepted (Unfulfilled Payment)"
+            return "Pending"
         else if (status == 2)
-            return "Declined";
-        else if (status == 3)
-            return "Paid";
-        else if (status == 4)
-            return "Uncompleted (Payment Failed)";
-        else if (status == 5)
-            return "Pending";
-        else if (status == 6)
-            return "InProgress";
-        else if (status == 7)
             return "Uncompleted (Canceled)";
-        else if (status == 8)
-            return "Canceled";
-        else if (status == 9)
-            return "Auto Canceled";
-        else if (status == 10)
-            return "Completed";
-        else if (status == -1)
-            return "System Error";
-        else if (status == 99)
-            return "Uncompleted (Payment Incomplete)";
-
+        else if (status == 3)
+            return "System Canceled";
+        else if (status == 4)
+            return "Declined";
+        else if (status == 5)
+            return "Accepted";
+        
         return "";
     }
 
@@ -303,32 +287,13 @@ function GetAllBreakfastRequests(requestType) {
 
 function GetPendingBreakfastRequests(requestType) {
     try {
-        var collectionRef = firebase.database().ref().child(requestType).orderByChild("Status");
+        var collectionRef = firebase.database().ref().child(requestType).orderByChild("Status").startAt(0).endAt(1);
         collectionRef.once('value', (snapshot) => {
 
             $("#spinner").hide();
 
             if (snapshot.numChildren() == 0) {
                 window.ShowSnackBar('No Pending Service Requests');
-            }
-            else {
-
-                var totalPendingBreakfastRequests = 0;
-
-                snapshot.forEach(function (childSnapshot) {
-
-                    var childData = childSnapshot.val();
-                    var childStatus = childData.Status;
-                    //Received || Accepted (Unfulfilled Payment)
-                    if (childStatus == 0 ||
-                        childStatus == 1) {
-                        totalPendingBreakfastRequests++;
-                    }
-                });
-
-                if (totalPendingBreakfastRequests == 0) {
-                    window.ShowSnackBar('No Pending Service Requests');
-                }
             }
         });
     }
