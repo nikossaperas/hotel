@@ -30,7 +30,11 @@
 
 	$(".btn-transferrequests").click(function () {
 		window.location = "/HotelServicesAdministration/TransferReuqestsMonitor";
-	});	 
+	});
+
+	$(".btn-breakfastrequests").click(function () {
+		window.location = "/HotelServicesAdministration/BreakfastRequestsMonitor";
+	});	
 });
 
 window.onbeforeunload = function () {
