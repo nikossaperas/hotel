@@ -130,16 +130,49 @@ body {
     width: 100%;
 }
 
+.tablerowtitle {
+    display: block;
+}
+
+.tablecell {
+    display: table-cell;
+    width: 100%;
+    text-align: center;
+}
+
+.tablecelltitle {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+.menutablecell {
+    display: block;
+}
+
 .tablecellone {
     display: table-cell;
     width: 30%;
     text-align: center;
 }
 
+.menutablecellone {
+    display: table-cell;
+    width: 50%;
+    text-align: left;
+    vertical-align: middle;
+}
+
 .tablecelltwo {
     display: table-cell;
     width: 70%;
     text-align: center;
+}
+
+.menutablecelltwo {
+    display: table-cell;
+    width: 50%;
+    text-align: right;
 }
 
 .displayitem {
@@ -156,10 +189,31 @@ body {
     border: 2px solid #1B3147;
     border-radius: 25px;
     padding: 10px;
+    width: 100%;
+}
+
+.menutablerowwrapper {
+    margin-bottom: 20px;
+    border: 0px solid #1B3147 !important;
+    padding: 10px;
+    display: table;
 }
 
 .tablecellwrapper {
     display: inline-block;
+}
+
+.centeralign {
+    text-align: center;
+}
+
+.menuitem {
+    font-weight: bold;
+    display: inline;
+}
+
+.menuitemvalue {
+    display: inline;
 }
 
 .buttons {

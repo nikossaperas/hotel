@@ -1,10 +1,25 @@
 ﻿$(document).ready(function () {
 
-    $("#tabs").tabs();
+    $("#tabs").tabs({
+        active: 0,
+        activate: function (event, ui) {
+
+            var currentTabIndex = ui.newTab.index();
+            if (currentTabIndex == 1) {
+
+                //Clear the existing menu
+                ClearBreakfastMenu();
+                GetBreakfastMenu();
+            }
+        }
+
+    });
 
     $("#BreakfastRequestsMonitorForm").on("submit", function (event) { event.preventDefault() });
+    $("#BreakfastMenuForm").on("submit", function (event) { event.preventDefault() });
 
     window.BreakfastRequestsMonitorHelpers = new Helpers("BreakfastRequests");
+    window.BreakfastMenuHelpers = new MenuHelpers();
 
     $("#backbutton").click(function () {
         window.location = "/HotelServicesAdministration/ServicesMonitor";
@@ -36,6 +51,19 @@ window.onbeforeunload = function () {
         console.error(exception);
     }
 };
+
+MenuHelpers = function () {
+
+    this.Menu = null;
+
+    this.SetMenu = function (menu) {
+        this.Menu = menu;
+    }
+
+    this.GetMenu = function () {
+        return this.Menu;
+    }
+}
 
 Helpers = function (requestType) {
 
@@ -145,7 +173,7 @@ ServiceRequest = function (value, key) {
             return "Declined";
         else if (status == 5)
             return "Accepted";
-        
+
         return "";
     }
 
@@ -428,7 +456,7 @@ function BindButtonClickEvents() {
 
 function BindDataClickEvents() {
 
-    $(".showdata").off('click').on('click', function (event) {         
+    $(".showdata").off('click').on('click', function (event) {
         ShowDetails();
     });
 
@@ -558,4 +586,63 @@ function FirebaseAuthorizeWithCustomToken(customToken) {
 
 function ShowDetails() {
     //TODO
+}
+
+function ApplyBreakfastMenu() {
+
+    var breakfastMenu = window.BreakfastMenuHelpers.GetMenu();
+
+    for (var i = 0; i < breakfastMenu.MenuCategories.length; i++) {
+
+        var category = breakfastMenu.MenuCategories[i];
+        
+        let categoryTemplate = { 'html': '<div id="tablerowwrapper-${Id}" class="tablerowwrapper menutablerowwrapper"><div class="tablerow tablerowtitle"> <div class="tablecell tablecelltitle"> ${Name} </div>  </div></div>' };
+        $('#MenuTable').json2html(JSON.stringify(category), categoryTemplate, { method: "append" });
+
+        for (var j = 0; j < category.CategoryItems.length; j++) {
+
+            var categoryItem = category.CategoryItems[j];
+
+            let categoryItemTemplate;
+            if (categoryItem.IsAvailable)
+                categoryItemTemplate = { 'html': '<div id="tablerowwrapper-${Id}" class="tablerowwrapper menutablerowwrapper"> <div class="tablerow menutablerow"> <div class="menutablecellone"> ${Name} <div> <p class="menuitem"> Title: </p> <p class="menuitemvalue"> ${Title} </p> </div> <div> <p class="menuitem"> Short Description: </p> <p class="menuitemvalue"> ${ShortDescription}  </p> </div> </div> <div class="menutablecelltwo"> ${Name} <div> <input type="checkbox" id="CategoryItemIsAvailable-${Id}" checked="true" name="" value=""> </div> <div class="centeralign"> <img class="showdata" src="../../Images/ServiceIcons/ic_menu_delete.svg" alt="" width="25" height="25"> </div> </div> </div> </div>' };
+            else
+                categoryItemTemplate = { 'html': '<div id="tablerowwrapper-${Id}" class="tablerowwrapper menutablerowwrapper"> <div class="tablerow menutablerow"> <div class="menutablecellone"> ${Name} <div> <p class="menuitem"> Title: </p> <p class="menuitemvalue"> ${Title} </p> </div> <div> <p class="menuitem"> Short Description: </p> <p class="menuitemvalue"> ${ShortDescription}  </p> </div> </div> <div class="menutablecelltwo"> ${Name} <div> <input type="checkbox" id="CategoryItemIsAvailable-${Id}" name="" value=""> </div> <div class="centeralign"> <img class="showdata" src="../../Images/ServiceIcons/ic_menu_delete.svg" alt="" width="25" height="25"> </div> </div> </div> </div>' };
+
+            $('#MenuTable').json2html(JSON.stringify(categoryItem), categoryItemTemplate, { method: "append" });
+
+        }
+    }
+}
+
+function ClearBreakfastMenu() {
+    $("#MenuTable").empty();
+    window.BreakfastMenuHelpers.SetMenu(null);
+}
+
+function GetBreakfastMenu() {
+
+    $.ajax({
+        url: "/GetBreakfastMenu",
+        cache: false,
+        type: "get",
+        contentType: "application/json",
+        async: false,
+        retryLimit: 10,
+        beforeSend: function (request) {
+            $("#menuspinner").show();
+        },
+        success: function (result) {
+            window.BreakfastMenuHelpers.SetMenu(result);
+            $("#menuspinner").hide();
+            ApplyBreakfastMenu();
+        },
+        completed: function () {
+            $("#menuspinner").hide();
+        },
+        error: function (error) {
+            console.log(error);
+            $("#menuspinner").hide();
+        }
+    });
 }
