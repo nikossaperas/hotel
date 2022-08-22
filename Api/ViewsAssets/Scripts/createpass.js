@@ -11,7 +11,6 @@ $(document).ready(function () {
 	});
 
 	$("#GetQRCodeBtn").click(function () {
-
 		GetQRCode();
 	});
 
@@ -138,6 +137,7 @@ function GetQRCode() {
 			}
 		},
 		error: function (error) {
+			$("#ReservatinoCodeLabel").text("An error occured - Please try again later");
 			console.log(error);
 		}
 	});

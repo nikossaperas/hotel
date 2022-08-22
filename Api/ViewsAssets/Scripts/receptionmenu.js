@@ -1,7 +1,7 @@
 ﻿$(document).ready(function () {
 
     $("#btn-pass").click(function () {
-        window.location = "/Reservations/New";
+        window.location = "/HotelServicesAdministration/CreatePass";
     });
 
     $("#btn-services").click(function () {

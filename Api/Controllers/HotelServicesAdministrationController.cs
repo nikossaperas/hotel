@@ -23,6 +23,15 @@ namespace Api.Controllers
         }
 
         [HttpGet]
+        [Route("CreatePass")]
+        [Authorize(Enums.Role.PartnersAdministrator)]
+        [RequireHttps]
+        public IActionResult CreatePass()
+        {
+            return View();
+        }
+
+        [HttpGet]
         [Route("ServicesMonitor")]
         [Authorize(Enums.Role.PartnersAdministrator)]
         [RequireHttps]
@@ -123,7 +132,7 @@ namespace Api.Controllers
         [HttpGet]
         [Route("BreakfastRequestsMonitor")]
         [Authorize(Enums.Role.PartnersAdministrator)]
-        //[RequireHttps]
+        [RequireHttps]
         public IActionResult BreakfastRequestsMonitor()
         {
             ViewBag.RequestType = "Breakfast Requests";

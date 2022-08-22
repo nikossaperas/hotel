@@ -50,22 +50,6 @@ namespace Api.Controllers
 			}
 		}
 
-		[HttpGet]
-		[Route("New")]
-		[Authorize(Enums.Role.PartnersAdministrator)]
-		[RequireHttps]
-		public IActionResult New()
-		{
-			try
-			{
-				return View();
-			}
-			catch (Exception)
-			{
-				return StatusCode(StatusCodes.Status500InternalServerError);
-			}
-		}
-
 		/// <summary>
 		/// Called on the Web to create a new Reservation Code
 		/// </summary>
