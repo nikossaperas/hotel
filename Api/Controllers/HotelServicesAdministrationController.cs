@@ -120,6 +120,15 @@ namespace Api.Controllers
             }
         }
 
+        [HttpGet]
+        [Route("BreakfastRequestsMonitor")]
+        [Authorize(Enums.Role.PartnersAdministrator)]
+        //[RequireHttps]
+        public IActionResult BreakfastRequestsMonitor()
+        {
+            ViewBag.RequestType = "Breakfast Requests";
+            return View();
+        }
 
         [HttpGet]
         [Route("GetFirebaseCustomToken")]
