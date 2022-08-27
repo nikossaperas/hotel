@@ -55,7 +55,24 @@ namespace Api.Controllers
 			}
 		}
 
-		[Route("GetECheckInData/{reservationCode}")]
+        [Route("CheckECheckinDocumentsExist/{reservationCode}")]
+        [HttpGet]
+        [RequireHttps]
+        [Authorize(new[] { Enums.Role.PartnersAdministrator })]
+        public async Task<IActionResult> CheckECheckinDocumentsExist(string reservationCode)
+        {
+            try
+            {
+                bool result = await this.ECheckInService.CheckInFilesExist(reservationCode);
+                return Ok(result);
+            }
+            catch (Exception)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError);
+            }
+        }
+
+        [Route("GetECheckInData/{reservationCode}")]
 		[HttpGet]		 
 		[RequireHttps]
 		[Authorize(Enums.Role.PartnersAdministrator)]

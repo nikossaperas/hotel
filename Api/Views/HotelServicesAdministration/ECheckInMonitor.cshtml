@@ -25,38 +25,67 @@
 </head>
 
 <body>
-    <div class="log-form">
-        <h2 style="text-align: center;color: white">Payments Monitor</h2>
-        <form autocomplete="off" id="ECheckInMonitorForm">
 
-            <div> <span style="text-align: center; display: block;"> Room Number </span> </div>
-            <input id="RoomNumber" type="text" autocomplete="off" style="width: 30%; text-align: center; margin-bottom: 0; padding: 5px;" />
+    <div class="bodytablewrapper">
 
-            <div class="item" style="width: 100%; text-align: center;">
-                <label id="ReservatinoCodeLabel" style="font-weight: bold;color:#990000"></label>
-            </div>
+        <button id="backbutton" class="roundbutton backbuttonposition">
+            <img src="../../Images/ServiceIcons/ic_back.svg" alt="Details" width="30" height="30">
+        </button>
 
-            <br />
+        <div class="bodytable">
 
-            <div style="width: 100%; text-align: center; position:relative">
-                <button id="CheckBtn" type="submit" class="btn" style="width:120px;"><i id="CheckBtnLoading" style="display:none;margin-right:2px;" class="fa fa-refresh fa-spin"></i>Check</button>
-            </div>
+            <form autocomplete="off" id="ECheckInMonitorForm">
 
-            <div id="ReservationsWrapper" style="margin-top:10px;overflow:auto">
-                <div id="ReservationRadioButtonGroup">
+                <h2 id="monitorTitle" class="monitorTitle">EcheckIn Monitor</h2>
+
+                <br />
+
+                <div> <span style="text-align: center; display: block;"> Room Number </span> </div>
+                <input id="RoomNumber" type="text" autocomplete="off" style="width: 30%;" />
+
+                <div class="item" style="width: 100%; text-align: center;">
+                    <label id="ReservatinoCodeLabel" style="font-weight: bold;color:#990000"></label>
+                </div>
+
+                <br />
+
+                <div style="width: 100%; text-align: center; position:relative">
+                    <button id="CheckBtn" type="submit" class="btn" style="width:120px;"><i id="CheckBtnLoading" style="display:none;margin-right:2px;" class="fa fa-refresh fa-spin"></i>Check</button>
+                </div>
+
+                <div id="ReservationsWrapper" style="margin-top:10px;overflow:auto;max-height:365px">
+
+                    <div id="spinner" style="display:none;text-align:center" class="loading-2">
+                        <div class="spinner">
+                            <div class="circle circle-1">
+                                <div class="circle-inner"></div>
+                            </div>
+                            <div class="circle circle-2">
+                                <div class="circle-inner"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="ReservationRadioButtonGroup">
+
+                    </div>
 
                 </div>
-            </div>       
 
-        </form>
+                <div id="snackbar"></div>
 
-        <div id="snackbar"></div>
+            </form>
+
+        </div>
 
     </div>
+
+    <iframe id="download_file_iframe" style="display:none;"></iframe>
+
     <script src="~/ViewsAssets/Scripts/common.js"></script>
     <script src="~/ViewsAssets/Scripts/jquery.min.js"></script>
     <script src="~/ViewsAssets/Scripts/js.cookie.min.js"></script>
-    <script src="~/ViewsAssets/Scripts/jquery-ui.js"></script>  
+    <script src="~/ViewsAssets/Scripts/jquery-ui.js"></script>
     <script src="~/ViewsAssets/Scripts/json2html.js"></script>
     <script src="~/ViewsAssets/Scripts/echeckinmonitor.js"></script>
     <script src="~/ViewsAssets/Scripts/snackbar.js"></script>

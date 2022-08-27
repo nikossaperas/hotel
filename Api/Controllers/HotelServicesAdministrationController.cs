@@ -25,7 +25,7 @@ namespace Api.Controllers
         [HttpGet]
         [Route("ECheckInMonitor")]
         [Authorize(Enums.Role.PartnersAdministrator)]
-        //[RequireHttps]
+        [RequireHttps]
         public IActionResult ECheckInMonitor()
         {
             return View();
@@ -34,7 +34,7 @@ namespace Api.Controllers
         [HttpGet]
         [Route("PaymentsMonitor")]
         [Authorize(Enums.Role.PartnersAdministrator)]
-        //[RequireHttps]
+        [RequireHttps]
         public IActionResult PaymentsMonitor()
         {
             return View();
@@ -43,7 +43,7 @@ namespace Api.Controllers
         [HttpGet]
         [Route("CreatePass")]
         [Authorize(Enums.Role.PartnersAdministrator)]
-        //[RequireHttps]
+        [RequireHttps]
         public IActionResult CreatePass()
         {
             return View();
@@ -52,7 +52,7 @@ namespace Api.Controllers
         [HttpGet]
         [Route("ServicesMonitor")]
         [Authorize(Enums.Role.PartnersAdministrator)]
-        //[RequireHttps]
+        [RequireHttps]
         public IActionResult ServicesMonitor()
         {
             return View();
@@ -61,7 +61,7 @@ namespace Api.Controllers
         [HttpGet]
         [Route("BasicServiceReuqestMonitor")]
         [Authorize(Enums.Role.PartnersAdministrator)]
-        //[RequireHttps]
+        [RequireHttps]
         public IActionResult BasicServiceReuqestMonitor()
         {
             string requestType = Request.Query["requestType"].ToString();
@@ -97,7 +97,7 @@ namespace Api.Controllers
         [Route("UpdateStatus/BasicService/{serviceType}/{requestKey}/{newStatus}/{partnerInstallationId}")]
         [HttpGet]
         [Authorize(Enums.Role.PartnersAdministrator)]
-        //[RequireHttps]
+        [RequireHttps]
         public async Task<IActionResult> UpdateBasicServiceRequestStatus(string serviceType, string requestKey, int newStatus, string partnerInstallationId)
         {
             try
@@ -118,7 +118,7 @@ namespace Api.Controllers
         [HttpGet]
         [Route("TransferReuqestsMonitor")]
         [Authorize(Enums.Role.PartnersAdministrator)]
-        //[RequireHttps]
+        [RequireHttps]
         public IActionResult TransferReuqestsMonitor()
         {
             ViewBag.RequestType = "Transfer Requests";
@@ -129,7 +129,7 @@ namespace Api.Controllers
         [Route("UpdateStatus/TransferRequest/{requestKey}/{newStatus}/{partnerInstallationId}")]
         [HttpGet]
         [Authorize(Enums.Role.PartnersAdministrator)]
-        //[RequireHttps]
+        [RequireHttps]
         public async Task<IActionResult> UpdateTransferRequestStatus(string requestKey, int newStatus, string partnerInstallationId)
         {
             try
@@ -150,7 +150,7 @@ namespace Api.Controllers
         [HttpGet]
         [Route("BreakfastRequestsMonitor")]
         [Authorize(Enums.Role.PartnersAdministrator)]
-        //[RequireHttps]
+        [RequireHttps]
         public IActionResult BreakfastRequestsMonitor()
         {
             ViewBag.RequestType = "Breakfast Requests";
@@ -160,7 +160,7 @@ namespace Api.Controllers
         [HttpGet]
         [Route("GetFirebaseCustomToken")]
         [Authorize(Enums.Role.PartnersAdministrator)]
-        //[RequireHttps]
+        [RequireHttps]
         public async Task<IActionResult> GetFirebaseCustomToken()
         {
             try

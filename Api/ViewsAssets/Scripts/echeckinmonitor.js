@@ -1,9 +1,5 @@
 ﻿$(document).ready(function () {
 
-    window.PaymentMonitorHelpers = new Helpers();
-
-    SetFirebaseListenerForAuthorizationStateChange();
-
     $("#ECheckInMonitorForm").on("submit", function (event) { event.preventDefault() });
 
     $("#CheckBtn").click(function () {
@@ -17,25 +13,23 @@
         $('#ReservationRadioButtonGroup').empty();
       
         //Make the ajax call        
-        CheckReservationsForRoomNumber(roomNumber);
+        CheckAllReservationsForRoomNumber(roomNumber);
 
+    });
+
+    $("#backbutton").click(function () {
+        window.location = "/Reception/Menu";
     });
 });
 
-Helpers = function () {
-
-    
-};
-
-function CheckReservationsForRoomNumber(roomNumber) {
+function CheckAllReservationsForRoomNumber(roomNumber) {
 
     $.ajax({
-        url: "/Reservations/GetCurrentReservationsForRoomNumber/" + roomNumber,
+        url: "/Reservations/GetAllReservationsForRoomNumber/" + roomNumber,
         cache: false,
         type: "get",
-        beforeSend: function (request) {
+        beforeSend: function (request) {           
             $("#CheckBtnLoading").show();
-            request.setRequestHeader("PartnerToken", Cookies.get("PartnerToken"));
         },
         complete: function () {
             $("#CheckBtnLoading").hide();
@@ -83,21 +77,56 @@ function CheckReservationsForRoomNumber(roomNumber) {
     });
 }
 
+function GetEChekinDocumentsForReservation(reservationCode, roomNumber) {
+    document.getElementById('download_file_iframe').src = "/GetECheckInData/" + reservationCode;
+}
+
 function SelectSingleRadioButton() {
     $('.reservationradiobutton').prop("checked", true);
     var reservationCode = $('.reservationradiobutton').attr('id');
-    GetDocuments(reservationCode);
+    var roomNumber = $('#RoomNumber').val();
+    CheckECheckinDocumentsExist(reservationCode);
 }
 
 function BindRadioButtonEvents() {
     $(".reservationradiobutton").change(function () {
         var reservationCode = $(this).val();
-        GetDocuments(reservationCode);
+        var roomNumber = $('#RoomNumber').val();
+        CheckECheckinDocumentsExist(reservationCode);
     });
 }
 
+function CheckECheckinDocumentsExist(reservationCode) {
+     
+    $.ajax({
+        url: "/CheckECheckinDocumentsExist/" + reservationCode,
+        cache: false,
+        type: "get",
+        beforeSend: function (request) {
+            $("#spinner").show();
+        },
+        complete: function () {
+            $("#spinner").hide();
+        },        
+        dataType: "text",
+        contentType: "application/json",
+        async: true,
+        success: function (result) {
+            if (result.toString().toUpperCase() == "true".toUpperCase()) {
+                GetEChekinDocumentsForReservation(reservationCode);
+            }
+            else {
+                window.ShowSnackBar('No documents found for the selected Reservation');
+            }
+        },
+        statusCode: {
+            401: function () {
+                window.location = "/Reception/LogIn";
+            }
+        },
+        error: function (error) {
 
-function GetDocuments(reservationCode) {
-
-
-}
+            console.log(error);
+        }
+    });    
+} 

@@ -23,6 +23,7 @@ body {
     border: 2px solid #ffffff;
     text-align: center;
     min-width: 415px !important;
+    min-height: 600px !important;
 }
 
 .bodytable {

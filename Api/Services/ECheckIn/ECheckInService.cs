@@ -11,6 +11,7 @@ using System.Threading.Tasks;
 using System.Collections.Generic;
 using ICSharpCode.SharpZipLib.Zip;
 using Framework.Helpers;
+using SixLabors.ImageSharp;
 
 namespace Api.Services.ECheckIn
 {
@@ -37,14 +38,16 @@ namespace Api.Services.ECheckIn
 
 			try
 			{
-				//Identification Document
-				string identificationDocumentImagePath = contentRootPath + $"\\Images\\ECheckIn\\IdentificationDocument\\{eCheckInModel.ReservationCode}.txt";
+                //Identification Document
+                //TODO:Use Path.Combine as in the method below
+                string identificationDocumentImagePath = contentRootPath + $"\\Images\\ECheckIn\\IdentificationDocument\\{eCheckInModel.ReservationCode}.txt";
 				if (File.Exists(identificationDocumentImagePath))
 					File.Delete(identificationDocumentImagePath);
 
 				byte[] identificationDocumentKey = AESOperations.EncyptedTextAndStoreToFile(identificationDocumentImagePath, eCheckInModel.IdentificationDocumentPhotoEncodedString);
 
 				//Terms Of Service
+				//TODO:Use Path.Combine
 				string termsOfServiceImagePath = contentRootPath + $"\\Images\\ECheckIn\\TermsOfService\\{eCheckInModel.ReservationCode}.txt";
 				if (File.Exists(termsOfServiceImagePath))
 					File.Delete(termsOfServiceImagePath);
@@ -74,8 +77,8 @@ namespace Api.Services.ECheckIn
 
 			try
 			{
-				string identificationDocumentImagePath = contentRootPath + $"\\Images\\ECheckIn\\IdentificationDocument\\{reservationCode}.txt";
-				if (!File.Exists(identificationDocumentImagePath))
+                string identificationDocumentImagePath = Path.Combine(contentRootPath, "Images", "ECheckIn", "IdentificationDocument");               
+				if (!File.Exists(identificationDocumentImagePath + $"/{reservationCode}.txt"))
 					return null;
 
 				byte[] encryptionKey = await this.ReservationService.GetIdentificationDocumentEncryptionKey(reservationCode);
