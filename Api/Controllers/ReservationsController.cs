@@ -75,7 +75,7 @@ namespace Api.Controllers
 
 		[HttpGet]
 		[Route("GetCurrentReservationsForRoomNumber/{roomNumber}")]
-		[RequireHttps]
+		//[RequireHttps]
 		[Authorize(Enums.Role.PartnersAdministrator)]
 		public async Task<IActionResult> GetCurrentReservationsForRoomNumber(string roomNumber)
 		{
