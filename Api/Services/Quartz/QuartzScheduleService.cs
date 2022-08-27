@@ -151,7 +151,7 @@ namespace Api.Services.Quartz
 					}
 
 					//await AddBasicServicesCleanUpScheduleToQuartz();
-				});
+				}); //TODO: Add GetAwaiterGetResult here I think because there is no reason to lock otherwise
 			}
 		}
 

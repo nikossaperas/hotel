@@ -64,9 +64,9 @@ namespace Api.Controllers
 		}
 
 		[HttpGet]
-		[Route("Menu")]
+		[Route("Menu")]		
 		[RequireHttps]
-		[Authorize(Enums.Role.PartnersAdministrator)]
+		[Authorize(Enums.Role.PartnersAdministrator)]		
 		public IActionResult Menu()
         {
 			return View();

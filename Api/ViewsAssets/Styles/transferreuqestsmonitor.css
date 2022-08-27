@@ -13,43 +13,99 @@ body {
     background-size: cover;
 }
 
-.log-form {
-    width: 40%;
-    min-width: 320px;
-    max-width: 475px;
+.bodytablewrapper {
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+    padding: 8px;
+    background-color: #f1f1f1;
+    padding: 50px;
+    margin: 50px;
+    border-radius: 25px;
+    border: 2px solid #ffffff;
+    text-align: center;
+    min-width: 415px !important;
+    min-height: 600px !important;
+}
+
+.bodytable {
+    width: 100%;
     background: #fff;
-    position: absolute;
-    top: 50%;
-    left: 50%;
+    position: relative;
+    display: inline;
     -webkit-transform: translate(-50%,-50%);
     -moz-transform: translate(-50%,-50%);
     -o-transform: translate(-50%,-50%);
     -ms-transform: translate(-50%,-50%);
     transform: translate(-50%,-50%);
-    box-shadow: 0px 2px 5px rgba(0,0,0,0.25);
 }
 
-@media (max-width: 40em) {
-    .log-form {
-        width: 95%;
+.bodytable form {
         position: relative;
-        margin: 2.5% auto 0 auto;
-        left: 0%;
-        -webkit-transform: translate(0%,0%);
-        -moz-transform: translate(0%,0%);
-        -o-transform: translate(0%,0%);
-        -ms-transform: translate(0%,0%);
-        transform: translate(0%,0%);
-    }
+        display: inline-block;
+        text-align: center;
+        background: #D3D3D3;
+        width: 40%;
+        min-width: 320px;
+        max-width: 475px;
 }
 
-.log-form form {
-    display: block;
-    width: 100%;
-    padding: 2em;
+.bodytable input {
+        display: block;
+        margin: auto auto;
+        width: 100%;
+        margin-bottom: 2em;
+        padding: .5em 0;
+        border: none;
+        border-bottom: 1px solid #2a2a2a;
+        padding-bottom: 1.25em;
+        color: #757575;
 }
 
-.log-form h2 {
+.bodytable input:focus {
+            outline: none;
+}
+
+.bodytable .btn {
+        display: inline-block;
+        background: #1fb5bf;
+        border: 1px solid #1ba0a9;
+        padding: .5em 2em;
+        color: white;
+        margin-right: .5em;
+        box-shadow: inset 0px 1px 0px rgba(255,255,255,0.2);
+}
+
+.bodytable .btn:hover {
+            background: #23cad5;
+}
+
+.bodytable .btn:active {
+            background: #1fb5bf;
+            box-shadow: inset 0px 1px 1px rgba(0,0,0,0.1);
+}
+
+.bodytable .btn:focus {
+            outline: none;
+}
+
+.bodytable .forgot {
+        color: #33d3de;
+        line-height: .5em;
+        position: relative;
+        top: 2.5em;
+        text-decoration: none;
+        font-size: .75em;
+        margin: 0;
+        padding: 0;
+        float: right;
+}
+
+.bodytable .forgot:hover {
+            color: #1ba0a9;
+}
+
+.monitorTitle {
+    text-align: center;
+    color: white !important;
     width: 100%;
     color: #5d5d5d;
     font-family: 'open sans condensed';
@@ -62,67 +118,6 @@ body {
     border: 1px solid #1d1d1d;
     margin: 0;
     font-weight: 200;
-}
-
-.log-form input {
-    display: block;
-    margin: auto auto;
-    width: 100%;
-    margin-bottom: 2em;
-    padding: .5em 0;
-    border: none;
-    border-bottom: 1px solid #2a2a2a;
-    padding-bottom: 1.25em;
-    color: #757575;
-}
-
-    .log-form input:focus {
-        outline: none;
-    }
-
-.log-form .btn {
-    display: inline-block;
-    background: #1fb5bf;
-    border: 1px solid #1ba0a9;
-    padding: .5em 2em;
-    color: white;
-    margin-right: .5em;
-    box-shadow: inset 0px 1px 0px rgba(255,255,255,0.2);
-}
-
-    .log-form .btn:hover {
-        background: #23cad5;
-    }
-
-    .log-form .btn:active {
-        background: #1fb5bf;
-        box-shadow: inset 0px 1px 1px rgba(0,0,0,0.1);
-    }
-
-    .log-form .btn:focus {
-        outline: none;
-    }
-
-.log-form .forgot {
-    color: #33d3de;
-    line-height: .5em;
-    position: relative;
-    top: 2.5em;
-    text-decoration: none;
-    font-size: .75em;
-    margin: 0;
-    padding: 0;
-    float: right;
-}
-
-    .log-form .forgot:hover {
-        color: #1ba0a9;
-    }
-
-.reservationradiobutton {
-    width: 10% !important;
-    text-align: left;
-    display: inline !important;
 }
 
 /* Requested Services */
@@ -186,8 +181,12 @@ body {
     border-radius: 4px;
 }
 
+.displayitembuttongray {
+    background-color: gray !important;
+}
+
 .buttonwrapper {
-    position: realtive;
+    position: relative;
     top: 0;
     left: 0;
 }
@@ -223,7 +222,6 @@ body {
 .roundbutton {
     width: 45px;
     height: 45px;
-    border: none;
     color: white;
     text-align: center;
     text-decoration: none;
@@ -232,15 +230,37 @@ body {
     margin: 2px 2px;
     cursor: pointer;
     border-radius: 50%;
-    background-color: #DCDCDC;
+    background-color: #D3D3D3;
+    border: 0px solid !important;
+    margin:10px;
+}
+
+.backbuttonposition {
+    position: relative;
+    display: block;
+}
+
+.roundbuttonborder {
+    border: 1px solid !important;
+    border-color: #1B3147 !important;
 }
 
 .roundbutton-selected {
-    background-color: #1B3147 !important;
+    background-color: #A0A0A0 !important;    
 }
 
 .modeselectbuttonwrapper {
     text-align: right;
+}
+
+.modeselectbuttonwrapper button {
+        background: none;
+        color: inherit;
+        border: none;
+        padding: 0;
+        font: inherit;
+        cursor: pointer;
+        outline: inherit;
 }
 
 .mapdialogclass .ui-dialog-titlebar-close {
@@ -253,6 +273,6 @@ body {
 
 .mapdialogclass .ui-dialog-title {
     text-align: center;
-    width:100%;
-    color:white;
+    width: 100%;
+    color: white;
 }

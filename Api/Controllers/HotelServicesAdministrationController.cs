@@ -21,6 +21,33 @@ namespace Api.Controllers
             this.HotelServices = hotelServices;
             this.FirebaseAuthService = firebaseAuthService;
         }
+         
+        [HttpGet]
+        [Route("ECheckInMonitor")]
+        [Authorize(Enums.Role.PartnersAdministrator)]
+        [RequireHttps]
+        public IActionResult ECheckInMonitor()
+        {
+            return View();
+        }
+
+        [HttpGet]
+        [Route("PaymentsMonitor")]
+        [Authorize(Enums.Role.PartnersAdministrator)]
+        [RequireHttps]
+        public IActionResult PaymentsMonitor()
+        {
+            return View();
+        }
+
+        [HttpGet]
+        [Route("CreatePass")]
+        [Authorize(Enums.Role.PartnersAdministrator)]
+        [RequireHttps]
+        public IActionResult CreatePass()
+        {
+            return View();
+        }
 
         [HttpGet]
         [Route("ServicesMonitor")]
@@ -120,6 +147,15 @@ namespace Api.Controllers
             }
         }
 
+        [HttpGet]
+        [Route("BreakfastRequestsMonitor")]
+        [Authorize(Enums.Role.PartnersAdministrator)]
+        [RequireHttps]
+        public IActionResult BreakfastRequestsMonitor()
+        {
+            ViewBag.RequestType = "Breakfast Requests";
+            return View();
+        }
 
         [HttpGet]
         [Route("GetFirebaseCustomToken")]

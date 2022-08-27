@@ -4,6 +4,10 @@
 	GetCustomTokenAndAuthorizeFirebase();
 	StartFirebaeAuthorizationTimer();
 
+	$("#backbutton").click(function () {
+		window.location = "/Reception/Menu";
+	});
+
 	$(".btn-donotdisturbrequests").click(function () {
 		window.location = "/HotelServicesAdministration/BasicServiceReuqestMonitor?requestType=DoNotDisturbRequests";
 	});
@@ -26,7 +30,11 @@
 
 	$(".btn-transferrequests").click(function () {
 		window.location = "/HotelServicesAdministration/TransferReuqestsMonitor";
-	});	 
+	});
+
+	$(".btn-breakfastrequests").click(function () {
+		window.location = "/HotelServicesAdministration/BreakfastRequestsMonitor";
+	});	
 });
 
 window.onbeforeunload = function () {
