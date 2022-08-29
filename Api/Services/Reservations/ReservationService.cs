@@ -557,7 +557,9 @@ namespace Api.Services.Reservations
 
 			PixelData pixelData = qr.Write(qrCodeUrlText);
 
-			using (Bitmap bitmap = new Bitmap(pixelData.Width, pixelData.Height, PixelFormat.Format32bppRgb))
+			#warning this does not work on Mac or Linux, it's a windows only solution - Use ImageSharp instead
+            //https://stackoverflow.com/questions/63593258/can-not-use-system-drawing-bitmap-on-mac-system-platformnotsupportedexception
+            using (Bitmap bitmap = new Bitmap(pixelData.Width, pixelData.Height, PixelFormat.Format32bppRgb))
 			{
 				using (MemoryStream ms = new MemoryStream())
 				{

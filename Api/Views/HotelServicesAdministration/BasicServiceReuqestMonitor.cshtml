@@ -25,40 +25,54 @@
 </head>
 
 <body>
-    <div class="log-form">
-        <h2 id="monitorTitle" style="text-align: center;color: white"> @ViewBag.RequestType</h2>
-        <form autocomplete="off" id="BasicServiceRequestsMonitorForm">
 
-            <br />
+    <div class="bodytablewrapper">
 
-            <div id="ServicesWrapper" style="margin-top:10px;height:400px;overflow:auto">
-                <div id="ServicesTable" class="table servicestable">
+        <button id="backbutton" class="roundbutton backbuttonposition">
+            <img src="../../Images/ServiceIcons/ic_back.svg" alt="Details" width="30" height="30">
+        </button>
 
-                </div>
+        <div class="bodytable">
 
-                <div id="spinner" style="display:none;text-align:center" class="loading-2">
-                    <div class="spinner">
-                        <div class="circle circle-1">
-                            <div class="circle-inner"></div>
-                        </div>
-                        <div class="circle circle-2">
-                            <div class="circle-inner"></div>
+            <form autocomplete="off" id="BasicServiceRequestsMonitorForm">
+
+                <h2 id="monitorTitle" class="monitorTitle"> @ViewBag.RequestType</h2>
+
+                <br />
+
+                <div id="ServicesWrapper" style="margin-top:10px;height:400px;overflow:auto">
+
+                    <div id="ServicesTable" class="table servicestable">
+
+                    </div>
+
+                    <div id="spinner" style="display:none;text-align:center" class="loading-2">
+                        <div class="spinner">
+                            <div class="circle circle-1">
+                                <div class="circle-inner"></div>
+                            </div>
+                            <div class="circle circle-2">
+                                <div class="circle-inner"></div>
+                            </div>
                         </div>
                     </div>
+
                 </div>
 
-            </div>
+                <div class="modeselectbuttonwrapper">
+                    <button id="modeselectbutton" class="roundbutton roundbuttonborder">
+                        <img src="../../Images/ServiceIcons/details_fab.svg" alt="Details" width="30" height="30">
+                    </button>
+                </div>
 
-            <div class="modeselectbuttonwrapper">
-                <button id="modeselectbutton" class="roundbutton">
-                    <img src="../../Images/ServiceIcons/details_fab.svg" alt="Details" width="30" height="30">
-                </button>
-            </div>            
-        </form>
+                <div id="snackbar"></div>
 
-        <div id="snackbar"></div>
+            </form>
+
+        </div>
 
     </div>
+   
     <script src="~/ViewsAssets/Scripts/common.js"></script>
     <script src="~/ViewsAssets/Scripts/jquery.min.js"></script>
     <script src="~/ViewsAssets/Scripts/js.cookie.min.js"></script>
@@ -71,6 +85,7 @@
     <script src="~/ViewsAssets/Scripts/basicservicereuqestmonitor.js"></script>
     <script src="~/ViewsAssets/Scripts/snackbar.js"></script>
     <script src="~/ViewsAssets/Scripts/common.js"></script>
+
 </body>
 </html>
 

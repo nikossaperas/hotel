@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="~/ViewsAssets/Styles/font-awesome.min.css">
     <link rel="stylesheet" href="~/ViewsAssets/Styles/transferreuqestsmonitor.css">
     <link rel="stylesheet" href="~/ViewsAssets/Styles/snackbar.css">
-    <link rel="stylesheet" href="~/ViewsAssets/Styles/spinner.css"> 
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/spinner.css">
 
     <style>
         .fontawasomeicon {
@@ -25,46 +25,56 @@
 </head>
 
 <body>
-    <div class="log-form">
-        <h2 id="monitorTitle" style="text-align: center;color: white"> @ViewBag.RequestType</h2>
-        <form autocomplete="off" id="TransferRequestsMonitorForm">
+    <div class="bodytablewrapper">
 
-            <br />
+        <button id="backbutton" class="roundbutton backbuttonposition">
+            <img src="../../Images/ServiceIcons/ic_back.svg" alt="Details" width="30" height="30">
+        </button>
 
-            <div id="ServicesWrapper" style="margin-top:10px;height:400px;overflow:auto">
-                <div id="ServicesTable" class="table servicestable">
+        <div class="bodytable">
+
+            <form autocomplete="off" id="TransferRequestsMonitorForm">
+
+                <h2 id="monitorTitle" class="monitorTitle"> @ViewBag.RequestType</h2>
+
+                <br />
+
+                <div id="ServicesWrapper" style="margin:10px;height:400px;overflow:auto">
+                    <div id="ServicesTable" class="table servicestable">
+
+                    </div>
+
+                    <div id="spinner" style="display:none;text-align:center" class="loading-2">
+                        <div class="spinner">
+                            <div class="circle circle-1">
+                                <div class="circle-inner"></div>
+                            </div>
+                            <div class="circle circle-2">
+                                <div class="circle-inner"></div>
+                            </div>
+                        </div>
+                    </div>
 
                 </div>
 
-                <div id="spinner" style="display:none;text-align:center" class="loading-2">
-                    <div class="spinner">
-                        <div class="circle circle-1">
-                            <div class="circle-inner"></div>
-                        </div>
-                        <div class="circle circle-2">
-                            <div class="circle-inner"></div>
-                        </div>
+                <div class="modeselectbuttonwrapper">
+                    <button id="modeselectbutton" class="roundbutton roundbuttonborder">
+                        <img src="../../Images/ServiceIcons/details_fab.svg" alt="Details" width="30" height="30">
+                    </button>
+                </div>
+
+                <div class="mapdialog" style="display: none">
+                    <div id="dvMap" style="height: 380px; width: 580px;">
                     </div>
                 </div>
 
-            </div>
+                <div id="snackbar"></div>
 
-            <div class="modeselectbuttonwrapper">
-                <button id="modeselectbutton" class="roundbutton">
-                    <img src="../../Images/ServiceIcons/details_fab.svg" alt="Details" width="30" height="30">
-                </button>
-            </div>
+            </form>
 
-            <div class="mapdialog" style="display: none">
-                <div id="dvMap" style="height: 380px; width: 580px;">
-                </div>
-            </div>
-
-        </form>
-
-        <div id="snackbar"></div>
-
+        </div>
     </div>
+
     <script src="~/ViewsAssets/Scripts/common.js"></script>
     <script src="~/ViewsAssets/Scripts/jquery.min.js"></script>
     <script src="~/ViewsAssets/Scripts/js.cookie.min.js"></script>
@@ -77,7 +87,7 @@
     <script src="~/ViewsAssets/Scripts/transferreuqestsmonitor.js"></script>
     <script src="~/ViewsAssets/Scripts/snackbar.js"></script>
     <script src="~/ViewsAssets/Scripts/common.js"></script>
-        
+
     <script src=@Html.Raw($"https://maps.googleapis.com/maps/api/js?key={ViewBag.GoogleMapsAPIKey}")></script>
 
 </body>

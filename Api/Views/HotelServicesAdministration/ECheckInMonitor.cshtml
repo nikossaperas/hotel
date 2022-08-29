@@ -1,0 +1,94 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hotel Services Login</title>
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/jquery-ui.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/font-awesome.min.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/echeckinmonitor.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/snackbar.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/spinner.css">
+
+    <style>
+        .fontawasomeicon {
+            float: right;
+            margin-right: 6px;
+            margin-top: -60px;
+            position: relative;
+            z-index: 2;
+            color: #1fb5bf;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="bodytablewrapper">
+
+        <button id="backbutton" class="roundbutton backbuttonposition">
+            <img src="../../Images/ServiceIcons/ic_back.svg" alt="Details" width="30" height="30">
+        </button>
+
+        <div class="bodytable">
+
+            <form autocomplete="off" id="ECheckInMonitorForm">
+
+                <h2 id="monitorTitle" class="monitorTitle">EcheckIn Monitor</h2>
+
+                <br />
+
+                <div> <span style="text-align: center; display: block;"> Room Number </span> </div>
+                <input id="RoomNumber" type="text" autocomplete="off" style="width: 30%;" />
+
+                <div class="item" style="width: 100%; text-align: center;">
+                    <label id="ReservatinoCodeLabel" style="font-weight: bold;color:#990000"></label>
+                </div>
+
+                <br />
+
+                <div style="width: 100%; text-align: center; position:relative">
+                    <button id="CheckBtn" type="submit" class="btn" style="width:120px;"><i id="CheckBtnLoading" style="display:none;margin-right:2px;" class="fa fa-refresh fa-spin"></i>Check</button>
+                </div>
+
+                <div id="ReservationsWrapper" style="margin-top:10px;overflow:auto;max-height:365px">
+
+                    <div id="spinner" style="display:none;text-align:center" class="loading-2">
+                        <div class="spinner">
+                            <div class="circle circle-1">
+                                <div class="circle-inner"></div>
+                            </div>
+                            <div class="circle circle-2">
+                                <div class="circle-inner"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="ReservationRadioButtonGroup">
+
+                    </div>
+
+                </div>
+
+                <div id="snackbar"></div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <iframe id="download_file_iframe" style="display:none;"></iframe>
+
+    <script src="~/ViewsAssets/Scripts/common.js"></script>
+    <script src="~/ViewsAssets/Scripts/jquery.min.js"></script>
+    <script src="~/ViewsAssets/Scripts/js.cookie.min.js"></script>
+    <script src="~/ViewsAssets/Scripts/jquery-ui.js"></script>
+    <script src="~/ViewsAssets/Scripts/json2html.js"></script>
+    <script src="~/ViewsAssets/Scripts/echeckinmonitor.js"></script>
+    <script src="~/ViewsAssets/Scripts/snackbar.js"></script>
+</body>
+</html>
+

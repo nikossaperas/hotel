@@ -1,4 +1,13 @@
-﻿* {
+﻿body {
+	font-family: 'open sans', helvetica, arial, sans;
+	background: url('/Images/General/PlatformSelector_Medium.jpg') no-repeat center center fixed;
+	-webkit-background-size: cover;
+	-moz-background-size: cover;
+	-o-background-size: cover;
+	background-size: cover;
+}
+
+* {
 	box-sizing: border-box;
 }
 
@@ -28,6 +37,8 @@
 	background-color: #f1f1f1;
 	padding: 50px;
 	margin: 50px;
+	border-radius: 25px;
+	border: 2px solid #ffffff;
 }
 
 .cardcontent {
@@ -53,7 +64,7 @@
 	margin-top: -10px;
 }
 
-	/* Height = width */
+/* Height = width */
 .badge::after {
 		content: "";
 		display: block;
@@ -62,4 +73,39 @@
 
 .cardcontentpointer {
 	cursor: pointer;
+}
+
+.title-text {
+	width: 50%; /* Set a width if needed */
+	margin-left: auto;
+	margin-right: auto;
+	margin-top: 30px;
+	margin-bottom: 30px;
+	padding: 10px;
+	text-align: center;
+	background-color: #1B3147; /* White background */
+	color: #ffffff;
+	border-radius: 25px;
+	border: 2px solid #ffffff;
+}
+
+.subtitle-text {
+	color: #1B3147;
+	margin-top: 10px;
+	margin-bottom: 15px;
+}
+
+.roundbutton {
+	width: 45px;
+	height: 45px;
+	border: none;
+	color: white;
+	text-align: center;
+	text-decoration: none;
+	display: inline-block;
+	font-size: 16px;
+	margin: 2px 2px;
+	cursor: pointer;
+	border-radius: 50%;
+	background-color: #DCDCDC;
 }
