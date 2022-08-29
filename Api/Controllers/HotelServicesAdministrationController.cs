@@ -21,7 +21,16 @@ namespace Api.Controllers
             this.HotelServices = hotelServices;
             this.FirebaseAuthService = firebaseAuthService;
         }
-         
+
+        [HttpGet]
+        [Route("Complaints")]
+        [Authorize(Enums.Role.PartnersAdministrator)]
+        [RequireHttps]
+        public IActionResult Complaints()
+        {
+            return View();
+        }
+
         [HttpGet]
         [Route("ECheckInMonitor")]
         [Authorize(Enums.Role.PartnersAdministrator)]
