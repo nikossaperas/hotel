@@ -14,6 +14,11 @@ $(document).ready(function () {
 		GetQRCode();
 	});
 
+
+	$("#backbutton").click(function () {
+		window.location = "/Reception/Menu";
+	});
+
 	var datepickerOptions = {
 		dateFormat: "dd/mm/yy",
 		firstDay: 1
