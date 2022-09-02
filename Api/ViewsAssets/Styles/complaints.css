@@ -148,7 +148,7 @@ body {
     display: inline !important;
 }
 
-/* Requested Services */
+/* Complaints */
 .table {
     display: table;
     width: 100%;
@@ -161,13 +161,13 @@ body {
 
 .tablecellone {
     display: table-cell;
-    width: 30%;
+    width: 70%;
     text-align: center;
 }
 
 .tablecelltwo {
     display: table-cell;
-    width: 70%;
+    width: 10%;
     text-align: center;
 }
 
