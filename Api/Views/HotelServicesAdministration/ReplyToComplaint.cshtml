@@ -9,7 +9,7 @@
     <title>Hotel Services Monitor</title>
     <link rel="stylesheet" href="~/ViewsAssets/Styles/jquery-ui.css">
     <link rel="stylesheet" href="~/ViewsAssets/Styles/font-awesome.min.css">
-    <link rel="stylesheet" href="~/ViewsAssets/Styles/replytoconstraint.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/replytocomplaint.css">
     <link rel="stylesheet" href="~/ViewsAssets/Styles/snackbar.css">
     <link rel="stylesheet" href="~/ViewsAssets/Styles/spinner.css">
 
@@ -42,16 +42,16 @@
 
                 <br />
 
-                <div style="overflow-y: auto; height:365px;text-align:center">
+                <div style="overflow-y: auto; height:265px;text-align:center">
                     @Html.Raw(Model.Message);
                 </div>
 
-                <div style="overflow-y: scroll; height:365px;">
-                    @Html.TextAreaFor(model => model.Reply, new[] { "Id", "replayToComplaintFormReply" })
+                <div style="overflow-y: auto; height:265px;">
+                    @Html.TextAreaFor(model => model.Reply, new { @id = "replayToComplaintFormReply", @style = "height:265px;width:100%" })
                 </div>
 
 
-                <div id="ServicesWrapper" style="margin-top:10px;height:400px;overflow:auto">
+                <div id="ServicesWrapper" style="margin-top:10px;overflow:auto">
 
                     <div id="ServicesTable" class="table servicestable">
                         <div id="tablerowwrapper" class="tablerowwrapper">
@@ -116,7 +116,7 @@
     <script src="~/ViewsAssets/Scripts/js.cookie.min.js"></script>
     <script src="~/ViewsAssets/Scripts/jquery-ui.js"></script> 
     <script src="~/ViewsAssets/Scripts/json2html.js"></script>
-    <script src="~/ViewsAssets/Scripts/replytoconstraint.js"></script>
+    <script src="~/ViewsAssets/Scripts/replytocomplaint.js"></script>
     <script src="~/ViewsAssets/Scripts/snackbar.js"></script>
     <script src="~/ViewsAssets/Scripts/common.js"></script>
 

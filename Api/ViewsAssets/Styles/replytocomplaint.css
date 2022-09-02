@@ -120,12 +120,100 @@ body {
     font-weight: 200;
 }
 
-.reservationradiobutton {
-    width: 10% !important;
-    text-align: left;
-    display: inline !important;
+/* Requested Services */
+.table {
+    display: table;
+    width: 100%;
 }
 
+.tablerow {
+    display: table-row;
+    width: 100%;
+}
+
+.tablecellone {
+    display: table-cell;
+    width: 30%;
+    text-align: center;
+}
+
+.tablecelltwo {
+    display: table-cell;
+    width: 70%;
+    text-align: center;
+}
+
+.displayitem {
+    text-align: center;
+    white-space: pre-line;
+}
+
+.displayitembold {
+    font-weight: bold;
+}
+
+.tablerowwrapper {
+    margin-bottom: 20px;
+    border: 0px solid #1B3147;
+    border-radius: 25px;
+    padding: 10px;
+}
+
+.tablecellwrapper {
+    display: inline-block;
+}
+
+.buttons {
+    margin: 10px;
+}
+
+.displayitembutton {
+    background-color: #1B3147;
+    border: none;
+    color: white;
+    padding: 10px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 2px 2px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.buttonwrapper {
+    position: relative;
+    top: 0;
+    left: 0;
+}
+
+.buttonoverlay {
+    position: absolute;
+    display: inline-block;
+    z-index: 9;
+    margin: auto;
+    left: 0;
+    right: 0;
+    text-align: center;
+    padding-top: 5px;
+}
+
+.buttonspinnercontainer {
+    display: inline-block;
+    position: relative;
+}
+
+.circle-2-inner-white {
+    border: 0.25em solid white !important;
+    border-right: 0.25em solid transparent !important;
+    border-bottom: 0.25em solid transparent !important;
+}
+
+.circle-1-inner-white {
+    border: 0.25em solid white !important;
+    border-right: 0.25em solid transparent !important;
+    border-bottom: 0.25em solid transparent !important;
+}
 
 .roundbutton {
     width: 45px;
@@ -156,3 +244,56 @@ body {
 .roundbutton-selected {
     background-color: #A0A0A0 !important;
 }
+
+.roundbutton {
+    width: 45px;
+    height: 45px;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 2px 2px;
+    cursor: pointer;
+    border-radius: 50%;
+    background-color: #D3D3D3;
+    border: 0px solid !important;
+    margin: 10px;
+}
+
+.backbuttonposition {
+    position: relative;
+    display: block;
+}
+
+.roundbuttonborder {
+    border: 1px solid !important;
+    border-color: #1B3147 !important;
+}
+
+.roundbutton-selected {
+    background-color: #A0A0A0 !important;
+}
+
+/*ScrollBars*/
+
+/* Works on Firefox */
+* {
+    scrollbar-width: auto;
+    scrollbar-color: #2a2a2a #D3D3D3;
+}
+
+    /* Works on Chrome, Edge, and Safari */
+    *::-webkit-scrollbar {
+        width: 12px;
+    }
+
+    *::-webkit-scrollbar-track {
+        background: #D3D3D3;
+    }
+
+    *::-webkit-scrollbar-thumb {
+        background-color: #2a2a2a;
+        border-radius: 20px;
+        border: 3px solid #D3D3D3;
+    }
