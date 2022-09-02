@@ -88,4 +88,6 @@ function RenderComplaints() {
 
 function BindItemsClickEvent() {
 
+
+
 }

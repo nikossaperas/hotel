@@ -15,11 +15,13 @@ namespace Api.Controllers
     {
         private IFirebaseAuthService FirebaseAuthService { get; set; }
         private IHotelServices HotelServices { get; set; }
+        private IComplaintsService ComplaintsService { get; set; }
 
-        public HotelServicesAdministrationController(IHotelServices hotelServices, IFirebaseAuthService firebaseAuthService)
+        public HotelServicesAdministrationController(IHotelServices hotelServices, IFirebaseAuthService firebaseAuthService, IComplaintsService complaintsService)
         {
             this.HotelServices = hotelServices;
             this.FirebaseAuthService = firebaseAuthService;
+            this.ComplaintsService = complaintsService;
         }
 
         [HttpGet]
@@ -184,6 +186,23 @@ namespace Api.Controllers
             catch (UnauthorizedAccessException)
             {
                 return StatusCode(StatusCodes.Status401Unauthorized);
+            }
+            catch (Exception)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError);
+            }
+        }
+
+        [Route("ReplyToComplaint/{id}")]
+        [HttpGet]
+        [Authorize(new[] { Enums.Role.PartnersAdministrator })]
+        [RequireHttps]
+        public async Task<IActionResult> ReplyToComplaint(int id)
+        {
+            try
+            {
+                Complaint complaint = await this.ComplaintsService.GetComplaint(id);
+                return View(complaint);
             }
             catch (Exception)
             {
