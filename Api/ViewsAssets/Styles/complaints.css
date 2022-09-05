@@ -190,9 +190,11 @@ body {
     display: inline-block;
 }
 
+.replytocomplaint{
+    cursor:pointer;
+}
 
 /*ScrollBars*/
-
 /* Works on Firefox */
 * {
     scrollbar-width: auto;

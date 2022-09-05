@@ -50,6 +50,7 @@
                     @Html.TextAreaFor(model => model.Reply, new { @id = "replayToComplaintFormReply", @style = "height:265px;width:100%" })
                 </div>
 
+                @Html.HiddenFor(model=>model.Replied, new {@id="replayToComplaintReplied"})
 
                 <div id="ServicesWrapper" style="margin-top:10px;overflow:auto">
 
