@@ -24,7 +24,7 @@ namespace Api.Controllers
 
 		[HttpGet]
 		[Route("LogIn")]
-		[RequireHttps] 
+		//[RequireHttps] 
 		public IActionResult LogIn()
 		{
 			return View();
@@ -32,7 +32,7 @@ namespace Api.Controllers
 
 		[HttpPost]
 		[Route("RequestLogIn")]
-		[RequireHttps]
+		//[RequireHttps]
 		public async Task<IActionResult> LogIn([FromBody] ReceptionLogInRequest logInRequest)
 		{
 			try
@@ -65,7 +65,7 @@ namespace Api.Controllers
 
 		[HttpGet]
 		[Route("Menu")]		
-		[RequireHttps]
+		//[RequireHttps]
 		[Authorize(Enums.Role.PartnersAdministrator)]		
 		public IActionResult Menu()
         {
