@@ -1,8 +1,8 @@
 ﻿$(document).ready(function () {
 
-    $("#TransferRequestsMonitorForm").on("submit", function (event) { event.preventDefault() });
+    $("#WineRequestsMonitorForm").on("submit", function (event) { event.preventDefault() });
 
-    window.TransferRequestsMonitorHelpers = new Helpers("TransferRequests");
+    window.WineRequestsMonitorHelpers = new Helpers("TransferRequests");
 
     $("#backbutton").click(function () {
         window.location = "/HotelServicesAdministration/ServicesMonitor";
@@ -10,12 +10,12 @@
 
     $("#modeselectbutton").on('click', function (event) {
 
-        if (window.TransferRequestsMonitorHelpers.GetIsInDetailsMode()) {
-            window.TransferRequestsMonitorHelpers.SetIsInDetailsMode(false);
+        if (window.WineRequestsMonitorHelpers.GetIsInDetailsMode()) {
+            window.WineRequestsMonitorHelpers.SetIsInDetailsMode(false);
             $("#modeselectbutton").removeClass('roundbutton-selected');
         }
         else {
-            window.TransferRequestsMonitorHelpers.SetIsInDetailsMode(true);
+            window.WineRequestsMonitorHelpers.SetIsInDetailsMode(true);
             $("#modeselectbutton").addClass('roundbutton-selected');
         }
 
@@ -84,7 +84,7 @@ Helpers = function (requestType) {
 
 ServiceRequest = function (value, key) {
 
-    this.RequestType = window.TransferRequestsMonitorHelpers.GetRequestType();
+    this.RequestType = window.WineRequestsMonitorHelpers.GetRequestType();
 
     this.Key = key;
     this.Id = value.Id;
@@ -189,7 +189,7 @@ function ClearFirebaseListeners() {
 
     try {
 
-        var listenersDictionary = window.TransferRequestsMonitorHelpers.GetListenersDictionary();
+        var listenersDictionary = window.WineRequestsMonitorHelpers.GetListenersDictionary();
 
         for (var requestType in listenersDictionary) {
 
@@ -221,7 +221,7 @@ function ClearFirebaseListeners() {
 }
 
 function SetListenersDictionary() {
-    window.TransferRequestsMonitorHelpers.SetListenersDictionary();
+    window.WineRequestsMonitorHelpers.SetListenersDictionary();
 }
 
 function StartFirebaeAuthorizationTimer() {
@@ -246,7 +246,7 @@ function Init() {
     ClearFirebaseListeners();
     SetListenersDictionary();
 
-    if (!window.TransferRequestsMonitorHelpers.GetIsFirebaseAuthorized())
+    if (!window.WineRequestsMonitorHelpers.GetIsFirebaseAuthorized())
         GetCustomTokenAndAuthorizeFirebase();
 
     SetFirebaseListenerForAuthorizationStateChange();
@@ -263,9 +263,9 @@ function EmptyRequestedServices() {
 }
 
 function GetServicesCount() {
-    var requestType = window.TransferRequestsMonitorHelpers.GetRequestType();
+    var requestType = window.WineRequestsMonitorHelpers.GetRequestType();
 
-    var isInDetailsMode = window.TransferRequestsMonitorHelpers.GetInDetailsMode();
+    var isInDetailsMode = window.WineRequestsMonitorHelpers.GetInDetailsMode();
     if (isInDetailsMode) {
         GetAllTransferRequests(requestType);
     }
@@ -275,7 +275,7 @@ function GetServicesCount() {
 }
 
 function InitServicesListeners() {
-    var requestType = window.TransferRequestsMonitorHelpers.GetRequestType();
+    var requestType = window.WineRequestsMonitorHelpers.GetRequestType();
     InitServiceRequestsListener(requestType);
 }
 
@@ -358,7 +358,7 @@ function InitServiceRequestsListener(requestType) {
 
         listenersArray.push(chlidRemovedListener);
 
-        var listenersDictionary = window.TransferRequestsMonitorHelpers.GetListenersDictionary();
+        var listenersDictionary = window.WineRequestsMonitorHelpers.GetListenersDictionary();
 
         listenersDictionary[requestType] = listenersArray;
     }
@@ -373,7 +373,7 @@ function HandleTransferRequestRemoved(serviceRequest) {
 
 function HandleTransferRequestChanged(serviceRequest) {
 
-    var isInDetailsMode = window.TransferRequestsMonitorHelpers.GetInDetailsMode();
+    var isInDetailsMode = window.WineRequestsMonitorHelpers.GetInDetailsMode();
     if (isInDetailsMode) {
         var updateTemplate = { 'html': '<div id="tablerowwrapper-${Id}" class="tablerowwrapper"><div class="tablerow"><div class="tablecellone"><div class="tablecellwrapper"><div class="displayitem"> <img class="showdata" src="../../Images/ServiceIcons/${ImageFileName}" from="${FromLatLng}" to="${ToLatLng}" alt="" width="50" height="50"></div><div class="displayitem displayitembold">${TotalDisplayText}</div><div class="displayitem displayitembold">${PaymentMethodDisplayText}</div><div class="displayitem">${StatusDisplayText}</div></div></div><div class="tablecelltwo"><div class="tablecellwrapper"><div class="displayitem displayitembold">${RequestTypeDisplayText}</div><div class="displayitem">${RoomNumberDisplayText}</div><div class="displayitem">${RequestTimeDisplayText}</div><div class="displayitem">${RequestDataOne}</div><div class="displayitem">${RequestDataTwo}</div></div></div></div></div>' };
         $('#tablerowwrapper-' + serviceRequest.Id).json2html(JSON.stringify(serviceRequest), updateTemplate, { method: "replace" });
@@ -399,7 +399,7 @@ function HandleTransferRequestChanged(serviceRequest) {
 }
 
 function HandleTransferRequestAdded(serviceRequest) {
-    var isInDetailsMode = window.TransferRequestsMonitorHelpers.GetInDetailsMode();
+    var isInDetailsMode = window.WineRequestsMonitorHelpers.GetInDetailsMode();
     if (isInDetailsMode) {
         let addTemplate = { 'html': '<div id="tablerowwrapper-${Id}" class="tablerowwrapper"><div class="tablerow"><div class="tablecellone"><div class="tablecellwrapper"><div class="displayitem"> <img class="showdata" src="../../Images/ServiceIcons/${ImageFileName}" from="${FromLatLng}" to="${ToLatLng}" alt="" width="50" height="50"></div><div class="displayitem displayitembold">${TotalDisplayText}</div><div class="displayitem displayitembold">${PaymentMethodDisplayText}</div><div class="displayitem">${StatusDisplayText}</div></div></div><div class="tablecelltwo"><div class="tablecellwrapper"><div class="displayitem displayitembold">${RequestTypeDisplayText}</div><div class="displayitem">${RoomNumberDisplayText}</div><div class="displayitem">${RequestTimeDisplayText}</div><div class="displayitem">${RequestDataOne}</div><div class="displayitem">${RequestDataTwo}</div></div></div></div></div>' };
         $('#ServicesTable').json2html(JSON.stringify(serviceRequest), addTemplate, { method: "prepend" });
@@ -556,10 +556,10 @@ function SetFirebaseListenerForAuthorizationStateChange() {
         firebase.auth().onAuthStateChanged(function (user) {
             if (user) {
                 //User is signed in.
-                window.TransferRequestsMonitorHelpers.SetIsFirebaseAuthorized(true);
+                window.WineRequestsMonitorHelpers.SetIsFirebaseAuthorized(true);
             } else {
                 //No user is signed in.
-                window.TransferRequestsMonitorHelpers.SetIsFirebaseAuthorized(false);
+                window.WineRequestsMonitorHelpers.SetIsFirebaseAuthorized(false);
             }
         });
     }
@@ -574,7 +574,7 @@ function FirebaseAuthorizeWithCustomToken(customToken) {
         firebase.auth().signInWithCustomToken(customToken)
             .then((userCredential) => {
                 // Signed in   
-                window.TransferRequestsMonitorHelpers.SetIsFirebaseAuthorized(true);
+                window.WineRequestsMonitorHelpers.SetIsFirebaseAuthorized(true);
             })
             .catch((error) => {
                 console.log(error.message);
