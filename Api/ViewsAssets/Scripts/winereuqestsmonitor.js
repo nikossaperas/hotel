@@ -172,10 +172,7 @@ ServiceRequest = function (value, key) {
         var minutes = String(date.getMinutes()).padStart(2, '0');
 
         return 'Requested On:' + (d <= 9 ? '0' + d : d) + '-' + (m <= 9 ? '0' + m : m) + '-' + '' + y + ' ' + hours + ':' + minutes;
-    }
-
-    this.FromLatLng = value.PickUpLat + "-" + value.PickUpLng;
-    this.ToLatLng = value.DestinationLat + "-" + value.DestinationLng;
+    }   
 }
 
 function Stop() {
@@ -265,10 +262,10 @@ function GetServicesCount() {
 
     var isInDetailsMode = window.WineRequestsMonitorHelpers.GetInDetailsMode();
     if (isInDetailsMode) {
-        GetAllTransferRequests(requestType);
+        GetAllWineRequests(requestType);
     }
     else {
-        GetPendingTransferRequests(requestType);
+        GetPendingWineRequests(requestType);
     }
 }
 
@@ -277,7 +274,7 @@ function InitServicesListeners() {
     InitServiceRequestsListener(requestType);
 }
 
-function GetAllTransferRequests(requestType) {
+function GetAllWineRequests(requestType) {
     try {
         var collectionRef = firebase.database().ref().child(requestType).orderByChild("RequestTime");
         collectionRef.once('value', (snapshot) => {
@@ -294,7 +291,7 @@ function GetAllTransferRequests(requestType) {
     }
 }
 
-function GetPendingTransferRequests(requestType) {
+function GetPendingWineRequests(requestType) {
     try {
         var collectionRef = firebase.database().ref().child(requestType).orderByChild("Status");
         collectionRef.once('value', (snapshot) => {
@@ -306,7 +303,7 @@ function GetPendingTransferRequests(requestType) {
             }
             else {
 
-                var totalPendingTransferRequests = 0;
+                var totalPendingWineRequests = 0;
 
                 snapshot.forEach(function (childSnapshot) {
 
@@ -315,11 +312,11 @@ function GetPendingTransferRequests(requestType) {
                     //Received || Accepted (Unfulfilled Payment)
                     if (childStatus == 0 ||
                         childStatus == 1) {
-                        totalPendingTransferRequests++;
+                        totalPendingWineRequests++;
                     }
                 });
 
-                if (totalPendingTransferRequests == 0) {
+                if (totalPendingWineRequests == 0) {
                     window.ShowSnackBar('No Pending Service Requests');
                 }
             }
@@ -339,19 +336,19 @@ function InitServiceRequestsListener(requestType) {
         var listenersArray = new Array();
 
         var childAddedListener = collectionRef.on("child_added", snapshot => {
-            HandleTransferRequestAdded(new ServiceRequest(snapshot.val(), snapshot.key));
+            HandleWineRequestAdded(new ServiceRequest(snapshot.val(), snapshot.key));
         });
 
         listenersArray.push(childAddedListener);
 
         var childChangedListener = collectionRef.on("child_changed", snapshot => {
-            HandleTransferRequestChanged(new ServiceRequest(snapshot.val(), snapshot.key));
+            HandleWineRequestChanged(new ServiceRequest(snapshot.val(), snapshot.key));
         });
 
         listenersArray.push(childChangedListener);
 
         var chlidRemovedListener = collectionRef.on("child_removed", snapshot => {
-            HandleTransferRequestRemoved(new ServiceRequest(snapshot.val(), snapshot.key));
+            HandleWineRequestRemoved(new ServiceRequest(snapshot.val(), snapshot.key));
         });
 
         listenersArray.push(chlidRemovedListener);
@@ -365,11 +362,11 @@ function InitServiceRequestsListener(requestType) {
     }
 }
 
-function HandleTransferRequestRemoved(serviceRequest) {
+function HandleWineRequestRemoved(serviceRequest) {
     $('#tablerowwrapper-' + serviceRequest.Id).remove();
 }
 
-function HandleTransferRequestChanged(serviceRequest) {
+function HandleWineRequestChanged(serviceRequest) {
 
     var isInDetailsMode = window.WineRequestsMonitorHelpers.GetInDetailsMode();
     if (isInDetailsMode) {
@@ -396,7 +393,7 @@ function HandleTransferRequestChanged(serviceRequest) {
     }
 }
 
-function HandleTransferRequestAdded(serviceRequest) {
+function HandleWineRequestAdded(serviceRequest) {
     var isInDetailsMode = window.WineRequestsMonitorHelpers.GetInDetailsMode();
     if (isInDetailsMode) {
         let addTemplate = { 'html': '<div id="tablerowwrapper-${Id}" class="tablerowwrapper"><div class="tablerow"><div class="tablecellone"><div class="tablecellwrapper"><div class="displayitem"> <img class="showdata" src="../../Images/ServiceIcons/${ImageFileName}" from="${FromLatLng}" to="${ToLatLng}" alt="" width="50" height="50"></div><div class="displayitem displayitembold">${TotalDisplayText}</div><div class="displayitem displayitembold">${PaymentMethodDisplayText}</div><div class="displayitem">${StatusDisplayText}</div></div></div><div class="tablecelltwo"><div class="tablecellwrapper"><div class="displayitem displayitembold">${RequestTypeDisplayText}</div><div class="displayitem">${RoomNumberDisplayText}</div><div class="displayitem">${RequestTimeDisplayText}</div><div class="displayitem">${RequestDataOne}</div><div class="displayitem">${RequestDataTwo}</div></div></div></div></div>' };
@@ -431,7 +428,7 @@ function BindButtonClickEvents() {
 
         var spinnerId = "spinneraccept-" + serviceRequestId;
         var serviceRequestKey = $("#" + event.target.id).attr("key");
-        UpdateTransferRequestStatus(spinnerId, serviceRequestId, serviceRequestKey, 1);
+        UpdateWineRequestStatus(spinnerId, serviceRequestId, serviceRequestKey, 1);
     });
 
     $(".btndecline").off('click').on('click', function (event) {
@@ -444,7 +441,7 @@ function BindButtonClickEvents() {
 
         var spinnerId = "spinnerdecline-" + serviceRequestId;
         var serviceRequestKey = $("#" + event.target.id).attr("key");
-        UpdateTransferRequestStatus(spinnerId, serviceRequestId, serviceRequestKey, 2);
+        UpdateWineRequestStatus(spinnerId, serviceRequestId, serviceRequestKey, 2);
 
     });
 }
@@ -453,10 +450,8 @@ function BindDataClickEvents() {
 
     $(".showdata").off('click').on('click', function (event) {
 
-        var fromlatlng = event.target.attributes["from"].value;
-        var tolatlng = event.target.attributes["to"].value;
-        ShowMap(fromlatlng, tolatlng);
-
+        //var fromlatlng = event.target.attributes["from"].value;
+        //var tolatlng = event.target.attributes["to"].value;
     });
 
 }
@@ -484,10 +479,10 @@ function IsOperationInProgressForServiceRequest(serviceRequestId) {
     return ((acceptOperationInprogress == true) || (declineOperationInprogress == true));
 }
 
-function UpdateTransferRequestStatus(spinnerId, serviceRequestId, serviceRequestKey, newStatus) {
+function UpdateWineRequestStatus(spinnerId, serviceRequestId, serviceRequestKey, newStatus) {
     try {
 
-        var updateBasicRequestStatusUrl = "/HotelServicesAdministration/UpdateStatus/TransferRequest/" + serviceRequestKey + "/" + newStatus + "/" + "NaN";
+        var updateBasicRequestStatusUrl = "/HotelServicesAdministration/UpdateStatus/WineRequest/" + serviceRequestKey + "/" + newStatus + "/" + "NaN";
 
         $.ajax({
             url: updateBasicRequestStatusUrl,
@@ -580,58 +575,5 @@ function FirebaseAuthorizeWithCustomToken(customToken) {
     }
     catch (exception) {
         console.error(exception);
-    }
-}
-
-function ShowMap(fromlatlng, tolatlng) {
-
-    try {
-
-        $(".mapdialog").dialog({
-            modal: true,
-            dialogClass: "mapdialogclass",
-            closeOnEscape: true,
-            title: "Pick Up - Destination Locations",
-            width: 600,
-            hright: 450,
-            buttons: {
-                Close: function () {
-                    $(this).dialog('close');
-                }
-            },
-            open: function (event, ui) {
-                var mapOptions = {
-                    center: new google.maps.LatLng(window.MykonosCenterLatitude, window.MykonosCenterLongitude),
-                    zoom: 12,
-                    mapTypeId: google.maps.MapTypeId.ROADMAP
-                }
-                var map = new google.maps.Map($("#dvMap")[0], mapOptions);
-
-                var fromLat = fromlatlng.split("-")[0];
-                var fromLng = fromlatlng.split("-")[1];
-
-                var fromlocation = new google.maps.LatLng(fromLat, fromLng);
-                new google.maps.Marker({
-                    position: fromlocation,
-                    label: "A",
-                    title: "PICK UP",
-                    map: map
-                });
-
-                var toLat = tolatlng.split("-")[0];
-                var toLng = tolatlng.split("-")[1];
-                var tolocation = new google.maps.LatLng(toLat, toLng);
-                new google.maps.Marker({
-                    position: tolocation,
-                    label: "B",
-                    title: "DESTINATION",
-                    map: map
-                });
-            }
-        });
-
-    }
-    catch (error) {
-
     }
 }
