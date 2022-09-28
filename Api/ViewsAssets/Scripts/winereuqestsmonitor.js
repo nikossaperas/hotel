@@ -2,7 +2,7 @@
 
     $("#WineRequestsMonitorForm").on("submit", function (event) { event.preventDefault() });
 
-    window.WineRequestsMonitorHelpers = new Helpers("TransferRequests");
+    window.WineRequestsMonitorHelpers = new Helpers("WineRequests");
 
     $("#backbutton").click(function () {
         window.location = "/HotelServicesAdministration/ServicesMonitor";
@@ -97,17 +97,17 @@ ServiceRequest = function (value, key) {
 
     this.RequestDataOne = GetRequestDataOne(this.RequestType, value);
     function GetRequestDataOne(requestType, value) {
-        return "From:" + value.PickUpAddress + "\n" + "To:" + value.DestinationAddress;
+        return "Request Data One";
     }
 
     this.RequestDataTwo = GetRequestDataTwo(this.RequestType, value);
     function GetRequestDataTwo(requestType, value) {
-        return " ";
+        return "Request Data Two";
     }
 
     this.ImageFileName = GetImageFileName(this.RequestType);
     function GetImageFileName(requestType) {
-        return "ic_menu_transfer_request.svg";
+        return "ic_menu_wine_request.svg";
     }
 
     this.PaymentMethod = value.PaymentMethod;
@@ -124,7 +124,7 @@ ServiceRequest = function (value, key) {
 
     this.RequestTypeDisplayText = GetRequestTypeDisplayText(this.RequestType);
     function GetRequestTypeDisplayText(requestType) {
-        return "Transfer Request";
+        return "Wine Request";
     }
 
     this.Status = value.Status;
@@ -143,15 +143,13 @@ ServiceRequest = function (value, key) {
         else if (status == 5)
             return "Pending";
         else if (status == 6)
-            return "InProgress";
-        else if (status == 7)
             return "Uncompleted (Canceled)";
-        else if (status == 8)
+        else if (status == 7)
             return "Canceled";
-        else if (status == 9)
+        else if (status == 8)
             return "Auto Canceled";
-        else if (status == 10)
-            return "Completed";
+        else if (status == 9)
+            return "Completed";        
         else if (status == -1)
             return "System Error";
         else if (status == 99)
