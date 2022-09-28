@@ -188,6 +188,7 @@ body {
 
 .tablecellwrapper {
     display: inline-block;
+    vertical-align: top;
 }
 
 .replytocomplaint{

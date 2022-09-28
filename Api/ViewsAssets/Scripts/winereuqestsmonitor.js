@@ -97,17 +97,17 @@ ServiceRequest = function (value, key) {
 
     this.RequestDataOne = GetRequestDataOne(this.RequestType, value);
     function GetRequestDataOne(requestType, value) {
-        return "Request Data One";
+        return "";
     }
 
     this.RequestDataTwo = GetRequestDataTwo(this.RequestType, value);
     function GetRequestDataTwo(requestType, value) {
-        return "Request Data Two";
+        return "";
     }
 
     this.ImageFileName = GetImageFileName(this.RequestType);
     function GetImageFileName(requestType) {
-        return "ic_menu_wine_request.svg";
+        return "ic_menu_wine.svg";
     }
 
     this.PaymentMethod = value.PaymentMethod;
@@ -124,7 +124,7 @@ ServiceRequest = function (value, key) {
 
     this.RequestTypeDisplayText = GetRequestTypeDisplayText(this.RequestType);
     function GetRequestTypeDisplayText(requestType) {
-        return "Wine Request";
+        return "Bar Request";
     }
 
     this.Status = value.Status;
@@ -309,9 +309,8 @@ function GetPendingWineRequests(requestType) {
 
                     var childData = childSnapshot.val();
                     var childStatus = childData.Status;
-                    //Received || Accepted (Unfulfilled Payment)
-                    if (childStatus == 0 ||
-                        childStatus == 1) {
+                    //Received
+                    if (childStatus == 0) {
                         totalPendingWineRequests++;
                     }
                 });
@@ -403,12 +402,8 @@ function HandleWineRequestAdded(serviceRequest) {
     }
     else {
         //Received 0
-        if (serviceRequest.Status == 0) {
+        if (serviceRequest.Status == 0) {    
             let addTemplate = { 'html': '<div id="tablerowwrapper-${Id}" class="tablerowwrapper"> <div class="tablerow"> <div class="tablecellone"> <div class="tablecellwrapper"> <div class="displayitem"> <img class="showdata" src="../../Images/ServiceIcons/${ImageFileName}" alt="" width="50" height="50"> </div> <div class="displayitem displayitembold">${TotalDisplayText}</div> <div class="displayitem displayitembold">${PaymentMethodDisplayText}</div> <div class="displayitem">${StatusDisplayText}</div> </div> </div> <div class="tablecelltwo"> <div class="tablecellwrapper"> <div class="displayitem displayitembold">${RequestTypeDisplayText}</div> <div class="displayitem">${RoomNumberDisplayText}</div> <div class="displayitem">${RequestTimeDisplayText}</div> <div class="displayitem">${RequestDataOne}</div> <div class="displayitem">${RequestDataTwo}</div> <div class="buttons"> <div class="buttonspinnercontainer"> <div class="buttonwrapper"> <button id="btndecline-${Id}" key="${Key}" class="displayitembutton btndecline">Decline</button> <div class="buttonwrapper buttonoverlay"> <div id="spinnerdecline-${Id}" style="display: none; text-align: center" class="loading-2"> <div class="spinner"> <div class="circle circle-1"> <div class="circle-inner circle-1-inner-white"></div> </div> <div class="circle circle-2"> <div class="circle-inner circle-2-inner-white"></div> </div> </div> </div> </div> </div> </div> <div class="buttonspinnercontainer"> <div class="buttonwrapper"> <button id="btnaccept-${Id}" key="${Key}" class="displayitembutton btnaccept">Accept</button> <div class="buttonwrapper buttonoverlay"> <div id="spinneraccept-${Id}" style="display: none;text-align: center" class="loading-2"> <div class="spinner"> <div class="circle circle-1"> <div class="circle-inner circle-1-inner-white"></div> </div> <div class="circle circle-2"> <div class="circle-inner circle-2-inner-white"></div> </div> </div> </div> </div> </div> </div> </div> </div> </div> </div> </div>' };
-            $('#ServicesTable').json2html(JSON.stringify(serviceRequest), addTemplate, { method: "prepend" });
-        }//Accepted(Unfulfilled Payment) 1  
-        else if (serviceRequest.Status == 1) {
-            let addTemplate = { 'html': '<div id="tablerowwrapper-${Id}" class="tablerowwrapper"> <div class="tablerow"> <div class="tablecellone"> <div class="tablecellwrapper"> <div class="displayitem"> <img class="showdata" src="../../Images/ServiceIcons/${ImageFileName}" alt="" width="50" height="50"> </div> <div class="displayitem displayitembold">${TotalDisplayText}</div> <div class="displayitem displayitembold">${PaymentMethodDisplayText}</div> <div class="displayitem">${StatusDisplayText}</div> </div> </div> <div class="tablecelltwo"> <div class="tablecellwrapper"> <div class="displayitem displayitembold">${RequestTypeDisplayText}</div> <div class="displayitem">${RoomNumberDisplayText}</div> <div class="displayitem">${RequestTimeDisplayText}</div> <div class="displayitem">${RequestDataOne}</div> <div class="displayitem">${RequestDataTwo}</div> <div class="buttons"> <div class="buttonspinnercontainer"> <div class="buttonwrapper"> <button key="${Key}" class="displayitembutton displayitembuttongray btndecline">Pending Payment</button> </div> </div> </div> </div> </div> </div> </div>' };
             $('#ServicesTable').json2html(JSON.stringify(serviceRequest), addTemplate, { method: "prepend" });
         }
 
