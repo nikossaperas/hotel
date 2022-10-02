@@ -24,7 +24,7 @@ namespace Api.Controllers
 		[Route("/HotelServicesConfiguration/IsServiceRealTime/{serviceName}")]
 		[Route("IsServiceRealTime/{serviceName}")]
 		[HttpGet]
-		[RequireHttps]
+		//[RequireHttps]
 		[Authorize(Enums.Role.MobileClient)]
 		public async Task<IActionResult> IsServiceRealTime(string serviceName)
 		{
@@ -45,7 +45,7 @@ namespace Api.Controllers
 
 		[HttpGet,Route("/HotelServicesConfiguration/GetConfiguration")]	
 		[HttpGet,Route("GetConfiguration")]		 
-		[RequireHttps]
+		//[RequireHttps]
 		public async Task<IActionResult> GetConfiguration()
 		{
 			try

@@ -31,7 +31,7 @@ namespace Api.Controllers
 		/// <returns></returns>
 		[Route("VerifyReservation/{reservationCode}/{installationId}")]
 		[HttpGet]
-		[RequireHttps]
+		//[RequireHttps]
 		public async Task<IActionResult> VerifyReservationCode(string reservationCode, string installationId)
 		{
 			try
@@ -58,7 +58,7 @@ namespace Api.Controllers
 		[Route("GetQRCode")]
 		[HttpPost]
 		[Authorize(Enums.Role.PartnersAdministrator)]
-		[RequireHttps]
+		//[RequireHttps]
 		public async Task<IActionResult> GetQRCode([FromBody] CreateReservationRequest model)
 		{
 			try
@@ -75,7 +75,7 @@ namespace Api.Controllers
 
 		[HttpGet]
 		[Route("GetCurrentReservationsForRoomNumber/{roomNumber}")]
-		[RequireHttps]
+		//[RequireHttps]
 		[Authorize(Enums.Role.PartnersAdministrator)]
 		public async Task<IActionResult> GetCurrentReservationsForRoomNumber(string roomNumber)
 		{
@@ -92,7 +92,7 @@ namespace Api.Controllers
 
 		[HttpGet]
 		[Route("GetAllReservationsForRoomNumber/{roomNumber}")]
-		[RequireHttps]
+		//[RequireHttps]
 		[Authorize(Enums.Role.PartnersAdministrator)]
 		public async Task<IActionResult> GetAllReservationsForRoomNumber(string roomNumber)
 		{

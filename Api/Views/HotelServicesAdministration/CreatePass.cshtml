@@ -23,45 +23,61 @@
 </head>
 
 <body>
-    <div class="log-form">
-        <h2 style="text-align: center;color: white">Create Pass</h2>
-        <form autocomplete="off" id="GetQRCodeForm">
 
-            <div style="width:45%;float:left;display: inline-block;">
-                <input id="CheckInDate" autocomplete="off" type="text" title="Check In" placeholder="Check In" />
-                <span class="fa fa-calendar fontawasomeicon"></span>
-            </div>
+    <div class="bodytablewrapper">
 
-            <div style="width:45%;float:right;display: inline-block;">
-                <input id="CheckOutDate" autocomplete="off" type="text" title="Check Out" placeholder="Check Out" />
-                <span class="fa fa-calendar fontawasomeicon"></span>
-            </div>
+        <button id="backbutton" class="roundbutton backbuttonposition">
+            <img src="../../Images/ServiceIcons/ic_back.svg" alt="Details" width="30" height="30">
+        </button>
 
-            <input id="EMail" type="text" autocomplete="off" title="Email" placeholder="Email" />
+        <div class="bodytable">
 
-            <input id="RoomNumber" type="text" autocomplete="off" title="Room Number" placeholder="Room Number" />
+            <form autocomplete="off" id="GetQRCodeForm">
 
-            <div class="item" style="width: 100%; text-align: center;">
-                <label id="ReservatinoCodeLabel" style="font-weight: bold;color:#990000"></label>
-            </div>
 
-            <br />
+                <h2 id="monitorTitle" class="monitorTitle">Create Pass</h2>
 
-            <div style="width: 100%; text-align: center;">
-                <button id="GetQRCodeBtn" type="submit" class="btn">Create</button>
-            </div>
-
-            <div id="ReservatinoCodeWrapper" title="Reservation Code" style="text-align: center;display: none;">
-                <div style="width:350px"></div>
-                <img style="width: 150px;height:150px" id="ReservatinoCodeImage" src="/Images/QRCodes/QRCodeTemplate.svg" alt="QRCode">
                 <br />
-                <label id="QRCodeLabel" style="font-weight: bold; color: black"></label>
-                <br />
-                <button id="GetReservationCodeFormPrint" class="btn" type="submit">Print</button>
-            </div>
 
-        </form>
+                <div style="width:45%;float:left;display: inline-block;margin-left:2%">
+                    <input id="CheckInDate" autocomplete="off" type="text" title="Check In" placeholder="Check In" />
+                    <span class="fa fa-calendar fontawasomeicon"></span>
+                </div>
+
+                <div style="width: 45%; float: right; display: inline-block; margin-right:2%">
+                    <input id="CheckOutDate" autocomplete="off" type="text" title="Check Out" placeholder="Check Out" />
+                    <span class="fa fa-calendar fontawasomeicon"></span>
+                </div>
+
+                <input id="RoomNumber" type="text" autocomplete="off" title="Room Number" style="width: 45%; margin-right: 50%; margin-left: 2%" placeholder="Room Number" />
+
+                <input id="EMail" type="text" autocomplete="off" title="Email" style="width: 45%; margin-right: 50%; margin-left: 2%" placeholder="Email" />
+
+                <div class="item" style="width: 100%; text-align: center;">
+                    <label id="ReservatinoCodeLabel" style="font-weight: bold;color:#990000"></label>
+                </div>
+
+                <br />
+
+                <div style="width: 100%; text-align: center;margin-bottom:4%">
+                    <button id="GetQRCodeBtn" type="submit" class="btn">Create</button>
+                </div>
+
+                <div id="ReservatinoCodeWrapper" title="Reservation Code" style="text-align: center;display: none;">
+                    <div style="width:350px"></div>
+                    <img style="width: 150px;height:150px" id="ReservatinoCodeImage" src="/Images/QRCodes/QRCodeTemplate.svg" alt="QRCode">
+                    <br />
+                    <label id="QRCodeLabel" style="font-weight: bold; color: black"></label>
+                    <br />
+                    <button id="GetReservationCodeFormPrint" class="btn" type="submit">Print</button>
+                </div>
+
+            </form>
+
+        </div>
+
     </div>
+    
     <script src="~/ViewsAssets/Scripts/common.js"></script>
     <script src="~/ViewsAssets/Scripts/jquery.min.js"></script>
     <script src="~/ViewsAssets/Scripts/js.cookie.min.js"></script>

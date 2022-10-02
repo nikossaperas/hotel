@@ -24,7 +24,7 @@ namespace Api.Controllers
 
 		[Route("UpdateStatus/BasicService/{serviceType}/{requestKey}/{newStatus}/{partnerInstallationId}")]
 		[HttpGet]
-		[RequireHttps]
+		//[RequireHttps]
 		[Authorize(Enums.Role.MobileClient)]
 		public async Task<IActionResult> UpdateBasicServiceRequestStatus(string serviceType, string requestKey, int newStatus, string partnerInstallationId)
 		{
@@ -45,7 +45,7 @@ namespace Api.Controllers
 
 		[Route("UpdateStatus/MealRequest/{requestKey}/{newStatus}/{partnerInstallationId}")]
 		[HttpGet]
-		[RequireHttps]
+		//[RequireHttps]
 		[Authorize(Enums.Role.MobileClient)]
 		public async Task<IActionResult> UpdateMealRequestStatus(string requestKey, int newStatus, string partnerInstallationId)
 		{
@@ -66,7 +66,7 @@ namespace Api.Controllers
 
 		[Route("UpdateStatus/WineRequest/{requestKey}/{newStatus}/{partnerInstallationId}")]
 		[HttpGet]
-		[RequireHttps]
+		//[RequireHttps]
 		[Authorize(Enums.Role.MobileClient)]
 		public async Task<IActionResult> UpdateWineRequestStatus(string requestKey, int newStatus, string partnerInstallationId)
 		{
@@ -87,7 +87,7 @@ namespace Api.Controllers
 
 		[Route("UpdateStatus/BreakfastRequest/{requestKey}/{newStatus}/{partnerInstallationId}")]
 		[HttpGet]
-		[RequireHttps]
+		//[RequireHttps]
 		[Authorize(Enums.Role.MobileClient)]
 		public async Task<IActionResult> UpdateBreakfastRequestStatus(string requestKey, int newStatus, string partnerInstallationId)
 		{
@@ -108,7 +108,7 @@ namespace Api.Controllers
 
 		[Route("UpdateStatus/TransferRequest/{requestKey}/{newStatus}/{partnerInstallationId}")]
 		[HttpGet]
-		[RequireHttps]
+		//[RequireHttps]
 		[Authorize(Enums.Role.MobileClient)]
 		public async Task<IActionResult> UpdateTransferRequestStatus(string requestKey, int newStatus, string partnerInstallationId)
 		{
@@ -129,7 +129,7 @@ namespace Api.Controllers
 
 		[Route("ChargeTheRoom/{requestKey}/{requestType}")]
 		[HttpGet]
-		[RequireHttps]
+		//[RequireHttps]
 		[Authorize(Enums.Role.MobileClient)]
 		public async Task<IActionResult> ChargeTheRoom(string requestKey, string requestType)
 		{
@@ -203,7 +203,7 @@ namespace Api.Controllers
 
 		[HttpGet]
 		[Route("DeleteCollection")]
-		[RequireHttps]
+		//[RequireHttps]
 		[Authorize(Enums.Role.Administrator)]
 		public async Task<IActionResult> DeleteCollection()
 		{

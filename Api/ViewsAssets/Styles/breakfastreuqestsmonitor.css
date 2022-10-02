@@ -202,6 +202,7 @@ body {
 
 .tablecellwrapper {
     display: inline-block;
+    vertical-align: top;
 }
 
 .centeralign {
