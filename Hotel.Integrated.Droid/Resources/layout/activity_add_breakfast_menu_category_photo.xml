@@ -1,0 +1,134 @@
+﻿<RelativeLayout
+    android:id="@+id/add_breakfast_menu_category_item_photo_activity_relative_content"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="@color/colorBackground"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:id="@+id/add_breakfast_menu_category_item_photo_activity_scroll_view"
+        android:layout_above ="@+id/add_breakfast_menu_category_item_photo_activity_submit_item_button"
+        android:background="@color/colorBackground"
+        android:layout_alignParentTop = "true"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="vertical"
+        android:fillViewport="true">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/add_breakfast_menu_category_item_photo_activity_constraint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/colorBackground">
+             
+              <TextView
+                android:id="@+id/add_breakfast_menu_category_item_photo_activity_short_description_title_textview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="5dp"
+                android:textAlignment="center"
+                android:gravity="center_horizontal"
+                android:textColor="@color/colorPrimaryDark"
+                android:fontFamily="@font/laila"
+                android:textSize="18sp"
+                android:singleLine="true"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"/>
+                         
+              <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/add_breakfast_menu_category_item_photo_image_buttons_constraint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/colorBackground"
+                android:layout_margin="5dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/add_breakfast_menu_category_item_photo_activity_short_description_title_textview">
+
+                <androidx.constraintlayout.widget.Guideline
+                  android:id="@+id/add_breakfast_menu_category_item_photo_activity_image_buttons_guideline"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:orientation="vertical"
+                  app:layout_constraintGuide_percent="0.5"/>
+
+                <ImageButton		
+                  android:id="@+id/add_breakfast_menu_category_item_photo_activity_photo_button"
+                  android:layout_width="48dp"
+                  android:layout_height="48dp"
+                  android:src="@drawable/camera"
+                  android:scaleType="fitCenter"
+                  app:layout_constraintTop_toTopOf="parent"
+                  app:layout_constraintBottom_toBottomOf="parent"
+                  app:layout_constraintStart_toStartOf="parent"
+                  app:layout_constraintEnd_toStartOf="@+id/add_breakfast_menu_category_item_photo_activity_image_buttons_guideline"
+                  android:background="@android:color/white">
+                </ImageButton>
+
+                <ImageButton		
+                  android:id="@+id/add_breakfast_menu_category_item_photo_activity_file_button"
+                  android:layout_width="48dp"
+                  android:layout_height="48dp"
+                  android:src="@drawable/photos"
+                  android:scaleType="fitCenter"
+                  app:layout_constraintTop_toTopOf="parent"
+                  app:layout_constraintBottom_toBottomOf="parent"
+                  app:layout_constraintStart_toEndOf="@+id/add_breakfast_menu_category_item_photo_activity_image_buttons_guideline"
+                  app:layout_constraintEnd_toEndOf="parent"
+                  android:background="@android:color/white">
+                </ImageButton>
+
+              </androidx.constraintlayout.widget.ConstraintLayout>
+
+              <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/add_breakfast_menu_category_item_photo_activity_photo"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:scaleType="centerCrop"
+                android:adjustViewBounds="true"
+                android:layout_marginTop="5dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/add_breakfast_menu_category_item_photo_image_buttons_constraint"/>  
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </ScrollView>
+
+    <Button
+        android:id="@+id/add_breakfast_menu_category_item_photo_activity_submit_item_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginRight="32dp"
+        android:layout_marginLeft="32dp"
+        android:padding="15dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="6dp"
+        android:layout_gravity="bottom"
+        android:layout_alignParentBottom="true"
+        android:background="@drawable/button_ripple"
+        android:textColor="@android:color/white"
+        android:textStyle="bold"
+        android:text="Add">
+    </Button>
+
+  <ProgressBar
+    android:id="@+id/add_breakfast_menu_category_item_photo_activity_submit_request_progress"
+    style="?android:attr/progressBarStyleSmall"
+    android:theme="@style/AppTheme.WhiteAccent"
+    android:layout_width="45dp"
+    android:layout_height="45dp"
+    android:padding="5dp"
+    android:visibility="gone"   
+    android:elevation="10dp"
+    app:elevation="10dp"
+    android:layout_alignBottom="@+id/add_breakfast_menu_category_item_photo_activity_submit_item_button"
+    android:layout_alignEnd="@+id/add_breakfast_menu_category_item_photo_activity_submit_item_button"
+    android:layout_alignStart="@+id/add_breakfast_menu_category_item_photo_activity_submit_item_button"
+    android:layout_alignTop="@+id/add_breakfast_menu_category_item_photo_activity_submit_item_button"/>
+
+</RelativeLayout>

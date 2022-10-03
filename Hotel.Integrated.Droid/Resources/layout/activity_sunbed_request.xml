@@ -1,0 +1,625 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/activity_sunbed_request_constraint_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBackground">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/activity_sunbed_request_pool_wraper_constraint_layout"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_margin="8dp"
+        android:background="@drawable/PoolDeck"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintDimensionRatio="H,3:2">
+
+        <!--Left-->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/activity_sunbed_request_sunbeds_left_linear_layout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"            
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/activity_sunbed_request_sunbed_left_B"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginRight="11dp"
+                android:layout_marginLeft="11dp"
+                app:srcCompat="@drawable/left_sunbed"
+                android:background="@drawable/rounded_rectangle_white"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+            <TextView      
+                android:id="@+id/activity_sunbed_request_sunbed_B_txtView"
+                android:layout_width="20dp"
+                android:layout_height="20dp"  
+                android:layout_marginLeft="34dp"
+                android:textColor="@color/colorPrimary"
+                android:background="@drawable/background_cyrcle_small"
+                android:textAlignment="center"
+                android:text="B"
+                android:gravity="center"
+                android:textSize="10sp"            
+                android:textStyle="bold"
+                android:fontFamily="@font/laila"            
+                android:lines="1"
+                android:singleLine="true"
+                app:layout_constraintTop_toTopOf="@+id/activity_sunbed_request_sunbed_left_B"
+                app:layout_constraintBottom_toBottomOf="@+id/activity_sunbed_request_sunbed_left_B"
+                app:layout_constraintStart_toStartOf="@+id/activity_sunbed_request_sunbed_left_B"/>
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/activity_sunbed_request_sunbed_left_A"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginTop="22dp"
+                android:layout_marginRight="11dp"
+                android:layout_marginLeft="11dp"
+                app:srcCompat="@drawable/left_sunbed"
+                android:background="@drawable/rounded_rectangle_white"
+                app:layout_constraintTop_toBottomOf="@+id/activity_sunbed_request_sunbed_left_B"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+            <TextView         
+                android:id="@+id/activity_sunbed_request_sunbed_A_txtView"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginLeft="34dp"
+                android:textColor="@color/colorPrimary"
+                android:background="@drawable/background_cyrcle_small"
+                android:textAlignment="center"
+                android:text="A"
+                android:gravity="center"
+                android:textSize="10sp"            
+                android:textStyle="bold"
+                android:fontFamily="@font/laila"            
+                android:lines="1"
+                android:singleLine="true"
+                app:layout_constraintTop_toTopOf="@+id/activity_sunbed_request_sunbed_left_A"
+                app:layout_constraintBottom_toBottomOf="@+id/activity_sunbed_request_sunbed_left_A"
+                app:layout_constraintStart_toStartOf="@+id/activity_sunbed_request_sunbed_left_A"/>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!--Top-->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/activity_sunbed_request_sunbeds_top_linear_layout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"            
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/activity_sunbed_request_sunbed_left_C"
+                android:layout_width="44dp"
+                android:layout_height="44dp" 
+                android:layout_marginTop="11dp"
+                android:layout_marginBottom="11dp"
+                app:srcCompat="@drawable/top_sunbed"
+                android:background="@drawable/rounded_rectangle_white"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"               
+                app:layout_constraintBottom_toBottomOf="parent"/>
+
+            <TextView     
+                android:id="@+id/activity_sunbed_request_sunbed_C_txtView"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginTop="34dp"
+                android:textColor="@color/colorPrimary"
+                android:background="@drawable/background_cyrcle_small"
+                android:textAlignment="center"
+                android:text="C"
+                android:gravity="center"
+                android:textSize="10sp"            
+                android:textStyle="bold"
+                android:fontFamily="@font/laila"            
+                android:lines="1"
+                android:singleLine="true"
+                app:layout_constraintStart_toStartOf="@+id/activity_sunbed_request_sunbed_left_C"
+                app:layout_constraintEnd_toEndOf="@+id/activity_sunbed_request_sunbed_left_C"
+                app:layout_constraintTop_toTopOf="@+id/activity_sunbed_request_sunbed_left_C"/>
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/activity_sunbed_request_sunbed_left_D"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginLeft="22dp"
+                android:layout_marginTop="11dp"
+                android:layout_marginBottom="11dp"
+                app:srcCompat="@drawable/top_sunbed"
+                android:background="@drawable/rounded_rectangle_white"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/activity_sunbed_request_sunbed_left_C"               
+                app:layout_constraintBottom_toBottomOf="parent"/>
+
+            <TextView        
+                android:id="@+id/activity_sunbed_request_sunbed_D_txtView"
+                android:layout_width="20dp"
+                android:layout_height="20dp" 
+                android:layout_marginTop="34dp"
+                android:textColor="@color/colorPrimary"
+                android:background="@drawable/background_cyrcle_small"
+                android:textAlignment="center"
+                android:text="D"
+                android:gravity="center"
+                android:textSize="10sp"            
+                android:textStyle="bold"
+                android:fontFamily="@font/laila"            
+                android:lines="1"
+                android:singleLine="true"
+                app:layout_constraintStart_toStartOf="@+id/activity_sunbed_request_sunbed_left_D"
+                app:layout_constraintEnd_toEndOf="@+id/activity_sunbed_request_sunbed_left_D"
+                app:layout_constraintTop_toTopOf="@+id/activity_sunbed_request_sunbed_left_D"/>
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/activity_sunbed_request_sunbed_left_E"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginLeft="22dp"
+                android:layout_marginTop="11dp"
+                android:layout_marginBottom="11dp"                
+                app:srcCompat="@drawable/top_sunbed"
+                android:background="@drawable/rounded_rectangle_white"            
+                app:layout_constraintStart_toEndOf="@+id/activity_sunbed_request_sunbed_left_D"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+
+            <TextView        
+                android:id="@+id/activity_sunbed_request_sunbed_E_txtView"
+                android:layout_width="20dp"
+                android:layout_height="20dp" 
+                android:layout_marginTop="34dp"
+                android:textColor="@color/colorPrimary"
+                android:background="@drawable/background_cyrcle_small"
+                android:textAlignment="center"
+                android:text="E"
+                android:gravity="center"
+                android:textSize="10sp"            
+                android:textStyle="bold"
+                android:fontFamily="@font/laila"            
+                android:lines="1"
+                android:singleLine="true"
+                app:layout_constraintStart_toStartOf="@+id/activity_sunbed_request_sunbed_left_E"
+                app:layout_constraintEnd_toEndOf="@+id/activity_sunbed_request_sunbed_left_E"
+                app:layout_constraintTop_toTopOf="@+id/activity_sunbed_request_sunbed_left_E"/>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!--Right-->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/activity_sunbed_request_sunbeds_right_linear_layout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"           
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/activity_sunbed_request_sunbed_left_F"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginLeft="11dp"
+                android:layout_marginRight="11dp"
+                app:srcCompat="@drawable/right_sunbed"
+                android:background="@drawable/rounded_rectangle_white"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+            <TextView      
+                android:id="@+id/activity_sunbed_request_sunbed_F_txtView"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginRight="34dp"
+                android:textColor="@color/colorPrimary"
+                android:background="@drawable/background_cyrcle_small"
+                android:textAlignment="center"
+                android:text="F"
+                android:gravity="center"
+                android:textSize="10sp"            
+                android:textStyle="bold"
+                android:fontFamily="@font/laila"            
+                android:lines="1"
+                android:singleLine="true"
+                app:layout_constraintTop_toTopOf="@+id/activity_sunbed_request_sunbed_left_F"
+                app:layout_constraintBottom_toBottomOf="@+id/activity_sunbed_request_sunbed_left_F"
+                app:layout_constraintEnd_toEndOf="@+id/activity_sunbed_request_sunbed_left_F"/>
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/activity_sunbed_request_sunbed_left_G"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginLeft="11dp"
+                android:layout_marginRight="11dp"
+                android:layout_marginTop="22dp"
+                app:srcCompat="@drawable/right_sunbed"
+                android:background="@drawable/rounded_rectangle_white"
+                app:layout_constraintTop_toBottomOf="@+id/activity_sunbed_request_sunbed_left_F"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+            <TextView      
+                android:id="@+id/activity_sunbed_request_sunbed_G_txtView"
+                android:layout_width="20dp"
+                android:layout_height="20dp" 
+                android:layout_marginRight="34dp"
+                android:textColor="@color/colorPrimary"
+                android:background="@drawable/background_cyrcle_small"
+                android:textAlignment="center"
+                android:text="G"
+                android:gravity="center"
+                android:textSize="10sp"            
+                android:textStyle="bold"
+                android:fontFamily="@font/laila"            
+                android:lines="1"
+                android:singleLine="true"
+                app:layout_constraintTop_toTopOf="@+id/activity_sunbed_request_sunbed_left_G"
+                app:layout_constraintBottom_toBottomOf="@+id/activity_sunbed_request_sunbed_left_G"
+                app:layout_constraintEnd_toEndOf="@+id/activity_sunbed_request_sunbed_left_G"/>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!--Bottom-->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/activity_sunbed_request_sunbeds_Bottom_linear_layout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"           
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/activity_sunbed_request_sunbed_left_J"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginTop="11dp"
+                android:layout_marginBottom="11dp"
+                app:srcCompat="@drawable/bottom_sunbed"
+                android:background="@drawable/rounded_rectangle_white"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+
+            <TextView  
+                android:id="@+id/activity_sunbed_request_sunbed_J_txtView"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginBottom="34dp"
+                android:textColor="@color/colorPrimary"
+                android:background="@drawable/background_cyrcle_small"
+                android:textAlignment="center"
+                android:text="J"
+                android:gravity="center"
+                android:textSize="10sp"            
+                android:textStyle="bold"
+                android:fontFamily="@font/laila"            
+                android:lines="1"
+                android:singleLine="true"
+                app:layout_constraintStart_toStartOf="@+id/activity_sunbed_request_sunbed_left_J"
+                app:layout_constraintEnd_toEndOf="@+id/activity_sunbed_request_sunbed_left_J"
+                app:layout_constraintBottom_toBottomOf="@+id/activity_sunbed_request_sunbed_left_J"/>
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/activity_sunbed_request_sunbed_left_I"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginLeft="22dp"
+                android:layout_marginTop="11dp"
+                android:layout_marginBottom="11dp"
+                app:srcCompat="@drawable/bottom_sunbed"
+                android:background="@drawable/rounded_rectangle_white"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/activity_sunbed_request_sunbed_left_J"               
+                app:layout_constraintBottom_toBottomOf="parent"/>
+
+            <TextView   
+                android:id="@+id/activity_sunbed_request_sunbed_I_txtView"
+                android:layout_width="20dp"
+                android:layout_height="20dp"  
+                android:layout_marginBottom="34dp"
+                android:textColor="@color/colorPrimary"
+                android:background="@drawable/background_cyrcle_small"
+                android:textAlignment="center"
+                android:text="I"
+                android:gravity="center"
+                android:textSize="10sp"            
+                android:textStyle="bold"
+                android:fontFamily="@font/laila"            
+                android:lines="1"
+                android:singleLine="true"
+                app:layout_constraintStart_toStartOf="@+id/activity_sunbed_request_sunbed_left_I"
+                app:layout_constraintEnd_toEndOf="@+id/activity_sunbed_request_sunbed_left_I"
+                 app:layout_constraintBottom_toBottomOf="@+id/activity_sunbed_request_sunbed_left_I"/>
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/activity_sunbed_request_sunbed_left_H"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginLeft="22dp"
+                android:layout_marginTop="11dp"
+                android:layout_marginBottom="11dp"
+                app:srcCompat="@drawable/bottom_sunbed"
+                android:background="@drawable/rounded_rectangle_white"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/activity_sunbed_request_sunbed_left_I"                
+                app:layout_constraintBottom_toBottomOf="parent"/>
+
+            <TextView   
+                android:id="@+id/activity_sunbed_request_sunbed_H_txtView"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginBottom="34dp"
+                android:textColor="@color/colorPrimary"
+                android:background="@drawable/background_cyrcle_small"
+                android:textAlignment="center"
+                android:text="H"
+                android:gravity="center"
+                android:textSize="10sp"            
+                android:textStyle="bold"
+                android:fontFamily="@font/laila"            
+                android:lines="1"
+                android:singleLine="true"
+                app:layout_constraintStart_toStartOf="@+id/activity_sunbed_request_sunbed_left_H"
+                app:layout_constraintEnd_toEndOf="@+id/activity_sunbed_request_sunbed_left_H"
+                app:layout_constraintBottom_toBottomOf="@+id/activity_sunbed_request_sunbed_left_H"/>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!--Pool-->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:padding="11dp"
+            android:background="@drawable/rounded_rectangle_no_radious"
+            app:layout_constraintEnd_toStartOf="@+id/activity_sunbed_request_sunbeds_right_linear_layout"
+            app:layout_constraintStart_toEndOf="@+id/activity_sunbed_request_sunbeds_left_linear_layout"
+            app:layout_constraintTop_toBottomOf="@+id/activity_sunbed_request_sunbeds_top_linear_layout"
+            app:layout_constraintBottom_toTopOf="@+id/activity_sunbed_request_sunbeds_Bottom_linear_layout">
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@drawable/rounded_rectangle_no_radious"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent">
+
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:padding="1dp"
+                    android:background="@drawable/rounded_rectangle_no_radious"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/activity_sunbed_request_water"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:background="@drawable/PoolBackgroundFinal"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"/>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/activity_sunbed_request_wraper_constraint_layout"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_margin="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/activity_sunbed_request_pool_wraper_constraint_layout"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:id="@+id/activity_sunbed_request_date_selection_linear_layout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:padding="5dp">
+
+            <Button
+                android:id="@+id/activity_sunbed_request_date_selection_today_button"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:autoSizeTextType="uniform"
+                android:autoSizeMinTextSize="8sp"
+                android:autoSizeMaxTextSize="14sp"
+                android:autoSizeStepGranularity="2sp"
+                android:textAllCaps="false"
+                android:padding="10dp"
+                android:background="@drawable/button_border_background_left"
+                android:textColor="@drawable/button_text_color"
+                android:text="Today"/>
+
+            <Button
+                android:id="@+id/activity_sunbed_request_date_selection_tomorrow_button"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:autoSizeTextType="uniform"
+                android:autoSizeMinTextSize="8sp"
+                android:autoSizeMaxTextSize="14sp"
+                android:autoSizeStepGranularity="2sp"
+                android:textAllCaps="false"
+                android:padding="10dp"
+                android:background="@drawable/button_border_background_right"
+                android:textColor="@drawable/button_text_color"
+                android:text="Tomorrow"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+         android:id="@+id/activity_sunbed_request_timeIntervals_linearLayout"
+         android:layout_width="match_parent"
+         android:layout_height="48dp"
+         android:orientation="horizontal"
+         app:layout_constraintStart_toStartOf="parent"
+         app:layout_constraintEnd_toEndOf="parent"
+         app:layout_constraintTop_toBottomOf="@+id/activity_sunbed_request_date_selection_linear_layout">
+
+         <View
+            android:layout_width="36dp"
+            android:layout_height="match_parent"/>
+
+         <TextView
+            android:id="@+id/sunbed_request_timeInterval_item_textview_0"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:textColor="@color/colorPrimary"
+            android:textAlignment="center"
+            android:gravity="center"
+            android:textSize="14sp"               
+            android:text="9-11a.m"
+            android:textStyle="bold"
+            android:fontFamily="@font/laila"            
+            android:lines="1"
+            android:singleLine="true"/>
+
+         <TextView
+            android:id="@+id/sunbed_request_timeInterval_item_textview_1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:textColor="@color/colorPrimary"
+            android:textAlignment="center"
+            android:gravity="center"
+            android:textSize="14sp"
+            android:text="12-14p.m"
+            android:textStyle="bold"
+            android:fontFamily="@font/laila"            
+            android:lines="1"
+            android:singleLine="true"/>
+
+         <TextView
+            android:id="@+id/sunbed_request_timeInterval_item_textview_2"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:textColor="@color/colorPrimary"
+            android:textAlignment="center"
+            android:gravity="center"
+            android:textSize="14sp"
+            android:text="16-18p.m"
+            android:textStyle="bold"
+            android:fontFamily="@font/laila"            
+            android:lines="1"
+            android:singleLine="true"/>
+
+         <TextView
+            android:id="@+id/sunbed_request_timeInterval_item_textview_3"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:textColor="@color/colorPrimary"
+            android:textAlignment="center"
+            android:gravity="center"
+            android:textSize="14sp"
+            android:text="19-21p.m"
+            android:textStyle="bold"
+            android:fontFamily="@font/laila"            
+            android:lines="1"
+            android:singleLine="true"/>
+
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/activity_sunbed_request_times_recyclerView"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/activity_sunbed_request_timeIntervals_linearLayout"
+            app:layout_constraintBottom_toTopOf="@+id/activity_sunbed_request_submit_sunbed_request_button"/>
+
+        <ProgressBar
+            android:id="@+id/activity_sunbed_request_requests_progress"
+            style="?android:attr/progressBarStyleSmall"
+            android:theme="@style/AppTheme.WhiteAccent"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:padding="5dp"
+            android:visibility="gone"
+            android:elevation="10dp"
+            app:elevation="10dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/activity_sunbed_request_timeIntervals_linearLayout"
+            app:layout_constraintBottom_toTopOf="@+id/activity_sunbed_request_submit_sunbed_request_button"/>
+
+        <TextView
+                    android:id="@+id/activity_sunbed_request_message_textview"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/colorPrimaryDark"
+                    android:fontFamily="@font/laila"
+                    android:visibility="gone"
+                    android:textSize="14sp"
+                    android:singleLine="true"                    
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/activity_sunbed_request_timeIntervals_linearLayout"
+                    app:layout_constraintBottom_toTopOf="@+id/activity_sunbed_request_submit_sunbed_request_button"/>
+
+        <Button
+            android:id="@+id/activity_sunbed_request_submit_sunbed_request_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="32dp"
+            android:layout_marginLeft="32dp"
+            android:padding="15dp"
+            android:layout_marginTop="32dp"
+            android:background="@drawable/button_ripple"
+            android:textColor="@android:color/white"
+            android:textStyle="bold"
+            android:text="Send Sunbed Request"            
+            app:layout_constraintBottom_toBottomOf="parent">
+        </Button>
+
+        <ProgressBar
+            android:id="@+id/activity_sunbed_request_submit_request_progress"
+            style="?android:attr/progressBarStyleSmall"
+            android:theme="@style/AppTheme.WhiteAccent"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:padding="5dp"
+            android:visibility="gone"
+            android:elevation="10dp"
+            app:elevation="10dp"
+            app:layout_constraintStart_toStartOf="@+id/activity_sunbed_request_submit_sunbed_request_button"
+            app:layout_constraintEnd_toEndOf="@+id/activity_sunbed_request_submit_sunbed_request_button"
+            app:layout_constraintTop_toTopOf="@+id/activity_sunbed_request_submit_sunbed_request_button"
+            app:layout_constraintBottom_toBottomOf="@+id/activity_sunbed_request_submit_sunbed_request_button"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

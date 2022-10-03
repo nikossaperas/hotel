@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <androidx.cardview.widget.CardView		
+		xmlns:android="http://schemas.android.com/apk/res/android"
+	    xmlns:app="http://schemas.android.com/apk/res-auto"
+	    xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"        
+		app:cardElevation="4dp"
+        app:cardCornerRadius="4dp"	    
+		app:cardBackgroundColor="@color/colorBackground">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content">
+
+             <androidx.constraintlayout.widget.ConstraintLayout
+               android:id="@+id/info_item_imageView_wrapper"
+			    android:layout_width="match_parent"
+			    android:layout_height="280dp">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+						        android:id="@+id/info_item_imageView_loading"
+		                        android:layout_width="24dp"
+						        android:layout_height="24dp"	                    											
+						        app:srcCompat="@drawable/loadingdark"
+	                            app:layout_constraintStart_toStartOf="parent"
+	    	                    app:layout_constraintTop_toTopOf="parent"
+		                        app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"/>
+            
+                    <androidx.appcompat.widget.AppCompatImageView
+						        android:id="@+id/info_item_imageView_thumb"
+		                        android:layout_width="match_parent"                                
+						        android:layout_height="280dp"	                    											
+						        android:scaleType="centerCrop"
+	                            app:layout_constraintStart_toStartOf="parent"
+	    	                    app:layout_constraintTop_toTopOf="parent"
+		                        app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent"/> 
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+	        
+	         <TextView
+					  android:id="@+id/info_item_title_textView"
+					  android:layout_width="0dp"
+					  android:layout_height="wrap_content"
+		              android:padding="5dp"
+		              android:textStyle="bold"
+				      android:textAlignment="center"
+			     	  android:gravity="center_horizontal"
+					  android:textColor="@color/colorPrimaryDark"
+					  android:fontFamily="@font/laila"				    
+	                  android:singleLine="true"	
+		              android:ellipsize="end"					 
+	                  app:layout_constraintStart_toStartOf="parent"
+		              app:layout_constraintEnd_toEndOf="parent"
+	    	          app:layout_constraintTop_toBottomOf="@+id/info_item_imageView_wrapper"/>
+
+	         <TextView
+					  android:id="@+id/info_item_text_textView"
+					  android:layout_width="0dp"
+					  android:layout_height="wrap_content"
+		              android:padding="5dp"
+				      android:textAlignment="center"
+			     	  android:gravity="center_horizontal"
+					   android:textColor="@color/colorPrimaryDark"
+					  android:fontFamily="@font/laila"				    
+	                  android:singleLine="false"					 
+	                  app:layout_constraintStart_toStartOf="parent"
+		              app:layout_constraintEnd_toEndOf="parent"
+	    	          app:layout_constraintTop_toBottomOf="@+id/info_item_title_textView"/>
+              
+             <androidx.appcompat.widget.AppCompatImageView
+						        android:id="@+id/info_item_imageView_share"
+		                        android:layout_width="24dp"
+						        android:layout_height="24dp"
+                                android:layout_margin="8dp"
+                                android:foreground="@drawable/custom_ripple_circle"
+						        app:srcCompat="@drawable/share"
+                                app:layout_constraintTop_toBottomOf="@+id/info_item_text_textView"
+                                app:layout_constraintBottom_toBottomOf="parent"
+		                        app:layout_constraintEnd_toStartOf="@+id/textview_info_item_more"/>           
+
+	         <TextView
+					  android:id="@+id/textview_info_item_more"
+					  android:layout_width="wrap_content"
+					  android:layout_height="wrap_content"
+                      android:layout_margin="8dp"
+				      android:textAlignment="center"
+			     	  android:gravity="center_horizontal"
+					  android:textColor="@color/colorPrimaryDark"
+					  android:fontFamily="@font/laila"
+			          android:text="@string/more"
+	                  android:background="@drawable/custom_ripple"
+                      android:singleLine="true"	
+                      app:layout_constraintTop_toTopOf="@+id/info_item_imageView_share"
+	                  app:layout_constraintEnd_toEndOf="parent"
+                      app:layout_constraintBottom_toBottomOf="@+id/info_item_imageView_share"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+	</androidx.cardview.widget.CardView>	

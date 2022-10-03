@@ -1,0 +1,127 @@
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/activity_baggage_request_constraintlayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/activity_baggage_request_guideline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.10"/>
+
+    <TextView
+        android:id="@+id/activity_baggage_request_title_textview"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="5dp"
+        android:textAlignment="center"
+        android:gravity="center_horizontal"
+        android:textColor="@color/colorPrimaryDark"
+        android:fontFamily="@font/laila"
+        android:textSize="18sp"
+        android:singleLine="false"
+        app:layout_constraintTop_toBottomOf="@+id/activity_baggage_request_guideline"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <RadioGroup
+      android:id="@+id/activity_baggage_request_radio_group"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="horizontal"
+      android:layout_marginTop="5dp"
+      android:layout_marginLeft="5dp"
+      android:layout_marginRight="5dp"
+      android:padding="5dp"
+      android:gravity="center_horizontal"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintTop_toBottomOf="@+id/activity_baggage_request_title_textview">
+                  
+      <RadioButton
+        android:id="@+id/activity_baggage_request_airport_checkbox"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:checked="true"
+        android:text="the Airport"/>
+
+      <RadioButton
+        android:id="@+id/activity_baggage_request_dummy_checkbox"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="invisible"
+        android:text=""/>
+
+      <RadioButton
+        android:id="@+id/activity_baggage_request_port_checkbox"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="the Port"/>
+    </RadioGroup>
+    
+    <TextView
+      android:id="@+id/activity_baggage_request_at_hour_textview"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="5dp"
+      android:layout_marginLeft="5dp"
+      android:layout_marginRight="5dp"
+      android:padding="5dp"
+      android:textAlignment="center"
+      android:gravity="center_horizontal"
+      android:textColor="@color/colorPrimaryDark"
+      android:fontFamily="@font/laila"
+      android:text="at:"
+      android:textSize="18sp"
+      android:singleLine="true"
+      app:layout_constraintTop_toBottomOf="@+id/activity_baggage_request_radio_group"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintStart_toStartOf="parent"/>
+    
+    <TimePicker
+      android:id="@+id/activity_baggage_request_time_picker"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:timePickerMode="spinner"
+      android:textSize="16sp"
+      android:layout_margin="5dp"
+      app:layout_constraintTop_toBottomOf="@+id/activity_baggage_request_at_hour_textview"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintStart_toStartOf="parent"/>
+    
+    <Button
+        android:id="@+id/activity_baggage_request_submit_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="5dp"
+        android:text="Submit"
+        android:background="@drawable/button_ripple"
+        android:textColor="@android:color/white"
+        android:layout_below="@+id/activity_baggage_request_time_picker"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+    </Button>
+
+    <ProgressBar
+        android:id="@+id/activity_baggage_request_submit_progress"
+        style="?android:attr/progressBarStyleSmall"
+        android:theme="@style/AppTheme.WhiteAccent"
+        android:layout_width="45dp"
+        android:layout_height="45dp"
+        android:padding="5dp"
+        android:visibility="gone"
+        android:elevation="10dp"
+        app:elevation="10dp"
+        app:layout_constraintBottom_toBottomOf="@+id/activity_baggage_request_submit_button"
+        app:layout_constraintEnd_toEndOf="@+id/activity_baggage_request_submit_button"
+        app:layout_constraintStart_toStartOf="@+id/activity_baggage_request_submit_button"
+        app:layout_constraintTop_toTopOf="@+id/activity_baggage_request_submit_button"
+        tools:visibility="visible" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+

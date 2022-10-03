@@ -1,0 +1,34 @@
+﻿<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/colorBackground">
+
+    <TextView
+        android:id="@+id/alert_dialog_wine_request_basket_order_textview"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Wine Request Details"
+        android:layout_marginTop="4dp"
+        android:textAlignment="center"
+        android:gravity="center_horizontal"
+        android:textColor="@color/colorPrimaryDark"
+        android:fontFamily="@font/laila"
+        android:textStyle="bold"
+        android:singleLine="true"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/alert_dialog_wine_request_basket_recyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/alert_dialog_wine_request_basket_order_textview"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+ 

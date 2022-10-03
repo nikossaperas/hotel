@@ -1,0 +1,16 @@
+<LinearLayout 
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto" 
+  android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+  <com.airbnb.lottie.LottieAnimationView  
+    android:id="@+id/custom_alert_loading_animation"
+    android:layout_width="60dp"  
+    android:layout_height="60dp"
+    android:layout_gravity="center"
+    android:layout_marginTop="5dp"
+    app:lottie_fileName="transfer_request_loading.json"/>  
+  
+</LinearLayout>

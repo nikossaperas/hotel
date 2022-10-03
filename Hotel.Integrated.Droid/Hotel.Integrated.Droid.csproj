@@ -8,4 +8,920 @@
     <ApplicationVersion>1</ApplicationVersion>
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
   </PropertyGroup>
+  <ItemGroup>
+    <AndroidAsset Remove="Assets\AboutAssets.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="Assets\did_you_know_notification.json" />
+    <None Remove="Assets\goodbye_notification.json" />
+    <None Remove="Assets\map_loading.json" />
+    <None Remove="Assets\requested_service_accepted.json" />
+    <None Remove="Assets\requested_service_declined.json" />
+    <None Remove="Assets\transfer_request_loading.json" />
+    <None Remove="Assets\warning.json" />
+    <None Remove="Assets\welcome_notification.json" />
+    <None Remove="google-services.json" />
+    <None Remove="proguard.cfg" />
+    <None Remove="Resources\anim\custom_fade_in.xml" />
+    <None Remove="Resources\anim\custom_fade_out.xml" />
+    <None Remove="Resources\beep.mp3" />
+    <None Remove="Resources\drawable-hdpi\Beverages.jpg" />
+    <None Remove="Resources\drawable-hdpi\Cold_Cuts.jpg" />
+    <None Remove="Resources\drawable-hdpi\Dairy.jpg" />
+    <None Remove="Resources\drawable-hdpi\Eggs.jpg" />
+    <None Remove="Resources\drawable-hdpi\Fruits.jpg" />
+    <None Remove="Resources\drawable-hdpi\MealRequest.jpg" />
+    <None Remove="Resources\drawable-hdpi\Museums.jpg" />
+    <None Remove="Resources\drawable-hdpi\Pastries.jpg" />
+    <None Remove="Resources\drawable-hdpi\Restaurants.jpg" />
+    <None Remove="Resources\drawable-hdpi\Savory.jpg" />
+    <None Remove="Resources\drawable-hdpi\Serials.jpg" />
+    <None Remove="Resources\drawable-hdpi\Souvenirs.jpg" />
+    <None Remove="Resources\drawable-hdpi\Spreads.jpg" />
+    <None Remove="Resources\drawable-hdpi\Sweets.jpg" />
+    <None Remove="Resources\drawable-hdpi\Transportation.jpg" />
+    <None Remove="Resources\drawable-hdpi\Welcome.jpg" />
+    <None Remove="Resources\drawable-ldpi\Beverages.jpg" />
+    <None Remove="Resources\drawable-ldpi\Cold_Cuts.jpg" />
+    <None Remove="Resources\drawable-ldpi\Dairy.jpg" />
+    <None Remove="Resources\drawable-ldpi\Eggs.jpg" />
+    <None Remove="Resources\drawable-ldpi\Fruits.jpg" />
+    <None Remove="Resources\drawable-ldpi\MealRequest.jpg" />
+    <None Remove="Resources\drawable-ldpi\Museums.jpg" />
+    <None Remove="Resources\drawable-ldpi\Pastries.jpg" />
+    <None Remove="Resources\drawable-ldpi\Restaurants.jpg" />
+    <None Remove="Resources\drawable-ldpi\Savory.jpg" />
+    <None Remove="Resources\drawable-ldpi\Serials.jpg" />
+    <None Remove="Resources\drawable-ldpi\Souvenirs.jpg" />
+    <None Remove="Resources\drawable-ldpi\Spreads.jpg" />
+    <None Remove="Resources\drawable-ldpi\Sweets.jpg" />
+    <None Remove="Resources\drawable-ldpi\Transportation.jpg" />
+    <None Remove="Resources\drawable-ldpi\Welcome.jpg" />
+    <None Remove="Resources\drawable-mdpi\Beverages.jpg" />
+    <None Remove="Resources\drawable-mdpi\Cold_Cuts.jpg" />
+    <None Remove="Resources\drawable-mdpi\Dairy.jpg" />
+    <None Remove="Resources\drawable-mdpi\Eggs.jpg" />
+    <None Remove="Resources\drawable-mdpi\Fruits.jpg" />
+    <None Remove="Resources\drawable-mdpi\MealRequest.jpg" />
+    <None Remove="Resources\drawable-mdpi\Museums.jpg" />
+    <None Remove="Resources\drawable-mdpi\Pastries.jpg" />
+    <None Remove="Resources\drawable-mdpi\Restaurants.jpg" />
+    <None Remove="Resources\drawable-mdpi\Savory.jpg" />
+    <None Remove="Resources\drawable-mdpi\Serials.jpg" />
+    <None Remove="Resources\drawable-mdpi\Souvenirs.jpg" />
+    <None Remove="Resources\drawable-mdpi\Spreads.jpg" />
+    <None Remove="Resources\drawable-mdpi\Sweets.jpg" />
+    <None Remove="Resources\drawable-mdpi\Transportation.jpg" />
+    <None Remove="Resources\drawable-mdpi\Welcome.jpg" />
+    <None Remove="Resources\drawable-xhdpi\Beverages.jpg" />
+    <None Remove="Resources\drawable-xhdpi\Cold_Cuts.jpg" />
+    <None Remove="Resources\drawable-xhdpi\Dairy.jpg" />
+    <None Remove="Resources\drawable-xhdpi\Eggs.jpg" />
+    <None Remove="Resources\drawable-xhdpi\Fruits.jpg" />
+    <None Remove="Resources\drawable-xhdpi\MealRequest.jpg" />
+    <None Remove="Resources\drawable-xhdpi\Museums.jpg" />
+    <None Remove="Resources\drawable-xhdpi\Pastries.jpg" />
+    <None Remove="Resources\drawable-xhdpi\Restaurants.jpg" />
+    <None Remove="Resources\drawable-xhdpi\Savory.jpg" />
+    <None Remove="Resources\drawable-xhdpi\Serials.jpg" />
+    <None Remove="Resources\drawable-xhdpi\Souvenirs.jpg" />
+    <None Remove="Resources\drawable-xhdpi\Spreads.jpg" />
+    <None Remove="Resources\drawable-xhdpi\Sweets.jpg" />
+    <None Remove="Resources\drawable-xhdpi\Transportation.jpg" />
+    <None Remove="Resources\drawable-xhdpi\Welcome.jpg" />
+    <None Remove="Resources\drawable-xxhdpi\Beverages.jpg" />
+    <None Remove="Resources\drawable-xxhdpi\Cold_Cuts.jpg" />
+    <None Remove="Resources\drawable-xxhdpi\Dairy.jpg" />
+    <None Remove="Resources\drawable-xxhdpi\Eggs.jpg" />
+    <None Remove="Resources\drawable-xxhdpi\Fruits.jpg" />
+    <None Remove="Resources\drawable-xxhdpi\MealRequest.jpg" />
+    <None Remove="Resources\drawable-xxhdpi\Museums.jpg" />
+    <None Remove="Resources\drawable-xxhdpi\Pastries.jpg" />
+    <None Remove="Resources\drawable-xxhdpi\Restaurants.jpg" />
+    <None Remove="Resources\drawable-xxhdpi\Savory.jpg" />
+    <None Remove="Resources\drawable-xxhdpi\Serials.jpg" />
+    <None Remove="Resources\drawable-xxhdpi\Souvenirs.jpg" />
+    <None Remove="Resources\drawable-xxhdpi\Spreads.jpg" />
+    <None Remove="Resources\drawable-xxhdpi\Sweets.jpg" />
+    <None Remove="Resources\drawable-xxhdpi\Transportation.jpg" />
+    <None Remove="Resources\drawable-xxhdpi\Welcome.jpg" />
+    <None Remove="Resources\drawable-xxxhdpi\Beverages.jpg" />
+    <None Remove="Resources\drawable-xxxhdpi\Cold_Cuts.jpg" />
+    <None Remove="Resources\drawable-xxxhdpi\Dairy.jpg" />
+    <None Remove="Resources\drawable-xxxhdpi\Eggs.jpg" />
+    <None Remove="Resources\drawable-xxxhdpi\Fruits.jpg" />
+    <None Remove="Resources\drawable-xxxhdpi\MealRequest.jpg" />
+    <None Remove="Resources\drawable-xxxhdpi\Museums.jpg" />
+    <None Remove="Resources\drawable-xxxhdpi\Pastries.jpg" />
+    <None Remove="Resources\drawable-xxxhdpi\Restaurants.jpg" />
+    <None Remove="Resources\drawable-xxxhdpi\Savory.jpg" />
+    <None Remove="Resources\drawable-xxxhdpi\Serials.jpg" />
+    <None Remove="Resources\drawable-xxxhdpi\Souvenirs.jpg" />
+    <None Remove="Resources\drawable-xxxhdpi\Spreads.jpg" />
+    <None Remove="Resources\drawable-xxxhdpi\Sweets.jpg" />
+    <None Remove="Resources\drawable-xxxhdpi\Transportation.jpg" />
+    <None Remove="Resources\drawable-xxxhdpi\Welcome.jpg" />
+    <None Remove="Resources\drawable\acondeandrequest.xml" />
+    <None Remove="Resources\drawable\add.xml" />
+    <None Remove="Resources\drawable\add_to_hotel_shop_basket.xml" />
+    <None Remove="Resources\drawable\amenitiesrequest.xml" />
+    <None Remove="Resources\drawable\background_badge.xml" />
+    <None Remove="Resources\drawable\background_badge_red.xml" />
+    <None Remove="Resources\drawable\background_cyrcle.xml" />
+    <None Remove="Resources\drawable\background_cyrcle_small.xml" />
+    <None Remove="Resources\drawable\back_arrow.xml" />
+    <None Remove="Resources\drawable\baggagesrequest.xml" />
+    <None Remove="Resources\drawable\Barman.jpg" />
+    <None Remove="Resources\drawable\barman_speech_bubble.xml" />
+    <None Remove="Resources\drawable\Beverages.jpg" />
+    <None Remove="Resources\drawable\bottom_sunbed.xml" />
+    <None Remove="Resources\drawable\breakfastinbedrequest.xml" />
+    <None Remove="Resources\drawable\button_background.xml" />
+    <None Remove="Resources\drawable\button_border_background_left.xml" />
+    <None Remove="Resources\drawable\button_border_background_right.xml" />
+    <None Remove="Resources\drawable\button_border_background_top_bottom.xml" />
+    <None Remove="Resources\drawable\button_green.xml" />
+    <None Remove="Resources\drawable\button_red_ripple.xml" />
+    <None Remove="Resources\drawable\button_ripple.xml" />
+    <None Remove="Resources\drawable\button_text_color.xml" />
+    <None Remove="Resources\drawable\camera.xml" />
+    <None Remove="Resources\drawable\card_view_border.xml" />
+    <None Remove="Resources\drawable\carousel_frame.png" />
+    <None Remove="Resources\drawable\category.xml" />
+    <None Remove="Resources\drawable\category_item.xml" />
+    <None Remove="Resources\drawable\Cereals.jpg" />
+    <None Remove="Resources\drawable\charge_the_room.xml" />
+    <None Remove="Resources\drawable\CigarettesCigars.xml" />
+    <None Remove="Resources\drawable\client_inprogress.png" />
+    <None Remove="Resources\drawable\close.xml" />
+    <None Remove="Resources\drawable\cocktailrequest.xml" />
+    <None Remove="Resources\drawable\Cold_Cuts.jpg" />
+    <None Remove="Resources\drawable\credit_card.xml" />
+    <None Remove="Resources\drawable\credit_card_cvv.xml" />
+    <None Remove="Resources\drawable\credit_card_expiration_date.xml" />
+    <None Remove="Resources\drawable\credit_card_front.xml" />
+    <None Remove="Resources\drawable\credit_card_holder.xml" />
+    <None Remove="Resources\drawable\custom_cursor.xml" />
+    <None Remove="Resources\drawable\custom_ripple.xml" />
+    <None Remove="Resources\drawable\custom_ripple_circle.xml" />
+    <None Remove="Resources\drawable\Dairy.jpg" />
+    <None Remove="Resources\drawable\delete.xml" />
+    <None Remove="Resources\drawable\destination.png" />
+    <None Remove="Resources\drawable\destination_location_b.xml" />
+    <None Remove="Resources\drawable\details_fab.xml" />
+    <None Remove="Resources\drawable\donotdisturbrequest.xml" />
+    <None Remove="Resources\drawable\doublebed.xml" />
+    <None Remove="Resources\drawable\drag.xml" />
+    <None Remove="Resources\drawable\earlycheckin.xml" />
+    <None Remove="Resources\drawable\Eggs.jpg" />
+    <None Remove="Resources\drawable\email.xml" />
+    <None Remove="Resources\drawable\error.xml" />
+    <None Remove="Resources\drawable\floral.png" />
+    <None Remove="Resources\drawable\floral_left.xml" />
+    <None Remove="Resources\drawable\floral_right.xml" />
+    <None Remove="Resources\drawable\Fruits.jpg" />
+    <None Remove="Resources\drawable\fullmap.xml" />
+    <None Remove="Resources\drawable\gear.xml" />
+    <None Remove="Resources\drawable\general_border.xml" />
+    <None Remove="Resources\drawable\general_border_light.xml" />
+    <None Remove="Resources\drawable\GiftsSouvenirs.xml" />
+    <None Remove="Resources\drawable\gotomap.xml" />
+    <None Remove="Resources\drawable\hoteinshoprequest.xml" />
+    <None Remove="Resources\drawable\hotel_shop_basket.xml" />
+    <None Remove="Resources\drawable\ic_menu_account.xml" />
+    <None Remove="Resources\drawable\ic_menu_ac_on_demand.xml" />
+    <None Remove="Resources\drawable\ic_menu_administration.xml" />
+    <None Remove="Resources\drawable\ic_menu_amenities.xml" />
+    <None Remove="Resources\drawable\ic_menu_baggage_request.xml" />
+    <None Remove="Resources\drawable\ic_menu_breakfast_in_bed.xml" />
+    <None Remove="Resources\drawable\ic_menu_circle.xml" />
+    <None Remove="Resources\drawable\ic_menu_contact.xml" />
+    <None Remove="Resources\drawable\ic_menu_do_not_disturb.xml" />
+    <None Remove="Resources\drawable\ic_menu_early_check_in.xml" />
+    <None Remove="Resources\drawable\ic_menu_events.xml" />
+    <None Remove="Resources\drawable\ic_menu_home.xml" />
+    <None Remove="Resources\drawable\ic_menu_hotel_shop.xml" />
+    <None Remove="Resources\drawable\ic_menu_info.xml" />
+    <None Remove="Resources\drawable\ic_menu_island.xml" />
+    <None Remove="Resources\drawable\ic_menu_late_check_out.xml" />
+    <None Remove="Resources\drawable\ic_menu_map.xml" />
+    <None Remove="Resources\drawable\ic_menu_meal_request.xml" />
+    <None Remove="Resources\drawable\ic_menu_partner.xml" />
+    <None Remove="Resources\drawable\ic_menu_small_circle.xml" />
+    <None Remove="Resources\drawable\ic_menu_small_circle_solid.xml" />
+    <None Remove="Resources\drawable\ic_menu_small_circle_solid_red.xml" />
+    <None Remove="Resources\drawable\ic_menu_sunbed.xml" />
+    <None Remove="Resources\drawable\ic_menu_thingstodo.xml" />
+    <None Remove="Resources\drawable\ic_menu_transfer_request.xml" />
+    <None Remove="Resources\drawable\ic_menu_wine.xml" />
+    <None Remove="Resources\drawable\ic_navigate_before_white_24dp.xml" />
+    <None Remove="Resources\drawable\ic_navigate_next_white_24dp.xml" />
+    <None Remove="Resources\drawable\ic_notification.xml" />
+    <None Remove="Resources\drawable\Identity.jpg" />
+    <None Remove="Resources\drawable\latecheckout.xml" />
+    <None Remove="Resources\drawable\left_arrow.xml" />
+    <None Remove="Resources\drawable\left_arrow_dark.xml" />
+    <None Remove="Resources\drawable\left_sunbed.xml" />
+    <None Remove="Resources\drawable\loading.xml" />
+    <None Remove="Resources\drawable\loadingdark.xml" />
+    <None Remove="Resources\drawable\logout.xml" />
+    <None Remove="Resources\drawable\map.xml" />
+    <None Remove="Resources\drawable\mattress.xml" />
+    <None Remove="Resources\drawable\MealRequest.jpg" />
+    <None Remove="Resources\drawable\meal_request_fab.xml" />
+    <None Remove="Resources\drawable\meh.xml" />
+    <None Remove="Resources\drawable\Museums.jpg" />
+    <None Remove="Resources\drawable\next_fab.xml" />
+    <None Remove="Resources\drawable\Pastries.jpg" />
+    <None Remove="Resources\drawable\PersonalHygiene.xml" />
+    <None Remove="Resources\drawable\PharmaceuticalProducts.xml" />
+    <None Remove="Resources\drawable\phone.xml" />
+    <None Remove="Resources\drawable\photos.xml" />
+    <None Remove="Resources\drawable\pick_up.png" />
+    <None Remove="Resources\drawable\pick_up_location_a.xml" />
+    <None Remove="Resources\drawable\PoolBackgroundFinal.jpg" />
+    <None Remove="Resources\drawable\PoolDeck.jpg" />
+    <None Remove="Resources\drawable\prev_fab.xml" />
+    <None Remove="Resources\drawable\qr_code.xml" />
+    <None Remove="Resources\drawable\recycler_item_border.xml" />
+    <None Remove="Resources\drawable\remove.xml" />
+    <None Remove="Resources\drawable\requested_services.xml" />
+    <None Remove="Resources\drawable\reserve.xml" />
+    <None Remove="Resources\drawable\reserved.xml" />
+    <None Remove="Resources\drawable\Restaurants.jpg" />
+    <None Remove="Resources\drawable\right_arrow.xml" />
+    <None Remove="Resources\drawable\right_arrow_dark.axml" />
+    <None Remove="Resources\drawable\right_sunbed.xml" />
+    <None Remove="Resources\drawable\rounded_background.xml" />
+    <None Remove="Resources\drawable\rounded_rectangle.xml" />
+    <None Remove="Resources\drawable\rounded_rectangle_dark.xml" />
+    <None Remove="Resources\drawable\rounded_rectangle_dark_and_light.xml" />
+    <None Remove="Resources\drawable\rounded_rectangle_dark_and_light_no_border.xml" />
+    <None Remove="Resources\drawable\rounded_rectangle_light.xml" />
+    <None Remove="Resources\drawable\rounded_rectangle_no_radious.xml" />
+    <None Remove="Resources\drawable\rounded_rectangle_white.xml" />
+    <None Remove="Resources\drawable\Savory.jpg" />
+    <None Remove="Resources\drawable\selected.xml" />
+    <None Remove="Resources\drawable\share.xml" />
+    <None Remove="Resources\drawable\side_nav_bar.xml" />
+    <None Remove="Resources\drawable\signature_pad_background.xml" />
+    <None Remove="Resources\drawable\singlebed.xml" />
+    <None Remove="Resources\drawable\Souvenirs.jpg" />
+    <None Remove="Resources\drawable\speech_bubble_answer.xml" />
+    <None Remove="Resources\drawable\splashhotellogo.png" />
+    <None Remove="Resources\drawable\splash_screen.xml" />
+    <None Remove="Resources\drawable\Spreads.jpg" />
+    <None Remove="Resources\drawable\sunbedrequest.xml" />
+    <None Remove="Resources\drawable\Sweets.jpg" />
+    <None Remove="Resources\drawable\taxi_inprogress.png" />
+    <None Remove="Resources\drawable\top_sunbed.xml" />
+    <None Remove="Resources\drawable\Transportation.jpg" />
+    <None Remove="Resources\drawable\Welcome.jpg" />
+    <None Remove="Resources\drawable\wine_image_loading.png" />
+    <None Remove="Resources\font\Laila.xml" />
+    <None Remove="Resources\font\Laila_Bold.ttf" />
+    <None Remove="Resources\font\Laila_Light.ttf" />
+    <None Remove="Resources\font\Laila_Medium.ttf" />
+    <None Remove="Resources\font\Laila_Regular.ttf" />
+    <None Remove="Resources\font\Laila_SemiBold.ttf" />
+    <None Remove="Resources\layout\activity_ac_on_demand.xml" />
+    <None Remove="Resources\layout\activity_add_bar_menu_item.xml" />
+    <None Remove="Resources\layout\activity_add_breakfast_menu_category.xml" />
+    <None Remove="Resources\layout\activity_add_breakfast_menu_category_photo.xml" />
+    <None Remove="Resources\layout\activity_add_breakfast_menu_item.xml" />
+    <None Remove="Resources\layout\activity_add_meal_menu_category.xml" />
+    <None Remove="Resources\layout\activity_add_meal_menu_item.xml" />
+    <None Remove="Resources\layout\activity_administration.xml" />
+    <None Remove="Resources\layout\activity_amenities_request.xml" />
+    <None Remove="Resources\layout\activity_amentities.xml" />
+    <None Remove="Resources\layout\activity_baggage_request.xml" />
+    <None Remove="Resources\layout\activity_basic_notification.xml" />
+    <None Remove="Resources\layout\activity_basic_service_request_monitor.xml" />
+    <None Remove="Resources\layout\activity_breakfast_request.xml" />
+    <None Remove="Resources\layout\activity_breakfast_requests_monitor.xml" />
+    <None Remove="Resources\layout\activity_breakfast_request_basket.xml" />
+    <None Remove="Resources\layout\activity_breakfast_request_category_items.xml" />
+    <None Remove="Resources\layout\activity_carousel.xml" />
+    <None Remove="Resources\layout\activity_complaints.xml" />
+    <None Remove="Resources\layout\activity_complaints_monitor.xml" />
+    <None Remove="Resources\layout\activity_complaint_respond_monitor.xml" />
+    <None Remove="Resources\layout\activity_contact.xml" />
+    <None Remove="Resources\layout\activity_echeckin_identification_document.xml" />
+    <None Remove="Resources\layout\activity_echeckin_sign.xml" />
+    <None Remove="Resources\layout\activity_echeckin_submit.xml" />
+    <None Remove="Resources\layout\activity_echeckin_terms.xml" />
+    <None Remove="Resources\layout\activity_echekcin_monitor.xml" />
+    <None Remove="Resources\layout\activity_event.xml" />
+    <None Remove="Resources\layout\activity_full_map.xml" />
+    <None Remove="Resources\layout\activity_general_description.xml" />
+    <None Remove="Resources\layout\activity_hotel_shop.xml" />
+    <None Remove="Resources\layout\activity_info_type.xml" />
+    <None Remove="Resources\layout\activity_main.xml" />
+    <None Remove="Resources\layout\activity_meal_request.xml" />
+    <None Remove="Resources\layout\activity_meal_requests_monitor.xml" />
+    <None Remove="Resources\layout\activity_meal_request_basket.xml" />
+    <None Remove="Resources\layout\activity_meal_request_item_details.xml" />
+    <None Remove="Resources\layout\activity_payment.xml" />
+    <None Remove="Resources\layout\activity_payments_monitor.xml" />
+    <None Remove="Resources\layout\activity_payment_method_selection.xml" />
+    <None Remove="Resources\layout\activity_reservations_monitor.xml" />
+    <None Remove="Resources\layout\activity_service_not_implemented.xml" />
+    <None Remove="Resources\layout\activity_service_request_notification.xml" />
+    <None Remove="Resources\layout\activity_settings.xml" />
+    <None Remove="Resources\layout\activity_splash.xml" />
+    <None Remove="Resources\layout\activity_stripe_payment.xml" />
+    <None Remove="Resources\layout\activity_sunbed_request.xml" />
+    <None Remove="Resources\layout\activity_time_picker_service_request.xml" />
+    <None Remove="Resources\layout\activity_title_bar.xml" />
+    <None Remove="Resources\layout\activity_transfer_in_progress_client.xml" />
+    <None Remove="Resources\layout\activity_transfer_in_progress_driver.xml" />
+    <None Remove="Resources\layout\activity_transfer_request.xml" />
+    <None Remove="Resources\layout\activity_transfer_requests_monitor.xml" />
+    <None Remove="Resources\layout\activity_weather_notification.xml" />
+    <None Remove="Resources\layout\activity_wine_request.xml" />
+    <None Remove="Resources\layout\activity_wine_requests_monitor.xml" />
+    <None Remove="Resources\layout\activity_wine_request_basket.xml" />
+    <None Remove="Resources\layout\activity_wine_request_item_details.xml" />
+    <None Remove="Resources\layout\alert_custom_title.xml" />
+    <None Remove="Resources\layout\alert_dialog_basic_service.xml" />
+    <None Remove="Resources\layout\alert_dialog_breakfast_request_basket.xml" />
+    <None Remove="Resources\layout\alert_dialog_map.xml" />
+    <None Remove="Resources\layout\alert_dialog_meal_request_basket.xml" />
+    <None Remove="Resources\layout\alert_dialog_wine_request_basket.xml" />
+    <None Remove="Resources\layout\carousel.xml" />
+    <None Remove="Resources\layout\dialog_fragment_breakfast_request_item.xml" />
+    <None Remove="Resources\layout\fragment_account.xml" />
+    <None Remove="Resources\layout\fragment_anthos.xml" />
+    <None Remove="Resources\layout\fragment_breakfast_requests_monitor_menu.xml" />
+    <None Remove="Resources\layout\fragment_breakfast_requests_monitor_requests.xml" />
+    <None Remove="Resources\layout\fragment_events.xml" />
+    <None Remove="Resources\layout\fragment_faethon.xml" />
+    <None Remove="Resources\layout\fragment_helios.xml" />
+    <None Remove="Resources\layout\fragment_home.xml" />
+    <None Remove="Resources\layout\fragment_house_common.xml" />
+    <None Remove="Resources\layout\fragment_info.xml" />
+    <None Remove="Resources\layout\fragment_meal_requests_monitor_menu.xml" />
+    <None Remove="Resources\layout\fragment_meal_requests_monitor_requests.xml" />
+    <None Remove="Resources\layout\fragment_partners.xml" />
+    <None Remove="Resources\layout\fragment_requested_services.xml" />
+    <None Remove="Resources\layout\fragment_services.xml" />
+    <None Remove="Resources\layout\fragment_thingstodo.xml" />
+    <None Remove="Resources\layout\fragment_thingstodomap.xml" />
+    <None Remove="Resources\layout\fragment_thingstodo_item.xml" />
+    <None Remove="Resources\layout\fragment_verify_reservation.xml" />
+    <None Remove="Resources\layout\fragment_wine_requests_monitor_menu.xml" />
+    <None Remove="Resources\layout\fragment_wine_requests_monitor_requests.xml" />
+    <None Remove="Resources\layout\holder_add_menu_category.xml" />
+    <None Remove="Resources\layout\holder_amentity_group_header.xml" />
+    <None Remove="Resources\layout\holder_amentity_group_item.xml" />
+    <None Remove="Resources\layout\holder_basic_service_request_monitor_item.xml" />
+    <None Remove="Resources\layout\holder_breakfast_request_category.xml" />
+    <None Remove="Resources\layout\holder_breakfast_request_category_items.xml" />
+    <None Remove="Resources\layout\holder_breakfast_request_monitor_item.xml" />
+    <None Remove="Resources\layout\holder_breakfast_request_monitor_menu_category_item.xml" />
+    <None Remove="Resources\layout\holder_breakfast_request_monitor_menu_item.xml" />
+    <None Remove="Resources\layout\holder_breakfast_request_order_item.xml" />
+    <None Remove="Resources\layout\holder_carousel.xml" />
+    <None Remove="Resources\layout\holder_complaints_monitor_complaint_item.xml" />
+    <None Remove="Resources\layout\holder_event.xml" />
+    <None Remove="Resources\layout\holder_gallery.xml" />
+    <None Remove="Resources\layout\holder_hotel_shop_products.xml" />
+    <None Remove="Resources\layout\holder_infoitem.xml" />
+    <None Remove="Resources\layout\holder_meal_request_category_item.xml" />
+    <None Remove="Resources\layout\holder_meal_request_header_item.xml" />
+    <None Remove="Resources\layout\holder_meal_request_item.xml" />
+    <None Remove="Resources\layout\holder_meal_request_monitor_item.xml" />
+    <None Remove="Resources\layout\holder_meal_request_monitor_menu_category_item.xml" />
+    <None Remove="Resources\layout\holder_meal_request_monitor_menu_item.xml" />
+    <None Remove="Resources\layout\holder_meal_request_order_item.xml" />
+    <None Remove="Resources\layout\holder_requested_services_request_item.xml" />
+    <None Remove="Resources\layout\holder_sleeping_arrangement.xml" />
+    <None Remove="Resources\layout\holder_sunbed_request_non_reservable_item.xml" />
+    <None Remove="Resources\layout\holder_sunbed_request_reservable_item.xml" />
+    <None Remove="Resources\layout\holder_transfer_request_monitor_item.xml" />
+    <None Remove="Resources\layout\holder_wine_request_monitor_item.xml" />
+    <None Remove="Resources\layout\holder_wine_request_monitor_menu_category_item.xml" />
+    <None Remove="Resources\layout\holder_wine_request_monitor_menu_item.xml" />
+    <None Remove="Resources\layout\holder_wine_request_order_item.xml" />
+    <None Remove="Resources\layout\holder_wine_request_products.xml" />
+    <None Remove="Resources\layout\nav_header_main.xml" />
+    <None Remove="Resources\layout\signature_pad_layout.axml" />
+    <None Remove="Resources\layout\transfer_request_view_pager_destination_item.xml" />
+    <None Remove="Resources\layout\transfer_request_view_pager_pick_up_item.xml" />
+    <None Remove="Resources\layout\transfer_request_view_pager_submit_request_item.xml" />
+    <None Remove="Resources\menu\bottom_navigation_main.xml" />
+    <None Remove="Resources\menu\mykonos_menu_main.xml" />
+    <None Remove="Resources\mipmap-hdpi\ic_launcher.png" />
+    <None Remove="Resources\mipmap-hdpi\ic_launcher_round.png" />
+    <None Remove="Resources\mipmap-mdpi\ic_launcher.png" />
+    <None Remove="Resources\mipmap-mdpi\ic_launcher_round.png" />
+    <None Remove="Resources\mipmap-xhdpi\ic_launcher.png" />
+    <None Remove="Resources\mipmap-xhdpi\ic_launcher_round.png" />
+    <None Remove="Resources\mipmap-xxhdpi\ic_launcher.png" />
+    <None Remove="Resources\mipmap-xxhdpi\ic_launcher_round.png" />
+    <None Remove="Resources\mipmap-xxxhdpi\ic_launcher.png" />
+    <None Remove="Resources\mipmap-xxxhdpi\ic_launcher_round.png" />
+    <None Remove="Resources\values\attrs.xml" />
+    <None Remove="Resources\values\colors.xml" />
+    <None Remove="Resources\values\dimens.xml" />
+    <None Remove="Resources\values\drawables.xml" />
+    <None Remove="Resources\values\ic_launcher_background.xml" />
+    <None Remove="Resources\values\integer.xml" />
+    <None Remove="Resources\values\signature_pad_defaults.xml" />
+    <None Remove="Resources\values\strings.xml" />
+    <None Remove="Resources\values\styles.xml" />
+    <None Remove="Resources\xml\file_paths.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\beep.mp3" />
+  </ItemGroup>
+  <ItemGroup>
+    <GoogleServicesJson Include="google-services.json">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </GoogleServicesJson>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Framework\Framework.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Autofac" Version="6.4.0" />
+    <PackageReference Include="Com.Airbnb.Android.Lottie" Version="4.2.2" />
+    <PackageReference Include="Google.Apis.Auth" Version="1.57.0" />
+    <PackageReference Include="Microcharts" Version="0.9.5.9" />
+    <PackageReference Include="Microsoft.AppCenter.Analytics" Version="4.5.1" />
+    <PackageReference Include="Microsoft.AppCenter.Crashes" Version="4.5.1" />
+    <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="6.0.1" />
+    <PackageReference Include="MonkeyCache.FileStore" Version="1.6.3" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
+    <PackageReference Include="Plugin.Fingerprint" Version="2.1.5" />
+    <PackageReference Include="Stripe.net" Version="39.105.0" />
+    <PackageReference Include="System.Net.Http" Version="4.3.4" />
+    <PackageReference Include="System.Reactive" Version="5.0.0" />
+    <PackageReference Include="System.Threading.Tasks.Extensions" Version="4.5.4" />
+    <PackageReference Include="Xam.Plugin.SimpleAudioPlayer" Version="1.6.0" />
+    <PackageReference Include="Xamarin.Android.Binding.InstallReferrer" Version="2.2.0" />
+    <PackageReference Include="Xamarin.AndroidX.Browser" Version="1.3.0.10" />
+    <PackageReference Include="Xamarin.AndroidX.ConstraintLayout" Version="2.1.4.1" />
+    <PackageReference Include="Xamarin.AndroidX.Fragment" Version="1.4.1.2" />
+    <PackageReference Include="Xamarin.AndroidX.Legacy.Support.Core.UI" Version="1.0.0.15" />
+    <PackageReference Include="Xamarin.AndroidX.Lifecycle.LiveData" Version="2.4.1.2" />
+    <PackageReference Include="Xamarin.AndroidX.MediaRouter" Version="1.3.0.1" />
+    <PackageReference Include="Xamarin.AndroidX.Migration" Version="1.0.10" />
+    <PackageReference Include="Xamarin.AndroidX.Work.Runtime" Version="2.7.1.4" />
+    <PackageReference Include="Xamarin.Azure.NotificationHubs.Android" Version="1.1.4.1" />
+    <PackageReference Include="Xamarin.Essentials" Version="1.7.3" />
+    <PackageReference Include="Xamarin.FFImageLoading" Version="2.4.11.982" />
+    <PackageReference Include="Xamarin.Firebase.Auth" Version="120.0.2" />
+    <PackageReference Include="Xamarin.Firebase.Database" Version="119.6.0" />
+    <PackageReference Include="Xamarin.Firebase.Messaging" Version="121.0.1" />
+    <PackageReference Include="Xamarin.Google.Android.Material" Version="1.6.1.1" />
+    <PackageReference Include="Xamarin.Google.Dagger" Version="2.41.0.2" />
+    <PackageReference Include="Xamarin.GooglePlayServices.Base" Version="118.0.1.1" />
+    <PackageReference Include="Xamarin.GooglePlayServices.Location" Version="119.0.1.1" />
+    <PackageReference Include="Xamarin.GooglePlayServices.Maps" Version="118.0.2.1" />
+    <PackageReference Include="ZXing.Net.Mobile" Version="3.0.0-beta5" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProguardConfiguration Include="proguard.cfg" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Update="Resources\layout\activity_ac_on_demand.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_add_bar_menu_item.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_add_breakfast_menu_category.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_add_breakfast_menu_category_photo.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_add_breakfast_menu_item.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_add_meal_menu_category.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_add_meal_menu_item.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_administration.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_amenities_request.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_amentities.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_baggage_request.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_basic_notification.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_basic_service_request_monitor.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_breakfast_request.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_breakfast_requests_monitor.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_breakfast_request_basket.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_breakfast_request_category_items.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_carousel.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_complaints.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_complaints_monitor.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_complaint_respond_monitor.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_contact.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_echeckin_identification_document.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_echeckin_sign.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_echeckin_submit.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_echeckin_terms.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_echekcin_monitor.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_event.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_full_map.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_general_description.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_hotel_shop.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_info_type.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_main.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_meal_request.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_meal_requests_monitor.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_meal_request_basket.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_meal_request_item_details.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_payment.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_payments_monitor.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_payment_method_selection.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_reservations_monitor.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_service_not_implemented.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_service_request_notification.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_settings.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_splash.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_stripe_payment.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_sunbed_request.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_time_picker_service_request.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_title_bar.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_transfer_in_progress_client.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_transfer_in_progress_driver.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_transfer_request.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_transfer_requests_monitor.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_weather_notification.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_wine_request.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_wine_requests_monitor.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_wine_request_basket.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\activity_wine_request_item_details.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\alert_custom_title.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\alert_dialog_basic_service.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\alert_dialog_breakfast_request_basket.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\alert_dialog_map.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\alert_dialog_meal_request_basket.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\alert_dialog_wine_request_basket.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\carousel.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\dialog_fragment_breakfast_request_item.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\fragment_account.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\fragment_anthos.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\fragment_breakfast_requests_monitor_menu.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\fragment_breakfast_requests_monitor_requests.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\fragment_events.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\fragment_faethon.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\fragment_helios.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\fragment_home.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\fragment_house_common.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\fragment_info.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\fragment_meal_requests_monitor_menu.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\fragment_meal_requests_monitor_requests.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\fragment_partners.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\fragment_requested_services.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\fragment_services.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\fragment_thingstodo.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\fragment_thingstodomap.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\fragment_thingstodo_item.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\fragment_verify_reservation.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\fragment_wine_requests_monitor_menu.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\fragment_wine_requests_monitor_requests.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_add_menu_category.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_amentity_group_header.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_amentity_group_item.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_basic_service_request_monitor_item.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_breakfast_request_category.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_breakfast_request_category_items.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_breakfast_request_monitor_item.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_breakfast_request_monitor_menu_category_item.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_breakfast_request_monitor_menu_item.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_breakfast_request_order_item.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_carousel.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_complaints_monitor_complaint_item.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_event.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_gallery.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_hotel_shop_products.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_infoitem.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_meal_request_category_item.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_meal_request_header_item.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_meal_request_item.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_meal_request_monitor_item.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_meal_request_monitor_menu_category_item.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_meal_request_monitor_menu_item.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_meal_request_order_item.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_requested_services_request_item.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_sleeping_arrangement.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_sunbed_request_non_reservable_item.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_sunbed_request_reservable_item.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_transfer_request_monitor_item.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_wine_request_monitor_item.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_wine_request_monitor_menu_category_item.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_wine_request_monitor_menu_item.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_wine_request_order_item.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\holder_wine_request_products.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\nav_header_main.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\signature_pad_layout.axml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\transfer_request_view_pager_destination_item.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\transfer_request_view_pager_pick_up_item.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\layout\transfer_request_view_pager_submit_request_item.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\mipmap-anydpi-v26\ic_launcher.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\mipmap-anydpi-v26\ic_launcher_round.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\mipmap-hdpi\ic_launcher.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\mipmap-hdpi\ic_launcher_round.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\mipmap-mdpi\ic_launcher.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\mipmap-mdpi\ic_launcher_round.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\mipmap-xhdpi\ic_launcher.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\mipmap-xhdpi\ic_launcher_round.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\mipmap-xxhdpi\ic_launcher.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\mipmap-xxhdpi\ic_launcher_round.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\mipmap-xxxhdpi\ic_launcher.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\mipmap-xxxhdpi\ic_launcher_round.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\values\attrs.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\values\colors.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\values\dimens.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\values\drawables.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\values\ic_launcher_background.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\values\integer.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\values\signature_pad_defaults.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\values\strings.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+    <AndroidResource Update="Resources\values\styles.xml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </AndroidResource>
+  </ItemGroup>
 </Project>

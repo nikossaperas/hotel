@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView    
+    android:id="@+id/holder_complaints_monitor_item_complaint_cardview"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardElevation="4dp"
+    app:cardCornerRadius="4dp"
+    app:cardBackgroundColor="@color/colorBackground">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="4dp">
+        
+        <TextView
+            android:id="@+id/holder_complaints_monitor_item_complaint_title_textview"
+            android:layout_width="0dp"            
+            android:layout_height="wrap_content"
+            android:textColor="@color/colorPrimary"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:gravity="left"           
+            android:singleLine="true"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/holder_complaints_monitor_item_reply_image_view"/>
+
+        <TextView
+            android:id="@+id/holder_complaints_monitor_item_complaint_textview"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"            
+            android:textColor="@color/colorPrimary"
+            android:textSize="14sp"           
+            android:singleLine="false"
+            android:fontFamily="@font/laila"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/holder_complaints_monitor_item_complaint_title_textview"
+            app:layout_constraintEnd_toStartOf="@+id/holder_complaints_monitor_item_reply_image_view"/>
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/holder_complaints_monitor_item_reply_image_view"
+            android:layout_width="24dp"
+            android:layout_height="24dp"            
+            app:srcCompat="@drawable/right_arrow_dark"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.cardview.widget.CardView>	

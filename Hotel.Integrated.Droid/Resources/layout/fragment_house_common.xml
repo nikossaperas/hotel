@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>     
+<androidx.constraintlayout.widget.ConstraintLayout	
+	                xmlns:android="http://schemas.android.com/apk/res/android"
+                    xmlns:app="http://schemas.android.com/apk/res-auto"
+                    xmlns:tools="http://schemas.android.com/tools"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content">
+
+				<androidx.constraintlayout.widget.Guideline
+                android:id="@+id/house_start_guideline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.25" />
+				
+				<androidx.constraintlayout.widget.Guideline
+                android:id="@+id/house_middle_guideline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.50" />
+
+				<TextView
+					android:id="@+id/general_description_textview"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:textColor="@android:color/white"
+                    android:textSize="16sp"
+					android:fontFamily="@font/laila"
+		            android:layout_marginTop="20dp"
+		            android:paddingLeft="5dp"
+		            android:paddingRight="5dp"
+					android:maxLines="4"
+	                android:ellipsize="end"
+	                android:singleLine="false"
+				    app:layout_constraintStart_toStartOf="parent"
+ 					app:layout_constraintEnd_toEndOf="parent"
+					app:layout_constraintTop_toTopOf="parent"/>
+
+				<TextView
+					android:id="@+id/general_description_more_textview"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"				
+					android:text="@string/more"
+			        android:textColor="@android:color/white"  
+                    android:background="@drawable/custom_ripple"
+		            android:textSize="16sp"
+					android:fontFamily="@font/laila"
+					android:textStyle="bold"
+					android:lines="1"
+	                android:singleLine="true"
+		            android:layout_marginTop="5dp"
+		            android:layout_marginRight="5dp"
+				    app:layout_constraintEnd_toEndOf="parent"
+					app:layout_constraintTop_toBottomOf="@+id/general_description_textview"/>
+	
+				<androidx.appcompat.widget.AppCompatImageView
+						android:id="@+id/floral_imageView"
+						android:layout_width="0dp"
+						android:layout_height="0dp"
+						android:layout_margin="0dp"
+						android:padding="0dp"
+						app:layout_constraintDimensionRatio="h 8,3"
+						android:scaleType="fitCenter"
+						app:layout_constraintTop_toBottomOf="@+id/general_description_more_textview"
+						app:layout_constraintStart_toStartOf="@+id/house_start_guideline"
+ 						app:layout_constraintEnd_toEndOf="@+id/house_end_guideline"  		
+						app:srcCompat="@drawable/floral"/>  
+	
+				<TextView
+					android:id="@+id/amentities_title_textview"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:fontFamily="@font/laila"
+					android:text="@string/amentities"
+					android:textColor="@android:color/white"
+		            android:textSize="18sp"
+					android:textStyle="bold"
+					android:lines="1"
+	                android:singleLine="true"
+					app:layout_constraintStart_toStartOf="parent"	
+					app:layout_constraintEnd_toEndOf="parent"  
+					app:layout_constraintTop_toBottomOf="@+id/floral_imageView"/>
+
+				<TextView
+					android:id="@+id/amentities_column1_textview"
+					android:layout_width="0dp"
+					android:layout_height="wrap_content"					
+					android:fontFamily="@font/laila"					
+					android:textColor="@android:color/white"
+		            android:textSize="16sp"
+					app:layout_constraintStart_toStartOf="parent"	
+					app:layout_constraintEnd_toEndOf="@+id/house_middle_guideline"  	
+					app:layout_constraintTop_toBottomOf="@+id/amentities_title_textview"/>
+				
+				<TextView
+					android:id="@+id/amentities_column2_textview"
+					android:layout_width="0dp"
+					android:layout_height="wrap_content"				
+					android:fontFamily="@font/laila"					
+					android:textColor="@android:color/white"
+		            android:textSize="16sp"
+					app:layout_constraintStart_toStartOf="@+id/house_middle_guideline"	
+					app:layout_constraintEnd_toEndOf="parent"  	
+					app:layout_constraintTop_toBottomOf="@+id/amentities_title_textview"/>
+
+				<androidx.constraintlayout.widget.Barrier
+					android:id="@+id/amentities_columns_barrier"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					app:barrierDirection="bottom"					
+					app:constraint_referenced_ids="amentities_column1_textview,amentities_column2_textview" />
+
+				<TextView
+					android:id="@+id/amentities_more_textview"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:fontFamily="@font/laila"
+					android:text="@string/more"
+					android:textColor="@android:color/white"
+                    android:background="@drawable/custom_ripple"
+		            android:textSize="16sp"
+					android:textStyle="bold"
+					android:lines="1"
+	                android:singleLine="true"
+		            android:layout_marginTop="5dp"
+		            android:layout_marginRight="5dp"
+				    app:layout_constraintEnd_toEndOf="parent"
+					app:layout_constraintTop_toBottomOf="@+id/amentities_columns_barrier"/>
+				
+				<TextView
+					android:id="@+id/sleeping_arrangements_title_textview"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:fontFamily="@font/laila"
+					android:text="@string/sleeping_arrangements"
+					android:textColor="@android:color/white"
+		            android:textSize="18sp"
+					android:textStyle="bold"
+					android:lines="1"
+	                android:singleLine="true"
+					app:layout_constraintStart_toStartOf="parent"	
+					app:layout_constraintEnd_toEndOf="parent"  
+					app:layout_constraintTop_toBottomOf="@+id/amentities_more_textview"/>
+
+                <androidx.recyclerview.widget.RecyclerView
+				    android:id="@+id/sleeping_arrangements_recyclerView"
+				    android:layout_width="match_parent"
+				    android:layout_height="wrap_content"
+					android:paddingLeft="10dp"
+			        android:paddingRight="10dp"
+					android:paddingTop="5dp"
+					android:paddingBottom="5dp"
+					app:layout_constraintStart_toStartOf="parent"
+ 				    app:layout_constraintEnd_toEndOf="parent"
+					android:overScrollMode="never"
+		            app:layout_constraintTop_toBottomOf="@+id/sleeping_arrangements_title_textview"/>	
+
+	            <androidx.constraintlayout.widget.Guideline
+					android:id="@+id/house_end_guideline"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:orientation="vertical"
+					app:layout_constraintGuide_percent="0.75" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

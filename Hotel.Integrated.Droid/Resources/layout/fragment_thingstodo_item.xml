@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+	<Hotel.Droid.CustomViews.ParallaxScrollView
+		android:id="@+id/mainitem_scrollView"
+		android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:orientation="vertical">
+			
+			<RelativeLayout
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content">
+				
+				
+                <androidx.appcompat.widget.AppCompatImageView
+				    android:id="@+id/mainitem_imageView"
+				    android:layout_width="match_parent"
+				    android:layout_height="280dp"
+		       	    android:scaleType="centerCrop"/>  
+
+				
+				<View
+					android:layout_width="match_parent"
+					android:background="#48232324"
+					android:layout_height="280dp"/>
+
+				<TextView
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_centerHorizontal="true"
+					android:layout_alignParentBottom="true"
+					android:paddingBottom="20dp"
+					android:textColor="@color/colorPrimary"
+					android:textSize="18dp"
+					android:id="@+id/mainitem_title"/>
+
+			</RelativeLayout>
+
+			<RelativeLayout
+				android:layout_width="match_parent"
+				android:paddingLeft="15dp"
+				android:paddingRight="15dp"
+				android:paddingTop="15dp"
+				android:layout_height="match_parent">
+               
+                    <LinearLayout
+			        android:layout_width="match_parent"
+			        android:layout_height="match_parent"
+			        android:orientation="vertical">
+
+                     <!--One--> 
+                        <TextView
+                            android:id="@+id/mainitem_title_one"
+					        android:layout_width="wrap_content"
+					        android:layout_height="wrap_content"
+					        android:textColor="@color/colorPrimary"
+                            android:fontFamily="@font/laila"
+					        android:textStyle="bold"
+                            android:textSize="15dp"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginBottom="5dp"/>
+
+                        <TextView
+                            android:id="@+id/mainitem_description_one"
+					        android:layout_width="wrap_content"
+					        android:layout_height="wrap_content"					    
+                            android:layout_marginBottom="5dp" 
+					        android:textColor="@color/colorPrimary"
+					        android:fontFamily="@font/laila"                           
+					        android:textSize="15dp"/>
+
+                        <TextView
+					        android:id="@+id/mainitem_more_one"
+					        android:layout_width="wrap_content"
+					        android:layout_height="wrap_content"				
+					        android:text="@string/more"
+			                android:textColor="@color/colorPrimary"  
+                            android:background="@drawable/custom_ripple"
+		                    android:textSize="16sp"
+					        android:fontFamily="@font/laila"
+					        android:textStyle="bold"
+					        android:lines="1"
+	                        android:singleLine="true"
+		                    android:layout_marginTop="5dp"
+		                    android:layout_marginRight="5dp"/>
+
+                     <!--Two--> 
+                        <TextView
+                            android:id="@+id/mainitem_title_two"
+					        android:layout_width="wrap_content"
+					        android:layout_height="wrap_content"
+					        android:textColor="@color/colorPrimary"
+                            android:fontFamily="@font/laila"
+					        android:textStyle="bold"
+                            android:textSize="15dp"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginBottom="5dp"/>
+
+                        <TextView
+                            android:id="@+id/mainitem_description_two"
+					        android:layout_width="wrap_content"
+					        android:layout_height="wrap_content"					    
+                            android:layout_marginBottom="5dp"                           
+					        android:textColor="@color/colorPrimary"
+					        android:fontFamily="@font/laila"
+					        android:textSize="15dp"/>
+
+                        <TextView
+					        android:id="@+id/mainitem_more_two"
+					        android:layout_width="wrap_content"
+					        android:layout_height="wrap_content"				
+					        android:text="@string/more"
+			                android:textColor="@color/colorPrimary"  
+                            android:background="@drawable/custom_ripple"
+		                    android:textSize="16sp"
+					        android:fontFamily="@font/laila"
+					        android:textStyle="bold"
+					        android:lines="1"
+	                        android:singleLine="true"
+		                    android:layout_marginTop="5dp"
+		                    android:layout_marginRight="5dp"
+                            android:layout_marginBottom="10dp"/>
+
+                    <!--Three--> 
+                        <TextView
+                            android:id="@+id/mainitem_title_three"
+					        android:layout_width="wrap_content"
+					        android:layout_height="wrap_content"
+					        android:textColor="@color/colorPrimary"
+                            android:fontFamily="@font/laila"
+					        android:textStyle="bold"
+                            android:textSize="15dp"
+                             android:layout_marginTop="10dp"
+                            android:layout_marginBottom="5dp"/>
+
+                        <TextView
+                            android:id="@+id/mainitem_description_three"
+					        android:layout_width="wrap_content"
+					        android:layout_height="wrap_content"					    
+                            android:layout_marginBottom="5dp" 
+					        android:textColor="@color/colorPrimary"
+					        android:fontFamily="@font/laila"
+					        android:textSize="15dp"/>
+
+                        <TextView
+					        android:id="@+id/mainitem_more_three"
+					        android:layout_width="wrap_content"
+					        android:layout_height="wrap_content"				
+					        android:text="@string/more"
+			                android:textColor="@color/colorPrimary"  
+                            android:background="@drawable/custom_ripple"
+		                    android:textSize="16sp"
+					        android:fontFamily="@font/laila"
+					        android:textStyle="bold"
+					        android:lines="1"
+	                        android:singleLine="true"
+		                    android:layout_marginTop="5dp"
+		                    android:layout_marginRight="5dp"
+                            android:layout_marginBottom="10dp"/> 
+
+                        <!--Four-->        
+                        <TextView
+                            android:id="@+id/mainitem_title_four"
+					        android:layout_width="wrap_content"
+					        android:layout_height="wrap_content"
+					        android:textColor="@color/colorPrimary"
+                            android:fontFamily="@font/laila"
+					        android:textStyle="bold"
+                            android:textSize="15dp"
+                             android:layout_marginTop="10dp"
+                            android:layout_marginBottom="5dp"/>
+
+                        <TextView
+                            android:id="@+id/mainitem_description_four"
+					        android:layout_width="wrap_content"
+					        android:layout_height="wrap_content"					    
+                            android:layout_marginBottom="5dp"   
+					        android:textColor="@color/colorPrimary"
+					        android:fontFamily="@font/laila"
+					        android:textSize="15dp"/>
+
+                        <TextView
+					        android:id="@+id/mainitem_more_four"
+					        android:layout_width="wrap_content"
+					        android:layout_height="wrap_content"				
+					        android:text="@string/more"
+			                android:textColor="@color/colorPrimary"  
+                            android:background="@drawable/custom_ripple"
+		                    android:textSize="16sp"
+					        android:fontFamily="@font/laila"
+					        android:textStyle="bold"
+					        android:lines="1"
+	                        android:singleLine="true"
+		                    android:layout_marginTop="5dp"
+		                    android:layout_marginRight="5dp"
+                            android:layout_marginBottom="10dp"/> 
+
+                     <!--Five-->        
+                        <TextView
+                            android:id="@+id/mainitem_title_five"
+					        android:layout_width="wrap_content"
+					        android:layout_height="wrap_content"
+					        android:textColor="@color/colorPrimary"
+                            android:fontFamily="@font/laila"
+					        android:textStyle="bold"
+                            android:textSize="15dp"
+                             android:layout_marginTop="10dp"
+                            android:layout_marginBottom="5dp"/>
+
+                        <TextView
+                            android:id="@+id/mainitem_description_five"
+					        android:layout_width="wrap_content"
+					        android:layout_height="wrap_content"					    
+                            android:layout_marginBottom="5dp"   
+					        android:textColor="@color/colorPrimary"
+					        android:fontFamily="@font/laila"
+					        android:textSize="15dp"/>
+
+                        <TextView
+					        android:id="@+id/mainitem_more_five"
+					        android:layout_width="wrap_content"
+					        android:layout_height="wrap_content"				
+					        android:text="@string/more"
+			                android:textColor="@color/colorPrimary"  
+                            android:background="@drawable/custom_ripple"
+		                    android:textSize="16sp"
+					        android:fontFamily="@font/laila"
+					        android:textStyle="bold"
+					        android:lines="1"
+	                        android:singleLine="true"
+		                    android:layout_marginTop="5dp"
+		                    android:layout_marginRight="5dp"
+                            android:layout_marginBottom="10dp"/> 
+
+                      <!--Six-->        
+                        <TextView
+                            android:id="@+id/mainitem_title_six"
+					        android:layout_width="wrap_content"
+					        android:layout_height="wrap_content"
+					        android:textColor="@color/colorPrimary"
+                            android:fontFamily="@font/laila"
+					        android:textStyle="bold"
+                            android:textSize="15dp"
+                             android:layout_marginTop="10dp"
+                            android:layout_marginBottom="5dp"/>
+
+                        <TextView
+                            android:id="@+id/mainitem_description_six"
+					        android:layout_width="wrap_content"
+					        android:layout_height="wrap_content"					    
+                            android:layout_marginBottom="5dp"   
+					        android:textColor="@color/colorPrimary"
+					        android:fontFamily="@font/laila"
+					        android:textSize="15dp"/>
+
+                        <TextView
+					        android:id="@+id/mainitem_more_six"
+					        android:layout_width="wrap_content"
+					        android:layout_height="wrap_content"				
+					        android:text="@string/more"
+			                android:textColor="@color/colorPrimary"  
+                            android:background="@drawable/custom_ripple"
+		                    android:textSize="16sp"
+					        android:fontFamily="@font/laila"
+					        android:textStyle="bold"
+					        android:lines="1"
+	                        android:singleLine="true"
+		                    android:layout_marginTop="5dp"
+		                    android:layout_marginRight="5dp"
+                            android:layout_marginBottom="10dp"/> 
+
+                      <!--Seven-->        
+                        <TextView
+                            android:id="@+id/mainitem_title_seven"
+					        android:layout_width="wrap_content"
+					        android:layout_height="wrap_content"
+					        android:textColor="@color/colorPrimary"
+                            android:fontFamily="@font/laila"
+					        android:textStyle="bold"
+                            android:textSize="15dp"
+                             android:layout_marginTop="10dp"
+                            android:layout_marginBottom="5dp"/>
+
+                        <TextView
+                            android:id="@+id/mainitem_description_seven"
+					        android:layout_width="wrap_content"
+					        android:layout_height="wrap_content"					    
+                            android:layout_marginBottom="5dp"   
+					        android:textColor="@color/colorPrimary"
+					        android:fontFamily="@font/laila"
+					        android:textSize="15dp"/>
+
+                        <TextView
+					        android:id="@+id/mainitem_more_seven"
+					        android:layout_width="wrap_content"
+					        android:layout_height="wrap_content"				
+					        android:text="@string/more"
+			                android:textColor="@color/colorPrimary"  
+                            android:background="@drawable/custom_ripple"
+		                    android:textSize="16sp"
+					        android:fontFamily="@font/laila"
+					        android:textStyle="bold"
+					        android:lines="1"
+	                        android:singleLine="true"
+		                    android:layout_marginTop="5dp"
+		                    android:layout_marginRight="5dp"
+                            android:layout_marginBottom="10dp"/> 
+
+                    </LinearLayout> 
+				
+			</RelativeLayout>
+
+		</LinearLayout> 
+
+	</Hotel.Droid.CustomViews.ParallaxScrollView>
+
+</LinearLayout>
