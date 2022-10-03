@@ -23,7 +23,7 @@ namespace Api.Controllers
 		[Route("StoreECheckInData")]
 		[HttpPost]
 		[Authorize(new[] { Enums.Role.MobileClient })]
-		[RequireHttps]
+		//[RequireHttps]
 		public IActionResult StoreECheckInData([FromBody] ECheckInModel eCheckInModel)
 		{
 			try
@@ -40,7 +40,7 @@ namespace Api.Controllers
 
 		[Route("HasCustomerECheckedIn/{reservationCode}")]
 		[HttpGet]
-		[RequireHttps]
+		//[RequireHttps]
 		[Authorize(new[] { Enums.Role.MobileClient })]
 		public async Task<IActionResult> HasCustomerECheckedIn(string reservationCode)
 		{
@@ -57,7 +57,7 @@ namespace Api.Controllers
 
         [Route("CheckECheckinDocumentsExist/{reservationCode}")]
         [HttpGet]
-        [RequireHttps]
+        //[RequireHttps]
         [Authorize(new[] { Enums.Role.PartnersAdministrator })]
         public async Task<IActionResult> CheckECheckinDocumentsExist(string reservationCode)
         {
@@ -74,7 +74,7 @@ namespace Api.Controllers
 
         [Route("GetECheckInData/{reservationCode}")]
 		[HttpGet]		 
-		[RequireHttps]
+		//[RequireHttps]
 		[Authorize(Enums.Role.PartnersAdministrator)]
 		public async Task<IActionResult> GetECheckInData(string reservationCode)
 		{
@@ -91,7 +91,7 @@ namespace Api.Controllers
 
 		[Route("DeleteECheckInData/{reservationCode}")]
 		[HttpGet]
-		[RequireHttps]
+		//[RequireHttps]
 		[Authorize(new[] { Enums.Role.MobileClient })]
 		public async Task<IActionResult> DeleteECheckInData(string reservationCode)
 		{

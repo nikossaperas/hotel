@@ -1,0 +1,126 @@
+﻿@{
+    Layout = null;
+}
+@model Framework.Models.Complaint
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hotel Services Monitor</title>
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/jquery-ui.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/font-awesome.min.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/replytocomplaint.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/snackbar.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/spinner.css">
+
+    <style>
+        .fontawasomeicon {
+            float: right;
+            margin-right: 6px;
+            margin-top: -60px;
+            position: relative;
+            z-index: 2;
+            color: #1fb5bf;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="bodytablewrapper">
+
+        <button id="backbutton" class="roundbutton backbuttonposition">
+            <img src="../../Images/ServiceIcons/ic_back.svg" alt="Details" width="30" height="30">
+        </button>
+
+        <div class="bodytable">
+
+            <form autocomplete="off" id="ReplyToComplaintForm">
+
+                <h2 id="monitorTitle" class="monitorTitle">Reply To Complaint</h2>
+
+                <br />
+
+                <div style="overflow-y: auto; height:265px;text-align:center">
+                    @Html.Raw(Model.Message)
+                </div>
+
+                <div style="overflow-y: auto; height:265px;">
+                    @Html.TextAreaFor(model => model.Reply, new { @id = "replayToComplaintFormReply", @style = "height:265px;width:100%" })
+                </div>
+
+                @Html.HiddenFor(model=>model.Status, new {@id="replayToComplaintStatus"})
+                @Html.HiddenFor(model=>model.Id, new {@id="replayToComplaintComplaintId"})
+
+                <div id="ServicesWrapper" style="margin-top:10px;overflow:auto">
+
+                    <div id="ServicesTable" class="table servicestable">
+                        <div id="tablerowwrapper" class="tablerowwrapper">
+                            <div class="tablerow">
+                                <div class="tablecellone">
+                                    <div class="tablecellwrapper">
+                                        <div class="buttons">
+                                            <div class="buttonspinnercontainer">
+                                                <div class="buttonwrapper">
+                                                    <button type="button" id="btnIgnore" class="displayitembutton btnignore">Ignore</button>
+                                                    <div class="buttonwrapper buttonoverlay">
+                                                        <div id="spinnerignore" style="display:none;text-align:center" class="loading-2">
+                                                            <div class="spinner">
+                                                                <div class="circle circle-1">
+                                                                    <div class="circle-inner circle-1-inner-white"></div>
+                                                                </div>
+                                                                <div class="circle circle-2">
+                                                                    <div class="circle-inner circle-2-inner-white"></div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="buttonspinnercontainer">
+                                                <div class="buttonwrapper">
+                                                    <button type="button" id="btnReply" class="displayitembutton btndecline">Reply</button>
+                                                    <div class="buttonwrapper buttonoverlay">
+                                                        <div id="spinnerreply" style="display: none; text-align: center"
+                                                             class="loading-2">
+                                                            <div class="spinner">
+                                                                <div class="circle circle-1">
+                                                                    <div class="circle-inner circle-1-inner-white"></div>
+                                                                </div>
+                                                                <div class="circle circle-2">
+                                                                    <div class="circle-inner circle-2-inner-white"></div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div id="snackbar"></div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="~/ViewsAssets/Scripts/common.js"></script>
+    <script src="~/ViewsAssets/Scripts/jquery.min.js"></script>
+    <script src="~/ViewsAssets/Scripts/js.cookie.min.js"></script>
+    <script src="~/ViewsAssets/Scripts/jquery-ui.js"></script>
+    <script src="~/ViewsAssets/Scripts/json2html.js"></script>
+    <script src="~/ViewsAssets/Scripts/replytocomplaint.js"></script>
+    <script src="~/ViewsAssets/Scripts/snackbar.js"></script>
+    <script src="~/ViewsAssets/Scripts/common.js"></script>
+
+</body>
+</html>

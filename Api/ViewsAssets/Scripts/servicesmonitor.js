@@ -28,6 +28,10 @@
 		window.location = "/HotelServicesAdministration/BasicServiceReuqestMonitor?requestType=BaggageRequests";
 	});
 
+	$(".btn-winerequests").click(function () {
+		window.location = "/HotelServicesAdministration/WineReuqestsMonitor";
+	});
+
 	$(".btn-transferrequests").click(function () {
 		window.location = "/HotelServicesAdministration/TransferReuqestsMonitor";
 	});

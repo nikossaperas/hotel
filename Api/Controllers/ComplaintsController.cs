@@ -23,7 +23,7 @@ namespace Api.Controllers
 		[Route("NewComplaint")]
 		[HttpPost]
 		[Authorize(new[] { Enums.Role.MobileClient })]
-		[RequireHttps]
+		//[RequireHttps]
 		public async Task<IActionResult> NewComplaint([FromBody] Complaint complaint)
 		{
 			try
@@ -40,7 +40,7 @@ namespace Api.Controllers
 		[Route("RespondToComplaint")]
 		[HttpPost]
 		[Authorize(new[] { Enums.Role.PartnersAdministrator })]
-		[RequireHttps]
+		//[RequireHttps]
 		public async Task<IActionResult> RespondToComplaint([FromBody] ComplaintResponse complaintResponse)
         {
             try
@@ -57,7 +57,7 @@ namespace Api.Controllers
 		[Route("Complaints/All")]
 		[HttpGet]
 		[Authorize(new[] { Enums.Role.PartnersAdministrator })]
-		[RequireHttps]
+		//[RequireHttps]
 		public async Task<IActionResult> GetAllComplaints()
 		{
 			try
@@ -69,6 +69,6 @@ namespace Api.Controllers
 			{
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
-		}
-	}
+		}       
+    }
 }

@@ -21,6 +21,12 @@
         CheckReservationsForRoomNumber(roomNumber);
 
     });
+
+
+    $("#backbutton").click(function () {
+        window.location = "/Reception/Menu";
+    });
+
 });
 
 Helpers = function () {
