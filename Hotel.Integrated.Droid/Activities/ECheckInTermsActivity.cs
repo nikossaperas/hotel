@@ -13,6 +13,7 @@ using System.Threading.Tasks;
 using Xamarin.Essentials;
 using Android.Text.Method;
 using Hotel.Droid.Helpers;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Activities
 {

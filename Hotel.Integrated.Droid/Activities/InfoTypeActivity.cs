@@ -18,6 +18,7 @@ using Hotel.Droid.Helpers;
 using Hotel.Droid.Interfaces;
 using Hotel.Droid.Services;
 using Xamarin.Essentials;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Activities
 {

@@ -21,6 +21,7 @@ using Hotel.Droid.Listeners;
 using Android.Content;
 using Hotel.Droid.Activities;
 using Hotel.Droid.Services;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Fragments
 {

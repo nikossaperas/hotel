@@ -4,6 +4,7 @@ using Android.Gms.Maps.Model;
 using Android.OS;
 using Android.Views;
 using Framework.Common;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Fragments
 {

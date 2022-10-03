@@ -34,6 +34,7 @@ using System.Collections.Generic;
 using System.Net.Http;
 using Xamarin.Essentials;
 using Location = Android.Locations.Location;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Activities
 {

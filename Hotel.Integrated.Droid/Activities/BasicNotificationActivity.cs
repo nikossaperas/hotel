@@ -10,6 +10,7 @@ using Framework.Common;
 using Hotel.Droid.Services;
 using Microsoft.AppCenter.Crashes;
 using System.Threading.Tasks;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Activities
 {

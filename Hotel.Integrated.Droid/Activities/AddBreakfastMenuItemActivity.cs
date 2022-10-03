@@ -23,6 +23,7 @@ using Framework.Helpers;
 using Encoding = System.Text.Encoding;
 using Exception = System.Exception;
 using Stream = System.IO.Stream;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Activities
 {

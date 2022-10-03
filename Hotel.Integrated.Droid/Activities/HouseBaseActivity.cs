@@ -16,6 +16,7 @@ using Framework.Models;
 using Hotel.Droid.Adapters;
 using Hotel.Droid.Listeners;
 using Hotel.Droid.Services;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Activities
 {

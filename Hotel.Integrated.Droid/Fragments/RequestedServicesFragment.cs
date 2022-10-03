@@ -22,6 +22,9 @@ using Framework.Interfaces;
 using Framework.Models;
 using Hotel.Droid.Activities;
 using Hotel.Droid.Interfaces;
+using Resource = Hotel.Integrated.Droid.Resource;
+using Fragment = AndroidX.Fragment.App.Fragment;
+using DialogFragment = AndroidX.Fragment.App.DialogFragment;
 
 namespace Hotel.Droid.Fragments
 {

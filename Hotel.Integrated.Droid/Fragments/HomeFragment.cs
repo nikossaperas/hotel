@@ -15,6 +15,7 @@ using Xamarin.Essentials;
 using Framework.Common;
 using Hotel.Droid.Activities;
 using Framework.Helpers;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Fragments
 {

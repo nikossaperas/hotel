@@ -6,6 +6,7 @@ using Android.Widget;
 using Framework.Models;
 using Hotel.Droid.Helpers;
 using Newtonsoft.Json;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Activities
 {

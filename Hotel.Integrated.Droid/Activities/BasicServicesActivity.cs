@@ -29,6 +29,7 @@ using Android.Graphics;
 using Hotel.Droid.Interfaces;
 using Framework.Interfaces;
 using System.Collections.Generic;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Activities
 {

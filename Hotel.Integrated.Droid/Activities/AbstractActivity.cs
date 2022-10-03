@@ -10,6 +10,7 @@ using FFImageLoading;
 using Google.Android.Material.Snackbar;
 using System;
 using System.Threading.Tasks;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Activities
 {

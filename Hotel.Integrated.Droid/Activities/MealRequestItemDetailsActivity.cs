@@ -22,6 +22,7 @@ using Google.Android.Material.Snackbar;
 using Hotel.Droid.Interfaces;
 using System.Collections.Generic;
 using Framework.Interfaces;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Activities
 {

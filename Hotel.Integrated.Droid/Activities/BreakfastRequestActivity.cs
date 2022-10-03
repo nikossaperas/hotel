@@ -25,6 +25,7 @@ using Framework.Common;
 using Newtonsoft.Json;
 using Microsoft.AppCenter.Crashes;
 using Xamarin.Essentials;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Activities
 {

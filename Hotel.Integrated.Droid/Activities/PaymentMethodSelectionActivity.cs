@@ -25,6 +25,7 @@ using Plugin.Fingerprint;
 using Plugin.Fingerprint.Abstractions;
 using System.Threading;
 using Newtonsoft.Json;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Activities
 {

@@ -11,6 +11,7 @@ using Microsoft.AppCenter.Crashes;
 using AndroidX.CardView.Widget;
 using AndroidX.Core.Content;
 using Android.Graphics;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Activities
 {

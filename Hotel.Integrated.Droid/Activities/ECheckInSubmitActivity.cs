@@ -20,7 +20,8 @@ using AndroidX.Work;
 using Hotel.Droid.Workers;
 using Newtonsoft.Json;
 using System.IO;
- 
+using Resource = Hotel.Integrated.Droid.Resource;
+
 
 namespace Hotel.Droid.Activities
 {

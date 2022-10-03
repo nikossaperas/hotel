@@ -8,6 +8,7 @@ using AndroidX.ConstraintLayout.Widget;
 using Framework.Helpers;
 using Hotel.Droid.Activities;
 using Hotel.Droid.Helpers;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Fragments
 {

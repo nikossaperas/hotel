@@ -7,6 +7,7 @@ using Android.Widget;
 using AndroidX.ConstraintLayout.Widget;
 using Framework.Common;
 using Framework.Helpers;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Activities
 {

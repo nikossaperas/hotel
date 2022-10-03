@@ -30,6 +30,7 @@ using Hotel.Droid.Services;
 using Xamarin.Essentials;
 using Object = Java.Lang.Object;
 using Hotel.Droid.Interfaces;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Activities
 {

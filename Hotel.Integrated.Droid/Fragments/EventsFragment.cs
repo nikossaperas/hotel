@@ -13,7 +13,8 @@ using Framework.Models;
 using Hotel.Droid.Listeners;
 using Hotel.Droid.Services;
 using Framework.Common;
-using Xamarin.Essentials; 
+using Xamarin.Essentials;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Fragments
 {

@@ -8,6 +8,7 @@ using Com.Airbnb.Lottie;
 using Hotel.Droid.Helpers;
 using Framework.Models;
 using Framework.Common;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Activities
 {

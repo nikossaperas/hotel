@@ -22,6 +22,7 @@ using Android.App;
 using Xamarin.Essentials;
 using Android.Content;
 using AndroidX.CoordinatorLayout.Widget;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Fragments
 {

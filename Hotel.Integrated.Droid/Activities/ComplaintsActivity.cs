@@ -21,6 +21,7 @@ using Hotel.Droid.CustomViews;
 using Google.Android.Material.Snackbar;
 using Microsoft.AppCenter.Crashes;
 using AndroidX.ConstraintLayout.Widget;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Activities
 {

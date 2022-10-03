@@ -45,6 +45,7 @@ using Framework.Helpers;
 using Hotel.Droid.Listeners;
 using Hotel.Droid.Services;
 using Locale = Java.Util.Locale;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Activities
 {

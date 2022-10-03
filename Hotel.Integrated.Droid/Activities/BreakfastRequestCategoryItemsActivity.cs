@@ -27,8 +27,8 @@ using System.Threading.Tasks;
 using Framework.Helpers;
 using System.Net.Http;
 using Microsoft.AppCenter.Crashes;
-using Newtonsoft.Json; 
-using Resource = Android.Resource;
+using Newtonsoft.Json;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Activities
 {

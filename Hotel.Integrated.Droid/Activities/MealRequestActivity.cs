@@ -28,6 +28,7 @@ using Hotel.Droid.Services;
 using Microsoft.AppCenter.Crashes;
 using Hotel.Droid.Interfaces;
 using Xamarin.Essentials;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Activities
 {

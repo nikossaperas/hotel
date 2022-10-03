@@ -10,6 +10,8 @@ using Hotel.Droid.Adapters;
 using Hotel.Droid.CustomViews;
 using Hotel.Droid.Helpers;
 using Xamarin.Essentials;
+using Fragment = AndroidX.Fragment.App.Fragment;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Fragments
 {

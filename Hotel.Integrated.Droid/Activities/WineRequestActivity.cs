@@ -22,6 +22,7 @@ using System.Net.Http;
 using Microsoft.AppCenter.Crashes;
 using Google.Android.Material.FloatingActionButton;
 using Android.Content;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Activities
 {

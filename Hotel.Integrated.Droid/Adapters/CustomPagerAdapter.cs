@@ -3,6 +3,8 @@ using System.Linq;
 using Android.Views;
 using AndroidX.Fragment.App;
 using Hotel.Droid.Fragments;
+using Fragment = AndroidX.Fragment.App.Fragment;
+using FragmentManager = AndroidX.Fragment.App.FragmentManager;
 
 namespace Hotel.Droid.Adapters
 {

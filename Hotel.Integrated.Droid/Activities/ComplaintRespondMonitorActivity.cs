@@ -19,6 +19,7 @@ using System.Text;
 using Google.Android.Material.Snackbar;
 using Hotel.Droid.CustomViews;
 using Android.Content;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Activities
 {

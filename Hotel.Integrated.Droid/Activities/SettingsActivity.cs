@@ -6,6 +6,7 @@ using Android.Views;
 using Android.Widget;
 using Xamarin.Essentials;
 using AndroidX.ConstraintLayout.Widget;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Activities
 {

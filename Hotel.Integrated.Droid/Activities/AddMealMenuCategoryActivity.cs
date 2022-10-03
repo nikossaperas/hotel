@@ -25,6 +25,7 @@ using System.Net.Http;
 using System;
 using Microsoft.AppCenter.Crashes;
 using Hotel.Droid.CustomViews;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Activities
 {

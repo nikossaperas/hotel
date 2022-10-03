@@ -24,6 +24,7 @@ using Hotel.Droid.Helpers;
 using Hotel.Droid.ViewHolders;
 using Framework.Helpers;
 using Hotel.Droid.Services;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Activities
 {

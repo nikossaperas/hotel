@@ -7,6 +7,8 @@ using Hotel.Droid.Adapters;
 using System.Linq;
 using AndroidX.Fragment.App;
 using Hotel.Droid.Factories;
+using Resource = Hotel.Integrated.Droid.Resource;
+using DialogFragment = AndroidX.Fragment.App.DialogFragment;
 
 namespace Hotel.Droid.CustomViews
 {

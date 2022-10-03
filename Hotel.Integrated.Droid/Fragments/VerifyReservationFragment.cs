@@ -21,6 +21,9 @@ using Hotel.Droid.Activities;
 using Hotel.Droid.Services;
 using ZXing;
 using Hotel.Droid.CustomViews;
+using Resource = Hotel.Integrated.Droid.Resource;
+using Fragment = AndroidX.Fragment.App.Fragment;
+using Result = ZXing.Result;
 
 namespace Hotel.Droid.Fragments
 {

@@ -19,6 +19,7 @@ using Microcharts.Droid;
 using SkiaSharp;
 using Framework.Common;
 using Microsoft.AppCenter.Crashes;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Activities
 {

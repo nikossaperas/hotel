@@ -7,6 +7,7 @@ using Android.Views;
 using Android.Widget;
 using Hotel.Droid.Helpers;
 using Framework.Common;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Activities
 {

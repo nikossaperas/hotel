@@ -28,6 +28,7 @@ using System.Threading;
 using System.Reactive.Linq;
 using Observable = System.Reactive.Linq.Observable;
 using Java.Util;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Activities
 {

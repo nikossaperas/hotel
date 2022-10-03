@@ -21,6 +21,7 @@ using Xamarin.Essentials;
 using Framework.Helpers;
 using Hotel.Droid.Listeners;
 using Hotel.Droid.Services;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Fragments
 {
