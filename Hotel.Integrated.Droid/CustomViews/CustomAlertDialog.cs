@@ -8,6 +8,7 @@ using Android.Widget;
 using Com.Airbnb.Lottie;
 using Hotel.Droid.Helpers;
 using Microsoft.AppCenter.Crashes;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.CustomViews
 {

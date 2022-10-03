@@ -15,6 +15,7 @@ using Android.Graphics;
 using Hotel.Droid.Helpers;
 using FFImageLoading;
 using Microsoft.AppCenter.Crashes;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Adapters
 {

@@ -5,6 +5,8 @@ using AndroidX.ViewPager.Widget;
 using Framework.Common;
 using Hotel.Droid.Helpers;
 using Java.Lang;
+using Object = Java.Lang.Object;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Adapters
 {
@@ -134,7 +136,7 @@ namespace Hotel.Droid.Adapters
 
 		public override ICharSequence GetPageTitleFormatted(int position)
 		{
-			return new String("");
+			return new Java.Lang.String("");
 		}
 
 		public void DisableButton(int mode)

@@ -3,6 +3,7 @@ using Android.Runtime;
 using Android.Views;
 using FFImageLoading;
 using Microsoft.AppCenter.Crashes;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.ViewHolders
 {

@@ -17,6 +17,7 @@ using AndroidX.Core.Content;
 using Android.Graphics;
 using Android.Widget;
 using Hotel.Droid.Helpers;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Adapters
 {

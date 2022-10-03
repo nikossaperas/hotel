@@ -5,6 +5,7 @@ using AndroidX.Fragment.App;
 using Hotel.Droid.Fragments;
 using Fragment = AndroidX.Fragment.App.Fragment;
 using FragmentManager = AndroidX.Fragment.App.FragmentManager;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Adapters
 {

@@ -9,6 +9,7 @@ using Hotel.Droid.Activities;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.ViewHolders;
 using Framework.Helpers;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Adapters
 {

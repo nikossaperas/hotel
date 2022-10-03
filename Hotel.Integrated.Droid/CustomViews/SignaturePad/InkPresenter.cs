@@ -74,7 +74,7 @@ namespace Hotel.Droid.CustomViews
             Parent?.RequestDisallowInterceptTouchEvent(true);
 
             // create a new path and set the options
-            currentPath = new InkStroke(new Path(), new List<System.Drawing.PointF>(), StrokeColor, StrokeWidth);
+            currentPath = new InkStroke(new Android.Graphics.Path(), new List<System.Drawing.PointF>(), StrokeColor, StrokeWidth);
 
             // obtain the location of the touch
             float touchX = e.GetX();

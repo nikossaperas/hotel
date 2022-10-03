@@ -6,6 +6,7 @@ using Android.Util;
 using Android.Views;
 using Android.Widget;
 using Android.Runtime;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.CustomViews
 {

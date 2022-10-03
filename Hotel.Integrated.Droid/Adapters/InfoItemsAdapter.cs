@@ -14,6 +14,7 @@ using Hotel.Droid.Interfaces;
 using Hotel.Droid.Services;
 using Hotel.Droid.ViewHolders;
 using Microsoft.AppCenter.Crashes;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Adapters
 {

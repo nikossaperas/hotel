@@ -5,6 +5,7 @@ using Android.Widget;
 using AndroidX.AppCompat.Widget;
 using AndroidX.RecyclerView.Widget;
 using Hotel.Droid.Listeners;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.ViewHolders
 {

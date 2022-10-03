@@ -6,6 +6,7 @@ using Hotel.Droid.Services;
 using System;
 using AndroidX.ConstraintLayout.Widget;
 using AndroidX.AppCompat.Widget;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.ViewHolders
 {

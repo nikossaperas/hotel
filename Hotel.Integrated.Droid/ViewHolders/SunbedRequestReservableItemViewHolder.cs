@@ -6,6 +6,7 @@ using Framework.Common;
 using System;
 using Hotel.Droid.Services;
 using Framework.Models;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.ViewHolders
 {

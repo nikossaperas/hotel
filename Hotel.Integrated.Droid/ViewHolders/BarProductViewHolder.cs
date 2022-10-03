@@ -9,6 +9,7 @@ using Framework.Models;
 using Hotel.Droid.Activities;
 using Hotel.Droid.Services;
 using System.Linq;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.ViewHolders
 {

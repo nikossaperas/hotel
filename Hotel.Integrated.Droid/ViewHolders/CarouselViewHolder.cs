@@ -4,6 +4,7 @@ using Android.Views;
 using FFImageLoading;
 using Microsoft.AppCenter.Crashes;
 using Hotel.Droid.Listeners;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.ViewHolders
 {

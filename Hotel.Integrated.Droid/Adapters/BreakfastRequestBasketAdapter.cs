@@ -18,6 +18,7 @@ using Framework.Common;
 using Hotel.Droid.Services;
 using Newtonsoft.Json;
 using System.Linq;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Adapters
 {

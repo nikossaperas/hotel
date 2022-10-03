@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Framework.Common;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Helpers
 {

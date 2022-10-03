@@ -7,6 +7,7 @@ using Framework.Models;
 using Hotel.Droid.Helpers;
 using Hotel.Droid.Listeners;
 using Hotel.Droid.ViewHolders;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Adapters
 {

@@ -5,6 +5,7 @@ using Microsoft.AppCenter.Crashes;
 using Android.Views;
 using AndroidX.RecyclerView.Widget;
 using AndroidX.AppCompat.Widget;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.ViewHolders
 {

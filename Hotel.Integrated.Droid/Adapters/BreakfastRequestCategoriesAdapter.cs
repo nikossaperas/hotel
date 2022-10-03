@@ -12,6 +12,7 @@ using FFImageLoading;
 using Hotel.Droid.Helpers;
 using Framework.Common;
 using Xamarin.Essentials;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Adapters
 {

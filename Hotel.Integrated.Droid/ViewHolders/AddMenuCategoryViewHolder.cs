@@ -2,6 +2,7 @@
 using AndroidX.RecyclerView.Widget;
 using Android.Widget;
 using Hotel.Droid.Interfaces;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.ViewHolders
 {

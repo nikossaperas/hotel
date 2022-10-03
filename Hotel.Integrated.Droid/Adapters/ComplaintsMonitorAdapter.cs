@@ -9,6 +9,7 @@ using Hotel.Droid.Interfaces;
 using Hotel.Droid.ViewHolders;
 using static Framework.Common.Enums;
 using Framework.Helpers;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Adapters
 {

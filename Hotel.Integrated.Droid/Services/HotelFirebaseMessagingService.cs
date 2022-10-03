@@ -12,6 +12,7 @@ using Framework.Helpers;
 using Microsoft.AppCenter;
 using Xamarin.Essentials;
 using TaskStackBuilder = Android.App.TaskStackBuilder;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Services
 {

@@ -16,6 +16,7 @@ using Hotel.Droid.Helpers;
 using Hotel.Droid.Interfaces;
 using Framework.Common;
 using System.Linq;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Adapters
 {

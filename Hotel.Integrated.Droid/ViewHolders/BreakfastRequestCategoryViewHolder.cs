@@ -6,6 +6,7 @@ using Android.Widget;
 using AndroidX.AppCompat.Widget;
 using FFImageLoading;
 using Microsoft.AppCenter.Crashes;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.ViewHolders
 {

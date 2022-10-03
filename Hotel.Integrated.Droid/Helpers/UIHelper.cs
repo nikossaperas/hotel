@@ -12,6 +12,7 @@ using Framework.Common;
 using Hotel.Droid.Listeners;
 using Microsoft.AppCenter.Crashes;
 using System.Collections.Generic;
+using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Droid.Helpers
 {
