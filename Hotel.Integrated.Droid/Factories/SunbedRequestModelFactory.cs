@@ -1,10 +1,10 @@
 ﻿using Firebase.Database;
 using Framework.Common;
 using Framework.Models;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using System;
 
-namespace Hotel.Droid.Factories
+namespace Hotel.Integrated.Droid.Factories
 {
 	public static class SunbedRequestModelFactory
 	{

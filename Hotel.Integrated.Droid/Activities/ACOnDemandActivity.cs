@@ -1,11 +1,7 @@
-﻿using Android;
-using Android.App;
-using Android.Content.PM;
-using Android.OS;
+﻿using Android.Content.PM;
 using Android.Views;
-using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
 	[Activity(ParentActivity = typeof(MainActivity), WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	

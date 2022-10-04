@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
 	android:background="@color/colorBackground">
 	
-    <Hotel.Droid.CustomViews.ParallaxViewPager
+    <Hotel.Integrated.Droid.CustomViews.ParallaxViewPager
         android:id="@+id/main_fragment_viewpager"
         android:layout_width="match_parent"
 		android:layout_height="match_parent" />

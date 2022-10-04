@@ -4,14 +4,14 @@ using System;
 using System.Text;
 using Framework.Helpers;
 using Framework.Models;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using Newtonsoft.Json;
 using System.Net.Http;
 using Microsoft.AppCenter.Crashes;
 using Xamarin.Essentials;
 using System.IO;
 
-namespace Hotel.Droid.Workers
+namespace Hotel.Integrated.Droid.Workers
 {
 	public class SubmitECheckInDocumentsIntentServiceWorker : Worker
 	{

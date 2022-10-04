@@ -20,17 +20,17 @@ using Framework.Models;
 using Google.Android.Material.FloatingActionButton;
 using Google.Android.Material.Snackbar;
 using Google.Android.Material.Tabs;
-using Hotel.Droid.Adapters;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Adapters;
+using Hotel.Integrated.Droid.Helpers;
 using Framework.Common;
 using Framework.Helpers;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.Services;
 using Microsoft.AppCenter.Crashes;
-using Hotel.Droid.Interfaces;
+using Hotel.Integrated.Droid.Interfaces;
 using Xamarin.Essentials;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
     [Activity(WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 

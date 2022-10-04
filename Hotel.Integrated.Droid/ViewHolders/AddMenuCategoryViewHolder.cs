@@ -1,10 +1,10 @@
 ﻿using Android.Views;
 using AndroidX.RecyclerView.Widget;
 using Android.Widget;
-using Hotel.Droid.Interfaces;
+using Hotel.Integrated.Droid.Interfaces;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.ViewHolders
+namespace Hotel.Integrated.Droid.ViewHolders
 {
 	public class AddMenuCategoryViewHolder : RecyclerView.ViewHolder, IItemTouchHelperViewHolder
 	{

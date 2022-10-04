@@ -24,14 +24,14 @@ using Exception = System.Exception;
 using AndroidX.CardView.Widget;
 using Framework.Common;
 using Google.Android.Material.Snackbar;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using Framework.Helpers;
 using Framework.Models;
-using Hotel.Droid.Factories;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.Factories;
+using Hotel.Integrated.Droid.Services;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
     [Activity(WindowSoftInputMode = SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
     public class StripePaymentActivity : AbstractActivity

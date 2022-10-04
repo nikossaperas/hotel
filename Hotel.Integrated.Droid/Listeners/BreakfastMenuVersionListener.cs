@@ -1,8 +1,8 @@
 ﻿using Firebase.Database;
-using Hotel.Droid.Interfaces;
+using Hotel.Integrated.Droid.Interfaces;
 using System;
 
-namespace Hotel.Droid.Listeners
+namespace Hotel.Integrated.Droid.Listeners
 {
 	public class BreakfastMenuVersionListener : Java.Lang.Object, IValueEventListener
 		{

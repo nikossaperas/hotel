@@ -34,7 +34,7 @@
             app:layout_constraintBottom_toTopOf="@+id/activity_echeckin_horizontal_second_guideline"
             app:layout_constraintTop_toBottomOf="@+id/activity_echeckin_horizontal_first_guideline">
 
-            <Hotel.Droid.CustomViews.SignaturePadView
+            <Hotel.Integrated.Droid.CustomViews.SignaturePadView
                 android:id="@+id/activity_echckin_SignaturepadView"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"/>

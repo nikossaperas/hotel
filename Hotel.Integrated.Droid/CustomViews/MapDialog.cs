@@ -10,10 +10,10 @@ using Android.Widget;
 using AndroidX.Fragment.App;
 using Framework.Common;
 using Framework.Models;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.CustomViews
+namespace Hotel.Integrated.Droid.CustomViews
 {
 	public class MapDialog : Dialog, IOnMapReadyCallback
 	{

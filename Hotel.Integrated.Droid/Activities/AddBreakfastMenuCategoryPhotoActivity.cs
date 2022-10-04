@@ -7,7 +7,7 @@ using Framework.Models;
 using Newtonsoft.Json;
 using Framework.Helpers;
 using Google.Android.Material.Snackbar;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using System.Threading.Tasks;
 using Xamarin.Essentials;
 using System.Net.Http;
@@ -21,7 +21,7 @@ using System.IO;
 using Stream = System.IO.Stream;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
     [Activity(ParentActivity = typeof(AddBreakfastMenuCategoryActivity), WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 

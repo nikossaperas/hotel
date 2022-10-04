@@ -6,14 +6,14 @@ using Android.OS;
 using Android.Views;
 using Android.Widget;
 using Framework.Models;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using Microsoft.AppCenter.Crashes;
 using AndroidX.Fragment.App;
 using static Framework.Common.Enums;
 using Resource = Hotel.Integrated.Droid.Resource;
 using DialogFragment = AndroidX.Fragment.App.DialogFragment;
 
-namespace Hotel.Droid.CustomViews
+namespace Hotel.Integrated.Droid.CustomViews
 {
 	public class MapDialogFragment : DialogFragment, IOnMapReadyCallback
 	{

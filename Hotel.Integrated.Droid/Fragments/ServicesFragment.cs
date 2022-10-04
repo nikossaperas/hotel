@@ -4,14 +4,14 @@ using Android.OS;
 using Android.Views;
 using Android.App;
 using AndroidX.CardView.Widget;
-using Hotel.Droid.Activities;
+using Hotel.Integrated.Droid.Activities;
 using Framework.Common;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.Services;
 using Framework.Helpers;
 using AndroidX.ConstraintLayout.Widget;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Fragments
+namespace Hotel.Integrated.Droid.Fragments
 {
 	public class ServicesFragment : AbstractFragment
 	{

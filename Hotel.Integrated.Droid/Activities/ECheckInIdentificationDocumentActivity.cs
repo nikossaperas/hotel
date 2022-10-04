@@ -4,20 +4,20 @@ using Android.Views;
 using Android.App;
 using Android.Content.PM;
 using Android.Widget;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using Xamarin.Essentials;
 using System.Threading.Tasks;
 using Android.Graphics;
 using Microsoft.AppCenter.Crashes;
 using System.IO;
 using AndroidX.AppCompat.Widget;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.Services;
 using AndroidX.ConstraintLayout.Widget;
 using Google.Android.Material.Snackbar;
 using Android.Content;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
 	[Activity(WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class ECheckInIdentificationDocumentActivity : AbstractActivity

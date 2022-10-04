@@ -8,7 +8,7 @@ using Android.Widget;
 using Android.Runtime;
 using System;
 
-namespace Hotel.Droid.CustomViews
+namespace Hotel.Integrated.Droid.CustomViews
 {
 	public partial class SignaturePadCanvasView : FrameLayout
 	{

@@ -13,19 +13,19 @@ using AndroidX.Fragment.App;
 using Framework.Models;
 using Google.Android.Material.FloatingActionButton;
 using Google.Android.Material.Snackbar;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using Microsoft.AppCenter.Crashes;
 using ZXing.Mobile;
 using Framework.Helpers;
-using Hotel.Droid.Activities;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.Activities;
+using Hotel.Integrated.Droid.Services;
 using ZXing;
-using Hotel.Droid.CustomViews;
+using Hotel.Integrated.Droid.CustomViews;
 using Resource = Hotel.Integrated.Droid.Resource;
 using Fragment = AndroidX.Fragment.App.Fragment;
 using Result = ZXing.Result;
 
-namespace Hotel.Droid.Fragments
+namespace Hotel.Integrated.Droid.Fragments
 {
     public class VerifyReservationFragment : Fragment
     {

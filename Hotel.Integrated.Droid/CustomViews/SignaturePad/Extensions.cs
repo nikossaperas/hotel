@@ -1,7 +1,7 @@
 ﻿using Android.Graphics;
 using Android.Views;
 
-namespace Hotel.Droid.CustomViews
+namespace Hotel.Integrated.Droid.CustomViews
 {
 	internal static class Extensions
 	{

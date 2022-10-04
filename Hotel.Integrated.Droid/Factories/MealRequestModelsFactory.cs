@@ -4,10 +4,10 @@ using Framework.Models;
 using System.Collections.Generic;
 using System.Linq;
 using Firebase.Database;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using Java.Util;
 
-namespace Hotel.Droid.Factories
+namespace Hotel.Integrated.Droid.Factories
 {
 	public static class MealRequestModelsFactory
 	{

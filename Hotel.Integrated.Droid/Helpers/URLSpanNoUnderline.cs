@@ -1,8 +1,7 @@
-﻿using System;
-using Android.Text;
+﻿using Android.Text;
 using Android.Text.Style;
 
-namespace Hotel.Droid.Helpers
+namespace Hotel.Integrated.Droid.Helpers
 {
 	public class URLSpanNoUnderline : URLSpan
 	{

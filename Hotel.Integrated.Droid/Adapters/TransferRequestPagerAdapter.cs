@@ -3,12 +3,12 @@ using Android.Views;
 using Android.Widget;
 using AndroidX.ViewPager.Widget;
 using Framework.Common;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using Java.Lang;
 using Object = Java.Lang.Object;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Adapters
+namespace Hotel.Integrated.Droid.Adapters
 {
 	public class TransferRequestPagerAdapter : PagerAdapter
 	{

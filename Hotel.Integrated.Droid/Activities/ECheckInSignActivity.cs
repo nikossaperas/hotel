@@ -4,16 +4,16 @@ using Android.Views;
 using Android.App;
 using Android.Content.PM;
 using Android.Widget; 
-using Hotel.Droid.CustomViews;
+using Hotel.Integrated.Droid.CustomViews;
 using System.IO;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.Services;
 using Microsoft.AppCenter.Crashes;
 using AndroidX.CardView.Widget;
 using AndroidX.Core.Content;
 using Android.Graphics;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
 	[Activity(WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class ECheckInSignActivity : AbstractActivity

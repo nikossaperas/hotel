@@ -11,9 +11,9 @@ using Microsoft.AppCenter.Crashes;
 using Xamarin.Essentials;
 using Framework.Interfaces;
 using Object = Java.Lang.Object;
-using Hotel.Droid.Interfaces;
+using Hotel.Integrated.Droid.Interfaces;
 
-namespace Hotel.Droid.Listeners
+namespace Hotel.Integrated.Droid.Listeners
 {
 	public class FirebaseRequestEventListener : Java.Lang.Object, IValueEventListener
 	{

@@ -6,16 +6,16 @@ using Android.Views;
 using AndroidX.ConstraintLayout.Widget;
 using AndroidX.RecyclerView.Widget;
 using FFImageLoading;
-using Hotel.Droid.ViewHolders;
+using Hotel.Integrated.Droid.ViewHolders;
 using Framework.Common;
 using Framework.Helpers;
-using Hotel.Droid.Helpers;
-using Hotel.Droid.Listeners;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.Helpers;
+using Hotel.Integrated.Droid.Listeners;
+using Hotel.Integrated.Droid.Services;
 using Microsoft.AppCenter.Crashes;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Adapters
+namespace Hotel.Integrated.Droid.Adapters
 {
 	public class CarouselAdapter : RecyclerView.Adapter
 	{

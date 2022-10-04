@@ -1,8 +1,8 @@
 ﻿using System;
 using Firebase.Database;
-using Hotel.Droid.Interfaces;
+using Hotel.Integrated.Droid.Interfaces;
 
-namespace Hotel.Droid.Listeners
+namespace Hotel.Integrated.Droid.Listeners
 {
 	
 	public class FirebaseTransferRequestInProgressStatusChangeListener : Java.Lang.Object, IValueEventListener

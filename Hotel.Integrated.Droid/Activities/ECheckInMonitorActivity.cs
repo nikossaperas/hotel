@@ -8,7 +8,7 @@ using AndroidX.ConstraintLayout.Widget;
 using Framework.Helpers;
 using Framework.Models;
 using Google.Android.Material.Snackbar;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
 using System;
@@ -20,7 +20,7 @@ using Xamarin.Essentials;
 using System.Threading;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
     [Activity(ParentActivity = typeof(MainActivity), WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
     public class ECheckInMonitorActivity : AbstractActivity

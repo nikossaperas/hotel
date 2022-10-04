@@ -1,6 +1,6 @@
 ﻿using System.Threading.Tasks;
 
-namespace Hotel.Droid.Interfaces
+namespace Hotel.Integrated.Droid.Interfaces
 {
 	public interface IAccount
 	{

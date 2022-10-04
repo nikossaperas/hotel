@@ -7,15 +7,15 @@ using Android.Content.PM;
 using Android.Widget;
 using AndroidX.ConstraintLayout.Widget;
 using AndroidX.AppCompat.Widget;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.Services;
 using Android.Graphics;
 using System.Threading.Tasks;
 using Xamarin.Essentials;
 using Android.Text.Method;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
 	[Activity(WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class ECheckInTermsActivity : AbstractActivity

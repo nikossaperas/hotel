@@ -14,24 +14,24 @@ using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
 using Google.Android.Material.Snackbar;
-using Hotel.Droid.CustomViews;
-using Hotel.Droid.Factories;
-using Hotel.Droid.Helpers;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.CustomViews;
+using Hotel.Integrated.Droid.Factories;
+using Hotel.Integrated.Droid.Helpers;
+using Hotel.Integrated.Droid.Services;
 using Java.Util;
 using Microsoft.AppCenter.Crashes;
 using Xamarin.Essentials;
 using AndroidX.Core.App;
-using Hotel.Droid.Listeners;
+using Hotel.Integrated.Droid.Listeners;
 using Observable = System.Reactive.Linq.Observable;
 using Newtonsoft.Json;
 using Android.Graphics;
-using Hotel.Droid.Interfaces;
+using Hotel.Integrated.Droid.Interfaces;
 using Framework.Interfaces;
 using System.Collections.Generic;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
     public class BasicServicesActivity : AbstractActivity, IFirebaseRequestEventListener
     {

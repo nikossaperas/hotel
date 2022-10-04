@@ -1,5 +1,5 @@
 ﻿using Framework.Models;
-using Hotel.Droid.Interfaces;
+using Hotel.Integrated.Droid.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Reactive.Concurrency;
@@ -7,7 +7,7 @@ using System.Reactive.Linq;
 using System.Reactive.Subjects;
 using System.Threading;
 
-namespace Hotel.Droid.Services
+namespace Hotel.Integrated.Droid.Services
 {
 	public class HotelShopBasket : IHotelShopBasket
 	{

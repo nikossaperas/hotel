@@ -13,11 +13,11 @@ using AndroidX.ConstraintLayout.Widget;
 using AndroidX.RecyclerView.Widget;
 using Framework.Models;
 using Google.Android.Material.FloatingActionButton;
-using Hotel.Droid.Adapters;
-using Hotel.Droid.Helpers;
-using Hotel.Droid.Services;
-using Hotel.Droid.Interfaces;
-using Hotel.Droid.Listeners;
+using Hotel.Integrated.Droid.Adapters;
+using Hotel.Integrated.Droid.Helpers;
+using Hotel.Integrated.Droid.Services;
+using Hotel.Integrated.Droid.Interfaces;
+using Hotel.Integrated.Droid.Listeners;
 using Framework.Helpers;
 using System.Threading.Tasks;
 using System.Net.Http;
@@ -27,7 +27,7 @@ using Microsoft.AppCenter.Crashes;
 using Xamarin.Essentials;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
     [Activity(WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
     public class BreakfastRequestActivity : AbstractActivity, IBreakfastHandler

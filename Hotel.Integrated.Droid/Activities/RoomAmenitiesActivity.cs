@@ -6,12 +6,12 @@ using Android.Views;
 using Android.Widget;
 using AndroidX.RecyclerView.Widget;
 using Framework.Models;
-using Hotel.Droid.Adapters;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Adapters;
+using Hotel.Integrated.Droid.Helpers;
 using Newtonsoft.Json;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
 	[Activity(WindowSoftInputMode = SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class RoomAmenitiesActivity : AbstractActivity

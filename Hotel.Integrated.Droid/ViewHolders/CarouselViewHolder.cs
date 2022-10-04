@@ -3,10 +3,10 @@ using Android.Runtime;
 using Android.Views;
 using FFImageLoading;
 using Microsoft.AppCenter.Crashes;
-using Hotel.Droid.Listeners;
+using Hotel.Integrated.Droid.Listeners;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.ViewHolders
+namespace Hotel.Integrated.Droid.ViewHolders
 {
 	public class CarouselViewHolder : CommonViewHolder
     {	

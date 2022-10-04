@@ -1,6 +1,6 @@
 ﻿using Framework.Common;
 
-namespace Hotel.Droid.Interfaces
+namespace Hotel.Integrated.Droid.Interfaces
 {
 	public interface ITransferInProgressActivity
 	{

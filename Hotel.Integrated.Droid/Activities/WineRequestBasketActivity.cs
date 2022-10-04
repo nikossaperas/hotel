@@ -1,36 +1,27 @@
-﻿using System;
-using Android.OS;
-using Android.Views;
-using Android.Widget;
-using Android.App;
+﻿using Android.Views;
 using Android.Content.PM;
 using AndroidX.RecyclerView.Widget;
 using Framework.Models;
-using Hotel.Droid.Adapters;
-using Hotel.Droid.Helpers;
-using Hotel.Droid.Services;
-using Hotel.Droid.Interfaces;
+using Hotel.Integrated.Droid.Adapters;
+using Hotel.Integrated.Droid.Helpers;
+using Hotel.Integrated.Droid.Services;
+using Hotel.Integrated.Droid.Interfaces;
 using Framework.Helpers;
 using Newtonsoft.Json;
 using Framework.Common;
 using Xamarin.Essentials;
 using Google.Android.Material.Snackbar;
-using System.Threading.Tasks;
-using System.Net.Http;
 using Microsoft.AppCenter.Crashes;
-using System.Linq;
-using Hotel.Droid.Factories;
+using Hotel.Integrated.Droid.Factories;
 using Firebase.Database;
 using System.Reactive.Subjects;
-using Hotel.Droid.CustomViews;
+using Hotel.Integrated.Droid.CustomViews;
 using Android.Content;
-using System.Threading;
 using System.Reactive.Linq;
 using Observable = System.Reactive.Linq.Observable;
 using Java.Util;
-using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
     [Activity(WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
     public class WineRequestBasketActivity : AbstractActivity

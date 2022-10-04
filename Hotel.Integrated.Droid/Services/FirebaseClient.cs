@@ -5,11 +5,11 @@ using Android.Gms.Extensions;
 using Firebase;
 using Firebase.Auth;
 using Firebase.Database;
-using Hotel.Droid.Interfaces;
+using Hotel.Integrated.Droid.Interfaces;
 using Microsoft.AppCenter.Crashes;
 using Xamarin.Essentials;
 
-namespace Hotel.Droid.Services
+namespace Hotel.Integrated.Droid.Services
 {
     public class FirebaseClient : IFirebaseClient
     {

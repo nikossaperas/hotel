@@ -6,11 +6,11 @@ using Android.Views;
 using AndroidX.Core.Content;
 using AndroidX.RecyclerView.Widget;
 using Framework.Models;
-using Hotel.Droid.Interfaces;
-using Hotel.Droid.ViewHolders;
+using Hotel.Integrated.Droid.Interfaces;
+using Hotel.Integrated.Droid.ViewHolders;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Adapters
+namespace Hotel.Integrated.Droid.Adapters
 {
 	public class MealRequestItemsAdapter : RecyclerView.Adapter, IHotelAdapter
 	{

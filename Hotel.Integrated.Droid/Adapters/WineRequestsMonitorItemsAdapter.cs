@@ -5,13 +5,13 @@ using Android.Views;
 using AndroidX.RecyclerView.Widget;
 using Framework.Common;
 using Framework.Models;
-using Hotel.Droid.Helpers;
-using Hotel.Droid.Listeners;
-using Hotel.Droid.ViewHolders;
+using Hotel.Integrated.Droid.Helpers;
+using Hotel.Integrated.Droid.Listeners;
+using Hotel.Integrated.Droid.ViewHolders;
 using Framework.Helpers;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Adapters
+namespace Hotel.Integrated.Droid.Adapters
 {
 	public class WineRequestsMonitorItemsAdapter : RecyclerView.Adapter
 	{

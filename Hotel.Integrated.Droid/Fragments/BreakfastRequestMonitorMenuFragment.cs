@@ -14,19 +14,19 @@ using AndroidX.RecyclerView.Widget;
 using Framework.Models;
 using Google.Android.Material.FloatingActionButton;
 using Google.Android.Material.Snackbar;
-using Hotel.Droid.Activities;
-using Hotel.Droid.Adapters;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Activities;
+using Hotel.Integrated.Droid.Adapters;
+using Hotel.Integrated.Droid.Helpers;
 using Xamarin.Essentials;
 using Framework.Helpers;
-using Hotel.Droid.Listeners;
-using Hotel.Droid.Interfaces;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.Listeners;
+using Hotel.Integrated.Droid.Interfaces;
+using Hotel.Integrated.Droid.Services;
 using Framework.Common;
 using Microsoft.AppCenter.Crashes;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Fragments
+namespace Hotel.Integrated.Droid.Fragments
 {
     public class BreakfastRequestMonitorMenuFragment : AbstractFragment, IBreakfastHandler
     {

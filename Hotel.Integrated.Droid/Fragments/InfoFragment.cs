@@ -6,11 +6,11 @@ using Android.Views;
 using Android.Widget;
 using AndroidX.ConstraintLayout.Widget;
 using Framework.Helpers;
-using Hotel.Droid.Activities;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Activities;
+using Hotel.Integrated.Droid.Helpers;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Fragments
+namespace Hotel.Integrated.Droid.Fragments
 {
 	public class InfoFragment : AbstractFragment
 	{

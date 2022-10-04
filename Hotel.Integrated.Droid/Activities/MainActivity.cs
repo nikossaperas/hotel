@@ -12,13 +12,13 @@ using AndroidX.AppCompat.Widget;
 using Framework.Common;
 using Google.Android.Material.BottomNavigation;
 using Microsoft.AppCenter.Analytics;
-using Hotel.Droid.Fragments;
-using Hotel.Droid.Helpers;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.Fragments;
+using Hotel.Integrated.Droid.Helpers;
+using Hotel.Integrated.Droid.Services;
 using Resource = Hotel.Integrated.Droid.Resource;
 using PopupMenu = AndroidX.AppCompat.Widget.PopupMenu;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
 	[Activity(WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme.NoActionBar", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class MainActivity : AbstractActivity

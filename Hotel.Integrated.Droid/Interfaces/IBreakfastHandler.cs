@@ -1,6 +1,6 @@
 ﻿using Framework.Models;
 
-namespace Hotel.Droid.Interfaces
+namespace Hotel.Integrated.Droid.Interfaces
 {
 	public interface IBreakfastHandler
 	{

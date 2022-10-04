@@ -4,10 +4,10 @@ using Android.Runtime;
 using Android.Views;
 using AndroidX.RecyclerView.Widget;
 using Framework.Models;
-using Hotel.Droid.ViewHolders;
+using Hotel.Integrated.Droid.ViewHolders;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Adapters
+namespace Hotel.Integrated.Droid.Adapters
 {
 	public class AmenitiesAdapter : RecyclerView.Adapter
 	{

@@ -8,15 +8,15 @@ using FFImageLoading;
 using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
-using Hotel.Droid.Activities;
-using Hotel.Droid.Helpers;
-using Hotel.Droid.Interfaces;
-using Hotel.Droid.Services;
-using Hotel.Droid.ViewHolders;
+using Hotel.Integrated.Droid.Activities;
+using Hotel.Integrated.Droid.Helpers;
+using Hotel.Integrated.Droid.Interfaces;
+using Hotel.Integrated.Droid.Services;
+using Hotel.Integrated.Droid.ViewHolders;
 using Microsoft.AppCenter.Crashes;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Adapters
+namespace Hotel.Integrated.Droid.Adapters
 {
 	public class InfoItemsAdapter : RecyclerView.Adapter, IHotelAdapter
 	{

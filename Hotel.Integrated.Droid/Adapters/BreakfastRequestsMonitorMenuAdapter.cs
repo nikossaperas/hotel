@@ -4,12 +4,12 @@ using Android.Runtime;
 using Android.Views;
 using AndroidX.RecyclerView.Widget;
 using Framework.Models;
-using Hotel.Droid.Helpers;
-using Hotel.Droid.Listeners;
-using Hotel.Droid.ViewHolders;
+using Hotel.Integrated.Droid.Helpers;
+using Hotel.Integrated.Droid.Listeners;
+using Hotel.Integrated.Droid.ViewHolders;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Adapters
+namespace Hotel.Integrated.Droid.Adapters
 {
 	public class BreakfastRequestsMonitorMenuAdapter: RecyclerView.Adapter
 	{

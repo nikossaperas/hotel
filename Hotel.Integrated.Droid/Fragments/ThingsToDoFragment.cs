@@ -4,14 +4,14 @@ using Android.Views;
 using AndroidX.Fragment.App;
 using AndroidX.ViewPager.Widget;
 using Google.Android.Material.FloatingActionButton;
-using Hotel.Droid.Adapters;
-using Hotel.Droid.CustomViews;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Adapters;
+using Hotel.Integrated.Droid.CustomViews;
+using Hotel.Integrated.Droid.Helpers;
 using Framework.Common;
 using Resource = Hotel.Integrated.Droid.Resource;
 using Fragment = AndroidX.Fragment.App.Fragment;
 
-namespace Hotel.Droid.Fragments
+namespace Hotel.Integrated.Droid.Fragments
 {
 	public class ThingsToDoFragment : AbstractFragment
 	{

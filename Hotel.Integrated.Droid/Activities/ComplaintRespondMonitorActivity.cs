@@ -11,17 +11,17 @@ using Newtonsoft.Json;
 using System;
 using AndroidX.AppCompat.Widget;
 using static Framework.Common.Enums;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using System.Threading.Tasks;
 using Xamarin.Essentials;
 using System.Net.Http;
 using System.Text;
 using Google.Android.Material.Snackbar;
-using Hotel.Droid.CustomViews;
+using Hotel.Integrated.Droid.CustomViews;
 using Android.Content;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
     [Activity(ParentActivity = typeof(ComplaintsMonitorActivity), WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
     public class ComplaintRespondMonitorActivity : AbstractActivity

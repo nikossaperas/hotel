@@ -2,7 +2,7 @@
 using Android.App;
 using Android.Content;
 
-namespace Hotel.Droid.Listeners
+namespace Hotel.Integrated.Droid.Listeners
 {
 	public class AlertDialogListener : Java.Lang.Object, IDialogInterfaceOnClickListener
 	{

@@ -1,15 +1,11 @@
-﻿using Android.App;
-using Android.Content.PM;
-using Android.OS;
+﻿using Android.Content.PM;
 using Android.Views;
-using Android.Widget;
 using Google.Android.Material.Tabs;
-using Hotel.Droid.Fragments;
-using Hotel.Droid.Helpers;
-using Hotel.Droid.Services;
-using Resource = Hotel.Integrated.Droid.Resource;
+using Hotel.Integrated.Droid.Fragments;
+using Hotel.Integrated.Droid.Helpers;
+using Hotel.Integrated.Droid.Services;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
 	[Activity(ParentActivity = typeof(AdministrationActivity), WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class WineRequestsMonitorActivity: AbstractActivity

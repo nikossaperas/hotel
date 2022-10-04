@@ -3,11 +3,11 @@ using System.Linq;
 using Android.Views;
 using AndroidX.RecyclerView.Widget;
 using Framework.Interfaces;
-using Hotel.Droid.Adapters;
-using Hotel.Droid.Fragments;
-using Hotel.Droid.ViewHolders;
+using Hotel.Integrated.Droid.Adapters;
+using Hotel.Integrated.Droid.Fragments;
+using Hotel.Integrated.Droid.ViewHolders;
 
-namespace Hotel.Droid.Listeners
+namespace Hotel.Integrated.Droid.Listeners
 {
 	public class RequestedServiceItemClickListener
 	{

@@ -6,7 +6,7 @@ using Android.Views;
 using Framework.Common;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Fragments
+namespace Hotel.Integrated.Droid.Fragments
 {
     public class ThingsToDoMapFragment : AbstractFragment, IOnMapReadyCallback
     {

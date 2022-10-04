@@ -4,10 +4,10 @@ using Android.Views;
 using Android.App;
 using Android.Content.PM;
 using Android.Widget;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.Services;
 using Microsoft.AppCenter.Crashes;
 using System.Threading.Tasks;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using Xamarin.Essentials;
 using Framework.Helpers;
 using AndroidX.ConstraintLayout.Widget;
@@ -15,15 +15,15 @@ using AndroidX.AppCompat.Widget;
 using Android.Graphics;
 using Android.Text.Method;
 using Google.Android.Material.Snackbar;
-using Hotel.Droid.CustomViews;
+using Hotel.Integrated.Droid.CustomViews;
 using AndroidX.Work;
-using Hotel.Droid.Workers;
+using Hotel.Integrated.Droid.Workers;
 using Newtonsoft.Json;
 using System.IO;
 using Resource = Hotel.Integrated.Droid.Resource;
 
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
 	[Activity(WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class ECheckInSubmitActivity : AbstractActivity

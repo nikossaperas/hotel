@@ -12,7 +12,7 @@ using Android.Views;
 using Microsoft.AppCenter.Crashes;
 using Bitmap = Android.Graphics.Bitmap;
 
-namespace Hotel.Droid.CustomViews
+namespace Hotel.Integrated.Droid.CustomViews
 {
     partial class InkPresenter : View
     {

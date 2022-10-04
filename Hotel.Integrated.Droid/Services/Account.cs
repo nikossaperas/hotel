@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Globalization;
 using System.Threading.Tasks;
-using Hotel.Droid.Helpers;
-using Hotel.Droid.Interfaces;
+using Hotel.Integrated.Droid.Helpers;
+using Hotel.Integrated.Droid.Interfaces;
 using Xamarin.Essentials;
 
-namespace Hotel.Droid.Services
+namespace Hotel.Integrated.Droid.Services
 {
 	public class Account :IAccount
 	{

@@ -1,6 +1,6 @@
 ﻿using AndroidX.RecyclerView.Widget;
 
-namespace Hotel.Droid.Interfaces
+namespace Hotel.Integrated.Droid.Interfaces
 {
 	public interface IStartDragListenerActivity
 	{

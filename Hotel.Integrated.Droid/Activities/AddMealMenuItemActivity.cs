@@ -16,7 +16,7 @@ using AndroidX.AppCompat.Widget;
 using Framework.Models;
 using Google.Android.Material.Snackbar;
 using Google.Android.Material.TextField;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
 using Xamarin.Essentials;
@@ -26,7 +26,7 @@ using Exception = System.Exception;
 using Stream = System.IO.Stream;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
     [Activity(ParentActivity = typeof(MealRequestsMonitorActivity), WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 

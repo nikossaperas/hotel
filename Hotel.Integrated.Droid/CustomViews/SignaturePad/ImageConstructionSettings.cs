@@ -2,7 +2,7 @@
 using NativeColor = Android.Graphics.Color;
 using NativeNullableColor = System.Nullable<Android.Graphics.Color>;
  
-namespace Hotel.Droid.CustomViews
+namespace Hotel.Integrated.Droid.CustomViews
 {
 	public enum SizeOrScaleType
 	{

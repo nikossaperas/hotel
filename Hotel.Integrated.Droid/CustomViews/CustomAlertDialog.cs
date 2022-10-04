@@ -6,11 +6,11 @@ using Android.Runtime;
 using Android.Views;
 using Android.Widget;
 using Com.Airbnb.Lottie;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using Microsoft.AppCenter.Crashes;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.CustomViews
+namespace Hotel.Integrated.Droid.CustomViews
 {
 	public sealed class CustomAlertDialog : AlertDialog
 	{

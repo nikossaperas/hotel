@@ -6,12 +6,12 @@ using System;
 using Microsoft.AppCenter.Crashes;
 using Android.Content;
 using Framework.Models;
-using Hotel.Droid.Activities;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.Activities;
+using Hotel.Integrated.Droid.Services;
 using System.Linq;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.ViewHolders
+namespace Hotel.Integrated.Droid.ViewHolders
 {
 	public class BarProductViewHolder : RecyclerView.ViewHolder
 	{

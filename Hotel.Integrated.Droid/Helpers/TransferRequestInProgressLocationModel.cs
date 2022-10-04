@@ -1,7 +1,7 @@
 ﻿using System;
 using Android.Locations;
 
-namespace Hotel.Droid.Helpers
+namespace Hotel.Integrated.Droid.Helpers
 {
 	public class TransferRequestInProgressLocationModel
 	{

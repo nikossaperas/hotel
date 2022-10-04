@@ -2,7 +2,7 @@
 using Android.OS;
 using Android.Views;
 
-namespace Hotel.Droid.CustomViews
+namespace Hotel.Integrated.Droid.CustomViews
 {
 	public class CustomMapFragment : SupportMapFragment
 	{

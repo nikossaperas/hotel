@@ -6,7 +6,7 @@ using Android.Widget;
 using AndroidX.ViewPager.Widget;
 using Microsoft.AppCenter.Crashes;
 
-namespace Hotel.Droid.CustomViews
+namespace Hotel.Integrated.Droid.CustomViews
 {
 	public class ParallaxViewPager : ViewPager
 	{

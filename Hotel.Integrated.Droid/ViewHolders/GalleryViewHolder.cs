@@ -5,7 +5,7 @@ using FFImageLoading;
 using Microsoft.AppCenter.Crashes;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.ViewHolders
+namespace Hotel.Integrated.Droid.ViewHolders
 {
     public class GalleryViewHolder : CommonViewHolder
     {

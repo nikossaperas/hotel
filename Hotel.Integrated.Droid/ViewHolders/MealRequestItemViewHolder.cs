@@ -6,7 +6,7 @@ using AndroidX.ConstraintLayout.Widget;
 using AndroidX.RecyclerView.Widget;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.ViewHolders
+namespace Hotel.Integrated.Droid.ViewHolders
 {
     public class MealRequestItemViewHolder : RecyclerView.ViewHolder
     {

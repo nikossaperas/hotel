@@ -8,9 +8,9 @@ using AndroidX.ConstraintLayout.Widget;
 using AndroidX.RecyclerView.Widget;
 using Framework.Helpers;
 using Framework.Models;
-using Hotel.Droid.Adapters;
-using Hotel.Droid.Helpers;
-using Hotel.Droid.Interfaces;
+using Hotel.Integrated.Droid.Adapters;
+using Hotel.Integrated.Droid.Helpers;
+using Hotel.Integrated.Droid.Interfaces;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 using System;
@@ -21,7 +21,7 @@ using System.Threading.Tasks;
 using Xamarin.Essentials;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
     [Activity(ParentActivity = typeof(MainActivity), WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
     public class ComplaintsMonitorActivity : AbstractActivity

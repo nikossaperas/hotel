@@ -1,8 +1,8 @@
-﻿using Hotel.Droid.Interfaces;
+﻿using Hotel.Integrated.Droid.Interfaces;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Hotel.Droid.Services
+namespace Hotel.Integrated.Droid.Services
 {
 	public class ImagesKeysHolder : IImagesKeysHolder
 	{

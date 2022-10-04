@@ -8,15 +8,15 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading.Tasks;
 using Android.Views;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using Framework.Helpers;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.Services;
 using Microsoft.AppCenter.Crashes;
 using Framework.Common;
 using Xamarin.Essentials;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
     [Activity(MainLauncher = true, Theme = "@style/MyTheme.Splash", NoHistory = true, ScreenOrientation = ScreenOrientation.Portrait)]
     public class SplashActivity : AbstractActivity

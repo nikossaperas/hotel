@@ -12,11 +12,11 @@ using Framework.Helpers;
 using Framework.Interfaces;
 using Framework.Models;
 using Google.Android.Material.Snackbar;
-using Hotel.Droid.Adapters;
-using Hotel.Droid.Helpers;
-using Hotel.Droid.Interfaces;
-using Hotel.Droid.Listeners;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.Adapters;
+using Hotel.Integrated.Droid.Helpers;
+using Hotel.Integrated.Droid.Interfaces;
+using Hotel.Integrated.Droid.Listeners;
+using Hotel.Integrated.Droid.Services;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Concurrent;
@@ -28,7 +28,7 @@ using Xamarin.Essentials;
 using System.Threading;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
     [Activity(ParentActivity = typeof(MainActivity), WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 

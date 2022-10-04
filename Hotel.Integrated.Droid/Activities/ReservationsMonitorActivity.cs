@@ -6,7 +6,7 @@ using Android.Widget;
 using AndroidX.ConstraintLayout.Widget;
 using Google.Android.Material.Snackbar;
 using Google.Android.Material.TextField;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using System;
 using System.Globalization;
 using Framework.Helpers;
@@ -18,7 +18,7 @@ using System.Net.Http;
 using System.Text;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
     [Activity(ParentActivity = typeof(MainActivity), WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
     public class ReservationsMonitorActivity : AbstractActivity

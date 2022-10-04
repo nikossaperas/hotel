@@ -2,13 +2,13 @@
 using Android.Views;
 using Android.Widget;
 using AndroidX.RecyclerView.Widget;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.Services;
 using System; 
 using AndroidX.AppCompat.Widget;
 using AndroidX.ConstraintLayout.Widget;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.ViewHolders
+namespace Hotel.Integrated.Droid.ViewHolders
 {
 	public class WineRequestBasketOrderItemViewHolder : RecyclerView.ViewHolder
 	{

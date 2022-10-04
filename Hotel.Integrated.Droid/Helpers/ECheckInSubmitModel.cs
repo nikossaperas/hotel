@@ -1,6 +1,6 @@
 ﻿using Framework.Models;
 
-namespace Hotel.Droid.Helpers
+namespace Hotel.Integrated.Droid.Helpers
 {
 	public class ECheckInSubmitModel: ECheckInModel
 	{		 

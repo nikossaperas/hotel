@@ -2,7 +2,7 @@
 using Framework.Common;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Helpers
+namespace Hotel.Integrated.Droid.Helpers
 {
 	public class TransferRequestViewModel
 	{

@@ -2,7 +2,7 @@
 using Android.Views.Animations;
 using Android.Widget;
 
-namespace Hotel.Droid.CustomViews
+namespace Hotel.Integrated.Droid.CustomViews
 {
 	public class FixedSpeedScroller : Scroller
 	{

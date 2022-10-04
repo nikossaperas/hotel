@@ -4,20 +4,20 @@ using Android.Views;
 using AndroidX.RecyclerView.Widget;
 using Framework.Models;
 using Framework.Common;
-using Hotel.Droid.Interfaces;
+using Hotel.Integrated.Droid.Interfaces;
 using System.Linq;
-using Hotel.Droid.ViewHolders;
+using Hotel.Integrated.Droid.ViewHolders;
 using Framework.Helpers;
 using System.Threading.Tasks;
 using Xamarin.Essentials;
 using AndroidX.Core.Content;
 using Android.Graphics;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using FFImageLoading;
 using Microsoft.AppCenter.Crashes;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Adapters
+namespace Hotel.Integrated.Droid.Adapters
 {
 	public class HotelShopProductAdapter : RecyclerView.Adapter, IHotelAdapter
 	{

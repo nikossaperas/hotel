@@ -7,11 +7,11 @@ using Newtonsoft.Json;
 using System;
 using AndroidX.RecyclerView.Widget;
 using Framework.Models;
-using Hotel.Droid.Adapters;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Adapters;
+using Hotel.Integrated.Droid.Helpers;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
 	[Activity(WindowSoftInputMode = SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class GalleryActivity : AbstractActivity

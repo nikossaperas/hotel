@@ -46,13 +46,13 @@
 
     <fragment
       android:id="@+id/fragment_wine_requests_monitor_requests"
-      android:name="Hotel.Droid.Fragments.WineRequestMonitorRequestsFragment"
+      android:name="Hotel.Integrated.Droid.Fragments.WineRequestMonitorRequestsFragment"
       android:layout_width="match_parent"
       android:layout_height="match_parent" />
 
     <fragment
       android:id="@+id/fragment_wine_requests_monitor_menu"
-      android:name="Hotel.Droid.Fragments.WineRequestMonitorMenuFragment"
+      android:name="Hotel.Integrated.Droid.Fragments.WineRequestMonitorMenuFragment"
       android:layout_width="match_parent"
       android:layout_height="match_parent" />
 

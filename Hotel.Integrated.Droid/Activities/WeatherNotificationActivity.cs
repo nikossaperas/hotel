@@ -1,27 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.Linq;
-using Android.App;
+﻿using System.Globalization;
 using Android.Content.PM;
 using Android.Gms.Maps;
 using Android.Gms.Maps.Model;
 using Android.Graphics;
-using Android.OS;
 using Android.Util;
 using Android.Views;
-using Android.Widget;
 using AndroidX.ConstraintLayout.Widget;
-using Hotel.Droid.CustomViews;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.CustomViews;
+using Hotel.Integrated.Droid.Helpers;
 using Microcharts;
 using Microcharts.Droid;
 using SkiaSharp;
 using Framework.Common;
 using Microsoft.AppCenter.Crashes;
-using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
 	[Activity(ParentActivity = typeof(MainActivity), WindowSoftInputMode = SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class WeatherNotificationActivity : AbstractActivity, IOnMapReadyCallback

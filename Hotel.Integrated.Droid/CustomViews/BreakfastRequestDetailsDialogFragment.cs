@@ -3,14 +3,14 @@ using Android.Views;
 using Android.Widget;
 using AndroidX.RecyclerView.Widget;
 using Framework.Models;
-using Hotel.Droid.Adapters;
+using Hotel.Integrated.Droid.Adapters;
 using System.Linq;
 using AndroidX.Fragment.App;
-using Hotel.Droid.Factories;
+using Hotel.Integrated.Droid.Factories;
 using Resource = Hotel.Integrated.Droid.Resource;
 using DialogFragment = AndroidX.Fragment.App.DialogFragment;
 
-namespace Hotel.Droid.CustomViews
+namespace Hotel.Integrated.Droid.CustomViews
 {
 
 	public class BreakfastRequestDetailsDialogFragment : DialogFragment

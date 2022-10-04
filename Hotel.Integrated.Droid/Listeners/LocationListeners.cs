@@ -3,9 +3,9 @@ using Android.Gms.Location;
 using Android.Locations;
 using Android.OS;
 using Android.Runtime;
-using Hotel.Droid.Interfaces;
+using Hotel.Integrated.Droid.Interfaces;
 
-namespace Hotel.Droid.Listeners
+namespace Hotel.Integrated.Droid.Listeners
 {
 	public class NetworkLocationListener : Java.Lang.Object, Android.Locations.ILocationListener
 	{

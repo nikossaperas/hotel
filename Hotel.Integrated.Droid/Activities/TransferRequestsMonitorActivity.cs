@@ -1,34 +1,24 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net.Http;
-using System.Threading.Tasks;
-using Android.App;
-using Android.Content;
+﻿using Android.Content;
 using Android.Content.PM;
-using Android.OS;
 using Android.Views;
-using Android.Widget;
 using AndroidX.RecyclerView.Widget;
 using Firebase.Database;
 using Microsoft.AppCenter.Crashes;
 using Xamarin.Essentials;
 using Plugin.SimpleAudioPlayer;
-using System.IO;
 using Framework.Common;
 using Framework.Models;
 using Google.Android.Material.FloatingActionButton;
 using Google.Android.Material.Snackbar;
-using Hotel.Droid.Adapters;
-using Hotel.Droid.CustomViews;
-using Hotel.Droid.Factories;
-using Hotel.Droid.Helpers;
-using Hotel.Droid.ViewHolders;
+using Hotel.Integrated.Droid.Adapters;
+using Hotel.Integrated.Droid.CustomViews;
+using Hotel.Integrated.Droid.Factories;
+using Hotel.Integrated.Droid.Helpers;
+using Hotel.Integrated.Droid.ViewHolders;
 using Framework.Helpers;
-using Hotel.Droid.Services;
-using Resource = Hotel.Integrated.Droid.Resource;
+using Hotel.Integrated.Droid.Services;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
     [Activity(ParentActivity = typeof(AdministrationActivity), WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 
@@ -94,7 +84,7 @@ namespace Hotel.Droid.Activities
                 if (simpleAudioPlayer == null)
                 {
                     simpleAudioPlayer = CrossSimpleAudioPlayer.CreateSimpleAudioPlayer();
-                    Stream beepStream = GetType().Assembly.GetManifestResourceStream("Hotel.Droid.Resources.beep.mp3");
+                    Stream beepStream = GetType().Assembly.GetManifestResourceStream("Hotel.Integrated.Droid.Resources.beep.mp3");
                     simpleAudioPlayer.Load(beepStream);
                 }
             }

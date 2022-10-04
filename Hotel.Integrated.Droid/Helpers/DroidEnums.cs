@@ -1,4 +1,4 @@
-﻿namespace Hotel.Droid.Helpers
+﻿namespace Hotel.Integrated.Droid.Helpers
 {
 	public enum DroidPages
 	{

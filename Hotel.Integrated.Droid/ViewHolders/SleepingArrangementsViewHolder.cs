@@ -6,7 +6,7 @@ using AndroidX.AppCompat.Widget;
 using AndroidX.RecyclerView.Widget;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.ViewHolders
+namespace Hotel.Integrated.Droid.ViewHolders
 {
 	class SleepingArrangementsViewHolder : RecyclerView.ViewHolder
 	{

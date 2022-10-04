@@ -1,30 +1,22 @@
-﻿using System;
-using Android.OS;
-using Android.Views;
-using Android.Widget;
-using Android.App;
+﻿using Android.Views;
 using Android.Content.PM;
 using Framework.Models;
-using Hotel.Droid.Helpers;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.Helpers;
+using Hotel.Integrated.Droid.Services;
 using Framework.Helpers;
 using Framework.Common;
 using Xamarin.Essentials;
-using System.Threading.Tasks;
 using AndroidX.AppCompat.Widget;
 using Google.Android.Material.FloatingActionButton;
-using System.Linq;
 using AndroidX.Core.Content;
 using FFImageLoading;
 using Android.Content;
 using AndroidX.ConstraintLayout.Widget;
 using Google.Android.Material.Snackbar;
-using Hotel.Droid.Interfaces;
+using Hotel.Integrated.Droid.Interfaces;
 using Framework.Interfaces;
-using System.Collections.Generic;
-using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
     [Activity(WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
     public class WineRequestItemDetailsActivity : AbstractActivity, IFirebaseRequestEventListener

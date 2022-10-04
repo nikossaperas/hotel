@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using Hotel.Droid.Interfaces;
+using Hotel.Integrated.Droid.Interfaces;
 using Microsoft.AppCenter.Crashes;
 using MonkeyCache.FileStore;
 using Xamarin.Essentials;
 
-namespace Hotel.Droid.Services
+namespace Hotel.Integrated.Droid.Services
 {
 	public class FileCache : ICache
 	{

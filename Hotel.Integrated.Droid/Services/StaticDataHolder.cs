@@ -1,7 +1,7 @@
-﻿using Hotel.Droid.Interfaces; 
+﻿using Hotel.Integrated.Droid.Interfaces; 
 using System.Collections.Generic;
  
-namespace Hotel.Droid.Services
+namespace Hotel.Integrated.Droid.Services
 {
 	public class StaticDataHolder : IStaticDataHolder
 	{

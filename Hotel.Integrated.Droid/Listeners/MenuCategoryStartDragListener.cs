@@ -1,8 +1,8 @@
 ﻿using AndroidX.RecyclerView.Widget;
-using Hotel.Droid.Interfaces;
+using Hotel.Integrated.Droid.Interfaces;
 using System;
 
-namespace Hotel.Droid.Listeners
+namespace Hotel.Integrated.Droid.Listeners
 {
 	public class MenuCategoryStartDragListener : IOnStartDragListener
 	{

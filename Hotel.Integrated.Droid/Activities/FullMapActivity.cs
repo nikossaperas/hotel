@@ -5,11 +5,11 @@ using Android.App;
 using Android.Content.PM;
 using Android.Views;
 using Android.Widget;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using Framework.Common;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
 	[Activity(WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class FullMapActivity : AbstractActivity, IOnMapReadyCallback

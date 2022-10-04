@@ -11,14 +11,14 @@ using FFImageLoading;
 using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
-using Hotel.Droid.CustomViews;
-using Hotel.Droid.Helpers;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.CustomViews;
+using Hotel.Integrated.Droid.Helpers;
+using Hotel.Integrated.Droid.Services;
 using Microsoft.AppCenter.Crashes;
 using Fragment = AndroidX.Fragment.App.Fragment;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Fragments
+namespace Hotel.Integrated.Droid.Fragments
 {
 	public class ThingsToDoItemFragment : Fragment
 	{

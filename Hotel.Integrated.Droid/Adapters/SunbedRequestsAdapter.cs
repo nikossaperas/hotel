@@ -4,22 +4,22 @@ using System.Collections.Generic;
 using Android.Views;
 using AndroidX.RecyclerView.Widget;
 using Framework.Models;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.Services;
 using Framework.Common;
 using Newtonsoft.Json;
-using Hotel.Droid.Interfaces;
+using Hotel.Integrated.Droid.Interfaces;
 using System.Linq;
-using Hotel.Droid.ViewHolders;
+using Hotel.Integrated.Droid.ViewHolders;
 using Framework.Helpers;
 using System.Threading.Tasks;
 using Xamarin.Essentials;
 using AndroidX.Core.Content;
 using Android.Graphics;
 using Android.Widget;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Adapters
+namespace Hotel.Integrated.Droid.Adapters
 {
 	public class SunbedRequestsAdapter : RecyclerView.Adapter, IHotelAdapter
 	{

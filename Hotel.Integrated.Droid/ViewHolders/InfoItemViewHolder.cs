@@ -6,10 +6,10 @@ using AndroidX.AppCompat.Widget;
 using AndroidX.RecyclerView.Widget;
 using FFImageLoading;
 using Microsoft.AppCenter.Crashes;
-using Hotel.Droid.Activities;
+using Hotel.Integrated.Droid.Activities;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.ViewHolders
+namespace Hotel.Integrated.Droid.ViewHolders
 {
 	public class InfoItemViewHolder : RecyclerView.ViewHolder
 	{

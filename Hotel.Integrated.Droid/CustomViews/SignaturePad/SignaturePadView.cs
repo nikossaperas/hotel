@@ -8,7 +8,7 @@ using Android.Widget;
 using Android.Runtime;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.CustomViews
+namespace Hotel.Integrated.Droid.CustomViews
 {
 	public partial class SignaturePadView : RelativeLayout
 	{

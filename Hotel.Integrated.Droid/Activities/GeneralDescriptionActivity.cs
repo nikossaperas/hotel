@@ -4,11 +4,11 @@ using Android.OS;
 using Android.Views;
 using Android.Widget;
 using Framework.Models;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using Newtonsoft.Json;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
 	[Activity(Label = "@string/app_name", WindowSoftInputMode = SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class GeneralDescriptionActivity : AbstractActivity

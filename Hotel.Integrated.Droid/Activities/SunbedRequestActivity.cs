@@ -6,31 +6,31 @@ using Android.Views;
 using Firebase.Database;
 using Framework.Common;
 using Framework.Helpers;
-using Hotel.Droid.Helpers;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.Helpers;
+using Hotel.Integrated.Droid.Services;
 using System;
 using System.Threading.Tasks;
 using Xamarin.Essentials;
 using Google.Android.Material.Snackbar;
 using Microsoft.AppCenter.Crashes;
 using Framework.Models;
-using Hotel.Droid.Factories;
+using Hotel.Integrated.Droid.Factories;
 using Newtonsoft.Json;
 using System.Net.Http;
 using System.Text;
 using AndroidX.ConstraintLayout.Widget;
-using Hotel.Droid.CustomViews;
+using Hotel.Integrated.Droid.CustomViews;
 using System.Collections.Generic;
 using Android.Widget;
 using AndroidX.RecyclerView.Widget;
-using Hotel.Droid.Adapters;
+using Hotel.Integrated.Droid.Adapters;
 using System.Linq;
-using Hotel.Droid.Interfaces;
+using Hotel.Integrated.Droid.Interfaces;
 using AndroidX.Core.Content;
 using Android.Graphics;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
 	[Activity(WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class SunbedRequestActivity : AbstractActivity

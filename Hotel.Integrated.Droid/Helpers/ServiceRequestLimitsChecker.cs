@@ -8,13 +8,13 @@ using Framework.Common;
 using Framework.Helpers;
 using Framework.Interfaces;
 using Framework.Models;
-using Hotel.Droid.Interfaces;
-using Hotel.Droid.Listeners;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.Interfaces;
+using Hotel.Integrated.Droid.Listeners;
+using Hotel.Integrated.Droid.Services;
 using Newtonsoft.Json;
 using Xamarin.Essentials;
 
-namespace Hotel.Droid.Helpers
+namespace Hotel.Integrated.Droid.Helpers
 {
     public class ServiceRequestLimitsChecker
     {

@@ -10,15 +10,15 @@ using Android.Widget;
 using System.Reactive.Linq;
 using AndroidX.AppCompat.Widget;
 using AndroidX.RecyclerView.Widget;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using Framework.Common;
 using Framework.Models;
-using Hotel.Droid.Adapters;
-using Hotel.Droid.Listeners;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.Adapters;
+using Hotel.Integrated.Droid.Listeners;
+using Hotel.Integrated.Droid.Services;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
 	public abstract class HouseBaseActivity : AbstractActivity
 	{

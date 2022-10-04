@@ -1,5 +1,4 @@
 ﻿using Android;
-using Android.App;
 using Android.Content;
 using Android.Content.PM;
 using Android.Gms.Common;
@@ -8,20 +7,12 @@ using Android.Gms.Maps;
 using Android.Gms.Maps.Model;
 using Android.Graphics;
 using Android.Locations;
-using Android.OS;
 using Android.Runtime;
 using Android.Views;
-using Android.Widget;
 using Firebase.Database;
-using System;
-using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
-using System.Net.Http;
 using System.Reactive.Linq;
 using System.Reactive.Subjects;
-using System.Threading;
-using System.Threading.Tasks;
 using Microsoft.AppCenter.Crashes;
 using Android.Views.Animations;
 using System.Reactive.Concurrency;
@@ -31,23 +22,22 @@ using Com.Airbnb.Lottie;
 using Framework.Common;
 using Framework.Models;
 using Google.Android.Material.Snackbar;
-using Hotel.Droid.Adapters;
-using Hotel.Droid.CustomViews;
-using Hotel.Droid.Factories;
-using Hotel.Droid.Helpers;
-using Hotel.Droid.Interfaces;
+using Hotel.Integrated.Droid.Adapters;
+using Hotel.Integrated.Droid.CustomViews;
+using Hotel.Integrated.Droid.Factories;
+using Hotel.Integrated.Droid.Helpers;
+using Hotel.Integrated.Droid.Interfaces;
 using Java.Lang.Reflect;
 using Java.Util;
 using Xamarin.Essentials;
 using Location = Android.Locations.Location;
 using Object = Java.Lang.Object;
 using Framework.Helpers;
-using Hotel.Droid.Listeners;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.Listeners;
+using Hotel.Integrated.Droid.Services;
 using Locale = Java.Util.Locale;
-using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
     [Activity(WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
     public class TransferRequestActivity : AbstractActivity, ICurrentLocationListener, IOnMapReadyCallback

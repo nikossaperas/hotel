@@ -2,16 +2,16 @@
 using System;
 using System.Net.Http;
 using Com.Android.Installreferrer.Api;
-using Hotel.Droid.Interfaces;
+using Hotel.Integrated.Droid.Interfaces;
 using Microsoft.AppCenter.Crashes;
 using Xamarin.Essentials;
 using System.Threading.Tasks;
 using Framework.Helpers;
 using Framework.Models;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using Microsoft.AppCenter.Analytics;
 
-namespace Hotel.Droid.Services
+namespace Hotel.Integrated.Droid.Services
 {
 	public class GooglePlayInstallReferrerService : IGooglePlayInstallReferrerService
 	{

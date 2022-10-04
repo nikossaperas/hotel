@@ -9,15 +9,15 @@ using Android.Widget;
 using AndroidX.AppCompat.Widget;
 using AndroidX.ConstraintLayout.Widget;
 using Google.Android.Material.FloatingActionButton;
-using Hotel.Droid.CustomViews;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.CustomViews;
+using Hotel.Integrated.Droid.Helpers;
 using Xamarin.Essentials;
 using Framework.Common;
-using Hotel.Droid.Activities;
+using Hotel.Integrated.Droid.Activities;
 using Framework.Helpers;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Fragments
+namespace Hotel.Integrated.Droid.Fragments
 {
     public class HomeFragment : AbstractFragment, IOnMapReadyCallback
     {

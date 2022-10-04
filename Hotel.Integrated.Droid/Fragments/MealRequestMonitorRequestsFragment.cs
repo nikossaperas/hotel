@@ -19,19 +19,19 @@ using Framework.Common;
 using Framework.Models;
 using Google.Android.Material.FloatingActionButton;
 using Google.Android.Material.Snackbar;
-using Hotel.Droid.Adapters;
-using Hotel.Droid.CustomViews;
-using Hotel.Droid.Factories;
-using Hotel.Droid.Helpers;
-using Hotel.Droid.ViewHolders;
+using Hotel.Integrated.Droid.Adapters;
+using Hotel.Integrated.Droid.CustomViews;
+using Hotel.Integrated.Droid.Factories;
+using Hotel.Integrated.Droid.Helpers;
+using Hotel.Integrated.Droid.ViewHolders;
 using Object = Java.Lang.Object;
 using Framework.Helpers;
-using Hotel.Droid.Listeners;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.Listeners;
+using Hotel.Integrated.Droid.Services;
 using Resource = Hotel.Integrated.Droid.Resource;
 using DialogFragment = AndroidX.Fragment.App.DialogFragment;
 
-namespace Hotel.Droid.Fragments
+namespace Hotel.Integrated.Droid.Fragments
 {
     public class MealRequestMonitorRequestsFragment : AbstractFragment
     {
@@ -81,7 +81,7 @@ namespace Hotel.Droid.Fragments
                 if (SimpleAudioPlayer == null)
                 {
                     SimpleAudioPlayer = CrossSimpleAudioPlayer.CreateSimpleAudioPlayer();
-                    Stream beepStream = GetType().Assembly.GetManifestResourceStream("Hotel.Droid.Resources.beep.mp3");
+                    Stream beepStream = GetType().Assembly.GetManifestResourceStream("Hotel.Integrated.Droid.Resources.beep.mp3");
                     SimpleAudioPlayer.Load(beepStream);
                 }
             }

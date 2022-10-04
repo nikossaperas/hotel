@@ -4,10 +4,10 @@ using Android.Views;
 using Android.Widget;
 using AndroidX.AppCompat.Widget;
 using AndroidX.RecyclerView.Widget;
-using Hotel.Droid.Activities;
+using Hotel.Integrated.Droid.Activities;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.ViewHolders
+namespace Hotel.Integrated.Droid.ViewHolders
 {
 	public class BasicServiceRequestsMonitorItemViewHolder : RecyclerView.ViewHolder
 	{

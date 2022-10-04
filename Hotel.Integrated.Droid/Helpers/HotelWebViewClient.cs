@@ -1,7 +1,7 @@
 ﻿using Android.Webkit;
-using Hotel.Droid.Interfaces;
+using Hotel.Integrated.Droid.Interfaces;
 
-namespace Hotel.Droid.Helpers
+namespace Hotel.Integrated.Droid.Helpers
 {
 	public class HotelWebViewClient : WebViewClient
 	{

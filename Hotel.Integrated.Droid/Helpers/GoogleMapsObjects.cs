@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace Hotel.Droid.Helpers
+namespace Hotel.Integrated.Droid.Helpers
 {
 	public class GeocodedWaypoint
 	{

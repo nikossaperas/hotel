@@ -2,12 +2,12 @@
 using System.Linq;
 using Android.Views;
 using AndroidX.Fragment.App;
-using Hotel.Droid.Fragments;
+using Hotel.Integrated.Droid.Fragments;
 using Fragment = AndroidX.Fragment.App.Fragment;
 using FragmentManager = AndroidX.Fragment.App.FragmentManager;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Adapters
+namespace Hotel.Integrated.Droid.Adapters
 {
 	//Since AndroidX FragmentStatePager Adapter is depricated - use ViewPager2 with Fragment instead https://stackoverflow.com/questions/51131172/fragmentstatepageradapter-is-deprecated-from-api-27 
 	public class CustomPagerAdapter : FragmentStatePagerAdapter 

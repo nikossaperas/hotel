@@ -11,17 +11,17 @@ using Plugin.SimpleAudioPlayer;
 using System.IO;
 using Microsoft.AppCenter.Crashes;
 using AndroidX.ConstraintLayout.Widget;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using Framework.Common;
 using Google.Android.Material.Snackbar;
 using Framework.Helpers;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.Services;
 using Android.Content.PM;
 using Android.Widget;
 using Xamarin.Essentials;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
 	[Activity(ParentActivity = typeof(MainActivity), WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 
@@ -272,7 +272,7 @@ namespace Hotel.Droid.Activities
 				if (simpleAudioPlayer == null)
 				{
 					simpleAudioPlayer = CrossSimpleAudioPlayer.CreateSimpleAudioPlayer();
-					Stream beepStream = GetType().Assembly.GetManifestResourceStream("Hotel.Droid.Resources.beep.mp3");
+					Stream beepStream = GetType().Assembly.GetManifestResourceStream("Hotel.Integrated.Droid.Resources.beep.mp3");
 					simpleAudioPlayer.Load(beepStream);
 				}
 			}

@@ -1,7 +1,7 @@
 ﻿using Android.Views;
 using AndroidX.RecyclerView.Widget;
 
-namespace Hotel.Droid.ViewHolders
+namespace Hotel.Integrated.Droid.ViewHolders
 {
 	public class SunbedRequestTimeIntervalItemViewHolder: RecyclerView.ViewHolder
 	{

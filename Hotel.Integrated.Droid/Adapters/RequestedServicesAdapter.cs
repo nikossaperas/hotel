@@ -7,12 +7,12 @@ using Framework.Common;
 using Framework.Helpers;
 using Framework.Interfaces;
 using Framework.Models;
-using Hotel.Droid.Helpers;
-using Hotel.Droid.Listeners;
-using Hotel.Droid.ViewHolders;
+using Hotel.Integrated.Droid.Helpers;
+using Hotel.Integrated.Droid.Listeners;
+using Hotel.Integrated.Droid.ViewHolders;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Adapters
+namespace Hotel.Integrated.Droid.Adapters
 {
 	public class RequestedServicesAdapter : RecyclerView.Adapter
 	{

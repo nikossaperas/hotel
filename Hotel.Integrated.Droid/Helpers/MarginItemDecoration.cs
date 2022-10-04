@@ -2,7 +2,7 @@
 using Android.Views;
 using AndroidX.RecyclerView.Widget;
 
-namespace Hotel.Droid.Helpers
+namespace Hotel.Integrated.Droid.Helpers
 {
 	public class MarginItemDecoration : RecyclerView.ItemDecoration
 	{

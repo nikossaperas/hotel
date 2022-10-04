@@ -18,15 +18,15 @@ using Framework.Common;
 using Framework.Models;
 using Google.Android.Material.FloatingActionButton;
 using Google.Android.Material.Snackbar;
-using Hotel.Droid.Adapters;
-using Hotel.Droid.CustomViews;
-using Hotel.Droid.Helpers;
-using Hotel.Droid.ViewHolders;
+using Hotel.Integrated.Droid.Adapters;
+using Hotel.Integrated.Droid.CustomViews;
+using Hotel.Integrated.Droid.Helpers;
+using Hotel.Integrated.Droid.ViewHolders;
 using Framework.Helpers;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.Services;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
     [Activity(Label = "Basic Service Requests Monitor", ParentActivity = typeof(AdministrationActivity), WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
     public class BasicServiceRequestMonitorActivity : AbstractActivity
@@ -72,7 +72,7 @@ namespace Hotel.Droid.Activities
                 if (simpleAudioPlayer == null)
                 {
                     simpleAudioPlayer = CrossSimpleAudioPlayer.CreateSimpleAudioPlayer();
-                    Stream beepStream = GetType().Assembly.GetManifestResourceStream("Hotel.Droid.Resources.beep.mp3");
+                    Stream beepStream = GetType().Assembly.GetManifestResourceStream("Hotel.Integrated.Droid.Resources.beep.mp3");
                     simpleAudioPlayer.Load(beepStream);
                 }
             }

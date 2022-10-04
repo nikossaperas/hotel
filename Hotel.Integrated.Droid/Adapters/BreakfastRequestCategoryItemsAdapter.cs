@@ -7,18 +7,18 @@ using AndroidX.RecyclerView.Widget;
 using FFImageLoading;
 using Framework.Helpers;
 using Framework.Models;
-using Hotel.Droid.ViewHolders;
+using Hotel.Integrated.Droid.ViewHolders;
 using Microsoft.AppCenter.Crashes;
 using Android.Graphics;
 using AndroidX.Core.Content;
 using Xamarin.Essentials;
-using Hotel.Droid.Helpers;
-using Hotel.Droid.Interfaces;
+using Hotel.Integrated.Droid.Helpers;
+using Hotel.Integrated.Droid.Interfaces;
 using Framework.Common;
 using System.Linq;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Adapters
+namespace Hotel.Integrated.Droid.Adapters
 {
 	public class BreakfastRequestCategoryItemsAdapter : RecyclerView.Adapter, IHotelAdapter
 	{

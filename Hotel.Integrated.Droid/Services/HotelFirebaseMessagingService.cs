@@ -6,7 +6,7 @@ using WindowsAzure.Messaging;
 using Android.Content;
 using AndroidX.Core.App;
 using Framework.Common;
-using Hotel.Droid.Activities;
+using Hotel.Integrated.Droid.Activities;
 using Microsoft.AppCenter.Crashes;
 using Framework.Helpers;
 using Microsoft.AppCenter;
@@ -14,7 +14,7 @@ using Xamarin.Essentials;
 using TaskStackBuilder = Android.App.TaskStackBuilder;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Services
+namespace Hotel.Integrated.Droid.Services
 {
     [Service( Exported = true )]
     [IntentFilter(new[] { "com.google.firebase.MESSAGING_EVENT" })]

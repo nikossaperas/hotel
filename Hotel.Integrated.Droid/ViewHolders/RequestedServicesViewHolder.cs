@@ -6,10 +6,10 @@ using AndroidX.AppCompat.Widget;
 using AndroidX.CardView.Widget;
 using AndroidX.ConstraintLayout.Widget;
 using AndroidX.RecyclerView.Widget;
-using Hotel.Droid.Listeners;
+using Hotel.Integrated.Droid.Listeners;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.ViewHolders
+namespace Hotel.Integrated.Droid.ViewHolders
 {
 	public class RequestedServicesViewHolder : RecyclerView.ViewHolder
 	{

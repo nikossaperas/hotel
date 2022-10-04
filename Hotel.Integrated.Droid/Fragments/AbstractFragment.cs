@@ -4,7 +4,7 @@ using System;
 using System.Threading.Tasks;
 using Fragment = AndroidX.Fragment.App.Fragment;
 
-namespace Hotel.Droid.Fragments
+namespace Hotel.Integrated.Droid.Fragments
 {
 	public abstract class AbstractFragment : Fragment
 	{

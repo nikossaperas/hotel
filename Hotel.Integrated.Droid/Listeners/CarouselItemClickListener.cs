@@ -4,10 +4,10 @@ using Android.Content;
 using Android.Views;
 using AndroidX.Fragment.App;
 using AndroidX.RecyclerView.Widget;
-using Hotel.Droid.Activities;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Activities;
+using Hotel.Integrated.Droid.Helpers;
 
-namespace Hotel.Droid.Listeners
+namespace Hotel.Integrated.Droid.Listeners
 {
 	public class CarouselItemClickListener : Java.Lang.Object, View.IOnClickListener
 	{

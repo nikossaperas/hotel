@@ -2,7 +2,7 @@
 using Firebase.Auth;
 using Firebase.Database;
 
-namespace Hotel.Droid.Interfaces
+namespace Hotel.Integrated.Droid.Interfaces
 {
 	public interface IFirebaseClient
 	{

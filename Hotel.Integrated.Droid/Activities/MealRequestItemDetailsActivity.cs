@@ -13,18 +13,18 @@ using AndroidX.AppCompat.Widget;
 using Framework.Common;
 using Framework.Models;
 using Google.Android.Material.TextField;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using Microsoft.AppCenter.Crashes;
 using Xamarin.Essentials;
 using Framework.Helpers;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.Services;
 using Google.Android.Material.Snackbar;
-using Hotel.Droid.Interfaces;
+using Hotel.Integrated.Droid.Interfaces;
 using System.Collections.Generic;
 using Framework.Interfaces;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
     [Activity(Label = "@string/app_name", ParentActivity = typeof(MainActivity), WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, LaunchMode = LaunchMode.SingleTop, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
     public class MealRequestItemDetailsActivity : AbstractActivity, IFirebaseRequestEventListener

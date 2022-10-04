@@ -17,22 +17,22 @@ using Firebase.Database;
 using Framework.Common;
 using Framework.Models;
 using Google.Android.Material.Snackbar;
-using Hotel.Droid.Adapters;
-using Hotel.Droid.CustomViews;
-using Hotel.Droid.Factories;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Adapters;
+using Hotel.Integrated.Droid.CustomViews;
+using Hotel.Integrated.Droid.Factories;
+using Hotel.Integrated.Droid.Helpers;
 using Java.Util;
 using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
 using Observable = System.Reactive.Linq.Observable;
 using Framework.Helpers;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.Services;
 using Xamarin.Essentials;
 using Object = Java.Lang.Object;
-using Hotel.Droid.Interfaces;
+using Hotel.Integrated.Droid.Interfaces;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
     [Activity(WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
     public class MealRequestBasketActivity : AbstractActivity

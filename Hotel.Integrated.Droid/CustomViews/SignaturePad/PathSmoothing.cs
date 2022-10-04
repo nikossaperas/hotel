@@ -4,7 +4,7 @@ using NativePoint = System.Drawing.PointF;
 using NativePath = Android.Graphics.Path;
  
 
-namespace Hotel.Droid.CustomViews
+namespace Hotel.Integrated.Droid.CustomViews
 {
 	internal static class PathSmoothing
 	{

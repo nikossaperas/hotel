@@ -1,18 +1,12 @@
-﻿using Android;
-using Android.App;
-using Android.Content;
-using Android.OS;
+﻿using Android.Content;
 using Android.Runtime;
 using Android.Views;
 using Android.Views.InputMethods;
 using AndroidX.AppCompat.App;
 using FFImageLoading;
 using Google.Android.Material.Snackbar;
-using System;
-using System.Threading.Tasks;
-using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
 	[Activity(Label = "AbstractActivity")]
 	public abstract class AbstractActivity : AppCompatActivity

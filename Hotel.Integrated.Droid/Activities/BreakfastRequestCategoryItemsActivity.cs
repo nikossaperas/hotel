@@ -4,24 +4,24 @@ using Android.Content.PM;
 using Android.OS;
 using Android.Views;
 using AndroidX.RecyclerView.Widget;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using Framework.Models;
-using Hotel.Droid.Adapters;
+using Hotel.Integrated.Droid.Adapters;
 using Android.Widget;
-using Hotel.Droid.Fragments;
+using Hotel.Integrated.Droid.Fragments;
 using System.Reactive.Linq;
 using AndroidX.ConstraintLayout.Widget;
 using Google.Android.Material.FloatingActionButton;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using Framework.Common;
 using Android.Content;
 using Xamarin.Essentials;
 using Firebase.Database;
-using Hotel.Droid.Interfaces;
-using Hotel.Droid.Listeners;
+using Hotel.Integrated.Droid.Interfaces;
+using Hotel.Integrated.Droid.Listeners;
 using Google.Android.Material.Snackbar;
 using System.Threading.Tasks;
 using Framework.Helpers;
@@ -30,7 +30,7 @@ using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
 	[Activity(WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class BreakfastRequestCategoryItemsActivity : AbstractActivity, IBreakfastHandler

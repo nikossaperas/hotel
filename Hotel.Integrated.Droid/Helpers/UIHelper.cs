@@ -7,14 +7,14 @@ using Android.Text.Style;
 using Android.Views;
 using AndroidX.Core.Content.Resources;
 using Google.Android.Material.Snackbar;
-using Hotel.Droid.Activities;
+using Hotel.Integrated.Droid.Activities;
 using Framework.Common;
-using Hotel.Droid.Listeners;
+using Hotel.Integrated.Droid.Listeners;
 using Microsoft.AppCenter.Crashes;
 using System.Collections.Generic;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Helpers
+namespace Hotel.Integrated.Droid.Helpers
 {
     public static class UIHelper
     {

@@ -1,12 +1,12 @@
 ﻿using Firebase.Database;
 using Framework.Common;
 using Framework.Models;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Hotel.Droid.Factories
+namespace Hotel.Integrated.Droid.Factories
 {
 	public static class BreakfastRequestModelFactory
 	{

@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using Android.Gms.Maps.Model;
 
-namespace Hotel.Droid.Helpers
+namespace Hotel.Integrated.Droid.Helpers
 {
 	public static class PolylineDecoder
 	{

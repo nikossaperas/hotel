@@ -6,7 +6,7 @@ using Framework.Models;
 using Resource = Hotel.Integrated.Droid.Resource;
 using DialogFragment = AndroidX.Fragment.App.DialogFragment;
 
-namespace Hotel.Droid.CustomViews
+namespace Hotel.Integrated.Droid.CustomViews
 {
 	public class BasicServiceDialogFragment : DialogFragment
 	{

@@ -1,14 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using Android.OS;
+﻿using Android.OS;
 using Android.Text;
 using Android.Content;
 using Microsoft.AppCenter.Crashes;
 using Framework.Common;
 using static Framework.Common.Enums;
 
-namespace Hotel.Droid.Helpers
+namespace Hotel.Integrated.Droid.Helpers
 {
 	public static class DroidUtils
 	{

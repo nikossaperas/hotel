@@ -1,13 +1,13 @@
 ﻿using Framework.Helpers;
-using Hotel.Droid.Helpers;
-using Hotel.Droid.Interfaces;
+using Hotel.Integrated.Droid.Helpers;
+using Hotel.Integrated.Droid.Interfaces;
 using Microsoft.AppCenter.Crashes;
 using System;
 using System.Net.Http;
 using System.Threading.Tasks;
 using Xamarin.Essentials;
 
-namespace Hotel.Droid.Services
+namespace Hotel.Integrated.Droid.Services
 {
     public class ECheckInService : IECheckInService
     {

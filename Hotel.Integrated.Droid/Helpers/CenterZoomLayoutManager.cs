@@ -3,7 +3,7 @@ using Android.Content;
 using Android.Views;
 using AndroidX.RecyclerView.Widget;
 
-namespace Hotel.Droid.Helpers
+namespace Hotel.Integrated.Droid.Helpers
 {
     public sealed class CenterZoomLayoutManager : LinearLayoutManager
     {

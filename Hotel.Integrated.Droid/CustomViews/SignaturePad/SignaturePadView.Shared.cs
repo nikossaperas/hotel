@@ -9,7 +9,7 @@ using NativeColor = Android.Graphics.Color;
 using NativeImage = Android.Graphics.Bitmap;
  
 
-namespace Hotel.Droid.CustomViews
+namespace Hotel.Integrated.Droid.CustomViews
 {
 	public partial class SignaturePadView 
 	{

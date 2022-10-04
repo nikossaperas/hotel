@@ -20,7 +20,7 @@ using AndroidX.AppCompat.Widget;
 using Framework.Models;
 using Google.Android.Material.Snackbar;
 using Google.Android.Material.TextField;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
 using Xamarin.Essentials;
@@ -28,10 +28,10 @@ using Framework.Helpers;
 using Encoding = System.Text.Encoding;
 using Exception = System.Exception;
 using Stream = System.IO.Stream;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.Services;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
     [Activity(ParentActivity = typeof(WineRequestsMonitorActivity), WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
     public class AddBarMenuItemActivity : AbstractActivity

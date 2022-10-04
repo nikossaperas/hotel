@@ -4,7 +4,7 @@ using Android.Runtime;
 using Android.Util;
 using Android.Widget;
 
-namespace Hotel.Droid.CustomViews
+namespace Hotel.Integrated.Droid.CustomViews
 {
 	public interface IParallaxScrollViewListener
 	{

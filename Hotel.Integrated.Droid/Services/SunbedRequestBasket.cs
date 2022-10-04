@@ -1,5 +1,5 @@
 ﻿using Framework.Models;
-using Hotel.Droid.Interfaces;
+using Hotel.Integrated.Droid.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,10 +8,10 @@ using System.Reactive.Linq;
 using System.Reactive.Subjects;
 using System.Threading;
 using Framework.Common;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using Newtonsoft.Json;
 
-namespace Hotel.Droid.Services
+namespace Hotel.Integrated.Droid.Services
 {
 	public class SunbedRequestBasket : ISunbedRequestBasket
 	{

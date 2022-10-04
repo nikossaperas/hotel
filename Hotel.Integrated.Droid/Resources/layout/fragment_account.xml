@@ -50,7 +50,7 @@
 
      </LinearLayout>
 
-    <Hotel.Droid.CustomViews.ParallaxViewPager
+    <Hotel.Integrated.Droid.CustomViews.ParallaxViewPager
       android:id="@+id/fragment_account_viewpager"
       android:layout_width="match_parent"
       android:layout_height="0dp"

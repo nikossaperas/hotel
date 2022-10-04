@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using Framework.Models;
 
-namespace Hotel.Droid.Interfaces
+namespace Hotel.Integrated.Droid.Interfaces
 {
 	public interface IBreakfastRequestBasket
 	{

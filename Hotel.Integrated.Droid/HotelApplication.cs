@@ -6,15 +6,15 @@ using Android.OS;
 using Android.Runtime;
 using FFImageLoading;
 using FFImageLoading.Config;
-using Hotel.Droid.Activities;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.Activities;
+using Hotel.Integrated.Droid.Services;
 using Microsoft.AppCenter;
 using Microsoft.AppCenter.Analytics;
 using Microsoft.AppCenter.Crashes;
 using Xamarin.Android.Net;
 using Xamarin.Essentials;
 
-namespace Hotel.Droid
+namespace Hotel.Integrated.Droid
 {
 #if DEBUG
 	[Application(Debuggable = true)]

@@ -4,26 +4,26 @@ using Android.Views;
 using Android.App;
 using Android.Content.PM;
 using Android.Widget;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using AndroidX.AppCompat.Widget;
 using Android.Text.Method;
 using Android.Views.InputMethods;
 using Android.Content;
 using System.Threading.Tasks;
 using Xamarin.Essentials;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.Services;
 using Newtonsoft.Json;
 using Framework.Models;
 using System.Net.Http;
 using System.Text;
 using Framework.Helpers;
-using Hotel.Droid.CustomViews;
+using Hotel.Integrated.Droid.CustomViews;
 using Google.Android.Material.Snackbar;
 using Microsoft.AppCenter.Crashes;
 using AndroidX.ConstraintLayout.Widget;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
 	[Activity(WindowSoftInputMode = SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class ComplaintsActivity : AbstractActivity

@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Hotel.Droid.Helpers
+namespace Hotel.Integrated.Droid.Helpers
 {
 	public class HotelHttpClient : System.Net.Http.HttpClient
 	{

@@ -3,7 +3,7 @@ using Android.Widget;
 using AndroidX.RecyclerView.Widget;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.ViewHolders
+namespace Hotel.Integrated.Droid.ViewHolders
 {
     public class MealRequestCategoryItemViewHolder : RecyclerView.ViewHolder
     {

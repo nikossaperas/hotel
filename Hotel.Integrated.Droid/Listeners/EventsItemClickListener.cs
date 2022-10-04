@@ -8,12 +8,12 @@ using Android.App;
 using Android.Content;
 using Android.Views;
 using AndroidX.RecyclerView.Widget;
-using Hotel.Droid.Activities;
-using Hotel.Droid.Adapters;
+using Hotel.Integrated.Droid.Activities;
+using Hotel.Integrated.Droid.Adapters;
 using Framework.Common;
 using Framework.Models;
 
-namespace Hotel.Droid.Listeners
+namespace Hotel.Integrated.Droid.Listeners
 {
 	public class EventsItemClickListener : Java.Lang.Object, View.IOnClickListener
 	{

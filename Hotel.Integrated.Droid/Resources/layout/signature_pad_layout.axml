@@ -4,7 +4,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:id="@+id/background_image" />
-    <Hotel.Droid.CustomViews.SignaturePadCanvasView
+    <Hotel.Integrated.Droid.CustomViews.SignaturePadCanvasView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:id="@+id/signature_canvas" />

@@ -8,26 +8,26 @@ using Android.Widget;
 using Framework.Models;
 using Newtonsoft.Json;
 using AndroidX.RecyclerView.Widget;
-using Hotel.Droid.Services;
-using Hotel.Droid.Adapters;
+using Hotel.Integrated.Droid.Services;
+using Hotel.Integrated.Droid.Adapters;
 using AndroidX.ConstraintLayout.Widget;
 using System.Collections.Generic;
 using Android.Content;
-using Hotel.Droid.Interfaces;
-using Hotel.Droid.Listeners;
+using Hotel.Integrated.Droid.Interfaces;
+using Hotel.Integrated.Droid.Listeners;
 using Framework.Helpers;
 using Google.Android.Material.Snackbar;
-using Hotel.Droid.Helpers;
+using Hotel.Integrated.Droid.Helpers;
 using System.Threading.Tasks;
 using Xamarin.Essentials;
 using System.Text;
 using System.Net.Http;
 using System;
 using Microsoft.AppCenter.Crashes;
-using Hotel.Droid.CustomViews;
+using Hotel.Integrated.Droid.CustomViews;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.Activities
+namespace Hotel.Integrated.Droid.Activities
 {
 	[Activity(ParentActivity = typeof(MealRequestsMonitorActivity), WindowSoftInputMode = SoftInput.StateHidden | SoftInput.AdjustResize, Theme = "@style/AppTheme", ScreenOrientation = ScreenOrientation.Portrait)]
 	public class AddMealMenuCategoryActivity : AbstractActivity, IStartDragListenerActivity

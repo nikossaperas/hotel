@@ -4,11 +4,11 @@ using AndroidX.RecyclerView.Widget;
 using AndroidX.AppCompat.Widget;
 using Framework.Common;
 using System;
-using Hotel.Droid.Services;
+using Hotel.Integrated.Droid.Services;
 using Framework.Models;
 using Resource = Hotel.Integrated.Droid.Resource;
 
-namespace Hotel.Droid.ViewHolders
+namespace Hotel.Integrated.Droid.ViewHolders
 {
 	public class SunbedRequestReservableItemViewHolder : RecyclerView.ViewHolder
 	{

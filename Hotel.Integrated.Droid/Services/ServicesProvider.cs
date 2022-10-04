@@ -1,6 +1,6 @@
-﻿using Hotel.Droid.Interfaces;
+﻿using Hotel.Integrated.Droid.Interfaces;
 
-namespace Hotel.Droid.Services
+namespace Hotel.Integrated.Droid.Services
 {
     public static class ServicesProvider
     {
