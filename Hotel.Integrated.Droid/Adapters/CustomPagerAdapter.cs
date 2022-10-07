@@ -1,11 +1,8 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using Android.Views;
+﻿using Android.Views;
 using AndroidX.Fragment.App;
 using Hotel.Integrated.Droid.Fragments;
 using Fragment = AndroidX.Fragment.App.Fragment;
 using FragmentManager = AndroidX.Fragment.App.FragmentManager;
-using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Integrated.Droid.Adapters
 {
@@ -54,7 +51,7 @@ namespace Hotel.Integrated.Droid.Adapters
 			this.fragments.ForEach(f=>(f as ThingsToDoItemFragment)?.DisposeSubscriptions());
 			
 			this.fragments.Clear();
-			this.registeredFragments.Clear();			
+			this.registeredFragments.Clear();
 		}
 	}
 }

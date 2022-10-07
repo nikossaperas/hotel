@@ -133,7 +133,7 @@ namespace Hotel.Integrated.Droid.Services
 					{
 						Func<Task> ValidReservationCode = async () =>
 						{
-							using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler()))
+							using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidMessageHandler()))
 							{
 								Task<HttpResponseMessage> getValidReservationCode = httpClient.GetAsync(Urls.GetVerifyReservationUrl(reservationCode, HotelApplication.Instance.InstallationId));
 

@@ -26,7 +26,7 @@ namespace Hotel.Integrated.Droid.Workers
 
 				ECheckInSubmitModel eCheckInSubmitModel = JsonConvert.DeserializeObject<ECheckInSubmitModel>(jsonECheckInSubmitString);
 
-				using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler()))
+				using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidMessageHandler()))
 				{
 					httpClient.DefaultRequestHeaders.Add("ServerAPIToken", eCheckInSubmitModel.ServerAPIToken);
 					httpClient.DefaultRequestHeaders.Add("FirebaseUserToken", eCheckInSubmitModel.FirebaseUserToken);					 

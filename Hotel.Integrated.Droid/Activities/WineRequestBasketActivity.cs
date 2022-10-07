@@ -331,7 +331,7 @@ namespace Hotel.Integrated.Droid.Activities
             {
                 Task.Run(async () =>
                 {
-                    using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler()))
+                    using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidMessageHandler()))
                     {
                         string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
                         httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
@@ -538,7 +538,7 @@ namespace Hotel.Integrated.Droid.Activities
             HotelHttpClient httpClient = null;
             try
             {
-                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidMessageHandler());
                 HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetBarProductsUrl());
                 barProducts = JsonConvert.DeserializeObject<BarProducts>(resultsResponse.Content.ReadAsStringAsync().Result);
             }
@@ -571,7 +571,7 @@ namespace Hotel.Integrated.Droid.Activities
             HotelHttpClient httpClient = null;
             try
             {
-                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidMessageHandler());
                 string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
                 httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
                 await httpClient.GetAsync(Urls.GetSendWineRequestNotificationToPartnerUrl(key));

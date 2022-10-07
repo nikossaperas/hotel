@@ -159,7 +159,7 @@ namespace Hotel.Integrated.Droid.Activities
         {
             string message = null;
 
-            var httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+            var httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidMessageHandler());
             try
             {
                 string serverApiToken = await SecureStorage.GetAsync("ServerAPIToken");

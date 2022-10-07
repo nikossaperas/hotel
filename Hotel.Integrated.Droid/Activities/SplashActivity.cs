@@ -126,7 +126,7 @@ namespace Hotel.Integrated.Droid.Activities
 
                 try
                 {
-                    httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+                    httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidMessageHandler());
                     HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetHotelConfiguration());
                     hotelConfigurationModelJson = resultsResponse.Content.ReadAsStringAsync().Result;
 

@@ -7,7 +7,6 @@ using Hotel.Integrated.Droid.Services;
 using Microsoft.AppCenter;
 using Microsoft.AppCenter.Analytics;
 using Microsoft.AppCenter.Crashes;
-using Xamarin.Android.Net;
 using Microsoft.Maui.Networking;
 
 namespace Hotel.Integrated.Droid
@@ -51,7 +50,7 @@ namespace Hotel.Integrated.Droid
 				DiskCacheDuration = TimeSpan.FromDays(360d),
 				TryToReadDiskCacheDurationFromHttpHeaders = false,
 				ExecuteCallbacksOnUIThread = true,
-				HttpClient = new HttpClient(new AndroidClientHandler()
+				HttpClient = new HttpClient(new Xamarin.Android.Net.AndroidMessageHandler()
 				{
 					ConnectTimeout = TimeSpan.FromMinutes(10),
 					AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate,

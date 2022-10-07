@@ -146,7 +146,7 @@ namespace Hotel.Integrated.Droid.Fragments
             HotelHttpClient httpClient = null;
             try
             {
-                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidMessageHandler());
                 HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetEventsUrl());
                 if (!resultsResponse.IsSuccessStatusCode)
                     throw new Exception();

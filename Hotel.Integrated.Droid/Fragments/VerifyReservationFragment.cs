@@ -496,7 +496,7 @@ namespace Hotel.Integrated.Droid.Fragments
         {
             try
             {
-                using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler()))
+                using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidMessageHandler()))
                 {
                     httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
 
@@ -544,7 +544,7 @@ namespace Hotel.Integrated.Droid.Fragments
             HotelHttpClient httpClient = null;
             try
             {
-                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidMessageHandler());
 
                 HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetVerifyReservationUrl(reservationCode, installationId)); ;
                 string jsonResponse = await resultsResponse.Content.ReadAsStringAsync();
@@ -607,7 +607,7 @@ namespace Hotel.Integrated.Droid.Fragments
             HotelHttpClient httpClient = null;
             try
             {
-                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidMessageHandler());
 
                 HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetVerifyPartnerUrl(partnerCode, installationId)); ;
 

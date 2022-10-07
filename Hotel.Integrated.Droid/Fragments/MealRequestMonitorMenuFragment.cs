@@ -326,7 +326,7 @@ namespace Hotel.Integrated.Droid.Fragments
             HotelHttpClient httpClient = null;
             try
             {
-                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidMessageHandler());
 
                 HttpResponseMessage resultsresponse = await httpClient.GetAsync(Urls.GetMealMenuUrl());
                 mealMenu = JsonConvert.DeserializeObject<MealMenu>(resultsresponse.Content.ReadAsStringAsync().Result);
@@ -359,7 +359,7 @@ namespace Hotel.Integrated.Droid.Fragments
             HotelHttpClient httpClient = null;
             try
             {
-                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidMessageHandler());
 
                 string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
                 httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);

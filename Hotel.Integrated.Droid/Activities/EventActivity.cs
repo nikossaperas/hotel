@@ -223,7 +223,7 @@ namespace Hotel.Integrated.Droid.Activities
             HotelHttpClient httpClient = null;
             try
             {
-                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidMessageHandler());
                 HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetEventUrl(this.notificationId.ToString()));
                 return new Tuple<EventItem, string>(item1: Newtonsoft.Json.JsonConvert.DeserializeObject<EventItem>(resultsResponse.Content.ReadAsStringAsync().Result), item2: null);
             }

@@ -182,7 +182,7 @@ namespace Hotel.Integrated.Droid.Activities
                 }
                 else
                 {
-                    httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+                    httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidMessageHandler());
 
                     HttpResponseMessage resultsresponse = await httpClient.GetAsync(Urls.GetInfosUrl(infotype));
                     string InfosJsonString = resultsresponse.Content.ReadAsStringAsync().Result;

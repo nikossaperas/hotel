@@ -244,7 +244,7 @@ namespace Hotel.Integrated.Droid.Activities
                 bool successResult = false;
                 try
                 {
-                    using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler()))
+                    using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidMessageHandler()))
                     {
                         string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
                         httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
@@ -702,7 +702,7 @@ namespace Hotel.Integrated.Droid.Activities
 
             try
             {
-                using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler()))
+                using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidMessageHandler()))
                 {
                     string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
                     httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
@@ -759,7 +759,7 @@ namespace Hotel.Integrated.Droid.Activities
             {
                 Task.Run(async () =>
                 {
-                    using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler()))
+                    using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidMessageHandler()))
                     {
                         string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
                         httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
@@ -846,7 +846,7 @@ namespace Hotel.Integrated.Droid.Activities
             HotelHttpClient httpClient = null;
             try
             {
-                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidMessageHandler());
 
                 HttpResponseMessage resultsresponse = await httpClient.GetAsync(Urls.GetBreakfastMenuUrl());
 

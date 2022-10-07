@@ -1326,7 +1326,7 @@ namespace Hotel.Integrated.Droid.Activities
             {
                 Task.Run(async () =>
                 {
-                    using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler()))
+                    using (HotelHttpClient httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidMessageHandler()))
                     {
                         string url = Urls.GetTransferRequestStatusUpdateUrl(serviceKey, ((int)newStatus).ToString());
 
@@ -1396,7 +1396,7 @@ namespace Hotel.Integrated.Droid.Activities
                 string lat2 = destinationLocation.Latitude.ToString(CultureInfo.InvariantCulture);
                 string lon2 = destinationLocation.Longitude.ToString(CultureInfo.InvariantCulture);
 
-                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidMessageHandler());
 
                 HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetMapsRoutePointsUrl(lat1, lon1, lat2, lon2));
 
@@ -1429,7 +1429,7 @@ namespace Hotel.Integrated.Droid.Activities
             HotelHttpClient httpClient = null;
             try
             {
-                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidMessageHandler());
                 string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
                 httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
                 await httpClient.GetAsync(Urls.GetSendTransferRequestNotificationToPartnerUrl(key));

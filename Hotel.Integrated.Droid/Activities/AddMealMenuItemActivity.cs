@@ -416,7 +416,7 @@ namespace Hotel.Integrated.Droid.Activities
                     mealMenuItemModel.PhotoEncodedString = Convert.ToBase64String(bytes);
                 }
 
-                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidMessageHandler());
 
                 string serverApiToken = await SecureStorage.GetAsync("ServerAPIToken");
                 httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverApiToken);
@@ -469,7 +469,7 @@ namespace Hotel.Integrated.Droid.Activities
             HotelHttpClient httpClient = null;
             try
             {
-                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidMessageHandler());
 
                 HttpResponseMessage resultsresponse = await httpClient.GetAsync(Urls.GetMealMenuUrl());
                 mealMenuModel = JsonConvert.DeserializeObject<MealMenu>(resultsresponse.Content.ReadAsStringAsync().Result);

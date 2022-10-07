@@ -60,7 +60,7 @@ namespace Hotel.Integrated.Droid.Services
                 if (string.IsNullOrEmpty(serverApiToken) || string.IsNullOrEmpty(reservationCode))
                     return false;
 
-                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+                httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidMessageHandler());
                 httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverApiToken);
 
                 HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetHasCustomerECheckedInUrl(reservationCode));

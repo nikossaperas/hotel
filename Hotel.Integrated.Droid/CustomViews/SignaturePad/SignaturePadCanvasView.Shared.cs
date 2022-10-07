@@ -434,6 +434,7 @@ namespace Hotel.Integrated.Droid.CustomViews
 		/// Allow the user to import an array of points to be used to draw a signature in the view, with new
 		/// lines indicated by a { 0, 0 } point in the array.
 		/// <param name="loadedPoints"></param>
+		/// </summary>
 		public void LoadPoints (NativePoint[] loadedPoints)
 		{
 			// clear any existing paths or points.
