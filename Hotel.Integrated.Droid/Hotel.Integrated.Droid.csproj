@@ -8,21 +8,23 @@
     <ApplicationVersion>1</ApplicationVersion>
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
     <UseMauiEssentials>true</UseMauiEssentials>
-    <AndroidSigningKeyStore>KeystoreFiles\RealTimeHotel.keystore</AndroidSigningKeyStore>
+    <AndroidSigningKeyStore></AndroidSigningKeyStore>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
     <RunAOTCompilation>False</RunAOTCompilation>
     <AndroidUseAapt2>False</AndroidUseAapt2>
+    <AndroidSigningKeyAlias></AndroidSigningKeyAlias>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
     <AndroidEnableProfiledAot>False</AndroidEnableProfiledAot>
     <PublishTrimmed>False</PublishTrimmed>
     <AndroidLinkTool>r8</AndroidLinkTool>
-    <AndroidKeyStore>True</AndroidKeyStore>
-    <AndroidSigningStorePass>p@$$w0rdn</AndroidSigningStorePass>
+    <AndroidKeyStore>False</AndroidKeyStore>
+    <AndroidSigningStorePass></AndroidSigningStorePass>
     <RunAOTCompilation>False</RunAOTCompilation>
     <EnableLLVM>False</EnableLLVM>
     <AndroidEnableMultiDex>False</AndroidEnableMultiDex>
+    <AndroidSigningKeyAlias></AndroidSigningKeyAlias>
   </PropertyGroup>
   <ItemGroup>
     <AndroidAsset Remove="Assets\AboutAssets.txt" />
