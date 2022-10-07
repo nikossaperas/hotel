@@ -4,7 +4,6 @@ using Android.Views;
 using AndroidX.RecyclerView.Widget;
 using Firebase.Database;
 using Microsoft.AppCenter.Crashes;
-using Xamarin.Essentials;
 using Plugin.SimpleAudioPlayer;
 using Framework.Common;
 using Framework.Models;
@@ -17,6 +16,8 @@ using Hotel.Integrated.Droid.Helpers;
 using Hotel.Integrated.Droid.ViewHolders;
 using Framework.Helpers;
 using Hotel.Integrated.Droid.Services;
+using Microsoft.Maui.ApplicationModel;
+using Microsoft.Maui.Storage;
 
 namespace Hotel.Integrated.Droid.Activities
 {

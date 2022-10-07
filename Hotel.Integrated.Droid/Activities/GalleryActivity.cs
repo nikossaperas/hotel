@@ -1,15 +1,11 @@
-﻿using Android.App;
-using Android.Content.PM;
+﻿using Android.Content.PM;
 using Android.OS;
 using Android.Views;
-using Android.Widget;
 using Newtonsoft.Json;
-using System;
 using AndroidX.RecyclerView.Widget;
 using Framework.Models;
 using Hotel.Integrated.Droid.Adapters;
 using Hotel.Integrated.Droid.Helpers;
-using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Integrated.Droid.Activities
 {

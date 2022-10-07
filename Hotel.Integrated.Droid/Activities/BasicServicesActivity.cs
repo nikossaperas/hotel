@@ -1,13 +1,8 @@
-﻿using System;
-using System.Net.Http;
-using System.Reactive.Linq;
+﻿using System.Reactive.Linq;
 using System.Reactive.Subjects;
-using System.Threading.Tasks;
 using Android.OS;
 using Android.Views;
-using Android.Widget;
 using System.Reactive.Concurrency;
-using System.Threading;
 using Android.Content;
 using Firebase.Database;
 using Framework.Common;
@@ -20,7 +15,8 @@ using Hotel.Integrated.Droid.Helpers;
 using Hotel.Integrated.Droid.Services;
 using Java.Util;
 using Microsoft.AppCenter.Crashes;
-using Xamarin.Essentials;
+using Microsoft.Maui.ApplicationModel;
+using Microsoft.Maui.Storage;
 using AndroidX.Core.App;
 using Hotel.Integrated.Droid.Listeners;
 using Observable = System.Reactive.Linq.Observable;
@@ -28,8 +24,6 @@ using Newtonsoft.Json;
 using Android.Graphics;
 using Hotel.Integrated.Droid.Interfaces;
 using Framework.Interfaces;
-using System.Collections.Generic;
-using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Integrated.Droid.Activities
 {

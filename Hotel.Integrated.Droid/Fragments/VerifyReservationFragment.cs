@@ -1,15 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Net.Http;
-using System.Threading.Tasks;
+﻿
 using Android.Content;
-using Android.OS;
 using Android.Views;
-using Android.Widget;
-using Xamarin.Essentials;
 using AndroidX.AppCompat.Widget;
 using AndroidX.CardView.Widget;
-using AndroidX.Fragment.App;
 using Framework.Models;
 using Google.Android.Material.FloatingActionButton;
 using Google.Android.Material.Snackbar;
@@ -19,11 +12,10 @@ using ZXing.Mobile;
 using Framework.Helpers;
 using Hotel.Integrated.Droid.Activities;
 using Hotel.Integrated.Droid.Services;
-using ZXing;
 using Hotel.Integrated.Droid.CustomViews;
-using Resource = Hotel.Integrated.Droid.Resource;
 using Fragment = AndroidX.Fragment.App.Fragment;
-using Result = ZXing.Result;
+using Microsoft.Maui.ApplicationModel;
+using Microsoft.Maui.Storage;
 
 namespace Hotel.Integrated.Droid.Fragments
 {
@@ -151,7 +143,7 @@ namespace Hotel.Integrated.Droid.Fragments
             scanner.TopText = "Hold the camera up to the barcode\nAbout 6 inches away";
             scanner.BottomText = "Wait for the barcode to automatically scan!";
 
-            Result result = await scanner.Scan();
+			ZXing.Result result = await scanner.Scan();
 
             if (result != null)
             {

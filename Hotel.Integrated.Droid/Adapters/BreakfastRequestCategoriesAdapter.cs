@@ -1,18 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using Android.Runtime;
+﻿using Android.Runtime;
 using Android.Views;
 using AndroidX.RecyclerView.Widget;
 using Framework.Models;
 using Hotel.Integrated.Droid.Interfaces;
 using Hotel.Integrated.Droid.ViewHolders;
 using Framework.Helpers;
-using System.Threading.Tasks;
 using FFImageLoading;
 using Hotel.Integrated.Droid.Helpers;
 using Framework.Common;
-using Xamarin.Essentials;
-using Resource = Hotel.Integrated.Droid.Resource;
+using Microsoft.Maui.ApplicationModel;
 
 namespace Hotel.Integrated.Droid.Adapters
 {

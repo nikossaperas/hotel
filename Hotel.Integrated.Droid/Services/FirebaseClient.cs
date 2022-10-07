@@ -1,13 +1,11 @@
-﻿using System;
-using System.Threading.Tasks;
-using Android.Content;
+﻿using Android.Content;
 using Android.Gms.Extensions;
 using Firebase;
 using Firebase.Auth;
 using Firebase.Database;
 using Hotel.Integrated.Droid.Interfaces;
 using Microsoft.AppCenter.Crashes;
-using Xamarin.Essentials;
+using Microsoft.Maui.Storage;
 
 namespace Hotel.Integrated.Droid.Services
 {

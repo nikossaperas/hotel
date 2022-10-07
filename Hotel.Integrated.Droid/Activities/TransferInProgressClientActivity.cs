@@ -1,10 +1,6 @@
-﻿using System;
-using Android.App;
-using Android.Content;
+﻿using Android.Content;
 using Android.Content.PM;
-using Android.OS;
 using Android.Views;
-using Android.Widget;
 using Firebase.Database;
 using Android.Gms.Maps;
 using Android.Gms.Location;
@@ -12,7 +8,6 @@ using Android.Locations;
 using System.Reactive.Subjects;
 using Android.Gms.Common;
 using System.Reactive.Linq;
-using System.Threading;
 using Android.Gms.Maps.Model;
 using Android.Graphics;
 using System.Globalization;
@@ -29,12 +24,9 @@ using Framework.Helpers;
 using Hotel.Integrated.Droid.Listeners;
 using Hotel.Integrated.Droid.Services;
 using Microsoft.AppCenter.Crashes;
-using System.Threading.Tasks;
-using System.Collections.Generic;
-using System.Net.Http;
-using Xamarin.Essentials;
+using Microsoft.Maui.ApplicationModel;
+using Microsoft.Maui.Storage;
 using Location = Android.Locations.Location;
-using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Integrated.Droid.Activities
 {
@@ -137,7 +129,7 @@ namespace Hotel.Integrated.Droid.Activities
 				}
 				else
 				{
-					Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(async () =>
+					MainThread.BeginInvokeOnMainThread(async () =>
 					{
 						await CheckGPSPermission();
 					});
@@ -302,12 +294,12 @@ namespace Hotel.Integrated.Droid.Activities
 
 		private async Task CheckGPSPermission()
 		{
-			Xamarin.Essentials.PermissionStatus locationAlways = await Xamarin.Essentials.Permissions.CheckStatusAsync<Xamarin.Essentials.Permissions.LocationAlways>();
-			Xamarin.Essentials.PermissionStatus locationWhenInUse = await Xamarin.Essentials.Permissions.CheckStatusAsync<Xamarin.Essentials.Permissions.LocationWhenInUse>();
-			if (!(locationAlways == Xamarin.Essentials.PermissionStatus.Granted || locationWhenInUse == Xamarin.Essentials.PermissionStatus.Granted))
+			PermissionStatus locationAlways = await Permissions.CheckStatusAsync<Permissions.LocationAlways>();
+			PermissionStatus locationWhenInUse = await Permissions.CheckStatusAsync<Permissions.LocationWhenInUse>();
+			if (!(locationAlways == PermissionStatus.Granted || locationWhenInUse == PermissionStatus.Granted))
 			{
-				Xamarin.Essentials.PermissionStatus status = await Xamarin.Essentials.Permissions.RequestAsync<Xamarin.Essentials.Permissions.LocationWhenInUse>();
-				if (status != Xamarin.Essentials.PermissionStatus.Granted)
+				PermissionStatus status = await Permissions.RequestAsync<Permissions.LocationWhenInUse>();
+				if (status != PermissionStatus.Granted)
 				{
 					UIHelper.ShowSnackBar(this, GetString(Resource.String.no_gps_permission_message), Snackbar.LengthLong);
 				}
@@ -360,7 +352,7 @@ namespace Hotel.Integrated.Droid.Activities
 					//if the driver's location has not updated or is null after one minute show message - options "keep waiting the driver.." - cancel!
 					if (this.driverLatestLocation == null || ((DroidUtils.GetCurrentLocalDateTime() - this.driverLatestLocation.LatestUpdate).TotalMinutes >= 1))
 					{
-						Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+						MainThread.BeginInvokeOnMainThread(() =>
 						{
 							transferRequestNoDriverResponseElapsedTime += 1;
 
@@ -682,7 +674,7 @@ namespace Hotel.Integrated.Droid.Activities
 			{
 				    httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 								 
-					string serverAPIToken = await Xamarin.Essentials.SecureStorage.GetAsync("ServerAPIToken");
+					string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
 					httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
 
 					string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();

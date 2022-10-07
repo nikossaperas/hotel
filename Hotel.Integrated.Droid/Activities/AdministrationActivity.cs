@@ -1,14 +1,8 @@
-﻿using System;
-using System.Linq;
-using System.Reactive.Linq;
-using System.Threading.Tasks;
-using Android.App;
+﻿using System.Reactive.Linq;
 using Android.Content;
-using Android.OS;
 using Android.Views;
 using Firebase.Database;
 using Plugin.SimpleAudioPlayer;
-using System.IO;
 using Microsoft.AppCenter.Crashes;
 using AndroidX.ConstraintLayout.Widget;
 using Hotel.Integrated.Droid.Helpers;
@@ -17,9 +11,8 @@ using Google.Android.Material.Snackbar;
 using Framework.Helpers;
 using Hotel.Integrated.Droid.Services;
 using Android.Content.PM;
-using Android.Widget;
-using Xamarin.Essentials;
-using Resource = Hotel.Integrated.Droid.Resource;
+using Microsoft.Maui.ApplicationModel;
+using Microsoft.Maui.Storage;
 
 namespace Hotel.Integrated.Droid.Activities
 {

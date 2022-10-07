@@ -1,15 +1,11 @@
 ﻿using Android.Content;
 using AndroidX.Work;
-using System;
 using System.Text;
-using Framework.Helpers;
-using Framework.Models;
+using Framework.Helpers; 
 using Hotel.Integrated.Droid.Helpers;
-using Newtonsoft.Json;
-using System.Net.Http;
+using Newtonsoft.Json; 
 using Microsoft.AppCenter.Crashes;
-using Xamarin.Essentials;
-using System.IO;
+using Microsoft.Maui.Storage;
 
 namespace Hotel.Integrated.Droid.Workers
 {

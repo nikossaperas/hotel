@@ -2,10 +2,7 @@
 using Hotel.Integrated.Droid.Helpers;
 using Hotel.Integrated.Droid.Interfaces;
 using Microsoft.AppCenter.Crashes;
-using System;
-using System.Net.Http;
-using System.Threading.Tasks;
-using Xamarin.Essentials;
+using Microsoft.Maui.Storage;
 
 namespace Hotel.Integrated.Droid.Services
 {

@@ -7,15 +7,11 @@ using Framework.Models;
 using Hotel.Integrated.Droid.Interfaces;
 using Hotel.Integrated.Droid.ViewHolders;
 using Microsoft.AppCenter.Crashes;
-using System;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using Xamarin.Essentials;
+using Microsoft.Maui.ApplicationModel;
 using Framework.Common;
 using Android.Graphics;
 using Hotel.Integrated.Droid.Helpers;
 using AndroidX.Core.Content;
-using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Integrated.Droid.Adapters
 {

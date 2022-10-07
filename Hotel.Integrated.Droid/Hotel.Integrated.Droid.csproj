@@ -7,6 +7,7 @@
     <ApplicationId>com.realtimemechanics.hotel.droid</ApplicationId>
     <ApplicationVersion>1</ApplicationVersion>
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <UseMauiEssentials>true</UseMauiEssentials>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
     
@@ -482,7 +483,6 @@
     <PackageReference Include="Xamarin.AndroidX.Migration" Version="1.0.10" />
     <PackageReference Include="Xamarin.AndroidX.Work.Runtime" Version="2.7.1.4" />
     <PackageReference Include="Xamarin.Azure.NotificationHubs.Android" Version="1.1.4.1" />
-    <PackageReference Include="Xamarin.Essentials" Version="1.7.3" />
     <PackageReference Include="Xamarin.FFImageLoading" Version="2.4.11.982" />
     <PackageReference Include="Xamarin.Firebase.Auth" Version="121.0.8" />
     <PackageReference Include="Xamarin.Firebase.Database" Version="120.0.6" />

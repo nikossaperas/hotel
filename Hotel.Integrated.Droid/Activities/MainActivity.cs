@@ -1,21 +1,15 @@
-﻿using System;
-using Android.App;
-using Android.Content.PM;
+﻿using Android.Content.PM;
 using Android.OS;
 using Android.Views;
-using System.Collections.Generic;
-using System.Linq;
 using FFImageLoading;
 using Android.Gms.Common;
 using AndroidX.AppCompat.View.Menu;
-using AndroidX.AppCompat.Widget;
 using Framework.Common;
 using Google.Android.Material.BottomNavigation;
 using Microsoft.AppCenter.Analytics;
 using Hotel.Integrated.Droid.Fragments;
 using Hotel.Integrated.Droid.Helpers;
 using Hotel.Integrated.Droid.Services;
-using Resource = Hotel.Integrated.Droid.Resource;
 using PopupMenu = AndroidX.AppCompat.Widget.PopupMenu;
 
 namespace Hotel.Integrated.Droid.Activities

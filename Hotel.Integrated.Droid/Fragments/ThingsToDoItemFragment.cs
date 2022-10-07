@@ -1,12 +1,7 @@
-﻿using System;
-using System.Threading.Tasks;
-using Android.OS;
-using Android.Text;
+﻿using Android.Text;
 using Android.Text.Method;
 using Android.Views;
-using Android.Widget;
 using AndroidX.AppCompat.Widget;
-using AndroidX.Fragment.App;
 using FFImageLoading;
 using Framework.Common;
 using Framework.Helpers;
@@ -16,7 +11,6 @@ using Hotel.Integrated.Droid.Helpers;
 using Hotel.Integrated.Droid.Services;
 using Microsoft.AppCenter.Crashes;
 using Fragment = AndroidX.Fragment.App.Fragment;
-using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Integrated.Droid.Fragments
 {

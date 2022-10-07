@@ -1,17 +1,11 @@
-﻿using System;
-using Android.Content;
-using Android.OS;
+﻿using Android.Content;
 using Android.Views;
-using Android.App;
 using Android.Content.PM;
-using Android.Widget;
 using AndroidX.ConstraintLayout.Widget;
 using Hotel.Integrated.Droid.Helpers;
 using Framework.Common;
-using System.Threading.Tasks;
 using Hotel.Integrated.Droid.Services;
-using Xamarin.Essentials;
-using Resource = Hotel.Integrated.Droid.Resource;
+using Microsoft.Maui.ApplicationModel;
 
 namespace Hotel.Integrated.Droid.Activities
 {

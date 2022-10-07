@@ -1,21 +1,16 @@
-﻿using System;
-using Android.App;
-using Android.Content;
+﻿using Android.Content;
 using Android.Gms.Maps;
 using Android.Gms.Maps.Model;
-using Android.OS;
 using Android.Views;
-using Android.Widget;
 using AndroidX.AppCompat.Widget;
 using AndroidX.ConstraintLayout.Widget;
 using Google.Android.Material.FloatingActionButton;
 using Hotel.Integrated.Droid.CustomViews;
 using Hotel.Integrated.Droid.Helpers;
-using Xamarin.Essentials;
 using Framework.Common;
 using Hotel.Integrated.Droid.Activities;
 using Framework.Helpers;
-using Resource = Hotel.Integrated.Droid.Resource;
+using Microsoft.Maui.ApplicationModel;
 
 namespace Hotel.Integrated.Droid.Fragments
 {

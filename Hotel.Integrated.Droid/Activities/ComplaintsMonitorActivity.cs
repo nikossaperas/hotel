@@ -1,9 +1,6 @@
-﻿using Android.App;
-using Android.Content;
+﻿using Android.Content;
 using Android.Content.PM;
-using Android.OS;
 using Android.Views;
-using Android.Widget;
 using AndroidX.ConstraintLayout.Widget;
 using AndroidX.RecyclerView.Widget;
 using Framework.Helpers;
@@ -13,13 +10,8 @@ using Hotel.Integrated.Droid.Helpers;
 using Hotel.Integrated.Droid.Interfaces;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net.Http;
-using System.Threading.Tasks;
-using Xamarin.Essentials;
-using Resource = Hotel.Integrated.Droid.Resource;
+using Microsoft.Maui.ApplicationModel;
+using Microsoft.Maui.Storage;
 
 namespace Hotel.Integrated.Droid.Activities
 {

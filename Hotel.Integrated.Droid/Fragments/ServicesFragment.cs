@@ -1,15 +1,11 @@
-﻿using System;
-using Android.Content;
-using Android.OS;
+﻿using Android.Content;
 using Android.Views;
-using Android.App;
 using AndroidX.CardView.Widget;
 using Hotel.Integrated.Droid.Activities;
 using Framework.Common;
 using Hotel.Integrated.Droid.Services;
 using Framework.Helpers;
 using AndroidX.ConstraintLayout.Widget;
-using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Integrated.Droid.Fragments
 {

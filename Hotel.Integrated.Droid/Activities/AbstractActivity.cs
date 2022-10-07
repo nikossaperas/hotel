@@ -5,6 +5,7 @@ using Android.Views.InputMethods;
 using AndroidX.AppCompat.App;
 using FFImageLoading;
 using Google.Android.Material.Snackbar;
+using Microsoft.Maui.ApplicationModel;
 
 namespace Hotel.Integrated.Droid.Activities
 {
@@ -15,14 +16,14 @@ namespace Hotel.Integrated.Droid.Activities
 		public View ParentView { get; set; }
 
 		protected override void OnCreate(Bundle savedInstanceState)
-		{ 
-			Xamarin.Essentials.Platform.Init(this, savedInstanceState);
+		{
+			Platform.Init(this,savedInstanceState);
 			base.OnCreate(savedInstanceState);
 		}
 
 		public override void OnRequestPermissionsResult(int requestCode, string[] permissions, [GeneratedEnum] Android.Content.PM.Permission[] grantResults)
 		{
-			Xamarin.Essentials.Platform.OnRequestPermissionsResult(requestCode, permissions, grantResults);
+			Platform.OnRequestPermissionsResult(requestCode, permissions, grantResults);
 			base.OnRequestPermissionsResult(requestCode, permissions, grantResults);
 		}
 

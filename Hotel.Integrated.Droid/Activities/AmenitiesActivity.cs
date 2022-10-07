@@ -1,13 +1,8 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using Android.App;
-using Android.Content.PM;
+﻿using Android.Content.PM;
 using Android.Views;
-using Android.Widget;
 using AndroidX.ConstraintLayout.Widget;
 using Framework.Common;
 using Framework.Helpers;
-using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Integrated.Droid.Activities
 {

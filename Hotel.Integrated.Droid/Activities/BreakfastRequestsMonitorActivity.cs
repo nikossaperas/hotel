@@ -1,13 +1,10 @@
-﻿using Android.App;
-using Android.Content.PM;
-using Android.OS;
+﻿using Android.Content.PM;
 using Android.Views;
-using Android.Widget;
 using Google.Android.Material.Tabs;
 using Hotel.Integrated.Droid.Fragments;
 using Hotel.Integrated.Droid.Helpers;
 using Hotel.Integrated.Droid.Services;
-using Resource = Hotel.Integrated.Droid.Resource;
+
 
 namespace Hotel.Integrated.Droid.Activities
 {

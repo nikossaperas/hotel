@@ -1,9 +1,7 @@
-﻿using System;
-using System.Globalization;
-using System.Threading.Tasks;
+﻿using System.Globalization;
 using Hotel.Integrated.Droid.Helpers;
 using Hotel.Integrated.Droid.Interfaces;
-using Xamarin.Essentials;
+using Microsoft.Maui.Storage;
 
 namespace Hotel.Integrated.Droid.Services
 {

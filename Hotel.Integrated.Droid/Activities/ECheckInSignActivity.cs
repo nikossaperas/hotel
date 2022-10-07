@@ -1,17 +1,11 @@
-﻿using System;
-using Android.OS;
-using Android.Views;
-using Android.App;
+﻿using Android.Views;
 using Android.Content.PM;
-using Android.Widget; 
 using Hotel.Integrated.Droid.CustomViews;
-using System.IO;
 using Hotel.Integrated.Droid.Services;
 using Microsoft.AppCenter.Crashes;
 using AndroidX.CardView.Widget;
 using AndroidX.Core.Content;
 using Android.Graphics;
-using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Integrated.Droid.Activities
 {

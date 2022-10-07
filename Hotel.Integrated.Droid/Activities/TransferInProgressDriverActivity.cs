@@ -1,10 +1,6 @@
-﻿using System;
-using Android.App;
-using Android.Content;
+﻿using Android.Content;
 using Android.Content.PM;
-using Android.OS;
 using Android.Views;
-using Android.Widget;
 using Firebase.Database;
 using Android.Gms.Maps;
 using Android.Gms.Location;
@@ -12,7 +8,6 @@ using Android.Locations;
 using System.Reactive.Subjects;
 using Android.Gms.Common;
 using System.Reactive.Linq;
-using System.Threading;
 using Android.Gms.Maps.Model;
 using Android.Graphics;
 using System.Globalization;
@@ -29,15 +24,12 @@ using Framework.Helpers;
 using Hotel.Integrated.Droid.Listeners;
 using Hotel.Integrated.Droid.Services;
 using Microsoft.AppCenter.Crashes;
-using System.Threading.Tasks;
 using Android;
 using Android.Runtime;
-using System.Linq;
-using System.Collections.Generic;
-using System.Net.Http;
-using Xamarin.Essentials;
+using Microsoft.Maui.ApplicationModel;
+using Microsoft.Maui.Storage;
 using Location = Android.Locations.Location;
-using Resource = Hotel.Integrated.Droid.Resource;
+
 
 namespace Hotel.Integrated.Droid.Activities
 {
@@ -318,7 +310,7 @@ namespace Hotel.Integrated.Droid.Activities
 					//if the client's location has not updated or is null after one minute show message - options "keep waiting the client.." - cancel!
 					if (this.clientLatestLocation == null || ((DroidUtils.GetCurrentLocalDateTime() - this.clientLatestLocation.LatestUpdate).TotalMinutes >= 1))
 					{
-						Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+						MainThread.BeginInvokeOnMainThread(() =>
 						{
 							transferRequestNoClientResponseElapsedTime += 1;
 
@@ -650,7 +642,7 @@ namespace Hotel.Integrated.Droid.Activities
 			{
 				httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 
-				string serverAPIToken = await Xamarin.Essentials.SecureStorage.GetAsync("ServerAPIToken");
+				string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
 				httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
 
 				string firebaseUserToken = await ServicesProvider.FirebaseClient.GetIdToken();

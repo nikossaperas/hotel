@@ -1,12 +1,5 @@
-﻿using Android.App;
-using Android.OS;
-using Android.Views;
-using Android.Widget;
-using System;
-using System.Collections.Generic;
-using System.Net.Http;
+﻿using Android.Views;
 using System.Reactive.Linq;
-using System.Threading.Tasks;
 using Android.Content;
 using Framework.Common;
 using Android.Content.PM;
@@ -20,12 +13,10 @@ using Hotel.Integrated.Droid.Factories;
 using Hotel.Integrated.Droid.Helpers;
 using Hotel.Integrated.Droid.Services;
 using Microsoft.AppCenter.Crashes;
-using Xamarin.Essentials;
+using Microsoft.Maui.Storage;
 using Plugin.Fingerprint;
 using Plugin.Fingerprint.Abstractions;
-using System.Threading;
 using Newtonsoft.Json;
-using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Integrated.Droid.Activities
 {

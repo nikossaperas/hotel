@@ -9,7 +9,6 @@ using Hotel.Integrated.Droid.Interfaces;
 using Framework.Helpers;
 using Newtonsoft.Json;
 using Framework.Common;
-using Xamarin.Essentials;
 using Google.Android.Material.Snackbar;
 using Microsoft.AppCenter.Crashes;
 using Hotel.Integrated.Droid.Factories;
@@ -20,6 +19,8 @@ using Android.Content;
 using System.Reactive.Linq;
 using Observable = System.Reactive.Linq.Observable;
 using Java.Util;
+using Microsoft.Maui.ApplicationModel;
+using Microsoft.Maui.Storage;
 
 namespace Hotel.Integrated.Droid.Activities
 {
@@ -377,7 +378,7 @@ namespace Hotel.Integrated.Droid.Activities
 
                     bool keepWaiting = minutes < 3;
 
-                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                    MainThread.BeginInvokeOnMainThread(() =>
                     {
                         string minutesString = string.Empty;
 

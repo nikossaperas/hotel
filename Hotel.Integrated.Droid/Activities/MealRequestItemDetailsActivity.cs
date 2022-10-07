@@ -1,13 +1,8 @@
-﻿using System;
-using Android.App;
-using Android.Content.PM;
-using Android.OS;
+﻿using Android.Content.PM;
 using Android.Views;
-using Android.Widget;
 using Newtonsoft.Json;
 using Android.Util;
 using FFImageLoading;
-using System.Threading.Tasks;
 using Android.Content;
 using AndroidX.AppCompat.Widget;
 using Framework.Common;
@@ -15,14 +10,12 @@ using Framework.Models;
 using Google.Android.Material.TextField;
 using Hotel.Integrated.Droid.Helpers;
 using Microsoft.AppCenter.Crashes;
-using Xamarin.Essentials;
+using Microsoft.Maui.ApplicationModel;
 using Framework.Helpers;
 using Hotel.Integrated.Droid.Services;
 using Google.Android.Material.Snackbar;
 using Hotel.Integrated.Droid.Interfaces;
-using System.Collections.Generic;
 using Framework.Interfaces;
-using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Integrated.Droid.Activities
 {

@@ -1,8 +1,4 @@
-﻿using System;
-using System.Net;
-using System.Net.Http;
-using Android.App;
-using Android.OS;
+﻿using System.Net;
 using Android.Runtime;
 using FFImageLoading;
 using FFImageLoading.Config;
@@ -12,7 +8,7 @@ using Microsoft.AppCenter;
 using Microsoft.AppCenter.Analytics;
 using Microsoft.AppCenter.Crashes;
 using Xamarin.Android.Net;
-using Xamarin.Essentials;
+using Microsoft.Maui.Networking;
 
 namespace Hotel.Integrated.Droid
 {
@@ -107,12 +103,12 @@ namespace Hotel.Integrated.Droid
 		{
 			AbstractActivity currentAbstractActivity = GetCurrentActivity();
 
-			if (e.NetworkAccess != Xamarin.Essentials.NetworkAccess.Internet)
+			if (e.NetworkAccess != Microsoft.Maui.Networking.NetworkAccess.Internet)
 			{
 				currentAbstractActivity?.LostInternetAccess();
 			}
 
-			if (e.NetworkAccess == Xamarin.Essentials.NetworkAccess.Internet)
+			if (e.NetworkAccess == Microsoft.Maui.Networking.NetworkAccess.Internet)
 			{
 				currentAbstractActivity?.RegainedInternetAccess();
 			}

@@ -1,10 +1,8 @@
-﻿using Android.App;
-using Android.Content;
+﻿using Android.Content;
 using Android.Content.PM;
 using Android.Graphics;
 using Android.OS;
 using Android.Views;
-using Android.Widget;
 using AndroidX.Core.App;
 using AndroidX.RecyclerView.Widget;
 using Firebase.Database;
@@ -22,17 +20,12 @@ using Hotel.Integrated.Droid.Listeners;
 using Hotel.Integrated.Droid.Services;
 using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
-using System;
-using System.Linq;
-using System.Net.Http;
 using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using System.Reactive.Subjects;
 using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
-using Xamarin.Essentials;
-using Resource = Hotel.Integrated.Droid.Resource;
+using Microsoft.Maui.ApplicationModel;
+using Microsoft.Maui.Storage;
 
 namespace Hotel.Integrated.Droid.Activities
 {

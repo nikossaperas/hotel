@@ -1,22 +1,16 @@
-﻿using Android.App;
-using Android.Content.PM;
-using Android.OS;
+﻿using Android.Content.PM;
 using Android.Views;
-using Android.Widget;
 using AndroidX.ConstraintLayout.Widget;
 using Google.Android.Material.Snackbar;
 using Google.Android.Material.TextField;
 using Hotel.Integrated.Droid.Helpers;
-using System;
 using System.Globalization;
 using Framework.Helpers;
-using System.Threading.Tasks;
 using Framework.Models;
-using Xamarin.Essentials;
+using Microsoft.Maui.ApplicationModel;
+using Microsoft.Maui.Storage;
 using Newtonsoft.Json;
-using System.Net.Http;
 using System.Text;
-using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Integrated.Droid.Activities
 {

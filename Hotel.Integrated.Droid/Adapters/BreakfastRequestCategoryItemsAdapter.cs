@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using Android.Runtime;
+﻿using Android.Runtime;
 using Android.Views;
 using AndroidX.RecyclerView.Widget;
 using FFImageLoading;
@@ -11,12 +8,10 @@ using Hotel.Integrated.Droid.ViewHolders;
 using Microsoft.AppCenter.Crashes;
 using Android.Graphics;
 using AndroidX.Core.Content;
-using Xamarin.Essentials;
+using Microsoft.Maui.ApplicationModel;
 using Hotel.Integrated.Droid.Helpers;
 using Hotel.Integrated.Droid.Interfaces;
 using Framework.Common;
-using System.Linq;
-using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Integrated.Droid.Adapters
 {

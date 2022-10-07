@@ -1,14 +1,10 @@
-﻿using System;
-using Android.OS;
-using Android.Views;
-using Android.App;
+﻿using Android.Views;
 using Android.Content.PM;
-using Android.Widget;
 using Hotel.Integrated.Droid.Services;
 using Microsoft.AppCenter.Crashes;
-using System.Threading.Tasks;
 using Hotel.Integrated.Droid.Helpers;
-using Xamarin.Essentials;
+using Microsoft.Maui.ApplicationModel;
+using Microsoft.Maui.Storage;
 using Framework.Helpers;
 using AndroidX.ConstraintLayout.Widget;
 using AndroidX.AppCompat.Widget;
@@ -19,9 +15,6 @@ using Hotel.Integrated.Droid.CustomViews;
 using AndroidX.Work;
 using Hotel.Integrated.Droid.Workers;
 using Newtonsoft.Json;
-using System.IO;
-using Resource = Hotel.Integrated.Droid.Resource;
-
 
 namespace Hotel.Integrated.Droid.Activities
 {

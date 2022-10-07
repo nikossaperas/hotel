@@ -1,14 +1,10 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
-using System.Threading.Tasks;
+﻿using System.Collections;
+using System.Reflection; 
 using Android.Runtime; 
 using Firebase.Database;
 using Java.Util;
 using Microsoft.AppCenter.Crashes;
-using Xamarin.Essentials;
+using Microsoft.Maui.ApplicationModel;
 using Framework.Interfaces;
 using Object = Java.Lang.Object;
 using Hotel.Integrated.Droid.Interfaces;

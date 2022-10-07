@@ -1,15 +1,11 @@
 ﻿using Android.Content;
-using System;
-using System.Net.Http;
 using Com.Android.Installreferrer.Api;
 using Hotel.Integrated.Droid.Interfaces;
 using Microsoft.AppCenter.Crashes;
-using Xamarin.Essentials;
-using System.Threading.Tasks;
 using Framework.Helpers;
 using Framework.Models;
 using Hotel.Integrated.Droid.Helpers;
-using Microsoft.AppCenter.Analytics;
+using Microsoft.Maui.Storage;
 
 namespace Hotel.Integrated.Droid.Services
 {

@@ -29,13 +29,14 @@ using Hotel.Integrated.Droid.Helpers;
 using Hotel.Integrated.Droid.Interfaces;
 using Java.Lang.Reflect;
 using Java.Util;
-using Xamarin.Essentials;
 using Location = Android.Locations.Location;
 using Object = Java.Lang.Object;
 using Framework.Helpers;
 using Hotel.Integrated.Droid.Listeners;
 using Hotel.Integrated.Droid.Services;
 using Locale = Java.Util.Locale;
+using Microsoft.Maui.ApplicationModel;
+using Microsoft.Maui.Storage;
 
 namespace Hotel.Integrated.Droid.Activities
 {

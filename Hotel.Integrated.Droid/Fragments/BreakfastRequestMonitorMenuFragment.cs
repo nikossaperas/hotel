@@ -1,12 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using Android.OS;
-using Android.Views;
+﻿using Android.Views;
 using Newtonsoft.Json;
-using Android.Widget;
-using System.Net.Http;
-using System.Threading.Tasks;
 using System.Reactive.Linq;
 using System.Text;
 using Android.Content;
@@ -17,14 +10,14 @@ using Google.Android.Material.Snackbar;
 using Hotel.Integrated.Droid.Activities;
 using Hotel.Integrated.Droid.Adapters;
 using Hotel.Integrated.Droid.Helpers;
-using Xamarin.Essentials;
 using Framework.Helpers;
 using Hotel.Integrated.Droid.Listeners;
 using Hotel.Integrated.Droid.Interfaces;
 using Hotel.Integrated.Droid.Services;
 using Framework.Common;
 using Microsoft.AppCenter.Crashes;
-using Resource = Hotel.Integrated.Droid.Resource;
+using Microsoft.Maui.ApplicationModel;
+using Microsoft.Maui.Storage;
 
 namespace Hotel.Integrated.Droid.Fragments
 {

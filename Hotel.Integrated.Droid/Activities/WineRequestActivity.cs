@@ -10,11 +10,11 @@ using Hotel.Integrated.Droid.Interfaces;
 using Framework.Helpers;
 using Newtonsoft.Json;
 using Framework.Common;
-using Xamarin.Essentials;
 using Google.Android.Material.Snackbar;
 using Microsoft.AppCenter.Crashes;
 using Google.Android.Material.FloatingActionButton;
 using Android.Content;
+using Microsoft.Maui.ApplicationModel;
 
 namespace Hotel.Integrated.Droid.Activities
 {

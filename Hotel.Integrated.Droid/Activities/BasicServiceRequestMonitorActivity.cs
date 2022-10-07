@@ -1,18 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net.Http;
-using System.Threading.Tasks;
-using Android.App;
-using Android.Content.PM;
-using Android.OS;
+﻿using Android.Content.PM;
 using Android.Views;
-using Android.Widget;
 using Firebase.Database;
 using Microsoft.AppCenter.Crashes;
-using Xamarin.Essentials;
+using Microsoft.Maui.ApplicationModel;
+using Microsoft.Maui.Storage;
 using Plugin.SimpleAudioPlayer;
-using System.IO;
 using AndroidX.RecyclerView.Widget;
 using Framework.Common;
 using Framework.Models;
@@ -24,7 +16,6 @@ using Hotel.Integrated.Droid.Helpers;
 using Hotel.Integrated.Droid.ViewHolders;
 using Framework.Helpers;
 using Hotel.Integrated.Droid.Services;
-using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Integrated.Droid.Activities
 {

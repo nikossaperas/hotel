@@ -1,13 +1,6 @@
-﻿using System;
-using System.Collections.Concurrent;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using System.Collections.Concurrent;
 using Android.Content;
-using Android.OS;
 using Android.Views;
-using Android.Widget;
-using AndroidX.Fragment.App;
 using AndroidX.RecyclerView.Widget;
 using Firebase.Database;
 using Hotel.Integrated.Droid.Adapters;
@@ -15,16 +8,16 @@ using Hotel.Integrated.Droid.CustomViews;
 using Hotel.Integrated.Droid.Helpers;
 using Hotel.Integrated.Droid.Listeners;
 using Hotel.Integrated.Droid.Services;
-using Xamarin.Essentials;
 using Framework.Common;
 using Framework.Helpers;
 using Framework.Interfaces;
 using Framework.Models;
 using Hotel.Integrated.Droid.Activities;
 using Hotel.Integrated.Droid.Interfaces;
-using Resource = Hotel.Integrated.Droid.Resource;
 using Fragment = AndroidX.Fragment.App.Fragment;
 using DialogFragment = AndroidX.Fragment.App.DialogFragment;
+using Microsoft.Maui.ApplicationModel;
+using Microsoft.Maui.Storage;
 
 namespace Hotel.Integrated.Droid.Fragments
 {

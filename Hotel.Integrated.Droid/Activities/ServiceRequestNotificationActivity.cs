@@ -1,14 +1,9 @@
-﻿using System;
-using Android.App;
-using Android.Content.PM;
-using Android.OS;
+﻿using Android.Content.PM;
 using Android.Views;
-using Android.Widget;
 using Com.Airbnb.Lottie;
 using Hotel.Integrated.Droid.Helpers;
 using Framework.Models;
 using Framework.Common;
-using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Integrated.Droid.Activities
 {

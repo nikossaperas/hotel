@@ -10,15 +10,10 @@ using Hotel.Integrated.Droid.Helpers;
 using Hotel.Integrated.Droid.Interfaces;
 using Hotel.Integrated.Droid.ViewHolders;
 using Microsoft.AppCenter.Crashes;
-using System;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using Xamarin.Essentials;
+using Microsoft.Maui.ApplicationModel;
 using Framework.Common;
 using Hotel.Integrated.Droid.Services;
 using Newtonsoft.Json;
-using System.Linq;
-using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Integrated.Droid.Adapters
 {

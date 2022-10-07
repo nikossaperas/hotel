@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using Android.App;
-using Firebase.Messaging;
+﻿using Firebase.Messaging;
 using WindowsAzure.Messaging;
 using Android.Content;
 using AndroidX.Core.App;
@@ -10,9 +7,9 @@ using Hotel.Integrated.Droid.Activities;
 using Microsoft.AppCenter.Crashes;
 using Framework.Helpers;
 using Microsoft.AppCenter;
-using Xamarin.Essentials;
+using Microsoft.Maui.Storage;
 using TaskStackBuilder = Android.App.TaskStackBuilder;
-using Resource = Hotel.Integrated.Droid.Resource;
+
 
 namespace Hotel.Integrated.Droid.Services
 {

@@ -1,17 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using Android.OS;
-using Android.Views;
-using Android.Widget;
-using AndroidX.Fragment.App;
+﻿using Android.Views;
 using AndroidX.ViewPager.Widget;
 using Hotel.Integrated.Droid.Adapters;
 using Hotel.Integrated.Droid.CustomViews;
 using Hotel.Integrated.Droid.Helpers;
-using Xamarin.Essentials;
 using Fragment = AndroidX.Fragment.App.Fragment;
-using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Integrated.Droid.Fragments
 {

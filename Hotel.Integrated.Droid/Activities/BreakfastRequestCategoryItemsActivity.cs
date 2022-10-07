@@ -1,16 +1,9 @@
-﻿using Android;
-using Android.App;
-using Android.Content.PM;
-using Android.OS;
+﻿using Android.Content.PM;
 using Android.Views;
 using AndroidX.RecyclerView.Widget;
 using Hotel.Integrated.Droid.Services;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using Framework.Models;
 using Hotel.Integrated.Droid.Adapters;
-using Android.Widget;
 using Hotel.Integrated.Droid.Fragments;
 using System.Reactive.Linq;
 using AndroidX.ConstraintLayout.Widget;
@@ -18,17 +11,14 @@ using Google.Android.Material.FloatingActionButton;
 using Hotel.Integrated.Droid.Helpers;
 using Framework.Common;
 using Android.Content;
-using Xamarin.Essentials;
+using Microsoft.Maui.ApplicationModel;
 using Firebase.Database;
 using Hotel.Integrated.Droid.Interfaces;
 using Hotel.Integrated.Droid.Listeners;
-using Google.Android.Material.Snackbar;
-using System.Threading.Tasks;
+using Google.Android.Material.Snackbar; 
 using Framework.Helpers;
-using System.Net.Http;
 using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
-using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Integrated.Droid.Activities
 {

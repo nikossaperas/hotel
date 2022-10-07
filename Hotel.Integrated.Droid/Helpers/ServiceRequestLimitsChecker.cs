@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Concurrent;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using System.Collections.Concurrent;
 using Firebase.Database;
 using Framework.Common;
 using Framework.Helpers;
@@ -12,7 +8,7 @@ using Hotel.Integrated.Droid.Interfaces;
 using Hotel.Integrated.Droid.Listeners;
 using Hotel.Integrated.Droid.Services;
 using Newtonsoft.Json;
-using Xamarin.Essentials;
+using Microsoft.Maui.Storage;
 
 namespace Hotel.Integrated.Droid.Helpers
 {

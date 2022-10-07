@@ -1,19 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using Android.OS;
-using Android.Views;
-using Android.Widget;
-using System.Net.Http;
-using System.Threading.Tasks;
+﻿using Android.Views;
 using Android.Runtime;
 using Firebase.Database;
 using Java.Util;
 using Microsoft.AppCenter.Crashes;
-using Xamarin.Essentials;
 using Plugin.SimpleAudioPlayer;
-using System.IO;
-using AndroidX.Fragment.App;
 using AndroidX.RecyclerView.Widget;
 using Framework.Common;
 using Framework.Models;
@@ -28,8 +18,9 @@ using Object = Java.Lang.Object;
 using Framework.Helpers;
 using Hotel.Integrated.Droid.Listeners;
 using Hotel.Integrated.Droid.Services;
-using Resource = Hotel.Integrated.Droid.Resource;
 using DialogFragment = AndroidX.Fragment.App.DialogFragment;
+using Microsoft.Maui.ApplicationModel;
+using Microsoft.Maui.Storage;
 
 namespace Hotel.Integrated.Droid.Fragments
 {

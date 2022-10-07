@@ -1,17 +1,9 @@
-﻿using System;
-using System.Linq;
-using System.Net.Http;
-using System.Reactive.Concurrency;
+﻿using System.Reactive.Concurrency;
 using System.Reactive.Linq;
 using System.Reactive.Subjects;
-using System.Threading;
-using System.Threading.Tasks;
-using Android.App;
 using Android.Content;
 using Android.Content.PM;
-using Android.OS;
 using Android.Views;
-using Android.Widget;
 using AndroidX.RecyclerView.Widget;
 using Firebase.Database;
 using Framework.Common;
@@ -27,10 +19,9 @@ using Newtonsoft.Json;
 using Observable = System.Reactive.Linq.Observable;
 using Framework.Helpers;
 using Hotel.Integrated.Droid.Services;
-using Xamarin.Essentials;
-using Object = Java.Lang.Object;
+using Microsoft.Maui.ApplicationModel;
+using Microsoft.Maui.Storage;
 using Hotel.Integrated.Droid.Interfaces;
-using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Integrated.Droid.Activities
 {
@@ -322,7 +313,7 @@ namespace Hotel.Integrated.Droid.Activities
 
                     bool keepWaiting = minutes < 3;
 
-                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                    MainThread.BeginInvokeOnMainThread(() =>
                     {
                         string minutesString = string.Empty;
 

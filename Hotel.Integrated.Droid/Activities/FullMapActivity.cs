@@ -1,13 +1,9 @@
 ﻿using Android.Gms.Maps;
 using Android.Gms.Maps.Model;
-using Android.OS;
-using Android.App;
 using Android.Content.PM;
 using Android.Views;
-using Android.Widget;
 using Hotel.Integrated.Droid.Helpers;
 using Framework.Common;
-using Resource = Hotel.Integrated.Droid.Resource;
 
 namespace Hotel.Integrated.Droid.Activities
 {

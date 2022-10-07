@@ -5,7 +5,6 @@ using Hotel.Integrated.Droid.Helpers;
 using Hotel.Integrated.Droid.Services;
 using Framework.Helpers;
 using Framework.Common;
-using Xamarin.Essentials;
 using AndroidX.AppCompat.Widget;
 using Google.Android.Material.FloatingActionButton;
 using AndroidX.Core.Content;
@@ -15,6 +14,7 @@ using AndroidX.ConstraintLayout.Widget;
 using Google.Android.Material.Snackbar;
 using Hotel.Integrated.Droid.Interfaces;
 using Framework.Interfaces;
+using Microsoft.Maui.ApplicationModel;
 
 namespace Hotel.Integrated.Droid.Activities
 {

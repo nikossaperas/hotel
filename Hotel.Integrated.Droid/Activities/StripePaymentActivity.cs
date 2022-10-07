@@ -1,16 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.Threading.Tasks;
-using Android.App;
+﻿using System.Globalization;
 using Android.Content;
 using Android.Content.PM;
-using Android.OS;
 using Android.Views;
-using Android.Widget;
 using Firebase.Database;
-using Xamarin.Essentials;
-using System.Linq;
+using Microsoft.Maui.ApplicationModel;
 using System.Reactive.Linq;
 using Android.Graphics;
 using Android.Text;
@@ -29,7 +22,7 @@ using Framework.Helpers;
 using Framework.Models;
 using Hotel.Integrated.Droid.Factories;
 using Hotel.Integrated.Droid.Services;
-using Resource = Hotel.Integrated.Droid.Resource;
+using Microsoft.Maui.Storage;
 
 namespace Hotel.Integrated.Droid.Activities
 {

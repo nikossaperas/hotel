@@ -1,10 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using Hotel.Integrated.Droid.Interfaces;
+﻿using Hotel.Integrated.Droid.Interfaces;
 using Microsoft.AppCenter.Crashes;
 using MonkeyCache.FileStore;
-using Xamarin.Essentials;
+using Microsoft.Maui.ApplicationModel;
 
 namespace Hotel.Integrated.Droid.Services
 {
