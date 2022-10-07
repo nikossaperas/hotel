@@ -8,14 +8,21 @@
     <ApplicationVersion>1</ApplicationVersion>
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
     <UseMauiEssentials>true</UseMauiEssentials>
+    <AndroidSigningKeyStore>KeystoreFiles\RealTimeHotel.keystore</AndroidSigningKeyStore>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-    
+    <RunAOTCompilation>False</RunAOTCompilation>
+    <AndroidUseAapt2>False</AndroidUseAapt2>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
     <AndroidEnableProfiledAot>False</AndroidEnableProfiledAot>
     <PublishTrimmed>False</PublishTrimmed>
     <AndroidLinkTool>r8</AndroidLinkTool>
+    <AndroidKeyStore>True</AndroidKeyStore>
+    <AndroidSigningStorePass>p@$$w0rdn</AndroidSigningStorePass>
+    <RunAOTCompilation>False</RunAOTCompilation>
+    <EnableLLVM>False</EnableLLVM>
+    <AndroidEnableMultiDex>False</AndroidEnableMultiDex>
   </PropertyGroup>
   <ItemGroup>
     <AndroidAsset Remove="Assets\AboutAssets.txt" />
@@ -461,13 +468,14 @@
     <PackageReference Include="Autofac" Version="6.4.0" />
     <PackageReference Include="Com.Airbnb.Android.Lottie" Version="4.2.2" />
     <PackageReference Include="Google.Apis.Auth" Version="1.57.0" />
-    <PackageReference Include="Microcharts" Version="0.9.5.9" />
+    <PackageReference Include="Microcharts.Android" Version="1.0.0-preview1" />
     <PackageReference Include="Microsoft.AppCenter.Analytics" Version="4.5.3" />
     <PackageReference Include="Microsoft.AppCenter.Crashes" Version="4.5.3" />
     <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="6.0.1" />
     <PackageReference Include="MonkeyCache.FileStore" Version="1.6.3" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
     <PackageReference Include="Plugin.Fingerprint" Version="2.1.5" />
+    <PackageReference Include="SkiaSharp.Views" Version="2.88.3" />
     <PackageReference Include="Stripe.net" Version="39.105.0" />
     <PackageReference Include="System.Net.Http" Version="4.3.4" />
     <PackageReference Include="System.Reactive" Version="5.0.0" />
