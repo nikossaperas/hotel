@@ -10,6 +10,8 @@ using System.Threading.Tasks;
 using Framework.Common;
 using System.Reflection;
 using System.IO;
+using Framework.Models;
+using Newtonsoft.Json;
 
 namespace Framework.Helpers
 {
@@ -262,6 +264,19 @@ namespace Framework.Helpers
 			//Remove all spaces then all invalid chars
 			 var filename = title.Replace(" ","").Trim();			
 			 return string.Concat(filename.Split(Path.GetInvalidFileNameChars()));
+		}
+
+		public static bool CanStringBeDeserializedToObject<T>(string jsonstring)
+		{
+			try
+			{
+				T deserializedObject = JsonConvert.DeserializeObject<T>(jsonstring);
+				return true;
+			}
+			catch(Exception)
+			{
+				return false;
+			}
 		}
 	}
 
