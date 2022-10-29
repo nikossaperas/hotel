@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using Framework.Models;
 
@@ -7,6 +6,8 @@ namespace Api.Interfaces
 {
 	public interface IPMSService
 	{
-		Task<List<Reservation>> GetReservations(DateTime datetime);
+		Task<List<Reservation>> GetLatestReservations(string lastProcessedPMSReservationId);
+
+		Task<List<Reservation>> GetCheckedInReservations(List<string> PMSreservationIds);
 	}
 }

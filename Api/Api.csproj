@@ -95,7 +95,6 @@
     <Folder Include="RequestsArchives\EarlyCheckInRequest\" />
     <Folder Include="RequestsArchives\LateCheckOutRequest\" />
     <Folder Include="RequestsArchives\MealRequest\" />
-    <Folder Include="Services\PMS\" />
     <Folder Include="ViewsAssets\Fonts\" />
   </ItemGroup>
 

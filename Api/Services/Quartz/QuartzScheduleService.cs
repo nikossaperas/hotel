@@ -111,7 +111,7 @@ namespace Api.Services.Quartz
 					}
 
 					//Create PMS Reservations
-					if (this.ApiConfiguration.Settings.PmsSettings.CreatePMSReservationsEnabled)
+					if (this.ApiConfiguration.Settings.PmsSettings.PMSReservationsEnabled)
 					{
 						await AddCreatePMSReservationsScheduleToQuartz();
 					}
@@ -257,7 +257,7 @@ namespace Api.Services.Quartz
 
 		public async Task RemoveCreatePMSReservationsScheduleFromQuartz()
 		{
-			TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.CreatePMSReservationsTriggerId, ScheduleConstants.CreatePMSReservationsGroupName);
+			TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.PMSReservationsTriggerId, ScheduleConstants.PMSReservationsGroupName);
 
 			if (await Scheduler.CheckExists(jobTriggerKey))
 			{
@@ -557,22 +557,22 @@ namespace Api.Services.Quartz
 		{
 			await RemoveCreatePMSReservationsScheduleFromQuartz();
 
-			int repeatInSeconds = this.ApiConfiguration.Settings.PmsSettings.CreatePMSReservationsSecondsInterval;
+			int repeatInSeconds = this.ApiConfiguration.Settings.PmsSettings.PMSReservationsSecondsInterval;
 
-			IJobDetail createPMSReservationsJob = JobBuilder.Create<CreatePMSReservationsJob>()
-				.WithIdentity(ScheduleConstants.CreatePMSReservationsJobName + "_" + ScheduleConstants.CreatePMSReservationsTriggerId, ScheduleConstants.CreatePMSReservationsGroupName)
+			IJobDetail PMSReservationsJob = JobBuilder.Create<PMSReservationsJob>()
+				.WithIdentity(ScheduleConstants.PMSReservationsJobName + "_" + ScheduleConstants.PMSReservationsTriggerId, ScheduleConstants.PMSReservationsGroupName)
 				.StoreDurably(false)
 				.RequestRecovery(true)
 				.Build();
 
 			ITrigger jobTrigger = TriggerBuilder.Create()
-				.WithIdentity(ScheduleConstants.CreatePMSReservationsTriggerId, ScheduleConstants.CreatePMSReservationsGroupName)
+				.WithIdentity(ScheduleConstants.PMSReservationsTriggerId, ScheduleConstants.PMSReservationsGroupName)
 				.WithSimpleSchedule(x => x.WithIntervalInSeconds(repeatInSeconds).RepeatForever())
 				.Build();
 
-			await Scheduler.ScheduleJob(createPMSReservationsJob, jobTrigger);
+			await Scheduler.ScheduleJob(PMSReservationsJob, jobTrigger);
 
-			this.Logger.LogInformation("Added CreatePMSReservations Job to quartz..");
+			this.Logger.LogInformation("Added PMSReservations Job to quartz..");
 
 			await Task.CompletedTask;
 		}
@@ -635,7 +635,7 @@ namespace Api.Services.Quartz
 			if (this.ApiConfiguration.Settings.ApiSettings.PartnerNotificationsJobSettings.Enabled)
 				await AddPartnerNotificationsScheduleToQuartz();
 
-			if (this.ApiConfiguration.Settings.PmsSettings.CreatePMSReservationsEnabled)
+			if (this.ApiConfiguration.Settings.PmsSettings.PMSReservationsEnabled)
 				await AddCreatePMSReservationsScheduleToQuartz();
 
 			if (this.ApiConfiguration.Settings.ApiSettings.WelcomeNotificationsJobSettings.Enabled)
@@ -682,7 +682,7 @@ namespace Api.Services.Quartz
 					 if (this.ApiConfiguration.Settings.ApiSettings.PartnerNotificationsJobSettings.Enabled)
 						 await AddPartnerNotificationsScheduleToQuartz();
 
-					 if (this.ApiConfiguration.Settings.PmsSettings.CreatePMSReservationsEnabled)
+					 if (this.ApiConfiguration.Settings.PmsSettings.PMSReservationsEnabled)
 						 await AddCreatePMSReservationsScheduleToQuartz();
 
 					 if (this.ApiConfiguration.Settings.ApiSettings.WelcomeNotificationsJobSettings.Enabled)
@@ -733,9 +733,9 @@ namespace Api.Services.Quartz
 			public const string BasicServiceRequestsCleanUpGroupName = "BasicServiceRequestsCleanUpGroupName";
 			public const string BasicServiceRequestsCleanUpJobName = "BasicServiceRequestsCleanUpJobName";
 
-			public const string CreatePMSReservationsTriggerId = "CreatePMSReservationsTriggerId";
-			public const string CreatePMSReservationsGroupName = "CreatePMSReservationsGroupName";
-			public const string CreatePMSReservationsJobName = "CreatePMSReservationsJobName";
+			public const string PMSReservationsTriggerId = "PMSReservationsTriggerId";
+			public const string PMSReservationsGroupName = "PMSReservationsGroupName";
+			public const string PMSReservationsJobName = "PMSReservationsJobName";
 
 			public const string WelcomeNotificationsTriggerId = "WelcomeNotificationsTriggerId";
 			public const string WelcomeNotificationsGroupName = "WelcomeNotificationsGroupName";
