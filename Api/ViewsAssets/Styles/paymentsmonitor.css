@@ -1,0 +1,216 @@
+﻿@import url(https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300,700|Open+Sans:400,300,600);
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'open sans', helvetica, arial, sans;
+    background: url('/Images/General/PlatformSelector_Medium.jpg') no-repeat center center fixed;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+}
+
+.bodytablewrapper {
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+    padding: 8px;
+    background-color: #f1f1f1;
+    padding: 50px;
+    margin: 50px;
+    border-radius: 25px;
+    border: 2px solid #ffffff;
+    text-align: center;
+    min-width: 415px !important;
+    min-height: 600px !important;
+}
+
+.bodytable {
+    width: 100%;
+    background: #fff;
+    position: relative;
+    display: inline;
+    -webkit-transform: translate(-50%,-50%);
+    -moz-transform: translate(-50%,-50%);
+    -o-transform: translate(-50%,-50%);
+    -ms-transform: translate(-50%,-50%);
+    transform: translate(-50%,-50%);
+}
+
+.bodytable form {
+        position: relative;
+        display: inline-block;
+        text-align: center;
+        background: #D3D3D3;
+        width: 40%;
+        min-width: 320px;
+        max-width: 475px;
+    }
+
+.bodytable input {
+        display: block;
+        margin: auto auto;
+        width: 100%;
+        margin-bottom: 2em;
+        padding: .5em 0;
+        border: none;
+        border-bottom: 1px solid #2a2a2a;
+        color: black;
+        text-align: center;
+        background: #D3D3D3;
+    }
+
+.bodytable input:focus {
+            outline: none;
+        }
+
+.bodytable .btn {
+        display: inline-block;
+        background: #1fb5bf;
+        border: 1px solid #1ba0a9;
+        padding: .5em 2em;
+        color: white;
+        margin-right: .5em;
+        box-shadow: inset 0px 1px 0px rgba(255,255,255,0.2);
+    }
+
+.bodytable .btn:hover {
+            background: #23cad5;
+        }
+
+.bodytable .btn:active {
+            background: #1fb5bf;
+            box-shadow: inset 0px 1px 1px rgba(0,0,0,0.1);
+        }
+
+.bodytable .btn:focus {
+            outline: none;
+        }
+
+.bodytable .forgot {
+        color: #33d3de;
+        line-height: .5em;
+        position: relative;
+        top: 2.5em;
+        text-decoration: none;
+        font-size: .75em;
+        margin: 0;
+        padding: 0;
+        float: right;
+    }
+
+.bodytable .forgot:hover {
+            color: #1ba0a9;
+        }
+
+.monitorTitle {
+    text-align: center;
+    color: white !important;
+    width: 100%;
+    color: #5d5d5d;
+    font-family: 'open sans condensed';
+    font-size: 1.35em;
+    display: block;
+    background: #2a2a2a;
+    text-transform: uppercase;
+    padding: .75em 1em .75em 1.5em;
+    box-shadow: inset 0px 1px 1px rgba(255,255,255,0.05);
+    border: 1px solid #1d1d1d;
+    margin: 0;
+    font-weight: 200;
+}
+
+.roundbutton {
+    width: 45px;
+    height: 45px;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 2px 2px;
+    cursor: pointer;
+    border-radius: 50%;
+    background-color: #D3D3D3;
+    border: 0px solid !important;
+    margin: 10px;
+}
+
+.backbuttonposition {
+    position: relative;
+    display: block;
+}
+
+.reservationradiobutton {
+    width: 10% !important;
+    text-align: left;
+    display: inline !important;
+}
+
+/* Requested Services */
+.table {
+    display: table;
+    width: 100%;
+}
+
+.tablerow {
+    display: table-row;
+    width: 100%;
+}
+
+.tablecellone {
+    display: table-cell;
+    width: 30%;
+    text-align: center;
+}
+
+.tablecelltwo {
+    display: table-cell;
+    width: 70%;
+    text-align: center;
+}
+
+.displayitem {
+    text-align: center;
+}
+
+.displayitembold {
+   font-weight:bold;
+}
+
+.tablerowwrapper {
+    margin-bottom: 20px;
+    border: 2px solid #1B3147;
+    border-radius: 25px;
+    padding: 10px;
+}
+
+.tablecellwrapper {
+    display: inline-block;
+    vertical-align: top;
+}
+
+
+/*ScrollBars*/
+
+/* Works on Firefox */
+* {
+    scrollbar-width: auto;
+    scrollbar-color: #2a2a2a #D3D3D3;
+}
+
+/* Works on Chrome, Edge, and Safari */
+*::-webkit-scrollbar {
+        width: 12px;
+    }
+
+*::-webkit-scrollbar-track {
+        background: #D3D3D3;
+    }
+
+*::-webkit-scrollbar-thumb {
+        background-color: #2a2a2a;
+        border-radius: 20px;
+        border: 3px solid #D3D3D3;
+    }

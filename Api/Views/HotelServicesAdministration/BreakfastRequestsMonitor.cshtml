@@ -1,0 +1,140 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hotel Services Monitor</title>
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/jquery-ui.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/font-awesome.min.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/breakfastreuqestsmonitor.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/snackbar.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/spinner.css">
+
+    <style>
+        .fontawasomeicon {
+            float: right;
+            margin-right: 6px;
+            margin-top: -60px;
+            position: relative;
+            z-index: 2;
+            color: #1fb5bf;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="bodytablewrapper">
+
+        <button id="backbutton" class="roundbutton backbuttonposition">
+            <img src="../../Images/ServiceIcons/ic_back.svg" alt="Details" width="30" height="30">
+        </button>
+
+        <div id="tabs">
+            <ul>
+                <li><a href="#tabs-1">REQUESTS</a></li>
+                <li><a href="#tabs-2">MENU</a></li>
+            </ul>
+
+            <div id="tabs-1">
+
+                <div class="bodytable">
+
+                    <form autocomplete="off" id="BreakfastRequestsMonitorForm">
+
+                        <h2 id="monitorTitle" class="monitorTitle"> @ViewBag.RequestType</h2>
+
+                        <br />
+
+                        <div id="ServicesWrapper" style="margin:10px;height:400px;overflow:auto">
+                            <div id="ServicesTable" class="table servicestable">
+
+                            </div>
+
+                            <div id="spinner" style="display:none;text-align:center" class="loading-2">
+                                <div class="spinner">
+                                    <div class="circle circle-1">
+                                        <div class="circle-inner"></div>
+                                    </div>
+                                    <div class="circle circle-2">
+                                        <div class="circle-inner"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="modeselectbuttonwrapper">
+                            <button id="modeselectbutton" class="roundbutton roundbuttonborder">
+                                <img src="../../Images/ServiceIcons/details_fab.svg" alt="Details" width="30" height="30">
+                            </button>
+                        </div>
+
+                        <div class="mapdialog" style="display: none">
+                            <div id="dvMap" style="height: 380px; width: 580px;">
+                            </div>
+                        </div>
+
+                        <div id="snackbar"></div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <div id="tabs-2">
+
+                <div class="bodytable">
+
+                    <form autocomplete="off" id="BreakfastMenuForm">
+
+                        <h2 id="monitorTitle" class="monitorTitle">Breakfast Menu</h2>
+
+                        <br />
+
+                        <div id="MenuWrapper" style="margin:10px;height:400px;overflow:auto">
+                            <div id="MenuTable" class="table menutable">
+
+                            </div>
+
+                            <div id="menuspinner" style="display:none;text-align:center" class="loading-2">
+                                <div class="spinner">
+                                    <div class="circle circle-1">
+                                        <div class="circle-inner"></div>
+                                    </div>
+                                    <div class="circle circle-2">
+                                        <div class="circle-inner"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="~/ViewsAssets/Scripts/common.js"></script>
+    <script src="~/ViewsAssets/Scripts/jquery.min.js"></script>
+    <script src="~/ViewsAssets/Scripts/js.cookie.min.js"></script>
+    <script src="~/ViewsAssets/Scripts/jquery-ui.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.2.6/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.2.6/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.2.6/firebase-database.js"></script>
+    <script src="~/ViewsAssets/Scripts/firebase.setup.js"></script>
+    <script src="~/ViewsAssets/Scripts/json2html.js"></script>
+    <script src="~/ViewsAssets/Scripts/breakfastreuqestsmonitor.js"></script>
+    <script src="~/ViewsAssets/Scripts/snackbar.js"></script>
+    <script src="~/ViewsAssets/Scripts/common.js"></script>
+
+</body>
+</html>

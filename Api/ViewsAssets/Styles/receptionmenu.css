@@ -1,0 +1,71 @@
+﻿body {
+    font-family: 'open sans', helvetica, arial, sans;
+    background: url('/Images/General/PlatformSelector_Medium.jpg') no-repeat center center fixed;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+}
+
+.btn-group {
+    margin-top: 100px;
+}
+
+.btn-text {
+    width: 50%; /* Set a width if needed */
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 100px;
+    text-align: center;
+    border-radius: 25px;
+    border: 2px solid #ffffff;
+    background-color: #ffffff; /* White background */
+}
+
+.btn-text span {   
+    padding: 10px;    
+}
+
+.btn-group button {
+    background-color: #1B3147; /* Button background */
+    border: 1px solid #beccdb; /* Button border */
+    color: white; /* White text */
+    padding: 10px 24px; /* Some padding */
+    cursor: pointer; /* Pointer/hand icon */
+    width: 50%; /* Set a width if needed */
+    display: block; /* Make the buttons appear below each other */
+    text-align: center; /* Center align buttons */
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 25px;
+    margin-bottom: 25px;
+}
+
+.btn-wrapper {
+    width: 100%; /* Set a width if needed */
+    display: block; /* Make the buttons appear below each other */
+}
+
+.btn-group button:not(:last-child) {
+    border-bottom: none; /* Prevent double borders */
+}
+
+/* Add a background color on hover */
+.btn-group button:hover {
+    background-color: #2c3e50;
+}
+
+.roundbutton {
+    width: 45px;
+    height: 45px;
+    border: none;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 2px 2px;
+    cursor: pointer;
+    border-radius: 50%;
+    background-color: #DCDCDC;
+}
