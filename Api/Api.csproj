@@ -102,9 +102,4 @@
     <ProjectReference Include="..\Framework\Framework.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <WCFMetadata Include="Connected Services" />
-  </ItemGroup>
-
-
 </Project>
