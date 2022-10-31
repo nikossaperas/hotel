@@ -8,29 +8,54 @@ using Quartz;
 namespace Api.Services.Quartz
 {
 	[DisallowConcurrentExecution]
-	public class CreatePMSReservationsJob: IJob, IServiceDependentJob
+	public class PMSReservationsJob : IJob, IServiceDependentJob
 	{
 		public ILifetimeScope ChildLifeTimeScope { get; set; }
 
-		public CreatePMSReservationsJob()
+		public PMSReservationsJob()
 		{
 
 		}
 
 		public async Task Execute(IJobExecutionContext context)
 		{
-			ILogger<CreatePMSReservationsJob> logger = this.ChildLifeTimeScope.Resolve<ILogger<CreatePMSReservationsJob>>();
+			ILogger<PMSReservationsJob> logger = this.ChildLifeTimeScope.Resolve<ILogger<PMSReservationsJob>>();
 
-			logger.LogInformation("Create PMS Reservations job triggered..");
+			logger.LogInformation("PMS Reservations job triggered..");
 
 			try
 			{
 				IReservationService reservationsService = this.ChildLifeTimeScope.Resolve<IReservationService>();
-				await reservationsService.CreatePMSReservations();
+				try
+				{
+					await reservationsService.CreatePMSReservations();
+				}
+				catch (Exception ex)
+				{
+					logger.LogError(ex, ex.Message);
+				}
+
+				try
+				{
+					await reservationsService.CompletePMSRoomNumberForCheckedInReservations();
+				}
+				catch(Exception ex)
+				{
+					logger.LogError(ex, ex.Message);
+				}
+
+				try
+				{
+					await reservationsService.SendMailToPMSReservations();
+				}
+				catch (Exception ex)
+				{
+					logger.LogError(ex, ex.Message);
+				}
 			}
 			catch (Exception ex)
 			{
-				logger.LogError(ex,ex.Message);
+				logger.LogError(ex, ex.Message);
 			}
 			finally
 			{

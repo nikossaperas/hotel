@@ -2,9 +2,13 @@
 
 namespace Framework.Models
 {
-	public class Reservation: CreateReservationRequest
+	public class Reservation : CreateReservationRequest
 	{
 		public string ReservationCode { get; set; }
+
+		public string PMSReservationId { get; set; }
+
+		public bool EMailSent { get;set;}
 	}
 
 	public class CreateReservationRequest
@@ -24,6 +28,6 @@ namespace Framework.Models
 
 		public string ErrorMessage { get; set; }
 
-		public string ReservationCode { get; set; }	
+		public string ReservationCode { get; set; }
 	}
 }
