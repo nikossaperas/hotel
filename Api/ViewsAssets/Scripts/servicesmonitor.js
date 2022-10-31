@@ -1,8 +1,44 @@
 ﻿$(document).ready(function () {
 
 	window.ServicesMonitorHelpers = new Helpers();
-	SetFirebaeAuthorization();
+	GetCustomTokenAndAuthorizeFirebase();
+	StartFirebaeAuthorizationTimer();
 
+	$("#backbutton").click(function () {
+		window.location = "/Reception/Menu";
+	});
+
+	$(".btn-donotdisturbrequests").click(function () {
+		window.location = "/HotelServicesAdministration/BasicServiceReuqestMonitor?requestType=DoNotDisturbRequests";
+	});
+
+	$(".btn-amenitiesrequests").click(function () {
+		window.location = "/HotelServicesAdministration/BasicServiceReuqestMonitor?requestType=AmenitiesRequests";
+	});
+
+	$(".btn-earlycheckinrequests").click(function () {
+		window.location = "/HotelServicesAdministration/BasicServiceReuqestMonitor?requestType=EarlyCheckInRequests";
+	});
+
+	$(".btn-latecheckoutrequests").click(function () {
+		window.location = "/HotelServicesAdministration/BasicServiceReuqestMonitor?requestType=LateCheckOutRequests";
+	});
+
+	$(".btn-baggagerequests").click(function () {
+		window.location = "/HotelServicesAdministration/BasicServiceReuqestMonitor?requestType=BaggageRequests";
+	});
+
+	$(".btn-winerequests").click(function () {
+		window.location = "/HotelServicesAdministration/WineReuqestsMonitor";
+	});
+
+	$(".btn-transferrequests").click(function () {
+		window.location = "/HotelServicesAdministration/TransferReuqestsMonitor";
+	});
+
+	$(".btn-breakfastrequests").click(function () {
+		window.location = "/HotelServicesAdministration/BreakfastRequestsMonitor";
+	});	
 });
 
 window.onbeforeunload = function () {
@@ -34,20 +70,18 @@ Helpers = function () {
 };
 
 function Init() {
-
 	ClearFirebaseListeners();
-	window.ServicesMonitorHelpers.SetListenersDictionary();
+	SetListenersDictionary();
 	GetServicesCount();
 	InitServicesListeners();
-
 }
 
 function Stop() {
-	StopTimer();
+	StopFirebaeAuthorizationTimer();
 	ClearFirebaseListeners();
 }
 
-function StopTimer() {
+function StopFirebaeAuthorizationTimer() {
 	try {
 		clearInterval(window.FirebaseAuthInterval);
 	}
@@ -56,19 +90,38 @@ function StopTimer() {
 	}
 }
 
+function SetListenersDictionary() {
+	window.ServicesMonitorHelpers.SetListenersDictionary();
+}
+
 function ClearFirebaseListeners() {
 
 	try {
 
-		for (var collectionRef in window.ServicesMonitorHelpers.GetListenersDictionary()) {
+		var listenersDictionary = window.ServicesMonitorHelpers.GetListenersDictionary();
 
-			var listenersForRef = dict[collectionRef];
+		for (var requestType in listenersDictionary) {
 
-			for (var i = 0; i < listenersForRef.length; i++) {
+			var listenersForRef = listenersDictionary[requestType];
 
-				var listener = listenersForRef[i];
-				collectionRef.off(listener);
-			}
+			if (listenersForRef.length > 0) {
+
+				var collectionRef = firebase.database().ref().child(requestType).orderByChild("RequestTime");
+
+				for (var i = 0; i < listenersForRef.length; i++) {
+
+					var listener = listenersForRef[i];
+					if (i == 0) {
+						collectionRef.off("child_added", listener);
+					}
+					else if (i == 1) {
+						collectionRef.off("child_changed", listener);
+					}
+					else if (i == 2) {
+						collectionRef.off("child_removed", listener);
+					}
+				}
+			}			
 		}
 	}
 	catch (exception) {
@@ -76,7 +129,7 @@ function ClearFirebaseListeners() {
 	}
 }
 
-function SetFirebaeAuthorization() {
+function StartFirebaeAuthorizationTimer() {
 	window.FirebaseAuthInterval = setInterval(GetCustomTokenAndAuthorizeFirebase, 3000000);//Every 50 minutes - Firebase custom token expires every 1 hour
 }
 
@@ -90,7 +143,10 @@ function GetServicesCount() {
 	GetPendingBasicServiceRequests("BaggageRequests");
 
 	//Get Non Basic Service Requests
+	GetPendingBasicServiceRequests("BreakfastRequests");//Breakfast Request is NonBasicRequest but with BasicRequest Status 
+
 	GetPendingNonBasicServiceRequests("TransferRequests");
+	GetPendingNonBasicServiceRequests("WineRequests");
 	GetPendingNonBasicServiceRequests("MealRequests");
 }
 
@@ -136,8 +192,10 @@ function InitServicesListeners() {
 	InitServiceRequestsListener("BaggageRequests");
 
 	//Init Listeners for Non Basic Service Requests
-	InitServiceRequestsListener("MealRequests");
+	InitServiceRequestsListener("BreakfastRequests");
 	InitServiceRequestsListener("TransferRequests");
+	InitServiceRequestsListener("MealRequests");
+	InitServiceRequestsListener("WineRequests");	
 }
 
 function IsBasicRequestType(requestType) {
@@ -207,7 +265,7 @@ function InitServiceRequestsListener(requestType) {
 
 		var listenersDictionary = window.ServicesMonitorHelpers.GetListenersDictionary();
 
-		listenersDictionary[collectionRef] = listenersArray;
+		listenersDictionary[requestType] = listenersArray;
 	}
 	catch (exception) {
 		console.log(exception);
@@ -224,15 +282,16 @@ function GetCustomTokenAndAuthorizeFirebase() {
 		async: true,
 		retryLimit : 10,
 		success: function (result) {
-			
+
+			this.retryLimit = 10;
+
 			if (window.FirebaseAuthRetryTimeout != null && window.FirebaseAuthRetryTimeout != undefined) {
 				clearTimeout(window.FirebaseAuthRetryTimeout);
 				window.FirebaseAuthRetryTimeout = null;
 			}
 
 			var customToken = result;
-			FirebaseAuthorizeWithCustomToken(customToken);
-		
+			FirebaseAuthorizeWithCustomToken(customToken);		
 		},
 		error: function (error) {
 			console.log(error);

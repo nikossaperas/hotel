@@ -9,7 +9,8 @@ namespace Framework.Common
 		public static string HotelAdministrationMail = "nikossaperas@gmail.com";
 		public static string MailTo = "info@hotelanatolia.gr";
 		public static string ContactPhone = "+306977485013";
-		public static int HotelRoomNumbers = 99;
+        public static string GoogleMapsAPIKey = "AIzaSyBjD66NJ3e4OPXj-uj007BH1PS9QYu-22A";//TODO: This is the Google maps api key used on Develop
+        public static int HotelRoomNumbers = 99;
 		public static string ApplicationDomain = "www.realtimemechanics.com";
 		public static string ApplicationMailerFrom = "AnatoliaHotel@realtimemechanics.com";//the domain mail must be verified with SendGrid and the mailer User must be also added to the domain provider.
 		public static string FirebaseApplicationName = "anatolia-hotel-354712-default-rtdb.firebaseio.com";

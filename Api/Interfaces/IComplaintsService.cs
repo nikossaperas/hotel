@@ -11,5 +11,7 @@ namespace Api.Interfaces
 		Task<IEnumerable<Complaint>> GetComplaints();
 
 		Task<bool> RespondToComplaint(ComplaintResponse complaintResponse);
-	}
+
+		Task<Complaint> GetComplaint(int id);
+    }
 }

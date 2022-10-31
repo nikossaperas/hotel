@@ -1,5 +1,6 @@
 ﻿using AndroidX.Fragment.App;
 using FFImageLoading;
+using System;
 using System.Threading.Tasks;
 
 namespace Hotel.Droid.Fragments
@@ -9,7 +10,13 @@ namespace Hotel.Droid.Fragments
 		public override void OnLowMemory()
 		{
 			Task.Run(async () => { await ImageService.Instance.InvalidateCacheAsync(FFImageLoading.Cache.CacheType.Memory); });
+			GC.Collect(GC.MaxGeneration);
 			base.OnLowMemory();
 		}
-	}
+
+		public override void OnDestroy()
+		{			
+			base.OnDestroy();
+		}
+	}	
 }

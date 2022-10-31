@@ -1,4 +1,5 @@
 ﻿using Api.Interfaces;
+using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -24,6 +25,7 @@ namespace Api.Controllers
 		[HttpGet]
 		public IActionResult Home()
 		{
+			ViewBag.GoogleMapsAPIKey = Constants.GoogleMapsAPIKey;
 			return View();
 		}
 
@@ -31,6 +33,7 @@ namespace Api.Controllers
 		[Route("smarthotel")]
 		public async Task<IActionResult> SmartHotelHome()
 		{
+			ViewBag.GoogleMapsAPIKey = Constants.GoogleMapsAPIKey;
 			string demolink = string.Empty;
 
 			try
@@ -38,11 +41,11 @@ namespace Api.Controllers
 				DateTime checkInDate = Utils.GetCurrentLocalDateTime();
 				DateTime checkOutDate = Utils.GetCurrentLocalDateTime().AddDays(6);
 
-				//Generate Reservation Code and Adding dash en every 6 chars								
+				//Generate Reservation Code and Adding dash en every 6 chars
 				string reservationCode = Regex.Replace(this.KeyGenerator.GetUniqueId(), ".{6}(?!$)", "$0-");
 				Reservation mockReservation = new Reservation { CheckInDate = checkInDate, CheckOutDate = checkOutDate, EMail = "test@gmail.com", RoomNumber = "23", ReservationCode = reservationCode };
 
-				await this.ReservationService.CreateReservations(new List<Reservation>() { mockReservation });
+				await this.ReservationService.CreateReservations(new List<Reservation>() { mockReservation },sendEmail:true);
 
 				demolink = Utils.GetPlatformSelectorPath(mockReservation.ReservationCode);
 			}
@@ -70,7 +73,7 @@ namespace Api.Controllers
 				string reservationCode = Regex.Replace(this.KeyGenerator.GetUniqueId(), ".{6}(?!$)", "$0-");
 				Reservation mockReservation = new Reservation { CheckInDate = checkInDate, CheckOutDate = checkOutDate, EMail = "test@gmail.com", RoomNumber = "23", ReservationCode = reservationCode };
 
-				await this.ReservationService.CreateReservations(new List<Reservation>() { mockReservation });
+				await this.ReservationService.CreateReservations(new List<Reservation>() { mockReservation }, sendEmail: true);
 
 				demolink = Utils.GetPlatformSelectorPath(mockReservation.ReservationCode);
 			}

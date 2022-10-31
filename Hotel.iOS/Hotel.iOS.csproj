@@ -26,7 +26,7 @@
     <MtouchArch>x86_64</MtouchArch>
     <MtouchLink>SdkOnly</MtouchLink>
     <MtouchDebug>true</MtouchDebug>
-    <CodesignKey>Apple Development: Stamatina Kontou (SB7QRMRYK3)</CodesignKey>
+    <CodesignKey>iPhone Developer: Stamatina Kontou (SB7QRMRYK3)</CodesignKey>
     <CodesignProvision>Anatolia Hotel Provisioning Development Profile</CodesignProvision>
     <OptimizePNGs>false</OptimizePNGs>
     <CodesignEntitlements>Entitlements.plist</CodesignEntitlements>

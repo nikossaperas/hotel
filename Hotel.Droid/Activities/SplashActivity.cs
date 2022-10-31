@@ -14,6 +14,7 @@ using Hotel.Droid.Services;
 using Microsoft.AppCenter.Crashes;
 using Framework.Common;
 using Xamarin.Essentials;
+using Framework.Models;
 
 namespace Hotel.Droid.Activities
 {
@@ -133,11 +134,15 @@ namespace Hotel.Droid.Activities
                 try
                 {
                     httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
-                    HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetHotelConfiguration());
-                    hotelConfigurationModelJson = resultsResponse.Content.ReadAsStringAsync().Result;
+                    HttpResponseMessage hotelConfigurationResultResponse = await httpClient.GetAsync(Urls.GetHotelConfiguration());
+					
+                    if (hotelConfigurationResultResponse.IsSuccessStatusCode)
+						hotelConfigurationModelJson = await hotelConfigurationResultResponse.Content.ReadAsStringAsync();
 
-                    if (!string.IsNullOrEmpty(hotelConfigurationModelJson))
+                    if (!string.IsNullOrEmpty(hotelConfigurationModelJson) && Utils.CanStringBeDeserializedToObject<HotelConfiguration>(hotelConfigurationModelJson))
                         ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(), hotelConfigurationModelJson, TimeSpan.FromDays(365));
+                    else 
+                        throw new InvalidOperationException("Unalbe to Parse Hotel Configuration");
 
                     string isPartnerString = await SecureStorage.GetAsync("isPartner");
 

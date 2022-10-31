@@ -15,140 +15,161 @@ using Microsoft.Extensions.Logging;
 
 namespace Api.Services.Complaints
 {
-	public class ComplaintsService : IComplaintsService
-	{
-		private ApiConfiguration ApiConfiguration { get; set; }
-		private IAzureNotificationsService AzureNotificationsService { get; set; }
-		private ILogger<ComplaintsService> Logger { get; set; }
+    public class ComplaintsService : IComplaintsService
+    {
+        private ApiConfiguration ApiConfiguration { get; set; }
+        private IAzureNotificationsService AzureNotificationsService { get; set; }
+        private ILogger<ComplaintsService> Logger { get; set; }
 
-		public ComplaintsService(IOptionsSnapshot<ApiConfiguration> configuration, ILogger<ComplaintsService> logger, IAzureNotificationsService azureNotificationsService)
-		{
-			this.ApiConfiguration = configuration.Value;
-			this.AzureNotificationsService = azureNotificationsService;
-			this.Logger = logger;
-		}
+        public ComplaintsService(IOptionsSnapshot<ApiConfiguration> configuration, ILogger<ComplaintsService> logger, IAzureNotificationsService azureNotificationsService)
+        {
+            this.ApiConfiguration = configuration.Value;
+            this.AzureNotificationsService = azureNotificationsService;
+            this.Logger = logger;
+        }
 
-		public async Task<bool> AddComplaint(Complaint complaint)
-		{
-			try
-			{
-				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
-				{
-					await connection.OpenAsync();
+        public async Task<bool> AddComplaint(Complaint complaint)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+                {
+                    await connection.OpenAsync();
 
-					complaint.Created = Utils.GetCurrentLocalDateTime();
-					complaint.Status = ComplaintStatus.New.ToString();
+                    complaint.Created = Utils.GetCurrentLocalDateTime();
+                    complaint.Status = ComplaintStatus.New.ToString();
 
-					string sqlStatement =
-						@"INSERT INTO Complaints 
+                    string sqlStatement =
+                        @"INSERT INTO Complaints 
 					(ReservationCode,RoomNumber,InstallationId,Message,Status,Created)
 					VALUES (@ReservationCode,@RoomNumber,@InstallationId,@Message,@Status,@Created);";
 
-					await connection.ExecuteAsync(sqlStatement, complaint);
-				}
+                    await connection.ExecuteAsync(sqlStatement, complaint);
+                }
 
-				return true;
-			}
-			catch(Exception ex)
-			{
-				this.Logger.LogError(ex,ex.Message);
-				return false;
-			}			
-		}
+                return true;
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogError(ex, ex.Message);
+                return false;
+            }
+        }
 
-		public async Task<IEnumerable<Complaint>> GetComplaints()
-		{
-			try
-			{
+        public async Task<IEnumerable<Complaint>> GetComplaints()
+        {
+            try
+            {
 
-				IEnumerable<Complaint> complaints = new List<Complaint>();
+                IEnumerable<Complaint> complaints = new List<Complaint>();
 
-				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
-				{
-					await connection.OpenAsync();
+                using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+                {
+                    await connection.OpenAsync();
 
-					string sqlStatement = @"Select * from Complaints";
+                    string sqlStatement = @"Select * from Complaints";
 
-					complaints = await connection.QueryAsync<Complaint>(sqlStatement);
-				}
+                    complaints = await connection.QueryAsync<Complaint>(sqlStatement);
+                }
 
-				return complaints.OrderBy(c => c.Created);
-			}
-			catch(Exception ex)
-			{
-				this.Logger.LogError(ex,ex.Message);
-				return null;
-			}
-		}
+                return complaints.OrderBy(c => c.Created);
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogError(ex, ex.Message);
+                return null;
+            }
+        }
 
-		public async Task<bool> RespondToComplaint(ComplaintResponse complaintResponse)
-		{
-			try
-			{
-				ComplaintStatus status = (ComplaintStatus)Enum.Parse(typeof(ComplaintStatus), complaintResponse.Status);
 
-				switch (status)
-				{
-					case ComplaintStatus.Ignored:
-						{
-							await IgnoreComplaint(complaintResponse);							
-							break;
-						}
-					case ComplaintStatus.Replied:
-						{
-							await ReplyToComplaint(complaintResponse);
-							break;
-						}
-				}
+        public async Task<Complaint> GetComplaint(int id)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+                {
+                    await connection.OpenAsync();
 
-				return true;
-			}
-			catch(Exception ex)
-			{
-				this.Logger.LogError(ex,ex.Message);				
-				return false;
-			}		
-		}
+                    string sqlStatement = @"Select * from Complaints where Id=@Id";
 
-		private async Task ReplyToComplaint(ComplaintResponse complaintResponse)
-		{
-			string installationId;
-			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
-			{
-				await connection.OpenAsync();
+                    return await connection.QueryFirstOrDefaultAsync<Complaint>(sqlStatement, new { @Id = id });
+                }
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogError(ex, ex.Message);
+                return null;
+            }
+        }
 
-				await connection.ExecuteAsync(@"Update Complaints " + "SET Reply = @Reply, Replied = @Replied, Status = @Status" + " WHERE Id = @Id",
-						new
-						{
-							@Id = complaintResponse.ComplaintId,
-							@Reply = complaintResponse.Reply,
-							@Replied = Utils.GetCurrentLocalDateTime(),
-							@Status = ComplaintStatus.Replied.ToString()
-						}); ;
+        public async Task<bool> RespondToComplaint(ComplaintResponse complaintResponse)
+        {
+            try
+            {
+                ComplaintStatus status = (ComplaintStatus)Enum.Parse(typeof(ComplaintStatus), complaintResponse.Status);
 
-				Complaint complaint = (await connection.QueryAsync<Complaint>(@"Select * from Complaints Where Id = @Id", new { @Id = complaintResponse.ComplaintId })).FirstOrDefault();
+                switch (status)
+                {
+                    case ComplaintStatus.Ignored:
+                        {
+                            await IgnoreComplaint(complaintResponse);
+                            break;
+                        }
+                    case ComplaintStatus.Replied:
+                        {
+                            await ReplyToComplaint(complaintResponse);
+                            break;
+                        }
+                }
 
-				installationId = complaint.InstallationId;
-			}
+                return true;
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogError(ex, ex.Message);
+                return false;
+            }
+        }
 
-			//Send Notification to Customer
-			string tag = installationId;
-			await this.AzureNotificationsService.SendComplaintReplyNotification(complaintResponse.Reply, tag);
-		}
+        private async Task ReplyToComplaint(ComplaintResponse complaintResponse)
+        {
+            string installationId;
+            using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+            {
+                await connection.OpenAsync();
 
-		private async Task IgnoreComplaint(ComplaintResponse complaintResponse)
-		{
-			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
-			{
-				await connection.OpenAsync();
+                await connection.ExecuteAsync(@"Update Complaints " + "SET Reply = @Reply, Replied = @Replied, Status = @Status" + " WHERE Id = @Id",
+                        new
+                        {
+                            @Id = complaintResponse.ComplaintId,
+                            @Reply = complaintResponse.Reply,
+                            @Replied = Utils.GetCurrentLocalDateTime(),
+                            @Status = ComplaintStatus.Replied.ToString()
+                        });
 
-				await connection.ExecuteAsync(@"Update Complaints " + "SET Status = @Status" + " WHERE Id = @Id",
-					new
-					{
-						@Id = complaintResponse.ComplaintId,
-						@Status = ComplaintStatus.Ignored.ToString()
-					}); ;
-			}
-		}
-	}
+                Complaint complaint = (await connection.QueryAsync<Complaint>(@"Select * from Complaints Where Id = @Id", new { @Id = complaintResponse.ComplaintId })).FirstOrDefault();
+
+                installationId = complaint.InstallationId;
+            }
+
+            //Send Notification to Customer
+            string tag = installationId;
+            await this.AzureNotificationsService.SendComplaintReplyNotification(complaintResponse.Reply, tag);
+        }
+
+        private async Task IgnoreComplaint(ComplaintResponse complaintResponse)
+        {
+            using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+            {
+                await connection.OpenAsync();
+
+                await connection.ExecuteAsync(@"Update Complaints " + "SET Status = @Status" + " WHERE Id = @Id",
+                    new
+                    {
+                        @Id = complaintResponse.ComplaintId,
+                        @Status = ComplaintStatus.Ignored.ToString()
+                    }); ;
+            }
+        }
+    }
 }

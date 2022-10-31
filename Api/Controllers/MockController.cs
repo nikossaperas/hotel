@@ -17,7 +17,7 @@ namespace Api.Controllers
 		private ILogger<MockController> Logger { get; set; }
 		private IWeatherService WeatherService { get; set; }
 		private IReservationService ReservationService { get; set; }
-		private IDidYouKnowNotificationService DidYouKnowNotificationService { get;set;}
+		private IDidYouKnowNotificationService DidYouKnowNotificationService { get; set; }
 		private IKeyGenerator KeyGenerator { get; set; }
 
 		public MockController(ILogger<MockController> logger, IWeatherService weatherService, IDidYouKnowNotificationService didYouKnowNotificationService, IReservationService reservationService, IKeyGenerator keyGenerator)
@@ -77,11 +77,11 @@ namespace Api.Controllers
 				DateTime checkInDate = DateTime.ParseExact(checkindate, "dd-MM-yyyy", CultureInfo.InvariantCulture);
 				DateTime checkOutDate = DateTime.ParseExact(checkoutdate, "dd-MM-yyyy", CultureInfo.InvariantCulture);
 
-				//Generate Reservation Code and Adding dash en every 6 chars								
+				//Generate Reservation Code and Adding dash en every 6 chars
 				string reservationCode = Regex.Replace(this.KeyGenerator.GetUniqueId(), ".{6}(?!$)", "$0-");
 				List<Reservation> mockReservationsList = new List<Reservation> { new Reservation { CheckInDate = checkInDate, CheckOutDate = checkOutDate, EMail = email, RoomNumber = roomnumber, ReservationCode = reservationCode } };
 
-				await this.ReservationService.CreateReservations(mockReservationsList);
+				await this.ReservationService.CreateReservations(mockReservationsList, sendEmail: true);
 				return Ok();
 			}
 			catch (Exception)

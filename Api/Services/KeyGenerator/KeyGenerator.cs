@@ -9,7 +9,7 @@ namespace Api.Services.KeyGenerator
 		
 		public string GetUniqueId()
 		{
-			return Generator.CreateId().ToString();
+			return Generator.CreateId().ToString().Substring(0,18);
 		}
 
 		public void Start()

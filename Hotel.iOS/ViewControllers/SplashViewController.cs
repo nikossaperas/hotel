@@ -89,6 +89,7 @@ namespace Hotel.iOS
 
                     await VerifyReservationFromInstallReferrer(reservationCodeFromInstallReferer);                    
 
+                    //TODO: Check if the resulted Json String can be deserialized to the HotelConfiguration object just like in Android
                     string hotelConfigurationJsonString = await iOSUtils.GetJson(Urls.GetHotelConfiguration(), this._getHouseModelsCts.Token, minutesTimeout: 2);
                     if (!string.IsNullOrEmpty(hotelConfigurationJsonString))
                     {

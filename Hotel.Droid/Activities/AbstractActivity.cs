@@ -7,6 +7,7 @@ using Android.Views.InputMethods;
 using AndroidX.AppCompat.App;
 using FFImageLoading;
 using Google.Android.Material.Snackbar;
+using System;
 using System.Threading.Tasks;
 
 namespace Hotel.Droid.Activities
@@ -88,7 +89,20 @@ namespace Hotel.Droid.Activities
 						break;
 					}
 			}
+
+			GC.Collect(0);
 			base.OnTrimMemory(level);
+		}
+
+		protected override void OnDestroy()
+		{			
+			base.OnDestroy();
+		}
+
+		public override void OnLowMemory()
+		{
+			GC.Collect(GC.MaxGeneration);
+			base.OnLowMemory();
 		}
 	}
 }
