@@ -18,7 +18,7 @@ namespace Api.Controllers
 
 		[Route("VerifyPartner/{email}/{installationId}")]
 		[HttpGet]
-		[RequireHttps] 
+		//[RequireHttps] 
 		public async Task<IActionResult> VerifyPartner(string email, string installationId)
 		{
 			try

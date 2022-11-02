@@ -30,7 +30,7 @@ namespace Api.Controllers
 
 		[Route("SendTransferRequestNotificationToPartners/{key}")]
 		[HttpGet]
-		[RequireHttps]
+		//[RequireHttps]
 		[Authorize(Enums.Role.MobileClient)]
 		public async Task<IActionResult> SendTransferRequestNotificationToPartners(string key)
 		{
@@ -51,7 +51,7 @@ namespace Api.Controllers
 
 		[Route("SendMealRequestNotificationToPartners/{key}")]
 		[HttpGet]
-		[RequireHttps]
+		//[RequireHttps]
 		[Authorize(Enums.Role.MobileClient)]
 		public async Task<IActionResult> SendMealRequestNotificationToPartners(string key)
 		{
@@ -72,7 +72,7 @@ namespace Api.Controllers
 
 		[Route("SendWineRequestNotificationToPartners/{key}")]
 		[HttpGet]
-		[RequireHttps]
+		//[RequireHttps]
 		[Authorize(Enums.Role.MobileClient)]
 		public async Task<IActionResult> SendWineRequestNotificationToPartners(string key)
 		{
@@ -93,7 +93,7 @@ namespace Api.Controllers
 
 		[Route("SendBreakfastRequestNotificationToPartners/{key}")]
 		[HttpGet]
-		[RequireHttps]
+		//[RequireHttps]
 		[Authorize(Enums.Role.MobileClient)]
 		public async Task<IActionResult> SendBreakfastServiceRequestToPartners(string key)
 		{
@@ -115,7 +115,7 @@ namespace Api.Controllers
 
 		[Route("SendBasicServiceRequestToPartners/{serviceType}/{key}")]
 		[HttpGet]
-		[RequireHttps]
+		//[RequireHttps]
 		[Authorize(Enums.Role.MobileClient)]
 		public async Task<IActionResult> SendBasicServiceRequestToPartners(string serviceType, string key)
 		{
