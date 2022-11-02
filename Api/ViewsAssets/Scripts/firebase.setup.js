@@ -2,13 +2,14 @@
 {
 	// Your web app's Firebase configuration
 	var firebaseConfig = {
-		apiKey: "AIzaSyBiyqvXOoydnTtIb_HZ5F6eGTNNN99lDr0",
-		authDomain: "real-time-hotel.firebaseapp.com",
-		databaseURL: "https://real-time-hotel.firebaseio.com",
-		projectId: "real-time-hotel",
-		storageBucket: "real-time-hotel.appspot.com",
-		messagingSenderId: "879956704031",
-		appId: "1:879956704031:web:4cd37fba78b3b2cb074e2a"
+		apiKey: "AIzaSyD5Ge-d7vI3VgHrkuohw6HiwfrFe-Fsp_k",
+		authDomain: "anatolia-hotel-354712.firebaseapp.com",
+		databaseURL: "https://anatolia-hotel-354712-default-rtdb.firebaseio.com",
+		projectId: "anatolia-hotel-354712",
+		storageBucket: "anatolia-hotel-354712.appspot.com",
+		messagingSenderId: "1078190878833",
+		appId: "1:1078190878833:web:83b0f081ace5c9c9d32bd0",
+		measurementId: "G-Z47E5B7E45"
 	};
 	// Initialize Firebase
 	firebase.initializeApp(firebaseConfig);
