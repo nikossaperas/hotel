@@ -1,5 +1,5 @@
-﻿window.Domain = "www.realtimemechanics.com";
-window.HotelName = "Imperial Hotel";
+﻿window.Domain = "saperasnikos-002-site1.itempurl.com";
+window.HotelName = "Anatolia Hotel";
 window.MykonosCenterLatitude = 37.451182;
 window.MykonosCenterLongitude = 25.387066;
 
