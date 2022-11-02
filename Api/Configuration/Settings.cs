@@ -99,6 +99,7 @@ namespace Api.Configuration
 		public DidYouKnowNotificationsJobSettings DidYouKnowNotificationsJobSettings { get; set; }
 		public DailyQRCodeReservationsMailToReceptionJobSettings DailyQRCodeReservationsMailToReceptionJobSettings { get; set; }
 
+		public bool ClientMode { get; set; }
 		public string BeachBarConnectionString { get; set; }
 		public int PollyRetryCount { get; set; }
 		public string ServerApiToken { get; set; }
