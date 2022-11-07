@@ -87,9 +87,9 @@
 
         public enum Houses
         {
-            Helios = 0,
-            Anthos = 1,
-            Faethon = 2
+            Faethon = 0,
+            Helios = 2,
+            Anthos = 1            
         }
 
 		public enum InfoOptions

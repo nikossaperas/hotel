@@ -52,7 +52,7 @@ namespace Hotel.iOS
 				return;
 			}
 
-			this.ServiceRequestnotificationUILabel.Text = $"Your {GetServiceRequestText()} has been {this.requestedServiceStatusString.ToLower()}.";
+			this.ServiceRequestnotificationUILabel.Text = $"Your {GetServiceRequestText()} has been {this.requestedServiceStatusString.ToLower()}." + GetServiceRequestAdditionalText();
 
 
 			string animationName = null;
@@ -124,6 +124,43 @@ namespace Hotel.iOS
 					}
 			}
 		}
+
+		public string GetServiceRequestAdditionalText()
+        {
+            switch (this.requestedServiceType)
+            {
+                case nameof(AmenitiesRequest):
+                    {
+                        return string.Empty;
+                    }
+                case nameof(DoNotDisturbRequest):
+                    {
+                        return string.Empty;
+                    }
+                case nameof(EarlyCheckInRequest):
+                    {
+
+                        return "However,please contact the hotel reception since we might be able to fulfill your request.";
+                    }
+                case nameof(LateCheckOutRequest):
+                    {
+                        return "However,please contact the hotel reception since we might be able to fulfill your request.";
+
+                    }
+                case nameof(BaggageRequest):
+                    {
+                        return string.Empty;
+                    }
+                case nameof(BreakfastRequest):
+                    {
+                        return string.Empty;
+                    }
+                default:
+                    {
+                        return "request";
+                    }
+            }
+        }
 
 		public override void ViewWillAppear(bool animated)
 		{

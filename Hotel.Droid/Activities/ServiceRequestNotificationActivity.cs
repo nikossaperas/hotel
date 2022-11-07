@@ -70,7 +70,7 @@ namespace Hotel.Droid.Activities
 			if (this.messageTextView == null || this.animationView == null)
 				Finish();
 
-			this.messageTextView.Text = $"Your {GetServiceRequestText()} has been {this.requestedServiceStatusString.ToLower()}.";
+			this.messageTextView.Text = $"Your {GetServiceRequestText()} has been {this.requestedServiceStatusString.ToLower()}." + GetServiceRequestAdditionalText();
 
 			this.animationView.RepeatCount = 1;
 			this.animationView.Progress = 0f;
@@ -120,7 +120,44 @@ namespace Hotel.Droid.Activities
 			}
 		}
 
-		protected override void OnSaveInstanceState(Bundle outState)
+        public string GetServiceRequestAdditionalText()
+        {
+            switch (this.requestedServiceType)
+            {
+                case nameof(AmenitiesRequest):
+                    {
+                        return string.Empty;
+                    }
+                case nameof(DoNotDisturbRequest):
+                    {
+                        return string.Empty;
+                    }
+                case nameof(EarlyCheckInRequest):
+                    {
+
+                        return "However,please contact the hotel reception since we might be able to fulfill your request.";
+                    }
+                case nameof(LateCheckOutRequest):
+                    {
+                        return "However,please contact the hotel reception since we might be able to fulfill your request.";
+
+                    }
+                case nameof(BaggageRequest):
+                    {
+                        return string.Empty;
+                    }
+                case nameof(BreakfastRequest):
+                    {
+                        return string.Empty;
+                    }
+                default:
+                    {
+                        return "request";
+                    }
+            }
+        }
+
+        protected override void OnSaveInstanceState(Bundle outState)
 		{
 			Bundle existingExtras = this.Intent?.Extras ?? new Bundle();
 			existingExtras.PutString("NotificationData", this.notificationData);
