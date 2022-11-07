@@ -85,17 +85,6 @@ namespace Hotel.iOS
                 UITableViewCell tableCell = null;
                 switch (indexPath.Row)
                 {
-                    case (int)Enums.AmenitiesRequest.Slippers:
-                        {
-                            tableCell = tableView.DequeueReusableCell("AmenitiesAvailiableUITableViewCell");
-                            tableCell.SelectionStyle = UITableViewCellSelectionStyle.None;
-                            tableCell.Tag = (int)Enums.AmenitiesRequest.Slippers;
-
-                            if (tableCell is AmenitiesAvailiableUITableViewCell amenitiesAvailiableUITableViewCell)
-                                amenitiesAvailiableUITableViewCell.CheckBoxLabel.Text = "Slippers";
-
-                            break;
-                        }
                     case (int)Enums.AmenitiesRequest.Towels:
                         {
                             tableCell = tableView.DequeueReusableCell("AmenitiesAvailiableUITableViewCell");
@@ -129,6 +118,28 @@ namespace Hotel.iOS
 
                             break;
                         }
+                    case (int)Enums.AmenitiesRequest.Shampoo:
+                        {
+                            tableCell = tableView.DequeueReusableCell("AmenitiesAvailiableUITableViewCell");
+                            tableCell.SelectionStyle = UITableViewCellSelectionStyle.None;
+                            tableCell.Tag = (int)Enums.AmenitiesRequest.Shampoo;
+
+                            if (tableCell is AmenitiesAvailiableUITableViewCell amenitiesAvailiableUITableViewCell)
+                                amenitiesAvailiableUITableViewCell.CheckBoxLabel.Text = "Shampoo";
+
+                            break;
+                        }
+                    case (int)Enums.AmenitiesRequest.ShowerGel:
+                        {
+                            tableCell = tableView.DequeueReusableCell("AmenitiesAvailiableUITableViewCell");
+                            tableCell.SelectionStyle = UITableViewCellSelectionStyle.None;
+                            tableCell.Tag = (int)Enums.AmenitiesRequest.ShowerGel;
+
+                            if (tableCell is AmenitiesAvailiableUITableViewCell amenitiesAvailiableUITableViewCell)
+                                amenitiesAvailiableUITableViewCell.CheckBoxLabel.Text = "Shower Gel";
+
+                            break;
+                        }
                     default:
                         {
                             break;
@@ -140,7 +151,7 @@ namespace Hotel.iOS
 
             public override nint RowsInSection(UITableView tableview, nint section)
             {
-                return 4;
+                return 5;
             }
 
             public override void RowDeselected(UITableView tableView, NSIndexPath indexPath)

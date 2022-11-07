@@ -18,12 +18,13 @@ namespace Hotel.Droid.Activities
 		public override string ServiceTitle => this.GetString(Resource.String.AmenitiesRequest);
 		public override string ServiceTitleText => this.GetString(Resource.String.SelectAmenities);
 
-		private CheckBox sleepersCheckBox;
 		private CheckBox towelsCheckBox;
 		private CheckBox toiletPaperCheckBox;
 		private CheckBox extraPillowCheckBox;
+        private CheckBox shampooCheckBox;
+        private CheckBox showergelCheckBox;
 
-		public override void InitializeServiceControls()
+        public override void InitializeServiceControls()
 		{
 			SetContentView(Resource.Layout.activity_amenities_request);
 
@@ -31,11 +32,13 @@ namespace Hotel.Droid.Activities
 			this.ServiceTitleTextView = this.FindViewById<TextView>(Resource.Id.activity_amenities_title_textview);
 			this.ServiceProgressBar = this.FindViewById<ProgressBar>(Resource.Id.activity_amenities_submit_progress);
 
-			this.sleepersCheckBox = this.FindViewById<CheckBox>(Resource.Id.activity_amenities_checkbox_sleepers);
+			
 			this.towelsCheckBox = this.FindViewById<CheckBox>(Resource.Id.activity_amenities_checkbox_towels);
 			this.toiletPaperCheckBox = this.FindViewById<CheckBox>(Resource.Id.activity_amenities_checkbox_Toilet_Paper);
 			this.extraPillowCheckBox = this.FindViewById<CheckBox>(Resource.Id.activity_amenities_checkbox_Toilet_Extra_Pillow);
-			this.ParentView = this.FindViewById<ConstraintLayout>(Resource.Id.activity_amenities_constraintlayout);
+            this.shampooCheckBox = this.FindViewById<CheckBox>(Resource.Id.activity_amenities_checkbox_shampoo);
+            this.showergelCheckBox = this.FindViewById<CheckBox>(Resource.Id.activity_amenities_checkbox_showergel);
+            this.ParentView = this.FindViewById<ConstraintLayout>(Resource.Id.activity_amenities_constraintlayout);
 
 			this.ServiceProgressBar.Visibility = ViewStates.Gone;
 			this.ServiceTitleTextView.Text = this.ServiceTitleText;
@@ -61,9 +64,6 @@ namespace Hotel.Droid.Activities
 
 		public override void ResetControls()
 		{
-			if (this.sleepersCheckBox != null)
-				this.sleepersCheckBox.Checked = false;
-
 			if (this.towelsCheckBox != null)
 				this.towelsCheckBox.Checked = false;
 
@@ -72,22 +72,30 @@ namespace Hotel.Droid.Activities
 
 			if (this.extraPillowCheckBox != null)
 				this.extraPillowCheckBox.Checked = false;
+
+			if (this.shampooCheckBox != null)
+				this.shampooCheckBox.Checked = false;
+
+			if (this.showergelCheckBox != null)
+				this.showergelCheckBox.Checked = false;
 		}
 
 		public override string GetActionData()
 		{
 			List<string> actionData = new List<string>();
 
-			if (this.sleepersCheckBox.Checked)
-				actionData.Add(Enums.AmenitiesRequest.Slippers.ToString());
 			if (this.towelsCheckBox.Checked)
 				actionData.Add(Enums.AmenitiesRequest.Towels.ToString());
 			if (this.toiletPaperCheckBox.Checked)
 				actionData.Add(Enums.AmenitiesRequest.ToiletPapper.ToString());
 			if (this.extraPillowCheckBox.Checked)
 				actionData.Add(Enums.AmenitiesRequest.ExtraPillow.ToString());
+            if (this.shampooCheckBox.Checked)
+                actionData.Add(Enums.AmenitiesRequest.Shampoo.ToString());
+			if (this.showergelCheckBox.Checked)
+				actionData.Add(Enums.AmenitiesRequest.ShowerGel.ToString());
 
-			return actionData.Any() ? string.Join('-', actionData) : string.Empty;
+            return actionData.Any() ? string.Join('-', actionData) : string.Empty;
 		}
 	}
 }

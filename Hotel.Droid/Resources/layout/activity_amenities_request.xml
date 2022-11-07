@@ -40,36 +40,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
         
-        <!-- Slippers -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:layout_marginLeft="48dp" 
-            android:layout_marginRight="48dp"
-            android:orientation="horizontal">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_margin="5dp"
-                android:gravity="left"
-                android:layout_weight="1"
-                android:textColor="@color/colorPrimaryDark"
-                android:fontFamily="@font/laila"
-                android:textSize="16sp"
-                android:text="Slippers"/>
-
-            <CheckBox
-                android:id="@+id/activity_amenities_checkbox_sleepers"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_margin="5dp"
-                android:textSize="16sp"
-                android:text=""/>
-
-        </LinearLayout>
-
         <!-- Towels -->
         <LinearLayout
             android:layout_width="match_parent"
@@ -159,6 +129,68 @@
                 android:text=""/>
 
         </LinearLayout>
+
+         <!-- Shampoo -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_marginLeft="48dp" 
+            android:layout_marginRight="48dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="5dp"
+                android:gravity="left"
+                android:layout_weight="1"
+                android:textColor="@color/colorPrimaryDark"
+                android:fontFamily="@font/laila"
+                android:textSize="16sp"
+                android:text="Shampoo"/>
+
+            <CheckBox
+                android:id="@+id/activity_amenities_checkbox_shampoo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="5dp"
+                android:textSize="16sp"
+                android:text=""/>
+
+        </LinearLayout>
+
+         <!-- Shampoo -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_marginLeft="48dp" 
+            android:layout_marginRight="48dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="5dp"
+                android:gravity="left"
+                android:layout_weight="1"
+                android:textColor="@color/colorPrimaryDark"
+                android:fontFamily="@font/laila"
+                android:textSize="16sp"
+                android:text="Shower Gel"/>
+
+            <CheckBox
+                android:id="@+id/activity_amenities_checkbox_showergel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="5dp"
+                android:textSize="16sp"
+                android:text=""/>
+
+        </LinearLayout>
+
+
     </LinearLayout>
 
 

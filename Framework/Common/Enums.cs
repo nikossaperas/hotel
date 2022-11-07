@@ -228,11 +228,12 @@ namespace Framework.Common
 		}
 
 		public enum AmenitiesRequest
-		{
-			Slippers,
+		{			
 			Towels,
 			ToiletPapper,
-			ExtraPillow
+			ExtraPillow,
+			Shampoo,
+			ShowerGel
 		}
 
 		public enum TransferRequestMode
