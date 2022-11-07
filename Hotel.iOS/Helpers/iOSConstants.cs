@@ -21,7 +21,7 @@
         public static string YourDriverWillStartDrivingShortly = "Your driver will start driving shortly...";
         public static string YouHaveATransferRequestInProgress = "You have a pending transfer request-please go to transfer request menu";
         public static string NoTransferRequestInProgressFound = "No in progress transfer request Found!";
-        public static string DisabledLocationPermissions = "You have disabled location permissions for Imperial Hotel - Please enable location permissions from deveice settings";
+        public static string DisabledLocationPermissions = "You have disabled location permissions for Anatolia Hotel - Please enable location permissions from deveice settings";
         public static string TransferRequest = "Transfer Request";
         public static string ExpiredReservation = "Services are provided between check in and check out dates.";
         public static string ThreeDSecureinProgress = "3D Secure in progress..";
@@ -76,7 +76,7 @@
         public static string AroundMykonos6Html = @"Half an hour by boat. The so called “handmade” island, island of artists. Definitely visit the museum of marble crafts.";
 
         public static string AroundMykonos7TitleHtml = "Tickets";
-        public static string AroundMykonos7Html = @"There are many travel agencies you can choose from. Imperial Hotel proposes:";
+        public static string AroundMykonos7Html = @"There are many travel agencies you can choose from. Anatolia Hotel proposes:";
 
         public static string CruisesMykonos1TitleHtml = "Cruises in Rinia";
         public static string CruisesMykonos1Html = @"Daily cruises in Rinia,an island only accessible by small boat.This private excursion take you and your private party to the area for a fun-filled day of swimming, eating, drinking and sunbathing.";
@@ -101,11 +101,11 @@
 <p>
   <b>INTRODUCTION AND GENERAL PROVISIONS</b>
 </p>
-<p>Your reservation and the accommodation agreement made with a hotel within the Imperial Hotel of the World brand (whether made by you directly with IH or via a third party such as a travel agent) will be subject to these Reservation Terms and Conditions and the Reservation Privacy Policy set out below.</p>
+<p>Your reservation and the accommodation agreement made with a hotel within the Anatolia Hotel of the World brand (whether made by you directly with IH or via a third party such as a travel agent) will be subject to these Reservation Terms and Conditions and the Reservation Privacy Policy set out below.</p>
 <p>When you make your reservation, whether online or by telephone, you will be deemed to have read, understood and accepted these Reservation Terms and Conditions and the Reservation Privacy Policy.</p>
-<p>If you make your reservation via a travel agent, or other third party, then you have a separate legal relationship with that party and Imperial Hotel of the World Limited (IH TM) has no liability for any acts or omissions of such party including their observance of your data protection rights.</p>
+<p>If you make your reservation via a travel agent, or other third party, then you have a separate legal relationship with that party and Anatolia Hotel of the World Limited (IH TM) has no liability for any acts or omissions of such party including their observance of your data protection rights.</p>
 <p>When you make your reservation, you will be also deemed to have read, understood and accepted the terms and conditions for using the IH website (which shall mean www.IH.com or any related IH web pages accessible from it) and any relevant terms and conditions shall be deemed to be incorporated into your reservation and the accommodation agreement with the IH hotel.</p>
-<p>Imperial Hotel of the World Limited (IH TM) does not own or manage any of the hotels which are current members of the IH brand (IH hotels). <br> IH provides an online reservations facility on the IH website and a telephone facility for making reservations at IH hotels (together called the Reservations Facility) as an independent service provider and acts solely as an intermediary between you and the IH hotels. Accordingly, your reservation and the accommodation agreement is made directly with the IH hotel of your choice and your use of the Reservations Facility will not result in any contractual relationship between you and IH. </p>
+<p>Anatolia Hotel of the World Limited (IH TM) does not own or manage any of the hotels which are current members of the IH brand (IH hotels). <br> IH provides an online reservations facility on the IH website and a telephone facility for making reservations at IH hotels (together called the Reservations Facility) as an independent service provider and acts solely as an intermediary between you and the IH hotels. Accordingly, your reservation and the accommodation agreement is made directly with the IH hotel of your choice and your use of the Reservations Facility will not result in any contractual relationship between you and IH. </p>
 <p>All information regarding rooms, facilities, products and services offered at the IH hotels contained on the IH website or otherwise available through the Reservations Facility has been provided to IH by an IH hotel. IH does not make any representation or warranty, express or implied, of any kind with respect thereto. Such information may be inaccurate as a result of renovation or repair at the IH hotel. The IH website may also contain typographical errors or omissions.</p>
  <p>As there will be no contractual agreement between you and IH, and as IH does not control or verify the information that IH hotels submit to or through the Reservations Facility, IH shall not be liable to you for:</p>
   <p>(i) the accuracy or completeness of any IH hotel information provided to or through the Reservations Facility including, without limitation, the availability or price of rooms, facilities, products or services, or for any other errors or omissions of IH hotels; or</p>
@@ -187,7 +187,7 @@
   <p>
     <b>17. Intellectual Property Rights</b>
   </p>
-  <p>Imperial Hotel of the World and IH have trademark protection. Any copyright and other intellectual property in the content and materials on the IH website remains with IH or the relevant IH hotel. Downloading, copying or otherwise using any material on the IH website is permitted only for private use and limited to the sole purpose of making an IH hotel reservation.</p>
+  <p>Anatolia Hotel of the World and IH have trademark protection. Any copyright and other intellectual property in the content and materials on the IH website remains with IH or the relevant IH hotel. Downloading, copying or otherwise using any material on the IH website is permitted only for private use and limited to the sole purpose of making an IH hotel reservation.</p>
 
   <p>
     <b>18. Force Majeure</b>
