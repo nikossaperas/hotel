@@ -293,7 +293,7 @@ namespace Hotel.Droid.Fragments
 						this.moreTextViewOne.TextFormatted = spannableText;
 						this.moreTextViewOne.MovementMethod = LinkMovementMethod.Instance;
 						this.moreTextViewOne.SetLinkTextColor(Android.Graphics.Color.Black);
-						this.moreTextViewOne.Visibility = ViewStates.Visible;
+						this.moreTextViewOne.Visibility = ViewStates.Gone;
 
 						this.titleTextViewTwo.Text = this.GetString(Resource.String.AroundMykonos_Title_Four);
 						this.descriptionTextViewTwo.Text = this.GetString(Resource.String.AroundMykonos_Description_Four);
@@ -301,7 +301,7 @@ namespace Hotel.Droid.Fragments
 						this.moreTextViewTwo.TextFormatted = spannableText4;
 						this.moreTextViewTwo.MovementMethod = LinkMovementMethod.Instance;
 						this.moreTextViewTwo.SetLinkTextColor(Android.Graphics.Color.Black);
-						this.moreTextViewTwo.Visibility = ViewStates.Visible;
+						this.moreTextViewTwo.Visibility = ViewStates.Gone;
 
 						this.titleTextViewThree.Text = this.GetString(Resource.String.AroundMykonos_Title_Five);
 						this.descriptionTextViewThree.Text = this.GetString(Resource.String.AroundMykonos_Description_Five);
@@ -309,7 +309,7 @@ namespace Hotel.Droid.Fragments
 						this.moreTextViewThree.TextFormatted = spannableText5;
 						this.moreTextViewThree.MovementMethod = LinkMovementMethod.Instance;
 						this.moreTextViewThree.SetLinkTextColor(Android.Graphics.Color.Black);
-						this.moreTextViewThree.Visibility = ViewStates.Visible;
+						this.moreTextViewThree.Visibility = ViewStates.Gone;
 
 						this.titleTextViewFour.Text = this.GetString(Resource.String.AroundMykonos_Title_Six);
 						this.descriptionTextViewFour.Text = this.GetString(Resource.String.AroundMykonos_Description_Six);
@@ -317,7 +317,7 @@ namespace Hotel.Droid.Fragments
 						this.moreTextViewFour.TextFormatted = spannableText6;
 						this.moreTextViewFour.MovementMethod = LinkMovementMethod.Instance;
 						this.moreTextViewFour.SetLinkTextColor(Android.Graphics.Color.Black);
-						this.moreTextViewFour.Visibility = ViewStates.Visible;
+						this.moreTextViewFour.Visibility = ViewStates.Gone;
 
 						this.titleTextViewFive.Text = this.GetString(Resource.String.AroundMykonos_Title_Seven);
 						this.descriptionTextViewFive.Text = this.GetString(Resource.String.AroundMykonos_Description_Seven);
@@ -344,7 +344,7 @@ namespace Hotel.Droid.Fragments
                         this.moreTextViewOne.TextFormatted = spannableText;
                         this.moreTextViewOne.MovementMethod = LinkMovementMethod.Instance;
                         this.moreTextViewOne.SetLinkTextColor(Android.Graphics.Color.Black);
-                        this.moreTextViewOne.Visibility = ViewStates.Visible;
+                        this.moreTextViewOne.Visibility = ViewStates.Gone;
 
                         this.titleTextViewTwo.Text = this.GetString(Resource.String.CruisesMykonos_Title_Two);
                         this.descriptionTextViewTwo.Text = this.GetString(Resource.String.CruisesMykonos_Description_Two);
