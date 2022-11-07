@@ -57,7 +57,7 @@
         public static string HorseLand3TitleHtml = "About the owner";
         public static string HorseLand3Html = @"Horseland proprietor Fanis Rouvas is a professional-riding instructor, horse-trainer and breeder. He has worked with and cared for rescue horses and bred from these horses for over 24 years.";
         
-        public static string AroundMykonos1TitleHtml = "Have a tour in Mykonos land";
+        public static string AroundMykonos1TitleHtml = "Tour in Mykonos land";
         public static string AroundMykonos1Html = @"Guided tours to traditional vineyard, olive grove and wine press. Getting to know local music and savouring local treats. Marathi, Mykonos.";
 
         public static string AroundMykonos2TitleHtml = "Delos island archaiological site";
@@ -77,6 +77,12 @@
 
         public static string AroundMykonos7TitleHtml = "Tickets";
         public static string AroundMykonos7Html = @"There are many travel agencies you can choose from. Imperial Hotel proposes:";
+
+        public static string CruisesMykonos1TitleHtml = "Cruises in Rinia";
+        public static string CruisesMykonos1Html = @"Daily cruises in Rinia,an island only accessible by small boat.This private excursion take you and your private party to the area for a fun-filled day of swimming, eating, drinking and sunbathing.";
+
+        public static string CruisesMykonos2TitleHtml = "Cruises in Delos";
+        public static string CruisesMykonos2Html = @"Daily cruises in Delos, an 'UNESCO' world heritage landmark.One of the most important mythological,hystorical and archaeological sites of the Mediterranean.";
 
         public static string BreakfastRequestGettingMenu = "Getting today's breakfast menu";
         public static string BreakfastRequestMenuUpdated = "Breakfast menu has just been updated!";

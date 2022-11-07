@@ -99,7 +99,11 @@ namespace Hotel.iOS
                         }
                     case Enums.ThingsToDo.AroundMykonos:
                         {
-                            return 7;
+                            return 5;
+                        }
+                    case Enums.ThingsToDo.Cruises:
+                        {
+                            return 2;
                         }
                     default:
                         return 0;

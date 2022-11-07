@@ -84,29 +84,17 @@ namespace Hotel.iOS
 								}
 							case 1:
 								{
-									this.ThingsToDoItemSimpleTitleUILabel.Text = iOSConstants.AroundMykonos2TitleHtml;
-									this.ThingsToDoItemSimpleUILabel.Text = iOSConstants.AroundMykonos2Html;
-									break;
-								}
-							case 2:
-								{
-									this.ThingsToDoItemSimpleTitleUILabel.Text = iOSConstants.AroundMykonos3TitleHtml;
-									this.ThingsToDoItemSimpleUILabel.Text = iOSConstants.AroundMykonos3Html;
-									break;
-								}
-							case 3:
-								{
 									this.ThingsToDoItemSimpleTitleUILabel.Text = iOSConstants.AroundMykonos4TitleHtml;
 									this.ThingsToDoItemSimpleUILabel.Text = iOSConstants.AroundMykonos4Html;
 									break;
 								}
-							case 4:
+							case 2:
 								{
 									this.ThingsToDoItemSimpleTitleUILabel.Text = iOSConstants.AroundMykonos5TitleHtml;
 									this.ThingsToDoItemSimpleUILabel.Text = iOSConstants.AroundMykonos5Html;
 									break;
 								}
-							case 5:
+							case 3:
 								{
 									this.ThingsToDoItemSimpleTitleUILabel.Text = iOSConstants.AroundMykonos6TitleHtml;
 									this.ThingsToDoItemSimpleUILabel.Text = iOSConstants.AroundMykonos6Html;
@@ -115,7 +103,20 @@ namespace Hotel.iOS
 						}
 						break;
 					}
-			}
+                case Enums.ThingsToDo.Cruises:
+                    {
+                        switch (row)
+                        {
+                            case 0:
+                                {
+                                    this.ThingsToDoItemSimpleTitleUILabel.Text = iOSConstants.CruisesMykonos1TitleHtml;
+                                    this.ThingsToDoItemSimpleUILabel.Text = iOSConstants.CruisesMykonos1Html;
+                                    break;
+                                }                         
+                        }
+                        break;
+                    }
+            }
 		}
 	}
 }

@@ -151,7 +151,7 @@ namespace Hotel.iOS
                 var next = this.PageViewController.DataSource.GetNextViewController(this.PageViewController, currentViewController);
                 this.PageViewController.SetViewControllers(new UIViewController[] { next }, UIPageViewControllerNavigationDirection.Forward, true, null);
 
-                if((next as ThingsToDoItemViewController)?.ThingsToDoItem == Enums.ThingsToDo.AroundMykonos)
+                if((next as ThingsToDoItemViewController)?.ThingsToDoItem == Enums.ThingsToDo.Cruises)
                 {
                     this.MoveNextUIButton.SetImage(UIImage.FromBundle("LeftArrow"), UIControlState.Normal);                   
                 }

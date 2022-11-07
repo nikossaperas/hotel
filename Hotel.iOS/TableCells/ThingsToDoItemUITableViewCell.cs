@@ -61,7 +61,7 @@ namespace Hotel.iOS
 					{
 						switch (row)
 						{
-							case 6:
+							case 4:
 								{
 									this.ThingsToDoItemTitleUILabel.Text = iOSConstants.AroundMykonos7TitleHtml;
 									this.ThingsToDoItemUILabel.Text = iOSConstants.AroundMykonos7Html;
@@ -71,7 +71,21 @@ namespace Hotel.iOS
 						}
 						break;
 					}
-			}
+                case Enums.ThingsToDo.Cruises:
+                    {
+                        switch (row)
+                        {
+                            case 1:
+                                {
+                                    this.ThingsToDoItemTitleUILabel.Text = iOSConstants.CruisesMykonos2TitleHtml;
+                                    this.ThingsToDoItemUILabel.Text = iOSConstants.CruisesMykonos2Html;
+                                    this.MoreLinkUITextView.AttributedText = UIHelpers.GetHTMLHyperLinkDarkAttributedText("More", "https://www.mykonoscruise.eu");
+                                    break;
+                                }
+                        }
+                        break;
+                    }
+            }
 		}
 	}
 }
