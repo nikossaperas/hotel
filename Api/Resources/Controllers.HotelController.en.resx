@@ -124,218 +124,115 @@
       "Title": "Basic",
       "Sections": [
         {
-          "Title": "Wifi",
-          "Text": "Continuous access in the listing",
+          "Title": "",
+          "Text": "Cable TV",
           "OnDisplay": true
         },
         {
           "Title": "",
-          "Text": "Air conditioning",
+          "Text": "Mini Bar",
+          "OnDisplay": true
+        },        
+        {
+          "Title": "",
+          "Text": "Air Conditioning",
           "OnDisplay": true
         },
         {
           "Title": "",
-          "Text": "Iron",
-          "OnDisplay": false
-        },
-        {
-          "Title": "Laptop friendly workspace",
-          "Text": "A table or desk with space for a laptop and a chair that’s comfortable to work in",
-          "OnDisplay": false
-        },
-        {
-          "Title": "",
-          "Text": "TV",
+          "Text": "Phone",
           "OnDisplay": true
         },
         {
-          "Title": "Essentials",
-          "Text": "Towels, bed sheets, soap, and toilet paper",
-          "OnDisplay": false
-        },
-        {
-          "Title": "Heating",
-          "Text": "Central heating or a heater in the listing",
-          "OnDisplay": false
+          "Title": "",
+          "Text": "Internet access",
+          "OnDisplay": true
         },
         {
           "Title": "",
-          "Text": "Ethernet connection",
-          "OnDisplay": false
+          "Text": "Wake up Call",
+          "OnDisplay": true
         },
         {
           "Title": "",
-          "Text": "Hot water",
+          "Text": "Hair Dryer",
+          "OnDisplay": true
+        },
+        {
+          "Title": "",
+          "Text": "Safe",
           "OnDisplay": true
         }
       ]
     },
     {
       "Title": "Family features",
-      "Sections": [
-        {
-          "Title": "",
-          "Text": "Free parking on premises",
-          "OnDisplay": true
-        },
-        {
-          "Title": "Single level home",
-          "Text": "No stairs in home",
-          "OnDisplay": false
-        },
-        {
-          "Title": "",
-          "Text": "Free street parking",
-          "OnDisplay": false
-        }
-      ]
+      "Sections": []
     },
     {
       "Title": "Dining",
-      "Sections": [
-        {
-          "Title": "Kitchen",
-          "Text": "Space where guests can cook their own meals",
-          "OnDisplay": false
-        },
-        {
-          "Title": "",
-          "Text": "Coffee maker",
-          "OnDisplay": false
-        },
-        {
-          "Title": "Cooking basics",
-          "Text": "Pots and pans, oil, salt and pepper",
-          "OnDisplay": false
-        },
-        {
-          "Title": "",
-          "Text": "Dishes and silverware",
-          "OnDisplay": false
-        },
-        {
-          "Title": "",
-          "Text": "Refrigerator",
-          "OnDisplay": false
-        },
-        {
-          "Title": "",
-          "Text": "Oven",
-          "OnDisplay": false
-        },
-        {
-          "Title": "",
-          "Text": "Stove",
-          "OnDisplay": false
-        }
-      ]
+      "Sections": []
     },
     {
       "Title": "Guest access",
-      "Sections": [
-        {
-          "Title": "",
-          "Text": "Host greets you",
-          "OnDisplay": false
-        }
-      ]
+      "Sections": []
     },
     {
       "Title": "Logistics",
-      "Sections": [
-        {
-          "Title": "Luggage dropoff allowed",
-          "Text": "For guests' convenience when they have early arrival or late departure",
-          "OnDisplay": true
-        }
-      ]
+      "Sections": []
     },
     {
       "Title": "Bed and bath",
-      "Sections": [
-        {
-          "Title": "",
-          "Text": "Hair dryer",
-          "OnDisplay": false
-        },
-        {
-          "Title": "",
-          "Text": "Hangers",
-          "OnDisplay": false
-        },
-        {
-          "Title": "",
-          "Text": "Shampoo",
-          "OnDisplay": false
-        },
-        {
-          "Title": "",
-          "Text": "Bed linens",
-          "OnDisplay": false
-        },
-        {
-          "Title": "",
-          "Text": "Extra pillows and blankets",
-          "OnDisplay": false
-        }
-      ]
+      "Sections": []
     },
     {
       "Title": "Outdoor",
-      "Sections": [
-        {
-          "Title": "",
-          "Text": "Patio or balcony",
-          "OnDisplay": false
-        },
-        {
-          "Title": "",
-          "Text": "Garden or backyard",
-          "OnDisplay": false
-        }
-      ]
+      "Sections": []
     },
     {
       "Title": "Safety features",
-      "Sections": [
-        {
-          "Title": "",
-          "Text": "First aid kit",
-          "OnDisplay": false
-        }
-      ]
+      "Sections": []
     }
   ]
 }</value>
   </data>
   <data name="Anthos_House_General_Description" xml:space="preserve">
-    <value>&lt;p&gt;Beautiful house in a quiet area at Ano Mera. Just 9,6 km from town and few minutes drive from the island's most beautiful beaches.
-The house has a living room with a single bed and a sofa bed, 1 separate bedroom with one double bed, 1 bathroom and a fully equipped kitchen. It's part of a modern - cycladic compound inside a farmyard.&lt;/p&gt;</value>
+    <value>&lt;p&gt;Standrad rooms can host two or tree guests. One double bed or two single beds are available along with a bathroom and a private balcony.&lt;/p&gt;</value>
   </data>
   <data name="Anthos_House_Getting_Around" xml:space="preserve">
-    <value>&lt;p&gt;The house is 25 min. walk away from the bus stop in Ano Mera. The bus can take you to Mykonos town, Elia beach and Kalafatis beach.
-Inside the property, there is free parking.
-It is strongly recommended to rent a car/scooter/atv to travel around the island.&lt;/p&gt;</value>
+    <value></value>
   </data>
   <data name="Anthos_House_Guest_Access" xml:space="preserve">
-    <value>&lt;p&gt;There is free parking area inside the premises.
-The farmyard includes the familly's orchard and olive trees.&lt;/p&gt;</value>
+    <value></value>
   </data>
   <data name="Anthos_House_House_Accessibility_Json" xml:space="preserve">
-    <value>{"Groups":[{"Title":"Entering the home","Sections":[{"Title":"","Text":"Wide doorway"},{"Title":"","Text":"Well-lit path to entrance"}]},{"Title":"Getting around","Sections":[{"Title":"Wide hallway clearance","Text":"The hallways on the ground floor are at least 36 inches wide."}]}]}</value>
+    <value>{"Groups":[]}</value>
   </data>
   <data name="Anthos_House_Neighborhood" xml:space="preserve">
-    <value>&lt;p&gt;Asimina’s home is located in Mikonos, Egeo, Greece.&lt;p&gt; &lt;p&gt;The house is located in a quiet neighbourhood. In 1,9 km there is the center of Ano Mera village, where you can find restaurants, super markets, butcher shop, bakeries, grocery store, tobacco shop, pharmacy, souvenir shops. There is also the 17th century monastery of Panagia Tourliani, which you should visit!
-The nearest beaches are: Fokos beach (3 km - 9 min.), Lia beach (5,5 km - 12 min.), Ftelia (4 km - 9 min.), Kalo Livadi and Kalafatis beach (4,4 km - 10 min.) and much more. &lt;/p&gt; &lt;p&gt; In a walking distance, there is 'Mykonos Vioma - Organic Vineyard' and 'Mykonos Horseland'. Also, you will find 'Mykonos Brewing Company' and the traditional cheese makers 'Mykonos Farmers', which you can visit upon request. They all worth visiting!&lt;/p&gt;</value>
+    <value></value>
   </data>
   <data name="Anthos_House_Sleeping_Arrangements_Json" xml:space="preserve">
-    <value>{"Groups":[{"Title":"Berdrooms","Sections":[{"Title":"Berdroom1","Text":"1 double bed"}]},{"Title":"Common spaces","Sections":[{"Title":"","Text":"1 single bed, 1 sofa bed"}]}]}</value>
+    <value>{
+         "Groups":[  
+      {  
+         "Title":"Berdrooms",
+         "Sections":[  
+            {  
+               "Title":"Option 1",
+               "Text":"1 double bed"
+            },
+			 {  
+               "Title":"Option 2",
+               "Text":"2 single beds"
+            }
+         ]
+      }
+      
+   ]
+        }</value>
   </data>
   <data name="Anthos_House_The_Space" xml:space="preserve">
-    <value>&lt;p&gt;Welcome to Ilianthos houses!
-The house was build in 2016 and can host 2-4 persons. There is a living room with a fully equipped kitchen and enough space to relax. There is one bedroom with a double bed 1,50 m. x 2,00 m. and one bathroom. The visitors can use the smart TV (with Netflix).
-The house has a beautiful yard with a pergola where you can take your afternoon coffee.
-The house is part of a three houses compound which you can find in the platform too.&lt;/p&gt;</value>
+    <value></value>
   </data>
   <data name="Faethon_House_Amentities_Json" xml:space="preserve">
     <value>{
