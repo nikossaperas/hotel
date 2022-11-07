@@ -35,7 +35,8 @@ namespace Hotel.Droid.Fragments
 				ThingsToDoItemFragment.GetNewInstance(Enums.ThingsToDo.Rizes.ToString()),
 				ThingsToDoItemFragment.GetNewInstance(Enums.ThingsToDo.Vioma.ToString()),
 				ThingsToDoItemFragment.GetNewInstance(Enums.ThingsToDo.HorseLand.ToString()),
-				ThingsToDoItemFragment.GetNewInstance(Enums.ThingsToDo.AroundMykonos.ToString())
+				ThingsToDoItemFragment.GetNewInstance(Enums.ThingsToDo.AroundMykonos.ToString()),
+                ThingsToDoItemFragment.GetNewInstance(Enums.ThingsToDo.Cruises.ToString())
 			};
 
 			this.fab.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(), new int[] { UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor(), UIHelper.GetTransparentColor() });

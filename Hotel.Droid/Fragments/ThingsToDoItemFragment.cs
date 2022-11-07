@@ -92,7 +92,11 @@ namespace Hotel.Droid.Fragments
 					{
 						this.thingToDoItem = new ThingsToDoSingleItem("Vioma", Enums.ThingsToDo.Vioma, "Vioma");
 					}
-				}
+                    else if (type == Enums.ThingsToDo.Cruises.ToString())
+                    {
+                        this.thingToDoItem = new ThingsToDoSingleItem("Cruises", Enums.ThingsToDo.Cruises, "Cruises");
+                    }
+                }
 			}
 		}
 
@@ -189,7 +193,7 @@ namespace Hotel.Droid.Fragments
 						SpannableString spannableText = DroidUtils.GetNoUnderlinedLinkFromString(this.GetString(Resource.String.Rizes_More_Four));
 						this.moreTextViewFour.TextFormatted = spannableText;
 						this.moreTextViewFour.MovementMethod = LinkMovementMethod.Instance;
-						this.moreTextViewFour.SetLinkTextColor(Android.Graphics.Color.White);
+						this.moreTextViewFour.SetLinkTextColor(Android.Graphics.Color.Black);
 
 						this.moreTextViewFour.MovementMethod = LinkMovementMethod.Instance;
 						this.moreTextViewFour.Visibility = ViewStates.Visible;
@@ -220,7 +224,7 @@ namespace Hotel.Droid.Fragments
 						SpannableString spannableText = DroidUtils.GetNoUnderlinedLinkFromString(this.GetString(Resource.String.Vioma_More_Two));
 						this.moreTextViewTwo.TextFormatted = spannableText;
 						this.moreTextViewTwo.MovementMethod = LinkMovementMethod.Instance;
-						this.moreTextViewTwo.SetLinkTextColor(Android.Graphics.Color.White);
+						this.moreTextViewTwo.SetLinkTextColor(Android.Graphics.Color.Black);
 						this.moreTextViewTwo.Visibility = ViewStates.Visible;
 
 						this.titleTextViewThree.Visibility = ViewStates.Gone;
@@ -260,7 +264,7 @@ namespace Hotel.Droid.Fragments
 						SpannableString spannableText = DroidUtils.GetNoUnderlinedLinkFromString(this.GetString(Resource.String.HorseLand_More_Three));
 						this.moreTextViewThree.TextFormatted = spannableText;
 						this.moreTextViewThree.MovementMethod = LinkMovementMethod.Instance;
-						this.moreTextViewThree.SetLinkTextColor(Android.Graphics.Color.White);
+						this.moreTextViewThree.SetLinkTextColor(Android.Graphics.Color.Black);
 						this.moreTextViewThree.Visibility = ViewStates.Visible;
 
 						this.titleTextViewFour.Visibility = ViewStates.Gone;
@@ -288,61 +292,91 @@ namespace Hotel.Droid.Fragments
 						SpannableString spannableText = DroidUtils.GetNoUnderlinedLinkFromString(this.GetString(Resource.String.AroundMykonos_More_One));
 						this.moreTextViewOne.TextFormatted = spannableText;
 						this.moreTextViewOne.MovementMethod = LinkMovementMethod.Instance;
-						this.moreTextViewOne.SetLinkTextColor(Android.Graphics.Color.White);
+						this.moreTextViewOne.SetLinkTextColor(Android.Graphics.Color.Black);
 						this.moreTextViewOne.Visibility = ViewStates.Visible;
 
-						this.titleTextViewTwo.Text = this.GetString(Resource.String.AroundMykonos_Title_Two);
-						this.descriptionTextViewTwo.Text = this.GetString(Resource.String.AroundMykonos_Description_Two);
-						SpannableString spannableText2 = DroidUtils.GetNoUnderlinedLinkFromString(this.GetString(Resource.String.AroundMykonos_More_Two));
-						this.moreTextViewTwo.TextFormatted = spannableText2;
+						this.titleTextViewTwo.Text = this.GetString(Resource.String.AroundMykonos_Title_Four);
+						this.descriptionTextViewTwo.Text = this.GetString(Resource.String.AroundMykonos_Description_Four);
+						SpannableString spannableText4 = DroidUtils.GetNoUnderlinedLinkFromString(this.GetString(Resource.String.AroundMykonos_More_Four));
+						this.moreTextViewTwo.TextFormatted = spannableText4;
 						this.moreTextViewTwo.MovementMethod = LinkMovementMethod.Instance;
-						this.moreTextViewTwo.SetLinkTextColor(Android.Graphics.Color.White);
+						this.moreTextViewTwo.SetLinkTextColor(Android.Graphics.Color.Black);
 						this.moreTextViewTwo.Visibility = ViewStates.Visible;
 
-						this.titleTextViewThree.Text = this.GetString(Resource.String.AroundMykonos_Title_Three);
-						this.descriptionTextViewThree.Text = this.GetString(Resource.String.AroundMykonos_Description_Three);
-						SpannableString spannableText3 = DroidUtils.GetNoUnderlinedLinkFromString(this.GetString(Resource.String.AroundMykonos_More_Three));
-						this.moreTextViewThree.TextFormatted = spannableText3;
+						this.titleTextViewThree.Text = this.GetString(Resource.String.AroundMykonos_Title_Five);
+						this.descriptionTextViewThree.Text = this.GetString(Resource.String.AroundMykonos_Description_Five);
+						SpannableString spannableText5 = DroidUtils.GetNoUnderlinedLinkFromString(this.GetString(Resource.String.AroundMykonos_More_Five));
+						this.moreTextViewThree.TextFormatted = spannableText5;
 						this.moreTextViewThree.MovementMethod = LinkMovementMethod.Instance;
-						this.moreTextViewThree.SetLinkTextColor(Android.Graphics.Color.White);
+						this.moreTextViewThree.SetLinkTextColor(Android.Graphics.Color.Black);
 						this.moreTextViewThree.Visibility = ViewStates.Visible;
 
-
-						this.titleTextViewFour.Text = this.GetString(Resource.String.AroundMykonos_Title_Four);
-						this.descriptionTextViewFour.Text = this.GetString(Resource.String.AroundMykonos_Description_Four);
-						SpannableString spannableText4 = DroidUtils.GetNoUnderlinedLinkFromString(this.GetString(Resource.String.AroundMykonos_More_Four));
-						this.moreTextViewFour.TextFormatted = spannableText4;
+						this.titleTextViewFour.Text = this.GetString(Resource.String.AroundMykonos_Title_Six);
+						this.descriptionTextViewFour.Text = this.GetString(Resource.String.AroundMykonos_Description_Six);
+						SpannableString spannableText6 = DroidUtils.GetNoUnderlinedLinkFromString(this.GetString(Resource.String.AroundMykonos_More_Six));
+						this.moreTextViewFour.TextFormatted = spannableText6;
 						this.moreTextViewFour.MovementMethod = LinkMovementMethod.Instance;
-						this.moreTextViewFour.SetLinkTextColor(Android.Graphics.Color.White);
+						this.moreTextViewFour.SetLinkTextColor(Android.Graphics.Color.Black);
 						this.moreTextViewFour.Visibility = ViewStates.Visible;
 
-						this.titleTextViewFive.Text = this.GetString(Resource.String.AroundMykonos_Title_Five);
-						this.descriptionTextViewFive.Text = this.GetString(Resource.String.AroundMykonos_Description_Five);
-						SpannableString spannableText5 = DroidUtils.GetNoUnderlinedLinkFromString(this.GetString(Resource.String.AroundMykonos_More_Five));
-						this.moreTextViewFive.TextFormatted = spannableText5;
+						this.titleTextViewFive.Text = this.GetString(Resource.String.AroundMykonos_Title_Seven);
+						this.descriptionTextViewFive.Text = this.GetString(Resource.String.AroundMykonos_Description_Seven);
+						SpannableString spannableText7 = DroidUtils.GetNoUnderlinedLinkFromString(this.GetString(Resource.String.AroundMykonos_More_Seven));
+						this.moreTextViewFive.TextFormatted = spannableText7;
 						this.moreTextViewFive.MovementMethod = LinkMovementMethod.Instance;
-						this.moreTextViewFive.SetLinkTextColor(Android.Graphics.Color.White);
+						this.moreTextViewFive.SetLinkTextColor(Android.Graphics.Color.Black);
 						this.moreTextViewFive.Visibility = ViewStates.Visible;
 
+                        this.titleTextViewSix.Visibility = ViewStates.Gone;
+                        this.descriptionTextViewSix.Visibility = ViewStates.Gone;
+                        this.moreTextViewSix.Visibility = ViewStates.Gone;
 
-						this.titleTextViewSix.Text = this.GetString(Resource.String.AroundMykonos_Title_Six);
-						this.descriptionTextViewSix.Text = this.GetString(Resource.String.AroundMykonos_Description_Six);
-						SpannableString spannableText6 = DroidUtils.GetNoUnderlinedLinkFromString(this.GetString(Resource.String.AroundMykonos_More_Six));
-						this.moreTextViewSix.TextFormatted = spannableText6;
-						this.moreTextViewSix.MovementMethod = LinkMovementMethod.Instance;
-						this.moreTextViewSix.SetLinkTextColor(Android.Graphics.Color.White);
-						this.moreTextViewSix.Visibility = ViewStates.Visible;
-
-						this.titleTextViewSeven.Text = this.GetString(Resource.String.AroundMykonos_Title_Seven);
-						this.descriptionTextViewSeven.Text = this.GetString(Resource.String.AroundMykonos_Description_Seven);
-						SpannableString spannableText7 = DroidUtils.GetNoUnderlinedLinkFromString(this.GetString(Resource.String.AroundMykonos_More_Seven));
-						this.moreTextViewSeven.TextFormatted = spannableText7;
-						this.moreTextViewSeven.MovementMethod = LinkMovementMethod.Instance;
-						this.moreTextViewSeven.SetLinkTextColor(Android.Graphics.Color.White);
-						this.moreTextViewSeven.Visibility = ViewStates.Visible;
-						break;
+                        this.titleTextViewSeven.Visibility = ViewStates.Gone;
+                        this.descriptionTextViewSeven.Visibility = ViewStates.Gone;
+                        this.moreTextViewSeven.Visibility = ViewStates.Gone;
+                        break;
 					}
-				default:
+                case Enums.ThingsToDo.Cruises:
+                    {
+                        this.titleTextViewOne.Text = this.GetString(Resource.String.CruisesMykonos_Title_One);
+                        this.descriptionTextViewOne.Text = this.GetString(Resource.String.CruisesMykonos_Description_One);
+                        SpannableString spannableText = DroidUtils.GetNoUnderlinedLinkFromString(this.GetString(Resource.String.CruisesMykonos_More_One));
+                        this.moreTextViewOne.TextFormatted = spannableText;
+                        this.moreTextViewOne.MovementMethod = LinkMovementMethod.Instance;
+                        this.moreTextViewOne.SetLinkTextColor(Android.Graphics.Color.Black);
+                        this.moreTextViewOne.Visibility = ViewStates.Visible;
+
+                        this.titleTextViewTwo.Text = this.GetString(Resource.String.CruisesMykonos_Title_Two);
+                        this.descriptionTextViewTwo.Text = this.GetString(Resource.String.CruisesMykonos_Description_Two);
+                        SpannableString spannableText2 = DroidUtils.GetNoUnderlinedLinkFromString(this.GetString(Resource.String.CruisesMykonos_More_Two));
+                        this.moreTextViewTwo.TextFormatted = spannableText2;
+                        this.moreTextViewTwo.MovementMethod = LinkMovementMethod.Instance;
+                        this.moreTextViewTwo.SetLinkTextColor(Android.Graphics.Color.Black);
+                        this.moreTextViewTwo.Visibility = ViewStates.Visible;
+
+                        this.titleTextViewThree.Visibility = ViewStates.Gone;
+                        this.descriptionTextViewThree.Visibility = ViewStates.Gone;
+                        this.moreTextViewThree.Visibility = ViewStates.Gone;
+
+                        this.titleTextViewFour.Visibility = ViewStates.Gone;
+                        this.descriptionTextViewFour.Visibility = ViewStates.Gone;
+                        this.moreTextViewFour.Visibility = ViewStates.Gone;
+
+                        this.titleTextViewFive.Visibility = ViewStates.Gone;
+                        this.descriptionTextViewFive.Visibility = ViewStates.Gone;
+                        this.moreTextViewFive.Visibility = ViewStates.Gone;
+
+                        this.titleTextViewSix.Visibility = ViewStates.Gone;
+                        this.descriptionTextViewSix.Visibility = ViewStates.Gone;
+                        this.moreTextViewSix.Visibility = ViewStates.Gone;
+
+                        this.titleTextViewSeven.Visibility = ViewStates.Gone;
+                        this.descriptionTextViewSeven.Visibility = ViewStates.Gone;
+                        this.moreTextViewSeven.Visibility = ViewStates.Gone;
+
+                        break;
+                    }
+                default:
 					{
 						break;
 					}

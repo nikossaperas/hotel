@@ -181,7 +181,8 @@ namespace Framework.Common
 			Rizes,
 			Vioma,
 			HorseLand,
-			AroundMykonos
+			AroundMykonos,
+			Cruises
 		}
 
 		public enum TransferInProgressMode

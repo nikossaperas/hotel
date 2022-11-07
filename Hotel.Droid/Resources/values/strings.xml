@@ -19,6 +19,27 @@
   <string name="about">About</string>
   <string name="amentities">Amenities</string>
   <string name="sleeping_arrangements">Sleeping Arrangements</string>
+
+  <string name="CruisesMykonos_Title_One">
+    Cruises in Rinia
+  </string>
+  <string name="CruisesMykonos_Description_One">
+    Daily cruises in Rinia,an island only accessible by small boat.This private excursion take you and your private party to the area for a fun-filled day of swimming, eating, drinking, and sunbathing.
+  </string>
+  <string name="CruisesMykonos_More_One">
+    <![CDATA[<a href="https://www.mykonoscruise.eu" target="_blank">More</a>]]>
+  </string>
+    
+  <string name="CruisesMykonos_Title_Two">
+    Cruises in Delos
+  </string>
+  <string name="CruisesMykonos_Description_Two">
+    Daily cruises in Delos,an \'UNESCO world heritage\' landmark.One of the most important mythological, historical and archaeological sites of the Mediterranean.
+  </string>
+  <string name="CruisesMykonos_More_Two">
+    <![CDATA[<a href="https://www.mykonoscruise.eu" target="_blank">More</a>]]>
+  </string>
+
   <string name="AroundMykonos_Title_One">
     Tour in Mykonos land
   </string>
@@ -88,6 +109,7 @@
   <string name="AroundMykonos_More_Seven">
     <![CDATA[<a href="http://www.seasky.gr" target="_blank">Sea and Sky</a>]]>
   </string>
+
   <string name="Rizes_Title_One">
     Small folk museum with local cuisine!
   </string>
