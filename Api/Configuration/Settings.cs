@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Security.Policy;
 
 namespace Api.Configuration
 {
@@ -18,7 +19,7 @@ namespace Api.Configuration
 
 		public FirebaseSettings FirebaseSettings { get; set; }
 
-		public ProtelSettings ProtelSettings { get; set; }
+
 
 		public PMSSettings PmsSettings { get; set; }
 
@@ -32,7 +33,6 @@ namespace Api.Configuration
 			this.FirebaseSettings = new FirebaseSettings();
 			this.SendGridSettings = new SendGridSettings();
 			this.PmsSettings = new PMSSettings();
-			this.ProtelSettings = new ProtelSettings();
 		}
 	}
 
@@ -99,6 +99,7 @@ namespace Api.Configuration
 		public DidYouKnowNotificationsJobSettings DidYouKnowNotificationsJobSettings { get; set; }
 		public DailyQRCodeReservationsMailToReceptionJobSettings DailyQRCodeReservationsMailToReceptionJobSettings { get; set; }
 
+		public bool ClientMode { get; set; }
 		public string BeachBarConnectionString { get; set; }
 		public int PollyRetryCount { get; set; }
 		public string ServerApiToken { get; set; }
@@ -128,15 +129,15 @@ namespace Api.Configuration
 
 	public class CDNImageCacheJobSettings
 	{
-		public bool Enabled { get; set; }		
+		public bool Enabled { get; set; }
 		public int Minutes { get; set; }
 	}
 
 	public class AutoDeclineServiceRequestsJobSettings
-    {
+	{
 		public bool Enabled { get; set; }
 		public string Hours { get; set; }
-    }
+	}
 
 	public class PartnerNotificationsJobSettings
 	{
@@ -187,8 +188,14 @@ namespace Api.Configuration
 
 		}
 
-		public bool CreatePMSReservationsEnabled { get; set; }
-		public int CreatePMSReservationsSecondsInterval { get; set; }
+		public bool PMSReservationsEnabled { get; set; }
+		public int PMSReservationsSecondsInterval { get; set; }
+		public string PMSUserName { get; set; }
+		public string PMSPassword { get; set; }
+		public string PMSDomain { get; set; }
+		public int SendEmailBeforeCheckInDays { get;set; }
+		public bool SendEmailsEnabled { get;set;}
+		public string SendEmailMock { get;set;}
 	}
 
 	public class ProtelSettings

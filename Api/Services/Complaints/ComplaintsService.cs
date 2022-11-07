@@ -145,7 +145,7 @@ namespace Api.Services.Complaints
                             @Reply = complaintResponse.Reply,
                             @Replied = Utils.GetCurrentLocalDateTime(),
                             @Status = ComplaintStatus.Replied.ToString()
-                        }); ;
+                        });
 
                 Complaint complaint = (await connection.QueryAsync<Complaint>(@"Select * from Complaints Where Id = @Id", new { @Id = complaintResponse.ComplaintId })).FirstOrDefault();
 

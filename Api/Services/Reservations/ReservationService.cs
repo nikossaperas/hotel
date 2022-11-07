@@ -60,7 +60,7 @@ namespace Api.Services.Reservations
 
 				string reservationCode = this.KeyGenerator.GetUniqueId();
 
-				//Adding dash en every 6 chars								
+				//Adding dash en every 6 chars
 				reservationCode = Regex.Replace(reservationCode, ".{6}(?!$)", "$0-");
 
 				reservation.ReservationCode = reservationCode;
@@ -71,7 +71,7 @@ namespace Api.Services.Reservations
 
 				if (!string.IsNullOrEmpty(reservationRequest.EMail))
 				{
-					string reservationMail = await this.ViewRenderService.RenderToStringAsync("Emails/ReservationMail", new ReservationMail { ReservationCode = reservationCode });
+					string reservationMail = (await this.ViewRenderService.RenderToStringAsync("Emails/ReservationMail", new ReservationMail { ReservationCode = reservationCode })).Replace("\r\n", string.Empty);
 
 					_ = Task.Run(async () =>
 					{
@@ -88,7 +88,7 @@ namespace Api.Services.Reservations
 			}
 		}
 
-		public async Task<Dictionary<string, bool>> CreateReservations(List<Reservation> reservations)
+		public async Task<Dictionary<string, bool>> CreateReservations(List<Reservation> reservations, bool sendEmail = false)
 		{
 			Dictionary<string, bool> createReservationResults = new Dictionary<string, bool>();
 			try
@@ -97,15 +97,15 @@ namespace Api.Services.Reservations
 				{
 					try
 					{
-						Reservation existingReservation = await GetReservation(reservation.ReservationCode);
+						bool isResercationDuplicate = await IsReservationDuplicate(reservation);
 
-						if (existingReservation != null)
+						if (isResercationDuplicate)
 							continue;
 
 						GenerateQRCode(reservation.ReservationCode);
 						await AddReservation(reservation);
 
-						if (!string.IsNullOrEmpty(reservation.EMail))
+						if (!string.IsNullOrEmpty(reservation.EMail) && sendEmail)
 						{
 							string reservationMail = (await this.ViewRenderService.RenderToStringAsync("Emails/ReservationMail", new ReservationMail { ReservationCode = reservation.ReservationCode })).Replace("\r\n", string.Empty);
 
@@ -136,16 +136,132 @@ namespace Api.Services.Reservations
 		{
 			try
 			{
-				List<Reservation> pmsReservations = await this.PMSService.GetReservations(Utils.GetCurrentLocalDateTime().Date);
-				if (pmsReservations != null && pmsReservations.Any())
+				string lastProcessedPMSReservationId = await GetLastProcessedPMSReservationId();
+				List<Reservation> pmsReservations = await this.PMSService.GetLatestReservations(lastProcessedPMSReservationId);
+
+				if (pmsReservations.Any())
 				{
-					await CreateReservations(pmsReservations);
+					await CreateReservations(pmsReservations, sendEmail: false);
+					string newlastProcessedPMSReservationId = pmsReservations.Select(r => int.Parse(r.PMSReservationId)).Max().ToString();
+					await UpdateLastProcessedPMSReservationId(newlastProcessedPMSReservationId);
 				}
 			}
 			catch (Exception ex)
 			{
 				this.Logger.LogError(ex, ex.Message);
 				throw;
+			}
+		}
+
+		public async Task CompletePMSRoomNumberForCheckedInReservations()
+		{
+			IEnumerable<Reservation> uncompletedReservations = await GetUncompletedPMSReservations();
+
+			List<Reservation> checkedInReservations = await this.PMSService.GetCheckedInReservations(uncompletedReservations.Select(r => r.PMSReservationId).ToList());
+
+			foreach (Reservation checkInReservation in checkedInReservations)
+			{
+				checkInReservation.ReservationCode = uncompletedReservations.First(r => r.PMSReservationId == checkInReservation.PMSReservationId).ReservationCode;
+
+				await AssignRoomNumberToReservation(checkInReservation);
+			}
+		}
+
+		public async Task SendMailToPMSReservations()
+		{
+			IEnumerable<Reservation> comletedReservationsWithUnsentMail = await GetPMSCompletedReservationsWithUnSentMail();
+
+			int daysoffset = this.ApiConfiguration.Settings.PmsSettings.SendEmailBeforeCheckInDays;
+
+			foreach (Reservation reservation in comletedReservationsWithUnsentMail)
+			{
+				string recepientMail = reservation.EMail;
+				if (!this.ApiConfiguration.Settings.PmsSettings.SendEmailsEnabled)
+					recepientMail = this.ApiConfiguration.Settings.PmsSettings.SendEmailMock;
+
+				if ((reservation.CheckInDate.Date >= Utils.GetCurrentLocalDateTime().Date) &&
+					 ((reservation.CheckInDate.Date - Utils.GetCurrentLocalDateTime().Date).TotalDays <= daysoffset))
+				{
+					string reservationMail = (await this.ViewRenderService.RenderToStringAsync("Emails/ReservationMail", new ReservationMail { ReservationCode = reservation.ReservationCode })).Replace("\r\n", string.Empty);
+					
+					bool emailSent = await this.MailerService.Send($"{Constants.HotelName} - Services Reservation Code", reservationMail, Constants.ApplicationMailerFrom, recepientMail);
+					if (emailSent)
+					{
+						await UpdateEmailSent(reservation.ReservationCode);
+					}
+				}
+			}
+		}
+
+		private async Task<bool> IsReservationDuplicate(Reservation reservation)
+		{
+			if (string.IsNullOrEmpty(reservation.PMSReservationId))
+				return await Task.FromResult(false);
+			else
+			{
+				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				{
+					await connection.OpenAsync();
+
+					string sqlStatement = @"Select Count(*) From Reservations Where PMSReservationId = @PMSReservationId";
+
+					int foundRecords = await connection.ExecuteScalarAsync<int>(sqlStatement, new
+					{
+						@PMSReservationId = reservation.PMSReservationId
+					});
+
+					return foundRecords > 0;
+				}
+			}
+		}
+
+		private async Task UpdateLastProcessedPMSReservationId(string newlastProcessedPMSReservationId)
+		{
+			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			{
+				await connection.OpenAsync();
+
+				string sqlStatement = @"Update PMSReservationsState SET LastProcessedRecordId = @LastProcessedRecordId, UpdatedAt = @UpdatedAt";
+
+				await connection.ExecuteAsync(sqlStatement, new
+				{
+					@LastProcessedRecordId = newlastProcessedPMSReservationId,
+					@UpdatedAt = Utils.GetCurrentLocalDateTime(),
+				});
+			}
+		}
+
+		private async Task<string> GetLastProcessedPMSReservationId()
+		{
+			try
+			{
+				string lastProcessedPMSReservationId;
+
+				using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+				{
+					await connection.OpenAsync();
+					string sqlStatement = @"Select LastProcessedRecordId from PMSReservationsState";
+					lastProcessedPMSReservationId = await connection.ExecuteScalarAsync<string>(sqlStatement);
+				}
+
+				return lastProcessedPMSReservationId.ToString();
+			}
+			catch (Exception ex)
+			{
+				this.Logger.LogError(ex, ex.Message);
+				throw;
+			}
+		}
+
+		private async Task AssignRoomNumberToReservation(Reservation reservation)
+		{
+			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			{
+				await connection.OpenAsync();
+
+				string sqlStatement = @"Update Reservations SET RoomNumber = @RoomNumber Where ReservationCode = @ReservationCode";
+
+				await connection.ExecuteAsync(sqlStatement, new { @RoomNumber = reservation.RoomNumber, @ReservationCode = reservation.ReservationCode });
 			}
 		}
 
@@ -157,8 +273,8 @@ namespace Api.Services.Reservations
 
 				string sqlStatement =
 					@"INSERT INTO Reservations 
-					(ReservationCode,Email,RoomNumber,CheckInDate,CheckOutDate)
-					VALUES (@ReservationCode,@Email,@RoomNumber,@CheckInDate,@CheckOutDate);";
+					(ReservationCode,Email,RoomNumber,CheckInDate,CheckOutDate,PMSReservationId,EMailSent)
+					VALUES (@ReservationCode,@Email,@RoomNumber,@CheckInDate,@CheckOutDate,@PMSReservationId,@EMailSent);";
 
 				await connection.ExecuteAsync(sqlStatement, reservation);
 			}
@@ -309,6 +425,55 @@ namespace Api.Services.Reservations
 			}
 
 			return reservations;
+		}
+
+		public async Task<IEnumerable<Reservation>> GetUncompletedPMSReservations()
+		{
+			IEnumerable<Reservation> reservations = new List<Reservation>();
+
+			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			{
+				await connection.OpenAsync();
+
+				string sqlStatement = @"Select * from Reservations WHERE RoomNumber = 0;";
+
+				reservations = await connection.QueryAsync<Reservation>(sqlStatement);
+			}
+
+			return reservations;
+		}
+
+		public async Task<IEnumerable<Reservation>> GetPMSCompletedReservationsWithUnSentMail()
+		{
+			IEnumerable<Reservation> reservations = new List<Reservation>();
+
+			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			{
+				await connection.OpenAsync();
+
+				string sqlStatement = @"Select * from Reservations WHERE RoomNumber != 0 AND EmailSent = 0 AND PMSReservationId IS NOT NULL;";
+
+				reservations = await connection.QueryAsync<Reservation>(sqlStatement);
+			}
+
+			return reservations;
+		}
+
+		private async Task<bool> UpdateEmailSent(string reservationCode)
+		{
+			using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+			{
+				await connection.OpenAsync();
+
+				string sqlStatement = @"Update Reservations SET EmailSent = 1 Where ReservationCode = @ReservationCode";
+
+				int result = await connection.ExecuteAsync(sqlStatement, new
+				{
+					@ReservationCode = reservationCode,
+				});
+
+				return result > 0;
+			}
 		}
 
 		public async Task<IEnumerable<Reservation>> GetReservationsForCheckOutDate(DateTime checkOutDate)
@@ -557,9 +722,9 @@ namespace Api.Services.Reservations
 
 			PixelData pixelData = qr.Write(qrCodeUrlText);
 
-			#warning this does not work on Mac or Linux, it's a windows only solution - Use ImageSharp instead
-            //https://stackoverflow.com/questions/63593258/can-not-use-system-drawing-bitmap-on-mac-system-platformnotsupportedexception
-            using (Bitmap bitmap = new Bitmap(pixelData.Width, pixelData.Height, PixelFormat.Format32bppRgb))
+#warning this does not work on Mac or Linux, it's a windows only solution - Use ImageSharp instead
+			//https://stackoverflow.com/questions/63593258/can-not-use-system-drawing-bitmap-on-mac-system-platformnotsupportedexception
+			using (Bitmap bitmap = new Bitmap(pixelData.Width, pixelData.Height, PixelFormat.Format32bppRgb))
 			{
 				using (MemoryStream ms = new MemoryStream())
 				{
