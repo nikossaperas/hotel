@@ -17,6 +17,7 @@ namespace Hotel.iOS
         private bool CardViewMade { get; set; }
         private InformationItem InfoItem { get; set; }
         private string ItemId { get; set; }
+        private UITapGestureRecognizer MoreLinkGestureRecognizer;
 
         public InfoItemUITableViewCell(IntPtr handle) : base(handle)
         {
@@ -44,6 +45,17 @@ namespace Hotel.iOS
         public override void BindSubscriptions()
         {
             this.ShareUIButton.TouchUpInside += ShareUIButton_TouchUpInside;
+
+            if (this.InfoItem.MoreUrl.StartsWith("+30"))
+            {
+                this.MoreLinkGestureRecognizer = new UITapGestureRecognizer(() =>
+                {
+                    UIApplication.SharedApplication.OpenUrl(Foundation.NSUrl.FromString($"telprompt://{this.InfoItem.MoreUrl}"));
+                });
+
+                this.MoreLinkUITextView.AddGestureRecognizer(this.MoreLinkGestureRecognizer);
+            }
+
             base.BindSubscriptions();
         }
 
@@ -63,16 +75,21 @@ namespace Hotel.iOS
 
             this.InfoItemTitleUILabel.Text = this.InfoItem.Title;
             this.InfoItemContentUILabel.Text = this.InfoItem.Text;
-            this.MoreLinkUITextView.AttributedText = UIHelpers.GetHTMLHyperLinkAttributedText("More", this.InfoItem.MoreUrl);
 
-            SetImage(this.InfoItem.ImageName,this.InfoItem.Id.ToString());
+            if (this.InfoItem.MoreUrl.StartsWith("+30"))
+                this.MoreLinkUITextView.Text = "More";
+            else
+                this.MoreLinkUITextView.AttributedText = UIHelpers.GetHTMLHyperLinkAttributedText("More", this.InfoItem.MoreUrl);
+
+            SetImage(this.InfoItem.ImageName, this.InfoItem.Id.ToString());
         }
 
-        private void SetImage(string imageName,string id)
+        private void SetImage(string imageName, string id)
         {
             int heightinPixels = UIHelpers.GetPixelsFromPoints((int)this.InfoItemUIImageView.Frame.Size.Height);
 
-            Task.Run(async () => {
+            Task.Run(async () =>
+            {
 
                 try
                 {
@@ -93,7 +110,7 @@ namespace Hotel.iOS
                             return;
 
                         this.InfoItemUIImageView.Image = uiImage;
-                        
+
                     });
                 }
                 catch (Exception ex)
@@ -107,6 +124,8 @@ namespace Hotel.iOS
         {
             this.InfoItem = null;
             this.ShareUIButton.TouchUpInside -= ShareUIButton_TouchUpInside;
+            if (this.MoreLinkGestureRecognizer != null)
+                this.MoreLinkUITextView.RemoveGestureRecognizer(this.MoreLinkGestureRecognizer);
             base.DisposeSubscriptions();
         }
     }
