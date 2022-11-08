@@ -278,15 +278,15 @@ namespace Api.Services.Information
 			};
 			informationItems.Add(bus);
 
-			var iMove = new InformationItem
+			var firstvip = new InformationItem
 			{
-				Title = "Sixt",
+				Title = "Fist VIP",
 				Text = "",
-				MoreUrl = "https://www.sixt.global/",
+				MoreUrl = "+306977485013",
 				Type = "Transportation",
-				ImageName = "info_sixt"
+				ImageName = "info_firstvip"
 			};
-			informationItems.Add(iMove);
+			informationItems.Add(firstvip);
 
 			var Aegean = new InformationItem
 			{
