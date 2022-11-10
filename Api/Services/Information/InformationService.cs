@@ -280,7 +280,7 @@ namespace Api.Services.Information
 
 			var firstvip = new InformationItem
 			{
-				Title = "Fist VIP",
+				Title = "First VIP",
 				Text = "",
 				MoreUrl = "+306977485013",
 				Type = "Transportation",
