@@ -6,6 +6,7 @@ using System.Drawing;
 using UIKit;
 using Hotel.iOS.Interfaces;
 using Framework.Common;
+using Framework.Helpers;
 
 namespace Hotel.iOS
 {
@@ -29,7 +30,7 @@ namespace Hotel.iOS
             float statusBarHeight = (float)UIApplication.SharedApplication.StatusBarFrame.Height;
             StatusBarTopConstraint.Constant = -statusBarHeight;
 
-            var parallaxHeader = new ParallaxHeader(null, new RectangleF(0, 0, UIHelpers.GetStandardImageWidth(), UIHelpers.GetStandardImageHeight()));
+            var parallaxHeader = new ParallaxHeader(null, new RectangleF(0, 0, UIHelpers.GetStandardImageWidth(), UIHelpers.GetStandardImageHeight()),this.ThingsToDoItem.GetDisplayText());
             parallaxHeader.Initialize(this.ThingsToDoItem.ToString());
 
             this.ThingsToDoItemUITableView.TableHeaderView = parallaxHeader;
