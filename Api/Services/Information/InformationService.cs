@@ -66,76 +66,104 @@ namespace Api.Services.Information
 		{
 			List<InformationItem> informationItems = new List<InformationItem>();
 
-			InformationItem obati = new InformationItem
-			{
-				Title = "Obati",
-				Text = "Local and international kitchen. Interesting wine list. Glastros, Mykonos.",
-				MoreUrl = "https://obati.gr/",
-				Type = "Restaurants",
-				ImageName = "info_obati"
-			};
-			informationItems.Add(obati);
+            //1
+            InformationItem georgiasGarden = new InformationItem
+            {
+                Title = "Georgia's Garden",
+                Text = "In Mykonos' Chora. All day dar-restaurant.",
+                MoreUrl = string.Empty,
+                Type = "Restaurants",
+                ImageName = "info_georgiasgarden"
+            };
+            informationItems.Add(georgiasGarden);
 
-			InformationItem limnios = new InformationItem
-			{
-				Title = "Limnios",
-				Text = "Local kitchen. Beautiful view, especially on sundown. Agios Stefanos, up on the hill.",
-				MoreUrl = "http://limniostavern.com/en/",
-				Type = "Restaurants",
-				ImageName = "info_limnios"
-			};
-			informationItems.Add(limnios);
+            //2
+            InformationItem odosAraksame = new InformationItem
+            {
+                Title = "Odos Araksame",
+                Text = "In Ano Mera square. Local kitchen.",
+                MoreUrl = "https://www.facebook.com/people/odos-araksame/100070258205653/",
+                Type = "Restaurants",
+                ImageName = "info_odosaraksame"
+            };
+            informationItems.Add(odosAraksame);
 
-			InformationItem tsaf = new InformationItem
-			{
-				Title = "Tsaf",
-				Text = "In Ano Mera square. Fish restaurant.",
-				MoreUrl = "https://www.facebook.com/Tsaf-Mykonos-957213430988781/",
-				Type = "Restaurants",
-				ImageName = "info_tsaf"
-			};
-			informationItems.Add(tsaf);
+            //3
+            InformationItem tsaf = new InformationItem
+            {
+                Title = "Tsaf",
+                Text = "In Ano Mera square. Fish restaurant.",
+                MoreUrl = "https://www.facebook.com/Tsaf-Mykonos-957213430988781/",
+                Type = "Restaurants",
+                ImageName = "info_tsaf"
+            };
+            informationItems.Add(tsaf);
 
-			InformationItem appaloosa = new InformationItem
-			{
-				Title = "Appaloosa",
-				Text = "Multi-ethnic kitchen and cocktail bar. Mavrogeni street, Goumenio Sq.",
-				MoreUrl = "http://www.appaloosa-mykonos.com/",
-				Type = "Restaurants",
-				ImageName = "info_apallosa"
-			};
-			informationItems.Add(appaloosa);
+            //4
+            InformationItem limnios = new InformationItem
+            {
+                Title = "Limnios",
+                Text = "In Agios Stefanos. Local kitchen.",
+                MoreUrl = "http://limniostavern.com/en/",
+                Type = "Restaurants",
+                ImageName = "info_limnios"
+            };
+            informationItems.Add(limnios);
 
+			//5
+            InformationItem baboulas = new InformationItem
+            {
+                Title = "Baboulas",
+                Text = "In Mykonos' Chora. Gourmet Restaurant.",
+                MoreUrl = "https://www.baboulasmykonos.gr/",
+                Type = "Restaurants",
+                ImageName = "info_baboulas"
+            };
+            informationItems.Add(baboulas);
+
+            //6
+            InformationItem obati = new InformationItem
+            {
+                Title = "Obati",
+                Text = "Local and international kitchen. Interesting wine list. Glastros, Mykonos.",
+                MoreUrl = "https://obati.gr/",
+                Type = "Restaurants",
+                ImageName = "info_obati"
+            };
+            informationItems.Add(obati);
+
+			//7 
+			InformationItem Dangelo = new InformationItem
+			{
+				Title = "Dangelo",
+				Text = "In Windmills of Mykonos,Chora. Italian Restaurant.",
+				MoreUrl = "https://dangelo.com.gr/",
+				Type = "Restaurants",
+				ImageName = "info_dangelo"
+            };
+			informationItems.Add(Dangelo);
+
+			//8
 			InformationItem maereio = new InformationItem
 			{
-				Title = "Ma’ereio",
-				Text = "Local kitchen. N. Kalogera 16 street. ",
-				MoreUrl = "https://www.facebook.com/pages/Maereio/119902498088335",
+				Title = "Casa Di Giorgio",
+				Text = "In Mykonos' Chora. Italian Restaurant.",
+				MoreUrl = "https://casadigiorgio-mykonos.gr/",
 				Type = "Restaurants",
-				ImageName = "info_maereio"
+				ImageName = "info_casadigiorgio"
 			};
-			informationItems.Add(maereio);
+			informationItems.Add(maereio);			 
 
-
-			InformationItem sevenEpta = new InformationItem
+			//9 
+			InformationItem tokioJoe = new InformationItem
 			{
-				Title = "Seven – Epta",
-				Text = "In Ano Mera square. Greek kitchen. Low prices. Suitable for vegeterians.",
-				MoreUrl = "https://www.tripadvisor.com/Restaurant_Review-g2296448-d12691971-Reviews-Seven-Ano_Mera_Mykonos_Cyclades_South_Aegean.html",
+				Title = "Tokyo Joe",
+				Text = "In Ano Vrisi, My Mall. Sushi bar.",
+				MoreUrl = "https://tokyojoe.gr/tokyo-joe-mykonos/",
 				Type = "Restaurants",
-				ImageName = "info_seven"
+				ImageName = "info_tokyojoe"
 			};
-			informationItems.Add(sevenEpta);
-
-			InformationItem meating = new InformationItem
-			{
-				Title = "M-eating",
-				Text = "Mediterranean and local kitchen. N. Kalogera 10 street.",
-				MoreUrl = "https://www.facebook.com/pages/M-eating-RestaurantMykonos/380005862034255",
-				Type = "Restaurants",
-				ImageName = "info_meating"
-			};
-			informationItems.Add(meating);
+			informationItems.Add(tokioJoe);
 
 			return informationItems;
 		}
