@@ -12,7 +12,7 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
     <RunAOTCompilation>False</RunAOTCompilation>
-    <AndroidUseAapt2>False</AndroidUseAapt2>
+    <AndroidUseAapt2>true</AndroidUseAapt2>
     <AndroidSigningKeyAlias></AndroidSigningKeyAlias>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
@@ -881,12 +881,6 @@
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </AndroidResource>
     <AndroidResource Update="Resources\layout\transfer_request_view_pager_submit_request_item.xml">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </AndroidResource>
-    <AndroidResource Update="Resources\mipmap-anydpi-v26\ic_launcher.xml">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </AndroidResource>
-    <AndroidResource Update="Resources\mipmap-anydpi-v26\ic_launcher_round.xml">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </AndroidResource>
     <AndroidResource Update="Resources\mipmap-hdpi\ic_launcher.png">
