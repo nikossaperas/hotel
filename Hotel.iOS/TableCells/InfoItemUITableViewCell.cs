@@ -16,7 +16,6 @@ namespace Hotel.iOS
     {
         private bool CardViewMade { get; set; }
         private InformationItem InfoItem { get; set; }
-        private string ItemId { get; set; }
         private UITapGestureRecognizer MoreLinkGestureRecognizer;
 
         public InfoItemUITableViewCell(IntPtr handle) : base(handle)
@@ -71,8 +70,7 @@ namespace Hotel.iOS
         public void UpdateContent(InformationItem infoItem)
         {
             this.InfoItem = infoItem;
-            this.ItemId = infoItem.Id.ToString();
-
+           
             this.InfoItemTitleUILabel.Text = this.InfoItem.Title;
             this.InfoItemContentUILabel.Text = this.InfoItem.Text;
 
@@ -81,10 +79,10 @@ namespace Hotel.iOS
             else
                 this.MoreLinkUITextView.AttributedText = UIHelpers.GetHTMLHyperLinkAttributedText("More", this.InfoItem.MoreUrl);
 
-            SetImage(this.InfoItem.ImageName, this.InfoItem.Id.ToString());
+            SetImage(this.InfoItem.ImageName, this.InfoItem.Id);
         }
 
-        private void SetImage(string imageName, string id)
+        private void SetImage(string imageName, int id)
         {
             int heightinPixels = UIHelpers.GetPixelsFromPoints((int)this.InfoItemUIImageView.Frame.Size.Height);
 
@@ -101,7 +99,7 @@ namespace Hotel.iOS
 
                     UIImage uiImage = await getImageTask.AsUIImageAsync();
 
-                    if (this.ItemId != id)
+                    if (this.InfoItem == null || this.InfoItem.Id != id)
                         return;
 
                     MainThread.BeginInvokeOnMainThread(() =>
@@ -126,6 +124,9 @@ namespace Hotel.iOS
             this.ShareUIButton.TouchUpInside -= ShareUIButton_TouchUpInside;
             if (this.MoreLinkGestureRecognizer != null)
                 this.MoreLinkUITextView.RemoveGestureRecognizer(this.MoreLinkGestureRecognizer);
+
+            this.InfoItemUIImageView.Image = null;
+
             base.DisposeSubscriptions();
         }
     }
