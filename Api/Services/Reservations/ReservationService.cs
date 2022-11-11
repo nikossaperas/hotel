@@ -391,7 +391,21 @@ namespace Api.Services.Reservations
 			return authorizationModel;
 		}
 
-		public async Task<IEnumerable<Reservation>> GetReservationsForCheckInDate(DateTime checkInDate)
+
+		public async Task<string> GetRoomNumberForReservation(string reservationCode)
+		{
+            Reservation reservation = await GetReservation(reservationCode);
+
+			string roomNumber = reservation?.RoomNumber;
+
+			if (!string.IsNullOrEmpty(roomNumber) && roomNumber.Equals("0", StringComparison.InvariantCultureIgnoreCase))
+				return null;
+
+			return roomNumber;
+		}
+
+
+        public async Task<IEnumerable<Reservation>> GetReservationsForCheckInDate(DateTime checkInDate)
 		{
 			IEnumerable<Reservation> reservations = new List<Reservation>();
 
