@@ -150,7 +150,7 @@ namespace Hotel.iOS
 		{
 			MealRequestButtonStartLoading();
 
-			if (!await ServicesProvider.Account.ValidReservation())
+			if (!await ServicesProvider.Account.ValidCheckedInReservation())
 			{
 				MainThread.BeginInvokeOnMainThread(() =>
 				{

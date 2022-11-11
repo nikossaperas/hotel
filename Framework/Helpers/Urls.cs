@@ -193,7 +193,12 @@ namespace Framework.Helpers
 			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/Reservations/VerifyReservation/{reservationId}/{installationId}");
 		}
 
-		public static string GetEventsImageUrl(string imageName)
+        public static string GetRoomNumberForReservationUrl(string reservationCode)
+        {
+            return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/Reservations/GetRoomNumberForReservation/{reservationCode}");
+        }
+
+        public static string GetEventsImageUrl(string imageName)
 		{
 			return $"https://{Constants.ApplicationDomain}/EventsImages/{imageName}";
 		}

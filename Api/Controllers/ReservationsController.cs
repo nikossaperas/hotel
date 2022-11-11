@@ -8,6 +8,7 @@ using Framework.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Routing;
+using Microsoft.Azure.NotificationHubs;
 using Microsoft.Extensions.Options;
 
 
@@ -23,13 +24,36 @@ namespace Api.Controllers
 			this.ReservationService = reservationService;
 		}
 
-		/// <summary>
-		/// Used by all clients (mobile apps) to verify a reservation Code
-		/// </summary>
-		/// <param name="reservationCode"></param>
-		/// <param name="installationId"></param>
-		/// <returns></returns>
-		[Route("VerifyReservation/{reservationCode}/{installationId}")]
+
+		[Route("GetRoomNumberForReservation/{reservationCode}/")]
+		[HttpGet]
+        [Authorize(Enums.Role.MobileClient)]
+        //[RequireHttps]
+        public async Task<IActionResult> GetRoomNumberForReservation(string reservationCode)
+		{
+            try
+            {
+                string roomNumber = await this.ReservationService.GetRoomNumberForReservation(reservationCode);
+
+                return  Ok(roomNumber);
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return new ContentResult { Content = null, StatusCode = StatusCodes.Status401Unauthorized };
+            }
+            catch (Exception)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError);
+            }
+        }
+
+        /// <summary>
+        /// Used by all clients (mobile apps) to verify a reservation Code
+        /// </summary>
+        /// <param name="reservationCode"></param>
+        /// <param name="installationId"></param>
+        /// <returns></returns>
+        [Route("VerifyReservation/{reservationCode}/{installationId}")]
 		[HttpGet]
 		//[RequireHttps]
 		public async Task<IActionResult> VerifyReservationCode(string reservationCode, string installationId)

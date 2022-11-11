@@ -9,7 +9,8 @@ namespace Api.Interfaces
 	{
 		Task<CreateReservationResponse> GetReservationCode(CreateReservationRequest reservationRequest);
 		Task<Authorization> VerifyReservationCode(string reservationCode, string installationId);
-		Task<Reservation> GetReservation(string reservationCode);
+		Task<string> GetRoomNumberForReservation(string reservationCode);
+        Task<Reservation> GetReservation(string reservationCode);
 		Task<IEnumerable<Reservation>> GetReservationsForCheckInDate(DateTime checkInDate);
 		Task<IEnumerable<Reservation>> GetReservationsForCheckOutDate(DateTime checkOutDate);
 		Task<IEnumerable<Reservation>> GetRunningReservations();

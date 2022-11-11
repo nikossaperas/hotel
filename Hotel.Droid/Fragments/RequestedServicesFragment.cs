@@ -85,7 +85,7 @@ namespace Hotel.Droid.Fragments
 		{
 			Task.Run(async () =>
 			{
-				bool verifiedReservation = await ServicesProvider.Account.ValidReservation();
+				bool verifiedReservation = await ServicesProvider.Account.ValidCheckedInReservation();
 				MainThread.BeginInvokeOnMainThread(() =>
 				{
 					if (!this.IsAdded) return;

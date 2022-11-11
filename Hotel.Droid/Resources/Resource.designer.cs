@@ -18552,13 +18552,16 @@ namespace Hotel.Droid
 			public const int verify_reservation_already_verified = 2131820913;
 			
 			// aapt resource value: 0x7F110172
-			public const int verify_reservation_explenatorytext = 2131820914;
+			public const int verify_reservation_already_verified_with_room_number = 2131820914;
 			
 			// aapt resource value: 0x7F110173
-			public const int verify_reservation_form_error = 2131820915;
+			public const int verify_reservation_explenatorytext = 2131820915;
 			
 			// aapt resource value: 0x7F110174
-			public const int verify_reservation_form_hint = 2131820916;
+			public const int verify_reservation_form_error = 2131820916;
+			
+			// aapt resource value: 0x7F110175
+			public const int verify_reservation_form_hint = 2131820917;
 			
 			// aapt resource value: 0x7F11008B
 			public const int Vioma_Description_One = 2131820683;

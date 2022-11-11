@@ -219,7 +219,7 @@ namespace Hotel.iOS
 
 			_ = Task.Run(async () =>
 			{
-				if (!await ServicesProvider.Account.ValidReservation() || await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
+				if (!await ServicesProvider.Account.ValidCheckedInReservation() || await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
 					return;
 
 				if (ServicesProvider.FirebaseClient.User == null)
@@ -544,7 +544,7 @@ namespace Hotel.iOS
 			MainThread.BeginInvokeOnMainThread(async () =>
 			{
 
-				if (!await ServicesProvider.Account.ValidReservation())
+				if (!await ServicesProvider.Account.ValidCheckedInReservation())
 				{
 					this.SunbedRequestsMessageTextView.Text = iOSConstants.PleaseVerifyYourReservationFirst;
 					this.SunbedRequestsMessageTextView.Hidden = false;
@@ -649,7 +649,7 @@ namespace Hotel.iOS
 
 		private async Task<bool> IsVerifiedUser()
 		{
-			if (!await ServicesProvider.Account.ValidReservation())
+			if (!await ServicesProvider.Account.ValidCheckedInReservation())
 			{
 				ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseVerifyYourReservationFirst);
 				return false;

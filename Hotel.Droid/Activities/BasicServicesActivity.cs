@@ -83,7 +83,7 @@ namespace Hotel.Droid.Activities
 
 			ServiceRequestButtonStartLoading();
 
-			if (!(await ServicesProvider.Account.ValidReservation()))
+			if (!(await ServicesProvider.Account.ValidCheckedInReservation()))
 			{
 				ServiceRequestButtonStopLoading();
 				this.ServiceSubmitClickRegulator.Reset(nameof(ServiceSubmitButton_Click));
