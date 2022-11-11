@@ -15,7 +15,7 @@ namespace Hotel.Droid
 {
 	
 	
-	[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Xamarin.Android.Build.Tasks", "13.0.0.73")]
+	[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Xamarin.Android.Build.Tasks", "13.1.0.5")]
 	public partial class Resource
 	{
 		
@@ -18534,13 +18534,16 @@ namespace Hotel.Droid
 			public const int verify_reservation_already_verified = 2131820908;
 			
 			// aapt resource value: 0x7F11016D
-			public const int verify_reservation_explenatorytext = 2131820909;
+			public const int verify_reservation_already_verified_with_room_number = 2131820909;
 			
 			// aapt resource value: 0x7F11016E
-			public const int verify_reservation_form_error = 2131820910;
+			public const int verify_reservation_explenatorytext = 2131820910;
 			
 			// aapt resource value: 0x7F11016F
-			public const int verify_reservation_form_hint = 2131820911;
+			public const int verify_reservation_form_error = 2131820911;
+			
+			// aapt resource value: 0x7F110170
+			public const int verify_reservation_form_hint = 2131820912;
 			
 			// aapt resource value: 0x7F110085
 			public const int Vioma_Description_One = 2131820677;
