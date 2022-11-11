@@ -153,6 +153,7 @@ namespace Api.Services.Information
 
             InformationItem tourliani = new InformationItem
             {
+                Id=1,
                 Title = "Tourliani Monastery",
                 Text = "Historic monastery dedicated to Virgin Mary. Wonderful architecture. Ano Mera sq.",
                 MoreUrl = "https://mykonos.gr/en/ano-mera/",
@@ -163,6 +164,7 @@ namespace Api.Services.Information
 
             InformationItem municipalGallery = new InformationItem
             {
+                Id = 2,
                 Title = "Municipal Gallery",
                 Text = "Interesting exhibitions. Free of charge. Matogianni str.",
                 MoreUrl = "https://www.facebook.com/kdeppam/?ref=br_rs",
@@ -173,6 +175,7 @@ namespace Api.Services.Information
 
             InformationItem archeologicalMuseum = new InformationItem
             {
+                Id = 3,
                 Title = "Archeological Museum",
                 Text = "Exhibition of life from pre-historic to late-Hellenistic Rhenia and Mykonos. Current Exhibition: “The Palace at 4 a.m.”: Modern artists are inspired by museum exhibits. Old Port, opposite to taxi station.",
                 MoreUrl = "https://neon.org.gr/en/exhibition/the-palace-at-4-a-m-en/",
@@ -183,6 +186,7 @@ namespace Api.Services.Information
 
             InformationItem folkloreMuseum = new InformationItem
             {
+                Id = 4,
                 Title = "Folklore Museum",
                 Text = "Shows the life of Mykonos’ inhabitants during the last four centuries. Interesting collections. Kastro, near Paraportiani church. Two annexes: “Lena’s House” (Matogianni str.) and “Boni’s Windmill” (Old Road to Ano Mera).",
                 MoreUrl = "https://www.mykonosfolkloremuseum.gr",
@@ -193,6 +197,7 @@ namespace Api.Services.Information
 
             InformationItem maritimeMuseum = new InformationItem
             {
+                Id = 5,
                 Title = "Maritime Museum",
                 Text = "Greek maritime history from ancient times to our days. Matogianni str.",
                 MoreUrl = "http://aegean-maritime-museum.gr/en/aegean-maritime-museum-myconos",
@@ -203,6 +208,7 @@ namespace Api.Services.Information
 
             InformationItem lenasHouseMuseum = new InformationItem
             {
+                Id = 6,
                 Title = "'Lena’s House' Museum",
                 Text = "Locally handmade jewelry and toys inspired by museum collections. Matogianni str.",
                 MoreUrl = "https://www.facebook.com/Mykonos-Folklore-Museum-1470868149858200/?eid=ARAymQgdRtlMSi5H-OlaZ10I9rZ6KSu6mrtQOGzYPV4JA8on9JmOQGcvOAKVHGzpkbBl6Romb45ZIDVf",
@@ -220,6 +226,7 @@ namespace Api.Services.Information
 
             InformationItem mykonosFarmers = new InformationItem
             {
+                Id = 1,
                 Title = "Mykonos Farmers",
                 Text = "Local cheesemaking combining traditional knowledge with modern techniques. Cooking classes. Agios Lazaros, Mykonos.",
                 MoreUrl = "https://mykonosfarmers.com/el/",
@@ -230,6 +237,7 @@ namespace Api.Services.Information
 
             InformationItem kiposXidaki = new InformationItem
             {
+                Id = 2,
                 Title = "Kipos Xidaki",
                 Text = "Local wines and spirits handmade in a small vineyard in Koutela.You can find them in Flora Market: 1)opposite to Mykonos aeroport, 2)Ano Mera center.",
                 MoreUrl = "https://www.facebook.com/pg/gxydakis/about/?ref=page_internal",
@@ -240,6 +248,7 @@ namespace Api.Services.Information
 
             InformationItem beerMikonu = new InformationItem
             {
+                Id = 3,
                 Title = "Beer Mikonu",
                 Text = "You can find the locally made beer in several bars, beach bars, taverns, supermarkets and restaurants. They also organize private tours and tasting.",
                 MoreUrl = "http://www.mikonu.gr/",
@@ -250,6 +259,7 @@ namespace Api.Services.Information
 
             InformationItem triciclo = new InformationItem
             {
+                Id = 4,
                 Title = "Triciclo Art Shop",
                 Text = "Handmade souvenirs from Greek artists. Excellent quality. 3 Voinovits Ioanni str.",
                 MoreUrl = "https://el-gr.facebook.com/pages/category/Art-Gallery/Triciclo-art-shop-Mykonos-1422591457989438/",
@@ -260,6 +270,7 @@ namespace Api.Services.Information
 
             InformationItem delos = new InformationItem
             {
+                Id = 5,
                 Title = "Delos Market",
                 Text = "At the cheese section, don’t miss local cheese “xinotiro” and spicy spread cheese “kopanisti”. Local brands: Mykonos Farmers and Tyrokomio Mykonou. Argyrena, on the way to Ano Mera, next to Venetis bakery.",
                 MoreUrl = "https://www.facebook.com/%CE%94%CE%97%CE%9B%CE%9F%CE%A3-%CE%9C%CE%B1%CF%81%CE%BA%CE%B5%CF%84-%CE%9C%CF%8D%CE%BA%CE%BF%CE%BD%CE%BF%CF%82-1518984101656778/",
@@ -277,6 +288,7 @@ namespace Api.Services.Information
 
             var bus = new InformationItem
             {
+                Id = 1,
                 Title = "Public Bus",
                 Text = "",
                 MoreUrl = "https://mykonosbus.com/bus-timetables/#1555957001095-b4b0a91c-695a",
@@ -287,6 +299,7 @@ namespace Api.Services.Information
 
             var iMove = new InformationItem
             {
+                Id = 2,
                 Title = "Sixt",
                 Text = "",
                 MoreUrl = "https://www.sixt.global/",
@@ -297,6 +310,7 @@ namespace Api.Services.Information
 
             var Aegean = new InformationItem
             {
+                Id = 3,
                 Title = "Kayak",
                 Text = "",
                 MoreUrl = "https://www.kayak.com/cars/",
