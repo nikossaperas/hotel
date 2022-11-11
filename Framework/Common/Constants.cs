@@ -9,6 +9,9 @@ namespace Framework.Common
 		public static string HotelAdministrationMail = "nikossaperas@gmail.com";
 		public static string MailTo = "support@realtimemechanics.com";
 		public static string ContactPhone = "+306942487224";
+		public static int CheckInTime = 12;
+		public static int CheckOutTime = 12;
+		public static string NonCheckedInRoomNumber = "0";
 		public static string GoogleMapsAPIKey = "AIzaSyBjD66NJ3e4OPXj-uj007BH1PS9QYu-22A";
 		public static int HotelRoomNumbers = 99;
 		public static string ApplicationDomain = "www.realtimemechanics.com";

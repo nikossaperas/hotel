@@ -161,7 +161,7 @@ namespace Hotel.Droid.Activities
 
         private async Task<bool> IsVerifiedUser()
         {
-            if (!(await ServicesProvider.Account.ValidReservation()))
+            if (!(await ServicesProvider.Account.ValidCheckedInReservation()))
             {
                 if (this.dialog != null && this.dialog.IsShowing) { }
                 else

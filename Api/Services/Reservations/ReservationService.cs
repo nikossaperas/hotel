@@ -396,14 +396,11 @@ namespace Api.Services.Reservations
 		{
             Reservation reservation = await GetReservation(reservationCode);
 
-			string roomNumber = reservation?.RoomNumber;
+			if (reservation?.RoomNumber == null)
+				return Constants.NonCheckedInRoomNumber;
 
-			if (!string.IsNullOrEmpty(roomNumber) && roomNumber.Equals("0", StringComparison.InvariantCultureIgnoreCase))
-				return null;
-
-			return roomNumber;
+            return reservation.RoomNumber;
 		}
-
 
         public async Task<IEnumerable<Reservation>> GetReservationsForCheckInDate(DateTime checkInDate)
 		{

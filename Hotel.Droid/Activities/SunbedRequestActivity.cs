@@ -212,7 +212,7 @@ namespace Hotel.Droid.Activities
 
 			_ = Task.Run(async () =>
 			{
-				if (!await ServicesProvider.Account.ValidReservation() || await ServicesProvider.Account.IsCurrentDateOutsideReservationDates())
+				if (!await ServicesProvider.Account.ValidCheckedInReservation() || await ServicesProvider.Account.IsCurrentDateOutsideReservationDates())
 					return;
 
 				if (ServicesProvider.FirebaseClient.User == null)
@@ -369,7 +369,7 @@ namespace Hotel.Droid.Activities
 				this.TodayTimeButton.Selected = true;
 				this.TomorrowTimeButton.Selected = false;
 
-				if (!await ServicesProvider.Account.ValidReservation())
+				if (!await ServicesProvider.Account.ValidCheckedInReservation())
 				{
 					this.MessageTextView.Text = GetString(Resource.String.NotLoggedInText);
 					this.MessageTextView.Visibility = ViewStates.Visible;
@@ -724,7 +724,7 @@ namespace Hotel.Droid.Activities
 
 		private async Task<bool> IsVerifiedUser()
 		{
-			if (!(await ServicesProvider.Account.ValidReservation()))
+			if (!(await ServicesProvider.Account.ValidCheckedInReservation()))
 			{
 				if (this.dialog != null && this.dialog.IsShowing) { }
 				else

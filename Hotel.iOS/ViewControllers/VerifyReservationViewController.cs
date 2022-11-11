@@ -14,6 +14,7 @@ using Hotel.iOS.Interfaces;
 using Framework.Helpers;
 using Hotel.iOS.Services;
 using System.Collections.Generic;
+using Framework.Common;
 
 namespace Hotel.iOS
 {
@@ -102,13 +103,13 @@ namespace Hotel.iOS
                 await MainThread.InvokeOnMainThreadAsync(() =>
                 {
                     AccountUILabel.Text = validReservationWithinDates ?
-                    string.Format(iOSConstants.VerifiedReservation, roomNumber, checkOutDate)
+                    (roomNumber == Constants.NonCheckedInRoomNumber? string.Format(iOSConstants.VerifiedReservation,checkOutDate): string.Format(iOSConstants.VerifiedReservationWithRoomNumber, roomNumber, checkOutDate))
                     : iOSConstants.VerifiedReservationRequired;
 
                     AccountUILabel.Hidden = false;
                     AccountElementsUIView.Hidden = validReservationWithinDates;
                     LogOutUIButton.Hidden = !validReservationWithinDates;
-                    ECheckInButton.Hidden = !validReservationWithinDates;                   
+                    ECheckInButton.Hidden = !validReservationWithinDates;
                 });
 
                 await SetECheckInButton();
@@ -371,7 +372,7 @@ namespace Hotel.iOS
 
                 if (success)
                 {
-                    AccountUILabel.Text = string.Format(iOSConstants.VerifiedReservation, roomNumber, checkoutDate);
+                    AccountUILabel.Text = string.Format(iOSConstants.VerifiedReservation, checkoutDate);
                     ServicesProvider.AlertProvider.ShowAndAutoDismiss("Thank you!");
                     AccountUILabel.Hidden = false;
                     AccountElementsUIView.Hidden = true;

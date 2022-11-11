@@ -165,7 +165,7 @@ namespace Hotel.iOS
 			if (this.AddToBasketButtonClickRequlator.GetAndSet(nameof(OKButton_TouchUpInside)))
 				return;
 
-			if (!await ServicesProvider.Account.ValidReservation())
+			if (!await ServicesProvider.Account.ValidCheckedInReservation())
 			{
 				ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseVerifyYourReservationFirst);
 				this.AddToBasketButtonClickRequlator.Reset(nameof(OKButton_TouchUpInside));

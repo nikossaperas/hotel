@@ -856,7 +856,7 @@ namespace Hotel.Droid.Activities
                 if (decimal.Parse(this.transferRequestCost) == 0)
                     return;
 
-                if (!(await ServicesProvider.Account.ValidReservation()))
+                if (!(await ServicesProvider.Account.ValidCheckedInReservation()))
                 {
                     this.transferRequestDialog?.Dismiss();
                     this.transferRequestDialog = new CustomAlertDialog(this, GetString(Resource.String.NotLoggedInText), cancelAnimation: true);

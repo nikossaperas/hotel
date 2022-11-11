@@ -64,7 +64,7 @@ namespace Hotel.Droid.Activities
 			_ = Task.Run(async () =>
 			{
 
-				bool validReservation = await ServicesProvider.Account.ValidReservation();
+				bool validReservation = await ServicesProvider.Account.ValidCheckedInReservation();
 				bool isCurrentDateBeforeCheckOutDate = await ServicesProvider.Account.IsCurrentDateBeforeCheckOutDate();
 
 				if (validReservation && isCurrentDateBeforeCheckOutDate)

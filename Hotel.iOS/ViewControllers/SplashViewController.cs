@@ -87,11 +87,10 @@ namespace Hotel.iOS
                         reservationCodeFromInstallReferer = Clipboard.HasText ? await Clipboard.GetTextAsync() : null;
                     });
 
-                    await VerifyReservationFromInstallReferrer(reservationCodeFromInstallReferer);                    
+                    await VerifyReservationFromInstallReferrer(reservationCodeFromInstallReferer);
 
-                    //TODO: Check if the resulted Json String can be deserialized to the HotelConfiguration object just like in Android
                     string hotelConfigurationJsonString = await iOSUtils.GetJson(Urls.GetHotelConfiguration(), this._getHouseModelsCts.Token, minutesTimeout: 2);
-                    if (!string.IsNullOrEmpty(hotelConfigurationJsonString))
+                    if (!string.IsNullOrEmpty(hotelConfigurationJsonString) && Utils.CanStringBeDeserializedToObject<HotelConfiguration>(hotelConfigurationJsonString))
                     {
                         ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(), hotelConfigurationJsonString, TimeSpan.FromDays(365));
 
@@ -135,7 +134,7 @@ namespace Hotel.iOS
         {
             try
             {
-                bool validReservation = await ServicesProvider.Account.ValidReservation();
+                bool validReservation = await ServicesProvider.Account.ValidCheckedInReservation();
                 if (validReservation)
                     return;
 

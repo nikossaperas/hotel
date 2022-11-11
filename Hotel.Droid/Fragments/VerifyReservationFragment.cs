@@ -21,6 +21,7 @@ using Hotel.Droid.Activities;
 using Hotel.Droid.Services;
 using ZXing;
 using Hotel.Droid.CustomViews;
+using Framework.Common;
 
 namespace Hotel.Droid.Fragments
 {
@@ -314,12 +315,17 @@ namespace Hotel.Droid.Fragments
 
                     MainThread.BeginInvokeOnMainThread(() =>
                     {
-                        //Verify that the Fragment is not destroyed after getting the response  
+                        //Verify that the Fragment is not destroyed after getting the response
                         if (!this.IsAdded)
                             return;
 
                         logOutButton.Visibility = ViewStates.Visible;
-                        explanatoryTextView.Text = String.Format(this.Activity.GetString(Resource.String.verify_reservation_already_verified), roomNumber, checkoutDate);
+
+                        if(roomNumber.Equals(Constants.NonCheckedInRoomNumber,StringComparison.InvariantCultureIgnoreCase))
+                            explanatoryTextView.Text = String.Format(this.Activity.GetString(Resource.String.verify_reservation_already_verified),checkoutDate);
+                        else
+                            explanatoryTextView.Text = String.Format(this.Activity.GetString(Resource.String.verify_reservation_already_verified_with_room_number), roomNumber, checkoutDate);
+
                         verifyReservationCardView.Visibility = ViewStates.Gone;
                         partnerCardView.Visibility = ViewStates.Gone;
                         eCheckInButton.Visibility = ViewStates.Visible;

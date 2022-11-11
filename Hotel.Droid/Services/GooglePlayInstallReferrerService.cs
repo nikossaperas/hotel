@@ -34,7 +34,7 @@ namespace Hotel.Droid.Services
 			{
 				Task.Run(async () =>
 				{
-					bool validReservation = await ServicesProvider.Account.ValidReservation();
+					bool validReservation = await ServicesProvider.Account.ValidCheckedInReservation();
 					if (validReservation)
 						return;
 
