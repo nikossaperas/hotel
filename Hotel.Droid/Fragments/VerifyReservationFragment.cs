@@ -22,6 +22,9 @@ using Hotel.Droid.Services;
 using ZXing;
 using Hotel.Droid.CustomViews;
 using Framework.Common;
+using Java.Util;
+using Android.Text;
+using static Android.Icu.Text.AlphabeticIndex;
 
 namespace Hotel.Droid.Fragments
 {
@@ -44,6 +47,8 @@ namespace Hotel.Droid.Fragments
         private Button eCheckInMonitorButton;
         private Button complaintsMonitorButton;
 
+        private ITextWatcher ReservationCodeEditTextWatcher;
+        
         private CustomAlertDialog LogOutRequestDialog { get; set; }
 
         public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
@@ -321,8 +326,8 @@ namespace Hotel.Droid.Fragments
 
                         logOutButton.Visibility = ViewStates.Visible;
 
-                        if(roomNumber.Equals(Constants.NonCheckedInRoomNumber,StringComparison.InvariantCultureIgnoreCase))
-                            explanatoryTextView.Text = String.Format(this.Activity.GetString(Resource.String.verify_reservation_already_verified),checkoutDate);
+                        if (roomNumber.Equals(Constants.NonCheckedInRoomNumber, StringComparison.InvariantCultureIgnoreCase))
+                            explanatoryTextView.Text = String.Format(this.Activity.GetString(Resource.String.verify_reservation_already_verified), checkoutDate);
                         else
                             explanatoryTextView.Text = String.Format(this.Activity.GetString(Resource.String.verify_reservation_already_verified_with_room_number), roomNumber, checkoutDate);
 
@@ -466,6 +471,9 @@ namespace Hotel.Droid.Fragments
             complaintsMonitorButton.Click -= ComplaintsMonitorButton_Click;
             reservationsMonitorButton.Click -= ReservationsMonitorButton_Click;
 
+            if (this.ReservationCodeEditTextWatcher != null)
+                reservationCodeEditText.RemoveTextChangedListener(this.ReservationCodeEditTextWatcher);
+            
             submitButton.Click += SubmitButton_Click;
             logOutButton.Click += LogOutButton_Click;
             qrCodeButton.Click += QrCodeButton_Click;
@@ -474,6 +482,9 @@ namespace Hotel.Droid.Fragments
             eCheckInMonitorButton.Click += ECheckInMonitorButton_Click;
             complaintsMonitorButton.Click += ComplaintsMonitorButton_Click;
             reservationsMonitorButton.Click += ReservationsMonitorButton_Click;
+
+            this.ReservationCodeEditTextWatcher = new ReservationCodeTextWatcher(this.reservationCodeEditText);
+            this.reservationCodeEditText.AddTextChangedListener(this.ReservationCodeEditTextWatcher);
 
             eCheckInButton.Click += ECheckInButton_Click;
         }
@@ -535,6 +546,8 @@ namespace Hotel.Droid.Fragments
             eCheckInButton.Click -= ECheckInButton_Click;
             complaintsMonitorButton.Click -= ComplaintsMonitorButton_Click;
             reservationsMonitorButton.Click -= ReservationsMonitorButton_Click;
+            if (this.ReservationCodeEditTextWatcher != null)
+                reservationCodeEditText.RemoveTextChangedListener(this.ReservationCodeEditTextWatcher);
 
             this.LogOutRequestDialog?.Dismiss();
         }
@@ -682,6 +695,45 @@ namespace Hotel.Droid.Fragments
             {
                 this.weakFragment.TryGetTarget(out VerifyReservationFragment fragment);
                 fragment?.HandleLogOutDialogSelection(this.selection);
+            }
+        }
+
+        private class ReservationCodeTextWatcher : Java.Lang.Object, ITextWatcher
+        {
+            private WeakReference<AppCompatEditText> WeakEditText;
+            private int first = 0;
+            private int second;
+
+            public ReservationCodeTextWatcher(AppCompatEditText editText)
+            {
+                this.WeakEditText = new WeakReference<AppCompatEditText>(editText); 
+            }
+
+            //https://stackoverflow.com/questions/24956077/add-character-automatically-in-edittext-after-6-letters
+            public void AfterTextChanged(IEditable s)
+            {
+                AppCompatEditText _editText;
+                if(this.WeakEditText.TryGetTarget(out _editText))
+                {
+                    second = first;
+                    first = s.Length();
+
+                    if ( (_editText.Text.Length == 6 || _editText.Text.Length == 13) && first>second)
+                    {
+                        _editText.Text = _editText.Text + "-";
+                        _editText.SetSelection(_editText.Text.Length);
+                    }
+                }
+            }
+
+            public void BeforeTextChanged(Java.Lang.ICharSequence s, int start, int count, int after)
+            {
+                 
+            }
+
+            public void OnTextChanged(Java.Lang.ICharSequence s, int start, int before, int count)
+            {
+                 
             }
         }
     }
