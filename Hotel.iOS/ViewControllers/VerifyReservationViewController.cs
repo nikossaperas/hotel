@@ -15,6 +15,8 @@ using Framework.Helpers;
 using Hotel.iOS.Services;
 using System.Collections.Generic;
 using Framework.Common;
+using CoreFoundation;
+using System.Text.RegularExpressions;
 
 namespace Hotel.iOS
 {
@@ -103,7 +105,7 @@ namespace Hotel.iOS
                 await MainThread.InvokeOnMainThreadAsync(() =>
                 {
                     AccountUILabel.Text = validReservationWithinDates ?
-                    (roomNumber == Constants.NonCheckedInRoomNumber? string.Format(iOSConstants.VerifiedReservation,checkOutDate): string.Format(iOSConstants.VerifiedReservationWithRoomNumber, roomNumber, checkOutDate))
+                    (roomNumber == Constants.NonCheckedInRoomNumber ? string.Format(iOSConstants.VerifiedReservation, checkOutDate) : string.Format(iOSConstants.VerifiedReservationWithRoomNumber, roomNumber, checkOutDate))
                     : iOSConstants.VerifiedReservationRequired;
 
                     AccountUILabel.Hidden = false;
@@ -171,7 +173,16 @@ namespace Hotel.iOS
             this.QRCodeUIButton.TouchUpInside += QRCodeUIButton_TouchUpInside;
             this.LogOutUIButton.TouchUpInside += LogOutUIButton_TouchUpInside;
             this.VerifyReservationTextField.ShouldChangeCharacters += CheckTexfieldMaxLength;
+            this.VerifyReservationTextField.EditingChanged += VerifyReservationTextField_EditingChanged;
             this.ECheckInButton.TouchUpInside += ECheckInButton_TouchUpInside;
+        }
+
+        private void VerifyReservationTextField_EditingChanged(object sender, EventArgs e)
+        {
+            int currentStringCharsCount = this.VerifyReservationTextField.Text.Length;
+
+            if (currentStringCharsCount == 6 || currentStringCharsCount == 13)
+                this.VerifyReservationTextField.Text = this.VerifyReservationTextField.Text + "-";
         }
 
         public void HandleLogOutDialogSelection(bool logout)
@@ -190,7 +201,7 @@ namespace Hotel.iOS
 
             ServicesProvider.ECheckInService.ResetECheckInUplaod();
 
-            //Goto ECheckInTermsViewController            
+            //Goto ECheckInTermsViewController
             var currentNavigationController = UIHelpers.GetCurrentNavigationController();
             if (currentNavigationController.Title == iOSEnums.NavigationControllers.AccountUINavigationController.ToString())
             {
@@ -306,6 +317,13 @@ namespace Hotel.iOS
             if (string.IsNullOrEmpty(textField.Text))
                 return true;
 
+            //Deleting manualy
+            if (replacementString.Trim() == string.Empty)
+            {
+                this.VerifyReservationTextField.Text = this.VerifyReservationTextField.Text.Remove(this.VerifyReservationTextField.Text.Length - 1);
+                return false;
+            }
+
             int newLength = (textField.Text.Length - (int)range.Length) + replacementString.Length;
             if (newLength <= maxLength)
             {
@@ -337,6 +355,7 @@ namespace Hotel.iOS
             this.QRCodeUIButton.TouchUpInside -= QRCodeUIButton_TouchUpInside;
             this.LogOutUIButton.TouchUpInside -= LogOutUIButton_TouchUpInside;
             this.VerifyReservationTextField.ShouldChangeCharacters -= CheckTexfieldMaxLength;
+            this.VerifyReservationTextField.EditingChanged -= VerifyReservationTextField_EditingChanged;
             this.ECheckInButton.TouchUpInside -= ECheckInButton_TouchUpInside;
 
             //Keyboard Notifications
