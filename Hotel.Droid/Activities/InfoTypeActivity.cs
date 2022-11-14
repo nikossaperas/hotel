@@ -245,9 +245,17 @@ namespace Hotel.Droid.Activities
                         InformationItem infoItem = infoItemsAdapter?.GetModel().ElementAt(itemPosition);
                         if (infoItem != null)
                         {
-                            Android.Net.Uri uri = Android.Net.Uri.Parse(infoItem.MoreUrl);
-                            Intent intent = new Intent(Intent.ActionView, uri);
-                            activity.StartActivity(intent);
+                            if (infoItem.MoreUrl.StartsWith("+30"))
+                            {
+                                Intent intent = new Intent(Intent.ActionDial, Android.Net.Uri.Parse("tel:" + infoItem.MoreUrl));
+                                activity.StartActivity(intent);
+                            }
+                            else
+                            {
+                                Android.Net.Uri uri = Android.Net.Uri.Parse(infoItem.MoreUrl);
+                                Intent intent = new Intent(Intent.ActionView, uri);
+                                activity.StartActivity(intent);
+                            }
                         }
                     }
                 }

@@ -517,7 +517,7 @@ namespace Hotel.iOS
 			{
 				_ = Task.Run(async () =>
 				{
-					if (!await ServicesProvider.Account.ValidReservation())
+					if (!await ServicesProvider.Account.ValidCheckedInReservation())
 					{
 						MainThread.BeginInvokeOnMainThread(() =>
 						{

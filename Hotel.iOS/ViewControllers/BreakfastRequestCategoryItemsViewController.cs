@@ -283,7 +283,7 @@ namespace Hotel.iOS
 			if (this.AddToBasketButtonClickRequlator.GetAndSet(nameof(AddToBreakfastButton_TouchUpInside)))
 				return;
 
-			if (!await ServicesProvider.Account.ValidReservation())
+			if (!await ServicesProvider.Account.ValidCheckedInReservation())
 			{
 				ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseVerifyYourReservationFirst);
 				this.AddToBasketButtonClickRequlator.Reset(nameof(AddToBreakfastButton_TouchUpInside));

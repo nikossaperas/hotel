@@ -17,15 +17,13 @@
 			<RelativeLayout
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content">
-				
-				
+								
                 <androidx.appcompat.widget.AppCompatImageView
 				    android:id="@+id/mainitem_imageView"
 				    android:layout_width="match_parent"
 				    android:layout_height="280dp"
 		       	    android:scaleType="centerCrop"/>  
-
-				
+								
 				<View
 					android:layout_width="match_parent"
 					android:background="#48232324"
@@ -35,11 +33,12 @@
 					android:layout_width="wrap_content"
 					android:layout_height="wrap_content"
 					android:layout_centerHorizontal="true"
-					android:layout_alignParentBottom="true"
-					android:paddingBottom="20dp"
+					android:layout_marginTop="234dp"
 					android:textColor="@color/colorPrimary"
 					android:textSize="18dp"
-					android:id="@+id/mainitem_title"/>
+					android:padding="4dp"					
+					android:background="@drawable/rounded_rectangle_dark_and_light_no_border"
+					android:id="@+id/mainitem_title"/>					 
 
 			</RelativeLayout>
 

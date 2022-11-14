@@ -178,10 +178,14 @@ namespace Framework.Common
 
 		public enum ThingsToDo
 		{
-			Rizes,
-			Vioma,
-			HorseLand,
-			AroundMykonos
+            [DisplayText(Value = "Rizes")]
+            Rizes,
+            [DisplayText(Value = "Vioma")]
+            Vioma,
+            [DisplayText(Value = "Horse Land")]
+            HorseLand,
+            [DisplayText(Value = "Around Mykonos")]
+            AroundMykonos
 		}
 
 		public enum TransferInProgressMode

@@ -132,7 +132,7 @@ namespace Hotel.iOS.ViewControllers
 
             ServiceRequestButtonStartLoading();
 
-            if (!await ServicesProvider.Account.ValidReservation())
+            if (!await ServicesProvider.Account.ValidCheckedInReservation())
             {
                 this.SubmitButtonClickRequlator?.Reset(nameof(ServiceSubmitUIButton_TouchUpInside));
                 ServiceRequestButtonStopLoading();
