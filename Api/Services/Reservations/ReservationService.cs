@@ -1,15 +1,22 @@
 ﻿using Api.Configuration;
 using Api.Interfaces;
+using Api.Services.PMS;
 using Dapper;
+using EllipticCurve.Utils;
 using Framework.Common;
 using Framework.Helpers;
 using Framework.Models;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using PdfLibCore;
+using PdfLibCore.Enums;
 using PdfSharpCore;
 using PdfSharpCore.Drawing;
 using PdfSharpCore.Pdf;
+using SixLabors.ImageSharp.Formats;
+using SixLabors.ImageSharp.Formats.Png;
+using SixLabors.ImageSharp.Processing;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -22,6 +29,7 @@ using System.Threading.Tasks;
 using ZXing;
 using ZXing.QrCode;
 using ZXing.Rendering;
+using Reservation = Framework.Models.Reservation;
 
 namespace Api.Services.Reservations
 {
@@ -606,7 +614,7 @@ namespace Api.Services.Reservations
 				string pathToQRCodes = contentRootPath + "\\Images\\QRCodes";
 				string QRCodesfilepath = pathToQRCodes + $"\\{reservation.ReservationCode}.png";
 
-				if (!File.Exists(QRCodesfilepath))
+				if (!System.IO.File.Exists(QRCodesfilepath))
 				{
 					GenerateQRCode(reservation.ReservationCode);
 				}
@@ -684,8 +692,11 @@ namespace Api.Services.Reservations
 				string pathToQRCodes = contentRootPath + "\\Images\\QRCodes";
 				string QRCodesfilepath = pathToQRCodes + $"\\{reservationCode}.png";
 
-				var pdf = new PdfDocument();
+				var pdf = new PdfSharpCore.Pdf.PdfDocument();
 				var page = pdf.AddPage();
+
+				
+
 				page.Size = PageSize.A4;
 				var gfx = XGraphics.FromPdfPage(page);
 
@@ -710,13 +721,61 @@ namespace Api.Services.Reservations
 			}
 		}
 
-		private void GenerateQRCode(string reservationId)
+		public byte[] GetQRCodeForReservationInfoAsImage(string reservationCode)
+		{
+			try
+			{
+                string contentRootPath = this.WebHostEnvironment.ContentRootPath;
+                string pathToQRCodes = contentRootPath + "\\Images\\QRCodes";
+                string QRCodesfilepath = pathToQRCodes + $"\\{reservationCode}.png";
+
+                if (!System.IO.File.Exists(QRCodesfilepath))
+                {
+                    GenerateQRCode(reservationCode);
+                }
+
+                var bytes = GetPdfByteArray(reservationCode);
+                
+                //https://github.com/jbaarssen/PdfLibCore
+                var dpiX = 300D;
+                var dpiY = 300D;
+
+                var pdfFile = new PdfLibCore.PdfDocument(bytes);
+                var pdfPage = pdfFile.Pages.FirstOrDefault();
+
+                var pageWidth = (int)(dpiX * pdfPage.Size.Width / 72);
+                var pageHeight = (int)(dpiY * pdfPage.Size.Height / 72);
+
+                using var bitmap = new PdfiumBitmap(pageWidth, pageHeight, true);
+                pdfPage.Render(bitmap, PageOrientations.Normal, RenderingFlags.LcdText);
+                using (var stream = bitmap.AsBmpStream(dpiX, dpiY))
+                {
+                    SixLabors.ImageSharp.Image image = SixLabors.ImageSharp.Image.Load(stream);
+										
+					image.Mutate(x => x.BackgroundColor(SixLabors.ImageSharp.Color.White). // Set the background to white, otherwise it's black. https://github.com/SixLabors/ImageSharp/issues/355#issuecomment-333133991
+                    Crop(new SixLabors.ImageSharp.Rectangle(0, 0, pageWidth, (int)Math.Floor(pageHeight / 2.1925))));//Croping the A4 page height
+
+                    using (var ms = new MemoryStream())
+                    {
+                        image.Save(ms, new PngEncoder());
+                        return ms.ToArray();
+                    }
+                }
+            }
+			catch(Exception ex)
+			{
+				this.Logger.LogError(ex,ex.Message);
+				throw;
+			}
+        }
+
+		private void GenerateQRCode(string reservationCode)
 		{
 			string contentRootPath = this.WebHostEnvironment.ContentRootPath;
 			string pathToQRCodes = contentRootPath + "\\Images\\QRCodes";
-			string QRCodesfilepath = pathToQRCodes + $"\\{reservationId}.png";
+			string QRCodesfilepath = pathToQRCodes + $"\\{reservationCode}.png";
 
-			if (File.Exists(QRCodesfilepath))
+			if (System.IO.File.Exists(QRCodesfilepath))
 				return;
 
 			QrCodeEncodingOptions options = new QrCodeEncodingOptions
@@ -729,11 +788,11 @@ namespace Api.Services.Reservations
 
 			BarcodeWriterPixelData qr = new BarcodeWriterPixelData { Options = options, Format = BarcodeFormat.QR_CODE };
 
-			string qrCodeUrlText = Utils.GetPlatformSelectorPath(reservationId);
+			string qrCodeUrlText = Utils.GetPlatformSelectorPath(reservationCode);
 
 			PixelData pixelData = qr.Write(qrCodeUrlText);
 
-#warning this does not work on Mac or Linux, it's a windows only solution - Use ImageSharp instead
+			#warning this does not work on Mac or Linux, it's a windows only solution - Use ImageSharp instead
 			//https://stackoverflow.com/questions/63593258/can-not-use-system-drawing-bitmap-on-mac-system-platformnotsupportedexception
 			using (Bitmap bitmap = new Bitmap(pixelData.Width, pixelData.Height, PixelFormat.Format32bppRgb))
 			{
