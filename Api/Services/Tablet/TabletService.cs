@@ -83,13 +83,13 @@ namespace Api.Services.Tablet
             string contentRootPath = WebHostEnvironment.ContentRootPath;
             string tabletImagesPath = Path.Combine(contentRootPath, "Images", "Tablet");
  
-            int imagesCount = Directory.GetFiles(tabletImagesPath, "*",SearchOption.AllDirectories).Length;
+            int imagesCount = Directory.GetFiles(tabletImagesPath,"*",SearchOption.AllDirectories).Length;
 
             Random r = new Random();
             int randomInt = r.Next(0, imagesCount);
 
             string imagePath = Path.Combine(contentRootPath, "Images", "Tablet", randomInt.ToString());
-            byte[] result = this.ImageService.GetImage(imagePath + ".jpg");
+            byte[] result = this.ImageService.GetImage(imagePath + ".png");
 
             return result;
         }
