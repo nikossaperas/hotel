@@ -33,6 +33,7 @@ using Api.Services.Bar;
 using Api.Services.ECheckIn;
 using Api.Services.Complaints;
 using Api.Services.PMS;
+using Api.Services.Tablet;
 
 namespace Api
 {
@@ -48,7 +49,8 @@ namespace Api
 			builder.RegisterType<BarProductsCache>().As<IInMemoryCache<BarProducts>>().SingleInstance();
 			builder.RegisterType<HotelConfigurationCache>().As<IInMemoryCache<HotelConfiguration>>().SingleInstance();
 			builder.RegisterType<InformationItemsCache>().As<IInMemoryCache<List<InformationItem>>>().SingleInstance();
-			builder.RegisterType<FirebaseAuthService>().As<IFirebaseAuthService>().SingleInstance();
+            builder.RegisterType<TabletImageCache>().As<IInMemoryCache<TabletImage>>().SingleInstance();
+            builder.RegisterType<FirebaseAuthService>().As<IFirebaseAuthService>().SingleInstance();
 			builder.RegisterType<KeyGenerator>().As<IKeyGenerator>().SingleInstance();
 			builder.RegisterType<CustomJobFactory>().As<ICustomJobFactory>().SingleInstance();
 			builder.RegisterType<LogInCache>().As<IInMemoryCache<ReceptionLogInResponse>>().SingleInstance();
@@ -90,6 +92,7 @@ namespace Api
 			builder.RegisterType<BarService>().As<IBarService>().InstancePerLifetimeScope();
 			builder.RegisterType<ECheckInService>().As<IECheckInService>().InstancePerLifetimeScope();
 			builder.RegisterType<ComplaintsService>().As<IComplaintsService>().InstancePerLifetimeScope();
+			builder.RegisterType<TabletService>().As<ITabletService>().InstancePerLifetimeScope();
 		}
 	}
 }

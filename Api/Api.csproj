@@ -78,6 +78,8 @@
     <None Remove="ViewsAssets\Styles\servicesmonitor.css" />
     <None Remove="System.Data.SqlClient" />
     <None Remove="PdfLibCore.ImageSharp" />
+    <None Remove="Services\Tablet\" />
+    <None Remove="Images\Tablet\" />
   </ItemGroup>
 
   <ItemGroup>
@@ -100,6 +102,8 @@
     <Folder Include="RequestsArchives\LateCheckOutRequest\" />
     <Folder Include="RequestsArchives\MealRequest\" />
     <Folder Include="ViewsAssets\Fonts\" />
+    <Folder Include="Services\Tablet\" />
+    <Folder Include="Images\Tablet\" />
   </ItemGroup>
 
   <ItemGroup>
