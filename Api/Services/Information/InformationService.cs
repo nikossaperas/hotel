@@ -254,9 +254,20 @@ namespace Api.Services.Information
         {
             List<InformationItem> informationItems = new List<InformationItem>();
 
-            InformationItem mykonosFarmers = new InformationItem
+            InformationItem tBar = new InformationItem
             {
                 Id = 1,
+                Title = "T-Bar",
+                Text = "T-Shirts for everyone.",
+                MoreUrl = "http://www.t-bar.gr/showroom",
+                Type = "Souvenirs",
+                ImageName = "info_tbar"
+            };
+            informationItems.Add(tBar);
+
+            InformationItem mykonosFarmers = new InformationItem
+            {
+                Id = 2,
                 Title = "Mykonos Farmers",
                 Text = "Local cheesemaking combining traditional knowledge with modern techniques. Cooking classes. Agios Lazaros, Mykonos.",
                 MoreUrl = "https://mykonosfarmers.com/el/",
@@ -267,7 +278,7 @@ namespace Api.Services.Information
 
             InformationItem kiposXidaki = new InformationItem
             {
-                Id = 2,
+                Id = 3,
                 Title = "Kipos Xidaki",
                 Text = "Local wines and spirits handmade in a small vineyard in Koutela.You can find them in Flora Market: 1)opposite to Mykonos aeroport, 2)Ano Mera center.",
                 MoreUrl = "https://www.facebook.com/pg/gxydakis/about/?ref=page_internal",
@@ -278,7 +289,7 @@ namespace Api.Services.Information
 
             InformationItem beerMikonu = new InformationItem
             {
-                Id = 3,
+                Id = 4,
                 Title = "Beer Mikonu",
                 Text = "You can find the locally made beer in several bars, beach bars, taverns, supermarkets and restaurants. They also organize private tours and tasting.",
                 MoreUrl = "http://www.mikonu.gr/",
@@ -289,7 +300,7 @@ namespace Api.Services.Information
 
             InformationItem triciclo = new InformationItem
             {
-                Id = 4,
+                Id = 5,
                 Title = "Triciclo Art Shop",
                 Text = "Handmade souvenirs from Greek artists. Excellent quality. 3 Voinovits Ioanni str.",
                 MoreUrl = "https://el-gr.facebook.com/pages/category/Art-Gallery/Triciclo-art-shop-Mykonos-1422591457989438/",
@@ -297,17 +308,6 @@ namespace Api.Services.Information
                 ImageName = "info_triciclo"
             };
             informationItems.Add(triciclo);
-
-            InformationItem delos = new InformationItem
-            {
-                Id = 5,
-                Title = "Delos Market",
-                Text = "At the cheese section, don’t miss local cheese “xinotiro” and spicy spread cheese “kopanisti”. Local brands: Mykonos Farmers and Tyrokomio Mykonou. Argyrena, on the way to Ano Mera, next to Venetis bakery.",
-                MoreUrl = "https://www.facebook.com/%CE%94%CE%97%CE%9B%CE%9F%CE%A3-%CE%9C%CE%B1%CF%81%CE%BA%CE%B5%CF%84-%CE%9C%CF%8D%CE%BA%CE%BF%CE%BD%CE%BF%CF%82-1518984101656778/",
-                Type = "Souvenirs",
-                ImageName = "info_delos"
-            };
-            informationItems.Add(delos);
 
             return informationItems;
         }
