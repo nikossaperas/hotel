@@ -225,9 +225,20 @@ namespace Api.Services.Information
             };
             informationItems.Add(folkloreMuseum);
 
-            InformationItem maritimeMuseum = new InformationItem
+            InformationItem milosBoni = new InformationItem
             {
                 Id = 5,
+                Title = "Milos Boni",
+                Text = "An outdoor museum, built around Boni’s windmill built in the 16th century.",
+                MoreUrl = "https://www.mykonosfolkloremuseum.gr",
+                Type = "Museums",
+                ImageName = "info_milosboni"
+            };
+            informationItems.Add(milosBoni);
+
+            InformationItem maritimeMuseum = new InformationItem
+            {
+                Id = 6,
                 Title = "Maritime Museum",
                 Text = "Greek maritime history from ancient times to our days. Matogianni str.",
                 MoreUrl = "http://aegean-maritime-museum.gr/en/aegean-maritime-museum-myconos",
@@ -238,7 +249,7 @@ namespace Api.Services.Information
 
             InformationItem lenasHouseMuseum = new InformationItem
             {
-                Id = 6,
+                Id = 7,
                 Title = "'Lena’s House' Museum",
                 Text = "Locally handmade jewelry and toys inspired by museum collections. Matogianni str.",
                 MoreUrl = "https://www.facebook.com/Mykonos-Folklore-Museum-1470868149858200/?eid=ARAymQgdRtlMSi5H-OlaZ10I9rZ6KSu6mrtQOGzYPV4JA8on9JmOQGcvOAKVHGzpkbBl6Romb45ZIDVf",
