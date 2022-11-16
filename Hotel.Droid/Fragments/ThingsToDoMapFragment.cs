@@ -98,14 +98,6 @@ namespace Hotel.Droid.Fragments
             MeatingmarkerOpt.SetIcon(BitmapDescriptorFactory.DefaultMarker(BitmapDescriptorFactory.HueYellow));
             map.AddMarker(MeatingmarkerOpt);
 
-            //Ma’ereio
-            LatLng Maereiolocation = new LatLng(37.445940, 25.328646);
-            MarkerOptions MaereiomarkerOpt = new MarkerOptions();
-            MaereiomarkerOpt.SetPosition(Maereiolocation);
-            MaereiomarkerOpt.SetTitle("Ma’ereio");
-            MaereiomarkerOpt.SetIcon(BitmapDescriptorFactory.DefaultMarker(BitmapDescriptorFactory.HueYellow));
-            map.AddMarker(MaereiomarkerOpt);
-
             //Appaloosa
             LatLng Appaloosalocation = new LatLng(37.446503, 25.329597);
             MarkerOptions AppaloosamarkerOpt = new MarkerOptions();

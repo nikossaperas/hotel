@@ -144,13 +144,6 @@ namespace Hotel.iOS
 	            Coordinate = new CLLocationCoordinate2D(37.445988, 25.329259)
             });
 
-            //Maereio
-            annotations.Add(new MKPointAnnotation()
-            {
-	            Title = "Maereio",
-	            Coordinate = new CLLocationCoordinate2D(37.445940, 25.328646)
-            });
-
             //Appaloosa
             annotations.Add(new MKPointAnnotation()
             {
