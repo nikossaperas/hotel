@@ -94,7 +94,6 @@
     <Folder Include="Images\Gifs\" />
     <Folder Include="Images\HotelShop\" />
     <Folder Include="Images\Bar\" />
-    <Folder Include="Images\ThingsToDo\" />
     <Folder Include="Images\Notifications\" />
     <Folder Include="RequestsArchives\DoNotDisturbRequest\" />
     <Folder Include="RequestsArchives\AmenitiesRequest\" />
