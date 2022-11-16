@@ -742,11 +742,11 @@ namespace Api.Services.Reservations
 
                 gfx.DrawImage(XImage.FromFile(path: backgroundfilepath), new XRect(0, 0, page.Width, page.Width/1.5));
 
-                gfx.DrawString(string.Empty, new XFont("Arial", 16, XFontStyle.Bold), XBrushes.Black, new XRect(0, 60, page.Width, 20), XStringFormats.Center);
-                gfx.DrawString($"It's our pleasure to welcome you to {Constants.HotelName}!", new XFont("Arial", 16, XFontStyle.Regular), XBrushes.Black, new XRect(0, 80, page.Width, 20), XStringFormats.Center);
-                gfx.DrawString($"Use our services via our application.", new XFont("Arial", 16, XFontStyle.Regular), XBrushes.Black, new XRect(0, 100, page.Width, 20), XStringFormats.Center);
-                gfx.DrawString($"Your Reservation Code is: {reservationCode} ", new XFont("Arial", 16, XFontStyle.Bold), XBrushes.Black, new XRect(0, 120, page.Width, 20), XStringFormats.Center);
-                gfx.DrawString(string.Empty, new XFont("Arial", 16, XFontStyle.Bold), XBrushes.Black, new XRect(0, 140, page.Width, 20), XStringFormats.Center);
+                gfx.DrawString(string.Empty, new XFont("Arial", 16, XFontStyle.Bold), XBrushes.White, new XRect(0, 60, page.Width, 20), XStringFormats.Center);
+                gfx.DrawString($"It's our pleasure to welcome you to {Constants.HotelName}!", new XFont("Arial", 16, XFontStyle.Regular), XBrushes.White, new XRect(0, 80, page.Width, 20), XStringFormats.Center);
+                gfx.DrawString($"Use our services via our application.", new XFont("Arial", 16, XFontStyle.Regular), XBrushes.White, new XRect(0, 100, page.Width, 20), XStringFormats.Center);
+                gfx.DrawString($"Your Reservation Code is: {reservationCode} ", new XFont("Arial", 16, XFontStyle.Bold), XBrushes.White, new XRect(0, 120, page.Width, 20), XStringFormats.Center);
+                gfx.DrawString(string.Empty, new XFont("Arial", 16, XFontStyle.Bold), XBrushes.White, new XRect(0, 140, page.Width, 20), XStringFormats.Center);
 
                 gfx.DrawImage(XImage.FromFile(path: QRCodesfilepath), new XRect(page.Width * 0.33, 160, page.Width * 0.33, page.Width * 0.33));
 
