@@ -74,5 +74,7 @@
 	</array>
 	<key>NSFaceIDUsageDescription</key>
 	<string>The app needs to access your biometrics: In order to verify that any applied charges are reliably approved.</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 </dict>
 </plist>
