@@ -12,8 +12,8 @@ using SixLabors.ImageSharp;
 
 namespace Api.Services.Tablet
 {
-	public class TabletService: ITabletService
-	{
+    public class TabletService : ITabletService
+    {
         private ILogger<TabletService> Logger { get; set; }
         private IReservationService ReservationService { get; set; }
         private IInMemoryCache<TabletImage> TabletImageCache { get; set; }
@@ -34,61 +34,61 @@ namespace Api.Services.Tablet
             try
             {
                 var currentTabletImage = this.TabletImageCache.Get(roomCode);
-                if(currentTabletImage == null)
+                if (currentTabletImage == null)
                 {
                     this.TabletImageCache.Set(roomCode, new TabletImage { ImageType = "QRCodeImageForRoomCode", RoomCode = roomCode });
                     return await GetQRCodeImageForRoomCode(roomCode);
                 }
                 else
                 {
-                    if(currentTabletImage.ImageType == "QRCodeImageForRoomCode")
+                    if (currentTabletImage.ImageType == "QRCodeImageForRoomCode")
                     {
-                        this.TabletImageCache.Set(roomCode, new TabletImage { ImageType = "RandomImageOne", RoomCode = roomCode });
-                        return GetRandomImage();
+                        this.TabletImageCache.Set(roomCode, new TabletImage { ImageType = $"Image_{default(int)}", RoomCode = roomCode });
+                        return GetNextImage(default);
                     }
                     else
                     {
-                        if(currentTabletImage.ImageType == "RandomImageOne")
-                        {
-                            this.TabletImageCache.Set(roomCode, new TabletImage { ImageType = "RandomImageTwo", RoomCode = roomCode });
-                            return GetRandomImage();
-                        }
-                        else if (currentTabletImage.ImageType == "RandomImageTwo")
-                        {
-                            this.TabletImageCache.Set(roomCode, new TabletImage { ImageType = "RandomImageThree", RoomCode = roomCode });
-                            return GetRandomImage();
-                        }
-                        else if (currentTabletImage.ImageType == "RandomImageThree")
+                        string currentImageStr = currentTabletImage.ImageType.Replace("Image_", string.Empty);
+                        int currentImageIndex = int.Parse(currentImageStr);
+                        int nextImageIndex = currentImageIndex + 1;
+
+                        int imagesCount = GetImagesCount();
+
+                        if (nextImageIndex > imagesCount)
                         {
                             this.TabletImageCache.Set(roomCode, new TabletImage { ImageType = "QRCodeImageForRoomCode", RoomCode = roomCode });
                             return await GetQRCodeImageForRoomCode(roomCode);
                         }
                         else
                         {
-                            this.TabletImageCache.Set(roomCode, new TabletImage { ImageType = "QRCodeImageForRoomCode", RoomCode = roomCode });
-                            return await GetQRCodeImageForRoomCode(roomCode);
+                            this.TabletImageCache.Set(roomCode, new TabletImage { ImageType = $"Image_{nextImageIndex}", RoomCode = roomCode });
+                            return GetNextImage(nextImageIndex);
                         }
                     }
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 this.Logger.LogError(ex, ex.Message);
-                return GetRandomImage();
+                return GetNextImage(default);
             }
         }
 
-        private byte[] GetRandomImage()
+        private int GetImagesCount()
         {
             string contentRootPath = WebHostEnvironment.ContentRootPath;
             string tabletImagesPath = Path.Combine(contentRootPath, "Images", "Tablet");
- 
-            int imagesCount = Directory.GetFiles(tabletImagesPath,"*",SearchOption.AllDirectories).Length;
 
-            Random r = new Random();
-            int randomInt = r.Next(0, imagesCount);
+            int imagesCount = Directory.GetFiles(tabletImagesPath, "*", SearchOption.AllDirectories).Length;
 
-            string imagePath = Path.Combine(contentRootPath, "Images", "Tablet", randomInt.ToString());
+            return imagesCount;
+        }
+
+        private byte[] GetNextImage(int nextIdex)
+        {
+            string contentRootPath = WebHostEnvironment.ContentRootPath;
+
+            string imagePath = Path.Combine(contentRootPath, "Images", "Tablet", nextIdex.ToString());
             byte[] result = this.ImageService.GetImage(imagePath + ".png");
 
             return result;
@@ -110,7 +110,7 @@ namespace Api.Services.Tablet
             for (int i = 0; i < 3; i++)
             {
                 if (i == 0 || i == 1)
-                    roomNumber += (int.Parse(parts[i]))/2;
+                    roomNumber += (int.Parse(parts[i])) / 2;
                 else
                     roomNumber += int.Parse(parts[i]);
             }
