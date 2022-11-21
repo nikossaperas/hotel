@@ -16,7 +16,7 @@ namespace Api.Controllers
 		public ImagesController(IImageService imageService, IWebHostEnvironment webHostEnvironment)
 		{
 			this.ImageService = imageService;
-			this.WebHostEnvironment = webHostEnvironment;			
+			this.WebHostEnvironment = webHostEnvironment;
 		}
 
 		[Route("Images/ECheckIn/IdentificationDocument/{filename}")]

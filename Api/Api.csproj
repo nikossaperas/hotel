@@ -44,6 +44,7 @@
     </Content>
     
     <PackageReference Include="System.Data.SqlClient" Version="4.8.4" />
+    <PackageReference Include="PdfLibCore.ImageSharp" Version="2.3.0" />
   </ItemGroup>
 
   <ItemGroup>
@@ -76,6 +77,9 @@
     <None Remove="ViewsAssets\Styles\platformselector.css" />
     <None Remove="ViewsAssets\Styles\servicesmonitor.css" />
     <None Remove="System.Data.SqlClient" />
+    <None Remove="PdfLibCore.ImageSharp" />
+    <None Remove="Services\Tablet\" />
+    <None Remove="Images\Tablet\" />
   </ItemGroup>
 
   <ItemGroup>
@@ -90,7 +94,6 @@
     <Folder Include="Images\Gifs\" />
     <Folder Include="Images\HotelShop\" />
     <Folder Include="Images\Bar\" />
-    <Folder Include="Images\ThingsToDo\" />
     <Folder Include="Images\Notifications\" />
     <Folder Include="RequestsArchives\DoNotDisturbRequest\" />
     <Folder Include="RequestsArchives\AmenitiesRequest\" />
@@ -98,6 +101,8 @@
     <Folder Include="RequestsArchives\LateCheckOutRequest\" />
     <Folder Include="RequestsArchives\MealRequest\" />
     <Folder Include="ViewsAssets\Fonts\" />
+    <Folder Include="Services\Tablet\" />
+    <Folder Include="Images\Tablet\" />
   </ItemGroup>
 
   <ItemGroup>
