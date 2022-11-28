@@ -1189,9 +1189,7 @@
                                         <edgeInsets key="layoutMargins" top="0.0" left="0.0" bottom="0.0" right="0.0"/>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="WelcomeTextTableViewCell" id="tFN-gV-oBb">
-
-                                        <rect key="frame" x="0.0" y="198" width="414" height="218"/>
-
+                                        <rect key="frame" x="0.0" y="198" width="414" height="238"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="tFN-gV-oBb" id="8DH-sh-b9e">
                                             <rect key="frame" x="0.0" y="0.0" width="414" height="238"/>
@@ -1224,9 +1222,7 @@
                                         <edgeInsets key="layoutMargins" top="0.0" left="8" bottom="0.0" right="8"/>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="FloralTableViewCell" rowHeight="80" id="IXl-lQ-dDx">
-
                                         <rect key="frame" x="0.0" y="436" width="414" height="80"/>
-
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="IXl-lQ-dDx" id="ncS-aC-qoC">
                                             <rect key="frame" x="0.0" y="0.0" width="414" height="80"/>
@@ -1252,9 +1248,7 @@
                                         <edgeInsets key="layoutMargins" top="11" left="8" bottom="11" right="8"/>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="MapTableViewCell" id="oXZ-2d-NqV" userLabel="MapTableViewCell" customClass="MapTableViewCell">
-
                                         <rect key="frame" x="0.0" y="516" width="414" height="44"/>
-
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="oXZ-2d-NqV" id="BRj-86-2I7">
                                             <rect key="frame" x="0.0" y="0.0" width="414" height="44"/>
@@ -1312,9 +1306,7 @@
                                         </connections>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="DirectionsTitleTableViewCell" rowHeight="44" id="eBR-kV-OUf" userLabel="DirectionsTiteViewCell" customClass="AbstractTableViewCell">
-
                                         <rect key="frame" x="0.0" y="560" width="414" height="44"/>
-
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="eBR-kV-OUf" id="Qy6-cC-FXz">
                                             <rect key="frame" x="0.0" y="0.0" width="414" height="44"/>
@@ -1349,9 +1341,7 @@
                                         <accessibility key="accessibilityConfiguration" identifier="DirectionsViewCell"/>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="DirectionsTextTableViewCell" id="OP6-kF-Voa" userLabel="DirectionsTextViewCell">
-
                                         <rect key="frame" x="0.0" y="604" width="414" height="167.5"/>
-
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" clipsSubviews="YES" multipleTouchEnabled="YES" userInteractionEnabled="NO" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="OP6-kF-Voa" id="XXa-dC-mrz">
                                             <rect key="frame" x="0.0" y="0.0" width="414" height="167.5"/>
@@ -1568,8 +1558,8 @@
                                                                                 <color key="tintColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                                 <state key="normal" title="Button" image="Coctail"/>
                                                                             </button>
-                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Wine-Coctail" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="AJE-s6-ij2" userLabel="WineCoctail Label">
-                                                                                <rect key="frame" x="49" y="57" width="98" height="22"/>
+                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Bar" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="AJE-s6-ij2" userLabel="WineCoctail Label">
+                                                                                <rect key="frame" x="85" y="57" width="26.5" height="22"/>
                                                                                 <constraints>
                                                                                     <constraint firstAttribute="height" constant="22" id="ON6-Tv-pGX"/>
                                                                                 </constraints>
@@ -7182,10 +7172,10 @@
                                             <constraint firstAttribute="width" secondItem="1qg-rX-MZu" secondAttribute="height" multiplier="1:1" id="0On-tX-lsC"/>
                                             <constraint firstAttribute="height" relation="lessThanOrEqual" constant="88" id="jFa-dj-ASm"/>
                                         </constraints>
-                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                         <color key="tintColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
                                         <inset key="titleEdgeInsets" minX="5" minY="0.0" maxX="5" maxY="10"/>
-                                        <state key="normal" title="Whites" backgroundImage="SpeechBubbleAnswer">
+                                        <state key="normal" title="Beverages" backgroundImage="SpeechBubbleAnswer">
                                             <color key="titleColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
                                         </state>
                                     </button>
@@ -7194,10 +7184,10 @@
                                         <constraints>
                                             <constraint firstAttribute="width" secondItem="LJO-kA-C89" secondAttribute="height" multiplier="1:1" id="Vjl-fc-ocQ"/>
                                         </constraints>
-                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="11"/>
                                         <color key="tintColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
                                         <inset key="titleEdgeInsets" minX="5" minY="0.0" maxX="5" maxY="10"/>
-                                        <state key="normal" title="Champagnes" backgroundImage="SpeechBubbleAnswer">
+                                        <state key="normal" title="Refreshments" backgroundImage="SpeechBubbleAnswer">
                                             <color key="titleColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
                                         </state>
                                     </button>
@@ -7207,9 +7197,10 @@
                                             <constraint firstAttribute="width" secondItem="Hw6-7L-TWs" secondAttribute="height" multiplier="1:1" id="gb8-ut-uy1"/>
                                             <constraint firstAttribute="height" relation="lessThanOrEqual" constant="88" id="yPU-eU-JtA"/>
                                         </constraints>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                         <color key="tintColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
                                         <inset key="titleEdgeInsets" minX="5" minY="0.0" maxX="5" maxY="10"/>
-                                        <state key="normal" title="Reds" backgroundImage="SpeechBubbleAnswer">
+                                        <state key="normal" title="Water" backgroundImage="SpeechBubbleAnswer">
                                             <color key="titleColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
                                         </state>
                                     </button>
@@ -7218,9 +7209,10 @@
                                         <constraints>
                                             <constraint firstAttribute="width" secondItem="Bht-yJ-XVg" secondAttribute="height" multiplier="1:1" id="rKe-cn-0Sv"/>
                                         </constraints>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                         <color key="tintColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
                                         <inset key="titleEdgeInsets" minX="5" minY="0.0" maxX="5" maxY="10"/>
-                                        <state key="normal" title="Cocktails" backgroundImage="SpeechBubbleAnswer">
+                                        <state key="normal" title="Alcohol" backgroundImage="SpeechBubbleAnswer">
                                             <color key="titleColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
                                         </state>
                                     </button>

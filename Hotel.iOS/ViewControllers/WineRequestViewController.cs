@@ -511,6 +511,7 @@ namespace Hotel.iOS
                     if (string.IsNullOrEmpty(imageOneName))
                     {
                         this.BarProductsCell.ImageViewOne.Image = null;
+                        this.BarProductsCell.TextViewOne.Text = string.Empty;
                         return;
                     }
 
@@ -559,6 +560,34 @@ namespace Hotel.iOS
                 }
             }
 
+            public void SetTitleOne(string title)
+            {
+                if (this.BarProductsCell.TextViewOne == null)
+                    return;
+
+                string displayTitle = title.Trim();
+                if (displayTitle.Contains(" "))
+                {
+                    displayTitle = displayTitle.Remove(displayTitle.IndexOf(' ')) + "\n" + displayTitle.Substring(displayTitle.IndexOf(' ') + 1);
+                }
+
+                this.BarProductsCell.TextViewOne.Text = displayTitle;
+            }
+
+            public void SetTitleTwo(string title)
+            {
+                if (this.BarProductsCell.TextViewTwo == null)
+                    return;
+
+                string displayTitle = title.Trim();
+                if (displayTitle.Contains(" "))
+                {
+                    displayTitle = displayTitle.Remove(displayTitle.IndexOf(' ')) + "\n" + displayTitle.Substring(displayTitle.IndexOf(' ') + 1);
+                }
+
+                this.BarProductsCell.TextViewTwo.Text = displayTitle;
+            }
+
             public void SetImageViewTwo(string barProducTwoId, string imageTwoName, bool isAvailable)
             {
                 try
@@ -568,6 +597,7 @@ namespace Hotel.iOS
                     if (string.IsNullOrEmpty(imageTwoName))
                     {
                         this.BarProductsCell.ImageViewTwo.Image = null;
+                        this.BarProductsCell.TextViewTwo.Text = string.Empty;
                         return;
                     }
 
@@ -750,7 +780,9 @@ namespace Hotel.iOS
 
 
                 barProductCllectionViewCell.SetImageViewOne(modelOneItem?.Id, modelOneItem?.Image, modelOneItem?.IsAvailable ?? false);
+                barProductCllectionViewCell.SetTitleOne(modelOneItem?.Title);
                 barProductCllectionViewCell.SetImageViewTwo(modelTwoItem?.Id, modelTwoItem?.Image, modelTwoItem?.IsAvailable ?? false);
+                barProductCllectionViewCell.SetTitleTwo(modelTwoItem?.Title);
 
                 barProductCllectionViewCell.BindSubscriptions();
 

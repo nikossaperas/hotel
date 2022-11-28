@@ -16,7 +16,13 @@ namespace Hotel.iOS.CustomViews
 		UIKit.UIImageView ProductOneImageView { get; set; }
 
 		[Outlet]
+		UIKit.UITextView ProductOneTextView { get; set; }
+
+		[Outlet]
 		UIKit.UIImageView ProductTwoImageView { get; set; }
+
+		[Outlet]
+		UIKit.UITextView ProductTwoTextView { get; set; }
 		
 		void ReleaseDesignerOutlets ()
 		{
@@ -28,6 +34,16 @@ namespace Hotel.iOS.CustomViews
 			if (ProductTwoImageView != null) {
 				ProductTwoImageView.Dispose ();
 				ProductTwoImageView = null;
+			}
+
+			if (ProductOneTextView != null) {
+				ProductOneTextView.Dispose ();
+				ProductOneTextView = null;
+			}
+
+			if (ProductTwoTextView != null) {
+				ProductTwoTextView.Dispose ();
+				ProductTwoTextView = null;
 			}
 		}
 	}
