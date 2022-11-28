@@ -129,9 +129,9 @@
 
             <Button
                 android:id="@+id/activity_wine_request_category_button_zero"
-                android:layout_width="72dp"
-                android:layout_height="72dp"
-                android:text="Whites"
+                android:layout_width="92dp"
+                android:layout_height="92dp"
+                android:text="Beverages"
                 android:textAllCaps="false"
                 android:paddingBottom="18dp"
                 android:paddingLeft="5dp"
@@ -149,16 +149,16 @@
 
             <Button
                 android:id="@+id/activity_wine_request_category_button_one"
-                android:layout_width="72dp"
-                android:layout_height="72dp"
-                android:text="Champagnes"
+                android:layout_width="92dp"
+                android:layout_height="92dp"
+                android:text="Refreshments"
                 android:autoSizeTextType="uniform"
                 android:autoSizeMinTextSize="5sp"
                 android:autoSizeMaxTextSize="14sp"
                 android:autoSizeStepGranularity="2sp"
                 android:textAllCaps="false"
-                android:paddingLeft="5dp"
-                android:paddingRight="5dp"
+                android:paddingLeft="0dp"
+                android:paddingRight="0dp"
                 android:paddingBottom="18dp"
                 android:textColor="@color/colorPrimaryDark"
                 android:background="@drawable/speech_bubble_answer"
@@ -171,9 +171,9 @@
 
             <Button
                 android:id="@+id/activity_wine_request_category_button_two"
-                android:layout_width="72dp"
-                android:layout_height="72dp"
-                android:text="Reds"
+                android:layout_width="92dp"
+                android:layout_height="92dp"
+                android:text="Water"
                 android:textAllCaps="false"
                 android:paddingLeft="5dp"
                 android:paddingRight="5dp"
@@ -189,9 +189,9 @@
 
             <Button
                 android:id="@+id/activity_wine_request_category_button_three"
-                android:layout_width="72dp"
-                android:layout_height="72dp"
-                android:text="Cocktails"
+                android:layout_width="92dp"
+                android:layout_height="92dp"
+                android:text="Alcohol"
                 android:textAllCaps="false"
                 android:paddingLeft="5dp"
                 android:paddingRight="5dp"
