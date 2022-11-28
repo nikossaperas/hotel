@@ -142,8 +142,8 @@ namespace Hotel.Droid.Activities
 				return;
 
 			ResetSelectedCategoryButton();
-			this.SelectedCategoryIndex = 2;
-			SetSelectedCategoryButton(2);
+			this.SelectedCategoryIndex = 1;
+			SetSelectedCategoryButton(1);
 			ShowCategoryProducts();
 		}
 
