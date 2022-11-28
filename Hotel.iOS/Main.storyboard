@@ -4770,14 +4770,14 @@
                                             <constraint firstAttribute="height" constant="44" id="EEv-di-sGg"/>
                                         </constraints>
                                         <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="16"/>
-                                        <state key="normal" title="Cigarettes &amp; Cigars">
+                                        <state key="normal" title="Pharmaceutical Products">
                                             <color key="titleColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
                                         </state>
                                     </button>
                                 </subviews>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             </stackView>
-                            <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" alignment="bottom" spacing="22" translatesAutoresizingMaskIntoConstraints="NO" id="J8f-TO-vzr" userLabel="Stack View Two">
+                            <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" distribution="fillEqually" alignment="bottom" spacing="22" translatesAutoresizingMaskIntoConstraints="NO" id="J8f-TO-vzr" userLabel="Stack View Two">
                                 <rect key="frame" x="22" y="114" width="370" height="44"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="LO9-R6-Vuu" userLabel="One Button">
@@ -4806,7 +4806,7 @@
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             </stackView>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8Vx-au-owN" userLabel="Title Label">
-                                <rect key="frame" x="22" y="170" width="370" height="44"/>
+                                <rect key="frame" x="22" y="115" width="370" height="44"/>
                                 <color key="backgroundColor" red="0.74509803919999995" green="0.80000000000000004" blue="0.85882352939999995" alpha="1" colorSpace="calibratedRGB"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="44" id="qbd-Al-EIi"/>
@@ -4816,7 +4816,7 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="LsT-My-sfG">
-                                <rect key="frame" x="0.0" y="225" width="414" height="637"/>
+                                <rect key="frame" x="0.0" y="170" width="414" height="692"/>
                                 <color key="backgroundColor" red="1" green="1" blue="0.96078431369999995" alpha="1" colorSpace="calibratedRGB"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="HotelShopProductsTableViewCell" rowHeight="235" id="6cW-Jd-DAi" customClass="HotelShopProductsTableViewCell">
@@ -4921,7 +4921,7 @@
                                 </prototypes>
                             </tableView>
                             <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" style="whiteLarge" translatesAutoresizingMaskIntoConstraints="NO" id="mTZ-u9-gOk" userLabel="Hotel Shop Loading Activity Indicator">
-                                <rect key="frame" x="188.5" y="525" width="37" height="37"/>
+                                <rect key="frame" x="188.5" y="497.5" width="37" height="37"/>
                                 <color key="color" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="deviceRGB"/>
                             </activityIndicatorView>
                             <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="VA7-gj-df9" userLabel="Hotel Shop Basket Button">
@@ -4950,7 +4950,7 @@
                             <constraint firstItem="mTZ-u9-gOk" firstAttribute="centerX" secondItem="LsT-My-sfG" secondAttribute="centerX" id="s01-tL-XM7"/>
                             <constraint firstItem="LsT-My-sfG" firstAttribute="top" secondItem="8Vx-au-owN" secondAttribute="bottom" constant="11" id="sIN-Aa-AYJ"/>
                             <constraint firstItem="LsT-My-sfG" firstAttribute="bottom" secondItem="HvR-st-FYs" secondAttribute="top" id="tW4-dO-CQ1"/>
-                            <constraint firstItem="8Vx-au-owN" firstAttribute="top" secondItem="J8f-TO-vzr" secondAttribute="bottom" constant="12" id="zKk-H1-5go"/>
+                            <constraint firstItem="8Vx-au-owN" firstAttribute="top" secondItem="mcf-9i-zJR" secondAttribute="bottom" constant="12" id="zKk-H1-5go"/>
                         </constraints>
                     </view>
                     <connections>
