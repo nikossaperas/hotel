@@ -1428,7 +1428,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" bounces="NO" showsHorizontalScrollIndicator="NO" bouncesZoom="NO" translatesAutoresizingMaskIntoConstraints="NO" id="uJ7-JJ-rFf">
-                                <rect key="frame" x="0.0" y="92" width="414" height="721"/>
+                                <rect key="frame" x="0.0" y="211" width="414" height="474"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="pc0-UT-Uqg" userLabel="Content View">
                                         <rect key="frame" x="0.0" y="0.0" width="414" height="474"/>
@@ -2094,9 +2094,8 @@
                         <color key="backgroundColor" red="0.99995630979537997" green="0.99902325868606601" blue="0.96872073411941495" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
                             <constraint firstItem="uJ7-JJ-rFf" firstAttribute="leading" secondItem="16135" secondAttribute="leading" id="AiT-Yy-a03"/>
-                            <constraint firstItem="uJ7-JJ-rFf" firstAttribute="top" secondItem="16131" secondAttribute="bottom" id="QHq-Ob-FAy"/>
+                            <constraint firstItem="uJ7-JJ-rFf" firstAttribute="centerY" secondItem="16135" secondAttribute="centerY" id="VdQ-Ps-2gu"/>
                             <constraint firstItem="uJ7-JJ-rFf" firstAttribute="trailing" secondItem="16135" secondAttribute="trailing" id="utr-SI-QaJ"/>
-                            <constraint firstItem="uJ7-JJ-rFf" firstAttribute="bottom" secondItem="16132" secondAttribute="top" id="xxk-B0-EZ8"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="Title" id="16155"/>
@@ -2105,6 +2104,7 @@
                         <outlet property="AmenitiesRequestUIButton" destination="Ene-Ve-iup" id="name-outlet-Ene-Ve-iup"/>
                         <outlet property="BaggageRequestUIButton" destination="Cso-M8-8wW" id="name-outlet-Cso-M8-8wW"/>
                         <outlet property="BreakfastInBedUIButton" destination="5bc-nF-gpf" id="name-outlet-5bc-nF-gpf"/>
+                        <outlet property="CenterScrollViewNSLayoutConstraint" destination="VdQ-Ps-2gu" id="TMj-vg-F0u"/>
                         <outlet property="CoctailUIButton" destination="brD-ED-06Q" id="name-outlet-brD-ED-06Q"/>
                         <outlet property="DoNotDisturbUIButton" destination="5xu-Th-tA5" id="name-outlet-5xu-Th-tA5"/>
                         <outlet property="EarlyCheckInUIButton" destination="b3K-dQ-RaI" id="name-outlet-b3K-dQ-RaI"/>

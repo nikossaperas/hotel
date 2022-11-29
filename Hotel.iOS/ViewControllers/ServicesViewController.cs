@@ -32,6 +32,9 @@ namespace Hotel.iOS
 
         private void Initialize()
         {
+            var navigationBarHeight = this.NavigationController.NavigationBar.Frame.Size.Height;
+            this.CenterScrollViewNSLayoutConstraint.Constant = -(navigationBarHeight/2);
+
             this.RoomServicesUIView.Layer.CornerRadius = 4;
             this.RoomServicesUIView.Layer.BorderColor = UIHelpers.GetCGColorFromRGB(27f, 49f, 71f);
             this.RoomServicesUIView.Layer.BorderWidth = 1.5f;
