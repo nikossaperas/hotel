@@ -86,7 +86,10 @@ namespace Hotel.Droid.Activities
 			if (this.WinesRecycler.GetLayoutManager() == null)
 				this.WinesRecycler.SetLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.Horizontal, false));
 
-			this.WinesRecycler.SaveEnabled = true;
+            if (this.WinesRecycler.GetOnFlingListener() == null)
+                new PagerSnapHelper().AttachToRecyclerView(this.WinesRecycler);
+
+            this.WinesRecycler.SaveEnabled = true;
 
 			this.GoToBasketButton.BackgroundTintList = new Android.Content.Res.ColorStateList(UIHelper.GetStates(),
 			new int[]
