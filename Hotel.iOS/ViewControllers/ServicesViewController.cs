@@ -92,6 +92,7 @@ namespace Hotel.iOS
             this.SunbedRequestUIButton.TouchUpInside += SunbedRequestUIButton_TouchUpInside;
             this.HotelShopUIBotton.TouchUpInside += HotelShopUIBotton_TouchUpInside;
             this.CoctailUIButton.TouchUpInside += CoctailUIButton_TouchUpInside;
+            this.ACOnDemandUIButton.TouchUpInside += ACOnDemandUIButton_TouchUpInside;
 
             base.BindSubscriptions();
         }
@@ -126,6 +127,15 @@ namespace Hotel.iOS
             }
         }
 
+        private void ACOnDemandUIButton_TouchUpInside(object sender, EventArgs e)
+        {
+            if (this.ClickButtonRequlator.GetAndSet(nameof(ServicesViewController), preventOtherClicks: true))
+                return;
+
+            ServicesProvider.BreakfastRequestBasket.ClearBasket();
+            GoToViewController(iOSEnums.Controllers.BreakfastRequestViewController);
+        }
+
         private void CoctailUIButton_TouchUpInside(object sender, EventArgs e)
         {
             if (this.ClickButtonRequlator.GetAndSet(nameof(ServicesViewController), preventOtherClicks: true))
@@ -143,12 +153,14 @@ namespace Hotel.iOS
             GoToViewController(iOSEnums.Controllers.HotelShopViewController);
         }
 
-        private void SunbedRequestUIButton_TouchUpInside(object sender, EventArgs e)
+        private async void SunbedRequestUIButton_TouchUpInside(object sender, EventArgs e)
         {
             if (this.ClickButtonRequlator.GetAndSet(nameof(ServicesViewController), preventOtherClicks: true))
                 return;
 
-            GoToViewController(iOSEnums.Controllers.SunbedRequestViewController);
+            //Once a user has granted (or denied) permissions by responding to the original permission request dialog,
+            //the only way that the permissions can be changed is by the user themselves using the device settings app.
+            await CheckLocationPermissions();
         }
 
         private void MealRequestUIButton_TouchUpInside(object sender, EventArgs e)
@@ -218,7 +230,7 @@ namespace Hotel.iOS
                 return;
 
             ServicesProvider.BreakfastRequestBasket.ClearBasket();
-            GoToViewController(iOSEnums.Controllers.BreakfastRequestViewController);
+            GoToViewController(iOSEnums.Controllers.AmenitiesRequestViewController);
         }
 
         private void BaggageRequestUIButton_TouchUpInside(object sender, EventArgs e)
@@ -252,6 +264,7 @@ namespace Hotel.iOS
             this.SunbedRequestUIButton.TouchUpInside -= SunbedRequestUIButton_TouchUpInside;
             this.HotelShopUIBotton.TouchUpInside -= HotelShopUIBotton_TouchUpInside;
             this.CoctailUIButton.TouchUpInside -= CoctailUIButton_TouchUpInside;
+            this.ACOnDemandUIButton.TouchUpInside -= ACOnDemandUIButton_TouchUpInside;
 
             this.ClickButtonRequlator?.Dispose();
             this.ClickButtonRequlator = null;

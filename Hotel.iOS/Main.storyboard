@@ -1431,7 +1431,7 @@
                                 <rect key="frame" x="0.0" y="92" width="414" height="721"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="pc0-UT-Uqg" userLabel="Content View">
-                                        <rect key="frame" x="0.0" y="0.0" width="414" height="634"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="414" height="474"/>
                                         <subviews>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Room Services" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="wEI-fb-ylD" userLabel="Room Services Label">
                                                 <rect key="frame" x="11" y="22" width="392" height="22"/>
@@ -1443,7 +1443,7 @@
                                                 <nil key="highlightedColor"/>
                                             </label>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="geK-za-lFY" userLabel="Room Services Wrapper View">
-                                                <rect key="frame" x="11" y="55" width="392" height="262"/>
+                                                <rect key="frame" x="11" y="55" width="392" height="182"/>
                                                 <subviews>
                                                     <stackView opaque="NO" contentMode="scaleAspectFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="amZ-sK-yuu" userLabel="First Horizontal Stack View">
                                                         <rect key="frame" x="0.0" y="11" width="392" height="80"/>
@@ -1504,10 +1504,10 @@
                                                                                     <constraint firstAttribute="height" constant="44" id="xCl-lu-9EQ"/>
                                                                                 </constraints>
                                                                                 <color key="tintColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                                                <state key="normal" title="Button" image="BreakfastInBed"/>
+                                                                                <state key="normal" title="Button" image="Amenities"/>
                                                                             </button>
-                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Breakfast Request" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="EFh-Xr-CFM" userLabel="Breakfast In Bed Label">
-                                                                                <rect key="frame" x="28" y="57" width="140.5" height="22"/>
+                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Amenities" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="EFh-Xr-CFM" userLabel="Breakfast In Bed Label">
+                                                                                <rect key="frame" x="60.5" y="57" width="75" height="22"/>
                                                                                 <constraints>
                                                                                     <constraint firstAttribute="height" constant="22" id="hEb-WZ-s24"/>
                                                                                 </constraints>
@@ -1599,10 +1599,10 @@
                                                                                     <constraint firstAttribute="height" constant="44" id="iP4-Rw-Uq3"/>
                                                                                 </constraints>
                                                                                 <color key="tintColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                                                <state key="normal" title="Button" image="AirCondition"/>
+                                                                                <state key="normal" title="Button" image="BreakfastInBed"/>
                                                                             </button>
-                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="A/C On Demand" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="k9r-cd-PPt" userLabel="AirCondition Label">
-                                                                                <rect key="frame" x="35.5" y="57" width="125.5" height="22"/>
+                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Breakfast" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="k9r-cd-PPt" userLabel="AirCondition Label">
+                                                                                <rect key="frame" x="62" y="57" width="72.5" height="22"/>
                                                                                 <constraints>
                                                                                     <constraint firstAttribute="height" constant="22" id="McB-vr-xl7"/>
                                                                                 </constraints>
@@ -1633,15 +1633,15 @@
                                                             <constraint firstAttribute="height" constant="80" id="ZaO-Xj-woV"/>
                                                         </constraints>
                                                     </stackView>
-                                                    <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="F3t-u0-xda" userLabel="Third Horizontal Stack View">
-                                                        <rect key="frame" x="0.0" y="171" width="392" height="80"/>
+                                                    <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="F3t-u0-xda" userLabel="Third Horizontal Stack View">
+                                                        <rect key="frame" x="0.0" y="171" width="392" height="0.0"/>
                                                         <subviews>
                                                             <view contentMode="scaleToFill" id="I1n-Y8-s3r" userLabel="Extra Amenities Request View">
-                                                                <rect key="frame" x="0.0" y="0.0" width="196" height="80"/>
+                                                                <rect key="frame" x="0.0" y="0.0" width="196" height="0.0"/>
                                                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                                 <subviews>
                                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="QV5-gf-rQa" userLabel="Extra Amenities Request Button Label Wrapper View">
-                                                                        <rect key="frame" x="0.0" y="5" width="196" height="70"/>
+                                                                        <rect key="frame" x="0.0" y="-35" width="196" height="70"/>
                                                                         <subviews>
                                                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Ene-Ve-iup" userLabel="Extra Amenities Request Button">
                                                                                 <rect key="frame" x="76" y="13" width="44" height="44"/>
@@ -1680,11 +1680,11 @@
                                                                 </constraints>
                                                             </view>
                                                             <view contentMode="scaleToFill" id="3Pf-BN-PMa" userLabel="Meal Request Wrapper View">
-                                                                <rect key="frame" x="196" y="0.0" width="196" height="80"/>
+                                                                <rect key="frame" x="196" y="0.0" width="196" height="0.0"/>
                                                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                                 <subviews>
                                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="l5q-s2-Juz" userLabel="Meal Request Button Label Wrapper View">
-                                                                        <rect key="frame" x="0.0" y="5" width="196" height="70"/>
+                                                                        <rect key="frame" x="0.0" y="-35" width="196" height="70"/>
                                                                         <subviews>
                                                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="hhq-x4-y1D" userLabel="Meal Request Button">
                                                                                 <rect key="frame" x="76" y="13" width="44" height="44"/>
@@ -1724,7 +1724,7 @@
                                                             </view>
                                                         </subviews>
                                                         <constraints>
-                                                            <constraint firstAttribute="height" constant="80" id="k6o-4W-CrB"/>
+                                                            <constraint firstAttribute="height" id="k6o-4W-CrB"/>
                                                         </constraints>
                                                     </stackView>
                                                 </subviews>
@@ -1737,7 +1737,7 @@
                                                     <constraint firstItem="amZ-sK-yuu" firstAttribute="width" secondItem="geK-za-lFY" secondAttribute="width" id="DbT-hd-XvF"/>
                                                     <constraint firstItem="F3t-u0-xda" firstAttribute="width" secondItem="geK-za-lFY" secondAttribute="width" id="HvC-u7-YXI"/>
                                                     <constraint firstItem="amZ-sK-yuu" firstAttribute="trailing" secondItem="geK-za-lFY" secondAttribute="trailing" id="JZA-MA-gx4"/>
-                                                    <constraint firstAttribute="height" constant="262" id="M9b-MW-4ue"/>
+                                                    <constraint firstAttribute="height" constant="182" id="M9b-MW-4ue"/>
                                                     <constraint firstItem="amZ-sK-yuu" firstAttribute="leading" secondItem="geK-za-lFY" secondAttribute="leading" id="SAj-lx-MiL"/>
                                                     <constraint firstItem="M5E-wv-dap" firstAttribute="leading" secondItem="geK-za-lFY" secondAttribute="leading" id="dzQ-UY-qvu"/>
                                                     <constraint firstItem="M5E-wv-dap" firstAttribute="top" secondItem="amZ-sK-yuu" secondAttribute="bottom" id="ftS-6k-w99"/>
@@ -1747,7 +1747,7 @@
                                                 </constraints>
                                             </view>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Hotel Services" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Rha-v7-D6E" userLabel="Hotel Services Label">
-                                                <rect key="frame" x="11" y="339" width="392" height="22"/>
+                                                <rect key="frame" x="11" y="259" width="392" height="22"/>
                                                 <constraints>
                                                     <constraint firstAttribute="height" constant="22" id="QHi-ux-hcf"/>
                                                 </constraints>
@@ -1756,7 +1756,7 @@
                                                 <nil key="highlightedColor"/>
                                             </label>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Ca1-Jj-xTo" userLabel="Hotel Services Wrapper View">
-                                                <rect key="frame" x="11" y="372" width="392" height="262"/>
+                                                <rect key="frame" x="11" y="292" width="392" height="182"/>
                                                 <subviews>
                                                     <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="aAn-hk-R8n" userLabel="First Horizontal Stack View">
                                                         <rect key="frame" x="0.0" y="11" width="392" height="80"/>
@@ -1774,10 +1774,10 @@
                                                                                     <constraint firstAttribute="width" constant="44" id="uDF-LW-9S4"/>
                                                                                 </constraints>
                                                                                 <color key="tintColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                                                <state key="normal" title="Button" image="Sunbed"/>
+                                                                                <state key="normal" title="Button" image="TransferRequest"/>
                                                                             </button>
-                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Sunbed Request" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1DB-Kk-Ty0" userLabel="Sunbed Label">
-                                                                                <rect key="frame" x="34.5" y="57" width="127.5" height="22"/>
+                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Transfer" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1DB-Kk-Ty0" userLabel="Sunbed Label">
+                                                                                <rect key="frame" x="67.5" y="57" width="61" height="22"/>
                                                                                 <constraints>
                                                                                     <constraint firstAttribute="height" constant="22" id="KFT-en-xHd"/>
                                                                                 </constraints>
@@ -1946,15 +1946,15 @@
                                                             <constraint firstAttribute="height" constant="80" id="Ejb-cP-Wtd"/>
                                                         </constraints>
                                                     </stackView>
-                                                    <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="BFb-Zt-7eQ" userLabel="Third Horizontal Stack View">
-                                                        <rect key="frame" x="0.0" y="171" width="392" height="80"/>
+                                                    <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="BFb-Zt-7eQ" userLabel="Third Horizontal Stack View">
+                                                        <rect key="frame" x="0.0" y="171" width="392" height="0.0"/>
                                                         <subviews>
                                                             <view contentMode="scaleToFill" id="c78-GR-1V0" userLabel="Baggage Request View">
-                                                                <rect key="frame" x="0.0" y="0.0" width="196" height="80"/>
+                                                                <rect key="frame" x="0.0" y="0.0" width="196" height="0.0"/>
                                                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                                 <subviews>
                                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ImC-a8-z7X" userLabel="Baggage Request Button Label Wrapper View">
-                                                                        <rect key="frame" x="0.0" y="5" width="196" height="70"/>
+                                                                        <rect key="frame" x="0.0" y="-35" width="196" height="70"/>
                                                                         <subviews>
                                                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Cso-M8-8wW" userLabel="Baggage Request Button">
                                                                                 <rect key="frame" x="76" y="13" width="44" height="44"/>
@@ -1993,11 +1993,11 @@
                                                                 </constraints>
                                                             </view>
                                                             <view contentMode="scaleToFill" id="V9h-wH-JFQ" userLabel="Transfer Request View">
-                                                                <rect key="frame" x="196" y="0.0" width="196" height="80"/>
+                                                                <rect key="frame" x="196" y="0.0" width="196" height="0.0"/>
                                                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                                 <subviews>
                                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="OIq-QB-IRz" userLabel="Transfer Request Button Label Wrapper View">
-                                                                        <rect key="frame" x="0.0" y="5" width="196" height="70"/>
+                                                                        <rect key="frame" x="0.0" y="-35" width="196" height="70"/>
                                                                         <subviews>
                                                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="aRb-Py-R7w" userLabel="Transfer Request Button">
                                                                                 <rect key="frame" x="76" y="13" width="44" height="44"/>
@@ -2037,7 +2037,7 @@
                                                             </view>
                                                         </subviews>
                                                         <constraints>
-                                                            <constraint firstAttribute="height" constant="80" id="itz-NG-4G3"/>
+                                                            <constraint firstAttribute="height" id="itz-NG-4G3"/>
                                                         </constraints>
                                                     </stackView>
                                                 </subviews>
@@ -2046,7 +2046,7 @@
                                                     <constraint firstItem="BFb-Zt-7eQ" firstAttribute="trailing" secondItem="Ca1-Jj-xTo" secondAttribute="trailing" id="2sb-a7-F1h"/>
                                                     <constraint firstItem="LVt-xD-tpe" firstAttribute="width" secondItem="Ca1-Jj-xTo" secondAttribute="width" id="BHM-hR-iBp"/>
                                                     <constraint firstItem="LVt-xD-tpe" firstAttribute="trailing" secondItem="Ca1-Jj-xTo" secondAttribute="trailing" id="DZj-hE-efE"/>
-                                                    <constraint firstAttribute="height" constant="262" id="NGI-B7-Ual"/>
+                                                    <constraint firstAttribute="height" constant="182" id="NGI-B7-Ual"/>
                                                     <constraint firstItem="LVt-xD-tpe" firstAttribute="leading" secondItem="Ca1-Jj-xTo" secondAttribute="leading" id="R5b-fs-Hqy"/>
                                                     <constraint firstItem="BFb-Zt-7eQ" firstAttribute="width" secondItem="Ca1-Jj-xTo" secondAttribute="width" id="SIo-aT-J3i"/>
                                                     <constraint firstItem="BFb-Zt-7eQ" firstAttribute="top" secondItem="LVt-xD-tpe" secondAttribute="bottom" id="VaO-3c-s24"/>
@@ -7985,7 +7985,6 @@
     </scenes>
     <resources>
         <image name="Account" width="25" height="25"/>
-        <image name="AirCondition" width="410" height="410"/>
         <image name="Amenities" width="410" height="410"/>
         <image name="Back" width="308" height="308"/>
         <image name="Baggage" width="410" height="410"/>
@@ -8034,7 +8033,6 @@
         <image name="Souvenirs" width="556.5" height="372.5"/>
         <image name="SpeechBubbleAnswer" width="119.5" height="119.5"/>
         <image name="SplashLogo" width="384" height="384"/>
-        <image name="Sunbed" width="410" height="410"/>
         <image name="ThingsToDo" width="32" height="32"/>
         <image name="TopSunbed" width="184" height="184"/>
         <image name="TransferRequest" width="410" height="410"/>
