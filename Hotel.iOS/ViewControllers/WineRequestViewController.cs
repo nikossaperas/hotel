@@ -731,7 +731,7 @@ namespace Hotel.iOS
                 int? productsCount = this.BarProducts.ProductCategories.FirstOrDefault(c => c.Index == this.SelectedCategoryIndex)?.Products?.Count();
                 if (productsCount != null)
                 {
-                    var result = productsCount <= 1 ? (int)productsCount : (int)Math.Ceiling((decimal)(productsCount / 2));
+                    var result = productsCount <= 1 ? (int)productsCount : (int)Math.Ceiling((decimal)(productsCount / 2.0));
                     return result;
                 }
                 else
