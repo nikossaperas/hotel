@@ -337,7 +337,7 @@ namespace Hotel.iOS
                 (this.WinesCollectionView.DataSource as BarproductsViewDataSource)?.SetModel(new BarProducts() { ProductCategories = new List<BarProductCategory>() });
 
             this.WinesCollectionView.ReloadData();
-            
+
             BarProducts barProducts = ServicesProvider.WineRequestBasket.GetMenuModel();
             if (barProducts?.ProductCategories == null || this.SelectedCategoryIndex == null)
             {
@@ -354,8 +354,8 @@ namespace Hotel.iOS
             (this.WinesCollectionView.DataSource as BarproductsViewDataSource)?.SetModel(barProducts.Clone());
             (this.WinesCollectionView.DataSource as BarproductsViewDataSource)?.SetSelectedCategoryIndex((int)this.SelectedCategoryIndex);
 
-            if((this.WinesCollectionView.DataSource as BarproductsViewDataSource).GetCategoryProductsCount() > 0)
-             this.WinesCollectionView.ScrollToItem(NSIndexPath.FromRowSection(default, default), UICollectionViewScrollPosition.CenteredHorizontally, false);
+            if ((this.WinesCollectionView.DataSource as BarproductsViewDataSource).GetCategoryProductsCount() > 0)
+                this.WinesCollectionView.ScrollToItem(NSIndexPath.FromRowSection(default, default), UICollectionViewScrollPosition.CenteredHorizontally, false);
 
             this.WinesCollectionView.ReloadData();
         }
@@ -565,7 +565,7 @@ namespace Hotel.iOS
                 if (this.BarProductsCell.TextViewOne == null)
                     return;
 
-                string displayTitle = title.Trim();
+                string displayTitle = title?.Trim() ?? string.Empty;
                 if (displayTitle.Contains(" "))
                 {
                     displayTitle = displayTitle.Remove(displayTitle.IndexOf(' ')) + "\n" + displayTitle.Substring(displayTitle.IndexOf(' ') + 1);
@@ -579,7 +579,7 @@ namespace Hotel.iOS
                 if (this.BarProductsCell.TextViewTwo == null)
                     return;
 
-                string displayTitle = title.Trim();
+                string displayTitle = title?.Trim() ?? string.Empty;
                 if (displayTitle.Contains(" "))
                 {
                     displayTitle = displayTitle.Remove(displayTitle.IndexOf(' ')) + "\n" + displayTitle.Substring(displayTitle.IndexOf(' ') + 1);
@@ -761,7 +761,7 @@ namespace Hotel.iOS
                 int? productsCount = this.BarProducts.ProductCategories.FirstOrDefault(c => c.Index == this.SelectedCategoryIndex)?.Products?.Count();
                 if (productsCount != null)
                 {
-                    var result = productsCount <= 1 ? (int)productsCount : (int)Math.Ceiling((decimal)(productsCount / 2));
+                    var result = productsCount <= 1 ? (int)productsCount : (int)Math.Ceiling((decimal)(productsCount / 2.0));
                     return result;
                 }
                 else

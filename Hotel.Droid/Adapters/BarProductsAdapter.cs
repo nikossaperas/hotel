@@ -163,7 +163,7 @@ namespace Hotel.Droid.Adapters
 
         private void SetTitleOne(BarProductViewHolder itemHolder, string title)
         {
-            string displayTitle = title.Trim();
+            string displayTitle = title?.Trim() ?? string.Empty;
             if (displayTitle.Contains(" "))
                 displayTitle = displayTitle.Remove(displayTitle.IndexOf(' ')) + "\n" + displayTitle.Substring(displayTitle.IndexOf(' ') + 1);
 
@@ -217,11 +217,26 @@ namespace Hotel.Droid.Adapters
 
         private void SetTitleTwo(BarProductViewHolder itemHolder, string title)
         {
-            string displayTitle = title.Trim();
+            string displayTitle = title?.Trim() ?? string.Empty;
             if (displayTitle.Contains(" "))
                 displayTitle = displayTitle.Remove(displayTitle.IndexOf(' ')) + "\n" + displayTitle.Substring(displayTitle.IndexOf(' ') + 1);
 
             itemHolder.TextViewTwo.Text = displayTitle;
+        }
+
+        public override int ItemCount
+        {
+            get
+            {
+                int? productsCount = this.BarProducts.ProductCategories.FirstOrDefault(c => c.Index == this.SelectedCategoryIndex)?.Products?.Count();
+                if (productsCount != null)
+                {
+                    var result = productsCount <= 1 ? (int)productsCount : (int)Math.Ceiling((decimal)(productsCount / 2.0));
+                    return result;
+                }
+                else
+                    return 0;
+            }
         }
 
         public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int viewType)
@@ -234,21 +249,6 @@ namespace Hotel.Droid.Adapters
         {
             (holder as BarProductViewHolder)?.DisposeSubscriptions();
             base.OnViewRecycled(holder);
-        }
-
-        public override int ItemCount
-        {
-            get
-            {
-                int? productsCount = this.BarProducts.ProductCategories.FirstOrDefault(c => c.Index == this.SelectedCategoryIndex)?.Products?.Count();
-                if (productsCount != null)
-                {
-                    var result = productsCount <= 1 ? (int)productsCount : (int)Math.Ceiling((decimal)(productsCount / 2));
-                    return result;
-                }
-                else
-                    return 0;
-            }
         }
 
         public override int GetItemViewType(int position)
