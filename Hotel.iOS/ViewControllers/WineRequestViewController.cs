@@ -28,7 +28,7 @@ namespace Hotel.iOS
         private int? SelectedCategoryIndex { get; set; }
         private HotelBarConfiguration HotelBarConfiguration { get; set; }
         private UILabel BasketItemsCountBadgeUILabel { get; set; }
-
+        public NSIndexPath WineRequestCollectionViewSelectedIndex { get; set; }
 
         public WineRequestViewController(IntPtr handle) : base(handle)
         {
@@ -71,6 +71,8 @@ namespace Hotel.iOS
             this.WinesCollectionView.PagingEnabled = true;
             this.WinesCollectionView.ClipsToBounds = true;
             this.WinesCollectionView.ScrollEnabled = true;
+
+            this.WineRequestCollectionViewSelectedIndex = NSIndexPath.FromRowSection(default, default);
         }
 
         public override void ViewWillAppear(bool animated)
@@ -89,6 +91,8 @@ namespace Hotel.iOS
             base.ViewWillDisappear(animated);
             DisposeSubscriptions();
 
+            this.WineRequestCollectionViewSelectedIndex = this.WinesCollectionView?.IndexPathsForVisibleItems?.FirstOrDefault();
+
             if (this.IsMovingFromParentViewController)
                 this.View.DisposeEx();
         }
@@ -103,6 +107,8 @@ namespace Hotel.iOS
 
         public override void DeActivated()
         {
+            this.WineRequestCollectionViewSelectedIndex = this.WinesCollectionView?.IndexPathsForVisibleItems?.FirstOrDefault();
+
             DisposeSubscriptions();
             base.DeActivated();
         }
@@ -290,6 +296,7 @@ namespace Hotel.iOS
             ResetSelectedCategoryButton();
             this.SelectedCategoryIndex = 0;
             SetSelectedCategoryButton(0);
+            this.WineRequestCollectionViewSelectedIndex = NSIndexPath.FromRowSection(default, default);
             ShowCategoryProducts();
         }
 
@@ -301,6 +308,7 @@ namespace Hotel.iOS
             ResetSelectedCategoryButton();
             this.SelectedCategoryIndex = 1;
             SetSelectedCategoryButton(1);
+            this.WineRequestCollectionViewSelectedIndex = NSIndexPath.FromRowSection(default, default);
             ShowCategoryProducts();
         }
 
@@ -312,6 +320,7 @@ namespace Hotel.iOS
             ResetSelectedCategoryButton();
             this.SelectedCategoryIndex = 2;
             SetSelectedCategoryButton(2);
+            this.WineRequestCollectionViewSelectedIndex = NSIndexPath.FromRowSection(default, default);
             ShowCategoryProducts();
         }
 
@@ -323,6 +332,7 @@ namespace Hotel.iOS
             ResetSelectedCategoryButton();
             this.SelectedCategoryIndex = 3;
             SetSelectedCategoryButton(3);
+            this.WineRequestCollectionViewSelectedIndex = NSIndexPath.FromRowSection(default, default);
             ShowCategoryProducts();
         }
 
@@ -355,9 +365,7 @@ namespace Hotel.iOS
             (this.WinesCollectionView.DataSource as BarproductsViewDataSource)?.SetSelectedCategoryIndex((int)this.SelectedCategoryIndex);
 
             if ((this.WinesCollectionView.DataSource as BarproductsViewDataSource).GetCategoryProductsCount() > 0)
-                this.WinesCollectionView.ScrollToItem(NSIndexPath.FromRowSection(default, default), UICollectionViewScrollPosition.CenteredHorizontally, false);
-
-            this.WinesCollectionView.ReloadData();
+                this.WinesCollectionView.ScrollToItem(this.WineRequestCollectionViewSelectedIndex ?? NSIndexPath.FromRowSection(default, default), UICollectionViewScrollPosition.CenteredHorizontally, false);
         }
 
         private void SetSelectedCategoryButton(int selectedIndex)
