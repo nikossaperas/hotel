@@ -11420,44 +11420,47 @@ namespace Hotel.Droid
 			// aapt resource value: 0x7F08022E
 			public const int splashhotellogo = 2131231278;
 			
+			// aapt resource value: 0x7F08022F
+			public const int splashhotellogonotification = 2131231279;
+			
 			// aapt resource value: 0x7F08022D
 			public const int splash_screen = 2131231277;
 			
-			// aapt resource value: 0x7F08022F
-			public const int Spreads = 2131231279;
-			
 			// aapt resource value: 0x7F080230
-			public const int sunbedrequest = 2131231280;
+			public const int Spreads = 2131231280;
 			
 			// aapt resource value: 0x7F080231
-			public const int Sweets = 2131231281;
+			public const int sunbedrequest = 2131231281;
 			
 			// aapt resource value: 0x7F080232
-			public const int taxi_inprogress = 2131231282;
+			public const int Sweets = 2131231282;
 			
 			// aapt resource value: 0x7F080233
-			public const int test_custom_background = 2131231283;
+			public const int taxi_inprogress = 2131231283;
 			
 			// aapt resource value: 0x7F080234
-			public const int test_level_drawable = 2131231284;
+			public const int test_custom_background = 2131231284;
 			
 			// aapt resource value: 0x7F080235
-			public const int tooltip_frame_dark = 2131231285;
+			public const int test_level_drawable = 2131231285;
 			
 			// aapt resource value: 0x7F080236
-			public const int tooltip_frame_light = 2131231286;
+			public const int tooltip_frame_dark = 2131231286;
 			
 			// aapt resource value: 0x7F080237
-			public const int top_sunbed = 2131231287;
+			public const int tooltip_frame_light = 2131231287;
 			
 			// aapt resource value: 0x7F080238
-			public const int Transportation = 2131231288;
+			public const int top_sunbed = 2131231288;
 			
 			// aapt resource value: 0x7F080239
-			public const int Welcome = 2131231289;
+			public const int Transportation = 2131231289;
 			
 			// aapt resource value: 0x7F08023A
-			public const int wine_image_loading = 2131231290;
+			public const int Welcome = 2131231290;
+			
+			// aapt resource value: 0x7F08023B
+			public const int wine_image_loading = 2131231291;
 			
 			static Drawable()
 			{

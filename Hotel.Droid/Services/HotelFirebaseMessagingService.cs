@@ -141,7 +141,7 @@ namespace Hotel.Droid.Services
                 }
 
                 NotificationCompat.Builder notificationBuilder = new NotificationCompat.Builder(ApplicationContext, "NotificationsChannel")
-                    .SetSmallIcon(Resource.Drawable.splashhotellogo)
+                    .SetSmallIcon(Resource.Drawable.splashhotellogonotification)
                     .SetContentTitle(GetNotificationTitle(eventNotificationId))
                     .SetContentText(contentText)
                     .SetAutoCancel(true)
