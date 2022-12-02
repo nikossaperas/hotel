@@ -138,6 +138,7 @@ namespace Hotel.iOS
                 {
                     case (int)HouseTableViewRows.CarouselUITableViewCell:
                         tableCell = tableView.DequeueReusableCell(HouseTableViewRows.CarouselUITableViewCell.ToString());
+                        (tableCell as CarouselUITableViewCell)?.MakeLayout(this.HouseModel);
                         (tableCell as CarouselUITableViewCell)?.BindData(this.HouseModel);
                         break;
                     case (int)HouseTableViewRows.HouseDescriptionUITableViewCell:
