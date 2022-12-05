@@ -118,7 +118,7 @@ namespace Api.Services.Tablet
             Reservation currentReservation = (await this.ReservationService.GetCurrentReservationsForRoomNumber(roomNumber.ToString())).FirstOrDefault();
 
             if (string.IsNullOrEmpty(currentReservation?.ReservationCode))
-                throw new InvalidOperationException($"{nameof(TabletService)} - Reservation for room code {roomCode} not found");
+                return GetNextImage(nextIdex);
 
             byte[] image = this.ReservationService.GetQRCodeForReservationInfoAsImageMini(currentReservation?.ReservationCode,nextIdex);
 
