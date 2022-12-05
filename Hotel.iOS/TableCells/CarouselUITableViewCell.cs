@@ -13,8 +13,8 @@ using Framework.Models;
 namespace Hotel.iOS
 {
     public partial class CarouselUITableViewCell : AbstractTableViewCell
-    { 
-        public CarouselUITableViewCell (IntPtr handle) : base (handle)
+    {
+        public CarouselUITableViewCell(IntPtr handle) : base(handle)
         {
 
         }
@@ -23,7 +23,7 @@ namespace Hotel.iOS
         {
             //Carousel
             this.CarouselUICollectionView.RegisterClassForCell(typeof(CarouselViewCell), new NSString("CarouselCellId"));
-            this.CarouselUICollectionView.DataSource = new CarouselCollectionViewDataSource(houseModel.Images?.Select(i=>new string(i)).ToList()??new List<string>());
+            this.CarouselUICollectionView.DataSource = new CarouselCollectionViewDataSource(houseModel.Images?.Select(i => new string(i)).ToList() ?? new List<string>());
             this.CarouselUICollectionView.CollectionViewLayout = new CarouselCollectionViewLayout();
             this.CarouselUICollectionView.CollectionViewLayout.RegisterClassForDecorationView(typeof(CarouselDecorationView), new NSString("CarouselDecorationView"));
             this.CarouselUICollectionView.Delegate = new CarouselCollectionViewDelegate();
@@ -31,11 +31,26 @@ namespace Hotel.iOS
             this.CarouselUICollectionView.ClipsToBounds = true;
         }
 
+        public void MakeLayout(House houseModel)
+        {
+            List<string> images = houseModel.Images?.Select(i => new string(i)).ToList() ?? new List<string>();
+            if (images.Count() == 1)
+            {
+                this.CarouselNextButton.Hidden = true;
+                this.CarouselBackButton.Hidden = true;
+            }
+            else
+            {
+                this.CarouselNextButton.Hidden = false;
+                this.CarouselBackButton.Hidden = false;
+            }
+        }
+
         public override void BindSubscriptions()
         {
             base.BindSubscriptions();
             this.CarouselNextButton.TouchUpInside += CarouselNextButton_TouchUpInside;
-            this.CarouselBackButton.TouchUpInside += CarouselBackButton_TouchUpInside;           
+            this.CarouselBackButton.TouchUpInside += CarouselBackButton_TouchUpInside;
         }
 
         private void CarouselBackButton_TouchUpInside(object sender, EventArgs e)
@@ -190,5 +205,5 @@ namespace Hotel.iOS
                 return new CGSize(UIHelpers.GetStandardImageWidth(), UIHelpers.GetStandardImageHeight());
             }
         }
-    }    
+    }
 }
