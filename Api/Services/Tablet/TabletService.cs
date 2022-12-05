@@ -44,7 +44,7 @@ namespace Api.Services.Tablet
                     if (currentTabletImage.ImageType == "QRCodeImageForRoomCode")
                     {
                         this.TabletImageCache.Set(roomCode, new TabletImage { ImageType = $"Image_{default(int)}", RoomCode = roomCode });
-                        return GetNextImage(default);
+                        return await GetNextImage(roomCode,default);
                     }
                     else
                     {
@@ -62,7 +62,7 @@ namespace Api.Services.Tablet
                         else
                         {
                             this.TabletImageCache.Set(roomCode, new TabletImage { ImageType = $"Image_{nextImageIndex}", RoomCode = roomCode });
-                            return GetNextImage(nextImageIndex);
+                            return await GetNextImage(roomCode,nextImageIndex);
                         }
                     }
                 }
@@ -92,6 +92,37 @@ namespace Api.Services.Tablet
             byte[] result = this.ImageService.GetImage(imagePath + ".png");
 
             return result;
+        }
+
+        private async Task<byte[]> GetNextImage(string roomCode, int nextIdex)
+        {
+            //Room Code will be consisted of 3 parts. The first two must be even and will be dived by 2 before evaluated in the Sum.
+            //The 3rd part can be even or odd and will not be divided.
+
+            string[] parts = roomCode.Split('-'); //246-24-7 
+
+            //firstPart = parts[0]; //ex 246/2 = 123
+            //secondPart = parts[1]; //ex 24/2 = 12 
+            //thirdPart = parts[2]; //ex 7
+            //Evaluation: 123 + 12 + 7 => Room Number 142
+
+            int roomNumber = default;
+            for (int i = 0; i < 3; i++)
+            {
+                if (i == 0 || i == 1)
+                    roomNumber += (int.Parse(parts[i])) / 2;
+                else
+                    roomNumber += int.Parse(parts[i]);
+            }
+
+            Reservation currentReservation = (await this.ReservationService.GetCurrentReservationsForRoomNumber(roomNumber.ToString())).FirstOrDefault();
+
+            if (string.IsNullOrEmpty(currentReservation?.ReservationCode))
+                throw new InvalidOperationException($"{nameof(TabletService)} - Reservation for room code {roomCode} not found");
+
+            byte[] image = this.ReservationService.GetQRCodeForReservationInfoAsImageMini(currentReservation?.ReservationCode,nextIdex);
+
+            return image;
         }
 
         private async Task<byte[]> GetQRCodeImageForRoomCode(string roomCode)

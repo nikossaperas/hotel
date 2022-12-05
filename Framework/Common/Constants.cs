@@ -9,8 +9,8 @@ namespace Framework.Common
 		public static string HotelAdministrationMail = "nikossaperas@gmail.com"; 
 		public static string MailTo = "info@hotelanatolia.gr";
 		public static string ContactPhone = "+306977485013";
-        public static int CheckInTime = 12;
-        public static int CheckOutTime = 12;
+        public static int CheckInTime = 15;
+        public static int CheckOutTime = 23;
         public static string NonCheckedInRoomNumber = "0";
         public static string GoogleMapsAPIKey = "AIzaSyBjD66NJ3e4OPXj-uj007BH1PS9QYu-22A";//TODO: This is the Google maps api key used on Develop
         public static int HotelRoomNumbers = 99;

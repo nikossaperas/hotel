@@ -28,5 +28,6 @@ namespace Api.Interfaces
 		Task<IEnumerable<Reservation>> GetAllReservationsForRoomNumber(string roomNumber);
 		Task DeleteClientECheckInKeys(string reservationCode);
 		byte[] GetQRCodeForReservationInfoAsImage(string reservationCode);
+		byte[] GetQRCodeForReservationInfoAsImageMini(string reservationCode, int imageIndex);
     }
 }
