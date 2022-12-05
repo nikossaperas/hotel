@@ -7,6 +7,7 @@ using AndroidX.RecyclerView.Widget;
 using FFImageLoading;
 using Microsoft.AppCenter.Crashes;
 using Hotel.Droid.Activities;
+using Framework.Models;
 
 namespace Hotel.Droid.ViewHolders
 {
@@ -34,8 +35,16 @@ namespace Hotel.Droid.ViewHolders
 
 		public InfoItemViewHolder(IntPtr javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
 		{
+
 		}
 
+		public void SetView(InformationItem infoItem)
+		{
+			if (string.IsNullOrEmpty(infoItem.MoreUrl))
+				this.More.Visibility = ViewStates.Gone;
+			else
+				this.More.Visibility = ViewStates.Visible;
+		}
 
 		public void BindSubscriptions()
 		{

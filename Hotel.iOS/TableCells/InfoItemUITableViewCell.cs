@@ -74,10 +74,18 @@ namespace Hotel.iOS
             this.InfoItemTitleUILabel.Text = this.InfoItem.Title;
             this.InfoItemContentUILabel.Text = this.InfoItem.Text;
 
-            if (this.InfoItem.MoreUrl.StartsWith("+30"))
+            if (string.IsNullOrEmpty(this.InfoItem.MoreUrl))
+                this.MoreLinkUITextView.Hidden = true;
+            else if (this.InfoItem.MoreUrl.StartsWith("+30"))
+            {
+                this.MoreLinkUITextView.Hidden = false;
                 this.MoreLinkUITextView.Text = "More";
+            }
             else
+            {
+                this.MoreLinkUITextView.Hidden = false;
                 this.MoreLinkUITextView.AttributedText = UIHelpers.GetHTMLHyperLinkAttributedText("More", this.InfoItem.MoreUrl);
+            }
 
             SetImage(this.InfoItem.ImageName, this.InfoItem.Id);
         }
