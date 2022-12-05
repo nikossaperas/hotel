@@ -22,21 +22,25 @@ namespace Hotel.Droid.ViewHolders
 		private InfoTypeActivity.InfoItemClickListener InfoItemClickListener;
 		private InfoTypeActivity.InfoItemShareClickListener InfoItemShareClickListener;
 
-		public InfoItemViewHolder(View itemView, InfoTypeActivity.InfoItemClickListener infoItemClickListener, InfoTypeActivity.InfoItemShareClickListener infoItemShareClickListener) : base(itemView)
+		public InfoItemViewHolder(View itemView) : base(itemView)
 		{
 			Image = itemView.FindViewById<AppCompatImageView>(Resource.Id.info_item_imageView_thumb);
 			Title = itemView.FindViewById<TextView>(Resource.Id.info_item_title_textView);
 			DescriptionText = itemView.FindViewById<TextView>(Resource.Id.info_item_text_textView);
 			More = itemView.FindViewById<TextView>(Resource.Id.textview_info_item_more);
 			Share = itemView.FindViewById<AppCompatImageView>(Resource.Id.info_item_imageView_share);
-			this.InfoItemClickListener = infoItemClickListener;
-			this.InfoItemShareClickListener = infoItemShareClickListener;
 		}
 
 		public InfoItemViewHolder(IntPtr javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
 		{
 
 		}
+
+		public void SetListeners(InfoTypeActivity.InfoItemClickListener infoItemClickListener, InfoTypeActivity.InfoItemShareClickListener infoItemShareClickListener)
+		{
+            this.InfoItemClickListener = infoItemClickListener;
+            this.InfoItemShareClickListener = infoItemShareClickListener;
+        }
 
 		public void SetView(InformationItem infoItem)
 		{
@@ -71,6 +75,7 @@ namespace Hotel.Droid.ViewHolders
 			this.Share.Click -= Share_Click;
 
 			this.InfoItemClickListener = null;
+			this.InfoItemShareClickListener = null;
 			try
 			{
 				ImageService.Instance.CancelWorkForView(this.Image);
