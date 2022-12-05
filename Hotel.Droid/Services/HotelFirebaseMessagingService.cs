@@ -95,7 +95,7 @@ namespace Hotel.Droid.Services
 
                     stackBuilder.AddNextIntentWithParentStack(notificationActivityIntent);
                     // Get the PendingIntent containing the entire back stack
-                    PendingIntent notificationPendingIntent = stackBuilder.GetPendingIntent(0, PendingIntentFlags.UpdateCurrent);
+                    PendingIntent notificationPendingIntent = stackBuilder.GetPendingIntent(0, PendingIntentFlags.UpdateCurrent | PendingIntentFlags.Immutable);
                     notificationBuilder.SetContentIntent(notificationPendingIntent);
 
                     notificationManager.Notify((int)Enums.NotificationType.RequestedService, notificationBuilder.Build());
@@ -121,7 +121,7 @@ namespace Hotel.Droid.Services
                     notificationActivityIntent.PutExtra("NotificationId", eventNotificationId.ToString());
                     notificationActivityIntent.PutExtra("NotificationMessage", contentText);
                     notificationActivityIntent.PutExtra("NotificationData", data);
-                    notificationPendingIntent = PendingIntent.GetActivity(this, 0, notificationActivityIntent, PendingIntentFlags.UpdateCurrent);
+                    notificationPendingIntent = PendingIntent.GetActivity(this, 0, notificationActivityIntent, PendingIntentFlags.UpdateCurrent | PendingIntentFlags.Immutable);
                 }
                 else
                 {
@@ -137,7 +137,7 @@ namespace Hotel.Droid.Services
                     stackBuilder.AddNextIntentWithParentStack(notificationActivityIntent);
 
                     // Get the PendingIntent containing the entire back stack
-                    notificationPendingIntent = stackBuilder.GetPendingIntent(0, PendingIntentFlags.UpdateCurrent);
+                    notificationPendingIntent = stackBuilder.GetPendingIntent(0, PendingIntentFlags.UpdateCurrent | PendingIntentFlags.Immutable);
                 }
 
                 NotificationCompat.Builder notificationBuilder = new NotificationCompat.Builder(ApplicationContext, "NotificationsChannel")
