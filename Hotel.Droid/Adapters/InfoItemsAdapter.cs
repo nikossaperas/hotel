@@ -56,6 +56,8 @@ namespace Hotel.Droid.Adapters
 
 			if (holder is InfoItemViewHolder infoItemHolder)
 			{
+				infoItemHolder.SetView(infoItem);
+
 				infoItemHolder.BindSubscriptions();
 
 				infoItemHolder.Image.SetImageDrawable(null);
