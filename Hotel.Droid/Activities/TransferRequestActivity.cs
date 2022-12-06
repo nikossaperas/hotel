@@ -853,68 +853,78 @@ namespace Hotel.Droid.Activities
             }
             else if (currentMode == Enums.TransferRequestMode.RequestTransfer)
             {
-                if (decimal.Parse(this.transferRequestCost) == 0)
-                    return;
+                CallReceptionForTranferRequest();
+                return;
 
-                if (!(await ServicesProvider.Account.ValidCheckedInReservation()))
-                {
-                    this.transferRequestDialog?.Dismiss();
-                    this.transferRequestDialog = new CustomAlertDialog(this, GetString(Resource.String.NotLoggedInText), cancelAnimation: true);
-                    this.transferRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
-                    this.transferRequestDialog.SetCancelable(true);
-                    this.transferRequestDialog.Show();
-                }
-                else if (await ServicesProvider.Account.IsCurrentDateOutsideReservationDates())
-                {
-                    this.transferRequestDialog?.Dismiss();
-                    this.transferRequestDialog = new CustomAlertDialog(this, GetString(Resource.String.ExpiredReservation), cancelAnimation: true);
-                    this.transferRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
-                    this.transferRequestDialog.SetCancelable(true);
-                    this.transferRequestDialog.Show();
-                }
-                else
-                {
-                    if (ServicesProvider.FirebaseClient.User == null)
-                    {
-                        await Task.Run(async () =>
-                        {
-                            await ServicesProvider.FirebaseClient.Authorize();
+                //if (decimal.Parse(this.transferRequestCost) == 0)
+                //    return;
 
-                            if (!(HotelApplication.Instance.GetCurrentActivity() is TransferRequestActivity) ||
-                                HotelApplication.Instance.IsAppInBackground)
-                            {
-                                return;
-                            }
+                //if (!(await ServicesProvider.Account.ValidCheckedInReservation()))
+                //{
+                //    this.transferRequestDialog?.Dismiss();
+                //    this.transferRequestDialog = new CustomAlertDialog(this, GetString(Resource.String.NotLoggedInText), cancelAnimation: true);
+                //    this.transferRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
+                //    this.transferRequestDialog.SetCancelable(true);
+                //    this.transferRequestDialog.Show();
+                //}
+                //else if (await ServicesProvider.Account.IsCurrentDateOutsideReservationDates())
+                //{
+                //    this.transferRequestDialog?.Dismiss();
+                //    this.transferRequestDialog = new CustomAlertDialog(this, GetString(Resource.String.ExpiredReservation), cancelAnimation: true);
+                //    this.transferRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
+                //    this.transferRequestDialog.SetCancelable(true);
+                //    this.transferRequestDialog.Show();
+                //}
+                //else
+                //{
+                //    if (ServicesProvider.FirebaseClient.User == null)
+                //    {
+                //        await Task.Run(async () =>
+                //        {
+                //            await ServicesProvider.FirebaseClient.Authorize();
 
-                            MainThread.BeginInvokeOnMainThread(() =>
-                                {
-                                    if (ServicesProvider.FirebaseClient.User == null)
-                                    {
+                //            if (!(HotelApplication.Instance.GetCurrentActivity() is TransferRequestActivity) ||
+                //                HotelApplication.Instance.IsAppInBackground)
+                //            {
+                //                return;
+                //            }
 
-                                        this.transferRequestDialog?.Dismiss();
-                                        this.transferRequestDialog = new CustomAlertDialog(this, GetString(Resource.String.general_error), cancelAnimation: true);
-                                        this.transferRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
-                                        this.transferRequestDialog.SetCancelable(true);
-                                        this.transferRequestDialog.Show();
-                                    }
-                                    else
-                                    {
-                                        DisableButton();
-                                        EnableProgressBar();
-                                        RequestTransfer();
-                                    }
-                                });
+                //            MainThread.BeginInvokeOnMainThread(() =>
+                //                {
+                //                    if (ServicesProvider.FirebaseClient.User == null)
+                //                    {
 
-                        });
-                    }
-                    else
-                    {
-                        DisableButton();
-                        EnableProgressBar();
-                        RequestTransfer();
-                    }
-                }
+                //                        this.transferRequestDialog?.Dismiss();
+                //                        this.transferRequestDialog = new CustomAlertDialog(this, GetString(Resource.String.general_error), cancelAnimation: true);
+                //                        this.transferRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
+                //                        this.transferRequestDialog.SetCancelable(true);
+                //                        this.transferRequestDialog.Show();
+                //                    }
+                //                    else
+                //                    {
+                //                        DisableButton();
+                //                        EnableProgressBar();
+                //                        RequestTransfer();
+                //                    }
+                //                });
+
+                //        });
+                //    }
+                //    else
+                //    {
+                //        DisableButton();
+                //        EnableProgressBar();
+                //        RequestTransfer();
+                //    }
+                //}
             }
+        }
+
+
+        private void CallReceptionForTranferRequest()
+        {
+            Intent i = new Intent(Intent.ActionDial, Android.Net.Uri.Parse("tel:" + Constants.ContactPhone));
+            StartActivity(i);
         }
 
         private void RequestTransfer()

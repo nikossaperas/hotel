@@ -515,64 +515,67 @@ namespace Hotel.iOS
 			}
 			else if (this.CurrentMode == Enums.TransferRequestMode.RequestTransfer)
 			{
-				_ = Task.Run(async () =>
-				{
-					if (!await ServicesProvider.Account.ValidCheckedInReservation())
-					{
-						MainThread.BeginInvokeOnMainThread(() =>
-						{
-							ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseVerifyYourReservationFirst);
-						});
-					}
-					else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
-					{
-						MainThread.BeginInvokeOnMainThread(() =>
-						{
-							ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.ExpiredReservation);
-						});
-					}
-					else
-					{
-						if (int.Parse(this.TransferRequestCost) <= 0)
-						{
-							return;
-						}
+                UIApplication.SharedApplication.OpenUrl(Foundation.NSUrl.FromString($"telprompt://{Framework.Common.Constants.ContactPhone}"));
+				return;
 
-						if (ServicesProvider.FirebaseClient.User == null)
-						{
-							await ServicesProvider.FirebaseClient.Authorize();
+				//_ = Task.Run(async () =>
+				//{
+				//	if (!await ServicesProvider.Account.ValidCheckedInReservation())
+				//	{
+				//		MainThread.BeginInvokeOnMainThread(() =>
+				//		{
+				//			ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseVerifyYourReservationFirst);
+				//		});
+				//	}
+				//	else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
+				//	{
+				//		MainThread.BeginInvokeOnMainThread(() =>
+				//		{
+				//			ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.ExpiredReservation);
+				//		});
+				//	}
+				//	else
+				//	{
+				//		if (int.Parse(this.TransferRequestCost) <= 0)
+				//		{
+				//			return;
+				//		}
 
-							if (!UIHelpers.IsViewControllerVisible(this))
-								return;
+				//		if (ServicesProvider.FirebaseClient.User == null)
+				//		{
+				//			await ServicesProvider.FirebaseClient.Authorize();
 
-							if (ServicesProvider.FirebaseClient.User == null)
-							{
-								MainThread.BeginInvokeOnMainThread(() =>
-								{
-									ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
-								});
-							}
-							else
-							{
-								MainThread.BeginInvokeOnMainThread(() =>
-								{
-									DisableButton();
-									EnableProgressBar();
-									RequestTransfer();
-								});
-							}
-						}
-						else
-						{
-							MainThread.BeginInvokeOnMainThread(() =>
-							{
-								DisableButton();
-								EnableProgressBar();
-								RequestTransfer();
-							});
-						}
-					}
-				});
+				//			if (!UIHelpers.IsViewControllerVisible(this))
+				//				return;
+
+				//			if (ServicesProvider.FirebaseClient.User == null)
+				//			{
+				//				MainThread.BeginInvokeOnMainThread(() =>
+				//				{
+				//					ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
+				//				});
+				//			}
+				//			else
+				//			{
+				//				MainThread.BeginInvokeOnMainThread(() =>
+				//				{
+				//					DisableButton();
+				//					EnableProgressBar();
+				//					RequestTransfer();
+				//				});
+				//			}
+				//		}
+				//		else
+				//		{
+				//			MainThread.BeginInvokeOnMainThread(() =>
+				//			{
+				//				DisableButton();
+				//				EnableProgressBar();
+				//				RequestTransfer();
+				//			});
+				//		}
+				//	}
+				//});
 			}
 		}
 
