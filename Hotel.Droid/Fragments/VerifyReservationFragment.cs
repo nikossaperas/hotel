@@ -25,6 +25,7 @@ using Framework.Common;
 using Java.Util;
 using Android.Text;
 using static Android.Icu.Text.AlphabeticIndex;
+using System.Linq;
 
 namespace Hotel.Droid.Fragments
 {
@@ -48,7 +49,7 @@ namespace Hotel.Droid.Fragments
         private Button complaintsMonitorButton;
 
         private ITextWatcher ReservationCodeEditTextWatcher;
-        
+
         private CustomAlertDialog LogOutRequestDialog { get; set; }
 
         public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
@@ -473,7 +474,7 @@ namespace Hotel.Droid.Fragments
 
             if (this.ReservationCodeEditTextWatcher != null)
                 reservationCodeEditText.RemoveTextChangedListener(this.ReservationCodeEditTextWatcher);
-            
+
             submitButton.Click += SubmitButton_Click;
             logOutButton.Click += LogOutButton_Click;
             qrCodeButton.Click += QrCodeButton_Click;
@@ -703,22 +704,31 @@ namespace Hotel.Droid.Fragments
             private WeakReference<AppCompatEditText> WeakEditText;
             private int first = 0;
             private int second;
+            int maxInputLength = 20;
 
             public ReservationCodeTextWatcher(AppCompatEditText editText)
             {
-                this.WeakEditText = new WeakReference<AppCompatEditText>(editText); 
+                this.WeakEditText = new WeakReference<AppCompatEditText>(editText);
             }
 
             //https://stackoverflow.com/questions/24956077/add-character-automatically-in-edittext-after-6-letters
             public void AfterTextChanged(IEditable s)
             {
                 AppCompatEditText _editText;
-                if(this.WeakEditText.TryGetTarget(out _editText))
+                if (this.WeakEditText.TryGetTarget(out _editText))
                 {
+                    if (!IsReservationCodeEntry(_editText.Text))
+                    {
+                        RemoveMaxLenghtFilter(_editText);
+                        return;
+                    }
+                    else
+                        AddMaxLengthFilter(_editText);
+
                     second = first;
                     first = s.Length();
 
-                    if ( (_editText.Text.Length == 6 || _editText.Text.Length == 13) && first>second)
+                    if ((_editText.Text.Length == 6 || _editText.Text.Length == 13) && first > second)
                     {
                         _editText.Text = _editText.Text + "-";
                         _editText.SetSelection(_editText.Text.Length);
@@ -728,12 +738,46 @@ namespace Hotel.Droid.Fragments
 
             public void BeforeTextChanged(Java.Lang.ICharSequence s, int start, int count, int after)
             {
-                 
+
             }
 
             public void OnTextChanged(Java.Lang.ICharSequence s, int start, int before, int count)
             {
-                 
+
+            }
+
+            private bool IsReservationCodeEntry(string text)
+            {
+                foreach (char character in text)
+                {
+                    if (char.IsDigit(character) || character == '-')
+                        continue;
+                    else
+                        return false;
+                }
+                return true;
+            }
+
+            private void AddMaxLengthFilter(AppCompatEditText _editText)
+            {
+                IInputFilter existringMaxLengthFilter = _editText.GetFilters().ToList().FirstOrDefault(filter => filter is InputFilterLengthFilter && ((InputFilterLengthFilter)filter).Max == maxInputLength);
+                if (existringMaxLengthFilter == null)
+                {
+                    List<IInputFilter> filters = _editText.GetFilters().ToList();
+                    filters.Add(new InputFilterLengthFilter(maxInputLength));
+                    _editText.SetFilters(filters.ToArray());
+                }
+            }
+
+            private void RemoveMaxLenghtFilter(AppCompatEditText _editText)
+            {
+                IInputFilter existingMaxLengthFilter = _editText.GetFilters().FirstOrDefault(filter => filter is InputFilterLengthFilter && ((InputFilterLengthFilter)filter).Max == maxInputLength);
+                if (existingMaxLengthFilter != null)
+                {
+                    List<IInputFilter> filters = _editText.GetFilters().ToList();
+                    filters.Remove(existingMaxLengthFilter);
+                    _editText.SetFilters(filters.ToArray());
+                }
             }
         }
     }
