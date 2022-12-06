@@ -840,7 +840,7 @@ namespace Hotel.Droid.Activities
             }
         }
 
-        public async void OnButtonClicked()
+        public void OnButtonClicked()
         {
             if (currentMode == Enums.TransferRequestMode.PickUp)
             {
