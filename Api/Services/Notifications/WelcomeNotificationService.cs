@@ -43,6 +43,10 @@ namespace Api.Services.Notifications
 
 				foreach (string reservationCode in todaysCheckIns.Select(ci => ci.ReservationCode))
 				{
+					var roomNumber = await ReservationsService.GetRoomNumberForReservation(reservationCode);
+					if (roomNumber == Constants.NonCheckedInRoomNumber)
+						continue;
+
 					//InstallationIds for every ReservationCode
 					IList<ClientInstallation> clientInstallations = (await ReservationsService.GetInstallationsForReservationCode(reservationCode)).ToList();
 
