@@ -109,7 +109,7 @@ function SetAndroidPlayStoreUrl() {
 	try {
 		var uniqueId = GetUniqueIdQueryStringParameter();
 		if (uniqueId != null) {
-			$(".onAndroidHref").attr("href", "https://play.google.com/store/apps/details?id=com.realtimemechanics.hotel.droid&referrer="+uniqueId);
+			$(".onAndroidHref").attr("href", "https://play.google.com/store/apps/details?id=com.realtimemechanics.anatoliahotel.droid&referrer="+uniqueId);
 		}
 	}
 	catch (exception) {
