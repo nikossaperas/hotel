@@ -56,8 +56,9 @@ namespace Hotel.Droid.Adapters
 
 			if (holder is InfoItemViewHolder infoItemHolder)
 			{
+				infoItemHolder.SetView(infoItem);
+				infoItemHolder.SetListeners(this.infoItemClickListener,this.infoItemShareClickListener);
 				infoItemHolder.BindSubscriptions();
-
 				infoItemHolder.Image.SetImageDrawable(null);
 
 				Task.Run(async () =>
@@ -89,7 +90,7 @@ namespace Hotel.Droid.Adapters
 		public override RecyclerView.ViewHolder OnCreateViewHolder(ViewGroup parent, int viewType)
 		{
 			View itemView = LayoutInflater.From(parent.Context)?.Inflate(viewType, parent, false);
-			return new InfoItemViewHolder(itemView, this.infoItemClickListener, this.infoItemShareClickListener);
+			return new InfoItemViewHolder(itemView);
 		}
 
 		public override int GetItemViewType(int position)
