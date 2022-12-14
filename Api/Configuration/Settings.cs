@@ -50,6 +50,52 @@ namespace Api.Configuration
         public double Radius { get; set; }
     }
 
+    public class MapSquareArea
+    {
+        public double TopLeftCornerLat { get; set; }
+        public double TopLeftCornerLng { get; set; }
+
+        public double TopRightCornerLat { get; set; }
+        public double TopRightCornerLng { get; set; }
+
+        public double BottomLeftCornerLat { get; set; }
+        public double BottomLeftCornerLng { get; set; }
+
+        public double BottomRightCornerLat { get; set; }
+        public double BottomRightCornerLng { get; set; }
+
+        public int X { get; set; }
+        public int Y { get; set; }
+
+        public static MapSquareArea Clone(MapSquareArea mapSquareArea)
+        {
+            return new MapSquareArea
+            {
+                X = mapSquareArea.X,
+
+                Y = mapSquareArea.Y,
+
+                TopLeftCornerLat = mapSquareArea.TopLeftCornerLat,
+                TopLeftCornerLng = mapSquareArea.TopLeftCornerLng,
+
+                TopRightCornerLat = mapSquareArea.TopRightCornerLat,
+                TopRightCornerLng = mapSquareArea.TopRightCornerLng,
+
+                BottomLeftCornerLat = mapSquareArea.BottomLeftCornerLat,
+                BottomLeftCornerLng = mapSquareArea.BottomLeftCornerLng,
+
+                BottomRightCornerLat = mapSquareArea.BottomRightCornerLat,
+                BottomRightCornerLng = mapSquareArea.BottomRightCornerLng
+            };
+        }
+    }
+
+    public class MapSquareCorner
+    {
+        public double CornerLat { get; set; }
+        public double CornerLng { get; set; }
+    }
+
     public class FirebaseSettings
     {
         public string AuthEmail { get; set; }

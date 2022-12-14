@@ -45,6 +45,7 @@
     
     <PackageReference Include="System.Data.SqlClient" Version="4.8.4" />
     <PackageReference Include="PdfLibCore.ImageSharp" Version="2.3.0" />
+    <PackageReference Include="NetTopologySuite" Version="2.5.0" />
   </ItemGroup>
 
   <ItemGroup>
@@ -80,6 +81,7 @@
     <None Remove="PdfLibCore.ImageSharp" />
     <None Remove="Services\Tablet\" />
     <None Remove="Images\Tablet\" />
+    <None Remove="NetTopologySuite" />
   </ItemGroup>
 
   <ItemGroup>

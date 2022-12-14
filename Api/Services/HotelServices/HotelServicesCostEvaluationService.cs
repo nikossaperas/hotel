@@ -6,6 +6,8 @@ using Api.Interfaces;
 using Framework.Models;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using NetTopologySuite.Geometries;
+using SixLabors.ImageSharp.PixelFormats;
 
 namespace Api.Services.HotelServices
 {
@@ -14,38 +16,43 @@ namespace Api.Services.HotelServices
         private ILogger<HotelServicesCostEvaluationService> Logger { get; set; }
         private ApiConfiguration ApiConfiguration { get; set; }
 
+        private const int totalSquares = 3;
+        private const int SquareKMDimstance = 5;
+
         public HotelServicesCostEvaluationService(ILogger<HotelServicesCostEvaluationService> logger, IOptionsSnapshot<ApiConfiguration> apiConfiguration)
         {
             this.Logger = logger;
             this.ApiConfiguration = apiConfiguration.Value;
         }
 
-        public TransferRequestCostResponse EvaluateTransferRequestCost(double fromLat, double fromLng, double toLat, double toLng)
-        {
-            Dictionary<string, Dictionary<string, MapCircleArea>> mapAreas = this.ApiConfiguration.Settings.CostEvaluationSettings.TransferRequestMapSettings;
+        #region Circles Based Implementation
 
-            string fromArea = GetAreaForPoint(fromLat, fromLng, mapAreas);
-            string toArea = GetAreaForPoint(toLat, toLng, mapAreas);
-            if (!string.IsNullOrEmpty(fromArea) && !string.IsNullOrEmpty(toArea))
-            {
+        //public TransferRequestCostResponse EvaluateTransferRequestCost(double fromLat, double fromLng, double toLat, double toLng)
+        //{
+        //    Dictionary<string, Dictionary<string, MapCircleArea>> mapAreas = this.ApiConfiguration.Settings.CostEvaluationSettings.TransferRequestMapSettings;
 
-            }
+        //    string fromArea = GetAreaForPoint(fromLat, fromLng, mapAreas);
+        //    string toArea = GetAreaForPoint(toLat, toLng, mapAreas);
+        //    if (!string.IsNullOrEmpty(fromArea) && !string.IsNullOrEmpty(toArea))
+        //    {
 
-            return new TransferRequestCostResponse();
-        }
+        //    }
+
+        //    return new TransferRequestCostResponse();
+        //}
 
         public string GetShowMapAreasUrl()
         {
             Dictionary<string, Dictionary<string, MapCircleArea>> mapAreas = this.ApiConfiguration.Settings.CostEvaluationSettings.TransferRequestMapSettings;
 
             List<string> urlCirlces = new List<string>();
-            foreach(string area in mapAreas.Keys)
+            foreach (string area in mapAreas.Keys)
             {
                 Dictionary<string, MapCircleArea> circles = mapAreas[area];
-                foreach(string circleName in circles.Keys)
+                foreach (string circleName in circles.Keys)
                 {
                     MapCircleArea maparea = circles[circleName];
-                    urlCirlces.Add($"[{maparea.Radius*1000},{maparea.Lat},{maparea.Lng},{"\"#AAAAAA\""},{"\"#000000\""},0.4]");
+                    urlCirlces.Add($"[{maparea.Radius * 1000},{maparea.Lat},{maparea.Lng},{"\"#AAAAAA\""},{"\"#000000\""},0.4]");
                 }
             }
 
@@ -104,6 +111,209 @@ namespace Api.Services.HotelServices
         {
             return deg * (Math.PI / 180);
         }
+
+        #endregion
+
+        #region Squares Based Implementation
+
+        public TransferRequestCostResponse EvaluateTransferRequestCost(double fromLat, double fromLng, double toLat, double toLng)
+        {
+            List<MapSquareArea> mapSquareAreas = GetAllSquares();
+
+            MapSquareArea fromMapSquareArea = GetMapSquareAreaForPoint(fromLat, fromLng, mapSquareAreas);
+
+            return new TransferRequestCostResponse { };
+        }
+
+        private MapSquareArea GetMapSquareAreaForPoint(double pointLat, double pointLng, List<MapSquareArea> mapSquareAreas)
+        {
+            MapSquareArea matchedMapSquareArea = null;
+
+            Parallel.ForEach(mapSquareAreas, (mapSquareArea, state) =>
+            {
+                if (IsPointContainedMapSquareArea(pointLat, pointLng, mapSquareArea))
+                {
+                    matchedMapSquareArea = mapSquareArea;
+                    state.Break();
+                }
+            });
+
+            return matchedMapSquareArea;
+        }
+
+        private bool IsPointContainedMapSquareArea(double pointLat, double pointLng, MapSquareArea mapSquareArea)
+        {
+            List<Coordinate> squareCoordinates = new List<Coordinate>();
+
+            squareCoordinates.Add(new Coordinate
+            {
+                X = mapSquareArea.TopLeftCornerLat,
+                Y = mapSquareArea.TopLeftCornerLng
+            });
+
+            squareCoordinates.Add(new Coordinate
+            {
+                X = mapSquareArea.TopRightCornerLat,
+                Y = mapSquareArea.TopRightCornerLng
+            });
+
+            squareCoordinates.Add(new Coordinate
+            {
+                X = mapSquareArea.BottomRightCornerLat,
+                Y = mapSquareArea.BottomRightCornerLng
+            });
+
+            squareCoordinates.Add(new Coordinate
+            {
+                X = mapSquareArea.BottomLeftCornerLat,
+                Y = mapSquareArea.BottomLeftCornerLng
+            });
+
+            squareCoordinates.Add(new Coordinate
+            {
+                X = mapSquareArea.TopLeftCornerLat,
+                Y = mapSquareArea.TopLeftCornerLng
+            });
+
+            GeometryFactory geometryFactory = new GeometryFactory();
+            var poly = geometryFactory.CreatePolygon(squareCoordinates.ToArray());
+
+            var locator = new NetTopologySuite.Algorithm.Locate.IndexedPointInAreaLocator(poly);
+            var location = locator.Locate(new Coordinate(pointLat, pointLng));
+
+            if (location == NetTopologySuite.Geometries.Location.Interior)
+                return true;
+            else
+                return false;
+        }
+
+        private List<MapSquareArea> GetAllSquares()
+        {
+            List<MapSquareArea> squares = new List<MapSquareArea>();
+
+            MapSquareArea runningRowSquare = new MapSquareArea
+            {
+                X = 0,
+                Y = 0,
+
+                TopLeftCornerLat = 37.501783335397846,
+                TopLeftCornerLng = 25.29507303610241,
+
+                TopRightCornerLat = 37.501783335397846,
+                TopRightCornerLng = 25.35164873715273,
+
+                BottomRightCornerLat = 37.45688639352872,
+                BottomRightCornerLng = 25.35164873715273,
+
+                BottomLeftCornerLat = 37.45688639352872,
+                BottomLeftCornerLng = 25.29507303610241
+            };
+
+            squares.Add(runningRowSquare);
+
+            int squareDimentions = totalSquares;
+
+            for (int i = 0; i <= squareDimentions - 1; i++)
+            {
+                MapSquareArea runningColumnSquare = runningRowSquare;
+                //Rows loop
+                for (int j = 0; j < squareDimentions - 1; j++)
+                {
+                    MapSquareArea nextColumnSquare = GetNextColumnSquare(runningColumnSquare);
+                    squares.Add(nextColumnSquare);
+                    runningColumnSquare = MapSquareArea.Clone(nextColumnSquare);
+                }
+
+                if (i != squareDimentions - 1)
+                {
+                    MapSquareArea nextRowSquare = GetNextRowSquare(runningRowSquare);
+                    squares.Add(nextRowSquare);
+                    runningRowSquare = MapSquareArea.Clone(nextRowSquare);
+                }
+            }
+
+            return squares;
+        }
+
+        private MapSquareArea GetNextColumnSquare(MapSquareArea mapSquareArea)
+        {
+            MapSquareCorner nextTopLeftCorner = new MapSquareCorner { CornerLat = mapSquareArea.TopRightCornerLat, CornerLng = mapSquareArea.TopRightCornerLng };
+            MapSquareCorner nextTopRightCorner = GetPoint(nextTopLeftCorner.CornerLat, nextTopLeftCorner.CornerLng, 90, SquareKMDimstance);
+            MapSquareCorner nextBottomRightCorner = GetPoint(nextTopRightCorner.CornerLat, nextTopRightCorner.CornerLng, 180, SquareKMDimstance);
+            MapSquareCorner nextBottomLeftCorner = new MapSquareCorner { CornerLat = mapSquareArea.BottomRightCornerLat, CornerLng = mapSquareArea.BottomRightCornerLng };
+            
+            return new MapSquareArea
+            {
+
+                X = mapSquareArea.X,
+
+                Y = mapSquareArea.Y + 1,
+
+                TopLeftCornerLat = nextTopLeftCorner.CornerLat,
+                TopLeftCornerLng = nextTopLeftCorner.CornerLng,
+
+                TopRightCornerLat = nextTopRightCorner.CornerLat,
+                TopRightCornerLng = nextTopRightCorner.CornerLng,
+
+                BottomRightCornerLat = nextBottomRightCorner.CornerLat,
+                BottomRightCornerLng = nextBottomRightCorner.CornerLng,
+
+                BottomLeftCornerLat = nextBottomLeftCorner.CornerLat,
+                BottomLeftCornerLng = nextBottomLeftCorner.CornerLng,
+            };
+        }
+
+        private MapSquareArea GetNextRowSquare(MapSquareArea mapSquareArea)
+        {
+            MapSquareCorner nextTopLeftCorner = new MapSquareCorner { CornerLat = mapSquareArea.BottomLeftCornerLat, CornerLng = mapSquareArea.BottomLeftCornerLng };
+            MapSquareCorner nextTopRightCorner = new MapSquareCorner { CornerLat = mapSquareArea.BottomRightCornerLat, CornerLng = mapSquareArea.BottomRightCornerLng };
+            MapSquareCorner nextBottomRightCorner = GetPoint(nextTopRightCorner.CornerLat, nextTopRightCorner.CornerLng, 180, SquareKMDimstance);
+            MapSquareCorner nextBottomLeftCorner = GetPoint(nextBottomRightCorner.CornerLat, nextBottomRightCorner.CornerLng, 270, SquareKMDimstance);
+
+            return new MapSquareArea
+            {
+                X = mapSquareArea.X + 1,
+
+                Y = mapSquareArea.Y,
+
+                TopLeftCornerLat = nextTopLeftCorner.CornerLat,
+                TopLeftCornerLng = nextTopLeftCorner.CornerLng,
+
+                TopRightCornerLat = nextTopRightCorner.CornerLat,
+                TopRightCornerLng = nextTopRightCorner.CornerLng,
+
+                BottomRightCornerLat = nextBottomRightCorner.CornerLat,
+                BottomRightCornerLng = nextBottomRightCorner.CornerLng,
+
+                BottomLeftCornerLat = nextBottomLeftCorner.CornerLat,
+                BottomLeftCornerLng = nextBottomLeftCorner.CornerLng
+            };
+        }
+
+        //https://stackoverflow.com/questions/31077661/get-latitude-longitude-after-x-kilometer-on-google-map-without-destination
+        private MapSquareCorner GetPoint(double startLat, double startLng, double bearing, double dist)
+        {
+            dist = dist / 6371;
+            bearing = ToRadians(bearing);
+
+            double lat1 = ToRadians(startLat), lon1 = ToRadians(startLng);
+            double lat2 = Math.Asin(Math.Sin(lat1) * Math.Cos(dist) +
+                                    Math.Cos(lat1) * Math.Sin(dist) * Math.Cos(bearing));
+            double lon2 = lon1 + Math.Atan2(Math.Sin(bearing) * Math.Sin(dist) *
+                                            Math.Cos(lat1),
+                                            Math.Cos(dist) - Math.Sin(lat1) *
+                                            Math.Sin(lat2));
+
+            return new MapSquareCorner { CornerLat = ToDegrees(lat2), CornerLng = ToDegrees(lon2) };
+        }
+
+        public static double ToDegrees(double radians)
+        {
+            double degrees = (180 / Math.PI) * radians;
+            return (degrees);
+        }
+
+        #endregion
     }
 }
 
