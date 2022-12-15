@@ -46,10 +46,25 @@ namespace Api.Controllers
             try
             {
                 string iFrameUrl = this.HotelServicesCostEvaluationService.GetShowMapAreasUrl();
-                ViewBag.iFrameUrl = iFrameUrl;
+                ViewBag.GoogleMapsAPIKey = Constants.GoogleMapsAPIKey;
                 return View();
             }
-            catch(Exception)
+            catch (Exception)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError);
+            }
+        }
+
+        [HttpGet]
+        [Route("GetMapSquaresAreasPolygons")]
+        public IActionResult GetMapSquaresAreasPolygons()
+        {
+            try
+            {
+                var mapSquareAreasPolygons = this.HotelServicesCostEvaluationService.GetMapSquareAreasPolygons();
+                return Json(mapSquareAreasPolygons);
+            }
+            catch (Exception)
             {
                 return StatusCode(StatusCodes.Status500InternalServerError);
             }

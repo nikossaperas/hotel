@@ -1,13 +1,11 @@
 ﻿<!DOCTYPE html>
-<html style="width: 100%; height: 100%">
-<head>
-     
-</head>
-<body style="width: 100%; height: 100%;">
-    <div style="border: 3px solid rgb(201, 0, 1); overflow: hidden; margin: 15px auto; max-width: 540px;">
-        <iframe scrolling="no" src="@ViewBag.iFrameUrl" style="border: 0px none; margin-left: 0px; height: 690px; margin-top: -280px; width: 926px;">
-        </iframe>
-    </div>
-</body>
+<html style="width:100%;height:100%;min-height:100%">
+<body style="width:100%;height:100%;min-height:100%">
 
+    <div id="googleMap" style="width:100%;height:100%;min-height:100%"></div>
+
+    <script src="~/ViewsAssets/Scripts/jquery.min.js"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=@ViewBag.GoogleMapsAPIKey"></script>
+    <script src="~/ViewsAssets/Scripts/showmapsquareareas.js"></script>
+</body>
 </html>

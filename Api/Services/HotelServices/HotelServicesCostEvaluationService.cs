@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Api.Configuration;
 using Api.Interfaces;
@@ -16,8 +17,11 @@ namespace Api.Services.HotelServices
         private ILogger<HotelServicesCostEvaluationService> Logger { get; set; }
         private ApiConfiguration ApiConfiguration { get; set; }
 
-        private const int totalSquares = 3;
-        private const int SquareKMDimstance = 5;
+        private const int totalSquares = 30;
+        private const double SquareKMDimstance = 0.5;
+        private const double StartingTopLeftCornerLat = 37.501783335397846;
+        private const double StartingTopLeftCornerLng = 25.29507303610241;
+        private const int ommitSquaresBelowRow = 23; 
 
         public HotelServicesCostEvaluationService(ILogger<HotelServicesCostEvaluationService> logger, IOptionsSnapshot<ApiConfiguration> apiConfiguration)
         {
@@ -33,6 +37,11 @@ namespace Api.Services.HotelServices
         public string GetShowMapAreasUrl()
         {
             return GetShowMapAreasUrlSquareBased();
+        }
+
+        public List<MapSquareArea> GetMapSquareAreasPolygons()
+        {
+            return GetAllSquares();
         }
 
         #region Circles Based Implementation
@@ -225,23 +234,7 @@ namespace Api.Services.HotelServices
         {
             List<MapSquareArea> squares = new List<MapSquareArea>();
 
-            MapSquareArea runningRowSquare = new MapSquareArea
-            {
-                X = 0,
-                Y = 0,
-
-                TopLeftCornerLat = 37.501783335397846,
-                TopLeftCornerLng = 25.29507303610241,
-
-                TopRightCornerLat = 37.501783335397846,
-                TopRightCornerLng = 25.35164873715273,
-
-                BottomRightCornerLat = 37.45688639352872,
-                BottomRightCornerLng = 25.35164873715273,
-
-                BottomLeftCornerLat = 37.45688639352872,
-                BottomLeftCornerLng = 25.29507303610241
-            };
+            MapSquareArea runningRowSquare = GetStartingSquare();
 
             squares.Add(runningRowSquare);
 
@@ -258,6 +251,9 @@ namespace Api.Services.HotelServices
                     runningColumnSquare = MapSquareArea.Clone(nextColumnSquare);
                 }
 
+                if (i + 1 >= ommitSquaresBelowRow)
+                    break;
+
                 if (i != squareDimentions - 1)
                 {
                     MapSquareArea nextRowSquare = GetNextRowSquare(runningRowSquare);
@@ -267,6 +263,31 @@ namespace Api.Services.HotelServices
             }
 
             return squares;
+        }
+
+        private MapSquareArea GetStartingSquare()
+        {
+            MapSquareArea startingSquareArea = new MapSquareArea {
+                X = 0,
+                Y = 0,
+                TopLeftCornerLat = StartingTopLeftCornerLat,
+                TopLeftCornerLng = StartingTopLeftCornerLng
+            };
+
+            MapSquareCorner topRightCorner = GetPoint(startingSquareArea.TopLeftCornerLat, startingSquareArea.TopLeftCornerLng,90, SquareKMDimstance);
+            MapSquareCorner bottomRightCorner = GetPoint(topRightCorner.CornerLat, topRightCorner.CornerLng, 180, SquareKMDimstance);
+            MapSquareCorner bottomLeftCorner = GetPoint(bottomRightCorner.CornerLat, bottomRightCorner.CornerLng, 270, SquareKMDimstance);
+
+            startingSquareArea.TopRightCornerLat = topRightCorner.CornerLat;
+            startingSquareArea.TopRightCornerLng = topRightCorner.CornerLng;
+
+            startingSquareArea.BottomRightCornerLat = bottomRightCorner.CornerLat;
+            startingSquareArea.BottomRightCornerLng = bottomRightCorner.CornerLng;
+
+            startingSquareArea.BottomLeftCornerLat = bottomLeftCorner.CornerLat;
+            startingSquareArea.BottomLeftCornerLng = bottomLeftCorner.CornerLng;
+
+            return startingSquareArea;
         }
 
         private MapSquareArea GetNextColumnSquare(MapSquareArea mapSquareArea)
