@@ -25,23 +25,33 @@ namespace Api.Services.HotelServices
             this.ApiConfiguration = apiConfiguration.Value;
         }
 
-        #region Circles Based Implementation
-
-        //public TransferRequestCostResponse EvaluateTransferRequestCost(double fromLat, double fromLng, double toLat, double toLng)
-        //{
-        //    Dictionary<string, Dictionary<string, MapCircleArea>> mapAreas = this.ApiConfiguration.Settings.CostEvaluationSettings.TransferRequestMapSettings;
-
-        //    string fromArea = GetAreaForPoint(fromLat, fromLng, mapAreas);
-        //    string toArea = GetAreaForPoint(toLat, toLng, mapAreas);
-        //    if (!string.IsNullOrEmpty(fromArea) && !string.IsNullOrEmpty(toArea))
-        //    {
-
-        //    }
-
-        //    return new TransferRequestCostResponse();
-        //}
+        public TransferRequestCostResponse EvaluateTransferRequestCost(double fromLat, double fromLng, double toLat, double toLng)
+        {
+            return EvaluateTransferRequestCostSquareBased(fromLat, fromLng, toLng, toLng);
+        }
 
         public string GetShowMapAreasUrl()
+        {
+            return GetShowMapAreasUrlSquareBased();
+        }
+
+        #region Circles Based Implementation
+
+        public TransferRequestCostResponse EvaluateTransferRequestCostCirclesBased(double fromLat, double fromLng, double toLat, double toLng)
+        {
+            Dictionary<string, Dictionary<string, MapCircleArea>> mapAreas = this.ApiConfiguration.Settings.CostEvaluationSettings.TransferRequestMapSettings;
+
+            string fromArea = GetAreaForPoint(fromLat, fromLng, mapAreas);
+            string toArea = GetAreaForPoint(toLat, toLng, mapAreas);
+            if (!string.IsNullOrEmpty(fromArea) && !string.IsNullOrEmpty(toArea))
+            {
+
+            }
+
+            return new TransferRequestCostResponse();
+        }
+
+        private string GetShowMapAreasUrlCirclesBased()
         {
             Dictionary<string, Dictionary<string, MapCircleArea>> mapAreas = this.ApiConfiguration.Settings.CostEvaluationSettings.TransferRequestMapSettings;
 
@@ -116,13 +126,37 @@ namespace Api.Services.HotelServices
 
         #region Squares Based Implementation
 
-        public TransferRequestCostResponse EvaluateTransferRequestCost(double fromLat, double fromLng, double toLat, double toLng)
+        public TransferRequestCostResponse EvaluateTransferRequestCostSquareBased(double fromLat, double fromLng, double toLat, double toLng)
         {
             List<MapSquareArea> mapSquareAreas = GetAllSquares();
 
             MapSquareArea fromMapSquareArea = GetMapSquareAreaForPoint(fromLat, fromLng, mapSquareAreas);
 
             return new TransferRequestCostResponse { };
+        }
+
+        private string GetShowMapAreasUrlSquareBased()
+        {
+            List<MapSquareArea> mapSquareAreas = GetAllSquares();
+
+            List<string> polygons = new List<string>();
+
+            foreach(MapSquareArea mapSquareArea in mapSquareAreas)
+            {
+                string polygonPoints =
+                    $"[{mapSquareArea.TopLeftCornerLat},{mapSquareArea.TopLeftCornerLng}]," +
+                    $"[{mapSquareArea.TopRightCornerLat},{mapSquareArea.TopRightCornerLng}]," +
+                    $"[{mapSquareArea.BottomRightCornerLat},{mapSquareArea.BottomRightCornerLng}]," +
+                    $"[{mapSquareArea.BottomLeftCornerLat},{mapSquareArea.BottomLeftCornerLng}]," +
+                    $"[{mapSquareArea.TopLeftCornerLat},{mapSquareArea.TopLeftCornerLng}]";
+
+                string polygon = $"[[{polygonPoints}],{"\"#AAAAAA\""},{"\"#000000\""},0.4]";
+                polygons.Add(polygon);
+            }
+            
+            string finalUrl = $"https://www.mapdevelopers.com/area_finder.php?polygons=[{System.Net.WebUtility.UrlEncode(string.Join(',',polygons))}]";
+
+            return finalUrl;
         }
 
         private MapSquareArea GetMapSquareAreaForPoint(double pointLat, double pointLng, List<MapSquareArea> mapSquareAreas)
@@ -241,7 +275,7 @@ namespace Api.Services.HotelServices
             MapSquareCorner nextTopRightCorner = GetPoint(nextTopLeftCorner.CornerLat, nextTopLeftCorner.CornerLng, 90, SquareKMDimstance);
             MapSquareCorner nextBottomRightCorner = GetPoint(nextTopRightCorner.CornerLat, nextTopRightCorner.CornerLng, 180, SquareKMDimstance);
             MapSquareCorner nextBottomLeftCorner = new MapSquareCorner { CornerLat = mapSquareArea.BottomRightCornerLat, CornerLng = mapSquareArea.BottomRightCornerLng };
-            
+
             return new MapSquareArea
             {
 
