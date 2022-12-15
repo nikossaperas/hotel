@@ -56,7 +56,7 @@ function AddPolygonToMap(polygon) {
 		fillOpacity: 0.35,
 	});
 
-	mapPolygon.XY = [polygon.X,polygon.Y]; 
+	mapPolygon.XY = [polygon.X,polygon.Y];
 
 	google.maps.event.addListener(mapPolygon, 'click', function (event) {
 		alert(this.XY[0] + "-" + this.XY[1]);

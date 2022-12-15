@@ -31,7 +31,7 @@ namespace Api.Services.HotelServices
 
         public TransferRequestCostResponse EvaluateTransferRequestCost(double fromLat, double fromLng, double toLat, double toLng)
         {
-            return EvaluateTransferRequestCostSquareBased(fromLat, fromLng, toLng, toLng);
+            return EvaluateTransferRequestCostSquareBased(fromLat, fromLng, toLat, toLng);
         }
 
         public string GetShowMapAreasUrl()
@@ -140,8 +140,9 @@ namespace Api.Services.HotelServices
             List<MapSquareArea> mapSquareAreas = GetAllSquares();
 
             MapSquareArea fromMapSquareArea = GetMapSquareAreaForPoint(fromLat, fromLng, mapSquareAreas);
+            MapSquareArea toMapSquareAre = GetMapSquareAreaForPoint(toLat, toLng, mapSquareAreas);
 
-            return new TransferRequestCostResponse { };
+            return new TransferRequestCostResponse { FromArea = $"{fromMapSquareArea.X}-{fromMapSquareArea.Y}", ToArea = $"{toMapSquareAre.X}-{toMapSquareAre.Y}"};
         }
 
         private string GetShowMapAreasUrlSquareBased()
