@@ -11,7 +11,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Api.Controllers
 {
-    public class HotelServicesCostEvaluationController : ControllerBase
+    public class HotelServicesCostEvaluationController : Controller
     {
         private ILogger<HotelServicesCostEvaluationController> Logger { get; set; }
         private IHotelServicesCostEvaluationService HotelServicesCostEvaluationService { get; set; }
@@ -40,13 +40,14 @@ namespace Api.Controllers
         }
 
         [HttpGet]
-        [Route("ShowMapAreas")]
-        public IActionResult ShowMapAreas()
+        [Route("ShowMapSquareAreas")]
+        public IActionResult ShowMapSquareAreas()
         {
             try
             {
-                string url = this.HotelServicesCostEvaluationService.GetShowMapAreasUrl();
-                return Ok(url);
+                string iFrameUrl = this.HotelServicesCostEvaluationService.GetShowMapAreasUrl();
+                ViewBag.iFrameUrl = iFrameUrl;
+                return View();
             }
             catch(Exception)
             {

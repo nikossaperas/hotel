@@ -82,6 +82,7 @@
     <None Remove="Services\Tablet\" />
     <None Remove="Images\Tablet\" />
     <None Remove="NetTopologySuite" />
+    <None Remove="Views\HotelServicesCostEvaluation\" />
   </ItemGroup>
 
   <ItemGroup>
@@ -105,6 +106,7 @@
     <Folder Include="ViewsAssets\Fonts\" />
     <Folder Include="Services\Tablet\" />
     <Folder Include="Images\Tablet\" />
+    <Folder Include="Views\HotelServicesCostEvaluation\" />
   </ItemGroup>
 
   <ItemGroup>
