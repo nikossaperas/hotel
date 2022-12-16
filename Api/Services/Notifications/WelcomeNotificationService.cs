@@ -32,12 +32,6 @@ namespace Api.Services.Notifications
 		{
 			try
 			{
-				bool isWelcomeNotificationSentToday = await this.NotificationsService.NotificationExists(Utils.GetCurrentLocalDateTime().Date, Enums.NotificationType.Welcome);
-				if (isWelcomeNotificationSentToday)
-					return;
-
-				await this.NotificationsService.SaveNotification(Utils.GetCurrentLocalDateTime().Date, Enums.NotificationType.Welcome);
-
 				//Get all Reservations that checkin Today!
 				IList<Reservation> todaysCheckIns = (await ReservationsService.GetReservationsForCheckInDate(Utils.GetCurrentLocalDateTime().Date)).ToList();
 
