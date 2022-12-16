@@ -40,7 +40,7 @@ namespace Api.Configuration
 
     public class CostEvaluationSettings
     {
-        public  Dictionary<string,Dictionary<string,MapCircleArea>> TransferRequestMapSettings { get; set; }
+        public  Dictionary<string,Dictionary<string,MapCircleArea>> TransferRequestCirclesBasedMapSettings { get; set; }
     }
 
     public class MapCircleArea

@@ -1,9 +1,6 @@
 ﻿using System;
-using System.Threading.Tasks;
-using Api.Filters;
 using Api.Interfaces;
 using Framework.Common;
-using Framework.Interfaces;
 using Framework.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -40,12 +37,11 @@ namespace Api.Controllers
         }
 
         [HttpGet]
-        [Route("ShowMapSquareAreas")]
-        public IActionResult ShowMapSquareAreas()
+        [Route("ConfigureMapSquareAreas")]
+        public IActionResult ConfigureMapSquareAreas()
         {
             try
             {
-                string iFrameUrl = this.HotelServicesCostEvaluationService.GetShowMapAreasUrl();
                 ViewBag.GoogleMapsAPIKey = Constants.GoogleMapsAPIKey;
                 return View();
             }

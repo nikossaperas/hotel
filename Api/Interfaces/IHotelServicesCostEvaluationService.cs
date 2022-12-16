@@ -1,7 +1,7 @@
-﻿using System;
-using Api.Configuration;
+﻿using Api.Configuration;
 using System.Collections.Generic;
 using Framework.Models;
+using System.Threading.Tasks;
 
 namespace Api.Interfaces
 {
@@ -9,7 +9,7 @@ namespace Api.Interfaces
 	{
         TransferRequestCostResponse EvaluateTransferRequestCost(double fromLat, double fromLng, double toLat, double toLng);
         string GetShowMapAreasUrl();
-        List<MapSquareArea> GetMapSquareAreasPolygons();
+        Task<List<MapSquareArea>> GetMapSquareAreasPolygons();
     }
 }
 
