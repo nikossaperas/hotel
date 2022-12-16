@@ -1,23 +1,81 @@
-﻿<!DOCTYPE html>
-<html style="width:100%;height:100%;min-height:100%">
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
 <head>
-    <title>Map Areas Configuration</title>
+    <title>Hotel Services Monitor</title>
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/jquery-ui.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/font-awesome.min.css">
     <link rel="stylesheet" href="~/ViewsAssets/Styles/configuremapsquareareas.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/snackbar.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/spinner.css">
+
+    <style>
+        .fontawasomeicon {
+            float: right;
+            margin-right: 6px;
+            margin-top: -60px;
+            position: relative;
+            z-index: 2;
+            color: #1fb5bf;
+        }
+    </style>
+
 </head>
 
-<body style="width:100%;height:100%;min-height:100%">
-    <div class="row" style="width:100%;height:100%;min-height:100%">
-        <div class="column" style="background-color: #aaa; height: 100%; min-height: 100%">
-            <div id="googleMap" style="width:100%;height:100%;min-height:100%"></div>
+<body>
+
+    <div class="bodytablewrapper">
+
+        <button id="backbutton" class="roundbutton backbuttonposition">
+            <img src="../../Images/ServiceIcons/ic_back.svg" alt="Details" width="30" height="30">
+        </button>
+
+        <div id="tabs">
+            <ul>
+                <li><a href="#tabs-1">MAP CONFIGURATION</a></li>
+                <li><a href="#tabs-2">PRICING</a></li>
+            </ul>
+
+            <div id="tabs-1">
+
+                <div class="bodytable">
+
+                    <div class="row" style="width:100%;height:100%;min-height:100%">
+                        <div class="column" style="height: 100%; min-height: 100%">
+                            <div id="googleMap" style="width:100%;height:550px;min-height:500px"></div>
+                        </div>
+                        <div class="columntwo">
+                            <p>Some text 2..</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div id="tabs-2">
+
+                <div class="bodytable">
+
+
+
+                </div>
+
+            </div>
+
         </div>
-        <div class="columntwo" style="background-color:#bbb;">
-            <h2>Column 2</h2>
-            <p>Some text 2..</p>
-        </div>
+
     </div>
 
-    <script src="~/ViewsAssets/Scripts/jquery.min.js"></script>
     <script src="https://maps.googleapis.com/maps/api/js?key=@ViewBag.GoogleMapsAPIKey"></script>
+    <script src="~/ViewsAssets/Scripts/common.js"></script>
+    <script src="~/ViewsAssets/Scripts/jquery.min.js"></script>
+    <script src="~/ViewsAssets/Scripts/js.cookie.min.js"></script>
+    <script src="~/ViewsAssets/Scripts/jquery-ui.js"></script>
     <script src="~/ViewsAssets/Scripts/configuremapsquareareas.js"></script>
+    <script src="~/ViewsAssets/Scripts/snackbar.js"></script>
+    <script src="~/ViewsAssets/Scripts/common.js"></script>
 </body>
 </html>

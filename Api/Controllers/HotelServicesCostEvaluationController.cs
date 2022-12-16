@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Threading.Tasks;
 using Api.Interfaces;
 using Framework.Common;
 using Framework.Models;
@@ -53,11 +54,11 @@ namespace Api.Controllers
 
         [HttpGet]
         [Route("GetMapSquaresAreasPolygons")]
-        public IActionResult GetMapSquaresAreasPolygons()
+        public async Task<IActionResult> GetMapSquaresAreasPolygons()
         {
             try
             {
-                var mapSquareAreasPolygons = this.HotelServicesCostEvaluationService.GetMapSquareAreasPolygons();
+                var mapSquareAreasPolygons = await this.HotelServicesCostEvaluationService.GetMapSquareAreasPolygons();
                 return Json(mapSquareAreasPolygons);
             }
             catch (Exception)

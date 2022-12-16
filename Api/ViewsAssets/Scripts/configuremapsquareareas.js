@@ -1,18 +1,44 @@
-﻿var map;
+﻿
+$(document).ready(function () {
+
+	$("#tabs").tabs({
+		active: 0,
+		activate: function (event, ui) {
+
+			var currentTabIndex = ui.newTab.index();
+			if (currentTabIndex == 0) {
+				InitMapConfiguration();
+			}
+		}
+
+	});
+
+	window.ConfigureMapSquareAreasHelpers = new Helpers();
+
+	InitMapConfiguration();
+
+});
+
+function InitMapConfiguration() {
+	LoadMap();
+}
+
+Helpers = function () {
+	this.Map = null;
+}
 
 function LoadMap() {
     var mapProp = {
         center: new google.maps.LatLng(37.45009574428344, 25.377503731650467),
-        zoom: 13,
-    };
-    map = new google.maps.Map(document.getElementById("googleMap"), mapProp);
+        zoom: 12.5,
+	};
 
-    google.maps.event.addListenerOnce(map, 'idle', function () {
-		MapLoaded();
+	window.ConfigureMapSquareAreasHelpers.Map = new google.maps.Map(document.getElementById("googleMap"), mapProp);
+
+	google.maps.event.addListenerOnce(window.ConfigureMapSquareAreasHelpers.Map, 'idle', function () {
+		MapLoaded(); 
     });
 }
-
-google.maps.event.addDomListener(window, 'load', LoadMap);
 
 function MapLoaded() {
 
@@ -62,5 +88,5 @@ function AddPolygonToMap(polygon) {
 		alert(this.XY[0] + "-" + this.XY[1]);
 	}); 
 
-	mapPolygon.setMap(map);
+	mapPolygon.setMap(window.ConfigureMapSquareAreasHelpers.Map);
 }
