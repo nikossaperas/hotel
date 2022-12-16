@@ -30,7 +30,7 @@ Helpers = function () {
 function LoadMap() {
     var mapProp = {
         center: new google.maps.LatLng(37.45009574428344, 25.377503731650467),
-        zoom: 12.5,
+        zoom: 12,
 	};
 
 	window.ConfigureMapSquareAreasHelpers.Map = new google.maps.Map(document.getElementById("googleMap"), mapProp);
@@ -77,8 +77,8 @@ function AddPolygonToMap(polygon) {
 		paths: polygonCoordinates,
 		strokeColor: "#000000",
 		//fillColor: "#00FFFFFF",
-		strokeOpacity: 0.8,
-		strokeWeight: 2,
+		strokeOpacity: 0.5,
+		strokeWeight: 1,
 		fillOpacity: 0.35,
 	});
 
