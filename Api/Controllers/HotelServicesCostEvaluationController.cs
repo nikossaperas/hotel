@@ -1,11 +1,13 @@
 ﻿using System;
 using System.Threading.Tasks;
+using Api.Configuration;
 using Api.Interfaces;
 using Framework.Common;
 using Framework.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 
 namespace Api.Controllers
 {
@@ -13,11 +15,13 @@ namespace Api.Controllers
     {
         private ILogger<HotelServicesCostEvaluationController> Logger { get; set; }
         private IHotelServicesCostEvaluationService HotelServicesCostEvaluationService { get; set; }
+        private ApiConfiguration ApiConfiguration { get; set; }
 
-        public HotelServicesCostEvaluationController(ILogger<HotelServicesCostEvaluationController> logger, IHotelServicesCostEvaluationService hotelServicesCostEvaluationService)
+        public HotelServicesCostEvaluationController(IOptionsSnapshot<ApiConfiguration> applicationConfiguration,ILogger<HotelServicesCostEvaluationController> logger, IHotelServicesCostEvaluationService hotelServicesCostEvaluationService)
         {
             this.Logger = logger;
             this.HotelServicesCostEvaluationService = hotelServicesCostEvaluationService;
+            this.ApiConfiguration = applicationConfiguration.Value;
         }
 
 
@@ -44,6 +48,7 @@ namespace Api.Controllers
             try
             {
                 ViewBag.GoogleMapsAPIKey = Constants.GoogleMapsAPIKey;
+                ViewBag.Areas = this.ApiConfiguration.Settings.CostEvaluationSettings.TransferRequestSquareBasedMapSettings;
                 return View();
             }
             catch (Exception)

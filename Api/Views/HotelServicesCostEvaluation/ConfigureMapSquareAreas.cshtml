@@ -1,6 +1,9 @@
 ﻿@{
     Layout = null;
 }
+
+@using Api.Configuration;
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -47,7 +50,11 @@
                             <div id="googleMap" style="width:100%;height:550px;min-height:500px"></div>
                         </div>
                         <div class="columntwo">
-                            <p>Some text 2..</p>
+                            @foreach (string mapSquareAreaName in (ViewBag.Areas as Dictionary<string, MapSquareAreaConfiguration>).Keys)
+                            {
+                                <span>@mapSquareAreaName </span>
+                                <span>@Html.Raw(((ViewBag.Areas as Dictionary<string, MapSquareAreaConfiguration>)[mapSquareAreaName]).FillColor)</span>
+                            }
                         </div>
                     </div>
 

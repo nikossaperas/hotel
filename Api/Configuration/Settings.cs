@@ -41,6 +41,12 @@ namespace Api.Configuration
     public class CostEvaluationSettings
     {
         public  Dictionary<string,Dictionary<string,MapCircleArea>> TransferRequestCirclesBasedMapSettings { get; set; }
+        public Dictionary<string, MapSquareAreaConfiguration> TransferRequestSquareBasedMapSettings { get; set; }
+    }
+
+    public class MapSquareAreaConfiguration
+    {
+        public string FillColor { get; set; }
     }
 
     public class MapCircleArea
