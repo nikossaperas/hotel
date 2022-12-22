@@ -625,11 +625,12 @@ namespace Api.Services.Reservations
 
             await this.MailerService.SendWithAttachements(
                 $"{Utils.GetCurrentLocalDateTime():dd/MM/yyyy} Reservation QR Codes",
-                "You can find today's checkin reservation QR Codes",
+                "Attached you can find today's checkin reservation QR Codes",
                 Constants.ApplicationMailerFrom,
-                Constants.HotelAdministrationMail,
+                Constants.MailTo,
                 files.ToArray());
         }
+
 
         public async Task<IEnumerable<Reservation>> GetCurrentReservationsForRoomNumber(string roomNumber)
         {
@@ -833,7 +834,7 @@ namespace Api.Services.Reservations
                 gfx.DrawImage(XImage.FromFile(path: backgroundfilepath), new XRect(0, 0, page.Width, page.Width / 1.5));
                 gfx.DrawRectangle(XBrushes.Black, new XRect(0, 348, page.Width, 18));
                 gfx.DrawString($"Reservation Code: {reservationCode}", new XFont("Arial", 12, XFontStyle.Bold), XBrushes.White, new XRect(0, 348, page.Width, 18), XStringFormats.Center);
-                
+
                 gfx.DrawImage(XImage.FromFile(path: QRCodesfilepath), new XRect((page.Width - (page.Width * 0.2)) / 2.0, 230, page.Width * 0.2, page.Width * 0.2));
 
                 byte[] pdfbytes;
