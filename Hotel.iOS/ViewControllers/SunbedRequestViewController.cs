@@ -488,6 +488,9 @@ namespace Hotel.iOS
 		public override void DisposeSubscriptions()
 		{
 			//Dispose all click subscriptions on all cells!
+			if (this.SunbedRequestsTableView == null)
+				return;
+
 			for (int s = 0; s < this.SunbedRequestsTableView.NumberOfSections(); s++)
 			{
 				var totalRows = this.SunbedRequestsTableView.NumberOfRowsInSection(s);
