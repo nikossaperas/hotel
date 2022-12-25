@@ -45,7 +45,7 @@ namespace Hotel.iOS
         {
             this.ShareUIButton.TouchUpInside += ShareUIButton_TouchUpInside;
 
-            if (this.InfoItem.MoreUrl.StartsWith("+30"))
+            if (!string.IsNullOrEmpty(this.InfoItem?.MoreUrl) && this.InfoItem.MoreUrl.StartsWith("+30"))
             {
                 this.MoreLinkGestureRecognizer = new UITapGestureRecognizer(() =>
                 {

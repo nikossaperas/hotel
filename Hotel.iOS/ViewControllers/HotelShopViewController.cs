@@ -369,9 +369,13 @@ namespace Hotel.iOS
             this.HotelShopProductsTableView.ReloadData();
         }
 
+
         public override void DisposeSubscriptions()
         {
             //Dispose all click subscriptions on all cells!
+            if (this.HotelShopProductsTableView == null)
+                return;
+
             for (int s = 0; s < this.HotelShopProductsTableView.NumberOfSections(); s++)
             {
                 var totalRows = this.HotelShopProductsTableView.NumberOfRowsInSection(s);
@@ -388,6 +392,7 @@ namespace Hotel.iOS
                     }
                 }
             }
+
 
             this.HotelShopZeroButton.TouchUpInside -= HotelShopZeroButton_TouchUpInside;
             this.HotelShopOneButton.TouchUpInside -= HotelShopOneButton_TouchUpInside;
