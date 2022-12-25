@@ -563,6 +563,9 @@ namespace Hotel.iOS
 		public override void DisposeSubscriptions()
 		{
 			//Dispose all click subscriptions on all cells!
+			if (this.MealRequestBasketItemsUITableView == null)
+				return;
+
 			for (int s = 0; s < this.MealRequestBasketItemsUITableView.NumberOfSections(); s++)
 			{
 				var totalRows = this.MealRequestBasketItemsUITableView.NumberOfRowsInSection(s);

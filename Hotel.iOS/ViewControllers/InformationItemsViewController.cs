@@ -133,10 +133,13 @@ namespace Hotel.iOS
 
         public override void DisposeSubscriptions()
         {
-            GetInformationItemsCTS?.Cancel(true);            
+            GetInformationItemsCTS?.Cancel(true);
             GetInformationItemsCTS = null;
 
             //Dispose all click subscriptions on all cells!
+            if (this.InfoItemUITableView == null)
+                return;
+
             for (int s = 0; s < this.InfoItemUITableView.NumberOfSections(); s++)
             {
                 var totalRows = this.InfoItemUITableView.NumberOfRowsInSection(s);

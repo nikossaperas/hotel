@@ -22,20 +22,20 @@ namespace Hotel.iOS
         public override void ViewDidLoad()
         {
             Initialize();
-            base.ViewDidLoad();            
+            base.ViewDidLoad();
         }
 
         public override void ViewWillAppear(bool animated)
         {
             this.NavigationController.NavigationBar.Hidden = true;
             BindSubscriptions();
-            base.ViewWillAppear(animated);            
+            base.ViewWillAppear(animated);
         }
 
         public override void ViewWillDisappear(bool animated)
         {
             DisposeSubscriptions();
-            base.ViewWillDisappear(animated);            
+            base.ViewWillDisappear(animated);
         }
 
         public override void Activated()
@@ -53,7 +53,11 @@ namespace Hotel.iOS
         public override void DisposeSubscriptions()
         {
             //Dispose all click subscriptions on all cells!
-            for(int s=0;s < this.HomeViewTableView.NumberOfSections(); s++)
+
+            if (this.HomeViewTableView == null)
+                return;
+
+            for (int s = 0; s < this.HomeViewTableView.NumberOfSections(); s++)
             {
                 var totalRows = this.HomeViewTableView.NumberOfRowsInSection(s);
                 for (int i = 0; i < totalRows; i++)
@@ -233,6 +237,6 @@ namespace Hotel.iOS
             MapTableViewCell = 4,
             DirectionsTitleTableViewCell = 5,
             DirectionsTextTableViewCell = 6
-        }       
+        }
     }
 }
