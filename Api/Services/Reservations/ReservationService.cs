@@ -626,9 +626,9 @@ namespace Api.Services.Reservations
 
 			await this.MailerService.SendWithAttachements(
 				$"{Utils.GetCurrentLocalDateTime():dd/MM/yyyy} Reservation QR Codes",
-				"You can find today's checkin reservation QR Codes",
+				"Attached you can find today's checkin reservation QR Codes",
 				Constants.ApplicationMailerFrom,
-				Constants.HotelAdministrationMail,
+				Constants.MailTo,
 				files.ToArray());
 		}
 

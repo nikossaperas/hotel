@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Api.Configuration;
 using Api.Controllers;
 using Api.Helpers.Concurrency;
 using Api.Interfaces;
@@ -11,6 +12,7 @@ using Framework.Interfaces;
 using Framework.Models;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using Newtonsoft.Json;
 
 namespace Api.Services.HotelServices
@@ -23,8 +25,9 @@ namespace Api.Services.HotelServices
         private IAzureNotificationsService AzureNotificationsService { get; set; }
         private IThreadSafetyGuard<string, ServiceRequestUpdate> ThreadSafetyGuard { get; set; }
         private IStringLocalizer<HotelController> Localizer { get; set; }
+        private ApiConfiguration ApiConfiguration { get; set; }
 
-        public HotelServices(IStringLocalizer<HotelController> localizer, IAzureNotificationsService azureNotificationsService, IThreadSafetyGuard<string, ServiceRequestUpdate> threadSafetyGuard, ILogger<HotelServices> logger, IFirebaseAuthService firebaseAuthService, IFirebaseRestClientService firebaseRestClientService)
+        public HotelServices(IOptionsSnapshot<ApiConfiguration> apiConfiguration,IStringLocalizer<HotelController> localizer, IAzureNotificationsService azureNotificationsService, IThreadSafetyGuard<string, ServiceRequestUpdate> threadSafetyGuard, ILogger<HotelServices> logger, IFirebaseAuthService firebaseAuthService, IFirebaseRestClientService firebaseRestClientService)
         {
             this.Logger = logger;
             this.FirebaseAuthService = firebaseAuthService;
@@ -32,6 +35,7 @@ namespace Api.Services.HotelServices
             this.ThreadSafetyGuard = threadSafetyGuard;
             this.AzureNotificationsService = azureNotificationsService;
             this.Localizer = localizer;
+            this.ApiConfiguration = apiConfiguration.Value;
         }
 
         public async Task ClearServiceRequests<T>() where T : IRequestModel
@@ -103,12 +107,11 @@ namespace Api.Services.HotelServices
 
         public async Task AutoDeclineBasicServiceRequests()
         {
-            DateTime currentDate = Utils.GetCurrentLocalDateTime().Date;
+            
 
             List<string> basicServices = new List<string> {
                 Enums.HotelServices.EarlyCheckIn.ToString(),
                 Enums.HotelServices.LateCheckOut.ToString(),
-                Enums.HotelServices.HotelShop.ToString(),
                 Enums.RoomServices.DoNotDisturb.ToString(),
                 Enums.HotelServices.Baggage.ToString(),
                 Enums.RoomServices.ACOnDemand.ToString(),
@@ -135,7 +138,10 @@ namespace Api.Services.HotelServices
                 foreach (IRequestModel request in requests)
                 {
                     DateTime requestDate = Utils.GetDateFromUnixTimeMilliseconds(request.RequestTime);
-                    if (requestDate.Date == currentDate)
+                    DateTime currentDate = Utils.GetCurrentLocalDateTime();
+
+                    int requestMadebBeforeMinutes = this.ApiConfiguration.Settings.ApiSettings.AutoDeclineServiceRequestsJobSettings.RequestMadeBeforeMinutes;
+                    if (requestDate.Date == currentDate.Date && (currentDate - requestDate).TotalMinutes>=requestMadebBeforeMinutes)
                     {
                         await UpdateBasicServiceRequestStatus(hotelServiceType, request.Key, (int)Enums.BasicServiceRequestsStatus.Declined, "NaN", null, false);
                     }
@@ -145,7 +151,8 @@ namespace Api.Services.HotelServices
 
         public async Task AutoDeclineServiceRequests()
         {
-            DateTime currentDate = Utils.GetCurrentLocalDateTime().Date;
+            DateTime currentDate = Utils.GetCurrentLocalDateTime();
+            int requestMadebBeforeMinutes = this.ApiConfiguration.Settings.ApiSettings.AutoDeclineServiceRequestsJobSettings.RequestMadeBeforeMinutes;
 
             List<string> services = new List<string> {                
                 Enums.RoomServices.Meal.ToString(),
@@ -158,7 +165,7 @@ namespace Api.Services.HotelServices
             foreach (IRequestModel request in receivedTransferRequests)
             {
                 DateTime requestDate = Utils.GetDateFromUnixTimeMilliseconds(request.RequestTime);
-                if (requestDate.Date == currentDate)
+                if (requestDate.Date == currentDate.Date && (currentDate - requestDate).TotalMinutes >= requestMadebBeforeMinutes)
                 {
                     await UpdateServiceRequestStatus(nameof(TransferRequest), request.Key, (int)Enums.TransferRequestStatus.Declined, "NaN", null, false);
                 }
@@ -169,7 +176,7 @@ namespace Api.Services.HotelServices
             foreach (IRequestModel request in receivedMealRequests)
             {
                 DateTime requestDate = Utils.GetDateFromUnixTimeMilliseconds(request.RequestTime);
-                if (requestDate.Date == currentDate)
+                if (requestDate.Date == currentDate.Date && (currentDate - requestDate).TotalMinutes >= requestMadebBeforeMinutes)
                 {
                     await UpdateServiceRequestStatus(nameof(MealRequest), request.Key, (int)Enums.MealRequestStatus.Declined, "NaN", null, false);
                 }
@@ -180,7 +187,7 @@ namespace Api.Services.HotelServices
             foreach (IRequestModel request in receivedWineRequests)
             {
                 DateTime requestDate = Utils.GetDateFromUnixTimeMilliseconds(request.RequestTime);
-                if (requestDate.Date == currentDate)
+                if (requestDate.Date == currentDate.Date && (currentDate - requestDate).TotalMinutes >= requestMadebBeforeMinutes)
                 {
                     await UpdateServiceRequestStatus(nameof(WineRequest), request.Key, (int)Enums.WineRequestStatus.Declined, "NaN", null, false);
                 }
@@ -191,7 +198,7 @@ namespace Api.Services.HotelServices
             foreach (IRequestModel request in receivedBreakfastRequests)
             {
                 DateTime requestDate = Utils.GetDateFromUnixTimeMilliseconds(request.RequestTime);
-                if (requestDate.Date == currentDate)
+                if (requestDate.Date == currentDate.Date && (currentDate - requestDate).TotalMinutes >= requestMadebBeforeMinutes)
                 {
                     await UpdateServiceRequestStatus(nameof(BreakfastRequest), request.Key, (int)Enums.BasicServiceRequestsStatus.Declined, "NaN", null, false);
                 }
@@ -568,7 +575,7 @@ namespace Api.Services.HotelServices
                 this.Logger.LogError(ex, ex.Message);
             }
 
-            return results;
+            return results ?? new List<T>();
         }
 
         public async Task<List<T>> GetRequestsForRoomNumber<T>(string roomNumber) where T : IRequestModel

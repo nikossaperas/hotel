@@ -371,6 +371,9 @@ namespace Hotel.iOS
 		public override void DisposeSubscriptions()
 		{
 			//Dispose all click subscriptions on all cells!
+			if (this.HotelShopProductsTableView == null)
+				return;
+
 			for (int s = 0; s < this.HotelShopProductsTableView.NumberOfSections(); s++)
 			{
 				var totalRows = this.HotelShopProductsTableView.NumberOfRowsInSection(s);
