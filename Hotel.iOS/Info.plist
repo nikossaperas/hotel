@@ -76,5 +76,7 @@
 	<string>The app needs to access your biometrics: In order to verify that any applied charges are reliably approved.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>The app needs to access your location: Firstly to verify that when you request a service you are in Mykonos island and secondly to provide transfer to and from your current location.</string>
 </dict>
 </plist>
