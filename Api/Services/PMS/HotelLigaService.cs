@@ -56,8 +56,10 @@ namespace Api.Services.PMS
                     GetWindowMetadataResponse getWindowMetadataResponse = await GetWindowMetadata(cookieValue); //TODO:Check maybe the payload sent on web is required
                                                                                                                 //RESERVATION STATUSES
                                                                                                                 //"id": 1,"title": "Tentative"
+                                                                                                                //"id": 2,"title": "New (from channel)"
                                                                                                                 //"id": 3,"title": "Confirmed"
                                                                                                                 //"id": 4,"title": "Checked-in"
+                                                                                                                //"Id": ?,"title": "Cancelled (from channel)"
                                                                                                                 //"id": 7,"title": "Cancelled confirmed"
                                                                                                                 //"id": 9,"title": "No show"
                     Status reservationConfirmedStatus = getExistingReservationDataResponse.records.statuses.FirstOrDefault(s => s.title == "Checked-in");
@@ -85,6 +87,55 @@ namespace Api.Services.PMS
                 throw;
             }
         }
+
+        public async Task<List<Framework.Models.Reservation>> GetCancelledReservations(List<string> PMSreservationIds)
+        {
+            List<Framework.Models.Reservation> results = new List<Framework.Models.Reservation>();
+
+            try
+            {
+                string cookieValue = await LogIn();
+                await Preperation(cookieValue);
+                await PrepareSession(cookieValue);
+
+                foreach (string PMSreservationId in PMSreservationIds)
+                {
+                    GetExistingReservationDataResponse getExistingReservationDataResponse = await GetExistingReservationData(cookieValue, int.Parse(PMSreservationId));
+                    GetWindowMetadataResponse getWindowMetadataResponse = await GetWindowMetadata(cookieValue); //TODO:Check maybe the payload sent on web is required
+                                                                                                                //RESERVATION STATUSES
+                                                                                                                //"id": 1,"title": "Tentative"
+                                                                                                                //"id": 2,"title": "New (from channel)"
+                                                                                                                //"id": 3,"title": "Confirmed"
+                                                                                                                //"id": 4,"title": "Checked-in"
+                                                                                                                //"Id": ?,"title": "Cancelled (from channel)"
+                                                                                                                //"id": 7,"title": "Cancelled confirmed"
+                                                                                                                //"id": 9,"title": "No show"
+                    Status reservationConfirmedStatus = getExistingReservationDataResponse.records.statuses.FirstOrDefault(s => s.title.StartsWith("Cancelled"));
+
+                    if (reservationConfirmedStatus != null && getExistingReservationDataResponse.records.reservation.reservationStatusId == reservationConfirmedStatus.id)
+                    {
+                        Framework.Models.Reservation checkedInReservation = new Framework.Models.Reservation
+                        {
+                            ReservationCode = GetReservationCode(),
+                            EMail = getExistingReservationDataResponse.records.customer.email.ToString(),
+                            CheckInDate = ParseReservationDate(getExistingReservationDataResponse.records.reservation.dateFrom.ToString()),
+                            CheckOutDate = ParseReservationDate(getExistingReservationDataResponse.records.reservation.dateTo.ToString()),
+                            RoomNumber = getWindowMetadataResponse.records.rooms.FirstOrDefault(r => r.id == getExistingReservationDataResponse.records.reservation.roomId)?.title?.ToString().Split(' ').FirstOrDefault()?.Trim(),
+                            PMSReservationId = PMSreservationId
+                        };
+                        results.Add(checkedInReservation);
+                    }
+                }
+
+                return results;
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogError(ex, ex.Message);
+                throw;
+            }
+        }
+
 
         private async Task<string> LogIn()
         {
@@ -151,19 +202,30 @@ namespace Api.Services.PMS
 
                             //RESERVATION STATUSES
                             //"id": 1,"title": "Tentative"
+                            //"id": 2,"title": "New (from channel)"
                             //"id": 3,"title": "Confirmed"
                             //"id": 4,"title": "Checked-in"
-                            //"id": 7,"title": "Cancelled confirmed" => TODO: Think how do I know when a reservation is Cancelled?(Check right before sending the email?)
+                            //"Id": ?,"title": "Cancelled (from channel)"
+                            //"id": 7,"title": "Cancelled confirmed"
                             //"id": 9,"title": "No show"
                             string email = getExistingReservationDataResponse.records.customer.email.ToString();
                             Status reservationConfirmedStatus = getExistingReservationDataResponse.records.statuses.FirstOrDefault(s => s.title == "Confirmed");
                             Status reservationCheckedInStatus = getExistingReservationDataResponse.records.statuses.FirstOrDefault(s => s.title == "Checked-in");
+                            Status reservationNewFromChannelInStatus = getExistingReservationDataResponse.records.statuses.FirstOrDefault(s => s.title == "New (from channel)");
 
-                            if (string.IsNullOrEmpty(email) || reservationConfirmedStatus == null || reservationCheckedInStatus == null)
+                            //If no Email OR (not Confirmed and not Checked-In and not New From Channel)
+                            if (string.IsNullOrEmpty(email) || (reservationConfirmedStatus == null && reservationCheckedInStatus == null && reservationNewFromChannelInStatus == null))
                                 continue;
 
-                            if (getExistingReservationDataResponse.records.reservation.reservationStatusId == reservationConfirmedStatus.id ||
-                                getExistingReservationDataResponse.records.reservation.reservationStatusId == reservationCheckedInStatus.id)
+                            List<int> newReservationStatusIds = new List<int>();
+                            if (reservationConfirmedStatus?.id != null)
+                                newReservationStatusIds.Add((int)reservationConfirmedStatus?.id);
+                            if (reservationCheckedInStatus?.id != null)
+                                newReservationStatusIds.Add((int)reservationCheckedInStatus?.id);
+                            if (reservationNewFromChannelInStatus?.id != null)
+                                newReservationStatusIds.Add((int)reservationNewFromChannelInStatus?.id);
+
+                            if (newReservationStatusIds.Contains(getExistingReservationDataResponse.records.reservation.reservationStatusId))
                             {
                                 latestReservations.Add(new Framework.Models.Reservation
                                 {

@@ -197,7 +197,6 @@ namespace Api.Configuration
         public string PMSDomain { get; set; }
         public int SendEmailBeforeCheckInDays { get; set; }
         public bool SendEmailsEnabled { get; set; }
-        public string SendEmailMock { get; set; }
     }
 
     public class ProtelSettings

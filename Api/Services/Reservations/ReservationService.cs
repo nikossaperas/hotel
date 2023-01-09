@@ -186,7 +186,12 @@ namespace Api.Services.Reservations
                 string recepientMail = reservation.EMail;
                 if (!this.ApiConfiguration.Settings.PmsSettings.SendEmailsEnabled)
                     continue;
-                //recepientMail = this.ApiConfiguration.Settings.PmsSettings.SendEmailMock;
+
+                //check if the reservation is Cancelled on PMS before sending the email
+                Reservation cancelledReservation = (await this.PMSService.GetCancelledReservations(new List<string> { reservation.PMSReservationId })).FirstOrDefault();
+
+                if (cancelledReservation != null)
+                    continue;
 
                 if ((reservation.CheckInDate.Date >= Utils.GetCurrentLocalDateTime().Date) &&
                      ((reservation.CheckInDate.Date - Utils.GetCurrentLocalDateTime().Date).TotalDays <= daysoffset))

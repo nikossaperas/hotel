@@ -9,5 +9,7 @@ namespace Api.Interfaces
 		Task<List<Reservation>> GetLatestReservations(string lastProcessedPMSReservationId);
 
 		Task<List<Reservation>> GetCheckedInReservations(List<string> PMSreservationIds);
-	}
+
+		Task<List<Reservation>> GetCancelledReservations(List<string> PMSreservationIds);
+    }
 }
