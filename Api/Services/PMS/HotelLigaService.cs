@@ -70,8 +70,8 @@ namespace Api.Services.PMS
                         {
                             ReservationCode = GetReservationCode(),
                             EMail = getExistingReservationDataResponse.records.customer.email.ToString(),
-                            CheckInDate = ParseReservationDate(getExistingReservationDataResponse.records.reservation.dateFrom.ToString()),
-                            CheckOutDate = ParseReservationDate(getExistingReservationDataResponse.records.reservation.dateTo.ToString()),
+                            CheckInDate = ParseReservationDate(getExistingReservationDataResponse.records.reservation.dateFrom.ToString("dd/MM/yyyy HH:mm:ss")),
+                            CheckOutDate = ParseReservationDate(getExistingReservationDataResponse.records.reservation.dateTo.ToString("dd/MM/yyyy HH:mm:ss")),
                             RoomNumber = getWindowMetadataResponse.records.rooms.FirstOrDefault(r => r.id == getExistingReservationDataResponse.records.reservation.roomId)?.title?.ToString().Split(' ').FirstOrDefault()?.Trim(),
                             PMSReservationId = PMSreservationId
                         };
@@ -118,8 +118,8 @@ namespace Api.Services.PMS
                         {
                             ReservationCode = GetReservationCode(),
                             EMail = getExistingReservationDataResponse.records.customer.email.ToString(),
-                            CheckInDate = ParseReservationDate(getExistingReservationDataResponse.records.reservation.dateFrom.ToString()),
-                            CheckOutDate = ParseReservationDate(getExistingReservationDataResponse.records.reservation.dateTo.ToString()),
+                            CheckInDate = ParseReservationDate(getExistingReservationDataResponse.records.reservation.dateFrom.ToString("dd/MM/yyyy HH:mm:ss")),
+                            CheckOutDate = ParseReservationDate(getExistingReservationDataResponse.records.reservation.dateTo.ToString("dd/MM/yyyy HH:mm:ss")),
                             RoomNumber = getWindowMetadataResponse.records.rooms.FirstOrDefault(r => r.id == getExistingReservationDataResponse.records.reservation.roomId)?.title?.ToString().Split(' ').FirstOrDefault()?.Trim(),
                             PMSReservationId = PMSreservationId
                         };
@@ -231,8 +231,8 @@ namespace Api.Services.PMS
                                 {
                                     ReservationCode = GetReservationCode(),
                                     EMail = email,
-                                    CheckInDate = ParseReservationDate(getExistingReservationDataResponse.records.reservation.dateFrom.ToString()),
-                                    CheckOutDate = ParseReservationDate(getExistingReservationDataResponse.records.reservation.dateTo.ToString()),
+                                    CheckInDate = ParseReservationDate(getExistingReservationDataResponse.records.reservation.dateFrom.ToString("dd/MM/yyyy HH:mm:ss")),
+                                    CheckOutDate = ParseReservationDate(getExistingReservationDataResponse.records.reservation.dateTo.ToString("dd/MM/yyyy HH:mm:ss")),
                                     RoomNumber = (default(int)).ToString(),
                                     PMSReservationId = pmsReservationRecord.reservationId.ToString()
                                 });
