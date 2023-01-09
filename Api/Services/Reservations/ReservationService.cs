@@ -185,7 +185,8 @@ namespace Api.Services.Reservations
             {
                 string recepientMail = reservation.EMail;
                 if (!this.ApiConfiguration.Settings.PmsSettings.SendEmailsEnabled)
-                    recepientMail = this.ApiConfiguration.Settings.PmsSettings.SendEmailMock;
+                    continue;
+                //recepientMail = this.ApiConfiguration.Settings.PmsSettings.SendEmailMock;
 
                 if ((reservation.CheckInDate.Date >= Utils.GetCurrentLocalDateTime().Date) &&
                      ((reservation.CheckInDate.Date - Utils.GetCurrentLocalDateTime().Date).TotalDays <= daysoffset))
