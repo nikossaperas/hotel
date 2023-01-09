@@ -262,7 +262,15 @@ namespace Api.Services.PMS
                 }
                 catch (FormatException)
                 {
-                    return DateTime.ParseExact(datestring, "d/M/yyyy hh:mm:ss tt", CultureInfo.InvariantCulture);
+                    try
+                    {
+                        return DateTime.ParseExact(datestring, "d/M/yyyy hh:mm:ss tt", CultureInfo.InvariantCulture);
+                    }
+                    catch (Exception ex)
+                    {
+                        this.Logger.LogError($"{nameof(HotelLigaService)} - {nameof(ParseReservationDate)} - {ex.Message}");
+                        throw;
+                    }
                 }
             }
         }
