@@ -60,7 +60,9 @@ namespace Api.Services.Quartz
 			finally
 			{
 				ChildLifeTimeScope.Dispose();
-			}
+
+                logger.LogInformation("PMS Reservations job ended..");
+            }
 		}
 	}
 }
