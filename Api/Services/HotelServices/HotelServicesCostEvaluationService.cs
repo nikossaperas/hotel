@@ -405,10 +405,9 @@ namespace Api.Services.HotelServices
             {
                 await connection.ExecuteAsync("Update Data " +
                         "SET Value = @Value" +
-                        " WHERE DataType = @DataType",
+                        " WHERE DataType = 'MapSquareAreas'",
                         new
                         {
-                            @DataType = "MapSquareAreas",
                             @Value = Newtonsoft.Json.JsonConvert.SerializeObject(model)
                         });
             }

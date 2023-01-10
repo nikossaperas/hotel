@@ -73,6 +73,9 @@ namespace Api.Configuration
         public int X { get; set; }
         public int Y { get; set; }
 
+        public string Color { get; set; }
+        public string Area { get; set; }
+
         public static MapSquareArea Clone(MapSquareArea mapSquareArea)
         {
             return new MapSquareArea
