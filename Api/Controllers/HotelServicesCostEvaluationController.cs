@@ -42,8 +42,8 @@ namespace Api.Controllers
         }
 
         [HttpGet]
-        [Route("ConfigureMapSquareAreas")]
-        public IActionResult ConfigureMapSquareAreas()
+        [Route("TransferRequestsCostSettings")]
+        public IActionResult TransferRequestsCostSettings()
         {
             try
             {

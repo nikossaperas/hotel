@@ -13,6 +13,10 @@ $(document).ready(function () {
 
 	});
 
+	$("#backbutton").click(function () {
+		window.location = "/HotelServicesAdministration/TransferReuqestsMonitor";
+	});
+
 	window.ConfigureMapSquareAreasHelpers = new Helpers();
 
 	InitMapConfiguration();

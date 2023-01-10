@@ -35,7 +35,15 @@
 
             <form autocomplete="off" id="TransferRequestsMonitorForm">
 
-                <h2 id="monitorTitle" class="monitorTitle"> @ViewBag.RequestType</h2>
+                <div id="monitorTitle" style="position:relative">
+
+                    <h2 class="monitorTitle" style="position:absolute"> @ViewBag.RequestType </h2>
+                    <div style="display:block;text-align: right;position: absolute;width:100%">
+                        <button id="transferRequestsCostSettings" class="roundbutton">
+                            <img src="../../Images/ServiceIcons/ic_gear.svg" alt="Details" width="25" height="25">
+                        </button>
+                    </div>
+                </div>
 
                 <br />
 
