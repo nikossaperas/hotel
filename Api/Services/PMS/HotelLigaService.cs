@@ -16,6 +16,15 @@ namespace Api.Services.PMS
 {
     public class HotelLigaService : IPMSService
     {
+        //RESERVATION STATUSES
+        //"id": 1,"title": "Tentative"
+        //"id": 2,"title": "New (from channel)"
+        //"id": 3,"title": "Confirmed"
+        //"id": 4,"title": "Checked-in"
+        //"Id": ?,"title": "Cancelled (from channel)"
+        //"id": 7,"title": "Cancelled confirmed"
+        //"id": 9,"title": "No show"
+
         private ILogger<HotelLigaService> Logger { get; set; }
         private IKeyGenerator KeyGenerator { get; set; }
         public HotelLigaService(IKeyGenerator keyGenerator, ILogger<HotelLigaService> logger)
@@ -53,15 +62,8 @@ namespace Api.Services.PMS
                 foreach (string PMSreservationId in PMSreservationIds)
                 {
                     GetExistingReservationDataResponse getExistingReservationDataResponse = await GetExistingReservationData(cookieValue, int.Parse(PMSreservationId));
-                    GetWindowMetadataResponse getWindowMetadataResponse = await GetWindowMetadata(cookieValue); //TODO:Check maybe the payload sent on web is required
-                                                                                                                //RESERVATION STATUSES
-                                                                                                                //"id": 1,"title": "Tentative"
-                                                                                                                //"id": 2,"title": "New (from channel)"
-                                                                                                                //"id": 3,"title": "Confirmed"
-                                                                                                                //"id": 4,"title": "Checked-in"
-                                                                                                                //"Id": ?,"title": "Cancelled (from channel)"
-                                                                                                                //"id": 7,"title": "Cancelled confirmed"
-                                                                                                                //"id": 9,"title": "No show"
+                    GetWindowMetadataResponse getWindowMetadataResponse = await GetWindowMetadata(cookieValue);
+
                     Status reservationConfirmedStatus = getExistingReservationDataResponse.records.statuses.FirstOrDefault(s => s.title == "Checked-in");
 
                     if (reservationConfirmedStatus != null && getExistingReservationDataResponse.records.reservation.reservationStatusId == reservationConfirmedStatus.id)
@@ -70,8 +72,8 @@ namespace Api.Services.PMS
                         {
                             ReservationCode = GetReservationCode(),
                             EMail = getExistingReservationDataResponse.records.customer.email.ToString(),
-                            CheckInDate = ParseReservationDate(getExistingReservationDataResponse.records.reservation.dateFrom.ToString("dd/MM/yyyy HH:mm:ss")),
-                            CheckOutDate = ParseReservationDate(getExistingReservationDataResponse.records.reservation.dateTo.ToString("dd/MM/yyyy HH:mm:ss")),
+                            CheckInDate = ParseReservationDate(getExistingReservationDataResponse.records.reservation.dateFrom.ToString("dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture)),
+                            CheckOutDate = ParseReservationDate(getExistingReservationDataResponse.records.reservation.dateTo.ToString("dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture)),
                             RoomNumber = getWindowMetadataResponse.records.rooms.FirstOrDefault(r => r.id == getExistingReservationDataResponse.records.reservation.roomId)?.title?.ToString().Split(' ').FirstOrDefault()?.Trim(),
                             PMSReservationId = PMSreservationId
                         };
@@ -101,15 +103,8 @@ namespace Api.Services.PMS
                 foreach (string PMSreservationId in PMSreservationIds)
                 {
                     GetExistingReservationDataResponse getExistingReservationDataResponse = await GetExistingReservationData(cookieValue, int.Parse(PMSreservationId));
-                    GetWindowMetadataResponse getWindowMetadataResponse = await GetWindowMetadata(cookieValue); //TODO:Check maybe the payload sent on web is required
-                                                                                                                //RESERVATION STATUSES
-                                                                                                                //"id": 1,"title": "Tentative"
-                                                                                                                //"id": 2,"title": "New (from channel)"
-                                                                                                                //"id": 3,"title": "Confirmed"
-                                                                                                                //"id": 4,"title": "Checked-in"
-                                                                                                                //"Id": ?,"title": "Cancelled (from channel)"
-                                                                                                                //"id": 7,"title": "Cancelled confirmed"
-                                                                                                                //"id": 9,"title": "No show"
+                    GetWindowMetadataResponse getWindowMetadataResponse = await GetWindowMetadata(cookieValue);
+
                     Status reservationConfirmedStatus = getExistingReservationDataResponse.records.statuses.FirstOrDefault(s => s.title.StartsWith("Cancelled"));
 
                     if (reservationConfirmedStatus != null && getExistingReservationDataResponse.records.reservation.reservationStatusId == reservationConfirmedStatus.id)
@@ -118,8 +113,8 @@ namespace Api.Services.PMS
                         {
                             ReservationCode = GetReservationCode(),
                             EMail = getExistingReservationDataResponse.records.customer.email.ToString(),
-                            CheckInDate = ParseReservationDate(getExistingReservationDataResponse.records.reservation.dateFrom.ToString("dd/MM/yyyy HH:mm:ss")),
-                            CheckOutDate = ParseReservationDate(getExistingReservationDataResponse.records.reservation.dateTo.ToString("dd/MM/yyyy HH:mm:ss")),
+                            CheckInDate = ParseReservationDate(getExistingReservationDataResponse.records.reservation.dateFrom.ToString("dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture)),
+                            CheckOutDate = ParseReservationDate(getExistingReservationDataResponse.records.reservation.dateTo.ToString("dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture)),
                             RoomNumber = getWindowMetadataResponse.records.rooms.FirstOrDefault(r => r.id == getExistingReservationDataResponse.records.reservation.roomId)?.title?.ToString().Split(' ').FirstOrDefault()?.Trim(),
                             PMSReservationId = PMSreservationId
                         };
@@ -200,14 +195,6 @@ namespace Api.Services.PMS
                         {
                             GetExistingReservationDataResponse getExistingReservationDataResponse = await GetExistingReservationData(cookieValue, pmsReservationRecord.reservationId);
 
-                            //RESERVATION STATUSES
-                            //"id": 1,"title": "Tentative"
-                            //"id": 2,"title": "New (from channel)"
-                            //"id": 3,"title": "Confirmed"
-                            //"id": 4,"title": "Checked-in"
-                            //"Id": ?,"title": "Cancelled (from channel)"
-                            //"id": 7,"title": "Cancelled confirmed"
-                            //"id": 9,"title": "No show"
                             string email = getExistingReservationDataResponse.records.customer.email.ToString();
                             Status reservationConfirmedStatus = getExistingReservationDataResponse.records.statuses.FirstOrDefault(s => s.title == "Confirmed");
                             Status reservationCheckedInStatus = getExistingReservationDataResponse.records.statuses.FirstOrDefault(s => s.title == "Checked-in");
@@ -231,8 +218,8 @@ namespace Api.Services.PMS
                                 {
                                     ReservationCode = GetReservationCode(),
                                     EMail = email,
-                                    CheckInDate = ParseReservationDate(getExistingReservationDataResponse.records.reservation.dateFrom.ToString("dd/MM/yyyy HH:mm:ss")),
-                                    CheckOutDate = ParseReservationDate(getExistingReservationDataResponse.records.reservation.dateTo.ToString("dd/MM/yyyy HH:mm:ss")),
+                                    CheckInDate = ParseReservationDate(getExistingReservationDataResponse.records.reservation.dateFrom.ToString("dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture)),
+                                    CheckOutDate = ParseReservationDate(getExistingReservationDataResponse.records.reservation.dateTo.ToString("dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture)),
                                     RoomNumber = (default(int)).ToString(),
                                     PMSReservationId = pmsReservationRecord.reservationId.ToString()
                                 });
@@ -254,24 +241,10 @@ namespace Api.Services.PMS
             {
                 return DateTime.ParseExact(datestring, "dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture);
             }
-            catch (FormatException)
+            catch (Exception ex)
             {
-                try
-                {
-                    return DateTime.ParseExact(datestring, "dd/M/yyyy hh:mm:ss tt", CultureInfo.InvariantCulture);
-                }
-                catch (FormatException)
-                {
-                    try
-                    {
-                        return DateTime.ParseExact(datestring, "d/M/yyyy hh:mm:ss tt", CultureInfo.InvariantCulture);
-                    }
-                    catch (Exception ex)
-                    {
-                        this.Logger.LogError($"{nameof(HotelLigaService)} - {nameof(ParseReservationDate)} - {ex.Message}");
-                        throw;
-                    }
-                }
+                this.Logger.LogError($"{nameof(HotelLigaService)} - {nameof(ParseReservationDate)} - {ex.Message}");
+                throw;
             }
         }
 
