@@ -23,7 +23,7 @@ namespace Api.Configuration
         public CostEvaluationSettings CostEvaluationSettings { get; set; }
 
         public PMSSettings PmsSettings { get; set; }
-
+ 
         public Settings()
         {
             this.ApiSettings = new ApiSettings();
@@ -203,6 +203,8 @@ namespace Api.Configuration
     {
         public bool Enabled { get; set; }
         public string Hours { get; set; }
+        public int Minutes { get; set; }
+        public int RequestMadeBeforeMinutes { get; set; }
     }
 
     public class PartnerNotificationsJobSettings
@@ -262,12 +264,5 @@ namespace Api.Configuration
         public int SendEmailBeforeCheckInDays { get; set; }
         public bool SendEmailsEnabled { get; set; }
         public string SendEmailMock { get; set; }
-    }
-
-    public class ProtelSettings
-    {
-        public string AuthorizationToken { get; set; }
-
-        public string HotelId { get; set; }
     }
 }

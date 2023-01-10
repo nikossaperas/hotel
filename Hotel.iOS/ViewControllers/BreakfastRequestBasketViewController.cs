@@ -671,6 +671,9 @@ namespace Hotel.iOS
             this.BreakfastRequest = null;
 
             //Dispose all click subscriptions on all cells!
+            if (this.BreakfastRequestBasketTableView == null)
+                return;
+
             for (int s = 0; s < this.BreakfastRequestBasketTableView.NumberOfSections(); s++)
             {
                 var totalRows = this.BreakfastRequestBasketTableView.NumberOfRowsInSection(s);
