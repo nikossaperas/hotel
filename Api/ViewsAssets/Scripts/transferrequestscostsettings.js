@@ -193,12 +193,14 @@ function SavePolygons() {
         type: "post",
         data: JSON.stringify(window.ConfigureMapSquareAreasHelpers.Polygons),
         beforeSend: function (request) {
+            $("#SaveBtnLoading").show();
             request.setRequestHeader("PartnerToken", Cookies.get("PartnerToken"));
         },
         dataType: "text",
         contentType: "application/json",
         async: true,
         success: function (result) {
+            $("#SaveBtnLoading").hide();
             GetMapSquaresAreasPolygons();
             window.ShowSnackBar('Map configuration saved');
         },
@@ -208,6 +210,7 @@ function SavePolygons() {
             }
         },
         error: function (error) {
+            $("#SaveBtnLoading").hide();
             window.ShowSnackBar('An error occured - Please try again later');
             console.log(error);
         }
