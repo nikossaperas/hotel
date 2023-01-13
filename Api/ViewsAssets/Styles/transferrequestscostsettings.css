@@ -148,7 +148,7 @@ body {
     float: left;
     width: 70%;
     padding: 10px;
-    height: 300px; /* Should be removed. Only for demonstration */
+    height: 300px;
 }
 
 /* Create two equal columns that floats next to each other */
@@ -156,7 +156,8 @@ body {
     float: left;
     width: 30%;
     padding: 10px;
-    height: 300px; /* Should be removed. Only for demonstration */
+    height: 300px;
+    position: relative;
 }
 
 /* Clear floats after the columns */
@@ -164,4 +165,14 @@ body {
     content: "";
     display: table;
     clear: both;
+}
+
+.savebtn {
+    width: 100%;
+    text-align: center;
+    display: inline-block;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
 }

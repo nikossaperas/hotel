@@ -17,12 +17,20 @@ $(document).ready(function () {
         window.location = "/HotelServicesAdministration/TransferReuqestsMonitor";
     });
 
+    $("#SaveBtn").click(function () {
+        SavePolygons;
+    });
+
     $("#MapAreasddl").change(function () {
         var selectedItemColor = $('#MapAreasddl :selected').attr("areacolor");
-        if (selectedItemColor != null)
+        if (selectedItemColor != null) {
             $("#MapAreasddl").css('color', selectedItemColor);
-        else
+            $("#MapAreasddlWrapper").css('background', selectedItemColor);
+        }
+        else {
             $("#MapAreasddl").css('color', '');
+            $("#MapAreasddlWrapper").css('background', '');
+        }
     });
 
     window.ConfigureMapSquareAreasHelpers = new Helpers();
@@ -135,13 +143,16 @@ function AddPolygonToMap(polygon) {
     mapPolygon.setMap(window.ConfigureMapSquareAreasHelpers.Map);
 }
 
-function GetSelectedAreaColor() {   
+function GetSelectedAreaColor() {
     var selectedItemColor = $('#MapAreasddl :selected').attr("areacolor");
     return selectedItemColor;
 }
 
 function GetSelectedAreaName() {
-    //TODO: Get the Selected Area Name
     var selectedItemAreaName = $('#MapAreasddl :selected').text();
     return selectedItemAreaName;
+}
+
+function SavePolygons() {
+    //TODO
 }
