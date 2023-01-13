@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Threading.Tasks;
+using System.Collections.Generic;
 using Api.Configuration;
 using Api.Interfaces;
 using Framework.Common;
@@ -43,6 +44,7 @@ namespace Api.Controllers
 
         [HttpGet]
         [Route("TransferRequestsCostSettings")]
+        //[RequireHttps]
         public IActionResult TransferRequestsCostSettings()
         {
             try
@@ -59,12 +61,29 @@ namespace Api.Controllers
 
         [HttpGet]
         [Route("GetMapSquaresAreasPolygons")]
+        //[RequireHttps]
         public async Task<IActionResult> GetMapSquaresAreasPolygons()
         {
             try
             {
                 var mapSquareAreasPolygons = await this.HotelServicesCostEvaluationService.GetMapSquareAreasPolygons();
                 return Json(mapSquareAreasPolygons);
+            }
+            catch (Exception)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError);
+            }
+        }
+
+        [HttpPost]
+        [Route("SaveMapSquareAreasPolygons")]
+        //[RequireHttps]
+        public async Task<IActionResult> SaveMapSquareAreasPolygons([FromBody] List<MapSquareArea> mapSquareAreasPolygons)
+        {
+            try
+            {
+                await this.HotelServicesCostEvaluationService.SaveMapSquareAreasToDatabase(mapSquareAreasPolygons);
+                return Ok();
             }
             catch (Exception)
             {

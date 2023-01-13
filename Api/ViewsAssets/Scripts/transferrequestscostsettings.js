@@ -18,7 +18,7 @@ $(document).ready(function () {
     });
 
     $("#SaveBtn").click(function () {
-        SavePolygons;
+        SavePolygons();
     });
 
     $("#MapAreasddl").change(function () {
@@ -47,6 +47,7 @@ Helpers = function () {
 
     this.Map = null;
     this.Polygons = null;
+    this.MapPolygons = null;
 
     this.GetPolygonForXY = function (x, y) {
 
@@ -54,7 +55,7 @@ Helpers = function () {
 
         $.each(this.Polygons, function (index, polygon) {
             if (polygon.X == x && polygon.Y == y) {
-                matchedPolygon = polgon;
+                matchedPolygon = polygon;
             }
         });
 
@@ -76,6 +77,10 @@ function LoadMap() {
 }
 
 function MapLoaded() {
+    GetMapSquaresAreasPolygons();
+}
+
+function GetMapSquaresAreasPolygons() {
 
     $.ajax({
         url: "/GetMapSquaresAreasPolygons",
@@ -88,14 +93,39 @@ function MapLoaded() {
 
             window.ConfigureMapSquareAreasHelpers.Polygons = result;
 
-            $.each(result, function (index, polygon) {
-                AddPolygonToMap(polygon);
-            });
+            RemoveAllPolygonsFromMap();
+
+            AddAllPolygonsOnMap();
         },
         error: function (error) {
             console.log(error);
         }
     });
+
+}
+
+function AddAllPolygonsOnMap() {
+
+    if (window.ConfigureMapSquareAreasHelpers.Polygons == null)
+        return;
+
+    $.each(window.ConfigureMapSquareAreasHelpers.Polygons, function (index, polygon) {
+        AddPolygonToMap(polygon);
+    });
+}
+
+function RemoveAllPolygonsFromMap() {
+
+    if (window.ConfigureMapSquareAreasHelpers.MapPolygons == null) {
+        window.ConfigureMapSquareAreasHelpers.MapPolygons = [];
+        return;
+    }
+
+    $.each(window.ConfigureMapSquareAreasHelpers.MapPolygons, function (index, mapPolygon) {
+        mapPolygon.setMap(null);
+    });
+
+    window.ConfigureMapSquareAreasHelpers.MapPolygons = [];
 }
 
 function AddPolygonToMap(polygon) {
@@ -108,7 +138,7 @@ function AddPolygonToMap(polygon) {
     polygonCoordinates.push({ lat: polygon.BottomLeftCornerLat, lng: polygon.BottomLeftCornerLng });
     polygonCoordinates.push({ lat: polygon.TopLeftCornerLat, lng: polygon.TopLeftCornerLng });
 
-    //https://developers.google.com/maps/documentation/javascript/examples/polygon-simple
+    //https://developers.google.com/maps/documentation/javascript/examples/polygon-simple 
     var mapPolygon = new google.maps.Polygon({
         paths: polygonCoordinates,
         strokeColor: "#000000",
@@ -141,6 +171,8 @@ function AddPolygonToMap(polygon) {
     });
 
     mapPolygon.setMap(window.ConfigureMapSquareAreasHelpers.Map);
+
+    window.ConfigureMapSquareAreasHelpers.MapPolygons.push(mapPolygon);
 }
 
 function GetSelectedAreaColor() {
@@ -154,5 +186,31 @@ function GetSelectedAreaName() {
 }
 
 function SavePolygons() {
-    //TODO
+
+    $.ajax({
+        url: "/SaveMapSquareAreasPolygons",
+        cache: false,
+        type: "post",
+        data: JSON.stringify(window.ConfigureMapSquareAreasHelpers.Polygons),
+        beforeSend: function (request) {
+            request.setRequestHeader("PartnerToken", Cookies.get("PartnerToken"));
+        },
+        dataType: "text",
+        contentType: "application/json",
+        async: true,
+        success: function (result) {
+            GetMapSquaresAreasPolygons();
+            window.ShowSnackBar('Map configuration saved');
+        },
+        statusCode: {
+            401: function () {
+                window.location = "/Reception/LogIn";
+            }
+        },
+        error: function (error) {
+            window.ShowSnackBar('An error occured - Please try again later');
+            console.log(error);
+        }
+    });
+
 }

@@ -9,6 +9,7 @@ using Framework.Models;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using NetTopologySuite.Geometries;
+using Newtonsoft.Json;
 
 namespace Api.Services.HotelServices
 {
@@ -377,6 +378,19 @@ namespace Api.Services.HotelServices
 
         #endregion
 
+        public async Task SaveMapSquareAreasToDatabase(List<MapSquareArea> mapSquareAreas)
+        {
+            using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+            {
+                await connection.ExecuteAsync("Update Data " + "SET Value = @Value" + " WHERE DataType = @DataType",
+                        new
+                        {
+                            @DataType = "MapSquareAreas",
+                            @Value = JsonConvert.SerializeObject(mapSquareAreas)
+                        });
+            }
+        }
+
         private async Task<List<MapSquareArea>> GetMapSquareAreasFromDataBase()
         {
             List<MapSquareArea> mapSquareAreas;
@@ -385,9 +399,7 @@ namespace Api.Services.HotelServices
             {
                 await connection.OpenAsync();
 
-                string sqlStatement =
-                    @"Select Value from Data 
-					WHERE DataType = 'MapSquareAreas';";
+                string sqlStatement = @"Select Value from Data WHERE DataType = 'MapSquareAreas';";
 
                 string mapSquareAreasJson = await connection.QueryFirstOrDefaultAsync<string>(sqlStatement);
                 if (string.IsNullOrEmpty(mapSquareAreasJson))
