@@ -29,11 +29,11 @@ namespace Api.Controllers
         [HttpPost]
         [Route("GetTransferRequestCost")]
         //[RequireHttps]
-        public IActionResult GetTransferRequestCost([FromBody] TransferRequestCostRequest transferRequestCostRequest)
+        public async Task<IActionResult> GetTransferRequestCost([FromBody] TransferRequestCostRequest transferRequestCostRequest)
         {
             try
             {
-                TransferRequestCostResponse result = this.HotelServicesCostEvaluationService.EvaluateTransferRequestCost(transferRequestCostRequest.FromLat, transferRequestCostRequest.FromLng, transferRequestCostRequest.ToLat, transferRequestCostRequest.ToLng);
+                TransferRequestCostResponse result = await this.HotelServicesCostEvaluationService.EvaluateTransferRequestCost(transferRequestCostRequest.FromLat, transferRequestCostRequest.FromLng, transferRequestCostRequest.ToLat, transferRequestCostRequest.ToLng);
                 return Ok(result);
             }
             catch (Exception)
@@ -82,7 +82,7 @@ namespace Api.Controllers
         {
             try
             {
-                await this.HotelServicesCostEvaluationService.SaveMapSquareAreasToDatabase(mapSquareAreasPolygons);
+                await this.HotelServicesCostEvaluationService.SaveMapSquareAreas(mapSquareAreasPolygons);
                 return Ok();
             }
             catch (Exception)
@@ -90,6 +90,38 @@ namespace Api.Controllers
                 return StatusCode(StatusCodes.Status500InternalServerError);
             }
         }
-    }
+
+        [HttpGet]
+        [Route("GetMapAreasCost")]
+		//[RequireHttps]
+		public async Task<IActionResult> GetMapAreasCost(string areaA,string areaB)
+        {
+            try
+            {
+				var mapAreasCost = await this.HotelServicesCostEvaluationService.GetMapAreasCost(areaA,areaB);
+				return Ok(mapAreasCost);
+			}
+            catch (Exception)
+            {
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}
+        }
+
+		[HttpPost]
+		[Route("SaveMapAreasCosts")]
+		//[RequireHttps]
+		public async Task<IActionResult> SaveMapAreasCosts([FromBody] MapAreasCostItem mapAreaCostItem)
+		{
+            try
+            {
+				await this.HotelServicesCostEvaluationService.SaveMapAreasCost(mapAreaCostItem);
+				return Ok();
+			}
+            catch (Exception)
+            {
+				return StatusCode(StatusCodes.Status500InternalServerError);
+			}		 
+		}
+	}
 }
 

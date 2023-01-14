@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
+using System.Linq;
+using System.Net.WebSockets;
 using System.Threading.Tasks;
 using Api.Configuration;
 using Api.Interfaces;
@@ -9,6 +11,7 @@ using Framework.Models;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using NetTopologySuite.Geometries;
+using NetTopologySuite.IO;
 using Newtonsoft.Json;
 
 namespace Api.Services.HotelServices
@@ -30,9 +33,9 @@ namespace Api.Services.HotelServices
             this.ApiConfiguration = apiConfiguration.Value;
         }
 
-        public TransferRequestCostResponse EvaluateTransferRequestCost(double fromLat, double fromLng, double toLat, double toLng)
+        public async Task<TransferRequestCostResponse> EvaluateTransferRequestCost(double fromLat, double fromLng, double toLat, double toLng)
         {
-            return EvaluateTransferRequestCostSquareBased(fromLat, fromLng, toLat, toLng);
+            return await EvaluateTransferRequestCostSquareBased(fromLat, fromLng, toLat, toLng);
         }
 
         public string GetShowMapAreasUrl()
@@ -48,6 +51,56 @@ namespace Api.Services.HotelServices
                 return mapSquareAreas;
             else
                 return GetStartUpSquares();
+        }
+
+        public async Task<string> GetMapAreasCost(string areaA, string areaB)
+        {
+            var transferRequestsMapAreasCostConfiguration = await GetMapAreasCostsFromDatabase();
+
+            if (transferRequestsMapAreasCostConfiguration == null)
+                return null;
+
+            //From areaA to areaB
+            var fromAreaAtoAreaB = transferRequestsMapAreasCostConfiguration.FirstOrDefault(x => x.From == areaA && x.To == areaB);
+
+            if (fromAreaAtoAreaB != null)
+                return fromAreaAtoAreaB.Cost;
+
+            //From areaB to areaA
+            var fromAreaBtoAreaA = transferRequestsMapAreasCostConfiguration.FirstOrDefault(x => x.From == areaB && x.To == areaA);
+
+            if (fromAreaBtoAreaA != null)
+                return fromAreaBtoAreaA.Cost;
+
+            return null;
+        }
+
+        public async Task SaveMapAreasCost(MapAreasCostItem mapAreasCost)
+        {
+            if(!decimal.TryParse(mapAreasCost.Cost, out var cost))
+                throw new InvalidOperationException();
+
+            var existingcosts = await GetMapAreasCostsFromDatabase();
+            if (existingcosts == null)
+                existingcosts = new List<MapAreasCostItem>();
+
+            //Update fromAreaAtoAreaB
+            if (existingcosts.FirstOrDefault(x => x.From == mapAreasCost.From && x.To == mapAreasCost.To) is MapAreasCostItem fromAreaAtoAreaB)
+            {
+                fromAreaAtoAreaB.Cost = mapAreasCost.Cost;
+            }
+            //Update fromAreaBtoAreaA
+            else if (existingcosts.FirstOrDefault(x => x.From == mapAreasCost.To && x.To == mapAreasCost.From) is MapAreasCostItem fromAreaBtoAreaA)
+            {
+                fromAreaBtoAreaA.Cost = mapAreasCost.Cost;
+            }
+            else
+            {
+                //Add
+                existingcosts.Add(mapAreasCost);
+            }
+
+            await SaveMapAreasCostsToDatabase(existingcosts);
         }
 
         #region Circles Based Implementation
@@ -141,9 +194,9 @@ namespace Api.Services.HotelServices
 
         #region Squares Based Implementation
 
-        public TransferRequestCostResponse EvaluateTransferRequestCostSquareBased(double fromLat, double fromLng, double toLat, double toLng)
+        public async Task<TransferRequestCostResponse> EvaluateTransferRequestCostSquareBased(double fromLat, double fromLng, double toLat, double toLng)
         {
-            List<MapSquareArea> mapSquareAreas = GetStartUpSquares();
+            List<MapSquareArea> mapSquareAreas = await GetMapSquareAreasPolygons();
 
             MapSquareArea fromMapSquareArea = GetMapSquareAreaForPoint(fromLat, fromLng, mapSquareAreas);
             MapSquareArea toMapSquareAre = GetMapSquareAreaForPoint(toLat, toLng, mapSquareAreas);
@@ -378,7 +431,12 @@ namespace Api.Services.HotelServices
 
         #endregion
 
-        public async Task SaveMapSquareAreasToDatabase(List<MapSquareArea> mapSquareAreas)
+        public async Task SaveMapSquareAreas(List<MapSquareArea> mapSquareAreas)
+        {
+            await SaveMapSquareAreasToDatabase(mapSquareAreas);
+        }
+
+        private async Task SaveMapSquareAreasToDatabase(List<MapSquareArea> mapSquareAreas)
         {
             using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
             {
@@ -411,16 +469,35 @@ namespace Api.Services.HotelServices
             return mapSquareAreas;
         }
 
-        private async Task UpdateMapSquareAreasToDatabase(List<MapSquareArea> model)
+        private async Task<List<MapAreasCostItem>> GetMapAreasCostsFromDatabase()
+        {
+            List<MapAreasCostItem> transferRequestMapAreasCostConfigurationItems;
+
+            using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+            {
+                await connection.OpenAsync();
+
+                string sqlStatement = @"Select Value from Data WHERE DataType = 'MapAreasCosts';";
+
+                string mapSquareAreasJson = await connection.QueryFirstOrDefaultAsync<string>(sqlStatement);
+                if (string.IsNullOrEmpty(mapSquareAreasJson))
+                    return null;
+
+                transferRequestMapAreasCostConfigurationItems = Newtonsoft.Json.JsonConvert.DeserializeObject<List<MapAreasCostItem>>(mapSquareAreasJson);
+            }
+
+            return transferRequestMapAreasCostConfigurationItems;
+        }
+
+        public async Task SaveMapAreasCostsToDatabase(List<MapAreasCostItem> mapSquareAreas)
         {
             using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
             {
-                await connection.ExecuteAsync("Update Data " +
-                        "SET Value = @Value" +
-                        " WHERE DataType = 'MapSquareAreas'",
+                await connection.ExecuteAsync("Update Data " + "SET Value = @Value" + " WHERE DataType = @DataType",
                         new
                         {
-                            @Value = Newtonsoft.Json.JsonConvert.SerializeObject(model)
+                            @DataType = "MapAreasCosts",
+                            @Value = JsonConvert.SerializeObject(mapSquareAreas)
                         });
             }
         }

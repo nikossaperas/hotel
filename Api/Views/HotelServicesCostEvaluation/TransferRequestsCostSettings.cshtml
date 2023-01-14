@@ -50,6 +50,7 @@
                             <div id="googleMap" style="width:100%;height:550px;min-height:500px"></div>
                         </div>
                         <div class="columntwo">
+
                             <div id="MapAreasddlWrapper" style="padding:10px;display:inline">
                                 <select id="MapAreasddl">
                                     <option>Please Select Area</option>
@@ -72,9 +73,46 @@
             <div id="tabs-2">
 
                 <div class="bodytable">
+                     <div class="row" style="width:100%;height:100%;min-height:100%">
+                        <div class="column" style="height: 100%; min-height: 100%">
 
+                            <div id="MapAreasAddlWrapper" style="padding:10px;display:inline">
+                                <select id="MapAreasAddl">
+                                    <option>Please Select Area</option>
+                                    @foreach (string mapSquareAreaName in (ViewBag.Areas as Dictionary<string, MapSquareAreaConfiguration>).Keys)
+                                    {
+                                        <option areacolor="@(((ViewBag.Areas as Dictionary<string, MapSquareAreaConfiguration>)[mapSquareAreaName]).FillColor)" id="@mapSquareAreaName">@mapSquareAreaName</option>
+                                    }
+                                </select>
+                            </div>
 
+                            <span style="width:20px;display:inline-block"></span>
 
+                            <div id="MapAreasBddlWrapper" style="padding:10px;display:inline">
+                                <select id="MapAreasBddl">
+                                    <option>Please Select Area</option>
+                                    @foreach (string mapSquareAreaName in (ViewBag.Areas as Dictionary<string, MapSquareAreaConfiguration>).Keys)
+                                    {
+                                        <option areacolor="@(((ViewBag.Areas as Dictionary<string, MapSquareAreaConfiguration>)[mapSquareAreaName]).FillColor)" id="@mapSquareAreaName">@mapSquareAreaName</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <span style="width:40px;display:inline-block"></span>
+
+                            <label for="areasCost">Cost:</label>
+                            <input type="text" id="areasCost" name="areasCost" style="width:50px;display:inline;padding:0">
+                            <span>€</span>
+                            <i id="GetCostLoading" style="display:none;margin-right:2px;" class="fa fa-refresh fa-spin"></i>
+
+                            <span style="width:30px;display:inline-block"></span>
+
+                            <div class="saveCostbtn">
+                                <button id="SaveCostBtn" class="btn"><i id="SaveCostBtnLoading" style="display:none;margin-right:2px;" class="fa fa-refresh fa-spin"></i>Save</button>
+                            </div>
+
+                        </div>
+                     </div>
                 </div>
 
             </div>

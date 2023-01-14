@@ -7,10 +7,12 @@ namespace Api.Interfaces
 {
 	public interface IHotelServicesCostEvaluationService
 	{
-        TransferRequestCostResponse EvaluateTransferRequestCost(double fromLat, double fromLng, double toLat, double toLng);
+        Task<TransferRequestCostResponse> EvaluateTransferRequestCost(double fromLat, double fromLng, double toLat, double toLng);
         string GetShowMapAreasUrl();
         Task<List<MapSquareArea>> GetMapSquareAreasPolygons();
-        Task SaveMapSquareAreasToDatabase(List<MapSquareArea> mapSquareAreas);
-    }
+        Task SaveMapSquareAreas(List<MapSquareArea> mapSquareAreas);
+		Task<string> GetMapAreasCost(string areaA,string areaB);
+		Task SaveMapAreasCost(MapAreasCostItem mapAreasCost);
+	}
 }
 
