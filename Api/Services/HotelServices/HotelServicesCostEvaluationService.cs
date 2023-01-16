@@ -77,7 +77,7 @@ namespace Api.Services.HotelServices
 
         public async Task SaveMapAreasCost(MapAreasCostItem mapAreasCost)
         {
-            if(!decimal.TryParse(mapAreasCost.Cost, out var cost))
+            if (!decimal.TryParse(mapAreasCost.Cost, out var cost))
                 throw new InvalidOperationException();
 
             var existingcosts = await GetMapAreasCostsFromDatabase();
@@ -197,11 +197,27 @@ namespace Api.Services.HotelServices
         public async Task<TransferRequestCostResponse> EvaluateTransferRequestCostSquareBased(double fromLat, double fromLng, double toLat, double toLng)
         {
             List<MapSquareArea> mapSquareAreas = await GetMapSquareAreasPolygons();
+            List<MapAreasCostItem> mapAreaCosts = await GetMapAreasCosts();
 
-            MapSquareArea fromMapSquareArea = GetMapSquareAreaForPoint(fromLat, fromLng, mapSquareAreas);
-            MapSquareArea toMapSquareAre = GetMapSquareAreaForPoint(toLat, toLng, mapSquareAreas);
+            MapSquareArea fromMapSquareArea = null;
+            MapSquareArea toMapSquareArea = null;
 
-            return new TransferRequestCostResponse { FromArea = $"{fromMapSquareArea.X}-{fromMapSquareArea.Y}", ToArea = $"{toMapSquareAre.X}-{toMapSquareAre.Y}" };
+            fromMapSquareArea = GetMapSquareAreaForPoint(fromLat, fromLng, mapSquareAreas);
+            toMapSquareArea = GetMapSquareAreaForPoint(toLat, toLng, mapSquareAreas);
+
+            if (fromMapSquareArea?.Area != null && toMapSquareArea?.Area != null)
+            {
+                string cost = null;
+                cost = mapAreaCosts.FirstOrDefault(a => a.From == fromMapSquareArea.Area && a.To == toMapSquareArea.Area)?.Cost;
+                if (!string.IsNullOrEmpty(cost))
+                    return new TransferRequestCostResponse { FromArea = fromMapSquareArea.Area, ToArea = toMapSquareArea.Area, Cost = cost };
+
+                cost = mapAreaCosts.FirstOrDefault(a => a.From == toMapSquareArea.Area && a.To == fromMapSquareArea.Area)?.Cost;
+                if(!string.IsNullOrEmpty(cost))
+                    return new TransferRequestCostResponse { FromArea = fromMapSquareArea.Area, ToArea = toMapSquareArea.Area, Cost = cost };
+            }
+
+            return new TransferRequestCostResponse {};
         }
 
         private string GetShowMapAreasUrlSquareBased()
@@ -467,6 +483,12 @@ namespace Api.Services.HotelServices
             }
 
             return mapSquareAreas;
+        }
+
+        private async Task<List<MapAreasCostItem>> GetMapAreasCosts()
+        {
+            //TODO: Add Cache!!
+            return await GetMapAreasCostsFromDatabase();
         }
 
         private async Task<List<MapAreasCostItem>> GetMapAreasCostsFromDatabase()
