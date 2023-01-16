@@ -1,0 +1,135 @@
+﻿@{
+    Layout = null;
+}
+
+@using Api.Configuration;
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hotel Services Monitor</title>
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/jquery-ui.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/font-awesome.min.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/transferrequestscostsettings.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/snackbar.css">
+    <link rel="stylesheet" href="~/ViewsAssets/Styles/spinner.css">
+
+    <style>
+        .fontawasomeicon {
+            float: right;
+            margin-right: 6px;
+            margin-top: -60px;
+            position: relative;
+            z-index: 2;
+            color: #1fb5bf;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="bodytablewrapper">
+
+        <button id="backbutton" class="roundbutton backbuttonposition">
+            <img src="../../Images/ServiceIcons/ic_back.svg" alt="Details" width="30" height="30">
+        </button>
+
+        <div id="tabs">
+            <ul>
+                <li><a href="#tabs-1">MAP CONFIGURATION</a></li>
+                <li><a href="#tabs-2">PRICING</a></li>
+            </ul>
+
+            <div id="tabs-1">
+
+                <div class="bodytable">
+
+                    <div class="row" style="width:100%;height:100%;min-height:100%">
+                        <div class="column" style="height: 100%; min-height: 100%">
+                            <div id="googleMap" style="width:100%;height:550px;min-height:500px"></div>
+                        </div>
+                        <div class="columntwo">
+
+                            <div id="MapAreasddlWrapper" style="padding:10px;display:inline">
+                                <select id="MapAreasddl">
+                                    <option>Please Select Area</option>
+                                    @foreach (string mapSquareAreaName in (ViewBag.Areas as Dictionary<string, MapSquareAreaConfiguration>).Keys)
+                                    {
+                                        <option areacolor="@(((ViewBag.Areas as Dictionary<string, MapSquareAreaConfiguration>)[mapSquareAreaName]).FillColor)" id="@mapSquareAreaName">@mapSquareAreaName</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="savebtn">
+                                <button id="SaveBtn" class="btn"><i id="SaveBtnLoading" style="display:none;margin-right:2px;" class="fa fa-refresh fa-spin"></i>Save</button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tabs-2">
+
+                <div class="bodytable">
+                     <div class="row" style="width:100%;height:100%;min-height:100%">
+                        <div class="column" style="height: 100%; min-height: 100%">
+
+                            <div id="MapAreasAddlWrapper" style="padding:10px;display:inline">
+                                <select id="MapAreasAddl">
+                                    <option>Please Select Area</option>
+                                    @foreach (string mapSquareAreaName in (ViewBag.Areas as Dictionary<string, MapSquareAreaConfiguration>).Keys)
+                                    {
+                                        <option areacolor="@(((ViewBag.Areas as Dictionary<string, MapSquareAreaConfiguration>)[mapSquareAreaName]).FillColor)" id="@mapSquareAreaName">@mapSquareAreaName</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <span style="width:20px;display:inline-block"></span>
+
+                            <div id="MapAreasBddlWrapper" style="padding:10px;display:inline">
+                                <select id="MapAreasBddl">
+                                    <option>Please Select Area</option>
+                                    @foreach (string mapSquareAreaName in (ViewBag.Areas as Dictionary<string, MapSquareAreaConfiguration>).Keys)
+                                    {
+                                        <option areacolor="@(((ViewBag.Areas as Dictionary<string, MapSquareAreaConfiguration>)[mapSquareAreaName]).FillColor)" id="@mapSquareAreaName">@mapSquareAreaName</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <span style="width:40px;display:inline-block"></span>
+
+                            <label for="areasCost">Cost:</label>
+                            <input type="text" id="areasCost" name="areasCost" style="width:50px;display:inline;padding:0">
+                            <span>€</span>
+                            <i id="GetCostLoading" style="display:none;margin-right:2px;" class="fa fa-refresh fa-spin"></i>
+
+                            <span style="width:30px;display:inline-block"></span>
+
+                            <div class="saveCostbtn">
+                                <button id="SaveCostBtn" class="btn"><i id="SaveCostBtnLoading" style="display:none;margin-right:2px;" class="fa fa-refresh fa-spin"></i>Save</button>
+                            </div>
+
+                        </div>
+                     </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="snackbar"></div>
+
+    </div>
+
+    <script src="https://maps.googleapis.com/maps/api/js?key=@ViewBag.GoogleMapsAPIKey"></script>
+    <script src="~/ViewsAssets/Scripts/common.js"></script>
+    <script src="~/ViewsAssets/Scripts/jquery.min.js"></script>
+    <script src="~/ViewsAssets/Scripts/js.cookie.min.js"></script>
+    <script src="~/ViewsAssets/Scripts/jquery-ui.js"></script>
+    <script src="~/ViewsAssets/Scripts/transferrequestscostsettings.js"></script>
+    <script src="~/ViewsAssets/Scripts/snackbar.js"></script>
+    <script src="~/ViewsAssets/Scripts/common.js"></script>
+</body>
+</html>
