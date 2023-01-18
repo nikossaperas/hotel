@@ -83,6 +83,7 @@
     <None Remove="Images\Tablet\" />
     <None Remove="NetTopologySuite" />
     <None Remove="Views\HotelServicesCostEvaluation\" />
+    <None Remove="Views\Clients\" />
   </ItemGroup>
 
   <ItemGroup>
@@ -107,6 +108,7 @@
     <Folder Include="Services\Tablet\" />
     <Folder Include="Images\Tablet\" />
     <Folder Include="Views\HotelServicesCostEvaluation\" />
+    <Folder Include="Views\Clients\" />
   </ItemGroup>
 
   <ItemGroup>
