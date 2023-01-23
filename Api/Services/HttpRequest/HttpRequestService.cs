@@ -3,6 +3,7 @@ using Api.Interfaces;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -11,241 +12,288 @@ using System.Threading.Tasks;
 
 namespace Api.Services.HttpRequest
 {
-	public class HttpRequestService : IHttpRequestService
-	{
+    public class HttpRequestService : IHttpRequestService
+    {
 
-		private ApiConfiguration ApiConfiguration { get; set; }
-		private ILogger<HttpRequestService> Logger { get; set; }
-		private IPollyService PollyService { get; set; }
+        private ApiConfiguration ApiConfiguration { get; set; }
+        private ILogger<HttpRequestService> Logger { get; set; }
+        private IPollyService PollyService { get; set; }
 
-		public HttpRequestService(IPollyService pollyService, IOptionsSnapshot<ApiConfiguration> applicationConfiguration, ILogger<HttpRequestService> logger)
-		{
-			this.ApiConfiguration = applicationConfiguration.Value;
-			this.Logger = logger;
-			this.PollyService = pollyService;
-		}
+        public HttpRequestService(IPollyService pollyService, IOptionsSnapshot<ApiConfiguration> applicationConfiguration, ILogger<HttpRequestService> logger)
+        {
+            this.ApiConfiguration = applicationConfiguration.Value;
+            this.Logger = logger;
+            this.PollyService = pollyService;
+        }
 
-		public async Task<bool> PatchAsync(string url, string jsonValue, string accessToken = null)
-		{
-			HttpClient httpClient = new HttpClient();
+        public async Task<bool> PatchAsync(string url, string jsonValue, string accessToken = null)
+        {
+            HttpClient httpClient = new HttpClient();
 
-			bool operationResult = false;
+            bool operationResult = false;
 
-			try
-			{
-				await this.PollyService.RetryControl<Exception>(async (context) =>
-				{
-					HttpRequestMessage request = new HttpRequestMessage(new HttpMethod(HTTPMethod.PATCH.ToString()), accessToken == null ? url : $"{url + accessToken}");
-					request.Content = new StringContent(jsonValue, Encoding.UTF8, "application/json");
+            try
+            {
+                await this.PollyService.RetryControl<Exception>(async (context) =>
+                {
+                    HttpRequestMessage request = new HttpRequestMessage(new HttpMethod(HTTPMethod.PATCH.ToString()), accessToken == null ? url : $"{url + accessToken}");
+                    request.Content = new StringContent(jsonValue, Encoding.UTF8, "application/json");
 
-					HttpResponseMessage resultsResponse = await httpClient.SendAsync(request);
+                    HttpResponseMessage resultsResponse = await httpClient.SendAsync(request);
 
-					if (!(resultsResponse.StatusCode == System.Net.HttpStatusCode.Accepted || resultsResponse.StatusCode == System.Net.HttpStatusCode.OK))
-					{
-						this.Logger.LogError($"Patch failed - invalid Status Code - Result Status Code:{resultsResponse.StatusCode}");
-						operationResult = false;
-					}
-					else
-					{
-						operationResult = true;
-					}
+                    if (!(resultsResponse.StatusCode == System.Net.HttpStatusCode.Accepted || resultsResponse.StatusCode == System.Net.HttpStatusCode.OK))
+                    {
+                        this.Logger.LogError($"Patch failed - invalid Status Code - Result Status Code:{resultsResponse.StatusCode}");
+                        operationResult = false;
+                    }
+                    else
+                    {
+                        operationResult = true;
+                    }
 
-				}, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
-				{
-					operationResult = false;
-					return null;
-				});
-			}
-			catch (Exception ex)
-			{
-				this.Logger.LogError(ex, ex.Message);
-			}
-			finally
-			{
-				httpClient.Dispose();
-			}
+                }, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
+                {
+                    operationResult = false;
+                    return null;
+                });
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogError(ex, ex.Message);
+            }
+            finally
+            {
+                httpClient.Dispose();
+            }
 
-			return operationResult;
-		}
+            return operationResult;
+        }
 
-		public async Task<string> GetAsync(string url, string accessToken = null)
-		{
-			HttpClient httpClient = new HttpClient();
+        public async Task<string> GetAsync(string url, string accessToken = null)
+        {
+            HttpClient httpClient = new HttpClient();
 
-			string operationResult = null;
+            string operationResult = null;
 
-			try
-			{
-				await this.PollyService.RetryControl<Exception>(async (context) =>
-				{
-					string sendurl = accessToken == null ? url : url + accessToken;
+            try
+            {
+                await this.PollyService.RetryControl<Exception>(async (context) =>
+                {
+                    string sendurl = accessToken == null ? url : url + accessToken;
 
-					HttpResponseMessage resultsResponse = await httpClient.GetAsync(sendurl);
+                    HttpResponseMessage resultsResponse = await httpClient.GetAsync(sendurl);
 
-					if (resultsResponse.StatusCode != System.Net.HttpStatusCode.OK)
-					{
-						this.Logger.LogError($"Get failed - invalid Status Code - Result Status Code:{resultsResponse.StatusCode}");
-					}
+                    if (resultsResponse.StatusCode != System.Net.HttpStatusCode.OK)
+                    {
+                        this.Logger.LogError($"Get failed - invalid Status Code - Result Status Code:{resultsResponse.StatusCode}");
+                    }
 
-					//Strange bug - using await sometimes fails-sometimes works - using Result to get the string content
-					//operationResult = resultsResponse.Content.ReadAsStringAsync().Result;
+                    //Strange bug - using await sometimes fails-sometimes works - using Result to get the string content
+                    //operationResult = resultsResponse.Content.ReadAsStringAsync().Result;
 
-					var stream = resultsResponse.Content.ReadAsStreamAsync().Result;
-					StreamReader reader = new StreamReader(stream);
-					operationResult = reader.ReadToEnd();
+                    var stream = resultsResponse.Content.ReadAsStreamAsync().Result;
+                    StreamReader reader = new StreamReader(stream);
+                    operationResult = reader.ReadToEnd();
 
-				}, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
-				{
-					return null;
-				});
-			}
-			catch (Exception ex)
-			{
-				this.Logger.LogError(ex, ex.Message);
-			}
-			finally
-			{
-				httpClient.Dispose();
-			}
+                }, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
+                {
+                    return null;
+                });
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogError(ex, ex.Message);
+            }
+            finally
+            {
+                httpClient.Dispose();
+            }
 
-			return operationResult;
-		}
+            return operationResult;
+        }
 
-		public async Task<bool> DeleteAsync(string url, string accessToken)
-		{
-			HttpClient httpClient = new HttpClient();
-			bool operationResult = false;
+        public async Task<bool> DeleteAsync(string url, string accessToken)
+        {
+            HttpClient httpClient = new HttpClient();
+            bool operationResult = false;
 
-			try
-			{
-				await this.PollyService.RetryControl<Exception>(async (context) =>
-				{
-					HttpRequestMessage request = new HttpRequestMessage(new HttpMethod(HTTPMethod.DELETE.ToString()), accessToken == null ? url : $"{url + accessToken}");
+            try
+            {
+                await this.PollyService.RetryControl<Exception>(async (context) =>
+                {
+                    HttpRequestMessage request = new HttpRequestMessage(new HttpMethod(HTTPMethod.DELETE.ToString()), accessToken == null ? url : $"{url + accessToken}");
 
-					HttpResponseMessage resultsResponse = await httpClient.SendAsync(request);
+                    HttpResponseMessage resultsResponse = await httpClient.SendAsync(request);
 
-					if (resultsResponse.StatusCode != System.Net.HttpStatusCode.Accepted || resultsResponse.StatusCode != System.Net.HttpStatusCode.OK)
-					{
-						this.Logger.LogError($"Delete failed - invalid Status Code - Result Status Code:{resultsResponse.StatusCode}");
-						operationResult = false;
-					}
-					else
-					{
-						operationResult = true;
-					}
+                    if (resultsResponse.StatusCode != System.Net.HttpStatusCode.Accepted || resultsResponse.StatusCode != System.Net.HttpStatusCode.OK)
+                    {
+                        this.Logger.LogError($"Delete failed - invalid Status Code - Result Status Code:{resultsResponse.StatusCode}");
+                        operationResult = false;
+                    }
+                    else
+                    {
+                        operationResult = true;
+                    }
 
-				}, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
-				{
-					operationResult = false;
-					return null;
-				});
-			}
-			catch (Exception ex)
-			{
-				this.Logger.LogError(ex, ex.Message);
-			}
-			finally
-			{
-				httpClient.Dispose();
-			}
+                }, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
+                {
+                    operationResult = false;
+                    return null;
+                });
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogError(ex, ex.Message);
+            }
+            finally
+            {
+                httpClient.Dispose();
+            }
 
-			return operationResult;
-		}
+            return operationResult;
+        }
 
-		public async Task<bool> PostAsyncWithBearerToken(string url, string jsonValue, string authenticationBearerToken)
-		{
-			HttpClient httpClient = new HttpClient();
-			bool operationResult = false;
+        public async Task<bool> PostAsyncWithBearerToken(string url, string jsonValue, string authenticationBearerToken)
+        {
+            HttpClient httpClient = new HttpClient();
+            bool operationResult = false;
 
-			try
-			{
-				await this.PollyService.RetryControl<Exception>(async (context) =>
-				{
-					HttpRequestMessage request = new HttpRequestMessage(new HttpMethod(HTTPMethod.POST.ToString()), url);
+            try
+            {
+                await this.PollyService.RetryControl<Exception>(async (context) =>
+                {
+                    HttpRequestMessage request = new HttpRequestMessage(new HttpMethod(HTTPMethod.POST.ToString()), url);
 
-					request.Content = new StringContent(jsonValue, Encoding.UTF8, "application/json");
+                    request.Content = new StringContent(jsonValue, Encoding.UTF8, "application/json");
 
-					if (!string.IsNullOrEmpty(authenticationBearerToken))
-						httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", authenticationBearerToken);
+                    if (!string.IsNullOrEmpty(authenticationBearerToken))
+                        httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", authenticationBearerToken);
 
-					HttpResponseMessage resultsResponse = await httpClient.SendAsync(request);
+                    HttpResponseMessage resultsResponse = await httpClient.SendAsync(request);
 
-					if (!(resultsResponse.StatusCode == System.Net.HttpStatusCode.Accepted || resultsResponse.StatusCode == System.Net.HttpStatusCode.OK))
-					{
-						this.Logger.LogError($"Post to failed - invalid Status Code - Result Status Code:{resultsResponse.StatusCode}");
-						operationResult = false;
-					}
-					else
-					{
-						operationResult = true;
-					}
+                    if (!(resultsResponse.StatusCode == System.Net.HttpStatusCode.Accepted || resultsResponse.StatusCode == System.Net.HttpStatusCode.OK))
+                    {
+                        this.Logger.LogError($"Post to failed - invalid Status Code - Result Status Code:{resultsResponse.StatusCode}");
+                        operationResult = false;
+                    }
+                    else
+                    {
+                        operationResult = true;
+                    }
 
-				}, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
-				{
-					operationResult = false;
-					return null;
-				});
-			}
-			catch (Exception ex)
-			{
-				this.Logger.LogError(ex, ex.Message);
-			}
-			finally
-			{
-				httpClient.Dispose();
-			}
+                }, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
+                {
+                    operationResult = false;
+                    return null;
+                });
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogError(ex, ex.Message);
+            }
+            finally
+            {
+                httpClient.Dispose();
+            }
 
-			return operationResult;
-		}
+            return operationResult;
+        }
 
-		public async Task<string> PostAsync(string url, string jsonValue, string accessToken = null)
-		{
-			HttpClient httpClient = new HttpClient();
+        public async Task<string> PostJsonAsync(string url, string jsonValue, string accessToken = null)
+        {
+            HttpClient httpClient = new HttpClient();
 
-			string operationResult = null;
+            string operationResult = null;
 
-			try
-			{
-				await this.PollyService.RetryControl<Exception>(async (context) =>
-				{
-					HttpRequestMessage request = new HttpRequestMessage(new HttpMethod(HTTPMethod.POST.ToString()), accessToken == null ? url : $"{url + accessToken}");
+            try
+            {
+                await this.PollyService.RetryControl<Exception>(async (context) =>
+                {
+                    HttpRequestMessage request = new HttpRequestMessage(new HttpMethod(HTTPMethod.POST.ToString()), accessToken == null ? url : $"{url + accessToken}");
 
-					request.Content = new StringContent(jsonValue, Encoding.UTF8, "application/json");
+                    request.Content = new StringContent(jsonValue, Encoding.UTF8, "application/json");
 
-					HttpResponseMessage resultsResponse = await httpClient.SendAsync(request);
+                    HttpResponseMessage resultsResponse = await httpClient.SendAsync(request);
 
-					if (!(resultsResponse.StatusCode == System.Net.HttpStatusCode.Accepted || resultsResponse.StatusCode == System.Net.HttpStatusCode.OK))
-					{
-						this.Logger.LogError($"Post to failed - invalid Status Code - Result Status Code:{resultsResponse.StatusCode}");
-					}
-					else
-					{
-						operationResult = await resultsResponse.Content.ReadAsStringAsync();
-					}
+                    if (!(resultsResponse.StatusCode == System.Net.HttpStatusCode.Accepted || resultsResponse.StatusCode == System.Net.HttpStatusCode.OK))
+                    {
+                        this.Logger.LogError($"Post to failed - invalid Status Code - Result Status Code:{resultsResponse.StatusCode}");
+                    }
+                    else
+                    {
+                        operationResult = await resultsResponse.Content.ReadAsStringAsync();
+                    }
 
-				}, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
-				{
-					return null;
-				});
-			}
-			catch (Exception ex)
-			{
-				this.Logger.LogError(ex, ex.Message);
-			}
-			finally
-			{
-				httpClient.Dispose();
-			}
+                }, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
+                {
+                    return null;
+                });
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogError(ex, ex.Message);
+            }
+            finally
+            {
+                httpClient.Dispose();
+            }
 
-			return operationResult;
-		}
-	}
+            return operationResult;
+        }
 
-	public enum HTTPMethod
-	{
-		POST,
-		GET,
-		PATCH,
-		DELETE
-	}
+        public async Task<string> PostTextAsync(string url, string textValue, Dictionary<string,string> headers, string accessToken = null)
+        {
+            HttpClient httpClient = new HttpClient();
+
+            string operationResult = null;
+
+            try
+            {
+                await this.PollyService.RetryControl<Exception>(async (context) =>
+                {
+                    foreach(var header in headers.Keys)
+                    {
+                        httpClient.DefaultRequestHeaders.Add(header, headers[header]);
+                    }
+
+                    HttpRequestMessage request = new HttpRequestMessage(new HttpMethod(HTTPMethod.POST.ToString()), accessToken == null ? url : $"{url + accessToken}");
+
+                    request.Content = new StringContent(textValue, Encoding.UTF8, "text");
+
+                    HttpResponseMessage resultsResponse = await httpClient.SendAsync(request);
+
+                    if (!(resultsResponse.StatusCode == System.Net.HttpStatusCode.Accepted || resultsResponse.StatusCode == System.Net.HttpStatusCode.OK))
+                    {
+                        this.Logger.LogError($"Post to failed - invalid Status Code - Result Status Code:{resultsResponse.StatusCode}");
+                    }
+                    else
+                    {
+                        operationResult = await resultsResponse.Content.ReadAsStringAsync();
+                    }
+
+                }, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
+                {
+                    return null;
+                });
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogError(ex, ex.Message);
+            }
+            finally
+            {
+                httpClient.Dispose();
+            }
+
+            return operationResult;
+        }
+    }
+
+    public enum HTTPMethod
+    {
+        POST,
+        GET,
+        PATCH,
+        DELETE
+    }
 }
