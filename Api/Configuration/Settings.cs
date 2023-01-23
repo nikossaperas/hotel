@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Security.Policy;
 
 namespace Api.Configuration
@@ -19,10 +20,10 @@ namespace Api.Configuration
 
         public FirebaseSettings FirebaseSettings { get; set; }
 
-
+        public CostEvaluationSettings CostEvaluationSettings { get; set; }
 
         public PMSSettings PmsSettings { get; set; }
-
+ 
         public Settings()
         {
             this.ApiSettings = new ApiSettings();
@@ -33,7 +34,75 @@ namespace Api.Configuration
             this.FirebaseSettings = new FirebaseSettings();
             this.SendGridSettings = new SendGridSettings();
             this.PmsSettings = new PMSSettings();
+            this.CostEvaluationSettings = new CostEvaluationSettings();
         }
+    }
+
+    public class CostEvaluationSettings
+    {
+        public  Dictionary<string,Dictionary<string,MapCircleArea>> TransferRequestCirclesBasedMapSettings { get; set; }
+        public Dictionary<string, MapSquareAreaConfiguration> TransferRequestSquareBasedMapSettings { get; set; }
+    }
+
+    public class MapSquareAreaConfiguration
+    {
+        public string FillColor { get; set; }
+    }
+
+    public class MapCircleArea
+    {
+        public double Lat { get; set; }
+        public double Lng { get; set; }
+        public double Radius { get; set; }
+    }
+
+    public class MapSquareArea
+    {
+        public double TopLeftCornerLat { get; set; }
+        public double TopLeftCornerLng { get; set; }
+
+        public double TopRightCornerLat { get; set; }
+        public double TopRightCornerLng { get; set; }
+
+        public double BottomLeftCornerLat { get; set; }
+        public double BottomLeftCornerLng { get; set; }
+
+        public double BottomRightCornerLat { get; set; }
+        public double BottomRightCornerLng { get; set; }
+
+        public int X { get; set; }
+        public int Y { get; set; }
+
+        public string Color { get; set; }
+        public string Area { get; set; }
+
+        public static MapSquareArea Clone(MapSquareArea mapSquareArea)
+        {
+            return new MapSquareArea
+            {
+                X = mapSquareArea.X,
+
+                Y = mapSquareArea.Y,
+
+                TopLeftCornerLat = mapSquareArea.TopLeftCornerLat,
+                TopLeftCornerLng = mapSquareArea.TopLeftCornerLng,
+
+                TopRightCornerLat = mapSquareArea.TopRightCornerLat,
+                TopRightCornerLng = mapSquareArea.TopRightCornerLng,
+
+                BottomLeftCornerLat = mapSquareArea.BottomLeftCornerLat,
+                BottomLeftCornerLng = mapSquareArea.BottomLeftCornerLng,
+
+                BottomRightCornerLat = mapSquareArea.BottomRightCornerLat,
+                BottomRightCornerLng = mapSquareArea.BottomRightCornerLng
+            };
+        }
+    }
+
+    public class MapSquareCorner
+    {
+        public double CornerLat { get; set; }
+        public double CornerLng { get; set; }
     }
 
     public class FirebaseSettings
@@ -198,12 +267,5 @@ namespace Api.Configuration
         public int SendEmailBeforeCheckInDays { get; set; }
         public bool SendEmailsEnabled { get; set; }
         public string SendEmailMock { get; set; }
-    }
-
-    public class ProtelSettings
-    {
-        public string AuthorizationToken { get; set; }
-
-        public string HotelId { get; set; }
     }
 }

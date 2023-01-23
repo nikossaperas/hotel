@@ -8,6 +8,10 @@
         window.location = "/HotelServicesAdministration/ServicesMonitor";
     });
 
+    $("#transferRequestsCostSettings").click(function () {
+        window.location = "/TransferRequestsCostSettings";
+    });
+
     $("#modeselectbutton").on('click', function (event) {
 
         if (window.TransferRequestsMonitorHelpers.GetIsInDetailsMode()) {

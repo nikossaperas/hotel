@@ -93,6 +93,7 @@ namespace Api
 			builder.RegisterType<ECheckInService>().As<IECheckInService>().InstancePerLifetimeScope();
 			builder.RegisterType<ComplaintsService>().As<IComplaintsService>().InstancePerLifetimeScope();
 			builder.RegisterType<TabletService>().As<ITabletService>().InstancePerLifetimeScope();
+			builder.RegisterType<HotelServicesCostEvaluationService>().As<IHotelServicesCostEvaluationService>().InstancePerLifetimeScope();
 		}
 	}
 }
