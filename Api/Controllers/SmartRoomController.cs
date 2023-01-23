@@ -1,21 +1,32 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
+using Api.Interfaces;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-
-// For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
 namespace Api.Controllers
 {
     public class SmartRoomController : Controller
     {
-        // GET: /<controller>/
-        [HttpPost]
-        [Route("/SmartRoom/ACC/Off")]
-        public IActionResult ACOff()
+        private ISmartRoomService SmartRoomService { get; set; }
+        public SmartRoomController(ISmartRoomService smartRoomService)
         {
-            return View();
+            this.SmartRoomService = smartRoomService;
+        }
+
+        [HttpGet]
+        [Route("/SmartRoom/ACC/Off/{roomNumber}")]
+        public async Task<IActionResult> ACOff(string roomNumber)
+        {
+            try
+            {
+                bool result = await this.SmartRoomService.TurnACOff(roomNumber);
+                return result ? Ok() : Problem();
+            }
+            catch (Exception)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError);
+            }
         }
     }
 }

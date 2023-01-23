@@ -54,7 +54,7 @@ namespace Api.Services.HttpRequest
                 }, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
                 {
                     operationResult = false;
-                    return null;
+                    return Task.CompletedTask;
                 });
             }
             catch (Exception ex)
@@ -97,7 +97,7 @@ namespace Api.Services.HttpRequest
 
                 }, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
                 {
-                    return null;
+                    return Task.CompletedTask;
                 });
             }
             catch (Exception ex)
@@ -153,7 +153,7 @@ namespace Api.Services.HttpRequest
             return operationResult;
         }
 
-        public async Task<bool> PostAsyncWithBearerToken(string url, string jsonValue, string authenticationBearerToken)
+        public async Task<bool> PostJsonAsyncWithBearerToken(string url, string jsonValue, string authenticationBearerToken)
         {
             HttpClient httpClient = new HttpClient();
             bool operationResult = false;
@@ -184,7 +184,7 @@ namespace Api.Services.HttpRequest
                 }, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
                 {
                     operationResult = false;
-                    return null;
+                    return Task.CompletedTask;
                 });
             }
             catch (Exception ex)
@@ -226,7 +226,7 @@ namespace Api.Services.HttpRequest
 
                 }, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
                 {
-                    return null;
+                    return Task.CompletedTask;
                 });
             }
             catch (Exception ex)
@@ -241,7 +241,7 @@ namespace Api.Services.HttpRequest
             return operationResult;
         }
 
-        public async Task<string> PostTextAsync(string url, string textValue, Dictionary<string,string> headers, string accessToken = null)
+        public async Task<string> PostContnetAsync(string url, string textValue, string contentType, Dictionary<string, string> headers, string accessToken = null)
         {
             HttpClient httpClient = new HttpClient();
 
@@ -251,14 +251,16 @@ namespace Api.Services.HttpRequest
             {
                 await this.PollyService.RetryControl<Exception>(async (context) =>
                 {
-                    foreach(var header in headers.Keys)
+                    foreach (var header in headers.Keys)
                     {
                         httpClient.DefaultRequestHeaders.Add(header, headers[header]);
                     }
 
+                    httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue(contentType));
+
                     HttpRequestMessage request = new HttpRequestMessage(new HttpMethod(HTTPMethod.POST.ToString()), accessToken == null ? url : $"{url + accessToken}");
 
-                    request.Content = new StringContent(textValue, Encoding.UTF8, "text");
+                    request.Content = new StringContent(textValue, Encoding.UTF8, contentType);
 
                     HttpResponseMessage resultsResponse = await httpClient.SendAsync(request);
 
@@ -273,7 +275,7 @@ namespace Api.Services.HttpRequest
 
                 }, this.ApiConfiguration.Settings.ApiSettings.PollyRetryCount, () =>
                 {
-                    return null;
+                    return Task.CompletedTask;
                 });
             }
             catch (Exception ex)

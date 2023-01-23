@@ -4,6 +4,8 @@ using System.Threading.Tasks;
 using Api.Interfaces;
 using Api.Services.Notifications;
 using Microsoft.Extensions.Logging;
+using Microsoft.IdentityModel.JsonWebTokens;
+using Newtonsoft.Json;
 
 namespace Api.Services.SmartRoom
 {
@@ -23,8 +25,7 @@ namespace Api.Services.SmartRoom
             try
             {
                 Dictionary<string, string> headers = new Dictionary<string, string>();
-
-                headers.Add("Content-type", "application/x-java-serialized-object");
+                               
                 headers.Add("system", "android");
                 headers.Add("appPlatform", "android");
                 headers.Add("language", "en-us");
@@ -40,20 +41,86 @@ namespace Api.Services.SmartRoom
                 headers.Add("Host", "app-service-deu-6dc239d5.ibroadlink.com");
                 headers.Add("Connection", "Keep-Alive");
                 headers.Add("Accept-Encoding", "gzip");
-                headers.Add("Content-Length", "1026");
-
+              
                 string url = "https://app-service-deu-6dc239d5.ibroadlink.com/device/control/v2/sdkcontrol?license=XtpgACWuUFcYHaqiEk95t2wiEUaVgDbdm0MtQp5owJTWQbqjHLP46QRO/uZNfe0oclcgXAAAAAAygcbadDq9A72sMSyv3i+zUDfIrMkRKPdWOeDfqdEWwCTBt6/f7KAScKhmP5XJhzUJgVPNWb8gShFuD8z4NFgAsEkbxXTfoUSQjDzWcfVjcAAAAAA=";
                 string body = @"{""directive"":{""header"":{""namespace"":""DNA.TransmissionControl"",""name"":""commonControl"",""interfaceVersion"":""2"",""messageId"":""00000000000000000000ec0bae6a9728-1673542032"",""timstamp"":""1673542032""},""endpoint"":{""devicePairedInfo"":{""did"":""00000000000000000000ec0bae6a9728"",""pid"":""0000000000000000000000003a650000"",""mac"":""ec:0b:ae:6a:97:28"",""devicetypeflag"":0,""cookie"":""eyJkZXZpY2UiOnsiaWQiOjEsImtleSI6ImNlNTEzNGFmYTQxODRiNzZkNWMxZDZlNGI1MmFiOWQ3IiwiYWVza2V5IjoiY2U1MTM0YWZhNDE4NGI3NmQ1YzFkNmU0YjUyYWI5ZDciLCJkaWQiOiIwMDAwMDAwMDAwMDAwMDAwMDAwMGVjMGJhZTZhOTcyOCIsInBpZCI6IjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDNhNjUwMDAwIiwibWFjIjoiZWM6MGI6YWU6NmE6OTc6MjgifX0=""},""endpointId"":""00000000000000000000ec0bae6a9728"",""cookie"":{}},""payload"":{""data"":""AgAAACYAygCRjRI1EhISNhI1EhISEhI2EhIUEBE2EhIUEBI1EjYSEhE2FBASNhI1EjYSNRUPEjYSNRUzEhIUEBESEhISNhISFBAUMxI2ETYVDxISEhISEhISFA8SEhUPFTMUMxUzFDMSNhSpk44UMxISFDQRNhMRFQ8SNRUPFBASNhQQFA8UNBQzEhISNhQQEjUSNhQzEjYUEBQzEjYUNBIREhISEhISEjYREhISFDQSNRI2EhIUEBETERISEhQQEhISEhI1EjYSNRUzEjUSAA0F"",""notpadding"":0}}}";
+                string contentType = "application/x-java-serialized-object";
 
-                var result = await this.HttpRequestService.PostTextAsync(url,body,headers);
-                return !string.IsNullOrEmpty(result);
+                var jsonresult = await this.HttpRequestService.PostContnetAsync(url, body, contentType, headers);
+
+                if (string.IsNullOrEmpty(jsonresult))
+                    return false;
+
+                try
+                {
+                    JsonConvert.DeserializeObject<Context>(jsonresult);
+                }
+                catch (Exception)
+                {
+                    return false;
+                }
+                return true;
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
-                this.Logger.LogError(ex,ex.Message);
+                this.Logger.LogError(ex, ex.Message);
                 return false;
             }
         }
+
+        #region BrandLink Classes
+
+        // Root myDeserializedClass = JsonConvert.DeserializeObject<Root>(myJsonResponse);
+        public class Context
+        {
+            public List<Property> properties { get; set; }
+        }
+
+        public class Endpoint
+        {
+            public Scope scope { get; set; }
+            public string endpointId { get; set; }
+        }
+
+        public class Event
+        {
+            public Header header { get; set; }
+            public Payload payload { get; set; }
+            public Endpoint endpoint { get; set; }
+        }
+
+        public class Header
+        {
+            public string @namespace { get; set; }
+            public string name { get; set; }
+            public string interfaceVersion { get; set; }
+            public string messageId { get; set; }
+        }
+
+        public class Payload
+        {
+            public string data { get; set; }
+        }
+
+        public class Property
+        {
+            public string @namespace { get; set; }
+            public string name { get; set; }
+            public int value { get; set; }
+            public string timeOfSample { get; set; }
+        }
+
+        public class Root
+        {
+            public Context context { get; set; }
+            public Event @event { get; set; }
+        }
+
+        public class Scope
+        {
+        }
+
+        #endregion
     }
 }
 
