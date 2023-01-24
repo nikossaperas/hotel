@@ -1,27 +1,154 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:orientation="vertical"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/activity_ac_ondemand_constraint_layout"
+	android:orientation="vertical"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent">
 
 
-  <TextView
-    android:id="@+id/activity_ac_on_demand_textview"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:textColor="@color/colorPrimaryDark"
-    android:text="This service is only for VIP customers"
-    android:fontFamily="@font/laila"
-    android:gravity="center"
-    android:singleLine="false"	
-    android:lines="2"
-    app:layout_constraintTop_toTopOf="parent"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintBottom_toBottomOf="parent"/>	
+	<androidx.constraintlayout.widget.ConstraintLayout
+		android:layout_width="match_parent"
+		android:layout_height="match_parent">
+
+		<androidx.constraintlayout.widget.ConstraintLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			app:layout_constraintTop_toTopOf="parent"
+			app:layout_constraintBottom_toBottomOf="parent">
+
+			<androidx.constraintlayout.widget.ConstraintLayout
+				android:id="@+id/ac_on_demand_poweron_constraint"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:padding="25dp"
+				android:background="@drawable/rounded_rectangle"
+				app:layout_constraintStart_toStartOf="@+id/ac_on_demand_complaints_constraint"
+				app:layout_constraintEnd_toEndOf="@+id/ac_on_demand_complaints_constraint"
+				app:layout_constraintTop_toTopOf="parent"
+				android:foreground="@drawable/custom_ripple"
+				app:layout_constraintBottom_toTopOf="@+id/ac_on_demand_poweroff_constraint">
+
+				<androidx.appcompat.widget.AppCompatImageView
+					android:id="@+id/ac_on_demand_imageView_phone"
+					android:layout_width="24dp"
+					android:layout_height="24dp"
+					app:srcCompat="@drawable/ic_menu_poweronoff"
+					app:layout_constraintStart_toStartOf="parent"
+					app:layout_constraintEnd_toStartOf="@+id/ac_on_demand_phone_guideline"
+					app:layout_constraintTop_toTopOf="parent"
+					app:layout_constraintBottom_toBottomOf="parent"/>
+
+				<androidx.constraintlayout.widget.Guideline
+					android:id="@+id/ac_on_demand_phone_guideline"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:orientation="vertical"
+					app:layout_constraintGuide_percent="0.3" />
+
+				<TextView
+					android:id="@+id/ac_on_demand_phone_textview"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="ON 23°C"
+					android:layout_margin="5dp"
+					app:layout_constraintStart_toStartOf="@+id/ac_on_demand_phone_guideline"
+					app:layout_constraintEnd_toEndOf="parent"
+					app:layout_constraintTop_toTopOf="@+id/carousel_imageView_next"
+					app:layout_constraintBottom_toBottomOf="@+id/carousel_imageView_next"/>
+
+			</androidx.constraintlayout.widget.ConstraintLayout >
+
+			<androidx.constraintlayout.widget.ConstraintLayout
+				android:id="@+id/ac_on_demand_poweroff_constraint"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="25dp"
+				android:padding="25dp"
+				android:background="@drawable/rounded_rectangle"
+				app:layout_constraintStart_toStartOf="@+id/ac_on_demand_complaints_constraint"
+				app:layout_constraintEnd_toEndOf="@+id/ac_on_demand_complaints_constraint"
+				android:foreground="@drawable/custom_ripple"
+				app:layout_constraintTop_toBottomOf="@+id/ac_on_demand_poweron_constraint">
+
+				<androidx.appcompat.widget.AppCompatImageView
+					android:id="@+id/ac_on_demand_imageView_mail"
+					android:layout_width="24dp"
+					android:layout_height="24dp"
+					app:srcCompat="@drawable/ic_menu_poweronoff"
+					app:layout_constraintStart_toStartOf="parent"
+					app:layout_constraintEnd_toStartOf="@+id/ac_on_demand_mail_guideline"
+					app:layout_constraintTop_toTopOf="parent"
+					app:layout_constraintBottom_toBottomOf="parent"/>
+
+				<androidx.constraintlayout.widget.Guideline
+					android:id="@+id/ac_on_demand_mail_guideline"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:orientation="vertical"
+					app:layout_constraintGuide_percent="0.3" />
+
+				<TextView
+					android:id="@+id/ac_on_demand_mail_textview"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="OFF"
+					android:layout_margin="5dp"
+					app:layout_constraintStart_toStartOf="@+id/ac_on_demand_mail_guideline"
+					app:layout_constraintEnd_toEndOf="parent"
+					app:layout_constraintTop_toTopOf="@+id/ac_on_demand_imageView_mail"
+					app:layout_constraintBottom_toBottomOf="@+id/ac_on_demand_imageView_mail"/>
+
+			</androidx.constraintlayout.widget.ConstraintLayout >
+
+			<androidx.constraintlayout.widget.ConstraintLayout
+				android:id="@+id/ac_on_demand_complaints_constraint"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_margin="25dp"
+				android:visibility="invisible"
+				android:padding="25dp"
+				android:background="@drawable/rounded_rectangle"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintEnd_toEndOf="parent"
+				android:foreground="@drawable/custom_ripple"
+				app:layout_constraintTop_toBottomOf="@+id/ac_on_demand_poweroff_constraint">
+
+				<androidx.appcompat.widget.AppCompatImageView
+					android:id="@+id/ac_on_demand_imageView_complaints"
+					android:layout_width="24dp"
+					android:layout_height="24dp"
+					app:srcCompat="@drawable/meh"
+					app:layout_constraintStart_toStartOf="parent"
+					app:layout_constraintEnd_toStartOf="@+id/ac_on_demand_complaints_guideline"
+					app:layout_constraintTop_toTopOf="parent"
+					app:layout_constraintBottom_toBottomOf="parent"/>
+
+				<androidx.constraintlayout.widget.Guideline
+					android:id="@+id/ac_on_demand_complaints_guideline"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:orientation="vertical"
+					app:layout_constraintGuide_percent="0.3" />
+
+				<TextView
+					android:id="@+id/ac_on_demand_complaints_textview"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="Complaints"
+					android:layout_margin="5dp"
+					app:layout_constraintStart_toStartOf="@+id/ac_on_demand_complaints_guideline"
+					app:layout_constraintEnd_toEndOf="parent"
+					app:layout_constraintTop_toTopOf="@+id/ac_on_demand_imageView_complaints"
+					app:layout_constraintBottom_toBottomOf="@+id/ac_on_demand_imageView_complaints"/>
+
+			</androidx.constraintlayout.widget.ConstraintLayout >
+
+		</androidx.constraintlayout.widget.ConstraintLayout>
+
+	</androidx.constraintlayout.widget.ConstraintLayout>
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>
