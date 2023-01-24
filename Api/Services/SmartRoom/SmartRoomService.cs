@@ -97,14 +97,14 @@ namespace Api.Services.SmartRoom
                 if (string.IsNullOrEmpty(jsonresult))
                     return false;
 
-                //try
-                //{
-                //    JsonConvert.DeserializeObject<Context>(jsonresult);
-                //}
-                //catch (Exception)
-                //{
-                //    return false;
-                //}
+                try
+                {
+                    JsonConvert.DeserializeObject<Context>(jsonresult);
+                }
+                catch (Exception)
+                { 
+                    return false;
+                }
                 return true;
             }
             catch (Exception ex)
