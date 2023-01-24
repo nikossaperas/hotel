@@ -28,6 +28,21 @@ namespace Api.Controllers
                 return StatusCode(StatusCodes.Status500InternalServerError);
             }
         }
+
+        [HttpGet]
+        [Route("/SmartRoom/ACC/On/{roomNumber}/{temprature}/{wind}")]
+        public async Task<IActionResult> ACOn(string roomNumber,string temprature,string wind)
+        {
+            try
+            {
+                bool result = await this.SmartRoomService.TurnACOn(roomNumber,temprature,wind);
+                return result ? Ok() : Problem();
+            }
+            catch (Exception)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError);
+            }
+        }
     }
 }
 
