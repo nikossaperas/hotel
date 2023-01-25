@@ -27,14 +27,14 @@ namespace Api.Controllers
 
 
         [HttpPost]
-        [Route("GetTransferRequestCost")]
+        [Route("HotelServicesCostEvaluation/GetTransferRequestCost")]
         //[RequireHttps]
         public async Task<IActionResult> GetTransferRequestCost([FromBody] TransferRequestCostRequest transferRequestCostRequest)
         {
             try
             {
                 TransferRequestCostResponse result = await this.HotelServicesCostEvaluationService.EvaluateTransferRequestCost(transferRequestCostRequest.FromLat, transferRequestCostRequest.FromLng, transferRequestCostRequest.ToLat, transferRequestCostRequest.ToLng);
-                return Ok(result);
+                return Ok(result.Cost);
             }
             catch (Exception)
             {
