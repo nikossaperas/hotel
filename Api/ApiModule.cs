@@ -34,6 +34,7 @@ using Api.Services.ECheckIn;
 using Api.Services.Complaints;
 using Api.Services.PMS;
 using Api.Services.Tablet;
+using Api.Services.SmartRoom;
 
 namespace Api
 {
@@ -93,6 +94,7 @@ namespace Api
 			builder.RegisterType<ECheckInService>().As<IECheckInService>().InstancePerLifetimeScope();
 			builder.RegisterType<ComplaintsService>().As<IComplaintsService>().InstancePerLifetimeScope();
 			builder.RegisterType<TabletService>().As<ITabletService>().InstancePerLifetimeScope();
+			builder.RegisterType<SmartRoomService>().As<ISmartRoomService>().InstancePerLifetimeScope();
 			builder.RegisterType<HotelServicesCostEvaluationService>().As<IHotelServicesCostEvaluationService>().InstancePerLifetimeScope();
 		}
 	}
