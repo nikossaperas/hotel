@@ -1,4 +1,5 @@
 ﻿using Framework.Common;
+using Framework.Models;
 using IdGen;
 using System;
 using static Framework.Common.Enums;
@@ -325,6 +326,11 @@ namespace Framework.Helpers
         public static string GetSmartRoomTurnACOnUrl(string roomNumner,string temprature,string wind)
         {
             return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/SmartRoom/AC/On/roomNumber/temprature/wind");
+        }
+
+		public static string GetTransferRequestCostUrl()
+		{
+            return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/HotelServicesCostEvaluation/GetTransferRequestCost");
         }
 
         private static string AppendUniqueIdInQueryString(string url)
