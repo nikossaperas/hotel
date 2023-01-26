@@ -15,7 +15,7 @@ namespace Api.Controllers
         }
 
         [HttpGet]
-        [Route("/SmartRoom/ACC/Off/{roomNumber}")]
+        [Route("/SmartRoom/AC/Off/{roomNumber}")]
         public async Task<IActionResult> ACOff(string roomNumber)
         {
             try
@@ -30,7 +30,7 @@ namespace Api.Controllers
         }
 
         [HttpGet]
-        [Route("/SmartRoom/ACC/On/{roomNumber}/{temprature}/{wind}")]
+        [Route("/SmartRoom/AC/On/{roomNumber}/{temprature}/{wind}")]
         public async Task<IActionResult> ACOn(string roomNumber,string temprature,string wind)
         {
             try
