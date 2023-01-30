@@ -855,7 +855,7 @@ namespace Hotel.Droid.Activities
                     httpClient?.Dispose();
                 }
 
-                if (cost != null)
+                if (!string.IsNullOrEmpty(this.transferRequestCost))
                 {
                     Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() => {
                         this.transferRequestCost = cost;
