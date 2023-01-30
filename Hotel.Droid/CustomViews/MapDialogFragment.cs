@@ -150,6 +150,8 @@ namespace Hotel.Droid.CustomViews
 						int padding = 150; // offset from edges of the map in pixels
 						CameraUpdate cameraUpdate = CameraUpdateFactory.NewLatLngBounds(bounds, padding);
 						mMap.AnimateCamera(cameraUpdate);
+
+						mMap.TrafficEnabled = true;
 					}
 					catch (Exception ex)
 					{
