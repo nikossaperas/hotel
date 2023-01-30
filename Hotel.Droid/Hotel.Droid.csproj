@@ -344,6 +344,10 @@
     <AndroidResource Include="Resources\font\Laila_Medium.ttf" />
     <AndroidResource Include="Resources\font\Laila_Regular.ttf" />
     <AndroidResource Include="Resources\font\Laila_SemiBold.ttf" />    
+    <AndroidResource Include="Resources\drawable\ic_menu_poweronoff.xml">
+      <SubType></SubType>
+      <Generator></Generator>
+    </AndroidResource>
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\layout\activity_main.xml">

@@ -135,7 +135,7 @@ namespace Api.Services.Firebase
 			try
 			{
 				string accessToken = await this.Credential.GetAccessTokenForRequestAsync();
-				string keyObject = await this.HttpRequestService.PostAsync(url: collectionPath,	jsonValue: jsonString, accessToken: accessToken);
+				string keyObject = await this.HttpRequestService.PostJsonAsync(url: collectionPath,	jsonValue: jsonString, accessToken: accessToken);
 
 				string key = JsonConvert.DeserializeObject<FirebasePostResponseObject>(keyObject).name;
 

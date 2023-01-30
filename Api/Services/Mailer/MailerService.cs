@@ -34,7 +34,7 @@ namespace Api.Services.Mailer
 
 					IHttpRequestService httpRequestService = childLifeTimeScope.Resolve<IHttpRequestService>();
 
-					return await httpRequestService.PostAsyncWithBearerToken(this.ApiConfiguration.Settings.SendGridSettings.PostUrl,
+					return await httpRequestService.PostJsonAsyncWithBearerToken(this.ApiConfiguration.Settings.SendGridSettings.PostUrl,
 						mailJsonToSend,
 						authenticationBearerToken: this.ApiConfiguration.Settings.SendGridSettings.ApiKey);
 				}

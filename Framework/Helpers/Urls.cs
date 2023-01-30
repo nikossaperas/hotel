@@ -1,4 +1,5 @@
 ﻿using Framework.Common;
+using Framework.Models;
 using IdGen;
 using System;
 using static Framework.Common.Enums;
@@ -317,7 +318,22 @@ namespace Framework.Helpers
 			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/DeleteECheckInData/{reservationCode}");
 		}
 
-		private static string AppendUniqueIdInQueryString(string url)
+		public static string GetSmartRoomTurnACOffUrl(string roomNumner)
+		{
+			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/SmartRoom/AC/Off/{roomNumner}");
+        }
+
+        public static string GetSmartRoomTurnACOnUrl(string roomNumner,string temprature,string wind)
+        {
+            return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/SmartRoom/AC/On/roomNumber/temprature/wind");
+        }
+
+		public static string GetTransferRequestCostUrl()
+		{
+            return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/HotelServicesCostEvaluation/GetTransferRequestCost");
+        }
+
+        private static string AppendUniqueIdInQueryString(string url)
 		{
 			var randomId = UrlsKeyGenrator.GetUniqueId();
 			return url + $"?uniqueId={randomId}";

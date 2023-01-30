@@ -360,7 +360,7 @@ namespace Hotel.Droid.Activities
                 string jsonContent = JsonConvert.SerializeObject(new BreakfastMenuCategoryModel { PhotoEncodedString = photoEncodedString, Name = categoryName });
                 StringContent content = new StringContent(jsonContent, System.Text.Encoding.UTF8, "application/json");
 
-                HttpResponseMessage resultsResponse = await httpClient.PostAsync(Urls.GetPostBreakfastCategoryPhotoUrl(), content); ;
+                HttpResponseMessage resultsResponse = await httpClient.PostAsync(Urls.GetPostBreakfastCategoryPhotoUrl(), content);
 
                 if (resultsResponse.IsSuccessStatusCode)
                 {
