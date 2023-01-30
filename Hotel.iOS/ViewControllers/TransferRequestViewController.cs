@@ -1221,7 +1221,7 @@ namespace Hotel.iOS
                     httpClient?.Dispose();
                 }
 
-                if (cost != null)
+                if (!string.IsNullOrEmpty(cost))
                 {
                     Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() => {
                         this.TransferRequestCost = cost;
