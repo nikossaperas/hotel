@@ -14,7 +14,7 @@ namespace Framework.Common
         public static string NonCheckedInRoomNumber = "0";
         public static string GoogleMapsAPIKey = "AIzaSyBjD66NJ3e4OPXj-uj007BH1PS9QYu-22A";//TODO: This is the Google maps api key used on Develop
         public static int HotelRoomNumbers = 99;
-		public static string ApplicationDomain = "saperasnikos-002-site1.itempurl.com";
+		public static string ApplicationDomain = "rthotel-a.com";
 		public static string ApplicationMailerFrom = "AnatoliaHotel@realtimemechanics.com";//the domain mail must be verified with SendGrid and the mailer User must be also added to the domain provider.
 		public static string FirebaseApplicationName = "anatolia-hotel-354712-default-rtdb.firebaseio.com";
 		public static int ThrottleMillisecondsSecondsDuration = 1500;
