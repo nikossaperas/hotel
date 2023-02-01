@@ -21,6 +21,13 @@ $(document).ready(function () {
         SavePolygons();
     });
 
+    $("#ClearBtn").click(function () {
+
+        var confirmed = confirm("All areas will be deleted!");
+        if (confirmed)
+            ClearPolygons();
+    });
+
     $("#MapAreasddl").change(function () {
         var selectedItemColor = $('#MapAreasddl :selected').attr("areacolor");
         if (selectedItemColor != null) {
@@ -320,6 +327,41 @@ function SavePolygons() {
         },
         error: function (error) {
             $("#SaveBtnLoading").hide();
+            window.ShowSnackBar('An error occured - Please try again later');
+            console.log(error);
+        }
+    });
+
+}
+
+function ClearPolygons() {
+
+    $.ajax({
+        url: "/ClearMapSquaresAreasPolygons",
+        cache: false,
+        type: "get",
+        beforeSend: function (request) {
+            $("#ClearBtnLoading").show();
+            request.setRequestHeader("PartnerToken", Cookies.get("PartnerToken"));
+        },
+        dataType: "text",
+        contentType: "application/json",
+        async: true,
+        success: function (result) {
+            $("#ClearBtnLoading").hide();
+            GetMapSquaresAreasPolygons();
+            if (Boolean(result) == true)
+                window.ShowSnackBar('Map areas cleared');
+            else
+                window.ShowSnackBar('An error occured - Please try again later');
+        },
+        statusCode: {
+            401: function () {
+                window.location = "/Reception/LogIn";
+            }
+        },
+        error: function (error) {
+            $("#ClearBtnLoading").hide();
             window.ShowSnackBar('An error occured - Please try again later');
             console.log(error);
         }
