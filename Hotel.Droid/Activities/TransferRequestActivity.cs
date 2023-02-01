@@ -814,7 +814,7 @@ namespace Hotel.Droid.Activities
 
             DisableButton();
             EnableProgressBar();
-            SetText(this.pickUpAddress, this.destinationAddress, "Pricing \n ");
+            SetText(this.pickUpAddress, this.destinationAddress, "     \n");
         }
 
         public void EvaluateTransferRequestCost()
@@ -859,7 +859,7 @@ namespace Hotel.Droid.Activities
                 {
                     Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() => {
                         this.transferRequestCost = cost;
-                        SetText(this.pickUpAddress, this.destinationAddress, $"Cost \n {this.transferRequestCost} €");
+                        SetText(this.pickUpAddress, this.destinationAddress, $"Cost \n{this.transferRequestCost} €");
                         DisableProgressBar();
                         EnableButton();
                     });
@@ -867,9 +867,9 @@ namespace Hotel.Droid.Activities
                 else
                 {
                     Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() => {
+                        SetText(this.pickUpAddress, this.destinationAddress, $"     \n");
                         DisableProgressBar();
-                        DisableButton();
-                        UIHelper.ShowSnackBar(this, GetString(Resource.String.general_error), Snackbar.LengthLong);
+                        EnableButton();
                     });
                 }
             });
@@ -922,69 +922,6 @@ namespace Hotel.Droid.Activities
             else if (currentMode == Enums.TransferRequestMode.RequestTransfer)
             {
                 CallReceptionForTranferRequest();
-                return;
-
-                //if (decimal.Parse(this.transferRequestCost) == 0)
-                //    return;
-
-                //if (!(await ServicesProvider.Account.ValidCheckedInReservation()))
-                //{
-                //    this.transferRequestDialog?.Dismiss();
-                //    this.transferRequestDialog = new CustomAlertDialog(this, GetString(Resource.String.NotLoggedInText), cancelAnimation: true);
-                //    this.transferRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
-                //    this.transferRequestDialog.SetCancelable(true);
-                //    this.transferRequestDialog.Show();
-                //}
-                //else if (await ServicesProvider.Account.IsCurrentDateOutsideReservationDates())
-                //{
-                //    this.transferRequestDialog?.Dismiss();
-                //    this.transferRequestDialog = new CustomAlertDialog(this, GetString(Resource.String.ExpiredReservation), cancelAnimation: true);
-                //    this.transferRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
-                //    this.transferRequestDialog.SetCancelable(true);
-                //    this.transferRequestDialog.Show();
-                //}
-                //else
-                //{
-                //    if (ServicesProvider.FirebaseClient.User == null)
-                //    {
-                //        await Task.Run(async () =>
-                //        {
-                //            await ServicesProvider.FirebaseClient.Authorize();
-
-                //            if (!(HotelApplication.Instance.GetCurrentActivity() is TransferRequestActivity) ||
-                //                HotelApplication.Instance.IsAppInBackground)
-                //            {
-                //                return;
-                //            }
-
-                //            MainThread.BeginInvokeOnMainThread(() =>
-                //                {
-                //                    if (ServicesProvider.FirebaseClient.User == null)
-                //                    {
-
-                //                        this.transferRequestDialog?.Dismiss();
-                //                        this.transferRequestDialog = new CustomAlertDialog(this, GetString(Resource.String.general_error), cancelAnimation: true);
-                //                        this.transferRequestDialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
-                //                        this.transferRequestDialog.SetCancelable(true);
-                //                        this.transferRequestDialog.Show();
-                //                    }
-                //                    else
-                //                    {
-                //                        DisableButton();
-                //                        EnableProgressBar();
-                //                        RequestTransfer();
-                //                    }
-                //                });
-
-                //        });
-                //    }
-                //    else
-                //    {
-                //        DisableButton();
-                //        EnableProgressBar();
-                //        RequestTransfer();
-                //    }
-                //}
             }
         }
 
