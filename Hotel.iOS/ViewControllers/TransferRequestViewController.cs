@@ -27,6 +27,7 @@ using Framework.Helpers;
 using TTGSnackBar;
 using Microsoft.AppCenter.Analytics;
 using Hotel.iOS.Services;
+using Newtonsoft.Json;
 
 namespace Hotel.iOS
 {
@@ -42,7 +43,8 @@ namespace Hotel.iOS
 		private CancellationTokenSource GetCurrentLocationCts { get; set; }
 		private CancellationTokenSource GetRouteCts { get; set; }
 		private CancellationTokenSource GetAddressCts { get; set; }
-		private MKPointAnnotation PickUpAnnotation { get; set; }
+        private CancellationTokenSource EvaluateCostCts { get; set; }
+        private MKPointAnnotation PickUpAnnotation { get; set; }
 		private MKPointAnnotation DestinationAnnotation { get; set; }
 		private string TransferRequestCost { get; set; }
 		private CustomAlertViewController TransferRequestDialog { get; set; }
@@ -202,7 +204,10 @@ namespace Hotel.iOS
 			this.GetAddressCts?.Cancel(true);
 			this.GetAddressCts = null;
 
-			this.BackButton.TouchUpInside -= BackButton_TouchUpInside;
+            this.EvaluateCostCts?.Cancel(true);
+            this.EvaluateCostCts = null;
+
+            this.BackButton.TouchUpInside -= BackButton_TouchUpInside;
 
 			ServicesProvider.AlertProvider.Dismiss();
 
@@ -517,65 +522,6 @@ namespace Hotel.iOS
 			{
                 UIApplication.SharedApplication.OpenUrl(Foundation.NSUrl.FromString($"telprompt://{Framework.Common.Constants.ContactPhone}"));
 				return;
-
-				//_ = Task.Run(async () =>
-				//{
-				//	if (!await ServicesProvider.Account.ValidCheckedInReservation())
-				//	{
-				//		MainThread.BeginInvokeOnMainThread(() =>
-				//		{
-				//			ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.PleaseVerifyYourReservationFirst);
-				//		});
-				//	}
-				//	else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
-				//	{
-				//		MainThread.BeginInvokeOnMainThread(() =>
-				//		{
-				//			ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.ExpiredReservation);
-				//		});
-				//	}
-				//	else
-				//	{
-				//		if (int.Parse(this.TransferRequestCost) <= 0)
-				//		{
-				//			return;
-				//		}
-
-				//		if (ServicesProvider.FirebaseClient.User == null)
-				//		{
-				//			await ServicesProvider.FirebaseClient.Authorize();
-
-				//			if (!UIHelpers.IsViewControllerVisible(this))
-				//				return;
-
-				//			if (ServicesProvider.FirebaseClient.User == null)
-				//			{
-				//				MainThread.BeginInvokeOnMainThread(() =>
-				//				{
-				//					ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.GeneralErrorMessage);
-				//				});
-				//			}
-				//			else
-				//			{
-				//				MainThread.BeginInvokeOnMainThread(() =>
-				//				{
-				//					DisableButton();
-				//					EnableProgressBar();
-				//					RequestTransfer();
-				//				});
-				//			}
-				//		}
-				//		else
-				//		{
-				//			MainThread.BeginInvokeOnMainThread(() =>
-				//			{
-				//				DisableButton();
-				//				EnableProgressBar();
-				//				RequestTransfer();
-				//			});
-				//		}
-				//	}
-				//});
 			}
 		}
 
@@ -1173,7 +1119,75 @@ namespace Hotel.iOS
 			});
 		}
 
-		public void HandleTransferRequestCollectionViewScrollEnded()
+        public void EvaluateTransferRequestCost()
+        {
+            Task.Run(async () => {
+
+                string cost = null;
+
+                this.EvaluateCostCts?.Cancel(true);
+                this.EvaluateCostCts = new CancellationTokenSource();
+
+                HttpClient httpClient = null;
+                try
+                {
+                    httpClient = new HttpClient();
+
+                    string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+                    httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+
+                    string jsonContent = JsonConvert.SerializeObject(new TransferRequestCostRequest
+                    {
+                        FromLat = this.PickUpLocation.Latitude,
+                        FromLng = this.PickUpLocation.Longitude,
+                        ToLat = this.DestinationLocation.Latitude,
+                        ToLng = this.DestinationLocation.Longitude
+                    });
+                    StringContent content = new StringContent(jsonContent, System.Text.Encoding.UTF8, "application/json");
+
+                    HttpResponseMessage getTransferRequestCostReponse = await httpClient.PostAsync(Urls.GetTransferRequestCostUrl(), content, this.EvaluateCostCts.Token);
+
+                    if (getTransferRequestCostReponse.IsSuccessStatusCode)
+                    {
+                        cost = await getTransferRequestCostReponse.Content.ReadAsStringAsync();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Crashes.TrackError(ex);
+                }
+                finally
+                {
+                    httpClient?.Dispose();
+                }
+
+                if (!string.IsNullOrEmpty(cost))
+                {
+                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() => {
+                        this.TransferRequestCost = cost;
+                        var euroSymbol = new NSString(NSData.FromString(new NSString("\\u20AC"), NSStringEncoding.UTF8), NSStringEncoding.NonLossyASCII);
+                        SetText(this.PickUpAddress, this.DestinationAddress, $"Cost \n {this.TransferRequestCost} {euroSymbol}");
+                        DisableProgressBar();
+                        EnableButton();
+                    });
+                }
+                else
+                {
+                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() => {
+                        DisableProgressBar();
+                        DisableButton();
+                        TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
+                        {
+                            Duration = TimeSpan.FromSeconds(8),
+                            BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                        };
+                        messageSnackBar.Show();
+                    });
+                }
+            });
+        }
+
+        public void HandleTransferRequestCollectionViewScrollEnded()
 		{
 			this.TransferRequestClickRegulator.Reset(nameof(OnButtonClicked));
 
@@ -1204,38 +1218,38 @@ namespace Hotel.iOS
 			//Scrolled from Destination to Request Transfer
 			else if (this.CurrentMode == Enums.TransferRequestMode.Destination)
 			{
-				this.CurrentMode = Enums.TransferRequestMode.RequestTransfer;
+                this.CurrentMode = Enums.TransferRequestMode.RequestTransfer;
 
-				RemoveAllAnnotationsFromMap();
+                RemoveAllAnnotationsFromMap();
 
-				AddAllAnnotationsToMap();
+                AddAllAnnotationsToMap();
 
-				//Hide checkBoxes
-				this.TransferRequestCheckBoxesUITableView.Hidden = true;
+                //Hide checkBoxes
+                this.TransferRequestCheckBoxesUITableView.Hidden = true;
 
-				//Show Back Button
-				this.BackButton.Hidden = false;
+                //Show Back Button
+                this.BackButton.Hidden = false;
 
-				//Hide the circle red image
-				this.MapLoadingWrapperUIView.Hidden = true;
-				this.MapLoadingAnimation.AnimationProgress = 0;
-				this.MapLoadingAnimation.Stop();
+                //Hide the circle red image
+                this.MapLoadingWrapperUIView.Hidden = true;
+                this.MapLoadingAnimation.AnimationProgress = 0;
+                this.MapLoadingAnimation.Stop();
 
-				DisableProgressBar();
-				EnableButton();
+                EnableProgressBar();
+                DisableButton();
 
-				//Draw polyline                             
-				DrawPolyline();
+                //Draw polyline
+                DrawPolyline();
 
-				//Evaluate cost
-				var distanceInKm = Location.CalculateDistance(this.PickUpLocation, this.DestinationLocation, DistanceUnits.Kilometers);
-				this.TransferRequestCost = ((int)(distanceInKm * Framework.Common.Constants.TransferCostPerKilometer)).ToString();//Charge: 3 Euro per km
+                //Evaluate cost
+                //var distanceInKm = Location.CalculateDistance(this.PickUpLocation, this.DestinationLocation, DistanceUnits.Kilometers);
+                this.TransferRequestCost = string.Empty;//((int)(distanceInKm * Framework.Common.Constants.TransferCostPerKilometer)).ToString();//Charge: 3 Euro per km
 
-				//Set the texts
-				var euroSymbol = new NSString(NSData.FromString(new NSString("\\u20AC"), NSStringEncoding.UTF8), NSStringEncoding.NonLossyASCII);
+                //Set the texts
+                SetText(this.PickUpAddress, this.DestinationAddress, $"Pricing \n");
 
-				SetText(this.PickUpAddress, this.DestinationAddress, $"Cost \n {this.TransferRequestCost} {euroSymbol}");
-			}			
+                EvaluateTransferRequestCost();
+            }			
 		}
 
 		public void HandleMapScrollEnded()

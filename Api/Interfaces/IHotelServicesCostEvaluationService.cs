@@ -10,6 +10,7 @@ namespace Api.Interfaces
         Task<TransferRequestCostResponse> EvaluateTransferRequestCost(double fromLat, double fromLng, double toLat, double toLng);
         string GetShowMapAreasUrl();
         Task<List<MapSquareArea>> GetMapSquareAreasPolygons();
+		Task<bool> ClearMapSquareAreasPolygons();
         Task SaveMapSquareAreas(List<MapSquareArea> mapSquareAreas);
 		Task<string> GetMapAreasCost(string areaA,string areaB);
 		Task SaveMapAreasCost(MapAreasCostItem mapAreasCost);

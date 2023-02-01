@@ -633,6 +633,10 @@ function ShowMap(fromlatlng, tolatlng) {
                     title: "DESTINATION",
                     map: map
                 });
+
+                //Traffic Layer
+                const trafficLayer = new google.maps.TrafficLayer();
+                trafficLayer.setMap(map);
             }
         });
 

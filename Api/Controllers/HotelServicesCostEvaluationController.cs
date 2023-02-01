@@ -27,14 +27,14 @@ namespace Api.Controllers
 
 
         [HttpPost]
-        [Route("GetTransferRequestCost")]
+        [Route("HotelServicesCostEvaluation/GetTransferRequestCost")]
         //[RequireHttps]
         public async Task<IActionResult> GetTransferRequestCost([FromBody] TransferRequestCostRequest transferRequestCostRequest)
         {
             try
             {
                 TransferRequestCostResponse result = await this.HotelServicesCostEvaluationService.EvaluateTransferRequestCost(transferRequestCostRequest.FromLat, transferRequestCostRequest.FromLng, transferRequestCostRequest.ToLat, transferRequestCostRequest.ToLng);
-                return Ok(result);
+                return Ok(result.Cost);
             }
             catch (Exception)
             {
@@ -68,6 +68,22 @@ namespace Api.Controllers
             {
                 var mapSquareAreasPolygons = await this.HotelServicesCostEvaluationService.GetMapSquareAreasPolygons();
                 return Json(mapSquareAreasPolygons);
+            }
+            catch (Exception)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError);
+            }
+        }
+
+        [HttpGet]
+        [Route("ClearMapSquaresAreasPolygons")]
+        //[RequireHttps]
+        public async Task<IActionResult> ClearMapSquaresAreasPolygons()
+        {
+            try
+            {
+                bool success = await this.HotelServicesCostEvaluationService.ClearMapSquareAreasPolygons();
+                return success?Ok(success) :Problem();
             }
             catch (Exception)
             {

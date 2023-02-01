@@ -45,6 +45,7 @@ using Framework.Helpers;
 using Hotel.Droid.Listeners;
 using Hotel.Droid.Services;
 using Locale = Java.Util.Locale;
+using Newtonsoft.Json;
 
 namespace Hotel.Droid.Activities
 {
@@ -161,6 +162,9 @@ namespace Hotel.Droid.Activities
             horizontalScrollView.Enabled = false;
             viewPager.Adapter = new TransferRequestPagerAdapter(new ButtonClickListener(this));
 
+            viewPager.ClearOnPageChangeListeners();
+            viewPager.AddOnPageChangeListener(new TransferRequestUIPageChangeListener(this));
+
             //Slowing down the pager scrolling
             try
             {
@@ -216,6 +220,11 @@ namespace Hotel.Droid.Activities
 
             //Hide the keyboard
             this.HideKeyboard();
+        }
+
+        public Enums.TransferRequestMode GetCurrentMode()
+        {
+            return this.currentMode;
         }
 
         private void EnableProgressBar()
@@ -801,10 +810,69 @@ namespace Hotel.Droid.Activities
 
             int distanceInMeters = (int)destinationLocation.DistanceTo(pickUpLocation);
             double distanceInKm = (distanceInMeters * 0.001);
-            this.transferRequestCost = ((int)(distanceInKm * Constants.TransferCostPerKilometer)).ToString();//Charge: 3 Euro per km
+            this.transferRequestCost = string.Empty;
 
-            EnableButton();
-            SetText(this.pickUpAddress, this.destinationAddress, $"Cost \n {this.transferRequestCost} €");
+            DisableButton();
+            EnableProgressBar();
+            SetText(this.pickUpAddress, this.destinationAddress, "Pricing \n ");
+        }
+
+        public void EvaluateTransferRequestCost()
+        {
+            Task.Run(async () => {
+
+                string cost = null;
+                
+                HotelHttpClient httpClient = null;
+                try
+                {
+                    httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
+
+                    string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
+                    httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
+
+                    string jsonContent = JsonConvert.SerializeObject(new TransferRequestCostRequest {
+                        FromLat = this.pickUpLatLong.Latitude,
+                        FromLng = this.pickUpLatLong.Longitude,
+                        ToLat = this.destinationLatLong.Latitude,
+                        ToLng = this.destinationLatLong.Longitude
+                    });
+                    StringContent content = new StringContent(jsonContent, System.Text.Encoding.UTF8, "application/json");
+
+                    HttpResponseMessage getTransferRequestCostReponse = await httpClient.PostAsync(Urls.GetTransferRequestCostUrl(),content);
+
+                    if (getTransferRequestCostReponse.IsSuccessStatusCode)
+                    {
+                        cost = await getTransferRequestCostReponse.Content.ReadAsStringAsync();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Crashes.TrackError(ex);
+                }
+                finally
+                {
+                    httpClient?.Dispose();
+                }
+
+                if (!string.IsNullOrEmpty(this.transferRequestCost))
+                {
+                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() => {
+                        this.transferRequestCost = cost;
+                        SetText(this.pickUpAddress, this.destinationAddress, $"Cost \n {this.transferRequestCost} €");
+                        DisableProgressBar();
+                        EnableButton();
+                    });
+                }
+                else
+                {
+                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() => {
+                        DisableProgressBar();
+                        DisableButton();
+                        UIHelper.ShowSnackBar(this, GetString(Resource.String.general_error), Snackbar.LengthLong);
+                    });
+                }
+            });
         }
 
         protected override void OnStop()
@@ -1591,7 +1659,7 @@ namespace Hotel.Droid.Activities
                 transferRequestFragment?.OnButtonClicked();
             }
         }
-        
+
         private class FirebaseTransferRequestStatusChangeListener : Object, IValueEventListener
         {
             private WeakReference<TransferRequestActivity> weakTransferRequestFragment;
@@ -1666,6 +1734,42 @@ namespace Hotel.Droid.Activities
             {
                 this.weakTransferRequestFragment.TryGetTarget(out TransferRequestActivity transferRequestFragment);
                 transferRequestFragment?.HandleTransferRequestDialogSelection(this.action);
+            }
+        }
+
+        private class TransferRequestUIPageChangeListener : Java.Lang.Object, AndroidX.ViewPager.Widget.ViewPager.IOnPageChangeListener
+        {
+            private WeakReference<TransferRequestActivity> weakTransferRequestFragment;
+
+            public TransferRequestUIPageChangeListener(TransferRequestActivity transferRequestActivity)
+            {
+                this.weakTransferRequestFragment = new WeakReference<TransferRequestActivity>(transferRequestActivity);
+            }
+
+            public void OnPageScrolled(int position, float positionOffset, int positionOffsetPixels)
+            {
+
+            }
+
+            public void OnPageScrollStateChanged(int state)
+            {
+                if (ViewPager.ScrollStateIdle == state)
+                {
+                    //Scrolling finished
+                    this.weakTransferRequestFragment.TryGetTarget(out TransferRequestActivity transferRequestFragment);
+                    if (transferRequestFragment == null)
+                        return;
+
+                    if (transferRequestFragment.GetCurrentMode() == Enums.TransferRequestMode.RequestTransfer)
+                    {
+                        transferRequestFragment.EvaluateTransferRequestCost();
+                    }
+                }
+            }
+
+            public void OnPageSelected(int position)
+            {
+
             }
         }
     }
