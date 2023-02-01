@@ -1174,14 +1174,9 @@ namespace Hotel.iOS
                 else
                 {
                     Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() => {
+                        SetText(this.PickUpAddress, this.DestinationAddress, $"    \n");
                         DisableProgressBar();
-                        DisableButton();
-                        TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
-                        {
-                            Duration = TimeSpan.FromSeconds(8),
-                            BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                        };
-                        messageSnackBar.Show();
+                        EnableButton();
                     });
                 }
             });
@@ -1246,7 +1241,7 @@ namespace Hotel.iOS
                 this.TransferRequestCost = string.Empty;//((int)(distanceInKm * Framework.Common.Constants.TransferCostPerKilometer)).ToString();//Charge: 3 Euro per km
 
                 //Set the texts
-                SetText(this.PickUpAddress, this.DestinationAddress, $"Pricing \n");
+                SetText(this.PickUpAddress, this.DestinationAddress, $"    \n");
 
                 EvaluateTransferRequestCost();
             }			
