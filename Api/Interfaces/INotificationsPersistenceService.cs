@@ -9,5 +9,9 @@ namespace Api.Interfaces
 		Task SaveNotification(DateTime sentDate,Enums.NotificationType type);
 
 		Task<bool> NotificationExists(DateTime dateTime, Enums.NotificationType type);
-	}
+
+        Task SaveClientNotification(string installationId, DateTime sentDate, Enums.NotificationType type);
+
+		Task<bool> ClientNotificationExists(string installationId, Enums.NotificationType type);
+    }
 }
