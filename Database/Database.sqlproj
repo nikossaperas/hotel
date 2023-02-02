@@ -90,6 +90,6 @@
     <Build Include="dbo\Tables\__EFMigrationsHistory.sql" />
     <Build Include="dbo\Tables\PMSReservationsState.sql" />
     <Build Include="dbo\Tables\ClientNotiifcations.sql" />
-    <Build Include="dbo\Tables\ClientNotifcations.sql" />
+    <Build Include="dbo\Tables\ClientNotifications.sql" />
   </ItemGroup>
 </Project>
