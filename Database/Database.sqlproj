@@ -6,7 +6,7 @@
     <Name>Database</Name>
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectVersion>4.1</ProjectVersion>
-    <ProjectGuid>{c78ba059-3e1c-4d4a-bd9b-4b8101f4f3d7}</ProjectGuid>
+    <ProjectGuid>{ea933e71-b477-4088-83db-098620610f7b}</ProjectGuid>
     <DSP>Microsoft.Data.Tools.Schema.Sql.Sql130DatabaseSchemaProvider</DSP>
     <OutputType>Database</OutputType>
     <RootPath>
@@ -89,5 +89,7 @@
     <Build Include="dbo\Tables\AspNetRoleClaims.sql" />
     <Build Include="dbo\Tables\__EFMigrationsHistory.sql" />
     <Build Include="dbo\Tables\PMSReservationsState.sql" />
+    <Build Include="dbo\Tables\ClientNotiifcations.sql" />
+    <Build Include="dbo\Tables\ClientNotifcations.sql" />
   </ItemGroup>
 </Project>
