@@ -57,7 +57,7 @@
     <CodesignKey>Apple Development: Stamatina Kontou (SB7QRMRYK3)</CodesignKey>
     <MtouchDebug>true</MtouchDebug>
     <MtouchLink>SdkOnly</MtouchLink>
-    <CodesignProvision>Hotel Development Provisioning Profile 2.1</CodesignProvision>
+    <CodesignProvision></CodesignProvision>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|iPhone' ">
     <DebugType>none</DebugType>
@@ -72,7 +72,7 @@
     <MtouchFloat32>true</MtouchFloat32>
     <MtouchEnableSGenConc>false</MtouchEnableSGenConc>
     <MtouchLink>SdkOnly</MtouchLink>
-    <CodesignProvision>2023 Hotel Provisioning Distribution Profile 2</CodesignProvision>
+    <CodesignProvision>2024 Hotel Provisioning Distribution Profile</CodesignProvision>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(RunConfiguration)' == 'Default' ">
     <AppExtensionDebugBundleId />
