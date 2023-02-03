@@ -33,19 +33,13 @@ namespace Api.Services.Notifications
 		{
 			try
 			{
-				bool isDidYouKnowNotificationSentToday = await this.NotificationsService.NotificationExists(Utils.GetCurrentLocalDateTime().Date, Enums.NotificationType.DidYouKnow);
-				if (isDidYouKnowNotificationSentToday)
-					return;
-
-				await this.NotificationsService.SaveNotification(Utils.GetCurrentLocalDateTime().Date, Enums.NotificationType.DidYouKnow);
-
 				IList<Reservation> runningReservations = (await this.ReservationsService.GetRunningReservations()).ToList();
 
 				foreach (Reservation runningReservation in runningReservations)
 				{
 					int daysofStay = (runningReservation.CheckOutDate.Date - runningReservation.CheckInDate.Date).Days;
 
-					//Sending the notification in the middle of the reservation in case of even days and one day before in case of even!
+					//Sending the notification in the middle of the reservation in case of even days and one day before in case of odd!
 					int daysToAdd = (int)Math.Floor((daysofStay / 2.0));
 
 					var shouldSendDate = runningReservation.CheckInDate.Date.AddDays(daysToAdd);
@@ -57,10 +51,16 @@ namespace Api.Services.Notifications
 
 						foreach (string tag in clientInstallations.Select(ci => ci.InstallationId))
 						{
-							//Sending notification to specific instalationId(tag)!
-							this.Logger.LogInformation($"Sending DidYouKnow notification on {Utils.GetCurrentLocalDateTime():dd/MM/yyyy HH:mm} to tag: {tag}");
+                            bool isDidYouKnowNotificationSent = await this.NotificationsService.ClientNotificationExists(tag, Enums.NotificationType.DidYouKnow);
+                            if (isDidYouKnowNotificationSent)
+                                continue;
+
+                            //Sending notification to specific instalationId(tag)!
+                            this.Logger.LogInformation($"Sending DidYouKnow notification on {Utils.GetCurrentLocalDateTime():dd/MM/yyyy HH:mm} to tag: {tag}");
 							await this.AzureNotificationsService.SendDidYouKnowNotification("Did you know?", tag);
-						}
+
+                            await this.NotificationsService.SaveClientNotification(tag,Utils.GetCurrentLocalDateTime().Date, Enums.NotificationType.DidYouKnow);
+                        }
 					}
 				}
 			}
