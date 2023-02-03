@@ -121,6 +121,7 @@ namespace Hotel.iOS
             bool didyouKnowNotification = notification is DidYouKnowNotification;
             bool eCheckInNotification = notification is ECheckInNotification;
             bool complaintReplynotification = notification is ComplaintReplyNotification;
+            bool swimmingPoolInfoNotification = notification is SwimmingPoolInfoNotification;
 
             if (eventNotification)
             {
@@ -528,7 +529,54 @@ namespace Hotel.iOS
                     (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
                 }
             }
+            else if (swimmingPoolInfoNotification)
+            {
+                if (notification.ApplicationIsRunning)
+                {
+                    _notificationAlertController.AddAction(UIAlertAction.Create("Details", UIAlertActionStyle.Default, alert => {
 
+                        _notificationAlertController?.DismissViewController(false, null);
+                        _notificationAlertController = null;
+
+                        var currentNavigationController = UIHelpers.GetCurrentNavigationController();
+                        var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.BasicNotificationViewController.ToString());
+
+                        if (!(targetViewController is BasicNotificationViewController basicNotificationViewController))
+                            return;
+
+                        var swimmingPoolInfoNotificationObject = notification as SwimmingPoolInfoNotification;
+
+                        if (swimmingPoolInfoNotificationObject == null)
+                            return;
+
+                        basicNotificationViewController.NotificationType = Enums.NotificationType.SwimmingPoolInfo;
+                        (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
+
+                    }));
+
+                    _notificationAlertController.AddAction(UIAlertAction.Create("OK", UIAlertActionStyle.Default, alert => {
+                        _notificationAlertController?.DismissViewController(true, null);
+                        _notificationAlertController = null;
+                    }));
+
+                    PresentViewController(_notificationAlertController, true, null);
+                }
+                else
+                {
+                    var currentNavigationController = UIHelpers.GetCurrentNavigationController();
+                    var targetViewController = UIStoryboard.FromName(iOSEnums.Storyboards.Main.ToString(), null).InstantiateViewController(iOSEnums.Controllers.BasicNotificationViewController.ToString());
+                    if (!(targetViewController is BasicNotificationViewController basicNotificationViewController))
+                        return;
+
+                    var swimmingPoolInfoNotificationObject = notification as SwimmingPoolInfoNotification;
+
+                    if (swimmingPoolInfoNotificationObject == null)
+                        return;
+
+                    basicNotificationViewController.NotificationType = Enums.NotificationType.SwimmingPoolInfo;
+                    (currentNavigationController as UINavigationController)?.PushViewController(targetViewController, true);
+                }
+            }
         }
     }
 }
