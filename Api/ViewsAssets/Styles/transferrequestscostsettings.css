@@ -176,3 +176,12 @@ body {
     left: 0;
     right: 0;
 }
+
+.clearbtn {
+    position: absolute;
+    display: block;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: 50px;
+}

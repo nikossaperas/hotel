@@ -53,6 +53,11 @@ namespace Api.Services.HotelServices
                 return GetStartUpSquares();
         }
 
+        public async Task<bool> ClearMapSquareAreasPolygons()
+        {
+            return await ClearMapSquareAreasPolygonsFromDatabase();
+        }
+
         public async Task<string> GetMapAreasCost(string areaA, string areaB)
         {
             var transferRequestsMapAreasCostConfiguration = await GetMapAreasCostsFromDatabase();
@@ -213,11 +218,11 @@ namespace Api.Services.HotelServices
                     return new TransferRequestCostResponse { FromArea = fromMapSquareArea.Area, ToArea = toMapSquareArea.Area, Cost = cost };
 
                 cost = mapAreaCosts.FirstOrDefault(a => a.From == toMapSquareArea.Area && a.To == fromMapSquareArea.Area)?.Cost;
-                if(!string.IsNullOrEmpty(cost))
+                if (!string.IsNullOrEmpty(cost))
                     return new TransferRequestCostResponse { FromArea = fromMapSquareArea.Area, ToArea = toMapSquareArea.Area, Cost = cost };
             }
 
-            return new TransferRequestCostResponse {};
+            return new TransferRequestCostResponse { };
         }
 
         private string GetShowMapAreasUrlSquareBased()
@@ -483,6 +488,22 @@ namespace Api.Services.HotelServices
             }
 
             return mapSquareAreas;
+        }
+
+        private async Task<bool> ClearMapSquareAreasPolygonsFromDatabase()
+        {
+            using (SqlConnection connection = new SqlConnection(this.ApiConfiguration.Settings.ConnectionStrings.RTHotelConnectionString))
+            {
+                await connection.OpenAsync();
+
+                string sqlStatement = @"Update Data set Value = NULL WHERE DataType = 'MapSquareAreas';";
+
+                int rowsAffected = await connection.ExecuteAsync(sqlStatement);
+                if (rowsAffected == 0)
+                    return false;
+                else
+                    return true;
+            }
         }
 
         private async Task<List<MapAreasCostItem>> GetMapAreasCosts()

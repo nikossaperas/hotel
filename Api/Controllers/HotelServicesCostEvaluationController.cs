@@ -75,6 +75,22 @@ namespace Api.Controllers
             }
         }
 
+        [HttpGet]
+        [Route("ClearMapSquaresAreasPolygons")]
+        //[RequireHttps]
+        public async Task<IActionResult> ClearMapSquaresAreasPolygons()
+        {
+            try
+            {
+                bool success = await this.HotelServicesCostEvaluationService.ClearMapSquareAreasPolygons();
+                return success?Ok(success) :Problem();
+            }
+            catch (Exception)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError);
+            }
+        }
+
         [HttpPost]
         [Route("SaveMapSquareAreasPolygons")]
         //[RequireHttps]
