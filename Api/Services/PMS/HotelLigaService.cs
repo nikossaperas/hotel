@@ -61,6 +61,10 @@ namespace Api.Services.PMS
 
                 foreach (string PMSreservationId in PMSreservationIds)
                 {
+                    bool isGroupReservation = await GetIsGroupReservation(cookieValue, int.Parse(PMSreservationId));
+                    if (isGroupReservation)
+                        continue;
+
                     GetExistingReservationDataResponse getExistingReservationDataResponse = await GetExistingReservationData(cookieValue, int.Parse(PMSreservationId));
                     GetWindowMetadataResponse getWindowMetadataResponse = await GetWindowMetadata(cookieValue);
 
@@ -395,7 +399,61 @@ namespace Api.Services.PMS
                 httpClient?.Dispose();
             }
         }
+
+        private async Task<bool> GetIsGroupReservation(string cookieValue, int pmsReservationId)
+        {
+            string hotelLigaGroupData = "https://admin5.hoteliga.com/Reservation/GetGroupedReservations2?id=" + pmsReservationId;
+
+            HttpClientHandler handler = new HttpClientHandler() { UseCookies = false };
+            HttpClient httpClient = null;
+            try
+            {
+                httpClient = new HttpClient(handler) { BaseAddress = new Uri(hotelLigaGroupData) };
+                var message = new HttpRequestMessage(HttpMethod.Get, new Uri(hotelLigaGroupData));
+                message.Headers.Add("Cookie", cookieValue);
+                HttpResponseMessage result = await httpClient.SendAsync(message);
+                string getGroupReservationDataResponseJsonString = await result.Content.ReadAsStringAsync();
+                GroupResponse groupeResponse = JsonConvert.DeserializeObject<GroupResponse>(getGroupReservationDataResponseJsonString);
+
+                return groupeResponse.totalRecordsCount > 0;
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogError(ex, ex.Message);
+                throw;
+            }
+            finally
+            {
+                httpClient?.Dispose();
+            }
+        }
     }
+
+
+    public class GroupRecord
+    {
+        public int id { get; set; }
+        public DateTime dateFrom { get; set; }
+        public DateTime dateTo { get; set; }
+        public string roomTitle { get; set; }
+        public double totalAgreedPrice { get; set; }
+        public int moveCustomerToId { get; set; }
+        public double totalPayments { get; set; }
+        public double totalExtraCharges { get; set; }
+        public double totalExtraTaxes { get; set; }
+        public double totalExtraTaxesExtras { get; set; }
+    }
+
+    public class GroupResponse
+    {
+        public List<GroupRecord> records { get; set; }
+        public int totalRecordsCount { get; set; }
+        public int totalFilteredRecordsCount { get; set; }
+        public int newId { get; set; }
+        public bool isSuccess { get; set; }
+        public string message { get; set; }
+    }
+
 
     public class ReservationsRetrievalParameters
     {
