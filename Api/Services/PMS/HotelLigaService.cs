@@ -188,12 +188,13 @@ namespace Api.Services.PMS
                 {
                     var orderedReservations = reservationsResponse.records.OrderBy(c => c.reservationId);
 
-                    foreach (Record pmsReservationRecord in orderedReservations)
+                    for (int j = 0; j <= orderedReservations.Count() - 1; j++)
                     {
+                        Record pmsReservationRecord = orderedReservations.ElementAt(j);
+
                         if (pmsReservationRecord.reservationId <= int.Parse(lastProcessedPMSReservationId))
                         {
-                            breakOnNextPage = true;
-                            break;
+                            continue;
                         }
                         else
                         {
@@ -227,6 +228,16 @@ namespace Api.Services.PMS
                                     RoomNumber = (default(int)).ToString(),
                                     PMSReservationId = pmsReservationRecord.reservationId.ToString()
                                 });
+                            }
+                        }
+
+                        //On the last iteration check if we need to move to the next page
+                        if (j == (orderedReservations.Count() - 1))
+                        {
+                            if (orderedReservations.Select(r => r.reservationId).ToList().Contains(int.Parse(lastProcessedPMSReservationId)))
+                            {
+                                breakOnNextPage = true;
+                                break;
                             }
                         }
                     }
