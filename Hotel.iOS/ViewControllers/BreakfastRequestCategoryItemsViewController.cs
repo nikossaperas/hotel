@@ -289,7 +289,13 @@ namespace Hotel.iOS
 				this.AddToBasketButtonClickRequlator.Reset(nameof(AddToBreakfastButton_TouchUpInside));
 				return;
 			}
-			else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
+            else if (!await ServicesProvider.Account.IsServiceEnabledForCustomer(Enums.RoomServices.Breakfast.ToString()))
+            {
+                ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.WineServiceNotEnabledText);
+                this.AddToBasketButtonClickRequlator.Reset(nameof(AddToBreakfastButton_TouchUpInside));
+                return;
+            }
+            else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
 			{
 				ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.ExpiredReservation);
 				this.AddToBasketButtonClickRequlator.Reset(nameof(AddToBreakfastButton_TouchUpInside));
