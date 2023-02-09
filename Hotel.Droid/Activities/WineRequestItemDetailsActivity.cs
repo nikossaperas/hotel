@@ -22,6 +22,7 @@ using Google.Android.Material.Snackbar;
 using Hotel.Droid.Interfaces;
 using Framework.Interfaces;
 using System.Collections.Generic;
+using Newtonsoft.Json;
 
 namespace Hotel.Droid.Activities
 {
@@ -131,7 +132,7 @@ namespace Hotel.Droid.Activities
             if (this.addToBasketClickRegulator.GetAndSet(nameof(OKButton_Click)))
                 return;
 
-            if (await IsVerifiedUser())
+            if (await IsVerifiedUser() && await IsServiceEnabledForCustomer())
             {
                 bool shouldLimitServiceRequests = await this.ServiceRequestLimitsChecker.ShouldLimitServiceRequests(Enums.RoomServices.Wine.ToString());
                 if (!shouldLimitServiceRequests)
@@ -230,6 +231,27 @@ namespace Hotel.Droid.Activities
                 }
 
                 return result;
+            }
+        }
+
+        private async Task<bool> IsServiceEnabledForCustomer()
+        {
+            if (await ServicesProvider.Account.IsServiceEnabledForCustomer(Enums.RoomServices.Wine.ToString()))
+                return true;
+            else
+            {
+                if (this.dialog != null && this.dialog.IsShowing) { }
+                else
+                {
+                    this.dialog?.Dismiss();
+                    this.dialog = UIHelper.GetAlert(this, Constants.HotelName, GetString(Resource.String.WineServiceNotEnabledText));
+                    this.dialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
+                    this.dialog.SetCancelable(false);
+                    if (UIHelper.IsActivityVisible(this))
+                        this.dialog.Show();
+                }
+
+                return false;
             }
         }
 
