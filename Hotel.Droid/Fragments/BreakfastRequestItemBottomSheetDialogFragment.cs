@@ -133,7 +133,7 @@ namespace Hotel.Droid.Fragments
 
         private async void AddToBasketButton_Click(object sender, EventArgs e)
         {
-            if (await IsVerifiedUser())
+            if (await IsVerifiedUser() && await IsServiceEnabledForCustomer())
             {
                 bool shouldLimitServiceRequests = await ServiceRequestLimitsChecker?.ShouldLimitServiceRequests(Enums.RoomServices.Breakfast.ToString());
                 if (!shouldLimitServiceRequests)
@@ -303,6 +303,27 @@ namespace Hotel.Droid.Fragments
                 }
 
                 return result;
+            }
+        }
+
+        private async Task<bool> IsServiceEnabledForCustomer()
+        {
+            if (await ServicesProvider.Account.IsServiceEnabledForCustomer(Enums.RoomServices.Breakfast.ToString()))
+                return true;
+            else
+            {
+                if (this.dialog != null && this.dialog.IsShowing) { }
+                else
+                {
+                    this.dialog?.Dismiss();
+                    this.dialog = UIHelper.GetAlert(this.Activity, Constants.HotelName, GetString(Resource.String.BreakfastServiceNotEnabledText));
+                    this.dialog.SetButton((int)DialogButtonType.Positive, GetString(Resource.String.OK), (IDialogInterfaceOnClickListener)null);
+                    this.dialog.SetCancelable(false);
+                    if (UIHelper.IsActivityVisible(this.Activity))
+                        this.dialog.Show();
+                }
+
+                return false;
             }
         }
 

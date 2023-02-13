@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using AVFoundation;
 using FFImageLoading;
 using Framework.Common;
 using Framework.Helpers;
@@ -171,6 +172,12 @@ namespace Hotel.iOS
 				this.AddToBasketButtonClickRequlator.Reset(nameof(OKButton_TouchUpInside));
 				return;
 			}
+			else if(!await ServicesProvider.Account.IsServiceEnabledForCustomer(Enums.RoomServices.Wine.ToString()))
+			{
+                ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.WineServiceNotEnabledText);
+                this.AddToBasketButtonClickRequlator.Reset(nameof(OKButton_TouchUpInside));
+                return;
+            }
 			else if (await ServicesProvider.Account.IsCurrentDateOutsizeReservationDates())
 			{
 				ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.ExpiredReservation);

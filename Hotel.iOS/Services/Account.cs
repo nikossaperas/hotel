@@ -139,6 +139,11 @@ namespace Hotel.iOS.Services
             return isCurrentDateBeforeCheckOutDate;
         }
 
+        public async Task<bool> IsServiceEnabledForCustomer(string serviceName)
+        {
+            return false;
+        }
+
         private async Task<string> GetRoomNumberForReservationCode(string reservationCode)
         {
             string roomNumber = Constants.NonCheckedInRoomNumber;

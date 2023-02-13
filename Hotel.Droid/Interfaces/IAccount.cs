@@ -2,12 +2,13 @@
 
 namespace Hotel.Droid.Interfaces
 {
-	public interface IAccount
-	{
-		Task<bool> ValidCheckedInReservation();
-		Task<bool> ValidReservation();
+    public interface IAccount
+    {
+        Task<bool> ValidCheckedInReservation();
+        Task<bool> ValidReservation();
         Task Logout();
-		Task<bool> IsCurrentDateOutsideReservationDates();
-		Task<bool> IsCurrentDateBeforeCheckOutDate();		
-	}
+        Task<bool> IsCurrentDateOutsideReservationDates();
+        Task<bool> IsCurrentDateBeforeCheckOutDate();
+        Task<bool> IsServiceEnabledForCustomer(string serviceName);
+    }
 }
