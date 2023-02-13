@@ -141,7 +141,7 @@ namespace Hotel.iOS.Services
 
         public async Task<bool> IsServiceEnabledForCustomer(string serviceName)
         {
-            return false;
+            return await Task.FromResult(true);
         }
 
         private async Task<string> GetRoomNumberForReservationCode(string reservationCode)
