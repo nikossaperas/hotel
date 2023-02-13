@@ -8,6 +8,7 @@ using Framework.Common;
 using Framework.Helpers;
 using System.Net.Http;
 using Microsoft.AppCenter.Crashes;
+using Android.Drm;
 
 namespace Hotel.Droid.Services
 {
@@ -136,6 +137,13 @@ namespace Hotel.Droid.Services
 
             return isCurrentDateBeforeCheckOutDate;
 
+        }
+
+        public async Task<bool> IsServiceEnabledForCustomer(string serviceName)
+        {
+            //TODO: On VerifyReservation, store in SecureStorage all properties returned representing the enabled services for the customer
+            //sth like isWineRequestEnabledForCustomer/IsBreakfastRequestEnabledForCustomer etc
+            return await Task.FromResult(false);
         }
 
         private async Task<string> GetRoomNumberForReservationCode(string reservationCode)
