@@ -127,6 +127,11 @@ namespace Hotel.Droid.Activities
                     {
                         return "About your Complaint";
                     }
+                   case Enums.NotificationType.SwimmingPoolInfo:
+                    {
+                        return "Swimming Pool Information";
+                    }
+
             }
             return String.Empty;
         }
@@ -160,6 +165,11 @@ namespace Hotel.Droid.Activities
                         this.animationView.RepeatCount = 0;
                         break;
                     }
+                case Enums.NotificationType.SwimmingPoolInfo:
+                    {
+                        this.animationView.RepeatCount = 1;
+                        break;
+                    }
             }
         }
 
@@ -191,6 +201,10 @@ namespace Hotel.Droid.Activities
 
                         return this.NotificationMessage;
                     }
+                case Enums.NotificationType.SwimmingPoolInfo:
+                    {
+                        return this.GetString(Resource.String.SwimmingPoolInfo);
+                    }
             }
 
             return string.Empty;
@@ -219,6 +233,10 @@ namespace Hotel.Droid.Activities
                 case Enums.NotificationType.ComplaintReply:
                     {
                         return "requested_service_accepted.json";
+                    }
+                case Enums.NotificationType.SwimmingPoolInfo:
+                    {
+                        return "swimming_pool_info_notification.json";
                     }
             }
 

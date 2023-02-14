@@ -83,6 +83,10 @@ namespace Hotel.iOS
                     {
 						return this.Message;
                     }
+				case NotificationType.SwimmingPoolInfo:
+					{
+						return iOSConstants.SwimmingPoolInfoText;
+					}
 			}
 
 			return string.Empty;
@@ -94,11 +98,11 @@ namespace Hotel.iOS
 			{
 				case NotificationType.Welcome:
 					{
-						return "welcome_notification";						
+						return "welcome_notification";
 					}
 				case NotificationType.Goodbye:
 					{
-						return "goodbye_notification";						
+						return "goodbye_notification";
 					}
 				case NotificationType.DidYouKnow:
                     {
@@ -112,7 +116,11 @@ namespace Hotel.iOS
 					{
 						return "requested_service_accepted";
 					}
-			}
+                case Enums.NotificationType.SwimmingPoolInfo:
+                    {
+                        return "swimming_pool_info_notification";
+                    }
+            }
 
 			return string.Empty;
 		}
@@ -141,7 +149,11 @@ namespace Hotel.iOS
 					{
 						return "About your Complaint";
 					}
-			}
+                case Enums.NotificationType.SwimmingPoolInfo:
+                    {
+                        return "Swimming Pool Information";
+                    }
+            }
 			return string.Empty;
 		}
 

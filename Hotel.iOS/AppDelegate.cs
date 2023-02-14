@@ -179,6 +179,10 @@ namespace Hotel.iOS
                 {
                     notification = new ComplaintReplyNotification { Message = message, Id = eventId };
                 }
+                else if (id == (int)Enums.NotificationType.SwimmingPoolInfo)
+                {
+                    notification = new SwimmingPoolInfoNotification { Message = iOSConstants.SwimmingPoolInfoText, Id = eventId };
+                }
             }
 
             if (notification != null)
