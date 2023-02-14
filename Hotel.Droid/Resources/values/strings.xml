@@ -569,7 +569,9 @@
 
   <string name="DidYouKnowNotification">Did you know that Mykonos was a pirates island?! \n This is the reason why Chora has this building structure with all these allays. It was a defensive mechanism for rivalries!</string>
   <string name="ECheckInDocuments">Thank you!\nHotel stuff can now review your submited E-CheckIn documents.</string>
-  <string name="ServiceRequestLimitReached">You have reached the daily limit for this service request.</string>
+  <string name="ServiceRequestLimitReached">You have reached the daily limit for this service request.</string> 
   <string name="BreakfastServiceNotEnabledText"> This room service is not enabled for your reservation, however if breakfast is included on your reservation you can visit on our breakfast room.</string>
   <string name="WineServiceNotEnabledText"> This room service is not enabled for your reservation,however you can visit our bar.</string>
+  <string name="SwimmingPoolInfo">We would like to let you know that you can use the swimming pool from \n 08:00 until 19:00. \n Thank you!</string>
+  
 </resources>

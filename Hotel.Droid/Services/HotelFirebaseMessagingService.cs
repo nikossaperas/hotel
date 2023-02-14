@@ -190,6 +190,10 @@ namespace Hotel.Droid.Services
             {
                 contentTitle = "About your Complaint";
             }
+            else if (eventNotificationId == (int)Enums.NotificationType.SwimmingPoolInfo)
+            {
+                contentTitle = Framework.Common.Constants.HotelName;
+            }
 
             return contentTitle;
         }
@@ -226,6 +230,10 @@ namespace Hotel.Droid.Services
                 notificationActivityType = typeof(BasicNotificationActivity);
             }
             else if (eventNotificationId == (int)Enums.NotificationType.ComplaintReply)
+            {
+                notificationActivityType = typeof(BasicNotificationActivity);
+            }
+            else if (eventNotificationId == (int)Enums.NotificationType.SwimmingPoolInfo)
             {
                 notificationActivityType = typeof(BasicNotificationActivity);
             }

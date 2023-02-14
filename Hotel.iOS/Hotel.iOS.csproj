@@ -961,6 +961,7 @@
     <Compile Include="Helpers\ServiceRequestLimitsChecker.cs" />
     <Compile Include="Interfaces\IFirebaseRequestEventListener.cs" />
     <Compile Include="Helpers\FirebaseHelpers.cs" />
+    <BundleResource Include="Resources\swimming_pool_info_notification.json" />
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">
