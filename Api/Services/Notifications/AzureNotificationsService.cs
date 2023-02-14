@@ -99,7 +99,7 @@ namespace Api.Services.Notifications
 							   "\"alert\":\"" + message + "\"}}";
 
 				//Weather Notifications with the same apns-collapse-id will be collapse into the latest notification - Not working!
-				Dictionary<string, string> apnsHeaders = new Dictionary<string, string> { { "apns-collapse-id", "-99" } };
+				Dictionary<string, string> apnsHeaders = new Dictionary<string, string> { { "apns-collapse-id", "-98" } };
 
 				AppleNotification notification = new AppleNotification(alert, apnsHeaders);
 
@@ -163,7 +163,7 @@ namespace Api.Services.Notifications
 				               "\"alert\":\"" + message + "\"}}";
 
 				//Welcome Notifications with the same apns-collapse-id will be collapse into the latest notification - Not working!
-				Dictionary<string, string> apnsHeaders = new Dictionary<string, string> { { "apns-collapse-id", "-99" } };
+				Dictionary<string, string> apnsHeaders = new Dictionary<string, string> { { "apns-collapse-id", "-97" } };
 
 				AppleNotification notification = new AppleNotification(alert, apnsHeaders);
 
@@ -227,7 +227,7 @@ namespace Api.Services.Notifications
 				               "\"alert\":\"" + message + "\"}}";
 
 				//Welcome Notifications with the same apns-collapse-id will be collapse into the latest notification - Not working!
-				Dictionary<string, string> apnsHeaders = new Dictionary<string, string> { { "apns-collapse-id", "-99" } };
+				Dictionary<string, string> apnsHeaders = new Dictionary<string, string> { { "apns-collapse-id", "-96" } };
 
 				AppleNotification notification = new AppleNotification(alert, apnsHeaders);
 
@@ -322,10 +322,7 @@ namespace Api.Services.Notifications
 				               "\"data\":\"" + data + "\"," +
 				               "\"alert\":\"" + message + "\"}}";
 
-				//Weather Notifications with the same apns-collapse-id will be collapse into the latest notification - Not working!
-				Dictionary<string, string> apnsHeaders = new Dictionary<string, string> { { "apns-collapse-id", "-99" } };
-
-				AppleNotification notification = new AppleNotification(alert, apnsHeaders);
+				AppleNotification notification = new AppleNotification(alert);
 
 				NotificationOutcome iosResult = await this.Hub.SendNotificationAsync(notification, tag);
 
@@ -386,7 +383,7 @@ namespace Api.Services.Notifications
 							   "\"alert\":\"" + message + "\"}}";
 
 				//DidYouKnow Notifications with the same apns-collapse-id will be collapse into the latest notification - Not working!
-				Dictionary<string, string> apnsHeaders = new Dictionary<string, string> { { "apns-collapse-id", "-99" } };
+				Dictionary<string, string> apnsHeaders = new Dictionary<string, string> { { "apns-collapse-id", "-95" } };
 
 				AppleNotification notification = new AppleNotification(alert, apnsHeaders);
 
@@ -435,7 +432,71 @@ namespace Api.Services.Notifications
 
 		}
 
-		public async Task<bool> SendECheckInNotification(string message, string tag)
+		public async Task<bool> SendSwimmingPoolInfoNotification(string message, string tag)
+		{
+            bool iosOutcome = false;
+            bool androidOutcome = false;
+
+            // iOS
+            try
+            {
+                string alert = "{\"aps\":{" +
+                               "\"content-available\":1," +
+                               "\"eventId\":" + (int)NotificationType.SwimmingPoolInfo + "," +
+                               "\"data\":\"" + string.Empty + "\"," +
+                               "\"alert\":\"" + message + "\"}}";
+
+                //SwimmingPoolInfo Notifications with the same apns-collapse-id will be collapse into the latest notification - Not working!
+                Dictionary<string, string> apnsHeaders = new Dictionary<string, string> { { "apns-collapse-id", "-94" } };
+
+                AppleNotification notification = new AppleNotification(alert, apnsHeaders);
+
+                NotificationOutcome iosResult = await this.Hub.SendNotificationAsync(notification, tag);
+
+                if (iosResult != null)
+                {
+                    if (!(iosResult.State == NotificationOutcomeState.Abandoned ||
+                          iosResult.State == NotificationOutcomeState.Unknown))
+                    {
+                        iosOutcome = true;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogError(ex, ex.Message);
+            }
+
+            //Android
+            try
+            {
+                string androidNotification = "{\"data\":{" +
+                                             "\"eventId\":" + (int)NotificationType.SwimmingPoolInfo + "," +
+                                             "\"data\":\"" + string.Empty + "\"," +
+                                             "\"alert\":\"" + message + "\"}}";
+                NotificationOutcome androidResult = await this.Hub.SendFcmNativeNotificationAsync(androidNotification, tag);
+                if (androidResult != null)
+                {
+                    if (!(androidResult.State == NotificationOutcomeState.Abandoned ||
+                          androidResult.State == NotificationOutcomeState.Unknown))
+                    {
+                        androidOutcome = true;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogError(ex, ex.Message);
+            }
+
+            this.Logger.LogInformation($"{nameof(SendSwimmingPoolInfoNotification)} on tag {tag} Android:{androidOutcome} ");
+            this.Logger.LogInformation($"{nameof(SendSwimmingPoolInfoNotification)} on tag {tag} iOS:{iosOutcome} ");
+
+            return iosOutcome && androidOutcome;
+        }
+
+
+        public async Task<bool> SendECheckInNotification(string message, string tag)
 		{
 			bool iosOutcome = false;
 			bool androidOutcome = false;
@@ -451,7 +512,7 @@ namespace Api.Services.Notifications
 							   "\"alert\":\"" + message + "\"}}";
 
 				//ECheckIn Notifications with the same apns-collapse-id will be collapse into the latest notification - Not working!
-				Dictionary<string, string> apnsHeaders = new Dictionary<string, string> { { "apns-collapse-id", "-99" } };
+				Dictionary<string, string> apnsHeaders = new Dictionary<string, string> { { "apns-collapse-id", "-93" } };
 
 				AppleNotification notification = new AppleNotification(alert, apnsHeaders);
 
@@ -513,8 +574,7 @@ namespace Api.Services.Notifications
 							   "\"eventId\":" + (int)NotificationType.ComplaintReply + "," +
 							   "\"data\":\"" + string.Empty + "\"," +
 							   "\"alert\":\"" + message + "\"}}";
-
-				//ComplaintReply Notifications with the same apns-collapse-id should not collapse into the latest notification!
+				
 				AppleNotification notification = new AppleNotification(alert);
 
 				NotificationOutcome iosResult = await this.Hub.SendNotificationAsync(notification, tag);
