@@ -277,6 +277,8 @@ namespace Hotel.Droid.Fragments
             }
             else
             {
+                this.PartnerEmail = null;
+                this.PartnerPassword = null;
                 this.VerifyResevationClickRegulator.Reset(nameof(VerifyReservationFragment));
             }
         }
@@ -328,7 +330,7 @@ namespace Hotel.Droid.Fragments
 
             if (!string.IsNullOrEmpty(isPartner) && bool.Parse(isPartner))
             {
-                MainThread.BeginInvokeOnMainThread(() =>
+                await MainThread.InvokeOnMainThreadAsync(() =>
                 {
                     //Verify that the Fragment is not destroyed after getting the response  
                     if (!this.IsAdded) return;
@@ -350,7 +352,7 @@ namespace Hotel.Droid.Fragments
                     string roomNumber = await SecureStorage.GetAsync("RoomNumber");
                     string checkoutDate = await SecureStorage.GetAsync("CheckoutDate");
 
-                    MainThread.BeginInvokeOnMainThread(() =>
+                    await MainThread.InvokeOnMainThreadAsync(() =>
                     {
                         //Verify that the Fragment is not destroyed after getting the response
                         if (!this.IsAdded)
@@ -373,7 +375,7 @@ namespace Hotel.Droid.Fragments
                 }
                 else
                 {
-                    MainThread.BeginInvokeOnMainThread(() =>
+                    await MainThread.InvokeOnMainThreadAsync(() =>
                     {
                         //Verify that the Fragment is not destroyed after getting the response  
                         if (!this.IsAdded)
@@ -387,8 +389,21 @@ namespace Hotel.Droid.Fragments
                         SetMobileClientORPartnerOuterUI(isPartner: false);
                     });
 
+                    await ShowQRCodeHelpSnackbar();
                     await SetECheckInButton();
                 }
+            }
+        }
+
+        private async Task ShowQRCodeHelpSnackbar()
+        {
+            string qrCodeHelpTextShown = await SecureStorage.GetAsync("QRCodeHelpTextShown");
+            if (string.IsNullOrEmpty(qrCodeHelpTextShown))
+            {
+                await SecureStorage.SetAsync("QRCodeHelpTextShown", Boolean.TrueString);
+                MainThread.BeginInvokeOnMainThread(() => {
+                    UIHelper.ShowSnackBar(this.Activity, "Tap the QR code icon to scan!", Snackbar.LengthShort);
+                });
             }
         }
 
@@ -519,6 +534,9 @@ namespace Hotel.Droid.Fragments
             this.reservationCodeEditText.AddTextChangedListener(this.ReservationCodeEditTextWatcher);
 
             eCheckInButton.Click += ECheckInButton_Click;
+
+            this.PartnerEmail = null;
+            this.PartnerPassword = null;
         }
 
         private void LogOut()

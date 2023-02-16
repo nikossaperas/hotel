@@ -35,6 +35,14 @@ namespace Hotel.Droid.Helpers
             if (IsActivityVisible(activity) && parentView != null)
             {
                 Snackbar snackBar = Snackbar.Make(parentView, message, duration);
+
+                if (activity is MainActivity mainActivity)
+                {
+                    var bottomNavigationView = mainActivity.GetBottomNamvigationView();
+                    if (bottomNavigationView != null)
+                        snackBar.SetAnchorView(bottomNavigationView);
+                }
+
                 snackBar.Show();
             }
         }
