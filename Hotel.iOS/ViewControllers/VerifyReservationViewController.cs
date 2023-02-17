@@ -17,6 +17,7 @@ using System.Collections.Generic;
 using Framework.Common;
 using CoreFoundation;
 using System.Text.RegularExpressions;
+using TTGSnackBar;
 
 namespace Hotel.iOS
 {
@@ -114,9 +115,31 @@ namespace Hotel.iOS
                     ECheckInButton.Hidden = !validReservationWithinDates;
                 });
 
+                if (!validReservationWithinDates)
+                    await ShowQRCodeHelpSnackbar();
+
                 await SetECheckInButton();
 
             });
+        }
+
+        private async Task ShowQRCodeHelpSnackbar()
+        {
+            string qrCodeHelpTextShown = await SecureStorage.GetAsync("QRCodeHelpTextShown");
+            if (string.IsNullOrEmpty(qrCodeHelpTextShown))
+            {
+                await SecureStorage.SetAsync("QRCodeHelpTextShown", Boolean.TrueString);
+                MainThread.BeginInvokeOnMainThread(() =>
+                {
+                    TTGSnackbar messageSnackBar = new TTGSnackbar("Tap the QR code icon to scan!")
+                    {
+                        Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
+                        BottomMargin = UIHelpers.GetSnackBarBottomMargin(),
+                        MessageTextAlign = UITextAlignment.Center
+                    };
+                    messageSnackBar.Show();
+                });
+            }
         }
 
         private async Task SetECheckInButton()

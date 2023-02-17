@@ -401,8 +401,9 @@ namespace Hotel.Droid.Fragments
             if (string.IsNullOrEmpty(qrCodeHelpTextShown))
             {
                 await SecureStorage.SetAsync("QRCodeHelpTextShown", Boolean.TrueString);
-                MainThread.BeginInvokeOnMainThread(() => {
-                    UIHelper.ShowSnackBar(this.Activity, "Tap the QR code icon to scan!", Snackbar.LengthShort);
+                MainThread.BeginInvokeOnMainThread(() =>
+                {
+                    UIHelper.ShowSnackBar(this.Activity, "Tap the QR code icon to scan!", Snackbar.LengthShort, null, true);
                 });
             }
         }
