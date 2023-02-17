@@ -184,9 +184,9 @@ namespace Framework.Helpers
 			return $"https://{Constants.ApplicationDomain}/InfoItemsImages/{imageName}";
 		}
 
-		public static string GetVerifyPartnerUrl(string partnerCode, string installationId)
+		public static string GetVerifyPartnerUrl(string partnerCode,string partnerPassword, string installationId)
 		{
-			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/VerifyPartner/{partnerCode}/{installationId}");
+			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/VerifyPartner/{partnerCode}/{partnerPassword}/{installationId}");
 		}
 
 		public static string GetVerifyReservationUrl(string reservationId, string installationId)

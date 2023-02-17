@@ -17,6 +17,7 @@ using Framework.Models.Attributes;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Localization;
 using static Framework.Common.Enums;
+using Framework.Models.Administration.ReceptionResponse;
 
 namespace Api.Services.Partners
 {
@@ -29,7 +30,7 @@ namespace Api.Services.Partners
 		private ApiConfiguration ApiConfiguration { get; set; }
 		private IStringLocalizer<HotelController> Localizer { get; set; }
 
-		public PartnersService(IOptionsSnapshot<ApiConfiguration> configuration, IIdentityService identityService, IStringLocalizer<HotelController> localizer, IFirebaseRestClientService firebaseRestClientService, IAzureNotificationsService azureNotificationService, ILogger<PartnersService> logger)
+        public PartnersService(IOptionsSnapshot<ApiConfiguration> configuration, IIdentityService identityService, IStringLocalizer<HotelController> localizer, IFirebaseRestClientService firebaseRestClientService, IAzureNotificationsService azureNotificationService, ILogger<PartnersService> logger)
 		{
 			this.Logger = logger;
 			this.ApiConfiguration = configuration.Value;
@@ -39,13 +40,18 @@ namespace Api.Services.Partners
 			this.Localizer = localizer;
 		}
 
-		public async Task<Authorization> VerifyPartner(string email, string installationId)
+		public async Task<Authorization> VerifyPartner(string email,string password, string installationId)
 		{
 			try
 			{
 				Partner partner = await GetPartner(email);
 
 				if (partner == null)
+					throw new UnauthorizedAccessException();
+
+				ReceptionLogInResponse logInResult = await this.IdentityService.Login(email, password);
+
+				if (!logInResult.Success)
 					throw new UnauthorizedAccessException();
 
 				if (string.IsNullOrEmpty(partner.InstallationId))
@@ -71,7 +77,14 @@ namespace Api.Services.Partners
 
 				if (!validPartnerRoles.Contains(authorizationResponse.Role))
 				{
-					throw new UnauthorizedAccessException();
+					if(authorizationResponse.Role == Enums.Role.Administrator.ToString())
+					{
+						authorizationResponse.Role = Enums.Role.PartnersAdministrator.ToString();
+					}
+					else
+					{
+                        throw new UnauthorizedAccessException();
+                    }
 				}
 
 				return authorizationResponse;

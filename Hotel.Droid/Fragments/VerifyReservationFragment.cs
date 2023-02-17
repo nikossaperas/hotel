@@ -22,9 +22,7 @@ using Hotel.Droid.Services;
 using ZXing;
 using Hotel.Droid.CustomViews;
 using Framework.Common;
-using Java.Util;
 using Android.Text;
-using static Android.Icu.Text.AlphabeticIndex;
 using System.Linq;
 
 namespace Hotel.Droid.Fragments
@@ -52,6 +50,9 @@ namespace Hotel.Droid.Fragments
 
         private CustomAlertDialog LogOutRequestDialog { get; set; }
 
+        private string PartnerEmail { get; set; }
+        private string PartnerPassword { get; set; }
+
         public override View OnCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
         {
             return inflater.Inflate(Resource.Layout.fragment_verify_reservation, container, false);
@@ -59,10 +60,10 @@ namespace Hotel.Droid.Fragments
 
         public void Init()
         {
-            this.reservationCodeEditText = this.View.FindViewById<AppCompatEditText>(Resource.Id.edit_airbnb_reservation_code);
-            this.submitProgress = this.View.FindViewById<ProgressBar>(Resource.Id.airbnb_submit_progress);
-            this.submitButton = this.View.FindViewById<Button>(Resource.Id.btn_airbnb_submit);
-            this.qrCodeButton = this.View.FindViewById<ImageButton>(Resource.Id.btn_airbnb_qr_code);
+            this.reservationCodeEditText = this.View.FindViewById<AppCompatEditText>(Resource.Id.edit_reservation_code);
+            this.submitProgress = this.View.FindViewById<ProgressBar>(Resource.Id.verify_reservation_btn_submit_progress);
+            this.submitButton = this.View.FindViewById<Button>(Resource.Id.verify_reservation_btn_submit);
+            this.qrCodeButton = this.View.FindViewById<ImageButton>(Resource.Id.verify_reservation_btn_qr_code);
             this.explanatoryTextView = this.View.FindViewById<TextView>(Resource.Id.verify_reservation_textview);
             this.verifyReservationCardView = this.View.FindViewById<CardView>(Resource.Id.verify_reservation_cardview);
             this.partnerCardView = this.View.FindViewById<CardView>(Resource.Id.partner_cardview);
@@ -219,18 +220,48 @@ namespace Hotel.Droid.Fragments
                 //Verify the Reservation
                 this.submitProgress.Visibility = ViewStates.Visible;
 
-                bool checkForPartner = Utils.IsValidEmail(this.reservationCodeEditText.Text.Trim());
+                bool checkForPartner = false;
+
+                if (!string.IsNullOrEmpty(this.PartnerEmail))
+                {
+                    checkForPartner = true;
+                    this.PartnerPassword = this.reservationCodeEditText.Text;
+                }
+                else
+                {
+                    bool isValidEmail = Utils.IsValidEmail(this.reservationCodeEditText.Text.Trim());
+                    //TODO:Add the check that the email domain is from the current hotel!
+                    if (isValidEmail)
+                    {
+                        this.PartnerEmail = this.reservationCodeEditText.Text.Trim();
+                        checkForPartner = true;
+                    }
+                }
 
                 if (checkForPartner)
                 {
-                    await Task.Run(async () =>
+                    if (string.IsNullOrEmpty(this.PartnerPassword))
                     {
-                        Tuple<bool, string> verifyPartnerResult = await VerifyPartner(this.reservationCodeEditText.Text.Trim(), HotelApplication.Instance.InstallationId);
-                        await MainThread.InvokeOnMainThreadAsync(() =>
+                        this.submitProgress.Visibility = ViewStates.Gone;
+                        this.reservationCodeEditText.Text = string.Empty;
+                        this.VerifyResevationClickRegulator.Reset(nameof(VerifyReservationFragment));
+                        UIHelper.ShowSnackBar(this.Activity, "Type Password", Snackbar.LengthShort);
+                        return;
+                    }
+                    else
+                    {
+                        await Task.Run(async () =>
                         {
-                            HandlePartnerSubmitResult(verifyPartnerResult.Item1, verifyPartnerResult.Item2);
+                            Tuple<bool, string> verifyPartnerResult = await VerifyPartner(this.PartnerEmail, this.PartnerPassword, HotelApplication.Instance.InstallationId);
+                            await MainThread.InvokeOnMainThreadAsync(() =>
+                            {
+                                HandlePartnerSubmitResult(verifyPartnerResult.Item1, verifyPartnerResult.Item2);
+                            });
                         });
-                    });
+
+                        this.PartnerEmail = string.Empty;
+                        this.PartnerPassword = string.Empty;
+                    }
                 }
                 else
                 {
@@ -246,6 +277,8 @@ namespace Hotel.Droid.Fragments
             }
             else
             {
+                this.PartnerEmail = null;
+                this.PartnerPassword = null;
                 this.VerifyResevationClickRegulator.Reset(nameof(VerifyReservationFragment));
             }
         }
@@ -297,7 +330,7 @@ namespace Hotel.Droid.Fragments
 
             if (!string.IsNullOrEmpty(isPartner) && bool.Parse(isPartner))
             {
-                MainThread.BeginInvokeOnMainThread(() =>
+                await MainThread.InvokeOnMainThreadAsync(() =>
                 {
                     //Verify that the Fragment is not destroyed after getting the response  
                     if (!this.IsAdded) return;
@@ -319,7 +352,7 @@ namespace Hotel.Droid.Fragments
                     string roomNumber = await SecureStorage.GetAsync("RoomNumber");
                     string checkoutDate = await SecureStorage.GetAsync("CheckoutDate");
 
-                    MainThread.BeginInvokeOnMainThread(() =>
+                    await MainThread.InvokeOnMainThreadAsync(() =>
                     {
                         //Verify that the Fragment is not destroyed after getting the response
                         if (!this.IsAdded)
@@ -342,7 +375,7 @@ namespace Hotel.Droid.Fragments
                 }
                 else
                 {
-                    MainThread.BeginInvokeOnMainThread(() =>
+                    await MainThread.InvokeOnMainThreadAsync(() =>
                     {
                         //Verify that the Fragment is not destroyed after getting the response  
                         if (!this.IsAdded)
@@ -356,8 +389,22 @@ namespace Hotel.Droid.Fragments
                         SetMobileClientORPartnerOuterUI(isPartner: false);
                     });
 
+                    await ShowQRCodeHelpSnackbar();
                     await SetECheckInButton();
                 }
+            }
+        }
+
+        private async Task ShowQRCodeHelpSnackbar()
+        {
+            string qrCodeHelpTextShown = await SecureStorage.GetAsync("QRCodeHelpTextShown");
+            if (string.IsNullOrEmpty(qrCodeHelpTextShown))
+            {
+                await SecureStorage.SetAsync("QRCodeHelpTextShown", Boolean.TrueString);
+                MainThread.BeginInvokeOnMainThread(() =>
+                {
+                    UIHelper.ShowSnackBar(this.Activity, "Tap the QR code icon to scan!", Snackbar.LengthShort, null, true);
+                });
             }
         }
 
@@ -488,6 +535,9 @@ namespace Hotel.Droid.Fragments
             this.reservationCodeEditText.AddTextChangedListener(this.ReservationCodeEditTextWatcher);
 
             eCheckInButton.Click += ECheckInButton_Click;
+
+            this.PartnerEmail = null;
+            this.PartnerPassword = null;
         }
 
         private void LogOut()
@@ -551,6 +601,9 @@ namespace Hotel.Droid.Fragments
                 reservationCodeEditText.RemoveTextChangedListener(this.ReservationCodeEditTextWatcher);
 
             this.LogOutRequestDialog?.Dismiss();
+
+            this.PartnerEmail = string.Empty;
+            this.PartnerPassword = string.Empty;
         }
 
         public void HandleLogOutDialogSelection(CustomAlertDialog.Selection selection)
@@ -625,7 +678,7 @@ namespace Hotel.Droid.Fragments
             return new Tuple<bool, string>(validReservationCodeResult, message);
         }
 
-        private async Task<Tuple<bool, string>> VerifyPartner(string partnerCode, string installationId)
+        private async Task<Tuple<bool, string>> VerifyPartner(string partnerCode, string partnerPassword, string installationId)
         {
             bool validPartnerCode = default;
             string message = null;
@@ -634,7 +687,7 @@ namespace Hotel.Droid.Fragments
             {
                 httpClient = new HotelHttpClient(new Xamarin.Android.Net.AndroidClientHandler());
 
-                HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetVerifyPartnerUrl(partnerCode, installationId)); ;
+                HttpResponseMessage resultsResponse = await httpClient.GetAsync(Urls.GetVerifyPartnerUrl(partnerCode, partnerPassword, installationId)); ;
 
                 string jsonResponse = await resultsResponse.Content.ReadAsStringAsync();
                 Authorization authorizationModel = null;

@@ -137,6 +137,11 @@ namespace Hotel.Droid.Activities
 			ShowPage(id);
 		}
 
+		public BottomNavigationView GetBottomNamvigationView()
+		{
+			return this.BottomNavigation;
+		}
+
 		private void ShowPage(int id)
 		{
 			int newPage = GetCurrentDisplayPageFromLayoutId(id);
