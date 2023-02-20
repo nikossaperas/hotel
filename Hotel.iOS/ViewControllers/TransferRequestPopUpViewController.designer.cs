@@ -22,6 +22,9 @@ namespace Hotel.iOS
 		UIKit.UILabel LaguageCountUILabel { get; set; }
 
 		[Outlet]
+		UIKit.UIButton OkUIButton { get; set; }
+
+		[Outlet]
 		UIKit.UILabel PassengersCountUILabel { get; set; }
 
 		[Outlet]
@@ -32,14 +35,19 @@ namespace Hotel.iOS
 		
 		void ReleaseDesignerOutlets ()
 		{
+			if (AddLaguageUIButton != null) {
+				AddLaguageUIButton.Dispose ();
+				AddLaguageUIButton = null;
+			}
+
 			if (AddPassengerUIButton != null) {
 				AddPassengerUIButton.Dispose ();
 				AddPassengerUIButton = null;
 			}
 
-			if (RemovePassengerUIButton != null) {
-				RemovePassengerUIButton.Dispose ();
-				RemovePassengerUIButton = null;
+			if (LaguageCountUILabel != null) {
+				LaguageCountUILabel.Dispose ();
+				LaguageCountUILabel = null;
 			}
 
 			if (PassengersCountUILabel != null) {
@@ -47,19 +55,19 @@ namespace Hotel.iOS
 				PassengersCountUILabel = null;
 			}
 
-			if (AddLaguageUIButton != null) {
-				AddLaguageUIButton.Dispose ();
-				AddLaguageUIButton = null;
-			}
-
 			if (RemoveLaguageUIButton != null) {
 				RemoveLaguageUIButton.Dispose ();
 				RemoveLaguageUIButton = null;
 			}
 
-			if (LaguageCountUILabel != null) {
-				LaguageCountUILabel.Dispose ();
-				LaguageCountUILabel = null;
+			if (RemovePassengerUIButton != null) {
+				RemovePassengerUIButton.Dispose ();
+				RemovePassengerUIButton = null;
+			}
+
+			if (OkUIButton != null) {
+				OkUIButton.Dispose ();
+				OkUIButton = null;
 			}
 		}
 	}

@@ -8114,7 +8114,7 @@
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cRX-0Y-NJu" userLabel="Ok Button Wrapper View">
                                                 <rect key="frame" x="0.0" y="154" width="392" height="66"/>
                                                 <subviews>
-                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="2K5-I5-KCa">
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="2K5-I5-KCa">
                                                         <rect key="frame" x="11" y="11" width="370" height="44"/>
                                                         <color key="backgroundColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                         <constraints>
@@ -8163,12 +8163,11 @@
                     </view>
                     <connections>
                         <outlet property="AddLaguageUIButton" destination="Keh-sw-Bkr" id="2TB-Lv-VwZ"/>
-                        <outlet property="AddPassengerButton" destination="6oA-PK-lG6" id="CJK-lc-UCw"/>
                         <outlet property="AddPassengerUIButton" destination="6oA-PK-lG6" id="AeW-Gm-yBY"/>
                         <outlet property="LaguageCountUILabel" destination="2rD-Ou-dt0" id="nYj-bd-UMC"/>
+                        <outlet property="OkUIButton" destination="2K5-I5-KCa" id="ETg-hL-mDm"/>
                         <outlet property="PassengersCountUILabel" destination="uPg-SA-UF8" id="qfL-9c-Sfv"/>
                         <outlet property="RemoveLaguageUIButton" destination="B6e-bf-xcR" id="DqX-s5-dns"/>
-                        <outlet property="RemovePassenger" destination="NKd-dh-rgP" id="lG0-qo-KMr"/>
                         <outlet property="RemovePassengerUIButton" destination="NKd-dh-rgP" id="8nj-lc-3au"/>
                     </connections>
                 </viewController>

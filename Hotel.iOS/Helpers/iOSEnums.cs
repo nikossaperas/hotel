@@ -62,7 +62,8 @@
 			ECheckInIdentificationDocumentViewController,
 			ECheckInSubmitViewController,
 			ComplaintsViewController,
-		}
+            TransferRequestPopUpViewController
+        }
 
 		public enum TabItems
 		{

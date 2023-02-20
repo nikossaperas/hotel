@@ -966,6 +966,7 @@
     <Compile Include="ViewControllers\TransferRequestPopUpViewController.designer.cs">
       <DependentUpon>TransferRequestPopUpViewController.cs</DependentUpon>
     </Compile>
+    <Compile Include="Models\TransferRequestPopUpModel.cs" />
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">
@@ -2190,7 +2191,7 @@
   <ItemGroup />
   <ItemGroup>
     <ProjectReference Include="..\Framework\Framework.csproj">
-      <Project>{2FB795AF-4D1B-4C2A-8CD0-32606C04DFF8}</Project>
+      <Project>{B0ED47D5-30DD-428B-8409-EE6574C0CB97}</Project>
       <Name>Framework</Name>
     </ProjectReference>
   </ItemGroup>
