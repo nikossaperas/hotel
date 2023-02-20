@@ -153,6 +153,7 @@ namespace Api.Configuration
             this.GoodbyeNotificationsJobSettings = new GoodbyeNotificationsJobSettings();
             this.InProgressRequestsReconciliationJobSettings = new InProgressRequestsReconciliationJobSettings();
             this.DidYouKnowNotificationsJobSettings = new DidYouKnowNotificationsJobSettings();
+            this.SwimmingPoolInfoNotificationsJobSettings = new SwimmingPoolInfoNotificationsJobSettings();
             this.DailyQRCodeReservationsMailToReceptionJobSettings = new DailyQRCodeReservationsMailToReceptionJobSettings();
             this.PartnerNotificationsJobSettings = new PartnerNotificationsJobSettings();
         }
@@ -166,6 +167,7 @@ namespace Api.Configuration
         public GoodbyeNotificationsJobSettings GoodbyeNotificationsJobSettings { get; set; }
         public InProgressRequestsReconciliationJobSettings InProgressRequestsReconciliationJobSettings { get; set; }
         public DidYouKnowNotificationsJobSettings DidYouKnowNotificationsJobSettings { get; set; }
+        public SwimmingPoolInfoNotificationsJobSettings SwimmingPoolInfoNotificationsJobSettings { get;set;}
         public DailyQRCodeReservationsMailToReceptionJobSettings DailyQRCodeReservationsMailToReceptionJobSettings { get; set; }
 
         public bool ClientMode { get; set; }
@@ -232,6 +234,13 @@ namespace Api.Configuration
     }
 
     public class DidYouKnowNotificationsJobSettings
+    {
+        public bool Enabled { get; set; }
+        public int Hour { get; set; }
+        public int Minutes { get; set; }
+    }
+
+    public class SwimmingPoolInfoNotificationsJobSettings
     {
         public bool Enabled { get; set; }
         public int Hour { get; set; }

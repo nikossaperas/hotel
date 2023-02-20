@@ -139,8 +139,9 @@ namespace Framework.Common
 			Goodbye = -3,
 			DidYouKnow = -4,
 			ECheckIn = -5,
-			ComplaintReply = -6
-		}
+			ComplaintReply = -6,
+            SwimmingPoolInfo = -7
+        }
 
 		public enum RoomTypes
 		{

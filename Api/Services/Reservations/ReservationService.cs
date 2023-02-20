@@ -438,7 +438,7 @@ namespace Api.Services.Reservations
 
 				string sqlStatement =
 					@"Select * from Reservations
-					WHERE CheckInDate >= @TodaysDate AND CheckOutDate >= @TodaysDate;";
+					WHERE CheckInDate <= @TodaysDate AND CheckOutDate >= @TodaysDate;";
 
 				reservations = await connection.QueryAsync<Reservation>(sqlStatement, param: new { @TodaysDate = Utils.GetCurrentLocalDateTime().Date });
 			}

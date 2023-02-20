@@ -140,6 +140,16 @@ namespace Api.Services.Quartz
                         await RemoveDidYouKnowNotificationsScheduleFromQuartz();
                     }
 
+                    //Swimming Pool Info Notifications
+                    if (this.ApiConfiguration.Settings.ApiSettings.SwimmingPoolInfoNotificationsJobSettings.Enabled)
+                    {
+                        await AddSwimmingPoolInfoScheduleToQuartz();
+                    }
+                    else
+                    {
+                        await RemoveSwimmingPoolInfoScheduleFromQuartz();
+                    }
+
                     //Daily QRCode Reservation Mail ToReception
                     if (this.ApiConfiguration.Settings.ApiSettings.DailyQRCodeReservationsMailToReceptionJobSettings.Enabled)
                     {
@@ -218,6 +228,16 @@ namespace Api.Services.Quartz
         public async Task RemoveDidYouKnowNotificationsScheduleFromQuartz()
         {
             TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.DidYouKnowNotificationsTriggerId, ScheduleConstants.DidYouKnowNotificationsGroupName);
+
+            if (await Scheduler.CheckExists(jobTriggerKey))
+            {
+                await Scheduler.UnscheduleJob(jobTriggerKey);
+            }
+        }
+
+        public async Task RemoveSwimmingPoolInfoScheduleFromQuartz()
+        {
+            TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.SwimmingPoolInfoNotificationsTriggerId, ScheduleConstants.SwimmingPoolInfoNotificationsGroupName);
 
             if (await Scheduler.CheckExists(jobTriggerKey))
             {
@@ -485,6 +505,35 @@ namespace Api.Services.Quartz
 
             await Task.CompletedTask;
         }
+ 
+        public async Task AddSwimmingPoolInfoScheduleToQuartz()
+        {
+            await RemoveSwimmingPoolInfoScheduleFromQuartz();
+
+            int hour = this.ApiConfiguration.Settings.ApiSettings.SwimmingPoolInfoNotificationsJobSettings.Hour;
+            int minutes = this.ApiConfiguration.Settings.ApiSettings.SwimmingPoolInfoNotificationsJobSettings.Minutes;
+
+            DateTime greeceStartDateTime = Utils.GetCurrentLocalDateTime().Date.AddHours(hour).AddMinutes(minutes);
+            DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local);
+
+            IJobDetail swimmingPoolNotificationsJob = JobBuilder.Create<SwimmingPoolInfoNotificationsJob>()
+                .WithIdentity(ScheduleConstants.SwimmingPoolInfoNotificationsJobName + "_" + ScheduleConstants.SwimmingPoolInfoNotificationsTriggerId, ScheduleConstants.SwimmingPoolInfoNotificationsGroupName)
+                .UsingJobData("StartTime", startDateTime.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture))
+                .StoreDurably(false)
+                .RequestRecovery(true)
+                .Build();
+
+            ITrigger jobTrigger = TriggerBuilder.Create()
+                .WithIdentity(ScheduleConstants.SwimmingPoolInfoNotificationsTriggerId, ScheduleConstants.SwimmingPoolInfoNotificationsGroupName)
+                .WithSchedule(CronScheduleBuilder.DailyAtHourAndMinute(startDateTime.Hour, startDateTime.Minute))
+                .Build();
+
+            await Scheduler.ScheduleJob(swimmingPoolNotificationsJob, jobTrigger);
+
+            this.Logger.LogInformation("Added Swimming Pool Notifications Job to quartz..");
+
+            await Task.CompletedTask;
+        }
 
         public async Task AddDailyQRCodeReservationsMailToReceptionScheduleToQuartz()
         {
@@ -670,6 +719,9 @@ namespace Api.Services.Quartz
             if (this.ApiConfiguration.Settings.ApiSettings.DidYouKnowNotificationsJobSettings.Enabled)
                 await AddDidYouKnowScheduleToQuartz();
 
+            if (this.ApiConfiguration.Settings.ApiSettings.SwimmingPoolInfoNotificationsJobSettings.Enabled)
+                await AddSwimmingPoolInfoScheduleToQuartz();
+
             if (this.ApiConfiguration.Settings.ApiSettings.DailyQRCodeReservationsMailToReceptionJobSettings.Enabled)
                 await AddDailyQRCodeReservationsMailToReceptionScheduleToQuartz();
 
@@ -716,6 +768,9 @@ namespace Api.Services.Quartz
 
                      if (this.ApiConfiguration.Settings.ApiSettings.DidYouKnowNotificationsJobSettings.Enabled)
                          await AddDidYouKnowScheduleToQuartz();
+
+                     if (this.ApiConfiguration.Settings.ApiSettings.SwimmingPoolInfoNotificationsJobSettings.Enabled)
+                         await AddSwimmingPoolInfoScheduleToQuartz();
 
                      if (this.ApiConfiguration.Settings.ApiSettings.DailyQRCodeReservationsMailToReceptionJobSettings.Enabled)
                          await AddDailyQRCodeReservationsMailToReceptionScheduleToQuartz();
@@ -772,6 +827,10 @@ namespace Api.Services.Quartz
             public const string DidYouKnowNotificationsTriggerId = "DidYouKnowNotificationsTriggerId";
             public const string DidYouKnowNotificationsGroupName = "DidYouKnowNotificationsGroupName";
             public const string DidYouKnowNotificationsJobName = "DidYouKnowNotificationsJobName";
+ 
+            public const string SwimmingPoolInfoNotificationsTriggerId = "SwimmingPoolInfoNotificationsTriggerId";
+            public const string SwimmingPoolInfoNotificationsGroupName = "SwimmingPoolInfoNotificationsGroupName";
+            public const string SwimmingPoolInfoNotificationsJobName = "SwimmingPoolInfoNotificationsJobName";
 
             public const string DailyQRCodeReservationsToReceptionTriggerId = "DailyQRCodeReservationsToReceptionTriggerId";
             public const string DailyQRCodeReservationsToReceptionGroupName = "DailyQRCodeReservationsToReceptionGroupName";

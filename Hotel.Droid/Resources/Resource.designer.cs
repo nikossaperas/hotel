@@ -12560,3079 +12560,3073 @@ namespace Hotel.Droid
 			public const int adjust_width = 2131362156;
 			
 			// aapt resource value: 0x7F0A016D
-			public const int airbnb_submit_progress = 2131362157;
+			public const int alertTitle = 2131362157;
 			
 			// aapt resource value: 0x7F0A016E
-			public const int alertTitle = 2131362158;
+			public const int alert_dialog_basic_service_action_data_textview = 2131362158;
 			
 			// aapt resource value: 0x7F0A016F
-			public const int alert_dialog_basic_service_action_data_textview = 2131362159;
+			public const int alert_dialog_basic_service_scroll_view = 2131362159;
 			
 			// aapt resource value: 0x7F0A0170
-			public const int alert_dialog_basic_service_scroll_view = 2131362160;
+			public const int alert_dialog_breakfast_request_basket_bottom_line_view = 2131362160;
 			
 			// aapt resource value: 0x7F0A0171
-			public const int alert_dialog_breakfast_request_basket_bottom_line_view = 2131362161;
+			public const int alert_dialog_breakfast_request_basket_notes_text_view = 2131362161;
 			
 			// aapt resource value: 0x7F0A0172
-			public const int alert_dialog_breakfast_request_basket_notes_text_view = 2131362162;
+			public const int alert_dialog_breakfast_request_basket_order_textview = 2131362162;
 			
 			// aapt resource value: 0x7F0A0173
-			public const int alert_dialog_breakfast_request_basket_order_textview = 2131362163;
+			public const int alert_dialog_breakfast_request_basket_recyclerView = 2131362163;
 			
 			// aapt resource value: 0x7F0A0174
-			public const int alert_dialog_breakfast_request_basket_recyclerView = 2131362164;
+			public const int alert_dialog_breakfast_request_basket_scroll_view = 2131362164;
 			
 			// aapt resource value: 0x7F0A0175
-			public const int alert_dialog_breakfast_request_basket_scroll_view = 2131362165;
+			public const int alert_dialog_map_container = 2131362165;
 			
 			// aapt resource value: 0x7F0A0176
-			public const int alert_dialog_map_container = 2131362166;
+			public const int alert_dialog_map_cost_textview = 2131362166;
 			
 			// aapt resource value: 0x7F0A0177
-			public const int alert_dialog_map_cost_textview = 2131362167;
+			public const int alert_dialog_map_destinationaddress_textview = 2131362167;
 			
 			// aapt resource value: 0x7F0A0178
-			public const int alert_dialog_map_destinationaddress_textview = 2131362168;
+			public const int alert_dialog_map_pickupaddress_textview = 2131362168;
 			
 			// aapt resource value: 0x7F0A0179
-			public const int alert_dialog_map_pickupaddress_textview = 2131362169;
+			public const int alert_dialog_map_requesttime_textview = 2131362169;
 			
 			// aapt resource value: 0x7F0A017A
-			public const int alert_dialog_map_requesttime_textview = 2131362170;
+			public const int alert_dialog_map_reservationcode_textview = 2131362170;
 			
 			// aapt resource value: 0x7F0A017B
-			public const int alert_dialog_map_reservationcode_textview = 2131362171;
+			public const int alert_dialog_map_status_textview = 2131362171;
 			
 			// aapt resource value: 0x7F0A017C
-			public const int alert_dialog_map_status_textview = 2131362172;
+			public const int alert_dialog_meal_request_basket_bottom_line_view = 2131362172;
 			
 			// aapt resource value: 0x7F0A017D
-			public const int alert_dialog_meal_request_basket_bottom_line_view = 2131362173;
+			public const int alert_dialog_meal_request_basket_dummy_checkbox = 2131362173;
 			
 			// aapt resource value: 0x7F0A017E
-			public const int alert_dialog_meal_request_basket_dummy_checkbox = 2131362174;
+			public const int alert_dialog_meal_request_basket_meal_location_textview = 2131362174;
 			
 			// aapt resource value: 0x7F0A017F
-			public const int alert_dialog_meal_request_basket_meal_location_textview = 2131362175;
+			public const int alert_dialog_meal_request_basket_notes_text_view = 2131362175;
 			
 			// aapt resource value: 0x7F0A0180
-			public const int alert_dialog_meal_request_basket_notes_text_view = 2131362176;
+			public const int alert_dialog_meal_request_basket_order_textview = 2131362176;
 			
 			// aapt resource value: 0x7F0A0181
-			public const int alert_dialog_meal_request_basket_order_textview = 2131362177;
+			public const int alert_dialog_meal_request_basket_radio_group = 2131362177;
 			
 			// aapt resource value: 0x7F0A0182
-			public const int alert_dialog_meal_request_basket_radio_group = 2131362178;
+			public const int alert_dialog_meal_request_basket_recyclerView = 2131362178;
 			
 			// aapt resource value: 0x7F0A0183
-			public const int alert_dialog_meal_request_basket_recyclerView = 2131362179;
+			public const int alert_dialog_meal_request_basket_restaurant_checkbox = 2131362179;
 			
 			// aapt resource value: 0x7F0A0184
-			public const int alert_dialog_meal_request_basket_restaurant_checkbox = 2131362180;
+			public const int alert_dialog_meal_request_basket_room_checkbox = 2131362180;
 			
 			// aapt resource value: 0x7F0A0185
-			public const int alert_dialog_meal_request_basket_room_checkbox = 2131362181;
+			public const int alert_dialog_meal_request_basket_scroll_view = 2131362181;
 			
 			// aapt resource value: 0x7F0A0186
-			public const int alert_dialog_meal_request_basket_scroll_view = 2131362182;
+			public const int alert_dialog_meal_request_basket_top_horizontal_view = 2131362182;
 			
 			// aapt resource value: 0x7F0A0187
-			public const int alert_dialog_meal_request_basket_top_horizontal_view = 2131362183;
+			public const int alert_dialog_meal_request_basket_total_textview = 2131362183;
 			
 			// aapt resource value: 0x7F0A0188
-			public const int alert_dialog_meal_request_basket_total_textview = 2131362184;
+			public const int alert_dialog_text_views_wrapper_linear_layout = 2131362184;
 			
 			// aapt resource value: 0x7F0A0189
-			public const int alert_dialog_text_views_wrapper_linear_layout = 2131362185;
+			public const int alert_dialog_wine_request_basket_order_textview = 2131362185;
 			
 			// aapt resource value: 0x7F0A018A
-			public const int alert_dialog_wine_request_basket_order_textview = 2131362186;
+			public const int alert_dialog_wine_request_basket_recyclerView = 2131362186;
 			
 			// aapt resource value: 0x7F0A018B
-			public const int alert_dialog_wine_request_basket_recyclerView = 2131362187;
+			public const int alert_dialog_wrapper_linear_layout = 2131362187;
 			
 			// aapt resource value: 0x7F0A018C
-			public const int alert_dialog_wrapper_linear_layout = 2131362188;
+			public const int aligned = 2131362188;
 			
 			// aapt resource value: 0x7F0A018D
-			public const int aligned = 2131362189;
+			public const int all = 2131362189;
 			
 			// aapt resource value: 0x7F0A018E
-			public const int all = 2131362190;
-			
-			// aapt resource value: 0x7F0A018F
-			public const int allStates = 2131362191;
+			public const int allStates = 2131362190;
 			
 			// aapt resource value: 0x7F0A0000
 			public const int ALT = 2131361792;
 			
+			// aapt resource value: 0x7F0A018F
+			public const int always = 2131362191;
+			
 			// aapt resource value: 0x7F0A0190
-			public const int always = 2131362192;
+			public const int amentities_column1_textview = 2131362192;
 			
 			// aapt resource value: 0x7F0A0191
-			public const int amentities_column1_textview = 2131362193;
+			public const int amentities_column2_textview = 2131362193;
 			
 			// aapt resource value: 0x7F0A0192
-			public const int amentities_column2_textview = 2131362194;
+			public const int amentities_columns_barrier = 2131362194;
 			
 			// aapt resource value: 0x7F0A0193
-			public const int amentities_columns_barrier = 2131362195;
+			public const int amentities_more_textview = 2131362195;
 			
 			// aapt resource value: 0x7F0A0194
-			public const int amentities_more_textview = 2131362196;
-			
-			// aapt resource value: 0x7F0A0195
-			public const int amentities_recyclerView = 2131362197;
-			
-			// aapt resource value: 0x7F0A0197
-			public const int amentities_title_textview = 2131362199;
+			public const int amentities_recyclerView = 2131362196;
 			
 			// aapt resource value: 0x7F0A0196
-			public const int amentities_title_text_barrier = 2131362198;
+			public const int amentities_title_textview = 2131362198;
+			
+			// aapt resource value: 0x7F0A0195
+			public const int amentities_title_text_barrier = 2131362197;
+			
+			// aapt resource value: 0x7F0A0197
+			public const int amentity_text = 2131362199;
 			
 			// aapt resource value: 0x7F0A0198
-			public const int amentity_text = 2131362200;
+			public const int amentity_title = 2131362200;
 			
 			// aapt resource value: 0x7F0A0199
-			public const int amentity_title = 2131362201;
+			public const int androidx_cardview_widget_CardView_activity_weather_notification_map = 2131362201;
 			
 			// aapt resource value: 0x7F0A019A
-			public const int androidx_cardview_widget_CardView_activity_weather_notification_map = 2131362202;
+			public const int androidx_window_activity_scope = 2131362202;
 			
 			// aapt resource value: 0x7F0A019B
-			public const int androidx_window_activity_scope = 2131362203;
+			public const int animateToEnd = 2131362203;
 			
 			// aapt resource value: 0x7F0A019C
-			public const int animateToEnd = 2131362204;
-			
-			// aapt resource value: 0x7F0A019D
-			public const int animateToStart = 2131362205;
-			
-			// aapt resource value: 0x7F0A019F
-			public const int anticipate = 2131362207;
+			public const int animateToStart = 2131362204;
 			
 			// aapt resource value: 0x7F0A019E
-			public const int antiClockwise = 2131362206;
+			public const int anticipate = 2131362206;
+			
+			// aapt resource value: 0x7F0A019D
+			public const int antiClockwise = 2131362205;
+			
+			// aapt resource value: 0x7F0A019F
+			public const int arc = 2131362207;
 			
 			// aapt resource value: 0x7F0A01A0
-			public const int arc = 2131362208;
+			public const int asConfigured = 2131362208;
 			
 			// aapt resource value: 0x7F0A01A1
-			public const int asConfigured = 2131362209;
+			public const int async = 2131362209;
 			
 			// aapt resource value: 0x7F0A01A2
-			public const int async = 2131362210;
+			public const int auto = 2131362210;
 			
 			// aapt resource value: 0x7F0A01A3
-			public const int auto = 2131362211;
+			public const int autoComplete = 2131362211;
 			
 			// aapt resource value: 0x7F0A01A4
-			public const int autoComplete = 2131362212;
+			public const int autoCompleteToEnd = 2131362212;
 			
 			// aapt resource value: 0x7F0A01A5
-			public const int autoCompleteToEnd = 2131362213;
+			public const int autoCompleteToStart = 2131362213;
 			
 			// aapt resource value: 0x7F0A01A6
-			public const int autoCompleteToStart = 2131362214;
+			public const int automatic = 2131362214;
 			
 			// aapt resource value: 0x7F0A01A7
-			public const int automatic = 2131362215;
+			public const int background_image = 2131362215;
 			
 			// aapt resource value: 0x7F0A01A8
-			public const int background_image = 2131362216;
+			public const int barrier = 2131362216;
 			
 			// aapt resource value: 0x7F0A01A9
-			public const int barrier = 2131362217;
-			
-			// aapt resource value: 0x7F0A01AA
-			public const int baseline = 2131362218;
-			
-			// aapt resource value: 0x7F0A01BA
-			public const int basic_service_requests_monitor_details_fab = 2131362234;
-			
-			// aapt resource value: 0x7F0A01BB
-			public const int basic_service_requests_monitor_no_items_text = 2131362235;
-			
-			// aapt resource value: 0x7F0A01BC
-			public const int basic_service_requests_monitor_progress = 2131362236;
-			
-			// aapt resource value: 0x7F0A01BD
-			public const int basic_service_requests_monitor_recyclerView = 2131362237;
-			
-			// aapt resource value: 0x7F0A01AB
-			public const int basic_service_request_monitor_button_A_progress_bar = 2131362219;
-			
-			// aapt resource value: 0x7F0A01AC
-			public const int basic_service_request_monitor_button_B_progress_bar = 2131362220;
-			
-			// aapt resource value: 0x7F0A01AD
-			public const int basic_service_request_monitor_button_C_progress_bar = 2131362221;
-			
-			// aapt resource value: 0x7F0A01AE
-			public const int basic_service_request_monitor_item_action_data_textview = 2131362222;
-			
-			// aapt resource value: 0x7F0A01AF
-			public const int basic_service_request_monitor_item_button_A = 2131362223;
-			
-			// aapt resource value: 0x7F0A01B0
-			public const int basic_service_request_monitor_item_button_B = 2131362224;
-			
-			// aapt resource value: 0x7F0A01B1
-			public const int basic_service_request_monitor_item_button_C = 2131362225;
-			
-			// aapt resource value: 0x7F0A01B2
-			public const int basic_service_request_monitor_item_image = 2131362226;
-			
-			// aapt resource value: 0x7F0A01B3
-			public const int basic_service_request_monitor_item_request_time_textview = 2131362227;
-			
-			// aapt resource value: 0x7F0A01B4
-			public const int basic_service_request_monitor_item_reservationId_textview = 2131362228;
-			
-			// aapt resource value: 0x7F0A01B5
-			public const int basic_service_request_monitor_item_scheduletime_textview = 2131362229;
-			
-			// aapt resource value: 0x7F0A01B6
-			public const int basic_service_request_monitor_item_status_textview = 2131362230;
-			
-			// aapt resource value: 0x7F0A01B7
-			public const int basic_service_request_monitor_item_vertical_guideline_1 = 2131362231;
-			
-			// aapt resource value: 0x7F0A01B8
-			public const int basic_service_request_monitor_item_vertical_guideline_2 = 2131362232;
+			public const int baseline = 2131362217;
 			
 			// aapt resource value: 0x7F0A01B9
-			public const int basic_service_request_monitor_item_vertical_guideline_3 = 2131362233;
+			public const int basic_service_requests_monitor_details_fab = 2131362233;
 			
-			// aapt resource value: 0x7F0A01BF
-			public const int beginning = 2131362239;
+			// aapt resource value: 0x7F0A01BA
+			public const int basic_service_requests_monitor_no_items_text = 2131362234;
+			
+			// aapt resource value: 0x7F0A01BB
+			public const int basic_service_requests_monitor_progress = 2131362235;
+			
+			// aapt resource value: 0x7F0A01BC
+			public const int basic_service_requests_monitor_recyclerView = 2131362236;
+			
+			// aapt resource value: 0x7F0A01AA
+			public const int basic_service_request_monitor_button_A_progress_bar = 2131362218;
+			
+			// aapt resource value: 0x7F0A01AB
+			public const int basic_service_request_monitor_button_B_progress_bar = 2131362219;
+			
+			// aapt resource value: 0x7F0A01AC
+			public const int basic_service_request_monitor_button_C_progress_bar = 2131362220;
+			
+			// aapt resource value: 0x7F0A01AD
+			public const int basic_service_request_monitor_item_action_data_textview = 2131362221;
+			
+			// aapt resource value: 0x7F0A01AE
+			public const int basic_service_request_monitor_item_button_A = 2131362222;
+			
+			// aapt resource value: 0x7F0A01AF
+			public const int basic_service_request_monitor_item_button_B = 2131362223;
+			
+			// aapt resource value: 0x7F0A01B0
+			public const int basic_service_request_monitor_item_button_C = 2131362224;
+			
+			// aapt resource value: 0x7F0A01B1
+			public const int basic_service_request_monitor_item_image = 2131362225;
+			
+			// aapt resource value: 0x7F0A01B2
+			public const int basic_service_request_monitor_item_request_time_textview = 2131362226;
+			
+			// aapt resource value: 0x7F0A01B3
+			public const int basic_service_request_monitor_item_reservationId_textview = 2131362227;
+			
+			// aapt resource value: 0x7F0A01B4
+			public const int basic_service_request_monitor_item_scheduletime_textview = 2131362228;
+			
+			// aapt resource value: 0x7F0A01B5
+			public const int basic_service_request_monitor_item_status_textview = 2131362229;
+			
+			// aapt resource value: 0x7F0A01B6
+			public const int basic_service_request_monitor_item_vertical_guideline_1 = 2131362230;
+			
+			// aapt resource value: 0x7F0A01B7
+			public const int basic_service_request_monitor_item_vertical_guideline_2 = 2131362231;
+			
+			// aapt resource value: 0x7F0A01B8
+			public const int basic_service_request_monitor_item_vertical_guideline_3 = 2131362232;
 			
 			// aapt resource value: 0x7F0A01BE
-			public const int beginOnFirstDraw = 2131362238;
+			public const int beginning = 2131362238;
+			
+			// aapt resource value: 0x7F0A01BD
+			public const int beginOnFirstDraw = 2131362237;
+			
+			// aapt resource value: 0x7F0A01BF
+			public const int bestChoice = 2131362239;
 			
 			// aapt resource value: 0x7F0A01C0
-			public const int bestChoice = 2131362240;
+			public const int blocking = 2131362240;
 			
 			// aapt resource value: 0x7F0A01C1
-			public const int blocking = 2131362241;
-			
-			// aapt resource value: 0x7F0A01C2
-			public const int bottom = 2131362242;
+			public const int bottom = 2131362241;
 			
 			// aapt resource value: 0x7F0A0001
 			public const int BOTTOM_END = 2131361793;
 			
-			// aapt resource value: 0x7F0A01C3
-			public const int bottom_navigation = 2131362243;
+			// aapt resource value: 0x7F0A01C2
+			public const int bottom_navigation = 2131362242;
 			
 			// aapt resource value: 0x7F0A0002
 			public const int BOTTOM_START = 2131361794;
 			
+			// aapt resource value: 0x7F0A01C3
+			public const int bounce = 2131362243;
+			
 			// aapt resource value: 0x7F0A01C4
-			public const int bounce = 2131362244;
+			public const int bounceBoth = 2131362244;
 			
 			// aapt resource value: 0x7F0A01C5
-			public const int bounceBoth = 2131362245;
+			public const int bounceEnd = 2131362245;
 			
 			// aapt resource value: 0x7F0A01C6
-			public const int bounceEnd = 2131362246;
-			
-			// aapt resource value: 0x7F0A01C7
-			public const int bounceStart = 2131362247;
-			
-			// aapt resource value: 0x7F0A0205
-			public const int breakfast_requests_monitor_details_fab = 2131362309;
-			
-			// aapt resource value: 0x7F0A0206
-			public const int breakfast_requests_monitor_flipper = 2131362310;
-			
-			// aapt resource value: 0x7F0A0207
-			public const int breakfast_requests_monitor_no_items_text = 2131362311;
-			
-			// aapt resource value: 0x7F0A0208
-			public const int breakfast_requests_monitor_progress = 2131362312;
-			
-			// aapt resource value: 0x7F0A0209
-			public const int breakfast_requests_monitor_recyclerView = 2131362313;
-			
-			// aapt resource value: 0x7F0A020A
-			public const int breakfast_requests_monitor_tabLayout = 2131362314;
-			
-			// aapt resource value: 0x7F0A01C8
-			public const int breakfast_request_basket_bottom_line_view = 2131362248;
-			
-			// aapt resource value: 0x7F0A01C9
-			public const int breakfast_request_basket_constraint = 2131362249;
-			
-			// aapt resource value: 0x7F0A01CA
-			public const int breakfast_request_basket_menu_progress = 2131362250;
-			
-			// aapt resource value: 0x7F0A01CB
-			public const int breakfast_request_basket_notes_edit_text = 2131362251;
-			
-			// aapt resource value: 0x7F0A01CC
-			public const int breakfast_request_basket_order_textview = 2131362252;
-			
-			// aapt resource value: 0x7F0A01CD
-			public const int breakfast_request_basket_recyclerView = 2131362253;
-			
-			// aapt resource value: 0x7F0A01CE
-			public const int breakfast_request_basket_relative_layout = 2131362254;
-			
-			// aapt resource value: 0x7F0A01CF
-			public const int breakfast_request_basket_scroll_view = 2131362255;
-			
-			// aapt resource value: 0x7F0A01D0
-			public const int breakfast_request_basket_submit_breakfast_request_button = 2131362256;
-			
-			// aapt resource value: 0x7F0A01D1
-			public const int breakfast_request_basket_submit_request_progress = 2131362257;
-			
-			// aapt resource value: 0x7F0A01D2
-			public const int breakfast_request_categories_recyclerView = 2131362258;
-			
-			// aapt resource value: 0x7F0A01D9
-			public const int breakfast_request_category_items_constraintlayout = 2131362265;
-			
-			// aapt resource value: 0x7F0A01DA
-			public const int breakfast_request_category_items_guideline = 2131362266;
-			
-			// aapt resource value: 0x7F0A01D3
-			public const int breakfast_request_category_item_one_cardview = 2131362259;
-			
-			// aapt resource value: 0x7F0A01D4
-			public const int breakfast_request_category_item_one_imageview = 2131362260;
-			
-			// aapt resource value: 0x7F0A01D5
-			public const int breakfast_request_category_item_one_textview = 2131362261;
-			
-			// aapt resource value: 0x7F0A01D6
-			public const int breakfast_request_category_item_two_cardview = 2131362262;
-			
-			// aapt resource value: 0x7F0A01D7
-			public const int breakfast_request_category_item_two_imageview = 2131362263;
-			
-			// aapt resource value: 0x7F0A01D8
-			public const int breakfast_request_category_item_two_textview = 2131362264;
-			
-			// aapt resource value: 0x7F0A01DB
-			public const int breakfast_request_category_wrapper_constraintlayout = 2131362267;
-			
-			// aapt resource value: 0x7F0A01DC
-			public const int breakfast_request_constraint_layout = 2131362268;
-			
-			// aapt resource value: 0x7F0A01DD
-			public const int breakfast_request_fab_badge = 2131362269;
-			
-			// aapt resource value: 0x7F0A01DE
-			public const int breakfast_request_fab_constraint = 2131362270;
-			
-			// aapt resource value: 0x7F0A01DF
-			public const int breakfast_request_go_to_basket_fab = 2131362271;
-			
-			// aapt resource value: 0x7F0A01E0
-			public const int breakfast_request_item_short_description_textview = 2131362272;
-			
-			// aapt resource value: 0x7F0A01E1
-			public const int breakfast_request_monitor_item_button_A = 2131362273;
-			
-			// aapt resource value: 0x7F0A01E2
-			public const int breakfast_request_monitor_item_button_A_progress_bar = 2131362274;
-			
-			// aapt resource value: 0x7F0A01E3
-			public const int breakfast_request_monitor_item_button_B = 2131362275;
-			
-			// aapt resource value: 0x7F0A01E4
-			public const int breakfast_request_monitor_item_button_B_progress_bar = 2131362276;
-			
-			// aapt resource value: 0x7F0A01E5
-			public const int breakfast_request_monitor_item_error_image = 2131362277;
-			
-			// aapt resource value: 0x7F0A01E6
-			public const int breakfast_request_monitor_item_image = 2131362278;
-			
-			// aapt resource value: 0x7F0A01E7
-			public const int breakfast_request_monitor_item_request_time_textview = 2131362279;
-			
-			// aapt resource value: 0x7F0A01E8
-			public const int breakfast_request_monitor_item_reservationId_textview = 2131362280;
-			
-			// aapt resource value: 0x7F0A01E9
-			public const int breakfast_request_monitor_item_scheduletime_textview = 2131362281;
-			
-			// aapt resource value: 0x7F0A01EA
-			public const int breakfast_request_monitor_item_status_textview = 2131362282;
-			
-			// aapt resource value: 0x7F0A01EB
-			public const int breakfast_request_monitor_item_vertical_guideline_1 = 2131362283;
-			
-			// aapt resource value: 0x7F0A01EC
-			public const int breakfast_request_monitor_item_vertical_guideline_2 = 2131362284;
-			
-			// aapt resource value: 0x7F0A01ED
-			public const int breakfast_request_monitor_menu_add_category_fab = 2131362285;
-			
-			// aapt resource value: 0x7F0A01EE
-			public const int breakfast_request_monitor_menu_add_category_item_fab = 2131362286;
-			
-			// aapt resource value: 0x7F0A01EF
-			public const int breakfast_request_monitor_menu_add_fab = 2131362287;
-			
-			// aapt resource value: 0x7F0A01F0
-			public const int breakfast_request_monitor_menu_buttons_wrapper = 2131362288;
-			
-			// aapt resource value: 0x7F0A01F1
-			public const int breakfast_request_monitor_menu_cancel_button = 2131362289;
-			
-			// aapt resource value: 0x7F0A01F2
-			public const int breakfast_request_monitor_menu_category_item_title_textview = 2131362290;
-			
-			// aapt resource value: 0x7F0A01F3
-			public const int breakfast_request_monitor_menu_constraint = 2131362291;
-			
-			// aapt resource value: 0x7F0A01F4
-			public const int breakfast_request_monitor_menu_guideline = 2131362292;
-			
-			// aapt resource value: 0x7F0A01F5
-			public const int breakfast_request_monitor_menu_item_delete_image_view = 2131362293;
-			
-			// aapt resource value: 0x7F0A01F6
-			public const int breakfast_request_monitor_menu_item_guideline = 2131362294;
-			
-			// aapt resource value: 0x7F0A01F7
-			public const int breakfast_request_monitor_menu_item_is_available_checkbox = 2131362295;
-			
-			// aapt resource value: 0x7F0A01F8
-			public const int breakfast_request_monitor_menu_item_long_description_textview = 2131362296;
-			
-			// aapt resource value: 0x7F0A01F9
-			public const int breakfast_request_monitor_menu_item_price_textview = 2131362297;
-			
-			// aapt resource value: 0x7F0A01FA
-			public const int breakfast_request_monitor_menu_item_short_description_textview = 2131362298;
-			
-			// aapt resource value: 0x7F0A01FB
-			public const int breakfast_request_monitor_menu_item_title_textview = 2131362299;
-			
-			// aapt resource value: 0x7F0A01FC
-			public const int breakfast_request_monitor_menu_progressbar_loading = 2131362300;
-			
-			// aapt resource value: 0x7F0A01FD
-			public const int breakfast_request_monitor_menu_recyclerView = 2131362301;
-			
-			// aapt resource value: 0x7F0A01FE
-			public const int breakfast_request_monitor_menu_relative_content = 2131362302;
-			
-			// aapt resource value: 0x7F0A01FF
-			public const int breakfast_request_monitor_menu_submit_button = 2131362303;
-			
-			// aapt resource value: 0x7F0A0200
-			public const int breakfast_request_monitor_menu_submit_progress = 2131362304;
-			
-			// aapt resource value: 0x7F0A0201
-			public const int breakfast_request_monitor_menu_txt_message = 2131362305;
-			
-			// aapt resource value: 0x7F0A0202
-			public const int breakfast_request_progressbar_loading = 2131362306;
-			
-			// aapt resource value: 0x7F0A0203
-			public const int breakfast_request_textinput_layout = 2131362307;
+			public const int bounceStart = 2131362246;
 			
 			// aapt resource value: 0x7F0A0204
-			public const int breakfast_request_txt_message = 2131362308;
+			public const int breakfast_requests_monitor_details_fab = 2131362308;
 			
-			// aapt resource value: 0x7F0A020B
-			public const int browser_actions_header_text = 2131362315;
+			// aapt resource value: 0x7F0A0205
+			public const int breakfast_requests_monitor_flipper = 2131362309;
 			
-			// aapt resource value: 0x7F0A020E
-			public const int browser_actions_menu_items = 2131362318;
+			// aapt resource value: 0x7F0A0206
+			public const int breakfast_requests_monitor_no_items_text = 2131362310;
 			
-			// aapt resource value: 0x7F0A020C
-			public const int browser_actions_menu_item_icon = 2131362316;
+			// aapt resource value: 0x7F0A0207
+			public const int breakfast_requests_monitor_progress = 2131362311;
+			
+			// aapt resource value: 0x7F0A0208
+			public const int breakfast_requests_monitor_recyclerView = 2131362312;
+			
+			// aapt resource value: 0x7F0A0209
+			public const int breakfast_requests_monitor_tabLayout = 2131362313;
+			
+			// aapt resource value: 0x7F0A01C7
+			public const int breakfast_request_basket_bottom_line_view = 2131362247;
+			
+			// aapt resource value: 0x7F0A01C8
+			public const int breakfast_request_basket_constraint = 2131362248;
+			
+			// aapt resource value: 0x7F0A01C9
+			public const int breakfast_request_basket_menu_progress = 2131362249;
+			
+			// aapt resource value: 0x7F0A01CA
+			public const int breakfast_request_basket_notes_edit_text = 2131362250;
+			
+			// aapt resource value: 0x7F0A01CB
+			public const int breakfast_request_basket_order_textview = 2131362251;
+			
+			// aapt resource value: 0x7F0A01CC
+			public const int breakfast_request_basket_recyclerView = 2131362252;
+			
+			// aapt resource value: 0x7F0A01CD
+			public const int breakfast_request_basket_relative_layout = 2131362253;
+			
+			// aapt resource value: 0x7F0A01CE
+			public const int breakfast_request_basket_scroll_view = 2131362254;
+			
+			// aapt resource value: 0x7F0A01CF
+			public const int breakfast_request_basket_submit_breakfast_request_button = 2131362255;
+			
+			// aapt resource value: 0x7F0A01D0
+			public const int breakfast_request_basket_submit_request_progress = 2131362256;
+			
+			// aapt resource value: 0x7F0A01D1
+			public const int breakfast_request_categories_recyclerView = 2131362257;
+			
+			// aapt resource value: 0x7F0A01D8
+			public const int breakfast_request_category_items_constraintlayout = 2131362264;
+			
+			// aapt resource value: 0x7F0A01D9
+			public const int breakfast_request_category_items_guideline = 2131362265;
+			
+			// aapt resource value: 0x7F0A01D2
+			public const int breakfast_request_category_item_one_cardview = 2131362258;
+			
+			// aapt resource value: 0x7F0A01D3
+			public const int breakfast_request_category_item_one_imageview = 2131362259;
+			
+			// aapt resource value: 0x7F0A01D4
+			public const int breakfast_request_category_item_one_textview = 2131362260;
+			
+			// aapt resource value: 0x7F0A01D5
+			public const int breakfast_request_category_item_two_cardview = 2131362261;
+			
+			// aapt resource value: 0x7F0A01D6
+			public const int breakfast_request_category_item_two_imageview = 2131362262;
+			
+			// aapt resource value: 0x7F0A01D7
+			public const int breakfast_request_category_item_two_textview = 2131362263;
+			
+			// aapt resource value: 0x7F0A01DA
+			public const int breakfast_request_category_wrapper_constraintlayout = 2131362266;
+			
+			// aapt resource value: 0x7F0A01DB
+			public const int breakfast_request_constraint_layout = 2131362267;
+			
+			// aapt resource value: 0x7F0A01DC
+			public const int breakfast_request_fab_badge = 2131362268;
+			
+			// aapt resource value: 0x7F0A01DD
+			public const int breakfast_request_fab_constraint = 2131362269;
+			
+			// aapt resource value: 0x7F0A01DE
+			public const int breakfast_request_go_to_basket_fab = 2131362270;
+			
+			// aapt resource value: 0x7F0A01DF
+			public const int breakfast_request_item_short_description_textview = 2131362271;
+			
+			// aapt resource value: 0x7F0A01E0
+			public const int breakfast_request_monitor_item_button_A = 2131362272;
+			
+			// aapt resource value: 0x7F0A01E1
+			public const int breakfast_request_monitor_item_button_A_progress_bar = 2131362273;
+			
+			// aapt resource value: 0x7F0A01E2
+			public const int breakfast_request_monitor_item_button_B = 2131362274;
+			
+			// aapt resource value: 0x7F0A01E3
+			public const int breakfast_request_monitor_item_button_B_progress_bar = 2131362275;
+			
+			// aapt resource value: 0x7F0A01E4
+			public const int breakfast_request_monitor_item_error_image = 2131362276;
+			
+			// aapt resource value: 0x7F0A01E5
+			public const int breakfast_request_monitor_item_image = 2131362277;
+			
+			// aapt resource value: 0x7F0A01E6
+			public const int breakfast_request_monitor_item_request_time_textview = 2131362278;
+			
+			// aapt resource value: 0x7F0A01E7
+			public const int breakfast_request_monitor_item_reservationId_textview = 2131362279;
+			
+			// aapt resource value: 0x7F0A01E8
+			public const int breakfast_request_monitor_item_scheduletime_textview = 2131362280;
+			
+			// aapt resource value: 0x7F0A01E9
+			public const int breakfast_request_monitor_item_status_textview = 2131362281;
+			
+			// aapt resource value: 0x7F0A01EA
+			public const int breakfast_request_monitor_item_vertical_guideline_1 = 2131362282;
+			
+			// aapt resource value: 0x7F0A01EB
+			public const int breakfast_request_monitor_item_vertical_guideline_2 = 2131362283;
+			
+			// aapt resource value: 0x7F0A01EC
+			public const int breakfast_request_monitor_menu_add_category_fab = 2131362284;
+			
+			// aapt resource value: 0x7F0A01ED
+			public const int breakfast_request_monitor_menu_add_category_item_fab = 2131362285;
+			
+			// aapt resource value: 0x7F0A01EE
+			public const int breakfast_request_monitor_menu_add_fab = 2131362286;
+			
+			// aapt resource value: 0x7F0A01EF
+			public const int breakfast_request_monitor_menu_buttons_wrapper = 2131362287;
+			
+			// aapt resource value: 0x7F0A01F0
+			public const int breakfast_request_monitor_menu_cancel_button = 2131362288;
+			
+			// aapt resource value: 0x7F0A01F1
+			public const int breakfast_request_monitor_menu_category_item_title_textview = 2131362289;
+			
+			// aapt resource value: 0x7F0A01F2
+			public const int breakfast_request_monitor_menu_constraint = 2131362290;
+			
+			// aapt resource value: 0x7F0A01F3
+			public const int breakfast_request_monitor_menu_guideline = 2131362291;
+			
+			// aapt resource value: 0x7F0A01F4
+			public const int breakfast_request_monitor_menu_item_delete_image_view = 2131362292;
+			
+			// aapt resource value: 0x7F0A01F5
+			public const int breakfast_request_monitor_menu_item_guideline = 2131362293;
+			
+			// aapt resource value: 0x7F0A01F6
+			public const int breakfast_request_monitor_menu_item_is_available_checkbox = 2131362294;
+			
+			// aapt resource value: 0x7F0A01F7
+			public const int breakfast_request_monitor_menu_item_long_description_textview = 2131362295;
+			
+			// aapt resource value: 0x7F0A01F8
+			public const int breakfast_request_monitor_menu_item_price_textview = 2131362296;
+			
+			// aapt resource value: 0x7F0A01F9
+			public const int breakfast_request_monitor_menu_item_short_description_textview = 2131362297;
+			
+			// aapt resource value: 0x7F0A01FA
+			public const int breakfast_request_monitor_menu_item_title_textview = 2131362298;
+			
+			// aapt resource value: 0x7F0A01FB
+			public const int breakfast_request_monitor_menu_progressbar_loading = 2131362299;
+			
+			// aapt resource value: 0x7F0A01FC
+			public const int breakfast_request_monitor_menu_recyclerView = 2131362300;
+			
+			// aapt resource value: 0x7F0A01FD
+			public const int breakfast_request_monitor_menu_relative_content = 2131362301;
+			
+			// aapt resource value: 0x7F0A01FE
+			public const int breakfast_request_monitor_menu_submit_button = 2131362302;
+			
+			// aapt resource value: 0x7F0A01FF
+			public const int breakfast_request_monitor_menu_submit_progress = 2131362303;
+			
+			// aapt resource value: 0x7F0A0200
+			public const int breakfast_request_monitor_menu_txt_message = 2131362304;
+			
+			// aapt resource value: 0x7F0A0201
+			public const int breakfast_request_progressbar_loading = 2131362305;
+			
+			// aapt resource value: 0x7F0A0202
+			public const int breakfast_request_textinput_layout = 2131362306;
+			
+			// aapt resource value: 0x7F0A0203
+			public const int breakfast_request_txt_message = 2131362307;
+			
+			// aapt resource value: 0x7F0A020A
+			public const int browser_actions_header_text = 2131362314;
 			
 			// aapt resource value: 0x7F0A020D
-			public const int browser_actions_menu_item_text = 2131362317;
+			public const int browser_actions_menu_items = 2131362317;
+			
+			// aapt resource value: 0x7F0A020B
+			public const int browser_actions_menu_item_icon = 2131362315;
+			
+			// aapt resource value: 0x7F0A020C
+			public const int browser_actions_menu_item_text = 2131362316;
+			
+			// aapt resource value: 0x7F0A020E
+			public const int browser_actions_menu_view = 2131362318;
 			
 			// aapt resource value: 0x7F0A020F
-			public const int browser_actions_menu_view = 2131362319;
+			public const int btn_activity_add_breakfast_menu_category_add = 2131362319;
 			
 			// aapt resource value: 0x7F0A0210
-			public const int btn_activity_add_breakfast_menu_category_add = 2131362320;
+			public const int btn_activity_add_meal_menu_category_add = 2131362320;
 			
 			// aapt resource value: 0x7F0A0211
-			public const int btn_activity_add_meal_menu_category_add = 2131362321;
+			public const int btn_airbnb_submit = 2131362321;
 			
 			// aapt resource value: 0x7F0A0212
-			public const int btn_airbnb_qr_code = 2131362322;
+			public const int btn_echeckin_monitor_check_reservations = 2131362322;
 			
 			// aapt resource value: 0x7F0A0213
-			public const int btn_airbnb_submit = 2131362323;
-			
-			// aapt resource value: 0x7F0A0214
-			public const int btn_echeckin_monitor_check_reservations = 2131362324;
-			
-			// aapt resource value: 0x7F0A0215
-			public const int btn_echeckin_submit = 2131362325;
-			
-			// aapt resource value: 0x7F0A021B
-			public const int btn_partners_submit = 2131362331;
-			
-			// aapt resource value: 0x7F0A0216
-			public const int btn_partner_complaints = 2131362326;
-			
-			// aapt resource value: 0x7F0A0217
-			public const int btn_partner_echeckin = 2131362327;
-			
-			// aapt resource value: 0x7F0A0218
-			public const int btn_partner_payments = 2131362328;
+			public const int btn_echeckin_submit = 2131362323;
 			
 			// aapt resource value: 0x7F0A0219
-			public const int btn_partner_reservations = 2131362329;
+			public const int btn_partners_submit = 2131362329;
+			
+			// aapt resource value: 0x7F0A0214
+			public const int btn_partner_complaints = 2131362324;
+			
+			// aapt resource value: 0x7F0A0215
+			public const int btn_partner_echeckin = 2131362325;
+			
+			// aapt resource value: 0x7F0A0216
+			public const int btn_partner_payments = 2131362326;
+			
+			// aapt resource value: 0x7F0A0217
+			public const int btn_partner_reservations = 2131362327;
+			
+			// aapt resource value: 0x7F0A0218
+			public const int btn_partner_services = 2131362328;
 			
 			// aapt resource value: 0x7F0A021A
-			public const int btn_partner_services = 2131362330;
+			public const int btn_payments_monitor_check_reservations = 2131362330;
+			
+			// aapt resource value: 0x7F0A021B
+			public const int buttonPanel = 2131362331;
 			
 			// aapt resource value: 0x7F0A021C
-			public const int btn_payments_monitor_check_reservations = 2131362332;
+			public const int cache_measures = 2131362332;
 			
 			// aapt resource value: 0x7F0A021D
-			public const int buttonPanel = 2131362333;
+			public const int callMeasure = 2131362333;
 			
 			// aapt resource value: 0x7F0A021E
-			public const int cache_measures = 2131362334;
+			public const int cancel_action = 2131362334;
 			
 			// aapt resource value: 0x7F0A021F
-			public const int callMeasure = 2131362335;
+			public const int cancel_button = 2131362335;
 			
 			// aapt resource value: 0x7F0A0220
-			public const int cancel_action = 2131362336;
+			public const int caption = 2131362336;
 			
 			// aapt resource value: 0x7F0A0221
-			public const int cancel_button = 2131362337;
+			public const int carousel_constraintLayout = 2131362337;
 			
 			// aapt resource value: 0x7F0A0222
-			public const int caption = 2131362338;
+			public const int carousel_frame = 2131362338;
 			
 			// aapt resource value: 0x7F0A0223
-			public const int carousel_constraintLayout = 2131362339;
+			public const int carousel_imageView = 2131362339;
 			
 			// aapt resource value: 0x7F0A0224
-			public const int carousel_frame = 2131362340;
+			public const int carousel_imageView_next = 2131362340;
 			
 			// aapt resource value: 0x7F0A0225
-			public const int carousel_imageView = 2131362341;
+			public const int carousel_imageView_previous = 2131362341;
 			
 			// aapt resource value: 0x7F0A0226
-			public const int carousel_imageView_next = 2131362342;
+			public const int carryVelocity = 2131362342;
 			
 			// aapt resource value: 0x7F0A0227
-			public const int carousel_imageView_previous = 2131362343;
+			public const int center = 2131362343;
 			
 			// aapt resource value: 0x7F0A0228
-			public const int carryVelocity = 2131362344;
+			public const int centerCrop = 2131362344;
 			
 			// aapt resource value: 0x7F0A0229
-			public const int center = 2131362345;
+			public const int centerInside = 2131362345;
 			
 			// aapt resource value: 0x7F0A022A
-			public const int centerCrop = 2131362346;
+			public const int center_horizontal = 2131362346;
 			
 			// aapt resource value: 0x7F0A022B
-			public const int centerInside = 2131362347;
+			public const int center_vertical = 2131362347;
 			
 			// aapt resource value: 0x7F0A022C
-			public const int center_horizontal = 2131362348;
+			public const int chain = 2131362348;
 			
 			// aapt resource value: 0x7F0A022D
-			public const int center_vertical = 2131362349;
+			public const int chain2 = 2131362349;
 			
 			// aapt resource value: 0x7F0A022E
-			public const int chain = 2131362350;
+			public const int chains = 2131362350;
 			
 			// aapt resource value: 0x7F0A022F
-			public const int chain2 = 2131362351;
+			public const int checkbox = 2131362351;
 			
 			// aapt resource value: 0x7F0A0230
-			public const int chains = 2131362352;
+			public const int @checked = 2131362352;
 			
 			// aapt resource value: 0x7F0A0231
-			public const int checkbox = 2131362353;
+			public const int chip = 2131362353;
 			
 			// aapt resource value: 0x7F0A0232
-			public const int @checked = 2131362354;
+			public const int chip1 = 2131362354;
 			
 			// aapt resource value: 0x7F0A0233
-			public const int chip = 2131362355;
+			public const int chip2 = 2131362355;
 			
 			// aapt resource value: 0x7F0A0234
-			public const int chip1 = 2131362356;
+			public const int chip3 = 2131362356;
 			
 			// aapt resource value: 0x7F0A0235
-			public const int chip2 = 2131362357;
+			public const int chip_group = 2131362357;
 			
 			// aapt resource value: 0x7F0A0236
-			public const int chip3 = 2131362358;
+			public const int chronometer = 2131362358;
 			
 			// aapt resource value: 0x7F0A0237
-			public const int chip_group = 2131362359;
+			public const int circle_center = 2131362359;
 			
 			// aapt resource value: 0x7F0A0238
-			public const int chronometer = 2131362360;
+			public const int clear_label = 2131362360;
 			
 			// aapt resource value: 0x7F0A0239
-			public const int circle_center = 2131362361;
+			public const int clear_text = 2131362361;
 			
 			// aapt resource value: 0x7F0A023A
-			public const int clear_label = 2131362362;
+			public const int clip_horizontal = 2131362362;
 			
 			// aapt resource value: 0x7F0A023B
-			public const int clear_text = 2131362363;
+			public const int clip_vertical = 2131362363;
 			
 			// aapt resource value: 0x7F0A023C
-			public const int clip_horizontal = 2131362364;
+			public const int clockwise = 2131362364;
 			
 			// aapt resource value: 0x7F0A023D
-			public const int clip_vertical = 2131362365;
+			public const int closest = 2131362365;
 			
 			// aapt resource value: 0x7F0A023E
-			public const int clockwise = 2131362366;
+			public const int collapseActionView = 2131362366;
 			
 			// aapt resource value: 0x7F0A023F
-			public const int closest = 2131362367;
+			public const int compress = 2131362367;
 			
 			// aapt resource value: 0x7F0A0240
-			public const int collapseActionView = 2131362368;
+			public const int confirm_button = 2131362368;
 			
 			// aapt resource value: 0x7F0A0241
-			public const int compress = 2131362369;
-			
-			// aapt resource value: 0x7F0A0242
-			public const int confirm_button = 2131362370;
-			
-			// aapt resource value: 0x7F0A0243
-			public const int constraint = 2131362371;
-			
-			// aapt resource value: 0x7F0A0248
-			public const int constraintlayout_activity_weather_week_temperature = 2131362376;
-			
-			// aapt resource value: 0x7F0A0244
-			public const int constraint_content_partners = 2131362372;
-			
-			// aapt resource value: 0x7F0A0245
-			public const int constraint_content_verify_reservation_parent = 2131362373;
+			public const int constraint = 2131362369;
 			
 			// aapt resource value: 0x7F0A0246
-			public const int constraint_layout_activity_weather_notification_map = 2131362374;
+			public const int constraintlayout_activity_weather_week_temperature = 2131362374;
+			
+			// aapt resource value: 0x7F0A0242
+			public const int constraint_content_partners = 2131362370;
+			
+			// aapt resource value: 0x7F0A0243
+			public const int constraint_content_verify_reservation_parent = 2131362371;
+			
+			// aapt resource value: 0x7F0A0244
+			public const int constraint_layout_activity_weather_notification_map = 2131362372;
+			
+			// aapt resource value: 0x7F0A0245
+			public const int constraint_payment_parent = 2131362373;
 			
 			// aapt resource value: 0x7F0A0247
-			public const int constraint_payment_parent = 2131362375;
+			public const int contact_complaints_constraint = 2131362375;
+			
+			// aapt resource value: 0x7F0A0248
+			public const int contact_complaints_guideline = 2131362376;
 			
 			// aapt resource value: 0x7F0A0249
-			public const int contact_complaints_constraint = 2131362377;
+			public const int contact_complaints_textview = 2131362377;
 			
 			// aapt resource value: 0x7F0A024A
-			public const int contact_complaints_guideline = 2131362378;
+			public const int contact_imageView_complaints = 2131362378;
 			
 			// aapt resource value: 0x7F0A024B
-			public const int contact_complaints_textview = 2131362379;
+			public const int contact_imageView_mail = 2131362379;
 			
 			// aapt resource value: 0x7F0A024C
-			public const int contact_imageView_complaints = 2131362380;
+			public const int contact_imageView_phone = 2131362380;
 			
 			// aapt resource value: 0x7F0A024D
-			public const int contact_imageView_mail = 2131362381;
+			public const int contact_mail_constraint = 2131362381;
 			
 			// aapt resource value: 0x7F0A024E
-			public const int contact_imageView_phone = 2131362382;
+			public const int contact_mail_guideline = 2131362382;
 			
 			// aapt resource value: 0x7F0A024F
-			public const int contact_mail_constraint = 2131362383;
+			public const int contact_mail_textview = 2131362383;
 			
 			// aapt resource value: 0x7F0A0250
-			public const int contact_mail_guideline = 2131362384;
+			public const int contact_phone_constraint = 2131362384;
 			
 			// aapt resource value: 0x7F0A0251
-			public const int contact_mail_textview = 2131362385;
+			public const int contact_phone_guideline = 2131362385;
 			
 			// aapt resource value: 0x7F0A0252
-			public const int contact_phone_constraint = 2131362386;
+			public const int contact_phone_textview = 2131362386;
 			
 			// aapt resource value: 0x7F0A0253
-			public const int contact_phone_guideline = 2131362387;
+			public const int container = 2131362387;
 			
 			// aapt resource value: 0x7F0A0254
-			public const int contact_phone_textview = 2131362388;
+			public const int content = 2131362388;
 			
 			// aapt resource value: 0x7F0A0255
-			public const int container = 2131362389;
+			public const int contentFrame = 2131362389;
 			
 			// aapt resource value: 0x7F0A0256
-			public const int content = 2131362390;
+			public const int contentPanel = 2131362390;
 			
 			// aapt resource value: 0x7F0A0257
-			public const int contentFrame = 2131362391;
+			public const int contiguous = 2131362391;
 			
 			// aapt resource value: 0x7F0A0258
-			public const int contentPanel = 2131362392;
+			public const int continuousVelocity = 2131362392;
 			
 			// aapt resource value: 0x7F0A0259
-			public const int contiguous = 2131362393;
+			public const int coordinator = 2131362393;
 			
 			// aapt resource value: 0x7F0A025A
-			public const int continuousVelocity = 2131362394;
+			public const int cos = 2131362394;
 			
 			// aapt resource value: 0x7F0A025B
-			public const int coordinator = 2131362395;
-			
-			// aapt resource value: 0x7F0A025C
-			public const int cos = 2131362396;
-			
-			// aapt resource value: 0x7F0A025D
-			public const int counterclockwise = 2131362397;
+			public const int counterclockwise = 2131362395;
 			
 			// aapt resource value: 0x7F0A0003
 			public const int CTRL = 2131361795;
 			
+			// aapt resource value: 0x7F0A025C
+			public const int currentState = 2131362396;
+			
+			// aapt resource value: 0x7F0A025D
+			public const int custom = 2131362397;
+			
 			// aapt resource value: 0x7F0A025E
-			public const int currentState = 2131362398;
+			public const int customPanel = 2131362398;
 			
 			// aapt resource value: 0x7F0A025F
-			public const int custom = 2131362399;
+			public const int custom_alert_loading_animation = 2131362399;
 			
 			// aapt resource value: 0x7F0A0260
-			public const int customPanel = 2131362400;
+			public const int cut = 2131362400;
 			
 			// aapt resource value: 0x7F0A0261
-			public const int custom_alert_loading_animation = 2131362401;
+			public const int dark = 2131362401;
 			
 			// aapt resource value: 0x7F0A0262
-			public const int cut = 2131362402;
+			public const int date_picker_actions = 2131362402;
 			
 			// aapt resource value: 0x7F0A0263
-			public const int dark = 2131362403;
+			public const int decelerate = 2131362403;
 			
 			// aapt resource value: 0x7F0A0264
-			public const int date_picker_actions = 2131362404;
+			public const int decelerateAndComplete = 2131362404;
 			
 			// aapt resource value: 0x7F0A0265
-			public const int decelerate = 2131362405;
+			public const int decor_content_parent = 2131362405;
 			
 			// aapt resource value: 0x7F0A0266
-			public const int decelerateAndComplete = 2131362406;
+			public const int default_activity_button = 2131362406;
 			
 			// aapt resource value: 0x7F0A0267
-			public const int decor_content_parent = 2131362407;
+			public const int deltaRelative = 2131362407;
 			
 			// aapt resource value: 0x7F0A0268
-			public const int default_activity_button = 2131362408;
+			public const int dependency_ordering = 2131362408;
 			
 			// aapt resource value: 0x7F0A0269
-			public const int deltaRelative = 2131362409;
+			public const int design_bottom_sheet = 2131362409;
 			
 			// aapt resource value: 0x7F0A026A
-			public const int dependency_ordering = 2131362410;
+			public const int design_menu_item_action_area = 2131362410;
 			
 			// aapt resource value: 0x7F0A026B
-			public const int design_bottom_sheet = 2131362411;
+			public const int design_menu_item_action_area_stub = 2131362411;
 			
 			// aapt resource value: 0x7F0A026C
-			public const int design_menu_item_action_area = 2131362412;
+			public const int design_menu_item_text = 2131362412;
 			
 			// aapt resource value: 0x7F0A026D
-			public const int design_menu_item_action_area_stub = 2131362413;
+			public const int design_navigation_view = 2131362413;
 			
 			// aapt resource value: 0x7F0A026E
-			public const int design_menu_item_text = 2131362414;
+			public const int dialog_button = 2131362414;
 			
 			// aapt resource value: 0x7F0A026F
-			public const int design_navigation_view = 2131362415;
+			public const int dialog_fragment_breakfast_request_add_to_basket_button = 2131362415;
 			
 			// aapt resource value: 0x7F0A0270
-			public const int dialog_button = 2131362416;
+			public const int dialog_fragment_breakfast_request_add_to_basket_progress = 2131362416;
 			
 			// aapt resource value: 0x7F0A0271
-			public const int dialog_fragment_breakfast_request_add_to_basket_button = 2131362417;
+			public const int dialog_fragment_breakfast_request_bottom_line_view = 2131362417;
 			
 			// aapt resource value: 0x7F0A0272
-			public const int dialog_fragment_breakfast_request_add_to_basket_progress = 2131362418;
+			public const int dialog_fragment_breakfast_request_card_view = 2131362418;
 			
 			// aapt resource value: 0x7F0A0273
-			public const int dialog_fragment_breakfast_request_bottom_line_view = 2131362419;
+			public const int dialog_fragment_breakfast_request_close_button = 2131362419;
 			
 			// aapt resource value: 0x7F0A0274
-			public const int dialog_fragment_breakfast_request_card_view = 2131362420;
+			public const int dialog_fragment_breakfast_request_coordinator_layout = 2131362420;
 			
 			// aapt resource value: 0x7F0A0275
-			public const int dialog_fragment_breakfast_request_close_button = 2131362421;
+			public const int dialog_fragment_breakfast_request_image_cardview = 2131362421;
 			
 			// aapt resource value: 0x7F0A0276
-			public const int dialog_fragment_breakfast_request_coordinator_layout = 2131362422;
+			public const int dialog_fragment_breakfast_request_item_count = 2131362422;
 			
 			// aapt resource value: 0x7F0A0277
-			public const int dialog_fragment_breakfast_request_image_cardview = 2131362423;
+			public const int dialog_fragment_breakfast_request_item_details_image_view_add = 2131362423;
 			
 			// aapt resource value: 0x7F0A0278
-			public const int dialog_fragment_breakfast_request_item_count = 2131362424;
+			public const int dialog_fragment_breakfast_request_item_details_image_view_remove = 2131362424;
 			
 			// aapt resource value: 0x7F0A0279
-			public const int dialog_fragment_breakfast_request_item_details_image_view_add = 2131362425;
+			public const int dialog_fragment_breakfast_request_item_image_view = 2131362425;
 			
 			// aapt resource value: 0x7F0A027A
-			public const int dialog_fragment_breakfast_request_item_details_image_view_remove = 2131362426;
+			public const int dialog_fragment_breakfast_request_item_title = 2131362426;
 			
 			// aapt resource value: 0x7F0A027B
-			public const int dialog_fragment_breakfast_request_item_image_view = 2131362427;
+			public const int dialog_fragment_breakfast_request_top_line_view = 2131362427;
 			
 			// aapt resource value: 0x7F0A027C
-			public const int dialog_fragment_breakfast_request_item_title = 2131362428;
+			public const int dimensions = 2131362428;
 			
 			// aapt resource value: 0x7F0A027D
-			public const int dialog_fragment_breakfast_request_top_line_view = 2131362429;
+			public const int direct = 2131362429;
 			
 			// aapt resource value: 0x7F0A027E
-			public const int dimensions = 2131362430;
+			public const int disableHome = 2131362430;
 			
 			// aapt resource value: 0x7F0A027F
-			public const int direct = 2131362431;
+			public const int disableIntraAutoTransition = 2131362431;
 			
 			// aapt resource value: 0x7F0A0280
-			public const int disableHome = 2131362432;
+			public const int disablePostScroll = 2131362432;
 			
 			// aapt resource value: 0x7F0A0281
-			public const int disableIntraAutoTransition = 2131362433;
+			public const int disableScroll = 2131362433;
 			
 			// aapt resource value: 0x7F0A0282
-			public const int disablePostScroll = 2131362434;
+			public const int disjoint = 2131362434;
 			
 			// aapt resource value: 0x7F0A0283
-			public const int disableScroll = 2131362435;
+			public const int dragAnticlockwise = 2131362435;
 			
 			// aapt resource value: 0x7F0A0284
-			public const int disjoint = 2131362436;
+			public const int dragClockwise = 2131362436;
 			
 			// aapt resource value: 0x7F0A0285
-			public const int dragAnticlockwise = 2131362437;
+			public const int dragDown = 2131362437;
 			
 			// aapt resource value: 0x7F0A0286
-			public const int dragClockwise = 2131362438;
+			public const int dragEnd = 2131362438;
 			
 			// aapt resource value: 0x7F0A0287
-			public const int dragDown = 2131362439;
+			public const int dragLeft = 2131362439;
 			
 			// aapt resource value: 0x7F0A0288
-			public const int dragEnd = 2131362440;
+			public const int dragRight = 2131362440;
 			
 			// aapt resource value: 0x7F0A0289
-			public const int dragLeft = 2131362441;
+			public const int dragStart = 2131362441;
 			
 			// aapt resource value: 0x7F0A028A
-			public const int dragRight = 2131362442;
+			public const int dragUp = 2131362442;
 			
 			// aapt resource value: 0x7F0A028B
-			public const int dragStart = 2131362443;
+			public const int dropdown_editable = 2131362443;
 			
 			// aapt resource value: 0x7F0A028C
-			public const int dragUp = 2131362444;
+			public const int dropdown_menu = 2131362444;
 			
 			// aapt resource value: 0x7F0A028D
-			public const int dropdown_editable = 2131362445;
+			public const int dropdown_noneditable = 2131362445;
 			
 			// aapt resource value: 0x7F0A028E
-			public const int dropdown_menu = 2131362446;
+			public const int easeIn = 2131362446;
 			
 			// aapt resource value: 0x7F0A028F
-			public const int dropdown_noneditable = 2131362447;
+			public const int easeInOut = 2131362447;
 			
 			// aapt resource value: 0x7F0A0290
-			public const int easeIn = 2131362448;
+			public const int easeOut = 2131362448;
 			
 			// aapt resource value: 0x7F0A0291
-			public const int easeInOut = 2131362449;
+			public const int east = 2131362449;
 			
 			// aapt resource value: 0x7F0A0292
-			public const int easeOut = 2131362450;
+			public const int echeckin_monitor_cardview = 2131362450;
 			
 			// aapt resource value: 0x7F0A0293
-			public const int east = 2131362451;
+			public const int echeckin_monitor_check_echekin_documents_exist_progress = 2131362451;
 			
 			// aapt resource value: 0x7F0A0294
-			public const int echeckin_monitor_cardview = 2131362452;
+			public const int echeckin_monitor_check_reservations_progress = 2131362452;
 			
 			// aapt resource value: 0x7F0A0295
-			public const int echeckin_monitor_check_echekin_documents_exist_progress = 2131362453;
+			public const int echeckin_monitor_label = 2131362453;
 			
 			// aapt resource value: 0x7F0A0296
-			public const int echeckin_monitor_check_reservations_progress = 2131362454;
-			
-			// aapt resource value: 0x7F0A0297
-			public const int echeckin_monitor_label = 2131362455;
-			
-			// aapt resource value: 0x7F0A0298
-			public const int echeckin_monitor_matching_reservations_radio_group = 2131362456;
-			
-			// aapt resource value: 0x7F0A029E
-			public const int edittext_dropdown_editable = 2131362462;
-			
-			// aapt resource value: 0x7F0A029F
-			public const int edittext_dropdown_noneditable = 2131362463;
-			
-			// aapt resource value: 0x7F0A0299
-			public const int edit_airbnb_reservation_code = 2131362457;
-			
-			// aapt resource value: 0x7F0A029A
-			public const int edit_partners_email = 2131362458;
-			
-			// aapt resource value: 0x7F0A029B
-			public const int edit_query = 2131362459;
+			public const int echeckin_monitor_matching_reservations_radio_group = 2131362454;
 			
 			// aapt resource value: 0x7F0A029C
-			public const int edit_text_echeckin_monitor_room_number = 2131362460;
+			public const int edittext_dropdown_editable = 2131362460;
 			
 			// aapt resource value: 0x7F0A029D
-			public const int edit_text_payments_monitor_room_number = 2131362461;
+			public const int edittext_dropdown_noneditable = 2131362461;
+			
+			// aapt resource value: 0x7F0A0297
+			public const int edit_partners_email = 2131362455;
+			
+			// aapt resource value: 0x7F0A0298
+			public const int edit_query = 2131362456;
+			
+			// aapt resource value: 0x7F0A0299
+			public const int edit_reservation_code = 2131362457;
+			
+			// aapt resource value: 0x7F0A029A
+			public const int edit_text_echeckin_monitor_room_number = 2131362458;
+			
+			// aapt resource value: 0x7F0A029B
+			public const int edit_text_payments_monitor_room_number = 2131362459;
+			
+			// aapt resource value: 0x7F0A029E
+			public const int elastic = 2131362462;
+			
+			// aapt resource value: 0x7F0A029F
+			public const int end = 2131362463;
 			
 			// aapt resource value: 0x7F0A02A0
-			public const int elastic = 2131362464;
+			public const int endToStart = 2131362464;
 			
 			// aapt resource value: 0x7F0A02A1
-			public const int end = 2131362465;
+			public const int end_padder = 2131362465;
 			
 			// aapt resource value: 0x7F0A02A2
-			public const int endToStart = 2131362466;
+			public const int enterAlways = 2131362466;
 			
 			// aapt resource value: 0x7F0A02A3
-			public const int end_padder = 2131362467;
+			public const int enterAlwaysCollapsed = 2131362467;
 			
 			// aapt resource value: 0x7F0A02A4
-			public const int enterAlways = 2131362468;
+			public const int events_error_message_textView = 2131362468;
 			
 			// aapt resource value: 0x7F0A02A5
-			public const int enterAlwaysCollapsed = 2131362469;
+			public const int events_progressbar_loading = 2131362469;
 			
 			// aapt resource value: 0x7F0A02A6
-			public const int events_error_message_textView = 2131362470;
+			public const int events_recyclerView = 2131362470;
 			
 			// aapt resource value: 0x7F0A02A7
-			public const int events_progressbar_loading = 2131362471;
+			public const int events_title_textView = 2131362471;
 			
 			// aapt resource value: 0x7F0A02A8
-			public const int events_recyclerView = 2131362472;
-			
-			// aapt resource value: 0x7F0A02A9
-			public const int events_title_textView = 2131362473;
+			public const int exitUntilCollapsed = 2131362472;
 			
 			// aapt resource value: 0x7F0A02AA
-			public const int exitUntilCollapsed = 2131362474;
+			public const int expanded_menu = 2131362474;
 			
-			// aapt resource value: 0x7F0A02AC
-			public const int expanded_menu = 2131362476;
+			// aapt resource value: 0x7F0A02A9
+			public const int expand_activities_button = 2131362473;
 			
 			// aapt resource value: 0x7F0A02AB
-			public const int expand_activities_button = 2131362475;
+			public const int fade = 2131362475;
 			
-			// aapt resource value: 0x7F0A02AD
-			public const int fade = 2131362477;
-			
-			// aapt resource value: 0x7F0A02AE
-			public const int fill = 2131362478;
-			
-			// aapt resource value: 0x7F0A02B1
-			public const int filled = 2131362481;
+			// aapt resource value: 0x7F0A02AC
+			public const int fill = 2131362476;
 			
 			// aapt resource value: 0x7F0A02AF
-			public const int fill_horizontal = 2131362479;
+			public const int filled = 2131362479;
+			
+			// aapt resource value: 0x7F0A02AD
+			public const int fill_horizontal = 2131362477;
+			
+			// aapt resource value: 0x7F0A02AE
+			public const int fill_vertical = 2131362478;
 			
 			// aapt resource value: 0x7F0A02B0
-			public const int fill_vertical = 2131362480;
+			public const int fingerprint_description = 2131362480;
+			
+			// aapt resource value: 0x7F0A02B1
+			public const int fingerprint_error = 2131362481;
 			
 			// aapt resource value: 0x7F0A02B2
-			public const int fingerprint_description = 2131362482;
+			public const int fingerprint_icon = 2131362482;
 			
 			// aapt resource value: 0x7F0A02B3
-			public const int fingerprint_error = 2131362483;
+			public const int fingerprint_subtitle = 2131362483;
 			
 			// aapt resource value: 0x7F0A02B4
-			public const int fingerprint_icon = 2131362484;
+			public const int fitCenter = 2131362484;
 			
 			// aapt resource value: 0x7F0A02B5
-			public const int fingerprint_subtitle = 2131362485;
+			public const int fitEnd = 2131362485;
 			
 			// aapt resource value: 0x7F0A02B6
-			public const int fitCenter = 2131362486;
+			public const int fitStart = 2131362486;
 			
 			// aapt resource value: 0x7F0A02B7
-			public const int fitEnd = 2131362487;
+			public const int fitToContents = 2131362487;
 			
 			// aapt resource value: 0x7F0A02B8
-			public const int fitStart = 2131362488;
+			public const int fitXY = 2131362488;
 			
 			// aapt resource value: 0x7F0A02B9
-			public const int fitToContents = 2131362489;
+			public const int @fixed = 2131362489;
 			
 			// aapt resource value: 0x7F0A02BA
-			public const int fitXY = 2131362490;
+			public const int flip = 2131362490;
 			
 			// aapt resource value: 0x7F0A02BB
-			public const int @fixed = 2131362491;
+			public const int floating = 2131362491;
 			
 			// aapt resource value: 0x7F0A02BC
-			public const int flip = 2131362492;
+			public const int floral_imageView = 2131362492;
 			
 			// aapt resource value: 0x7F0A02BD
-			public const int floating = 2131362493;
+			public const int forever = 2131362493;
 			
 			// aapt resource value: 0x7F0A02BE
-			public const int floral_imageView = 2131362494;
+			public const int fragment_account_linear_layout = 2131362494;
 			
 			// aapt resource value: 0x7F0A02BF
-			public const int forever = 2131362495;
+			public const int fragment_account_requested_services_button = 2131362495;
 			
 			// aapt resource value: 0x7F0A02C0
-			public const int fragment_account_linear_layout = 2131362496;
+			public const int fragment_account_verify_reservation_button = 2131362496;
 			
 			// aapt resource value: 0x7F0A02C1
-			public const int fragment_account_requested_services_button = 2131362497;
+			public const int fragment_account_viewpager = 2131362497;
 			
 			// aapt resource value: 0x7F0A02C2
-			public const int fragment_account_verify_reservation_button = 2131362498;
+			public const int fragment_administration_ACOnDemand_request_badge = 2131362498;
 			
 			// aapt resource value: 0x7F0A02C3
-			public const int fragment_account_viewpager = 2131362499;
+			public const int fragment_administration_ACOnDemand_request_cardview = 2131362499;
 			
 			// aapt resource value: 0x7F0A02C4
-			public const int fragment_administration_ACOnDemand_request_badge = 2131362500;
+			public const int fragment_administration_ACOnDemand_request_constraint = 2131362500;
 			
 			// aapt resource value: 0x7F0A02C5
-			public const int fragment_administration_ACOnDemand_request_cardview = 2131362501;
+			public const int fragment_administration_ACOnDemand_request_imageView = 2131362501;
 			
 			// aapt resource value: 0x7F0A02C6
-			public const int fragment_administration_ACOnDemand_request_constraint = 2131362502;
+			public const int fragment_administration_ACOnDemand_request_textview = 2131362502;
 			
 			// aapt resource value: 0x7F0A02C7
-			public const int fragment_administration_ACOnDemand_request_imageView = 2131362503;
+			public const int fragment_administration_BaggageRequest_request_badge = 2131362503;
 			
 			// aapt resource value: 0x7F0A02C8
-			public const int fragment_administration_ACOnDemand_request_textview = 2131362504;
+			public const int fragment_administration_BaggageRequest_request_cardview = 2131362504;
 			
 			// aapt resource value: 0x7F0A02C9
-			public const int fragment_administration_BaggageRequest_request_badge = 2131362505;
+			public const int fragment_administration_BaggageRequest_request_constraint = 2131362505;
 			
 			// aapt resource value: 0x7F0A02CA
-			public const int fragment_administration_BaggageRequest_request_cardview = 2131362506;
+			public const int fragment_administration_BaggageRequest_request_imageView = 2131362506;
 			
 			// aapt resource value: 0x7F0A02CB
-			public const int fragment_administration_BaggageRequest_request_constraint = 2131362507;
+			public const int fragment_administration_BaggageRequest_request_textview = 2131362507;
 			
 			// aapt resource value: 0x7F0A02CC
-			public const int fragment_administration_BaggageRequest_request_imageView = 2131362508;
+			public const int fragment_administration_BreakfastInBed_request_badge = 2131362508;
 			
 			// aapt resource value: 0x7F0A02CD
-			public const int fragment_administration_BaggageRequest_request_textview = 2131362509;
+			public const int fragment_administration_BreakfastInBed_request_cardview = 2131362509;
 			
 			// aapt resource value: 0x7F0A02CE
-			public const int fragment_administration_BreakfastInBed_request_badge = 2131362510;
+			public const int fragment_administration_BreakfastInBed_request_constraint = 2131362510;
 			
 			// aapt resource value: 0x7F0A02CF
-			public const int fragment_administration_BreakfastInBed_request_cardview = 2131362511;
+			public const int fragment_administration_BreakfastInBed_request_imageView = 2131362511;
 			
 			// aapt resource value: 0x7F0A02D0
-			public const int fragment_administration_BreakfastInBed_request_constraint = 2131362512;
+			public const int fragment_administration_BreakfastInBed_request_textview = 2131362512;
 			
 			// aapt resource value: 0x7F0A02D1
-			public const int fragment_administration_BreakfastInBed_request_imageView = 2131362513;
+			public const int fragment_administration_DoNotDisturb_request_badge = 2131362513;
 			
 			// aapt resource value: 0x7F0A02D2
-			public const int fragment_administration_BreakfastInBed_request_textview = 2131362514;
+			public const int fragment_administration_DoNotDisturb_request_cardview = 2131362514;
 			
 			// aapt resource value: 0x7F0A02D3
-			public const int fragment_administration_DoNotDisturb_request_badge = 2131362515;
+			public const int fragment_administration_DoNotDisturb_request_constraint = 2131362515;
 			
 			// aapt resource value: 0x7F0A02D4
-			public const int fragment_administration_DoNotDisturb_request_cardview = 2131362516;
+			public const int fragment_administration_DoNotDisturb_request_imageView = 2131362516;
 			
 			// aapt resource value: 0x7F0A02D5
-			public const int fragment_administration_DoNotDisturb_request_constraint = 2131362517;
+			public const int fragment_administration_DoNotDisturb_request_textview = 2131362517;
 			
 			// aapt resource value: 0x7F0A02D6
-			public const int fragment_administration_DoNotDisturb_request_imageView = 2131362518;
-			
-			// aapt resource value: 0x7F0A02D7
-			public const int fragment_administration_DoNotDisturb_request_textview = 2131362519;
-			
-			// aapt resource value: 0x7F0A02D8
-			public const int fragment_administration_EarlyCheckIn_request_badge = 2131362520;
-			
-			// aapt resource value: 0x7F0A02DC
-			public const int fragment_administration_EarlyCheckin_request_cardview = 2131362524;
-			
-			// aapt resource value: 0x7F0A02D9
-			public const int fragment_administration_EarlyCheckIn_request_constraint = 2131362521;
-			
-			// aapt resource value: 0x7F0A02DD
-			public const int fragment_administration_EarlyCheckin_request_constraint = 2131362525;
+			public const int fragment_administration_EarlyCheckIn_request_badge = 2131362518;
 			
 			// aapt resource value: 0x7F0A02DA
-			public const int fragment_administration_EarlyCheckIn_request_imageView = 2131362522;
+			public const int fragment_administration_EarlyCheckin_request_cardview = 2131362522;
+			
+			// aapt resource value: 0x7F0A02D7
+			public const int fragment_administration_EarlyCheckIn_request_constraint = 2131362519;
 			
 			// aapt resource value: 0x7F0A02DB
-			public const int fragment_administration_EarlyCheckIn_request_textview = 2131362523;
+			public const int fragment_administration_EarlyCheckin_request_constraint = 2131362523;
 			
-			// aapt resource value: 0x7F0A02FA
-			public const int fragment_administration_explanatory_textview = 2131362554;
+			// aapt resource value: 0x7F0A02D8
+			public const int fragment_administration_EarlyCheckIn_request_imageView = 2131362520;
 			
-			// aapt resource value: 0x7F0A02DE
-			public const int fragment_administration_ExtraAmenities_request_badge = 2131362526;
-			
-			// aapt resource value: 0x7F0A02DF
-			public const int fragment_administration_ExtraAmenities_request_cardview = 2131362527;
-			
-			// aapt resource value: 0x7F0A02E0
-			public const int fragment_administration_ExtraAmenities_request_constraint = 2131362528;
-			
-			// aapt resource value: 0x7F0A02E1
-			public const int fragment_administration_ExtraAmenities_request_imageView = 2131362529;
-			
-			// aapt resource value: 0x7F0A02E2
-			public const int fragment_administration_ExtraAmenities_request_textview = 2131362530;
-			
-			// aapt resource value: 0x7F0A02E3
-			public const int fragment_administration_HotelShop_request_badge = 2131362531;
-			
-			// aapt resource value: 0x7F0A02E4
-			public const int fragment_administration_HotelShop_request_cardview = 2131362532;
-			
-			// aapt resource value: 0x7F0A02E5
-			public const int fragment_administration_HotelShop_request_constraint = 2131362533;
-			
-			// aapt resource value: 0x7F0A02E6
-			public const int fragment_administration_HotelShop_request_horizontal_guideline = 2131362534;
-			
-			// aapt resource value: 0x7F0A02E7
-			public const int fragment_administration_HotelShop_request_imageView = 2131362535;
-			
-			// aapt resource value: 0x7F0A02E8
-			public const int fragment_administration_HotelShop_request_textview = 2131362536;
-			
-			// aapt resource value: 0x7F0A02EB
-			public const int fragment_administration_LateCheckout_request_badge = 2131362539;
-			
-			// aapt resource value: 0x7F0A02EC
-			public const int fragment_administration_LateCheckout_request_cardview = 2131362540;
-			
-			// aapt resource value: 0x7F0A02E9
-			public const int fragment_administration_LateCheckOut_request_constraint = 2131362537;
-			
-			// aapt resource value: 0x7F0A02ED
-			public const int fragment_administration_LateCheckout_request_constraint = 2131362541;
-			
-			// aapt resource value: 0x7F0A02EE
-			public const int fragment_administration_LateCheckout_request_horizontal_guideline = 2131362542;
-			
-			// aapt resource value: 0x7F0A02EA
-			public const int fragment_administration_LateCheckOut_request_imageView = 2131362538;
-			
-			// aapt resource value: 0x7F0A02EF
-			public const int fragment_administration_LateCheckout_request_textview = 2131362543;
-			
-			// aapt resource value: 0x7F0A02FB
-			public const int fragment_administration_meal_request_badge = 2131362555;
-			
-			// aapt resource value: 0x7F0A02FC
-			public const int fragment_administration_meal_request_cardview = 2131362556;
-			
-			// aapt resource value: 0x7F0A02FD
-			public const int fragment_administration_meal_request_constraint = 2131362557;
-			
-			// aapt resource value: 0x7F0A02FE
-			public const int fragment_administration_meal_request_horizontal_guideline = 2131362558;
-			
-			// aapt resource value: 0x7F0A02FF
-			public const int fragment_administration_meal_request_imageView = 2131362559;
-			
-			// aapt resource value: 0x7F0A0300
-			public const int fragment_administration_meal_request_textview = 2131362560;
-			
-			// aapt resource value: 0x7F0A0301
-			public const int fragment_administration_middle_vertical_guideline = 2131362561;
-			
-			// aapt resource value: 0x7F0A02F0
-			public const int fragment_administration_Sunbed_request_badge = 2131362544;
-			
-			// aapt resource value: 0x7F0A02F1
-			public const int fragment_administration_Sunbed_request_cardview = 2131362545;
-			
-			// aapt resource value: 0x7F0A02F2
-			public const int fragment_administration_Sunbed_request_constraint = 2131362546;
-			
-			// aapt resource value: 0x7F0A02F3
-			public const int fragment_administration_Sunbed_request_imageView = 2131362547;
-			
-			// aapt resource value: 0x7F0A02F4
-			public const int fragment_administration_Sunbed_request_textview = 2131362548;
-			
-			// aapt resource value: 0x7F0A0302
-			public const int fragment_administration_transfer_request_badge = 2131362562;
-			
-			// aapt resource value: 0x7F0A0303
-			public const int fragment_administration_transfer_request_cardview = 2131362563;
-			
-			// aapt resource value: 0x7F0A0304
-			public const int fragment_administration_transfer_request_constraint = 2131362564;
-			
-			// aapt resource value: 0x7F0A0305
-			public const int fragment_administration_transfer_request_imageView = 2131362565;
-			
-			// aapt resource value: 0x7F0A0306
-			public const int fragment_administration_transfer_request_textview = 2131362566;
-			
-			// aapt resource value: 0x7F0A02F5
-			public const int fragment_administration_Wine_request_badge = 2131362549;
-			
-			// aapt resource value: 0x7F0A02F6
-			public const int fragment_administration_Wine_request_cardview = 2131362550;
-			
-			// aapt resource value: 0x7F0A02F7
-			public const int fragment_administration_Wine_request_constraint = 2131362551;
+			// aapt resource value: 0x7F0A02D9
+			public const int fragment_administration_EarlyCheckIn_request_textview = 2131362521;
 			
 			// aapt resource value: 0x7F0A02F8
-			public const int fragment_administration_Wine_request_imageView = 2131362552;
+			public const int fragment_administration_explanatory_textview = 2131362552;
+			
+			// aapt resource value: 0x7F0A02DC
+			public const int fragment_administration_ExtraAmenities_request_badge = 2131362524;
+			
+			// aapt resource value: 0x7F0A02DD
+			public const int fragment_administration_ExtraAmenities_request_cardview = 2131362525;
+			
+			// aapt resource value: 0x7F0A02DE
+			public const int fragment_administration_ExtraAmenities_request_constraint = 2131362526;
+			
+			// aapt resource value: 0x7F0A02DF
+			public const int fragment_administration_ExtraAmenities_request_imageView = 2131362527;
+			
+			// aapt resource value: 0x7F0A02E0
+			public const int fragment_administration_ExtraAmenities_request_textview = 2131362528;
+			
+			// aapt resource value: 0x7F0A02E1
+			public const int fragment_administration_HotelShop_request_badge = 2131362529;
+			
+			// aapt resource value: 0x7F0A02E2
+			public const int fragment_administration_HotelShop_request_cardview = 2131362530;
+			
+			// aapt resource value: 0x7F0A02E3
+			public const int fragment_administration_HotelShop_request_constraint = 2131362531;
+			
+			// aapt resource value: 0x7F0A02E4
+			public const int fragment_administration_HotelShop_request_horizontal_guideline = 2131362532;
+			
+			// aapt resource value: 0x7F0A02E5
+			public const int fragment_administration_HotelShop_request_imageView = 2131362533;
+			
+			// aapt resource value: 0x7F0A02E6
+			public const int fragment_administration_HotelShop_request_textview = 2131362534;
+			
+			// aapt resource value: 0x7F0A02E9
+			public const int fragment_administration_LateCheckout_request_badge = 2131362537;
+			
+			// aapt resource value: 0x7F0A02EA
+			public const int fragment_administration_LateCheckout_request_cardview = 2131362538;
+			
+			// aapt resource value: 0x7F0A02EB
+			public const int fragment_administration_LateCheckout_request_constraint = 2131362539;
+			
+			// aapt resource value: 0x7F0A02E7
+			public const int fragment_administration_LateCheckOut_request_constraint = 2131362535;
+			
+			// aapt resource value: 0x7F0A02EC
+			public const int fragment_administration_LateCheckout_request_horizontal_guideline = 2131362540;
+			
+			// aapt resource value: 0x7F0A02E8
+			public const int fragment_administration_LateCheckOut_request_imageView = 2131362536;
+			
+			// aapt resource value: 0x7F0A02ED
+			public const int fragment_administration_LateCheckout_request_textview = 2131362541;
 			
 			// aapt resource value: 0x7F0A02F9
-			public const int fragment_administration_Wine_request_textview = 2131362553;
+			public const int fragment_administration_meal_request_badge = 2131362553;
+			
+			// aapt resource value: 0x7F0A02FA
+			public const int fragment_administration_meal_request_cardview = 2131362554;
+			
+			// aapt resource value: 0x7F0A02FB
+			public const int fragment_administration_meal_request_constraint = 2131362555;
+			
+			// aapt resource value: 0x7F0A02FC
+			public const int fragment_administration_meal_request_horizontal_guideline = 2131362556;
+			
+			// aapt resource value: 0x7F0A02FD
+			public const int fragment_administration_meal_request_imageView = 2131362557;
+			
+			// aapt resource value: 0x7F0A02FE
+			public const int fragment_administration_meal_request_textview = 2131362558;
+			
+			// aapt resource value: 0x7F0A02FF
+			public const int fragment_administration_middle_vertical_guideline = 2131362559;
+			
+			// aapt resource value: 0x7F0A02EE
+			public const int fragment_administration_Sunbed_request_badge = 2131362542;
+			
+			// aapt resource value: 0x7F0A02EF
+			public const int fragment_administration_Sunbed_request_cardview = 2131362543;
+			
+			// aapt resource value: 0x7F0A02F0
+			public const int fragment_administration_Sunbed_request_constraint = 2131362544;
+			
+			// aapt resource value: 0x7F0A02F1
+			public const int fragment_administration_Sunbed_request_imageView = 2131362545;
+			
+			// aapt resource value: 0x7F0A02F2
+			public const int fragment_administration_Sunbed_request_textview = 2131362546;
+			
+			// aapt resource value: 0x7F0A0300
+			public const int fragment_administration_transfer_request_badge = 2131362560;
+			
+			// aapt resource value: 0x7F0A0301
+			public const int fragment_administration_transfer_request_cardview = 2131362561;
+			
+			// aapt resource value: 0x7F0A0302
+			public const int fragment_administration_transfer_request_constraint = 2131362562;
+			
+			// aapt resource value: 0x7F0A0303
+			public const int fragment_administration_transfer_request_imageView = 2131362563;
+			
+			// aapt resource value: 0x7F0A0304
+			public const int fragment_administration_transfer_request_textview = 2131362564;
+			
+			// aapt resource value: 0x7F0A02F3
+			public const int fragment_administration_Wine_request_badge = 2131362547;
+			
+			// aapt resource value: 0x7F0A02F4
+			public const int fragment_administration_Wine_request_cardview = 2131362548;
+			
+			// aapt resource value: 0x7F0A02F5
+			public const int fragment_administration_Wine_request_constraint = 2131362549;
+			
+			// aapt resource value: 0x7F0A02F6
+			public const int fragment_administration_Wine_request_imageView = 2131362550;
+			
+			// aapt resource value: 0x7F0A02F7
+			public const int fragment_administration_Wine_request_textview = 2131362551;
+			
+			// aapt resource value: 0x7F0A0305
+			public const int fragment_breakfast_requests_monitor_menu = 2131362565;
+			
+			// aapt resource value: 0x7F0A0306
+			public const int fragment_breakfast_requests_monitor_requests = 2131362566;
 			
 			// aapt resource value: 0x7F0A0307
-			public const int fragment_breakfast_requests_monitor_menu = 2131362567;
+			public const int fragment_carousel = 2131362567;
 			
 			// aapt resource value: 0x7F0A0308
-			public const int fragment_breakfast_requests_monitor_requests = 2131362568;
+			public const int fragment_container = 2131362568;
 			
 			// aapt resource value: 0x7F0A0309
-			public const int fragment_carousel = 2131362569;
+			public const int fragment_container_view_tag = 2131362569;
 			
 			// aapt resource value: 0x7F0A030A
-			public const int fragment_container = 2131362570;
+			public const int fragment_home_go_to_contact_fab = 2131362570;
 			
 			// aapt resource value: 0x7F0A030B
-			public const int fragment_container_view_tag = 2131362571;
+			public const int fragment_home_main_image_cardview = 2131362571;
 			
 			// aapt resource value: 0x7F0A030C
-			public const int fragment_home_go_to_contact_fab = 2131362572;
+			public const int fragment_home_room_types_linear_layout = 2131362572;
 			
 			// aapt resource value: 0x7F0A030D
-			public const int fragment_home_main_image_cardview = 2131362573;
+			public const int fragment_home_room_types_one_button = 2131362573;
 			
 			// aapt resource value: 0x7F0A030E
-			public const int fragment_home_room_types_linear_layout = 2131362574;
+			public const int fragment_home_room_types_three_button = 2131362574;
 			
 			// aapt resource value: 0x7F0A030F
-			public const int fragment_home_room_types_one_button = 2131362575;
+			public const int fragment_home_room_types_two_button = 2131362575;
 			
 			// aapt resource value: 0x7F0A0310
-			public const int fragment_home_room_types_three_button = 2131362576;
+			public const int fragment_hotel_services_baggage_request_ImageView = 2131362576;
 			
 			// aapt resource value: 0x7F0A0311
-			public const int fragment_home_room_types_two_button = 2131362577;
+			public const int fragment_hotel_services_baggage_request_textview = 2131362577;
 			
 			// aapt resource value: 0x7F0A0312
-			public const int fragment_hotel_services_baggage_request_ImageView = 2131362578;
+			public const int fragment_hotel_services_cardview = 2131362578;
 			
 			// aapt resource value: 0x7F0A0313
-			public const int fragment_hotel_services_baggage_request_textview = 2131362579;
+			public const int fragment_hotel_services_early_check_in_requestImageView = 2131362579;
 			
 			// aapt resource value: 0x7F0A0314
-			public const int fragment_hotel_services_cardview = 2131362580;
+			public const int fragment_hotel_services_early_check_in_requesttextview = 2131362580;
 			
 			// aapt resource value: 0x7F0A0315
-			public const int fragment_hotel_services_early_check_in_requestImageView = 2131362581;
+			public const int fragment_hotel_services_hotel_shop_request_ImageView = 2131362581;
 			
 			// aapt resource value: 0x7F0A0316
-			public const int fragment_hotel_services_early_check_in_requesttextview = 2131362582;
+			public const int fragment_hotel_services_hotel_shop_request_textview = 2131362582;
 			
 			// aapt resource value: 0x7F0A0317
-			public const int fragment_hotel_services_hotel_shop_request_ImageView = 2131362583;
+			public const int fragment_hotel_services_late_check_out_request_ImageView = 2131362583;
 			
 			// aapt resource value: 0x7F0A0318
-			public const int fragment_hotel_services_hotel_shop_request_textview = 2131362584;
+			public const int fragment_hotel_services_late_check_out_request_textview = 2131362584;
 			
 			// aapt resource value: 0x7F0A0319
-			public const int fragment_hotel_services_late_check_out_request_ImageView = 2131362585;
+			public const int fragment_hotel_services_middle_vertical_eighth_guideline = 2131362585;
 			
 			// aapt resource value: 0x7F0A031A
-			public const int fragment_hotel_services_late_check_out_request_textview = 2131362586;
+			public const int fragment_hotel_services_middle_vertical_fifth_guideline = 2131362586;
 			
 			// aapt resource value: 0x7F0A031B
-			public const int fragment_hotel_services_middle_vertical_eighth_guideline = 2131362587;
+			public const int fragment_hotel_services_middle_vertical_first_guideline = 2131362587;
 			
 			// aapt resource value: 0x7F0A031C
-			public const int fragment_hotel_services_middle_vertical_fifth_guideline = 2131362588;
+			public const int fragment_hotel_services_middle_vertical_fourth_guideline = 2131362588;
 			
 			// aapt resource value: 0x7F0A031D
-			public const int fragment_hotel_services_middle_vertical_first_guideline = 2131362589;
+			public const int fragment_hotel_services_middle_vertical_second_guideline = 2131362589;
 			
 			// aapt resource value: 0x7F0A031E
-			public const int fragment_hotel_services_middle_vertical_fourth_guideline = 2131362590;
+			public const int fragment_hotel_services_middle_vertical_seventh_guideline = 2131362590;
 			
 			// aapt resource value: 0x7F0A031F
-			public const int fragment_hotel_services_middle_vertical_second_guideline = 2131362591;
+			public const int fragment_hotel_services_middle_vertical_third_guideline = 2131362591;
 			
 			// aapt resource value: 0x7F0A0320
-			public const int fragment_hotel_services_middle_vertical_seventh_guideline = 2131362592;
+			public const int fragment_hotel_services_sunbed_request_ImageView = 2131362592;
 			
 			// aapt resource value: 0x7F0A0321
-			public const int fragment_hotel_services_middle_vertical_third_guideline = 2131362593;
+			public const int fragment_hotel_services_sunbed_request_textview = 2131362593;
 			
 			// aapt resource value: 0x7F0A0322
-			public const int fragment_hotel_services_sunbed_request_ImageView = 2131362594;
+			public const int fragment_hotel_services_textView = 2131362594;
 			
 			// aapt resource value: 0x7F0A0323
-			public const int fragment_hotel_services_sunbed_request_textview = 2131362595;
+			public const int fragment_hotel_services_transfer_request_ImageView = 2131362595;
 			
 			// aapt resource value: 0x7F0A0324
-			public const int fragment_hotel_services_textView = 2131362596;
+			public const int fragment_hotel_services_transfer_request_textview = 2131362596;
 			
 			// aapt resource value: 0x7F0A0325
-			public const int fragment_hotel_services_transfer_request_ImageView = 2131362597;
+			public const int fragment_info_bottom_guideline = 2131362597;
 			
 			// aapt resource value: 0x7F0A0326
-			public const int fragment_hotel_services_transfer_request_textview = 2131362598;
+			public const int fragment_info_explanatory_textview = 2131362598;
 			
 			// aapt resource value: 0x7F0A0327
-			public const int fragment_info_bottom_guideline = 2131362599;
+			public const int fragment_info_middle_horizontal_guideline = 2131362599;
 			
 			// aapt resource value: 0x7F0A0328
-			public const int fragment_info_explanatory_textview = 2131362600;
+			public const int fragment_info_middle_vertical_guideline = 2131362600;
 			
 			// aapt resource value: 0x7F0A0329
-			public const int fragment_info_middle_horizontal_guideline = 2131362601;
+			public const int fragment_info_museums_cardview = 2131362601;
 			
 			// aapt resource value: 0x7F0A032A
-			public const int fragment_info_middle_vertical_guideline = 2131362602;
+			public const int fragment_info_museums_constraint = 2131362602;
 			
 			// aapt resource value: 0x7F0A032B
-			public const int fragment_info_museums_cardview = 2131362603;
+			public const int fragment_info_museums_horizontal_guideline = 2131362603;
 			
 			// aapt resource value: 0x7F0A032C
-			public const int fragment_info_museums_constraint = 2131362604;
+			public const int fragment_info_museums_imageView = 2131362604;
 			
 			// aapt resource value: 0x7F0A032D
-			public const int fragment_info_museums_horizontal_guideline = 2131362605;
+			public const int fragment_info_museums_textview = 2131362605;
 			
 			// aapt resource value: 0x7F0A032E
-			public const int fragment_info_museums_imageView = 2131362606;
+			public const int fragment_info_restaurants_cardview = 2131362606;
 			
 			// aapt resource value: 0x7F0A032F
-			public const int fragment_info_museums_textview = 2131362607;
+			public const int fragment_info_restaurants_constraint = 2131362607;
 			
 			// aapt resource value: 0x7F0A0330
-			public const int fragment_info_restaurants_cardview = 2131362608;
+			public const int fragment_info_restaurants_horizontal_guideline = 2131362608;
 			
 			// aapt resource value: 0x7F0A0331
-			public const int fragment_info_restaurants_constraint = 2131362609;
+			public const int fragment_info_restaurants_imageView = 2131362609;
 			
 			// aapt resource value: 0x7F0A0332
-			public const int fragment_info_restaurants_horizontal_guideline = 2131362610;
+			public const int fragment_info_restaurants_textview = 2131362610;
 			
 			// aapt resource value: 0x7F0A0333
-			public const int fragment_info_restaurants_imageView = 2131362611;
+			public const int fragment_info_souvenirsandlocalproducts_cardview = 2131362611;
 			
 			// aapt resource value: 0x7F0A0334
-			public const int fragment_info_restaurants_textview = 2131362612;
+			public const int fragment_info_souvenirsandlocalproducts_constraint = 2131362612;
 			
 			// aapt resource value: 0x7F0A0335
-			public const int fragment_info_souvenirsandlocalproducts_cardview = 2131362613;
+			public const int fragment_info_souvenirsandlocalproducts_horizontal_guideline = 2131362613;
 			
 			// aapt resource value: 0x7F0A0336
-			public const int fragment_info_souvenirsandlocalproducts_constraint = 2131362614;
+			public const int fragment_info_souvenirsandlocalproducts_imageView = 2131362614;
 			
 			// aapt resource value: 0x7F0A0337
-			public const int fragment_info_souvenirsandlocalproducts_horizontal_guideline = 2131362615;
+			public const int fragment_info_souvenirsandlocalproducts_textview = 2131362615;
 			
 			// aapt resource value: 0x7F0A0338
-			public const int fragment_info_souvenirsandlocalproducts_imageView = 2131362616;
+			public const int fragment_info_top_guideline = 2131362616;
 			
 			// aapt resource value: 0x7F0A0339
-			public const int fragment_info_souvenirsandlocalproducts_textview = 2131362617;
+			public const int fragment_info_transportation_cardview = 2131362617;
 			
 			// aapt resource value: 0x7F0A033A
-			public const int fragment_info_top_guideline = 2131362618;
+			public const int fragment_info_transportation_constraint = 2131362618;
 			
 			// aapt resource value: 0x7F0A033B
-			public const int fragment_info_transportation_cardview = 2131362619;
+			public const int fragment_info_transportation_horizontal_guideline = 2131362619;
 			
 			// aapt resource value: 0x7F0A033C
-			public const int fragment_info_transportation_constraint = 2131362620;
+			public const int fragment_info_transportation_imageView = 2131362620;
 			
 			// aapt resource value: 0x7F0A033D
-			public const int fragment_info_transportation_horizontal_guideline = 2131362621;
+			public const int fragment_info_transportation_textview = 2131362621;
 			
 			// aapt resource value: 0x7F0A033E
-			public const int fragment_info_transportation_imageView = 2131362622;
+			public const int fragment_meal_requests_monitor_menu = 2131362622;
 			
 			// aapt resource value: 0x7F0A033F
-			public const int fragment_info_transportation_textview = 2131362623;
+			public const int fragment_meal_requests_monitor_requests = 2131362623;
 			
 			// aapt resource value: 0x7F0A0340
-			public const int fragment_meal_requests_monitor_menu = 2131362624;
+			public const int fragment_requested_services_progressbar_loading = 2131362624;
 			
 			// aapt resource value: 0x7F0A0341
-			public const int fragment_meal_requests_monitor_requests = 2131362625;
+			public const int fragment_requested_services_recyclerView = 2131362625;
 			
 			// aapt resource value: 0x7F0A0342
-			public const int fragment_requested_services_progressbar_loading = 2131362626;
-			
-			// aapt resource value: 0x7F0A0343
-			public const int fragment_requested_services_recyclerView = 2131362627;
+			public const int fragment_requested_services_title_textview = 2131362626;
 			
 			// aapt resource value: 0x7F0A0344
-			public const int fragment_requested_services_title_textview = 2131362628;
+			public const int fragment_room_services_ac_on_demand_request_constraint_layout = 2131362628;
 			
-			// aapt resource value: 0x7F0A0346
-			public const int fragment_room_services_ac_on_demand_request_constraint_layout = 2131362630;
+			// aapt resource value: 0x7F0A0343
+			public const int fragment_room_services_ac_on_demand_request_ImageView = 2131362627;
 			
 			// aapt resource value: 0x7F0A0345
-			public const int fragment_room_services_ac_on_demand_request_ImageView = 2131362629;
+			public const int fragment_room_services_ac_on_demand_request_textview = 2131362629;
 			
 			// aapt resource value: 0x7F0A0347
-			public const int fragment_room_services_ac_on_demand_request_textview = 2131362631;
+			public const int fragment_room_services_amenities_request_constraint_layout = 2131362631;
 			
-			// aapt resource value: 0x7F0A0349
-			public const int fragment_room_services_amenities_request_constraint_layout = 2131362633;
+			// aapt resource value: 0x7F0A0346
+			public const int fragment_room_services_amenities_request_ImageView = 2131362630;
 			
 			// aapt resource value: 0x7F0A0348
-			public const int fragment_room_services_amenities_request_ImageView = 2131362632;
+			public const int fragment_room_services_amenities_request_textview = 2131362632;
+			
+			// aapt resource value: 0x7F0A0349
+			public const int fragment_room_services_baggage_request_constraint_layout = 2131362633;
 			
 			// aapt resource value: 0x7F0A034A
-			public const int fragment_room_services_amenities_request_textview = 2131362634;
+			public const int fragment_room_services_breakfast_in_bed_request_ImageView = 2131362634;
 			
 			// aapt resource value: 0x7F0A034B
-			public const int fragment_room_services_baggage_request_constraint_layout = 2131362635;
+			public const int fragment_room_services_breakfast_in_bed_request_textview = 2131362635;
 			
 			// aapt resource value: 0x7F0A034C
-			public const int fragment_room_services_breakfast_in_bed_request_ImageView = 2131362636;
+			public const int fragment_room_services_breakfast_request_constraint_layout = 2131362636;
 			
 			// aapt resource value: 0x7F0A034D
-			public const int fragment_room_services_breakfast_in_bed_request_textview = 2131362637;
-			
-			// aapt resource value: 0x7F0A034E
-			public const int fragment_room_services_breakfast_request_constraint_layout = 2131362638;
+			public const int fragment_room_services_cardview = 2131362637;
 			
 			// aapt resource value: 0x7F0A034F
-			public const int fragment_room_services_cardview = 2131362639;
+			public const int fragment_room_services_do_not_disturb_request_constraint_layout = 2131362639;
 			
-			// aapt resource value: 0x7F0A0351
-			public const int fragment_room_services_do_not_disturb_request_constraint_layout = 2131362641;
+			// aapt resource value: 0x7F0A034E
+			public const int fragment_room_services_do_not_disturb_request_ImageView = 2131362638;
 			
 			// aapt resource value: 0x7F0A0350
-			public const int fragment_room_services_do_not_disturb_request_ImageView = 2131362640;
+			public const int fragment_room_services_do_not_disturb_request_textview = 2131362640;
+			
+			// aapt resource value: 0x7F0A0351
+			public const int fragment_room_services_early_check_in_request_constraint_layout = 2131362641;
 			
 			// aapt resource value: 0x7F0A0352
-			public const int fragment_room_services_do_not_disturb_request_textview = 2131362642;
+			public const int fragment_room_services_hotel_late_check_out_request_constraint_layout = 2131362642;
 			
 			// aapt resource value: 0x7F0A0353
-			public const int fragment_room_services_early_check_in_request_constraint_layout = 2131362643;
+			public const int fragment_room_services_hotel_shop_request_constraint_layout = 2131362643;
 			
 			// aapt resource value: 0x7F0A0354
-			public const int fragment_room_services_hotel_late_check_out_request_constraint_layout = 2131362644;
-			
-			// aapt resource value: 0x7F0A0355
-			public const int fragment_room_services_hotel_shop_request_constraint_layout = 2131362645;
+			public const int fragment_room_services_hotel_transfer_request_constraint_layout = 2131362644;
 			
 			// aapt resource value: 0x7F0A0356
-			public const int fragment_room_services_hotel_transfer_request_constraint_layout = 2131362646;
+			public const int fragment_room_services_meal_request_constraint_layout = 2131362646;
 			
-			// aapt resource value: 0x7F0A0358
-			public const int fragment_room_services_meal_request_constraint_layout = 2131362648;
+			// aapt resource value: 0x7F0A0355
+			public const int fragment_room_services_meal_request_ImageView = 2131362645;
 			
 			// aapt resource value: 0x7F0A0357
-			public const int fragment_room_services_meal_request_ImageView = 2131362647;
+			public const int fragment_room_services_meal_request_textview = 2131362647;
+			
+			// aapt resource value: 0x7F0A0358
+			public const int fragment_room_services_middle_vertical_eighth_guideline = 2131362648;
 			
 			// aapt resource value: 0x7F0A0359
-			public const int fragment_room_services_meal_request_textview = 2131362649;
+			public const int fragment_room_services_middle_vertical_fifth_guideline = 2131362649;
 			
 			// aapt resource value: 0x7F0A035A
-			public const int fragment_room_services_middle_vertical_eighth_guideline = 2131362650;
+			public const int fragment_room_services_middle_vertical_first_guideline = 2131362650;
 			
 			// aapt resource value: 0x7F0A035B
-			public const int fragment_room_services_middle_vertical_fifth_guideline = 2131362651;
+			public const int fragment_room_services_middle_vertical_fourth_guideline = 2131362651;
 			
 			// aapt resource value: 0x7F0A035C
-			public const int fragment_room_services_middle_vertical_first_guideline = 2131362652;
+			public const int fragment_room_services_middle_vertical_second_guideline = 2131362652;
 			
 			// aapt resource value: 0x7F0A035D
-			public const int fragment_room_services_middle_vertical_fourth_guideline = 2131362653;
+			public const int fragment_room_services_middle_vertical_seventh_guideline = 2131362653;
 			
 			// aapt resource value: 0x7F0A035E
-			public const int fragment_room_services_middle_vertical_second_guideline = 2131362654;
+			public const int fragment_room_services_middle_vertical_third_guideline = 2131362654;
 			
 			// aapt resource value: 0x7F0A035F
-			public const int fragment_room_services_middle_vertical_seventh_guideline = 2131362655;
+			public const int fragment_room_services_sunbed_request_constraint_layout = 2131362655;
 			
 			// aapt resource value: 0x7F0A0360
-			public const int fragment_room_services_middle_vertical_third_guideline = 2131362656;
-			
-			// aapt resource value: 0x7F0A0361
-			public const int fragment_room_services_sunbed_request_constraint_layout = 2131362657;
+			public const int fragment_room_services_textView = 2131362656;
 			
 			// aapt resource value: 0x7F0A0362
-			public const int fragment_room_services_textView = 2131362658;
+			public const int fragment_room_services_wine_request_constraint_layout = 2131362658;
 			
-			// aapt resource value: 0x7F0A0364
-			public const int fragment_room_services_wine_request_constraint_layout = 2131362660;
+			// aapt resource value: 0x7F0A0361
+			public const int fragment_room_services_wine_request_ImageView = 2131362657;
 			
 			// aapt resource value: 0x7F0A0363
-			public const int fragment_room_services_wine_request_ImageView = 2131362659;
+			public const int fragment_room_services_wine_request_textview = 2131362659;
+			
+			// aapt resource value: 0x7F0A0364
+			public const int fragment_services_scroll_view = 2131362660;
 			
 			// aapt resource value: 0x7F0A0365
-			public const int fragment_room_services_wine_request_textview = 2131362661;
+			public const int fragment_verify_reservation_log_out_fab = 2131362661;
 			
 			// aapt resource value: 0x7F0A0366
-			public const int fragment_services_scroll_view = 2131362662;
+			public const int fragment_wine_requests_monitor_menu = 2131362662;
 			
 			// aapt resource value: 0x7F0A0367
-			public const int fragment_verify_reservation_log_out_fab = 2131362663;
+			public const int fragment_wine_requests_monitor_requests = 2131362663;
 			
 			// aapt resource value: 0x7F0A0368
-			public const int fragment_wine_requests_monitor_menu = 2131362664;
-			
-			// aapt resource value: 0x7F0A0369
-			public const int fragment_wine_requests_monitor_requests = 2131362665;
-			
-			// aapt resource value: 0x7F0A036A
-			public const int frost = 2131362666;
-			
-			// aapt resource value: 0x7F0A036D
-			public const int fullscreen_header = 2131362669;
+			public const int frost = 2131362664;
 			
 			// aapt resource value: 0x7F0A036B
-			public const int full_general_description_textview = 2131362667;
+			public const int fullscreen_header = 2131362667;
 			
-			// aapt resource value: 0x7F0A036C
-			public const int full_map_activity_map_container = 2131362668;
+			// aapt resource value: 0x7F0A0369
+			public const int full_general_description_textview = 2131362665;
+			
+			// aapt resource value: 0x7F0A036A
+			public const int full_map_activity_map_container = 2131362666;
 			
 			// aapt resource value: 0x7F0A0004
 			public const int FUNCTION = 2131361796;
 			
+			// aapt resource value: 0x7F0A036C
+			public const int gallery_carousel_progressbar = 2131362668;
+			
+			// aapt resource value: 0x7F0A036D
+			public const int gallery_carousel_recyclerView = 2131362669;
+			
 			// aapt resource value: 0x7F0A036E
-			public const int gallery_carousel_progressbar = 2131362670;
+			public const int gallery_imageView = 2131362670;
 			
 			// aapt resource value: 0x7F0A036F
-			public const int gallery_carousel_recyclerView = 2131362671;
+			public const int gallery_imageView_loading = 2131362671;
 			
 			// aapt resource value: 0x7F0A0370
-			public const int gallery_imageView = 2131362672;
+			public const int general_description_more_textview = 2131362672;
 			
 			// aapt resource value: 0x7F0A0371
-			public const int gallery_imageView_loading = 2131362673;
+			public const int general_description_textview = 2131362673;
 			
 			// aapt resource value: 0x7F0A0372
-			public const int general_description_more_textview = 2131362674;
+			public const int ghost_view = 2131362674;
 			
 			// aapt resource value: 0x7F0A0373
-			public const int general_description_textview = 2131362675;
+			public const int ghost_view_holder = 2131362675;
 			
 			// aapt resource value: 0x7F0A0374
-			public const int ghost_view = 2131362676;
+			public const int gone = 2131362676;
 			
 			// aapt resource value: 0x7F0A0375
-			public const int ghost_view_holder = 2131362677;
+			public const int graph = 2131362677;
 			
 			// aapt resource value: 0x7F0A0376
-			public const int gone = 2131362678;
-			
-			// aapt resource value: 0x7F0A0377
-			public const int graph = 2131362679;
+			public const int graph_wrap = 2131362678;
 			
 			// aapt resource value: 0x7F0A0378
-			public const int graph_wrap = 2131362680;
-			
-			// aapt resource value: 0x7F0A037A
-			public const int grouping = 2131362682;
-			
-			// aapt resource value: 0x7F0A037B
-			public const int groups = 2131362683;
+			public const int grouping = 2131362680;
 			
 			// aapt resource value: 0x7F0A0379
-			public const int group_divider = 2131362681;
+			public const int groups = 2131362681;
+			
+			// aapt resource value: 0x7F0A0377
+			public const int group_divider = 2131362679;
+			
+			// aapt resource value: 0x7F0A037A
+			public const int guideline = 2131362682;
+			
+			// aapt resource value: 0x7F0A037B
+			public const int hardware = 2131362683;
 			
 			// aapt resource value: 0x7F0A037C
-			public const int guideline = 2131362684;
+			public const int header_title = 2131362684;
 			
 			// aapt resource value: 0x7F0A037D
-			public const int hardware = 2131362685;
+			public const int hideable = 2131362685;
 			
 			// aapt resource value: 0x7F0A037E
-			public const int header_title = 2131362686;
+			public const int holder_add_menu_category_constraintlayout = 2131362686;
 			
 			// aapt resource value: 0x7F0A037F
-			public const int hideable = 2131362687;
+			public const int holder_add_menu_category_drag_image = 2131362687;
 			
 			// aapt resource value: 0x7F0A0380
-			public const int holder_add_menu_category_constraintlayout = 2131362688;
+			public const int holder_add_menu_category_name_textview = 2131362688;
 			
 			// aapt resource value: 0x7F0A0381
-			public const int holder_add_menu_category_drag_image = 2131362689;
+			public const int holder_add_menu_category_order_textview = 2131362689;
 			
 			// aapt resource value: 0x7F0A0382
-			public const int holder_add_menu_category_name_textview = 2131362690;
+			public const int holder_breakfast_request_category_imageView = 2131362690;
 			
 			// aapt resource value: 0x7F0A0383
-			public const int holder_add_menu_category_order_textview = 2131362691;
+			public const int holder_breakfast_request_category_title_textView = 2131362691;
 			
 			// aapt resource value: 0x7F0A0384
-			public const int holder_breakfast_request_category_imageView = 2131362692;
+			public const int holder_breakfast_request_order_item_cardview = 2131362692;
 			
 			// aapt resource value: 0x7F0A0385
-			public const int holder_breakfast_request_category_title_textView = 2131362693;
+			public const int holder_breakfast_request_order_item_imageview = 2131362693;
 			
 			// aapt resource value: 0x7F0A0386
-			public const int holder_breakfast_request_order_item_cardview = 2131362694;
+			public const int holder_breakfast_request_order_item_linear_layout = 2131362694;
 			
 			// aapt resource value: 0x7F0A0387
-			public const int holder_breakfast_request_order_item_imageview = 2131362695;
+			public const int holder_breakfast_request_order_item_quantity_textview = 2131362695;
 			
 			// aapt resource value: 0x7F0A0388
-			public const int holder_breakfast_request_order_item_linear_layout = 2131362696;
+			public const int holder_breakfast_request_order_item_remove_item_textview = 2131362696;
 			
 			// aapt resource value: 0x7F0A0389
-			public const int holder_breakfast_request_order_item_quantity_textview = 2131362697;
+			public const int holder_breakfast_request_order_item_title_textview = 2131362697;
 			
 			// aapt resource value: 0x7F0A038A
-			public const int holder_breakfast_request_order_item_remove_item_textview = 2131362698;
+			public const int holder_complaints_monitor_item_complaint_cardview = 2131362698;
 			
 			// aapt resource value: 0x7F0A038B
-			public const int holder_breakfast_request_order_item_title_textview = 2131362699;
+			public const int holder_complaints_monitor_item_complaint_textview = 2131362699;
 			
 			// aapt resource value: 0x7F0A038C
-			public const int holder_complaints_monitor_item_complaint_cardview = 2131362700;
+			public const int holder_complaints_monitor_item_complaint_title_textview = 2131362700;
 			
 			// aapt resource value: 0x7F0A038D
-			public const int holder_complaints_monitor_item_complaint_textview = 2131362701;
-			
-			// aapt resource value: 0x7F0A038E
-			public const int holder_complaints_monitor_item_complaint_title_textview = 2131362702;
-			
-			// aapt resource value: 0x7F0A038F
-			public const int holder_complaints_monitor_item_reply_image_view = 2131362703;
-			
-			// aapt resource value: 0x7F0A0398
-			public const int holder_hotel_shop_products_constraintLayout = 2131362712;
-			
-			// aapt resource value: 0x7F0A0399
-			public const int holder_hotel_shop_products_guideline = 2131362713;
-			
-			// aapt resource value: 0x7F0A0390
-			public const int holder_hotel_shop_product_one_add_to_basket_imageview = 2131362704;
-			
-			// aapt resource value: 0x7F0A0391
-			public const int holder_hotel_shop_product_one_imageview = 2131362705;
-			
-			// aapt resource value: 0x7F0A0392
-			public const int holder_hotel_shop_product_one_price_txtView = 2131362706;
-			
-			// aapt resource value: 0x7F0A0393
-			public const int holder_hotel_shop_product_one_txtView = 2131362707;
-			
-			// aapt resource value: 0x7F0A0394
-			public const int holder_hotel_shop_product_two_add_to_basket_imageview = 2131362708;
-			
-			// aapt resource value: 0x7F0A0395
-			public const int holder_hotel_shop_product_two_imageview = 2131362709;
+			public const int holder_complaints_monitor_item_reply_image_view = 2131362701;
 			
 			// aapt resource value: 0x7F0A0396
-			public const int holder_hotel_shop_product_two_price_txtView = 2131362710;
+			public const int holder_hotel_shop_products_constraintLayout = 2131362710;
 			
 			// aapt resource value: 0x7F0A0397
-			public const int holder_hotel_shop_product_two_txtView = 2131362711;
+			public const int holder_hotel_shop_products_guideline = 2131362711;
+			
+			// aapt resource value: 0x7F0A038E
+			public const int holder_hotel_shop_product_one_add_to_basket_imageview = 2131362702;
+			
+			// aapt resource value: 0x7F0A038F
+			public const int holder_hotel_shop_product_one_imageview = 2131362703;
+			
+			// aapt resource value: 0x7F0A0390
+			public const int holder_hotel_shop_product_one_price_txtView = 2131362704;
+			
+			// aapt resource value: 0x7F0A0391
+			public const int holder_hotel_shop_product_one_txtView = 2131362705;
+			
+			// aapt resource value: 0x7F0A0392
+			public const int holder_hotel_shop_product_two_add_to_basket_imageview = 2131362706;
+			
+			// aapt resource value: 0x7F0A0393
+			public const int holder_hotel_shop_product_two_imageview = 2131362707;
+			
+			// aapt resource value: 0x7F0A0394
+			public const int holder_hotel_shop_product_two_price_txtView = 2131362708;
+			
+			// aapt resource value: 0x7F0A0395
+			public const int holder_hotel_shop_product_two_txtView = 2131362709;
+			
+			// aapt resource value: 0x7F0A0398
+			public const int holder_sunbed_request_non_reservbable_item_sunbedNumber_textview = 2131362712;
+			
+			// aapt resource value: 0x7F0A0399
+			public const int holder_wine_request_one_imageview = 2131362713;
 			
 			// aapt resource value: 0x7F0A039A
-			public const int holder_sunbed_request_non_reservbable_item_sunbedNumber_textview = 2131362714;
+			public const int holder_wine_request_order_item_cardview = 2131362714;
 			
 			// aapt resource value: 0x7F0A039B
-			public const int holder_wine_request_one_imageview = 2131362715;
+			public const int holder_wine_request_order_item_imageview = 2131362715;
 			
 			// aapt resource value: 0x7F0A039C
-			public const int holder_wine_request_order_item_cardview = 2131362716;
+			public const int holder_wine_request_order_item_linear_layout = 2131362716;
 			
 			// aapt resource value: 0x7F0A039D
-			public const int holder_wine_request_order_item_imageview = 2131362717;
+			public const int holder_wine_request_order_item_price_textview = 2131362717;
 			
 			// aapt resource value: 0x7F0A039E
-			public const int holder_wine_request_order_item_linear_layout = 2131362718;
+			public const int holder_wine_request_order_item_quantity_textview = 2131362718;
 			
 			// aapt resource value: 0x7F0A039F
-			public const int holder_wine_request_order_item_price_textview = 2131362719;
+			public const int holder_wine_request_order_item_remove_button = 2131362719;
 			
 			// aapt resource value: 0x7F0A03A0
-			public const int holder_wine_request_order_item_quantity_textview = 2131362720;
+			public const int holder_wine_request_order_item_title_textview = 2131362720;
 			
 			// aapt resource value: 0x7F0A03A1
-			public const int holder_wine_request_order_item_remove_button = 2131362721;
+			public const int holder_wine_request_products_constraintLayout = 2131362721;
 			
 			// aapt resource value: 0x7F0A03A2
-			public const int holder_wine_request_order_item_title_textview = 2131362722;
+			public const int holder_wine_request_products_guideline_one = 2131362722;
 			
 			// aapt resource value: 0x7F0A03A3
-			public const int holder_wine_request_products_constraintLayout = 2131362723;
+			public const int holder_wine_request_products_guideline_three = 2131362723;
 			
 			// aapt resource value: 0x7F0A03A4
-			public const int holder_wine_request_products_guideline_one = 2131362724;
+			public const int holder_wine_request_products_guideline_two = 2131362724;
 			
 			// aapt resource value: 0x7F0A03A5
-			public const int holder_wine_request_products_guideline_three = 2131362725;
+			public const int holder_wine_request_two_imageview = 2131362725;
 			
 			// aapt resource value: 0x7F0A03A6
-			public const int holder_wine_request_products_guideline_two = 2131362726;
+			public const int home = 2131362726;
 			
 			// aapt resource value: 0x7F0A03A7
-			public const int holder_wine_request_two_imageview = 2131362727;
+			public const int homeAsUp = 2131362727;
 			
 			// aapt resource value: 0x7F0A03A8
-			public const int home = 2131362728;
+			public const int honorRequest = 2131362728;
 			
 			// aapt resource value: 0x7F0A03A9
-			public const int homeAsUp = 2131362729;
+			public const int horizontal_only = 2131362729;
 			
 			// aapt resource value: 0x7F0A03AA
-			public const int honorRequest = 2131362730;
+			public const int house_end_guideline = 2131362730;
 			
 			// aapt resource value: 0x7F0A03AB
-			public const int horizontal_only = 2131362731;
+			public const int house_middle_guideline = 2131362731;
 			
 			// aapt resource value: 0x7F0A03AC
-			public const int house_end_guideline = 2131362732;
+			public const int house_start_guideline = 2131362732;
 			
 			// aapt resource value: 0x7F0A03AD
-			public const int house_middle_guideline = 2131362733;
+			public const int hybrid = 2131362733;
 			
 			// aapt resource value: 0x7F0A03AE
-			public const int house_start_guideline = 2131362734;
+			public const int icon = 2131362734;
 			
 			// aapt resource value: 0x7F0A03AF
-			public const int hybrid = 2131362735;
+			public const int icon_group = 2131362735;
 			
 			// aapt resource value: 0x7F0A03B0
-			public const int icon = 2131362736;
+			public const int icon_only = 2131362736;
 			
 			// aapt resource value: 0x7F0A03B1
-			public const int icon_group = 2131362737;
+			public const int ifRoom = 2131362737;
 			
 			// aapt resource value: 0x7F0A03B2
-			public const int icon_only = 2131362738;
+			public const int ignore = 2131362738;
 			
 			// aapt resource value: 0x7F0A03B3
-			public const int ifRoom = 2131362739;
+			public const int ignoreRequest = 2131362739;
 			
 			// aapt resource value: 0x7F0A03B4
-			public const int ignore = 2131362740;
+			public const int image = 2131362740;
 			
 			// aapt resource value: 0x7F0A03B5
-			public const int ignoreRequest = 2131362741;
+			public const int imageView = 2131362741;
 			
 			// aapt resource value: 0x7F0A03B6
-			public const int image = 2131362742;
+			public const int immediateStop = 2131362742;
 			
 			// aapt resource value: 0x7F0A03B7
-			public const int imageView = 2131362743;
+			public const int included = 2131362743;
 			
 			// aapt resource value: 0x7F0A03B8
-			public const int immediateStop = 2131362744;
+			public const int info = 2131362744;
 			
 			// aapt resource value: 0x7F0A03B9
-			public const int included = 2131362745;
+			public const int info_item_imageView_loading = 2131362745;
 			
 			// aapt resource value: 0x7F0A03BA
-			public const int info = 2131362746;
+			public const int info_item_imageView_share = 2131362746;
 			
 			// aapt resource value: 0x7F0A03BB
-			public const int info_item_imageView_loading = 2131362747;
+			public const int info_item_imageView_thumb = 2131362747;
 			
 			// aapt resource value: 0x7F0A03BC
-			public const int info_item_imageView_share = 2131362748;
+			public const int info_item_imageView_wrapper = 2131362748;
 			
 			// aapt resource value: 0x7F0A03BD
-			public const int info_item_imageView_thumb = 2131362749;
+			public const int info_item_text_textView = 2131362749;
 			
 			// aapt resource value: 0x7F0A03BE
-			public const int info_item_imageView_wrapper = 2131362750;
-			
-			// aapt resource value: 0x7F0A03BF
-			public const int info_item_text_textView = 2131362751;
-			
-			// aapt resource value: 0x7F0A03C0
-			public const int info_item_title_textView = 2131362752;
-			
-			// aapt resource value: 0x7F0A03C3
-			public const int info_type_recyclerView = 2131362755;
+			public const int info_item_title_textView = 2131362750;
 			
 			// aapt resource value: 0x7F0A03C1
-			public const int info_type__progressbar_loading = 2131362753;
+			public const int info_type_recyclerView = 2131362753;
+			
+			// aapt resource value: 0x7F0A03BF
+			public const int info_type__progressbar_loading = 2131362751;
+			
+			// aapt resource value: 0x7F0A03C0
+			public const int info_type__txt_message = 2131362752;
 			
 			// aapt resource value: 0x7F0A03C2
-			public const int info_type__txt_message = 2131362754;
+			public const int invisible = 2131362754;
+			
+			// aapt resource value: 0x7F0A03C3
+			public const int inward = 2131362755;
 			
 			// aapt resource value: 0x7F0A03C4
-			public const int invisible = 2131362756;
+			public const int italic = 2131362756;
 			
 			// aapt resource value: 0x7F0A03C5
-			public const int inward = 2131362757;
+			public const int item_touch_helper_previous_elevation = 2131362757;
 			
 			// aapt resource value: 0x7F0A03C6
-			public const int italic = 2131362758;
+			public const int jumpToEnd = 2131362758;
 			
 			// aapt resource value: 0x7F0A03C7
-			public const int item_touch_helper_previous_elevation = 2131362759;
+			public const int jumpToStart = 2131362759;
 			
 			// aapt resource value: 0x7F0A03C8
-			public const int jumpToEnd = 2131362760;
+			public const int labeled = 2131362760;
 			
 			// aapt resource value: 0x7F0A03C9
-			public const int jumpToStart = 2131362761;
+			public const int layout = 2131362761;
 			
 			// aapt resource value: 0x7F0A03CA
-			public const int labeled = 2131362762;
+			public const int left = 2131362762;
 			
 			// aapt resource value: 0x7F0A03CB
-			public const int layout = 2131362763;
+			public const int leftToRight = 2131362763;
 			
 			// aapt resource value: 0x7F0A03CC
-			public const int left = 2131362764;
+			public const int legacy = 2131362764;
 			
 			// aapt resource value: 0x7F0A03CD
-			public const int leftToRight = 2131362765;
+			public const int light = 2131362765;
 			
 			// aapt resource value: 0x7F0A03CE
-			public const int legacy = 2131362766;
+			public const int line1 = 2131362766;
 			
 			// aapt resource value: 0x7F0A03CF
-			public const int light = 2131362767;
+			public const int line3 = 2131362767;
 			
 			// aapt resource value: 0x7F0A03D0
-			public const int line1 = 2131362768;
+			public const int linear = 2131362768;
 			
 			// aapt resource value: 0x7F0A03D1
-			public const int line3 = 2131362769;
+			public const int linear_parent = 2131362769;
 			
 			// aapt resource value: 0x7F0A03D2
-			public const int linear = 2131362770;
+			public const int listMode = 2131362770;
 			
 			// aapt resource value: 0x7F0A03D3
-			public const int linear_parent = 2131362771;
+			public const int list_item = 2131362771;
 			
 			// aapt resource value: 0x7F0A03D4
-			public const int listMode = 2131362772;
+			public const int locale = 2131362772;
 			
 			// aapt resource value: 0x7F0A03D5
-			public const int list_item = 2131362773;
+			public const int lottie_layer_name = 2131362773;
 			
 			// aapt resource value: 0x7F0A03D6
-			public const int locale = 2131362774;
-			
-			// aapt resource value: 0x7F0A03D7
-			public const int lottie_layer_name = 2131362775;
-			
-			// aapt resource value: 0x7F0A03D8
-			public const int ltr = 2131362776;
-			
-			// aapt resource value: 0x7F0A03EA
-			public const int mainitem_description_five = 2131362794;
-			
-			// aapt resource value: 0x7F0A03EB
-			public const int mainitem_description_four = 2131362795;
-			
-			// aapt resource value: 0x7F0A03EC
-			public const int mainitem_description_one = 2131362796;
-			
-			// aapt resource value: 0x7F0A03ED
-			public const int mainitem_description_seven = 2131362797;
-			
-			// aapt resource value: 0x7F0A03EE
-			public const int mainitem_description_six = 2131362798;
-			
-			// aapt resource value: 0x7F0A03EF
-			public const int mainitem_description_three = 2131362799;
-			
-			// aapt resource value: 0x7F0A03F0
-			public const int mainitem_description_two = 2131362800;
-			
-			// aapt resource value: 0x7F0A03F1
-			public const int mainitem_imageView = 2131362801;
-			
-			// aapt resource value: 0x7F0A03F2
-			public const int mainitem_more_five = 2131362802;
-			
-			// aapt resource value: 0x7F0A03F3
-			public const int mainitem_more_four = 2131362803;
-			
-			// aapt resource value: 0x7F0A03F4
-			public const int mainitem_more_one = 2131362804;
-			
-			// aapt resource value: 0x7F0A03F5
-			public const int mainitem_more_seven = 2131362805;
-			
-			// aapt resource value: 0x7F0A03F6
-			public const int mainitem_more_six = 2131362806;
-			
-			// aapt resource value: 0x7F0A03F7
-			public const int mainitem_more_three = 2131362807;
-			
-			// aapt resource value: 0x7F0A03F8
-			public const int mainitem_more_two = 2131362808;
-			
-			// aapt resource value: 0x7F0A03F9
-			public const int mainitem_scrollView = 2131362809;
-			
-			// aapt resource value: 0x7F0A03FA
-			public const int mainitem_title = 2131362810;
-			
-			// aapt resource value: 0x7F0A03FB
-			public const int mainitem_title_five = 2131362811;
-			
-			// aapt resource value: 0x7F0A03FC
-			public const int mainitem_title_four = 2131362812;
-			
-			// aapt resource value: 0x7F0A03FD
-			public const int mainitem_title_one = 2131362813;
-			
-			// aapt resource value: 0x7F0A03FE
-			public const int mainitem_title_seven = 2131362814;
-			
-			// aapt resource value: 0x7F0A03FF
-			public const int mainitem_title_six = 2131362815;
-			
-			// aapt resource value: 0x7F0A0400
-			public const int mainitem_title_three = 2131362816;
-			
-			// aapt resource value: 0x7F0A0401
-			public const int mainitem_title_two = 2131362817;
-			
-			// aapt resource value: 0x7F0A03D9
-			public const int main_carousel_cardview = 2131362777;
-			
-			// aapt resource value: 0x7F0A03DA
-			public const int main_carousel_recyclerView = 2131362778;
-			
-			// aapt resource value: 0x7F0A03DB
-			public const int main_fragment_viewpager = 2131362779;
-			
-			// aapt resource value: 0x7F0A03DC
-			public const int main_fragment_viewpager_next_fab = 2131362780;
-			
-			// aapt resource value: 0x7F0A03E9
-			public const int main_single_itemmap_cardview = 2131362793;
-			
-			// aapt resource value: 0x7F0A03DD
-			public const int main_single_item_directions = 2131362781;
-			
-			// aapt resource value: 0x7F0A03DE
-			public const int main_single_item_end_guideline = 2131362782;
-			
-			// aapt resource value: 0x7F0A03DF
-			public const int main_single_item_floral_imageView = 2131362783;
-			
-			// aapt resource value: 0x7F0A03E0
-			public const int main_single_item_full_map_imageView = 2131362784;
-			
-			// aapt resource value: 0x7F0A03E1
-			public const int main_single_item_goto_map_imageView = 2131362785;
-			
-			// aapt resource value: 0x7F0A03E2
-			public const int main_single_item_image_constraint = 2131362786;
-			
-			// aapt resource value: 0x7F0A03E3
-			public const int main_single_item_image_frame = 2131362787;
-			
-			// aapt resource value: 0x7F0A03E4
-			public const int main_single_item_mainimageView = 2131362788;
-			
-			// aapt resource value: 0x7F0A03E5
-			public const int main_single_item_map_container = 2131362789;
-			
-			// aapt resource value: 0x7F0A03E6
-			public const int main_single_item_scrollView = 2131362790;
-			
-			// aapt resource value: 0x7F0A03E7
-			public const int main_single_item_start_guideline = 2131362791;
+			public const int ltr = 2131362774;
 			
 			// aapt resource value: 0x7F0A03E8
-			public const int main_single_item_welcome_textview = 2131362792;
+			public const int mainitem_description_five = 2131362792;
+			
+			// aapt resource value: 0x7F0A03E9
+			public const int mainitem_description_four = 2131362793;
+			
+			// aapt resource value: 0x7F0A03EA
+			public const int mainitem_description_one = 2131362794;
+			
+			// aapt resource value: 0x7F0A03EB
+			public const int mainitem_description_seven = 2131362795;
+			
+			// aapt resource value: 0x7F0A03EC
+			public const int mainitem_description_six = 2131362796;
+			
+			// aapt resource value: 0x7F0A03ED
+			public const int mainitem_description_three = 2131362797;
+			
+			// aapt resource value: 0x7F0A03EE
+			public const int mainitem_description_two = 2131362798;
+			
+			// aapt resource value: 0x7F0A03EF
+			public const int mainitem_imageView = 2131362799;
+			
+			// aapt resource value: 0x7F0A03F0
+			public const int mainitem_more_five = 2131362800;
+			
+			// aapt resource value: 0x7F0A03F1
+			public const int mainitem_more_four = 2131362801;
+			
+			// aapt resource value: 0x7F0A03F2
+			public const int mainitem_more_one = 2131362802;
+			
+			// aapt resource value: 0x7F0A03F3
+			public const int mainitem_more_seven = 2131362803;
+			
+			// aapt resource value: 0x7F0A03F4
+			public const int mainitem_more_six = 2131362804;
+			
+			// aapt resource value: 0x7F0A03F5
+			public const int mainitem_more_three = 2131362805;
+			
+			// aapt resource value: 0x7F0A03F6
+			public const int mainitem_more_two = 2131362806;
+			
+			// aapt resource value: 0x7F0A03F7
+			public const int mainitem_scrollView = 2131362807;
+			
+			// aapt resource value: 0x7F0A03F8
+			public const int mainitem_title = 2131362808;
+			
+			// aapt resource value: 0x7F0A03F9
+			public const int mainitem_title_five = 2131362809;
+			
+			// aapt resource value: 0x7F0A03FA
+			public const int mainitem_title_four = 2131362810;
+			
+			// aapt resource value: 0x7F0A03FB
+			public const int mainitem_title_one = 2131362811;
+			
+			// aapt resource value: 0x7F0A03FC
+			public const int mainitem_title_seven = 2131362812;
+			
+			// aapt resource value: 0x7F0A03FD
+			public const int mainitem_title_six = 2131362813;
+			
+			// aapt resource value: 0x7F0A03FE
+			public const int mainitem_title_three = 2131362814;
+			
+			// aapt resource value: 0x7F0A03FF
+			public const int mainitem_title_two = 2131362815;
+			
+			// aapt resource value: 0x7F0A03D7
+			public const int main_carousel_cardview = 2131362775;
+			
+			// aapt resource value: 0x7F0A03D8
+			public const int main_carousel_recyclerView = 2131362776;
+			
+			// aapt resource value: 0x7F0A03D9
+			public const int main_fragment_viewpager = 2131362777;
+			
+			// aapt resource value: 0x7F0A03DA
+			public const int main_fragment_viewpager_next_fab = 2131362778;
+			
+			// aapt resource value: 0x7F0A03E7
+			public const int main_single_itemmap_cardview = 2131362791;
+			
+			// aapt resource value: 0x7F0A03DB
+			public const int main_single_item_directions = 2131362779;
+			
+			// aapt resource value: 0x7F0A03DC
+			public const int main_single_item_end_guideline = 2131362780;
+			
+			// aapt resource value: 0x7F0A03DD
+			public const int main_single_item_floral_imageView = 2131362781;
+			
+			// aapt resource value: 0x7F0A03DE
+			public const int main_single_item_full_map_imageView = 2131362782;
+			
+			// aapt resource value: 0x7F0A03DF
+			public const int main_single_item_goto_map_imageView = 2131362783;
+			
+			// aapt resource value: 0x7F0A03E0
+			public const int main_single_item_image_constraint = 2131362784;
+			
+			// aapt resource value: 0x7F0A03E1
+			public const int main_single_item_image_frame = 2131362785;
+			
+			// aapt resource value: 0x7F0A03E2
+			public const int main_single_item_mainimageView = 2131362786;
+			
+			// aapt resource value: 0x7F0A03E3
+			public const int main_single_item_map_container = 2131362787;
+			
+			// aapt resource value: 0x7F0A03E4
+			public const int main_single_item_scrollView = 2131362788;
+			
+			// aapt resource value: 0x7F0A03E5
+			public const int main_single_item_start_guideline = 2131362789;
+			
+			// aapt resource value: 0x7F0A03E6
+			public const int main_single_item_welcome_textview = 2131362790;
+			
+			// aapt resource value: 0x7F0A0400
+			public const int masked = 2131362816;
+			
+			// aapt resource value: 0x7F0A0401
+			public const int match_constraint = 2131362817;
 			
 			// aapt resource value: 0x7F0A0402
-			public const int masked = 2131362818;
+			public const int match_parent = 2131362818;
 			
 			// aapt resource value: 0x7F0A0403
-			public const int match_constraint = 2131362819;
+			public const int material_clock_display = 2131362819;
 			
 			// aapt resource value: 0x7F0A0404
-			public const int match_parent = 2131362820;
+			public const int material_clock_face = 2131362820;
 			
 			// aapt resource value: 0x7F0A0405
-			public const int material_clock_display = 2131362821;
+			public const int material_clock_hand = 2131362821;
 			
 			// aapt resource value: 0x7F0A0406
-			public const int material_clock_face = 2131362822;
+			public const int material_clock_period_am_button = 2131362822;
 			
 			// aapt resource value: 0x7F0A0407
-			public const int material_clock_hand = 2131362823;
+			public const int material_clock_period_pm_button = 2131362823;
 			
 			// aapt resource value: 0x7F0A0408
-			public const int material_clock_period_am_button = 2131362824;
+			public const int material_clock_period_toggle = 2131362824;
 			
 			// aapt resource value: 0x7F0A0409
-			public const int material_clock_period_pm_button = 2131362825;
+			public const int material_hour_text_input = 2131362825;
 			
 			// aapt resource value: 0x7F0A040A
-			public const int material_clock_period_toggle = 2131362826;
+			public const int material_hour_tv = 2131362826;
 			
 			// aapt resource value: 0x7F0A040B
-			public const int material_hour_text_input = 2131362827;
+			public const int material_label = 2131362827;
 			
 			// aapt resource value: 0x7F0A040C
-			public const int material_hour_tv = 2131362828;
+			public const int material_minute_text_input = 2131362828;
 			
 			// aapt resource value: 0x7F0A040D
-			public const int material_label = 2131362829;
+			public const int material_minute_tv = 2131362829;
 			
 			// aapt resource value: 0x7F0A040E
-			public const int material_minute_text_input = 2131362830;
+			public const int material_textinput_timepicker = 2131362830;
 			
 			// aapt resource value: 0x7F0A040F
-			public const int material_minute_tv = 2131362831;
+			public const int material_timepicker_cancel_button = 2131362831;
 			
 			// aapt resource value: 0x7F0A0410
-			public const int material_textinput_timepicker = 2131362832;
+			public const int material_timepicker_container = 2131362832;
 			
 			// aapt resource value: 0x7F0A0411
-			public const int material_timepicker_cancel_button = 2131362833;
+			public const int material_timepicker_edit_text = 2131362833;
 			
 			// aapt resource value: 0x7F0A0412
-			public const int material_timepicker_container = 2131362834;
+			public const int material_timepicker_mode_button = 2131362834;
 			
 			// aapt resource value: 0x7F0A0413
-			public const int material_timepicker_edit_text = 2131362835;
+			public const int material_timepicker_ok_button = 2131362835;
 			
 			// aapt resource value: 0x7F0A0414
-			public const int material_timepicker_mode_button = 2131362836;
+			public const int material_timepicker_view = 2131362836;
 			
 			// aapt resource value: 0x7F0A0415
-			public const int material_timepicker_ok_button = 2131362837;
+			public const int material_value_index = 2131362837;
 			
 			// aapt resource value: 0x7F0A0416
-			public const int material_timepicker_view = 2131362838;
-			
-			// aapt resource value: 0x7F0A0417
-			public const int material_value_index = 2131362839;
-			
-			// aapt resource value: 0x7F0A0418
-			public const int matrix = 2131362840;
-			
-			// aapt resource value: 0x7F0A0470
-			public const int meal_requests_monitor_details_fab = 2131362928;
-			
-			// aapt resource value: 0x7F0A0471
-			public const int meal_requests_monitor_flipper = 2131362929;
-			
-			// aapt resource value: 0x7F0A0472
-			public const int meal_requests_monitor_no_items_text = 2131362930;
-			
-			// aapt resource value: 0x7F0A0473
-			public const int meal_requests_monitor_progress = 2131362931;
-			
-			// aapt resource value: 0x7F0A0474
-			public const int meal_requests_monitor_recyclerView = 2131362932;
-			
-			// aapt resource value: 0x7F0A0475
-			public const int meal_requests_monitor_tabLayout = 2131362933;
-			
-			// aapt resource value: 0x7F0A0419
-			public const int meal_request_basket_bottom_line_view = 2131362841;
-			
-			// aapt resource value: 0x7F0A041A
-			public const int meal_request_basket_constraint = 2131362842;
-			
-			// aapt resource value: 0x7F0A041B
-			public const int meal_request_basket_dummy_checkbox = 2131362843;
-			
-			// aapt resource value: 0x7F0A041C
-			public const int meal_request_basket_meal_location_textview = 2131362844;
-			
-			// aapt resource value: 0x7F0A041D
-			public const int meal_request_basket_notes_edit_text = 2131362845;
-			
-			// aapt resource value: 0x7F0A041E
-			public const int meal_request_basket_order_textview = 2131362846;
-			
-			// aapt resource value: 0x7F0A041F
-			public const int meal_request_basket_radio_group = 2131362847;
-			
-			// aapt resource value: 0x7F0A0420
-			public const int meal_request_basket_recyclerView = 2131362848;
-			
-			// aapt resource value: 0x7F0A0421
-			public const int meal_request_basket_relative_content = 2131362849;
-			
-			// aapt resource value: 0x7F0A0422
-			public const int meal_request_basket_restaurant_checkbox = 2131362850;
-			
-			// aapt resource value: 0x7F0A0423
-			public const int meal_request_basket_room_checkbox = 2131362851;
-			
-			// aapt resource value: 0x7F0A0424
-			public const int meal_request_basket_scroll_view = 2131362852;
-			
-			// aapt resource value: 0x7F0A0425
-			public const int meal_request_basket_submit_meal_request_button = 2131362853;
-			
-			// aapt resource value: 0x7F0A0426
-			public const int meal_request_basket_submit_request_progress = 2131362854;
-			
-			// aapt resource value: 0x7F0A0427
-			public const int meal_request_basket_top_horizontal_view = 2131362855;
-			
-			// aapt resource value: 0x7F0A0428
-			public const int meal_request_basket_total_textview = 2131362856;
-			
-			// aapt resource value: 0x7F0A0429
-			public const int meal_request_category_item_title_textview = 2131362857;
-			
-			// aapt resource value: 0x7F0A042A
-			public const int meal_request_header_item_image_constraint = 2131362858;
-			
-			// aapt resource value: 0x7F0A042B
-			public const int meal_request_header_item_mainimageView = 2131362859;
-			
-			// aapt resource value: 0x7F0A042C
-			public const int meal_request_item_constraint = 2131362860;
-			
-			// aapt resource value: 0x7F0A042D
-			public const int meal_request_item_details_add_to_basket_button = 2131362861;
-			
-			// aapt resource value: 0x7F0A042E
-			public const int meal_request_item_details_add_to_basket_progress = 2131362862;
-			
-			// aapt resource value: 0x7F0A042F
-			public const int meal_request_item_details_bottom_line_view = 2131362863;
-			
-			// aapt resource value: 0x7F0A0430
-			public const int meal_request_item_details_description_text_view = 2131362864;
-			
-			// aapt resource value: 0x7F0A0431
-			public const int meal_request_item_details_details_wrapper = 2131362865;
-			
-			// aapt resource value: 0x7F0A0432
-			public const int meal_request_item_details_imageView_wrapper = 2131362866;
-			
-			// aapt resource value: 0x7F0A0433
-			public const int meal_request_item_details_image_view_add = 2131362867;
-			
-			// aapt resource value: 0x7F0A0434
-			public const int meal_request_item_details_image_view_loading = 2131362868;
-			
-			// aapt resource value: 0x7F0A0435
-			public const int meal_request_item_details_image_view_main = 2131362869;
-			
-			// aapt resource value: 0x7F0A0436
-			public const int meal_request_item_details_image_view_remove = 2131362870;
-			
-			// aapt resource value: 0x7F0A0438
-			public const int meal_request_item_details_notes_edit_text = 2131362872;
-			
-			// aapt resource value: 0x7F0A0437
-			public const int meal_request_item_details_not_available_text_view = 2131362871;
-			
-			// aapt resource value: 0x7F0A0439
-			public const int meal_request_item_details_relative_layout = 2131362873;
-			
-			// aapt resource value: 0x7F0A043A
-			public const int meal_request_item_details_scroll_view = 2131362874;
-			
-			// aapt resource value: 0x7F0A043B
-			public const int meal_request_item_details_sub_total_text_view = 2131362875;
-			
-			// aapt resource value: 0x7F0A043C
-			public const int meal_request_item_details_title_text_view = 2131362876;
-			
-			// aapt resource value: 0x7F0A043D
-			public const int meal_request_item_details_top_line_view = 2131362877;
-			
-			// aapt resource value: 0x7F0A043E
-			public const int meal_request_item_details_total_text_view = 2131362878;
-			
-			// aapt resource value: 0x7F0A043F
-			public const int meal_request_item_price_textview = 2131362879;
-			
-			// aapt resource value: 0x7F0A0440
-			public const int meal_request_item_short_description_textview = 2131362880;
-			
-			// aapt resource value: 0x7F0A0441
-			public const int meal_request_item_title_textview = 2131362881;
-			
-			// aapt resource value: 0x7F0A0442
-			public const int meal_request_monitor_item_button_A = 2131362882;
-			
-			// aapt resource value: 0x7F0A0443
-			public const int meal_request_monitor_item_button_A_progress_bar = 2131362883;
-			
-			// aapt resource value: 0x7F0A0444
-			public const int meal_request_monitor_item_button_B = 2131362884;
-			
-			// aapt resource value: 0x7F0A0445
-			public const int meal_request_monitor_item_button_B_progress_bar = 2131362885;
-			
-			// aapt resource value: 0x7F0A0446
-			public const int meal_request_monitor_item_error_image = 2131362886;
-			
-			// aapt resource value: 0x7F0A0447
-			public const int meal_request_monitor_item_image = 2131362887;
-			
-			// aapt resource value: 0x7F0A0448
-			public const int meal_request_monitor_item_request_time_textview = 2131362888;
-			
-			// aapt resource value: 0x7F0A0449
-			public const int meal_request_monitor_item_reservationId_textview = 2131362889;
-			
-			// aapt resource value: 0x7F0A044A
-			public const int meal_request_monitor_item_scheduletime_textview = 2131362890;
-			
-			// aapt resource value: 0x7F0A044B
-			public const int meal_request_monitor_item_status_textview = 2131362891;
-			
-			// aapt resource value: 0x7F0A044C
-			public const int meal_request_monitor_item_vertical_guideline_1 = 2131362892;
-			
-			// aapt resource value: 0x7F0A044D
-			public const int meal_request_monitor_item_vertical_guideline_2 = 2131362893;
-			
-			// aapt resource value: 0x7F0A044E
-			public const int meal_request_monitor_menu_add_category_fab = 2131362894;
-			
-			// aapt resource value: 0x7F0A044F
-			public const int meal_request_monitor_menu_add_category_item_fab = 2131362895;
-			
-			// aapt resource value: 0x7F0A0450
-			public const int meal_request_monitor_menu_add_fab = 2131362896;
-			
-			// aapt resource value: 0x7F0A0451
-			public const int meal_request_monitor_menu_buttons_wrapper = 2131362897;
-			
-			// aapt resource value: 0x7F0A0452
-			public const int meal_request_monitor_menu_cancel_button = 2131362898;
-			
-			// aapt resource value: 0x7F0A0453
-			public const int meal_request_monitor_menu_category_item_title_textview = 2131362899;
-			
-			// aapt resource value: 0x7F0A0454
-			public const int meal_request_monitor_menu_constraint = 2131362900;
-			
-			// aapt resource value: 0x7F0A0455
-			public const int meal_request_monitor_menu_guideline = 2131362901;
-			
-			// aapt resource value: 0x7F0A0456
-			public const int meal_request_monitor_menu_item_delete_image_view = 2131362902;
-			
-			// aapt resource value: 0x7F0A0457
-			public const int meal_request_monitor_menu_item_guideline = 2131362903;
-			
-			// aapt resource value: 0x7F0A0458
-			public const int meal_request_monitor_menu_item_is_available_checkbox = 2131362904;
-			
-			// aapt resource value: 0x7F0A0459
-			public const int meal_request_monitor_menu_item_long_description_textview = 2131362905;
-			
-			// aapt resource value: 0x7F0A045A
-			public const int meal_request_monitor_menu_item_price_textview = 2131362906;
-			
-			// aapt resource value: 0x7F0A045B
-			public const int meal_request_monitor_menu_item_short_description_textview = 2131362907;
-			
-			// aapt resource value: 0x7F0A045C
-			public const int meal_request_monitor_menu_item_title_textview = 2131362908;
-			
-			// aapt resource value: 0x7F0A045D
-			public const int meal_request_monitor_menu_progressbar_loading = 2131362909;
-			
-			// aapt resource value: 0x7F0A045E
-			public const int meal_request_monitor_menu_recyclerView = 2131362910;
-			
-			// aapt resource value: 0x7F0A045F
-			public const int meal_request_monitor_menu_relative_content = 2131362911;
-			
-			// aapt resource value: 0x7F0A0460
-			public const int meal_request_monitor_menu_submit_button = 2131362912;
-			
-			// aapt resource value: 0x7F0A0461
-			public const int meal_request_monitor_menu_submit_progress = 2131362913;
-			
-			// aapt resource value: 0x7F0A0462
-			public const int meal_request_monitor_menu_txt_message = 2131362914;
-			
-			// aapt resource value: 0x7F0A0463
-			public const int meal_request_order_item_linear_layout = 2131362915;
-			
-			// aapt resource value: 0x7F0A0464
-			public const int meal_request_order_item_notes_textview = 2131362916;
-			
-			// aapt resource value: 0x7F0A0465
-			public const int meal_request_order_item_price_textview = 2131362917;
-			
-			// aapt resource value: 0x7F0A0466
-			public const int meal_request_order_item_quantity_textview = 2131362918;
-			
-			// aapt resource value: 0x7F0A0467
-			public const int meal_request_order_item_remove_item_textview = 2131362919;
-			
-			// aapt resource value: 0x7F0A0468
-			public const int meal_request_order_item_title_textview = 2131362920;
-			
-			// aapt resource value: 0x7F0A0469
-			public const int meal_request_single_item_fab_badge = 2131362921;
-			
-			// aapt resource value: 0x7F0A046A
-			public const int meal_request_single_item_fab_constraint = 2131362922;
-			
-			// aapt resource value: 0x7F0A046B
-			public const int meal_request_single_item_fragment_progressbar_loading = 2131362923;
-			
-			// aapt resource value: 0x7F0A046C
-			public const int meal_request_single_item_fragment_txt_message = 2131362924;
-			
-			// aapt resource value: 0x7F0A046D
-			public const int meal_request_single_item_go_to_basket_fab = 2131362925;
+			public const int matrix = 2131362838;
 			
 			// aapt resource value: 0x7F0A046E
-			public const int meal_request_single_item_recyclerView = 2131362926;
+			public const int meal_requests_monitor_details_fab = 2131362926;
 			
 			// aapt resource value: 0x7F0A046F
-			public const int meal_request_single_item_tabLayout = 2131362927;
+			public const int meal_requests_monitor_flipper = 2131362927;
+			
+			// aapt resource value: 0x7F0A0470
+			public const int meal_requests_monitor_no_items_text = 2131362928;
+			
+			// aapt resource value: 0x7F0A0471
+			public const int meal_requests_monitor_progress = 2131362929;
+			
+			// aapt resource value: 0x7F0A0472
+			public const int meal_requests_monitor_recyclerView = 2131362930;
+			
+			// aapt resource value: 0x7F0A0473
+			public const int meal_requests_monitor_tabLayout = 2131362931;
+			
+			// aapt resource value: 0x7F0A0417
+			public const int meal_request_basket_bottom_line_view = 2131362839;
+			
+			// aapt resource value: 0x7F0A0418
+			public const int meal_request_basket_constraint = 2131362840;
+			
+			// aapt resource value: 0x7F0A0419
+			public const int meal_request_basket_dummy_checkbox = 2131362841;
+			
+			// aapt resource value: 0x7F0A041A
+			public const int meal_request_basket_meal_location_textview = 2131362842;
+			
+			// aapt resource value: 0x7F0A041B
+			public const int meal_request_basket_notes_edit_text = 2131362843;
+			
+			// aapt resource value: 0x7F0A041C
+			public const int meal_request_basket_order_textview = 2131362844;
+			
+			// aapt resource value: 0x7F0A041D
+			public const int meal_request_basket_radio_group = 2131362845;
+			
+			// aapt resource value: 0x7F0A041E
+			public const int meal_request_basket_recyclerView = 2131362846;
+			
+			// aapt resource value: 0x7F0A041F
+			public const int meal_request_basket_relative_content = 2131362847;
+			
+			// aapt resource value: 0x7F0A0420
+			public const int meal_request_basket_restaurant_checkbox = 2131362848;
+			
+			// aapt resource value: 0x7F0A0421
+			public const int meal_request_basket_room_checkbox = 2131362849;
+			
+			// aapt resource value: 0x7F0A0422
+			public const int meal_request_basket_scroll_view = 2131362850;
+			
+			// aapt resource value: 0x7F0A0423
+			public const int meal_request_basket_submit_meal_request_button = 2131362851;
+			
+			// aapt resource value: 0x7F0A0424
+			public const int meal_request_basket_submit_request_progress = 2131362852;
+			
+			// aapt resource value: 0x7F0A0425
+			public const int meal_request_basket_top_horizontal_view = 2131362853;
+			
+			// aapt resource value: 0x7F0A0426
+			public const int meal_request_basket_total_textview = 2131362854;
+			
+			// aapt resource value: 0x7F0A0427
+			public const int meal_request_category_item_title_textview = 2131362855;
+			
+			// aapt resource value: 0x7F0A0428
+			public const int meal_request_header_item_image_constraint = 2131362856;
+			
+			// aapt resource value: 0x7F0A0429
+			public const int meal_request_header_item_mainimageView = 2131362857;
+			
+			// aapt resource value: 0x7F0A042A
+			public const int meal_request_item_constraint = 2131362858;
+			
+			// aapt resource value: 0x7F0A042B
+			public const int meal_request_item_details_add_to_basket_button = 2131362859;
+			
+			// aapt resource value: 0x7F0A042C
+			public const int meal_request_item_details_add_to_basket_progress = 2131362860;
+			
+			// aapt resource value: 0x7F0A042D
+			public const int meal_request_item_details_bottom_line_view = 2131362861;
+			
+			// aapt resource value: 0x7F0A042E
+			public const int meal_request_item_details_description_text_view = 2131362862;
+			
+			// aapt resource value: 0x7F0A042F
+			public const int meal_request_item_details_details_wrapper = 2131362863;
+			
+			// aapt resource value: 0x7F0A0430
+			public const int meal_request_item_details_imageView_wrapper = 2131362864;
+			
+			// aapt resource value: 0x7F0A0431
+			public const int meal_request_item_details_image_view_add = 2131362865;
+			
+			// aapt resource value: 0x7F0A0432
+			public const int meal_request_item_details_image_view_loading = 2131362866;
+			
+			// aapt resource value: 0x7F0A0433
+			public const int meal_request_item_details_image_view_main = 2131362867;
+			
+			// aapt resource value: 0x7F0A0434
+			public const int meal_request_item_details_image_view_remove = 2131362868;
+			
+			// aapt resource value: 0x7F0A0436
+			public const int meal_request_item_details_notes_edit_text = 2131362870;
+			
+			// aapt resource value: 0x7F0A0435
+			public const int meal_request_item_details_not_available_text_view = 2131362869;
+			
+			// aapt resource value: 0x7F0A0437
+			public const int meal_request_item_details_relative_layout = 2131362871;
+			
+			// aapt resource value: 0x7F0A0438
+			public const int meal_request_item_details_scroll_view = 2131362872;
+			
+			// aapt resource value: 0x7F0A0439
+			public const int meal_request_item_details_sub_total_text_view = 2131362873;
+			
+			// aapt resource value: 0x7F0A043A
+			public const int meal_request_item_details_title_text_view = 2131362874;
+			
+			// aapt resource value: 0x7F0A043B
+			public const int meal_request_item_details_top_line_view = 2131362875;
+			
+			// aapt resource value: 0x7F0A043C
+			public const int meal_request_item_details_total_text_view = 2131362876;
+			
+			// aapt resource value: 0x7F0A043D
+			public const int meal_request_item_price_textview = 2131362877;
+			
+			// aapt resource value: 0x7F0A043E
+			public const int meal_request_item_short_description_textview = 2131362878;
+			
+			// aapt resource value: 0x7F0A043F
+			public const int meal_request_item_title_textview = 2131362879;
+			
+			// aapt resource value: 0x7F0A0440
+			public const int meal_request_monitor_item_button_A = 2131362880;
+			
+			// aapt resource value: 0x7F0A0441
+			public const int meal_request_monitor_item_button_A_progress_bar = 2131362881;
+			
+			// aapt resource value: 0x7F0A0442
+			public const int meal_request_monitor_item_button_B = 2131362882;
+			
+			// aapt resource value: 0x7F0A0443
+			public const int meal_request_monitor_item_button_B_progress_bar = 2131362883;
+			
+			// aapt resource value: 0x7F0A0444
+			public const int meal_request_monitor_item_error_image = 2131362884;
+			
+			// aapt resource value: 0x7F0A0445
+			public const int meal_request_monitor_item_image = 2131362885;
+			
+			// aapt resource value: 0x7F0A0446
+			public const int meal_request_monitor_item_request_time_textview = 2131362886;
+			
+			// aapt resource value: 0x7F0A0447
+			public const int meal_request_monitor_item_reservationId_textview = 2131362887;
+			
+			// aapt resource value: 0x7F0A0448
+			public const int meal_request_monitor_item_scheduletime_textview = 2131362888;
+			
+			// aapt resource value: 0x7F0A0449
+			public const int meal_request_monitor_item_status_textview = 2131362889;
+			
+			// aapt resource value: 0x7F0A044A
+			public const int meal_request_monitor_item_vertical_guideline_1 = 2131362890;
+			
+			// aapt resource value: 0x7F0A044B
+			public const int meal_request_monitor_item_vertical_guideline_2 = 2131362891;
+			
+			// aapt resource value: 0x7F0A044C
+			public const int meal_request_monitor_menu_add_category_fab = 2131362892;
+			
+			// aapt resource value: 0x7F0A044D
+			public const int meal_request_monitor_menu_add_category_item_fab = 2131362893;
+			
+			// aapt resource value: 0x7F0A044E
+			public const int meal_request_monitor_menu_add_fab = 2131362894;
+			
+			// aapt resource value: 0x7F0A044F
+			public const int meal_request_monitor_menu_buttons_wrapper = 2131362895;
+			
+			// aapt resource value: 0x7F0A0450
+			public const int meal_request_monitor_menu_cancel_button = 2131362896;
+			
+			// aapt resource value: 0x7F0A0451
+			public const int meal_request_monitor_menu_category_item_title_textview = 2131362897;
+			
+			// aapt resource value: 0x7F0A0452
+			public const int meal_request_monitor_menu_constraint = 2131362898;
+			
+			// aapt resource value: 0x7F0A0453
+			public const int meal_request_monitor_menu_guideline = 2131362899;
+			
+			// aapt resource value: 0x7F0A0454
+			public const int meal_request_monitor_menu_item_delete_image_view = 2131362900;
+			
+			// aapt resource value: 0x7F0A0455
+			public const int meal_request_monitor_menu_item_guideline = 2131362901;
+			
+			// aapt resource value: 0x7F0A0456
+			public const int meal_request_monitor_menu_item_is_available_checkbox = 2131362902;
+			
+			// aapt resource value: 0x7F0A0457
+			public const int meal_request_monitor_menu_item_long_description_textview = 2131362903;
+			
+			// aapt resource value: 0x7F0A0458
+			public const int meal_request_monitor_menu_item_price_textview = 2131362904;
+			
+			// aapt resource value: 0x7F0A0459
+			public const int meal_request_monitor_menu_item_short_description_textview = 2131362905;
+			
+			// aapt resource value: 0x7F0A045A
+			public const int meal_request_monitor_menu_item_title_textview = 2131362906;
+			
+			// aapt resource value: 0x7F0A045B
+			public const int meal_request_monitor_menu_progressbar_loading = 2131362907;
+			
+			// aapt resource value: 0x7F0A045C
+			public const int meal_request_monitor_menu_recyclerView = 2131362908;
+			
+			// aapt resource value: 0x7F0A045D
+			public const int meal_request_monitor_menu_relative_content = 2131362909;
+			
+			// aapt resource value: 0x7F0A045E
+			public const int meal_request_monitor_menu_submit_button = 2131362910;
+			
+			// aapt resource value: 0x7F0A045F
+			public const int meal_request_monitor_menu_submit_progress = 2131362911;
+			
+			// aapt resource value: 0x7F0A0460
+			public const int meal_request_monitor_menu_txt_message = 2131362912;
+			
+			// aapt resource value: 0x7F0A0461
+			public const int meal_request_order_item_linear_layout = 2131362913;
+			
+			// aapt resource value: 0x7F0A0462
+			public const int meal_request_order_item_notes_textview = 2131362914;
+			
+			// aapt resource value: 0x7F0A0463
+			public const int meal_request_order_item_price_textview = 2131362915;
+			
+			// aapt resource value: 0x7F0A0464
+			public const int meal_request_order_item_quantity_textview = 2131362916;
+			
+			// aapt resource value: 0x7F0A0465
+			public const int meal_request_order_item_remove_item_textview = 2131362917;
+			
+			// aapt resource value: 0x7F0A0466
+			public const int meal_request_order_item_title_textview = 2131362918;
+			
+			// aapt resource value: 0x7F0A0467
+			public const int meal_request_single_item_fab_badge = 2131362919;
+			
+			// aapt resource value: 0x7F0A0468
+			public const int meal_request_single_item_fab_constraint = 2131362920;
+			
+			// aapt resource value: 0x7F0A0469
+			public const int meal_request_single_item_fragment_progressbar_loading = 2131362921;
+			
+			// aapt resource value: 0x7F0A046A
+			public const int meal_request_single_item_fragment_txt_message = 2131362922;
+			
+			// aapt resource value: 0x7F0A046B
+			public const int meal_request_single_item_go_to_basket_fab = 2131362923;
+			
+			// aapt resource value: 0x7F0A046C
+			public const int meal_request_single_item_recyclerView = 2131362924;
+			
+			// aapt resource value: 0x7F0A046D
+			public const int meal_request_single_item_tabLayout = 2131362925;
+			
+			// aapt resource value: 0x7F0A0474
+			public const int media_actions = 2131362932;
+			
+			// aapt resource value: 0x7F0A0475
+			public const int media_controller_compat_view_tag = 2131362933;
 			
 			// aapt resource value: 0x7F0A0476
-			public const int media_actions = 2131362934;
-			
-			// aapt resource value: 0x7F0A0477
-			public const int media_controller_compat_view_tag = 2131362935;
-			
-			// aapt resource value: 0x7F0A0478
-			public const int message = 2131362936;
+			public const int message = 2131362934;
 			
 			// aapt resource value: 0x7F0A0005
 			public const int META = 2131361797;
 			
+			// aapt resource value: 0x7F0A0477
+			public const int middle = 2131362935;
+			
+			// aapt resource value: 0x7F0A0478
+			public const int mini = 2131362936;
+			
 			// aapt resource value: 0x7F0A0479
-			public const int middle = 2131362937;
+			public const int month_grid = 2131362937;
 			
 			// aapt resource value: 0x7F0A047A
-			public const int mini = 2131362938;
+			public const int month_navigation_bar = 2131362938;
 			
 			// aapt resource value: 0x7F0A047B
-			public const int month_grid = 2131362939;
+			public const int month_navigation_fragment_toggle = 2131362939;
 			
 			// aapt resource value: 0x7F0A047C
-			public const int month_navigation_bar = 2131362940;
+			public const int month_navigation_next = 2131362940;
 			
 			// aapt resource value: 0x7F0A047D
-			public const int month_navigation_fragment_toggle = 2131362941;
+			public const int month_navigation_previous = 2131362941;
 			
 			// aapt resource value: 0x7F0A047E
-			public const int month_navigation_next = 2131362942;
+			public const int month_title = 2131362942;
 			
 			// aapt resource value: 0x7F0A047F
-			public const int month_navigation_previous = 2131362943;
+			public const int motion_base = 2131362943;
 			
 			// aapt resource value: 0x7F0A0480
-			public const int month_title = 2131362944;
+			public const int mr_art = 2131362944;
 			
 			// aapt resource value: 0x7F0A0481
-			public const int motion_base = 2131362945;
+			public const int mr_cast_checkbox = 2131362945;
 			
 			// aapt resource value: 0x7F0A0482
-			public const int mr_art = 2131362946;
+			public const int mr_cast_close_button = 2131362946;
 			
 			// aapt resource value: 0x7F0A0483
-			public const int mr_cast_checkbox = 2131362947;
+			public const int mr_cast_divider = 2131362947;
 			
 			// aapt resource value: 0x7F0A0484
-			public const int mr_cast_close_button = 2131362948;
+			public const int mr_cast_group_icon = 2131362948;
 			
 			// aapt resource value: 0x7F0A0485
-			public const int mr_cast_divider = 2131362949;
+			public const int mr_cast_group_name = 2131362949;
 			
 			// aapt resource value: 0x7F0A0486
-			public const int mr_cast_group_icon = 2131362950;
+			public const int mr_cast_group_progress_bar = 2131362950;
 			
 			// aapt resource value: 0x7F0A0487
-			public const int mr_cast_group_name = 2131362951;
+			public const int mr_cast_header_name = 2131362951;
 			
 			// aapt resource value: 0x7F0A0488
-			public const int mr_cast_group_progress_bar = 2131362952;
+			public const int mr_cast_list = 2131362952;
 			
 			// aapt resource value: 0x7F0A0489
-			public const int mr_cast_header_name = 2131362953;
+			public const int mr_cast_meta_art = 2131362953;
 			
 			// aapt resource value: 0x7F0A048A
-			public const int mr_cast_list = 2131362954;
+			public const int mr_cast_meta_background = 2131362954;
 			
 			// aapt resource value: 0x7F0A048B
-			public const int mr_cast_meta_art = 2131362955;
+			public const int mr_cast_meta_black_scrim = 2131362955;
 			
 			// aapt resource value: 0x7F0A048C
-			public const int mr_cast_meta_background = 2131362956;
+			public const int mr_cast_meta_subtitle = 2131362956;
 			
 			// aapt resource value: 0x7F0A048D
-			public const int mr_cast_meta_black_scrim = 2131362957;
+			public const int mr_cast_meta_title = 2131362957;
 			
 			// aapt resource value: 0x7F0A048E
-			public const int mr_cast_meta_subtitle = 2131362958;
+			public const int mr_cast_mute_button = 2131362958;
 			
 			// aapt resource value: 0x7F0A048F
-			public const int mr_cast_meta_title = 2131362959;
+			public const int mr_cast_route_icon = 2131362959;
 			
 			// aapt resource value: 0x7F0A0490
-			public const int mr_cast_mute_button = 2131362960;
+			public const int mr_cast_route_name = 2131362960;
 			
 			// aapt resource value: 0x7F0A0491
-			public const int mr_cast_route_icon = 2131362961;
+			public const int mr_cast_route_progress_bar = 2131362961;
 			
 			// aapt resource value: 0x7F0A0492
-			public const int mr_cast_route_name = 2131362962;
+			public const int mr_cast_stop_button = 2131362962;
 			
 			// aapt resource value: 0x7F0A0493
-			public const int mr_cast_route_progress_bar = 2131362963;
+			public const int mr_cast_volume_layout = 2131362963;
 			
 			// aapt resource value: 0x7F0A0494
-			public const int mr_cast_stop_button = 2131362964;
+			public const int mr_cast_volume_slider = 2131362964;
 			
 			// aapt resource value: 0x7F0A0495
-			public const int mr_cast_volume_layout = 2131362965;
+			public const int mr_chooser_list = 2131362965;
 			
 			// aapt resource value: 0x7F0A0496
-			public const int mr_cast_volume_slider = 2131362966;
+			public const int mr_chooser_route_desc = 2131362966;
 			
 			// aapt resource value: 0x7F0A0497
-			public const int mr_chooser_list = 2131362967;
+			public const int mr_chooser_route_icon = 2131362967;
 			
 			// aapt resource value: 0x7F0A0498
-			public const int mr_chooser_route_desc = 2131362968;
+			public const int mr_chooser_route_name = 2131362968;
 			
 			// aapt resource value: 0x7F0A0499
-			public const int mr_chooser_route_icon = 2131362969;
+			public const int mr_chooser_route_progress_bar = 2131362969;
 			
 			// aapt resource value: 0x7F0A049A
-			public const int mr_chooser_route_name = 2131362970;
+			public const int mr_chooser_title = 2131362970;
 			
 			// aapt resource value: 0x7F0A049B
-			public const int mr_chooser_route_progress_bar = 2131362971;
+			public const int mr_close = 2131362971;
 			
 			// aapt resource value: 0x7F0A049C
-			public const int mr_chooser_title = 2131362972;
+			public const int mr_control_divider = 2131362972;
 			
 			// aapt resource value: 0x7F0A049D
-			public const int mr_close = 2131362973;
+			public const int mr_control_playback_ctrl = 2131362973;
 			
 			// aapt resource value: 0x7F0A049E
-			public const int mr_control_divider = 2131362974;
+			public const int mr_control_subtitle = 2131362974;
 			
 			// aapt resource value: 0x7F0A049F
-			public const int mr_control_playback_ctrl = 2131362975;
+			public const int mr_control_title = 2131362975;
 			
 			// aapt resource value: 0x7F0A04A0
-			public const int mr_control_subtitle = 2131362976;
+			public const int mr_control_title_container = 2131362976;
 			
 			// aapt resource value: 0x7F0A04A1
-			public const int mr_control_title = 2131362977;
+			public const int mr_custom_control = 2131362977;
 			
 			// aapt resource value: 0x7F0A04A2
-			public const int mr_control_title_container = 2131362978;
+			public const int mr_default_control = 2131362978;
 			
 			// aapt resource value: 0x7F0A04A3
-			public const int mr_custom_control = 2131362979;
+			public const int mr_dialog_area = 2131362979;
 			
 			// aapt resource value: 0x7F0A04A4
-			public const int mr_default_control = 2131362980;
+			public const int mr_expandable_area = 2131362980;
 			
 			// aapt resource value: 0x7F0A04A5
-			public const int mr_dialog_area = 2131362981;
+			public const int mr_group_expand_collapse = 2131362981;
 			
 			// aapt resource value: 0x7F0A04A6
-			public const int mr_expandable_area = 2131362982;
+			public const int mr_group_volume_route_name = 2131362982;
 			
 			// aapt resource value: 0x7F0A04A7
-			public const int mr_group_expand_collapse = 2131362983;
+			public const int mr_media_main_control = 2131362983;
 			
 			// aapt resource value: 0x7F0A04A8
-			public const int mr_group_volume_route_name = 2131362984;
+			public const int mr_name = 2131362984;
 			
 			// aapt resource value: 0x7F0A04A9
-			public const int mr_media_main_control = 2131362985;
+			public const int mr_picker_close_button = 2131362985;
 			
 			// aapt resource value: 0x7F0A04AA
-			public const int mr_name = 2131362986;
+			public const int mr_picker_header_name = 2131362986;
 			
 			// aapt resource value: 0x7F0A04AB
-			public const int mr_picker_close_button = 2131362987;
+			public const int mr_picker_list = 2131362987;
 			
 			// aapt resource value: 0x7F0A04AC
-			public const int mr_picker_header_name = 2131362988;
+			public const int mr_picker_route_icon = 2131362988;
 			
 			// aapt resource value: 0x7F0A04AD
-			public const int mr_picker_list = 2131362989;
+			public const int mr_picker_route_name = 2131362989;
 			
 			// aapt resource value: 0x7F0A04AE
-			public const int mr_picker_route_icon = 2131362990;
+			public const int mr_picker_route_progress_bar = 2131362990;
 			
 			// aapt resource value: 0x7F0A04AF
-			public const int mr_picker_route_name = 2131362991;
+			public const int mr_playback_control = 2131362991;
 			
 			// aapt resource value: 0x7F0A04B0
-			public const int mr_picker_route_progress_bar = 2131362992;
+			public const int mr_title_bar = 2131362992;
 			
 			// aapt resource value: 0x7F0A04B1
-			public const int mr_playback_control = 2131362993;
+			public const int mr_volume_control = 2131362993;
 			
 			// aapt resource value: 0x7F0A04B2
-			public const int mr_title_bar = 2131362994;
+			public const int mr_volume_group_list = 2131362994;
 			
 			// aapt resource value: 0x7F0A04B3
-			public const int mr_volume_control = 2131362995;
+			public const int mr_volume_item_icon = 2131362995;
 			
 			// aapt resource value: 0x7F0A04B4
-			public const int mr_volume_group_list = 2131362996;
+			public const int mr_volume_slider = 2131362996;
 			
 			// aapt resource value: 0x7F0A04B5
-			public const int mr_volume_item_icon = 2131362997;
-			
-			// aapt resource value: 0x7F0A04B6
-			public const int mr_volume_slider = 2131362998;
+			public const int mtrl_anchor_parent = 2131362997;
 			
 			// aapt resource value: 0x7F0A04B7
-			public const int mtrl_anchor_parent = 2131362999;
+			public const int mtrl_calendar_days_of_week = 2131362999;
 			
-			// aapt resource value: 0x7F0A04B9
-			public const int mtrl_calendar_days_of_week = 2131363001;
+			// aapt resource value: 0x7F0A04B6
+			public const int mtrl_calendar_day_selector_frame = 2131362998;
 			
 			// aapt resource value: 0x7F0A04B8
-			public const int mtrl_calendar_day_selector_frame = 2131363000;
+			public const int mtrl_calendar_frame = 2131363000;
+			
+			// aapt resource value: 0x7F0A04B9
+			public const int mtrl_calendar_main_pane = 2131363001;
 			
 			// aapt resource value: 0x7F0A04BA
-			public const int mtrl_calendar_frame = 2131363002;
+			public const int mtrl_calendar_months = 2131363002;
 			
 			// aapt resource value: 0x7F0A04BB
-			public const int mtrl_calendar_main_pane = 2131363003;
+			public const int mtrl_calendar_selection_frame = 2131363003;
 			
 			// aapt resource value: 0x7F0A04BC
-			public const int mtrl_calendar_months = 2131363004;
+			public const int mtrl_calendar_text_input_frame = 2131363004;
 			
 			// aapt resource value: 0x7F0A04BD
-			public const int mtrl_calendar_selection_frame = 2131363005;
+			public const int mtrl_calendar_year_selector_frame = 2131363005;
 			
 			// aapt resource value: 0x7F0A04BE
-			public const int mtrl_calendar_text_input_frame = 2131363006;
+			public const int mtrl_card_checked_layer_id = 2131363006;
 			
 			// aapt resource value: 0x7F0A04BF
-			public const int mtrl_calendar_year_selector_frame = 2131363007;
+			public const int mtrl_child_content_container = 2131363007;
 			
 			// aapt resource value: 0x7F0A04C0
-			public const int mtrl_card_checked_layer_id = 2131363008;
+			public const int mtrl_internal_children_alpha_tag = 2131363008;
 			
 			// aapt resource value: 0x7F0A04C1
-			public const int mtrl_child_content_container = 2131363009;
+			public const int mtrl_motion_snapshot_view = 2131363009;
 			
 			// aapt resource value: 0x7F0A04C2
-			public const int mtrl_internal_children_alpha_tag = 2131363010;
+			public const int mtrl_picker_fullscreen = 2131363010;
 			
 			// aapt resource value: 0x7F0A04C3
-			public const int mtrl_motion_snapshot_view = 2131363011;
+			public const int mtrl_picker_header = 2131363011;
 			
 			// aapt resource value: 0x7F0A04C4
-			public const int mtrl_picker_fullscreen = 2131363012;
+			public const int mtrl_picker_header_selection_text = 2131363012;
 			
 			// aapt resource value: 0x7F0A04C5
-			public const int mtrl_picker_header = 2131363013;
+			public const int mtrl_picker_header_title_and_selection = 2131363013;
 			
 			// aapt resource value: 0x7F0A04C6
-			public const int mtrl_picker_header_selection_text = 2131363014;
+			public const int mtrl_picker_header_toggle = 2131363014;
 			
 			// aapt resource value: 0x7F0A04C7
-			public const int mtrl_picker_header_title_and_selection = 2131363015;
+			public const int mtrl_picker_text_input_date = 2131363015;
 			
 			// aapt resource value: 0x7F0A04C8
-			public const int mtrl_picker_header_toggle = 2131363016;
+			public const int mtrl_picker_text_input_range_end = 2131363016;
 			
 			// aapt resource value: 0x7F0A04C9
-			public const int mtrl_picker_text_input_date = 2131363017;
+			public const int mtrl_picker_text_input_range_start = 2131363017;
 			
 			// aapt resource value: 0x7F0A04CA
-			public const int mtrl_picker_text_input_range_end = 2131363018;
+			public const int mtrl_picker_title_text = 2131363018;
 			
 			// aapt resource value: 0x7F0A04CB
-			public const int mtrl_picker_text_input_range_start = 2131363019;
+			public const int mtrl_view_tag_bottom_padding = 2131363019;
 			
 			// aapt resource value: 0x7F0A04CC
-			public const int mtrl_picker_title_text = 2131363020;
-			
-			// aapt resource value: 0x7F0A04CD
-			public const int mtrl_view_tag_bottom_padding = 2131363021;
-			
-			// aapt resource value: 0x7F0A04CE
-			public const int multiply = 2131363022;
-			
-			// aapt resource value: 0x7F0A04D7
-			public const int navigation_bar_item_active_indicator_view = 2131363031;
-			
-			// aapt resource value: 0x7F0A04D8
-			public const int navigation_bar_item_icon_container = 2131363032;
-			
-			// aapt resource value: 0x7F0A04D9
-			public const int navigation_bar_item_icon_view = 2131363033;
-			
-			// aapt resource value: 0x7F0A04DA
-			public const int navigation_bar_item_labels_group = 2131363034;
-			
-			// aapt resource value: 0x7F0A04DB
-			public const int navigation_bar_item_large_label_view = 2131363035;
-			
-			// aapt resource value: 0x7F0A04DC
-			public const int navigation_bar_item_small_label_view = 2131363036;
-			
-			// aapt resource value: 0x7F0A04DD
-			public const int navigation_header_container = 2131363037;
-			
-			// aapt resource value: 0x7F0A04CF
-			public const int nav_account = 2131363023;
-			
-			// aapt resource value: 0x7F0A04D0
-			public const int nav_events = 2131363024;
-			
-			// aapt resource value: 0x7F0A04D1
-			public const int nav_home = 2131363025;
-			
-			// aapt resource value: 0x7F0A04D2
-			public const int nav_info = 2131363026;
-			
-			// aapt resource value: 0x7F0A04D3
-			public const int nav_mykonos = 2131363027;
-			
-			// aapt resource value: 0x7F0A04D4
-			public const int nav_services = 2131363028;
+			public const int multiply = 2131363020;
 			
 			// aapt resource value: 0x7F0A04D5
-			public const int nav_thingstodo = 2131363029;
+			public const int navigation_bar_item_active_indicator_view = 2131363029;
 			
 			// aapt resource value: 0x7F0A04D6
-			public const int nav_thingstodomap = 2131363030;
+			public const int navigation_bar_item_icon_container = 2131363030;
+			
+			// aapt resource value: 0x7F0A04D7
+			public const int navigation_bar_item_icon_view = 2131363031;
+			
+			// aapt resource value: 0x7F0A04D8
+			public const int navigation_bar_item_labels_group = 2131363032;
+			
+			// aapt resource value: 0x7F0A04D9
+			public const int navigation_bar_item_large_label_view = 2131363033;
+			
+			// aapt resource value: 0x7F0A04DA
+			public const int navigation_bar_item_small_label_view = 2131363034;
+			
+			// aapt resource value: 0x7F0A04DB
+			public const int navigation_header_container = 2131363035;
+			
+			// aapt resource value: 0x7F0A04CD
+			public const int nav_account = 2131363021;
+			
+			// aapt resource value: 0x7F0A04CE
+			public const int nav_events = 2131363022;
+			
+			// aapt resource value: 0x7F0A04CF
+			public const int nav_home = 2131363023;
+			
+			// aapt resource value: 0x7F0A04D0
+			public const int nav_info = 2131363024;
+			
+			// aapt resource value: 0x7F0A04D1
+			public const int nav_mykonos = 2131363025;
+			
+			// aapt resource value: 0x7F0A04D2
+			public const int nav_services = 2131363026;
+			
+			// aapt resource value: 0x7F0A04D3
+			public const int nav_thingstodo = 2131363027;
+			
+			// aapt resource value: 0x7F0A04D4
+			public const int nav_thingstodomap = 2131363028;
+			
+			// aapt resource value: 0x7F0A04DC
+			public const int never = 2131363036;
+			
+			// aapt resource value: 0x7F0A04DD
+			public const int neverCompleteToEnd = 2131363037;
 			
 			// aapt resource value: 0x7F0A04DE
-			public const int never = 2131363038;
-			
-			// aapt resource value: 0x7F0A04DF
-			public const int neverCompleteToEnd = 2131363039;
-			
-			// aapt resource value: 0x7F0A04E0
-			public const int neverCompleteToStart = 2131363040;
-			
-			// aapt resource value: 0x7F0A04E3
-			public const int none = 2131363043;
-			
-			// aapt resource value: 0x7F0A04E4
-			public const int normal = 2131363044;
-			
-			// aapt resource value: 0x7F0A04E5
-			public const int north = 2131363045;
+			public const int neverCompleteToStart = 2131363038;
 			
 			// aapt resource value: 0x7F0A04E1
-			public const int noScroll = 2131363041;
+			public const int none = 2131363041;
 			
 			// aapt resource value: 0x7F0A04E2
-			public const int noState = 2131363042;
+			public const int normal = 2131363042;
+			
+			// aapt resource value: 0x7F0A04E3
+			public const int north = 2131363043;
+			
+			// aapt resource value: 0x7F0A04DF
+			public const int noScroll = 2131363039;
+			
+			// aapt resource value: 0x7F0A04E0
+			public const int noState = 2131363040;
+			
+			// aapt resource value: 0x7F0A04E4
+			public const int notification_background = 2131363044;
+			
+			// aapt resource value: 0x7F0A04E5
+			public const int notification_guideline = 2131363045;
 			
 			// aapt resource value: 0x7F0A04E6
-			public const int notification_background = 2131363046;
+			public const int notification_imageView = 2131363046;
 			
 			// aapt resource value: 0x7F0A04E7
-			public const int notification_guideline = 2131363047;
+			public const int notification_imageView_thumb = 2131363047;
 			
 			// aapt resource value: 0x7F0A04E8
-			public const int notification_imageView = 2131363048;
+			public const int notification_main_column = 2131363048;
 			
 			// aapt resource value: 0x7F0A04E9
-			public const int notification_imageView_thumb = 2131363049;
+			public const int notification_main_column_container = 2131363049;
 			
 			// aapt resource value: 0x7F0A04EA
-			public const int notification_main_column = 2131363050;
+			public const int notification_progressbar_loading = 2131363050;
 			
 			// aapt resource value: 0x7F0A04EB
-			public const int notification_main_column_container = 2131363051;
+			public const int notification_textview = 2131363051;
 			
 			// aapt resource value: 0x7F0A04EC
-			public const int notification_progressbar_loading = 2131363052;
-			
-			// aapt resource value: 0x7F0A04ED
-			public const int notification_textview = 2131363053;
-			
-			// aapt resource value: 0x7F0A04EE
-			public const int notification_txt_message = 2131363054;
+			public const int notification_txt_message = 2131363052;
 			
 			// aapt resource value: 0x7F0A0006
 			public const int NO_DEBUG = 2131361798;
 			
+			// aapt resource value: 0x7F0A04ED
+			public const int off = 2131363053;
+			
+			// aapt resource value: 0x7F0A04EE
+			public const int on = 2131363054;
+			
 			// aapt resource value: 0x7F0A04EF
-			public const int off = 2131363055;
+			public const int onInterceptTouchReturnSwipe = 2131363055;
 			
 			// aapt resource value: 0x7F0A04F0
-			public const int on = 2131363056;
+			public const int outline = 2131363056;
 			
 			// aapt resource value: 0x7F0A04F1
-			public const int onInterceptTouchReturnSwipe = 2131363057;
+			public const int outward = 2131363057;
 			
 			// aapt resource value: 0x7F0A04F2
-			public const int outline = 2131363058;
+			public const int overshoot = 2131363058;
 			
 			// aapt resource value: 0x7F0A04F3
-			public const int outward = 2131363059;
+			public const int packed = 2131363059;
 			
 			// aapt resource value: 0x7F0A04F4
-			public const int overshoot = 2131363060;
+			public const int parallax = 2131363060;
 			
 			// aapt resource value: 0x7F0A04F5
-			public const int packed = 2131363061;
+			public const int parent = 2131363061;
 			
 			// aapt resource value: 0x7F0A04F6
-			public const int parallax = 2131363062;
+			public const int parentPanel = 2131363062;
 			
 			// aapt resource value: 0x7F0A04F7
-			public const int parent = 2131363063;
+			public const int parentRelative = 2131363063;
 			
 			// aapt resource value: 0x7F0A04F8
-			public const int parentPanel = 2131363064;
-			
-			// aapt resource value: 0x7F0A04F9
-			public const int parentRelative = 2131363065;
+			public const int parent_matrix = 2131363064;
 			
 			// aapt resource value: 0x7F0A04FA
-			public const int parent_matrix = 2131363066;
-			
-			// aapt resource value: 0x7F0A04FC
-			public const int partners_cardview = 2131363068;
-			
-			// aapt resource value: 0x7F0A04FD
-			public const int partners_guideline = 2131363069;
-			
-			// aapt resource value: 0x7F0A04FE
-			public const int partners_label = 2131363070;
-			
-			// aapt resource value: 0x7F0A04FF
-			public const int partners_progress = 2131363071;
-			
-			// aapt resource value: 0x7F0A0500
-			public const int partners_textview = 2131363072;
+			public const int partners_cardview = 2131363066;
 			
 			// aapt resource value: 0x7F0A04FB
-			public const int partner_cardview = 2131363067;
+			public const int partners_guideline = 2131363067;
+			
+			// aapt resource value: 0x7F0A04FC
+			public const int partners_label = 2131363068;
+			
+			// aapt resource value: 0x7F0A04FD
+			public const int partners_progress = 2131363069;
+			
+			// aapt resource value: 0x7F0A04FE
+			public const int partners_textview = 2131363070;
+			
+			// aapt resource value: 0x7F0A04F9
+			public const int partner_cardview = 2131363065;
+			
+			// aapt resource value: 0x7F0A04FF
+			public const int password_toggle = 2131363071;
+			
+			// aapt resource value: 0x7F0A0500
+			public const int path = 2131363072;
 			
 			// aapt resource value: 0x7F0A0501
-			public const int password_toggle = 2131363073;
-			
-			// aapt resource value: 0x7F0A0502
-			public const int path = 2131363074;
-			
-			// aapt resource value: 0x7F0A0503
-			public const int pathRelative = 2131363075;
-			
-			// aapt resource value: 0x7F0A0506
-			public const int paymentmethod_chargetheroom_button = 2131363078;
-			
-			// aapt resource value: 0x7F0A0507
-			public const int paymentmethod_chargetheroom_chargetheroom_progress = 2131363079;
-			
-			// aapt resource value: 0x7F0A0508
-			public const int paymentmethod_chargetheroom_constraint = 2131363080;
-			
-			// aapt resource value: 0x7F0A0509
-			public const int paymentmethod_chargetheroom_wrapper = 2131363081;
-			
-			// aapt resource value: 0x7F0A050A
-			public const int paymentmethod_creditcard_button = 2131363082;
-			
-			// aapt resource value: 0x7F0A050B
-			public const int paymentmethod_creditcard_constraint = 2131363083;
-			
-			// aapt resource value: 0x7F0A050C
-			public const int paymentmethod_imageView_chargetheroom = 2131363084;
-			
-			// aapt resource value: 0x7F0A050D
-			public const int paymentmethod_imageView_creditcard = 2131363085;
-			
-			// aapt resource value: 0x7F0A050E
-			public const int payments_monitor_cardview = 2131363086;
-			
-			// aapt resource value: 0x7F0A050F
-			public const int payments_monitor_check_reservations_progress = 2131363087;
-			
-			// aapt resource value: 0x7F0A0510
-			public const int payments_monitor_get_reservations_progress = 2131363088;
-			
-			// aapt resource value: 0x7F0A0511
-			public const int payments_monitor_get_reservations_recyclerView = 2131363089;
-			
-			// aapt resource value: 0x7F0A0512
-			public const int payments_monitor_label = 2131363090;
-			
-			// aapt resource value: 0x7F0A0513
-			public const int payments_monitor_matching_reservations_radio_group = 2131363091;
+			public const int pathRelative = 2131363073;
 			
 			// aapt resource value: 0x7F0A0504
-			public const int payment_progress = 2131363076;
+			public const int paymentmethod_chargetheroom_button = 2131363076;
 			
 			// aapt resource value: 0x7F0A0505
-			public const int payment_total_textview = 2131363077;
+			public const int paymentmethod_chargetheroom_chargetheroom_progress = 2131363077;
+			
+			// aapt resource value: 0x7F0A0506
+			public const int paymentmethod_chargetheroom_constraint = 2131363078;
+			
+			// aapt resource value: 0x7F0A0507
+			public const int paymentmethod_chargetheroom_wrapper = 2131363079;
+			
+			// aapt resource value: 0x7F0A0508
+			public const int paymentmethod_creditcard_button = 2131363080;
+			
+			// aapt resource value: 0x7F0A0509
+			public const int paymentmethod_creditcard_constraint = 2131363081;
+			
+			// aapt resource value: 0x7F0A050A
+			public const int paymentmethod_imageView_chargetheroom = 2131363082;
+			
+			// aapt resource value: 0x7F0A050B
+			public const int paymentmethod_imageView_creditcard = 2131363083;
+			
+			// aapt resource value: 0x7F0A050C
+			public const int payments_monitor_cardview = 2131363084;
+			
+			// aapt resource value: 0x7F0A050D
+			public const int payments_monitor_check_reservations_progress = 2131363085;
+			
+			// aapt resource value: 0x7F0A050E
+			public const int payments_monitor_get_reservations_progress = 2131363086;
+			
+			// aapt resource value: 0x7F0A050F
+			public const int payments_monitor_get_reservations_recyclerView = 2131363087;
+			
+			// aapt resource value: 0x7F0A0510
+			public const int payments_monitor_label = 2131363088;
+			
+			// aapt resource value: 0x7F0A0511
+			public const int payments_monitor_matching_reservations_radio_group = 2131363089;
+			
+			// aapt resource value: 0x7F0A0502
+			public const int payment_progress = 2131363074;
+			
+			// aapt resource value: 0x7F0A0503
+			public const int payment_total_textview = 2131363075;
+			
+			// aapt resource value: 0x7F0A0512
+			public const int peekHeight = 2131363090;
+			
+			// aapt resource value: 0x7F0A0513
+			public const int percent = 2131363091;
 			
 			// aapt resource value: 0x7F0A0514
-			public const int peekHeight = 2131363092;
+			public const int pin = 2131363092;
 			
 			// aapt resource value: 0x7F0A0515
-			public const int percent = 2131363093;
+			public const int position = 2131363093;
 			
 			// aapt resource value: 0x7F0A0516
-			public const int pin = 2131363094;
+			public const int postLayout = 2131363094;
 			
 			// aapt resource value: 0x7F0A0517
-			public const int position = 2131363095;
+			public const int progress_circular = 2131363095;
 			
 			// aapt resource value: 0x7F0A0518
-			public const int postLayout = 2131363096;
+			public const int progress_horizontal = 2131363096;
 			
 			// aapt resource value: 0x7F0A0519
-			public const int progress_circular = 2131363097;
+			public const int radio = 2131363097;
 			
 			// aapt resource value: 0x7F0A051A
-			public const int progress_horizontal = 2131363098;
+			public const int ratio = 2131363098;
 			
 			// aapt resource value: 0x7F0A051B
-			public const int radio = 2131363099;
+			public const int rectangles = 2131363099;
 			
 			// aapt resource value: 0x7F0A051C
-			public const int ratio = 2131363100;
+			public const int requested_service_clickable_constraint = 2131363100;
 			
 			// aapt resource value: 0x7F0A051D
-			public const int rectangles = 2131363101;
+			public const int requested_service_item_card_view = 2131363101;
 			
 			// aapt resource value: 0x7F0A051E
-			public const int requested_service_clickable_constraint = 2131363102;
+			public const int requested_service_item_data_textview = 2131363102;
 			
 			// aapt resource value: 0x7F0A051F
-			public const int requested_service_item_card_view = 2131363103;
+			public const int requested_service_item_guideline = 2131363103;
 			
 			// aapt resource value: 0x7F0A0520
-			public const int requested_service_item_data_textview = 2131363104;
+			public const int requested_service_item_image = 2131363104;
 			
 			// aapt resource value: 0x7F0A0521
-			public const int requested_service_item_guideline = 2131363105;
+			public const int requested_service_item_inprogress_button = 2131363105;
 			
 			// aapt resource value: 0x7F0A0522
-			public const int requested_service_item_image = 2131363106;
+			public const int requested_service_item_paymentmethod_textview = 2131363106;
 			
 			// aapt resource value: 0x7F0A0523
-			public const int requested_service_item_inprogress_button = 2131363107;
+			public const int requested_service_item_requested_on_textview = 2131363107;
 			
 			// aapt resource value: 0x7F0A0524
-			public const int requested_service_item_paymentmethod_textview = 2131363108;
+			public const int requested_service_item_status_textview = 2131363108;
 			
 			// aapt resource value: 0x7F0A0525
-			public const int requested_service_item_requested_on_textview = 2131363109;
+			public const int requested_service_item_title_textview = 2131363109;
 			
 			// aapt resource value: 0x7F0A0526
-			public const int requested_service_item_status_textview = 2131363110;
+			public const int requested_service_item_total_textview = 2131363110;
 			
 			// aapt resource value: 0x7F0A0527
-			public const int requested_service_item_title_textview = 2131363111;
+			public const int reservations_monitor_cardview = 2131363111;
 			
 			// aapt resource value: 0x7F0A0528
-			public const int requested_service_item_total_textview = 2131363112;
+			public const int reservations_monitor_email_text_edit_text = 2131363112;
 			
 			// aapt resource value: 0x7F0A0529
-			public const int reservations_monitor_cardview = 2131363113;
+			public const int reservations_monitor_email_text_input_layout = 2131363113;
 			
 			// aapt resource value: 0x7F0A052A
-			public const int reservations_monitor_email_text_edit_text = 2131363114;
+			public const int reservations_monitor_fromdate_text_edit_text = 2131363114;
 			
 			// aapt resource value: 0x7F0A052B
-			public const int reservations_monitor_email_text_input_layout = 2131363115;
+			public const int reservations_monitor_fromdate_text_input_layout = 2131363115;
 			
 			// aapt resource value: 0x7F0A052C
-			public const int reservations_monitor_fromdate_text_edit_text = 2131363116;
+			public const int reservations_monitor_guideline = 2131363116;
 			
 			// aapt resource value: 0x7F0A052D
-			public const int reservations_monitor_fromdate_text_input_layout = 2131363117;
+			public const int reservations_monitor_room_number_text_edit_text = 2131363117;
 			
 			// aapt resource value: 0x7F0A052E
-			public const int reservations_monitor_guideline = 2131363118;
+			public const int reservations_monitor_room_number_text_input_layout = 2131363118;
 			
 			// aapt resource value: 0x7F0A052F
-			public const int reservations_monitor_room_number_text_edit_text = 2131363119;
+			public const int reservations_monitor_submit_btn = 2131363119;
 			
 			// aapt resource value: 0x7F0A0530
-			public const int reservations_monitor_room_number_text_input_layout = 2131363120;
+			public const int reservations_monitor_submit_progressbar = 2131363120;
 			
 			// aapt resource value: 0x7F0A0531
-			public const int reservations_monitor_submit_btn = 2131363121;
+			public const int reservations_monitor_todate_text_edit_text = 2131363121;
 			
 			// aapt resource value: 0x7F0A0532
-			public const int reservations_monitor_submit_progressbar = 2131363122;
+			public const int reservations_monitor_todate_text_input_layout = 2131363122;
 			
 			// aapt resource value: 0x7F0A0533
-			public const int reservations_monitor_todate_text_edit_text = 2131363123;
+			public const int restart = 2131363123;
 			
 			// aapt resource value: 0x7F0A0534
-			public const int reservations_monitor_todate_text_input_layout = 2131363124;
+			public const int reverse = 2131363124;
 			
 			// aapt resource value: 0x7F0A0535
-			public const int restart = 2131363125;
+			public const int reverseSawtooth = 2131363125;
 			
 			// aapt resource value: 0x7F0A0536
-			public const int reverse = 2131363126;
+			public const int right = 2131363126;
 			
 			// aapt resource value: 0x7F0A0537
-			public const int reverseSawtooth = 2131363127;
+			public const int rightToLeft = 2131363127;
 			
 			// aapt resource value: 0x7F0A0538
-			public const int right = 2131363128;
+			public const int right_icon = 2131363128;
 			
 			// aapt resource value: 0x7F0A0539
-			public const int rightToLeft = 2131363129;
+			public const int right_side = 2131363129;
 			
 			// aapt resource value: 0x7F0A053A
-			public const int right_icon = 2131363130;
+			public const int rounded = 2131363130;
 			
 			// aapt resource value: 0x7F0A053B
-			public const int right_side = 2131363131;
+			public const int row_index_key = 2131363131;
 			
 			// aapt resource value: 0x7F0A053C
-			public const int rounded = 2131363132;
+			public const int rtl = 2131363132;
 			
 			// aapt resource value: 0x7F0A053D
-			public const int row_index_key = 2131363133;
+			public const int satellite = 2131363133;
 			
 			// aapt resource value: 0x7F0A053E
-			public const int rtl = 2131363134;
+			public const int save_non_transition_alpha = 2131363134;
 			
 			// aapt resource value: 0x7F0A053F
-			public const int satellite = 2131363135;
+			public const int save_overlay_view = 2131363135;
 			
 			// aapt resource value: 0x7F0A0540
-			public const int save_non_transition_alpha = 2131363136;
+			public const int sawtooth = 2131363136;
 			
 			// aapt resource value: 0x7F0A0541
-			public const int save_overlay_view = 2131363137;
+			public const int scale = 2131363137;
 			
 			// aapt resource value: 0x7F0A0542
-			public const int sawtooth = 2131363138;
+			public const int screen = 2131363138;
 			
 			// aapt resource value: 0x7F0A0543
-			public const int scale = 2131363139;
-			
-			// aapt resource value: 0x7F0A0544
-			public const int screen = 2131363140;
-			
-			// aapt resource value: 0x7F0A0545
-			public const int scroll = 2131363141;
-			
-			// aapt resource value: 0x7F0A0549
-			public const int scrollable = 2131363145;
-			
-			// aapt resource value: 0x7F0A0546
-			public const int scrollIndicatorDown = 2131363142;
+			public const int scroll = 2131363139;
 			
 			// aapt resource value: 0x7F0A0547
-			public const int scrollIndicatorUp = 2131363143;
+			public const int scrollable = 2131363143;
+			
+			// aapt resource value: 0x7F0A0544
+			public const int scrollIndicatorDown = 2131363140;
+			
+			// aapt resource value: 0x7F0A0545
+			public const int scrollIndicatorUp = 2131363141;
+			
+			// aapt resource value: 0x7F0A0546
+			public const int scrollView = 2131363142;
 			
 			// aapt resource value: 0x7F0A0548
-			public const int scrollView = 2131363144;
+			public const int scrollview_activity_payment = 2131363144;
+			
+			// aapt resource value: 0x7F0A0549
+			public const int scrollview_activity_weather_notification = 2131363145;
 			
 			// aapt resource value: 0x7F0A054A
-			public const int scrollview_activity_payment = 2131363146;
+			public const int scrollview_fragment_house = 2131363146;
 			
 			// aapt resource value: 0x7F0A054B
-			public const int scrollview_activity_weather_notification = 2131363147;
+			public const int scrollview_fragment_partners = 2131363147;
 			
 			// aapt resource value: 0x7F0A054C
-			public const int scrollview_fragment_house = 2131363148;
+			public const int scrollview_fragment_verify_reservation = 2131363148;
 			
 			// aapt resource value: 0x7F0A054D
-			public const int scrollview_fragment_partners = 2131363149;
+			public const int search_badge = 2131363149;
 			
 			// aapt resource value: 0x7F0A054E
-			public const int scrollview_fragment_verify_reservation = 2131363150;
+			public const int search_bar = 2131363150;
 			
 			// aapt resource value: 0x7F0A054F
-			public const int search_badge = 2131363151;
+			public const int search_button = 2131363151;
 			
 			// aapt resource value: 0x7F0A0550
-			public const int search_bar = 2131363152;
+			public const int search_close_btn = 2131363152;
 			
 			// aapt resource value: 0x7F0A0551
-			public const int search_button = 2131363153;
+			public const int search_edit_frame = 2131363153;
 			
 			// aapt resource value: 0x7F0A0552
-			public const int search_close_btn = 2131363154;
+			public const int search_go_btn = 2131363154;
 			
 			// aapt resource value: 0x7F0A0553
-			public const int search_edit_frame = 2131363155;
+			public const int search_mag_icon = 2131363155;
 			
 			// aapt resource value: 0x7F0A0554
-			public const int search_go_btn = 2131363156;
+			public const int search_plate = 2131363156;
 			
 			// aapt resource value: 0x7F0A0555
-			public const int search_mag_icon = 2131363157;
+			public const int search_src_text = 2131363157;
 			
 			// aapt resource value: 0x7F0A0556
-			public const int search_plate = 2131363158;
-			
-			// aapt resource value: 0x7F0A0557
-			public const int search_src_text = 2131363159;
+			public const int search_voice_btn = 2131363158;
 			
 			// aapt resource value: 0x7F0A0558
-			public const int search_voice_btn = 2131363160;
-			
-			// aapt resource value: 0x7F0A055A
-			public const int selected = 2131363162;
-			
-			// aapt resource value: 0x7F0A055B
-			public const int selection_type = 2131363163;
+			public const int selected = 2131363160;
 			
 			// aapt resource value: 0x7F0A0559
-			public const int select_dialog_listview = 2131363161;
+			public const int selection_type = 2131363161;
+			
+			// aapt resource value: 0x7F0A0557
+			public const int select_dialog_listview = 2131363159;
+			
+			// aapt resource value: 0x7F0A055A
+			public const int settings_imageView_more = 2131363162;
+			
+			// aapt resource value: 0x7F0A055B
+			public const int settings_more_constraint = 2131363163;
 			
 			// aapt resource value: 0x7F0A055C
-			public const int settings_imageView_more = 2131363164;
+			public const int settings_more_guideline = 2131363164;
 			
 			// aapt resource value: 0x7F0A055D
-			public const int settings_more_constraint = 2131363165;
+			public const int settings_more_textview = 2131363165;
 			
 			// aapt resource value: 0x7F0A055E
-			public const int settings_more_guideline = 2131363166;
+			public const int sharedValueSet = 2131363166;
 			
 			// aapt resource value: 0x7F0A055F
-			public const int settings_more_textview = 2131363167;
-			
-			// aapt resource value: 0x7F0A0560
-			public const int sharedValueSet = 2131363168;
-			
-			// aapt resource value: 0x7F0A0561
-			public const int sharedValueUnset = 2131363169;
+			public const int sharedValueUnset = 2131363167;
 			
 			// aapt resource value: 0x7F0A0007
 			public const int SHIFT = 2131361799;
 			
+			// aapt resource value: 0x7F0A0560
+			public const int shortcut = 2131363168;
+			
+			// aapt resource value: 0x7F0A0561
+			public const int showCustom = 2131363169;
+			
 			// aapt resource value: 0x7F0A0562
-			public const int shortcut = 2131363170;
+			public const int showHome = 2131363170;
 			
 			// aapt resource value: 0x7F0A0563
-			public const int showCustom = 2131363171;
-			
-			// aapt resource value: 0x7F0A0564
-			public const int showHome = 2131363172;
-			
-			// aapt resource value: 0x7F0A0565
-			public const int showTitle = 2131363173;
+			public const int showTitle = 2131363171;
 			
 			// aapt resource value: 0x7F0A0008
 			public const int SHOW_ALL = 2131361800;
@@ -15643,359 +15637,359 @@ namespace Hotel.Droid
 			// aapt resource value: 0x7F0A000A
 			public const int SHOW_PROGRESS = 2131361802;
 			
+			// aapt resource value: 0x7F0A0564
+			public const int signature_canvas = 2131363172;
+			
+			// aapt resource value: 0x7F0A0565
+			public const int signature_line = 2131363173;
+			
 			// aapt resource value: 0x7F0A0566
-			public const int signature_canvas = 2131363174;
+			public const int signature_prompt = 2131363174;
 			
 			// aapt resource value: 0x7F0A0567
-			public const int signature_line = 2131363175;
+			public const int sin = 2131363175;
 			
 			// aapt resource value: 0x7F0A0568
-			public const int signature_prompt = 2131363176;
+			public const int skipCollapsed = 2131363176;
 			
 			// aapt resource value: 0x7F0A0569
-			public const int sin = 2131363177;
-			
-			// aapt resource value: 0x7F0A056A
-			public const int skipCollapsed = 2131363178;
-			
-			// aapt resource value: 0x7F0A056B
-			public const int skipped = 2131363179;
-			
-			// aapt resource value: 0x7F0A056E
-			public const int sleeping_arrangements_images_barrier = 2131363182;
+			public const int skipped = 2131363177;
 			
 			// aapt resource value: 0x7F0A056C
-			public const int sleeping_arrangements_imageView = 2131363180;
+			public const int sleeping_arrangements_images_barrier = 2131363180;
+			
+			// aapt resource value: 0x7F0A056A
+			public const int sleeping_arrangements_imageView = 2131363178;
+			
+			// aapt resource value: 0x7F0A056B
+			public const int sleeping_arrangements_imageView2 = 2131363179;
 			
 			// aapt resource value: 0x7F0A056D
-			public const int sleeping_arrangements_imageView2 = 2131363181;
+			public const int sleeping_arrangements_recyclerView = 2131363181;
+			
+			// aapt resource value: 0x7F0A056E
+			public const int sleeping_arrangements_text = 2131363182;
 			
 			// aapt resource value: 0x7F0A056F
-			public const int sleeping_arrangements_recyclerView = 2131363183;
+			public const int sleeping_arrangements_title = 2131363183;
 			
 			// aapt resource value: 0x7F0A0570
-			public const int sleeping_arrangements_text = 2131363184;
+			public const int sleeping_arrangements_title_textview = 2131363184;
 			
 			// aapt resource value: 0x7F0A0571
-			public const int sleeping_arrangements_title = 2131363185;
+			public const int slide = 2131363185;
 			
 			// aapt resource value: 0x7F0A0572
-			public const int sleeping_arrangements_title_textview = 2131363186;
+			public const int snackbar_action = 2131363186;
 			
 			// aapt resource value: 0x7F0A0573
-			public const int slide = 2131363187;
+			public const int snackbar_text = 2131363187;
 			
 			// aapt resource value: 0x7F0A0574
-			public const int snackbar_action = 2131363188;
+			public const int snap = 2131363188;
 			
 			// aapt resource value: 0x7F0A0575
-			public const int snackbar_text = 2131363189;
+			public const int snapMargins = 2131363189;
 			
 			// aapt resource value: 0x7F0A0576
-			public const int snap = 2131363190;
+			public const int software = 2131363190;
 			
 			// aapt resource value: 0x7F0A0577
-			public const int snapMargins = 2131363191;
+			public const int south = 2131363191;
 			
 			// aapt resource value: 0x7F0A0578
-			public const int software = 2131363192;
+			public const int spacer = 2131363192;
 			
 			// aapt resource value: 0x7F0A0579
-			public const int south = 2131363193;
+			public const int special_effects_controller_view_tag = 2131363193;
 			
 			// aapt resource value: 0x7F0A057A
-			public const int spacer = 2131363194;
+			public const int splash_middle_guideline = 2131363194;
 			
 			// aapt resource value: 0x7F0A057B
-			public const int special_effects_controller_view_tag = 2131363195;
+			public const int splash_progressbar_loading = 2131363195;
 			
 			// aapt resource value: 0x7F0A057C
-			public const int splash_middle_guideline = 2131363196;
+			public const int splash_txt_message = 2131363196;
 			
 			// aapt resource value: 0x7F0A057D
-			public const int splash_progressbar_loading = 2131363197;
+			public const int spline = 2131363197;
 			
 			// aapt resource value: 0x7F0A057E
-			public const int splash_txt_message = 2131363198;
+			public const int split_action_bar = 2131363198;
 			
 			// aapt resource value: 0x7F0A057F
-			public const int spline = 2131363199;
+			public const int spread = 2131363199;
 			
 			// aapt resource value: 0x7F0A0580
-			public const int split_action_bar = 2131363200;
+			public const int spread_inside = 2131363200;
 			
 			// aapt resource value: 0x7F0A0581
-			public const int spread = 2131363201;
+			public const int spring = 2131363201;
 			
 			// aapt resource value: 0x7F0A0582
-			public const int spread_inside = 2131363202;
+			public const int square = 2131363202;
 			
 			// aapt resource value: 0x7F0A0583
-			public const int spring = 2131363203;
+			public const int src_atop = 2131363203;
 			
 			// aapt resource value: 0x7F0A0584
-			public const int square = 2131363204;
+			public const int src_in = 2131363204;
 			
 			// aapt resource value: 0x7F0A0585
-			public const int src_atop = 2131363205;
+			public const int src_over = 2131363205;
 			
 			// aapt resource value: 0x7F0A0586
-			public const int src_in = 2131363206;
+			public const int standard = 2131363206;
 			
 			// aapt resource value: 0x7F0A0587
-			public const int src_over = 2131363207;
+			public const int start = 2131363207;
 			
 			// aapt resource value: 0x7F0A0588
-			public const int standard = 2131363208;
+			public const int startHorizontal = 2131363208;
 			
 			// aapt resource value: 0x7F0A0589
-			public const int start = 2131363209;
+			public const int startToEnd = 2131363209;
 			
 			// aapt resource value: 0x7F0A058A
-			public const int startHorizontal = 2131363210;
+			public const int startVertical = 2131363210;
 			
 			// aapt resource value: 0x7F0A058B
-			public const int startToEnd = 2131363211;
+			public const int staticLayout = 2131363211;
 			
 			// aapt resource value: 0x7F0A058C
-			public const int startVertical = 2131363212;
+			public const int staticPostLayout = 2131363212;
 			
 			// aapt resource value: 0x7F0A058D
-			public const int staticLayout = 2131363213;
+			public const int status_bar_latest_event_content = 2131363213;
 			
 			// aapt resource value: 0x7F0A058E
-			public const int staticPostLayout = 2131363214;
+			public const int stop = 2131363214;
 			
 			// aapt resource value: 0x7F0A058F
-			public const int status_bar_latest_event_content = 2131363215;
+			public const int stretch = 2131363215;
 			
 			// aapt resource value: 0x7F0A0590
-			public const int stop = 2131363216;
+			public const int stripe_payment_completed_textview = 2131363216;
 			
 			// aapt resource value: 0x7F0A0591
-			public const int stretch = 2131363217;
+			public const int stripe_payment_constraint = 2131363217;
 			
 			// aapt resource value: 0x7F0A0592
-			public const int stripe_payment_completed_textview = 2131363218;
+			public const int stripe_payment_credit_card_edittext = 2131363218;
 			
 			// aapt resource value: 0x7F0A0593
-			public const int stripe_payment_constraint = 2131363219;
+			public const int stripe_payment_cvv_edittext = 2131363219;
 			
 			// aapt resource value: 0x7F0A0594
-			public const int stripe_payment_credit_card_edittext = 2131363220;
+			public const int stripe_payment_expiry_date_edittext = 2131363220;
 			
 			// aapt resource value: 0x7F0A0595
-			public const int stripe_payment_cvv_edittext = 2131363221;
+			public const int stripe_payment_guideline = 2131363221;
 			
 			// aapt resource value: 0x7F0A0596
-			public const int stripe_payment_expiry_date_edittext = 2131363222;
+			public const int stripe_payment_message_textview = 2131363222;
 			
 			// aapt resource value: 0x7F0A0597
-			public const int stripe_payment_guideline = 2131363223;
+			public const int stripe_payment_relative_content = 2131363223;
 			
 			// aapt resource value: 0x7F0A0598
-			public const int stripe_payment_message_textview = 2131363224;
+			public const int stripe_payment_scroll_view = 2131363224;
 			
 			// aapt resource value: 0x7F0A0599
-			public const int stripe_payment_relative_content = 2131363225;
+			public const int stripe_payment_submit_payment_button = 2131363225;
 			
 			// aapt resource value: 0x7F0A059A
-			public const int stripe_payment_scroll_view = 2131363226;
+			public const int stripe_payment_submit_payment_progress = 2131363226;
 			
 			// aapt resource value: 0x7F0A059B
-			public const int stripe_payment_submit_payment_button = 2131363227;
+			public const int stripe_payment_webview = 2131363227;
 			
 			// aapt resource value: 0x7F0A059C
-			public const int stripe_payment_submit_payment_progress = 2131363228;
+			public const int stripe_payment_wrapper_cardview = 2131363228;
 			
 			// aapt resource value: 0x7F0A059D
-			public const int stripe_payment_webview = 2131363229;
+			public const int submenuarrow = 2131363229;
 			
 			// aapt resource value: 0x7F0A059E
-			public const int stripe_payment_wrapper_cardview = 2131363230;
+			public const int submit_area = 2131363230;
 			
 			// aapt resource value: 0x7F0A059F
-			public const int submenuarrow = 2131363231;
+			public const int sunbed_request_item_imageview_One = 2131363231;
 			
 			// aapt resource value: 0x7F0A05A0
-			public const int submit_area = 2131363232;
+			public const int sunbed_request_item_imageview_Three = 2131363232;
 			
 			// aapt resource value: 0x7F0A05A1
-			public const int sunbed_request_item_imageview_One = 2131363233;
+			public const int sunbed_request_item_imageview_Two = 2131363233;
 			
 			// aapt resource value: 0x7F0A05A2
-			public const int sunbed_request_item_imageview_Three = 2131363234;
+			public const int sunbed_request_item_imageview_Zero = 2131363234;
 			
 			// aapt resource value: 0x7F0A05A3
-			public const int sunbed_request_item_imageview_Two = 2131363235;
+			public const int sunbed_request_sunbedNumber_textview = 2131363235;
 			
 			// aapt resource value: 0x7F0A05A4
-			public const int sunbed_request_item_imageview_Zero = 2131363236;
+			public const int sunbed_request_timeInterval_item_textview_0 = 2131363236;
 			
 			// aapt resource value: 0x7F0A05A5
-			public const int sunbed_request_sunbedNumber_textview = 2131363237;
+			public const int sunbed_request_timeInterval_item_textview_1 = 2131363237;
 			
 			// aapt resource value: 0x7F0A05A6
-			public const int sunbed_request_timeInterval_item_textview_0 = 2131363238;
+			public const int sunbed_request_timeInterval_item_textview_2 = 2131363238;
 			
 			// aapt resource value: 0x7F0A05A7
-			public const int sunbed_request_timeInterval_item_textview_1 = 2131363239;
+			public const int sunbed_request_timeInterval_item_textview_3 = 2131363239;
 			
 			// aapt resource value: 0x7F0A05A8
-			public const int sunbed_request_timeInterval_item_textview_2 = 2131363240;
-			
-			// aapt resource value: 0x7F0A05A9
-			public const int sunbed_request_timeInterval_item_textview_3 = 2131363241;
-			
-			// aapt resource value: 0x7F0A05AA
-			public const int supportScrollUp = 2131363242;
+			public const int supportScrollUp = 2131363240;
 			
 			// aapt resource value: 0x7F0A000B
 			public const int SYM = 2131361803;
 			
+			// aapt resource value: 0x7F0A05A9
+			public const int tabMode = 2131363241;
+			
+			// aapt resource value: 0x7F0A05AA
+			public const int tag_accessibility_actions = 2131363242;
+			
 			// aapt resource value: 0x7F0A05AB
-			public const int tabMode = 2131363243;
+			public const int tag_accessibility_clickable_spans = 2131363243;
 			
 			// aapt resource value: 0x7F0A05AC
-			public const int tag_accessibility_actions = 2131363244;
+			public const int tag_accessibility_heading = 2131363244;
 			
 			// aapt resource value: 0x7F0A05AD
-			public const int tag_accessibility_clickable_spans = 2131363245;
+			public const int tag_accessibility_pane_title = 2131363245;
 			
 			// aapt resource value: 0x7F0A05AE
-			public const int tag_accessibility_heading = 2131363246;
+			public const int tag_on_apply_window_listener = 2131363246;
 			
 			// aapt resource value: 0x7F0A05AF
-			public const int tag_accessibility_pane_title = 2131363247;
+			public const int tag_on_receive_content_listener = 2131363247;
 			
 			// aapt resource value: 0x7F0A05B0
-			public const int tag_on_apply_window_listener = 2131363248;
+			public const int tag_on_receive_content_mime_types = 2131363248;
 			
 			// aapt resource value: 0x7F0A05B1
-			public const int tag_on_receive_content_listener = 2131363249;
+			public const int tag_screen_reader_focusable = 2131363249;
 			
 			// aapt resource value: 0x7F0A05B2
-			public const int tag_on_receive_content_mime_types = 2131363250;
+			public const int tag_state_description = 2131363250;
 			
 			// aapt resource value: 0x7F0A05B3
-			public const int tag_screen_reader_focusable = 2131363251;
+			public const int tag_transition_group = 2131363251;
 			
 			// aapt resource value: 0x7F0A05B4
-			public const int tag_state_description = 2131363252;
+			public const int tag_unhandled_key_event_manager = 2131363252;
 			
 			// aapt resource value: 0x7F0A05B5
-			public const int tag_transition_group = 2131363253;
+			public const int tag_unhandled_key_listeners = 2131363253;
 			
 			// aapt resource value: 0x7F0A05B6
-			public const int tag_unhandled_key_event_manager = 2131363254;
+			public const int tag_window_insets_animation_callback = 2131363254;
 			
 			// aapt resource value: 0x7F0A05B7
-			public const int tag_unhandled_key_listeners = 2131363255;
+			public const int terrain = 2131363255;
 			
 			// aapt resource value: 0x7F0A05B8
-			public const int tag_window_insets_animation_callback = 2131363256;
+			public const int test_checkbox_android_button_tint = 2131363256;
 			
 			// aapt resource value: 0x7F0A05B9
-			public const int terrain = 2131363257;
+			public const int test_checkbox_app_button_tint = 2131363257;
 			
 			// aapt resource value: 0x7F0A05BA
-			public const int test_checkbox_android_button_tint = 2131363258;
+			public const int test_radiobutton_android_button_tint = 2131363258;
 			
 			// aapt resource value: 0x7F0A05BB
-			public const int test_checkbox_app_button_tint = 2131363259;
+			public const int test_radiobutton_app_button_tint = 2131363259;
 			
 			// aapt resource value: 0x7F0A05BC
-			public const int test_radiobutton_android_button_tint = 2131363260;
+			public const int text = 2131363260;
 			
 			// aapt resource value: 0x7F0A05BD
-			public const int test_radiobutton_app_button_tint = 2131363261;
+			public const int text2 = 2131363261;
 			
 			// aapt resource value: 0x7F0A05BE
-			public const int text = 2131363262;
-			
-			// aapt resource value: 0x7F0A05BF
-			public const int text2 = 2131363263;
-			
-			// aapt resource value: 0x7F0A05C0
-			public const int textEnd = 2131363264;
-			
-			// aapt resource value: 0x7F0A05C9
-			public const int textinput_counter = 2131363273;
-			
-			// aapt resource value: 0x7F0A05CA
-			public const int textinput_error = 2131363274;
-			
-			// aapt resource value: 0x7F0A05CB
-			public const int textinput_helper_text = 2131363275;
-			
-			// aapt resource value: 0x7F0A05CC
-			public const int textinput_placeholder = 2131363276;
-			
-			// aapt resource value: 0x7F0A05CD
-			public const int textinput_prefix_text = 2131363277;
-			
-			// aapt resource value: 0x7F0A05CE
-			public const int textinput_suffix_text = 2131363278;
-			
-			// aapt resource value: 0x7F0A05C1
-			public const int textSpacerNoButtons = 2131363265;
-			
-			// aapt resource value: 0x7F0A05C2
-			public const int textSpacerNoTitle = 2131363266;
-			
-			// aapt resource value: 0x7F0A05C3
-			public const int textStart = 2131363267;
-			
-			// aapt resource value: 0x7F0A05C4
-			public const int textTop = 2131363268;
-			
-			// aapt resource value: 0x7F0A05C5
-			public const int textView = 2131363269;
-			
-			// aapt resource value: 0x7F0A05CF
-			public const int textview_activity_weather_notification_message = 2131363279;
-			
-			// aapt resource value: 0x7F0A05D0
-			public const int textview_activity_weather_notification_temperatures_title = 2131363280;
-			
-			// aapt resource value: 0x7F0A05D1
-			public const int textview_info_item_more = 2131363281;
-			
-			// aapt resource value: 0x7F0A05D2
-			public const int textview_notification_title = 2131363282;
-			
-			// aapt resource value: 0x7F0A05C6
-			public const int text_input_end_icon = 2131363270;
+			public const int textEnd = 2131363262;
 			
 			// aapt resource value: 0x7F0A05C7
-			public const int text_input_error_icon = 2131363271;
+			public const int textinput_counter = 2131363271;
 			
 			// aapt resource value: 0x7F0A05C8
-			public const int text_input_start_icon = 2131363272;
+			public const int textinput_error = 2131363272;
+			
+			// aapt resource value: 0x7F0A05C9
+			public const int textinput_helper_text = 2131363273;
+			
+			// aapt resource value: 0x7F0A05CA
+			public const int textinput_placeholder = 2131363274;
+			
+			// aapt resource value: 0x7F0A05CB
+			public const int textinput_prefix_text = 2131363275;
+			
+			// aapt resource value: 0x7F0A05CC
+			public const int textinput_suffix_text = 2131363276;
+			
+			// aapt resource value: 0x7F0A05BF
+			public const int textSpacerNoButtons = 2131363263;
+			
+			// aapt resource value: 0x7F0A05C0
+			public const int textSpacerNoTitle = 2131363264;
+			
+			// aapt resource value: 0x7F0A05C1
+			public const int textStart = 2131363265;
+			
+			// aapt resource value: 0x7F0A05C2
+			public const int textTop = 2131363266;
+			
+			// aapt resource value: 0x7F0A05C3
+			public const int textView = 2131363267;
+			
+			// aapt resource value: 0x7F0A05CD
+			public const int textview_activity_weather_notification_message = 2131363277;
+			
+			// aapt resource value: 0x7F0A05CE
+			public const int textview_activity_weather_notification_temperatures_title = 2131363278;
+			
+			// aapt resource value: 0x7F0A05CF
+			public const int textview_info_item_more = 2131363279;
+			
+			// aapt resource value: 0x7F0A05D0
+			public const int textview_notification_title = 2131363280;
+			
+			// aapt resource value: 0x7F0A05C4
+			public const int text_input_end_icon = 2131363268;
+			
+			// aapt resource value: 0x7F0A05C5
+			public const int text_input_error_icon = 2131363269;
+			
+			// aapt resource value: 0x7F0A05C6
+			public const int text_input_start_icon = 2131363270;
+			
+			// aapt resource value: 0x7F0A05D1
+			public const int things_to_do_map_container = 2131363281;
+			
+			// aapt resource value: 0x7F0A05D2
+			public const int time = 2131363282;
 			
 			// aapt resource value: 0x7F0A05D3
-			public const int things_to_do_map_container = 2131363283;
+			public const int title = 2131363283;
 			
 			// aapt resource value: 0x7F0A05D4
-			public const int time = 2131363284;
+			public const int titleDividerNoCustom = 2131363284;
 			
 			// aapt resource value: 0x7F0A05D5
-			public const int title = 2131363285;
+			public const int title_template = 2131363285;
 			
 			// aapt resource value: 0x7F0A05D6
-			public const int titleDividerNoCustom = 2131363286;
+			public const int toggle = 2131363286;
 			
 			// aapt resource value: 0x7F0A05D7
-			public const int title_template = 2131363287;
+			public const int top = 2131363287;
 			
 			// aapt resource value: 0x7F0A05D8
-			public const int toggle = 2131363288;
-			
-			// aapt resource value: 0x7F0A05D9
-			public const int top = 2131363289;
-			
-			// aapt resource value: 0x7F0A05DA
-			public const int topPanel = 2131363290;
+			public const int topPanel = 2131363288;
 			
 			// aapt resource value: 0x7F0A000C
 			public const int TOP_END = 2131361804;
@@ -16003,392 +15997,401 @@ namespace Hotel.Droid
 			// aapt resource value: 0x7F0A000D
 			public const int TOP_START = 2131361805;
 			
+			// aapt resource value: 0x7F0A05D9
+			public const int touch_outside = 2131363289;
+			
+			// aapt resource value: 0x7F0A05DA
+			public const int transfer_in_progress_client_constraint = 2131363290;
+			
 			// aapt resource value: 0x7F0A05DB
-			public const int touch_outside = 2131363291;
+			public const int transfer_in_progress_client_map_container = 2131363291;
 			
 			// aapt resource value: 0x7F0A05DC
-			public const int transfer_in_progress_client_constraint = 2131363292;
+			public const int transfer_in_progress_driver_constraint = 2131363292;
 			
 			// aapt resource value: 0x7F0A05DD
-			public const int transfer_in_progress_client_map_container = 2131363293;
-			
-			// aapt resource value: 0x7F0A05DE
-			public const int transfer_in_progress_driver_constraint = 2131363294;
-			
-			// aapt resource value: 0x7F0A05DF
-			public const int transfer_in_progress_driver_map_container = 2131363295;
-			
-			// aapt resource value: 0x7F0A060C
-			public const int transfer_requests_monitor_details_fab = 2131363340;
-			
-			// aapt resource value: 0x7F0A060D
-			public const int transfer_requests_monitor_no_items_text = 2131363341;
-			
-			// aapt resource value: 0x7F0A060E
-			public const int transfer_requests_monitor_progress = 2131363342;
-			
-			// aapt resource value: 0x7F0A060F
-			public const int transfer_requests_monitor_recyclerView = 2131363343;
-			
-			// aapt resource value: 0x7F0A05E0
-			public const int transfer_request_back = 2131363296;
-			
-			// aapt resource value: 0x7F0A05E1
-			public const int transfer_request_bottom_guideline = 2131363297;
-			
-			// aapt resource value: 0x7F0A05E2
-			public const int transfer_request_destination_cardview = 2131363298;
-			
-			// aapt resource value: 0x7F0A05E3
-			public const int transfer_request_destination_cardview_constraint = 2131363299;
-			
-			// aapt resource value: 0x7F0A05E4
-			public const int transfer_request_destination_center_card_guideline = 2131363300;
-			
-			// aapt resource value: 0x7F0A05E5
-			public const int transfer_request_destination_location_button = 2131363301;
-			
-			// aapt resource value: 0x7F0A05E6
-			public const int transfer_request_destination_location_textview = 2131363302;
-			
-			// aapt resource value: 0x7F0A05E7
-			public const int transfer_request_destination_progress = 2131363303;
-			
-			// aapt resource value: 0x7F0A05E8
-			public const int transfer_request_horizontal_scrollView_pager_wrapper = 2131363304;
-			
-			// aapt resource value: 0x7F0A05E9
-			public const int transfer_request_hotel_checkbox = 2131363305;
-			
-			// aapt resource value: 0x7F0A05EA
-			public const int transfer_request_location_from_map_checkbox = 2131363306;
-			
-			// aapt resource value: 0x7F0A05EB
-			public const int transfer_request_map_center_pointer = 2131363307;
-			
-			// aapt resource value: 0x7F0A05EC
-			public const int transfer_request_map_center_pointer_animation = 2131363308;
-			
-			// aapt resource value: 0x7F0A05ED
-			public const int transfer_request_map_constraint = 2131363309;
-			
-			// aapt resource value: 0x7F0A05EE
-			public const int transfer_request_map_container = 2131363310;
-			
-			// aapt resource value: 0x7F0A05EF
-			public const int transfer_request_monitor_item_button_A = 2131363311;
-			
-			// aapt resource value: 0x7F0A05F0
-			public const int transfer_request_monitor_item_button_A_progress_bar = 2131363312;
-			
-			// aapt resource value: 0x7F0A05F1
-			public const int transfer_request_monitor_item_button_B = 2131363313;
-			
-			// aapt resource value: 0x7F0A05F2
-			public const int transfer_request_monitor_item_button_B_progress_bar = 2131363314;
-			
-			// aapt resource value: 0x7F0A05F3
-			public const int transfer_request_monitor_item_error_image = 2131363315;
-			
-			// aapt resource value: 0x7F0A05F4
-			public const int transfer_request_monitor_item_image = 2131363316;
-			
-			// aapt resource value: 0x7F0A05F5
-			public const int transfer_request_monitor_item_request_time_textview = 2131363317;
-			
-			// aapt resource value: 0x7F0A05F6
-			public const int transfer_request_monitor_item_reservationId_textview = 2131363318;
-			
-			// aapt resource value: 0x7F0A05F7
-			public const int transfer_request_monitor_item_scheduletime_textview = 2131363319;
-			
-			// aapt resource value: 0x7F0A05F8
-			public const int transfer_request_monitor_item_status_textview = 2131363320;
-			
-			// aapt resource value: 0x7F0A05F9
-			public const int transfer_request_monitor_item_vertical_guideline_1 = 2131363321;
-			
-			// aapt resource value: 0x7F0A05FA
-			public const int transfer_request_monitor_item_vertical_guideline_2 = 2131363322;
-			
-			// aapt resource value: 0x7F0A05FB
-			public const int transfer_request_pickup_cardview = 2131363323;
-			
-			// aapt resource value: 0x7F0A05FC
-			public const int transfer_request_pickup_cardview_constraint = 2131363324;
-			
-			// aapt resource value: 0x7F0A05FD
-			public const int transfer_request_pickup_center_card_guideline = 2131363325;
-			
-			// aapt resource value: 0x7F0A05FE
-			public const int transfer_request_pickup_location_button = 2131363326;
-			
-			// aapt resource value: 0x7F0A05FF
-			public const int transfer_request_pickup_location_textview = 2131363327;
-			
-			// aapt resource value: 0x7F0A0600
-			public const int transfer_request_pickup_progress = 2131363328;
-			
-			// aapt resource value: 0x7F0A0601
-			public const int transfer_request_radio_group = 2131363329;
-			
-			// aapt resource value: 0x7F0A0602
-			public const int transfer_request_submit_request_cardview = 2131363330;
-			
-			// aapt resource value: 0x7F0A0603
-			public const int transfer_request_submit_request_cardview_constraint = 2131363331;
-			
-			// aapt resource value: 0x7F0A0604
-			public const int transfer_request_submit_request_center_card_guideline = 2131363332;
-			
-			// aapt resource value: 0x7F0A0605
-			public const int transfer_request_submit_request_location_button = 2131363333;
-			
-			// aapt resource value: 0x7F0A0606
-			public const int transfer_request_submit_request_progress = 2131363334;
-			
-			// aapt resource value: 0x7F0A0607
-			public const int transfer_request_submit_request_textview_cost = 2131363335;
-			
-			// aapt resource value: 0x7F0A0608
-			public const int transfer_request_submit_request_textview_destination = 2131363336;
-			
-			// aapt resource value: 0x7F0A0609
-			public const int transfer_request_submit_request_textview_pick_up = 2131363337;
+			public const int transfer_in_progress_driver_map_container = 2131363293;
 			
 			// aapt resource value: 0x7F0A060A
-			public const int transfer_request_use_current_location_checkbox = 2131363338;
+			public const int transfer_requests_monitor_details_fab = 2131363338;
 			
 			// aapt resource value: 0x7F0A060B
-			public const int transfer_request_viewpager = 2131363339;
+			public const int transfer_requests_monitor_no_items_text = 2131363339;
+			
+			// aapt resource value: 0x7F0A060C
+			public const int transfer_requests_monitor_progress = 2131363340;
+			
+			// aapt resource value: 0x7F0A060D
+			public const int transfer_requests_monitor_recyclerView = 2131363341;
+			
+			// aapt resource value: 0x7F0A05DE
+			public const int transfer_request_back = 2131363294;
+			
+			// aapt resource value: 0x7F0A05DF
+			public const int transfer_request_bottom_guideline = 2131363295;
+			
+			// aapt resource value: 0x7F0A05E0
+			public const int transfer_request_destination_cardview = 2131363296;
+			
+			// aapt resource value: 0x7F0A05E1
+			public const int transfer_request_destination_cardview_constraint = 2131363297;
+			
+			// aapt resource value: 0x7F0A05E2
+			public const int transfer_request_destination_center_card_guideline = 2131363298;
+			
+			// aapt resource value: 0x7F0A05E3
+			public const int transfer_request_destination_location_button = 2131363299;
+			
+			// aapt resource value: 0x7F0A05E4
+			public const int transfer_request_destination_location_textview = 2131363300;
+			
+			// aapt resource value: 0x7F0A05E5
+			public const int transfer_request_destination_progress = 2131363301;
+			
+			// aapt resource value: 0x7F0A05E6
+			public const int transfer_request_horizontal_scrollView_pager_wrapper = 2131363302;
+			
+			// aapt resource value: 0x7F0A05E7
+			public const int transfer_request_hotel_checkbox = 2131363303;
+			
+			// aapt resource value: 0x7F0A05E8
+			public const int transfer_request_location_from_map_checkbox = 2131363304;
+			
+			// aapt resource value: 0x7F0A05E9
+			public const int transfer_request_map_center_pointer = 2131363305;
+			
+			// aapt resource value: 0x7F0A05EA
+			public const int transfer_request_map_center_pointer_animation = 2131363306;
+			
+			// aapt resource value: 0x7F0A05EB
+			public const int transfer_request_map_constraint = 2131363307;
+			
+			// aapt resource value: 0x7F0A05EC
+			public const int transfer_request_map_container = 2131363308;
+			
+			// aapt resource value: 0x7F0A05ED
+			public const int transfer_request_monitor_item_button_A = 2131363309;
+			
+			// aapt resource value: 0x7F0A05EE
+			public const int transfer_request_monitor_item_button_A_progress_bar = 2131363310;
+			
+			// aapt resource value: 0x7F0A05EF
+			public const int transfer_request_monitor_item_button_B = 2131363311;
+			
+			// aapt resource value: 0x7F0A05F0
+			public const int transfer_request_monitor_item_button_B_progress_bar = 2131363312;
+			
+			// aapt resource value: 0x7F0A05F1
+			public const int transfer_request_monitor_item_error_image = 2131363313;
+			
+			// aapt resource value: 0x7F0A05F2
+			public const int transfer_request_monitor_item_image = 2131363314;
+			
+			// aapt resource value: 0x7F0A05F3
+			public const int transfer_request_monitor_item_request_time_textview = 2131363315;
+			
+			// aapt resource value: 0x7F0A05F4
+			public const int transfer_request_monitor_item_reservationId_textview = 2131363316;
+			
+			// aapt resource value: 0x7F0A05F5
+			public const int transfer_request_monitor_item_scheduletime_textview = 2131363317;
+			
+			// aapt resource value: 0x7F0A05F6
+			public const int transfer_request_monitor_item_status_textview = 2131363318;
+			
+			// aapt resource value: 0x7F0A05F7
+			public const int transfer_request_monitor_item_vertical_guideline_1 = 2131363319;
+			
+			// aapt resource value: 0x7F0A05F8
+			public const int transfer_request_monitor_item_vertical_guideline_2 = 2131363320;
+			
+			// aapt resource value: 0x7F0A05F9
+			public const int transfer_request_pickup_cardview = 2131363321;
+			
+			// aapt resource value: 0x7F0A05FA
+			public const int transfer_request_pickup_cardview_constraint = 2131363322;
+			
+			// aapt resource value: 0x7F0A05FB
+			public const int transfer_request_pickup_center_card_guideline = 2131363323;
+			
+			// aapt resource value: 0x7F0A05FC
+			public const int transfer_request_pickup_location_button = 2131363324;
+			
+			// aapt resource value: 0x7F0A05FD
+			public const int transfer_request_pickup_location_textview = 2131363325;
+			
+			// aapt resource value: 0x7F0A05FE
+			public const int transfer_request_pickup_progress = 2131363326;
+			
+			// aapt resource value: 0x7F0A05FF
+			public const int transfer_request_radio_group = 2131363327;
+			
+			// aapt resource value: 0x7F0A0600
+			public const int transfer_request_submit_request_cardview = 2131363328;
+			
+			// aapt resource value: 0x7F0A0601
+			public const int transfer_request_submit_request_cardview_constraint = 2131363329;
+			
+			// aapt resource value: 0x7F0A0602
+			public const int transfer_request_submit_request_center_card_guideline = 2131363330;
+			
+			// aapt resource value: 0x7F0A0603
+			public const int transfer_request_submit_request_location_button = 2131363331;
+			
+			// aapt resource value: 0x7F0A0604
+			public const int transfer_request_submit_request_progress = 2131363332;
+			
+			// aapt resource value: 0x7F0A0605
+			public const int transfer_request_submit_request_textview_cost = 2131363333;
+			
+			// aapt resource value: 0x7F0A0606
+			public const int transfer_request_submit_request_textview_destination = 2131363334;
+			
+			// aapt resource value: 0x7F0A0607
+			public const int transfer_request_submit_request_textview_pick_up = 2131363335;
+			
+			// aapt resource value: 0x7F0A0608
+			public const int transfer_request_use_current_location_checkbox = 2131363336;
+			
+			// aapt resource value: 0x7F0A0609
+			public const int transfer_request_viewpager = 2131363337;
+			
+			// aapt resource value: 0x7F0A060E
+			public const int transitionToEnd = 2131363342;
+			
+			// aapt resource value: 0x7F0A060F
+			public const int transitionToStart = 2131363343;
 			
 			// aapt resource value: 0x7F0A0610
-			public const int transitionToEnd = 2131363344;
+			public const int transition_current_scene = 2131363344;
 			
 			// aapt resource value: 0x7F0A0611
-			public const int transitionToStart = 2131363345;
+			public const int transition_layout_save = 2131363345;
 			
 			// aapt resource value: 0x7F0A0612
-			public const int transition_current_scene = 2131363346;
+			public const int transition_position = 2131363346;
 			
 			// aapt resource value: 0x7F0A0613
-			public const int transition_layout_save = 2131363347;
+			public const int transition_scene_layoutid_cache = 2131363347;
 			
 			// aapt resource value: 0x7F0A0614
-			public const int transition_position = 2131363348;
+			public const int transition_transform = 2131363348;
 			
 			// aapt resource value: 0x7F0A0615
-			public const int transition_scene_layoutid_cache = 2131363349;
+			public const int triangle = 2131363349;
 			
 			// aapt resource value: 0x7F0A0616
-			public const int transition_transform = 2131363350;
+			public const int @unchecked = 2131363350;
 			
 			// aapt resource value: 0x7F0A0617
-			public const int triangle = 2131363351;
+			public const int uniform = 2131363351;
 			
 			// aapt resource value: 0x7F0A0618
-			public const int @unchecked = 2131363352;
+			public const int unlabeled = 2131363352;
 			
 			// aapt resource value: 0x7F0A0619
-			public const int uniform = 2131363353;
+			public const int up = 2131363353;
 			
 			// aapt resource value: 0x7F0A061A
-			public const int unlabeled = 2131363354;
+			public const int useLogo = 2131363354;
 			
 			// aapt resource value: 0x7F0A061B
-			public const int up = 2131363355;
+			public const int verify_reservation_btn_qr_code = 2131363355;
 			
 			// aapt resource value: 0x7F0A061C
-			public const int useLogo = 2131363356;
+			public const int verify_reservation_btn_submit = 2131363356;
 			
 			// aapt resource value: 0x7F0A061D
-			public const int verify_reservation_cardview = 2131363357;
+			public const int verify_reservation_btn_submit_progress = 2131363357;
 			
 			// aapt resource value: 0x7F0A061E
-			public const int verify_reservation_guideline = 2131363358;
+			public const int verify_reservation_cardview = 2131363358;
 			
 			// aapt resource value: 0x7F0A061F
-			public const int verify_reservation_label = 2131363359;
+			public const int verify_reservation_guideline = 2131363359;
 			
 			// aapt resource value: 0x7F0A0620
-			public const int verify_reservation_textview = 2131363360;
+			public const int verify_reservation_label = 2131363360;
 			
 			// aapt resource value: 0x7F0A0621
-			public const int versionnumber_textview = 2131363361;
+			public const int verify_reservation_textview = 2131363361;
 			
 			// aapt resource value: 0x7F0A0622
-			public const int vertical_only = 2131363362;
+			public const int versionnumber_textview = 2131363362;
 			
 			// aapt resource value: 0x7F0A0623
-			public const int view_offset_helper = 2131363363;
+			public const int vertical_only = 2131363363;
 			
 			// aapt resource value: 0x7F0A0624
-			public const int view_transition = 2131363364;
+			public const int view_offset_helper = 2131363364;
 			
 			// aapt resource value: 0x7F0A0625
-			public const int view_tree_lifecycle_owner = 2131363365;
+			public const int view_transition = 2131363365;
 			
 			// aapt resource value: 0x7F0A0626
-			public const int view_tree_saved_state_registry_owner = 2131363366;
+			public const int view_tree_lifecycle_owner = 2131363366;
 			
 			// aapt resource value: 0x7F0A0627
-			public const int view_tree_view_model_store_owner = 2131363367;
+			public const int view_tree_saved_state_registry_owner = 2131363367;
 			
 			// aapt resource value: 0x7F0A0628
-			public const int visible = 2131363368;
+			public const int view_tree_view_model_store_owner = 2131363368;
 			
 			// aapt resource value: 0x7F0A0629
-			public const int visible_removing_fragment_view_tag = 2131363369;
+			public const int visible = 2131363369;
 			
 			// aapt resource value: 0x7F0A062A
-			public const int volume_item_container = 2131363370;
+			public const int visible_removing_fragment_view_tag = 2131363370;
 			
 			// aapt resource value: 0x7F0A062B
-			public const int webview_payment = 2131363371;
+			public const int volume_item_container = 2131363371;
 			
 			// aapt resource value: 0x7F0A062C
-			public const int west = 2131363372;
+			public const int webview_payment = 2131363372;
 			
 			// aapt resource value: 0x7F0A062D
-			public const int wide = 2131363373;
-			
-			// aapt resource value: 0x7F0A064E
-			public const int wine_requests_monitor_details_fab = 2131363406;
-			
-			// aapt resource value: 0x7F0A064F
-			public const int wine_requests_monitor_flipper = 2131363407;
-			
-			// aapt resource value: 0x7F0A0650
-			public const int wine_requests_monitor_no_items_text = 2131363408;
-			
-			// aapt resource value: 0x7F0A0651
-			public const int wine_requests_monitor_progress = 2131363409;
-			
-			// aapt resource value: 0x7F0A0652
-			public const int wine_requests_monitor_recyclerView = 2131363410;
-			
-			// aapt resource value: 0x7F0A0653
-			public const int wine_requests_monitor_tabLayout = 2131363411;
+			public const int west = 2131363373;
 			
 			// aapt resource value: 0x7F0A062E
-			public const int wine_request_item_short_description_textview = 2131363374;
+			public const int wide = 2131363374;
 			
-			// aapt resource value: 0x7F0A062F
-			public const int wine_request_monitor_item_button_A = 2131363375;
+			// aapt resource value: 0x7F0A064F
+			public const int wine_requests_monitor_details_fab = 2131363407;
 			
-			// aapt resource value: 0x7F0A0630
-			public const int wine_request_monitor_item_button_A_progress_bar = 2131363376;
+			// aapt resource value: 0x7F0A0650
+			public const int wine_requests_monitor_flipper = 2131363408;
 			
-			// aapt resource value: 0x7F0A0631
-			public const int wine_request_monitor_item_button_B = 2131363377;
+			// aapt resource value: 0x7F0A0651
+			public const int wine_requests_monitor_no_items_text = 2131363409;
 			
-			// aapt resource value: 0x7F0A0632
-			public const int wine_request_monitor_item_button_B_progress_bar = 2131363378;
+			// aapt resource value: 0x7F0A0652
+			public const int wine_requests_monitor_progress = 2131363410;
 			
-			// aapt resource value: 0x7F0A0633
-			public const int wine_request_monitor_item_error_image = 2131363379;
-			
-			// aapt resource value: 0x7F0A0634
-			public const int wine_request_monitor_item_image = 2131363380;
-			
-			// aapt resource value: 0x7F0A0635
-			public const int wine_request_monitor_item_request_time_textview = 2131363381;
-			
-			// aapt resource value: 0x7F0A0636
-			public const int wine_request_monitor_item_reservationId_textview = 2131363382;
-			
-			// aapt resource value: 0x7F0A0637
-			public const int wine_request_monitor_item_scheduletime_textview = 2131363383;
-			
-			// aapt resource value: 0x7F0A0638
-			public const int wine_request_monitor_item_status_textview = 2131363384;
-			
-			// aapt resource value: 0x7F0A0639
-			public const int wine_request_monitor_item_vertical_guideline_1 = 2131363385;
-			
-			// aapt resource value: 0x7F0A063A
-			public const int wine_request_monitor_item_vertical_guideline_2 = 2131363386;
-			
-			// aapt resource value: 0x7F0A063B
-			public const int wine_request_monitor_menu_add_fab = 2131363387;
-			
-			// aapt resource value: 0x7F0A063C
-			public const int wine_request_monitor_menu_buttons_wrapper = 2131363388;
-			
-			// aapt resource value: 0x7F0A063D
-			public const int wine_request_monitor_menu_cancel_button = 2131363389;
-			
-			// aapt resource value: 0x7F0A063E
-			public const int wine_request_monitor_menu_category_item_title_textview = 2131363390;
-			
-			// aapt resource value: 0x7F0A063F
-			public const int wine_request_monitor_menu_constraint = 2131363391;
-			
-			// aapt resource value: 0x7F0A0640
-			public const int wine_request_monitor_menu_guideline = 2131363392;
-			
-			// aapt resource value: 0x7F0A0641
-			public const int wine_request_monitor_menu_item_delete_image_view = 2131363393;
-			
-			// aapt resource value: 0x7F0A0642
-			public const int wine_request_monitor_menu_item_guideline = 2131363394;
-			
-			// aapt resource value: 0x7F0A0643
-			public const int wine_request_monitor_menu_item_is_available_checkbox = 2131363395;
-			
-			// aapt resource value: 0x7F0A0644
-			public const int wine_request_monitor_menu_item_long_description_textview = 2131363396;
-			
-			// aapt resource value: 0x7F0A0645
-			public const int wine_request_monitor_menu_item_price_textview = 2131363397;
-			
-			// aapt resource value: 0x7F0A0646
-			public const int wine_request_monitor_menu_item_short_description_textview = 2131363398;
-			
-			// aapt resource value: 0x7F0A0647
-			public const int wine_request_monitor_menu_item_title_textview = 2131363399;
-			
-			// aapt resource value: 0x7F0A0648
-			public const int wine_request_monitor_menu_progressbar_loading = 2131363400;
-			
-			// aapt resource value: 0x7F0A0649
-			public const int wine_request_monitor_menu_recyclerView = 2131363401;
-			
-			// aapt resource value: 0x7F0A064A
-			public const int wine_request_monitor_menu_relative_content = 2131363402;
-			
-			// aapt resource value: 0x7F0A064B
-			public const int wine_request_monitor_menu_submit_button = 2131363403;
-			
-			// aapt resource value: 0x7F0A064C
-			public const int wine_request_monitor_menu_submit_progress = 2131363404;
-			
-			// aapt resource value: 0x7F0A064D
-			public const int wine_request_monitor_menu_txt_message = 2131363405;
-			
-			// aapt resource value: 0x7F0A0655
-			public const int withinBounds = 2131363413;
+			// aapt resource value: 0x7F0A0653
+			public const int wine_requests_monitor_recyclerView = 2131363411;
 			
 			// aapt resource value: 0x7F0A0654
-			public const int withText = 2131363412;
+			public const int wine_requests_monitor_tabLayout = 2131363412;
+			
+			// aapt resource value: 0x7F0A062F
+			public const int wine_request_item_short_description_textview = 2131363375;
+			
+			// aapt resource value: 0x7F0A0630
+			public const int wine_request_monitor_item_button_A = 2131363376;
+			
+			// aapt resource value: 0x7F0A0631
+			public const int wine_request_monitor_item_button_A_progress_bar = 2131363377;
+			
+			// aapt resource value: 0x7F0A0632
+			public const int wine_request_monitor_item_button_B = 2131363378;
+			
+			// aapt resource value: 0x7F0A0633
+			public const int wine_request_monitor_item_button_B_progress_bar = 2131363379;
+			
+			// aapt resource value: 0x7F0A0634
+			public const int wine_request_monitor_item_error_image = 2131363380;
+			
+			// aapt resource value: 0x7F0A0635
+			public const int wine_request_monitor_item_image = 2131363381;
+			
+			// aapt resource value: 0x7F0A0636
+			public const int wine_request_monitor_item_request_time_textview = 2131363382;
+			
+			// aapt resource value: 0x7F0A0637
+			public const int wine_request_monitor_item_reservationId_textview = 2131363383;
+			
+			// aapt resource value: 0x7F0A0638
+			public const int wine_request_monitor_item_scheduletime_textview = 2131363384;
+			
+			// aapt resource value: 0x7F0A0639
+			public const int wine_request_monitor_item_status_textview = 2131363385;
+			
+			// aapt resource value: 0x7F0A063A
+			public const int wine_request_monitor_item_vertical_guideline_1 = 2131363386;
+			
+			// aapt resource value: 0x7F0A063B
+			public const int wine_request_monitor_item_vertical_guideline_2 = 2131363387;
+			
+			// aapt resource value: 0x7F0A063C
+			public const int wine_request_monitor_menu_add_fab = 2131363388;
+			
+			// aapt resource value: 0x7F0A063D
+			public const int wine_request_monitor_menu_buttons_wrapper = 2131363389;
+			
+			// aapt resource value: 0x7F0A063E
+			public const int wine_request_monitor_menu_cancel_button = 2131363390;
+			
+			// aapt resource value: 0x7F0A063F
+			public const int wine_request_monitor_menu_category_item_title_textview = 2131363391;
+			
+			// aapt resource value: 0x7F0A0640
+			public const int wine_request_monitor_menu_constraint = 2131363392;
+			
+			// aapt resource value: 0x7F0A0641
+			public const int wine_request_monitor_menu_guideline = 2131363393;
+			
+			// aapt resource value: 0x7F0A0642
+			public const int wine_request_monitor_menu_item_delete_image_view = 2131363394;
+			
+			// aapt resource value: 0x7F0A0643
+			public const int wine_request_monitor_menu_item_guideline = 2131363395;
+			
+			// aapt resource value: 0x7F0A0644
+			public const int wine_request_monitor_menu_item_is_available_checkbox = 2131363396;
+			
+			// aapt resource value: 0x7F0A0645
+			public const int wine_request_monitor_menu_item_long_description_textview = 2131363397;
+			
+			// aapt resource value: 0x7F0A0646
+			public const int wine_request_monitor_menu_item_price_textview = 2131363398;
+			
+			// aapt resource value: 0x7F0A0647
+			public const int wine_request_monitor_menu_item_short_description_textview = 2131363399;
+			
+			// aapt resource value: 0x7F0A0648
+			public const int wine_request_monitor_menu_item_title_textview = 2131363400;
+			
+			// aapt resource value: 0x7F0A0649
+			public const int wine_request_monitor_menu_progressbar_loading = 2131363401;
+			
+			// aapt resource value: 0x7F0A064A
+			public const int wine_request_monitor_menu_recyclerView = 2131363402;
+			
+			// aapt resource value: 0x7F0A064B
+			public const int wine_request_monitor_menu_relative_content = 2131363403;
+			
+			// aapt resource value: 0x7F0A064C
+			public const int wine_request_monitor_menu_submit_button = 2131363404;
+			
+			// aapt resource value: 0x7F0A064D
+			public const int wine_request_monitor_menu_submit_progress = 2131363405;
+			
+			// aapt resource value: 0x7F0A064E
+			public const int wine_request_monitor_menu_txt_message = 2131363406;
 			
 			// aapt resource value: 0x7F0A0656
-			public const int wrap = 2131363414;
+			public const int withinBounds = 2131363414;
+			
+			// aapt resource value: 0x7F0A0655
+			public const int withText = 2131363413;
 			
 			// aapt resource value: 0x7F0A0657
-			public const int wrap_content = 2131363415;
+			public const int wrap = 2131363415;
 			
 			// aapt resource value: 0x7F0A0658
-			public const int wrap_content_constrained = 2131363416;
+			public const int wrap_content = 2131363416;
 			
 			// aapt resource value: 0x7F0A0659
-			public const int x_left = 2131363417;
+			public const int wrap_content_constrained = 2131363417;
 			
 			// aapt resource value: 0x7F0A065A
-			public const int x_right = 2131363418;
+			public const int x_left = 2131363418;
 			
 			// aapt resource value: 0x7F0A065B
-			public const int zero_corner_chip = 2131363419;
+			public const int x_right = 2131363419;
+			
+			// aapt resource value: 0x7F0A065C
+			public const int zero_corner_chip = 2131363420;
 			
 			static Id()
 			{
@@ -17531,92 +17534,92 @@ namespace Hotel.Droid
 		public partial class String
 		{
 			
-			// aapt resource value: 0x7F110096
-			public const int abc_action_bar_home_description = 2131820694;
-			
-			// aapt resource value: 0x7F110097
-			public const int abc_action_bar_up_description = 2131820695;
-			
-			// aapt resource value: 0x7F110098
-			public const int abc_action_menu_overflow_description = 2131820696;
-			
 			// aapt resource value: 0x7F110099
-			public const int abc_action_mode_done = 2131820697;
-			
-			// aapt resource value: 0x7F11009B
-			public const int abc_activitychooserview_choose_application = 2131820699;
+			public const int abc_action_bar_home_description = 2131820697;
 			
 			// aapt resource value: 0x7F11009A
-			public const int abc_activity_chooser_view_see_all = 2131820698;
+			public const int abc_action_bar_up_description = 2131820698;
+			
+			// aapt resource value: 0x7F11009B
+			public const int abc_action_menu_overflow_description = 2131820699;
 			
 			// aapt resource value: 0x7F11009C
-			public const int abc_capital_off = 2131820700;
-			
-			// aapt resource value: 0x7F11009D
-			public const int abc_capital_on = 2131820701;
+			public const int abc_action_mode_done = 2131820700;
 			
 			// aapt resource value: 0x7F11009E
-			public const int abc_menu_alt_shortcut_label = 2131820702;
+			public const int abc_activitychooserview_choose_application = 2131820702;
+			
+			// aapt resource value: 0x7F11009D
+			public const int abc_activity_chooser_view_see_all = 2131820701;
 			
 			// aapt resource value: 0x7F11009F
-			public const int abc_menu_ctrl_shortcut_label = 2131820703;
+			public const int abc_capital_off = 2131820703;
 			
 			// aapt resource value: 0x7F1100A0
-			public const int abc_menu_delete_shortcut_label = 2131820704;
+			public const int abc_capital_on = 2131820704;
 			
 			// aapt resource value: 0x7F1100A1
-			public const int abc_menu_enter_shortcut_label = 2131820705;
+			public const int abc_menu_alt_shortcut_label = 2131820705;
 			
 			// aapt resource value: 0x7F1100A2
-			public const int abc_menu_function_shortcut_label = 2131820706;
+			public const int abc_menu_ctrl_shortcut_label = 2131820706;
 			
 			// aapt resource value: 0x7F1100A3
-			public const int abc_menu_meta_shortcut_label = 2131820707;
+			public const int abc_menu_delete_shortcut_label = 2131820707;
 			
 			// aapt resource value: 0x7F1100A4
-			public const int abc_menu_shift_shortcut_label = 2131820708;
+			public const int abc_menu_enter_shortcut_label = 2131820708;
 			
 			// aapt resource value: 0x7F1100A5
-			public const int abc_menu_space_shortcut_label = 2131820709;
+			public const int abc_menu_function_shortcut_label = 2131820709;
 			
 			// aapt resource value: 0x7F1100A6
-			public const int abc_menu_sym_shortcut_label = 2131820710;
+			public const int abc_menu_meta_shortcut_label = 2131820710;
 			
 			// aapt resource value: 0x7F1100A7
-			public const int abc_prepend_shortcut_label = 2131820711;
-			
-			// aapt resource value: 0x7F1100A9
-			public const int abc_searchview_description_clear = 2131820713;
-			
-			// aapt resource value: 0x7F1100AA
-			public const int abc_searchview_description_query = 2131820714;
-			
-			// aapt resource value: 0x7F1100AB
-			public const int abc_searchview_description_search = 2131820715;
-			
-			// aapt resource value: 0x7F1100AC
-			public const int abc_searchview_description_submit = 2131820716;
-			
-			// aapt resource value: 0x7F1100AD
-			public const int abc_searchview_description_voice = 2131820717;
+			public const int abc_menu_shift_shortcut_label = 2131820711;
 			
 			// aapt resource value: 0x7F1100A8
-			public const int abc_search_hint = 2131820712;
+			public const int abc_menu_space_shortcut_label = 2131820712;
+			
+			// aapt resource value: 0x7F1100A9
+			public const int abc_menu_sym_shortcut_label = 2131820713;
+			
+			// aapt resource value: 0x7F1100AA
+			public const int abc_prepend_shortcut_label = 2131820714;
+			
+			// aapt resource value: 0x7F1100AC
+			public const int abc_searchview_description_clear = 2131820716;
+			
+			// aapt resource value: 0x7F1100AD
+			public const int abc_searchview_description_query = 2131820717;
 			
 			// aapt resource value: 0x7F1100AE
-			public const int abc_shareactionprovider_share_with = 2131820718;
+			public const int abc_searchview_description_search = 2131820718;
 			
 			// aapt resource value: 0x7F1100AF
-			public const int abc_shareactionprovider_share_with_application = 2131820719;
+			public const int abc_searchview_description_submit = 2131820719;
 			
 			// aapt resource value: 0x7F1100B0
-			public const int abc_toolbar_collapse_description = 2131820720;
+			public const int abc_searchview_description_voice = 2131820720;
+			
+			// aapt resource value: 0x7F1100AB
+			public const int abc_search_hint = 2131820715;
 			
 			// aapt resource value: 0x7F1100B1
-			public const int about = 2131820721;
+			public const int abc_shareactionprovider_share_with = 2131820721;
 			
 			// aapt resource value: 0x7F1100B2
-			public const int action_settings = 2131820722;
+			public const int abc_shareactionprovider_share_with_application = 2131820722;
+			
+			// aapt resource value: 0x7F1100B3
+			public const int abc_toolbar_collapse_description = 2131820723;
+			
+			// aapt resource value: 0x7F1100B4
+			public const int about = 2131820724;
+			
+			// aapt resource value: 0x7F1100B5
+			public const int action_settings = 2131820725;
 			
 			// aapt resource value: 0x7F110000
 			public const int AddToMyBreakfast = 2131820544;
@@ -17630,17 +17633,17 @@ namespace Hotel.Droid
 			// aapt resource value: 0x7F110003
 			public const int AmenitiesRequest = 2131820547;
 			
-			// aapt resource value: 0x7F1100B3
-			public const int amentities = 2131820723;
-			
-			// aapt resource value: 0x7F1100B4
-			public const int androidx_startup = 2131820724;
-			
 			// aapt resource value: 0x7F1100B6
-			public const int appbar_scrolling_view_behavior = 2131820726;
+			public const int amentities = 2131820726;
 			
-			// aapt resource value: 0x7F1100B5
-			public const int app_name = 2131820725;
+			// aapt resource value: 0x7F1100B7
+			public const int androidx_startup = 2131820727;
+			
+			// aapt resource value: 0x7F1100B9
+			public const int appbar_scrolling_view_behavior = 2131820729;
+			
+			// aapt resource value: 0x7F1100B8
+			public const int app_name = 2131820728;
 			
 			// aapt resource value: 0x7F110004
 			public const int AroundMykonos_Description_Five = 2131820548;
@@ -17714,11 +17717,11 @@ namespace Hotel.Droid
 			// aapt resource value: 0x7F11001B
 			public const int BasicServiceStuffNotAvailable = 2131820571;
 			
-			// aapt resource value: 0x7F1100B8
-			public const int bottomsheet_action_expand_halfway = 2131820728;
+			// aapt resource value: 0x7F1100BB
+			public const int bottomsheet_action_expand_halfway = 2131820731;
 			
-			// aapt resource value: 0x7F1100B7
-			public const int bottom_sheet_behavior = 2131820727;
+			// aapt resource value: 0x7F1100BA
+			public const int bottom_sheet_behavior = 2131820730;
 			
 			// aapt resource value: 0x7F11001C
 			public const int BreakfastItemsUnavailable = 2131820572;
@@ -17736,907 +17739,916 @@ namespace Hotel.Droid
 			public const int BreakfastRequestsMonitor = 2131820576;
 			
 			// aapt resource value: 0x7F110021
-			public const int BreakfastSubmitReviewBasket = 2131820577;
+			public const int BreakfastServiceNotEnabledText = 2131820577;
 			
 			// aapt resource value: 0x7F110022
-			public const int Cancel = 2131820578;
+			public const int BreakfastSubmitReviewBasket = 2131820578;
 			
 			// aapt resource value: 0x7F110023
-			public const int CategoryItemNotAvailiable = 2131820579;
-			
-			// aapt resource value: 0x7F1100B9
-			public const int character_counter_content_description = 2131820729;
-			
-			// aapt resource value: 0x7F1100BA
-			public const int character_counter_overflowed_content_description = 2131820730;
-			
-			// aapt resource value: 0x7F1100BB
-			public const int character_counter_pattern = 2131820731;
-			
-			// aapt resource value: 0x7F1100BC
-			public const int chip_text = 2131820732;
-			
-			// aapt resource value: 0x7F1100BD
-			public const int clear_text_end_icon_content_description = 2131820733;
-			
-			// aapt resource value: 0x7F1100BE
-			public const int common_google_play_services_enable_button = 2131820734;
-			
-			// aapt resource value: 0x7F1100BF
-			public const int common_google_play_services_enable_text = 2131820735;
-			
-			// aapt resource value: 0x7F1100C0
-			public const int common_google_play_services_enable_title = 2131820736;
-			
-			// aapt resource value: 0x7F1100C1
-			public const int common_google_play_services_install_button = 2131820737;
-			
-			// aapt resource value: 0x7F1100C2
-			public const int common_google_play_services_install_text = 2131820738;
-			
-			// aapt resource value: 0x7F1100C3
-			public const int common_google_play_services_install_title = 2131820739;
-			
-			// aapt resource value: 0x7F1100C4
-			public const int common_google_play_services_notification_channel_name = 2131820740;
-			
-			// aapt resource value: 0x7F1100C5
-			public const int common_google_play_services_notification_ticker = 2131820741;
-			
-			// aapt resource value: 0x7F1100C6
-			public const int common_google_play_services_unknown_issue = 2131820742;
-			
-			// aapt resource value: 0x7F1100C7
-			public const int common_google_play_services_unsupported_text = 2131820743;
-			
-			// aapt resource value: 0x7F1100C8
-			public const int common_google_play_services_update_button = 2131820744;
-			
-			// aapt resource value: 0x7F1100C9
-			public const int common_google_play_services_update_text = 2131820745;
-			
-			// aapt resource value: 0x7F1100CA
-			public const int common_google_play_services_update_title = 2131820746;
-			
-			// aapt resource value: 0x7F1100CB
-			public const int common_google_play_services_updating_text = 2131820747;
-			
-			// aapt resource value: 0x7F1100CC
-			public const int common_google_play_services_wear_update_text = 2131820748;
-			
-			// aapt resource value: 0x7F1100CD
-			public const int common_open_on_phone = 2131820749;
-			
-			// aapt resource value: 0x7F1100CE
-			public const int common_signin_button_text = 2131820750;
-			
-			// aapt resource value: 0x7F1100CF
-			public const int common_signin_button_text_long = 2131820751;
-			
-			// aapt resource value: 0x7F1100D0
-			public const int confirm_device_credential_password = 2131820752;
-			
-			// aapt resource value: 0x7F1100D1
-			public const int copy_toast_msg = 2131820753;
+			public const int Cancel = 2131820579;
 			
 			// aapt resource value: 0x7F110024
-			public const int CurrentLocation = 2131820580;
+			public const int CategoryItemNotAvailiable = 2131820580;
+			
+			// aapt resource value: 0x7F1100BC
+			public const int character_counter_content_description = 2131820732;
+			
+			// aapt resource value: 0x7F1100BD
+			public const int character_counter_overflowed_content_description = 2131820733;
+			
+			// aapt resource value: 0x7F1100BE
+			public const int character_counter_pattern = 2131820734;
+			
+			// aapt resource value: 0x7F1100BF
+			public const int chip_text = 2131820735;
+			
+			// aapt resource value: 0x7F1100C0
+			public const int clear_text_end_icon_content_description = 2131820736;
+			
+			// aapt resource value: 0x7F1100C1
+			public const int common_google_play_services_enable_button = 2131820737;
+			
+			// aapt resource value: 0x7F1100C2
+			public const int common_google_play_services_enable_text = 2131820738;
+			
+			// aapt resource value: 0x7F1100C3
+			public const int common_google_play_services_enable_title = 2131820739;
+			
+			// aapt resource value: 0x7F1100C4
+			public const int common_google_play_services_install_button = 2131820740;
+			
+			// aapt resource value: 0x7F1100C5
+			public const int common_google_play_services_install_text = 2131820741;
+			
+			// aapt resource value: 0x7F1100C6
+			public const int common_google_play_services_install_title = 2131820742;
+			
+			// aapt resource value: 0x7F1100C7
+			public const int common_google_play_services_notification_channel_name = 2131820743;
+			
+			// aapt resource value: 0x7F1100C8
+			public const int common_google_play_services_notification_ticker = 2131820744;
+			
+			// aapt resource value: 0x7F1100C9
+			public const int common_google_play_services_unknown_issue = 2131820745;
+			
+			// aapt resource value: 0x7F1100CA
+			public const int common_google_play_services_unsupported_text = 2131820746;
+			
+			// aapt resource value: 0x7F1100CB
+			public const int common_google_play_services_update_button = 2131820747;
+			
+			// aapt resource value: 0x7F1100CC
+			public const int common_google_play_services_update_text = 2131820748;
+			
+			// aapt resource value: 0x7F1100CD
+			public const int common_google_play_services_update_title = 2131820749;
+			
+			// aapt resource value: 0x7F1100CE
+			public const int common_google_play_services_updating_text = 2131820750;
+			
+			// aapt resource value: 0x7F1100CF
+			public const int common_google_play_services_wear_update_text = 2131820751;
+			
+			// aapt resource value: 0x7F1100D0
+			public const int common_open_on_phone = 2131820752;
+			
+			// aapt resource value: 0x7F1100D1
+			public const int common_signin_button_text = 2131820753;
 			
 			// aapt resource value: 0x7F1100D2
-			public const int default_error_msg = 2131820754;
+			public const int common_signin_button_text_long = 2131820754;
 			
 			// aapt resource value: 0x7F1100D3
-			public const int default_web_client_id = 2131820755;
-			
-			// aapt resource value: 0x7F110025
-			public const int DeliverBaggage = 2131820581;
-			
-			// aapt resource value: 0x7F110026
-			public const int DestinationLocation = 2131820582;
-			
-			// aapt resource value: 0x7F110027
-			public const int DidYouKnowNotification = 2131820583;
-			
-			// aapt resource value: 0x7F110028
-			public const int Directions = 2131820584;
-			
-			// aapt resource value: 0x7F110029
-			public const int Discard = 2131820585;
-			
-			// aapt resource value: 0x7F11002A
-			public const int DoNotDisturb = 2131820586;
-			
-			// aapt resource value: 0x7F11002B
-			public const int DoNotDisturbRequest = 2131820587;
-			
-			// aapt resource value: 0x7F11002D
-			public const int EarlyCheckIn = 2131820589;
-			
-			// aapt resource value: 0x7F11002E
-			public const int EarlyCheckInRequest = 2131820590;
-			
-			// aapt resource value: 0x7F11002C
-			public const int ECheckInDocuments = 2131820588;
-			
-			// aapt resource value: 0x7F11002F
-			public const int EnablePushNotifications = 2131820591;
+			public const int confirm_device_credential_password = 2131820755;
 			
 			// aapt resource value: 0x7F1100D4
-			public const int error_icon_content_description = 2131820756;
+			public const int copy_toast_msg = 2131820756;
 			
-			// aapt resource value: 0x7F110030
-			public const int Event = 2131820592;
-			
-			// aapt resource value: 0x7F110031
-			public const int ExpiredReservation = 2131820593;
+			// aapt resource value: 0x7F110025
+			public const int CurrentLocation = 2131820581;
 			
 			// aapt resource value: 0x7F1100D5
-			public const int exposed_dropdown_menu_content_description = 2131820757;
+			public const int default_error_msg = 2131820757;
 			
 			// aapt resource value: 0x7F1100D6
-			public const int fab_transformation_scrim_behavior = 2131820758;
+			public const int default_web_client_id = 2131820758;
+			
+			// aapt resource value: 0x7F110026
+			public const int DeliverBaggage = 2131820582;
+			
+			// aapt resource value: 0x7F110027
+			public const int DestinationLocation = 2131820583;
+			
+			// aapt resource value: 0x7F110028
+			public const int DidYouKnowNotification = 2131820584;
+			
+			// aapt resource value: 0x7F110029
+			public const int Directions = 2131820585;
+			
+			// aapt resource value: 0x7F11002A
+			public const int Discard = 2131820586;
+			
+			// aapt resource value: 0x7F11002B
+			public const int DoNotDisturb = 2131820587;
+			
+			// aapt resource value: 0x7F11002C
+			public const int DoNotDisturbRequest = 2131820588;
+			
+			// aapt resource value: 0x7F11002E
+			public const int EarlyCheckIn = 2131820590;
+			
+			// aapt resource value: 0x7F11002F
+			public const int EarlyCheckInRequest = 2131820591;
+			
+			// aapt resource value: 0x7F11002D
+			public const int ECheckInDocuments = 2131820589;
+			
+			// aapt resource value: 0x7F110030
+			public const int EnablePushNotifications = 2131820592;
 			
 			// aapt resource value: 0x7F1100D7
-			public const int fab_transformation_sheet_behavior = 2131820759;
+			public const int error_icon_content_description = 2131820759;
 			
-			// aapt resource value: 0x7F1100D8
-			public const int fallback_menu_item_copy_link = 2131820760;
-			
-			// aapt resource value: 0x7F1100D9
-			public const int fallback_menu_item_open_in_browser = 2131820761;
-			
-			// aapt resource value: 0x7F1100DA
-			public const int fallback_menu_item_share_link = 2131820762;
-			
-			// aapt resource value: 0x7F1100DB
-			public const int fcm_fallback_notification_channel_label = 2131820763;
-			
-			// aapt resource value: 0x7F1100DC
-			public const int fingerprint_dialog_touch_sensor = 2131820764;
-			
-			// aapt resource value: 0x7F1100DD
-			public const int fingerprint_error_hw_not_available = 2131820765;
-			
-			// aapt resource value: 0x7F1100DE
-			public const int fingerprint_error_hw_not_present = 2131820766;
-			
-			// aapt resource value: 0x7F1100DF
-			public const int fingerprint_error_lockout = 2131820767;
-			
-			// aapt resource value: 0x7F1100E0
-			public const int fingerprint_error_no_fingerprints = 2131820768;
-			
-			// aapt resource value: 0x7F1100E1
-			public const int fingerprint_error_user_canceled = 2131820769;
-			
-			// aapt resource value: 0x7F1100E2
-			public const int fingerprint_not_recognized = 2131820770;
-			
-			// aapt resource value: 0x7F1100E3
-			public const int firebase_database_url = 2131820771;
-			
-			// aapt resource value: 0x7F1100E4
-			public const int firebase_preference_file_key = 2131820772;
-			
-			// aapt resource value: 0x7F1100E5
-			public const int gcm_defaultSenderId = 2131820773;
-			
-			// aapt resource value: 0x7F1100E6
-			public const int general_error = 2131820774;
-			
-			// aapt resource value: 0x7F1100E7
-			public const int general_error_message = 2131820775;
-			
-			// aapt resource value: 0x7F1100E8
-			public const int general_thank_you_message = 2131820776;
-			
-			// aapt resource value: 0x7F1100E9
-			public const int generic_error_no_device_credential = 2131820777;
-			
-			// aapt resource value: 0x7F1100EA
-			public const int generic_error_no_keyguard = 2131820778;
-			
-			// aapt resource value: 0x7F1100EB
-			public const int generic_error_user_canceled = 2131820779;
+			// aapt resource value: 0x7F110031
+			public const int Event = 2131820593;
 			
 			// aapt resource value: 0x7F110032
-			public const int GoodbyeNotificationText = 2131820594;
+			public const int ExpiredReservation = 2131820594;
+			
+			// aapt resource value: 0x7F1100D8
+			public const int exposed_dropdown_menu_content_description = 2131820760;
+			
+			// aapt resource value: 0x7F1100D9
+			public const int fab_transformation_scrim_behavior = 2131820761;
+			
+			// aapt resource value: 0x7F1100DA
+			public const int fab_transformation_sheet_behavior = 2131820762;
+			
+			// aapt resource value: 0x7F1100DB
+			public const int fallback_menu_item_copy_link = 2131820763;
+			
+			// aapt resource value: 0x7F1100DC
+			public const int fallback_menu_item_open_in_browser = 2131820764;
+			
+			// aapt resource value: 0x7F1100DD
+			public const int fallback_menu_item_share_link = 2131820765;
+			
+			// aapt resource value: 0x7F1100DE
+			public const int fcm_fallback_notification_channel_label = 2131820766;
+			
+			// aapt resource value: 0x7F1100DF
+			public const int fingerprint_dialog_touch_sensor = 2131820767;
+			
+			// aapt resource value: 0x7F1100E0
+			public const int fingerprint_error_hw_not_available = 2131820768;
+			
+			// aapt resource value: 0x7F1100E1
+			public const int fingerprint_error_hw_not_present = 2131820769;
+			
+			// aapt resource value: 0x7F1100E2
+			public const int fingerprint_error_lockout = 2131820770;
+			
+			// aapt resource value: 0x7F1100E3
+			public const int fingerprint_error_no_fingerprints = 2131820771;
+			
+			// aapt resource value: 0x7F1100E4
+			public const int fingerprint_error_user_canceled = 2131820772;
+			
+			// aapt resource value: 0x7F1100E5
+			public const int fingerprint_not_recognized = 2131820773;
+			
+			// aapt resource value: 0x7F1100E6
+			public const int firebase_database_url = 2131820774;
+			
+			// aapt resource value: 0x7F1100E7
+			public const int firebase_preference_file_key = 2131820775;
+			
+			// aapt resource value: 0x7F1100E8
+			public const int gcm_defaultSenderId = 2131820776;
+			
+			// aapt resource value: 0x7F1100E9
+			public const int general_error = 2131820777;
+			
+			// aapt resource value: 0x7F1100EA
+			public const int general_error_message = 2131820778;
+			
+			// aapt resource value: 0x7F1100EB
+			public const int general_thank_you_message = 2131820779;
 			
 			// aapt resource value: 0x7F1100EC
-			public const int google_api_key = 2131820780;
+			public const int generic_error_no_device_credential = 2131820780;
 			
 			// aapt resource value: 0x7F1100ED
-			public const int google_app_id = 2131820781;
+			public const int generic_error_no_keyguard = 2131820781;
 			
 			// aapt resource value: 0x7F1100EE
-			public const int google_crash_reporting_api_key = 2131820782;
-			
-			// aapt resource value: 0x7F1100EF
-			public const int google_storage_bucket = 2131820783;
-			
-			// aapt resource value: 0x7F1100F0
-			public const int hide_bottom_view_on_scroll_behavior = 2131820784;
+			public const int generic_error_user_canceled = 2131820782;
 			
 			// aapt resource value: 0x7F110033
-			public const int HorseLand_Description_One = 2131820595;
+			public const int GoodbyeNotificationText = 2131820595;
 			
-			// aapt resource value: 0x7F110034
-			public const int HorseLand_Description_Three = 2131820596;
+			// aapt resource value: 0x7F1100EF
+			public const int google_api_key = 2131820783;
 			
-			// aapt resource value: 0x7F110035
-			public const int HorseLand_Description_Two = 2131820597;
-			
-			// aapt resource value: 0x7F110036
-			public const int HorseLand_More_One = 2131820598;
-			
-			// aapt resource value: 0x7F110037
-			public const int HorseLand_More_Three = 2131820599;
-			
-			// aapt resource value: 0x7F110038
-			public const int HorseLand_More_Two = 2131820600;
-			
-			// aapt resource value: 0x7F110039
-			public const int HorseLand_Title_One = 2131820601;
-			
-			// aapt resource value: 0x7F11003A
-			public const int HorseLand_Title_Three = 2131820602;
-			
-			// aapt resource value: 0x7F11003B
-			public const int HorseLand_Title_Two = 2131820603;
-			
-			// aapt resource value: 0x7F11003C
-			public const int HotelShop = 2131820604;
-			
-			// aapt resource value: 0x7F11003D
-			public const int HotelTermsOfSerice = 2131820605;
+			// aapt resource value: 0x7F1100F0
+			public const int google_app_id = 2131820784;
 			
 			// aapt resource value: 0x7F1100F1
-			public const int icon_content_description = 2131820785;
-			
-			// aapt resource value: 0x7F110041
-			public const int Information = 2131820609;
-			
-			// aapt resource value: 0x7F11003E
-			public const int InProgressTransferRequestClientCanceled = 2131820606;
-			
-			// aapt resource value: 0x7F11003F
-			public const int InProgressTransferRequestDriverComplete = 2131820607;
-			
-			// aapt resource value: 0x7F110040
-			public const int InProgressTransferRequestNoClientUpdate = 2131820608;
+			public const int google_crash_reporting_api_key = 2131820785;
 			
 			// aapt resource value: 0x7F1100F2
-			public const int installation_enrichment_file_key = 2131820786;
-			
-			// aapt resource value: 0x7F110042
-			public const int InternetAccessLost = 2131820610;
-			
-			// aapt resource value: 0x7F110043
-			public const int InternetAccessReestablished = 2131820611;
-			
-			// aapt resource value: 0x7F110044
-			public const int InvalidCardCVV = 2131820612;
-			
-			// aapt resource value: 0x7F110045
-			public const int InvalidCardDateFormat = 2131820613;
-			
-			// aapt resource value: 0x7F110046
-			public const int InvalidCardExpirationDate = 2131820614;
-			
-			// aapt resource value: 0x7F110047
-			public const int InvalidCardNumber = 2131820615;
+			public const int google_storage_bucket = 2131820786;
 			
 			// aapt resource value: 0x7F1100F3
-			public const int item_view_role_description = 2131820787;
+			public const int hide_bottom_view_on_scroll_behavior = 2131820787;
 			
-			// aapt resource value: 0x7F110048
-			public const int Keep = 2131820616;
+			// aapt resource value: 0x7F110034
+			public const int HorseLand_Description_One = 2131820596;
+			
+			// aapt resource value: 0x7F110035
+			public const int HorseLand_Description_Three = 2131820597;
+			
+			// aapt resource value: 0x7F110036
+			public const int HorseLand_Description_Two = 2131820598;
+			
+			// aapt resource value: 0x7F110037
+			public const int HorseLand_More_One = 2131820599;
+			
+			// aapt resource value: 0x7F110038
+			public const int HorseLand_More_Three = 2131820600;
+			
+			// aapt resource value: 0x7F110039
+			public const int HorseLand_More_Two = 2131820601;
+			
+			// aapt resource value: 0x7F11003A
+			public const int HorseLand_Title_One = 2131820602;
+			
+			// aapt resource value: 0x7F11003B
+			public const int HorseLand_Title_Three = 2131820603;
+			
+			// aapt resource value: 0x7F11003C
+			public const int HorseLand_Title_Two = 2131820604;
+			
+			// aapt resource value: 0x7F11003D
+			public const int HotelShop = 2131820605;
+			
+			// aapt resource value: 0x7F11003E
+			public const int HotelTermsOfSerice = 2131820606;
 			
 			// aapt resource value: 0x7F1100F4
-			public const int label = 2131820788;
+			public const int icon_content_description = 2131820788;
 			
-			// aapt resource value: 0x7F110049
-			public const int LateCheckOut = 2131820617;
+			// aapt resource value: 0x7F110042
+			public const int Information = 2131820610;
 			
-			// aapt resource value: 0x7F11004A
-			public const int LateCheckOutRequest = 2131820618;
+			// aapt resource value: 0x7F11003F
+			public const int InProgressTransferRequestClientCanceled = 2131820607;
+			
+			// aapt resource value: 0x7F110040
+			public const int InProgressTransferRequestDriverComplete = 2131820608;
+			
+			// aapt resource value: 0x7F110041
+			public const int InProgressTransferRequestNoClientUpdate = 2131820609;
 			
 			// aapt resource value: 0x7F1100F5
-			public const int library_name = 2131820789;
+			public const int installation_enrichment_file_key = 2131820789;
+			
+			// aapt resource value: 0x7F110043
+			public const int InternetAccessLost = 2131820611;
+			
+			// aapt resource value: 0x7F110044
+			public const int InternetAccessReestablished = 2131820612;
+			
+			// aapt resource value: 0x7F110045
+			public const int InvalidCardCVV = 2131820613;
+			
+			// aapt resource value: 0x7F110046
+			public const int InvalidCardDateFormat = 2131820614;
+			
+			// aapt resource value: 0x7F110047
+			public const int InvalidCardExpirationDate = 2131820615;
+			
+			// aapt resource value: 0x7F110048
+			public const int InvalidCardNumber = 2131820616;
 			
 			// aapt resource value: 0x7F1100F6
-			public const int m3_ref_typeface_brand_medium = 2131820790;
+			public const int item_view_role_description = 2131820790;
+			
+			// aapt resource value: 0x7F110049
+			public const int Keep = 2131820617;
 			
 			// aapt resource value: 0x7F1100F7
-			public const int m3_ref_typeface_brand_regular = 2131820791;
+			public const int label = 2131820791;
 			
-			// aapt resource value: 0x7F1100F8
-			public const int m3_ref_typeface_plain_medium = 2131820792;
-			
-			// aapt resource value: 0x7F1100F9
-			public const int m3_ref_typeface_plain_regular = 2131820793;
-			
-			// aapt resource value: 0x7F1100FA
-			public const int m3_sys_motion_easing_emphasized = 2131820794;
-			
-			// aapt resource value: 0x7F1100FB
-			public const int m3_sys_motion_easing_emphasized_accelerate = 2131820795;
-			
-			// aapt resource value: 0x7F1100FC
-			public const int m3_sys_motion_easing_emphasized_decelerate = 2131820796;
-			
-			// aapt resource value: 0x7F1100FD
-			public const int m3_sys_motion_easing_emphasized_path_data = 2131820797;
-			
-			// aapt resource value: 0x7F1100FE
-			public const int m3_sys_motion_easing_legacy = 2131820798;
-			
-			// aapt resource value: 0x7F1100FF
-			public const int m3_sys_motion_easing_legacy_accelerate = 2131820799;
-			
-			// aapt resource value: 0x7F110100
-			public const int m3_sys_motion_easing_legacy_decelerate = 2131820800;
-			
-			// aapt resource value: 0x7F110101
-			public const int m3_sys_motion_easing_linear = 2131820801;
-			
-			// aapt resource value: 0x7F110102
-			public const int m3_sys_motion_easing_standard = 2131820802;
-			
-			// aapt resource value: 0x7F110103
-			public const int m3_sys_motion_easing_standard_accelerate = 2131820803;
-			
-			// aapt resource value: 0x7F110104
-			public const int m3_sys_motion_easing_standard_decelerate = 2131820804;
-			
-			// aapt resource value: 0x7F110105
-			public const int material_clock_display_divider = 2131820805;
-			
-			// aapt resource value: 0x7F110106
-			public const int material_clock_toggle_content_description = 2131820806;
-			
-			// aapt resource value: 0x7F110107
-			public const int material_hour_selection = 2131820807;
-			
-			// aapt resource value: 0x7F110108
-			public const int material_hour_suffix = 2131820808;
-			
-			// aapt resource value: 0x7F110109
-			public const int material_minute_selection = 2131820809;
-			
-			// aapt resource value: 0x7F11010A
-			public const int material_minute_suffix = 2131820810;
-			
-			// aapt resource value: 0x7F11010B
-			public const int material_motion_easing_accelerated = 2131820811;
-			
-			// aapt resource value: 0x7F11010C
-			public const int material_motion_easing_decelerated = 2131820812;
-			
-			// aapt resource value: 0x7F11010D
-			public const int material_motion_easing_emphasized = 2131820813;
-			
-			// aapt resource value: 0x7F11010E
-			public const int material_motion_easing_linear = 2131820814;
-			
-			// aapt resource value: 0x7F11010F
-			public const int material_motion_easing_standard = 2131820815;
-			
-			// aapt resource value: 0x7F110110
-			public const int material_slider_range_end = 2131820816;
-			
-			// aapt resource value: 0x7F110111
-			public const int material_slider_range_start = 2131820817;
-			
-			// aapt resource value: 0x7F110112
-			public const int material_timepicker_am = 2131820818;
-			
-			// aapt resource value: 0x7F110113
-			public const int material_timepicker_clock_mode_description = 2131820819;
-			
-			// aapt resource value: 0x7F110114
-			public const int material_timepicker_hour = 2131820820;
-			
-			// aapt resource value: 0x7F110115
-			public const int material_timepicker_minute = 2131820821;
-			
-			// aapt resource value: 0x7F110116
-			public const int material_timepicker_pm = 2131820822;
-			
-			// aapt resource value: 0x7F110117
-			public const int material_timepicker_select_time = 2131820823;
-			
-			// aapt resource value: 0x7F110118
-			public const int material_timepicker_text_input_mode_description = 2131820824;
+			// aapt resource value: 0x7F11004A
+			public const int LateCheckOut = 2131820618;
 			
 			// aapt resource value: 0x7F11004B
-			public const int MealMenu = 2131820619;
+			public const int LateCheckOutRequest = 2131820619;
 			
-			// aapt resource value: 0x7F11004C
-			public const int MealOrder = 2131820620;
+			// aapt resource value: 0x7F1100F8
+			public const int library_name = 2131820792;
 			
-			// aapt resource value: 0x7F11004D
-			public const int MealRequest = 2131820621;
+			// aapt resource value: 0x7F1100F9
+			public const int m3_ref_typeface_brand_medium = 2131820793;
 			
-			// aapt resource value: 0x7F11004E
-			public const int MealRequestAccepted = 2131820622;
+			// aapt resource value: 0x7F1100FA
+			public const int m3_ref_typeface_brand_regular = 2131820794;
 			
-			// aapt resource value: 0x7F11004F
-			public const int MealRequestCancelOption = 2131820623;
+			// aapt resource value: 0x7F1100FB
+			public const int m3_ref_typeface_plain_medium = 2131820795;
 			
-			// aapt resource value: 0x7F110050
-			public const int MealRequestDeclined = 2131820624;
+			// aapt resource value: 0x7F1100FC
+			public const int m3_ref_typeface_plain_regular = 2131820796;
 			
-			// aapt resource value: 0x7F110051
-			public const int MealRequestGettingMenu = 2131820625;
+			// aapt resource value: 0x7F1100FD
+			public const int m3_sys_motion_easing_emphasized = 2131820797;
 			
-			// aapt resource value: 0x7F110052
-			public const int MealRequestItemsNotAvailable = 2131820626;
+			// aapt resource value: 0x7F1100FE
+			public const int m3_sys_motion_easing_emphasized_accelerate = 2131820798;
 			
-			// aapt resource value: 0x7F110053
-			public const int MealRequestMenuUpdated = 2131820627;
+			// aapt resource value: 0x7F1100FF
+			public const int m3_sys_motion_easing_emphasized_decelerate = 2131820799;
 			
-			// aapt resource value: 0x7F110054
-			public const int MealRequestPayed = 2131820628;
+			// aapt resource value: 0x7F110100
+			public const int m3_sys_motion_easing_emphasized_path_data = 2131820800;
 			
-			// aapt resource value: 0x7F110055
-			public const int MealRequestPleaseResubmit = 2131820629;
+			// aapt resource value: 0x7F110101
+			public const int m3_sys_motion_easing_legacy = 2131820801;
 			
-			// aapt resource value: 0x7F110057
-			public const int MealRequestsMonitor = 2131820631;
+			// aapt resource value: 0x7F110102
+			public const int m3_sys_motion_easing_legacy_accelerate = 2131820802;
 			
-			// aapt resource value: 0x7F110056
-			public const int MealRequestStuffNotAvailable = 2131820630;
+			// aapt resource value: 0x7F110103
+			public const int m3_sys_motion_easing_legacy_decelerate = 2131820803;
+			
+			// aapt resource value: 0x7F110104
+			public const int m3_sys_motion_easing_linear = 2131820804;
+			
+			// aapt resource value: 0x7F110105
+			public const int m3_sys_motion_easing_standard = 2131820805;
+			
+			// aapt resource value: 0x7F110106
+			public const int m3_sys_motion_easing_standard_accelerate = 2131820806;
+			
+			// aapt resource value: 0x7F110107
+			public const int m3_sys_motion_easing_standard_decelerate = 2131820807;
+			
+			// aapt resource value: 0x7F110108
+			public const int material_clock_display_divider = 2131820808;
+			
+			// aapt resource value: 0x7F110109
+			public const int material_clock_toggle_content_description = 2131820809;
+			
+			// aapt resource value: 0x7F11010A
+			public const int material_hour_selection = 2131820810;
+			
+			// aapt resource value: 0x7F11010B
+			public const int material_hour_suffix = 2131820811;
+			
+			// aapt resource value: 0x7F11010C
+			public const int material_minute_selection = 2131820812;
+			
+			// aapt resource value: 0x7F11010D
+			public const int material_minute_suffix = 2131820813;
+			
+			// aapt resource value: 0x7F11010E
+			public const int material_motion_easing_accelerated = 2131820814;
+			
+			// aapt resource value: 0x7F11010F
+			public const int material_motion_easing_decelerated = 2131820815;
+			
+			// aapt resource value: 0x7F110110
+			public const int material_motion_easing_emphasized = 2131820816;
+			
+			// aapt resource value: 0x7F110111
+			public const int material_motion_easing_linear = 2131820817;
+			
+			// aapt resource value: 0x7F110112
+			public const int material_motion_easing_standard = 2131820818;
+			
+			// aapt resource value: 0x7F110113
+			public const int material_slider_range_end = 2131820819;
+			
+			// aapt resource value: 0x7F110114
+			public const int material_slider_range_start = 2131820820;
+			
+			// aapt resource value: 0x7F110115
+			public const int material_timepicker_am = 2131820821;
+			
+			// aapt resource value: 0x7F110116
+			public const int material_timepicker_clock_mode_description = 2131820822;
+			
+			// aapt resource value: 0x7F110117
+			public const int material_timepicker_hour = 2131820823;
+			
+			// aapt resource value: 0x7F110118
+			public const int material_timepicker_minute = 2131820824;
 			
 			// aapt resource value: 0x7F110119
-			public const int more = 2131820825;
-			
-			// aapt resource value: 0x7F110058
-			public const int MoveMap = 2131820632;
+			public const int material_timepicker_pm = 2131820825;
 			
 			// aapt resource value: 0x7F11011A
-			public const int mr_button_content_description = 2131820826;
+			public const int material_timepicker_select_time = 2131820826;
 			
 			// aapt resource value: 0x7F11011B
-			public const int mr_cast_button_connected = 2131820827;
+			public const int material_timepicker_text_input_mode_description = 2131820827;
+			
+			// aapt resource value: 0x7F11004C
+			public const int MealMenu = 2131820620;
+			
+			// aapt resource value: 0x7F11004D
+			public const int MealOrder = 2131820621;
+			
+			// aapt resource value: 0x7F11004E
+			public const int MealRequest = 2131820622;
+			
+			// aapt resource value: 0x7F11004F
+			public const int MealRequestAccepted = 2131820623;
+			
+			// aapt resource value: 0x7F110050
+			public const int MealRequestCancelOption = 2131820624;
+			
+			// aapt resource value: 0x7F110051
+			public const int MealRequestDeclined = 2131820625;
+			
+			// aapt resource value: 0x7F110052
+			public const int MealRequestGettingMenu = 2131820626;
+			
+			// aapt resource value: 0x7F110053
+			public const int MealRequestItemsNotAvailable = 2131820627;
+			
+			// aapt resource value: 0x7F110054
+			public const int MealRequestMenuUpdated = 2131820628;
+			
+			// aapt resource value: 0x7F110055
+			public const int MealRequestPayed = 2131820629;
+			
+			// aapt resource value: 0x7F110056
+			public const int MealRequestPleaseResubmit = 2131820630;
+			
+			// aapt resource value: 0x7F110058
+			public const int MealRequestsMonitor = 2131820632;
+			
+			// aapt resource value: 0x7F110057
+			public const int MealRequestStuffNotAvailable = 2131820631;
 			
 			// aapt resource value: 0x7F11011C
-			public const int mr_cast_button_connecting = 2131820828;
-			
-			// aapt resource value: 0x7F11011D
-			public const int mr_cast_button_disconnected = 2131820829;
-			
-			// aapt resource value: 0x7F11011E
-			public const int mr_cast_dialog_title_view_placeholder = 2131820830;
-			
-			// aapt resource value: 0x7F11011F
-			public const int mr_chooser_searching = 2131820831;
-			
-			// aapt resource value: 0x7F110120
-			public const int mr_chooser_title = 2131820832;
-			
-			// aapt resource value: 0x7F110121
-			public const int mr_controller_album_art = 2131820833;
-			
-			// aapt resource value: 0x7F110122
-			public const int mr_controller_casting_screen = 2131820834;
-			
-			// aapt resource value: 0x7F110123
-			public const int mr_controller_close_description = 2131820835;
-			
-			// aapt resource value: 0x7F110124
-			public const int mr_controller_collapse_group = 2131820836;
-			
-			// aapt resource value: 0x7F110125
-			public const int mr_controller_disconnect = 2131820837;
-			
-			// aapt resource value: 0x7F110126
-			public const int mr_controller_expand_group = 2131820838;
-			
-			// aapt resource value: 0x7F110127
-			public const int mr_controller_no_info_available = 2131820839;
-			
-			// aapt resource value: 0x7F110128
-			public const int mr_controller_no_media_selected = 2131820840;
-			
-			// aapt resource value: 0x7F110129
-			public const int mr_controller_pause = 2131820841;
-			
-			// aapt resource value: 0x7F11012A
-			public const int mr_controller_play = 2131820842;
-			
-			// aapt resource value: 0x7F11012B
-			public const int mr_controller_stop = 2131820843;
-			
-			// aapt resource value: 0x7F11012C
-			public const int mr_controller_stop_casting = 2131820844;
-			
-			// aapt resource value: 0x7F11012D
-			public const int mr_controller_volume_slider = 2131820845;
-			
-			// aapt resource value: 0x7F11012E
-			public const int mr_dialog_default_group_name = 2131820846;
-			
-			// aapt resource value: 0x7F11012F
-			public const int mr_dialog_groupable_header = 2131820847;
-			
-			// aapt resource value: 0x7F110130
-			public const int mr_dialog_transferable_header = 2131820848;
-			
-			// aapt resource value: 0x7F110131
-			public const int mr_system_route_name = 2131820849;
-			
-			// aapt resource value: 0x7F110132
-			public const int mr_user_route_category_name = 2131820850;
-			
-			// aapt resource value: 0x7F110133
-			public const int mtrl_badge_numberless_content_description = 2131820851;
-			
-			// aapt resource value: 0x7F110134
-			public const int mtrl_chip_close_icon_content_description = 2131820852;
-			
-			// aapt resource value: 0x7F110135
-			public const int mtrl_exceed_max_badge_number_content_description = 2131820853;
-			
-			// aapt resource value: 0x7F110136
-			public const int mtrl_exceed_max_badge_number_suffix = 2131820854;
-			
-			// aapt resource value: 0x7F110137
-			public const int mtrl_picker_a11y_next_month = 2131820855;
-			
-			// aapt resource value: 0x7F110138
-			public const int mtrl_picker_a11y_prev_month = 2131820856;
-			
-			// aapt resource value: 0x7F110139
-			public const int mtrl_picker_announce_current_selection = 2131820857;
-			
-			// aapt resource value: 0x7F11013A
-			public const int mtrl_picker_cancel = 2131820858;
-			
-			// aapt resource value: 0x7F11013B
-			public const int mtrl_picker_confirm = 2131820859;
-			
-			// aapt resource value: 0x7F11013C
-			public const int mtrl_picker_date_header_selected = 2131820860;
-			
-			// aapt resource value: 0x7F11013D
-			public const int mtrl_picker_date_header_title = 2131820861;
-			
-			// aapt resource value: 0x7F11013E
-			public const int mtrl_picker_date_header_unselected = 2131820862;
-			
-			// aapt resource value: 0x7F11013F
-			public const int mtrl_picker_day_of_week_column_header = 2131820863;
-			
-			// aapt resource value: 0x7F110140
-			public const int mtrl_picker_invalid_format = 2131820864;
-			
-			// aapt resource value: 0x7F110141
-			public const int mtrl_picker_invalid_format_example = 2131820865;
-			
-			// aapt resource value: 0x7F110142
-			public const int mtrl_picker_invalid_format_use = 2131820866;
-			
-			// aapt resource value: 0x7F110143
-			public const int mtrl_picker_invalid_range = 2131820867;
-			
-			// aapt resource value: 0x7F110144
-			public const int mtrl_picker_navigate_to_year_description = 2131820868;
-			
-			// aapt resource value: 0x7F110145
-			public const int mtrl_picker_out_of_range = 2131820869;
-			
-			// aapt resource value: 0x7F110146
-			public const int mtrl_picker_range_header_only_end_selected = 2131820870;
-			
-			// aapt resource value: 0x7F110147
-			public const int mtrl_picker_range_header_only_start_selected = 2131820871;
-			
-			// aapt resource value: 0x7F110148
-			public const int mtrl_picker_range_header_selected = 2131820872;
-			
-			// aapt resource value: 0x7F110149
-			public const int mtrl_picker_range_header_title = 2131820873;
-			
-			// aapt resource value: 0x7F11014A
-			public const int mtrl_picker_range_header_unselected = 2131820874;
-			
-			// aapt resource value: 0x7F11014B
-			public const int mtrl_picker_save = 2131820875;
-			
-			// aapt resource value: 0x7F11014C
-			public const int mtrl_picker_text_input_date_hint = 2131820876;
-			
-			// aapt resource value: 0x7F11014D
-			public const int mtrl_picker_text_input_date_range_end_hint = 2131820877;
-			
-			// aapt resource value: 0x7F11014E
-			public const int mtrl_picker_text_input_date_range_start_hint = 2131820878;
-			
-			// aapt resource value: 0x7F11014F
-			public const int mtrl_picker_text_input_day_abbr = 2131820879;
-			
-			// aapt resource value: 0x7F110150
-			public const int mtrl_picker_text_input_month_abbr = 2131820880;
-			
-			// aapt resource value: 0x7F110151
-			public const int mtrl_picker_text_input_year_abbr = 2131820881;
-			
-			// aapt resource value: 0x7F110152
-			public const int mtrl_picker_toggle_to_calendar_input_mode = 2131820882;
-			
-			// aapt resource value: 0x7F110153
-			public const int mtrl_picker_toggle_to_day_selection = 2131820883;
-			
-			// aapt resource value: 0x7F110154
-			public const int mtrl_picker_toggle_to_text_input_mode = 2131820884;
-			
-			// aapt resource value: 0x7F110155
-			public const int mtrl_picker_toggle_to_year_selection = 2131820885;
-			
-			// aapt resource value: 0x7F110156
-			public const int mtrl_timepicker_confirm = 2131820886;
-			
-			// aapt resource value: 0x7F110157
-			public const int navigation_drawer_close = 2131820887;
-			
-			// aapt resource value: 0x7F110158
-			public const int navigation_drawer_open = 2131820888;
+			public const int more = 2131820828;
 			
 			// aapt resource value: 0x7F110059
-			public const int No = 2131820633;
+			public const int MoveMap = 2131820633;
 			
-			// aapt resource value: 0x7F11005A
-			public const int NoInProgressTransferRequestFound = 2131820634;
+			// aapt resource value: 0x7F11011D
+			public const int mr_button_content_description = 2131820829;
 			
-			// aapt resource value: 0x7F11005B
-			public const int NoInProgressTransferRequestFoundForDriver = 2131820635;
+			// aapt resource value: 0x7F11011E
+			public const int mr_cast_button_connected = 2131820830;
 			
-			// aapt resource value: 0x7F11005D
-			public const int Notification = 2131820637;
+			// aapt resource value: 0x7F11011F
+			public const int mr_cast_button_connecting = 2131820831;
 			
-			// aapt resource value: 0x7F11005C
-			public const int NotLoggedInText = 2131820636;
+			// aapt resource value: 0x7F110120
+			public const int mr_cast_button_disconnected = 2131820832;
+			
+			// aapt resource value: 0x7F110121
+			public const int mr_cast_dialog_title_view_placeholder = 2131820833;
+			
+			// aapt resource value: 0x7F110122
+			public const int mr_chooser_searching = 2131820834;
+			
+			// aapt resource value: 0x7F110123
+			public const int mr_chooser_title = 2131820835;
+			
+			// aapt resource value: 0x7F110124
+			public const int mr_controller_album_art = 2131820836;
+			
+			// aapt resource value: 0x7F110125
+			public const int mr_controller_casting_screen = 2131820837;
+			
+			// aapt resource value: 0x7F110126
+			public const int mr_controller_close_description = 2131820838;
+			
+			// aapt resource value: 0x7F110127
+			public const int mr_controller_collapse_group = 2131820839;
+			
+			// aapt resource value: 0x7F110128
+			public const int mr_controller_disconnect = 2131820840;
+			
+			// aapt resource value: 0x7F110129
+			public const int mr_controller_expand_group = 2131820841;
+			
+			// aapt resource value: 0x7F11012A
+			public const int mr_controller_no_info_available = 2131820842;
+			
+			// aapt resource value: 0x7F11012B
+			public const int mr_controller_no_media_selected = 2131820843;
+			
+			// aapt resource value: 0x7F11012C
+			public const int mr_controller_pause = 2131820844;
+			
+			// aapt resource value: 0x7F11012D
+			public const int mr_controller_play = 2131820845;
+			
+			// aapt resource value: 0x7F11012E
+			public const int mr_controller_stop = 2131820846;
+			
+			// aapt resource value: 0x7F11012F
+			public const int mr_controller_stop_casting = 2131820847;
+			
+			// aapt resource value: 0x7F110130
+			public const int mr_controller_volume_slider = 2131820848;
+			
+			// aapt resource value: 0x7F110131
+			public const int mr_dialog_default_group_name = 2131820849;
+			
+			// aapt resource value: 0x7F110132
+			public const int mr_dialog_groupable_header = 2131820850;
+			
+			// aapt resource value: 0x7F110133
+			public const int mr_dialog_transferable_header = 2131820851;
+			
+			// aapt resource value: 0x7F110134
+			public const int mr_system_route_name = 2131820852;
+			
+			// aapt resource value: 0x7F110135
+			public const int mr_user_route_category_name = 2131820853;
+			
+			// aapt resource value: 0x7F110136
+			public const int mtrl_badge_numberless_content_description = 2131820854;
+			
+			// aapt resource value: 0x7F110137
+			public const int mtrl_chip_close_icon_content_description = 2131820855;
+			
+			// aapt resource value: 0x7F110138
+			public const int mtrl_exceed_max_badge_number_content_description = 2131820856;
+			
+			// aapt resource value: 0x7F110139
+			public const int mtrl_exceed_max_badge_number_suffix = 2131820857;
+			
+			// aapt resource value: 0x7F11013A
+			public const int mtrl_picker_a11y_next_month = 2131820858;
+			
+			// aapt resource value: 0x7F11013B
+			public const int mtrl_picker_a11y_prev_month = 2131820859;
+			
+			// aapt resource value: 0x7F11013C
+			public const int mtrl_picker_announce_current_selection = 2131820860;
+			
+			// aapt resource value: 0x7F11013D
+			public const int mtrl_picker_cancel = 2131820861;
+			
+			// aapt resource value: 0x7F11013E
+			public const int mtrl_picker_confirm = 2131820862;
+			
+			// aapt resource value: 0x7F11013F
+			public const int mtrl_picker_date_header_selected = 2131820863;
+			
+			// aapt resource value: 0x7F110140
+			public const int mtrl_picker_date_header_title = 2131820864;
+			
+			// aapt resource value: 0x7F110141
+			public const int mtrl_picker_date_header_unselected = 2131820865;
+			
+			// aapt resource value: 0x7F110142
+			public const int mtrl_picker_day_of_week_column_header = 2131820866;
+			
+			// aapt resource value: 0x7F110143
+			public const int mtrl_picker_invalid_format = 2131820867;
+			
+			// aapt resource value: 0x7F110144
+			public const int mtrl_picker_invalid_format_example = 2131820868;
+			
+			// aapt resource value: 0x7F110145
+			public const int mtrl_picker_invalid_format_use = 2131820869;
+			
+			// aapt resource value: 0x7F110146
+			public const int mtrl_picker_invalid_range = 2131820870;
+			
+			// aapt resource value: 0x7F110147
+			public const int mtrl_picker_navigate_to_year_description = 2131820871;
+			
+			// aapt resource value: 0x7F110148
+			public const int mtrl_picker_out_of_range = 2131820872;
+			
+			// aapt resource value: 0x7F110149
+			public const int mtrl_picker_range_header_only_end_selected = 2131820873;
+			
+			// aapt resource value: 0x7F11014A
+			public const int mtrl_picker_range_header_only_start_selected = 2131820874;
+			
+			// aapt resource value: 0x7F11014B
+			public const int mtrl_picker_range_header_selected = 2131820875;
+			
+			// aapt resource value: 0x7F11014C
+			public const int mtrl_picker_range_header_title = 2131820876;
+			
+			// aapt resource value: 0x7F11014D
+			public const int mtrl_picker_range_header_unselected = 2131820877;
+			
+			// aapt resource value: 0x7F11014E
+			public const int mtrl_picker_save = 2131820878;
+			
+			// aapt resource value: 0x7F11014F
+			public const int mtrl_picker_text_input_date_hint = 2131820879;
+			
+			// aapt resource value: 0x7F110150
+			public const int mtrl_picker_text_input_date_range_end_hint = 2131820880;
+			
+			// aapt resource value: 0x7F110151
+			public const int mtrl_picker_text_input_date_range_start_hint = 2131820881;
+			
+			// aapt resource value: 0x7F110152
+			public const int mtrl_picker_text_input_day_abbr = 2131820882;
+			
+			// aapt resource value: 0x7F110153
+			public const int mtrl_picker_text_input_month_abbr = 2131820883;
+			
+			// aapt resource value: 0x7F110154
+			public const int mtrl_picker_text_input_year_abbr = 2131820884;
+			
+			// aapt resource value: 0x7F110155
+			public const int mtrl_picker_toggle_to_calendar_input_mode = 2131820885;
+			
+			// aapt resource value: 0x7F110156
+			public const int mtrl_picker_toggle_to_day_selection = 2131820886;
+			
+			// aapt resource value: 0x7F110157
+			public const int mtrl_picker_toggle_to_text_input_mode = 2131820887;
+			
+			// aapt resource value: 0x7F110158
+			public const int mtrl_picker_toggle_to_year_selection = 2131820888;
 			
 			// aapt resource value: 0x7F110159
-			public const int no_gps_message = 2131820889;
+			public const int mtrl_timepicker_confirm = 2131820889;
 			
 			// aapt resource value: 0x7F11015A
-			public const int no_gps_permission_message = 2131820890;
+			public const int navigation_drawer_close = 2131820890;
 			
 			// aapt resource value: 0x7F11015B
-			public const int no_internet_error = 2131820891;
+			public const int navigation_drawer_open = 2131820891;
+			
+			// aapt resource value: 0x7F11005A
+			public const int No = 2131820634;
+			
+			// aapt resource value: 0x7F11005B
+			public const int NoInProgressTransferRequestFound = 2131820635;
+			
+			// aapt resource value: 0x7F11005C
+			public const int NoInProgressTransferRequestFoundForDriver = 2131820636;
 			
 			// aapt resource value: 0x7F11005E
-			public const int OK = 2131820638;
+			public const int Notification = 2131820638;
+			
+			// aapt resource value: 0x7F11005D
+			public const int NotLoggedInText = 2131820637;
 			
 			// aapt resource value: 0x7F11015C
-			public const int password_toggle_content_description = 2131820892;
+			public const int no_gps_message = 2131820892;
 			
 			// aapt resource value: 0x7F11015D
-			public const int path_password_eye = 2131820893;
+			public const int no_gps_permission_message = 2131820893;
 			
 			// aapt resource value: 0x7F11015E
-			public const int path_password_eye_mask_strike_through = 2131820894;
-			
-			// aapt resource value: 0x7F11015F
-			public const int path_password_eye_mask_visible = 2131820895;
-			
-			// aapt resource value: 0x7F110160
-			public const int path_password_strike_through = 2131820896;
+			public const int no_internet_error = 2131820894;
 			
 			// aapt resource value: 0x7F11005F
-			public const int Payment = 2131820639;
+			public const int OK = 2131820639;
 			
-			// aapt resource value: 0x7F110060
-			public const int PaymentFailed = 2131820640;
+			// aapt resource value: 0x7F11015F
+			public const int password_toggle_content_description = 2131820895;
 			
-			// aapt resource value: 0x7F110061
-			public const int PaymentMethod = 2131820641;
-			
-			// aapt resource value: 0x7F110062
-			public const int PendingTransferRequest = 2131820642;
-			
-			// aapt resource value: 0x7F110063
-			public const int PickUpLocation = 2131820643;
-			
-			// aapt resource value: 0x7F110064
-			public const int PointAOnMap = 2131820644;
-			
-			// aapt resource value: 0x7F110065
-			public const int PointBOnMap = 2131820645;
-			
-			// aapt resource value: 0x7F110066
-			public const int ProgressTransferRequestDriverCanceled = 2131820646;
-			
-			// aapt resource value: 0x7F110067
-			public const int ProgressTransferRequestDriverCompleted = 2131820647;
+			// aapt resource value: 0x7F110160
+			public const int path_password_eye = 2131820896;
 			
 			// aapt resource value: 0x7F110161
-			public const int project_id = 2131820897;
-			
-			// aapt resource value: 0x7F110068
-			public const int RemoveFromMyBreakfast = 2131820648;
+			public const int path_password_eye_mask_strike_through = 2131820897;
 			
 			// aapt resource value: 0x7F110162
-			public const int requested_services = 2131820898;
-			
-			// aapt resource value: 0x7F110069
-			public const int Rizes_Description_Four = 2131820649;
-			
-			// aapt resource value: 0x7F11006A
-			public const int Rizes_Description_One = 2131820650;
-			
-			// aapt resource value: 0x7F11006B
-			public const int Rizes_Description_Three = 2131820651;
-			
-			// aapt resource value: 0x7F11006C
-			public const int Rizes_Description_Two = 2131820652;
-			
-			// aapt resource value: 0x7F11006D
-			public const int Rizes_More_Four = 2131820653;
-			
-			// aapt resource value: 0x7F11006E
-			public const int Rizes_More_One = 2131820654;
-			
-			// aapt resource value: 0x7F11006F
-			public const int Rizes_More_Three = 2131820655;
-			
-			// aapt resource value: 0x7F110070
-			public const int Rizes_More_Two = 2131820656;
-			
-			// aapt resource value: 0x7F110071
-			public const int Rizes_Title_Four = 2131820657;
-			
-			// aapt resource value: 0x7F110072
-			public const int Rizes_Title_One = 2131820658;
-			
-			// aapt resource value: 0x7F110073
-			public const int Rizes_Title_Three = 2131820659;
-			
-			// aapt resource value: 0x7F110074
-			public const int Rizes_Title_Two = 2131820660;
+			public const int path_password_eye_mask_visible = 2131820898;
 			
 			// aapt resource value: 0x7F110163
-			public const int search_menu_title = 2131820899;
+			public const int path_password_strike_through = 2131820899;
 			
-			// aapt resource value: 0x7F110075
-			public const int SelectAmenities = 2131820661;
+			// aapt resource value: 0x7F110060
+			public const int Payment = 2131820640;
 			
-			// aapt resource value: 0x7F110076
-			public const int ServiceRequestLimitReached = 2131820662;
+			// aapt resource value: 0x7F110061
+			public const int PaymentFailed = 2131820641;
+			
+			// aapt resource value: 0x7F110062
+			public const int PaymentMethod = 2131820642;
+			
+			// aapt resource value: 0x7F110063
+			public const int PendingTransferRequest = 2131820643;
+			
+			// aapt resource value: 0x7F110064
+			public const int PickUpLocation = 2131820644;
+			
+			// aapt resource value: 0x7F110065
+			public const int PointAOnMap = 2131820645;
+			
+			// aapt resource value: 0x7F110066
+			public const int PointBOnMap = 2131820646;
+			
+			// aapt resource value: 0x7F110067
+			public const int ProgressTransferRequestDriverCanceled = 2131820647;
+			
+			// aapt resource value: 0x7F110068
+			public const int ProgressTransferRequestDriverCompleted = 2131820648;
 			
 			// aapt resource value: 0x7F110164
-			public const int settings = 2131820900;
+			public const int project_id = 2131820900;
+			
+			// aapt resource value: 0x7F110069
+			public const int RemoveFromMyBreakfast = 2131820649;
 			
 			// aapt resource value: 0x7F110165
-			public const int signature_pad_caption_text = 2131820901;
+			public const int requested_services = 2131820901;
+			
+			// aapt resource value: 0x7F11006A
+			public const int Rizes_Description_Four = 2131820650;
+			
+			// aapt resource value: 0x7F11006B
+			public const int Rizes_Description_One = 2131820651;
+			
+			// aapt resource value: 0x7F11006C
+			public const int Rizes_Description_Three = 2131820652;
+			
+			// aapt resource value: 0x7F11006D
+			public const int Rizes_Description_Two = 2131820653;
+			
+			// aapt resource value: 0x7F11006E
+			public const int Rizes_More_Four = 2131820654;
+			
+			// aapt resource value: 0x7F11006F
+			public const int Rizes_More_One = 2131820655;
+			
+			// aapt resource value: 0x7F110070
+			public const int Rizes_More_Three = 2131820656;
+			
+			// aapt resource value: 0x7F110071
+			public const int Rizes_More_Two = 2131820657;
+			
+			// aapt resource value: 0x7F110072
+			public const int Rizes_Title_Four = 2131820658;
+			
+			// aapt resource value: 0x7F110073
+			public const int Rizes_Title_One = 2131820659;
+			
+			// aapt resource value: 0x7F110074
+			public const int Rizes_Title_Three = 2131820660;
+			
+			// aapt resource value: 0x7F110075
+			public const int Rizes_Title_Two = 2131820661;
 			
 			// aapt resource value: 0x7F110166
-			public const int signature_pad_clear_label_text = 2131820902;
+			public const int search_menu_title = 2131820902;
 			
-			// aapt resource value: 0x7F110167
-			public const int signature_pad_prompt_text = 2131820903;
-			
-			// aapt resource value: 0x7F110168
-			public const int sleeping_arrangements = 2131820904;
-			
-			// aapt resource value: 0x7F110169
-			public const int status_bar_notification_info_overflow = 2131820905;
+			// aapt resource value: 0x7F110076
+			public const int SelectAmenities = 2131820662;
 			
 			// aapt resource value: 0x7F110077
-			public const int SunbedRequest = 2131820663;
+			public const int ServiceRequestLimitReached = 2131820663;
 			
-			// aapt resource value: 0x7F110078
-			public const int ThreeDSecure = 2131820664;
+			// aapt resource value: 0x7F110167
+			public const int settings = 2131820903;
 			
-			// aapt resource value: 0x7F110079
-			public const int TransferInProgress = 2131820665;
+			// aapt resource value: 0x7F110168
+			public const int signature_pad_caption_text = 2131820904;
 			
-			// aapt resource value: 0x7F11007A
-			public const int TransferRefund = 2131820666;
-			
-			// aapt resource value: 0x7F11007B
-			public const int TransferRequest = 2131820667;
-			
-			// aapt resource value: 0x7F11007C
-			public const int TransferRequestAccepted = 2131820668;
-			
-			// aapt resource value: 0x7F11007D
-			public const int TransferRequestCancelOption = 2131820669;
-			
-			// aapt resource value: 0x7F11007E
-			public const int TransferRequestClientWillBeNotified = 2131820670;
-			
-			// aapt resource value: 0x7F11007F
-			public const int TransferRequestDeclined = 2131820671;
-			
-			// aapt resource value: 0x7F110080
-			public const int TransferRequestDriverWillStart = 2131820672;
-			
-			// aapt resource value: 0x7F110081
-			public const int TransferRequestMonitor = 2131820673;
-			
-			// aapt resource value: 0x7F110082
-			public const int TransferRequestPickUpLocationCurrentLocation = 2131820674;
-			
-			// aapt resource value: 0x7F110083
-			public const int TransferRequestStuffNotAvailable = 2131820675;
-			
-			// aapt resource value: 0x7F110084
-			public const int UnauthorizedOnMonitor = 2131820676;
+			// aapt resource value: 0x7F110169
+			public const int signature_pad_clear_label_text = 2131820905;
 			
 			// aapt resource value: 0x7F11016A
-			public const int verify_partners_explenatorytext = 2131820906;
+			public const int signature_pad_prompt_text = 2131820906;
 			
 			// aapt resource value: 0x7F11016B
-			public const int verify_reservation = 2131820907;
+			public const int sleeping_arrangements = 2131820907;
 			
 			// aapt resource value: 0x7F11016C
-			public const int verify_reservation_already_verified = 2131820908;
+			public const int status_bar_notification_info_overflow = 2131820908;
 			
-			// aapt resource value: 0x7F11016D
-			public const int verify_reservation_already_verified_with_room_number = 2131820909;
+			// aapt resource value: 0x7F110078
+			public const int SunbedRequest = 2131820664;
 			
-			// aapt resource value: 0x7F11016E
-			public const int verify_reservation_explenatorytext = 2131820910;
+			// aapt resource value: 0x7F110079
+			public const int SwimmingPoolInfo = 2131820665;
 			
-			// aapt resource value: 0x7F11016F
-			public const int verify_reservation_form_error = 2131820911;
+			// aapt resource value: 0x7F11007A
+			public const int ThreeDSecure = 2131820666;
 			
-			// aapt resource value: 0x7F110170
-			public const int verify_reservation_form_hint = 2131820912;
+			// aapt resource value: 0x7F11007B
+			public const int TransferInProgress = 2131820667;
+			
+			// aapt resource value: 0x7F11007C
+			public const int TransferRefund = 2131820668;
+			
+			// aapt resource value: 0x7F11007D
+			public const int TransferRequest = 2131820669;
+			
+			// aapt resource value: 0x7F11007E
+			public const int TransferRequestAccepted = 2131820670;
+			
+			// aapt resource value: 0x7F11007F
+			public const int TransferRequestCancelOption = 2131820671;
+			
+			// aapt resource value: 0x7F110080
+			public const int TransferRequestClientWillBeNotified = 2131820672;
+			
+			// aapt resource value: 0x7F110081
+			public const int TransferRequestDeclined = 2131820673;
+			
+			// aapt resource value: 0x7F110082
+			public const int TransferRequestDriverWillStart = 2131820674;
+			
+			// aapt resource value: 0x7F110083
+			public const int TransferRequestMonitor = 2131820675;
+			
+			// aapt resource value: 0x7F110084
+			public const int TransferRequestPickUpLocationCurrentLocation = 2131820676;
 			
 			// aapt resource value: 0x7F110085
-			public const int Vioma_Description_One = 2131820677;
+			public const int TransferRequestStuffNotAvailable = 2131820677;
 			
 			// aapt resource value: 0x7F110086
-			public const int Vioma_Description_Two = 2131820678;
+			public const int UnauthorizedOnMonitor = 2131820678;
+			
+			// aapt resource value: 0x7F11016D
+			public const int verify_partners_explenatorytext = 2131820909;
+			
+			// aapt resource value: 0x7F11016E
+			public const int verify_reservation = 2131820910;
+			
+			// aapt resource value: 0x7F11016F
+			public const int verify_reservation_already_verified = 2131820911;
+			
+			// aapt resource value: 0x7F110170
+			public const int verify_reservation_already_verified_with_room_number = 2131820912;
+			
+			// aapt resource value: 0x7F110171
+			public const int verify_reservation_explenatorytext = 2131820913;
+			
+			// aapt resource value: 0x7F110172
+			public const int verify_reservation_form_error = 2131820914;
+			
+			// aapt resource value: 0x7F110173
+			public const int verify_reservation_form_hint = 2131820915;
 			
 			// aapt resource value: 0x7F110087
-			public const int Vioma_More_One = 2131820679;
+			public const int Vioma_Description_One = 2131820679;
 			
 			// aapt resource value: 0x7F110088
-			public const int Vioma_More_Two = 2131820680;
+			public const int Vioma_Description_Two = 2131820680;
 			
 			// aapt resource value: 0x7F110089
-			public const int Vioma_Title_One = 2131820681;
+			public const int Vioma_More_One = 2131820681;
 			
 			// aapt resource value: 0x7F11008A
-			public const int Vioma_Title_Two = 2131820682;
+			public const int Vioma_More_Two = 2131820682;
 			
 			// aapt resource value: 0x7F11008B
-			public const int WelcomeNotificationText = 2131820683;
+			public const int Vioma_Title_One = 2131820683;
 			
 			// aapt resource value: 0x7F11008C
-			public const int WelcomeText = 2131820684;
+			public const int Vioma_Title_Two = 2131820684;
 			
 			// aapt resource value: 0x7F11008D
-			public const int WillBeNotifiedForYourKeepRequest = 2131820685;
+			public const int WelcomeNotificationText = 2131820685;
 			
 			// aapt resource value: 0x7F11008E
-			public const int WineRequest = 2131820686;
+			public const int WelcomeText = 2131820686;
 			
 			// aapt resource value: 0x7F11008F
-			public const int WineRequestItemsNotAvailable = 2131820687;
+			public const int WillBeNotifiedForYourKeepRequest = 2131820687;
 			
 			// aapt resource value: 0x7F110090
-			public const int WineRequestMenuUpdated = 2131820688;
+			public const int WineRequest = 2131820688;
 			
 			// aapt resource value: 0x7F110091
-			public const int WineRequestPayed = 2131820689;
-			
-			// aapt resource value: 0x7F110093
-			public const int WineRequestsMonitor = 2131820691;
+			public const int WineRequestItemsNotAvailable = 2131820689;
 			
 			// aapt resource value: 0x7F110092
-			public const int WineRequestStuffNotAvailable = 2131820690;
+			public const int WineRequestMenuUpdated = 2131820690;
 			
-			// aapt resource value: 0x7F110094
-			public const int Yes = 2131820692;
+			// aapt resource value: 0x7F110093
+			public const int WineRequestPayed = 2131820691;
 			
 			// aapt resource value: 0x7F110095
-			public const int ZeroRequestedServices = 2131820693;
+			public const int WineRequestsMonitor = 2131820693;
+			
+			// aapt resource value: 0x7F110094
+			public const int WineRequestStuffNotAvailable = 2131820692;
+			
+			// aapt resource value: 0x7F110096
+			public const int WineServiceNotEnabledText = 2131820694;
+			
+			// aapt resource value: 0x7F110097
+			public const int Yes = 2131820695;
+			
+			// aapt resource value: 0x7F110098
+			public const int ZeroRequestedServices = 2131820696;
 			
 			static String()
 			{

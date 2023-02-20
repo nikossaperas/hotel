@@ -12,6 +12,7 @@ using Framework.Common;
 using Hotel.Droid.Listeners;
 using Microsoft.AppCenter.Crashes;
 using System.Collections.Generic;
+using Android.OS;
 
 namespace Hotel.Droid.Helpers
 {
@@ -27,7 +28,7 @@ namespace Hotel.Droid.Helpers
             return snackBar;
         }
 
-        public static void ShowSnackBar(Activity activity, string message, int duration, View view = null)
+        public static void ShowSnackBar(Activity activity, string message, int duration, View view = null, bool centerMessage = false)
         {
             View parentView = view ?? (activity as AbstractActivity)?.ParentView;
 
@@ -35,6 +36,26 @@ namespace Hotel.Droid.Helpers
             if (IsActivityVisible(activity) && parentView != null)
             {
                 Snackbar snackBar = Snackbar.Make(parentView, message, duration);
+
+                if (activity is MainActivity mainActivity)
+                {
+                    var bottomNavigationView = mainActivity.GetBottomNamvigationView();
+                    if (bottomNavigationView != null)
+                        snackBar.SetAnchorView(bottomNavigationView);
+                }
+
+                //https://stackoverflow.com/questions/32668217/android-snackbar-textalignment-in-center
+                if (centerMessage)
+                {
+                    var snackabarTextView = snackBar.View.FindViewById(Resource.Id.snackbar_text) as Android.Widget.TextView;
+                    if (snackabarTextView != null)
+                    {
+                        snackabarTextView.Gravity = GravityFlags.CenterHorizontal;
+                        if (Build.VERSION.SdkInt >= BuildVersionCodes.JellyBeanMr1)
+                            snackabarTextView.TextAlignment = TextAlignment.Center;
+                    }
+                }
+
                 snackBar.Show();
             }
         }

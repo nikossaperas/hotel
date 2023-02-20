@@ -7,34 +7,34 @@ using System.Threading.Tasks;
 
 namespace Api.Controllers
 {
-	public class PartnersController : ControllerBase
-	{
-		IPartnersService PartnersService { get; set; }
+    public class PartnersController : ControllerBase
+    {
+        IPartnersService PartnersService { get; set; }
 
-		public PartnersController(IPartnersService partnersService)
-		{
-			this.PartnersService = partnersService;
-		}
+        public PartnersController(IPartnersService partnersService)
+        {
+            this.PartnersService = partnersService;
+        }
 
-		[Route("VerifyPartner/{email}/{installationId}")]
-		[HttpGet]
-		//[RequireHttps] 
-		public async Task<IActionResult> VerifyPartner(string email, string installationId)
-		{
-			try
-			{
-				Authorization authorizationModel = await this.PartnersService.VerifyPartner(email, installationId);
+        [Route("VerifyPartner/{email}/{password}/{installationId}")]
+        [HttpGet]
+        [RequireHttps] 
+        public async Task<IActionResult> VerifyPartner(string email, string password, string installationId)
+        {
+            try
+            {
+                Authorization authorizationModel = await this.PartnersService.VerifyPartner(email, password, installationId);
 
-				return new JsonResult(authorizationModel);
-			}
-			catch (UnauthorizedAccessException)
-			{
-				return new ContentResult { Content = null, StatusCode = StatusCodes.Status401Unauthorized };
-			}
-			catch (Exception)
-			{
-				return StatusCode(StatusCodes.Status500InternalServerError);
-			}
-		}
-	}
+                return new JsonResult(authorizationModel);
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return new ContentResult { Content = null, StatusCode = StatusCodes.Status401Unauthorized };
+            }
+            catch (Exception)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError);
+            }
+        }
+    }
 }

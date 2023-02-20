@@ -54,6 +54,14 @@
         }
     }
 
+    public class SwimmingPoolInfoNotification : NotificationBase
+    {
+        public SwimmingPoolInfoNotification()
+        {
+
+        }
+    }
+
     public class ECheckInNotification : NotificationBase
     {
         public ECheckInNotification()
