@@ -840,7 +840,9 @@ namespace Hotel.Droid.Activities
                         FromLat = this.pickUpLatLong.Latitude,
                         FromLng = this.pickUpLatLong.Longitude,
                         ToLat = this.destinationLatLong.Latitude,
-                        ToLng = this.destinationLatLong.Longitude
+                        ToLng = this.destinationLatLong.Longitude,
+                        Passengers = passengers,
+                        Laguage = laguage
                     });
                     StringContent content = new StringContent(jsonContent, System.Text.Encoding.UTF8, "application/json");
 

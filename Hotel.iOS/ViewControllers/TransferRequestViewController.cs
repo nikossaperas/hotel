@@ -1206,7 +1206,9 @@ namespace Hotel.iOS
                         FromLat = this.PickUpLocation.Latitude,
                         FromLng = this.PickUpLocation.Longitude,
                         ToLat = this.DestinationLocation.Latitude,
-                        ToLng = this.DestinationLocation.Longitude
+                        ToLng = this.DestinationLocation.Longitude,
+                        Passengers = passengers,
+                        Laguage = laguage
                     });
                     StringContent content = new StringContent(jsonContent, System.Text.Encoding.UTF8, "application/json");
 
