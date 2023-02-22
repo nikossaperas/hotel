@@ -822,12 +822,13 @@ namespace Hotel.Droid.Activities
             SetText(this.pickUpAddress, this.destinationAddress, "Pricing \n ");
         }
 
-        public void EvaluateTransferRequestCost(int passengers,int laguage)
+        public void EvaluateTransferRequestCost(int passengers, int laguage)
         {
-            Task.Run(async () => {
+            Task.Run(async () =>
+            {
 
                 string cost = null;
-                
+
                 HotelHttpClient httpClient = null;
                 try
                 {
@@ -836,7 +837,8 @@ namespace Hotel.Droid.Activities
                     string serverAPIToken = await SecureStorage.GetAsync("ServerAPIToken");
                     httpClient.DefaultRequestHeaders.Add("ServerAPIToken", serverAPIToken);
 
-                    string jsonContent = JsonConvert.SerializeObject(new TransferRequestCostRequest {
+                    string jsonContent = JsonConvert.SerializeObject(new TransferRequestCostRequest
+                    {
                         FromLat = this.pickUpLatLong.Latitude,
                         FromLng = this.pickUpLatLong.Longitude,
                         ToLat = this.destinationLatLong.Latitude,
@@ -846,7 +848,7 @@ namespace Hotel.Droid.Activities
                     });
                     StringContent content = new StringContent(jsonContent, System.Text.Encoding.UTF8, "application/json");
 
-                    HttpResponseMessage getTransferRequestCostReponse = await httpClient.PostAsync(Urls.GetTransferRequestCostUrl(),content);
+                    HttpResponseMessage getTransferRequestCostReponse = await httpClient.PostAsync(Urls.GetTransferRequestCostUrl(), content);
 
                     if (getTransferRequestCostReponse.IsSuccessStatusCode)
                     {
@@ -864,7 +866,8 @@ namespace Hotel.Droid.Activities
 
                 if (!string.IsNullOrEmpty(this.transferRequestCost))
                 {
-                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() => {
+                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                    {
                         this.transferRequestCost = cost;
                         SetText(this.pickUpAddress, this.destinationAddress, $"Cost \n {this.transferRequestCost} €");
                         DisableProgressBar();
@@ -873,7 +876,8 @@ namespace Hotel.Droid.Activities
                 }
                 else
                 {
-                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() => {
+                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                    {
                         DisableProgressBar();
                         DisableButton();
                         UIHelper.ShowSnackBar(this, GetString(Resource.String.general_error), Snackbar.LengthLong);
@@ -898,21 +902,13 @@ namespace Hotel.Droid.Activities
             //Dispose any Transfer Request Subscriptions
             DisposeTransferRequestSubscriptions();
 
-            if (currentMode == Enums.TransferRequestMode.Destination)
-            {
-                //Clean any Destination info
-                this.destinationAddress = string.Empty;
-                this.destinationMarker?.Remove();
-                this.destinationLatLong = null;
-                this.routePolyline?.Remove();
-                this.routePolyline = null;
-                SetPickUpLocationUI(false);
-            }
-
-            if (currentMode == Enums.TransferRequestMode.RequestTransfer)
-            {
-                SetDestinationLocationUI();
-            }
+            //Clean any Destination info
+            this.destinationAddress = string.Empty;
+            this.destinationMarker?.Remove();
+            this.destinationLatLong = null;
+            this.routePolyline?.Remove();
+            this.routePolyline = null;
+            SetPickUpLocationUI(false);
         }
 
         public async void OnButtonClicked()
@@ -1780,7 +1776,7 @@ namespace Hotel.Droid.Activities
         private class TransferRequestPopDialogListener : Object, IDialogInterfaceOnClickListener
         {
             private WeakReference<TransferRequestActivity> weakTransferRequestFragment;
-           
+
             public TransferRequestPopDialogListener(TransferRequestActivity transferRequestActivity)
             {
                 this.weakTransferRequestFragment = new WeakReference<TransferRequestActivity>(transferRequestActivity);
@@ -1789,11 +1785,11 @@ namespace Hotel.Droid.Activities
             public void OnClick(IDialogInterface dialog, int which)
             {
                 this.weakTransferRequestFragment.TryGetTarget(out TransferRequestActivity transferRequestActivity);
-                                
-                int passengers = (dialog as TransferReqeustPopUpDialog)?.GetPassengersCount()??0;
-                int laguage =  (dialog as TransferReqeustPopUpDialog)?.GetLaguageCount()??0;
 
-                transferRequestActivity?.EvaluateTransferRequestCost(passengers,laguage);
+                int passengers = (dialog as TransferReqeustPopUpDialog)?.GetPassengersCount() ?? 0;
+                int laguage = (dialog as TransferReqeustPopUpDialog)?.GetLaguageCount() ?? 0;
+
+                transferRequestActivity?.EvaluateTransferRequestCost(passengers, laguage);
 
                 dialog.Dismiss();
             }
