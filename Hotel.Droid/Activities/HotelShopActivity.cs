@@ -143,7 +143,7 @@ namespace Hotel.Droid.Activities
 
 			ResetSelectedCategoryButton();
 			this.SelectedCategoryIndex = 1;
-			SetSelectedCategoryButton(1);
+			SetSelectedCategoryButton(2);
 			ShowCategoryProducts();
 		}
 
@@ -173,15 +173,15 @@ namespace Hotel.Droid.Activities
 					}
 				case 1:
 					{
-						this.CategoryButtonOne.SetTextAppearance(Resource.Style.HotelShopProductCategoryUnSelected);
-						this.CategoryButtonOne.SetBackgroundResource(Resource.Drawable.rounded_rectangle_dark_and_light_no_border);
-						break;
+                        this.CategoryButtonTwo.SetTextAppearance(Resource.Style.HotelShopProductCategoryUnSelected);
+                        this.CategoryButtonTwo.SetBackgroundResource(Resource.Drawable.rounded_rectangle_dark_and_light_no_border);
+                        break;
 					}
 				case 2:
 					{
-						this.CategoryButtonTwo.SetTextAppearance(Resource.Style.HotelShopProductCategoryUnSelected);
-						this.CategoryButtonTwo.SetBackgroundResource(Resource.Drawable.rounded_rectangle_dark_and_light_no_border);
-						break;
+                        this.CategoryButtonOne.SetTextAppearance(Resource.Style.HotelShopProductCategoryUnSelected);
+                        this.CategoryButtonOne.SetBackgroundResource(Resource.Drawable.rounded_rectangle_dark_and_light_no_border);
+                        break;
 					}
 				case 3:
 					{

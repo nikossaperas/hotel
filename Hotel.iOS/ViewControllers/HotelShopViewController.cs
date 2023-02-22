@@ -88,14 +88,14 @@ namespace Hotel.iOS
                     }
                 case 1:
                     {
-                        this.HotelShopOneButton.Font = UIFont.FromName("Laila Medium", 16);
-                        this.HotelShopOneButton.Layer.BorderWidth = 0;
+                        this.HotelShopTwoButton.Font = UIFont.FromName("Laila Medium", 16);
+                        this.HotelShopTwoButton.Layer.BorderWidth = 0;
                         break;
                     }
                 case 2:
                     {
-                        this.HotelShopTwoButton.Font = UIFont.FromName("Laila Medium", 16);
-                        this.HotelShopTwoButton.Layer.BorderWidth = 0;
+                        this.HotelShopOneButton.Font = UIFont.FromName("Laila Medium", 16);
+                        this.HotelShopOneButton.Layer.BorderWidth = 0;
                         break;
                     }
                 case 3:
@@ -313,7 +313,7 @@ namespace Hotel.iOS
 
             ResetSelectedCategoryButton();
             this.SelectedCategoryIndex = 1;
-            SetSelectedCategoryButton(1);
+            SetSelectedCategoryButton(2);
             ShowCategoryProducts();
         }
 
