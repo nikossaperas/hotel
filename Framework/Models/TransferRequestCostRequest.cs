@@ -7,6 +7,8 @@ namespace Framework.Models
         public double FromLng { get; set; }
         public double ToLat { get; set; }
         public double ToLng { get; set; }
+        public int Passengers { get; set; }
+        public int Laguage { get; set; }
     }
 }
 
