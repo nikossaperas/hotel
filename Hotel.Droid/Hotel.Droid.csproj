@@ -322,6 +322,7 @@
     <Compile Include="ViewHolders\WineRequestsMonitorMenuItemViewHolder.cs" />
     <Compile Include="Workers\SubmitECheckInDocumentsIntentServiceWorker.cs" />
     <Compile Include="Helpers\ServiceRequestLimitsChecker.cs" />
+    <Compile Include="CustomViews\TransferReqeustPopUpDialog.cs" />
   </ItemGroup>
   <ItemGroup>
     <AndroidAsset Include="Assets\map_loading.json" />
@@ -353,6 +354,10 @@
       <Generator></Generator>
     </AndroidResource>
     <AndroidAsset Include="Assets\swimming_pool_info_notification.json" />
+    <AndroidResource Include="Resources\layout\dialog_transferrequestpopup.xml">
+      <SubType></SubType>
+      <Generator></Generator>
+    </AndroidResource>
   </ItemGroup>
   <ItemGroup>
     <AndroidResource Include="Resources\layout\activity_main.xml">
