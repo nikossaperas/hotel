@@ -62,6 +62,7 @@ namespace Hotel.iOS
         public bool RequestedLocationPermissions { get; set; }
 
         private ClickRegulator TransferRequestClickRegulator;
+        private TransferRequestPopUpViewController PassengersLaguageDialog;
 
         public TransferRequestViewController(IntPtr handle) : base(handle)
         {
@@ -213,6 +214,9 @@ namespace Hotel.iOS
 
             this.TransferRequestDialog?.DismissViewController(false, null);
             this.TransferRequestDialog = null;
+
+            this.PassengersLaguageDialog?.DismissViewController(false, null);
+            this.PassengersLaguageDialog = null;
 
             DisposeFirebaseSubscriptions();
 
@@ -1179,9 +1183,10 @@ namespace Hotel.iOS
             });
         }
 
-        public void EvaluateTransferRequestCost()
+        public void EvaluateTransferRequestCost(int passengers, int laguage)
         {
-            Task.Run(async () => {
+            Task.Run(async () =>
+            {
 
                 string cost = null;
 
@@ -1201,7 +1206,9 @@ namespace Hotel.iOS
                         FromLat = this.PickUpLocation.Latitude,
                         FromLng = this.PickUpLocation.Longitude,
                         ToLat = this.DestinationLocation.Latitude,
-                        ToLng = this.DestinationLocation.Longitude
+                        ToLng = this.DestinationLocation.Longitude,
+                        Passengers = passengers,
+                        Laguage = laguage
                     });
                     StringContent content = new StringContent(jsonContent, System.Text.Encoding.UTF8, "application/json");
 
@@ -1223,7 +1230,8 @@ namespace Hotel.iOS
 
                 if (!string.IsNullOrEmpty(cost))
                 {
-                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() => {
+                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                    {
                         this.TransferRequestCost = cost;
                         var euroSymbol = new NSString(NSData.FromString(new NSString("\\u20AC"), NSStringEncoding.UTF8), NSStringEncoding.NonLossyASCII);
                         SetText(this.PickUpAddress, this.DestinationAddress, $"Cost \n {this.TransferRequestCost} {euroSymbol}");
@@ -1233,7 +1241,8 @@ namespace Hotel.iOS
                 }
                 else
                 {
-                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() => {
+                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                    {
                         DisableProgressBar();
                         DisableButton();
                         TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
@@ -1294,7 +1303,7 @@ namespace Hotel.iOS
                 this.MapLoadingWrapperUIView.Hidden = true;
                 this.MapLoadingAnimation.AnimationProgress = 0;
                 this.MapLoadingAnimation.Stop();
-                                
+
                 EnableProgressBar();
                 DisableButton();
 
@@ -1303,12 +1312,13 @@ namespace Hotel.iOS
 
                 //Evaluate cost
                 //var distanceInKm = Location.CalculateDistance(this.PickUpLocation, this.DestinationLocation, DistanceUnits.Kilometers);
-                this.TransferRequestCost = string.Empty ;//((int)(distanceInKm * Framework.Common.Constants.TransferCostPerKilometer)).ToString();//Charge: 3 Euro per km
+                this.TransferRequestCost = string.Empty;//((int)(distanceInKm * Framework.Common.Constants.TransferCostPerKilometer)).ToString();//Charge: 3 Euro per km
 
                 //Set the texts
                 SetText(this.PickUpAddress, this.DestinationAddress, $"Pricing \n");
 
-                EvaluateTransferRequestCost();
+                this.PassengersLaguageDialog = TransferRequestPopUpViewController.Create();
+                this.PassengersLaguageDialog.Show(new PassengersLaguageClickListener(this));
             }
         }
 
@@ -2189,6 +2199,25 @@ namespace Hotel.iOS
                     {
                         secondMarkerAnnotationView.TitleVisibility = MKFeatureVisibility.Visible;
                     }
+                }
+            }
+        }
+
+        private class PassengersLaguageClickListener : IOnClickListener
+        {
+            private WeakReference<TransferRequestViewController> weakTransferRequestViewController;
+            public PassengersLaguageClickListener(TransferRequestViewController transferRequestViewController)
+            {
+                this.weakTransferRequestViewController = new WeakReference<TransferRequestViewController>(transferRequestViewController);
+            }
+
+            public void OnClick(object input = null)
+            {
+                this.weakTransferRequestViewController.TryGetTarget(out var transferRequestViewController);
+
+                if (transferRequestViewController != null && input is TransferRequestPopUpModel transferRequestPopUpModel)
+                {
+                    transferRequestViewController.EvaluateTransferRequestCost(transferRequestPopUpModel.Passengers, transferRequestPopUpModel.Laguage);
                 }
             }
         }

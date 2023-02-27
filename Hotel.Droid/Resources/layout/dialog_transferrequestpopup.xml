@@ -1,0 +1,170 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<androidx.constraintlayout.widget.ConstraintLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent">
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="vertical">
+
+
+		<androidx.constraintlayout.widget.ConstraintLayout
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:layout_marginTop="24dp"
+			android:layout_marginLeft="32dp"
+			android:layout_marginRight="32dp">
+
+			<TextView
+				android:id="@+id/dialog_transferrequestpopup_passengers_count_textview"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="1"
+				android:textStyle="bold"
+				android:textSize="16sp"
+				android:layout_marginLeft="12dp"
+				android:layout_marginRight="12dp"
+				android:textAlignment="center"
+				android:gravity="center_horizontal"
+				android:textColor="@color/colorPrimaryDark"
+				android:fontFamily="@font/laila"
+				android:singleLine="false"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintTop_toTopOf="parent"
+				app:layout_constraintBottom_toBottomOf="parent"/>
+
+			<TextView
+				android:id="@+id/dialog_transferrequestpopup_passengers_label_textview"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="Passengers"
+				android:textStyle="bold"
+				android:textSize="16sp"
+				android:layout_marginLeft="24dp"
+				android:layout_marginRight="24dp"
+				android:textAlignment="center"
+				android:gravity="center_horizontal"
+				android:textColor="@color/colorPrimaryDark"
+				android:fontFamily="@font/laila"
+				android:singleLine="false"
+				app:layout_constraintStart_toEndOf="@+id/dialog_transferrequestpopup_passengers_count_textview"
+				app:layout_constraintEnd_toStartOf="@+id/dialog_transferrequestpopup_passengers_remove_image_view"
+				app:layout_constraintTop_toTopOf="parent"
+				app:layout_constraintBottom_toBottomOf="parent"/>
+
+			<androidx.appcompat.widget.AppCompatImageView
+				android:id="@+id/dialog_transferrequestpopup_passengers_remove_image_view"
+				android:layout_width="32dp"
+				android:layout_height="32dp"
+				android:layout_marginRight="18dp"
+				app:srcCompat="@drawable/remove"
+				android:foreground="@drawable/custom_ripple_circle"
+				app:layout_constraintEnd_toStartOf="@+id/dialog_transferrequestpopup_passengers_add_image_view"
+				app:layout_constraintTop_toTopOf="parent"
+				app:layout_constraintBottom_toBottomOf="parent"/>
+
+			<androidx.appcompat.widget.AppCompatImageView
+				android:id="@+id/dialog_transferrequestpopup_passengers_add_image_view"
+				android:layout_width="32dp"
+				android:layout_height="32dp"
+				app:srcCompat="@drawable/add"
+				android:foreground="@drawable/custom_ripple_circle"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintTop_toTopOf="parent"
+				app:layout_constraintBottom_toBottomOf="parent"/>
+
+		</androidx.constraintlayout.widget.ConstraintLayout>
+
+		<androidx.constraintlayout.widget.ConstraintLayout
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:layout_marginTop="24dp"
+			android:layout_marginLeft="32dp"
+			android:layout_marginRight="32dp"
+			android:layout_marginBottom="24dp">
+
+			<TextView
+				android:id="@+id/dialog_transferrequestpopup_laguage_count_textview"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="0"
+				android:textStyle="bold"
+				android:textSize="16sp"
+				android:layout_marginLeft="12dp"
+				android:layout_marginRight="12dp"
+				android:textAlignment="center"
+				android:gravity="center_horizontal"
+				android:textColor="@color/colorPrimaryDark"
+				android:fontFamily="@font/laila"
+				android:singleLine="false"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintTop_toTopOf="parent"
+				app:layout_constraintBottom_toBottomOf="parent"/>
+
+			<TextView
+				android:id="@+id/dialog_transferrequestpopup_laguage_label_textview"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="Laguage"
+				android:textStyle="bold"
+				android:textSize="16sp"
+				android:layout_marginLeft="24dp"
+				android:layout_marginRight="24dp"
+				android:textAlignment="center"
+				android:gravity="center_horizontal"
+				android:textColor="@color/colorPrimaryDark"
+				android:fontFamily="@font/laila"
+				android:singleLine="false"
+				app:layout_constraintStart_toEndOf="@+id/dialog_transferrequestpopup_laguage_count_textview"
+				app:layout_constraintEnd_toStartOf="@+id/dialog_transferrequestpopup_laguage_remove_image_view"
+				app:layout_constraintTop_toTopOf="parent"
+				app:layout_constraintBottom_toBottomOf="parent"/>
+
+			<androidx.appcompat.widget.AppCompatImageView
+				android:id="@+id/dialog_transferrequestpopup_laguage_remove_image_view"
+				android:layout_width="32dp"
+				android:layout_height="32dp"
+				android:layout_marginRight="18dp"
+				app:srcCompat="@drawable/remove"
+				android:foreground="@drawable/custom_ripple_circle"
+				app:layout_constraintEnd_toStartOf="@+id/dialog_transferrequestpopup_laguage_add_image_view"
+				app:layout_constraintTop_toTopOf="parent"
+				app:layout_constraintBottom_toBottomOf="parent"/>
+
+			<androidx.appcompat.widget.AppCompatImageView
+				android:id="@+id/dialog_transferrequestpopup_laguage_add_image_view"
+				android:layout_width="32dp"
+				android:layout_height="32dp"
+				app:srcCompat="@drawable/add"
+				android:foreground="@drawable/custom_ripple_circle"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintTop_toTopOf="parent"
+				app:layout_constraintBottom_toBottomOf="parent"/>
+
+		</androidx.constraintlayout.widget.ConstraintLayout>
+
+		<Button
+			android:id="@+id/dialog_transferrequestpopup_ok_button"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginRight="32dp"
+			android:layout_marginLeft="32dp"
+			android:layout_marginTop="6dp"
+			android:layout_marginBottom="6dp"
+			android:padding="15dp"
+			android:layout_gravity="bottom"
+			android:background="@drawable/button_ripple"
+			android:textColor="@android:color/white"
+			android:textStyle="bold"
+			android:text="OK"
+			app:layout_constraintBottom_toBottomOf="parent">
+		</Button>
+
+	</LinearLayout>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
