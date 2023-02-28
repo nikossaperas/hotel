@@ -61,7 +61,8 @@ namespace Hotel.iOS
 
 		public bool RequestedLocationPermissions { get; set; }
 
-		private ClickRegulator TransferRequestClickRegulator;
+        private ClickRegulator TransferRequestClickRegulator;
+        private TransferRequestPopUpViewController PassengersLaguageDialog;
 
 		public TransferRequestViewController(IntPtr handle) : base(handle)
 		{
@@ -214,7 +215,10 @@ namespace Hotel.iOS
 			this.TransferRequestDialog?.DismissViewController(false, null);
 			this.TransferRequestDialog = null;
 
-			DisposeFirebaseSubscriptions();
+            this.PassengersLaguageDialog?.DismissViewController(false, null);
+            this.PassengersLaguageDialog = null;
+
+            DisposeFirebaseSubscriptions();
 
 			DisposeTransferRequestSubscriptions();
 
@@ -1119,7 +1123,7 @@ namespace Hotel.iOS
 			});
 		}
 
-        public void EvaluateTransferRequestCost()
+        public void EvaluateTransferRequestCost(int passengers, int laguage)
         {
             Task.Run(async () => {
 
@@ -1141,7 +1145,9 @@ namespace Hotel.iOS
                         FromLat = this.PickUpLocation.Latitude,
                         FromLng = this.PickUpLocation.Longitude,
                         ToLat = this.DestinationLocation.Latitude,
-                        ToLng = this.DestinationLocation.Longitude
+                        ToLng = this.DestinationLocation.Longitude,
+                        Passengers = passengers,
+                        Laguage = laguage
                     });
                     StringContent content = new StringContent(jsonContent, System.Text.Encoding.UTF8, "application/json");
 
@@ -1243,9 +1249,10 @@ namespace Hotel.iOS
                 //Set the texts
                 SetText(this.PickUpAddress, this.DestinationAddress, $"    \n");
 
-                EvaluateTransferRequestCost();
-            }			
-		}
+                this.PassengersLaguageDialog = TransferRequestPopUpViewController.Create();
+                this.PassengersLaguageDialog.Show(new PassengersLaguageClickListener(this));
+            }
+        }
 
 		public void HandleMapScrollEnded()
 		{
@@ -2125,10 +2132,29 @@ namespace Hotel.iOS
 			}
 		}
 
-		protected override void Dispose(bool disposing)
-		{
-			//Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(TransferRequestViewController));
-			base.Dispose(disposing);
-		}
-	}
+        private class PassengersLaguageClickListener : IOnClickListener
+        {
+            private WeakReference<TransferRequestViewController> weakTransferRequestViewController;
+            public PassengersLaguageClickListener(TransferRequestViewController transferRequestViewController)
+            {
+                this.weakTransferRequestViewController = new WeakReference<TransferRequestViewController>(transferRequestViewController);
+            }
+
+            public void OnClick(object input = null)
+            {
+                this.weakTransferRequestViewController.TryGetTarget(out var transferRequestViewController);
+
+                if (transferRequestViewController != null && input is TransferRequestPopUpModel transferRequestPopUpModel)
+                {
+                    transferRequestViewController.EvaluateTransferRequestCost(transferRequestPopUpModel.Passengers, transferRequestPopUpModel.Laguage);
+                }
+            }
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            //Analytics.TrackEvent($"Disposing {iOSUtils.GetCurrentLocalDateTime().ToString("dd/MM/yyyy HH:mm:ss")} :" + nameof(TransferRequestViewController));
+            base.Dispose(disposing);
+        }
+    }
 }
