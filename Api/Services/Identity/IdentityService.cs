@@ -18,16 +18,15 @@ namespace Api.Services.Identity
 	{
 		private SignInManager<IdentityUser> SignInManager { get; set; }
 		private UserManager<IdentityUser> UserManager { get; set; }
-		private RoleManager<IdentityRole> RoleManager { get; set; }
-		private IInMemoryCache<ReceptionLogInResponse> LogInCache { get; set; }
+		private RoleManager<IdentityRole> RoleManager { get; set; }	
 		private IKeyGenerator KeyGenerator { get; set; }
 		private ILogger<IdentityService> Logger { get; set; }
 		private ApiConfiguration ApiConfiguration { get; set; }
 		private IdentityContext IdentityContext { get; set; }
-		public IdentityService(IdentityContext identityContext,IInMemoryCache<ReceptionLogInResponse> logInCache, IKeyGenerator keyGenerator, RoleManager<IdentityRole> roleManager, UserManager<IdentityUser> userManager, SignInManager<IdentityUser> signInManager, ILogger<IdentityService> logger, IOptionsSnapshot<ApiConfiguration> apiConfiguration)
+
+		public IdentityService(IdentityContext identityContext,IKeyGenerator keyGenerator, RoleManager<IdentityRole> roleManager, UserManager<IdentityUser> userManager, SignInManager<IdentityUser> signInManager, ILogger<IdentityService> logger, IOptionsSnapshot<ApiConfiguration> apiConfiguration)
 		{
 			this.KeyGenerator = keyGenerator;
-			this.LogInCache = logInCache;
 			this.UserManager = userManager;
 			this.SignInManager = signInManager;
 			this.RoleManager = roleManager;
@@ -126,28 +125,13 @@ namespace Api.Services.Identity
 				if (singInResult.Succeeded)
 				{
 					string loginId = this.KeyGenerator.GetUniqueId();
-					result = new ReceptionLogInResponse { ErrorMessage = string.Empty, LogInId = loginId, Success = true };
-					this.LogInCache.Set(loginId, result);
+					result = new ReceptionLogInResponse { ErrorMessage = string.Empty, PartnerToken = this.ApiConfiguration.Settings.ApiSettings.PartnerToken, Success = true };
 				}
 				else
 				{
-					result = new ReceptionLogInResponse { ErrorMessage = "Invalid E-mail or Password", LogInId = string.Empty, Success = false };
+					result = new ReceptionLogInResponse { ErrorMessage = "Invalid E-mail or Password", PartnerToken = string.Empty, Success = false };
 				}
 				return result;
-			}
-			catch (Exception ex)
-			{
-				this.Logger.LogError(ex, ex.Message);
-				throw;
-			}
-		}
-
-		public bool VerifyLogIn(string logInId)
-		{
-			try
-			{
-				ReceptionLogInResponse logInResult = this.LogInCache.Get(logInId);
-				return logInResult != null && logInResult.Success;
 			}
 			catch (Exception ex)
 			{

@@ -1,6 +1,6 @@
 $(document).ready(function () {
 
-	Cookies.remove("LogInId");
+	Cookies.remove("PartnerToken");
 	
 	$("#LogInForm").on("submit", function (event) { event.preventDefault() });
 
@@ -42,7 +42,7 @@ function LogIn() {
 				return;
 			} else {
 				//Change this on debug
-				Cookies.set("LogInId",resultJsonObject.LogInId,{ secure: true, expires: 1 });
+				Cookies.set("PartnerToken", resultJsonObject.PartnerToken,{ secure: true, expires: 1 });
 				window.location = "/Reception/Menu";
 			}
 		},
