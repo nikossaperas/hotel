@@ -20,7 +20,7 @@ namespace Api.Interfaces
 
 		Task<ReceptionLogInResponse> Login(string userEmail, string userPassword);
 
-		bool VerifyLogIn(string logInId);
+		//bool VerifyLogIn(string logInId);
 
 		Task<List<IdentityUser>> GetPartners(Enums.Role? inRole = null);
 

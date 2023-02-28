@@ -45,7 +45,7 @@ namespace Api.Controllers
 					ReceptionLogInResponse loginResult = new ReceptionLogInResponse
 					{
 						Success = false,
-						LogInId = string.Empty,
+						PartnerToken = string.Empty,
 						ErrorMessage = validationResult.Errors.First().ErrorMessage
 					};
 

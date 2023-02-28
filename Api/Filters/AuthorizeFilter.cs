@@ -97,23 +97,8 @@ namespace Api.Filters
 				}
 				else if (this.Roles.Length == 1 && this.Roles.FirstOrDefault() == Enums.Role.PartnersAdministrator)
 				{
-					//Partner Administrator from Web
-					if (context.HttpContext.Request.Cookies.ContainsKey("LogInId"))
-					{
-						string loginId = context.HttpContext.Request.Cookies["LogInId"];
-						if (string.IsNullOrEmpty(loginId))
-							context.Result = new UnauthorizedResult();
-
-						bool isLoggedIn = IdentityService.VerifyLogIn(loginId);
-						if (!isLoggedIn)
-						{
-							context.Result = new RedirectToRouteResult(
-								new RouteValueDictionary(new { controller = "Reception", action = "LogIn" })
-							);
-						}
-					}
-					//Partner Administrator from Mobile 
-					else if (headerDictionary.ContainsKey("PartnerToken"))
+					//Partner Administrator from Mobile
+					if (headerDictionary.ContainsKey("PartnerToken"))
 					{
 						string partnerToken = headerDictionary["PartnerToken"];
 						if (string.IsNullOrEmpty(partnerToken) || WebUtility.UrlDecode(partnerToken) != ApiConfiguration.Settings.ApiSettings.PartnerToken)
@@ -121,6 +106,15 @@ namespace Api.Filters
 							context.Result = new UnauthorizedResult();
 						}
 					}
+                    //Partner Administrator from Web
+                    else if (context.HttpContext.Request.Cookies.ContainsKey("PartnerToken"))
+					{
+                        string partnerToken = context.HttpContext.Request.Cookies["PartnerToken"];
+                        if (string.IsNullOrEmpty(partnerToken) || WebUtility.UrlDecode(partnerToken) != ApiConfiguration.Settings.ApiSettings.PartnerToken)
+                        {
+                            context.Result = new UnauthorizedResult();
+                        }
+                    }
 					else
 					{
 						context.Result = new UnauthorizedResult();
