@@ -4,7 +4,7 @@
 	{
 		public bool Success { get; set; }
 
-		public string LogInId { get; set; }
+		public string PartnerToken { get; set; }
 
 		public string ErrorMessage { get; set; }
 	}
