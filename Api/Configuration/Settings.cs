@@ -23,7 +23,9 @@ namespace Api.Configuration
         public CostEvaluationSettings CostEvaluationSettings { get; set; }
 
         public PMSSettings PmsSettings { get; set; }
- 
+
+        public SmartRoomSettings SmartRoomSettings { get; set; }
+
         public Settings()
         {
             this.ApiSettings = new ApiSettings();
@@ -35,6 +37,7 @@ namespace Api.Configuration
             this.SendGridSettings = new SendGridSettings();
             this.PmsSettings = new PMSSettings();
             this.CostEvaluationSettings = new CostEvaluationSettings();
+            this.SmartRoomSettings = new SmartRoomSettings();
         }
     }
 
@@ -154,6 +157,7 @@ namespace Api.Configuration
             this.InProgressRequestsReconciliationJobSettings = new InProgressRequestsReconciliationJobSettings();
             this.DidYouKnowNotificationsJobSettings = new DidYouKnowNotificationsJobSettings();
             this.SwimmingPoolInfoNotificationsJobSettings = new SwimmingPoolInfoNotificationsJobSettings();
+            this.SmartRoomLoginSessionUpdateJobSettings = new SmartRoomLoginSessionUpdateJobSettings();
             this.DailyQRCodeReservationsMailToReceptionJobSettings = new DailyQRCodeReservationsMailToReceptionJobSettings();
             this.PartnerNotificationsJobSettings = new PartnerNotificationsJobSettings();
         }
@@ -167,6 +171,7 @@ namespace Api.Configuration
         public GoodbyeNotificationsJobSettings GoodbyeNotificationsJobSettings { get; set; }
         public InProgressRequestsReconciliationJobSettings InProgressRequestsReconciliationJobSettings { get; set; }
         public DidYouKnowNotificationsJobSettings DidYouKnowNotificationsJobSettings { get; set; }
+        public SmartRoomLoginSessionUpdateJobSettings SmartRoomLoginSessionUpdateJobSettings { get; set; }
         public SwimmingPoolInfoNotificationsJobSettings SwimmingPoolInfoNotificationsJobSettings { get;set;}
         public DailyQRCodeReservationsMailToReceptionJobSettings DailyQRCodeReservationsMailToReceptionJobSettings { get; set; }
 
@@ -247,6 +252,12 @@ namespace Api.Configuration
         public int Minutes { get; set; }
     }
 
+    public class SmartRoomLoginSessionUpdateJobSettings
+    {
+        public bool Enabled { get; set; }
+        public int Minutes { get; set; }
+    }
+
     public class WelcomeNotificationsJobSettings
     {
         public bool Enabled { get; set; }
@@ -276,5 +287,11 @@ namespace Api.Configuration
         public int SendEmailBeforeCheckInDays { get; set; }
         public bool SendEmailsEnabled { get; set; }
         public string SendEmailMock { get; set; }
+    }
+
+    public class SmartRoomSettings
+    {
+        public Dictionary<string,string> LoginSessionPerRoomNumber { get; set; }
+        public Dictionary<string, string> UserIdPerRoomNumber { get; set; }
     }
 }
