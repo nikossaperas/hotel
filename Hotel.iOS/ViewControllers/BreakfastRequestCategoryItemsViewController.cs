@@ -291,7 +291,7 @@ namespace Hotel.iOS
 			}
             else if (!await ServicesProvider.Account.IsServiceEnabledForCustomer(Enums.RoomServices.Breakfast.ToString()))
             {
-                ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.WineServiceNotEnabledText);
+                ServicesProvider.AlertProvider.ShowAndAutoDismiss(iOSConstants.BreakfastServiceNotEnabledText);
                 this.AddToBasketButtonClickRequlator.Reset(nameof(AddToBreakfastButton_TouchUpInside));
                 return;
             }
