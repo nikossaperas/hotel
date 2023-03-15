@@ -137,7 +137,7 @@ namespace Api.Services.SmartRoom
             {
                 string message = $"{nameof(VerifyLoginSession)} failed for room rumbers {string.Join(',', operationResults.Where(kvp => kvp.Value == false).Select(kvp => kvp.Key).ToArray())}";
                 this.Logger.LogError(message);
-                await this.MailerService.Send("", message, Framework.Common.Constants.HotelAdministrationMail, Framework.Common.Constants.HotelAdministrationMail);
+                await this.MailerService.Send("", message, Framework.Common.Constants.ApplicationMailerFrom, Framework.Common.Constants.HotelAdministrationMail);
             }
         }
 
