@@ -2,6 +2,7 @@
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES" initialViewController="228">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
+        <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="collection view cell content view" minToolsVersion="11.0"/>
@@ -4491,6 +4492,7 @@
                                                     <rect key="frame" x="79.5" y="44" width="255" height="34"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="33" id="N8h-mM-MVE"/>
+                                                        <constraint firstAttribute="width" relation="greaterThanOrEqual" id="lRv-XG-59b"/>
                                                     </constraints>
                                                     <segments>
                                                         <segment title="At the Restaurant"/>
@@ -4503,12 +4505,14 @@
                                                     <color key="backgroundColor" white="0.66666666666666663" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="1" id="Jgv-nq-iA6"/>
+                                                        <constraint firstAttribute="width" relation="greaterThanOrEqual" id="SwN-q4-Nsf"/>
                                                     </constraints>
                                                 </view>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your Order" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cei-DY-bOg" userLabel="Order Title Label">
                                                     <rect key="frame" x="11" y="100" width="392" height="22"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="22" id="NnM-K1-oh7"/>
+                                                        <constraint firstAttribute="width" relation="greaterThanOrEqual" id="v5h-WE-WKb"/>
                                                     </constraints>
                                                     <fontDescription key="fontDescription" name="Laila-SemiBold" family="Laila SemiBold" pointSize="17"/>
                                                     <color key="textColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -4522,18 +4526,15 @@
                                                 <constraint firstItem="Cei-DY-bOg" firstAttribute="leading" secondItem="vhb-PR-kgp" secondAttribute="leading" constant="11" id="MQ6-jK-Cyj"/>
                                                 <constraint firstItem="Cei-DY-bOg" firstAttribute="trailing" secondItem="vhb-PR-kgp" secondAttribute="trailing" constant="-11" id="UAl-Dp-d4r"/>
                                                 <constraint firstItem="BGk-BG-K9N" firstAttribute="centerX" secondItem="vhb-PR-kgp" secondAttribute="centerX" id="ZqN-K2-Xsz"/>
-                                                <constraint firstItem="7x2-8c-0yH" firstAttribute="centerX" secondItem="vhb-PR-kgp" secondAttribute="centerX" id="c4G-5c-iBq"/>
                                                 <constraint firstItem="BGk-BG-K9N" firstAttribute="leading" secondItem="vhb-PR-kgp" secondAttribute="leading" constant="11" id="cKC-Ff-ydm"/>
                                                 <constraint firstItem="X74-TW-UW1" firstAttribute="centerX" secondItem="vhb-PR-kgp" secondAttribute="centerX" id="hpa-pr-uNC"/>
+                                                <constraint firstItem="7x2-8c-0yH" firstAttribute="centerX" secondItem="vhb-PR-kgp" secondAttribute="centerX" id="iGV-yV-YVD"/>
                                                 <constraint firstItem="X74-TW-UW1" firstAttribute="top" secondItem="7x2-8c-0yH" secondAttribute="bottom" constant="11" id="myv-Yh-1mB"/>
                                                 <constraint firstItem="X74-TW-UW1" firstAttribute="width" secondItem="vhb-PR-kgp" secondAttribute="width" id="n9p-kX-jad"/>
                                                 <constraint firstItem="Cei-DY-bOg" firstAttribute="top" secondItem="X74-TW-UW1" secondAttribute="bottom" constant="11" id="nVM-CI-8TT"/>
                                                 <constraint firstItem="BGk-BG-K9N" firstAttribute="trailing" secondItem="vhb-PR-kgp" secondAttribute="trailing" constant="-11" id="wJ2-2A-k5x"/>
                                             </constraints>
                                         </tableViewCellContentView>
-                                        <constraints>
-                                            <constraint firstItem="7x2-8c-0yH" firstAttribute="centerX" secondItem="lMM-ma-4qb" secondAttribute="centerX" id="E24-dc-HdC"/>
-                                        </constraints>
                                         <connections>
                                             <outlet property="MealRequestBasketUISegmentedControl" destination="7x2-8c-0yH" id="name-outlet-7x2-8c-0yH"/>
                                         </connections>
