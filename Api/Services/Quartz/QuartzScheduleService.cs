@@ -160,6 +160,17 @@ namespace Api.Services.Quartz
                         await RemoveDailyQRCodeReservationsMailToReceptionScheduleToQuartz();
                     }
 
+                    //Smart Room Login Session Update
+                    if (this.ApiConfiguration.Settings.ApiSettings.SmartRoomLoginSessionUpdateJobSettings.Enabled)
+                    {
+                        await AddSmartRoomLogInSessionUpdateJobScheduleToQuartz();
+                    }
+                    else
+                    {
+                        await RemoveSmartRoomLogInSessionScheduleFromQuartz();
+                    }
+
+
                     //await AddBasicServicesCleanUpScheduleToQuartz();
                 }); //TODO: Add GetAwaiterGetResult here I think because there is no reason to lock otherwise
             }
@@ -285,6 +296,45 @@ namespace Api.Services.Quartz
             }
         }
 
+        public async Task RemoveSmartRoomLogInSessionScheduleFromQuartz()
+        {
+            TriggerKey jobTriggerKey = new TriggerKey(ScheduleConstants.SmartRoomLogInSessionUpdateJobTriggerId, ScheduleConstants.SmartRoomLogInSessionUpdateJobGroupName);
+
+            if (await Scheduler.CheckExists(jobTriggerKey))
+            {
+                await Scheduler.UnscheduleJob(jobTriggerKey);
+            }
+        }
+
+        public async Task AddCDNImageCacheScheduleToQuartz()
+        {
+            await RemoveCDNImageCacheScheduleFromQuartz();
+
+            int minutes = this.ApiConfiguration.Settings.ApiSettings.CDNImageCacheJobSettings.Minutes;
+
+            DateTime greeceStartDateTime = Utils.GetCurrentLocalDateTime();
+            DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local).AddMinutes(1);
+
+            IJobDetail CDNImagesCachingJob = JobBuilder.Create<CDNImagesCachingJob>()
+                .WithIdentity(ScheduleConstants.CDNImageCacheJobName + "_" + ScheduleConstants.CDNImageCacheTriggerId, ScheduleConstants.CDNImageCacheGroupName)
+                .UsingJobData("StartTime", startDateTime.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture))
+                .StoreDurably(false)
+                .RequestRecovery(true)
+                .Build();
+
+            ITrigger jobTrigger = TriggerBuilder.Create()
+                .WithIdentity(ScheduleConstants.CDNImageCacheTriggerId, ScheduleConstants.CDNImageCacheGroupName)
+                .WithDailyTimeIntervalSchedule(x => x.StartingDailyAt(TimeOfDay.HourAndMinuteOfDay(startDateTime.Hour, startDateTime.Minute))
+                                                   .WithIntervalInMinutes(minutes))
+                .Build();
+
+            await Scheduler.ScheduleJob(CDNImagesCachingJob, jobTrigger);
+
+            this.Logger.LogInformation("Added CDN Image Cache Job to quartz..");
+
+            await Task.CompletedTask;
+        }
+
         public async Task AddEventsNotificationsScheduleToQuartz()
         {
             await RemoveEventsNotificationsScheduleFromQuartz();
@@ -342,31 +392,31 @@ namespace Api.Services.Quartz
             await Task.CompletedTask;
         }
 
-        public async Task AddCDNImageCacheScheduleToQuartz()
+        public async Task AddSmartRoomLogInSessionUpdateJobScheduleToQuartz()
         {
-            await RemoveCDNImageCacheScheduleFromQuartz();
+            await RemoveSmartRoomLogInSessionScheduleFromQuartz();
 
-            int minutes = this.ApiConfiguration.Settings.ApiSettings.CDNImageCacheJobSettings.Minutes;
+            int minutes = this.ApiConfiguration.Settings.ApiSettings.SmartRoomLoginSessionUpdateJobSettings.Minutes;
 
             DateTime greeceStartDateTime = Utils.GetCurrentLocalDateTime();
             DateTime startDateTime = TimeZoneInfo.ConvertTime(greeceStartDateTime, Utils.GetGreeceTimeZoneInfo(), TimeZoneInfo.Local).AddMinutes(1);
 
-            IJobDetail CDNImagesCachingJob = JobBuilder.Create<CDNImagesCachingJob>()
-                .WithIdentity(ScheduleConstants.CDNImageCacheJobName + "_" + ScheduleConstants.CDNImageCacheTriggerId, ScheduleConstants.CDNImageCacheGroupName)
+            IJobDetail SmartRoomLogInSessionUpdateJob = JobBuilder.Create<SmartRoomLogInSessionUpdateJob>()
+                .WithIdentity(ScheduleConstants.SmartRoomLogInSessionUpdateJobJobName + "_" + ScheduleConstants.SmartRoomLogInSessionUpdateJobTriggerId, ScheduleConstants.SmartRoomLogInSessionUpdateJobGroupName)
                 .UsingJobData("StartTime", startDateTime.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture))
                 .StoreDurably(false)
                 .RequestRecovery(true)
                 .Build();
 
             ITrigger jobTrigger = TriggerBuilder.Create()
-                .WithIdentity(ScheduleConstants.CDNImageCacheTriggerId, ScheduleConstants.CDNImageCacheGroupName)
+                .WithIdentity(ScheduleConstants.SmartRoomLogInSessionUpdateJobTriggerId, ScheduleConstants.SmartRoomLogInSessionUpdateJobGroupName)
                 .WithDailyTimeIntervalSchedule(x => x.StartingDailyAt(TimeOfDay.HourAndMinuteOfDay(startDateTime.Hour, startDateTime.Minute))
                                                    .WithIntervalInMinutes(minutes))
                 .Build();
 
-            await Scheduler.ScheduleJob(CDNImagesCachingJob, jobTrigger);
+            await Scheduler.ScheduleJob(SmartRoomLogInSessionUpdateJob, jobTrigger);
 
-            this.Logger.LogInformation("Added CDN Image Cache Job to quartz..");
+            this.Logger.LogInformation("Added SmartRoom LogInSession UpdateJob Job to quartz..");
 
             await Task.CompletedTask;
         }
@@ -725,6 +775,9 @@ namespace Api.Services.Quartz
             if (this.ApiConfiguration.Settings.ApiSettings.DailyQRCodeReservationsMailToReceptionJobSettings.Enabled)
                 await AddDailyQRCodeReservationsMailToReceptionScheduleToQuartz();
 
+            if (this.ApiConfiguration.Settings.ApiSettings.SmartRoomLoginSessionUpdateJobSettings.Enabled)
+                await AddSmartRoomLogInSessionUpdateJobScheduleToQuartz();
+
             await Scheduler.Start();
         }
 
@@ -774,6 +827,9 @@ namespace Api.Services.Quartz
 
                      if (this.ApiConfiguration.Settings.ApiSettings.DailyQRCodeReservationsMailToReceptionJobSettings.Enabled)
                          await AddDailyQRCodeReservationsMailToReceptionScheduleToQuartz();
+
+                     if (this.ApiConfiguration.Settings.ApiSettings.SmartRoomLoginSessionUpdateJobSettings.Enabled)
+                         await AddSmartRoomLogInSessionUpdateJobScheduleToQuartz();
 
                      //await AddBasicServicesCleanUpScheduleToQuartz();
                  });
@@ -835,6 +891,10 @@ namespace Api.Services.Quartz
             public const string DailyQRCodeReservationsToReceptionTriggerId = "DailyQRCodeReservationsToReceptionTriggerId";
             public const string DailyQRCodeReservationsToReceptionGroupName = "DailyQRCodeReservationsToReceptionGroupName";
             public const string DailyQRCodeReservationsToReceptionJobName = "DailyQRCodeReservationsToReceptionJobName";
+
+            public const string SmartRoomLogInSessionUpdateJobTriggerId = "SmartRoomLogInSessionUpdateJobTriggerId";
+            public const string SmartRoomLogInSessionUpdateJobGroupName = "SmartRoomLogInSessionUpdateJobGroupName";
+            public const string SmartRoomLogInSessionUpdateJobJobName = "SmartRoomLogInSessionUpdateJobJobName";
         }
     }
 

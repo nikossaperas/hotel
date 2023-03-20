@@ -318,14 +318,14 @@ namespace Framework.Helpers
 			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/DeleteECheckInData/{reservationCode}");
 		}
 
-		public static string GetSmartRoomTurnACOffUrl(string roomNumner)
+		public static string GetSmartRoomTurnACOffUrl(string roomNumber)
 		{
-			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/SmartRoom/AC/Off/{roomNumner}");
+			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/SmartRoom/AC/Off/{roomNumber}");
         }
 
-        public static string GetSmartRoomTurnACOnUrl(string roomNumner,string temprature,string wind)
+        public static string GetSmartRoomTurnACOnUrl(string roomNumber,string temprature,string wind)
         {
-            return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/SmartRoom/AC/On/roomNumber/temprature/wind");
+            return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/SmartRoom/AC/On/{roomNumber}/{temprature}/{wind}");
         }
 
 		public static string GetTransferRequestCostUrl()

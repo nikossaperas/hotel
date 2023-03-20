@@ -1,21 +1,29 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
+using Api.Configuration;
 using Api.Interfaces;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using Newtonsoft.Json;
+using Framework.Common;
 
 namespace Api.Services.SmartRoom
 {
     public class SmartRoomService : ISmartRoomService
     {
         private IHttpRequestService HttpRequestService { get; set; }
+        private IMailerService MailerService { get; set; }
         private ILogger<SmartRoomService> Logger { get; set; }
+        private ApiConfiguration ApiConfiguration { get; set; }
 
-        public SmartRoomService(ILogger<SmartRoomService> logger, IHttpRequestService httpRequestService)
+        public SmartRoomService(ILogger<SmartRoomService> logger, IMailerService mailerService, IHttpRequestService httpRequestService, IOptionsSnapshot<ApiConfiguration> apiConfiguration)
         {
             this.HttpRequestService = httpRequestService;
             this.Logger = logger;
+            this.ApiConfiguration = apiConfiguration.Value;
+            this.MailerService = mailerService;
         }
 
         public async Task<bool> TurnACOff(string roomNumber)
@@ -23,7 +31,7 @@ namespace Api.Services.SmartRoom
             try
             {
                 Dictionary<string, string> headers = new Dictionary<string, string>();
-                               
+
                 headers.Add("system", "android");
                 headers.Add("appPlatform", "android");
                 headers.Add("language", "en-us");
@@ -31,10 +39,10 @@ namespace Api.Services.SmartRoom
                 headers.Add("appVersion", "1.7.14");
                 headers.Add("messageId", "1674300918651");
                 headers.Add("datatrace", "eyJpbmZvcyI6W3siZGF0YSI6eyJjb3N0IjoyMzIsImh0dHBDb2RlIjoyMDAsIm1lc3NhZ2VJRCI6IjE2NzQzMDA5MDQ3MTUiLCJ0aW1lc3RhbXAiOjE2NzQzMDA5MDQsInVybCI6Imh0dHBzOi8vYXBwLXNlcnZpY2UtZGV1LTZkYzIzOWQ1Lmlicm9hZGxpbmsuY29tL2RldmljZS9jb250cm9sL3YyL3F1ZXJ5c3RhdGUifSwidHlwZSI6Im5ldCJ9XX0=");
-                headers.Add("loginsession", "1e7a2070046621f33a6afe323f787cc4");
+                headers.Add("loginsession", this.ApiConfiguration.Settings.SmartRoomSettings.LoginSessionPerRoomNumber[roomNumber]);
                 headers.Add("lid", "5eda600025ae5057181daaa2124f79b7");
                 headers.Add("licenseid", "5eda600025ae5057181daaa2124f79b7");
-                headers.Add("userid", "0c56186268e92b8c6dd6cdb5c43e3cd6");
+                headers.Add("userid", this.ApiConfiguration.Settings.SmartRoomSettings.UserIdPerRoomNumber[roomNumber]);
                 headers.Add("User-Agent", "Dalvik/2.1.0 (Linux; U; Android 7.1.2; SM-N975F Build/N2G48H)");
                 headers.Add("Host", "app-service-deu-6dc239d5.ibroadlink.com");
                 headers.Add("Connection", "Keep-Alive");
@@ -79,10 +87,10 @@ namespace Api.Services.SmartRoom
                 headers.Add("appVersion", "1.7.14");
                 headers.Add("messageId", "1674300663709");
                 headers.Add("datatrace", "eyJpbmZvcyI6W3siZGF0YSI6eyJjb3N0IjoyMDYsImh0dHBDb2RlIjoyMDAsIm1lc3NhZ2VJRCI6IjE2NzQzMDA2NDk1MzMiLCJ0aW1lc3RhbXAiOjE2NzQzMDA2NDksInVybCI6Imh0dHBzOi8vYXBwLXNlcnZpY2UtZGV1LTZkYzIzOWQ1Lmlicm9hZGxpbmsuY29tL2RldmljZS9jb250cm9sL3YyL3F1ZXJ5c3RhdGUifSwidHlwZSI6Im5ldCJ9XX0=");
-                headers.Add("loginsession", "1e7a2070046621f33a6afe323f787cc4");
+                headers.Add("loginsession", this.ApiConfiguration.Settings.SmartRoomSettings.LoginSessionPerRoomNumber[roomNumber]);
                 headers.Add("lid", "5eda600025ae5057181daaa2124f79b7");
                 headers.Add("licenseid", "5eda600025ae5057181daaa2124f79b7");
-                headers.Add("userid", "0c56186268e92b8c6dd6cdb5c43e3cd6");
+                headers.Add("userid", this.ApiConfiguration.Settings.SmartRoomSettings.UserIdPerRoomNumber[roomNumber]);
                 headers.Add("User-Agent", "Dalvik/2.1.0 (Linux; U; Android 7.1.2; SM-N975F Build/N2G48H)");
                 headers.Add("Host", "app-service-deu-6dc239d5.ibroadlink.com");
                 headers.Add("Connection", "Keep-Alive");
@@ -102,7 +110,7 @@ namespace Api.Services.SmartRoom
                     JsonConvert.DeserializeObject<Context>(jsonresult);
                 }
                 catch (Exception)
-                { 
+                {
                     return false;
                 }
                 return true;
@@ -114,9 +122,76 @@ namespace Api.Services.SmartRoom
             }
         }
 
+        public async Task VerifyLoginSessions()
+        {
+            string[] roomNumbers = this.ApiConfiguration.Settings.SmartRoomSettings.LoginSessionPerRoomNumber.Keys.ToArray();
+            Dictionary<string, bool> operationResults = new Dictionary<string, bool>();
+
+            foreach (string roomNumber in roomNumbers)
+            {
+                bool successfulOperationResult = await VerifyLoginSession(roomNumber);
+                operationResults.Add(roomNumber, successfulOperationResult);
+            }
+
+            if (operationResults.Any(r => r.Value == false))
+            {
+                string message = $"{nameof(VerifyLoginSession)} failed for room rumbers {string.Join(',', operationResults.Where(kvp => kvp.Value == false).Select(kvp => kvp.Key).ToArray())}";
+                this.Logger.LogError(message);
+                await this.MailerService.Send("", message, Framework.Common.Constants.ApplicationMailerFrom, Framework.Common.Constants.HotelAdministrationMail);
+            }
+        }
+
+        private async Task<bool> VerifyLoginSession(string roomNumber)
+        {
+            try
+            {
+                Dictionary<string, string> headers = new Dictionary<string, string>();
+
+                headers.Add("timestamp", "1678545287");
+                headers.Add("messageId", "1678545287696");
+                headers.Add("appVersion", "1.7.14");
+                headers.Add("familyId", "0c5223c10203e1ed2e441af2f29ebd87");
+                headers.Add("language", "en-us");
+                headers.Add("licenseid", "5eda600025ae5057181daaa2124f79b7");
+                headers.Add("requserid", this.ApiConfiguration.Settings.SmartRoomSettings.UserIdPerRoomNumber[roomNumber]);
+                headers.Add("Accept-Encoding", "gzip");
+                headers.Add("User-Agent", "okhttp/3.12.1");
+                headers.Add("loginsession", this.ApiConfiguration.Settings.SmartRoomSettings.LoginSessionPerRoomNumber[roomNumber]);
+                headers.Add("userid", this.ApiConfiguration.Settings.SmartRoomSettings.UserIdPerRoomNumber[roomNumber]);
+                headers.Add("Host", "app-service-deu-6dc239d5.ibroadlink.com");
+
+                string url = "https://app-service-deu-6dc239d5.ibroadlink.com/appsync/group/userprivatedata?action=query";
+                string body = @"{""mtagList"":[""12345678912345678912345678912345""]}";
+                string contentType = "application/json";
+
+                var jsonresult = await this.HttpRequestService.PostContnetAsync(url, body, contentType, headers);
+
+                if (string.IsNullOrEmpty(jsonresult))
+                    return false;
+
+                try
+                {
+                    VerifyLoginSessionRoot resultObject = JsonConvert.DeserializeObject<VerifyLoginSessionRoot>(jsonresult);
+                    if (resultObject.status == 0)
+                        return true;
+                    else
+                        return false;
+                }
+                catch (Exception)
+                {
+                    return false;
+                }
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogError(ex, ex.Message);
+                return false;
+            }
+
+        }
+
         #region BrandLink Classes
 
-        // Root myDeserializedClass = JsonConvert.DeserializeObject<Root>(myJsonResponse);
         public class Context
         {
             public List<Property> properties { get; set; }
@@ -166,6 +241,11 @@ namespace Api.Services.SmartRoom
         {
         }
 
+        public class VerifyLoginSessionRoot
+        {
+            public int status { get; set; }
+            public string msg { get; set; }
+        }
         #endregion
     }
 }
