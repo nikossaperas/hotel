@@ -800,7 +800,6 @@ namespace Hotel.Droid.Activities
             currentMode = Enums.TransferRequestMode.RequestTransfer;
             viewPager.CurrentItem = (int)currentMode;
 
-            //Evaluate the Cost!
             Location destinationLocation = new Location("")
             {
                 Latitude = this.destinationLatLong.Latitude,
@@ -812,22 +811,24 @@ namespace Hotel.Droid.Activities
                 Latitude = this.pickUpLatLong.Latitude,
                 Longitude = this.pickUpLatLong.Longitude
             };
-
-            int distanceInMeters = (int)destinationLocation.DistanceTo(pickUpLocation);
-            double distanceInKm = (distanceInMeters * 0.001);
+            
             this.transferRequestCost = string.Empty;
 
             DisableButton();
-            EnableProgressBar();
-            SetText(this.pickUpAddress, this.destinationAddress, "Pricing \n ");
+            SetText(this.pickUpAddress, this.destinationAddress, " Cost \n ");
         }
 
         public void EvaluateTransferRequestCost(int passengers, int laguage)
         {
+            Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+            {
+                EnableProgressBar();
+            });
+
             Task.Run(async () =>
             {
 
-                string cost = null;
+                this.transferRequestCost = null;
 
                 HotelHttpClient httpClient = null;
                 try
@@ -852,7 +853,7 @@ namespace Hotel.Droid.Activities
 
                     if (getTransferRequestCostReponse.IsSuccessStatusCode)
                     {
-                        cost = await getTransferRequestCostReponse.Content.ReadAsStringAsync();
+                        this.transferRequestCost = await getTransferRequestCostReponse.Content.ReadAsStringAsync();
                     }
                 }
                 catch (Exception ex)
@@ -868,7 +869,6 @@ namespace Hotel.Droid.Activities
                 {
                     Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                     {
-                        this.transferRequestCost = cost;
                         SetText(this.pickUpAddress, this.destinationAddress, $"Cost \n {this.transferRequestCost} €");
                         DisableProgressBar();
                         EnableButton();
