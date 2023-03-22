@@ -309,29 +309,7 @@ namespace Hotel.iOS
 
 			this.TransferRequestSubscription?.Dispose();
 			this.TransferRequestSubscription = null;
-		}
-
-		public override void Activated()
-		{
-			if (this.RequestedLocationPermissions)
-			{
-				this.RequestedLocationPermissions = false;
-				return;
-			}
-
-			InitFlow();
-
-			BindSubscriptions();
-
-			base.Activated();
-		}
-
-		public override void DeActivated()
-		{
-			DisposeSubscriptions();
-			CancelTransferRequestOnBackground();
-			base.DeActivated();
-		}
+		}		
 
 		public async Task BackButtonClick()
 		{
@@ -389,41 +367,7 @@ namespace Hotel.iOS
 			});
 
 			return currentLocation;
-		}
-
-		private void InitializeMap(Location location)
-		{
-			var existingMapView = this.MapViewWrapper?.Subviews?.FirstOrDefault(v => v is MKMapView) as MKMapView;
-
-			if (existingMapView != null)
-			{
-				existingMapView.RemoveAnnotations();
-				existingMapView.Delegate = null;
-			}
-
-			MapView = existingMapView ?? new MKMapView(new CGRect(0, 0, UIScreen.MainScreen.Bounds.Width, this.View.Bounds.Height - 170 - 48));
-
-			MapView.SetRegion(new MKCoordinateRegion(new CLLocationCoordinate2D { Latitude = location.Latitude, Longitude = location.Longitude }, new MKCoordinateSpan(0.1, 0.1)), animated: false);
-
-			MapView.MapType = MKMapType.Standard;
-			MapView.ZoomEnabled = true;
-			MapView.ScrollEnabled = true;
-			MapView.ShowsUserLocation = false;
-
-			if (existingMapView != null)
-			{
-				MapView.SetNeedsDisplay();
-			}
-			else
-			{
-				this.MapViewWrapper.AddSubview(MapView);
-			}
-
-			if (!(MapView.Delegate is TransferRequestMapViewDelegate))
-			{
-				MapView.Delegate = new TransferRequestMapViewDelegate(this);
-			}
-		}
+		}		
 
 		private async Task<string> GetAddress(Location location)
 		{
@@ -618,9 +562,69 @@ namespace Hotel.iOS
 			}
 		}
 
-		#region UIMethods
+        public override void Activated()
+        {
+            if (this.RequestedLocationPermissions)
+            {
+                this.RequestedLocationPermissions = false;
+                return;
+            }
 
-		private void AddAnnotationOnMap(Location location)
+            InitFlow();
+
+            BindSubscriptions();
+
+            base.Activated();
+        }
+
+        public override void DeActivated()
+        {
+            DisposeSubscriptions();
+            CancelTransferRequestOnBackground();
+            base.DeActivated();
+        }
+
+        private void InitializeMap(Location location)
+        {
+            var existingMapView = this.MapViewWrapper?.Subviews?.FirstOrDefault(v => v is MKMapView) as MKMapView;
+
+            if (existingMapView != null)
+            {
+                existingMapView.RemoveAnnotations();
+                existingMapView.Delegate = null;
+            }
+
+            float navigationBarHeight = (float)this.NavigationController.NavigationBar.Frame.Size.Height;
+            float statusBarHeight = (float)UIApplication.SharedApplication.StatusBarFrame.Height;
+            float tabBarHeight = UIHelpers.GetTabBarHeight();
+
+            MapView = existingMapView ?? new MKMapView(new CGRect(0, 0, UIScreen.MainScreen.Bounds.Width, this.View.Bounds.Height - 170 - (navigationBarHeight + statusBarHeight + tabBarHeight)));
+
+            MapView.SetRegion(new MKCoordinateRegion(new CLLocationCoordinate2D { Latitude = location.Latitude, Longitude = location.Longitude }, new MKCoordinateSpan(0.1, 0.1)), animated: false);
+
+            MapView.MapType = MKMapType.Standard;
+            MapView.ZoomEnabled = true;
+            MapView.ScrollEnabled = true;
+            MapView.ShowsUserLocation = false;
+
+            if (existingMapView != null)
+            {
+                MapView.SetNeedsDisplay();
+            }
+            else
+            {
+                this.MapViewWrapper.AddSubview(MapView);
+            }
+
+            if (!(MapView.Delegate is TransferRequestMapViewDelegate))
+            {
+                MapView.Delegate = new TransferRequestMapViewDelegate(this);
+            }
+        }
+
+        #region UIMethods
+
+        private void AddAnnotationOnMap(Location location)
 		{
 			switch (this.CurrentMode)
 			{
@@ -737,36 +741,6 @@ namespace Hotel.iOS
 			}
 		}
 
-		private void AddAllAnnotationsToMap()
-		{
-			if(this.PickUpLocation?.Latitude!=null && this.PickUpLocation?.Longitude!=null)
-            {
-				this.PickUpAnnotation = new MKPointAnnotation()
-				{
-					Title = iOSConstants.PickUpLocation,
-					Coordinate = new CLLocationCoordinate2D(this.PickUpLocation.Latitude, this.PickUpLocation.Longitude)
-				};
-			}
-
-			if(this.DestinationLocation?.Latitude != null && this.DestinationLocation?.Longitude!=null)
-            {
-				this.DestinationAnnotation = new MKPointAnnotation()
-				{
-					Title = iOSConstants.DestinationLocation,
-					Coordinate = new CLLocationCoordinate2D(this.DestinationLocation.Latitude, this.DestinationLocation.Longitude)
-				};
-			}
-
-			List<IMKAnnotation> annotations = new List<IMKAnnotation>();
-			if (this.PickUpAnnotation != null)
-				annotations.Add(this.PickUpAnnotation);
-			if (this.DestinationLocation != null)
-				annotations.Add(this.DestinationAnnotation);
-
-			if(annotations.Any())
-			   MapView.AddAnnotations(annotations.ToArray());
-		}
-
 		private void DrawPolyline()
 		{
 			Task.Run(async () =>
@@ -835,10 +809,40 @@ namespace Hotel.iOS
 			return routePoints;
 		}
 
-		#endregion
+        private void AddAllAnnotationsToMap()
+        {
+            if (this.PickUpLocation?.Latitude != null && this.PickUpLocation?.Longitude != null)
+            {
+                this.PickUpAnnotation = new MKPointAnnotation()
+                {
+                    Title = iOSConstants.PickUpLocation,
+                    Coordinate = new CLLocationCoordinate2D(this.PickUpLocation.Latitude, this.PickUpLocation.Longitude)
+                };
+            }
 
-		#region Actions
-		private void RequestTransfer()
+            if (this.DestinationLocation?.Latitude != null && this.DestinationLocation?.Longitude != null)
+            {
+                this.DestinationAnnotation = new MKPointAnnotation()
+                {
+                    Title = iOSConstants.DestinationLocation,
+                    Coordinate = new CLLocationCoordinate2D(this.DestinationLocation.Latitude, this.DestinationLocation.Longitude)
+                };
+            }
+
+            List<IMKAnnotation> annotations = new List<IMKAnnotation>();
+            if (this.PickUpAnnotation != null)
+                annotations.Add(this.PickUpAnnotation);
+            if (this.DestinationLocation != null)
+                annotations.Add(this.DestinationAnnotation);
+
+            if (annotations.Any())
+                MapView.AddAnnotations(annotations.ToArray());
+        }
+
+        #endregion
+
+        #region Actions
+        private void RequestTransfer()
 		{
 			Task.Run(async () =>
 			{
@@ -917,217 +921,222 @@ namespace Hotel.iOS
 
 		#endregion
 
-		#region Handlers
+        #region Handlers
 
-		private void HandleCheckForInProgressTransferRequests(string transferRequestInProgressKey)
-		{
-			if (!string.IsNullOrWhiteSpace(transferRequestInProgressKey))
-			{
-				Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
-				{
-					TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.TransferRequestInProgressFound)
-					{
-						Duration = TimeSpan.FromSeconds(8),
-						BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-					};
-					messageSnackBar.Show();
-				});
-			}
-		}
+        private void HandleCheckForInProgressTransferRequests(string transferRequestInProgressKey)
+        {
+            if (!string.IsNullOrWhiteSpace(transferRequestInProgressKey))
+            {
+                Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                {
+                    TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.TransferRequestInProgressFound)
+                    {
+                        Duration = TimeSpan.FromSeconds(8),
+                        BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                    };
+                    messageSnackBar.Show();
+                });
+            }
+        }
 
-		private void HandleFirebaseTransferResponse()
-		{
-			//Send Notification to Transfer Request Partner
-			Task.Run(async () =>
-			{
-				await SendTransferRequestNotificationToPartner(this.TransferRequest.Key);
-			});
+        private void HandleFirebaseTransferResponse()
+        {
+            //Send Notification to Transfer Request Partner
+            Task.Run(async () =>
+            {
+                await SendTransferRequestNotificationToPartner(this.TransferRequest.Key);
+            });
 
-			CreateTransferRequestSubscription(this.TransferRequest.Key);
+            CreateTransferRequestSubscription(this.TransferRequest.Key);
 
-			this.FirebaseStatusDatabaseReference?.RemoveAllObservers();
+            this.FirebaseStatusDatabaseReference?.RemoveAllObservers();
 
-			this.FirebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>()).GetChild(this.TransferRequest.Key).GetChild("Status");
+            this.FirebaseStatusDatabaseReference = ServicesProvider.FirebaseClient.Instance.GetReferenceFromUrl(Framework.Helpers.Utils.GetServiceRequestUrl<TransferRequest>()).GetChild(this.TransferRequest.Key).GetChild("Status");
 
-			this.FirebaseStatusDatabaseReference.ObserveEvent(DataEventType.Value, snapshot =>
-			{
-				var transferRequestModel = TransferRequestModelsFactory.FromStatusAndKey(snapshot.GetValue().ToString(), this.TransferRequest.Key);
+            this.FirebaseStatusDatabaseReference.ObserveEvent(DataEventType.Value, snapshot =>
+            {
+                var transferRequestModel = TransferRequestModelsFactory.FromStatusAndKey(snapshot.GetValue().ToString(), this.TransferRequest.Key);
 
-				this.TransferRequest.Status = transferRequestModel.Status;
+                this.TransferRequest.Status = transferRequestModel.Status;
 
-				if (transferRequestModel.Status == Enums.TransferRequestStatus.Received)
-				{
+                if (transferRequestModel.Status == Enums.TransferRequestStatus.Received)
+                {
 
-				}
-				else
-				{
-					DisableProgressBar();
-					this.TransferRequestSubject?.OnNext(transferRequestModel);
-				}
-			});
-		}
+                }
+                else
+                {
+                    DisableProgressBar();
+                    this.TransferRequestSubject?.OnNext(transferRequestModel);
+                }
+            });
+        }
 
-		private void CreateTransferRequestSubscription(string key)
-		{
-			DisposeTransferRequestSubscriptions();
+        private void CreateTransferRequestSubscription(string key)
+        {
+            DisposeTransferRequestSubscriptions();
 
-			this.TransferRequestSubject = new Subject<TransferRequest>();
+            this.TransferRequestSubject = new Subject<TransferRequest>();
 
-			Func<Exception, IObservable<TransferRequest>> myExceptionHandler = (ex) =>
-			{
-				if (ex is TimeoutException)
-				{
-					this.TransferRequestNoDriverResponseEllapsedTime += 15;
-					var minutes = (TimeSpan.FromSeconds(this.TransferRequestNoDriverResponseEllapsedTime)).Minutes;
-					var keepwaiting = minutes < 3;
+            Func<Exception, IObservable<TransferRequest>> myExceptionHandler = (ex) =>
+            {
+                if (ex is TimeoutException)
+                {
+                    this.TransferRequestNoDriverResponseEllapsedTime += 15;
+                    var minutes = (TimeSpan.FromSeconds(this.TransferRequestNoDriverResponseEllapsedTime)).Minutes;
+                    var keepwaiting = minutes < 3;
 
-					MainThread.BeginInvokeOnMainThread(() =>
-					{
-						var minutesString = string.Empty;
+                    MainThread.BeginInvokeOnMainThread(() =>
+                    {
+                        var minutesString = string.Empty;
 
-						if (minutes >= 1)
-						{
-							minutesString = minutes.ToString();
-							if (this.TransferRequestNoDriverResponseEllapsedTime % 60 == 30)
-							{
-								minutesString += ".5";
-							}
-							else if ((this.TransferRequestNoDriverResponseEllapsedTime - 15) > 0 && (this.TransferRequestNoDriverResponseEllapsedTime - 15) % 60 == 30)
-							{
-								minutesString += ".5";
-							}
-						}
+                        if (minutes >= 1)
+                        {
+                            minutesString = minutes.ToString();
+                            if (this.TransferRequestNoDriverResponseEllapsedTime % 60 == 30)
+                            {
+                                minutesString += ".5";
+                            }
+                            else if ((this.TransferRequestNoDriverResponseEllapsedTime - 15) > 0 && (this.TransferRequestNoDriverResponseEllapsedTime - 15) % 60 == 30)
+                            {
+                                minutesString += ".5";
+                            }
+                        }
 
-						if (keepwaiting)
-						{
-							var replacementmessage = !string.IsNullOrEmpty(minutesString) ? $"{minutesString} minute(s)" : $"{this.TransferRequestNoDriverResponseEllapsedTime} seconds";
+                        if (keepwaiting)
+                        {
+                            var replacementmessage = !string.IsNullOrEmpty(minutesString) ? $"{minutesString} minute(s)" : $"{this.TransferRequestNoDriverResponseEllapsedTime} seconds";
 
-							var message = "{0} passed and no driver responding. You can wait a little longer or cancel you request.";
+                            var message = "{0} passed and no driver responding. You can wait a little longer or cancel you request.";
 
-							if (this.TransferRequestDialog != null && UIHelpers.IsViewControllerVisible(this.TransferRequestDialog))
-							{
-								this.TransferRequestDialog.SetMessageAndAnimation(string.Format(message, replacementmessage), cancelAnimation: false);
-							}
-							else
-							{
-								this.TransferRequestDialog?.DismissViewController(false, null);
-								this.TransferRequestDialog = CustomAlertViewController.Create();
-								this.TransferRequestDialog.Show(string.Format(message, "15 seconds"),
-																"Cancel", null, "transfer_request_loading",
-																new TransferAlertDialogClickListener(this, Enums.TransferRequestStatus.UserCanceled), false);
-							}
-						}
-						//After 3 minutes do not let the user wait any more - promt cancel dialog
-						else
-						{
-							var message = "Seems that no driver is available at this time.Please try again later.";
+                            if (this.TransferRequestDialog != null && UIHelpers.IsViewControllerVisible(this.TransferRequestDialog))
+                            {
+                                this.TransferRequestDialog.SetMessageAndAnimation(string.Format(message, replacementmessage), cancelAnimation: false);
+                            }
+                            else
+                            {
+                                this.TransferRequestDialog?.DismissViewController(false, null);
+                                this.TransferRequestDialog = CustomAlertViewController.Create();
+                                this.TransferRequestDialog.Show(string.Format(message, "15 seconds"),
+                                                                "Cancel", null, "transfer_request_loading",
+                                                                new TransferAlertDialogClickListener(this, Enums.TransferRequestStatus.UserCanceled), false);
+                            }
+                        }
+                        //After 3 minutes do not let the user wait any more - promt cancel dialog
+                        else
+                        {
+                            var message = "Seems that no driver is available at this time.Please try again later.";
 
-							if (this.TransferRequestDialog != null && UIHelpers.IsViewControllerVisible(this.TransferRequestDialog))
-							{
-								this.TransferRequestDialog.SetMessageAndAnimation(message, cancelAnimation: true);
-								this.TransferRequestDialog.SetPositiveButtonText("OK");
-							}
-							else
-							{
-								this.TransferRequestDialog?.DismissViewController(false, null);
-								this.TransferRequestDialog = CustomAlertViewController.Create();
-								this.TransferRequestDialog.Show(message,
-																"Cancel", null, "transfer_request_loading",
-																new TransferAlertDialogClickListener(this, Enums.TransferRequestStatus.UserCanceled), false);
-							}
-						}
+                            if (this.TransferRequestDialog != null && UIHelpers.IsViewControllerVisible(this.TransferRequestDialog))
+                            {
+                                this.TransferRequestDialog.SetMessageAndAnimation(message, cancelAnimation: true);
+                                this.TransferRequestDialog.SetPositiveButtonText("OK");
+                            }
+                            else
+                            {
+                                this.TransferRequestDialog?.DismissViewController(false, null);
+                                this.TransferRequestDialog = CustomAlertViewController.Create();
+                                this.TransferRequestDialog.Show(message,
+                                                                "Cancel", null, "transfer_request_loading",
+                                                                new TransferAlertDialogClickListener(this, Enums.TransferRequestStatus.UserCanceled), false);
+                            }
+                        }
 
-					});
+                    });
 
-					if (keepwaiting)
-					{
-						return this.TransferRequestObservable;
-					}
-					else
-					{
-						this.TransferRequestClickRegulator.Reset(nameof(OnButtonClicked));
+                    if (keepwaiting)
+                    {
+                        return this.TransferRequestObservable;
+                    }
+                    else
+                    {
+                        this.TransferRequestClickRegulator.Reset(nameof(OnButtonClicked));
 
-						DisposeFirebaseSubscriptions();
-						DisposeTransferRequestSubscriptions();
+                        DisposeFirebaseSubscriptions();
+                        DisposeTransferRequestSubscriptions();
 
-						return Observable.Empty<TransferRequest>();
-					}
-				}
-				else
-				{
-					this.TransferRequestClickRegulator.Reset(nameof(OnButtonClicked));
+                        return Observable.Empty<TransferRequest>();
+                    }
+                }
+                else
+                {
+                    this.TransferRequestClickRegulator.Reset(nameof(OnButtonClicked));
 
-					DisposeFirebaseSubscriptions();
-					DisposeTransferRequestSubscriptions();
+                    DisposeFirebaseSubscriptions();
+                    DisposeTransferRequestSubscriptions();
 
-					return Observable.Empty<TransferRequest>();
-				}
-			};
+                    return Observable.Empty<TransferRequest>();
+                }
+            };
 
-			this.TransferRequestObservable = this.TransferRequestSubject.AsObservable()
-			.Timeout(TimeSpan.FromSeconds(15))
-			.Catch(myExceptionHandler);
+            this.TransferRequestObservable = this.TransferRequestSubject.AsObservable()
+            .Timeout(TimeSpan.FromSeconds(15))
+            .Catch(myExceptionHandler);
 
-			MainThread.BeginInvokeOnMainThread(() =>
-			{
-				this.TransferRequestSubscription = this.TransferRequestObservable.SubscribeOn(TaskPoolScheduler.Default).ObserveOn(SynchronizationContext.Current)
-				.Subscribe(onNext: (response) =>
-				{
-					//Hide any timeout pop ups 
-					this.TransferRequestDialog = this.TransferRequestDialog ?? CustomAlertViewController.Create();
+            MainThread.BeginInvokeOnMainThread(() =>
+            {
+                this.TransferRequestSubscription = this.TransferRequestObservable.SubscribeOn(TaskPoolScheduler.Default).ObserveOn(SynchronizationContext.Current)
+                .Subscribe(onNext: (response) =>
+                {
+                    //Hide any timeout pop ups 
+                    this.TransferRequestDialog = this.TransferRequestDialog ?? CustomAlertViewController.Create();
 
-					if (response.Status == Enums.TransferRequestStatus.Accepted)
-					{
-						DisposeFirebaseSubscriptions();
-						DisposeTransferRequestSubscriptions();
+                    if (response.Status == Enums.TransferRequestStatus.Accepted)
+                    {
+                        DisposeFirebaseSubscriptions();
+                        DisposeTransferRequestSubscriptions();
 
-						var message = "Driver Accepted your request!";
+                        var message = "Driver Accepted your request!";
 
-						if (this.TransferRequestDialog != null && UIHelpers.IsViewControllerVisible(this.TransferRequestDialog))
-						{
-							this.TransferRequestDialog.SetMessagePositiveButtonTextAnimationAndListener(message, "OK", true, new TransferAlertDialogClickListener(this, response.Status));
-						}
-						else
-						{
-							this.TransferRequestDialog?.DismissViewController(false, null);
-							this.TransferRequestDialog = CustomAlertViewController.Create();
-							this.TransferRequestDialog.Show(message, "OK!", string.Empty, "transfer_request_loading", new TransferAlertDialogClickListener(this, response.Status), true);
-						}
-					}
-					else if (response.Status == Enums.TransferRequestStatus.Received)
-					{
+                        if (this.TransferRequestDialog != null && UIHelpers.IsViewControllerVisible(this.TransferRequestDialog))
+                        {
+                            this.TransferRequestDialog.SetMessagePositiveButtonTextAnimationAndListener(message, "OK", true, new TransferAlertDialogClickListener(this, response.Status));
+                        }
+                        else
+                        {
+                            this.TransferRequestDialog?.DismissViewController(false, null);
+                            this.TransferRequestDialog = CustomAlertViewController.Create();
+                            this.TransferRequestDialog.Show(message, "OK!", string.Empty, "transfer_request_loading", new TransferAlertDialogClickListener(this, response.Status), true);
+                        }
+                    }
+                    else if (response.Status == Enums.TransferRequestStatus.Received)
+                    {
 
-					}
-					else if (response.Status == Enums.TransferRequestStatus.Declined)
-					{
-						DisposeFirebaseSubscriptions();
-						DisposeTransferRequestSubscriptions();
+                    }
+                    else if (response.Status == Enums.TransferRequestStatus.Declined)
+                    {
+                        DisposeFirebaseSubscriptions();
+                        DisposeTransferRequestSubscriptions();
 
-						var message = "Driver Declined your request";
+                        var message = "Driver Declined your request";
 
-						if (this.TransferRequestDialog != null && UIHelpers.IsViewControllerVisible(this.TransferRequestDialog))
-						{
-							this.TransferRequestDialog.SetMessagePositiveButtonTextAnimationAndListener(message, "OK", true, new TransferAlertDialogClickListener(this, response.Status));
-						}
-						else
-						{
-							this.TransferRequestDialog?.DismissViewController(false, null);
-							this.TransferRequestDialog = CustomAlertViewController.Create();
-							this.TransferRequestDialog.Show(message, "OK", string.Empty, "transfer_request_loading", new TransferAlertDialogClickListener(this, response.Status), true);
-						}
+                        if (this.TransferRequestDialog != null && UIHelpers.IsViewControllerVisible(this.TransferRequestDialog))
+                        {
+                            this.TransferRequestDialog.SetMessagePositiveButtonTextAnimationAndListener(message, "OK", true, new TransferAlertDialogClickListener(this, response.Status));
+                        }
+                        else
+                        {
+                            this.TransferRequestDialog?.DismissViewController(false, null);
+                            this.TransferRequestDialog = CustomAlertViewController.Create();
+                            this.TransferRequestDialog.Show(message, "OK", string.Empty, "transfer_request_loading", new TransferAlertDialogClickListener(this, response.Status), true);
+                        }
 
-						this.TransferRequestClickRegulator.Reset(nameof(OnButtonClicked));
-						EnableButton();
-					}
-				});
-			});
-		}
+                        this.TransferRequestClickRegulator.Reset(nameof(OnButtonClicked));
+                        EnableButton();
+                    }
+                });
+            });
+        }
 
         public void EvaluateTransferRequestCost(int passengers, int laguage)
         {
-            Task.Run(async () => {
+            Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+            {
+                EnableProgressBar();
+            });
 
-                string cost = null;
+            Task.Run(async () =>
+            {
+                this.TransferRequestCost = null;
 
                 this.EvaluateCostCts?.Cancel(true);
                 this.EvaluateCostCts = new CancellationTokenSource();
@@ -1155,7 +1164,7 @@ namespace Hotel.iOS
 
                     if (getTransferRequestCostReponse.IsSuccessStatusCode)
                     {
-                        cost = await getTransferRequestCostReponse.Content.ReadAsStringAsync();
+                        this.TransferRequestCost = await getTransferRequestCostReponse.Content.ReadAsStringAsync();
                     }
                 }
                 catch (Exception ex)
@@ -1167,10 +1176,10 @@ namespace Hotel.iOS
                     httpClient?.Dispose();
                 }
 
-                if (!string.IsNullOrEmpty(cost))
+                if (!string.IsNullOrEmpty(this.TransferRequestCost))
                 {
-                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() => {
-                        this.TransferRequestCost = cost;
+                    Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+                    {
                         var euroSymbol = new NSString(NSData.FromString(new NSString("\\u20AC"), NSStringEncoding.UTF8), NSStringEncoding.NonLossyASCII);
                         SetText(this.PickUpAddress, this.DestinationAddress, $"Cost \n {this.TransferRequestCost} {euroSymbol}");
                         DisableProgressBar();
@@ -1236,18 +1245,17 @@ namespace Hotel.iOS
                 this.MapLoadingAnimation.AnimationProgress = 0;
                 this.MapLoadingAnimation.Stop();
 
-                EnableProgressBar();
+                DisableProgressBar();
                 DisableButton();
 
                 //Draw polyline
                 DrawPolyline();
 
-                //Evaluate cost
-                //var distanceInKm = Location.CalculateDistance(this.PickUpLocation, this.DestinationLocation, DistanceUnits.Kilometers);
-                this.TransferRequestCost = string.Empty;//((int)(distanceInKm * Framework.Common.Constants.TransferCostPerKilometer)).ToString();//Charge: 3 Euro per km
+                if (this.PickUpAnnotation != null && this.DestinationAnnotation != null)
+                    MapView.ShowAnnotations(new IMKAnnotation[] { this.PickUpAnnotation, this.DestinationAnnotation }, true);
 
                 //Set the texts
-                SetText(this.PickUpAddress, this.DestinationAddress, $"    \n");
+                SetText(this.PickUpAddress, this.DestinationAddress, $"Cost \n");
 
                 this.PassengersLaguageDialog = TransferRequestPopUpViewController.Create();
                 this.PassengersLaguageDialog.Show(new PassengersLaguageClickListener(this));

@@ -318,9 +318,9 @@ namespace Framework.Helpers
 			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/DeleteECheckInData/{reservationCode}");
 		}
 
-		public static string GetSmartRoomTurnACOffUrl(string roomNumner)
+		public static string GetSmartRoomTurnACOffUrl(string roomNumber)
 		{
-			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/SmartRoom/AC/Off/{roomNumner}");
+			return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/SmartRoom/AC/Off/{roomNumber}");
         }
 
         public static string GetSmartRoomTurnACOnUrl(string roomNumber,string temprature,string wind)
