@@ -404,7 +404,11 @@ namespace Hotel.iOS
                 existingMapView.Delegate = null;
             }
 
-            MapView = existingMapView ?? new MKMapView(new CGRect(0, 0, UIScreen.MainScreen.Bounds.Width, this.View.Bounds.Height - 170 - 48));
+            float navigationBarHeight = (float)this.NavigationController.NavigationBar.Frame.Size.Height;
+            float statusBarHeight = (float)UIApplication.SharedApplication.StatusBarFrame.Height;
+            float tabBarHeight = UIHelpers.GetTabBarHeight();
+
+            MapView = existingMapView ?? new MKMapView(new CGRect(0, 0, UIScreen.MainScreen.Bounds.Width, this.View.Bounds.Height - 170 - (navigationBarHeight + statusBarHeight + tabBarHeight)));
 
             MapView.SetRegion(new MKCoordinateRegion(new CLLocationCoordinate2D { Latitude = location.Latitude, Longitude = location.Longitude }, new MKCoordinateSpan(0.1, 0.1)), animated: false);
 
@@ -1185,10 +1189,14 @@ namespace Hotel.iOS
 
         public void EvaluateTransferRequestCost(int passengers, int laguage)
         {
+            Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
+            {
+                EnableProgressBar();
+            });
+
             Task.Run(async () =>
             {
-
-                string cost = null;
+                this.TransferRequestCost = null;
 
                 this.EvaluateCostCts?.Cancel(true);
                 this.EvaluateCostCts = new CancellationTokenSource();
@@ -1216,7 +1224,7 @@ namespace Hotel.iOS
 
                     if (getTransferRequestCostReponse.IsSuccessStatusCode)
                     {
-                        cost = await getTransferRequestCostReponse.Content.ReadAsStringAsync();
+                        this.TransferRequestCost = await getTransferRequestCostReponse.Content.ReadAsStringAsync();
                     }
                 }
                 catch (Exception ex)
@@ -1228,11 +1236,10 @@ namespace Hotel.iOS
                     httpClient?.Dispose();
                 }
 
-                if (!string.IsNullOrEmpty(cost))
+                if (!string.IsNullOrEmpty(this.TransferRequestCost))
                 {
                     Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                     {
-                        this.TransferRequestCost = cost;
                         var euroSymbol = new NSString(NSData.FromString(new NSString("\\u20AC"), NSStringEncoding.UTF8), NSStringEncoding.NonLossyASCII);
                         SetText(this.PickUpAddress, this.DestinationAddress, $"Cost \n {this.TransferRequestCost} {euroSymbol}");
                         DisableProgressBar();
@@ -1304,18 +1311,17 @@ namespace Hotel.iOS
                 this.MapLoadingAnimation.AnimationProgress = 0;
                 this.MapLoadingAnimation.Stop();
 
-                EnableProgressBar();
+                DisableProgressBar();
                 DisableButton();
 
                 //Draw polyline
                 DrawPolyline();
 
-                //Evaluate cost
-                //var distanceInKm = Location.CalculateDistance(this.PickUpLocation, this.DestinationLocation, DistanceUnits.Kilometers);
-                this.TransferRequestCost = string.Empty;//((int)(distanceInKm * Framework.Common.Constants.TransferCostPerKilometer)).ToString();//Charge: 3 Euro per km
+                if (this.PickUpAnnotation != null && this.DestinationAnnotation != null)
+                    MapView.ShowAnnotations(new IMKAnnotation[] { this.PickUpAnnotation, this.DestinationAnnotation }, true);
 
                 //Set the texts
-                SetText(this.PickUpAddress, this.DestinationAddress, $"Pricing \n");
+                SetText(this.PickUpAddress, this.DestinationAddress, $"Cost \n");
 
                 this.PassengersLaguageDialog = TransferRequestPopUpViewController.Create();
                 this.PassengersLaguageDialog.Show(new PassengersLaguageClickListener(this));
