@@ -333,6 +333,11 @@ namespace Framework.Helpers
             return AppendUniqueIdInQueryString($"https://{Constants.ApplicationDomain}/HotelServicesCostEvaluation/GetTransferRequestCost");
         }
 
+		public static string GetGifImageUrl(string imageName,int width,int height)
+        {
+            return $"https://{Constants.ApplicationDomain}/GifImages/{imageName}/{width}/{height}";
+        }
+
         private static string AppendUniqueIdInQueryString(string url)
 		{
 			var randomId = UrlsKeyGenrator.GetUniqueId();

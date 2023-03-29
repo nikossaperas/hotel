@@ -76,7 +76,7 @@ namespace Hotel.iOS
             StartUpLabel.Hidden = true;
 
             this._getHouseModelsCts = new CancellationTokenSource();
-
+            
             Task.Run(async () =>
             {
                 try
@@ -113,6 +113,8 @@ namespace Hotel.iOS
                             StartUpLabel.Text = cancelationRequested ? "" : iOSConstants.GeneralErrorMessage;
                         });
                     }
+
+                    UIHelpers.PreloadRequiredImages();
                 }
                 catch (Exception ex)
                 {

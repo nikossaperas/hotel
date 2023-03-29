@@ -1,10 +1,16 @@
 ﻿using System;
 using System.Globalization;
+using System.Threading.Tasks;
 using CoreGraphics;
 using CoreImage;
+using FFImageLoading;
 using Foundation;
+using Framework.Common;
+using Framework.Helpers;
+using Hotel.iOS.Services;
 using Microsoft.AppCenter.Crashes;
 using UIKit;
+using Xamarin.Essentials;
 
 namespace Hotel.iOS.Helpers
 {
@@ -344,6 +350,59 @@ namespace Hotel.iOS.Helpers
         //    nsAttributedString.AddAttribute(UIStringAttributeKey.Font, UIFont.FromName("Laila Medium", 17), new NSRange(0, text.ToCharArray().Length));
         //    return nsAttributedString;
         //}
+
+        public static int GetStandardImageHalfHeightPixels()
+        {
+            int standardImageHeightInPixels = GetPixelsFromPoints((int)GetStandardImageHeight());
+            return (int)Math.Ceiling(standardImageHeightInPixels / 2.0);
+        }
+
+        public static void PreloadRequiredImages()
+        {
+            try
+            {
+                Task.Run(async () =>
+                {
+                    int? height = null;
+                    await MainThread.InvokeOnMainThreadAsync(() =>
+                    {
+                        height = GetStandardImageHalfHeightPixels();
+                    });
+
+                    if (!ServicesProvider.ImageKeysHolder.IsImageInCache($"ImageLoading_{default(int)}_{(int)height}", Enums.ImageType.Common.ToString()))
+                        PreloadRequiredImage("ImageLoading", default(int), (int)height);
+                });
+            }
+            catch (Exception ex)
+            {
+                Crashes.TrackError(ex);
+            }
+        }
+
+        public static void PreloadRequiredImage(string imageName, int width, int height)
+        {
+            try
+            {
+                Task.Run(async () =>
+                {
+                 FFImageLoading.Work.TaskParameter getLoadingImageTask = ImageService.Instance
+                .LoadUrl(Urls.GetGifImageUrl(imageName, width, height))
+                .CacheKey($"{imageName}_{width}_{height}")
+                .DownSample(width, height)
+                .Retry(Constants.ImageRetryAttempts)
+                .Success(() =>
+                {
+                    ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.Common.ToString(), $"{imageName}_{width}_{height}");
+                });
+                    await getLoadingImageTask.PreloadAsync();
+
+                });
+            }
+            catch (Exception ex)
+            {
+                Crashes.TrackError(ex);
+            }
+        }
 
         #region Extensions  
         public static void AddBorder(this UIView view, CGColor color, BorderSide side, float width)

@@ -13,6 +13,11 @@ using Hotel.Droid.Listeners;
 using Microsoft.AppCenter.Crashes;
 using System.Collections.Generic;
 using Android.OS;
+using System.Threading.Tasks;
+using FFImageLoading;
+using Hotel.Droid.Services;
+using Framework.Helpers;
+using Android.Util;
 
 namespace Hotel.Droid.Helpers
 {
@@ -145,6 +150,19 @@ namespace Hotel.Droid.Helpers
             }
         }
 
+        public static float GetStandardImageWidth()
+        {
+            DisplayMetrics displayMetrics = HotelApplication.Context.Resources.DisplayMetrics;
+            float dpWidth = displayMetrics.WidthPixels / displayMetrics.Density;
+            return dpWidth;
+        }
+
+        public static float GetStandardImageHeight()
+        {
+            var width = GetStandardImageWidth();
+            return (float)(2.0 / 3.0) * width;
+        }
+
         public static SpannableStringBuilder GetBoldPartString(string title, string baseText)
         {
             SpannableStringBuilder spannable = new SpannableStringBuilder(title + baseText);
@@ -241,6 +259,49 @@ namespace Hotel.Droid.Helpers
                 result.AddRange(GetAllChildren(child));
             }
             return result;
+        }
+
+        public static int GetStandardImageHalfHeightInPixels()
+        {
+            int standardImageHeightInPixels = DroidUtils.GetPixelsFromDP(HotelApplication.Context, (int)GetStandardImageHeight());
+            return  (int)Math.Ceiling(standardImageHeightInPixels/2.0);
+        }
+
+        public static void PreloadRequiredImages()
+        {
+            try
+            {
+                if (!ServicesProvider.ImageKeysHolder.IsImageInCache($"ImageLoading_{default(int)}_{UIHelper.GetStandardImageHalfHeightInPixels()}", Enums.ImageType.Common.ToString()))
+                    UIHelper.PreloadRequiredImage("ImageLoading", default(int), UIHelper.GetStandardImageHalfHeightInPixels());
+            }
+            catch (Exception)
+            {
+
+            }
+        }
+
+        public static void PreloadRequiredImage(string imageName, int width, int height)
+        {
+            try
+            {
+                Task.Run(async () =>
+                    {
+                        FFImageLoading.Work.TaskParameter getLoadingImageTask = ImageService.Instance
+                        .LoadUrl(Urls.GetGifImageUrl(imageName, width, height))
+                        .CacheKey($"{imageName}_{width}_{height}")
+                        .DownSample(width, height)
+                        .Retry(Constants.ImageRetryAttempts)
+                        .Success(() =>
+                        {
+                            ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.Common.ToString(), $"{imageName}_{width}_{height}");
+                        });
+                        await getLoadingImageTask.PreloadAsync();
+                    });
+            }
+            catch (Exception ex)
+            {
+                Crashes.TrackError(ex);
+            }
         }
     }
 }
