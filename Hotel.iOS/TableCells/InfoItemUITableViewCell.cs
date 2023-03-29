@@ -94,7 +94,7 @@ namespace Hotel.iOS
                 CellHeightinPixels = UIHelpers.GetPixelsFromPoints((int)this.InfoItemUIImageView.Frame.Size.Height);
 
             this.InfoItemUIImageView.Image = null;
-            //SetLoadingImage();
+            SetLoadingImage();
             SetImage(this.InfoItem.ImageName, this.InfoItem.Id);
         }
 
@@ -102,27 +102,29 @@ namespace Hotel.iOS
         {
             try
             {
+                int height = UIHelpers.GetStandardImageHalfHeightPixels();
+
                 //If the image is in cache do not add the Loading Image
                 if (ServicesProvider.ImageKeysHolder.IsImageInCache(this.InfoItem.ImageName, Enums.ImageType.Info.ToString()))
                     return;
 
-                if (!ServicesProvider.ImageKeysHolder.IsImageInCache($"ImageLoading_{default(int)}_{UIHelpers.GetStandardImageHalfHeightPixels()}", Enums.ImageType.Common.ToString()))
+                if (!ServicesProvider.ImageKeysHolder.IsImageInCache($"ImageLoading_{default(int)}_{height}", Enums.ImageType.Common.ToString()))
                 {
-                    UIHelpers.PreloadRequiredImage("ImageLoading", default(int), UIHelpers.GetStandardImageHalfHeightPixels());
+                    UIHelpers.PreloadRequiredImage("ImageLoading", default(int), height);
                     return;
                 }
                 else
                 {
                     MainThread.BeginInvokeOnMainThread(() =>
                     {
-                        if (this.InfoItemUIImageView == null)
+                        if (this.InfoItemUILoadingImageView == null)
                             return;
 
                         ImageService.Instance
-                       .LoadUrl(Urls.GetGifImageUrl("ImageLoading", default(int), UIHelpers.GetStandardImageHalfHeightPixels()))
-                       .CacheKey($"ImageLoading_{default(int)}_{UIHelpers.GetStandardImageHalfHeightPixels()}")
-                       .DownSample(default(int),UIHelpers.GetStandardImageHalfHeightPixels())
-                       .Retry(Constants.ImageRetryAttempts).Into(this.InfoItemUIImageView);
+                       .LoadUrl(Urls.GetGifImageUrl("ImageLoading", default(int), height))
+                       .CacheKey($"ImageLoading_{default(int)}_{height}")
+                       .DownSample(default(int), height)
+                       .Retry(Constants.ImageRetryAttempts).Into(this.InfoItemUILoadingImageView);
 
                     });
                 }
@@ -154,7 +156,7 @@ namespace Hotel.iOS
                     if (this.InfoItem == null || this.InfoItem.Id != infoItemId)
                         return;
 
-                    MainThread.BeginInvokeOnMainThread(() =>
+                    await MainThread.InvokeOnMainThreadAsync(() =>
                     {
                         if (this.InfoItemUIImageView == null)
                             return;
@@ -162,6 +164,15 @@ namespace Hotel.iOS
                         this.InfoItemUIImageView.Image = uiImage;
 
                     });
+
+                    //await MainThread.InvokeOnMainThreadAsync(() =>
+                    //{
+                    //    if (this.InfoItemUILoadingImageView == null)
+                    //        return;
+
+                    //    this.InfoItemUILoadingImageView.Image = null;
+
+                    //});
                 }
                 catch (Exception ex)
                 {
