@@ -3701,13 +3701,33 @@
                                                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="CeY-iV-emP">
                                                                     <rect key="frame" x="0.0" y="0.0" width="392" height="349.5"/>
                                                                     <subviews>
-                                                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Rc7-A2-xlM">
+                                                                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="l6J-Be-9Ef" userLabel="Images Wrapper View">
                                                                             <rect key="frame" x="0.0" y="0.0" width="392" height="261.5"/>
-                                                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                            <subviews>
+                                                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Qv7-bO-hJx" userLabel="Info ItemUI Loading Image View">
+                                                                                    <rect key="frame" x="0.0" y="0.0" width="392" height="261.5"/>
+                                                                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                                    <color key="tintColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                                </imageView>
+                                                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Rc7-A2-xlM">
+                                                                                    <rect key="frame" x="0.0" y="0.0" width="392" height="261.5"/>
+                                                                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                                    <color key="tintColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                                </imageView>
+                                                                            </subviews>
+                                                                            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                                             <constraints>
-                                                                                <constraint firstAttribute="width" secondItem="Rc7-A2-xlM" secondAttribute="height" multiplier="3:2" id="iT6-Fp-FyW"/>
+                                                                                <constraint firstItem="Rc7-A2-xlM" firstAttribute="width" secondItem="l6J-Be-9Ef" secondAttribute="width" id="4WJ-cb-LTt"/>
+                                                                                <constraint firstItem="Qv7-bO-hJx" firstAttribute="height" secondItem="l6J-Be-9Ef" secondAttribute="height" id="IQG-yB-LJw"/>
+                                                                                <constraint firstItem="Rc7-A2-xlM" firstAttribute="centerX" secondItem="l6J-Be-9Ef" secondAttribute="centerX" id="IRx-No-qmg"/>
+                                                                                <constraint firstAttribute="width" secondItem="l6J-Be-9Ef" secondAttribute="height" multiplier="3:2" id="MFT-tb-H7b"/>
+                                                                                <constraint firstItem="Rc7-A2-xlM" firstAttribute="centerY" secondItem="l6J-Be-9Ef" secondAttribute="centerY" id="VBs-As-VSy"/>
+                                                                                <constraint firstItem="Qv7-bO-hJx" firstAttribute="centerY" secondItem="l6J-Be-9Ef" secondAttribute="centerY" id="aD2-pq-1Ue"/>
+                                                                                <constraint firstItem="Qv7-bO-hJx" firstAttribute="width" secondItem="l6J-Be-9Ef" secondAttribute="width" id="fcZ-Pz-ejz"/>
+                                                                                <constraint firstItem="Rc7-A2-xlM" firstAttribute="height" secondItem="l6J-Be-9Ef" secondAttribute="height" id="j8Y-kp-aAt"/>
+                                                                                <constraint firstItem="Qv7-bO-hJx" firstAttribute="centerX" secondItem="l6J-Be-9Ef" secondAttribute="centerX" id="k4Q-V9-pOC"/>
                                                                             </constraints>
-                                                                        </imageView>
+                                                                        </view>
                                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Title" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="xeD-Mn-0BD" userLabel="InfoItem Title Label">
                                                                             <rect key="frame" x="0.0" y="261.5" width="392" height="44"/>
                                                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -3762,7 +3782,7 @@
                                                                     </subviews>
                                                                     <color key="backgroundColor" red="0.99995630979537997" green="0.99902325868606601" blue="0.96872073411941495" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                     <constraints>
-                                                                        <constraint firstItem="Rc7-A2-xlM" firstAttribute="width" secondItem="CeY-iV-emP" secondAttribute="width" id="1Ki-M3-uEV"/>
+                                                                        <constraint firstItem="l6J-Be-9Ef" firstAttribute="width" secondItem="CeY-iV-emP" secondAttribute="width" id="HQq-NY-9zG"/>
                                                                         <constraint firstItem="Ngf-7Z-gLo" firstAttribute="width" secondItem="CeY-iV-emP" secondAttribute="width" id="Lmx-Tx-IXg"/>
                                                                         <constraint firstItem="rkd-hX-TFr" firstAttribute="width" secondItem="CeY-iV-emP" secondAttribute="width" id="MGt-i7-YV6"/>
                                                                         <constraint firstItem="xeD-Mn-0BD" firstAttribute="width" secondItem="CeY-iV-emP" secondAttribute="width" id="aaF-O2-QOZ"/>
@@ -3804,6 +3824,7 @@
                                             <outlet property="InfoItemContentUILabel" destination="rkd-hX-TFr" id="name-outlet-rkd-hX-TFr"/>
                                             <outlet property="InfoItemTitleUILabel" destination="xeD-Mn-0BD" id="name-outlet-xeD-Mn-0BD"/>
                                             <outlet property="InfoItemUIImageView" destination="Rc7-A2-xlM" id="name-outlet-Rc7-A2-xlM"/>
+                                            <outlet property="InfoItemUILoadingImageView" destination="Qv7-bO-hJx" id="Tug-Sk-L5H"/>
                                             <outlet property="InfoItemsUIStackView" destination="CeY-iV-emP" id="name-outlet-CeY-iV-emP"/>
                                             <outlet property="MoreLinkUITextView" destination="MKr-dM-HhE" id="name-outlet-MKr-dM-HhE"/>
                                             <outlet property="ShareUIButton" destination="9cn-ds-kkl" id="name-outlet-9cn-ds-kkl"/>
@@ -4478,7 +4499,7 @@
                                             <rect key="frame" x="0.0" y="0.0" width="414" height="44"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="You will have your meal: " textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="BGk-BG-K9N" userLabel="Meal Request Title">
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="You will have your meal: " textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="BGk-BG-K9N" userLabel="Meal Request Title">
                                                     <rect key="frame" x="11" y="11" width="392" height="22"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="22" id="Zs3-bg-KwN"/>
@@ -4488,7 +4509,7 @@
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
-                                                <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="7x2-8c-0yH" userLabel="Meal Request Segmented Control">
+                                                <segmentedControl opaque="NO" contentMode="scaleToFill" ambiguous="YES" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="7x2-8c-0yH" userLabel="Meal Request Segmented Control">
                                                     <rect key="frame" x="79.5" y="44" width="255" height="34"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="33" id="N8h-mM-MVE"/>
@@ -4500,7 +4521,7 @@
                                                     </segments>
                                                     <color key="tintColor" red="0.1058823529" green="0.19215686269999999" blue="0.2784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                 </segmentedControl>
-                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="X74-TW-UW1" userLabel="Basket Item Top Horizontal View">
+                                                <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="X74-TW-UW1" userLabel="Basket Item Top Horizontal View">
                                                     <rect key="frame" x="0.0" y="88" width="414" height="1"/>
                                                     <color key="backgroundColor" white="0.66666666666666663" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                     <constraints>
@@ -4508,7 +4529,7 @@
                                                         <constraint firstAttribute="width" relation="greaterThanOrEqual" id="SwN-q4-Nsf"/>
                                                     </constraints>
                                                 </view>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your Order" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cei-DY-bOg" userLabel="Order Title Label">
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="Your Order" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cei-DY-bOg" userLabel="Order Title Label">
                                                     <rect key="frame" x="11" y="100" width="392" height="22"/>
                                                     <constraints>
                                                         <constraint firstAttribute="width" relation="greaterThanOrEqual" id="MLc-TA-jDj"/>
