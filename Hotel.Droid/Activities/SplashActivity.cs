@@ -30,6 +30,7 @@ namespace Hotel.Droid.Activities
             SetContentView(Resource.Layout.activity_splash);
             
             VerifyReservationFromInstallReferer();
+            UIHelper.PreloadRequiredImages();
         }
 
         private void VerifyReservationFromInstallReferer()
@@ -142,7 +143,7 @@ namespace Hotel.Droid.Activities
                     if (!string.IsNullOrEmpty(hotelConfigurationModelJson) && Utils.CanStringBeDeserializedToObject<HotelConfiguration>(hotelConfigurationModelJson))
                         ServicesProvider.Cache.Set(Enums.CacheItem.HotelConfiguration.ToString(), hotelConfigurationModelJson, TimeSpan.FromDays(365));
                     else 
-                        throw new InvalidOperationException("Unalbe to Parse Hotel Configuration");
+                        throw new InvalidOperationException("Unable to Parse Hotel Configuration");
 
                     string isPartnerString = await SecureStorage.GetAsync("isPartner");
 

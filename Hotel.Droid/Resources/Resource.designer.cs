@@ -14366,13 +14366,13 @@ namespace Hotel.Droid
 			public const int info = 2131362753;
 			
 			// aapt resource value: 0x7F0A03C2
-			public const int info_item_imageView_loading = 2131362754;
+			public const int info_item_imageView = 2131362754;
 			
 			// aapt resource value: 0x7F0A03C3
-			public const int info_item_imageView_share = 2131362755;
+			public const int info_item_imageView_loading = 2131362755;
 			
 			// aapt resource value: 0x7F0A03C4
-			public const int info_item_imageView_thumb = 2131362756;
+			public const int info_item_imageView_share = 2131362756;
 			
 			// aapt resource value: 0x7F0A03C5
 			public const int info_item_imageView_wrapper = 2131362757;
