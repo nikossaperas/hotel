@@ -17,7 +17,13 @@
 			<RelativeLayout
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content">
-								
+
+				 <androidx.appcompat.widget.AppCompatImageView
+				    android:id="@+id/mainitem_loading_imageView"
+				    android:layout_width="match_parent"
+				    android:layout_height="280dp"
+		       	    android:scaleType="centerCrop"/>  
+
                 <androidx.appcompat.widget.AppCompatImageView
 				    android:id="@+id/mainitem_imageView"
 				    android:layout_width="match_parent"
