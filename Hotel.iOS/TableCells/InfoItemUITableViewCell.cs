@@ -169,7 +169,6 @@ namespace Hotel.iOS
                     //{
                     //    if (this.InfoItemUILoadingImageView == null)
                     //        return;
-
                     //    this.InfoItemUILoadingImageView.Image = null;
                     //});
                 }
