@@ -9,6 +9,8 @@ using Framework.Helpers;
 using Xamarin.Essentials;
 using System.Threading.Tasks;
 using Microsoft.AppCenter.Crashes;
+using IdGen;
+using Hotel.iOS.Services;
 
 namespace Hotel.iOS
 {
@@ -17,6 +19,7 @@ namespace Hotel.iOS
         private bool CardViewMade { get; set; }
         private InformationItem InfoItem { get; set; }
         private UITapGestureRecognizer MoreLinkGestureRecognizer;
+        private int? CellHeightinPixels { get; set; }
 
         public InfoItemUITableViewCell(IntPtr handle) : base(handle)
         {
@@ -70,7 +73,7 @@ namespace Hotel.iOS
         public void UpdateContent(InformationItem infoItem)
         {
             this.InfoItem = infoItem;
-           
+
             this.InfoItemTitleUILabel.Text = this.InfoItem.Title;
             this.InfoItemContentUILabel.Text = this.InfoItem.Text;
 
@@ -87,30 +90,73 @@ namespace Hotel.iOS
                 this.MoreLinkUITextView.AttributedText = UIHelpers.GetHTMLHyperLinkAttributedText("More", this.InfoItem.MoreUrl);
             }
 
+            if (CellHeightinPixels == null)
+                CellHeightinPixels = UIHelpers.GetPixelsFromPoints((int)this.InfoItemUIImageView.Frame.Size.Height);
+
+            this.InfoItemUIImageView.Image = null;
+            SetLoadingImage();
             SetImage(this.InfoItem.ImageName, this.InfoItem.Id);
+        }
+
+        private void SetLoadingImage()
+        {
+            try
+            {
+                int height = UIHelpers.GetStandardImageHalfHeightPixels();
+
+                //If the image is in cache do not add the Loading Image
+                if (ServicesProvider.ImageKeysHolder.IsImageInCache(this.InfoItem.ImageName, Enums.ImageType.Info.ToString()))
+                    return;
+
+                if (!ServicesProvider.ImageKeysHolder.IsImageInCache($"ImageLoading_{default(int)}_{height}", Enums.ImageType.Common.ToString()))
+                {
+                    UIHelpers.PreloadRequiredImage("ImageLoading", default(int), height);
+                    return;
+                }
+                else
+                {
+                    MainThread.BeginInvokeOnMainThread(() =>
+                    {
+                        if (this.InfoItemUILoadingImageView == null)
+                            return;
+
+                        ImageService.Instance
+                       .LoadUrl(Urls.GetGifImageUrl("ImageLoading", default(int), height))
+                       .CacheKey($"ImageLoading_{default(int)}_{height}")
+                       .DownSample(default(int), height)
+                       .Retry(Constants.ImageRetryAttempts).Into(this.InfoItemUILoadingImageView);
+
+                    });
+                }
+            }
+            catch (Exception ex)
+            {
+                Crashes.TrackError(ex);
+            }
         }
 
         private void SetImage(string imageName, int id)
         {
-            int heightinPixels = UIHelpers.GetPixelsFromPoints((int)this.InfoItemUIImageView.Frame.Size.Height);
-
             Task.Run(async () =>
             {
-
                 try
                 {
+                    int infoItemId = id;
 
                     FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance
                    .LoadUrl(Urls.GetInfoItemImageUrl(imageName))
-                   .DownSample(0, heightinPixels)
-                   .Retry(Constants.ImageRetryAttempts);
+                   .DownSample(0, (int)CellHeightinPixels)
+                   .Retry(Constants.ImageRetryAttempts)
+                   .Success(() => {
+                       ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.Info.ToString(), this.InfoItem.ImageName);
+                   });
 
                     UIImage uiImage = await getImageTask.AsUIImageAsync();
 
-                    if (this.InfoItem == null || this.InfoItem.Id != id)
+                    if (this.InfoItem == null || this.InfoItem.Id != infoItemId)
                         return;
 
-                    MainThread.BeginInvokeOnMainThread(() =>
+                    await MainThread.InvokeOnMainThreadAsync(() =>
                     {
                         if (this.InfoItemUIImageView == null)
                             return;
@@ -118,6 +164,15 @@ namespace Hotel.iOS
                         this.InfoItemUIImageView.Image = uiImage;
 
                     });
+
+                    //await MainThread.InvokeOnMainThreadAsync(() =>
+                    //{
+                    //    if (this.InfoItemUILoadingImageView == null)
+                    //        return;
+
+                    //    this.InfoItemUILoadingImageView.Image = null;
+
+                    //});
                 }
                 catch (Exception ex)
                 {
@@ -128,12 +183,12 @@ namespace Hotel.iOS
 
         public override void DisposeSubscriptions()
         {
-            this.InfoItem = null;
             this.ShareUIButton.TouchUpInside -= ShareUIButton_TouchUpInside;
             if (this.MoreLinkGestureRecognizer != null)
                 this.MoreLinkUITextView.RemoveGestureRecognizer(this.MoreLinkGestureRecognizer);
 
-            this.InfoItemUIImageView.Image = null;
+            this.InfoItem = null;
+            this.MoreLinkGestureRecognizer = null;
 
             base.DisposeSubscriptions();
         }

@@ -64,7 +64,7 @@ namespace Hotel.iOS
             if (this.InfoItemUITableView?.Source != null)
             {
                 return;
-            }                
+            }
 
             InformationItemsUIActivityIndicator.Hidden = false;
             InformationItemsUIActivityIndicator.StartAnimating();
@@ -98,7 +98,7 @@ namespace Hotel.iOS
 
                     Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                     {
-                        if (infoItems !=null && infoItems.Any())
+                        if (infoItems != null && infoItems.Any())
                             HandleModel(infoItems);
 
                         InformationItemsUIActivityIndicator.Hidden = true;
@@ -147,7 +147,8 @@ namespace Hotel.iOS
                 {
                     try
                     {
-                        IDisposableTableCell disposableTableCell = this.InfoItemUITableView.CellAt(NSIndexPath.FromRowSection(i, 0)) as IDisposableTableCell;
+                        var cell = this.InfoItemUITableView.CellAt(NSIndexPath.FromRowSection(i, 0));
+                        IDisposableTableCell disposableTableCell = cell as IDisposableTableCell;
                         disposableTableCell?.DisposeSubscriptions();
                     }
                     catch (Exception ex)
@@ -184,31 +185,27 @@ namespace Hotel.iOS
 
             public override void WillDisplay(UITableView tableView, UITableViewCell cell, NSIndexPath indexPath)
             {
-                if (cell is IDisposableTableCell bindableCell)
-                {
-                    bindableCell.BindSubscriptions();
-                }
+                IDisposableTableCell bindableCell = cell as IDisposableTableCell;
+                bindableCell?.DisposeSubscriptions();
+
+                var infoItem = InfoItems?.ElementAtOrDefault(indexPath.Row);
+                InfoItemUITableViewCell infoItemUITableViewCell = cell as InfoItemUITableViewCell;
+                infoItemUITableViewCell?.UpdateContent(infoItem);
+
+                bindableCell?.BindSubscriptions();
             }
 
             public override void CellDisplayingEnded(UITableView tableView, UITableViewCell cell, NSIndexPath indexPath)
             {
-                if (cell is IDisposableTableCell bindableCell)
-                {
-                    bindableCell.DisposeSubscriptions();
-                }
+
             }
 
             public override UITableViewCell GetCell(UITableView tableView, NSIndexPath indexPath)
             {
                 var tableCell = tableView.DequeueReusableCell("InfoItemUITableViewCell");
-                var infoItem = InfoItems?.ElementAtOrDefault(indexPath.Row);
 
-                if (tableCell is InfoItemUITableViewCell infoItemUITableViewCell && infoItem != null)
-                {
-
+                if (tableCell is InfoItemUITableViewCell infoItemUITableViewCell)
                     infoItemUITableViewCell.MakeCardView();
-                    infoItemUITableViewCell.UpdateContent(infoItem);
-                }
 
                 tableCell.Tag = indexPath.Row;
                 return tableCell;
