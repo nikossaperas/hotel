@@ -92,8 +92,8 @@ namespace Hotel.iOS
 
                     if (!string.IsNullOrEmpty(informationItemsJsonString))
                     {
-                        ServicesProvider.Cache.Set(Enums.CacheItem.InformationItems.ToString() + this.Option.ToString(), informationItemsJsonString, iOSUtils.GetTimespanUntilStaticContentExpiration());
                         infoItems = Newtonsoft.Json.JsonConvert.DeserializeObject<List<InformationItem>>(informationItemsJsonString);
+                        ServicesProvider.Cache.Set(Enums.CacheItem.InformationItems.ToString() + this.Option.ToString(), informationItemsJsonString, iOSUtils.GetTimespanUntilStaticContentExpiration());
                     }
 
                     Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>

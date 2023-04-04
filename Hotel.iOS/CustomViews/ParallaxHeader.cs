@@ -140,9 +140,8 @@ namespace Hotel.iOS.CustomViews
                     FFImageLoading.Work.TaskParameter getImageTask = ImageService.Instance.LoadUrl(UIHelpers.GetThingsToDoItemsImage(thingsToDoImageName))
                     .DownSampleInDip(width: downSampleWidth)
                     .Retry(Constants.ImageRetryAttempts)
-                    .Success(() =>
-                    {
-                        ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.ThingsToDo.ToString(), thingsToDoImageName);
+                    .Success(() => {
+                        Task.Run(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.ThingsToDo.ToString(), thingsToDoImageName); });
                     });
 
                     UIImage uiImage = await getImageTask.AsUIImageAsync();

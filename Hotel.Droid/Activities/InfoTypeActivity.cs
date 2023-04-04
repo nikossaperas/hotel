@@ -195,9 +195,10 @@ namespace Hotel.Droid.Activities
                     string InfosJsonString = resultsresponse.Content.ReadAsStringAsync().Result;
 
                     if (!string.IsNullOrEmpty(InfosJsonString))
+                    {
+                        infos = Newtonsoft.Json.JsonConvert.DeserializeObject<List<InformationItem>>(InfosJsonString);
                         ServicesProvider.Cache.Set(Enums.CacheItem.InformationItems.ToString() + infotype, InfosJsonString, DroidUtils.GetTimespanUntilStaticContentExpiration());
-
-                    infos = Newtonsoft.Json.JsonConvert.DeserializeObject<List<InformationItem>>(InfosJsonString);
+                    }
                 }
             }
             catch (Exception ex)
@@ -219,7 +220,7 @@ namespace Hotel.Droid.Activities
             }
 
             return new Tuple<List<InformationItem>, string>(infos, message);
-        }   
+        }
 
         public class InfoItemClickListener : Java.Lang.Object, View.IOnClickListener
         {
