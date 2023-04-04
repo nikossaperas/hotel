@@ -148,7 +148,9 @@ namespace Hotel.iOS
                    .DownSample(0, (int)CellHeightinPixels)
                    .Retry(Constants.ImageRetryAttempts)
                    .Success(() => {
-                       ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.Info.ToString(), this.InfoItem.ImageName);
+                       Task.Run(() => {
+                           ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.Info.ToString(), this.InfoItem.ImageName);
+                       });
                    });
 
                     UIImage uiImage = await getImageTask.AsUIImageAsync();
