@@ -425,7 +425,10 @@ namespace Hotel.Droid.Fragments
 
                     await ImageService.Instance
                         .LoadUrl(Urls.GetThingsToDoImageUrl(thingsToDoImageName))
-                        .Success(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.ThingsToDo.ToString(), thingsToDoImageName); })
+                        .Success(() =>
+                        {
+                            Task.Run(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.ThingsToDo.ToString(), thingsToDoImageName); });
+                        })
                         .Retry(Constants.ImageRetryAttempts)
                         .CacheKey(thingsToDoImageName)
                         .FadeAnimation(true)

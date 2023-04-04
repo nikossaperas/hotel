@@ -111,7 +111,9 @@ namespace Hotel.Droid.Adapters
                         .DownSample(0, DroidUtils.GetPixelsFromDP(infoItemHolder.Image.Context, 280))
                         .Success(() =>
                         {
-                            ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.Info.ToString(), infoItem.ImageName);
+                            Task.Run(() => {
+                                ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.Info.ToString(), infoItem.ImageName);
+                            });
                         })
                         .Retry(Constants.ImageRetryAttempts)
                         .CacheKey(infoItem.ImageName)
