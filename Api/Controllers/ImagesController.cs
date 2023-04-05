@@ -252,5 +252,23 @@ namespace Api.Controllers
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
-	}
+
+        [Route("GifImagesWithoutBackground/{imageName}/{width}/{height}")]
+        [HttpGet]
+        //[ResponseCache(VaryByQueryKeys = new[] { "*" }, CacheProfileName = "ImagesCacheProfile")]
+        public IActionResult GetGifImageWithoutBackground(string imageName, int width, int height)
+        {
+            try
+            {
+                string contentRootPath = WebHostEnvironment.ContentRootPath;
+                string imagePath = Path.Combine(contentRootPath, "Images", "Gifs", imageName);
+                byte[] result = this.ImageService.GetImageWithoutBackground(imagePath + ".gif", width, height);
+                return File(result, "image/gif");
+            }
+            catch (Exception)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError);
+            }
+        }
+    }
 }
