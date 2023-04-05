@@ -37,8 +37,8 @@ namespace Api.Services.Images
 
 				if (width != null && height != null)
 				{
-					IImageFormat format;
-					using (Image image = Image.Load(inStream, out format))
+                    IImageFormat format = Image.DetectFormat(inStream);
+                    using (Image image = Image.Load(inStream))
 					{
 						if ((int)width > (int)height)
 						{
@@ -54,8 +54,8 @@ namespace Api.Services.Images
 				}
 				else
 				{
-					IImageFormat format;
-					using (Image image = Image.Load(inStream, out format))
+                    IImageFormat format = Image.DetectFormat(inStream);
+                    using (Image image = Image.Load(inStream))
 					{
 						image.Mutate(x => x.BackgroundColor(Color.FromRgb(27, 49, 71)));
 						image.Save(outStream, format);
@@ -95,13 +95,13 @@ namespace Api.Services.Images
 
 				if (width != null && height != null)
 				{
-					IImageFormat format;
-					using (Image image = Image.Load(inStream, out format))
+					IImageFormat format = Image.DetectFormat(inStream);
+					using (Image image = Image.Load(inStream))
 					{
 						if ((int)width > (int)height)
 						{
 							image.Mutate(x => x.Resize(new Size { Width = (int)width, Height = 0 }));
-							image.Save(outStream, format);
+							image.Save(outStream,format);
 						}
 						else
 						{
@@ -112,8 +112,8 @@ namespace Api.Services.Images
 				}
 				else
 				{
-					IImageFormat format;
-					using (Image image = Image.Load(inStream, out format))
+                    IImageFormat format = Image.DetectFormat(inStream);
+                    using (Image image = Image.Load(inStream))
 					{
 						image.Save(outStream, format);
 					}
