@@ -66,13 +66,21 @@ namespace Hotel.Droid.Fragments
 
             //Restaurants
 
-            //Vardaris
-            LatLng Vardarislocation = new LatLng(37.447201, 25.391077);
+            //Georgias Garden 
+            LatLng Vardarislocation = new LatLng(37.446206, 25.328396);
             MarkerOptions VardarismarkerOpt = new MarkerOptions();
             VardarismarkerOpt.SetPosition(Vardarislocation);
-            VardarismarkerOpt.SetTitle("Vardaris");
+            VardarismarkerOpt.SetTitle("Georgias Garden");
             VardarismarkerOpt.SetIcon(BitmapDescriptorFactory.DefaultMarker(BitmapDescriptorFactory.HueYellow));
             map.AddMarker(VardarismarkerOpt);
+
+            //Odos Araxame
+            LatLng OdosAraxamelocation = new LatLng(37.447582, 25.391094);
+            MarkerOptions OdosAraxamelocationOpt = new MarkerOptions();
+            OdosAraxamelocationOpt.SetPosition(OdosAraxamelocation);
+            OdosAraxamelocationOpt.SetTitle("Odos Araxame");
+            OdosAraxamelocationOpt.SetIcon(BitmapDescriptorFactory.DefaultMarker(BitmapDescriptorFactory.HueYellow));
+            map.AddMarker(OdosAraxamelocationOpt);
 
             //Tsaf
             LatLng Tsaflocation = new LatLng(37.447258, 25.391016);
@@ -82,38 +90,6 @@ namespace Hotel.Droid.Fragments
             TsafmarkerOpt.SetIcon(BitmapDescriptorFactory.DefaultMarker(BitmapDescriptorFactory.HueYellow));
             map.AddMarker(TsafmarkerOpt);
 
-            //Seven
-            LatLng Sevenlocation = new LatLng(37.447602, 25.391491);
-            MarkerOptions SevenmarkerOpt = new MarkerOptions();
-            SevenmarkerOpt.SetPosition(Sevenlocation);
-            SevenmarkerOpt.SetTitle("Seven – Epta");
-            SevenmarkerOpt.SetIcon(BitmapDescriptorFactory.DefaultMarker(BitmapDescriptorFactory.HueYellow));
-            map.AddMarker(SevenmarkerOpt);
-
-            //M-eating
-            LatLng Meatinglocation = new LatLng(37.445988, 25.329259);
-            MarkerOptions MeatingmarkerOpt = new MarkerOptions();
-            MeatingmarkerOpt.SetPosition(Meatinglocation);
-            MeatingmarkerOpt.SetTitle("M-eating");
-            MeatingmarkerOpt.SetIcon(BitmapDescriptorFactory.DefaultMarker(BitmapDescriptorFactory.HueYellow));
-            map.AddMarker(MeatingmarkerOpt);
-
-            //Appaloosa
-            LatLng Appaloosalocation = new LatLng(37.446503, 25.329597);
-            MarkerOptions AppaloosamarkerOpt = new MarkerOptions();
-            AppaloosamarkerOpt.SetPosition(Appaloosalocation);
-            AppaloosamarkerOpt.SetTitle("Appaloosa");
-            AppaloosamarkerOpt.SetIcon(BitmapDescriptorFactory.DefaultMarker(BitmapDescriptorFactory.HueYellow));
-            map.AddMarker(AppaloosamarkerOpt);
-
-            //Alegro
-            LatLng Alegrolocation = new LatLng(37.447337, 25.328485);
-            MarkerOptions AlegromarkerOpt = new MarkerOptions();
-            AlegromarkerOpt.SetPosition(Alegrolocation);
-            AlegromarkerOpt.SetTitle("Alegro");
-            AlegromarkerOpt.SetIcon(BitmapDescriptorFactory.DefaultMarker(BitmapDescriptorFactory.HueYellow));
-            map.AddMarker(AlegromarkerOpt);
-
             //Limnios Tavern
             LatLng Limnioslocation = new LatLng(37.470111, 25.320647);
             MarkerOptions LimniosmarkerOpt = new MarkerOptions();
@@ -122,13 +98,13 @@ namespace Hotel.Droid.Fragments
             LimniosmarkerOpt.SetIcon(BitmapDescriptorFactory.DefaultMarker(BitmapDescriptorFactory.HueYellow));
             map.AddMarker(LimniosmarkerOpt);
 
-            //Agios Stefanos snack bar
-            LatLng AgiosStefanoslocation = new LatLng(37.469872, 25.317678);
-            MarkerOptions AgiosStefanosmarkerOpt = new MarkerOptions();
-            AgiosStefanosmarkerOpt.SetPosition(AgiosStefanoslocation);
-            AgiosStefanosmarkerOpt.SetTitle("Agios Stefanos snack bar");
-            AgiosStefanosmarkerOpt.SetIcon(BitmapDescriptorFactory.DefaultMarker(BitmapDescriptorFactory.HueYellow));
-            map.AddMarker(AgiosStefanosmarkerOpt);
+            //Baboulas
+            LatLng Baboulaslocation = new LatLng(37.449545, 25.329542);
+            MarkerOptions BaboulasmarkerOpt = new MarkerOptions();
+            BaboulasmarkerOpt.SetPosition(Baboulaslocation);
+            BaboulasmarkerOpt.SetTitle("Baboulas Tavern");
+            BaboulasmarkerOpt.SetIcon(BitmapDescriptorFactory.DefaultMarker(BitmapDescriptorFactory.HueYellow));
+            map.AddMarker(BaboulasmarkerOpt);
 
             //Obati
             LatLng Obatilocation = new LatLng(37.427586, 25.333433);
@@ -138,13 +114,29 @@ namespace Hotel.Droid.Fragments
             ObatimarkerOpt.SetIcon(BitmapDescriptorFactory.DefaultMarker(BitmapDescriptorFactory.HueYellow));
             map.AddMarker(ObatimarkerOpt);
 
-            //Oregano cook and grill
-            LatLng Oreganolocation = new LatLng(37.448258, 25.335495);
-            MarkerOptions OreganomarkerOpt = new MarkerOptions();
-            OreganomarkerOpt.SetPosition(Oreganolocation);
-            OreganomarkerOpt.SetTitle("Oregano cook and grill");
-            OreganomarkerOpt.SetIcon(BitmapDescriptorFactory.DefaultMarker(BitmapDescriptorFactory.HueYellow));
-            map.AddMarker(OreganomarkerOpt);
+            //Dangelo 
+            LatLng Dangelolocation = new LatLng(37.443592, 25.327176);
+            MarkerOptions DangleomarkerOpt = new MarkerOptions();
+            DangleomarkerOpt.SetPosition(Dangelolocation);
+            DangleomarkerOpt.SetTitle("Dangelo");
+            DangleomarkerOpt.SetIcon(BitmapDescriptorFactory.DefaultMarker(BitmapDescriptorFactory.HueYellow));
+            map.AddMarker(DangleomarkerOpt);
+
+            //Casa Di giorgio
+            LatLng CasaDiGiorgiolocation = new LatLng(37.445599, 25.326966);
+            MarkerOptions CasaDiGiorgiomarkerOpt = new MarkerOptions();
+            CasaDiGiorgiomarkerOpt.SetPosition(CasaDiGiorgiolocation);
+            CasaDiGiorgiomarkerOpt.SetTitle("Casa di Giorgio");
+            CasaDiGiorgiomarkerOpt.SetIcon(BitmapDescriptorFactory.DefaultMarker(BitmapDescriptorFactory.HueYellow));
+            map.AddMarker(DangleomarkerOpt);
+
+            //Tokyo Joe 
+            LatLng TokyoJoelocation = new LatLng(37.434233, 25.331670);
+            MarkerOptions TokyoJoemarkerOpt = new MarkerOptions();
+            TokyoJoemarkerOpt.SetPosition(TokyoJoelocation);
+            TokyoJoemarkerOpt.SetTitle("Tokyo Joe");
+            TokyoJoemarkerOpt.SetIcon(BitmapDescriptorFactory.DefaultMarker(BitmapDescriptorFactory.HueYellow));
+            map.AddMarker(TokyoJoemarkerOpt);
 
             //Museums
 
@@ -180,6 +172,14 @@ namespace Hotel.Droid.Fragments
             FolkloreMuseummarkerOpt.SetIcon(BitmapDescriptorFactory.DefaultMarker(BitmapDescriptorFactory.HueYellow));
             map.AddMarker(FolkloreMuseummarkerOpt);
 
+            //Milos Boni 
+            LatLng MilosBonilocation = new LatLng(37.446599, 25.330886);
+            MarkerOptions MilosBonimarkerOpt = new MarkerOptions();
+            MilosBonimarkerOpt.SetPosition(MilosBonilocation);
+            MilosBonimarkerOpt.SetTitle("Boni's Windmill");
+            MilosBonimarkerOpt.SetIcon(BitmapDescriptorFactory.DefaultMarker(BitmapDescriptorFactory.HueYellow));
+            map.AddMarker(MilosBonimarkerOpt);
+
             //Maritime Museum of Mykonos
             LatLng MaritimeMuseumlocation = new LatLng(37.445245, 25.328406);
             MarkerOptions MaritimeMuseummarkerOpt = new MarkerOptions();
@@ -198,61 +198,13 @@ namespace Hotel.Droid.Fragments
 
             //Souvenirs
 
-            //Anapolo
-            LatLng Anapololocation = new LatLng(37.446795, 25.327655);
-            MarkerOptions AnapolomarkerOpt = new MarkerOptions();
-            AnapolomarkerOpt.SetPosition(Anapololocation);
-            AnapolomarkerOpt.SetTitle("Anapolo");
-            AnapolomarkerOpt.SetIcon(BitmapDescriptorFactory.DefaultMarker(BitmapDescriptorFactory.HueYellow));
-            map.AddMarker(AnapolomarkerOpt);
-
-            //Triciclo
-            LatLng Triciclolocation = new LatLng(37.447082, 25.326888);
-            MarkerOptions TriciclomarkerOpt = new MarkerOptions();
-            TriciclomarkerOpt.SetPosition(Triciclolocation);
-            TriciclomarkerOpt.SetTitle("Triciclo Art Shop");
-            TriciclomarkerOpt.SetIcon(BitmapDescriptorFactory.DefaultMarker(BitmapDescriptorFactory.HueYellow));
-            map.AddMarker(TriciclomarkerOpt);
-
-            //Matsouka Sweet Shop
-            LatLng Matsoukalocation = new LatLng(37.447742, 25.343274);
-            MarkerOptions MatsoukamarkerOpt = new MarkerOptions();
-            MatsoukamarkerOpt.SetPosition(Matsoukalocation);
-            MatsoukamarkerOpt.SetTitle("Matsouka Sweet Shop");
-            MatsoukamarkerOpt.SetIcon(BitmapDescriptorFactory.DefaultMarker(BitmapDescriptorFactory.HueYellow));
-            map.AddMarker(MatsoukamarkerOpt);
-
-            //Markaras Meat
-            LatLng Markaraslocation = new LatLng(37.442548, 25.328938);
-            MarkerOptions MarkarasmarkerOpt = new MarkerOptions();
-            MarkarasmarkerOpt.SetPosition(Markaraslocation);
-            MarkarasmarkerOpt.SetTitle("Markaras Meat");
-            MarkarasmarkerOpt.SetIcon(BitmapDescriptorFactory.DefaultMarker(BitmapDescriptorFactory.HueYellow));
-            map.AddMarker(MarkarasmarkerOpt);
-
-            //Delos Market
-            LatLng DelosMarketlocation = new LatLng(37.447292, 25.343607);
-            MarkerOptions DelosMarketmarkerOpt = new MarkerOptions();
-            DelosMarketmarkerOpt.SetPosition(DelosMarketlocation);
-            DelosMarketmarkerOpt.SetTitle("Delos Market");
-            DelosMarketmarkerOpt.SetIcon(BitmapDescriptorFactory.DefaultMarker(BitmapDescriptorFactory.HueYellow));
-            map.AddMarker(DelosMarketmarkerOpt);
-
-            //Beer Mikonu
-            LatLng BeerMikonulocation = new LatLng(37.447326, 25.344202);
-            MarkerOptions BeerMikonumarkerOpt = new MarkerOptions();
-            BeerMikonumarkerOpt.SetPosition(BeerMikonulocation);
-            BeerMikonumarkerOpt.SetTitle("Beer Mikonu");
-            BeerMikonumarkerOpt.SetIcon(BitmapDescriptorFactory.DefaultMarker(BitmapDescriptorFactory.HueYellow));
-            map.AddMarker(BeerMikonumarkerOpt);
-
-            //Kipos Xidaki
-            LatLng KiposXidakilocation = new LatLng(37.417552, 25.358707);
-            MarkerOptions KiposXidakimarkerOpt = new MarkerOptions();
-            KiposXidakimarkerOpt.SetPosition(KiposXidakilocation);
-            KiposXidakimarkerOpt.SetTitle("Kipos Xidaki");
-            KiposXidakimarkerOpt.SetIcon(BitmapDescriptorFactory.DefaultMarker(BitmapDescriptorFactory.HueYellow));
-            map.AddMarker(KiposXidakimarkerOpt);
+            //T-Bar Mykonos
+            LatLng TBarlocation = new LatLng(37.446956, 25.328898);
+            MarkerOptions TBarmarkerOpt = new MarkerOptions();
+            TBarmarkerOpt.SetPosition(TBarlocation);
+            TBarmarkerOpt.SetTitle("T-Bar Mykonos");
+            TBarmarkerOpt.SetIcon(BitmapDescriptorFactory.DefaultMarker(BitmapDescriptorFactory.HueYellow));
+            map.AddMarker(TBarmarkerOpt);
 
             //Mykonos Farmers
             LatLng MykonosFarmerslocation = new LatLng(37.419939, 25.333186);
@@ -262,7 +214,30 @@ namespace Hotel.Droid.Fragments
             MykonosFarmersmarkerOpt.SetIcon(BitmapDescriptorFactory.DefaultMarker(BitmapDescriptorFactory.HueYellow));
             map.AddMarker(MykonosFarmersmarkerOpt);
 
+            //Kipos Xidaki
+            LatLng KiposXidakilocation = new LatLng(37.417552, 25.358707);
+            MarkerOptions KiposXidakimarkerOpt = new MarkerOptions();
+            KiposXidakimarkerOpt.SetPosition(KiposXidakilocation);
+            KiposXidakimarkerOpt.SetTitle("Kipos Xidaki");
+            KiposXidakimarkerOpt.SetIcon(BitmapDescriptorFactory.DefaultMarker(BitmapDescriptorFactory.HueYellow));
+            map.AddMarker(KiposXidakimarkerOpt);
 
+            //Beer Mikonu
+            LatLng BeerMikonulocation = new LatLng(37.447326, 25.344202);
+            MarkerOptions BeerMikonumarkerOpt = new MarkerOptions();
+            BeerMikonumarkerOpt.SetPosition(BeerMikonulocation);
+            BeerMikonumarkerOpt.SetTitle("Beer Mikonu");
+            BeerMikonumarkerOpt.SetIcon(BitmapDescriptorFactory.DefaultMarker(BitmapDescriptorFactory.HueYellow));
+            map.AddMarker(BeerMikonumarkerOpt);
+
+            //Triciclo
+            LatLng Triciclolocation = new LatLng(37.447082, 25.326888);
+            MarkerOptions TriciclomarkerOpt = new MarkerOptions();
+            TriciclomarkerOpt.SetPosition(Triciclolocation);
+            TriciclomarkerOpt.SetTitle("Triciclo Art Shop");
+            TriciclomarkerOpt.SetIcon(BitmapDescriptorFactory.DefaultMarker(BitmapDescriptorFactory.HueYellow));
+            map.AddMarker(TriciclomarkerOpt);
+                        
             CameraPosition.Builder builder = CameraPosition.InvokeBuilder();
             builder.Target(location);
             builder.Zoom(11);

@@ -116,11 +116,18 @@ namespace Hotel.iOS
 
             //Restaurants
 
-            //Vardaris
+            //Georgias Garden
             annotations.Add(new MKPointAnnotation()
             {
-	            Title = "Vardaris",
-	            Coordinate = new CLLocationCoordinate2D(37.447201, 25.391077)
+	            Title = "Georgias Garden",
+	            Coordinate = new CLLocationCoordinate2D(37.446206, 25.328396)
+            });
+
+            //Odos Araxame
+            annotations.Add(new MKPointAnnotation()
+            {
+	            Title = "Odos Araxame",
+	            Coordinate = new CLLocationCoordinate2D(37.447582, 25.391094)
             });
 
             //Tsaf
@@ -130,27 +137,6 @@ namespace Hotel.iOS
 	            Coordinate = new CLLocationCoordinate2D(37.447258, 25.391016)
             });
 
-            //Seven
-            annotations.Add(new MKPointAnnotation()
-            {
-	            Title = "Seven",
-	            Coordinate = new CLLocationCoordinate2D(37.447602, 25.391491)
-            });
-
-            //M-eating
-            annotations.Add(new MKPointAnnotation()
-            {
-	            Title = "M-eating",
-	            Coordinate = new CLLocationCoordinate2D(37.445988, 25.329259)
-            });
-
-            //Appaloosa
-            annotations.Add(new MKPointAnnotation()
-            {
-	            Title = "Appaloosa",
-	            Coordinate = new CLLocationCoordinate2D(37.446503, 25.329597)
-            });
-
             //Limnios Tavern
             annotations.Add(new MKPointAnnotation()
             {
@@ -158,11 +144,11 @@ namespace Hotel.iOS
 	            Coordinate = new CLLocationCoordinate2D(37.470111, 25.320647)
             });
 
-            //Agios Stefanos snack bar
+            //Baboulas
             annotations.Add(new MKPointAnnotation()
             {
-	            Title = "Agios Stefanos snack bar",
-	            Coordinate = new CLLocationCoordinate2D(37.469872, 25.317678)
+	            Title = "Baboulas Tavern",
+	            Coordinate = new CLLocationCoordinate2D(37.449545, 25.329542)
             });
 
             //Obati
@@ -171,12 +157,26 @@ namespace Hotel.iOS
 	            Title = "Obati",
 	            Coordinate = new CLLocationCoordinate2D(37.427586, 25.333433)
             });
-            
-            //Oregano cook and grill
+
+            //Dangelo
             annotations.Add(new MKPointAnnotation()
             {
-                Title = "Oreagano cook and grill",               
-                Coordinate = new CLLocationCoordinate2D(37.448258, 25.335495)
+                Title = "Dangelo",
+                Coordinate = new CLLocationCoordinate2D(37.443592, 25.327176)
+            });
+
+            //Casa Di giorgio
+            annotations.Add(new MKPointAnnotation()
+            {
+                Title = "Casa Di giorgio",
+                Coordinate = new CLLocationCoordinate2D(37.445599, 25.326966)
+            });
+
+            //Tokyo Joe
+            annotations.Add(new MKPointAnnotation()
+            {
+                Title = "Tokyo Joe",
+                Coordinate = new CLLocationCoordinate2D(37.434233, 25.331670)
             });
 
             //Museums
@@ -209,6 +209,13 @@ namespace Hotel.iOS
 	            Coordinate = new CLLocationCoordinate2D(37.447460, 25.325916)
             });
 
+            //Milos Boni
+            annotations.Add(new MKPointAnnotation()
+            {
+                Title = "Boni's Windmill",
+                Coordinate = new CLLocationCoordinate2D(37.446599, 25.330886)
+            });
+
             //Maritime Museum of Mykonos
             annotations.Add(new MKPointAnnotation()
             {
@@ -225,60 +232,46 @@ namespace Hotel.iOS
 
             //Souvenirs
 
-            //Anapolo
+            //T-Bar Mykonos
             annotations.Add(new MKPointAnnotation()
             {
-	            Title = "Anapolo",
-	            Coordinate = new CLLocationCoordinate2D(37.446795, 25.327655)
-            });
-
-            //Triciclo
-            annotations.Add(new MKPointAnnotation()
-            {
-	            Title = "Anapolo",
-	            Coordinate = new CLLocationCoordinate2D(37.447082, 25.326888)
-            });
-
-            //Matsouka Sweet Shop
-            annotations.Add(new MKPointAnnotation()
-            {
-	            Title = "Matsouka Sweet Shop",
-	            Coordinate = new CLLocationCoordinate2D(37.447742, 25.343274)
-            });
-
-            //Markaras Meat
-            annotations.Add(new MKPointAnnotation()
-            {
-	            Title = "Markaras Meat",
-	            Coordinate = new CLLocationCoordinate2D(37.442548, 25.328938)
-            });
-
-            //Delos Market
-            annotations.Add(new MKPointAnnotation()
-            {
-	            Title = "Delos Market",
-	            Coordinate = new CLLocationCoordinate2D(37.447292, 25.343607)
-            });
-
-            //Beer Mikonu
-            annotations.Add(new MKPointAnnotation()
-            {
-	            Title = "Beer Mikonu",
-	            Coordinate = new CLLocationCoordinate2D(37.447292, 25.343607)
-            });
-
-            //Kipos Xidaki
-            annotations.Add(new MKPointAnnotation()
-            {
-	            Title = "Kipos Xidaki",
-	            Coordinate = new CLLocationCoordinate2D(37.417552, 25.358707)
+                Title = "T-Bar Mykonos",
+                Coordinate = new CLLocationCoordinate2D(37.446956, 25.328898)
             });
 
             //Mykonos Farmers
             annotations.Add(new MKPointAnnotation()
             {
-	            Title = "Mykonos Farmers",
-	            Coordinate = new CLLocationCoordinate2D(37.419939, 25.333186)
+                Title = "Mykonos Farmers",
+                Coordinate = new CLLocationCoordinate2D(37.419939, 25.333186)
+            });
+
+            //Kipos Xidaki
+            annotations.Add(new MKPointAnnotation()
+            {
+                Title = "Kipos Xidaki",
+                Coordinate = new CLLocationCoordinate2D(37.417552, 25.358707)
+            });
+
+            //Beer Mikonu
+            annotations.Add(new MKPointAnnotation()
+            {
+                Title = "Beer Mikonu",
+                Coordinate = new CLLocationCoordinate2D(37.447292, 25.343607)
+            });
+
+            //Triciclo
+            annotations.Add(new MKPointAnnotation()
+            {
+                Title = "Anapolo",
+                Coordinate = new CLLocationCoordinate2D(37.447082, 25.326888)
+            });
+
+            //Anapolo
+            annotations.Add(new MKPointAnnotation()
+            {
+	            Title = "Anapolo",
+	            Coordinate = new CLLocationCoordinate2D(37.446795, 25.327655)
             });
 
             _mapView.AddAnnotations(annotations.ToArray());
