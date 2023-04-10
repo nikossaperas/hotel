@@ -121,12 +121,14 @@ namespace Hotel.Droid.Fragments
 			{
 				this.viewPager.OverrideDuration(true);
 				this.viewPager.SetCurrentItem(this.viewPager.CurrentItem + 1, true);
+				this.viewPager.Adapter.NotifyDataSetChanged();
 			}
 			else if (this.viewPager.CurrentItem == (int)AccountPages.RequestedServices)
 			{
 				this.viewPager.OverrideDuration(true);
 				this.viewPager.SetCurrentItem(this.viewPager.CurrentItem - 1, true);
-			}
+                this.viewPager.Adapter.NotifyDataSetChanged();
+            }
 		}
 
 		public void RefreshRequestedServices()

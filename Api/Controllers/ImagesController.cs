@@ -244,7 +244,7 @@ namespace Api.Controllers
 			{
 				string contentRootPath = WebHostEnvironment.ContentRootPath;
 				string imagePath = Path.Combine(contentRootPath, "Images", "Gifs", imageName);
-				byte[] result = this.ImageService.GetImage(imagePath + ".gif",width,height);
+				byte[] result = this.ImageService.GetImageWithoutBackground(imagePath + ".gif",width,height);
 				return File(result, "image/gif");
 			}
 			catch(Exception)
@@ -252,5 +252,5 @@ namespace Api.Controllers
 				return StatusCode(StatusCodes.Status500InternalServerError);
 			}
 		}
-	}
+    }
 }
