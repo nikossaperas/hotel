@@ -181,7 +181,7 @@ namespace Api.Services.Reservations
 
 			int daysoffset = this.ApiConfiguration.Settings.PmsSettings.SendEmailBeforeCheckInDays;
 
-			foreach (Reservation reservation in comletedReservationsWithUnsentMail)
+			foreach (Reservation reservation in comletedReservationsWithUnsentMail.OrderBy(r=>r.CheckInDate))
 			{
 				string recepientMail = reservation.EMail;
 				if (!this.ApiConfiguration.Settings.PmsSettings.SendEmailsEnabled)
@@ -470,7 +470,7 @@ namespace Api.Services.Reservations
 			{
 				await connection.OpenAsync();
 
-				string sqlStatement = @"Select * from Reservations WHERE RoomNumber != 0 AND EmailSent = 0 AND PMSReservationId IS NOT NULL;";
+				string sqlStatement = @"Select * from Reservations WHERE EmailSent = 0 AND PMSReservationId IS NOT NULL;";
 
 				reservations = await connection.QueryAsync<Reservation>(sqlStatement);
 			}
