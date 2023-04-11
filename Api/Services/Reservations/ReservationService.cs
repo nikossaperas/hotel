@@ -188,7 +188,7 @@ namespace Api.Services.Reservations
 					recepientMail = this.ApiConfiguration.Settings.PmsSettings.SendEmailMock;
 
 				if ((reservation.CheckInDate.Date >= Utils.GetCurrentLocalDateTime().Date) &&
-					 ((reservation.CheckInDate.Date - Utils.GetCurrentLocalDateTime().Date).TotalDays <= daysoffset))
+					 ((reservation.CheckInDate.Date - Utils.GetCurrentLocalDateTime().Date).TotalDays == daysoffset))
 				{
 					string reservationMail = (await this.ViewRenderService.RenderToStringAsync("Emails/ReservationMail", new ReservationMail { ReservationCode = reservation.ReservationCode })).Replace("\r\n", string.Empty);
 					
@@ -470,7 +470,7 @@ namespace Api.Services.Reservations
 			{
 				await connection.OpenAsync();
 
-				string sqlStatement = @"Select * from Reservations WHERE EmailSent = 0 AND PMSReservationId IS NOT NULL;";
+				string sqlStatement = @"Select * from Reservations WHERE EmailSent = 0 AND RoomNumber != 0 AND PMSReservationId IS NOT NULL;";
 
 				reservations = await connection.QueryAsync<Reservation>(sqlStatement);
 			}
