@@ -108,12 +108,12 @@ namespace Hotel.iOS.CustomViews
                         if (this.LoadingImageView == null)
                             return;
 
-                        ImageService.Instance
-                       .LoadUrl(Urls.GetGifImageUrl("ImageLoading", default(int), height))
-                       .CacheKey($"ImageLoading_{default(int)}_{height}")
-                       .DownSample(default(int), height)
-                       .Retry(Constants.ImageRetryAttempts)
-                       .Into(this.LoadingImageView);
+                       // ImageService.Instance
+                       //.LoadUrl(Urls.GetGifImageUrl("ImageLoading", default(int), height))
+                       //.CacheKey($"ImageLoading_{default(int)}_{height}")
+                       //.DownSample(default(int), height)
+                       //.Retry(Constants.ImageRetryAttempts)
+                       //.Into(this.LoadingImageView);
 
                     });
                 }
@@ -144,7 +144,7 @@ namespace Hotel.iOS.CustomViews
                         Task.Run(() => { ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.ThingsToDo.ToString(), thingsToDoImageName); });
                     });
 
-                    UIImage uiImage = await getImageTask.AsUIImageAsync();
+                    UIImage uiImage = null;//await getImageTask.AsUIImageAsync();
 
                     await MainThread.InvokeOnMainThreadAsync(() =>
                     {

@@ -123,10 +123,10 @@ namespace Hotel.iOS
             {
                 this.ImageView.Image = null;
 
-                ImageService.Instance.LoadUrl(UIHelpers.GetHouseImageUrl(this.ImageName))
-                    .LoadingPlaceholder("Loading", FFImageLoading.Work.ImageSource.ApplicationBundle).Retry(Framework.Common.Constants.ImageRetryAttempts)
-                    .FadeAnimation(true)
-                    .Into(this.ImageView);
+                //ImageService.Instance.LoadUrl(UIHelpers.GetHouseImageUrl(this.ImageName))
+                //    .LoadingPlaceholder("Loading", FFImageLoading.Work.ImageSource.ApplicationBundle).Retry(Framework.Common.Constants.ImageRetryAttempts)
+                //    .FadeAnimation(true)
+                //    .Into(this.ImageView);
             }
 
             public override bool CanPerform(Selector action, NSObject withSender)

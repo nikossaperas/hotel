@@ -12,7 +12,7 @@ using Hotel.iOS.Interfaces;
 using Hotel.iOS.Services;
 using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
-using TTGSnackBar;
+//using TTGSnackBar;
 using UIKit;
 using Xamarin.Essentials;
 
@@ -82,25 +82,25 @@ namespace Hotel.iOS
             {
 				case 0:
 					{
-						this.HotelShopZeroButton.Font = UIFont.FromName("Laila Medium",16);
+						this.HotelShopZeroButton.TitleLabel.Font = UIFont.FromName("Laila Medium",16);
 						this.HotelShopZeroButton.Layer.BorderWidth = 0;						
 						break;
 					}
 				case 1:
 					{
-						this.HotelShopOneButton.Font = UIFont.FromName("Laila Medium", 16);
+						this.HotelShopOneButton.TitleLabel.Font = UIFont.FromName("Laila Medium", 16);
 						this.HotelShopOneButton.Layer.BorderWidth = 0;
 						break;
 					}
 				case 2:
 					{
-						this.HotelShopTwoButton.Font = UIFont.FromName("Laila Medium", 16);
+						this.HotelShopTwoButton.TitleLabel.Font = UIFont.FromName("Laila Medium", 16);
 						this.HotelShopTwoButton.Layer.BorderWidth = 0;
 						break;
 					}
 				case 3:
 					{
-						this.HotelShopThreeButton.Font = UIFont.FromName("Laila Medium", 16);
+						this.HotelShopThreeButton.TitleLabel.Font = UIFont.FromName("Laila Medium", 16);
 						this.HotelShopThreeButton.Layer.BorderWidth = 0;
 						break;
 					}
@@ -113,16 +113,16 @@ namespace Hotel.iOS
 
 		private void ResetAllCategoryButtons()
         {
-			this.HotelShopZeroButton.Font = UIFont.FromName("Laila Medium",16);
+			this.HotelShopZeroButton.TitleLabel.Font = UIFont.FromName("Laila Medium",16);
 			this.HotelShopZeroButton.Layer.BorderWidth = 0;						
 
-			this.HotelShopOneButton.Font = UIFont.FromName("Laila Medium", 16);
+			this.HotelShopOneButton.TitleLabel.Font = UIFont.FromName("Laila Medium", 16);
 			this.HotelShopOneButton.Layer.BorderWidth = 0;
 					
-			this.HotelShopTwoButton.Font = UIFont.FromName("Laila Medium", 16);
+			this.HotelShopTwoButton.TitleLabel.Font = UIFont.FromName("Laila Medium", 16);
 			this.HotelShopTwoButton.Layer.BorderWidth = 0;
 					
-			this.HotelShopThreeButton.Font = UIFont.FromName("Laila Medium", 16);
+			this.HotelShopThreeButton.TitleLabel.Font = UIFont.FromName("Laila Medium", 16);
 			this.HotelShopThreeButton.Layer.BorderWidth = 0;
         }
 
@@ -135,25 +135,25 @@ namespace Hotel.iOS
             {
 				case 0:
                     {
-						this.HotelShopZeroButton.Font = UIFont.FromName("Laila SemiBold", 16);
+						this.HotelShopZeroButton.TitleLabel.Font = UIFont.FromName("Laila SemiBold", 16);
 						this.HotelShopZeroButton.Layer.BorderWidth = 1;
 						break;
                     }
 				case 1:
 					{
-						this.HotelShopOneButton.Font = UIFont.FromName("Laila SemiBold", 16);
+						this.HotelShopOneButton.TitleLabel.Font = UIFont.FromName("Laila SemiBold", 16);
 						this.HotelShopOneButton.Layer.BorderWidth = 1;
 						break;
 					}
 				case 2:
 					{
-						this.HotelShopTwoButton.Font = UIFont.FromName("Laila SemiBold", 16);
+						this.HotelShopTwoButton.TitleLabel.Font = UIFont.FromName("Laila SemiBold", 16);
 						this.HotelShopTwoButton.Layer.BorderWidth = 1;
 						break;
 					}
 				case 3:
 					{
-						this.HotelShopThreeButton.Font = UIFont.FromName("Laila SemiBold", 16);
+						this.HotelShopThreeButton.TitleLabel.Font = UIFont.FromName("Laila SemiBold", 16);
 						this.HotelShopThreeButton.Layer.BorderWidth = 1;
 						break;
 					}
@@ -202,7 +202,7 @@ namespace Hotel.iOS
 		{
 			ResetAllCategoryButtons();
 
-			this.HotelShopZeroButton.Font = UIFont.FromName("Laila SemiBold", 17);
+			this.HotelShopZeroButton.TitleLabel.Font = UIFont.FromName("Laila SemiBold", 17);
 			this.HotelShopZeroButton.Layer.BorderWidth = 1;
 
 			//Check the Cache first for the Hotelconfiguration object - if not exists show error and return
@@ -212,12 +212,12 @@ namespace Hotel.iOS
 				MainThread.BeginInvokeOnMainThread(() =>
 				{
 					//Show Snackbar!
-					TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
-					{
-						Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
-						BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-					};
-					messageSnackBar.Show();
+					//TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
+					//{
+					//	Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
+					//	BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+					//};
+					//messageSnackBar.Show();
 				});
 				return;
 			}
@@ -344,12 +344,12 @@ namespace Hotel.iOS
 			var categoryProductsJson = ServicesProvider.Cache.Get(Enums.CacheItem.HotelShopProducts.ToString());
 			if (string.IsNullOrEmpty(categoryProductsJson) || this.SelectedCategoryIndex == null)
 			{
-				TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
-				{
-					Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
-					BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-				};
-				messageSnackBar.Show();
+				//TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
+				//{
+				//	Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
+				//	BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+				//};
+				//messageSnackBar.Show();
 				return;
 			}
 

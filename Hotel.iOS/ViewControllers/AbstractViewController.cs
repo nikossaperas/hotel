@@ -5,14 +5,14 @@ using Hotel.iOS.Helpers;
 using Hotel.iOS.Models;
 using Hotel.iOS.Interfaces;
 using Framework.Common;
-using TTGSnackBar;
+//using TTGSnackBar;
 
 namespace Hotel.iOS
 {
     public partial class AbstractViewController : UIViewController,IDisposableViewController
     {
         private UIAlertController _notificationAlertController;
-        private TTGSnackbar networkMessageSnackbar;
+        //private TTGSnackbar networkMessageSnackbar;
 
         public AbstractViewController(IntPtr handle) : base(handle)
         {
@@ -39,7 +39,7 @@ namespace Hotel.iOS
         {            
             Connectivity.ConnectivityChanged -= ConnectivityChanged;
 
-            this.networkMessageSnackbar?.Dismiss();          
+            //this.networkMessageSnackbar?.Dismiss();          
         }
 
         public virtual void BindSubscriptions()
@@ -68,18 +68,18 @@ namespace Hotel.iOS
 
         private void LostInternetAccess()
         {
-            this.networkMessageSnackbar?.Dismiss();
-            this.networkMessageSnackbar = new TTGSnackbar("Internet Access Lost!")
-            {
-                BackgroundColor = UIColor.FromCGColor(UIHelpers.GetPrimaryRedColor()),
-                MessageTextColor = UIColor.White,
-                MessageTextAlign = UITextAlignment.Center,
-                Duration = TimeSpan.FromSeconds(5),
-                AnimationType = TTGSnackbarAnimationType.FadeInFadeOut,
-                BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-            };
+            //this.networkMessageSnackbar?.Dismiss();
+            //this.networkMessageSnackbar = new TTGSnackbar("Internet Access Lost!")
+            //{
+            //    BackgroundColor = UIColor.FromCGColor(UIHelpers.GetPrimaryRedColor()),
+            //    MessageTextColor = UIColor.White,
+            //    MessageTextAlign = UITextAlignment.Center,
+            //    Duration = TimeSpan.FromSeconds(5),
+            //    AnimationType = TTGSnackbarAnimationType.FadeInFadeOut,
+            //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+            //};
 
-            this.networkMessageSnackbar.Show();		
+            //this.networkMessageSnackbar.Show();		
         }
 
         public virtual void RegainedInternetAccessAction()
@@ -89,18 +89,18 @@ namespace Hotel.iOS
 
         private void RegainedInternetAccess()
         {
-            this.networkMessageSnackbar?.Dismiss();
-            this.networkMessageSnackbar = new TTGSnackbar("Internet Access Reestablished!")
-            {
-                BackgroundColor = UIColor.FromCGColor(UIHelpers.GetGreenColor()),
-                MessageTextColor = UIColor.White,
-                MessageTextAlign = UITextAlignment.Center,
-                Duration = TimeSpan.FromSeconds(5),
-                AnimationType = TTGSnackbarAnimationType.FadeInFadeOut,
-                BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-            };
+            //this.networkMessageSnackbar?.Dismiss();
+            //this.networkMessageSnackbar = new TTGSnackbar("Internet Access Reestablished!")
+            //{
+            //    BackgroundColor = UIColor.FromCGColor(UIHelpers.GetGreenColor()),
+            //    MessageTextColor = UIColor.White,
+            //    MessageTextAlign = UITextAlignment.Center,
+            //    Duration = TimeSpan.FromSeconds(5),
+            //    AnimationType = TTGSnackbarAnimationType.FadeInFadeOut,
+            //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+            //};
 
-            this.networkMessageSnackbar.Show();
+            //this.networkMessageSnackbar.Show();
 
             RegainedInternetAccessAction();
         }

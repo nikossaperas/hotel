@@ -42,11 +42,11 @@ namespace Hotel.iOS
 
             Task.Run(async () =>
             {
-                UIImage uiImage = await ImageService.Instance
-                         .LoadUrl(Urls.GetBarProductImageUrl(image, imagePixelsWidth, imagePixelsHeight))
-                         .DownSample(imagePixelsWidth, imagePixelsHeight)
-                         .Retry(Constants.ImageRetryAttempts)
-                         .AsUIImageAsync();
+                UIImage uiImage = null; //await ImageService.Instance
+                         //.LoadUrl(Urls.GetBarProductImageUrl(image, imagePixelsWidth, imagePixelsHeight))
+                         //.DownSample(imagePixelsWidth, imagePixelsHeight)
+                         //.Retry(Constants.ImageRetryAttempts)
+                         //.AsUIImageAsync();
 
                 if (uiImage.CGImage != null)
                     ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.BarProduct.ToString(), $"{image}_{imagePixelsWidth}_{imagePixelsHeight}");

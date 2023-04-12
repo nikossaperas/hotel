@@ -12,7 +12,7 @@ using Hotel.iOS.CustomViews;
 using Hotel.iOS.Helpers;
 using Hotel.iOS.Services;
 using Newtonsoft.Json;
-using TTGSnackBar;
+//using TTGSnackBar;
 using UIKit;
 using Xamarin.Essentials;
 using ObjCRuntime;
@@ -146,12 +146,12 @@ namespace Hotel.iOS
                 MainThread.BeginInvokeOnMainThread(() =>
                 {
                     //Show Snackbar!
-                    TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
-                    {
-                        Duration = TimeSpan.FromSeconds(Framework.Common.Constants.AlertShowDurationSecondsShort),
-                        BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                    };
-                    messageSnackBar.Show();
+                    //TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
+                    //{
+                    //    Duration = TimeSpan.FromSeconds(Framework.Common.Constants.AlertShowDurationSecondsShort),
+                    //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                    //};
+                    //messageSnackBar.Show();
                 });
                 return;
             }
@@ -352,12 +352,12 @@ namespace Hotel.iOS
             if (barProducts?.ProductCategories == null || this.SelectedCategoryIndex == null)
             {
                 //Show Snackbar!
-                TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
-                {
-                    Duration = TimeSpan.FromSeconds(Framework.Common.Constants.AlertShowDurationSecondsShort),
-                    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                };
-                messageSnackBar.Show();
+                //TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
+                //{
+                //    Duration = TimeSpan.FromSeconds(Framework.Common.Constants.AlertShowDurationSecondsShort),
+                //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                //};
+                //messageSnackBar.Show();
                 return;
             }
 
@@ -463,12 +463,12 @@ namespace Hotel.iOS
         public void ShowItemNotAvailableSnackbar()
         {
             //Show Snackbar!
-            TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.CategoryItemNotAvailiable)
-            {
-                Duration = TimeSpan.FromSeconds(Framework.Common.Constants.AlertShowDurationSecondsShort),
-                BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-            };
-            messageSnackBar.Show();
+            //TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.CategoryItemNotAvailiable)
+            //{
+            //    Duration = TimeSpan.FromSeconds(Framework.Common.Constants.AlertShowDurationSecondsShort),
+            //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+            //};
+            //messageSnackBar.Show();
         }
 
         private void FadeOut(UIView view, double duration, Action onFinished)
@@ -534,11 +534,11 @@ namespace Hotel.iOS
 
                     Task.Run(async () =>
                     {
-                        UIImage uiImageOne = await ImageService.Instance
-                         .LoadUrl(Urls.GetBarProductImageUrl(imageOneName, imagePixelsWidth, imagePixelsHeight))
-                         .DownSample(imagePixelsWidth, imagePixelsHeight)
-                         .Retry(Framework.Common.Constants.ImageRetryAttempts)
-                         .AsUIImageAsync();
+                        UIImage uiImageOne = null; //await ImageService.Instance
+                        // .LoadUrl(Urls.GetBarProductImageUrl(imageOneName, imagePixelsWidth, imagePixelsHeight))
+                        // .DownSample(imagePixelsWidth, imagePixelsHeight)
+                        // .Retry(Framework.Common.Constants.ImageRetryAttempts)
+                        // .AsUIImageAsync();
 
                         if (uiImageOne.CGImage != null)
                             ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.BarProduct.ToString(), $"{imageOneName}_{imagePixelsWidth}_{imagePixelsHeight}");
@@ -590,12 +590,11 @@ namespace Hotel.iOS
 
                     Task.Run(async () =>
                     {
-
-                        UIImage uiImageTwo = await ImageService.Instance
-                         .LoadUrl(Urls.GetBarProductImageUrl(imageTwoName, imagePixelsWidth, imagePixelsHeight))
-                         .DownSample(imagePixelsWidth, imagePixelsHeight)
-                         .Retry(Framework.Common.Constants.ImageRetryAttempts)
-                         .AsUIImageAsync();
+                        UIImage uiImageTwo = null; // await ImageService.Instance
+                         //.LoadUrl(Urls.GetBarProductImageUrl(imageTwoName, imagePixelsWidth, imagePixelsHeight))
+                         //.DownSample(imagePixelsWidth, imagePixelsHeight)
+                         //.Retry(Framework.Common.Constants.ImageRetryAttempts)
+                         //.AsUIImageAsync();
 
                         if (uiImageTwo.CGImage != null)
                             ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.BarProduct.ToString(), $"{imageTwoName}_{imagePixelsWidth}_{imagePixelsHeight}");

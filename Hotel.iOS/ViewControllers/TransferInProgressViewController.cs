@@ -15,7 +15,7 @@ using MapKit;
 using Microsoft.AppCenter.Crashes;
 using Plugin.Geolocator;
 using Plugin.Geolocator.Abstractions;
-using TTGSnackBar;
+//using TTGSnackBar;
 using UIKit;
 using Xamarin.Essentials;
 using Hotel.iOS.Interfaces;
@@ -55,7 +55,7 @@ namespace Hotel.iOS
 		private int TransferRequestNoDriverResponseEllapsedTime = default(int);
 
 		private CustomAlertViewController TransferRequestInProgressDialog { get; set; }
-		private TTGSnackbar MessageSnackBar { get; set; }
+		//private TTGSnackbar MessageSnackBar { get; set; }
 
 		public TransferInProgressViewController(IntPtr handle) : base(handle)
 		{
@@ -116,7 +116,7 @@ namespace Hotel.iOS
 
 			TransferRequestNoDriverResponseEllapsedTime = default(int);
 
-			this.MessageSnackBar?.Dismiss();
+			//this.MessageSnackBar?.Dismiss();
 
 			this.FirebaseStatusDatabaseReference?.RemoveAllObservers();
 			this.FirebaseStatusDatabaseReference = null;
@@ -400,7 +400,7 @@ namespace Hotel.iOS
 					{
 						if ((int)distance <= 5)
 						{
-							this.MessageSnackBar?.Dismiss();
+							//this.MessageSnackBar?.Dismiss();
 						}
 						else if (distance <= 3000)
 						{
@@ -419,22 +419,22 @@ namespace Hotel.iOS
 							}
 
 							//Show snackbar
-							if (this.MessageSnackBar == null)
-							{
-								this.MessageSnackBar = new TTGSnackbar(message)
-								{
-									Duration = TimeSpan.FromDays(360),//Timeout.InfiniteTimeSpan not working
-									BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-								};
-								this.MessageSnackBar.Show();
-							}
-							else
-							{
-								if (this.MessageSnackBar.Message != message)
-								{
-									this.MessageSnackBar.Message = message;
-								}
-							}
+							//if (this.MessageSnackBar == null)
+							//{
+							//	//this.MessageSnackBar = new TTGSnackbar(message)
+							//	//{
+							//	//	Duration = TimeSpan.FromDays(360),//Timeout.InfiniteTimeSpan not working
+							//	//	BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+							//	//};
+							//	//this.MessageSnackBar.Show();
+							//}
+							//else
+							//{
+							//	if (this.MessageSnackBar.Message != message)
+							//	{
+							//		this.MessageSnackBar.Message = message;
+							//	}
+							//}
 						}
 					}
 

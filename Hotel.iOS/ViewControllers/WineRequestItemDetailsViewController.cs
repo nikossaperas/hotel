@@ -11,7 +11,7 @@ using Framework.Models;
 using Hotel.iOS.Helpers;
 using Hotel.iOS.Interfaces;
 using Hotel.iOS.Services;
-using TTGSnackBar;
+//using TTGSnackBar;
 using UIKit;
 using Xamarin.Essentials;
 using static Hotel.iOS.Helpers.NativeDisposer;
@@ -129,11 +129,11 @@ namespace Hotel.iOS
 
 			Task.Run(async () =>
 			{
-				UIImage uiImage = await ImageService.Instance
-						 .LoadUrl(Urls.GetBarProductImageUrl(this.BarProduct.Image, imagePixelsWidth, imagePixelsHeight))
-						 .DownSample(imagePixelsWidth, imagePixelsHeight)
-						 .Retry(Constants.ImageRetryAttempts)
-						 .AsUIImageAsync();
+				UIImage uiImage = null; // await ImageService.Instance
+						 //.LoadUrl(Urls.GetBarProductImageUrl(this.BarProduct.Image, imagePixelsWidth, imagePixelsHeight))
+						 //.DownSample(imagePixelsWidth, imagePixelsHeight)
+						 //.Retry(Constants.ImageRetryAttempts)
+						 //.AsUIImageAsync();
 
 				if (uiImage.CGImage != null)
 					ServicesProvider.ImageKeysHolder.AddImageInCache(Enums.ImageType.BarProduct.ToString(), $"{this.BarProduct.Image}_{imagePixelsWidth}_{imagePixelsHeight}");
@@ -288,12 +288,12 @@ namespace Hotel.iOS
 			}
 			else
 			{
-				TTGSnackbar messageSnackbar = new TTGSnackbar(iOSConstants.ServiceRequestLimitReached)
-				{
-					Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
-					BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-				};
-				messageSnackbar.Show();
+				//TTGSnackbar messageSnackbar = new TTGSnackbar(iOSConstants.ServiceRequestLimitReached)
+				//{
+				//	Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
+				//	BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+				//};
+				//messageSnackbar.Show();
 
 				this.AddToBasketButtonClickRequlator.Reset(nameof(OKButton_TouchUpInside));
 			}

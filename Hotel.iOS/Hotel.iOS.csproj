@@ -1,2199 +1,269 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">iPhoneSimulator</Platform>
-    <ProjectGuid>{7C2FFD53-85FA-42DF-B5D6-84F4E48FF6D8}</ProjectGuid>
-    <ProjectTypeGuids>{FEACFBD2-3405-455C-9665-78FE426C6842};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
-    <TemplateGuid>{f1d599d5-32e4-4ac3-bfce-fa91478e30e4}</TemplateGuid>
-    <OutputType>Exe</OutputType>
-    <RootNamespace>Hotel.iOS</RootNamespace>
-    <IPhoneResourcePrefix>Resources</IPhoneResourcePrefix>
-    <AssemblyName>Hotel.iOS</AssemblyName>
-    <MtouchEnableSGenConc>true</MtouchEnableSGenConc>
-    <MtouchHttpClientHandler>NSUrlSessionHandler</MtouchHttpClientHandler>
-    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <TargetFramework>net7.0-ios</TargetFramework>
+    <OutputType>Exe</OutputType>   
+    <ImplicitUsings>true</ImplicitUsings>
+    <SupportedOSPlatformVersion>12.1</SupportedOSPlatformVersion>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|iPhoneSimulator' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\iPhoneSimulator\Debug</OutputPath>
-    <DefineConstants>DEBUG</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <ConsolePause>false</ConsolePause>
-    <MtouchArch>x86_64</MtouchArch>
-    <MtouchLink>SdkOnly</MtouchLink>
-    <MtouchDebug>true</MtouchDebug>
-    <CodesignKey>iPhone Developer: Stamatina Kontou (SB7QRMRYK3)</CodesignKey>
-    <CodesignProvision>Hotel Provisioning Development Profile</CodesignProvision>
-    <OptimizePNGs>false</OptimizePNGs>
-    <CodesignEntitlements>Entitlements.plist</CodesignEntitlements>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <CreatePackage>false</CreatePackage>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|iPhoneSimulator' ">
-    <DebugType>none</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\iPhoneSimulator\Release</OutputPath>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <MtouchLink>None</MtouchLink>
-    <MtouchArch>x86_64</MtouchArch>
-    <ConsolePause>false</ConsolePause>
-    <CodesignKey>iPhone Distribution</CodesignKey>
-    <CodesignProvision>Hotel Provisioning Distribution Profile</CodesignProvision>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|iPhone' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\iPhone\Debug</OutputPath>
-    <DefineConstants>DEBUG</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <ConsolePause>false</ConsolePause>
-    <MtouchArch>ARM64</MtouchArch>
-    <CodesignEntitlements>Entitlements.plist</CodesignEntitlements>
-    <CodesignKey>Apple Development: Stamatina Kontou (SB7QRMRYK3)</CodesignKey>
-    <MtouchDebug>true</MtouchDebug>
-    <MtouchLink>SdkOnly</MtouchLink>
-    <CodesignProvision>2024 ImperiaHotel Development Provisioning Profile</CodesignProvision>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|iPhone' ">
-    <DebugType>none</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\iPhone\Release</OutputPath>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <CodesignEntitlements>Entitlements.plist</CodesignEntitlements>
-    <MtouchArch>ARM64</MtouchArch>
-    <ConsolePause>false</ConsolePause>
-    <CodesignKey>iPhone Distribution</CodesignKey>
-    <MtouchFloat32>true</MtouchFloat32>
-    <MtouchEnableSGenConc>false</MtouchEnableSGenConc>
-    <MtouchLink>SdkOnly</MtouchLink>
-    <CodesignProvision>2024 Hotel Provisioning Distribution Profile</CodesignProvision>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(RunConfiguration)' == 'Default' ">
-    <AppExtensionDebugBundleId />
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <CreatePackage>false</CreatePackage>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="Helpers\AtomicBoolean.cs" />
-    <Compile Include="Helpers\iOSConstants.cs" />
-    <Compile Include="Helpers\iOSEnums.cs" />
-    <Compile Include="Interfaces\IHotelShopBasket.cs" />
-    <Compile Include="Main.cs" />
-    <Compile Include="AppDelegate.cs" />
-    <ImageAsset Include="Assets.xcassets\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\SplashLogo.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\SplashLogo.imageset\splashlogo.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Services.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Search.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Search.imageset\search.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\PharmaceuticalProducts.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\PharmaceuticalProducts.imageset\PharmaceuticalProducts.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\PersonalHygiene.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\PersonalHygiene.imageset\PersonalHygiene.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Navigation.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Navigation.imageset\navigation.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\LaunchImage.launchimage\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Island.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\House.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\GiftsSouvenirs.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\GiftsSouvenirs.imageset\GiftsSouvenirs.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Floral.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Floral.imageset\floral.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\CigarettesCigars.imageset\CigarettesCigars.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\CigarettesCigars.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Account.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AirCondition.imageset\AirConditionRequest.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AirCondition.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Amenities.imageset\Amenities.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Amenities.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Back.imageset\back.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Back.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Baggage.imageset\Baggage.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Baggage.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Barman.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\BarmanSpeechBubble.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Beverages.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\BottomSunbed.imageset\bottom_sunbed.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\BottomSunbed.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\BreakfastInBed.imageset\BreakfastInBed.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\BreakfastInBed.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Calendar.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Cereals.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\ChargeTheRoom.imageset\ChargeTheRoom.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\ChargeTheRoom.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Close.imageset\Close.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Close.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Coctail.imageset\Cocktail.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Coctail.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\ColdCuts.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Contact.imageset\Contact.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Contact.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\CreditCard.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\CreditCard.imageset\CreditCard.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\CreditCardCVV.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\CreditCardCVV.imageset\CreditCardCVV.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\CreditCardExpirationDate.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\CreditCardExpirationDate.imageset\CreditCardExpirationDate.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\CreditCardFront.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\CreditCardFront.imageset\CreditCardFront.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Dairy.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Destination.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Destination.imageset\Destination.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\DoNotDisturb.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\DoNotDisturb.imageset\DoNotDisturb.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\DoubleBed.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\DoubleBed.imageset\DoubleBed.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\EarlyCheckIn.imageset\CheckIn.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\EarlyCheckIn.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Eggs.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Email.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Email.imageset\Email.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\FloralL.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\FloralL.imageset\FloralLeft.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\FloralR.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\FloralR.imageset\FloralRight.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Fruits.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\HotelShop.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\HotelShop.imageset\HotelShop.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Identity.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Info.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\LateCheckOut.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\LateCheckOut.imageset\LateCheckOut.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\LeftArrow.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\LeftArrow.imageset\left_arrow.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\LeftSunbed.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\LeftSunbed.imageset\left_sunbed.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Loading.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Loading.imageset\loading.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Logout.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Logout.imageset\logout.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Map.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Mattress.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Mattress.imageset\Mattress-2.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\MealRequest.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\MealRequest.imageset\MealRequest.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\MealRequestMenu.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Meh.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Meh.imageset\Meh.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Minus.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Minus.imageset\minus.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Museums.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Pastries.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Phone.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Phone.imageset\Phone.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\PickUp.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\PickUp.imageset\pickup.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Plus.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Plus.imageset\plus.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\PoolDeck.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\PoolDeck.imageset\PoolDeck.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\PoolWater.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\QRCode.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\QRCode.imageset\qr-code.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Reserved.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\ReservedByAccount.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Restaurants.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\RightArrow.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\RightArrow.imageset\right_arrow.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\RightSunbed.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\RightSunbed.imageset\right_sunbed.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Savory.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Select.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Selected.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Share.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Share.imageset\Share-1.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\SingleBed.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\SingleBed.imageset\SingleBed-2.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Souvenirs.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\SpeechBubbleAnswer.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Spreads.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Sunbed.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Sunbed.imageset\Sunbed.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Sweets.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\ThingsToDo.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\TopSunbed.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\TopSunbed.imageset\top_sunbed.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\TransferRequest.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\TransferRequest.imageset\TransferRequest.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Transportation.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Welcome.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\WineImageLoading.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <None Include="Info.plist" />
-    <Compile Include="Models\GoogleMapModels.cs" />
-    <Compile Include="Models\Notification.cs" />
-    <Compile Include="Models\TransferRequestInProgressLocationModel.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <InterfaceDefinition Include="Resources\LaunchScreen.xib" />
-    <InterfaceDefinition Include="LaunchScreen.storyboard" />
-    <Compile Include="MainController.cs" />
-    <Compile Include="MainController.designer.cs">
-      <DependentUpon>MainController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Services\HotelShopBasket.cs" />
-    <Compile Include="ViewControllers\SplashViewController.cs" />
-    <Compile Include="ViewControllers\SplashViewController.designer.cs">
-      <DependentUpon>SplashViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Helpers\iOSUtils.cs" />
-    <Compile Include="ViewControllers\AbstractViewController.cs" />
-    <Compile Include="ViewControllers\AbstractViewController.designer.cs">
-      <DependentUpon>AbstractViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\ServicesViewController.cs" />
-    <Compile Include="ViewControllers\ServicesViewController.designer.cs">
-      <DependentUpon>ServicesViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\ThingsToDoViewController.cs" />
-    <Compile Include="ViewControllers\ThingsToDoViewController.designer.cs">
-      <DependentUpon>ThingsToDoViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\MykonosPopoverMenuViewController.cs" />
-    <Compile Include="ViewControllers\MykonosPopoverMenuViewController.designer.cs">
-      <DependentUpon>MykonosPopoverMenuViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\HomeViewController.cs" />
-    <Compile Include="ViewControllers\HomeViewController.designer.cs">
-      <DependentUpon>HomeViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\AmenitiesViewController.cs" />
-    <Compile Include="ViewControllers\AmenitiesViewController.designer.cs">
-      <DependentUpon>AmenitiesViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Helpers\AlertProvider.cs" />
-    <BundleResource Include="Resources\Fonts\Laila_Bold.ttf">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </BundleResource>
-    <BundleResource Include="Resources\Fonts\Laila_Light.ttf">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </BundleResource>
-    <BundleResource Include="Resources\Fonts\Laila_Medium.ttf">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </BundleResource>
-    <BundleResource Include="Resources\Fonts\Laila_Regular.ttf">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </BundleResource>
-    <BundleResource Include="Resources\Fonts\Laila_SemiBold.ttf">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </BundleResource>
-    <Compile Include="TableCells\MapTableViewCell.cs" />
-    <Compile Include="TableCells\MapTableViewCell.designer.cs">
-      <DependentUpon>MapTableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="TableCells\AbstractTableViewCell.cs" />
-    <Compile Include="TableCells\AbstractTableViewCell.designer.cs">
-      <DependentUpon>AbstractTableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\FullMapViewController.cs" />
-    <Compile Include="ViewControllers\FullMapViewController.designer.cs">
-      <DependentUpon>FullMapViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="TableCells\HomeMenuTableViewCell.cs" />
-    <Compile Include="TableCells\HomeMenuTableViewCell.designer.cs">
-      <DependentUpon>HomeMenuTableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="TableCells\SleepingArrangementsTableViewCell.cs" />
-    <Compile Include="TableCells\SleepingArrangementsTableViewCell.designer.cs">
-      <DependentUpon>SleepingArrangementsTableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\HouseViewController.cs" />
-    <Compile Include="ViewControllers\HouseViewController.designer.cs">
-      <DependentUpon>HouseViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="TableCells\CarouselUITableViewCell.cs" />
-    <Compile Include="TableCells\CarouselUITableViewCell.designer.cs">
-      <DependentUpon>CarouselUITableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="TableCells\AmenitiesUITableViewCell.cs" />
-    <Compile Include="TableCells\AmenitiesUITableViewCell.designer.cs">
-      <DependentUpon>AmenitiesUITableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="TableCells\HouseDescriptionUITableViewCell.cs" />
-    <Compile Include="TableCells\HouseDescriptionUITableViewCell.designer.cs">
-      <DependentUpon>HouseDescriptionUITableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="TableCells\FloralUITableViewCell.cs" />
-    <Compile Include="TableCells\FloralUITableViewCell.designer.cs">
-      <DependentUpon>FloralUITableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="CustomViews\TransferRequestPickUpCell.cs" />
-    <Compile Include="CustomViews\TransferRequestPickUpCell.designer.cs">
-      <DependentUpon>TransferRequestPickUpCell.cs</DependentUpon>
-    </Compile>
-    <InterfaceDefinition Include="CustomViews\TransferRequestPickUpCell.xib" />
-    <InterfaceDefinition Include="CustomViews\TransferRequestDestinationCell.xib" />
-    <Compile Include="CustomViews\TransferRequestDestinationCell.cs" />
-    <Compile Include="CustomViews\TransferRequestDestinationCell.designer.cs">
-      <DependentUpon>TransferRequestDestinationCell.cs</DependentUpon>
-    </Compile>
-    <InterfaceDefinition Include="CustomViews\RequestTransferCell.xib" />
-    <Compile Include="CustomViews\RequestTransferCell.cs" />
-    <Compile Include="CustomViews\RequestTransferCell.designer.cs">
-      <DependentUpon>RequestTransferCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="TableCells\CheckBoxUITableViewCell.cs" />
-    <Compile Include="TableCells\CheckBoxUITableViewCell.designer.cs">
-      <DependentUpon>CheckBoxUITableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\CustomAlertViewController.cs" />
-    <Compile Include="ViewControllers\CustomAlertViewController.designer.cs">
-      <DependentUpon>CustomAlertViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\TransferInProgressViewController.cs" />
-    <Compile Include="ViewControllers\TransferInProgressViewController.designer.cs">
-      <DependentUpon>TransferInProgressViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\PaymentViewController.cs" />
-    <Compile Include="ViewControllers\PaymentViewController.designer.cs">
-      <DependentUpon>PaymentViewController.cs</DependentUpon>
-    </Compile>
-    <BundleResource Include="Resources\map_loading.json" />
-    <BundleResource Include="Resources\transfer_request_loading.json" />
-    <Compile Include="ViewControllers\TransferRequestViewController.cs" />
-    <Compile Include="ViewControllers\TransferRequestViewController.designer.cs">
-      <DependentUpon>TransferRequestViewController.cs</DependentUpon>
-    </Compile>
-    <BundleResource Include="Resources\payment_success.json" />
-    <BundleResource Include="Resources\error.json" />
-    <Compile Include="ViewControllers\CustomWebViewController.cs" />
-    <Compile Include="ViewControllers\CustomWebViewController.designer.cs">
-      <DependentUpon>CustomWebViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\MapViewController.cs" />
-    <Compile Include="ViewControllers\MapViewController.designer.cs">
-      <DependentUpon>MapViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\EventsViewController.cs" />
-    <Compile Include="ViewControllers\EventsViewController.designer.cs">
-      <DependentUpon>EventsViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\InformationViewController.cs" />
-    <Compile Include="ViewControllers\InformationViewController.designer.cs">
-      <DependentUpon>InformationViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="TableCells\EventUITableViewCell.cs" />
-    <Compile Include="TableCells\EventUITableViewCell.designer.cs">
-      <DependentUpon>EventUITableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\EventViewController.cs" />
-    <Compile Include="ViewControllers\EventViewController.designer.cs">
-      <DependentUpon>EventViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\InformationItemsViewController.cs" />
-    <Compile Include="ViewControllers\InformationItemsViewController.designer.cs">
-      <DependentUpon>InformationItemsViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\ThingsToDoItemViewController.cs" />
-    <Compile Include="ViewControllers\ThingsToDoItemViewController.designer.cs">
-      <DependentUpon>ThingsToDoItemViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="TableCells\ThingsToDoItemUITableViewCell.cs" />
-    <Compile Include="TableCells\ThingsToDoItemUITableViewCell.designer.cs">
-      <DependentUpon>ThingsToDoItemUITableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="TableCells\ThingsToDoItemSimpleUITableViewCell.cs" />
-    <Compile Include="TableCells\ThingsToDoItemSimpleUITableViewCell.designer.cs">
-      <DependentUpon>ThingsToDoItemSimpleUITableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="TableCells\InfoItemUITableViewCell.cs" />
-    <Compile Include="TableCells\InfoItemUITableViewCell.designer.cs">
-      <DependentUpon>InfoItemUITableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\MealRequestViewController.cs" />
-    <Compile Include="ViewControllers\MealRequestViewController.designer.cs">
-      <DependentUpon>MealRequestViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="TableCells\SectionHeaderUITableViewCell.cs" />
-    <Compile Include="TableCells\SectionHeaderUITableViewCell.designer.cs">
-      <DependentUpon>SectionHeaderUITableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="TableCells\MenuItemUITableViewCell.cs" />
-    <Compile Include="TableCells\MenuItemUITableViewCell.designer.cs">
-      <DependentUpon>MenuItemUITableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="CustomViews\ParallaxHeader.cs" />
-    <Compile Include="ViewControllers\MealRequestItemViewController.cs" />
-    <Compile Include="ViewControllers\MealRequestItemViewController.designer.cs">
-      <DependentUpon>MealRequestItemViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\MealRequestBasketViewController.cs" />
-    <Compile Include="ViewControllers\MealRequestBasketViewController.designer.cs">
-      <DependentUpon>MealRequestBasketViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="TableCells\MealRequestBasketItemsUITableViewCell.cs" />
-    <Compile Include="TableCells\MealRequestBasketItemsUITableViewCell.designer.cs">
-      <DependentUpon>MealRequestBasketItemsUITableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="TableCells\MealRequestBasketItemFooterUITableViewCell.cs" />
-    <Compile Include="TableCells\MealRequestBasketItemFooterUITableViewCell.designer.cs">
-      <DependentUpon>MealRequestBasketItemFooterUITableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="TableCells\MealRequestBasketItemHeaderUITableViewCell.cs" />
-    <Compile Include="TableCells\MealRequestBasketItemHeaderUITableViewCell.designer.cs">
-      <DependentUpon>MealRequestBasketItemHeaderUITableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Helpers\UIHelpers.cs" />
-    <Compile Include="ViewControllers\NotesViewController.cs" />
-    <Compile Include="ViewControllers\NotesViewController.designer.cs">
-      <DependentUpon>NotesViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\DoNotDisturbViewController.cs" />
-    <Compile Include="ViewControllers\DoNotDisturbViewController.designer.cs">
-      <DependentUpon>DoNotDisturbViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\AmenitiesRequestViewController.cs" />
-    <Compile Include="ViewControllers\AmenitiesRequestViewController.designer.cs">
-      <DependentUpon>AmenitiesRequestViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="TableCells\AmenitiesAvailiableUITableViewCell.cs" />
-    <Compile Include="TableCells\AmenitiesAvailiableUITableViewCell.designer.cs">
-      <DependentUpon>AmenitiesAvailiableUITableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\EarlyCheckInLateCheckOutViewController.cs" />
-    <Compile Include="ViewControllers\EarlyCheckInLateCheckOutViewController.designer.cs">
-      <DependentUpon>EarlyCheckInLateCheckOutViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\BasicServiceViewController.cs" />
-    <Compile Include="ViewControllers\WhetherNotificationUIViewController.cs" />
-    <Compile Include="ViewControllers\WhetherNotificationUIViewController.designer.cs">
-      <DependentUpon>WhetherNotificationUIViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Models\NotificationModels.cs" />
-    <Compile Include="ViewControllers\ContactViewController.cs" />
-    <Compile Include="ViewControllers\ContactViewController.designer.cs">
-      <DependentUpon>ContactViewController.cs</DependentUpon>
-    </Compile>
-    <InterfaceDefinition Include="Main.storyboard" />
-    <Compile Include="ViewControllers\BaggageRequestViewController.cs" />
-    <Compile Include="ViewControllers\BaggageRequestViewController.designer.cs">
-      <DependentUpon>BaggageRequestViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\RequestedSevicesViewController.cs" />
-    <Compile Include="ViewControllers\RequestedSevicesViewController.designer.cs">
-      <DependentUpon>RequestedSevicesViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="TableCells\RequestedServicesUITableViewCell.cs" />
-    <Compile Include="TableCells\RequestedServicesUITableViewCell.designer.cs">
-      <DependentUpon>RequestedServicesUITableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\MealRequestDetailsViewController.cs" />
-    <Compile Include="ViewControllers\MealRequestDetailsViewController.designer.cs">
-      <DependentUpon>MealRequestDetailsViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\TransferRequestDetailsViewController.cs" />
-    <Compile Include="ViewControllers\TransferRequestDetailsViewController.designer.cs">
-      <DependentUpon>TransferRequestDetailsViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Services\DependencyFactory.cs" />
-    <Compile Include="Interfaces\IStaticDataHolder.cs" />
-    <Compile Include="Factories\BasicServiceRequestModelsFactory.cs" />
-    <Compile Include="Factories\TransferRequestModelsFactory.cs" />
-    <Compile Include="Factories\MealRequestModelsFactory.cs" />
-    <BundleResource Include="GoogleService-Info.plist" />
-    <Compile Include="ViewControllers\VerifyReservationViewController.cs" />
-    <Compile Include="ViewControllers\VerifyReservationViewController.designer.cs">
-      <DependentUpon>VerifyReservationViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\AccountViewController.cs" />
-    <Compile Include="ViewControllers\AccountViewController.designer.cs">
-      <DependentUpon>AccountViewController.cs</DependentUpon>
-    </Compile>
-    <None Include="AuthKey_78B96NBZPV.p8" />
-    <Compile Include="ViewControllers\PaymentMethodSelectionViewController.cs" />
-    <Compile Include="ViewControllers\PaymentMethodSelectionViewController.designer.cs">
-      <DependentUpon>PaymentMethodSelectionViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\ServiceRequestNotificationViewController.cs" />
-    <Compile Include="ViewControllers\ServiceRequestNotificationViewController.designer.cs">
-      <DependentUpon>ServiceRequestNotificationViewController.cs</DependentUpon>
-    </Compile>
-    <BundleResource Include="Resources\requested_service_accepted.json" />
-    <BundleResource Include="Resources\requested_service_declined.json" />
-    <Compile Include="ViewControllers\BreakfastRequestViewController.cs" />
-    <Compile Include="ViewControllers\BreakfastRequestViewController.designer.cs">
-      <DependentUpon>BreakfastRequestViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="TableCells\BreakfastRequestCategoryItemTableViewCell.cs" />
-    <Compile Include="TableCells\BreakfastRequestCategoryItemTableViewCell.designer.cs">
-      <DependentUpon>BreakfastRequestCategoryItemTableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Services\BreakfastRequestBasket.cs" />
-    <Compile Include="ViewControllers\BreakfastRequestCategoryItemsViewController.cs" />
-    <Compile Include="ViewControllers\BreakfastRequestCategoryItemsViewController.designer.cs">
-      <DependentUpon>BreakfastRequestCategoryItemsViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="TableCells\BreakfastRequestCategoryItemsTableViewCell.cs" />
-    <Compile Include="TableCells\BreakfastRequestCategoryItemsTableViewCell.designer.cs">
-      <DependentUpon>BreakfastRequestCategoryItemsTableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Interfaces\IAccount.cs" />
-    <Compile Include="Services\Account.cs" />
-    <Compile Include="Helpers\MapPinDelegate.cs" />
-    <Compile Include="Interfaces\IDisposableViewController.cs" />
-    <Compile Include="Interfaces\IAccountViewController.cs" />
-    <Compile Include="Interfaces\IDisposableTableCell.cs" />
-    <Compile Include="Interfaces\IAlertProvider.cs" />
-    <Compile Include="Interfaces\IOnClickListener.cs" />
-    <Compile Include="Interfaces\IOnDismissedListener.cs" />
-    <Compile Include="Interfaces\IFirebaseClient.cs" />
-    <Compile Include="ViewControllers\BreakfastRequestBasketViewController.cs" />
-    <Compile Include="ViewControllers\BreakfastRequestBasketViewController.designer.cs">
-      <DependentUpon>BreakfastRequestBasketViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="TableCells\BreakfastRequestBasketItemTableViewCell.cs" />
-    <Compile Include="TableCells\BreakfastRequestBasketItemTableViewCell.designer.cs">
-      <DependentUpon>BreakfastRequestBasketItemTableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Helpers\NativeDisposer.cs" />
-    <Compile Include="Interfaces\INotesViewCotroller.cs" />
-    <Compile Include="Listeners\NotesOKClickListener.cs" />
-    <Compile Include="Listeners\NotesDismissedListener.cs" />
-    <Compile Include="Factories\BreakfastRequestModelFactory.cs" />
-    <Compile Include="Interfaces\IMealRequestBasket.cs" />
-    <Compile Include="Services\MealRequestBasket.cs" />
-    <Compile Include="Services\StaticDataHolder.cs" />
-    <Compile Include="Services\FirebaseClient.cs" />
-    <Compile Include="Services\ServicesProvider.cs" />
-    <Compile Include="Services\FileCache.cs" />
-    <Compile Include="Interfaces\ICache.cs" />
-    <BundleResource Include="Resources\welcome_notification.json" />
-    <Compile Include="TableCells\BreakfastRequestCategoryItemsFooterTableViewCell.cs" />
-    <Compile Include="TableCells\BreakfastRequestCategoryItemsFooterTableViewCell.designer.cs">
-      <DependentUpon>BreakfastRequestCategoryItemsFooterTableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="TableCells\BreakfastRequestDetailsItemFooterTableViewCell.cs" />
-    <Compile Include="TableCells\BreakfastRequestDetailsItemFooterTableViewCell.designer.cs">
-      <DependentUpon>BreakfastRequestDetailsItemFooterTableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="TableCells\BreakfastRequestDetailsItemTableViewCell.cs" />
-    <Compile Include="TableCells\BreakfastRequestDetailsItemTableViewCell.designer.cs">
-      <DependentUpon>BreakfastRequestDetailsItemTableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\BreakfastRequestDetailsViewController.cs" />
-    <Compile Include="ViewControllers\BreakfastRequestDetailsViewController.designer.cs">
-      <DependentUpon>BreakfastRequestDetailsViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\BasicNotificationViewController.cs" />
-    <Compile Include="ViewControllers\BasicNotificationViewController.designer.cs">
-      <DependentUpon>BasicNotificationViewController.cs</DependentUpon>
-    </Compile>
-    <BundleResource Include="Resources\goodbye_notification.json" />
-    <Compile Include="TableCells\BreakfastRequestCategoryItemFooterTableViewCell.cs" />
-    <Compile Include="TableCells\BreakfastRequestCategoryItemFooterTableViewCell.designer.cs">
-      <DependentUpon>BreakfastRequestCategoryItemFooterTableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\SunbedRequestViewController.cs" />
-    <Compile Include="ViewControllers\SunbedRequestViewController.designer.cs">
-      <DependentUpon>SunbedRequestViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="TableCells\SunbedRequestsTableViewCell.cs" />
-    <Compile Include="TableCells\SunbedRequestsTableViewCell.designer.cs">
-      <DependentUpon>SunbedRequestsTableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Services\SunbedRequestBasket.cs" />
-    <Compile Include="Interfaces\ISunbedRequestBasket.cs" />
-    <Compile Include="Factories\SunbedRequestModelsFactory.cs" />
-    <Compile Include="TableCells\SunbedRequestsNonReservableTableViewCell.cs" />
-    <Compile Include="TableCells\SunbedRequestsNonReservableTableViewCell.designer.cs">
-      <DependentUpon>SunbedRequestsNonReservableTableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\HotelShopViewController.cs" />
-    <Compile Include="ViewControllers\HotelShopViewController.designer.cs">
-      <DependentUpon>HotelShopViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="TableCells\HotelShopProductsTableViewCell.cs" />
-    <Compile Include="TableCells\HotelShopProductsTableViewCell.designer.cs">
-      <DependentUpon>HotelShopProductsTableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\WineRequestViewController.cs" />
-    <Compile Include="ViewControllers\WineRequestViewController.designer.cs">
-      <DependentUpon>WineRequestViewController.cs</DependentUpon>
-    </Compile>
-    <InterfaceDefinition Include="CustomViews\BarProductsCell.xib" />
-    <Compile Include="CustomViews\BarProductsCell.cs" />
-    <Compile Include="CustomViews\BarProductsCell.designer.cs">
-      <DependentUpon>BarProductsCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Services\WineRequestBasket.cs" />
-    <Compile Include="Interfaces\IWineRequestBasket.cs" />
-    <Compile Include="Services\ImagesKeysHolder.cs" />
-    <Compile Include="Interfaces\IImagesKeysHolder.cs" />
-    <Compile Include="ViewControllers\WineRequestBasketViewController.cs" />
-    <Compile Include="ViewControllers\WineRequestBasketViewController.designer.cs">
-      <DependentUpon>WineRequestBasketViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\WineRequestItemDetailsViewController.cs" />
-    <Compile Include="ViewControllers\WineRequestItemDetailsViewController.designer.cs">
-      <DependentUpon>WineRequestItemDetailsViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="TableCells\WineRequestBasketOrderItemTableViewCell.cs" />
-    <Compile Include="TableCells\WineRequestBasketOrderItemTableViewCell.designer.cs">
-      <DependentUpon>WineRequestBasketOrderItemTableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Factories\WineRequestModelsFactory.cs" />
-    <Compile Include="TableCells\WineRequestDetailsItemTableViewCell.cs" />
-    <Compile Include="TableCells\WineRequestDetailsItemTableViewCell.designer.cs">
-      <DependentUpon>WineRequestDetailsItemTableViewCell.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\WineRequestDetailsViewController.cs" />
-    <Compile Include="ViewControllers\WineRequestDetailsViewController.designer.cs">
-      <DependentUpon>WineRequestDetailsViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Services\InMemoryCache.cs" />
-    <Compile Include="Interfaces\IBreakfastRequestBasket.cs" />
-    <Compile Include="CustomViews\SignaturePad\SignatureImageFormat.Shared.cs" />
-    <Compile Include="CustomViews\SignaturePad\SignaturePadCanvasView.cs" />
-    <Compile Include="CustomViews\SignaturePad\SignaturePadCanvasView.Shared.cs" />
-    <Compile Include="CustomViews\SignaturePad\SignaturePadView.cs" />
-    <Compile Include="CustomViews\SignaturePad\SignaturePadView.Shared.cs" />
-    <Compile Include="CustomViews\SignaturePad\InkPresenter.cs" />
-    <Compile Include="CustomViews\SignaturePad\InkPresenter.Shared.cs" />
-    <Compile Include="CustomViews\SignaturePad\InkStroke.Shared.cs" />
-    <Compile Include="CustomViews\SignaturePad\Extensions.Shared.cs" />
-    <Compile Include="CustomViews\SignaturePad\ImageConstructionSettings.Shared.cs" />
-    <Compile Include="CustomViews\SignaturePad\PathSmoothing.Shared.cs" />
-    <Compile Include="ViewControllers\ECheckInSignViewController.cs" />
-    <Compile Include="ViewControllers\ECheckInSignViewController.designer.cs">
-      <DependentUpon>ECheckInSignViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\ECheckInTermsViewController.cs" />
-    <Compile Include="ViewControllers\ECheckInTermsViewController.designer.cs">
-      <DependentUpon>ECheckInTermsViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\ECheckInIdentificationDocumentViewController.cs" />
-    <Compile Include="ViewControllers\ECheckInIdentificationDocumentViewController.designer.cs">
-      <DependentUpon>ECheckInIdentificationDocumentViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ViewControllers\ECheckInSubmitViewController.cs" />
-    <Compile Include="ViewControllers\ECheckInSubmitViewController.designer.cs">
-      <DependentUpon>ECheckInSubmitViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Interfaces\IECheckInService.cs" />
-    <Compile Include="Services\ECheckInService.cs" />
-    <BundleResource Include="Resources\did_you_know_notification.json" />
-    <Compile Include="ViewControllers\ComplaintsViewController.cs" />
-    <Compile Include="ViewControllers\ComplaintsViewController.designer.cs">
-      <DependentUpon>ComplaintsViewController.cs</DependentUpon>
-    </Compile>
-    <BundleResource Include="Resources\warning.json" />
-    <Compile Include="Helpers\ServiceRequestLimitsChecker.cs" />
-    <Compile Include="Interfaces\IFirebaseRequestEventListener.cs" />
-    <Compile Include="Helpers\FirebaseHelpers.cs" />
-    <BundleResource Include="Resources\swimming_pool_info_notification.json" />
-    <Compile Include="ViewControllers\TransferRequestPopUpViewController.cs" />
-    <Compile Include="ViewControllers\TransferRequestPopUpViewController.designer.cs">
-      <DependentUpon>TransferRequestPopUpViewController.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Models\TransferRequestPopUpModel.cs" />
-  </ItemGroup>
-  <ItemGroup>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\House.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\LaunchImage.launchimage\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\SplashLogo.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Floral.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Search.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Search.imageset\search.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Navigation.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Navigation.imageset\navigation.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Services.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Services.imageset\Services%401x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Services.imageset\Services%402x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Services.imageset\Services%403x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\House.imageset\house%401x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\House.imageset\house%402x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\House.imageset\house%403x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Account.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Account.imageset\account%401x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Account.imageset\account%402x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Account.imageset\account%403x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Island.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Island.imageset\island%401x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Island.imageset\island%402x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Island.imageset\island%403x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\LeftArrow.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\LeftArrow.imageset\left_arrow.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\RightArrow.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\RightArrow.imageset\right_arrow.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Floral.imageset\floral.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\SplashLogo.imageset\splashlogo.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Loading.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\SingleBed.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Mattress.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\DoubleBed.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\DoubleBed.imageset\DoubleBed.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Mattress.imageset\Mattress-2.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\SingleBed.imageset\SingleBed-2.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Destination.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Destination.imageset\Destination.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\PickUp.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\CreditCardFront.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\CreditCardFront.imageset\CreditCardFront.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\CreditCardExpirationDate.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\CreditCardExpirationDate.imageset\CreditCardExpirationDate.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\CreditCardCVV.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\CreditCardCVV.imageset\CreditCardCVV.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Back.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\TransferRequest.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Calendar.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Calendar.imageset\Calendar.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Calendar.imageset\Calendar%402x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Calendar.imageset\Calendar%403x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Map.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Map.imageset\Map.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Map.imageset\Map%402x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Map.imageset\Map%403x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Info.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Info.imageset\Info.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Info.imageset\Info%402x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Info.imageset\Info%403x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\ThingsToDo.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\ThingsToDo.imageset\flag.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\ThingsToDo.imageset\flag%402x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\ThingsToDo.imageset\flag%403x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Back.imageset\back.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\PickUp.imageset\pickup.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Loading.imageset\loading.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\QRCode.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\QRCode.imageset\qr-code.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\40.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\60.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\58.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\87.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\80.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\120.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\120-1.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\180.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\40-1.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\29.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\58-1.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\40-2.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\80-1.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\20.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\76.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\152.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\167.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\1024.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\FloralR.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\FloralR.imageset\FloralRight.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\FloralL.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\FloralL.imageset\FloralLeft.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\MealRequest.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\MealRequest.imageset\MealRequest.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Plus.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Plus.imageset\plus.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Minus.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Minus.imageset\minus.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\DoNotDisturb.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\DoNotDisturb.imageset\DoNotDisturb.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\BreakfastInBed.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\BreakfastInBed.imageset\BreakfastInBed.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Coctail.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Coctail.imageset\Cocktail.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AirCondition.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Amenities.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Amenities.imageset\Amenities.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Baggage.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Baggage.imageset\Baggage.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\EarlyCheckIn.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\EarlyCheckIn.imageset\CheckIn.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\LateCheckOut.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\LateCheckOut.imageset\LateCheckOut.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\HotelShop.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Sunbed.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\HotelShop.imageset\HotelShop.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Sunbed.imageset\Sunbed.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\TransferRequest.imageset\TransferRequest.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AirCondition.imageset\AirConditionRequest.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Contact.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Contact.imageset\Contact.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Email.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Email.imageset\Email.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Phone.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Phone.imageset\Phone.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Logout.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Logout.imageset\logout.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Welcome.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Welcome.imageset\Welcome.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Welcome.imageset\Welcome%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Welcome.imageset\Welcome%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Transportation.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Transportation.imageset\Transportation.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Transportation.imageset\Transportation%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Transportation.imageset\Transportation%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Souvenirs.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Souvenirs.imageset\Souvenirs.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Souvenirs.imageset\Souvenirs%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Souvenirs.imageset\Souvenirs%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Restaurants.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Restaurants.imageset\Restaurants.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Restaurants.imageset\Restaurants%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Restaurants.imageset\Restaurants%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Museums.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Museums.imageset\Museums.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Museums.imageset\Museums%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Museums.imageset\Museums%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\MealRequestMenu.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\MealRequestMenu.imageset\MealRequest.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\MealRequestMenu.imageset\MealRequest%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\MealRequestMenu.imageset\MealRequest%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\ChargeTheRoom.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\CreditCard.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\ChargeTheRoom.imageset\ChargeTheRoom.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\CreditCard.imageset\CreditCard.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Share.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Share.imageset\Share-1.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Beverages.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Dairy.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Eggs.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Fruits.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Pastries.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Savory.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Spreads.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Sweets.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Beverages.imageset\Beverages.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Beverages.imageset\Beverages%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Beverages.imageset\Beverages%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Dairy.imageset\Dairy.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Dairy.imageset\Dairy%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Dairy.imageset\Dairy%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Eggs.imageset\Eggs.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Eggs.imageset\Eggs%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Eggs.imageset\Eggs%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Fruits.imageset\Fruits.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Fruits.imageset\Fruits%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Fruits.imageset\Fruits%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Pastries.imageset\Pastries.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Pastries.imageset\Pastries%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Pastries.imageset\Pastries%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Savory.imageset\Savory.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Savory.imageset\Savory%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Savory.imageset\Savory%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Spreads.imageset\Spreads.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Spreads.imageset\Spreads%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Spreads.imageset\Spreads%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Sweets.imageset\Sweets.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Sweets.imageset\Sweets%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Sweets.imageset\Sweets%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\ColdCuts.imageset\Cold_Cuts.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\ColdCuts.imageset\Cold_Cuts%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\ColdCuts.imageset\Cold_Cuts%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\ColdCuts.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Close.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Close.imageset\Close.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\PoolDeck.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\PoolDeck.imageset\PoolDeck.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\LeftSunbed.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\LeftSunbed.imageset\left_sunbed.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\RightSunbed.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\RightSunbed.imageset\right_sunbed.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\TopSunbed.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\TopSunbed.imageset\top_sunbed.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\BottomSunbed.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\BottomSunbed.imageset\bottom_sunbed.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\PoolWater.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\PoolWater.imageset\PoolWater.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\PoolWater.imageset\PoolWater%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\PoolWater.imageset\PoolWater%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Select.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Reserved.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Reserved.imageset\reserved.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Reserved.imageset\reserved%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Reserved.imageset\reserved%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Selected.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Selected.imageset\selected.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Selected.imageset\selected%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Selected.imageset\selected%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Select.imageset\select.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Select.imageset\select%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Select.imageset\select%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\ReservedByAccount.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\ReservedByAccount.imageset\reservedbyaccount.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\ReservedByAccount.imageset\reservedbyaccount%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\ReservedByAccount.imageset\reservedbyaccount%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\GiftsSouvenirs.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\GiftsSouvenirs.imageset\GiftsSouvenirs.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\PersonalHygiene.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\PersonalHygiene.imageset\PersonalHygiene.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\CigarettesCigars.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\CigarettesCigars.imageset\CigarettesCigars.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\PharmaceuticalProducts.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\PharmaceuticalProducts.imageset\PharmaceuticalProducts.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Barman.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Barman.imageset\Barman.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Barman.imageset\Barman%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Barman.imageset\Barman%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset> 
-    <ImageAsset Include="Assets.xcassets\SpeechBubbleAnswer.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\SpeechBubbleAnswer.imageset\speech_bubble_answer.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\SpeechBubbleAnswer.imageset\speech_bubble_answer%402x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\SpeechBubbleAnswer.imageset\speech_bubble_answer%403x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\WineImageLoading.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\WineImageLoading.imageset\WineImageLoading.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\WineImageLoading.imageset\WineImageLoading%402x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\WineImageLoading.imageset\WineImageLoading%403x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\BarmanSpeechBubble.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\BarmanSpeechBubble.imageset\BarmanSpeechBubble.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\BarmanSpeechBubble.imageset\BarmanSpeechBubble%402x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\BarmanSpeechBubble.imageset\BarmanSpeechBubble%403x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Cereals.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Cereals.imageset\Cereals.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Cereals.imageset\Cereals%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Cereals.imageset\Cereals%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Identity.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Identity.imageset\Identity.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Identity.imageset\Identity%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Identity.imageset\Identity%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Meh.imageset\Contents.json">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Meh.imageset\Meh.pdf">
-      <Visible>false</Visible>
-    </ImageAsset>
-  </ItemGroup>
-  <ItemGroup>
-    <Reference Include="System" />
-    <Reference Include="System.Xml" />
-    <Reference Include="System.Core" />
-    <Reference Include="Xamarin.iOS" />
-    <Reference Include="System.Numerics" />
-    <Reference Include="System.Numerics.Vectors" />
-    <Reference Include="System.Net.Http" />
-  </ItemGroup>
-  <ItemGroup>
-    <PackageReference Include="Xam.Plugin.Geolocator">
-      <Version>4.5.0.6</Version>
-    </PackageReference>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="Autofac" Version="7.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="7.0.0" />
+    <PackageReference Include="Plugin.Fingerprint" Version="2.1.5" />
+    <PackageReference Include="MonkeyCache.FileStore" Version="2.0.1" />
+    <PackageReference Include="FluentValidation" Version="11.5.2" />
+    <PackageReference Include="Microcharts" Version="0.9.5.9" />
+    <PackageReference Include="SkiaSharp" Version="2.88.3" />
+    <PackageReference Include="SkiaSharp.Views" Version="2.88.3" />
     <PackageReference Include="Xamarin.Essentials" Version="1.7.5" />
-    <PackageReference Include="Newtonsoft.Json">
-      <Version>13.0.3</Version>
-    </PackageReference>
-    <PackageReference Include="Xamarin.FFImageLoading">
-      <Version>2.4.11.982</Version>
-    </PackageReference>
-    <PackageReference Include="Xamarin.Firebase.iOS.Auth">
-      <Version>8.10.0.3</Version>
-    </PackageReference>
-    <PackageReference Include="Xamarin.Firebase.iOS.Database">
-      <Version>8.10.0.3</Version>
-    </PackageReference>
-    <PackageReference Include="Stripe.net">
-      <Version>41.12.0</Version>
-    </PackageReference>
-    <PackageReference Include="System.Reactive">
-      <Version>5.0.0</Version>
-    </PackageReference>
-    <PackageReference Include="System.Threading.Tasks.Extensions">
-      <Version>4.5.4</Version>
-    </PackageReference>
-    <PackageReference Include="Com.Airbnb.iOS.Lottie">
-      <Version>2.5.13</Version>
-    </PackageReference>
-    <PackageReference Include="TTGSnackbar">
-      <Version>1.3.5</Version>
-    </PackageReference>
-    <PackageReference Include="Microsoft.AppCenter.Analytics">
-      <Version>5.0.1</Version>
-    </PackageReference>
-    <PackageReference Include="Microsoft.AppCenter.Crashes">
-      <Version>5.0.1</Version>
-    </PackageReference>
-    <PackageReference Include="ZXing.Net.Mobile">
-      <Version>2.4.1</Version>
-    </PackageReference>
-    <PackageReference Include="Xamarin.Azure.NotificationHubs.iOS">
-      <Version>3.1.1</Version>
-    </PackageReference>
-    <PackageReference Include="Microcharts">
-      <Version>0.9.5.9</Version>
-    </PackageReference>
-    <PackageReference Include="SkiaSharp">
-      <Version>2.88.3</Version>
-    </PackageReference>
-    <PackageReference Include="SkiaSharp.HarfBuzz">
-      <Version>2.88.3</Version>
-    </PackageReference>
-    <PackageReference Include="FluentValidation">
-      <Version>11.5.1</Version>
-    </PackageReference>
-    <PackageReference Include="MonkeyCache.FileStore">
-      <Version>1.6.3</Version>
-    </PackageReference>
-    <PackageReference Include="Plugin.Fingerprint">
-      <Version>2.1.5</Version>
-    </PackageReference>
-    <PackageReference Include="Microsoft.Extensions.Caching.Memory">
-      <Version>7.0.0</Version>
-    </PackageReference>
-    <PackageReference Include="Autofac">
-      <Version>7.0.0</Version>
-    </PackageReference>
+    <PackageReference Include="Xam.Plugin.Geolocator" Version="4.5.0.6" />
+    <PackageReference Include="Xamarin.FFImageLoading" Version="2.4.11.982" />
+    <PackageReference Include="Stripe.net" Version="41.12.0" />
+    <PackageReference Include="System.Reactive" Version="5.0.0" />
+    <PackageReference Include="System.Threading.Tasks.Extensions" Version="4.5.4" />
+    <PackageReference Include="Microsoft.AppCenter.Analytics" Version="5.0.1" />
+    <PackageReference Include="Microsoft.AppCenter.Crashes" Version="5.0.1" />
+    <PackageReference Include="ZXing.Net.Mobile" Version="3.0.0-beta5" />
+    <PackageReference Include="Lottie.iOS" Version="1.0.0" />
+    <PackageReference Include="Xamarin.Firebase.iOS.Database" Version="8.10.0.3" />
+    <PackageReference Include="Xamarin.Firebase.iOS.Auth" Version="8.10.0.3" />
   </ItemGroup>
   <ItemGroup>
-    <ImageAsset Include="Assets.xcassets\Services.imageset\Services%401x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Services.imageset\Services%402x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Services.imageset\Services%403x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Island.imageset\island%401x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Island.imageset\island%402x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Island.imageset\island%403x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\House.imageset\house%401x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\House.imageset\house%402x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\House.imageset\house%403x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\1024.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\120-1.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\120.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\152.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\167.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\180.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\20.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\29.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\40-1.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\40-2.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\40.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\58-1.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\58.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\60.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\76.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\80-1.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\80.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\87.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Account.imageset\account%401x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Account.imageset\account%402x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Account.imageset\account%403x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Barman.imageset\Barman.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Barman.imageset\Barman%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Barman.imageset\Barman%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\BarmanSpeechBubble.imageset\BarmanSpeechBubble.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\BarmanSpeechBubble.imageset\BarmanSpeechBubble%402x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\BarmanSpeechBubble.imageset\BarmanSpeechBubble%403x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Beverages.imageset\Beverages.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Beverages.imageset\Beverages%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Beverages.imageset\Beverages%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Calendar.imageset\Calendar.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Calendar.imageset\Calendar%402x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Calendar.imageset\Calendar%403x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Cereals.imageset\Cereals.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Cereals.imageset\Cereals%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Cereals.imageset\Cereals%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\ColdCuts.imageset\Cold_Cuts.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\ColdCuts.imageset\Cold_Cuts%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\ColdCuts.imageset\Cold_Cuts%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Dairy.imageset\Dairy.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Dairy.imageset\Dairy%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Dairy.imageset\Dairy%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Eggs.imageset\Eggs.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Eggs.imageset\Eggs%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Eggs.imageset\Eggs%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Fruits.imageset\Fruits.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Fruits.imageset\Fruits%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Fruits.imageset\Fruits%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Identity.imageset\Identity.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Identity.imageset\Identity%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Identity.imageset\Identity%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Info.imageset\Info.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Info.imageset\Info%402x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Info.imageset\Info%403x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Map.imageset\Map.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Map.imageset\Map%402x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Map.imageset\Map%403x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\MealRequestMenu.imageset\MealRequest.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\MealRequestMenu.imageset\MealRequest%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\MealRequestMenu.imageset\MealRequest%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Museums.imageset\Museums.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Museums.imageset\Museums%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Museums.imageset\Museums%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Pastries.imageset\Pastries.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Pastries.imageset\Pastries%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Pastries.imageset\Pastries%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\PoolWater.imageset\PoolWater.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\PoolWater.imageset\PoolWater%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\PoolWater.imageset\PoolWater%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Reserved.imageset\reserved.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Reserved.imageset\reserved%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Reserved.imageset\reserved%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\ReservedByAccount.imageset\reservedbyaccount.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\ReservedByAccount.imageset\reservedbyaccount%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\ReservedByAccount.imageset\reservedbyaccount%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Restaurants.imageset\Restaurants.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Restaurants.imageset\Restaurants%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Restaurants.imageset\Restaurants%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Savory.imageset\Savory.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Savory.imageset\Savory%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Savory.imageset\Savory%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Select.imageset\select.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Select.imageset\select%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Select.imageset\select%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Selected.imageset\selected.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Selected.imageset\selected%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Selected.imageset\selected%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Souvenirs.imageset\Souvenirs.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Souvenirs.imageset\Souvenirs%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Souvenirs.imageset\Souvenirs%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\SpeechBubbleAnswer.imageset\speech_bubble_answer.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\SpeechBubbleAnswer.imageset\speech_bubble_answer%402x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\SpeechBubbleAnswer.imageset\speech_bubble_answer%403x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Spreads.imageset\Spreads.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Spreads.imageset\Spreads%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Spreads.imageset\Spreads%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Sweets.imageset\Sweets.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Sweets.imageset\Sweets%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Sweets.imageset\Sweets%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\ThingsToDo.imageset\flag.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\ThingsToDo.imageset\flag%402x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\ThingsToDo.imageset\flag%403x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Transportation.imageset\Transportation.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Transportation.imageset\Transportation%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Transportation.imageset\Transportation%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Welcome.imageset\Welcome.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Welcome.imageset\Welcome%402x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\Welcome.imageset\Welcome%403x.jpg">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\WineImageLoading.imageset\WineImageLoading.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\WineImageLoading.imageset\WineImageLoading%402x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <ImageAsset Include="Assets.xcassets\WineImageLoading.imageset\WineImageLoading%403x.png">
-      <Visible>false</Visible>
-    </ImageAsset>
-    <Content Include="Entitlements.plist" />
+    <ProjectReference Include="..\Framework\Framework.csproj" />
   </ItemGroup>
-  <ItemGroup />
-  <ItemGroup />
-  <ItemGroup />
-  <ItemGroup />
   <ItemGroup>
-    <ProjectReference Include="..\Framework\Framework.csproj">
-      <Project>{2FB795AF-4D1B-4C2A-8CD0-32606C04DFF8}</Project>
-      <Name>Framework</Name>
-    </ProjectReference>
+    <None Remove="Assets.xcassets\.DS_Store" />
   </ItemGroup>
-  <Import Project="$(MSBuildExtensionsPath)\Xamarin\iOS\Xamarin.iOS.CSharp.targets" />
+  <ItemGroup>
+    <None Update="GoogleService-Info.plist">
+      <Link>$([MSBuild]::MakeRelative ('$(MSBuildProjectDirectory)', '%(Identity)'))</Link>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ImageAsset Include="Assets.xcassets\.DS_Store" />
+  </ItemGroup>
+  <ItemGroup>
+    <ImageAsset Update="Assets.xcassets\MealRequestMenu.imageset\MealRequest%402x.jpg">
+      <Link>Assets.xcassets\MealRequestMenu.imageset\MealRequest%402x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\MealRequestMenu.imageset\MealRequest%403x.jpg">
+      <Link>Assets.xcassets\MealRequestMenu.imageset\MealRequest%403x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Welcome.imageset\Welcome%402x.jpg">
+      <Link>Assets.xcassets\Welcome.imageset\Welcome%402x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Welcome.imageset\Welcome%403x.jpg">
+      <Link>Assets.xcassets\Welcome.imageset\Welcome%403x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\ThingsToDo.imageset\flag%403x.png">
+      <Link>Assets.xcassets\ThingsToDo.imageset\flag%403x.png</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\ThingsToDo.imageset\flag%402x.png">
+      <Link>Assets.xcassets\ThingsToDo.imageset\flag%402x.png</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\PoolWater.imageset\PoolWater%403x.jpg">
+      <Link>Assets.xcassets\PoolWater.imageset\PoolWater%403x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\PoolWater.imageset\PoolWater%402x.jpg">
+      <Link>Assets.xcassets\PoolWater.imageset\PoolWater%402x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Island.imageset\island%401x.png">
+      <Link>Assets.xcassets\Island.imageset\island%401x.png</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Island.imageset\island%402x.png">
+      <Link>Assets.xcassets\Island.imageset\island%402x.png</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Island.imageset\island%403x.png">
+      <Link>Assets.xcassets\Island.imageset\island%403x.png</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\WineImageLoading.imageset\WineImageLoading%403x.png">
+      <Link>Assets.xcassets\WineImageLoading.imageset\WineImageLoading%403x.png</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\WineImageLoading.imageset\WineImageLoading%402x.png">
+      <Link>Assets.xcassets\WineImageLoading.imageset\WineImageLoading%402x.png</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Transportation.imageset\Transportation%403x.jpg">
+      <Link>Assets.xcassets\Transportation.imageset\Transportation%403x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Transportation.imageset\Transportation%402x.jpg">
+      <Link>Assets.xcassets\Transportation.imageset\Transportation%402x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Savory.imageset\Savory%403x.jpg">
+      <Link>Assets.xcassets\Savory.imageset\Savory%403x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Savory.imageset\Savory%402x.jpg">
+      <Link>Assets.xcassets\Savory.imageset\Savory%402x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Calendar.imageset\Calendar%402x.png">
+      <Link>Assets.xcassets\Calendar.imageset\Calendar%402x.png</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Calendar.imageset\Calendar%403x.png">
+      <Link>Assets.xcassets\Calendar.imageset\Calendar%403x.png</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Account.imageset\account%403x.png">
+      <Link>Assets.xcassets\Account.imageset\account%403x.png</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Account.imageset\account%402x.png">
+      <Link>Assets.xcassets\Account.imageset\account%402x.png</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Account.imageset\account%401x.png">
+      <Link>Assets.xcassets\Account.imageset\account%401x.png</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Barman.imageset\Barman%402x.jpg">
+      <Link>Assets.xcassets\Barman.imageset\Barman%402x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Barman.imageset\Barman%403x.jpg">
+      <Link>Assets.xcassets\Barman.imageset\Barman%403x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\ReservedByAccount.imageset\reservedbyaccount%403x.jpg">
+      <Link>Assets.xcassets\ReservedByAccount.imageset\reservedbyaccount%403x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\ReservedByAccount.imageset\reservedbyaccount%402x.jpg">
+      <Link>Assets.xcassets\ReservedByAccount.imageset\reservedbyaccount%402x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Museums.imageset\Museums%403x.jpg">
+      <Link>Assets.xcassets\Museums.imageset\Museums%403x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Museums.imageset\Museums%402x.jpg">
+      <Link>Assets.xcassets\Museums.imageset\Museums%402x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Reserved.imageset\reserved%402x.jpg">
+      <Link>Assets.xcassets\Reserved.imageset\reserved%402x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Reserved.imageset\reserved%403x.jpg">
+      <Link>Assets.xcassets\Reserved.imageset\reserved%403x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Pastries.imageset\Pastries%402x.jpg">
+      <Link>Assets.xcassets\Pastries.imageset\Pastries%402x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Pastries.imageset\Pastries%403x.jpg">
+      <Link>Assets.xcassets\Pastries.imageset\Pastries%403x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Beverages.imageset\Beverages%402x.jpg">
+      <Link>Assets.xcassets\Beverages.imageset\Beverages%402x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Beverages.imageset\Beverages%403x.jpg">
+      <Link>Assets.xcassets\Beverages.imageset\Beverages%403x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Select.imageset\select%403x.jpg">
+      <Link>Assets.xcassets\Select.imageset\select%403x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Select.imageset\select%402x.jpg">
+      <Link>Assets.xcassets\Select.imageset\select%402x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Services.imageset\Services%401x.png">
+      <Link>Assets.xcassets\Services.imageset\Services%401x.png</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Services.imageset\Services%402x.png">
+      <Link>Assets.xcassets\Services.imageset\Services%402x.png</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Services.imageset\Services%403x.png">
+      <Link>Assets.xcassets\Services.imageset\Services%403x.png</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Eggs.imageset\Eggs%402x.jpg">
+      <Link>Assets.xcassets\Eggs.imageset\Eggs%402x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Eggs.imageset\Eggs%403x.jpg">
+      <Link>Assets.xcassets\Eggs.imageset\Eggs%403x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Identity.imageset\Identity%403x.jpg">
+      <Link>Assets.xcassets\Identity.imageset\Identity%403x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Identity.imageset\Identity%402x.jpg">
+      <Link>Assets.xcassets\Identity.imageset\Identity%402x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Map.imageset\Map%402x.png">
+      <Link>Assets.xcassets\Map.imageset\Map%402x.png</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Map.imageset\Map%403x.png">
+      <Link>Assets.xcassets\Map.imageset\Map%403x.png</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Cereals.imageset\Cereals%403x.jpg">
+      <Link>Assets.xcassets\Cereals.imageset\Cereals%403x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Cereals.imageset\Cereals%402x.jpg">
+      <Link>Assets.xcassets\Cereals.imageset\Cereals%402x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Souvenirs.imageset\Souvenirs%403x.jpg">
+      <Link>Assets.xcassets\Souvenirs.imageset\Souvenirs%403x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Souvenirs.imageset\Souvenirs%402x.jpg">
+      <Link>Assets.xcassets\Souvenirs.imageset\Souvenirs%402x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Selected.imageset\selected%403x.jpg">
+      <Link>Assets.xcassets\Selected.imageset\selected%403x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Selected.imageset\selected%402x.jpg">
+      <Link>Assets.xcassets\Selected.imageset\selected%402x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\House.imageset\house%402x.png">
+      <Link>Assets.xcassets\House.imageset\house%402x.png</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\House.imageset\house%403x.png">
+      <Link>Assets.xcassets\House.imageset\house%403x.png</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\House.imageset\house%401x.png">
+      <Link>Assets.xcassets\House.imageset\house%401x.png</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Sweets.imageset\Sweets%402x.jpg">
+      <Link>Assets.xcassets\Sweets.imageset\Sweets%402x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Sweets.imageset\Sweets%403x.jpg">
+      <Link>Assets.xcassets\Sweets.imageset\Sweets%403x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Dairy.imageset\Dairy%403x.jpg">
+      <Link>Assets.xcassets\Dairy.imageset\Dairy%403x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Dairy.imageset\Dairy%402x.jpg">
+      <Link>Assets.xcassets\Dairy.imageset\Dairy%402x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\SpeechBubbleAnswer.imageset\speech_bubble_answer%402x.png">
+      <Link>Assets.xcassets\SpeechBubbleAnswer.imageset\speech_bubble_answer%402x.png</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\SpeechBubbleAnswer.imageset\speech_bubble_answer%403x.png">
+      <Link>Assets.xcassets\SpeechBubbleAnswer.imageset\speech_bubble_answer%403x.png</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Restaurants.imageset\Restaurants%403x.jpg">
+      <Link>Assets.xcassets\Restaurants.imageset\Restaurants%403x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Restaurants.imageset\Restaurants%402x.jpg">
+      <Link>Assets.xcassets\Restaurants.imageset\Restaurants%402x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Spreads.imageset\Spreads%403x.jpg">
+      <Link>Assets.xcassets\Spreads.imageset\Spreads%403x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Spreads.imageset\Spreads%402x.jpg">
+      <Link>Assets.xcassets\Spreads.imageset\Spreads%402x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\ColdCuts.imageset\Cold_Cuts%402x.jpg">
+      <Link>Assets.xcassets\ColdCuts.imageset\Cold_Cuts%402x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\ColdCuts.imageset\Cold_Cuts%403x.jpg">
+      <Link>Assets.xcassets\ColdCuts.imageset\Cold_Cuts%403x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\BarmanSpeechBubble.imageset\BarmanSpeechBubble%402x.png">
+      <Link>Assets.xcassets\BarmanSpeechBubble.imageset\BarmanSpeechBubble%402x.png</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\BarmanSpeechBubble.imageset\BarmanSpeechBubble%403x.png">
+      <Link>Assets.xcassets\BarmanSpeechBubble.imageset\BarmanSpeechBubble%403x.png</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Fruits.imageset\Fruits%402x.jpg">
+      <Link>Assets.xcassets\Fruits.imageset\Fruits%402x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Fruits.imageset\Fruits%403x.jpg">
+      <Link>Assets.xcassets\Fruits.imageset\Fruits%403x.jpg</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Info.imageset\Info%403x.png">
+      <Link>Assets.xcassets\Info.imageset\Info%403x.png</Link>
+    </ImageAsset>
+    <ImageAsset Update="Assets.xcassets\Info.imageset\Info%402x.png">
+      <Link>Assets.xcassets\Info.imageset\Info%402x.png</Link>
+    </ImageAsset>
+  </ItemGroup>
 </Project>

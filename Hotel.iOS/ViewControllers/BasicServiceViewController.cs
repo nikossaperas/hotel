@@ -15,7 +15,7 @@ using Framework.Models;
 using Hotel.iOS.Factories;
 using Framework.Helpers;
 using System.Collections.Generic;
-using TTGSnackBar;
+//using TTGSnackBar;
 using Foundation;
 using Microsoft.AppCenter.Analytics;
 using static Hotel.iOS.Helpers.NativeDisposer;
@@ -781,21 +781,21 @@ namespace Hotel.iOS.ViewControllers
 
                                 ServiceRequestButtonStopLoading();
 
-                                TTGSnackbar messageSnackbar = new TTGSnackbar($"{Constants.HotelName} will notify you about your request.")
-                                {
-                                    Duration = TimeSpan.FromDays(365),
-                                    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                                };
+                                //TTGSnackbar messageSnackbar = new TTGSnackbar($"{Constants.HotelName} will notify you about your request.")
+                                //{
+                                //    Duration = TimeSpan.FromDays(365),
+                                //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                                //};
 
-                                messageSnackbar.ActionText = "OK";
-                                messageSnackbar.ActionTextColor = UIColor.White;
-                                messageSnackbar.ActionBlock = (snackBar) =>
-                                {
-                                    this.Completed = true;
-                                    snackBar.Dismiss();
-                                    InitFlow();
-                                };
-                                messageSnackbar.Show();
+                                //messageSnackbar.ActionText = "OK";
+                                //messageSnackbar.ActionTextColor = UIColor.White;
+                                //messageSnackbar.ActionBlock = (snackBar) =>
+                                //{
+                                //    this.Completed = true;
+                                //    snackBar.Dismiss();
+                                //    InitFlow();
+                                //};
+                                //messageSnackbar.Show();
 
                             });
                         }
@@ -847,12 +847,12 @@ namespace Hotel.iOS.ViewControllers
             }
             else
             {
-                TTGSnackbar messageSnackbar = new TTGSnackbar(iOSConstants.ServiceRequestLimitReached)
-                {
-                    Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
-                    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                };           
-                messageSnackbar.Show();
+                //TTGSnackbar messageSnackbar = new TTGSnackbar(iOSConstants.ServiceRequestLimitReached)
+                //{
+                //    Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
+                //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                //};           
+                //messageSnackbar.Show();
 
                 this.SubmitButtonClickRequlator.Reset(nameof(ServiceSubmitUIButton_TouchUpInside));
 

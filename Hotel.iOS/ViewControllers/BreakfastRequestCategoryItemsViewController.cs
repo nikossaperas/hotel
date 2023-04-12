@@ -16,7 +16,7 @@ using Xamarin.Essentials;
 using Firebase.Database;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
-using TTGSnackBar;
+//using TTGSnackBar;
 using Hotel.iOS.Services;
 using Microsoft.AppCenter.Analytics;
 using Framework.Interfaces;
@@ -196,12 +196,12 @@ namespace Hotel.iOS
 					this.BreakfastRequestCategoryItemsUITableView?.ReloadData();
 
 					//Show Snackbar!
-					TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.BreakfastRequestMenuUpdated)
-					{
-						Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
-						BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-					};
-					messageSnackBar.Show();
+					//TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.BreakfastRequestMenuUpdated)
+					//{
+					//	Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
+					//	BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+					//};
+					//messageSnackBar.Show();
 				}
 			}
 		}
@@ -451,12 +451,12 @@ namespace Hotel.iOS
 				else
 				{
 					//Show Snackbar!
-					TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.CategoryItemNotAvailiable)
-					{
-						Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort / 2),
-						BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-					};
-					messageSnackBar.Show();
+					//TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.CategoryItemNotAvailiable)
+					//{
+					//	Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort / 2),
+					//	BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+					//};
+					//messageSnackBar.Show();
 				}
 			});
 		}
@@ -474,11 +474,11 @@ namespace Hotel.iOS
 			//Set the image
 			int heightPixelsSize = UIHelpers.GetPixelsFromPoints(UIHelpers.GetBreakfastImageHeight());
 
-			ImageService.Instance
-			   .LoadUrl(Urls.GetBreakfastImageUrl(item.Image, 0, heightPixelsSize)).Retry(Constants.ImageRetryAttempts).Retry(Constants.ImageRetryAttempts)
-			   .DownSample(0, heightPixelsSize)
-			   .FadeAnimation(true)
-			   .Into(this.ItemImageView);
+			//ImageService.Instance
+			//   .LoadUrl(Urls.GetBreakfastImageUrl(item.Image, 0, heightPixelsSize)).Retry(Constants.ImageRetryAttempts).Retry(Constants.ImageRetryAttempts)
+			//   .DownSample(0, heightPixelsSize)
+			//   .FadeAnimation(true)
+			//   .Into(this.ItemImageView);
 
 			//Set the count
 			int itemCount = ServicesProvider.BreakfastRequestBasket.GetBasketItems().FirstOrDefault(i => i.Id == this.ItemId)?.Quantity ?? 0;
@@ -630,12 +630,12 @@ namespace Hotel.iOS
 			}
 			else
 			{
-				TTGSnackbar messageSnackbar = new TTGSnackbar(iOSConstants.ServiceRequestLimitReached)
-				{
-					Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
-					BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-				};
-				messageSnackbar.Show();
+				//TTGSnackbar messageSnackbar = new TTGSnackbar(iOSConstants.ServiceRequestLimitReached)
+				//{
+				//	Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
+				//	BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+				//};
+				//messageSnackbar.Show();
 
 				this.AddToBasketButtonClickRequlator.Reset(nameof(AddToBreakfastButton_TouchUpInside));
 			}

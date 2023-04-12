@@ -12,7 +12,7 @@ using System.Linq;
 using System.Reactive.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using TTGSnackBar;
+//using TTGSnackBar;
 using UIKit;
 using Xamarin.Essentials;
 using Microsoft.AppCenter.Analytics;
@@ -124,12 +124,12 @@ namespace Hotel.iOS
                 var biometricsAuthenticationSuccess = await CheckBiometrics();
                 if (!biometricsAuthenticationSuccess)
                 {
-                    TTGSnackbar messageSnackBar = new TTGSnackbar("Biometrics Authentication Failed")
-                    {
-                        Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
-                        BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                    };
-                    messageSnackBar.Show();
+                    //TTGSnackbar messageSnackBar = new TTGSnackbar("Biometrics Authentication Failed")
+                    //{
+                    //    Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
+                    //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                    //};
+                    //messageSnackBar.Show();
 
                     return;
                 }
@@ -152,12 +152,12 @@ namespace Hotel.iOS
                 var biometricsAuthenticationSuccess = await CheckBiometrics();
                 if (!biometricsAuthenticationSuccess)
                 {
-                    TTGSnackbar messageSnackBar = new TTGSnackbar("Biometrics Authentication Failed")
-                    {
-                        Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
-                        BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                    };
-                    messageSnackBar.Show();
+                    //TTGSnackbar messageSnackBar = new TTGSnackbar("Biometrics Authentication Failed")
+                    //{
+                    //    Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
+                    //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                    //};
+                    //messageSnackBar.Show();
                     return;
                 }
             }
@@ -287,44 +287,44 @@ namespace Hotel.iOS
                     DisableCreditCardButton();
                     this.ChargeTheRoomActivityIndicator.StopAnimating();
 
-                    TTGSnackbar messageSnackbar = new TTGSnackbar(message)
-                    {
-                        Duration = TimeSpan.FromDays(360),//Timeout.InfiniteTimeSpan not working
-                        BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                    };
-                    messageSnackbar.ActionText = "OK";
-                    messageSnackbar.ActionTextColor = UIColor.White;
-                    messageSnackbar.ActionBlock = (snackBar) =>
-                    {
-                        if (this.RequestType == Enums.PaymentType.MealRequest)
-                        {
-                            snackBar.Dismiss();
-                            ServicesProvider.MealRequestBasket.ClearBasket();
-                            ServicesProvider.MealRequestBasket.CompleteMealRequest();
-                            (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
-                        }
-                        else if (this.RequestType == Enums.PaymentType.WineRequest)
-                        {
-                            snackBar.Dismiss();
-                            ServicesProvider.WineRequestBasket.ClearBasket();
-                            ServicesProvider.WineRequestBasket.CompleteWineRequest();
-                            (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
-                        }
-                        else if (this.RequestType == Enums.PaymentType.TransferRequest)
-                        {
-                            if (this._scheduled)
-                            {
-                                snackBar.Dismiss();
-                                (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);                                
-                            }
-                            else
-                            {
-                                GoToTransferInProgressViewController();
-                            }
-                        }
-                    };
+                    //TTGSnackbar messageSnackbar = new TTGSnackbar(message)
+                    //{
+                    //    Duration = TimeSpan.FromDays(360),//Timeout.InfiniteTimeSpan not working
+                    //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                    //};
+                    //messageSnackbar.ActionText = "OK";
+                    //messageSnackbar.ActionTextColor = UIColor.White;
+                    //messageSnackbar.ActionBlock = (snackBar) =>
+                    //{
+                    //    if (this.RequestType == Enums.PaymentType.MealRequest)
+                    //    {
+                    //        snackBar.Dismiss();
+                    //        ServicesProvider.MealRequestBasket.ClearBasket();
+                    //        ServicesProvider.MealRequestBasket.CompleteMealRequest();
+                    //        (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
+                    //    }
+                    //    else if (this.RequestType == Enums.PaymentType.WineRequest)
+                    //    {
+                    //        snackBar.Dismiss();
+                    //        ServicesProvider.WineRequestBasket.ClearBasket();
+                    //        ServicesProvider.WineRequestBasket.CompleteWineRequest();
+                    //        (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);
+                    //    }
+                    //    else if (this.RequestType == Enums.PaymentType.TransferRequest)
+                    //    {
+                    //        if (this._scheduled)
+                    //        {
+                    //            snackBar.Dismiss();
+                    //            (UIHelpers.GetCurrentNavigationController() as UINavigationController)?.PopViewController(false);                                
+                    //        }
+                    //        else
+                    //        {
+                    //            GoToTransferInProgressViewController();
+                    //        }
+                    //    }
+                    //};
 
-                    messageSnackbar.Show();
+                    //messageSnackbar.Show();
                 });
             }
             else
@@ -335,14 +335,14 @@ namespace Hotel.iOS
                     EnableCreditCardButton();
                     this.ChargeTheRoomActivityIndicator.StopAnimating();
 
-                    TTGSnackbar messageSnackbar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
-                    {
-                        Duration = TimeSpan.FromSeconds(4),
-                        BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                    };
+                    //TTGSnackbar messageSnackbar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
+                    //{
+                    //    Duration = TimeSpan.FromSeconds(4),
+                    //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                    //};
 
-                    messageSnackbar.ActionTextColor = UIColor.White;
-                    messageSnackbar.Show();
+                    //messageSnackbar.ActionTextColor = UIColor.White;
+                    //messageSnackbar.Show();
                 });
             }
         }
@@ -454,16 +454,16 @@ namespace Hotel.iOS
 
                 Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                 {
-                    TTGSnackbar messageSnackbar = new TTGSnackbar("Request Charged")
-                    {
-                        Duration = TimeSpan.FromDays(360),//Timeout.InfiniteTimeSpan,
-                        BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                    };
-                    messageSnackbar.ActionText = "OK";
-                    messageSnackbar.ActionTextColor = UIColor.White;
-                    messageSnackbar.ActionBlock = (snackBar) => { snackBar.Dismiss(); };
+                    //TTGSnackbar messageSnackbar = new TTGSnackbar("Request Charged")
+                    //{
+                    //    Duration = TimeSpan.FromDays(360),//Timeout.InfiniteTimeSpan,
+                    //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                    //};
+                    //messageSnackbar.ActionText = "OK";
+                    //messageSnackbar.ActionTextColor = UIColor.White;
+                    //messageSnackbar.ActionBlock = (snackBar) => { snackBar.Dismiss(); };
 
-                    messageSnackbar.Show();
+                    //messageSnackbar.Show();
                 });
             }
             else
@@ -484,16 +484,16 @@ namespace Hotel.iOS
 
                 Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                 {
-                    TTGSnackbar messageSnackbar = new TTGSnackbar("Request Charged")
-                    {
-                        Duration = TimeSpan.FromDays(360),//Timeout.InfiniteTimeSpan not working
-                        BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                    };
-                    messageSnackbar.ActionText = "OK";
-                    messageSnackbar.ActionTextColor = UIColor.White;
-                    messageSnackbar.ActionBlock = (snackBar) => { snackBar.Dismiss(); };
+                    //TTGSnackbar messageSnackbar = new TTGSnackbar("Request Charged")
+                    //{
+                    //    Duration = TimeSpan.FromDays(360),//Timeout.InfiniteTimeSpan not working
+                    //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                    //};
+                    //messageSnackbar.ActionText = "OK";
+                    //messageSnackbar.ActionTextColor = UIColor.White;
+                    //messageSnackbar.ActionBlock = (snackBar) => { snackBar.Dismiss(); };
 
-                    messageSnackbar.Show();
+                    //messageSnackbar.Show();
                 });
             }
             else
@@ -514,16 +514,16 @@ namespace Hotel.iOS
 
                 Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                 {
-                    TTGSnackbar messageSnackbar = new TTGSnackbar("Request Charged")
-                    {
-                        Duration = TimeSpan.FromDays(360),//Timeout.InfiniteTimeSpan not working
-                        BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                    };
-                    messageSnackbar.ActionText = "OK";
-                    messageSnackbar.ActionTextColor = UIColor.White;
-                    messageSnackbar.ActionBlock = (snackBar) => { snackBar.Dismiss(); };
+                    //TTGSnackbar messageSnackbar = new TTGSnackbar("Request Charged")
+                    //{
+                    //    Duration = TimeSpan.FromDays(360),//Timeout.InfiniteTimeSpan not working
+                    //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                    //};
+                    //messageSnackbar.ActionText = "OK";
+                    //messageSnackbar.ActionTextColor = UIColor.White;
+                    //messageSnackbar.ActionBlock = (snackBar) => { snackBar.Dismiss(); };
 
-                    messageSnackbar.Show();
+                    //messageSnackbar.Show();
                 });
             }
             else

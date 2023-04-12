@@ -86,7 +86,7 @@ namespace Hotel.iOS
                      .DownSample(0, heightPixelsSize)
                      .Retry(Constants.ImageRetryAttempts);
 
-                    UIImage uiImageOne = await getImageTask.AsUIImageAsync();
+                    UIImage uiImageOne = null; //await getImageTask.AsUIImageAsync();
 
                     if (this.FirstItemId != id)
                         return;
@@ -126,7 +126,7 @@ namespace Hotel.iOS
                          .DownSample(0, heightPixelsSize)
                          .Retry(Constants.ImageRetryAttempts);
 
-                    UIImage uiImageTwo = await getImageTask.AsUIImageAsync();
+                    UIImage uiImageTwo = null; // await getImageTask.AsUIImageAsync();
 
                     if (!isAvailable)
                         uiImageTwo = uiImageTwo.Grayscale();

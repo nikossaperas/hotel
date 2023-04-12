@@ -63,7 +63,7 @@ namespace Hotel.iOS
                      .DownSample(0, heightPixelsSize)
                      .Retry(Constants.ImageRetryAttempts);
 
-                    UIImage uiImageOne = await getImageTask.AsUIImageAsync();
+                    UIImage uiImageOne = null; //await getImageTask.AsUIImageAsync();
 
                     if (this.BreakfastMenuCategoryItem.Id != id)
                         return;                                       

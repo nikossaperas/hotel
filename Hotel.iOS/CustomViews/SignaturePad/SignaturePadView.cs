@@ -97,7 +97,7 @@ namespace Hotel.iOS.CustomViews.SignaturePad
 			{
 				ClearLabel = UIButton.FromType(UIButtonType.Custom);
 				ClearLabel.BackgroundColor = UIColor.Clear;
-				ClearLabel.Font = UIFont.BoldSystemFontOfSize(DefaultFontSize);
+				ClearLabel.TitleLabel.Font = UIFont.BoldSystemFontOfSize(DefaultFontSize);
 				ClearLabel.SetTitle(DefaultClearLabelText, UIControlState.Normal);
 				ClearLabel.SetTitleColor(SignaturePadRedColor, UIControlState.Normal);
 				AddSubview(ClearLabel);
@@ -296,10 +296,10 @@ namespace Hotel.iOS.CustomViews.SignaturePad
 		[Export("ClearLabelFontSize"), Browsable(true)]
 		public nfloat ClearLabelFontSize
 		{
-			get => ClearLabel.Font.PointSize;
+			get => ClearLabel.TitleLabel.Font.PointSize;
 			set
 			{
-				ClearLabel.Font = ClearLabel.Font.WithSize(value);
+				ClearLabel.TitleLabel.Font = ClearLabel.TitleLabel.Font.WithSize(value);
 				SetNeedsLayout();
 			}
 		}
@@ -361,7 +361,7 @@ namespace Hotel.iOS.CustomViews.SignaturePad
 			ClearLabel.SizeToFit();
 
 			var captionHeight = Caption.SizeThatFits(Caption.Frame.Size).Height;
-			var clearButtonHeight = (int)ClearLabel.Font.LineHeight + 1;
+			var clearButtonHeight = (int)ClearLabel.TitleLabel.Font.LineHeight + 1;
 
 			var rect = new CGRect(0, 0, w, h);
 			SignaturePadCanvas.Frame = rect;

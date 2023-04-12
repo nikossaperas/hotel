@@ -13,7 +13,7 @@ using Hotel.iOS.Helpers;
 using Hotel.iOS.Interfaces;
 using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
-using TTGSnackBar;
+//using TTGSnackBar;
 using UIKit;
 using Microsoft.AppCenter.Analytics;
 using Hotel.iOS.Services;
@@ -160,12 +160,12 @@ namespace Hotel.iOS
 
                             if(mealMenuUpdated)
                             {
-                                TTGSnackbar messageSnackBar = new TTGSnackbar("Meal Menu has just been updated!")
-                                {
-                                    Duration = TimeSpan.FromSeconds(4),
-                                    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                                };
-                                messageSnackBar.Show();
+                                //TTGSnackbar messageSnackBar = new TTGSnackbar("Meal Menu has just been updated!")
+                                //{
+                                //    Duration = TimeSpan.FromSeconds(4),
+                                //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                                //};
+                                //messageSnackBar.Show();
                             }
                             else
                             {

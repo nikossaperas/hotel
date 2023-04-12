@@ -18,7 +18,7 @@ using Hotel.iOS.Services;
 using Microsoft.AppCenter.Analytics;
 using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
-using TTGSnackBar;
+//using TTGSnackBar;
 using UIKit;
 using Xamarin.Essentials;
 using static Hotel.iOS.Helpers.NativeDisposer;
@@ -254,12 +254,12 @@ namespace Hotel.iOS
 					DisposeSubscriptions();
 					InitFlow();
 
-					TTGSnackbar messageSnackBar = new TTGSnackbar(!string.IsNullOrEmpty(message) ? message : iOSConstants.WineRequestItemsNotAvailable)
-					{
-						Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
-						BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-					};
-					messageSnackBar.Show();
+					//TTGSnackbar messageSnackBar = new TTGSnackbar(!string.IsNullOrEmpty(message) ? message : iOSConstants.WineRequestItemsNotAvailable)
+					//{
+					//	Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
+					//	BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+					//};
+					//messageSnackBar.Show();
 				}
 			}
 			else
@@ -268,12 +268,12 @@ namespace Hotel.iOS
 
 				WineRequestButtonStopLoading();
 
-				TTGSnackbar messageSnackBar = new TTGSnackbar(!string.IsNullOrEmpty(message) ? message : iOSConstants.GeneralErrorMessage)
-				{
-					Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
-					BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-				};
-				messageSnackBar.Show();
+				//TTGSnackbar messageSnackBar = new TTGSnackbar(!string.IsNullOrEmpty(message) ? message : iOSConstants.GeneralErrorMessage)
+				//{
+				//	Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
+				//	BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+				//};
+				//messageSnackBar.Show();
 			}
 		}
 

@@ -10,7 +10,7 @@ using System.Linq;
 using System.Reactive.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using TTGSnackBar;
+//using TTGSnackBar;
 using UIKit;
 using Xamarin.Essentials;
 using Hotel.iOS.Interfaces;
@@ -431,12 +431,12 @@ namespace Hotel.iOS
 					this.WebViewController = CustomWebViewController.Create();
 					this.WebViewController?.Show(redirectTo);
 
-					TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.ThreeDSecureinProgress)
-					{
-						Duration = TimeSpan.FromSeconds(8),
-						BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-					};
-					messageSnackBar.Show();
+					//TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.ThreeDSecureinProgress)
+					//{
+					//	Duration = TimeSpan.FromSeconds(8),
+					//	BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+					//};
+					//messageSnackBar.Show();
 				}
 				else
 				{
@@ -448,12 +448,12 @@ namespace Hotel.iOS
 			}
 			else if (currentStatus == Enums.MealRequestStatus.Paid)
 			{
-				TTGSnackbar messageSnackBar = new TTGSnackbar("The Restaurant's stuff will prepare your order!")
-				{
-					Duration = TimeSpan.FromSeconds(8),
-					BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-				};
-				messageSnackBar.Show();
+				//TTGSnackbar messageSnackBar = new TTGSnackbar("The Restaurant's stuff will prepare your order!")
+				//{
+				//	Duration = TimeSpan.FromSeconds(8),
+				//	BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+				//};
+				//messageSnackBar.Show();
 			}
 			else
 			{
@@ -520,12 +520,12 @@ namespace Hotel.iOS
 					this.WebViewController = CustomWebViewController.Create();
 					this.WebViewController?.Show(redirectTo);
 
-					TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.ThreeDSecureinProgress)
-					{
-						Duration = TimeSpan.FromSeconds(8),
-						BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-					};
-					messageSnackBar.Show();
+					//TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.ThreeDSecureinProgress)
+					//{
+					//	Duration = TimeSpan.FromSeconds(8),
+					//	BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+					//};
+					//messageSnackBar.Show();
 				}
 				else
 				{

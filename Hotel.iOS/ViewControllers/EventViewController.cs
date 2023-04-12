@@ -44,7 +44,7 @@ namespace Hotel.iOS
                 var backBatButtonTitle = !string.IsNullOrEmpty(this.EventId) ? "Back" : "Events";
 
                 UIBarButtonItem backButton = new UIBarButtonItem(backBatButtonTitle, UIBarButtonItemStyle.Bordered, null, null);
-                backButton.SetTitleTextAttributes(new UITextAttributes { TextColor = UIColor.FromCGColor(UIHelpers.GetPrimaryDarkColor()) }, UIControlState.Normal);
+                backButton.SetTitleTextAttributes(new UIStringAttributes { StrokeColor = UIColor.FromCGColor(UIHelpers.GetPrimaryDarkColor()) }, UIControlState.Normal);
                 backButton.TintColor = UIColor.FromCGColor(UIHelpers.GetPrimaryDarkColor());
 
                 this.NavigationController.NavigationBar.TopItem.BackBarButtonItem = backButton;
@@ -146,11 +146,11 @@ namespace Hotel.iOS
 
             this.EventDescriptionUILabel.Text = Event.Text;
 
-            ImageService.Instance.LoadUrl(Urls.GetEventsImageUrl(Event.ImageName))
-                .LoadingPlaceholder("Loading", FFImageLoading.Work.ImageSource.ApplicationBundle)
-                .Retry(Constants.ImageRetryAttempts)
-                .FadeAnimation(true)
-                .Into(this.EventUIImageView);
+            //ImageService.Instance.LoadUrl(Urls.GetEventsImageUrl(Event.ImageName))
+            //    .LoadingPlaceholder("Loading", FFImageLoading.Work.ImageSource.ApplicationBundle)
+            //    .Retry(Constants.ImageRetryAttempts)
+            //    .FadeAnimation(true)
+            //    .Into(this.EventUIImageView);
         }
 
         public override void Activated()

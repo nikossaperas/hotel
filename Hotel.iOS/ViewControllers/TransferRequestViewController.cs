@@ -24,7 +24,7 @@ using Framework.Common;
 using Framework.Models;
 using Hotel.iOS.Factories;
 using Framework.Helpers;
-using TTGSnackBar;
+//using TTGSnackBar;
 using Microsoft.AppCenter.Analytics;
 using Hotel.iOS.Services;
 using Newtonsoft.Json;
@@ -989,12 +989,12 @@ namespace Hotel.iOS
             {
                 Xamarin.Essentials.MainThread.BeginInvokeOnMainThread(() =>
                 {
-                    TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.TransferRequestInProgressFound)
-                    {
-                        Duration = TimeSpan.FromSeconds(8),
-                        BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                    };
-                    messageSnackBar.Show();
+                    //TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.TransferRequestInProgressFound)
+                    //{
+                    //    Duration = TimeSpan.FromSeconds(8),
+                    //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                    //};
+                    //messageSnackBar.Show();
                 });
             }
         }
@@ -1252,12 +1252,12 @@ namespace Hotel.iOS
                     {
                         DisableProgressBar();
                         DisableButton();
-                        TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
-                        {
-                            Duration = TimeSpan.FromSeconds(8),
-                            BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                        };
-                        messageSnackBar.Show();
+                        //TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
+                        //{
+                        //    Duration = TimeSpan.FromSeconds(8),
+                        //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                        //};
+                        //messageSnackBar.Show();
                     });
                 }
             });

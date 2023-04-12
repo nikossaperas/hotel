@@ -11,7 +11,7 @@ using Microsoft.AppCenter;
 using Microsoft.AppCenter.Analytics;
 using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
-using TTGSnackBar;
+//using TTGSnackBar;
 using UIKit;
 using Xamarin.Essentials;
 
@@ -146,18 +146,18 @@ namespace Hotel.iOS
                             this.SendActivityIndicator.Hidden = true;
                             this.SendActivityIndicator.StopAnimating();
 
-                            TTGSnackbar messageSnackbar = new TTGSnackbar("Your documents are uploading.You will be notified when completed.")
-                            {
-                                Duration = TimeSpan.FromDays(365),
-                                BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                            };
-                            messageSnackbar.ActionText = "OK";
-                            messageSnackbar.ActionTextColor = UIColor.White;
-                            messageSnackbar.ActionBlock = (snackBar) => {
-                                snackBar.Dismiss();
-                                HandleECheckInSubmitDialogSelection();
-                            };
-                            messageSnackbar.Show();                           
+                            //TTGSnackbar messageSnackbar = new TTGSnackbar("Your documents are uploading.You will be notified when completed.")
+                            //{
+                            //    Duration = TimeSpan.FromDays(365),
+                            //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                            //};
+                            //messageSnackbar.ActionText = "OK";
+                            //messageSnackbar.ActionTextColor = UIColor.White;
+                            //messageSnackbar.ActionBlock = (snackBar) => {
+                            //    snackBar.Dismiss();
+                            //    HandleECheckInSubmitDialogSelection();
+                            //};
+                            //messageSnackbar.Show();                           
                         }
                     });                   
                 });

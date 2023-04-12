@@ -120,11 +120,11 @@ namespace Hotel.iOS
                         if (this.InfoItemUILoadingImageView == null)
                             return;
 
-                        ImageService.Instance
-                       .LoadUrl(Urls.GetGifImageUrl("ImageLoading", default(int), height))
-                       .CacheKey($"ImageLoading_{default(int)}_{height}")
-                       .DownSample(default(int), height)
-                       .Retry(Constants.ImageRetryAttempts).Into(this.InfoItemUILoadingImageView);
+                       // ImageService.Instance
+                       //.LoadUrl(Urls.GetGifImageUrl("ImageLoading", default(int), height))
+                       //.CacheKey($"ImageLoading_{default(int)}_{height}")
+                       //.DownSample(default(int), height)
+                       //.Retry(Constants.ImageRetryAttempts).Into(this.InfoItemUILoadingImageView);
 
                     });
                 }
@@ -153,7 +153,7 @@ namespace Hotel.iOS
                        });
                    });
 
-                    UIImage uiImage = await getImageTask.AsUIImageAsync();
+                    UIImage uiImage = null; //await getImageTask.AsUIImageAsync();
 
                     if (this.InfoItem == null || this.InfoItem.Id != infoItemId)
                         return;

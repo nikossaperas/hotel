@@ -14,7 +14,7 @@ using Hotel.iOS.Interfaces;
 using Hotel.iOS.Services;
 using Microsoft.AppCenter.Crashes;
 using Newtonsoft.Json;
-using TTGSnackBar;
+//using TTGSnackBar;
 using UIKit;
 using Xamarin.Essentials;
 
@@ -208,12 +208,12 @@ namespace Hotel.iOS
 				if (obj == null)
 				{
 					//Show Snackbar!
-					TTGSnackbar messageSnackBar = new TTGSnackbar($"Maximum daily sunbed reservations is {Constants.MaxSunbedReservationsPerDay}.")
-					{
-						Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
-						BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-					};
-					messageSnackBar.Show();
+					//TTGSnackbar messageSnackBar = new TTGSnackbar($"Maximum daily sunbed reservations is {Constants.MaxSunbedReservationsPerDay}.")
+					//{
+					//	Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
+					//	BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+					//};
+					//messageSnackBar.Show();
 				}
 			});
 

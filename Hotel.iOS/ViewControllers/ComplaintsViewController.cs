@@ -13,7 +13,7 @@ using Newtonsoft.Json;
 using System.Threading;
 using System.Collections.Generic;
 using Hotel.iOS.Interfaces;
-using TTGSnackBar;
+//using TTGSnackBar;
 using Framework.Common;
 using Microsoft.AppCenter;
 
@@ -48,7 +48,7 @@ namespace Hotel.iOS
                 var backBatButtonTitle = "Back";
 
                 UIBarButtonItem backButton = new UIBarButtonItem(backBatButtonTitle, UIBarButtonItemStyle.Bordered, null, null);
-                backButton.SetTitleTextAttributes(new UITextAttributes { TextColor = UIColor.FromCGColor(UIHelpers.GetPrimaryDarkColor()) }, UIControlState.Normal);
+                backButton.SetTitleTextAttributes(new UIStringAttributes { StrokeColor = UIColor.FromCGColor(UIHelpers.GetPrimaryDarkColor()) }, UIControlState.Normal);
                 backButton.TintColor = UIColor.FromCGColor(UIHelpers.GetPrimaryDarkColor());
 
                 this.NavigationController.NavigationBar.TopItem.BackBarButtonItem = backButton;
@@ -170,12 +170,12 @@ namespace Hotel.iOS
                             }
                             else
                             {
-                                TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
-                                {
-                                    Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
-                                    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                                };
-                                messageSnackBar.Show();
+                                //TTGSnackbar messageSnackBar = new TTGSnackbar(iOSConstants.GeneralErrorMessage)
+                                //{
+                                //    Duration = TimeSpan.FromSeconds(Constants.AlertShowDurationSecondsShort),
+                                //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                                //};
+                                //messageSnackBar.Show();
                             }
                         });
                 });

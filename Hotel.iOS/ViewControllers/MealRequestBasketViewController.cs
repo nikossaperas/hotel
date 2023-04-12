@@ -12,7 +12,7 @@ using System.Reactive.Linq;
 using System.Reactive.Subjects;
 using System.Threading;
 using System.Threading.Tasks;
-using TTGSnackBar;
+//using TTGSnackBar;
 using UIKit;
 using Xamarin.Essentials;
 using Framework.Common;
@@ -221,12 +221,12 @@ namespace Hotel.iOS
 				{
 					MainThread.BeginInvokeOnMainThread(() =>
 					{
-						TTGSnackbar messageSnackBar = new TTGSnackbar("Some items in your order are not available")
-						{
-							Duration = TimeSpan.FromSeconds(4),
-							BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-						};
-						messageSnackBar.Show();
+						//TTGSnackbar messageSnackBar = new TTGSnackbar("Some items in your order are not available")
+						//{
+						//	Duration = TimeSpan.FromSeconds(4),
+						//	BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+						//};
+						//messageSnackBar.Show();
 					});
 
 					return false;

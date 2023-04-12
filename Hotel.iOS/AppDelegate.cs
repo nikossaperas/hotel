@@ -10,9 +10,9 @@ using FFImageLoading.Config;
 using System.Net.Http;
 using System.Threading.Tasks;
 using Plugin.Geolocator;
-using WindowsAzure.Messaging;
+//using WindowsAzure.Messaging;
 using UserNotifications;
-using TTGSnackBar;
+//using TTGSnackBar;
 using Hotel.iOS.Models;
 using Hotel.iOS.Services;
 using Hotel.iOS.Interfaces;
@@ -20,6 +20,7 @@ using Framework.Common;
 using Framework.Helpers;
 using System.IO;
 using Xamarin.Essentials;
+using System.Security.Policy;
 
 namespace Hotel.iOS
 {
@@ -28,7 +29,7 @@ namespace Hotel.iOS
     [Register("AppDelegate")]
     public class AppDelegate : UIApplicationDelegate
     {
-        private SBNotificationHub Hub { get; set; }
+        //private SBNotificationHub Hub { get; set; }
 
         public string InstallationId { get; set; }
 
@@ -39,7 +40,7 @@ namespace Hotel.iOS
         }
 
         public Action ECheckInDocumentsBackgroundSessionCompletionHandler;
-        
+
         public override void HandleEventsForBackgroundUrl(UIApplication application, string sessionIdentifier, Action completionHandler)
         {
             this.ECheckInDocumentsBackgroundSessionCompletionHandler = completionHandler;
@@ -224,19 +225,19 @@ namespace Hotel.iOS
             {
                 string installationId = AppCenter.GetInstallIdAsync().GetAwaiter().GetResult().ToString();
 
-                Hub = new SBNotificationHub(Urls.GetAzureNotificationHubUrl(), Constants.AzureNotificationHubPath);
+                //Hub = new SBNotificationHub(Urls.GetAzureNotificationHubUrl(), Constants.AzureNotificationHubPath);
 
-                Hub.UnregisterAll(deviceToken, (error) =>
-                {
-                    if (error != null)
-                    {
-                        Crashes.TrackError(new Exception($"Error calling Unregister: {error}"));
-                        return;
-                    }
+                //Hub.UnregisterAll(deviceToken, (error) =>
+                //{
+                //    if (error != null)
+                //    {
+                //        Crashes.TrackError(new Exception($"Error calling Unregister: {error}"));
+                //        return;
+                //    }
 
-                    NSSet tags = new NSSet(installationId);
-                    Hub.RegisterNativeAsync(deviceToken, tags);
-                });
+                //    NSSet tags = new NSSet(installationId);
+                //    Hub.RegisterNativeAsync(deviceToken, tags);
+                //});
             }
             catch (Exception ex)
             {
@@ -294,17 +295,17 @@ namespace Hotel.iOS
                         //If an AlertViewController is visible show snackbar 
                         else if (!string.IsNullOrEmpty(notification.Message))
                         {
-                            var notificationSnackBar = new TTGSnackbar(notification.Message)
-                            {
-                                BackgroundColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(255f, 255f, 245f)),
-                                MessageTextColor = UIColor.Black,
-                                MessageTextAlign = UITextAlignment.Center,
-                                Duration = TimeSpan.FromSeconds(5),
-                                AnimationType = TTGSnackbarAnimationType.FadeInFadeOut,
-                                BottomMargin = UIHelpers.GetSnackBarBottomMargin()
-                            };
+                            //var notificationSnackBar = new TTGSnackbar(notification.Message)
+                            //{
+                            //    BackgroundColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(255f, 255f, 245f)),
+                            //    MessageTextColor = UIColor.Black,
+                            //    MessageTextAlign = UITextAlignment.Center,
+                            //    Duration = TimeSpan.FromSeconds(5),
+                            //    AnimationType = TTGSnackbarAnimationType.FadeInFadeOut,
+                            //    BottomMargin = UIHelpers.GetSnackBarBottomMargin()
+                            //};
 
-                            notificationSnackBar.Show();
+                            //notificationSnackBar.Show();
                         }
                         else
                         {
@@ -446,10 +447,12 @@ namespace Hotel.iOS
                 if (string.IsNullOrEmpty(serverAPIToken) || string.IsNullOrEmpty(firebaseUserToken))
                     return;
 
-                ECheckInSubmitViewController.StartUploadingProcess(serverAPIToken,firebaseUserToken,body);
+                ECheckInSubmitViewController.StartUploadingProcess(serverAPIToken, firebaseUserToken, body);
 
-            });            
-        }      
+            });
+        }
     }
 }
+
+
 

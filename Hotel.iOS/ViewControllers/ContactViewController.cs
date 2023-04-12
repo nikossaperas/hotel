@@ -54,7 +54,7 @@ namespace Hotel.iOS
             if (this.NavigationController.NavigationBar.TopItem != null)
             {
                 UIBarButtonItem backButton = new UIBarButtonItem("Home", UIBarButtonItemStyle.Bordered, null, null);
-                backButton.SetTitleTextAttributes(new UITextAttributes { TextColor = UIColor.FromCGColor(UIHelpers.GetPrimaryDarkColor()) }, UIControlState.Normal);
+                backButton.SetTitleTextAttributes(new UIStringAttributes { StrokeColor = UIColor.FromCGColor(UIHelpers.GetPrimaryDarkColor()) }, UIControlState.Normal);
                 backButton.TintColor = UIColor.FromCGColor(UIHelpers.GetPrimaryDarkColor());
 
                 this.NavigationController.NavigationBar.TopItem.BackBarButtonItem = backButton;

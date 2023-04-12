@@ -37,7 +37,7 @@ namespace Hotel.iOS
                    .LoadUrl(Urls.GetEventsImageUrl(imageName))
                    .Retry(Constants.ImageRetryAttempts);
 
-                    UIImage uiImage = await getImageTask.AsUIImageAsync();
+                    UIImage uiImage = null; //await getImageTask.AsUIImageAsync();
 
                     if (this.ItemId != id)
                         return;

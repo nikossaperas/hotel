@@ -4,7 +4,7 @@ using Framework.Common;
 using Hotel.iOS.Helpers;
 using MapKit;
 using Microcharts;
-using Microcharts.iOS;
+//using Microcharts.iOS;
 using SkiaSharp;
 using System;
 using System.Collections.Generic;
@@ -89,21 +89,21 @@ namespace Hotel.iOS
             {
 				LineChart lineChart = new LineChart { Entries = chartEntries };
 
-				var chartView = new ChartView();
-				chartView.Chart = lineChart;
+				//var chartView = new ChartView();
+				//chartView.Chart = lineChart;
 
-				chartView.BackgroundColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(255f, 255f, 245f));
+				//chartView.BackgroundColor = UIColor.FromCGColor(UIHelpers.GetCGColorFromRGB(255f, 255f, 245f));
 
-				//https://github.com/dotnet-ad/Microcharts/issues/2
-				//Get platform dependent label chart size
-				chartView.Chart.LabelTextSize = GetNativeSize(15);
-				chartView.Chart.BackgroundColor = SKColor.Parse("#fffff5");
+				////https://github.com/dotnet-ad/Microcharts/issues/2
+				////Get platform dependent label chart size
+				//chartView.Chart.LabelTextSize = GetNativeSize(15);
+				//chartView.Chart.BackgroundColor = SKColor.Parse("#fffff5");
 
 
-				this.ChartView.InsertSubview(chartView, atIndex: 0);
-				chartView.TranslatesAutoresizingMaskIntoConstraints = false;
-				NSLayoutConstraint.Create(chartView, NSLayoutAttribute.Width, NSLayoutRelation.Equal, this.ChartView, NSLayoutAttribute.Width, 1f, 0).Active = true;
-				NSLayoutConstraint.Create(chartView, NSLayoutAttribute.Height, NSLayoutRelation.Equal, this.ChartView, NSLayoutAttribute.Height, 1f, 0).Active = true;
+				//this.ChartView.InsertSubview(chartView, atIndex: 0);
+				//chartView.TranslatesAutoresizingMaskIntoConstraints = false;
+				//NSLayoutConstraint.Create(chartView, NSLayoutAttribute.Width, NSLayoutRelation.Equal, this.ChartView, NSLayoutAttribute.Width, 1f, 0).Active = true;
+				//NSLayoutConstraint.Create(chartView, NSLayoutAttribute.Height, NSLayoutRelation.Equal, this.ChartView, NSLayoutAttribute.Height, 1f, 0).Active = true;
 			}			
 
 			GetSuggestedBeaches();
