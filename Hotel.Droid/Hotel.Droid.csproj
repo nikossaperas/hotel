@@ -46,6 +46,8 @@
     <PackageReference Include="MonkeyCache.FileStore" Version="2.0.1" />
     <PackageReference Include="ZXing.Net.Mobile" Version="3.0.0-beta5" />
     <PackageReference Include="Xamarin.Essentials" Version="1.7.5" />
+    <PackageReference Include="SkiaSharp" Version="2.88.3" />
+    <PackageReference Include="SkiaSharp.Views" Version="2.88.3" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Framework\Framework.csproj" />
