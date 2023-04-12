@@ -16,6 +16,7 @@ using Hotel.Droid.Helpers;
 using Hotel.Droid.Services;
 using Microsoft.AppCenter.Crashes;
 using Xamarin.Essentials;
+using Fragment = AndroidX.Fragment.App.Fragment;
 
 namespace Hotel.Droid.Fragments
 {

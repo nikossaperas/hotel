@@ -11,6 +11,7 @@ using Android.Util;
 using Android.Views;
 using Microsoft.AppCenter.Crashes;
 using Bitmap = Android.Graphics.Bitmap;
+using Path = Android.Graphics.Path;
 
 namespace Hotel.Droid.CustomViews
 {

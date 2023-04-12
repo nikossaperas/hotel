@@ -10,6 +10,7 @@ using Hotel.Droid.Helpers;
 using Microsoft.AppCenter.Crashes;
 using AndroidX.Fragment.App;
 using static Framework.Common.Enums;
+using DialogFragment = AndroidX.Fragment.App.DialogFragment;
 
 namespace Hotel.Droid.CustomViews
 {

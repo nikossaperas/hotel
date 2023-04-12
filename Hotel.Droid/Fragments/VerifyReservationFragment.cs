@@ -24,6 +24,7 @@ using Hotel.Droid.CustomViews;
 using Framework.Common;
 using Android.Text;
 using System.Linq;
+using Fragment = AndroidX.Fragment.App.Fragment;
 
 namespace Hotel.Droid.Fragments
 {
@@ -156,7 +157,7 @@ namespace Hotel.Droid.Fragments
             scanner.TopText = "Hold the camera up to the barcode\nAbout 6 inches away";
             scanner.BottomText = "Wait for the barcode to automatically scan!";
 
-            Result result = await scanner.Scan();
+            ZXing.Result result = await scanner.Scan();
 
             if (result != null)
             {

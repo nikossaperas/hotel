@@ -2,6 +2,7 @@
 using FFImageLoading;
 using System;
 using System.Threading.Tasks;
+using Fragment = AndroidX.Fragment.App.Fragment;
 
 namespace Hotel.Droid.Fragments
 {

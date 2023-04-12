@@ -33,7 +33,7 @@ namespace Hotel.Droid.Adapters
 			this.buttonClickListener = buttonClickListener;
 		}
 
-		public override Object InstantiateItem(ViewGroup container, int position)
+		public override Java.Lang.Object InstantiateItem(ViewGroup container, int position)
 		{
 			TransferRequestViewModel model = TransferRequestViewModel.GetTransferRequestViewModels().ElementAt(position);
 			LayoutInflater inflater = LayoutInflater.From(container.Context);
@@ -127,14 +127,14 @@ namespace Hotel.Droid.Adapters
 
 		public override int Count => TransferRequestViewModel.GetTransferRequestViewModels().Count;
 
-		public override bool IsViewFromObject(View view, Object @object)
+		public override bool IsViewFromObject(View view, Java.Lang.Object @object)
 		{
 			return view == @object;
 		}
 
 		public override ICharSequence GetPageTitleFormatted(int position)
 		{
-			return new String("");
+			return new Java.Lang.String("");
 		}
 
 		public void DisableButton(int mode)
