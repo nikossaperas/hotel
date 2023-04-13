@@ -27,7 +27,7 @@
     <MtouchLink>SdkOnly</MtouchLink>
     <MtouchDebug>true</MtouchDebug>
     <CodesignKey>iPhone Developer: Stamatina Kontou (SB7QRMRYK3)</CodesignKey>
-    <CodesignProvision>Hotel Provisioning Development Profile</CodesignProvision>
+    <CodesignProvision>2024 ImperiaHotel Development Provisioning Profile</CodesignProvision>
     <OptimizePNGs>false</OptimizePNGs>
     <CodesignEntitlements>Entitlements.plist</CodesignEntitlements>
   </PropertyGroup>
