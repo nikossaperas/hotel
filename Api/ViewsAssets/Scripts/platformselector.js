@@ -47,13 +47,14 @@ function SetVisibilityBasedOnMobile() {
 	if (platform === "Android") {
 		$(".onAndroid").show();
 		$(".oniOS").hide();
-		StartRedirectCounter();
+	    StartRedirectCounter();
 	}
 	else if (platform === "iOS") {
 		$(".onAndroid").hide();
 		$(".oniOS").show();
 		StartRedirectCounter();
 	} else {
+		ShowPage();
 		$(".onAndroid").hide();
 		$(".oniOS").hide();
 		$(".onAndroid_oniOS").show();
@@ -69,9 +70,9 @@ function ShowPlatformSelectionMessage() {
 function StartRedirectCounter() {
 
 	$(".platformredirectcounter").show();
-	$(".platformredirectcountertext").text('5');
+	$(".platformredirectcountertext").text('1');
 
-	window.RedirectCounter = setInterval(RedirectCounter, 1000);	
+	window.RedirectCounter = setInterval(RedirectCounter, 1000);
 }
 
 function RedirectCounter() {
@@ -87,16 +88,25 @@ function RedirectCounter() {
 
 		window.clearInterval(window.RedirectCounter);
 
-		var platform = GetMobileOperatingSystem();
-		
-		if (platform === "Android") {
-			$(".onAndroidHref")[0].click();
-		}
-		else if (platform === "iOS") {
-			CopyUniqueIdForiOSToClipboard();
-			$(".oniOSHref")[0].click();
-		}
+		Redirect();
 	}
+}
+
+function Redirect() {
+
+	var platform = GetMobileOperatingSystem();
+
+	if (platform === "Android") {
+		$(".onAndroidHref")[0].click();
+	}
+	else if (platform === "iOS") {
+		CopyUniqueIdForiOSToClipboard();
+		$(".oniOSHref")[0].click();
+	}
+}
+
+function ShowPage() {
+	$(".platfromSelector").show();
 }
 
 function GetUniqueIdQueryStringParameter() {
